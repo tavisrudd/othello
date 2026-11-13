@@ -59,7 +59,7 @@ fn paper_iii_encoding_has_frozen_shape() {
         serde_json::from_slice(&std::fs::read(path).expect("read export")).expect("parse export");
     let graph = encode_colored_incidence(&input).expect("Paper-III export encodes");
     assert_eq!(graph.colors, vec![0; 6]);
-    assert!(graph.edges.is_empty());
+    assert!(graph.edges.is_empty(), "{:?}", graph.edges);
     assert_eq!(graph.original_vertex_nodes, (0..6).collect::<Vec<_>>());
 }
 

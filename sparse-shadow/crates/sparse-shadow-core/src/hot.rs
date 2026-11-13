@@ -355,10 +355,10 @@ fn signature(
         bytes: [0; 63],
         len: 0,
     };
-    for relation in 0..PAPER_I_RELATIONS {
+    for relation in &dense.adjacency {
         for &cell_mask in &cell_masks[..usize::from(partition.cell_count)] {
             result.bytes[usize::from(result.len)] =
-                u8::try_from((dense.adjacency[relation][vertex] & cell_mask).count_ones())
+                u8::try_from((relation[vertex] & cell_mask).count_ones())
                     .expect("Paper-I degree fits u8");
             result.len += 1;
         }

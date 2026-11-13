@@ -39,7 +39,11 @@ fn paper_iii_canonical_and_reconstruction_certificates_replay() {
     assert_eq!(canonical.automorphism_order, 720);
     verify_canonical_artifact(&input, &canonical).expect("replay Paper-III certificate");
     let reconstruction = reconstruct_paper_iii(&input).expect("reconstruct Paper-III carrier");
-    assert!(reconstruction.carrier.aligned_four_sets.is_empty());
+    assert!(
+        reconstruction.carrier.aligned_four_sets.is_empty(),
+        "{:?}",
+        reconstruction.carrier.aligned_four_sets
+    );
     assert_eq!(reconstruction.carrier.calibrated_triangle_product, -1);
     assert!(reconstruction.exact_oriented_return);
     verify_paper_iii_reconstruction(&input, &reconstruction).expect("replay reconstruction");
