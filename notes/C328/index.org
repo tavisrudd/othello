@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C328
+:LANE: build-sys
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3929-710d-bb24-0a742a613ad2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C328 — operationalize the trust graph's evidence overlay for novelty assessment: bounded…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3929-710d-bb24-0a73cbb28e2c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[GATED; after C326 stabilizes node IDs and the evidence-extension schema]=
+
+operationalize the trust graph's evidence overlay for novelty assessment: bounded status vocabulary, immutable superseding assessment records, literature-metadata validation, query and renderer badges, and a RelativeConicArcs pilot; portfolio judgments stay with their owning lanes → `notes/2026-07-18-c326-trust-spine-and-dependency-graph-plan.md` § Evidence-extension boundary.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-lean-build-system.md][2026-07-14-lean-build-system.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3929-710d-bb24-0a727d6890e2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING operationalize the trust graph's evidence overlay for novelty assessment: bounded…
+:PROPERTIES:
+:ID: org:01a21a11-3929-710d-bb24-0a71f352de70
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C342
+:LANE: crowns
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3f69-72fc-9893-2d91b9e8aa32
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C342 — seek a spread-breaking switch that turns C329 field reduction into a genuinely…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3f69-72fc-9893-2d9024624cad
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[GATED; EV15, bounded spread-switch falsifier]=
+
+seek a spread-breaking switch that turns C329 field reduction into a genuinely non-Desarguesian pseudo-arc/additive MDS family; ordinary Desarguesian field reduction is prior art and failure of the frozen switch gate closes the task → `notes/2026-07-18-c336-c348-arc-code-crowns-portfolio.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-crowns.md][2026-07-17-crowns.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3f69-72fc-9893-2d8f4072e609
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING seek a spread-breaking switch that turns C329 field reduction into a genuinely…
+:PROPERTIES:
+:ID: org:01a21a11-3f68-7749-aa81-e2680e950de6
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

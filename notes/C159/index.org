@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C159
+:LANE: gem-mining
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-407b-7441-afad-b33c7ad30b9c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C159 — U-atlas first cell: all n-arcs of PG(2,q) up to PGL₃(q) with invariant = curve fit of…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-407b-7441-afad-b33b43575c85
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[IN PROGRESS 2026-08-31; ELLIPTIC TARGETS ADMITTED]=
+
+U-atlas first cell: all n-arcs of PG(2,q) up to PGL₃(q) with invariant = curve fit of the deep-hole locus, now field-generic via the new core null-space layer, so the q=9,16,25,27 cells are reachable; arc census conceded to the published literature, only the curve-fit column claimed → report `notes/2026-08-31-c159-u-atlas-elliptic.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-gem-mining.md][2026-07-14-gem-mining.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-407b-7441-afad-b33a0cec9180
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED U-atlas first cell: all n-arcs of PG(2,q) up to PGL₃(q) with invariant = curve fit of…
+:PROPERTIES:
+:ID: org:01a21a11-407a-71c2-a596-ec93a73f65e4
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

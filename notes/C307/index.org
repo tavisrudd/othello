@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C307
+:LANE: dihedral
+:TODO_STATE: NEXT
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3fe9-74b3-b537-39d3d1931073
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C307 — correctness-first integration: land C281's value-affecting t-case split and integrate…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3fe9-74b3-b537-39d2333fbd1c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[READY; C264 phase 2/6]=
+
+correctness-first integration: land C281's value-affecting `t`-case split and integrate C284/C289/C290/C278/C283 plus the C281/C288 validation appendices and Dawson period-34 corollary → `notes/2026-07-17-c264-dihedral-latex-adversarial-review.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-dihedral-paper.md][2026-07-17-dihedral-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3fe9-74b3-b537-39d15f3c2401
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* NEXT correctness-first integration: land C281's value-affecting t-case split and integrate…
+:PROPERTIES:
+:ID: org:01a21a11-3fe9-74b3-b537-39d0a619d469
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -25,28 +25,26 @@ without announcing the steps.
 At the start of a session:
 
 1. read this complete guide in a dedicated command with no other operation.
-2. Select a lane from the user's explicit alias, named handoff, or named task — never infer it from
-   git, a task ID's number, or the previous session. A bare `C<id>` or `go C<id>` selects that task
-   **and its lane**: retrieve the single exact `C<id>` row from `notes/2026-07-07-codex-task-queue.md`
-   with an anchored one-match query (`rg -n -m 1 '^- \*\*C<id> ' notes/2026-07-07-codex-task-queue.md`),
-   treat its bracketed lane peg as authoritative, and read only that lane's entry handoff below. Do
-   not search broadly for the ID or ask which lane it belongs to.
-3. Read only that lane's entry handoff. It is the current-state map.
-4. Otherwise, read `notes/2026-07-07-codex-task-queue.md` only for global task-ID allocation,
-   explicit lane completion, or a user-requested cross-lane status. A selected lane's handoff owns
-   its next step.
-
-**Never read the queue in full.** It is tens of thousands of tokens of rows for lanes you are not
-in, and no task needs more than its own row. Every access is a bounded query: an anchored exact-row
-lookup for one ID, or a section-scoped query for one lane's rows. `Read` on that file with no
-offset and limit, `cat`, and an unanchored search for a bare number are all command-shaping
-failures. The same holds for the companion archive
-`notes/2026-07-07-codex-task-queue-archive.md` and for
-`notes/2026-09-05-queue-row-specifications.md`, which holds the verbatim pre-trim text of rows that
-were once full task specifications: query them by exact ID when a row points you there, never as a
-whole file.
+2. Live task tracking uses Org cards managed by the `c` CLI (`notes/<lane>/index.org`,
+   `notes/C<ID>/index.org`, and `_meta_c_state`). Select a lane from the user's explicit
+   alias, named handoff, or named task — never infer it from git, a task ID's number, or
+   the previous session. A bare `C<id>` or `go C<id>` selects that task **and its lane**:
+   run `c <id>` (bounded work packet) and read its lane's `notes/<lane>/index.org` (its
+   `LANE` property is authoritative). Only if `notes/C<id>/index.org` does not exist
+   (a pre-cutover archived task), run a bounded exact-ID query against the frozen legacy
+   archive (`rg -n -m 1 '^- \*\*C<id> ' notes/2026-07-07-codex-task-queue-archive.md`).
+   Do not search broadly for the ID or ask which lane it belongs to.
+3. For a selected lane, read `notes/<lane>/index.org` and run `c --lane <lane> next`
+   to inspect started and ready work. Consult the lane's linked `notes/handoffs/*.md`
+   file when you need deeper domain context or historical frontier notes.
+4. **Never read the frozen legacy queue files in full:**
+   `notes/2026-07-07-codex-task-queue.md`, `notes/2026-07-07-codex-task-queue-archive.md`,
+   and `notes/2026-09-05-queue-row-specifications.md` are frozen pre-cutover snapshots
+   (2026-11-26). Every access to them must be a bounded exact-ID query. `Read` on those
+   files with no offset and limit, `cat`, and an unanchored search for a bare number are
+   all command-shaping failures.
 5. Do not preload archives, discovery logs, expert dossiers, paper sources, build manuals, or
-   performance playbooks. Load them when the task or handoff points to them.
+   performance playbooks. Load them when the task or lane entry points to them.
 
 Every proof/math lane keeps one append-only discovery-track companion for incidental observations
 and musings found during planned work. Discriminator — “was I looking for this?”: if yes, it is a
@@ -68,26 +66,27 @@ A bare alias or `go <alias>` selects that lane; `hexagon` is a spoken synonym fo
 and task pegs use `clebsch`). Bare `go` or `next?` means the next step in the selected lane, or —
 with no lane selected — ask which lane. An explicit alias switches lanes.
 
-| Alias | Entry handoff |
-|---|---|
-| `ame-lu` | `notes/handoffs/2026-07-24-ame-lu-paper.md` |
-| `build-sys` | `notes/handoffs/2026-07-14-lean-build-system.md` |
-| `cap` | `notes/handoffs/2026-07-06-projective-cap-game-handoff.md` |
-| `clebsch` | `notes/handoffs/2026-07-13-clebsch-lane.md` |
-| `complete-ports` | `notes/handoffs/2026-07-17-complete-ports-paper.md` |
-| `continuation` | `notes/handoffs/2026-07-17-continuation-paper.md` |
-| `crowns` | `notes/handoffs/2026-07-17-crowns.md` |
-| `cubic` | `notes/handoffs/2026-07-13-twisted-cubic-transversal-spectrum.md` |
-| `cubic-threefolds` | `notes/handoffs/2026-08-15-cubic-threefolds.md` |
-| `dihedral` | `notes/handoffs/2026-07-17-dihedral-paper.md` |
-| `gem-mining` | `notes/handoffs/2026-07-14-gem-mining.md` |
-| `golden` | `notes/handoffs/2026-07-31-golden-operator-paper.md` |
-| `kayles` | `notes/handoffs/2026-07-04-node-kayles-games.md` (dormant) |
-| `nofil` | `notes/handoffs/2026-07-17-nofil-paper.md` |
-| `paper-frob-eq` | `notes/handoffs/2026-07-14-alternate-orbit-repair.md` |
-| `quantum-codes` | `notes/handoffs/2026-08-25-quantum-codes.md` |
-| `reed-solomon` | `notes/handoffs/2026-07-22-reed-solomon-deep-holes.md` |
-| `relconic` | `notes/handoffs/2026-07-17-c210.md` |
+| Alias | Lane entry (`c`) | Legacy handoff / context |
+|---|---|---|
+| `main` | `notes/main/index.org` | Workflow organization and housekeeping |
+| `ame-lu` | `notes/ame-lu/index.org` | `notes/handoffs/2026-07-24-ame-lu-paper.md` |
+| `build-sys` | `notes/build-sys/index.org` | `notes/handoffs/2026-07-14-lean-build-system.md` |
+| `cap` | `notes/cap/index.org` | `notes/handoffs/2026-07-06-projective-cap-game-handoff.md` |
+| `clebsch` | `notes/clebsch/index.org` | `notes/handoffs/2026-07-13-clebsch-lane.md` |
+| `complete-ports` | `notes/complete-ports/index.org` | `notes/handoffs/2026-07-17-complete-ports-paper.md` |
+| `continuation` | `notes/continuation/index.org` | `notes/handoffs/2026-07-17-continuation-paper.md` |
+| `crowns` | `notes/crowns/index.org` | `notes/handoffs/2026-07-17-crowns.md` |
+| `cubic` | `notes/cubic/index.org` | `notes/handoffs/2026-07-13-twisted-cubic-transversal-spectrum.md` |
+| `cubic-threefolds` | `notes/cubic-threefolds/index.org` | `notes/handoffs/2026-08-15-cubic-threefolds.md` |
+| `dihedral` | `notes/dihedral/index.org` | `notes/handoffs/2026-07-17-dihedral-paper.md` |
+| `gem-mining` | `notes/gem-mining/index.org` | `notes/handoffs/2026-07-14-gem-mining.md` |
+| `golden` | `notes/golden/index.org` | `notes/handoffs/2026-07-31-golden-operator-paper.md` |
+| `kayles` | `notes/kayles/index.org` | `notes/handoffs/2026-07-04-node-kayles-games.md` (dormant) |
+| `nofil` | `notes/nofil/index.org` | `notes/handoffs/2026-07-17-nofil-paper.md` |
+| `paper-frob-eq` | `notes/paper-frob-eq/index.org` | `notes/handoffs/2026-07-14-alternate-orbit-repair.md` |
+| `quantum-codes` | `notes/quantum-codes/index.org` | `notes/handoffs/2026-08-25-quantum-codes.md` |
+| `reed-solomon` | `notes/reed-solomon/index.org` | `notes/handoffs/2026-07-22-reed-solomon-deep-holes.md` |
+| `relconic` | `notes/relconic/index.org` | `notes/handoffs/2026-07-17-c210.md` |
 
 Archived lanes (handoffs under `notes/handoffs/done/`): `queens`, `repaircodes`, `repairports`,
 `rp-next`.
@@ -345,27 +344,31 @@ rg -n 'C210|210' ..
 - Makefiles good
 - Use libs properly (`clap`, `rayon`, `libc`, etc.); do not invent a no-dependency rule.
 
-## Handoffs, archives, and task IDs
+## Org cards (`c`), lanes, and task IDs
 
-All durable state lives in git-visible docs:
+All live task state is managed by the `c` CLI (shared contract: `~/src/agentic-workflow/ORG-CARDS.org`;
+local lifecycle details: `notes/task-lifecycle-conventions.md`):
 
-- A live handoff and the live queue are crisp state maps only: goal, current status, open frontiers,
-  next steps, and one-line links to closed work — never timelines, transcripts, validation output,
-  or superseded plans.
-- Companion `-archive.md` files are append-only history. Dated findings get their own `notes/` file.
-- Write current conclusions cleanly; put correction trails and superseded reasoning in the archive.
-
-The live queue is an allocation/open-work index: it MUST contain no `[REPORTED ...]` rows or other
-completed-task rows. On completion you MUST follow `notes/task-lifecycle-conventions.md` — archive
-the row, delete it from the queue, update the handoff, and log incidental gems, in one coherent
-commit; archive-first, and never leave a `[REPORTED]` row even temporarily. Allocate IDs only via
-`python3 notes/scripts/allocate_codex_task_ids.py reserve`; you MUST NOT derive, reuse, or renumber
-an ID, and re-pegging a task's lane needs explicit approval. Row format and full mechanics are in
-that file.
-
-At session end: update the live map, move any accumulated history to the companion archive, append
-the dated report, and commit docs with the code they describe. Move finished handoffs under
-`notes/handoffs/done/` only after the user answers the lane-finish questions.
+- Live cards live at `notes/C<ID>/index.org`. Each lane has `notes/<lane>/index.org`
+  (`SCHEDULING_SCHEMA: 1`), `notes/<lane>/archive-log.org`, and status symlinks under
+  `notes/<lane>/active/` (`STARTED`) and `notes/<lane>/next/` (`TODO`/`NEXT`/`WAITING`).
+  `DONE` and `CANCELLED` cards have no status symlink. Do not maintain a second status list.
+- Create tasks with `c --lane <lane> new "TITLE" --origin "REASON"` (or reserve blocks with
+  `c allocate`); never derive, reuse, or renumber an ID. Reservations commit automatically to
+  the orphan branch `_meta_c_state` (seeded from `notes/codex-task-id-allocations.json` at
+  `next_id: 1222`). Re-pegging a card's lane needs explicit approval.
+- Inspect work with `c --lane <lane> next`, `c <ID>`, `c show-full <ID>`, `c list`, `c stale`,
+  and `c lanes`. Change card state only with `c set <ID> started|next|todo|waiting|done|cancelled`
+  and task headings with `c todo FILE ID STATE`; stamp new Org headings with `c stamp FILE...`.
+  Never edit `TODO_STATE` or move `active/`/`next/` symlinks by hand.
+- Run `c check` before committing card or lane changes. When closing a card with
+  `c set <ID> done --note ...`, also review incidental observations for the lane's discovery
+  track (`notes/discovery-track-conventions.md`).
+- Legacy Markdown files (`notes/2026-07-07-codex-task-queue.md`,
+  `notes/2026-07-07-codex-task-queue-archive.md`, `notes/2026-09-05-queue-row-specifications.md`)
+  are frozen pre-cutover snapshots (2026-11-26). Existing `notes/handoffs/*.md` files remain in
+  place as lane reference context linked from each `notes/<lane>/index.org`. Move finished
+  handoffs under `notes/handoffs/done/` only after the user answers the lane-finish questions.
 
 ## Chat session reports
 

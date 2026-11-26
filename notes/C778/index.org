@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C778
+:LANE: ame-lu
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3888-7631-9fc0-ee5500f51efb
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C778 — build a replayable certificate bundle for the triply-even plateau: port the justified…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3888-7631-9fc0-ee54bd815aae
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED]=
+
+build a replayable certificate bundle for the triply-even plateau: port the justified Sidon bound into the recovered Fourier--Motzkin path as an independent cross-check, write a sweep driver over lengths 9--80, extract Farkas duals as standalone rational certificates so infeasibility is checkable without rerunning the simplex, and produce the manifest and independent replay → `notes/2026-08-01-c778-triply-even-plateau-certificates.md`, recovered inputs in `notes/2026-08-01-c778-strip-certificates/`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3888-7631-9fc0-ee531792c0c9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO build a replayable certificate bundle for the triply-even plateau: port the justified…
+:PROPERTIES:
+:ID: org:01a21a11-3888-7631-9fc0-ee527a80b237
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

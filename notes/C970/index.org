@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C970
+:LANE: reed-solomon
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-4184-71b5-88eb-b9884c3b89d0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C970 — package the classifier as the Projective Reed--Solomon Toolkit in the authoritative…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-4184-71b5-88eb-b9870e141b06
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; TOOLKIT/PAPER/EXPORT/EXTRACTION GATES GREEN; GF16/R11 EXHAUSTIVE RELEASE GATE AWAITS APPROVAL]=
+
+package the classifier as the Projective Reed--Solomon Toolkit in the authoritative software subtree: an independently buildable crate with local registries and licensing, an upgraded manuscript algorithm/theorem boundary, software checks and hashes in the supplement and release manifest, and a clean history-preserving extraction dry run → `notes/reed-solomon-tasks/c970-high-weight-grs-cosets-software-packaging.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-22-reed-solomon-deep-holes.md][2026-07-22-reed-solomon-deep-holes.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-4184-71b5-88eb-b98691116b4c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED package the classifier as the Projective Reed--Solomon Toolkit in the authoritative…
+:PROPERTIES:
+:ID: org:01a21a11-4184-71b5-88eb-b985438eb3f2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1078
+:LANE: relconic
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-41d5-7696-b8ee-9f9b3dcf9f1b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1078 — third paper on hyperplane sections and secant collisions of complete caps: hyperplane…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-41d5-7696-b8ee-9f9a58435e37
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; C1075 GREEN — TRIVIAL BOUND IS BEST PUBLISHED FOR `t_2(4,q)`, NO PRIOR HYPERPLANE-EXCESS OR DIVISIBILITY EXCLUSION LOCATED]=
+
+third paper on hyperplane sections and secant collisions of complete caps: hyperplane excess identity, secant–hyperplane moments, integer feasibility bounds on `T_ℓ`, `PG(4,q)` exclusions, degree-only countermodel, prescribed-hole variant; source memo `notes/2026-09-06-astra-cap-hyperplane-memo.md` → `notes/2026-09-06-c1078-secant-hyperplane-paper.md`
+
+- Lane handoff: [[file:../handoffs/2026-07-17-c210.md][2026-07-17-c210.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-41d5-7696-b8ee-9f994df09ecb
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO third paper on hyperplane sections and secant collisions of complete caps: hyperplane…
+:PROPERTIES:
+:ID: org:01a21a11-41d5-7696-b8ee-9f9827f116d2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

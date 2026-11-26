@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C815
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3b38-7273-ac1c-eab6485467fe
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C815 — formalize the triangle-moment/translation converse, nonzero-edge implication…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3b38-7273-ac1c-eab58e43b34e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[PAPER III ROUTE 2; AFTER C799 API HANDOFF; C809 FROZEN]=
+
+formalize the triangle-moment/translation converse, nonzero-edge implication $A^2=\lambda I$, scalar-sign pentagon classification, and five-balance-plus-one-orientation recognition packet; reuse C763/C799 declarations, hand the new API to C823, and leave manuscript promotion to C816 → `notes/clebsch-tasks/c815-four-shadow-lean-formalization.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3b38-7273-ac1c-eab44031c30e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO formalize the triangle-moment/translation converse, nonzero-edge implication…
+:PROPERTIES:
+:ID: org:01a21a11-3b38-7273-ac1c-eab38e742e8a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

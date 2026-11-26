@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C800
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3b29-7272-8022-348fbb1481ed
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C800 — formalize Paper III's general cross-block and closed-walk exchange identities and…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3b29-7272-8022-348e9df40bc9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[PAPER III ROUTE 4; AFTER C799/C815/C823 SOURCE FREEZES]=
+
+formalize Paper III's general cross-block and closed-walk exchange identities and retained cross-golden determinant bridge; reconcile every frozen Paper III formal map onto one Lean source closure; regenerate axiom reports and replay both formal gates before manuscript integration and standalone synchronization → `notes/clebsch-tasks/c800-paper-iii-operator-formal-release-closure.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3b29-7272-8022-348db2b002fb
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO formalize Paper III's general cross-block and closed-walk exchange identities and…
+:PROPERTIES:
+:ID: org:01a21a11-3b29-7272-8022-348caaa9ea63
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

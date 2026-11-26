@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C686
+:LANE: build-sys
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-395e-74ef-a8b1-e0dd56f8380a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C686 — materialize the fresh-history q16 certificate repository, move the final q16 aggregate…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-395e-74ef-a8b1-e0dcce5bbac5
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C287 ARCS CORE; Q16 COLD BUILD USER-GATED]=
+
+materialize the fresh-history q16 certificate repository, move the final q16 aggregate downstream of the human Arcs core, validate manifests/axioms/regeneration/clean replay, and pin it from the Arcs paper flake → `notes/2026-07-28-c685-c687-extraction-corrections.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-lean-build-system.md][2026-07-14-lean-build-system.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-395e-74ef-a8b1-e0db5d1e0584
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO materialize the fresh-history q16 certificate repository, move the final q16 aggregate…
+:PROPERTIES:
+:ID: org:01a21a11-395e-74ef-a8b1-e0da85c51bce
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

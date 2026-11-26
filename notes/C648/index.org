@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C648
+:LANE: relconic
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-41ee-742c-8310-77d65f71cd3e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C648 — develop the projective \(C_3^2\)-orbit chord calculus exposed by the q=19 residue…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-41ee-742c-8310-77d5d8bb3640
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; EV 1 — ABSTRACT HEISENBERG ORBIT CHORD CALCULUS]=
+
+develop the projective \(C_3^2\)-orbit chord calculus exposed by the q=19 residue, classify when one regular orbit can be the uncovered locus of another, and test a field-uniform collinearity-or-Heisenberg dichotomy without replacing the mechanism question by a larger unstructured census → `notes/2026-07-25-c648-heisenberg-orbit-chord-calculus.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-c210.md][2026-07-17-c210.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-41ee-742c-8310-77d4e0bbe250
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO develop the projective \(C_3^2\)-orbit chord calculus exposed by the q=19 residue…
+:PROPERTIES:
+:ID: org:01a21a11-41ee-742c-8310-77d3ab574fb0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

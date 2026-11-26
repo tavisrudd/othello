@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C739
+:LANE: golden
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3e15-7725-a86f-784618e229d5
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C739 — the marked tensor-diagram lift is rigid, the degeneracies form a strict scheme…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3e15-7725-a86f-78451ed542c0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[RESEARCH COMPLETE; PLACEMENT ABSORBED BY C742]=
+
+the marked tensor-diagram lift is rigid, the degeneracies form a strict scheme filtration, and the canonical (36\to6) return is proved; C742 owns its bounded post-C735 manuscript placement and framing → `notes/2026-07-31-c739-golden-cubic-lift-rigidity.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-31-golden-operator-paper.md][2026-07-31-golden-operator-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3e15-7725-a86f-7844d798604f
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING the marked tensor-diagram lift is rigid, the degeneracies form a strict scheme…
+:PROPERTIES:
+:ID: org:01a21a11-3e15-7725-a86f-78437c04e394
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

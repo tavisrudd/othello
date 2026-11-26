@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C949
+:LANE: relconic
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-41b9-707b-9890-a662325801cc
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C949 — prove the sharp asymptotics for the minimum size of complete (2q/3+1)-arcs
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-41b9-707b-9890-a661d2685d58
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; USER-REOPENED SHARPNESS]=
+
+prove the sharp asymptotics for the minimum size of complete `(2q/3+1)`-arcs. The lower bound, endpoint exclusion, bounded Redei state, and orbit-safe quadratic quotient gate are landed; open are the matching near-base construction and all-signature classification, with the highest EV in lifting local marked-root divisibility across slopes → `notes/2026-08-24-c949-sharp-higher-arc-asymptotics.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-c210.md][2026-07-17-c210.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-41b9-707b-9890-a660bad6b2f0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED prove the sharp asymptotics for the minimum size of complete (2q/3+1)-arcs
+:PROPERTIES:
+:ID: org:01a21a11-41b9-707b-9890-a65f7d3c6dfa
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

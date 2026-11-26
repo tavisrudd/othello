@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C366
+:LANE: crowns
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3f23-740a-b2ef-8e11d2d33e54
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C366 — compose C336, C337, and C364 into an end-to-end theorem from an unmarked layered code…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3f23-740a-b2ef-8e106fc8fa5e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; priority 1/5, near-free flagship upgrade]=
+
+compose C336, C337, and C364 into an end-to-end theorem from an unmarked layered code through intrinsic recovery to every-syndrome decoding, stopping if any unrecorded marking or oracle remains → `notes/2026-07-19-c366-c370-cross-finding-upgrades.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-crowns.md][2026-07-17-crowns.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3f23-740a-b2ef-8e0f8d5e19e8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO compose C336, C337, and C364 into an end-to-end theorem from an unmarked layered code…
+:PROPERTIES:
+:ID: org:01a21a11-3f23-740a-b2ef-8e0e6c8e459f
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

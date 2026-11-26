@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C978
+:LANE: cubic-threefolds
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3d20-70b2-979c-0ecb924e8784
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C978 — repair the exposition of papers/cubic-stabilization-m1/ while preserving the accepted…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3d20-70b2-979c-0eca1e2a017a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; FULL COLD READ ACCEPT, EXPORT VERIFIED]=
+
+repair the exposition of `papers/cubic-stabilization-m1/` while preserving the accepted claims, hypotheses, citations and formal-provenance interfaces; the full cold-read protocol accepts the manuscript and every PDF page, and copy edits are synchronized at `cf56c9b44`, standalone `c52be41`. Active by author instruction → `notes/cubic-threefolds-tasks/c978-cubic-m1-exposition-repairs.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3d20-70b2-979c-0ec95861ee20
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED repair the exposition of papers/cubic-stabilization-m1/ while preserving the accepted…
+:PROPERTIES:
+:ID: org:01a21a11-3d20-70b2-979c-0ec8ec164154
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

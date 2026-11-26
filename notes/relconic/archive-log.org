@@ -1,0 +1,16 @@
+#+title: relconic lane archive log
+
+* Completions
+:PROPERTIES:
+:ID: org:01a21a11-3824-75fe-beaf-2bfc7661b82a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+=c set <ID> done --note ...= appends one short dated completion entry here.
+* COMMENT meta
+:PROPERTIES:
+:LANE: relconic
+:KIND: lane-archive
+:ID: org:01a21a11-3824-75fe-beaf-2bfb0948b91a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C967
+:LANE: quantum-codes
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-414d-714c-96ae-affbd4b98b4a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C967 — build an exact jet-quotient quantum-code compiler for the odd-prime-power family…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-414d-714c-96ae-affa137dba35
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; STANDALONE COMPILER/RESEARCH GATE]=
+
+build an exact jet-quotient quantum-code compiler for the odd-prime-power family `[[q+1,2,(q-5,4)]]_q` with independently replayable distance certificates, certify the `q=11` and `q=13` specializations, and test whether the Schur-algebra structure yields a transversal non-Clifford logical phase; no manuscript assignment or novelty claim before a dedicated audit → `notes/quantum-codes-tasks/c967-jet-quotient-quantum-code-compiler.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-25-quantum-codes.md][2026-08-25-quantum-codes.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-414d-714c-96ae-aff975d214ee
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO build an exact jet-quotient quantum-code compiler for the odd-prime-power family…
+:PROPERTIES:
+:ID: org:01a21a11-414d-714c-96ae-aff8ab981c61
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

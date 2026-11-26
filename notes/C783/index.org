@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C783
+:LANE: ame-lu
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-38bd-709f-aedb-053f28adf25e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C783 — the surviving problem is the exact mixed-residue equal-phase CSS boundary: establish…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-38bd-709f-aedb-053e04131a89
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[IN PROGRESS; ORIGINAL ENUMERATOR ROUTE PRE-EMPTED]=
+
+the surviving problem is the exact mixed-residue equal-phase CSS boundary: establish C790's level-three Smith--Schur reduction, or retain all eight residue classes and decide whether the plateau survives → `notes/2026-08-01-c783-weighted-diagonal-boundary.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-38bd-709f-aedb-053d55d15798
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED the surviving problem is the exact mixed-residue equal-phase CSS boundary: establish…
+:PROPERTIES:
+:ID: org:01a21a11-38bd-709f-aedb-053c0f853b3b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

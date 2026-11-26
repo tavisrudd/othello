@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1102
+:LANE: clebsch
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3ab2-768e-ad77-b278cea7001b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1102 — standalone unnumbered companion note on strength-two trades, transversal cubic gates…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3ab2-768e-ad77-b27755dfb79b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; WRITING TASK; GATE 1 FORWARD-CITATION CLOSURE PASSED 2026-09-07 WITH APPROVED CROSSREF EXCEPTION; 12-PAGE DRAFT EXPORTED; BLIND COMPARISON AND AUTHOR PUBLICATION DECISION PENDING]=
+
+standalone unnumbered companion note on strength-two trades, transversal cubic gates, and the magic of the Clebsch codes (C1090 decision (b), category fixed by C1099 as a construction paper) → `notes/clebsch-tasks/c1102-cubic-phase-codes-companion-note.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3ab2-768e-ad77-b2766dad87a4
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED standalone unnumbered companion note on strength-two trades, transversal cubic gates…
+:PROPERTIES:
+:ID: org:01a21a11-3ab2-768e-ad77-b275d58dedc2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

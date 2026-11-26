@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C940
+:LANE: cubic-threefolds
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3cf7-755f-b979-4c0f0309df68
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C940 — split the strictly m=1 cubic-stabilization epilogue into a short unconditional…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3cf7-755f-b979-4c0eaf1264d7
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; EPILOGUE SPLIT]=
+
+split the strictly `m=1` cubic-stabilization epilogue into a short unconditional direct-QDM paper, a self-contained six-axis/nonstandard-`A_5` pencil paper, and a separately identified conditional framed-monodromy note; preserve the existing proof dependencies and formal provenance, add only verified corollaries/examples, and do not edit `papers/cubic-stabilization-irrationality/` → `notes/cubic-threefolds-tasks/c940-epilogue-three-way-split.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3cf7-755f-b979-4c0d5cd94124
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED split the strictly m=1 cubic-stabilization epilogue into a short unconditional…
+:PROPERTIES:
+:ID: org:01a21a11-3cf7-755f-b979-4c0c29ec2261
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

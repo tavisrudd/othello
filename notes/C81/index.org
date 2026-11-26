@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C81
+:LANE: cap
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3a45-7481-8572-3ba5f6396ffc
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C81 — characteristic-5/7 subfield descent gate → notes/2026-07-12-c81-subfield-descent-gate.md
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3a45-7481-8572-3ba4fbc3ce71
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[OPEN; independent]=
+
+characteristic-5/7 subfield descent gate → `notes/2026-07-12-c81-subfield-descent-gate.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3a45-7481-8572-3ba3980521a7
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO characteristic-5/7 subfield descent gate → notes/2026-07-12-c81-subfield-descent-gate.md
+:PROPERTIES:
+:ID: org:01a21a11-3a45-7481-8572-3ba2d79e93a7
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

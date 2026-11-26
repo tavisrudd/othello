@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C367
+:LANE: crowns
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3f31-7750-817f-bfb4d5df2df0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C367 — test whether C353's certified same-type/same-axis pair also shares any of C351's…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3f31-7750-817f-bfb359b5e770
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; priority 2/5, bounded exact compatibility test]=
+
+test whether C353's certified same-type/same-axis pair also shares any of C351's uncoloured residual graph, repair multigraph, or unmarked-code interfaces; a shared interface with unequal two-failure capacity is the target gem, while the exact negative closes the task → `notes/2026-07-19-c366-c370-cross-finding-upgrades.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-crowns.md][2026-07-17-crowns.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3f31-7750-817f-bfb2766278bb
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO test whether C353's certified same-type/same-axis pair also shares any of C351's…
+:PROPERTIES:
+:ID: org:01a21a11-3f31-7750-817f-bfb110bf9087
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

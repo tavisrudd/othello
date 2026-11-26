@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C913
+:LANE: cubic-threefolds
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3aec-7647-846a-2b84ed903a22
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C913 — revise the conditional cubic-stabilization paper after the fresh Fable referee report…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3aec-7647-846a-2b83b426f2be
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; C907 REFEREE REVISION]=
+
+revise the conditional cubic-stabilization paper after the fresh Fable referee report: first land local endpoint/frame, notation, counterexample-reference, verification, and source-robustness repairs; then separate gauged-admissibility from marked threshold compatibility, expand the orbit-cylinder and rank-one derived-clutching arguments, and require frozen-PDF derived/gauged-GW plus birational/quantum cold reads before re-export → `notes/cubic-threefolds-tasks/c913-cubic-stabilization-fable-revisions.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3aec-7647-846a-2b824957ced8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED revise the conditional cubic-stabilization paper after the fresh Fable referee report…
+:PROPERTIES:
+:ID: org:01a21a11-3aec-7647-846a-2b81020f8d69
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C520
+:LANE: cap
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3a1a-7613-8844-8a4ff4d23e29
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C520 — generalize the C496 q=11 coupling to all odd q: exhibit the incidence-live locus as a…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3a1a-7613-8844-8a4ec56ac1f3
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[GATED on C80; C496 successor; feeds C82]=
+
+generalize the C496 q=11 coupling to all odd q: exhibit the incidence-live locus as a bounded-degree algebraic family, test the resolvent-quadratic discriminant's square class against the depletion sequence, and try a Weil bound for uniform odd-q abundance; the resolvent half is testable now on frozen q=13/17/19 data → `notes/2026-07-23-c496-bihecke-two-sort-coupling.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3a1a-7613-8844-8a4d896dd5cb
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING generalize the C496 q=11 coupling to all odd q: exhibit the incidence-live locus as a…
+:PROPERTIES:
+:ID: org:01a21a11-3a1a-7613-8844-8a4c5235d1f9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

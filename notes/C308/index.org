@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C308
+:LANE: dihedral
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3ff7-731c-9963-836534610c08
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C308 — scholarly apparatus and trust boundary: apply C261 R1–R5; finish citations, novelty…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3ff7-731c-9963-836424bd7974
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; after C307, C264 phase 3/6]=
+
+scholarly apparatus and trust boundary: apply C261 R1–R5; finish citations, novelty calibration, provenance, evidence/replay map, Lean adequacy statement, and exact title/abstract exclusions → `notes/2026-07-17-c264-dihedral-latex-adversarial-review.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-dihedral-paper.md][2026-07-17-dihedral-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3ff7-731c-9963-836335cb164c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO scholarly apparatus and trust boundary: apply C261 R1–R5; finish citations, novelty…
+:PROPERTIES:
+:ID: org:01a21a11-3ff7-731c-9963-8362ce86aa3b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

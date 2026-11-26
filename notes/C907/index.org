@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C907
+:LANE: cubic-threefolds
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3dc1-75d7-b24a-c744eab54ed3
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C907 — Gold reduces to a minimal nilpotent K[N] packet on the whole generalized zeta_6…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3dc1-75d7-b24a-c74341887dd2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; SILVER `X x P^1` CLOSED; GOLD `m=2` OPEN; PLATINUM ALL-`m` OPEN]=
+
+Gold reduces to a minimal nilpotent `K[N]` packet on the whole generalized `zeta_6` sector, and one exact localizing, Orlov-additive, derived-Gysin `Phi_6` packet functor vanishing on all low-dimensional supports would prove `m=2` by relative factorization; the mechanism does not naively extend to Platinum. No Paper V or Lean promotion → `notes/cubic-threefolds-tasks/c907-quantum-monodromy-stabilization.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3dc1-75d7-b24a-c742d98523fe
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED Gold reduces to a minimal nilpotent K[N] packet on the whole generalized zeta_6…
+:PROPERTIES:
+:ID: org:01a21a11-3dc0-76fd-a832-6d1c65cba1b8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

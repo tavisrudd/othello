@@ -1,4 +1,12 @@
-# Codex task queue — live registry
+# Codex task queue — frozen legacy snapshot (cut over 2026-11-26)
+
+> **FROZEN HISTORICAL SNAPSHOT (2026-11-26). DO NOT EDIT.**
+> Live task tracking and ID allocation moved to Org cards managed by `c`
+> (`notes/<lane>/index.org`, `notes/C<ID>/index.org`, and `_meta_c_state`).
+> All 171 open rows below were migrated into live `notes/C<ID>/index.org` cards by
+> `notes/migration/migrate_to_cards.py`. Use `c next`, `c <ID>`, `c new`, `c set`,
+> and `c check` for all live task work. This file, `2026-07-07-codex-task-queue-archive.md`,
+> and `2026-09-05-queue-row-specifications.md` are retained as read-only historical references.
 
 > **LIVE MAP ONLY. DO NOT APPEND RESULTS, SESSION LOGS, REVIEW TRANSCRIPTS, OR
 > SUPERSEDED PLANS HERE.** A task row is one line. Put full task bodies and completed work in

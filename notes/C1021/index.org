@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1021
+:LANE: gem-mining
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-4087-7378-a29d-1b4ee1bcf2bd
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1021 — healthy-arc census over prime-power fields q=9,25,27,49,81,121,125,169,243, unblocked…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-4087-7378-a29d-1b4db9c7c708
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; USER-DIRECTED 2026-08-31; RUNS AFTER C1020 AND C159]=
+
+healthy-arc census over prime-power fields q=9,25,27,49,81,121,125,169,243, unblocked by the core's generic `GF(p^h)` layer; complete census so a miss is a theorem upgrading the uniqueness statement from primes ≤ 37 to all odd q ≤ N; Dye 1988 gate stands on anything asserted about q=9 geometry → report `notes/2026-08-31-c1021-prime-power-healthy-arcs.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-gem-mining.md][2026-07-14-gem-mining.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-4087-7378-a29d-1b4cc312ee45
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO healthy-arc census over prime-power fields q=9,25,27,49,81,121,125,169,243, unblocked…
+:PROPERTIES:
+:ID: org:01a21a11-4087-7378-a29d-1b4b067a27ba
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C204
+:LANE: cubic
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3fcd-7022-85cf-7a16f426e3d9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C204 — N1 graph recognition/coherent-configuration gate →…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3fcd-7022-85cf-7a15d7443924
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED]=
+
+N1 graph recognition/coherent-configuration gate → `notes/2026-07-15-expert-questions-upgrade-portfolio.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-twisted-cubic-transversal-spectrum.md][2026-07-13-twisted-cubic-transversal-spectrum.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3fcd-7022-85cf-7a14adef86ff
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO N1 graph recognition/coherent-configuration gate →…
+:PROPERTIES:
+:ID: org:01a21a11-3fcd-7022-85cf-7a135bf045b0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

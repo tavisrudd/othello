@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C82
+:LANE: cap
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3a0b-7182-831b-0f599c94ae8b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C82 — orbital counting for the exact packet C80 produces; C520 offers a Weil-bound route →…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3a0b-7182-831b-0f5818a98e80
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[GATED on C80]=
+
+orbital counting for the exact packet C80 produces; C520 offers a Weil-bound route → `notes/2026-07-12-c82-orbital-counting.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3a0b-7182-831b-0f5731c2a5a5
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING orbital counting for the exact packet C80 produces; C520 offers a Weil-bound route →…
+:PROPERTIES:
+:ID: org:01a21a11-3a0b-7182-831b-0f5655c54aa6
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C903
+:LANE: clebsch
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3b0c-709c-9a23-045e41994628
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C903 — land the author-selected title *Clebsch: Rigidity from Sparse Shadows*, correct…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3b0c-709c-9a23-045df87c2f59
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; FIVE-PAPER SERIES IDENTITY]=
+
+land the author-selected title *Clebsch: Rigidity from Sparse Shadows*, correct current four-paper routing and public surfaces to five numbered papers, then settle and apply the five-clause epigraph, final series diagram, and series blurb without rewriting dated historical records → `notes/clebsch-tasks/c903-clebsch-series-identity.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3b0c-709c-9a23-045c887ff78c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED land the author-selected title *Clebsch: Rigidity from Sparse Shadows*, correct…
+:PROPERTIES:
+:ID: org:01a21a11-3b0c-709c-9a23-045b71020bb7
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

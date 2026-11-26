@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1013
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3ac0-77d7-a9e0-f705ad1934bd
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1013 — deepen the Wronskian-norm level of the Gram--discriminant hierarchy: identify the…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3ac0-77d7-a9e0-f7048ec8f636
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; MATH/LITERATURE/USES; CLASSICAL MECHANISM LEVEL; NO MANUSCRIPT OR ERGODIS SOURCE EDITS]=
+
+deepen the Wronskian-norm level of the Gram--discriminant hierarchy: identify the residual invariants through explicit plethysm/transvectant decompositions, fix the modular radicals and characteristic range, and extract uses in invariant theory, evaluation codes, and configuration moduli → `notes/clebsch-tasks/c1013-gram-discriminant-invariant-hierarchy.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3ac0-77d7-a9e0-f7032ecd581c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO deepen the Wronskian-norm level of the Gram--discriminant hierarchy: identify the…
+:PROPERTIES:
+:ID: org:01a21a11-3ac0-77d7-a9e0-f702b70b9729
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

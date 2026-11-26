@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C795
+:LANE: ame-lu
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-386c-71bb-9704-598f0a98eace
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C795 — restate the region result with uniformity order as the parameter, adopt C786's…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-386c-71bb-9704-598e8c338b8b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; MANUSCRIPT CORRECTNESS, AHEAD OF THE COLD READ]=
+
+restate the region result with uniformity order as the parameter, adopt C786's closed-form threshold and C796's budget-free stability estimate, and promote the uniform defect-separation corollary; close the quantitative-axes trust gap and red-team the reparameterization first, since it reverses an adopted conclusion → `notes/2026-08-01-c795-region-scope-and-explicit-threshold-adoption.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-386c-71bb-9704-598d2d95b486
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO restate the region result with uniformity order as the parameter, adopt C786's…
+:PROPERTIES:
+:ID: org:01a21a11-386c-71bb-9704-598c8a50ec1e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

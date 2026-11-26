@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C880
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3b97-7387-b123-ead90a0d8b72
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C880 — determine the query complexity of aligned-design reconstruction: decide whether seven…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3b97-7387-b123-ead836957d00
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; MATH AND COMPUTATION ONLY; NO MANUSCRIPT EDITS]=
+
+determine the query complexity of aligned-design reconstruction: decide whether seven points is the sharp hypothesis, compute the exact minimum alignment tests at seven and eight points against $3n^2-23n+45$, audit the five neighbouring literatures for pre-emption, and hand C816 wording for whatever survives → `notes/clebsch-tasks/c880-aligned-query-complexity.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3b97-7387-b123-ead7dc1fe15e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO determine the query complexity of aligned-design reconstruction: decide whether seven…
+:PROPERTIES:
+:ID: org:01a21a11-3b97-7387-b123-ead6bd70dcae
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

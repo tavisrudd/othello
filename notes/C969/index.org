@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C969
+:LANE: reed-solomon
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-4176-7376-943a-997c39e5829d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C969 — build an exact structural PRS deep-hole classifier and decoder for redundancies 5…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-4176-7376-943a-997b337298ba
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; TRUTH/ACTION SCHEMAS, EXACT LOCATOR CORE, SEMILINEAR FALLBACK, AND FROZEN R5--R7 ADAPTERS GREEN; FAST TERMINAL SOLVER AND UNIFORM ADAPTERS OPEN; ABSORBS C607/C608]=
+
+build an exact structural PRS deep-hole classifier and decoder for redundancies `5` through `10`: exact distance and nearest word from a projective syndrome, deepness decision, family and semilinear-orbit identification, a canonical representative with transporter, and a replayable obstruction to every closer codeword → `notes/reed-solomon-tasks/c969-structural-prs-deep-hole-classifier.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-22-reed-solomon-deep-holes.md][2026-07-22-reed-solomon-deep-holes.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-4176-7376-943a-997a5583d195
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED build an exact structural PRS deep-hole classifier and decoder for redundancies 5…
+:PROPERTIES:
+:ID: org:01a21a11-4176-7376-943a-9979f7e7afa2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

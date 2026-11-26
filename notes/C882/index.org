@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C882
+:LANE: reed-solomon
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-415c-7696-9b41-f1249cc04d9e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C882 — settle whether a split-free redundancy-five direction gives a one-column MDS…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-415c-7696-9b41-f1231b0906ad
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[CORRECTION COMPLETE 2026-08-07; PUBLICATION RIDES WITH THE VERSION 2 RELEASE, WHICH SUPERSEDES VERSION 1]=
+
+settle whether a split-free redundancy-five direction gives a one-column MDS extension, given Kaipa's stated boundary at covering radius \(n-k-1\) and Dür's completeness equivalence, and determine what survives of the \(1116\) \([10,5,6]_8\) extensions and their AME/quantum consequences → `notes/reed-solomon-tasks/c882-mds-extension-boundary.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-22-reed-solomon-deep-holes.md][2026-07-22-reed-solomon-deep-holes.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-415c-7696-9b41-f1222c4f31ab
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING settle whether a split-free redundancy-five direction gives a one-column MDS…
+:PROPERTIES:
+:ID: org:01a21a11-415c-7696-9b41-f12194443a25
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

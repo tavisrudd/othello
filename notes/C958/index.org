@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C958
+:LANE: cubic-threefolds
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3d39-7182-909a-bdc1486214e8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C958 — compute, simplify, and independently certify explicit forward and inverse birational…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3d39-7182-909a-bdc0555e418c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; EXPLICIT LEVEL-TWO PARAMETRIZATIONS]=
+
+compute, simplify, and independently certify explicit forward and inverse birational maps for `X_1 x P2` and `X_3 x P2` from C956's signed-minor tangent-section construction; record domains and denominator loci, assess whether the formulas belong in the paper or a companion artifact, and make no complexity claim without a proved bound → `notes/cubic-threefolds-tasks/c958-explicit-level-two-parametrizations.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3d39-7182-909a-bdbf12657377
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO compute, simplify, and independently certify explicit forward and inverse birational…
+:PROPERTIES:
+:ID: org:01a21a11-3d39-7182-909a-bdbe3a668de8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

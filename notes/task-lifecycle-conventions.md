@@ -1,44 +1,54 @@
-# Task lifecycle: completion and ID allocation
+# Task lifecycle: Org cards (`c`) and ID allocation
 
-CLAUDE.md keeps the always-on invariants (the live queue carries no completed rows; archive-first;
-allocate IDs only via the reserve script; re-pegging needs approval). This file holds the mechanics.
+This repository tracks work as project-local Org cards managed by the `c` CLI
+(shared contract: `~/src/agentic-workflow/ORG-CARDS.org`). Each live task lives
+at `notes/C<ID>/index.org` and belongs to one lane under `notes/<lane>/`.
+
+## Creating and allocating tasks
+
+- Create tasks with `c --lane <lane> new "TITLE" --origin "REASON"`. Never pick
+  or reuse an ID by hand.
+- IDs are allocated monotonically from the orphan Git branch `_meta_c_state`
+  (seeded from `notes/codex-task-id-allocations.json` with `next_id: 1222`).
+  `c new` commits the reservation to `_meta_c_state` automatically and leaves
+  the card uncommitted so you can fill in Context, Scope and gate before dispatch.
+- Use `c allocate` only when reserving a contiguous block of IDs without yet
+  creating card files. Inspect allocator state with `c allocator check`.
+- Do not use the retired `notes/scripts/allocate_codex_task_ids.py` script or
+  edit the frozen `notes/2026-07-07-codex-task-queue.md` file.
+
+## Working and transitioning cards
+
+- Inspect open work with `c --lane <lane> next` (or `c next` across lanes) and
+  read a card with `c <ID>` (bounded packet) or `c show-full <ID>`.
+- Change card lifecycle state only with `c set <ID> started|next|todo|waiting|done|cancelled`.
+  Never edit `TODO_STATE` or move `notes/<lane>/active/` or `next/` symlinks by hand.
+- Change content task headings with `c todo notes/C<ID>/index.org org:HEADING-ID STATE`.
+- Stamp new Org headings with `c stamp FILE...` to populate missing `ID` and `ADDED`
+  properties. Provenance is inferred automatically from the harness; never invent
+  session, model, effort, or agent metadata.
+- Card-owned scheduling (`SCHEDULING_SCHEMA: 1`): manage priority, prerequisites,
+  and groups with `c <ID> priority`, `c <ID> deps`, and `c <ID> groups`.
 
 ## Completing a task
 
-The live task queue is an allocation/open-work index, not a completion ledger: it MUST contain no
-`[REPORTED ...]` rows and no other completed-task rows. When a task completes, do all of the
-following in the same coherent commit:
+When a card's acceptance gate is met:
 
-1. append its completed row to `notes/2026-07-07-codex-task-queue-archive.md`;
-2. verify that its `C<id>` occurs there exactly once;
-3. delete its row from `notes/2026-07-07-codex-task-queue.md`;
-4. update the owning lane's handoff; and
-5. before sending the user-facing completion report, review the work just closed against the
-   discovery-track discriminator and append any genuinely incidental observations or musings to the
-   lane's companion log. Do not manufacture an entry when there was none; retain the handoff's
-   one-line companion link either way.
+1. Mark completed task headings with `c todo` and close any open clock (`c clock-out`).
+2. Record evidence and outcomes under the owning card (or a linked
+   `notes/C<ID>/report--<slug>.org` for substantial write-ups).
+3. Close the card with `c set <ID> done --note "Brief result or commit reference"`.
+   This removes its lane status symlink and appends a dated entry to
+   `notes/<lane>/archive-log.org`.
+4. Review the closed work against `notes/discovery-track-conventions.md` and
+   append any genuinely incidental observation to the lane's discovery-track log.
+5. Run `c check` and commit explicit paths with the `C<ID>` in the commit message.
 
-Archive first: if the completed row is not yet present in the companion archive, that is a blocker to
-deleting it, not a reason to leave `[REPORTED]` history in the live queue. Never transition a live
-queue row to `[REPORTED]`, even temporarily.
+## Legacy snapshots
 
-## Allocating IDs
-
-Every task uses the global monotonic `CNN` sequence. Allocate one ID or a contiguous block only by
-running `python3 notes/scripts/allocate_codex_task_ids.py reserve` from the repository root with
-`--count N`, `--lane <alias>`, and `--purpose '<bounded purpose>'`. Use only the returned IDs and
-immediately commit the updated allocation ledger before dispatching or using them in queue rows.
-Never derive IDs from repository text, treat `peek` as an allocation, reuse or renumber an ID, or use
-`notes/scripts/next_codex_task_id.py` for anything except auditing. Examples must use `C<id>`, never
-a concrete unallocated number.
-
-## Task rows
-
-Every task row carries exactly one lane peg at allocation:
-
-```markdown
-- **C<id> `[clebsch]` [QUEUED]** — one-line description → report path
-```
-
-Section placement is presentation; the peg is authoritative. Re-pegging is a lane switch and needs
-explicit approval.
+`notes/2026-07-07-codex-task-queue.md`, `notes/2026-07-07-codex-task-queue-archive.md`,
+and `notes/2026-09-05-queue-row-specifications.md` are frozen pre-cutover
+snapshots (2026-11-26). Query them only with bounded exact-ID lookups when
+historical provenance is needed; never read them in full. Existing
+`notes/handoffs/*.md` files remain in place as lane reference context linked from
+each `notes/<lane>/index.org`.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C80
+:LANE: cap
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-39f9-73ad-b1f9-97a0e52871ae
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C80 — the live crown is a projectively natural Hall rematching from genuinely new defects…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-39f9-73ad-b1f9-979ff0f1606b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; HIGHEST-EV SPINE; next step = prove global consumed-label Hall surplus and strict support descent, or extract the first support-deficit set]=
+
+the live crown is a projectively natural Hall rematching from genuinely new defects onto all consumed ancestral labels with strict support descent, then opponent-complete entry; the local causal-label crown is closed-negative at q11 and C82 stays gated → `notes/2026-07-29-c80-causal-one-to-many.md`, `notes/2026-07-25-c80-status-ledger.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-39f9-73ad-b1f9-979ed124586a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED the live crown is a projectively natural Hall rematching from genuinely new defects…
+:PROPERTIES:
+:ID: org:01a21a11-39f9-73ad-b1f9-979d3a070f23
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

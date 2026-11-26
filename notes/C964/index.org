@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C964
+:LANE: complete-ports
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3e23-74b7-b450-f4f1c23c4014
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C964 — build the Frobenius-invariant ten-arc orbit-replacement graph as a functional-repair…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3e23-74b7-b450-f4f0e88c8b3e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C962; PRIVATE CODE AND MATHEMATICS]=
+
+build the Frobenius-invariant ten-arc orbit-replacement graph as a functional-repair state space and settle its connectivity, diameter/expansion, and Hall guarantees against functional-repair and MDS-conversion SOTA; no manuscript, mirror, or export edits → `notes/2026-08-25-c964-orbit-replacement-functional-repair.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-complete-ports-paper.md][2026-07-17-complete-ports-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3e22-722c-b0d3-200b8ed394ee
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO build the Frobenius-invariant ten-arc orbit-replacement graph as a functional-repair…
+:PROPERTIES:
+:ID: org:01a21a11-3e22-722c-b0d3-200ac9b738a3
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

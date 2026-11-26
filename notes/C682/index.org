@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C682
+:LANE: clebsch
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3cd1-7602-8dca-1a5f4f118024
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C682 — explore the rational \(5J_0\) incidence torsor, golden fibre, Clebsch/Petersen…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3cd1-7602-8dca-1a5ec64d0808
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[IN PROGRESS — McKAY CORNER CLASSIFICATION COMPLETE]=
+
+explore the rational \(5J_0\) incidence torsor, golden fibre, Clebsch/Petersen modules, and harmonic realization for Gold and Platinum structure; the signed block-Wronskian endpoint package identifies the graded path corner with the local-return algebra in every degree except an exact degree-\(22\) failure. Completion or selection of a parked branch is the user's decision → `notes/clebsch-tasks/c682-hitchin-structural-exploration.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3cd1-7602-8dca-1a5d99f1a7ff
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED explore the rational \(5J_0\) incidence torsor, golden fibre, Clebsch/Petersen…
+:PROPERTIES:
+:ID: org:01a21a11-3cd1-7602-8dca-1a5cfdaf1d25
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,16 @@
+#+title: crowns lane archive log
+
+* Completions
+:PROPERTIES:
+:ID: org:01a21a11-35f0-7125-bedd-92c4df6c54d6
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+=c set <ID> done --note ...= appends one short dated completion entry here.
+* COMMENT meta
+:PROPERTIES:
+:LANE: crowns
+:KIND: lane-archive
+:ID: org:01a21a11-35f0-7125-bedd-92c3d91ffb11
+:ADDED: [2026-11-26 Thu 15:54]
+:END:

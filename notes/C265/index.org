@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C265
+:LANE: nofil
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-40fe-725c-8677-d63ded4bc8a2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C265 — write the projective mirror-outcomes section into notes/paper-sumfree-capgame/main.tex…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-40fe-725c-8677-d63c69896172
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED]=
+
+write the projective mirror-outcomes section into `notes/paper-sumfree-capgame/main.tex` per ruling D1 (FOLD): integrate the Lean-proved mirror⇒P projective theorems (PG(n,2), elliptic Q⁻, even-q planes, hyperbolic quadrics), retire the manuscript's "projective case open" framing, and clear the DRAFT flags and placeholder title/author block → `notes/2026-07-17-c265-nofil-projective-section.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-nofil-paper.md][2026-07-17-nofil-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-40fe-725c-8677-d63b4ee82ccc
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO write the projective mirror-outcomes section into notes/paper-sumfree-capgame/main.tex…
+:PROPERTIES:
+:ID: org:01a21a11-40fe-725c-8677-d63a30e9ce82
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

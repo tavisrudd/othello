@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C900
+:LANE: relconic
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-41c7-71e2-a99f-4dd46dcca994
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C900 — run independent persona cold reads of the Arcs paper's human proofs and exposition…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-41c7-71e2-a99f-4dd3c2808ae0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; ROUND 1 HUMAN-PROOF/EXPOSITION GREEN; REVIEW/FIX/SEALED-RE-REVIEW LOOP REMAINS OPEN; DOSSIER QUARANTINED]=
+
+run independent persona cold reads of the Arcs paper's human proofs and exposition from isolated packets, freeze and synthesize the reports, implement accepted fixes, and repeat context-clean reviews, keeping the reviewer dossier out of ordinary routing → `notes/2026-08-09-c900-arcs-paper-reviewer-dossier.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-c210.md][2026-07-17-c210.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-41c7-71e2-a99f-4dd2073787cb
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED run independent persona cold reads of the Arcs paper's human proofs and exposition…
+:PROPERTIES:
+:ID: org:01a21a11-41c7-71e2-a99f-4dd13d76e4db
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

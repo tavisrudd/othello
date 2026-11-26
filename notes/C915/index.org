@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C915
+:LANE: reed-solomon
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-4168-73b6-a6e5-788fdadb970e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C915 — apply the external referee correction package for the beyond-redundancy-four PRS…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-4168-73b6-a6e5-788e5d45dd13
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; ALL SIX EDITS APPLIED AND CHECKLIST GREEN 2026-08-16; INDEPENDENT DEPENDENCY, HOSTILE-R10, AND PRIMARY-SOURCE AUDITS OPEN]=
+
+apply the external referee correction package for the beyond-redundancy-four PRS Version 2 draft in its mandated order, then run the build, logic and source checklists and the five closing audits, honouring the primary-source guardrails on claims that must not be "corrected" → input spec `notes/reed-solomon-tasks/c915-v2-referee-correction-input.md`, report `notes/reed-solomon-tasks/c915-v2-referee-corrections.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-22-reed-solomon-deep-holes.md][2026-07-22-reed-solomon-deep-holes.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-4168-73b6-a6e5-788df90179ee
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED apply the external referee correction package for the beyond-redundancy-four PRS…
+:PROPERTIES:
+:ID: org:01a21a11-4168-73b6-a6e5-788ce596293e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

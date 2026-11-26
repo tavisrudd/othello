@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C857
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3c93-70fe-a466-a2cf01c5f258
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C857 — close every gap in the Paper IV Lean audit against the Lean guide, the style guide…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3c93-70fe-a466-a2cedb8ffe26
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C834; COMPLETE PAPER IV LEAN STANDARDS CLOSURE BEFORE C761]=
+
+close every gap in the Paper IV Lean audit against the Lean guide, the style guide, and the reproducibility conventions: manuscript reconciliation, forbidden-trust elimination, a frozen rejecting axiom transcript and release verifier, doc repairs, classical-input pinpointing, and a validated clean public checkout → `notes/clebsch-tasks/c857-paper-iv-lean-standards-closure.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3c93-70fe-a466-a2cd5b0d793e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO close every gap in the Paper IV Lean audit against the Lean guide, the style guide…
+:PROPERTIES:
+:ID: org:01a21a11-3c93-70fe-a466-a2cc35c170d1
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

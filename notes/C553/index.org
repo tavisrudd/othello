@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C553
+:LANE: cap
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-39ec-7590-bd24-7a5ff1c8be09
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C553 — build the first-tag target transformation without editing private-monorepo Lean…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-39ec-7590-bd24-7a5e7b69e692
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[IN PROGRESS; 2026-07-26 target-only boundary approved; C287 dependency; A1/B1 APPROVED]=
+
+build the first-tag target transformation without editing private-monorepo Lean source: rewrite the 17 first-tag modules for referee-facing prose, omit two modules from the target, migrate consumers to the canonical `GridGame`/`ExtensionCount` APIs, and pass the docstring gate → `notes/2026-07-24-c287-source-owner-rewrite-packet.md`, `notes/2026-07-26-c287-paper-intake-refresh.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-39ec-7590-bd24-7a5d835be3c8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED build the first-tag target transformation without editing private-monorepo Lean…
+:PROPERTIES:
+:ID: org:01a21a11-39ec-7590-bd24-7a5c5e5bf931
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

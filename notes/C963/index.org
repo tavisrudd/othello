@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C963
+:LANE: cubic-threefolds
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3d47-75f4-a9b5-7076eb891bd2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C963 — turn C958's accepted ground-field maps into a reusable exact workbench emitting…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3d47-75f4-a9b5-7075576b79e8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C958; PROOF-PRODUCING STABLE-RATIONALITY WORKBENCH]=
+
+turn C958's accepted ground-field maps into a reusable exact workbench emitting compact straight-line programs, localized forward and inverse certificates, exceptional-locus data, and measured degree/height profiles, without claiming uniform complexity or a general rationality decision procedure → `notes/cubic-threefolds-tasks/c963-stable-rationality-workbench.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3d47-75f4-a9b5-7074ffe1c445
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO turn C958's accepted ground-field maps into a reusable exact workbench emitting…
+:PROPERTIES:
+:ID: org:01a21a11-3d47-75f4-a9b5-707350d360ba
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

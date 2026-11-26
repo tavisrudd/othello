@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C699
+:LANE: build-sys
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-39a2-76a7-8331-8486b9dba0d4
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C699 — update the Clebsch q11 certificate package to C698's immutable finitegeom revision and…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-39a2-76a7-8331-84859ab3d99c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C698]=
+
+update the Clebsch q11 certificate package to C698's immutable `finitegeom` revision and prove that its actual support/deep-hole continuation data reconstruct the signed two-graph and golden operator → `notes/build-sys-tasks/c699-paper-i-q11-orientation-bridge.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-lean-build-system.md][2026-07-14-lean-build-system.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-39a2-76a7-8331-84849eb5b1c1
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO update the Clebsch q11 certificate package to C698's immutable finitegeom revision and…
+:PROPERTIES:
+:ID: org:01a21a11-39a1-7759-add9-d8dbb3e94fd2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

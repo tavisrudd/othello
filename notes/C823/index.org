@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C823
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3b79-7404-88bc-3eab2f15769c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C823 — formalize aligned-certificate polarization, edge-toggle distance and parity, the…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3b79-7404-88bc-3eaa02bde3db
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[PAPER III ROUTE 3; AFTER C815; C799/C822 FROZEN]=
+
+formalize aligned-certificate polarization, edge-toggle distance and parity, the seven-point bowtie obstruction, conference pair balance, factorial-moment recurrence, and C822's final local-count compression; extend the shared C799/C815 Paper III API and hand the combined source closure to C800 → `notes/clebsch-tasks/c823-aligned-certificate-robustness-lean.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3b79-7404-88bc-3ea90e5d0e1d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO formalize aligned-certificate polarization, edge-toggle distance and parity, the…
+:PROPERTIES:
+:ID: org:01a21a11-3b79-7404-88bc-3ea816501af8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C986
+:LANE: ame-lu
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-385d-7424-a893-7b83cfb1f3d6
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C986 — develop C982's torus/Borel/full-SL_2 projection theorem into a standalone…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-385d-7424-a893-7b82530a9d18
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; CSS BOREL CLASSIFICATION AND REALIZABILITY]=
+
+develop C982's torus/Borel/full-`SL_2` projection theorem into a standalone classification package: classify coordinatewise Clifford stabilizers of pure CSS states, construct nontrivial Borel families, give a recognition algorithm, and audit novelty; stop at an outlook result if no realizability layer emerges → `notes/2026-08-27-c986-css-borel-classification.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-385d-7424-a893-7b817d70eb44
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO develop C982's torus/Borel/full-SL_2 projection theorem into a standalone…
+:PROPERTIES:
+:ID: org:01a21a11-385d-7424-a893-7b80c18d8f88
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

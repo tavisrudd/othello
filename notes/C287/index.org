@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C287
+:LANE: build-sys
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3944-7563-bfda-ea0b751a6d9c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C287 — export a reviewer-scale human union into ~/src/lean/finitegeom under the…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3944-7563-bfda-ea0a2f5afe6a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[IN PROGRESS; C553/four facts block first tag; PRS, AME--LU, and Clebsch later intakes registered]=
+
+export a reviewer-scale human union into `~/src/lean/finitegeom` under the 100-file/25k-line first-tag gate, keep heavyweight Q16, Q25, and ProjectiveCap Q11/Q13 generated closures in separate opt-in one-way-dependent certificate packages, validate public gates, and prove guarded artifact restore semantics → `notes/2026-07-17-c287-shared-lean-extraction-plan.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-lean-build-system.md][2026-07-14-lean-build-system.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3943-703b-bbce-a765cdadd94a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED export a reviewer-scale human union into ~/src/lean/finitegeom under the…
+:PROPERTIES:
+:ID: org:01a21a11-3943-703b-bbce-a7648f97adb1
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C790
+:LANE: ame-lu
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-387a-770f-bafb-8e6e4fe96bfa
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C790 — prove or refute that the Smith normal form of a binary code's lift lattice is exactly…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-387a-770f-bafb-8e6d87c36727
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; would restructure the diagonal programme's core]=
+
+prove or refute that the Smith normal form of a binary code's lift lattice is exactly its Schur filtration, which would make the diagonal note's classification and Schur-cube rigidity theorems one theorem; bounded prior-art check first, then a brute-force recheck of the Schur codimensions → `notes/2026-08-01-c790-smith-schur-filtration.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-387a-770f-bafb-8e6cb6a02b35
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO prove or refute that the Smith normal form of a binary code's lift lattice is exactly…
+:PROPERTIES:
+:ID: org:01a21a11-387a-770f-bafb-8e6bb4a6b5a0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C344
+:LANE: crowns
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3f86-7426-a6da-fa9d4ef0e245
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C344 — test C294/C333 four-involution configurations for a genuinely new rank-four…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3f86-7426-a6da-fa9c8c70f1d9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[GATED; EV17/HIGH-RISK literature plus small-field test]=
+
+test C294/C333 four-involution configurations for a genuinely new rank-four non-polytopal hypertope or maniplex, proceeding beyond `q=7,11,23` only after exact intersection-property success and closure against rank-four `PSL₂/PGL₂` literature → `notes/2026-07-18-c336-c348-arc-code-crowns-portfolio.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-crowns.md][2026-07-17-crowns.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3f86-7426-a6da-fa9bfe35fc0b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING test C294/C333 four-involution configurations for a genuinely new rank-four…
+:PROPERTIES:
+:ID: org:01a21a11-3f86-7426-a6da-fa9ae10537cd
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

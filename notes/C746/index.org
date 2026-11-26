@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C746
+:LANE: clebsch
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3ca3-74fb-b94c-7437ffe2a026
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C746 — the sheet-sign kernel now forces both outer parities into the quadratic module, and…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3ca3-74fb-b94c-7436fc9073da
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[COMPLETE; PAPER II HUMAN PROOF 1/4]=
+
+the sheet-sign kernel now forces both outer parities into the quadratic module, and the canonical contraction reduces either parity to square-socle occurrence or a split pullback; the false \(\lambda>1\) PIM inference is removed → `notes/2026-07-31-c746-paper-ii-projective-trade-reduction.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3ca3-74fb-b94c-743569bc58cf
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING the sheet-sign kernel now forces both outer parities into the quadratic module, and…
+:PROPERTIES:
+:ID: org:01a21a11-3ca3-74fb-b94c-74347a56aced
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

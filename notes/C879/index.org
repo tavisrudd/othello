@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C879
+:LANE: build-sys
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3987-7435-9b4f-e6611fdeca6a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C879 — establish explicit paper/shared Lean source boundaries, generate ownership and…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3987-7435-9b4f-e6607e9ceeed
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C864; DESIGN GATE BEFORE SOURCE MOVES]=
+
+establish explicit paper/shared Lean source boundaries, generate ownership and reverse-dependency manifests, red-team extraction order and import firewalls, and define the clean-replay acceptance gate for progressively extracting paper-specific source → `notes/2026-08-06-c879-finitegeom-paper-extraction-plan.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-lean-build-system.md][2026-07-14-lean-build-system.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3987-7435-9b4f-e65f43eaf975
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO establish explicit paper/shared Lean source boundaries, generate ownership and…
+:PROPERTIES:
+:ID: org:01a21a11-3987-7435-9b4f-e65e4627a4b3
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

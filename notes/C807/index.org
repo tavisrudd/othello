@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C807
+:LANE: ame-lu
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-38a4-7662-914b-1fba922ce870
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C807 — claim-specific novelty audit of the recognition-group criterion: the partial-Weyl…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-38a4-7662-914b-1fb9f1f713dd
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[RUNNING; BLOCKING GATE FOR THE C804 REFRAMING]=
+
+claim-specific novelty audit of the recognition-group criterion: the partial-Weyl marginal criterion, the recognition subgroup and its generation criterion, the arbitrary-local-dimension minimal-support lemma, and the CSS corollary, across both the stabilizer and the tensor-decomposition-uniqueness literatures → `notes/2026-08-02-c807-recognition-group-novelty-audit.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-38a4-7662-914b-1fb8fb93f124
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED claim-specific novelty audit of the recognition-group criterion: the partial-Weyl…
+:PROPERTIES:
+:ID: org:01a21a11-38a4-7662-914b-1fb7fe76c733
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

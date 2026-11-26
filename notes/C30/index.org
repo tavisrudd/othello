@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C30
+:LANE: cap
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3aa6-74e9-9786-7435b3478ee9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C30 — reduce or explicitly launch the q17/q19 generated-certificate assembly (advances…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3aa6-74e9-9786-74346daf756d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[OPEN ENGINEERING TAIL; USER GATE]=
+
+reduce or explicitly launch the q17/q19 generated-certificate assembly (advances trust, not the kernel; ~10h+ user-gated).
+
+- Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3aa5-7047-8ca1-b7db70bdf64a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO reduce or explicitly launch the q17/q19 generated-certificate assembly (advances…
+:PROPERTIES:
+:ID: org:01a21a11-3aa5-7047-8ca1-b7dada56604d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

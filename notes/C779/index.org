@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C779
+:LANE: ame-lu
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3895-7118-92cc-90850c6d7749
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C779 — attempt a structural proof replacing the finite sweep: test whether the Walsh…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3895-7118-92cc-908483c59be1
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; independent of C778 and higher EV]=
+
+attempt a structural proof replacing the finite sweep: test whether the Walsh spectrum's power-sum moment identities force a contradiction at all lengths, with a Terwilliger-type semidefinite refinement and filtered small-dimension search as fallbacks; target lengths 70--74 and 81--124 → `notes/2026-08-01-c779-triply-even-walsh-moment-mechanism.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3895-7118-92cc-9083ee516ede
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO attempt a structural proof replacing the finite sweep: test whether the Walsh…
+:PROPERTIES:
+:ID: org:01a21a11-3895-7118-92cc-9082d029fcc0
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

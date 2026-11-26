@@ -1,0 +1,17 @@
+#+title: main lane archive log
+
+* Completions
+:PROPERTIES:
+:ID: org:01a21a11-34f7-7287-98b1-4de0c35fb32e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+=c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 15:56] [[file:../C1222/index.org][C1222]] — Migrated 171 open tasks across 18 lanes + main to Org cards (c), initialized _meta_c_state from C1222, updated CLAUDE.md and lifecycle docs; c check and c allocator check pass
+* COMMENT meta
+:PROPERTIES:
+:LANE: main
+:KIND: lane-archive
+:ID: org:01a21a11-34f7-7287-98b1-4ddf82554df1
+:ADDED: [2026-11-26 Thu 15:54]
+:END:

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C909
+:LANE: cubic-threefolds
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3db1-74f8-a501-41b3d0e9b789
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C909 — extract intrinsic cofactor-saturation and atom-carrier theorems from the epilogue…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3db1-74f8-a501-41b20265fe81
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; OPEN-ENDED EPILOGUE MATH LEVEL-UPS]=
+
+extract intrinsic cofactor-saturation and atom-carrier theorems from the epilogue, seek new separation families and exact converses, and promote only human structural proofs that materially broaden or compress the cubic mechanism; C907 retains higher-stabilization quantum work and C908 retains relative Chow / full p-typical classification → `notes/cubic-threefolds-tasks/c909-epilogue-math-level-ups.md`.
+
+- Lane handoff: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3db1-74f8-a501-41b12a994815
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED extract intrinsic cofactor-saturation and atom-carrier theorems from the epilogue…
+:PROPERTIES:
+:ID: org:01a21a11-3db1-74f8-a501-41b0c17e54ad
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

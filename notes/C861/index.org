@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C861
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-39dc-746c-9558-abf996a0c8a8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C861 — general review-and-correct pass over the Paper II (C577/C856 aftermath) and Paper III…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-39dc-746c-9558-abf8467bf73c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; STARTS AFTER C860 AND THE HARD C855 PAPER I PARTS]=
+
+general review-and-correct pass over the Paper II (C577/C856 aftermath) and Paper III (C815→C823→C800→C816→C824) Lean plans: fix planning gaps, stale assumptions, and sequencing defects against the post-C860 closure and C855 standards precedents → `notes/clebsch-tasks/c861-paper-ii-iii-lean-plan-review.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-39dc-746c-9558-abf7ab22e111
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO general review-and-correct pass over the Paper II (C577/C856 aftermath) and Paper III…
+:PROPERTIES:
+:ID: org:01a21a11-39dc-746c-9558-abf69a85c338
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

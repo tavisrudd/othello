@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C864
+:LANE: build-sys
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3979-7638-818f-d4b4499c3b30
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C864 — finish the complete Arcs/Clebsch-rigidity trust disposition, externalize q11/q13/q25…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3979-7638-818f-d4b3d0a26e43
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE; Q16 SEALED AND PINNED]=
+
+finish the complete Arcs/Clebsch-rigidity trust disposition, externalize q11/q13/q25 certificate families, audit every monorepo/library/mirror/worktree/build shadow, enforce pinned external facts plus guarded pack/restore, and replay every registered paper Lean export and release gate after the split → `notes/build-sys-tasks/c864-external-certificate-closeout-and-audit.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-lean-build-system.md][2026-07-14-lean-build-system.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3979-7638-818f-d4b2b6e6d095
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED finish the complete Arcs/Clebsch-rigidity trust disposition, externalize q11/q13/q25…
+:PROPERTIES:
+:ID: org:01a21a11-3979-7638-818f-d4b10d073dc1
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

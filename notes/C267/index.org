@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C267
+:LANE: nofil
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-4118-7420-a6da-f5850f6e5f41
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C267 — close the novelty audit's open diligence item: obtain and verify the Clark–Mancini–Van…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-4118-7420-a6da-f584936d5d7d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED]=
+
+close the novelty audit's open diligence item: obtain and verify the Clark–Mancini–Van Hook full text, then harden or retain the qualified "to our knowledge / first" language per the audit's instruction → `notes/2026-07-17-c267-nofil-novelty-clark-mancini-vanhook.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-nofil-paper.md][2026-07-17-nofil-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-4118-7420-a6da-f583f28893ea
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO close the novelty audit's open diligence item: obtain and verify the Clark–Mancini–Van…
+:PROPERTIES:
+:ID: org:01a21a11-4118-7420-a6da-f582efabcb9d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

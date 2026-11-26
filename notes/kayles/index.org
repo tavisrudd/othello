@@ -1,0 +1,37 @@
+#+title: kayles lane
+
+* Lane
+:PROPERTIES:
+:ID: org:01a21a11-36f2-7515-b7db-14f42d60984f
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Node Kayles and sum-free games (dormant).
+
+Cards live at =notes/C<ID>/index.org=. =next/C<ID>= links open TODO, NEXT
+and WAITING work; =active/C<ID>= links STARTED work. Change state only with
+=c set=; DONE and CANCELLED cards have no status link.
+
+This lane uses card-owned scheduling (SCHEDULING_SCHEMA=1): priority,
+prerequisites and groups belong to each card. =archive-log.org= receives one
+completion line from each =c set ID done --note RESULT=.
+
+* Routing
+:PROPERTIES:
+:ID: org:01a21a11-36f2-7515-b7db-14f38ad1bca7
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Use =c --lane kayles next= to inspect started and ready work, read a card with
+=c ID=, then start it with =c set ID started=.
+- Legacy lane handoff and context: [[file:../handoffs/2026-07-04-node-kayles-games.md][2026-07-04-node-kayles-games.md]]
+- Frozen legacy queue and archive: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]], [[file:../2026-07-07-codex-task-queue-archive.md][2026-07-07-codex-task-queue-archive.md]]
+
+* COMMENT meta
+:PROPERTIES:
+:LANE: kayles
+:KIND: lane-entry
+:SCHEDULING_SCHEMA: 1
+:ID: org:01a21a11-36f2-7515-b7db-14f267bdeb46
+:ADDED: [2026-11-26 Thu 15:54]
+:END:

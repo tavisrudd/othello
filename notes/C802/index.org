@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C802
+:LANE: clebsch
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3bc3-75b3-91be-37b45551a1db
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C802 — independently review and iterate the proposed Paper I strict-recovery series-framing…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3bc3-75b3-91be-37b300987ffb
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[COMPLETE; RED-TEAMED MEMO AND SECOND COLD-READ GO]=
+
+independently review and iterate the proposed Paper I strict-recovery series-framing memo, preserve C494's exact finite boundary and proof ownership, verify every simultaneous-paper attribution and locator, and hand only accepted recommendations to C762 without editing a manuscript → `notes/clebsch-tasks/c802-paper-i-series-framing-memo-review.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3bc3-75b3-91be-37b2a9c2d8be
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING independently review and iterate the proposed Paper I strict-recovery series-framing…
+:PROPERTIES:
+:ID: org:01a21a11-3bc3-75b3-91be-37b152add8a5
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

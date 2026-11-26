@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C824
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3b89-7057-96ad-71cdf9406c6e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C824 — integrate the exact robustness boundary and minimal order-26 conference separator into…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3b89-7057-96ad-71ccae6c3d24
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[PAPER III ROUTE 6 FINAL; AFTER C816; PROMOTION AUTHORIZED]=
+
+integrate the exact robustness boundary and minimal order-26 conference separator into the forward Paper III version after an A/B architecture and precedence audit; perform the final C800/C816 formal/trust reconciliation, run Milnor--Serre and red-team passes, inspect the PDF, replay release gates, synchronize the standalone, and obtain a fresh context-free cold read → `notes/clebsch-tasks/c824-paper-iii-aligned-certificate-upgrades.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3b89-7057-96ad-71cb4771ce80
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO integrate the exact robustness boundary and minimal order-26 conference separator into…
+:PROPERTIES:
+:ID: org:01a21a11-3b89-7057-96ad-71caeb0ffec9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

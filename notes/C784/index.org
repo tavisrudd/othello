@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C784
+:LANE: ame-lu
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-38cb-776f-9b1c-e3f835962f6f
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C784 — the lattice classification is proved for equal-phase CSS coset states, but the…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-38cb-776f-9b1c-e3f76c7ecf15
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; scope repair, gates the semi-Clifford reduction]=
+
+the lattice classification is proved for equal-phase CSS coset states, but the semi-Clifford torsor reduction applies it to general stabilizer states, which carry an extra quadratic phase prefactor. The source note asserts the affine-twisted extension is routine and does not write it. Either prove it or restrict the reduction's stated scope → `notes/2026-08-01-c784-affine-twisted-classification.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-38cb-776f-9b1c-e3f6e0e1c362
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO the lattice classification is proved for equal-phase CSS coset states, but the…
+:PROPERTIES:
+:ID: org:01a21a11-38cb-776f-9b1c-e3f51d96748a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C16
+:LANE: kayles
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-4209-7478-a5b8-d3ed98822988
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C16 — sum-free induction; resume only on explicit lane selection
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+#+filetags: :parked:
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-4209-7478-a5b8-d3ec9bc2bc44
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[DORMANT]=
+
+sum-free induction; resume only on explicit lane selection.
+
+- Lane handoff: [[file:../handoffs/2026-07-04-node-kayles-games.md][2026-07-04-node-kayles-games.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-4209-7478-a5b8-d3ebd43afb08
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO sum-free induction; resume only on explicit lane selection
+:PROPERTIES:
+:ID: org:01a21a11-4209-7478-a5b8-d3ea32d94777
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C782
+:LANE: ame-lu
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-38b0-7490-ae98-88c258b6915c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C782 — write the general p-power qudit sector airtight over the proved augmentation lemma…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-38b0-7490-ae98-88c11220708e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; needs the C780 audit first if it is to be published]=
+
+write the general p-power qudit sector airtight over the proved augmentation lemma; the source scheme is stated but unwritten, and the p=3 case and the prime-to-p part of the order are open. Do not inherit the binary lattice laws by analogy → `notes/2026-08-01-c782-qudit-general-p-power-sector.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-24-ame-lu-paper.md][2026-07-24-ame-lu-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-38b0-7490-ae98-88c04e2fe8bf
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO write the general p-power qudit sector airtight over the proved augmentation lemma…
+:PROPERTIES:
+:ID: org:01a21a11-38b0-7490-ae98-88bf542a62d5
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

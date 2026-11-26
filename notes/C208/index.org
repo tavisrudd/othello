@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C208
+:LANE: crowns
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3e9c-7587-87c9-e03aa18f95da
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C208 — reconcile the legacy all-field orbit row against C400, retaining only a strictly…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3e9c-7587-87c9-e039ac66e595
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[GATED; lifecycle reconciliation only]=
+
+reconcile the legacy all-field orbit row against C400, retaining only a strictly stronger representation-theoretic remainder if one is stated → `notes/2026-07-20-clebsch-next-crowns-merge.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-crowns.md][2026-07-17-crowns.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3e9c-7587-87c9-e038b8bad820
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING reconcile the legacy all-field orbit row against C400, retaining only a strictly…
+:PROPERTIES:
+:ID: org:01a21a11-3e9c-7587-87c9-e037bef87348
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

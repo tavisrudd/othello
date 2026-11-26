@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C292
+:LANE: dihedral
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-4045-759a-9392-7e91a3a3252c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C292 — wild polyhedral characteristic spike: classify or sharply delimit S₄/A₅ behavior in…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-4045-759a-9392-7e90407802c2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; POST-RELEASE]=
+
+wild polyhedral characteristic spike: classify or sharply delimit `S₄/A₅` behavior in characteristics dividing the group order (`p=3,5`), including unipotent stabilizers, changed orbit types, and exactly which tame formulas fail → `notes/2026-07-17-c292-wild-polyhedral-spike.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-dihedral-paper.md][2026-07-17-dihedral-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-4045-759a-9392-7e8fc2ba0ed8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO wild polyhedral characteristic spike: classify or sharply delimit S₄/A₅ behavior in…
+:PROPERTIES:
+:ID: org:01a21a11-4045-759a-9392-7e8e78c1b025
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

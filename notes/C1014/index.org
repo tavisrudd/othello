@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1014
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3acd-718e-b671-0633d8d30a2d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1014 — shake the downstream tree opened by \(G_{d,r}=\Delta\Phi_{d,r}\): finite-field double…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3acd-718e-b671-0632920879a3
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER/ALONGSIDE C1013; CONSEQUENCES/USES LEVEL; NO MANUSCRIPT OR ERGODIS SOURCE EDITS]=
+
+shake the downstream tree opened by \(G_{d,r}=\Delta\Phi_{d,r}\): finite-field double covers and Frobenius biases, real and local signatures, coloring automorphisms, exceptional collapses, exact marking fibres, and a ranked theorem/use portfolio with proof gates and publication routing → `notes/clebsch-tasks/c1014-gram-shadow-consequences-uses.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3acd-718e-b671-06315dbb050a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO shake the downstream tree opened by \(G_{d,r}=\Delta\Phi_{d,r}\): finite-field double…
+:PROPERTIES:
+:ID: org:01a21a11-3acd-718e-b671-0630e62f74b6
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

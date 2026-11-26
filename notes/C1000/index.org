@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1000
+:LANE: gem-mining
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-40e4-768f-8393-009722793124
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1000 — pick by a one-day feasibility spike either the exact equiangular-line maximum M(18)…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-40e4-768f-8393-009697d0e27e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; INDEPENDENT OPEN-PROBLEM WIN]=
+
+pick by a one-day feasibility spike either the exact equiangular-line maximum `M(18)` through the queued C737 Seidel-spectrum census, or completion of the length-333 Legendre-pair census absorbing C741; the spike must state the compute bound and the certificate it would emit before committing, and the unchosen candidate returns to the queue unchanged.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-gem-mining.md][2026-07-14-gem-mining.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-40e4-768f-8393-0095d607858c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO pick by a one-day feasibility spike either the exact equiangular-line maximum M(18)…
+:PROPERTIES:
+:ID: org:01a21a11-40e4-768f-8393-0094db289209
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

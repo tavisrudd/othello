@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C829
+:LANE: golden
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3dcf-71d0-8e2f-4fd528458734
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C829 — preserve the independent verdict at 9f3e1639, implement its two elementary…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3dcf-71d0-8e2f-4fd4a5d4fc4a
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[IN PROGRESS; FROZEN COLD READ MINOR, EXPOSITION CLEANUP AND REVIEW]=
+
+preserve the independent verdict at `9f3e1639`, implement its two elementary completeness bridges and precise Hermitian-family citation locator in the authoritative Golden quantum-statistics manuscript, and continue cleanup and review under this same ID without closing until the user explicitly says so → `notes/golden-tasks/c829-external-mathematical-cold-read.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-31-golden-operator-paper.md][2026-07-31-golden-operator-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3dcf-71d0-8e2f-4fd3512d93c4
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED preserve the independent verdict at 9f3e1639, implement its two elementary…
+:PROPERTIES:
+:ID: org:01a21a11-3dcf-71d0-8e2f-4fd2868aa989
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

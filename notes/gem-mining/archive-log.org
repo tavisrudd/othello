@@ -1,0 +1,16 @@
+#+title: gem-mining lane archive log
+
+* Completions
+:PROPERTIES:
+:ID: org:01a21a11-3698-7756-bf19-bee516545ae7
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+=c set <ID> done --note ...= appends one short dated completion entry here.
+* COMMENT meta
+:PROPERTIES:
+:LANE: gem-mining
+:KIND: lane-archive
+:ID: org:01a21a11-3698-7756-bf19-bee45eb83536
+:ADDED: [2026-11-26 Thu 15:54]
+:END:

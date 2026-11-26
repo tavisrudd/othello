@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C756
+:LANE: clebsch
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3c3c-71fb-b2e5-23db9bc3b3c6
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C756 — the complete \(k=12,13,14\) layers are impossible over every finite field and the…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3c3c-71fb-b2e5-23daf468da6c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[ACTIVE OPEN MATH; STRUCTURAL DUAL-3-NET / MASKED-REDEI GATES — saturated-exterior package transferred to C894]=
+
+the complete \(k=12,13,14\) layers are impossible over every finite field and the three candidate fields are closed by an exhaustive oriented-coherence census, so every remaining kernel lies on a determinantal rank-drop locus. Next prove the matrix and quadratic rank gates and the quadric divisor-trace law; do not start a \(k=15\) census or edit a manuscript → `notes/clebsch-tasks/c756-all-k-conic-filling.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3c3c-71fb-b2e5-23d9d68861f8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED the complete \(k=12,13,14\) layers are impossible over every finite field and the…
+:PROPERTIES:
+:ID: org:01a21a11-3c3c-71fb-b2e5-23d88d3728f3
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

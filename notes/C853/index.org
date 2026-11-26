@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C853
+:LANE: golden
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3def-7071-a040-3860308ba437
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C853 — replace the four scalar-only Golden quantum-statistics terminals with a self-contained…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3def-7071-a040-385f05246234
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C845; EXHAUSTIVE THEOREM-LEVEL LEAN REMEDIATION]=
+
+replace the four scalar-only Golden quantum-statistics terminals with a self-contained matrix, conference, balanced-cut, exchange, holonomy, control, orbit, and stability API; prove semantic determinant/trace/spectrum bridges and exact paper-theorem terminals; classify every remaining claim by trust route; and pass the full referee-prose, guarded-build, axiom, manifest, and deterministic-export checklist before C840 independently reconciles the result → `notes/golden-tasks/c853-golden-lean-remediation.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-31-golden-operator-paper.md][2026-07-31-golden-operator-paper.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3def-7071-a040-385e9ee7356f
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO replace the four scalar-only Golden quantum-statistics terminals with a self-contained…
+:PROPERTIES:
+:ID: org:01a21a11-3def-7071-a040-385d72f12e85
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

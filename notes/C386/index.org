@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C386
+:LANE: crowns
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3ec5-702e-82e3-adba70127103
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C386 — map each of C379's 22 perfect matchings on twelve child points to its canonical…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3ec5-702e-82e3-adb92909e4f8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; canonical `O_10^-(2)` matching-code gate]=
+
+map each of C379's 22 perfect matchings on twelve child points to its canonical maximal singular four-space in the ten-dimensional deleted permutation module; certify intersection code, full stabilizer, and intrinsic recovery, then stop unless the orthogonal configuration yields more than the known biplane/matching incidence → `notes/2026-07-19-c386-c387-c382-adjacent-mappings.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-crowns.md][2026-07-17-crowns.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3ec5-702e-82e3-adb84df8ef2c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO map each of C379's 22 perfect matchings on twelve child points to its canonical…
+:PROPERTIES:
+:ID: org:01a21a11-3ec5-702e-82e3-adb7a66cad65
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

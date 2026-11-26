@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1006
+:LANE: clebsch
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3adc-7534-9e60-48b4a9b76390
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1006 — evaluate C1005's spectral/coherent/no-go theorem and exact q=13 cyclic-generator…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3adc-7534-9e60-48b3d156e0dd
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; C1005 MATH PACKET FROZEN; PUBLICATION DECISION ONLY]=
+
+evaluate C1005's spectral/coherent/no-go theorem and exact q=13 cyclic-generator certificate with C968's reconstruction profiles and other banked sparse-shadow families, then decide whether the result strengthens Paper IV or the series exposition, supports a new standalone reconstruction paper, or remains a reusable lemma; require genuinely new family-level applications before recommending a standalone manuscript → `notes/clebsch-tasks/c1006-extremal-shell-publication-routing.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-13-clebsch-lane.md][2026-07-13-clebsch-lane.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3adc-7534-9e60-48b2e059dbf2
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO evaluate C1005's spectral/coherent/no-go theorem and exact q=13 cyclic-generator…
+:PROPERTIES:
+:ID: org:01a21a11-3adc-7534-9e60-48b12320b752
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

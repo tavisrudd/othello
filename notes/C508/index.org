@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C508
+:LANE: cap
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3a62-7126-b395-4cc58fe8af22
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C508 — test the bounded projective-plane correlation and polarity candidates on the full…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3a62-7126-b395-4cc482603ee9
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED; DEPRIORITIZED — low upside after the C495/C497 negatives; diagnostic, not descent]=
+
+test the bounded projective-plane correlation and polarity candidates on the full 17,954-state marked `Y_0` census; even a positive is symmetry and case reduction only, so revisit it only if it improves C80's sparse guard or a descent measure → `notes/2026-07-22-c508-q17-external-c2-local-detector.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3a62-7126-b395-4cc38d36edea
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO test the bounded projective-plane correlation and polarity candidates on the full…
+:PROPERTIES:
+:ID: org:01a21a11-3a62-7126-b395-4cc2df048dbc
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

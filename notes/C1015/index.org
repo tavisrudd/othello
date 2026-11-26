@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C1015
+:LANE: relconic
+:TODO_STATE: STARTED
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-41ac-7598-9590-fd22fc89845b
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C1015 — star interpolation plus parity-pencil closure classifies all 396 one-factorizations…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-41ac-7598-9590-fd21e8bce2b8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[IN PROGRESS; UNIVERSAL K10 PENCIL THEOREM AND THREE-HESSE-LINE HUMAN PROOF LANDED; NINE-POINT GAIN BALANCE OPEN; NO MANUSCRIPT OR ERGODIS SOURCE EDITS]=
+
+star interpolation plus parity-pencil closure classifies all 396 one-factorizations, and for the regular class this forces all 28 Ree lines and Nagy's exact `F_8` boundary; the next mathematical gate is whether nine-point matching concurrence forces balanced edge gain → `notes/2026-08-30-c1015-match9-global-obstruction.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-c210.md][2026-07-17-c210.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-41ac-7598-9590-fd208830a0ca
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* STARTED star interpolation plus parity-pencil closure classifies all 396 one-factorizations…
+:PROPERTIES:
+:ID: org:01a21a11-41ac-7598-9590-fd1f3095fcf8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

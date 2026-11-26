@@ -1,0 +1,83 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1222
+:LANE:     main
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request: upgrade workflow tracking in othello to Org cards (c) with existing lanes plus main
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21a12-876f-73ef-90c7-bf8d3917342e
+:ADDED: [2026-11-26 Thu 15:55]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 15:55]
+  User: tavis
+- Card state STARTED → DONE [2026-11-26 Thu 15:56]
+  Note: Migrated 171 open tasks across 18 lanes + main to Org cards (c), initialized _meta_c_state from C1222, updated CLAUDE.md and lifecycle docs; c check and c allocator check pass
+  User: tavis
+:END:
+#+title: C1222 — Upgrade workflow tracking to Org cards (c)
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a12-876f-73ef-90c7-bf8c9f8de8fc
+:ADDED: [2026-11-26 Thu 15:55]
+:END:
+
+Upgrade othello's workflow tracking from the legacy Markdown task queue
+(=notes/2026-07-07-codex-task-queue.md=) and per-lane Markdown handoffs to
+project-local Org cards managed by the =c= CLI, matching sibling repositories
+(=peregrine=, =ergodis-private=, =agentic-workflow=).
+
+Decisions confirmed by Tavis:
+- Migrate the 171 open tasks from =notes/2026-07-07-codex-task-queue.md= into
+  live =notes/C<ID>/index.org= cards; freeze the legacy queue, archive, and
+  row-specifications files as read-only historical snapshots.
+- Keep existing =notes/handoffs/*.md= files in place as lane reference context
+  linked from each =notes/<lane>/index.org=, preserving all existing links.
+- Maintain all 18 existing lane names plus a new =main= lane for workflow
+  organization and housekeeping tasks.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a12-876f-73ef-90c7-bf8b68d5919c
+:ADDED: [2026-11-26 Thu 15:55]
+:END:
+
+Allowed paths: =CLAUDE.md= (symlinked by =AGENTS.md=),
+=notes/task-lifecycle-conventions.md=, =notes/2026-07-07-codex-task-queue.md=,
+=notes/migration/migrate_to_cards.py=, =notes/<lane>/= (19 lanes),
+=notes/C<ID>/index.org= (171 migrated open cards + C1222), and orphan ref
+=_meta_c_state=.
+
+Gate: =_meta_c_state= initialized from =notes/codex-task-id-allocations.json=
+(continuing from C1222), all 19 lanes and 171 migrated open cards pass =c check=
+and =c allocator check=, =c new= / =c set= / =c todo= work end-to-end on C1222,
+and =CLAUDE.md= / =notes/task-lifecycle-conventions.md= route through =c=.
+
+* DONE Upgrade workflow tracking to Org cards (c)
+:PROPERTIES:
+:ID: org:01a21a12-876f-73ef-90c7-bf8a49908fad
+:ADDED: [2026-11-26 Thu 15:55]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 15:56] \\
+  User: tavis
+:END:
+
+Completed cutover via =notes/migration/migrate_to_cards.py=:
+- Initialized =_meta_c_state= from =notes/codex-task-id-allocations.json=
+  (592 legacy reservations through C1221; next_id=1222).
+- Created 19 scheduling-enabled lanes (=SCHEDULING_SCHEMA: 1=): =main= plus all
+  18 existing lanes (=ame-lu=, =build-sys=, =cap=, =clebsch=, =complete-ports=,
+  =continuation=, =crowns=, =cubic=, =cubic-threefolds=, =dihedral=,
+  =gem-mining=, =golden=, =kayles=, =nofil=, =paper-frob-eq=, =quantum-codes=,
+  =reed-solomon=, =relconic=).
+- Migrated all 171 open rows from =notes/2026-07-07-codex-task-queue.md= into
+  stamped =notes/C<ID>/index.org= cards with =active/= (47 STARTED) and =next/=
+  (4 NEXT, 23 WAITING, 97 TODO including C16 parked) symlinks.
+- Froze =notes/2026-07-07-codex-task-queue.md= with a cutover banner and updated
+  =CLAUDE.md= (and symlinked =AGENTS.md=) and =notes/task-lifecycle-conventions.md=.

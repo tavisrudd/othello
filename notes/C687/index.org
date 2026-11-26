@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C687
+:LANE: build-sys
+:TODO_STATE: TODO
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-396b-7174-9761-4088387f35d4
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C687 — reuse C686's validated package pattern to complete the field-specific one-way split…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-396b-7174-9761-4087463881fc
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[QUEUED AFTER C686; Q11/Q13 NEED OWN TRUST+C324 GATES; Q25 ALSO WAITS FOR C318/C319]=
+
+reuse C686's validated package pattern to complete the field-specific one-way split for Clebsch Rigidity q11, ProjectiveCap q11/q13, and q25 generated families, with exact consumers, manifests, gates, clean replays, and paper-local pins only where used → `notes/2026-07-28-c685-c687-extraction-corrections.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-14-lean-build-system.md][2026-07-14-lean-build-system.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-396a-7035-aebc-bcb367ad3a3c
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* TODO reuse C686's validated package pattern to complete the field-specific one-way split…
+:PROPERTIES:
+:ID: org:01a21a11-396a-7035-aebc-bcb28eff0e7e
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.

@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID: C352
+:LANE: crowns
+:TODO_STATE: WAITING
+:MODE: LEGACY
+:SOURCE: notes/2026-07-07-codex-task-queue.md
+:ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
+:ID: org:01a21a11-3f3f-74ae-ae22-36bfcf0bc271
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+#+title: C352 — generalize C333 from two to k>=3 mirror orbits only after a symbolic k=3…
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a11-3f3f-74ae-ae22-36bef0a9d325
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Legacy queue status at cutover: =[GATED; EV18, symbolic k=3 multi-orbit gate]=
+
+generalize C333 from two to `k>=3` mirror orbits only after a symbolic `k=3` positive-density legality/nonadjacency family and full-group proof; a pairing restatement or isolated census stops, and primary/forward-citation novelty closure must cover involution generating sets, higher-rank hypertopes/maniplexes, symmetric arcs/MDS families, repair alternatives, and Node--Kayles pairing families → `notes/2026-07-19-c352-multiorbit-mirror-families.md`.
+
+- Lane handoff: [[file:../handoffs/2026-07-17-crowns.md][2026-07-17-crowns.md]]
+- Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
+- Pre-trim row specifications (if truncated on 2026-09-05): [[file:../2026-09-05-queue-row-specifications.md][2026-09-05-queue-row-specifications.md]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a11-3f3f-74ae-ae22-36bd81d9639d
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Review the lane handoff and any linked dated reports for detailed allowed paths,
+prerequisites, and acceptance gates before starting or closing this card.
+
+* WAITING generalize C333 from two to k>=3 mirror orbits only after a symbolic k=3…
+:PROPERTIES:
+:ID: org:01a21a11-3f3f-74ae-ae22-36bcf2fb0d88
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
+
+Continue work according to the Context and lane handoff above; refine this
+task outline as needed.
