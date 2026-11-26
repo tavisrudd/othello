@@ -1,0 +1,153 @@
+#+title: Paper audit — Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea9bea275763
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+The manuscript proves three main matrix-theoretic results for balanced cuts of conference matrices—all-order squared-spectrum rigidity for real symmetric conference matrices (unique nontrivial order \(2d=6\)), exact degree-three Schur optimality and Pareto characterization over real diagonal controls \(x\in[-1,1]^6\) for real and Hermitian order-six conference matrices, and squared-spectrum rigidity plus quantitative Frobenius stability via averaged triangle holonomy—together with an arbitrary-dimension left--right port-orbit classification and a linear-optical design-limit analysis. Overall prose discipline is strong: sentences are crisp, proofs are concise and largely self-contained, and the text is notably free of generic chatbot clichés. The main editorial weaknesses are programme-paper violations (=Paper~I=/=Paper~III= in running text and bibliography), an introduction that delays both the title's objects and all theorem statements, symbol collisions (=R= and =T=), and an administrative ending (=Data availability= and =Verification= after =Discussion= with no open problems). Mathematically, the highest-leverage upgrades are: (1) proving the exact isotropic asymptotic stability law \(\lim_{\delta(C)\to 0} d_{\mathbb R}(C)^2/\delta(C)=20/3\) via the combinatorial 1-Laplacian on \(K_6\); (2) replacing the contraction-dependent determinant-sign radius \(\|E\|_2<4/(15\sqrt5)\) with the sharp, unconditional singular-value radius \(\|E\|_2<1/\sqrt5\) (\(3.75\times\) larger); and (3) supplying the missing 4-line conceptual proof of the Hamming-distance-6 decoder radius.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea9a7eb8b490
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and structural hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea9953b85009
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Title/abstract vs. introduction mismatch* (lines 68--114): The title and abstract lead with balanced cuts of conference matrices, squared-spectrum rigidity, and Hermitian holonomy, yet Section 1 opens with an abstract port-gauge hierarchy and a large TikZ figure (=fig:observable-hierarchy=, lines 76--112) before conference matrices appear at line 114. Reorder the opening to introduce the order-six conference transfer first, or state in the first two sentences why the port-gauge hierarchy governs it.
+- *No main theorem stated in the introduction* (lines 66--179): Per =papers/style-guide.md= (Default opening sequence, lines 140--162), the principal theorem should appear on page 1 or 2 before the literature survey. Currently the first theorem (=thm:orbit-boundary=) appears at line 288 and the title's main theorems (=thm:general-exchange-rigidity=, =thm:hermitian-landscape=, =thm:squared-rigidity=) appear at lines 402, 661, and 729. Add a concise headline summary or theorem preview in Section 1, plus a two-track reading map separating the matrix-theoretic core (Sections 3--5) from the interferometric interpretation (Sections 6--7).
+- *Abstract ordering and defensive disclaimer* (lines 59--63): The abstract places the Section 3 arbitrary-dimension orbit theorem at the very end, breaking narrative flow; move it earlier as the framing lens or compress it. Remove the defensive clause ="; this is a theory and design-limit analysis, not a report of a built device."= (line 59--60), which is repeated at line 1087 (="not a claim of a built device"=). State the scope once, neutrally, in Section 7.
+- *Programme-paper compliance violations* (style-guide lines 175--188):
+  - Running text uses programme ordinal numbers: ="Paper~I supplies its upstream two-graph provenance"= (line 211), ="Paper~III proves the same general theorem"= (line 482), ="Paper~III proves that this family determines"= (line 490), and ="Paper~III supplies labelled reconstruction"= (line 1104).
+  - Bibliography entries =\bibitem{ClebschI}= (line 1126) and =\bibitem{ClebschIII}= (line 1132) include programme ordinals (=\emph{Clebsch: Rigidity from Sparse Shadows} I= and =III=).
+  - Lines 123, 168, 209, 259 refer vaguely to ="The Clebsch source papers"= / ="The Clebsch source paper"= / ="The source construction"=. Name each companion by its own title at first mention and cite it thereafter; move any cross-paper programme placement to an unnumbered coda after the mathematical conclusion.
+- *Administrative ending and missing open problems* (lines 1061--1115): The paper ends with =Data availability= and =Verification= after =Discussion=, violating style-guide lines 368--369 (="End mathematically, not administratively"=). Furthermore, =Discussion= (lines 1061--1088) largely restates the abstract and states no concrete open problems. Move =Verification= / =Data availability= to an appendix or pre-conclusion note, and end =Discussion= with 2--3 concrete open problems (see Mathematical Upgrades below).
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea9848428771
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Split overloaded theorem =thm:squared-rigidity=* (lines 729--765): This single theorem combines (a) exact rigidity classification, (b) averaged defect formulas, and (c) global lower and local upper metric stability bounds. Per style-guide lines 196--198 (="Split global classification, local stability, and embedded perturbation results"=), split into two statements: *Theorem (Squared-spectrum rigidity)* and *Theorem (Quantitative stability via averaged holonomy defect)*.
+- *Missing semantic label* (line 370): =Corollary [Orientation chambers]= has no =\label{...}= (style-guide lines 199--204). Add e.g. =\label{cor:orientation-chambers}=.
+- *Hard-coded =\newpage= mid-paragraph* (line 1031): Remove the manual =\newpage= between ="contraction singular values."= and ="At a balanced real control"=.
+- *Omitted proof bridges* (style-guide lines 216--221):
+  - =thm:general-exchange-rigidity= (lines 433--434): Jumping from \(4H_Y = L^*L|_{\operatorname{im}P_+}\) and \(L^*L = \frac{4}{q}(RR^{\mathsf T}\oplus R^{\mathsf T}R)\) to \(\operatorname{spec}(H_Y)=\operatorname{spec}(RR^{\mathsf T}/q)\) omits the 1-sentence intertwining bridge: since \(L\) anticommutes with \(Q\), it intertwines \(\operatorname{im}P_+\) and \(\operatorname{im}P_-\), so \(L^*L|_{\operatorname{im}P_+}\) and \(L^*L|_{\operatorname{im}P_-}\) are isospectral and each carries half the multiplicities of \(L^*L\).
+  - =thm:continuous-control= (lines 628, 634): State explicitly that \(3c \le e_1 \le 9/5\) forces \(c \le 3/5\) (excluding the root \(c=4/5\) of \((5c-4)^2(5c-1)\)), and correct ="has \(e_1=9/5\) or \(e_2=24/25\)"= (line 628) to ="has \(e_1=9/5\) (and \(e_2=24/25\) on the second branch)"=.
+  - =thm:squared-rigidity= (lines 793--795, 820, 831): Write \(\widetilde B = \begin{pmatrix}0 & \mathbf{1}^{\mathsf T}\\ -\mathbf{1} & B\end{pmatrix}\) explicitly so \(\widetilde B^2=-5I\) is immediate from \(B\mathbf{1}=0\) and \(B^2=J-5I\); note at line 820 that the ten root triangles pick exactly one representative from each complementary cut pair; note at line 831 that undoing the root dephasing places \(R\) in the diagonal-unitary switching orbit.
+  - Base-gauge linear independence (lines 216--219): Add a brief parenthetical explaining why \(P_\pm e_0, P_\pm e_1, P_\pm e_2\) are linearly independent (their Gram matrix \((I\pm A/\sqrt5)/2\) has eigenvalues \((1\pm\{2,-1,-1\}/\sqrt5)/2>0\)).
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea973c461926
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Severe symbol collisions* (style-guide line 292):
+  - =R= denotes three different objects: the off-diagonal cross-block \(C[Y,Y^c]\) (lines 41, 393, 431, 531, 645, 774), frame-change/rotation matrices \(R_\pm, R_\theta\) (lines 295, 326), and the full \(6\times 6\) real conference representative in the stability proof (lines 800--832)—colliding with itself *inside the same proof* of =thm:squared-rigidity= (line 774 vs. line 800). Rename the real conference representative to \(M\) or \(C_{\mathbb R}\).
+  - =T= denotes both a synthematic total \(T\in\mathcal T\) (Sections 2, 4--7, including line 581) and a balanced triple \(T=\{i,j,k\}\) in Section 5 (lines 643--805), abruptly replacing Section 4's \(Y\). Keep \(Y\) for balanced halves/triples throughout Sections 4--5 (hence \(H_Y, r_Y, z_Y, w_Y\)).
+  - =r_T= (real triangle holonomy, line 650) vs. =r_1, r_3= (Segre null residuals, lines 967, 984, 1015): use \(\Delta_1, \Delta_3\) or \(\eta_1, \eta_3\) for the residuals.
+- *Undefined symbol =z_T=*: Lines 725, 727, and 801 use \(\operatorname{Re} z_T\) and \(z_T\) without ever defining \(z_T = C_{ij}C_{jk}C_{ki}\) (line 650 only defines \(r_T = \operatorname{Re}(C_{ij}C_{jk}C_{ki})\)). Define \(z_Y = C_{ij}C_{jk}C_{ki}\) and \(r_Y = \operatorname{Re} z_Y\) together at line 649.
+- *Unexpanded acronyms at first use* (style-guide line 299): =ETF= (line 171, ="three-uniform ETF compression spectra"=; line 250, ="\operatorname{ETF}(3,6)"=), =SIC= (line 252, ="real three-level SIC"=), and =GHZ= (line 1050) are never spelled out.
+- *Internal workflow jargon in trust/verification prose*:
+  - Line 1048: ="No preparation and characterization experiment was located in the bounded audit"= — replace ="in the bounded audit"= with standard scholarly phrasing (="To our knowledge, no experimental preparation and characterization..."=).
+  - Line 1108: ="Three atomic source bundles provide exact generators"= — replace internal repository jargon (="atomic source bundles"=) with plain description of the supplemental archive's modules.
+  - Line 1103: ="Human proofs cover the ... decoder radius."= — currently inaccurate because the Hamming distance 6 is not proved in the text (see Technical Gaps below).
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea96f9b61b29
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Recurring "X, not Y" corrective cadence* (style-guide line 354): The text repeats this rhetorical template at least nine times: lines 59--60, 73, 151, 389, 494, 887, 908, 1039, 1059, 1087. Trim at least half to direct affirmative statements.
+- *Minor phrasing fixes*:
+  - Line 458: ="and for \(d=2\) every two-by-two principal sign block squares to \(I\)"= is vacuous because no symmetric conference matrix of order 4 exists (already noted at line 414).
+  - Line 476: ="switching-class-independent mean and variance for the purity"= — unpack the hyphen stack to ="mean and variance of the purity that are independent of the switching class"=.
+  - Line 575--576: ="Since \(K_T(x)=Q_{T,-}^{\mathsf T}D_xQ_{T,+}\) is a compression of \(D_x\)"= — more precisely, an off-diagonal subblock (or orthogonal compression) of \(D_x\), so \(\|K_T(x)\|_2\le\|D_x\|_2\le 1\).
+  - Line 228 vs. line 991: Define \(O_T = [Q_{T,+}\ Q_{T,-}]\) at line 227 rather than repeating the bracketed matrix and naming it 760 lines later.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea95ae64eadc
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea9417d75ff4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Exact isotropic local stability constant \(20/3\) via the 1-Laplacian on \(K_6\)* (major upgrade to =thm:squared-rigidity=):
+   - Write \(C_e = M_e e^{i\theta_e}\) near a real-orbit representative \(M\) with small \(\theta_e\in\mathbb R\). Choosing the optimal diagonal-unitary switching gauge (Coulomb/harmonic gauge \(\delta\theta = 0\), i.e. \(\sum_{j\neq i}\theta_{ij}=0\) for every vertex \(i\)) minimizes \(\|C-M\|_F^2 = 2\sum_e \theta_e^2 + O(\|\theta\|^4)\).
+   - For the simplicial coboundary \(d\theta(T)=\theta_{ij}+\theta_{jk}+\theta_{ki}\), the combinatorial 1-Laplacian on \(K_6\) satisfies \(d^*d = 6I\) identically on the entire 10-dimensional space \(\ker(\delta)\) of divergence-free 1-cochains (explicitly: \(\sum_T (d\theta(T))^2 = 4\sum_e\theta_e^2 + \sum_j (\sum_{i\neq j}\theta_{ji}^2 - (\sum_{i\neq j}\theta_{ji})^2) = 6\sum_e\theta_e^2 = 3\cdot 2\sum_e\theta_e^2\)).
+   - Since \(20\delta(C) = \sum_T (1-r_T^2) = \sum_T (d\theta(T))^2 + O(\|\theta\|^4)\), this yields the *exact isotropic asymptotic law*:
+     \[\lim_{\delta(C)\to 0}\frac{d_{\mathbb R}(C)^2}{\delta(C)} = \frac{20}{3}\]
+     uniformly in *every* transverse direction to the real orbit! This explains why the paper's bounds \([10/3, 40]\) bracket \(20/3\) (by factors of \(1/2\) and \(6\)) and upgrades line 764 (="The constants and threshold are not claimed to be sharp"=) to an exact sharp local theorem.
+   - Even within the paper's existing root-dephasing proof of the upper bound (lines 815--832), using \(1-|\operatorname{Re}u| = (1-(\operatorname{Re}u)^2)/(1+|\operatorname{Re}u|)\) with \(|\operatorname{Re}u| \ge \sqrt{1-10\delta}\) immediately sharpens \(40\delta\) to \(\frac{40}{1+\sqrt{1-10\delta}}\delta \approx 20.2\delta\) and nearly doubles the certified threshold.
+
+2. *Sharp, unconditional determinant-sign stability radius \(\|E\|_2 < 1/\sqrt5\)* (upgrade to Section 7, lines 1023--1036):
+   - The paper uses \(|\det(K+E)-\det K|\le 3\|E\|_2\) (requiring \(K+E\) to be a contraction) to certify the determinant sign for \(\|E\|_2 < \frac{4}{15\sqrt5} \approx 0.1193\).
+   - By Weyl's singular-value perturbation inequality, \(\sigma_{\min}(K+tE) \ge \sigma_{\min}(K) - t\|E\|_2 = \frac{1}{\sqrt5} - t\|E\|_2 > 0\) for all \(t\in[0,1]\) whenever
+     \[\|E\|_2 < \frac{1}{\sqrt5} \approx 0.4472.\]
+   - By continuity of \(t\mapsto\det(K+tE)\), \(\operatorname{sgn}(\det(K+E)) = \operatorname{sgn}(\det K)\) holds *unconditionally* (no contraction assumption on \(K+E\)), with a \(3.75\times\) larger radius that is *exact/sharp* (equality fails at \(E = -\frac{1}{\sqrt5}u_3 v_3^{\mathsf T}\)).
+
+3. *Conceptual 4-line proof of the Hamming-distance-6 decoder radius* (fixes missing proof in Section 6 / Verification line 1103):
+   - By =thm:exchange-boundary= and =\eqref{eq:conference-amplitude}=, every balanced cut has \(|Z_T(x)| = 10\sqrt5 \cdot \frac{4}{5\sqrt5} = 8\) for all six totals \(T\in\mathcal T\).
+   - By the linear Segre null \(\sum_{T\in\mathcal T} Z_T(x) = 0\) (=\eqref{eq:segre-nulls}=), at every balanced cut exactly three protocols have sign \(+1\) and three have sign \(-1\), contributing \(3\times 3 = 9\) disagreeing pairs per cut, or \(10\times 9 = 90\) total disagreements across the \(\binom{6}{2}=15\) pairs of protocols.
+   - Since \(S_6\) acts 2-transitively on \(\mathcal T\) (permuting the 10 cuts and permuting \(\{Z_T\}\) up to a common sign), all 15 pairs have the same Hamming distance \(90/15 = 6\), giving error-correction radius \(\lfloor(6-1)/2\rfloor = 2\) without relying on a finite census.
+
+4. *Complete characterization of the \(SO(W)\times SO(V)\)-invariant polynomial ring* (upgrade to =prop:unique-orientation-carrier=):
+   - In the current proof of =prop:unique-orientation-carrier= (lines 358--360), the author composes a plane rotation and a reflection to swap two rows, when a transposition matrix \(P_{ij}\in O(n)\) with \(\det P_{ij}=-1\) already lies in \(O(n)\) and gives the sign flip directly.
+   - More strongly, by =thm:orbit-boundary=(i), the \(O(W)\times O(V)\)-orbit does not split on the singular locus \(\{\det K=0\}\), so every relative invariant \(F(R_-^{\mathsf T}KR_+)=\det(R_-)\det(R_+)F(K)\) of *arbitrary* degree vanishes identically on the irreducible hypersurface \(\det K=0\). Hence \(\det K \mid F\) in \(\mathbb R[K]\), and \(F/\det K\) is \(O(W)\times O(V)\)-invariant, yielding the complete structural decomposition
+     \[F(K) = (\det K)\cdot P\bigl(e_1(K^{\mathsf T}K),\dots,e_n(K^{\mathsf T}K)\bigr)\]
+     and characterizing the full \(SO(W)\times SO(V)\)-invariant ring as \(\mathbb R[e_1(K^{\mathsf T}K),\dots,e_{n-1}(K^{\mathsf T}K),\det K]\).
+
+5. *Uniqueness of Pareto-optimal controls in =thm:hermitian-landscape=* (and shorter equality proof in =thm:continuous-control=):
+   - The identity \(p_1(x) = \bigl(6\sum_i x_i^2 - (\sum_i x_i)^2\bigr)/20 \le 9/5\) holds for *every* Hermitian conference matrix of order six (since \((P_+)_{ij}(P_-)_{ji} = -|C_{ij}|^2/20 = -1/20\)), with equality *if and only if* \(x\in\{\pm 1\}^6\) is a balanced Boolean control.
+   - Because every point on the Pareto frontier =\eqref{eq:mixed-pareto}= saturates \(p_1 e_2 = 216/125\) and \(p_1(p_2+e_2)=513/125\), it forces \(p_1=9/5\). Thus *only* balanced Boolean controls in \([-1,1]^6\) can attain the Pareto frontier in =thm:hermitian-landscape= (currently stated only as existence, line 690). The same 1-line observation also eliminates the need to invoke the multi-affine determinant argument to settle the equality cases of \(h_3\) and \(s_{(2,1)}\) in =thm:continuous-control=.
+
+6. *Skew-symmetric companion and parity constraint in =thm:general-exchange-rigidity=*:
+   - Note that real symmetric conference matrices of order \(2d\) exist only for \(d\) odd (switching one row to all \(+1\) leaves a \((2d-1)\)-vertex \((d-1)\)-regular graph, whose edge count \((2d-1)(d-1)/2\) requires \(d\) odd), so \(2d=4\) and \(2d=8\) do not exist and \(2d=10\) is the first higher order.
+   - Add a brief remark on the skew-symmetric companion (\(C^{\mathsf T}=-C\), \(C^2=-qI\), \(2d\equiv 0\pmod 4\), where \(iC\) is Hermitian): the same commutator proof gives \(\operatorname{spec}(H_Y)=\{1+\alpha_i^2/q\}\), which is cut-independent at order \(2d=4\) (spectrum \(\{2/3,2/3\}\)) and fails at \(2d=8\) (where the Paley tournament \(QR_7\) contains both cyclic and transitive triangles, giving \(\operatorname{Pf}^2\in\{1,9\}\)).
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea939fdb5311
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Complex passive phase-control landscape (\(x\in\mathbb D^6\) / \(\mathbb T^6\))*:
+   - For complex diagonal controls \(x\in\mathbb D^6\) (\(|x_i|\le 1\)), the trace formula \(p_1(x) = \bigl(6\sum |x_i|^2 - |\sum x_i|^2\bigr)/20 \le 9/5\) still holds identically, and \(p_2, e_2, e_3\) are maximized on the torus \(\mathbb T^6\) by convexity/plurisubharmonicity. However, \(\sum x_i = 0\) on \(\mathbb T^6\) has a 3-dimensional manifold of non-Boolean solutions (e.g., two equilateral triangles). Does complex phase control strictly enlarge the \((h_3, s_{(2,1)}, e_3)\) Pareto frontier beyond =\eqref{eq:mixed-pareto}=, and how close can \(e_3\) get to the AM--GM ceiling \((3/5)^3 = 27/125\)?
+
+2. *Maximum attainable holonomy defect \(\delta_{\max} < 1\) and global stability constants*:
+   - Because =thm:squared-rigidity= rules out \(\rho=0\) on all ten cut pairs simultaneously (via the Pfaffian obstruction), \(\delta(C)=1\) is *strictly unattainable* by any order-six Hermitian conference matrix! Consequently, the averaged sectors \((\overline e_3, \overline h_3, \overline s_{(2,1)})\) cannot reach the \(t=0\) endpoint of the single-cut Pareto segment. Determining the exact extremal value \(\delta_{\max} = \max_C \delta(C) < 1\) (and the global infimum/supremum of \(d_{\mathbb R}(C)^2/\delta(C)\)) over all order-six Hermitian conference matrices is a sharp, concrete open problem.
+
+3. *All-order Hermitian squared-spectrum rigidity*:
+   - Combine =thm:general-exchange-rigidity= (real symmetric, all orders) and =thm:squared-rigidity= (Hermitian, order 6): classify all Hermitian conference matrices of arbitrary order \(2d\) whose balanced cross-block spectrum is cut-independent. Conjecturally, \(2d=2\), \(2d=4\) (skew-symmetric), and \(2d=6\) (real symmetric) are the only orders admitting cut-independent balanced spectra over the full Hermitian class.
+
+** Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea92a96533a0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Unproved claim attributed to human proofs* (line 1103 vs. lines 891--896): =Verification= states ="Human proofs cover the ... decoder radius"=, but Section 6 asserts pairwise Hamming distance 6 without proof. Fix by inserting the 4-line \(S_6\)-transitivity + Segre-null proof above.
+- *Omitted isospectrality step in =thm:general-exchange-rigidity=* (lines 433--434): Needs the 1-sentence argument that \(L\) intertwines \(\operatorname{im}P_\pm\), so \(L^*L|_{\operatorname{im}P_+}\) has the same spectrum as \(L^*L|_{\operatorname{im}P_-}\) and hence as \(\frac{4}{q}RR^{\mathsf T}\).
+- *Missing bound \(c\le 3/5\) and slightly inaccurate branch description in =thm:continuous-control=* (lines 628, 634): Add \(3c\le e_1\le 9/5 \implies c\le 3/5\) to justify excluding the root \(c=4/5\), and note that \(e_1=9/5\) holds at the optimum on both branches.
+- *Undefined \(z_T\) and colliding \(R, T\)*: Define \(z_Y = C_{ij}C_{jk}C_{ki}\) before first use (line 649), use \(Y\) instead of \(T\) for balanced triples in Section 5, and rename the real-orbit representative \(R\) in lines 800--832 to \(M\) or \(C_{\mathbb R}\).
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-875f-7701-a3fc-ea91dd95ead5
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade =thm:squared-rigidity= and Section 7 with the two sharp stability results + 4-line decoder proof*: Split =thm:squared-rigidity= into Rigidity and Stability, add the 1-Laplacian proof of \(\lim_{\delta\to 0} d_{\mathbb R}(C)^2/\delta(C) = 20/3\), replace \(\|E\|_2 < 4/(15\sqrt5)\) with the sharp unconditional bound \(\|E\|_2 < 1/\sqrt5\), and insert the 4-line Segre-null + 2-transitivity proof of Hamming distance 6 (closing the Verification overclaim).
+2. *Fix programme-paper compliance, notation collisions, and structural opening*: Replace all =Paper~I=/=Paper~III= references and bibliography ordinals per =papers/style-guide.md=; resolve the \(R\) and \(T\) symbol collisions and define \(z_Y\) and acronyms (=ETF=, =SIC=, =GHZ=); bring the main theorems and a two-track roadmap into Section 1.
+3. *Restructure the ending around mathematical open problems*: Move =Verification= / =Data availability= before the closing discussion or into an appendix, purge internal jargon (="bounded audit"=, ="atomic source bundles"=) and the hard-coded =\newpage=, and close =Discussion= with the three concrete open problems (complex \(\mathbb T^6\) control, \(\delta_{\max}<1\), and all-order Hermitian rigidity).

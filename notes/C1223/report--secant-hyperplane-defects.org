@@ -1,0 +1,167 @@
+#+title: Paper audit — Secant--Hyperplane Defects of Complete Caps
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8819-7493-94be-612a3c242233
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript introduces the hyperplane loss identity (Theorem 1.1), which shows that every hyperplane \(\Pi\) meeting a complete \(k\)-cap \(A\subset\PG(d,q)\) in \(s\) points carries a prescribed quadratic share \(Q(s)\in[0,\Lambda_0]\) of the total overlap loss \(\Lambda_0\), restricting section sizes to a small admissible set \(\cS\). Combining \(\cS\) with the classical global character equations, the secant--hyperplane moment identities (Theorem 1.2), and the secant-local coverage bound \(\varphi_m\), the paper excludes five counting-bound cap sizes in dimensions \(4\) and \(6\) (Theorem 1.3) and constructs a formal countermodel showing that incidence/degree identities alone cannot force spread collisions on a positive proportion of secants (Proposition 8.1). The prose is unusually crisp, calm, and well-structured—close to the Milnor/Serre target of =papers/style-guide.md=—with only a handful of factual slips (e.g., claiming dimension four yielded two exclusions instead of three, and "two or three short runs" instead of at most two), an algebraic typo in Proposition 3.2's proof, an overclaim in Proposition 8.1(d), and minor programme-paper/trust-boundary omissions. The highest-leverage mathematical upgrade is to exploit the *third* exact global character equation \(\sum_\Pi\binom{s_\Pi}{3}=\binom{k}{3}\theta_{d-3}\) (which holds for every cap because no three points are collinear) together with the global and 1-cap-point bracket bounds: this collapses the proofs of all five exclusions (including \(\PG(6,8)\)) to a single three-line one-sided inequality, discovers a missed exclusion inside the paper's own scanned range (\(\PG(4,17)\) at \(k=106\)) plus new exclusions in dimensions \(5\) and \(6\) (\(\PG(5,103)\) at \(k=15151\), \(\PG(6,13)\) at \(k=934\)), and pairs with an exact discriminant identity \(\Delta=4k(q-1)+q^2-8q+8-8\Lambda_0\) that proves analytically why the method stops one step above the counting bound.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8819-7493-94be-6129b1db7ff9
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8819-7493-94be-61282aaf0772
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Abstract self-containment (=secant_hyperplane_defects.tex:44,47=):* The abstract uses \(\theta_d\) and \(\theta_{d-1}\) ("\(\binom{k}{2}(q-1)-\theta_d+k\)", "\(\binom{k}{2}-\theta_{d-1}+q\binom{s}{2}-(k-2)s\)") without defining \(\theta_j=(q^{j+1}-1)/(q-1)\). Adding a five-word parenthetical gloss ("where \(\theta_j=(q^{j+1}-1)/(q-1)\)") makes the abstract self-contained for adjacent coding-theory readers.
+- *Coding-dictionary precision in the introduction (=sections/01-introduction.tex:25-28=):* The sentence "Complete caps are the same objects as parity-check matrices of quasi-perfect linear codes of minimum distance four and covering radius two" omits the two classical perfect exceptions of minimum distance five (the \(5\)-cap in \(\PG(3,2)\) and the \(11\)-cap in \(\PG(4,3)\)), which are only noted later in =sections/02-preliminaries.tex:103-105=. Add "(apart from two perfect exceptions of minimum distance five)" or write "minimum distance at least four".
+- *Programme-paper companion naming (=sections/01-introduction.tex:20,129-130,168-169=):* Per =papers/style-guide.md= ("Programme papers"), companion papers must be named by their own title at first mention and cited thereafter, and the current paper referred to as "this paper".
+  - =01-introduction.tex:20= cites ~\cite{RuddSecantDefects}~ without naming it, and =01-introduction.tex:129-130= calls it "The companion paper~\cite{RuddSecantDefects}". Name /Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs/ at first mention (line 20 or line 129).
+  - =01-introduction.tex:168-169= cites ~\cite{RuddIntegralSecant}~ without naming it, and writes "the present paper" instead of "this paper". Name /Integral Secant Distributions and Line-Code Obstructions for Complete \((k,n)\)-Arcs/ at first mention and replace "the present paper" with "this paper".
+  - Add an unnumbered series coda after Section 9 (=sections/09-conclusion.tex=) placing this paper in the secant-defect series, as prescribed by =papers/style-guide.md= ("cross-paper placement belongs in an unnumbered coda after the mathematical conclusion").
+- *Organization paragraph precision (=sections/01-introduction.tex:182-185=):* "Sections~\ref{sec:hyperplane-loss} and~\ref{sec:moments} prove Theorems~\ref{thm:hyperplane-loss} and~\ref{thm:secant-hyperplane-moments}, including the version for caps complete outside a prescribed set of holes." Only Theorem 1.1 has a holes version (Proposition 3.2 in Section 3); Theorem 1.2 holds for every cap regardless of completeness. Rephrase to attach the holes clause cleanly to Section 3.
+- *Logical hierarchy of exclusions (=sections/01-introduction.tex:115-119= and =sections/07-exclusions.tex:68,79-87=):* The introduction states that "In four of the five cases the admissible set has two elements and the global character equations are already inconsistent over it; the fifth, \(\PG(6,8)\), has five admissible sizes separated by a gap of eleven around the mean, and is excluded by the coverage route." As shown in the mathematical audit below, the global character equations are *already* inconsistent over \(\mathbb R_{\ge0}\) for \(\PG(6,8)\) via the bracket bound (Lemma 5.3), and the 1-cap-point bracket bound settles all five cases uniformly. Rebalancing Section 1 and Section 7 to present the global/1-point bracket test first—and clarifying the genuine complementarity between the one-sided global test (which catches \(\PG(4,17)\) and misses \(\PG(4,8)\)) and the one-sided secant-local test (which catches \(\PG(4,8)\) and misses \(\PG(4,17)\))—will make the paper's architecture sharper and more honest.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8819-7493-94be-612736a17cce
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Proof-boundary hygiene (=sections/07-exclusions.tex:88-90=):* The proof of Theorem 1.3 ends with "The arithmetic in the table is replayed by the exact-arithmetic script described below." Per =papers/style-guide.md= ("Do not interrupt proofs with checker filenames, hashes, archive promises, or novelty defenses"), move this sentence out of the proof environment into Section 7.3.
+- *Redundant ceiling/floor in Theorem 5.2 (=sections/05-integer-feasibility.tex:56-58=):* Because \(P_{\min}\) and \(P_{\max}\) are defined over solutions already satisfying \(\sum_w\binom{w}{2}b_w\equiv C_0\pmod D\), both \((P_{\min}-C_0)/D\) and \((P_{\max}-C_0)/D\) are already integers. Writing \(\lceil\cdot\rceil\) and \(\lfloor\cdot\rfloor\) around them makes a careful reader pause to check whether the congruence was forgotten. Drop the ceiling/floor or note explicitly that they are integers.
+- *Ambiguous \(\PG(3,7)\) sentence (=sections/07-exclusions.tex:117-118=):* "in \(\PG(3,7)\) the global divisibility test excludes \(k=12\), where that bound gives \(13\)." Both routes give \(t_2(3,7)\ge 13\) (excluding \(k=12\)), so "where that bound gives \(13\)" reads like a contradiction. Rewrite as "in \(\PG(3,7)\) the global divisibility test independently excludes \(k=12\), matching the bound \(t_2(3,7)\ge 13\) of~\cite[Section~5]{RuddSecantDefects}."
+- *Clean one-line proof for Lemma 3.1 (=sections/03-hyperplane-loss.tex:53-61=):* Line 58 writes "\(Q(s-j)-Q(s)=j((k-2)-qs)+q\binom{j+1}{2}\ge q\binom{j}{2}\)" for \(s\le s^*\). When \((k-2)/q < s \le s^* = (k-2)/q + 1/2\), the first term \(j((k-2)-qs)\) is actually *negative* (down to \(-jq/2\)), so the inequality is not obvious from the displayed expression as written. Rewriting \(Q(s)=Q(s^*)+\frac{q}{2}(s-s^*)^2\) gives \(Q(s\pm j)-Q(s)=\frac{q}{2}(j^2+2j|s-s^*|)\ge \frac{q}{2}j^2\) in one line for both sides simultaneously, and tightens the run-length bound from \(2+\sqrt{2\Lambda_0/q}\) to \(1+\lfloor\sqrt{2\Lambda_0/q}\rfloor\).
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8819-7493-94be-61265c8d7e80
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Notation collision on \(b\) and \(a,b\) (=sections/05-integer-feasibility.tex:5,44,82-87=):* The letter \(b\) is simultaneously (i) the global hyperplane counts \(b_s\), (ii) the local hyperplane counts \(b_w\), (iii) an endpoint of the secant \(\ell=ab\) (=02-preliminaries.tex:37=, =04-secant-hyperplane-moments.tex:11=), and (iv) the upper bracket integer \(a\le b\) in Lemma 5.3 (=05-integer-feasibility.tex:82-87=), where \(b\) and \(b_w\) collide in the same display: \((a+b-1)R-abt\) and \((w-a)(w-b)b_w\). Rename hyperplane counts to \(n_s, n_w\) (or bracket endpoints to \(u,v\)) to eliminate the clash completely.
+- *Minor notation inconsistencies:*
+  - Unused macro =\newcommand{\cY}{\mathcal Y}= in =secant_hyperplane_defects.tex:29= (never referenced; the covered set is written \(Y\)). Delete it.
+  - =sections/02-preliminaries.tex:64= writes \(T_{ab}\) once, whereas every other occurrence uses \(T_\ell\).
+  - =sections/02-preliminaries.tex:43= and =sections/08-limits.tex:87= use \(d\) for the fourth point of a quadruple \(\{a,b,c,d\}\) while \(d\) is the ambient projective dimension; =sections/04-secant-hyperplane-moments.tex:17= already uses \(\{a,b,u,v\}\), which is cleaner.
+  - Bibliography title casing (=sections/bibliography.tex:59,65=): =RuddIntegralSecant= uses title case while =RuddSecantDefects= uses sentence case. Make both consistent.
+- *Computational trust boundary (=sections/07-exclusions.tex:120-126= and =sections/01-introduction.tex:176-177=):* Both passages refer generically to "the paper's repository" and "its verification README" without naming the script filename, archival URL/DOI, Python/toolchain version, or runtime/resource envelope. Per =papers/style-guide.md= ("Computational and formal evidence"), record the exact artifact identifier, archival pointer (Zenodo DOI or repository tag), toolchain version, and expected output/certificate digest in Section 7.3 (keeping the proof of Theorem 1.3 clean).
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8818-754c-a3a5-deddc4c47d92
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Factual error in the conclusion (=sections/09-conclusion.tex:41-42=):* "dimensions four and six each yield two exclusions in the tested range and dimension five none." Dimension four yields *three* exclusions in Theorem 1.3 (\(\PG(4,7)\), \(\PG(4,8)\), \(\PG(4,16)\)), not two (and four once \(\PG(4,17)\) is included).
+- *Contradiction with Lemma 3.1 (=sections/09-conclusion.tex:7=):* "have sizes in a set of two or three short runs." Lemma 3.1 proves \(\cS\) consists of *at most two* runs of consecutive integers (one or two, never three, since \(Q\) is quadratic). Change "two or three" to "one or two".
+- *Flagged filler phrase (=sections/06-coverage.tex:71=):* "and we record it only for completeness of the certificate." (=papers/style-guide.md= explicitly flags "for completeness"). Tighten to "we include it in the scan certificate but do not use it below."
+- *Date hygiene (=secant_hyperplane_defects.tex:36=):* Update =\date{September 2026}= to the current month and year when revising.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8818-754c-a3a5-dedc355e76ac
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-8818-754c-a3a5-dedb02f7b276
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Exploit the third exact global character equation and the global/1-cap-point bracket bounds (major upgrade).*
+   Because no three points of a cap are collinear, every \(3\)-subset of \(A\) spans a plane (lying in \(\theta_{d-3}\) hyperplanes), so in addition to~\eqref{eq:character} *every* \(k\)-cap in \(\PG(d,q)\), \(d\ge 3\), satisfies the exact third global character equation
+   \[
+    \sum_{\Pi}\binom{s_\Pi}{3}=\binom{k}{3}\theta_{d-3},
+   \]
+   equivalently the shortened moment system over hyperplanes through a fixed cap point \(p\in A\) (with \(v_\Pi=s_\Pi-1\)):
+   \[
+    \sum_{\Pi\ni p}1=\theta_{d-1},
+    \qquad
+    \sum_{\Pi\ni p}v_\Pi=(k-1)\theta_{d-2},
+    \qquad
+    \sum_{\Pi\ni p}\binom{v_\Pi}{2}=\binom{k-1}{2}\theta_{d-3}.
+   \]
+   (In the coding dictionary of Section 2.3, \(C_A^\perp\) has minimum distance \(\ge 4\), so \(A_1^\perp=A_2^\perp=A_3^\perp=0\) and Pless's power moment identities supply four exact moments, not three.)
+   Applying Lemma 5.3 (Bracket bound) to the *global* character equations gives the one-sided real obstruction
+   \[
+    \sum_{\Pi}(s_\Pi-a)(s_\Pi-b)=2N\theta_{d-2}-(a+b-1)k\theta_{d-1}+ab\theta_d \ge 0,
+   \]
+   and applying it to the *1-cap-point* system (equivalently \(\frac{1}{k}\sum_\Pi s_\Pi(s_\Pi-a)(s_\Pi-b)\ge 0\)) gives
+   \[
+    \sum_{\Pi\ni p}(v_\Pi-(a-1))(v_\Pi-(b-1))=2\binom{k-1}{2}\theta_{d-3}-(a+b-3)(k-1)\theta_{d-2}+(a-1)(b-1)\theta_{d-1}\ge 0.
+   \]
+   Concrete consequences verified in exact arithmetic:
+   - *All five exclusions of Theorem 1.3 fall to this single one-sided inequality* (using *only* \(Q(s)\ge 0\), without \(Q(s)\le\Lambda_0\), integrality, Theorem 1.2, or \(\varphi_m\)): the global bracket sum is negative for \(\PG(4,7)\) (\(-6976\)), \(\PG(4,16)\) (\(-26760\)), \(\PG(6,8)\) (\(-1151556\)), and \(\PG(6,9)\) (\(-2273368\)), while the 1-cap-point bracket sum is negative for *all five*—including \(\PG(4,8)\) (\(-36\))!
+   - *New exclusion missed inside the paper's own scanned range (\(d=4, q\le 64\)):* \(\PG(4,17)\) at its counting bound \(k=106\) (\(\Lambda_0=405\), \(Q(4)=31\), \(Q(5)=-5\), \(Q(6)=-24\), \(Q(7)=-26\), \(Q(8)=-11\), \(Q(9)=21\)) has global bracket sum \(\sum_\Pi(s_\Pi-4)(s_\Pi-9)=-28254<0\) (and 1-cap-point sum \(-510<0\)), proving \(t_2(4,17)\ge 107\). The paper's scan missed it because it solved the global system only when \(|\cS|\le 3\) (here \(|\cS|=10\)) and applied the bracket bound only to the secant-local system (where \(\tau_0=-1\)).
+   - *Settling the dimension-five question (=sections/09-conclusion.tex:41-46=):* Because the global and 1-cap-point bracket tests are \(O(1)\) closed-form arithmetic checks (requiring no dynamic programme), they run to large \(q\) instantaneously. They immediately yield exclusions in dimension \(5\) (\(\PG(5,103)\) at \(k=15151\), \(\Lambda_0=40237\), bracket \((135,160)\)) and further exclusions in dimension \(6\) (\(\PG(6,13)\) at \(k=934\), \(\Lambda_0=423\), bracket \((64,81)\)), proving that the absence of \(d=5\) hits in \(q\le 16\) is a small-number effect rather than a parity obstruction.
+   - *Even sharper cubic global tests:* Using all four exact global moments, both \(\sum_\Pi(s_\Pi-s_{\min})(s_\Pi-a)(s_\Pi-b)\ge 0\) and \(\sum_\Pi(s_{\max}-s_\Pi)(s_\Pi-a)(s_\Pi-b)\ge 0\) are exact closed-form tests whenever \(\cS\subseteq[s_{\min},s_{\max}]\).
+
+2. *Exact discriminant identity for \(Q(s)\) — turning Section 8.1 from an empirical observation into a theorem.*
+   Using \(q\theta_{d-1}=\theta_d-1\) and \(\theta_d=N(q-1)+k-\Lambda_0\), the \(4k^2\) term in the discriminant \(\Delta=(2k-4+q)^2-8q(N-\theta_{d-1})\) of \(2Q(s)\) cancels identically, giving the exact formula
+   \[
+    \Delta = 4k(q-1) + q^2 - 8q + 8 - 8\Lambda_0.
+   \]
+   This immediately proves rigorously what Section 8.1 (=sections/08-limits.tex:6-15=) only observes empirically in the scanned range:
+   - \(Q(s)\) has real roots if and only if \(\Lambda_0 \le \frac{1}{2}k(q-1) + \frac{1}{8}(q^2-8q+8)\).
+   - Passing from the counting bound \(k_0\) to \(k_0+1\) adds \(k_0(q-1)+1\) to \(\Lambda_0\), so \(\Lambda_0(k_0+1)\ge k_0(q-1)+1\), which exceeds \(\frac{1}{2}(k_0+1)(q-1)+\frac{1}{8}(q^2-8q+8)\) whenever \(k_0 \ge (q^2-4q+4)/(4(q-1)) \approx q/4\) (hence for *all* \(d\ge 4\) and all \(q\ge 2\), except possibly \(d=4, q=2\)). Thus \(\Delta<0\), \(Q(s)>0\) everywhere, and \(\cS\) is *provably* a single interval containing the mean one step above the counting bound for every \((d,q)\) with \(d\ge 4\).
+   - It also explains quantitatively when the global bracket test fires: since \(\sum_\Pi(s_\Pi-\sigma_1)(s_\Pi-\sigma_2)=\frac{2}{q}\theta_{d-1}\Lambda_0\), rounding the roots \((\sigma_1,\sigma_2)\) outward to \((a,b)=(\lfloor\sigma_1\rfloor,\lceil\sigma_2\rceil)\) shifts the average by \(-\Theta(\sigma_2-\sigma_1)=-\Theta(\sqrt{k/q})\), so the global bracket test fires whenever \(\Lambda_0/q^2 \lesssim \sqrt{k/q}\), i.e., \(\Lambda_0 \lesssim q^{(d+5)/4}\).
+
+3. *Point-local moment identity for \(x_0\notin A\) and unified shortening hierarchy.*
+   Counting hyperplanes through a fixed non-cap point \(x_0\notin A\) gives
+   \[
+    \sum_{\Pi\ni x_0}1=\theta_{d-1},
+    \qquad
+    \sum_{\Pi\ni x_0}s_\Pi=k\theta_{d-2},
+    \qquad
+    \sum_{\Pi\ni x_0}\binom{s_\Pi}{2}=N\theta_{d-3}+q^{d-2}r(x_0),
+   \]
+   because a pair \(\{a,b\}\subseteq A\) spans a line with \(x_0\) if \(x_0\in ab\) (\(r(x_0)\) pairs) and a plane otherwise. Applying Lemma 5.3 yields a *pointwise* lower bound \(r(x_0)\ge\lceil\rho_0\rceil\) for every \(x_0\notin A\) (e.g., \(r(x_0)\ge 19\) for every point off a hypothetical \(293\)-cap in \(\PG(6,8)\)), giving a transparent geometric picture of why the global bracket contradiction happens. Moreover, summing \(Q(s_\Pi)\) over hyperplanes through a fixed secant \(\ell\) gives \(\sum_{\Pi\supset\ell}Q(s_\Pi)=q^{d-2}T_\ell+\theta_{d-3}\Lambda(A)\), which shows explicitly that the first moment of \(Q(s_\Pi)\) over \(\Pi\supset\ell\) is algebraically equivalent to Theorem 1.2 (a useful clarification for Open Problem (1) in Section 9, which currently suggests that the distribution of \(Q(s_\Pi)\) over \(\Pi\supset\ell\) is entirely unused—its first moment is already encoded by Theorem 1.2, so any new constraint must come from higher moments of \(Q(s_\Pi)\) or from coupling different secants).
+
+4. *Sharper lower bound in Proposition 3.2 (prescribed holes).*
+   In =sections/03-hyperplane-loss.tex:85-88=, the proof actually yields the tighter two-sided inequality \(-u_\Pi \le Q(s_\Pi) \le \Lambda_0 + u - u_\Pi\), where \(u_\Pi=\#\{x\in\cH\cap\Pi:r(x)=0\}\). Replacing the final admissible set \(\{s:-h\le Q(s)\le\Lambda_0+h\}\) by \(\{s:-\max_\Pi|\cH\cap\Pi|\le Q(s)\le\Lambda_0+h\}\) is dramatically sharper when \(\cH\) is a geometric object such as a conic or quadric (as in =RuddSecantDefects=), where \(\max_\Pi|\cH\cap\Pi|\ll h\).
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-8818-754c-a3a5-deda05522c3c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Infinite families of counting-bound exclusions:* Do there exist infinitely many prime powers \(q\) (for fixed \(d\ge 4\)) for which the counting-bound size \(k_0(d,q)\) is excluded by the global or 1-cap-point bracket bound? By the discriminant/rounding heuristic above, exclusion requires \(\Lambda_0 \lesssim q^{(d+5)/4}\) out of a range of length \(k_0(q-1)\asymp q^{(d+1)/2}\) (probability \(\sim q^{(3-d)/4}\)). For \(d=4\), the sum \(\sum_{q\text{ prime power}} q^{-1/4}\) diverges strongly, making an infinite family in \(\PG(4,q)\) overwhelmingly plausible (and perhaps provable via Diophantine approximation to \(\sqrt{2q}\) along prime powers, or unconditionally for \(d=4\) if one can control \(\{ \sqrt{2q^3} \}\)).
+- *Coupling \(Q(s_\Pi)\) with the global fourth moment and \(c_4(A)\):* Since \(\sum_\Pi\binom{s_\Pi}{4}=\binom{k}{4}\theta_{d-4}+q^{d-3}c_4(A)\), the nonnegativity of \(\sum_\Pi Q(s_\Pi)^2\) (a degree-4 polynomial in \(s_\Pi\)) gives a direct lower bound on \(c_4(A)\), and conversely upper bounds on \(Q(s_\Pi)\le\Lambda_0\) give \(\sum_\Pi Q(s_\Pi)^2 \le \Lambda_0 \sum_\Pi Q(s_\Pi) = \theta_{d-1}\Lambda_0^2\). Testing whether \(\sum_\Pi Q(s_\Pi)(\Lambda_0 - Q(s_\Pi))\ge 0\) (a degree-4 polynomial inequality that *survives* an interval admissible set \(\cS\), directly answering Open Problem (1)!) yields a nontrivial upper bound on \(c_4(A)\) or a new exclusion above the counting bound is a clean follow-on investigation.
+- *Removing \(\Lambda_0\equiv 0\pmod 3\) in Proposition 8.1:* In the abstract countermodel, introducing one or two points of index \(r(x)=3\) (three disjoint pairs from a \(6\)-set meeting at \(x\), contributing \(+2\) to \(\Lambda_0\) and \(+3\) to \(\sum\binom{r(x)}{2}\)) shifts \(\Lambda_0\pmod 3\) freely without violating (a)--(c), if one allows \(r(x)\le 3\).
+
+** Subtle technical gaps, edge cases, and overclaims spotted
+:PROPERTIES:
+:ID: org:01a21a3f-8818-754c-a3a5-ded98e995ece
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Overclaim in Proposition 8.1(d) (=sections/08-limits.tex:55-56,72-73=):*
+   The proposition assumes only \(\Lambda_0\le k(k-1)/24\) and concludes in (d) that "at most \(6M=2\Lambda_0=o(N)\) pairs have \(T_\ell>0\)." If \(\Lambda_0=\lfloor k(k-1)/24\rfloor\), then \(2\Lambda_0\approx N/6\), which is *not* \(o(N)\). The proof (=08-limits.tex:101-103=) only establishes \(\Lambda_0=O(kq)=o(k^2)\) *near the counting bound*. Fix by either strengthening the hypothesis to \(\Lambda_0=o(k^2)\) (with \(\Lambda_0\le k(k-1)/24\) for large \(q\)) or writing in (d) "exactly \(6M=2\Lambda_0\) pairs have \(T_\ell>0\), which is \(o(N)\) whenever \(\Lambda_0=o(k^2)\)."
+2. *Algebraic typo in the proof of Proposition 3.2 (=sections/03-hyperplane-loss.tex:95=):*
+   "The nonnegative summands over the whole space add to \(\Lambda(A)+u\) with \(\Lambda(A)\) as in~\eqref{eq:overlap-loss}, and \(\Lambda(A)=N(q-1)-(\theta_d-k-u)=\Lambda_0+u\)." By~\eqref{eq:overlap-loss}, \(\Lambda(A)=\sum_{x\in Y}(r(x)-1)\) *is* already the sum of the nonnegative summands, so writing \(\Lambda(A)+u\) double-counts \(u\). Replace "\(\Lambda(A)+u\)" with "\(\Lambda(A)\)".
+3. *Incomplete negative claim about the scanned domain (=sections/01-introduction.tex:119-121= and =sections/07-exclusions.tex:110-113=):*
+   "A deterministic exact-arithmetic scan over \(d\le 6\) and small \(q\) (Section 7) finds no other gain over the counting bound in dimension at least four" and "the five parameter sets above are the only ones in the scanned domain at which the smallest excluded \(k\) equals the counting bound." As shown above, \(\PG(4,17)\) at \(k=106\) *is* in the scanned domain (\(d=4, q\le 64\)) and *is* excluded by the paper's own Proposition 5.1 + Lemma 5.3; it was missed only because the scan restricted global testing to \(|\cS|\le 3\). Once the global and 1-cap-point bracket tests are added to the scan, Theorem 1.3 gains \(\PG(4,17)\) (and, if \(d=5,6\) are scanned further with the \(O(1)\) bracket test, \(\PG(5,103)\) and \(\PG(6,13)\) as well).
+4. *Factual errors in Section 9 (=sections/09-conclusion.tex:7,42=):*
+   - Line 7 says "two or three short runs" (should be "one or two short runs" by Lemma 3.1).
+   - Line 42 says "dimensions four and six each yield two exclusions" (dimension four yields three in Theorem 1.3, four with \(\PG(4,17)\)).
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8818-754c-a3a5-ded8d8a302a2
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Add the third global character equation \(\sum_\Pi\binom{s_\Pi}{3}=\binom{k}{3}\theta_{d-3}\) and the global/1-cap-point bracket bounds to Sections 2, 5, and 7, and update Theorem 1.3 and the scan.* This unifies all five existing exclusions under a single three-line one-sided proof, adds the missed exclusion \(t_2(4,17)\ge 107\) (plus \(t_2(5,103)\ge 15152\) and \(t_2(6,13)\ge 935\) if the \(O(1)\) bracket scan is extended), and settles the dimension-five question at the end of Section 9.
+2. *Insert the exact discriminant identity \(\Delta=4k(q-1)+q^2-8q+8-8\Lambda_0\) into Section 3 / Section 8.1.* This upgrades Section 8.1 from an empirical remark about the scanned domain into a clean, unconditional proof that \(\cS\) collapses to a single interval one step above the counting bound for all \(d\ge 4\), and simultaneously tightens Lemma 3.1's proof and run-length bound.
+3. *Fix the four technical/editorial bugs and style-guide compliance items in one pass:* correct the \(o(N)\) overclaim in Proposition 8.1(d), the \(\Lambda(A)+u\) typo in Proposition 3.2's proof, the two factual slips in Section 9 ("two or three runs", "dimensions four and six each yield two exclusions"), the \(b/b_w\) notation collision in Section 5, the companion-paper title mentions + unnumbered series coda, and the archival verification pointer in Section 7.3.

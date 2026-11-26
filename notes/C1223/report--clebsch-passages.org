@@ -1,0 +1,145 @@
+#+title: Paper audit — The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e8350d3d11
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript (Paper III of the Clebsch programme) proves three groups of results: (1) Hitchin's icosahedral incidence double cover of \(\mathbf P(H)\) has function field \(\Q(\mathbf P(H))(\sqrt{5J_0})\) and finite Stein algebra \(\mathcal O\oplus\mathcal O(-3)\) with \(z^2=5J_0\), pinned down by the complete reduced \(\Q(\sqrt5)\)-fibre over \([xyz]\); (2) relative to a marking datum \(\mathfrak m\), deck exchange transports through a six-axis conference pair \((C,Z)\)—admitting four equivalent cubic formulas (triangle product, middle-exterior diagonal, commutator Pfaffian, oriented spectral-block determinant) and local rigidity—and returns via the Petersen pair-sum map to the exact degree-six zonal harmonic cubic \(-784000\sigma_3/1247103\); and (3) independently of Hitchin's cover, cut-independent balanced exchange spectrum uniquely characterizes symmetric conference order \(6\), while aligned four-sets reconstruct any two-graph up to complement from \(n\ge 7\) (sharp) and any symmetric conference signing from \(n\ge 10\) in \(3n^2-23n+45\) one-bit queries.
+
+The prose is mathematically disciplined and largely free of generic AI filler, with a genuinely strong verification appendix that draws explicit trust boundaries. Its main expositional weaknesses are structural and rhetorical: a forward proof dependency of Section 3 on Section 4, an oversized Section 5 (1,062 lines) that interrupts the main source--shadow--return route with 450 lines of standalone combinatorics, heavy repetition of defensive caveats (6--7 occurrences each for the ambient harmonic non-identification and the \(\mathbf Z[1/N]\) integral boundary), and severe symbol overloading (\(X, W, B, Q, R, \mathfrak m\)).
+
+Mathematically, the paper contains two concrete errors that must be fixed immediately—an algebraic typo in the displayed pullback factorization (=sections/03-marked-sheet-transport.tex:18--19=) and an inverted sentence claiming the cubic equality "kills" the scalings when it preserves them (=sections/05-conference-operator.tex:536--537=)—alongside three high-leverage, zero-computation upgrades: a 3-line Schur's Lemma proof extending Theorem 5.3 from fixed-constant equality to variable-\(\mu\) proportionality, a clean factoring of Theorem 5.2 showing that translation-invariance of \(\mathcal T_A\) alone forces \(A^2=\lambda I\) over any field, and a 1-sentence proof that the determinant-line trivialization in Theorem 5.1(2) holds over \(E=\Q(\sqrt5)\) itself.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e7f382d619
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e6dafcd4dc
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Abstract reads as a dense table of contents with undefined symbols* (=clebsch_passages.tex:34--70=): The 36-line abstract uses \(\iota_t^*J_0=16\sigma_3^2\), \((C,Z)\), \(A^2=\lambda I\), and \(-784000\sigma_3/1247103\) without defining \(\iota_t, \sigma_3, n, A\), and packs defensive caveats ("the sheet alone supplies none of that marking", "not an identification of their ambient harmonic representations", "independent of the unresolved problem...") into the abstract. Trim to ~18--20 lines answering the style guide's four questions (object, principal theorems, governing mechanism, key boundaries), removing local caveats.
+- *Break up Section 5 and restore a contiguous main route* (=sections/05-conference-operator.tex:1--1062=): Section 5 is over half the manuscript and interrupts the source--shadow--return narrative (Sections 2--5.1 and 6) with 450 lines of standalone conference combinatorics (Sections 5.2--5.3). Move Sections 5.2--5.3 into a separate Section 7 ("Standalone structural consequences of the conference carrier") *after* Section 6 ("The degree-six harmonic realization"). Then the main route runs linearly through Sections 2--6 without asking first-pass readers to jump over 450 lines.
+- *Eliminate the forward proof dependency of Section 3 on Section 4* (=sections/02-orientation-cover.tex:84=, =sections/03-marked-sheet-transport.tex:89,127--134=, =sections/04-arithmetic-specialization.tex:69--84=): Section 3 proves Proposition 1.2 (=thm:marked-sheet-comparison=) using the configuration exchanger \(R\) and the complete-fibre analysis from Section 4.1--4.2, which are only defined later. Move Section 4.1--4.2 (the \([xyz]\)-fibre and exchanger \(R\)) ahead of Section 3, leaving only the finite-field spinor specialization (Section 4.3) as a downstream arithmetic subsection.
+- *Programme-paper boundary violation in the body* (=sections/05-harmonic-realization.tex:198--200=): "...and it has no connection with the field of order eleven over which the Clebsch code is reconstructed elsewhere in this series; the coincidence of the two elevens is accidental." Per =papers/style-guide.md= ("Programme papers"), body text must retain standalone identity and must not refer to "elsewhere in this series" (nor to "the Clebsch code", which is undefined in this paper). Either delete the clause or name and cite the companion paper by its own title.
+- *Conclusion recapitulates the abstract instead of ending with synthesis and open problems* (=sections/09-conclusion.tex:1--48=): Almost every sentence restates results already summarized in the abstract and introduction. Shorten the recap to one conceptual paragraph and add 3--4 crisp, actionable open problems (global weighted solutions to \(\Phi_A=\mu\mathcal T_A\); exact bad-prime set for the integral Mukai--Umemura model; optimal non-adaptive query constant for aligned-four-set reconstruction).
+- *Update front-matter date on next revision* (=clebsch_passages.tex:29=): Currently =\date{August 2026}=; update to current month/year whenever revised.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e5877c36b0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Delete duplicated proof in Section 2.3* (=sections/02-orientation-cover.tex:292--357=): The subsection "Square class from one fibre" (lines 292--328) proves the general descent lemma for normal varieties with \(H^0=k\) and \(\operatorname{Cl}(X)[2]=0\). Immediately afterward, "Square class from the branch divisor" (lines 330--356) re-proves the exact same argument line by line for \(X=\mathbf P(H)\). Replace lines 330--356 with a 3-line specialization citing \(H^0(\mathbf P(H),\mathcal O)=\Q\) and \(\operatorname{Pic}(\mathbf P(H))=\mathbf Z\).
+- *Fix undefined phrase in Introduction's marking definition* (=sections/01-introduction.tex:150--151=): "...the five plane triples labelled so that \(q_1=xyz\) and \(\sum q_i=0\)..." At this point, "the five plane triples" has not been defined; add a one-clause gloss ("the five triples of mutually orthogonal symmetry planes of the icosahedron") as in Section 2.1 (=sections/02-orientation-cover.tex:21--23=).
+- *Clarify balanced-cut label \(B_{14}=0110\)* (=sections/05-conference-operator.tex:843=): Calling \(0110\) by the name \(B_{14}\) is jarring when \(B_{12}=1100\) and \(B_{13}=1010\) have 1s at the subscripted positions. Add a half-sentence explaining that \(B_{1k}\) denotes the balanced \(2+2\) partition pairing \(1\) with \(k\) (normalized with fourth bit \(0\)).
+- *Promote the adaptive query theorem out of Remark 5.7* (=sections/05-conference-operator.tex:979--999=): Remark 5.7 (=rem:alignment-query-count=) is 68 lines long and contains a complete proof of a genuine theorem: an adaptive one-bit aligned-four-set decoder reconstructs any \(n\)-vertex two-graph up to complement in \(\binom n2 + O(n)\) queries, matching the counting lower bound to leading order. Promote the lower bounds and adaptive upper bound to a standalone Proposition/Corollary following Theorem 5.5.
+- *Explain the fixed-line tetrahedral geometry in Section 6* (=sections/05-harmonic-realization.tex:153--178=): Point out explicitly that \(v_{12},v_{13},v_{14},v_{15}\) are the four cube diagonals \((\pm 1,\pm 1,\pm 1)\) and \(y=(4,-1,-1,-1,-1)\) is the tetrahedral (\(A_4\))-invariant fixed line, making it immediately transparent why \(F_y\) is symmetric under signed coordinate permutations and why only even monomials survive the spherical integral.
+- *Semantic label mismatch* (=sections/01-introduction.tex:179--180=): =\begin{proposition}...\label{thm:marked-sheet-comparison}= uses a =thm:= prefix on a Proposition (minor, worth keeping consistent with =prop:= if not frozen in external manifests).
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e4a74999f6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Severe symbol overloading across sections* (=papers/style-guide.md=, "Introduce one notation for one role"):
+  - \(\mathfrak m\): marking datum (=sections/01-introduction.tex:149=, =sections/03-marked-sheet-transport.tex:7=) vs. maximal ideal of \(E[[x_1,\dots,x_n]]\) (=sections/02-orientation-cover.tex:110--128=). Use \(\mathfrak M\) or \(\mathfrak p\) for the maximal ideal.
+  - \(X\): Mukai--Umemura threefold (=sections/02-orientation-cover.tex:157=), generic normal variety (=sections/02-orientation-cover.tex:297=), ordered six-axis set (=sections/05-conference-operator.tex:18=), tangent matrix (=sections/05-conference-operator.tex:501=).
+  - \(W\): \(\Q^3\) (=sections/02-orientation-cover.tex:149=), 15-dimensional space of hollow symmetric \(6\times 6\) matrices (=sections/05-conference-operator.tex:383=), Segre--Igusa polar coordinates \(W_T\) (=sections/05-conference-operator.tex:241=), bond-order invariant \(W_6(F)\) (=sections/05-harmonic-realization.tex:209=).
+  - \(B\): Zariski neighborhood of \([xyz]\) (=sections/02-orientation-cover.tex:367=), \(\mathbf P(V_E)\) (=sections/01-introduction.tex:182=, =sections/03-marked-sheet-transport.tex:12=), spectral block \(B_T(x)\) (=sections/05-conference-operator.tex:211=), sign matrix (=sections/05-conference-operator.tex:344=), linear map \(\operatorname{im}P_-\to\operatorname{im}P_+\) (=sections/05-conference-operator.tex:513=).
+  - \(R\): pinching ring (=sections/02-orientation-cover.tex:114=), ramification divisor (=sections/02-orientation-cover.tex:254=), DVR (=sections/02-orientation-cover.tex:411=), exchanger matrix (=sections/04-arithmetic-specialization.tex:71=), off-diagonal block of \(C\) (=sections/05-conference-operator.tex:626=).
+  - \(E\): \(\Q(\sqrt5)\) throughout vs. lower-right \(d\times d\) block of \(C\) (=sections/05-conference-operator.tex:626=).
+  - \(Q\): quadratic form \(x^2+y^2+z^2\) (=sections/01-introduction.tex:9=), 4-subset (=sections/05-conference-operator.tex:35=), \(C/\sqrt q\) (=sections/05-conference-operator.tex:670=).
+  - \(t\) vs. \(\phi\): Sections 2--4 use \(t\) for the root of \(t^2-t-1=0\), then Section 6 (=sections/05-harmonic-realization.tex:11=) switches to \(\phi=(1+\sqrt5)/2\) without stating \(\phi=t\).
+  - \(\mathbf R\) vs. \(\mathbb R\): Sections 1--5 use =\mathbf R=, =\mathbf C=, =\mathbf Q=, =\mathbf Z=, while Section 6 (=sections/05-harmonic-realization.tex:46,101,140,145=) switches to =\mathbb R=. Standardize on =\mathbf R=.
+- *Undefined symbols at local use*:
+  - \(\chi_q\) and unsubscripted \(J\) in =sections/04-arithmetic-specialization.tex:148--150=: define \(\chi_q\) as the quadratic character on \(\F_q\) (with \(\chi_q(0)=0\)) and write \(J_{\mathbf Z}\) to match Section 2 (=sections/02-orientation-cover.tex:436=).
+  - \(\varepsilon\) in =sections/05-conference-operator.tex:417=: Theorem 5.3 is stated for \(F_S=h_S-4\tau_S\) (\(\varepsilon=+1\)), so =\varepsilon= is dangling inside the proof.
+- *Consolidate repeated defensive disclaimers*:
+  - "No map between ambient harmonic spaces / different polynomial domains" is repeated six times (=clebsch_passages.tex:58--60=, =sections/01-introduction.tex:65--67,221--223=, =sections/05-harmonic-realization.tex:135--149=, =sections/09-conclusion.tex:29--30=, =sections/07-marking-ambiguities.tex:42--47=). Keep it once in the Introduction and once with its 10-line Schur proof in Section 6; cut the rest.
+  - "Unspecified finite set of bad primes \(\mathbf Z[1/N]\)" is repeated seven times (=clebsch_passages.tex:67--69=, =sections/01-introduction.tex:285--289=, =sections/02-orientation-cover.tex:449--469=, =sections/03-marked-sheet-transport.tex:47--49=, =sections/04-arithmetic-specialization.tex:61--64,152--156=, =sections/09-conclusion.tex:40--45=). State it cleanly once in Section 2's "Integral boundary" paragraph and once as an Open Problem in the Conclusion; cut the intermediate reminders in Sections 3 and 4.
+  - "Standalone / supplies no hypothesis to Hitchin's cover" is repeated four times (=sections/01-introduction.tex:23,260--262=, =sections/05-conference-operator.tex:14--16,609--613=, =sections/09-conclusion.tex:37--38=). Once in the Introduction (and via structural separation into Section 7) is sufficient.
+- *Verification appendix completeness* (=sections/08-verification.tex:36,96--110=): Appendix B is commendably honest about partial mechanism coverage and kernel axioms, but (a) mentions "Three paper-specific Lean gates" while naming only =ClebschGoldenReturn=, (b) omits the Lean/Mathlib toolchain version and archival repository/DOI link required by =papers/style-guide.md= (lines 238--256), and (c) leaks internal audit-row identifiers (=OPER-3=, =OPER-4= in =literature-boundaries.md=, line 107; also cited in body prose at =sections/05-conference-operator.tex:373,1044,1055=). Move all priority-audit archive notes out of the mathematical body into Appendix B, name all three Lean gates, and add toolchain/release metadata.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e33d00db51
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Duplicated word* (=sections/01-introduction.tex:74--76=): "in Sections~\ref{sec:incidence-fibre} and Section~\ref{sec:configuration-exchanger}" \(\to\) "in Sections~\ref{sec:incidence-fibre} and~\ref{sec:configuration-exchanger}".
+- *Missing accent on étale* (=sections/01-introduction.tex:195=, =sections/02-orientation-cover.tex:142,208,374,391,444=, =sections/03-marked-sheet-transport.tex:25,33=, =sections/09-conclusion.tex:5=): Write =\'etale= consistently.
+- *Overuse of corrective "not X, but Y" / "rather than" syntax*: While the vocabulary is admirably free of chatbot clichés, corrective negation clauses appear heavily (=sections/02-orientation-cover.tex:74--75,137--139,431--432=, =sections/03-marked-sheet-transport.tex:108,116,135=, =sections/05-conference-operator.tex:170--178,619=, =sections/05-harmonic-realization.tex:6,194=). State positive claims directly and cut defensive negations that do not resolve a real ambiguity.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e2585e388e
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps, errors, and edge cases spotted
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e1128c7c97
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Algebraic typo in the displayed pullback factorization* (=sections/03-marked-sheet-transport.tex:18--19=):
+   The display reads
+   \(z^2 = 5\iota_t^* J_0 = 80\sigma_3^2 = (z - 4\sqrt5\,\sigma_3)(z + 4\sqrt5\,\sigma_3)\),
+   which is false (the right-hand side is \(z^2 - 80\sigma_3^2 = 0\), not \(80\sigma_3^2\)). Fix to \(z^2 - 5\iota_t^*J_0 = z^2 - 80\sigma_3^2 = (z-4\sqrt5\,\sigma_3)(z+4\sqrt5\,\sigma_3)=0\).
+2. *Inverted mathematical statement in the tangent-space discussion* (=sections/05-conference-operator.tex:535--537=):
+   "By Theorem~\ref{thm:conference-equality-rigidity} the Jacobian \(J\) is injective on \(\ker\mu\): the conference deformations the cubic equality kills are exactly the scalings."
+   This states the exact opposite of the truth: the cubic equality *preserves* the scalings (\(\mathbf R\,C = \ker J\)) and *kills* the four-dimensional non-scaling conference deformations (\(\ker\mu \cong \mathbf 4\)). Fix to: "the conference deformations that survive the cubic equality are exactly the scalings" (or "the cubic equality kills all non-scaling conference deformations \(\ker\mu\)").
+3. *Hidden arithmetic step in the \(E\)-rational determinant-line trivialization* (=sections/05-conference-operator.tex:213--220=):
+   Theorem 5.1(2) works over \(E=\Q(\sqrt5)\) and asserts that "the inherited symmetric forms and these orientations trivialize the determinant line" \(\det(V_{T,-})\otimes\det(V_{T,+})^{-1}\). Neither \(V_{T,+}\) nor \(V_{T,-}\) has an orthonormal basis over \(E\) (an orthogonal basis of \(V_{T,+}\) over \(E\) has squared norm \(2(t+2)\), whose norm to \(\Q\) is \(20 \notin \Q^{\times 2}\)). A referee will ask whether the trivialization holds over \(E\) or only over \(\mathbf R\). It *does* hold over \(E\), and the proof is one line: since \(V_{T,+}\perp V_{T,-}\) and \(\operatorname{disc}(\Q^6)=1\), \(\operatorname{disc}(V_{T,+})\operatorname{disc}(V_{T,-}) = 1\) in \(E^\times/E^{\times 2}\), so \(\operatorname{disc}(V_{T,-})\operatorname{disc}(V_{T,+})^{-1} = \operatorname{disc}(V_{T,-})^2 \in E^{\times 2}\) is automatically a square in \(E\). Add this sentence.
+4. *Minor complementation slip in the proof of Theorem 5.5* (=sections/05-conference-operator.tex:824--825=):
+   "complement one candidate if necessary, and switch graph representatives so that both vanish on \(Q\)." Complementing *one* candidate makes both agree on \(Q\); making both *vanish* on \(Q\) may require complementing both simultaneously (still valid since faithfulness is up to complement). Change to "complementing either or both candidates if necessary so that both vanish on \(Q\)".
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31e060e98298
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade Theorem 5.3 from fixed-constant equality (\(h_S = 4\tau_S\)) to variable-\(\mu\) proportionality (\(\Phi_A = \mu\mathcal T_A\))*:
+   Theorem 5.3 currently fixes \(\mu=4\) and leaves variable-\(\mu\) proportionality unaddressed locally. Because \(W \cong \mathbf 1 \oplus \mathbf 4 \oplus \mathbf 5 \oplus \mathbf 5\) as a \(G\)-module (\(G\cong A_5\)) with \(\mathbf 1 = \mathbf R\,C \subset \ker J\), Schur's Lemma implies \(\operatorname{im} J \cap (\mathbf R^{20})^G = \{0\}\). Meanwhile \(\tau(C) = (\tau_S(C))_S\) is a nonzero \(G\)-invariant vector in \((\mathbf R^{20})^G\), so \(\tau(C)\notin\operatorname{im} J\). Hence the augmented Jacobian \((X,\delta\mu) \mapsto J(X) - (\delta\mu)\tau(C)\) at \((C,4)\) has rank \(15\) (maximal) with kernel \(\mathbf R\,C \times \{0\}\). By the implicit function theorem, near \(C\) the entire proportionality locus \(\{(A,\mu)\in W\times\mathbf R : \Phi_A=\mu\mathcal T_A\}\) coincides with \(\mathbf R\,C \times \{4\}\). This is a 3-line, zero-computation upgrade that directly closes the local version of the variable-\(\mu\) question in Theorem 5.2, and yields the striking geometric corollary that *the icosahedral equiangular tight frame is locally isolated among all 6-vector equal-norm tight frames in \(\mathbf R^3\) by the single polynomial proportionality \(\Phi_A \propto \mathcal T_A\)*.
+2. *Factor Theorem 5.2 into its two true mechanisms and drop the reality hypothesis in part (1)*:
+   The proof of \(A^2=\lambda I\) in Theorem 5.2 (=sections/05-conference-operator.tex:334--343=) never uses \(\mathbf R\) and uses \(\Phi_A\) only for degree \(n/2\) and translation-invariance. Explicitly isolating the algebraic identity \(\sum_{r=1}^n \partial_{x_r}\mathcal T_A(x) = \sum_{i<j} a_{ij}(A^2)_{ij} x_i x_j\) gives an exact iff lemma over *any* field \(k\) and for *any* order \(n\ge 3\): for a hollow symmetric \(n\times n\) matrix \(A\) with all \(a_{ij}\ne 0\), \(\sum_r \partial_{x_r}\mathcal T_A = 0 \iff A^2 = \lambda I\) for some \(\lambda\in k\) (with \(\lambda>0\) over any formally real field). Proportionality \(\Phi_A = \mu\mathcal T_A\) (\(\mu\ne 0\)) then supplies both translation-invariance and \(n=6\), and the equal-modulus classification holds over any field of characteristic \(\ne 2,5\).
+3. *Note the 10-pair symmetry in Proposition 5.4 and its vacuous \(n=4\) analogue*:
+   Since \(A\) is symmetric, \(\det A[S^c,S] = \det A[S,S^c]\), so the 20 complementary minors in Proposition 5.4 (=sections/05-conference-operator.tex:542--548=) consist of only *10* distinct minors (one per complementary pair \(\{S,S^c\}\)). Pointing this out sharpens the statement. (Moreover, the same equivalence "\(A^2=(n-1)I \iff\) all complementary \((n/2)\times(n/2)\) minors are nonzero" holds vacuously at \(n=4\), where both sides fail by parity.)
+4. *Replace the variance computation at \(n=10\) by a 1-line Steiner quadruple system argument* (=sections/05-conference-operator.tex:769--774=):
+   At \(2d=10\), Greaves and Suda's \(3\)-\((10,4,1)\) design is the unique Steiner quadruple system \(S(3,4,10)\) (\(\lambda=1\)). Any two distinct 4-subsets of a 5-set \(Y\) share 3 points and hence cannot both be blocks of \(S(3,4,10)\), so \(c_Y \in \{0,1\}\) immediately without computing \(\operatorname{Var}(c_Y)\); the \(30\) blocks cover \(30\times 6/2 = 90\) of the \(126\) complementary pairs, leaving \(36\) with \(c_Y=0\). This also explains conceptually why the zero-variance dichotomy occurs only at \(n=10\) and fails for \(n\ge 14\) (\(\lambda\ge 2\)).
+
+** Genuine open problems and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-8737-72e7-b155-31df33651fbb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Global classification of weighted solutions to \(\Phi_A = \mu\mathcal T_A\)*:
+   Theorem 5.2 forces \(n=6\) and \(A^2=\lambda I\); upgraded Theorem 5.3 proves local isolation of the icosahedral conference class. Does any non-equal-modulus real hollow symmetric matrix \(A\) with \(A^2=\lambda I\) and all \(a_{ij}\ne 0\) satisfy \(\Phi_A = \mu\mathcal T_A\) for some \(\mu\ne 0\)? Equivalently, is the icosahedral frame the unique global solution on the 4-dimensional moduli space of 6-vector equal-norm tight frames in \(\mathbf R^3\)?
+2. *Exact bad-prime locus of the integral Mukai--Umemura incidence model*:
+   As isolated in =sections/02-orientation-cover.tex:463--469=, determine whether the integral incidence comparison holds over \(\mathbf Z[1/30]\) (primes \(p\notin\{2,3,5\}\)) or whether additional primes divide the discriminant of the integral Mukai--Umemura model / Stein base-change locus.
+3. *Optimal non-adaptive query constant for aligned-four-set two-graph reconstruction*:
+   Remark 5.7 bounds the minimum non-adaptive query count by \(\frac{1}{2H(1/4)} n^2 \approx 0.616\,n^2 \le k_{\mathrm{non-adapt}}(n) \le 3n^2 - 23n + 45\), while adaptive queries achieve \(\frac12 n^2 + O(n)\). Closing the gap between \(0.616\) and \(3\) is a clean open problem in combinatorial search.
+4. *Higher-order complementary-minor recognition*:
+   Does nonvanishing of all \(\frac12\binom{2d}{d}\) complementary \(d\times d\) minors characterize symmetric conference matrices at order \(2d=10\) (or higher)?
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8736-70ca-9935-591017421c19
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fix the two mathematical errors and add the three zero-computation math upgrades*: correct the pullback display (=sections/03-marked-sheet-transport.tex:18--19=), fix the inverted "kills the scalings" sentence (=sections/05-conference-operator.tex:536--537=), add the 1-sentence \(E\)-rational discriminant proof in Theorem 5.1(2), upgrade Theorem 5.3 to variable-\(\mu\) proportionality via Schur's Lemma, and factor Theorem 5.2 through the over-any-field translation-invariance lemma \(\sum_r \partial_{x_r}\mathcal T_A = 0 \iff A^2=\lambda I\).
+2. *Restructure section order and eliminate repetition*: move Section 4.1--4.2 before Section 3 to remove the forward proof dependency on \(R\); split Sections 5.2--5.3 into a separate Section 7 after Section 6 so the main source--shadow--return route is contiguous; delete the duplicate descent proof (=sections/02-orientation-cover.tex:330--356=); promote the adaptive query bound out of Remark 5.7; and cut the 6--7 repeated caveats down to one clean statement each.
+3. *Resolve notation collisions, programme-boundary hygiene, and Appendix B metadata*: disambiguate \(\mathfrak m, X, W, B, R, E, Q\), unify \(t/\phi\) and =\mathbf R=/=\mathbb R=, remove the body-text "elsewhere in this series" reference (=sections/05-harmonic-realization.tex:198--200=), move internal audit row IDs out of the body, add toolchain/gate/archive metadata to Appendix B, and convert the Conclusion into a short synthesis plus the 3--4 explicit Open Problems above.

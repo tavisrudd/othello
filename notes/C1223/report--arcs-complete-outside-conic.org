@@ -1,0 +1,150 @@
+#+title: Paper audit — Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d13b69eef2aa
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+The manuscript proves an exact prescribed-hole defect identity for $k$-arcs in arbitrary finite projective planes, derives equality rigidity ($\operatorname{MATCH}(k,\lfloor k/2\rfloor,1)$ designs and their dual star--matching realizations), quantitative deletion stability, a $q+1$-hole lower bound $\rhoC(q)\ge\sqrt{2q}+\frac32-\frac8{\sqrt{2q}}$ persisting up to $o(q^{3/2})$ holes, characteristic-two conic equality classifications, Hirzebruch's characteristic-zero obstruction for $k\ge6$, a higher-dimensional cap analogue yielding the first additive refinement ($\frac12+\frac3{\sqrt2}$ vs.\ $\frac12+\sqrt2$) of the counting bound for complete caps in $\PG(3,q)$, and exact values of $\rhoC(q)$ for small orders including a kernel-checked proof of $\rhoC(16)=9$.
+The prose is unusually disciplined, calm, and transparent — closely aligned with =papers/style-guide.md=, with exemplary trust-boundary separation in Appendix F — though it carries a handful of localized bugs (a backwards inequality in prose on line 1258, a wrong uncovered-locus symbol on line 1320, an undefined symbol on line 1637, and a reading map on line 292 that omits Section 5).
+The highest-leverage mathematical upgrade is unifying the $(q+1)$-hole equality spectra (Corollaries =cor:even-equality-spectrum= and =cor:odd-equality-spectrum=) for arbitrary $(q+1)$-element hole sets in arbitrary projective planes: this subsumes Corollary =cor:affine= and immediately yields a missed theorem that *no* complete affine $k$-arc of odd size $k\ge7$ can have zero defect in any projective plane of any order $q$ (proved directly via the discriminant $(u+4)^2-16$ with $u=k(k-5)$), together with filling the omitted small orders $q=4$ ($\rhoC(4)=4$, 3-line proof) and $q=7$ ($5\le\rhoC(7)\le6$).
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d13ac38a9ec3
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d139f32e15b2
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Abstract notation gap (lines 44, 56, 61, 66):* Line 44 introduces "an arc" without naming its size $k$, yet lines 56, 61, and 67 use $k$ freely, and line 56 uses =simple \operatorname{MATCH}(k,\lfloor k/2\rfloor,1) design= without a one-clause operational gloss (per =style-guide.md= lines 64--67). Line 66 says "let $\rhoC(q)$ denote the minimum size" without specifying "of a $\cC$-complete arc." Also, citing "The coordinate triangle gives $\rhoC(3)=3$" (line 69) while omitting $q=5,8,9,11$ from the abstract is uneven; either omit $q=3$ from the abstract or state the small-order range cleanly.
+- *Duplicated theorem numbers between Introduction and body (lines 127--149 vs.\ 388--410; 169--186 vs.\ 506--515, 1109--1122, 1197--1211; 188--194 vs.\ 2294--2307, 2432--2438):* Theorem =thm:main= (Theorem 1.2) and Theorem =thm:defect= (Theorem 3.1) are nearly word-for-word identical with different theorem numbers. Similarly, =thm:intro-small-orders= omits $q=5,8,9,11$ while =prop:small-values= includes them and omits $q=16$. Prefer numbered intro theorems (or lettered Theorems A--D) proved directly in the body, so each main theorem has a single authoritative number.
+- *Reading map omits Section 5 (lines 292--299):* Line 292 advises "For a first pass, read Sections~\ref{sec:classical}--\ref{sec:conic} and the conclusion", silently skipping Section 5 (=sec:caps=, caps in $\PG(n,q)$), which sits between Section 4 and the Conclusion and is a headline result in the title and abstract. Update the reading map to explicitly route Section 5.
+- *Broken appendix-independence boundary (lines 295--299 vs.\ line 1081):* The reading map promises that Appendices A--G are "independent secondary layers and may be read separately," yet Corollary =cor:small-even-equality= in Section 4 (line 1081) depends directly on Theorem =thm:match-ten-realization= in Appendix A. Either state the dependency explicitly in the reading map or move the ten-point refinement into Appendix A alongside =thm:match-ten-realization=.
+- *Section/Appendix cross-reference mismatch (line 1159):* Line 1159 writes "described in Section~\ref{sec:examples}", whereas =sec:examples= is Appendix D (cited as =Appendix~\ref{sec:examples}= on line 296).
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d138a2f4a0f0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Overpacked corollary statement (lines 151--167, =cor:intro-rigidity=):* Five distinct statements (Kneser decomposition, $\operatorname{MATCH}$ design, rank-three realization, dual star--matching realization, edge and vertex-cover stability) are compressed into one unitemized paragraph. Splitting into `(a)`--`(c)` would sharpen the page-2 hierarchy.
+- *Commentary and defensive disclaimers inside theorem environments:*
+  - Lines 397--399 inside =thm:defect=: "It is the exact coverage capacity left after the universal second-moment and hole-incidence losses; the identity below resolves that capacity into local nonextremal-index contributions." Move this explanatory sentence outside the theorem statement.
+  - Lines 1055--1057 inside =cor:small-even-equality=: "This statement does not classify either their projective realizations or the prescribed conics disjoint from them." Move outside the corollary and cross-reference Corollary =cor:ten-point-uniqueness=, which *does* classify the projective realization (the current wording can mislead a reader into thinking projective uniqueness is open).
+- *Forward-referencing undefined scale in Section 5 (lines 1589--1592):* "...though far from the concentration at scale $q$ that the higher-dimensional problem in the conclusion asks for." The scale $T_\ell = \Theta(q)$ is not introduced until line 1712; state briefly why scale $q$ is the target (or point to Section 5.4 / line 1712).
+- *Companion citation convention (lines 1457--1466):* Cites =\cite{RuddIntegralSecant}= as "the kind that [23] makes the main mechanism." Per =style-guide.md= (lines 185--186), name the companion paper by title at first mention if it is part of the same programme, or name the mathematical mechanism directly.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d1375ad20b45
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Wrong uncovered-locus symbol (line 1320, Remark =rem:independent-domination=):* Writes "Let $A$ be $\cC$-complete with $U=\cU_{\cC}(A)\subseteq\cC$." Since $A$ is $\cC$-complete, $\cU_{\cC}(A)=\varnothing$! It must be $U = U(A) = \cU_{\varnothing}(A) \subseteq \cC$.
+- *Undefined symbol $L$ (line 1637, proof of =cor:pg3q-complete-caps=):* Writes "$L\ge N\frac{k-q-3}{k-q-2}$", but $L$ was never defined (Theorem =thm:secant-local-coverage= used $\sum_\ell L_\ell$ and Proposition =prop:plane-fan= used $\Lambda(A)$). Replace $L$ with $\sum_\ell L_\ell$ or $\Lambda(A)$.
+- *Notation drift across sections:*
+  - Hole set is $\cH$ in Sections 1, 3--5, but plain $H$ in Appendix B (lines 2044--2061).
+  - Chord involution is $\sigma_R$ in Section 4 (line 1006), but $\iota_a$ in Remark =rem:independent-domination= (line 1331).
+  - $D(A)$ is the intrinsic defect (line 551), while $D\subseteq\binom{A}{2}$ is the deleted secant set in the very next subsection (lines 692, 764).
+  - Projective linear group is `\operatorname{PGL}(3,K)` / `\operatorname{PGL}(3,q)` (lines 1950, 2054), then switches to `\operatorname{P\Gamma L}_3(q)` / `\operatorname{PGL}_3(5)` / `\operatorname{PGL}_2(5)` in Appendix E (lines 2518, 2552--2553).
+  - Unintroduced field $K$ in =cor:intro-rigidity= (line 158) and =cor:star-matching-realization= (line 665).
+- *Trust-boundary exposition (Appendix F):* Very strong overall — cleanly separates ordinary proofs + Lean formalization, kernel-checked finite certificates, trusted C++/Singular computations, and external literature, with `#print axioms` and commit hashes. One minor redundancy: lines 2564--2566 and 2607--2609 repeat the same three-role summary nearly verbatim; delete the second sentence.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d136130e5958
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Mathematically inverted wording (line 1258):* "the limit~\eqref{eq:liminf} needs far *fewer* than $q+1$ exempt points to be disturbed: the hole count must reach the scale $q^{3/2}$ before the additive constant moves." Must be "far *more* than $q+1$."
+- *Review-dialogue / drafting residue:*
+  - Lines 2080--2082: "The hypothesis $t_2(2,q)\le q$ is part of the corollary, not a uniform assertion about every order." Cut; the =if= clause in Corollary =cor:conic-transfer= is already exact.
+  - Lines 1922--1924: "...without claiming that this one product encodes all arc inequations." Rewrite directly: "Saturating by $x_9(x_9-1)$ therefore preserves every arc realization, so a unit saturated ideal excludes them all."
+  - Line 2398: "replaces the separate quadratic matrix inversions on all these leaves." Rewrite mathematically: "rules out a containing quadratic on all $2630$ of these leaves."
+  - Line 2779: "checks the three prime-field witnesses *just added*" — drafting residue; replace with "the three prime-field witnesses for $q=13,17,19$."
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d135ef60dd1b
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d134c0907e4f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Odd-size complete affine arcs never achieve zero defect for $k\ge7$ (missed theorem in Corollary =cor:affine=):*
+   Corollary =cor:affine= (lines 788--820) classifies zero-defect orders only for *even* $k\ge6$ ($q\in\{k-2,\binom{k-1}{2}+1\}$), leaving odd $k$ unaddressed. For odd $k=2m+1\ge5$, substituting $I_{L_\infty}(A)=\binom{k}{2}=mk$ into the zero-defect equation cancels the $-k$ on both sides and yields
+   \[
+     2q^2 - k(k-1)q + k(k^2-4k+5) = 0,
+   \]
+   whose discriminant is
+   \[
+     k(k^3-10k^2+33k-40) = k(k-5)(k^2-5k+8) = (u+4)^2 - 16,
+     \qquad u = k(k-5).
+   \]
+   For $k\ge7$ we have $u\ge14$, so $(u+4)^2-16$ lies strictly between $(u+3)^2$ and $(u+4)^2$ and is *never* a perfect square. Hence *no complete affine $k$-arc of odd size $k\ge7$ in any projective plane of any order $q$ can have zero defect*, and by Proposition =prop:intrinsic-defect= every such arc satisfies $m\Delta_{L_\infty}(A)\ge m-1$. For $k=5$, $u=0$ uniquely forces $q=5$, attained by a parabola (conic minus its point at infinity) in $\mathrm{AG}(2,5)$.
+
+2. *Unify the $(q+1)$-hole equality spectra for arbitrary $(q+1)$-hole sets and arbitrary projective planes:*
+   The proofs of Corollaries =cor:even-equality-spectrum= and =cor:odd-equality-spectrum= (lines 871--933) never use conic geometry or Desarguesianness — only $|\cH|=q+1$ and $k\le q+2$. Stating both corollaries for an arbitrary $(q+1)$-element hole set $\cH$ in an arbitrary projective plane $\Pi$ of order $q$ has three immediate payoffs:
+   - Setting $\cH=L_\infty$ (where $s=\binom{k}{2}/m$, i.e.\ $s=k-1$ for even $k$ and $s=k$ for odd $k$) recovers Corollary =cor:affine='s even-$k$ spectrum *and* the odd-$k\ge7$ impossibility in two lines (since $s=k$ never matches $\{q,q,k-1\}$ for $q\ge k-1$).
+   - For *odd* order $q$, the universal bound $k\le q+1$ eliminates $q=k-2$ in =cor:even-equality-spectrum=, and parity eliminates $q=k-1$ in =cor:odd-equality-spectrum=, sharpening both spectra from three values to two in odd order.
+   - For even $k\ge6$ and odd $q=\binom{k-1}{2}+1$ with $\cH=\cC$, the chord-involution invariance of $S=\{Y\in\cC:r(Y)=m\}$ (already proved in =cor:characteristic-two-equality-spectrum=) applies in odd characteristic too: since $|S|=k-1$ is odd while $\sigma_R$ has $0$ or $2$ fixed points on $\cC(\F_q)$, every point $R\in A$ must be *external* to $\cC$ and lie on a unique tangent whose contact belongs to $S$, forcing $A$ to pair on exactly $k/2$ tangents to $\cC$.
+
+3. *Fill the omitted small orders $q=4$ and $q=7$:*
+   The table on lines 1150--1155 and Proposition =prop:small-values= skip $q=4$ and $q=7$ without comment.
+   - *$\rhoC(4)=4$ (3-line proof):* $L_2(4)=4$, and for the standard 4-frame $A$ over $\F_4=\F_2(\omega)$, $U(A)=\{(1,\omega,\omega^2),(1,\omega^2,\omega)\}$ is contained in the quadratic $Q(X,Y,Z)=X^2+Y^2+Z^2+\omega(XY+XZ+YZ)$, which is nonsingular (nucleus $(1,1,1)$ with $Q(1,1,1)=\omega^2\ne0$) and nonvanishing on $A$.
+   - *$q=7$:* $L_2(7)=5$ and Corollary =cor:conic-transfer= gives $\rhoC(7)\le t_2(2,7)=6$, so $\rhoC(7)\in\{5,6\}$; moreover, $k=5$ in =eq:conic-complete= forces $44\le 45-\IC(A)/2$, i.e.\ $\IC(A)\le2$, which is tiny enough to decide directly (or by the existing classifier).
+
+4. *State Theorem =thm:asymptotic= at the generality already proved (matching =thm:main-conic=):*
+   The proof of Theorem =thm:asymptotic= (lines 1213--1255) actually proves $L_2(q)\ge\sqrt{2q}+\frac32-\frac8{\sqrt{2q}}$ for all integers $q\ge2$ (hence for any $(q+1)$-hole set in any projective plane of order $q$), matching Theorem =thm:main-conic= in the introduction, whereas the statement of =thm:asymptotic= restricts to $\rhoC(q)$ and prime powers.
+
+5. *Streamline the endgame of Corollary =cor:characteristic-two-equality-spectrum= (lines 1030--1041):*
+   Once $\sigma_P,\sigma_Q$ are shown to generate a Klein four-group $V_4$ fixing $T$ and acting freely on $S\setminus\{T\}$, the Orbit--Stabilizer theorem immediately gives $4\mid|S\setminus\{T\}|=k-2=2m-2$, contradicting that $m$ is even — eliminating the permutation-sign step.
+
+6. *Free generalizations in Appendix A and Appendix E:*
+   - After Theorem =thm:char-zero-obstruction= (line 2029), note that $k=4$ and $k=5$ both have $m=2$ (so no triple concurrence is imposed) and are therefore realized over every field, making the threshold $k\ge6$ completely transparent.
+   - In Appendix E (Proposition =prop:arc-reconstruction= and Corollary =cor:arc-reconstruction-algorithm=): (a) drop the assumption $|A|=|B|$ (only $\max\{\binom{|A|}{2},\binom{|B|}{2}\}<q+1$ is needed, since equality of secant sets forces $\binom{|A|}{2}=\binom{|B|}{2}$); (b) note that the proof holds verbatim for *$k$-caps in $\PG(n,q)$* (linking Appendix E to Section 5) and in arbitrary projective planes of order $q$ (with $\operatorname{Aut}(\Pi)$ in place of $\operatorname{P\Gamma L}_3(q)$).
+
+** (ii) Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d133341b65f9
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Hyperoval rigidity conjecture for rank-three $\operatorname{MATCH}(k,k/2,1)$ designs:* Theorem =thm:char-zero-obstruction= excludes characteristic $0$ for $k\ge6$, while Corollary =cor:six-seven-rigidity= and Theorem =thm:match-ten-realization= force characteristic $2$ and embedded hyperovals for $k=6,10$. A natural conjecture worth stating explicitly is whether, for every even $k\ge6$, every rank-three projective realization of a $\operatorname{MATCH}(k,k/2,1)$ design over a field $K$ forces $\operatorname{char}K=2$, $\F_{k-2}\subseteq K$, and $A$ projectively equivalent to a hyperoval of $\PG(2,k-2)$.
+- *Diophantine/structural obstruction for Problem 3 (lines 1764--1771):* Equality in Corollary =cor:pg3q-complete-caps= for $k\ge q+4$ forces $r=k-q-2$ to divide $\binom{k}{2}$ (so the secants partition into $B=\binom{k}{2}/r$ concurrent $r$-bundles), $k\le 2q+4$, and the cubic Diophantine relation $\binom{k}{2}(q-2+\frac1r)=q^3+q^2+q+1-k$. Even checking whether this Diophantine equation has *any* integer solution $(q,k)$ with $q+4\le k\le 2q+4$ and $r\mid\binom{k}{2}$ is a sharp arithmetic sub-problem (and note that Problem 3 should exclude $q=2,k=5$, where equality *is* attained by the frame in $\PG(3,2)$).
+- *Coding-theoretic route to Problem 2 ($n\ge4$):* Since $A_4(C)=(q-1)c_4(A)$ (line 1689), MacWilliams / Pless power-moment identities for codes of covering radius $2$ and dual minimum distance $\ge4$ offer an algebraic route to lower-bounding $c_4(A)$ when $n\ge4$, complementing the geometric plane-fan bound of Proposition =prop:plane-fan=.
+
+** (iii) Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d132cba51149
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Line 1320 (Remark =rem:independent-domination=):* $U=\cU_{\cC}(A)$ is empty for a $\cC$-complete arc; must be $U=U(A)=\cU_{\varnothing}(A)$.
+- *Line 1258:* "far fewer than $q+1$" is inverted; must be "far more than $q+1$."
+- *Line 1637 (proof of =cor:pg3q-complete-caps=):* Undefined symbol $L$.
+- *Line 1765 (Problem 3):* Does not exclude the trivial equality case $q=2, k=5$ (the frame in $\PG(3,2)$, which satisfies $k=q+3$ and attains equality in =eq:pg3q-complete=); should restrict to $k\ge q+4$ (or $q\ge3$).
+- *Line 183 (=thm:main-conic=) vs.\ line 1202 (=thm:asymptotic=):* =thm:main-conic= claims $L_2(q)\ge\sqrt{2q}+\frac32-\frac8{\sqrt{2q}}$ for general projective planes, whereas =thm:asymptotic= only states the inequality for $\rhoC(q)$ and prime powers (easy fix: strengthen the statement of =thm:asymptotic= to match its proof).
+- *Line 1081 (=cor:small-even-equality=) vs.\ lines 295--299 (reading map):* Section 4 relies on Appendix A (=thm:match-ten-realization=), contradicting the reading map's claim that Sections 2--4 are self-contained without the appendices.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-86f5-7510-b5af-d131fdc3f757
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fix the five concrete local bugs and mismatches:* correct line 1258 ("fewer" $\to$ "more"), line 1320 ($\cU_{\cC}(A)\to U(A)$), line 1637 (define/replace $L$), line 1765 (restrict Problem 3 to $k\ge q+4$), and lines 292--299 (include Section 5 in the reading map and resolve the Section 4 $\to$ Appendix A dependency), plus fix the abstract's unintroduced $k$ and $\rhoC(q)$ gloss.
+2. *Unify the $(q+1)$-hole equality spectra and add the odd-$k\ge7$ affine impossibility theorem:* promote Corollaries =cor:even-equality-spectrum= and =cor:odd-equality-spectrum= to arbitrary $(q+1)$-element hole sets in arbitrary projective planes, deduce Corollary =cor:affine= for *both* parities (adding the new zero-defect impossibility for odd $k\ge7$ and uniqueness of $k=q=5$), note the odd-$q$ elimination of $q=k-2$ and $q=k-1$, and align =thm:asymptotic= with =thm:main-conic=.
+3. *Fill the small-order gap ($q=4,7$) and clean up theorem-number duplication:* add the 3-line proof of $\rhoC(4)=4$ (and decide/note $q=7$), consolidate duplicate intro/body theorem numbers (=thm:main=/=thm:defect=, =thm:intro-small-orders=/=prop:small-values=), and harmonize minor notation drift ($H$/$\cH$, $\iota_a$/$\sigma_R$, $D$/$D(A)$, $\operatorname{PGL}$ style).

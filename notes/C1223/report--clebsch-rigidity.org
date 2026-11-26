@@ -1,0 +1,154 @@
+#+title: Paper audit — Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus (and Computational Companion)
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdda27f9080f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+The main manuscript (=clebsch_rigidity.tex=, Paper I of the Clebsch series) proves a symmetry-free inverse theorem: a six-arc $A \subset \PG(2,11)$ has its uncovered (projective deep-hole syndrome) locus $\cU(A)$ contained in *any* conic if and only if $A$ is projectively equivalent to the Clebsch hexagon, in which case $\cU(A)$ is a nonsingular conic; from decoder multiplicities and antipodal orbitals it then reconstructs the Brianchon points, self-polar triangles, invariant support bipartition, complementary conference two-graphs, six-nodal $S_5$-symmetric support cubic, and integral commutant $\mathbf{Z}[B] \cong \mathbf{Z}[\sqrt{5}]$, alongside a uniform field window $2k-3 \le q \le (k(k-1)+3)/3$ for conic-filling $k$-arcs. Its computational companion (=clebsch_rigidity_computational_companion.tex=) sharpens $q=11$ to degree-three rigidity and a four-point numerical gap, proves uniqueness of $q=11$ among conic-filling six-arcs via the $q=9$ Sylvester graph, classifies conic-filling arcs through $k=8$, and preserves the original $q=13$ binary passant-code computations.
+
+Overall prose quality is strong—calm, mathematically concrete, and largely free of chatbot inflation—with three structural friction points: an unused 55-line detour into the Clebsch diagonal cubic surface buried inside the proof of Corollary~\ref{cor:conference-cubic-geometry}, checker filenames and raw SHA-256 hashes intruding into proofs and body prose, and inconsistent notation (four spellings of $\mathrm{PGL}$, 0- vs. 1-indexed vertices, overloaded $A$).
+
+The two highest-leverage mathematical upgrades are: (1) replacing the *only* certificate-dependent proof in the main paper (Proposition~\ref{prop:a5-point-orbits}, the $A_5$ point-orbit decomposition $133 = 6+10+12+15+30+30+30$) with a 10-line purely conceptual proof via involution fixed-point incidences on the $n_1=90$ secant-index-1 points, and (2) recognizing that $(k,q)=(7,11)$ satisfies the same pencil-saturation identity $q=2k-3$ as $(8,13)$ (and $(4,5),(6,9)$), yielding a unified conceptual framework and a direct Segre-tangent exclusion of $(7,11)$ in place of enumerating $10{,}232$ normalized seven-arcs.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd997395353
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd89f675522
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Tighten abstract/introduction overlap (=clebsch_rigidity.tex=, lines 82–95).* The opening paragraph of Section 1 restates the abstract's plot summary almost clause for clause. Trim lines 82–95 to 3–4 crisp sentences naming the inverse question and the object, and move directly into the syndrome-locus setup (line 96).
+- *Missing reading map and forward-reference tangle (=clebsch_rigidity.tex=, lines 229, 577–586).* At ~2,250 lines spanning finite geometry, MDS codes, two-graphs, cubic threefolds, and Lean verification, the main paper lacks a brief two-track reading map at the end of Section 1. Worse, Section 4 (lines 577–586) discusses logical independence between Theorem~\ref{thm:rigidity} and Proposition~\ref{prop:deep-holes-conic} *before* Proposition~\ref{prop:deep-holes-conic} is even stated in Section 6 (line 904), even though Proposition~\ref{prop:deep-holes-conic} is already implied by Theorem~\ref{thm:rigidity} (iii)$\Rightarrow$(ii) (lines 662–667). Either fold Proposition~\ref{prop:deep-holes-conic} into Section 4 as an immediate specialization, or explain in a 2-sentence reading map why Section 6 gives a self-contained orbit-free proof for the displayed parity-check matrix $H$.
+- *Programme-papers rule on first mention of companions (=papers/style-guide.md=, lines 185–188).*
+  - In =clebsch_rigidity.tex= line 222–223, "A separate computational companion \cite{RuddComputational2026}" cites the companion without naming its title at first mention.
+  - In =clebsch_rigidity_computational_companion.tex= lines 37 and 93, "The geometric paper~\cite{RuddRigidity2026}" never names /Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus/ by title at first mention (unlike line 50, which properly names /Reconstructing $\PG(2,13)$, its conic, and polarity from the minimum words of a binary conic code/).
+  - In =clebsch_rigidity.tex= line 1898, "It reads no later-paper artifact" leaks programme-internal framing into the body; replace with "It reads no external companion artifact."
+  - Standardize bibliography descriptors: =clebsch_rigidity.tex= line 2210 has =companion manuscript, 2026= vs. line 2215 =Companion preprint, 2026=; the companion line 1069 has =Released manuscript, version 2, 2026= vs. line 1074 =Companion preprint, 2026=.
+- *Companion Theorem~\ref{thm:q13-tangent-code} trust-layer boundary (=clebsch_rigidity_computational_companion.tex=, lines 468–486, 582–586).* The theorem statement mixes clauses proved locally (weight-8 exclusion, weight-10 exclusion, span, automorphism group) with a clause imported from =\cite{RuddPassant2026}= (exhaustiveness of the 364 weight-12 words). The reader only learns of this import at line 582 inside the proof. State the split explicitly before the theorem or in its statement.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd716c3a16a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Orphaned 55-line detour inside the proof of Corollary~\ref{cor:conference-cubic-geometry} (=clebsch_rigidity.tex=, lines 1653–1706).* Inside the 348-line combined proof of Theorem~\ref{thm:conference-two-graphs} and Corollary~\ref{cor:conference-cubic-geometry}, lines 1653–1703 construct the 4-dimensional trace-dual space $\Lambda \subset \operatorname{Hom}_E(V_-,V_+)$, compute $\Psi_z$ explicitly, compute $\dim(\operatorname{Sym}^3 V_4^*)^{A_5} = 1$, and prove that $\{\det\Psi_z = 0\}$ is the smooth Clebsch diagonal cubic surface—only for line 1705 to declare: "Completeness of the singular locus needs neither that smoothness nor a transversality hypothesis." This is an unused detour in a load-bearing proof. *Fix:* Extract lines 1653–1703 + 1751–1758 into a standalone Proposition or Remark ("Trace duality with the Clebsch diagonal cubic surface") after Corollary~\ref{cor:conference-cubic-geometry}, and split the mega-proof into separate proofs for Theorem~\ref{thm:conference-two-graphs} and Corollary~\ref{cor:conference-cubic-geometry}.
+- *Filenames and audit prose interrupting mathematical proofs (=papers/style-guide.md=, lines 222–223, 246–247).*
+  - =clebsch_rigidity.tex= lines 1000–1006 (inside proof of Proposition~\ref{prop:a5-point-orbits}): =\path{twoGenerator_pointOrbit_partition}= and =\path{check_code_automorphisms.py}= plus defensive audit commentary ("rather than an orbit table used as its own justification").
+  - =clebsch_rigidity.tex= lines 1744–1749 (inside proof of Corollary~\ref{cor:conference-cubic-geometry}): kernel-checked formalization remarks mid-proof.
+  - =clebsch_rigidity_computational_companion.tex= lines 154, 216–218, 296: script paths inside proof/table captions.
+  Move all script paths and Lean declaration names to Section~\ref{sec:verification} (or a compact trust table).
+- *Hard-coded equation tag (=clebsch_rigidity.tex=, line 1331).* =\tag{\(*\)}\label{tab:normalizer-actions}= violates =papers/style-guide.md= lines 205–208 ("Do not hard-code equation numbers with =\tag="). Let TeX number it normally (or make it a small table).
+- *Raw commit/SHA-256 hashes in penultimate body section (=clebsch_rigidity.tex=, lines 1933–1959).* Placing a 40-char Git hash and two 64-char SHA-256 digests in body prose just before the Conclusion drags down the mathematical momentum. Move the manifest/hashes to a short appendix or compact table, and condense the 180-word list paragraph at lines 1903–1921 into a 3-column trust table matching the companion's Table 2.
+- *Missing explicit bridge between $X_\varphi$ and displayed $A$ (=clebsch_rigidity.tex=, lines 241–243, 421).* Section 2 displays $A$ and $\cC: XZ=Y^2$, proves Proposition~\ref{prop:clebsch-normal-form} for $X_\varphi$, and asserts at line 421 that at $q=11$ the conic of $S$ is $\cC$ in the displayed coordinates—without displaying the single $3\times 3$ projectivity over $\F_{11}$ carrying $X_4$ to $A$ (which already exists in the Lean bridge, line 1914). Displaying that one $3\times 3$ matrix makes Section 2 $\to$ Section 6 self-contained on the page.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd629c6caf1
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Four notations for $\mathrm{PGL}$ (=clebsch_rigidity.tex=).* Line 148 uses =\mathrm{PGL}(3,11)=, line 238 uses =\mathrm{PGL}_2(11)=, line 260 uses =\mathrm{PGL}_3(11)=, and line 969 uses =\operatorname{PGL}_3(11)=. Standardize to one convention (e.g., =\mathrm{PGL}(3,q)= and =\mathrm{PGL}(2,q)=, matching the companion).
+- *Overloaded symbol $A$ (=clebsch_rigidity.tex=, line 1394).* Throughout Sections 1–6, $A$ is the six-arc; at line 1394, $A$ and $A'$ become adjacency matrices of the two 5-valent orbitals on $\Omega$. Rename the orbital matrices (e.g., $M, M'$ or $\Gamma, \Gamma'$) to eliminate the collision.
+- *Silent switch from 1-indexed to 0-indexed coordinates (=clebsch_rigidity.tex=, lines 973 vs. 1327).* Proposition~\ref{prop:a5-point-orbits} (line 973) writes $s=(3\ 4)(5\ 6),\ t=(1\ 2\ 3)(4\ 6\ 5)$ on $\{1,\ldots,6\}$, whereas Proposition~\ref{prop:invariant-support-bipartition} (line 1327) writes the *same* generators $s=(2\ 3)(4\ 5),\ t=(0\ 1\ 2)(3\ 5\ 4)$ on $\{0,\ldots,5\}$ with no warning. Use 0-indexing uniformly (or note the shift explicitly).
+- *Inconsistent projective-point notation (=clebsch_rigidity.tex=).* Line 242 uses =(1,10,0)=, line 314 uses =(1{:}0{:}0)=, line 985 uses =[1{:}0{:}0]=. Standardize projective points to =[x{:}y{:}z]= (or =(x{:}y{:}z)=) and reserve =(x,y,z)= for affine vectors/syndromes.
+- *Undefined acronyms at first use (=clebsch_rigidity.tex=).* =GRS= (lines 48, 882) is never expanded to "generalized Reed--Solomon (GRS)"; =DMP= (lines 932, 1116) is never defined when Davydov, Marcugini, and Pambianco are introduced at line 124.
+- *Near-synonyms for passant lines (=clebsch_rigidity.tex=, lines 265, 290, 748).* Line 265 defines "exterior, or passant, line"; line 290 introduces "elliptic lines" without glossing it as a synonym; line 748 writes "passant (elliptic) lines." Gloss "exterior (passant, or elliptic)" once at line 265 and use "passant" consistently thereafter.
+- *Misleading phrase "multiplicity one" (=clebsch_rigidity.tex=, line 1273).* "The remaining fifteen intersections of disjoint chords have multiplicity one" immediately follows "ten triple concurrences." Those 15 points have *secant index two* (each lies on two chords, i.e., a single disjoint-chord pair). Replace with "are double intersections (secant index two), each lying on a unique pair of disjoint chords."
+- *Semantic label mismatches (informational).* =lem:chord-defect= (line 438) and =cor:conic-filling-window= (line 705) are both =\begin{theorem}= environments (copied into the companion). Keep them if external Lean/trust manifests key on those exact strings, or rename in lockstep.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd5c9dc3c81
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- =clebsch_rigidity.tex=, line 166: subject-verb error — "The triangle products identify its switching class with the support bipartition and *recovers* the integral order" $\to$ *recover*.
+- =clebsch_rigidity.tex=, line 168: architectural metaphor (=style-guide.md= line 360) — "is the second structural pillar" $\to$ state the logical role directly ("The second reconstruction recovers the conference structure...").
+- =clebsch_rigidity.tex=, line 273: awkward diction — "Tagged to $q=11$" $\to$ "Specialized to $q=11$."
+- =clebsch_rigidity.tex=, line 412: missing space before citation — =$S_5$\cite[p.~278]{Dye1991}= $\to$ =$S_5$~\cite[p.~278]{Dye1991}=.
+- =clebsch_rigidity.tex=, line 1666: punctuation error — =$\langle\Psi,\Phi\rangle=\operatorname{tr}(\Psi\Phi)$, Its annihilator= $\to$ period before =Its=.
+- =clebsch_rigidity.tex=, line 1992: number agreement — "that support data also reconstructs" $\to$ "those support data also reconstruct" (matching plural "data ... yield" at line 62).
+- =clebsch_rigidity_computational_companion.tex=, line 862: review-dialogue/internal-history residue — "the failed spectral and first-order linear-programming bounds are not cited as proofs" $\to$ delete; readers who did not see those attempts do not need this disclaimer.
+- =clebsch_rigidity_computational_companion.tex=, line 954: informal phrasing — "and old audits" $\to$ "and legacy audits" or "and independent audits."
+- Typography consistency: raw UTF-8 =Á.~Seress= (=clebsch_rigidity.tex= line 2096, companion line 1026) and =Fünfseits= (line 2117) alongside TeX accents =Sz\H{o}nyi=, =Korchm\'aros=, =Juri\v{s}i\'c=; standardize to TeX macros (=\'A=, =\"u=) for portability.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd45b2d2ec6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd34a91f554
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Purely conceptual, certificate-free proof of Proposition~\ref{prop:a5-point-orbits} (eliminates the sole finite certificate in the main paper).*
+   Currently, Proposition~\ref{prop:a5-point-orbits} (=clebsch_rigidity.tex=, lines 946–1013) is the *only* theorem in Sections 1–6 whose proof invokes a finite certificate (=twoGenerator_pointOrbit_partition= and =check_code_automorphisms.py=). It can be proved conceptually in 10 lines with zero matrices:
+   - Dye's Theorems 2–3 and Corollary 1 already give four $A_5$-orbits: $A$ (size $6$, stab $D_5$), the Brianchon points (size $10$, stab $S_3$), the self-polar triangle vertices (size $15$, stab $V_4$), and $\cC(\F_{11})$ (size $12$, stab $C_5$). That accounts for $6+10+12+15 = 43$ points.
+   - The remaining $133 - 43 = 90$ points are precisely the $n_1 = 90$ points of secant index $1$ (already counted in Proposition~\ref{prop:decoding-oracle}, line 1131). Each lies on a *unique* chord $\ell$ of $A$.
+   - The stabilizer of a chord $\ell$ in $A_5$ has order $60/15 = 4$ (a Klein four-group $V_4$). Since $A_5 \subset \mathrm{PSL}_2(11)$ and $-1$ is a nonsquare in $\F_{11}$, every involution in $A_5$ is a harmonic homology with a *passant* axis (fixed pointwise). The 15 involutions pair bijectively with the 15 chords of $A$ (each chord is the axis of the unique involution $\sigma_\ell \in \operatorname{Stab}_{A_5}(\ell)$ fixing $\ell$ pointwise).
+   - The other two involutions in $\operatorname{Stab}_{A_5}(\ell)$ fix only the two self-polar triangle vertices on $\ell$ (their centers lie on $\ell$). Hence every secant-index-1 point on $\ell$ has stabilizer *exactly* $\langle \sigma_\ell \rangle \cong C_2$, giving orbit size $60/2 = 30$. Thus the 90 remaining points split into three orbits of size 30—and this simultaneously identifies the three 30-orbits geometrically as the three orbits of unique-decoding weight-2 syndrome directions!
+
+2. *Exact point-type law over all odd $\F_q$ and fix for the norm-vanishing shortcut in Proposition~\ref{prop:clebsch-normal-form}.*
+   - *Subtle proof gap (=clebsch_rigidity.tex=, lines 398–399):* The proof evaluates $v^{\mathsf{T}}Sv$ at the six vertices (getting $2\varphi-1$, $3\varphi+1$, $3\varphi-4$, each of norm $-5$) and at the ten Brianchon points (getting $3\varphi-3$, $6\varphi-9$, $3\varphi$, each of norm $-9$), and asserts "A value vanishes exactly when its norm does." Over a general field $K$, $\alpha \in \mathbf{Z}[\varphi]$ can have $N(\alpha)=0$ in $K$ without $\alpha=0$ (for any split prime). The statement is nevertheless *true* because $5$ is ramified and $3$ is inert in $\mathbf{Z}[\varphi]$—and even more directly, the values factor explicitly in $\mathbf{Z}[\varphi]$ as:
+     - Vertices: $(2\varphi-1)$, $\varphi^2(2\varphi-1)$, $(\varphi-1)^2(2\varphi-1)$ — all equal to $\sqrt{5}$ times a *square of a unit*!
+     - Brianchon points: $3\varphi$, $3\varphi^{-1}$, $3\varphi^{-3}$ — all equal to $3\varphi$ times a *square of a unit*!
+   - *Free mathematical upgrade:* Since $\det S = 4\varphi$, a point $v$ is external to $S$ iff $-(\det S)(v^{\mathsf{T}}Sv)$ is a nonzero square. Up to squares in $K^\times$:
+     - For every Brianchon point: $-(\det S)(b^{\mathsf{T}}Sb) \equiv -3 \pmod{(K^\times)^2}$. Hence over $\F_q$ ($\operatorname{char}\ne 2,3,5$, $5\in\square$), the Brianchon points are external iff $q \equiv 1 \pmod 3$ and internal iff $q \equiv 2 \pmod 3$.
+     - For every vertex: $-(\det S)(v^{\mathsf{T}}Sv) \equiv -\varphi\sqrt{5} \pmod{(K^\times)^2}$ (independent of the root $\varphi$, since $(-\varphi\sqrt{5})(-\bar\varphi(-\sqrt{5})) = 5 \in (\F_q^\times)^2$).
+     This upgrades the unproved remark at lines 270–273 (contrasting $q=11$ and $q=19$) into an exact, two-line closed-form law over every odd finite field.
+
+3. *General-field upgrade of Proposition~\ref{prop:concurrence-spectrum} (=clebsch_rigidity.tex=, lines 477–553).*
+   Proposition~\ref{prop:concurrence-spectrum} is stated only for $\PG(2,q)$ with $q$ odd, but its proof uses *nothing* about finiteness—only $\operatorname{char} K \ne 2$ (for Dye's quadrangle diagonal-point noncollinearity) and commutativity of $K$ (for double-implies-triple perspective). State it for any field $K$ of characteristic $\ne 2$ (matching Proposition~\ref{prop:clebsch-normal-form}), and add a 1-sentence remark noting that in characteristic $2$ the excluded all-even partition $6$ ($c=15$) is genuinely realized by a hyperoval in $\PG(2,4)$.
+
+4. *Stronger, congruence-free conic-filling uniqueness in Proposition~\ref{prop:clebsch-family-uncovered} (=clebsch_rigidity.tex=, lines 798–838).*
+   Proposition~\ref{prop:clebsch-family-uncovered} restricts its uniqueness conclusion to $q \equiv 3 \pmod 4$ and to Dye's associated conic. However, the first equation $|\cU(K)| = q^2 - 14q + 45$ holds for *every* odd prime power $q$ with $5 \in \square$, and solving $q^2 - 14q + 45 = q+1$ gives $(q-4)(q-11)=0$ unconditionally. Hence *no Clebsch hexagon over any finite field $\F_q$ with $q \ne 11$ can even have $|\cU(K)| = q+1$*, let alone be conic-filling for any conic (regardless of $q \bmod 4$).
+
+5. *Unified $q=2k-3$ pencil-saturation mechanism in the companion and conceptual exclusion of $(k,q)=(7,11)$ (=clebsch_rigidity_computational_companion.tex=, lines 447–466, 720–762).*
+   The companion uses Lemma~\ref{lem:pencil-saturation} ($q = 2k-3$) to close $(k,q)=(8,13)$ conceptually via Segre's lemma of tangents, yet overlooks that $(k,q)=(7,11)$ *also* satisfies $q = 2k-3$ ($11 = 2\cdot 7 - 3$)! At $q=11$, an external point lies on only $5 < 6$ passants, so every vertex of a conic-filling $7$-arc must be internal, its $6$ chords exhaust its passant pencil, its characteristic vector lies in the binary passant/internal kernel $\ker_{\F_2} M_{11}$, and Segre's tangent-product identity $h(P,Q,R)=1$ applies to the $30$ passant-join internal neighbors of a fixed internal point (splitting into $C_{12}$-orbits of sizes $12,12,6$). This closes $(7,11)$ conceptually using the *exact* machinery already developed in Section 4—replacing the 10,232-arc enumeration at $q=11$—and unifies the entire lower boundary $q = 2k-3$ across $(4,5)$, $(6,9)$, $(7,11)$, and $(8,13)$.
+
+6. *Promoting trace duality with the Clebsch diagonal cubic surface (and Galois-difference determinantal form).*
+   Extracting the orphaned trace-duality calculation (=clebsch_rigidity.tex=, lines 1653–1703) into a standalone Proposition highlights a clean conceptual theorem: the trace-orthogonal $\Lambda \subset \operatorname{Hom}_E(V_-, V_+)$ of the support cubic's spectral block $\Phi_x$ cuts out the smooth Clebsch diagonal cubic surface, and moreover the relation $\operatorname{adj}(\Phi_x) \in \Lambda$ immediately rules out rank-2 singularities of $C=0$ (matching Hassett--Tschinkel). Separately, expanding $\det(zB + D_x)$ in the eigenbasis of $B$ yields a second determinantal identity $-2C(x) = 5\sqrt{5}(\det\Phi_x^{--} - \det\Phi_x^{++})$ as the Galois difference of the diagonal spectral blocks.
+
+** (ii) Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd21d28e9bb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Partition-level realizability of the concurrence spectrum ($4+1+1$ vs. $3+3$ at $c=6$).*
+   In Proposition~\ref{prop:concurrence-spectrum}, six of the seven allowed values of $c(A)$ correspond to a *unique* partition of $6$ with an odd part, *except* $c=6$, which arises from both $4+1+1$ and $3+3$. In the companion's $q=11$ census (Table 1), only one class (=C11=, $|G|=12$) has $c=6$. Which equivalence-relation shape ($4+1+1$ or $3+3$) is =C11=, and are *both* shapes geometrically realizable as six-arcs over fields of characteristic $\ne 2$ (or is one algebraically obstructed)? Answering this refines Proposition~\ref{prop:concurrence-spectrum} from a count spectrum to a full realizable-partition classification.
+2. *Asymptotic / structural closure of the conic-filling problem for $k \ge 9$.*
+   Both known conic-filling examples—$(4,5)$ and $(6,11)$—sit at or near the lower/upper corners of the window $2k-3 \le q \le (k(k-1)+3)/3$. Because the $m = \binom{k}{2}$ passants are chords of a $k$-arc (hence have $k$ points of multiplicity $k-1$) rather than an arbitrary passant cover, it is plausible that the quadratic BBS upper bound can be sharpened—or that no conic-filling $k$-arcs exist for $k \ge 7$ at all. The companion's $q=23$ eight-arc of passants (Remark~\ref{rem:q23-passant-arc}) shows that pure exterior-arc bounds alone will not settle $k=9$ ($q \in \{17,19,23,25\}$), making the $k=9$ boundary a sharp test case for whether a covering obstruction (chord-defect + incidence) beats pure clique bounds.
+
+** (iii) Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd117f61cd6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Missing hypothesis in Theorem~\ref{cor:conic-filling-window} (=clebsch_rigidity.tex=, lines 704–716).* The theorem statement omits "$A$ is a $k$-arc in $\PG(2,q)$ with $k \ge 4$," even though $k \ge 4$ is explicitly invoked in the proof at line 755 ($k < m$ and the final strict inequality). Add the hypothesis to the theorem statement.
+- *Imprecise norm-vanishing step in Proposition~\ref{prop:clebsch-normal-form} (=clebsch_rigidity.tex=, lines 398–399).* As detailed in (i).2 above, "A value vanishes exactly when its norm does" is false in general for $\mathbf{Z}[\varphi]$; replace with the exact factorizations by units times $(2\varphi-1)$ and $3$.
+- *Unbridged coordinate identification between $X_\varphi$ and displayed $A$ (=clebsch_rigidity.tex=, lines 241–244, 421).* Add the explicit $3\times 3$ matrix over $\F_{11}$ taking $X_4$ to $A$ so that the conic identification $\cC: XZ=Y^2$ is proved on the page rather than asserted.
+- *Unmarked cross-paper import inside Theorem~\ref{thm:q13-tangent-code} (=clebsch_rigidity_computational_companion.tex=, lines 468–486).* Clearly flag in the theorem statement or pre-theorem bridge that exhaustiveness of the 364 weight-12 words is imported from =\cite{RuddPassant2026}=.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8744-707f-86c5-cdd0f02c047d
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Replace the certificate proof of Proposition~\ref{prop:a5-point-orbits} with the 10-line conceptual involution/secant-index-1 proof* (=clebsch_rigidity.tex=, lines 946–1013). This makes Sections 1–6 of the main paper 100% conceptual (removing its sole finite-certificate dependency), eliminates script/Lean filenames from inside a proof, and geometrically identifies the three 30-orbits.
+2. *Refactor the 348-line combined proof of Theorem~\ref{thm:conference-two-graphs} and Corollary~\ref{cor:conference-cubic-geometry}* (=clebsch_rigidity.tex=, lines 1470–1818): split the two proofs, promote the orphaned 55-line Clebsch diagonal cubic trace-duality block (lines 1653–1703) to a standalone Proposition/Remark, and move the raw SHA-256 hashes from Section 7 prose to a compact verification table/appendix.
+3. *Apply the four quick mathematical upgrades and notation cleanups across both manuscripts:* (a) exact unit-factorization & general-$q$ point-type law in Proposition~\ref{prop:clebsch-normal-form}; (b) general-field ($\operatorname{char}\ne 2$) statement of Proposition~\ref{prop:concurrence-spectrum} and congruence-free uniqueness in Proposition~\ref{prop:clebsch-family-uncovered}; (c) conceptual $q=2k-3$ pencil-saturation + Segre exclusion of $(k,q)=(7,11)$ in the companion; and (d) fix the typo/notation/programme-title items (=recovers=, =PGL= uniformity, 0-indexing, overloaded $A$, =\tag{(*)}=, companion titles at first mention).

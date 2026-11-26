@@ -1,0 +1,165 @@
+#+title: Paper audit — Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at \nu = 1
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e639871a263
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This note repairs two gaps in Shen--Shoemaker's proof of the extremal quantum spectrum and Gamma-class / asymptotic-class decomposition for standard flips \(X \dashrightarrow X'\) when the discrepancy \(\nu := r - s\) equals \(1\) (with \(s \ge 1\), which includes every codimension-two blow-up): (1) it proves that the extremal hypergeometric series \cite[(35)]{SS} has \(z\)-order at most \(1 - s - \nu d \le -1\) for all \(d \ge 1\) and lies on Givental's cone, yielding \(I^T = J^T\) without a mirror map; and (2) it replaces the overstated \(\epsilon = 1\) Meijer \(G\)-function sector \cite[(64)]{SS} by the valid \(\epsilon = \tfrac12\) sector from \cite[Theorem~A.1]{SS} and shows that its intersection with \cite[Proposition~8.2]{SS} still has opening \(2\pi\) containing both distinguished rays for \(k \in \{0,1\}\).
+The prose is unusually disciplined, calm, and free of chatbot clichés, with a standout Milnor-style explanation of why the naive \(z\)-order count fails (`sections/01-introduction.tex:131-146`), though it suffers from heavy repetition across the abstract, introduction, and Section 5, a duplicated headline statement (`cor:repaired` vs.\ `thm:assembled`), and a three-symbol notation clash in `lem:split-reduction`.
+Mathematically, the audit uncovered **two genuine technical issues** and **one high-leverage upgrade**: (a) `rem:uniqueness` (`sections/04-aperture.tex:154-158`) falsely asserts that the common-sector inequality of \cite[Remark~1.6]{SS} holds at \(\nu=1\) for the corrected sector, whereas at \(k=-1\) and \(k=2\) the corrected sectors are in fact *disjoint* (shrinking the admissible window to \(k \in \{0,1\}\)); and (b) working in the \(\mathbf T\)-equivariant formal Laurent ring \(z A_{\mathbf T}[\ln q][[z^{-1},q]]\) before taking \(\lambda \to 0\) simultaneously fixes a non-compactness gap in `lem:jslice`/`lem:cone`, removes the unnecessary nilpotency assumption in `lem:order`, and supplies the *equivariant* \(J\)-function actually required by Sections 7--9 of \cite{SS}.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e6221313675
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e6197c24534
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Trim the abstract by ~45% (`discrepancy_one_flips.tex:34-79`).*
+  At 45 lines (~370 words), the abstract reads like a compressed section-by-section summary, including explicit formulas (`1-s-(r-s)d`, `|\arg t|<(\nu+\epsilon)\pi`), a 7-line sentence mixing cone membership, citation audit, and proof outline (`L57-63`: "We prove the cone membership that this uses instead of quoting Remark~4.5(3) for it, whose printed attribution passes through a lemma of their Section~9 that presupposes Theorem~4.4: for split bundles..."), and a defensive closing sentence (`L76-78`: "No other part of the standard-flip argument is altered...").
+  Cut to ~180--200 words answering the four diagnostic questions in `papers/style-guide.md:127-135` (object/gap, main theorems, mechanism, boundary \((1,0)\)), and move the Remark 4.5(3) circularity detail out of the abstract.
+
+- *Eliminate the duplicate theorem/corollary pair (`sections/01-introduction.tex:124-129` vs.\ `sections/05-scope.tex:4-11`).*
+  `Corollary 1.3` (`cor:repaired`) and `Theorem 5.1` (`thm:assembled`) state the exact same result under different environments and labels, with no cross-reference between them.
+  Keep a single statement in Section 1 (either `cor:repaired` or `thm:assembled`), delete the duplicate in Section 5, and open Section 5 with `\begin{proof}[Proof of Corollary~\ref{cor:repaired}]`.
+
+- *Cut fourfold repetition of the \((1,0)\) boundary and threefold repetition of scope disclaimers.*
+  The \((r,s)=(1,0)\) explanation appears in the abstract (`discrepancy_one_flips.tex:64-66`), *twice* in the introduction (`sections/01-introduction.tex:99-102` and `162-165`), in `rem:boundary` (`sections/03-normalization.tex:79-89`), and in Section 5 (`sections/05-scope.tex:49-57`).
+  Similarly, "No other part of the standard-flip argument is altered..." appears verbatim in `discrepancy_one_flips.tex:76-78`, `sections/01-introduction.tex:165-167`, and `sections/05-scope.tex:74-77`; and the codimension-two blow-up sector numbers are duplicated between `sections/01-introduction.tex:118-122` and `rem:blowup` (`sections/04-aperture.tex:136-140`).
+  Per `papers/style-guide.md:121-123` and `281-282`, state each boundary once in its primary home (`rem:boundary` for \((1,0)\); one crisp paragraph in Section 5 for scope) and give only a one-clause pointer in the introduction.
+
+- *Rename Section 5 (`sections/05-scope.tex:1`).*
+  "What is repaired, and what is not" sounds administrative/defensive. Prefer "Assembly of the Proof and Scope" (or "Proof of Corollary~\ref{cor:repaired} and Scope").
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e60b14578f4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Reorder the proof of `lem:cone` (`sections/03-normalization.tex:136-195`).*
+  Currently, lines `150-178` apply the Coates--Givental twist, and only at lines `179-184` does the proof pause to justify that the input \cite[(34)]{SS} is actually \(J^{\PP(V)}\). Move that 5-line check immediately after Brown's theorem (`L148`) so the proof flows linearly: \(\PP(V)\) cone membership \(\to\) \(J^{\PP(V)}\) identification \(\to\) concave twist.
+
+- *Use explicit `\begin{proof}[Proof of Theorem~...]` wrappers (`sections/03-normalization.tex:338-339`, `sections/04-aperture.tex:131-132`).*
+  Currently, both main theorems end with bare prose lines ("Proposition~\ref{prop:IJ} and Corollary~\ref{cor:presentation} prove Theorem~\ref{thm:normalization}." and "Lemmas~\ref{lem:center} and~\ref{lem:ambient} and Proposition~\ref{prop:common} prove Theorem~\ref{thm:aperture}."). Wrapping each in a `proof` environment makes the proof boundaries scannable for a referee.
+
+- *Eliminate the 75-line forward reference in Section 3 (`sections/03-normalization.tex:25-26`).*
+  "once the \(\ln q\) carried by the prefactor is handled as described before Lemma~\ref{lem:jslice}" sends the reader ahead to an unlabeled paragraph at `L100-109`. Move the brief \(\ln q\) convention to Section 2 right after \eqref{eq:barparam} (`sections/02-hypotheses.tex:25`), where \(\bar{\mathbf t} = t + \ln(q)c_1(T)\) is first introduced.
+
+- *Add a compact visual diagram for Section 4 (`sections/04-aperture.tex`).*
+  A one-row TikZ interval diagram on the \(\arg(z/q)/\pi\) axis showing the corrected \(\epsilon = \tfrac12\) sector \eqref{eq:center}, the overstated \(\epsilon = 1\) sector \eqref{eq:ss64}, the Proposition 8.2 sector \eqref{eq:ss78}, their \(2\pi\) overlap for \(k \in \{0,1\}\), and the empty overlap for \(k \in \{-1,2\}\) would make `prop:common` and the corrected `rem:uniqueness` immediate at a glance (`papers/style-guide.md:117-120`).
+
+- *Upgrade the table in Section 2 (`sections/02-hypotheses.tex:38-48`).*
+  Give it a `table` environment with caption and label, use `booktabs`, and replace the informal cell "nothing; a negative assertion" with "Unused in \cite{SS} (negative remark)".
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e5f2003696a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Remove the three-symbol notation collision in `lem:split-reduction` (`sections/03-normalization.tex:228-231`).*
+  The proof writes: "Take one step \(0\to A\to V\to Q\to0\) of the filtration; in this paragraph \(A\), \(Q\) and \(t\) are the sub- and quotient bundles and the coordinate on \(\mathbf A^{1}\), not the coefficient ring above, the Novikov variable of \eqref{eq:jnorm} or the parameter of \eqref{eq:barparam}."
+  Per `papers/style-guide.md:292` ("Introduce one notation for one role and reuse it consistently"), never reuse three active symbols and apologize. Write \(0 \to V_1 \to V \to V_2 \to 0\) (or \(0 \to U \to V \to W \to 0\), noting \(W\) is local to `lem:cone`) and let \(u \in \mathbf A^1\) be the deformation coordinate.
+
+- *Define symbols at first use in Section 1.*
+  - `sections/01-introduction.tex:18-19`: \(\tau, \tau'\) appear in \(\tau^* K_X - \tau'^* K_{X'} = (r-s)E\) without definition; add "for the blow-up morphisms \(\tau\colon \widehat X\to X\) and \(\tau'\colon \widehat X\to X'\)".
+  - `sections/01-introduction.tex:44-49`: \(H, \rho_i, \sigma_j\) appear in \eqref{eq:ss35} before being defined in Section 2 (`sections/02-hypotheses.tex:4-7`). Add a one-clause gloss immediately after \eqref{eq:ss35}.
+
+- *Synchronize arXiv version citation (`sections/01-introduction.tex:181` vs.\ `discrepancy_one_flips.tex:125`).*
+  The convention paragraph specifies `arXiv:math/0110142v2` for \cite{CoatesGivental}, while the bibliography entry prints `arXiv:math/0110142` without `v2`. Match them.
+
+- *Clarify `\rk` vs.\ `\dim` for cohomology (`sections/01-introduction.tex:96`, `sections/03-normalization.tex:300,305`).*
+  Since `sections/03-normalization.tex:17` works over \(\C\), either use `\dim H^*(Z)` or note once that `\rk H^*(-)` follows the notation of \cite{SS}.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e5e3b028df4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Break the 10-line sentence in `sections/02-hypotheses.tex:84-93`.*
+  It combines Theorem A.2, Sections 9.1--9.4, and the circularity in Lemmas 9.4--9.6 into one sentence (`papers/style-guide.md:337-338`). Split into three sentences.
+- *Tighten minor verbal ticks.*
+  - `sections/01-introduction.tex:131-132`: replace "it is worth saying where the natural first count goes wrong" (`papers/style-guide.md:339`) with "Seeing where the natural first count fails explains \cite[Remark~4.5(3)]{SS}."
+  - `sections/01-introduction.tex:148`: replace "Theorem~\ref{thm:aperture} is not a strengthening but a correction of an aperture" (`papers/style-guide.md:354`) with "Theorem~\ref{thm:aperture} corrects an overstated aperture rather than enlarging it."
+  - `sections/05-scope.tex:67-77`: compress this repetitive third-boundary paragraph into two neutral sentences so the strong mathematical closing paragraph (`L79-86`) lands cleanly.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e5d0093f7f2
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Subtle technical gaps, edge cases, and factual errors spotted
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e5cb7d5de6c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Factual error in `rem:uniqueness` (`sections/04-aperture.tex:154-158`) regarding \cite[Remark~1.6]{SS}.*
+   `rem:uniqueness` claims:
+   "In particular the common-sector condition of \cite[Remark~1.6]{SS}, namely \(\tfrac14(r-s-6)<k<\tfrac34(r-s+2)\), which at \(r-s=1\) reads \(-\tfrac54<k<\tfrac94\) and admits both \(k=0\) and \(k=1\), holds at \(\nu=1\) for the corrected sector \eqref{eq:center} and not only for \eqref{eq:ss64}."
+   *This is false for the outer integers \(k = -1\) and \(k = 2\) admitted by \(-\tfrac54 < k < \tfrac94\).*
+   Specifically, for \(m = -k\) at \(\nu = 1\), the corrected sector \eqref{eq:center} has centre \((2k-s)\pi\) and half-width \(\tfrac{3\pi}{2}\), while \eqref{eq:ss78} has centre \((1-s)\pi\) and half-width \(\tfrac{3\pi}{2}\). The distance between centres is \(|2k-1|\pi\):
+   - For \(k = -1\) (\(m = 1\)), \eqref{eq:center} is \((-s-\tfrac72)\pi < \arg(z/q) < (-s-\tfrac12)\pi\) and \eqref{eq:ss78} is \((-s-\tfrac12)\pi < \arg(z/q) < (-s+\tfrac52)\pi\). Their intersection is **empty**.
+   - For \(k = 2\) (\(m = -2\)), \eqref{eq:center} is \((-s+\tfrac52)\pi < \arg(z/q) < (-s+\tfrac{11}{2})\pi\), whose intersection with \eqref{eq:ss78} is again **empty**.
+   (With the overstated \(\epsilon=1\) sector \eqref{eq:ss64} of half-width \(2\pi\), both \(k=-1\) and \(k=2\) did have a non-empty overlap of opening \(\tfrac{\pi}{2}\).)
+   Therefore, at \(\nu = 1\), the \(\epsilon = \tfrac12\) correction **strictly shrinks** the admissible window of \cite[Remark~1.6]{SS} from \(-\tfrac54 < k < \tfrac94\) (\(k \in \{-1,0,1,2\}\)) to \(-1 < k < 2\) (\(k \in \{0,1\}\))! Fixing `rem:uniqueness` turns an inaccurate claim into a sharp, genuinely new finding of the paper.
+
+2. *Non-compactness / equivariant gap in Section 3 (`lem:order`, `lem:jslice`, `lem:cone`) and mismatch with Sections 7--9 of \cite{SS}.*
+   There are three interlocking technical issues in `sections/03-normalization.tex`:
+   - *Non-equivariant cone of a non-compact space (`L95-98`, `L111-116`, `L174-177`):* In `lem:cone`, the proof takes the non-equivariant limit \(\lambda \to 0\) *before* applying \(J\)-slice uniqueness (`lem:jslice`) on \(\mathcal L_T\). Because \(T = \mathrm{tot}(V'(-1))\) is non-compact, \(H^*(T)\) has no non-degenerate non-equivariant Poincaré pairing, so Givental's symplectic form and Lagrangian cone \(\mathcal L_T\) are only literally defined *equivariantly* (over \(\C(\lambda)\) or the localized torus base ring).
+   - *Missing equivariant \(J\)-function for Sections 7--9 of \cite{SS}:* `sections/04-aperture.tex:9` invokes the "equivariant central-charge kernel \(\kappa_m\)" and `sections/05-scope.tex:29-30` cites \cite[Corollary~9.3]{SS} ("takes a partial nonequivariant limit"). Yet `sections/03-normalization.tex:17-23` relies on *nilpotency* of positive-degree elements in \(A = H^*(\PP_Y(V))\) to expand \((mz+a)^{-1} \in z^{-1} A[z^{-1}]\) as a finite sum — which fails in equivariant cohomology \(A_{\mathbf T} = H^*_{\mathbf T}(\PP_Y(V))\) where equivariant Chern roots are non-nilpotent!
+   - *Omitted prefactor \(e^{\bar{\mathbf t}/z}\) in `lem:order` (`L42-51`) and \(H^0(Z)\) component of \(t\):* The proof of `lem:order` multiplies only by the leading \(z\) and never mentions \(e^{\bar{\mathbf t}/z} = e^{t/z} q^{c_1(T)/z}\); moreover, if \(t\) has a non-nilpotent \(H^0(Z)\) component, \(e^{t/z}\) lies in \(A[[z^{-1}]]\), not \(A[z^{-1}]\).
+   - *Single clean fix for all three:* Work in the formal Laurent ring \(z A_{\mathbf T}[\ln q][[z^{-1},q]]\) (for the torus \(\mathbf T\) acting fibrewise on the split bundles \(V, V'\), or just \(\C^\times\) on \(V'\)). In \(A_{\mathbf T}[[z^{-1}]]\), \((mz+a)^{-1} = (mz)^{-1} \sum_{l \ge 0} (-a/(mz))^l\) has \(z\)-order \(-1\) with *no nilpotency needed*; \(e^{\bar{\mathbf t}_{\mathbf T}/z} = \one + O(z^{-1})\) has \(z\)-order \(0\); the \(m=0\) numerator factors \((-\lambda + \sigma_j - H)\) still contain *no \(z\)*, so `lem:order` holds equivariantly; `lem:cone` and `lem:jslice` apply rigorously on the well-defined equivariant cone \(\mathcal L_{T,\mathbf T}\) to give \(I^{T,\mathbf T} = J^{T,\mathbf T}\); and taking \(\lambda \to 0\) *after* the equality (which is valid termwise because every \(d \ge 0\) summand is regular at \(\lambda = 0\)) yields the non-equivariant identity as a corollary.
+
+3. *Edge case in `lem:split-reduction` (`sections/03-normalization.tex:205`).*
+   The hypothesis says "Let \(r > s \ge 0\)", which includes \((r,s) = (1,0)\). The proof uses extremal curve classes \(k[L]\) with \(k \ge 1\), which do not exist when \(r = 1\). Tighten to \(r > s \ge 0\) with \(r \ge 2\) (matching `lem:cone`).
+
+** (ii) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e5bc293f5f9
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Equivariant strengthening of `thm:normalization`.*
+   As noted in (i.2) above, proving `lem:order`, `lem:cone`, and `prop:IJ` equivariantly for split bundles \(V, V'\) requires *no new ingredients* and directly supplies the equivariant \(J\)-function formula \cite[(35)]{SS} and equivariant ring presentation \cite[(37)]{SS} used in Sections 7--9 of \cite{SS}.
+
+2. *Sharpness of the \(\epsilon = \tfrac12\) aperture via the Whittaker / confluent hypergeometric specialization at \((r,s)=(2,1)\).*
+   Currently Section 4 treats \(\epsilon = \tfrac12\) purely as a citation from \cite[Theorem~A.1]{SS}. For a codimension-two blow-up \((r,s) = (2,1)\), the Meijer \(G\)-function \(G^{2,0}_{1,2}\!\left(\begin{smallmatrix} 1-\sigma_1 \\ \rho_1, \rho_2 \end{smallmatrix} \middle| t_m\right)\) is literally a Whittaker function \(e^{-t_m/2} t_m^{(\rho_1+\rho_2-1)/2} W_{\frac{\rho_1+\rho_2-1}{2}+\sigma_1, \frac{\rho_1-\rho_2}{2}}(t_m)\) (equivalently, a Kummer \(U\)-function). Its Stokes lines lie at \(\arg t_m = \pm \pi\) and its anti-Stokes lines lie at \(\arg t_m = \pm \tfrac{3\pi}{2}\), beyond which the subdominant exponential \(e^{+t_m}\) overtakes the Poincaré series. Adding a 3-sentence remark proves that \eqref{eq:ss64} at \(\nu = 1\) is not merely *unproved* by Theorem A.1, it is *generically false* beyond \(|\arg t_m| = \tfrac{3\pi}{2}\) — giving the reader the exact analytic reason for the \(\epsilon = \tfrac12\) drop.
+
+3. *Complete trichotomy in `rem:boundary`: standard flops (\(\nu = 0, r = s \ge 2\)) and flipped side (\(\nu < 0\)).*
+   `rem:boundary` (`sections/03-normalization.tex:89-91`) dismisses \(\nu = 0\) because \(q^{(r-s)d} = 1\) fails to converge \(q\)-adically. Yet if one retains the unspecialized extremal Novikov variable \(Q = Q^{[L]}\) (instead of setting \(Q = q^{r-s}\), which only degenerates because \(c_1(T) \cdot [L] = 0\)), the exact same `lem:order` count gives \(z\)-order \(1 - s\) for all \(d \ge 1\). Hence for every *standard flop* (\(r = s \ge 2\), e.g.\ the resolved conifold / Atiyah flop \(r = s = 2\)), the \(z\)-order is \(1 - s \le -1\), so **\(I^T = J^T\) with trivial mirror map holds for all standard flops \(r = s \ge 2\) as well** (with the same proof via `lem:cone` + `lem:jslice` + `lem:split-reduction` in \(Q\)). Conversely, for \(\nu < 0\) (the flipped side \(T'\)), the \(z\)-order \(1 - s + (s-r)d\) grows linearly with \(d\), explaining why \cite[Remark~4.7]{SS} genuinely requires a nontrivial mirror map. Including this trichotomy in `rem:boundary` (or as a short corollary for flops) extracts a clean, free theorem from `lem:order`.
+
+** (iii) Genuine open questions / follow-on directions
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e5a6e45723d
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Full Novikov ring / non-extremal perturbation at \(\nu = 1\).*
+   At \(\nu = 1\), the single nonzero extremal eigenvalue \(\lambda_0(q) = (-1)^s q\) has multiplicity \(\rk H^*(Z)\) and the zero eigenvalue has multiplicity \(\rk H^*(X')\). Determining how the Gamma-class / asymptotic-class decomposition behaves under small non-extremal deformations (in particular for codimension-two blow-ups of Fano varieties, where \(\nu = 1\) is the borderline case for Fano preservation) is a natural follow-on beyond the extremal slice.
+2. *Stokes matrices and monodromy at \(\nu = 1\) across the anti-Stokes rays \(\arg t_m = \pm \tfrac{3\pi}{2}\).*
+   Because the admissible window shrinks to \(k \in \{0,1\}\) at \(\nu = 1\), comparing the two canonical semiorthogonal decompositions (\(k=0\) and \(k=1\)) corresponds directly to crossing the single Stokes ray between the two \(2\pi\) sectors; computing the explicit Stokes factor / mutation matrix for codimension-two blow-ups via the Whittaker connection formula is an inviting concrete calculation.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-87a7-7500-b148-8e596dbd8cd3
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fix `rem:uniqueness` (`sections/04-aperture.tex:154-158`) to report the genuine shrinking of \cite[Remark~1.6]{SS} at \(\nu=1\).*
+   Correct the false claim that \(-\tfrac54 < k < \tfrac94\) holds for the corrected sector \eqref{eq:center}: show explicitly that \(k = -1\) and \(k = 2\) yield disjoint sectors, so the admissible window at \(\nu = 1\) shrinks to \(k \in \{0,1\}\), and add a 3-sentence remark identifying \(G^{2,0}_{1,2}\) with the Whittaker function to explain why \(|\arg t_m| < \tfrac{3\pi}{2}\) is sharp.
+2. *Upgrade Section 3 (`sections/03-normalization.tex`) to the equivariant formal Laurent ring \(z A_{\mathbf T}[\ln q][[z^{-1},q]]\) before taking \(\lambda \to 0\).*
+   This single refactor (a) closes the non-compactness gap in `lem:jslice`/`lem:cone`, (b) fixes the omitted \(e^{\bar{\mathbf t}/z}\) factor and unnecessary nilpotency assumption in `lem:order`, (c) supplies the equivariant \(J\)-function actually required by Sections 7--9 of \cite{SS}, and (d) lets `rem:boundary` record the free \(I^T = J^T\) corollary for standard flops (\(r = s \ge 2\)) in the unspecialized Novikov variable \(Q\). Also fix \(r \ge 2\) in `lem:split-reduction` and replace the clashing \(A, Q, t\) notation with \(V_1, V_2, u\).
+3. *Deduplicate the structure and tighten the abstract.*
+   Merge `cor:repaired` and `thm:assembled` into a single statement, cut the abstract to ~180--200 words, remove the repeated \((1,0)\) and "No other part..." disclaimers across Sections 1 and 5, reorder the \(\PP(V)\) base check in `lem:cone`, and define \(\tau, \tau', H, \rho_i, \sigma_j\) at first use.

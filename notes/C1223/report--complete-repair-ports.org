@@ -1,0 +1,160 @@
+#+title: Paper audit — Exact Compositional Transfer of Bounded Linear Recovery
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e0861887a976
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+The manuscript characterizes exact finite-length confinement of bounded linear recovery systems under code concatenation via functional-dual decomposition ($\Gamma_{j,T}$), separates coefficient-level equation confinement from operational minimal-support confinement ($\delta_j(O^\perp)>r+1$), establishes an associative min--sum composition law with witness lifts and boundary-width compilation, and illustrates the resulting information hierarchy with separation constructions and the projective-simplex family. Overall prose quality is strong: the register is calm, concrete, and free of chatbot-style ornament, the running example transfers understanding effectively, and the verification boundary in Section~\ref{sec:verification} is unusually honest. The main structural prose blemishes are an over-long introduction that duplicates later sections, a mis-nested `\subsection` for Related Work that traps a paper-wide survey inside the Ergodis optimization section, heavy cross-section symbol overloading ($L$, $B/A$, $D$, $\Lambda$), and a `Theorem`/`Proposition` reference mismatch on `prop:rank-bounded-outer-tests`. The highest-leverage mathematical upgrade is that the paper's own block-functional decomposition actually yields an /exact/ formula for the operational threshold $\varepsilon_{j,T}$ (the first genuinely new external repair, currently treated as uncharacterized beyond the crude bound $\delta_j(O^\perp)-1$) together with a rank-one bottleneck for $\varepsilon_{j,T}$, a single-sum $q$-binomial collapse of the projective-simplex reliability polynomial $R_t(s)$, and an any-rank strengthening of MDS rigidity.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e085d2ff2a8f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and structural hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e084aa0facc2
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Mis-nested Related Work section (`sections/03b-related-work.tex:1` vs `compositional_recovery.tex:305-306, 313-315`):* `03b-related-work.tex` opens with `\subsection{Relation to adjacent formulations}` immediately after `03a-exact-recovery-optimization.tex`, which makes a paper-wide literature comparison (covering Theorems 2.3, 3.1, 3.2, 3.4, and Appendix A) render as Subsection 4.6 inside ``Exact recovery optimization.'' The roadmap in `compositional_recovery.tex:305-306` (``Related work, separation examples, distance specializations, and geometric applications follow'') clearly intends a top-level `\section`. Promote line 1 of `03b-related-work.tex` to `\section{Relation to adjacent formulations}`.
+- *Introduction bloat and duplicated summaries (`compositional_recovery.tex:226-275`):* The introduction runs 243 lines (`66-309`). Up through `thm:main`, the running example (`74-93`), Figure 1, and the notation table (`211-224`) work well, but lines `226-275` summarize almost every subsequent theorem in near-verbatim detail (e.g., `226-246` duplicates `03c-distance-specializations.tex:4-34`; `264-268` repeats `cor:all-rank-bottleneck`; `270-275` repeats `prop:functional-label-separation`). Per `papers/style-guide.md` (lines 121-123, 154-174), compress `226-275` into a single 8-10 line paragraph naming the four main consequences (outer-distance collapse, associative labelled composition, rank-one bottleneck, and separation of coarser invariants) and let the section openings carry the details.
+- *Abstract minor echo (`compositional_recovery.tex:55-56, 62-63`):* ``Equation escape need not create a new repair option, because external coefficients can be dispensable'' (`55-56`) and ``Equation confinement and confinement of minimal repairs therefore have different requirements'' (`62-63`) make the same contrast twice; merging them tightens the abstract by one sentence.
+- *Orphaned figure file (`figures/ergodis-benchmark-highlights.tex`):* Present in the directory but never `\input`ed, and references a deleted `Table~\ref{tab:ergodis-applications}`. Remove or archive it so the paper directory contains only live sources.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e083341f686f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Rendered `Theorem` vs `Proposition` mismatch (`sections/03a-exact-recovery-optimization.tex:171` vs `sections/03b-related-work.tex:25` vs `sections/09-contextual-refinement.tex:171`):* `prop:rank-bounded-outer-tests` is declared `\begin{theorem}` (`09-contextual-refinement.tex:171`) and cited as `Theorem~\ref{prop:rank-bounded-outer-tests}` in `03b-related-work.tex:25`, but cited as `Proposition~\ref{prop:rank-bounded-outer-tests}` in `03a-exact-recovery-optimization.tex:171`. Fix the citation in `03a-exact-recovery-optimization.tex:171` to `Theorem~` (preserving the stable `\label` per `style-guide.md:199-204`).
+- *Non-self-contained proposition statement (`sections/05-pointed-tutte.tex:29-46`):* `prop:rank-one-reliability-separation` begins ``The two distinguished coordinates above have the same minimum helper cost $M_1=3$,'' relying on the preceding prose (`21-23`) for the existence of the $[10,4,6]_q$ codes even though lines `65-144` of its proof are dedicated to constructing those codes. Move the existence claim (``There exist two $[10,4,6]_q$ codes over a common finite prime field realizing $\mathcal A$ and $\mathcal B$ as their complete radius-three minimal recovery-set families at a distinguished coordinate...'') into the proposition statement.
+- *Hierarchy inflation on a 4-line classical observation (`sections/04-reliability-exit.tex:106-130`):* `thm:mds-reconstruction` is a 4-line elementary fact that is never referenced elsewhere in the paper. Demote it to `\begin{proposition}` or `\begin{remark}` so `Theorem` environments carry uniform weight (`style-guide.md:51-53, 192-198`).
+- *Unheaded closing proof paragraph (`sections/06-geometric-flagships.tex:200-214`):* The characterization of $S_m$ by $M_1(D,0)=q^{m-1}$ (multiplicity-one Bonisoli) sits as a dense unheaded paragraph after the proof of `thm:projective-reliability`. Wrap it in a `Remark` environment or compress it to a 3-line citation of Bonisoli~\cite{Bonisoli1984}.
+- *Redundant closing recap (`sections/03c-distance-specializations.tex:271-278`):* After the Singer-cycle example, lines `271-278` repeat the exact role of $d(I^\perp)$ and Section~\ref{sec:separations} already stated in the Introduction and Figure 1. Cut these 8 lines.
+- *Unreferenced `\paragraph` label (`compositional_recovery.tex:75`):* `\label{ex:running-recovery}` is attached to an unnumbered `\paragraph`, so any `\ref` would render the section number `1`. Either make it an `example` environment or drop the unused label.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e082c99e4fdb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Cross-section symbol overloading (`style-guide.md:292-300`):* Four core letters change meaning sharply across sections:
+  1. `$L$`: subspace of $D_P$ (`02-confinement-transfer.tex:99-157`, `05-pointed-tutte.tex:177`) vs extension field $L/\F_q$ (`compositional_recovery.tex:105`, `03-positive-density.tex:14`, `09-contextual-refinement.tex`) vs padding lengths $L_i$ (`05-pointed-tutte.tex:199`). Use $V$ or $S$ for subspaces of $D_P$ and $\ell_i$ (or $n_i$) for padding lengths, reserving $L$ exclusively for the extension field.
+  2. `$B, A$` vs `$I, O$`: `B` is a functional map $T\to L^*$ in `03-positive-density.tex:92-260`, then abruptly becomes the /inner code/ in $A\circ B$ at `03-positive-density.tex:365` (with $\lambda, \Phi$ renamed to $\Lambda, \phi$ solely to distinguish levels, lines `384-386`). Keep $I, O$ (or $I_1, I_2$) and $\lambda$ throughout, avoiding the mid-section alphabet swap.
+  3. `$D$`: inner helper code $K\subseteq D$ (`02-confinement-transfer.tex:224`, `05-pointed-tutte.tex:174`) vs outer dual $D=O^\perp$ (`09-contextual-refinement.tex:16, 93, 176`) vs DP table $D_i(c)$ (`03a-exact-recovery-optimization.tex:125`). Use $O^\perp$ (or $\mathcal D$) in Appendix A and $F_i(c)$ or $C_i(c)$ for the DP table.
+  4. `$\Lambda$`: prescribed-coset cost $\Lambda_{B,T}$ (`03-positive-density.tex:378`) vs service-rate region $\Lambda_{\mathcal A}^{(\leq r)}(c)$ (`04-reliability-exit.tex:300`). Reserve $\mathcal S_{\mathcal A}^{(\leq r)}(c)$ or $\mathcal R_{\mathcal A}^{(\leq r)}(c)$ for the service-rate region.
+- *Implementation file paths inside the mathematical body (`sections/03a-exact-recovery-optimization.tex:432-458`):* Subsection 4.5 embeds eight repository paths (`DESIGN.md`, `src/composition.rs`, `OPTIMIZATION.md`, `src/scheduler.rs`, `src/scheduler_bound.rs`, `src/contextual.rs`, `crates/verify/src/binary_composition.rs`, `verification/artifact-versions.json`). Per `style-guide.md:222, 246-247`, move repository file paths and content-identity notes to Section~\ref{sec:verification} (`07-verification-provenance.tex`), keeping Subsection 4.5 purely mathematical/algorithmic.
+- *Trust-boundary excellence (`sections/07-verification-provenance.tex:1-29`):* Worth noting explicitly that Section~\ref{sec:verification} is model-compliant with `style-guide.md:225-266` — it states transparently that Lean covers only the 4-line exact sequence (`prop:associated-pair`) and does not oversell formal or computational coverage.
+- *Front-matter date (`compositional_recovery.tex:44`):* `\date{August 2026}` should be updated to the current month and year upon revision (`style-guide.md:305-307`).
+- *Cross-paper boundaries:* The manuscript is properly standalone, with no programme banners, ordinal numbers, or unintroduced companion notation (`style-guide.md:175-188`).
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e08135874742
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Unused preamble macro (`compositional_recovery.tex:34`):* `\cB` is defined but never used (`\mathcal B` is written out everywhere). Remove it or use it consistently.
+- *Compressed citation in proof (`sections/04-reliability-exit.tex:199`):* ``Strict growth then gives $M_t\geq b-\ell+t$'' omits the citation to Luo et al.~\cite[Proposition~2]{LuoEtAl2005} (though as shown in the Math Upgrades section below, this step disappears entirely under the cleaner any-rank MDS proof).
+- *Conclusion open problems (`sections/08-conclusion.tex:17-21`):* The conclusion ends well mathematically, but the final sentence (``The remaining algorithmic question is which broader recovery families admit such economical interface construction...'') can be made sharper and more actionable by naming matroid branchwidth / factor-graph treewidth and adding a second concrete open problem on whether $\varepsilon_{j,T}$ admits a finite contextual quotient analogous to Appendix A.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e080ac83637a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e07f0b3f4974
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Exact characterization of the operational threshold $\varepsilon_{j,T}$ (major missed theorem in `sections/03-positive-density.tex:229-286`):*
+   The paper currently treats the first genuinely new external repair size $\varepsilon_{j,T}$ as uncharacterized, stating in the Introduction (`196-198`), Section 3 (`281-282`), and Conclusion (`9-10`) that $\delta_j(O^\perp)-1$ is only a sufficient lower bound and that $\varepsilon_{j,T}$ ``cannot be obtained simply by deleting the zero sector from $\Gamma_{j,T}$: a nonzero-labelled lift can also contain a local recovery.''
+   In fact, the paper's /exact same/ block-functional decomposition gives two immediate upgrades:
+   - *(a) Labelled target-touching lower bound:* Replacing $\delta_j(O^\perp)>r+1$ in `thm:minimal-support-confinement` by $r < \Gamma_{j,T}^{\mathrm{touch}}(O,I)$, where
+     \[
+     \Gamma_{j,T}^{\mathrm{touch}}(O,I) := \min_{\substack{B\in\mathcal B_T(O)\\ B_j\neq 0}} \left(\mu_{I,P,T}(B_j) + \sum_{h\neq j}\lambda_{I,T}(B_h)\right),
+     \]
+     forces $B_j=0$ for every cost-$\leq r$ recovery system by the exact same proof, strictly strengthening $\delta_j(O^\perp)-1$ (for example, in the Singer-cycle family of `prop:strict-weighted-transfer`, $\delta_j(O^\perp)=n$ fails at $r=n-1$ whereas $\Gamma_{j,T}^{\mathrm{touch}}\geq n > r$ succeeds).
+   - *(b) Exact formula for $\varepsilon_{j,T}(O,I)$:* Define the /non-locally-recovering target cost/
+     \[
+     \tilde\mu_{I,P,T}(b) := \min\bigl\{|\supp\beta(T)| : G_P\alpha=\operatorname{id}_T,\ \Phi_I(\alpha,\beta)=b,\ \supp\beta(T)\text{ does not recover }T\text{ in }I\bigr\}.
+     \]
+     Then /exact equality/ holds:
+     \[
+     \varepsilon_{j,T}(O,I) = \min_{\substack{B\in\mathcal B_T(O)\\ B_j\neq 0}} \left(\tilde\mu_{I,P,T}(B_j) + \sum_{h\neq j}\lambda_{I,T}(B_h)\right).
+     \]
+     /Proof sketch (5 lines):/ If $H = H_j \sqcup H_{\mathrm{ext}}$ recovers $T$ globally without $H_j$ recovering $T$ locally, any witnessing system $Y$ has $B_j=\Phi_I Y_j\neq 0$ and $\supp\beta_j(T)\subseteq H_j$ cannot recover $T$ locally, giving $|H|\geq \text{RHS}$. Conversely, lifts attaining the RHS assemble into a global recovery system whose target-block support $H_j$ does not recover $T$ locally, giving $\varepsilon_{j,T}\leq \text{RHS}$. Moreover, whenever $\Gamma_{j,T}^{\mathrm{touch}}(O,I) \leq \rho_T(I)$, no support of size $<\rho_T(I)$ can recover $T$ locally, so $\tilde\mu=\mu$ on the optimal term and $\varepsilon_{j,T} = \Gamma_{j,T}^{\mathrm{touch}}$ directly.
+
+2. *Rank-one bottleneck for operational minimal-support confinement (`sections/03-positive-density.tex:502-546`):*
+   `cor:all-rank-bottleneck` proves $\min_{0\neq T\leq W_P}\Gamma_{j,T} = \Gamma_{j,1}$. The exact same bottleneck holds for $\varepsilon_{j,T}$ over /all/ $0\neq T\leq U_P$:
+   \[
+   \min_{0\neq T\leq U_P}\varepsilon_{j,T}(O,I) = \min_{\substack{T\leq U_P\\ \dim T=1}}\varepsilon_{j,T}(O,I).
+   \]
+   /Proof sketch (4 lines):/ If $H=H_j\sqcup H_{\mathrm{ext}}$ recovers $T$ globally via $Y$ and $H_j$ does not recover $T$ locally, then $T\not\subseteq G_J(\F_q^{H_j})$, so some $u\in T\setminus G_J(\F_q^{H_j})$ exists. Restricting $Y$ to $\langle u\rangle$ yields a global recovery of $\langle u\rangle$ supported on $H'\subseteq H$ whose target part $H'_j\subseteq H_j$ still fails to recover $\langle u\rangle$ locally, so $\varepsilon_{j,\langle u\rangle}\leq |H'|\leq |H|$.
+
+3. *Single-sum closed form for projective-simplex reliability (`sections/06-geometric-flagships.tex:133-146`):*
+   Reversing the order of summation in \eqref{eq:projective-mobius-reliability} and applying the truncated $q$-binomial identity $\sum_{j=0}^{a}(-1)^j q^{\binom{j}{2}}\qbinom{b}{j} = (-1)^a q^{\binom{a+1}{2}}\qbinom{b-1}{a}$ ($0\leq a<b$) collapses the double sum into a single $(m-t+1)$-term sum:
+   \[
+   R_t(s) = \sum_{v=0}^{m-t} (-1)^{m-t-v} q^{\binom{m-t-v+1}{2}} \qbinom{m}{v}\qbinom{m-v-1}{m-t-v} s^{N-N_v}.
+   \]
+   This both simplifies the main formula of `thm:projective-reliability` and makes the $s\to 0$ asymptotic \eqref{eq:rare-survival} immediate by reading off the $v=m-t$ term ($\qbinom{m}{m-t}\qbinom{t-1}{0}s^{N-N_{m-t}} = \qbinom{m}{t}s^{M_t}$).
+
+4. *Any-rank MDS rigidity and shorter proof (`sections/04-reliability-exit.tex:176-205`):*
+   `thm:mds-thresholds` currently states ``equality in \eqref{eq:threshold-ceiling} at $t=1$ forces $I$ to be MDS and forces equality at every rank,'' and uses strict growth upward from $t=1$. In fact, equality in $M_t(D_P,K_P)+d(I^\perp) \leq 2k-\ell+t+1$ at /any single rank/ $t\in\{1,\ldots,\ell\}$ forces $b=k$ (hence $|J|\geq k$) and $d(I^\perp)=k+1$ (hence $I$ is MDS), and the MDS staircase part then immediately forces equality at /every/ rank $1\leq t'\leq\ell$ without invoking strict growth at all.
+
+5. *Self-closed bi-labelled form of target-normalized composition (`sections/03-positive-density.tex:413-428`):*
+   In `prop:prescribed-coset-composition`, \eqref{eq:target-cost-composition} defines $\mu_{A\circ B, P, T}(c)$ from $\Lambda_{B,J_e,T}$ and $U_{P_e}$ rather than from $\mu_{B,P_e,T}$, so iterating \eqref{eq:target-cost-composition} directly does not type-check without carrying $U_{P_e}$ separately. Defining the bi-labelled cost
+   \[
+   \mu_{B,P,T}(u, x) := \min_{\substack{\phi_{B,P}\alpha=u\\ \phi_B(\alpha,\beta)=x}} |\supp\beta(T)|
+   = \begin{cases} \Lambda_{B,J,T}(x-u), & u(T)\subseteq U_P,\\ \infty, & \text{otherwise}, \end{cases}
+   \]
+   gives a literally self-closed, associative min--sum law
+   \[
+   \mu_{A\circ B, P, T}(u, c) = \min_{\substack{U,X:T\to L^{E_A}\\ \phi_A U=u,\ \phi_A X=c}} \sum_{e\in E_A} \mu_{B,P_e,T}(U_e, X_e),
+   \]
+   whose specialization $u=\iota_T$ is \eqref{eq:target-cost-composition} and which matches the paired-label DP state in `03a-exact-recovery-optimization.tex:134-135`.
+
+6. *Free bonus from `prop:functional-label-separation` (`sections/03-positive-density.tex:308-363`):*
+   In the proof's table (`349-356`), $I_1$ attains $\Gamma=1$ with $\mu_1(1)=0$ and $\lambda_1(\omega)=1$ (zero local helpers, one external helper), while $I_2$ has $\Gamma=2$ and local cost $1$. Thus the /very same/ example also separates the /operational/ minimal-support families $\mathcal M_{j,T}^{(\leq 1)}$ and $\varepsilon_{j,T}$ ($1$ vs $2$), not merely equation confinement. Adding one sentence strengthens the proposition for free.
+
+7. *Heterogeneous $\F_q$-linear extension of confinement (`sections/02-confinement-transfer.tex:276-288` + `sections/03-positive-density.tex:144-271`):*
+   Section 2 already observes that quotient-lifting composition needs no common extension field $L$, only an $\F_q$-linear outer code $O\leq \bigoplus_i V_i$ with $\operatorname{ann}(O)\leq \bigoplus_i V_i^*$. `thm:ungated-ranked-confinement` and `thm:minimal-support-confinement` hold verbatim in that heterogeneous setting upon replacing $O^\perp$ by $\operatorname{ann}(O)$ and assuming $O\to V_j$ is surjective, unifying Sections 2, 3, and 4.
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e07ef46674b0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Bounded-branchwidth characterization of economical recovery compilation:* In `prop:boundary-width-compilation`, the cut width $w_S = \dim(U_S\cap V_S)$ is the polymatroid connectivity function of the linear map family $(a_i)$, so $w = \max_S w_S$ is the linear branchwidth of the block-syndrome decomposition. Characterizing which concatenated/LRC families have bounded linear branchwidth (and whether fixed-parameter tractable local compilation + tree decomposition exists for them) sharpens the open algorithmic question in `08-conclusion.tex:19-21`.
+- *Finite contextual quotient for operational confinement $\varepsilon_{j,T}$:* Appendix A constructs a finite coarsest contextual quotient (`cor:bounded-contextual-state`) for the numerical equation-escape observable $\Gamma_{j,T}$. Using the exact formula for $\varepsilon_{j,T}$ above (which replaces $\mu$ by $\tilde\mu$ and restricts to $B_j\neq 0$), does $\varepsilon_{j,T}$ admit an analogous finite contextual quotient with length bound $\max\{2,r+1\}$ and dual dimension bound $\min\{t,r\}$? (The subtlety is that testing $B_j\neq 0$ excludes $O=L^N$ as a zero-sector probe, and $\tilde\mu$ depends on the local recovery family, not just $\mu$.)
+- *Multi-block target recovery and correlated availability:* Extending $\Gamma$ and $\varepsilon$ when the target set $P$ spans multiple outer blocks, and characterizing when minimal-support antichain compression (`eq:support-antichain-composition`) avoids exponential blowup on bounded-branchwidth trees.
+
+** Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e07d118bc7b6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Omitted ``locally helper-recoverable'' qualifier in `thm:main` (`compositional_recovery.tex:158-170`):* `thm:main` states ``The minimum cost of a nonconfined recovery system---one using at least one helper outside block $j$---in recovered dimension $t$ is $\Gamma_{j,t}(O,I)$.'' However, $\Gamma_{j,t}$ (`148`) minimizes only over $T\leq W_P$ (subspaces that are /locally/ helper-recoverable in $I$). If a $t$-dimensional $T\leq U_P$ is /not/ locally recoverable in $I$ ($T\not\leq W_P$), it can still be /globally/ recovered in $O\circ I$ by a nonconfined system whose cost is strictly smaller than $\Gamma_{j,t}(O,I)$! `thm:ungated-ranked-confinement` (`03-positive-density.tex:162-164`) states the qualifier accurately (``for every helper-recoverable $t$-dimensional target subspace''). Either add ``for helper-recoverable target subspaces'' to `thm:main`, or (even better) note that minimizing $\Gamma_{j,T}$ over all $T\leq U_P$ of dimension $t$ works uniformly because $\mu_{I,P,T}(0)=\infty$ when $T\not\leq W_P$.
+- *Associativity phrasing in `prop:prescribed-coset-composition` (`sections/03-positive-density.tex:423-425`):* As noted in Upgrade #5 above, saying ``Both formulas iterate associatively through a finite tower'' is slightly imprecise for \eqref{eq:target-cost-composition} as written, because its RHS consumes $\Lambda_{B,J_e,T}$ and $U_{P_e}$ rather than $\mu_{B,P_e,T}$. Switching to the bi-labelled $\mu_{B,P,T}(u,x)$ (or stating explicitly that $(\Lambda_{\cdot,J,T}, U_P)$ is the iterated pair) closes this gap cleanly.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8753-74ee-89ef-e07c14767269
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade operational confinement (`sections/03-positive-density.tex:229-286` & Intro/Abstract/Conclusion):* Add the exact formula for $\varepsilon_{j,T}(O,I)$ via $\tilde\mu_{I,P,T}$ (plus the labelled bound $\Gamma_{j,T}^{\mathrm{touch}}$ and the rank-one bottleneck for $\varepsilon_{j,T}$), and fix the missing ``locally helper-recoverable'' qualifier in `thm:main` (`compositional_recovery.tex:166-168`). This turns an admitted limitation of the paper into a headline theorem using 15 lines of existing machinery.
+2. *Fix structural and reference bugs (`sections/03b-related-work.tex:1`, `sections/03a-exact-recovery-optimization.tex:171, 432-458`, `compositional_recovery.tex:226-275`):* Promote Related Work from `\subsection` to `\section`, fix `Proposition~\ref{prop:rank-bounded-outer-tests}` $\to$ `Theorem~`, move raw repository `\path{...}` references out of Subsection 4.5 into Section~\ref{sec:verification}, delete the orphaned `figures/ergodis-benchmark-highlights.tex`, and trim the duplicated summary paragraphs in the Introduction.
+3. *Apply the three quick mathematical polish upgrades (`03-positive-density.tex:413-428`, `04-reliability-exit.tex:176-205`, `06-geometric-flagships.tex:133-146`):* Replace the double sum in `thm:projective-reliability` with the single-sum $q$-binomial closed form, strengthen `thm:mds-thresholds` rigidity from $t=1$ to any single rank $t$, and rewrite \eqref{eq:target-cost-composition} in the self-closed bi-labelled form $\mu_{B,P,T}(u,x)$.

@@ -1,0 +1,148 @@
+#+title: Paper audit — Outcome Classes of the Nofil/Cap Achievement Game on Finite Geometries
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c29acce09d26
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This directory holds a split partial manuscript for the impartial normal-play cap/Nofil achievement game on finite geometries: an older LaTeX draft (~paper-sumfree-capgame/main.tex~ + four ~kernels/*.tex~ files) proving the mod-6 outcome law for the sum-free game on $\mathbb{Z}_n$ and second-player wins ($P$-positions) on $\mathrm{AG}(n,q)$ while treating all projective spaces as open, alongside a newer Markdown skeleton (~2026-07-09-d1-outcome-classes-manuscript.md~, itself flagged as superseded by the C551 packaging) that adds Lean-proved $P$-theorems for $\mathrm{PG}(n,2)$, $\mathrm{PG}(2m-1,q)$ ($q$ odd), and $\mathrm{PG}(2,q)$ ($q$ even), plus the rank-3 residual-escape equivalence and fixed-$q$ evidence table, while dropping $\mathbb{Z}_n$.
+The mathematical kernels in ~kernels/*.tex~ are clean and readable, but the overall directory is internally contradictory across files, leaks internal task/deliverable IDs (~D1/D3/D4~, ~C30–C189~) and raw Lean typeclass signatures into manuscript prose, repeats defensive novelty disclaimers, and violates the programme-paper and front-matter rules of ~papers/style-guide.md~.
+Mathematically, the audit uncovers three high-leverage findings: (1) the manuscript's open-problem statements completely overlook the entire 2-parameter family $\mathrm{PG}(n,q)$ for $n \ge 3$ and even $q \ge 4$ (and omit the trivial $\mathrm{PG}(1,q)$ for even $q$), (2) the first three odd projective planes $q = 3, 5, 7$ do not need computation or certificates at all because every complete arc in $\mathrm{PG}(2,q)$ has even size ($4$; $6$; $\{6,8\}$), making $q = 9$ the true strategic threshold, and (3) ~main.tex~ contains a direct self-contradiction claiming vertex-transitivity (and hence $\mathcal{G} \in \{0,1\}$) for every $\mathbb{Z}_n$ right above a table exhibiting $\mathcal{G}(\mathbb{Z}_4) = 2$ and $\mathcal{G}(\mathbb{Z}_{16}) = 3$.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c299721ef369
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+Line references below use ~D1~ for ~2026-07-09-d1-outcome-classes-manuscript.md~, ~MAIN~ for ~paper-sumfree-capgame/main.tex~, ~AF~ for ~kernels/affine-cap.tex~, ~CL~ for ~kernels/conic-localization.tex~, ~NC~ for ~kernels/nofil-corollaries.tex~, and ~SF~ for ~kernels/sumfree-zn.tex~.
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c298836dbf12
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Resolve the split-brain draft before polishing:* ~MAIN~ (lines 124, 319–323) and ~NC~ (lines 88–114) still treat $\mathrm{PG}(m,2)$ as a conjecture ("The smallest open case is therefore $\mathrm{STS}(63)$") and all other $\mathrm{PG}(m,q)$ as open, directly contradicting ~MAIN~ lines 258–259 and 325 ("covered by the characteristic-2 projective theorem") and ~D1~ Theorem A. Meanwhile ~D1~ omits $\mathbb{Z}_n$ entirely, contradicting ~README.md~ lines 13–14 ("never cut sum-free"), and ~D1~ lines 3–11 declare ~D1~ itself superseded by C551. Commit to one canonical `.tex` spine (the C551 architecture plus $\mathbb{Z}_n$ if retained) and archive or clearly quarantine superseded skeletons.
+- *Title case and front-matter date (~style-guide.md~ lines 301–307):* ~D1~ line 1 ("Outcome classes of the Nofil/cap achievement game on finite geometries") and ~MAIN~ lines 49–50 ("Achievement games in the Nofil genus: the sum-free game on $\mathbb{Z}_n$ and the cap game on $\mathrm{AG}(n,q)$") are in sentence case; set in Title Case. Replace ~\date{Draft \today}~ (~MAIN~ line 56) with month and year only, with no "Draft" qualifier or day.
+- *Lead with Theorem A and the governing mechanism (~style-guide.md~ lines 154–173):* ~D1~ delays Theorem A until Section 1.3 (line 86) behind two framing/defensive subsections (1.1 cap-set contrast, 1.2 "Nofil, not a new game class"). Follow the default opening sequence: define the cap achievement game in one paragraph, state Theorem A on page 1, explain the single governing mechanism (fixed-point-free or blocked-fixed-point involution mirror) and where it stops, and only then situate the game inside Nofil and extremal cap-set literature.
+- *Tighten the abstract (~style-guide.md~ lines 127–135):* ~D1~ lines 35–53 bury the proof mechanism, use mild self-advertisement ("The unusual output", line 42), and spend sentences on defensive framing ("we do not introduce a new class of games", lines 44–45) and administrative trust-tier language ("at different trust tiers", line 48). State the object, Theorem A, the mirror mechanism + its geometric boundary, and the rank-3 odd-plane reduction cleanly. In ~MAIN~ lines 73–74, cut the promotional aside "including $d=5$---with no computation" (which also switches dimension variable from $n$ to $d$).
+- *Move Section 9 and end mathematically (~style-guide.md~ lines 366–378):* ~D1~ Section 9 ("Normal play versus misere play", lines 395–401) is a five-line rules caveat stranded right before the bibliography. Fold it into Section 2 (Preliminaries) as two sentences, and end the paper with a genuine mathematical Conclusions & Open Problems section rather than an administrative "Expansion checklist" (~D1~ lines 440–452).
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c297b5a3f171
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Remove raw Lean signatures from the main text (~style-guide.md~ lines 247, 259–266, 300):* ~D1~ Sections 3–7 (lines 150–160, 188–201, 225–232, 256–261, 283–290) display raw Lean declarations (`[Fintype K] [DecidableEq K]`, `Module.finrank`) as the theorem statements. State every theorem in clean mathematical notation in the body, with semantic `\label`s (`thm:affine-cap`, `thm:elliptic-mirror`, etc.), and collect the Lean theorem-name / axiom / correspondence mapping once in a dedicated verification table or appendix.
+- *Add a two-track model case and results-and-mechanisms table (~style-guide.md~ lines 101–120):* Before the general Mirror Contract (Section 2.4 of ~D1~), show one 4-line miniature example illustrating why a fixed-point-free symmetry alone is not enough (the mirror-chord condition, or the $c=3$ counterexample from ~2026-07-09-mirror-unification.md~ lines 98–104). Follow Theorem A with a compact results-and-mechanisms table (columns: geometry, involution $\sigma$, fixed set, chord/pair-extension discharge, status) so an adjacent-field reader sees the entire architecture at a glance.
+- *Scrub internal task IDs and deliverable codes:* ~D1~ leaks `D1`, `D3`, `D4`, `C30`, `C32`, `C43`, `C48`, `C51`, `C52`, `C53`, `C54`, `C187`, `C189` across lines 13, 99–101, 312–314, 333, 336–342, 445–448. Replace all of these with mathematical names or proper citations before drafting submission prose.
+- *Convert meta-instructions and review-dialogue residue into direct prose (~style-guide.md~ lines 285–287):* ~D1~ contains editorial directives throughout ("This difference should be stated in the first page...", line 62; "The paper should use this contrast...", line 95; "Retain the ordinary formal-specification caveat...", line 294; "The q=23 row must not be promoted...", line 318). State the mathematical facts directly without self-instructions.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c2966b16d941
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Cut repeated defensive novelty disclaimers (~style-guide.md~ lines 151–152, 281–282):* ~D1~ repeats "not a new game class" / "do not claim..." five times (lines 44–45, 71, 82, 242–244, 384–393). State the Nofil placement and conservative contribution claim once, neutrally, in the introduction.
+- *Enforce programme-paper and cross-paper boundaries (~style-guide.md~ lines 175–188):* Remove internal cluster/deliverable codes from the body. In an unnumbered coda after the mathematical conclusion, name companion papers by their full titles at first mention (the uncovered-locus/coding companion ~arcs_complete_outside_conic~ and the Node-Kayles companion ~dihedral-schreier-node-kayles~), state cleanly that ~arcs_complete_outside_conic~ supplies the exact uncovered-locus and coding certificates for $q=9, 11$ while this paper owns the residual-game interpretation, and refer to the current manuscript as "this paper."
+- *Standardize notation and acronyms (~style-guide.md~ lines 292–311):*
+  - ~D1~ uses `HHS` at lines 175, 213, 363 without ever defining the acronym at first mention (`Huggan--Huntemann--Stevens`, line 73).
+  - ~D1~ overloads `n` as affine dimension (line 88), projective dimension (line 89), and half-vector-dimension (`2 * n` at line 229, conflicting with `2m-1` at line 90). Fix one convention (e.g., $n$ for affine dimension, $d$ for projective dimension, $m$ for half-vector-dimension).
+  - Unify near-synonyms (~MAIN~ rotates among "achievement game," "building game," "Nofil," "hypergraph Node-Kayles," and "impartial strong placement game"): gloss the adjacent-field equivalents once in Section 2 and stick to one primary term locally.
+  - Define every trust tier once in the verification section (~style-guide.md~ lines 227–234); drop ~[LEAN]~/~[COMPUTED]~/~[EDITORIAL]~ inline tags from final prose.
+- *Fix stale README/cross-file status claims:* ~README.md~ line 54 says "the elliptic $Q^-$ method-negative needs a Scharlau/Witt-transfer lemma to be airtight," which is outdated and opposite in sign: ~2026-07-09-mirror-method-boundary.md~ lines 45–50 & 129–132 show that $Q^-(2m-1,q)$ *admits* an fpf mirror and is $P$ (proved in Lean via Chevalley–Warning). Likewise ~2026-07-09-codex-d1-manuscript-skeleton.md~ line 66 says $\mathrm{PG}(2m,q)$ ($m \ge 2$, odd $q$) has "no direct outcome evidence," contradicting ~D1~ lines 52–53, 99–100, 353 ($\mathrm{PG}(4,3) = P$).
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c295e01d5c49
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- ~MAIN~ line 99: "which places *theorems for structured families* at the tractable frontier" — vague metaphor; rewrite directly: "General instances are PSPACE-complete, so exact outcome theorems require structured geometric families."
+- ~MAIN~ line 213: "A multiplier-quotient Grundy solver (Rust)" — move implementation language to the verification/reproducibility supplement (~style-guide.md~ line 49).
+- ~AF~ lines 55–57: Splitting $q = 2$ from $q \ge 4$ is unnecessary; the translation $\tau_v(x) = x + v$ works uniformly for every even $q \ge 2$.
+- ~AF~ lines 107–108: "Projective spaces have neither translations nor such a one-point fixed set, which is why the projective cap game remains open." — Stale and mathematically false for $\mathrm{PG}(2m-1,q)$ ($q$ odd), $\mathrm{PG}(n,2)$, and $\mathrm{PG}(2,q)$ ($q$ even). Replace with the accurate characteristic/dimension boundary.
+- ~CL~ lines 113–114: "This is harmless for the main theorem, since even-characteristic affine games are already settled by the translation mirror of Section~\ref{sec:affine-cap}." — Confuses *affine* $\mathrm{AG}(2,q)$ with *projective* $\mathrm{PG}(2,q)$; cite the characteristic-2 projective plane residual mirror instead.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c294bc4c7e7c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps, bugs, and edge cases spotted
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c2938faa7628
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Direct self-contradiction on vertex-transitivity of $\mathbb{Z}_n$ (~MAIN~ line 186 vs. line 220):*
+   ~MAIN~ lines 184–186 assert that Proposition 6 of Huggan–Huntemann–Stevens (vertex-transitivity $\implies \mathcal{G}(\varnothing) \in \{0,1\}$) "applies to every $\mathrm{AG}(n,q)$ and every $\mathbb{Z}_n$." This is *false* for composite $n$: additive translations do not preserve $a + b = c$, so $\mathrm{Aut}(H_{\mathrm{Schur}}(\mathbb{Z}_n \setminus \{0\})) = \mathbb{Z}_n^\times$, which acts transitively on $\mathbb{Z}_n \setminus \{0\}$ if and only if $n$ is prime. Indeed, ~MAIN~ line 220 displays $\mathcal{G}(\mathbb{Z}_4) = 2$ and $\mathcal{G}(\mathbb{Z}_{16}) = 3$, directly refuting line 186. Restrict the claim to $\mathrm{AG}(n,q)$, $\mathrm{PG}(d,q)$, and $\mathbb{Z}_p$ ($p$ prime).
+
+2. *False "$3$-uniform" label for the Schur hypergraph (~MAIN~ lines 107, 164–166):*
+   Because $a = b$ is allowed in $a + b = c$, the forbidden hypergraph on $\mathbb{Z}_n \setminus \{0\}$ contains $2$-edges $\{a, 2a\}$ whenever $2a \notin \{0, a\}$ (for every $n \ge 3$, $\{1, 2\}$ is a $2$-edge). It is a $\{2,3\}$-edge (rank-$3$, non-uniform) hypergraph, not $3$-uniform. (Only over $\mathbb{F}_2^{m+1} \setminus \{0\}$ do all $2$-edges disappear because $2a = 0$.) Fix the wording in ~MAIN~ lines 107 and 164–166.
+
+3. *Dropped $n \ge 1$ hypothesis for $\mathrm{AG}(n,q)$ (~MAIN~ lines 72, 112; ~NC~ line 77):*
+   All three locations state that $\mathrm{AG}(n,q)$ is a second-player win "for every $n$ and every prime power $q$." For $n = 0$, $\mathrm{AG}(0,q)$ has $1$ point and is an $N$-position ($\mathcal{G} = 1$). Restore $n \ge 1$ everywhere (matching ~AF~ line 11 and ~D1~ line 88).
+
+4. *Omitted $q \ge 4$ (resp. $q \ge 5$) guard in conic localization and the $q^2 - 9q + 21$ count (~D1~ line 293; ~CL~ lines 36–51, 117–131, 158–162):*
+   In $\mathrm{PG}(2,3)$, the maximum arc size is $q + 1 = 4$, so no $5$-arc exists and *no size-3 residual grid position exists*. Thus $q - 4 = -1$ in ~CL~ Corollary `cor:on-conic-count` is negative at $q = 3$, and ~D1~ line 293 ("Every such position has exactly $q^2 - 9q + 21$ legal size-four extensions, so a trap means all children are N, not that no child exists") is vacuous at $q = 3$. Add the explicit hypothesis $q \ge 4$ (and $q \ge 5$ for odd $q$) to `thm:conic-localization`, `cor:on-conic-count`, and `conj:on-conic-escape`.
+
+5. *Major blind spot in the open-problems boundary: $\mathrm{PG}(n,q)$ for $n \ge 3$ and even $q \ge 4$ (and trivial $\mathrm{PG}(1,q)$ for even $q$):*
+   ~D1~ Theorem A (lines 88–91) covers $\mathrm{PG}(n,2)$ ($n \ge 1$), $\mathrm{PG}(2m-1,q)$ ($m \ge 1$, *odd* $q$), and $\mathrm{PG}(2,q)$ (*even* $q$). Yet ~D1~ lines 51–52, 98–99, and 352 (and ~C551~ line 103) state that the only remaining open projective spaces are odd-order planes and $\mathrm{PG}(2m,q)$ ($m \ge 2$) over *odd* fields! This silently omits:
+   - $\mathrm{PG}(1,q)$ for even $q \ge 4$, which is *trivially $P$* (only one line, so every play lasts exactly $2$ moves) and should be added to Theorem A for free; and
+   - the entire 2-parameter family $\mathrm{PG}(n,q)$ for $n \ge 3$ and even $q = 2^k \ge 4$ (starting with $\mathrm{PG}(3,4)$ and $\mathrm{PG}(4,4)$), which is *genuinely open*! In characteristic $2$, every element is a square so no fpf linear involution exists in $\mathrm{PGL}(n+1, 2^k)$ (rescaling $A^2 = cI$ gives $(A' - I)^2 = 0$, forcing $\dim \mathrm{Fix}(A') \ge \lceil(n+1)/2\rceil - 1 \ge 1$); an elation has a single center but a hyperplane axis $H$ of dimension $n - 1 \ge 2$ that two opening points cannot block; and a two-block involution in $\mathrm{PG}(3, 2^k)$ has a fixed line $L$ that two points *can* block, but its chord centers $y + T(y)$ sweep all of $L$, hitting the opening pair. Recording both $\mathrm{PG}(1,q)$ (closed) and $\mathrm{PG}(n, 2^k)$ ($n \ge 3, k \ge 2$, open with this exact obstruction) makes the classification boundary honest and sharp.
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c292c4c2e493
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade $q = 3, 5, 7$ in $\mathrm{PG}(2,q)$ from computed/certificate rows to 3-line conceptual parity theorems:*
+   ~D1~ Section 7.3 (lines 306–308) treats $\mathrm{PG}(2,3)$ as `[COMPUTED]` ("no Lean theorem queued") and $\mathrm{PG}(2,5), \mathrm{PG}(2,7)$ as certificate/finite Lean rows. In fact, all three are *trivial even-length parity games* in which *every* maximal cap (complete arc) has even size, so Player 2 wins by playing any legal move:
+   - $\mathrm{PG}(2,3)$: every 3 cells in distinct rows/columns of $\mathbb{F}_3^2$ sum to $(0,0)$ and are collinear; hence no $5$-arc exists, every complete arc is a $4$-arc (oval), and `OddEscapeStatement` holds vacuously. (One-line Lean corollary of `TrapConverse`.)
+   - $\mathrm{PG}(2,5)$: every 4-arc covers $4 + 3 + 6 \cdot 3 = 25 < 31$ points (leaving $6$), and every 5-arc has $q - 4 = 1$ on-conic extension and $(q-5)^2 = 0$ off-conic extensions (~CL~ Corollary `cor:on-conic-count`), whose union is the maximal 6-point conic (~CL~ Theorem `thm:conic-localization`). Thus every complete arc has size $6$ (even). This also immediately explains the $q = 5$ octahedral residual $K_6 - M_3$ in C189 without needing a separate game search: its complement is $M_3$, so every maximal independent set has size $2$.
+   - $\mathrm{PG}(2,7)$: every 4-arc covers at most $4 + 3 + 6 \cdot 5 = 37 < 57$ points; every 5-arc extends to the 8-point conic; and by Segre's theorem (1955), no complete $q$-arc exists in $\mathrm{PG}(2,q)$ for odd $q$ (every 7-arc extends to an oval). Hence the only complete arc sizes in $\mathrm{PG}(2,7)$ are $6$ and $8$ — both even!
+   - *Conceptual payoff:* **$q = 9$ is the first odd-order projective plane where an odd-size complete arc exists** (a complete $7$-arc), making $q = 9$ the true strategic threshold where non-trivial play begins. Promoting this observation to a Proposition immediately elevates Section 7 from a list of small-$q$ runs into a structural insight.
+
+2. *Unify the mirror theorems under a single "Blocked-Fixed-Point Mirror Lemma":*
+   ~AF~ Lemma `lem:affine-line-parity` already has the right abstraction: an involutive collineation $\sigma$ whose fixed set $F = \mathrm{Fix}(\sigma)$ is disjoint from every reachable position in $\mathcal{P}$ (either $F = \varnothing$, or $F$ is blocked by an initial $\sigma$-invariant seed $A_0$ whose points do not lie on any $\sigma$-invariant line through a legal move). This single 8-line lemma simultaneously proves:
+   - $\mathrm{AG}(n,q)$ for even $q$ ($F = \varnothing$, translation $\tau_v$);
+   - $\mathrm{AG}(n,q)$ for odd $q$ ($F = \{c\}$, blocked by $\{a,b\}$ with midpoint $c$);
+   - $\mathrm{PG}(2m-1,q)$ for odd $q$ ($F = \varnothing$, elliptic involution);
+   - $\mathrm{PG}(2,q)$ for even $q$ (elation $\sigma$ with axis $L = \overline{ab}$ and center $p \in L \setminus \{a,b\}$: every $\sigma$-invariant line through $y \notin L$ meets $L$ only at $p \notin A$, so $A \cap \ell$ is $\sigma$-invariant and disjoint from $L$, hence empty — a coordinate-free 4-line proof replacing the frame-grid reduction for even $q$!).
+   - And it immediately yields the clean geometric explanation of *why* the method stops at $\mathrm{PG}(2,q)$ ($q$ odd, where a homology's axis cannot be blocked without putting points on the invariant lines) and $\mathrm{PG}(n, 2^k)$ ($n \ge 3, k \ge 2$).
+
+3. *State the partial abelian-group sum-free theorem for free:*
+   The exact lemmas in ~SF~ (`lem:sumfree-negation`, `lem:sumfree-translation`, `lem:sumfree-m-self-blocks`, `lem:sumfree-negation-extra`) already prove the outcome law for *every finite abelian group $G$* with $r_2(G) \ge 2$ (always $P$, via a spare order-2 translation) or $r_3(G) \le 1$ ($P$ iff $r_2(G) + r_3(G)$ is even, i.e., $(r_2, r_3) \in \{(0,0), (1,1)\}$, and $N$ for $(1,0), (0,1)$). Upgrading Theorem `thm:sumfree-zn` to this abelian statement (with $\mathbb{Z}_n$ as Corollary) requires almost no extra length and isolates the exact open slice ($r_2(G) \le 1$ and $r_3(G) \ge 2$).
+
+4. *Include the sharp $c = 2$ capacity boundary and two cheap polar/product corollaries:*
+   - Fold the 4-line $c = 3$ mirror-chord counterexample from ~2026-07-09-mirror-unification.md~ (lines 98–104) into the Mirror Contract section; it replaces the hand-waving in ~MAIN~ Open Problem 5 (line 337) with a sharp method-boundary theorem.
+   - From ~2026-07-09-mirror-method-boundary.md~ (lines 145–206), two additional infinite $P$-families are nearly free from the existing elliptic block map $(a_i, b_i) \mapsto (\delta b_i, a_i)$: (a) *symplectic polar-space Nofil* on $W(2m-1,q)$ ($q$ odd), since the block map is a symplectic similitude of $\sum(a_i b'_i - a'_i b_i)$ with multiplier $-\delta$; and (b) *Segre product varieties* $\mathrm{PG}(a,q) \times \mathrm{PG}(2m-1,q)$ ($q$ odd) via $\mathrm{id} \times \sigma_{\mathrm{ell}}$.
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c291698555e5
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Odd-order projective planes $\mathrm{PG}(2,q)$ ($q \ge 9$ odd):* remains the central open conjecture; the C551 formulation (routing coupled rank-3 residuals into the pair-only Node-Kayles region, plus the stricter on-conic escape conjecture `(ON)`) is the right sharp statement.
+- *Higher projective spaces outside Theorem A:* both $\mathrm{PG}(2m,q)$ ($m \ge 2$, odd $q$; first datum $\mathrm{PG}(4,3) = P$) and $\mathrm{PG}(n, 2^k)$ ($n \ge 3$, $k \ge 2$; smallest untested board $\mathrm{PG}(3,4)$). Computing $\mathrm{PG}(3,4)$ (85 points, or checking whether a small-codimension residual mirror exists) is a concrete follow-on test.
+- *Abelian sum-free slice $r_2(G) \le 1, r_3(G) \ge 2$:* smallest open group is $\mathbb{Z}_3^2$ (note $\mathbb{Z}_3^2 \setminus \{0\}$ is $\mathrm{AG}(2,3) \setminus \{0\}$ with $a+b=c$ rather than $a+b+c=0$, i.e., $a+b=c$ forbids $\{a, 2a\}$ as 2-edges as well!).
+- *Exact complexity of $\mathrm{AG}(n,q)$ / $\mathrm{PG}(2,q)$ positions* and *structure of the $N$-side Grundy values $\mathcal{G}(\mathbb{Z}_n)$* (which stay in $\{0,1,2,3\}$ through $n = 65$ — is $\mathcal{G}(\mathbb{Z}_n)$ bounded, or does it grow?).
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-87ff-718b-820a-c2903baed309
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Unify the manuscript into one canonical `.tex` spine and fix the four factual/boundary bugs:* Merge ~paper-sumfree-capgame/main.tex~ (keeping $\mathbb{Z}_n$) with the C551 projective architecture, delete raw Lean signatures and internal `C*`/`D*` IDs from the body, fix the false vertex-transitivity claim on $\mathbb{Z}_n$ (~MAIN~ line 186), the "$3$-uniform" Schur-hypergraph error (~MAIN~ lines 107, 166), the dropped $n \ge 1$ bound (~MAIN~ lines 72, 112), and the omitted $q \ge 4$ guard in conic localization (~CL~ / ~D1~ line 293), and explicitly add $\mathrm{PG}(1,q)$ (closed) and $\mathrm{PG}(n, 2^k)$ ($n \ge 3, k \ge 2$, open) to the classification boundary.
+2. *Promote the $q = 3, 5, 7$ even-complete-arc parity proof and the unified Blocked-Fixed-Point Mirror Lemma into the main text:* Replace the computational/certificate framing of $q = 3, 5, 7$ with the 3-line complete-arc parity proposition (identifying $q = 9$ as the first strategic plane and explaining C189's $q=5$ octahedral residual for free), and unify the affine, elliptic, and even-plane elation mirrors under one coordinate-free lemma plus the sharp $c = 2$ capacity boundary.
+3. *Upgrade $\mathbb{Z}_n$ to the partial abelian sum-free theorem and add the programme coda:* State the abelian-group sum-free result for $r_2(G) \ge 2$ or $r_3(G) \le 1$ (zero new lemmas needed), resolve the ~[VERIFY]~ bibliography entries (especially Clark–Mancini–Van Hook before finalizing novelty prose), and place the cross-paper boundaries with ~arcs_complete_outside_conic~ and ~dihedral-schreier-node-kayles~ in a clean unnumbered coda after the mathematical conclusion.

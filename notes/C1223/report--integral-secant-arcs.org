@@ -1,0 +1,175 @@
+#+title: Paper audit — Integral Secant Distributions and Line-Code Obstructions for Complete (k,n)-Arcs
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc66d15bde78
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This paper develops an integer-convexity refinement of the classical block-design incidence bound for complete $(k,n)$-arcs in $\mathrm{PG}(2,q)$, classifies all rational equality families via ordered factorizations $\lambda = uv$, and combines modular stability (Sz\H{o}nyi--Weiner) with a ternary line-code obstruction to prove $t_{2q/3+1}(2,q) \ge q^2/3 + 5q/3 - o(q)$ for $q = 3^h$ (plus an exact endpoint obstruction at $5/3$) and $k \ge q^2/2 + (73/48 - \varepsilon)q$ for double-covered $(k,3q/4+1)$-arcs when $q = 2^h$.
+The mathematical register is calm, disciplined, and free of chatbot filler, but the manuscript shows clear seams between sections drafted with different local conventions—most visibly heavy symbol reuse ($h, r, m, K, \mathcal D, F, a, b, D, E, \delta, u$), an unannounced rescaling $q=4m \to q=8m$ in Section~7, duplicated balancing-loss proofs, and an orphaned promise of computational checks in the introduction.
+On the mathematical side, two immediate, self-contained upgrades are sitting right inside the paper's existing machinery: (1) extending Proposition~\ref{prop:exact-five-thirds-endpoint} from $\delta = q/3$ to $\delta = q/3 - \gamma'$ ($0 \le \gamma' = o(q)$) eliminates the $-o(q)$ error term from the headline Theorem~\ref{thm:characteristic-three}, yielding the exact bound $t_{2q/3+1}(2,q) \ge q^2/3 + 5q/3 + 1$ for all sufficiently large $q = 3^h$; and (2) applying the Section~6 shell-defect/line-code argument to characteristic two immediately upgrades Theorem~\ref{thm:characteristic-two} from $73/48$ to $13/8 = 78/48$ with $6$-line rigidity at the boundary.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc658a9dbf11
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc6426cd6a69
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Literature survey precedes the main theorem* (`sections/01-introduction.tex:17-31, 45-52`): Per `papers/style-guide.md` ("Default opening sequence"), the introduction should move quickly from the object and question to the principal theorem and key idea before an extended literature survey or cross-paper boundary. Currently two dense citation paragraphs (lines 17--31) and the comparison with `\cite{RuddSecantDefects}` (lines 45--52) sit before Theorem~\ref{thm:characteristic-three} (line 57). Moving lines 17--31 and 45--52 after the three main theorems (or into a brief "Context and related work" paragraph after line 169) will let the main results land on page 1.
+- *Programme-paper citation convention* (`sections/01-introduction.tex:45-52`): The style guide ("Programme papers") requires naming a companion paper by its own title at first mention and placing cross-paper programme placement in an unnumbered coda after the mathematical conclusion. Line 45--46 writes "in `\cite{RuddSecantDefects}`" without naming its title (*Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs*), and there is no unnumbered coda situating the paper in the three-paper secant-defect series.
+- *Broken roadmap promise* (`sections/01-introduction.tex:185-187`): The closing sentence of the introduction states: "The final section gives the blocking-set and coding translations and records the exact computational checks used to guard the finite algebra." Two defects:
+  1. `sections/07-translations.tex` actually contains two sections (`\section{Blocking sets and projective codes}` and `\section{Concluding remarks}`), so the translations are in the penultimate section, not the final section.
+  2. There are *no* computational checks recorded anywhere in the manuscript. Either add a concise verification/trust-boundary note or delete the orphaned clause.
+- *Abstract compression* (`integral_secant_arcs.tex:41-66`): The abstract answers all four style-guide diagnostics well, but lines 60--61 ("At the exact linear endpoint, the three-line equality cases reduce to two triangular cores...") can be folded into the display on lines 56--58 once the $-o(q)$ upgrade is incorporated.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc63bed6028c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Duplicated balancing-loss proofs* (`sections/05-modular-stability.tex:246-274` and `sections/06-characteristic-two.tex:113-129`): Both the proof of Proposition~\ref{prop:characteristic-three-modular-bound} and the proof of Theorem~\ref{thm:characteristic-two} re-prove from scratch that only $O(q)$ dual lines have the wrong intersection residue modulo $p$, even though Proposition~\ref{prop:rational-family-stability} (`sections/05-modular-stability.tex:39-113`) already establishes this exact statement for every characteristic-compatible $(u,v)$. Replacing those two blocks with a one-sentence invocation of Proposition~\ref{prop:rational-family-stability} (for $(u,v)=(1,1), p=3$ and $(u,v)=(2,1), p=2$) removes ~45 lines of repetition and makes the logical hierarchy visible.
+- *Unused displayed equations* (`sections/06-line-code-obstruction.tex:77-80, 126-129`):
+  - Equation~\eqref{eq:incidence-of-centered-word}, $Mu = (q+1-T)\mathbf 1 + 3M\mathbf 1_{\mathcal A} - q\mathbf 1_{\mathcal D}$ (lines 77--80), is never referenced or used anywhere in the paper.
+  - Lines 126--129 say "For later reference, direct expansion now gives $F(6r+j) = 3(j-5-15\alpha)r + O_{C,\varepsilon,j}(1)$", which is also never referenced later.
+  Both should be cut unless an explicit use is added.
+- *Compressed step in concurrent mixed-sign exclusion* (`sections/06-line-code-obstruction.tex:295-299`): For the concurrent equal-sign rows, lines 287--294 give a clear numerical table of $|\sum u - \sum z|$ and $\sum u^2 - w$. For the mixed-sign rows $(2,-1), (3,1), (5,-1)$ immediately afterward (lines 295--299), the text states only that "\eqref{eq:positive-line-cost} fail[s] by six in each case" without displaying $w = 3q+1$ or $\sum z_P = \sigma q \pm 1$ (from the sign at the concurrency point). Adding a three-row table parallel to the equal-sign table makes this referee-checkable in seconds.
+- *Unexplained $w \ge 3q$ for $(7,-3)$* (`sections/06-line-code-obstruction.tex:278`): "For the last row, $\sum_P u_P^2 = 3q-6 < w$" assumes $w = 3q$ for $\sigma = -3$ before the concurrent/triangle support sizes are computed on lines 283--302. State in one clause that for $\sigma = -3$ (all three signs equal) both concurrent and triangular configurations have $w = 3q$.
+- *Unnecessary completeness invocation* (`sections/06-line-code-obstruction.tex:67-68`): "Every shell summand is nonnegative: on the complement, completeness gives $u_P = 1 - d_P \le 0$." In fact $z(z+1)/2 \ge 0$ for *every* integer $z$, so nonnegativity of $E$ does not use completeness (completeness is used later in \eqref{eq:shell-support-lower} and \eqref{eq:signed-norm-correction}). Clarify this so a referee does not think completeness is needed for $E \ge 0$.
+- *Unannounced rescaling of $m$* (`sections/06-characteristic-two.tex:3-10, 102`): Sections~4 and 5 fix $q = dm$, so for $(u,v)=(2,1)$ ($d=4$) one has $q = 4m$, $n = 3m+1$, $k = 8m^2 + cm$. Section~7 (`06-characteristic-two.tex:5`) silently switches to $q = 8m$, $n = 6m+1$, $k = 32m^2 + cm$, and then on line 102 invokes Lemma~\ref{lem:secant-number-near-equality} (which assumes $q = 4m$). Either keep $q = 4m$ throughout Section~7 (much cleaner, and makes $L(h) = 4 - h/2$ and $C(h) = (76+h)/12$ match Section~4 directly) or state the rescaling explicitly.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc625d7ad113
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Severe cross-section symbol collisions* (`papers/style-guide.md:292`, "Introduce one notation for one role and reuse it consistently"):
+  - $h$: field exponent $q = 3^h, 2^h$ in `01-introduction.tex:59-67, 153-154`; secant offset $T - T_*$ in `01-introduction.tex:100-108`, `04-rational-parameters.tex:187`, `05-modular-stability.tex:126`, `06-characteristic-two.tex:9`; unselected degree-$4$ count $N_4 - A_4$ in `06-line-code-obstruction.tex:359`. (Use $e$ for the field exponent everywhere, matching Sections~5--6, and rename $N_4 - A_4$ to e.g. $s_4$.)
+  - $r$: repair support size in `05-modular-stability.tex:130` and `06-characteristic-two.tex:27`; $q/3$ in `06-line-code-obstruction.tex:14`; projective code dimension in `07-translations.tex:40, 50`.
+  - $\mathcal K, k, \mathcal L^*, \rho_n, \sigma_n, m, h$ (Sections~3--5 and 7) vs. $\mathcal A, K, \mathcal D, d, r, j$ (Section~6, `06-line-code-obstruction.tex:14-34`): Section~6 collides with Section~2's symmetric design $\mathcal D$ and block size $K$, and with Sections~1/4/5's $d = u+v+1$. Harmonizing Section~6 to use $\mathcal K, k, \mathcal L^*, m=q/3, h=T-6m$ (and e.g. $z_P$ or $\deg_P$ instead of $d_P$, $v$ instead of $u$) will eliminate the jarring mid-paper notation shift.
+  - $F(T)$: integer pair excess $\Phimin(k,nT) + \Phimin(b,vmT) - \binom{T}{2}$ in `04-rational-parameters.tex:71`, vs. twice the *real* relaxation in `06-line-code-obstruction.tex:110`. Rename the latter to $F_{\mathbb R}(T)$.
+  - $a, b, D, E, \delta$: each carries 2--3 distinct meanings across sections ($a$: quotient / internal degree / positive line count; $b$: complement size / $A_1$; $D$: pencil cap / internal deficiency; $E$: box excess / external excess / shell defect; $\delta$: wrong-residue line count / $K - (3r^2+4r)$).
+- *Trust boundary and formal-annotation silence* (`integral_secant_arcs.tex:13`, `formal-annotations.tex`, `01-introduction.tex:186-187`): Six statements carry `\lean{...}` annotations (`thm:characteristic-three`, `thm:factor-pair`, `thm:characteristic-two`, `lem:degree-extrema`, `thm:paired-envelope`, `lem:rational-parameters`, `prop:characteristic-three-modular-bound`, `lem:centered-moment-identities`, `thm:line-code-gap`, `prop:three-line-rigidity`—all marked `\coverage{fragment}`), yet the rendered PDF contains zero mention of the Lean companion, what fragments it covers, or what is imported externally. Per `papers/style-guide.md` ("Computational and formal evidence"), add one brief, matter-of-fact paragraph in the introduction (or a short Verification note) stating the trust boundary, and remove the false promise on `01-introduction.tex:186-187`.
+- *Inconsistent quotation of Sz\H{o}nyi--Weiner's exponent hypothesis* (`05-modular-stability.tex:23, 28` vs. `06-line-code-obstruction.tex:83`): `05-modular-stability.tex:23` states "$q = p^e > 27$ with $e > 1$" and line 28 notes "In our application $e > 2$", while `06-line-code-obstruction.tex:83` states "$q = p^e > 27$ and $e > 2$". State the exact hypothesis of \cite[Theorems~1.2 and 4.3]{SWmodp} consistently.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc614dca8dd7
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- `03-maximal-secants.tex:4, 19-26, 60-62`: State $2 \le n \le q$ once at line 4 so $n-1 > 0$ and $\tau = q+1-n > 0$ in \eqref{eq:pencil-bounds} and \eqref{eq:T-range}.
+- `05-modular-stability.tex:25-26, 106`: Change "changed at exactly $\lceil\delta/(q+1)\rceil$ distinct support points" to "at most $\lceil\delta/(q+1)\rceil$" (or clarify that zero-mod-$p$ entries are dropped, as done at lines 107--110).
+- `05-modular-stability.tex:126, 175` and `06-characteristic-two.tex:9`: Writing $T = 6m + h + o(1)$ with $h \in \mathbb Z$ is redundant because $T$ is an integer, so $o(1)$ is eventually $0$; write $T = 6m + h$ for fixed $h \in \mathbb Z$.
+- `07-translations.tex:23`: $|B| \le \frac{2q^2}{3} - \frac{2q}{3} + 1 + o(q)$ has $+1$ absorbed into $+o(q)$ (and if Theorem~\ref{thm:characteristic-three} is upgraded per below, this simplifies to the exact bound $|B| \le \frac{2q^2}{3} - \frac{2q}{3}$).
+- `07-translations.tex:79`: Replace plain-TeX `\hbox{and}` with `\text{and}`.
+- `integral_secant_arcs.tex:81-83`: File numbering has two `06-*.tex` files (`06-line-code-obstruction.tex`, `06-characteristic-two.tex`) and `07-translations.tex` holds Sections~8 and 9; minor internal hygiene cleanup.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc60a8e9bf4f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc5f7c98026f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Eliminate the $-o(q)$ error term from the headline Theorem~\ref{thm:characteristic-three}*:
+   Proposition~\ref{prop:exact-five-thirds-endpoint} (`06-line-code-obstruction.tex:219-371`) rules out the exact endpoint $K = q^2/3 + 5q/3$ ($\delta = r$), and the introduction (`01-introduction.tex:88-90`) remarks that this "does not exclude positive sublinear displacement." What was missed is that the *exact same proof* rules out *all nonpositive sublinear displacements* $\delta = r - \gamma'$ with $0 \le \gamma' = o(q)$:
+   - By Theorem~\ref{thm:characteristic-three} (as currently proved), any counterexample to $K \ge q^2/3 + 5q/3 + 1$ satisfies $K = q^2/3 + 5q/3 - \gamma'$ with $0 \le \gamma' = o(q)$, so Proposition~\ref{prop:three-line-rigidity} still gives an exact signed 3-line representation of $\bar u$ with bounded $j = T - 2q$.
+   - The $O(q)$-level inequalities $1+a \le j \le 7$, $|4-j-\sigma| \le 7-j$, and the congruence $\sum_P u_P = (4-j)q - 3\gamma' - j + 1 \equiv 1-j \pmod 3$ are completely unchanged, leaving the same seven rows $(j,\sigma)$.
+   - Every single contradiction in Proposition~\ref{prop:exact-five-thirds-endpoint} moves in the *favorable* direction when $\gamma' \ge 0$:
+     - Row $(7,-3)$: $\sum u_P^2 = 3q - 15\gamma' - 6 < 3q \le w$.
+     - Concurrent equal signs: $|\sum u - \sum z|$ changes by $\pm 3\gamma'$ while $\sum u^2 - w$ drops by $15\gamma'$, strengthening the contradiction by at least $12\gamma'$.
+     - Concurrent mixed signs: $(\sum u^2 - w) - (\sum u - \sum z)$ drops by $12\gamma'$, so \eqref{eq:positive-line-cost} fails by $6 + 12\gamma'$.
+     - Triangle rows $(2,-1), (3,1)$ and $(1,-3), (4,3)$: both \eqref{eq:three-line-support} and \eqref{eq:endpoint-pencil-equation} are *independent* of $\gamma'$, so they remain excluded verbatim.
+     - Triangle row $(4,-3)$: $\sum_{\mathcal A} u_P = 2q - 4\gamma' - 4 \le 2E + 3 = 2q - 10\gamma' - 7$ gives $6\gamma' + 3 \le 0$, impossible for $\gamma' \ge 0$.
+     - Triangle row $(5,-1)$: $A_3 = 2q/3 + 1 + b + 2h + 2\gamma'$, so the arc cap on the positive generator forces $b + 2h + 2\gamma' \le 1$, hence $h = 0$ and $\gamma' = 0$, reducing to the already-ruled-out $\gamma' = 0$ contradiction.
+   This upgrades Theorem~\ref{thm:characteristic-three} (and Corollary~\ref{cor:blocking-set-form}) from an asymptotic $-o(q)$ bound to the exact, error-free theorem
+   \[
+     t_{2q/3+1}(2,q) \ge \frac{q^2}{3} + \frac{5q}{3} + 1
+     \qquad (\text{all sufficiently large } q = 3^h),
+   \]
+   with essentially zero added proof length.
+
+2. *Upgrade Theorem~\ref{thm:characteristic-two} from $\frac{73}{48}$ to $\frac{13}{8} = \frac{78}{48}$ via the binary line-code shell bound*:
+   Section~7 (`06-characteristic-two.tex`) stops at the parity-repair level (analogous to Section~5's $4/3$ in char~3) and discards the repair support size $r = |R|$ in Lemma~\ref{lem:repair-parity}, keeping only $r \ge 1$ (odd) or $r \ge 2$ (even). Applying the exact same centered-moment + shell-defect mechanism from Section~6 (in fact simpler, because there are no signs in char~2) gives a sharp improvement:
+   - Write $q = 4m$, $n = 3m+1$, $K = 8m^2 + cm$, $T = 16m + j$, and define $u_P = 2 + 4\mathbf 1_{\mathcal A}(P) - d_P$. Then $u_P \equiv d_P \pmod 2$, so $R = \{P : u_P \text{ odd}\}$ is the set of odd-secants of $\mathcal L^*$, of size $w = |R|$.
+   - Pointwise, for *every* integer $u_P$: $u_P(2 - u_P) \le \mathbf 1_R(P)$ on $\mathcal A$ and $-u_P(u_P + 2) \le \mathbf 1_R(P)$ off $\mathcal A$.
+   - Summing over all $P \in \PG(2,q)$ gives
+     \[
+       w \ge 4\sum_{P\in\mathcal A} u_P - 2\sum_P u_P - \sum_P u_P^2
+         = 16(8 - c)m - j^2 + 10j - 8
+         = 4(8 - c)q - O(1),
+     \]
+     where $j$ *cancels completely* in the leading term!
+   - By Sz\H{o}nyi--Weiner~\cite[Theorem~1.1]{SWeven}, $w = rq + O(1)$ where $r = |R_{\mathrm{dual}}|$, hence $r \ge 4(8 - c) - o(1)$.
+   - On the other hand, Lemma~\ref{lem:repair-support} (already proved in Section~5!) gives $c \ge 4 - j/2 + r/2$, and \eqref{eq:pair-linear} gives $c \ge (76 + j)/12$. Eliminating $j$ gives $14c \ge 84 + r$, i.e., $r \le 14c - 84$.
+   - Combining $4(8-c) - o(1) \le r \le 14c - 84$ with $r \in \mathbb Z$ (and $j \equiv r \pmod 2$): if $r \le 6$, then $c \ge 8 - r/4 - o(1) \ge 13/2 - o(1)$; if $r \ge 7$, then $c \ge 79/12 - o(1) > 13/2$.
+   - Translating $c \ge 13/2$ back to $q = 4m$ yields
+     \[
+       k \ge \frac{q^2}{2} + \left(\frac{13}{8} - \varepsilon\right)q
+       = \frac{q^2}{2} + \left(\frac{78}{48} - \varepsilon\right)q,
+     \]
+     strictly beating Theorem~\ref{thm:characteristic-two}'s $73/48$ by $5/48$, and simultaneously establishing $6$-line rigidity ($r = 6, j = 2$) at the $13/8$ boundary!
+
+3. *Strengthen Lemma~\ref{lem:repair-support} using exact residue weights $\eta_i \in \{1,\dots,p-1\}$*:
+   In `05-modular-stability.tex:138-158`, Lemma~\ref{lem:repair-support} treats every support point as contributing external excess at least $1$ per external point on its dual line, giving $c \ge L(h) + r/u$. If the repaired multiset is $\mathcal L^* + \sum_{i=1}^r \gamma_i \delta_{x_i}$ ($\gamma_i \not\equiv 0 \pmod p$), then on a primal external point $Q$ lying uniquely on the support line dual to $x_i$, one has $\sigma_n(Q) - \lambda \equiv -\gamma_i \pmod p$. Letting $\eta_i \in \{1,\dots,p-1\}$ be the least positive residue of $-\gamma_i \pmod p$, completeness ($\sigma_n(Q) \ge \lambda$) forces $\sigma_n(Q) - \lambda \ge \eta_i$, not merely $\ge 1$. This upgrades \eqref{eq:repair-support-bound} to
+   \[
+     c \ge L(h) + \frac{1}{u}\sum_{i=1}^r \eta_i,
+     \qquad
+     \sum_{i=1}^r \eta_i \equiv h - \lambda \pmod p.
+   \]
+   This strictly generalizes and subsumes the $r=1$ obstruction \eqref{eq:support-one-obstruction} (since $h \equiv \lambda \pmod p$ now forces $\sum \eta_i \ge p$, not just $r \ge 2$), immediately eliminates $h = 0, 1$ at the $c=4$ level in characteristic $3$ (forcing $h = 2$ uniquely), and yields substantially stronger linear penalties for all primes $p \ge 5$ (e.g., $d = 5$ with $(u,v) \in \{(1,3),(2,2),(3,1)\}$).
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc5ef0275a0a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Universal line-code shell bound for all prime $d = u+v+1 = p$*: The pointwise quadratic bounds in characteristic $3$ ($u_P(3-u_P)/2 \le \mathbf 1_R$) and characteristic $2$ ($u_P(2-u_P) \le \mathbf 1_R$) are special cases of the universal concave-quadratic shell inequality
+  \[
+    \frac{u_P(p - u_P)}{\lfloor p/2\rfloor \lceil p/2\rceil} \le \mathbf 1_{p\nmid u_P}
+    \quad (P \in \mathcal K),
+    \qquad
+    \frac{-u_P(p + u_P)}{\lfloor p/2\rfloor \lceil p/2\rceil} \le \mathbf 1_{p\nmid u_P}
+    \quad (P \notin \mathcal K)
+  \]
+  for $u_P = \lambda + p\mathbf 1_{\mathcal K}(P) - d_P$. Summing gives a linear lower bound on the Hamming weight $w(\bar u) = tq + O(1)$ of $\bar u \in C_1(2,q)$ for every prime-denominator rational equality family $(u,v)$ with $u+v+1=p$, which can be paired with the residue-weighted Lemma~\ref{lem:repair-support} and Sz\H{o}nyi--Weiner~\cite[Theorem~4.3]{SWmodp}.
+- *Exact $13/8$ endpoint obstruction in characteristic two*: At $k = q^2/2 + 13q/8$ ($c = 13/2$), the binary shell bound forces $r = 6$ and $j = 2$ uniquely, with equality in $u_P(2-u_P) \le \mathbf 1_R$ and $-u_P(u_P+2) \le \mathbf 1_R$ up to $O(1)$ error, which forces $d_P \in \{4,5,6\}$ on $\mathcal A$ and $d_P \in \{2,3,4\}$ off $\mathcal A$ away from $O(1)$ points. A finite incidence/pencil analysis of $6$-line configurations (parallel to Proposition~\ref{prop:exact-five-thirds-endpoint}) may rule out $k \le q^2/2 + 13q/8$ altogether and eliminate $-o(q)$ in characteristic two as well.
+- *Exact algebraic threshold above $5/3$ in characteristic three*: Because Proposition~\ref{prop:exact-five-thirds-endpoint} extends to all $\gamma' \ge 0$ but fails at $\gamma = 1$ (specifically on the triangle row $(4,-3)$ and the concurrent rows, where $15\gamma$ overcomes the constant deficit), $\gamma = 1$ is the exact first place where the current moment/shell inequalities cease to give a contradiction. Determining whether a complete $(q^2/3 + 5q/3 + O(1), 2q/3+1)$-arc exists or whether a higher-order geometric obstruction pushes the linear coefficient past $5/3$ is a sharp, well-posed follow-on problem.
+
+** Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc5d6002cf92
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Missing domain hypothesis $2 \le n \le q$* (`03-maximal-secants.tex:4, 23-25, 60-62`): Lemma~\ref{lem:pencil-bounds} divides by $n-1$ and Corollary~\ref{cor:n-secant-feasibility} divides by $\tau = q+1-n$ and $n(n-1)$. Add $2 \le n \le q$ at line 4.
+- *Missing asymptotic quantifier in two lemmas* (`05-modular-stability.tex:183-191`, `06-characteristic-two.tex:30-37`): Both Lemma~\ref{lem:no-uncorrected-characteristic-three} and Lemma~\ref{lem:even-type-case} are stated as single-arc assertions while their hypotheses \eqref{eq:characteristic-three-asymptotic} and \eqref{eq:characteristic-two-asymptotic} contain $o(m)$ and $o(1)$ terms, and their proofs hold only for sufficiently large $m$. Restate them explicitly for sequences (or with "for all sufficiently large $m$"), matching Proposition~\ref{prop:three-line-rigidity}.
+- *Overclaim / orphaned roadmap sentence* (`01-introduction.tex:186-187`): Claims the final section "records the exact computational checks used to guard the finite algebra," which is absent from the manuscript.
+- *Minor proof slip* (`06-line-code-obstruction.tex:67-68`): Attributes nonnegativity of the shell defect $E$ on the complement to completeness; $u_P(u_P+1)/2 \ge 0$ holds unconditionally for all integers.
+- *Unverified cross-section invocation* (`06-characteristic-two.tex:102`): Invokes Lemma~\ref{lem:secant-number-near-equality} (proved for $q = dm = 4m$) under the local convention $q = 8m$ without stating the factor-of-2 substitution.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-87e4-7541-a414-fc5c4a2b88fc
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade Theorem~\ref{thm:characteristic-three} to the exact, $-o(q)$-free bound $t_{2q/3+1}(2,q) \ge q^2/3 + 5q/3 + 1$* by replacing $\delta = r$ with $\delta = r - \gamma'$ ($0 \le \gamma' = o(q)$) in Proposition~\ref{prop:exact-five-thirds-endpoint} (and update Corollary~\ref{cor:blocking-set-form} to $|B| \le 2q^2/3 - 2q/3$ and the abstract/introduction accordingly).
+2. *Upgrade Theorem~\ref{thm:characteristic-two} from $73/48$ to $13/8$* (with $6$-line rigidity) using the binary centered-moment shell bound $w \ge 4(8-c)q - O(1)$ together with Lemma~\ref{lem:repair-support}, while simultaneously fixing the $q=8m \to q=4m$ convention in `06-characteristic-two.tex` and upgrading Lemma~\ref{lem:repair-support} to exact residue weights $\eta_i$.
+3. *Harmonize notation and trust boundaries across the manuscript*: unify Section~6's symbols ($\mathcal A, K, \mathcal D, d, r, j, F$) with Sections~3--5 ($\mathcal K, k, \mathcal L^*, m, h, F_{\mathbb R}$), replace the two duplicated balancing-loss blocks with calls to Proposition~\ref{prop:rational-family-stability}, cut the two unused displays in Section~6, fix the orphaned computational-checks promise in `01-introduction.tex:186-187` with an accurate Lean/trust-boundary paragraph, and add an unnumbered programme coda naming the companion paper by title.

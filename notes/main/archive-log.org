@@ -8,6 +8,7 @@
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
 - [2026-11-26 Thu 15:56] [[file:../C1222/index.org][C1222]] — Migrated 171 open tasks across 18 lanes + main to Org cards (c), initialized _meta_c_state from C1222, updated CLAUDE.md and lifecycle docs; c check and c allocator check pass
+- [2026-11-26 Thu 16:45] [[file:../C1223/index.org][C1223]] — Completed prose/clarity and mathematical upgrade audit of all 25 papers under papers/ (25 Org reports in notes/C1223/report--*.org + cross-paper synthesis in notes/C1223/index.org); c check passes
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

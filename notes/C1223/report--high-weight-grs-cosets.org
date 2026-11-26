@@ -1,0 +1,167 @@
+#+title: Paper audit — High-Weight Cosets of Generalized and Extended Reed--Solomon Codes
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-3749378fcbe3
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+The paper classifies all cosets of weight at least $r-1$ (and equivalently all one-column MDS and NMDS extensions, plus family-aggregate NMDS weight enumerators) for redundancy-$r$ generalized and extended Reed--Solomon codes on $S = \PP^1(\F_q) \setminus A$ ($|A|=s$) whenever $r \ge 6$ and $q \ge Q^*_{r,s} = 6(r+s) - 16 + \lfloor 2\sqrt{6(r+s)-18} \rfloor$, in odd characteristic and in characteristic $2$ for $r \ge 8$, together with complete full-support classifications for $r \in \{5,6,7\}$ and $q \ge 7$. The prose is unusually disciplined, calm, and free of chatbot filler, with an exemplary main-theorem-first opening and honest trust boundaries; its main expositional defects are repetitive disclaimers (especially around R8--R10 and R5--R7), several symbol collisions ($r, s, m, k$), forward references from Section 4 into Appendix A, and a few minor typos/dangling symbols. Mathematically, three high-leverage upgrades are immediately within reach using the paper's existing machinery: (1) eliminating Certificate SC entirely from the uniform theorem via a 10-line elementary proof (making Theorem~\ref{thm:main} 100% computer-free), (2) completely closing the "open" binary $r \in \{6,7\}$ deleted-support ($s>0$) arithmetic in 6 lines via $\F_4$-coset pigeonholing (turning Theorem~\ref{thm:main} into an unconditional all-characteristic classification), and (3) upgrading Corollary~\ref{cor:split-witness-abundance} to a sharp asymptotic equality and Theorem~\ref{thm:family-aggregate-nmds} to exact individual NMDS weight enumerators in the single-orbit regimes.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-37487a6c95ea
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-374712891333
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Empty front-matter date* (`high-weight-grs-cosets.tex`, l.63): `\date{}` is blank. Per `papers/style-guide.md` (l.305), `\date{...}` should carry the current month and year alone.
+- *Duplicated proof summaries across Abstract, Section 1, and Section 2*: The same three-step mechanism (Hankel kernel $\to$ simultaneous contraction of $r-5$ markers $\to$ R5 cubic pencil $\to$ carrier theorem) is narrated in `frontmatter/abstract.tex` (ll.17--21), `sections/01-introduction.tex` (ll.140--152), and `sections/02-results-map.tex` (ll.58--66 plus Figure~\ref{fig:headline-proof-route}). Retain the abstract summary and Figure~\ref{fig:headline-proof-route} + its caption/short lead-in, and trim the redundant third narration in Section 1 or Section 2.1 (`style-guide.md`, ll.121--123).
+- *Repeated disclaimers about R8--R10 and R5--R7*:
+  - "R8--R10 calculations are not included here and are not used as induction hypotheses" appears five times: `sections/01-introduction.tex` (ll.159--160), `sections/08-fixed-level-roadmap.tex` (ll.49--50), `sections/11-provenance-boundary.tex` (ll.22--23), `sections/05-polar-tit-interface.tex` (l.7), and `sections/10-verification.tex` (ll.114--115).
+  - "Fixed R5--R7 classifications refine the uniform theorem and are not induction inputs" appears four times: `sections/01-introduction.tex` (ll.154--159), `sections/02-results-map.tex` (ll.53--54), `sections/04-redundancy-five.tex` (ll.47--48), and `sections/08-fixed-level-roadmap.tex` (ll.10--11).
+  - Per `style-guide.md` (ll.151, 281), state each boundary once in the introduction (and once in the software/verification boundary if needed for the toolkit), and delete the repetitions.
+- *Conclusion repeats Results-at-a-Glance*: The numbered list in `sections/11-provenance-boundary.tex` (ll.14--30) largely recaps Section 2. Compress it into a brief bridge and expand the concrete open problems (ll.38--47), e.g., sharpness of $Q^*_{r,s}$, Lucas-carrier arithmetic below $Q^*_{r,s}$, and whether sporadic fields vanish for sufficiently large $r$.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-3746f4c83fb4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Section 4 duplicates its own core proof and forward-references Appendix A*:
+  - In `sections/07-recursive-carriers.tex`, Theorem~\ref{prop:recursive-component-selection} (ll.346--468) proves the four-branch terminal-component table using Certificate SC's consecutive-row substitutions and forward-references `Equation~\eqref{eq:lift}` (l.249), `Lemma~\ref{lem:marker-collision}` (ll.329, 357), and `Lemma~\ref{lem:uniform-collision}` (l.384), all of which live in Appendix A (`sections/05-polar-tit-interface.tex`).
+  - Then Proposition~\ref{prop:trapped-row-space} (ll.544--624) proves the exact same four branches *purely conceptually* using only Proposition~\ref{prop:reduced-terminal-carrier} and Lemma~\ref{lem:polar-rank-two}, without any appendix forward-references or consecutive-row Gröbner substitutions. Moreover, Theorem~\ref{thm:main}, Theorem~\ref{thm:simultaneous-marker-escape}, and Theorem~\ref{thm:recursive-carrier} all use Proposition~\ref{prop:trapped-row-space}, never Theorem~\ref{prop:recursive-component-selection}.
+  - *Action*: Place Lemma~\ref{lem:polar-rank-two} and Proposition~\ref{prop:trapped-row-space} first as the main spine of Section 4; demote Theorem~\ref{prop:recursive-component-selection} to a short corollary of Proposition~\ref{prop:trapped-row-space} + Proposition~\ref{prop:maximal-lucas-union} (or move the formal definition of "recursively contained carrier" to Appendix A alongside the stagewise interfaces). This also removes the dead `\uses{prop:recursive-component-selection}` annotation on `prop:trapped-row-space` (l.547).
+- *Mismatched theorem/proposition reference*: `sections/08-fixed-level-roadmap.tex` (l.4) writes `Proposition~\ref{prop:recursive-component-selection}`, whereas `prop:recursive-component-selection` is declared as `\begin{theorem}` (`sections/07-recursive-carriers.tex`, l.346) and cited as `Theorem` in `01-introduction.tex` (l.92) and `04-redundancy-five.tex` (l.647).
+- *Small bridge in the char-3 ruling overlap*: In `sections/07-recursive-carriers.tex` (ll.605--611), writing out the two intermediate coefficients $\gamma_1, \gamma_2$ in $(d_0,\dots,d_4) = \alpha b_{s,t} + \gamma_1 e_2$ and $(d_1,\dots,d_5) = \beta b_{s,t} + \gamma_2 e_2$ in one line makes the deduction $\gamma_1 = \alpha s^2 t^2$, $\gamma_2 = \beta s^2 t^2$ immediate for a referee.
+- *Artifact paths and defensive prose inside proofs* (`style-guide.md`, ll.222--223, 285--287):
+  - `sections/07-recursive-carriers.tex` (ll.196--199): Move the filesystem path `\texttt{supplement/evidence/stable-components/}` and hash-pinning sentence out of the proof of Proposition~\ref{prop:reduced-terminal-carrier} into Section~\ref{sec:verification}.
+  - `sections/07-recursive-carriers.tex` (ll.96--98, "it is not inferred from a finite-field census"; l.192, "not a visual factorization heuristic"): Defensive phrasing; state the mathematical definition directly.
+  - `sections/05-polar-tit-interface.tex` (ll.7--9, "not claims of this submission... so that the submission is self-contained"): Venue-directed prose; replace "this submission" with "this paper".
+  - `sections/04-redundancy-five.tex` (l.689, "without requiring a working-directory file"): Implementation residue; replace with "in the certificate record".
+  - `sections/10-verification.tex` (l.72, "draws no quantum consequence from it"): Standalone-boundary slip — "quantum" is never mentioned elsewhere in the paper. Replace with "draws no MDS-extension consequence from it" (or add a one-clause gloss if cross-referencing the companion quantum-code papers).
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-3745a3a80092
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Symbol collisions* (`style-guide.md`, l.292):
+  - $r$: redundancy throughout, EXCEPT in `sections/06-redundancies-six-seven.tex` (ll.73, 441--445, 475) where $r \in \F_q$ is the affine marker coordinate. Rename the affine marker to $t$ or $u$.
+  - $m$: four distinct roles — $m = r-5$ (`07-recursive-carriers.tex` l.320, `05-simultaneous-contraction.tex` l.73), $m = r-1$ (`06-high-weight-cosets.tex` l.142), $q = 2^m$ (`01-introduction.tex` l.87, `06-redundancies-six-seven.tex` ll.271, 405, 570), and general contraction count (`05-simultaneous-contraction.tex` l.17). Reserve $m = r-5$ (or use $d = r-1$ in Section 6.3 and $e$ for $q = 2^e$, matching $q = p^e$ in `07-recursive-carriers.tex` l.285!).
+  - $s$: $|A|$ throughout, EXCEPT in `sections/05-polar-tit-interface.tex` (l.98, number of contraction stages) and `sections/06-redundancies-six-seven.tex` (l.506, second marker).
+  - $k$: code dimension in Table~\ref{tab:notation} (l.39), ground field in `07-recursive-carriers.tex` (l.8), and loop index in `07-recursive-carriers.tex` (l.248).
+  - $\cN_3$ (`06-redundancies-six-seven.tex`, l.235) vs. $\cM^{\max}_{6,2}$ (`01-introduction.tex`, l.50) vs. $\mathcal N_{d,a}$ (`07-recursive-carriers.tex`, l.259): Explicitly note $\cN_3 = \cM^{\max}_{6,2}$ at first use in Appendix B, or simply write $\cM^{\max}_{6,2}$ throughout.
+  - $\mathrm{T}, \mathrm{S}$ (`04-redundancy-five.tex`, ll.59--60) vs. $\mathrm{Tan}, \mathrm{Conj}$ (`06-high-weight-cosets.tex`, l.153) for the same two families.
+- *Macro/font inconsistency*: `frontmatter/abstract.tex` (l.2) writes `\mathbf P^1(\mathbb F_q)` instead of `\PP^1(\F_q)` (and `04-redundancy-five.tex` mixes $\mathrm{PG}(3,q)$ with $\PP^1$).
+- *Type slip in Lemma~\ref{lem:hankel}* (`sections/03-dictionary.tex`, ll.59--62): $\lambda_i$ is declared in $\PP(E^\vee)(\F_q)$ and then passed to $\nu(\lambda_i)$, which was defined on $\PP^1(\F_q) = \PP(E)(\F_q)$. Add one phrase identifying $\lambda \in \PP(E^\vee)$ with its root in $\PP(E)$.
+- *Undefined symbols and typo*:
+  - `sections/04-redundancy-five.tex` (l.242): $\kappa$ in `$\kappa^2 = -\beta$` is never introduced; write "under a nontrivial translation $T \mapsto T + \kappa U$ ($\kappa \ne 0$)".
+  - `sections/04-redundancy-five.tex` (l.635): $\mu$ in `$2q - 3 + \mu$` is never defined.
+  - `sections/06-redundancies-six-seven.tex` (l.53): Typo `$Q\Sym^3 E^\vee$` should be `$Q\Sym^2 E^\vee$` (matching l.43).
+- *IEEEtran float placement*: `high-weight-grs-cosets-tit.tex` inherits `[H]` placements (`tab:headline-shells`, `fig:headline-proof-route`, `tab:notation`, `tab:r5-sanity`), which can cause awkward page breaks under IEEEtran; prefer `[ht]` or `[t]`.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-374499e96f69
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-3743fb04d480
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+*** 1. Make Theorem~\ref{thm:main} (the uniform arbitrary-redundancy theorem) 100% computer-free
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-3742a6b8d27c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+Currently, the introduction (`01-introduction.tex`, ll.98--100) states that the *sole* computer-algebra input to Theorem~\ref{thm:main} is the Gröbner-elimination certificate (Certificate SC) for Proposition~\ref{prop:reduced-terminal-carrier}. However, **Theorem~\ref{thm:main} does not need Certificate SC at all**:
+- What `prop:trapped-row-space` and `lem:terminal-selector` actually need is only the *set-theoretic* inclusion: every $c \in \PP(\Gamma^4 E)(\bar k) \setminus (V(D) \cup V(I_{\mathrm{res},p}))$ has a base-point-free separable cubic pencil with geometric monodromy $S_3$, where $I_{\mathrm{res},p}$ is generated by polynomials over $\F_p$ of degree $\le 3$ ($\le 1$ for $p=2$).
+- The paper *already proves* the exact classification of non-$S_3$ trivial-gcd pencils by hand in `sections/06-redundancies-six-seven.tex` (Proposition~\ref{prop:r6-lower-carrier}, ll.113--170, using Lemma~\ref{lem:cyclic}): they are the projected Veronese surface $[6u^2:3uv:v^2+2uw:3vw:6w^2]$ ($p \ne 2,3$), the plane $V(c_0, c_4)$ ($p=2$), and the cone $\operatorname{Join}(e_2, C_4)$ ($p=3$).
+- Verifying that the displayed degree-$\le 3$ ideals cut out those three varieties set-theoretically takes ~10 lines of elementary algebra with zero Gröbner bases:
+  - $p=2$: $V(c_0, c_4) = \PP\langle e_1, e_2, e_3\rangle$ is immediate.
+  - $p=3$: on $V(c_1c_3-c_0c_4, c_1^3-c_0^2c_3, c_0c_3^2-c_1^2c_4, c_3^3-c_1c_4^2)$, $c_0=0$ forces $c_1=c_3=0$, while $c_0=1$ with $t=c_1$ forces $c_3=t^3$ and $c_4=t^4$, giving $(s^4:s^3t:st^3:t^4)$ with $c_2$ free.
+  - $p \ne 2,3$: on the seven cubics in `07-recursive-carriers.tex` (ll.180--185), if $c_4 \ne 0$, setting $w=1$, $v=2c_3/c_4$, and $u=(6c_2/c_4 - v^2)/2$ makes the first cubic linear in $c_1$ (forcing $c_1 = 3uv \cdot c_4/6$) and the second cubic linear in $c_0$ (forcing $c_0 = 6u^2 \cdot c_4/6$); if $c_4=0$, the first cubic forces $c_3=0$, and the symmetric cubics force $c_2=0 \implies c_1=0$ or $2c_1^2 = 3c_0c_2$, yielding $[6u^2:3uv:v^2:0:0]$.
+- Combined with the conceptual proof of Proposition~\ref{prop:trapped-row-space}, this eliminates Certificate SC from the proof of Theorem~\ref{thm:main} entirely (Certificate SC can remain as an optional verification of the scheme-theoretic saturation $(z^*K : D^\infty)$ if desired).
+
+*** 2. Completely close the "open" binary $r \in \{6, 7\}$ deleted-support ($s > 0$) cases in 6 lines
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-3741dbdef515
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+The abstract, Theorem~\ref{thm:main}, and Section 9 leave the arithmetic of $\cM^{\max}_{6,2} = \PP\langle e_2, e_3\rangle$ and $\cM^{\max}_{7,2} = \{[e_3]\}$ open when $s > 0$. In fact, both are completely settled for all $s \ge 0$ in the threshold range $q = 2^m \ge Q^*_{r,s,2}$ (which implies $q > 4s$):
+- *Odd $m$*: By Propositions~\ref{prop:r6-nucleus} and~\ref{prop:r7-central}, every $f \in \cM^{\max}_{r,2}(\F_q)$ is split-free even on full support $\PP^1(\F_q)$, so deleting $A$ preserves $d_S(f) \ge r-1$. Since $\cM^{\max}_{r,2} \cap \NRC_{r-1} = \varnothing$ (every point of $\cM^{\max}_{r,2}$ has $a_0 = a_{r-1} = 0$), Seroussi--Roth rules out $d_S(f) = r$. Hence $d_S(f) = r-1$ for every $f \in \cM^{\max}_{r,2}(\F_q)$, adding exactly $q+1$ directions at $r=6$ and $1$ direction at $r=7$ to $N_{r-1}$.
+- *Even $m$*:
+  - At $r=6$, $\cM^{\max}_{6,2}(\F_q)$ is a single $\PGL_2(q)$-orbit containing $[e_3]$, with $W_{e_3} = \langle U^4, TU^3, T^4\rangle$. Transporting $f$ to $[e_3]$ moves $A$ to a set of size $s$. The $q/4$ additive cosets $c + \F_4 \subset \F_q$ are pairwise disjoint 4-element subsets of $\F_q$; since $q > 4s$, some coset $c + \F_4$ avoids $A$, and $(T+cU)^4 + (T+cU)U^3 = T^4 + TU^3 + (c^4+c)U^4 \in W_{e_3}$ is a split squarefree quartic supported on $S$. Thus $d_S(f) \le 4 = r-2$.
+  - At $r=7$, $[e_3]$ is $\PGL_2(q)$-fixed, with $W_{e_3} = \langle U^5, TU^4, T^4U, T^5\rangle$. Move any point of $S$ to $\infty$, so $A \subset \F_q$. Again $q > 4s$ yields a coset $c + \F_4 \subset \F_q \setminus A$, and $U\bigl((T+cU)^4 + (T+cU)U^3\bigr) = T^4U + TU^4 + (c^4+c)U^5 \in W_{e_3}$ has the five distinct roots $(c+\F_4) \cup \{\infty\} \subset S$. Thus $d_S([e_3]) \le 5 = r-2$.
+- *Payoff*: Theorem~\ref{thm:main} becomes a **complete classification for all $r \ge 6$, all $s \ge 0$, and every characteristic $p$**, with no open binary caveat.
+
+*** 3. Upgrade Theorem~\ref{thm:family-aggregate-nmds} to exact individual weight enumerators in single-orbit regimes
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-374061c1c153
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+Theorem~\ref{thm:family-aggregate-nmds} (`06-high-weight-cosets.tex`, ll.165--200) computes only family aggregates and notes that individual extensions need not share a weight distribution. Whenever a family is a single automorphism orbit, every individual extension achieves the exact average:
+- Full support ($s=0$), $p \nmid r-1$: By Proposition~\ref{prop:persistent-count-orbits}, $\mathrm{Tan}$ is a single $\PGL_2(q)$-orbit, so every individual tangent NMDS extension $\widehat C_f$ has exactly $\mu_{\PP^1}(f) = \frac{1}{q}\binom{q}{r-1} = \frac{1}{r-1}\binom{q-1}{r-2}$ minimum supports and the exact individual weight enumerator.
+- Full support ($s=0$), $\gcd(r-1, q+1) = 1$: By Proposition~\ref{prop:persistent-count-orbits}, $\mathrm{Conj}$ is a single $\PGL_2(q)$-orbit, so every individual conjugate-secant NMDS extension has $\mu_{\PP^1}(f) = \frac{1}{q+1}\binom{q+1}{r-1} = \frac{1}{r-1}\binom{q}{r-2}$.
+- Ordinary GRS codes ($s=1$, $A = \{\infty\}$), $\gcd(r-1, q-1) = 1$: The affine group $\mathrm{AGL}_1(q)$ acts transitively on $\mathrm{Split}_{\{\infty\}}$, so every individual incident-secant NMDS extension has $\mu_{\F_q}(f) = \frac{1}{q-1}\binom{q-1}{r-1} = \frac{1}{r-1}\binom{q-2}{r-2}$. Similarly, for $s=1$ and $p \nmid r-1$, the $q$ off-curve points on the tangent at $\infty$ form one $\mathrm{AGL}_1(q)$-orbit, each with $\mu_{\F_q}(f) = \frac{1}{q}\binom{q}{r-1}$.
+- Furthermore, the three double-count formulas \eqref{eq:aggregate-tangent}--\eqref{eq:aggregate-split} hold unconditionally for all $r \ge 4$ (and the NMDS enumerator recurrence holds whenever $d_S(f) = r-1$ on the family, i.e., as soon as the Seroussi--Roth range $r \le |S| - \lfloor(q-1)/2\rfloor$ holds, without needing $q \ge Q^*_{r,s}$).
+
+*** 4. Upgrade Corollary~\ref{cor:split-witness-abundance} from a lower bound to an exact asymptotic equality
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-373fec15c35f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+In `05-simultaneous-contraction.tex` (ll.182--213), Corollary~\ref{cor:split-witness-abundance} states a lower bound $\frac{q^{r-4}}{(r-2)!} - O_{r,s}(q^{r-9/2})$ and disclaims asymptotic equality. The matching upper bound follows from the same decomposition using Corollary~\ref{cor:r5-equidistribution}'s upper bound $N_b \le (q+1+2\sqrt q)/6$:
+- Every split squarefree degree-$(r-2)$ locator in $W_f$ supported on $S$ has *exact* multiplicity $(r-2)!/6$ as a pair $(R, h)$.
+- Good marker tuples contribute $\le q^m \cdot \frac{q+1+2\sqrt q}{6} = \frac{q^{r-4}}{6} + O(q^{r-9/2})$.
+- Bad marker tuples with $\operatorname{rank} H_{\iota_R f} = 2$ number at most $6m q^{m-1}$ and each has at most $q+1$ pencil members, contributing $O(q^{r-5})$.
+- Bad marker tuples with $\operatorname{rank} H_{\iota_R f} \le 1$ (including $\iota_R f = 0$) lie in codimension $\ge 2$ (for $\NRC_4$, which contains no line) or $\ge 3$ (for $\ker \operatorname{Cat}_{m,4}(f)$, since $f \notin \cP_r \implies \operatorname{rank} \operatorname{Cat}_{m,4}(f) \ge 3$ for $r \ge 7$, and $\ker = 0$ for $r=6$), so even multiplied by $O(q^2)$ or $O(q^3)$ cubics they contribute $O(q^{r-5}) \ll q^{r-9/2}$.
+- Dividing by $(r-2)!/6$ yields the exact Chebotarev-density asymptotic $\frac{q^{r-4}}{(r-2)!} + O_{r,s}(q^{r-9/2})$.
+
+*** 5. Promote $q = 32$ at R7 from certificate-dependent to a regression check
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-373ea2ac2bd4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+In `sections/06-redundancies-six-seven.tex` (Proposition~\ref{prop:r7-pointed}, ll.536--542, and Table~\ref{tab:field-ranges}, l.783), $q=32$ is closed by Certificate R7 because the proof uses the odd-characteristic bound $B = 12$ ($q+1-2\sqrt q > 24 \implies q \ge 37$). Applying the characteristic-two branch budget $B_2 = 6$ (already used in Corollary~\ref{cor:r5-binary-shallow} and Theorem~\ref{thm:simultaneous-marker-escape}) gives $q+1-2\sqrt q > 18$ and marker-scheme degree $\le 1+3+1+6 = 11 < 33$, both satisfied at $q = 32$. Thus $q=32$ at R7 is conceptually closed, and its certificate row becomes a regression check exactly like $q=16$ at R5.
+
+** (ii) Genuine open conjectures and follow-on directions
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-373df8ef2464
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Threshold barrier ($6(r+s)$ vs. $2(r+s)$)*: Why does the uniform threshold scale as $6(r+s)$ rather than the Seroussi--Roth linear barrier $2(r+s)$? Because R5 is the *minimum* redundancy where $W_b$ is a positive-dimensional linear system (at R4, $\dim W_b = 1$, leaving no freedom to avoid $m+s$ markers), and a generic R5 pencil has Galois group $S_3$ of order $6$. Breaking the factor of $6$ requires either (a) a non-contraction method directly on the $(r-4)$-dimensional linear system $\PP(W_f)$, or (b) choosing the $m$ markers *adaptively* to avoid the $s$ deleted points without paying a worst-case factor of $6$ per marker. Worth flagging explicitly in Section 9.
+- *Lucas-carrier arithmetic below $Q^*_{r,s}$*: For $p \mid \binom{r-2}{j}, \binom{r-2}{j-1}$, $\cM^{\max}_{r,p}$ is nonempty and traps stagewise contraction, yet Proposition~\ref{prop:trapped-row-space} shows it never traps simultaneous contraction above $Q^*_{r,s}$ outside $(r,p) \in \{(6,2),(7,2)\}$. Determining the exact field threshold below which $\cM^{\max}_{r,p}$ (especially at endpoint degrees $r-2 = p^b+1$) carries split-free syndromes is a clean, concrete open problem.
+- *Vanishing of sporadic fields at large $r$*: The last sporadic fields at $r=5,6,7$ are $19, 13, 11$ (decreasing while the analytic gate increases). Formulating the conjecture that for $r \ge r_0$ (or even $r \ge 8$?) no sporadic split-free orbits exist outside $\cP_r \cup \cM^{\max}_{r,p}$ for $q \ge r+1$ (or $q \ge 2r$) sharpens the final paragraph of Section 9.
+
+** (iii) Subtle technical checks and minor edge cases
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-373cdc7c8c09
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Redundant hypothesis in Theorem~\ref{thm:main}*: Line 33 assumes $r \le q+1-s$, which is already implied by $q \ge Q^*_{r,s}$ (and by the char-2 threshold $6(r+s)-22+\lfloor 2\sqrt{6(r+s)-24}\rfloor$) since $r \ge 6 \implies Q^*_{r,s,2} \ge r+s+14$. Harmless, but worth noting if tightening the statement.
+- *No mathematical errors found in the core proofs*: The Vandermonde grid bound ($d+m-1+s = r+s$, or $r+s-2$ for $p=2$), the Seroussi--Roth inequality ($q \ge Q^*_{r,s,2} \implies r \le |S| - \lfloor(q-1)/2\rfloor$), the Polar rank containment identity (Lemma~\ref{lem:polar-rank-two}), the char-3 ruling coordinate overlap (Proposition~\ref{prop:trapped-row-space}), and the double-count formulas (Theorem~\ref{thm:family-aggregate-nmds}) all check out completely.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-87cb-7422-86d1-373b31b56203
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. **Close binary $r \in \{6, 7\}$ for $s > 0$ and make Theorem~\ref{thm:main} computer-free**: Add the 6-line $\F_4$-coset argument for $\cM^{\max}_{6,2}, \cM^{\max}_{7,2}$ (removing the last open caveat from the abstract and Theorem~\ref{thm:main}) and the 10-line elementary set-theoretic verification of $V(I_{\mathrm{res},p})$ (removing Certificate SC as a dependency of Theorem~\ref{thm:main}).
+2. **Refactor Section 4 and clean up notation/references**: Put Lemma~\ref{lem:polar-rank-two} and Proposition~\ref{prop:trapped-row-space} ahead of Theorem~\ref{prop:recursive-component-selection} (eliminating the duplicate four-branch proof and all forward references into Appendix A), fix the `Proposition~\ref{prop:recursive-component-selection}` mismatch, resolve the $r/m/s/k$ symbol collisions, fix the three minor typos/dangling symbols ($\kappa$, $\mu$, $Q\Sym^3 E^\vee \to Q\Sym^2 E^\vee$), set `\date{...}`, and trim the 5x repeated R8--R10 disclaimers.
+3. **Harvest the free corollaries**: Upgrade Corollary~\ref{cor:split-witness-abundance} to the exact Chebotarev asymptotic $\frac{q^{r-4}}{(r-2)!} + O_{r,s}(q^{r-9/2})$, add the single-orbit individual NMDS weight enumerators to Theorem~\ref{thm:family-aggregate-nmds}, and promote $q=32$ at R7 to a regression check via $B_2 = 6$.

@@ -1,0 +1,159 @@
+#+title: Paper audit — Node Kayles on Conic Schreier Graphs: Dihedral and Polyhedral Templates
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c07c25d24fb9
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript reduces the conic-only continuation of a capacity-two avoidance game (Nofil) on a nonsingular conic $C\subset\PG(2,q)$ ($q$ odd) to Node Kayles on a fixed-point-deleted Schreier graph $R_T(\Omega)$, proves a general mod-2 orbit-template / Burnside cancellation theorem, and classifies the resulting templates, Grundy values, P/N congruences, Dirichlet densities, and converse realizations for all tame dihedral configurations (pairs $D_{2m}$ and triples $D_{4n}$, plus $V_4$), alongside a placeholder section for polyhedral triples ($S_4, A_5$) and a wild-characteristic boundary ($D_{2p}$). The prose is remarkably crisp, calm, and free of chatbot filler, though the file is currently an active mid-migration working draft (=\draftnotestrue= with 10 =\phasenote= boxes, three uncited bibliography entries, and several notation collisions). Our audit uncovered three concrete technical defects beyond the already-flagged $t=0$ conjugacy-class hazard: (1) the wild-boundary formula $R_S\cong P_p$ in Subsection~\ref{subsec:wild} fails for non-prime fields $q=p^k$ ($k\ge 2$), where $\frac{p^{k-1}-1}{2}$ free $\Cyc_{2p}$-orbits appear; (2) three downstream locations in Section 6 (eq.~\eqref{eq:geometric-P}, the proof of Theorem~\ref{thm:pair-closed}, and Theorem~\ref{thm:density}) inherit the $t=0$ conjugacy-class oversight; and (3) the $m=2$ pair boundary ($V_4$) is listed in Table~\ref{tab:legal} and claimed in Theorem~\ref{thm:main} but dropped in Sections 4, 6, and 7. The single highest-leverage mathematical upgrade is a four-line *Mirror-Involution Lemma* (any anti-adjacent involution automorphism forces $\Grundy=0$) that eliminates the Dawson's-chess / period-34 dependency in Lemma~\ref{lem:cycle-zero} and the Brown et al.\ citation in Theorem~\ref{thm:prism-value}, while unifying with the polyhedral mirror arguments.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c07bd7baebf3
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c07ab1719309
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Front-matter date and draft scaffolding (lines 43--55, 86--88, etc.):* Line 55 reads =\date{Working draft --- July 2026}=. Per =papers/style-guide.md= (lines 305--307), =\date{...}= must give only the month and year with no "Working draft" qualifier. Ten =\phasenote= boxes remain active under =\draftnotestrue=; ensure all are resolved and removed before release.
+- *Inaccurate density claim in the Abstract (lines 75--77):* "Among admissible prime fields the relative density of P-positions is one half for the even families, and one for every odd-order dihedral group". This contradicts Corollary~\ref{cor:pair-density} (line 1136), where even-order pair families with a Dawson zero $\Grundy(P_m)=0$ (e.g., $m=4,8,14,\dots$) also have P-position density $1$, not $1/2$. Also, "explicit congruence function of $q$" (line 74) will need to note the reflection-splitting class $t$ once the C281 fix lands.
+- *Four-way repetition of the summary (lines 65--78, 109--137, 158--173, 1271--1286):* The abstract, Section 1.1, Theorem~\ref{thm:main}, and Section 7.4 (Discussion) all recite the same two-point vs.\ three-point template list in nearly identical phrasing. Trim Section 1.1 to focus purely on the governing mechanism (separation of abstract $(G,T)$-table from geometric orbit parities), and rewrite Section 7.4 to end with concrete open problems rather than an abstract recap (=style-guide.md= lines 121--123, 371--378).
+- *Undefined terms in Theorem~\ref{thm:main} (lines 158--173):* "legal set of selected off-conic points" (line 160), "conic-only residual" (line 166), and "torus family" (line 168) appear in the Main Theorem before being defined. In particular, "legal" (meaning no three points of $S$ are collinear) is never formally defined anywhere in the paper, and "torus family" is not introduced until Section 6 (line 938). Define "legal" in one clause in Section 1.2 (or even line 63 of the abstract) and gloss "torus family (split $2n\mid q-1$ vs.\ nonsplit $2n\mid q+1$)" before Theorem~\ref{thm:main}.
+- *Uncited bibliography entries (lines 1344--1366):* =Beauville2010=, =Kobayashi2020=, and =Dickson1901= appear in the bibliography but are never cited in the text. Cite =Dickson1901= / =Beauville2010= where the tame subgroup classification of $\PGL_2(q)$ is invoked (Section 5, line 870, and Subsection~\ref{subsec:wild}, line 1230), and either cite =Kobayashi2020= in Section 1 or remove it.
+- *Cross-paper boundary (impartial games cluster):* The paper cleanly separates its conic-only Node-Kayles reduction from full Nofil (lines 98--105, 153--154). If =nofil-finite-geometry-outcomes= is a companion paper in the cluster, follow =style-guide.md= (lines 175--188): preserve standalone title-page identity, cite any companion by title at first mention, and place any series/cluster placement in an unnumbered coda after the mathematical conclusion.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c079dc0d0712
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Stranded induction step after Theorem~\ref{thm:residual} (lines 239--255):* The proof of Theorem~\ref{thm:residual} (lines 245--249) only shows that the *first* conic move deletes $N_{R_S}[u]$. The essential reason why subsequent conic moves stay on induced subgraphs without adding edges ("A line through two selected conic points contains no third conic point...") is stranded in a bare paragraph *after* =\end{proof}= (lines 251--255). Fold lines 251--255 into the proof of Theorem~\ref{thm:residual} so the theorem actually proves its conclusion ("Hence play restricted to the conic is Node Kayles on $R_S$").
+- *Forward reference to a narrower proposition (line 410 vs.\ line 680):* Section 4.2 (line 410) writes "As in Proposition~\ref{prop:stabilizers} below" to classify point stabilizers of $D_{2m}$ (for arbitrary $m$, including odd $m$). However, Proposition~\ref{prop:stabilizers} is not only located much later in Section 5.4 (line 681), it is stated *only* for $D_{4n}$ (even rotation order, two reflection classes). Generalize Proposition~\ref{prop:stabilizers} to arbitrary tame $D_{2m}$ (noting one reflection class for odd $m$, two for even $m$) and move it to Section 3 or Section 4.1.
+- *Missing =\begin{proof}= environments (lines 667--674, 812--825):* Theorem~\ref{thm:prism-value} has its justification in bare prose outside a proof environment (lines 672--674), and Theorem~\ref{thm:triple-orbit} (lines 812--825) has no proof environment at all. Give both explicit, concise =\begin{proof}...\end{proof}= blocks (matching Theorem~\ref{thm:pair-orbit}).
+- *Placement of worked Example~\ref{ex:d12} (lines 1153--1164):* Example~\ref{ex:d12} sits at the very end of Section 6, after all general formulas and density theorems. Per =style-guide.md= (lines 81--83, 101--103), placing a miniature worked example *before* the general coset calculations (e.g., at the start of Section 5 or right after Section 3) gives adjacent-field readers the concrete mechanism before carrying the general indices.
+- *Corollary~\ref{cor:pn-congruences} formatting (lines 995--1004):* An array is placed inside an =equation= environment with label =\eqref{eq:pn-table}=. Once expanded for the $t$-case split, convert it to a standard =booktabs= table matching Tables~\ref{tab:legal} and~\ref{tab:templates}.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c078959f50f8
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Notation collisions (=style-guide.md= line 292):*
+  1. =$C$= vs.\ =\Cyc=: Line 31 defines =\newcommand{\Cyc}{C}=, so the cycle graph $\Cyc_{2m}$ prints with the exact same symbol $C$ as the nonsingular conic $C\subset\PG(2,q)$ (lines 61, 141, 189). Rename the conic to $\mathcal{C}$ (or set =\newcommand{\Cyc}{\mathrm{C}}=).
+  2. =$K_e$= vs.\ =$K_2, K_4$=: Line 678 uses $K_e = \langle sr^e\rangle$ for reflection stabilizers, colliding with complete graphs $K_2, K_4$ in the very same table (Table~\ref{tab:templates}, lines 847--854). Rename the stabilizer subgroups to $H_e$ or $R_e$.
+  3. =$s$= overloaded: $s$ is the reflection generator throughout Sections 1, 4, 5, 6 (lines 148, 403, 582), but denotes the *number of split involutions* in Theorem~\ref{thm:v4} (line 533). Use $k$ or $r_{\mathrm{split}}$ in Theorem~\ref{thm:v4}.
+  4. *Upcoming =$t$= collision:* =\phasenote{C307}= (line 1014) plans to introduce $t\in\{0,1,2\}$ for the number of split reflection classes, while $t$ is already the affine coordinate on $\PP^1(q)$ (lines 193, 940, 1068, 1198) and $t_K$ is the template nimber (line 117). Choose a distinct symbol (e.g., $c_{\mathrm{split}}$ or $\tau$, or use $u$ for the affine coordinate) when implementing C307.
+- *Missing cross-disciplinary glosses (=style-guide.md= lines 64--70):*
+  - Define *P-position* (second-player win, $\Grundy=0$) and *N-position* (first-player win, $\Grundy>0$) in one clause at first use.
+  - Define *split* vs.\ *nonsplit* involution (having $2$ vs.\ $0$ $\F_q$-rational fixed points on $C$, equivalently external vs.\ internal point of $C$) once in Section 2 right after~\eqref{eq:involution}, where $\det(-M_x) = ac-b^2$ gives the criterion immediately.
+  - Define the indicator notation $\mathbf{1}_P \in \{0,1\}$ at first use (line 795).
+- *Trust-boundary gaps (=style-guide.md= lines 225--266):*
+  - *Lemma~\ref{lem:cycle-zero} (lines 482--486):* Appeals to checking OEIS A002187 "up to the end of the first full period together with the pre-periodic part" without stating the pre-period length ($52$, so up to $m=86$) or citing a proof of period $34$ (Guy--Smith 1956 / Berlekamp--Conway--Guy). (Better yet, replace this proof entirely with the conceptual Mirror-Involution Lemma below!)
+  - *Appendices A and B (lines 1302--1324):* Both describe computations ("an exhaustive conic simulation over $q\in\{5,7,11,13,17,19,23\}$"; "two independent solvers") without naming scripts, entry points, toolchain versions, or archival artifacts. (Noted in =\phasenote{C307/C308/C309}=, line 1295; make sure Appendix B gets the same provenance treatment as Appendix A.)
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c077d2c643fc
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- Line 296, 321: "Grundy values xor over disjoint graph components" — using "xor" as an English verb is slightly informal; prefer "combine by nim-sum ($\oplus$)".
+- Line 608: "The central centre is not on the reflection-centre line" — awkward repetition ("central centre"). Write "The centre of the central involution $z$ does not lie on the reflection-centre line".
+- Line 634--636: "centrality of $z$ makes this chord matching invariant under the reflection cycle, and after two reflection steps one advances by $d$, so $z$ advances by exactly half of that $4n$-cycle." — Slightly compressed; verify in one line using the explicit cycle ordering $1, s, sr^d, r^d, \dots$ that $n$ copies of $r^d$ equal $r^{nd} = r^n = z$ (since $d$ is odd).
+- Line 1229: "changes character completely, for one structural reason." — Mildly dramatic; state the reason directly ("behaves differently because every nonsemisimple element of $\PGL_2(q)$ is unipotent of order $p$").
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c0769cc6edf5
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Subtle technical gaps, edge cases, and overclaims spotted
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c075d0fb4df6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Wild boundary error over non-prime fields $q=p^k$ ($k\ge 2$) (Subsection~\ref{subsec:wild}, lines 1237--1243):*
+   The text asserts that for wild $D_{2p}$ ($p\mid m$), "$D_{2p}$ lies in a Borel subgroup and acts reducibly on $\PP^1(q)$, so there is no regular orbit and no cycle template $\Cyc_{2p}$; the action splits into the deleted fixed point and one orbit of size $p$ with stabilizer of order $2$. The residual is therefore a single path, $R_S\cong P_p$."
+   *This is false whenever $q = p^k$ with $k\ge 2$.* In standard coordinates $r(t)=t+1$, $s(t)=-t$ on $\PP^1(p^k)=\F_{p^k}\cup\{\infty\}$, the prime subfield $\F_p$ forms the single orbit of size $p$ (template $P_p$), while every $\alpha\in\F_{p^k}\setminus\F_p$ has orbit $(\alpha+\F_p)\sqcup(-\alpha+\F_p)$ of size $2p$ (since $p$ is odd and $2\alpha\notin\F_p$). Hence there are $f = (p^{k-1}-1)/2$ *free* orbits, and the true residual graph is
+   \[
+     R_S \;\cong\; P_p \;\sqcup\; \frac{p^{k-1}-1}{2}\,\Cyc_{2p}.
+   \]
+   Fortunately, because $\Grundy(\Cyc_{2p})=0$, the Grundy value *still* equals $\Grundy(P_p) = \mathrm{A}002187(p)$ for every odd prime power $q=p^k$.
+   In addition, line 1246 calls $p=5$ "The smallest odd nontrivial case" — overlooking $p=3$, where $D_6$ ($m=3\ge 3$) is already legal and nontrivial on $\PG(2,3^k)\setminus C$, giving $R_S \cong P_3 \sqcup \frac{3^{k-1}-1}{2}\Cyc_6$ and $\Grundy(R_S) = \mathrm{A}002187(3) = 2 \ne 0$ (an N-position, contrasting with tame $D_6$).
+
+2. *Three unflagged downstream consequences of the $t=0$ conjugacy-class bug (Section 6):*
+   The =\phasenote{C307}= at line 1013 flags equations~\eqref{eq:split-odd}--\eqref{eq:nonsplit-even} and Corollary~\ref{cor:pn-congruences}, but misses three further places affected by the all-nonsplit ($t=0$) conjugacy class when $4n\mid q\mp 1$:
+   - *Equation~\eqref{eq:geometric-P} (lines 1023--1029):* States "$R_{T_d}$ is P $\iff$ both reflection classes are split $\iff$ $4n\mid q\mp 1$." The middle equivalence is *false* for the $t=0$ class, where *neither* reflection class is split yet $a_0+a_1 = 0$ still yields a P-position! The true geometric equivalence is: "$R_{T_d}$ is P $\iff$ *the two reflection classes have the same splitting type* (both split or both nonsplit) $\iff$ $4n\mid q\mp 1$."
+   - *Proof of Theorem~\ref{thm:pair-closed} (lines 1068--1073):* Although the formula $(\rho\bmod 2) = 1-\delta$ survives, the proof assumes $s:t\mapsto t^{-1}$, asserts "$\langle s\rangle$ fixes $t=\pm 1$ and is always split", and concludes "$\rho = 1+\delta$", which is *false* for $t=0$ (where $\rho=0$, not $2$). Fix in two lines by writing $s:t\mapsto \lambda t^{-1}$ ($\lambda\in\F_q^\times$): the fixed-point equations $t^2=\lambda$ and $t^2=\lambda\omega^{-1}$ have the same splitting type iff $\omega$ is a square iff $2m\mid q-1$, so $\rho\in\{0,2\}$ (even) when $\delta=1$ and $\rho=1$ (odd) when $\delta=0$.
+   - *Statement of Theorem~\ref{thm:density} (lines 1104--1109):* Once $t\in\{0,2\}$ is restored for even $h$, fixing $(n, \text{triple type}, \text{torus family})$ does *not* determine a unique P/N outcome at primes with $4n\mid q\mp 1$ (for odd $d$), because the $t=2$ and $t=0$ conjugacy classes coexist over the same field $\F_q$ with *opposite* outcomes! State explicitly that density $1/2$ holds for each fixed reflection-splitting branch ($t\in\{1,2\}$ or $t\in\{0,1\}$) *and* for the conjugacy-class-weighted average across all tame triples.
+
+3. *Omitted $m=2$ pair boundary and $m=1$ exclusion:*
+   Table~\ref{tab:legal} (line 382) includes $|S|=2, G=V_4$ ($m=2$) and Theorem~\ref{thm:main} (line 171) claims "The two-point family realizes every $m$". However, Theorem~\ref{thm:pair-closed}'s proof (line 1063) assumes $z$ is distinct from the reflection generators (failing at $m=2$ where $z=r$), and Corollary~\ref{cor:pair-density} (line 1132) and Theorem~\ref{thm:realization-pair} (line 1213) restrict to $m\ge 3$. In fact, all of Theorems~\ref{thm:pair-templates}, \ref{thm:pair-orbit}, \ref{thm:pair-closed}, Corollary~\ref{cor:pair-P}, Corollary~\ref{cor:pair-density}, and Theorem~\ref{thm:realization-pair} *do* hold at $m=2$ (with $R(V_4,1,T)=\Cyc_4$, $R(V_4,\langle\sigma_i\rangle,T)=P_2$, $\Grundy(P_2)=1$). Also, Theorem~\ref{thm:main} (line 160) should specify $|G|\ge 4$ (or $m\ge 2$) so $D_2\cong C_2$ ($|S|=1$) is explicitly excluded.
+
+4. *Small proof gaps easily closed in one sentence each:*
+   - *Injectivity of $x\mapsto\sigma_x$ (Section 2):* Never stated, though used implicitly to identify $|S|=|T|$ and distinctness of generators. Note that for $q$ odd, $\sigma_x$ uniquely determines its fixed-point pair $C\cap x^\perp$ (over $\F_{q^2}$) and hence its pole $x$.
+   - *Legality of $T_d$ (line 608):* Justify why $z$'s centre is off the reflection-centre line using the splitting-field normal form of Lemma~\ref{lem:collinear}: reflections have centre $[-\lambda:0:1]$ on $Y=0$, while $z=\mathrm{diag}(1,-1)$ has centre $[0:1:0]\notin\{Y=0\}$.
+   - *Realization of $s=0$ for $V_4$ (line 562):* The standard split normal form $t\mapsto -t, a/t, -a/t$ used in Theorem~\ref{thm:realization-triple} (line 1197) always has $t\mapsto -t$ split ($s\ge 1$) and cannot realize $s=0$ when $q\equiv 3\pmod 4$. Exhibit $s=0$ on the norm-1 torus $U$ via $x\mapsto -x, \alpha/x, -\alpha/x$ with $\alpha\in U$ a nonsquare in $U$ (since $4\mid q+1$, $-1$ is a square in $U$, so $-\alpha$ is also a nonsquare in $U$ and none of the three involutions has a fixed point in $U$).
+
+** (ii) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c074f4e1194e
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *The Mirror-Involution Lemma (major conceptual simplification):*
+   Prove the following four-line lemma in Section 3 (right after Theorem~\ref{thm:orbit-template}):
+   #+begin_quote
+   *Lemma (Mirror-involution criterion).* If a finite graph $H$ admits an involution automorphism $\alpha\in\Aut(H)$ such that $u\ne\alpha(u)$ and $u\not\sim\alpha(u)$ for every $u\in V(H)$, then $\Grundy(H)=0$.
+   #+end_quote
+   /Proof:/ If Player 1 plays $v$, then $\alpha(v)\notin N_H[v]$, so Player 2 can reply at $\alpha(v)$. The removed set $N_H[v]\cup N_H[\alpha(v)]$ is $\alpha$-invariant, so $\alpha$ restricts to an anti-adjacent involution automorphism of the remaining induced subgraph; by induction Player 2 wins. \qed
+
+   This single lemma yields *immediate, self-contained, citation-free* proofs of:
+   - *Lemma~\ref{lem:cycle-zero} ($\Grundy(\Cyc_{2m})=0$ for all $m\ge 2$):* Take the antipodal map $\alpha(i)=i+m\pmod{2m}$. Eliminates the entire Dawson's-chess / OEIS A002187 / period-34 dependency!
+   - *Theorem~\ref{thm:prism-value} ($\Grundy(\Cyc_{2n}\square K_2)=0$ for all $n\ge 2$):* Take $\alpha(i,\epsilon)=(i+n,\epsilon)$. Eliminates the Brown et al.\ citation for prisms!
+   - *Half of~\eqref{eq:ladder-value} ($\Grundy(L_{2r})=0$):* Take $\alpha(i,\epsilon)=(2r-1-i,1-\epsilon)$ (since $2r-1$ is odd, no vertex is adjacent to its image).
+   - *Unification with polyhedral regular templates (Section 5):* Right multiplication by any involution $c\in G$ not conjugate to any element of $T$ (e.g., $c\in V_4\le S_4$ when $T$ consists of transpositions), or $g\mapsto \phi(g)c$ for a $T$-preserving $\phi\in\Aut(G)$, directly gives the C289 mirror zeros in Table~\ref{tab:polyhedral-regular}.
+   (Note: for $\Mob_{4n}$'s option ${}_-L^-_{(2n-3)\times 2}$, the $180^\circ$ rotation flips the middle rung because $2n-3$ is odd, so Brown et al.\ remains genuinely needed for Theorem~\ref{thm:mobius-value} and odd ladders $L_{2r+1}$.)
+
+2. *Upgrade wild $D_{2p}$ from "generically N" to a sharp 100% dichotomy:*
+   Line 1245 says "the wild game $D_{2p}$ is generically an N-position." In fact, because $\mathrm{A}002187(k)\ne 0$ for *every odd* $k$ (the exact fact already used in Lemma~\ref{lem:cycle-zero}!) and $p$ is an odd prime, $\Grundy(R_S) = \Grundy(P_p) > 0$ *for every odd prime $p$ and every prime power $q=p^k$*. Thus:
+   - Tame $D_{2m}$ ($m$ odd) $\implies$ *always* a P-position ($\Grundy=0$);
+   - Wild $D_{2p}$ ($p$ odd) $\implies$ *always* an N-position ($\Grundy=\Grundy(P_p)>0$).
+   Promote Subsection~\ref{subsec:wild} to a numbered Theorem/Proposition highlighting this sharp dichotomy (and note in one sentence that every wild $D_{2p}$ is realized by any two distinct off-conic points on a tangent to $C$).
+
+3. *Conceptual factorization for even-$d$ triples (Theorem~\ref{thm:free-template}):*
+   In Theorem~\ref{thm:free-template} (lines 639--640), the reason even $d$ occurs only for odd $n$ and produces $\Cyc_{2n}\square K_2$ is simply the group isomorphism $D_{4n} \cong D_{2n}\times\langle z\rangle$ (unique to odd $n$), under which $T_d = (\{s,sr^d\}\times\{1\}) \cup \{(1,z)\}$, so $\Cay(D_{4n},T_d) \cong \Cay(D_{2n},\{s,sr^d\})\square K_2 = \Cyc_{2n}\square K_2$. Stating this makes the prism template transparent at a glance.
+
+4. *Extend Theorem~\ref{thm:density} to $n=1$ ($V_4$) and simplify Theorem~\ref{thm:v4}'s proof:*
+   In Theorem~\ref{thm:v4} (lines 559--563), the orbit equation $q+1=2s+4f$ *directly* proves $s\equiv (q+1)/2\pmod 2$; there is no need to cite an unnamed "parity law". Moreover, by~\eqref{eq:v4-value}, for each fixed admissible $s\in\{0,1,2,3\}$, $\Grundy(R_T)=(q+1-2s)/4\bmod 2$ selects one of two residue classes mod $8$ within $q\equiv\pm 1\pmod 4$, so relative Dirichlet density $1/2$ holds for $n=1$ ($V_4$) as well.
+
+** (iii) Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c07388d0ba0c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Wild polyhedral characteristic:* Classify the residual templates and Grundy values for $S_4$ ($p=3$) and $A_5$ ($p\in\{3,5\}$), where point stabilizers can be noncyclic (containing unipotent $p$-subgroups) and the tame stabilizer classification fails.
+2. *Growing full/subfield groups ($\PSL_2(q_0)$, $\PGL_2(q_0)$):* After $\ge 4$ generic off-conic moves, $\langle T\rangle$ grows to $\PSL_2(q_0)$ or $\PGL_2(q_0)$. Determine whether the free-orbit Cayley graphs $\Cay(\PGL_2(q_0),T)$ exhibit asymptotic P/N equidistribution or systematic mirror-zero obstructions as $q_0\to\infty$.
+3. *Conic-only vs.\ full-plane Nofil:* Characterize when an off-conic continuation changes the outcome of a conic-only position (in particular, whether the always-P tame odd-$m$ dihedral positions remain P-positions when off-conic moves are permitted, bridging directly to =nofil-finite-geometry-outcomes=).
+4. *Structural characterization of $\Grundy(\Cay(G,T))$ for cubic involution-generated Cayley graphs:* Remark~\ref{rem:a5-commuting} notes that in $A_5$, $\Grundy=1$ iff $T$ contains a commuting pair, whereas in $S_4$ all four classes have $\Grundy=0$. Is there a group-theoretic criterion (beyond the Mirror-Involution Lemma) predicting when a $3$-involution Cayley graph has $\Grundy=0$ vs.\ $\ge 1$?
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-879b-71c0-83a5-c0722f87db1f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Close all technical correctness bugs in Sections 6 and 7.2:* Apply the C281 $t$-case split across Section 6 *including* the three newly flagged locations (eq.~\eqref{eq:geometric-P}, the proof of Theorem~\ref{thm:pair-closed}, and the statement of Theorem~\ref{thm:density}), and correct Subsection~\ref{subsec:wild} to $R_S\cong P_p\sqcup\frac{p^{k-1}-1}{2}\Cyc_{2p}$ (including $p=3$) while upgrading the conclusion to the sharp "always an N-position" theorem.
+2. *Add the four-line Mirror-Involution Lemma in Section 3:* Use it to replace the Dawson/period-34 proof of Lemma~\ref{lem:cycle-zero} and the external Brown et al.\ citation in Theorem~\ref{thm:prism-value}, and unify it with the C289 mirror zeros in Section 5.
+3. *Execute the structural and notation hygiene pass:* Eliminate the $C/\Cyc_{2m}$, $K_e/K_2/K_4$, $s$, and upcoming $t$ notation collisions; define "legal", "split/nonsplit", and "P/N-position" at first use; generalize and move Proposition~\ref{prop:stabilizers} before Section 4.2; fold lines 251--255 into Theorem~\ref{thm:residual}'s proof; fix the abstract's "even families" inaccuracy; and replace the repetitive Discussion with concrete open problems.

@@ -1,0 +1,165 @@
+#+title: Paper audit — Chordal and Conference Cubics: Reconstruction and a Residual C_2-Torsor
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-870f-7394-a1c9-58becc17e511
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+The manuscript proves two linked structural results on the five-dimensional augmentation module \(A_0\) of \(A_5\) acting on six points over \(\F_{11}\): (1) although the conference cubic (six nodes) and the two chordal cubics (singular along rational normal quartics) in the \(A_5\)-invariant cubic pencil \(\Pi\) are projectively non-isomorphic over \(\overline{\F}_{11}\), selecting one chordal line yields mutually inverse reconstruction functors between normalized chordal and conference packages over every neutral extension \(K/\F_{11}\), while forgetting that line is a free \(C_2\)-torsor; and (2) for any symmetric conference matrix \(B\) of order \(n \equiv 2 \pmod 4\), the minimal \(\varphi_B = (I+B)/2\)-stable over-lattice of \(\Z^n\) is \(D_n^\vee\), whose mod-\(2\) residue at \(n=6\) is a nonsplit \(\F_4 A_5\)-extension of \(\F_4\) by the natural module \(H\) on which global negation and outer transport act by Frobenius.
+The prose is disciplined, mathematically serious, and largely aligned with =papers/style-guide.md=, but suffers from repeated defensive scope disclaimers, several undefined or colliding symbols, a proof fused into Proposition~\ref{prop:nodes-mod-eleven}, and one misplaced literature block before the main theorems.
+Mathematically, the paper contains one genuine technical bug in the morphism law for conference classes (line 913 omits the sign \(\varepsilon = \det(P_\tau^{-1}F)\)), and misses four high-leverage conceptual upgrades: identifying the \(q_\Pi\)-invariant line \(\Pi^+\) as the Segre cubic \(\sum x_i^3\) (which explains the magic scalar \(8 = 2\sqrt{5} \pmod{11}\) and lifts the intrinsic theory to any field of characteristic \(\ne 2,3,5\) containing \(\sqrt{5}\)), extending the six-point alignment identity to all \(n \ge 4\), replacing the matrix calculation in Proposition~\ref{prop:commutator-heart} with a 6-line coordinate-free proof that generalizes to all Paley conference matrices of order \(q+1 \equiv 6 \pmod 8\), and identifying the forgetful functor \(\cC_{\mathrm{ch}}(K) \to \cC_{\mathrm{conf}}(K)\) as the degree-\(2\) cover of classifying groupoids \(BA_5 \to BS_5\).
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f934654d56c3
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f9333b66a5ea
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Abstract / Introduction verbatim opening echo* (lines 51 and 100): Line 51 ("Different lossy invariants of the same source need not have the same geometry.") is echoed immediately by line 100 ("Different lossy invariants of the same source need not look alike."). Vary the introduction opening or lead directly with the concrete object (\(\PP(A_0)\) and its \(A_5\)-invariant pencil of cubic threefolds).
+- *Orient algebraic geometers immediately* (lines 54--58, 102--105): \(\dim V = 5\), so cubics in \(\PP(V) \cong \PP^4\) are /cubic threefolds/. Naming them "cubic threefolds" at first mention (line 55) immediately situates the chordal/nodal dichotomy for adjacent readers.
+- *Move the literature survey after the main theorems* (lines 137--156): Per =papers/style-guide.md= (Default opening sequence, lines 140--141, 159--170), the main theorems should appear on pages 1--2 before an extended literature survey. Currently lines 137--156 interpose 20 lines of citations and priority boundaries between the informal overview and the notation/theorems (lines 158--289). Move lines 137--156 to follow Theorem~\ref{thm:normalization-residue-intro}.
+- *Consolidate repeated scope/boundary disclaimers* (lines 107--110, 198--202, 315--317, 362--370, 1160--1162): The same negative boundary ("neutral scalar extensions, not arbitrary twisted forms; does not identify the cubics; does not manufacture source-local charts") is repeated five times. State it once, crisply, immediately after Theorem~\ref{thm:intrinsic-companion-classification}, and delete the redundant "Scope and exact information loss" paragraph (lines 361--370).
+- *Relocate the \(H_3\) matching setup to Section 2* (lines 291--319): Right after Theorem~\ref{thm:normalization-residue-intro}, line 291 abruptly introduces the specific matching \(M = \{01, 25, 37, 49, 68, 10\,11\}\) on \(\PP^1(\F_{11})\), which is not used until Section~\ref{sec:placement}. Moving lines 291--319 to the opening of Section~\ref{sec:placement} tightens the introduction and gives Section~\ref{sec:placement} a self-contained setup.
+- *Abstract jargon* (line 65): "over every neutral scalar extension of \(\F_{11}\)" uses "neutral" before it is defined (line 198). In the abstract, write "over every field extension \(K/\F_{11}\) of the fixed metric carrier".
+- *Conclusion repeats the abstract* (lines 1566--1589): Per =papers/style-guide.md= (lines 371--378), the conclusion should restate the conceptual bridge, note what the exceptional example teaches, and pose 2--3 concrete open problems (e.g., non-neutral twisted forms when \(\sqrt{5} \notin k\), higher Paley residues for \(q \equiv 5 \pmod 8\)) rather than summarizing the abstract.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f9329a72b47c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Proof fused into Proposition statement* (lines 546--564): Proposition~\ref{prop:nodes-mod-eleven} has no =\begin{proof}...\end{proof}= environment; its entire proof is printed inside the italicized proposition body. Split into a 3-line statement and a separate proof.
+- *Raw script filename inside Section 3 prose* (lines 571--572): Remark~\ref{rmk:node-count-complete} embeds =verification/evidence/conference_node_completeness.py= directly in the mathematical body, violating =papers/style-guide.md= (lines 222, 247). Refer to "a Gröbner-basis computation over \(\F_{11}\) (Section~\ref{sec:verification})" here and keep the path in Section~\ref{sec:verification}.
+- *Missing 1-line bridge in Lemma~\ref{lem:six-point-alignment-recognition}* (lines 702--706): Going from \(\frac{1+\alpha+\beta+\gamma}{4}\) summed over the three choices of \(w \notin t\) to \(\lambda_3(t) = \frac{\sigma(t)}{4} \sum_{p \in \binom{t}{2}} m(p)\) silently drops the constant \(3/4\). Add one line noting that \(\sum_{w \notin t} \sigma(xyw) = m(xy) - \sigma(t)\) and \(\sigma(t)^2 = 1\), so the constant \(3\) cancels \(-3\sigma(t)^2\).
+- *Missing transitivity bridge in Proposition~\ref{prop:special-orbit}* (lines 610--612): State in one clause why \(A_5\) acts transitively on the 12 points (it acts transitively on \(\operatorname{Syl}_5(A_5)\), and the involution in \(N_{A_5}(C_5) = D_{10}\) inverts a generator of \(C_5\) and hence swaps its two eigenlines).
+- *Missing presentation hypothesis in Proposition~\ref{prop:extension-line}* (lines 1398--1400): State explicitly that \(\langle s, t \mid s^2 = t^3 = (st)^5 = 1 \rangle\) is a presentation of \(A_5\), so any pair \((a,b)\) satisfying the three displayed norm equations extends uniquely to a \(1\)-cocycle on \(A_5\).
+- *Forward-claimed formula in Proposition~\ref{prop:commutator-heart}* (lines 1300--1305 vs 1336--1344): The explicit formula for \(H = [G,M]\) is asserted on line 1303 before the commutator span that proves it appears on lines 1336--1344. (Better yet, replace the entire matrix calculation with the 6-line conceptual proof below.)
+- *Misplaced QED marker* (line 1520): "This completes the proof of Theorem~\ref{thm:normalization-residue-intro}" appears at the end of Section~\ref{sec:residual-markings}, even though every assertion of Theorem~\ref{thm:normalization-residue-intro} is already proved by the end of Section~\ref{sec:conference-residue}. Move that closing sentence to the end of Section~\ref{sec:conference-residue} and frame Section~\ref{sec:residual-markings} as a comparative remark.
+- *Trivial Cartesian square in Theorem~\ref{thm:global-negation-frobenius}* (lines 1435--1452): Both bottom nodes of the displayed square are singletons, so the Cartesian property is vacuous. Either state "an equivariant isomorphism of principal \(C_2\)-torsors" (matching line 86 of the abstract) or replace the base with the groupoid of recovered six-sets.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f931353e5191
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Undefined symbols*:
+  - \(\widehat X_M\) (line 652): orphan symbol, never defined (should be \(\Omega_0\) or \(X_M\)).
+  - \(\mathfrak m_{\mathrm{III}}\) (line 1106, inside Corollary~\ref{cor:source-by-source-return}): undefined symbol AND violates =papers/style-guide.md= (lines 187--188) by using a programme ordinal (=III=) inside a table in the paper body.
+  - \(\operatorname{Pol}\) and \(\operatorname{Pol}^{-1}\) (lines 450, 1131, 1133): never defined, yet the pivot scalar \(3\) depends on the multinomial/symmetrization convention of \(\operatorname{Pol}\). Define it in one sentence in Section~\ref{sec:placement}, and specify lexicographic order for \(\mathcal{M}\) on line 454.
+  - "$H_3$ matching" (line 291) and "reduced-pivot basis" (line 432): imported jargon needing a one-clause operational gloss at first use.
+  - "actual cubic" / "actual tensor" (lines 175, 183, 911, 930): gloss once at first use as "a nonzero cubic form (as opposed to its projective line)".
+- *Notation collisions* (contrary to =papers/style-guide.md= line 292):
+  - \(L, h\) denote the chordal line and chordal cubic in Sections 1--6, then abruptly denote \(\Z^n\) and \(\mathbf{1}/2\) in Theorem~\ref{thm:conference-saturation} (line 1223), even though Section 7 already named the permutation lattice \(P = \Z^\Omega\) (line 1167). Use \(P = \Z^n\) and \(\eta = \mathbf{1}/2\) in Section 8.
+  - \(M\) is overloaded three ways: the matching on \(\PP^1(\F_{11})\) (line 293), a \(5\times 5\) principal minor of \(B\) (line 553), and the \(\F_4\)-module \(D_6^\vee/2D_6^\vee\) (lines 266, 1274).
+  - \(B\) denotes the conference matrix throughout, and also the \(2\times 2\) minor \(z_1 z_3 - z_2^2\) in Lemma~\ref{lem:hankel-singular-locus} (line 529).
+  - Indexing switches between \(1\)-based (\(e_i - e_6\) at lines 167, 432; \((3\ 4\ 5\ 6)\) at line 786) and \(0\)-based (\(x_0,\dots,x_4\) at lines 454, 804; \(e_0,\dots,e_5\) at lines 1243, 1300). Standardize to \(0\)-based throughout.
+- *Trust-boundary mismatch on exact node count* (lines 55, 730 vs 568--580, 1527--1564): The Abstract (line 55) and Section 3 (line 730) assert that the conference cubic has /exactly/ six isolated/ordinary nodes. Remark~\ref{rmk:node-count-complete} delegates exactness (absence of further singular points) to a Python Gröbner-basis script, while Section~\ref{sec:verification} (lines 1527--1530, 1558--1564) states that every load-bearing argument is printed in the text and the checkers are only replay/sharpness. Either include a conceptual proof of node-count completeness or flag this one delegated step in the trust summary.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f930c0c7f998
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Overuse of corrective "X, not Y" / "not merely X" constructions* (=papers/style-guide.md= line 354): Appears at lines 108, 109, 243, 366, 369, 469, 491, 733, 754, 921, 941, 1020, 1065, 1072, 1482, 1559, 1577, 1637, 1639. Cutting at least half of these (stating the positive mathematical fact directly) will make the register noticeably calmer.
+- *Filler phrases* (=papers/style-guide.md= line 339): Cut "For completeness," at lines 431 and 1336.
+- *Precision of "the nontrivial outer permutation"* (line 119): \(N_{S(\Omega_0)}(G) \setminus G\) is a coset of 60 odd permutations, not a single permutation; write "any permutation in the nontrivial outer coset of \(N_{S(\Omega_0)}(G)/G\)".
+- *Explicitly flag the pullback-to-covariant convention switch* (line 483 vs line 909): Section 2 uses pullback \(U(h)(z) = h(Uz)\) while Section 5 uses covariant \(F_\# f = f \circ F^{-1}\); a one-clause note at line 909 prevents reader friction.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f92f57d92277
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps, bugs, and edge cases
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f92e6fa2553f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Sign bug in the conference-class morphism condition (Section 5, lines 911--919)*:
+   - A metric normalizer morphism \((\tau, F)\) satisfies \(F\rho(g) = \rho(\sigma_\tau(g))F\) and \(F \in O(A_{0,K}, Q_0)\). Since \(A_{0,K}\) is absolutely irreducible as a \(G\)-module, Schur's lemma forces \(F = \varepsilon P_\tau\) with \(\varepsilon \in \{\pm 1\}\) (and because \(\dim A_0 = 5\) is odd, \(\varepsilon = \det(P_\tau^{-1}F)\)). Note that this also makes the projective-frame condition on line 908 redundant.
+   - On cubics, \(F_\# c_B = \varepsilon (P_\tau)_\# c_B = \varepsilon \operatorname{sgn}(\tau) c_B\).
+   - However, line 913 requires \([P_\tau B P_\tau^{-1}] = [B']\), /without/ the factor \(\varepsilon\)!
+   - Consequently, \((1, -I)\) (which is a morphism \(h \to -h\) in \(\cC_{\mathrm{ch}}(K)\) and sends \(c_B \mapsto -c_B\)) has \([P_1 B P_1^{-1}] = [B] \ne [-B]\), so it is /not/ a morphism \((\Omega_0, [B], c_B, L) \to (\Omega_0, [-B], -c_B, L)\) in \(\cC_{\mathrm{conf}}^L(K)\)!
+   - Likewise, for \(\tau \in N \setminus G\), the morphism \((\tau, -P_\tau)\) (which realizes \(uq : (L, h, c_B) \mapsto (qL, -qh, c_B)\)) fixes \(c_B\) but has \([P_\tau B P_\tau^{-1}] = [-B] \ne [B]\), failing line 913.
+   - *Fix*: Change line 913 to \([\varepsilon P_\tau B P_\tau^{-1}] = [B']\), where \(\varepsilon = \det(P_\tau^{-1}F) \in \{\pm 1\}\). With this fix, Proposition~\ref{prop:strict-rigidity} and the unselected quotient \(\cC_{\mathrm{conf}}(K) \simeq \cC_{\mathrm{ch}}(K)/\langle uq \rangle\) become literally true as stated.
+
+2. *Sign error in Proposition~\ref{prop:outer-pencil-action} (lines 769--780, 804)*:
+   - The statement begins "Let \(c_B\) be /either/ coefficient-normalized conference generator" and asserts \([q_\Pi] = \begin{pmatrix}-1 & 8 \\ 0 & 1\end{pmatrix}\) and \((q_\Pi - 1)h = 8c_B\).
+   - The proof (line 804) assumes \([x_0^2 x_1] c_B = 1\), which selects a /unique/ generator; for the opposite generator \(-c_B\), the entry \(8\) becomes \(-8\).
+   - *Fix*: Either specify the unique generator with \([x_0^2 x_1] c_B = 1\), or write \((q_\Pi - 1)h = \pm 8 c_B\) according to the sign of \([x_0^2 x_1] c_B \in \{\pm 1\}\).
+
+3. *Order-\(4\) permutation vs involutive hypothesis (lines 755 vs 786)*:
+   - Line 755 requires \(\tau \in N_{S(\Omega_0)}(G) \setminus G\) to be an /involutive/ permutation, but line 786 uses the \(4\)-cycle \((3\ 4\ 5\ 6)\) (which has order \(4\), not \(2\)), and does not verify that \((3\ 4\ 5\ 6) \in N_{S(\Omega_0)}(G)\).
+   - *Fix*: Drop "involutive" on line 755—since \(\tau^2 \in G\) acts trivially on \(\Pi\), /every/ element of \(N_{S(\Omega_0)}(G) \setminus G\) induces the involution \(q_\Pi\) on \(\Pi\)—and verify \((3\ 4\ 5\ 6) \in N_{S(\Omega_0)}(G)\) (or pick a fixed-point-free triple transposition in \(N_{S(\Omega_0)}(G) \setminus G\)).
+
+4. *Undefined scheme structure in Lemma~\ref{lem:two-chordal-lines} (lines 814, 852--858)*:
+   - "The chordal-member subscheme of \(\PP(\Pi)\)" is proved reduced without ever defining its scheme structure.
+   - *Fix (with cleaner 2-line proof)*: Define it as the scheme-theoretic intersection \(\mathcal{O}_H \cap \PP(\Pi)\) of the \(\PGL(A_0)\)-orbit of \([H]\) with \(\PP(\Pi)\). Since \(\Stab_{\PGL(A_0)}([h]) \cong \PGL_2\) is smooth, \(\mathfrak{pgl}(A_0) \twoheadrightarrow T_{[h]}\mathcal{O}_H\) is surjective. Because \(|G| = 60\) is invertible in \(k\), taking \(G\)-invariants is exact, so \(\mathfrak{pgl}(A_0)^G \twoheadrightarrow (T_{[h]}\mathcal{O}_H)^G = T_{[h]}(\mathcal{O}_H \cap \PP(\Pi))\). By Schur's lemma on the absolutely irreducible module \(A_0\), \(\mathfrak{pgl}(A_0)^G = 0\), hence \(T_{[h]}(\mathcal{O}_H \cap \PP(\Pi)) = 0\). This replaces the \(H^1(G, \mathfrak{pgl}_2)\) and Veronese-Hom deformation argument with a 2-line proof that also shows \(\PP(\Pi)\) meets /every/ smooth \(\PGL(A_0)\)-orbit étale.
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f92dcbf2865f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Identify \(\Pi^+ = \ker(q_\Pi - 1)\) as the Segre cubic \(\sum_{i=1}^6 x_i^3\); explain the scalar \(8 = 2\sqrt{5} \pmod{11}\); lift the intrinsic theory from \(\F_{11}\) to all characteristics \(\ne 2,3,5\)*:
+   - Under \(N_{S_6}(A_5) \cong S_5\), the \(2\)-dimensional pencil \(\Pi = \Sym^3(A_0^*)^{A_5}\) splits canonically as \(\Pi = \Pi^+ \oplus \Pi^-\), where \(\Pi^+ = \langle s \rangle\) is spanned by the \(S_6\)-invariant /Segre cubic/ \(s = \sum_{i=1}^6 x_i^3\) (10 nodes) and \(\Pi^- = \langle c_B \rangle\) is spanned by the conference cubic (6 nodes).
+   - Over any field \(k\) with \(\operatorname{char}(k) \ne 2,3,5\), the two chordal cubics in \(\PP(\Pi)\) are \([\sqrt{5}\, s \pm 3\, c_B]\), defined over \(k(\sqrt{5})\). Over \(\F_{11}\), \(\sqrt{5} = 4\), which yields \([x_0^2 x_1]\) ratios \(1\) and \(9\) and explains the paper's seemingly numerical constant \(8 = 2\sqrt{5} \pmod{11}\).
+   - Moreover, in Proposition~\ref{prop:special-orbit}, the \(\F_{11}\)-specific \(\operatorname{PSL}_2(11)\) Borel argument (lines 604--610) can be replaced by a 2-line general proof: two distinct Sylow \(5\)-subgroups generate \(A_5\), which has no fixed point on \(\PP(V) \cong \PP^1\) because the binary icosahedral representation \(V\) is irreducible. Thus Sections 3--5 hold uniformly over /every/ field \(k\) with \(\operatorname{char}(k) \ne 2,3,5\) and \(\sqrt{5} \in k\) (splitting \(Z_5\) when \(\mu_5 \subset k^\times\)), isolating \(k = \F_{11}\) cleanly to the matching-quotient placement in Section~\ref{sec:placement}.
+
+2. *Explicit classifying-groupoid identification \(\cC_{\mathrm{ch}}(K) \simeq BA_5\), \(\cC_{\mathrm{conf}}(K) \simeq BS_5\)*:
+   - After fixing the sign in line 913, the group of metric normalizer automorphisms of \((A_{0,K}, Q_0)\) is \(N \times \{\pm 1\} \cong S_5 \times C_2\). It acts transitively on the \(4\) objects of \(\cC_{\mathrm{ch}}(K)\) (and \(\cC_{\mathrm{conf}}^L(K)\)) with stabilizer \(A_5\), and transitively on the \(2\) objects of \(\cC_{\mathrm{conf}}(K)\) with stabilizer \(\langle G, uq \rangle \cong S_5\).
+   - Hence \(\cC_{\mathrm{ch}}(K) \simeq \cC_{\mathrm{conf}}^L(K) \simeq BA_5\) and \(\cC_{\mathrm{conf}}(K) \simeq BS_5\), and the forgetful functor is literally the degree-\(2\) covering \(BA_5 \to BS_5\) with homotopy fibre \(S_5/A_5 \cong C_2\). Stating this makes the groupoid equivalence and its residual \(C_2\)-torsor immediately transparent.
+
+3. *Generalize Lemma~\ref{lem:six-point-alignment-recognition} to all \(n \ge 4\)*:
+   - Running the exact same 4-line double count on an \(n\)-set \(\Omega\) (\(n \ge 4\), with \(n-3\) choices of \(w \notin t\)) gives
+     \[
+       16\,|A(\Delta)| = (n - 6)\binom{n}{3} + \sum_{\{x,y\} \in \binom{\Omega}{2}} m(xy)^2
+       = (n - 6)\binom{n}{3} + \frac{1}{2}\bigl(\operatorname{Tr}(S^4) - n(n-1)^2\bigr).
+     \]
+   - Immediate consequences: (a) for all \(n \ge 4\), \(|A(\Delta)| \ge \frac{n-6}{16}\binom{n}{3}\) with equality iff \(S^2 = (n-1)I\); (b) \(A(\Delta) = \varnothing\) is impossible for \(n \ge 7\), explaining /why/ \(n=6\) is the exact boundary where empty alignment characterizes conference matrices; (c) at \(n=5\), \(A(\Delta) = \varnothing\) iff \(|m(xy)| = 1\) for all pairs (the pentagon); and (d) this unifies Gillespie's coherent \(4\)-set counts with Iranmanesh--Askari Farsangi's \(\operatorname{Tr}(S^4)\) criterion in one formula.
+
+4. *Coordinate-free 6-line proof of Proposition~\ref{prop:commutator-heart} + generalization to all Paley conference matrices of order \(n = q+1 \equiv 6 \pmod 8\)*:
+   - Let \(N_5 = (\Z^{\Omega_0} + 2D_6^\vee)/2D_6^\vee \subset M = D_6^\vee/2D_6^\vee\). Since \(\Z^{\Omega_0} \cap 2D_6^\vee = 2\Z^{\Omega_0} + \Z\mathbf{1}\), we have \(N_5 \cong \F_2^{\Omega_0}/\langle\mathbf{1}\rangle\) (dimension \(5\) over \(\F_2\)). Because diagonal switching signs act trivially mod \(2\) on \(\Z^{\Omega_0}\), the \(G\)-action on \(N_5\) is the /unsigned/ permutation action. Since \(G = A_5\) is perfect and transitive on \(\Omega_0\), \(N_5^G = 0\).
+   - If \(M^G \ne 0\), then \(M^G\) is a nonzero \(\F_4\)-subspace of \(M\), so \(\dim_{\F_2} M^G \ge 2\); dimension counting in the \(6\)-dimensional \(\F_2\)-space \(M\) forces \(\dim_{\F_2}(M^G \cap N_5) \ge 2 + 5 - 6 = 1\), contradicting \(N_5^G = 0\). Thus \(M^G = 0\), the extension \(0 \to H \to M \to \ell \to 0\) is nonsplit, and \(H = [G,M]\) follows immediately from \(M = N_5 + \bar\varphi N_5\).
+   - This eliminates the unmotivated explicit permutations \(s, t\) and linear-system calculation (lines 1310--1344), and works verbatim for /every/ symmetric conference matrix of order \(n \equiv 6 \pmod 8\) with a perfect transitive automorphism group \(G\)—in particular, the infinite family of Paley conference matrices of order \(n = q+1\) for prime powers \(q \equiv 5 \pmod 8\) with \(G = \operatorname{PSL}_2(q)\), where global negation and \(\PGL_2(q)\setminus\operatorname{PSL}_2(q)\) again act by Frobenius on \(\F_4\).
+
+5. *Strengthen Theorem~\ref{thm:conference-saturation} (drop "normalized" and classify intermediate \(\varphi_B\)-stable lattices)*:
+   - Because diagonal switching preserves \(D_n^\vee\) and \(L = \Z^n\), the theorem holds for /every/ symmetric conference matrix \(B\) of order \(n \equiv 2 \pmod 4\), not only normalized ones.
+   - Since \(\varphi_B\) is self-adjoint, duality immediately shows that \(D_n\) is the /maximal/ \(\varphi_B\)-stable sublattice of \(\Z^n\). Moreover, on \(D_n^\vee / D_n \cong \F_2^2\), \(\bar\varphi_B\) acts irreducibly (as \(\F_4\)) when \(n \equiv 6 \pmod 8\)—so /no/ intermediate lattice between \(D_n\) and \(D_n^\vee\) is \(\varphi_B\)-stable—whereas for \(n \equiv 2 \pmod 8\) both half-spin unimodular lattices \(D_n^\pm\) are \(\varphi_B\)-stable.
+
+6. *Conceptual elimination of the Gröbner-basis node-completeness check (Remark~\ref{rmk:node-count-complete})*:
+   - Using the \(A_5\)-orbit sizes on \(\PP(A_0)(\overline{k})\) (unique orbit of size \(6\), unique orbit of size \(10\) consisting of the Segre nodes, all other orbits of size \(\ge 12\)) together with the classical 10-node bound for cubic threefolds with isolated singularities and the non-isolated classification in \(\PP(\Pi)\), one can close exactness of the 6-node count conceptually for all \(\operatorname{char}(k) \ne 2,3,5\), removing the sole delegated step behind the abstract's "exactly six isolated nodes" claim.
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f92cbbac0dce
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Twisted \(K\)-forms and Galois descent when \(\sqrt{5} \notin k\)*: Over a field \(k\) of characteristic \(\ne 2,3,5\) with \(5 \notin (k^\times)^2\) (e.g. \(\Q\) or \(\F_{13}\)), the two chordal cubics form a non-split \(\Gal(k(\sqrt{5})/k)\)-orbit and the outer involution \(q_\Pi\) intertwines with Galois conjugation \(\sqrt{5} \mapsto -\sqrt{5}\). Classifying arbitrary twisted forms of \((A_0, Q_0)\) and their chordal/conference shadows via \(H^1(k, S_5 \times C_2)\) is a natural next theorem.
+2. *Higher Paley conference residues (\(q \equiv 5 \pmod 8\))*: For the infinite family \(M_q = D_{q+1}^\vee/2D_{q+1}^\vee\) with \(G = \operatorname{PSL}_2(q)\), determining the \(\F_4 G\)-composition structure of \(H_q\), the dimension of \(\Ext^1_{\F_4 G}(\F_4, H_q)\), and the relation to extended binary quadratic-residue codes generalizes Section~\ref{sec:conference-residue} beyond \(q=5\).
+3. *Full singular-locus stratification of the Segre--conference pencil \(\PP(ks \oplus kc_B)\)*: Completing the classification of singular loci across the entire \(A_5\)-invariant pencil (beyond the Segre cubic, conference cubic, and two chordal cubics) in characteristic \(\ne 2,3,5\).
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-870e-76ec-b3bd-f92b31b72a62
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fix the sign bug in Section 5 (line 913) and the sign/order slips in Section 4 (lines 755, 769, 786)*: Add \(\varepsilon = \det(P_\tau^{-1}F)\) to \([\varepsilon P_\tau B P_\tau^{-1}] = [B']\), fix the sign of \(c_B\) in Proposition~\ref{prop:outer-pencil-action}, drop "involutive" at line 755, and add the one-line identification \(\cC_{\mathrm{ch}}(K) \simeq BA_5 \to BS_5 \simeq \cC_{\mathrm{conf}}(K)\).
+2. *Expose the Segre cubic \(\Pi^+ = \langle \sum x_i^3 \rangle\) and lift the core proofs to general fields / all \(n\)*: Name the Segre cubic to explain \(8 = 2\sqrt{5} \pmod{11}\); upgrade Lemma~\ref{lem:six-point-alignment-recognition} to the universal \(n \ge 4\) identity \(16|A(\Delta)| = (n-6)\binom{n}{3} + \sum m(xy)^2\); and replace the matrix proof of Proposition~\ref{prop:commutator-heart} with the 6-line \(N_5\)-hyperplane proof (noting the \(q \equiv 5 \pmod 8\) Paley generalization) and the deformation proof of Lemma~\ref{lem:two-chordal-lines} with the 2-line \(\mathfrak{pgl}(A_0)^G = 0\) argument.
+3. *Execute a targeted style-guide cleanup pass*: Split Proposition~\ref{prop:nodes-mod-eleven} into statement + proof; move the literature survey after Theorem~\ref{thm:normalization-residue-intro} and the \(H_3\)-matching setup into Section~\ref{sec:placement}; eliminate undefined/colliding symbols (\(\widehat X_M\), \(\mathfrak m_{\mathrm{III}}\), \(\operatorname{Pol}\), overloaded \(L, h, M, B\)); deduplicate the five scope disclaimers; and close Section~\ref{sec:conclusion} with 2--3 concrete open problems.

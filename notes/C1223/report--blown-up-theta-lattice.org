@@ -1,0 +1,165 @@
+#+title: Paper audit — Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c6433a0bc0e6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+The paper computes the integral degree-three cohomology lattice $H^3(M,\Z) \cong IH^3(\Theta,\Z)$ of the resolved theta divisor $\sigma: M = \operatorname{Bl}_0\Theta \to \Theta$ of a smooth complex cubic threefold (rank $130$, with Lefschetz saturation quotient $(\Z/2)^{10}$ realized by Fano difference-map endpoint lifts), determines its dual escape lattice in $H^5(M,\Z)$, and establishes the integral and mod-$3$ decomposition of $R\sigma_*\Z_M[4]$ together with the failure of relative hard Lefschetz modulo $3$.
+Prose quality is already very high—concise, calm, and close to the Milnor/Serre ideal—with the main editorial blemishes being an off-by-one terminology slip (calling degree $3$ the "middle" degree of the fourfold $\Theta$), four cross-section notation collisions ($i$, $\tau$, $p$, $A/B$), a small LaTeX typo, and unboxed degree-four statements at the end of Section 7.
+Mathematically, the paper contains one subtle gap in Section 7 (showing that the Fano lift $u_4|_U$ has infinite order does not by itself rule out a different global $3$-torsion lift of the local link class) and misses four substantial, completely elementary upgrades already within reach of its own machinery: (1) a 3-line self-intersection proof ($\langle e_*h, e_*h\rangle_M = -3$) that closes the gap and proves *complete torsion-freeness* of $H^*(M,\Z)$, $H^*(\Theta,\Z)$, $IH^*(\Theta,\Z)$, and $H^*(U,\Z)$ in every degree (eliminating `/\operatorname{tors}` from Theorem~\ref{thm:main-escape}), (2) identifying the mod-$2$ glue $(\Z/2)^{10}$ as the eigenlattice glue of the central involution $\iota: M \to M$ lifting $[-1]_\Theta$ (while the Fano lifts give a canonical *Hodge-theoretic* splitting), (3) the integral short exact sequence $0 \to \IC_\Theta(\Z) \to \mathcal P \to \Z_0 \to 0$ giving a self-contained proof of uniseriality of $\mathcal P_3$ without relying on Cipriani's 2026 preprint, and (4) the exact discriminant $\Z/3$ of the actual middle intersection lattice $IH^4(\Theta,\Z) = (e_*h)^\perp \subset H^4(M,\Z)$.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c6422260db4c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and structural hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c641864ce252
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Promote the global degree-four results to a numbered proposition:* In `sections/01-introduction.tex` (lines 139–147) and `sections/07-integral-decomposition.tex` (lines 133–177), the exact sequence $0 \to H^4(\Theta,\Z) \to H^4(U,\Z) \to \Z/3 \to 0$ and the isomorphism $H^k(\Theta,\Z) \xrightarrow{\sim} IH^k(\Theta,\Z)$ ($k \ge 4$) are stated only in running prose. Per `papers/style-guide.md` ("Read only the theorem statements and section openings. They should tell a coherent story"), give them a numbered statement (e.g., `prop:degree-four-global`) with a stable label.
+- *Complete the proof-strategy paragraph in Section 1:* `sections/01-introduction.tex` (lines 149–162) outlines the three-step proof of Theorem~\ref{thm:main-lattice}, but omits the mechanism behind Theorem~\ref{thm:integral-decomposition} and Corollary~\ref{cor:modular-rhl}. Add two sentences explaining that the fibre intersection blocks $[-1], [-3], [-1]$ split the two outer point summands integrally while leaving the central map $-3$.
+- *Eliminate duplicated priority disclaimer:* The Faulkner Valiente–Miller Eismeier priority note appears twice with nearly identical wording (`sections/01-introduction.tex` lines 177–184 and `sections/03-lattice.tex` lines 84–91). State it once in Section 1 and reduce the Section 3 mention to a brief citation.
+- *End mathematically rather than administratively:* `sections/07-integral-decomposition.tex` ends abruptly at line 177, immediately before `\section*{AI assistance disclosure}`. Add a short concluding remark or section synthesizing the two primes ($p=2$ from the symplectic/involution glue in odd degrees $3,5$; $p=3$ from the cubic-cone normal bundle in even degrees $2,4,6$) and listing 1–2 concrete open questions.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c640de524617
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Avoid a forward-referenced proof in Proposition~\ref{prop:topological-exact}:* `sections/02-topology.tex` (lines 41–73) claims the full exact sequence \eqref{eq:main-exact}, then writes inside the proof (lines 68–69): "Surjectivity of $e^*$ will follow in Proposition~\ref{prop:endpoint-lifts}." State Proposition~\ref{prop:topological-exact} as the left-exact sequence $0 \to \bigwedge^3\Lambda \xrightarrow{b^*} H^3(M,\Z) \xrightarrow{e^*} H^3(X,\Z)$ (plus $H^3(M,\Z) \xrightarrow{\sim} H^3(U,\Z)$), and complete the proof of \eqref{eq:main-exact} in Section 4 immediately after Proposition~\ref{prop:endpoint-lifts}.
+- *Wrap and structure the proof of Theorem~\ref{thm:integral-decomposition}:* In `sections/07-integral-decomposition.tex` (lines 1–118), the proof of Theorem~\ref{thm:integral-decomposition} is unboxed prose, whereas Corollary~\ref{cor:modular-rhl} (lines 120–131) is in a `\begin{proof}...\end{proof}` environment. Wrap the proof cleanly and separate its three stages (integral outer splittings; localization away from $3$; characteristic $3$ and Loewy series) with short paragraph headers or `\emph{...}` lead-ins.
+- *Bridge two compressed geometric steps:*
+  - In `sections/04-glue.tex` (lines 48–50), when proving `q^*X = P` has multiplicity one ("on a fibre $C$ of $P \to F$, both $q^*X$ and the exceptional divisor have degree $-1$"), add one clause noting that $q|_P = p$ maps $C$ isomorphically onto a line $\ell \subset X$, on which $N_{X/M} = \cO_X(-1)$ has degree $-1$.
+  - In `sections/04-glue.tex` (lines 63–64), define "integral symplectic wedge-dual" $y(\xi) \in \Lambda$ by its explicit pairing formula $\omega(y(\xi),\alpha) = \int_J \xi \wedge \alpha$ so the global-sign claim is immediately verifiable.
+  - In `sections/07-integral-decomposition.tex` (lines 153–154), justify "while the truncation map from the latter to the former is injective" in one clause: $\tau_{\ge 4} R\Gamma(K,\Q)_0$ has no cohomology in degree $3$, so $IH^4(\Theta,\Z) \to H^4(U,\Z)$ is injective already integrally.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c63fd4570754
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Fix off-by-one "middle" terminology:* Because $\dim_\C \Theta = \dim_\C M = 4$ (real dimension $8$), degree $4$ is the middle degree of $\Theta$ and $M$, while degree $3$ is the middle degree of $X$ (sub-middle for $\Theta$). Fix:
+  - `blown_up_theta_lattice.tex` line 48: "integral middle lattice $IH^3(\Theta,\Z)$" $\to$ "integral degree-three lattice $IH^3(\Theta,\Z)$";
+  - `sections/01-introduction.tex` line 40: `[Integral middle lattice]` $\to$ `[Integral degree-three lattice]`;
+  - `sections/01-introduction.tex` line 86: "in middle degree" $\to$ "in degree three";
+  - `sections/01-introduction.tex` line 169: "integral middle lattice" $\to$ "integral degree-three lattice";
+  - `sections/07-integral-decomposition.tex` line 171: label `eq:ordinary-equals-intersection-above-middle` (covers $k \ge 4$, which includes middle degree $4$).
+- *Resolve four cross-section notation collisions:*
+  1. $i$: defined as $i: \Theta \hookrightarrow J$ (`sections/01-introduction.tex` line 12), redefined as $i: \{0\} \hookrightarrow \Theta$ (`sections/07-integral-decomposition.tex` line 3). Use $i_0: \{0\} \hookrightarrow \Theta$ in Section 7.
+  2. $\tau$: defined as $\tau: \Lambda/2\Lambda \xrightarrow{\sim} \Sat(\im L_3)/\im L_3$ (`sections/03-lattice.tex` line 19), redefined as the order-three link class $\tau = p^*\ell \in H^4(K,\Z)$ (`sections/07-integral-decomposition.tex` line 52). Rename one (e.g., $\kappa_3 \in H^4(K,\Z)$).
+  3. $p$: defined as $p: P \to X$ (`sections/04-glue.tex` line 21), then silently used for the unnamed circle-bundle projection $K \to X$ in `sections/07-integral-decomposition.tex` line 52 (`\tau = p^*\ell`). Name the bundle projection $\rho: K \to X$ in Section 2 and write $\rho^*\ell$ in Section 7.
+  4. $A, B$: $A$ is a singleton index set in `sections/03-lattice.tex` line 31; $A = \Z h, B = \Z\ell$ in `sections/07-integral-decomposition.tex` line 48; then $A = {}^pH^0(i^!\mathcal P_3), B = {}^pH^0(i^*\mathcal P_3)$ in `sections/07-integral-decomposition.tex` line 103. Use $A_3, B_3$ in line 103.
+  5. (Minor) $\eta$ is a dummy class in $H^5(J,\Z)$ in `sections/04-glue.tex` line 75 and the relatively ample class $c_1(\cO_M(-X))$ in `sections/01-introduction.tex` line 126 / `sections/07-integral-decomposition.tex` line 121. Also standardize $L$ vs. $L_3$ across Sections 1, 3, and 4.
+- *Trust boundary on Cipriani (2026):* `sections/07-integral-decomposition.tex` lines 101–118 rely on an unpublished 2026 preprint (`arXiv:2607.09379`) to obtain the Loewy filtration of $\mathcal P_3$. As detailed below, the integral sequence $0 \to \IC_\Theta(\Z) \to \mathcal P \to \Z_0 \to 0$ yields a 5-line self-contained proof, removing that external dependency while retaining the citation for general context.
+
+** Sentence-level, LaTeX, and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c63e40f0864c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- `sections/03-lattice.tex` line 15: `\Sat(\im L_3)=im L_3+\theta^{[2]}\wedge\Lambda.` — missing backslash on `\im` (`im L_3`).
+- `sections/04-glue.tex` line 87 and `sections/05-duality.tex` line 3: `Poincare` $\to$ `Poincar\'e`.
+- `sections/01-introduction.tex` line 126 and `sections/07-integral-decomposition.tex` line 121: use the defined macro `\cO_M(-X)` instead of `\mathcal O_M(-X)`.
+- `sections/04-glue.tex` lines 12–16: replace the bare `\begin{array}{ccc}` commutative diagram with `tikz-cd` (or `amscd`) for clean vertical arrow spacing.
+- `sections/07-integral-decomposition.tex` line 127: `\eta^2(h)=h^3=3[\mathrm{pt}]` $\to$ `\eta|_X^2\smile h = h^3 = 3[\mathrm{pt}]` (avoid function-application notation for cup product).
+- `sections/01-introduction.tex` line 118 vs. line 167: unify `Kr\"amer` vs. `Krämer`.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c63d3700ee58
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps and edge cases
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c63cd591ed62
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Unproved non-splitting of the degree-four $\Z/3$-extension (`sections/07-integral-decomposition.tex` lines 143–146, 175–177):*
+   The text shows that the Fano class $u_4|_U \in H^4(U,\Z)$ restricts to the order-three link class $\tau \in H^4(K,\Z)$ and has infinite order, and concludes (lines 175–177) that "the local order-three class is an index-three attachment, not a global torsion class." However, in the short exact sequence
+   \[
+    0 \longrightarrow H^4(\Theta,\Z) \longrightarrow H^4(U,\Z) \longrightarrow \Z/3 \longrightarrow 0,
+   \]
+   the existence of *one* infinite-order lift $u_4|_U$ of $\tau$ does *not* prevent the sequence from splitting (if $3u_4|_U$ were divisible by $3$ in $H^4(\Theta,\Z)$, a different lift would have order $3$, giving a global $3$-torsion class in $H^4(U,\Z)$).
+
+   *3-line fix (completely elementary):* From the pair sequence of $(M,U)$, injectivity of $e_*: H^3(X,\Z) \to H^5(M,\Z)$ (Theorem~\ref{thm:main-escape}) makes $H^4(M,\Z) \twoheadrightarrow H^4(U,\Z)$ surjective with kernel $\Z e_*h$. If $x \in H^4(U,\Z)$ were a $3$-torsion class mapping to $\pm\tau$, lift $x$ to $w \in H^4(M,\Z)$; then $3w = m\,e_*h$ for some $m \in \Z$. Applying $e^*$ gives $3e^*w = -3m\ell$, so $e^*w = -m\ell$; since $e^*w$ maps to $\pm\tau = \pm\rho^*\ell \in H^4(K,\Z)$, we have $3 \nmid m$. Taking cup-product self-intersections on $M$ yields
+   \[
+    9\langle w,w\rangle_M = \langle 3w,3w\rangle_M = m^2 \langle e_*h, e_*h\rangle_M = m^2 \langle h, -h^2\rangle_X = -3m^2,
+   \]
+   so $3 \mid m$, contradiction. Thus the extension $0 \to H^4(\Theta,\Z) \to H^4(U,\Z) \to \Z/3 \to 0$ is **nonsplit**, and $\tau$ lifts to no torsion class in $H^4(U,\Z)$.
+
+2. *Sharpness of $g \ge 4$ in Theorem~\ref{thm:symplectic-saturation}:* Worth a one-sentence remark in Section 3 explaining that $g \ge 4$ is sharp: at $g=3$ ($n=2$), the block $U_2: \Z^2 \to \Z$ has no triangle and is surjective rather than injective, so the factor of $2$ disappears.
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c63b3704cdd4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Complete torsion-freeness of $H^*(M,\Z)$, $H^*(\Theta,\Z)$, $IH^*(\Theta,\Z)$, and $H^*(U,\Z)$ in all degrees (simplifying Theorem~\ref{thm:main-escape}):*
+   Since $\Theta$ is an ample divisor in the abelian fivefold $J$, the complement $J \setminus \Theta$ is a smooth affine fivefold and therefore has the homotopy type of a CW complex of real dimension $\le 5$. By Lefschetz duality, $H^4(J,\Theta;\Z) \cong H_6(J\setminus\Theta;\Z) = 0$ and $H^5(J,\Theta;\Z) \cong H_5(J\setminus\Theta;\Z)$ is free abelian. The pair sequence $0 \to H^4(J,\Z) \to H^4(\Theta,\Z) \to H^5(J,\Theta;\Z)$ immediately implies that $H^4(\Theta,\Z) \cong IH^4(\Theta,\Z)$ is **free abelian**. Combined with the non-splitting of $0 \to H^4(\Theta,\Z) \to H^4(U,\Z) \to \Z/3 \to 0$ proved above, $H^4(U,\Z)$ is **torsion-free**, and hence $H^4(M,\Z)$ (from $0 \to \Z e_*h \to H^4(M,\Z) \to H^4(U,\Z) \to 0$) is **torsion-free**. By Poincaré duality and universal coefficients on the smooth compact $8$-manifold $M$,
+   \[
+    \operatorname{tors} H^5(M,\Z) \cong \operatorname{tors} H_4(M,\Z) \cong \operatorname{tors} H^4(M,\Z) = 0,
+   \]
+   and similarly $\operatorname{tors} H^k(M,\Z) = 0$ for all $k$ (since $H^0, H^1, H^2, H^3, H^4$ are all free). Checking the remaining degrees via $H^5(K)=H^6(K)=0$ and split injectivity of $e_*: H^4(X,\Z) \to H^6(M,\Z)$ shows that **$H^*(M,\Z)$, $H^*(\Theta,\Z)$, $IH^*(\Theta,\Z)$, and $H^*(U,\Z)$ are completely torsion-free in every degree**. In particular, Theorem~\ref{thm:main-escape} simplifies to $E_M = H^5(M,\Z)/b^*H^5(J,\Z)$ and $H^5(M,\Z)/(b^*H^5(J,\Z) + e_*H^3(X,\Z)) \cong (\Z/2)^{10}$, with all `+\operatorname{tors}` and `/\operatorname{tors}` caveats removed.
+
+2. *Intrinsic geometric meaning of the mod-$2$ glue via the central involution $\iota: M \to M$ (plus Hodge-theoretic splitting):*
+   The involution $[-1]: J \to J$ preserves $\Theta$ and fixes $0$, acting as $-\mathrm{id}$ on $T_0 J$, so it lifts to an involution $\iota: M \to M$ whose restriction to the exceptional divisor $X = \mathbf P(C_0\Theta)$ is the **identity**. In the fibre-product coordinates $(s,\gamma) = (b_*u, e^*u) \in S \oplus H^3(X,\Z)$ of Theorem~\ref{thm:main-lattice}, $\iota^*(s,\gamma) = (-s,+\gamma)$ (since $(-1)_J$ acts as $-1$ on $H^5(J,\Z)$ and $\iota|_X = \mathrm{id}_X$). Consequently:
+   - $H^3(M,\Z)^- = b^*\bigwedge^3\Lambda$ and $H^3(M,\Z)^+ = \ker b_* \cong 2H^3(X,\Z)$, so
+     \[
+      \frac{H^3(M,\Z)}{H^3(M,\Z)^+ \oplus H^3(M,\Z)^-} \cong (\Z/2)^{10}.
+     \]
+   - Dually in degree $5$, $H^5(M,\Z)^- = b^*H^5(J,\Z)$ and $H^5(M,\Z)^+ = e_*H^3(X,\Z)$, so Theorem~\ref{thm:main-escape} is identically
+     \[
+      \frac{H^5(M,\Z)}{H^5(M,\Z)^+ \oplus H^5(M,\Z)^-} \cong (\Z/2)^{10}.
+     \]
+   - Meanwhile, the Fano endpoint construction $s_F(\gamma) = q_*\mu^*((p_*\pi^*)^{-1}(\gamma) \otimes 1)$ is well-defined on $H^3(X,\Z)$ (since $H^3(M,\Z)$ is torsion-free) and is a morphism of pure weight-$3$ integral Hodge structures! Thus \eqref{eq:main-exact} splits as an **integral Hodge structure** (stronger than "splits as abelian groups"), splits $\iota$-equivariantly over $\Z[1/2]$, and **fails to split $\iota$-equivariantly over $\Z$**—giving the exact conceptual meaning of the mod-$2$ glue that `sections/01-introduction.tex` lines 64–68 currently describes only negatively.
+
+3. *Integral short exact sequence $0 \to \IC_\Theta(\Z) \to \mathcal P \to \Z_0 \to 0$, self-contained uniseriality, and integral indecomposability of $\mathcal P$:*
+   Because $\mathcal H^0(i_0^*\mathcal P) = \Z\ell$, the canonical perverse quotient $\mathcal P \twoheadrightarrow \Z_0$ has kernel $\mathcal Q_\Z$ with $i_0^*\mathcal Q_\Z \in D^{\le -1}$, $\mathcal H^0(i_0^!\mathcal Q_\Z) = \ker(\Z h \xrightarrow{-3} \Z\ell) = 0$, and $\mathcal H^1(i_0^!\mathcal Q_\Z) = \Z^{10} \oplus \Z/3$. Hence $\mathcal Q_\Z \cong \IC_\Theta(\Z)$, giving exact sequences in $\operatorname{Perv}(\Theta,\Z)$:
+   \[
+    0 \longrightarrow \IC_\Theta(\Z) \longrightarrow \mathcal P \longrightarrow \Z_0 \longrightarrow 0,
+    \qquad
+    0 \longrightarrow \Z_0 \longrightarrow \mathcal P \longrightarrow \mathbf D(\IC_\Theta(\Z)) \longrightarrow 0,
+   \]
+   whose composite $\Z_0 \to \mathcal P \to \Z_0$ is multiplication by $-3$. Derived reduction modulo $3$ immediately gives $0 \to \IC_\Theta(\Z)\otimes^L\F_3 \to \mathcal P_3 \to \F_{3,0} \to 0$, and $\operatorname{Tor}_1^\Z(\Z/3,\F_3) = \F_3$ in $\mathcal H^0(i_0^!(\IC_\Theta(\Z)\otimes^L\F_3))$ yields $0 \to \F_{3,0} \to \IC_\Theta(\Z)\otimes^L\F_3 \to \IC_\Theta(\F_3) \to 0$. This identifies the intermediate filtration step $\mathcal Q$ in `sections/07-integral-decomposition.tex` line 109 as $\IC_\Theta(\Z)\otimes^L\F_3$ and proves uniseriality of $\mathcal P_3$ **completely self-containedly**, without depending on Cipriani's preprint. In addition, the same argument that rules out a point summand of $\mathcal P$ over $\Z$ actually proves that **$\mathcal P$ is indecomposable over $\Z$** (since $\mathcal P|_U = \Z_U[4]$ is indecomposable, any nontrivial splitting forces a point-supported summand, which freeness of stalks/costalks forces to be $\Z_0$).
+
+4. *Discriminant $\Z/3$ of the actual middle intersection lattice $IH^4(\Theta,\Z)$:*
+   Because $H^4(M,\Z)$ is unimodular (now proved torsion-free), $\Z e_*h \subset H^4(M,\Z)$ is primitive of self-intersection $-3$, and its orthogonal complement $(e_*h)^\perp = \ker(e^*: H^4(M,\Z) \to H^4(X,\Z))$ equals $IH^4(\Theta,\Z) = H^4(\Theta,\Z)$ (also directly visible from $\mathbf H^0$ of $0 \to \IC_\Theta(\Z) \to \mathcal P \to \Z_0 \to 0$), while $\langle u_4, e_*h\rangle_M = 1$ gives $H^4(M,\Z)/(IH^4(\Theta,\Z) \oplus \Z e_*h) \cong \Z/3$. By Nikulin's glueing lemma, the integral middle intersection pairing on $IH^4(\Theta,\Z)$ has **discriminant group $\Z/3$** (determinant $\pm 3$), with glue generator $u_4$. This pairs symmetrically with the $(\Z/2)^{10}$ glue in degrees $3$ and $5$.
+
+5. *General local scope of Section 7:*
+   Note in a brief remark that the local decomposition of $R\sigma_*\Z_M[2m]$ in Section 7 holds verbatim for *any* isolated ordinary $d$-tuple point of a $2m$-fold whose projectivized tangent cone is a smooth degree-$d$ hypersurface $X_d \subset \mathbf P^{2m}$ with normal bundle $\cO_{X_d}(-1)$: the outer intersection blocks are $[-1]$, the single central block is $[-d]$, $\mathcal P_p$ is uniserial of length $3$ for every prime $p \mid d$, and relative hard Lefschetz fails modulo every $p \mid d$. This sharpens the boundary between the local cone mechanism and the global Fano-surface results ($u_\gamma$ and $u_4$).
+
+6. *Conceptual proof / exact sign in Lemma~\ref{lem:pontryagin-endpoint}:*
+   The identity $\xi \star \theta^{[3]} = \pm \theta^{[2]} \wedge y(\xi)$ is a special case of the symplectic Fourier transform on a principally polarized abelian $g$-fold ($\mathcal F(a \star b) = \mathcal F(a) \wedge \mathcal F(b)$, $\mathcal F(\theta^{[r]}) = \pm \theta^{[g-r]}$), and $\operatorname{Sp}(10,\Z)$-equivariance immediately forces the sign to be global; with $\omega(y(\xi),\alpha) = \int_J \xi \wedge \alpha$, the sign is $+1$.
+
+** Genuine open questions and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c63afdb5e1b0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Image of the full degree-six Fano transfer:* As noted at `sections/01-introduction.tex` lines 186–188, only ten endpoint classes are used here. Determining the exact image (and index/cokernel) of $q_*\mu^*: H^3(F\times F,\Z) \to H^3(M,\Z)$ inside $b^*\bigwedge^3\Lambda$ is a natural follow-on problem (does it have index a power of $2$ and $3$, or surject?).
+2. *Integral cohomology of the Kummer-type quotient $M/\iota$:* Because $H^3(M,\Z)/(H^3(M,\Z)^+ \oplus H^3(M,\Z)^-) \cong (\Z/2)^{10}$, the quotient $M/\iota$ (the blow-up of $\Theta/\{\pm 1\}$ at the origin) is a natural testing ground where the $(\Z/2)^{10}$ involution glue should manifest as genuine $2$-torsion in cohomology.
+3. *Other intermediate-Jacobian theta divisors with isolated singularities:* Extending the integral lattice + modular decomposition analysis to other principally polarized fivefolds or fourfolds with known isolated theta singularities (e.g., quartic double solids, where the tangent cone is a quadric or sextic, or Prym theta divisors with ordinary double points).
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8701-7464-a3cd-c63929e69ffd
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Close the Section 7 non-splitting gap and claim global torsion-freeness + discriminant $\Z/3$:* Insert the 3-line self-intersection proof ($\langle e_*h, e_*h\rangle_M = -3$) and weak-Lefschetz torsion-freeness of $H^4(\Theta,\Z)$ into Section 7 (promoting lines 133–177 to a numbered Proposition), deduce that $H^*(M,\Z)$, $H^*(\Theta,\Z)$, $IH^*(\Theta,\Z)$, and $H^*(U,\Z)$ are torsion-free in all degrees, drop `+\operatorname{tors}` / `/\operatorname{tors}` from Theorem~\ref{thm:main-escape}, and record the discriminant $\Z/3$ of $IH^4(\Theta,\Z)$.
+2. *Add the central-involution $\iota$ interpretation and integral $\IC_\Theta(\Z)$ sequence:* State the $\iota^*$-eigenlattice interpretation of the $(\Z/2)^{10}$ glue in Theorems~\ref{thm:main-lattice} and~\ref{thm:main-escape} (together with the canonical Hodge-theoretic splitting $s_F$), and include $0 \to \IC_\Theta(\Z) \to \mathcal P \to \Z_0 \to 0$ in Section 7 so uniseriality of $\mathcal P_3$ is proved self-containedly without depending on Cipriani's unpublished preprint.
+3. *Clean up terminology, notation collisions, and polish:* Replace "middle" with "degree-three" for $H^3(M,\Z)/IH^3(\Theta,\Z)$; disambiguate $i / i_0$, $\tau / \kappa_3$, $p / \rho$, and $A,B / A_3,B_3$; fix `\im` on `sections/03-lattice.tex:15` and `Poincar\'e`; separate the proof of Proposition~\ref{prop:topological-exact} from its forward reference; and add a short mathematical conclusion.

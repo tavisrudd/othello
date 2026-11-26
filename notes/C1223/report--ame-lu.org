@@ -1,0 +1,164 @@
+#+title: Paper audit — Robust Local-Unitary Rigidity of Stabilizer AME States
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0dbd76c80b7b
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript proves that every local-unitary (LU) equivalence between two additive prime-power stabilizer \(\AME(2m,q)\) states (\(m\geq 2\), \(q=p^e\)) is automatically local Clifford (LC), extends this to a quantitative rounding theorem with explicit entry radius \(R^{\mathrm{clean}}_{n,q}=\Theta(\min\{q^{-1/2},n^{-1/2}\})\), and develops a cohesive suite of consequences: a complete minimum-support transition-map invariant, fast \(O(m^3+\log q)\) prime-field recognition, an intrinsic prime-field local endomorphism algebra (with forced nonscalar symmetry for \(n=4,6\)), factorwise transversal Clifford rigidity, SLOCC-to-LC collapse, and optimal complementary marginal verification. The mathematical core is solid, honest about its trust boundaries, and unusually clear in isolating its genuine open bottleneck (the unresolved stabilizer-character discrepancy behind the \(n^{-1/2}\) radius term). Prose quality is generally strong and calm, but the manuscript has pervasive hard-coded equation tags (`\tag{...}`), a duplicated main quantitative theorem between Sections 1 and 6, heavy symbol overloading (`H`, `\chi`, `L`, `P`, `K`), and an overlong introduction. The highest-leverage mathematical upgrades—all provable from the paper's existing machinery—are: (1) extending exact LU=LC rigidity, transversal/SLOCC rigidity, and local Clifford rounding + branch selection to odd-party \(\AME(2m+1,q)\) (\(m\geq 3\)) and general \(k\)-uniform stabilizer states with \(k\geq (n+2)/3\); (2) sharpening the quantitative cleaning constant from \(8\varepsilon\) to \(4\sqrt 2\,\varepsilon\) (and \(\approx 4.04\varepsilon\) in the rounding regime) via Hilbert--Schmidt Pythagoras; and (3) extracting the exact \(p-2\) fixed-party LU census for \(\AME(4,p)\) and extending the 4-party endomorphism theorem to arbitrary prime powers \(q=p^e\).
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0dbcc0082d45
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and structural hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0dbb1cd8f3eb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Duplicate statement of the main quantitative theorem*: `sections/01-introduction.tex` (L103–127, `thm:quantitative-rounding`) and `sections/05-quantitative-rounding.tex` (L380–407, `thm:cleaning-global-rounding`) state the exact same theorem twice under two different labels and theorem numbers, whereas `thm:lu-lc-rigidity`, `cor:transversal-clifford`, and `thm:atlas-classification` are stated once in Section 1 and proved later via `\begin{proof}[Proof of ...]`. Consolidate to a single theorem label (state once in the introduction and prove in Section 6, matching the other headline results) per `papers/style-guide.md` L199–204.
+- *Abstract drifts into a table of contents*: `main.tex` L93–101 enumerates every downstream corollary in a third dense paragraph ("The exact proof also gives... For promised stabilizer-AME check matrices... Stabilizer phases determine... Selected marginal tests give..."). Tighten paragraph 3 to 2–3 sentences naming the principal structural/algorithmic consequences (`papers/style-guide.md` L127–135).
+- *Introduction length and internal repetition*: `sections/01-introduction.tex` runs 364 lines (~5+ pages) with four theorem/corollary environments and a 90-line literature/contribution subsection (L257–344) that repeats claims already summarized in L218–241 (e.g., prime-field quadratic reduction at L226–230 and L269–271; marginal certification, stochastic conversion, and endomorphism algebra at L234–240 and L308–321). Deduplicate so each consequence is introduced once in the intro (`papers/style-guide.md` L27–28, L121–123).
+- *Section 4 scope drift*: `sections/03-exact-rigidity-atlas.tex` is titled "Minimum-support transition maps and encoder consequences", yet between transition-map recognition (L167–613) and encoder consequences (L846–914) it inserts three substantial subsections on marginal determination, marginal verification games, and stochastic conversion (L614–845). Either promote marginal verification/stochastic conversion to their own short section or retitle Section 4 so its title reflects its contents (`papers/style-guide.md` L51–53).
+- *Ambiguous antecedent and orphan paragraph in intro*: `sections/01-introduction.tex` L19 ("The theorem below uses the latter convention") follows four named relations in L14–18; replace with "Theorem~\ref{thm:lu-lc-rigidity} allows party relabelling; setting \(\pi=\mathrm{id}\) gives the fixed-label statement." Merge the two-line orphan paragraph at L37–38 ("Within the stabilizer AME class...") with L40–43.
+- *Conclusion ends on an unnumbered narrative rather than crisp open problems*: `sections/07-conclusion.tex` L13–32 recaps nearly every section rather than focusing on the conceptual bridge, and L49–59 buries the main open problem inside prose. Trim the recap and close with 2–3 concrete, actionable open problems (`papers/style-guide.md` L371–378).
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0dbab2594d37
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Pervasive hard-coded `\tag{...}` equation numbers and manual prose citations* (direct violation of `papers/style-guide.md` L205–208):
+  - `sections/01-introduction.tex`: `\tag{1.1}` (L76), `\tag{1.2}` (L109), `\tag{1.3}` (L116), `in (1.3)` (L136), `\tag{1.4}` (L245).
+  - `sections/02-geometry-ame-dictionary.tex`: `\tag{2.1}` (L30), `\tag{2.2}` (L49), `\tag{2.3}` (L57), `Equations (2.2)--(2.3)` (L64).
+  - `sections/03-exact-rigidity-atlas.tex`: `\tag{3.1}` (L24), `\tag{3.2}` (L53), `\tag{3.3}` (L123), and manual references `(2.1)`, `(2.2)`, `(2.3)`, `(3.1)`, `(3.2)`, `(3.3)` at L28, L126, L128, L142, L151, L174, L330, L392, L402, L663, L681, L710, L715, L757. Note that the same file mixes `\label{eq:...}`/`\eqref{...}` with manual `\tag{...}`!
+  - `sections/04-prime-endomorphism-algebra.tex`: `\tag{5.1}`–`\tag{5.9}` (L17, L34, L41, L51, L58, L167, L197, L215, L222) and manual refs at L65, L69, L140, L224, L239.
+  - `sections/05-quantitative-rounding.tex`: `\tag{6.1}`–`\tag{6.11}` (L53, L71, L388, L399, L404, L445, L478, L590, L626, L687, L697) and manual refs throughout (L77–80, L344, L419–690).
+  - `sections/B-endomorphism-code-structures.tex`: `\tag{A.1}` (L29).
+  - `sections/A-secondary-quantitative.tex`: `\tag{B.1}`–`\tag{B.3}` (L59, L90, L216) and manual refs at L202, L238, L249.
+  - `sections/08-verification-boundary.tex` L53: hard-coded `Appendix B` instead of `Appendix~\ref{sec:two-uniform}` (especially hazardous since `B-endomorphism-code-structures.tex` is Appendix A and `A-secondary-quantitative.tex` is Appendix B).
+  Replace every `\tag{...}` with `\begin{equation}\label{eq:...}` and every manual `(X.Y)` with `\eqref{eq:...}`.
+- *Mismatched item numbering in `prop:marginal-certification`*: `sections/03-exact-rigidity-atlas.tex` L633–659 uses `\begin{enumerate}` (rendered `1.–5.`), whereas its proof (L663, L683, L715, L717, L737) and following discussion (L757, L761) cite `(i)–(v)`. Add `[label=(\roman*)]` to the enumerate environment.
+- *Missing orientation bridge in `lem:nested-weyl-rounding`*: `sections/05-quantitative-rounding.tex` L117–118 jumps from `\max_a p_a \geq (1-\eta^2/2)^2` to "which is precisely the asserted normalized distance bound" without the one-line bridge `|c_{a_0}| \geq 1-\eta^2/2 \implies 2-2|c_{a_0}| \leq \eta^2`. Add that one line (`papers/style-guide.md` L217–221).
+- *Figure 4 notation mismatch*: `figures/04-defect-landscape.tex` L36, L38 labels the rounding threshold `\varepsilon_0^2`, whereas the text calls it `(R^{\mathrm{clean}}_{n,q})^2`. Synchronize the label (`papers/style-guide.md` L310–311).
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0db94e4bcaba
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Heavy symbol overloading* (`papers/style-guide.md` L292–294):
+  - `H` has six distinct meanings: systematic map `K_B^\phi` (`03-exact-rigidity-atlas.tex` L484), parent Hamiltonian (`03-exact-rigidity-atlas.tex` L647), Hermitian log of polar factor (`03-exact-rigidity-atlas.tex` L801), sum of local trace defects `\sum_j \eta_j` (`05-quantitative-rounding.tex` L241), exact intertwiner (`05-quantitative-rounding.tex` L506), and loop holonomy (`figures/01-operator-holonomy.tex` L53).
+  - `\chi` has four meanings: additive character (`02-geometry-ame-dictionary.tex` L4), quadratic character (`03b-fast-recognition.tex` L50), stabilizer character (`05-quantitative-rounding.tex` L172), and undefined Weyl character `\chi_w(a)` (`05-quantitative-rounding.tex` L113).
+  - `L` has three meanings: stabilizer label group, logical unitary (`01-introduction.tex` L174, `05-quantitative-rounding.tex` L47), and Hermitian generator (`A-secondary-quantitative.tex` L45).
+  - `K_B` (systematic map) vs. `K_i` (rounded Clifford) is apologized for in `tab:map-notation` (`02-geometry-ame-dictionary.tex` L75–76) rather than fixed (e.g., use `S_B` or `T_B` for the systematic map).
+  - `\mathcal S` is both the Pauli stabilizer group (`02-geometry-ame-dictionary.tex` L37) and the complementary test library (`03a-marginal-verification.tex` L12).
+- *Undefined or forward-referenced notation*:
+  - `sections/02-geometry-ame-dictionary.tex` L43 uses `W_\ell` for a multi-party label `\ell` without first writing `W_\ell = \bigotimes_{i=1}^n W_{\ell_i}`.
+  - `sections/05-quantitative-rounding.tex` L113 uses `\chi_w(a)` without defining it (`\chi_w(a) := \chi([a,w])`).
+  - `sections/05-quantitative-rounding.tex` L450 uses `h_i^{(i)}` before the site-superscript convention `H^{(j)}` is defined (in `A-secondary-quantitative.tex` L46).
+  - Both `\| \cdot \|_F` and `\| \cdot \|_{\mathrm{HS}}` are used interchangeably for the same finite-dimensional matrix norm, even in the same display (`05-quantitative-rounding.tex` L481). Standardize to one symbol.
+- *Trust-boundary completeness*: `sections/08-verification-boundary.tex` L61–79 is admirably honest about partial formalization and non-dependence of theorems on computations, but omits any repository URL, archival commit/release, or Lean toolchain version for `RelativeConicArcs.AMELU` and the "accompanying Python implementation ... recorded in the software bundle" (`papers/style-guide.md` L238–241, L254–256). Either pin an archival reference or trim the unanchored reference to the software bundle.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0db8c5c4722c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Front-matter date*: `main.tex` L65 has `\date{August 2026}`; update to the current month and year upon revision (`papers/style-guide.md` L305–307).
+- *Filler phrase*: `sections/03b-fast-recognition.tex` L58 opens with "For completeness, the required expected..." — delete "For completeness," (`papers/style-guide.md` L339).
+- *Minor readability polish*: `sections/01-introduction.tex` L122 ("Uniformly over prime powers and existing AME states") is clearer as "Uniformly over all prime powers \(q\) and all stabilizer \(\AME(n,q)\) states".
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0db77de9f88c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0db6c51a5ec0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Odd-party stabilizer \(\AME(2m+1,q)\) (\(m\geq 3\)) and general \(k\)-uniform stabilizer states with \(k\geq (n+2)/3\)* [MAJOR MISSED FINDING]:
+   The paper restricts to even party count \(n=2m\) throughout, because the \((m+1)\)-marginal axis-recovery proof (`prop:stabilizer-ame-support`) needs \(|L(A)|=q^2\) (for odd \(n=2m+1\), \(|L(A)|=q\)). However, the paper's *second* proof spine—3-region cleaning (`lem:quantitative-cleaning-commutator`) + Weyl--Fourier rounding (`lem:nested-weyl-rounding`)—does *not* use evenness at all!
+   - Take *any* \(k\)-uniform stabilizer state on \(n\) qudits (\(q=p^e\)) with \(k\geq 2\) and \(3(k-1)\geq n-1\) (equivalently \(k\geq (n+2)/3\), i.e., \(n\leq 3k-2\)).
+   - Designating any party \(i\) as the logical input yields a Pauli-compatible \([[n-1,1,\geq k]]_q\) stabilizer encoder (surjectivity onto party \(i\)'s Weyl plane uses only \(L^\perp=L\) and no 1-party stabilizer, as in `03-exact-rigidity-atlas.tex` L851–864). Every set of at most \(k-1\) physical parties is correctable because its union with party \(i\) has size \(\leq k\) and is maximally mixed.
+   - Since \(n-1\leq 3(k-1)\), the \(n-1\) physical parties partition into three correctable regions.
+   - Applying `lem:quantitative-cleaning-commutator` and `lem:nested-weyl-rounding` immediately yields, with *zero* new machinery:
+     (a) *Exact LU=LC rigidity* (`thm:lu-lc-rigidity`) for all stabilizer \(\AME(2m+1,q)\) with \(m\geq 3\) (\(n\geq 7\)), and more generally all \(k\)-uniform stabilizer states with \(n\leq 3k-2\) (e.g., non-AME \(4\)-uniform states on \(10\) qudits, \(5\)-uniform on \(13\), etc.);
+     (b) *Factorwise transversal Clifford rigidity* (`cor:transversal-clifford`) and *SLOCC=LU=LC rigidity* (`cor:stochastic-conversion`, since \(k\geq 2\) gives 2-uniformity);
+     (c) *Local Clifford rounding* (within \(8\varepsilon\), or \(4\sqrt 2\,\varepsilon\) below) and *exact branch selection* at radius \(R^{\mathrm{clean}}_{n,q}\) (since 2-uniformity gives \(\|M\psi\|^2=D^2/q\) and `lem:stabilizer-overlap-gap` holds for any \(n\)), with residual bound \(D\leq 4\pi\sqrt{qn}\,\varepsilon(U)\).
+   - Only the half-set transition-map atlas (`prop:half-set-direct-sum`) and the balanced-cut collective improvement (`prop:main-residual-stability`) genuinely require \(n=2m\) and \(k=m\). Moreover, this cleanly explains the contrast with `rem:two-uniform-not-clifford` (`RM(1,4)` has \(n=16, k=3\), far below \(k\geq (16+2)/3=6\)) and isolates \(n=5\) (`m=2`, where \(2m=4 > 3(m-1)=3\)) as the sole odd-party AME exception to the 3-region method.
+
+2. *Nearly factor-of-2 sharpening of the cleaning constant (`8\varepsilon \to 4\sqrt 2\,\varepsilon`, and \(\approx 4.04\varepsilon\) in the rounding regime)*:
+   In `lem:quantitative-cleaning-commutator` (`05-quantitative-rounding.tex` L74–78), \(M:=[[L,P],Q]\) is unitary (\(\|M\|_2=1\)) and \(\|M-cI\|_2\leq d:=4\varepsilon\). Writing \(c_*=q^{-1}\Tr(M)=\langle I,M\rangle_2\), Hilbert--Schmidt Pythagoras gives \(1-|c_*|^2 = \|M-c_*I\|_2^2 \leq \|M-cI\|_2^2 \leq d^2\). Hence for \(d\leq 1\), \(|c_*|\geq\sqrt{1-d^2}\), and
+   \[
+     \min_{|z|=1}\|M-zI\|_2^2 = 2(1-|c_*|) \leq \frac{2d^2}{1+\sqrt{1-d^2}} \leq 2d^2 = 32\varepsilon^2.
+   \]
+   Since \(\min_{|z|=1}\|M-zI\|_2\leq\sqrt 2\) holds trivially for \(d>1\), this gives \(\min_{|z|=1}\|[[L,P],Q]-zI\|_2 \leq 4\sqrt 2\,\varepsilon\) unconditionally (with no \(c=0\) case split), and \(\leq 4.04\,\varepsilon\) whenever \(4\varepsilon\leq 1/4\) (which holds throughout the rounding theorem). Propagating this 3-line improvement:
+   - nearly doubles \(R^{\mathrm{clean}}_{n,q}\) (from \(\min\{\frac1{4\sqrt{2q}},\frac1{8\pi\sqrt n}\}\) to \(\approx\min\{\frac1{2\sqrt{2q}},\frac1{4\pi\sqrt n}\}\));
+   - nearly doubles \(R^{\mathrm{trans}}\) (from \(\sqrt 2/68\) to \(\approx\sqrt 2/36\));
+   - cuts the local rounding error in `thm:quantitative-rounding` and `cor:logical-clifford-rounding` from \(8\varepsilon\) to \(4\sqrt 2\,\varepsilon\) (or \(4.04\varepsilon\));
+   - quadruples \(\gamma_*\) and reduces the required copy count \(N\) in `cor:marginal-certified-rounding` by a factor of \(\approx 4\).
+
+3. *Exact census of \(\AME(4,p)\) and extension of 4-party `thm:low-party-endomorphisms` to arbitrary prime powers \(q=p^e\)*:
+   The proof of `thm:low-party-endomorphisms` (`04-prime-endomorphism-algebra.tex` L177–190) already yields two stronger results in a few lines:
+   - *Prime \(q=p\), \(m=2\)*: From \(N=\bigl(\begin{smallmatrix}I&I\\I&\lambda I\end{smallmatrix}\bigr)\) with \(\lambda=-r_0/r_1\in\F_p\setminus\{0,1\}\), the four block determinants are uniquely fixed by \(\lambda\) (\(\det G_{00}=\det G_{11}=\lambda/(1-\lambda)\), \(\det G_{10}=\det G_{01}=1/(\lambda-1)\)), and conversely every \(\lambda\in\F_p\setminus\{0,1\}\) is realized by \(r_1=1, r_0=-\lambda, s_0=\lambda-1, s_1=\lambda(1-\lambda)\). Thus there are *exactly \(p-2\) fixed-party LU equivalence classes* of stabilizer \(\AME(4,p)\) states (recovering non-existence at \(p=2\) and uniqueness at \(p=3\)), and party permutations \(S_4\) act via the classical cross-ratio \(S_3\)-action on \(\F_p\setminus\{0,1\}\).
+   - *Arbitrary prime power \(q=p^e\), \(m=2\)*: With \(N=\bigl(\begin{smallmatrix}I&I\\I&A\end{smallmatrix}\bigr)\) and transported alternating forms \(J_0,J_1,K_0,K_1\), the anti-symplectic equations give \(J_0=-J_1A\), \(A^{\mathsf T}J_1=J_1A\) (\(A\) is \(J_1\)-self-adjoint, so every invariant factor has even multiplicity), \(K_0=-J_1(I-A)\), and \(K_1=J_1(A-A^2)\). Every \(T\in\operatorname{Sp}(P_b,J_1)\cap\operatorname{Cent}(A)\) therefore preserves *all four* symplectic forms automatically! Consequently, for every prime power \(q=p^e\):
+     (a) \(\operatorname{Aut}_{\mathrm{tr}}(\psi)=\operatorname{Sp}(P_b,J_1)\cap\operatorname{Cent}(A)\) (contrasting `04-prime-endomorphism-algebra.tex` L67–68, no extra symplectic constraints at the other three parties survive at \(m=2\));
+     (b) \(|\operatorname{Aut}_{\mathrm{tr}}(\psi)|\geq |\operatorname{SL}_2(p)|=p(p^2-1)\) is always large (in particular, for the \(\F_9\) example in `03-exact-rigidity-atlas.tex` L601–612, \(A=2I_4\) is scalar, so \(\operatorname{Aut}_{\mathrm{tr}}(\psi)=\operatorname{Sp}_4(\F_3)\) of order \(51{,}840\), not just the Frobenius element);
+     (c) fixed-party LU classes of stabilizer \(\AME(4,p^e)\) states are in bijection with congruence classes of pairs \((J_0,J_1)\) of nondegenerate alternating \(2e\times 2e\) matrices over \(\F_p\) with \(J_0+J_1\) nondegenerate.
+
+4. *Sharpening `prop:main-residual-stability` to approach the Fisher constant*:
+   In `05-quantitative-rounding.tex` L294, replacing \((x-y)^2\geq x^2/2-y^2\) with \((x-y)^2\geq (1-\alpha)x^2-(\alpha^{-1}-1)y^2\) improves the constant \(5/16\) (weakened to \(1/4\)) and shows that as \(H\to 0\), \(\varepsilon(U)^2\geq (1-O(H))H\) for \(m\geq 3\) and \((1-O(\sqrt H))H\) for \(m=2\), recovering the sharp Fisher-metric constant \(1\) of Appendix B (`thm:two-uniform-stability`) *without* its \(\sum\|h_j\|_{\mathrm{op}}\leq 1/2\) hypothesis.
+
+5. *Promoting 2-uniform SLOCC-to-LU factorwise unitarity*:
+   The proof of `cor:stochastic-conversion` (`03-exact-rigidity-atlas.tex` L794–824) proves that every invertible product operator between two \(2\)-uniform states is proportional to a product unitary, as noted in L841–842. Promoting this to a standalone proposition in Appendix B (beside `thm:two-uniform-discrete`) makes the stabilizer-independent layer cleaner and more citable.
+
+** (ii) Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0db5a2efd848
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fast prime-power (\(q=p^e, e>1\)) recognition*:
+   In `cor:finite-recognition`, the prime-power bound still enumerates all \(|\operatorname{Sp}_{2e}(\F_p)|\approx p^{2e^2+e}\) base frames, whereas the fundamental-cycle intertwining equations \(AQ^G_{ij}=Q^H_{ij}A\) are still linear over \(\F_p\) in \(4e^2\) variables, followed by \(2m\) alternating-form isometry equations \(A^{\mathsf T}J_k^\phi A=J_k^\psi\) on the solution subspace \(W\subseteq M_{2e}(\F_p)\). Using module-isometry algorithms (Brooksbank--Wilson) on \(W\) should yield polynomial-time recognition in \(m, e, \log p\) for odd \(p\), at least for small \(\dim W\) or \(m=2\).
+2. *Occurrence census of the five prime-field endomorphism types*:
+   Table 2 (`04-prime-endomorphism-algebra.tex`) classifies possible \(\mathcal E_L\) without determining which types occur at each \((m,q)\). In particular:
+   - Ground the \(\F_{q^2}\) row with the 6-qubit hexacode \(\AME(6,2)\) (\(\mathcal E_L\cong\F_4\), \(|\operatorname{Aut}_{\mathrm{tr}}|=3\), \(|\Gamma_\psi|=192\)).
+   - Determine whether the dual-number type \(\F_q[\epsilon]/(\epsilon^2)\) is realized for any \(m\geq 3\) (isotropy reduces it to a weighted self-dual MDS code over \(\F_q\) plus a linear first-order deformation cocycle) and whether the scalar type \(\F_q I\) already occurs at \(m=4\) (8 parties).
+3. *Removing the \(n^{-1/2}\) factor from \(R^{\mathrm{clean}}_{n,q}\)*:
+   As cleanly isolated in Section 6 (L670–682) and Section 7 (L49–59), obtaining a party-count-independent global entry radius requires bounding the stabilizer-character (product-Pauli) discrepancy \(v\bmod L\) of `prop:robust-linear-atlas`—or constructing a family of approximate product symmetries at defect \(\varepsilon=\Theta(n^{-1/2})\) that jump to a different stabilizer-character branch.
+4. *Sharpness of \(R_{\mathrm{opt}}(\psi)\) in the superlinear regime \(n/q\to\infty\)*:
+   `rem:radius-sandwich` matches upper and lower bounds whenever \(n\leq Cq\), leaving open the regime \(q\ll n\leq 2(q^2-1)\) (where non-Reed--Solomon stabilizer AME states, if they exist in growing families, could separate \(q^{-1/2}\) from \(n^{-1/2}\)).
+
+** (iii) Subtle technical gaps, edge cases, and precision fixes
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0db48cf3eeb7
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Inner-product slip in `lem:diagonal-axes`* (`03-exact-rigidity-atlas.tex` L18–43): The lemma states the conclusion for "a product of invertible linear maps" (not necessarily unitary), yet L40–41 invokes "The inner products identify the recovered dual axes with the coordinate axes in the first factor." A non-unitary invertible map \(A_1\) does not intertwine the Riesz isomorphism. Fix: drop the inner-product assumption completely; `A_1^*` permutes the dual basis axes \(\{\mathbb C e_{1j}^*\}\), and a linear map whose dual is monomial in the dual basis is immediately monomial in the primal basis.
+- *Undefined `\chi_w(a)` in `lem:nested-weyl-rounding`* (`05-quantitative-rounding.tex` L113): Define `\chi_w(a)=\chi([a,w])` explicitly (and use a distinct symbol from the additive/quadratic/stabilizer characters) and add the one-line derivation of `\min_{|z|=1}\|A-zW_{a_0}\|_2\leq\eta` from `|c_{a_0}|\geq 1-\eta^2/2`.
+- *One-clause compression in `prop:weighted-marginal-tests`* (`C-marginal-verification.tex` L58–61): The jump from passing the \(m-1\) heaviest of \(t\) positive weights to "rejection probability is at most \(1-(m-1)/t\)" is valid because the \(m-1\) heaviest weights sum to at least \((m-1)/t\), but stating that one clause explicitly prevents a referee from thinking uniform weights were assumed.
+- *Forward-referenced and unstated notation*: Define `W_\ell=\bigotimes_{i=1}^n W_{\ell_i}` in `02-geometry-ame-dictionary.tex` L43 and the site-superscript convention `h_i^{(i)}` before `05-quantitative-rounding.tex` L450.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-86e8-7009-a39e-0db32a6e52e4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade the cleaning constant (`8\varepsilon \to 4\sqrt 2\,\varepsilon`) and add the odd-party / \(k\)-uniform (\(k\geq (n+2)/3\)) rigidity theorem*: Both are short, self-contained additions using the existing cleaning + Fourier proof, and together they significantly broaden the paper's headline scope (capturing all \(\AME(2m+1,q)\) for \(m\geq 3\) and non-AME \(k\)-uniform states) while doubling the quantitative radii and cutting verification copy counts by ~4x.
+2. *Add the \(\AME(4,p)\) exact census (`p-2` classes) and the prime-power \(q=p^e\) 4-party endomorphism theorem*: Directly strengthens Section 5 (`thm:low-party-endomorphisms`) in ~15 lines using the same \(2\times 2\) block normalization already in the proof, and illuminates the paper's own \(\F_9\) example (`\operatorname{Aut}_{\mathrm{tr}}=\operatorname{Sp}_4(\F_3)`).
+3. *Mechanical & structural cleanup pass*: Replace all hard-coded `\tag{...}` and manual `(X.Y)` references with `\label`/`\eqref`, merge the duplicate `thm:quantitative-rounding`/`thm:cleaning-global-rounding`, fix the `lem:diagonal-axes` inner-product slip and undefined `\chi_w(a)`, disambiguate overloaded symbols (`H`, `\chi`, `K_B`/`K_i`), and tighten the abstract/introduction.

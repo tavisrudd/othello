@@ -1,0 +1,163 @@
+#+title: Paper audit — One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d4cb4192fac
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript proves that for every smooth complex Fano threefold $X$ of Picard rank one—and in particular every smooth cubic threefold—$X\times\PP^1$ is rational if and only if $X$ is rational (Theorems~\ref{thm:every-cubic} and~\ref{thm:fano-one-step-classification}), and that for the nine irrational families $\mathcal F$, birationality of $X\times\PP^1$ and $Y\times\PP^1$ forces an isomorphism $H^3(X,\Q)\cong H^3(Y,\Q)$ of rational Hodge structures (Theorem~\ref{thm:hodge-conservation}). The proofs are conceptually sharp and the prose is already well above average: calm, free of chatbot register, structured with explicit two-track reading guides, and unusually honest about trust boundaries. The main expositional weaknesses are localized verbatim duplication across Sections~3, 5, 6, and Appendix~A, a few minor notation/sign bridges left implicit, and the absence of a mathematical conclusion. Mathematically, the highest-leverage upgrades are (1) unifying the rank-2 and rank-3 cyclic persistence lemmas into a single 6-line arbitrary-rank-$r$ theorem, (2) extracting the nearly complete cross-family birational separation of $X\times\PP^1$ across all nine families in $\mathcal F$ (already implied by the paper's invariants, leaving only $(d=3,g=8)$ and $(d=2,g=6)$), and (3) proving $\tr(R)=-1$ universally from pairing horizontality.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d4b7a8457cb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and structural hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d4aaf37559c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Unused-then-redefined symbol $\mathcal F$ and theorem count mismatch* (`sections/01-introduction.tex:49–58`, `sections/05-fano-classification.tex:75`):
+  Line~50 introduces Theorem~\ref{thm:hodge-conservation} as ``A second result'' even though it is the third theorem in the introduction (after Theorems~\ref{thm:every-cubic} and~\ref{thm:fano-one-step-classification}). Line~52 defines ``denoted by $\mathcal F$'', but Theorem~\ref{thm:hodge-conservation} immediately re-lists the nine families instead of using $\mathcal F$, and `sections/05-fano-classification.tex:75` defines $\mathcal F$ a second time. Use $\mathcal F$ once in the introduction (e.g., right before Theorem~\ref{thm:hodge-conservation}) or defer its definition to Section~\ref{sec:fano-classification}.
+- *Interleaved mechanism and literature paragraphs* (`sections/01-introduction.tex:102–154`):
+  The introduction describes the cubic count (without naming $I_{\mathrm{exp}}$) in lines~102–115, switches to literature (lines~117–137), and then introduces $I_{\mathrm{lat}}$ by name (line~140) and the rank-three odd-dimension count (without naming $O_3$, lines~142–144) interleaved with `CaiQuartic`, `IritaniHodge`, `AtomsSymbols`, and `VerraPartners`. Per `papers/style-guide.md` (Default opening sequence), group the plain-language explanation of all three invariants ($I_{\mathrm{exp}}$, $I_{\mathrm{lat}}$, $O_3$) and the Hodge refinement $\mathcal H_G$ together before the literature comparison.
+- *Missing mathematical conclusion* (`cubic_stabilization_m1.tex:74–81`, `sections/11-arithmetic-partners.tex:35–36`):
+  The main body stops after the 30-line Section~\ref{sec:torelli}, and the manuscript ends on a two-sentence disclaimer at the end of Appendix~\ref{sec:arithmetic-partners} followed by the AI disclosure. Per `papers/style-guide.md` (``End mathematically, not administratively''), add a brief concluding section after Section~\ref{sec:torelli} (or pull the ``Limits of the construction'' material from `sections/04-motivic.tex:241–270` together with 2–3 concrete open problems: the $(d=2,g=6)$ cross-family question, higher-rank logarithmic filtrations, and obstructions after two stabilizations).
+- *Role of Section~6 (`sections/03-applications.tex:4–5`, `45–63`) and Appendix~C (`sections/05-cubic-check.tex:1–5`)*:
+  Both Theorem~\ref{thm:index-two-classification} and Corollary~\ref{cor:v14-one-step} are special cases of Theorem~\ref{thm:fano-one-step-classification}. State explicitly in `sections/03-applications.tex:4–5` why Corollary~\ref{cor:v14-one-step} is included (it gives an independent proof from the cubic alone via Kuznetsov's flop, without the genus-8 matrix in Appendix~\ref{sec:fano-data}). Likewise, add one sentence at the start of Appendix~C (`sections/05-cubic-check.tex:1–5`) explaining that it is retained to match the split-basis gauge in the Lean formalization (`cubicSmallEven_blockReduction`) in addition to cross-checking Proposition~\ref{prop:universal-rank-two-residue}.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d49c0b19509
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Verbatim duplication of four proof blocks* (`papers/style-guide.md:48–50, 121–123`):
+  1. The Vandermonde injectivity proof for faithful center base change is written out in full twice: `sections/03-blowup-centers.tex:120–167` (Lemma~\ref{lem:faithful-center-base-change}) and `sections/06-hodge-conservation.tex:86–126` (Lemma~\ref{lem:hodge-fixed-comparison}). Factor out one lemma over an arbitrary sub-family of nondivisor coordinates that retains $\operatorname{NS}(Z)$, and invoke it in both places.
+  2. The $b_2=1$ surface vanishing argument (``a nonzero holomorphic one-form $\alpha$ would give a nonzero [real] class $[i\alpha\wedge\bar\alpha]$ of square zero'') is repeated almost word-for-word in `sections/05-fano-classification.tex:61–65` and `sections/06-hodge-conservation.tex:190–193`. Extract it as a 4-line lemma or cite Lemma~\ref{lem:odd-selector} directly in Proposition~\ref{prop:hodge-operations}.
+  3. The resultant argument separating unit-shifted spectra appears four times (`sections/03-blowup-centers.tex:198–200`, `sections/06-hodge-conservation.tex:137–140`, `sections/09-general-operations.tex:78–80`, `95–96`). State it once and refer back.
+  4. The blowup formula for $I_{\mathrm{exp}}, I_{\mathrm{lat}}$ is proved in Proposition~\ref{prop:numerical-blowup} (`sections/03-blowup-centers.tex:185–208`) and re-proved in Proposition~\ref{prop:intrinsic-count-formulas} (`sections/09-general-operations.tex:90–102`). In Appendix~\ref{sec:general-operations}, cite Proposition~\ref{prop:numerical-blowup} for the blowup half and prove only the projective-bundle half.
+- *Forward dependency inside Section~3* (`sections/03-blowup-centers.tex:241–242` vs. `273–283`):
+  In the proof of Lemma~\ref{lem:ruled-product} (line~242), the text quotes ``whose curve factor has modified residue $\kappa E_{21}-\tfrac12 I$'' before the curve calculation is performed 35 lines later in Proposition~\ref{prop:atomic-lowdim} (lines~273–283). Place the short curve calculation before Lemma~\ref{lem:ruled-product} (or add an explicit forward reference).
+- *Implicit sign identification $D_X = -\mu_X$* (`sections/02-qdm-marker.tex:38–46` vs. `sections/04-cubic-proof.tex:19, 96–99`):
+  Section~2 defines $\mu_Y|_{H^k(Y)} = (k-n)/2$ and writes $z^2\partial_z y = ((E_Y\star_t) - z\mu_Y)y$, while Section~4 writes $z^2\partial_z y = (U_X + z D_X)y$ with $D_X = \tfrac12\diag(3,1,-1,-3)$. State explicitly in `sections/04-cubic-proof.tex:96` that $D_X = -\mu_X$ so a reader does not have to pause to check the sign flip.
+- *Implicit bridge from reduced ring to formal bulk germ* (`sections/04-cubic-proof.tex:120–127`, `150–154`):
+  Add one explicit sentence noting that in $R_{Y,\mathrm{src}}^{\mathrm{red}} = \C[[X_d,\sigma']]_{\mathrm{gr}}[\sigma^0]$, the divisor coordinates are already absorbed into the Novikov variables $X_d = Q^d e^{\sigma^{(2)}\cdot d}$, so $R_{Y,\mathrm{src}}^{\mathrm{red}}$ embeds into the formal bulk germ $F[[\sigma',\sigma^0]]$ over the generic Novikov field $F$, with $\sigma'=\sigma^0=0$ recovering the small quantum connection. This bridges Lemma~\ref{lem:cyclic-primary-persistence} directly to $K_Y = \operatorname{Frac}(R_{Y,\mathrm{src}}^{\mathrm{red}})$.
+- *Implicit bridge in constant-field proof* (`sections/04-motivic.tex:35–43`):
+  In Lemma~\ref{lem:constant-residue-spectrum}, note explicitly that $\partial_{\sigma'_i}(f/g)=0$ implies $(\sigma'_i\partial_{\sigma'_i})(f/g)=0$ (justifying simultaneous exponential rescaling of nondivisor variables as well as $X_d$), and that comparing the $x^c$ coefficient of $f(e^t x)g(x)=f(x)g(e^t x)$ equates $\sum_{a+b=c} f_a g_b \chi_a$ with $\sum_{a+b=c} f_a g_b \chi_b$, whose $\chi_a$-coefficients immediately give $f_a g_b = g_a f_b$.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d4881f4dacd
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Dangling forward definition of $K_Y$* (`sections/02-qdm-marker.tex:26–28`):
+  $K_Y$ is defined by pointing forward to Section~\ref{sec:blowup-centers}. Add a one-clause gloss (``generated by $X_d=Q^d e^{\sigma^{(2)}\cdot d}$ and the nondivisor even bulk coordinates'') at first use.
+- *Overloaded ambient variety symbol ($Y$ vs. $T$) and parameter $a$*:
+  The ambient variety is $Y$ in Sections~2–3 and Appendices~A–B, but $T$ in Lemma~\ref{lem:special-projective-line} (`sections/04-cubic-proof.tex:131`), Section~5 (`sections/05-fano-classification.tex:29,39`), and Section~6 (`sections/06-hodge-conservation.tex:35,68`). Pick one convention (or explain the switch when $X,Y$ are reserved for the two threefolds in Theorem~\ref{thm:hodge-conservation}). Also, in `sections/03-blowup-centers.tex:220`, $\kappa = 2-2g$ and $a$ is a bulk coordinate, whereas 55 lines later (`sections/03-blowup-centers.tex:275`), $a = 2-2g$; use $\kappa = 2-2g$ in both places.
+- *Swapped modification frame convention in curve calculation* (`sections/03-blowup-centers.tex:277–281` vs. `sections/02-qdm-marker.tex:113–117`):
+  Section~2 uses $L=\langle e_1\rangle$, $N=\nu E_{12}$, $S=\diag(1,z)$, while the curve calculation uses basis $(1,p)$, giving $L=\langle e_2\rangle$, $N=aE_{21}$, $S=\diag(z,1)$. Add a brief parenthetical ``(here $L=\langle p\rangle$, so the modification is $\diag(z,1)$)'' so the swap is visibly intentional.
+- *Verification and formalization trust boundary* (`sections/10-fano-data.tex:133–149`):
+  This subsection is already very strong. To fully satisfy `papers/style-guide.md:235–257`, add (i) a one-sentence mention of the exact-computation bundle and partial Lean formalization in the introduction, and (ii) the Lean toolchain version and axiom/admitted-declaration summary directly in `sections/10-fano-data.tex:144–149` rather than solely deferring to the repository README.
+- *Cross-paper / programme-paper compliance* (`sections/01-introduction.tex:82–85`):
+  The manuscript properly maintains standalone title-page identity and cites the companion paper \cite{RuddSharpness} by its own title. If it is intended to carry explicit placement within the cubic-stabilization cluster, add an unnumbered coda after the mathematical conclusion per `papers/style-guide.md:175–183`.
+
+** Sentence-level and mechanical polish
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d47c756b409
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- `sections/06-hodge-conservation.tex:183`: Typo ``Propositions~\ref{prop:atomic-lowdim} and Lemma~\ref{lem:odd-selector}'' $\to$ ``Proposition~\ref{prop:atomic-lowdim} and Lemma~\ref{lem:odd-selector}''.
+- `sections/05-cubic-check.tex:1`: Add `\label{sec:cubic-check}` for consistency with all other section headers.
+- `cubic_stabilization_m1.tex:99–300`: The bibliography is not in alphabetical order (`InterpretationsSpectra`, `AtomsSymbols`, `VerraPartners` appear before `AKMW`, and `Behrend` through `NarasimhanNori` are appended at the end). Also, `\begingroup\raggedright` at line~273 wraps the final 10 entries while earlier entries are justified; apply uniform formatting and alphabetical ordering.
+- `cubic_stabilization_m1.tex:40`: `\date{September 2026}` should be updated to the current month and year upon revision per `papers/style-guide.md:305–307`.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d46fde15393
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d457775f197
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Unified arbitrary-rank cyclic persistence theorem (replaces Lemmas~\ref{lem:cyclic-primary-persistence} and~\ref{lem:triple-primary-persistence})*:
+   The trace-power recursion in `sections/02-qdm-marker.tex:225–247` is not special to rank 3; it works for *every* rank $r\ge 2$ in 6 lines:
+   - Over the formal bulk germ $\mathcal O$, Nakayama's lemma preserves a cyclic basis $v,Nv,\dots,N^{r-1}v$, so any commuting $C_\partial$ is a polynomial $C_\partial = \sum_{k=0}^{r-1} a_k N^k$.
+   - Writing $p_j = \tr(N^j)$ ($p_1 = 0$), flatness at $z^{-1}$ gives $\partial N = -C_\partial + [C_{\partial,0}, N] + [C_\partial, A_0]$. Since $N^{j-1}$ commutes with $N$ and $C_\partial$, taking $\tr(N^{j-1}\cdot)$ kills both commutators and yields $\partial p_j = -j \sum_{k=0}^{r-1} a_k p_{j+k-1}$ for all $j\ge 1$.
+   - Let $I = (p_2,\dots,p_r)\subset \mathcal O$. From $\tr C_\partial = 0$ we get $r a_0 = -\sum_{k=2}^{r-1} a_k p_k \in I$. By Cayley--Hamilton and Newton's identities in characteristic zero, every $p_m$ ($m\ge r$) lies in $I$. Hence $\partial(I)\subset I$ for every bulk derivation $\partial$.
+   - Since $N$ is nilpotent at the closed point, $I\subset\mathfrak m$; minimal-degree descent in characteristic zero forces $I=0$, so $N^r=0$ and (by cyclicity) $N^{r-1}\ne 0$.
+   This simultaneously shortens Section~2, removes the separate rank-2/rank-3 split, and provides a general persistence tool for higher-rank blocks.
+
+2. *Nearly complete cross-family birational separation of $X\times\PP^1$ across $\mathcal F$*:
+   The paper notes in `sections/04-motivic.tex:75–83` that $\mathfrak S_{\mathrm{lat}}$ separates index-two degrees $1,2,3$ from each other, but misses the full cross-family statement across all nine families in $\mathcal F$ that is *already proved* by its invariants! Combining $(\mathfrak S_{\mathrm{lat}}, O_3)$ (purely numerical, Part~1 + Appendix~B) partitions the nine families of $\mathcal F$ into seven birationally distinct classes of fourfolds $X\times\PP^1$:
+   - $g=2,3,4,5$ have $I_{\mathrm{lat}}=0$ and distinct $O_3(X\times\PP^1) = 208, 120, 80, 56$;
+   - $d=1$ has $\mathfrak S_{\mathrm{lat}}(X\times\PP^1) = 2 e_{16/9}$;
+   - $\{d=3, g=8\}$ have $\mathfrak S_{\mathrm{lat}}(X\times\PP^1) = 2 e_{4/9}$ (and indeed every $V_{14}\times\PP^1$ *is* birational to $X_3\times\PP^1$ via Kuznetsov's flop!);
+   - $\{d=2, g=6\}$ have $\mathfrak S_{\mathrm{lat}}(X\times\PP^1) = 2 e_1$ (and both have $h^{2,1}=10$, though Theorem~\ref{thm:hodge-conservation} still separates a very general $V_{10}\times\PP^1$ from every quartic double solid $V_2\times\PP^1$ by moduli dimension $22 > 19$ of their intermediate Jacobians).
+   Promoting this to a corollary in Section~\ref{sec:fano-classification} or Section~\ref{sec:torelli} is completely free and substantially elevates the classification's headline impact.
+
+3. *Conceptual explanation of $\delta^\sharp(V_{14}) = 4/9$ without computing the genus-8 matrix*:
+   Because Kuznetsov's flop gives $V_{14}\times\PP^1 \sim_{\mathrm{bir}} X_3\times\PP^1$, birational invariance of $\mathfrak S_{\mathrm{lat}}$ in dimension four (`prop:intrinsic-spectrum-formulas` + `prop:atomic-lowdim`) immediately forces $2\mathfrak S_{\mathrm{lat}}(V_{14}) = 2 e_{4/9}$, hence $\mathfrak S_{\mathrm{lat}}(V_{14}) = e_{4/9}$ purely geometrically from the cubic calculation. Noting this explains the coincidence in Proposition~\ref{prop:fano-endpoints} (`d=3` and `g=8` both having $\delta^\sharp = 4/9$).
+
+4. *Universal trace identity $\tr(R) = -1$ from pairing horizontality*:
+   In every single rank-two residue computed in the paper ($R_{a,b}$, $R_X$, $R_{48,160}$, and the curve residue $\kappa E_{21}-\tfrac12 I$), one has $\tr(R) = -1$ identically. This is not an accident: multiplying the constant-term horizontality equation $A_0^T P_0 + P_0 A_0 + N^T P_1 - P_1 N = 0$ (`sections/02-qdm-marker.tex:156`) on the left by $P_0^{-1}$ and taking traces, using $P_0^{-1} N^T = N P_0^{-1}$, gives $2\tr(A_0) = 0$, so $\tr(A_0) = 0$ universally on every eligible rank-two block. Elementary modification subtracts $1$, yielding $\tr(R) = -1$ and $\delta^\sharp = 1 - 4\det R$ universally (so the two residue eigenvalues always satisfy $\rho_1 + \rho_2 = -1$). Recording this 3-line corollary in Lemma~\ref{lem:A0preserve} locks down a visible unexplained degree of freedom.
+
+5. *Remove the artificial $T\in\mathcal F$ restriction in Lemma~\ref{lem:special-projective-line} and upgrade Corollary~\ref{cor:threefold-marker}*:
+   - Lemma~\ref{lem:special-projective-line} (`sections/04-cubic-proof.tex:131`) restricts $T$ to $\mathcal F$, even though its proof uses *only* the stated small-quantum spectral hypothesis on $T$ (valid for any smooth projective variety). Dropping ``of the nine families $\mathcal F$'' makes the lemma strictly more general and removes a forward dependency.
+   - Corollary~\ref{cor:threefold-marker} (`sections/09-general-operations.tex:190–198`) is currently buried in Appendix~A and only states $I_{\mathrm{lat}}(Y) > 0 \implies Y\times\PP^1$ irrational. Adding ``or $O_3(Y) > 0$'' (with identical proof via Lemma~\ref{lem:odd-selector}) and moving it to Part~1 gives a clean general criterion for arbitrary smooth projective threefolds (including higher Picard rank).
+
+6. *Broaden Corollary~\ref{cor:bounded-degree-partners} to intermediate Jacobians across all of $\mathcal F$*:
+   The proof of Corollary~\ref{cor:bounded-degree-partners} (`sections/11-arithmetic-partners.tex:11–34`) uses cubic Torelli only in the final sentence. Without Torelli (using arithmetic intermediate Jacobians of Achter--Casalaina-Martin--Vial for any $X\in\mathcal F$), the exact same proof gives finiteness of geometric isomorphism classes of principally polarized intermediate Jacobians $J(Y)_{\overline K}$ for all nine families in $\mathcal F$, and finiteness of geometric isomorphism classes of $Y$ whenever finite-fiber Torelli holds.
+
+7. *Sharper no-go remark in `sections/04-motivic.tex:173–180`*:
+   The no-go argument blowing up $X\times\PP^2$ along $X\times\{p\}$ assumes cancellation in the target abelian group $A$. For any $n$-fold $X$ embedding into $\PP^{n+2}$ (such as a cubic threefold $X\subset\PP^4\subset\PP^5$), blowing up $\PP^{n+2}$ along $X$ gives $J(\PP^{n+2}) + J(X) = J(\PP^{n+2})$, which forces $J(X) = 0$ even for a *non-cancellative* commutative monoid $A$ whenever $J(\PP^{n+2}) = 0$.
+
+** (ii) Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d441bc02aa6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Cross-family birationality between special quartic double solids ($d=2$) and special Gushel--Mukai threefolds ($g=6$)*:
+   These are the only two distinct families in $\mathcal F$ not separated by $(\mathfrak S_{\mathrm{lat}}, O_3)$ (both have $\delta^\sharp = 1$ and $h^{2,1}=10$). Theorem~\ref{thm:hodge-conservation} reduces $V_2\times\PP^1 \sim_{\mathrm{bir}} V_{10}\times\PP^1$ to $H^3(V_2,\Q)\cong H^3(V_{10},\Q)$ (isogeny of intermediate Jacobians). Are there special pairs $(V_2, V_{10})$ with birational first stabilizations, or is there an integral/polarized obstruction?
+2. *Higher-rank logarithmic modifications on genera $2,3,4,5$*:
+   `sections/04-motivic.tex:249–268` shows that pairing horizontality alone does not preserve the kernel flag in rank~3. Does the actual geometric QDM of the four rank-3 families ($g=2,3,4,5$) satisfy the filtration condition $(A_k)_{ij}=0$ for $i-j>k$ anyway, and if so, do the resulting rank-3 modified residues separate $g=2,3,4,5$ using even cohomology alone?
+3. *Generic Torelli scope across $\mathcal F$*:
+   Corollary~\ref{cor:generic-cancellation} applies Voisin's rational generic Torelli theorem to cubics ($d=3$) and quartics ($g=3$). Determining which of the remaining families ($d=1,2$ and $g=2,4,5$) admit rational generic Torelli would immediately extend Corollary~\ref{cor:generic-cancellation} to them (while noting that $g=6$ and $g=8$ have positive-dimensional period-map fibers).
+4. *Higher-Picard-rank Fano threefolds*:
+   With the upgraded general threefold criterion ($I_{\mathrm{lat}}(Y)>0$ or $O_3(Y)>0$), the remaining 88 deformation families of smooth Fano threefolds of Picard rank $\ge 2$ become a natural target for one-stabilization irrationality and Hodge conservation.
+
+** (iii) Subtle technical gaps, edge cases, or overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d43f2ddcc21
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+No mathematical errors or false claims were found. Three minor technical bridges should be tightened so a strict referee cannot object:
+
+- *Scalar-centering preservation of the simple $z$-pole* (`sections/02-qdm-marker.tex:186–196`):
+  Lemma~\ref{lem:cyclic-primary-persistence} assumes ``its scalar-centered base equations have at most a simple $z$-pole'' and writes ``here the base equation has been scalar-centered'' in the proof. State explicitly in one sentence that for any QDM, regular block-splitting $G=I+O(z)$ preserves the simple $z$-pole of $\nabla_\partial$, and scalar-centering by $\lambda = \frac{1}{r}\tr(U|_{\text{cluster}})$ (via $\tilde y = e^{\lambda/z} y$) shifts the base matrix by $z^{-1}(\partial\lambda)I$, which simultaneously preserves the simple $z$-pole and makes $\tr N = \tr C_\partial = 0$.
+- *Reduced ring vs. formal bulk germ* (`sections/04-cubic-proof.tex:120–127`, `150–154`):
+  As noted above, explicitly state that absorbing divisor coordinates into $X_d$ embeds $R_{Y,\mathrm{src}}^{\mathrm{red}}$ into $F[[\sigma',\sigma^0]]$, so formal-germ persistence in $(\sigma',\sigma^0)$ determines the generic block over $K_Y$.
+- *Exact scope of `lem:constant-residue-spectrum`* (`sections/04-motivic.tex:35–43`):
+  Add the two-line clarification that $\partial_{\sigma'_i}(f/g)=0 \implies (\sigma'_i\partial_{\sigma'_i})(f/g)=0$ and that extracting the $\chi_a$-coefficient from the $x^c$ term of $f(e^t x)g(x)=f(x)g(e^t x)$ gives $f_a g_b = g_a f_b$.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-878f-74fd-82f2-1d42854d2060
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. **Unify Lemmas~\ref{lem:cyclic-primary-persistence} and~\ref{lem:triple-primary-persistence} into the arbitrary-rank-$r$ cyclic persistence theorem, and add the 3-line proof of $\tr(R)=-1$ to Lemma~\ref{lem:A0preserve}.** High conceptual payoff, shorter proof, eliminates a visible unexplained degree of freedom, and tightens the scalar-centering bridge at the same time.
+2. **Add the cross-family birational separation corollary for $X\times\PP^1$ across all nine families in $\mathcal F$ (plus the geometric proof of $\delta^\sharp(V_{14})=4/9$ via Kuznetsov's flop, and the $O_3$ upgrade to Corollary~\ref{cor:threefold-marker}).** Extracts major headline theorems that are already 100% proved by the existing machinery.
+3. **Deduplicate the four repeated proof blocks (Vandermonde injectivity, $b_2=1$ vanishing, unit-shift resultant, blowup formula) and add a brief mathematical conclusion with open problems.** Cuts ~100 lines of verbatim repetition, fixes the minor typos/sign-bridge/bibliography-ordering issues, and gives the paper a strong mathematical ending.

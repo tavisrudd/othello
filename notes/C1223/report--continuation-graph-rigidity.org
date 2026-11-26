@@ -1,0 +1,166 @@
+#+title: Paper audit — Reconstructing Projective Frames from Their Continuation Graphs
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1e76df0de1
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript proves that for any projective frame $K$ in $\PG(2,q)$ with $q = p^e \ge 9$, the uncoloured continuation graph $G_K$ uniquely determines $q$ and satisfies semilinear rigidity: $\Aut(G_K) = \Stab_{\PGammaL(3,q)}(K) \cong S_4 \times C_e$, with every graph isomorphism extending uniquely to a semilinear collineation. It also provides an $O(n^{7/2})$ polynomial-time recognition algorithm with an $O(n^2)$-checkable coordinate certificate, general $k$-arc recovery thresholds for arbitrary projective planes, uniform failure theorems for $k \le 3$, and an exact computer-assisted census closing $5 \le q < 9$ (rigidity at $q=7$; index-$2$ nonambient extensions at $q=5,8$).
+
+Overall prose quality is high: the manuscript already follows =papers/style-guide.md= closely, with a Milnor-style opening, an early main theorem, a concrete $\F_{13}$ model case, calm register (almost no chatbot-style phrasing), a clear algorithm box, and an explicit trust boundary in Appendix A. The remaining prose issues are localized: a forward dependency (=prop:size= used before it is stated), an omitted one-line bridge in Lemma~\ref{lem:isotopy}, an ambiguous binary-integer encoding for the $q=8$ involution, a defensive opening to Section 8 referencing an unexplained "avoidance game," and a minor integer-vs-plane-order slip at $k=3$ in the Section~\ref{sec:general-recovery} threshold table.
+
+The highest-leverage mathematical upgrade is a 6-line, characteristic-free replacement for the polynomial-degree proof of Lemma~\ref{lem:frobenius} (coupled with a 2-line finiteness-free fix to Lemma~\ref{lem:isotopy}), which simultaneously simplifies the core algebraic step and upgrades Theorem~\ref{thm:main} and Corollary~\ref{cor:reconstruction} from finite fields $q \ge 9$ to *arbitrary fields $F$ of cardinality $\ge 9$* (including all infinite fields), with $\Aut(G_K) \cong S_4 \times \Aut(F)$ and $G_K \cong G_J \implies F \cong F'$ proved directly without cardinality counting. Secondary high-value mathematical upgrades include proving sharpness of the five-clique bound (Lemma~\ref{lem:frame-clique}) for *all* $q \ge 7$, reducing recognition time from $O(n^{7/2})$ to optimal $O(n^2)$, and exposing the characteristic-$2$ orbit decomposition $V(G_K) = I \sqcup U$ ($6 + 24$) behind the $q=8$ group $S_4 \times S_3$.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1d7553081a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1cc0e0a880
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Uninterrupted transition from main theorem to proof strategy (lines 121–127):* Right after Corollary~\ref{cor:reconstruction}, lines 123–126 jump to a summary of the Section~\ref{sec:algorithm} recognition procedure ("Section~\ref{sec:algorithm} makes the reconstruction effective..."), interrupting the flow into the two-stage proof overview ("The input is only one uncoloured binary relation...", line 127). Move lines 123–126 into the reading guide (lines 222–229, where Section~\ref{sec:algorithm} is already listed on line 228).
+- *Unintroduced "triangle graph" in Related Work (line 168):* "Our triangle graph is the Latin-square graph of a division table" refers to the $k=3$ continuation graph before it is introduced (Section~\ref{sec:obstructions}, line 783). Gloss it in three words: "the three-point (triangle) continuation graph."
+- *Split the two jobs in "Boundary and reading guide" (lines 208–229):* Per =papers/style-guide.md= ("Give each navigational device one job"), separate the mathematical sharpness of the $k=4, q \ge 9$ cutoff (lines 209–220) from the reading map (lines 222–229), and trim the repeated $q=5,7,8$ two-resolution summary (already in the abstract, lines 53–56, and repeated in Remark~\ref{rem:small-order} and Section~\ref{sec:boundary}).
+- *Defensive conclusion opening and unexplained "avoidance game" (lines 1127–1131):* Section~\ref{sec:remarks} opens with negative disclaimers ("It does not say that the binary graph alone reconstructs every line... and it says nothing about the outcome or Sprague--Grundy value of an avoidance game"). Neither avoidance games nor Sprague--Grundy values appear anywhere else in the paper. Open Section~\ref{sec:remarks} by restating the conceptual bridge (geometric partition recovery + coupled multiplicative/translated quotients) and either cut the Sprague--Grundy clause or gloss its origin in one clause.
+- *Programme / series compliance:* The manuscript cleanly preserves standalone title-page identity (no programme banners, ordinal paper numbers, or front-matter maps), fully compliant with the "Programme papers" section of =papers/style-guide.md=. If cross-paper placement in the conference/reconstruction/continuation cluster is later desired, add it only as an unnumbered coda after Section~\ref{sec:remarks}.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1b2d9380d6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Forward dependency of =thm:recognition= on =prop:size= (lines 852, 890, 968–977):* Theorem~\ref{thm:recognition} has =\uses{...,prop:size}= on line 852 and uses the degree $d = 4(q-4)$ on line 890, but Proposition~\ref{prop:size} is not stated until line 968. Move Proposition~\ref{prop:size} before Theorem~\ref{thm:recognition} (or into Section~\ref{sec:def} right after Proposition~\ref{prop:normal}, from which it follows in three lines).
+- *Omitted bridge in Lemma~\ref{lem:isotopy} (lines 479–480):* The proof begins "The map $(x,y) \mapsto (\alpha(x),\beta(y))$ sends $\Omega$ injectively to itself and hence bijectively to itself" without stating *why* $x \neq y \implies \alpha(x) \neq \beta(y)$. Insert the one-line justification: for distinct $x, y \in D$, $x/y \in D$, so $\alpha(x)/\beta(y) = \gamma(x/y) \in D$ cannot equal $1$. (Better still, adopt the 2-line finiteness-free replacement in the mathematical upgrades section below.)
+- *Micro-bridges in Lemma~\ref{lem:frame-clique} (lines 360, 366):*
+  - Line 360: "A transposition of centres $r,s$ has candidate $r+s-P$, by intersecting the two exchanged parallel lines." Add "(since $(r+s-P)-r = -(P-s)$)" so the reader verifies it at sight.
+  - Line 366: "the assignment $\pi_R = (u\ v\ w)$" — state explicitly $\pi_R(u)=v, \pi_R(v)=w, \pi_R(w)=u$ to eliminate left/right cycle-notation ambiguity when checking the three displayed equations on line 368.
+- *Long-distance back-reference in Corollary~\ref{cor:exceptional-groups} (line 1076):* "Use the three displayed frame projectivities $s_1, s_2, s_3$" refers back ~480 lines to Section~\ref{sec:frame} (lines 598–602). Add "from Section~\ref{sec:frame}" (or give the display an equation label and =\eqref= it).
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1ab9ab3930
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Ambiguous encoding of the $q=8$ involution $\tau$ (lines 1050–1058):* "encode $\F_8 = \F_2[a]/(a^3+a+1)$ by binary coefficient integers. Number the legal pairs lexicographically from $0$ to $29$." This is implementation-tied notation (=style-guide.md=, Terminology and notation) and is under-specified (little-endian $c_0 + 2c_1 + 4c_2$ vs. big-endian $4c_0 + 2c_1 + c_2$). Specify the exact bit convention, or better, describe $z = s\tau$ semantically via the $S_4$-orbit decomposition $V(G_K) = I \sqcup U$ ($6 + 24$).
+- *Unquantified dimension $n$ in Proposition~\ref{prop:one-point} (line 744):* $\PG(n,q)$ appears only here in the entire paper, without stating $n \ge 2$. Either add "$n \ge 2$" or specialize to $\PG(2,q)$ ($q+1$ copies of $K_q$) for consistency.
+- *Ambiguous phrase "uncoloured tangent-trace hypergraphs" (line 673):* Clarify as "the hypergraph of tangent traces on $V_K$" (distinguishing it from its dual $\cH_K$ of Proposition~\ref{prop:intersection}).
+- *Draft/revision residue in Appendix A and disclosure (lines 1198, 1213, 1226, 1246):* Phrases like "No theorem in this draft", "This revised manuscript", "this revised bundle", and "this revised draft" carry revision-history residue. Replace with neutral present-tense statements naming the artifact version/commit directly, and update =\date{September 2026}= (line 33) to the current month and year upon the next edit.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc19c6764435
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Line 99:* Tighten the abrupt two-sentence paragraph ("Our main result settles the extension question... Every four-arc in $\PG(2,q)$ is a projective frame.") into one crisp sentence: "Our main result settles the extension question for four-arcs—that is, projective frames—the smallest arc size for which semilinear rigidity holds uniformly in the field order."
+- *Lines 279 and 647:* Remove the two lone occurrences of "Moreover" (the only flagged transition words in the entire 1299-line file).
+- *Line 339:* "the four centred lines through any vertex distribute at least five other vertices" $\to$ "the four tangents through any vertex of $C$ contain at least five other vertices of $C$."
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1863673dde
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc17bd6ad5ba
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+*** 1. Field-general (and infinite-field) proof of Lemma~\ref{lem:isotopy}, Lemma~\ref{lem:frobenius}, Theorem~\ref{thm:main}, and Corollary~\ref{cor:reconstruction}
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc16acbe9dd2
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+Both algebraic lemmas in Section~\ref{sec:frame} can be freed from finiteness, cyclicity of $\F_q^\times$, and polynomial-degree counting, upgrading the main theorem and reconstruction corollary to *arbitrary fields $F$ with $|F| \ge 9$* (finite or infinite):
+
+- *Finiteness-free Lemma~\ref{lem:isotopy} (for bijections $D_F \to D_{F'}$ between any fields $|F|, |F'| \ge 5$):* For distinct $x,y \in D_F$, $x/y \in D_F$, so $\alpha(x)/\beta(y) = \gamma(x/y) \in D_{F'} \implies \alpha(x) \neq \beta(y)$. Contrapositively, $\alpha(x) = \beta(y) \implies x = y$; surjectivity of $\beta$ then gives $\alpha = \beta =: h$ immediately, with no finiteness argument. The rest of the proof already uses only $|F^\times| \ge 4$ and $A D_{F'} = D_{F'} \implies A = 1$, yielding a group isomorphism $\gamma: F^\times \xrightarrow{\sim} (F')^\times$ with $\alpha = \beta = \gamma$.
+- *6-line characteristic-free Lemma~\ref{lem:frobenius} (for any fields $|F|, |F'| \ge 5$):* Given multiplicative group isomorphisms $\chi, \lambda: F^\times \xrightarrow{\sim} (F')^\times$ with $\chi(1-z) + \lambda(z) = 1$ for all $z \in D_F$:
+  1. Because $-1$ is the unique element of order $2$ in $F^\times$ when $\operatorname{char} F \neq 2$ (and equals $1$ with no order-$2$ element when $\operatorname{char} F = 2$), the group isomorphism $\lambda$ forces $\operatorname{char} F = 2 \iff \operatorname{char} F' = 2$ and $\lambda(-1) = -1$.
+  2. For any $z \in D_F$, set $w = -z/(1-z) \in D_F$, so $1 - w = 1/(1-z)$. Substituting $w$ into $\chi(1-w) + \lambda(w) = 1$ gives
+     \[
+       \frac{1}{\chi(1-z)} - \frac{\lambda(z)}{\lambda(1-z)} = 1.
+     \]
+  3. Replacing $\chi(1-z)$ by $1 - \lambda(z)$ yields $\frac{\lambda(z)}{1-\lambda(z)} = \frac{\lambda(z)}{\lambda(1-z)}$, hence $\lambda(1-z) = 1 - \lambda(z) = \chi(1-z)$ for all $z \in D_F$, so $\chi = \lambda$.
+  4. Extending $\chi(0) = 0$, we have $\chi(1-z) = 1 - \chi(z)$ for all $z \in F$. For $a+b = 0$, $\chi(a) + \chi(-a) = 0 = \chi(0)$; for $a+b \neq 0$, setting $z = b/(a+b)$ gives $\chi(a) + \chi(b) = \chi(a+b)(\chi(1-z) + \chi(z)) = \chi(a+b)$. Thus $\chi: F \xrightarrow{\sim} F'$ is a field isomorphism.
+- *Consequence for Theorem~\ref{thm:main} and Corollary~\ref{cor:reconstruction}:* Lemma~\ref{lem:frame-clique}, Corollary~\ref{cor:frame-traces}, and Lemma~\ref{lem:centre-seeds} never use finiteness (every non-tangent clique has size $\le 5$, every mixed disjointness clique has size $\le 4$, and for infinite $F$ every tangent trace and centre class is infinite). Hence for *any* field $F$ with $|F| \ge 9$, $\Aut(G_K) = \Stab_{\PGammaL(3,F)}(K) \cong S_4 \times \Aut(F)$, and any isomorphism $G_K \to G_J$ between frames over fields $|F|, |F'| \ge 9$ forces $F \cong F'$ and extends uniquely to a semilinear collineation. (In the finite-field corollary, $q, q' \ge 9$ can also be weakened to $q \ge 9$ and *any* prime power $q'$, since $|V(G_K)| = (q-2)(q-3)$ forces $q' = q$.)
+
+*** 2. Sharpness of Lemma~\ref{lem:frame-clique} for every $q \ge 7$ (not just $q=7$)
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc158a610431
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+Lemma~\ref{lem:frame-clique} (line 334) currently states "This bound is attained at $q=7$," proved by an ad hoc 5-point example over $\F_7$. In fact, the transposition case in the proof immediately constructs a non-tangent $5$-clique over *every* field $F$ with $|F| \ge 7$: in the affine normalization with $u=(0,0), v=(1,0), w=(0,1)$, choose a tangent $\ell = \ell_\infty$ through $t$ such that $t \neq (1:1)$ (at least $|F|-3 \ge 4$ tangents through $t$ satisfy this). Then pick $a \in F \setminus \{0, 1, 1/2\}$ (or $F \setminus \{0,1\}$ in char $2$) avoiding the at most two values with $(a-1:a) = t$ or $(a:a-1) = t$. The five legal points
+\[
+  P=(a,a),\quad Q=(1-a,1-a),\quad (1:1)_\infty,\quad (a-1:a)_\infty,\quad (a:a-1)_\infty
+\]
+form a non-tangent $5$-clique. This proves that $q=9$ is the *exact* threshold at which $q-3 > m_{\mathrm{Des}}(4) = 5$ first holds, and explains why non-tangent $5$-cliques necessarily tie tangent traces at $q=8$.
+
+*** 3. Optimal $O(n^2)$ recognition algorithm (down from $O(n^{7/2})$) and fieldless reconstruction
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc14d85d8ea4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+The $O(n^{7/2})$ bound in Theorem~\ref{thm:recognition} (line 861) has two easily removed bottlenecks:
+1. *Trace recovery in $O(n^2)$ instead of $O(n^{7/2})$:* For $q \ge 13$ (handling $q \in \{9,11\}$ in $O(1)$ since $n \le 72$), fix a vertex $v$ and consider $G[N(v)]$ ($d = 4(q-4)$ vertices). By Lemma~\ref{lem:seeds}, any two adjacent $u, w \in N(v)$ in the *same* trace through $v$ have at least $q-6 \ge 7$ common neighbours in $N(v)$, whereas if $u \in B_1 \setminus \{v\}$ and $w \in B_2 \setminus \{v\}$ lie in *different* traces through $v$, they have at most $1$ common neighbour in $B_1 \setminus \{v,u\}$, at most $1$ in $B_2 \setminus \{v,w\}$, and at most $2$ each in $B_3 \setminus \{v\}$ and $B_4 \setminus \{v\}$, for a total of at most $6$. Thus the threshold $|N(v) \cap N(u) \cap N(w)| \ge 7$ recovers the four traces through $v$ in $O(d^3) = O(n^{3/2})$ time. Running this on the $q-3$ vertices of one recovered trace $B_1$ plus one vertex of a second trace $B_2$ hits every trace in all four classes (since at most one trace per other class is disjoint from $B_1$), recovering all $4(q-2)$ traces in $O(q \cdot n^{3/2}) = O(n^2)$ time. (Even without changing the 4-clique-seed algorithm, scanning $N(v)$ instead of $V(G)$ immediately saves a $\sqrt{n}$ factor.)
+2. *Generator testing in $O(n^{3/2}) + O(n^2)$ instead of $O(n^{5/2})$:* Rather than running the $O(n^2)$ full-adjacency test for all $\varphi(q-1)$ primitive elements (line 962), test the fourth-partition identity $(x-1)/(y-1)$ first in $O(n)$ operations per primitive element ($O(qn) = O(n^{3/2})$ total), and run the $O(n^2)$ adjacency certification *once* on the first candidate that passes.
+3. *Remark on fieldless recognition:* Because the fourth partition $(x-1)/(y-1)$ together with the division table determines the involution $x \mapsto 1-x$, hence $x \mapsto x+1$, hence $x + y = y(x/y + 1)$, the field addition table itself is reconstructible from $G$ without supplying a model of $\F_q$.
+
+*** 4. Exact triangle automorphism group and MacWilliams-extension contrast
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1302a10ab6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Exact index for triangles (Section~\ref{sec:obstructions}):* Combining Theorem~\ref{thm:traces}–\ref{thm:centres} (or [BCPS] for Latin squares of order $q-1 > 4$) with Theorem~\ref{thm:triangle} shows that for a triangle $K \subset \PG(2,q)$ with $q \ge 7$, $\Aut(G_K) \cong (C_{q-1}^2 \rtimes \Aut(C_{q-1})) \rtimes S_3$ of order $6(q-1)^2 \varphi(q-1)$, so the ambient semilinear stabilizer (order $6e(q-1)^2$) has exact index $\varphi(q-1)/e$.
+- *MacWilliams-extension counterexamples at $q=5,8$ (Corollary~\ref{cor:code-extension} + Section~\ref{sec:boundary}):* For *every* $q \ge 5$, an ambient Hamming isometry in $\operatorname{Sym}(D) \wr S_4$ stabilizing $C_q$ must stabilize the geometric resolution, so $\Stab_{\operatorname{Sym}(D) \wr S_4}(C_q) \cong S_4 \times C_e$ for all $q \ge 5$. Thus $C_q$ satisfies exact Hamming-isometry extension at $q=7$ and $q \ge 9$, while $q=5, 8$ are explicit index-$2$ counterexamples to MacWilliams-type extension for nonlinear distance-$3$ codes.
+- *Closing $q = 2, 3, 4$:* One sentence in Section~\ref{sec:boundary} closes all prime powers $q \ge 2$: for $q=2,3$, $V_K = \emptyset$ (four-arcs are complete); for $q=4$, $G_K \cong \overline{K_2}$, where $\Stab_{\PGammaL(3,4)}(K) \to \Aut(G_K) \cong C_2$ is surjective but unfaithful (kernel of order $24$).
+
+** Conceptual insight toward open Problem~\ref{prob:boundary-proof} (the $q=8$ phenomenon)
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc1224b5a252
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+In any $\PG(2,q)$ of characteristic $2$, the three diagonal points of $K$ are collinear on the diagonal line $\ell_{\mathrm{diag}}: X+Y+Z=0$. Its $q-2$ legal points form an $S_4$-invariant independent set $I = \{(x, x+1) : x \in D\}$ meeting every tangent trace in exactly one point. At $q=8$, $V(G_K) = I \sqcup U$ with $|I| = 6$ and $|U| = (q-2)(q-4) = 24$:
+- $S_4$ acts on $I$ via $S_4/V_4 \cong S_3$ (regularly), and acts *regularly* on $U$ (a single orbit of size $24$).
+- Consequently, the centralizer of $S_4$ in $\operatorname{Sym}(U)$ is the opposite regular action $S_4^{\mathrm{right}}$ (and on $I$ is $S_3^{\mathrm{right}}$). The factor $L = \langle \sigma, z \rangle \cong S_3$ in Corollary~\ref{cor:exceptional-groups} sits inside this centralizer, explaining both why $L$ centralizes $H \cong S_4$ and why $z$ conjugates Frobenius $\sigma$ to $\sigma^{-1}$.
+- This identifies $q=8$ as the unique characteristic-$2$ doubly resonant order where both $q-3 = 5 = m_{\mathrm{Des}}(4)$ (so non-tangent $5$-cliques match trace size) and $|U| = 24 = |S_4|$ (so $U$ is a single regular $S_4$-orbit). Turning this orbit description into a full computation-free proof of the two-resolution count at $q=8$ is a concrete path to solving Problem~\ref{prob:boundary-proof}.
+
+** Genuine follow-on questions / open directions
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc114434bba9
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Non-Desarguesian planes and planar ternary rings:* Theorem~\ref{thm:traces} and Theorem~\ref{thm:centres} recover the four coordinate partitions of any quadrangle $K$ in any projective plane $\Pi$ of order $q \ge 13$, which determines the multiplicative loop $(R^\times, \circ)$ (from lines through $(0,0)$) and the shifted slope relation through $(1,1)$, but not a priori the full ternary operation $T(m,x,b)$. Investigating whether a non-Desarguesian quadrangle continuation graph can be isomorphic to a Desarguesian one, or whether it forces $\Pi$ to be Desarguesian / determines the PTR up to isotopism, is a natural companion to Problem~\ref{prob:larger-arcs}.
+- *Skew fields (division rings):* The field-general proof above uses commutativity of $F$ in Lemma~\ref{lem:isotopy} ($h(ry) = \gamma(r)h(y)$) and in Lemma~\ref{lem:frame-clique}; extending semilinear rigidity to Moufang/Desarguesian planes over non-commutative division rings is an open direction.
+
+** Subtle technical gaps, edge cases, and slips spotted
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc10f474530c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Table entry $k=3 \mapsto q=7$ (lines 721–726):* The prose calls the table "the resulting sufficient integer thresholds" from \eqref{eq:trace-threshold} and $T > kc$. For $k=3$, \eqref{eq:trace-threshold} is $q - 1 > 4$, i.e. $q \ge 6$, and $T > kc$ is $q - 1 > 0$, so the exact integer threshold is $6$, not $7$ ($7$ is the smallest *projective plane order*, since no plane of order $6$ exists). For $k = 4, 5, 6, 8$, the exact integer thresholds are indeed $13, 23, 41, 127$. Fix either by changing $7 \to 6$ (noting $q=7$ is the smallest plane order) or by relabelling the row as smallest projective-plane orders.
+2. *Omitted justification in Lemma~\ref{lem:isotopy} (line 479):* As noted above, $\alpha(x) \neq \beta(y)$ for $x \neq y$ requires the explicit step $\gamma(x/y) \in D \implies \gamma(x/y) \neq 1$.
+3. *Forward dependency of =thm:recognition= on =prop:size= (lines 852, 890, 968):* Reorder so Proposition~\ref{prop:size} precedes Theorem~\ref{thm:recognition}.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-876b-76a5-81b0-cc0f82b858f7
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade Section~\ref{sec:frame} (and Theorem~\ref{thm:main} / Corollary~\ref{cor:reconstruction}) with the 6-line field-general proof of Lemma~\ref{lem:frobenius} and 2-line fix to Lemma~\ref{lem:isotopy}:* Simultaneously fixes the omitted bridge in Lemma~\ref{lem:isotopy}, shortens and conceptualizes Lemma~\ref{lem:frobenius}, and extends the main theorem and reconstruction corollary to arbitrary fields of cardinality $\ge 9$ (finite or infinite).
+2. *Upgrade Lemma~\ref{lem:frame-clique} to sharpness for all $q \ge 7$ and tighten Theorem~\ref{thm:recognition} to $O(n^2)$:* Both are short, self-contained, computation-free improvements that sharpen the headline bounds (exact threshold $m_{\mathrm{Des}}(4)=5$ for all $q \ge 7$, and optimal linear-in-input-size recognition time $O(n^2)$).
+3. *Fix the small precision and exposition items in one clean pass:* Reorder Proposition~\ref{prop:size} before Theorem~\ref{thm:recognition}; fix the $k=3$ threshold ($6$ vs. $7$) on line 725; specify the $\F_8$ bit-encoding (and add the $I \sqcup U = 6 + 24$ orbit remark for $q=8$); close $q=2,3,4$ in one sentence; and clean up the Section 8 opening, "avoidance game" stray reference, and "revised draft" residue in Appendix A.

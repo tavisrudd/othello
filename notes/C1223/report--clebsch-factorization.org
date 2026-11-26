@@ -1,0 +1,159 @@
+#+title: Paper audit — Quadratic Trade Rigidity and Cubic Orientation in Conic Matching Quotients
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8729-7525-904e-1e5ff7b813b5
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript (Paper II of the Clebsch series) proves an all-field recognition theorem over odd finite fields: among full $\operatorname{PGL}_2(q)$-orbits of perfect matchings on a marked conic $\mathbb{P}^1(\F_q)$, the balanced $B_3/\F_7$ ($14$-point) and $H_3/\F_{11}$ ($22$-point) orbits are the only ones whose conic-ideal quotient has a one-dimensional two-valued strength-two trade. It further proves the matching carrier sharp by constructing a $K$-fixed affine line in the ambient conic fiber containing $q-2$ nonmatching orbits with the same trade line and a unique geometrically split point, recovers the unordered sheets quadratically, orients them by the first nonzero signed moment (cubic), and establishes self-association and arithmetically Gorenstein duality.
+
+The mathematical core—especially the modular outer-parity exclusion in Section 3 and Appendix A—is genuinely strong, and the prose tone is calm and free of chatbot fluff. However, the manuscript has two major expositional defects (systematic hard-coded =\tag= equation numbers such as =(3.2c$_0$)= and =(3.2g$_0$)= in violation of =papers/style-guide.md=, plus heavy symbol overloading and defensive repetition) and a major theorem/proof mismatch in Section 4. Mathematically, three high-leverage upgrades are immediately within reach: (1) weakening "two-valued" to "nonconstant" (a 4-line abelianization argument removes the appearance of an ad hoc hypothesis), (2) giving a completely conceptual, coordinate-free proof of Appendix F's relative-cubic Tate plane and flattening-rank census $(1,9,10^{131})$ by linking it directly to the coalescence point $t=c/2$ of Theorem~\ref{thm:fixed-line-chow-rigidity}, and (3) closing two small technical seams (the fixed- vs. transported-representative $\det^{-1}$ bridge between (2.2) and (3.5), and the missing $(q,K)=(5,D_4)$ row in the small-field exclusion table).
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8729-7525-904e-1e5e597e9d7e
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8729-7525-904e-1e5ddc0d0959
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Abstract (lines 59–62)*: "The $14$- and $22$-point homogenizations" introduces the orbit sizes $14$ and $22$ without having stated them in paragraphs 1–2. Add "(of sizes $14$ and $22$)" on line 44, or write "$2q$-point homogenizations." Similarly, "coalescence parameter" (line 54) needs a brief parenthetical gloss ("where the two sheet radial constants coincide") for a cold reader.
+- *Introduction paragraphs 1–2 (lines 75–95)*: Paragraphs 1 and 2 tell the same story twice (secant product $\to$ restriction forgets pairing $\to$ quadratic trade recovers unordered sheets $\to$ cubic restores orientation). Merge them into one crisp opening paragraph to match the Default Opening Sequence (=style-guide.md=, lines 154–173).
+- *Premature jargon before Theorem 1.1 (lines 115–120)*: The paragraph "The all-field bottleneck is *outer parity*... Appendix A rules it out, Faber makes the detector cases exhaustive, and Dickson enters only after the sheet size is known" introduces unexplained terms ("$H$-detector", "Faber", "Dickson") without citations *before* the main theorem is stated. Move it immediately *after* Theorem~\ref{thm:factorization-recovery} as the plain-language key-idea and proof-strategy paragraph, with citations to Faber and Dickson/Giudici.
+- *Repeated priority disclaimers (lines 61–62, 97–100, 151–157, 1977–1984, 2049–2050)*: The disclaimer that the self-dual-code Gorenstein criterion of \cite{RodriguezPajaresEtAl2025} is background rather than a priority claim appears five times (twice in the Introduction alone). Per =style-guide.md= (lines 281–282), state this boundary once cleanly in the Introduction and once locally in the remark after Corollary~\ref{cor:self-associated-gorenstein}; cut lines 97–100.
+- *Repeated non-identification disclaimer in Appendices B–G (lines 2122–2123, 3174–3175, 3274–3276, 3290–3291, 3366–3377, 3573–3574)*: The statement that the depth plane and the relative-cubic Tate plane do not canonically identify is repeated six times, reading like review-dialogue residue (=style-guide.md=, lines 285–286). State it once in the Appendix guide and prove it in Remark~\ref{rem:tate-depth-boundary}; trim the other four echoes.
+- *Programme papers compliance (line 2635)*: Front matter and the unnumbered coda (=Clebsch: Rigidity from Sparse Shadows=, lines 2059–2111) comply well with =style-guide.md= (lines 175–188). One minor slip: in Appendix B (line 2635), the companion paper \cite{RuddRigidity2026} is cited without naming its title at first mention ("obtained from the Clebsch decoding geometry \cite{RuddRigidity2026}"); per =style-guide.md= line 185, name a companion by its own title at first mention in the body.
+- *Proof-and-reading-map layout (lines 161–215)*: The flowchart is built with =\fbox{\parbox{...}}= inside a =tabular= with =\vdots= and =\swarrow=. Since =tikz= is already loaded (line 13), replacing this with a clean TikZ diagram would improve legibility and alignment.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8729-7525-904e-1e5ce63eb23f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Misplaced Gorenstein proof in Theorem~\ref{thm:balanced-cubic} (lines 1826–1887)*: Theorem~\ref{thm:balanced-cubic} states only (i) sheet uniqueness, (ii) $\mu_1=\mu_2=0, \mu_3\ne 0$, and (iii) the stabilizer of $\mu_3$. Yet lines 1826–1887 (over half the proof!) prove signed Gale self-association, maximal isotropy, Artinian Gorensteinness, and the Cayley--Bacharach property—none of which appear in the theorem statement. Corollary~\ref{cor:self-associated-gorenstein} (line 1958) then says "The proof of Theorem~\ref{thm:balanced-cubic} already establishes...". Move lines 1826–1886 into Corollary~\ref{cor:self-associated-gorenstein} (and elevate it to a Proposition or Theorem, since it carries an independent 60-line proof).
+- *Redundant base-change descent sentence (lines 1960–1962)*: "These arguments commute with base change to an algebraic closure, so the Gorenstein conclusion descends to $\F_q$." The proof in lines 1839–1886 is already carried out directly over $\F_q$; base change to $\overline{\F}_q$ is only needed in the subsequent remark (line 1977) to diagonalize the signed form $B$ into the standard self-dual-code form. Delete lines 1960–1962.
+- *Cluttered "Proof mode" blocks (lines 1151, 1799, 2730, 2886, 3131, 3334)*: Six separate =\noindent\emph{Proof mode.}= paragraphs precede proofs, and lines 3339–3341 cite exact filenames (=verification/evidence/relative_cubic_depth.json=, =relative_cubic_depth.py=) right before Proposition~\ref{prop:relative-cubic-tate-plane}. Per =style-guide.md= (lines 147–148, 222–223, 253), keep filenames and replay details in Appendix G (Table~\ref{tab:verification}) and remove repetitive proof-mode boilerplate from the mathematical spine.
+- *Reader-bridge micro-gaps*:
+  - *Line 798*: For the transitive *nonsplit* dihedral subgroup $K$ ($e>1$, $q\equiv 3\pmod 4$), add one sentence noting that over $k=\overline{\F}_q$, $K$ conjugates into the normalizer of the diagonal torus, where $L(q-7)$ has a unique zero-weight line with Weyl sign $(-1)^{(q-7)/2}=+1$.
+  - *Line 2313*: "Comparing divided powers gives (A.12)" hides a neat weight-separation step; add one clause noting that $E^{(1)}\phi$ has weights $\{q+1,3-q\}$ while $E^{(q)}\phi$ has weights $\{3q-1,q+1\}$, which overlap only at $q+1$, immediately forcing $E^{(1)}\phi_- = E^{(q)}\phi_+ = 0$.
+  - *Lines 2894–2895*: "The action of $L$ on $X_+$ is doubly transitive." Add a one-line justification (or citation to \cite{Atlas1985,CameronKorchmaros1993}) for the exceptional $2$-transitive action of $\operatorname{PSL}_2(11)$ on the $11$ cosets of $A_5$.
+- *Inexact jargon (line 1432)*: "one categorical level higher" is misleading—this is passing from degree $1$ to degree $2$ in the coordinate ring, not a higher category. Replace with "one degree higher."
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8729-7525-904e-1e5b52f7a595
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Systematic hard-coded =\tag= equation numbers (throughout)*: Almost every numbered display uses a manual =\tag{...}=—including revision scars like =(3.2c$_0$)= (line 707), =(3.2f$_0$)= (line 792), =(3.2g$_0$)= (line 886), =(A.1a)= (line 2158), =(A.17a)=--(A.17c) (lines 2438–2486)—and prose cites them by hard-coded text instead of =\eqref=. This directly violates =style-guide.md= (lines 205–208). Replace all manual =\tag=s with =\numberwithin{equation}{section}=, semantic =\label{eq:...}=, and =\eqref{eq:...}=.
+- *Heavy symbol overloading across sections and appendices*:
+  - $L$: affine evaluation space (Secs. 3–4), simple $\operatorname{SL}_2$-module $L(n)$ (Sec. 3.2, App. A), $\operatorname{PSL}_2(11)$ (App. C, line 2852), secant line $L_{ab}$ (Sec. 2).
+  - $H$: $\operatorname{PSL}_2(q)$ (Secs. 3.1–3.2), matching stabilizer $A_5$ (Sec. 3.3 line 1286, App. B line 2575), while $G^+$ also denotes $\operatorname{PSL}_2(q)$ (Secs. 3.3–4). Standardize on $G^+$ for $\operatorname{PSL}_2(q)$ throughout, and $K_T$ or $H_T$ for the matching stabilizer.
+  - $D$: six distinct meanings—$\nabla(d)$ (line 2152), root defect $D(t)$ (lines 2174, 2301), basis vector of $Y_1$ (line 2322), Dickson form $s^p t - st^p$ (line 2521), diagonal matrix $\operatorname{diag}(\epsilon(M))$ (line 1829), and depth profile $D(M)$ (line 2685).
+  - $E$: homogenized point-vector module (Secs. 3.1–3.3), natural module $L(1)$ (App. A, line 2141), all-ones operator (App. C, line 2896).
+  - $R$: trade line $(L^{\circ 2})^\perp$ (line 931), polynomial space $R_j$ (line 1014), orbit cell $R_i$ (line 2649), cubic invariants $M^G$ (line 3286).
+  - $M$: a matching (Secs. 2–4), $\operatorname{Sym}^2 F$ (App. A, line 2147), $\operatorname{Sym}^3(W)\otimes\chi$ (App. F, line 3286).
+- *Trust-boundary completeness in Appendix G (lines 3480–3548)*: Appendix G is unusually transparent about which statements are human proofs vs. Lean gates vs. Python replays. To fully satisfy =style-guide.md= (lines 249–252), add one explicit sentence reporting the Lean axiom/admitted-declaration status (e.g., standard axioms only, zero =sorry=, no =native_decide= / unsafe code, or stating whatever exact trust base applies).
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8729-7525-904e-1e5ac710456b
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Defensive "not X, but Y" contrasts*: The manuscript has zero chatbot clichés, which is admirable, but overuses corrective negations: "is one exceptional output, not an input" (line 82), "is a low-degree recognition theorem rather than an orbit census" (line 92), "is a block-system question, not a matching census" (line 973), "is not the Gorenstein pairing used below" (line 1116), "are not premises of its Dickson-recurrence proof" (line 1337), "is a statement about the displayed integral table, not a construction..." (line 3037), "no group name is inferred from an order" (line 3536). Cutting roughly half of these will make the exposition noticeably tighter and more confident (=style-guide.md=, lines 354–356).
+- *Minor LaTeX / notation slips*:
+  - Replace deprecated ={\rm even}= (line 1144) and ={\rm poly}= (lines 2523, 2529, 2532, 2535) with =\text{even}= and =\mathrm{poly}=.
+  - Standardize =\perp_B= placement: line 1851 writes =\langle\mathbf1\rangle^{\perp_B}=, whereas lines 1872–1873 write =(L^{\circ2})^\perp_B= and =L^\perp_B=.
+  - Update =\date{July 2026}= (line 32) whenever the manuscript is revised (=style-guide.md=, lines 305–307).
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8729-7525-904e-1e59aa4fff12
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps and edge cases to fix
+:PROPERTIES:
+:ID: org:01a21a3f-8728-73bb-8a7a-d340fe3dbe15
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fixed vs. transported representatives between (2.2) and (3.4a)/(3.5)* (lines 286–295, 1179–1186, 1230–1245):
+   Proposition~\ref{prop:matching-secant-quotient} defines $\Phi_{gM_0}(gM)$ using *transported* endpoint representatives $g v_a$, yielding the factor $\det(g)^{2m-2}$ in (2.2). For $\Omega = \mathbb{P}^1(\F_q)$ ($2m = q+1$), $\det(g)^{2m-2} = \det(g)^{q-1} = 1$ on $\F_q^\times$. Yet in Section 3.3 (lines 1180, 1236, 1244), the linearized $G$-action is $g\cdot f = \det(g)^{-1}(f \circ \rho(g)^{-1})$, credited to "the Dickson weight in the quotient transformation (2.2)." The missing bridge is that passing from transported representatives $g v_a$ back to *fixed* $\mathbb{P}^1(\F_q)$-representatives rescales every matching product by $\prod_{a\in\mathbb{P}^1(\F_q)}\lambda_a(g)^{-1} = \det(g)^{-q} = \det(g)^{-1}$ (equivalently, since $P_M^{\mathrm{fixed}}|_{\cC} = \alpha(s^q t - s t^q)$ has contragredient weight $\det^{-1}$ while $Q$ has contragredient weight $\det^{-2}$, we have $P_{gM}^{\mathrm{fixed}} = \det(g)(P_M^{\mathrm{fixed}} \circ \rho(g)^{-1})$ and $Q = \det(g)^2(Q\circ \rho(g)^{-1})$, whose ratio gives $\det(g)^{-1}$). Adding this 2-line reconciliation makes the linearization completely airtight.
+
+2. *Missing small-field case $(q, K) = (5, D_4)$ in Lemma~\ref{lem:uniform-sheet-exclusion}* (lines 814–824, 878–896):
+   In the prime-field branch ($e=1$), table (3.2f) covers dihedral stabilizers only for $p \ge 7$, and the small-field endpoint table (3.2g$_0$) lists $(5, A_4)$, $(7, A_4)$, and $(5, D_6)$, omitting $(5, D_4)$ ($K = V_4 < \operatorname{PSL}_2(5)$). This case is easy to close in two lines: on $\mathbb{P}^1(\F_5)$, each of the three involutions in $V_4$ fixes two points, partitioning $\mathbb{P}^1(\F_5)$ into three $V_4$-orbits of size $2$; any $V_4$-invariant matching must pair each orbit with itself (pairing two distinct orbits is broken by the involution fixing one and swapping the other), so the unique $V_4$-invariant matching has full stabilizer $S_4$ in $G$ (and $A_4$ in $G^+$), giving the single-sheet $A_3$ orbit rather than a split $\lambda > 1$ case. Adding this row to (3.2g$_0$) closes the gap completely.
+
+3. *Minor $q=3$ ordering in Theorem~\ref{thm:balanced-orbit-completeness}* (lines 938–947):
+   Line 938 restricts to $q>3$ (even though $[\operatorname{PGL}_2(3), \operatorname{PGL}_2(3)] = [S_4, S_4] = A_4 = \operatorname{PSL}_2(3)$ still holds), and $q=3$ is dismissed only at line 946. Dismissing $q=3$ at the very start of the proof (only three matchings exist, forming a single $G^+$-orbit) is cleaner.
+
+** Low-hanging mathematical upgrades (provable from existing machinery)
+:PROPERTIES:
+:ID: org:01a21a3f-8728-73bb-8a7a-d33fef6689b6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Weaken "two-valued" to "nonconstant" in Theorems~\ref{thm:factorization-recovery}(i) and \ref{thm:balanced-orbit-completeness}*:
+   A referee might worry that assuming $(L^{\circ 2})^\perp$ is "generated by a vector with exactly two values" bakes the two-sheet structure into the hypothesis. In fact, for *any* odd prime power $q$ and any transitive $G = \operatorname{PGL}_2(q)$-orbit $\Omega$, if $R = (L^{\circ 2})^\perp$ is one-dimensional, then $G$ acts on $R$ through a character $\psi: G \to \F_q^\times$. Since $G^{\mathrm{ab}} = G/G^+ \simeq C_2$, either $\psi = \mathbf{1}$ (forcing $R = \F_q \mathbf{1}_\Omega$, a *constant* trade) or $\psi = \chi$ (forcing $\Omega$ to split into two $G^+$-orbits on which any $0 \ne \tau \in R$ takes opposite nonzero values, hence *automatically two-valued*). Thus "one-dimensional and nonconstant" (equivalently, $\dim(L^{\circ 2})^\perp = 1$ and $\mathbf{1}_\Omega \notin (L^{\circ 2})^\perp$) is strictly weaker in form yet logically equivalent—eliminating the ad hoc two-valuedness assumption in 4 lines.
+
+2. *Conceptual, coordinate-free proof of Appendix F (Proposition~\ref{prop:relative-cubic-tate-plane} and the $(1,9,10^{131})$ flattening census), unifying it with the coalescence point $t = c/2$*:
+   Appendix F currently relies on computer-assisted finite linear algebra (=relative_cubic_depth.json=) for the contraction kernel $\ker(\iota_\ell)$ and the flattening-rank census $(1, 9, 10^{131})$ of $R = (\operatorname{Sym}^3 W_{H_3} \otimes \chi)^G$. In fact, decomposing $W_{H_3} = U \oplus \F_{11} r$ (with $U = M_8$, $r = Q^2 \in M_0 = \chi$) gives a direct $G$-module decomposition
+   \[
+    (\operatorname{Sym}^3 W_{H_3} \otimes \chi)^G
+    = (\operatorname{Sym}^3 U \otimes \chi)^G
+      \oplus \bigl((\operatorname{Sym}^2 U)^G \otimes r\bigr)
+      \oplus \F_{11} r^{\odot 3},
+   \]
+   since $(U \otimes \chi)^G = 0$. Each summand is $1$-dimensional:
+   - $\F_{11} r^{\odot 3}$ (flattening rank $1$),
+   - $\F_{11} (r \odot B)$ where $B \in (\operatorname{Sym}^2 U)^G$ is the nondegenerate apolar form (Section 4),
+   - $\F_{11} \mu_3^{\mathrm{top}}$ where $\mu_3^{\mathrm{top}} = \sum_{\Omega_+} y_M^{\odot 3} - \sum_{\Omega_-} y_M^{\odot 3} \in (\operatorname{Sym}^3 U \otimes \chi)^G$ (nonzero, hence flattening rank $9$ by irreducibility of $U = M_8$).
+   Moreover, along the fixed affine line $x_t = x_0 + t r$ of Theorem~\ref{thm:fixed-line-chow-rigidity}, expanding $\mu_3(t)$ using $q = 0$ in $\F_q$ and vanishing lower moments gives the exact affine line
+   \[
+    \mu_3(t) = \mu_3(0) + 6t (r \odot B) = \mu_3^{\mathrm{top}} + (6t - 3c)(r \odot B).
+   \]
+   This yields three immediate conceptual consequences:
+   - At the coalescence parameter $t = c/2$, $\mu_3(c/2) = \mu_3^{\mathrm{top}}$—so the unique rank-$9$ flattening line and $\ker(\iota_\ell)$ (for $\ell = r^\vee$) are *literally* the cubic moment of the coalescence point!
+   - Contracting $\alpha \mu_3^{\mathrm{top}} + \beta (r \odot B) + \gamma r^{\odot 3}$ by $\ell = r^\vee$ gives $\beta B + 3\gamma r^{\odot 2} \in (\operatorname{Sym}^2 W)^G$, immediately explaining why $\ker(\iota_\ell) = \langle \mu_3^{\mathrm{top}} \rangle$ is $1$-dimensional without matrix (F.3).
+   - Inspecting the first flattening $W^* \to \operatorname{Sym}^2 W$ of $\alpha \mu_3^{\mathrm{top}} + \beta (r \odot B) + \gamma r^{\odot 3}$ immediately proves the entire flattening census over $\mathbb{P}^2(\F_{11})$ ($133$ lines): rank $1$ iff $\alpha=\beta=0$ ($1$ line), rank $9$ iff $\beta=\gamma=0$ ($1$ line), and rank $10$ for all other $131$ lines!
+   This replaces a black-box computation with a 10-line conceptual theorem and ties Appendix F directly back to Section 4.
+
+3. *Extract the general Gorenstein + cubic-inverse-system lemma and apply it to all $q-1$ noncoalescent orbits on the fixed line*:
+   The proof in lines 1826–1886 and 1964–1975 uses *only* that $L \subseteq k^\Omega$ ($|\Omega|=2n$, $\operatorname{char} k \ne 2,3$, $\dim L = n > 1$) is unital with $(L^{\circ 2})^\perp = k\epsilon$ for full-support $\epsilon \in (k^\times)^\Omega$ (note $\mathbf{1} \in L^{\circ 2} \implies \sum \epsilon_\omega = 0$ automatically). Stating this as a general proposition immediately implies that *all $q-1$ noncoalescent orbits on the fixed affine line* in Theorem~\ref{thm:fixed-line-chow-rigidity}—not just the matching orbit—are self-associated, arithmetically Gorenstein with $h$-vector $(1,q-1,q-1,1)$, and have Macaulay inverse system $\mu_3(t) = \mu_3(0) + 6t(r \odot B)$.
+
+4. *Unify the projective-cover bridge (Appendix C) across both $B_3/\F_7$ and $H_3/\F_{11}$*:
+   Corollaries~\ref{cor:h3-affine-origin}, \ref{cor:h3-nine-space-bridge}, and \ref{cor:h3-homogeneous-projective-cover} are stated only for $H_3/\F_{11}$, but the exact same proof applies to $B_3/\F_7$: $\operatorname{PSL}_2(7)$ acts $2$-transitively on the $7$ cosets of $S_4$ ($7 \nmid 24$), so $\F_7[X_+] = P(\mathbf{1})$ has Loewy layers $1 \mid 5 \mid 1$ with middle layer $M_4 = \mathcal{H}_2$, and $P(\mathbf{1})/\operatorname{soc} P(\mathbf{1}) \simeq E_{c_4}\!\downarrow_{G^+}$. Stating the uniform $1 \mid (q-2) \mid 1$ bridge for $T \in \{B_3, H_3\}$ sharpens the structural parallel between the two surviving orbits.
+
+5. *Clean Dickson explanation in Lemma~\ref{lem:shared-radial-cycle}* (lines 1085–1096):
+   Noting the 1-line identity $D_n(1+c, c) = 1^n + c^n = 1 - 1 = 0$ (since $c$ is a nonsquare, $c^n = -1$) explains *why* $A_{c^{-1}} - A_c = 2 D_n((1+c)Y, cXZ)$ is divisible by $Q = XZ - Y^2$ directly from the Dickson polynomial, independent of the general pullback proof.
+
+** Genuine open questions and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-8728-73bb-8a7a-d33e936ba7b6
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Exact behavior at the coalescence point $t = c/2$ (Remark~\ref{rem:fixed-line-coalescence})*:
+   At $t = c/2$, the orbit still has size $2q$ (stabilizer $K$), but the radial coordinate vanishes identically on both sheets, dropping $\dim L_{c/2}$ from $q$ to $q-1$ (lying inside $U_T = M_{q-3}$). Determining $\dim L_{c/2}^{\circ 2}$ (whether it drops below $2q-1$, making Theorem~\ref{thm:fixed-line-chow-rigidity}(iii) an exact *if and only if* on the fixed line, or stays $2q-1$, yielding a non-Gorenstein $h$-vector $(1, q-2, q, 1)$ with the same trade line) is a clean, concrete follow-on calculation that would complete the picture of the fixed affine line.
+2. *Constant one-dimensional trades ($\psi = \mathbf{1}$)*:
+   Once "two-valued" is weakened to "nonconstant," the remaining complementary question is whether *any* full $\operatorname{PGL}_2(q)$-orbit of perfect matchings can have $(L^{\circ 2})^\perp = \F_q \mathbf{1}_\Omega$ (a constant one-dimensional trade, which forces $p \mid |\Omega|$ and $L$ totally isotropic of dimension $\le |\Omega|/2$). Settling this would yield an unconditional classification of all one-dimensional strength-two trades in the matching carrier without even the nonconstant qualifier.
+3. *Even characteristic ($q = 2^e$)*:
+   The entire paper restricts to odd prime powers $q$ (using $2 \ne 0$ for $\partial(e^2)=2e$, $k[G/H] \simeq k \oplus k_\chi$, and polarization). Clarifying in the Conclusion whether any analogue exists over $\F_{2^e}$ (where $\operatorname{PGL}_2(q) = \operatorname{PSL}_2(q)$ has no index-$2$ subgroup, so no two-sheet trade of this type can exist) would neatly close the characteristic boundary.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8728-73bb-8a7a-d33dcc7eafa7
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Upgrade the mathematics in three surgical strokes*: (a) weaken "two-valued" to "nonconstant" via $G^{\mathrm{ab}} \simeq C_2$ in Theorem~\ref{thm:balanced-orbit-completeness}; (b) add the 10-line conceptual proof of Appendix F linking $\ker(\iota_\ell)$ and the $(1,9,10^{131})$ flattening census to $\mu_3(t) = \mu_3(0) + 6t(r\odot B)$ at the coalescence point $t=c/2$ (and extend Gorensteinness to all $q-1$ noncoalescent orbits on the fixed line); (c) patch the two small seams (the $\det^{-1}$ fixed-representative bridge between (2.2) and (3.5), and the missing $(5, D_4)$ row in (3.2g$_0$)).
+2. *Fix the Section 4 proof architecture and eliminate hard-coded =\tag= numbers*: Move lines 1826–1886 out of the proof of Theorem~\ref{thm:balanced-cubic} into Corollary~\ref{cor:self-associated-gorenstein} (deleting the redundant descent sentence at lines 1960–1962), and replace all manual =\tag= labels (especially =(3.2c$_0$)=, =(3.2f$_0$)=, =(3.2g$_0$)=) with semantic =\label= + =\eqref=.
+3. *Tighten the Introduction and resolve symbol overloading*: Merge Introduction paragraphs 1–2, move the outer-parity bottleneck paragraph after Theorem~\ref{thm:factorization-recovery}, trim repeated disclaimers (Rodr\'iguez-Pajares et al., non-identification of the two planes, and "Proof mode" blocks), and disambiguate the heaviest symbol collisions ($L$, $H$/$G^+$, $D$, $E$, $R$).

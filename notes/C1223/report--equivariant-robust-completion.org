@@ -1,0 +1,147 @@
+#+title: Paper audit — Frobenius-Equivariant Pair Extension and Robust Repair of Eight-Arcs
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2abe28347f7b
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This paper studies extensions of quadratic-Frobenius-invariant $k$-arcs in $\PG(2,s^2)$ by fresh nonfixed conjugate pairs $\{P,\phi(P)\}$ (equivalently, Frobenius-compatible two-column extensions and alternate-orbit repairs of dimension-three MDS codes). Using the unique fixed mate line of each conjugate pair, it establishes a uniform carrierwise lower bound $\Npair(\cC)\ge E\pospart{N-M}$, an exact linewise/aggregate correction $L+EM=EN+B+R$ separating invisible fixed centers from visible collisions, a parameterized exchange criterion for $(k+2)$-arcs, and a complete theorem for invariant eight-arcs over every prime power $s\ge 5$ (yielding $L\ge 4$ for $s=5$, with exact minimum $32$ and a five-orbit classification in the exceptional $f=2$ profile via a pinned Lean certificate, and $L\ge 319$ for $s\ge 7$). Overall prose quality is strong—disciplined, calm, well-structured, and unusually honest about trust boundaries—with its main expositional weaknesses being a contradictory "reproducibility" table of unreleased Lean paths in Section 7, an abstract-recapping Conclusion with no open problems, and a few dangling/undefined notations ($r$, $(x)_+$, $E_{\mathrm{occ}}$, Hilbert--90). The highest-leverage mathematical upgrades are two completely elementary, computer-free improvements already latent in the paper's own identities: (1) retaining the empty-carrier factor $E\ge\lceil(s^2+1-k)/2\rceil$ in Theorem~\ref{thm:parameterized-repair}, which turns a linear repair bound into a cubic-in-$s$ bound and removes the spurious $s\ge 4$ restriction in the rectangular corollary, and (2) coupling the center--mate-line incidence count $S$ between $B$ and $\sum u_x$ in the $(f,e)=(0,4)$ proof over $\F_{25}$, which lifts that lower bound from $L\ge 5$ to $L\ge 29$ in three lines.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2abd17bc22ae
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2abcccd6f9d9
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Abstract vs. release boundary* (`equivariant-robust-completion.tex`, lines 56--59): The abstract says "The structural reductions have human-scale Lean support," whereas `07-formal-verification.tex` (lines 145--148) discloses that the structural Lean source tree is /not/ part of the public release. A referee will read "have human-scale Lean support" as claiming a public formal artifact. Revise to state the actual public boundary cleanly: the structural reductions are proved in the text, while a publicly pinned Mathlib-only certificate checks the normalized exceptional census.
+- *Undefined parameter $r$ in the introduction* (`sections/01-introduction.tex`, lines 63--65): "The parameterized exchange theorem identifies the general phase $\lfloor(k-1)^2/4\rfloor+r+1\le s(s-1)/2$." The symbol $r$ has not been introduced anywhere prior to this line, and $k$ was last mentioned 45 lines earlier without specifying whether it is the arc size before or after deletion. Gloss both in one clause: "...guarantees at least $r$ alternate repairs after deleting a nonfixed orbit from an invariant $(k+2)$-arc whenever $\lfloor(k-1)^2/4\rfloor+r+1\le s(s-1)/2$."
+- *Dangling Hilbert--90 reference* (`sections/01-introduction.tex`, line 72): "The classical inputs are point and line counts in a projective plane, the fixed Baer subplane, Hilbert--90 normalization, and secant counting..." Hilbert's Theorem 90 never appears in the body of the manuscript (it seems to be a Lean-side input mentioned obliquely in `07-formal-verification.tex`, line 14). Either add one sentence in Section 2 explaining that Hilbert--90 / Galois descent ensures every $\phi$-fixed point of $\PG(2,K)$ has a representative in $F^3$ and every $\phi$-fixed line is defined over $F$, or remove "Hilbert--90 normalization" from line 72.
+- *Conclusion repeats the abstract* (`sections/08-conclusion.tex`, lines 1--21): All 21 lines recap the proved numbers without synthesizing the conceptual lesson of the exceptional $(2,3)$ profile or posing a single open problem (cf. `papers/style-guide.md`, lines 366--378). Replace the recap with (a) what the $f=2$ bottleneck teaches about coupled center/collision obstructions, (b) the proved scope vs. adjacent regimes ($s\le 4$, higher-degree Frobenius $d\ge 3$, higher projective dimension), and (c) 3--4 concrete open problems.
+
+** Theorem and proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2abb6b99044e
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Cross-reference mismatch for $N$* (`sections/03-pair-extension-criterion.tex`, lines 10--11): "With $E$, $N$, and $M$ as in \eqref{eq:E} and \eqref{eq:M}" — $N=(s^2-s)/2$ is defined in an unnumbered display in `02-quadratic-frobenius.tex` (line 16), not in \eqref{eq:E} or \eqref{eq:M}. Number that display or write "with $N=(s^2-s)/2$ and $E,M$ as in \eqref{eq:E} and \eqref{eq:M}."
+- *Vestigial heterogeneous capacity remark* (`sections/03-pair-extension-criterion.tex`, lines 82--87): "The same formula applies when carrier capacities vary. In particular, if $|\cF_\ell|\le U_\ell$, then $\Npair(\cC)\ge\sum_{\ell\in\cE}\pospart{|\cQ_\ell|-U_\ell}$." Carrier capacities never vary in this paper ($|\cQ_\ell|=N$ everywhere), and $U_\ell$ is never referenced again. Either cut lines 82--87 or connect $U_\ell$ directly to Section 4 by setting $U_\ell = M - B_\ell$.
+- *Implicit step in the fixed-secant count* (`sections/02-quadratic-frobenius.tex`, lines 70--75): The text asserts that exactly $I=\binom{f}{2}+e$ old secants are fixed. Add one bridging sentence: any fixed secant containing a nonfixed point $P\in\cC$ must also contain $\phi(P)\in\cC$ and therefore coincides with the mate line $P\phi(P)$, so every other fixed secant joins two fixed points of $\cC$.
+- *Why the moment method fails for $(f,e)=(2,3)$* (`sections/05-eight-arcs-q25.tex`, lines 122--124): "The center estimate gives $B\ge 18$, but the aggregate identity would still require a further collision estimate." Adding one clause explaining /why/ the $(0,4)$ moment proof does not carry over (the $10$ occupied fixed lines through a single fixed point of $\cC$ absorb too much of the second moment) lets the reader see why $(2,3)$ is a genuine mathematical bottleneck rather than an arbitrary switch to computation.
+- *Certificate jargon inside a mathematical proof* (`sections/05-eight-arcs-q25.tex`, lines 226--253): Terms such as "dispatcher," "residual cover," "composition certificates," and "strict certificates" appear inside the proof of Proposition~\ref{prop:f2} without prior definition (cf. `papers/style-guide.md`, line 222). State the exact finite mathematical statement certified by the kernel in plain mathematical language inside the proof (lower bound $\ge 32$ on all determinant-valid rows $(b',c')$ with $6\le b'<c'\le 309$, attainment at the five pairs, and exhaustive containment of all equality rows in the five $G$-orbits), and move the description of composition/dispatch certificates to Section 7.
+- *Verification note interrupting a proof* (`sections/06-robust-repair.tex`, lines 91--92): "These polynomial identities and inequalities are kernel-checked in the supplementary Lean source." Delete from the proof body (style guide lines 222, 253), especially because those Lean files are not publicly released.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2abae7460357
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Undefined positive-part notation* (`sections/03-pair-extension-criterion.tex`, line 13): $\pospart{N-M}$ is used without defining $(x)_+ := \max(x,0)$. Define it at first use.
+- *Undefined symbol $E_{\mathrm{occ}}$* (`sections/06-robust-repair.tex`, line 140): $E_{\mathrm{occ}}$ appears once without definition. Replace the display with $2E = s^2+1-k+(f-s-1)^2$, which is shorter, uses only defined symbols, and makes $E>0$ immediate from $k<s^2+1$.
+- *Legacy word "selected"* (`sections/02-quadratic-frobenius.tex`, lines 27, 62--66, 74; `sections/05-eight-arcs-q25.tex`, lines 36, 37, 145, 159, 166, 176, etc.): Referring to points of $\cC$ as "selected points" or "fixed selected points" is an artifact of internal/game terminology. Use "fixed points of $\cC$" and "conjugate pairs of $\cC$" throughout, reserving "chosen" for the deleted orbit $O\subseteq A$ in Definition~\ref{def:alternate-repair}.
+- *Contradictory "reproducibility" table for unreleased code* (`sections/07-formal-verification.tex`, lines 78--114 vs. 145--148): Line 78 introduces a 10-row table of internal Lean file paths (`FiniteGeom/...`, `RelativeConicArcs/...`) with "For reproducibility, the paper-facing declarations are located as follows," yet lines 145--148 admit that "Their source tree is not part of this release." Unreleased paths cannot support reproducibility. State the release boundary in paragraph 1 of Section 7, remove or clearly segregate the unreleased internal paths, and dedicate the reproducibility table to the publicly pinned `finitegeom-q25-certificates` package (`PairCertificate.allRows`, `ResidualMinimumOrbits.card_minimumOrbitUnion`, `Exhaustion.lean`, and `verification/q25-certificate-pin.json`).
+- *Companion citation convention* (`sections/03-pair-extension-criterion.tex`, line 39): Style guide line 185 asks programme papers to name a companion paper by its own title at first mention before citing it (`\cite{RuddClebschRigidity2026}`).
+- *Front-matter date* (`equivariant-robust-completion.tex`, line 37): Remember to update `\date{September 2026}` to the revision month when editing.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2ab90dca8289
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Audit-log register in literature boundary* (`sections/01-introduction.tex`, lines 99--103): "Bounded zbMATH Open, OpenAlex, Crossref, and source-level searches found no exact precursor... This is negative search evidence, not a claim of historical priority." Compress to one calm, standard sentence ("To our knowledge, neither the quantitative pair-extension criterion for arbitrary quadratic-Frobenius-invariant arcs nor the uniform $\PG(2,25)$ multiplicity theorem appears in the literature.") to remove review-dialogue residue (style guide lines 281--286).
+- *Repeated novelty disclaimer* (`sections/06-robust-repair.tex`, lines 177--182): Repeats the Lunelli--Sce scale disclaimer already stated in `01-introduction.tex` (lines 67--69). Fold the Ng--Wild reference into a single sentence after Corollary~\ref{cor:saturation} and drop the repeated disclaimer (style guide line 151).
+- *Defensive closing remark* (`sections/04-collision-correction.tex`, lines 73--75): "It does not classify the invariant arcs for which $L$ is small, and no such structural inverse theorem is claimed." Rewrite neutrally: "Corollary~\ref{cor:aggregate} characterizes equality via the defects $B$ and $R$; bounding $L$ when $M\ge N$ requires geometric estimates on $B$ and $R$, as in Section~\ref{sec:q25}."
+- *Redundant remark* (`sections/05-eight-arcs-q25.tex`, lines 288--296): Remark~\ref{rem:census} largely repeats lines 248--252 of the preceding proof. Trim to 2--3 sentences or merge into a brief scope remark.
+- *Forced page break* (`sections/07-formal-verification.tex`, line 157): `\clearpage` right before the short Conclusion leaves half a blank page before a 21-line final section; remove unless required by float layout.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2ab8c715dfde
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2ab7383e7fff
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Coupled center--mate-line bound lifts $(f,e)=(0,4)$ in $\PG(2,25)$ from $L\ge 5$ to $L\ge 29$ (computer-free).*
+   In the proof of Proposition~\ref{prop:four-profiles} (`sections/05-eight-arcs-q25.tex`, lines 65--105), each of the $12$ cross-pair secant orbits $O_i=\{m,\phi(m)\}$ has a fixed center $C_i$ that cannot lie on either of its two participating mate lines. Let $c_i\in\{0,1,2\}$ be the number of the other two mate lines passing through $C_i$, and put $S=\sum_{i=1}^{12} c_i$. Then:
+   - $C_i$ lies on /exactly/ $6-c_i$ empty carriers, so $B = 72 - S$ (exact, rather than $B\ge 48$).
+   - Each secant in $O_i$ meets the other two mate lines in nonfixed external points on /exactly/ $2-c_i$ of them, so $\sum u_x = 2\sum_{i=1}^{12}(2-c_i) = 48 - 2S$ (exact, rather than $\sum u_x \le 48$).
+   - The occupied-carrier second-moment contribution is at most $2(48-2S) = 96 - 4S$.
+   - Hence $2T \ge 210 - 72 - (96 - 4S) = 42 + 4S$, giving $T \ge 21 + 2S$ and $R \ge \lceil(21+2S)/2\rceil = 11 + S$.
+   - Substituting into $L = -54 + B + R$ cancels $S$ identically:
+     $$L \ge -54 + (72 - S) + (11 + S) = 29.$$
+   This raises the $(0,4)$ lower bound from $5$ to $29$ (and alternate repairs in Corollary~\ref{cor:q25-nonexceptional-repair} from $4$ to $28$) in three lines of algebra, with zero new hypotheses.
+
+2. *Retaining the carrier factor $E$ upgrades Theorem~\ref{thm:parameterized-repair} from linear to cubic in $s$ and removes the $s\ge 4$ restriction.*
+   In `sections/06-robust-repair.tex` (lines 138--146), the proof uses the occupation identity $2E = s^2+1-k+(f-s-1)^2$ only to conclude $E\ge 1$, discarding a factor of order $s^2/2$. In fact:
+   $$E \ge \left\lceil\frac{s^2+1-k}{2}\right\rceil$$
+   for all profiles (and $E \ge \frac{1}{2}(s^2+1-k+(s+1-k)^2)$ when $k\le s+1$). Therefore, whenever $W(k) < N(s)$,
+   $$\Npair(D) \ge \left\lceil\frac{s^2+1-k}{2}\right\rceil \bigl(N(s)-W(k)\bigr).$$
+   Two immediate consequences follow:
+   - The condition for at least $r$ alternate repairs weakens dramatically from $W(k)+r+1\le N(s)$ to $\lceil(s^2+1-k)/2\rceil(N(s)-W(k)) \ge r+1$. In particular, for $s\ge 2$ and $W(k)+1\le N(s)$ (just /one/ surviving pair per empty carrier), there are already at least $\lceil(s^2+1-k)/2\rceil - 1$ alternate repairs.
+   - In the "rectangular corollary" ($1\le k\le s+1$), the claimed restriction $s\ge 4$ (lines 126, 153--154: "The restriction $s\ge 4$ is genuine for this rectangle: $(s,k)=(3,4)$ misses the inequality by one") is purely an artifact of dropping $E$. At $(s,k)=(3,4)$ one has $N(3)-W(4)=3-2=1$ and $E\ge 3$ (in fact $\min_f E_f(N-M_f)=5$), giving at least $4$ alternate repairs! Thus the rectangular corollary holds for all $s\ge 3$ (and even $s=2$ for $k\le 2$).
+
+3. *Free $B$-lift in Theorem~\ref{thm:profile-envelope} at $s=7$, and explicit fixed-to-nonfixed vs. cross-pair split.*
+   Explicitly record the general structural dichotomy of the $M=fe+e(e-1)$ nonfixed secant orbits:
+   - The $fe$ fixed-to-nonfixed orbits have their fixed centers in $\cC\cap\PG(2,F)$ and therefore contribute $0$ to $B_\ell$ on every $\ell\in\cE$ (always visible).
+   - The $e(e-1)$ cross-pair orbits have fixed centers outside $\cC$ and each contribute at least $\pospart{s+3-f-e}$ to $B$.
+   Adding $B\ge e(e-1)\pospart{s+3-f-e}$ to Corollary~\ref{cor:aggregate} gives the general enhanced bound
+   $$\Npair(\cC) \ge E(N-M) + e(e-1)\pospart{s+3-f-e}$$
+   whenever the right-hand side is nonnegative. At $s=7$, $k=8$, the minimizing profile $(f,e)=(4,2)$ has $e(e-1)(s+3-f-e)=2\cdot 4=8$, lifting the uniform lower bound in Theorem~\ref{thm:main}(ii) and Theorem~\ref{thm:profile-envelope} from $319$ to $327$ (and alternate repairs from $318$ to $326$) for free. (For $s=8,9$, the minimizing profile is $(6,1)$ where $e=1$ and $B=0$, so $726$ and $1350$ remain unchanged.)
+
+4. *Exact formula for rational arcs ($e=0$) unifying Corollary~\ref{cor:clebsch-pair-extension}.*
+   State as a two-line corollary of Theorem~\ref{thm:pair-criterion} that for /any/ $f$-arc $H\subseteq\PG(2,s)$ viewed in $\PG(2,s^2)$, $M=0$ gives exact equality $\Npair(H)=\bigl(s^2+s+1-f(s+1)+\binom{f}{2}\bigr)\frac{s(s-1)}{2}$. Corollary~\ref{cor:clebsch-pair-extension} then becomes a one-line specialization $(s,f)=(11,6)$ rather than a standalone proof.
+
+** (ii) Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2ab6a7a63f50
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Geometric characterization and full $\mathrm{P}\Gamma\mathrm{L}(3,5)$-fusion of the five $L=32$ orbits in Proposition~\ref{prop:f2}.*
+  The five $G$-orbits have sizes $200, 400, 400, 200, 400$ under $G\cong\mathrm{AGL}(1,5)^2$ of order $400$. Adjoining the fixed-point swap $\tau:[X:Y:Z]\mapsto[X:Z:Y]$ gives $\widetilde{G}=G\rtimes\langle\tau\rangle$ of order $800$: the two $200$-orbits must each have a homology/involution stabilizer of order $2$ in $G$, and at least one $400$-orbit must be $\tau$-invariant. Identifying the $\mathrm{P}\Gamma\mathrm{L}(3,5)$-classes of these minimizers—and checking whether they lie on $\phi$-invariant conics—would turn a raw orbit census into geometric understanding.
+- *Exact threshold for invariant eight-arcs at $s\le 4$ and exact minima for $(4,2)$ and $(0,4)$ at $s=5$.*
+  For $s=3$ ($\PG(2,9)$), complete $8$-arcs exist, so $s\ge 4$ is the natural boundary to test: does every $\phi$-invariant $8$-arc in $\PG(2,16)$ admit a legal conjugate-pair extension? Likewise, for $s=5$, knowing the exact minima of $L$ in profiles $(4,2)$ (currently $\ge 4$) and $(0,4)$ (now $\ge 29$) would tell whether $f=4$ is truly the global minimizer of $\PG(2,25)$ or whether $L$ is much larger there too.
+- *Higher-degree Galois extensions $\F_{s^d}/\F_s$ ($d\ge 3$) and higher projective dimension $\PG(r,s^2)$.*
+  For $d=2$, every nonfixed orbit spans a unique fixed carrier line; for $d\ge 3$, orbits split into collinear orbits (on a fixed line) and noncollinear orbits (whose secant lines introduce internal obstructions). By contrast, for $d=2$ in $\PG(r,s^2)$ ($r\ge 3$, corresponding to $[k,r+1]_{s^2}$ MDS codes), every nonfixed conjugate pair still determines a unique fixed mate line, so the carrier decomposition generalizes directly with $(r-1)$-secant spaces replacing secant lines.
+- *Sharpness of the pair-saturation bound \eqref{eq:saturation}.*
+  Does there exist an infinite family of pair-saturated $\phi$-invariant arcs in $\PG(2,s^2)$ of size $\Theta(s)$, or does the Frobenius symmetry force a strictly larger asymptotic minimum?
+
+** (iii) Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2ab570683cb0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Unstated orbit-code bijection in the proof of Proposition~\ref{prop:f2} (`sections/05-eight-arcs-q25.tex`, lines 192--208).*
+   The proof states: "The standard pair above has orbit code $5$. Compatibility with both $A$ and $B$ forces every selected nonfixed pair to have code at least $5$; injectivity makes the other two codes strictly larger than $5$." Because the bijective enumeration $\{0,\dots,309\}\leftrightarrow\{\text{nonfixed pairs}\}$ is never defined in the manuscript, a referee cannot verify from the text why codes $0,\dots,4$ are incompatible with $\{A,B\}$ or why code $5$ is $\{[1:\omega:\omega],[1:-\omega:-\omega]\}$. Either state the explicit enumeration (or list codes $0,\dots,5$) in the manuscript, or explicitly assign the compatibility/code-$5$ identification to the kernel-checked certificate boundary.
+2. *Profile $(f,e)=(8,0)$ is vacuous in $\PG(2,25)$ (`sections/05-eight-arcs-q25.tex`, Table 1, Proposition~\ref{prop:four-profiles}, Theorem~\ref{thm:q25}, Corollary~\ref{cor:q25-nonexceptional-repair}).*
+   An arc with $(f,e)=(8,0)$ would be an $8$-arc in the Baer subplane $\PG(2,5)$, which is impossible because the maximum arc size in $\PG(2,s)$ is $s+1=6$ for odd $s=5$ (Bose's theorem). All statements remain vacuously true, so this is not an error of correctness, but listing $(8,0)$ alongside realized profiles in Table 1 and Corollary~\ref{cor:q25-nonexceptional-repair} without noting its nonexistence is a noticeable oversight for a finite-geometry referee. (Similarly, in `sections/06-robust-repair.tex`, line 136, when $k\ge 2$ is even, $W(k)$ is attained by /both/ $f=0$ and $f=2$, not only $f=0$.)
+3. *Spurious $s\ge 4$ claim in Theorem~\ref{thm:parameterized-repair} (`sections/06-robust-repair.tex`, lines 153--154).*
+   Saying "The restriction $s\ge 4$ is genuine for this rectangle: $(s,k)=(3,4)$ misses the inequality by one" conflates sharpness of the /weakened inequality/ $W(k)+2\le N(s)$ with necessity of $s\ge 4$ for the /mathematical conclusion/ (alternate repair for $1\le k\le s+1$). As shown above, $(s,k)=(3,4)$ actually has $\Npair(D)\ge 5$ (at least $4$ alternate repairs). Clarify that $(3,4)$ misses the single-carrier inequality $W(k)+2\le N(s)$ by one, or upgrade the theorem using $E$ so $s\ge 3$ is covered.
+4. *Loose intermediate bound in Theorem~\ref{thm:parameterized-repair} (`sections/06-robust-repair.tex`, line 137).*
+   The proof states "Condition~\eqref{eq:repair-phase} implies $k\le 2s+1$. For $s\ge 3$ this gives $k<s^2+1$." While true, it is needlessly loose: $W(k)+1\le s(s-1)/2$ already implies $(k-1)^2 < 2s(s-1)$, hence $k < 1+\sqrt{2}\,s < s^2+1$ for all $s\ge 2$.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-87b3-74ef-9522-2ab4a87195d4
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Apply the two free mathematical upgrades (coupled $(0,4)$ bound $L\ge 29$, and the carrier-factor $E$ upgrade in Theorem~\ref{thm:parameterized-repair} + free $B$-lift $319\to 327$ at $s=7$).* These require only a few lines of elementary algebra, strengthen three headline results simultaneously, eliminate the spurious $s\ge 4$ caveat, and note the vacuity of $(f,e)=(8,0)$ in $\PG(2,25)$.
+2. *Close the trust-boundary gaps in Proposition~\ref{prop:f2} and Section 7.* Explicitly state (or move to the certificate boundary) the orbit-code enumeration for codes $0\text{--}5$ in `05-eight-arcs-q25.tex`, align the abstract with the actual public release boundary, and replace the unreleased-paths "reproducibility" table in `07-formal-verification.tex` with a clean table for the publicly pinned `finitegeom-q25-certificates` artifact.
+3. *Rewrite Section 8 (`08-conclusion.tex`) as a real mathematical conclusion and clean up the minor notation/prose rough edges.* Replace the abstract recap with a synthesis of the $(2,3)$ obstruction and 3--4 concrete open problems (geometry/$\mathrm{P}\Gamma\mathrm{L}(3,5)$-fusion of the five $L=32$ orbits, $s=4$ eight-arcs, $d\ge 3$ Frobenius, sharpness of \eqref{eq:saturation}), and fix the undefined symbols ($r$, $(x)_+$, $E_{\mathrm{occ}}$), the dangling Hilbert--90 mention, and the legacy word "selected."

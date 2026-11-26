@@ -1,0 +1,194 @@
+#+title: Paper audit — Reconstructing PG(2,13), Its Conic, and Polarity from the Minimum Words of a Binary Conic Code
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce6534c5263a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This paper (Paper IV of the /Clebsch: Rigidity from Sparse Shadows/ programme) proves that the binary passant-by-internal incidence code \(K = \ker_{\F_2} M\) of a nonsingular conic in \(\PG(2,13)\) has parameters \([78,36,12]_2\) and exactly \(364\) minimum-weight codewords in four \(\PGL(2,13)\)-orbits of size \(91\) (three chord-indexed toric families and one octahedral family), each spanning \(K\).  From the weighted pair concurrences \(c(P,Q)\) in the minimum supports alone, it reconstructs the \(78\) passant incidence rows, the six-class Hollmann--Xiang elliptic association scheme, the full automorphism group \(\PGL(2,13)\), and (via Sylow-\(13\) subgroups and involutions) the entire marked plane \(\PG(2,13)\), conic, and polarity—establishing exact reconstruction arity two.
+
+The prose is disciplined, calm, and unusually transparent about its proof-and-verification boundary (Section 5 and Table 1 are models of honest trust reporting), with strong standalone identity matching the programme-paper rules.  Its main expositional weaknesses are a near-total absence of intermediate theorem/lemma structure across Sections 2--5 (only two theorem-like environments in 1173 lines), a direct notation collision (`A_0` is both a point in Section 2.1 and a matrix in Sections 3--4), two verification filenames embedded inside proofs, an undefined "theta" label appearing only in Sections 5--6, and a two-paragraph conclusion with no open problems.
+
+Mathematically, the audit uncovers **one genuine prose-level logical error paired with a drastic simplification** (in weight 10, \(m=6\), omitting "induced" makes line 414 literally false for orbit `0123` by Dirac's theorem, while simply excluding the three forbidden unused points of the fixed 4-line kills all four \(D_{14}\)-orbits by cardinality \(|X\setminus\ell|\in\{4,0,2,2\}<6\) with zero subgraph checking), **one missing-row gap plus an algebraic simplification in Section 4** (line 665 claims only 7 integral intersection rows are used while line 688 needs two more, and adding a single intersection number \(p_{9,10}^{12}\bmod 2\) eliminates the \(78\times 78\) Gaussian elimination \(\operatorname{rank}(B+I)=78\)), and **a major free strengthening of Theorem 1.1**: the *unweighted mod-2* \(2\)-section \(R_{\mathcal H}\)—and indeed the unweighted mod-2 pair graph of *any single* \(91\)-word orbit—is already a complete invariant of the entire marked conic plane, polarity, and elliptic scheme, giving \(\Aut(R_{\mathcal H}) = \Aut(A_0) = \Aut(A_9) = \Aut(A_{10}) = \Aut(A_{12}) = \PGL(2,13)\).
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce64af3b8534
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce63d1a60541
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Deduplicate the four-fold summary on pp. 1--2 (lines 47--56, 80--86, 114--130, 140--188).*  The same reconstruction chain (incidence rows \(\to\) elliptic scheme \(\to\) \(\PGL(2,13)\) \(\to\) marked conic plane and polarity; unary constancy \(\implies\) arity 2) is recited four times before page 2 ends.  Tighten the opening paragraph (lines 77--86) so it poses the inverse problem and fixes the input without pre-summarizing Theorem~\ref{thm:main}, per =style-guide.md= ("Audit the overview, reading map, section openings, and conclusion for duplicated proof summaries").
+- *Abstract polish (lines 54, 57--58).*  Line 54 refers to "this marked presentation" before defining that phrase; replace with "the marked conic plane and polarity".  Lines 57--58 ("The binary relation algebra acts on \(K\) through \(\F_8\), making \(K\) twelve-dimensional over that field") read as an unmotivated addendum; add one clause stating its role ("certifying that every minimum-word orbit spans \(K\)").
+- *Forward reference to undefined \(A_9\) in the introduction (lines 208--214).*  The literature paragraph refers to "the eigenvalues \(\alpha,\alpha^2,\alpha^4\) of \(A_9\)" and "direct Gram certificates" before \(A_9\) has been defined.  Either gloss \(A_9\) ("a distinguished relation operator \(A_9\) of the elliptic scheme") or defer the symbol \(A_9\) to Section 4.
+- *Upgrade the boxed "Proof and reading map" (lines 140--188).*  The paper already loads =tikz= with =arrows.meta,positioning= (lines 12--13), yet the reading map is built from raw =\fbox{\parbox{...}}= inside a =tabular= with =\searrow, \swarrow, \Downarrow=.  Rendering it in TikZ and distinguishing the logical proof flow from the section-skip map (notice that both top boxes cite Section 2 and the next three cite Section 3) will make the hierarchy cleaner.
+- *Programme-paper boundaries (lines 925, 1091--1096).*  The front matter, title case, date format, and placement of the unnumbered coda after the Conclusion all comply with =style-guide.md=.  Two minor snags:
+  1. Line 925 quotes the literal command output =\texttt{Paper-IV q=13 evidence: PASS}= inside Section 5 (running body).  If keeping the literal stdout string, fine; otherwise note that programme ordinal numbers should stay out of running body text.
+  2. In the coda's Figure~\ref{fig:programme-map} caption (lines 1091--1096), "Paper~V's global-negation/\(\F_4\) torsor" and "the chordal-line torsor" are undefined jargon for a standalone reader, and Paper V is never named by its own title or cited (=style-guide.md=, *Programme papers*).
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce621e5d447b
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Introduce intermediate propositions/lemmas and explicit =\begin{proof}= blocks (Sections 2, 3, 4, 5).*  Across 1173 lines there are only two theorem-like environments (`thm:main` at line 106 and `prop:hidden-field` at line 720); Sections 2, 3, and 5 are unbroken prose ending with "This completes the proof of Theorem~\ref{thm:main}." (line 901).  Breaking out the natural structural milestones (`prop:distance-twelve` with `lem:weight-eight` and `lem:weight-ten`; `prop:minimum-orbits`; `prop:pair-reconstruction`; `prop:automorphism-group`; `prop:ambient-plane`) with stable semantic labels satisfies =style-guide.md= ("Read only the theorem statements and section openings. They should tell a coherent story") and sharpens the mapping to Table~\ref{tab:trust}.
+- *Remove verification filenames from inside mathematical proofs (lines 586--588, 731--733).*  =style-guide.md= explicitly forbids interrupting proofs with checker filenames.  Move `verification/verify_pair_reconstruction.py` / `pair_reconstruction.json` (lines 586--588) and `verification/verify_hidden_field.py` / `hidden_field.json` (lines 731--733) into Section 5 and Table~\ref{tab:trust}.
+- *Replace the opaque 12-point coordinate dump in Section 2.2 (lines 435--445).*  Instead of listing twelve unexplained projective coordinates to establish \(d(K)\le 12\), display the one-line toric codeword \(S_2(e) = \{(x:1:7x^{-1}) : x\in\F_{13}^\times\}\) (from Section 3.1) and point forward to its 4-line discriminant proof (lines 521--531).  This eliminates an unverified coordinate list and connects Sections 2 and 3.
+- *Explain the meet-in-the-middle mechanism for the \(10^{11}\) fixed-point domain (lines 464--474).*  The fourth input size \(6^7\binom{35}{2}^2 \approx 10^{11}\) looks unsearchable by naive iteration; adding one phrase explaining that "syndrome-indexed" means a meet-in-the-middle hash split of the 11 choices into two halves makes completeness and tractability immediately transparent.
+- *Add two short reader bridges where steps are compressed:*
+  1. Line 279: note in half a clause that \(h(P,R,Q)=h(P,Q,R)^{-1}\), so the adjacency relation \(h(P,Q,R)=1\) in the 42-vertex local graph is symmetric.
+  2. Line 374: gloss "pencil parity gives secant degree zero or two" with "(since the seven passants through a support point absorb at least seven, and an odd number, of the nine remaining support points)".
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce6128134e63
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Direct notation collision on `A_0` (lines 292--294 vs. lines 564, 668).*  In Section 2.1, `A_0 = (1:1:7)` (with `A_i, B_i, C_i`) is a *point* in the first cyclic 14-orbit, and `C` (line 309) is the \(42\times 42\) PSD matrix.  In Sections 3.2 and 4, `A_0` is the *passant-incidence adjacency matrix* (\(\rho=0\)), and `B = A_9` (line 697).  Rename the three cyclic 14-orbits in Section 2.1 (e.g. \(u_i, v_i, w_i\) or \(P_i^{(1)}, P_i^{(2)}, P_i^{(3)}\))—and explicitly note that these three orbits *are* the relations \(A_{10}(P), A_9(P), A_{12}(P)\) of Section 3.2!
+- *Undefined term "theta" (lines 912, 933, 1040).*  Sections 5 and 6 refer to "the theta matrix", "the theta inequality", and "The theta form" without ever mentioning Lovász's \(\vartheta\)-function or naming \(C\) a theta matrix in Section 2.1.  Add one sentence in Section 2.1 identifying \(C/10\) as a Lovász \(\vartheta\)-certificate showing \(\omega(\Gamma_P) = \vartheta(\overline{\Gamma_P}) = 5\).
+- *Opaque or undefined local notations:*
+  - Line 130: "in its symmetric-square action on the \(78\) internal points"—gloss once (identifying \(\PG(2,13) \cong \mathbf P(\operatorname{Sym}^2 \F_{13}^2)\)) or write "in its natural projective action".
+  - Line 538: "matching profile \((2,3)\) inside those orbits (and two crossing pairs)"—unpack once as "two secant pairs inside the \(6\)-orbit, three inside the \(8\)-orbit, and two crossing between them".
+  - Line 605: specify "in \(\F_{13}\)" for \(\lambda = 1/4 + 1/(-2+u+u^{-1})\) so \(1/4\) is not read in \(\mathbf Q\).
+  - Line 807: define the Iverson bracket \([P=P_i]\) at first use (currently explained only 19 lines later at line 826).
+  - Line 816: define the Bose--Mesner intersection number symbol \(p_{3,9}^{10}\) before using it (it does not appear in the Section 4 table).
+  - Line 290 vs. line 25: standardize blackboard bold (`\mathbb Z`, `\mathbb P`, `\mathbb F`) vs. boldface (`\mathbf Z`, `\mathbf P`).
+- *Trust-boundary polish (lines 915--917, 927).*  Remove drafting-history phrasing ("The earlier clique and syndrome programs", line 915; "retain their original exact replays", line 917); state neutrally what independent checks are bundled.  Also add a stable repository/archival reference or DOI placeholder for the separately distributed Lean package (line 927), per =style-guide.md= line 255.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce60c84c8006
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Line 276:* `t = 13 + 3 - 1 - 8 = 7` is an awkward way to write \(t = q + 2 - k = 13 + 2 - 8 = 7\) for the number of tangents per point of a \(k\)-arc in \(\PG(2,q)\).
+- *Lines 693--695:* Exact repetition of lines 678--682 ("These numbers come from fixing \(P=(1:0:2)\)... Transitivity on each ordered relation makes those seven representative rows the full matrix identities").  Delete lines 693--695.
+- *Lines 648--650:* Repeats the intrinsic-vs.-frame disclaimer already stated at lines 133--137; trim to a one-clause callback.
+- *Line 728:* "The identification of a named \(\alpha\) is canonical up to Frobenius" is slightly tangled (since \(B=A_9\) itself is canonically fixed by \(c(P,Q)=12\)).  Rewrite as: "The operator \(B=A_9\) is canonical; the isomorphism \(\F_2[B]\cong\F_8\) is canonical up to Frobenius."
+- *Conclusion (lines 1036--1053):* Currently two short paragraphs that restate the abstract without posing open problems (=style-guide.md=, *Conclusions and open problems*).  Add 2--3 concrete open problems (see Section 3 below).
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5f72010439
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps and errors spotted
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5e945a746e
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+*** 1. Weight 10, \(m=6\): missing "induced" makes line 414 literally false for orbit `0123` (and an immediate simplification kills all four orbits by size alone)
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5d37a5207f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *The error:* In Section 2.2 (lines 405, 413--414), row `0123` has \(|X|=7\) and secant degree sequence \((3,3,4,4,4,4,4)\), and line 414 claims that "none of their induced secant graphs contains the required six-vertex two-regular subgraph."  As written ("subgraph", not "induced subgraph"), this is **false**: *every* 7-vertex graph \(G\) with degree sequence \((3,3,4,4,4,4,4)\) contains a non-induced \(C_6\):
+  - If the two degree-3 vertices \(u,v\) are non-adjacent, then \(G-u\) has degree sequence \((3,3,3,3,4,4)\) and is Hamiltonian by Dirac's theorem (\(\delta=3\ge 6/2\)).
+  - If \(u,v\) are adjacent, then \(G-u\) has degree sequence \((2,3,3,4,4,4)\) with \(\deg_{G-u}(v)=2\).  Deleting \(v\) leaves a 5-vertex graph \(H\) with \(8\) edges (\(K_5\) minus two edges).  The only pair of vertices in \(K_5 - 2e\) lacking a Hamiltonian path is the two degree-4 vertices when the two missing edges share a vertex \(a\); but if \(v\) were joined to those two vertices, then \(a\) would also have degree \(2\) in \(G-u\), contradicting \((2,3,3,4,4,4)\).
+  The verification script (=verify_weight_ten_moment.py=, lines 226--235; =weight_ten_moment.json=, line 697) actually checks for an *induced* 2-regular 6-subset (`two_regular_six_subsets: 0`), which is the right condition.
+- *The drastic simplification:* Because \(n_4=1\) and \(n_6=0\), the three unused internal points of the unique 4-point passant \(\ell\) **cannot** belong to \(S\).  In the paper's definition of \(X\) (line 412, confirmed by =verify_weight_ten_moment.py= lines 212--217), all three unused points of \(\ell\) are *retained* in \(X\) (since each is passantly joined to the four fixed points via \(\ell\) itself).  Excluding those three forbidden points leaves:
+  \[
+   |X\setminus\ell| = |X| - 3 \in \{4,\, 0,\, 2,\, 2\}
+  \]
+  for the four \(D_{14}\)-orbits `0123`, `0124`, `0134`, `0135` respectively.  Every single orbit has strictly fewer than \(6\) eligible off-line points!  Thus \(m=6\) is ruled out *purely by cardinality* \(|X\setminus\ell|\le 4 < 6\), eliminating the secant-degree column and all 6-subset checks completely.
+
+*** 2. Section 4: missing intersection rows for \(A_1 e_K = A_3 e_K = 0\) (line 665 vs. line 688)
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5cd2cb8851
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- Line 665 states "Only the following integral intersection rows are used:" and displays seven rows (\(A_0^2, A_0 A_9, A_0 A_{10}, A_0 A_{12}, A_9^2, A_{10}^2, A_{12}^2\)).  However, \eqref{eq:scheme} at line 688 asserts \(A_1(A_9+A_{10}+A_{12}) = 0\) and \(A_3(A_9+A_{10}+A_{12}) = 0\), which do *not* follow from those seven rows (none of which involves \(A_1\) or \(A_3\) on the left).  They are needed for Proposition~\ref{prop:hidden-field}'s claim that the *entire* Bose--Mesner algebra maps onto \(\F_8\) on \(K\).  Either add the two rows \(A_0 A_1, A_0 A_3\) (or \(A_1 e_K, A_3 e_K\) directly) or qualify line 665.
+- Conversely, line 701--702 claims "The same representative multiplication gives \(e_K^2 = e_K\)": this needs no computation at all, since \(e_K = I + A_0^2\) and \(A_0 e_K = 0\) immediately give \(e_K^2 = (I+A_0^2)e_K = e_K\).
+
+*** 3. Section 5: minor logical bridges in the adjoint-model identification (lines 882--885, 896)
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5b54a0051c
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- Lines 882--885 assert the three equivalences between trace-polarity orthogonality \(\operatorname{tr}(XY)=0\) in \(\mathbf P(\mathfrak{sl}_2(\F_{13}))\) and the intrinsic rules (i)--(iii) without proof.  Adding the single identity \(XY + YX = \operatorname{tr}(XY) I\) for \(X,Y\in\mathfrak{sl}_2\) makes all three equivalences a two-line self-contained proof (in particular, for nilpotent \(N\) and nonsingular \(A\), \(ANA = \operatorname{tr}(AN)A + \det(A)N \in \F_{13}^\times N \iff \operatorname{tr}(AN)=0\) since \(A,N\) are linearly independent).
+- Line 896 ("Consequently the old matrix \(M\) is exactly the internal--internal block of the recovered polarity matrix") skips one sentence: the \(G\)-equivariant bijection \(P \mapsto j_P\) identifies the old \(A_0\)-neighborhood of \(P\) with the recovered polar neighborhood of \(j_P\) specifically because \(D_{28} = G_P = C_G(j_P)\) has a *unique* orbit of size \(7\) on the remaining \(77\) internal points.
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5a6793fea9
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+*** 1. Free strengthening of Theorem~\ref{thm:main}: the *unweighted mod-2* \(2\)-section \(R_{\mathcal H}\)—and any single 91-word orbit—is already a complete invariant
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce59b442a17a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- Theorem~\ref{thm:main} currently states that *weighted* pair concurrences \(c(P,Q)\) recover \(M\), \(\mathcal A\), \(\PGL(2,13)\), and \(\PG(2,13)\), while pair parity \(R_{\mathcal H}\) recovers \(K\).
+- Because \(K\) intrinsically determines \(\mathcal H = \{\supp(c) : c\in K,\ \operatorname{wt}(c)=12\}\), which in turn determines \(c(P,Q)\), \(M\), \(\mathcal A\), \(\Aut(\mathcal A)\), and \(\PG(2,13)\), the **unweighted mod-2 pair graph \(R_{\mathcal H}\) alone** (a single 28-regular graph on 78 vertices) is already a complete invariant of the entire marked conic plane, polarity, and elliptic scheme!  (Weighted pairs still retain a distinct role: they give *direct* combinatorial recovery of \(M\) and \(\mathcal A\) without passing through \(K \to \mathcal H\).)
+- Even stronger: by lines 787--793, each individual 91-word orbit \(\mathcal H_i\) has mod-2 Gram matrix \(N_i^{\mathsf T}N_i \in \{A_9, A_{10}, A_{12}\}\), and by line 718 each of \(A_9, A_{10}, A_{12}\) has binary image \(K\).  Hence:
+  1. **The unweighted mod-2 pair graph of any single minimum-word orbit (91 words)** already reconstructs \(K\), all 364 minimum words, \(M\), \(\mathcal A\), and the entire marked plane \(\PG(2,13)\).
+  2. Any coordinate permutation preserving \(A_0\), \(R_{\mathcal H}\), \(A_9\), \(A_{10}\), or \(A_{12}\) preserves \(K\) (as kernel or image over \(\F_2\)), hence lies in \(\Aut(K) = \PGL(2,13)\).  This gives the strengthened rigidity chain for free:
+     \[
+      \Aut(A_0) = \Aut(R_{\mathcal H}) = \Aut(A_9) = \Aut(A_{10}) = \Aut(A_{12}) = \Aut(K) = \Aut(\mathcal H) = \Aut(\mathcal A) = \PGL(2,13).
+     \]
+- Moreover, summing the four orbit Gram identities modulo 2 gives \(R_{\mathcal H} = \sum_{i=1}^4 N_i^{\mathsf T}N_i = A_9 + A_9 + A_{12} + A_{10} = A_{10} + A_{12}\), and since \(A_0 R_{\mathcal H} = 0\) and \(R_{\mathcal H}|_K = \alpha^2 + \alpha^4 \in \F_8^\times\), the claim \(\operatorname{rank} R_{\mathcal H} = 36\) and \(\operatorname{im} R_{\mathcal H} = K\) (asserted without proof at line 637) follows *purely algebraically* from Proposition~\ref{prop:hidden-field}.
+
+*** 2. Eliminate the \(78\times 78\) binary elimination \(\operatorname{rank}(B+I)=78\) in Proposition~\ref{prop:hidden-field}
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce58ffc33e02
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- Currently (lines 731--738), the proof of \(B^3+B^2+I=0\) on \(K\) relies on a \(78\times 78\) Gaussian elimination (`verify_hidden_field.py`) to show \(\operatorname{rank}(B+I)=78\) and cancel \((B+I)\) from \((B+I)(B^3+B^2+I)=0\).
+- This elimination is completely unnecessary.  Since \(A_9^2 = A_{10} \pmod 2\) on all of \(\F_2^{78}\), we have \(B^3 = A_9 A_{10}\) on \(K\).  Restricting \(A_9 A_{10} = \sum_r p_{9,10}^r A_r\) to \(K\) (where \(A_0=A_1=A_3=0\) and \(I = e_K = A_9+A_{10}+A_{12}\)) uses only three intersection numbers:
+  - \(p_{9,10}^9 = p_{9,9}^{10} = 1\) (already in line 673, since \(v_9 = v_{10} = 14\));
+  - \(p_{9,10}^{10} = p_{10,10}^9 = 2\) (already in line 674);
+  - \(p_{9,10}^{12}\), a single integer (odd, computable by checking 14 neighbors of \(P=(1:0:2)\) against \(Q=(1:2:10)\)).
+  Hence on \(K\), \(B^3 = A_9 + A_{12} = (A_9+A_{10}+A_{12}) + A_{10} = I + B^2\), proving \(B^3+B^2+I=0\) directly from the Bose--Mesner table with zero \(78\times 78\) elimination.
+
+*** 3. Name the four orbits \(N_1, N_2, N_3, N_4\), give the closed-form toric concurrence formula, and highlight the \(q=13\) coincidence
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce57d643f44a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- Lines 776--781 list the concurrence tables of \(N_1, N_2, N_3, N_4\) without identifying which row corresponds to \(X_O, S_2, S_5, S_{11}\).
+- On any toric support \(S_r(e) = \{(x:1:r^{-1}x^{-1}) : x\in\F_{13}^\times\}\), setting \(u = x/y \in \F_{13}^\times \setminus \{1\}\) gives the exact one-line closed form
+  \[
+   \rho(P(x), P(y)) = \frac{\bigl(2r - (u+u^{-1})\bigr)^2}{(r-1)^2}.
+  \]
+  This computes the entire concurrence rows of \(S_2, S_5, S_{11}\) by hand (no machine needed!).  In particular, \(P(x)\perp P(y) \iff u^2 - 2ru + 1 = 0\) has discriminant \(4(r^2-1)\), which is a square for \(r\in\{2,11\}\) (\(r^2-1 \equiv 3\)) and a nonsquare for \(r=5\) (\(r^2-1 \equiv 11\)).  Therefore:
+  - \(S_2, S_{11}\) are \(N_3, N_4\) (swapped by \(r\mapsto -r\), with \(A_0\)-entry \(4\) and Gram scalars \(A_{10}, A_{12}\));
+  - \(S_5\) and the octahedral orbit \(X_O\) are \(N_1, N_2\) (both with \(A_0\)-entry \(0\)—meaning every support in \(S_5\) and \(X_O\) is a **polar-independent set** of 12 internal points—and both with Gram scalar \(A_9\)).
+  - Remarkably, the three toric orbits carry the three Galois-conjugate Gram scalars \((\alpha, \alpha^2, \alpha^4)\) of \(\F_8\)!
+- *Structural explanation of \(q=13\):* The paper never explains *why* there are three toric families and *why* the octahedral family shares both their weight and their orbit size \(91\).  For general \(q\equiv 1\pmod 4\), the Legendre-sum count of \(r\in\F_q^\times\) with \(\chi(r)=-1\) and \(\chi(r-1)=1\) is \((q-1)/4\) (giving \(3\) at \(q=13\)), and each toric family has weight \(q-1\) and stabilizer \(D_{2(q-1)}\).  It is the numerical coincidence \(q-1 = 12\) and \(2(q-1) = 24 = |S_4|\)—unique to \(q=13\)—that places the 12-point \(S_4\)-orbit \(X_O\) in the exact same weight layer with the exact same orbit size \(91\) as the toric families.
+- *Conceptualizing the octahedral check:* Since \(X_O\) is \(O\)-invariant, its syndrome \(M\mathbf 1_{X_O}\) is \(O\)-invariant, so verifying \(X_O\in K\) requires checking only one representative per \(O\)-orbit on the 78 internal points (a handful of orbits) rather than all 78 passants.
+
+*** 4. Two additional free structural insights
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5691870e0f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- *Every minimum codeword is a \(\{0,2\}\)-set on passants:* Because only the \((1^7; 4)\) domain is nonempty in Section 3 (output \(0,0,0,56\)), every point of every minimum support has multiplicity \(1\) on each of its \(7\) passant fibres—i.e., *every minimum-weight word of \(K\) meets every passant line in \(0\) or \(2\) points* (equivalently, its induced secant graph is \(4\)-regular on \(12\) vertices).  Stating this one-sentence corollary makes the geometry of the 364 minimum words immediately memorable.
+- *Unifying Section 2.1 with Sections 3.2/4 and demystifying \(\chi_C(x)\):* Note explicitly that the three cyclic 14-orbits \(A, B, C\) of passant-join neighbors of \(P=(1:0:2)\) in Section 2.1 are precisely the three elliptic relations \(A_{10}(P), A_9(P), A_{12}(P)\) (via \(A_0^2 = 7I + A_9 + A_{10} + A_{12}\)).  And explain in two sentences that block-circulant DFT over \(\mathbf Z/14\mathbf Z\) decomposes \(C\) into fourteen \(3\times 3\) Hermitian blocks of rank \(2\) (explaining \(x^{14}\)), with \(k=0,7\) giving the two quadratics and the two Galois orbits \(k\in\{1,3,5\}\) and \(k\in\{2,4,6\}\) (paired with \(-k\)) giving \(f(x)^2 g(x)^2\).
+
+** Genuine open conjectures and follow-on theorems (for the Conclusion)
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce558aec6cc3
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+1. *Does an octahedral (or tetrahedral) orbit beat the Droms--Mellinger--Meyer bound \(q-1\) at \(q=17\)?*  At \(q=17\equiv 1\pmod 8\), \(S_4 \le \operatorname{PSL}(2,17)\) and the four toric families have weight \(q-1=16\).  Does a 12-point \(S_4\)-orbit of internal points still lie in \(K_{17}\), giving \(d(K_{17})\le 12 < 16\), or is the octahedral codeword \(X_O\) sporadic to \(q=13\)?  (This is an immediately testable, high-interest finite-geometry question.)
+2. *Arity-2 reconstruction threshold across \(q\):* For which odd prime powers \(q\) does the unweighted mod-2 \(2\)-section \(R_{\mathcal H}\) (or weighted \(2\)-section \(c\)) of the minimum-support hypergraph of \(K_q\) reconstruct \(\PG(2,q)\), the conic, and its polarity?  (Testing \(q=5,7,9,11\) would identify the exact onset of arity-2 rigidity.)
+3. *Operator-field structure of \(K_q\) for general \(q\equiv 1\pmod 4\):* Does the binary Bose--Mesner algebra of the Hollmann--Xiang elliptic scheme always act on \(K_q\) through a product of finite fields \(\prod \F_{2^{d_i}}\) corresponding to the Frobenius orbits on the \((q-1)/4\) Madison--Wu simple constituents (governed by \(\operatorname{ord}_2\) on the nonsplit torus)?
+4. *Conceptual replacement of the remaining finite leaves:* Can the 33-orbit \(D_{28}\) tree search in weight 10 (\(m=10\)) and the \((1^7;4)\) meet-in-the-middle exhaustion in weight 12 be replaced by spectral/SDP or algebraic-geometry obstructions analogous to the weight-8 Segre--Lovász certificate?
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-880c-750f-9248-ce5429913ae8
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fix the weight-10 \(m=6\) inaccuracy and apply the \(|X\setminus\ell|\le 4<6\) simplification (Section 2.2, lines 402--415), plus fix the Section 4 intersection-row gap and drop \(\operatorname{rank}(B+I)=78\) (lines 665--738).*  This eliminates both genuine technical glitches in the paper while *shortening* the proof and removing a \(78\times 78\) Gaussian-elimination leaf.
+2. *Upgrade Theorem~\ref{thm:main} and Section 4 with the free unweighted-parity / single-orbit completeness and full automorphism chain \(\Aut(A_0)=\Aut(R_{\mathcal H})=\Aut(A_9)=\Aut(A_{10})=\Aut(A_{12})=\PGL(2,13)\).*  Requires zero new computation, sharpens the headline information-threshold result (even unweighted mod-2 pair data of a single 91-word orbit is a complete invariant), and unifies Section 3.2 with Section 4 via \(R_{\mathcal H} = \sum N_i^{\mathsf T}N_i = A_{10}+A_{12}\).
+3. *Restructure Sections 2--5 with labeled intermediate propositions, fix the `A_0` notation collision and undefined "theta", identify \(N_1,\dots,N_4\) with \(X_O, S_2, S_5, S_{11}\) via the closed-form toric \(\rho\)-formula, and add concrete open problems to the Conclusion.*  This brings the paper into full compliance with =papers/style-guide.md= and makes the conceptual architecture visible on a first pass.

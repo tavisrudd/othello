@@ -1,0 +1,162 @@
+#+title: Paper audit — Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a7135c07fdb0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript (Paper V of the Clebsch series) translates strength-two signed trades over $\Fp$ ($p \ge 5$) into $[[2p,p-1,2]]_p$ CSS error-detecting codes with transversal cubic phase gates, evaluates the exact Hessian-rank Pauli spectra of the $p=7$ and $p=11$ conic-matching ("Clebsch") phases, proves a bounded magic-state factory advantage for the six-qudit $p=7$ code over a specified independent-distillation menu, and interprets a five-qudit chordal restriction of the $p=11$ phase and its residual sign involution operationally. The prose is unusually clean, calm, and free of inflated or chatbot-register phrasing, and its verification boundaries are stated with exemplary honesty; the main expositional weaknesses are a few notation collisions ($M$, $r$, $q$), minor programme-paper boundary lapses, a reversed theorem/proposition hierarchy that spotlights the setup dictionary over the main findings, and several overly compressed proof bridges. Mathematically, the audit uncovers a major low-hanging upgrade: a 6-line sub-multiset purity argument on the *already computed* Pauli spectrum proves that $|F_7\rangle$ (as well as both five-qudit shadows) is *also* not Clifford-equivalent to a product across any nontrivial bipartition—settling the exact gap the paper currently concedes. Three further zero-computation upgrades close the translation-family spectrum contrast for all primes ($M_2(F_{\mathrm{trans},p}) < 3\log p$), derive the chordal Hessian census conceptually for all primes via $\det H_J \propto I \cdot J$, and replace the 1320-element $\PGL_2(11)$ lift check with a 3-line group-theory proof.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a712fbe64a23
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a71114cbfbec
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Missing headline theorem and hierarchy inversion* (`sections/01-trades.tex:1-62`): The manuscript has no separate Introduction and opens with three informal paragraphs (`1-28`) before stating Theorem `thm:trade-code` (`47-62`). Because the text itself notes (`22-24`) that `thm:trade-code` is the known signed-orthogonality mechanism (and `thm:hessian` in `02-spectrum.tex:22-35` is the odd-characteristic counterpart of Kagamihara–Tsuchiya), assigning `Theorem` to the two background tools while demoting the new conic spectra (`prop:spectra`), product exclusion (`cor:product-exclusion`), and chordal shadow (`prop:shadow`) to `Proposition`/`Corollary` inverts the paper's contribution hierarchy (`style-guide.md:140, 192-198`). Consider either promoting the combined spectral/product-exclusion result to a `Theorem` or summarizing the main results precisely in a short opening section before the dictionary.
+- *Duplicated opening summary* (`sections/01-trades.tex:10-28`): Paragraph 2 (`10-18`) and paragraph 3 (`20-28`) both preview the paper's contributions (`"Our contributions are..."` at `25-28`). Merge them so each paragraph has one job (`style-guide.md:122, 333`).
+- *Abstract opening* (`main.tex:26-27`): `"Can a symmetric point configuration define a multiqudit phase resource whose structure and preparation cost can both be certified?"`—leading directly with the mathematical object and main result (rather than a rhetorical question) better matches the Milnor/Serre default opening (`style-guide.md:46, 129-133`). If the sub-multiset purity upgrade below is adopted, update `main.tex:33-34` and `01-trades.tex:10-16` to report non-Clifford-productness for *both* $|F_7\rangle$ and $|F_{11}\rangle$.
+- *Two-track navigation* (`sections/01-trades.tex:1-28`, `sections/05-evidence.tex:1-114`): The paper serves both finite geometers and quantum-code/magic-state readers, but lacks a concise 1-paragraph reading map separating the conceptual spine from the finite-verification inputs (`style-guide.md:88-120`).
+
+** Programme-paper rules and cross-paper boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a7103ed921cd
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Current paper referred to as "this companion"* (`sections/05-evidence.tex:5-6`): `"No Lean coverage is claimed for this companion."` Violates `style-guide.md:186` (`"refer to the current paper as 'this paper'"`).
+- *Companion titles omitted at first mention*:
+  - `sections/01-trades.tex:99`: `"the MDS--CSS transversal-group classification~\cite{mds}"` omits the companion's title (*Exact Transversal Logical Groups of Quantum MDS--CSS Codes*).
+  - `sections/01-trades.tex:158`: `"after their underlying matching geometry~\cite{tradegeometry}"` cites `tradegeometry` before naming its title at `177-178`. Move the title to first mention (`style-guide.md:185`).
+- *Missing unnumbered programme coda* (`sections/04-shadow.tex:85-98`): `style-guide.md:180-183` specifies that cross-paper placement in a thematic programme belongs in an unnumbered coda after the mathematical conclusion (before the appendix). Currently `04-shadow.tex` ends directly after `Questions suggested by the construction` and jumps into `\appendix`.
+- *Front-matter date* (`main.tex:22`): `\date{September 2026}` should be updated to the current month and year on the next revision (`style-guide.md:305-307`).
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a70f4ac4e1df
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Misplaced causal connector in `thm:trade-code` proof* (`sections/01-trades.tex:66-67`): `"Its dimension is half the length, so $L^\perp=DL$. In particular $S\subseteq L$, and the CSS dimension is $\dim L-\dim S=p-1$."` Inclusion $S=\langle\one\rangle\subseteq L$ holds by definition of $L$ (line `40`), not as a consequence of $L^\perp=DL$. Also add one sentence noting that constancy of a physical cubic on cosets of $S$ in $L$ is the exact condition for $\bigotimes_i M_{w_i}$ to preserve the CSS code space.
+- *Opaque conic quotient recipe* (`sections/01-trades.tex:160-175`): The paper defines $P_M = \prod_{\{a,b\}\in M} L_{ab}$ and takes $(P_M - P_{M_p})/Q$ without a one-sentence geometric explanation of *why* $Q$ divides $P_M - P_{M_p}$ (namely, both vanish on all $p+1$ $\Fp$-points of the conic $Q=0$, so their restrictions to $Q \cong \mathbb P^1$ are proportional to $S^pT - ST^p$ and coincide under the chosen secant normalizations). Adding this one bridge turns a black-box formula into transparent geometry (`style-guide.md:19-21, 74-77`).
+- *Compressed pair-union bound in `thm:factory` proof* (`sections/03-factory.tex:125-130`): `"For a fixed error support of size at least two, fixing all but its last nonzero label leaves at most one of six choices that accepts. A union bound on pairs therefore gives..."` Conditioning on a fixed support does not directly produce a union bound on pairs. Replace with the exact 2-line argument: for any fixed pair $i<j$, conditioning on all $e_k$ ($k\neq j$) forces $e_j = -\sum_{k\neq j} e_k$, giving $\Pr(e_i\neq 0,\, e_j\neq 0,\, \one^T e=0) \le \delta(\delta/6)$; summing over all $\binom{14}{2}=91$ pairs yields $\Pr(\wt(e)\ge 2,\, \one^T e=0) \le 91\delta^2/6$.
+- *Unexplained feasibility bounds in `thm:factory` proof* (`sections/03-factory.tex:156-161`): State in one clause where $\delta^2/a^4$ (6 pairs $\times \delta^2/6$) and $35\delta^3/a^7$ ($\binom{7}{3}=35$ triples) come from, and at line `146` note explicitly that $\delta \le 0.01 < 6/7$ implies $\|\mu_i\|_\infty = 1-\delta$.
+- *External-coordinate dependency in `prop:shadow` statement* (`sections/04-shadow.tex:34`): `"in the recorded coordinates"` ties a theorem statement to an external JSON file. State the proposition intrinsically (`"in suitable linear coordinates $v_0,\ldots,v_4$ on $A$"`) and keep the explicit change-of-basis pointer in the proof/appendix (`style-guide.md:222, 300`).
+- *Undefined "existing lift test" and crowded post-proof paragraph* (`sections/04-shadow.tex:76-83`): Line `78` (`"The existing lift test rules out the identity-on-complement extension."`) is opaque to a standalone reader; define what is tested (or state the exact algebraic obstruction) and separate the singular-scheme remark from the lift-obstruction remark.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a70e208dfeef
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Three notation collisions* (`style-guide.md:292`):
+  1. $M$ denotes the single-qudit cubic gate $M_c$ (`01-trades.tex:52`), a perfect matching $M, M_7, M_{11}$ (`01-trades.tex:162, 169`), and the stabilizer Rényi entropy $M_\alpha$ (`02-spectrum.tex:12`)—so $M_2$ collides with $M_c$ at $c=2$. Rename the cubic gate (e.g., $C_c$ or $T_c$) or use $\mathcal{M}_7, \mathcal{M}_{11}$ for matchings.
+  2. $r$ denotes the Hessian rank $r(v) = \rk H_F(v)$ (`02-spectrum.tex:24`), the weighted cubic rank $r(F)$ (`03-factory.tex:68`), and the transvectant order $(f,g)_r$ (`05-evidence.tex:25`). Use $\rk_W(F)$ or $w(F)$ for weighted cubic rank.
+  3. $q$ denotes the quadratic form $q(u)$ (`01-trades.tex:117`), the native block infidelity $q$ (`03-factory.tex:114`), and the involution $q$ on $A$ (`04-shadow.tex:47`). Use $\varepsilon_{\mathrm{nat}}$ for infidelity and $\tau$ for the involution.
+- *Small undefined/ambiguous notations*:
+  - `sections/01-trades.tex:33-40`: $n$ appears in $\Fp^n$ at line `40` without being introduced as the length of the point list at line `33`.
+  - `sections/01-trades.tex:41`: Define $L^{\circ 2} = \operatorname{span}\{v \circ w : v,w \in L\}$ explicitly on first use.
+  - `sections/01-trades.tex:169-170`: Juxtaposed pair notation `10\infty` is visually ambiguous; use `\{10,\infty\}` as in `04-shadow.tex:12`.
+  - `sections/03-factory.tex:181`: Write `"Hamming weight enumerator $A_w$"` rather than `"ordinary enumerator $A_w$"`.
+  - `sections/05-evidence.tex:85`: Define $\operatorname{RS}_2$ explicitly (dimension $2$, i.e., degree $\le 1$) since Reed–Solomon subscript conventions vary.
+- *Trust-boundary repetition and missing supplement archive* (`sections/02-spectrum.tex:89-91`, `sections/05-evidence.tex:90-91, 103-114`): The disclaimer that the large searches lack an independent second implementation is repeated three times. Replace the repeated prose in `05-evidence.tex` with a compact *Evidence and Verification Table* (Claim, Method, Domain, Independent Replay, Artifact), and record the archival DOI/version and toolchain version for this paper's supplement (`style-guide.md:238-241, 324`).
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a70d7e178804
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Defensive priority / review-residue sentences*:
+  - `sections/01-trades.tex:206-207`: Trim `"the comparison concerns these particular binary-form phases"`—the preceding sentence already states the distinction neutrally (`style-guide.md:281-284`).
+  - `sections/02-spectrum.tex:144-148`: `"Neither that result nor the L1 ceiling of~\cite{damski} is an unrestricted $M_2$ maximality theorem. The conjecture in~\cite{knipfer} concerns two prime-dimensional qudits; we do not extend its attribution to arbitrary $k$."` Reads like review-dialogue residue (`style-guide.md:285-287`); condense to one neutral sentence explaining what is known for Alltop–MUB fiducials.
+- *Dense multi-job paragraphs*: Split `sections/03-factory.tex:23-31` (protocol + injection + Clifford correction + error propagation + acceptance) and `sections/04-shadow.tex:9-28` (definition of $A, h, c$ vs. projective normalization of the pencil) into two focused paragraphs each (`style-guide.md:333-338`).
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a70c58cbfa35
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** (i) Low-hanging upgrades provable from existing machinery (zero new computation)
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a70b8a63944a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Product exclusion for $|F_7\rangle$ (and the five-qudit shadows) via sub-multiset purity* (**highest-leverage upgrade**).
+   - *Current state*: The abstract (`main.tex:33-36`), Section 1 (`01-trades.tex:13-16`), and Corollary `cor:product-exclusion` (`02-spectrum.tex:123-124`) state that the $M_2$ entropy test does not settle whether $|F_7\rangle$ is Clifford-equivalent to a product across a bipartition.
+   - *Upgrade*: From the *exact same Pauli-modulus data already proved in `prop:spectra`*, a 6-line proof settles $|F_7\rangle$ completely and generalizes `cor:product-exclusion`. Suppose $|F\rangle = C(|\psi_1\rangle \otimes |\psi_2\rangle)$ on blocks of $a$ and $k-a$ qudits ($1 \le a \le \lfloor k/2 \rfloor$). Because Clifford conjugation maps $\{P_1 \otimes I_{k-a} : P_1 \in \mathcal P_a\}$ injectively into $\mathcal P_k$ (fixing $I_k$) and preserves squared Pauli expectations, the multiset $\{|\langle \psi_1|P_1|\psi_1\rangle|^2 : P_1 \neq I_a\}$ is a sub-multiset of $\{|\langle F|Q|F\rangle|^2 : Q \neq I_k\}$. By `thm:hessian`, when $N_0=1$ and the minimum positive Hessian rank is $r_{\min}$, the largest nontrivial squared Pauli value is $p^{-r_{\min}}$ (occurring $N_{r_{\min}} p^{r_{\min}}$ times), and all remaining values are $\le p^{-(r_{\min}+1)}$. Purity $\sum_{P_1} |\langle\psi_1|P_1|\psi_1\rangle|^2 = p^a$ therefore forces:
+     - For every $a < r_{\min}$: $p^a \le 1 + (p^{2a}-1)p^{-r_{\min}} < 1 + p^{2a-r_{\min}} \le 1 + p^{a-1} < p^a$, an immediate contradiction (using *only* $N_0=1$ and $r_{\min}$!).
+     - For $a = r_{\min}$: $p^{r_{\min}} \le 1 + (N_{r_{\min}} p^{r_{\min}}) p^{-r_{\min}} + (p^{2r_{\min}} - 1 - N_{r_{\min}} p^{r_{\min}}) p^{-(r_{\min}+1)} < 1 + N_{r_{\min}} + p^{r_{\min}-1}$, which is impossible whenever $N_{r_{\min}} \le p^{r_{\min}} - p^{r_{\min}-1} - 1$.
+   - *Immediate payoffs*:
+     - For $|F_7\rangle$ ($k=6, r_{\min}=3, N_3=48$): $a=1,2$ fail by $a < 3$; $a=3$ gives $343 \le 1 + 48 + 101184/2401 < 92$, contradiction! Thus **$|F_7\rangle$ is not Clifford-equivalent to a product across any nontrivial bipartition**.
+     - For $|F_{11}\rangle$ ($k=10, r_{\min}=5, N_5=120$): $a \le 4$ fail by $a < 5$; $a=5$ gives $120 < 11^5 - 11^4 - 1 = 146409$. This proves `cor:product-exclusion` for $|F_{11}\rangle$, $|F_7\rangle$, and the dihedral/Borel $p=7$ trades uniformly *without even needing the full $M_2$ census* (only $N_0, r_{\min}, N_{r_{\min}}$).
+     - For *both* five-qudit shadows in `prop:shadow` ($k=5, \lfloor k/2\rfloor = 2 < 3 = r_{\min}$): both the chordal and conference five-qudit states over $\mathbb F_{11}$ are also non-Clifford-product across every bipartition!
+
+2. *Exact closed-form Hessian spectrum and $M_2$ bound for the translation family (`prop:translation`)*.
+   - *Current state*: Sections 1 (`01-trades.tex:103-105`) and 4 (`04-shadow.tex:86-88`) introduce the translation trade to show that the distinction between it and the conic trades "lies in the phase geometry and its spectrum", yet never compute its spectrum!
+   - *Upgrade*: In `prop:translation`, $u_0(\one) = 1 \neq 0$, so $K = \langle\one\rangle \oplus W$ where $W = \{u \in K : u_0 = 0\}$ has dimension $p-2$ and $q|_W$ is nondegenerate. Writing $u = x\one + w$ gives $F_{\mathrm{trans},p}(x,w) = -3x\,q(w)$, with block Hessian
+     $$H(x,w) = -3\begin{pmatrix} 0 & (H_q w)^T \\ H_q w & x H_q \end{pmatrix}.$$
+     Its exact rank distribution for *every* prime $p \ge 5$ is: $N_0 = 1$; $N_2 = p^{p-2} - 1$ (all $x=0, w\neq 0$); $N_{p-2} = (p-1)\#\{w \in W : q(w)=0\}$; and $N_{p-1} = (p-1)\#\{w \in W : q(w)\neq 0\}$.
+   - *Immediate payoff*: Because $N_2 = p^{p-2}-1$, the single $r=2$ term in `eq:rank-entropy` gives $p^{-(p-1)} \sum N_r p^{-r} \ge p^{-3} - p^{-(p+1)}$, hence
+     $$M_2(F_{\mathrm{trans},p}) < 3\log p \quad \text{for every prime } p \ge 5$$
+     (bounded independently of $k = p-1$, e.g. $< 5.84$ at $p=7$ vs. $M_2(F_7) = 10.13$!). This cleanly closes the calibration contrast promised in Sections 1 and 4.
+
+3. *Conceptual all-primes Hessian spectrum of the chordal cubic $J$ (`prop:shadow`)*.
+   - *Current state*: The chordal census $(1, 120, 27720, 133210)$ in `prop:shadow` (`04-shadow.tex:42`) is obtained by brute-force enumeration over $\mathbb F_{11}^5$.
+   - *Upgrade*: Up to scalar, $h$ is the binary-quartic catalecticant $J(v)$ on $\Fp^5$. Its Hessian determinant $\det H_J(v)$ is a degree-5 $\operatorname{SL}_2$-invariant of binary quartics; since the invariant ring for $p \ge 5$ is $\Fp[I, J]$ ($\deg I = 2, \deg J = 3$), $\det H_J(v)$ is a nonzero scalar multiple of $I(v)J(v)$. Counting $\Fp$-points on the rational normal quartic $C_4$ ($p+1$ projective points, rank $3$), the smooth quadric $I=0$ ($p^3+p^2+p+1$ points), the secant cubic $J=0$ ($p^3+p^2+p+1$ points by orbit counting of $L^4, L_1^3L_2, aL_1^4+bL_2^4$, and conjugate pairs), and their intersection $I=J=0$ (triple-root quartics $L_1^3L_2$: $(p+1)^2$ points) yields the exact census for *every* prime $p \ge 5$:
+     $$(N_0, N_3, N_4, N_5) = \bigl(1,\; p^2-1,\; (p^2-1)(2p^2-p),\; p^5 - 2p^4 + p^3 + p^2 - p\bigr).$$
+     At $p=11$ this reproduces $(1, 120, 27720, 133210)$ identically, removing a computer-verification dependency from `prop:shadow`.
+
+4. *Conceptual 3-line proof of non-liftability of $q$ to $\PGL_2(11)$* (`sections/04-shadow.tex:79-82`).
+   - Instead of checking all $1320$ elements of $\PGL_2(11)$ by computer: the stabilizer of $V_5$ in $\PGL_2(11)$ contains $A_5$ (index $22$). The only possible proper overgroups have index $2$ ($\PSL_2(11)$, which acts irreducibly on the 9D octavic space and cannot preserve $V_5$) or index $11$ (order $120$, which would be $S_5$ or $A_5 \times C_2$, neither of which embeds in $\PGL_2(11)$). Hence the stabilizer is $A_5$; since $A_5$ is perfect, every $g \in A_5$ has $\det(g|_{V_5}) = 1$, whereas $q = (01)(24)(35)$ is an odd permutation with $\det(q|_A) = -1$.
+
+5. *Natural generality of `thm:trade-code`, `lem:waring`, and a $p=11$ factory corollary*.
+   - `thm:trade-code` (`01-trades.tex:47-62`) never uses $n=2p, k=p-1$ except to deduce $L^\perp = DL$. The exact same proof gives $[[n, \dim L - 1, 2]]_p$ for *any* $n$-point strength-two weighted trade (with nonzero weights $w_i \in \Fp^*$), and $D$-isotropy immediately forces $\dim L \le \lfloor n/2 \rfloor$, explaining *why* the $[[2p,p-1,2]]_p$ codes achieve the maximal possible logical dimension (Lagrangian / $D$-self-dual codes $L^\perp = DL$).
+   - `lem:waring` (`03-factory.tex:78-79`) restricts its Clifford-invariance clause to $F_7$, though the exact same proof gives $r(F') \ge 15$ for any ten-qudit cubic phase Clifford-equivalent to $|F_{11}\rangle$.
+   - Combining $r(F_{11}) \ge 15$ with the `thm:factory` interval argument immediately gives a $p=11$ factory comparison at $0 < \delta \le 0.01$: native expected raw cost $22/P < 27.45$ versus $\ge 60$ (weighted) and $\ge 120$ (sign-only with the four-site module) for separate distillation.
+
+** (ii) Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a70a38d6cedd
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Conceptual proof of $r_{\min} = (p-1)/2$ for conic trades*: Proving conceptually (via binary-form invariant theory / secant geometry of the rational normal curve) that the Hessian of $F_p$ has minimum positive rank $(p-1)/2$ attained only on the $p+1$ perfect-power lines would (a) eliminate the $2.59 \times 10^9$-point census dependency for product exclusion at $p=11$, and (b) immediately establish product exclusion for the $p=13$ conic trade $[[26,12,2]]_{13}$ without an infeasible $13^{12}$-point enumeration.
+- *Exact weighted cubic rank $r(F_7)$ and $r(F_{11})$*: Narrowing $9 \le r(F_7) \le 13$ and $15 \le r(F_{11}) \le 21$, possibly by exploiting the Macaulay inverse system / Artinian Gorenstein algebra noted in `05-evidence.tex:32-36` (apolarity and catalecticant bounds on Waring/cactus rank).
+- *Factory comparison against pooled / multi-output distillers*: As noted at `04-shadow.tex:97-98`, extending `thm:factory` beyond independent single-output primitives (e.g., to Bravyi–Haah or Krishna–Tillich pooled distillers) is a genuine open problem.
+- *Alltop–MUB trace-cubic realizability*: Whether any balanced $2p$-point trade realizes $\Tr_{\mathbb F_{p^{p-1}}/\Fp}(u^3)$ (`04-shadow.tex:91-92`). Note that by Upgrade 1, such a code would have $r_{\min} = p-1$ everywhere, maximizing the spectral gap.
+
+** (iii) Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a7094e2dcdfb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *No false theorems found*: Every main calculation, census sum, rational inequality, Table 1 module check, and normalization identity ($2 \cdot 8^3 \equiv 1 \pmod{11}$) verified cleanly.
+- *Local proof-step gaps to patch*:
+  1. `sections/01-trades.tex:66-67`: Incorrect `"In particular $S \subseteq L$"` attribution (should cite the definition of $L$).
+  2. `sections/03-factory.tex:125-127`: Garbled transition from fixed error support to pair-union bound (replace with conditioning on $e_k, k\neq j$ for each pair $\{i,j\}$).
+  3. `sections/03-factory.tex:146, 157, 160`: Implicit $\delta < 6/7$ check for $\|\mu_i\|_\infty = 1-\delta$ and omitted 1-line derivations of $\delta^2/a^4$ and $35\delta^3/a^7$.
+  4. `sections/04-shadow.tex:78`: Undefined `"existing lift test"`.
+  5. `sections/01-trades.tex:103-105` and `sections/04-shadow.tex:86-88`: Claiming the spectrum distinguishes the translation family from the conic examples without computing the translation family's spectrum (closed by Upgrade 2).
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-871b-7216-b6ff-a708de6b4768
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Add the 6-line sub-multiset purity lemma to Section 2 and upgrade `cor:product-exclusion`* so that $|F_7\rangle$, $|F_{11}\rangle$, and both five-qudit shadows are all proved non-Clifford-product across every nontrivial bipartition (and update the abstract and Section 1 accordingly). This turns a conceded negative into a headline positive result with zero new computation.
+2. *Add the closed-form Hessian spectrum of the translation family ($M_2 < 3\log p$) in Section 1/2 and the conceptual all-primes chordal census ($\det H_J \propto I\cdot J$) + $A_5$-maximality lift proof in Section 4.* Together these close the calibration loop promised in the introduction and remove two unnecessary finite-computation dependencies.
+3. *Fix the notation collisions ($M$, $r$, $q$), patch the three compressed proof bridges (`thm:trade-code`, `thm:factory`, conic division by $Q$), and bring the manuscript into full `style-guide.md` programme-paper compliance* (companion titles at first mention, `"this paper"` instead of `"this companion"`, unnumbered programme coda, and a compact verification table in Appendix `05-evidence.tex`).

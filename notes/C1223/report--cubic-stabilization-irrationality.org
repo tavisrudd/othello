@@ -1,0 +1,125 @@
+#+title: Paper audit — Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fdd53041b10
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript proves that every stably rational smooth quartic del Pezzo surface over a characteristic-zero field becomes rational after multiplication by $\mathbf A^2$ (Theorem~\ref{thm:two-variable}, lowering Tschinkel–Zhang's bound from $11$ to $2$), applies this to a three-parameter family of smooth cubic threefolds $\mathcal X_B$ to obtain exact stabilization level $\ell_K((\mathcal X_B)_K)=2$ over every extension $K/k$ via the companion one-stabilization obstruction (Theorem~\ref{thm:uniform-cubic-family}), and separates a positive-density ($3/\pi^2$) subfamily of first stabilizations $\mathcal X_n \times \mathbf P^1$ up to $\mathbf C$-birationality via an explicit five-elliptic-factor decomposition of $J(\mathcal X_t)$ and potential toric ranks (Theorem~\ref{thm:separated-pencil}). The prose is unusually disciplined, calm, and close to the Milnor/Serre standard of =papers/style-guide.md=, with its main blemishes being repository/audit residue (citing =LITERATURE.md= in the introduction and invisible =\coverage{absent}= annotations in Appendix~F), repeated defensive "not X" disclaimers, a missing mathematical conclusion, and several local notation clashes ($E_3, E_4$ for both exceptional curves and étale algebras). On the mathematical side, the arguments are essentially sound, with one small omitted bridge in Proposition~\ref{prop:tangent-section} and one minor field precision slip ("impossible in $F$" vs. $\bar F$ at line~782); the highest-leverage upgrades are (1) extending Theorem~\ref{thm:uniform-cubic-family} effortlessly to arbitrary binary cubics $B(x,y)$ and higher-dimensional cubic hypersurfaces $\mathcal X_{B,C} \subset \mathbf P^{r+4}_k$ (yielding multi-parameter families of cubic fourfolds rational after $\times \mathbf P^2$), (2) upgrading Theorem~\ref{thm:finite-index-slice} to a generically abelian Galois quotient $Z/T \sim_k C/G$ ($G \le \ker(T \to T')$), and (3) linking Corollary~\ref{cor:generic-surface-level} to Appendix~D to show that rank~3 is the absolute birational limit for types $I_1$ and $I_3$, not merely the limit of the Cox-weight criterion.
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fdc4d89b2a5
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fdbb5607922
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Abstract (line~52):* "The rationalization and arithmetic calculations are independent of the two companion obstruction theorems." Neither theorem was identified earlier in the abstract as coming from a companion paper, and "two companion obstruction theorems" reads like two companion papers rather than Theorems~1.1 and~1.3 of \cite{RuddM1}. Either state cleanly which results are proved here versus imported from \cite{RuddM1}, or drop the sentence from the abstract.
+- *Default opening sequence (lines~157--189):* The conceptual overview of the two-sided quotient $Z/T_3 \sim_k \mathbf P^4$ and $Z/T_3 \sim_k S \times (T_0/T_3)$ (lines~177--189) currently sits *after* the two-paragraph literature survey (lines~157--175). Per =papers/style-guide.md= (lines~98--100, 156--170), place the conceptual overview immediately after the theorem statements and before the literature survey.
+- *Repository residue in the introduction (lines~173--174):* "The contribution and literature qualifications are recorded in the accompanying =\texttt{LITERATURE.md}=, rows N1--N3." Delete this internal file reference from the body of a journal manuscript (=style-guide.md=, lines~48--50, 285--287).
+- *Missing mathematical conclusion (lines~1172, 1789--1793):* The main text ends abruptly after the five-line proof of Corollary~\ref{cor:moduli}, and the manuscript's final impression is Appendix~F (=Verification and scope=) plus the AI disclosure. Per =style-guide.md= (lines~366--378), add a brief mathematical closing section or "Open problems" subsection at the end of Section~\ref{sec:rationality} (e.g., sharpness of $\ell=2$ for Galois types $I_0$ and $I_2$; higher-dimensional loci in the 6-dimensional CMZ space; rationality of the cubic fourfolds $\mathcal X_{B,1}$), and trim the repetitive summary paragraph at lines~1789--1793.
+- *Buried gem in Appendix~A (lines~1324--1329):* The unnumbered paragraph producing infinitely many pairwise nonconjugate rational $\mathbf G_m$-actions on $\mathbf A^5_{\mathbf Q}$ (even over $\mathbf C$) that all become conjugate to the same diagonal action on $\mathbf A^6_{\mathbf Q}$ after one trivial variable is a strong, concrete answer to Popov's linearization/conjugacy problem. Promote it to part of Corollary~\ref{cor:torus-linearization-level} (or a standalone corollary) and mention it in the introduction's consequences.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fda6fba0bce
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Standalone hypotheses in Theorem~\ref{thm:torus-quotient} (lines~258--288):* The ambient objects $k, V, Z, n$ are introduced in the preceding paragraph (line~241) rather than quantified in the theorem statement, and $\dim \mathbf P(V) = 2n+1$ is left implicit in "onto $\mathbf P^n$." State $Z \subset \mathbf P(V) \simeq \mathbf P^{2n+1}$ and "over an infinite field $k$" inside the theorem.
+- *Redundant hypothesis and omitted bridge for freeness (lines~261, 586, 600--602, 1638--1641):* In Theorem~\ref{thm:torus-quotient}, "generically freely" is actually implied by the maximal-minor and $\mathbf Z$-basis hypotheses (see Mathematical upgrades below). Currently, Proposition~\ref{prop:tangent-section} includes "$T_3$-action is free at $x$" in $\mathcal E_{\mathrm{ev}}$ (line~586), yet Lemma~\ref{lem:universal-tangent-cover} (lines~1638--1641) only proves that $\operatorname{ev}_{p_i,x_i}$ is an isomorphism and never mentions freeness. Either remove "generically freely" as a separate hypothesis (with the 2-line proof) or insert the 1-line bridge at line~601 noting that surjectivity of $\operatorname{ev}_{p_i,x_i}$ forces all four weight-space components of $x_i$ to be nonzero, hence freeness by lines~516--519.
+- *Unexplained $3 \times 3$ matrices in Section~3 (lines~446--452):* The two matrices =\IThreeActionOne= and =\IThreeActionTwo= appear without specifying whether they act on column or row vectors of $(e_3,e_4,e_5)$ and without naming the two $I_3$ generators (whose full $5 \times 5$ character matrices $A, B$ only appear 1,100 lines later in Appendix~D, lines~1576--1581). Also, SymPy's =\left[\begin{matrix}...\end{matrix}\right]= uses square brackets, whereas $A_{\rm res}, B_{\rm res}$ (lines~543--544) and $A, B$ (lines~1576--1581) use parentheses.
+- *Unmotivated Remark~\ref{rem:saturation} (lines~454--472):* Refers to "the type-$I_1$ description" and "the three visible sign cocharacters in the last three coordinates" without having defined the type-$I_1$ description. Add a one-sentence gloss tying it to \cite[Section~4]{TZ}.
+- *Missing 2-line bridge to the signed group (lines~814--825):* In the proof of Theorem~\ref{thm:uniform-cubic-family}, add two lines mapping each generator in~\eqref{eq:family-signed-group} explicitly to its action on $(\rho_1,\rho_2,\rho_3,s,-s)$ and $(e_+,e_-)$ (e.g., $(2\,3)$ negates $d_1,d_2,d_3$, hence $c_1 c_2 c_3$, forcing one sign flip $c_5$ on $e_\pm$ via $e_+e_- = d_1 d_2 d_3 / 3$). Also at line~800, add "so $\rho_i \ne a$" to connect $c(a) \not\equiv 0$ to nonvanishing of $(\rho_i - a)u + (3 \pm d_i)v$.
+- *Out-of-order proof sequence in Section~\ref{sec:rationality} (lines~1071--1172):* Theorem~\ref{thm:cubic-level} is stated first, followed by Corollaries~\ref{cor:cubics}--\ref{cor:moduli}, but the proofs begin with =Proof of Corollary 6.2= before =Proof of Theorem 6.1=. Reordering the statements (Corollary~\ref{cor:cubics} as Proposition before Theorem~\ref{thm:cubic-level}) or proving the upper bound inside Theorem~\ref{thm:cubic-level} eliminates the forward jump.
+- *Duplicated explanation in Appendix~E (lines~1704--1717):* Lines~1704--1707 and~1710--1717 describe the exact same linear-algebra passage from the 8 Jacobian rows to $H_p$, $M_i$, and $D_i$. Merge into one paragraph. Also qualify line~1658 ("has dimension four") with "whenever $M \ne 0$ and the restriction to $B$ has rank four."
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fd92c2a70b0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Severe local notation clash ($E_3, E_4$ at lines~493--549):* Line~493 defines $B = \mathbf P\langle E_3, E_4, L_{34}, Q\rangle$ using $E_3, E_4$ for exceptional curves, and four lines later (line~497) introduces $E_4/k$ for a degree-four étale algebra, followed at line~548 by $E_3/k$ for a cubic étale algebra (and later $E_0, E_1, E_2, E_\pm$ for elliptic curves in Section~\ref{sec:arithmetic}). Rename the étale algebras to $L_4/k, L_3/k$ (or $K_4/k, K_3/k$).
+- *Dummy-variable collision in Theorem~\ref{thm:torus-quotient} (lines~280, 365--376):* The fixed witness point $x \in (\Lambda \cap U_p)(\ks)$ from the theorem statement is reused as the generic variable $x$ in $R_\alpha(x)=0$ and $x(y)$ in~\eqref{eq:inverse-graph}. Use $q$ or $z$ for the variable in~\eqref{eq:inverse-graph}.
+- *Missing section label (line~402):* Section~3 (=\section{The rank-three subtorus of the projective Cox model}=) has no =\label=, unlike every other section. Appendix~E has a duplicate label (=\label{sec:tangent-certificate}\label{app:slice-certificate}=, lines~1627--1628).
+- *Unexplained tuple compression (line~486):* Switches from =(0,1,1)= in the weight table to =011= in =(011\;111)(101\;110)= without warning.
+- *Affine specialization in Weierstrass map (line~900):* Clarify that~\eqref{eq:pencil-elliptic} is obtained by setting $Z=z=1$ (affine coordinates $X/Z, Y/Z$) in $[X:Y:Z] = [-12ty-9z:36tx:z]$.
+- *Invisible formal-coverage annotation reference (lines~1786--1787):* "The formal-coverage annotations therefore say =\texttt{absent}=." Because =formal-annotations.tex= defines =\coverage[1]{}= as empty, no annotations appear in the compiled PDF. Rephrase to refer to the accompanying source/metadata rather than visible annotations in the text.
+- *Citations to informal/preprint sources (lines~1808--1913):* Replace \cite{Snowden} (2013 course-notes URL, used at line~1010 for the classical $v(j)\ge 0$ criterion) with Silverman, *The Arithmetic of Elliptic Curves*, Ch.~VII, Prop.~5.5. Update \cite{BeukersSchlickewei} (2007 author PDF $\to$ *Acta Arith.* 78 (1996), 189--199), \cite{ACTP} (*J. Reine Angew. Math.* 717 (2016)), \cite{Popov} (*Transform. Groups* 19 (2014)), and \cite{ChatzistamatiouLevine} (*Selecta Math.* 23 (2017)) to their published journal references.
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fd889144af0
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Repeated defensive disclaimers (=style-guide.md=, lines~281--282, 354--356):* Trim duplicate "not X" caveats that appear twice:
+  - Affine-cylinder disclaimer: lines~154--155 *and* lines~1107--1109 (keep once).
+  - Witness-descent disclaimer: lines~554--555 *and* lines~657--658 (keep once).
+  - $W(D_5)$-classification disclaimer: lines~668--669 (inside a proof!) *and* lines~1792--1793 (remove from the proof of Proposition~\ref{prop:tangent-section}; keep once in the introduction or verification boundary).
+  - Audit-like caveat at lines~1378--1380 ("No implemented unit-equation solver or affirmative birationality test is required for the corollary"): delete; the proof already speaks for itself.
+  - Line~1489: "it is not merely a weight calculation" — minor "not merely" pattern; state directly ("The example verifies both the tangent-projection and descent hypotheses").
+- *Explaining $t > 0$ in Theorem~\ref{thm:separated-pencil} (lines~125--126, 889):* Adding one sentence noting the $\mathbf Q$-isomorphism $\mathcal X_t \xrightarrow{\sim} \mathcal X_{-t}$ given by $(x,y,z,u,v) \mapsto (x,-y,z,u,-v)$ immediately explains both why $\mathcal T$ is restricted to *positive* squarefree integers and why $s \mapsto -s$ swaps $E_+$ and $E_-$ in Section~\ref{sec:arithmetic}.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fd783ff46fe
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps and precision fixes
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fd659a54c40
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Geometric vs. rational non-containment of lines (Section~\ref{sec:uniform-family}, line~782):* To conclude that blowing up $P=[0:0:0:0:1]$ on $S$ yields a smooth cubic surface, $P$ must lie on no $(-1)$-curve *over $\bar F$*, not just over $F$. The text says "$u=-av$ and $a^2+3=0$, impossible in $F$." Since $a$ is transcendental over $k$, $a^2+3 \ne 0$ in $\bar F$ as well; change "in $F$" to "in $\bar F$."
+2. *Omitted bridge from $\operatorname{ev}_{p_i,x_i}$ to freeness (Section~3, lines~586, 600--602):* Lemma~\ref{lem:universal-tangent-cover} certifies smoothness at $p_i$ and that $\operatorname{ev}_{p_i,x_i}: H_{p_i} \to \bar k^4$ is an isomorphism, without mentioning that $T_3$ acts freely at $x_i$, yet line~601 concludes $\mathcal E_{\mathrm{ev}} \ne \varnothing$ where $\mathcal E_{\mathrm{ev}}$ includes freeness at $x$. Close this in one line (or better, drop freeness as a separate condition, since it follows automatically from the maximal-minor / surjectivity condition).
+3. *Unstated $k$-definition of $U_p$ in Theorem~\ref{thm:finite-index-slice} (line~1408):* The proof says "Take the isomorphism open $U_p$ to be defined over $k$," whereas Theorem~\ref{thm:torus-quotient} only assumes an open $U_p \subset Z$. Justify in one sentence: since $p \in Z(k)$, the tangent projection $\pi_p$ is defined over $k$, so its maximal open locus of isomorphism is automatically defined over $k$.
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fd5e14ceada
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Drop "generically freely" in Theorem~\ref{thm:torus-quotient} (lines~261, 329):* If $x \in \Lambda$ has all $r+1$ maximal minors $\kappa_j(x) \ne 0$ and $w_1-w_0, \dots, w_r-w_0$ is a $\mathbf Z$-basis of $X^*(T_{\ks})$, then any $t \in T(\ks)$ fixing $[x] \in \mathbf P(V)$ satisfies $t x \in \Lambda$, hence $A(x)(\chi^{w_0}(t), \dots, \chi^{w_r}(t))^{\mathsf t} = 0$, forcing $\chi^{w_j - w_0}(t) = 1$ for $1 \le j \le r$ and thus $t = 1$ (even scheme-theoretically, in arbitrary characteristic). Freeness on $\{\kappa_j \ne 0\}$ is therefore a *consequence* of the remaining hypotheses, simplifying both Theorem~\ref{thm:torus-quotient} and Proposition~\ref{prop:tangent-section}.
+2. *Full binary cubics $B(x,y)$ and higher-dimensional hypersurface series $\mathcal X_{B,C} \subset \mathbf P^{r+4}_k$:*
+   - In Theorem~\ref{thm:uniform-cubic-family}, omitting the $x y^2$ term from $B(x,y) = \lambda x^3 + \mu x^2 y + \kappa x y^2 + \nu y^3$ is unnecessary: the only point where $c(a) = \frac{1}{4} a^3 - \frac{9}{4} a - \beta$ vanishes identically is $(\lambda,\mu,\kappa,\nu) = (\frac{1}{4},0,-\frac{9}{4},0)$, where $\mathcal X_B$ is singular at $[1:0:1:\pm \frac{3}{2}:0]$. The $x y^2$ parameter is simply a gauge direction for the $\mathrm{SO}(x^2+3y^2)$-symmetry $(x,y,z,u,v) \mapsto (\text{rot}_\theta(x,\sqrt{3}y), z, \text{rot}_{-\theta/2}(u,\sqrt{3}v))$ preserving the fixed part of~\eqref{eq:uniform-cubic-family}.
+   - More substantially, replacing $B(x,y)$ by *any* homogeneous cubic $C(x,y,w_1,\dots,w_r)$ yields a multi-parameter family of hypersurfaces $\mathcal X_C \subset \mathbf P^{r+4}_k$ for every $r \ge 0$ whose generic fibre over $F = k(a, t_1, \dots, t_r)$ satisfies the *verbatim* calculation of lines~756--834 (since $A^3 = (a^2+3)^3$ still has odd valuation at $a = \pm\sqrt{-3}$ over $k(t_1,\dots,t_r)$). Thus $\mathcal X_C \times \mathbf P^2$ is $k$-rational for every smooth $\mathcal X_C$ and every $r \ge 0$ — in particular giving a large explicit family of smooth cubic fourfolds ($r=1$) with $\ell_k \le 2$, generalizing Corollary~\ref{cor:cubics} from two isolated series to arbitrary cubic perturbations.
+3. *Stronger structural conclusion in Theorem~\ref{thm:finite-index-slice} (and relaxed characteristic):*
+   - The proof of Theorem~\ref{thm:finite-index-slice} only uses $\operatorname{char}(k) \nmid d$ (so $H = \ker(\varphi: T \to T')$ is finite étale and $\mathrm d\varphi$ is invertible), not $\operatorname{char}(k)=0$.
+   - Better yet, $H$ preserves $\Lambda \cap Z$ (since $\chi^{w_j}(h) = \chi^{w_0}(h)$ for all $j$ and $\lambda_i|_{\widehat B} = 0$), so the stabilizer $G = \operatorname{Stab}_H(C) \le H$ is a finite abelian $k$-group scheme of order $e \mid d$ acting faithfully on $C \sim_k \mathbf P^{n-r}$ with $Z/T \sim_k C/G$. Thus $C \dashrightarrow Z/T$ is not merely generically finite of degree $e \mid d$, but a **generically abelian Galois cover** with group $G \le \operatorname{Hom}(M/M', \bar k^\times)$ (so $Z/T$ is a Noether-type quotient of $\mathbf P^{n-r}$ by a finite abelian group).
+4. *Extending Corollaries~\ref{cor:generic-surface-level} and~\ref{cor:partner-level} (and Remark~\ref{rem:fano-partners}) from $X_1, X_3$ to $\mathcal X_B$ and $\mathcal X_n$:*
+   - The 5-line proof of Corollary~\ref{cor:generic-surface-level} applies verbatim to the generic surface $S_B / K(a)$ of every smooth $\mathcal X_B$, proving $\ell_{K(a)}((S_B)_{K(a)}) = 2$ on a 3-parameter family, and for $n \in \mathcal T$ producing infinitely many quartic del Pezzo surfaces $S_n / \mathbf Q(a)$ whose first stabilizations $S_n \times \mathbf P^1$ are pairwise nonbirational even over $\mathbf C$.
+   - Likewise, Corollary~\ref{cor:partner-level} and Remark~\ref{rem:fano-partners} apply to $\mathcal X_B$ and $\mathcal X_n$, yielding a 3-parameter family of smooth genus-eight Fano threefolds $V_{14}$ with $\ell_{\mathbf C}(V_{14}) = 2$ and an infinite family of $V_{14}$'s with pairwise nonbirational first stabilizations.
+5. *Absolute birational limit in Appendix~D via Corollary~\ref{cor:generic-surface-level}:* Proposition~\ref{prop:rank-four-descent} currently concludes only that rank~3 is the limit of the *Cox-weight criterion* for full $I_3$. Combining it with Corollary~\ref{cor:generic-surface-level} yields a far sharper statement: for generic surfaces of types $I_1$ and $I_3$, *no* rank-4 subtorus quotient $Z/T_4$ can be rational by *any* method (nonlinear section, alternative embedding, etc.), because $Z/T_4 \sim_k S \times (T_0/T_4) \sim_k S \times \mathbf P^1$ would force $\ell(S) \le 1$, contradicting $\ell_{F(t)}((S_j)_{F(t)}) = 2$.
+6. *Geometric explanation of the smoothness minors $M_i$ in Appendix~E:* Every factor of $M_i$ in =verification/slice-cover-values.tex= (lines~45--48) is simply $(a-1)$ times the evaluation at $z_i$ of $\ell_{25}, \ell_{45}, q$ (e.g., for $z_1=(1,3,7)$, $\ell_{25}=b-7$, $\ell_{45}=2(3a-b-2)$, $q=2(2ab+7a-9b)$). Noting this demystifies why $M_1,\dots,M_4$ factor cleanly and suggests that choosing a single $(a,b)$-dependent point $z(a,b)$ avoiding the 10 lines and conic might replace the 4-patch Gröbner cover and 26-digit Bézout identity with a much shorter single-patch certificate.
+
+** Genuine open questions and structural follow-ons
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fd426c3c209
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Sharpness of $\ell=2$ for Galois types $I_0$ and $I_2$:* Theorem~\ref{thm:two-variable} gives $\ell \le 2$ for all four minimal stably permutation types $I_0, I_1, I_2, I_3$, and Corollary~\ref{cor:generic-surface-level} proves sharpness ($\ell = 2$) for $I_1$ and $I_3$. Does a stably rational quartic del Pezzo surface of type $I_0$ or $I_2$ ever have $\ell = 2$, or can $I_0$ / $I_2$ be rationalized in one variable (or via a rank-4 subtorus quotient)?
+2. *Intrinsic characterization and maximal moduli dimension in the CMZ locus:* In the 6-dimensional moduli space of cubic threefolds with a non-Eckardt involution \cite{CMZ}, the 3-dimensional locus of $\mathcal X_B$ is characterized by a point $O \in \mathbf P^2 \setminus Q$ whose polar line with respect to $E$ coincides with its polar line with respect to $Q$ and whose polar conic with respect to $E$ is $4z^2 - (x^2+3y^2) = 0$. Is this 3-dimensional locus the *maximal* locus in the CMZ space admitting a quartic del Pezzo fibration of type $\subseteq I_3$, or do higher-dimensional (e.g. 4- or 5-dimensional) subloci also achieve $\ell_{\mathbf C} = 2$?
+3. *Positive-characteristic surface theorem:* Theorem~\ref{thm:torus-quotient} works over any infinite field, and Voskresenskii's theorem holds in all characteristics; only the tangent-projection birationality (\cite[Theorem~2.4]{TZ}) and the $\mathbf Q$-certificate in Lemma~\ref{lem:universal-tangent-cover} invoke characteristic zero. Investigating whether Theorem~\ref{thm:two-variable} holds over infinite fields of characteristic $p \ge 5$ (or outside the primes dividing the certificate constants) is a natural arithmetic follow-on.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8783-75ce-87f4-0fd37f437f8f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Fix the three small technical/trust-boundary items and clean up notation:* (a) change "impossible in $F$" to "impossible in $\bar F$" at line~782; (b) drop "generically freely" from Theorem~\ref{thm:torus-quotient} (with the 2-line proof) to simultaneously close the omitted bridge in Proposition~\ref{prop:tangent-section}; (c) rename the étale algebras $E_4, E_3$ (lines~497, 548) to $L_4, L_3$, remove the =LITERATURE.md= and invisible =\coverage{absent}= references, and replace \cite{Snowden} (and preprint citations) with standard published references.
+2. *Harvest the free mathematical upgrades:* Extend Theorem~\ref{thm:uniform-cubic-family} to arbitrary binary cubics $B(x,y)$ and higher-dimensional cubic hypersurfaces $\mathcal X_C \subset \mathbf P^{r+4}_k$ (including cubic fourfolds); upgrade Theorem~\ref{thm:finite-index-slice} to a generically abelian Galois cover $C \dashrightarrow C/G \sim_k Z/T$ ($G \le H$, $\operatorname{char}(k) \nmid d$); promote the infinitely many pairwise nonconjugate $\mathbf G_m$-actions on $\mathbf A^5_{\mathbf Q}$ (lines~1324--1329) to a numbered corollary; and extend Corollaries~\ref{cor:generic-surface-level} and~\ref{cor:partner-level} to $\mathcal X_B$ and $\mathcal X_n$.
+3. *Tighten the macro-architecture:* Move the conceptual overview (lines~177--189) before the literature survey, connect Appendix~D to Corollary~\ref{cor:generic-surface-level} (absolute birational limit for $I_1, I_3$), trim the repeated "not X" disclaimers, and add a brief mathematical conclusion / open-problems subsection at the end of Section~\ref{sec:rationality}.

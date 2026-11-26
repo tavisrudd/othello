@@ -1,0 +1,127 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1223
+:LANE:     main
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request: read each paper and write a report on each with proposed prose/clarity improvements and missed math upgrades
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21a1e-91fc-7506-b65e-e2e81aa95be4
+:ADDED: [2026-11-26 Thu 16:09]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 16:09]
+  User: tavis
+- Card state STARTED → DONE [2026-11-26 Thu 16:45]
+  Note: Completed prose/clarity and mathematical upgrade audit of all 25 papers under papers/ (25 Org reports in notes/C1223/report--*.org + cross-paper synthesis in notes/C1223/index.org); c check passes
+  User: tavis
+:END:
+#+title: C1223 — Audit all papers for prose/clarity and mathematical upgrade opportunities
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21a1e-91fc-7506-b65e-e2e78a17cc09
+:ADDED: [2026-11-26 Thu 16:09]
+:END:
+
+Read every manuscript under =papers/= (all 24 LaTeX papers plus the partial
+Markdown manuscript =nofil-finite-geometry-outcomes=) against =papers/style-guide.md=,
+and write one structured Org audit report per paper under =notes/C1223/report--<slug>.org=
+covering:
+- (a) concrete, line-referenced prose and clarity improvements, and
+- (b) mathematical upgrade opportunities, missed findings, cleaner conceptual
+  proofs, sharper converses/generalizations, and subtle edge cases or gaps.
+
+Executed with one subagent per paper, strictly capped at 4 concurrent subagents.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21a1e-91fc-7506-b65e-e2e6192f22bd
+:ADDED: [2026-11-26 Thu 16:09]
+:END:
+
+Allowed paths: =notes/C1223/= (this card and =notes/C1223/report--*.org=).
+No manuscript files under =papers/= are modified by this audit.
+
+Gate: all 25 per-paper reports written under =notes/C1223/report--*.org=,
+stamped with =c stamp=, cross-linked in this card with a synthesis of top
+cross-paper findings, =c check= passes, and committed cleanly.
+
+* DONE Audit all 25 papers and write per-paper reports under notes/C1223/
+:PROPERTIES:
+:ID: org:01a21a1e-91fc-7506-b65e-e2e57d78a145
+:ADDED: [2026-11-26 Thu 16:09]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 16:45] \\
+  User: tavis
+:END:
+
+All 25 papers audited (one dedicated subagent per paper, capped at 4 concurrent).
+
+** Clebsch series (Papers I--V) and companions
+:PROPERTIES:
+:ID: org:01a21a3f-86d3-73ff-8572-645a87e4d413
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- Paper I (=clebsch-rigidity=): [[file:report--clebsch-rigidity.org][report--clebsch-rigidity.org]] — conceptual 10-line proof of =prop:a5-point-orbits= (makes human core 100% certificate-free), conceptual =(7,11)= exclusion, and extract 55-line trace-duality detour from Cor. 7.2.
+- Paper II (=clebsch-factorization=): [[file:report--clebsch-factorization.org][report--clebsch-factorization.org]] — weaken "two-valued" to "nonconstant" in 4 lines, 10-line conceptual proof replacing App. F census, patch missing =(5,D_4)= row, strip hard-coded =\tag=s.
+- Paper III (=clebsch-passages=): [[file:report--clebsch-passages.org][report--clebsch-passages.org]] — fix two concrete errors (=03-marked-sheet-transport.tex:18-19=, =05-conference-operator.tex:536-537=), 3-line Schur's Lemma upgrade to variable-$\mu$ proportionality, reorder §4.1--4.2 before §3.
+- Paper IV (=q13-passant-code=): [[file:report--q13-passant-code.org][report--q13-passant-code.org]] — fix missing "induced" on line 414, kill all 4 weight-10 orbits by size with zero subgraph checks, eliminate 78x78 rank check via $p_{9,10}^{12}\bmod 2$, upgrade Thm. 1.1 to unweighted mod-2 2-section.
+- Paper V (=clebsch-cubic-phase=): [[file:report--clebsch-cubic-phase.org][report--clebsch-cubic-phase.org]] — 6-line sub-multiset purity argument settles non-Clifford-productness for $|F_7\rangle$ with zero new computation; closed-form proofs for $M_2 < 3\log p$ and chordal Hessian census.
+- Companion (=golden-operator=): [[file:report--golden-operator.org][report--golden-operator.org]] — fix 7-vs-6 real-chamber overcount and rescue $\mathbb{Q}(\sqrt{5})$ orthonormal-basis obstruction via $\det G_-/\det G_+ = \varphi^{-2}$; bridge $R$ to 10 Segre nodes.
+- Companion (=mds_css_transversal_groups=): [[file:report--mds-css-transversal-groups.org][report--mds-css-transversal-groups.org]] — 10-line additive MDS conductor rigidity lemma resolves the extension-field nonsemilinear-sector open problem; unify Thm. 5.1 appendix spine.
+
+** Secant-defect series
+:PROPERTIES:
+:ID: org:01a21a3f-86d3-73ff-8572-6459f263e465
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- =arcs_complete_outside_conic=: [[file:report--arcs-complete-outside-conic.org][report--arcs-complete-outside-conic.org]] — fix 4 localized text/notation bugs (L1258, L1320, L1637, reading map); missed theorem that no odd complete affine $k$-arc ($k\ge 7$) has zero defect in any projective plane; fill $q=4,7$.
+- =integral_secant_arcs=: [[file:report--integral-secant-arcs.org][report--integral-secant-arcs.org]] — eliminate $-o(q)$ from Thm. 1.1 ($t_{2q/3+1}(2,q)\ge q^2/3+5q/3+1$) and upgrade Thm. 1.3 from $73/48$ to $13/8$ ($78/48$); fix §6/§7 notation resets.
+- =secant_hyperplane_defects=: [[file:report--secant-hyperplane-defects.org][report--secant-hyperplane-defects.org]] — fix 2 factual slips in §9 + $o(N)$ overclaim in Prop. 8.1(d); adding the 3rd global character equation unifies all 5 exclusions in 3 lines and discovers missed exclusions $\mathrm{PG}(4,17)$ ($k=106$), $\mathrm{PG}(5,103)$, $\mathrm{PG}(6,13)$.
+
+** Cubic stabilization and cubic threefolds cluster
+:PROPERTIES:
+:ID: org:01a21a3f-86d3-73ff-8572-64580d2dca61
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- =blown-up-theta-lattice=: [[file:report--blown-up-theta-lattice.org][report--blown-up-theta-lattice.org]] — close non-splitting gap via $\langle e_*h,e_*h\rangle_M=-3$, proving full torsion-freeness (removing =/\operatorname{tors}= from Thm. 1.2); fix "middle" degree-3 terminology.
+- =cubic-stabilization-m1=: [[file:report--cubic-stabilization-m1.org][report--cubic-stabilization-m1.org]] — unify rank-2/3 cyclic persistence into a 6-line arbitrary-rank-$r$ theorem; $(\mathfrak S_{\mathrm{lat}}, O_3)$ separates all 9 families into 7 birational classes of $X\times\mathbb{P}^1$; deduplicate 4 repeated proof blocks.
+- =cubic-stabilization-irrationality=: [[file:report--cubic-stabilization-irrationality.org][report--cubic-stabilization-irrationality.org]] — free upgrades to higher-dimensional cubic hypersurface families $\mathcal X_C \subset \mathbf P^{r+4}_k$ and abelian Galois quotient $Z/T \sim_k C/G$; scrub repo residue (=LITERATURE.md=).
+- =cubic-gluing-resolvent=: [[file:report--cubic-gluing-resolvent.org][report--cubic-gluing-resolvent.org]] — identify twist $D(T)=(T+27)(T-729/5)$ as exact K3 Kodaira monodromy ($I_2+I_6+2\,\mathrm{II}+2\,I_0^*$); 4-line computation-free proof of Prop. 5.1 via direct Hankel substitution.
+- =hodge-atom-marker-ledger=: [[file:report--hodge-atom-marker-ledger.org][report--hodge-atom-marker-ledger.org]] — fix Remark 3.2 logical inversion and Def. 2.1 missing datum; sharp $k$-step ceiling proposition and universal property in cancellative conical monoids; strip 17 hard-coded =\tag=s.
+
+** Conference, reconstruction, continuation, and repair-ports cluster
+:PROPERTIES:
+:ID: org:01a21a3f-86d3-73ff-8572-645712de2a78
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- =chordal-conference-reconstruction=: [[file:report--chordal-conference-reconstruction.org][report--chordal-conference-reconstruction.org]] — fix sign bug at L913 ($\varepsilon=\det(P_\tau^{-1}F)$); identify $\Pi^+$ as Segre cubic lifting §§3--5 to char $\ne 2,3,5$ with $\sqrt{5}\in k$; 6-line coordinate-free proof extending to all Paley conference matrices $q+1\equiv 6\pmod 8$.
+- =conference-cut-spectra=: [[file:report--conference-cut-spectra.org][report--conference-cut-spectra.org]] — exact isotropic asymptotic stability constant $20/3$ via $K_6$ 1-Laplacian; $3.75\times$ sharper Weyl determinant-sign radius $\|E\|_2<1/\sqrt{5}$; 4-line proof of Hamming-distance-6 decoder; fix programme-paper violations.
+- =complete-repair-ports=: [[file:report--complete-repair-ports.org][report--complete-repair-ports.org]] — exact formula for $\varepsilon_{j,T}$ via $\tilde\mu_{I,P,T}$, single-sum $q$-binomial collapse of $R_t(s)$, any-rank MDS rigidity, missing qualifier in =thm:main=; promote mis-nested Related Work subsection.
+- =continuation-graph-rigidity=: [[file:report--continuation-graph-rigidity.org][report--continuation-graph-rigidity.org]] — 6-line char-free proof upgrades =thm:main= and =cor:reconstruction= to arbitrary fields $|F|\ge 9$ (finite or infinite); drop recognition from $O(n^{7/2})$ to optimal $O(n^2)$; explain $q=8$ group $S_4\times S_3$.
+- =equivariant-robust-completion=: [[file:report--equivariant-robust-completion.org][report--equivariant-robust-completion.org]] — upgrade =thm:parameterized-repair= from linear to cubic in $s$ (dropping $s\ge 4$), lift $L\ge 5$ to $L\ge 29$ in 3 lines; fix Section 7 unreleased-Lean trust-boundary contradiction.
+
+** Quantum codes / Reed-Solomon, impartial games, and standalone papers
+:PROPERTIES:
+:ID: org:01a21a3f-86d3-73ff-8572-645622ae4711
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+- =ame_lu=: [[file:report--ame-lu.org][report--ame-lu.org]] — existing 3-region cleaning + Fourier proof extends exact LU=LC & rounding rigidity to odd-party $\mathrm{AME}(2m+1,q)$ ($m\ge 3$) and $k$-uniform states ($k\ge (n+2)/3$), sharpening constant $8\varepsilon \to 4\sqrt{2}\,\varepsilon$; strip hard-coded =\tag=s.
+- =high_weight_grs_cosets=: [[file:report--high-weight-grs-cosets.org][report--high-weight-grs-cosets.org]] — make =thm:main= 100% computer-free AND close the open binary $r\in\{6,7\}$ deleted-support ($s>0$) cases in 6 lines via $\mathbb{F}_4$-coset pigeonholing; refactor §4 to eliminate 3 forward Appendix A refs.
+- =discrepancy-one-flips=: [[file:report--discrepancy-one-flips.org][report--discrepancy-one-flips.org]] — fix false =rem:uniqueness= claim at $\nu=1$ (window shrinks to $k\in\{0,1\}$); equivariant Laurent ring $zA_{\mathbf T}[\ln q][[z^{-1},q]]$ closes non-compactness and nilpotency gaps simultaneously.
+- =dihedral-schreier-node-kayles=: [[file:report--dihedral-schreier-node-kayles.org][report--dihedral-schreier-node-kayles.org]] — 4-line Mirror-Involution Lemma eliminates Dawson/Brown citations; fix three $t=0$ conjugacy-class bugs in §6 and wild $q=p^k$ residual formula (upgrading "generically N" to "always N").
+- =nofil-finite-geometry-outcomes=: [[file:report--nofil-finite-geometry-outcomes.org][report--nofil-finite-geometry-outcomes.org]] — resolve split-brain draft (=main.tex= vs. =.md=); fix 4 concrete bugs/omissions (composite $\mathbb{Z}_n$ vertex-transitivity, non-3-uniform Schur, dropped guards, omitted $\mathrm{PG}(n,2^k)$); 3-line parity proof for $q=3,5,7$.
+
+** Cross-paper synthesis
+:PROPERTIES:
+:ID: org:01a21a3f-86d3-73ff-8572-645504cd49cd
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+1. *Highest-priority correctness fixes (12 papers)*: =clebsch-passages= (2 algebraic/claim errors), =chordal-conference-reconstruction= (L913 sign bug), =q13-passant-code= (L414 missing "induced"), =golden-operator= (7-vs-6 chamber overcount + $\mathbb{Q}(\sqrt{5})$ basis gap), =secant_hyperplane_defects= (§9 factual slips + Prop. 8.1(d) overclaim), =discrepancy-one-flips= (=rem:uniqueness= false $\nu=1$ claim), =dihedral-schreier-node-kayles= (3 $t=0$ bugs in §6 + wild $p^k$ formula), =nofil-finite-geometry-outcomes= (4 bugs/omissions), =hodge-atom-marker-ledger= (Rem. 3.2 inversion), =arcs_complete_outside_conic= (L1258/L1320/L1637), =complete-repair-ports= (=thm:main= missing qualifier), =clebsch-factorization= (missing $(5,D_4)$ row).
+2. *Highest-EV math upgrades*: resolving open problems in =mds_css_transversal_groups= (nonsemilinear sector) and =high_weight_grs_cosets= (binary $r\in\{6,7\}, s>0$); making =clebsch-rigidity= human core and =high_weight_grs_cosets= 100% computer-free; upgrading =continuation-graph-rigidity= to arbitrary fields $|F|\ge 9$ and $O(n^2)$; upgrading =integral_secant_arcs= ($73/48\to 13/8$ and dropping $-o(q)$); unifying =secant_hyperplane_defects= exclusions (+ 3 missed exclusions); sharpening =ame_lu= to odd-party AME and $k$-uniform states; cubic-in-$s$ upgrade in =equivariant-robust-completion=; exact $20/3$ constant in =conference-cut-spectra=.
+3. *Systemic prose/style-guide issues*: hard-coded =\tag= equation numbers (=ame_lu=, =clebsch-factorization=, =hodge-atom-marker-ledger=), programme-paper boundary violations (ordinal names in body text / missing companion titles / missing unnumbered codas in Clebsch series & companions), administrative endings after conclusions, and cross-section symbol collisions.

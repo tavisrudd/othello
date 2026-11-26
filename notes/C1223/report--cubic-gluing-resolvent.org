@@ -1,0 +1,172 @@
+#+title: Paper audit — The Discriminant Resolvent of the A_5-Cubic Pencil
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c2ed6f4a2fd
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This paper identifies the five-sheet principal gluing packet \(\mathscr P = \PP_{\F_4}(\F_4\otimes_{\F_2}\mathcal E[2])\) of the nonstandard \(A_5\)-invariant cubic threefold pencil with the root cover \(X_0(6) \to X_0(3)\) (three rational sheets) and its discriminant/sign cover \(r^2 = T = 81t^2\) (two non-\(\F_2\)-rational sheets), proves that the van Geemen--Yamauchi Prym factor is isomorphic as a polarized elliptic scheme to the actual dihedral norm axis \(\mathcal E\), and separates the modular cusps (\(T=0,\infty\)) from the interior cubic degenerations (\(T=-27, 729/5\)), identifying the chordal limit at \(T=729/5\) with the icosahedral hyperelliptic curve \(C_{\rm ico}\) whose Jacobian is isogenous to \(E_{\rm ico}^5\).
+
+The overall prose is unusually tight, disciplined, and close to the Milnor--Serre model in `papers/style-guide.md`, with clean theorem statements and zero chatbot bloat. Its main expositional weaknesses are heavy symbol overloading across sections (`u`, `s`, `r`, `y`, `v`, `a`), undefined programme-inherited terms (`B^\circ`, `\Omega`, "golden"), a split/out-of-order proof of Theorem 1.2 in Section 4, an administrative ending, and two math-mode `\(\acute etale\)` typos.
+
+The two highest-leverage mathematical upgrades are: (1) recognizing that the quadratic twist \(D(T) = (T+27)(T-729/5)\) in Proposition 3.1 is not a disposable nuisance but the exact local Picard--Lefschetz / Thom--Sebastiani monodromy signature of the cubic pencil, making \(\mathcal E \to \PP^1_t\) an elliptic K3 surface with singular fibres \(I_2 + I_6 + 2\,II + 2\,I_0^*\); and (2) replacing the computer-verified linear-algebra rank checks in Proposition 5.1 and Corollary 5.2 with a 4-line exact substitution of the Hankel parametrization into the Fourier cubic, which directly produces the Klein binary 12-ic \(rs(r^{10}+11r^5s^5-s^{10})\).
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c2dd9165381
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, and hierarchy
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c2c49af2aec
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- **Undefined notation and terminology in the Abstract and Section 1 (lines 42--44, 79--95):**
+  - Line 42--43 ("three rational and two golden") and lines 150, 243, 477, 514, 780, 783 use "golden" without ever defining it. Proposition 1.1 (line 94) calls them "the two non-\(\F_2\)-rational sheets," and line 545 calls them "the exotic pair." Per `papers/style-guide.md` (layered exposition, first-use gloss; avoid near-synonyms), give a one-clause operational gloss at first use (e.g., "two non-\(\F_2\)-rational (golden) sheets, corresponding to \(\PP^1(\F_4)\setminus\PP^1(\F_2)\)") and retire "exotic pair."
+  - In Proposition 1.1 (lines 80--87), `B^\circ`, `\Omega`, `\mathbf 1`, `I_6`, `J_6`, and "marked" vs. "unmarked" cubic base are used before being defined. Define `\Omega = \{0,\dots,5\}` (as the nonstandard transitive \(A_5\)-set), clarify that `B^\circ \subset \PP^1_t` is the smooth locus of the signed pencil, and state `6I_6 - J_6` explicitly (all-ones matrix `J_6`).
+- **Programme framing on page 1 (lines 79, 98):**
+  - Line 79 titles Proposition 1.1 `[Programme input]`, which introduces programme terminology in a standalone paper without defining the programme. Rename it `[Six-axis gluing packet]` or `[Six-axis source input]`.
+  - Line 98 cites `\cite[...]{RuddEpilogue}` without naming the companion paper by title at first mention, contrary to the programme-paper rule in `papers/style-guide.md` ("name a companion by its own title at first mention and cite it thereafter").
+- **Scattered related work (lines 253, 407--412, 791--793):**
+  - `Roulleau` and `Hartlieb` appear as a detached trailing paragraph at the end of Section 3 (lines 407--412), and `LZ` (the Winger pencil) appears inside Section 6 (lines 791--793). Consolidate these into one concise, generous related-work paragraph at the end of Section 1, following the default opening sequence in `papers/style-guide.md`.
+- **Administrative ending (lines 798--803):**
+  - The paper closes with `\paragraph{Reproducibility.}` describing `verification/`, `make check`, source linting, and TeX-warning rejection. This violates `papers/style-guide.md` ("End mathematically, not administratively"). Move the reproducibility statement to a brief note at the end of Section 1 (or an unnumbered data-availability note before the bibliography) and end Section 6 with 2--3 concrete mathematical open questions.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c2b1dbcba3f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- **Out-of-order proof and forward reference in Section 4 (lines 470--471, 534--554):**
+  - Line 471 refers to "the two-division cubic below," which does not appear until line 538—68 lines later, after Corollaries 4.1 and 4.2.
+  - Meanwhile, Theorem 1.2(6) is proved inside Corollary 4.2 (line 528), while Theorem 1.2(1)--(3) and (5) are finished in an unlabelled trailing paragraph at lines 534--554.
+  - *Fix:* Move the two-division cubic and its discriminant (lines 534--543) to right before equations \eqref{eq:root}--\eqref{eq:split} (line 459), finish the proof of Theorem 1.2(1)--(3) and (5) cleanly before Corollary 4.1, and then present Corollaries 4.1 and 4.2 (with Corollary 4.2 completing Theorem 1.2(6)).
+- **Missing semantic labels (lines 203, 477, 494):**
+  - `papers/style-guide.md` requires stable semantic `\label`s on every theorem-like statement. Remark 2.2 (line 203), Corollary 4.1 (line 477), and Corollary 4.2 (line 494) lack `\label`s. Add e.g. `\label{rem:higher-prime}`, `\label{cor:cyclic-rational}`, `\label{cor:kummer-monodromy}`.
+- **Weierstrass wall of formulas at the start of Section 3 (lines 253--268):**
+  - Section 3 opens by dumping `a(u), b(u)` and five long lines of generalized Weierstrass coefficients `a_1, \dots, a_6` before explaining how the cubic equation \(P+tQ\) connects to `u`.
+  - *Fix:* Put the Fourier change of coordinates and diagonal normalization (lines 269--299) *first* so the reader immediately sees why \(u = ct\), then invoke \cite[Proposition~3.1]{VGY} for the resulting Weierstrass model and \(j\)-invariant \eqref{eq:j-t}.
+- **Brief reader bridge in Proposition 3.1 (lines 342--359):**
+  - State in one clause that `H \to H_0` is étale of degree 5 (with `g(H)=6`, `g(H_0)=2`, `g(\widetilde H_0)=3`) so the reader immediately sees why `P_0 = \operatorname{Prym}(\widetilde H_0/H_0)` is an elliptic curve rather than waiting until line 361.
+- **One-clause justification of no elliptic torsion (line 578):**
+  - On line 578 ("The root and split subgroups contain no elliptic torsion"), add a 10-word reason: an order-3 element of `\Gamma_0(3)` reduces mod 2 to a 3-cycle, which fixes no point of `\PP^1(\F_2)` and hence lies in neither a point stabilizer nor the trivial kernel.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c2a4750cf22
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- **Severe symbol overloading across sections:**
+  - `u`: VGY pencil parameter (lines 254, 299, 393, 397), homogeneous coordinate of `\PP(W)` (lines 282, 284--285, 666, 674), and homogeneous coordinate of `\PP^1` (line 721).
+  - `s`: scaled pencil parameter `s = ct` (lines 280, 284--299) and homogeneous coordinate of `\PP^1` (lines 691, 721).
+  - `r`: sign-cover coordinate `r = 9t` (lines 128, 200, 460--531, 598) and homogeneous coordinate of `\PP^1` (line 691).
+  - `y`: Weierstrass coordinate (lines 227, 315, 639), `\PP(W)` coordinate (lines 282--291, 666, 672), and root-cover modular coordinate (lines 459--471).
+  - `v`: `\PP(W)` coordinate (lines 282--285, 666, 672) and splitting-cover coordinate (lines 460--531).
+  - `a`: VGY parameter `a(u)` (lines 257--267, 296), `\sqrt{-3}` (lines 495--524), and Hankel coordinate (lines 677--691).
+  - *Fix:* Use dedicated symbols for the `\PP(W)` Fourier coordinates (e.g., `(U_0, \dots, U_4)` or `(X_0,\dots,X_4)` directly), use `(\alpha:\beta)` for homogeneous coordinates on `C \simeq \PP^1`, use `\lambda` (or `y_0`) for the root-cover coordinate, and write `\sqrt{-3}` (or `\theta`) instead of `a` in Corollary 4.2.
+- **Trust boundaries for computational claims (lines 305--306, 612--625, 702--708, 798--803):**
+  - Line 305--306 cites "the paper's verification bundle" without naming the script (`verification/resolvent_identities.py`) or noting exact symbolic arithmetic over `\Q(\zeta_5)(t)`.
+  - Line 612 ("A direct singularity calculation for the six-variable cubic equation gives [table]") has *no* proof in the text, *no* literature citation, and is *not* mentioned in the reproducibility paragraph (lines 798--803). Close this boundary explicitly (cite `Roulleau`/`RuddEpilogue` or include/reference an exact singularity certificate).
+  - Lines 702--708 rely on an unreferenced matrix-rank computation (`rank 9`, `rank 22`, `rank 23`) that should either cite `verification/chordal_transversality.py` or, far better, be replaced by the 4-line exact algebraic proof below.
+  - Lines 798--803 omit toolchain/Python/SymPy version and exact-arithmetic assumptions required by `papers/style-guide.md` (Computational and formal evidence).
+
+** Sentence-level and style-guide polish
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c29b1a2077e
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- **TeX math-mode typo for "étale" (lines 192, 765):** Both lines write `finite \(\acute etale\)`, which sets `e t a l e` in italic math variables with a math acute accent, whereas lines 342 and 353 use upright `étale`. Replace with `\'etale` (or consistent `étale`).
+- **Flagged filler phrase "For completeness," (lines 534, 677):** Explicitly listed for removal in `papers/style-guide.md`. Delete both occurrences and start directly with the mathematical sentence.
+- **Imprecise deck-involution wording (lines 125, 604):** Line 125 says "After one choice of deck involution" (and line 604 "after the same deck convention"). There is only one nontrivial deck involution (`r \mapsto -r`); what is chosen is one of the two sheetwise isomorphisms (as accurately stated on lines 198--201). Change line 125 to "Up to the deck involution \(r \mapsto -r\), the signed cubic coordinate identifies with the sign coordinate by \(r^2=T\), \(r=9t\)."
+- **Unnecessary hedging (line 333):** "Relative to \eqref{eq:tate}, it *may* differ by the quadratic twist \(D(T)\)"—the proof establishes that it *does* differ by the exact quadratic twist \(D(T)\) over \(\Q(u)\) (and \(\C(t)\)). Change "may differ" to "differs."
+- **Review-dialogue residue (lines 767--768):** "and prevents a misleading identification of every cubic degeneration with a cusp." Cut the defensive framing; the preceding sentence already states the exact boundary decomposition.
+- **Boxed display (line 601):** `\boxed{\displaystyle t(\tau)=3(\eta(3\tau)/\eta(\tau))^6}` looks like lecture notes rather than a research paper; drop `\boxed`.
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c284b7af258
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Low-hanging upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c27500bdc4a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. **Geometric meaning of the quadratic twist \(D(T) = (T+27)(T-729/5)\) and the elliptic K3 surface of the norm axis (Proposition 3.1):**
+   - Currently, Proposition 3.1 computes \(D(T) = (T+27)(T-729/5)\) only to dismiss it as harmless to 2-torsion (lines 333--338, 401--404).
+   - In fact, \(D(T)\) encodes the *exact* local integral monodromy of the cubic threefold pencil on \(H^1(\mathcal E,\Z)\):
+     - The Tate model \(E_T\) over \(X_0(3)\) has \(c_4 = (T+27)^3(T+3)\), \(c_6 = -(T+27)^4(T^2+18T-27)\), \(\Delta = T(T+27)^8\), giving Kodaira fibres \(I_1\) (\(T=0\)), \(I_3\) (\(T=\infty\)), and \(IV^*\) (\(T=-27\)) — an extremal rational elliptic surface (\(e = 1+3+8 = 12\)).
+     - Pulling back along \(r^2 = T\) (ramified at \(T=0,\infty\)) gives an elliptic K3 surface with fibres \(I_2, I_6, 2\times IV^*\) (\(e = 2+6+16 = 24\)).
+     - Twisting by \(D(T) = (T+27)(T-729/5)\) leaves \(I_2\) and \(I_6\) unchanged over \(\C\) (since \(D(0)\ne 0\) and \(\deg D = 2\) is even), converts the two \(IV^*\) fibres at \(T=-27\) (order-3 monodromy) into two type-\(II\) fibres (order-6 monodromy, eigenvalues \(-\omega, -\omega^2\)), and converts the two smooth fibres at \(T=729/5\) into two \(I_0^*\) fibres (monodromy \(-I\)).
+     - Both changes match the cubic-threefold geometry exactly: by Thom--Sebastiani, an \(A_2\) threefold singularity \(x_1^2+x_2^2+x_3^2+x_4^3=0\) has local monodromy of order 6 (not 3) on \(H^3\); and by Allcock--Carlson--Toledo (`ACT`) and `CMGHL`, the chordal locus has local monodromy \(-I\) on \(J(X)\).
+     - Thus the actual norm-axis family \(\mathcal E \to \PP^1_t\) is an elliptic K3 surface with singular fibres \(I_2 + I_6 + 2\,II + 2\,I_0^*\) (\(e=24\)), whose bad-reduction locus coincides *precisely* with the four singular fibres of the \(A_5\)-cubic pencil.
+   - *Free corollary on 3-torsion:* Twisting \(E_T\) by \(D(T)\) preserves the cyclic 3-torsion subgroup \(\langle(0,0)\rangle\) while twisting the action on its generator by the quadratic character \(\sqrt{D(T)}\), giving the exact monodromy of the distinguished \(C_3 \subset \mathcal E[3]\) over \(B^\circ\).
+
+2. **4-line computation-free proof of Proposition 5.1 (chordal limit) and 1-line proof of \(I_Z(2)=I_C(2)\) in Corollary 5.2:**
+   - Currently, lines 702--723 rely on a computer rank calculation (`dim I_Z(2)=6`, `rank 22` vs `23` in `chordal_transversality.py`) plus the classification of icosahedral orbits on \(\PP^1\).
+   - Instead, from lines 284--285, the \(s\)-coefficient of the Fourier cubic (proportional to \(Q\)) is
+     \[
+       Q_1 = -\tfrac{1}{3}(xu^2+zv^2) + 2yuv + \tfrac{1}{3}(z^2u+x^2v) - 2xyz.
+     \]
+     Substituting the Hankel parametrization \([x : iv/2 : y : iu/2 : z] = [\alpha^4 : \alpha^3\beta : \alpha^2\beta^2 : \alpha\beta^3 : \beta^4]\) (i.e., \(x=\alpha^4, v=-2i\alpha^3\beta, y=\alpha^2\beta^2, u=-2i\alpha\beta^3, z=\beta^4\)) directly yields
+     \[
+       Q_1|_C = -\tfrac{2i}{3}\alpha\beta(\alpha^{10} - 11i\alpha^5\beta^5 + \beta^{10}).
+     \]
+     Rescaling \(\alpha \mapsto -e^{i\pi/10}\alpha\) turns this directly into a nonzero scalar multiple of \(\alpha\beta(\alpha^{10}+11\alpha^5\beta^5-\beta^{10})\).
+   - This 4-line exact calculation simultaneously proves \(Q \notin I_C(3)\) (transversality), reducedness of the 12-point zero divisor, and the explicit branch equation of \(C_{\rm ico}\)—eliminating the computational dependency in Proposition 5.1 altogether.
+   - For Corollary 5.2, \(I_Z(2) = I_C(2)\) needs no linear algebra: \(\deg \OO_C(2) = 8 < 12 = |Z|\), so any quadric vanishing on \(Z\) vanishes identically on \(C\).
+   - In addition, noting the explicit degree-5 quotient morphism \(C_{\rm ico} \to E_{\rm ico}\), \((x,w) \mapsto (x^5, x^2w)\), makes the elliptic factor \(E_{\rm ico}\) in \(J(C_{\rm ico}) \sim E_{\rm ico}^5\) completely transparent alongside the Paulhus citation.
+
+3. **Atkin--Lehner / Fricke involution \(w_3\) equivariance of the resolvent square (Section 5):**
+   - Line 591 notes \(h = 729/T\) and line 607 notes \(T=-27 \iff h=-27\), without observing that \(T \mapsto 729/T\) is the Fricke involution \(w_3\) on \(X_0(3)\).
+   - Because conjugation by \(w_3 = \frac{1}{\sqrt{3}}\begin{psmallmatrix}0&-1\\3&0\end{psmallmatrix}\) acts on \(\operatorname{SL}_2(\F_2)\) as conjugation by \(\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}\), it preserves both \(\Gamma_{\mathrm{sgn}}(6)\) and \(\Gamma(2,3)\), lifting to the entire resolvent square \eqref{eq:resolvent-square}:
+     - on \(X_{\mathrm{sgn}}(6)\): \(r \mapsto \pm 27/r\), i.e., \(t \mapsto \pm 1/(3t)\) (consistent with \(t(-1/(3\tau)) = 1/(3t(\tau))\) from \eqref{eq:eta-t});
+     - on \(X(\Gamma(2,3))\): \(v \mapsto -3/v\), which lifts \(r \mapsto -27/r\), fixes both ramification points \(v = \pm\sqrt{-3}\), and commutes with the deck generator \(\sigma\).
+   - Thus the resolvent square carries a canonical \(w_3\)-action (giving a \(D_6 \simeq S_3 \times C_2\) symmetry over \(X_0(3)/\langle w_3\rangle\)), exchanging the cusps \(t=0 \leftrightarrow t=\infty\) and fixing the 5-\(A_2\) locus \(t^2=-1/3\) (and, for the opposite sign, the CM locus \(t^2=1/3, T=27, j=54000\)).
+
+4. **Polarized extension of the six-axis isogeny to the chordal limit \(T = 729/5\):**
+   - Proposition 5.1 only matches the \(j\)-invariant \(j(E_{\rm ico}) = J(729/5)\). Because the explicit degree-5 quotient \(C_{\rm ico} \to E_{\rm ico}\) pulls back \(\Theta_{C_{\rm ico}}\) to \(5\lambda_{E_{\rm ico}}\) and \(A_5\) has a unique 5-dimensional irreducible representation, the same degree-1 polarization comparison as in Proposition 3.1 shows that after killing the \(I_0^*\) quadratic twist \(\sqrt{T - 729/5}\), the six-axis isogeny \(f\) extends smoothly to the chordal limit with limiting norm axis literally isomorphic to \(E_{\rm ico}\) (and the same principal-kernel packet, since the splitting cover is unramified at \(T=729/5\)).
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c26d02f3f79
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. **Geometric meaning of the Fricke duality \(t \mapsto \pm 1/(3t)\) on the \(A_5\)-cubic pencil:** On the norm axis, \(w_3\) is the canonical 3-isogeny \(\mathcal E \mapsto \mathcal E/C_3\). Does \(X_t \leftrightarrow X_{\pm 1/(3t)}\) arise from a geometric correspondence between the cubic threefolds (exchanging the 10-nodal Segre cubic \(X_0\) with the 6-nodal cubic \(X_\infty\), and the chordal cubic \(T=729/5\) with the smooth fibre \(T=5\))?
+2. **Exact integral and 3-primary monodromy of \(\mathcal E\):** Combining \(E_T\) with the twist \(D(T)\) determines the full integral monodromy representation \(\pi_1(B^\circ) \to \operatorname{SL}_2(\Z)\), not just its mod-2 quotient \(A_3\). Computing its exact image and its mod-3 reduction would govern the 3-primary gluing packet \(\ker(f)_{(3)}\) of the six-axis isogeny \(f\) (whose kernel has order \(6^4 = 2^4 \cdot 3^4\)).
+3. **Field of definition over \(\Q(t)\):** While \(r = 9t\) and the deck generator \(\sigma\) in \eqref{eq:deck-sigma} are defined over \(\Q(t)\), the Fourier chart \(u = \sqrt{5}\,t\) uses \(\Q(\sqrt{5})\) and the twist \(D(T)\) is nontrivial over \(\Q(t)\). Determining the exact descent of the polarized norm axis \(\mathcal E\) and the two golden sheets over \(\Q(t)\) (and whether the golden sheets are defined over \(\Q(t)\) or \(\Q(\sqrt{5})(t)\)) is a natural arithmetic follow-up.
+
+** Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c25088d8220
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- **Unproved/uncited singular-fibre locus (lines 612--625, 755--764):** The conclusion that the smooth cubic base is \(\PP^1_t \setminus \{0,\infty, t^2=-1/3, t^2=9/5\}\) depends on the table on lines 614--625. Only \(t^2=9/5\) is proved in the paper; the singularities at \(t=0, \infty, t^2=-1/3\) and the smoothness of all other fibres are neither proved, cited, nor listed in the reproducibility bundle. Add either a direct citation (e.g., Roulleau / `RuddEpilogue`) or an explicit verification certificate. Also identify \(t=0\) as the Segre cubic (10 \(A_1\)-points) and specify the singularity type at \(t=\infty\).
+- **Imprecise phrasing of `\Gal(\mathcal E[2]) \subset S_3` (line 121):** Over a complex base curve, replace with "the monodromy representation on \(\mathcal E[2]\setminus\{0\}\) into \(S_3\)" (or "the Galois group of the two-division cover over \(\C(T)\)").
+- **Unstated injectivity of \(i:\mathcal E \hookrightarrow \mathcal J\) in Proposition 3.1 (line 366):** While `RuddEpilogue` is cited for \(i^*\Xi = 5\lambda_{\mathcal E}\), it is worth noting in one phrase that \(f\) restricts injectively to the primitive dihedral axis because \(\gcd(5, 6) = 1\) (the pullback degree \(5^2\) is coprime to \(|\ker f| = 6^4\)).
+- **Hodge-bundle torsor precision (lines 237--240):** Stating explicitly that the double cover is the \(C_2\)-torsor of sections of \(\omega^{\otimes 6}\) whose square is \(\Delta_E \in H^0(S,\omega^{\otimes 12})\) makes the coordinate-free statement completely airtight.
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-8778-771a-9b8a-2c24609a7acb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. **Upgrade Proposition 3.1 and Proposition 5.1 with the two conceptual breakthroughs (highest mathematical EV):**
+   - Add a crisp corollary/remark after Proposition 3.1 interpreting \(D(T) = (T+27)(T-729/5)\) via Kodaira fibres (\(I_2 + I_6 + 2\,II + 2\,I_0^*\), an elliptic K3 surface) and matching them to the Thom--Sebastiani order-6 monodromy of the five \(A_2\)-points and the `-I` monodromy of the chordal locus.
+   - Replace the computer rank checks in Proposition 5.1 and Corollary 5.2 with the 4-line Hankel substitution into \(Q_1\) (directly producing the Klein binary 12-ic) and the 1-line degree bound \(8 < 12\), plus the explicit degree-5 quotient \(C_{\rm ico} \to E_{\rm ico}\).
+2. **Fix the structural, trust-boundary, and TeX defects (highest referee-readiness EV):**
+   - Close the singular-fibre completeness gap (lines 612--625) with an explicit citation or certificate; fix the two `\(\acute etale\)` typos (lines 192, 765); fix "After one choice of deck involution" (line 125) and "may differ" (line 333); add missing `\label`s (lines 203, 477, 494); move the two-division cubic before \eqref{eq:root}--\eqref{eq:split} to eliminate the forward reference and split proof of Theorem 1.2.
+3. **Clean up notation, terminology, and programme/conclusion framing (highest expositional EV):**
+   - Disambiguate the overloaded symbols (`u`, `s`, `r`, `y`, `v`, `a`), define `B^\circ`, `\Omega`, `J_6`, and "golden" at first use, rename `[Programme input]` to `[Six-axis gluing packet]`, consolidate related work (`VGY`, `Roulleau`, `Hartlieb`, `LZ`) into Section 1, move the reproducibility paragraph out of the conclusion, and end Section 6 mathematically (highlighting the \(w_3\)-equivariance and open problems).

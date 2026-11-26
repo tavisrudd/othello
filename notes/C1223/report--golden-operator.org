@@ -1,0 +1,155 @@
+#+title: Paper audit — The Golden Conference Operator and Its Shadow Sisters
+#+date: 2026-11-26
+
+* Executive summary
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad920585093
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+This manuscript packages the order-six symmetric conference matrix \(C\) (\(C^2 = 5I_6\)) and its coherent outer \(S_6\)-family \((C_T)_{T \in \cT}\) into a single equivariant propagation theorem connecting six-point matching invariants (Joubert cubics / Segre cubic), commutator Pfaffians, \(\mathbb{Q}(\sqrt{5})\) determinantal small resolutions, the Segre--Igusa polar map, balanced-cut frustration, the order-ten Naimark--Gram lift \(S_{10}\), minimal Clebsch-code recovery, and rational \(U(1)\) / \(U(1)^2\) anomaly synthesis. The mathematical spine is genuinely cohesive and impressively compact, with several sharp original identities (the normalized adjugate \(\operatorname{adj}\mathsf{A} = 6\widehat{W}q^{\mathsf T}\), the \(m+m\) critical ideal \(I_{2m-3}(d\mu) = (\mathfrak{u}+\mathfrak{v})\mathfrak{u}^{m-2}\mathfrak{v}^{m-2}\), the \(6 \to 10\) Naimark--Gram uniqueness, and the unmarked Hom-space obstruction). However, the prose currently reads like a compressed internal research synthesis rather than a reader-first paper: the introduction drops a dozen undefined technical terms before any example or definition, several crucial symbols (\(p_T^{(3)}(y)\), the twisted \(S_6\)-module in Theorem~\ref{thm:propagation}, and the minor ordering \(M_1,\dots,M_{25}\) in Appendix~A) are never defined, and the manuscript violates the style guide's programme-paper and mathematical-ending rules. Mathematically, the audit uncovers two real proof gaps (an unproved conference-specific identity \((*\!\bigwedge^3 C_T)_{SS} = 4(C_T)_{ij}(C_T)_{jk}(C_T)_{ki}\) and a subtle \(\mathbb{Q}(\sqrt{5})\) orthonormal-basis obstruction in Theorem~\ref{thm:propagation}(iii)), a 7-vs-6 chamber overcount in the real anomaly optimization, and several high-value conceptual upgrades—most notably identifying the \(6\times 10\) Naimark--Gram matrix \(R\) with the ten Segre nodes and extending the same operator construction rationally to \(S_{10}\) (where \(\sqrt{9} = 3 \in \mathbb{Q}\)).
+
+* Prose and clarity improvements
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad81ff0d05f
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Opening, introduction, hierarchy, and programme-paper compliance
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad70ebfd31a
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Introduction lacks the default opening sequence and overloads undefined jargon (lines 56--104):* Against =papers/style-guide.md= (lines 64--67, 154--173), Section~1 summarizes five theorems by number without defining or glossing "coherent outer marking" (line 68), "Joubert cubic" (line 72), "residual source orbit and the Segre conormal" (line 75), "rank-one tensor slice and the matching equals arrangement" (lines 78--79), "balanced Boolean inputs" / "six resulting fingerprints" (lines 82--84), "projective deep-hole locus of the Clebsch code" (lines 88--89), "unoriented regular two-graph" (line 92), or "source-free product of six signed skew-coordinate cells" (line 101). Reorganize Section~1 into: (1) the concrete object \(C_0\) and main question, (2) a clean statement or preview of the principal propagation result, (3) the governing mechanism in plain language, (4) a brief proof strategy separating conceptual arguments from finite checks, and (5) a proportionate literature placement (currently HMSV, Dolgachev, BMS, Chiriv\`i--Maffei, and Gripaios--Nguyen are absent from the introduction and scattered into post-theorem remarks).
+- *No concrete model example before the equivariant machinery (lines 105--223):* Per =papers/style-guide.md= (lines 81--83, 101--103), insert a 6--8 line worked example immediately after Definition~2.1 writing down one explicit normalized conference matrix \(C_0\) (e.g., \(C_{0i}=1\) and negative edges on the 5-cycle \((1,2,3,4,5)\)) and its cubic \(Z_0(x)\), illustrating the matching, exterior, and triangle-holonomy expressions in miniature.
+- *Programme-paper compliance violations (lines 93--95, 1271--1300):* =papers/style-guide.md= (lines 175--188) requires that companion papers be named by their own titles at first mention in the body, and that cross-paper placement appear in an unnumbered coda after the mathematical conclusion. Currently, lines 93--95 cite =\cite{RuddRigidity,RuddFactorization,RuddPassages}= without naming their titles, and there is no unnumbered programme coda at the end of the paper.
+- *Administrative ending instead of mathematical conclusion (lines 1271--1300):* Section~5 (=Verification and scope=) ends the main body on verification mechanics and negative scope disclaimers, violating =papers/style-guide.md= (lines 366--378: "End mathematically, not administratively"). Move the verification ledger into an Appendix~B, and end the main body with a concise mathematical conclusion + 2--3 concrete open problems, followed by the unnumbered Clebsch-programme coda.
+- *Repeated scope/novelty disclaimers (lines 79--80, 97--98, 1140, 1294--1300):* The same boundary ("no exceptional-group/gauge-field/Lagrangian construction is used or claimed") is repeated four times. Per =papers/style-guide.md= (lines 281--282), state this scope boundary once cleanly in the introduction and once in the Section~4 physics interface.
+
+** Theorem/proof architecture and reader bridges
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad601b960d8
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Theorem~\ref{thm:propagation} combines four conceptual scales and forward-references proof-local bases (lines 170--223):* Per =papers/style-guide.md= (lines 196--198), Theorem~\ref{thm:propagation} mixes (i) the equivariant commutative square and unique lift, (ii) the Joubert/Pfaffian/Segre identities, (iii) the \(\mathbb{Q}(\sqrt{5})\) spectral splitting, spinor compounds, MCM resolutions, and affine-pole obstruction, and (iv) the Segre--Igusa polar map and Jacobian adjugate. Even if (i)--(ii) remain the headline theorem, (iii) (spectral factorization and pole boundary) and (iv) (Segre--Igusa adjugate identity) would read much more cleanly as separate propositions or a two-part theorem. Critically, part~(iv) says "in the bases fixed below" (line 218), referring to bases \(e_i - e_5\) and \(e_T - e_{T_5}\) only defined deep inside the proof at line 330; those bases must be fixed *before* the theorem statement (or the identity stated basis-independently as an identity of maps between the two augmentation quotients, with the scalar \(6\) fixed by the natural determinant orientation).
+- *Definition~2.1 is unlabelled and hides the coherence equation (lines 107--116):* Give Definition~2.1 a stable semantic label (e.g., =\label{def:golden-presentation}=; =papers/style-guide.md= lines 199--204). More importantly, Definition~2.1 speaks of "the coherent signed outer \(S_6\)-action" and "a coherently oriented family \((C_T)_{T\in\cT}\)" without stating the defining equivariance law \(C_{gT} = \operatorname{sgn}(g) M_{g,T} C_T M_{g,T}^{\mathsf T}\), which only appears 420 lines later inside the proof of Proposition~\ref{prop:synchronized-spinors} (line 528). Move that exact equation (specifying that \(M_{g,T} = D_{g,T} P_g\) is a signed permutation matrix lifting \(g \in S_X\)) directly into Definition~2.1.
+- *Premature forward reference in the functorial chain diagram (lines 555--560):* The display \(A_X \xrightarrow{\Phi_C} \prod_T \operatorname{OG}^+(6,12) \xrightarrow{\mathrm{top}} E \xrightarrow{R^{\mathsf T}/\sqrt{12}} E_{+3}(S_{10})\) uses \(R^{\mathsf T}/\sqrt{12}\) and \(S_{10}\) before \(R\) is defined (line 633) or \(S_{10}\) is defined (line 676). Move this synthesis display to the end of Section~2.2 (after Corollary~\ref{cor:naimark}), where every object in the chain is already in hand.
+- *Unproved remark on the 36 extremal cuts of \(S_{10}\) (lines 721--731):* This paragraph asserts without definition or proof that \(S_{10}\) has 36 extremal balanced cuts with stabilizer \(F_{20}\), yielding \(S_6/F_{20} \simeq X \times \cT\). Either define "extremal balanced cut" and prove the \(F_{20}\)-stabilizer claim as a short proposition, or state clearly what is verified computationally.
+
+** Notation, terminology, and trust boundaries
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad5e15c5819
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Undefined load-bearing symbol \(p_T^{(3)}(y)\) (lines 1012, 1019, 1078):* Theorem~\ref{thm:anomaly-inverse}(iii) asserts \(p_T^{(3)}(y) = \lambda^2 q_T^2 / 500\) and part~(iv) evaluates \(p_T^{(3)} = 4q_T^2/91125\), yet \(p_T^{(3)}(y)\) is *never defined anywhere in the paper*. The proof (line 1078) calls it "the Slater determinant identity in Theorem~\ref{thm:propagation}," implying \(p_T^{(3)}(y) := |\det B_T(y)|^2\). Define the 3-fermion filter transmission probability \(p_T^{(3)}(y) = |\det B_T(y)|^2\) explicitly at the start of Section~4 (and note why \(\|y\|_\infty \le 1\) ensures \(B_T(y)\) is a contraction, so \(0 \le p_T^{(3)}(y) \le 1\)).
+- *Undefined notation in Theorem~\ref{thm:two-u1-lines} dictionary (lines 1220--1227):* The correspondence \((D_0,\dots,D_5) \leftrightarrow (D_4^{\mathrm{path}},\dots,D_5^{\mathrm{path}})\) introduces \(D_i\) and \(D_i^{\mathrm{path}}\) without defining either symbol in the text.
+- *Undefined minor ordering in Appendix~A (lines 1342--1364):* Appendix~A writes \(M_1, \dots, M_{25}\) for the \(4\times 4\) minors of the \(5\times 5\) Jacobian in the five noncrossing matching coordinates, ordered "first by column subset and then by row subset," and then displays explicit linear combinations of \(M_5, M_{16}, M_{17}, M_{20}, M_{21}, M_{25}\). Because neither the ordering of the five noncrossing matchings nor the ordering of the 4-element index subsets is specified, those three identities cannot be independently verified from the text. State the explicit list of the 5 noncrossing matchings and the subset ordering (e.g., by omitted index \(0,1,2,3,4\)).
+- *Symbol collisions across sections:*
+  - \(U\): index in \(\cT\) (lines 213, 629), \((m-1)\)-space in Theorem~\ref{thm:matching-quotient-geometry} (line 415), and \(\mathbb{Q}^X\) (line 483).
+  - \(R\): graded UFD (line 151), right half of balanced cut \(L \sqcup R = X\) (line 612), and the \(6\times 10\) matrix of cut sign words (line 633—which is also never explicitly defined as the matrix with rows \(r_T\) before \(RR^{\mathsf T}\) appears!).
+  - \(E\): 5-dimensional augmentation space (line 558) and rank-6 vector bundle \(\bigoplus_i L_i\) (line 589).
+  - \(q\): right kernel vector \(q_i = 6x_i^2 - \sum x_j^2\) (line 217) and anomaly charge vector (line 995).
+  - \(k\): appears out of nowhere at line 269 ("Now work over \(k(\sqrt{5})\)") when earlier lines use \(\mathbb{Q}(\sqrt{5})\).
+- *Missing Hodge-star and monomial conventions (lines 141--142):* Define \(x_S = \prod_{i\in S} x_i\) and state the orientation convention for \(*\) on \(\bigwedge^3 \mathbb{Q}^X\) explicitly so the sign of \((*\!\bigwedge^3 C_T)_{SS}\) is unambiguous.
+- *Incomplete formal/computational trust boundary (lines 332, 380, 1082, 1271--1293):* Per =papers/style-guide.md= (lines 225--266), "A Golden Lean gate... A second gate... the verification supplement" is not yet an auditable trust statement. Name the concrete Lean modules/theorem identifiers, Lean/Mathlib toolchain version, axiom/sorry status, and give an explicit archival/repository pointer for both the Lean gates and the "paper-owned verification supplement."
+
+** Sentence-level and typographical polish
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad47fd0e427
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+- *Line 540:* =the (m=3) case= is missing math delimiters; change to =the \(m=3\) case=.
+- *Lines 1202--1203:* Duplicated word =The= across the line break (=The / The cross-ratio matching dictionary=).
+- *Lines 1329, 1338, 1438:* =\(\acute{e}\)tale= and =\(\acute{e}\)tales= use math-mode accents inside prose; replace with text-mode =\'etale= and =\'etales=.
+- *Line 1225:* =\rm= is obsolete LaTeX2e; replace =D^{\rm path}_4= with =D^{\mathrm{path}}_4=.
+- *Line 1080:* =Z=(-4/27)(-q)=(4/27)q= reads like scratchpad sign-flip residue; simplify to =Z=(4/27)q=.
+- *Inconsistent capitalization of "golden" vs. "Golden":* e.g., =golden presentation= (line 108), =golden eigenspaces= (line 39, 303), =golden conjugation= (line 598) vs. =Golden family= (line 134), =Golden functionals= (line 254), =Golden conjugation= (line 568), =Golden sisters= (line 690, 729). Standardize to lowercase =golden= in running text (reserving capitalization for titles/headings).
+- *Minor defensive / corrective phrasing (lines 102--103, 562--563):* "records a genuine obstruction rather than auxiliary notation" (line 102--103) and "are consecutive functorial operations, not different coordinate expressions for one linear map" (line 562--563) can be tightened to direct affirmative statements (=papers/style-guide.md= lines 354--356).
+
+* Mathematical upgrade opportunities and missed findings
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad3d1cd16eb
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+** Subtle technical gaps, edge cases, and overclaims
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad211cb7c6b
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Unproved conference-specific identity \((*\!\bigwedge^3 C_T)_{SS} = 4(C_T)_{ij}(C_T)_{jk}(C_T)_{ki}\) (lines 246--249):*
+   The proof expands \(\Pf[D_x, C] = \sum_{|S|=3} (*\!\bigwedge^3 C)_{SS} x_S\), where \((*\!\bigwedge^3 C)_{SS} = \pm \operatorname{sgn}(S, S^c)\det(C_{S, S^c})\) for any symmetric zero-diagonal matrix \(C\). It then immediately asserts: "Equivalently, for \(S=\{i,j,k\}\), the diagonal middle-exterior coefficient is \(4(C_T)_{ij}(C_T)_{jk}(C_T)_{ki}\)." This is *not* equivalent for a general symmetric zero-diagonal matrix; it relies crucially on \(C_T^2 = 5I_6\) (and on a nontrivial global sign match between \(\operatorname{sgn}(S, S^c)\det((C_T)_{S, S^c})\) and \(t_S = (C_T)_{ij}(C_T)_{jk}(C_T)_{ki}\)). It is easily closed conceptually (see Upgrade~1 below), but as written it is a missing proof step.
+
+2. *Subtle \(\mathbb{Q}(\sqrt{5})\) orthonormal-basis obstruction in Theorem~\ref{thm:propagation}(iii) (lines 112--115, 197--206, 269--284):*
+   The proof writes \([D_x, C_T] = \begin{pmatrix} 0 & -2\sqrt{5}\,B_T(x)^{\mathsf T} \\ 2\sqrt{5}\,B_T(x) & 0 \end{pmatrix}\) over \(\mathbb{Q}(\sqrt{5})\) and deduces \(16 Z_T^2 = 8000 (\det B_T)^2\). However, that block-matrix expression for the alternating form \([D_x, C_T]\) requires *orthonormal* bases of the two golden eigenspaces \(E_\pm = \operatorname{im} P_{T,\pm}\), and *no orthonormal basis of \(E_+\) exists over \(\mathbb{Q}(\sqrt{5})\)*! Indeed, projecting \(e_0, e_1, e_2\) to \(E_+\) gives Gram matrix \(\frac{1}{2}(I_3 + \frac{1}{\sqrt{5}}(C_T)_{S,S})\), whose eigenvalues are \(\frac{1}{2}(1 + \frac{2t_S}{\sqrt{5}})\) and \(\frac{1}{2}(1 - \frac{t_S}{\sqrt{5}})\) (twice), giving Gram determinant \(\frac{1}{20}(1 + \frac{t_S}{\sqrt{5}}) \equiv 5 + \sqrt{5} \pmod{(\mathbb{Q}(\sqrt{5})^\times)^2}\), whose norm to \(\mathbb{Q}\) is \(20 \notin (\mathbb{Q}^\times)^2\).
+   - *Why the scalar identity \(Z_T = \pm 10\sqrt{5} \det B_T\) still survives over \(\mathbb{Q}(\sqrt{5})\):* In general \(\mathbb{Q}(\sqrt{5})\)-bases \((v_i)\) of \(E_+\) and \((w_i)\) of \(E_-\) with Gram matrices \(G_+, G_-\), the alternating form is \(\begin{pmatrix} 0 & -2\sqrt{5}\,\widetilde{B}_T^{\mathsf T} \\ 2\sqrt{5}\,\widetilde{B}_T & 0 \end{pmatrix}\) with \(\widetilde{B}_T = G_- B_T\), giving \(\det[D_x, C_T] = 8000 (\det B_T)^2 \cdot \frac{\det G_-}{\det G_+}\). Remarkably, for Galois-conjugate bases,
+     \[
+       \frac{\det G_-}{\det G_+} = \frac{5 - \sqrt{5}}{5 + \sqrt{5}} = \frac{3 - \sqrt{5}}{2} = \left(\frac{\sqrt{5}-1}{2}\right)^2 = \varphi^{-2} \in (\mathbb{Q}(\sqrt{5})^\times)^2!
+     \]
+     Thus bases of *equal Gram determinant* (\(\det G_+ = \det G_-\)) *do* exist over \(\mathbb{Q}(\sqrt{5})\), and in such bases \(Z_T = \pm 10\sqrt{5} \det B_T\) holds literally over \(\mathbb{Q}(\sqrt{5})\)! Definition~2.1 (lines 113--114) currently asks only for "compatible orientations of the two golden determinant lines," which does not fix the relative scaling \(\det G_- / \det G_+\); it should require equal-discriminant bases (or orthonormal bases over \(\mathbb{R}\) / \(\mathbb{Q}(\sqrt{5+\sqrt{5}})\)).
+
+3. *Undefined twisted \(S_6\)-module and missing character proof in Theorem~\ref{thm:propagation}(i) (lines 180, 256--262):*
+   The target \(\bigoplus_T \bigwedge^2 (\mathbb{Q}^X)^*\) in Theorem~\ref{thm:propagation}(i) is written with the same notation as the unmarked module \(\mathcal{W}_0\) of Theorem~\ref{thm:unmarked-boundary}, even though Theorem~\ref{thm:unmarked-boundary} proves \(\dim \operatorname{Hom}_{S_6}(A_X, \operatorname{sgn}\otimes\mathcal{W}_0) = 0\) and \(\dim \operatorname{Hom}_{S_6}(A_X, \mathcal{W}_0) = 1\) (spanned by the degenerate difference form). Introduce distinct notation \(\mathcal{W}_{\mathrm{tw}}\) for the switching-twisted induced module \(\operatorname{Ind}_{S_5}^{S_6}(V_T)\), and give the 4-line Frobenius-reciprocity proof of \(\dim \operatorname{Hom}_{S_6}(A_X, \mathcal{W}_{\mathrm{tw}}) = 1\) (which is currently asserted without calculation at lines 256--260).
+
+4. *Unproved primitivity of \(\widehat{W}(x)\) in Theorem~\ref{thm:propagation}(iv) (lines 324--326):*
+   Primitivity of \(\widehat{W}(x)\) is essential for Lemma~\ref{lem:primitive-cofactor} to force the scalar \(c\) to be constant, yet line 324 simply asserts "The two kernel vectors are primitive." Add the 2-sentence proof: the common zero locus \(\{\widehat{W}(x) = 0\}\) in \(\mathbf{P}(A_X) \cong \mathbf{P}^4\) is the union of the 15 four-equals lines (where \(Z=0\)) and the 10 \(3+3\) points (where all \(Z_T^2\) are equal), which has codimension \(\ge 3\), so the components of \(\widehat{W}(x)\) share no nonconstant polynomial factor (and similarly \(\{q(x) = 0\}\) is just the 10 \(3+3\) points).
+
+5. *Chamber overcount in real anomaly optimization: 6 projective chambers, not 7 (lines 1087, 1098, 1118, 1133):*
+   Removing six distinct points \(r_1 < \cdots < r_6\) from \(\mathbb{R}\) leaves 7 intervals, but on \(\mathbf{P}^1(\mathbb{R}) \cong S^1\) the two unbounded intervals \((-\infty, r_1)\) and \((r_6, +\infty)\) glue smoothly across \(s = \infty\) into a *single* chamber with the same extreme endpoints \(a = r_1, b = r_6\) and the *same* rational quartic \(\frac{2}{s-a} + \frac{2}{s-b} - \sum_{r_i \notin \{a,b\}} \frac{1}{s-r_i} = 0\). Thus there are only *six* pole chambers and at most *six* rational quartics, not seven. Also include the 3-line derivation of \(\mu_{a,b}(s)\) (lines 1121--1125), which is currently stated without proof.
+
+6. *Missing characteristic-zero hypothesis in Theorem~\ref{thm:matching-quotient-geometry} (lines 405--430):*
+   The proof cites McDaniel--Watanabe "in every characteristic" (line 445), but Hilbert--Mumford GIT and Luna's slice theorem (Appendix~A, line 1329) require characteristic zero (and Appendix~A divides by \(2, 3\), while \(C^2=5I\) degenerates in characteristic \(5\)). State the characteristic-zero standing hypothesis explicitly in Theorem~\ref{thm:matching-quotient-geometry} (noting separately that the matching-base reducedness holds in every characteristic).
+
+7. *Minor proof-completeness omissions in Theorem~\ref{thm:anomaly-inverse} (lines 1025--1084):*
+   - At line 1062, explain in one clause why \(e_5(Z(x))\) is alternating under \(S_6\) (namely, \(e_5\) has odd degree \(5\) and \(Z_T(gx) = \operatorname{sgn}(g) Z_{gT}(x)\)).
+   - At line 1070, \(\prod_{T<U}(Z_T+Z_U) = -e_5(Z)^3\) is a pure polynomial identity modulo \((e_1, e_3)\) (worth noting directly rather than gesturing at "fifteen marked matching identities").
+   - In the chart proof (lines 1042--1056), verify briefly that some permutation of labels lands in \(\delta \ne \epsilon, \delta c \ne \beta\) for every stable point, and note that a \(\operatorname{PGL}_2(\mathbb{Q})\)-move brings \(\infty\) into \([-1,1]\) so a finite normalized rational filter always exists.
+
+** Low-hanging mathematical upgrades provable from existing machinery
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad12f1212cc
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Four-line conceptual proof of \((*\!\bigwedge^3 C_T)_{SS} = \pm 4(C_T)_{ij}(C_T)_{jk}(C_T)_{ki}\):*
+   For \(g \in A_5 = \operatorname{Stab}_{A_6}(T)\), \(C_T = M_g C_T M_g^{\mathsf T}\) with \(M_g = D_g P_g\). Since \(A_5\) is simple, the homomorphism \(g \mapsto \det M_g \in \{\pm 1\}\) is trivial, so \(\Pf[D_{gx}, C_T] = \det(M_g)\Pf[D_x, C_T] = \Pf[D_x, C_T]\). Thus the coefficient \((*\!\bigwedge^3 C_T)_{SS}\) is constant on each of the two \(A_5\)-orbits \(\mathcal{O}_+, \mathcal{O}_-\) of \(\binom{X}{3}\). Translation invariance (\(x \mapsto \mathbf{1} - x\)) negates the cubic and swaps \(S \leftrightarrow S^c\), hence negates the coefficient between \(\mathcal{O}_+\) and \(\mathcal{O}_-\). Evaluating a single triple \(S = \{0,1,2\}\) gives \(\pm 4\), proving \((*\!\bigwedge^3 C_T)_{SS} = \pm 4 t_S\) everywhere with no case analysis.
+
+2. *Geometric unification of Section~2.1 and Section~2.2: the Naimark--Gram matrix \(R\) is the coordinate matrix of the ten Segre nodes:*
+   Evaluating \(Z_T(x)\) at the indicator vector \(\mathbf{1}_L\) of a balanced cut \(L \sqcup R = X\) yields \(Z_T(\mathbf{1}_L) = \frac{1}{4}(*\!\bigwedge^3 C_T)_{LL} = \pm 1\), which is *literally* the entry \(R_{T, \{L,R\}}\) of Theorem~\ref{thm:frustration} and Corollary~\ref{cor:naimark}. Therefore, the ten columns of \(R\) are the projective coordinates of the ten nodes of the Segre cubic in \(\mathbb{Q}[\cT]_0\), and the order-ten conference matrix \(S_{10}\) is the Seidel/Gram matrix of the ten Segre nodes in \(\mathbb{R}^5\). Making this one-paragraph bridge explicit fuses the algebraic-geometry and ETF/conference halves of Section~2 into one picture.
+
+3. *Conceptual rank-2 singularity exclusion in Corollary~\ref{cor:golden-cubic-wall-nodes} and \(S_5\)-reduction of the Hessian check (lines 363--387):*
+   - *Why no rank-2 singularity can occur on \(X_T = \{\det B_T(x) = 0\}\):* A rank-2 point is singular on \(X_T\) iff there exist nonzero \(\tilde{v} \in E_+\) and \(\tilde{w} \in E_-\) such that \(\tilde{w}^{\mathsf T} D_y \tilde{v} = 0\) for all \(y \in A_X\), i.e., the Hadamard product \(\tilde{w} \odot \tilde{v}\) is a constant vector \(c\mathbf{1}\). Orthogonality \(E_+ \perp E_-\) forces \(6c = \sum_i \tilde{w}_i \tilde{v}_i = 0\), so \(\operatorname{supp}(\tilde{w}) \cap \operatorname{supp}(\tilde{v}) = \emptyset\). One of the two vectors therefore has support of size \(\le 3\). Support size \(1\) or \(2\) is impossible for an eigenvector of \(C_T\) with eigenvalue \(\pm \sqrt{5}\); support size \(3\) is also impossible because every principal \(3\times 3\) submatrix \((C_T)_{S,S}\) has *integer* eigenvalues \(\{2t_S, -t_S, -t_S\}\). Hence \(\operatorname{Sing}(X_T)\) lies *entirely* in the rank-1 locus \(\mathbf{P}^4 \cap \Sigma_{2,2}\).
+   - *\(S_5\)-symmetry on the Hessian:* Since \(\operatorname{Stab}_{S_6}(T) \cong S_5\) acts transitively on the six \(5+1\) points, checking the Hessian determinant at *one* node (rather than all six in a symmetry-breaking chart that yields \(6480\) five times and \(1296/5\) once) suffices to prove all six are ordinary double points.
+
+4. *Exact arithmetic characterization of the golden eigenspace discriminant:*
+   Record the discriminant calculation from Gap~2 as a short remark or lemma: \(\det(E_+, \langle\cdot,\cdot\rangle) \equiv 5 + \sqrt{5} \pmod{(\mathbb{Q}(\sqrt{5})^\times)^2}\) is an obstruction to \(\mathbb{Q}(\sqrt{5})\)-orthonormalization, while \(\det(E_-)/\det(E_+) = \varphi^{-2}\) is a square in \(\mathbb{Q}(\sqrt{5})\), explaining precisely why \(\det B_T\) is canonically defined over \(\mathbb{Q}(\sqrt{5})\) without needing \(\mathbb{Q}(\sqrt{5+\sqrt{5}})\).
+
+** Genuine open conjectures and follow-on theorems
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bad01f8bc9bf
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Rational \(5\times 5\) determinantal operator theory for the lifted order-ten conference matrix \(S_{10}\):*
+   The matching-Pfaffian and spectral-splitting identities \(\Pf[D_x, C] = \sum_{|S|=m}(*\!\bigwedge^m C)_{SS} x_S = \pm (2\sqrt{2m-1})^m \det(P_- D_x P_+)\) hold for *every* symmetric conference matrix of order \(2m\). Applying them to the order-ten matrix \(S_{10}\) produced in Corollary~\ref{cor:naimark} (\(m=5\), \(S_{10}^2 = 9I_{10}\)) has a striking feature absent at \(m=3\): \(\sqrt{2m-1} = 3 \in \mathbb{Q}\), so the eigenspace splitting and \(5\times 5\) cross block \(B_{S_{10}}(x) = P_- D_x P_+\) are *defined over \(\mathbb{Q}\)*! Its determinant is an \(S_6\)-invariant degree-5 Specht polynomial in \(S^{(5,5)}\) cutting out a rational \(5\times 5\) linear determinantal quintic in \(\mathbf{P}^8\) with rational small resolutions, whose balanced-cut maximum-determinant locus is the 36-element orbit \(S_6/F_{20} \simeq X \times \cT\) of lines 721--728. Classifying its singular locus, balanced-cut frustration, and whether a further Naimark--Gram lift exists from its 36 extremal cuts is a natural, concrete follow-on theorem.
+
+2. *Real anomaly optimization: unimodality and algebraic degree of the optimal filter:*
+   In Section~4 (lines 1116--1134), the paper shows that the global maximum of \(p_T^{(3)}(y)\) on a smooth real fibre is achieved at a root of one of 6 (not 7) rational quartics. Does every smooth real nonvectorlike charge vector have a *unique* local maximum in each chamber (despite \(\log \kappa\) not being globally concave), and what is the Galois group of the optimal quartic over \(\mathbb{Q}\) for generic rational charges?
+
+3. *Modular / positive-characteristic survival of the propagation theorem:*
+   Since McDaniel--Watanabe gives reducedness of the matching base in every characteristic, and \(C_T^2 = 5I_6\) remains invertible away from \(p = 5\) (with \(5\) a square mod \(p\) for \(p \equiv \pm 1 \pmod 5\), where \(B_T\) splits over \(\mathbb{F}_p\)!), what is the exact bad-prime behavior of Theorem~\ref{thm:propagation} at \(p = 2, 3, 5\) (especially \(p=5\), where \(C_T\) becomes nilpotent of square zero and \(E_+ = E_- = \operatorname{im} C_T\) is a maximal isotropic 3-space)?
+
+* Top 3 highest-EV actions
+:PROPERTIES:
+:ID: org:01a21a3f-87bf-775d-85a3-bacf82d34312
+:ADDED: [2026-11-26 Thu 16:45]
+:END:
+
+1. *Close the technical gaps in Theorem~\ref{thm:propagation} and Section~4:* (a) add the 4-line \(A_5\)-invariance proof of \((*\!\bigwedge^3 C_T)_{SS} = \pm 4 t_S\); (b) fix the \(\mathbb{Q}(\sqrt{5})\) orthonormal-basis subtlety in part~(iii) via the \(\det G_-/\det G_+ = \varphi^{-2}\) equal-discriminant basis criterion; (c) define \(\mathcal{W}_{\mathrm{tw}}\) and give the Frobenius-reciprocity proof of \(\dim \operatorname{Hom}_{S_6}(A_X, \mathcal{W}_{\mathrm{tw}}) = 1\); (d) define \(p_T^{(3)}(y) = |\det B_T(y)|^2\) in Section~4, correct 7 chambers to 6 projective chambers, and specify the ordering of \(M_1,\dots,M_{25}\) in Appendix~A.
+2. *Restructure the framing to meet the style guide and programme-paper rules:* rewrite Section~1 following the default opening sequence (plus a 6-line explicit \(C_0\) example and literature placement), move the coherence equation into a labelled Definition~2.1, move the Section~2.1 functorial chain after Corollary~\ref{cor:naimark}, move Section~5's verification ledger (with concrete Lean theorem names, toolchain, and supplement pointer) to Appendix~B, and end the main body with a mathematical conclusion, open problems (including the rational \(S_{10}\) operator extension), and an unnumbered Clebsch-programme coda naming companion papers by title.
+3. *Insert the two high-leverage conceptual bridges:* (a) explicitly identify the \(6\times 10\) Naimark--Gram matrix \(R\) with the ten Segre nodes (unifying Sections~2.1 and~2.2), and (b) add the 5-line conceptual rank-2 singularity exclusion + \(S_5\)-transitive Hessian reduction in Corollary~\ref{cor:golden-cubic-wall-nodes}.
