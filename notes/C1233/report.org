@@ -405,3 +405,13 @@ by breaking that entry after the author list.  Front-matter date already Novembe
 | Corrected common-sector window equals Theorem 1.1's range at ν=1 | Carried from the earlier ledger; unchanged and not load-bearing.                               |
 
 No genuine mathematical mystery remains for the revised statements.
+
+** Mirror sync
+
+=~/src/math-papers/discrepancy-one-flips= was clean and at =origin/main= (5573d3e) before the sync.
+=export-paper-repos.py audit --source-ref HEAD= (monorepo 5290820b0): findings=0.  =sync= changed
+10 paths (this revision plus the earlier C1233 repair, which had not been synced), content sha256
+=6e99005ed56d312920330757a24ae5bfeccdb5e43d7ad53b74ba8466f1015fab=.  Mirror forward commit
+=5cc1392= ("Revise normalization proof and aperture framing"), not pushed.  Validation in the
+mirror: =make check= exit 0, rebuilt PDF byte-identical to the authority PDF, =verify= passes
+with the same content sha256 (16 tracked files), worktree clean after commit.
