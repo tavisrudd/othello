@@ -1,0 +1,63 @@
+#+title: C1250 report — rigidity and reconstruction over every field with abs(F)>=9
+#+date: 2026-11-27
+
+* Outcome
+
+The field-general result is now the paper's main theorem (C1244 option 2,
+user-approved 2026-11-27).
+
+- thm:main: frames in PG(2,F), F any field with abs(F)>=9, finite or
+  infinite; Aut(G_K)=Stab_PGammaL(3,F)(K) = S4 x Aut(F); 24e for F_{p^e}.
+- cor:reconstruction: F' arbitrary; f forces F = F' and is induced by a
+  unique semilinear bijection. The proof now carries the two-field argument
+  (finite/infinite split, vertex count, class matching, lem:frobenius).
+- lem:isotopy, lem:frobenius: stated for bijections D_F -> D_F' between two
+  fields; lambda(-1)=-1 proved via 2-torsion (characteristics agree).
+- sec:def, prop:normal (Omega_F), lem:frame-clique, cor:frame-traces,
+  lem:centre-seeds: phrased for arbitrary planes / PG(2,F); size comparisons
+  replace q-arithmetic. rem:arbitrary-fields absorbed; its q<=4 sentence
+  moved into rem:small-order. Census summary now reads "every field with at
+  least five elements except F_5 and F_8".
+- Abstract, intro, keywords, README updated. Finite-only parts (general-arc
+  bounds, obstructions, code extension, recognition, census) unchanged in scope.
+
+* Independent cold read (agy)
+
+=agy --sandbox --mode plan -p= on an isolated =git archive= of the paper at
+da9d974a2 (no notes, no earlier reviews). Report:
+notes/C1250/2026-11-27-agy-cold-referee.md. Recommendation: minor revision;
+no hidden finiteness, counting, cyclicity or characteristic use found in the
+field-general proofs. Dispositions:
+
+| agy item                                         | Disposition                                                   |
+|--------------------------------------------------+---------------------------------------------------------------|
+| sec:def leads with finite plane                  | Fixed: opens with finite plane or PG(2,F); Sigma_t generic   |
+| prop:normal "at most one" agreement              | Fixed (statement and proof cite prop:intersection)            |
+| cor:frame-traces maximality half-step            | Fixed                                                         |
+| lem:centre-seeds closure undefined               | Fixed: closure defined in the statement                       |
+| lem:frobenius typo lambda(z) in D                | Fixed: D'                                                     |
+| cor:code-extension over any field                | Not done (optional; code section stays finite)                |
+| thm:traces, thm:centres need k>=2                | Fixed                                                         |
+| Threshold table k=3 entry 7 should be 6          | Fixed (verified: q-1>4); note that no plane of order 6 exists |
+| lem:seeds, prop:size "in PG(2,q)"                | Fixed                                                         |
+| Total RAM time O(n^2)                            | Not added (claim not needed; model stated)                    |
+| Recognition: induced subgraph of D_K             | Fixed (one sentence)                                          |
+| cor:exceptional-groups z != 1                    | Fixed                                                         |
+| M_{0,5}(F_q), "finite rational point set"        | Fixed: M_{0,5}(F)                                             |
+| prob:list-recognition simplicity check           | Fixed                                                         |
+
+* Validation
+
+=nix develop --command make check=: PASS (27 claims; registries, census
+replay, recognition, witnesses). Deterministic PDF rebuilt. Claim rows
+reviewed and digests refreshed for every changed statement; the
+rem:arbitrary-fields row was removed with the remark.
+
+* Mystery ledger
+
+1. Open, non-load-bearing (C1245 item 1): local-test different-trace maxima
+   5/3 vs proven 6.
+2. Open, gated by prob:list-recognition.
+3. Settled: q=7 rigidity stays computational; the finite failure set among
+   all fields with abs(F)>=5 is exactly {F_5, F_8}.
+4. No other genuine mystery remains.

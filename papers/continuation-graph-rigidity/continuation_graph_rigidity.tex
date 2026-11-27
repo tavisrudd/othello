@@ -243,7 +243,8 @@ the recognition algorithm and the finite computational boundary.
 \section{Continuation graphs and their intersection representation}
 \label{sec:def}
 
-Let $\Pi=(P,\mathcal L)$ be a finite projective plane of order $q$, and let
+Let $\Pi=(P,\mathcal L)$ be a projective plane, either finite of order $q$
+or the plane $\PG(2,F)$ over an arbitrary field $F$, and let
 $K\subset P$ be a $k$-arc.  Define
 \[
   V_K=\{x\in P\setminus K:K\cup\{x\}\text{ is an arc}\}.
@@ -262,12 +263,10 @@ Because $x$ and $y$ are individually legal, a line witnessing \eqref{eq:conflict
 contains exactly one point of $K$.  Thus every edge has a unique
 \emph{selected centre}.
 
-For $t\in K$, let $\Sigma_t$ be the $q+2-k$ tangent lines through $t$.
-These definitions use only points, lines and incidence, so they apply
-verbatim to the plane $\PG(2,F)$ over an arbitrary field $F$, finite or
-infinite; there $\Sigma_t$ consists of the lines through $t$ other than
-the $k-1$ secants. Proposition~\ref{prop:intersection} and its proof hold
-in this setting. Sections~\ref{sec:general-recovery}
+For $t\in K$, let $\Sigma_t$ be the set of tangent lines through $t$,
+that is, the lines through $t$ other than the $k-1$ secants; a finite
+plane of order $q$ has $q+2-k$ of them. Proposition~\ref{prop:intersection}
+below uses only incidence. Sections~\ref{sec:general-recovery}
 and~\ref{sec:obstructions} concern finite planes, and
 Sections~\ref{sec:algorithm} and~\ref{sec:boundary} finite fields.
 A hypergraph is a family of subsets, called hyperedges. It is $k$-uniform
@@ -329,7 +328,7 @@ The map
  \label{eq:coordinates}
 \end{equation}
 is injective, and two vertices are adjacent exactly when their images agree
-in one coordinate.
+in one coordinate; distinct images agree in at most one.
 \end{proposition}
 
 \begin{proof}
@@ -338,7 +337,8 @@ $X=0$, $Y=0$, $Z=0$, $X=Y$, $X=Z$, and $Y=Z$.
 After normalizing $Z=1$, avoiding them gives the displayed set $\Omega_F$.
 The parameters $x$, $y$, $x/y$, and $(x-1)/(y-1)$ label lines through
 $(0:1:0)$, $(1:0:0)$, $(0:0:1)$, and $(1:1:1)$, respectively. These
-are the four pencil parameters in \eqref{eq:coordinates}.
+are the four pencil parameters in \eqref{eq:coordinates}, so the claims
+on adjacency follow from Proposition~\ref{prop:intersection}.
 \end{proof}
 
 
@@ -430,8 +430,9 @@ By Proposition~\ref{prop:normal}, a trace is its tangent with the centre
 and three secant points removed, so it has $|F|-3>5$ vertices when $F$
 is finite and infinitely many otherwise.
 Lemma~\ref{lem:frame-clique} puts every larger clique in a trace.
-It also makes each full trace maximal, since adjoining an outside vertex
-would contradict the same bound.
+It also makes each full trace maximal: a trace with an outside vertex
+adjoined lies in no trace, since its two or more trace points determine
+the tangent, so it would contradict the same bound.
 \end{proof}
 
 \section{Intrinsic recovery of selected centres}
@@ -449,7 +450,8 @@ $\mathcal P$. For distinct $A,B\in\mathcal P$,
 \[
  \mathcal P=\{A,B\}\cup\bigl(N_{D_K}(A)\cap N_{D_K}(B)\bigr).
 \]
-The closures of edges of $D_K$ that are cliques with more than four
+Call $\{A,B\}\cup(N_{D_K}(A)\cap N_{D_K}(B))$ the closure of an edge
+$AB$ of $D_K$. The closures that are cliques with more than four
 members are exactly the four centre classes.
 \end{lemma}
 \begin{proof}
@@ -580,7 +582,7 @@ $\lambda(-1)=-1$ gives
  \frac{1}{\chi(1-z)}-\frac{\lambda(z)}{\lambda(1-z)}=1.
 \]
 Substitute $\chi(1-z)=1-\lambda(z)$, which is nonzero because
-$\lambda(z)\in D$. The left side becomes
+$\lambda(z)\in D'$. The left side becomes
 $1+\lambda(z)/(1-\lambda(z))-\lambda(z)/\lambda(1-z)$, so
 $\lambda(1-z)=1-\lambda(z)=\chi(1-z)$. As $1-z$ ranges over $D$,
 $\lambda=\chi$.
@@ -749,7 +751,7 @@ stronger covering-number hypothesis. Lemma~\ref{lem:clique} specializes
 that argument to tangent symbols; it needs no further projective incidence.
 
 \begin{theorem}[Tangent-trace recovery]\label{thm:traces}\coverage{absent}\uses{lem:clique}
-If
+Assume $k\ge2$. If
 \begin{equation}
   q-\binom{k-1}{2}>k(k-2)+1,
   \label{eq:trace-threshold}
@@ -777,7 +779,7 @@ when their legal point sets are disjoint. The same geometric counting
 argument gives the following general centre-recovery bound.
 
 \begin{theorem}[Centre-class recovery]\label{thm:centres}\coverage{absent}\uses{cor:frame-traces,thm:traces}
-Suppose all tangent traces are nonempty, pairwise distinct as vertex
+Assume $k\ge2$. Suppose all tangent traces are nonempty, pairwise distinct as vertex
 sets, and have been recovered; under \eqref{eq:trace-threshold} every
 trace has at least two vertices, so distinct tangents give distinct
 traces. Put
@@ -808,13 +810,15 @@ every larger clique lies in one centre class, and maximality recovers the
 whole class.
 \end{proof}
 
-For reference, the resulting sufficient integer thresholds are
+For reference, the smallest integers $q$ satisfying both inequalities are
 \[
 \begin{array}{c|ccccc}
 k&3&4&5&6&8\\ \hline
-q&7&13&23&41&127.
+q&6&13&23&41&127.
 \end{array}
 \]
+Since no projective plane of order six exists, the bound for $k=3$
+applies from order seven.
 These are the general plane bounds; for Desarguesian frames the entry
 $13$ improves to $9$ by Corollary~\ref{cor:frame-traces}.  The disjointness
 argument is plane-specific: in higher dimension, tangent lines with
@@ -919,7 +923,7 @@ compares every pair of vertices, so the recovered coordinates are a
 certificate even when the input was not promised to come from geometry.
 
 \begin{lemma}[Recovering traces by common neighbours]\label{lem:seeds}\coverage{absent}\uses{prop:normal,lem:frame-clique}
-Let $K$ be a four-point frame and $B$ a tangent trace. A vertex outside
+Let $K$ be a frame in $\PG(2,q)$ and $B$ a tangent trace. A vertex outside
 $B$ has at most three neighbours in $B$. Consequently, if $Q$ consists
 of four vertices of $B$, then
 \[
@@ -1036,7 +1040,10 @@ For $q\in\{9,11\}$, enumerate four-cliques by choosing a vertex and three
 of its neighbours, and apply Lemma~\ref{lem:seeds}, retaining only clique
 closures of size $q-3$ and deduplicating equal sets.
 
-Construct the disjointness graph of the recovered traces. For each edge
+Construct the disjointness graph of the recovered traces; for a frame
+graph it is the subgraph of $D_K$ induced on them, missing at most one
+trace per class, so the bounds of Lemma~\ref{lem:centre-seeds} still
+apply to it. For each edge
 $AB$, form $\{A,B\}\cup(N_{D_K}(A)\cap N_{D_K}(B))$, retaining closures
 that are cliques with at least $q-3$ members and deduplicating equal
 sets. By Lemma~\ref{lem:centre-seeds}, a clique mixing classes has at
@@ -1137,7 +1144,8 @@ Proposition~\ref{prop:size} it is not a frame graph, a contradiction.
 \end{proof}
 
 \begin{proposition}[Size of the coordinate representation]\label{prop:size}\coverage{absent}\uses{prop:normal}
-For $q\ge4$, a frame graph has $(q-2)(q-3)$ vertices, degree $4(q-4)$, and
+For $q\ge4$, the graph of a frame in $\PG(2,q)$ has $(q-2)(q-3)$
+vertices, degree $4(q-4)$, and
 $2(q-2)(q-3)(q-4)$ edges. Four field symbols per vertex determine
 adjacency by equality in one coordinate.
 \end{proposition}
@@ -1255,7 +1263,8 @@ At $q=8$, let $\sigma(x,y)=(x^2,y^2)$ and, composing right to left, put
 \[
  s=s_2s_3s_2,\qquad z=s\tau.
 \]
-Here $s$ exchanges the second and fourth frame points. Direct permutation
+Here $s$ exchanges the second and fourth frame points. Since $s$ is
+ambient and $\tau$ is not, $z\ne1$. Direct permutation
 checks on the thirty indexed vertices give
 \[
  z^2=1,\qquad zs_i=s_i z\ (i=1,2,3),\qquad
@@ -1310,14 +1319,14 @@ avoidance game.
 The space $M_{0,5}$ parametrizes ordered configurations of five distinct
 projective-line points modulo projectivities. With markings
 $(0,1,\infty,x,y)$, the model in Proposition~\ref{prop:normal} identifies the
-vertex set with $M_{0,5}(\F_q)$. Up to reparametrizing the target, the four
+vertex set with $M_{0,5}(F)$. Up to reparametrizing the target, the four
 maps in \eqref{eq:coordinates} forget respectively $y$, $x$, $1$, and $0$. Thus the graph
 records fibre coincidence for four of the five forgetful maps to $M_{0,4}$.
 For comparison, Bruno and Mella prove
 $\Aut(\overline{M}_{0,n})=S_n$ for the compactified moduli space over
 $\mathbb C$ when $n\ge5$~\cite[Theorem 3]{BrunoMella}. This algebraic
 automorphism theorem does not constrain arbitrary permutations of the
-finite rational point set preserving a single graph relation.
+rational point set preserving a single graph relation.
 
 \paragraph{Beyond pairwise compatibility.}
 There is a stronger residual object,
@@ -1365,7 +1374,8 @@ A frame graph has $n=(q-2)(q-3)$ vertices and $\Theta(n^{3/2})$ edges.
 Given adjacency lists, can frame graphs be recognized in $O(n^{3/2})$
 operations? The coordinate certificate of
 Theorem~\ref{thm:recognition} can already be checked within this bound:
-after checking injectivity and that the input is $4(q-4)$-regular, it
+after checking injectivity and that the input is a simple
+$4(q-4)$-regular graph, it
 suffices that every listed edge joins words agreeing in one coordinate,
 since the coordinate graph is also $4(q-4)$-regular and the two edge
 sets then have equal size. Trace recovery is the

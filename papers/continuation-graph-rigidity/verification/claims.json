@@ -49,10 +49,10 @@
       "conclusion": "Tangent traces are the large maximal cliques",
       "coverage": "absent",
       "declarations": [],
-      "hypotheses": "q-binomial(k-1,2)>k(k-2)+1; comparison arc J has the same k and its plane order satisfies the same inequality",
+      "hypotheses": "k>=2; q-binomial(k-1,2)>k(k-2)+1; comparison arc J has the same k and its plane order satisfies the same inequality",
       "label": "thm:traces",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "813b344a59400c56bf733eb89a1b406fa444d7e87c5c2fe8635a62047972930c",
+      "statement_sha256": "72bf1ae2aad2e01adf3e314a9d7b4a1a913fda467cb28c20c62a6a33cd4cd7e2",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
@@ -60,10 +60,10 @@
       "conclusion": "Large disjointness cliques recover centre classes",
       "coverage": "absent",
       "declarations": [],
-      "hypotheses": "Nonempty, pairwise distinct recovered tangent traces and q+2-k>k binomial(k-2,2)",
+      "hypotheses": "k>=2; Nonempty, pairwise distinct recovered tangent traces and q+2-k>k binomial(k-2,2)",
       "label": "thm:centres",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "c3792b869d71e2556bc5d5531a0aa3e198fb1024fe1b9ac73cdc4d8d7f9b525b",
+      "statement_sha256": "3ad07b0213edffd96e9de80ab21460348bcacf0cc9280d72f7933e29a462a2d6",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
@@ -107,7 +107,7 @@
       "hypotheses": "Normalized frame in PG(2,F), F any field",
       "label": "prop:normal",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "8c5100b6e0a6c47c7fccd55bd2608fbb226944873144e428c7f73df87e330d3e",
+      "statement_sha256": "39a12072745c57488d79ea59a6a6628b18d0c7aa7d96372c334a6da9165f87a7",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
@@ -148,10 +148,10 @@
       "conclusion": "Four vertices determine a tangent trace by common neighbourhood",
       "coverage": "absent",
       "declarations": [],
-      "hypotheses": "Four-point frame; final recovery statement q>=9",
+      "hypotheses": "Frame in PG(2,q); final recovery statement q>=9",
       "label": "lem:seeds",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "de2d8fa85ffa42eedd9044b4dee2e04700c82ae7a858a84f8cf4d25e29145b83",
+      "statement_sha256": "b234f59c1675aed6c8b6e5b80b73ba12c49c40a2005037ed4196df9f8b1a1b79",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
@@ -181,10 +181,10 @@
       "conclusion": "Exact counts and four-symbol representation of adjacency",
       "coverage": "absent",
       "declarations": [],
-      "hypotheses": "Four-point frame normal form over a field of order q >= 4",
+      "hypotheses": "Frame in PG(2,q), q>=4",
       "label": "prop:size",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "022f3727ca1429624c3d95e7a0572dafdc9c91657ddc6001027255a2f6a333ff",
+      "statement_sha256": "83bfe8ba65bf499cb031194567b4f0e5e91196a35867747b689122f72aa4d27b",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
@@ -225,10 +225,10 @@
       "conclusion": "Open: recognition in O(n^(3/2)) operations; certificate checking already fits this bound",
       "coverage": "absent",
       "declarations": [],
-      "hypotheses": "Frame graphs given by adjacency lists",
+      "hypotheses": "Frame graphs given by adjacency lists; certificate check verifies simplicity, regularity and injectivity",
       "label": "prob:list-recognition",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "207341ece8e4fa9094ad457dbe8580f65cecce2e05d6e32898c52077d09fc600",
+      "statement_sha256": "810a398b7fc5780c748915a2aedfeecbbdf0f27335f9b29d634dd2363352f2d1",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
@@ -283,7 +283,7 @@
       "hypotheses": "Desarguesian projective frame in PG(2,F), |F|>=9",
       "label": "lem:centre-seeds",
       "objects": "Disjointness graph of recovered tangent traces and frame centre classes",
-      "statement_sha256": "b03e0a50f2252f16aee7816930832c5633086dc70aa9e2752fe1073d8d5db6bc",
+      "statement_sha256": "15f43b56f098f6bcc9a860271fc8b0f75f1ed4d5dd0eefe407631b9ba6a1de89",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
