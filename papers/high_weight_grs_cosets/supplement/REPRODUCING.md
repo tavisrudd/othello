@@ -138,7 +138,7 @@ it takes about twelve seconds and prints `CHECK OK` with the certificate hash.
 (cd supplement/evidence/lucas-m9 && python3 2026-08-02-higher-lucas-modular-carriers.py 16 --check 2026-08-02-higher-lucas-modular-carriers-q16.json)
 (cd supplement/evidence/lucas-m9 && python3 2026-08-02-higher-lucas-modular-carriers.py 32 --check 2026-08-02-higher-lucas-modular-carriers-q32.json)
 (cd supplement/evidence/lucas-m9 && python3 2026-08-02-higher-lucas-modular-carriers-replay.py)
-(cd supplement/evidence/binary-carrier && uv run --no-project --with numpy==2.5.4 python c1225_binary_carrier_check.py --check c1225-binary-carrier-certificate.json)
+(cd supplement/evidence/binary-carrier && uv run --no-project --with numpy==2.5.4 python binary_carrier_check.py --check binary-carrier-certificate.json)
 (cd supplement/evidence/stable-components && python3 2026-07-24-r10-integral-bad-scheme-sc11.py --check)
 (cd supplement/evidence/stable-components && python3 2026-07-24-stable-component-fano-elimination.py --check)
 (cd supplement/evidence/stable-components && Singular -q 2026-07-24-r10-integral-bad-scheme-sc11.sing)

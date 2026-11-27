@@ -1,28 +1,28 @@
 {
   "entries": [
     {
-      "bytes": 200,
+      "bytes": 188,
       "path": "evidence/binary-carrier/SHA256SUMS",
       "public_label": "Certificate BC",
       "replay_class": "compare",
       "role": "checksum",
-      "sha256": "733d178ce861e9bfd9cc9d33e388f3aa40b8007ad5406c48cc444678c5a6a07a"
+      "sha256": "3c621c2994951d078550fb60e72d9cd03b1539744b7304dc2faa7ecf4ab87f9c"
     },
     {
-      "bytes": 7504,
-      "path": "evidence/binary-carrier/c1225-binary-carrier-certificate.json",
+      "bytes": 7498,
+      "path": "evidence/binary-carrier/binary-carrier-certificate.json",
       "public_label": "Certificate BC",
       "replay_class": "compare",
       "role": "certificate",
-      "sha256": "065e069e1efe8b010be7ef0267812faf22373b3eff21586059721281817437af"
+      "sha256": "faf0aa24535c90213b40125784180fd370f97c4258cb63aa2bd50f9fe65be6d7"
     },
     {
-      "bytes": 19581,
-      "path": "evidence/binary-carrier/c1225_binary_carrier_check.py",
+      "bytes": 19555,
+      "path": "evidence/binary-carrier/binary_carrier_check.py",
       "public_label": "Certificate BC",
       "replay_class": "rederive",
       "role": "generator-checker",
-      "sha256": "a43441fda543d26dbb8147201fb9fe2a82574cba282c7c50bfa76130b197147d"
+      "sha256": "22024d07ad664a3dd1c3af9874f3280cbcc77d6221282d1b6ee34a5d082758a5"
     },
     {
       "bytes": 17645,
@@ -665,12 +665,12 @@
       "sha256": "93b5cbd20561b9d709cba03c26f09982f375b2f7b777615f63cbf57ae95ef50a"
     },
     {
-      "bytes": 13581,
+      "bytes": 13569,
       "path": "REPRODUCING.md",
       "public_label": "Supplement",
       "replay_class": "compare",
       "role": "Reproduction guide",
-      "sha256": "f299d39ab70aac5158cba944969d214810943ca451427ab3490db2e483c72f56"
+      "sha256": "8203d67bf3cb8e1372bf05509a11501448d072307eccea93ec953e472964a0f7"
     },
     {
       "bytes": 4583,
@@ -705,12 +705,12 @@
       "sha256": "04ca5952db5f167a38dffe9b70d5e083dd024eab7c8b69f81763d50e099766c7"
     },
     {
-      "bytes": 18488,
+      "bytes": 18464,
       "path": "package_evidence_bundle.py",
       "public_label": "Supplement",
       "replay_class": "compare",
       "role": "Bundle verifier",
-      "sha256": "7a344a93e1a41a9d2ffe6c57106ab0330f15afad2526e4e03592e2d8dab1bbeb"
+      "sha256": "7e8ce6ddc49bf9830d1eff6e1427d7f300fb6d0822c9f8e98a829b1d0a555a8d"
     },
     {
       "bytes": 2057,

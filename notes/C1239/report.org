@@ -211,3 +211,39 @@ SHA256SUMS, re-register in package_evidence_bundle.py / evidence.json /
 REPRODUCING.md / CERTIFICATE-SCHEMA.md, --write the evidence manifests,
 replay, then rerun audit and sync.  The stale software manifest (C1243) was
 not reached.
+
+* Certificate BC rename (task-ID-free bundle; user-approved)
+
+Resolves the 14 export-audit findings.  notes/C1225/ untouched (historical
+record; its copies keep the c1225 names).
+
+| old                                   | new                             |
+|---------------------------------------+---------------------------------|
+| c1225_binary_carrier_check.py         | binary_carrier_check.py         |
+| c1225-binary-carrier-certificate.json | binary-carrier-certificate.json |
+| schema "c1225-binary-carrier/1"       | schema "binary-carrier/1"       |
+
+Script edits: docstring header "C1225: " prefix dropped, two usage lines,
+SCHEMA constant.  The certificate's conventions field is docstring lines 3--6,
+which did not change.  Certificate regenerated with the renamed script
+(uv run --no-project --with numpy==2.5.4 python binary_carrier_check.py
+binary-carrier-certificate.json).  Content equality: the old and new JSON
+are equal as parsed objects after removing "schema", and the textual diff is
+exactly line 235 (the schema value).
+
+| file                            | bytes | sha256                                                           |
+|---------------------------------+-------+------------------------------------------------------------------|
+| binary_carrier_check.py         | 19555 | 22024d07ad664a3dd1c3af9874f3280cbcc77d6221282d1b6ee34a5d082758a5 |
+| binary-carrier-certificate.json |  7498 | faf0aa24535c90213b40125784180fd370f97c4258cb63aa2bd50f9fe65be6d7 |
+
+Replay: CHECK OK faf0aa24... (~7 s).  Re-registered: SHA256SUMS,
+package_evidence_bundle.py (BUNDLES), REPRODUCING.md, verification/evidence.json
+command; EVIDENCE-MANIFEST.json / EVIDENCE-ROWS.md (--write) and
+RELEASE-MANIFEST.md (verify.py --write-local-manifest) regenerated.
+CERTIFICATE-SCHEMA.md needed no change: its BC row names no file or schema
+string.  Manuscript sources and PDFs unchanged.
+
+Validation: make check and make tit-check exit 0 (TIT 35 pages);
+check_annotations "verified 54"; check_abstract 191/200;
+package_evidence_bundle.py --check 96 artifacts; make supplement-check exit 0
+in full (the stale software manifest was fixed by C1243, 092bf5d3b).

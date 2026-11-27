@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1225: exact check of the binary r in {6,7} Lucas-carrier arithmetic on deleted support.
+"""Exact check of the binary r in {6,7} Lucas-carrier arithmetic on deleted support.
 
 Paper: papers/high_weight_grs_cosets (thm:main, prop:r6-nucleus, prop:r7-central).
 Conventions (sec:dictionary): f = (a_0:...:a_{r-1}) in divided-power coordinates,
@@ -11,8 +11,8 @@ Point labels: affine t in F_q is the integer t (polynomial basis), infinity is l
 d_S(f) = least |T|, T subset S, with f in span nu(T).
 
 Usage (from supplement/evidence/binary-carrier):
-  uv run --no-project --with numpy==2.5.4 python c1225_binary_carrier_check.py OUT.json
-  ... --check c1225-binary-carrier-certificate.json   (regenerate + byte compare)
+  uv run --no-project --with numpy==2.5.4 python binary_carrier_check.py OUT.json
+  ... --check binary-carrier-certificate.json  (regenerate + byte compare)
 """
 
 import hashlib
@@ -23,7 +23,7 @@ import sys
 
 import numpy as np
 
-SCHEMA = "c1225-binary-carrier/1"
+SCHEMA = "binary-carrier/1"
 MODULI = {3: 0b1011, 4: 0b10011, 5: 0b100101, 6: 0b1000011, 7: 0b10000011}
 
 

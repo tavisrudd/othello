@@ -65,9 +65,9 @@ record SHA-256 plus exact byte count.
 
 | Manifest object | SHA-256 | Bytes |
 |---|---|---:|
-| `EVIDENCE-MANIFEST.json` | `f617c2281a547295704653675dd4d61951587ff180414f3a62ab827a7f82ae80` | 29177 |
-| `EVIDENCE-ROWS.md` | `283c888918ea0b40aa0283c2023a79fd1f7f58395514a9adf89f183f5b14d72d` | 19496 |
-| `package_evidence_bundle.py` | `7a344a93e1a41a9d2ffe6c57106ab0330f15afad2526e4e03592e2d8dab1bbeb` | 18488 |
+| `EVIDENCE-MANIFEST.json` | `0ca463a32cd5ef354c94d04da69d47def92b306ddb79fa99b1ec24cf2fa73299` | 29165 |
+| `EVIDENCE-ROWS.md` | `8a3ca3f6dccc52e33424250e3d5b0a4412ccb3e9ed0e826c4a84d0dd9b4a3480` | 19484 |
+| `package_evidence_bundle.py` | `7e8ce6ddc49bf9830d1eff6e1427d7f300fb6d0822c9f8e98a829b1d0a555a8d` | 18464 |
 | `verify.py` | `3aa8b3ae0baf178e4cad97a9fea3138c849d6601bdbaf2d2048ef91120f64110` | 16520 |
 | `build_r6_paper_table.py` | `b46a30752ea17d85093e6181d50ca8dbd6f12386416aedc3e8509406a2060f98` | 3878 |
 | `package_software.py` | `f01c53a315c95ecafc96b4fb2402616cbb67322fd0ecd3adb512b16b60f7b8ef` | 2057 |
