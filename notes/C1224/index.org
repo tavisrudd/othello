@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1224
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1223 audit report--mds-css-transversal-groups.org upgrade (i).1
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 19:12]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 22:03]
+  Note: Verified TRUE with corrections (02ddafd6c); proposal ready; landing + open proofs in C1240
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -57,10 +61,15 @@ Gate:
    (statement, proof, where it goes, which open-problem sentences change).
    Landing in the paper is a successor card after user review.
 
-* TODO Verify and land additive MDS conductor rigidity (extension-field nonsemilinear sector) in mds_css_transversal_groups
+* DONE Verify and land additive MDS conductor rigidity (extension-field nonsemilinear sector) in mds_css_transversal_groups
 :PROPERTIES:
 :ID: org:01a21ac6-1bed-7652-80f6-df8103b09210
 :ADDED: [2026-11-26 Thu 19:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 22:03] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
