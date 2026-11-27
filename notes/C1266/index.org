@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1266
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21efd-584c-7797-8671-a1ccb536c9f2
+:ADDED: [2026-11-27 Fri 14:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 14:50]
+  Note: Adding Zenodo DOI, standard AI disclosure, and running codex visual review
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:00]
+  Note: Zenodo DOI badge, standard AI disclosure, lit/style audit, codex visual polish, authority commit 222214035, mirror commit fa32bcd (verify PASS)
+  User: tavis
+:END:
+#+title: C1266 — Add Zenodo DOI 10.5281/zenodo.24607948, standard AI clause, visual review via codex, and sync m0n-forgetful-rigidity
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21efd-584c-7797-8671-a1cb91e40380
+:ADDED: [2026-11-27 Fri 14:50]
+:END:
+
+Add Zenodo DOI 10.5281/zenodo.24607948, standard AI clause, visual review via codex, and sync m0n-forgetful-rigidity
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21efd-584c-7797-8671-a1cae901f23e
+:ADDED: [2026-11-27 Fri 14:50]
+:END:
+
+Allowed paths: =papers/m0n-forgetful-rigidity/=, =papers/repositories.toml=, =notes/C1266/=, and downstream mirror =~/src/math-papers/m0n-forgetful-rigidity=.
+Gate: Zenodo DOI =10.5281/zenodo.24607948= badge + citation, standard AI disclosure, literature-audit & style-guide compliance, =codex= page-by-page visual review and layout fixes, clean =make distclean && make all warnings=, =export-paper-repos.py audit= (=findings=0=), mirror =sync= + =verify= PASS, and =sha256sum -c SHA256SUMS= PASS.
+
+* DONE Add Zenodo DOI 10.5281/zenodo.24607948, standard AI clause, visual review via codex, and sync m0n-forgetful-rigidity
+:PROPERTIES:
+:ID: org:01a21efd-584c-7797-8671-a1c949832db9
+:ADDED: [2026-11-27 Fri 14:50]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 14:59] \\
+  User: tavis
+:END:
+
+Completed all deliverables; see =notes/C1266/report.org= and =notes/C1266/2026-11-27-visual-review.md=.
+- Authority commit: =222214035= on =main=.
+- Mirror forward commit: =fa32bcd= on =main= in =~/src/math-papers/m0n-forgetful-rigidity= (not pushed).
+- =make distclean && make all warnings= PASS (17 pages, 0 warnings); =export-paper-repos.py audit= (=findings=0=); =verify= PASS; =sha256sum -c SHA256SUMS= PASS.
