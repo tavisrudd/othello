@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1275
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f47-1a14-74e3-af41-6cea8f1caf60
+:ADDED: [2026-11-27 Fri 16:11]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 16:11]
+  Note: Probing Kelly-Ulam deck-overlap graph D_n for n=3..7
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 16:13]
+  Note: Computed Aut(D_n)=C_2 for n=5,6,7 and Aut(D_n^tour)=2*2^4 (n=6), 2*2^3 (n=7); proved Harary set-reconstruction twin link, {E_n,K_n} min-deg uniqueness, and dist=n-alpha(G)
+  User: tavis
+:END:
+#+title: C1275 — Combinatorial rigidity of the Kelly-Ulam deck-overlap graph D_n of n-vertex graphs (Aut(D_n) = C_2)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f47-1a14-74e3-af41-6ce9ed01d9b9
+:ADDED: [2026-11-27 Fri 16:11]
+:END:
+
+Combinatorial rigidity of the Kelly-Ulam deck-overlap graph D_n of n-vertex graphs (Aut(D_n) = C_2)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f47-1a14-74e3-af41-6ce899f4e1ba
+:ADDED: [2026-11-27 Fri 16:11]
+:END:
+
+Allowed paths: =notes/C1275/=.
+Gate: Compute exact $|\mathrm{Aut}(\mathcal{D}_n)|$ and $|\mathrm{Aut}(\mathcal{D}_n^{\mathrm{tour}})|$ for $n = 3..7$ via =nauty=, prove the exact twin/Harary set-reconstruction link and unconditional $\{E_n, K_n\}$ min-degree + $\mathrm{dist}(E_n, G) = n - \alpha(G)$ invariants, and document the open $\mathrm{Aut}(\mathcal{D}_n/\text{twins}) = C_2$ conjecture in =notes/C1275/report.org=.
+
+* DONE Combinatorial rigidity of the Kelly-Ulam deck-overlap graph D_n of n-vertex graphs (Aut(D_n) = C_2)
+:PROPERTIES:
+:ID: org:01a21f47-1a13-71a0-9d2f-1b602ac3d18b
+:ADDED: [2026-11-27 Fri 16:11]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 16:13] \\
+  User: tavis
+:END:
+
+Completed; see =notes/C1275/report.org=, =deck_overlap_probe.py=, and =deck_overlap_deep.py=.
+- Graphs $\mathcal{D}_n$: $|\mathrm{Aut}(\mathcal{D}_n)| = 2$ (pure complementation) for $n = 5, 6, 7$ ($|V| = 34, 156, 1044$).
+- Tournaments $\mathcal{D}_n^{\mathrm{tour}}$: $|\mathrm{Aut}| = 32 = 2 \cdot 2^4$ at $n = 6$ and $16 = 2 \cdot 2^3$ at $n = 7$ (arc reversal $\times$ set-deck true-twin swaps, zero other automorphisms).
+- Proved exact link to Harary's Set-Reconstruction Conjecture (set-deck collisions = true twins), unique min-degree $n-1$ at $\{E_n, K_n\}$, and $\mathrm{dist}_{\mathcal{D}_n}(E_n, G) = n - \alpha(G)$, $\mathrm{dist}_{\mathcal{D}_n}(K_n, G) = n - \omega(G)$.

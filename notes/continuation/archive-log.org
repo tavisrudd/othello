@@ -32,6 +32,7 @@
 - [2026-11-27 Fri 15:43] [[file:../C1272/index.org][C1272]] — Proved Universal Normalizer-Quotient Rigidity Meta-Theorem Aut(Gamma_n(X,G)) = S_n x (N(G)/G) (n>=f+4) and verified on S_3, C_7, D_4, Q_8 via nauty
 - [2026-11-27 Fri 15:57] [[file:../C1273/index.org][C1273]] — Proved unlabeled asymmetric rigidity Aut(Gamma_n(X,G)/S_n) = N(G)/G and verified AGL(1,17) |Aut|=1 and C_13 |Aut|=12 via nauty
 - [2026-11-27 Fri 15:57] [[file:../C1274/index.org][C1274]] — Removed transitivity and stabilizer-generation from C1272 (freeness on f-frames suffices; SO(3) on S^2, unrestricted Isom+(R^2), verified non-transitive C_3 on 6 pts |Aut|=1440)
+- [2026-11-27 Fri 16:13] [[file:../C1275/index.org][C1275]] — Computed Aut(D_n)=C_2 for n=5,6,7 and Aut(D_n^tour)=2*2^4 (n=6), 2*2^3 (n=7); proved Harary set-reconstruction twin link, {E_n,K_n} min-deg uniqueness, and dist=n-alpha(G)
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

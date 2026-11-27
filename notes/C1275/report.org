@@ -1,0 +1,44 @@
+#+title: C1275 Report — Kelly–Ulam Deck-Overlap Graphs D_n (Graphs) and D_n^tour (Tournaments)
+#+date: 2026-11-27
+
+* Executive Summary
+
+Investigated the **Kelly–Ulam Deck-Overlap Graph** $\mathcal{D}_n$ (vertices = unlabeled $n$-vertex graphs; edge $G \sim H \iff G - u \cong H - v$ for some $u, v$) and its tournament counterpart $\mathcal{D}_n^{\mathrm{tour}}$.
+
+* Key Theorems & Discoveries
+
+1. *Exact link to Harary's Set-Reconstruction Conjecture (Theorem 1):*
+   Two non-isomorphic $n$-vertex graphs (or tournaments) with the same *set-deck* (set of distinct $(n-1)$-cards) are *true twins* in $\mathcal{D}_n$ ($N_{\mathcal{D}_n}[G_1] = N_{\mathcal{D}_n}[G_2]$), so swapping them is an automorphism of $\mathcal{D}_n$. Hence:
+   - $\mathcal{D}_n$ twin-free $\implies$ Harary's Set-Reconstruction Conjecture holds at $n$.
+   - Unconditional $\mathrm{Aut}(\mathcal{D}_n) = C_2$ for all $n \ge 5$ is at least as strong as Harary's Set-Reconstruction Conjecture; the right unconditional target is **$\mathrm{Aut}(\mathcal{D}_n / \text{twins}) \cong C_2$** (complementation) and **$\mathrm{Aut}(\mathcal{D}_n^{\mathrm{tour}} / \text{twins}) \cong C_2$** (arc reversal).
+
+2. *Unconditional structural invariants of $\mathcal{D}_n$ (Theorem 2):*
+   - *Minimum-degree uniqueness ($n \ge 5$):* $E_n$ and $K_n$ are the *unique* vertices of minimum degree $n - 1$ in $\mathcal{D}_n$ (their unique cards $E_{n-1}, K_{n-1}$ have fibre size $n$, while every $H \notin \{E_{n-1}, K_{n-1}\}$ has $> n$ non-isomorphic $n$-vertex extensions). Hence every $\Phi \in \mathrm{Aut}(\mathcal{D}_n)$ either fixes $\{E_n, K_n\}$ or swaps them (complementation).
+   - *Exact graph distance = vertex-cover / independence / clique number:* For every $n$-vertex graph $G$,
+     \[
+       \mathrm{dist}_{\mathcal{D}_n}(E_n, G) = \tau(G) = n - \alpha(G), \qquad \mathrm{dist}_{\mathcal{D}_n}(K_n, G) = n - \omega(G).
+     \]
+     Thus every automorphism of $\mathcal{D}_n$ fixing $E_n$ preserves both $\alpha(G)$ and $\omega(G)$ for every $n$-vertex graph $G$.
+
+3. *Exact computational census (=notes/C1275/deck_overlap_probe.py=, =deck_overlap_deep.py=):*
+   - *Simple graphs $\mathcal{D}_n$:*
+     | $n$ | $|V|$ | $|E|$ | True twins | Set-deck collisions | Min deg (count) | $|\mathrm{Aut}(\mathcal{D}_n)|$ |
+     | --- | ----- | ----- | ---------- | ------------------- | --------------- | ------------------------------- |
+     | $3$ | $4$ | $5$ | $1$ | $1$ | $2$ ($2$) | $4 = 2 \cdot 2$ |
+     | $4$ | $11$ | $35$ | $0$ | $0$ | $3$ ($2$) | $4$ |
+     | $5$ | $34$ | $276$ | $0$ | $0$ | $4$ ($2$) | *$2 = |C_2|$* |
+     | $6$ | $156$ | $3650$ | $0$ | $0$ | $5$ ($2$) | *$2 = |C_2|$* |
+     | $7$ | $1044$ | $79805$ | $0$ | $0$ | $6$ ($2$) | *$2 = |C_2|$* |
+   - *Tournaments $\mathcal{D}_n^{\mathrm{tour}}$:*
+     | $n$ | $|V|$ | $|E|$ | True twins | Set-deck collisions | $|\mathrm{Aut}(\mathcal{D}_n^{\mathrm{tour}})|$ | Factorization |
+     | --- | ----- | ----- | ---------- | ------------------- | ----------------------------------------------- | ------------- |
+     | $3$ | $2$ | $1$ | $1$ | $1$ | $2$ | $K_2$ |
+     | $4$ | $4$ | $6$ | $6$ | $3$ | $24$ | $K_4$ |
+     | $5$ | $12$ | $60$ | $14$ | $2$ | $1440$ | small-$n$ |
+     | $6$ | $56$ | $1163$ | $4$ | $4$ | *$32$* | *$2 \cdot 2^4$* (arc reversal $\times$ 4 twin swaps!) |
+     | $7$ | $456$ | $46862$ | $3$ | $3$ | *$16$* | *$2 \cdot 2^3$* (arc reversal $\times$ 3 twin swaps!) |
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+1. *Settled:* Why $\mathrm{Aut}(\mathcal{D}_n) = C_2$ cannot be proved unconditionally without Harary's Set-Reconstruction Conjecture (set-deck collisions = true twins), and why $\mathrm{Aut}(\mathcal{D}_6^{\mathrm{tour}}) = 32 = 2 \cdot 2^4$ and $\mathrm{Aut}(\mathcal{D}_7^{\mathrm{tour}}) = 16 = 2 \cdot 2^3$ factor cleanly as arc reversal $\times$ twin swaps.
+2. *Open (high-value theorem target):* Proving unconditionally that $\mathrm{Aut}(\mathcal{D}_n / \text{twins}) \cong C_2$ for all $n \ge 5$ (and $\mathrm{Aut}(\mathcal{D}_n^{\mathrm{tour}} / \text{twins}) \cong C_2$ for all $n \ge 6$), which would establish that **Harary's Set-Reconstruction Conjecture at $n$ is literally equivalent to $\mathrm{Aut}(\mathcal{D}_n) \cong C_2$**.
