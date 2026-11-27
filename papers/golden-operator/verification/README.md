@@ -73,12 +73,12 @@ two unbounded intervals glue across the noncritical pole at infinity and
 share one quartic, so they form one of six projective chambers.  The
 unique real optimum is only a supremum on the rational suborbit.
 
-For the C1230 correctness repairs, run from the repository root
+For the golden-block correctness repairs, run from the repository root
 
 ```text
-uv run -q --with sympy==1.13.3 python papers/golden-operator/verification/c1230-golden-block-audit.py --check
-python3 -I papers/golden-operator/verification/c1230-golden-block-audit-replay.py
-sha256sum -c papers/golden-operator/verification/c1230-golden-block-audit.sha256
+uv run -q --with sympy==1.13.3 python papers/golden-operator/verification/golden-block-audit.py --check
+python3 -I papers/golden-operator/verification/golden-block-audit-replay.py
+sha256sum -c papers/golden-operator/verification/golden-block-audit.sha256
 ```
 
 The primary checker works over \(\mathbb Q[r]/(r^2-5)\) and the six

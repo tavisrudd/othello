@@ -517,7 +517,7 @@
   "gcd_W_hat_first_five": "8",
   "gcd_q_first_five": "2"
  },
- "schema": "c1230-golden-block-audit/1",
+ "schema": "golden-block-audit/1",
  "twisted_hom": {
   "dim_Hom_A_X_sgn_source_free": "0",
   "dim_Hom_A_X_source_free": "1",

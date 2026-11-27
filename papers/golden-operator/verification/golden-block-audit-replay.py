@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Independent stdlib replay of the C1230 golden-block audit.
+"""Independent stdlib replay of the golden-block audit.
 
 Run from the repository root:
 
-    python3 papers/golden-operator/verification/c1230-golden-block-audit-replay.py
+    python3 papers/golden-operator/verification/golden-block-audit-replay.py
 
 The main checker works symbolically over Q(sqrt5)[x].  This replay uses only
 integer arithmetic: the golden identity is evaluated over prime fields in
@@ -190,7 +190,7 @@ def main() -> int:
     print(f"golden identity checks: {checks}")
     print(f"dim Hom_S6(A_X, twisted module) = {hom}")
     print(f"distinct pole-chamber quartics = {distinct}")
-    print("c1230 replay: ok")
+    print("golden-block audit replay: ok")
     return 0
 
 

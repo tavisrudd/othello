@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Exact checks for the C1230 correctness repairs of the golden-operator paper.
+"""Exact checks for the golden-block correctness repairs of the golden-operator paper.
 
 Run from the repository root:
 
     uv run -q --with sympy==1.13.3 python \
-        papers/golden-operator/verification/c1230-golden-block-audit.py --check
+        papers/golden-operator/verification/golden-block-audit.py --check
 
 Without --check the JSON certificate is (re)written next to this script.
 Every assertion is exact arithmetic: integers, rationals, polynomials over
@@ -22,7 +22,7 @@ from pathlib import Path
 import sympy as sp
 
 HERE = Path(__file__).resolve().parent
-OUTPUT = HERE / "c1230-golden-block-audit.json"
+OUTPUT = HERE / "golden-block-audit.json"
 
 BASE_C = (
     (0, 1, 1, 1, -1, -1),
@@ -463,7 +463,7 @@ def check_anomaly_clauses(family):
 def build():
     keys, family = build_family()
     return {
-        "schema": "c1230-golden-block-audit/1",
+        "schema": "golden-block-audit/1",
         "orientation": check_orientation(family),
         "golden_block": check_golden_block(family),
         "chambers": check_chambers(),
@@ -479,7 +479,7 @@ def main() -> int:
         if OUTPUT.read_text() != text:
             print("certificate mismatch")
             return 1
-        print("c1230 golden-block audit: ok")
+        print("golden-block audit: ok")
         return 0
     OUTPUT.write_text(text)
     print(f"wrote {OUTPUT.name}")
