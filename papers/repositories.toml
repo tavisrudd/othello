@@ -267,6 +267,10 @@ reason = "private research-planning note, not part of the public manuscript repo
 path = "2026-07-11-continuation-rigidity-audit-scope.md"
 reason = "private audit-scope note, not part of the public manuscript repository"
 
+[[repository.exclude_path]]
+path = "claim-proof-novelty-ledger.md"
+reason = "internal claim-development and priority ledger; public boundaries remain in the manuscript"
+
 [[repository]]
 name = "cubic-stabilization-m1"
 include_release_pdfs = true
