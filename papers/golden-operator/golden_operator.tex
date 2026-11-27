@@ -23,7 +23,7 @@
 
 \title{The Golden Conference Operator and Its Shadow Sisters}
 \author{Tavis Rudd}
-\date{September 2026}
+\date{November 2026}
 
 \begin{document}
 \maketitle
@@ -105,14 +105,20 @@ genuine obstruction rather than auxiliary notation.
 \section{The marked propagation theorem}
 
 \begin{definition}
+\label{def:golden-presentation}
 A \emph{fully marked golden presentation} consists of an oriented labelled
 six-set \(X\); its outer six-set \(\cT\) with the coherent signed outer
 \(S_6\)-action; and a coherently oriented family
 \((C_T)_{T\in\cT}\) of symmetric zero-diagonal sign matrices satisfying
-\(C_T^2=5I\).  When one cross-golden determinant is named, the presentation
-also includes a choice of \(\sqrt5\) and compatible orientations of the two
-golden determinant lines.  The last choices are unnecessary for rational
-Pfaffians, determinants, and polar coordinates.
+\(C_T^2=5I\).  Coherent orientation means that for every \(g\in S_X\)
+and \(T\in\cT\) there is a signed permutation matrix
+\(M_{g,T}=D_{g,T}P_g\) lifting \(g\), with \(\det M_{g,T}=1\), such that
+\[
+ C_{gT}=\operatorname{sgn}(g)M_{g,T}C_TM_{g,T}^{\mathsf T}.
+\]
+When one cross-golden determinant is named, the presentation also includes
+a choice of \(\sqrt5\).  That choice is unnecessary for rational Pfaffians,
+determinants, and polar coordinates.
 \end{definition}
 
 Put \(A_X=\mathbb Q^X/\mathbb Q\mathbf1\).  Let
@@ -141,6 +147,14 @@ We also put
  K_T=*\bigwedge\nolimits^3C_T,\qquad
  Z_T(x)=\frac14\sum_{|S|=3}(K_T)_{SS}x_S.
 \]
+Let \(\mathcal W_{\mathrm{tw}}\) be
+\(\bigoplus_T\bigwedge^2(\mathbb Q^X)^*\), with cells
+\(V_T\cong\bigwedge^2(\mathbb Q^X)^*\), on which \(g\in S_X\) sends
+\(\omega\in V_T\) to
+\(\operatorname{sgn}(g)M_{g,T}\,\omega\,M_{g,T}^{\mathsf T}\in V_{gT}\).
+The sign ambiguity \(\pm M_{g,T}\) cancels, and this switching-twisted
+action differs from the source-free action of
+Theorem~\ref{thm:unmarked-boundary}.
 
 We shall use the following elementary cofactor principle.  It is stated
 separately because it explains the assembled adjugate without an entrywise
@@ -177,7 +191,7 @@ For a fully marked golden presentation:
   \[
   \begin{CD}
    A_X @>{x\mapsto(\alpha_{C_T}(x))_T}>>
-      \displaystyle\bigoplus_T\bigwedge^2(\mathbb Q^X)^*\\
+      \mathcal W_{\mathrm{tw}}\\
    @V{\mathcal J_3}VV @VV{(\Pf_T)_T}V\\
    \mathcal I_3^* @>{F_C}>> \mathbb Q[\cT]_0\otimes\operatorname{sgn}
   \end{CD}
@@ -194,13 +208,21 @@ For a fully marked golden presentation:
     \Pf[D_x,C_T]=4Z_T(x),\qquad
     \det[D_x,C_T]=16Z_T(x)^2;
   \]
-\item over \(\mathbb Q(\sqrt5)\), the cross-golden block
-  \(B_T(x)=P_{T,-}D_xP_{T,+}\) satisfies
+\item over \(\mathbb Q(\sqrt5)\), let
+  \(P_{T,\pm}=(I\pm C_T/\sqrt5)/2\) and
+  \(E_{T,\pm}=\operatorname{im}P_{T,\pm}\).  For any bases
+  \(v\) of \(E_{T,+}\) and \(w\) of \(E_{T,-}\), let
+  \(B_T(x)=(w_i^{\mathsf T}D_xv_j)_{i,j}\) be the pairing matrix of the
+  cross-golden block \(P_{T,-}D_xP_{T,+}\).  Then
   \[
-    Z_T(x)=\pm10\sqrt5\det B_T(x),
+    Z_T(x)\det[v\,|\,w]=10\sqrt5\det B_T(x).
   \]
-  while the principal Pfaffians of \(\exp(\alpha_{C_T})\), in a spectral
-  basis, have compound grades
+  For real orthonormal bases with \(\det[v\,|\,w]=1\), \(B_T(x)\) is the
+  matrix of the block and \(Z_T=10\sqrt5\det B_T\).  Over
+  \(\mathbb Q(\sqrt5)\) no orthonormal basis of \(E_{T,+}\) exists, but
+  bases whose Gram matrices have equal determinant do; in them the matrix of
+  the block has determinant \(\pm Z_T/(10\sqrt5)\).  The principal Pfaffians of
+  \(\exp(\alpha_{C_T})\), in the basis \((v,w)\), have compound grades
   \[
     1,\quad B_T,\quad\operatorname{adj}B_T,\quad\det B_T.
   \]
@@ -243,9 +265,27 @@ matching pairs \(S\) bijectively with \(S^c\); its signed sum is
 \[
  \Pf[D_x,C]=\sum_{|S|=3}(*\!\bigwedge^3C)_{SS}x_S.
 \]
-For \(C=C_T\), this is \(4Z_T\).  Equivalently, for
-\(S=\{i,j,k\}\), the diagonal middle-exterior coefficient is
-\(4(C_T)_{ij}(C_T)_{jk}(C_T)_{ki}\).  Thus the matching, exterior, and
+For \(C=C_T\), this is \(4Z_T\).
+
+For \(S=\{i,j,k\}\) write \(t_S(C)=C_{ij}C_{jk}C_{ki}\).  For every
+symmetric zero-diagonal sign matrix with \(C^2=5I\) there is one sign
+\(\varepsilon_C\) with \((*\!\bigwedge^3C)_{SS}=4\varepsilon_Ct_S(C)\) for
+all twenty \(S\).  Indeed, switch \(C\) by a diagonal sign matrix so that
+its first row is positive off the diagonal.  Orthogonality of the other
+rows to the first makes each row of the remaining \(5\times5\) core sum to
+zero, so the positive core entries form a \(2\)-regular graph on five
+vertices, a five-cycle.  Hence \(C=MC_*M^{\mathsf T}\) for a signed
+permutation matrix \(M\) and the normalized five-cycle matrix \(C_*\).
+Congruence by \(M\) multiplies the Pfaffian by \(\det M\) and permutes
+the switching-invariant products \(t_S\), so
+\(\varepsilon_C=\det(M)\varepsilon_{C_*}\), and direct evaluation of the
+twenty coefficients of \(C_*\) gives the uniform sign.  Negating \(C\)
+changes both sides by \(-1\), so the factor \(\operatorname{sgn}(g)\) in the
+coherence law is harmless, and the law of Definition~\ref{def:golden-presentation} therefore gives
+\(\varepsilon_{C_{gT}}=\varepsilon_{C_T}\), and switching every \(C_T\) by
+one diagonal matrix of determinant \(-1\) reverses this common sign while
+preserving the law.  We fix \(\varepsilon_{C_T}=1\).  Then
+\(Z_T=\sum_St_S(C_T)x_S\), and the matching, exterior, and
 triangle-holonomy descriptions are the same calculation.
 
 The explicit six-point matching dictionary identifies the invariant space
@@ -253,12 +293,21 @@ with \(S^{(3,3)}\) \cite[Section~2.4]{HMSVOuter}; its occurrence in cubic
 degree has multiplicity one by the Young-rule argument below.  The six
 Golden functionals form the
 regular-simplex orbit in this five-space.  Hence \(F_C\) is the asserted
-frame isomorphism.  The marked character calculation gives
+frame isomorphism.  Since
+\(D_{gx}=M_{g,T}D_xM_{g,T}^{\mathsf T}\), the coherence law gives
+\(\alpha_{C_{gT}}(gx)=\operatorname{sgn}(g)M_{g,T}\alpha_{C_T}(x)
+M_{g,T}^{\mathsf T}\), so the upper arrow is equivariant into
+\(\mathcal W_{\mathrm{tw}}\).  The group permutes the six cells
+transitively, with stabilizer \(H_T\cong S_5\) of one cell \(V_T\).  Thus
+\(\mathcal W_{\mathrm{tw}}=\operatorname{Ind}_{H_T}^{S_6}V_T\), and
+Frobenius reciprocity gives
 \[
- \dim\operatorname{Hom}_{S_6}
-   \left(A_X,\bigoplus_T\bigwedge^2(\mathbb Q^X)^*\right)=1.
+ \dim\operatorname{Hom}_{S_6}(A_X,\mathcal W_{\mathrm{tw}})
+ =\dim\operatorname{Hom}_{H_T}(A_X,V_T)=1.
 \]
-Primitive integrality reduces its scalar to a common sign, and the
+The last equality averages \(f_X(h)-1\) against the character
+\(\operatorname{sgn}(h)\operatorname{tr}\bigwedge^2M_{h,T}\) of \(V_T\)
+over \(H_T\).  Primitive integrality reduces its scalar to a common sign, and the
 Pfaffian orientation selects the displayed sign.  This proves the square
 and its uniqueness.  Coherence gives
 \(gZ_T=\operatorname{sgn}(g)Z_{gT}\); the classical six-point quotient
@@ -266,25 +315,54 @@ identifies these frame coordinates with the Joubert coordinates and gives
 \(\sum_TZ_T=\sum_TZ_T^3=0\) \cite{HMSVOuter,HMSV}.  Squaring the
 Pfaffian gives the determinant identity.
 
-Now work over \(k(\sqrt5)\).  The projectors
-\(P_{T,\pm}=(I\pm C_T/\sqrt5)/2\) split the axis space into two
-three-spaces.  Relative to this splitting,
+Now work over \(\mathbb Q(\sqrt5)\).  Since \(C_T^2=5I\), the projectors
+\(P_{T,\pm}\) are complementary and orthogonal, so the axis space is the
+orthogonal sum \(E_{T,+}\oplus E_{T,-}\) of two three-spaces.  The
+diagonal blocks of the commutator vanish,
+\(P_{T,\pm}[D_x,C_T]P_{T,\pm}=\pm\sqrt5(P_{T,\pm}D_xP_{T,\pm}
+-P_{T,\pm}D_xP_{T,\pm})=0\), while
+\(w^{\mathsf T}[D_x,C_T]v=2\sqrt5\,w^{\mathsf T}D_xv\) for
+\(v\in E_{T,+}\) and \(w\in E_{T,-}\).  Hence, for any bases and
+\(V=[v\,|\,w]\),
 \[
- [D_x,C_T]=
+ V^{\mathsf T}[D_x,C_T]V=
  \begin{pmatrix}
  0&-2\sqrt5\,B_T(x)^{\mathsf T}\\
  2\sqrt5\,B_T(x)&0
  \end{pmatrix}.
 \]
-The exterior exponential of this alternating block form has bidegree
-\((r,r)\) equal, up to the same orientation, to
-\((2\sqrt5)^r\bigwedge^rB_T\).  In rank three its four grades are
-\(1,B_T,\operatorname{adj}B_T,\det B_T\).  At the top,
-\(16Z_T^2=8000\det(B_T)^2\), and the determinant-line orientation gives
-\(Z_T=\pm10\sqrt5\det B_T\).  Multiplication by the scaled adjugate gives
+No orthonormality is used, and none is available.  Indeed, for
+\(S\in\binom X3\) the vectors \(P_{T,+}e_i\), \(i\in S\), form a basis of
+\(E_{T,+}\) with Gram matrix \(\frac12(I+(C_T)_{S,S}/\sqrt5)\).  The
+eigenvalues of \((C_T)_{S,S}\) are \(2t_S,-t_S,-t_S\), so its Gram
+determinant is \((5+t_S\sqrt5)/100\).  Its norm \(20/10^4\) is not a
+rational square, so the discriminant of \(E_{T,+}\) is not a square and
+\(E_{T,+}\) has no orthonormal basis over \(\mathbb Q(\sqrt5)\).
+
+The Pfaffian absorbs the Gram matrices.  Since
+\(\Pf(V^{\mathsf T}\omega V)=\det V\,\Pf\omega\) and the displayed block
+form has Pfaffian \((2\sqrt5)^3\det B_T\),
 \[
- B_T(\pm10\sqrt5\operatorname{adj}B_T)
- =Z_TI_3.
+ 4Z_T\det[v\,|\,w]=40\sqrt5\det B_T,
+\]
+which is the identity in (iii).  The Galois-conjugate basis
+\(P_{T,-}e_i\) of \(E_{T,-}\) has the conjugate Gram determinant, and the
+ratio \((5-t_S\sqrt5)/(5+t_S\sqrt5)=\varphi^{-2t_S}\), with
+\(\varphi=(1+\sqrt5)/2\), is a square.  Rescaling one vector by
+\(\varphi^{t_S}\) equalizes the two Gram determinants \(g\).  Then
+\(\det[v\,|\,w]=\pm g\), the matrix of the block is \(G_-^{-1}B_T\), and
+its determinant is \(\pm Z_T/(10\sqrt5)\).
+
+The principal Pfaffian of the displayed form on \(I\sqcup J\), with
+\(I\) indexing \(v\) and \(J\) indexing \(w\), vanishes unless
+\(\lvert I\rvert=\lvert J\rvert=r\), and is then
+\(\pm(2\sqrt5)^r\) times the \((J,I)\)-minor of \(B_T\).  Thus the
+exterior exponential has the four grades
+\(1,B_T,\operatorname{adj}B_T,\det B_T\).  Multiplication by the scaled
+adjugate gives
+\[
+ B_T\bigl(10\sqrt5\operatorname{adj}B_T\bigr)
+ =Z_T\det[v\,|\,w]\,I_3.
 \]
 On \(Z_T=0\), the two kernels of \(B_T\) and \(B_T^{\mathsf T}\) give
 the two determinantal small resolutions; conjugating \(\sqrt5\) exchanges
@@ -322,7 +400,13 @@ the Segre equation:
  =6\sum_TZ_T(x)^2dZ_T|_x=0.
 \]
 A nonzero fourth minor shows that the generic rank is four.  The two kernel
-vectors are primitive; their degrees are two and six, while a cofactor of
+vectors are primitive: a common factor of their components would vanish on
+a hypersurface in \(\mathbf P(A_X)\).  On the centered slice the components
+of \(q\) vanish together only where all \(x_i^2\) agree, at the ten
+\(3+3\) points.  Those of \(\widehat W\) vanish together only where all
+\(Z_T^2\) agree.  There \(Z\) is zero or a Segre node, so some point has
+multiplicity at least three; this union of twenty planes has codimension
+two.  Their degrees are two and six, while a cofactor of
 the quadratic \(5\times5\) matrix has degree eight.  Lemma~\ref{lem:primitive-cofactor}
 therefore gives
 \(\operatorname{adj}\mathsf A=c\widehat Wq^{\mathsf T}\) with \(c\)
@@ -404,8 +488,8 @@ by the same matching covariant in every even order.
 
 \begin{theorem}[Stability, criticality, and matching base]
 \label{thm:matching-quotient-geometry}
-For the equal-weight quotient of \(2m\) labelled points, let \(h\) be the
-largest point multiplicity.  Then \(h<m\) is the stable locus; \(h=m\) is
+Work over a field of characteristic zero.  For the equal-weight quotient of
+\(2m\) labelled points, let \(h\) be the largest point multiplicity.  Then \(h<m\) is the stable locus; \(h=m\) is
 the strictly semistable critical locus; and \(h>m\) is the
 scheme-theoretic base of the universal matching covariant.  This base is
 the reduced \((m+1)\)-equals arrangement.
@@ -430,7 +514,10 @@ the fifteen four-equals lines.
 \end{theorem}
 
 The stability trichotomy is the classical Hilbert--Mumford criterion for
-equal-weight points on the line \cite[Section~1]{HMSV}.  The additional
+equal-weight points on the line \cite[Section~1]{HMSV}.  Characteristic
+zero is used for the slice description of the critical ideal and in
+Appendix~\ref{app:collision-filtration}; the reduced matching-base
+statement holds in every characteristic.  The additional
 content here is the critical-ideal formula, its square-zero defect at the
 closed balanced orbits, and the reduced matching-base identification.
 
@@ -990,6 +1077,17 @@ The six cubics \(Z_T\) are then multihomogeneous of degree one in every
 point.  Their projective class is invariant under the diagonal
 \(\operatorname{PGL}_2\)-action.
 
+A \emph{normalized filter} is a real vector \(y\) with
+\(\lVert y\rVert_\infty\leq1\).  Write \(B_T(y)\) in real orthonormal bases
+with \(\det[v\,|\,w]=1\).  It is a contraction, because \(D_y\) is one and
+the golden projectors have norm one.  Its three-fermion transmission
+probability is
+\[
+ p_T^{(3)}(y)=\det B_T(y)^2\in[0,1],
+\]
+which equals \(Z_T(y)^2/500\) by
+Theorem~\ref{thm:propagation}\textup{(iii)}.
+
 \begin{theorem}[Golden anomaly inverse]
 \label{thm:anomaly-inverse}
 Let \(q\in\mathbf P^5(\mathbb Q)\) satisfy
@@ -1053,19 +1151,30 @@ Then
 \]
 Substitution in the six marked cubics gives
 \(Z(0,1,\infty,a,b,c)=\lambda z\); the remaining identity is the Segre
-equation.  Permuting labels gives the other stable charts.  This also shows
+equation.  For \(z=\lambda^{-1}Z(0,1,\infty,a,b,c)\) one has
+\(\delta-\epsilon=\lambda^{-1}(a-b)\) and
+\(\delta c-\beta=\lambda^{-1}c(1-c)\), so the chart is \(p_3\ne p_4\),
+\(p_5\notin\{p_0,p_1\}\).  A stable configuration has all multiplicities at
+most two; for each of the four such multiplicity types some labelling puts
+it in the chart.  Permuting labels therefore covers the stable locus by
+rational charts.  A rational projectivity sending a rational point outside
+the configuration to \(\infty\), followed by an affine map onto
+\([-1,1]\), gives a finite normalized rational filter in the same fibre.
+This also shows
 that each stable fibre is one projective-linear orbit.  Three distinct
 labelled points kill its stabilizer.  At a node the unique closed orbit has
 three points at each of two locations and a one-dimensional torus
 stabilizer.
 
-The polynomial \(e_5(Z(x))\) is alternating of degree fifteen.  It is
+The polynomial \(e_5(Z(x))\) has degree fifteen and is alternating,
+because \(gZ_T=\operatorname{sgn}(g)Z_{gT}\) and \(e_5\) has odd degree.  It is
 therefore a scalar multiple of the Vandermonde.  Evaluation at
 \((0,1,2,3,4,5)\) gives the scalar 32.  The zero divisor of \(e_5\) on the
 Segre cubic is the union of its fifteen planes, each consisting of three
 opposite charge pairs.  This proves (i), and GIT stability gives (ii).
-Multiplying the fifteen marked matching identities gives the intrinsic
-factorization
+The symmetric polynomial \(\prod_{T<U}(z_T+z_U)+e_5(z)^3\) lies in the
+ideal \((e_1,e_3)\), by exact reduction against its Gr\"obner basis.  This
+gives the intrinsic factorization
 \[
  \prod_{T<U}(Z_T+Z_U)=-e_5(Z)^3.
 \]
@@ -1083,9 +1192,10 @@ integer vectors through height three; the verification supplement records
 the search domain and independent replay.
 \end{proof}
 
-The last clause hides a useful distinction.  The pole of a projectivity
-cuts the real fibre into seven intervals.  On the interval giving the global
-maximum, the two endpoint paths remain extreme; after fixing them at
+The last clause hides a useful distinction.  The six path points cut the
+real projective line of poles into six chambers; the two unbounded
+intervals of the affine line glue across \(\infty\) into one.  On the
+chamber giving the global maximum, the two endpoint paths remain extreme; after fixing them at
 \(\pm1\), the representative has the form
 \[
  h_t(u)=\frac{u+t}{tu+1},\qquad -1<t<1.
@@ -1095,8 +1205,9 @@ gain is
 \[
  \kappa(t)=\frac{27(1-t^2)^2}{(3-2t)(9-t^2)}.
 \]
-Exact Sturm counts on all seven intervals show that the global maximum is
-the unique critical point in this chart.  It is the root in \((-1,1)\) of
+Exact Sturm counts on all six chambers, with the exterior chamber split at
+the noncritical pole \(\infty\), show that the global maximum is the unique
+critical point in this chart.  It is the root in \((-1,1)\) of
 \[
  t^4-3t^3-24t^2+51t-9=0,
 \]
@@ -1115,9 +1226,15 @@ chosen protocol succeeds with probability
 
 The same optimization is exact for every smooth real nonvectorlike point.
 Choose an affine representative with distinct ordered path coordinates
-\(r_1<\cdots<r_6\).  In each of the seven pole chambers, let \(a,b\) be the
-two paths whose reciprocal images are extreme.  Up to the fixed initial
-amplitude scale, normalization to \([-1,1]\) gives
+\(r_1<\cdots<r_6\).  A pole \(s\) gives the images
+\(y_i=1/(r_i-s)\).  For the pole between \(r_k\) and \(r_{k+1}\), the
+extreme images come from \(a,b=r_k,r_{k+1}\); on the exterior chamber they
+come from \(r_1,r_6\).  The six chambers thus correspond to the six
+cyclically consecutive pairs.  Each \(Z_T\) has degree one in every point,
+so \(Z(y)=-Z(r)/\prod_i(r_i-s)\), and the affine normalization of \(y\) to
+\([-1,1]\) multiplies \(Z\) by the cube of
+\(2/(\max y-\min y)=2|s-a||s-b|/|b-a|\).  Up to sign and the fixed initial
+amplitude scale, the normalized amplitude is therefore
 \[
  \mu_{a,b}(s)=
  \frac{8|s-a|^2|s-b|^2}
@@ -1129,9 +1246,12 @@ Its interior critical points satisfy
  -\sum_{r_i\notin\{a,b\}}\frac1{s-r_i}=0.
 \]
 Clearing denominators gives degree at most four: the degree-five term
-cancels as \(2+2-4=0\).  Hence the optimal real filter over any rational
-charge point is found by exact comparison of roots of at most seven rational
-quartics.
+cancels as \(2+2-4=0\), and the coefficient of \(s^4\) is
+\(2a+2b-\sum_{r_i\notin\{a,b\}}r_i\).  On the exterior chamber, the pole
+\(s=\infty\) is critical exactly when this coefficient vanishes, so there
+the critical points are the real projective roots of the quartic.  Hence
+the optimal real filter over any rational charge point is found by exact
+comparison of roots of at most six rational quartics.
 
 The quotient, its cross-ratio inverse, and rational parametrization of the
 six-charge anomaly equations are classical or explicit prior art

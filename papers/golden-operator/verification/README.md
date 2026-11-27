@@ -68,8 +68,38 @@ python3 notes/2026-07-31-c715-golden-anomaly-inverse-replay.py
 Six distinct centered integers cannot have height below three.  The height
 search therefore checks all \(7P6=5040\) ordered distinct sextuples in
 \([-3,3]^6\).  It does not claim minimality for another arithmetic height.
-The Sturm check certifies and compares all seven real pole domains; the
+The Sturm check certifies and compares all seven real pole intervals.  The
+two unbounded intervals glue across the noncritical pole at infinity and
+share one quartic, so they form one of six projective chambers.  The
 unique real optimum is only a supremum on the rational suborbit.
+
+For the C1230 correctness repairs, run from the repository root
+
+```text
+uv run -q --with sympy==1.13.3 python papers/golden-operator/verification/c1230-golden-block-audit.py --check
+python3 -I papers/golden-operator/verification/c1230-golden-block-audit-replay.py
+sha256sum -c papers/golden-operator/verification/c1230-golden-block-audit.sha256
+```
+
+The primary checker works over \(\mathbb Q[r]/(r^2-5)\) and the six
+oriented family matrices.  It proves, as polynomial identities in \(x\),
+\(Z_T\det[v\,|\,w]=10\sqrt5\det B_T\) for Galois-conjugate bases; checks
+the Gram determinants \((5+t_S\sqrt5)/100\) for all twenty triples, their
+norm \(20/10^4\), and the square ratio \(\varphi^{-2t_S}\); checks the
+equal-Gram rescaling and the compound-grade Pfaffians; the uniform sign
+\((*\wedge^3C)_{SS}=4\varepsilon t_S\) and its switching flip; the twisted,
+source-free, and signed source-free multiplicities \(1,1,0\); determinant
+one for every switching isometry of the oriented family; primitivity of the
+two Jacobian kernel vectors; the \(e_5\) scalar, the \((e_1,e_3)\)
+reduction, the inverse-chart conditions, and the six chamber quartics of
+the anomaly witness.  The replay uses integer arithmetic only: the golden
+identity over eight prime fields in which \(5\) is a square, at both
+square roots; the twisted multiplicity through the basis action on
+\(e_i\wedge e_j\); and the chamber quartics through Fraction polynomial
+products.  Neither script proves the human arguments that every symmetric
+order-six conference matrix is a signed-permutation conjugate of the
+five-cycle matrix, or the base-change invariance that extends the golden
+identity from the checked bases to all bases.
 
 For C716, run
 

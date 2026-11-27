@@ -1,0 +1,526 @@
+{
+ "anomaly_clauses": {
+  "chart_delta_c_minus_beta": "-c(c-1)",
+  "chart_delta_minus_epsilon": "p3 - p4",
+  "e5_scalar": 32,
+  "prod_pair_sums_plus_e5_cubed_in_ideal_e1_e3": true
+ },
+ "chambers": {
+  "distinct_quartics": 6,
+  "exterior_intervals_share_quartic": true,
+  "real_intervals": [
+   {
+    "extreme_pair": [
+     "-3",
+     "3"
+    ],
+    "interval": [
+     "None",
+     "-3"
+    ],
+    "quartic": [
+     "2",
+     "34",
+     "48",
+     "-18",
+     "-18"
+    ],
+    "real_critical_points_in_interval": 1
+   },
+   {
+    "extreme_pair": [
+     "-3",
+     "-2"
+    ],
+    "interval": [
+     "-3",
+     "-2"
+    ],
+    "quartic": [
+     "-13",
+     "-11",
+     "63",
+     "27",
+     "-18"
+    ],
+    "real_critical_points_in_interval": 1
+   },
+   {
+    "extreme_pair": [
+     "-2",
+     "-1"
+    ],
+    "interval": [
+     "-2",
+     "-1"
+    ],
+    "quartic": [
+     "-7",
+     "-23",
+     "33",
+     "63",
+     "-18"
+    ],
+    "real_critical_points_in_interval": 1
+   },
+   {
+    "extreme_pair": [
+     "-1",
+     "0"
+    ],
+    "interval": [
+     "-1",
+     "0"
+    ],
+    "quartic": [
+     "-1",
+     "-23",
+     "-27",
+     "63",
+     "36"
+    ],
+    "real_critical_points_in_interval": 1
+   },
+   {
+    "extreme_pair": [
+     "0",
+     "1"
+    ],
+    "interval": [
+     "0",
+     "1"
+    ],
+    "quartic": [
+     "5",
+     "-11",
+     "-81",
+     "-45",
+     "36"
+    ],
+    "real_critical_points_in_interval": 1
+   },
+   {
+    "extreme_pair": [
+     "1",
+     "3"
+    ],
+    "interval": [
+     "1",
+     "3"
+    ],
+    "quartic": [
+     "14",
+     "34",
+     "-36",
+     "-90",
+     "-18"
+    ],
+    "real_critical_points_in_interval": 1
+   },
+   {
+    "extreme_pair": [
+     "-3",
+     "3"
+    ],
+    "interval": [
+     "3",
+     "None"
+    ],
+    "quartic": [
+     "2",
+     "34",
+     "48",
+     "-18",
+     "-18"
+    ],
+    "real_critical_points_in_interval": 0
+   }
+  ],
+  "witness_path_points": [
+   "-3",
+   "-2",
+   "-1",
+   "0",
+   "1",
+   "3"
+  ]
+ },
+ "golden_block": {
+  "gram_determinant": "det G_+(P_+ e_S) in {(5 +- t_S sqrt5)/100}, norm 20/10^4",
+  "identity": "Z_T * det[v|w] = 10*sqrt5 * det(w_i^T D_x v_j) for all six T",
+  "per_T": [
+   {
+    "T_index": 0,
+    "equal_gram_orientation_sign": -1,
+    "galois_gram_ratio_exponents_of_phi": [
+     -2,
+     2
+    ]
+   },
+   {
+    "T_index": 1,
+    "equal_gram_orientation_sign": 1,
+    "galois_gram_ratio_exponents_of_phi": [
+     -2,
+     2
+    ]
+   },
+   {
+    "T_index": 2,
+    "equal_gram_orientation_sign": 1,
+    "galois_gram_ratio_exponents_of_phi": [
+     -2,
+     2
+    ]
+   },
+   {
+    "T_index": 3,
+    "equal_gram_orientation_sign": -1,
+    "galois_gram_ratio_exponents_of_phi": [
+     -2,
+     2
+    ]
+   },
+   {
+    "T_index": 4,
+    "equal_gram_orientation_sign": -1,
+    "galois_gram_ratio_exponents_of_phi": [
+     -2,
+     2
+    ]
+   },
+   {
+    "T_index": 5,
+    "equal_gram_orientation_sign": 1,
+    "galois_gram_ratio_exponents_of_phi": [
+     -2,
+     2
+    ]
+   }
+  ]
+ },
+ "orientation": {
+  "after_one_vertex_switch_epsilon": 1,
+  "family_epsilons_after_orientation": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "family_matrices": [
+   [
+    [
+     0,
+     1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     0,
+     1,
+     1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     1,
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     1,
+     -1,
+     0,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     1,
+     1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     -1,
+     1,
+     -1
+    ],
+    [
+     1,
+     1,
+     -1,
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     1,
+     -1,
+     0,
+     1
+    ],
+    [
+     -1,
+     1,
+     -1,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     1,
+     -1,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     -1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     -1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     -1,
+     1,
+     0,
+     -1
+    ],
+    [
+     -1,
+     1,
+     1,
+     1,
+     -1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     1,
+     -1,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     0,
+     -1,
+     1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     0,
+     1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     1,
+     1,
+     0,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     0,
+     1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     1,
+     0,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     1
+    ],
+    [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     1,
+     0,
+     1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     -1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     0
+    ]
+   ]
+  ],
+  "normalized_five_cycle_epsilon": -1
+ },
+ "primitivity": {
+  "gcd_W_hat_first_five": "8",
+  "gcd_q_first_five": "2"
+ },
+ "schema": "c1230-golden-block-audit/1",
+ "twisted_hom": {
+  "dim_Hom_A_X_sgn_source_free": "0",
+  "dim_Hom_A_X_source_free": "1",
+  "dim_Hom_A_X_twisted": "1"
+ }
+}
