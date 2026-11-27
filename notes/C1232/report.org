@@ -1,0 +1,93 @@
+#+title: C1232 report — C1223 audit correctness fixes in arcs_complete_outside_conic
+#+date: 2026-11-26
+
+* Scope
+Phase 1 (manuscript only) of the correctness errors and precision gaps in
+notes/C1223/report--arcs-complete-outside-conic.org: the localized bugs at
+audit L1258, L1320, L1637, the reading map, and the "(iii) subtle technical
+gaps" items.  Each claim was re-derived against the current source.  No
+prose polish, no math upgrades (no odd-k affine theorem, no q=4,7 values, no
+restatement of =thm:asymptotic=), no restructuring.  Line numbers below are
+in the edited arcs_complete_outside_conic.tex.
+
+* Items
+1. Audit L1258 "needs far fewer than q+1 exempt points to be disturbed" —
+   CONFIRMED, CORRECTED.  The next clause says the hole count must reach
+   q^{3/2} (=thm:large-holes= scale), so the sentence was inverted.  Now
+   "far more than q+1" (line 1267).
+2. Audit L1320, =rem:independent-domination=, "U=\cU_{\cC}(A)" — CONFIRMED,
+   CORRECTED.  \cU_{\cH}(A) is the uncovered *required* locus, empty for a
+   \cC-complete arc; the remark needs the ordinary uncovered locus
+   U(A)=\cU_\varnothing(A) (defined at line 114), which lies in \cC.  Now
+   "U=U(A)" (line 1329).
+3. Audit L1637, proof of =cor:pg3q-complete-caps=, undefined "L" —
+   CONFIRMED, CORRECTED.  The audit's suggested replacements (Σ L_ℓ or
+   Λ(A)) are wrong: the quantity bounded via =eq:secant-local= is
+   Σ_ℓ φ_m(T_ℓ), and N(q-1)-N(1-1/(k-q-2)) = N(q-2+1/(k-q-2)) gives
+   =eq:pg3q-coverage=.  Now "Σ_ℓ φ_m(T_ℓ) ≥ N(k-q-3)/(k-q-2)" (line 1646).
+4. Reading map (audit lines 292-299) — CONFIRMED (precision), CORRECTED.
+   (a) Section 5 (=sec:caps=) was not routed.  Checked every \ref in
+   Section 5: it uses only labels from Sections 2-3 (lem:max-index,
+   prop:moments, thm:defect, eq:defect, prop:intrinsic-defect,
+   thm:matching-design).  Added "Section 5, on caps in PG(n,q), uses only
+   Sections 2 and 3" (lines 298-300).  (b) The first-pass route claimed
+   Sections 2-4 are complete, but the ten-point refinement of
+   =cor:small-even-equality= applies =thm:match-ten-realization= from
+   Appendix A (line ~1086).  Added that single dependency (lines 295-297).
+5. (iii) =thm:main-conic= vs =thm:asymptotic= — CONFIRMED (precision gap),
+   CORRECTED in the proof only.  The introduction asserts
+   L_2(q) ≥ √(2q)+3/2-8/√(2q) for every order q, but the body proved it only
+   for ρ_C(q), q a prime power.  The proof of =thm:asymptotic= uses only the
+   L_2 inequality (plus the L_1 first-moment consequence) and q ≥ 2, so one
+   sentence now records that applied to k=L_2(q) it gives the intro claim
+   for every integer q ≥ 2 (lines 1259-1264).  Statement of
+   =thm:asymptotic= unchanged.  This matches Lean
+   RelativeConicArcs.Asymptotic.explicit_additive_lower_bound
+   (hypotheses 2 ≤ q, k ≤ q^2, L2Admissible q k).
+6. (iii) Problem 3 (audit L1765) — CONFIRMED, CORRECTED (two precision
+   errors).  (a) The elliptic quadric (5-cap) of PG(3,2) is complete with
+   k=q+3 and attains equality in =eq:pg3q-complete= (both sides 10); at
+   k=q+3 the equality condition reduces to (q-2)(q^2-1)=0, so q=2 is the
+   only case.  The problem now records this (lines 1780-1782) instead of
+   silently admitting a solved instance.  (b) "secants from different
+   bundles skew" is literally false in every equality case (secants
+   through a common cap point lie in different bundles and meet there);
+   equality only forbids meetings off the cap.  Now "no two secants from
+   different bundles meeting off the cap" (lines 1777-1778).
+7. Audit line 1159 "Section~\ref{sec:examples}" — CONFIRMED (wrong
+   sectioning word; sec:examples is Appendix D), CORRECTED to
+   "Appendix~\ref{...}" (line 1164).  Included as a factual label slip,
+   not polish.
+
+Checked but not changed:
+- Problem 3 claim "for k=q+4 the last condition fails for every q": not
+  re-verified beyond reading; outside the flagged items.
+- Remaining audit items (abstract gloss, duplicated intro/body theorem
+  numbers, notation drift, in-theorem commentary, drafting residue) are
+  prose/architecture polish — out of Phase 1 scope.
+- Front-matter date updated September → November 2026 (line 38).
+
+* Build
+=nix develop .#manuscript --command python3 verification/check_manuscript_build.py --update=
+(README entry point; deterministic build, rejects any TeX warning and a
+page-count change): exit 0, "UPDATED [259058 bytes]", warning-free.
+Tracked PDF refreshed.
+
+* Lean impact
+- =thm:asymptotic= (=eq:asymptotic-lower=, =eq:liminf=) corresponds to
+  RelativeConicArcs.Conic.rhoC_explicit_additive_lower_bound (gate
+  Gates/ArcsCompleteOutsideConic.lean) and
+  RelativeConicArcs.Asymptotic.explicit_additive_lower_bound.  Only its
+  proof text gained a sentence; the statement is unchanged and the added
+  claim is exactly the Lean theorem's content.  No Lean change needed.
+- =rem:independent-domination=, =cor:pg3q-complete-caps= proof, Problem 3,
+  reading map: no Lean declaration found in the two gate modules.
+- lean/trust/paper-facts/arcs_complete_outside_conic.json pins the SHA-256
+  of the .tex and PDF; both are now stale (no labels added or removed).
+  Regeneration belongs to the Lean/trust owner; not run (Phase 1 forbids
+  Lean generators; path outside card allowlist).
+
+* Mirror pending
+~/src/math-papers/arcs-complete-outside-conic exists and has NOT been
+synchronized (Phase 1 forbids mirror writes).  Pending: propagate the .tex
+and PDF per notes/export-and-mirror-conventions.md.
