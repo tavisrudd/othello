@@ -131,3 +131,14 @@ reports the Lean gates UNCHECKED without --lean-root).
 sync).  Pending files: clebsch_passages.tex, clebsch_passages.pdf,
 sections/01,03,04,05-conference-operator,08 .tex, and
 verification/statement_identity.json.
+
+* Lean phase
+Command (from papers/clebsch-passages):
+=nix develop .#manuscript --command python3 verification/verify_release.py --lean-root /home/tavis/src/othello/lean=
+Result: ALL CHECKS PASS, including the passages, golden-return and
+four-shadow Lean gates (each run by the release gate as
+=verify_*_lean.py --lean-root ... --source-only=, i.e. pinned transitive
+source-closure hashes; no elaboration).  The deterministic manuscript rebuild
+matched the tracked PDF.  No file changed; nothing to regenerate.
+(A bare run without =nix develop .#manuscript= fails only at the final
+manuscript-build step because latexmk is not on PATH.)
