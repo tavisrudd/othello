@@ -1,0 +1,44 @@
+#+title: C1110 final pass — triage of the 2026-11-27 cold referee report
+#+date: 2026-11-27
+
+Report: notes/C1110/2026-11-27-cold-referee.md (gpt-6-astra via =codex exec
+-s read-only=, fresh context; input was an isolated =git archive= of the paper
+root at 72a5a412b, minus the two internal dated audit notes in the paper root).
+Recommendation: minor revision. No mathematical error found. The reader replayed
+the source/evidence gate, recognition tests, witness checks and census digests
+(dreadnaut absent in its sandbox; Sage, PDF and archive not rerun).
+
+* Dispositions
+
+| Referee item                                       | Disposition                                                                                         |
+|----------------------------------------------------+-----------------------------------------------------------------------------------------------------|
+| Major 1: two-field lemmas formal; promote theorem  | Precision parts fixed (size comparisons replace abs(F)-3>5). Promotion = author scope decision.    |
+| Major 2: auditable recognition specification       | Fixed: table rejection conditions enumerated; cost model and representations stated; <=4(2q-7) sets |
+| Major 3: abs(Aut) <= 24 e r                        | Added to the proof of prop:boundary; nauty now a cross-check, not an upper-bound premise           |
+| Major 4: thm:centres distinctness                  | Fixed: hypothesis "pairwise distinct as vertex sets", automatic under eq:trace-threshold            |
+| Minor 1-2: lem:frame-clique assignment, a=b step   | Fixed: why every outside point has an assignment; determinant (1-a)b-a(1-b)=b-a                     |
+| Minor 3: lem:isotopy inverse case                  | Fixed: displayed h(y)=gamma(r)gamma(r^{-1})h(y)                                                     |
+| Minor 4: rename lem:frobenius                      | No change: label is internal; displayed title is already "Compatibility with translation"          |
+| Minor 5: q<=4 wording                              | Fixed: non-faithful stabilizer, non-unique extension; q=5,8 non-ambient automorphisms              |
+| Minor 6: "each a clique"                           | Fixed: "a clique of G"                                                                              |
+| Minor 7: dedup / primitive enumeration             | Covered by the Cost representation sentence                                                         |
+| Minor 8: deterministic optimality                  | Fixed in abstract and README                                                                        |
+| Minor 9: prob:list-recognition regularity          | Fixed: input regularity checked explicitly                                                          |
+| Minor 10: durable deposit of the revised bundle    | Author action (GitHub/DOI), already a named release gate                                            |
+| Exposition: trim repeated trust statements         | Not done; earlier C1110 layering rounds tuned this; low impact                                      |
+| prop:one-point one-sentence proof                  | Not done; immediate from the statement                                                              |
+
+Claim rows reviewed and digests refreshed: thm:centres (hypotheses updated),
+rem:arbitrary-fields, prob:list-recognition. =make check= and the deterministic
+PDF build pass.
+
+* Remaining release gates (named, not waived)
+
+1. Author decision: promote rem:arbitrary-fields to a theorem with two-field
+   lemma statements (C1244 option 2; both C1245's review and this referee
+   suggest it).
+2. Qualified external subject review (author).
+3. C271 citation diligence (Drake-Sane, Metsch).
+4. C273 Lean library.
+5. Durable deposit of the revised manuscript, recognizer and group supplement
+   (author; GitHub/DOI).
