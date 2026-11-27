@@ -51,6 +51,22 @@ Tested $f = 1, n = 5$ on four groups via =nauty= (all 4 exact matches):
 - $D_4$ ($|V| = 840$): $|\mathrm{Aut}| = 960 = |S_5 \times \mathrm{Aut}(D_4)|$.
 - $Q_8$ ($|V| = 840$): $|\mathrm{Aut}| = 2880 = |S_5 \times \mathrm{Aut}(Q_8)|$ (distinguishes $D_4$ from $Q_8$ from their bare unweighted 5-tuple forgetful graphs!).
 
+* Free Upgrades (Universal Schreier Boundary & Exact $k$-of-$n$ Subgroup Threshold)
+
+** Theorem 2 (Universal Star-Transposition Schreier Theorem, $\mu(G) \ge 8$)
+Let $G \le S_{n+1}$ be *any* permutation group whose minimal degree $\mu(G) := \min_{g \in G \setminus \{1\}} |\mathrm{supp}(g)|$ satisfies $\mu(G) \ge 8$. Then the $n$-regular star-transposition Schreier graph $\mathrm{Sch}(G \backslash S_{n+1}, S)$ ($S = \{(0,1), \dots, (0,n)\}$) has girth $6$, its only $6$-cycles are the alternating $2$-color hexagons $(s_i s_j)^3 = \mathrm{id}$, opposite edges of $6$-cycles recover the exact $n$-edge-coloring, and
+\[
+  \mathrm{Aut}\big(\mathrm{Sch}(G \backslash S_{n+1}, S)\big) \;\cong\; S_n \times \big(N_{S_{n+1}}(G) / G\big).
+\]
+*Proof:* Any closed non-backtracking walk of length $\ell \le 6$ gives a reduced word $w = s_{i_1}\cdots s_{i_\ell} \in g^{-1} G g$ moving at most $\ell + 1 \le 7 < \mu(G)$ points, forcing $w = \mathrm{id}$ in $S_{n+1}$; the rest follows verbatim from `C1269`.
+*Corollaries:*
+- Every finite group $G$ of order $m \ge 8$ (regular action has $\mu(G) = m \ge 8$): $\mathrm{Aut}(\mathrm{Sch}(G \backslash S_m, S)) \cong S_{m-1} \times \mathrm{Aut}(G)$.
+- `C1269` ($G_n(\mathbb{F}_n)$ for all prime powers $n \ge 9$): $\mu(\mathrm{PGL}(2,n)) = n - 1 \ge 8$.
+- Mathieu groups $M_{11}, M_{12}$ (both have $\mu = 8$): $\mathrm{Aut}(\mathrm{Sch}(M_{11}\backslash S_{11}, S)) = S_{10}$ and $\mathrm{Aut}(\mathrm{Sch}(M_{12}\backslash S_{12}, S)) = S_{11}$.
+
+** Theorem 3 (Group-Theoretic $k$-of-$n$ Threshold)
+In the Universal Meta-Theorem with $\mathcal{C}_n(X) = \operatorname{Conf}_n(X)$ and $k = n - f + r$ ($0 \le r \le f$, keeping $r$ frame-point fibrations), Step 3 forces $\varphi$ to normalize $H_r := \langle G_1, \dots, G_r \rangle \le G$. Thus the sharp $k$-of-$n$ rigidity threshold is the smallest $r$ such that $N_{\mathrm{Sym}(X)}(H_r)$ collapses to $N_{\mathrm{Sym}(X)}(G)$ (modulo $S_I \times S_{I^c}$). For $\mathrm{PGL}_2(F)$ ($f = 3$), $r = 1$ gives $H_1 = F^\times$ (yielding $\mathrm{Aut}(F^\times)$), while $r = 2$ ($k = n - 1$) gives $H_2 = \mathrm{AGL}_1(F)$, whose normalizer is already $\mathrm{A\Gamma L}_1(F)$, explaining Paper II's $k = n - 1$ threshold from pure group theory.
+
 * Mystery Ledger (=ej= + =tt= closeout)
 
-No genuine mystery remains: the 15-line proof is completely self-contained and verified. Note that for $f = 1$ with $|G| = n$ (the boundary $q = n$ analogue for arbitrary groups!), $\Gamma_n(G, G)$ is the star-transposition Schreier graph on $G \backslash S_n$ — which is a natural future follow-up if desired.
+No genuine mystery remains for the sharply $f$-transitive case or the $\mu(G) \ge 8$ Schreier boundary. Extending to *unlabeled* configurations ($\Gamma_n(X,G)/S_n$) and *generically-free non-transitive* actions ($\mathrm{Stab}_G(B) \ne \{1\}$) are routed to successor cards.
