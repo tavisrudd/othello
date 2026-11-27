@@ -1,0 +1,291 @@
+#+title: C1224 proposed manuscript change — additive MDS conductors over prime powers
+#+date: 2026-11-26
+
+This proposal is not applied. Landing it is a successor card after user review.
+Target: =papers/mds_css_transversal_groups=. The proofs and evidence are in
+=notes/C1224/report.org= (Theorem 4, Corollaries 5–6, Propositions 7–10).
+
+* Summary of the change
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef84013d1f7
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+1. Add one proposition to Section 3: the additive conductor decomposes into Galois
+   sectors, and its dimension is \(0\) or \(e[\F_q:K_E]\).
+2. Add one corollary after =prop:two-endomorphism-algebras=. On the extension-field
+   branches that are not Hermitian, the additive label group equals the linear one.
+3. Rewrite the four extension-field caveat sentences so that they state what is now
+   proved and isolate the Hermitian branch as the remaining open case.
+4. In Appendix =sec:pencil-calculations=, replace the "does not show" sentence with
+   the corrected pencil statement. Its locus is \(\F_p(y)=\F_q\), not
+   \(\F_p(t)=\F_q\), and off the Hermitian–Gale points the intertwiner is
+   semilinear for one automorphism.
+
+The main theorem =thm:diagonal-isodual-transversal-group= is unchanged. It remains
+an odd-prime, product-unitary statement. The new results are label-level (Clifford)
+statements over every prime power, and they do not invoke the imported rigidity
+theorem.
+
+* 1. New proposition (Section 3, after =eq:dual-conductor-schur-square=)
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef7ce485483
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+
+#+begin_src latex
+For \(q=p^e\) put \(\Gamma=\mathrm{Gal}(\F_q/\F_p)\) and define the
+\emph{additive conductor}
+\[
+ \Cond_{\F_p}(E,F)=\{\alpha\in\End_{\F_p}(\F_q)^n:\alpha(E)\subseteq F\},
+\]
+acting coordinatewise.  For an MDS code \(E\) with systematic matrix
+\([I_k\mid A]\), let \(N_E\) be the rescaling of \(A\) with first row and
+column equal to one; its entries are cross-ratios of the columns, and it
+determines \(E\) up to diagonal equivalence.  Let \(K_E=\F_p(N_E)\).  It is
+the smallest field over which \(E\) is diagonally equivalent to a code, and it
+does not depend on the information set.
+
+\begin{proposition}[Additive MDS conductors]
+\label{prop:additive-conductor}
+Let \(1\le k<n\) and let \(E,F\le\F_q^n\) be linear \([n,k,n-k+1]_q\) MDS
+codes.  Then
+\[
+ \Cond_{\F_p}(E,F)=\bigoplus_{\tau\in\Gamma}\Cond(\tau E,F)\,\tau,
+\]
+and the following hold.
+\begin{enumerate}
+\item Every nonzero element has \(\alpha_i\ne0\) for every \(i\).
+\item \(\Cond_{\F_p}(E,F)\ne0\) exactly when \(\tau N_E=N_F\) for some
+  \(\tau\in\Gamma\).  Then \(K_E=K_F=:K\), the restriction
+  \(\sigma=\tau|_K\) is unique, and
+  \(\dim_{\F_p}\Cond_{\F_p}(E,F)=e\,[\F_q:K]\).
+\item Every element is \(\sigma\)-semilinear over \(K\), with the same
+  \(\sigma\) at every coordinate, and \(K\) is the largest field with this
+  property.
+\end{enumerate}
+In particular \(\Cond_{\F_p}(C,C)\cong\End_{K_C}(\F_q)\), which is
+\(\F_q\mathbf1\) when \(K_C=\F_q\).  The code-to-dual conductor
+\(\Cond_{\F_p}(C,C^\perp)\) is zero or concentrated in one class
+\(\sigma\in\mathrm{Gal}(K_C/\F_p)\), and \(\sigma^2=1\).
+\end{proposition}
+
+\begin{proof}
+Every \(\F_p\)-endomorphism of \(\F_q\) is uniquely \(\sum_\tau c_\tau\tau\)
+with \(c_\tau\in\F_q\), by independence of characters and a dimension
+count.  Let \(a\) generate \(\F_q\).  Because \(E\) and \(F\) are
+\(\F_q\)-linear, the conductor is stable under \(\alpha\mapsto\alpha m_a\)
+and \(\alpha\mapsto m_c\alpha\) for constants \(c\).  On the
+\(\tau\)-component the operator \(\alpha\mapsto\alpha m_a-m_{\rho(a)}\alpha\)
+acts as multiplication by \(\tau(a)-\rho(a)\).  Taking the product over
+\(\rho\ne\tau\) isolates the \(\tau\)-component of any conductor element,
+because the conjugates of \(a\) are distinct.  The component
+\(x\mapsto s\star\tau(x)\) lies in the conductor exactly when
+\(s\in\Cond(\tau E,F)\).  This proves the decomposition.
+
+Proposition~\ref{prop:diagonal-multiplier-line} applies to the MDS codes
+\(\tau E\) and \(F\).  Each summand is zero or a line, and it is nonzero
+exactly when \(\tau E\sim F\), that is, when \(\tau N_E=N_F\).  The
+stabilizer \(\{\tau:\tau N_E=N_E\}\) is \(\mathrm{Gal}(\F_q/K_E)\), so the
+nonzero summands form one coset \(\tau\,\mathrm{Gal}(\F_q/K_E)\).  This
+gives the dimension and the semilinearity.  Subfields of \(\F_q\) of equal
+order coincide, so \(K_F=\tau(K_E)=K_E\).
+
+For full support, let \(S=\supp\alpha\) with \(|S|=w<n\).  Choose a
+\(k\)-set \(I\) with \(|I\cap S|=\min(k,w)\) and choose \(i\in I\cap S\).  Some
+\(c\in E\) vanishes on \(I\setminus\{i\}\) and has \(\alpha_i(c_i)\ne0\).
+Then \(\alpha(c)\) is a nonzero word of \(F\) supported on
+\(S\setminus(I\setminus\{i\})\).  That set has at most
+\(\max(1,w-k+1)\le n-k\) coordinates, which is less than the minimum
+distance of \(F\).
+
+For the dual statement, \(C^\perp=s\star\tau C\) gives
+\(C=s^{-1}\tau(s)\star\tau^2C\) by duality, so \(\tau^2\) fixes \(K_C\).
+\end{proof}
+#+end_src
+
+Note for the lander: full support does not make \(\alpha\) bijective \(E\to F\) when
+\(K\ne\F_q\). Do not transcribe "\(s\star E=F\)" into the additive statement.
+
+* 2. New corollary (Section 3, after =prop:two-endomorphism-algebras=)
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef69917609b
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+
+#+begin_src latex
+Over \(q=p^e\) the block-preservation equations
+\eqref{eq:block-preservation} hold verbatim for \(\F_p\)-linear blocks.
+Thus the sitewise trace-symplectic label maps preserving \(L_C\) are the
+trace-symplectic units of the algebra of the four additive conductors.
+Proposition~\ref{prop:additive-conductor} sorts \(C\) into three types: no
+additive code-to-dual conductor, a Euclidean one (\(\sigma=1\), the case
+\(SC=C^\perp\)), or a Hermitian one (\(\sigma\) an involution of \(K_C\)).
+
+\begin{corollary}[Additive fixed-coordinate label groups]
+\label{cor:additive-label-group}
+Let \(q=p^e\), let \(C\le\F_q^{2m}\) be a \([2m,m,m+1]_q\) MDS code, and put
+\(K=K_C\) and \(d=[\F_q:K]\).  If the additive code-to-dual conductor is zero,
+the fixed-coordinate trace-symplectic label group is \(\mathrm{GL}_d(K)\).
+If it is Euclidean, the group is \(\mathrm{Sp}_{2d}(K)\).  In particular, if
+\(K=\F_q\) and \(C\) is not Hermitian-isodual, the additive group coincides
+with the \(\F_q\)-linear group \(T\) or \(\mathrm{SL}_2(q)\) of
+Proposition~\ref{prop:two-endomorphism-algebras}.
+\end{corollary}
+
+\begin{proof}
+A symplectic diagonal change \((x,z)\mapsto(D^{-1}x,Dz)\) reduces to
+\(C=C_0\otimes_K\F_q\).  Proposition~\ref{prop:additive-conductor} then
+makes every block \(K\)-linear and uniform across coordinates, up to the
+twist \(\diag(1,t_i)\) with \(t_i\in K^\times\) in the Euclidean case.
+A \(K\)-linear map preserves
+\(\mathrm{tr}_{K/\F_p}(t_iB_K)\), where
+\(B_K=\mathrm{tr}_{\F_q/K}(xz'-x'z)\), exactly when it preserves \(B_K\).
+In the zero case the two diagonal blocks are mutually adjoint inverses.
+\end{proof}
+#+end_src
+
+Evidence pointer for the evidence registry (=\evidence= per
+=notes/formal-annotation-conventions.md=): =notes/C1224/c1224-certificate.json=.
+It records the exact group orders 7, 24, 48 (torus \(T\)), 504 and 720
+(\(\mathrm{SL}_2(8)\), \(\mathrm{SL}_2(9)\)), and 2016 (\(\mathrm{GL}_2(7)\)), plus
+conductor dimensions over \(\F_4\) through \(\F_{27}\). Bundle hashes are in
+=notes/C1224/SHA256SUMS=. The \(\mathrm{Sp}_{2d}(K)\) case with \(d>1\) is proof-only,
+because it is too large to enumerate.
+
+* 3. Open-problem and caveat sentences that change
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef5e1428697
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+
+** =sections/03-diagonal-isoduality.tex:9–12=
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef419a1a428
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Current: "... Identifying their determinant-one units with the full local Clifford
+action uses \(q\) prime. For \(q=p^e\) with \(e>1\), they describe only the
+\(\F_q\)-linear sector of the trace-symplectic Clifford group."
+Proposed:
+#+begin_src latex
+The conductor and endomorphism-algebra statements below are valid over every
+finite field.  For \(q=p^e\) with \(e>1\) they describe the \(\F_q\)-linear
+sector of the trace-symplectic Clifford group.
+Proposition~\ref{prop:additive-conductor} and
+Corollary~\ref{cor:additive-label-group} show that this sector is the whole
+fixed-coordinate label group unless \(C\) is Hermitian-isodual or diagonally
+equivalent to a subfield code.  The product-unitary exactness step below
+uses \(q\) prime.
+#+end_src
+
+** =sections/07-conclusion.tex:20–22=
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef373a7e321
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Current: "Over extension fields, the full additive Clifford group can contain
+nonsemilinear sectors not detected by the prime-field statement."
+Proposed:
+#+begin_src latex
+Over extension fields, additive conductors decompose into Galois sectors.
+Every block is semilinear over the cross-ratio field \(K_C\), and new label
+symmetries arise only from subfield structure (\(\mathrm{GL}_d(K_C)\) or
+\(\mathrm{Sp}_{2d}(K_C)\)) or from Hermitian isoduality
+\(C^\perp\sim\tau C\).  On the Hermitian branch the label group mixes
+Galois sectors; for the hexacode over \(\F_4\) it has order
+\(18=|\mathrm{GU}_2(2)|\).  Identifying that group in general, and
+deciding product-unitary exactness over prime powers, remain open.
+#+end_src
+The \(\mathrm{GU}_2\) identification is supported by exact orders only. Keep it as
+"order", or as an open question, until it is proved (report mystery ledger item 1).
+
+** =sections/07-conclusion.tex:28–29=
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef2701c3030
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+"prime-power trace-symplectic effects" can stay. Optionally narrow it to "the
+Hermitian branch and prime-power product-unitary exactness".
+
+** =sections/04-pencil-classification.tex:124–130=
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef1d9a427d5
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Keep the restriction of the local-Clifford and local-unitary conclusion to prime
+fields. Replace the last clause with "Appendix~\ref{sec:pencil-calculations} records
+the Frobenius-sector divisors and the extension-field locus on which every additive
+local Clifford is semilinear."
+
+** =sections/13-pencil-calculations.tex:173–178=
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0ef0cc00618c
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Current: "Proposition~\ref{prop:frobenius-sector-divisors} gives the collision and
+diagonal-equivalence divisors relating \(t\) to \(\sigma(t)\). It does not show that
+an arbitrary additive local Clifford determines a field automorphism or construct a
+local Clifford from a Galois match of \(z\). Neither a complete extension-field
+local-Clifford nor local-unitary classification is claimed."
+Proposed:
+#+begin_src latex
+Proposition~\ref{prop:frobenius-sector-divisors} gives the collision and
+diagonal-equivalence divisors relating \(t\) to \(\sigma(t)\).  The
+normalized cross-ratio matrix of \(C_t\) has entries
+\(-\tfrac{y+1}{y-1},-\tfrac{y-1}{y+1},-\tfrac2{y-1},\tfrac2{y+1}\), so
+\(K_{C_t}=\F_p(y)\), and \(\F_p(y)=\F_q\) exactly when \(E_\sigma(t)\ne0\)
+for every \(\sigma\ne1\).
+
+\begin{proposition}[Semilinear additive intertwiners]
+\label{prop:pencil-semilinear-intertwiners}
+Let \(t\in\mathcal U\) satisfy \(E_\sigma(t)\ne0\) for every \(\sigma\ne1\),
+and suppose that \(C_t^\perp\) is diagonally equivalent to no Galois
+conjugate of \(C_t\).  Then every additive local Clifford intertwiner from
+\(\Psi_t\) to any \(\Psi_u\), after a tensor-factor permutation, is
+\(\tau\)-semilinear for a single \(\tau\in\mathrm{Gal}(\F_q/\F_p)\).
+\end{proposition}
+
+\begin{proof}
+Each of the four blocks is an additive conductor between \([6,3,4]_q\) MDS
+codes with cross-ratio field \(\F_q\).  By
+Proposition~\ref{prop:additive-conductor}, each nonzero block lies in one
+Galois sector.  Dualizing shows that the two diagonal blocks share their
+sector, and so do the two off-diagonal blocks.  A nonzero diagonal block
+together with a nonzero off-diagonal block would give
+\(C_t^\perp\sim\rho C_t\) for some \(\rho\).  The case \(\rho=1\) is
+excluded by \(G(t)\ne0\) and the conic criterion, and the case \(\rho\ne1\)
+by hypothesis.
+\end{proof}
+
+Both hypotheses are needed.  At \(t=2a+1\in\F_{49}=\F_7[a]/(a^2+6a+3)\), one
+has \(\F_7(t)=\F_{49}\) but \(E_{\mathrm{Frob}}(t)=0\).  There
+\(\Cond_{\F_7}(C_t,C_t)\cong M_2(\F_7)\), and most of the
+\(|\mathrm{GL}_2(7)|\) label symmetries are semilinear for no automorphism.
+At the points where \(C_t^\perp\sim\mathrm{Frob}(C_t)\) (four in \(\F_9\),
+twelve in \(\F_{49}\)), sector-mixing local Cliffords occur.
+Neither a complete extension-field local-Clifford nor local-unitary
+classification is claimed.
+#+end_src
+The exhaustive sweep over \(\mathcal U(\F_9)\), \(\mathcal U(\F_{25})\),
+\(\mathcal U(\F_{27})\) and \(\mathcal U(\F_{49})\) also shows that the second
+hypothesis is equivalent there to \(D_{\mathrm{Frob}}(t)\ne0\). The general
+equivalence is not proved (mystery ledger item 2). The manuscript should therefore
+state the hypothesis as diagonal inequivalence, as above, not as
+\(D_\sigma(t)\ne0\).
+
+The "Galois match of \(z\)" half of the old sentence is dropped from the
+"does not show" list only if a successor verifies the converse sketched in the
+report's ej section. Until then, keep the clause: "nor is a local Clifford
+constructed from a Galois match of \(z\)."
+
+* 4. Not proposed
+:PROPERTIES:
+:ID: org:01a21ae4-5899-71d8-8d29-0eef6d7de9c4
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+- No change to =thm:diagonal-isodual-transversal-group= or its prime hypothesis.
+- No novelty sentence. The ingredients (Galois decomposition, cross-ratio normal
+  forms) are standard, and no literature audit has been run.
+- Audit item (i).1's "direct sum of \(\sigma\)-semilinear lines" and its
+  \(\mathrm{GL}_d/\mathrm{Sp}_{2d}\) dichotomy are not to be transcribed. The first
+  has at most one summand, and the second omits the Hermitian branch.

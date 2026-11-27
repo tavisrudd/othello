@@ -1,0 +1,3681 @@
+{
+ "label_algebras": [
+  {
+   "algebra_size": 256,
+   "block_dims": {
+    "alpha": 2,
+    "beta": 2,
+    "delta": 2,
+    "gamma": 2
+   },
+   "enumerated": true,
+   "name": "hexacode_4",
+   "sector_mixing_symplectic_count": 12,
+   "semilinear_count_by_frob_power": {
+    "0": 3,
+    "1": 3
+   },
+   "symplectic_count": 18
+  },
+  {
+   "algebra_size": 64,
+   "block_dims": {
+    "alpha": 3,
+    "beta": 0,
+    "delta": 3,
+    "gamma": 0
+   },
+   "enumerated": true,
+   "name": "rand[6,3]_8",
+   "sector_mixing_symplectic_count": 0,
+   "semilinear_count_by_frob_power": {
+    "0": 7,
+    "1": 0,
+    "2": 0
+   },
+   "symplectic_count": 7
+  },
+  {
+   "algebra_size": 4096,
+   "block_dims": {
+    "alpha": 3,
+    "beta": 3,
+    "delta": 3,
+    "gamma": 3
+   },
+   "enumerated": true,
+   "name": "D*GRS[6,3]_8 (K=F_8)",
+   "sector_mixing_symplectic_count": 0,
+   "semilinear_count_by_frob_power": {
+    "0": 504,
+    "1": 0,
+    "2": 0
+   },
+   "symplectic_count": 504
+  },
+  {
+   "algebra_size": 6561,
+   "block_dims": {
+    "alpha": 2,
+    "beta": 2,
+    "delta": 2,
+    "gamma": 2
+   },
+   "enumerated": true,
+   "name": "D*GRS[4,2]_9 (K=F_9)",
+   "sector_mixing_symplectic_count": 0,
+   "semilinear_count_by_frob_power": {
+    "0": 720,
+    "1": 0
+   },
+   "symplectic_count": 720
+  },
+  {
+   "algebra_size": 6561,
+   "block_dims": {
+    "alpha": 2,
+    "beta": 2,
+    "delta": 2,
+    "gamma": 2
+   },
+   "enumerated": true,
+   "name": "pencil q=9 t=2*a f_t=2 f_KC=2",
+   "sector_mixing_symplectic_count": 80,
+   "semilinear_count_by_frob_power": {
+    "0": 8,
+    "1": 8
+   },
+   "symplectic_count": 96
+  },
+  {
+   "algebra_size": 625,
+   "block_dims": {
+    "alpha": 2,
+    "beta": 0,
+    "delta": 2,
+    "gamma": 0
+   },
+   "enumerated": true,
+   "name": "pencil q=25 t=2*a f_t=2 f_KC=2",
+   "sector_mixing_symplectic_count": 0,
+   "semilinear_count_by_frob_power": {
+    "0": 24,
+    "1": 0
+   },
+   "symplectic_count": 24
+  },
+  {
+   "algebra_size": 5764801,
+   "block_dims": {
+    "alpha": 4,
+    "beta": 0,
+    "delta": 4,
+    "gamma": 0
+   },
+   "enumerated": true,
+   "name": "pencil q=49 t=2 f_t=1 f_KC=1",
+   "sector_mixing_symplectic_count": 1920,
+   "semilinear_count_by_frob_power": {
+    "0": 48,
+    "1": 48
+   },
+   "symplectic_count": 2016
+  },
+  {
+   "algebra_size": 5764801,
+   "block_dims": {
+    "alpha": 2,
+    "beta": 2,
+    "delta": 2,
+    "gamma": 2
+   },
+   "enumerated": true,
+   "name": "pencil q=49 t=2*a f_t=2 f_KC=2",
+   "sector_mixing_symplectic_count": 2592,
+   "semilinear_count_by_frob_power": {
+    "0": 48,
+    "1": 48
+   },
+   "symplectic_count": 2688
+  },
+  {
+   "algebra_size": 5764801,
+   "block_dims": {
+    "alpha": 4,
+    "beta": 0,
+    "delta": 4,
+    "gamma": 0
+   },
+   "enumerated": true,
+   "name": "pencil q=49 t=2*a + 1 f_t=2 f_KC=1",
+   "sector_mixing_symplectic_count": 1920,
+   "semilinear_count_by_frob_power": {
+    "0": 48,
+    "1": 48
+   },
+   "symplectic_count": 2016
+  },
+  {
+   "algebra_size": 2401,
+   "block_dims": {
+    "alpha": 2,
+    "beta": 0,
+    "delta": 2,
+    "gamma": 0
+   },
+   "enumerated": true,
+   "name": "pencil q=49 t=2*a + 5 f_t=2 f_KC=2",
+   "sector_mixing_symplectic_count": 0,
+   "semilinear_count_by_frob_power": {
+    "0": 48,
+    "1": 0
+   },
+   "symplectic_count": 48
+  }
+ ],
+ "pairs": [
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "a",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a",
+     "a",
+     "1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "a",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a",
+     "a",
+     "1"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 6,
+   "name": "hexacode_4:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 4,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 3,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "a",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a",
+     "a",
+     "1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "a + 1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a + 1",
+     "1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a + 1",
+     "a + 1",
+     "1"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [
+    1
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 6,
+   "name": "hexacode_4:C->Cperp",
+   "nonzero_galois_sectors": [
+    1
+   ],
+   "p": 2,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 4,
+   "sigma_frob_power_on_KE": 1,
+   "support_checked": 3,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "a + 1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a + 1",
+     "1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a + 1",
+     "a + 1",
+     "1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "1",
+     "a",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a",
+     "a",
+     "1"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [
+    1
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 6,
+   "name": "hexacode_4:Cperp->C",
+   "nonzero_galois_sectors": [
+    1
+   ],
+   "p": 2,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 4,
+   "sigma_frob_power_on_KE": 1,
+   "support_checked": 3,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "a",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "a",
+     "a"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 2,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 4,
+   "name": "rand[4,2]_4:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 4,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 3,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "a",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "a + 1",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "a"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 2,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 4,
+   "name": "rand[4,2]_4:C->Cperp",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 4,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 3,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "1",
+     "a",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "a + 1",
+     "1",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "a",
+     "1",
+     "a + 1"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 2,
+   "matching_taus": [
+    1
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 5,
+   "name": "rand[5,2]_4:E->F",
+   "nonzero_galois_sectors": [
+    1
+   ],
+   "p": 2,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 4,
+   "sigma_frob_power_on_KE": 1,
+   "support_checked": 3,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "1",
+     "a",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "1",
+     "a",
+     "a + 1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 2,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 5,
+   "name": "rand[5,2]_4:E->E",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 4,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 3,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "1",
+     "a",
+     "1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "a + 1",
+     "1",
+     "a"
+    ]
+   ],
+   "dim_Fp_direct": 4,
+   "e": 2,
+   "f_KE": 1,
+   "f_KF": 1,
+   "k": 1,
+   "matching_taus": [
+    0,
+    1
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 4,
+   "name": "k=1 [4,1]_4:E->F",
+   "nonzero_galois_sectors": [
+    0,
+    1
+   ],
+   "p": 2,
+   "pred_closed_form": 4,
+   "pred_cross_ratio": 4,
+   "pred_galois_sectors": 4,
+   "q": 4,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 15,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a"
+    ]
+   ],
+   "dim_Fp_direct": 4,
+   "e": 2,
+   "f_KE": 1,
+   "f_KF": 1,
+   "k": 3,
+   "matching_taus": [
+    0,
+    1
+   ],
+   "modulus": "x^2 + x + 1",
+   "n": 4,
+   "name": "k=n-1 [4,3]_4:E->E",
+   "nonzero_galois_sectors": [
+    0,
+    1
+   ],
+   "p": 2,
+   "pred_closed_form": 4,
+   "pred_cross_ratio": 4,
+   "pred_galois_sectors": 4,
+   "q": 4,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 15,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "a + 1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2",
+     "a + 1",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "a + 1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2",
+     "a + 1",
+     "a"
+    ]
+   ],
+   "dim_Fp_direct": 3,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 3,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^3 + x + 1",
+   "n": 6,
+   "name": "rand[6,3]_8:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 3,
+   "pred_cross_ratio": 3,
+   "pred_galois_sectors": 3,
+   "q": 8,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 7,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "a + 1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2",
+     "a + 1",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "1",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + a + 1",
+     "a + 1",
+     "a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2 + a + 1",
+     "a^2 + a",
+     "a^2 + 1"
+    ]
+   ],
+   "dim_Fp_direct": 0,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 3,
+   "matching_taus": [],
+   "modulus": "x^3 + x + 1",
+   "n": 6,
+   "name": "rand[6,3]_8:C->Cperp",
+   "p": 2,
+   "pred_closed_form": 0,
+   "pred_cross_ratio": 0,
+   "pred_galois_sectors": 0,
+   "q": 8
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "a + 1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2",
+     "a + 1",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "a^2 + a",
+     "0",
+     "0",
+     "a^2 + 1",
+     "a",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2",
+     "a^2",
+     "a"
+    ],
+    [
+     "0",
+     "0",
+     "a^2 + a",
+     "a^2 + a",
+     "a",
+     "a^2"
+    ]
+   ],
+   "dim_Fp_direct": 3,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 3,
+   "matching_taus": [
+    1
+   ],
+   "modulus": "x^3 + x + 1",
+   "n": 6,
+   "name": "rand[6,3]_8:E->D*Frob(E)",
+   "nonzero_galois_sectors": [
+    1
+   ],
+   "p": 2,
+   "pred_closed_form": 3,
+   "pred_cross_ratio": 3,
+   "pred_galois_sectors": 3,
+   "q": 8,
+   "sigma_frob_power_on_KE": 1,
+   "support_checked": 7,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "a + 1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a",
+     "1",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2",
+     "a + 1",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "a^2 + a",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + a",
+     "a^2 + a",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2 + 1",
+     "a^2",
+     "a^2 + a"
+    ]
+   ],
+   "dim_Fp_direct": 0,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 3,
+   "matching_taus": [],
+   "modulus": "x^3 + x + 1",
+   "n": 6,
+   "name": "rand[6,3]_8:E->rand",
+   "p": 2,
+   "pred_closed_form": 0,
+   "pred_cross_ratio": 0,
+   "pred_galois_sectors": 0,
+   "q": 8
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "1",
+     "a^2",
+     "a^2"
+    ],
+    [
+     "0",
+     "1",
+     "a",
+     "a^2",
+     "a^2 + 1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "1",
+     "a^2",
+     "a^2"
+    ],
+    [
+     "0",
+     "1",
+     "a",
+     "a^2",
+     "a^2 + 1"
+    ]
+   ],
+   "dim_Fp_direct": 3,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 2,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^3 + x + 1",
+   "n": 5,
+   "name": "rand[5,2]_8 k=2:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 3,
+   "pred_cross_ratio": 3,
+   "pred_galois_sectors": 3,
+   "q": 8,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 7,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1",
+     "a^2 + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a + 1",
+     "a^2 + a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1",
+     "a^2 + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a + 1",
+     "a^2 + a"
+    ]
+   ],
+   "dim_Fp_direct": 3,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 3,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^3 + x + 1",
+   "n": 5,
+   "name": "rand[5,3]_8 k=n-2:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 3,
+   "pred_cross_ratio": 3,
+   "pred_galois_sectors": 3,
+   "q": 8,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 7,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "2*a + 1",
+     "0",
+     "2*a + 2",
+     "2*a"
+    ],
+    [
+     "0",
+     "a + 2",
+     "2*a + 2",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "2*a + 1",
+     "0",
+     "2*a + 2",
+     "2*a"
+    ],
+    [
+     "0",
+     "a + 2",
+     "2*a + 2",
+     "a"
+    ]
+   ],
+   "dim_Fp_direct": 4,
+   "e": 2,
+   "f_KE": 1,
+   "f_KF": 1,
+   "k": 2,
+   "matching_taus": [
+    0,
+    1
+   ],
+   "modulus": "x^2 + 2*x + 2",
+   "n": 4,
+   "name": "D*tetracode_3 in F_9:C->C",
+   "nonzero_galois_sectors": [
+    0,
+    1
+   ],
+   "p": 3,
+   "pred_closed_form": 4,
+   "pred_cross_ratio": 4,
+   "pred_galois_sectors": 4,
+   "q": 9,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 80,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "2*a + 1",
+     "0",
+     "2*a + 2",
+     "2*a"
+    ],
+    [
+     "0",
+     "a + 2",
+     "2*a + 2",
+     "a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "2*a",
+     "2*a + 2"
+    ],
+    [
+     "0",
+     "1",
+     "a",
+     "2*a + 2"
+    ]
+   ],
+   "dim_Fp_direct": 4,
+   "e": 2,
+   "f_KE": 1,
+   "f_KF": 1,
+   "k": 2,
+   "matching_taus": [
+    0,
+    1
+   ],
+   "modulus": "x^2 + 2*x + 2",
+   "n": 4,
+   "name": "D*tetracode_3 in F_9:C->Cperp",
+   "nonzero_galois_sectors": [
+    0,
+    1
+   ],
+   "p": 3,
+   "pred_closed_form": 4,
+   "pred_cross_ratio": 4,
+   "pred_galois_sectors": 4,
+   "q": 9,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 80,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "2*a",
+     "a + 2",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "2*a + 2",
+     "2",
+     "2*a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2*a",
+     "a",
+     "2*a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "2*a",
+     "a + 2",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "2*a + 2",
+     "2",
+     "2*a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2*a",
+     "a",
+     "2*a"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^2 + 2*x + 2",
+   "n": 6,
+   "name": "rand[6,3]_9:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 3,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 9,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 8,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "2*a",
+     "a + 2",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "2*a + 2",
+     "2",
+     "2*a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2*a",
+     "a",
+     "2*a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 2",
+     "2*a + 2",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a + 2",
+     "1",
+     "2*a + 2"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2",
+     "1",
+     "a + 1"
+    ]
+   ],
+   "dim_Fp_direct": 0,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [],
+   "modulus": "x^2 + 2*x + 2",
+   "n": 6,
+   "name": "rand[6,3]_9:C->Cperp",
+   "p": 3,
+   "pred_closed_form": 0,
+   "pred_cross_ratio": 0,
+   "pred_galois_sectors": 0,
+   "q": 9
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "1",
+     "2"
+    ],
+    [
+     "0",
+     "1",
+     "a + 2",
+     "2*a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "1",
+     "2"
+    ],
+    [
+     "0",
+     "1",
+     "2*a",
+     "a + 2"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 2,
+   "matching_taus": [
+    1
+   ],
+   "modulus": "x^2 + 2*x + 2",
+   "n": 4,
+   "name": "rand[4,2]_9:C->Frob(C)",
+   "nonzero_galois_sectors": [
+    1
+   ],
+   "p": 3,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 9,
+   "sigma_frob_power_on_KE": 1,
+   "support_checked": 8,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "a^2",
+     "0",
+     "0",
+     "a^3 + a^2 + 1",
+     "a",
+     "1"
+    ],
+    [
+     "0",
+     "a^3 + a^2 + a + 1",
+     "0",
+     "a^3",
+     "a^3 + a^2 + a",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3",
+     "a",
+     "a^2 + a + 1"
+    ]
+   ],
+   "GF": [
+    [
+     "a^2",
+     "0",
+     "0",
+     "a^3 + a^2 + 1",
+     "a",
+     "1"
+    ],
+    [
+     "0",
+     "a^3 + a^2 + a + 1",
+     "0",
+     "a^3",
+     "a^3 + a^2 + a",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3",
+     "a",
+     "a^2 + a + 1"
+    ]
+   ],
+   "dim_Fp_direct": 8,
+   "e": 4,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [
+    0,
+    2
+   ],
+   "modulus": "x^4 + x + 1",
+   "n": 6,
+   "name": "D*hexacode in F_16:C->C",
+   "nonzero_galois_sectors": [
+    0,
+    2
+   ],
+   "p": 2,
+   "pred_closed_form": 8,
+   "pred_cross_ratio": 8,
+   "pred_galois_sectors": 8,
+   "q": 16,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 255,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "a^2",
+     "0",
+     "0",
+     "a^3 + a^2 + 1",
+     "a",
+     "1"
+    ],
+    [
+     "0",
+     "a^3 + a^2 + a + 1",
+     "0",
+     "a^3",
+     "a^3 + a^2 + a",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3",
+     "a",
+     "a^2 + a + 1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "a",
+     "a^2"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^3 + a",
+     "a",
+     "a^3 + a^2 + a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3 + a^2 + a + 1",
+     "a^3 + 1",
+     "a^2 + a"
+    ]
+   ],
+   "dim_Fp_direct": 8,
+   "e": 4,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [
+    1,
+    3
+   ],
+   "modulus": "x^4 + x + 1",
+   "n": 6,
+   "name": "D*hexacode in F_16:C->Cperp",
+   "nonzero_galois_sectors": [
+    1,
+    3
+   ],
+   "p": 2,
+   "pred_closed_form": 8,
+   "pred_cross_ratio": 8,
+   "pred_galois_sectors": 8,
+   "q": 16,
+   "sigma_frob_power_on_KE": 1,
+   "support_checked": 255,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + a + 1",
+     "a",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + a + 1",
+     "a^2",
+     "a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3 + a^2",
+     "a^3",
+     "a^2 + 1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + a + 1",
+     "a",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + a + 1",
+     "a^2",
+     "a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3 + a^2",
+     "a^3",
+     "a^2 + 1"
+    ]
+   ],
+   "dim_Fp_direct": 4,
+   "e": 4,
+   "f_KE": 4,
+   "f_KF": 4,
+   "k": 3,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^4 + x + 1",
+   "n": 6,
+   "name": "rand[6,3]_16:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 2,
+   "pred_closed_form": 4,
+   "pred_cross_ratio": 4,
+   "pred_galois_sectors": 4,
+   "q": 16,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 15,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "a^2",
+     "0",
+     "0",
+     "a^3 + a^2 + 1",
+     "a",
+     "1"
+    ],
+    [
+     "0",
+     "a^3 + a^2 + a + 1",
+     "0",
+     "a^3",
+     "a^3 + a^2 + a",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3",
+     "a",
+     "a^2 + a + 1"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + a + 1",
+     "a",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + a + 1",
+     "a^2",
+     "a + 1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^3 + a^2",
+     "a^3",
+     "a^2 + 1"
+    ]
+   ],
+   "dim_Fp_direct": 0,
+   "e": 4,
+   "f_KE": 2,
+   "f_KF": 4,
+   "k": 3,
+   "matching_taus": [],
+   "modulus": "x^4 + x + 1",
+   "n": 6,
+   "name": "K mismatch hexacode->rand[6,3]_16",
+   "p": 2,
+   "pred_closed_form": 0,
+   "pred_cross_ratio": 0,
+   "pred_galois_sectors": 0,
+   "q": 16
+  },
+  {
+   "GE": [
+    [
+     "4*a + 1",
+     "3*a",
+     "2*a + 3",
+     "2*a",
+     "3*a + 4",
+     "0"
+    ],
+    [
+     "0",
+     "3*a",
+     "4*a + 1",
+     "a",
+     "2*a + 1",
+     "0"
+    ],
+    [
+     "0",
+     "3*a",
+     "3*a + 2",
+     "3*a",
+     "3*a + 4",
+     "4*a"
+    ]
+   ],
+   "GF": [
+    [
+     "4*a + 1",
+     "3*a",
+     "2*a + 3",
+     "2*a",
+     "3*a + 4",
+     "0"
+    ],
+    [
+     "0",
+     "3*a",
+     "4*a + 1",
+     "a",
+     "2*a + 1",
+     "0"
+    ],
+    [
+     "0",
+     "3*a",
+     "3*a + 2",
+     "3*a",
+     "3*a + 4",
+     "4*a"
+    ]
+   ],
+   "dim_Fp_direct": 4,
+   "e": 2,
+   "f_KE": 1,
+   "f_KF": 1,
+   "k": 3,
+   "matching_taus": [
+    0,
+    1
+   ],
+   "modulus": "x^2 + 4*x + 2",
+   "n": 6,
+   "name": "D*GRS[6,3]_5 in F_25:C->C",
+   "nonzero_galois_sectors": [
+    0,
+    1
+   ],
+   "p": 5,
+   "pred_closed_form": 4,
+   "pred_cross_ratio": 4,
+   "pred_galois_sectors": 4,
+   "q": 25,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 624,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "4*a + 1",
+     "3*a",
+     "2*a + 3",
+     "2*a",
+     "3*a + 4",
+     "0"
+    ],
+    [
+     "0",
+     "3*a",
+     "4*a + 1",
+     "a",
+     "2*a + 1",
+     "0"
+    ],
+    [
+     "0",
+     "3*a",
+     "3*a + 2",
+     "3*a",
+     "3*a + 4",
+     "4*a"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a + 1",
+     "4*a + 3",
+     "4*a + 4"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "3",
+     "4*a + 1",
+     "3"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "4*a + 4",
+     "4*a + 3",
+     "2*a + 2"
+    ]
+   ],
+   "dim_Fp_direct": 4,
+   "e": 2,
+   "f_KE": 1,
+   "f_KF": 1,
+   "k": 3,
+   "matching_taus": [
+    0,
+    1
+   ],
+   "modulus": "x^2 + 4*x + 2",
+   "n": 6,
+   "name": "D*GRS[6,3]_5 in F_25:C->Cperp",
+   "nonzero_galois_sectors": [
+    0,
+    1
+   ],
+   "p": 5,
+   "pred_closed_form": 4,
+   "pred_cross_ratio": 4,
+   "pred_galois_sectors": 4,
+   "q": 25,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 624,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "3",
+     "a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "4*a",
+     "3*a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2*a + 3",
+     "1",
+     "3*a + 2"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "3",
+     "a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "4*a",
+     "3*a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2*a + 3",
+     "1",
+     "3*a + 2"
+    ]
+   ],
+   "dim_Fp_direct": 2,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^2 + 4*x + 2",
+   "n": 6,
+   "name": "rand[6,3]_25:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 5,
+   "pred_closed_form": 2,
+   "pred_cross_ratio": 2,
+   "pred_galois_sectors": 2,
+   "q": 25,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 24,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "3",
+     "a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "4*a",
+     "3*a + 1",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2*a + 3",
+     "1",
+     "3*a + 2"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "3*a + 4",
+     "2*a + 1",
+     "a"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "3*a + 2",
+     "4*a + 3",
+     "4"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "2*a + 3",
+     "3",
+     "a + 3"
+    ]
+   ],
+   "dim_Fp_direct": 0,
+   "e": 2,
+   "f_KE": 2,
+   "f_KF": 2,
+   "k": 3,
+   "matching_taus": [],
+   "modulus": "x^2 + 4*x + 2",
+   "n": 6,
+   "name": "rand[6,3]_25:C->Cperp",
+   "p": 5,
+   "pred_closed_form": 0,
+   "pred_cross_ratio": 0,
+   "pred_galois_sectors": 0,
+   "q": 25
+  },
+  {
+   "GE": [
+    [
+     "a^2 + 1",
+     "0",
+     "a",
+     "a^2 + a + 1"
+    ],
+    [
+     "0",
+     "a^2 + a + 2",
+     "a",
+     "2*a^2 + 2*a + 2"
+    ]
+   ],
+   "GF": [
+    [
+     "a^2 + 1",
+     "0",
+     "a",
+     "a^2 + a + 1"
+    ],
+    [
+     "0",
+     "a^2 + a + 2",
+     "a",
+     "2*a^2 + 2*a + 2"
+    ]
+   ],
+   "dim_Fp_direct": 9,
+   "e": 3,
+   "f_KE": 1,
+   "f_KF": 1,
+   "k": 2,
+   "matching_taus": [
+    0,
+    1,
+    2
+   ],
+   "modulus": "x^3 + 2*x + 1",
+   "n": 4,
+   "name": "D*tetracode_3 in F_27:C->C",
+   "nonzero_galois_sectors": [
+    0,
+    1,
+    2
+   ],
+   "p": 3,
+   "pred_closed_form": 9,
+   "pred_cross_ratio": 9,
+   "pred_galois_sectors": 9,
+   "q": 27,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 4096,
+   "support_exhaustive": false
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + 2*a",
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + 2*a + 2",
+     "2*a^2 + 2*a",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2 + 2*a",
+     "2*a^2 + 1",
+     "a^2"
+    ]
+   ],
+   "GF": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + 2*a",
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + 2*a + 2",
+     "2*a^2 + 2*a",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2 + 2*a",
+     "2*a^2 + 1",
+     "a^2"
+    ]
+   ],
+   "dim_Fp_direct": 3,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 3,
+   "matching_taus": [
+    0
+   ],
+   "modulus": "x^3 + 2*x + 1",
+   "n": 6,
+   "name": "rand[6,3]_27:C->C",
+   "nonzero_galois_sectors": [
+    0
+   ],
+   "p": 3,
+   "pred_closed_form": 3,
+   "pred_cross_ratio": 3,
+   "pred_galois_sectors": 3,
+   "q": 27,
+   "sigma_frob_power_on_KE": 0,
+   "support_checked": 26,
+   "support_exhaustive": true
+  },
+  {
+   "GE": [
+    [
+     "1",
+     "0",
+     "0",
+     "a^2 + 2*a",
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "a^2 + 2*a + 2",
+     "2*a^2 + 2*a",
+     "a^2 + a"
+    ],
+    [
+     "0",
+     "0",
+     "1",
+     "a^2 + 2*a",
+     "2*a^2 + 1",
+     "a^2"
+    ]
+   ],
+   "GF": [
+    [
+     "2",
+     "0",
+     "0",
+     "a^2 + a + 2",
+     "2*a",
+     "a^2"
+    ],
+    [
+     "0",
+     "2*a^2 + 1",
+     "0",
+     "a^2 + 2",
+     "2",
+     "2*a"
+    ],
+    [
+     "0",
+     "0",
+     "2*a^2 + 2*a + 1",
+     "a^2 + a + 2",
+     "2*a^2 + a + 2",
+     "2*a^2 + a + 1"
+    ]
+   ],
+   "dim_Fp_direct": 3,
+   "e": 3,
+   "f_KE": 3,
+   "f_KF": 3,
+   "k": 3,
+   "matching_taus": [
+    2
+   ],
+   "modulus": "x^3 + 2*x + 1",
+   "n": 6,
+   "name": "rand[6,3]_27:C->Frob^2(C)",
+   "nonzero_galois_sectors": [
+    2
+   ],
+   "p": 3,
+   "pred_closed_form": 3,
+   "pred_cross_ratio": 3,
+   "pred_galois_sectors": 3,
+   "q": 27,
+   "sigma_frob_power_on_KE": 2,
+   "support_checked": 26,
+   "support_exhaustive": true
+  }
+ ],
+ "pencil_sweep": [
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 2*x + 2",
+   "q": 9,
+   "t": "2*a"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 2*x + 2",
+   "q": 9,
+   "t": "2*a + 1"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 2*x + 2",
+   "q": 9,
+   "t": "a"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 2*x + 2",
+   "q": 9,
+   "t": "a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "2*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "2*a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "2*a + 4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "3*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "3*a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "3*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "4*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "4*a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "4*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "4*a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "4*a + 4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 4*x + 2",
+   "q": 25,
+   "t": "a + 4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + 2*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + 2*a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + 2*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "2*a^2 + a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + 2*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + 2*a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + 2*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 3,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 3
+   },
+   "f_KC": 3,
+   "f_t": 3,
+   "f_y": 3,
+   "modulus": "x^3 + 2*x + 1",
+   "q": 27,
+   "t": "a^2 + a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": true,
+   "block_dims": {
+    "CC": 4,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 4
+   },
+   "f_KC": 1,
+   "f_t": 1,
+   "f_y": 1,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "2"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "2*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": true,
+   "block_dims": {
+    "CC": 4,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 4
+   },
+   "f_KC": 1,
+   "f_t": 2,
+   "f_y": 1,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "2*a + 1"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "2*a + 2"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "2*a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "2*a + 5"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "2*a + 6"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "3*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "3*a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "3*a + 2"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "3*a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "3*a + 4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "3*a + 5"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "3*a + 6"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": true,
+   "block_dims": {
+    "CC": 4,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 4
+   },
+   "f_KC": 1,
+   "f_t": 1,
+   "f_y": 1,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4*a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4*a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4*a + 4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4*a + 5"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "4*a + 6"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "5*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "5*a + 1"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "5*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": true,
+   "block_dims": {
+    "CC": 4,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 4
+   },
+   "f_KC": 1,
+   "f_t": 2,
+   "f_y": 1,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "5*a + 3"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "5*a + 4"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "5*a + 5"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": true,
+   "block_dims": {
+    "CC": 4,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 4
+   },
+   "f_KC": 1,
+   "f_t": 1,
+   "f_y": 1,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6*a"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6*a + 1"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6*a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6*a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": true,
+   "block_dims": {
+    "CC": 4,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 4
+   },
+   "f_KC": 1,
+   "f_t": 2,
+   "f_y": 1,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6*a + 4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6*a + 5"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "6*a + 6"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "a"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "a + 1"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "a + 2"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": true,
+   "block_dims": {
+    "CC": 4,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 4
+   },
+   "f_KC": 1,
+   "f_t": 2,
+   "f_y": 1,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "a + 3"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "a + 4"
+  },
+  {
+   "D_frob_zero": false,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 0,
+    "CpC": 0,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "a + 5"
+  },
+  {
+   "D_frob_zero": true,
+   "E_frob_zero": false,
+   "block_dims": {
+    "CC": 2,
+    "CCp": 2,
+    "CpC": 2,
+    "CpCp": 2
+   },
+   "f_KC": 2,
+   "f_t": 2,
+   "f_y": 2,
+   "modulus": "x^2 + 6*x + 3",
+   "q": 49,
+   "t": "a + 6"
+  }
+ ],
+ "pencil_symbolic": {
+  "N": [
+   [
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "1",
+    "(-1) * (t^2 - 3*t + 1)^-1 * (t^2 - t + 1)",
+    "(-1) * (t^2 - t + 1)^-1 * (t^2 - 3*t + 1)"
+   ],
+   [
+    "1",
+    "(-2) * t * (t^2 - 3*t + 1)^-1",
+    "(2) * t * (t^2 - t + 1)^-1"
+   ]
+  ],
+  "N_invariant_under_t_to_1_over_t": true,
+  "identity_y_eq_2_over_N22_minus_1": true
+ },
+ "sage_version": "10.9",
+ "schema": "c1224-additive-conductor/1",
+ "summary": {
+  "pairs_checked": 31,
+  "pencil_points": 87,
+  "pencil_points_D_frob_zero": 16,
+  "pencil_points_Ft_full_but_KC_proper": 4,
+  "pencil_points_KC_proper": 7,
+  "pencil_points_twisted_gale": 16
+ }
+}

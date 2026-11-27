@@ -1,0 +1,462 @@
+#+title: C1224 report — adversarial verification of additive MDS conductor rigidity
+#+date: 2026-11-26
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fb425c3ba76
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+
+*TRUE-with-corrections.* The three core claims (a) full support, (b) cross-ratio
+semilinearity, and (c) \(\sigma\)-semilinearity over \(K_E\) of item (i).1 in
+=notes/C1223/report--mds-css-transversal-groups.org= are true, and they extend to
+\(1\le k\le n-1\). They also sharpen to an exact dimension formula, proved below
+(Theorem 4). Two of the three claimed consequences need corrections, and the third
+is false as stated:
+
+1. Consequence 1 (\(K_C=\F_q\)) holds for each conductor block:
+   \(\Cond_{\F_p}(C,C)=\F_q\mathbf 1\), and \(\Cond_{\F_p}(C,C^\perp)\) is zero or a
+   single \(\sigma\)-line. The audit's "direct sum over \(\sigma\)" has at most one
+   nonzero summand, and that \(\sigma\) satisfies \(\sigma^2=1\). The sentence "no
+   nonsemilinear additive sectors exist at all" is *false* for the full label group
+   on the Hermitian branch. For the \([6,3,4]_4\) hexacode, 12 of the 18
+   fixed-coordinate trace-symplectic label symmetries are semilinear for no
+   automorphism of \(\F_4\). Off the Hermitian branch the claim is true and gives a
+   theorem the paper does not have: the additive group equals the \(\F_q\)-linear
+   group, \(T\) or \(\mathrm{SL}_2(q)\) (Proposition 7).
+2. Consequence 2 (\(K_C\subsetneq\F_q\)): \(\Cond_{\F_p}(C,C)\cong M_d(K_C)\) is true.
+   The group dichotomy \(\mathrm{GL}_d(K_C)\) versus \(\mathrm{Sp}_{2d}(K_C)\) is
+   *incomplete*. It misses the Hermitian sector, where \(\sigma\ne1\) on \(K_C\).
+   "Zero conductor" must also mean the additive conductor, not the paper's
+   \(\F_q\)-linear \(\Cond(C,C^\perp)\).
+3. Consequence 3 (pencil) is *false as stated*, for two independent reasons.
+   - The locus must be \(\F_p(y(t))=\F_q\) with \(y=(t-1)^2/t\), not
+     \(\F_p(t)=\F_q\). Counterexample: \(t=2a+1\in\F_{49}=\F_7[a]/(a^2+6a+3)\) has
+     \(\F_7(t)=\F_{49}\) but \(K_{C_t}=\F_7\), \(\Cond_{\F_7}(C_t,C_t)\cong M_2(\F_7)\),
+     and a label group of order \(2016=|\mathrm{GL}_2(7)|\), of which 1920 elements
+     are semilinear for no automorphism of \(\F_{49}\).
+   - Even on the correct locus, "an arbitrary additive local Clifford determines a
+     field automorphism" fails at the Hermitian–Gale points
+     (\(C_t^\perp\sim\rho(C_t)\), with \(\rho\) the involution). There are 4 such
+     points in \(\F_9\) and 12 in \(\F_{49}\), with 80 of 96 and 2592 of 2688 label
+     symmetries sector-mixing. The corrected closure is Proposition 10.
+
+* Conventions
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fb37dd37bf2
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+
+\(q=p^e\) and \(\Gamma=\mathrm{Gal}(\F_q/\F_p)\). For an \(\F_q\)-linear code \(E\le\F_q^n\)
+and \(\tau\in\Gamma\), \(\tau E=\{(\tau c_i)_i:c\in E\}\). \(E\sim F\) (diagonal
+equivalence) means \(F=s\star E\) for a full-support \(s\). \(\Cond(E,F)\) is the
+paper's \(\F_q\)-linear conductor. The additive conductor is
+\[
+ \Cond_{\F_p}(E,F)=\{\alpha=(\alpha_i)\in\End_{\F_p}(\F_q)^n:\alpha(E)\subseteq F\}.
+\]
+Throughout, \(E,F\) are linear \([n,k,n-k+1]_q\) MDS codes with \(1\le k\le n-1\)
+(the paper's Proposition =prop:diagonal-multiplier-line= range). Neither \(K_C\) nor
+\(\Cond_{\F_p}\) is defined in the paper. These definitions follow the audit.
+
+* Proofs
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fb22f856cfd
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+
+** Lemma 1 (Galois sectors)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fb1d46bb4ae
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Every \(\phi\in\End_{\F_p}(\F_q)\) is uniquely \(\sum_{\tau\in\Gamma}c_\tau\tau\) with
+\(c_\tau\in\F_q\): the maps \(c\tau\) are \(\F_q\)-independent by Dedekind–Artin, and
+the dimension count is \(e\cdot e=e^2\). Then
+\[
+ \Cond_{\F_p}(E,F)=\bigoplus_{\tau\in\Gamma}\Cond(\tau E,F)\,\tau,
+ \qquad \Cond(\tau E,F)\tau=\{x\mapsto s\star\tau(x)\}.
+\]
+/Proof./ Let \(a\) generate \(\F_q\) over \(\F_p\). Because \(E\) and \(F\) are
+\(\F_q\)-linear, \(\Cond_{\F_p}(E,F)\) is stable under \(R(\alpha)=\alpha\circ m_a\) and
+under \(L_c(\alpha)=m_c\circ\alpha\) for constants \(c\in\F_q\). On a sector,
+\((R-L_{\rho(a)})(s\tau)=(\tau(a)-\rho(a))s\tau\). So
+\(\prod_{\rho\ne\tau}(R-L_{\rho(a)})\) kills every sector except \(\tau\) and scales
+that sector by a nonzero constant, because the conjugates of \(a\) are distinct.
+Hence each sector component of a conductor element is a conductor element.
+Finally, \(s\tau\in\Cond_{\F_p}\) iff \(s\star\tau E\subseteq F\). ∎
+
+** Corollary 2
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fb01bde65f8
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+\(\dim_{\F_p}\Cond_{\F_p}(E,F)=e\cdot|\Gamma(E,F)|\), where \(\Gamma(E,F)=\{\tau:\tau E\sim F\}\).
+This follows from Lemma 1 and the paper's Proposition =prop:diagonal-multiplier-line=,
+applied to the MDS codes \(\tau E,F\): \(\dim\Cond(\tau E,F)\le1\), with equality iff
+\(\tau E\sim F\).
+
+** Lemma 3 (cross-ratio normal form)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fafae755004
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Write \(E\) systematically on \(I=\{1..k\}\) as \([I_k\mid A]\). MDS gives
+\(A\in(\F_q^\times)^{k\times(n-k)}\). Put \(N_{ij}=A_{ij}A_{11}/(A_{i1}A_{1j})\).
+1. \(E\sim F\iff N_E=N_F\). Diagonal scaling acts by \(A\mapsto D_I^{-1}AD_J\), and
+   \(N\) is the unique representative of this orbit whose first row and first column
+   are all ones.
+2. \(N_{\tau E}=\tau(N_E)\), because Gaussian elimination commutes with \(\tau\).
+3. Every labelled cross-ratio
+   \(\lambda(i_1,i_2;j_1,j_2)=A_{i_2j_1}A_{i_1j_2}/(A_{i_1j_1}A_{i_2j_2})\) is
+   scaling-invariant. It equals the same expression in \(N\), and
+   \(N_{ij}=\lambda(1,i;1,j)\). Hence \(K_E:=\F_p(\text{cross-ratios at }I)=\F_p(N_E)\),
+   and \(E\sim E_0\otimes\F_q\) with \(E_0=\mathrm{row}[I_k\mid N_E]\le K_E^n\).
+   For any other information set \(I'\), the systematic matrix of \(E_0\) lies over
+   \(K_E\), so the cross-ratios at \(I'\) lie in \(K_E\). By symmetry, \(K_E\) is
+   independent of \(I\). It is also the smallest field over which \(E\) is
+   diagonally equivalent to a code.
+4. \(\tau E\sim E\iff\tau|_{K_E}=1\), by items 1 and 2.
+5. \(K_{E^\perp}=K_E\). On the complementary set, \(E^\perp=\mathrm{row}[-A^{\mathsf T}\mid I]\),
+   and the cross-ratio expression is invariant under transposition and sign.
+6. For \(k\in\{1,n-1\}\) there are no cross-ratios, \(N\) is all ones, and \(K_E=\F_p\).
+
+** Theorem 4 (additive MDS conductor rigidity)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fae08067a66
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Let \(1\le k\le n-1\).
+1. *Full support.* Every nonzero \(\alpha\in\Cond_{\F_p}(E,F)\) has
+   \(\alpha_i\ne0\) for all \(i\). This is the audit's puncturing argument, checked
+   here. Let \(S=\supp\alpha\) with \(1\le w=|S|\le n-1\). Choose a \(k\)-set \(I\)
+   with \(|I\cap S|=\min(k,w)\) and choose \(i\in I\cap S\). Puncturing \(E\) to
+   \(I\) is bijective, so some \(c\in E\) has \(c|_{I\setminus i}=0\) and
+   \(c_i\notin\ker\alpha_i\). Then \(0\ne\alpha(c)\in F\), and
+   \(\supp\alpha(c)\subseteq S\setminus(I\setminus i)\), which has size
+   \(\max(1,w-k+1)\le n-k<d(F)\). The inequality uses \(w\le n-1\) and \(k\le n-1\).
+   This contradicts the minimum distance of \(F\).
+   /Caveat:/ full support does not make \(\alpha_i\) invertible. When
+   \(K_E\ne\F_q\), \(\Cond_{\F_p}(C,C)\cong M_d(K_E)\) contains singular nonzero
+   elements, so the linear statement \(s\star E=F\) has no additive analogue.
+2. *Exact dimension.* \(\Cond_{\F_p}(E,F)\ne0\) iff some \(\tau\) has
+   \(\tau(N_E)=N_F\). In that case \(K_E=K_F=:K\), because finite fields have a
+   unique subfield of each order. The restriction \(\sigma=\tau|_K\) is unique, and
+   \(\Gamma(E,F)=\tau\,\mathrm{Gal}(\F_q/K)=\{\tau':\tau'|_K=\sigma\}\). Hence
+   \[
+    \dim_{\F_p}\Cond_{\F_p}(E,F)\in\{0,\ e\,d\},\qquad d=[\F_q:K].
+   \]
+   /Proof:/ Corollary 2 together with Lemma 3, items 1, 2 and 4. If
+   \(|K_E|\ne|K_F|\), no \(\tau\) matches and the conductor is zero. This is the
+   "\(K_E\) vs \(K_F\) mismatch" edge case.
+3. *Semilinearity.* Every element is \(\sigma\)-semilinear over \(K\):
+   \(\alpha_i(xu)=\sigma(x)\alpha_i(u)\) for \(x\in K\). The same \(\sigma\) works at
+   every coordinate and for every element. \(K\) is the largest field with this
+   property: if every element is semilinear over \(L\), Dedekind independence forces
+   all \(\tau\in\Gamma(E,F)\) to agree on \(L\), so \(L\subseteq K\).
+   The audit's route also works. With systematic entries \(a_{ji}\) of \(E\) and
+   \(b_{ji}\) of \(F\) on \(I\), applying \(\alpha\) to \(u e^{(i)}\) gives
+   \(\alpha_j\circ m_{a_{ji}}=m_{b_{ji}}\circ\alpha_i\). Eliminating \(\alpha_{j_1}\)
+   and \(\alpha_{j_2}\) gives \(\alpha_{i_1}(\lambda u)=\lambda'\alpha_{i_1}(u)\), with
+   \(\lambda'\) the cross-ratio of \(F\) at the same labels. The set of \(x\) with
+   \(\alpha_i m_x=m_{x'}\alpha_i\) for some \(x'\) is a subfield, \(x\mapsto x'\) is a
+   field embedding, and the intertwining relation transports it unchanged to every
+   coordinate. This proves claims (b) and (c) of the audit, with \(\sigma\) global.
+4. *Normal form.* Write \(E=D_E(E_0\otimes\F_q)\) and \(F=D_F(F_0\otimes\F_q)\) with
+   \(E_0,F_0\le K^n\), and \(F_0=t\star\sigma(E_0)\) with \(t\in(K^\times)^n\). Then
+   \(\Cond_{\F_p}(E,F)=\{x\mapsto D_Ft\star\mu(D_E^{-1}x)\}\), where \(\mu\) runs over
+   the \(\sigma\)-semilinear \(K\)-maps of \(\F_q\), applied coordinatewise with the
+   same \(\mu\) at every coordinate. The inclusion "\(\supseteq\)" is checked
+   directly, and both sides have dimension \(ed\).
+
+** Corollary 5 (self-conductor)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fadec48c467
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+\(\Cond_{\F_p}(C,C)\cong\End_{K_C}(\F_q)\cong M_d(K_C)\) as algebras. If \(K_C=\F_q\),
+it equals \(\F_q\mathbf 1\) exactly.
+
+** Corollary 6 (code-to-dual: three types)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fac68ed445f
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+\(\Cond_{\F_p}(C,C^\perp)\) is either zero or the single sector set
+\(\{\tau:\tau|_K=\sigma\}\), and \(\sigma^2=1\). /Proof of \(\sigma^2=1\):/ if
+\(C^\perp=s\star\tau C\), dualizing gives
+\(C=s^{-1}\star\tau(C^\perp)=s^{-1}\tau(s)\star\tau^2C\), so \(\tau^2|_K=1\).
+This gives three types:
+- (Z) the additive conductor is zero;
+- (E) \(\sigma=1\): Euclidean, \(C\sim C^\perp\). This is the paper's nonzero case;
+- (H) \(\sigma\) is the involution of \(K\), which requires \([K:\F_p]\) even. Then
+  \(C^\perp\sim\tau C\) while \(\Cond(C,C^\perp)=0\). The hexacode is of type (H)
+  with \(K=\F_4\).
+
+** Additive label algebra
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fab968706a1
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+The block-preservation equations =eq:block-preservation= hold verbatim for
+\(\F_p\)-linear blocks. So the sitewise \(\F_p\)-linear label maps preserving \(L_C\)
+form the algebra \(\mathcal A^{\mathrm{add}}_C\) of the four additive conductors. Its
+trace-symplectic units are the fixed-coordinate additive Clifford label group
+\(G^{\mathrm{add}}_C\). Projection to one coordinate is injective, by full support.
+
+** Proposition 7 (no new additive symmetry off the Hermitian branch)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0faabc9978f0
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+If \(K_C=\F_q\) and \(C\) is of type (Z) or (E), then
+\(\mathcal A^{\mathrm{add}}_C=\mathcal A_C\), and \(G^{\mathrm{add}}_C\) is \(T\) or
+\(\mathrm{SL}_2(q)\) respectively.
+/Proof:/ By Corollaries 5 and 6 with \(d=1\) and \(\sigma=1\), every block is
+\(\F_q\)-linear. Let \(c\) be the change of an \(\F_q\)-bilinear form \(B\) under
+\(g\). An \(\F_q\)-linear \(g\) preserves \(\mathrm{tr}\circ B\) iff \(\mathrm{tr}(\lambda c)=0\)
+for all \(\lambda\), that is, iff \(g\) preserves \(B\). So the condition is determinant
+one at each coordinate, and the paper's Proposition =prop:two-endomorphism-algebras=
+applies. ∎
+
+** Proposition 8 (subfield branch, \(d=[\F_q:K_C]>1\))
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa990222267
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+In type (Z), \(G^{\mathrm{add}}_C\cong\mathrm{GL}_d(K_C)\). In type (E),
+\(G^{\mathrm{add}}_C\cong\mathrm{Sp}_{2d}(K_C)\).
+/Proof:/ The map \((x,z)\mapsto(D^{-1}x,Dz)\) is symplectic and sends \(L_C\) to
+\(L_{C_0\otimes\F_q}\), so assume \(C=C_0\otimes\F_q\).
+- (Z): the blocks are \((\mu,\nu)\), uniform across coordinates. The trace form forces
+  \(\nu=(\mu^\dagger)^{-1}\), where the \(\F_p\)-adjoint equals the
+  \(\mathrm{tr}_{\F_q/K}\)-adjoint and is \(K\)-linear.
+- (E): \(C_0^\perp=t\star C_0\) with \(t\in(K^\times)^n\), and
+  \(g_i=\Delta_ig\Delta_i^{-1}\) with \(\Delta_i=\mathrm{diag}(1,t_i)\) and
+  \(g\in\End_K(\F_q^2)\). For \(K\)-linear maps, preserving
+  \(\mathrm{tr}_{K/\F_p}(t_iB_K)\) is equivalent to preserving \(B_K\), where
+  \(B_K=\mathrm{tr}_{\F_q/K}(xz'-x'z)\).
+∎
+
+** Proposition 9 (pencil cross-ratio field)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa8825370c4
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+For \(t\in\mathcal U\) (odd \(q\)), \(K_{C_t}=\F_p(y(t))\), where \(y=(t-1)^2/t\).
+Equivalently, \(\F_p(y)=\F_q\) iff \(E_\sigma(t)\ne0\) for all \(\sigma\ne1\).
+/Proof:/ Over \(\mathbb Q(t)\), the normalized matrix of \(C_t\) on \(\{1,2,3\}\) has
+entries \(-\tfrac{y+1}{y-1}\), \(-\tfrac{y-1}{y+1}\), \(-\tfrac{2}{y-1}\) and
+\(\tfrac{2}{y+1}\), using \(t^2-t+1=t(y+1)\) and \(t^2-3t+1=t(y-1)\). The
+certificate's =pencil_symbolic= entry asserts the identity \(y=2/N_{22}-1\) and the
+invariance of \(N\) under \(t\mapsto1/t\). The denominators are \(\mathcal U\)-factors,
+so the identity specializes to every odd \(q\), and \(\mathrm{char}\ne2\) gives
+\(y\in K\). Finally, \(\sigma(y)=y\iff\sigma(t)\in\{t,t^{-1}\}\iff E_\sigma(t)=0\).
+The exhaustive sweep confirms \(K_{C_t}=\F_p(y)\) at all 87 points of \(\mathcal U\)
+over \(\F_9,\F_{25},\F_{27},\F_{49}\). ∎
+
+** Proposition 10 (corrected pencil closure)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa75f3ab990
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Let \(t\in\mathcal U\) with \(\F_p(y(t))=\F_q\), and let \(g\) be an additive local
+Clifford intertwiner \(\Psi_t\to\Psi_u\) after a tensor permutation \(\pi\).
+1. Each nonzero block is \(\F_q\)-semilinear for one \(\tau\).
+2. The two diagonal blocks share their \(\tau\), and so do the two off-diagonal blocks.
+3. A diagonal block and an off-diagonal block can both be nonzero only if \(C_t\) is
+   Hermitian–Gale (\(\Cond_{\F_p}(C_t,C_t^\perp)\ne0\)). Hence off that locus, \(g\)
+   is \(\tau\)-semilinear and determines \(\tau\).
+
+/Proof:/ Each block is an additive conductor from \(C_t\) or \(C_t^\perp\) to
+\(\pi C_u\) or \(\pi C_u^\perp\), and Theorem 4 applies with \(d=1\).
+- Two diagonal blocks with automorphisms \(\tau_1,\tau_4\): dualizing
+  \(\pi C_u=s\star\tau_1C_t\) and comparing with \(\pi C_u^\perp=s'\star\tau_4C_t^\perp\)
+  gives \(\tau_1^{-1}\tau_4\in\mathrm{Stab}(C_t^\perp)=1\).
+- A diagonal and an off-diagonal block: the same comparison gives
+  \(C_t^\perp\sim\tau_1^{-1}\tau_3C_t\). That automorphism is not the identity,
+  because \(G(t)\ne0\) means the arc is not on a conic, and the paper's conic
+  criterion then gives \(\Cond(C_t,C_t^\perp)=0\).
+∎
+On the sweep, the Hermitian–Gale points coincide exactly with
+\(D_{\mathrm{Frob}}(t)=0\) (16 of 16).
+
+* Exact computation
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa6bd8e33b3
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+
+** Bundle
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa54ea76e11
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+| file                       |  bytes | sha256                                                             |
+|----------------------------+--------+--------------------------------------------------------------------|
+| c1224_additive_conductor.py |  22695 | 68d249cbf3696795c2a6f8f55d795000d19174506a91758919242700abb7ee68 |
+| c1224_bruteforce_replay.py  |   2459 | 8d4314a7dcf600438f2fdc40408d0dd4e54de176f5a89753f321c8ad7b3bce48 |
+| c1224-certificate.json      |  51025 | 62a0aae29a5a5abd17469b62962640fb97b75a430716e181870991510a324824 |
+These hashes are also recorded in =notes/C1224/SHA256SUMS=.
+Fields are Sage's default =GF(p^e,'a')= with the moduli recorded in the certificate:
+\(x^2+x+1\), \(x^3+x+1\), \(x^2+2x+2\), \(x^4+x+1\), \(x^2+4x+2\), \(x^3+2x+1\) and
+\(x^2+6x+3\) for \(q=4,8,9,16,25,27,49\).
+
+** Replay
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa475c1d622
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+Run from the repository root (SageMath 10.9 via =nixpkgs#sage=; about 2 minutes,
+deterministic seeds recorded in the script):
+#+begin_src sh
+nix shell nixpkgs#sage -c sage -python notes/C1224/c1224_additive_conductor.py \
+    --check notes/C1224/c1224-certificate.json      # regenerates in a tmpdir, byte-compares
+python3 notes/C1224/c1224_bruteforce_replay.py notes/C1224/c1224-certificate.json
+(cd notes/C1224 && sha256sum -c SHA256SUMS)
+#+end_src
+
+** What it computes
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa320ad734c
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+- *31 code pairs* over \(\F_4,\F_8,\F_9,\F_{16},\F_{25},\F_{27}\). The cases are the
+  hexacode \([6,3,4]_4\) (\(C\to C\), \(C\to C^\perp\), \(C^\perp\to C\)); random MDS
+  codes of shapes \([4,2]\), \([5,2]\), \([5,3]\) and \([6,3]\); the edge cases
+  \(k=1\), \(k=n-1\), \(k=2\) and \(k=n-2\); Frobenius-twisted targets; a
+  \(K\)-mismatch pair; and subfield codes (tetracode\(\otimes\F_9\),
+  tetracode\(\otimes\F_{27}\), hexacode\(\otimes\F_{16}\), GRS\([6,3]_5\otimes\F_{25}\),
+  each with a random diagonal twist).
+  For each pair, \(\dim_{\F_p}\Cond_{\F_p}(E,F)\) is computed as the kernel of an
+  explicit \(\F_p\)-linear system in \(n e^2\) unknowns. The script asserts equality
+  with three predictions: (P1) the Schur-product Galois-sector sum
+  \(e\sum_\tau\dim(\tau E\star F^\perp)^\perp\); (P2) \(e\cdot\#\{\tau:\tau N_E=N_F\}\);
+  and (P3) the closed form \(0\) or \(e[\F_q:K]\).
+  It also asserts, on each kernel:
+  - full support, exhaustively when \(p^{\dim}\le4096\) and on 4096 seeded samples
+    otherwise (only tetracode\(\otimes\F_{27}\), with \(\dim=9\));
+  - one global \(\sigma\) on \(K_E\), and no semilinearity over a larger field;
+  - exactly \(e/[K:\F_p]\) nonzero Galois sectors;
+  - \(K_E\) is the same for every information set.
+  Selected results:
+  | case                         | \(K\)     | \(\dim_{\F_p}\) | sectors |
+  |------------------------------+-----------+----------------+---------|
+  | hexacode \(C\to C\)          | \(\F_4\)  |              2 | id      |
+  | hexacode \(C\to C^\perp\)    | \(\F_4\)  |              2 | Frob    |
+  | \(k=1\), \(k=n-1\) over \(\F_4\) | \(\F_2\) |          4 | both    |
+  | tetracode\(\otimes\F_9\)     | \(\F_3\)  |              4 | both    |
+  | hexacode\(\otimes\F_{16}\) \(C\to C^\perp\) | \(\F_4\) | 8 | \(\phi,\phi^3\) |
+  | GRS\(_5\otimes\F_{25}\) \(C\to C^\perp\) | \(\F_5\) | 4 | both  |
+  | tetracode\(\otimes\F_{27}\)  | \(\F_3\)  |              9 | all 3   |
+  | hexacode\(\to\)rand\([6,3]_{16}\) | \(\F_4\) vs \(\F_{16}\) | 0 | — |
+- *Label groups:* the whole fixed-coordinate additive label algebra is enumerated, and
+  its trace-symplectic elements are counted and classified (semilinear for some
+  \(\tau\), or sector-mixing):
+  | code                                     | type   | \(\lvert G\rvert\) | mixing | identification              |
+  |------------------------------------------+--------+------------+--------+-----------------------------|
+  | rand\([6,3]_8\)                          | Z      |          7 |      0 | \(T\), \(q-1\)              |
+  | pencil \(\F_{25}\), \(t=2a\)             | Z      |         24 |      0 | \(T\)                       |
+  | pencil \(\F_{49}\), \(t=2a+5\)           | Z      |         48 |      0 | \(T\)                       |
+  | GRS\([6,3]_8\), \(K=\F_8\)               | E      |        504 |      0 | \(\mathrm{SL}_2(8)\)        |
+  | GRS\([4,2]_9\), \(K=\F_9\)               | E      |        720 |      0 | \(\mathrm{SL}_2(9)\)        |
+  | pencil \(\F_{49}\), \(t=2\) (\(K=\F_7\)) | Z, d=2 |       2016 |   1920 | \(\mathrm{GL}_2(7)\)        |
+  | pencil \(\F_{49}\), \(t=2a+1\) (\(K=\F_7\)) | Z, d=2 |    2016 |   1920 | \(\mathrm{GL}_2(7)\)        |
+  | hexacode \([6,3,4]_4\)                   | H      |         18 |     12 | order \(=\lvert\mathrm{GU}_2(2)\rvert\) |
+  | pencil \(\F_9\), \(t=2a\)                | H      |         96 |     80 | order \(=\lvert\mathrm{GU}_2(3)\rvert\) |
+  | pencil \(\F_{49}\), \(t=2a\)             | H      |       2688 |   2592 | order \(=\lvert\mathrm{GU}_2(7)\rvert\) |
+- *Pencil sweep:* all 87 points \(t\in\mathcal U\) over \(\F_9,\F_{25},\F_{27},\F_{49}\).
+  For each point the script records the degrees of \(\F_p(t)\), \(\F_p(y)\) and
+  \(K_{C_t}\), all four block dimensions, and the vanishing of
+  \(D_{\mathrm{Frob}}(t)\) and \(E_{\mathrm{Frob}}(t)\). It asserts
+  \(K_{C_t}=\F_p(y)\) and diagonal blocks of dimension \(e[\F_q:K]\). Counts: 7 points
+  have \(K\) proper, 4 of those with \(\F_p(t)=\F_q\) (all in \(\F_{49}\)); 16 points
+  are Hermitian–Gale (4 in \(\F_9\), 12 in \(\F_{49}\), none in \(\F_{25}\) or
+  \(\F_{27}\)); and Hermitian–Gale coincides with \(D_{\mathrm{Frob}}=0\) on all 87.
+
+** Independent replay and trust boundary
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa2d0d91b3f
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+=c1224_bruteforce_replay.py= imports nothing from Sage and shares no code with the
+main script. It re-implements \(\F_4\) arithmetic, enumerates all \(16^n\) tuples
+\(\alpha\) for the six \(\F_4\) pairs with \(n\le5\), and confirms the solution count
+\(2^{\dim}\) and full support. The other pairs rest on the Sage kernel computation,
+cross-checked against two other algorithms (P1, P2) that use Schur products and
+normal forms rather than the \(\F_p\) system.
+The certificate certifies exact dimensions, sector structure and group orders for
+the listed codes only. It does not certify the group *isomorphism types* (only orders
+are matched), the type (E) subfield group \(\mathrm{Sp}_{2d}(K)\) (too large to
+enumerate, \(5^{16}\); proof only), or any statement beyond the searched fields.
+
+* Edge cases (as requested)
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa1a5d370ef
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+- \(k=2\), \(k=n-2\): no special behaviour; checked \([4,2]\), \([5,2]_8\), \([5,3]_8\).
+- \(k=1\), \(k=n-1\): the audit's \(2\le k\le n-2\) is needed only for (b) and (c) to
+  be non-vacuous. Theorem 4 holds with \(K_E=\F_p\) and \(\dim=e^2\) (brute-forced).
+- \(p=2\): no issue. Over \(\F_{2^e}\) with \(e\) prime (for example \(\F_4,\F_8\)),
+  every MDS code with \(2\le k\le n-2\) has \(K_E=\F_q\), because a cross-ratio is
+  never \(0\) or \(1\).
+- \(K_E\ne K_F\): the conductor is zero. Isomorphic subfields of \(\F_q\) are equal.
+- Uniqueness and globality of \(\sigma\): unique for the pair \((E,F)\), and the same
+  for every coordinate and every element (Theorem 4, item 3).
+- Generic \(K_C=\F_q\): \(\Cond_{\F_p}(C,C)=\F_q\mathbf1\) exactly. It is
+  \(e\)-dimensional over \(\F_p\) in every \(K=\F_q\) case checked.
+- Puncturing step: correct as written. The bound \(\max(1,w-k+1)\le n-k\) uses
+  \(w\le n-1\). The only slip is the implicit suggestion that \(\alpha\) restricts to
+  a bijection \(E\to F\), which fails when \(d>1\).
+
+* ej + tt closeout
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0fa09996d941
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+- *Free upgrade (done):* Lemma 1 gives a three-line proof of the dimension formula
+  that does not need the cross-ratio intertwining computation. Theorem 4, items 2–4,
+  are strictly stronger than the audit's claims.
+- *Free upgrade (done):* Proposition 7 closes the paper's extension-field open
+  sentence for every code with \(K_C=\F_q\) that is not Hermitian-isodual. The
+  label-level additive Clifford group is then exactly the \(\F_q\)-linear one.
+- *Cheap and not done (successor scope):* the other half of the paper's sentence at
+  =13-pencil-calculations.tex:176= ("construct a local Clifford from a Galois match
+  of \(z\)") appears immediate. \(z\) has \(\F_p\)-coefficients, so
+  \(z(u)=\tau z(t)=z(\tau t)\). The odd-field projective quotient then gives
+  \(C_u\sim_{\mathrm{mon}}C_{\tau t}\), and the Frobenius basis permutation sends
+  \(\Psi_t\) to \(\Psi_{\tau t}\). Combined with Proposition 10 and holonomy
+  recovery over \(\F_q\), it would plausibly give
+  \(\Psi_t\sim_{\LC}\Psi_u\iff z(u)\in\Gamma z(t)\) on the corrected locus. That
+  needs a check that the holonomy recovery proof uses primality only through
+  linearity of local Cliffords. Not verified here.
+- *tt question:* is the twisted (Hermitian) branch the generic extension-field
+  phenomenon? No. It requires \(\sigma^2=1\), so it cannot occur for odd \(e\). This
+  matches \(\F_{27}\): no Hermitian–Gale points.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a21ae4-5866-7499-b2fb-0f9f64b4777c
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+| # | feature                                                                       | status                                                                                                   |
+|---+-------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------|
+| 1 | Type (H) label groups have orders \(\lvert\mathrm{GU}_2(\sqrt q)\rvert\) (\(q=4,9,49\)) | open: identification unproved. The witness ratios \(s_i/s_j\) may matter when they span more than \(\F_{\sqrt q}\). Owner: successor to audit (ii).1 |
+| 2 | On the sweep, Hermitian–Gale \(\iff D_{\mathrm{Frob}}(t)=0\)                  | open in general: the paper proves only that \(D_\sigma=0\) gives one specific witness. The converse needs uniqueness of that witness line. Owner: pencil successor |
+| 3 | No Hermitian–Gale points in \(\mathcal U(\F_{25})\), but some in \(\F_9\) and \(\F_{49}\) | unexplained. The roots of \(D_{\mathrm{Frob}}\) may fall on excluded factors for \(p=5\). Low priority, searched domain = these fields |
+| 4 | Semilinear elements in type (H) number exactly \(2(q-1)\)                     | settled: the torus \(T\) plus one antidiagonal coset                                                    |
+| 5 | Audit's "direct sum over \(\sigma\)"                                          | settled: at most one summand (Corollary 6)                                                               |
+| 6 | Does \(K_E\) depend on the information set?                                   | settled: no (Lemma 3, item 3, and checked at all information sets)                                       |
+
+* Scope notes
+:PROPERTIES:
+:ID: org:01a21ae4-5865-752f-b2c8-614f32fbc664
+:ADDED: [2026-11-26 Thu 19:45]
+:END:
+- No edits under =papers/=. The paper's exactness step (imported product-unitary
+  rigidity) over prime powers is outside this card.
+- No literature audit was run. Lemma 1 (Galois decomposition) and Lemma 3
+  (projective invariants of arcs) are standard. Any manuscript sentence must not
+  claim novelty without a check under =notes/literature-audit-conventions.md=.
+- Discovery track: nothing incidental to log. Every observation above was
+  in-scope for this verification.
