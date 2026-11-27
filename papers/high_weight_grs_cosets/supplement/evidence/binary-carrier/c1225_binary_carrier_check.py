@@ -10,9 +10,9 @@ Point labels: affine t in F_q is the integer t (polynomial basis), infinity is l
 
 d_S(f) = least |T|, T subset S, with f in span nu(T).
 
-Usage:
-  uv run --no-project --with numpy==2.5.4 python notes/C1225/c1225_binary_carrier_check.py OUT.json
-  ... --check notes/C1225/c1225-binary-carrier-certificate.json   (regenerate + byte compare)
+Usage (from supplement/evidence/binary-carrier):
+  uv run --no-project --with numpy==2.5.4 python c1225_binary_carrier_check.py OUT.json
+  ... --check c1225-binary-carrier-certificate.json   (regenerate + byte compare)
 """
 
 import hashlib

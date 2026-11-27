@@ -99,6 +99,15 @@
       "source": "sections/04-redundancy-five.tex",
       "status": "The tame Riemann--Hurwitz budget is a structure field, and the sharper characteristic-two budget is a hypothesis of the last two theorems; the twelve-point and six-point bounds on a split-free fibre square are kernel checked."
     },
+    "lem:rank-two-strata": {
+      "coverage": "absent",
+      "lean": [],
+      "source": "sections/03-dictionary.tex",
+      "status": "Characteristic-free manuscript proof: a quadric in the left kernel of the second catalecticant, coprime quadrics generating degree at least three, and the Hankel pairing give the four rational strata of P_r and W_f = Q Sym^{r-4} off the curve.",
+      "uses": [
+        "lem:hankel"
+      ]
+    },
     "lem:s3": {
       "coverage": "fragment",
       "imports": [
@@ -165,7 +174,10 @@
       "coverage": "absent",
       "lean": [],
       "source": "sections/07-recursive-carriers.tex",
-      "status": "Elementary uniform rank-two count and stabilizer calculation. The established full-support family/count boundary is cited in the proof; no Lean declaration carries the orbit classification."
+      "status": "Elementary uniform rank-two count and stabilizer calculation from lem:rank-two-strata; the full-support agreement with ZWK2020 is cited for comparison only; no Lean declaration carries the orbit classification.",
+      "uses": [
+        "lem:rank-two-strata"
+      ]
     },
     "prop:r5-bridge": {
       "coverage": "fragment",
@@ -363,8 +375,7 @@
       "coverage": "absent",
       "imports": [
         "duer",
-        "seroussi-roth",
-        "zwk-full-support-rank-two"
+        "seroussi-roth"
       ],
       "lean": [],
       "proves": [
@@ -375,7 +386,8 @@
       "uses": [
         "thm:simultaneous-marker-escape",
         "prop:trapped-row-space",
-        "prop:binary-carrier-support"
+        "prop:binary-carrier-support",
+        "lem:rank-two-strata"
       ]
     },
     "thm:polar-construction": {

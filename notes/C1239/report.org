@@ -142,3 +142,55 @@ notes/export-and-mirror-conventions.md.
 3. Characteristic-two P_r strata (C1225 item 5): inherited, not re-verified;
    for the referee read.
 No new mystery arose in the landing.
+
+* Referee revision
+
+Source: notes/C1239/cold-read-referee.md (cold read, minor revision).  Each
+item was re-verified before editing.
+
+| Referee item                                  | Outcome   | Where / reason |
+|-----------------------------------------------+-----------+----------------|
+| Major 1a: ZWK2020 scope "in every char."      | confirmed, fixed | ZWK Thms I.4--I.6 (arXiv:1901.05445, cache sha256 5c2b9e25...) assume 2<=k<=q-3 (4<=r<=q-1) and rho(PRS(k))=q-k, impose no characteristic hypothesis, and are full-support statements.  The import is replaced, as the referee suggested, by the paper's own argument: new lem:rank-two-strata gives W_f = Q Sym^{r-4} at tangent / conjugate-secant points; padding + lem:hankel gives d_{P^1} >= r-1; SR86 Thm 1 / Cor 1 + Dür give <= r-1.  ZWK now cited for comparison only; \imports zwk-full-support-rank-two removed from thm:main and its registry entry deleted (the gate refuses unwired entries). |
+| Major 1b: P_r = sigma_2, four strata, all p   | confirmed, fixed | New lem:rank-two-strata (sec:dictionary), char-free proof: left-kernel quadric Q of C^{(2)}_f <=> f in l_Q=(Q Sym^{r-3})^perp; l_Q is the secant/tangent line by the Hankel pairing; coprime quadrics generate degree >= 3 (n>=4) so Q is unique off the curve; rank H_f = 2 and W_f = Q Sym^{r-4}; rational types split / square / irreducible give the four disjoint strata with counts.  Used in thm:main proof, intro, and prop:persistent-count-orbits proof (which also cited ZWK). |
+| Major 2 / item 3: "for every deleted set"     | confirmed, fixed | 01-introduction (+ F_8 counterexample sentence), 02-results-map; also README.md and theorem-map.md carried the same phrase. 11-provenance-boundary already qualified ("Above the threshold"), left. |
+| 3.3 / minor 3: prop:r6-nucleus                | confirmed, fixed | Borel-fixes-e_3 computation displayed; maximality via 2-transitivity; swap moves e_3 to e_2; lower-unipotent display e_3 + b e_2; "exactly when" replaced by the implication (B != 0 forced) and the witness t^4+t for even m; C=0 case restated as a triple root at infinity. |
+| Minor 1: Theorem 5.4 name; "Thus"             | confirmed, fixed | \ref{thm:simultaneous-marker-escape}; "By definition". |
+| Minor 2: which columns give the minor         | confirmed, fixed | rows displayed; cols 1--3 det -a^3, cols 2--4 det -b^3; r=7 cols 2--4. |
+| Minor 4: SR k=3 exception                     | confirmed, fixed | stated in prop:binary-carrier-support (a). |
+| Minor 5: abstract "interior points of"        | confirmed, fixed | also dropped the opaque "Artifacts record small-field and trust boundaries" (exposition comment); 191/200 words. |
+| Minor 6: F_8 remark necessity vs sharpness    | confirmed, fixed | remark now says necessity, not sharpness; records q=16 hitting numbers tau=7 (r=6), 8 (r=7) from Certificate BC (exact_hitting_number_tau) vs s<=3 covered by (b). |
+| Minor 7: eps in Table 2.1 cells               | confirmed, fixed | +eps_{r,q} in both weight-(r-1) count cells; caption defines it. |
+| Minor 8: nu on t and on linear forms          | confirmed, fixed | dictionary now states [u:v] <-> vX-uY, nu(lambda)=(ux+vy)^{[r-1]}, <nu(lambda),g>=g(u,v). |
+| Minor 9: script docstring notes/C1225 paths   | confirmed, fixed | usage lines point at the supplement directory; certificate unchanged (065e069e...); SHA256SUMS, EVIDENCE-MANIFEST.json, EVIDENCE-ROWS.md regenerated (package_evidence_bundle.py --write). |
+| Minor 10: 07 cross-ref for deleted support    | confirmed, fixed | 07-recursive-carriers now cites prop:binary-carrier-support. |
+| Exposition: Section 9 / 07 R11 closures       | confirmed, fixed | named as the supplement's R11 binary-quotient, F_27-sweep, characteristic-seven certificates (REPRODUCING.md rows). |
+| Exposition: source-file numbering             | rejected  | invisible to readers; renaming churns the claim map, lint lists, and mirror history for no mathematical gain. |
+| Exposition: "Lucas carrier" in plain words    | rejected  | already glossed at first use (intro, adjacent zeros of Pascal row r-2, with explicit coordinates in thm:main). |
+| Exposition: labelled steps in thm:main proof  | not done  | optional; proof paragraphs already separate carrier, s=0, s>0 and count stages. |
+
+Certificate BC after the docstring change (no change to the certificate):
+
+| file                                  | bytes | sha256                                                           |
+|---------------------------------------+-------+------------------------------------------------------------------|
+| c1225_binary_carrier_check.py         | 19581 | a43441fda543d26dbb8147201fb9fe2a82574cba282c7c50bfa76130b197147d |
+| c1225-binary-carrier-certificate.json |  7504 | 065e069e1efe8b010be7ef0267812faf22373b3eff21586059721281817437af |
+
+Replay rerun in this revision: CHECK OK 065e069e... (~8 s).  The supplement
+copy of the script now differs from notes/C1225/c1225_binary_carrier_check.py
+in the three docstring usage lines only (notes/C1225 is foreign, not edited).
+
+Annotation layer: new label lem:rank-two-strata (LEAN-STATEMENTS.md row, no
+direct declaration -> absent; LINKS uses lem:hankel); thm:main \uses it;
+prop:persistent-count-orbits \uses it; supplement/verify.py label gate 53 -> 54;
+claim-map.json --update.
+
+Validation: make check and make tit-check exit 0 with clean logs (TIT 35
+pages); check_annotations "verified 54"; check_abstract 191/200;
+package_evidence_bundle.py --check 96 artifacts; check_formal_scope,
+classification hashes, classification records, R6 table, release-manifest
+rows (refreshed with --write-local-manifest) pass.  supplement/verify.py still
+stops at package_software.py --check (stale companion-software manifest,
+owned by C1243).
+
+Mystery ledger update: item 3 (characteristic-two P_r strata, inherited) is
+settled by lem:rank-two-strata in every characteristic.  Items 1--2 unchanged.

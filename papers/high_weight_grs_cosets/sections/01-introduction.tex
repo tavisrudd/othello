@@ -26,8 +26,8 @@ row \(r-2\) determine this maximal Lucas carrier.
 \begin{theorem}[High-weight cosets]
 \label{thm:main}%
 \coverage{absent}%
-\uses{thm:simultaneous-marker-escape,prop:trapped-row-space,prop:binary-carrier-support}%
-\imports{duer,seroussi-roth,zwk-full-support-rank-two}%
+\uses{thm:simultaneous-marker-escape,prop:trapped-row-space,prop:binary-carrier-support,lem:rank-two-strata}%
+\imports{duer,seroussi-roth}%
 \proves{main-fixed-level-classification-package}%
 Let \(r\geq6\), let \(A\subseteq\PP^1(\F_q)\) have size \(s\), let
 \(p=\operatorname{char}\F_q\), and assume \(r\leq q+1-s\).  Put
@@ -85,16 +85,19 @@ The corresponding numbers of nonzero cosets are \((q-1)N_r\) and
 \end{theorem}
 
 Geometrically, \(\cP_r\) is the second secant variety of
-\(\NRC_{r-1}\).  Its \(\F_q\)-points comprise the curve itself and the
-rational-secant, tangent, and conjugate-secant strata.
+\(\NRC_{r-1}\) in every characteristic.  Its \(\F_q\)-points comprise the
+curve itself and the rational-secant, tangent, and conjugate-secant strata
+(Lemma~\ref{lem:rank-two-strata}).
 
 Here \(Q^*_{r,s}=6(r+s)+O(\sqrt{r+s})\).  The classification has no
 characteristic hypothesis.  In the two binary cases \(r\in\{6,7\}\) the
 carrier contributes one nucleus orbit, respectively one central nucleus
 point, to the weight-\((r-1)\) shell exactly when \(q=2^m\) with \(m\) odd,
-for every deleted set (Proposition~\ref{prop:binary-carrier-support}); for
-full support, Theorems~\ref{thm:r6} and~\ref{thm:r7} settle this over every
-prime power \(q\geq7\).  The carrier is therefore an arithmetic phenomenon
+for every deleted set in the range of Theorem~\ref{thm:main}
+(Proposition~\ref{prop:binary-carrier-support}).  Below that range the
+carrier can have weight \(r\), as it does over \(\F_8\).  For full support,
+Theorems~\ref{thm:r6} and~\ref{thm:r7} settle the carrier over every prime
+power \(q\geq7\).  The carrier is therefore an arithmetic phenomenon
 of the binary fields, not a limitation of the method.  The Lucas carrier \(\cM^{\max}_{r,p}\) is nonempty for many other
 pairs \((r,p)\) and is a genuine component of the recursively contained
 carrier of Theorem~\ref{prop:recursive-component-selection}, but a

@@ -28,7 +28,8 @@ q ≥ 6(r+s) − 16 + floor(2 sqrt(6(r+s) − 18)).
 
 The complete shell classification holds in every characteristic. At binary
 redundancies six and seven an explicit Lucas carrier joins the weight-`r−1`
-shell exactly when `q` is an odd power of two, for every deleted set.
+shell exactly when `q` is an odd power of two, for every deleted set in the
+classification range (over `F_8`, below that range, it can have weight `r`).
 
 The support may therefore be the full projective line or may have any
 prescribed finite set of points deleted; the answer depends on the size of the

@@ -48,8 +48,8 @@ undo the completed Version 1 publication record.
 | Source archive SHA-256 | computed from the immutable export archive |
 | Source archive bytes | computed from the immutable export archive |
 | PDF artifact | `high-weight-grs-cosets.pdf` |
-| Local built PDF SHA-256 | `f2056687ba0667a30717d51e8fb5d1f1a2a4d20b2eacc4c518dfd1d1e190c3b7` |
-| Local built PDF bytes | `351811` |
+| Local built PDF SHA-256 | `6ad79a32f4c943a8c6de122f509f722e4da4f0700e4cca8b90fb88a59e17aa45` |
+| Local built PDF bytes | `363083` |
 | PDF SHA-256 | computed from the immutable export build |
 | PDF bytes | computed from the immutable export build |
 | Toolchain lock | `supplement/toolchain/`; five pinned files with hashes below |
@@ -65,10 +65,10 @@ record SHA-256 plus exact byte count.
 
 | Manifest object | SHA-256 | Bytes |
 |---|---|---:|
-| `EVIDENCE-MANIFEST.json` | `efefb4c84197d48f89987acc44f40bff3e2409ade0aa9d8f35b6f961a1d0baea` | 29177 |
-| `EVIDENCE-ROWS.md` | `df4c3285ef9358dedf0fb30b98d206bd0cac55a53c5f835eba60ddceb723c8ab` | 19496 |
+| `EVIDENCE-MANIFEST.json` | `eab64d90ed65018107d475ef53e2e8bd9671daccda423666a6eee1f9c2f32dbe` | 29177 |
+| `EVIDENCE-ROWS.md` | `57ecd439390960962e57037901bb3dba0c796e288627c27a74e6a9ae2a498021` | 19496 |
 | `package_evidence_bundle.py` | `7a344a93e1a41a9d2ffe6c57106ab0330f15afad2526e4e03592e2d8dab1bbeb` | 18488 |
-| `verify.py` | `240e2e148485a28087b4498568fd402e115f92fd7d9e025f14ba5867fd795310` | 16520 |
+| `verify.py` | `3aa8b3ae0baf178e4cad97a9fea3138c849d6601bdbaf2d2048ef91120f64110` | 16520 |
 | `build_r6_paper_table.py` | `b46a30752ea17d85093e6181d50ca8dbd6f12386416aedc3e8509406a2060f98` | 3878 |
 | `package_software.py` | `f01c53a315c95ecafc96b4fb2402616cbb67322fd0ecd3adb512b16b60f7b8ef` | 2057 |
 | `SOFTWARE-MANIFEST.json` | `48f879f564a497916d79e6e9836da1fb585d6712ce69a7b528c866406bfe335b` | 4583 |

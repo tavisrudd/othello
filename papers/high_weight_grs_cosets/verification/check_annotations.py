@@ -99,11 +99,14 @@ LINKS: dict[str, dict[str, list[str]]] = {
             "thm:simultaneous-marker-escape",
             "prop:trapped-row-space",
             "prop:binary-carrier-support",
+            "lem:rank-two-strata",
         ],
-        "imports": ["duer", "seroussi-roth", "zwk-full-support-rank-two"],
+        "imports": ["duer", "seroussi-roth"],
         "proves": ["main-fixed-level-classification-package"],
     },
     "thm:spine": {"uses": ["thm:r6", "thm:r7"]},
+    "lem:rank-two-strata": {"uses": ["lem:hankel"]},
+    "prop:persistent-count-orbits": {"uses": ["lem:rank-two-strata"]},
 }
 
 
