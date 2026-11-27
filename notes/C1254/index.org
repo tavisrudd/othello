@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1254
+:LANE:     continuation
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1251 literature audit: required attributions A1-A2 and proposed ledger (notes/C1251/proposed-changes.org)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:ID: org:01a21e26-da64-7755-9753-fb66b6d47a93
+:ADDED: [2026-11-27 Fri 10:56]
+:END:
+#+title: C1254 — Land C1251 attributions in continuation-graph-rigidity: Artstein-Avidan-Slomka, Albert via BCPS, von Staudt-type and Jacobson-Kezdy-Lehel context, novelty ledger
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e26-da64-7755-9753-fb6586102f16
+:ADDED: [2026-11-27 Fri 10:56]
+:END:
+
+C1251 (notes/C1251/literature-audit.org, proposed-changes.org) found no
+pre-emption but two partial anticipations: Artstein-Avidan-Slomka
+(arXiv:1604.01762, over R) for lem:frobenius / the frame-pencil theorem, and
+Albert's isotopy theorem (via BCPS Thm 2.5) for unpunctured lem:isotopy; plus
+Jacobson-Kezdy-Lehel context for the local trace test and the standard
+adversary argument for optimality. It also drafted a novelty ledger and
+ranked priority-judo options (all-fields two-field punctured form; a
+standalone "four pencils suffice over any field" statement).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e26-da64-7755-9753-fb64492671b1
+:ADDED: [2026-11-27 Fri 10:56]
+:END:
+
+Allowed paths: papers/continuation-graph-rigidity/, notes/C1254/, the lane
+handoff, and the mirror ~/src/math-papers/continuation-graph-rigidity
+(forward commits; no push).
+
+Gate: required attributions A1-A2 landed with bibliographic detail only from
+consulted records (re-read Crossref; label arXiv numbering where the
+published version was not read); recommended items applied or declined with
+reasons; claim-proof-novelty-ledger.md created from the C1251 draft rows,
+with manuscript novelty wording quoting it; priority-judo options decided
+(adopt now / successor / decline); imported-sources registry entries for any
+imported result per notes/formal-annotation-conventions.md; make check and
+deterministic PDF pass; mirror synced and verified; notes/C1254/report.org.
+papers/summary staleness (q>=13, "polynomial-time") is main-lane and only
+flagged here.
+
+* TODO Land C1251 attributions in continuation-graph-rigidity: Artstein-Avidan-Slomka, Albert via BCPS, von Staudt-type and Jacobson-Kezdy-Lehel context, novelty ledger
+:PROPERTIES:
+:ID: org:01a21e26-da64-7755-9753-fb631269f36c
+:ADDED: [2026-11-27 Fri 10:56]
+:END:
+
+Apply notes/C1251/proposed-changes.org per the gate. Read
+papers/style-guide.md first. Stop when the gate passes.
