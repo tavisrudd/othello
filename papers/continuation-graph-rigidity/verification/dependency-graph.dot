@@ -36,6 +36,8 @@ digraph claims {
   "prob:larger-arcs" [color="gray"];
   "thm:traces" -> "prob:larger-arcs" [style=dashed];
   "thm:centres" -> "prob:larger-arcs" [style=dashed];
+  "prob:list-recognition" [color="gray"];
+  "thm:recognition" -> "prob:list-recognition" [style=dashed];
   "prop:boundary" [color="gray"];
   "prop:normal" -> "prop:boundary" [style=dashed];
   "lem:isotopy" -> "prop:boundary" [style=dashed];

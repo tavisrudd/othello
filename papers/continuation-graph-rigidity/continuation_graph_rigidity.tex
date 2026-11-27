@@ -50,7 +50,8 @@ compatibility between multiplication and translation to recover the field
 action. Completing a punctured division table makes the reconstruction
 algorithmic. Over a supplied finite field it gives recognition with
 $O(n^2)$ adjacency queries and field operations on $n$ vertices, which
-is optimal, and an independently checkable coordinate certificate.
+is optimal in the adjacency-query model, and an independently checkable
+coordinate certificate.
 An exhaustive finite computation closes the range $5\le q<9$:
 semilinear rigidity holds at $q=7$, whereas $q=5,8$ each have exactly
 two resolutions into four parallel classes of cliques, and the
@@ -120,10 +121,10 @@ to semilinear equivalence within this family.
 
 
 The corollary controls individual maps: every relabelling preserving
-incompatibility has exactly one semilinear extension. The proofs use
-neither finiteness nor the characteristic of the field;
+incompatibility has exactly one semilinear extension. Apart from a
+vertex count, the arguments are field-general:
 Remark~\ref{rem:arbitrary-fields} extends both statements to frames over
-every field with at least nine elements.
+every field with at least nine elements, finite or infinite.
 Section~\ref{sec:algorithm} makes the reconstruction effective: given an
 arbitrary graph and a finite field of order at least $9$, it either
 rejects or supplies field
@@ -553,12 +554,14 @@ field automorphism, and $\alpha=\beta=\gamma=\delta=\chi$ on $D$.
 \end{proof}
 
 The two proofs use neither finiteness nor cyclicity of the multiplicative
-group, and no step depends on the characteristic beyond the identity
-$-1=1$ when $p=2$. Both lemmas therefore hold verbatim for bijections
-$D_F\to D_{F'}$, where $D_F=F\setminus\{0,1\}$, between arbitrary fields
-with $|F|\ge5$; the conclusion of Lemma~\ref{lem:frobenius} is then a
-field isomorphism $F\to F'$. Remark~\ref{rem:arbitrary-fields} uses this
-form.
+group. Both lemmas therefore hold for bijections $D_F\to D_{F'}$, where
+$D_F=F\setminus\{0,1\}$, between arbitrary fields with $|F|\ge5$; the
+conclusion of Lemma~\ref{lem:frobenius} is then a field isomorphism
+$F\to F'$. The only new point is the step $\lambda(-1)=-1$. A group
+isomorphism $F^\times\to F'^\times$ preserves the existence of an element
+of order two, so $F$ has characteristic two exactly when $F'$ does, and
+the step goes through as before. Remark~\ref{rem:arbitrary-fields} uses
+this form.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 For $q\ge9$, Corollary~\ref{cor:frame-traces} recovers the tangent traces,
@@ -652,8 +655,9 @@ by exact finite enumeration.
 \end{remark}
 
 \begin{remark}[Arbitrary fields]\label{rem:arbitrary-fields}\coverage{absent}\uses{lem:isotopy,lem:frobenius,lem:frame-clique,cor:frame-traces,lem:centre-seeds,thm:main,cor:reconstruction}
-The definitions of Section~\ref{sec:def} apply verbatim to a frame $K$
-in the Desarguesian plane $\PG(2,F)$ over any field $F$. Suppose
+The definitions of Section~\ref{sec:def} apply, with $|F|$ in place of
+$q$, to a frame $K$ in the Desarguesian plane $\PG(2,F)$ over any field
+$F$. Suppose
 $|F|\ge9$, finite or infinite. The proofs of
 Lemma~\ref{lem:frame-clique}, Corollary~\ref{cor:frame-traces} and
 Lemma~\ref{lem:centre-seeds} use only incidence, the determinant
@@ -661,16 +665,23 @@ identity, and the inequalities $|F|-3>5$ and $|F|-2>4$. Thus the tangent
 traces are the maximal cliques with more than five vertices, and the
 centre classes are the maximal cliques of $D_K$ with more than four
 members. With the field-general forms of Lemmas~\ref{lem:isotopy}
-and~\ref{lem:frobenius}, the proofs of Theorem~\ref{thm:main} and
-Corollary~\ref{cor:reconstruction} then give
+and~\ref{lem:frobenius}, the proof of Theorem~\ref{thm:main} then gives
 \[
  \Aut(G_K)=\Stab_{\PGammaL(3,F)}(K)\cong S_4\times\Aut(F).
 \]
-Moreover, every isomorphism $G_K\to G_J$, where $J$ is a frame in
-$\PG(2,F')$ over any field $F'$, forces $F\cong F'$ and is induced by a
-unique semilinear bijection $\PG(2,F)\to\PG(2,F')$ carrying $K$ to $J$;
-a finite $F'$ gives a finite graph, so $F$ and $F'$ are both finite or
-both infinite, and in the finite case the vertex count gives $|F|=|F'|$.
+Moreover, let $J$ be a frame in $\PG(2,F')$ over any field $F'$, and let
+$f:G_K\to G_J$ be an isomorphism. A finite field gives a finite graph,
+so $F$ and $F'$ are both finite or both infinite; in the finite case the
+vertex count gives $|F|=|F'|$. Hence $|F'|\ge9$, and $f$ carries the
+traces and centre classes of $G_K$ to those of $G_J$. Normalize both
+frames by projectivities, ordering the frame points of $J$ to match
+the classes under $f$. The four fibre relabellings are then bijections
+$D_F\to D_{F'}$ satisfying \eqref{eq:mult} and \eqref{eq:shift}, so the
+two-field form of Lemma~\ref{lem:frobenius} makes them one field
+isomorphism $\chi:F\to F'$. Thus $f$ is induced by the semilinear
+bijection $(x:y:z)\mapsto(\chi x:\chi y:\chi z)$ composed with the two
+normalizing projectivities, and it carries $K$ to $J$. Uniqueness
+follows from faithfulness, as in Theorem~\ref{thm:main}.
 The bound $|F|\ge9$ is the one the clique arguments need. Among finite
 fields the conclusion also holds at $q=7$ by
 Proposition~\ref{prop:boundary}, fails at $q=5,8$, and fails trivially
@@ -1060,8 +1071,8 @@ passes, and reject otherwise.
 
 For a true frame any ordering of the four pencils is realized by a
 projectivity, so the completed table and at least one generator image
-pass the fourth-partition test. Every passing image is an isomorphism:
-the label map is an isomorphism of the completed division table, so the
+pass the fourth-partition test. If $G$ is a frame graph, every passing
+image is an isomorphism: the label map is an isomorphism of the completed division table, so the
 first three classes are the fibres of $x$, $y$ and $x/y$, and the
 fourth-partition test makes the fourth class the fibres of
 $(x-1)/(y-1)$. In a frame graph two vertices are adjacent exactly when
@@ -1074,9 +1085,9 @@ isomorphism; no promised geometry is needed for soundness.
 After the vertex-count and degree checks, $q,d=O(\sqrt n)$; the degree
 check uses $O(n^2)$ queries. For $q\ge13$, the local splitting at one
 vertex counts common neighbours for the $O(d^2)$ edges inside $N(v)$, at
-$O(d)$ each, so it costs $O(q^3)$. It is performed at $2(q-3)+1$
-vertices, for $O(q^4)=O(n^2)$ operations. For $q\le11$ the seed closure
-has bounded size. The disjointness graph has at most $O(q^2)$ pairs of
+$O(d)$ each, so it costs $O(q^3)$. It is performed at the $2(q-3)-1$
+vertices of $B_1\cup B_2$, for $O(q^4)=O(n^2)$ operations. For
+$q\le11$, $n$ is bounded and seed closure costs $O(1)$. The disjointness graph has at most $O(q^2)$ pairs of
 recovered traces, each tested in $O(q)$; its edge-seed closures cost
 $O(q^4)$; and completing the classes costs $O(n)$. Table completion and
 the cyclic-table search take $O(q^3)$ operations, the generator images
@@ -1310,6 +1321,17 @@ sufficient recovery bounds.
 Give a computation-free proof of the boundary in
 Proposition~\ref{prop:boundary}, especially the two-resolution phenomenon
 at $q=8$ and uniqueness despite the many individual partitions at $q=7$.
+\end{problem}
+
+\begin{problem}\label{prob:list-recognition}\coverage{absent}\uses{thm:recognition}
+A frame graph has $n=(q-2)(q-3)$ vertices and $\Theta(n^{3/2})$ edges.
+Given adjacency lists, can frame graphs be recognized in $O(n^{3/2})$
+operations? The coordinate certificate of
+Theorem~\ref{thm:recognition} can already be checked within this bound:
+after checking injectivity, it suffices that every listed edge joins
+words agreeing in one coordinate, since both graphs are
+$4(q-4)$-regular and so have equally many edges. Trace recovery is the
+remaining obstacle.
 \end{problem}
 
 \begin{problem}\label{prob:larger-arcs}\coverage{absent}\uses{thm:traces,thm:centres}

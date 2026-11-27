@@ -17,8 +17,8 @@ The paper answers this question for four-point projective frames over finite
 fields of order at least 9. The graph determines the field order and the
 plane with its frame, up to semilinear equivalence. Every graph isomorphism
 extends uniquely to an equivalence of the underlying planes carrying one
-frame to the other. The proofs use neither finiteness nor the field's
-characteristic, so the same holds for frames over every field with at least
+frame to the other. Apart from a vertex count, the arguments are
+field-general, so the same holds for frames over every field with at least
 nine elements, finite or infinite.
 
 ## Main result

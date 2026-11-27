@@ -151,7 +151,7 @@
       "hypotheses": "Frame in PG(2,F), F any field with |F|>=9, finite or infinite",
       "label": "rem:arbitrary-fields",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "3e1321ed0e4b24bd3369e975c738a194052207b176e33488c311dec16ae3d13b",
+      "statement_sha256": "dd98e3ffcb4ba9e7836129d6224d5c827a91cc9b2832948130f44c631d38a04c",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
@@ -229,6 +229,17 @@
       "label": "prob:boundary-proof",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
       "statement_sha256": "6c7021c8126b64e74d9cddd0140b6ec39fd650cd3e22a72a2f884e78f8237824",
+      "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "cautions": "Open problem, not a proved assertion.",
+      "conclusion": "Open: recognition in O(n^(3/2)) operations; certificate checking already fits this bound",
+      "coverage": "absent",
+      "declarations": [],
+      "hypotheses": "Frame graphs given by adjacency lists",
+      "label": "prob:list-recognition",
+      "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
+      "statement_sha256": "4d5b8f2c7877b3029152852e5e3ffc255be76d9b78d6e7f092dcf0de4ec5ec9a",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {

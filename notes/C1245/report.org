@@ -1,0 +1,99 @@
+#+title: C1245 report — landing the C1244 upgrades in continuation-graph-rigidity
+#+date: 2026-11-27
+
+* Outcome
+
+Option 1 of notes/C1244/proposed-manuscript-change.org landed (finite framing
+kept). Changes 1-5 applied; change 6 (fieldless recognition) deferred.
+
+| Change | Where                                   | Result                                                                                   |
+|--------+-----------------------------------------+------------------------------------------------------------------------------------------|
+|      1 | lem:isotopy proof                       | Finiteness-free bridge alpha=beta (fixes the omitted step, C1223 gap 2)                 |
+|      2 | lem:frobenius proof                     | Characteristic-free four-step proof replaces cyclic/degree argument; field-general note |
+|      3 | new rem:arbitrary-fields                | Theorem and corollary for every field with abs(F)>=9; finite boundary sentence          |
+|      4 | cor:reconstruction                      | q' any prime power; proof handles q' in {2,3}                                            |
+|      5 | new lem:local-trace; thm:recognition    | O(n^2) queries + field ops, optimal in the query model; corrected two-trace coverage    |
+|      - | abstract, intro, README, verification/  | Updated to match; date November 2026                                                     |
+
+Not copied: C1223 item 3.1's false coverage wording; C1223 item 2 (char-2 gap);
+the C1244-only computational facts (local-test maxima 5/3) — the paper states
+only what its own proofs and bundle carry.
+
+* Recognizer
+
+verification/recognize.py now follows the algorithm box: split() implements
+lem:local-trace; recover_traces() runs it at vertex 0 and at every vertex of
+two traces through it (q>=13), or closes four-clique seeds (q=9,11); classes
+are retained when they are disjointness cliques with >= q-3 members and
+completed by the complement; the pairwise check runs once, on the first image
+passing the fourth-partition test.
+
+Evidence: recognition.json reproduces byte-for-byte (the new recognizer yields
+the same coordinates at q=9,11,13,16,17,19,25 and the alternate F16 model).
+The completion branch is exercised at every q>=13 tested (traces recovered
+before completion: 42/44, 54/56, 57/60, 66/68, 90/92 at q=13,16,17,19,25).
+benchmark.json refreshed (single run): reconstruction 0.011/0.033/0.051 s vs
+generic isomorphism 0.012/0.016/0.030 s at q=13/17/19 (was 0.049/0.340/0.758 s).
+
+* Validation
+
+- =nix develop --command make check= in papers/continuation-graph-rigidity: PASS
+  (formal-artifact gate, integrity mutations, boundary replay, recognition,
+  geometric witnesses).
+- =make pdf= (check_manuscript_build.py --update): deterministic PDF, no
+  undefined references or overfull boxes.
+- Claim rows reviewed and digests refreshed for thm:recognition,
+  cor:reconstruction and the new lem:local-trace, rem:arbitrary-fields.
+- Export audit (export-paper-repos.py audit --repository
+  continuation-graph-rigidity): findings=0.
+
+Commits: 6bccd5d9f (paper, recognizer, registries); follow-up commit with
+the review fixes and prob:list-recognition.
+
+* Independent review
+
+A fresh sub-agent refereed commit 6bccd5d9f adversarially (Claude Opus; the
+gpt-6-astra cold-reader route is not available from this harness). No step was
+false. Fixed:
+1. Two-field lem:frobenius: lambda(-1)=-1 needs char F = 2 iff char F' = 2;
+   added (an isomorphism of multiplicative groups preserves an element of
+   order two).
+2. rem:arbitrary-fields: the cited proof of cor:reconstruction does not handle
+   distinct planes over infinite fields; the remark now gives the two-field
+   argument directly (trace/class transfer, normalization of both frames,
+   two-field lem:frobenius, faithfulness). "verbatim" -> "with |F| in place of q".
+3. Intro overstatement "neither finiteness nor characteristic" -> "apart from a
+   vertex count, the arguments are field-general" (also root README).
+4. Abstract: "optimal" qualified by "in the adjacency-query model".
+5. thm:recognition proof: "If G is a frame graph" before "every passing image
+   is an isomorphism"; vertex count of B_1 cup B_2 is 2(q-3)-1 (was +1);
+   q<=11 cost phrased as O(1).
+
+Not done: the style guide's blind before/after PDF comparison and full
+journal-style cold referee read; the change is local to stated lemmas and the
+recognition section.
+
+* ej + tt closeout
+
+- Added prob:list-recognition (adjacency-list model, O(n^{3/2})): the paper
+  now claims optimality only in the query model, so this is the natural
+  open boundary (C1244 mystery 5). Certificate checking already meets the
+  bound; trace recovery is the obstacle.
+- Deferred: change 6 (fieldless recognition, an identifiability remark plus a
+  recognizer mode). Worth a successor card if the recognition section is to
+  drop the supplied-field hypothesis.
+- tt: the theorem for infinite fields is now a remark; promoting it (option
+  2: restate sec:def for PG(2,F)) changes the paper's scope and title framing,
+  an author decision.
+
+* Mystery ledger
+
+1. Open, non-load-bearing (carried from C1244 item 3). Different-trace
+   common-neighbour counts never exceed 5 (odd q) / 3 (even q) in C1244's
+   exact data, below the proven 6. Sharpening cannot extend the local test
+   below q=13 (q=11 ties at 5); no owner unless a tighter test is wanted.
+2. Open, gated by prob:list-recognition: optimal recognition in the
+   adjacency-list model.
+3. Settled here: q=7 rigidity remains computational (prop:boundary); the
+   remark states it that way rather than as part of the field-general proof.
+4. No other genuine mystery remains.
