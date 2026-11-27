@@ -13,6 +13,7 @@
 - [2026-11-27 Fri 10:32] [[file:../C1250/index.org][C1250]] — Field-general thm:main/cor:reconstruction (|F|>=9, Aut=S4 x Aut(F)), two-field lemmas; agy cold read minor revision, fixes applied; mirror fded8f7
 - [2026-11-27 Fri 10:56] [[file:../C1251/index.org][C1251]] — No claim pre-empted; claims 2-3 partially anticipated (Artstein-Avidan-Slomka over R, Albert isotopy; Jacobson-Kezdy-Lehel method); 28 sources, 0 full text; 38f6c2167
 - [2026-11-27 Fri 11:03] [[file:../C1255/index.org][C1255]] — Conic partition kills q=8 extras only; five-partition stabilizer = S5 x Aut(F) for all |F|>=5 (proof sketch); Aut(G5)=120e at q=11..25, extras at 5,7,8,9; non-fibre clique <=10 (10 iff q=1 mod 3 odd)
+- [2026-11-27 Fri 11:05] [[file:../C1254/index.org][C1254]] — Attributions landed (AAS, Albert via BCPS, Halevi-Kaplan, Havlicek, JKL, Naik); cor:four-pencils added; ledger committed but not exported (exclusion decision pending); mirror 9a16679 from 40bc88bdb
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation
