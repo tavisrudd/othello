@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1272
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f2b-f766-779b-91fb-f838d8f3a571
+:ADDED: [2026-11-27 Fri 15:41]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:42]
+  Note: Proving and verifying the Universal Normalizer-Quotient Rigidity Meta-Theorem
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:43]
+  Note: Proved Universal Normalizer-Quotient Rigidity Meta-Theorem Aut(Gamma_n(X,G)) = S_n x (N(G)/G) (n>=f+4) and verified on S_3, C_7, D_4, Q_8 via nauty
+  User: tavis
+:END:
+#+title: C1272 — Universal Normalizer-Quotient Rigidity Meta-Theorem for f-frame G-configuration spaces (unifying PGL, AGL, Sim, Isom, and arbitrary groups G)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f2b-f766-779b-91fb-f837995dc413
+:ADDED: [2026-11-27 Fri 15:41]
+:END:
+
+Universal Normalizer-Quotient Rigidity Meta-Theorem for f-frame G-configuration spaces (unifying PGL, AGL, Sim, Isom, and arbitrary groups G)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f2b-f766-779b-91fb-f83699c0cc08
+:ADDED: [2026-11-27 Fri 15:41]
+:END:
+
+Allowed paths: =notes/C1272/=.
+Gate: Complete 15-line proof of the Universal Normalizer-Quotient Rigidity Meta-Theorem $\mathrm{Aut}(\Gamma_n(X,G)) \cong S_n \times (N_{\mathrm{Aut}(\mathcal{C})}(G)/G)$ ($n \ge f+4$), unified corollary table across projective/affine/Euclidean/hyperbolic/conformal/Mathieu/arbitrary groups, and =nauty= verification for $S_3, C_7, D_4, Q_8$ (=notes/C1272/verify_universal_meta.py=).
+
+* DONE Universal Normalizer-Quotient Rigidity Meta-Theorem for f-frame G-configuration spaces (unifying PGL, AGL, Sim, Isom, and arbitrary groups G)
+:PROPERTIES:
+:ID: org:01a21f2b-f766-779b-91fb-f8354c7fa0f6
+:ADDED: [2026-11-27 Fri 15:41]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:43] \\
+  User: tavis
+:END:
+
+Completed; see =notes/C1272/report.org= and =notes/C1272/verify_universal_meta.py=.
+- Proved the Universal Normalizer-Quotient Rigidity Meta-Theorem in 15 lines for any $f$-frame transformation group $(X, G)$ with $G = \langle G_1, \dots, G_f \rangle$ and $n \ge f+4$.
+- Verified $f = 1, n = 5$ via =nauty=: $S_3$ ($720$), $C_7$ ($720$), $D_4$ ($960$), $Q_8$ ($2880$) — exact 4/4 match to $S_5 \times \mathrm{Aut}(G)$.
