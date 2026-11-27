@@ -1,0 +1,133 @@
+#+title: C1226 report: C1223 audit correctness fixes in clebsch-passages
+#+date: 2026-11-26
+
+* Scope
+:PROPERTIES:
+:ID: org:01a21ad5-be48-7342-9503-43ce26d045b3
+:ADDED: [2026-11-26 Thu 19:29]
+:END:
+
+Phase 1 (manuscript only) of the correctness and precision items flagged in
+notes/C1223/report--clebsch-passages.org.  Each item was re-checked against
+the current source before any edit.  Prose polish, restructuring, notation
+overhaul, and math upgrades from the same report are out of scope.  Line
+numbers below are post-fix.
+
+* Items from "Subtle technical gaps, errors, and edge cases"
+:PROPERTIES:
+:ID: org:01a21ad5-be48-7342-9503-43cd259b26c5
+:ADDED: [2026-11-26 Thu 19:29]
+:END:
+
+1. Pullback factorization display, sections/03-marked-sheet-transport.tex:18-19.
+   CONFIRMED, CORRECTED.  The chain read z^2 = 5 iota^*J_0 = 80 sigma_3^2 =
+   (z-4 sqrt5 sigma_3)(z+4 sqrt5 sigma_3); the last equality is false (the
+   product is z^2-80 sigma_3^2).  Now
+   z^2-5 iota^*J_0 = z^2-80 sigma_3^2 = (z-4 sqrt5 sigma_3)(z+4 sqrt5 sigma_3).
+2. "the conference deformations the cubic equality kills are exactly the
+   scalings", sections/05-conference-operator.tex:540-542.
+   REJECTED as an inversion; wording DISAMBIGUATED.  J is the Jacobian of the
+   twenty F_S; Theorem thm:conference-equality-rigidity gives ker J = R C
+   (Euler: dF_S(C)[C] = 3F_S(C) = 0), so "killed by J" means exactly the
+   scalings and the sentence was mathematically right.  The auditor read
+   "kills" as "rules out".  Rewritten as "the conference deformations
+   annihilated by J are exactly the scalings".
+3. E-rational determinant-line trivialization in thm:operator-shadows(2),
+   statement at sections/05-conference-operator.tex:213-220.
+   CONFIRMED as a precision gap (claim true, justification missing).
+   CORRECTED with one sentence in the proof, sections/05-conference-operator.tex:296-301:
+   V_{T,+} and V_{T,-} are orthogonal in the standard form on E^6, so their
+   discriminants multiply to 1 mod squares and the induced form on
+   det(V_-) (x) det(V_+)^{-1} takes a square value on a generator.
+4. Complementation slip in the proof of thm:aligned-faithfulness,
+   sections/05-conference-operator.tex:829.
+   CONFIRMED, CORRECTED.  Aligned means all four triples of Q have one value;
+   if both candidates have value 1 on Q, both must be complemented before
+   switching can make them vanish on Q.  Now "complement either or both
+   candidates if necessary".  Faithfulness is up to complement, so the proof
+   is unaffected otherwise.
+
+* Items from the prose sections that are correctness or precision defects
+:PROPERTIES:
+:ID: org:01a21ad5-be48-7342-9503-43cc9cc7eb6c
+:ADDED: [2026-11-26 Thu 19:29]
+:END:
+
+5. Duplicated word "Sections ... and Section", sections/01-introduction.tex:74.
+   CONFIRMED, CORRECTED ("Sections~\ref{..} and~\ref{..}").
+6. Dangling epsilon in the proof of thm:conference-equality-rigidity,
+   sections/05-conference-operator.tex:422.  CONFIRMED, CORRECTED.  The proof
+   fixes F_S = h_S - 4 tau_S, so the derivative is -4 a_ik a_jk; the
+   epsilon of X_epsilon (line 390) did not belong there.
+7. chi_q undefined, sections/04-arithmetic-specialization.tex:150-152.
+   CONFIRMED, CORRECTED: chi_q is now defined as the quadratic character of
+   F_q with chi_q(0)=0 (needed for the count 1+chi_q(5J(f)) at 5J(f)=0).
+   The unsubscripted J(f) (audit suggests J_Z) is left unchanged: aligning it
+   with sections/02-orientation-cover.tex:436 is notation work, deferred.
+8. "Three paper-specific Lean gates" naming only one,
+   sections/08-verification.tex:100-107.  CONFIRMED, CORRECTED: the gates are
+   named (ClebschPassages, FourShadowRecognition, ClebschGoldenReturn), taken
+   from verification/verify_release.py and the *_formal.json files.
+   Toolchain/DOI metadata (same audit bullet) DEFERRED: metadata addition,
+   not a correctness defect.
+9. Front-matter date, clebsch_passages.tex:29: updated to November 2026 per
+   papers/style-guide.md since the manuscript changed.
+
+* Items deferred (not correctness defects; out of Phase 1 scope)
+:PROPERTIES:
+:ID: org:01a21ad5-be48-7342-9503-43cb24ea3a64
+:ADDED: [2026-11-26 Thu 19:29]
+:END:
+
+- t vs phi (sections/05-harmonic-realization.tex:11): phi is defined
+  explicitly there; stating phi as the real image of t needs a check of which
+  embedding the paper uses.  Notation, deferred.
+- Missing accent on etale; corrective-syntax overuse; symbol overloading;
+  repeated disclaimers; programme-boundary clause in
+  sections/05-harmonic-realization.tex:198-200; internal OPER-3/OPER-4 IDs in
+  the body; label prefix thm: on a proposition; abstract trimming;
+  restructuring; conclusion rewrite: all prose/structure, deferred.
+- The B_14 = 0110 naming and the "five plane triples" gloss: reader-aid
+  wording, deferred.
+- All "Low-hanging upgrades" and "open problems" items: math upgrades,
+  out of scope.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a21ad5-be48-7342-9503-43caabfd31be
+:ADDED: [2026-11-26 Thu 19:29]
+:END:
+
+- nix develop .#manuscript --command python3 verification/check_manuscript_build.py:
+  PASS [39 pages, warning-free]; tracked PDF refreshed with --update.
+- verification/extract_statement_identity.py --check: CHECK OK after refresh.
+  Only section-file hashes and source line numbers changed; every theorem-like
+  statement hash is unchanged (no statement text was edited).
+- verification/verify_release.py (no --lean-root): ALL CHECKS PASS EXCEPT THE
+  LEAN GATES; spacing lint CHECK OK.
+
+* Lean impact
+:PROPERTIES:
+:ID: org:01a21ad5-be48-7342-9503-43c9dbd2d8d3
+:ADDED: [2026-11-26 Thu 19:29]
+:END:
+
+No theorem-like statement text changed (statement_identity statement hashes
+unchanged), so no Lean declaration's paper-side statement moved.  Fixes 3, 4
+and 6 sit in proofs of statements with formal-partial coverage
+(trust_manifest OPER rows; gates RelativeConicArcs.Gates.ClebschPassages,
+FourShadowRecognition, ClebschGoldenReturn).  Fix 4 matches the formal
+boundary, which already states aligned-design faithfulness "up to a global
+complement bit".  No Lean build or gate replay was run (verify_release.py
+reports the Lean gates UNCHECKED without --lean-root).
+
+* Mirror pending
+:PROPERTIES:
+:ID: org:01a21ad5-be47-77d3-ada4-ac0cf646ef80
+:ADDED: [2026-11-26 Thu 19:29]
+:END:
+
+~/src/math-papers/clebsch-passages: not synchronized (Phase 1 excludes mirror
+sync).  Pending files: clebsch_passages.tex, clebsch_passages.pdf,
+sections/01,03,04,05-conference-operator,08 .tex, and
+verification/statement_identity.json.
