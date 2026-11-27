@@ -11,6 +11,10 @@ points may be represented as a grid $\Fq\times\Fq$. A residual position is a set
 that is both a partial permutation (no two cells in a common row or column) and an affine cap
 (no three cells collinear in $\AG(2,q)$). A move adds a cell preserving both conditions.
 The row and column constraints encode the two already-played directions at infinity.
+Size-$3$ residual positions exist only for $q\geq 4$: for $q=2$ a partial permutation has at
+most two cells, and for $q=3$ three cells in distinct rows and columns occupy every row and
+column, so they sum to $(0,0)$ and are collinear in $\AG(2,3)$. The
+statements below about size-$3$ positions accordingly assume $q\geq 4$.
 
 Embed $(r,c)\in\Fq^2$ as $(r:c:1)\in\PG(2,q)$ and let
 \[
@@ -35,7 +39,7 @@ the three cells is forbidden by the affine-cap condition.
 
 \begin{theorem}[Conic localization]
 \label{thm:conic-localization}
-Let $S_3$ be a size-$3$ residual grid position. Then there is a unique nondegenerate conic
+Let $q\geq 4$ and let $S_3$ be a size-$3$ residual grid position. Then there is a unique nondegenerate conic
 $\mathcal C\subseteq\PG(2,q)$ through $S_3\cup\{a,b\}$. Its affine part has the form
 \[
   \mathcal C_{\rm aff}
@@ -110,13 +114,14 @@ every off-conic cell is illegal, and $\mathcal C_{\rm aff}$ is maximal.
 The maximality conclusion is genuinely odd-characteristic. If $q$ is even, the center
 $(\rho,\alpha)$ is the nucleus of the conic: no secant through two distinct conic cells
 passes through it, and $\mathcal C_{\rm aff}\cup\{(\rho,\alpha)\}$ is a larger residual
-position. This is harmless for the main theorem, since even-characteristic affine games are
-already settled by the translation mirror of Section~\ref{sec:affine-cap}.
+position. This does not affect the statements below that use maximality, all of which assume
+$q$ odd.
 \end{remark}
 
 \begin{corollary}[On-conic extension count]
 \label{cor:on-conic-count}
-Every size-$3$ residual grid position has exactly $q-4$ legal extensions on its conic. If
+Let $q\geq 4$. Every size-$3$ residual grid position has exactly $q-4$ legal extensions on its
+conic. If
 one also uses the total extension count $q^2-9q+21$, the number of off-conic legal extensions
 is $(q-5)^2$.
 \end{corollary}
@@ -157,7 +162,7 @@ two or zero solutions over $\Fq$ when $q$ is odd according as $u$ is or is not a
 
 \begin{conjecture}[On-conic escape]
 \label{conj:on-conic-escape}
-For odd $q$, every size-$3$ residual grid position has at least one legal extension on its
+For odd $q\geq 5$, every size-$3$ residual grid position has at least one legal extension on its
 conic that is a $P$-position of the residual grid game.
 \end{conjecture}
 

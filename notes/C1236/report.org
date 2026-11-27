@@ -1,0 +1,145 @@
+#+title: C1236 report — correctness fixes from the C1223 audit of nofil-finite-geometry-outcomes
+#+date: 2026-11-26
+
+* Scope
+Source audit: notes/C1223/report--nofil-finite-geometry-outcomes.org (unverified sub-agent
+output; every item below was re-checked against the current source). Only correctness errors and
+precision gaps are in scope; prose polish and math upgrades from the audit are not.
+
+Path note: the paper directory papers/nofil-finite-geometry-outcomes/ consists of symlinks into
+notes/. Edits made through it are recorded by git at
+notes/paper-sumfree-capgame/{main.tex,kernels/*.tex} and
+notes/2026-07-09-d1-outcome-classes-manuscript.md; README.md is the only regular file in the
+paper directory.
+
+* Item 1 — split-brain draft: authority decision
+Confirmed that main.tex and the D1 Markdown skeleton diverge (D1 has the Lean-proved projective
+families PG(n,2), PG(2m-1,q) q odd, PG(2,q) q even, the rank-3 residual-escape equivalence and the
+fixed-q table, and omits Z_n; main.tex treated PG(m,2) as a conjecture in
+kernels/nofil-corollaries.tex while main.tex lines 258-259 and 325 cited an unstated
+"characteristic-2 projective theorem").
+
+Authority is clear from the records, so no two-copy fix was needed:
+- notes/handoffs/2026-07-17-nofil-paper.md "Current status": the manuscript is
+  notes/paper-sumfree-capgame/main.tex; D1 is "the write-up asset" for the unwritten projective
+  section, and C265 writes that section into main.tex.
+- The README packaging ruling (FOLD): projective material becomes a section of main.tex.
+- D1 itself already carries a "Superseded packaging notice (2026-07-23)" pointing to the C551
+  packaging/skeleton notes for the theorem ledger and architecture.
+
+Resolution:
+- main.tex + kernels/*.tex are the single authoritative manuscript source; nothing is generated
+  from the Markdown. README.md now says so, labels the two D1 files as superseded historical
+  proof-outline assets, and points to the C551 ledger/skeleton.
+- D1 was not deleted. Its content not in main.tex (the projective theorems, evidence table) is the
+  scope of C265 and remains preserved in D1 and the C551 notes. One line was added to D1's
+  superseded notice naming the authoritative source and the two boundary rows D1 omits (item 5).
+- The internal contradiction inside main.tex was fixed by proving the binary column in the
+  manuscript: new prop:binary-projective in kernels/nofil-corollaries.tex (PG(m,2), m>=1, is P),
+  replacing conj:projective-sts-nofil. Proof: the translation and self-blocking lemmas of the
+  Z_n section use only an order-2 element of an abelian group; after opening x the second player
+  picks a nonzero e != x (|F_2^{m+1}| >= 4) and plays the translation pairing by e. I re-derived
+  every case of the translation step for this setting. This matches the Lean route
+  (ProjectiveCap/Binary.lean transports Sumfree.Game.nonzero_initial_isP_zmod2_of_finrank_ge_two).
+  All "characteristic-2 projective theorem" references now cite prop:binary-projective; intro,
+  related cross-check paragraph, affine closing paragraph and Open Problem 2 updated to match.
+- Also corrected the stale README loose end: elliptic Q^-(2m-1,q) is P via a fixed-point-free
+  mirror without Witt/Scharlau transfer (notes/2026-07-09-mirror-method-boundary.md row 4 and
+  lines 127-132). The same stale sentence remains in the lane handoff
+  notes/handoffs/2026-07-17-nofil-paper.md (outside allowed paths; not edited).
+
+* Item 2 — composite Z_n vertex-transitivity: CONFIRMED, FIXED
+main.tex Preliminaries said Prop. 6 of Huggan-Huntemann-Stevens applies to "every Z_n". False:
+verify_c1236.py computes G(Z_4)=2 and G(Z_16)=3 (matching the manuscript table through n=16),
+and a brute-force automorphism search finds the Schur hypergraph on Z_n\{0} vertex-transitive for
+n=2..10 exactly at n in {2,3,5,7}. I also checked G(Z_4)=2 by hand. The bullet now restricts the
+claim to AG(n,q), PG(d,q) and Z_p (p prime, units transitive) and states it fails for composite n
+with the Z_4 / Z_16 values. The audit's stronger assertion Aut = Z_n^x was not verified and is
+not used.
+
+* Item 3 — non-3-uniform Schur, dropped guards, PG omissions
+** 3a. Schur hypergraph called 3-uniform: CONFIRMED, FIXED
+{1,2} is a 2-edge (1+1=2) for every n>=3 (checked n=3..16). Fixed main.tex intro item
+(edges are triples {a,b,a+b} and pairs {a,2a}, 2a not in {0,a}; rank 3, not 3-uniform), the
+Preliminaries remark (Nofil's rule applies to any hypergraph via
+prop:nofil-convention-equivalence; Schur has edge sizes 2 and 3; affine collinear-triple
+hypergraph is 3-uniform), and two "3-uniform hypergraphs" phrases (novelty paragraph, related
+work) now "hypergraphs of rank 3". The F_2 case has no 2-edges, as kernels/nofil-corollaries.tex
+already says.
+** 3b. Dropped n>=1 for AG(n,q): CONFIRMED, FIXED
+AG(0,q) is one point, G=1 (N). Restored n>=1 in the abstract, the intro item, and the proof of
+cor:affine-nofil-family. thm:affine-cap already had it.
+** 3c. q>=4 guard in conic localization: CONFIRMED as a precision gap (statements vacuous, not false)
+verify_c1236.py finds no size-3 residual position for q=2,3 (exhaustive), so
+thm:conic-localization and cor:on-conic-count were vacuously true there. The q-4 count is
+therefore not "negative" on any actual position. Added a sentence explaining nonexistence for
+q<=3 (q=2: at most two cells; q=3: a full permutation sums to (0,0), so it is collinear), the
+hypothesis q>=4 on thm:conic-localization and cor:on-conic-count, and "odd q>=5" on
+conj:on-conic-escape. Also checked exhaustively: the imported total extension count q^2-9q+21
+holds for every size-3 position for q in {4,5,7,8,9}, including even q, where (q-5)^2 counts
+the nucleus. The on-conic count q-4 was checked on the first 400 positions per q (it is proved in
+the theorem). The D1 line-293 instance was not edited because D1 is superseded.
+** 3d. PG(1,q) for even q and PG(d,2^k) (d>=3, k>=2) omitted from the open boundary: CONFIRMED, FIXED
+The Lean even-q plane theorem is rank 3 only (GridMirror.initialPStatement_of_charTwo_finrank,
+finrank = 3), the elliptic theorem needs odd q, and the binary theorem needs q=2, so
+PG(3,4), PG(4,4), ... are covered by no theorem. main.tex Open Problem 2 ("Higher-dimensional
+projective spaces") now records that PG(1,q) is trivially P for every q (any three points of a
+line are collinear, so every play lasts two moves), and lists two families outside the known
+mirror theorems: PG(2m,q) (m>=2, q odd; first PG(4,3)) and PG(d,2^k) (d>=3, k>=2; first
+PG(3,4)), noting that in characteristic 2 every involutive collineation fixes a point (linear:
+A'^2=I gives (A'-I)^2=0; semilinear: Baer subgeometry). The audit's further chord-centre
+obstruction argument was not added (math upgrade, out of scope). The same omission exists in
+notes/2026-07-23-c551-cap-paper-manuscript-skeleton.md ("Outside: ...") and the flagship
+packaging note; those files are outside allowed paths and are left for C265.
+
+* Item 4 — other precision items in the audit
+- affine-cap.tex closing sentence "Projective spaces have neither translations nor such a
+  one-point fixed set, which is why the projective cap game remains open": CONFIRMED stale,
+  FIXED. It now says neither affine mirror transfers directly (no translations; in projective
+  dimension >= 2 an involutive collineation never fixes exactly one point), cites
+  prop:binary-projective, and says the general game remains open.
+- conic-localization.tex rem:even-conic-nucleus justified the even-q failure by the affine
+  translation mirror (wrong space): CONFIRMED, FIXED. It now says the statements that need
+  maximality all assume q odd.
+- Front-matter date (a style-guide rule triggered by any manuscript change): \date{Draft \today}
+  is now \date{November 2026}.
+- Not done (out of scope, prose or upgrades): title case, Lean-signature scrubbing and internal
+  IDs in D1, the q=3,5,7 even-complete-arc proposition, the unified blocked-fixed-point lemma, the
+  abelian sum-free theorem, and the c=3 counterexample.
+
+* Build
+No Makefile or manuscript root exists (handoff: "no manuscript root yet"). Rendered with the
+shared pinned toolchain on a scratch copy, so no build debris lands in the tree:
+: cp -r notes/paper-sumfree-capgame/. $SCRATCH/build/ && cd $SCRATCH/build && \
+:   nix develop /home/tavis/src/othello/papers#manuscript --command \
+:   latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+Result: rc=0, no LaTeX warnings, no undefined references (no "??" in pdftotext output).
+One Overfull hbox (9.5pt, PGL(2,q) sentence in conic-localization.tex) was already present in a
+HEAD build. No PDF is tracked, so there is no byte-equality gate.
+
+* Computational evidence
+notes/C1236/verify_c1236.py (stdlib only), output notes/C1236/verify_c1236.out.
+Replay: =python3 notes/C1236/verify_c1236.py= (about one minute). Search domains: G(Z_n),
+n=1..16; vertex-transitivity, n=2..10 (all permutations); 2-edges, n=3..16; size-3 residual
+positions and total extensions, exhaustive for q in {2,3,4,5,7,8,9}; on-conic counts on the
+first 400 positions per q. No independent replay: these are corroborating checks of audit claims
+and of the existing table, and the manuscript statements changed here are proved in the text.
+- sha256 verify_c1236.py  dbc51ff6d8a6a5a9b387466eb538ca6171e6a8f3d9a7cf36f4a3bb72f25aa6bf
+- sha256 verify_c1236.out 8021fe5f5a267a6ec9cde633708e5cc7460fa6d47145992ec7eda23cf4a62326
+
+* Lean impact
+None. No Lean file was read for proof content beyond theorem headers, and nothing was edited or
+built. prop:binary-projective matches the existing sorry-free
+ProjectiveCap/Binary.lean theorem initialPStatement_binary_of_projectiveDim_ge_one (n>=1). The
+conic guards concern statements that are vacuous for q<=3 and do not change any Lean statement.
+
+* Mirror status
+No standalone mirror exists: ~/src/math-papers/ has no nofil, cap or sum-free entry. Nothing to
+sync.
+
+* Mystery ledger
+- Why the q^2-9q+21 total extension count is uniform across parities, with the nucleus absorbed
+  into (q-5)^2 for even q: observed for q=4,8 here and not explained in the manuscript. Owner:
+  the conic-localization section when the projective section is written (C265); it is not
+  load-bearing.
+- No other open mystery from this card.

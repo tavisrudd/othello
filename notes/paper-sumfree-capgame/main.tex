@@ -53,7 +53,7 @@
   % TODO(authors): placeholder author block.
   Tavis Rudd \and (co-authors TBD)}
 
-\date{Draft \today}
+\date{November 2026}
 
 \begin{document}
 \maketitle
@@ -69,7 +69,7 @@ player able to move wins. We determine the outcome for two structured families. 
 $x$ keeping the set free of solutions of $a+b=c$), we prove that for every $n \geq 1$ the second
 player wins if and only if $n \equiv 0, 1, 5 \pmod 6$. The associated sequence of Sprague--Grundy values
 appears to be new. Second, for the \emph{cap achievement game} on $\AG(n,q)=\Fq^n$ (build a cap,
-i.e.\ a set with no three collinear points), we prove that the second player wins for every $n$
+i.e.\ a set with no three collinear points), we prove that the second player wins for every $n\geq 1$
 and every prime power $q$; the $q=3$ case is the cap-set game, so this settles it in every
 dimension---including $d=5$---with no computation. Translated into Nofil's language, the affine
 theorem gives Nofil its first infinite family of Steiner triple systems with a determined
@@ -104,12 +104,14 @@ This paper determines the outcome for two such families, both instances of the s
   \item \textbf{The sum-free game on $\Zn{n}$} (Section~\ref{sec:sumfree-zn}). A position is a
     sum-free subset $A \subseteq \Zn{n}$ (no $a+b=c$ with $a,b,c \in A$, and $a=b$ permitted so
     that $2a \in A$ is forbidden); a move adds an element keeping $A$ sum-free. This is Nofil's
-    genus on the Schur $3$-uniform hypergraph of $\Zn{n}$, which is not a Steiner triple system.
+    genus on the Schur hypergraph of $\Zn{n}$, whose edges are the triples $\{a,b,a+b\}$ and,
+    because $a=b$ is permitted, the pairs $\{a,2a\}$ with $2a\notin\{0,a\}$. It has rank $3$ but is
+    not $3$-uniform, and it is not a Steiner triple system.
     We prove a clean residue law: for every $n \geq 1$ the second player wins iff $n \equiv 0,1,5
     \pmod 6$.
   \item \textbf{The cap game on $\AG(n,q)$} (Section~\ref{sec:affine-cap}). A position is a cap
     in $\AG(n,q)=\Fq^n$ (no three collinear points); a move adds a point keeping it a cap. We
-    prove that the second player wins for every $n$ and every prime power $q$. For $q=3$ this is
+    prove that the second player wins for every $n\geq 1$ and every prime power $q$. For $q=3$ this is
     the cap-set game and the result settles every dimension without computation.
 \end{itemize}
 
@@ -119,14 +121,15 @@ Every $\AG(n,3)$ is a Steiner triple system $\STS(3^n)$, so the affine theorem g
 first infinite family with a determined outcome; since these systems are vertex-transitive, their
 nim-value lies in $\{0,1\}$ (Proposition~6 of~\cite{huggan2022nofil}), and a second-player win
 pins it to exactly $0$. The $\mathbb{F}_2$ sum-free game coincides with the cap game on
-$\PG(m,2)=\STS(2^{m+1}-1)$; its computed values give the projective column and a structured
-observation about the $v \bmod 6$ nim-parity trend seen in the Nofil data. The projective cap
-game in general remains open, and Section~\ref{sec:conic-localization} records a conic-localization
-lemma directed at it.
+$\PG(m,2)=\STS(2^{m+1}-1)$, and the translation pairing from the sum-free proof shows that it is
+a second-player win for every $m\geq 1$ (Proposition~\ref{prop:binary-projective}); this gives the
+projective column and a structured observation about the $v \bmod 6$ nim-parity trend seen in the
+Nofil data. Beyond the binary column the projective cap game remains open in general, and
+Section~\ref{sec:conic-localization} records a conic-localization lemma directed at the planes.
 
 % DRAFT -- SUBJECT TO LEAD-AUTHOR REVISION
 \paragraph{Relation to prior work and novelty.} The game genus itself is published: our games
-are Nofil~\cite{huggan2022nofil} on particular $3$-uniform hypergraphs, and we frame our
+are Nofil~\cite{huggan2022nofil} on particular hypergraphs of rank $3$, and we frame our
 contributions as new theorems and infinite families \emph{inside} that genus rather than as a new
 game. Within the genus, the sum-free achievement game on $\Zn{n}$ appears to be a previously
 unstudied instance---a prior-art search surfaced no published game on sum-free sets, and the
@@ -161,11 +164,12 @@ Equivalently this is \emph{hypergraph Node-Kayles}: the reachable positions are 
 
 % DRAFT -- SUBJECT TO LEAD-AUTHOR REVISION
 \begin{remark}
-For a $3$-uniform $H$ this is exactly Nofil~\cite{huggan2022nofil} on $H$ (a move completing a
-hyperedge is illegal; normal play). When $H$ is the block hypergraph of a Steiner triple system,
-it is Nofil in the original sense. Our two families use $H$ equal to the Schur triple hypergraph
-of $\Zn{n}$ and the collinear-triple hypergraph of $\AG(n,q)$; the latter is a Steiner triple
-system exactly when $q=3$.
+For any hypergraph $H$ this is exactly Nofil's rule~\cite{huggan2022nofil} on $H$ (a move completing a
+hyperedge is illegal; normal play; see Proposition~\ref{prop:nofil-convention-equivalence}). When $H$
+is the block hypergraph of a Steiner triple system, it is Nofil in the original sense. Our two
+families use $H$ equal to the Schur hypergraph of $\Zn{n}$, which has edges of sizes $2$ and $3$,
+and the collinear-triple hypergraph of $\AG(n,q)$, which is $3$-uniform; the latter is a Steiner
+triple system exactly when $q=3$.
 \end{remark}
 
 % DRAFT -- SUBJECT TO LEAD-AUTHOR REVISION
@@ -183,7 +187,11 @@ We record the objects and conventions used throughout.
     is the engine of both theorems and is developed in the respective sections.
   \item \emph{Vertex-transitivity.} If the automorphism group acts transitively on vertices, all
     opening moves are equivalent, so the root nim-value lies in $\{0,1\}$; this is Proposition~6
-    of~\cite{huggan2022nofil} and applies to every $\AG(n,q)$ and every $\Zn{n}$.
+    of~\cite{huggan2022nofil}. It applies to every $\AG(n,q)$ and every $\PG(d,q)$, and to $\Zn{p}$
+    for $p$ prime, where multiplication by units is transitive on the nonzero residues. It does not
+    apply to $\Zn{n}$ for composite $n$: translations do not preserve $a+b=c$, the Schur
+    hypergraph need not be vertex-transitive, and indeed $\Grundy(\Zn{4})=2$ and
+    $\Grundy(\Zn{16})=3$ (Section~\ref{sec:computational}).
   \item \emph{Decomposition.} The sum-free game decomposes as a disjunctive sum over the connected
     components of the residual ``armed'' Schur hypergraph, with $\Grundy$ the nim-sum of the
     components' values; we use this only as a solver lever and structural handle, not in the proofs.
@@ -256,7 +264,7 @@ match: $\STS(7)$ (the Fano plane $=\PG(2,2)$) has nim-value $0$, agreeing with t
 sum-free result, and the unique $\STS(9)=\AG(2,3)$ has nim-value $0$, agreeing with the affine
 theorem---both as computed in~\cite{huggan2022nofil}. For the projective column, the
 $\mathbb{F}_2$ sum-free game equals the cap game on $\PG(m,2)=\STS(2^{m+1}-1)$ and is covered by
-the characteristic-$2$ projective theorem. By contrast the generic Nofil data are irregular---for
+Proposition~\ref{prop:binary-projective}. By contrast the generic Nofil data are irregular---for
 example $\STS(13)$ has
 nim-value $1$, most $\STS(15)$ and $\STS(21)$ have nim-value $0$ with values up to $3$ occurring,
 and $\STS(25)$ shows mixed values---so the uniform $P$ on our infinite families is special rather
@@ -279,7 +287,7 @@ the associated point-deletion / graph-embedding machinery. Our results live in t
 % DRAFT -- SUBJECT TO LEAD-AUTHOR REVISION
 \paragraph{Impartial games on hypergraphs and groups.} Sieben's impartial hypergraph
 games~\cite{sieben2023hypergraph} give the general achievement/building-game framework; our games
-are the achievement game on specific $3$-uniform hypergraphs. The same positions are legal
+are the achievement game on specific hypergraphs of rank $3$. The same positions are legal
 complexes of impartial strong placement games, so link-of-a-face language gives the clean
 description of residual games~\cite{faridi2019gamecomplexes,huntemann2019strongplacement}. A
 closely related active line is the
@@ -321,11 +329,19 @@ nim-value sequences have been tabulated for several graph families~\cite{wong202
     $\PG(m,q)$ has no translations and the board size $(q^{m+1}-1)/(q-1)$ has no uniform parity, so
     neither mirror drops out. Section~\ref{sec:conic-localization} is a partial step; a general
     certificate is open.
-  \item \textbf{Even-dimensional odd projective spaces.} The binary projective column is no longer
-    the open edge: $\PG(m,2)$ is covered by the characteristic-$2$ projective theorem.  The
-    remaining higher-dimensional projective gap starts with even projective dimensions over odd
-    fields, such as $\PG(4,3)$ and its analogues.
-    % SOURCE: corrected projective-gap status, notes/2026-07-09-stepping-stone-deliverables-proposal.md.
+  \item \textbf{Higher-dimensional projective spaces.} The binary projective column is closed by
+    Proposition~\ref{prop:binary-projective}, and the line $\PG(1,q)$ is trivial for every $q$: any
+    three of its points are collinear, so every play lasts exactly two moves. Besides the odd-order
+    planes, two families lie outside the known projective mirror theorems: even projective dimensions
+    over odd fields, $\PG(2m,q)$ with $m\geq 2$ and $q$ odd (first case $\PG(4,3)$), and
+    projective spaces of dimension at least $3$ over even fields other than $\mathbb{F}_2$,
+    $\PG(d,2^k)$ with $d\geq 3$ and $k\geq 2$ (first case $\PG(3,4)$). In characteristic $2$
+    every involutive collineation of $\PG(d,2^k)$ fixes a point, so no fixed-point-free mirror exists
+    on the second family.
+    % SOURCE: corrected projective-gap status, notes/2026-07-09-stepping-stone-deliverables-proposal.md;
+    % PG(1,q) and PG(d,2^k) (d>=3, k>=2) boundary rows added by C1236 (notes/C1236/report.org).
+    % The mirror theorems for PG(2m-1,q), q odd, and PG(2,q), q even, are Lean-proved and enter
+    % with the projective section (C265).
   \item \textbf{The abelian generalization of the sum-free law.} The mod-$6$ law is the cyclic case
     of a criterion for the sum-free game on any finite abelian group, proved when the Sylow-$3$
     subgroup is cyclic or the $2$-rank is at least $2$; the slice with $2$-rank $\leq 1$ and $3$-rank

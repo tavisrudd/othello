@@ -3,10 +3,12 @@
 **Working title:** *Achievement games in the Nofil genus — outcome classes of cap/Nofil
 games on finite geometries* (pairing/mirror method).
 
-**Status:** Partial draft. The manuscript (`paper-sumfree-capgame/main.tex`, every paragraph
-flagged `DRAFT — SUBJECT TO LEAD-AUTHOR REVISION`) currently covers the sum-free game on ℤₙ
-and the cap game on AG(n,q); it still treats the **projective** case as open. But the
-projective mirror-outcome theorems are already proven in Lean and only need writing up.
+**Status:** Partial draft. The manuscript (`paper-sumfree-capgame/main.tex` plus
+`kernels/*.tex`, every paragraph flagged `DRAFT — SUBJECT TO LEAD-AUTHOR REVISION`) is the
+**single authoritative manuscript source**. It covers the sum-free game on ℤₙ, the cap game on
+AG(n,q), and the binary projective column PG(m,2); the other projective mirror-outcome theorems
+are proven in Lean and still need writing up (C265). The Markdown files listed below are
+planning and proof-outline assets, not a second manuscript; nothing is generated from them.
 
 **Packaging decision — resolved FOLD (ruling D1, `../papers-planning.md`):** the projective
 mirror-outcomes material becomes a section of this flagship, finishing what `main.tex` started;
@@ -21,8 +23,11 @@ from the `dihedral-schreier-node-kayles` catalogue.
 
 - `paper-sumfree-capgame/` — **the manuscript** (`main.tex`, `refs.bib`, `kernels/`)
 - `2026-07-09-d1-outcome-classes-manuscript.md`, `2026-07-09-codex-d1-manuscript-skeleton.md` —
-  **the projective-section draft asset**: an evidence-tagged skeleton (Lean theorem quotes,
-  per-q evidence table) ready for writing up the projective outcomes
+  **superseded** early projective-section skeletons (Lean theorem quotes, per-q evidence table),
+  kept as historical proof-outline material only. Their trust rows and novelty wording are not
+  manuscript-licensed; the current theorem/trust ledger and architecture are
+  `../../notes/2026-07-23-c551-cap-paper-flagship-packaging.md` and
+  `../../notes/2026-07-23-c551-cap-paper-manuscript-skeleton.md`
 - `2026-07-07-relatedwork-o4.md` — related-work / bibliography pulls
 - `2026-07-08-projective-mirror-proof-kernels.md` — prose proofs, projective geometries
 - `2026-07-07-nofil-connection.md` — the Nofil/Node-Kayles framing + novelty section
@@ -51,8 +56,9 @@ from the `dihedral-schreier-node-kayles` catalogue.
 
 ## Loose ends
 
-- **Sharpness:** the elliptic Q⁻ method-negative needs a Scharlau/Witt-transfer lemma to be
-  airtight (parabolic + Hermitian negatives are already rigorous).
+- **Sharpness:** elliptic quadrics Q⁻(2m−1,q) admit a fixed-point-free mirror and are P, settled
+  without Witt/Scharlau transfer (`2026-07-09-mirror-method-boundary.md`, row 4); the parabolic
+  and Hermitian method-negatives are rigorous.
 - **Novelty admin:** verify the Clark–Mancini–Van Hook full text before hardening any "first"
   language; HHS's STS(7)=PG(2,2) / STS(9)=AG(2,3) instances are prior art.
 - **Polyhedral seeded positions (C189):** check all fifteen pairs of the six `PG(2,5)` frame

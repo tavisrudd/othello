@@ -74,7 +74,7 @@ Sprague--Grundy value $0$.
 \begin{proof}
 By Lemma~\ref{lem:classical-sts-families}, this game is the cap achievement game on
 $\AG(n,3)$. The theorem of Section~\ref{sec:affine-cap} says that the cap achievement
-game on $\AG(n,q)$ is a second-player win for every $n$ and every prime power $q$.
+game on $\AG(n,q)$ is a second-player win for every $n\geq 1$ and every prime power $q$.
 Therefore the position is a $P$-position, which is equivalent to Sprague--Grundy value
 $0$.
 \end{proof}
@@ -88,7 +88,7 @@ the cap theorem pins it to $0$.
 \paragraph{The projective column.}
 Lemma~\ref{lem:classical-sts-families} also identifies Nofil on the projective Steiner
 triple system $\STS(2^{m+1}-1)$ with the sum-free game on $\mathbb F_2^{m+1}$. The
-current status is computational:
+small cases were first computed:
 \[
 \begin{array}{c@{\quad}c@{\quad}c@{\quad}c@{\quad}l}
 m & v=2^{m+1}-1 & v\bmod 6 & \text{value} & \text{status}\\
@@ -97,21 +97,41 @@ m & v=2^{m+1}-1 & v\bmod 6 & \text{value} & \text{status}\\
 2 & 7  & 1 & 0 & \text{computed; Fano plane, matching HHS}\\
 3 & 15 & 3 & 0 & \text{computed}\\
 4 & 31 & 1 & 0 & \text{computed}\\
-\geq 5 & 63,\ldots & 3,1,\ldots & ? & \text{open}
+\geq 5 & 63,\ldots & 3,1,\ldots & 0 & \text{Proposition~\ref{prop:binary-projective}}
 \end{array}
 \]
-The smallest open case is therefore $\STS(63)$, equivalently the sum-free game on
-$\mathbb F_2^6$.
+The translation pairing from the $n\equiv 0\pmod 6$ case of Theorem~\ref{thm:sumfree-zn}
+settles every row.
 
-\begin{conjecture}
-\label{conj:projective-sts-nofil}
-Nofil on $\STS(2^{m+1}-1)$ has Sprague--Grundy value $0$ for every $m\geq 1$.
-\end{conjecture}
+\begin{proposition}[The binary projective family]
+\label{prop:binary-projective}
+For every $m\geq 1$, the cap achievement game on $\PG(m,2)$, equivalently Nofil on
+$\STS(2^{m+1}-1)$, is a second-player win. Its Sprague--Grundy value is $0$.
+\end{proposition}
 
-This projective conjecture should not be viewed as a formal consequence of the affine
-mirror theorem. Over $\mathbb F_2$, every linear involution has a large fixed space, so
-the fixed-point-free translation mirror used in the affine even-characteristic proof is
-not available on projective space.
+\begin{proof}
+By Lemma~\ref{lem:classical-sts-families} it suffices to treat the sum-free game on
+$G=\mathbb F_2^{m+1}$. The proofs of Lemmas~\ref{lem:sumfree-translation}
+and~\ref{lem:sumfree-m-self-blocks} use only that the translating element has order $2$
+in an abelian group, so they hold verbatim in $G$ for any nonzero $e\in G$ in place of
+$m$. Let the first player open at $x\neq 0$. Since $|G|\geq 4$, the second player can
+choose a nonzero $e\neq x$ and reply $x+e$, legal by the translation step with
+$A=\varnothing$. Let
+\[
+  \mathcal P_e=\{A\subseteq G: A\neq\varnothing,\ A\text{ is sum-free, and }A=A+e\}.
+\]
+The position $\{x,x+e\}$ lies in $\mathcal P_e$. At every $A\in\mathcal P_e$ the move
+$e$ is illegal by the self-blocking lemma, and every other legal move $z$ is answered by
+$z+e$ by the translation step. Lemma~\ref{lem:sumfree-responder} shows that
+$\{x,x+e\}$ is a $P$-position. Every opening is therefore answered by a move to a
+$P$-position, so the empty position is $P$.
+\end{proof}
+
+The pairing $x\mapsto x+e$ is not a collineation of $\PG(m,2)$; it does not even preserve
+the board $G\setminus\{0\}$, since it sends $e$ to $0$. It is a strategy-level pairing that the sum-free relations tolerate, and
+its translating element is chosen after the opening. Over $\mathbb F_2$ every linear
+involution has a large fixed space, so no fixed-point-free collineation mirror is
+available on projective space.
 
 \paragraph{Order congruence is not the whole story.}
 The computed Nofil data in~\cite{huggan2022nofil} suggest visible dependence on the order
@@ -119,5 +139,5 @@ of the Steiner triple system modulo $6$, but the classical geometries show that 
 alone cannot be the invariant. The affine family has $3^n\equiv 3\pmod 6$ and value $0$,
 in line with the even-value tendency in those data. The projective family alternates
 $2^{m+1}-1\equiv 3,1\pmod 6$; the computed case $m=4$ gives an $\STS(31)$ with
-$31\equiv 1\pmod 6$ and value $0$. If Conjecture~\ref{conj:projective-sts-nofil} holds,
-these are infinitely many structured exceptions to any rule depending only on $v\bmod 6$.
+$31\equiv 1\pmod 6$ and value $0$. By Proposition~\ref{prop:binary-projective}, these are
+infinitely many structured exceptions to any rule depending only on $v\bmod 6$.

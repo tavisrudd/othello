@@ -8,7 +8,10 @@
 > `notes/2026-07-23-c551-cap-paper-manuscript-skeleton.md` for the current
 > architecture.  This file remains a historical source of proof-outline
 > material only; its evidence table and novelty wording are not
-> manuscript-licensed.
+> manuscript-licensed.  The single authoritative manuscript source is
+> `notes/paper-sumfree-capgame/main.tex` with its `kernels/` (C1236); its
+> open-problem boundary also lists `PG(1,q)` (trivially P) and the open family
+> `PG(d,2^k)`, `d >= 3`, `k >= 2`, both omitted below.
 
 Status: manuscript skeleton for D1; not a submission draft.  Every mathematical or
 bibliographic claim carries an evidence tag.  Proofs are deliberately stubbed.

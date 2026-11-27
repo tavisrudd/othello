@@ -1,0 +1,10 @@
+G(Z_n), n=1..16: [0, 1, 1, 2, 0, 0, 0, 2, 1, 1, 0, 0, 0, 2, 2, 3]
+vertex-transitive Schur hypergraph, n=2..10: {2: True, 3: True, 4: False, 5: True, 6: False, 7: True, 8: False, 9: False, 10: False}
+2-edge {1,2} present for n=3..16: True
+q=2: #size-3 positions=0 totals=[] (q^2-9q+21=7) on-conic=[] (q-4=-2)
+q=3: #size-3 positions=0 totals=[] (q^2-9q+21=3) on-conic=[] (q-4=-1)
+q=4: #size-3 positions=48 totals=[1] (q^2-9q+21=1) on-conic=[0] (q-4=0)
+q=5: #size-3 positions=400 totals=[1] (q^2-9q+21=1) on-conic=[1] (q-4=1)
+q=7: #size-3 positions=5880 totals=[7] (q^2-9q+21=7) on-conic=[3] (q-4=3)
+q=8: #size-3 positions=15680 totals=[13] (q^2-9q+21=13) on-conic=[4] (q-4=4)
+q=9: #size-3 positions=36288 totals=[21] (q^2-9q+21=21) on-conic=[5] (q-4=5)

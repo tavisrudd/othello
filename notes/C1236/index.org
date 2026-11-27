@@ -62,3 +62,6 @@ notes/C1236/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- Report: [[file:report.org][report.org]] (per-item outcomes, build, Lean impact, mirror status);
+  checks: =verify_c1236.py= / =verify_c1236.out=.
