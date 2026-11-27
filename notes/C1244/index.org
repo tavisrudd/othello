@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1244
 :LANE:     continuation
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1223 audit report--continuation-graph-rigidity.org items 1 and 3
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 22:13]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 22:29]
+  Note: Both upgrades TRUE-with-corrections (aaa8177c1): field-general |F|>=9 (true failures q in {2,3,4,5,8}); O(n^2) recognition with corrected trace coverage; optimal only in matrix model. Landing needs successor card
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -47,10 +51,15 @@ notes/research-reproducibility-conventions.md (committed script, replay, hashes)
 notes/C1244/proposed-manuscript-change.org; Mystery ledger. Landing is a
 successor card.
 
-* TODO Verify C1223 upgrades for continuation-graph-rigidity: char-free proof for all fields |F|>=9 and O(n^2) recognition
+* DONE Verify C1223 upgrades for continuation-graph-rigidity: char-free proof for all fields |F|>=9 and O(n^2) recognition
 :PROPERTIES:
 :ID: org:01a21b6b-ffdb-7537-94fb-e5bf0a59eab8
 :ADDED: [2026-11-26 Thu 22:13]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 22:29] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence in notes/C1244/report.org.
