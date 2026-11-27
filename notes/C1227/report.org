@@ -147,3 +147,14 @@ the sparse-shadow export integration.  Per the export conventions the fix is
 a coordinated cleanup in the authority (generator, export JSON, verifiers,
 README), not masking the scan; that is outside this card's scope and needs an
 owner decision.
+
+* Mirror sync
+:PROPERTIES:
+:ID: org:01a21b53-c232-764c-831a-ba743a10cc5e
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+Resolved by C1241 (monorepo fb3971824, d4b518e11): the private-reference findings were
+cleaned in the authority and the exporter audit reports findings=0.
+~/src/math-papers/chordal-conference-reconstruction synchronized from monorepo HEAD d4b518e11 as forward commit 5a98727
+(not pushed); this carries this card's manuscript fixes.  Validation: make check exit 0 in the mirror; PDF byte-identical to the authority;
+export-paper-repos.py verify passed.

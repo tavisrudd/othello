@@ -1,0 +1,105 @@
+#+title: C1241 report: sparse-shadow export privacy cleanup and mirror syncs
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a21b53-c260-75ae-860b-1f0bd4dee0f8
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+The exporter privacy audit now reports findings=0 for clebsch-factorization,
+q13-passant-code and chordal-conference-reconstruction, and all three
+standalone mirrors were synchronized as ordinary forward commits (not pushed).
+
+* Monorepo cleanup (fb3971824)
+:PROPERTIES:
+:ID: org:01a21b53-c260-75ae-860b-1f0a262b4ebc
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+- Generators =verification/generate_sparse_shadow_export.py= in
+  papers/clebsch-factorization, papers/q13-passant-code and
+  papers/chordal-conference-reconstruction now emit paper-relative paths for
+  =gate.required_export= and =source.artifact= (same pattern as the Paper III
+  precedent 624f5bcf4).  Each =sparse_shadow_export.json= was regenerated with
+  =--write= and passes =--check=.
+- Digests refreshed: =verification/sparse_shadow_export.sha256= (Paper II and
+  Paper V; =sha256sum -c= OK) and the two sparse-shadow rows (bytes, sha256) of
+  papers/q13-passant-code/verification/evidence_manifest.json.  The clebsch
+  evidence fingerprint did not change (=--metadata-only= passed unchanged).
+- papers/q13-passant-code/verification/README.md:71: "consumed by C968" ->
+  "consumed by the sparse-shadow reconstruction tool".
+- Coordinated consumer change, outside the card's listed allowed paths but
+  required by the conventions ("coordinated change across manifests,
+  verifiers") and following 624f5bcf4: the Rust verifier
+  sparse-shadow/crates/sparse-shadow-core/src/verify.rs hard-coded the old
+  monorepo =source.artifact= strings for Papers II, IV and V; updated to the
+  paper-relative strings.  Because the export bytes changed, the golden
+  contracts changed: sparse-shadow/fixtures/paper-ii-golden-contract.json and
+  paper-v canonical_id; paper-iv canonical_id, source_export_sha256, and the
+  canonicalize/reconstruct stdout byte counts and BLAKE3 digests (recomputed
+  with the workspace's debug CLI build; the CLI test then passed); fixtures/SHA256SUMS
+  refreshed.  No mathematical field changed (automorphism orders, counters,
+  nauty comparison untouched).  None of the old canonical ids is cited in any
+  paper.  Validation: =cargo test --workspace --all-features= exit 0,
+  =cargo clippy --workspace --all-targets --all-features -- -D warnings= exit 0,
+  =cargo fmt --check= clean, =sha256sum --check fixtures/SHA256SUMS= OK.
+
+* q13 manuscript (d4b518e11)
+:PROPERTIES:
+:ID: org:01a21b53-c260-75ae-860b-1f09bf4c78b8
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+papers/q13-passant-code/passant_code_q13.tex: the shared low-weight namespace is
+now =TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate= (migration from
+C1238), set as a displayed line because the longer name overflowed inline.
+PDF rebuilt with =nix develop .#manuscript --command python3
+verification/check_manuscript_build.py --update=; recheck PASS [16 pages,
+warning-free]; rendered text inspected.
+
+* Verifier results (authority)
+:PROPERTIES:
+:ID: org:01a21b53-c260-75ae-860b-1f08272b6270
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+- clebsch-factorization: =python3 verification/verify_release.py= (Python
+  3.13.18) exit 0, "clebsch factorization release: CHECK OK"; four Lean gates
+  through guarded-lean, axiom allowlist CHECK OK, manuscript PASS [47 pages].
+- q13-passant-code: =python3 verification/verify_evidence.py= "Paper-IV q=13
+  evidence: PASS"; TeX spacing lint CHECK OK.  The Makefile =lean= target calls
+  lake directly and was not run (direct lake is forbidden).
+- chordal-conference-reconstruction: =make check= exit 0.
+
+* Exporter audit
+:PROPERTIES:
+:ID: org:01a21b53-c260-75ae-860b-1f07bcb1f42b
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+=python3 papers/scripts/export-paper-repos.py audit --source-ref HEAD
+--repository <name>=: findings=0 for all three.
+
+* Mirror syncs (=export-paper-repos.py sync --source-ref HEAD=, monorepo d4b518e11)
+:PROPERTIES:
+:ID: org:01a21b53-c260-75ae-860b-1f06ac310757
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+All three mirrors were clean before sync; no divergence.  Sync carries the
+full committed HEAD tree, so it includes the C1227, C1228 and C1229 manuscript
+fixes.  Commit messages are public release notes with no internal identifiers.
+| mirror                            | commit  | content_sha256 (prefix) | validation                                                     |
+|-----------------------------------+---------+-------------------------+----------------------------------------------------------------|
+| clebsch-factorization             | 7d3e40c | 51515fdb357d            | verify_release.py CHECK OK (standalone); fingerprint identical |
+| q13-passant-code                  | aa8b1ab | 08839948e26d            | make check: evidence PASS, manuscript PASS [16 pages]          |
+| chordal-conference-reconstruction | 5a98727 | 0b56d3fb5e36            | make check exit 0; PDF byte-identical to authority             |
+=export-paper-repos.py verify --root= passed for each after commit.
+
+q13 lean-certificates: papers/repositories.toml excludes =lean-certificates/**=
+for q13-passant-code (the formal companion is deposited separately), so the
+C1238 migration (af94be708, 64e3ea446) does not reach the paper mirror; only
+its manuscript and README name changes do.  Registry unchanged.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a21b53-c260-75ae-860b-1f053c00fdb9
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+No genuine mystery remains.  Note for owners: the golden-contract canonical ids
+hash the export bytes, including path strings, so any future path edit in an
+export reseals the contract; this is expected, not a defect.

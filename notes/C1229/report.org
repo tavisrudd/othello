@@ -196,3 +196,14 @@ the sparse-shadow export integration.  Per the export conventions the fix is
 a coordinated cleanup in the authority (generator, export JSON, verifiers,
 README), not masking the scan; that is outside this card's scope and needs an
 owner decision.
+
+* Mirror sync
+:PROPERTIES:
+:ID: org:01a21b53-c253-736a-9e4e-4b6b350733ac
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+Resolved by C1241 (monorepo fb3971824, d4b518e11): the private-reference findings were
+cleaned in the authority and the exporter audit reports findings=0.
+~/src/math-papers/clebsch-factorization synchronized from monorepo HEAD d4b518e11 as forward commit 7d3e40c
+(not pushed); this carries this card's manuscript fixes.  Validation: verification/verify_release.py (Python 3.13.18) CHECK OK in the mirror (standalone mode, Lean companion not bundled); evidence fingerprint identical to the authority;
+export-paper-repos.py verify passed.

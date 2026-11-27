@@ -174,3 +174,16 @@ README), not masking the scan; that is outside this card's scope and needs an
 owner decision.
 The lean-certificates package (pre-existing breakage, owned by C1238) was not
 synced or touched.
+
+* Mirror sync
+:PROPERTIES:
+:ID: org:01a21b53-c244-7724-9ea3-2bb44a5cd219
+:ADDED: [2026-11-26 Thu 21:46]
+:END:
+Resolved by C1241 (monorepo fb3971824, d4b518e11): the private-reference findings were
+cleaned in the authority and the exporter audit reports findings=0.
+~/src/math-papers/q13-passant-code synchronized from monorepo HEAD d4b518e11 as forward commit aa8b1ab
+(not pushed); this carries this card's manuscript fixes.  Validation: make check in the mirror: "Paper-IV q=13 evidence: PASS", manuscript PASS [16 pages, warning-free];
+export-paper-repos.py verify passed.
+lean-certificates/** is excluded from this export by papers/repositories.toml, so the
+C1238 migration stays in the monorepo; only the manuscript and README gate-name updates ship.
