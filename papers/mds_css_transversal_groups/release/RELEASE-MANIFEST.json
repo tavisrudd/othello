@@ -29,19 +29,19 @@
         "sha256": "49f98d78f6f6f0cdfb8c76f388398efa07f00419f29bdd6940d904ff2cb85a85"
       },
       {
-        "bytes": 4918,
+        "bytes": 4958,
         "path": "main.tex",
-        "sha256": "96a58d8d9a6c85ba6cafd8a26a24d15ecc6e9cc9855e6719069d271e5bcc7bfd"
+        "sha256": "64c0e8e034567c92894393b919c1ee69927f13d5b81fa24e0d3ccb3a1131d631"
       },
       {
-        "bytes": 246945,
+        "bytes": 289688,
         "path": "mds-css-transversal-groups.pdf",
-        "sha256": "2d0ee04d8a84d6aed17e6819907fd60db5885ac2b566c435ac7b5ff9baea6988"
+        "sha256": "1956388b960927c4930c2fe2994a947ee78ef4b95f9f4ef59e9509ad5af87b13"
       },
       {
-        "bytes": 23431,
+        "bytes": 23769,
         "path": "refs.bib",
-        "sha256": "6801495040ffc43947e52e817916fa85366e03d8b1a5cf2bb02d415fe68564ce"
+        "sha256": "d18be34f7c77102e4feba6661255f09fac76096d55c30da407a027ec36791b75"
       },
       {
         "bytes": 7646,
@@ -49,9 +49,9 @@
         "sha256": "de5c0d284eb673d72d003b894eee13306d294415c9e236203bef7cb9fc8eb76a"
       },
       {
-        "bytes": 11447,
+        "bytes": 13162,
         "path": "sections/01-introduction.tex",
-        "sha256": "ce856afa1934ce7996f776b22aeba2606a9ab4429e94c4d1575b15ca0ca04f06"
+        "sha256": "ca1b537e00221de66382998426bb09037f0c629ded2664c0303f98713d6f3687"
       },
       {
         "bytes": 7535,
@@ -59,14 +59,14 @@
         "sha256": "134e64980c72dc9101cc00798d3d8148d1475dcffe4881de51405e3f2af679f9"
       },
       {
-        "bytes": 10163,
+        "bytes": 28804,
         "path": "sections/03-diagonal-isoduality.tex",
-        "sha256": "bf130685e702eddc51e464c5d61c183faba1d33f17baea13f6bd5870af90888a"
+        "sha256": "d781d7bcac64d9044e588cbb70f4d566771167c3aef4b34e8da38c2f4fbb061c"
       },
       {
-        "bytes": 5555,
+        "bytes": 5702,
         "path": "sections/04-pencil-classification.tex",
-        "sha256": "667909968207db11f434eccf6b16d776a4a41d1ead6911518203cb05c0013d5d"
+        "sha256": "d5bdada214c6fd52ca1f9bbbc6901ece4803d43dc148376a8125b9f010b0699f"
       },
       {
         "bytes": 5371,
@@ -74,14 +74,14 @@
         "sha256": "b04dc852fc2a0d858142f3f9c9d08a8ecaca513d8e20f0348c0058311a95b22a"
       },
       {
-        "bytes": 3927,
+        "bytes": 4322,
         "path": "sections/06-lu-invariants.tex",
-        "sha256": "ea5d5ac30f5354e1062db70616b370f10befaa3fff8b055f1700e0307a97f9e4"
+        "sha256": "6f1b295cf81e9623c989f2cebdb3eb8a777ee0f2ea4c710748dfa5165a6dd678"
       },
       {
-        "bytes": 1765,
+        "bytes": 2291,
         "path": "sections/07-conclusion.tex",
-        "sha256": "ca97a141a3a342b0bc12e40948a8071c392c6f62373256d8bfa21fc9dd01cd93"
+        "sha256": "da2b74dcf4a3e42da772715bd635f3815fca199baa63a8ea44c5e4d98ef68684"
       },
       {
         "bytes": 8014,
@@ -114,12 +114,12 @@
         "sha256": "94e73d404623d5f590b760673cd29c7898d8449db0d1b6111f6e99c7d657ffc1"
       },
       {
-        "bytes": 7513,
+        "bytes": 13327,
         "path": "sections/13-pencil-calculations.tex",
-        "sha256": "c349cd2f569b25c012aa72809c3962ff5629f0f9140fda3f6a2334731d5f45d0"
+        "sha256": "cd8c858782b793f43bd5e292d4c0ee030839564f3c253ea4f8bf1e6970e72b93"
       }
     ],
-    "tree_sha256": "bbc18ee03c575da7e4a5e8f035981bd017fd46a0962ca26cd79764c85f3d2108"
+    "tree_sha256": "ff203a70bc301f6372050ad83c78e303c4e3e442133afada75c5c59de98c2e71"
   },
   "formal_companion": {
     "artifacts": [
@@ -474,9 +474,9 @@
         "sha256": "1d518c7cdaea9c60a08ab7652ae592a92f44f37d49ee3c596e88ff4d6b2b4b0e"
       },
       {
-        "bytes": 1708,
+        "bytes": 1961,
         "path": "lean/lakefile.toml",
-        "sha256": "6e15ba954a8bf505155aa2b909c08b6b6b0fcff0f6c39ef72bc55d58c2831524"
+        "sha256": "4f86c3ecb868d356b37f46bebea84f23bf963bbcb072f7a6476a9abfb1c3eb19"
       },
       {
         "bytes": 29,
@@ -484,6 +484,6 @@
         "sha256": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed"
       }
     ],
-    "tree_sha256": "c3a35582e1bac752d50140a9a8306637afd5530ff7083ecf7be4f100b31324be"
+    "tree_sha256": "7b0d6cfc797c22482dd9c434f4915a530f5b34d2dd85c9e9e55fa0e658c49549"
   }
 }

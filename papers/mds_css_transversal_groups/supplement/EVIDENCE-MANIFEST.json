@@ -85,6 +85,16 @@
       "bytes": 29838,
       "path": "evidence/2026-07-25-ame-lu-party-extension-examples.py",
       "sha256": "0a43695889d863fdd34fb45cad3fee30c3f5e9d7ee9696ed27e1b13413eae00b"
+    },
+    {
+      "bytes": 9218,
+      "path": "evidence/2026-11-26-additive-mds-conductors.json",
+      "sha256": "9118c8afffd15b6261c7018cccc4e9e63b5cabb2d92bb4b24600d6aee820690e"
+    },
+    {
+      "bytes": 27583,
+      "path": "evidence/2026-11-26-additive-mds-conductors.py",
+      "sha256": "647bac02741c1686db63c0e1fedc6f788e0fd52fd7dc6cf0ff936afc9d0d75cf"
     }
   ],
   "replays": [
@@ -118,6 +128,10 @@
     ],
     [
       "evidence/2026-07-25-ame-lu-party-extension-examples.py",
+      "--check"
+    ],
+    [
+      "evidence/2026-11-26-additive-mds-conductors.py",
       "--check"
     ]
   ]
