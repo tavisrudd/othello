@@ -2,6 +2,10 @@
 #+date: 2026-11-26
 
 * Scope
+:PROPERTIES:
+:ID: org:01a21af8-0381-7508-abf8-84dba22bf4eb
+:ADDED: [2026-11-26 Thu 20:06]
+:END:
 Phase 1 (manuscript only). Source audit: notes/C1223/report--hodge-atom-marker-ledger.org,
 section "Subtle technical gaps, edge cases, and overclaims" items 1-5, plus two
 undefined-symbol precision gaps from its prose section. Prose polish (\tag stripping,
@@ -9,6 +13,10 @@ programme-paper coda, delimiters), and math upgrades (rank-r ceiling, universal 
 Bittner factorization) are out of scope and untouched.
 
 * Items
+:PROPERTIES:
+:ID: org:01a21af8-0381-7508-abf8-84da59afed04
+:ADDED: [2026-11-26 Thu 20:06]
+:END:
 1. Remark 3.2 logical inversion — CONFIRMED, CORRECTED.
    Verified against KKPY arXiv:2508.05105v2 (litcache key arXiv:2508.05105, text lines
    4792-4830): Prop. 5.22 gives a map Atoms_G^K -> Atoms_G^{K,F} from abstract atoms to
@@ -55,14 +63,45 @@ Front matter: \date updated August 2026 -> November 2026 (hodge_atom_marker_ledg
 per style guide.
 
 * Build
+:PROPERTIES:
+:ID: org:01a21af8-0381-7508-abf8-84d937dcaa16
+:ADDED: [2026-11-26 Thu 20:06]
+:END:
 `make -C papers/hodge-atom-marker-ledger check` (lint + latexmk + warnings gate): PASS,
 6 pages, no overfull/undefined warnings. (First attempt hit a Nix daemon disconnect while
 fetching TeX; retry succeeded.)
 
 * Lean impact
+:PROPERTIES:
+:ID: org:01a21af8-0381-7508-abf8-84d8e3e9c694
+:ADDED: [2026-11-26 Thu 20:06]
+:END:
 None. The paper has no Lean companion, claim map, or formal-annotation layer (no matches
 in its Makefile/README; no annotation checker applies).
 
 * Mirror pending
+:PROPERTIES:
+:ID: org:01a21af8-0381-7508-abf8-84d7b7e162fd
+:ADDED: [2026-11-26 Thu 20:06]
+:END:
 ~/src/math-papers/hodge-atom-marker-ledger exists and has NOT been updated (Phase 1 forbids
 mirror writes). Propagate per notes/export-and-mirror-conventions.md in a later phase.
+
+* Mirror sync
+:PROPERTIES:
+:ID: org:01a21af8-0381-7508-abf8-84d60e3d8037
+:ADDED: [2026-11-26 Thu 20:06]
+:END:
+Synchronized ~/src/math-papers/hodge-atom-marker-ledger from monorepo HEAD
+6fdd5e029 with =python3 papers/scripts/export-paper-repos.py sync
+--source-ref HEAD --repository hodge-atom-marker-ledger --root
+~/src/math-papers/hodge-atom-marker-ledger= (audit findings=0; 7 files
+changed; content_sha256
+b498bb6b3d4e08b1c5d5d9d07e3559f4f59636f03754bc6829051fcb69a240dd).
+Mirror commit: 378991f (ordinary forward commit on main, not pushed).
+Validation in the mirror:
+- =make check= (manuscript + warnings): exit 0; the rebuilt PDF is
+  byte-identical to the authority's committed PDF (sha256 prefix
+  0fd8eb2072fd002c).
+- =export-paper-repos.py verify=: verified, same content_sha256,
+  tracked_files=15; mirror worktree clean.
