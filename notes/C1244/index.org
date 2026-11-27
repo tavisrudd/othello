@@ -57,3 +57,7 @@ Work every item in Scope and gate. Evidence in notes/C1244/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Report: notes/C1244/report.org (verdicts, proofs, Mystery ledger). Bundle:
+notes/C1244/c1244_verify.py, c1244_certificate.json, SHA256SUMS. Proposed (unapplied)
+manuscript change: notes/C1244/proposed-manuscript-change.org.

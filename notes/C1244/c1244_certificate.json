@@ -1,0 +1,1058 @@
+{
+ "per_q": {
+  "11": {
+   "algebra": {
+    "expected_e": 1,
+    "expected_mult_only_phi_q_minus_1": 4,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1
+    ],
+    "tuples_mult_only": 4,
+    "tuples_mult_shift": 1
+   },
+   "aut": {
+    "ambient_closure_order": 24,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 24,
+    "expected_24e": 24,
+    "n": 72
+   },
+   "cliques": {
+    "max_nontangent_clique": 5,
+    "nontangent_5_cliques": 168,
+    "nontangent_6_cliques": 0
+   },
+   "field": {
+    "e": 1,
+    "p": 11,
+    "poly_low_to_high": [
+     0,
+     1
+    ],
+    "primitive": 2
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": {
+    "configs_tried": 48,
+    "configs_valid_5clique": 48,
+    "configs_with_(1:1)_illegal": 0
+   },
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 3
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 72,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 1
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "two_switch_rejections": [
+     "reject: local partition at vertex",
+     "reject: local partition at vertex",
+     "reject: local partition at vertex"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 5,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 5
+   }
+  },
+  "13": {
+   "algebra": {
+    "expected_e": 1,
+    "expected_mult_only_phi_q_minus_1": 4,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1
+    ],
+    "tuples_mult_only": 4,
+    "tuples_mult_shift": 1
+   },
+   "aut": {
+    "ambient_closure_order": 24,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 24,
+    "expected_24e": 24,
+    "n": 110
+   },
+   "cliques": {
+    "max_nontangent_clique": 5,
+    "nontangent_5_cliques": 264,
+    "nontangent_6_cliques": 0
+   },
+   "field": {
+    "e": 1,
+    "p": 13,
+    "poly_low_to_high": [
+     0,
+     1
+    ],
+    "primitive": 2
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": {
+    "configs_tried": 80,
+    "configs_valid_5clique": 80,
+    "configs_with_(1:1)_illegal": 0
+   },
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 4
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 110,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 3
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 32,
+     "needed": 44
+    },
+    "two_switch_rejections": [
+     "reject: local trace not a clique",
+     "reject: local trace not a clique",
+     "reject: local trace not a clique"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 7,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 7
+   }
+  },
+  "16": {
+   "algebra": {
+    "expected_e": 4,
+    "expected_mult_only_phi_q_minus_1": 8,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      8,
+      8
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "tuples_mult_only": 8,
+    "tuples_mult_shift": 4
+   },
+   "aut": {
+    "ambient_closure_order": 96,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 96,
+    "expected_24e": 96,
+    "n": 182
+   },
+   "cliques": {
+    "max_nontangent_clique": 5,
+    "nontangent_5_cliques": 48,
+    "nontangent_6_cliques": 0
+   },
+   "field": {
+    "e": 4,
+    "p": 2,
+    "poly_low_to_high": [
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "primitive": 2
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": {
+    "configs_tried": 168,
+    "configs_valid_5clique": 0,
+    "configs_with_(1:1)_illegal": 168
+   },
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 1
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 182,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 1
+     },
+     "t": [
+      2,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 41,
+     "needed": 56
+    },
+    "two_switch_rejections": [
+     "reject: local trace not a clique",
+     "reject: local partition at vertex",
+     "reject: local partition at vertex"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 10,
+    "max_common_diff_trace": 3,
+    "min_common_same_trace": 10
+   }
+  },
+  "17": {
+   "algebra": {
+    "expected_e": 1,
+    "expected_mult_only_phi_q_minus_1": 8,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1
+    ],
+    "tuples_mult_only": 8,
+    "tuples_mult_shift": 1
+   },
+   "aut": {
+    "ambient_closure_order": 24,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 24,
+    "expected_24e": 24,
+    "n": 210
+   },
+   "cliques": null,
+   "field": {
+    "e": 1,
+    "p": 17,
+    "poly_low_to_high": [
+     0,
+     1
+    ],
+    "primitive": 3
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": null,
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 2
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 210,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 4
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 45,
+     "needed": 60
+    },
+    "two_switch_rejections": [
+     "reject: local trace not a clique",
+     "reject: local trace not a clique",
+     "reject: local trace not a clique"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 11,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 11
+   }
+  },
+  "19": {
+   "algebra": {
+    "expected_e": 1,
+    "expected_mult_only_phi_q_minus_1": 6,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1
+    ],
+    "tuples_mult_only": 6,
+    "tuples_mult_shift": 1
+   },
+   "aut": {
+    "ambient_closure_order": 24,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 24,
+    "expected_24e": 24,
+    "n": 272
+   },
+   "cliques": null,
+   "field": {
+    "e": 1,
+    "p": 19,
+    "poly_low_to_high": [
+     0,
+     1
+    ],
+    "primitive": 2
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": null,
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 3
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 272,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 3
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 50,
+     "needed": 68
+    },
+    "two_switch_rejections": [
+     "reject: local trace not a clique",
+     "reject: local trace not a clique",
+     "reject: local partition at vertex"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 13,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 13
+   }
+  },
+  "23": {
+   "algebra": {
+    "expected_e": 1,
+    "expected_mult_only_phi_q_minus_1": 10,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1
+    ],
+    "tuples_mult_only": 10,
+    "tuples_mult_shift": 1
+   },
+   "aut": {
+    "ambient_closure_order": 24,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 24,
+    "expected_24e": 24,
+    "n": 420
+   },
+   "cliques": null,
+   "field": {
+    "e": 1,
+    "p": 23,
+    "poly_low_to_high": [
+     0,
+     1
+    ],
+    "primitive": 5
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": null,
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 3
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 420,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 3
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 62,
+     "needed": 84
+    },
+    "two_switch_rejections": [
+     "reject: local trace not a clique",
+     "reject: local trace not a clique",
+     "reject: local trace not a clique"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 17,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 17
+   }
+  },
+  "25": {
+   "algebra": {
+    "expected_e": 2,
+    "expected_mult_only_phi_q_minus_1": 8,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1,
+     5
+    ],
+    "tuples_mult_only": 8,
+    "tuples_mult_shift": 2
+   },
+   "aut": {
+    "ambient_closure_order": 48,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 48,
+    "expected_24e": 48,
+    "n": 506
+   },
+   "cliques": null,
+   "field": {
+    "e": 2,
+    "p": 5,
+    "poly_low_to_high": [
+     2,
+     0,
+     1
+    ],
+    "primitive": 6
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": null,
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 4
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 506,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 2
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 68,
+     "needed": 92
+    },
+    "two_switch_rejections": [
+     "reject: local trace not a clique",
+     "reject: local trace not a clique",
+     "reject: local trace not a clique"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 19,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 19
+   }
+  },
+  "27": {
+   "algebra": {
+    "expected_e": 3,
+    "expected_mult_only_phi_q_minus_1": 12,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      9,
+      9
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1,
+     3,
+     9
+    ],
+    "tuples_mult_only": 12,
+    "tuples_mult_shift": 3
+   },
+   "aut": {
+    "ambient_closure_order": 72,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 72,
+    "expected_24e": 72,
+    "n": 600
+   },
+   "cliques": null,
+   "field": {
+    "e": 3,
+    "p": 3,
+    "poly_low_to_high": [
+     1,
+     2,
+     0,
+     1
+    ],
+    "primitive": 3
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": null,
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 1
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 600,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 4
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 74,
+     "needed": 100
+    },
+    "two_switch_rejections": [
+     "reject: local partition at vertex",
+     "reject: local trace not a clique",
+     "reject: local trace not a clique"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 21,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 21
+   }
+  },
+  "32": {
+   "algebra": {
+    "expected_e": 5,
+    "expected_mult_only_phi_q_minus_1": 30,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      16,
+      16
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "tuples_mult_only": 30,
+    "tuples_mult_shift": 5
+   },
+   "aut": {
+    "ambient_closure_order": 120,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 120,
+    "expected_24e": 120,
+    "n": 870
+   },
+   "cliques": null,
+   "field": {
+    "e": 5,
+    "p": 2,
+    "poly_low_to_high": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "primitive": 2
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": null,
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 5
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 870,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 5
+     },
+     "t": [
+      2,
+      1,
+      0
+     ]
+    },
+    "literal_audit_cover": {
+     "literal_cover_traces": 89,
+     "needed": 120
+    },
+    "two_switch_rejections": [
+     "reject: local trace not a clique",
+     "reject: local trace not a clique",
+     "reject: local trace not a clique"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 26,
+    "max_common_diff_trace": 3,
+    "min_common_same_trace": 26
+   }
+  },
+  "4": {
+   "algebra": {
+    "expected_e": 2,
+    "expected_mult_only_phi_q_minus_1": 2,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1,
+     2
+    ],
+    "tuples_mult_only": 2,
+    "tuples_mult_shift": 2
+   },
+   "aut": {
+    "ambient_closure_order": 2,
+    "aut_equals_ambient_faithful": false,
+    "aut_order": 2,
+    "expected_24e": 48,
+    "n": 2
+   },
+   "field": {
+    "e": 2,
+    "p": 2,
+    "poly_low_to_high": [
+     1,
+     1,
+     1
+    ],
+    "primitive": 2
+   }
+  },
+  "5": {
+   "algebra": {
+    "expected_e": 1,
+    "expected_mult_only_phi_q_minus_1": 2,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1
+    ],
+    "tuples_mult_only": 2,
+    "tuples_mult_shift": 1
+   },
+   "aut": {
+    "ambient_closure_order": 24,
+    "aut_equals_ambient_faithful": false,
+    "aut_order": 48,
+    "expected_24e": 24,
+    "n": 6
+   },
+   "field": {
+    "e": 1,
+    "p": 5,
+    "poly_low_to_high": [
+     0,
+     1
+    ],
+    "primitive": 2
+   },
+   "fieldless_identifiability_candidates_passing": 1
+  },
+  "7": {
+   "algebra": {
+    "expected_e": 1,
+    "expected_mult_only_phi_q_minus_1": 2,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1
+    ],
+    "tuples_mult_only": 2,
+    "tuples_mult_shift": 1
+   },
+   "aut": {
+    "ambient_closure_order": 24,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 24,
+    "expected_24e": 24,
+    "n": 20
+   },
+   "cliques": {
+    "max_nontangent_clique": 5,
+    "nontangent_5_cliques": 24,
+    "nontangent_6_cliques": 0
+   },
+   "field": {
+    "e": 1,
+    "p": 7,
+    "poly_low_to_high": [
+     0,
+     1
+    ],
+    "primitive": 3
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": {
+    "configs_tried": 8,
+    "configs_valid_5clique": 8,
+    "configs_with_(1:1)_illegal": 0
+   }
+  },
+  "8": {
+   "algebra": {
+    "expected_e": 3,
+    "expected_mult_only_phi_q_minus_1": 6,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1,
+     2,
+     4
+    ],
+    "tuples_mult_only": 6,
+    "tuples_mult_shift": 3
+   },
+   "aut": {
+    "ambient_closure_order": 72,
+    "aut_equals_ambient_faithful": false,
+    "aut_order": 144,
+    "expected_24e": 72,
+    "n": 30
+   },
+   "cliques": {
+    "max_nontangent_clique": 5,
+    "nontangent_5_cliques": 24,
+    "nontangent_6_cliques": 0
+   },
+   "field": {
+    "e": 3,
+    "p": 2,
+    "poly_low_to_high": [
+     1,
+     1,
+     0,
+     1
+    ],
+    "primitive": 2
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": {
+    "configs_tried": 24,
+    "configs_valid_5clique": 0,
+    "configs_with_(1:1)_illegal": 24
+   }
+  },
+  "9": {
+   "algebra": {
+    "expected_e": 2,
+    "expected_mult_only_phi_q_minus_1": 4,
+    "exponent_solutions": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "exponent_solutions_are_frobenius": true,
+    "frobenius_exponents": [
+     1,
+     3
+    ],
+    "tuples_mult_only": 4,
+    "tuples_mult_shift": 2
+   },
+   "aut": {
+    "ambient_closure_order": 48,
+    "aut_equals_ambient_faithful": true,
+    "aut_order": 48,
+    "expected_24e": 48,
+    "n": 42
+   },
+   "cliques": {
+    "max_nontangent_clique": 5,
+    "nontangent_5_cliques": 96,
+    "nontangent_6_cliques": 0
+   },
+   "field": {
+    "e": 2,
+    "p": 3,
+    "poly_low_to_high": [
+     1,
+     0,
+     1
+    ],
+    "primitive": 4
+   },
+   "fieldless_identifiability_candidates_passing": 1,
+   "item2_construction": {
+    "configs_tried": 24,
+    "configs_valid_5clique": 24,
+    "configs_with_(1:1)_illegal": 0
+   },
+   "recognition": {
+    "accept": {
+     "certified": true,
+     "classes_ok": true,
+     "field_mode": "supplied",
+     "fieldless_candidates_passing": 1,
+     "fieldless_certified": true,
+     "generator_images_tested": 2
+    },
+    "corrupted_certificate": "reject: adjacency mismatch",
+    "geometric_graph": {
+     "n": 42,
+     "result": {
+      "certified": true,
+      "classes_ok": true,
+      "field_mode": "supplied",
+      "generator_images_tested": 1
+     },
+     "t": [
+      1,
+      1,
+      0
+     ]
+    },
+    "two_switch_rejections": [
+     "reject: local partition at vertex",
+     "reject: local partition at vertex",
+     "reject: local partition at vertex"
+    ]
+   },
+   "threshold": {
+    "audit_bound_diff": 6,
+    "audit_bound_same_q_minus_6": 3,
+    "max_common_diff_trace": 5,
+    "min_common_same_trace": 3
+   }
+  }
+ },
+ "qs": [
+  4,
+  5,
+  7,
+  8,
+  9,
+  11,
+  13,
+  16,
+  17,
+  19,
+  23,
+  25,
+  27,
+  32
+ ],
+ "schema": "c1244-v1"
+}

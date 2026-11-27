@@ -1,0 +1,369 @@
+#+title: C1244 report — verification of C1223 upgrades 1 and 3 (continuation-graph-rigidity)
+#+date: 2026-11-26
+
+* Verdicts
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-321e9b1148fb
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+| Audit claim (notes/C1223/report--continuation-graph-rigidity.org)  | Verdict                |
+|---------------------------------------------------------------------+------------------------|
+| 1a. Finiteness-free lem:isotopy for bijections D_F -> D_F'          | TRUE                   |
+| 1b. Characteristic-free lem:frobenius (four steps) for any fields   | TRUE                   |
+| 1c. thm:main and cor:reconstruction for every field with abs(F)>=9  | TRUE-with-corrections  |
+| 1d. cor:reconstruction: q'>=9 may be dropped                        | TRUE                   |
+| 3.1 Trace recovery in O(n^2) via local common-neighbour threshold   | TRUE-with-corrections  |
+| 3.1' Parenthetical sqrt(n) saving for the 4-clique-seed algorithm   | TRUE                   |
+| 3.2 Generator testing: O(n) fourth-partition test, one O(n^2) check | TRUE                   |
+| "optimal O(n^2)" / "linear in input size"                           | TRUE-with-corrections  |
+| 3.3 Fieldless reconstruction of the addition table                  | TRUE-with-corrections  |
+| (context) item 2: non-tangent 5-clique construction for all q>=7    | FALSE in char 2        |
+
+Short form of the corrections:
+1. 1c is correct mathematics, but the paper defines V_K and G_K only for finite planes; the
+   field-general statement needs the definitions restated for PG(2,F), the trace/class
+   characterisations phrased by cardinal inequalities (traces = maximal cliques with more than
+   five vertices; centre classes = maximal cliques of D_K with more than four members), and the
+   reconstruction corollary needs the two-field forms of both lemmas (the audit states them).
+   The threshold abs(F)>=9 is the proof threshold, not the truth threshold: the conclusion
+   also holds at q=7 (exact computation, matching the paper's census) and fails exactly at
+   q=2,3,4,5,8 among finite fields.
+2. 3.1 as written does not cover all traces: processing the vertices of one trace B_1 plus a
+   single vertex of B_2 recovers only B_1 and one more trace of B_1's class (32 of 44 traces at
+   q=13; 89 of 120 at q=32, exact). Corrected scheme: process every vertex of B_1 and of B_2,
+   where B_1, B_2 are two traces through a common vertex; then each class misses at most one
+   trace, which is the complement of the others. Cost stays O(n^2).
+3. "Optimal" holds in the adjacency-matrix (pair-probe) model, where an Omega(n^2) lower bound
+   holds on yes-instances. In the adjacency-list model the input has size Theta(n^{3/2}), so
+   O(n^2) is not linear in the input and optimality there is open.
+4. 3.3 is true as an identifiability statement (by the two-field lem:frobenius). Effectively,
+   the graph data determine the translation x -> 1-x only up to post-composition with
+   Aut(F^x); a field-axiom test selects it, and exactly one candidate passes. Cost
+   O(phi(q-1) q^3) within O(n^2).
+5. Item 2 (context only): the five points include (1:1) at infinity, which lies on the secant vw
+   (direction (1:-1)=(1:1)) in characteristic 2, so the construction is illegal for every even
+   q. Non-tangent 5-cliques still exist at q=8 (24) and q=16 (48) by exact count; only the
+   proof needs a characteristic-2 case.
+
+* Claim 1: field-general algebra and rigidity
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-321d0578df6c
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Notation: for a field F put D_F = F \ {0,1} and Omega_F = {(x,y) in D_F^2 : x != y}.
+Equations (mult) and (shift) are eq:mult, eq:shift of the paper, with alpha, beta, gamma,
+delta now bijections D_F -> D_F'.
+
+** Lemma A (isotopy, any fields with abs(F) >= 5)
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-321c7524879e
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+If bijections alpha, beta, gamma : D_F -> D_F' satisfy alpha(x)/beta(y) = gamma(x/y) for all
+distinct x,y in D_F, then alpha = beta = gamma = chi|_D for a group isomorphism
+chi : F^x -> F'^x.
+
+Proof. (i) For distinct x,y, gamma(x/y) in D_F', so gamma(x/y) != 1 and alpha(x) != beta(y).
+Given x, set y = beta^{-1}(alpha(x)); then alpha(x) = beta(y), so y = x, i.e. beta(x) =
+alpha(x). No finiteness is used: surjectivity of beta replaces the paper's
+"injective self-map of a finite set is bijective", and step (i) supplies the bridge the paper
+omits (C1223 gap 2). (ii) Put h = alpha = beta, gamma(1) = 1. For r, y, ry in D_F,
+h(ry) = gamma(r) h(y). If r, s, rs in D_F choose y in F^x \ {1, s^{-1}, (rs)^{-1}} (possible
+since abs(F^x) >= 4) to get gamma(rs) = gamma(r)gamma(s); for s = r^{-1} choose y notin {1,r}.
+The cases r = 1 or s = 1 are trivial. So gamma extends to a bijective homomorphism F^x -> F'^x.
+(iii) For distinct x,y in D_F take r = x/y: h(x)/gamma(x) = h(y)/gamma(y), so h = A gamma on
+D_F, whence A D_F' = D_F', i.e. F'^x \ {A} = F'^x \ {1}, A = 1. QED.
+
+Characteristic and finiteness: none used. The only size input is abs(F^x) >= 4.
+
+** Lemma B (translation, any fields with abs(F) >= 5)
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-321b69f6e55d
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+If bijections alpha, beta, gamma, delta : D_F -> D_F' satisfy (mult) and (shift), then
+alpha = beta = gamma = delta = chi|_D for a field isomorphism chi : F -> F'.
+
+Proof. Lemma A gives chi. With x = 1-z, y = 1-w in (shift), (x-1)/(y-1) = z/w, and
+eta(z) := 1 - chi(1-z) satisfies eta(z)/eta(w) = delta(z/w); eta maps D_F into D_F' because
+chi(1-z) in D_F'. Lemma A again: eta = delta = lambda|_D, lambda a group isomorphism, so
+  (*)  chi(1-z) + lambda(z) = 1   for z in D_F.
+1. lambda(-1) = -1. In any field x^2 = 1 iff x = +-1, so F^x has an element of order 2 iff
+   char F != 2, and then it is -1. A group isomorphism preserves this, so char F = 2 iff
+   char F' = 2, and lambda(-1) = -1 in both cases (in char 2, -1 = 1).
+2. For z in D_F put w = -z/(1-z). Then w != 0 and w != 1 (else 0 = 1), so w in D_F, and
+   1 - w = 1/(1-z). Apply (*) at w and multiplicativity with step 1:
+   1/chi(1-z) - lambda(z)/lambda(1-z) = 1.
+3. Substitute chi(1-z) = 1 - lambda(z) (nonzero, as lambda(z) in D_F'):
+   lambda(z)/(1-lambda(z)) = lambda(z)/lambda(1-z), and lambda(z) != 0, so
+   lambda(1-z) = 1 - lambda(z) = chi(1-z). As 1-z ranges over D_F, lambda = chi.
+4. Put chi(0) = 0. Then chi(1-z) = 1 - chi(z) for all z in F (z in D_F by step 3; z = 0, 1
+   directly). If a+b = 0 then chi(a) + chi(-a) = chi(a)(1 + chi(-1)) = 0 = chi(0). If
+   a+b != 0 put z = b/(a+b); then chi(a) + chi(b) = chi(a+b)(chi(1-z) + chi(z)) = chi(a+b).
+   So chi is additive, multiplicative and bijective: a field isomorphism. QED.
+
+Every step is an identity in an arbitrary field; division is only by elements shown nonzero.
+Characteristic 2 enters only in step 1, where -1 = 1 makes the claim trivial; characteristic 3
+plays no role. Finiteness, cyclicity of F^x and polynomial degree counting are not used.
+
+The paper's own route (cyclic F^x, polynomial of degree <= q-2 with q roots) is valid only for
+finite F; Lemma B replaces it uniformly.
+
+** Theorem C (field-general rigidity) and Corollary D
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-321a8d7b5850
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Definitions: for a field F let PG(2,F) be the Desarguesian plane, K a frame, V_K and G_K as in
+sec:def (no finiteness is needed to define them).
+
+Theorem C. If abs(F) >= 9 (finite or infinite) then Aut(G_K) = Stab_{PGammaL(3,F)}(K)
+≅ S_4 x Aut(F), acting faithfully on V_K.
+
+Corollary D. Let K in PG(2,F), J in PG(2,F') be frames, abs(F) >= 9, F' any field. Every
+graph isomorphism f : G_K -> G_J forces F ≅ F' and is induced by a unique semilinear bijection
+PG(2,F) -> PG(2,F') carrying K to J.
+
+Proof check of each ingredient for arbitrary F:
+- prop:normal: coordinate computation, field-free; each trace has abs(F)-3 legal points.
+- lem:frame-clique: (a) a tangent holds at most three points of a non-tangent clique: an outside
+  vertex reaches it only along three lines through the other frame points; (b) pigeonhole at a
+  vertex of a 6-clique; (c) the assignment argument (intersections of lines, the determinant
+  identity det(R-P,S-P) = (a+b+c)^2 - 3(ab+bc+ca) = 1, valid in every characteristic). No
+  counting over F. So every clique not inside a trace has at most five vertices, for every F.
+- cor:frame-traces: traces are cliques with abs(F)-3 > 5 vertices and are maximal (adding an
+  outside vertex gives a clique with > 5 vertices outside a trace). Hence traces are exactly
+  the maximal cliques with more than five vertices. No Zorn argument is needed: maximal cliques
+  are characterised directly. Needs abs(F) >= 9 (q-3 > 5); for infinite F trivially satisfied.
+- lem:centre-seeds: the disjointness statements are incidence arguments; a clique of D_K
+  mixing classes has at most four members; classes have abs(F)-2 > 4 members. For infinite F
+  phrase recovery as "the maximal cliques of D_K with more than four members are the four
+  centre classes".
+- thm:main proof: PGL(3,F) is sharply transitive on ordered frames (any field); the 24 frame
+  projectivities have matrices over the prime field, which every automorphism of F fixes, so
+  the stabiliser is S_4 x Aut(F); Lemma B makes the normalised automorphism a field
+  automorphism; faithfulness argument unchanged.
+- Corollary D: f carries traces to traces and classes to classes (intrinsic
+  characterisations); normalise both frames by projectivities so that the class order
+  matches; the four fibre relabellings are bijections D_F -> D_F' satisfying (mult), (shift);
+  Lemma B gives chi : F -> F'; f is induced by (x:y:z) -> (chi x: chi y: chi z) composed with
+  the two projectivities. Uniqueness by faithfulness. Cardinalities: if F is finite,
+  abs(V) = (q-2)(q-3) >= 42 forces F' finite with q' = q (the polynomial is injective on
+  integers >= 3, and q' in {2,3} gives 0 vertices); if F is infinite so is F'. Hence the
+  hypothesis on F' can be dropped (1d).
+
+Threshold. abs(F) >= 9 is exactly what the proof needs (q-3 > 5). The truth threshold is
+different (exact computation, section "Computation"): the conclusion of Theorem C holds at
+q = 7 (abs Aut = 24 = ambient, faithful), fails at q = 8 (144 vs 72, S_4 x S_3), q = 5 (48 vs
+24), q = 4 (2 vertices, ambient image order 2, kernel of order 24), and q = 2, 3 (empty graph).
+Among all fields the theorem therefore holds iff abs(F) notin {2,3,4,5,8}; the q = 7 case is a
+computational fact, not covered by Theorem C's proof. Lemmas A and B need only abs(F) >= 5;
+their conclusions also hold at q = 4 by exact count.
+
+What is not claimed: skew fields (commutativity is used in Lemma A, h(ry) = gamma(r) h(y));
+non-Desarguesian planes.
+
+* Claim 3: O(n^2) recognition
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-32198517b85d
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Model: n = (q-2)(q-3), d = 4(q-4), q = Theta(sqrt n). Unit-cost adjacency queries (adjacency
+matrix) and unit-cost field operations on a supplied model, as in thm:recognition.
+
+** Lower bound (adjacency-matrix model)
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-3218b0938c75
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+On a yes-instance a correct deterministic algorithm must query all n(n-1)/2 pairs: if a pair
+were unqueried, flipping it changes the edge count away from 2(q-2)(q-3)(q-4), giving a
+non-frame graph with the same query transcript, which the algorithm would also accept. So
+Omega(n^2) is tight there. In the adjacency-list model the input has Theta(n + m) =
+Theta(n^{3/2}) size; there the certificate check alone can be done in O(n^{3/2}) (both graphs
+are 4(q-4)-regular, so "every listed edge agrees in exactly one coordinate" plus injectivity
+of coordinates suffices), and the O(n^2) bound is not shown optimal.
+
+** Trace recovery: local threshold (q >= 13)
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-32170f9f4d59
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Fix v and adjacent u, w in N(v). Same trace B through v: B \ {v,u,w} gives at least q-6 common
+neighbours inside N(v). Different traces u in B_1, w in B_2 through v: a vertex off a trace
+has at most three neighbours on it (lem:seeds), and v, u are two of w's neighbours on B_1, so
+at most 1 in B_1 \ {v,u}; likewise at most 1 in B_2 \ {v,w}; at most 2 each in B_3 \ {v},
+B_4 \ {v}: total at most 6. Non-adjacent pairs of N(v) are in different traces. So for
+q >= 13 (q-6 >= 7 > 6) "adjacent and at least 7 common neighbours in N(v)" is exactly the
+same-trace relation. Exact computation (all v, all edges of G[N(v)], q = 9..32): minimum
+same-trace count = q-6; maximum different-trace count = 5 in odd characteristic and 3 in
+characteristic 2 (never 6). Hence the test fails at q = 9 (3 < 5) and ties at q = 11 (5 = 5):
+q >= 13 is the exact range of this test; q in {9,11} are constant size.
+
+Cost per v: G[N(v)] has O(q^2) edges, each count O(d): O(q^3) = O(n^{3/2}).
+
+Coverage — the audit's scheme is wrong. Running at the q-3 vertices of B_1 returns B_1 and,
+for each other class, the q-3 traces meeting B_1; it returns no other trace of B_1's class. One
+vertex of B_2 adds one more. Exact counts of traces recovered by the literal scheme:
+
+| q              |  13 |  16 |  17 |  19 |  23 |  25 |  27 |  32 |
+|----------------+-----+-----+-----+-----+-----+-----+-----+-----|
+| literal scheme |  32 |  41 |  45 |  50 |  62 |  68 |  74 |  89 |
+| needed 4(q-2)  |  44 |  56 |  60 |  68 |  84 |  92 | 100 | 120 |
+
+Corrected scheme (implemented and tested): take the four traces through v_0, B_1 and B_2 two of
+them; run the local test at every vertex of B_1 and of B_2. A class-c trace is missed only if
+it is disjoint from B_1 (c != class B_1) or from B_2 (c != class B_2); since a class partitions
+V and distinct traces of one class are disjoint, each class has at most one trace missing, and
+then it is V minus the union of the others. Group the recovered traces into classes by the
+edge-seed closures of lem:centre-seeds (mixed cliques have at most 4 members; a partial class
+has at least q-3 > 4), then complete by complement. Cost 2(q-3) * O(q^3) = O(n^2).
+
+Parenthetical (3.1'): computing the closure of a 4-clique seed {v_1..v_4} by scanning N(v_1)
+instead of V costs O(d) instead of O(n); with O(n d^3) seeds this is O(n^3) instead of
+O(n^{7/2}). TRUE.
+
+** Generator testing (3.2)
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-32160e02612e
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+For a candidate image of the cyclic witness, the coordinate map is a group isomorphism of the
+completed division table, so classes 1, 2, 3 are automatically the fibres of x, y, x/y. If
+class 4 equals the fibres of (x-1)/(y-1) (O(n) test with arrays indexed by field elements),
+then for a true frame graph adjacency = "share a trace" (prop:intersection) = "agree in one
+coordinate", so the full O(n^2) check passes. Hence for a frame graph the first passing
+candidate certifies, and if it fails the full check the input is not a frame graph; soundness
+remains the final check itself. Cost O(phi(q-1) n) + O(n^2). TRUE.
+
+Remaining steps: degree check O(n^2); disjointness graph on <= 4(q-2) traces O(q^3);
+edge-seed closures O(q^2) edges x O(q^2) = O(n^2) worst case on arbitrary inputs; table
+completion and cyclic witness O(q^3). Total O(n^2). TRUE-with-corrections (coverage).
+
+** Fieldless reconstruction (3.3)
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-3215e02da3ad
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Write s(x) = 1-x. The class-4 label of (x,y) is s(x)/s(y). Row x misses exactly the class-4
+trace labelled s(x), which identifies class-4 traces with rows; in these labels class 4 is the
+punctured division table of the group transported by s, x <> y = s^{-1}(s(x)/s(y)). Completing
+it gives a cyclic group A', and s extends to an isomorphism A' -> F^x sending the new
+identity to 1. Graph data determine s only up to post-composition with Aut(F^x), i.e.
+phi(q-1) candidates. For each candidate define -1 (the order-2 element if q-1 is even, else 1),
+1 + t = s(-t), a + b = a(1 + b/a), and test the field axioms in O(q^3).
+
+Uniqueness: if two candidates s_1, s_2 both give fields F_1, F_2 on the same multiplicative
+group, the partitions of Omega by s_i(x)/s_i(y) coincide (both are the fibres of x <> y), so
+the identity map F_1 -> F_2 satisfies (mult) and (shift); Lemma B (two-field form) makes it a
+field isomorphism, so the additions agree and s_1 = s_2. Existence: the true s is a candidate.
+Hence exactly one candidate passes, at total cost O(phi(q-1) q^3) = O(n^2), and a fieldless
+certificate (field tables + pairwise adjacency) is checkable in O(q^3 + n^2). Exact computation
+confirms exactly one passing candidate for every q in 5..32 tested, both in the true field and
+inside the recogniser.
+
+* Computation
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-32140d2049a3
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Bundle (all under notes/C1244/):
+- c1244_verify.py — generator and checker (independent of the paper's verification/ code).
+- c1244_certificate.json — canonical JSON output (sort_keys, no timestamps, deterministic seeds).
+- SHA256SUMS — hashes of both:
+  : 0090c0c68cc06f3024207b67cc13ad11af9b569f72e7146ec5f51e7f86696653  c1244_verify.py (33450 bytes)
+  : 349138da35e56b46a54db0eaee1df7bc6507e73fccf5eb6c1e8f6a0d3bd36881  c1244_certificate.json (20388 bytes)
+
+Replay (working directory notes/C1244, about 20 s):
+: nix shell nixpkgs#nauty nixpkgs#python3 --command python3 c1244_verify.py --check c1244_certificate.json
+prints =OK <sha256>= or exits 1 on any drift. Regenerate with =--out c1244_certificate.json=.
+Versions used: nauty 2.9.3 (dreadnaut), Python 3.13.18.
+
+Domain: q in {4,5,7,8,9,11,13,16,17,19,23,25,27,32} (characteristic 2: 4, 8, 16, 32;
+characteristic 3: 9, 27). Fields are built from the smallest monic irreducible polynomial.
+Non-tangent clique census only for q <= 16; recognition for q >= 9.
+
+Results (exact):
+
+|  q | e | tuples (mult)+(shift) | tuples (mult) | Aut(G_K) | ambient closure | Thm C conclusion |
+|----+---+-----------------------+---------------+----------+-----------------+------------------|
+|  4 | 2 |                     2 |             2 |        2 |               2 | fails (kernel)   |
+|  5 | 1 |                     1 |             2 |       48 |              24 | fails            |
+|  7 | 1 |                     1 |             2 |       24 |              24 | holds            |
+|  8 | 3 |                     3 |             6 |      144 |              72 | fails            |
+|  9 | 2 |                     2 |             4 |       48 |              48 | holds            |
+| 11 | 1 |                     1 |             4 |       24 |              24 | holds            |
+| 13 | 1 |                     1 |             4 |       24 |              24 | holds            |
+| 16 | 4 |                     4 |             8 |       96 |              96 | holds            |
+| 17 | 1 |                     1 |             8 |       24 |              24 | holds            |
+| 19 | 1 |                     1 |             6 |       24 |              24 | holds            |
+| 23 | 1 |                     1 |            10 |       24 |              24 | holds            |
+| 25 | 2 |                     2 |             8 |       48 |              48 | holds            |
+| 27 | 3 |                     3 |            12 |       72 |              72 | holds            |
+| 32 | 5 |                     5 |            30 |      120 |             120 | holds            |
+
+What each column certifies:
+- tuples (mult)+(shift): order of the colour-preserving automorphism group (nauty) of the
+  incidence graph Omega + four symbol classes; this equals the number of solution tuples
+  (alpha,beta,gamma,delta). It equals e = abs(Aut F_q) for every q, confirming Lemma B's
+  conclusion independently of its proof (including q = 4, outside the proof's range).
+- tuples (mult): same for (mult) alone; equals phi(q-1) = abs(Aut(C_{q-1})), confirming Lemma A.
+- exponent check: the pairs (m,n) with (1-z)^m + z^n = 1 on D are exactly m = n = p^r, all q.
+- Aut(G_K): nauty group order on the normal-form graph. Ambient closure: order of the
+  permutation group generated by the 24 frame projectivities and Frobenius (every generator
+  checked edge by edge). Equality with 24e certifies Aut = ambient and faithfulness.
+- recognition (q >= 9): the corrected recogniser accepts a deterministic random relabelling and
+  certifies by the full pairwise check in both supplied-field and fieldless modes; it also
+  recognises G_K rebuilt from raw projective incidence for a frame in the audit's affine
+  position (an independent construction, certified isomorphic to the normal form); three
+  degree-preserving 2-switches per q are rejected (all at trace recovery); swapping two
+  coordinates of a valid certificate is rejected by the checker.
+- non-tangent cliques (q <= 16): maximum size 5 at every q in {7,8,9,11,13,16}; no 6-clique;
+  number of non-tangent 5-cliques 24, 24, 96, 168, 264, 48 respectively.
+- item-2 construction: valid for all admissible (t,a) at q = 7, 9, 11, 13 (8, 24, 48, 80 of 8,
+  24, 48, 80); invalid for all at q = 8, 16 because (1:1) at infinity is illegal.
+
+Not certified: anything for infinite fields (covered only by the proofs above); running-time
+constants (complexity is argued, not timed); negative instances that pass partition recovery
+(the 2-switches fail early); q > 32.
+
+Trusted boundary: nauty for the group orders; the Python field arithmetic (cross-checked by
+the exponent identities and by the recogniser's certified isomorphisms between two
+independent constructions).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a21b79-8b03-731a-9751-32136c14fa87
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+ej + tt closeout pass run after the gate checks.
+
+1. Settled. Why abs(F) >= 9 and not the truth threshold: the proof threshold is q-3 > 5; the
+   conclusion also holds at q = 7 by computation. The exact finite failure set is
+   {2,3,4,5,8}. The q = 7 case stays computational (paper's census + this bundle); a
+   computation-free proof at q = 7 would need an argument beyond the clique bound, since
+   traces have only 4 vertices there.
+2. Settled. Lemmas A, B hold at q = 4 although the proof needs abs(F^x) >= 4: direct count.
+3. Open, non-load-bearing. The different-trace common-neighbour maximum is 5 (odd q) and 3
+   (even q), never the proven 6. The bound 6 already suffices for q >= 13 and the tie at q = 11
+   means sharpening it cannot extend the test below 13, so no owner is needed unless a tighter
+   local test is wanted.
+4. Open, non-load-bearing. Non-tangent 5-clique counts 24, 24, 96, 168, 264, 48 at q = 7, 8, 9,
+   11, 13, 16 have no formula yet; the char-2 values (24 at 8, 48 at 16, i.e. 3q) differ in shape
+   from the odd ones. Relevant only to C1223 item 2 and Problem prob:boundary-proof; owner
+   would be any successor that lands item 2.
+5. Open (gate: a successor card). Optimal recognition in the adjacency-list model: is there an
+   O(n^{3/2}) = O(m) algorithm? Certification is O(m); trace recovery is the bottleneck.
+6. No other genuine mystery remains for claims 1 and 3.

@@ -1,0 +1,123 @@
+#+title: C1244 proposed manuscript change — papers/continuation-graph-rigidity (NOT APPLIED)
+#+date: 2026-11-26
+
+Target: papers/continuation-graph-rigidity/continuation_graph_rigidity.tex. Evidence:
+notes/C1244/report.org. Landing belongs to a successor card; nothing here is applied.
+
+* Scope decision for the author
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4f31eba3c0b
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+The paper is framed for finite planes (title, MSC 51E21, sec:def). Two options:
+1. Minimal: keep the finite setting, replace the two lemma proofs by the field-general ones
+   (shorter, and fixes the omitted step in lem:isotopy), and add one remark stating the
+   field-general theorem with a proof sketch.
+2. Full: restate sec:def for PG(2,F) and promote the field-general theorem and corollary.
+Recommendation: option 1, since it keeps the paper's scope and loses nothing.
+
+* Change 1 — lem:isotopy (statement unchanged; proof, first paragraph)
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4f2216f6068
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Replace "The map (x,y) -> (alpha(x),beta(y)) sends Omega injectively to itself and hence
+bijectively ... Thus alpha = beta =: h." by:
+
+  For distinct x,y in D, gamma(x/y) lies in D, so gamma(x/y) != 1 and alpha(x) != beta(y).
+  Given x, let y = beta^{-1}(alpha(x)); then alpha(x) = beta(y), so y = x. Thus
+  alpha = beta =: h.
+
+Rest of the proof unchanged. Optional sentence: "The proof uses neither finiteness nor
+cyclicity; it holds for bijections D_F -> D_F' between arbitrary fields with abs(F) >= 5."
+
+* Change 2 — lem:frobenius (statement unchanged; proof after the definition of lambda)
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4f104e7908d
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Replace the paragraph beginning "Since F_q^x is cyclic ..." through the end of the proof by
+steps 1-4 of Lemma B in report.org (lambda(-1) = -1; substitution w = -z/(1-z); lambda = chi;
+additivity via z = b/(a+b)). End with "Hence chi, extended by chi(0) = 0, is a field
+automorphism, and alpha = beta = gamma = delta = chi on D."
+
+* Change 3 — new remark after cor:reconstruction (option 1)
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4f057f6f7b8
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+  Remark (Arbitrary fields). Lemmas lem:isotopy and lem:frobenius hold verbatim for
+  bijections D_F -> D_F' between arbitrary fields with abs(F) >= 5, with conclusion a field
+  isomorphism F -> F'. Lemma lem:frame-clique, Corollary cor:frame-traces and Lemma
+  lem:centre-seeds use only incidence and the inequalities abs(F)-3 > 5, abs(F)-2 > 4. Hence
+  for every field F with abs(F) >= 9, finite or infinite, and a frame K in PG(2,F),
+  Aut(G_K) = Stab_{PGammaL(3,F)}(K) ≅ S_4 x Aut(F), and every isomorphism G_K -> G_J with
+  J a frame in PG(2,F') forces F ≅ F' and extends uniquely to a semilinear bijection. Over an
+  infinite field the tangent traces are the maximal cliques with more than five vertices and
+  the centre classes are the maximal cliques of D_K with more than four members.
+
+* Change 4 — cor:reconstruction hypothesis
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4ef0955c5a9
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+"where q,q' >= 9" -> "where q >= 9 and q' is any prime power". The proof already forces q = q'
+from (q-2)(q-3); add "(for q' in {2,3} the graph is empty)".
+Optional: note that by prop:boundary the conclusion also holds for q = q' = 7.
+
+* Change 5 — thm:recognition: O(n^2)
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4eee67996d1
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+Statement: "uses O(n^{7/2}) elementary adjacency and field operations" -> "uses O(n^2)
+adjacency queries and field operations, which is optimal when adjacency is given by queries
+(an accepting run must query every pair)". State the input model explicitly (adjacency
+matrix / pair oracle).
+
+Box step 2 and proof "Recover the partitions": replace four-clique seeding by:
+  For q >= 13: at a vertex v, two adjacent neighbours lie on the same trace through v iff
+  they have at least 7 common neighbours in N(v) (same trace: at least q-6; different traces:
+  at most 1+1+2+2 = 6 by lem:seeds). Apply this at v_0, then at every vertex of two traces
+  B_1, B_2 through v_0. Each class then misses at most one trace, recovered as the complement.
+  For q in {9,11} use lem:seeds directly (constant size).
+Box step 3 and proof "Assign field values": test the fourth-partition identity for each
+primitive image in O(n) and run the pairwise check once, on the first passing image (for a
+frame graph every passing image is an isomorphism).
+Cost paragraph: per-vertex local test O(q^3); 2(q-3) vertices: O(n^2); disjointness graph
+O(q^3); edge-seed closures O(n^2); table and generator O(q^3 + phi(q-1) n); final check O(n^2).
+Update the "Cost" paragraph and any O(n^{7/2}) mention in the introduction/abstract/appendix
+(not audited here; grep the source).
+
+Caution: C1223 item 3.1's wording ("B_1 plus one vertex of B_2 hits every trace") is false
+and must not be copied.
+
+* Change 6 (optional) — fieldless recognition remark
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4eda7665bb5
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+  Remark. No field model is needed: class 4 identifies each of its traces with the row that
+  misses it, giving a second punctured division table conjugate to the first by x -> 1-x.
+  This determines x -> 1-x up to an automorphism of F^x; exactly one of the phi(q-1)
+  candidates yields a field (by lem:frobenius applied to two field structures with the same
+  multiplication), found in O(phi(q-1) q^3) operations. The output field tables and
+  coordinates form a certificate checkable in O(q^3 + n^2).
+
+* Not to adopt from C1223 without repair
+:PROPERTIES:
+:ID: org:01a21b79-ed7e-776e-b395-d4ec2a321811
+:ADDED: [2026-11-26 Thu 22:28]
+:END:
+
+C1223 item 2 (sharpness of lem:frame-clique for every q >= 7): the explicit five-point
+construction uses (1:1) at infinity, which is on the secant vw in characteristic 2. It is
+valid for odd q only. Non-tangent 5-cliques do exist at q = 8, 16 (exact count), so a
+characteristic-2 construction is needed before claiming "every q >= 7".
