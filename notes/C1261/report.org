@@ -1,0 +1,81 @@
+#+title: C1261 report — Major revision of papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex addressing C1260 referee report
+#+date: 2026-11-27
+#+LANE: continuation
+
+* Summary
+
+Addressed all 5 major comments and all 10 minor comments from the fresh-context
+gpt-6-astra cold referee report (notes/C1260/2026-11-27-cold-referee.md). The
+revised 15-page manuscript compiles cleanly with zero errors, zero warnings,
+and zero undefined references/citations.
+
+* Point-by-point disposition
+
+** Major comments
+
+1. *M1 (`thm:k-of-n` — nonemptiness, full natural group $S_I\times S_{I^c}$, and abstract):*
+   - Added explicit nonemptiness/fibre-size hypothesis $|F|\ge n$.
+   - Defined the natural semilinear group $\Gamma_{n,I}(F)=(S_I\times S_{I^c})\times\Aut(F)$
+     and semilinear rigidity relative to it.
+   - Qualified $k\le n-3$ by $|F|\ge 7$ (where $(|F|-2)!>6\,|\Aut(F)|$) and
+     $k=n-2$ by $\Aut(F^\times)\not\subseteq\langle\mathrm{inv}\rangle\times\Aut(F)$
+     (explicitly noting the $\F_5$ small-field examples $G_{5,2}(\F_5)\cong C_6$
+     and $G_{5,3}(\F_5)$ triangular prism).
+   - Replaced the unconditional "if and only if" in the abstract with the exact
+     qualified statement.
+
+2. *M2 (`thm:recognition` — complete algorithm, completeness proof, exact complexity):*
+   - Replaced the Step 4 propagation sketch with the explicit deterministic
+     primitive-root chain algorithm at $n=5$: $(q-2)^2$ trials $(i_0,R)\in D\times\cP_1^{(5)}$,
+     each walking $i_t$ along $R=\{x/y=\zeta\}$ in $O(q)$ time to produce a
+     complete bijection $\ell:D\to D_{\F_q}$ and verifying $\cP_1,\cP_0,\cP_2$
+     in $O(q^2)$ time; proved completeness from Proposition `prop:stabilizer`
+     and total cost $O(q^4)=O(|E|)$, giving a clean $O(|E|\,n^2)$ total bound
+     for all $n\ge 6$.
+   - Corrected Step 2's per-fibre clique-verification and edge-marking cost to
+     $O(nf^2)$ per fibre ($O(M\,n)$ total) with explicit word-RAM timestamp
+     arrays and arbitrary-input rejection bounds.
+   - Specified the recursive quotient union--find construction explicitly.
+
+3. *M3 (`prop:normalizer-tower` and `prop:piecewise-frob` — proof vs computation):*
+   - Separated structural group-theoretic statements (centralizer $N_{S_n}(H)/H$
+     on $S_n/H$; involution $\iota$ commuting with $S_5\times\Aut(\F_9)$ and
+     preserving edges within $A$ and within $B$) from computationally certified
+     adjacency preservation, `nauty` upper bounds, direct-product structure,
+     and two-resolution claims.
+
+4. *M4 (Tables and computational supplement):*
+   - Added explicit characteristic-2 factorizations \eqref{eq:char2-dx}, the
+     complete 23-permutation characteristic-3 partition table (`tab:char3`),
+     and the 10-point 5-coordinate table over $\Q(\omega)$ (`tab:ten-clique`).
+   - Expanded Appendix `sec:verification` with full 64-character SHA-256
+     hashes, exact replay commands, explicit irreducible moduli for
+     $\F_8,\F_9,\F_{16},\F_{25},\F_{27}$, and benchmark hardware/timing scope.
+   - Added Zenodo concept DOI `10.5281/zenodo.22651105` and theorem-level
+     citations to `ContinuationPaper`.
+
+5. *M5 (Boundary qualification and $q=11$ alignment):*
+   - Qualified "complete boundary" throughout to finite fields with fibre size
+     $\ge 2$ ($q\ge n$), explicitly noting the edgeless nonempty cases
+     $G_5(\F_4)$ and $G_6(\F_5)$.
+   - Aligned Open Problem 7.2 with `thm:main` so both $q=11$ and $q=13$ are
+     consistently presented as computationally certified.
+
+** Minor comments (1--10)
+
+1--2. Table `tab:regimes`: changed "Max non-fibre clique = 2" to "None" for
+      $n\ge 6$ and clarified non-fibre cliques have size $\ge 3$.
+3. Changed "linear space" to "partial linear space" throughout.
+4. Scoped harmonic $a\in\{-1,2,1/2\}$ explicitly to $\mathrm{char}\,F\ne 2,3$.
+5. Fixed `lem:transversals`: distinguished $(z_r)$ and $(w_r)$, corrected the
+   forbidden count to $n$ giving $(|F|+1)-n=|F|-(n-1)$, added the converse
+   direction of $L\sim L'$, and proved legality of the intersection point in
+   $L\cap L'$ via $M_1,M_2$.
+6. Replaced "orthogonal" in the abstract with "with intersection matrix $6(J_6-I_6)$".
+7. Added $S_5$-transitivity + singleton char-3 anharmonic orbit of $-1$ in
+   `prop:piecewise-frob`.
+8. Introduced $u=(x,y)\in B$ before referencing $(x^3,y^3)$.
+9. Added range hypothesis $|F|\ge n$ to the coding remark, justified equality
+   of minimum distance $n-1$, and clarified "Hamming-isometry group of the code".
+10. Specified x86_64 Linux, Python 3.13, and excluded graph construction in the
+    benchmark remark.

@@ -19,6 +19,7 @@
 - [2026-11-27 Fri 11:57] [[file:../C1258/index.org][C1258]] — O(|E|*n^2+q^3) G_n(F_q) recognizer certified up to |V|=3024 (0.74s pure Python); F_8 S_n x S_3 tower + G_5(F_7) unified via N_{S_n}(H)/H
 - [2026-11-27 Fri 12:24] [[file:../C1259/index.org][C1259]] — Drafted and compiled 13-page standalone manuscript papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex (all-n rigidity, k-of-n threshold, sharp n=5 clique bounds, unified boundary, O(|E|*n^2+q^3) recognition)
 - [2026-11-27 Fri 12:39] [[file:../C1260/index.org][C1260]] — Cold gpt-6-astra referee read complete: Major revision (core stable-range thm:main passes; 5 major + 10 minor comments recorded in notes/C1260/2026-11-27-cold-referee.md)
+- [2026-11-27 Fri 12:51] [[file:../C1261/index.org][C1261]] — Addressed all 5 major and 10 minor comments from C1260 cold referee report; rebuilt 15-page PDF cleanly with zero warnings/errors
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation
