@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1258
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1257 (algorithmic recognizer + F_8 tower); user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21e5b-9849-741b-952a-8dd228cf3ac2
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 11:54]
+  Note: Implementing O(|E|*q) G_n(F_q) recognizer (n>=6) with coordinate certificate + certifying F_8 S_n x S_3 group-theoretic tower
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 11:57]
+  Note: O(|E|*n^2+q^3) G_n(F_q) recognizer certified up to |V|=3024 (0.74s pure Python); F_8 S_n x S_3 tower + G_5(F_7) unified via N_{S_n}(H)/H
+  User: tavis
+:END:
+#+title: C1258 — M_{0,n}(F) O(|E|*q) recognizer prototype (n>=6) and F_8 S_n x S_3 tower mechanism
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e5b-9849-741b-952a-8dd181afe43d
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+
+M_{0,n}(F) O(|E|*q) recognizer prototype (n>=6) and F_8 S_n x S_3 tower mechanism
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e5b-9849-741b-952a-8dd0d9fbe4eb
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+
+Allowed paths: notes/C1258/. No paper edits.
+
+Gate:
+1. Implement O(|E|*n^2 + q^3) adjacency-list recognizer for G_n(F_q) (n >= 6)
+   with full coordinate reconstruction and independent edge-by-edge checker.
+2. Certify positive scrambled instances (up to |V| = 3024) and negative controls.
+3. Certify the group-theoretic N_{S_n}(H)/H explanation of the F_8 S_n x S_3 tower.
+4. Commit reproducible script + JSON certificate + SHA256SUMS and notes/C1258/report.org.
+
+* DONE M_{0,n}(F) O(|E|*q) recognizer prototype (n>=6) and F_8 S_n x S_3 tower mechanism
+:PROPERTIES:
+:ID: org:01a21e5b-9849-741b-952a-8dcf77a1735d
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+
+Completed. Report: notes/C1258/report.org. Certificate bundle:
+notes/C1258/c1258_recognizer_and_f8.py, notes/C1258/c1258_recognizer_and_f8.json,
+notes/C1258/SHA256SUMS.

@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1259
+:LANE:     continuation
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1256-C1258 (full standalone paper); user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21e5b-989b-70a1-a9af-83bc8a9b3886
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+#+title: C1259 — Draft standalone paper: Combinatorial rigidity of forgetful-map graphs on M_{0,n}(F)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e5b-989b-70a1-a9af-83bb69090ad7
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+
+Draft standalone paper: Combinatorial rigidity of forgetful-map graphs on M_{0,n}(F)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e5b-989b-70a1-a9af-83ba6fa0208d
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Draft standalone paper: Combinatorial rigidity of forgetful-map graphs on M_{0,n}(F)
+:PROPERTIES:
+:ID: org:01a21e5b-989b-70a1-a9af-83b9383663bc
+:ADDED: [2026-11-27 Fri 11:54]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

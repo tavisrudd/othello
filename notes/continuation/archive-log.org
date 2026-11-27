@@ -16,6 +16,7 @@
 - [2026-11-27 Fri 11:05] [[file:../C1254/index.org][C1254]] — Attributions landed (AAS, Albert via BCPS, Halevi-Kaplan, Havlicek, JKL, Naik); cor:four-pencils added; ledger committed but not exported (exclusion decision pending); mirror 9a16679 from 40bc88bdb
 - [2026-11-27 Fri 11:35] [[file:../C1256/index.org][C1256]] — CLEAR GO for companion note: 10-clique bound & partition recovery proved field-generically (Aut(G5)=S5xAut(F) for |F|>=14); q=5,7,8,9 boundary classified; lit audit clear (MathSciNet uncovered)
 - [2026-11-27 Fri 11:47] [[file:../C1257/index.org][C1257]] — M_{0,n} mining complete: all 5 G5 clique regimes sharp (only q=13 computational), G5(F9) piecewise Frobenius, n=6 boundary closed (q=8 unique exception with 6(J6-I6) duality), k-of-n hierarchy & G7(F7) rigid
+- [2026-11-27 Fri 11:57] [[file:../C1258/index.org][C1258]] — O(|E|*n^2+q^3) G_n(F_q) recognizer certified up to |V|=3024 (0.74s pure Python); F_8 S_n x S_3 tower + G_5(F_7) unified via N_{S_n}(H)/H
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

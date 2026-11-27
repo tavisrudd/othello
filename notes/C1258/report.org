@@ -1,0 +1,80 @@
+#+title: C1258 report — O(|E|*n^2 + q^3) adjacency-list recognizer for G_n(F_q) (n >= 6) and group-theoretic explanation of the F_8 S_n x S_3 tower
+#+date: 2026-11-27
+#+LANE: continuation
+
+* Summary
+
+1. *Adjacency-list recognizer & coordinate certificate for G_n(F_q) (n >= 6):*
+   Implemented and certified `recognize_Gn(adj, n, q)` in pure Python with an
+   independent O(|E|*n) bijection + edge-preservation checker:
+   - Step 1: Extract fibres in O(|E|*n) via L = {u, v} U (N(u) cap N(v)) for
+     uncovered edges (valid because G_n(F_q) has zero non-fibre triangles for
+     all n >= 6).
+   - Step 2: Group fibres into n fibration classes via connected components of
+     "disjoint and > tau common transversals" (tau = 1 for n >= 7, 4 for n = 6).
+   - Step 3: Recursively quotient along the last class down to n = 5, solve
+     (x, y) from the first 4 classes by BFS propagation on the division /
+     shifted-division tables, and lift back up m = 6..n in O(|V|*n) using the
+     unique missing x_{m-4}-value on each P_{m-2}-fibre.
+   - All 5 scrambled positive instances recognized and independently verified
+     in < 0.9s pure Python (up to G_7(F_11) with 3,024 vertices / 52,920 edges
+     in 0.74s and G_8(F_9) with 2,520 vertices / 20,160 edges in 0.44s).
+   - Both negative controls (2-edge rewired G_7(F_8) preserving degree sequence,
+     and the ambiguous boundary G_6(F_8)) rejected cleanly.
+
+2. *Exact 3-line group-theoretic explanation of the F_8 S_n x S_3 tower:*
+   Over F_8, |P^1(F_8)| = 9 and PGL(2,8) (order 504) is sharply 3-transitive.
+   For n = 5, 6, 7, S_n acts transitively on M_{0,n}(F_8) = S_n / H, where H is
+   the PGL(2,8)-stabilizer of an n-subset of P^1(F_8). The centralizer of left
+   S_n-multiplication on S_n / H is the normalizer quotient N_{S_n}(H) / H:
+   - n = 5: H = V_4 (order 4),      |N_{S_5}(H)| = 24 => quotient = 6 (S_3 = 2 * Aut(F_8)).
+   - n = 6: H = S_3^reg (order 6),  |N_{S_6}(H)| = 36 => quotient = 6 (S_3 = 2 * Aut(F_8)).
+   - n = 7: H = D_7 (order 14),     |N_{S_7}(H)| = 42 => quotient = 3 (C_3 = Aut(F_8) only!).
+   Thus the extra index-2 involution in the F_8 tower (G_4, G_5, G_6) is the
+   non-Frobenius coset of Aut(F_8) = C_3 inside N_{S_n}(H)/H ~= S_3, and it
+   terminates at n = 7 because N_{S_7}(D_7)/D_7 = AGL(1,7)/D_7 ~= C_3 has no
+   extra index-2 coset.
+
+* Benchmark and certificate data (c1258_recognizer_and_f8.json)
+
+| Instance   | |V|  | |E|   | Recognized | Pure-Python time |
+|------------+------+-------+------------+------------------|
+| G_6(F_11)  |  504 |  9072 | True       | 0.058s           |
+| G_7(F_8)   |  360 |  2520 | True       | 0.036s           |
+| G_7(F_9)   |  840 |  8820 | True       | 0.153s           |
+| G_7(F_11)  | 3024 | 52920 | True       | 0.741s           |
+| G_8(F_9)   | 2520 | 20160 | True       | 0.439s           |
+
+Negative controls:
+- G_7(F_8) with 2 edges rewired (same degree sequence): rejected (`fibre_size_mismatch`).
+- G_6(F_8) (ambiguous boundary): rejected (`axis_count_180_expected_6`).
+
+* Evidence bundle
+
+- notes/C1258/c1258_recognizer_and_f8.py — recognizer, independent checker, and F_8 normalizer verifier.
+- notes/C1258/c1258_recognizer_and_f8.json — canonical certificate (schema c1258-recognizer-and-f8/1).
+- notes/C1258/SHA256SUMS:
+  : 57468a7726e9c3f64d3ae7f2e547dde721cf68b6a30d834559852ef38a5b962e  c1258_recognizer_and_f8.py
+  : eabc83043e2c24b747d990a3d6e9a236bcc64d7ad3dc8fab44a14a43d3e50b95  c1258_recognizer_and_f8.json
+Replay (working directory notes/C1258, ~2s):
+: nix shell nixpkgs#nauty nixpkgs#python3 --command python3 c1258_recognizer_and_f8.py --check c1258_recognizer_and_f8.json
+
+* ej + tt closeout and Mystery ledger
+
+- ej (done): missing-value lift step makes the recursive coordinate readout
+  O(|V|*n) with zero search above n = 5; F_8 tower mystery completely settled by
+  N_{S_n}(H)/H.
+- tt: The same normalizer-quotient lens explains G_5(F_7) too: |M_{0,5}(F_7)|=20
+  is a single S_5-orbit S_5/D_3, and N_{S_5}(D_3)/D_3 = (D_3 x C_2)/D_3 = C_2
+  (order 2)! That unifies G_5(F_7) and the entire F_8 tower under one single
+  group-theoretic mechanism: transitive S_n-action S_n/H with N_{S_n}(H)/H
+  strictly larger than Aut(F_q)!
+
+Mystery ledger:
+1. Settled. F_8 S_n x S_3 tower (n = 4, 5, 6 -> dies at n = 7): explained by
+   N_{S_n}(H)/H = S_3 (n=5,6) vs C_3 (n=7).
+2. Settled. G_5(F_7) S_5 x C_2 extra symmetry: same mechanism (S_5/D_3 with
+   N_{S_5}(D_3)/D_3 = C_2).
+3. No open mathematical mysteries blocking the standalone paper (C1259);
+   remaining pre-drafting work is the expanded all-n literature audit and
+   manuscript drafting under C1259.
