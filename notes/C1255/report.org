@@ -1,0 +1,155 @@
+#+title: C1255 report — the Bol 5-web lead: conic-pencil fibration and the five-fibration graph on M_{0,5}(F)
+#+date: 2026-11-27
+#+LANE: continuation
+
+* Summary
+
+Write a vertex of the frame graph as a point of M_{0,5}(F) with markings
+(0,1,inf,x,y). The five forgetful maps to M_{0,4} = F \ {0,1} give the
+coordinates
+  c0 = x,  c1 = y,  c2 = x/y,  c3 = (x-1)/(y-1),  c4 = c2/c3,
+where c4 is the pencil of conics through the frame (forget inf:
+cross-ratio (0,1;x,y) = x(y-1)/(y(x-1))). G4 is the paper's frame graph
+(agreement in c0..c3); G5 is the five-fibration agreement graph (agreement in
+c0..c4). Distinct points agree in at most one of the five coordinates (a conic
+of the pencil meets a line through a base point once more; two conics meet
+only in the base points); checked: max_agree = 1 at every order computed.
+
+Answers:
+1. *The conic partition does not uniformly kill the second resolution.* At
+   q=8 it does: Aut(G4) cap Stab(conic partition) = 72 = ambient (from 144).
+   At q=5 it does nothing (48 stays 48): G5 = K6, the conic fibres are the
+   three non-edges of the octahedron, so every automorphism of G4 preserves
+   them. At q=7,9,11,13,16,17,19,25 Aut(G4) is already ambient.
+2. *G5 has a uniform algebraic stabilizer and is rigid from q=11 in the
+   computed range.* The stabilizer of the five-partition structure is
+   S5 x Aut(F) (order 120e) at every computed order, and this is a theorem
+   for every field with |F|>=5 (below). The full Aut(G5) equals 120e at
+   q=11,13,16,17,19,25 and exceeds it at q=5 (720 = |S6|), 7 (240), 8 (720),
+   9 (480): index 6 at q=5, index 2 at q=7,8,9.
+3. *No web-geometry source on finite fields was found* in a bounded probe;
+   the closest literature is algebraic (Aut(M̄_{0,n}) = S_n) and real/complex
+   web geometry. No novelty verdict is drawn.
+
+* Exact data (certificate c1255_bol_web.json)
+
+|  q | e | V   | Aut G4 | Aut G4 fixing conic | 24e | Aut G5 | Aut G5 fixing 5 partitions | 120e | max non-fibre clique G4 / G5 |
+|----+---+-----+--------+---------------------+-----+--------+----------------------------+------+------------------------------|
+|  5 | 1 |   6 |     48 |                  48 |  24 |    720 |                        120 |  120 | 3 / 6                        |
+|  7 | 1 |  20 |     24 |                  24 |  24 |    240 |                        120 |  120 | 5 / 10                       |
+|  8 | 3 |  30 |    144 |                  72 |  72 |    720 |                        360 |  360 | 5 / 5                        |
+|  9 | 2 |  42 |     48 |                  48 |  48 |    480 |                        240 |  240 | 5 / 6                        |
+| 11 | 1 |  72 |     24 |                  24 |  24 |    120 |                        120 |  120 | 5 / 6                        |
+| 13 | 1 | 110 |     24 |                  24 |  24 |    120 |                        120 |  120 | 5 / 10                       |
+| 16 | 4 | 182 |     96 |                  96 |  96 |    480 |                        480 |  480 | 5 / 7                        |
+| 17 | 1 | 210 |     24 |                  24 |  24 |    120 |                        120 |  120 | 5 / 6                        |
+| 19 | 1 | 272 |     24 |                  24 |  24 |    120 |                        120 |  120 | 5 / 10                       |
+| 25 | 2 | 506 |     48 |                  48 |  48 |    240 |                        240 |  240 | 5 / 10                       |
+
+The G4 column of maximal non-fibre cliques reproduces the paper's
+lem:frame-clique (5 for q>=7, attained at 7) — an independent check of the
+clique code.
+
+* Stabilizer theorem (proved here, field-general)
+
+Claim. For every field F with |F|>=5, the group of permutations of
+M_{0,5}(F) preserving the set of five fibre partitions (equivalently,
+automorphisms of G5 permuting the five partitions) is S5 x Aut(F).
+
+Proof. The maps s1 (x,y)->(y,x), s2 (x,y)->(x/y,1/y), s3 (x,y)->(1-x,1-y)
+and tau (x,y)->((1-y)x/(x-y), 1-y) (swap of the markings inf and y,
+renormalized by t -> (1-y)t/(t-y)) are defined over the prime field and
+permute the five forgetful maps; the permutation each induces on the
+markings is independent of F. At a prime q they generate a group of order
+120 (computed) whose kernel on the five partitions lies in Aut(F_q) = 1 by
+the step below, so they induce all of S5 on the partitions, for every F.
+Given a partition-preserving g, compose with an element h of this S5 so
+that gh fixes each partition. Then gh fixes in particular the four frame
+partitions, and the paper's lem:frobenius (|F|>=5, any field) makes it the
+coordinatewise action of a field automorphism; conversely every field
+automorphism fixes all five partitions. The S5 maps have prime-field
+coefficients, so they commute with Aut(F). Hence the group is S5 x Aut(F).
+The computation confirms the order 120e at q=5..25.
+
+Status: auditor's proof sketch; not independently reviewed.
+
+* Full rigidity of G5 (computational in the range, proof route identified)
+
+Aut(G5) = S5 x Aut(F) at q=11,13,16,17,19,25. A written proof for large
+fields needs intrinsic recovery of the five fibre partitions: fibres are
+cliques of size q-3, and the largest clique of G5 in no single fibre is
+<= 10 in the computed range. If a bound of 10 is proved for all fields (the
+analogue of lem:frame-clique), the fibres are the maximal cliques with more
+than 10 vertices once |F| >= 14 (q-3 > 10; infinite fields included), a
+partition-recovery step like lem:centre-seeds groups them, and the
+stabilizer theorem finishes. q=11,13 would remain computational.
+
+* Literature probe (bounded; no verdict drawn)
+
+Queries (WebSearch, 2026-11-27): "Bol 5-web M_{0,5} forgetful maps finite
+field graph automorphisms"; "automorphisms of M_{0,5} over finite field
+rational points S_5 permutations preserving fibres of forgetful maps";
+"\"webs\" over finite fields hexagonal 3-web Latin square nets \"Bol\"
+combinatorial".
+
+| Source                                                              | Read depth                                   | Bearing                                                         |
+|---------------------------------------------------------------------+----------------------------------------------+-----------------------------------------------------------------|
+| Pirio, arXiv:2204.04772 (webs W_{0,n+3} on M_{0,n+3})               | abstract/metadata only (search snippet)      | Identifies Bol's 5-web with the five forgetful maps on M_{0,5}  |
+| Bruno-Mella, arXiv:1006.0987 (Aut of M̄_{0,n})                      | abstract/metadata only (search snippet)      | Algebraic Aut(M̄_{0,n}) = S_n over C; already cited by the paper |
+| arXiv:1407.2284 (rigidity of moduli of curves, arbitrary char.)     | abstract/metadata only (search snippet)      | Aut(M̄_{0,n}) = S_n over fields of positive characteristic       |
+| Blokhuis-Korchmáros-Mazzocca, arXiv:0911.4100 (3-nets in planes)    | abstract/metadata only (search snippet)      | Finite k-nets embedded in planes over any field; nearest combinatorial neighbour |
+| arXiv:2401.06711 (10-web by conics on quartic del Pezzo)            | abstract/metadata only (search snippet)      | S5 = Aut(M_{0,5}) generated by a 5-cycle and a transposition    |
+| arXiv:1107.0595 (An invitation to web geometry)                     | abstract/metadata only (search snippet)      | Bol: hexagonal 5-web non-linearizable                           |
+
+Full-text count: 0. Coverage: web search only; MathSciNet and zbMATH not
+queried. The rigidity statements above are algebraic (automorphisms of the
+variety), not statements about permutations of rational points preserving
+fibre coincidence, which is what this card computes.
+
+* Evidence bundle
+
+- notes/C1255/c1255_bol_web.py — generator/checker (own GF(q) arithmetic:
+  smallest monic irreducible modulus; nauty dreadnaut for group orders).
+- notes/C1255/c1255_bol_web.json — canonical certificate (sorted keys, no
+  timestamps), schema c1255-bol-web/1.
+- notes/C1255/SHA256SUMS:
+  : 96e4b5d1ebc34c43d994694f43236c2d3241b492354890df3af032ed6fd1e360  c1255_bol_web.py (13170 bytes)
+  : 14b231b2f73f27db7d2fd57fda9ef518ae0d7580e6230f8cb83118cfe87440a7  c1255_bol_web.json (4443 bytes)
+Replay (working directory notes/C1255, a few seconds):
+: nix shell nixpkgs#nauty nixpkgs#python3 --command python3 c1255_bol_web.py --check c1255_bol_web.json
+Versions: nauty 2.9.3, Python 3.13.18. Domain: q in {5,7,8,9,11,13,16,17,19,25}.
+
+What is certified: every nauty order is matched by the explicit closure of
+nauty's generators, each checked edge by edge (lower bound = nauty order);
+the explicit S4 x Frobenius and S5 x Frobenius groups are checked
+automorphisms of G4 resp. G5 and close to 24e resp. 120e. Upper bounds on
+the full groups trust nauty. Clique maxima are exact branch-and-bound over
+all non-collinear triangles. Not certified: any q outside the domain;
+infinite fields (only the stabilizer theorem's proof covers them).
+
+* ej + tt closeout
+
+- ej (done): five-partition stabilizer computed and promoted to a
+  field-general theorem from the paper's own lemmas; maximal non-fibre
+  clique sizes computed, giving the threshold for a written G5 rigidity
+  proof.
+- tt: G5 is the natural S5-symmetric object; the frame graph G4 is its
+  S4-reduct. A finite-field "combinatorial Bruno-Mella" statement
+  (Aut(G5) = S5 x Aut(F) for |F| large) is the clean headline if the
+  10-clique bound is proved. Whether it belongs in this paper (as a section
+  or remark) or a companion note is an author decision.
+
+* Mystery ledger
+
+1. Open. Non-fibre cliques of size 10 in G5 exactly when q = 1 mod 3 in odd
+   characteristic (q=7,13,19,25); 6 for q = 2 mod 3 odd and q=9; 5 at q=8; 7
+   at q=16. Suggests cube roots of unity (an order-3 element of S5 x F^x
+   structure). Gate: identify the 10-clique and prove a uniform bound.
+2. Open. Extra automorphisms of G5 at q=7,8,9 (index 2) and q=5 (S6, the
+   exceptional S5 in S6 via PGL(2,5) on P^1(F_5)). At q=7 G4 is rigid but G5
+   is not: the fifth fibration adds symmetry. Gate: compute the resolutions of
+   G5 into five parallel classes at q=7,8,9 (analogue of prop:boundary).
+3. Settled. The conic partition kills the q=8 extras but not the q=5 ones
+   (G5 = K6 at q=5).
+4. Open (owner: successor card if pursued). Proof of the 10-clique bound and
+   of full G5 rigidity for |F|>=14.

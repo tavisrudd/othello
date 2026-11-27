@@ -12,6 +12,7 @@
 - [2026-11-27 Fri 10:13] [[file:../C1110/index.org][C1110]] — Final gpt-6-astra referee pass: minor revision, no math error; all local items fixed; mirror b202950. Remaining gates: author promotion decision, external review, C271, C273, deposit
 - [2026-11-27 Fri 10:32] [[file:../C1250/index.org][C1250]] — Field-general thm:main/cor:reconstruction (|F|>=9, Aut=S4 x Aut(F)), two-field lemmas; agy cold read minor revision, fixes applied; mirror fded8f7
 - [2026-11-27 Fri 10:56] [[file:../C1251/index.org][C1251]] — No claim pre-empted; claims 2-3 partially anticipated (Artstein-Avidan-Slomka over R, Albert isotopy; Jacobson-Kezdy-Lehel method); 28 sources, 0 full text; 38f6c2167
+- [2026-11-27 Fri 11:03] [[file:../C1255/index.org][C1255]] — Conic partition kills q=8 extras only; five-partition stabilizer = S5 x Aut(F) for all |F|>=5 (proof sketch); Aut(G5)=120e at q=11..25, extras at 5,7,8,9; non-fibre clique <=10 (10 iff q=1 mod 3 odd)
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

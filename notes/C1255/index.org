@@ -1,0 +1,76 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1255
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Discovery-track lead 2026-11-27 (notes/2026-07-19-continuation-discovery-track.md, from C1251); user request
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:ID: org:01a21e29-b77b-75b6-bc9f-358309505d6c
+:ADDED: [2026-11-27 Fri 10:59]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 11:00]
+  Note: contract drafted
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+- Card state STARTED → DONE [2026-11-27 Fri 11:03]
+  Note: Conic partition kills q=8 extras only; five-partition stabilizer = S5 x Aut(F) for all |F|>=5 (proof sketch); Aut(G5)=120e at q=11..25, extras at 5,7,8,9; non-fibre clique <=10 (10 iff q=1 mod 3 odd)
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:END:
+#+title: C1255 — Bol 5-web lead: does the conic-pencil fifth fibration kill the second resolution at q=5,8; web-geometry literature over finite fields
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e29-b77b-75b6-bc9f-35825482d8c6
+:ADDED: [2026-11-27 Fri 10:59]
+:END:
+
+Bol 5-web lead: does the conic-pencil fifth fibration kill the second resolution at q=5,8; web-geometry literature over finite fields
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e29-b77b-75b6-bc9f-35812fecb364
+:ADDED: [2026-11-27 Fri 10:59]
+:END:
+
+Allowed paths: notes/C1255/ and the lane discovery track (graduation
+pointer only). No paper edits; landing anything is a successor card.
+
+Questions. Write the five forgetful coordinates on M_{0,5}(F) = Omega_F as
+(x, y, x/y, (x-1)/(y-1), e) with e = (x/y)/((x-1)/(y-1)), the conic-pencil
+coordinate. Let G4 be the frame graph and G5 the five-coordinate agreement
+graph.
+1. At q=5,7,8,9,11 (and 13, 16 if cheap): the order of the subgroup of
+   Aut(G4) preserving the conic partition, against the ambient 24e. Does the
+   fifth partition kill the second resolution at q=5,8?
+2. Aut(G5) across the same orders, against the predicted S5 x Aut(F) (order
+   120e): is G5 rigid in the sense of a finite-field analogue of
+   Aut(M_{0,5}) = S5?
+3. A bounded web-geometry literature probe (Bol 5-web, abelian relations,
+   webs over finite fields), with read depth recorded per
+   notes/literature-audit-conventions.md only if a novelty or priority
+   verdict is drawn.
+
+Gate: committed generator + checker and a compact certificate with exact
+replay command and SHA-256 (notes/research-reproducibility-conventions.md
+pattern), an independent check of each group order (nauty plus an explicit
+generator check), notes/C1255/report.org with answers to 1-3, an ej+tt pass
+and a Mystery ledger, and the discovery-track graduation pointer.
+
+* DONE Bol 5-web lead: does the conic-pencil fifth fibration kill the second resolution at q=5,8; web-geometry literature over finite fields
+:PROPERTIES:
+:ID: org:01a21e29-b77a-775c-af56-4a819f0ebb88
+:ADDED: [2026-11-27 Fri 10:59]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 11:03] \\
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:END:
+
+Compute questions 1-2, probe 3, write the report. Stop at the gate.

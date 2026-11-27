@@ -14,3 +14,4 @@ Append-only companion for incidental observations and musings under
 **Cheapest discriminator:** recompute the q=5,8 census with the conic fibration as a fifth partition and see whether the extra automorphisms survive.
 **Evidence:** OPEN (snippet-level source; mapping of the five fibrations is the auditor's reasoning)
 **Status:** open lead
+**Status:** graduated -> C1255, notes/C1255/report.org (allocated 2026-11-27)
