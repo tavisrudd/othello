@@ -262,17 +262,17 @@
   "paper": "secant_hyperplane_defects",
   "pdfs": [
     {
-      "bytes": 152352,
+      "bytes": 152534,
       "pages": 14,
       "path": "papers/secant_hyperplane_defects/secant_hyperplane_defects.pdf",
-      "sha256": "f7232d69efc366d17f14b43737ea77f33b50dea09f70bac684c95e7b14836844"
+      "sha256": "fe22d41b415640f27b839e3859b9289e9a926dfeb2a65490b44830623b099a6e"
     }
   ],
   "schema_version": 1,
   "sources": [
     {
       "path": "papers/secant_hyperplane_defects/secant_hyperplane_defects.tex",
-      "sha256": "28f2aefc99ca6ecfad1d9549e7ffb1986eeea6bafe9a7a0777c7c7c211a70cfb"
+      "sha256": "4aecf93abfdbd71c10cac589734db496584c4412de40da53e902cc227235187b"
     },
     {
       "path": "papers/secant_hyperplane_defects/sections/01-introduction.tex",
@@ -284,7 +284,7 @@
     },
     {
       "path": "papers/secant_hyperplane_defects/sections/03-hyperplane-loss.tex",
-      "sha256": "a5f847e75acc709d0a649e132850955d75cc31bb2ab650e47e2c8c2b031d13b7"
+      "sha256": "aa6fc297475c9eb050e0e67ef13fff9a99a87c7b99f64077e8137cf720841d98"
     },
     {
       "path": "papers/secant_hyperplane_defects/sections/04-secant-hyperplane-moments.tex",
@@ -304,18 +304,18 @@
     },
     {
       "path": "papers/secant_hyperplane_defects/sections/08-limits.tex",
-      "sha256": "49551dbda159932f7be8a45c43d2d1d807678f598f5d4d03a29c803e1549beaf"
+      "sha256": "4be1448ca2a09247d72ee5e43835452b6b5fe161e5f7fd04942d1f2b790fdeae"
     },
     {
       "path": "papers/secant_hyperplane_defects/sections/09-conclusion.tex",
-      "sha256": "8cc9d205d876160afe2c882b3046850e49d1814101cc6efcc87b40252b301b7a"
+      "sha256": "ccbb1fad414054f41144832649d42fcc4a420472f472bdadcee89525d43a6a54"
     },
     {
       "path": "papers/secant_hyperplane_defects/sections/bibliography.tex",
       "sha256": "889ae8e3233fee5416d826fab7d82b31201abe2c2a229bdf76b42cad616e779b"
     }
   ],
-  "title": "Secant--hyperplane defects of complete caps",
+  "title": "Secant--Hyperplane Defects of Complete Caps",
   "title_normalized": "secant-hyperplane defects of complete caps",
   "untracked_bibliography": []
 }

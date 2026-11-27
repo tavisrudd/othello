@@ -73,3 +73,17 @@ forbids Lean generators; path outside card allowlist).
 ~/src/math-papers/secant-hyperplane-defects exists and has NOT been
 synchronized (Phase 1 forbids mirror writes).  Pending: propagate the
 four source files and the PDF per notes/export-and-mirror-conventions.md.
+
+* Lean phase
+Regenerated the label inventory lean/trust/paper-facts/secant_hyperplane_defects.json
+with the documented generator (no Lake, LaTeX or build involved):
+- =python3 lean/scripts/paper-facts.py extract --paper secant_hyperplane_defects=
+  (first written to a scratch =--out= directory and diffed, then in place).
+- =python3 lean/scripts/paper-facts.py check --paper secant_hyperplane_defects=:
+  before, 1 warn (paper-facts-stale); after, 0 error, 0 warn, 0 info.
+Diff: SHA-256 hashes of the main .tex, sections/03, 08, 09 and the PDF, plus
+the PDF byte count; no label, location or Lean-terminal change.  One further
+field changed: =title= became the title-case form
+"Secant--Hyperplane Defects of Complete Caps".  That drift predates this card
+(commit bfff96b61, 2026-09-12, set the title in title case without refreshing
+the artifact); the extraction simply catches up to the tracked =\title{}=.
