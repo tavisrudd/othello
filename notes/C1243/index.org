@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1243
 :LANE:     reed-solomon
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1239: make supplement-check fails at package_software.py --check since 911d80404
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 21:57]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 22:03]
+  Note: Software manifest refreshed (092bf5d3b); supplement-check passes
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -42,10 +46,15 @@ packager outputs, notes/C1243/.
 Gate: regenerate the manifest with package_software.py; `make supplement-check`
 passes in full; no source change under software/.
 
-* TODO Refresh stale companion-software manifest in high_weight_grs_cosets after Rust 1.100 bump
+* DONE Refresh stale companion-software manifest in high_weight_grs_cosets after Rust 1.100 bump
 :PROPERTIES:
 :ID: org:01a21b45-68db-73f6-a1a7-6cd287f1240c
 :ADDED: [2026-11-26 Thu 21:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 22:03] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence in notes/C1243/report.org.

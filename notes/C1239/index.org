@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1239
 :LANE:     reed-solomon
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1225 verified proposal notes/C1225/proposed-manuscript-change.org
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 21:01]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 22:03]
+  Note: Binary carrier closure landed (657d4f945), referee revision (428503f4c), bundle renamed (21d23364d); mirror synced c2eddb0
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -46,10 +50,15 @@ corollary, family-aggregate scope, Section 9, and annotation/ledger files; paper
 builds clean and its checkers pass; mirror sync per
 notes/export-and-mirror-conventions.md.
 
-* TODO Land C1225 binary r in {6,7} carrier closure in high_weight_grs_cosets
+* DONE Land C1225 binary r in {6,7} carrier closure in high_weight_grs_cosets
 :PROPERTIES:
 :ID: org:01a21aee-3e61-74e9-b7e1-040520b4fc9b
 :ADDED: [2026-11-26 Thu 19:55]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 22:03] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
