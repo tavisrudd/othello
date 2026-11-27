@@ -1,0 +1,52 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1260
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1259; user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21e80-ace4-7344-958a-5251f3eb2d10
+:ADDED: [2026-11-27 Fri 12:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 12:34]
+  Note: Launching fresh-context gpt-6-astra cold referee read of papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 12:39]
+  Note: Cold gpt-6-astra referee read complete: Major revision (core stable-range thm:main passes; 5 major + 10 minor comments recorded in notes/C1260/2026-11-27-cold-referee.md)
+  User: tavis
+:END:
+#+title: C1260 — Cold referee read of papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e80-ace4-7344-958a-525021843883
+:ADDED: [2026-11-27 Fri 12:34]
+:END:
+
+Cold referee read of papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e80-ace4-7344-958a-524fc847546b
+:ADDED: [2026-11-27 Fri 12:34]
+:END:
+
+Allowed paths: notes/C1260/. Fresh-context gpt-6-astra journal-style referee read
+of papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex.
+
+* DONE Cold referee read of papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+:PROPERTIES:
+:ID: org:01a21e80-ace4-7344-958a-524e93654f34
+:ADDED: [2026-11-27 Fri 12:34]
+:END:
+
+Completed. Report: notes/C1260/2026-11-27-cold-referee.md.
+Recommendation: Major revision (core stable-range rigidity theorem passes with
+no counterexample; 5 major comments on thm:k-of-n, thm:recognition, finite
+group proof vs computation boundaries, supplement detail, and abstract/q=11
+alignment; 10 minor comments).

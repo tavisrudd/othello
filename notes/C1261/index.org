@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1261
+:LANE:     continuation
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1260 cold referee read
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21e85-299f-76b4-86c1-ec7c95c877e0
+:ADDED: [2026-11-27 Fri 12:39]
+:END:
+#+title: C1261 — Address C1260 major referee revision on papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e85-299f-76b4-86c1-ec7b6593d928
+:ADDED: [2026-11-27 Fri 12:39]
+:END:
+
+Address C1260 major referee revision on papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e85-299f-76b4-86c1-ec7a88ba064d
+:ADDED: [2026-11-27 Fri 12:39]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Address C1260 major referee revision on papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+:PROPERTIES:
+:ID: org:01a21e85-299f-76b4-86c1-ec79218b6b5b
+:ADDED: [2026-11-27 Fri 12:39]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
