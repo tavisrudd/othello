@@ -48,7 +48,7 @@ containing sorry.
 | finite-depth escape | contraction/lifting algebra and conditional interface checked | retained only for supplementary fixed-level refinements |
 | reduced recursive carrier | density, closure, component selection, and recursive implication checked | exact fibrewise primes, Pascal nesting, rowspace identification, and consecutive-row exclusions are printed/certified geometry |
 | trapped row spaces | no direct theorem | the level-uniform polar rank identity and the branchwise residual reading are printed proofs; the degree-five Fano instance and terminal decomposition are certified |
-| high-weight-coset theorem | no direct theorem | carrier geometry, pointed escape, rank-two shell proof, and cited coding theorem remain explicit; the classification clause carries no characteristic hypothesis beyond the binary r in {6,7} cases |
+| high-weight-coset theorem | no direct theorem | carrier geometry, pointed escape, rank-two shell proof, and cited coding theorem remain explicit; the classification clause carries no characteristic hypothesis; the binary r in {6,7} carrier is the manuscript proposition prop:binary-carrier-support, with no Lean declaration |
 | MDS/NMDS extensions and aggregate enumerators | no direct theorem | circuit and dual-distance arguments, family incidence double count, and cited NMDS recurrence are printed/imported |
 | R5--R7 | conditional terminals in the paper-facing aggregate | concrete proofs and certificates retain their separate trust routes |
 | R8 | existing companion conditional terminal | omitted from the submission; companion source and Certificate R8 remain in the evidence record |

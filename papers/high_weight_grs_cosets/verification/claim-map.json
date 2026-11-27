@@ -128,6 +128,24 @@
       "source": "sections/05-simultaneous-contraction.tex",
       "status": "Elementary manuscript polynomial-evaluation proof."
     },
+    "prop:binary-carrier-support": {
+      "coverage": "absent",
+      "evidence": [
+        "certificate-binary-carrier"
+      ],
+      "imports": [
+        "duer",
+        "seroussi-roth"
+      ],
+      "lean": [],
+      "source": "sections/06-high-weight-cosets.tex",
+      "status": "Manuscript proof from the binary nucleus and central-lift propositions, the Hankel criterion, and the imported Seroussi--Roth and D\u00fcr radius inputs; Certificate BC is an independent finite cross-check at q=2^m, 3<=m<=7. No Lean declaration carries the deleted-support carrier weights.",
+      "uses": [
+        "lem:hankel",
+        "prop:r6-nucleus",
+        "prop:r7-central"
+      ]
+    },
     "prop:contained-rank-two": {
       "coverage": "absent",
       "lean": [],
@@ -356,7 +374,8 @@
       "status": "Manuscript synthesis of the pointed simultaneous-marker theorem, reduced carrier, rank-two arithmetic, and imported radius/extension gate. Lean does not formalize the point-deleted-support shell classification or its counts.",
       "uses": [
         "thm:simultaneous-marker-escape",
-        "prop:trapped-row-space"
+        "prop:trapped-row-space",
+        "prop:binary-carrier-support"
       ]
     },
     "thm:polar-construction": {

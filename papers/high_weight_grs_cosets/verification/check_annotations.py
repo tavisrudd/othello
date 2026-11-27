@@ -89,8 +89,17 @@ LINKS: dict[str, dict[str, list[str]]] = {
         "uses": ["prop:linearized"],
         "proves": ["degree-nine-lucas-shallowness"],
     },
+    "prop:binary-carrier-support": {
+        "evidence": ["certificate-binary-carrier"],
+        "uses": ["lem:hankel", "prop:r6-nucleus", "prop:r7-central"],
+        "imports": ["duer", "seroussi-roth"],
+    },
     "thm:main": {
-        "uses": ["thm:simultaneous-marker-escape", "prop:trapped-row-space"],
+        "uses": [
+            "thm:simultaneous-marker-escape",
+            "prop:trapped-row-space",
+            "prop:binary-carrier-support",
+        ],
         "imports": ["duer", "seroussi-roth", "zwk-full-support-rank-two"],
         "proves": ["main-fixed-level-classification-package"],
     },

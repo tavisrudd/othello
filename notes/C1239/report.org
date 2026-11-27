@@ -1,0 +1,144 @@
+#+title: C1239 report — land the C1225 binary r in {6,7} carrier closure
+#+date: 2026-11-26
+
+* Outcome
+
+Landed in papers/high_weight_grs_cosets.  The binary r in {6,7}, s>0 caveat
+is gone from thm:main and every summary surface; the carrier arithmetic is the
+new manuscript proposition prop:binary-carrier-support.  Source of truth:
+notes/C1225/report.org and notes/C1225/proposed-manuscript-change.org.
+
+* Per-item outcomes
+
+| Item                                   | File                                   | Outcome                                                                 |
+|----------------------------------------+----------------------------------------+-------------------------------------------------------------------------|
+| New proposition + proof                | sections/06-high-weight-cosets.tex     | landed, adapted (see Deviations)                                        |
+| q=8 sharpness remark                   | sections/06-high-weight-cosets.tex     | added; cites Certificate BC                                             |
+| thm:main statement                     | sections/01-introduction.tex           | landed; Q^{(2)}_{r,s} named; eps_{r,q} added; binary caveat removed     |
+| Paragraph after thm:main               | sections/01-introduction.tex           | landed (last sentence reworded)                                         |
+| "To our knowledge" shell sentence      | sections/01-introduction.tex           | carrier added to the r-1 list (not in proposal; needed for consistency) |
+| Proof of thm:main                      | sections/06-high-weight-cosets.tex     | carrier step, P_r disjointness, char-two SR range, eps term             |
+| A={inf} display                        | sections/06-high-weight-cosets.tex     | + eps_{r,q}                                                             |
+| cor:one-column-extensions              | sections/06-high-weight-cosets.tex     | hypothesis dropped; carrier added to NMDS class                         |
+| thm:family-aggregate-nmds scope        | sections/06-high-weight-cosets.tex     | scope sentence after the theorem                                        |
+| Abstract                               | frontmatter/abstract.tex               | "every characteristic" + carrier sentence; 194/200 words                |
+| Results-at-a-glance table + paragraph  | sections/02-results-map.tex            | landed                                                                  |
+| Overview table r>=6 row                | sections/02-overview.tex               | landed                                                                  |
+| Section 9 (three sites + open problem) | sections/11-provenance-boundary.tex    | landed; item 4 reworded; aggregate-count open problem added             |
+| prop:r6-nucleus wording                | sections/06-redundancies-six-seven.tex | "projective-semilinear orbit" -> "PGL_2(q)-orbit"                       |
+| Verification table row                 | sections/10-verification.tex           | Certificate BC row                                                      |
+| Ledgers / maps / README                | theorem-map.md, claim-proof-novelty-ledger.md (new BC row; HC, UC, AGG), formalization-ledger.md, verification-map.md, README.md | updated |
+| Annotation layer                       | supplement/LEAN-STATEMENTS.md, verification/check_annotations.py (LINKS), verification/claim-map.json (--update), verification/evidence.json | new label row (no direct declaration -> coverage absent); thm:main \uses the proposition |
+| Label count gate                       | supplement/verify.py                   | 52 -> 53 adopted labels (bookkeeping for the new label)                 |
+
+* Deviations from the proposal (proposal did not fit the paper as written)
+
+1. Proposition proof is self-contained.  The proposal cited "the
+   Seroussi--Roth range of the proof of Theorem main", but that proof follows
+   the proposition.  The landed proof cites SR86 Thm. 1 / Cor. 1 and Dür
+   directly, and derives the even-q range |S|-floor((q-1)/2) = q/2+2-s.
+   \imports therefore = duer, seroussi-roth (proposal: seroussi-roth only);
+   \uses adds lem:hankel, which the proof uses.
+2. The r=7 fixedness argument uses the paper's divided-power substitutions
+   x->x+ay, y->lambda y, x<->y on E (the paper has no T,U notation); the r=7
+   even-m witness is phrased as "read as a quintic, t^4+t+(c^4+c) has the
+   simple root infinity", matching prop:r7-central.  Homogenized form checked:
+   T^4U+TU^4+(c^4+c)U^5 under the dictionary convention.
+3. Notation clash: Section 6 sets m=r-1 in the family-aggregate subsection.
+   The proposition keeps q=2^m locally (as prop:r6-nucleus does); the scope
+   sentence and corollary say "q an odd power of two".
+4. The proof of thm:main had a latent gap: the SR range was derived only from
+   Q^*_{r,s}.  Added: in characteristic two |S|-floor((q-1)/2) = q/2+2-s and
+   Q^{(2)}_{r,s} >= 2(r+s)-4.  Also stated Q^*_{r,s} > Q^{(2)}_{r,s} where the
+   proposition's hypotheses are checked.
+5. thm:main second paragraph now opens "Assume q >= Q^*_{r,s}, or p=2 and
+   q >= Q^{(2)}_{r,s}" instead of the proposal's parenthetical.
+6. Section 9 item 4: "for odd m, the two binary carriers trap a syndrome" would
+   misuse "trap" (the carriers trap the contraction at every m).  Landed: the
+   carriers trap; they have high weight exactly for odd-power q.
+7. Proposal's "The exclusion is therefore a phenomenon" no longer has an
+   antecedent; reworded to "The carrier is therefore an arithmetic phenomenon
+   of the binary fields, not a limitation of the method."
+8. adversarial-proof-evidence-audit.md does not record the binary s>0 gap; not
+   touched.  frontmatter/r6-exceptional-table.tex also says
+   "projective-semilinear class", but that is a generated table about
+   semilinear classes of exceptional forms, a different (correct) use; not
+   touched.
+
+Nothing in the proposal was rejected on mathematical grounds.  Every proof
+step was re-read against sec:dictionary (divided-power basis, nu(inf)=e_{r-1},
+W_f = ker H_f, multiplicity at infinity = r-2-deg b), lem:hankel (PGammaL_2
+equivariance), prop:r6-nucleus (Borel stabilizer of index q+1),
+prop:r7-central, and the SR/Dür registry conventions (r >= 6 avoids the
+dual-dimension-three exception).  Rank-three disjointness from P_r was checked
+by hand for f=ae_2+be_3 (both a!=0 and a=0) and f=e_3.
+
+* Evidence bundle (Certificate BC)
+
+Copied verbatim (byte-identical) from notes/C1225 into
+papers/high_weight_grs_cosets/supplement/evidence/binary-carrier/ and
+registered in package_evidence_bundle.py (BUNDLES), EVIDENCE-MANIFEST.json /
+EVIDENCE-ROWS.md (regenerated with --write), verification/evidence.json
+(certificate-binary-carrier), CERTIFICATE-SCHEMA.md, REPRODUCING.md, and
+verification-map.md.
+
+| file                                  | bytes | sha256                                                           |
+|---------------------------------------+-------+------------------------------------------------------------------|
+| c1225_binary_carrier_check.py         | 19563 | 307d6b217a4ef0e17fc1d6f14e292e023e579efec9aaad2b24ac41eeb113f18e |
+| c1225-binary-carrier-certificate.json |  7504 | 065e069e1efe8b010be7ef0267812faf22373b3eff21586059721281817437af |
+
+Replay (from the paper directory; ~12 s; CHECK OK + hash, run in this card):
+: (cd supplement/evidence/binary-carrier && uv run --no-project --with numpy==2.5.4 python c1225_binary_carrier_check.py --check c1225-binary-carrier-certificate.json)
+
+The script needs NumPy, which the paper's plain python3 environment lacks, so
+it is NOT in verify.py --replay; REPRODUCING.md says so.  Role in the paper:
+independent cross-check of the proposition (the proof does not use it) and the
+sole source of the q=8 sharpness remark.  Domain, non-claims and trusted
+boundary: notes/C1225/report.org, Computation.
+
+* Validation
+
+- make check (xelatex): exit 0, zero Overfull/Underfull/Warning/undefined lines.
+- make tit-check: exit 0, clean log, 35 single-column pages (< 50).
+- make lint: spacing lint OK; check_abstract 194/200; check_annotations
+  "verified 53 formal-coverage annotations".
+- package_evidence_bundle.py --check: 96 artifacts verified.
+- verify.py components run individually: check_formal_scope (53 labels, Lean
+  target sets), classification hashes, release-manifest rows (refreshed via
+  write_local_release_manifest for the rebuilt PDF and edited supplement
+  files), build_classification_records --check, build_r6_paper_table --check:
+  all pass.
+- Full `make supplement-check` FAILS before and after this card at
+  `package_software.py --check` ("stale companion-software manifest").  This
+  is foreign: software/ changed in 911d80404 (Rust 1.100.0 bump) without a
+  SOFTWARE-MANIFEST.json refresh.  Not touched (software/ out of scope).
+
+* Lean pending
+
+None required.  thm:main and the new proposition are "no direct declaration"
+rows (coverage absent); no Lean statement, generator, or axiom audit changes.
+The paper-facing Lean closure and EXPECTED_AXIOM_TARGET_* are untouched.
+
+* Mirror pending
+
+~/src/math-papers/high-weight-grs-cosets not synced (instructed).  The sync
+must carry the whole paper diff of this commit, including the new
+supplement/evidence/binary-carrier/ directory and both rebuilt PDFs, per
+notes/export-and-mirror-conventions.md.
+
+* Recommended follow-ups (not done)
+
+- Cold referee read (gpt-6-astra, fresh context) of the new proposition, the
+  thm:main proof, and the characteristic-two P_r boundary (C1225 ledger item 5).
+- Refresh the companion-software manifest (foreign; owner of software/).
+
+* Mystery ledger
+
+1. Odd-power-q carrier NMDS aggregate (C1225 item 4): open; scope sentence
+   after thm:family-aggregate-nmds and Section 9 item 4.  Gate: an exact count
+   of sum mu_S over the carrier.
+2. Even-m hitting number tau (C1225 item 2): unexplained beyond q=16;
+   not needed (s < q/4 is far inside the threshold).  Discovery-track material.
+3. Characteristic-two P_r strata (C1225 item 5): inherited, not re-verified;
+   for the referee read.
+No new mystery arose in the landing.
