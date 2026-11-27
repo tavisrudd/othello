@@ -1,0 +1,75 @@
+#+title: C1231 report — C1223 audit correctness fixes in secant_hyperplane_defects
+#+date: 2026-11-26
+
+* Scope
+Phase 1 (manuscript only) of the C1223 audit items in
+notes/C1223/report--secant-hyperplane-defects.org that the card names:
+the two Section 9 factual slips, the o(N) overclaim in Prop. 8.1(d)
+(=prop:degree-countermodel=), and the double count in the proof of
+Prop. 3.2 (=prop:holes=).  Each claim was re-derived against the current
+source before editing.  No prose polish, no new exclusions, no
+restructuring.
+
+* Items
+1. Section 9 "two or three short runs" — CONFIRMED, CORRECTED.
+   =lem:admissible-shape= gives either two runs (real roots) or one run (no
+   real root); three runs never occur.  Fixed to "one or two short runs" at
+   sections/09-conclusion.tex:7.
+2. Section 9 "dimensions four and six each yield two exclusions" —
+   CONFIRMED, CORRECTED.  =thm:exclusions= excludes PG(4,7), PG(4,8),
+   PG(4,16) (three in dimension four) and PG(6,8), PG(6,9) (two in
+   dimension six).  Rewritten at sections/09-conclusion.tex:41-43.
+3. Prop. 8.1(d) "at most 6M=2Λ0=o(N) pairs" — CONFIRMED, CORRECTED.  The
+   stated hypothesis Λ0 ≤ k(k-1)/24 allows 2Λ0 ≈ N/6, which is not o(N).
+   Minimal fix keeping the statement true: (d) now reads "at most 6M=2Λ0
+   pairs have T_ℓ>0, which is o(N) whenever Λ0=o(k^2)"
+   (sections/08-limits.tex:72-74); the closing sentence of the
+   proposition now says the hypotheses *together with Λ0=o(k^2)* hold for
+   large q near the counting bound (08-limits.tex:75-76); the proof's last
+   line now concludes Λ0=o(k^2) before deducing Λ0 ≤ k(k-1)/24
+   (08-limits.tex:105-106), which is what the proof already established
+   (Λ0=O(kq)=o(k^2)).
+   Downstream check: =prop:degree-countermodel= is cited at
+   sections/01-introduction.tex:133 ("only o(binom(k,2)) secants meet any
+   other") and sections/09-conclusion.tex:34 (proportion problem).  Both
+   concern the near-counting-bound regime, where Λ0=o(k^2) holds by the
+   proposition's closing sentence, so both remain correct unchanged.
+   claim-proof-novelty-ledger.md row is qualitative; unchanged.
+4. Prop. 3.2 proof "add to Λ(A)+u" — CONFIRMED, CORRECTED.  By
+   =eq:overlap-loss=, Λ(A)=Σ_{x∈Y}(r(x)-1) is itself the sum of the
+   nonnegative summands, and Λ(A)=Λ0+u; "Λ(A)+u" double-counts u.  Fixed
+   to "add to Λ(A)" at sections/03-hyperplane-loss.tex:95.  The
+   proposition statement (upper bound Λ0+u) was already correct.
+
+Checked but not changed (outside card scope or not an error):
+- Lemma 3.1 proof, s ≤ s* side (audit prose section, 03-hyperplane-loss.tex:58):
+  the displayed inequality Q(s-j)-Q(s) ≥ q·binom(j,2) is TRUE (since
+  (k-2)-qs ≥ -q/2 gives ≥ qj^2/2); only the bridge is implicit.  Not a
+  correctness error; left unchanged.
+- Audit item "incomplete negative claim" re PG(4,17) (01-introduction.tex:119-121,
+  07-exclusions.tex:110-113): the sentences describe the paper's own scan
+  procedure; adding the global/1-point bracket test is a math upgrade
+  explicitly excluded from Phase 1.  Deferred, not verified here.
+- Front-matter date updated September → November 2026
+  (secant_hyperplane_defects.tex:36) per papers/style-guide.md.
+
+* Build
+=make -C papers/secant_hyperplane_defects check= (lint, evidence
+certificate, latexmk, warnings gate): exit 0, no warnings.  Tracked PDF
+refreshed by the build.  (First attempt failed on a transient Nix daemon
+disconnect while fetching xetex; the retry passed.)
+
+* Lean impact
+No fixed statement corresponds to a Lean declaration: the paper has no
+formal annotation layer and the touched statements (=prop:holes= proof,
+=prop:degree-countermodel=, Section 9 prose) are paper proofs.  The label
+inventory lean/trust/paper-facts/secant_hyperplane_defects.json pins
+SHA-256 hashes of secant_hyperplane_defects.tex, sections/03,08,09 and the
+PDF; those hashes are now stale and need regeneration by the Lean/trust
+owner (no labels were added or removed).  Not regenerated here (Phase 1
+forbids Lean generators; path outside card allowlist).
+
+* Mirror pending
+~/src/math-papers/secant-hyperplane-defects exists and has NOT been
+synchronized (Phase 1 forbids mirror writes).  Pending: propagate the
+four source files and the PDF per notes/export-and-mirror-conventions.md.
