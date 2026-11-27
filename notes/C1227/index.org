@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1227
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1223 audit notes/C1223/report--chordal-conference-reconstruction.org
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :ID: org:01a21ac8-8d61-7125-9528-16263e86b588
 :ADDED: [2026-11-26 Thu 19:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 19:17]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 #+title: C1227 — Fix C1223 audit correctness errors in chordal-conference-reconstruction
 #+date: 2026-11-26
