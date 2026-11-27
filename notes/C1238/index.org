@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1238
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1228 Lean phase: package imports removed RelativeConicArcs.PassantCodeQ13 names after f6178fcce/71e712ab9/fd68f56f8
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :ID: org:01a21aee-3e14-7482-a1e8-c95994e97eea
 :ADDED: [2026-11-26 Thu 19:55]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 20:08]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 #+title: C1238 — Migrate q13-passant-code lean-certificates to TavisRuddFiniteGeom.Papers.Q13PassantCode namespace and repair evidence manifest
 #+date: 2026-11-26
