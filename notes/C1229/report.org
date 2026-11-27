@@ -118,3 +118,33 @@ unchanged, so no Lean declaration is affected.  Lean gates not re-elaborated
 ~/src/math-papers/clebsch-factorization: not synchronized (Phase 1 excludes
 mirror sync).  Pending files: clebsch_factorization.tex,
 clebsch_factorization.pdf, verification/statement_identity.json.
+
+* Lean phase
+Lean gates: PASS.  The four import-only gates named in
+verification/verify_release.py (LEAN_GATE_COMMANDS) were elaborated through the
+guarded entry point, from the repository root:
+- =lean/scripts/guarded-lean RelativeConicArcs/Gates/ClebschArithmeticGluing.lean= (exit 0)
+- =lean/scripts/guarded-lean RelativeConicArcs/Gates/ClebschHilbertSymmetry.lean= (exit 0)
+- =lean/scripts/guarded-lean RelativeConicArcs/Gates/ClebschHyperplaneSquare.lean= (exit 0)
+- =lean/scripts/guarded-lean RelativeConicArcs/Gates/ClebschPaperIIStructural.lean= (exit 0)
+Their combined stdout passed the release gate's own =check_lean_axiom_audit=
+("clebsch Lean-gate axiom allowlist: CHECK OK").  Deterministic manuscript
+rebuild =nix develop .#manuscript-cas-full --command python3
+verification/check_manuscript_build.py=: PASS (47 pages, warning-free).
+
+Release gate: BLOCKED, not by Lean.
+=python3 verification/verify_release.py= (also =--metadata-only=) stops at
+"evidence fingerprint is stale" before reaching the finite replays and the Lean
+gates.  A fresh fingerprint differs from verification/evidence_fingerprint.json
+(last refreshed 2026-08-25) in five fields:
+- normalized_manuscript and normalized_statement_identity: caused by this
+  card's manuscript and statement_identity.json changes (expected);
+- paper_flake_nix and paper_readme: pre-existing drift from commits f4220a570
+  and 4e5b0c91f (2026-09-12);
+- python: recorded 3.14.6, current interpreter 3.13.18 (environment-dependent).
+The documented refresh (=verify_release.py --update-fingerprint
+--metadata-only=) also rewrites the fingerprint digest displayed in
+clebsch_factorization.tex, which in turn requires a PDF rebuild; that is a
+manuscript edit outside this Lean phase's allowed paths, so it was not run.
+Needed next: an owner-approved fingerprint refresh (decide which interpreter's
+version to pin), PDF rebuild, then a full =verify_release.py= run.
