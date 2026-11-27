@@ -58,3 +58,8 @@ notes/C1240/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- 2026-11-26 Gates 1–4 done; report: [[file:report.org][report.org]]; audit:
+  [[file:literature-audit.org][literature-audit.org]]; Sage bundle: gu2_isomorphism_check.py,
+  gu4_lower_bound_check.py, SHA256SUMS.  Gate 5: cold-read target list in report (referee not
+  run).  Lean pending.  Mirror pending after cold read.

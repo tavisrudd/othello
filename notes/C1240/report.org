@@ -1,0 +1,293 @@
+#+title: C1240 report — GU_2 identification, Hermitian–Gale ⇔ D_τ, literature audit, and landing of additive MDS conductor rigidity
+#+date: 2026-11-26
+
+* Outcome
+:PROPERTIES:
+:ID: org:c1240-report-outcome
+:END:
+
+| # | gate item                                   | outcome                                                                                                   |
+|---+---------------------------------------------+-----------------------------------------------------------------------------------------------------------|
+| 1 | Hermitian label group ≅ GU_2(√q)            | PROVED for every prime power, in the general form GU_{2d}(K_0); Sage/GAP isomorphisms found at q=4, 9, 49  |
+| 2 | Hermitian–Gale ⇔ D_Frob(t)=0                | PROVED for every odd q and every τ: τC_t ~ C_t^⊥ ⇔ D_τ(t)=0, with a unique witness line                   |
+| 3 | literature audit                            | DONE (notes/C1240/literature-audit.org). Partial anticipation by Adriaensen–Ball; credited, no firstness   |
+| 4 | land in papers/mds_css_transversal_groups   | LANDED; =make check= clean; evidence replay and release manifest pass; Lean pending                        |
+| 5 | cold-read target list                       | WRITTEN below; cold read not run here (separate referee)                                                  |
+
+Mirror pending after cold read.  Lean pending for every new label.  Paper landing commit:
+=bdf52c826=; cold-read line numbers refer to it.
+
+Expert routing: =notes/2026-07-07-named-expert-personas-context.md= has no routing entry for
+=papers/mds_css_transversal_groups/=, so no dossier was loaded.
+
+* Gate 1: the Hermitian-sector group
+:PROPERTIES:
+:ID: org:c1240-report-gate1
+:END:
+
+Statement (manuscript =thm:additive-label-groups=).  For a linear [2m,m,m+1]_q MDS code C with
+cross-ratio field K = K_C and d = [F_q:K], the fixed-coordinate additive label group is
+GL_d(K) (zero type), Sp_{2d}(K) (Euclidean type), or GU_{2d}(K_0) (Hermitian type, K_0 the
+fixed field of the involution σ of K).  With K = F_q (d = 1) the Hermitian group is
+GU_2(√q), and exactly 2(q−1) of its elements are semilinear.
+
+Proof idea.  Reduce to C = C_0 ⊗_K F_q by the symplectic diagonal change (x,z) ↦ (D^{-1}x, Dz).
+Then C_0^⊥ = t ⋆ σ(C_0) with t ∈ K^n, and Hilbert 90 normalizes t into K_0^n.  The four blocks
+are then uniform: μ, μ' ∈ End_K(F_q) on the diagonal and t^{±1} times σ-semilinear K-maps off the
+diagonal.  Giving W = F_q ⊕ F_q the twisted K-structure λ·(x,z) = (λx, σ(λ)z) makes every label
+map at site i equal to Δ_i h Δ_i^{-1}, with Δ_i = diag(1, t_i) and h ∈ End_K(W) ≅ M_{2d}(K) the
+same for all i.  The trace form at site i becomes Tr_{K/F_p}(t_i H) with
+H(w,w') = T(xz') − σ(T(x'z)), T = Tr_{F_q/K}, which is σ-skew-Hermitian and does not depend on i.
+Preserving Tr(t_i H) is equivalent to preserving H.  The resulting group is U(W,H): Sp when σ = 1,
+and GU_{2d}(K_0) when σ ≠ 1, after scaling by ε with σ(ε) = −ε and using the classification of
+Hermitian forms over finite fields (diagonalize; the norm is surjective; proved in the text).
+The C1224 orders (18, 96, 2688) are |GU_2(2)|, |GU_2(3)|, |GU_2(7)|, and the C1224 count
+"semilinear = 2(q−1)" is the diagonal-or-antidiagonal count (ad = 1 or bc = −1).
+
+Exact confirmation (SageMath 10.9, GAP 4.15.1; =gu2_isomorphism_check.py=).  Each group is
+enumerated over the whole additive label algebra (projection to site 0 is injective).  A greedy
+generating set from the enumerated set gives a matrix group whose order equals the count and which
+contains every enumerated element.  =IsomorphismGroups= then returns an explicit isomorphism with
+the predicted classical group.
+
+| code                              | type | order | GAP isomorphism with |
+|-----------------------------------+------+-------+----------------------|
+| hexacode [6,3,4]_4                | H    |    18 | GU(2,2)              |
+| pencil F_9, t = 2a, 2a+1, a, a+2  | H    |    96 | GU(2,3) (each)       |
+| pencil F_49, t = 2a               | H    |  2688 | GU(2,7)              |
+| D*GRS[4,2]_9 (control)            | E    |   720 | Sp(2,9)              |
+| pencil F_25, t = 2a (control)     | Z    |    24 | GL(1,25)             |
+| pencil F_49, t = 2, K = F_7, d=2  | Z    |  2016 | GL(2,7)              |
+
+The stdlib paper bundle independently checks the d = 1 Hermitian rows at q = 4 and 9 in a
+second way: the proof's explicit map g ↦ [[a, b], [σc, σd]] is an injective homomorphism onto the
+directly enumerated unitary group of [[0,1],[−1,0]].
+
+ej upgrade (d = 2 Hermitian, =gu4_lower_bound_check.py=).  The pencil over F_81 has eight
+Hermitian points, all with K = F_9 and d = 2, so the theorem predicts GU_4(3) of order 52,254,720.
+The label algebra has 3^32 elements, too many to enumerate.  Cayley transforms of random skew
+algebra elements (re-expanded and checked trace-symplectic at all six sites) generate a group with
+order 52,254,720, centre of order 4, and a perfect derived subgroup of order 13,063,680 = |SU_4(3)|.
+This is a lower-bound confirmation: the generated group lies inside G^add and has the predicted
+order and structure.  It is not an enumeration of G^add.
+
+* Gate 2: Hermitian–Gale points and D_τ
+:PROPERTIES:
+:ID: org:c1240-report-gate2
+:END:
+
+Statement (manuscript =prop:pencil-hermitian-gale=).  For odd q = p^e, t ∈ U and
+τ ∈ Gal(F_q/F_p): (1) K_{C_t} = F_p(y(t)); (2) τC_t ~ C_t^⊥ ⇔ D_τ(t) = 0, and the multiplier
+line is then spanned by w = (−h,−h,1,1,−1,−1); (3) dim_{F_p} Cond_{F_p}(C_t, C_t^⊥) =
+e·#{τ : D_τ(t) = 0}, and every such τ squares to the identity on F_p(y).
+
+Proof.  Write the nine entries of H_{τt} diag(w) H_t^T.  Three of them force w_1 = w_2,
+w_3 = w_4, w_5 = w_6 (the coefficients u = 1−t, t are units on U), two more force
+w_5 = −w_3 and w_1 = −uv w_3 in odd characteristic, and the last entry is −2 w_3 D_τ(t).  So
+the solution space is the paper's w-line when D_τ(t) = 0 and zero otherwise.  This is the
+converse that the C1224 report lacked: the witness line is unique.
+
+Consequences.  The pencil is never of Euclidean type on U (D_id = G).  A τ with D_τ(t) = 0 cannot
+fix K_{C_t}.  So "Hermitian–Gale" is exactly "D_τ(t) = 0 for some τ".  On the locus K = F_q only
+the involution of F_q occurs, and only for even e.  The diagonal-inequivalence hypothesis of the
+C1224 proposal is replaced by "D_τ(t) ≠ 0 for every τ" in
+=prop:pencil-semilinear-intertwiners=.
+
+Replay: every regular pencil parameter over F_9, F_25, F_27, F_49, F_81, F_121, F_125, F_169
+(paper bundle).  Hermitian counts: 4, 0, 0, 12, 8 (all with K = F_9), 12, 0, 8.  The normalized
+matrix matches its closed form at every point.  The Galois sectors of the code-to-dual conductor
+equal the roots of D_τ at every point.
+
+* Gate 3: literature audit and novelty verdict
+:PROPERTIES:
+:ID: org:c1240-report-gate3
+:END:
+
+Full record: =notes/C1240/literature-audit.org= (delegated slice, accepted after checking that
+every named source carries a read depth and that the full-text count matches; Adriaensen–Ball
+Lemmas 5.2 and 5.6 re-verified here against the cached arXiv v1 text, key =arXiv:2209.09767=,
+sha256 =ca9ac5db…fa31fe6cc=).
+
+Verdict.
+- Additive conductor rigidity: *partially anticipated*.  The semilinearity of invertible coordinate
+  maps over the field of standard-form entries is Adriaensen–Ball's mechanism (FFA 91 (2023)
+  102255; arXiv v1 read partially).  The noninvertible conductor elements, Galois-sector
+  decomposition, full support, exact dimension and single code-to-dual class were not located.
+  Manuscript: an attribution sentence after =prop:additive-conductor=, and no firstness claim.
+- GL/Sp/GU trichotomy: same classical types as Dasu–Burton's qubit multiblock classification
+  (Theorem 6.1, read partially).  It is credited as a parallel in a different setting, with no
+  firstness claim.  The Hermitian-form ⇒ GU step is proved in the text, and the unread textbooks
+  are not cited.
+- Pencil statements: one query, nothing located; no novelty sentence.
+- Coverage gaps: MathSciNet, Google Scholar and Semantic Scholar were not covered, and the Glynn and
+  Hirschfeld–Thas cross-ratio literature was not searched.  The paper states no "to our knowledge"
+  sentence for these claims.
+
+Novelty home: three new rows in =papers/mds_css_transversal_groups/claim-proof-novelty-ledger.md=.
+Surfaces that repeat the verdict: the manuscript (introduction "Prior results" and the
+section 3 attribution sentence) agrees with the ledger rows.  The paper README and the
+abstract are unchanged and state no verdict.  The release mirror is not synced.
+
+* Gate 4: landing
+:PROPERTIES:
+:ID: org:c1240-report-gate4
+:END:
+
+Files changed (all under =papers/mds_css_transversal_groups/=):
+- =sections/03-diagonal-isoduality.tex=: the open-problem paragraph at lines 9–12 is replaced.  A
+  new subsection =subsec:additive-labels= adds =lem:cross-ratio-field=,
+  =prop:additive-conductor=, =thm:additive-label-groups=, =cor:prime-power-transversal-group= and
+  the hexacode example.
+- =sections/13-pencil-calculations.tex=: the "does not show" sentence is replaced by
+  =prop:pencil-hermitian-gale= and =prop:pencil-semilinear-intertwiners=, followed by a remark
+  showing that both hypotheses are needed.  The Galois-match converse is kept explicitly
+  unclaimed.
+- =sections/04-pencil-classification.tex= (last clause), =sections/07-conclusion.tex= (open
+  questions rewritten), =sections/01-introduction.tex= ("Prime-power fields" paragraph, and
+  Dasu–Burton and Adriaensen–Ball in "Prior results").
+- =main.tex=: =\End= macro, date November 2026.  =refs.bib=: =AdriaensenBall2023=.
+- Registries: =verification/claims.json= (six new rows, route conceptual, Lean pending),
+  =theorem-map.md=, =formalization-ledger.md=, =claim-proof-novelty-ledger.md=.
+- Evidence: =supplement/evidence/2026-11-26-additive-mds-conductors.{py,json}= (stdlib-only,
+  deterministic, =--check= byte comparison), registered in =EVIDENCE-MANIFEST.json= (replays) and
+  =EVIDENCE.md= (row and counts).  The names and schema string (=mds-css-additive-conductors-v1=)
+  carry no task ID.  =release/RELEASE-MANIFEST.json= was rewritten for the public surface.
+
+Decision taken (reversible, flagged): =cor:prime-power-transversal-group= extends the exact
+transversal group to every prime power.  It composes the new label theorem with the imported
+rigidity, which is already stated for every prime power.  It makes no splitting claim for p = 2.
+The headline theorem and the abstract still say "odd prime"; whether to promote the
+prime-power statement there is a user decision.
+
+Validation.
+- =make check= (lint, evidence hash verify, xelatex/bibtex, warning grep): exit 0, clean.  A
+  clean-source rebuild (=make clean= then =make check=) also passed.
+- =python3 supplement/verify.py --replay=: all bundles replayed, including the new one.
+- =python3 release/verify_release.py=: passes against the rewritten manifest (public and formal
+  trees).  The manifest at HEAD was already stale before this card: its public side predated the
+  2026-09-06 edit to =sections/06-lu-invariants.tex=, and its formal side predated a committed
+  =lean/lakefile.toml= change.  The rewrite records committed state only (=lean/= has no
+  uncommitted change in the formal closure).  No Lean build was run.
+- Sage replays: =gu2_isomorphism_check.py --check= and =gu4_lower_bound_check.py --check= OK.
+
+* Evidence bundles
+:PROPERTIES:
+:ID: org:c1240-report-bundles
+:END:
+
+| file                                                              | bytes | sha256                                                             |
+|-------------------------------------------------------------------+-------+--------------------------------------------------------------------|
+| notes/C1240/gu2_isomorphism_check.py                              |  7269 | 80662de63cde002d69c4be6410e14ab0999e6ad7c14ddb1fb8eea93c528ed8c2 |
+| notes/C1240/gu2-isomorphism-certificate.json                      |  2430 | 4448f64e3cf972ef6e4e12fe96a8546bbb3446f8359bf0444769082bac88a1f9 |
+| notes/C1240/gu4_lower_bound_check.py                              |  5321 | 2f57cc50e22e233599f4c3ab2dd1f8ee6d4631c90c0f285fc7cf548cad987338 |
+| notes/C1240/gu4-lower-bound-certificate.json                      |   542 | 9b7e9ca95bdc16d47d9512f588486ee891bad4894550a05bec044be324797b03 |
+| supplement/evidence/2026-11-26-additive-mds-conductors.py (paper) | 27583 | 647bac02741c1686db63c0e1fedc6f788e0fd52fd7dc6cf0ff936afc9d0d75cf |
+| supplement/evidence/2026-11-26-additive-mds-conductors.json       |  9218 | 9118c8afffd15b6261c7018cccc4e9e63b5cabb2d92bb4b24600d6aee820690e |
+
+The notes hashes are also in =notes/C1240/SHA256SUMS=.  The paper hashes are in
+=supplement/EVIDENCE-MANIFEST.json=.  The Sage scripts load the C1224 kernel
+=notes/C1224/c1224_additive_conductor.py= and assert its sha256 (=68d249cb…abb7ee68=).
+
+Replay (repository root):
+#+begin_src sh
+nix shell nixpkgs#sage -c sage -python notes/C1240/gu2_isomorphism_check.py \
+    --check notes/C1240/gu2-isomorphism-certificate.json        # ~2 min
+nix shell nixpkgs#sage -c sage -python notes/C1240/gu4_lower_bound_check.py \
+    --check notes/C1240/gu4-lower-bound-certificate.json        # seed 20261126
+(cd papers/mds_css_transversal_groups/supplement && python3 verify.py --replay)
+(cd notes/C1240 && sha256sum -c SHA256SUMS)
+#+end_src
+
+What is certified: the listed groups' orders and GAP isomorphism types; the listed conductor
+dimensions, sectors, full support (exhaustive when p^dim ≤ 4096, basis only for
+tetracode⊗F_27); and the full regular-locus pencil sweep over the eight listed fields.  What is not
+certified: anything outside the listed codes and fields; the d > 1 groups other than the GU_4(3)
+lower bound; and the Sp_{2d}(K) case with d > 1, which is proof only.  Independence: the paper
+bundle (stdlib) and the Sage scripts share no code.  Inside the paper bundle, the F_p-system
+dimensions are compared with F_q Schur-product ranks.
+
+* Cold read targets
+:PROPERTIES:
+:ID: org:c1240-report-cold-read
+:END:
+
+For a separate referee (gpt-6-astra, fresh context, journal-style report).  Paths are relative to
+=papers/mds_css_transversal_groups/=, and line numbers are as committed.
+1. =sections/03-diagonal-isoduality.tex:9-17=: replacement of the prime-only caveat.
+2. =sections/03-diagonal-isoduality.tex:256-285=: subsection opening, definitions of τE, ~,
+   Cond_{F_p}, N_E, K_E.
+3. =sections/03-diagonal-isoduality.tex:286-320=: =lem:cross-ratio-field= and its proof.
+4. =sections/03-diagonal-isoduality.tex:322-412=: =prop:additive-conductor= and its proof (Galois
+   decomposition, full support via the expansion, dimension, normal form with t, σ² = 1).
+5. =sections/03-diagonal-isoduality.tex:414-419=: attribution sentence (Adriaensen–Ball).
+6. =sections/03-diagonal-isoduality.tex:421-434=: the three types, definition of G^add_C.
+7. =sections/03-diagonal-isoduality.tex:436-553=: =thm:additive-label-groups= and its proof
+   (reduction, zero type, Hilbert 90 normalization, twisted K-structure, form H, Hermitian
+   classification, the 2(q−1) count).
+8. =sections/03-diagonal-isoduality.tex:555-594=: =cor:prime-power-transversal-group= and its proof
+   (imported rigidity for every prime power, Clifford lifts, Pauli correction, Choi twist), and the
+   hexacode example.
+9. =sections/13-pencil-calculations.tex:173-236=: =prop:pencil-hermitian-gale= and its proof
+   (normalized matrix, the nine-entry system).
+10. =sections/13-pencil-calculations.tex:238-278=: Hermitian-type paragraph, then
+    =prop:pencil-semilinear-intertwiners= and its proof.
+11. =sections/13-pencil-calculations.tex:280-292=: the "both hypotheses are needed" remark
+    (t = 2a+1 ∈ F_49; GL_2(7) with 96 semilinear elements; the Hermitian counts 4 and 12).
+12. =sections/01-introduction.tex:92-108= and =:128-137=: the introduction paragraph and the
+    prior-results sentences.
+13. =sections/07-conclusion.tex:20-27= and =:35-39=.
+14. =sections/04-pencil-classification.tex:124-132=.
+
+Specific questions for the referee:
+- Is the Choi-twist and Clifford-lift argument in the corollary complete for p = 2?
+- Is "full preimage in PCliff(q)" the right object?
+- Is the statement that h is independent of i, given t_i ∈ K_0, correct for every block?
+
+* ej + tt closeout
+:PROPERTIES:
+:ID: org:c1240-report-ejtt
+:END:
+
+- *Done (free):* the general-d theorem.  The gate asked for GU_2(√q); the proof gives
+  GU_{2d}(K_0) and Sp_{2d}(K) uniformly, as isometry groups of one ε-Hermitian form on a twisted
+  K-space.  This also replaces C1224's separate Proposition 8.
+- *Done (free):* full support now follows in one line from the Galois expansion plus the linear
+  multiplier lemma.  The puncturing argument is no longer needed.
+- *Done (cheap):* the d = 2 Hermitian confirmation over F_81 (GU_4(3) lower bound), and the
+  extension of the pencil sweep to F_81, F_121, F_125, F_169.
+- *Done (cheap):* =cor:prime-power-transversal-group= (flagged decision above).
+- *tt — reading:* the zero type is also an isometry group: GL_d(K) is the stabilizer of the
+  Lagrangian splitting X ⊕ Z in Sp(W).  So all three types are "the classical group of W fixing
+  the structure the code leaves", and the code-to-dual class σ selects Sp versus U.  Not added to
+  the manuscript.
+- *tt — open door:* the Galois-match converse ("Ψ_t ~_LC Ψ_u ⇔ z(u) ∈ Γz(t)") now needs only
+  holonomy recovery for semilinear local Cliffords on the locus of
+  =prop:pencil-semilinear-intertwiners=.  This is the natural successor.
+- *tt — question:* for p = 2, does the preimage of GU_2(2) in PCliff(4) split (hexacode code
+  [[5,1,3]]_4, order 288)?  This is cheap to compute, but it is outside the gate.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:c1240-report-mystery
+:END:
+
+| # | feature                                                                     | status                                                                                                         |
+|---+-----------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------|
+| 1 | Hermitian orders equal abs(GU_2(√q)) (C1224 item 1)                         | SETTLED: =thm:additive-label-groups=; GAP isomorphisms at q = 4, 9, 49                                         |
+| 2 | Hermitian–Gale ⇔ D_Frob = 0 on the sweep (C1224 item 2)                     | SETTLED: =prop:pencil-hermitian-gale=, unique witness line from the nine-entry system                          |
+| 3 | No Hermitian points in U(F_25) (C1224 item 3)                               | SETTLED: D_Frob has 4 roots in F_25, and all lie on the conic divisor G = 0, which U excludes                  |
+| 4 | Raw root counts of D_σ: 4, 4, 12, 12, 12 for √q = 3, 5, 7, 11, 13; 4 over F_81 for Frob^2 | OPEN: D_σ = N(1−t)^2 + N(t) reduces the count to a norm/trace conic count; no closed form derived. Low priority, data in this session only |
+| 5 | Roots of D_σ on G = 0 (all 4 in F_25 and F_81 with Frob^2; 4 of 12 in F_169) | OPEN: G = 0 and D_σ = 0 together mean C_t ~ C_t^⊥ ~ σC_t, the conic member being Galois-twisted self-dual. A geometric reason for the count is not derived. Owner: pencil successor |
+| 6 | Over F_81, all 8 Hermitian points have K = F_9; none have K = F_81          | PARTLY EXPLAINED: the only roots of D_{Frob^2} lie on G = 0 (row 5); the Frob/Frob^3 roots have y ∈ F_9 by =prop:pencil-hermitian-gale= item 3 |
+| 7 | p = 2 splitting of the Hermitian logical group                              | OPEN (not claimed in the paper); see tt above                                                                  |
+
+* Discovery-track candidates (for the lane owner; outside this card's allowed paths)
+:PROPERTIES:
+:ID: org:c1240-report-discovery
+:END:
+
+- From the audit: Wills's Galois-qudit review explicitly leaves additive stabilizer spaces
+  untreated.  =thm:additive-label-groups= is a positive result in that regime, which may be worth an
+  introduction sentence later.
+- From the audit: Adriaensen–Ball Lemma 5.8 (non-linear additive MDS codes from g not semilinear over
+  F_q(α) ∩ F_q(β)) is the same intersection-of-fields phenomenon as K_C.

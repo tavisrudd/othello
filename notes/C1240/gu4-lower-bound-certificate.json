@@ -1,0 +1,26 @@
+{
+ "gap_version": "4.15.1",
+ "hermitian_d2": {
+  "GU4_3_centre_order": 4,
+  "GU4_3_order": 52254720,
+  "SU4_3_order": 13063680,
+  "block_dims_Fp": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "centre_order": 4,
+  "cross_ratio_degree": 2,
+  "derived_is_perfect": true,
+  "derived_order": 13063680,
+  "generated_order": 52254720,
+  "generators": 4,
+  "q": 81,
+  "skew_dim": 16,
+  "t": "2*a^2 + 2*a + 1"
+ },
+ "kernel_sha256": "68d249cbf3696795c2a6f8f55d795000d19174506a91758919242700abb7ee68",
+ "sage_version": "10.9",
+ "schema": "c1240-gu4-lower-bound/1"
+}

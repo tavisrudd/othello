@@ -1,0 +1,143 @@
+{
+ "gap_version": "4.15.1",
+ "groups": [
+  {
+   "block_dims_Fp": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 2,
+   "name": "hexacode [6,3,4]_4 (type H, K=F_4)",
+   "order": 18,
+   "predicted": "GU_2(2)",
+   "predicted_order": 18,
+   "q": 4
+  },
+  {
+   "block_dims_Fp": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 3,
+   "name": "pencil q=9 t=2*a (type H)",
+   "order": 96,
+   "predicted": "GU_2(3)",
+   "predicted_order": 96,
+   "q": 9
+  },
+  {
+   "block_dims_Fp": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 3,
+   "name": "pencil q=9 t=2*a + 1 (type H)",
+   "order": 96,
+   "predicted": "GU_2(3)",
+   "predicted_order": 96,
+   "q": 9
+  },
+  {
+   "block_dims_Fp": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 3,
+   "name": "pencil q=9 t=a (type H)",
+   "order": 96,
+   "predicted": "GU_2(3)",
+   "predicted_order": 96,
+   "q": 9
+  },
+  {
+   "block_dims_Fp": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 3,
+   "name": "pencil q=9 t=a + 2 (type H)",
+   "order": 96,
+   "predicted": "GU_2(3)",
+   "predicted_order": 96,
+   "q": 9
+  },
+  {
+   "block_dims_Fp": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 3,
+   "name": "pencil q=49 t=2*a (type H)",
+   "order": 2688,
+   "predicted": "GU_2(7)",
+   "predicted_order": 2688,
+   "q": 49
+  },
+  {
+   "block_dims_Fp": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 3,
+   "name": "D*GRS[4,2]_9 (type E, K=F_9)",
+   "order": 720,
+   "predicted": "Sp_2(9)",
+   "predicted_order": 720,
+   "q": 9
+  },
+  {
+   "block_dims_Fp": [
+    2,
+    0,
+    0,
+    2
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 2,
+   "name": "pencil q=25 t=2a (type Z, K=F_25)",
+   "order": 24,
+   "predicted": "GL_1(25)",
+   "predicted_order": 24,
+   "q": 25
+  },
+  {
+   "block_dims_Fp": [
+    4,
+    0,
+    0,
+    4
+   ],
+   "gap_isomorphism_found": true,
+   "generators_used": 3,
+   "name": "pencil q=49 t=2 (type Z, K=F_7, d=2)",
+   "order": 2016,
+   "predicted": "GL_2(7)",
+   "predicted_order": 2016,
+   "q": 49
+  }
+ ],
+ "kernel_sha256": "68d249cbf3696795c2a6f8f55d795000d19174506a91758919242700abb7ee68",
+ "sage_version": "10.9",
+ "schema": "c1240-label-group-isomorphism/1"
+}
