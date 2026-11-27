@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1244
+:LANE:     continuation
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1223 audit report--continuation-graph-rigidity.org items 1 and 3
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21b6b-ffdc-75fa-bd7a-aba229acc235
+:ADDED: [2026-11-26 Thu 22:13]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 22:13]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:END:
+#+title: C1244 — Verify C1223 upgrades for continuation-graph-rigidity: char-free proof for all fields |F|>=9 and O(n^2) recognition
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21b6b-ffdc-75fa-bd7a-aba1e5d3316c
+:ADDED: [2026-11-26 Thu 22:13]
+:END:
+
+The C1223 audit (notes/C1223/report--continuation-graph-rigidity.org, math
+upgrades 1 and 3) claims a 6-line characteristic-free proof extending
+lem:isotopy, lem:frobenius, thm:main and cor:reconstruction of
+papers/continuation-graph-rigidity to every field with |F| >= 9 (finite or
+infinite), and an optimal O(n^2) recognition algorithm replacing O(n^{7/2}).
+Unverified sub-agent claims.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21b6b-ffdc-75fa-bd7a-aba0c917f66a
+:ADDED: [2026-11-26 Thu 22:13]
+:END:
+
+Allowed paths: notes/C1244/ only. No edits under papers/.
+
+Gate: notes/C1244/report.org with a rigorous proof or precise counterexample /
+corrected statement for each claim (check small fields, characteristic 2 and 3,
+infinite fields); exact computational check for small cases per
+notes/research-reproducibility-conventions.md (committed script, replay, hashes);
+notes/C1244/proposed-manuscript-change.org; Mystery ledger. Landing is a
+successor card.
+
+* TODO Verify C1223 upgrades for continuation-graph-rigidity: char-free proof for all fields |F|>=9 and O(n^2) recognition
+:PROPERTIES:
+:ID: org:01a21b6b-ffdb-7537-94fb-e5bf0a59eab8
+:ADDED: [2026-11-26 Thu 22:13]
+:END:
+
+Work every item in Scope and gate. Evidence in notes/C1244/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

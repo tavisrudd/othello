@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1240
 :LANE:     ame-lu
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1224 verified proposal notes/C1224/proposed-manuscript-change.org; open items 1,2,5
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :ID: org:01a21aee-3e95-736b-8e6f-bdceeb83d3b2
 :ADDED: [2026-11-26 Thu 19:55]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 22:13]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 #+title: C1240 — Prove GU_2 isomorphism and Hermitian/D_Frob equivalence, run literature audit, then land C1224 additive conductor rigidity in mds_css_transversal_groups
 #+date: 2026-11-26

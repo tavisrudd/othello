@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1242
 :LANE:     build-sys
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1238 Lean phase workarounds (notes/C1238/report.org)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :ID: org:01a21b45-68a5-76e2-8cd5-180c70920efd
 :ADDED: [2026-11-26 Thu 21:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 22:13]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 #+title: C1242 — Fix lean-build-queue: accept symlinked default run dir and resolve relative --lean-root correctly
 #+date: 2026-11-26
