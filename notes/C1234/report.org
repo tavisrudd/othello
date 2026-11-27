@@ -1,0 +1,68 @@
+#+title: C1234 report — C1223 audit correctness fixes, hodge-atom-marker-ledger
+#+date: 2026-11-26
+
+* Scope
+Phase 1 (manuscript only). Source audit: notes/C1223/report--hodge-atom-marker-ledger.org,
+section "Subtle technical gaps, edge cases, and overclaims" items 1-5, plus two
+undefined-symbol precision gaps from its prose section. Prose polish (\tag stripping,
+programme-paper coda, delimiters), and math upgrades (rank-r ceiling, universal property,
+Bittner factorization) are out of scope and untouched.
+
+* Items
+1. Remark 3.2 logical inversion — CONFIRMED, CORRECTED.
+   Verified against KKPY arXiv:2508.05105v2 (litcache key arXiv:2508.05105, text lines
+   4792-4830): Prop. 5.22 gives a map Atoms_G^K -> Atoms_G^{K,F} from abstract atoms to
+   geometric atomic F-bundle classes; its proof checks that the local map factors through
+   the elementary equivalences of Sections 5.2.3-5.2.5. Hence every function on geometric
+   classes pulls back to an atom marker automatically; the old sentence ("becomes an atom
+   marker only after its invariance ... has been proved") had the direction reversed.
+   What fails without injectivity is descent of abstract-atom functions to geometric classes.
+   Fix: sections/03-hodge.tex:99-102 now states the pull-back and that the converse
+   (descent, e.g. of membership in H_{<=e}) needs injectivity.
+2. Definition 2.1 missing isomorphism datum — CONFIRMED, CORRECTED.
+   The old text required provider bijections "compatible with isomorphisms" and later
+   "use isomorphisms" to generate the relation, but the definition never assigned
+   occurrence bijections to isomorphisms. Fix: sections/02-ledger.tex:16-20 adds a
+   multiplicity-preserving bijection A_phi: A_X -> A_Y per isomorphism, compatible with
+   composition, inducing Occ(X) ~ Occ(Y) up to label permutation; the provider bijections
+   are now compatible with these. Consistent with KKPY Def. 5.10 (Aut(X) acts on pi_0
+   preserving multiplicity) and 03-hodge.tex:27-29.
+3. Connectedness of U_X — CONFIRMED (precision gap), CORRECTED.
+   Degree of a component over U_X needs U_X connected. KKPY (text lines 3940-3960,
+   4220-4227) takes B_X^G connected and U_X its unramified locus, connected nonempty.
+   Fix: sections/03-hodge.tex:11 "On the connected nonempty open set U_X". The audit's
+   side question about U_{X ⊔ Y} is handled by KKPY Thm. 4.1/external sum and was not changed.
+4. Pure codimension / irreducibility — CONFIRMED (precision gap), CORRECTED.
+   (2.3) for a disconnected center of mixed codimension is false as written. Fix:
+   sections/02-ledger.tex:31 "smooth of pure codimension c>=2". Birational invariance and
+   rationality need irreducible d-folds: sections/02-ledger.tex:131 (Thm 2.3) and
+   sections/04-one-step.tex:18 (Cor 4.1, so that P_Z(E) is irreducible) now say
+   "irreducible". The Thm 2.3 sentence was reworded once to remove an overfull hbox.
+   Audit sub-point on dim of disconnected W in (4.1): REJECTED as needing no change;
+   dim = max over components and the disjoint-union law (2.2) makes H_{<=e} and ht the
+   same as with connected W.
+5. "In particular" in Corollary 4.1 — CONFIRMED (misleading, not false), CORRECTED.
+   h occurs in B(Z) forces ht(h) <= n, so (4.2) is equivalent to ht(h) = n. Fix:
+   sections/04-one-step.tex:25-27 states this equivalence instead of "In particular".
+6. Unnamed base field k (prose item) — CONFIRMED, CORRECTED: sections/02-ledger.tex:5
+   names k (used as Spec k in the proof of Thm 2.3).
+7. Undefined q^⊔ in diagram (2.7) (prose item) — CONFIRMED, CORRECTED:
+   sections/02-ledger.tex:67-68 defines it.
+Not fixed (out of Phase-1 scope, prose/citation): uncited disjoint-union provider row
+(03-hodge.tex table); all style-guide polish items.
+
+Front matter: \date updated August 2026 -> November 2026 (hodge_atom_marker_ledger.tex:34)
+per style guide.
+
+* Build
+`make -C papers/hodge-atom-marker-ledger check` (lint + latexmk + warnings gate): PASS,
+6 pages, no overfull/undefined warnings. (First attempt hit a Nix daemon disconnect while
+fetching TeX; retry succeeded.)
+
+* Lean impact
+None. The paper has no Lean companion, claim map, or formal-annotation layer (no matches
+in its Makefile/README; no annotation checker applies).
+
+* Mirror pending
+~/src/math-papers/hodge-atom-marker-ledger exists and has NOT been updated (Phase 1 forbids
+mirror writes). Propagate per notes/export-and-mirror-conventions.md in a later phase.
