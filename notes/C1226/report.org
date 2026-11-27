@@ -133,6 +133,10 @@ sections/01,03,04,05-conference-operator,08 .tex, and
 verification/statement_identity.json.
 
 * Lean phase
+:PROPERTIES:
+:ID: org:01a21af2-44a9-7461-b4b0-1709690a02e6
+:ADDED: [2026-11-26 Thu 20:00]
+:END:
 Command (from papers/clebsch-passages):
 =nix develop .#manuscript --command python3 verification/verify_release.py --lean-root /home/tavis/src/othello/lean=
 Result: ALL CHECKS PASS, including the passages, golden-return and
@@ -142,3 +146,21 @@ source-closure hashes; no elaboration).  The deterministic manuscript rebuild
 matched the tracked PDF.  No file changed; nothing to regenerate.
 (A bare run without =nix develop .#manuscript= fails only at the final
 manuscript-build step because latexmk is not on PATH.)
+
+* Mirror sync
+:PROPERTIES:
+:ID: org:01a21af2-44a7-7178-9e73-33401db2c211
+:ADDED: [2026-11-26 Thu 20:00]
+:END:
+Synchronized ~/src/math-papers/clebsch-passages from monorepo HEAD 03c8c6207
+with =python3 papers/scripts/export-paper-repos.py sync --source-ref HEAD
+--repository clebsch-passages --root ~/src/math-papers/clebsch-passages=
+(audit findings=0; 10 files changed; content_sha256
+bb8f532538f87d425c8e591417fa04cf7a27aa5157c155aca6f37aad78719ee6).
+Mirror commit: a6e01d1 (ordinary forward commit on main, not pushed).
+Validation in the mirror:
+- =nix develop .#manuscript --command python3 verification/verify_release.py
+  --lean-root /home/tavis/src/othello/lean=: ALL CHECKS PASS (Lean gates in
+  pinned-source mode; manuscript build matched).
+- =export-paper-repos.py verify --root ~/src/math-papers/clebsch-passages=:
+  verified, same content_sha256, tracked_files=71; mirror worktree clean.
