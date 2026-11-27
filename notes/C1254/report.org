@@ -1,0 +1,146 @@
+#+TITLE: C1254 report: landing the C1251 attributions in continuation-graph-rigidity
+#+DATE: 2026-11-27
+#+LANE: continuation
+
+* Summary
+
+The two required attributions (A1 Artstein-Avidan–Slomka, A2 Albert via
+BCPS) and all three recommended items (A3 von Staudt-type context, A4
+Jacobson–Kézdy–Lehel, A5 adversary wording) are in the manuscript. Priority
+judo: J1 and J2 adopted, J3 declined (its premise is false), J4 proposed as a
+successor, J5 declined. The novelty ledger exists and is committed, but the
+exporter refuses to carry it (see Unresolved 1); the mirror was therefore
+synced from the commit before the ledger.
+
+* Bibliographic sources consulted in this task
+
+Crossref records fetched 2026-11-27 (session scratch, not evidence; SHA-256
+of the JSON bytes):
+
+| DOI                             | Use                    | sha256 (JSON)                                                    |
+|---------------------------------+------------------------+------------------------------------------------------------------|
+| 10.1142/S0219199716500590       | AAS bibitem            | 32aa8d8b865985c6815b96dfc6bbd4371cbc8270c5d2dd7c23563a673ea45b17 |
+| 10.1090/s0002-9947-1943-0009962-7 | Albert bibitem       | cd830885cd15ad99bdb7af535f7f88ab1be41ab1bd4e8114c0c36eb0faab065e |
+| 10.1017/S0305004119000021       | HalKap bibitem         | 0e8ba6f98ed2432f95a23066661948078fb6bb9350474ec51f9e89c128a2f6f4 |
+| 10.1007/s00010-013-0218-6       | Havlicek bibitem       | 22df50713f0de8ab113617bd7a65a9841ff18759a13f06f8985415b509bb2904 |
+| 10.1007/bf03353014              | JKL bibitem            | 789949f1aec4ee063ff3da9af6cff1b153012a95fe661447cf28fdbabe28554a |
+
+arXiv API record (export.arxiv.org, ids 1604.01762, 1302.4042, 1809.08472):
+version, authors, Havlicek DOI and journal ref, Naik v4 date (2019-08-14).
+Cited passages re-checked in the lit-search cache text: AAS v1 Thm 1.7 and
+Lemma 3.6; BCPS v2 §2 (sentence before Thm 2.5); Halevi–Kaplan v2 §1 and the
+Hoffman paragraph; Havlicek v3 §1; Naik v4 §5 (Thms 5.2–5.3, NP-completeness
+sentence, Remark 5.1). Read depths are those of the C1251 register; no
+source was read further at full text. AAS print year 2017 is from Crossref
+=published-print= (2017-10); issue numbers omitted to match the bibliography
+style.
+
+* What landed (authority commit 40bc88bdb)
+
+- A1 + A3, Related work, one new paragraph after GPZ: von Staudt-type
+  theorems on P^1 (cite HalKap §1, Havlicek §1); AAS Theorem 1.7 (frame
+  satisfies its n=2 hypotheses) and Lemma 3.6; lem:frobenius solves the same
+  pair of conditions over every field with |F|>=5 between two fields;
+  cor:four-pencils is the planar statement; the graph supplies neither lines
+  nor pencils. A3 placed here rather than in the Introduction to keep the
+  opening lean.
+- A2, sentence after the statement of lem:isotopy (outside the environment,
+  so no statement digest changed): "Without the puncture the corresponding
+  fact is classical: isotopic groups are isomorphic, by Albert's theorem
+  [Albert, Theorem 2]; see [BCPS, Section 2], where Theorem 2.5 is derived
+  from it." Phrased this way because Albert was not read; BCPS is the record.
+- A4, after the q in {9,11} paragraph in sec:algorithm: frame graphs lie in
+  I_1(4); JKL decide membership in polynomial time at edge degree
+  >= 2k^2-3k+1 [JKL; see Naik §5]; vertex-degree bounds alone leave it
+  NP-complete for k>=4 (recorded by Naik); frame edges have >= q-5 triangles,
+  so JKL applies for q>=26; lem:local-trace works from q>=13.
+- A5, Optimality paragraph of the thm:recognition proof: "The usual adversary
+  argument applies." Placed in the proof, not the statement.
+- J2: new cor:four-pencils (|F|>=5, bijection of legal points preserving the
+  four classes of traces is induced by a unique semilinear bijection). The
+  proof of cor:reconstruction now cites it and is shorter; its old uniqueness
+  step via thm:main's faithfulness is replaced by the corollary's own.
+- Bibitems added: Albert, AAS (arXiv numbering note), HalKap and Havlicek
+  (section numbering refers to arXiv versions), JKL, Naik.
+- claims.json: new row cor:four-pencils, digest set by
+  =refresh_claim_digests.py cor:four-pencils= after review. No existing
+  statement text changed, so no other digest was refreshed;
+  cor:reconstruction gained =cor:four-pencils= in =\uses= (annotations are
+  excluded from the digest). dependency-graph.dot regenerated.
+- imported-sources.json: unchanged (=entries= empty). Albert, AAS, JKL and
+  the von Staudt-type theorems are comparisons; lem:isotopy and
+  lem:frobenius are proved directly.
+
+Ledger (commit e0e864874): papers/continuation-graph-rigidity/claim-proof-novelty-ledger.md,
+five rows (thm:main/cor:reconstruction; lem:isotopy/lem:frobenius;
+cor:four-pencils; lem:local-trace/thm:recognition; prob:list-recognition),
+written without task IDs or private paths. Neither the manuscript nor the
+README contains novelty or "to our knowledge" wording (checked by search),
+so no surface needed to quote it.
+
+* Declined
+
+- J3 (contrast remark: "no single cross-ratio relation works over prime
+  fields"): declined, premise false. Halevi–Kaplan §1 and its Hoffman
+  paragraph state that Hoffman's theorem holds over any field for a single
+  Aut(F)-fixed cross-ratio value a in F\{0,1}; the k(O) proper-subfield
+  hypothesis constrains only sets O. A remark built on C1251 M2 would be wrong.
+- J5 (AAS Lemma 3.5 / Prop 3.9 parallel to "missing diagonal forces
+  alpha=beta"): declined; no proof gain, Related work kept proportionate.
+- Hliněný–Kratochvíl not given a bibitem; the NP-completeness clause is
+  attributed to Naik's survey, which records it.
+
+* Priority-judo decisions
+
+| Option | Decision | Reason |
+|--------+----------+--------|
+| J1 AAS as real-plane four-pencil theorem | adopted | one paragraph in Related work |
+| J2 standalone four-pencil theorem | adopted | already proved inside cor:reconstruction; statement + short proof citing prop:normal, lem:frobenius; net shorter cor:reconstruction proof |
+| J3 von Staudt contrast | declined | premise refuted (Hoffman) |
+| J4 JKL running time vs prob:list-recognition | successor (proposed, not allocated) | needs JKL full text (paywalled) |
+| J5 AAS Lemma 3.5 parallel | declined | no gain |
+
+* Validation
+
+- =nix develop --command python3 verification/check_manuscript_build.py --update=:
+  PASS deterministic manuscript PDF (435905 bytes); gate rejects undefined
+  references and overfull boxes.
+- =refresh_hashes.py=: exit 0.
+- =nix develop --command make check=: PASS 28 source-only claims, mutation
+  rejection, census q=5..25, recognition tests, geometric witnesses.
+- PDF text spot-checked for the new paragraph, sentence, corollary and
+  bibliography (no ?? references).
+- Exporter audit: =--source-ref 40bc88bdb= findings=0; =--source-ref HEAD=
+  (with ledger) findings=1, =internal-process-file claim-proof-novelty-ledger.md=.
+- Mirror ~/src/math-papers/continuation-graph-rigidity: synced from
+  40bc88bdb (content_sha256 8c665b4f…995e, 8 files changed); =make check &&
+  check_manuscript_build.py= pass; verification/SHA256SUMS and the PDF are
+  byte-identical to the authority; =verify= passes (37 tracked files).
+
+* Commits
+
+- Authority 40bc88bdb: manuscript, PDF, claims, graph, hashes.
+- Authority e0e864874: novelty ledger.
+- Mirror 9a16679: public revision commit (not pushed).
+
+* Unresolved
+
+1. Ledger export. =PROCESS_PATH_RE= in papers/scripts/export-paper-repos.py
+   classifies =claim-proof-novelty-ledger.md= as an internal process file, and
+   five other repositories exclude it with an =exclude_path= entry. With no
+   exclusion for continuation-graph-rigidity, every sync from HEAD now
+   refuses. Choices for the author: add the same =exclude_path= entry (the
+   repository-wide convention), or rename the file so it is public (masks a
+   deliberate scan; not recommended). Exclusions were not changed here.
+2. papers/summary (ABSTRACTS.md, README.md) still says q>=13 and
+   "polynomial-time"; main-lane surface, not touched.
+3. Literature gaps carried from C1251: MathSciNet, zbMATH Open, JKL full
+   text, AAS published version, two 2023 Extracta citers. They gate any
+   future novelty sentence, which must first be a ledger row.
+
+* Mystery ledger
+
+- C1251 M2 (why von Staudt-type single relations fail over prime fields):
+  settled. They do not fail: Hoffman covers a single fixed value over any
+  field. No mystery remains.
+- No other genuine mystery arose.

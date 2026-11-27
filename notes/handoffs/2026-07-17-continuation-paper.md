@@ -31,6 +31,11 @@ reconstruction remains outside the headline under the existing N1-only ruling.
   hidden finiteness; its items are fixed (incl. k=3 threshold 6). Report:
   `notes/C1250/report.org`. Current standalone: `fded8f7` (authority
   `6c73cb252`).
+- 2026-11-27: C1254 landed the C1251 attributions (Artstein-Avidan–Slomka,
+  Albert via BCPS, von Staudt-type, Jacobson–Kézdy–Lehel), added
+  cor:four-pencils, and created claim-proof-novelty-ledger.md. Current
+  standalone: `9a16679` (authority `40bc88bdb`). The ledger blocks syncs from
+  HEAD until it gets an exporter exclusion. Report: `notes/C1254/report.org`.
 
 - C1132 completed the referee revision: sharp five-clique bound, optimal q>=9
   uniform cutoff, explicit Hamming extension, literature/proof corrections and
