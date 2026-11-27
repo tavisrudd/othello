@@ -125,3 +125,32 @@ monorepo checkout.
 
 ~/src/math-papers/q13-passant-code: not synchronized (Phase 1 excludes mirror
 sync).  Pending files: passant_code_q13.tex and passant_code_q13.pdf.
+
+* Lean phase
+Status: BLOCKED, no change made.
+=python3 verification/verify_evidence.py= (from papers/q13-passant-code) fails
+at its first digest check: FileNotFoundError for
+../../lean/RelativeConicArcs/PassantCodeQ13/StructuralUpgrade.lean.  The
+verifier runs no Lean or Lake command (all of its manifest commands are Python
+generators/replays), so "its Lean commands" do not exist to run.
+
+Cause: commit f6178fcce (2026-08-12) is a pure rename of the shared
+RelativeConicArcs/PassantCodeQ13/* modules to
+lean/TavisRuddFiniteGeom/Papers/Q13PassantCode/*; follow-ups 71e712ab9 and
+fd68f56f8 then changed the module's imports, its namespace
+(RelativeConicArcs.PassantCodeQ13 -> TavisRuddFiniteGeom.Papers.Q13PassantCode)
+and the referenced ConicPassantCode.pairConcurrence ->
+IncidenceCode.pairConcurrence (current file: 6837 bytes, sha256
+7349fecb8ebe15e3ce4292df75d6095485e435a94e97c644701ae769ad4dd639).
+
+Why the manifest was not simply repointed: the paper-owned package
+papers/q13-passant-code/lean-certificates requires the monorepo lean/ by path
+and still imports and opens RelativeConicArcs.PassantCodeQ13.* in some 40
+modules (e.g. PassantCodeQ13/StructuralUpgrade.lean, Gates/Main.lean,
+Gates/AxiomAudit.lean), none of which exist any more.  The package therefore
+cannot elaborate against the current tree.  Repointing the manifest row to the
+moved file would turn the digest check green while the package it certifies is
+broken, and verification/README.md still lists the old module paths.  The real
+fix is a migration of the paper package (and README) to the new namespace,
+which is a Lean source change outside this phase's scope and probably owned by
+whoever did the namespace move.
