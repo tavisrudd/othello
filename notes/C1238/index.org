@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1238
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1228 Lean phase: package imports removed RelativeConicArcs.PassantCodeQ13 names after f6178fcce/71e712ab9/fd68f56f8
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21aee-3e14-7482-a1e8-c95994e97eea
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+#+title: C1238 — Migrate q13-passant-code lean-certificates to TavisRuddFiniteGeom.Papers.Q13PassantCode namespace and repair evidence manifest
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21aee-3e14-7482-a1e8-c9587ca7ec2f
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+C1228's Lean phase found papers/q13-passant-code/lean-certificates importing
+RelativeConicArcs.PassantCodeQ13.* names that no longer exist: commit f6178fcce
+renamed the sources to lean/TavisRuddFiniteGeom/Papers/Q13PassantCode/ and
+71e712ab9 / fd68f56f8 changed the namespace (ConicPassantCode.pairConcurrence →
+IncidenceCode.pairConcurrence). The package cannot build, and verify_evidence.py
+fails on the stale manifest path. See notes/C1228/report.org (Lean phase).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21aee-3e14-7482-a1e8-c957d7dd04a2
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+Allowed paths: papers/q13-passant-code/lean-certificates/, the q13 paper's
+evidence manifest and README, notes/C1238/.
+
+Gate: read lean/AGENTS.md completely first and use only guarded entry points;
+package builds through the guarded path; verify_evidence.py passes in full;
+no statement drift in claim-map rows; mirror sync per
+notes/export-and-mirror-conventions.md or recorded why not.
+
+* TODO Migrate q13-passant-code lean-certificates to TavisRuddFiniteGeom.Papers.Q13PassantCode namespace and repair evidence manifest
+:PROPERTIES:
+:ID: org:01a21aee-3e14-7482-a1e8-c9568f83d7ff
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
+notes/C1238/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1239
+:LANE:     reed-solomon
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1225 verified proposal notes/C1225/proposed-manuscript-change.org
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21aee-3e61-74e9-b7e1-0408d20f4775
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+#+title: C1239 — Land C1225 binary r in {6,7} carrier closure in high_weight_grs_cosets
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21aee-3e61-74e9-b7e1-0407338e5436
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+C1225 verified (TRUE with corrections) that the binary r in {6,7}, s>0 carrier
+cases of papers/high_weight_grs_cosets close: odd m gives d_S = r-1 under the
+Seroussi-Roth range, even m gives d_S <= r-2 for s < q/4. The proposal is in
+notes/C1225/proposed-manuscript-change.org; evidence and certificate in notes/C1225/.
+Open: the NMDS weight total for the odd-m carrier family (scope sentence in the
+proposal unless computed).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21aee-3e61-74e9-b7e1-04062b134e0d
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+Allowed paths: papers/high_weight_grs_cosets/, notes/C1239/.
+
+Gate: read papers/style-guide.md and notes/formal-annotation-conventions.md
+first; land the new proposition, thm:main, abstract, Section 2 tables, extensions
+corollary, family-aggregate scope, Section 9, and annotation/ledger files; paper
+builds clean and its checkers pass; mirror sync per
+notes/export-and-mirror-conventions.md.
+
+* TODO Land C1225 binary r in {6,7} carrier closure in high_weight_grs_cosets
+:PROPERTIES:
+:ID: org:01a21aee-3e61-74e9-b7e1-040520b4fc9b
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
+notes/C1239/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

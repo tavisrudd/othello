@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1240
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1224 verified proposal notes/C1224/proposed-manuscript-change.org; open items 1,2,5
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21aee-3e95-736b-8e6f-bdceeb83d3b2
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+#+title: C1240 — Prove GU_2 isomorphism and Hermitian/D_Frob equivalence, run literature audit, then land C1224 additive conductor rigidity in mds_css_transversal_groups
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21aee-3e95-736b-8e6f-bdcd53b6073b
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+C1224 verified (TRUE with corrections) the additive MDS conductor rigidity lemma
+for papers/mds_css_transversal_groups. Corrected consequences: outside the
+Hermitian-isodual case the additive group equals the linear one; Hermitian
+sector groups match |GU_2(sqrt q)| by order only; the pencil claim needs
+K = F_p(y), y=(t-1)^2/t, and diagonal inequivalence of C_t^perp with Galois
+conjugates. Proposal and certificate: notes/C1224/.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21aee-3e95-736b-8e6f-bdcc713980ac
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+Allowed paths: papers/mds_css_transversal_groups/, notes/C1240/.
+
+Gate: (1) prove the Hermitian-sector group is isomorphic to GU_2(sqrt q);
+(2) prove or bound the equivalence of Hermitian-Gale points with D_Frob(t)=0,
+else keep the diagonal-inequivalence hypothesis; (3) literature audit per
+notes/literature-audit-conventions.md before any novelty sentence; (4) land the
+statement per papers/style-guide.md, paper builds clean, checkers pass, mirror
+sync per notes/export-and-mirror-conventions.md.
+
+* TODO Prove GU_2 isomorphism and Hermitian/D_Frob equivalence, run literature audit, then land C1224 additive conductor rigidity in mds_css_transversal_groups
+:PROPERTIES:
+:ID: org:01a21aee-3e95-736b-8e6f-bdcb66b71227
+:ADDED: [2026-11-26 Thu 19:55]
+:END:
+
+Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
+notes/C1240/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
