@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1265
+:LANE:     continuation
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1263; user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21ed6-63fe-744a-9f51-6944a3fe1e5e
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+#+title: C1265 — Plan Lean formalization of papers/m0n-forgetful-rigidity inside the paper folder (cubic-stability pattern)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21ed6-63fe-744a-9f51-69430243b35a
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+
+Plan the Lean 4 formalization of `papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex`
+(Combinatorial Rigidity of Forgetful-Map Graphs on M_{0,n}(F)).
+Per author instruction (2026-11-27), the Lean package will live *inside* the paper
+folder (matching the `papers/cubic-stabilization-m1/` companion-package pattern,
+rather than under the shared `lean/` root).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21ed6-63fe-744a-9f51-694293a59d4f
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+
+Allowed paths: notes/C1265/ (planning only; no Lean builds or edits in this card).
+Read `lean/AGENTS.md` if any Lean build/toolchain inspection is needed, and inspect
+`papers/cubic-stabilization-m1/companions/` for the exact paper-local Lean layout,
+`lakefile`, `flake.nix`, and `formal-annotations.tex` / claim-map conventions.
+
+Deliverable (`notes/C1265/report.org`):
+1. Module architecture inside `papers/m0n-forgetful-rigidity/` (e.g. `lean/` or
+   `companions/m0n-forgetful-rigidity/` matching `cubic-stabilization-m1`).
+2. Theorem-by-theorem formalization map covering:
+   - Layer 1 (Algebraic core): `lem:unique-agree`, `lem:isotopy`, `lem:field-iso`,
+     `prop:stabilizer` (all n >= 5, arbitrary fields).
+   - Layer 2 (Linear-space regime n >= 6): `lem:no-triangles`, `lem:transversals`,
+     `thm:main` (n >= 6), `thm:k-of-n` (all parts).
+   - Layer 3 (Critical regime n = 5): `thm:ten-clique` (double counting, Chasles
+     identity, V_4-coset lemma, char-2/3/harmonic cases, Q(omega) 10-clique),
+     `lem:n5-partitions`, `thm:main` (n = 5, |F| >= 14).
+   - Layer 4 (Explicit boundary & recognition): `prop:normalizer-tower`
+     (structural normalizers), `prop:piecewise-frob` (G_5(F_9) edge check), and
+     scope decision on finite `nauty` upper bounds vs. `decide` / certificate
+     checking.
+3. Phased implementation cards, Mathlib dependencies, and formal-annotation plan.
+
+* TODO Plan Lean formalization of papers/m0n-forgetful-rigidity inside the paper folder (cubic-stability pattern)
+:PROPERTIES:
+:ID: org:01a21ed6-63fe-744a-9f51-69410ecbeff6
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+
+Produce the paper-local Lean formalization plan in `notes/C1265/report.org`.
