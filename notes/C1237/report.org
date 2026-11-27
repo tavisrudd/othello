@@ -2,6 +2,10 @@
 #+date: 2026-11-26
 
 * Scope
+:PROPERTIES:
+:ID: org:01a21af8-980f-7103-afdf-d5a8e8294236
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
 Phase 1 (manuscript only). Source audit: notes/C1223/report--complete-repair-ports.org,
 section "Subtle technical gaps, edge cases, and overclaims" (two items) plus one
 cross-reference error from its prose section. Prose restructuring, symbol renaming,
@@ -9,6 +13,10 @@ introduction trimming, and all math upgrades (exact epsilon_{j,T} formula, q-bin
 collapse, any-rank MDS rigidity, bi-labelled mu) are out of scope and untouched.
 
 * Items
+:PROPERTIES:
+:ID: org:01a21af8-980f-7103-afdf-d5a7498d49d2
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
 1. Missing qualifier in thm:main — CONFIRMED, CORRECTED.
    Gamma_{j,t} minimizes only over T <= W_P (compositional_recovery.tex:148), but the
    theorem spoke of "a nonconfined recovery system ... in recovered dimension t" with no
@@ -36,6 +44,10 @@ collapse, any-rank MDS rigidity, bi-labelled mu) are out of scope and untouched.
 Front matter: \date August 2026 -> November 2026 (compositional_recovery.tex:44).
 
 * Annotation layer
+:PROPERTIES:
+:ID: org:01a21af8-980f-7103-afdf-d5a60a048237
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
 Read notes/formal-annotation-conventions.md. Both edited statements carry
 \coverage{absent}. Re-examined their claim-map rows in lean/verification/claims.json:
 the thm:main row's hypotheses already say "nonzero helper-recoverable target", and the
@@ -47,15 +59,47 @@ statements, so no row text changed. Statement digests refreshed with
 `make check`.
 
 * Build
+:PROPERTIES:
+:ID: org:01a21af8-980f-7103-afdf-d5a55fa6ae62
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
 `make update-pdf` then `make check` (verification/verify_release.py: formal source-only
 gate, deterministic clean build vs tracked PDF, example replay): PASS, 44 pages,
 warning-free, 32 claims, 4 Lean terminals.
 
 * Lean impact
+:PROPERTIES:
+:ID: org:01a21af8-980f-7103-afdf-d5a45830a8ee
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
 None. thm:main has no Lean declaration (coverage absent, no terminals; human proof only),
 nor does prop:prescribed-coset-composition. The paper's Lean terminals cover other
 statements and are unaffected. No Lean build, lake, or generator was run.
 
 * Mirror pending
+:PROPERTIES:
+:ID: org:01a21af8-980f-7103-afdf-d5a322f6c2a1
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
 ~/src/math-papers/compositional-recovery exists and has NOT been updated (Phase 1 forbids
 mirror writes). Propagate per notes/export-and-mirror-conventions.md in a later phase.
+
+* Mirror sync
+:PROPERTIES:
+:ID: org:01a21af8-980f-7103-afdf-d5a243a376ad
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+Synchronized ~/src/math-papers/compositional-recovery from monorepo HEAD
+83124c350 with =python3 papers/scripts/export-paper-repos.py sync
+--source-ref HEAD --repository compositional-recovery --root
+~/src/math-papers/compositional-recovery= (audit findings=0; 7 files changed;
+content_sha256
+17560245d670e78cfd361f40e4bcadef79e45b8120abe8bb02667c750ec86d37).
+Mirror commit: f6387e4 (ordinary forward commit on main, not pushed).
+Validation in the mirror:
+- =make check=: exit 0.
+- =nix develop .#manuscript --command python3 verification/verify_release.py=:
+  exit 0, "PASS [44 pages, warning-free, 32 claims, 4 Lean terminals]"
+  (tracked PDF bytewise equal to the deterministic clean build).
+- =export-paper-repos.py verify=: verified, same content_sha256,
+  tracked_files=59; mirror worktree clean.
