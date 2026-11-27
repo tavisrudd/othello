@@ -242,3 +242,166 @@ No genuine mathematical mystery remains for the repaired statements.
 
 None for the flagged items.  The trust boundary for [SS]'s equivariant ring presentation is stated
 under (d).
+
+* Referee revision
+
+Source: =notes/C1233/cold-read-referee.md= (cold referee read, recommendation minor revision).
+Every item was re-derived against the sources before editing.
+
+Sources consulted for this revision (all full text, shared literature cache):
+- [SS] arXiv:2502.08762v2, key =arXiv:2502.08762v2=, sha256 =2c1d2549...7f085cce=: Definition 1.3,
+  Theorem 1.4, Corollary 1.5, Remark 1.6, Lemma 2.6, Proposition 3.1, Corollary 3.2, Theorem 3.3
+  and proof, Proposition 4.1, Theorem 4.2 and proof, Remark 4.5, Proposition 7.5, Corollary 7.6,
+  Proposition 7.8, Propositions 9.1--9.2, Lemma 9.4 and proof.
+- [CG] arXiv:math/0110142 (v2), key =arXiv:math/0110142=, sha256 =5f5ff2b0...2f3bfd78e=: no new
+  reading beyond the earlier pass.
+- [CCIT] Coates--Corti--Iritani--Tseng, "Computing genus-zero twisted Gromov--Witten invariants",
+  arXiv:math/0702234v3, fetched 2026-11-26 and added to the cache as key =arXiv:math/0702234v3=,
+  sha256 =b2a54d35a6e9c5e8034d0a532643cc9a0e970373b746d8095f5faf1f9f36e013=.  Read: introduction
+  (Examples A and B, the paragraph stating Theorem 4.6 holds for any invertible multiplicative class
+  and a direct sum of line bundles), Section 3.1 (twisted J-function convention
+  \(J^{tw}(\tau,z)=z+\tau+\dots\)), Section 4.2 (definition of \(N_\theta\), modification factor
+  \(M_\theta\), Theorem 4.6), Section 6 opening (Theorem 4.6 applied with \(c\) the equivariant
+  inverse Euler class).  Bibliographic data (Duke Math. J. 147 (2009), no. 3, 377--438) taken
+  from the arXiv abstract page journal-reference field, not from recall.
+No absence-of-prior-work claim was added, so no novelty audit was required.
+
+| Item                                                     | Verdict    | Action                                                         |
+|----------------------------------------------------------+------------+----------------------------------------------------------------|
+| M2 / item 1: \(c_1(T_{Y/Z})\) in =lem:split-reduction=    | confirmed  | fixed via divisor equation                                     |
+| M1 / item 2: common-sector role                          | confirmed  | =prop:common= re-scoped; Balser appeal and bib entry dropped   |
+| M3 / item 3: Serre-dual modification sourcing            | confirmed  | CCIT Theorem 4.6 cited; full-Novikov-then-specialize order     |
+| minor 2: \(\lambda\) sign convention                      | confirmed  | fixed                                                          |
+| minor 6: \(\ker g\) domain in [SS, Lemma 9.4]             | confirmed  | \(\ker g\) defined from \(V\oplus Q\to Q\)                       |
+| minor 9 / 3.5: localized pairing undefined in general    | confirmed  | equivariant J defined by proper pushforward                    |
+| minor 1: =rem:boundary= z^{-1} term                      | confirmed  | display simplified                                             |
+| minor 5: SS results stated for X used for other spaces   | confirmed  | transfer made explicit at each use                             |
+| minor 3: "exists only for generic λ"                     | confirmed  | reworded                                                       |
+| minor 4: ln q convention                                 | confirmed  | defined by the divisor equation, new =eq:lnq=                  |
+| minor 7: hypothesis of =lem:split-reduction=             | confirmed  | restated; r≥2 role stated                                      |
+| minor 8: numerical invariants determine J coefficients   | confirmed  | sentence added                                                 |
+| minor 10: homogeneity in =cor:equivariant=               | confirmed  | replaced by finite-component argument                          |
+| minor 11: [SS, Rem. 4.5(2)] is about (34)                | confirmed  | stated that the same symmetry holds for (35)                   |
+| minor 12: =lem:center= for every m                       | confirmed  | stated; =thm:aperture= now quantifies over all m               |
+| exposition: abstract length / repetition                 | not acted  | style only; abstract changed only where the content changed    |
+
+** Item 1 (M2): canonical class of the flag bundle — confirmed, fixed
+
+Check: \(T_Y=Y\times_Z T\), the relative tangent bundle of \(\tilde\phi\) is
+\(\varpi^*\Theta_{Y/Z}\), so \(c_1(T_Y)=\tilde\phi^*c_1(T)+D_Y\), \(D_Y=\varpi^*c_1(\Theta_{Y/Z})\).
+The printed claims \(\tilde\phi^*J^T=J^{T_Y}\) and "the expression for \(T_Y\) is the pullback" are
+each off by \(e^{\ln(q)D_Y/z}\), because both parameters contain \(\ln(q)c_1\).  Repair: base
+change gives \(\tilde\phi^*J^T(\tau)=J^{T_Y}(\tilde\phi^*\tau)\) at every formal \(\tau\); since
+\(\langle D_Y,[L]\rangle=0\) (\(L\) maps to a point of \(Y\)), the divisor equation gives
+\(J^{T_Y}(\bar{\mathbf t}_Y)=e^{\ln(q)D_Y/z}\tilde\phi^*J^T(\bar{\mathbf t})\), and the prefactor of
+(35) for \(T_Y\) carries the same factor while its summands are pullbacks.  Same invertible factor on
+both sides, so injectivity of \(\tilde\phi^*\) still reduces to \(T_Y\).  The mechanism is the one
+already used for \(c_1(B_N)\) in =cor:equivariant=.
+
+** Item 2 (M1): role of the common sector — confirmed, re-scoped; conclusions unaffected
+
+Check against [SS]: Definition 1.3 defines strong (tame) asymptotic classes by the estimate (13)
+along the single ray \(\arg z=\arg\lambda\) (or \(\theta\)).  Proposition 9.2's proof reads "The
+first statement is Proposition 9.1 and Corollary 7.8.  The second statement is Proposition 9.1 and
+Corollary 8.4."  There is no Corollary 7.8 in v2; the statement meant is Proposition 7.8 (weak
+asymptotic class along \(\arg(z/q)=-(2m+s)\pi/(r-s)\)).  "Common sector" occurs only in Remark 1.6.
+Corollary 1.5 is Theorem 1.4 through the functors (3).  So no step of [SS] needs the two
+expansions on one sector; each needs its own expansion on its own ray, and each ray is the centre
+of its sector.  The referee is right.
+
+Conclusions: =cor:repaired= and =thm:assembled= are unaffected, because =lem:center= (now stated
+for every \(m\in\mathbf Z\), with the centre ray in the sector) and =lem:ambient= are exactly what
+the single-ray arguments consume.  The proof of =thm:assembled= is simpler: the closing appeal to
+=prop:common= is replaced by the single-ray observation.
+
+Edits: =thm:aperture= now states each sector as an open sector about its ray for every \(m\), with
+the 2π intersection as a final clause for \(m=-k\), \(k\in\{0,1\}\); the introduction paragraph
+after the theorem says what Section 9 uses and that the last clause corrects [SS, Remark 1.6];
+=rem:uniqueness= replaces the Balser paragraph with the [SS] dependency check (including the
+"Corollary 7.8" citation slip); =thm:assembled= proof (two places), the abstract and the README
+are aligned.  The Balser appeal was dropped rather than sharpened: nothing uses it.  The Balser
+bibliography entry was removed (no remaining citation).  =prop:common= is kept (true, and it is the
+corrected form of [SS, Remark 1.6]).
+
+** Item 3 (M3): Serre-dual modification — confirmed, fixed with CCIT
+
+Check: [CG]'s Serre-dual partner is a discussion paragraph without proof.  [CCIT, Theorem 4.6]
+proves \(I^{tw}(\tau,-z)=\sum_\theta M_\theta(-z)J_\theta(\tau,-z)\in\mathcal L^{tw}\) for any
+invertible multiplicative class \(c\) and \(F\) a direct sum of line bundles; their Example A and
+Section 6 apply it with \(c\) the equivariant inverse Euler class.  For a manifold \(N_\theta=\langle
+\rho,d\rangle\) and \(M_d=\prod_{m\le\langle\rho,d\rangle}c(\rho+mz)/\prod_{m\le0}c(\rho+mz)\).  With
+\(c=x^{-1}\), roots \(x_j=\sigma_j-H-\lambda\) and \(\langle x_j,d[L]\rangle=-d\), the factor is
+\(\prod_{l=-d+1}^{0}(-\lambda+\sigma_j-H+lz)=\prod_{m=0}^{d-1}(-\lambda+\sigma_j-H-mz)\), the
+numerator of =eq:Ilambda=.  CCIT's z-sign convention for \(J\) matches the paper's.  The split
+case is exactly CCIT's hypothesis (\(V'(-1)=\bigoplus_j\pi^*M_j(-1)\)).
+
+Edits: =lem:cone= proof now cites [CCIT, Theorem 4.6] (and Example A) as the proved source, keeps
+[CG, Theorem 2] and "On Serre duality" as the Euler-class form and its discussion, and states the
+order: the theorem holds over the full Novikov ring of \(\PP(V)\); the extremal specialization (a
+ring homomorphism by [SS, Proposition 4.1], since non-extremal classes form a monoid ideal) is
+applied after; the surviving coefficients \(J^{\PP(V)}_{d[L]}\) are read off from [SS, (34)] via
+J-slice uniqueness.  Bibliography entry CCIT added; introduction, abstract and README name it;
+the citation convention paragraph pins arXiv:math/0702234v3.
+
+** Item 4: smaller points
+
+- λ sign convention: confirmed (03:104-106 "with equivariant parameter λ" suggested roots
+  \(\sigma_j-H+\lambda\), while =eq:Ilambda= uses \(-\lambda+\sigma_j-H\)).  Fixed by declaring the
+  action as inverse scaling with λ the standard character, so the roots are \(\sigma_j-H-\lambda\)
+  and \(e_\lambda(V'(-1))=\prod(-\lambda+\sigma_j-H)\), used consistently in =lem:cone=.
+- \(\ker g\) domain: confirmed.  [SS, proof of Lemma 9.4] prints \(g\colon A\oplus Q\to Q\),
+  \((a,q)\mapsto d(a)-tq\) with \(d\colon V\to Q\); \(d|_A=0\), so \(\ker(g)_1=A\), not \(V\).
+  =lem:split-reduction= now defines \(g\colon V\oplus Q\to Q\), \((v,w)\mapsto d(v)-tw\): surjective,
+  rank \(r\), \(\ker(g)_1\cong V\) via \(v\mapsto(v,d(v))\), \(\ker(g)_0=A\oplus Q\), and notes the
+  printed slip.
+- Equivariant J via proper pushforward: confirmed (a torus giving \(V'(-1)\) trivial weight has
+  fixed locus all of \(T\), localized pairing undefined).  =cor:equivariant= now defines the
+  \(G\)-equivariant extremal J by \(\mathrm{ev}_*(e_G(R^1)\cap\cdots)\) in positive degree, says it
+  agrees with the localized definition when the fixed locus is compact, and notes that for \(S\) and
+  \(\mathbb T\) the fixed locus lies in the zero section; =thm:normalization= says the equivariant
+  clause uses the pushforward definition, which is [SS]'s for their tori.
+- =rem:boundary=: confirmed (\(r=1\): \(\rho_1+H=0\) in \(A\)).  Display now
+  \(z\,q/(\rho_1+H+z)=q\one\).
+- SS results stated for X: confirmed.  [SS, Lemma 2.6] (curves in \(X\)) is now cited in the
+  fibre-bundle form of the proof of [SS, Theorem 4.2] for \(\PP(V)\) and \(\PP(V_N)\); [SS,
+  Corollary 3.2] is cited "with \(X\) replaced by \(T\) as in the proof of [SS, Theorem 3.3]" in
+  =lem:limit= and =cor:equivariant=, and "by the argument of" on each fibre in the deformation;
+  [SS, Proposition 3.1] is marked "stated there for X" in the deformation step.  In
+  =cor:equivariant= the referee's suggested replacement ([SS, Lemma 2.6 / Theorem 4.2]) was
+  adopted, plus the zero-section step for \(T_N\).
+- Also done (referee minors 3, 4, 7, 8, 10, 11, 12): reworded the "generic λ" sentence; new
+  =eq:lnq= defines \(J(t+\ln(q)D)\) by the divisor equation for twisted and untwisted theories and
+  states how J-slice uniqueness is applied at \(\bar{\mathbf t}\); =lem:split-reduction= hypothesis
+  restated as "every split local model with the same \((r,s)\) over every smooth projective base",
+  with r≥2 only guaranteeing \([L]\); sentence that the constant numerical invariants fix the
+  cohomology-valued coefficients by Poincaré pairing with family classes (including \(e(V'(-1))\));
+  homogeneity replaced by the finite-component argument; [SS, Remark 4.5(2)] extension to (35)
+  stated; =lem:center= for every \(m\).
+- Not acted on: the referee's suggestion to halve the abstract (exposition only).  The abstract
+  changed only where the aperture claim changed.
+
+** Validation
+
+=make check= (run-quiet): exit 0, no Overfull, Underfull, LaTeX Warning or undefined-reference
+lines in =discrepancy_one_flips.log=; 16 pages.  One Underfull from the new CCIT entry was removed
+by breaking that entry after the author list.  Front-matter date already November 2026.
+
+** ej + tt closeout (revision)
+
+- ej: the CCIT source is stronger than needed: it handles any invertible class, so the
+  λ-twisted cone and its λ→0 limit rest on one proved theorem rather than on a Serre-duality
+  discussion.  Nothing further is cheap here.
+- tt: would a referee ask whether CCIT Theorem 4.6 needs \(\tau\) in the maximal ideal while
+  \(\bar{\mathbf t}\) contains \(\ln q\)?  Yes; =eq:lnq= now routes every such use through the formal
+  parameter \(t\) plus the divisor-equation symmetry, so the question is answered in the text.
+- tt: the [SS, Proposition 9.2] "Corollary 7.8" slip and the [SS, Lemma 9.4] domain slip are
+  both recorded in the paper as citation-level corrections; neither changes an [SS] statement.
+
+** Mystery ledger (revision)
+
+| Feature                                                         | Status                                                                                         |
+|-----------------------------------------------------------------+------------------------------------------------------------------------------------------------|
+| =prop:common= holds although nothing uses it                    | Settled: it is the ν=1 form of [SS, Remark 1.6], a side remark; kept as such.                  |
+| Corrected common-sector window equals Theorem 1.1's range at ν=1 | Carried from the earlier ledger; unchanged and not load-bearing.                               |
+
+No genuine mathematical mystery remains for the revised statements.
