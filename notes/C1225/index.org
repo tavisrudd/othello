@@ -69,3 +69,10 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+2026-11-26 progress (gate items 1-3 delivered, card left STARTED for user review):
+verdict TRUE with corrections (threshold notation; hypotheses weaker than the threshold;
+odd-m N_{r-1} correction; NMDS aggregate for the odd-m carrier family is not covered).
+- Report: notes/C1225/report.org
+- Evidence: notes/C1225/c1225_binary_carrier_check.py, notes/C1225/c1225-binary-carrier-certificate.json, notes/C1225/SHA256SUMS
+- Proposal (not applied): notes/C1225/proposed-manuscript-change.org

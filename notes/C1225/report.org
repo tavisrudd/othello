@@ -1,0 +1,319 @@
+#+title: C1225 report — binary r in {6,7} Lucas carrier on deleted support
+#+date: 2026-11-26
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01e4a38812fb
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+*TRUE with corrections.*  The C1223 audit item (i).2
+(notes/C1223/report--high-weight-grs-cosets.org, "2. Completely close the
+'open' binary r in {6,7} deleted-support (s>0) cases") is mathematically
+correct in every load-bearing step.  The corrections are about notation,
+hypotheses, and the scope of the claimed payoff:
+
+1. "Q^*_{r,s,2}" is not notation of the paper.  The operative bound is the
+   characteristic-two threshold of thm:main,
+   Q^{(2)}_{r,s} = 6(r+s)-22+floor(2 sqrt(6(r+s)-24)) <= Q^*_{r,s}.
+   Either bound implies q > 4s and the Seroussi--Roth range; see Step 0.
+2. The arithmetic of the carrier needs much less than the threshold: the
+   odd-m conclusion needs only the Seroussi--Roth range q >= 2(r+s)-4, and the
+   even-m conclusion needs only s < q/4.  The threshold is needed for the
+   escape theorem off the carrier, not for the carrier itself.
+3. The payoff "complete classification for all r >= 6, s >= 0, every p" holds
+   for the two shells, their counts, the covering radius and the MDS/NMDS
+   extension classes (cor:one-column-extensions).  It does *not* extend
+   thm:family-aggregate-nmds: at odd m the carrier is a new NMDS family whose
+   minimum-support aggregate the paper does not compute.  The count N_{r-1}
+   changes by an explicit term at odd m.
+4. The paper's prop:r6-nucleus says "one projective-semilinear orbit"; its own
+   proof (Borel stabilizer of index q+1) shows it is one PGL_2(q)-orbit, as
+   the audit says.  This is a wording sharpening, not a defect of the audit.
+
+* Corrected statement
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01e3c93292ba
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Let q = 2^m, r in {6,7}, n = r-1, A subset P^1(F_q), s = |A|,
+S = P^1(F_q) \ A, r <= q+1-s.  Let M = M^max_{r,2}(F_q), so M is the q+1
+rational points of P<e_2,e_3> for r = 6 and M = {[e_3]} for r = 7.
+
+*Proposition (binary carrier on arbitrary support).*
+(a) If m is odd and q >= 2(r+s)-4, then d_S(f) = r-1 for every f in M.
+(b) If m is even and s < q/4, then d_S(f) <= r-2 for every f in M.
+
+*Corollary (thm:main for binary r in {6,7}).*  If q >= Q^{(2)}_{r,s}, then
+the conclusions of thm:main hold verbatim for p = 2 and r in {6,7}, except
+that M joins the weight-(r-1) shell exactly when m is odd:
+  N_r = s,   N_{r-1} = q(q+1)^2/2 + (q-1)s(2q+1-s)/2 + eps_{r,q},
+  eps_{6,q} = q+1 and eps_{7,q} = 1 when m is odd, eps_{r,q} = 0 when m is even.
+The covering radius is r-1 for s = 0 and r for s > 0.  At s = 0 this
+reproduces thm:r6 and thm:r7 in this range.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01e20767923f
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Conventions are those of sec:dictionary: f = (a_0:...:a_{n}) in the
+divided-power basis e_i = x^[n-i] y^[i]; nu([u:v]) = (ux+vy)^[n], with
+coordinates u^{n-i}v^i, so nu(t) = (1,t,...,t^n) and nu(inf) = e_n;
+W_f = ker H_f in Sym^{r-2}, and a member sum_i b_i X^{r-2-i} Y^i vanishes at
+[u:v] iff sum_i b_i u^{r-2-i} v^i = 0; in the affine chart this is the
+polynomial b(t) = sum b_i t^i, and the multiplicity at infinity is
+r-2-deg b.
+
+** Step 0: threshold arithmetic
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01e196813802
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+For r >= 6, Q^{(2)}_{r,s} >= 6(r+s)-22 >= 6s+14 > 4s.  Also
+6(r+s)-22 >= 2(r+s)-4 because 4(r+s) >= 18.  The Seroussi--Roth range of the
+paper's proof of thm:main is r <= |S| - floor((q-1)/2); for even q this is
+r <= q/2+2-s, that is q >= 2(r+s)-4.  So q >= Q^{(2)}_{r,s} (and a fortiori
+q >= Q^*_{r,s}) gives both q > 4s and the Seroussi--Roth range.  Checked by
+machine for 0 <= s <= 2000 (certificate block threshold_arithmetic).
+
+** Step 1: transport
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01e02b7f3476
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+The divided-power action of g in GL_2(F_q) sends nu(t) to a nonzero multiple
+of nu(g.t) (lem:hankel, equivariance; checked on every point and every
+generator in the script).  Hence d_S(f) = d_{gS}(g f), and gA has size s.
+
+** Step 2: the carrier is one PGL_2(q)-orbit
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01df7633b77b
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Use x -> x + a y (t -> t+a), y -> lambda y (t -> lambda t), and the swap
+x <-> y (t -> 1/t); these generate PGL_2(q).
+
+- r = 6, n = 5, e_3 = x^[2]y^[3].  Under x -> x+ay,
+  e_3 -> e_3 + a C(4,1) e_4 + a^2 C(5,2) e_5 = e_3, since 4 and 10 are even.
+  Scaling multiplies e_3 by lambda^3.  So the Borel subgroup B_inf fixing
+  inf fixes [e_3].  The swap sends e_3 to e_2, and y -> y+bx sends e_3 to
+  e_3 + b C(3,2) e_2 = e_3 + b e_2.  So the orbit contains all q+1 points of
+  P<e_2,e_3>(F_q); its size is at most [PGL_2(q):B_inf] = q+1.  Hence
+  M^max_{6,2}(F_q) is exactly the orbit of [e_3], with stabilizer B_inf.
+  Write f_a for the orbit point with stabilizer B_a (f_inf = e_3, f_0 = e_2).
+- r = 7, n = 6, e_3 = x^[3]y^[3].  Under x -> x+ay,
+  e_3 -> sum_j a^j C(3+j,3) e_{3+j} = e_3, since C(4,3), C(5,3), C(6,3) are
+  even; scaling gives lambda^3 e_3, and the swap fixes e_3.  So [e_3] is
+  PGL_2(q)-fixed.
+
+** Step 3: the witness systems
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01de8e4dac07
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+H_{e_3} has rows (0,0,0,1,0) and (0,0,1,0,0) at r = 6, so the kernel
+conditions are b_2 = b_3 = 0: W_{e_3} = <1, t, t^4>.  At r = 7 the same two
+conditions give W_{e_3} = <1, t, t^4, t^5>.  These agree with
+prop:r6-nucleus, prop:r7-central and the audit's <U^4, TU^3, T^4> and
+<U^5, TU^4, T^4U, T^5> (t = T/U).
+
+** Step 4: odd m
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01dd711f9571
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+For r = 6: a member A_0 + B t + C t^4 with C = 0 has a root of multiplicity
+at least 3 at infinity.  With C != 0, all four roots are affine and their
+differences lie in the kernel of u -> u^4 + (B/C)u, which meets F_q in at
+most 2 elements, because 3 does not divide q-1 for odd m, so u^3 = B/C has at
+most one rational root.  So W_{e_3} has no split squarefree member, and by
+Step 2 no point of M does (prop:r6-nucleus).
+
+For r = 7, prop:r7-central: if g in W_{e_3} were split squarefree with root
+set R, take x in R and contract by the linear form L_x vanishing at x.  The
+contraction Gamma^6 -> Gamma^5 sends nu_6(y) to L_x(y) nu_5(y), and it sends
+e_3 to a nonzero point of P<e_2,e_3> (for x = inf it sends x^[3]y^[3] to
+x^[2]y^[3] = e_3; use Step 2 for the other x).  So that nucleus point lies in
+the span of the four points nu_5(R \ {x}), contradicting the r = 6 case.
+
+So every f in M is split-free on P^1(F_q).  If f were in the span of fewer
+than r-2 curve points, padding with further distinct points (there are
+q+1 >= r-2 of them) would give a split squarefree member of W_f.  Hence
+d_{P^1}(f) >= r-1 and d_S(f) >= d_{P^1}(f) >= r-1.
+
+Every point of M has a_0 = a_{r-1} = 0, while affine curve points have
+a_0 = 1 and nu(inf) = e_{r-1}.  So M meets NRC_{r-1} nowhere.  In the
+Seroussi--Roth range the weight-r directions are exactly the omitted curve
+points (proof of thm:main; for s = 0 there are none, radius r-1).  Hence
+d_S(f) = r-1.
+
+The range is needed.  At q = 8 it fails for every s >= 1 at r = 6 and for
+every s at r = 7, and exact computation gives d_S(f) = r on M there (see
+Computation).
+
+** Step 5: even m
+:PROPERTIES:
+:ID: org:01a21ad2-38b3-7717-95c3-01dcb317fa36
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Now F_4 subset F_q.  In characteristic two,
+(t+c)^4 + (t+c) = t^4 + t + (c^4+c), which is in W_{e_3} for both r.  Its
+roots are the t with (t+c)^4 = t+c, that is t in c + F_4: four distinct
+points.  (For odd m the same polynomial has only the two rational roots
+c, c+1.)
+
+- r = 6.  Given f in M, choose g with g f = [e_3] (Step 2) and replace A by
+  gA (Step 1; size s).  The q/4 cosets c + F_4 partition F_q, so if s < q/4
+  one of them misses gA.  The quartic t^4+t+(c^4+c) then has four distinct
+  roots in gS, so d_S(f) = d_{gS}(e_3) <= 4 = r-2.  Infinity plays no role.
+- r = 7.  Since S is nonempty and [e_3] is PGL_2(q)-fixed, move a point of S
+  to inf; now A subset F_q.  If s < q/4, some coset c + F_4 misses A, and the
+  homogenized member U(T^4 + TU^3 + (c^4+c)U^4) of W_{e_3} has the five
+  distinct roots (c + F_4) u {inf} in S.  Hence d_S(e_3) <= 5 = r-2.
+
+** Step 6: counts
+:PROPERTIES:
+:ID: org:01a21ad2-38b2-7087-b348-3cee4baa1085
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+For f = a e_2 + b e_3 at r = 6, the three-row Hankel matrix
+[[0,0,a,b],[0,a,b,0],[a,b,0,0]] has rank 3, and at r = 7 the matrix of e_3
+is [[0,0,0,1,0],[0,0,1,0,0],[0,1,0,0,0]], also of rank 3.  So M is disjoint
+from P_r and hence from all four rational strata of P_r.  Outside
+E_{r,2} = P_r u M the escape theorem gives d_S <= r-2 for
+q >= Q^{(2)}_{r,s}, and the P_r part of the proof of thm:main is
+characteristic-free as stated there.  Adding Steps 4 and 5 gives the
+Corollary with the stated eps_{r,q}.  The weight-r shell is unchanged
+because M is not on the curve.
+
+* Computation
+:PROPERTIES:
+:ID: org:01a21ad2-38b2-7087-b348-3cedef0ac0de
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Script: notes/C1225/c1225_binary_carrier_check.py (pure Python plus numpy;
+F_{2^m} with the fixed primitive moduli in the script, asserted primitive).
+Certificate: notes/C1225/c1225-binary-carrier-certificate.json, schema
+c1225-binary-carrier/1, canonical JSON (sorted keys, no timestamps or paths).
+Manifest: notes/C1225/SHA256SUMS.
+
+| file                                   | bytes | sha256                                                           |
+|----------------------------------------+-------+------------------------------------------------------------------|
+| c1225_binary_carrier_check.py          | 19563 | 307d6b217a4ef0e17fc1d6f14e292e023e579efec9aaad2b24ac41eeb113f18e |
+| c1225-binary-carrier-certificate.json  |  7504 | 065e069e1efe8b010be7ef0267812faf22373b3eff21586059721281817437af |
+
+Replay, from the repository root (about 12 s):
+: uv run --no-project --with numpy==2.5.4 python notes/C1225/c1225_binary_carrier_check.py --check notes/C1225/c1225-binary-carrier-certificate.json
+This regenerates the certificate in memory, compares it byte for byte, and
+prints CHECK OK and the hash.  Write mode replaces --check FILE by an output
+path.  The run is deterministic and uses no randomness.
+
+Domain: m in {3,4,5,6,7} (q = 8, ..., 128), r in {6,7}, every f in M.
+Every assertion below is an =assert= in the script; a failure aborts the run.
+
+1. The divided-power matrices of all generators are equivariant on every
+   curve point.  The orbit of [e_3] (BFS over the generators) equals M:
+   sizes 9, 17, 33, 65, 129 at r = 6, and size 1 at r = 7.
+2. M does not meet the curve, and its minimum second-catalecticant rank is 3.
+3. Hankel-kernel enumeration of all projective members of W_f, for every
+   f in M, with every witness rechecked by an independent rank test.
+   - m odd (q = 8, 32, 128): no witnesses for any f, for both r.  This is
+     full-support split-freeness.
+   - m even (q = 16, 64): witnesses exist for every f.  At r = 6 the witness
+     sets of e_3 are exactly the affine F_4-lines c + lambda F_4 of F_q
+     (20 at q = 16, 336 at q = 64).  The q/4 audit cosets c + F_4 (with inf
+     added at r = 7) are present.
+4. Independent replay: brute force over all (r-2)-subsets of P^1(F_q) with
+   rank tests reproduces the Hankel witness family exactly, for q in {8,16,32}
+   at r = 6 (e_3 and one other point) and q in {8,16} at r = 7.
+5. Exact d_S at q = 8, below every threshold, over all A with r <= 9-s:
+   - r = 6, s = 0: d = 5 on all of M.
+   - r = 6, s >= 1: d = 6 = r exactly on {f_a : a in A}, otherwise 5.  This is
+     checked for every A with s <= 3.
+   - r = 7: d(e_3) = 7 = r for every A with s <= 2.
+6. q = 16, r = 6: for every A with s <= 6 and every f in M, some witness
+   avoids A (210392 of 210392 pairs at s = 6).  The exact hitting number
+   (least |A| that makes d_S > r-2) is tau = 7 at r = 6 and tau = 8 at r = 7.
+   The pigeonhole bound only guarantees s < 4.
+7. q = 64 (thresholds s_thr = 6 at r = 6 and 5 at r = 7): every f in M has a
+   greedy packing of at least 11 pairwise disjoint witness sets, which is
+   more than s_thr+1.  So every A of size <= 10 leaves a witness, and
+   d_S <= r-2 holds at and well beyond the threshold.
+8. Odd m, upper bound d_S <= r-1, by an explicit (r-1)-point witness in S
+   with a rank recheck:
+   - q = 32: every A with s <= 2 and every f in M.  The thresholds are
+     s_thr = 1 at r = 6 and 0 at r = 7, so this covers "at" and "just below"
+     the threshold.
+   - q = 128: canonical A = {inf, 0, ..., s-2} and {1, ..., s} at
+     s in {s_thr, s_thr+1} (s_thr = 15 at r = 6, 14 at r = 7).
+
+What the computation does not certify:
+- Item 8 is a finite check.  The general d_S <= r-1 is the imported
+  Seroussi--Roth theorem.
+- The P_r strata and the escape theorem off the carrier are not re-checked.
+- Items 6 and 7 cover only the listed q.
+
+Trusted boundary: Python integer arithmetic, the script's own GF(2^m) tables
+(asserted primitive), and numpy 2.5.4 integer XOR and indexing.  The
+brute-force replay (item 4) shares only the field tables and the rank routine
+with the Hankel enumeration.
+
+* Mystery ledger (ej + tt closeout)
+:PROPERTIES:
+:ID: org:01a21ad2-38b2-7087-b348-3cec841a3928
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+1. *Why d = r on {f_a : a in A} at q = 8, r = 6 — settled.*  For s = 1 the
+   pattern is forced by equivariance.  The set of deep carrier points is
+   B_a-stable, B_a has the two orbits {f_a} and M \ {f_a} on M, and the count
+   is 9 of 81.  Arithmetic reason, for A = {inf}: e_3 lies on the hyperplane
+   spanned by a 5-subset T of F_8 iff the t^3 coefficient e_2(T) of prod_T
+   (t - x) vanishes.  Write U = F_8 \ T.  From prod_T * prod_U = t^8 + t we
+   get e_2(T) = e_1(U)^2 + e_2(U), and e_2(T) = 0 makes the cubic of U equal
+   to (t + e_1(U))^3 + c.  Three distinct rational roots would need cube
+   roots of unity in F_8, which do not exist.  So this is the same
+   cube-root obstruction as split-freeness, seen through a 3-point
+   complement.  It occurs below the Seroussi--Roth range, so Seroussi--Roth
+   uniqueness of the MDS extension fails there: there is a second
+   MDS-extension direction besides the omitted point.  No paper statement
+   is affected.
+2. *Slack of the even-m pigeonhole — partly settled.*  At r = 6 the witness
+   sets of e_3 are exactly the lines of AG(m/2, 4).  So the true condition is
+   that A does not block every line of AG(m/2, 4); this is s < tau.  At
+   q = 16, tau = 7 = 2*4 - 1, the Jamison / Brouwer--Schrijver bound for
+   blocking all lines of AG(2,4).  tau for m/2 >= 3, and tau = 8 at r = 7,
+   q = 16 (the extra witnesses are the 64 split quintics with
+   b_5 != 0), are not explained.  Neither is needed: s < q/4 is far inside
+   the threshold.  This is discovery-track material, not a successor card.
+3. *Greedy packing 11 < 16 at q = 64 — no mystery.*  The packing is greedy,
+   and the e_3 parallel class has 16 sets.  The script uses it only as a
+   lower bound.
+4. *NMDS aggregate for the odd-m carrier family — open, a real gap in the
+   payoff.*  thm:family-aggregate-nmds counts only Tan, Conj and Split_A.  At
+   r = 6 the aggregate is sum_{f in M} mu_S(f) = C(N,5) + q Z, where Z counts
+   5-subsets T of S whose hyperplane contains the whole line <e_2,e_3>.  At
+   r = 7, mu_S(e_3) counts 6-subsets with vanishing third elementary
+   symmetric function.  Neither has a closed form here.  The gate is either
+   an exact count or a scope sentence in the landing card.
+   proposed-manuscript-change.org takes the scope sentence.
+5. *P_r strata in characteristic two — boundary, not re-verified.*  The
+   corollary inherits the paper's claim that the strata and their weights
+   are characteristic-free, including the cited full-support rank-two
+   weights.  This is out of scope for this card.  The landing card's
+   referee read should note it.
+
+No other surprising feature remains.  The audit's "6 lines" is accurate for
+the arithmetic; the extra content here is the hypothesis bookkeeping and the
+NMDS-aggregate scope.

@@ -1,0 +1,233 @@
+#+title: C1225 proposed manuscript change — papers/high_weight_grs_cosets
+#+date: 2026-11-26
+
+Status: proposal only.  Nothing here is applied.  The landing is a successor
+card after user review.  The proof and its evidence are in
+notes/C1225/report.org.
+
+Notation: Q^{(2)}_{r,s} = 6(r+s)-22+\lfloor2\sqrt{6(r+s)-24}\rfloor is the
+characteristic-two threshold already displayed in thm:main.  The proposal
+gives it a name in the theorem.
+
+* 1. New proposition (placement and text)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-067dbd45acc9
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Placement: sections/06-high-weight-cosets.tex, subsection "Coset weights",
+immediately before \begin{proof}[Proof of Theorem~\ref{thm:main}].
+
+#+begin_src latex
+\begin{proposition}[Binary carrier on arbitrary support]
+\label{prop:binary-carrier-support}%
+\coverage{absent}%
+\uses{prop:r6-nucleus,prop:r7-central}%
+\imports{seroussi-roth}%
+Let \(q=2^m\), \(r\in\{6,7\}\), \(|A|=s\), and \(r\leq q+1-s\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(m\) is odd and \(q\geq2(r+s)-4\), then \(d_S(f)=r-1\) for every
+      \(f\in\cM^{\max}_{r,2}(\F_q)\).
+\item If \(m\) is even and \(s<q/4\), then \(d_S(f)\leq r-2\) for every
+      \(f\in\cM^{\max}_{r,2}(\F_q)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:r6-nucleus}, \(\cM^{\max}_{6,2}(\F_q)\) is one
+\(\PGL_2(q)\)-orbit containing \([e_3]\), and \([e_3]\) is
+\(\PGL_2(q)\)-fixed at \(r=7\): the substitutions \(t\mapsto t+a\),
+\(t\mapsto\lambda t\), \(t\mapsto1/t\) fix it projectively, since
+\(\binom{3+j}{3}\) is even for \(j=1,2,3\).  Lemma~\ref{lem:hankel} gives
+\(d_S(f)=d_{gS}(gf)\) for \(g\in\PGL_2(q)\), and \(|gA|=s\).
+
+(a) By Propositions~\ref{prop:r6-nucleus} and~\ref{prop:r7-central}, every
+\(f\in\cM^{\max}_{r,2}(\F_q)\) is split-free on \(\PP^1(\F_q)\).  Hence
+\(f\) is not in the span of any \(r-2\) curve points, and deleting \(A\)
+keeps \(d_S(f)\geq r-1\).  Every point of the carrier has
+\(a_0=a_{r-1}=0\), so it is not on \(\NRC_{r-1}\).  For \(q\geq2(r+s)-4\)
+the Seroussi--Roth range of the proof of Theorem~\ref{thm:main} holds, so the
+weight-\(r\) directions are the omitted curve points (none if \(s=0\)).
+Hence \(d_S(f)=r-1\).
+
+(b) Now \(\F_4\subset\F_q\), and
+\((t+c)^4+(t+c)=t^4+t+(c^4+c)\in W_{e_3}=\langle1,t,t^4\rangle\), respectively
+\(\langle1,t,t^4,t^5\rangle\), has the four distinct roots \(c+\F_4\).  At
+\(r=6\), move \(f\) to \([e_3]\).  The \(q/4\) cosets \(c+\F_4\) partition
+\(\F_q\), so one of them avoids the transported \(A\), and the quartic is a
+split squarefree member of \(W_{e_3}\) supported on \(S\).  At \(r=7\), move a
+point of \(S\) to \(\infty\), so that \(A\subset\F_q\).  Choose a coset
+\(c+\F_4\) avoiding \(A\); the homogenized member
+\(T^4U+TU^4+(c^4+c)U^5\) has the five distinct roots
+\((c+\F_4)\cup\{\infty\}\subset S\).  In both cases
+Lemma~\ref{lem:hankel} gives \(d_S(f)\leq r-2\).
+\end{proof}
+#+end_src
+
+Note for the landing card: the threshold implies both hypotheses, because
+Q^{(2)}_{r,s} >= 6s+14 > 4s and Q^{(2)}_{r,s} >= 2(r+s)-4.  The paper's
+existing sentence "q >= Q^*_{r,s} implies q >= 2(r+s)-3" covers only Q^*.
+Add the characteristic-two version, Q^{(2)}_{r,s} >= 2(r+s)-4, to the proof of
+thm:main.
+
+Also tighten the wording of prop:r6-nucleus: replace "one
+projective-semilinear orbit" by "one \(\PGL_2(q)\)-orbit".  Its proof already
+shows a Borel stabilizer of index q+1.
+
+* 2. thm:main (sections/01-introduction.tex)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-067c1e990ed3
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Current (ll. 62--77):
+: Assume in addition that \(p\) is odd, or that \(p=2\) and \(r\geq8\), so
+: that \(\cE_{r,p}=\cP_r\).  If \(s=0\), the covering radius is ...
+: ... N_{r-1}=\frac{q(q+1)^2}{2}+\frac{(q-1)s(2q+1-s)}2.
+
+Proposed:
+#+begin_src latex
+Under the same threshold (with \(Q^{(2)}_{r,s}\) in characteristic two),
+if \(s=0\), the covering radius is \(r-1\), and the cosets of weight \(r-1\)
+are exactly the tangent and conjugate-secant directions together with the
+carrier \(\cM^{\max}_{r,2}(\F_q)\) when \(p=2\), \(r\in\{6,7\}\), and \(q=2^m\)
+with \(m\) odd.  If \(s>0\), the covering radius is \(r\): the weight-\(r\)
+directions are the omitted curve points, and the weight-\(r-1\) directions are
+exactly the tangent points, conjugate-secant points, interior points of
+rational secants incident with \(A\), and the same binary odd-\(m\) carrier.
+Their projective counts are
+\[
+ N_r=s,\qquad
+ N_{r-1}=\frac{q(q+1)^2}{2}+\frac{(q-1)s(2q+1-s)}2+\varepsilon_{r,q},
+\]
+where \(\varepsilon_{6,q}=q+1\) and \(\varepsilon_{7,q}=1\) if \(q=2^m\) with
+\(m\) odd, and \(\varepsilon_{r,q}=0\) otherwise.
+#+end_src
+Also give the characteristic-two bound a name:
+"\(Q^{(2)}_{r,s}=6(r+s)-22+\lfloor2\sqrt{6(r+s)-24}\rfloor\) in place of
+\(Q^*_{r,s}\)".  Add prop:binary-carrier-support to \uses.
+
+* 3. Introduction paragraph after the theorem (ll. 83--88)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-067bbb7cc648
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Current:
+: The classification has no characteristic hypothesis beyond the two binary
+: cases \(r\in\{6,7\}\).  For full support, Theorems~\ref{thm:r6} and~\ref{thm:r7}
+: settle those over every prime power \(q\geq7\): ... For \(s>0\) in those two
+: cases, \eqref{eq:main-carrier-containment} still holds and only the
+: arithmetic of the carrier is left open.
+
+Proposed:
+: The classification has no characteristic hypothesis.  In the two binary
+: cases \(r\in\{6,7\}\) the Lucas carrier contributes one nucleus orbit,
+: respectively one central nucleus point, to the weight-\((r-1)\) shell exactly
+: when \(q=2^m\) with \(m\) odd, for every deleted set
+: (Proposition~\ref{prop:binary-carrier-support}); for full support,
+: Theorems~\ref{thm:r6} and~\ref{thm:r7} settle this over every prime power
+: \(q\geq7\).  The exclusion is therefore a phenomenon, not a limitation of
+: the method.
+
+* 4. Abstract (frontmatter/abstract.tex, ll. 7--9)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-067a4ccdd932
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Current:
+: we classify every coset of weight at least \(r-1\) in odd characteristic and
+: in characteristic two when \(r\geq8\).  For binary \(r\in\{6,7\}\),
+: classification is complete for full support; for deleted support we prove
+: a carrier containment.
+
+Proposed:
+: we classify every coset of weight at least \(r-1\) in every characteristic.
+: For binary \(r\in\{6,7\}\) and \(q=2^m\) with \(m\) odd, one extra Lucas
+: carrier joins the weight-\((r-1)\) shell.
+
+The sentence "If s>0, ... give exactly weight r-1" then needs "and, in that
+binary case, the carrier" appended.  A shorter alternative keeps the
+abstract generic and puts the carrier in thm:main only.
+
+* 5. Section 2, Results at a glance (sections/02-results-map.tex)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-06796513ade1
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+- Table caption, ll. 12--14: replace "and \(p\) odd or \(p=2\) with
+  \(r\geq8\)" by "(\(Q^{(2)}_{r,s}\) in characteristic two); for binary
+  \(r\in\{6,7\}\) with \(m\) odd add the carrier \(\cM^{\max}_{r,2}(\F_q)\)
+  (\(q+1\), resp. \(1\), directions) to the weight-\((r-1)\) column."
+- Paragraph ll. 46--53, "In the two remaining binary cases the general
+  conclusion is ... decide the arithmetic of that carrier over every prime
+  power q >= 7": replace by one sentence citing
+  prop:binary-carrier-support for every s, and keep the R5--R7 sentence.
+
+* 6. Section 2 overview table (sections/02-overview.tex, ll. 118--119)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-0678be30f063
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Row r >= 6: "Complete, with the binary r in {6,7} cases supplied by the rows
+above" becomes "Complete; binary r in {6,7} via
+Proposition~\ref{prop:binary-carrier-support}".
+
+* 7. Section 6 (sections/06-high-weight-cosets.tex)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-0677c5971bdb
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+- Proof of thm:main, first paragraph: replace "and \(\cE_{r,p}=\cP_r\) under
+  the classification hypothesis" by "and, for \(p=2\), \(r\in\{6,7\}\),
+  Proposition~\ref{prop:binary-carrier-support} settles the carrier".  Add
+  "the carrier is disjoint from \(\cP_r\) (its second catalecticant has rank
+  three)" before the strata count, and add \(\varepsilon_{r,q}\) to the final
+  count.
+- cor:one-column-extensions, l. 110: drop "assuming additionally that \(p\)
+  is odd or that \(p=2\) and \(r\geq8\)", and add "and, for binary
+  \(r\in\{6,7\}\) with \(m\) odd, the carrier points" to the NMDS list.
+- thm:family-aggregate-nmds: keep the three formulas.  Add after the theorem:
+  "For \(p=2\), \(r\in\{6,7\}\), \(m\) odd, the carrier
+  \(\cM^{\max}_{r,2}(\F_q)\) is a further NMDS family; its aggregate
+  minimum-support count is not computed here."  This is open item 4 of the
+  report's mystery ledger; an exact count would remove the sentence.
+
+* 8. Section 9, Conclusion and open problems (sections/11-provenance-boundary.tex)
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-067695711df4
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+- ll. 8--12: "... in every characteristic except the two binary cases
+  \(r\in\{6,7\}\), which the fixed-level theorems settle for full support;
+  the remaining ..." becomes "... to the persistent rank-two locus, together
+  with the binary Lucas carriers at \(r\in\{6,7\}\), whose arithmetic is
+  settled for every deleted set; the remaining ...".
+- Item 4, ll. 24--26: "only the persistent locus and the two binary carriers
+  at r in {6,7} trap a syndrome" becomes "only the persistent locus and, for
+  odd m, the two binary carriers at r in {6,7} trap a syndrome".
+- ll. 34--38: delete ", except for \(r\in\{6,7\}\) in characteristic two,
+  where the full-support case is classified and the point-deleted arithmetic
+  of the carrier is open".
+
+* 9. Ancillary records for the landing card
+:PROPERTIES:
+:ID: org:01a21ad2-38c3-7162-b191-0675131d9b2f
+:ADDED: [2026-11-26 Thu 19:25]
+:END:
+
+Update in the same commit, after reading the paper's annotation conventions
+(notes/formal-annotation-conventions.md):
+- theorem-map.md, claim-proof-novelty-ledger.md, and formal-annotations.tex
+  entries for the new proposition (coverage absent);
+- adversarial-proof-evidence-audit.md if it records the binary s>0 gap;
+- an \evidence entry pointing at notes/C1225/c1225-binary-carrier-certificate.json,
+  if the evidence registry accepts notes-side bundles.  Otherwise move the
+  bundle under the paper's verification tree.
+Then run a cold referee read per CLAUDE.md, covering the new proposition and
+the characteristic-two P_r boundary (ledger item 5).
