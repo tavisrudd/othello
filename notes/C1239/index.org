@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1239
 :LANE:     reed-solomon
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1225 verified proposal notes/C1225/proposed-manuscript-change.org
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :ID: org:01a21aee-3e61-74e9-b7e1-0408d20f4775
 :ADDED: [2026-11-26 Thu 19:55]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 21:01]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 #+title: C1239 — Land C1225 binary r in {6,7} carrier closure in high_weight_grs_cosets
 #+date: 2026-11-26
