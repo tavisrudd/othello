@@ -62,3 +62,8 @@ notes/C1233/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- Report: notes/C1233/report.org.  Audit items (a) rem:uniqueness, (b) non-compact cone,
+  (d) equivariant J and (e) split-reduction r>=2 confirmed and fixed; (c) nilpotency was a
+  precision issue only, fixed by formal z^{-1} expansion.  Build clean (make check).
+  Lean impact: none.  Mirror pending (~/src/math-papers/discrepancy-one-flips not synced).

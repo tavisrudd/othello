@@ -1,0 +1,244 @@
+#+title: C1233 report — C1223 audit correctness items in discrepancy-one-flips
+#+date: 2026-11-26
+
+* Scope and sources
+
+Card C1233 (lane =cubic-threefolds=).  Items from
+=notes/C1223/report--discrepancy-one-flips.org=, section "(i) Subtle technical gaps": the
+=rem:uniqueness= window claim, the non-compactness gap in =lem:jslice= / =lem:cone=, the
+nilpotency assumption and omitted prefactor in =lem:order=, the equivariant \(J\)-function needed
+by [SS, Sections 7--9], and the =lem:split-reduction= edge case.  Audit claims were treated as
+unverified and re-derived against the source.
+
+Sources read at full text in the shared literature cache:
+- [SS] Shen--Shoemaker, arXiv:2502.08762v2, sha256 =2c1d2549...7f085cce=: Theorem 1.1
+  (\(0\le k\le r-s\)), Remark 1.6 (common-sector inequality), Section 3.1--3.2 (local model,
+  Proposition 3.1, Corollary 3.2, Theorem 3.3 pushforward computation), Theorem 4.4 and its proof,
+  Remark 4.5, Section 7.1--7.2 (κ_m from (60); "In the equivariant setting" before Lemma 7.4),
+  Section 9.1 (equivariant presentation after (81), Propositions 9.1--9.2, Corollary 9.3),
+  Lemma 9.4 ("By (35)" in S-equivariant cohomology).
+- [CG] Coates--Givental, arXiv:math/0110142, sha256 =5f5ff2b0...8bfd78e=: Section 1 (S^1 acts
+  only by fibre scaling), Corollary 5 (J-slice of the twisted cone), Section 9 and "On Serre
+  duality" (non-equivariant specialization in positive degree).
+- [Brown] arXiv:0901.1290: Section 1.4 (Theorem 1 holds equivariantly for the fibrewise torus).
+
+Expert routing: entry 10 of =notes/2026-07-07-named-expert-personas-context.md=
+(codimension-two Stokes/Gamma blow-up gate), dossier
+=notes/cubic-threefolds-tasks/c907-solver-dossier.md= (Iritani lens: equivariant vs
+non-equivariant limits).
+
+* Item outcomes
+
+| Item                                   | Verdict                       | Repair                                   |
+|----------------------------------------+-------------------------------+------------------------------------------|
+| (a) =rem:uniqueness= window            | confirmed (misstatement)      | statement corrected                      |
+| (b) non-compact cone in =lem:cone=     | confirmed (real gap)          | reorder: J-slice at generic λ, then λ→0  |
+| (c) nilpotency / prefactor in =lem:order= | partly confirmed (precision) | formal z^{-1} expansion, prefactor named |
+| (d) equivariant J for [SS, 7--9]       | confirmed (real gap)          | new =cor:equivariant= by approximation   |
+| (e) =lem:split-reduction= r ≥ 2         | confirmed (edge case)         | hypothesis r ≥ 2 added                   |
+
+** (a) =rem:uniqueness= — confirmed, corrected
+
+The remark said that [SS, Remark 1.6]'s condition \(\tfrac14(r-s-6)<k<\tfrac34(r-s+2)\), which at
+\(\nu=1\) reads \(-\tfrac54<k<\tfrac94\), "holds at \(\nu=1\) for the corrected sector".
+
+Derivation.  [SS, Remark 1.6] is the condition that, for every \(m\) in the window
+\(-k\le m\le r-s-1-k\), sector (64) (centre \(-(2m+s)\pi/\nu\), half-width \((1+1/\nu)\pi\)) meets
+sector (78) (centre \((1-s)\pi/\nu\), half-width \((\tfrac12+1/\nu)\pi\)): the centre distance is
+\(|2m+1|\pi/\nu\), and the extreme \(m=-k\) and \(m=\nu-1-k\) give exactly the two bounds.  At
+\(\nu=1\) the window is \(m=-k\).  With the corrected sector =eq:center= (half-width \(3\pi/2\))
+and (78) (half-width \(3\pi/2\)) the two open intervals meet iff \(|2k-1|\pi<3\pi\), i.e.
+\(-1<k<2\).  At \(k=-1\): \((-s-\tfrac72,-s-\tfrac12)\pi\) and \((-s-\tfrac12,-s+\tfrac52)\pi\),
+disjoint (they abut along one excluded ray).  At \(k=2\): \((-s+\tfrac52,-s+\tfrac{11}2)\pi\)
+against \((-s-\tfrac12,-s+\tfrac52)\pi\), disjoint.  So the printed inequality is not the
+criterion for the corrected sector.  Audit confirmed.
+
+Precision on the audit's framing: \(k=-1\) and \(k=2\) are not decompositions at all at
+\(\nu=1\), because [SS, Theorem 1.1] requires \(0\le k\le r-s=1\).  So the correct statement is
+not that the set of covered decompositions shrinks: the corrected criterion \(-1<k<2\) is exactly
+the range of [SS, Theorem 1.1], so every decomposition still has a common sector, while the
+inequality of [SS, Remark 1.6] overstates the range of \(k\) for which the sectors meet.
+
+Downstream uses checked: =prop:common=, =thm:aperture=, the codimension-two blow-up paragraph,
+=rem:blowup=, =cor:repaired=, =thm:assembled= all use only \(k\in\{0,1\}\) (=prop:common=
+hypothesis).  None is affected.  Only =rem:uniqueness= changed.
+
+** (b) Non-compactness gap in =lem:jslice= / =lem:cone= — confirmed, repaired by reordering
+
+Against the paper's hypotheses: the paper assumes no compactness of \(T\) (it cannot; \(T\) is the
+total space of \(V'(-1)\)), and \(\mathcal L_T\) was introduced as "the overruled Lagrangian cone of
+the genus-zero Gromov--Witten theory of \(T\)" with no equivariance.  Non-equivariantly
+\(H^*(T)\) carries no nondegenerate pairing, so the symplectic space and the cone do not exist.
+The old proof of =lem:cone= took \(\lambda\to0\) in the twisted series and then asserted
+membership in this undefined \(\mathcal L_T\), and =prop:IJ= applied J-slice uniqueness there.
+The gap is real.  The individual inputs (Brown, Coates--Givental) are sound; only the order of
+steps is wrong.
+
+Repair (minimal, no new inputs).
+1. Define \(\mathcal L^\lambda_T\) as the cone of the theory of \(\PP(V)\) twisted by the inverse
+   \(\C^\times\)-equivariant Euler class of \(V'(-1)\), fibre scaling with parameter \(\lambda\)
+   [CG], pairing \((a,b)_\lambda=\int_{\PP(V)}ab/e_\lambda(V'(-1))\), nondegenerate over
+   \(\C(\lambda)\) since \(\PP(V)\) is compact.  This is exactly [CG]'s setting: S^1 acts only by
+   fibre scaling, \(X=\PP(V)\) non-equivariant.  The J-slice citation stays at [Givental],
+   [CG]: [CG, Corollary 5] is printed for the \((e,E)\) twist, and the inverse-Euler case is its
+   Serre-dual form, so a pinpoint to Corollary 5 alone would be narrower than the use.
+2. =lem:cone= now concludes that the twisted series
+   \(I_\lambda\) (numerator factors \(-\lambda+\sigma_j-H-mz\)) lies on \(\mathcal L^\lambda_T\).
+3. The count of =lem:order= holds for \(I_\lambda\) verbatim: \(\lambda\) enters only numerator
+   factors, which keep their \(z\)-degree, and the \(m=0\) factors \(-\lambda+\sigma_j-H\) stay
+   free of \(z\).  So \(I_\lambda=z\one+\bar{\mathbf t}+O(z^{-1})\) and J-slice uniqueness on
+   \(\mathcal L^\lambda_T\) ([CG, Corollary 5] and its Serre-dual form) gives
+   \(I_\lambda=J^T_\lambda\).
+4. New =lem:limit=: for \(d\ge1\) the coefficients of \(J^T_\lambda\) are polynomial in
+   \(\lambda\), with value at \(\lambda=0\) the coefficients of [SS]'s \(J^T\).  Proof: write
+   \(E=V'(-1)\).  For \(d=k[L]\), \(k\ge1\), \(H^0(C,f^*E)=0\) (shown in =lem:cone=), so the
+   twisting class is \(e_\lambda^{-1}(E_{0,n+1,d})=e_\lambda(R^1\pi_*f^*E)\), a polynomial in
+   \(\lambda\); the twisted dual basis is \(e_\lambda(E)\phi^a\).  So the degree-\(d\) part of
+   \(J^T_\lambda\) is \(e_\lambda(E)\cup \mathrm{ev}_*\bigl(e_\lambda(R^1\pi_*f^*E)\cap\cdots\bigr)\),
+   polynomial in \(\lambda\).  At \(\lambda=0\) this is
+   \(e(E)\cup\mathrm{ev}_*(e(R^1\pi_*f^*E)\cap\cdots)\): by [SS, Corollary 3.2] the Euler class
+   of the obstruction bundle is the virtual class, and the factor \(e(E)\) is \(j_T^*j_{T*}\),
+   which is how [SS, proof of Theorem 3.3] identifies pushforward to \(T\) with pushforward to
+   \(\PP(V)\).  So it is the degree-\(d\) part of \(J^T\), which (with \(\mathrm{ev}\) proper) is the
+   pushforward of descendant classes along \(\mathrm{ev}\).  In degree 0 both are
+   \(z\,e^{\bar{\mathbf t}/z}\): the twist and the dual basis cancel.  [CG, "On Serre duality"]
+   records the same positive-degree specialization.
+5. =prop:IJ=: split case is \(I_\lambda=J^T_\lambda\) at \(\lambda=0\), using =lem:limit= and the
+   fact that \(I_\lambda\) is polynomial in \(\lambda\) with \(I_0=\)(35).  General case by
+   =lem:split-reduction=.
+
+Same issue in =lem:split-reduction=: it wrote \(\tilde\phi^*S^T=S^{T_Y}\tilde\phi^*\) through the
+pairing of (18).  Rewritten to the pushforward form: base change for the proper evaluation maps in
+the Cartesian square gives \(\tilde\phi^*J^T=J^{T_Y}\) directly.  The deformation half already
+works with descendant integrals over compact moduli, which determine \(J^T\) through Poincaré
+duality on \(\PP(V)\); no change there.
+
+** (c) Nilpotency and the prefactor in =lem:order= — precision fixes; "unnecessary assumption" only partly confirmed
+
+The nilpotency of positive-degree elements of \(A=H^*(\PP_Y(V))\) is a true property of the
+non-equivariant ring the paper uses, not a false assumption, so the non-equivariant lemma was not
+wrong.  Two genuine precision defects were present:
+- "each summand lies in \(zA[z^{-1}][[q]]\)" is false once \(t\) has formal coordinates: the
+  prefactor \(e^{t/z}\) is an infinite series in \(z^{-1}\) (this is the audit's \(H^0(Z)\)
+  remark, and it holds for any formal \(t\)).
+- The proof of =lem:order= multiplied only by the leading \(z\) and did not mention
+  \(e^{\bar{\mathbf t}/z}\).
+Repair: the ring is now \(R=A[\ln q][[t]]\) and expansions are in \(R[[z^{-1}]]\); the
+expansion of \(1/(mz+a)\) is formal (finite by nilpotency, which is no longer used); the proof
+names the prefactor \(z\,e^{\bar{\mathbf t}/z}\in z\one+R[[z^{-1}]]\) and uses that multiplying by
+\(1+O(z^{-1})\) does not raise the \(z\)-order.  The equivariant extension does not need the formal
+count (see (d)), so the audit's Laurent-ring refactor is not adopted.
+
+** (d) Equivariant \(J\)-function for [SS, Sections 7--9] — confirmed, repaired
+
+[SS] uses the equivariant form of (35) in three places: κ_m and Lemma 7.4 "in the equivariant
+setting" (split case, \(\mathbb T=(\C^\times)^{r+s}\)); the presentation of
+\(QH^*_{\mathrm{ext},\mathbb T}(T)\) "still" given by (81) in Section 9.1, used by Proposition 9.1;
+and "By (35)" in the proof of Lemma 9.4, which is in \(H^*_S\).  The paper's
+=prop:IJ= was non-equivariant, while =rem:circularity=, Section 2 and =thm:assembled= asserted
+that [SS, Sections 7--9] run once it is supplied.  The gap is real.
+
+Repair: new =cor:equivariant=, proved from the non-equivariant =prop:IJ= by finite-dimensional
+approximation; this needs no equivariant Brown or equivariant quantum Riemann--Roch.
+
+Statement.  Let \(G\) be a torus acting trivially on \(Z\) and by vector-bundle automorphisms on
+\(V\) and \(V'\) (e.g. \(S\), or \(\mathbb T\) when \(V,V'\) split).  If \(r=s+1\), \(s\ge1\), then
+(35), with \(\rho_i,\sigma_j,H,c_1(T)\) read as \(G\)-equivariant classes and \(t\in H_G^*(Z)\),
+equals the \(G\)-equivariant extremal \(J\)-function of \(T\).
+
+Proof.
+1. Let \(G\cong(\C^\times)^g\), \(E_N=(\C^N\setminus0)^g\), \(B_N=E_N/G=(\PP^{N-1})^g\).  Then
+   \(Z_N=Z\times B_N\) is smooth projective, \(V_N=V\times_G E_N\) and \(V'_N\) are vector bundles of
+   ranks \(r,s\) on \(Z_N\), and \(T\times_G E_N=T_N\) is the local model of \((Z_N,V_N,V'_N)\).
+2. \(H^k_G(T)\to H^k(T_N)\) is an isomorphism for \(k<2N-1\), and carries equivariant Chern classes
+   to Chern classes.  Hence \(\rho_i,\sigma_j,H\) map to the Chern roots and hyperplane class for
+   \(V_N,V'_N\), and \(c_1^G(T)\) maps to \(c_1(T_N)-c_1(B_N)\).
+3. Moduli of class \(k[L]\): by [SS, Proposition 3.1] over the base \(Z_N\), maps of class
+   \(k[L]\) to \(T_N\) lie in fibres over \(Z_N\), so
+   \(\overline M_{0,n}(T_N,k[L])=\overline M_{0,n}(T,k[L])\times_G E_N\), and the obstruction
+   bundle descends.  By [SS, Corollary 3.2] these moduli spaces are smooth and the virtual class
+   is the Euler class of the obstruction bundle.  So the \(G\)-equivariant extremal descendant
+   classes of \(T\) (\(\psi\)-classes, evaluation pullbacks, equivariant Euler class, proper
+   pushforward) restrict to those of \(T_N\) in degrees \(<2N-1\).  This is the Borel definition
+   of equivariant classes on smooth spaces, so no virtual-class machinery is needed.
+4. The extremal specialization of \(T_N\) kills all classes not in \(\mathbb N[L]\), including those
+   of \(B_N\).  The shift \(-c_1(B_N)\) between step 2's two first Chern classes pairs to zero with
+   \([L]\), so by the divisor equation it multiplies both sides of (35) by the same factor
+   \(e^{-\ln(q)c_1(B_N)/z}\).
+5. =prop:IJ= for \((Z_N,V_N,V'_N)\) (non-split allowed, since =lem:split-reduction= is general)
+   gives the identity in \(H^*(T_N)\).  Fix powers of \(q\), \(z\), \(\ln q\) and a monomial in
+   \(t\).  Each side's coefficient is a class of one cohomological degree (both sides are
+   homogeneous with \(\deg z=2\)), so its equality is checked in \(H^k_G\) for one \(k\).
+   Taking \(N\) large proves it.
+6. The equivariant \(J\)-function of [SS] (defined through the localized equivariant pairing) agrees
+   in degree \(d\ge1\) with the pushforward form used here.  Write
+   \(\mathrm{ev}=j_T\circ\mathrm{ev}'\), so \(\sum_a\phi^a\int_T\phi_a\cup\mathrm{ev}_*X=\mathrm{ev}_*X\)
+   by the localization definition \(\int_T\beta=\int_{\PP(V)}j_T^*\beta/e_G(V'(-1))\) together with
+   \(j_T^*j_{T*}=e_G(V'(-1))\cup\).
+
+Consequences recorded in the paper: =thm:normalization= now states the equivariant clause.
+=cor:presentation= notes that [SS]'s Theorem 4.6 derivation applied to =cor:equivariant= gives the
+equivariant presentation of Section 9.1.  =rem:circularity=, Section 2, and the proof of
+=thm:assembled= now point to =cor:equivariant= for [SS, Lemma 7.4, Proposition 9.1, Lemma 9.4].
+
+Trust boundary: the derivation of the equivariant presentation from the equivariant \(J\)-function
+(Cox--Katz / Pandharipande in the equivariant setting) is [SS]'s own step, used by them for
+\(\nu>1\).  This card supplies its input and does not reprove it.
+
+** (e) =lem:split-reduction= edge case — confirmed, fixed
+
+The hypothesis \(r>s\ge0\) admitted \((1,0)\), where there are no line classes.  The lemma is only
+applied at \(r=s+1\ge2\).  Hypothesis changed to \(r>s\ge0\), \(r\ge2\), matching =lem:cone=.
+
+* Validation
+
+- Build: =make check= in =papers/discrepancy-one-flips= (lint + latexmk + warnings gate).  Result
+  recorded under Build status below.
+- Annotation layer: none (no claim map or annotation markers in this paper), so no checker applies.
+- Lean impact: none.  The paper has no Lean companion; no Lean build was run (another card holds
+  the build window).
+- Computational claims: none affected (all repairs are proof text).
+- Mirror pending: =~/src/math-papers/discrepancy-one-flips= not synced, per card instruction.
+
+* Build status
+
+=make check= (via run-quiet): exit 0; the warnings gate found no Overfull, Underfull, LaTeX
+Warning or undefined-reference lines in =discrepancy_one_flips.log=; 14 pages.  Front-matter date
+updated to November 2026.
+
+* ej + tt closeout
+
+- ej: the approximation proof of =cor:equivariant= is stronger than the audit's route.  It gives
+  every torus acting fibrewise (any \(G\) trivial on \(Z\)) at no extra cost, and it shows that the
+  non-equivariant theorem over all bases implies the equivariant one.  The same argument would
+  give the equivariant form of [SS, Theorem 4.4] for \(\nu>1\) from its non-equivariant form, a
+  step [SS] use implicitly.  This is noted in one clause, because it is cheap and settles their
+  implicit use too.
+- ej: the corrected common-sector criterion at \(\nu=1\), \(-1<k<2\), coincides with the range
+  \(0\le k\le1\) of [SS, Theorem 1.1].  This is recorded in =rem:uniqueness=.
+- tt: a referee would ask whether J-slice uniqueness on the extremal *specialized* cone is
+  legitimate.  The specialization quotients the Novikov ring by a monoid ideal (non-extremal
+  classes), because \([L]\) spans an extremal ray.  The paper already handles this via [SS,
+  Proposition 4.1]; not one of the flagged items, unchanged.
+- tt: the =lem:limit= identification needs \(R^0\pi_*f^*E=0\) for *every* stable map of class
+  \(k[L]\), \(k\ge1\), including reducible ones.  =lem:cone= proves it with the tree argument.
+  Checked: it holds for every number of marked points, since contracted components carry only
+  constants.
+- Upgrades declined as out of scope (prose/math upgrades, not correctness): the Whittaker
+  sharpness remark at \((2,1)\), the flop corollary in the unspecialized variable, and the TikZ
+  sector diagram.
+
+* Mystery ledger
+
+| Feature                                                                                   | Status after ej+tt                                                                                                                            |
+|-------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------|
+| Corrected window \(-1<k<2\) equals the Theorem 1.1 range exactly at \(\nu=1\)               | Settled as arithmetic: distance \(|2k-1|\pi\) against \(3\pi\).  Whether this coincidence holds for \(\nu>1\) with (64) is not this card's question. |
+| [SS, Remark 1.6] inequality admits \(k\) outside \(0\le k\le\nu\) for every \(\nu\)          | Open, not owned: it is the (64) criterion for an integer \(k\) beyond Theorem 1.1's range.  No paper claim depends on it.                        |
+| Equivariant step needed no equivariant cone inputs                                         | Settled: extremal moduli are fibre bundles over the base, so Borel approximation reduces to the non-equivariant theorem on \(Z\times B_N\).       |
+
+No genuine mathematical mystery remains for the repaired statements.
+
+* Residual gaps
+
+None for the flagged items.  The trust boundary for [SS]'s equivariant ring presentation is stated
+under (d).
