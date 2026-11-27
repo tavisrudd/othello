@@ -1,0 +1,71 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1225
+:LANE:     reed-solomon
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1223 audit report--high-weight-grs-cosets.org upgrade (i).2
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21ac6-1c21-734c-a99a-17cc454f8d38
+:ADDED: [2026-11-26 Thu 19:12]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 19:12]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:END:
+#+title: C1225 — Verify and land closure of binary r in {6,7}, s>0 deleted-support cases in high_weight_grs_cosets
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21ac6-1c21-734c-a99a-17cb7267ca90
+:ADDED: [2026-11-26 Thu 19:12]
+:END:
+
+The C1223 audit (notes/C1223/report--high-weight-grs-cosets.org, math upgrade
+(i).2) claims the binary r in {6,7} deleted-support (s>0) cases left open in the
+abstract, thm:main and Section 9 of papers/high_weight_grs_cosets close in a few
+lines, in the threshold range q=2^m >= Q*_{r,s,2} (claimed to imply q>4s):
+odd m via prop:r6-nucleus / prop:r7-central plus Seroussi--Roth; even m via
+pigeonholing an additive coset c+F_4 avoiding the deleted set A, giving an
+element of W_{e_3} with enough distinct roots in S, so d_S <= r-2. Claimed
+payoff: thm:main becomes a complete classification for all r>=6, s>=0, all p.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21ac6-1c21-734c-a99a-17cab2dd8504
+:ADDED: [2026-11-26 Thu 19:12]
+:END:
+
+Allowed paths: notes/C1225/ only. No edits under papers/ in this card.
+
+Gate:
+1. Adversarial verification report notes/C1225/report.org: check every step
+   against the paper's actual definitions (M^max_{r,2}, W_b, d_S, Q*_{r,s,2}),
+   including that Q*_{r,s,2} really implies q>4s, the single-orbit / fixed-point
+   claims for [e_3], the root-count arithmetic at r=6 and r=7, the odd-m
+   split-free claim on full support, and the transport of A under PGL_2(q).
+   Deliver a full proof or a precise counterexample / corrected statement.
+2. Exact computational check (Sage via nix or the existing projective-reed-solomon
+   crate if it already computes d_S) for small even and odd m and several s,
+   at and just below the threshold. Commit script, replay command, and compact
+   certificate with SHA-256 per notes/research-reproducibility-conventions.md.
+3. notes/C1225/proposed-manuscript-change.org: statement and proof text, where it
+   goes, and every abstract/theorem/Section 9 sentence that changes. Landing in
+   the paper is a successor card after user review.
+
+* TODO Verify and land closure of binary r in {6,7}, s>0 deleted-support cases in high_weight_grs_cosets
+:PROPERTIES:
+:ID: org:01a21ac6-1c21-734c-a99a-17c9f2f741b9
+:ADDED: [2026-11-26 Thu 19:12]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
