@@ -327,3 +327,9 @@ id = "clebsch_cubic_phase"
 dir = "papers/clebsch-cubic-phase"
 main = "main.tex"
 lane = "clebsch"
+
+[[paper]]
+id = "m0n_forgetful_rigidity"
+dir = "papers/m0n-forgetful-rigidity"
+main = "m0n_forgetful_rigidity.tex"
+lane = "continuation"

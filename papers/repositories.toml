@@ -733,3 +733,11 @@ release_output_policy = "immutable-source"
 source = "papers/clebsch-cubic-phase"
 paper_ids = ["clebsch_cubic_phase"]
 disposition = "active"
+
+[[repository]]
+name = "m0n-forgetful-rigidity"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/m0n-forgetful-rigidity"
+paper_ids = ["m0n_forgetful_rigidity"]
+disposition = "active"

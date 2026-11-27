@@ -1123,40 +1123,44 @@ Theorem~\ref{thm:ten-clique}(i)--(iv), symbolic cross-checks of
 \eqref{eq:chasles}--\eqref{eq:char2-dx} and Table~\ref{tab:char3}, the
 $G_5(\F_9)$ piecewise-Frobenius check, the $\F_8$ normalizer quotients, and the
 $n\ge 6$ recognizer benchmarks are backed by four deterministic
-Python/SymPy/\texttt{nauty} certificate bundles in the accompanying repository
-supplement (to be archived with the paper upon release). All prime-power fields
+Python/SymPy/\texttt{nauty} certificate bundles in the accompanying
+\texttt{verification/} directory (checksummed in \texttt{verification/SHA256SUMS}).
+All prime-power fields
 use the lexicographically smallest monic irreducible polynomial over $\F_p$:
 $x^3+x+1$ ($\F_8$), $x^2+1$ ($\F_9$), $x^4+x+1$ ($\F_{16}$), $x^2+x+2$
 ($\F_{25}$), and $x^3+2x+1$ ($\F_{27}$).
 
 \begin{itemize}[nosep]
-  \item \textbf{Bol $5$-web order census} (\texttt{c1255\_bol\_web.py},
-    \texttt{c1255\_bol\_web.json}): $G_4$ and $G_5$ automorphism orders and
+  \item \textbf{Bol $5$-web order census} (\texttt{verification/bol\_web\_census.py},
+    \texttt{verification/bol\_web\_census.json}): $G_4$ and $G_5$ automorphism orders and
     exact max non-fibre cliques for $q\in\{5,7,8,9,11,13,16,17,19,25\}$.\\
-    \scriptsize\texttt{JSON SHA-256: 14b231b2f73f27db7d2fd57fda9ef518ae0d7580e6230f8cb83118cfe87440a7}\\
-    \texttt{Replay: python3 c1255\_bol\_web.py --check c1255\_bol\_web.json}\normalsize
+    \scriptsize\texttt{JSON SHA-256: 4b5a4a048f8f7b349256484d6e5f38689074d246921e1369d2d01188e2ebb446}\\
+    \texttt{Replay: python3 verification/bol\_web\_census.py --check verification/bol\_web\_census.json}\normalsize
 
   \item \textbf{Symbolic $10$-clique \& $G_5$ boundary resolutions}
-    (\texttt{c1256\_g5\_feasibility.py}, \texttt{c1256\_g5\_feasibility.json}):
+    (\texttt{verification/g5\_ten\_clique\_and\_boundary.py},
+    \texttt{verification/g5\_ten\_clique\_and\_boundary.json}):
     symbolic Chasles/$V_4$/char-$3$ identities, Table~\ref{tab:ten-clique},
     $G_5$ resolutions at $q\in\{5,7,8,9\}$, and $q=27$ char-$3$ attainment.\\
-    \scriptsize\texttt{JSON SHA-256: 655af81599ffe0c5ef785979117449357cbfa62b7286926315930a80e778750a}\\
-    \texttt{Replay: python3 c1256\_g5\_feasibility.py --check c1256\_g5\_feasibility.json}\normalsize
+    \scriptsize\texttt{JSON SHA-256: 9fafb7b6407ce61200ede441b5fc36fbd10543d83976988a645d739b77e38ff5}\\
+    \texttt{Replay: python3 verification/g5\_ten\_clique\_and\_boundary.py --check verification/g5\_ten\_clique\_and\_boundary.json}\normalsize
 
   \item \textbf{Higher-$n$ boundary \& $k$-of-$n$ census}
-    (\texttt{c1257\_m0n\_mining.py}, \texttt{c1257\_m0n\_mining.json}):
+    (\texttt{verification/m0n\_boundary\_and\_hierarchy.py},
+    \texttt{verification/m0n\_boundary\_and\_hierarchy.json}):
     harmonic and char-$3$ sharpness, $G_5(\F_9)$ piecewise Frobenius, $n=6$
     boundary ($q=7,8,9$), $G_7(\F_7)$, $G_7(\F_8)$ common transversals, and
     $G_{6,5},G_{6,4}$ hierarchy.\\
-    \scriptsize\texttt{JSON SHA-256: dace72f3d61c3fea9366fe15908c90c8bfba4f4621ba9174d03ffe979e1e82be}\\
-    \texttt{Replay: python3 c1257\_m0n\_mining.py --check c1257\_m0n\_mining.json}\normalsize
+    \scriptsize\texttt{JSON SHA-256: 651a426d48ba76853de8ccdd71308f8e4c2ebbea6928b4e5249fa544772d9e5f}\\
+    \texttt{Replay: python3 verification/m0n\_boundary\_and\_hierarchy.py --check verification/m0n\_boundary\_and\_hierarchy.json}\normalsize
 
   \item \textbf{Adjacency-list recognizer \& $\F_8$ normalizers}
-    (\texttt{c1258\_recognizer\_and\_f8.py}, \texttt{c1258\_recognizer\_and\_f8.json}):
+    (\texttt{verification/m0n\_recognizer\_and\_f8.py},
+    \texttt{verification/m0n\_recognizer\_and\_f8.json}):
     $n\ge 6$ recognizer benchmarks (x86\_64 Linux, Python 3.13, excluding graph
     construction), negative controls, and $\F_8$ normalizer quotients.\\
-    \scriptsize\texttt{JSON SHA-256: eabc83043e2c24b747d990a3d6e9a236bcc64d7ad3dc8fab44a14a43d3e50b95}\\
-    \texttt{Replay: python3 c1258\_recognizer\_and\_f8.py --check c1258\_recognizer\_and\_f8.json}\normalsize
+    \scriptsize\texttt{JSON SHA-256: 6b49711682d3e36190e88299943b4fbaf39dbaaad20012763ac9efb841135567}\\
+    \texttt{Replay: python3 verification/m0n\_recognizer\_and\_f8.py --check verification/m0n\_recognizer\_and\_f8.json}\normalsize
 \end{itemize}
 \emph{Trust boundary.} Upper bounds on finite automorphism groups rely on
 \texttt{nauty} 2.9.3 (\texttt{dreadnaut}); lower bounds and generator closures
