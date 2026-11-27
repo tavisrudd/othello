@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1250
 :LANE:     continuation
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User approved 2026-11-27 after C1110 referee and C1245 review (C1244 option 2)
 :CREATED_BY: opus-5.5-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-27 Fri 10:19]
   Note: Scope drafted; user approved promotion
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+- Card state STARTED → DONE [2026-11-27 Fri 10:32]
+  Note: Field-general thm:main/cor:reconstruction (|F|>=9, Aut=S4 x Aut(F)), two-field lemmas; agy cold read minor revision, fixes applied; mirror fded8f7
   Agent: opus-5.5-medium
   Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :END:
@@ -53,10 +57,15 @@ and digests refreshed; make check and deterministic PDF pass; fresh
 independent read of the changed statements; mirror synced and verified;
 notes/C1250/report.org.
 
-* TODO Promote arbitrary-fields remark to the main theorem: two-field lemmas, PG(2,F) framing in continuation-graph-rigidity
+* DONE Promote arbitrary-fields remark to the main theorem: two-field lemmas, PG(2,F) framing in continuation-graph-rigidity
 :PROPERTIES:
 :ID: org:01a21e05-21af-70d1-9db6-e73fd3558628
 :ADDED: [2026-11-27 Fri 10:19]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 10:32] \\
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :END:
 
 Rewrite the frame sections as scoped above, validate, review, sync. Stop when

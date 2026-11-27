@@ -53,6 +53,10 @@ replay, recognition, witnesses). Deterministic PDF rebuilt. Claim rows
 reviewed and digests refreshed for every changed statement; the
 rem:arbitrary-fields row was removed with the remark.
 
+Commits: da9d974a2 (rewrite), 6c73cb252 (agy fixes). Mirror: fded8f7 in
+~/src/math-papers/continuation-graph-rigidity (audit findings=0; mirror make
+check and PDF check pass; SHA256SUMS identical; exporter verify OK; not pushed).
+
 * Mystery ledger
 
 1. Open, non-load-bearing (C1245 item 1): local-test different-trace maxima

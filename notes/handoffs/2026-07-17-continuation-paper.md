@@ -24,8 +24,13 @@ reconstruction remains outside the headline under the existing N1-only ruling.
   read recommended minor revision with no mathematical error; all local
   items are fixed and validated. Report and triage:
   `notes/C1110/2026-11-27-cold-referee.md`,
-  `notes/C1110/2026-11-27-referee-triage.org`. Current standalone:
-  `b202950` (authority `621941ffe`).
+  `notes/C1110/2026-11-27-referee-triage.org`.
+- 2026-11-27: C1250 made the field-general result the main theorem: frames
+  in PG(2,F) over every field with abs(F)>=9, Aut = S4 x Aut(F), two-field
+  algebraic lemmas. An agy cold read recommended minor revision with no
+  hidden finiteness; its items are fixed (incl. k=3 threshold 6). Report:
+  `notes/C1250/report.org`. Current standalone: `fded8f7` (authority
+  `6c73cb252`).
 
 - C1132 completed the referee revision: sharp five-clique bound, optimal q>=9
   uniform cutoff, explicit Hamming extension, literature/proof corrections and
@@ -83,9 +88,6 @@ reconstruction remains outside the headline under the existing N1-only ruling.
 ## Next steps
 
 
-- **Author decision** — promote rem:arbitrary-fields to a theorem with
-  two-field lemma statements (C1244 option 2; suggested by both 2026-11-27
-  reviews). Changes the paper's scope framing; not yet a card.
 - **C1110** (closed 2026-11-27) — publication-readiness review. The same-reader final pass
   resolved the earlier local exposition concerns. The follow-up review found
   no theorem-level error in the q>=9 draft; its requested corrections and

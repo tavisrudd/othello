@@ -10,6 +10,7 @@
 - [2026-11-26 Thu 22:29] [[file:../C1244/index.org][C1244]] — Both upgrades TRUE-with-corrections (aaa8177c1): field-general |F|>=9 (true failures q in {2,3,4,5,8}); O(n^2) recognition with corrected trace coverage; optimal only in matrix model. Landing needs successor card
 - [2026-11-27 Fri 10:02] [[file:../C1245/index.org][C1245]] — Landed C1244 changes 1-5 (option 1) + review fixes + prob:list-recognition; recognizer O(n^2), certs byte-identical; mirror 6954a73 verified
 - [2026-11-27 Fri 10:13] [[file:../C1110/index.org][C1110]] — Final gpt-6-astra referee pass: minor revision, no math error; all local items fixed; mirror b202950. Remaining gates: author promotion decision, external review, C271, C273, deposit
+- [2026-11-27 Fri 10:32] [[file:../C1250/index.org][C1250]] — Field-general thm:main/cor:reconstruction (|F|>=9, Aut=S4 x Aut(F)), two-field lemmas; agy cold read minor revision, fixes applied; mirror fded8f7
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation
