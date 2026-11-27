@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1250
+:LANE:     continuation
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   User approved 2026-11-27 after C1110 referee and C1245 review (C1244 option 2)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:ID: org:01a21e05-21b0-73f3-ab3d-66bac77cc4e5
+:ADDED: [2026-11-27 Fri 10:19]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 10:19]
+  Note: Scope drafted; user approved promotion
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:END:
+#+title: C1250 — Promote arbitrary-fields remark to the main theorem: two-field lemmas, PG(2,F) framing in continuation-graph-rigidity
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e05-21b0-73f3-ab3d-66b90b0266f5
+:ADDED: [2026-11-27 Fri 10:19]
+:END:
+
+C1245 added rem:arbitrary-fields (rigidity and reconstruction for frames over
+every field with abs(F)>=9). The C1245 review and the C1110 gpt-6-astra
+referee (notes/C1110/2026-11-27-referee-triage.org, major 1) both asked to
+promote it and state the algebraic lemmas in two-field form. The user approved
+on 2026-11-27 (C1244 option 2).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e05-21af-70d1-9db6-e74002a97905
+:ADDED: [2026-11-27 Fri 10:19]
+:END:
+
+Allowed paths: papers/continuation-graph-rigidity/, notes/C1250/, the lane
+handoff, and the mirror ~/src/math-papers/continuation-graph-rigidity
+(forward commits; no push).
+
+Scope: thm:main and cor:reconstruction stated for frames in PG(2,F), F any
+field with abs(F)>=9 (F' arbitrary); lem:isotopy and lem:frobenius stated for
+bijections D_F -> D_F'; frame-section definitions and recovery lemmas phrased
+for PG(2,F); rem:arbitrary-fields absorbed. The finite general-arc bounds,
+code extension, recognition and census stay finite.
+
+Gate: statements and proofs per papers/style-guide.md; claim rows reviewed
+and digests refreshed; make check and deterministic PDF pass; fresh
+independent read of the changed statements; mirror synced and verified;
+notes/C1250/report.org.
+
+* TODO Promote arbitrary-fields remark to the main theorem: two-field lemmas, PG(2,F) framing in continuation-graph-rigidity
+:PROPERTIES:
+:ID: org:01a21e05-21af-70d1-9db6-e73fd3558628
+:ADDED: [2026-11-27 Fri 10:19]
+:END:
+
+Rewrite the frame sections as scoped above, validate, review, sync. Stop when
+the gate passes. Evidence: notes/C1250/report.org.
