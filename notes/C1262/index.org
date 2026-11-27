@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1262
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1261 major revision; user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21ecc-89e7-72ba-bb86-df880b50d7a0
+:ADDED: [2026-11-27 Fri 13:57]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 13:57]
+  Note: Launching fresh-context gpt-6-astra second cold referee read of revised m0n_forgetful_rigidity.tex
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 14:03]
+  Note: Second gpt-6-astra cold referee read complete: Major revision (core thm:main passes again; caught infinite-card slip in thm:k-of-n(i), (6,5) endpoint in lem:transversals(ii), and 3 edge-disjointness/uniform-bound details in thm:recognition)
+  User: tavis
+:END:
+#+title: C1262 — Second cold referee read of revised papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21ecc-89e7-72ba-bb86-df87ea4a354a
+:ADDED: [2026-11-27 Fri 13:57]
+:END:
+
+Second cold referee read of revised papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21ecc-89e7-72ba-bb86-df86945ff2d6
+:ADDED: [2026-11-27 Fri 13:57]
+:END:
+
+Allowed paths: notes/C1262/. Fresh-context gpt-6-astra second cold referee read
+of revised papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex.
+
+* DONE Second cold referee read of revised papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+:PROPERTIES:
+:ID: org:01a21ecc-89e7-72ba-bb86-df85461367aa
+:ADDED: [2026-11-27 Fri 13:57]
+:END:
+
+Completed. Report: notes/C1262/2026-11-27-second-cold-referee.md.
+Recommendation: Major revision (core stable-range thm:main passes again with no
+counterexample; 3 crisp technical catches: infinite-cardinality inequality in
+thm:k-of-n(i), missing |F|>=n hypothesis in lem:transversals(ii) exposed by
+(n,q)=(6,5), and edge-disjointness/partition-check/uniform-complexity fixes in
+thm:recognition; plus supplement packaging & 8 minor comments).
