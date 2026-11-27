@@ -1,0 +1,72 @@
+#+title: C1263 report — Final technical fixes from C1262 second cold referee read on m0n_forgetful_rigidity.tex
+#+date: 2026-11-27
+#+LANE: continuation
+
+* Summary
+
+Addressed all 5 major comments and all 8 minor comments from the second
+fresh-context gpt-6-astra cold referee report
+(notes/C1262/2026-11-27-second-cold-referee.md). The revised 16-page manuscript
+compiles cleanly with zero errors, zero warnings, and zero undefined references.
+
+* Point-by-point disposition
+
+** Major comments
+
+1. *M1 (`thm:k-of-n`(i) infinite-cardinality slip & diagonal intersection):*
+   - Removed the false infinite-field inequality $|\Sym(D_F)|>6\,|\Aut(F)|$.
+   - Proved structurally that any element of $\Gamma_{n,I}(F)$ acting diagonally
+     on $M_{0,n}(F)$ must fix $\{4,\dots,n\}$ pointwise and therefore acts on
+     $D_F$ as $t\mapsto\mu(\chi(t))$ ($\mu\in S_3$, $\chi\in\Aut(F)$).
+   - Proved that for $|F|\ge 7$ (finite or infinite), no transposition
+     $\tau=(a\,b)\in\Sym(D_F)$ equals $\mu\circ\chi$ ($\mu=\mathrm{id}$ forces
+     the fixed subfield $F^\chi$ to omit $\le 2$ points of infinite $F$;
+     $\mu\ne\mathrm{id}$ forces $\mu^{-1}$ to satisfy additivity on the cofinite
+     set $S=D_F\setminus\{a,b\}$, impossible for all five non-identity maps in
+     $S_3$).
+
+2. *M2 (`lem:transversals`(ii) endpoint $(n,q)=(6,5)$):*
+   - Added hypothesis $|F|\ge n$ to Lemma `lem:transversals` (making
+     $|F|-(n-1)\ge 1$ when $F$ is finite).
+   - Separated finite and infinite formulations and explicitly normalized any
+     omitted marking of $M_{0,n-1}(F)$ to $\infty$ in the connectivity step.
+
+3. *M3 (`thm:recognition` edge-disjointness, partition check, uniform complexity):*
+   - Step 2: reject immediately if any edge of a newly extracted fibre is
+     already marked covered, establishing the $\binom{f}{2}$ edge-disjointness
+     bound on arbitrary malformed inputs.
+   - Step 3: explicitly verify that every vertex belongs to a unique fibre in
+     each of the $n$ recovered classes before Step 4's $O(1)$ lookups.
+   - Step 4: replaced union--find with plain BFS on the $N_m$-edge bipartite
+     incidence graph (literal $O(m\,N_m)$).
+   - Complexity: stated $O(|V|+|E|\,n^2)$, proved $q^4\le 2M$ uniformly in
+     $(n,q)$ without non-uniform $\Theta(q^{n-2})$ notation, and accounted for
+     $O(n)$ per coordinate tuple in Steps 6--7 via radix sort.
+
+4. *M4 & M5 (Auditability, abstract, supplement):*
+   - Trimmed the abstract to foreground the rigidity theorem and mechanisms.
+   - Explicitly justified $a+y_0\ne 0$ in \eqref{eq:char2-dx} from the $y_4$
+     denominator $y_0(y_0+1)(a+y_0)$ mod $2$.
+   - Separated denominators ($3$), legality norms ($\{1,3\}$), and pairwise
+     distinctness ($\{2,3\}$) in Step 5 of Theorem `thm:ten-clique`.
+   - Replaced internal C-ID headings in Appendix `sec:verification` with
+     descriptive bundle names and labelled each SHA-256 explicitly as JSON SHA-256.
+
+** Minor comments (1--8)
+
+1. Replaced "no nontrivial forgetful relation" at $n=4$ with "forgetting any
+   marking yields a constant map to the singleton $M_{0,3}(F)$, so $G_4(F)$ is
+   the complete graph on $D_F$".
+2. Separated class recovery from the partition-preserving induction in the
+   introduction.
+3. Separated finite and infinite fibre-size wording in `prop:stabilizer` and
+   `lem:transversals`.
+4. Added explicit subgroup embeddings and normalizer descriptions for all four
+   cases of `prop:normalizer-tower`.
+5. Qualified the Djokovi\'c--Winkler $\Theta$-relation comparison in Section 6.
+6. Clarified that the $F=\R$ remark concerns the entire configuration graph $G_n(\R)$.
+7. Clarified code equivalence and ambient Hamming-space monomial extension in
+   Section 7.
+8. Qualified Appendix `sec:verification` so that only the upper bounds and
+   $\Q(\omega)$ sharpness of `thm:ten-clique` are described as independent of
+   computation, while the finite attainments (i)--(iv) are listed as computational.

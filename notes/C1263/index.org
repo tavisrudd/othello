@@ -2,13 +2,21 @@
 :PROPERTIES:
 :CARD_ID:  C1263
 :LANE:     continuation
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Follow-up to C1262 second cold referee read
 :CREATED_BY: human:tavis
 :USER: tavis
 :ID: org:01a21ed1-ac7c-709b-a3d3-b9b652aa6c06
 :ADDED: [2026-11-27 Fri 14:03]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 14:05]
+  Note: Applying all C1262 second cold referee fixes (M1-M5 and Minor 1-8)
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 14:07]
+  Note: Resolved all 5 major and 8 minor comments from C1262 second cold referee report; rebuilt 16-page PDF cleanly with zero warnings/errors
+  User: tavis
 :END:
 #+title: C1263 — Final technical fixes from C1262 second cold referee read on m0n_forgetful_rigidity.tex
 #+date: 2026-11-27
@@ -28,17 +36,15 @@ Final technical fixes from C1262 second cold referee read on m0n_forgetful_rigid
 :ADDED: [2026-11-27 Fri 14:03]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Allowed paths: papers/m0n-forgetful-rigidity/ and notes/C1263/.
+Resolve all 5 major and 8 minor comments from notes/C1262/2026-11-27-second-cold-referee.md
+and rebuild PDF cleanly.
 
-* TODO Final technical fixes from C1262 second cold referee read on m0n_forgetful_rigidity.tex
+* DONE Final technical fixes from C1262 second cold referee read on m0n_forgetful_rigidity.tex
 :PROPERTIES:
 :ID: org:01a21ed1-ac7c-709b-a3d3-b9b35916cf18
 :ADDED: [2026-11-27 Fri 14:03]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Completed. All C1262 comments resolved; 16-page PDF compiled cleanly with zero
+warnings/errors. Disposition: notes/C1263/report.org.

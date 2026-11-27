@@ -21,6 +21,7 @@
 - [2026-11-27 Fri 12:39] [[file:../C1260/index.org][C1260]] — Cold gpt-6-astra referee read complete: Major revision (core stable-range thm:main passes; 5 major + 10 minor comments recorded in notes/C1260/2026-11-27-cold-referee.md)
 - [2026-11-27 Fri 12:51] [[file:../C1261/index.org][C1261]] — Addressed all 5 major and 10 minor comments from C1260 cold referee report; rebuilt 15-page PDF cleanly with zero warnings/errors
 - [2026-11-27 Fri 14:03] [[file:../C1262/index.org][C1262]] — Second gpt-6-astra cold referee read complete: Major revision (core thm:main passes again; caught infinite-card slip in thm:k-of-n(i), (6,5) endpoint in lem:transversals(ii), and 3 edge-disjointness/uniform-bound details in thm:recognition)
+- [2026-11-27 Fri 14:07] [[file:../C1263/index.org][C1263]] — Resolved all 5 major and 8 minor comments from C1262 second cold referee report; rebuilt 16-page PDF cleanly with zero warnings/errors
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation
