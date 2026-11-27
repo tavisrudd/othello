@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1243
+:LANE:     reed-solomon
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1239: make supplement-check fails at package_software.py --check since 911d80404
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21b45-68db-73f6-a1a7-6cd57e8f3e68
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+#+title: C1243 — Refresh stale companion-software manifest in high_weight_grs_cosets after Rust 1.100 bump
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21b45-68db-73f6-a1a7-6cd46e57f5f4
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+
+In papers/high_weight_grs_cosets, `make supplement-check` fails at
+package_software.py --check ("stale companion-software manifest") because commit
+911d80404 bumped Rust under software/ without refreshing the manifest. Found by
+C1239; blocks a clean full supplement check before the mirror sync.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21b45-68db-73f6-a1a7-6cd31681ac69
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+
+Allowed paths: papers/high_weight_grs_cosets/ companion-software manifest and
+packager outputs, notes/C1243/.
+
+Gate: regenerate the manifest with package_software.py; `make supplement-check`
+passes in full; no source change under software/.
+
+* TODO Refresh stale companion-software manifest in high_weight_grs_cosets after Rust 1.100 bump
+:PROPERTIES:
+:ID: org:01a21b45-68db-73f6-a1a7-6cd287f1240c
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+
+Work every item in Scope and gate. Evidence in notes/C1243/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

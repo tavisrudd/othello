@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1242
+:LANE:     build-sys
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1238 Lean phase workarounds (notes/C1238/report.org)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21b45-68a5-76e2-8cd5-180c70920efd
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+#+title: C1242 — Fix lean-build-queue: accept symlinked default run dir and resolve relative --lean-root correctly
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21b45-68a5-76e2-8cd5-180b42491b94
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+
+C1238 found two lean-build-queue defects: the default run-state directory
+~/.cache/othello-lean-build is a symlink to /cache/tavis/... and the queue refuses
+it; a relative --lean-root is resolved against itself. C1238 worked around both
+with --run-dir /home/tavis/lean-build-runs/... and an absolute --lean-root.
+See notes/C1238/report.org.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21b45-68a5-76e2-8cd5-180a677173bb
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+
+Allowed paths: the lean-build-queue script and its docs under lean/scripts/,
+notes/C1242/.
+
+Gate: read lean/AGENTS.md completely; symlinked default run dir accepted (or a
+documented safe resolution); relative --lean-root resolved against the caller's
+cwd; a no-op guarded build round-trips with defaults; docs updated.
+
+* TODO Fix lean-build-queue: accept symlinked default run dir and resolve relative --lean-root correctly
+:PROPERTIES:
+:ID: org:01a21b45-68a5-76e2-8cd5-1809da224131
+:ADDED: [2026-11-26 Thu 21:31]
+:END:
+
+Work every item in Scope and gate. Evidence in notes/C1242/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1241
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1227/C1228/C1229 mirror syncs blocked by audit (residue from 4ca2eefcf, 9759e06b4)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :ID: org:01a21af9-4868-77ff-89cf-f14c26df6c5e
 :ADDED: [2026-11-26 Thu 20:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-26 Thu 21:31]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 #+title: C1241 — Scrub monorepo paths and task IDs from sparse-shadow export files so clebsch-factorization, q13-passant-code and chordal-conference-reconstruction mirrors pass the exporter privacy audit
 #+date: 2026-11-26
@@ -37,7 +42,9 @@ blocked" sections in notes/C1227..C1229/report.org.
 :END:
 
 Allowed paths: the sparse-shadow export generator/JSON and verification README in
-the three papers, notes/C1241/, notes/C1227..C1229/report.org.
+the three papers, papers/q13-passant-code/passant_code_q13.tex line ~1014 (rename
+stale gate RelativeConicArcs.Gates.PassantCodeQ13 to
+TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate, from C1238; rebuild PDF), notes/C1241/, notes/C1227..C1229/report.org.
 
 Gate: read notes/export-and-mirror-conventions.md completely; coordinated
 cleanup in the monorepo copies (no audit suppression); regenerate the export JSON
