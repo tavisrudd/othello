@@ -127,6 +127,10 @@ monorepo checkout.
 sync).  Pending files: passant_code_q13.tex and passant_code_q13.pdf.
 
 * Lean phase
+:PROPERTIES:
+:ID: org:01a21af8-befa-768e-b358-f48f45cf260e
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
 Status: BLOCKED, no change made.
 =python3 verification/verify_evidence.py= (from papers/q13-passant-code) fails
 at its first digest check: FileNotFoundError for
@@ -154,3 +158,19 @@ broken, and verification/README.md still lists the old module paths.  The real
 fix is a migration of the paper package (and README) to the new namespace,
 which is a Lean source change outside this phase's scope and probably owned by
 whoever did the namespace move.
+
+* Mirror sync: blocked
+:PROPERTIES:
+:ID: org:01a21af8-befa-768e-b358-f48ee75d7369
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+~/src/math-papers/q13-passant-code was not synchronized.  The mirror is clean, but
+=python3 papers/scripts/export-paper-repos.py audit --source-ref HEAD
+--repository q13-passant-code= reports unresolved private-reference findings, so =sync=
+hard-refuses.  Findings: verification/README.md:71 (task-lane-id: a task ID in the Paper IV sparse-shadow sentence, from commit 4ca2eefcf) and paper-root monorepo paths in verification/generate_sparse_shadow_export.py:17,91 and verification/sparse_shadow_export.json:265,271.  They predate this card's edits and come from
+the sparse-shadow export integration.  Per the export conventions the fix is
+a coordinated cleanup in the authority (generator, export JSON, verifiers,
+README), not masking the scan; that is outside this card's scope and needs an
+owner decision.
+The lean-certificates package (pre-existing breakage, owned by C1238) was not
+synced or touched.

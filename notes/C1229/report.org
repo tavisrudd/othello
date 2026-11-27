@@ -182,3 +182,17 @@ itself).  Exit 0 in 2m32s; four Lean gates elaborated through
 lean/scripts/guarded-lean; "clebsch Lean-gate axiom allowlist: CHECK OK";
 manuscript "PASS [47 pages, warning-free]"; final line
 "clebsch factorization release: CHECK OK" (this verifier's all-pass line).
+
+* Mirror sync: blocked
+:PROPERTIES:
+:ID: org:01a21af8-bf07-7295-9bf8-441eccdde603
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+~/src/math-papers/clebsch-factorization was not synchronized.  The mirror is clean, but
+=python3 papers/scripts/export-paper-repos.py audit --source-ref HEAD
+--repository clebsch-factorization= reports unresolved private-reference findings, so =sync=
+hard-refuses.  Findings: verification/evidence/sparse_shadow_export.json:80,124 and verification/generate_sparse_shadow_export.py:18,113 (paper-root: monorepo paths papers/clebsch-factorization/..., from commit 9759e06b4, 2026-08-25).  They predate this card's edits and come from
+the sparse-shadow export integration.  Per the export conventions the fix is
+a coordinated cleanup in the authority (generator, export JSON, verifiers,
+README), not masking the scan; that is outside this card's scope and needs an
+owner decision.

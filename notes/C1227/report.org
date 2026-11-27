@@ -133,3 +133,17 @@ lem:two-chordal-lines) have no Lean counterpart.
 ~/src/math-papers/chordal-conference-reconstruction: not synchronized (Phase 1
 excludes mirror sync).  Pending files: chordal_conference_reconstruction.tex
 and chordal_conference_reconstruction.pdf.
+
+* Mirror sync: blocked
+:PROPERTIES:
+:ID: org:01a21af8-bede-74fe-aa39-e41db9731989
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+~/src/math-papers/chordal-conference-reconstruction was not synchronized.  The mirror is clean, but
+=python3 papers/scripts/export-paper-repos.py audit --source-ref HEAD
+--repository chordal-conference-reconstruction= reports unresolved private-reference findings, so =sync=
+hard-refuses.  Findings: verification/evidence/sparse_shadow_export.json:398,528 and verification/generate_sparse_shadow_export.py:20,107 (paper-root: monorepo paths papers/chordal-conference-reconstruction/...).  They predate this card's edits and come from
+the sparse-shadow export integration.  Per the export conventions the fix is
+a coordinated cleanup in the authority (generator, export JSON, verifiers,
+README), not masking the scan; that is outside this card's scope and needs an
+owner decision.
