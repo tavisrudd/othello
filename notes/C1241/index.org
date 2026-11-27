@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1241
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1227/C1228/C1229 mirror syncs blocked by audit (residue from 4ca2eefcf, 9759e06b4)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21af9-4868-77ff-89cf-f14c26df6c5e
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+#+title: C1241 — Scrub monorepo paths and task IDs from sparse-shadow export files so clebsch-factorization, q13-passant-code and chordal-conference-reconstruction mirrors pass the exporter privacy audit
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21af9-4868-77ff-89cf-f14b795faaa7
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+
+The exporter privacy audit refused the C1227, C1228 and C1229 mirror syncs. It
+finds monorepo paths (papers/<paper>/verification/...) written into
+generate_sparse_shadow_export.py and sparse_shadow_export.json in
+papers/clebsch-factorization, papers/q13-passant-code and
+papers/chordal-conference-reconstruction, plus task ID "C968" at
+papers/q13-passant-code/verification/README.md:71. Residue from sparse-shadow
+commits 4ca2eefcf and 9759e06b4. The manuscript fixes of C1227-C1229 are committed
+in the monorepo and wait on this to reach the mirrors. See the "Mirror sync:
+blocked" sections in notes/C1227..C1229/report.org.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21af9-4868-77ff-89cf-f14aef22ab19
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+
+Allowed paths: the sparse-shadow export generator/JSON and verification README in
+the three papers, notes/C1241/, notes/C1227..C1229/report.org.
+
+Gate: read notes/export-and-mirror-conventions.md completely; coordinated
+cleanup in the monorepo copies (no audit suppression); regenerate the export JSON
+with its generator and re-run each paper's verifier; exporter audit passes for
+all three; then sync the three mirrors as forward commits (no push) and record
+them; C1228's lean-certificates content stays with C1238.
+
+* TODO Scrub monorepo paths and task IDs from sparse-shadow export files so clebsch-factorization, q13-passant-code and chordal-conference-reconstruction mirrors pass the exporter privacy audit
+:PROPERTIES:
+:ID: org:01a21af9-4868-77ff-89cf-f149b4e84741
+:ADDED: [2026-11-26 Thu 20:07]
+:END:
+
+Work every item in Scope and gate. Evidence recorded in notes/C1241/report.org.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
