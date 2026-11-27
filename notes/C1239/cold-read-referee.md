@@ -1,0 +1,364 @@
+# Referee report: "High-Weight Cosets of Generalized and Extended Reed--Solomon Codes"
+
+Cold read of `papers/high_weight_grs_cosets/` as it stands (LaTeX sources in
+`sections/`, built PDF `high-weight-grs-cosets.pdf`, supplement evidence
+`supplement/evidence/binary-carrier/`). No notes or history were consulted.
+Section numbers below follow the compiled order in `high-weight-grs-cosets.tex`
+(1 introduction, 2 results map, 3 dictionary, 4 recursive carriers, 5
+simultaneous contraction, 6 high-weight cosets, 7 redundancy five, 8 fixed-level
+refinements, 9 conclusion; appendices A polar interface, B redundancies six and
+seven, C verification).
+
+## 1. Summary and contribution
+
+The paper studies a redundancy-r GRS code whose evaluation set is
+S = P^1(F_q) \ A with |A| = s and arbitrary nonzero multipliers. Through the
+divided-power syndrome/Hankel dictionary (a coset of weight <= r-2 is the same as
+a squarefree split degree-(r-2) member of the Hankel kernel W_f with roots in S),
+it proves (Theorem 1.1, `thm:main`) that for r >= 6 and
+q >= Q*_{r,s} = 6(r+s) - 16 + floor(2 sqrt(6(r+s)-18)) (or the smaller
+Q^(2)_{r,s} in characteristic two):
+
+- every syndrome off an explicit exceptional locus E_{r,p} has weight <= r-2;
+  E_{r,p} is the rank-<=2 locus P_r of the second catalecticant, plus a binary
+  "Lucas carrier" (the line <e2,e3> at r=6, the point e3 at r=7) when p=2;
+- the radius is r-1 for s=0 and r for s>0; the weight-r shell is the s omitted
+  curve points, and the weight-(r-1) shell is tangents, conjugate secants,
+  interiors of A-incident rational secants, and the binary carrier exactly when
+  q is an odd power of two;
+- exact shell counts, a one-column MDS/NMDS extension classification
+  (`cor:one-column-extensions`) and family-aggregate NMDS enumerators
+  (`thm:family-aggregate-nmds`).
+
+The method: a recursive carrier theorem (Section 4) identifies which syndromes
+have their whole terminal row space trapped in the reduced R5 bad scheme; for
+all others, a single "terminal selector" polynomial plus a Vandermonde-grid
+lemma chooses r-5 markers simultaneously, and the Hasse--Weil-type redundancy-five
+pencil count supplies a split cubic avoiding the markers and A
+(Theorem 5.4, `thm:simultaneous-marker-escape`). Promotion to the top shells uses
+Seroussi--Roth's unique-extension theorem and D\"ur's radius result.
+
+## 2. Significance and scope
+
+Deep holes of RS codes are a long-studied problem; complete classifications at
+arbitrary redundancy are rare, and the point-deleted (ordinary GRS) version with
+an explicit weight-(r-1) shell is, as far as I know, new. The linear threshold
+q = 6(r+s) + O(sqrt(r+s)) is a reasonable regime (the Seroussi--Roth range is
+q >= 2(r+s) - 3 anyway). The binary-carrier phenomenon at r in {6,7} is a
+genuinely interesting arithmetic exception and is handled cleanly. The coding
+corollaries (MDS/NMDS extensions, aggregate enumerators) are straightforward
+consequences but useful. Scope limits are stated clearly (no claim on the
+general deep-hole conjecture; sharpness of Q* open; carrier arithmetic below
+threshold open). Suitable for a coding-theory journal of the IEEE TIT / DCC
+level.
+
+## 3. Correctness
+
+I checked in detail the items singled out below; the recursive carrier theorem
+(Section 4) and the Gr\"obner terminal decomposition were read for structure
+only and are taken as certified by Certificate SC.
+
+### 3.1 `prop:binary-carrier-support` (sections/06-high-weight-cosets.tex:39-101)
+
+**Group-action reduction (lines 56-65).** Correct. With e_k = x^{[n-k]}y^{[k]},
+(x+ay)^{[3]}y^{[3]} = sum_j a^j binom(3+j,3) e_{3+j}, and binom(4,3), binom(5,3),
+binom(6,3) are even, so e3 is PGL_2(q)-fixed at r=7. The Lucas sets are right:
+Pascal row 4 mod 2 is 1,0,0,0,1 (adjacent zeros at j=2,3) and row 5 is
+1,1,0,0,1,1 (j=3 only). The equivariance d_S(f) = d_{gS}(gf) follows from
+g nu(lambda) ~ nu(g lambda) (divided powers make this exact in every
+characteristic) and from the fact that d_S depends only on projective column
+points.
+
+**Part (a), m odd, q >= 2(r+s)-4 (lines 67-81).** Complete and correct.
+- The lower bound d_S >= d_{P^1} >= r-1 is valid. Padding a representation with
+  further distinct curve points needs r-2 <= q+1, which holds. Lemma 3.1
+  (`lem:hankel`) then gives a completely split squarefree member of W_f,
+  contradicting split-freeness (`prop:r6-nucleus`, `prop:r7-central`).
+- Carrier points are not curve points because a_0 = a_{r-1} = 0.
+- Range arithmetic: for q even, floor((q-1)/2) = q/2 - 1, so
+  |S| - floor((q-1)/2) = q/2 + 2 - s, and r <= q/2+2-s is equivalent to
+  q >= 2(r+s)-4. This matches the paper.
+- I checked Seroussi--Roth Thm 1 against the cached original. The extension
+  [G|g] of a GDRS code with 2 <= k <= n - floor((q-1)/2) is MDS iff g is a
+  non-column point of the normal rational curve, or (q even, k=3) g ~ (0,1,0).
+  Here the GRS code being extended is the dual, generated by H_S, so k=r. The
+  q-even, k=3 nucleus exception is irrelevant because r >= 6, but the paper
+  should say so (minor comment 4).
+- So d_S(f) = r only at omitted curve points, and therefore d_S(f) = r-1.
+- At s=0, Cor. 1 of Seroussi--Roth (k <= floor(q/2)+2) applies.
+
+**Part (b), m even, s < q/4 (lines 83-100).** Complete and correct.
+- I recomputed W_{e3}: the Hankel equations kill b_2 and b_3, so
+  W_{e3} = <1,t,t^4> at r=6 and <1,t,t^4,t^5> at r=7.
+- t^4 + t + (c^4+c) has derivative 1, so it is squarefree with root set c + F_4.
+- The q/4 cosets of F_4 partition F_q, so a set of size s < q/4 misses one.
+- At r=6, ∞ in gA is harmless because the coset is affine.
+- At r=7, the choice g(point of S) = ∞ puts gA in F_q. The homogenised quintic
+  y(x^4 + xy^3 + c'y^4) has the simple root ∞ in gS.
+
+**Use of Seroussi--Roth, D\"ur, `lem:hankel`.** Appropriate and within their
+hypotheses, as checked above.
+
+**Remark on the F_8 range (lines 103-109).** Its claims are confirmed by replay.
+I replayed `c1225_binary_carrier_check.py --check` with
+`uv run --no-project --with numpy`. It passes ("CHECK OK 065e069e...", matching
+SHA256SUMS; about 9 s). The certificate gives the following q=8 distributions.
+- r=6, s=0: all 9 carrier points have d=5 = r-1. This is inside the range
+  (q = 8 = 2*6 - 4) and agrees with (a).
+- r=6, s=1,2,3: d=6 occurs on exactly 9, 72 and 252 (A, point) pairs, that is,
+  exactly s carrier points per A. These are the points f_a whose Borel
+  stabiliser fixes a in A, and the script asserts that identification.
+- r=7, every A with s <= 2: d(e3) = 7 = r, including s=0. This matches the
+  radius-seven exception of `thm:r7` at q=8.
+
+All failing cases lie outside the hypothesis q >= 2(r+s)-4, so the remark is
+consistent. It shows that the range cannot simply be deleted. It does not show
+that the range is sharp (minor comment 6).
+
+### 3.2 Proof of `thm:main` in characteristic two (sections/06-high-weight-cosets.tex:111-178)
+
+**Threshold Q^(2)_{r,s}.** Correct. In Theorem 5.4 (05-simultaneous-contraction.tex:148-176):
+- B_p + 6(m+s) with m = r-5 equals 6(r+s)-18 for p odd (B=12) and 6(r+s)-24
+  for p = 2 (B=6).
+- The least integer q with (sqrt q - 1)^2 > Delta is
+  Delta + 2 + floor(2 sqrt Delta). This holds both when 2 sqrt Delta is an
+  integer and when it is not, and it gives Q* and Q^(2).
+- The selector needs q > r+s, or q > r+s-2 for p = 2, which is weaker than
+  either threshold. The degree-4 selector in characteristic 2 comes from
+  degree-1 residual generators (lem:terminal-selector).
+
+**Hypotheses of the proposition above either threshold (lines 115-120).**
+Correct for r >= 6.
+- Q* - Q^(2) = 6 + floor(2 sqrt(D+6)) - floor(2 sqrt D) > 0.
+- 6(r+s) - 22 >= 2(r+s) - 4 is equivalent to 4(r+s) >= 18.
+- 6(r+s) - 22 >= 6s + 14 is equivalent to r >= 6, and 6s + 14 > 4s, so s < q/4.
+
+The certificate rechecks this arithmetic numerically for s <= 2000, which is
+redundant with the proof.
+
+**Disjointness of the carrier from P_r (lines 120-123).** Correct. I recomputed
+the 3x4 catalecticant of a e2 + b e3 at r=6: its rows are (0 0 a b), (0 a b 0),
+(a b 0 0).
+- If a != 0, columns 1-3 give the antidiagonal a with zeros above it, so the
+  determinant is a^3.
+- If a = 0, columns 2-4 give the antidiagonal b.
+- At r=7, the 3x5 catalecticant of e3 has columns 2-4 forming the antidiagonal
+  identity.
+
+So the rank is three in every case, and the certificate confirms that the
+minimum rank is 3 over q = 8, ..., 128. The sentence "a 3x3 minor with nonzero
+anti-diagonal" implicitly picks columns depending on whether a = 0. One clause
+saying so would help.
+
+**The eps_{r,q} term (lines 172-175, statement 1.1 lines 78-82).** Correct.
+- The carrier is disjoint from P_r, which contains the curve.
+- For odd m, (a) puts all q+1 points of <e2,e3>, or the single point e3, in
+  weight exactly r-1, and none in weight r. So N_r = s is unchanged and
+  N_{r-1} gains q+1, respectively 1.
+- For even m, (b) gives weight <= r-2, so the term is 0.
+- For r >= 8 the term is also 0, and this is covered by "otherwise".
+- The full-support specialisation (lines 180-183) checks out:
+  q(q+1)^2/2 + q(q-1) = q(q^2+4q-1)/2.
+
+**Remaining strata argument (lines 128-165).**
+- The A-incident secant argument is correct: the dependence is nontrivial
+  because the A-endpoint occurs only in the secant representation.
+- Retained and omitted curve points and both-retained secants are fine.
+- Exhaustiveness is correct given the escape theorem and the proposition.
+
+Two points depend on outside input; see major comment 1.
+- The weight r-1 of tangent and conjugate-secant points is imported from
+  ZWK2020 Thms I.4-I.6 (lines 131-134), with no statement that those theorems
+  cover all r and all characteristics.
+- The decomposition of P_r(F_q) into the four strata (line 128; also
+  03-dictionary.tex:140-143) is asserted, not proved or cited, in
+  characteristic 2 and 3.
+
+The paper already contains an internal argument that removes the first
+dependence. Lemma 3.4 gives W_f = L^2 Sym^{r-4} for a tangent point and
+Q Sym^{r-4}, with Q irreducible, for a conjugate-secant point. Neither has a
+split squarefree member, so d_{P^1} >= r-1 by the same padding argument as in
+(a). Seroussi--Roth then gives d_S <= r-1.
+
+**Minor wording (lines 112-114).**
+- "The pointed simultaneous-marker theorem" should be named as
+  Theorem 5.4 (`thm:simultaneous-marker-escape`).
+- "Thus E_{r,p} = P_r unless p = 2 and r in {6,7}" is a definition
+  (`eq:exceptional-locus`), not a consequence, so "Thus" is a non sequitur.
+
+### 3.3 `prop:r6-nucleus` (sections/06-redundancies-six-seven.tex:268-289)
+
+The statement is correct: N_3(F_q) = P<e2,e3>(F_q) is one PGL_2(q)-orbit of
+q+1 points, and it is split-free iff m is odd. The certificate confirms that the
+orbit of e3 equals the carrier for q = 8, ..., 128. The proof is correct in
+outline but skips two steps.
+
+- **Stabilizer (line 285).** "The stabilizer of e3 is the Borel" is asserted.
+  It needs two checks:
+  - (x+ay)^{[2]}y^{[3]} = e3 + 4a x y^{[4]} + 10a^2 y^{[5]} = e3 in
+    characteristic 2, and y -> lambda y scales e3. So the Borel fixes e3.
+  - The swap moves e3 to e2, so the stabilizer is proper, and the Borel is
+    maximal for q >= 4.
+- **Lower-unipotent transforms (lines 286-287).** These are asserted to be
+  "precisely N_3". The computation is
+  x^{[2]}(y+bx)^{[3]} = e3 + 3b e2 + 6b^2(...) + 10b^3(...) = e3 + b e2.
+  Together with the endpoint e2 this gives the q+1 points. It should be
+  displayed.
+- **"Exactly when" (lines 281-284).** The phrase is imprecise.
+  - The direction actually used is sound: four distinct roots force three
+    distinct nonzero differences u with u^3 = B/C, hence 3 | q-1.
+  - The converse as written fails at B = 0: A + Ct^4 is a fourth power, yet
+    u^3 = 0 has all of its roots rational.
+  - A root must also exist. The converse is in fact supplied by t^4 + t.
+  - Rephrase as "implies", with B != 0, and give t^4 + t as the witness for
+    even m.
+
+`prop:r7-central` (lines 567-583) is correct.
+- Every contraction of e3 at r=7 lands on <e2,e3>:
+  iota_{aX+bY} e3 = a e3' + b e2', which is nonzero.
+- Composite contraction (Prop. 5.1) turns a split quintic into a split quartic
+  there.
+
+### 3.4 Consistency of abstract, Section 2, extensions corollary, Section 9
+
+- **Abstract.** It is consistent with `thm:main`. It quotes only Q* and omits
+  the weaker characteristic-2 threshold, which is acceptable. "Rational secants
+  incident with A give exactly weight r-1" should say interior points of those
+  secants (frontmatter/abstract.tex).
+- **Section 2 table (02-results-map.tex:19-33).** It is consistent.
+  - The eps term appears only in the caption, not in the count cells of either
+    row. Adding "+eps_{r,q}" to both weight-(r-1) cells would make the table
+    self-contained.
+  - The extension table (lines 38-44) is correct.
+- **Scope overstatement in Section 2.** Lines 49-51 say that the proposition
+  "decides the arithmetic of the carrier for every deleted set". That is true
+  only under its hypotheses (q >= 2(r+s)-4, or s < q/4), and the F_8 remark
+  shows it is false outside them. Add "in the range of Theorem 1.1".
+- **Same overstatement in the introduction.** 01-introduction.tex:91-97 makes
+  the same claim ("exactly when q = 2^m with m odd, for every deleted set").
+  This is wrong without the range qualifier. For example, at q=8, r=7 the
+  carrier lies in weight r, not r-1, for every A.
+- **`cor:one-column-extensions` (06:197-233).** It is consistent with the
+  theorem, including the carrier NMDS class for odd m.
+  - The proof of eq. (extension-distance) is correct.
+  - The NMDS dual-distance argument is correct. The restriction of any dual
+    word to the old coordinates is nonzero because the old columns span F^r.
+- **`thm:family-aggregate-nmds`.**
+  - I rechecked the three incidence counts. H_T meets each tangent in one
+    point, which is off the curve unless a ∈ T, because r points with
+    multiplicity on the curve are independent. Each conjugate secant meets
+    H_T in one rational point. The A-incident secant cases give
+    binom(s,2) + s(N-m).
+  - The NMDS recurrence matches the Dodunekov--Landjev form.
+  - The binary-carrier family is correctly excluded and flagged as open
+    (06:297-300 and Section 9 item 4).
+- **Section 9 (11-provenance-boundary.tex).**
+  - It is consistent with `thm:main`, `thm:r6` (q=8 nucleus folded into the
+    |O|=9 exception row, hence "odd m >= 5" in Theorem 8.1(a)) and `thm:r7`
+    (radius 7 at q=8).
+  - Item 4's "exactly when q is an odd power of two" is qualified by "above the
+    threshold" in the preceding sentence, so it is acceptable.
+  - The field-order gates 23, 29, 37 agree with Q*_{5,0} = 20, Q*_{6,0} = 28
+    and Q*_{7,0} = 35.
+
+**Correctness verdict.** I found no mathematical error in any of the
+scrutinised arguments. The gaps found are omitted verification steps
+(prop:r6-nucleus), a reliance on an import whose scope is unstated (ZWK2020)
+that the paper can remove internally, and scope overstatements in the
+introduction and Section 2.
+
+## 4. Exposition and organization
+
+- **Overall.** The logical spine is clear and well signposted: dictionary,
+  then carrier, then escape, then shells. Figure 2.1 helps.
+- **Source file numbering.** The source names (02-results-map, 07-recursive-carriers as
+  Section 4, 04-redundancy-five as Section 7, and so on) do not match the
+  compiled order. This is invisible to readers but confusing for anyone
+  auditing the sources.
+- **Prose density.** The prose is very dense and relies on project-internal
+  vocabulary: "Lucas carrier", "persistent locus", "pointed", "branchwise
+  reading", "trapped", "escape". Table 3.2 helps, but "Lucas carrier" should be
+  defined in plain words at first use, as in intro lines 22-24.
+- **Abstract.** "Artifacts record small-field and trust boundaries" is opaque
+  in an abstract.
+- **Proofs of Section 6.** These are terse but complete. The proof of
+  `thm:main` would read better with the s=0 and s>0 parts and the binary
+  addendum as labelled steps.
+- **Section 9.** It mentions redundancy-eleven finite closures over F_16, F_27,
+  F_32 and F_49 (lines 40-42). Yet the paper says that R8-R10 are excluded, and
+  there is no R11 material. Either cite the supplement record precisely or
+  drop the sentence.
+
+## 5. Major comments
+
+1. **Tangent and conjugate-secant weights and the strata of P_r(F_q)
+   (06-high-weight-cosets.tex:128-134; 03-dictionary.tex:140-143;
+   07-recursive-carriers.tex:648-651).**
+   - The proof of `thm:main` imports the weight r-1 of every off-curve tangent
+     and conjugate-secant point from ZWK2020 Thms I.4-I.6, "in every
+     characteristic". It does not say that those theorems cover arbitrary r
+     and p = 2, 3.
+   - It also relies, without proof or citation, on the identification of the
+     rank-<=2 catalecticant locus with the second secant variety, whose
+     F_q-points form exactly the four strata.
+   - Please either state the exact scope of the ZWK results, or replace the
+     import by the internal argument in Section 3.2 above (Lemma 3.4 plus
+     padding plus Seroussi--Roth), which is characteristic-free.
+   - Also give a proof or reference for the set-theoretic equality
+     V(3x3 minors of C^(2)_f) = sigma_2 over algebraically closed fields of
+     every characteristic, in divided-power coordinates, for n >= 4.
+     Iarrobino--Kanev-style apolarity with divided powers would serve.
+   - This is the one place where the claim "the classification has no
+     characteristic hypothesis" rests on an unverified input.
+2. **Scope of the binary-carrier statements (01-introduction.tex:91-97;
+   02-results-map.tex:49-51).** "For every deleted set" must be qualified by
+   the range of `prop:binary-carrier-support` or `thm:main`. The paper's own
+   F_8 remark is a counterexample to the unqualified sentence.
+
+## 6. Minor comments
+
+1. 06-high-weight-cosets.tex:112: rename "pointed simultaneous-marker theorem"
+   to the actual Theorem 5.4. At lines 113-114, drop "Thus" (that sentence is
+   the definition, eq:exceptional-locus).
+2. 06:121-123: say which three columns give the triangular minor in the a=0 and
+   a != 0 cases at r=6.
+3. 06-redundancies-six-seven.tex:281-287: fix the "exactly when" (B=0) and
+   display the Borel-stabilizer and lower-unipotent computations (Section 3.3).
+4. 06:76-80: mention that Seroussi--Roth's q-even, k=3 exception does not occur
+   because r >= 6.
+5. Abstract: "rational secants incident with A" should read "interior points of
+   rational secants incident with A".
+6. 06:103-109: "The range in (a) cannot be dropped" is supported only by q=8.
+   Also, the certificate's exact hitting numbers at q=16 (tau = 7 at r=6 and
+   tau = 8 at r=7, against the guarantee s < 4) show that s < q/4 in (b) is far
+   from sharp. A sentence noting that neither range is claimed sharp would
+   prevent misreading.
+7. Table 2.1: put "+eps_{r,q}" into the count cells.
+8. 03-dictionary.tex:8 and 59-63: nu is applied both to field elements t and to
+   linear forms lambda in P(E^vee). State the identification of a point with
+   its vanishing linear form once.
+9. `supplement/evidence/binary-carrier/c1225_binary_carrier_check.py`: the
+   docstring usage lines reference `notes/C1225/...` paths that do not exist in
+   the supplement layout. Point them at the supplement path. The replay itself
+   works and matches its SHA256SUMS.
+10. 07-recursive-carriers.tex:718-724 says the binary carriers are decided "for
+    full support" by Appendix B. The deleted-support decision is now
+    Prop. 6.1, so add a cross-reference there.
+
+## 7. Recommendation
+
+**Minor revision.**
+
+The main theorem is correct as far as I checked, including the
+characteristic-two specialisation, Q^(2), the eps correction and carrier
+disjointness. The binary-carrier proposition is complete and correct, and its
+use of Seroussi--Roth, D\"ur and the Hankel lemma is within hypotheses. The
+supplementary certificate replays byte-identically and agrees with every
+F_8 claim. Before acceptance the authors should:
+- remove or justify the dependence on ZWK2020 for arbitrary r and small
+  characteristic (major comment 1);
+- add the missing verification lines in prop:r6-nucleus;
+- qualify the "for every deleted set" statements in the introduction and
+  Section 2.
+
+None of these is expected to change any statement in the main theorem.
