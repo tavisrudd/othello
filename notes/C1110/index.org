@@ -2,12 +2,18 @@
 :PROPERTIES:
 :CARD_ID: C1110
 :LANE: continuation
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3e56-7529-9ff7-1d76354c5803
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-11-27 Fri 10:13]
+  Note: Final gpt-6-astra referee pass: minor revision, no math error; all local items fixed; mirror b202950. Remaining gates: author promotion decision, external review, C271, C273, deposit
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :END:
 #+title: C1110 — assemble and independently review upgraded reconstruction manuscript, exact boundary…
 #+date: 2026-11-26
@@ -49,10 +55,15 @@ rem:arbitrary-fields, lem:local-trace and O(n^2) recognition):
    gates are named, not waived: qualified external subject review (author),
    C271 citation diligence, C273 Lean library.
 
-* STARTED assemble and independently review upgraded reconstruction manuscript, exact boundary…
+* DONE assemble and independently review upgraded reconstruction manuscript, exact boundary…
 :PROPERTIES:
 :ID: org:01a21a11-3e56-7529-9ff7-1d73dd3ae505
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-11-27 Fri 10:13] \\
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :END:
 
 Run the final-pass steps in Scope and gate. Earlier C1110 rounds (cold

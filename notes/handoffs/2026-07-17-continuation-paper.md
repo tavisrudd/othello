@@ -15,6 +15,18 @@ reconstruction remains outside the headline under the existing N1-only ruling.
 
 ## Current status
 
+- 2026-11-27: C1245 landed the C1244 upgrades (field-general isotopy and
+  translation proofs, rem:arbitrary-fields for every field with abs(F)>=9,
+  q' unrestricted in cor:reconstruction, lem:local-trace and O(n^2)
+  recognition, optimal for deterministic adjacency queries;
+  prob:list-recognition). Report: `notes/C1245/report.org`.
+- 2026-11-27: C1110 final pass. A fresh gpt-6-astra journal-style referee
+  read recommended minor revision with no mathematical error; all local
+  items are fixed and validated. Report and triage:
+  `notes/C1110/2026-11-27-cold-referee.md`,
+  `notes/C1110/2026-11-27-referee-triage.org`. Current standalone:
+  `b202950` (authority `621941ffe`).
+
 - C1132 completed the referee revision: sharp five-clique bound, optimal q>=9
   uniform cutoff, explicit Hamming extension, literature/proof corrections and
   extension-field recognition tests. The validated standalone is `6e7afbf`;
@@ -71,7 +83,10 @@ reconstruction remains outside the headline under the existing N1-only ruling.
 ## Next steps
 
 
-- **C1110** — complete publication-readiness review. The same-reader final pass
+- **Author decision** — promote rem:arbitrary-fields to a theorem with
+  two-field lemma statements (C1244 option 2; suggested by both 2026-11-27
+  reviews). Changes the paper's scope framing; not yet a card.
+- **C1110** (closed 2026-11-27) — publication-readiness review. The same-reader final pass
   resolved the earlier local exposition concerns. The follow-up review found
   no theorem-level error in the q>=9 draft; its requested corrections and
   algorithm/action refinements are now implemented and validated.
