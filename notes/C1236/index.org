@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1236
 :LANE:     nofil
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1223 audit notes/C1223/report--nofil-finite-geometry-outcomes.org
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 22:13]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 22:22]
+  Note: main.tex authoritative; all 6 items fixed (3a77696e1); prop:binary-projective added (matches Lean); no mirror. Stale PG(d,2^k)/Q- notes in lane handoff and c551 notes left for C265
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -51,10 +55,15 @@ Gate:
 4. If the paper has a standalone mirror under ~/src/math-papers/, propagate per
    notes/export-and-mirror-conventions.md (read it first) or record why not.
 
-* TODO Fix C1223 audit correctness errors in nofil-finite-geometry-outcomes
+* DONE Fix C1223 audit correctness errors in nofil-finite-geometry-outcomes
 :PROPERTIES:
 :ID: org:01a21ac8-8f08-71b4-ab71-bd788ea5411a
 :ADDED: [2026-11-26 Thu 19:14]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 22:22] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
