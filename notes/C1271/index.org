@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1271
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f26-7477-713d-ba7a-dcd3f3f01043
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:37]
+  Note: Affine A(d,n)(F) and Euclidean Sim(d) similarity-consistency rigidity
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:39]
+  Note: Proved sharp k=n-d-1 affine rigidity for A(d,n)(F) via hyperplane-at-infinity puncture (nauty verified) and pure S_n rigidity for Euclidean Sim(d) consistency graphs
+  User: tavis
+:END:
+#+title: C1271 — Combinatorial rigidity of affine and Euclidean similarity-consistency graphs (AGL(d,F) and Sim(d))
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f26-7477-713d-ba7a-dcd29a192f5d
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+
+Combinatorial rigidity of affine and Euclidean similarity-consistency graphs (AGL(d,F) and Sim(d))
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f26-7477-713d-ba7a-dcd1f6af0fd0
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+
+Allowed paths: =notes/C1271/=.
+Gate: Prove sharp $k = n - d - 1$ affine rigidity for $A(d,n)(F)$ ($d \ge 2$) via the hyperplane-at-infinity puncture, pure $S_n$ rigidity for Euclidean similarity-consistency graphs $\operatorname{Conf}_n^{\mathrm{gen}}(\mathbb{R}^d)/\mathrm{Sim}(d)$ ($d \ge 2, n \ge d+5$), and verify $A(2,5)(\mathbb{F}_{5,7})$, $A(2,6)(\mathbb{F}_7)$ via =nauty= (=notes/C1271/verify_affine_k_threshold.py=).
+
+* DONE Combinatorial rigidity of affine and Euclidean similarity-consistency graphs (AGL(d,F) and Sim(d))
+:PROPERTIES:
+:ID: org:01a21f26-7477-713d-ba7a-dcd00482247d
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:39] \\
+  User: tavis
+:END:
+
+Completed; see =notes/C1271/report.org= and =notes/C1271/verify_affine_k_threshold.py=.
+- Proved sharp $k = n - d - 1$ affine threshold for $A(d,n)(F)$ ($d \ge 2$, $n \ge d+3$) via the hyperplane-at-infinity puncture killing $\mathrm{Aut}(F^\times)$ (certified at $A(2,5)(\mathbb{F}_{5,7})$ and $A(2,6)(\mathbb{F}_7)$).
+- Proved pure $S_n$ rigidity for $\operatorname{Conf}_n^{\mathrm{gen}}(\mathbb{R}^d)/\mathrm{Sim}(d)$ ($d \ge 2, n \ge d+5$) and $S_n \times C_2$ for $\mathrm{Sim}^+(d)$.

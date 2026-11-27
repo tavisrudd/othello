@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1270
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f26-7444-748c-a46a-39ed3dcff0d8
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:37]
+  Note: Division ring D (d=1 vs d>=2, Problem 7.3)
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:39]
+  Note: Resolved Problem 7.3 over division rings D: Inn(D) unique-edge obstruction, d=1 vs d>=2 anti-automorphism split, framed d>=2 FTPG rigidity, verified over Q-quaternions
+  User: tavis
+:END:
+#+title: C1270 — Combinatorial rigidity of forgetful-map graphs over non-commutative division rings D (d=1 vs d>=2, Problem 7.3)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f26-7444-748c-a46a-39ec1c6d08e5
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+
+Combinatorial rigidity of forgetful-map graphs over non-commutative division rings D (d=1 vs d>=2, Problem 7.3)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f26-7444-748c-a46a-39eb7d1ceef1
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+
+Allowed paths: =notes/C1270/=.
+Gate: Prove the $\mathrm{Inn}(D)$ unique-edge obstruction for $M_{0,n}(D)$ ($n \ge 6$), the $d = 1$ vs $d \ge 2$ anti-automorphism split, framed $d \ge 2$ FTPG rigidity over arbitrary division rings $D$, and verify all three over exact rational quaternions (=notes/C1270/verify_division_rings.py=).
+
+* DONE Combinatorial rigidity of forgetful-map graphs over non-commutative division rings D (d=1 vs d>=2, Problem 7.3)
+:PROPERTIES:
+:ID: org:01a21f26-7444-748c-a46a-39ead85354d4
+:ADDED: [2026-11-27 Fri 15:35]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:39] \\
+  User: tavis
+:END:
+
+Completed; see =notes/C1270/report.org= and =notes/C1270/verify_division_rings.py=.
+- Proved $\mathrm{Inn}(D)$ frame-stabilizer obstruction breaks unique-edge at all $n \ge 6$ (explicit 3-shared-fibration pair over $\mathbb{H}$).
+- Proved $d = 1$ anti-automorphisms preserve $G_n(D)$ via $\mathrm{Aut}^{\pm}(D)/\mathrm{Inn}(D)$ while $d \ge 2$ entrywise anti-automorphisms fail right-collinearity (explicit $\mathbb{P}^2(\mathbb{H})$ counterexample).
+- Proved framed $d \ge 2$ rigidity with pure $\mathrm{Aut}(D)$ (no anti-automorphisms) via FTPG.

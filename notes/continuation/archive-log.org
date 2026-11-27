@@ -27,6 +27,8 @@
 - [2026-11-27 Fri 15:14] [[file:../C1267/index.org][C1267]] — Proved full X(d+1,n)(F) (d>=2, n>=d+4, k>=n-d-2) combinatorial rigidity crown, k-of-n threshold collapse, FO interpretability, and finite-field boundary census (X(3,6), X(3,7), X(4,7))
 - [2026-11-27 Fri 15:33] [[file:../C1268/index.org][C1268]] — Constructed explicit maximal Q(i) 9-clique (bad primes {2,5}) in G^(2)_6(F) and exact census q=7..13 (max 7,8,9,7,9)
 - [2026-11-27 Fri 15:33] [[file:../C1269/index.org][C1269]] — Completely solved Problem 7.1: Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7 (unconditional 6-cycle Schreier proof for n>=9, nauty for n=7,8)
+- [2026-11-27 Fri 15:39] [[file:../C1270/index.org][C1270]] — Resolved Problem 7.3 over division rings D: Inn(D) unique-edge obstruction, d=1 vs d>=2 anti-automorphism split, framed d>=2 FTPG rigidity, verified over Q-quaternions
+- [2026-11-27 Fri 15:39] [[file:../C1271/index.org][C1271]] — Proved sharp k=n-d-1 affine rigidity for A(d,n)(F) via hyperplane-at-infinity puncture (nauty verified) and pure S_n rigidity for Euclidean Sim(d) consistency graphs
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

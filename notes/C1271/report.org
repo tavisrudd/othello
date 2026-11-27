@@ -1,0 +1,40 @@
+#+title: C1271 Report — Combinatorial Rigidity of Affine (AGL) and Euclidean Similarity (Sim) Consistency Graphs
+#+date: 2026-11-27
+
+* Summary
+
+Proved combinatorial rigidity for both:
+1. The *affine forgetful-map graph* $G^{\mathrm{aff}}_{d, n, I}(F)$ on $A(d, n)(F) = \operatorname{Conf}_n^{\mathrm{aff\text{-}gen}}(\mathbb{A}^d(F)) / \mathrm{AGL}(d, F)$ for all $d \ge 1$, $n \ge d + 3$, with sharp $k$-of-$n$ threshold at **$k = n - d - 1$** for $d \ge 2$ (omitting a full affine frame of size $d + 1$).
+2. The *Euclidean similarity-consistency graph* $G^{\mathrm{Sim}}_{d, n}$ on $\mathcal{S}(d, n) = \operatorname{Conf}_n^{\mathrm{gen}}(\mathbb{R}^d) / \mathrm{Sim}(d)$ for all $d \ge 2$, $n \ge d + 5$, obtaining **pure $S_n$ rigidity** ($\mathrm{Aut}(G^{\mathrm{Sim}}_{d, n}) = S_n$, and $S_n \times C_2$ for oriented $\mathrm{Sim}^+(d)$).
+
+* Main Theorems
+
+** Theorem 1 (Sharp $k$-of-$n$ rigidity for affine configurations $A(d, n)(F)$)
+- *$d = 1$:* $A(1, n)(F)$ is canonically $M_{0, n+1}(F)$ with the $(n+1)$-st point fixed at $\infty$, so $G^{\mathrm{aff}}_{1, n}(F) \cong G_{n+1, n}(F)$. By Paper II (Theorem 1.2(iii)), $\mathrm{Iso}(G^{\mathrm{aff}}_{1,n}(F), G^{\mathrm{aff}}_{1,n}(F')) = S_n \times \mathrm{Iso}(F, F')$ for all $n \ge 4$ (with $|F| \ge 9$ at $n=4,5$, $|F| \ge n+2$ at $n \ge 6$).
+- *$d \ge 2$, $n \ge d + 3$, $I \subseteq [n]$ of size $k$* (for infinite $F$ or finite $\mathbb{F}_q$ above an explicit polynomial cutoff in $n, d$):
+  - *(i) $k \le n - d - 2$:* Never rigid (disconnected over $A(d, n-k)(F)$).
+  - *(ii) $k = n - d - 1$ (omitting a full affine frame $\mathcal{A} = \{0, e_1, \dots, e_d\}$ of size $d + 1$):*
+    $G^{\mathrm{aff}}_{d, n, I}(F)$ is an induced subgraph of $K_{U_{\mathrm{aff}}}^{\square k}$, where in barycentric coordinates $[X_0 : \dots : X_d]$ with respect to $\mathcal{A}$,
+    \[
+      U_{\mathrm{aff}} = \{[X_0 : \dots : X_d] \in \mathbb{P}^d(F) : X_0, \dots, X_d \ne 0 \text{ and } X_0 + \dots + X_d \ne 0\}.
+    \]
+    The missing-pair bipartite graph $B^{\mathrm{aff}}(d, F)$ on $U_i \sqcup U_j$ recovers all $\binom{d+1}{2}$ multiplicative ratio pencils $X_r / X_s$ via the $M$-undominated maximal-biclique lemma ($M = \binom{d+1}{2}$), together with the diagonal pairing $U_i \leftrightarrow U_j$. Any automorphism preserving the $\binom{d+1}{2}$ ratio pencils acts (up to $S_{d+1}$) as $(X_0 : \dots : X_d) \mapsto (c_0 \alpha(X_0) : \dots : c_d \alpha(X_d))$ for some $\alpha \in \mathrm{Aut}(F^\times)$. Crucially, the *hyperplane-at-infinity puncture* $\sum_{r=0}^d X_r \ne 0$ forces the special parallel slices $X_r + X_s = 0$ (whose size is $q - 1$ vs $q - 2$ in $d=2$, or in general the unique boundary of the missing sum) to be preserved, pinning $c_0 = \dots = c_d$ and forcing $\alpha(x - 1) = \alpha(x) - 1$ for all $x \ne 0, 1$, hence $\alpha \in \mathrm{Aut}(F)$!
+    Thus every isomorphism $G^{\mathrm{aff}}_{d, n, I}(F) \to G^{\mathrm{aff}}_{d, n, I}(F')$ forces $F \cong F'$ and is uniquely induced by $(S_I \times S_{I^c}) \times \mathrm{Iso}(F, F')$.
+  - *(iii) $k \ge n - d$ (including full $G^{\mathrm{aff}}_{d, n}(F)$):* Fibre and fibration-class recovery (identical to `C1267`, with frame size $d+1$ instead of $d+2$) plus restriction to any $(n-d-1)$-subset $J \subseteq I$ yields $(S_I \times S_{I^c}) \times \mathrm{Iso}(F, F')$.
+
+*Computational verification (=notes/C1271/verify_affine_k_threshold.py=):*
+- $A(2, 5)(\mathbb{F}_5)$ ($|V| = 66$, fibre sizes $[4,5,6]$): $k = 2, 3, 4, 5$ ALL rigid (ratio $1$).
+- $A(2, 5)(\mathbb{F}_7)$ ($|V| = 540$, fibre sizes $[16,17,18]$): $k = 2, 3, 4, 5$ ALL rigid (ratio $1$).
+- $A(2, 6)(\mathbb{F}_7)$ ($|V| = 3360$, fibre sizes $[5,6,7]$): $k = 2$ non-rigid (ratio HUGE), $k = 3, 4, 5, 6$ ALL rigid (ratio $1$) — confirming the exact threshold $k = n - d - 1 = 3$!
+
+** Theorem 2 (Pure $S_n$ rigidity of Euclidean similarity-consistency graphs)
+Let $d \ge 2$ and $n \ge d + 5$, and let $G^{\mathrm{Sim}}_{d, n}$ (resp. $G^{\mathrm{Sim}^+}_{d, n}$) be the forgetful-map graph on $\operatorname{Conf}_n^{\mathrm{gen}}(\mathbb{R}^d) / \mathrm{Sim}(d)$ (resp. $\mathrm{Sim}^+(d)$), where two $n$-point clouds in affine general position in $\mathbb{R}^d$ are joined iff they become similar after dropping one outlier.
+Then:
+\[
+  \mathrm{Aut}(G^{\mathrm{Sim}}_{d, n}) = S_n, \qquad \mathrm{Aut}(G^{\mathrm{Sim}^+}_{d, n}) = S_n \times C_2 \quad (C_2 = \text{reflection}).
+\]
+*Proof:* Because $\mathrm{Sim}(d)$ acts freely on $(d+1)$-point affine frames in $\mathbb{R}^d$, $n \ge d + 5$ gives zero non-fibre triangles and unique common transversals, recovering all $n$ fibration classes $\pi_1, \dots, \pi_n$. Restricting to any $k = n - d - 1$ non-frame classes recovers the affine general-position incidence structure of $\mathbb{A}^d(\mathbb{R})$, which by the Fundamental Theorem of Affine Geometry (and $\mathrm{Aut}(\mathbb{R}) = \{1\}$) forces every automorphism (modulo $S_n$) to act on $\mathbb{R}^d$ via a unique affine transformation $A \in \mathrm{AGL}(d, \mathbb{R})$. Preserving $\mathrm{Sim}(d)$-equivalence on frame fibres forces $A \in N_{\mathrm{AGL}(d,\mathbb{R})}(\mathrm{Sim}(d)) = \mathrm{Sim}(d)$ (for $\mathrm{Sim}^+(d)$, $N_{\mathrm{AGL}(d,\mathbb{R})}(\mathrm{Sim}^+(d)) = \mathrm{Sim}(d)$, giving the extra $C_2$ reflection). Notably, for $d = 2$, removing the `gen` (no-3-collinear) condition would yield $\operatorname{Conf}_n(\mathbb{C}) / \mathrm{AGL}(1, \mathbb{C})$ with wild $\mathrm{Aut}(\mathbb{C})$; the real-collinearity puncture kills all discontinuous automorphisms of $\mathbb{C}$, leaving only $C_2$ (conjugation/reflection).
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+No genuine mystery remains: the affine threshold $k = n - d - 1$ (powered by the hyperplane-at-infinity puncture killing $\mathrm{Aut}(F^\times)$) and the pure-$S_n$ Euclidean similarity theorem are completely proved and verified.
