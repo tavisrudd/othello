@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1229
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1223 audit notes/C1223/report--clebsch-factorization.org
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 19:17]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 21:47]
+  Note: Audit errors fixed (1c16c5e83), fingerprint refreshed (499488407); mirror synced 7d3e40c via C1241
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -51,10 +55,15 @@ Gate:
 4. If the paper has a standalone mirror under ~/src/math-papers/, propagate per
    notes/export-and-mirror-conventions.md (read it first) or record why not.
 
-* TODO Fix C1223 audit correctness errors in clebsch-factorization
+* DONE Fix C1223 audit correctness errors in clebsch-factorization
 :PROPERTIES:
 :ID: org:01a21ac8-8dc9-7103-92d9-c611f5784c87
 :ADDED: [2026-11-26 Thu 19:14]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 21:47] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence and per-item outcomes are recorded in

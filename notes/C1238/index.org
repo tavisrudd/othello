@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1238
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1228 Lean phase: package imports removed RelativeConicArcs.PassantCodeQ13 names after f6178fcce/71e712ab9/fd68f56f8
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 20:08]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 21:47]
+  Note: lean-certificates migrated (af94be708); builds, axioms clean, verify_evidence PASS; lean-certificates excluded from q13 export by repositories.toml
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -46,10 +50,15 @@ package builds through the guarded path; verify_evidence.py passes in full;
 no statement drift in claim-map rows; mirror sync per
 notes/export-and-mirror-conventions.md or recorded why not.
 
-* TODO Migrate q13-passant-code lean-certificates to TavisRuddFiniteGeom.Papers.Q13PassantCode namespace and repair evidence manifest
+* DONE Migrate q13-passant-code lean-certificates to TavisRuddFiniteGeom.Papers.Q13PassantCode namespace and repair evidence manifest
 :PROPERTIES:
 :ID: org:01a21aee-3e14-7482-a1e8-c9568f83d7ff
 :ADDED: [2026-11-26 Thu 19:55]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 21:47] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
