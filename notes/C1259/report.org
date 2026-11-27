@@ -1,0 +1,58 @@
+#+title: C1259 report — First complete draft of standalone paper: Combinatorial Rigidity of Forgetful-Map Graphs on M_{0,n}(F)
+#+date: 2026-11-27
+#+LANE: continuation
+
+* Summary
+
+Drafted and compiled the self-contained 13-page standalone manuscript:
+- papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex
+- papers/m0n-forgetful-rigidity/Makefile
+- papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.pdf
+
+Structure and theorem spine (per papers/style-guide.md):
+1. *Introduction:* States Theorem 1 (all-n combinatorial rigidity of G_n(F) on
+   M_{0,n}(F) for n >= 5, arbitrary fields F, F') and Theorem 2 (exact k-of-n
+   rigidity threshold: k <= n-3 Sym, k = n-2 Aut(F^x), k = n-1 S_{n-1} x Aut(F),
+   k = n S_n x Aut(F)), with the three-regime table and related-work positioning.
+2. *Algebraic stabilizer (§2):* Self-contained proofs of unique agreement
+   (n >= 5), punctured multiplicativity, compatibility with translation (|F| >= 5),
+   and the inductive partition-preserving stabilizer for all n >= 5, k in {n-1, n}.
+3. *Critical regime n = 5 (§3):* Unconditional field-general proof of the
+   10-clique bound (Theorem 3.1) via double counting (5*11 = 55), Chasles's
+   theorem, the V_4-coset lemma, and char-3 classification, plus sharp 4-point-fibre
+   bounds (7, 7, 6, 5) and the explicit Q(omega) 10-clique; 5-line S_5-symmetric
+   fibration-class recovery (|F| >= 8).
+4. *Linear-space regime n >= 6 (§4):* 3-line proof of zero non-fibre triangles
+   (|F| >= n+1), common-transversal axis recovery (<= 1 diff-class for n >= 7,
+   <= k-2 for n = 6), and proofs of Theorems 1 and 2 for n >= 6.
+5. *Small-order boundary (§5):* Complete finite boundary table for n = 5
+   (q = 5,7,8,9), n = 6 (q = 7,8,9; q = 8 unique exception with 6(J_6-I_6)
+   partition duality on the same 180 fibres), and G_7(F_7) (rigid at q = n),
+   unified by normalizer quotients N_{S_n}(H)/H and piecewise Frobenius on G_5(F_9).
+6. *Adjacency-list recognition (§6):* Deterministic O(|E|*n^2 + q^3) algorithm
+   for G_n(F_q) (n >= 6) with independent O(|E|*n) checker and Sabidussi /
+   Djokovic-Winkler Theta-factorization remark.
+7. *Remarks & open problems (§7):* F = R projective consistency (Aut = S_n),
+   nonlinear projective-configuration codes, Gelfand-MacPherson X(d+1,n)(F)
+   (n >= d+5 triangle-free), division rings, and open problems (q = n Schreier
+   graphs, computation-free G_5(F_13), X(d+1,n)(F) and division rings).
+8. *Appendix A:* Exact verification pointers to C1255–C1258 certificates,
+   nauty trust boundary, literature-audit coverage (MathSciNet uncovered), and
+   AI disclosure.
+
+* Self-audit during drafting
+
+- Caught and tightened one subtlety while writing Theorem 3.1: double counting
+  (5*11 = 55) forces a 4-point fibre for |C| >= 11 (proving |C| <= 10
+  unconditionally for all fields), while the sharper bounds (7, 7, 6, 5) are
+  proved for cliques meeting a fibre in 4 points. Stated both cleanly and kept
+  F_11, F_13 explicitly marked as computationally certified in Theorem 1.
+
+* Next steps (recommended successors, unallocated)
+
+1. Cold journal-style referee read of m0n_forgetful_rigidity.tex (fresh context,
+   gpt-6-astra per AGENTS.md).
+2. Optional 5-line pointer remark in papers/continuation-graph-rigidity/
+   continuation_graph_rigidity.tex sec:remarks.
+3. Optional standalone paper mirror setup under ~/src/math-papers/ once
+   referee-reviewed.
