@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1264
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1263; user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21ed6-63c1-7461-8652-af8aff5153af
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 14:08]
+  Note: Dispatching subagent to set up m0n-forgetful-rigidity export following cubic-stability pattern
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 14:14]
+  Note: Materialized ~/src/math-papers/m0n-forgetful-rigidity (e51c378) from authority 694e1647e; audit=0, verify=OK, 4/4 mirror replays OK
+  User: tavis
+:END:
+#+title: C1264 — Setup papers/m0n-forgetful-rigidity for export to ~/src/math-papers/m0n-forgetful-rigidity following the cubic-stability pattern
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21ed6-63c1-7461-8652-af89d12d4ac7
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+
+Setup papers/m0n-forgetful-rigidity for export to ~/src/math-papers/m0n-forgetful-rigidity following the cubic-stability pattern
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21ed6-63c1-7461-8652-af88c13ea22d
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+
+Allowed paths: =papers/m0n-forgetful-rigidity/=, =papers/repositories.toml=,
+=lean/trust/papers.toml=, =~/src/math-papers/m0n-forgetful-rigidity/=, =notes/C1264/=,
+and =notes/continuation/archive-log.org=.
+Gate: zero audit findings from =export-paper-repos.py audit=, clean =materialize= and
+=verify= on =~/src/math-papers/m0n-forgetful-rigidity=, clean PDF rebuild, and all four
+verification scripts passing =--check= inside the materialized mirror.
+
+* DONE Setup papers/m0n-forgetful-rigidity for export to ~/src/math-papers/m0n-forgetful-rigidity following the cubic-stability pattern
+:PROPERTIES:
+:ID: org:01a21ed6-63c1-7461-8652-af87ac997eb6
+:ADDED: [2026-11-27 Fri 14:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 14:14] \\
+  User: tavis
+:END:
+
+Completed. See =notes/C1264/report.org=.
+- Authority commit: =694e1647eadc04a95aecc5c6f53b98b21279e737=
+- Materialized mirror: =~/src/math-papers/m0n-forgetful-rigidity= (HEAD =e51c378049c2542d3943faec156a5562b3443cd7=, =content_sha256=ed959b4535d6acc26fc5a50381bbaa714e15ae0f383e4c80c865c6cb9c6893db=)
+- Audit: =findings=0=; Verify: =tracked_files=19= OK; Mirror =verification/= replay: 8/8 =SHA256SUMS= OK and 4/4 =--check= scripts OK.

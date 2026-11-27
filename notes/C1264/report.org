@@ -1,0 +1,53 @@
+#+title: C1264 Report — Standalone Export Setup for m0n-forgetful-rigidity
+#+date: 2026-11-27
+
+* Summary
+
+Prepared =papers/m0n-forgetful-rigidity/= for standalone public export and materialized
+=~/src/math-papers/m0n-forgetful-rigidity= via the guarded exporter
+(=papers/scripts/export-paper-repos.py=), matching the =cubic-stabilization-*= pattern.
+
+* Authority Changes
+
+Committed in =/home/tavis/src/othello= at =694e1647eadc04a95aecc5c6f53b98b21279e737=:
+
+- =papers/m0n-forgetful-rigidity/README.md= — external-reviewer-facing scope, trust boundary,
+  verification commands, file list, citation, and CC BY 4.0 license (no internal repository
+  roles, task IDs, or mirror/authority prose).
+- =papers/m0n-forgetful-rigidity/LICENSE= — CC BY 4.0 license (matching
+  =papers/cubic-stabilization-irrationality/LICENSE= and =papers/cubic-stabilization-m1/LICENSE=).
+- =papers/m0n-forgetful-rigidity/.zenodo.json= — Zenodo deposition metadata (=cc-by-4.0=).
+- =papers/m0n-forgetful-rigidity/flake.nix= — standalone Nix development shell (=python3+sympy=,
+  =nauty=, =gnumake=, =texlive= =scheme-small= + =enumitem=).
+- =papers/m0n-forgetful-rigidity/Makefile= — standalone reproducible build (=SOURCE_DATE_EPOCH=),
+  =verify=, =warnings=, =check=, =clean=, =distclean= targets.
+- =papers/m0n-forgetful-rigidity/verification/= — standalone, renamed, cleaned verification
+  scripts and JSON certificates with self-contained imports and regenerated =SHA256SUMS=
+  (zero internal task IDs or =notes/= paths):
+  - =bol_web_census.py= / =bol_web_census.json= (=4b5a4a048f8f7b349256484d6e5f38689074d246921e1369d2d01188e2ebb446=)
+  - =g5_ten_clique_and_boundary.py= / =g5_ten_clique_and_boundary.json= (=9fafb7b6407ce61200ede441b5fc36fbd10543d83976988a645d739b77e38ff5=)
+  - =m0n_boundary_and_hierarchy.py= / =m0n_boundary_and_hierarchy.json= (=651a426d48ba76853de8ccdd71308f8e4c2ebbea6928b4e5249fa544772d9e5f=)
+  - =m0n_recognizer_and_f8.py= / =m0n_recognizer_and_f8.json= (=6b49711682d3e36190e88299943b4fbaf39dbaaad20012763ac9efb841135567=)
+- =papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex= & =m0n_forgetful_rigidity.pdf= —
+  Appendix A updated to reference the =verification/= paths and exact full SHA-256 hashes;
+  rebuilt cleanly (16 pages, 555089 bytes, zero LaTeX warnings, aux/log/out removed).
+- =lean/trust/papers.toml= — registered =m0n_forgetful_rigidity= under lane =continuation=.
+- =papers/repositories.toml= — registered =m0n-forgetful-rigidity= (=active=,
+  =include_release_pdfs = true=, =release_output_policy = "immutable-source"=).
+
+* Exporter & Mirror Verification
+
+- =export-paper-repos.py plan --source-ref HEAD --repository m0n-forgetful-rigidity=:
+  =active mains=1 files=16 bytes=698361 excluded_symlinks=0 reference_findings=0=.
+- =export-paper-repos.py audit --source-ref HEAD --repository m0n-forgetful-rigidity=:
+  =findings=0=.
+- =export-paper-repos.py materialize --source-ref HEAD --repository m0n-forgetful-rigidity --out ~/src/math-papers/m0n-forgetful-rigidity=:
+  =content_sha256=ed959b4535d6acc26fc5a50381bbaa714e15ae0f383e4c80c865c6cb9c6893db=, =files=19=.
+- Initialized Git repository on =main= with =origin= set to
+  =git@github.com:tavisrudd/m0n-forgetful-rigidity.git= (not pushed) and public root commit
+  =e51c378049c2542d3943faec156a5562b3443cd7=.
+- =export-paper-repos.py verify --root ~/src/math-papers/m0n-forgetful-rigidity=:
+  passed (=tracked_files=19=, matching =content_sha256=).
+- Mirror replay inside =~/src/math-papers/m0n-forgetful-rigidity/verification/=:
+  =sha256sum -c SHA256SUMS= (8/8 OK) and all four =--check= scripts passed with identical
+  JSON SHA-256 hashes; mirror worktree is clean.
