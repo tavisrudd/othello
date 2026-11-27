@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1228
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1223 audit notes/C1223/report--q13-passant-code.org
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+:ID: org:01a21ac8-8d92-7661-b83e-c603dc704c93
+:ADDED: [2026-11-26 Thu 19:14]
+:END:
+#+title: C1228 — Fix C1223 audit correctness errors in q13-passant-code
+#+date: 2026-11-26
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21ac8-8d92-7661-b83e-c6029dc81ba5
+:ADDED: [2026-11-26 Thu 19:14]
+:END:
+
+The C1223 audit report notes/C1223/report--q13-passant-code.org flags correctness errors
+in papers/q13-passant-code: missing "induced" on line 414. The full list, with line references, is in that
+report's prose sections and its "(iii) subtle technical gaps, edge cases, and
+precision fixes" section (or the equivalently named section). This card covers
+only those correctness errors and precision gaps; prose polish and math
+upgrades from the same report are out of scope unless a fix needs them.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21ac8-8d92-7661-b83e-c6019ff719a0
+:ADDED: [2026-11-26 Thu 19:14]
+:END:
+
+Allowed paths: papers/q13-passant-code/ and notes/C1228/.
+
+Gate:
+1. Read papers/style-guide.md completely before editing the manuscript.
+2. Independently re-verify each flagged error against the current source before
+   fixing; record each item (confirmed / rejected with reason / corrected) in
+   notes/C1228/report.org. Audit claims are unverified sub-agent output.
+3. Apply minimal fixes for confirmed items; the paper builds cleanly via its
+   own build entry point; any affected Lean or computational claim is
+   rechecked per the repo conventions.
+4. If the paper has a standalone mirror under ~/src/math-papers/, propagate per
+   notes/export-and-mirror-conventions.md (read it first) or record why not.
+
+* TODO Fix C1223 audit correctness errors in q13-passant-code
+:PROPERTIES:
+:ID: org:01a21ac8-8d92-7661-b83e-c60013f91a1e
+:ADDED: [2026-11-26 Thu 19:14]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
