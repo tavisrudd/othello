@@ -91,3 +91,18 @@ Tracked PDF refreshed.
 ~/src/math-papers/arcs-complete-outside-conic exists and has NOT been
 synchronized (Phase 1 forbids mirror writes).  Pending: propagate the .tex
 and PDF per notes/export-and-mirror-conventions.md.
+
+* Lean phase
+Regenerated the label inventory lean/trust/paper-facts/arcs_complete_outside_conic.json
+with the documented generator (no Lake, LaTeX or build involved):
+- =python3 lean/scripts/paper-facts.py extract --paper arcs_complete_outside_conic=
+  (first written to a scratch =--out= directory and diffed, then in place).
+- =python3 lean/scripts/paper-facts.py check --paper arcs_complete_outside_conic=:
+  before, 1 warn (paper-facts-stale); after, 0 error, 0 warn, 0 info.
+Diff: SHA-256 hashes of the main .tex and the PDF, plus the PDF byte count; no
+label, location or Lean-terminal change.  One further field changed: =title=
+became the title-case form "Secant Defects with Prescribed Holes:\\ Arcs, Caps,
+and Matching Designs".  That drift predates this card (commit 0dbe746d7,
+2026-09-12, set the title in title case without refreshing the artifact); the
+extraction simply catches up to the tracked =\title{}=.
+No Lean build needed: thm:asymptotic's statement is unchanged (see Lean impact).
