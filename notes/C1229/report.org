@@ -1,0 +1,120 @@
+#+title: C1229 report: C1223 audit correctness fixes in clebsch-factorization
+#+date: 2026-11-26
+
+* Scope
+:PROPERTIES:
+:ID: org:01a21ade-603d-7593-8bfa-1f54432624a5
+:ADDED: [2026-11-26 Thu 19:38]
+:END:
+
+Phase 1 (manuscript only) of the correctness and precision items flagged in
+notes/C1223/report--clebsch-factorization.org.  Each item was re-checked
+against the current source.  File:line references are to
+papers/clebsch-factorization/clebsch_factorization.tex after the fix.
+
+* Items from "Subtle technical gaps and edge cases to fix"
+:PROPERTIES:
+:ID: org:01a21ade-603d-7593-8bfa-1f5349e919d3
+:ADDED: [2026-11-26 Thu 19:38]
+:END:
+
+1. Missing small-field case (q,K) = (5,D_4) in the proof of
+   lem:uniform-sheet-exclusion, endpoint table (3.2g_0), line 883.
+   CONFIRMED, CORRECTED.  K is a p'-subgroup of PSL_2(5) = A_5; the prime
+   table (3.2f) covers dihedral K only for p >= 7, and (3.2g_0) listed
+   (5,A_4), (7,A_4), (5,D_6) but not (5,D_4) (D_10 contains unipotents, so is
+   excluded already).  For K = V_4 the sheet would have 60/4 = 15 = 3q
+   members, so the case does need closing.  Added the row
+   5 & D_4 & 2+2+2 & each two-point orbit is a pair & S_4.  The existing
+   sentence after the table ("the displayed outer normalizer preserves the
+   unique matching") covers it.
+   Evidence: notes/C1229/small_field_stabilizers.py enumerates PGL_2(q) on
+   P^1(F_q) and all perfect matchings for q = 5, 7.  At q = 5 each Klein
+   four-subgroup V has orbits 2+2+2, exactly one invariant matching (the one
+   pairing each orbit), whose PSL_2(5)-stabilizer has order 12 (A_4), and
+   N_G(V) has order 24, meets the outer coset, and fixes that matching.  So
+   no matching has stabilizer exactly D_4, and q = 5 has no split orbit at
+   all.  Output small_field_stabilizers.out, hashes
+   small_field_stabilizers.sha256.  Replay from the repository root:
+   python3 notes/C1229/small_field_stabilizers.py (expected: "C1229
+   small-field stabilizers: CHECK OK").  No independent replay: the check is
+   a direct enumeration of a 120-element group on 15 matchings, small enough
+   to confirm by hand from the orbit argument above.
+2. Fixed vs transported representatives between (2.2) and (3.4a)/(3.5),
+   lines 286-295, 1179-1186, 1230-1245.  REJECTED as an error.  (3.4a) and
+   (3.5) already justify the det^{-1} twist by the contragredient weight of
+   the Dickson form s^q t - s t^q; no displayed statement is false.  The
+   auditor's two-line reconciliation of fixed and transported
+   representatives is a reader bridge, DEFERRED.
+3. q = 3 ordering in the proof of thm:balanced-orbit-completeness,
+   lines 938-947.  REJECTED as an error: the q > 3 restriction is merely
+   unnecessary, and q = 3 is dismissed explicitly a few lines later.
+   Reordering is exposition, deferred.
+
+* Items from the prose sections that are correctness or precision defects
+:PROPERTIES:
+:ID: org:01a21ade-603d-7593-8bfa-1f52f74425f2
+:ADDED: [2026-11-26 Thu 19:38]
+:END:
+
+4. "one categorical level higher", line 1433.  CONFIRMED (the step passes
+   from degree one to degree two in the coordinate ring, not to a higher
+   categorical level), CORRECTED to "one degree higher".
+5. Front-matter date, line 32: updated to November 2026 per the style guide.
+
+* Items deferred (not correctness defects)
+:PROPERTIES:
+:ID: org:01a21ade-603d-7593-8bfa-1f51a3819941
+:ADDED: [2026-11-26 Thu 19:38]
+:END:
+
+- Reader bridges at lines ~798 (nonsplit dihedral zero-weight line),
+  ~2313 (divided-power weight separation), ~2894 (2-transitivity of
+  PSL_2(11) on 11 points): statements correct; bridges are exposition.
+- Hard-coded \tag numbers, symbol overloading (L, H, D, E, R, M), {\rm ...}
+  macros, \perp_B placement, Appendix G Lean axiom-status sentence,
+  misplaced Gorenstein proof, redundant base-change sentence, proof-mode
+  boilerplate, repeated disclaimers, companion-title slip at line ~2635,
+  abstract glosses, reading-map TikZ, corrective syntax: prose, structure,
+  or metadata, deferred.
+- All "Low-hanging mathematical upgrades" and open questions: out of scope.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a21ade-603d-7593-8bfa-1f50b3a469af
+:ADDED: [2026-11-26 Thu 19:38]
+:END:
+
+- TeX spacing lint: CHECK OK.
+- verification/extract_statement_identity.py --check: CHECK OK after
+  refresh.  Only the whole-source hash and source line numbers changed; no
+  theorem-like statement text changed.
+- nix develop .#manuscript --command python3 verification/check_manuscript_build.py:
+  PASS [47 pages, warning-free]; tracked PDF refreshed with --update.
+- verification/verify_release.py not run: it elaborates the Paper II Lean
+  gates, excluded in Phase 1.
+
+* Lean impact
+:PROPERTIES:
+:ID: org:01a21ade-603d-7593-8bfa-1f4fbc82a80c
+:ADDED: [2026-11-26 Thu 19:38]
+:END:
+
+lem:uniform-sheet-exclusion carries mode "lean" in
+verification/trust_manifest.json through evidence "paper-ii-structural"
+(paper-ii-structural.sha256 gate).  Its recorded boundary says the gate
+proves the finite-root, outer-defect, contraction and endpoint abstractions
+but not the all-field detector lemmas or Faber's tame-subgroup case tree.
+The (5,D_4) row belongs to that human case tree and the statement text is
+unchanged, so no Lean declaration is affected.  Lean gates not re-elaborated
+(Phase 1); the next full verify_release.py run will confirm.
+
+* Mirror pending
+:PROPERTIES:
+:ID: org:01a21ade-603d-7593-8bfa-1f4e2bdd782e
+:ADDED: [2026-11-26 Thu 19:38]
+:END:
+
+~/src/math-papers/clebsch-factorization: not synchronized (Phase 1 excludes
+mirror sync).  Pending files: clebsch_factorization.tex,
+clebsch_factorization.pdf, verification/statement_identity.json.

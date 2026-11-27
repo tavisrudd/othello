@@ -1,0 +1,8 @@
+q=5: G-orbit 10, G+-orbit 10, |Stab_G+| 6, split False
+q=5: G-orbit 5, G+-orbit 5, |Stab_G+| 12, split False
+q=5: every Klein four-subgroup has one invariant matching, with G+-stabilizer A_4 and normalizer S_4 fixing it
+q=7: G-orbit 28, G+-orbit 28, |Stab_G+| 6, split False
+q=7: G-orbit 21, G+-orbit 21, |Stab_G+| 8, split False
+q=7: G-orbit 42, G+-orbit 21, |Stab_G+| 8, split True
+q=7: G-orbit 14, G+-orbit 7, |Stab_G+| 24, split True
+C1229 small-field stabilizers: CHECK OK
