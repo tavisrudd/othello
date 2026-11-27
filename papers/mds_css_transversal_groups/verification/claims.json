@@ -344,11 +344,11 @@
     },
     {
       "label": "cor:prime-power-transversal-group",
-      "statement": "Over every prime power, the fixed-coordinate transversal logical group of the MDS--CSS code is the full preimage in PCliff(q) of a subgroup isomorphic to the additive label group, with kernel the logical Paulis F_q^2.",
+      "statement": "Over every prime power, the fixed-coordinate transversal logical group of the MDS--CSS code is the full preimage in PCliff(q) of the subgroup R pi_j(G^add_C) R, with pi_j the injective projection to an input coordinate and R(x,z)=(x,-z); it is isomorphic to the additive label group, with kernel the logical Paulis F_q^2.",
       "route": "conceptual-with-cited-input",
       "lean_terminals": [],
       "evidence": [],
-      "boundary": "Composition of thm:additive-label-groups with the imported cor:transversal-clifford and lem:pauli-phase-correction for every prime power. No splitting claim for p=2. Lean pending."
+      "boundary": "Composition of thm:additive-label-groups with the imported cor:transversal-clifford and lem:pauli-phase-correction for every prime power. For p=2 the Choi twist R is the identity; no splitting claim for p=2. Lean pending."
     },
     {
       "label": "prop:pencil-hermitian-gale",
@@ -362,7 +362,7 @@
     },
     {
       "label": "prop:pencil-semilinear-intertwiners",
-      "statement": "If K_{C_t}=F_q and D_tau(t) is nonzero for every tau, every additive local-Clifford intertwiner from Psi_t to a permuted Psi_u is semilinear for one field automorphism.",
+      "statement": "If K_{C_t}=F_q and D_tau(t) is nonzero for every tau, every local-Clifford intertwiner from Psi_t to a permuted Psi_u is semilinear for one field automorphism.",
       "route": "conceptual",
       "lean_terminals": [],
       "evidence": [],

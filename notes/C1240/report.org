@@ -14,8 +14,9 @@
 | 4 | land in papers/mds_css_transversal_groups   | LANDED; =make check= clean; evidence replay and release manifest pass; Lean pending                        |
 | 5 | cold-read target list                       | WRITTEN below; cold read not run here (separate referee)                                                  |
 
-Mirror pending after cold read.  Lean pending for every new label.  Paper landing commit:
-=bdf52c826=; cold-read line numbers refer to it.
+Cold read done (=notes/C1240/cold-read-referee.md=, minor revision, no correctness defects);
+every minor item is addressed in "Referee revision" below.  Lean pending for every new label.
+Paper landing commit: =bdf52c826=; cold-read line numbers refer to it.
 
 Expert routing: =notes/2026-07-07-named-expert-personas-context.md= has no routing entry for
 =papers/mds_css_transversal_groups/=, so no dossier was loaded.
@@ -122,6 +123,9 @@ Verdict.
 - Coverage gaps: MathSciNet, Google Scholar and Semantic Scholar were not covered, and the Glynn and
   Hirschfeld–Thas cross-ratio literature was not searched.  The paper states no "to our knowledge"
   sentence for these claims.
+- Revised after the cold read: the Galois-sector expansion itself is Adriaensen–Ball's
+  linearised-polynomial form and is now credited to them; the new part is its application to the
+  whole conductor (noninvertible elements, exact dimension).  See "Referee revision", item 2.
 
 Novelty home: three new rows in =papers/mds_css_transversal_groups/claim-proof-novelty-ledger.md=.
 Surfaces that repeat the verdict: the manuscript (introduction "Prior results" and the
@@ -265,6 +269,97 @@ Specific questions for the referee:
   =prop:pencil-semilinear-intertwiners=.  This is the natural successor.
 - *tt — question:* for p = 2, does the preimage of GU_2(2) in PCliff(4) split (hexacode code
   [[5,1,3]]_4, order 288)?  This is cheap to compute, but it is outside the gate.
+
+* Referee revision
+:PROPERTIES:
+:ID: org:c1240-report-referee-revision
+:END:
+
+Source: =notes/C1240/cold-read-referee.md= (gpt-6-astra, fresh context; minor revision; no
+correctness defects; the p = 2 corollary argument confirmed complete).  Line numbers refer to
+=bdf52c826=.  Paths are relative to =papers/mds_css_transversal_groups/=.
+
+| #  | referee item                              | outcome                                                                                                                                                       |
+|----+-------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1  | 03:275 N_E only for 2≤k≤n−2               | DONE: N_E defined for all 1≤k<n (every k-set is an information set); for k∈{1,n−1} it is all ones, so K_E=F_p is a consequence; redundant proof sentence cut  |
+| 2  | 03:418 "adds … Galois-sector decomposition" | DONE: Adriaensen–Ball's linearised polynomials credited as the Galois-sector expansion; the proposition "applies that expansion to the whole conductor".   |
+|    |                                           | Intro prior-results sentence and novelty-ledger row aligned.  Their Thm 5.7 (read in the cached v1 text) is about additive codes with linear projections; |
+|    |                                           | not cited at the lemma, since it does not state the field-of-definition fact used there                                                                     |
+| 3  | 03:537 polarization uses σ≠1              | DONE: "the trace Tr_{K/K_0} is nonzero because σ≠1" now precedes the anisotropic-vector step, with the polarization identity                                 |
+| 4  | 03:567 "Its kernel"                       | DONE: statement names π_j (projection to input coordinate j) and the subgroup R π_j(G^add_C) R; "the kernel of the logical group's label map"               |
+| 5  | 03:589 "For q prime"                      | DONE: "For q an odd prime" (the prime theorem's hypothesis; q = 2 has no such codes)                                                                         |
+| 6  | 01:106 "smallest Hermitian example"       | DONE: justified in Section 3 after the hexacode example (q≥4; m=2 codes are GRS hence Euclidean; every [6,3,4]_4 code is the hexacode via conic + nucleus)   |
+| 7  | 07:25 "most of them mix Galois sectors"   | DONE: restricted to K_C=F_q, "all but 2(q−1) elements of GU_2(√q)"                                                                                            |
+| 8  | 13:285 count 96                           | DONE: derivation in text (μ=cρ, inverse adjoint ρ-semilinear, 2·48) and replayed (below)                                                                     |
+| 9  | 13:251 "additive local Clifford"          | DONE: "local Clifford" (statement and claims.json row)                                                                                                       |
+| 10 | notation clashes t, s, K                  | DONE: normal-form multiplier t → r (Prop. additive-conductor item 3 and the theorem proof); Choi sign matrix K → R; pencil s=σ(t), τ(t) → t′ (13:149, 13:213) |
+| —  | abstract (Sec. 5, major comment)          | DONE: one sentence on the prime-power label groups and full-preimage transversal group; abstract 202 → 246 words (≤ 250, IEEE limit; no limit in repo)      |
+| —  | p=2 Choi twist (question 1)               | DONE: corollary proof now self-contained in three steps; states that the additive character is real in characteristic 2, so R is the identity               |
+| —  | splitting remark (question 2)             | DONE: odd p splits by the Weil representation; p = 2 need not, so no semidirect product asserted                                                            |
+
+Not taken: Section 5's structural suggestions (promote the prime-power material to its own section;
+split the theorem's K = F_q specialization into a corollary) and the "field of definition"
+literature pointer.  These are optional and not in this revision's scope.
+
+Re-verification of each item.
+- Item 1: for k = 1 the entries are A_{1j}A_{11}/(A_{11}A_{1j}) = 1, and for k = n−1 they are
+  A_{i1}A_{11}/(A_{i1}A_{11}) = 1; the lemma proof's scaling argument covers both cases.
+- Item 3: for Hermitian h, h(u+λv,u+λv) − h(u,u) − N(λ)h(v,v) = Tr_{K/K_0}(λh(v,u)); if h(w,w) = 0
+  everywhere this vanishes for all λ, and Tr_{K/K_0} ≠ 0 (σ ≠ 1) forces h = 0.
+- Item 6: hexacode uniqueness.  Six points of PG(2,4), no three collinear; five lie on a unique
+  conic (which has exactly 5 points), and each of the 5 lines through the sixth point contains at
+  most one conic point, so all are tangents and the sixth point is the nucleus.  Conics are
+  projectively equivalent and the nucleus is determined, so every [6,3,4]_4 code is monomially
+  equivalent to the hexacode.  Diagonal-equivalence type is monomial-invariant.
+- Item 8: adjoint of x ↦ cρ(x) for Tr(xz) is z ↦ ρ^{-1}(cz), which is ρ-semilinear since ρ² = 1;
+  its inverse is ρ-semilinear.  c ∈ F_49^×, ρ ∈ {1, Frob} gives 96 distinct elements by Dedekind
+  independence.
+- Choi twist: Z(b)|x⟩ = χ(Tr(bx))|x⟩ with χ of order p; for p = 2, χ = ±1 is real, so
+  conjugation fixes Z(b) and −b = b.
+
+Replay extension (item 8).  =supplement/evidence/2026-11-26-additive-mds-conductors.py= gains
+=zero_type_label_group=: in the zero type both off-diagonal blocks vanish, so it enumerates the
+X-blocks (7^4 = 2401), solves M_i^T T M'_i = T for the forced Z-block, looks it up among all
+Z-blocks, re-checks the trace-symplectic condition directly, and classifies semilinearity on
+both blocks (asserting that the Z-block's is forced by the X-block's).  At t = 2a+1 ∈ F_49:
+order 2016 = (49−1)(49−7), semilinear 48 + 48 = 96, sector-mixing 1920.  The shortcut is
+asserted equal to the full brute-force enumeration at the F_25 zero-type control (order 24).
+Schema bumped to =mds-css-additive-conductors-v2= (new key =pencil_subfield_point.label_group=).
+Stdlib only, deterministic, about 10 s.
+
+| file (paper supplement)                              | bytes | sha256                                                           |
+|------------------------------------------------------+-------+------------------------------------------------------------------|
+| evidence/2026-11-26-additive-mds-conductors.py       | 31113 | 53f7c3f89166feb0e3bcc02ee863bb748f25180216948a475087454108820fb3 |
+| evidence/2026-11-26-additive-mds-conductors.json     |  9329 | d175f218e83f56ca60df0b77338f116c879cd072efe4f9aa04b129ce9bee9ff0 |
+
+Replay: =(cd papers/mds_css_transversal_groups/supplement && python3 -I
+evidence/2026-11-26-additive-mds-conductors.py --check)=.  =EVIDENCE-MANIFEST.json= and the
+=EVIDENCE.md= row are updated.  The Sage GL_2(7) isomorphism row in =gu2-isomorphism-certificate.json=
+is an independent replay of the order (not of the 96 count).
+
+Other surfaces touched: =.zenodo.json= description (same sentence as the abstract),
+=verification/claims.json= (corollary statement and boundary; intertwiner wording),
+=claim-proof-novelty-ledger.md= (Adriaensen–Ball row), =release/RELEASE-MANIFEST.json=
+(rewritten), tracked PDF rebuilt.  Not touched (foreign, outside allowed paths):
+=papers/summary/README.md= quotes the old abstract and could gain the prime-power sentence.
+
+Validation and commits: see "Revision validation and mirror" below.
+
+* Revision validation and mirror
+:PROPERTIES:
+:ID: org:c1240-report-revision-validation
+:END:
+
+- =make check= (lint, evidence hash verify, xelatex/bibtex, warning grep): exit 0, no warnings;
+  rendered corollary, polarization display and hexacode paragraph inspected in the PDF.
+- =python3 supplement/verify.py --replay=: 19 artifacts verified, 9 bundles replayed, including
+  =PASS additive conductors; 9329 bytes=.
+- =python3 release/verify_release.py=: passes after =--write=; only the public side changed
+  (public tree =b8f6c29b3e540608ce090cfa4c61d91bd30f18be1c967d5cc3343768c391d38f=); formal tree
+  unchanged (=7b0d6cfc797c22482dd9c434f4915a530f5b34d2dd85c9e9e55fa0e658c49549=, 72 artifacts).
+- Annotation layer: this paper has no =formal-annotations.tex= layer; its records are
+  =verification/claims.json=, =theorem-map.md=, =formalization-ledger.md= and the novelty ledger,
+  which were checked for agreement with the revised statements.  No Lean build was run.
 
 * Mystery ledger
 :PROPERTIES:

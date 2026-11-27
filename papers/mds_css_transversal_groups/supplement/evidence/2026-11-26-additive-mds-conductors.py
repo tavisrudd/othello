@@ -21,6 +21,11 @@ mixing.  On the Hermitian branch it evaluates the explicit map of the proof of
 injective homomorphism onto the unitary group of the skew-Hermitian form
 [[0,1],[-1,0]], enumerated directly.
 
+At the subfield point t = 2a+1 of F_49 (zero type, cross-ratio field F_7) it
+enumerates the label group GL_2(7) by solving for the Z-block forced by each
+X-block, and counts its 96 semilinear elements.  The same shortcut is checked
+against the full enumeration at the F_25 zero-type control.
+
 The pencil sweep covers every parameter of the regular non-GRS locus U over
 F_9, F_25, F_27, F_49, F_81, F_121, F_125, F_169.  At each point it records
 the four additive conductor dimensions, the cross-ratio field, and the
@@ -41,7 +46,7 @@ import tempfile
 from pathlib import Path
 
 OUTPUT = Path(__file__).with_suffix(".json")
-SCHEMA = "mds-css-additive-conductors-v1"
+SCHEMA = "mds-css-additive-conductors-v2"
 
 # Monic moduli, coefficients from degree 0 upward.  Irreducibility is checked.
 MODULI = {
@@ -430,6 +435,68 @@ def label_group(F: Field, G: list[list[int]]) -> dict:
             "sector_mixing": mixed}, group
 
 
+def modp_inverse(p: int, A: list[list[int]]) -> list[list[int]] | None:
+    m = len(A)
+    red, piv = modp_rref(p, [list(r) + [int(i == j) for j in range(m)] for i, r in enumerate(A)])
+    if piv[:m] != list(range(m)):
+        return None
+    return [r[m:] for r in red]
+
+
+def zero_type_label_group(F: Field, G: list[list[int]]) -> dict:
+    """Zero type: both off-diagonal blocks vanish, so a label map is a pair of
+    diagonal blocks (M_i, M'_i) with M_i^T T M'_i = T at every site.  For each
+    X-block the Z-block is forced; it is looked up among all Z-blocks of the
+    algebra.  Avoids enumerating the product of the two block spaces."""
+    p, e, n = F.p, F.e, len(G[0])
+    Gd = dual(F, G)
+    assert not additive_conductor(F, Gd, G) and not additive_conductor(F, G, Gd), "not zero type"
+    Xb, Zb = additive_conductor(F, G, G), additive_conductor(F, Gd, Gd)
+    key = lambda blk: tuple(tuple(map(tuple, M)) for M in blk)
+    zs = {}
+    for c in itertools.product(range(p), repeat=len(Zb)):
+        blk = combine(p, Zb, c)
+        zs[key(blk)] = blk
+    mx = F.mulmat(F.a)
+    mt = [F.mulmat(F.frob(F.a, r)) for r in range(e)]
+    Om = [[0] * (2 * e) for _ in range(2 * e)]
+    for r in range(e):
+        for s in range(e):
+            Om[r][e + s] = F.T[r][s]
+            Om[e + r][s] = (-F.T[r][s]) % p
+    order, mixed, by_tau, site0 = 0, 0, [0] * e, set()
+    for c in itertools.product(range(p), repeat=len(Xb)):
+        xb = combine(p, Xb, c)
+        need = []
+        for M in xb:
+            inv = modp_inverse(p, matmul(p, transpose(M), F.T))
+            if inv is None:
+                break
+            need.append(matmul(p, inv, F.T))
+        if len(need) != n or key(need) not in zs:
+            continue
+        zb = zs[key(need)]
+        for M, Mp in zip(xb, zb):  # direct check of the trace-symplectic condition
+            g = [[0] * (2 * e) for _ in range(2 * e)]
+            for r in range(e):
+                for s in range(e):
+                    g[r][s], g[e + r][e + s] = M[r][s], Mp[r][s]
+            assert matmul(p, matmul(p, transpose(g), Om), g) == Om
+        order += 1
+        site0.add((key(xb[:1]), key(zb[:1])))
+        hits = [r for r in range(e)
+                if all(matmul(p, M, mx) == matmul(p, mt[r], M) for M in xb + zb)]
+        xhits = [r for r in range(e)
+                 if all(matmul(p, M, mx) == matmul(p, mt[r], M) for M in xb)]
+        assert hits == xhits, "Z-block semilinearity is not forced by the X-block"
+        for r in hits:
+            by_tau[r] += 1
+        mixed += 0 if hits else 1
+    assert len(site0) == order, "projection to one site is not injective"
+    return {"block_dims_Fp": [len(Xb), 0, 0, len(Zb)], "order": order,
+            "semilinear_by_frob_power": by_tau, "sector_mixing": mixed}
+
+
 def unitary_model(F: Field, G: list[list[int]], group: list) -> dict:
     """Hermitian branch with cross-ratio field F_q: check the explicit
     isomorphism g -> [[a, b], [s(c), s(d)]] onto U([[0,1],[-1,0]])."""
@@ -641,6 +708,7 @@ def label_groups() -> list[dict]:
     t = F25.mul[2][F25.a]
     C = dual(F25, pencil_H(F25, t))
     rec, _ = label_group(F25, C)
+    assert zero_type_label_group(F25, C) == rec  # cross-check of the zero-type shortcut
     rec.update(name="pencil t=%s" % F25.name(t), branch="zero", q=25)
     assert rec["order"] == 24
     out.append(rec)
@@ -666,6 +734,12 @@ def subfield_point() -> dict:
            "dim_Fp_C_to_Cperp": len(additive_conductor(F, C, Cp))}
     assert rec["degree_t"] == 2 and rec["E_frob_zero"] and rec["cross_ratio_degree"] == 1
     assert rec["D_zero_frob_powers"] == [] and rec["dim_Fp_C_to_C"] == 4 and rec["dim_Fp_C_to_Cperp"] == 0
+    # Zero type with K = F_7, d = 2: the label group is GL_2(7), and its semilinear
+    # elements are those whose X-block is c*tau, c in F_49^x, tau in {1, Frob}.
+    grp = zero_type_label_group(F, C)
+    assert grp["order"] == (49 - 1) * (49 - 7)
+    assert grp["semilinear_by_frob_power"] == [48, 48] and grp["sector_mixing"] == 2016 - 96
+    rec["label_group"] = grp
     return rec
 
 

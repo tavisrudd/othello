@@ -29,14 +29,14 @@
         "sha256": "49f98d78f6f6f0cdfb8c76f388398efa07f00419f29bdd6940d904ff2cb85a85"
       },
       {
-        "bytes": 4958,
+        "bytes": 5261,
         "path": "main.tex",
-        "sha256": "64c0e8e034567c92894393b919c1ee69927f13d5b81fa24e0d3ccb3a1131d631"
+        "sha256": "99401da8f8bc8c9f6d9796c82359b65292cd1f35631f6ea0328849b489b7200c"
       },
       {
-        "bytes": 289688,
+        "bytes": 294928,
         "path": "mds-css-transversal-groups.pdf",
-        "sha256": "1956388b960927c4930c2fe2994a947ee78ef4b95f9f4ef59e9509ad5af87b13"
+        "sha256": "64c53cb29b5c1db313435572a0cb741ffa19d6d078ae55438d490214bade69f3"
       },
       {
         "bytes": 23769,
@@ -49,9 +49,9 @@
         "sha256": "de5c0d284eb673d72d003b894eee13306d294415c9e236203bef7cb9fc8eb76a"
       },
       {
-        "bytes": 13162,
+        "bytes": 13347,
         "path": "sections/01-introduction.tex",
-        "sha256": "ca1b537e00221de66382998426bb09037f0c629ded2664c0303f98713d6f3687"
+        "sha256": "e4cb4d4c8eb6420f52c70dd0fe96763269df2cd69b5526cd02024172ba80594f"
       },
       {
         "bytes": 7535,
@@ -59,9 +59,9 @@
         "sha256": "134e64980c72dc9101cc00798d3d8148d1475dcffe4881de51405e3f2af679f9"
       },
       {
-        "bytes": 28804,
+        "bytes": 30574,
         "path": "sections/03-diagonal-isoduality.tex",
-        "sha256": "d781d7bcac64d9044e588cbb70f4d566771167c3aef4b34e8da38c2f4fbb061c"
+        "sha256": "fb044d93b9996fed1ebb2e2fbbd6b31975e201395feea7788f01af74b74bfd3b"
       },
       {
         "bytes": 5702,
@@ -79,9 +79,9 @@
         "sha256": "6f1b295cf81e9623c989f2cebdb3eb8a777ee0f2ea4c710748dfa5165a6dd678"
       },
       {
-        "bytes": 2291,
+        "bytes": 2348,
         "path": "sections/07-conclusion.tex",
-        "sha256": "da2b74dcf4a3e42da772715bd635f3815fca199baa63a8ea44c5e4d98ef68684"
+        "sha256": "faaef0fe8d9302d341088680bf2d708f539aa8665128d46cd1c218061aa13bde"
       },
       {
         "bytes": 8014,
@@ -114,12 +114,12 @@
         "sha256": "94e73d404623d5f590b760673cd29c7898d8449db0d1b6111f6e99c7d657ffc1"
       },
       {
-        "bytes": 13327,
+        "bytes": 13732,
         "path": "sections/13-pencil-calculations.tex",
-        "sha256": "cd8c858782b793f43bd5e292d4c0ee030839564f3c253ea4f8bf1e6970e72b93"
+        "sha256": "bfca52c1fa2a1d61279934f7c56aa7e9fbf14ddd40192b024ceb638daa22d679"
       }
     ],
-    "tree_sha256": "ff203a70bc301f6372050ad83c78e303c4e3e442133afada75c5c59de98c2e71"
+    "tree_sha256": "b8f6c29b3e540608ce090cfa4c61d91bd30f18be1c967d5cc3343768c391d38f"
   },
   "formal_companion": {
     "artifacts": [
