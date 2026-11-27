@@ -33,8 +33,21 @@ assemble and independently review upgraded reconstruction manuscript, exact boun
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-Review the lane handoff and any linked dated reports for detailed allowed paths,
-prerequisites, and acceptance gates before starting or closing this card.
+Allowed paths (lane handoff): papers/continuation-graph-rigidity/,
+notes/C1110/, notes/handoffs/2026-07-17-continuation-paper.md, and the
+standalone mirror ~/src/math-papers/continuation-graph-rigidity (forward
+commits only; no push, GitHub or DOI action).
+
+Final pass (2026-11-27, after C1245 revised the lemmas, added
+rem:arbitrary-fields, lem:local-trace and O(n^2) recognition):
+1. Fresh-context gpt-6-astra journal-style referee read of the current
+   manuscript and artifact: notes/C1110/2026-11-27-cold-referee.md.
+2. Triage every finding; fix local defects per papers/style-guide.md;
+   make check, deterministic PDF, reviewed claim digests; mirror synced and
+   validated.
+3. Close when no theorem-level defect remains open. The remaining release
+   gates are named, not waived: qualified external subject review (author),
+   C271 citation diligence, C273 Lean library.
 
 * STARTED assemble and independently review upgraded reconstruction manuscript, exact boundary…
 :PROPERTIES:
@@ -42,5 +55,6 @@ prerequisites, and acceptance gates before starting or closing this card.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-Continue work according to the Context and lane handoff above; refine this
-task outline as needed.
+Run the final-pass steps in Scope and gate. Earlier C1110 rounds (cold
+referee, layering, exceptional groups, scope corrections) are recorded in the
+lane handoff.
