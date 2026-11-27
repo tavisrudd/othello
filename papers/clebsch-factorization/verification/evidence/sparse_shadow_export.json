@@ -77,7 +77,7 @@
       "gate": {
         "enabled": true,
         "reason": "paper-owned sparse-shadow export frozen",
-        "required_export": "papers/clebsch-factorization/verification/evidence/sparse_shadow_export.json"
+        "required_export": "verification/evidence/sparse_shadow_export.json"
       },
       "matching_count": 22,
       "minimality_collisions": [
@@ -121,7 +121,7 @@
       },
       "recovered_carrier": "the 22 H3 matching configurations on P1(F11)",
       "source": {
-        "artifact": "papers/clebsch-factorization/verification/evidence/profile_incidence.json",
+        "artifact": "verification/evidence/profile_incidence.json",
         "paper": "II",
         "sha256": "58a81d66c5248f116c3ddd99a33da811c05b5b10c66b4d695f5656b78b977f57",
         "theorem": "quadratic trade, carrier gate, and cubic orientation"

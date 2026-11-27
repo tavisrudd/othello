@@ -14,7 +14,7 @@ import verify_pair_reconstruction as pair_reconstruction
 
 
 EXPORT_SCHEMA = "sparse-shadow/v1"
-REQUIRED_EXPORT = "papers/q13-passant-code/verification/sparse_shadow_export.json"
+REQUIRED_EXPORT = "verification/sparse_shadow_export.json"
 PAIR_CERTIFICATE = Path(__file__).with_name("pair_reconstruction.json")
 PGL_GENERATORS = (
     (1, 1, 0, 1),
@@ -88,7 +88,7 @@ def compute() -> dict[str, object]:
                 "source": {
                     "paper": "IV",
                     "theorem": "exact arity-two minimum-word reconstruction",
-                    "artifact": "papers/q13-passant-code/verification/pair_reconstruction.json",
+                    "artifact": "verification/pair_reconstruction.json",
                     "sha256": source_sha256,
                 },
                 "field": {

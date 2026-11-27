@@ -262,13 +262,13 @@
       "gate": {
         "enabled": true,
         "reason": "paper-owned sparse-shadow export frozen",
-        "required_export": "papers/q13-passant-code/verification/sparse_shadow_export.json"
+        "required_export": "verification/sparse_shadow_export.json"
       },
       "minimality_collisions": [],
       "minimum_support_count": 364,
       "recovered_carrier": "PG(2,13), conic, and polarity",
       "source": {
-        "artifact": "papers/q13-passant-code/verification/pair_reconstruction.json",
+        "artifact": "verification/pair_reconstruction.json",
         "paper": "IV",
         "sha256": "cb9c1da169cef5f23402bb87d28d4f5885ddecb9ae7d92f784803a2d9d8d0ae6",
         "theorem": "exact arity-two minimum-word reconstruction"

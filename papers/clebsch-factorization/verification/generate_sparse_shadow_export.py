@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE / "evidence"
 PROFILE_PATH = EVIDENCE / "profile_incidence.json"
 MATCHING_PATH = EVIDENCE / "matching_module.py"
-REQUIRED_EXPORT = "papers/clebsch-factorization/verification/evidence/sparse_shadow_export.json"
+REQUIRED_EXPORT = "verification/evidence/sparse_shadow_export.json"
 
 
 def load_module(name: str, path: Path):
@@ -110,7 +110,7 @@ def compute() -> dict[str, object]:
                 "source": {
                     "paper": "II",
                     "theorem": "quadratic trade, carrier gate, and cubic orientation",
-                    "artifact": "papers/clebsch-factorization/verification/evidence/profile_incidence.json",
+                    "artifact": "verification/evidence/profile_incidence.json",
                     "sha256": hashlib.sha256(PROFILE_PATH.read_bytes()).hexdigest(),
                 },
                 "field": {

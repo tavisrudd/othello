@@ -838,8 +838,7 @@ fn validate_paper_ii(value: &GatedPaperIi) -> Result<usize, ShadowError> {
     }
     if value.source.paper != "II"
         || value.source.theorem != "quadratic trade, carrier gate, and cubic orientation"
-        || value.source.artifact
-            != "papers/clebsch-factorization/verification/evidence/profile_incidence.json"
+        || value.source.artifact != "verification/evidence/profile_incidence.json"
         || value.source.sha256 != "58a81d66c5248f116c3ddd99a33da811c05b5b10c66b4d695f5656b78b977f57"
         || value.field.characteristic != 11
         || value.field.degree != 1
@@ -955,8 +954,7 @@ fn validate_paper_v(value: &crate::GatedPaperV) -> Result<usize, ShadowError> {
     }
     if value.source.paper != "V"
         || value.source.theorem != "carrier recovery and exact marked return"
-        || value.source.artifact
-            != "papers/chordal-conference-reconstruction/verification/evidence/conference_node_completeness.json"
+        || value.source.artifact != "verification/evidence/conference_node_completeness.json"
         || value.source.sha256 != "2d3621207f01f0243d50b0a22d24d13add9f1e56c6a7a08129fb23f5376bcf4e"
         || !matches!(value.base_field, crate::BaseFieldSpec::Rational)
         || value.verification_field.characteristic != 11
@@ -1147,7 +1145,7 @@ fn validate_paper_iv(value: &GatedPaperIv) -> Result<usize, ShadowError> {
     }
     if value.source.paper != "IV"
         || value.source.theorem != "exact arity-two minimum-word reconstruction"
-        || value.source.artifact != "papers/q13-passant-code/verification/pair_reconstruction.json"
+        || value.source.artifact != "verification/pair_reconstruction.json"
         || value.source.sha256 != "cb9c1da169cef5f23402bb87d28d4f5885ddecb9ae7d92f784803a2d9d8d0ae6"
     {
         return Err(ShadowError::Invalid(

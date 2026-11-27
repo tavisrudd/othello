@@ -16,10 +16,7 @@ EVIDENCE = HERE / "evidence"
 NODE_PATH = EVIDENCE / "conference_node_completeness.json"
 DET_PATH = EVIDENCE / "determinantal_presentation.json"
 AXIS_PATH = EVIDENCE / "paper_ii_chordal_axis.json"
-REQUIRED_EXPORT = (
-    "papers/chordal-conference-reconstruction/verification/evidence/"
-    "sparse_shadow_export.json"
-)
+REQUIRED_EXPORT = "verification/evidence/sparse_shadow_export.json"
 
 
 def compose(left: tuple[int, ...], right: tuple[int, ...]) -> tuple[int, ...]:
@@ -104,7 +101,7 @@ def compute() -> dict[str, object]:
                 "source": {
                     "paper": "V",
                     "theorem": "carrier recovery and exact marked return",
-                    "artifact": "papers/chordal-conference-reconstruction/verification/evidence/conference_node_completeness.json",
+                    "artifact": "verification/evidence/conference_node_completeness.json",
                     "sha256": hashlib.sha256(NODE_PATH.read_bytes()).hexdigest(),
                 },
                 "base_field": {"kind": "rational"},

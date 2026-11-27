@@ -224,14 +224,14 @@
     },
     {
       "paper_iv_path": "verification/generate_sparse_shadow_export.py",
-      "bytes": 4907,
-      "sha256": "0ae6a5694c0d4dc5f36e356b13e98e70ab385b44bf6d4e655a2dab4074c9aaf7",
+      "bytes": 4859,
+      "sha256": "2c7bca5b33b4a260f9ea8869babece2954e9d31a19d33ea731f45ba1b3f6c263",
       "role": "deterministic generator and byte-for-byte checker for the complete weighted-pair section and a three-generator PGL(2,13) coordinate action"
     },
     {
       "paper_iv_path": "verification/sparse_shadow_export.json",
-      "bytes": 287045,
-      "sha256": "dbccc767a9054ac17253f55347efe9917d53d40eb8ab398b5b1123881b021aa2",
+      "bytes": 286997,
+      "sha256": "dc6134d95673be20ea5dc452883bedb10d23ca922bafcf158d61470e5b987d77",
       "role": "paper-owned sparse-shadow export of all 3003 pair concurrences and the generating coordinate action"
     }
   ],

@@ -395,7 +395,7 @@
       "gate": {
         "enabled": true,
         "reason": "paper-owned sparse-shadow export frozen",
-        "required_export": "papers/chordal-conference-reconstruction/verification/evidence/sparse_shadow_export.json"
+        "required_export": "verification/evidence/sparse_shadow_export.json"
       },
       "minimality_collisions": [],
       "odd_calibration": {
@@ -525,7 +525,7 @@
       },
       "selected_chordal_line": 0,
       "source": {
-        "artifact": "papers/chordal-conference-reconstruction/verification/evidence/conference_node_completeness.json",
+        "artifact": "verification/evidence/conference_node_completeness.json",
         "paper": "V",
         "sha256": "2d3621207f01f0243d50b0a22d24d13add9f1e56c6a7a08129fb23f5376bcf4e",
         "theorem": "carrier recovery and exact marked return"
