@@ -2,6 +2,10 @@
 #+date: 2026-11-26
 
 * Scope
+:PROPERTIES:
+:ID: org:01a21af7-7c0b-76e7-adf9-5e44223094bd
+:ADDED: [2026-11-26 Thu 20:05]
+:END:
 Phase 1 (manuscript only) of the correctness errors and precision gaps in
 notes/C1223/report--arcs-complete-outside-conic.org: the localized bugs at
 audit L1258, L1320, L1637, the reading map, and the "(iii) subtle technical
@@ -11,6 +15,10 @@ restatement of =thm:asymptotic=), no restructuring.  Line numbers below are
 in the edited arcs_complete_outside_conic.tex.
 
 * Items
+:PROPERTIES:
+:ID: org:01a21af7-7c0b-76e7-adf9-5e43e33ab7ca
+:ADDED: [2026-11-26 Thu 20:05]
+:END:
 1. Audit L1258 "needs far fewer than q+1 exempt points to be disturbed" —
    CONFIRMED, CORRECTED.  The next clause says the hole count must reach
    q^{3/2} (=thm:large-holes= scale), so the sentence was inverted.  Now
@@ -68,12 +76,20 @@ Checked but not changed:
 - Front-matter date updated September → November 2026 (line 38).
 
 * Build
+:PROPERTIES:
+:ID: org:01a21af7-7c0b-76e7-adf9-5e427973d4a2
+:ADDED: [2026-11-26 Thu 20:05]
+:END:
 =nix develop .#manuscript --command python3 verification/check_manuscript_build.py --update=
 (README entry point; deterministic build, rejects any TeX warning and a
 page-count change): exit 0, "UPDATED [259058 bytes]", warning-free.
 Tracked PDF refreshed.
 
 * Lean impact
+:PROPERTIES:
+:ID: org:01a21af7-7c0b-76e7-adf9-5e416c8a0940
+:ADDED: [2026-11-26 Thu 20:05]
+:END:
 - =thm:asymptotic= (=eq:asymptotic-lower=, =eq:liminf=) corresponds to
   RelativeConicArcs.Conic.rhoC_explicit_additive_lower_bound (gate
   Gates/ArcsCompleteOutsideConic.lean) and
@@ -88,11 +104,19 @@ Tracked PDF refreshed.
   Lean generators; path outside card allowlist).
 
 * Mirror pending
+:PROPERTIES:
+:ID: org:01a21af7-7c0b-76e7-adf9-5e4055ee84d0
+:ADDED: [2026-11-26 Thu 20:05]
+:END:
 ~/src/math-papers/arcs-complete-outside-conic exists and has NOT been
 synchronized (Phase 1 forbids mirror writes).  Pending: propagate the .tex
 and PDF per notes/export-and-mirror-conventions.md.
 
 * Lean phase
+:PROPERTIES:
+:ID: org:01a21af7-7c0b-76e7-adf9-5e3fae3ee63a
+:ADDED: [2026-11-26 Thu 20:05]
+:END:
 Regenerated the label inventory lean/trust/paper-facts/arcs_complete_outside_conic.json
 with the documented generator (no Lake, LaTeX or build involved):
 - =python3 lean/scripts/paper-facts.py extract --paper arcs_complete_outside_conic=
@@ -106,3 +130,27 @@ and Matching Designs".  That drift predates this card (commit 0dbe746d7,
 2026-09-12, set the title in title case without refreshing the artifact); the
 extraction simply catches up to the tracked =\title{}=.
 No Lean build needed: thm:asymptotic's statement is unchanged (see Lean impact).
+
+* Mirror sync
+:PROPERTIES:
+:ID: org:01a21af7-7c0b-76e7-adf9-5e3ef65711df
+:ADDED: [2026-11-26 Thu 20:05]
+:END:
+Synchronized ~/src/math-papers/arcs-complete-outside-conic from monorepo HEAD
+55746da80 with =python3 papers/scripts/export-paper-repos.py sync
+--source-ref HEAD --repository arcs-complete-outside-conic --root
+~/src/math-papers/arcs-complete-outside-conic= (audit findings=0; 4 files
+changed; content_sha256
+efa691c40f6d9170102791ebb9ecdec5258b73d3b2b11d4f445ad05d48021f5c).
+Mirror commit: 7ab6c2e (ordinary forward commit on main, not pushed).
+Validation in the mirror:
+- =nix develop .#manuscript --command python3
+  verification/check_manuscript_build.py=: PASS [37 pages, warning-free]
+  (tracked PDF equals the deterministic rebuild).
+- =nix develop .#manuscript --command python3 verify_relative_conic_arcs.py=:
+  exit 0 (q=9, 11, 16 witnesses).
+- Not replayed: check_match10_rank_three.py (needs Singular) and the q=16
+  pattern checker (needs the certificate-package checkout); the synced change
+  is manuscript-only and touches neither certificate.
+- =export-paper-repos.py verify=: verified, same content_sha256,
+  tracked_files=27; mirror worktree clean.
