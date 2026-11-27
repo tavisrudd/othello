@@ -1,0 +1,135 @@
+#+title: C1227 report: C1223 audit correctness fixes in chordal-conference-reconstruction
+#+date: 2026-11-26
+
+* Scope
+:PROPERTIES:
+:ID: org:01a21ad8-0515-7282-9049-4375e21529a3
+:ADDED: [2026-11-26 Thu 19:31]
+:END:
+
+Phase 1 (manuscript only) of the correctness and precision items flagged in
+notes/C1223/report--chordal-conference-reconstruction.org.  Each item was
+re-checked against the current source.  All file:line references are to
+papers/chordal-conference-reconstruction/chordal_conference_reconstruction.tex
+after the fix.  Prose polish, reordering, and math upgrades are out of scope.
+
+* Items from "Subtle technical gaps, bugs, and edge cases"
+:PROPERTIES:
+:ID: org:01a21ad8-0515-7282-9049-4374db47e2f4
+:ADDED: [2026-11-26 Thu 19:31]
+:END:
+
+1. Sign in the conference-class morphism condition, line 917.
+   CONFIRMED, CORRECTED.  The frame condition makes P_tau^{-1}F scalar and the
+   metric makes it +-1, so F = eps P_tau.  The triangle cubic transforms as
+   (P_tau)_# c_B = c_{P_tau B P_tau^{-1}}, hence F_# c_B = c_{eps P B P^{-1}}.
+   Since Definition def:three-groupoids(c) couples c with [B] ([-B] carries
+   -c), the old condition [P_tau B P_tau^{-1}] = [B'] excluded every
+   morphism with eps = -1, e.g. (1,-I): h -> -h in C_ch, so the functors of
+   prop:strict-rigidity were not defined on such morphisms.  Now
+   [eps P_tau B P_tau^{-1}] = [B'] with eps defined by F = eps P_tau.
+   With this, uq = (tau, -P_tau) for odd tau preserves [B], as the text
+   around line 1016 asserts.
+2. "either coefficient-normalized conference generator" in
+   prop:outer-pencil-action, lines 769-771 and 803-805.
+   CONFIRMED, CORRECTED.  The proof uses [x_0^2x_1]c_B = 1, which holds for
+   only one of +-c_B; for the other the matrix entry and (q_Pi-1)h become -8.
+   The statement now fixes c_B by [x_0^2x_1]c_B = 1 in the order M, and the
+   proof cites that choice.  Downstream uses (lines 188, 850, the c =
+   8^{-1}(q_Pi-1)h in prop:strict-rigidity) are unaffected: they already
+   select c from h.
+3. "involutive permutation" vs the 4-cycle (3 4 5 6), lines 755 and 788-789.
+   CONFIRMED, CORRECTED.  "involutive" dropped: tau^2 lies in G, which acts
+   trivially on Pi, so every element of the outer coset induces q_Pi.  The
+   proof now states (3 4 5 6) lies in N_{S(Omega_0)}(G) \ G.  Membership was
+   checked against verification/evidence/paper_ii_chordal_axis.json
+   (outer_normalizer_pencil_action.outer_axis_permutation = [0,1,3,4,5,2],
+   0-based, i.e. the 1-based cycle (3 4 5 6), chosen by the checker from
+   the computed normalizer minus G).
+4. Undefined scheme structure of the "chordal-member subscheme" in
+   lem:two-chordal-lines, lines 816-819.
+   CONFIRMED (precision gap), CORRECTED minimally: the lemma now defines it as
+   the scheme-theoretic intersection of P(Pi) with the PGL(A_0)-orbit of the
+   secant cubic of a rational normal quartic.  The existing reducedness proof
+   (first-order deformations within the orbit) is consistent with this
+   structure and is unchanged.  The auditor's alternative 2-line Schur proof
+   is a math upgrade, not applied.
+
+* Items from the prose sections that are correctness or precision defects
+:PROPERTIES:
+:ID: org:01a21ad8-0515-7282-9049-437371d1ecae
+:ADDED: [2026-11-26 Thu 19:31]
+:END:
+
+5. Orphan symbol \widehat X_M, line 652.  CONFIRMED, CORRECTED to
+   S(Omega_0) (the recovered six-set of lem:conference-pair).
+6. Undefined \mathfrak m_{III} in the cor:source-by-source-return table,
+   line 1112.  CONFIRMED (undefined symbol plus a programme ordinal in the
+   body), CORRECTED to "its marking datum \mathfrak m" (the row already cites
+   RuddPassages2026).
+7. "the nontrivial outer permutation", lines 118-119.  CONFIRMED (the outer
+   coset has many elements), CORRECTED to "any permutation of this six-set
+   in the nontrivial outer coset".
+8. Front-matter date, line 45: updated to November 2026 per the style guide.
+
+* Items rejected or deferred
+:PROPERTIES:
+:ID: org:01a21ad8-0515-7282-9049-4372b14d7457
+:ADDED: [2026-11-26 Thu 19:31]
+:END:
+
+- lambda_3 constant bridge, lines 702-706: REJECTED as an error.  With
+  m(xy) = sum over w not in {x,y} of sigma(xyw), the sum over w outside t of
+  alpha+beta+gamma is sigma(t) sum_p m(p) - 3, which cancels the constant 3;
+  the displayed formula is correct.  Adding the bridge line is exposition,
+  deferred.
+- Transitivity clause (prop:special-orbit), presentation of A_5
+  (prop:extension-line), forward-claimed formula (prop:commutator-heart),
+  misplaced closing sentence, proof fused into prop:nodes-mod-eleven:
+  reader bridges and structure, deferred.
+- Cartesian square in thm:global-negation-frobenius: REJECTED as an error.
+  The square is correct; it is vacuous because the bottom nodes are
+  singletons.  Rephrasing is exposition, deferred.
+- Node-count trust mismatch: REJECTED.  rmk:node-count-complete states that
+  exactness is delegated to conference_node_completeness.py and that nothing
+  below uses it; sec:verification names that checker as certifying the node
+  count.  The trust boundary is disclosed.
+- Pol undefined (lines 450, 1131-1133): CONFIRMED gap, DEFERRED.  The pivot
+  scalar 3 depends on the symmetrization convention, which must be read off
+  the checker before a definition is written; a wrong one-line definition
+  would be worse than none.  Owning follow-up: a precision pass on this paper.
+- Notation collisions (L, h, M, B, indexing), "actual cubic" gloss, H_3 and
+  reduced-pivot glosses, corrective syntax, filler, convention-switch note,
+  abstract and conclusion rewrites: prose, deferred.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a21ad8-0515-7282-9049-4371e6fd597e
+:ADDED: [2026-11-26 Thu 19:31]
+:END:
+
+make check (evidence, lint, manuscript, warnings): exit 0.  Evidence:
+CHECK OK (NO_MATCH), CHECK OK (EXACTLY_SIX_REDUCED_NODES), CHECK OK
+(DETERMINANTAL_PRESENTATION_CONFIRMED), sparse-shadow export check OK; TeX
+spacing lint OK; no Overfull/Underfull/LaTeX warnings in the log.
+
+* Lean impact
+:PROPERTIES:
+:ID: org:01a21ad8-0515-7282-9049-4370eaa0637b
+:ADDED: [2026-11-26 Thu 19:31]
+:END:
+
+None.  The paper has no formal companion or annotation layer (no
+FORMAL_COMPANION.json, claim map, or Lean declarations referenced); the fixed
+statements (def of metric normalizer morphisms, prop:outer-pencil-action,
+lem:two-chordal-lines) have no Lean counterpart.
+
+* Mirror pending
+:PROPERTIES:
+:ID: org:01a21ad8-0515-7282-9049-436f9dc90300
+:ADDED: [2026-11-26 Thu 19:31]
+:END:
+
+~/src/math-papers/chordal-conference-reconstruction: not synchronized (Phase 1
+excludes mirror sync).  Pending files: chordal_conference_reconstruction.tex
+and chordal_conference_reconstruction.pdf.
