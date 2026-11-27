@@ -247,3 +247,20 @@ Validation: make check and make tit-check exit 0 (TIT 35 pages);
 check_annotations "verified 54"; check_abstract 191/200;
 package_evidence_bundle.py --check 96 artifacts; make supplement-check exit 0
 in full (the stale software manifest was fixed by C1243, 092bf5d3b).
+
+* Mirror sync (done)
+
+export-paper-repos.py audit --source-ref HEAD (21d23364d): findings=0.  sync
+into ~/src/math-papers/high-weight-grs-cosets (clean, main = origin/main =
+8088bbf; no tracked path removed, the bundle was never in the mirror):
+changed=33, content_sha256 d35fab3b582658b5359bc0c652e827171484d22305d349ad4dfb5b8849768df1.
+Committed as one ordinary forward commit c2eddb0 ("paper: binary-carrier
+closure and referee revision"; release-note wording, no task IDs), carrying
+657d4f945, 428503f4c, d04c8e481, C1243 092bf5d3b and 21d23364d.  Not pushed.
+
+Validation in the mirror: make check, make tit-check (35 pages), make
+supplement-check exit 0 (54 annotations, 24 software artifacts, 96 evidence
+artifacts); tracked PDFs byte-identical after the rebuild; Certificate BC
+replay CHECK OK faf0aa24... and SHA256SUMS OK; export-paper-repos.py verify:
+tracked_files=170, content_sha256 equal to the sync value.  Not run: the cargo
+software-check targets of release-check.
