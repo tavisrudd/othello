@@ -24,6 +24,7 @@
 - [2026-11-27 Fri 14:07] [[file:../C1263/index.org][C1263]] — Resolved all 5 major and 8 minor comments from C1262 second cold referee report; rebuilt 16-page PDF cleanly with zero warnings/errors
 - [2026-11-27 Fri 14:14] [[file:../C1264/index.org][C1264]] — Materialized ~/src/math-papers/m0n-forgetful-rigidity (e51c378) from authority 694e1647e; audit=0, verify=OK, 4/4 mirror replays OK
 - [2026-11-27 Fri 15:00] [[file:../C1266/index.org][C1266]] — Zenodo DOI badge, standard AI disclosure, lit/style audit, codex visual polish, authority commit 222214035, mirror commit fa32bcd (verify PASS)
+- [2026-11-27 Fri 15:14] [[file:../C1267/index.org][C1267]] — Proved full X(d+1,n)(F) (d>=2, n>=d+4, k>=n-d-2) combinatorial rigidity crown, k-of-n threshold collapse, FO interpretability, and finite-field boundary census (X(3,6), X(3,7), X(4,7))
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

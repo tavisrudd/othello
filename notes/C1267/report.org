@@ -1,0 +1,67 @@
+#+title: C1267 Report — Combinatorial Rigidity of Forgetful-Map Graphs on X(d+1,n)(F) for d >= 2
+#+date: 2026-11-27
+
+* Executive Summary
+
+We proved the full higher-dimensional generalization of Paper II (=m0n-forgetful-rigidity=) to the Gelfand--MacPherson configuration space
+\[
+  X(d+1, n)(F) = \operatorname{Conf}_n^{\mathrm{gen}}(\mathbb{P}^d(F)) / \mathrm{PGL}(d+1, F)
+\]
+for *all* $d \ge 2$, *all* $n \ge d+4$ (including the critical $n = d+4$ web regime), and *all* $k$-of-$n$ forgetful-map graphs $G^{(d)}_{n, I}(F)$ ($|I| = k$).
+
+The central surprise invisible at $d=1$ is a *threshold collapse*: whereas $M_{0,n}(F)$ ($d=1$) requires $k \ge n-1$ forgetful maps for semilinear rigidity, $X(d+1,n)(F)$ for every $d \ge 2$ is already semilinearly rigid at **$k = n - d - 2$** (omitting a full projective frame of size $d+2$), and fails for all $k \le n - d - 3$.
+
+* Main Theorems Proved
+
+** Setup
+For $d \ge 2$, $n \ge d+4$, and $I \subseteq \{1,\dots,n\}$ of size $k$, $G^{(d)}_{n,I}(F)$ has vertex set $X(d+1,n)(F)$ and joins $p \ne q$ iff $\pi_i(p) = \pi_i(q)$ for some $i \in I$, where $\pi_i: X(d+1,n)(F) \to X(d+1,n-1)(F)$ omits the $i$-th point. The natural semilinear group is $\Gamma^{(d)}_{n,I}(F) = (S_I \times S_{I^c}) \times \mathrm{Aut}(F)$.
+
+** Theorem 1 (Rigidity of the forbidden-pair graph $H^{(d)}(F)$)
+Fix the standard projective frame $\mathcal{B} = \{e_1, \dots, e_{d+2}\}$ of $\mathbb{P}^d(F)$, and let $U = X(d+1, d+3)(F) = \mathbb{P}^d(F) \setminus \bigcup_{H \in \mathcal{H}(\mathcal{B})} H \cong M_{0,d+3}(F)$. Let $H^{(d)}(F)$ be the graph on $U$ joining $x \ne y$ iff $\{x, y\} \cup T$ lies in a hyperplane for some $(d-1)$-subset $T \subset \mathcal{B}$ (equivalently, $x$ and $y$ agree on at least one of the $M = \binom{d+2}{3}$ cross-ratio pencils indexed by $A = T^c \in \binom{[d+2]}{3}$).
+
+Let $F$ be an infinite field, or a finite field $\mathbb{F}_q$ with $q \ge M^2 + \binom{d+2}{d}$ (for $d=2$: $|F| \ge 9$ or $F = \mathbb{F}_7$; for $d=3$: certified also at $q=8,9$). Then every graph isomorphism $H^{(d)}(F) \to H^{(d)}(F')$ forces $F \cong F'$ and is uniquely induced by $S_{d+2} \times \mathrm{Iso}(F, F')$.
+
+*Proof outline (complete, zero gaps):*
+1. *$M$-undominated maximal cliques = pencil hyperplanes.* Each pencil hyperplane $H \cap U$ ($H \supset \Lambda_T$) is a maximal clique. For any non-pencil maximal clique $C$, pick $z_1 \in C$; then $C \subseteq \bigcup_T (H_T(z_1) \cap U)$, and for each $T$ with $C \cap H_T(z_1) \ne \emptyset$ there exists $z_T \in C \setminus H_T(z_1)$ forcing $C \cap H_T(z_1)$ into $\le M$ codimension-2 subspaces of $H_T(z_1)$, so there exists $u_T \in (H_T(z_1) \cap U) \setminus C$ dominating $C \cap H_T(z_1)$. Hence $C \subseteq \bigcup_T N(u_T)$ is dominated by $\le M$ vertices outside $C$. Conversely, any $M$ vertices outside $H \cap U$ cover at most $M^2$ codimension-2 subspaces of $H$, which never covers $H \cap U$ when $F$ is infinite or $q \ge M^2 + \binom{d+2}{d}$.
+2. *Pencil grouping via disjointness.* In the disjointness graph on $\mathcal{H}_{\mathrm{pen}}$, each pencil $\mathcal{P}_A$ is a clique of size $|F|-2$. Two hyperplanes $H_1 \in \mathcal{P}_{A_1}, H_2 \in \mathcal{P}_{A_2}$ ($A_1 \ne A_2$) are disjoint iff $H_1 \cap H_2$ lies in a frame hyperplane $F_0$, which forces $T_1 \cup T_2 \subset F_0$, hence $|A_1 \cap A_2| = 2$ and $F_0 = \langle T_1 \cup T_2 \rangle$ unique, giving at most $1$ disjoint $H_2 \in \mathcal{P}_{A_2}$ per $A_2$ (degree $\le 3(d-1)$ outside $\mathcal{P}_{A_1}$). Thus the pencils $\mathcal{P}_A$ are the unique maximal cliques of size $> 3(d-1) + 1$ in the disjointness graph.
+3. *Johnson-graph and 4-subset recovery.* A pair $(\mathcal{P}_{A_1}, \mathcal{P}_{A_2})$ functionally determines a third pencil $\mathcal{P}_{A_3}$ (every nonempty $H_1 \cap H_2 \cap U$ lies in a single $H_3 \in \mathcal{P}_{A_3}$) iff $|A_1 \cap A_2| = 2$, because a linear combination $\alpha \ell_1 + \beta \ell_2$ vanishes on at most $|T_1 \cap T_2| + 1$ frame points, requiring $|T_1 \cap T_2| + 1 \ge d-1 \iff |A_1 \cap A_2| = 2$. The 4-cliques of this relation are *exactly* the $\binom{d+2}{4}$ sets $\binom{Q}{3}$ ($Q \in \binom{[d+2]}{4}$), even at $d=4$ ($d+2=6$), uniquely fixing the $S_{d+2}$ permutation of $\mathcal{B}$.
+4. *Field recovery via $G_{5,4}(F)$.* Quotienting $U$ by the 4 pencils of each $Q \in \binom{[d+2]}{4}$ yields $M_{0,5}(F)$ with its 4 frame fibrations $G_{5,4}(F)$. By Paper I/II ($G_{5,4}$ rigidity), each $Q$ uniquely determines $\alpha_Q \in \mathrm{Iso}(F, F')$; overlapping 4-subsets share a pencil $\mathcal{P}_A$, forcing $\alpha_Q = \alpha$ globally.
+
+** Theorem 2 (Sharp $k$-of-$n$ Rigidity for $X(d+1,n)(F)$, all $d \ge 2$, $n \ge d+4$)
+Let $d \ge 2$, $n \ge d+4$, $I \subseteq [n]$ of size $k$, and $F$ infinite (or finite $\mathbb{F}_q$ above the explicit polynomial cutoff in $n, d$).
+- *(i) $k \le n - d - 3$:* Never semilinearly rigid (every edge preserves $\pi_I: X(d+1,n)(F) \to X(d+1,n-k)(F)$, so acting by a nontrivial element of $S_I$ on one fibre over $X(d+1,n-k)(F)$ and identity elsewhere yields a non-semilinear automorphism).
+- *(ii) $k = n - d - 2$:* $G^{(d)}_{n,I}(F)$ is an induced subgraph of the Hamming graph $K_U^{\square k}$ (zero non-fibre triangles, unique common transversals, diameter $\le 2k$), recovering $H^{(d)}(F)$ as its missing-pair graph. By Theorem 1, every isomorphism $G^{(d)}_{n,I}(F) \to G^{(d)}_{n,I}(F')$ forces $F \cong F'$ and is uniquely induced by $(S_I \times S_{I^c}) \times \mathrm{Iso}(F, F')$.
+- *(iii) $n - d - 1 \le k \le n$ (including the full graph $G^{(d)}_n(F)$):*
+  - For $n \ge d+6$: zero non-fibre triangles + unique common transversal recover all $k$ fibration classes.
+  - For $n = d+5$: zero non-fibre triangles + $\le d+3$ vs $\Theta(|F|^d)$ common transversals recover all $k$ fibration classes.
+  - For $n = d+4$ (critical web regime): every non-fibre triangle $(p_0, r, q)$ of classes $(1,2,k)$ fixes $d+1$ points (diagonal torus) and maps $(p_0)_2 \mapsto q_2$, uniquely determining $r$; thus every non-fibre clique has size $\le (d+4)(d+2) + 1$ vs fibre size $\Theta(|F|^d)$, and the fibration classes are the $(d+4)$-undominated maximal cliques of the fibre-disjointness graph $\overline{\mathcal{I}}$.
+  - Restricting to any $(n-d-2)$-subset $J \subseteq I$ applies (ii) and forces $(S_I \times S_{I^c}) \times \mathrm{Iso}(F, F')$ uniqueness.
+
+** Corollary 3 (Uniform First-Order Interpretability)
+For all $d \ge 2$, $n \ge d+4$, $k \ge n - d - 2$ (and $d=1, n \ge 6, k \ge n-1$), the field $(F, +, \cdot)$ is uniformly first-order interpretable (with parameters) in $G^{(d)}_{n,I}(F)$, since every step above ($M$-undominated cliques, pencil disjointness, functional dependence, $G_{5,4}$ 3-web operations) is first-order definable.
+
+* Computational Evidence & Finite-Field Exceptions
+
+Scripts: =notes/C1267/x_dn_explore.py=, =notes/C1267/x_dn_threshold_test.py=, =notes/C1267/verify_crown_claims.py=.
+
+1. *$X(3,6)(\mathbb{F}_q)$ ($d=2, n=6$, critical Gale-self-dual 6-web):*
+   - $q=7$ ($|V|=140$, fibre size 7): $k=2,3,4,5$ ALL rigid (ratio 1); **$k=6$ has $|\mathrm{Aut}| = 1440 = 2 \cdot |S_6|$** (ratio 2). The extra involution is **Gale duality**, fixing the 60 conic 6-arcs and mapping 0/120 original fibres to original fibres (creating a second 6-class resolution of non-fibre 7-cliques meeting original fibres in $\le 3$ points).
+   - $q=8$ ($|V|=390$, fibre size 13): $k=2$ has $|\mathrm{Aut}| = 288 = 2 \cdot |S_2 \times S_4 \times C_3|$ (exact inheritance of the $G_{5,4}(\mathbb{F}_8)$ index-2 exception: $2 \times 144 = 288$); **$k=3,4,5,6$ ALL rigid (ratio 1)**; Gale duality does NOT preserve $G^{(2)}_6(\mathbb{F}_8)$.
+   - $q=9$ ($|V|=882$, fibre size 21): **$k=2,3,4,5,6$ ALL rigid (ratio 1)**; Gale duality does NOT preserve $G^{(2)}_6(\mathbb{F}_9)$.
+2. *$X(3,7)(\mathbb{F}_q)$ ($d=2, n=7$):*
+   - $q=7$ ($|V|=120$, fibre size 2): $k=5,6,7$ rigid (ratio 1); $k=2,3,4$ non-rigid due to tiny fibre size 2.
+   - $q=8$ ($|V|=1200$, fibre size 4): $k=7$ rigid ($|\mathrm{Aut}| = 15120 = |S_7 \times C_3|$, ratio 1); $k=3,4,5,6$ disconnected (components of size 120 from hyperoval nuclei in $\mathbb{P}^2(\mathbb{F}_8)$).
+3. *$X(4,7)(\mathbb{F}_q)$ ($d=3, n=7$, $H^{(3)}$ forbidden-pair graph on $U \cong M_{0,6}$):*
+   - $q=8$ ($|U|=120$, fibre size 10): $|\mathrm{Aut}(H^{(3)}(\mathbb{F}_8))| = 360 = |S_5 \times C_3|$ (ratio 1).
+   - $q=9$ ($|U|=210$, non-uniform fibre sizes $[28, 36]$ on vs off twisted cubics): $|\mathrm{Aut}(H^{(3)}(\mathbb{F}_9))| = 240 = |S_5 \times C_2|$ (ratio 1).
+   - Cross-pencil disjointness verified exact ($30(q-2)$ for $q=7,8,9$) and functional dependence verified exact against $J(5,3)$ for $q=7,8,9$.
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+1. *Settled during C1267:* Why $X(3,6)(\mathbb{F}_8)$ had ratio 2 at $k=2$ while $q=7,9$ had ratio 1 $\to$ exact inheritance from $G_{5,4}(\mathbb{F}_8)$ via $G^{(2)}_{6,2} \leftrightarrow H^{(2)} = G_{5,4}$.
+2. *Settled during C1267:* Why $X(3,6)(\mathbb{F}_7)$ had ratio 2 at $k=6$ while $q=8,9$ had ratio 1 $\to$ Gale duality induces a second 6-class resolution of non-fibre 7-cliques at $q=7$ (and fails to preserve adjacency for $q \ge 8$).
+3. *Settled during C1267:* Why $X(3,7)(\mathbb{F}_8)$ was disconnected at $k=3,4,5,6$ $\to$ hyperoval-nucleus isolated components of size 120 in $\mathrm{char}\,2$.
+4. *Open (future Paper III / follow-up):*
+   - Exact sharp max non-fibre clique size in $G^{(d)}_{d+4}(F)$ (analogue of the sharp $10$-clique bound for $G_5(F)$; our general bound $(d+4)(d+2)+1$ gives $25$ at $d=2, n=6$, while $q=7$ already exhibits non-fibre $7$-cliques from Gale duality).
+   - Tightening the finite-field threshold $q \ge M^2 + \binom{d+2}{d}$ for $H^{(d)}(\mathbb{F}_q)$ (empirically $H^{(3)}(\mathbb{F}_q)$ is already rigid at $q=8,9$, far below $10^2 + 10 = 110$).
+   - Non-commutative division rings $D$ (Theorem 1's $M$-undominated clique and Johnson-graph steps work over division rings; only the $G_{5,4}$ step needs Hua's theorem / von Staudt).

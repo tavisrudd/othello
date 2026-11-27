@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1267
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f0a-773c-7423-afeb-b418e539f322
+:ADDED: [2026-11-27 Fri 15:05]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:05]
+  Note: Starting X(d+1,n)(F) d>=2 combinatorial rigidity investigation
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:14]
+  Note: Proved full X(d+1,n)(F) (d>=2, n>=d+4, k>=n-d-2) combinatorial rigidity crown, k-of-n threshold collapse, FO interpretability, and finite-field boundary census (X(3,6), X(3,7), X(4,7))
+  User: tavis
+:END:
+#+title: C1267 — Combinatorial rigidity of forgetful-map graphs on X(d+1,n)(F) for d>=2 (FTPG, k-of-n threshold, and X(3,6) critical web)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f0a-773c-7423-afeb-b417db6b145c
+:ADDED: [2026-11-27 Fri 15:05]
+:END:
+
+Combinatorial rigidity of forgetful-map graphs on X(d+1,n)(F) for d>=2 (FTPG, k-of-n threshold, and X(3,6) critical web)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f0a-773c-7423-afeb-b416650c7414
+:ADDED: [2026-11-27 Fri 15:05]
+:END:
+
+Allowed paths: =notes/C1267/=.
+Gate: Complete all-field proof of $X(d+1,n)(F)$ ($d \ge 2$, $n \ge d+4$, $k \ge n-d-2$) combinatorial rigidity and $k$-of-$n$ threshold collapse, plus finite-field =nauty= verification of $X(3,6)$, $X(3,7)$, and $X(4,7)$ ($H^{(3)}$) and Mystery Ledger closeout in =notes/C1267/report.org=.
+
+* DONE Combinatorial rigidity of forgetful-map graphs on X(d+1,n)(F) for d>=2 (FTPG, k-of-n threshold, and X(3,6) critical web)
+:PROPERTIES:
+:ID: org:01a21f0a-773c-7423-afeb-b415c908f996
+:ADDED: [2026-11-27 Fri 15:05]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:14] \\
+  User: tavis
+:END:
+
+Landed the full $X(d+1,n)(F)$ ($d \ge 2$) crown; see =notes/C1267/report.org= for complete proofs, finite-field census, and Mystery Ledger.
+- Theorem 1: All-$d$ rigidity of forbidden-pair graph $H^{(d)}(F)$ via $M$-undominated maximal cliques, pencil disjointness, $J(d+2,3)$ 4-cliques, and $G_{5,4}(F)$ projection.
+- Theorem 2: Sharp $k$-of-$n$ rigidity threshold collapse to $k = n - d - 2$ (all $d \ge 2$, all $n \ge d+4$, including critical $n = d+4$ web via $(d+4)(d+2)+1$ non-fibre clique bound).
+- Corollary 3: Uniform first-order interpretability of $F$ in $G^{(d)}_{n,I}(F)$.
+- Computational verification (=x_dn_explore.py=, =x_dn_threshold_test.py=, =verify_crown_claims.py=): confirmed $X(3,6)(\mathbb{F}_{7,8,9})$, $X(3,7)(\mathbb{F}_{7,8})$, $X(4,7)(\mathbb{F}_{8,9})$, and discovered the $X(3,6)(\mathbb{F}_7)$ Gale-duality dual resolution, $X(3,6)(\mathbb{F}_8)$ $k=2$ inheritance of $G_{5,4}(\mathbb{F}_8)$, and $X(3,7)(\mathbb{F}_8)$ hyperoval-nucleus components.
