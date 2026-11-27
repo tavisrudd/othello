@@ -2,13 +2,20 @@
 :PROPERTIES:
 :CARD_ID:  C1248
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1240-session housekeeping: summary README stale
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :ID: org:01a21d6a-b580-74c5-a024-8cdfa942f9b2
 :ADDED: [2026-11-27 Fri 07:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 09:49]
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 09:53]
+  Note: Updated papers/summary/README.md (4c5dc414f) and synced ~/src/math-papers/math-papers-summary (22bd40b) for high-weight-grs-cosets, mds-css-transversal-groups, discrepancy-one-flips, and chordal-conference-reconstruction
+  User: tavis
 :END:
 #+title: C1248 — Update math-papers-summary README for recent paper revisions
 #+date: 2026-11-27
@@ -20,7 +27,13 @@
 :ADDED: [2026-11-27 Fri 07:31]
 :END:
 
-Update math-papers-summary README for recent paper revisions
+Update =papers/summary/README.md= and its downstream mirror
+=~/src/math-papers/math-papers-summary/README.md= to reflect all substantive
+paper revisions since 2026-09-12:
+- =mds_css_transversal_groups= (prime-power fields =F_{p^e}=, additive conductors, =GL_d/Sp_{2d}/GU_{2d}= over the cross-ratio subfield)
+- =high_weight_grs_cosets= (every-characteristic classification, odd-binary =r \in \{6,7\}= Lucas carrier in weight =r-1= shell, updated abstract and geometric NMDS enumerator scope)
+- =discrepancy-one-flips= (updated abstract: Coates--Corti--Iritani--Tseng citation and single-ray Barnes aperture framing)
+- =chordal-conference-reconstruction= (retained =A_5=-action in singular-quartic carrier recovery)
 
 * Scope and gate
 :PROPERTIES:
@@ -28,17 +41,26 @@ Update math-papers-summary README for recent paper revisions
 :ADDED: [2026-11-27 Fri 07:31]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Allowed paths: =papers/summary/README.md=, =~/src/math-papers/math-papers-summary/README.md=, =notes/C1248/index.org=, =notes/main/=.
 
-* TODO Update math-papers-summary README for recent paper revisions
+Gate: (1) authority =papers/summary/README.md= matches current abstracts and headline claims of all revised papers, with zero private-repo coupling; (2) committed in monorepo authority; (3) synced byte-for-byte to =~/src/math-papers/math-papers-summary/README.md= and committed with a public-register commit message; (4) =c check= passes.
+
+* DONE Update math-papers-summary README for recent paper revisions
 :PROPERTIES:
 :ID: org:01a21d6a-b580-74c5-a024-8cdce4837534
 :ADDED: [2026-11-27 Fri 07:31]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 09:53] \\
+  User: tavis
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Audited all 11 paper mirrors modified since 2026-09-12 (=arcs-complete-outside-conic=,
+=chordal-conference-reconstruction=, =clebsch-factorization=, =clebsch-passages=,
+=compositional-recovery=, =discrepancy-one-flips=, =high-weight-grs-cosets=,
+=hodge-atom-marker-ledger=, =mds-css-transversal-groups=, =q13-passant-code=,
+=secant-hyperplane-defects=). Four linked papers had abstract or headline-claim
+updates (=high-weight-grs-cosets=, =mds-css-transversal-groups=,
+=discrepancy-one-flips=, =chordal-conference-reconstruction=); the other six
+linked revisions were proof/table/clarification fixes with no contradiction
+against the summary, and =secant-hyperplane-defects= is not part of the summary.
