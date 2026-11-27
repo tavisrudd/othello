@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1242
 :LANE:     build-sys
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1238 Lean phase workarounds (notes/C1238/report.org)
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 22:13]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 22:21]
+  Note: Symlinked default run dir accepted under ownership/permission checks; relative paths resolved against caller cwd (5a07673c8); 42 tests pass; no-op guarded round-trip OK
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -44,10 +48,15 @@ Gate: read lean/AGENTS.md completely; symlinked default run dir accepted (or a
 documented safe resolution); relative --lean-root resolved against the caller's
 cwd; a no-op guarded build round-trips with defaults; docs updated.
 
-* TODO Fix lean-build-queue: accept symlinked default run dir and resolve relative --lean-root correctly
+* DONE Fix lean-build-queue: accept symlinked default run dir and resolve relative --lean-root correctly
 :PROPERTIES:
 :ID: org:01a21b45-68a5-76e2-8cd5-1809da224131
 :ADDED: [2026-11-26 Thu 21:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 22:21] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence in notes/C1242/report.org.
