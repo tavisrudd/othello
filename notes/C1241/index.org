@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1241
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1227/C1228/C1229 mirror syncs blocked by audit (residue from 4ca2eefcf, 9759e06b4)
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 21:31]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 21:57]
+  Note: Export residue scrubbed (fb3971824), q13 gate name (d4b518e11); 3 mirrors synced; sparse-shadow golden-contract path-only change signed off by user 2026-11-26
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -52,10 +56,15 @@ with its generator and re-run each paper's verifier; exporter audit passes for
 all three; then sync the three mirrors as forward commits (no push) and record
 them; C1228's lean-certificates content stays with C1238.
 
-* TODO Scrub monorepo paths and task IDs from sparse-shadow export files so clebsch-factorization, q13-passant-code and chordal-conference-reconstruction mirrors pass the exporter privacy audit
+* DONE Scrub monorepo paths and task IDs from sparse-shadow export files so clebsch-factorization, q13-passant-code and chordal-conference-reconstruction mirrors pass the exporter privacy audit
 :PROPERTIES:
 :ID: org:01a21af9-4868-77ff-89cf-f149b4e84741
 :ADDED: [2026-11-26 Thu 20:07]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 21:57] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence recorded in notes/C1241/report.org.
