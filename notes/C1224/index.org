@@ -69,3 +69,13 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Verification done (card left STARTED pending user review). Verdict:
+TRUE-with-corrections. Core claims (a)-(c) hold for 1<=k<=n-1, with exact
+dimension 0 or e[F_q:K_E]. Consequence 1 fails for the label group on the
+Hermitian branch. The GL_d/Sp_2d dichotomy in consequence 2 omits the Hermitian
+sector. The pencil consequence is false as stated: its locus must be
+F_p(y)=F_q, and the Hermitian-Gale points must be excluded.
+- Report: =file-rev:02ddafd6c:notes/C1224/report.org=
+- Proposed manuscript change: =file-rev:02ddafd6c:notes/C1224/proposed-manuscript-change.org=
+- Evidence: =file-rev:02ddafd6c:notes/C1224/c1224-certificate.json= (+ script, replay, SHA256SUMS)
