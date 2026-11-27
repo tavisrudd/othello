@@ -1,0 +1,48 @@
+#+title: C1243 report — refresh stale companion-software manifest (high_weight_grs_cosets)
+#+date: 2026-11-26
+
+* Outcome
+
+Gate met.  `make supplement-check` passes in full in
+papers/high_weight_grs_cosets.  No file under software/ was edited.
+
+* Cause
+
+Commit 911d80404 changed
+software/projective-reed-solomon/rust-toolchain.toml (Rust 1.100.0; 86 -> 87
+bytes) without rerunning supplement/package_software.py --write.  That is the
+only stale row: the regenerated SOFTWARE-MANIFEST.json differs from the
+tracked one in that entry's sha256/bytes only.  The packager hashes the
+tracked source tree (excluding target/ and .git), so no Rust build is
+involved.
+
+* Regeneration (from the paper directory)
+
+The refresh cascades through two downstream manifests that pin
+SOFTWARE-MANIFEST.json, each regenerated with its own documented write mode:
+
+1. python3 supplement/package_software.py --write
+2. python3 supplement/package_evidence_bundle.py --write
+   (EVIDENCE-MANIFEST.json / EVIDENCE-ROWS.md carry the SOFTWARE-MANIFEST.json row)
+3. python3 supplement/verify.py --write-local-manifest
+   (RELEASE-MANIFEST.md rows for SOFTWARE-MANIFEST.json, EVIDENCE-MANIFEST.json,
+   EVIDENCE-ROWS.md; the PDF rows are unchanged)
+
+| file                              | sha256                                                           |
+|-----------------------------------+------------------------------------------------------------------|
+| software/.../rust-toolchain.toml  | d4580150cd6aec323fffc3d1b193cbbf262855081a3e1fb330c18b7ba8a98dff |
+| supplement/SOFTWARE-MANIFEST.json | 2b97a9679ef2a2443596a69aa16c6f6112b46c544d05413ee128b4eb05f1685c |
+| supplement/EVIDENCE-MANIFEST.json | f617c2281a547295704653675dd4d61951587ff180414f3a62ab827a7f82ae80 |
+| supplement/EVIDENCE-ROWS.md       | 283c888918ea0b40aa0283c2023a79fd1f7f58395514a9adf89f183f5b14d72d |
+
+* Validation
+
+`make supplement-check` (python3 supplement/verify.py): exit 0 — labels and
+Lean target sets, 24 companion-software artifacts, 96 bundled evidence
+artifacts, classification records, R6 table, classification-record hashes,
+release-manifest local rows.  No other file in the paper references the old
+hashes.
+
+What this does not certify: the software-check / software-slow-check cargo
+targets were not run (out of gate; the manifest records source bytes, not a
+build).

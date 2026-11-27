@@ -65,13 +65,13 @@ record SHA-256 plus exact byte count.
 
 | Manifest object | SHA-256 | Bytes |
 |---|---|---:|
-| `EVIDENCE-MANIFEST.json` | `eab64d90ed65018107d475ef53e2e8bd9671daccda423666a6eee1f9c2f32dbe` | 29177 |
-| `EVIDENCE-ROWS.md` | `57ecd439390960962e57037901bb3dba0c796e288627c27a74e6a9ae2a498021` | 19496 |
+| `EVIDENCE-MANIFEST.json` | `f617c2281a547295704653675dd4d61951587ff180414f3a62ab827a7f82ae80` | 29177 |
+| `EVIDENCE-ROWS.md` | `283c888918ea0b40aa0283c2023a79fd1f7f58395514a9adf89f183f5b14d72d` | 19496 |
 | `package_evidence_bundle.py` | `7a344a93e1a41a9d2ffe6c57106ab0330f15afad2526e4e03592e2d8dab1bbeb` | 18488 |
 | `verify.py` | `3aa8b3ae0baf178e4cad97a9fea3138c849d6601bdbaf2d2048ef91120f64110` | 16520 |
 | `build_r6_paper_table.py` | `b46a30752ea17d85093e6181d50ca8dbd6f12386416aedc3e8509406a2060f98` | 3878 |
 | `package_software.py` | `f01c53a315c95ecafc96b4fb2402616cbb67322fd0ecd3adb512b16b60f7b8ef` | 2057 |
-| `SOFTWARE-MANIFEST.json` | `48f879f564a497916d79e6e9836da1fb585d6712ce69a7b528c866406bfe335b` | 4583 |
+| `SOFTWARE-MANIFEST.json` | `2b97a9679ef2a2443596a69aa16c6f6112b46c544d05413ee128b4eb05f1685c` | 4583 |
 
 Verify the complete local bundle from the paper directory:
 
