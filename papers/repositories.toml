@@ -741,3 +741,7 @@ release_output_policy = "immutable-source"
 source = "papers/m0n-forgetful-rigidity"
 paper_ids = ["m0n_forgetful_rigidity"]
 disposition = "active"
+
+[[repository.exclude_path]]
+path = "claim-proof-novelty-ledger.md"
+reason = "internal claim-development ledger; public boundaries remain in the manuscript"
