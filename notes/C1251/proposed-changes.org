@@ -1,0 +1,149 @@
+#+TITLE: C1251 proposed changes (not applied; landing is a successor card)
+#+DATE: 2026-11-27
+#+LANE: continuation
+
+Source labels S1–S28 refer to the register in notes/C1251/literature-audit.org,
+which carries every read depth. No claim is pre-empted; the priority-judo
+options below are recorded for the two partial anticipations because they turn
+the predecessors into positioning leverage. All value judgements here are the
+auditor's own inference.
+
+* 1. Required manuscript attribution (papers/continuation-graph-rigidity/continuation_graph_rigidity.tex)
+
+A1 (required). Related work: credit Artstein-Avidan–Slomka (S1, partial read).
+Proposed sentence, placed after the Gardiner–Praeger–Zhou paragraph:
+
+#+begin_quote
+For real projective space, Artstein-Avidan and Slomka show that an injective
+map sending every line through one of $n+2$ suitably general points onto a
+line is projective-linear \cite[Theorem 1.7]{AAS}; its algebraic core is that
+a multiplicative injection $f$ of $\mathbb R$ with $x\mapsto f(x+1)-1$ also
+multiplicative is the identity \cite[Lemma 3.6]{AAS}. For $n=2$ the
+distinguished lines are the pencils through a frame. Lemma~\ref{lem:frobenius}
+is a characteristic-free, two-field form of this functional equation, starting
+from four independent relabellings of the punctured alphabet $D_F$; the graph
+supplies only the punctured traces, not the lines.
+#+end_quote
+
+Bibitem (detail only from consulted records): S. Artstein-Avidan and
+B. A. Slomka, The fundamental theorems of affine and projective geometry
+revisited, Commun. Contemp. Math. — Crossref gives volume 19, issue 05,
+article 1650059, issued date 2016-08-18; the print year is not in the record
+consulted and must not be filled from memory. The landing card must re-read the Crossref record and
+cite arXiv:1604.01762v1 as the version read; Lemma/Theorem numbers above are
+from arXiv v1 and must be checked against the published version or labelled
+as arXiv numbering (as FHMW already is).
+
+A2 (required). lem:isotopy: one clause crediting the unpunctured statement:
+"Without the puncture this is Albert's theorem that isotopisms between group
+tables come from isomorphisms \cite[Theorem 2]{Albert}; see
+\cite[Theorem 2.5]{BCPS}." Albert: Trans. Amer. Math. Soc. 54 (1943) 507–519,
+doi:10.1090/s0002-9947-1943-0009962-7 (Crossref record). Read depth is
+secondary only (via BCPS §2); the landing card should either read Albert or
+phrase the citation as "as recorded in [BCPS, Theorem 2.5]".
+
+A3 (recommended). Introduction, after "The fundamental theorem of projective
+geometry applies after incidence is known": add the projective-line analogue,
+"On the projective line, von Staudt-type theorems recover the semilinear group
+from harmonic or fixed cross-ratio quadruples (Schreier–Sperner, Hoffman; see
+\cite{HalKap} and \cite{Havlicek})", citing Halevi–Kaplan (S2, partial) and
+Havlicek (S3, partial) as the read secondary records, not the 1935/1951
+originals (secondary only).
+
+A4 (recommended). thm:recognition / sec:algorithm: one sentence placing the
+local trace test: frame graphs are line graphs of linear 4-uniform
+hypergraphs; triangle (edge-degree) counting recovers such hypergraphs in
+polynomial time at large edge degree (Jacobson–Kézdy–Lehel via Naik's survey,
+S10 via S9), while the general recognition problem is NP-complete for
+$k\ge4$ (S12 via S9). The local test sharpens this for frames to threshold 7
+from $q\ge13$. Cite the survey S9 (read partially) unless S10 is read first
+(gap G3).
+
+A5 (optional). Optimality sentence: no change in substance; may add "by the
+usual adversary argument" so the lower bound is not read as a priority claim.
+
+No sentence in the manuscript currently says "to our knowledge" or "new" for
+claims (1)–(4) (checked: Related work, abstract lines 40–62). If one is added,
+it must quote the ledger row below and keep "to our knowledge" (MathSciNet NOT
+COVERED).
+
+* 2. Claim-ledger rows (novelty text has one home)
+
+The paper has no claim–proof–novelty ledger: verification/claims.json carries
+hypotheses/conclusions/coverage but no literature posture. Proposal: create
+papers/continuation-graph-rigidity/claim-proof-novelty-ledger.md on the model
+of papers/ame_lu/claim-proof-novelty-ledger.md, with these rows (literature
+posture column is the single home):
+
+| Claim family | Proof status | Literature posture | Manuscript action |
+|--------------+--------------+--------------------+-------------------|
+| Field-general rigidity and reconstruction (thm:main, cor:reconstruction) | written proof, no Lean | No predecessor located in the C1251 coverage (OpenAlex, Crossref, partial Semantic Scholar, web; MathSciNet NOT COVERED); final step partially anticipated over R by Artstein-Avidan–Slomka Thm 1.7 | keep "to our knowledge" if any novelty sentence is added; add A1 |
+| Punctured division-table lemmas (lem:isotopy, lem:frobenius) | written proof | Partial anticipation: unpunctured isotopy is Albert (via BCPS Thm 2.5); functional-equation core over R is Artstein-Avidan–Slomka Lemma 3.6. Two-field, characteristic-free, punctured form over all fields with abs(F)>=5: not located | add A1, A2 |
+| Local trace test and O(n^2) recognition (lem:local-trace, thm:recognition) | written proof + reference recognizer | Partial anticipation of method (edge-degree splitting, Jacobson–Kézdy–Lehel via Naik survey) and of the adversary lower bound (standard); the frame recognizer with certificate: not located | add A4, A5 |
+| Adjacency-list recognition (prob:list-recognition) | open problem | Not solved in the searched coverage; JKL running time unread (gap G3) | none |
+
+* 3. Surfaces that repeat each claim
+
+| Surface | Claims repeated | Needs update? |
+|---------+-----------------+---------------|
+| Manuscript continuation_graph_rigidity.tex (abstract l.40–62, Related work l.172–218, sec:frame, sec:algorithm) | (1)–(4) | Yes: A1, A2 required; A3–A5 recommended |
+| papers/continuation-graph-rigidity/README.md (l.17, 25, 42–43, 119–120) | (1), (3) incl. "optimal" | Only if a novelty/priority sentence is added; then quote the ledger row. No attribution sentence needed as it stands. |
+| papers/summary/ABSTRACTS.md (l.234–236) and papers/summary/README.md (l.61, 137, 146) | (1), (3) | Stale independent of this audit: they still say "q ≥ 13" and "polynomial-time" rather than every field with abs(F)>=9 and O(n^2). Foreign to C1251's write scope; flag to the lane owner. No novelty sentence present. |
+| Lane handoff notes/handoffs/2026-07-17-continuation-paper.md (l.19–21, 29, 35) | (1)–(3) | Add a one-line pointer to this audit and, once created, the ledger; no novelty wording to correct. |
+| verification/claims.json | conclusions only | No; it carries no novelty text. |
+| Standalone mirror ~/src/math-papers/continuation-graph-rigidity | mirror of manuscript and README | Downstream: re-sync after the manuscript change lands. |
+
+* 4. Priority-judo options (partial anticipations only; nothing pre-empted)
+
+Ranked by value (auditor's inference throughout).
+
+J1 (highest; cheap now, fold into the A1 landing card). Cite S1 as the
+real-plane "four pencils suffice" theorem and present the manuscript as its
+arbitrary-field, two-field, punctured, graph-recovered version. Rests on S1
+Theorem 1.7 and Lemma 3.6 (partial read, verbatim in the audit). This
+reframes the new lemmas as answering the unproved S1 §1.3.3 remark ("the
+results hold for Z_p, with p ≠ 2") in a much stronger form: all fields,
+characteristic 2 included, semilinear rather than linear.
+
+J2 (high; successor card, modest cost). Isolate the crisp standalone
+statement that the manuscript already proves but never states: *four-pencil
+fundamental theorem over any field.* Let K, J be frames in PG(2,F), PG(2,F'),
+|F|>=5. Every bijection between their legal-point sets that maps each tangent
+trace through the i-th frame point onto a tangent trace through the i-th frame
+point is induced by a unique semilinear bijection. This is lem:frobenius plus
+the normal form, with no graph and no |F|>=9. It extends S1 Theorem 1.7 (n=2)
+from R to all fields, from whole lines to punctured traces, and from
+injective self-maps to two-field bijections. Needs: a proposition, a short
+proof assembled from prop:normal and lem:frobenius, and a check that S1's
+published version has no field-general section (S1 published version not read).
+
+J3 (medium; successor card). The gap with von Staudt-type theorems: S2
+requires k(O) ⊊ F, so no single preserved cross-ratio set works over prime
+fields, while the four-fibration input does (lem:frobenius at |F|>=5,
+including F_p). A remark contrasting "one cross-ratio relation on P^1" with
+"four forgetful fibrations of M_{0,5}" would sharpen sec:remarks. Rests on S2
+Thm 2.13 / Cor 2.15 and Remark 2.14 (partial read).
+
+J4 (medium-low; successor card, needs S10 full text). Use JKL's
+edge-degree framework (S10, secondary only) to position lem:local-trace and to
+test whether their recognition procedure, specialised to 4-uniform linear
+hypergraphs of large edge degree, already gives an O(m) or O(n^{3/2}) trace
+recovery. If it does, prob:list-recognition is answered (option (c));
+if not, the problem statement can cite S9 Remark 5.1 as context.
+
+J5 (low). S1 Lemma 3.5 / Prop 3.9 recover "f_1 = ... = f_n" from the line
+through e, the same move as lem:isotopy's "missing diagonal forces
+alpha = beta". No proof shortening: the manuscript's proof is already shorter
+and field-general. Mention only if A1 is expanded.
+
+None of S1–S28 answers prob:boundary-proof, prob:larger-arcs or prob:extremal
+(searched coverage; auditor's inference).
+
+* 5. Successor cards suggested (not allocated here)
+
+- Land A1–A5 and the ledger (continuation lane), including Crossref re-read for
+  the S1 bibitem and S2 bibitem.
+- J2 standalone four-pencil theorem (continuation lane).
+- Close gaps G2 (zbMATH) and G3 (S10 full text) before any "to our knowledge"
+  sentence is printed.
+- Flag papers/summary staleness (q ≥ 13, "polynomial-time") to its owner.

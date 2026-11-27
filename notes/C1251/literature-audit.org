@@ -1,0 +1,309 @@
+#+TITLE: C1251 literature audit: new results in continuation-graph-rigidity
+#+DATE: 2026-11-27
+#+LANE: continuation
+
+* Opening summary
+
+Audit of the results added by C1245 and C1250 to
+papers/continuation-graph-rigidity/continuation_graph_rigidity.tex (authority
+commit f1c649393 tree), under notes/literature-audit-conventions.md.
+
+- Sources named in this report: S1–S26 and S28 individually, plus one screened
+  set S27 (each carries a read-depth field below).
+- *Read at full text: 0.* Every primary text consulted was read =partial=
+  (named sections), or is =abstract/metadata only= / =secondary only=. The
+  verdicts below therefore rest on partial reads of the decisive sections, not
+  on complete reads.
+- MathSciNet: NOT COVERED. zbMATH Open: not queried (gap, see Coverage).
+  Semantic Scholar: partly blocked by HTTP 429 (see Coverage).
+
+Verdicts (detail in the per-claim sections):
+
+| Claim | Labels | Verdict |
+|-------+--------+---------|
+| (1) field-general rigidity and reconstruction | thm:main, cor:reconstruction | no predecessor located in the searched coverage; its algebraic step is partially anticipated over R (see (2)) |
+| (2) two-field punctured division-table lemmas | lem:isotopy, lem:frobenius | partial anticipation |
+| (3) local trace test, O(n^2) recognition, query optimality | lem:local-trace, thm:recognition | partial anticipation (method and lower-bound argument are standard; the frame-graph recognition itself: none located) |
+| (4) adjacency-list O(n^{3/2}) recognition | prob:list-recognition | no predecessor located; problem not solved in the searched coverage |
+
+No claim is pre-empted. The novelty-extraction rule
+(notes/novelty-extraction-conventions.md) is therefore not triggered.
+
+* Source register (read depth, access, version)
+
+Cache root: /tmp/persistent/tavis/lit-search (key, SHA-256 of fetched bytes).
+
+| # | Source (bibliographic detail from the consulted record named) | Read depth | Access / version / sections |
+|---+------------------------------------------------------------------+------------+------------------------------|
+| S1 | Artstein-Avidan, Slomka, "The Fundamental Theorems of Affine and Projective Geometry Revisited", arXiv:1604.01762v1; published Commun. Contemp. Math. 19(05) 1650059 (Crossref record for 10.1142/S0219199716500590) | partial | cache arXiv:1604.01762, sha256 af117f5d7782917f73754a9a8e1ba8b0b6033204626238bc93cd0086b4c9b530; arXiv v1 read; §1.1, §1.3 (Thms 1.7, 1.8, "Other number fields" remark), §3.2 Lemmas 3.5–3.7 and Prop. 3.9, opening of §3.3 (proof of Thm 1.7). Published version not read. |
+| S2 | Halevi, Kaplan, "A Generalization of von Staudt's Theorem on Cross-Ratios", arXiv:1803.08520v2; published Math. Proc. Cambridge Philos. Soc. 168(3) 601–612 (Crossref record for 10.1017/S0305004119000021) | partial | cache arXiv:1803.08520, sha256 c699fd01cb6c1dbcf047838ce9daa2cdc782c269df24716072d550ad7bf41355; arXiv v2 read; §1, §2 through Thm 2.13 and its proof of (4)⇒(1) up to the char≠2 step; reference list. Published version not read. |
+| S3 | Havlicek, "Von Staudt's theorem revisited", arXiv:1302.4042v3; journal ref Aequationes Math. 89 (2015) 459–472 (arXiv API record) | partial | cache arXiv:1302.4042, sha256 1818fb4fdf294a1235685e1a91b8d6777ebaeb53fd563d7dc898e5574214b44c; arXiv v3, §1 (survey introduction) only. |
+| S4 | Havlicek, "Germán Ancochea's work on projectivities, harmonicity preservers and semi-homomorphisms", arXiv:2004.00886v2 (arXiv API record; journal ref: RSME tribute volume 2021) | partial | cache arXiv:2004.00886, sha256 8160b6924d1c0fc869b7677e80a73175979a2f8d18dd18d688f788bacb9d9e6f; §2.3–§2.4 passages (pdftotext lines 300–330, 400–450). |
+| S5 | Schreier, Sperner (1935) harmonic-quadruple theorem | secondary only | via S2 §1 (cited [SS35, p.191]) and S3 §1 (cited [54, p.191]); both partial. No bibliographic detail asserted beyond those citations. |
+| S6 | Hoffman, "A Note on Cross Ratio", Amer. Math. Monthly 58 (1951) 613 (Crossref record 10.2307/2306353; S2 reference list gives 613–614) | secondary only | content via S2 §1 and S3 §1 (both partial); Crossref metadata retrieved. |
+| S7 | Albert, "Quasigroups. I", Trans. Amer. Math. Soc. 54 (1943) 507–519 (Crossref record 10.1090/s0002-9947-1943-0009962-7) | secondary only | content via S8 §2 (Theorem 2.5 and the sentence preceding it), partial. |
+| S8 | Bailey, Cameron, Praeger, Schneider, "The geometry of diagonal groups", arXiv:2007.10726v2 (BCPS, already cited) | partial | cache arXiv:2007.10726, sha256 2356b96552b7265d8fcc47ef0d67241300c9cc0160c7619fbbddc97a90b129a3; v2; §2 Theorem 2.5, Prop. 2.6, Def. 2.7, Thm 2.8 (pdftotext lines 580–640). Also citation-graph seed. |
+| S9 | Naik, "On Intersection Graphs of Graphs and Hypergraphs: A Survey", arXiv:1809.08472v4 | partial | cache arXiv:1809.08472, sha256 77b6304439410f933578e53067ff88e84a3824c2fc564844a19e151f7771c246; §3 and §5 (Thms 5.1–5.4, Remark 5.1), reference list. |
+| S10 | Jacobson, Kézdy, Lehel, "Recognizing Intersection Graphs of Linear Uniform Hypergraphs", Graphs Combin. 13 (1997) 359–367 (Crossref record 10.1007/bf03353014) | secondary only | content via S9 §5 Thm 5.3 (partial) and web-search abstract snippet; full text not obtained (Springer paywall). |
+| S11 | Zverovich, "A Solution to a Problem of Jacobson, Kézdy and Lehel", Graphs Combin. 20 (2004) 571–577 (Crossref record 10.1007/s00373-004-0572-1) | secondary only | via S9 §5 Thm 5.4. |
+| S12 | Hliněný, Kratochvíl, "Computational complexity of the Krausz dimension of graphs", LNCS (1997) 214–228 (Crossref record 10.1007/bfb0024500) | secondary only | via S9 §5 (cited [19]: NP-complete for k≥4 at any minimum degree). |
+| S13 | Naik, Rao, Shrikhande, Singhi (edge-degree characterisation of I_1(k)) | secondary only | via S9 §5 Thm 5.2 (cited [38]); no bibliographic detail asserted. |
+| S14 | Rivest, Vuillemin, "On recognizing graph properties from adjacency matrices", Theoret. Comput. Sci. 3 (1976) 371–384 (Crossref record 10.1016/0304-3975(76)90053-0) | abstract/metadata only | Crossref metadata; evasiveness definitions via web-search result snippets only. |
+| S15 | Levet, "On the Complexity of Identifying Strongly Regular Graphs", arXiv:2207.05930v3 | abstract/metadata only | arXiv API title record and web-search snippet (attributes Latin-square recovery from Latin-square graphs to Miller 1978, NC^1 to Wolf 1994). Not cached. |
+| S16 | Miller 1978 (Latin-square recovery from Latin-square graph) | secondary only | via S15 search snippet only (abstract/metadata level); no bibliographic detail asserted. |
+| S17 | Roussopoulos, "A max{m,n} algorithm for determining the graph H from its line graph G", Inform. Process. Lett. 2 (1973) 108–112 (Crossref record 10.1016/0020-0190(73)90029-x) | abstract/metadata only | Crossref metadata. |
+| S18 | Chebolu, Khare, Sen, "Maps preserving the sum-to-difference ratio", arXiv:2507.18953v2 | partial | cache arXiv:2507.18953, sha256 3ddf2b075ba4d00219d2bf7205c0ce492d20e8260113ea71f08358282d1d6db3; abstract and opening of §1 only. |
+| S19 | Chebolu, Khare, Sen, "Maps preserving the sum-to-difference ratio in characteristic p", arXiv:2507.20604v1 | abstract/metadata only | cache arXiv:2507.20604, sha256 bd48294136826716a52f6cfa7770f412e7284891a75cbf2a44f7f82c0583f5d6; fetched, title record only, not read. |
+| S20 | "Topological reconstruction theorems for varieties", arXiv:2003.04847 | abstract/metadata only | web-search snippet only ("generic fundamental theorems" with a large fraction of lines preserved over finite fields). Authors not retrieved from a consulted record, so none asserted. Dismissed: not a pencil-restricted statement. |
+| S21 | Franceti\'c, Herke, McKay, Wanless (FHMW, already cited), doi:10.1016/j.ejc.2016.10.004 / arXiv:1508.00951 | abstract/metadata only (this audit) | cache arXiv:1508.00951, sha256 abfd75f1197b8d4a6a85b7be185a72c308a30a85bb5a76f9f5bf05b5ef40f0fd; used here only as a citation-graph seed. |
+| S22 | Bhattacharya, Godinho, Majumder, Singhi (BGMS, already cited), arXiv:2104.14863 | abstract/metadata only (this audit) | cache sha256 192b23ba8ab7153a70a241cd3b7bd4145db7ee60e05df817779611291e5ac75b; seed only. |
+| S23 | Gardiner, Praeger, Zhou (GPZ, already cited), doi:10.1112/S0024610701002150 | abstract/metadata only (this audit) | cache sha256 2ecfdef1048f5ded44ec627a20216c1788691d41f1c2713fd19138d512ba18ed; seed only. |
+| S24 | Dyshko (already cited), arXiv:1504.01355; S2 record gives published DOI 10.1007/s10623-016-0247-y | abstract/metadata only (this audit) | cache sha256 a08757c9ac086f886e2658b017a8db1f5f1e26b2bb0eeaccc87487f42696433f; seed only. |
+| S25 | Bruno, Mella (already cited), arXiv:1006.0987 | abstract/metadata only (this audit) | cache sha256 69efe587cf9f65d153b93cd8e85e1a48fd9c172028a2b69ed580f1ec1970d2a0; not re-read; named only because sec:remarks uses it. |
+| S26 | "Diagonal groups and arcs over groups" (2020), doi:10.1007/s10623-021-00907-2 | abstract/metadata only | OpenAlex citing-set record of S8 (title, year, DOI only; author list not retrieved, so none asserted). Dismissed by title. |
+| S28 | Bogomolov–Tschinkel function-field reconstruction papers (search hits for query 3, e.g. arXiv:math/0303075, arXiv:0912.4923) | abstract/metadata only | web-search snippets only; not opened; not relied on. |
+| S27 | The 10 OpenAlex-listed citers of S1 (titles in Screened sets) | screened set | see Screened sets. |
+
+Note on S26: the author list is not taken from a consulted record and is not
+asserted; only title, year and DOI come from OpenAlex.
+
+* Claim (2): lem:isotopy and lem:frobenius — PARTIAL ANTICIPATION
+
+Statement audited (manuscript lines 487–599): for fields F, F' with |F|>=5 and
+D = F\{0,1}, bijections alpha, beta, gamma, delta: D -> D' satisfying
+alpha(x)/beta(y) = gamma(x/y) and (alpha(x)-1)/(beta(y)-1) = delta((x-1)/(y-1))
+for all distinct x, y in D are restrictions of one field isomorphism F -> F'.
+
+Evidence:
+
+1. *Unpunctured multiplicative part (lem:isotopy) is classical.* S8 §2
+   (partial): "In the case of groups, a conjugation can be attained by applying a
+   suitable isotopism, and so the following result is a direct consequence of
+   Albert's well-known theorem [1, Theorem 2]" (S7, secondary only). Isotopisms
+   of group tables are thus known to come from isomorphisms. lem:isotopy is a
+   punctured version (the alphabet omits 1, and the table omits the diagonal
+   x=y) whose normalisation forces the translation part to be trivial and
+   alpha = beta = gamma. Auditor's inference: the punctured form with its
+   "missing diagonal forces alpha = beta" argument was not located; the
+   unpunctured content is Albert's.
+
+2. *The algebraic core of lem:frobenius is anticipated over R.* S1, Lemma 3.6
+   (partial read, verbatim): "Let f : R → R be a multiplicative injection.
+   Assume g(x) = f(x+1) − 1 is also multiplicative. Then f(x) = x for every
+   x ∈ R." Auditor's inference: with g(x) = −lambda(−x), the paper's
+   eq:translate (chi multiplicative and lambda(z) = 1 − chi(1 − z) multiplicative)
+   is the same functional system. S1's proof (i) proves additivity of g by a
+   Cauchy-type manipulation that divides by 2 (it uses g(1/2) = 1/2), and (ii)
+   concludes identity using the order of R. The manuscript's proof is
+   characteristic-free, two-field, starts from four independent bijections on
+   punctured alphabets, and needs only |F| >= 5. S1 §1.3.3 says "many of our
+   results hold for fields other than R. For example, the results hold for Z_p,
+   with p ≠ 2", without proof and without the semilinear (automorphism) case.
+
+3. *Geometric analogue of the whole frame argument, over R.* S1 Theorem 1.7
+   (verbatim, n=2 case relevant): "Let p̄1, ..., p̄n+1 ∈ RPn be generic and let
+   p̄n+2 ∈ RPn be a projective point satisfying p̄n+2 ∉ sp{p̄1, ..., p̄n} and also
+   p̄n+2 ≠ p̄n+1. Let F : RPn → RPn be an injective mapping that maps any
+   projective line containing one of the points p̄1, ..., p̄n+2 onto a projective
+   line. Then F is a projective-linear mapping." For n = 2 this is "lines through
+   the four points of a frame suffice" over R, on the whole plane. S1 also states
+   that in Theorem 1.7 the assumption on the lines through p̄n+2 cannot be
+   removed, the real-plane counterpart of the manuscript's remark that
+   multiplication alone leaves extra symmetries. Auditor's inference: after the
+   manuscript's graph-to-trace-to-centre recovery, the remaining step of
+   thm:main is a punctured (legal points only, traces instead of full lines),
+   arbitrary-field, two-field, semilinear form of S1 Theorem 1.7 with n = 2.
+
+4. *von Staudt-type theorems (S2–S6) are a different input type.* They classify
+   permutations of P^1(F) preserving harmonic quadruples (S5, char ≠ 2),
+   quadruples with a fixed Aut(F)-invariant cross ratio (S6), or a set O of
+   cross-ratio values with k(O) ⊊ F (S2 Cor. 2.15; S2 Remark 2.14 notes the
+   hypothesis fails for F_4). Auditor's inference: the manuscript's input is a
+   bijection of configurations (vertex = 5-point configuration in M_{0,5}(F))
+   compatible with four fibrations, not a permutation of P^1; and S2's hypothesis
+   k(O) ⊊ F excludes prime fields, where lem:frobenius still applies. S2's
+   Cor. 2.5 does extract independent relabelling permutations of O from a single
+   point permutation, which is structurally similar to the gamma, delta
+   relabellings here.
+
+5. *Not anticipations:* S18 (single-function equation f((x+y)/(x−y)) =
+   (f(x)+f(y))/(f(x)−f(y)), solved for Q, R, some subfields and C) and S19 (not
+   read) concern one map, not a compatible family on punctured alphabets.
+
+Verdict: *partial anticipation.* The unpunctured isotopy statement is
+Albert's (S7 via S8); the functional-equation core and the four-pencil
+geometric statement are anticipated over R by S1 (Lemma 3.6, Theorem 1.7).
+Not located anywhere searched: the two-field, characteristic-free form over
+arbitrary fields with |F| >= 5, starting from four independent bijections on
+the punctured alphabet D_F and distinct pairs only.
+
+* Claim (1): thm:main, cor:reconstruction over all fields with |F| >= 9 — NO PREDECESSOR LOCATED
+
+Evidence: no source in the searched coverage reconstructs a projective plane,
+field, or frame from the uncoloured continuation (incompatibility) graph, over
+finite or infinite fields. The closest results are:
+- S8 Props 2.4/2.6 (already cited): Latin-square graph automorphisms are
+  autoparatopisms for order > 4. Unchanged by this audit.
+- S1 Theorem 1.7: real-plane, whole-plane, coloured-lines analogue of the
+  final extension step (see claim (2), item 3). It assumes lines are given; it
+  does not recover them from a graph.
+- S15/S16: Latin-square recovery from Latin-square graphs in polynomial time
+  (abstract/secondary level only).
+- Citation graphs of the seeds (see Screened sets) contained no field-general
+  reconstruction result.
+The earlier audits (papers/continuation-graph-rigidity/2026-07-11-continuation-rigidity-audit-scope.md,
+C1108) covered the finite-field version; this audit adds the infinite-field and
+two-field aspects, for which no predecessor was located.
+
+Verdict: *no predecessor located in the searched coverage*, with the caveat
+that its algebraic final step inherits the partial anticipation of claim (2).
+MathSciNet NOT COVERED, so "to our knowledge" must be kept on any novelty
+sentence.
+
+* Claim (3): lem:local-trace and thm:recognition — PARTIAL ANTICIPATION
+
+Evidence:
+1. Frame graphs are line graphs (intersection graphs) of linear 4-uniform
+   hypergraphs (manuscript sec:def; the tangent lines are the hyperedges' points).
+   S9 §5 (partial) reports: Thm 5.3 [S10] "There is a polynomial algorithm (ALG)
+   to decide whether G ∈ I_1(k), k ≥ 3 with edge degree ≥ 2k^2 − 3k + 1", where
+   edge degree is "the number of triangles in G containing the edge e" (S13
+   method). For k = 4 the bound is 21. Auditor's inference: a frame graph's
+   within-trace edges have at least q − 5 triangles, so for large q S10 already
+   recovers the hypergraph (the traces) in polynomial time; the local trace test
+   is a sharpened, frame-specific instance of the same triangle-counting
+   (edge-degree) technique, with threshold 7 inside N(v) and validity from
+   q >= 13. S10's exact algorithm and running time were not read (secondary only).
+2. S9 §5 also reports S12: recognition of I_1(k) is NP-complete for every
+   k >= 4 at any minimum-degree bound, and Remark 5.1: unrestricted complexity
+   unknown. This frames why the large-degree regime matters.
+3. Query-optimality: the manuscript's argument (an accepted graph has fixed edge
+   count, so flipping an unqueried pair produces a rejected graph with the same
+   answers) is the standard evasiveness-style adversary argument; evasiveness of
+   graph properties is the subject of S14 (metadata only). Auditor's inference:
+   the lower bound is a routine observation, not a priority claim; the manuscript
+   already phrases it as a property of the query model.
+4. Not located: any O(n^2) (equivalently linear in the adjacency-matrix size)
+   recognition of frame continuation graphs or of Latin-square-type graphs of a
+   punctured division table with coordinate certificates.
+
+Verdict: *partial anticipation* of method (triangle/edge-degree splitting for
+linear uniform hypergraph line graphs: S10, S13 via S9) and of the lower-bound
+argument (standard evasiveness reasoning); the specific frame-graph recognizer
+with its certificate: none located.
+
+* Claim (4): prob:list-recognition — NOT SOLVED IN SEARCHED COVERAGE
+
+Evidence: S17 (metadata) gives linear-time recovery of a graph from its line
+graph (the k = 2 case). S9 Remark 5.1 states the general complexity of
+recognising line graphs of k-uniform linear hypergraphs is unknown; S10 gives
+polynomial recognition at large edge degree without (in what was read) an
+O(n^{3/2}) or O(m) bound. Nothing located addresses O(m)-time recognition for
+frame graphs (m = Theta(n^{3/2})).
+
+Verdict: *no predecessor located*; the problem stands as open in the searched
+coverage. Auditor's note: S10's full text should be checked for its running
+time before the problem statement is relied on as open (gap G3 below).
+
+* Screened sets (citation graphs)
+
+Seeds resolved by pinned identifier. Script:
+/tmp/claude-1000/-home-tavis-src-othello/8ca4fd99-2aad-43de-a5cd-42f75819fdba/scratchpad/cites.py
+(session scratch; not evidence; counts fetched 2026-11-27). Load-bearing calls,
+verbatim:
+- OpenAlex: =https://api.openalex.org/works/doi:<DOI or 10.48550/arXiv.<id>>=
+  then =https://api.openalex.org/works?filter=cites:<W-id>&per-page=200&select=title,publication_year,doi=
+- Semantic Scholar: =https://api.semanticscholar.org/graph/v1/paper/<ARXIV:id|DOI:doi>?fields=title,citationCount,externalIds=
+  and =/citations?fields=title,year,externalIds&limit=1000=
+- Crossref: =https://api.crossref.org/works/<DOI>= field =is-referenced-by-count=.
+Empty versus error: each service's HTTP error was captured as a string and is
+recorded as "error" below, never as zero.
+
+| Seed | Pinned id | OpenAlex count (listed) | Crossref count | Semantic Scholar count (listed) |
+|------+-----------+-------------------------+----------------+---------------------------------|
+| BCPS (S8) | arXiv:2007.10726, OpenAlex W3179550431 | 17 (15) | n/a: arXiv id, no DOI used | error 429 on count; citations endpoint returned 14 |
+| FHMW (S21) | doi:10.1016/j.ejc.2016.10.004, W1942517911 | 24 (23) | 8 | 21 (21) |
+| BGMS (S22) | arXiv:2104.14863, W3159337331 | 2 (2) | n/a | error 429 on count; citations endpoint returned 1 |
+| GPZ (S23) | doi:10.1112/S0024610701002150, W2110576797 | 20 (20) | 14 | 27 (27) |
+| Dyshko (S24) | arXiv:1504.01355, W1443755449 | 5 (5) | n/a | error 429 on count and list |
+| Halevi–Kaplan (S2) | doi:10.1017/S0305004119000021, W2963994904; arXiv:1803.08520 | 1 (1) | 0 | 404 on DOI; 0 on ARXIV:1803.08520 |
+| Artstein-Avidan–Slomka (S1) | doi:10.1142/S0219199716500590, W2338649318 | 12 (10) | 5 | 11 (list not retrieved) |
+
+Disagreements are reportable: Crossref is consistently lowest (FHMW 8 vs 24;
+GPZ 14 vs 27); OpenAlex lists fewer works than its own count for BCPS, FHMW
+and S1.
+
+Screen: union of OpenAlex and Semantic Scholar lists per seed (largest
+available set), over titles only, discriminator verbatim
+=field|automorph|reconstruct|recogni|cross.?ratio|latin|quasigroup|isotop|frame|\barcs?\b|projective|division|semilinear|rigid|\bnets?\b|staudt|continuation=
+(case-insensitive). Union sizes: BCPS 17, FHMW 28, BGMS 3, GPZ 25, Dyshko 5,
+Halevi–Kaplan 1. Hits: BCPS 3 (S26 "Diagonal groups and arcs over groups";
+"The operad of Latin hypercubes"; "A note on the automorphism group of the
+Hamming graph"), all dismissed by title as not addressing field reconstruction
+or the frame lemmas; GPZ 10, all "arc" in the graph-theoretic s-arc sense
+(2-arc-transitive, 3-arc graphs), dismissed. S1's 10 listed citers screened by
+title by eye: Lipschitz/monotone extensions, bi-geodesic maps, order-preserving
+maps on convex-function cones, two papers titled "The fundamental theorem of
+affine geometry" (Extracta Math. 2023), one in (L^0)^n, "On geometrical
+characterizations of R-linear mappings", a UAV paper, a convex-polygon paper:
+none is a field-general or punctured four-pencil theorem (title-level screen;
+the two Extracta papers are the residual risk, gap G4).
+
+Screen limits: titles only; Semantic Scholar lists missing for BCPS count,
+BGMS, Dyshko, S1.
+
+* Load-bearing web queries (verbatim)
+
+1. =multiplicative bijection f(1-x)=1-f(x) field automorphism characterization= (extended)
+2. =bijections of projective line preserving cross-ratio field automorphism von Staudt harmonic quadruples arbitrary field theorem=
+3. =field determined by multiplicative group and the relation x+y=1 reconstruction Bogomolov Tschinkel=
+4. =4-net four pencils of lines through quadrangle vertices projective plane net isomorphism induced by collineation field automorphism= (extended)
+5. =automorphism group Latin square graph Cayley table group autoparatopism isotopism Albert theorem isotopic groups isomorphic=
+6. =bijection rational points M_{0,5} forgetful maps M_{0,4} field automorphism combinatorial rigidity cross-ratio fibres= (extended)
+7. =Hoffman 1951 "cross ratio" projective line bijection preserving quadruples given cross ratio semilinear Annals=
+8. =evasiveness non-monotone graph property recognition adjacency matrix query complexity every pair queried property determined by edge count "evasive"=
+9. =recognition algorithm Latin square graphs net graphs strongly regular polynomial time recognize line graph of linear hypergraph rank 4=
+10. =Jacobson Kézdy Lehel recognizing intersection graphs of linear uniform hypergraphs minimum degree polynomial Naik Rao Shrikhande Singhi=
+11. ="f(1-x)=1-f(x)" multiplicative map field automorphism additive proof lemma= (surfaced S1, the decisive hit)
+12. =map preserving lines through four points in general position projective plane arbitrary field semilinear "fundamental theorem" pencils finite field generalization Artstein-Avidan Slomka= (extended; found no field-general version of S1 Thm 1.7)
+
+Queries 1, 3, 6 returned nothing on point; query 3 surfaced S28, which was not
+opened and is not relied on.
+
+* Coverage statement
+
+Searched and found nothing (licenses the negatives above, at the stated depth):
+- web search (queries 1–12), arXiv full texts S1–S4, S8, S9, S18 at the
+  sections listed;
+- OpenAlex and Crossref citing sets for all seeds; Semantic Scholar where it
+  answered.
+
+Could not access (licenses nothing; open gaps carried forward):
+- G1 MathSciNet: NOT COVERED (institutional authentication). Keep "to our
+  knowledge" on every novelty sentence for claims (1)–(4).
+- G2 zbMATH Open: not queried in this session (budget). Reachable; a follow-up
+  should run MSC 51A05/51E15/05B15 queries.
+- G3 S10 (Jacobson–Kézdy–Lehel) full text: Springer paywall; running time of
+  its algorithm unknown, relevant to claims (3) and (4).
+- G4 The two 2023 Extracta Math. "fundamental theorem of affine geometry" papers
+  citing S1: title-level only.
+- G5 Semantic Scholar: HTTP 429 for BCPS count, BGMS, Dyshko; S1 citing list not
+  retrieved.
+- G6 Schreier–Sperner (S5), Hoffman (S6), Albert (S7): primary texts not read;
+  characterisations are secondary.
+- Google Scholar: not attempted (blocks automated access).
+
+* Mystery ledger
+
+- M1 Why does S1 need p̄n+2 ∉ sp{p̄1,…,p̄n} and remark that the (n+2)nd pencil
+  cannot be dropped, while the manuscript needs all four tangent pencils and
+  shows triangles fail? Settled at the level of an analogy (auditor's
+  inference): both say multiplication alone (three pencils) leaves the
+  multiplicative group's automorphisms, and the fourth pencil supplies
+  translation. No further gap.
+- M2 S2 requires k(O) ⊊ F, so von Staudt-type statements with a single
+  preserved cross-ratio set fail over prime fields, yet lem:frobenius works over
+  every field with |F| >= 5. Open (auditor's inference): the four-fibration
+  input carries more than any single cross-ratio relation on P^1. Owner: a
+  successor card if the paper wants to state the contrast (see
+  proposed-changes.org, judo option J3).
