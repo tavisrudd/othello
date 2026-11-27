@@ -50,6 +50,12 @@ generic isomorphism 0.012/0.016/0.030 s at q=13/17/19 (was 0.049/0.340/0.758 s).
 Commits: 6bccd5d9f (paper, recognizer, registries); follow-up commit with
 the review fixes and prob:list-recognition.
 
+Mirror: ~/src/math-papers/continuation-graph-rigidity synced from 3b6a05442
+(audit findings=0; sync changed 12 paths), mirror commit 6954a73 (not
+pushed). In the mirror, =make check= and check_manuscript_build.py pass;
+verification/SHA256SUMS is byte-identical to the authority; exporter
+=verify= reports content_sha256 c6d2b0f6f1bcc15222d63bfbc2c8e50ec736f10869f2745d01907dcd432b1969.
+
 * Independent review
 
 A fresh sub-agent refereed commit 6bccd5d9f adversarially (Claude Opus; the

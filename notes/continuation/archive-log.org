@@ -7,6 +7,8 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 22:29] [[file:../C1244/index.org][C1244]] — Both upgrades TRUE-with-corrections (aaa8177c1): field-general |F|>=9 (true failures q in {2,3,4,5,8}); O(n^2) recognition with corrected trace coverage; optimal only in matrix model. Landing needs successor card
+- [2026-11-27 Fri 10:02] [[file:../C1245/index.org][C1245]] — Landed C1244 changes 1-5 (option 1) + review fixes + prob:list-recognition; recognizer O(n^2), certs byte-identical; mirror 6954a73 verified
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation
