@@ -2,13 +2,23 @@
 :PROPERTIES:
 :CARD_ID:  C1251
 :LANE:     continuation
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User request 2026-11-27: lit audit per paper modified this week (C1245, C1250 added results)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :ID: org:01a21e15-1719-74b3-b3c9-747bd2ce8bc0
 :ADDED: [2026-11-27 Fri 10:37]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 10:45]
+  Note: audit dispatched
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba/agent:ac0eaa701a54d1806
+- Card state STARTED → DONE [2026-11-27 Fri 10:56]
+  Note: No claim pre-empted; claims 2-3 partially anticipated (Artstein-Avidan-Slomka over R, Albert isotopy; Jacobson-Kezdy-Lehel method); 28 sources, 0 full text; 38f6c2167
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :END:
 #+title: C1251 — Literature audit of this week's new results in continuation-graph-rigidity (field-general rigidity, two-field division-table lemmas, local trace test, optimal O(n^2) recognition)
 #+date: 2026-11-27
@@ -62,10 +72,15 @@ manuscript attribution or claim-ledger rows (novelty text has one home) and
 the list of surfaces that repeat each claim (manuscript, README, summary,
 handoff).
 
-* TODO Literature audit of this week's new results in continuation-graph-rigidity (field-general rigidity, two-field division-table lemmas, local trace test, optimal O(n^2) recognition)
+* DONE Literature audit of this week's new results in continuation-graph-rigidity (field-general rigidity, two-field division-table lemmas, local trace test, optimal O(n^2) recognition)
 :PROPERTIES:
 :ID: org:01a21e15-1719-74b3-b3c9-7478e0b0db6e
 :ADDED: [2026-11-27 Fri 10:37]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 10:56] \\
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :END:
 
 Audit claims 1-4 in Context; stop when the gate's report and proposed-changes
