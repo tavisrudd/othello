@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1276
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f50-9d0a-7159-ab09-d4879bf6422c
+:ADDED: [2026-11-27 Fri 16:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 16:21]
+  Note: Folding C1269 (Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7) into Paper II and syncing mirror
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 16:24]
+  Note: Folded q=n Schreier-graph rigidity (all prime powers n>=7) into Paper II (c0a5fcb76), added G8(F_8) cert, synced and verified mirror (cf2cf65)
+  User: tavis
+:END:
+#+title: C1276 — Fold C1269 (Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7) into Paper II and sync mirror
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f50-9d0a-7159-ab09-d4860d5b7054
+:ADDED: [2026-11-27 Fri 16:21]
+:END:
+
+Fold C1269 (Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7) into Paper II and sync mirror
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f50-9d0a-7159-ab09-d4859ee505a4
+:ADDED: [2026-11-27 Fri 16:21]
+:END:
+
+Allowed paths: =papers/m0n-forgetful-rigidity/=, =notes/C1276/=, and downstream mirror =~/src/math-papers/m0n-forgetful-rigidity=.
+Gate: Add $G_8(\F_8)$ to =verification/m0n_boundary_and_hierarchy.py= + =.json= + =SHA256SUMS=, fold Proposition~\ref{prop:schreier-boundary} into =m0n_forgetful_rigidity.tex=, upgrade Theorem 1.1(i) and Table 1 to $|F| \ge n$ ($n \ge 7$), remove Problem 7.1, rebuild PDF cleanly (=make distclean && make all warnings=), audit (=findings=0=), sync + verify mirror.
+
+* DONE Fold C1269 (Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7) into Paper II and sync mirror
+:PROPERTIES:
+:ID: org:01a21f50-9d0a-7159-ab09-d484c30c2c86
+:ADDED: [2026-11-27 Fri 16:21]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 16:24] \\
+  User: tavis
+:END:
+
+Completed all deliverables:
+- Authority commit: =c0a5fcb76= on =main= (new =m0n_boundary_and_hierarchy.json= SHA-256 =9e1cf9a48eeb15e3bb537a64c7400569596c08ca714449c423762c763caa15ab=).
+- Clean PDF rebuild: =make distclean && make all warnings= PASS (0 warnings, 0 undefined refs).
+- Export audit: =findings=0=; mirror sync + verify PASS (=content_sha256=476a65f71a1a4e9952a862bf689a1b8b303269bb982c0e79c4f26a6922d84539=); mirror forward commit =cf2cf65= on =main= (not pushed); =sha256sum -c SHA256SUMS= PASS.
