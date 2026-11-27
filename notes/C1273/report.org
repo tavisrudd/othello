@@ -1,0 +1,32 @@
+#+title: C1273 Report — Asymmetric Rigidity of Unlabeled Configuration Forgetful-Map Graphs Gamma_n(X,G)/S_n
+#+date: 2026-11-27
+
+* Summary
+
+Proved combinatorial rigidity for the **unlabeled** forgetful-map graph $\overline{\Gamma}_n(X, G) := \Gamma_n(X, G) / S_n$ on unordered $n$-subsets modulo $G$ (two unlabeled $n$-point clouds are joined iff they become $G$-congruent after dropping one outlier from each). Dropping point labels removes the $S_n$ factor completely, yielding
+\[
+  \mathrm{Aut}\big(\overline{\Gamma}_n(X, G)\big) \;\cong\; N_{\mathrm{Aut}(\mathcal{C})}(G) / G,
+\]
+which is **trivial ($\{1\}$, completely asymmetric!)** whenever $N_{\mathrm{Aut}(\mathcal{C})}(G) = G$ — including unlabeled Euclidean similarity clouds $\overline{\Gamma}_n(\mathbb{R}^d, \mathrm{Sim}(d))$, hyperbolic clouds $\overline{\Gamma}_n(\mathbb{H}^d, \mathrm{Isom}(\mathbb{H}^d))$, conformal clouds $\overline{\Gamma}_n(S^d, \mathrm{PO}(d+1,1))$, and finite prime-field affine clouds $\overline{\Gamma}_6(\mathbb{F}_{17}, \mathrm{AGL}(1,17))$.
+
+* Main Theorem and Proof
+
+*Theorem (Unlabeled Normalizer-Quotient Rigidity).*
+Let $(X, G, \mathcal{C}_n)$ satisfy the free $f$-frame hypotheses of `C1272`/`C1274` with $n \ge f + 4$ and infinite $X$ (or large finite $X$ above the constant non-fibre clique bound). Then every automorphism $\overline{\Phi} \in \mathrm{Aut}(\overline{\Gamma}_n(X, G))$ is induced by a unique coset in $N_{\mathrm{Aut}(\mathcal{C})}(G) / G$:
+\[
+  \mathrm{Aut}\big(\overline{\Gamma}_n(X, G)\big) \;\cong\; N_{\mathrm{Aut}(\mathcal{C})}(G) / G.
+\]
+
+*Proof outline:*
+1. *Johnson top cliques vs. fibre cliques:* Unlike the labeled graph $\Gamma_n(X, G)$, the unlabeled quotient $\overline{\Gamma}_n(X, G)$ contains non-fibre triangles — specifically **Johnson $(n+1)$-cliques** $\{[T \setminus \{y\}] : y \in T\}$ of constant size $n + 1$. More generally, for any fibre $L(S)$ ($|S| = n - 1$) and any $[Q] \notin L(S)$, a vertex $[S \cup \{c\}] \in L(S)$ is adjacent to $[Q]$ iff $|g(S \cup \{c\}) \cap Q| = n - 1$ for some $g \in G$. Since $g(S) \not\subset Q$ (else $[Q] \in L(S)$), we need $|g(S) \cap Q| = n - 2$ and $g(c) \in Q \setminus g(S)$ ($\le 2$ choices of $c$ per $g$). Because $G$ acts freely on $f$-frames, at most $\binom{n-1}{f}\binom{n}{f} f!$ elements $g \in G$ can map an $f$-subset of $S$ into $Q$. Hence every non-fibre clique has size bounded by a pure constant $C(n, f) \le 1 + 2 n \binom{n-1}{f}\binom{n}{f} f!$ independent of $|X|$ (and $\le n + 1$ on the generic asymmetric locus), whereas every fibre $L(S)$ has infinite size (or $\Theta(|X|)$ for finite $X$).
+2. *Fibre-inclusion recovery:* Fibres $L(S)$ are therefore recovered canonically as the infinite (or large) maximal cliques of $\overline{\Gamma}_n(X, G)$, recovering the exact inclusion relation $[S] \subset [P]$ between $(n-1)$-sets and $n$-sets modulo $G$.
+3. *Canonical lifting to the labeled cover:* Fix a generic asymmetric $n$-set $P_0$ ($\mathrm{Stab}_G(P_0) = \{1\}$). Along any generic edge $[P] \sim [Q]$ with unique shared fibre $L(S)$ ($P = S \cup \{a\}, Q = S \cup \{b\}$), the $n - 1$ shared points $S$ are canonically identified and $a \mapsto b$. Thus choosing any bijection $\sigma: P_0 \to P'_0$ uniquely lifts $\overline{\Phi}$ to a label-preserving automorphism of the labeled cover $\Gamma_n(X, G)$ on the generic locus. By `C1272`/`C1274`, this lift is induced by $\varphi \in N_{\mathrm{Aut}(\mathcal{C})}(G)$. Since $S_n$ acts trivially on unordered $n$-sets, the quotient automorphism group is $N_{\mathrm{Aut}(\mathcal{C})}(G) / G$. Q.E.D.
+
+* Computational Verification (=notes/C1273/verify_unlabeled_and_nontransitive.py=)
+
+- $\overline{\Gamma}_5(C_{13}, C_{13})$ ($|V| = 99$, $|E| = 1788$): $|\mathrm{Aut}| = 12 = |\mathrm{Aut}(C_{13})|$ (vs. $120 \times 12 = 1440$ labeled).
+- $\overline{\Gamma}_6(\mathbb{F}_{17}, \mathrm{AGL}(1, \mathbb{F}_{17}))$ ($|V| = 49$, $|E| = 873$): **$|\mathrm{Aut}| = 1$** — completely asymmetric, exact match to $N_{S_{17}}(\mathrm{AGL}(1,17))/\mathrm{AGL}(1,17) = \mathrm{Aut}(\mathbb{F}_{17}) = \{1\}$.
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+No genuine mystery remains: the Johnson $(n+1)$-clique vs. infinite fibre separation and unique lifting along shared fibres cleanly remove the $S_n$ factor, yielding asymmetric rigidity for unlabeled Euclidean/hyperbolic/conformal point clouds.

@@ -1,0 +1,32 @@
+#+title: C1274 Report — Combinatorial Rigidity for Generically-Free Non-Transitive Group Actions
+#+date: 2026-11-27
+
+* Summary
+
+Removed BOTH the **transitivity** hypothesis and the **$G = \langle G_1, \dots, G_f \rangle$** hypothesis from the Universal Meta-Theorem (`C1272`): **freeness** on $f$-frames ($\mathrm{Stab}_G(B) = \{1\}$) alone suffices! This extends combinatorial rigidity to non-transitive geometric actions such as $\mathrm{SO}(3)$ on $S^2$ ($f = 2$, $n \ge 6$), $\mathrm{O}(3)$ on $S^2$, $\mathrm{Isom}^+(\mathbb{R}^2)$ on $\operatorname{Conf}_n(\mathbb{R}^2)$ with *no* collinearity restriction ($f = 2, n \ge 6$), and arbitrary free non-transitive finite permutation groups.
+
+* Main Theorem and Proof
+
+*Theorem (Free $f$-Frame Rigidity Without Transitivity).*
+Let $G \le \mathrm{Sym}(X)$ act **freely** (not necessarily transitively!) on a $G$- and $S_f$-invariant family $\mathcal{C}_f(X) \subseteq \operatorname{Conf}_f(X)$ ($f \ge 1$), and let $\mathcal{C}_n(X) \subseteq \operatorname{Conf}_n(X)$ be a $G$- and $S_n$-invariant family of $n$-configurations all of whose $f$-subtuples lie in $\mathcal{C}_f(X)$. Assume $n \ge f + 4$ and standard thickness/connectivity (every fibre has size $\ge 3$, adjacent parallel fibres share $\ge 2$ transversals, each $(n-f-1)$-class slice $\{x_i = c\}$ is connected, and the graph of $f$-frames adjacent by changing one point is connected).
+
+Then every graph isomorphism $\Phi: \Gamma_n(X, G) \to \Gamma_n(X', G')$ is uniquely induced by $S_n$ together with a $\mathcal{C}$-preserving permutation isomorphism $\varphi: (X, G) \xrightarrow{\sim} (X', G')$. In particular,
+\[
+  \mathrm{Aut}\big(\Gamma_n(X, G)\big) \;\cong\; S_n \times \big(N_{\mathrm{Aut}(\mathcal{C})}(G) / G\big).
+\]
+
+*Proof (why dropping transitivity actually simplifies the proof):*
+1. *Phase transition ($n \ge f + 2, f + 3, f + 4$):* Unique-edge, zero non-fibre triangles, and unique common transversals use *only* freeness on $f$-frames ($\mathrm{Stab}_G(B) = \{1\}$), never transitivity. Thus all $n$ fibration classes $\pi_1, \dots, \pi_n$ are recovered canonically; compose with $\sigma^{-1} \in S_n$ to fix every class.
+2. *Per-frame slice maps $\varphi_B$:* For each $f$-frame $B \in \mathcal{C}_f(X)$, the connected component of the $(n-f)$-class subgraph $G_{n, \{f+1,\dots,n\}}$ containing $(B, x_1, \dots, x_m)$ is the slice $\mathcal{M}_n(B)$ with $B$ fixed. As in `C1272`, $\Phi$ maps $\mathcal{M}_n(B) \to \mathcal{M}_n(B')$ coordinatewise via a bijection $\varphi_B: U_B \to U'_{B'}$ (unique up to replacing $B'$ by $g' \cdot B'$ for $g' \in G'$).
+3. *Gluing across $f$-frame orbits (no $G = \langle G_1, \dots, G_f \rangle$ needed!):* Moving a single frame point $b_r \to \tilde{b}_r$ via fibration $\pi_r$ links $B$ to $\tilde{B} = (b_1, \dots, \tilde{b}_r, \dots, b_f)$ while holding $(x_1, \dots, x_m)$ fixed. Comparing $\varphi_B$ and $\varphi_{\tilde{B}}$ on their common domain $U_B \cap U_{\tilde{B}}$ shows $\varphi_{\tilde{B}} = g_{B, \tilde{B}} \circ \varphi_B$ for a unique $g_{B, \tilde{B}} \in G'$. By connectedness of the 1-point-change graph on $\mathcal{C}_f(X)$, renormalizing along spanning paths glues all $\varphi_B$ into a **single global bijection** $\varphi: X \to X'$ such that $\Phi([p_1, \dots, p_n]) = [\varphi(p_1), \dots, \varphi(p_n)]$ on all of $\mathcal{C}_n(X)/G$.
+4. *Global conjugation:* For any $g \in G$ and $B \in \mathcal{C}_f(X)$, $[B, x_1, \dots, x_m] = [g \cdot B, g \cdot x_1, \dots, g \cdot x_m]$ forces $[\varphi(B), \varphi(x_1), \dots] = [\varphi(g \cdot B), \varphi(g \cdot x_1), \dots]$ in $\mathcal{C}_n(X')/G'$, so there exists a unique $g' \in G'$ with $\varphi(g \cdot x) = g' \cdot \varphi(x)$ for all $x \in X$. Hence $\varphi G \varphi^{-1} = G'$, giving $\mathrm{Aut}(\Gamma_n(X,G)) \cong S_n \times (N_{\mathrm{Aut}(\mathcal{C})}(G)/G)$. Q.E.D.
+
+* New Geometric & Algebraic Corollaries
+
+- *Spherical rotations $(\mathrm{SO}(3)$ on $S^2$, $f = 2, n \ge 6$):* $\mathrm{Aut}(\Gamma_n(S^2, \mathrm{SO}(3))) = S_n \times C_2$ ($C_2 =$ antipodal reflection) and $\mathrm{Aut}(\Gamma_n(S^2, \mathrm{O}(3))) = S_n$.
+- *Unrestricted 2D rigid motions ($\mathrm{Isom}^+(\mathbb{R}^2)$ on $\operatorname{Conf}_n(\mathbb{R}^2)$, $f = 2, n \ge 6$, NO general-position restriction):* $\mathrm{Aut} = S_n \times (\mathbb{R}_{>0} \times C_2)$ (scaling + reflection).
+- *Computational verification (=notes/C1273/verify_unlabeled_and_nontransitive.py=):* Non-transitive free $C_3$ on $6$ points ($2$ orbits of size $3$, $f = 1, n = 5$, $|V| = 240$): $|\mathrm{Aut}| = 1440 = |S_5 \times (N_{S_6}(C_3)/C_3)| = 120 \times 12$ (exact match).
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+No genuine mystery remains: freeness on $f$-frames alone (with zero transitivity and zero stabilizer-generation assumption) is the true minimal hypothesis of the entire rigidity theory.

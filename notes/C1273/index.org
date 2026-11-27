@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1273
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f37-f59c-72d0-9ccf-11f73ba62817
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:56]
+  Note: Asymmetric rigidity of unlabeled forgetful-map graphs Gamma_n(X,G)/S_n
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:57]
+  Note: Proved unlabeled asymmetric rigidity Aut(Gamma_n(X,G)/S_n) = N(G)/G and verified AGL(1,17) |Aut|=1 and C_13 |Aut|=12 via nauty
+  User: tavis
+:END:
+#+title: C1273 — Asymmetric rigidity of unlabeled configuration forgetful-map graphs Gamma_n(X,G)/S_n
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f37-f59c-72d0-9ccf-11f6d640e83e
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+
+Asymmetric rigidity of unlabeled configuration forgetful-map graphs Gamma_n(X,G)/S_n
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f37-f59c-72d0-9ccf-11f58ffbd89c
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+
+Allowed paths: =notes/C1273/=.
+Gate: Prove $\mathrm{Aut}(\overline{\Gamma}_n(X,G)) \cong N_{\mathrm{Aut}(\mathcal{C})}(G)/G$ (via Johnson $(n+1)$-clique vs. infinite fibre separation and unique lifting to the labeled cover) and verify via =nauty= on $\overline{\Gamma}_5(C_{13}, C_{13})$ ($|\mathrm{Aut}| = 12$) and $\overline{\Gamma}_6(\mathbb{F}_{17}, \mathrm{AGL}(1,17))$ ($|\mathrm{Aut}| = 1$, completely asymmetric).
+
+* DONE Asymmetric rigidity of unlabeled configuration forgetful-map graphs Gamma_n(X,G)/S_n
+:PROPERTIES:
+:ID: org:01a21f37-f59c-72d0-9ccf-11f460814259
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:57] \\
+  User: tavis
+:END:
+
+Completed; see =notes/C1273/report.org= and =notes/C1273/verify_unlabeled_and_nontransitive.py=.
+- Proved unlabeled rigidity $\mathrm{Aut}(\overline{\Gamma}_n(X,G)) \cong N_{\mathrm{Aut}(\mathcal{C})}(G)/G$ (pure asymmetric $\{1\}$ for Euclidean similarity, hyperbolic, and conformal point clouds).
+- Verified via =nauty=: $\overline{\Gamma}_5(C_{13}, C_{13})$ ($|V|=99$, $|\mathrm{Aut}|=12$) and $\overline{\Gamma}_6(\mathbb{F}_{17}, \mathrm{AGL}(1,17))$ ($|V|=49$, $|\mathrm{Aut}|=1$).

@@ -30,6 +30,8 @@
 - [2026-11-27 Fri 15:39] [[file:../C1270/index.org][C1270]] — Resolved Problem 7.3 over division rings D: Inn(D) unique-edge obstruction, d=1 vs d>=2 anti-automorphism split, framed d>=2 FTPG rigidity, verified over Q-quaternions
 - [2026-11-27 Fri 15:39] [[file:../C1271/index.org][C1271]] — Proved sharp k=n-d-1 affine rigidity for A(d,n)(F) via hyperplane-at-infinity puncture (nauty verified) and pure S_n rigidity for Euclidean Sim(d) consistency graphs
 - [2026-11-27 Fri 15:43] [[file:../C1272/index.org][C1272]] — Proved Universal Normalizer-Quotient Rigidity Meta-Theorem Aut(Gamma_n(X,G)) = S_n x (N(G)/G) (n>=f+4) and verified on S_3, C_7, D_4, Q_8 via nauty
+- [2026-11-27 Fri 15:57] [[file:../C1273/index.org][C1273]] — Proved unlabeled asymmetric rigidity Aut(Gamma_n(X,G)/S_n) = N(G)/G and verified AGL(1,17) |Aut|=1 and C_13 |Aut|=12 via nauty
+- [2026-11-27 Fri 15:57] [[file:../C1274/index.org][C1274]] — Removed transitivity and stabilizer-generation from C1272 (freeness on f-frames suffices; SO(3) on S^2, unrestricted Isom+(R^2), verified non-transitive C_3 on 6 pts |Aut|=1440)
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

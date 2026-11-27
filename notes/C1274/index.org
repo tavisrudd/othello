@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1274
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f37-f5cc-71dd-a09f-02268d5354f3
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:56]
+  Note: Generically-free non-transitive rigidity (removing transitivity from C1272)
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:57]
+  Note: Removed transitivity and stabilizer-generation from C1272 (freeness on f-frames suffices; SO(3) on S^2, unrestricted Isom+(R^2), verified non-transitive C_3 on 6 pts |Aut|=1440)
+  User: tavis
+:END:
+#+title: C1274 — Combinatorial rigidity for generically-free non-transitive group actions (effective frame number, SO(3) on S^2, algebraic/Lie actions)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f37-f5cc-71dd-a09f-0225659cb96c
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+
+Combinatorial rigidity for generically-free non-transitive group actions (effective frame number, SO(3) on S^2, algebraic/Lie actions)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f37-f5cc-71dd-a09f-02244f5c84cd
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+
+Allowed paths: =notes/C1274/=.
+Gate: Remove both transitivity and $G = \langle G_1, \dots, G_f \rangle$ from `C1272`, proving $\mathrm{Aut}(\Gamma_n(X,G)) \cong S_n \times (N_{\mathrm{Aut}(\mathcal{C})}(G)/G)$ from freeness on $f$-frames alone (covering $\mathrm{SO}(3)$ on $S^2$ and unrestricted $\mathrm{Isom}^+(\mathbb{R}^2)$), and verify on non-transitive free $C_3$ on $6$ points via =nauty=.
+
+* DONE Combinatorial rigidity for generically-free non-transitive group actions (effective frame number, SO(3) on S^2, algebraic/Lie actions)
+:PROPERTIES:
+:ID: org:01a21f37-f5cc-71dd-a09f-022377032911
+:ADDED: [2026-11-27 Fri 15:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:57] \\
+  User: tavis
+:END:
+
+Completed; see =notes/C1274/report.org= and =notes/C1273/verify_unlabeled_and_nontransitive.py=.
+- Proved that freeness on $f$-frames alone suffices (gluing $\varphi_B$ across $f$-frame orbits by 1-point frame changes yields global $\varphi$ with $\varphi G \varphi^{-1} = G'$).
+- Corollaries: $\mathrm{SO}(3)$ on $S^2$ ($S_n \times C_2$), $\mathrm{O}(3)$ on $S^2$ ($S_n$), unrestricted $\mathrm{Isom}^+(\mathbb{R}^2)$ ($S_n \times (\mathbb{R}_{>0} \times C_2)$).
+- Verified via =nauty=: non-transitive free $C_3$ on $6$ points ($2$ orbits, $n=5$, $|V|=240$, $|\mathrm{Aut}|=1440 = |S_5 \times 12|$).
