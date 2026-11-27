@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1249
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   user request after C1248
 :CREATED_BY: human:tavis
@@ -12,6 +12,9 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-27 Fri 10:10]
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 10:19]
+  Note: Rewrote papers/summary/README.md (13.8k->2.9k words), split ABSTRACTS.md, added Mermaid map + 4 visually verified SVGs, removed unused telemetry charts (auth 2b9dc790b; mirror 971ed32 + a020e61)
   User: tavis
 :END:
 #+title: C1249 — Review prose and organization of math-papers-summary README
@@ -41,11 +44,19 @@ Gate: (1) completed editorial review recorded in =notes/C1249/review.md=;
 (2) await user selection (Option A vs Option B vs hybrid) before rewriting
 =papers/summary/README.md=.
 
-* TODO Review prose and organization of math-papers-summary README
+* DONE Review prose and organization of math-papers-summary README
 :PROPERTIES:
 :ID: org:01a21dfc-6452-7606-943e-240a05c82592
 :ADDED: [2026-11-27 Fri 10:10]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 10:19] \\
+  User: tavis
+:END:
 
-Review recorded in [[file:review.md][review.md]]. Awaiting user choice on
-reorganization option before executing rewrite.
+Review recorded in [[file:review.md][review.md]]. Executed Option A + Mermaid
+constellation map + 4 deterministic mathematical SVGs (=generate_diagrams.py=) +
+split =ABSTRACTS.md= + removed unused =figures/research-activity/= telemetry
+charts. All 4 SVGs visually verified via =rsvg-convert=; zero broken URLs or
+anchors; zero private-repo coupling; synced byte-for-byte to
+=~/src/math-papers/math-papers-summary=.
