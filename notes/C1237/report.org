@@ -1,0 +1,61 @@
+#+title: C1237 report — C1223 audit correctness fixes, complete-repair-ports
+#+date: 2026-11-26
+
+* Scope
+Phase 1 (manuscript only). Source audit: notes/C1223/report--complete-repair-ports.org,
+section "Subtle technical gaps, edge cases, and overclaims" (two items) plus one
+cross-reference error from its prose section. Prose restructuring, symbol renaming,
+introduction trimming, and all math upgrades (exact epsilon_{j,T} formula, q-binomial
+collapse, any-rank MDS rigidity, bi-labelled mu) are out of scope and untouched.
+
+* Items
+1. Missing qualifier in thm:main — CONFIRMED, CORRECTED.
+   Gamma_{j,t} minimizes only over T <= W_P (compositional_recovery.tex:148), but the
+   theorem spoke of "a nonconfined recovery system ... in recovered dimension t" with no
+   restriction on T, while the global system definition (lines 136-139) does not restrict
+   T to W_P. A target T <= U_P not locally helper-recoverable can be globally recovered
+   by a nonconfined system outside the minimum, so the unqualified claim overreaches.
+   thm:ungated-ranked-confinement (sections/03-positive-density.tex:162-164) already
+   carries the qualifier. Fix: compositional_recovery.tex:166-169 now reads "for a
+   helper-recoverable target subspace T <= W_P of dimension t" and "confinement through
+   radius r of every such system". The audit's alternative (minimize over all T <= U_P
+   using mu(0) = infinity) was not adopted: the nonzero-B terms can be finite for
+   T not <= W_P, so it is not obviously equivalent.
+2. Associativity phrasing in prop:prescribed-coset-composition — CONFIRMED (precision
+   gap, not false), CORRECTED. eq:target-cost-composition consumes Lambda_{B,J_e,T} and
+   U_{P_e}, not mu_{B,P_e,T}, so it iterates through that pair rather than through mu
+   itself (U_P of the composite is phi_A of the blockwise U_{P_e}, and Lambda_{.,J,T}
+   iterates by eq:coset-cost-composition restricted to helpers). Fix:
+   sections/03-positive-density.tex:423-425 now says the second formula carries the pair
+   (Lambda_{.,J,T}, U_P) from level to level. The bi-labelled rewrite (audit upgrade 5)
+   was not done.
+3. "Proposition~\ref{prop:rank-bounded-outer-tests}" (prose item) — CONFIRMED, CORRECTED:
+   the label sits on a theorem environment (sections/09-contextual-refinement.tex:171);
+   sections/03a-exact-recovery-optimization.tex:171 now says "Theorem~". Label unchanged.
+
+Front matter: \date August 2026 -> November 2026 (compositional_recovery.tex:44).
+
+* Annotation layer
+Read notes/formal-annotation-conventions.md. Both edited statements carry
+\coverage{absent}. Re-examined their claim-map rows in lean/verification/claims.json:
+the thm:main row's hypotheses already say "nonzero helper-recoverable target", and the
+prop:prescribed-coset-composition row already says "helper-restriction costs together
+with target images give the target-normalized recursion"; both rows match the corrected
+statements, so no row text changed. Statement digests refreshed with
+`python3 lean/verification/refresh_claim_digests.py thm:main prop:prescribed-coset-composition`
+(pure hashing; no Lean run). `check_formal_artifact.py --source-only` passes inside
+`make check`.
+
+* Build
+`make update-pdf` then `make check` (verification/verify_release.py: formal source-only
+gate, deterministic clean build vs tracked PDF, example replay): PASS, 44 pages,
+warning-free, 32 claims, 4 Lean terminals.
+
+* Lean impact
+None. thm:main has no Lean declaration (coverage absent, no terminals; human proof only),
+nor does prop:prescribed-coset-composition. The paper's Lean terminals cover other
+statements and are unaffected. No Lean build, lake, or generator was run.
+
+* Mirror pending
+~/src/math-papers/compositional-recovery exists and has NOT been updated (Phase 1 forbids
+mirror writes). Propagate per notes/export-and-mirror-conventions.md in a later phase.
