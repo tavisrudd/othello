@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1252
+:LANE:     reed-solomon
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27: lit audit per paper modified this week (C1239 added results)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:ID: org:01a21e15-1752-7129-8b19-308adfe409b8
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+#+title: C1252 — Literature audit of this week's new results in high_weight_grs_cosets (lem:rank-two-strata, prop:binary-carrier-support, binary r in {6,7} carrier closure)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e15-1752-7129-8b19-3089048dffc9
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+C1239 (2026-11-26) landed new statements in papers/high_weight_grs_cosets
+that the paper's claim-proof-novelty-ledger.md does not yet audit:
+1. lem:rank-two-strata (rank-two Hankel strata of binary forms as secant
+   lines of the rational normal curve, over any field, r>=5).
+2. prop:binary-carrier-support (binary carrier on deleted support for
+   q=2^m, r in {6,7}; imports duer, seroussi-roth; evidence
+   certificate-binary-carrier), i.e. the binary r in {6,7} carrier closure.
+3. The r6 nucleus proof revision, only if it changes a claim's statement.
+Known-risk areas: Hankel/catalecticant rank strata and secant varieties of
+the rational normal curve (classical invariant theory, Sylvester), deep
+holes of GRS/Reed-Solomon codes (Cheng-Murray, Li-Wan, Zhuang et al.),
+Seroussi-Roth extension results, Duer.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e15-1752-7129-8b19-3088eb76eccb
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+Allowed paths: notes/C1252/ only. No edits under papers/ (ledger rows and
+manuscript wording land in a successor card).
+
+Gate: notes/C1252/literature-audit.org following
+notes/literature-audit-conventions.md in full: read depth on every named
+source and the full-text count in the opening summary; pinned identifiers and
+verbatim load-bearing queries; OpenAlex, Crossref and Semantic Scholar counts
+recorded separately wherever a verdict rests on a citing set (seed with the
+paper's imported sources and the ledger's PRIOR-ART rows); coverage statement
+separating "searched, found nothing" from "could not access" (MathSciNet NOT
+COVERED unless reached); fetched sources cached via
+/tmp/persistent/tavis/lit-search. One verdict per claim, plus
+notes/C1252/proposed-ledger-rows.org with claim-proof-novelty-ledger.md rows
+in that file's status vocabulary (novelty text has one home) and the list of
+surfaces repeating each claim (manuscript, ledger, README, papers/summary).
+
+* TODO Literature audit of this week's new results in high_weight_grs_cosets (lem:rank-two-strata, prop:binary-carrier-support, binary r in {6,7} carrier closure)
+:PROPERTIES:
+:ID: org:01a21e15-1752-7129-8b19-3087215c31c2
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+Audit claims 1-3 in Context; stop when the gate's report and proposed ledger
+rows exist and pass the conventions' delegation checks. Apply the
+novelty-failure extraction rule if a claim is pre-empted.

@@ -1,0 +1,67 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1253
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27: lit audit per paper modified this week (C1233 added statements)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:ID: org:01a21e15-1789-71e0-a663-e13bbca1f789
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+#+title: C1253 — Literature audit of this week's new results in discrepancy-one-flips (lem:limit, cor:equivariant from the C1233 referee revision)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e15-1789-71e0-a663-e13a21f0a176
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+The C1233 referee revision (2026-11-24/25) of papers/discrepancy-one-flips
+("Standard Flips of Discrepancy One: Extremal J-Normalization") added two
+statements:
+1. lem:limit: for r>=2, the coefficients of the twisted J^T_lambda in degrees
+   k[L], k>=1, are polynomial in lambda with lambda=0 values equal to the
+   extremal J-function J^T of [SS].
+2. cor:equivariant: for r=s+1, the closed formula (eq:ss35) read
+   G-equivariantly equals the G-equivariant extremal J-function of T, for a
+   torus acting trivially on Z and by bundle automorphisms on V, V'.
+First decide for each whether it is new, a restatement of [SS] or another
+source, or a routine consequence; only new content needs a full audit.
+Known-risk areas: extremal / local Gromov-Witten J-functions of standard
+flips and flops (the paper's [SS] and its citing works), equivariant quantum
+Lefschetz and twisted theories (Coates-Givental, Coates-Corti-Iritani-Tseng),
+Lee-Lin-Wang flips and flops, crepant transformation conjecture literature.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e15-1789-71e0-a663-e139f0e9a5dc
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+Allowed paths: notes/C1253/ only. No edits under papers/; any attribution or
+novelty-wording change lands in a successor card.
+
+Gate: notes/C1253/literature-audit.org following
+notes/literature-audit-conventions.md in full: read depth on every named
+source and the full-text count in the opening summary; pinned identifiers
+and verbatim load-bearing queries; OpenAlex, Crossref and Semantic Scholar
+counts recorded separately for the forward-citation set of [SS] (resolved by
+pinned identifier) if a verdict rests on it; coverage statement separating
+"searched, found nothing" from "could not access" (MathSciNet NOT COVERED
+unless reached); fetched sources cached via /tmp/persistent/tavis/lit-search.
+One verdict per claim, plus notes/C1253/proposed-changes.org with any
+attribution or novelty wording and the surfaces that repeat it.
+
+* TODO Literature audit of this week's new results in discrepancy-one-flips (lem:limit, cor:equivariant from the C1233 referee revision)
+:PROPERTIES:
+:ID: org:01a21e15-1789-71e0-a663-e13888574673
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+Classify claims 1-2 in Context, audit what is new, and stop when the gate's
+report and proposed-changes file exist and pass the conventions' delegation
+checks.

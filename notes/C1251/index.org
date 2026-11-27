@@ -1,0 +1,74 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1251
+:LANE:     continuation
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27: lit audit per paper modified this week (C1245, C1250 added results)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
+:ID: org:01a21e15-1719-74b3-b3c9-747bd2ce8bc0
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+#+title: C1251 — Literature audit of this week's new results in continuation-graph-rigidity (field-general rigidity, two-field division-table lemmas, local trace test, optimal O(n^2) recognition)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e15-1719-74b3-b3c9-747ad44b7410
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+C1245 and C1250 (2026-11-27) added results to
+papers/continuation-graph-rigidity that no prior audit covers (the 2026-07-11
+rigidity audit scope and C1108 predate them). Claims to audit, by label:
+1. thm:main, cor:reconstruction in field-general form: frames in PG(2,F),
+   any field with abs(F)>=9, Aut(G_K) = S4 x Aut(F); isomorphisms to frame
+   graphs over any F' force F = F' and extend uniquely semilinearly.
+2. lem:isotopy, lem:frobenius (two-field): bijections D_F -> D_F'
+   compatible with x/y and (x-1)/(y-1) are one field isomorphism. Known-risk
+   areas: maps preserving cross-ratio / harmonic quadruples on the projective
+   line (von Staudt-type theorems), isotopy and autotopism of division
+   tables / quasigroups, characterisations of field automorphisms by
+   functional equations.
+3. lem:local-trace and thm:recognition: O(n^2) recognition of frame
+   continuation graphs, optimal for deterministic adjacency queries; related:
+   recognition of Latin-square / net graphs and line graphs of linear
+   hypergraphs, evasiveness of graph properties.
+4. prob:list-recognition (only to confirm it is not already solved).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e15-1719-74b3-b3c9-7479220b7929
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+Allowed paths: notes/C1251/ only. No edits under papers/; landing any wording
+or ledger change is a successor card.
+
+Gate: notes/C1251/literature-audit.org following
+notes/literature-audit-conventions.md in full: read depth on every named
+source (dismissed ones too) and the full-text count in the opening summary;
+pinned identifiers and verbatim load-bearing queries; OpenAlex, Crossref and
+Semantic Scholar counts recorded separately wherever a verdict rests on a
+citing set (seed with the paper's own cited works: BCPS, FHMW, BGMS, GPZ,
+Dyshko); coverage statement separating "searched, found nothing" from
+"could not access" (MathSciNet NOT COVERED unless reached); every fetched
+source cached via /tmp/persistent/tavis/lit-search. One verdict per claim
+(predecessor / partial anticipation / none located in the searched
+coverage), plus notes/C1251/proposed-changes.org with any required
+manuscript attribution or claim-ledger rows (novelty text has one home) and
+the list of surfaces that repeat each claim (manuscript, README, summary,
+handoff).
+
+* TODO Literature audit of this week's new results in continuation-graph-rigidity (field-general rigidity, two-field division-table lemmas, local trace test, optimal O(n^2) recognition)
+:PROPERTIES:
+:ID: org:01a21e15-1719-74b3-b3c9-7478e0b0db6e
+:ADDED: [2026-11-27 Fri 10:37]
+:END:
+
+Audit claims 1-4 in Context; stop when the gate's report and proposed-changes
+file exist and pass the conventions' delegation checks (read-depth field on
+every source; full-text count matches markers). Apply the novelty-failure
+extraction rule if a claim is pre-empted.
