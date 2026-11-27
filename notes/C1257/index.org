@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1257
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1256 (full standalone paper mining); user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21e53-82ff-71fe-8af2-a9cd3e971f77
+:ADDED: [2026-11-27 Fri 11:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 11:46]
+  Note: Mining G6 boundary, k-of-n hierarchy, G5(F9) piecewise Frobenius, and char-3 sharpness
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 11:47]
+  Note: M_{0,n} mining complete: all 5 G5 clique regimes sharp (only q=13 computational), G5(F9) piecewise Frobenius, n=6 boundary closed (q=8 unique exception with 6(J6-I6) duality), k-of-n hierarchy & G7(F7) rigid
+  User: tavis
+:END:
+#+title: C1257 — M_{0,n}(F) forgetful-map rigidity mining: G6(F8)/G6(F9), k-of-n hierarchy, q=n boundary, char-3 sharpness
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e53-82ff-71fe-8af2-a9ccf83881f7
+:ADDED: [2026-11-27 Fri 11:45]
+:END:
+
+M_{0,n}(F) forgetful-map rigidity mining: G6(F8)/G6(F9), k-of-n hierarchy, q=n boundary, char-3 sharpness
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e53-82ff-71fe-8af2-a9cbf86e1a15
+:ADDED: [2026-11-27 Fri 11:45]
+:END:
+
+Allowed paths: notes/C1257/. No paper edits.
+
+Gate:
+1. Close the n = 6 boundary (q = 7, 8, 9) and analyze G6(F_8)'s index-2 symmetry.
+2. Verify the k-of-n hierarchy (k = n-1 rigid vs k = n-2 non-rigid) and q = n (G7(F_7)).
+3. Sharpen G5 harmonic (<= 6) and char-3 (<= 7) clique bounds symbolically.
+4. Identify the G5(F_9) central involution formula.
+5. Commit reproducible script + JSON certificate + SHA256SUMS and notes/C1257/report.org.
+
+* DONE M_{0,n}(F) forgetful-map rigidity mining: G6(F8)/G6(F9), k-of-n hierarchy, q=n boundary, char-3 sharpness
+:PROPERTIES:
+:ID: org:01a21e53-82ff-71fe-8af2-a9cadf656095
+:ADDED: [2026-11-27 Fri 11:45]
+:END:
+
+Completed. Report: notes/C1257/report.org. Certificate bundle:
+notes/C1257/c1257_m0n_mining.py, notes/C1257/c1257_m0n_mining.json,
+notes/C1257/SHA256SUMS.
