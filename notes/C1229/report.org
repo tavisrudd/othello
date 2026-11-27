@@ -120,6 +120,10 @@ mirror sync).  Pending files: clebsch_factorization.tex,
 clebsch_factorization.pdf, verification/statement_identity.json.
 
 * Lean phase
+:PROPERTIES:
+:ID: org:01a21af5-acd9-748d-859d-e89da8542065
+:ADDED: [2026-11-26 Thu 20:03]
+:END:
 Lean gates: PASS.  The four import-only gates named in
 verification/verify_release.py (LEAN_GATE_COMMANDS) were elaborated through the
 guarded entry point, from the repository root:
@@ -148,3 +152,33 @@ clebsch_factorization.tex, which in turn requires a PDF rebuild; that is a
 manuscript edit outside this Lean phase's allowed paths, so it was not run.
 Needed next: an owner-approved fingerprint refresh (decide which interpreter's
 version to pin), PDF rebuild, then a full =verify_release.py= run.
+
+* Fingerprint refresh and release gate
+:PROPERTIES:
+:ID: org:01a21af5-acd8-7451-84af-3067f6835473
+:ADDED: [2026-11-26 Thu 20:03]
+:END:
+Owner-approved refresh.  Ran from papers/clebsch-factorization with the PATH
+interpreter (Python 3.13.18, the version the owner asked to record):
+=python3 verification/verify_release.py --update-fingerprint --metadata-only=.
+It rewrote verification/evidence_fingerprint.json (python 3.14.6 -> 3.13.18,
+plus the five stale fields listed above), the displayed fingerprint digest in
+clebsch_factorization.tex (now 37668d98a2deec33f7cc31ba926c1d9cd3bab86c8e50297a6db28b094c7ddd04),
+and the derived source hash in verification/statement_identity.json.  The
+follow-up =--metadata-only= run passed (31 statements, 14 evidence bundles).
+The update was not run inside =nix develop .#manuscript=: that shell's
+interpreter is Python 3.14.6, which would have re-recorded the old value, and
+the metadata-only update does not need latexmk.  Consequence: the full gate
+must be run with a Python 3.13.18 outer interpreter (it enters the manuscript
+Nix shell itself for the PDF build).
+
+PDF rebuilt through the paper's checker:
+=nix develop .#manuscript-cas-full --command python3
+verification/check_manuscript_build.py --update= (296698 bytes).
+
+Full release gate: =python3 verification/verify_release.py= (no flags; this
+verifier has no =--lean-root= option and resolves the monorepo lean/ tree
+itself).  Exit 0 in 2m32s; four Lean gates elaborated through
+lean/scripts/guarded-lean; "clebsch Lean-gate axiom allowlist: CHECK OK";
+manuscript "PASS [47 pages, warning-free]"; final line
+"clebsch factorization release: CHECK OK" (this verifier's all-pass line).
