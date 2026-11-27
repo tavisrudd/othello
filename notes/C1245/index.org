@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1245
 :LANE:     continuation
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1244 follow-up: notes/C1244/proposed-manuscript-change.org
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :ID: org:01a21d6a-b4e5-710e-8de3-38188bd1e723
 :ADDED: [2026-11-27 Fri 07:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 09:50]
+  Note: Scope and gate drafted; option 1, changes 1-5
+  Agent: opus-5.5-medium
+  Session-ID: 8ca4fd99-2aad-43de-a5cd-42f75819fdba
 :END:
 #+title: C1245 — Land C1244 proposed remark (char-free |F|>=9 proof, O(n^2) recognition) in continuation-graph-rigidity
 #+date: 2026-11-27
@@ -20,7 +26,11 @@
 :ADDED: [2026-11-27 Fri 07:31]
 :END:
 
-Land C1244 proposed remark (char-free |F|>=9 proof, O(n^2) recognition) in continuation-graph-rigidity
+C1244 verified the C1223 upgrades to papers/continuation-graph-rigidity and
+drafted notes/C1244/proposed-manuscript-change.org (changes 1-6, option 1
+recommended: keep the finite framing, swap in the field-general lemma proofs,
+add one arbitrary-fields remark). Evidence: notes/C1244/report.org and its
+certificate bundle.
 
 * Scope and gate
 :PROPERTIES:
@@ -28,7 +38,21 @@ Land C1244 proposed remark (char-free |F|>=9 proof, O(n^2) recognition) in conti
 :ADDED: [2026-11-27 Fri 07:31]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Allowed paths: papers/continuation-graph-rigidity/, notes/C1245/, and the
+standalone mirror ~/src/math-papers/continuation-graph-rigidity (forward
+commits only, per notes/export-and-mirror-conventions.md).
+
+Scope: option 1. Changes 1-5 of the C1244 proposal (lem:isotopy and
+lem:frobenius proofs, arbitrary-fields remark, cor:reconstruction hypothesis,
+O(n^2) recognition), with the reference recognizer updated to the corrected
+local-threshold trace recovery so the paper's algorithm box and code agree.
+Change 6 (fieldless recognition) is optional.
+
+Gate: paper statements and proofs per papers/style-guide.md; reviewed claim
+digests refreshed per notes/formal-annotation-conventions.md; recognition
+certificates byte-identical; =nix develop --command make check= and
+check_manuscript_build.py pass; mirror synced and validated;
+notes/C1245/report.org with a Mystery ledger.
 
 * TODO Land C1244 proposed remark (char-free |F|>=9 proof, O(n^2) recognition) in continuation-graph-rigidity
 :PROPERTIES:
