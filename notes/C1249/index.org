@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1249
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   user request after C1248
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21dfc-6453-71cc-a84e-cc03be67286d
+:ADDED: [2026-11-27 Fri 10:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 10:10]
+  User: tavis
+:END:
+#+title: C1249 — Review prose and organization of math-papers-summary README
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21dfc-6453-71cc-a84e-cc02fe1df7a9
+:ADDED: [2026-11-27 Fri 10:10]
+:END:
+
+Review prose and organization of =papers/summary/README.md= against
+=papers/style-guide.md= and propose concrete structural and editorial
+improvements.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21dfc-6453-71cc-a84e-cc01c58a1e74
+:ADDED: [2026-11-27 Fri 10:10]
+:END:
+
+Allowed paths: =notes/C1249/=, and (upon user approval of a target option)
+=papers/summary/= and =~/src/math-papers/math-papers-summary/=.
+
+Gate: (1) completed editorial review recorded in =notes/C1249/review.md=;
+(2) await user selection (Option A vs Option B vs hybrid) before rewriting
+=papers/summary/README.md=.
+
+* TODO Review prose and organization of math-papers-summary README
+:PROPERTIES:
+:ID: org:01a21dfc-6452-7606-943e-240a05c82592
+:ADDED: [2026-11-27 Fri 10:10]
+:END:
+
+Review recorded in [[file:review.md][review.md]]. Awaiting user choice on
+reorganization option before executing rewrite.
