@@ -1,0 +1,177 @@
+#+title: C1256 report — G5 (Bol 5-web on M_{0,5}(F)) companion-note feasibility: 10-clique proof, partition recovery, q=5..9 boundary, and literature audit
+#+date: 2026-11-27
+#+LANE: continuation
+
+* Summary and verdict
+
+*Verdict: CLEAR GO for a short standalone companion note (~8–12 pp.).*
+All three feasibility gates passed cleanly:
+1. *10-clique bound & full field-general rigidity proved (1 page, zero gaps):*
+   For every field F, every non-fibre clique C of G5(F) has |C| <= 10 (sharp over
+   every field of char != 2,3 containing a primitive cube root of unity; <= 7 in
+   char 2, sharp at q=16; <= 5 in char 2 without cube roots of unity, sharp at q=8).
+   Combined with a 5-line S5-symmetric partition recovery (|F| >= 8) and the C1255
+   five-partition stabilizer theorem (|F| >= 5), this proves a field-general
+   combinatorial Bruno–Mella theorem: for |F| >= 14 (plus q = 11, 13 from C1255)
+   and any field F', every graph isomorphism G5(F) -> G5(F') forces F ~= F' and
+   is uniquely induced by S5 x Iso(F, F'); in particular Aut(G5(F)) ~= S5 x Aut(F).
+2. *Finite boundary q = 5, 7, 8, 9 completely classified (Mystery 2 settled):*
+   - q = 5: Aut(G5) = S6 (index 6; G5 = K6).
+   - q = 7: Aut(G5) = S5 x C2 (index 2; 2 resolutions sharing the 10
+     equianharmonic fibres c_i in {3, 5}, swapped by a unique central
+     fixed-point-free involution).
+   - q = 8: Aut(G5) = S5 x S3 (index 2 over S5 x C3; 2 disjoint resolutions,
+     3 S5-central fixed-point-free involutions inverting Frobenius).
+   - q = 9: Aut(G5) = S5 x C2 x C2 (index 2 over S5 x C2; 2 resolutions sharing
+     the 5 pairwise-disjoint fibres c_i = 2 = -1, covering 30 vertices; the two
+     central involutions in the non-ambient coset differ by Frobenius and have
+     30 resp. 12 fixed points — the 30-fixed-point involution fixes all 5 shared
+     fibres pointwise and swaps the remaining 12 vertices in 6 pairs).
+3. *Literature audit (0 full-text, 3 partial, 2 targeted-search; MathSciNet NOT
+   COVERED):* No predecessor found for graph-theoretic / point-set automorphism
+   rigidity of the five-fibration graph G5(F) on M_{0,5}(F) over finite or
+   arbitrary fields. Keep "to our knowledge" until MathSciNet is checked.
+
+* Proof of the 10-clique bound (field-general, all characteristics)
+
+Theorem. Let F be any field and C a clique of G5(F) not contained in a single
+fibre. Then |C| <= 10. Moreover, |C| <= 7 if char(F) = 2 (and <= 5 if char(F) = 2
+and t^2 + t + 1 is irreducible over F). The bound 10 is attained over every field
+of char(F) != 2,3 containing a primitive cube root of unity omega.
+
+Proof.
+1. *At most 4 points per fibre:* Fix a fibre L and a point P in C \ L. Each
+   point of C cap L is adjacent to P via one of the other 4 fibrations, and
+   distinct points of C cap L cannot use the same fibration (distinct fibres of
+   distinct fibrations meet in at most one point). Hence |C cap L| <= 4.
+2. *Existence of a 4-point fibre when |C| >= 11:* Suppose every fibre meets C in
+   at most 3 points. Through any v in C, the 5 fibres partition C \ {v} into 5
+   sets of size <= 2, so |C| <= 11. If |C| = 11, every fibre through every v in C
+   meets C in exactly 3 points; double counting pairs (v, L) with v in C cap L
+   gives 5 * 11 = 55 == 0 (mod 3), contradiction. Thus |C| >= 11 forces a fibre L
+   with |C cap L| = 4.
+3. *Chasles's theorem (permutation encoding):* By S5-transitivity, take L to be
+   the fibre c0 = a (a in F \ {0, 1}), with C cap L = {(a, y_1), ..., (a, y_4)}.
+   Fix P = (x0, y0) in C \ L. The 4 fibrations c1..c4 project P onto L at
+     y_1 = y0,  y_2 = a*y0/x0,  y_3 = 1 + (a-1)(y0-1)/(x0-1),
+     y_4 = a*y0*(x0-1) / (a*x0 - a*y0 + x0*y0 - x0).
+   Direct algebra (geometrically, Chasles's theorem on the conic through the
+   frame and P) gives the cross-ratio identity
+     (y_1, y_2; y_3, y_4) = (y_1 - y_3)(y_2 - y_4) / ((y_1 - y_4)(y_2 - y_3)) = a,
+   independent of (x0, y0). Each Q = (x, y) in C \ L induces a permutation
+   pi_Q in S4 matching (y_1(Q), ..., y_4(Q)) to (y_1, ..., y_4). Because y = y_1(Q)
+   and x = a * y_1(Q) / y_2(Q), pi_Q determines Q uniquely. Because the
+   cross-ratio of (y_1(Q), ..., y_4(Q)) is also a, every pi_Q lies in Stab_{S4}(a).
+4. *V4-coset bound:* For the three double transpositions sigma_1 = (01)(23),
+   sigma_2 = (02)(13), sigma_3 = (03)(12) in V4 \ {1}, clearing denominators in
+   the condition y_3(Q) = y_{sigma_i(2)} yields (up to nonzero legality factors):
+     sigma_1: x0 = y0^2,
+     sigma_2: 1 - x0 = (1 - y0)^2,
+     sigma_3: x0*(2*y0 - 1) = y0^2.
+   - If char(F) != 2, any two of these imply 2*y0*(y0 - 1) = 0 or
+     2*y0*(y0 - 1)^2 = 0, impossible since y0 not in {0, 1}.
+   - If char(F) = 2, all three reduce to x0 = y0^2. Since sigma_i is a
+     derangement, adjacency to P forces x(Q_{sigma_i}) = x0; substituting
+     x0 = y0^2 into x(Q_{sigma_i}) - x0 yields (a + y0^2) times powers of y0 and
+     (y0 + 1), which is nonzero since x0 != a. Thus none of sigma_1..sigma_3 can
+     occur in char 2.
+   Since V4 is normal in S4, replacing P by any member of a coset V4*pi shows
+   each V4-coset in Stab_{S4}(a) contributes <= 2 points in char != 2 and <= 1
+   point in char 2.
+5. *Case split by Stab_{S4}(a):*
+   - Generic a (|Stab| = 4, 1 coset): |C| <= 4 + 2 = 6 (char != 2), <= 4 + 1 = 5 (char 2).
+   - Harmonic a in {-1, 2, 1/2} (char != 2,3; |Stab| = 8, 2 cosets): |C| <= 4 + 4 = 8.
+   - Equianharmonic a^2 - a + 1 = 0 (char != 3; |Stab| = 12, 3 cosets):
+     |C| <= 4 + 6 = 10 (char != 2), <= 4 + 3 = 7 (char 2).
+   - Characteristic 3, a = -1 = 2 (|Stab| = 24):
+     * 6 transpositions: impossible (two fixed points force Q and P to agree in
+       two coordinates, contradicting max_agree = 1).
+     * 8 three-cycles: clearing denominators mod 3 partitions them into 4 pairs
+       with equations y0 + 1 = 0, x0*y0 + x0 + y0 = 0, x0 + y0 + 1 = 0,
+       x0 + y0 = 0, which are pairwise incompatible on M_{0,5}(F) (so <= 2).
+     * 9 derangements (3 double transpositions + 6 four-cycles): partitioned mod 3
+       into 3 triples with the same V4 equations x0 = y0^2, x0 + y0^2 + y0 = 0,
+       x0*y0 + x0 + y0^2 = 0, pairwise incompatible since char != 2 (so <= 3).
+     Hence |C \ L| <= 1 + 0 + 2 + 3 = 6 and |C| <= 10.
+6. *Sharpness:* Over Q(omega) (omega^2 + omega + 1 = 0), the 10 explicit points
+   (-omega, omega+1), (-omega, -omega-1), (-omega, (1-omega)/3), (-omega, 1-omega),
+   (omega, omega+1), (omega, -omega-1), ((omega+2)/3, omega+1),
+   ((omega+2)/3, (1-omega)/3), (omega+2, 1-omega), (omega+2, omega+1)
+   are distinct, legal, and pairwise agree in exactly 1 of the 5 coordinates in
+   every field of char != 2,3 containing omega (verified symbolically).
+
+* Partition recovery and two-field rigidity (|F| >= 14)
+
+Lemma (Partition recovery for G5, |F| >= 8). Let D5 be the disjointness graph on
+the fibres of G5(F). By S5 2-transitivity on the 5 fibrations, any fibre A not in
+a fibration class P is disjoint from exactly one member of P (e.g. x = a is
+disjoint from y = b iff b = a). Hence for distinct A, B in P,
+  P = {A, B} cup (N_{D5}(A) cap N_{D5}(B)).
+Any clique of D5 mixing classes has size <= 5, whereas |P| = |F| - 2 > 5 for
+|F| >= 8. Thus the edge closures of D5 that are cliques of size > 5 are exactly
+the five fibration classes.
+
+Theorem (Two-field rigidity of G5). Let |F| >= 14 (or F in {F_11, F_13}) and F'
+be any field. Every graph isomorphism phi: G5(F) -> G5(F') forces F ~= F' and is
+uniquely induced by an element of S5 and a field isomorphism chi: F -> F'.
+Proof: Vertex count forces |F'| >= 14 (or q' = q in {11, 13}). For |F| >= 14,
+fibres have size |F| - 3 > 10, so the 10-clique bound recovers the fibres, the
+lemma recovers the 5 fibration classes, and composing with S5 reduces to fixing
+each of the first 4 fibrations, where cor:four-pencils (lem:frobenius) forces
+F ~= F' and phi(x,y) = (chi(x), chi(y)).
+
+* Literature audit (per notes/literature-audit-conventions.md)
+
+Opening count: 0 full text, 3 partial, 2 targeted-search (abstract/metadata +
+grep). Coverage: local lit-search cache, OpenAlex API, Crossref API, zbMATH Open
+API, arXiv API. NOT COVERED: MathSciNet (institutional auth); Semantic Scholar
+API returned HTTP 429 (rate-limited).
+
+| Source | Read depth | Cache key & SHA-256 | Bearing |
+|--------+------------+---------------------+---------|
+| Pirio (2022/2023), arXiv:2204.04772 / Diss. Math. 582 (10.4064/dm866-2-2023) | partial (abstract, §1, targeted grep) | arXiv:2204.04772, 86db510b3393c619bc8c9e0549a41054fad18b6a929012e24268b8522f5abf3d | Studies curvilinear webs W_{0,n+3} on M_{0,n+3} over R/C and their abelian relations; no finite-field or graph-automorphism rigidity. |
+| Fantechi–Massarenti (2014/2015), arXiv:1407.2284 | partial (abstract, intro, targeted grep) | arXiv:1407.2284, f24cd027674f4d27120cf7e0bb367efe00650f0a802b407ce6365350f4e924fb | Proves scheme-theoretic Aut(M̄_{0,n}) ~= S_n over any field for n >= 5; algebraic morphisms, not rational-point graphs. |
+| Korchmáros–Nagy–Pace (2013), arXiv:1306.5779 | partial (abstract, §§1–3, targeted grep) | arXiv:1306.5779, 52dc4d6a47717cc158ac7735f3cc619088f75bb77e53ca017593b148ded60a56 | Studies k-nets (k >= 4) embedded as line configurations in PG(2,K); proves constant cross-ratio X^2 - X + 1 for 4-nets and non-existence of linear 5-nets for large p; G5 uses a conic pencil (non-linearizable Bol 5-web). |
+| Bruno–Mella (2010), arXiv:1006.0987 | targeted grep (cached PDF/text) | arXiv:1006.0987 (cached) | Algebraic Aut(M̄_{0,n}) = S_n over C; already cited in continuation paper. |
+| Blokhuis–Korchmáros–Mazzocca (2009), arXiv:0911.4100 | targeted grep (cached PDF/text) | arXiv:0911.4100, 68b6203956bfa0e5eaa4279f8b6c497f29e3fe8e85f6f1d5f2449c3e0f80b289 | Structure of 3-nets embedded in projective planes; no 5-web / M_{0,5} graph rigidity. |
+
+Queries run verbatim:
+- zbMATH Open: `"Bol" "5-web"` -> 4 hits (all real/complex analytic web geometry, 1989–2005).
+- OpenAlex: `title.search:"forgetful maps on the moduli spaces"` -> 1 hit (Pirio 2023, 8 citations); `"Bol" "5-web"` -> 0 math hits.
+- Crossref: `Bol 5-web` -> 0 finite-field/graph hits.
+
+* Evidence bundle
+
+- notes/C1256/c1256_g5_feasibility.py — symbolic + nauty + GF(27) generator/checker.
+- notes/C1256/c1256_g5_feasibility.json — canonical certificate (schema c1256-g5-feasibility/1).
+- notes/C1256/SHA256SUMS:
+  : c322ee6f5d62e1ec3e2d176d97a50035546d1b0adc6f3a10eb3aa417c827911c  c1256_g5_feasibility.py
+  : 655af81599ffe0c5ef785979117449357cbfa62b7286926315930a80e778750a  c1256_g5_feasibility.json
+Replay (working directory notes/C1256, ~5s):
+: nix-shell -p nauty 'python3.withPackages (p: [p.sympy])' --run 'python3 c1256_g5_feasibility.py --check c1256_g5_feasibility.json'
+
+* ej + tt closeout and Mystery ledger
+
+- ej (done): Chasles + V4-coset proof gives characteristic-dependent sharp bounds
+  (7 in char 2, 5 in char 2 without omega, 10 in char != 2,3 with omega) and an
+  explicit 10-clique over Q(omega); q=5,7,8,9 boundary groups and shared-fibre
+  structure fully identified.
+- tt: The proof is cleaner than G4's lem:frame-clique because Chasles's theorem
+  replaces affine case-work by Stab_{S4}(a). Natural door opened: the n-fibration
+  graph G_n(F) on M_{0,n}(F) for n >= 6 (candidate for discovery track / future work).
+
+Mystery ledger:
+1. Settled. C1255 Mystery 1 (10-clique iff q = 1 mod 3 odd, 7 at q=16, 5 at q=8):
+   explained and proved via Chasles's theorem + V4-coset bound (equianharmonic
+   cross-ratio a^2 - a + 1 = 0 has Stab = A4 = 3 V4-cosets; <= 2 per coset in
+   char != 2 gives 4 + 6 = 10; <= 1 per coset in char 2 gives 4 + 3 = 7).
+2. Settled. C1255 Mystery 2 (index-2 extras at q = 7, 8, 9): all three are
+   two-resolution phenomena with group types S5 x C2 (q=7, sharing 10
+   equianharmonic fibres), S5 x S3 (q=8, 0 shared), S5 x C2 x C2 (q=9, sharing 5
+   disjoint c_i = -1 fibres, central involution moving only the remaining 12 pts).
+3. Open (non-blocking for |F| >= 14 theorem). Exact sharp non-fibre clique bound
+   in char 3 (bound <= 10 proved; q=9 hits 6, q=27 on a=-1 hits 7) and for
+   harmonic a in char != 2,3 (bound <= 8 proved; q=11, 17 hit 6).
+4. Open (future / companion note). Explicit algebraic formula for the 12-point
+   central involution at q=9 and computation-free boundary proof at q=7,8,9;
+   possible generalization to G_n(F) on M_{0,n}(F) for n >= 6.

@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1256
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Follow-up to C1255 (companion-note feasibility gate); user request
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21e42-3445-7512-974d-390f405976f8
+:ADDED: [2026-11-27 Fri 11:26]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 11:26]
+  Note: Starting G5 feasibility gate: 10-clique proof, partition recovery, q=7..9 resolutions, lit audit
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 11:35]
+  Note: CLEAR GO for companion note: 10-clique bound & partition recovery proved field-generically (Aut(G5)=S5xAut(F) for |F|>=14); q=5,7,8,9 boundary classified; lit audit clear (MathSciNet uncovered)
+  User: tavis
+:END:
+#+title: C1256 — G5 Bol 5-web feasibility: 10-clique proof, partition recovery, q=7..9 resolutions, and literature audit
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21e42-3445-7512-974d-390ed841e71d
+:ADDED: [2026-11-27 Fri 11:26]
+:END:
+
+G5 Bol 5-web feasibility: 10-clique proof, partition recovery, q=7..9 resolutions, and literature audit
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21e42-3445-7512-974d-390dbb23bc32
+:ADDED: [2026-11-27 Fri 11:26]
+:END:
+
+Allowed paths: notes/C1256/. No paper edits; companion-note drafting (if approved)
+is a successor card.
+
+Gate:
+1. Prove (or refute) a clean field-general 10-clique bound and partition recovery
+   for G5(F) giving Aut(G5(F)) = S5 x Aut(F) for |F| >= 14.
+2. Compute the 5-fibration resolutions and group types at q = 5, 7, 8, 9 (Mystery 2).
+3. Run a literature audit per notes/literature-audit-conventions.md.
+4. Commit reproducible script + JSON certificate + SHA256SUMS and notes/C1256/report.org.
+
+* DONE G5 Bol 5-web feasibility: 10-clique proof, partition recovery, q=7..9 resolutions, and literature audit
+:PROPERTIES:
+:ID: org:01a21e42-3444-73ba-8e59-7a7f4134915a
+:ADDED: [2026-11-27 Fri 11:26]
+:END:
+
+Completed. Report: notes/C1256/report.org. Certificate bundle:
+notes/C1256/c1256_g5_feasibility.py, notes/C1256/c1256_g5_feasibility.json,
+notes/C1256/SHA256SUMS.
