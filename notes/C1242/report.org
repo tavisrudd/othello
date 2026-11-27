@@ -1,0 +1,70 @@
+#+title: C1242 report: lean-build-queue symlinked default run dir and relative --lean-root
+#+date: 2026-11-26
+
+* Outcome
+Both defects found in C1238 are fixed in lean/scripts/lean-build-queue.py, covered by new
+hermetic tests (full suite green), documented in lean/AGENTS.md, and validated by a no-op
+guarded =build= round-trip using the default run directory and a relative =--lean-root=.
+
+* Defect 1: symlinked default run directory refused
+Root cause: =run=, =run --detach= and detached =regenerate= resolved the run directory and then
+required the *resolved* path to lie under =$HOME=.  On this host
+=~/.cache/othello-lean-build -> /cache/tavis/othello-lean-build= (ZFS, owner tavis, mode 700
+on /cache/tavis), so the default always failed.  The $HOME rule (since b5ffe9c3b, C205) is a
+policy proxy for "durable, user-controlled, not memory-backed"; the memory-backed property is
+enforced separately by the mountinfo tmpfs/ramfs check.
+
+Fix (policy preserved, not weakened): new =home_state_path=.
+- A path that resolves under $HOME is accepted exactly as before.
+- A path not *named* under $HOME is still refused (an explicit =--run-dir /cache/...= is refused).
+- A path named under $HOME that resolves outside it is resolved once; the resolved target is
+  accepted only if =insecure_ancestor= finds nothing: the deepest existing directory is owned by
+  the current uid, every ancestor is owned by the uid or root, and no directory on the chain is
+  group- or world-writable (sticky or not).
+- The resolved path is what the run uses afterwards; the tmpfs/ramfs refusal is still applied to it.
+- =build= and =run --detach= validate early but forward the *name* (not the resolved target) to
+  the child run, which re-applies the same check.
+=pack=/=restore=/=verify= archive checks were left unchanged (not the default-state path).
+
+* Defect 2: relative --lean-root resolved against itself
+Root cause: =run --detach= (and therefore =build=, which always detaches) re-executes the script
+with the caller's raw argv but =cwd=lean_root=, so a relative =--lean-root lean-certificates=
+became =lean-certificates/lean-certificates=; every other relative path option had the same flaw.
+
+Fix: =absolutize_path_arguments= runs in =main= right after parsing and makes every Path-valued
+option absolute against the caller's cwd.  Detached launchers pass the caller's cwd in
+=LEAN_BUILD_QUEUE_CALLER_CWD=; the child pops it before resolving, so it never reaches Lake.
+Arguments after =--= for =regenerate --app= are strings and are untouched.
+
+* Tests (lean/scripts/test_lean_build_queue.py)
+New:
+- =test_home_symlink_to_an_owned_directory_is_resolved_once= (unit, fake home): accepted target,
+  non-home name refused, world-writable target refused.
+- =test_build_with_defaults_accepts_a_symlinked_default_state_root=: =build= with no =--run-dir=,
+  =HOME= pointed at a fake home whose =.cache/othello-lean-build= symlinks outside it; success.
+- =test_relative_paths_resolve_against_the_callers_directory=: relative =--lean-root= and
+  =--run-dir= through both =build= and =run --detach=; manifest records the true root.
+All three fail against the HEAD script (copy run in the session scratchpad) and pass with the fix.
+Full suite: =python3 lean/scripts/test_lean_build_queue.py= -> Ran 42 tests, OK.
+
+* Guarded round-trip
+Lock checked free first.  From papers/q13-passant-code:
+#+begin_src sh
+../../lean/scripts/lean-build-queue.py build PassantCodeQ13.Gates.Main PassantCodeQ13.Gates.AxiomAudit \
+  --lean-root lean-certificates --cores 20-23 --foreground 300
+#+end_src
+Result: exit 0, =state: success=, run dir
+/cache/tavis/othello-lean-build/run-20261127-051957-5c3d9b81 (default root via the symlink),
+both targets =skipped-current=, aggregate =gate-passed=; manifest =lean_root= =
+/home/tavis/src/othello/papers/q13-passant-code/lean-certificates.  Lock free afterwards.
+No rebuild occurred.
+
+* Docs
+lean/AGENTS.md: paragraph after the exit-code table describing the default run directory, the
+$HOME-name rule with the symlink-resolution conditions, and caller-cwd resolution of relative
+path options.  =run --run-dir= help text updated.
+
+* Observations
+- The =build= envelope's =run dir= name and =run_id= differ (parent picks the directory, child
+  its own id); pre-existing and harmless.
+- Pre-existing ruff F541 (f-string without placeholders) in =command_build=; not touched.

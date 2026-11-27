@@ -1154,6 +1154,75 @@ class QueueTest(unittest.TestCase):
         self.assertIn("disk-backed", result.stderr)
         self.assertFalse(Path("/tmp/lean-build-queue-should-refuse").exists())
 
+    def test_home_symlink_to_an_owned_directory_is_resolved_once(self) -> None:
+        home = self.tmp / "home"
+        outside = self.tmp / "outside"
+        (home / ".cache").mkdir(parents=True)
+        outside.mkdir(mode=0o700)
+        (home / ".cache" / "state").symlink_to(outside)
+        resolve = RUNNER_MODULE.home_state_path
+        self.assertEqual(
+            resolve(home / ".cache" / "state" / "run-x", "run state", home=home),
+            outside / "run-x",
+        )
+        # A path that is not named under $HOME is still refused, even if it is owned.
+        with self.assertRaises(RUNNER_MODULE.Refused):
+            resolve(outside / "run-x", "run state", home=home)
+        # A target that another account could rewrite is refused.
+        outside.chmod(0o777)
+        try:
+            with self.assertRaisesRegex(RUNNER_MODULE.Refused, "writable by other accounts"):
+                resolve(home / ".cache" / "state" / "run-x", "run state", home=home)
+        finally:
+            outside.chmod(0o700)
+
+    def test_build_with_defaults_accepts_a_symlinked_default_state_root(self) -> None:
+        home = self.tmp / "home"
+        outside = self.tmp / "outside"
+        (home / ".cache").mkdir(parents=True)
+        outside.mkdir(mode=0o700)
+        (home / ".cache" / "othello-lean-build").symlink_to(outside)
+        argv = self.build_argv(["Fix.Alpha"], self.tmp / "unused")
+        index = argv.index("--run-dir")
+        del argv[index:index + 2]
+        env = self.env()
+        env["HOME"] = str(home)
+        result = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("state:   success", result.stdout)
+        runs = list(outside.glob("run-*"))
+        self.assertEqual(len(runs), 1, runs)
+        self.assertEqual(self.read_status(runs[0])["state"], "success")
+
+    def test_relative_paths_resolve_against_the_callers_directory(self) -> None:
+        for command in ("build", "detached-run"):
+            with self.subTest(command=command):
+                run_name = f"relative-{command}"
+                if command == "build":
+                    argv = self.build_argv(["Fix.Alpha"], self.tmp / run_name)
+                else:
+                    argv = self.run_argv(["Fix.Alpha"], self.tmp / run_name, extra=["--detach"])
+                argv[argv.index("--lean-root") + 1] = "lean"
+                argv[argv.index("--run-dir") + 1] = run_name
+                result = subprocess.run(
+                    argv, cwd=self.tmp, env=self.env(), capture_output=True, text=True, timeout=120
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                run_dir = self.tmp / run_name
+                deadline = time.monotonic() + 30
+                while time.monotonic() < deadline:
+                    try:
+                        if self.read_status(run_dir).get("state") != "running":
+                            break
+                    except (OSError, json.JSONDecodeError):
+                        pass
+                    time.sleep(0.05)
+                self.assertEqual(self.read_status(run_dir)["state"], "success")
+                manifest = json.loads((run_dir / "manifest.json").read_text())
+                self.assertEqual(manifest["lean_root"], str(self.lean_root))
+                self.assertFalse((self.lean_root / "lean").exists())
+                self.assertFalse((self.lean_root / run_name).exists())
+
     # gate 6: the final aggregate gate can fail on its own -------------------
 
     def test_aggregate_gate_fails_when_leaves_are_insufficient(self) -> None:

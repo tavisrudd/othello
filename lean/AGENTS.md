@@ -74,6 +74,14 @@ Exit codes, all distinct on purpose:
 Exit 0 carries two outcomes, so a caller that must distinguish them checks for the `resume:`
 line rather than the code alone.
 
+Run state defaults to `~/.cache/othello-lean-build/run-<id>`; an explicit `--run-dir` must also
+be named under `$HOME`. When that name is a home symlink onto another disk, the queue resolves it
+once and accepts the target only if every directory on the resolved chain belongs to this account
+(or root, above the deepest existing directory) and none is group- or world-writable; the
+memory-backed filesystem refusal applies to the resolved target. Relative path options such as
+`--lean-root` and `--run-dir` resolve against the caller's working directory, including through
+`build` and `--detach`.
+
 Blocking wait on an existing run, for a caller that cannot poll:
 
 ```sh

@@ -54,3 +54,5 @@ Work every item in Scope and gate. Evidence in notes/C1242/report.org.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- Report: [[file:report.org][report.org]] (both defects fixed; 42 tests OK; no-op guarded build round-trip with default run dir and relative --lean-root passed).

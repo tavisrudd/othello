@@ -41,6 +41,10 @@ MODULE_RE = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\Z")
 STATE_ROOT_DEFAULT = Path.home() / ".cache" / "othello-lean-build"
 PROFILE_FILE_DEFAULT = Path(__file__).resolve().with_name("lean-build-profiles.json")
 MOUNTINFO_DEFAULT = Path("/proc/self/mountinfo")
+# A detached child starts in the Lean root, not in its caller's directory.  The launcher records
+# the caller's directory here so the child resolves relative path options exactly as the caller
+# meant them; the child removes it from its own environment before spawning anything.
+CALLER_CWD_ENV = "LEAN_BUILD_QUEUE_CALLER_CWD"
 
 EXIT_OK = 0
 EXIT_BUILD_FAILED = 1
@@ -135,6 +139,83 @@ def filesystem_type(path: Path, mountinfo: Path) -> tuple[str, Path]:
         fail(f"cannot identify the filesystem containing {resolved}")
     _, fs_type, mount_point = max(matches)
     return fs_type, mount_point
+
+
+def insecure_ancestor(path: Path) -> str | None:
+    """Name the first existing ancestor of `path` that another account could rewrite.
+
+    The deepest existing directory must belong to the current account; every directory above it
+    must belong to the current account or root.  No directory on the chain may be group- or
+    world-writable, sticky or not, since either would let another account replace an entry.
+    """
+    uid = os.getuid()
+    existing = path
+    while not existing.exists() and existing != existing.parent:
+        existing = existing.parent
+    deepest = True
+    for directory in (existing, *existing.parents):
+        try:
+            info = directory.lstat()
+        except OSError as error:
+            return f"{directory} cannot be inspected: {error}"
+        owners = {uid} if deepest else {uid, 0}
+        if info.st_uid not in owners:
+            return f"{directory} is owned by uid {info.st_uid}"
+        if info.st_mode & 0o022:
+            return f"{directory} is writable by other accounts (mode {info.st_mode & 0o7777:o})"
+        deepest = False
+    return None
+
+
+def home_state_path(path: Path, what: str, home: Path | None = None) -> Path:
+    """Resolve state that must live under $HOME, admitting a home-rooted symlink that leaves it.
+
+    The policy is that run state is named under $HOME.  A path that resolves under $HOME is
+    accepted as before.  A path that is named under $HOME but resolves outside it -- the usual
+    case is ~/.cache/othello-lean-build symlinked onto a separate disk -- is resolved once, and
+    the resolved target is accepted only when every directory on its chain is controlled by this
+    account (see `insecure_ancestor`).  A path not named under $HOME is still refused.  The
+    returned path is the resolved one, so no later step follows the symlink again.  The separate
+    memory-backed filesystem check applies to the resolved path in every case.
+    """
+    homes = {Path.home().resolve(), Path(os.path.abspath(Path.home()))} if home is None else {home}
+    lexical = Path(os.path.abspath(path.expanduser()))
+    resolved = lexical.resolve()
+    if any(resolved.is_relative_to(base) for base in homes):
+        return resolved
+    shown = min(homes, key=lambda base: len(str(base)))
+    if not any(lexical.is_relative_to(base) for base in homes):
+        fail(f"{what} must be disk-backed under {shown}, not {resolved}")
+    problem = insecure_ancestor(resolved)
+    if problem is not None:
+        fail(
+            f"{what} must be disk-backed under {shown}; {lexical} resolves to {resolved}, "
+            f"and {problem}"
+        )
+    return resolved
+
+
+def absolutize_path_arguments(args: argparse.Namespace) -> None:
+    """Resolve every relative path option against the caller's directory, once, at parse time.
+
+    A detached launch re-executes this script from the Lean root, so a relative path left in its
+    argv would otherwise be resolved against the Lean root (a relative --lean-root against
+    itself).  The launcher passes its own directory through CALLER_CWD_ENV for exactly this.
+    """
+    base = os.environ.pop(CALLER_CWD_ENV, None)
+    for name, value in vars(args).items():
+        if not isinstance(value, Path):
+            continue
+        expanded = value.expanduser()
+        if expanded.is_absolute():
+            setattr(args, name, expanded)
+            continue
+        if base is None:
+            try:
+                base = os.getcwd()
+            except OSError as error:
+                fail(f"cannot resolve relative path {value}: no current directory ({error})")
+        setattr(args, name, Path(os.path.abspath(Path(base) / expanded)))
 
 
 def load_profiles(path: Path) -> dict[str, dict[str, Any]]:
@@ -560,12 +641,9 @@ def command_run(args: argparse.Namespace) -> int:
             fail(f"invalid aggregate module name: {target!r}")
 
     plan = resource_plan(args)
-    home = Path.home().resolve()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     run_id = f"{stamp}-{uuid.uuid4().hex[:8]}"
-    run_dir = (args.run_dir or STATE_ROOT_DEFAULT / f"run-{run_id}").expanduser().resolve()
-    if not run_dir.is_relative_to(home):
-        fail(f"run state must be disk-backed under {home}, not {run_dir}")
+    run_dir = home_state_path(args.run_dir or STATE_ROOT_DEFAULT / f"run-{run_id}", "run state")
     run_fs_type, run_mount = filesystem_type(run_dir, args.mountinfo)
     if run_fs_type in {"tmpfs", "ramfs"}:
         fail(f"run state must be disk-backed; {run_dir} is on {run_fs_type} at {run_mount}")
@@ -789,13 +867,9 @@ def command_detached_run(args: argparse.Namespace) -> int:
     if not (lean_root / "lakefile.lean").is_file() and not (lean_root / "lakefile.toml").is_file():
         fail(f"{lean_root} is not a Lake package")
 
-    home = Path.home().resolve()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    run_dir = (
-        args.run_dir or STATE_ROOT_DEFAULT / f"run-{stamp}-{uuid.uuid4().hex[:8]}"
-    ).expanduser().resolve()
-    if not run_dir.is_relative_to(home):
-        fail(f"run state must be disk-backed under {home}, not {run_dir}")
+    requested_run_dir = args.run_dir or STATE_ROOT_DEFAULT / f"run-{stamp}-{uuid.uuid4().hex[:8]}"
+    run_dir = home_state_path(requested_run_dir, "run state")
     run_fs_type, run_mount = filesystem_type(run_dir, args.mountinfo)
     if run_fs_type in {"tmpfs", "ramfs"}:
         fail(f"run state must be disk-backed; {run_dir} is on {run_fs_type} at {run_mount}")
@@ -805,10 +879,13 @@ def command_detached_run(args: argparse.Namespace) -> int:
 
     child_args = [argument for argument in sys.argv[1:] if argument != "--detach"]
     if args.run_dir is None:
-        child_args += ["--run-dir", str(run_dir)]
+        # Forward the name, not the resolved target: the child applies the same $HOME check,
+        # which a resolved symlink target outside $HOME would no longer pass.
+        child_args += ["--run-dir", str(requested_run_dir)]
     launcher_log = run_dir / "launcher.log"
     child_env = os.environ.copy()
     child_env["PWD"] = str(lean_root)
+    child_env[CALLER_CWD_ENV] = os.getcwd()
     with launcher_log.open("wb") as log:
         try:
             child = subprocess.Popen(
@@ -1028,12 +1105,11 @@ def command_regenerate(args: argparse.Namespace) -> int:
 def command_detached_regenerate(args: argparse.Namespace) -> int:
     """Launch a guarded source transaction in a durable detached session."""
     lean_root = args.lean_root.expanduser().resolve()
-    home = Path.home().resolve()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    run_dir = (STATE_ROOT_DEFAULT / "regenerations" /
-        f"{args.app}-{stamp}-{uuid.uuid4().hex[:8]}").resolve()
-    if not run_dir.is_relative_to(home):
-        fail(f"regeneration state must be disk-backed under {home}, not {run_dir}")
+    run_dir = home_state_path(
+        STATE_ROOT_DEFAULT / "regenerations" / f"{args.app}-{stamp}-{uuid.uuid4().hex[:8]}",
+        "regeneration state",
+    )
     run_dir.mkdir(parents=True)
     child_args = [argument for argument in sys.argv[1:] if argument != "--detach"]
     separator = child_args.index("--") if "--" in child_args else len(child_args)
@@ -1042,7 +1118,8 @@ def command_detached_regenerate(args: argparse.Namespace) -> int:
     with launcher_log.open("wb") as log:
         child = subprocess.Popen(
             [sys.executable, str(Path(__file__).resolve()), *child_args], cwd=lean_root,
-            env={**os.environ, "PWD": str(lean_root)}, stdin=subprocess.DEVNULL,
+            env={**os.environ, "PWD": str(lean_root), CALLER_CWD_ENV: os.getcwd()},
+            stdin=subprocess.DEVNULL,
             stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
         )
     atomic_write_json(run_dir / "detached.json", {
@@ -1469,9 +1546,10 @@ def command_build(args: argparse.Namespace) -> int:
     # Choose the run directory here rather than scraping it from the child's display output:
     # the parent must know the path even when the child dies before printing anything.
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    run_dir = (
-        args.run_dir or STATE_ROOT_DEFAULT / f"run-{stamp}-{uuid.uuid4().hex[:8]}"
-    ).expanduser().resolve()
+    # Validate here so a bad run directory is refused before anything is spawned, but forward the
+    # name rather than the resolved target, which the child's own $HOME check would refuse.
+    requested_run_dir = args.run_dir or STATE_ROOT_DEFAULT / f"run-{stamp}-{uuid.uuid4().hex[:8]}"
+    run_dir = home_state_path(requested_run_dir, "run state")
 
     forwarded = [
         "run",
@@ -1488,7 +1566,7 @@ def command_build(args: argparse.Namespace) -> int:
         "--wait-quiet-seconds",
         str(args.quiet_wait),
         "--run-dir",
-        str(run_dir),
+        str(requested_run_dir),
         "--detach",
     ]
     if args.cores is not None:
@@ -1645,7 +1723,12 @@ def parser() -> argparse.ArgumentParser:
         help="build a heavy shared dependency first with one thread; repeat as needed",
     )
     run.add_argument("--lean-root", type=Path, default=LEAN_ROOT_DEFAULT)
-    run.add_argument("--run-dir", type=Path, default=None, help="durable run state; must be under $HOME")
+    run.add_argument(
+        "--run-dir",
+        type=Path,
+        default=None,
+        help="durable run state; must be named under $HOME (a home symlink to an owned disk is resolved once)",
+    )
     run.add_argument("--lock-file", type=Path, default=None)
     run.add_argument("--aggregate", nargs="+", default=None, help="final trace-only gate (default: the targets)")
     run.add_argument("--cores", default=None, help="taskset CPU list, e.g. 20-23")
@@ -1866,6 +1949,7 @@ def parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = parser().parse_args()
     try:
+        absolutize_path_arguments(args)
         code = args.function(args)
     except Refused as error:
         print(f"lean-build-queue: {error}", file=sys.stderr)
