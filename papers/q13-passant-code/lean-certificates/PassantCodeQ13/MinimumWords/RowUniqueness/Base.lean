@@ -1,5 +1,5 @@
 import PassantCodeQ13.MinimumWords.Reconstruction
-import RelativeConicArcs.PassantCodeQ13.Reconstruction
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.Reconstruction
 
 /-!
 # Decoded supports and the displayed order of the internal points
@@ -18,7 +18,7 @@ statement that no decoded minimum-word support contains three points of a passan
 namespace PassantCodeQ13.MinimumWords.RowUniqueness
 
 open Finset
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- Decode a 78-bit support into the normalized semantic internal-point type. -/
 def decodedSupport (support : Nat) : Finset InternalPoint :=
@@ -109,7 +109,7 @@ def GeometricRowsHaveZeroTripleConcurrence : Prop :=
   ∀ line : PassantLine, ∀ first second third : InternalPoint,
     Incident line first → Incident line second → Incident line third →
       first ≠ second → first ≠ third → second ≠ third →
-      RelativeConicArcs.ConicPassantCode.tripleConcurrence
+      TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.tripleConcurrence
         semanticMinimumSupports first second third = 0
 
 end PassantCodeQ13.MinimumWords.RowUniqueness

@@ -1,4 +1,4 @@
-import RelativeConicArcs.PassantCodeQ13.StructuralUpgrade
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.StructuralUpgrade
 import PassantCodeQ13.MinimumWords.RowUniqueness.Base
 import PassantCodeQ13.AssociationTransport.RelationCubic
 import PassantCodeQ13.PlaneJoin
@@ -7,7 +7,7 @@ import PassantCodeQ13.Equivariance.FusedColorSplit
 /-!
 # Paper-owned structural certificates for the q=13 passant code
 
-The generic implications live in `RelativeConicArcs.PassantCodeQ13.StructuralUpgrade`.  This module
+The generic implications live in `TavisRuddFiniteGeom.Papers.Q13PassantCode.StructuralUpgrade`.  This module
 checks the bounded q=13 inputs that are small enough to evaluate in Lean.  Every check stated in this
 module is discharged in one of two ways.
 
@@ -41,8 +41,7 @@ remain separately hashed exact certificates.
 namespace PassantCodeQ13.StructuralUpgrade
 
 open Finset
-open RelativeConicArcs
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.MinimumWords.RowUniqueness
 open PassantCodeQ13.AssociationTransport
 
@@ -77,13 +76,13 @@ The count and the concurrence are both unchanged by the projective action, which
 the ordered pairs of distinct internal points sharing a value of the normalized polar parameter, so
 the statement is the one at the six displayed representative pairs. -/
 theorem fusedColorSix_splits (first second : InternalPoint) (different : first ≠ second)
-    (colorSix : ConicPassantCode.pairConcurrence semanticMinimumSupports first second = 6) :
+    (colorSix : IncidenceCode.pairConcurrence semanticMinimumSupports first second = 6) :
     (Finset.univ.filter fun middle =>
-      ConicPassantCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
-      ConicPassantCode.pairConcurrence semanticMinimumSupports middle second = 7).card = 2 ∨
+      IncidenceCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
+      IncidenceCode.pairConcurrence semanticMinimumSupports middle second = 7).card = 2 ∨
     (Finset.univ.filter fun middle =>
-      ConicPassantCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
-      ConicPassantCode.pairConcurrence semanticMinimumSupports middle second = 7).card = 4 := by
+      IncidenceCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
+      IncidenceCode.pairConcurrence semanticMinimumSupports middle second = 7).card = 4 := by
   obtain ⟨element, pair, pair_mem, first_image, second_image⟩ :=
     Equivariance.exists_orbitMap_representativePair different
   subst first_image

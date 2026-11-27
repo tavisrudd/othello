@@ -14,7 +14,7 @@ supports.
 
 namespace PassantCodeQ13.MinimumWords.RowUniqueness
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- Decoding determines a code below `2 ^ 78`. -/
 theorem decodedSupport_injective_of_lt {first second : ℕ} (first_lt : first < 2 ^ 78)

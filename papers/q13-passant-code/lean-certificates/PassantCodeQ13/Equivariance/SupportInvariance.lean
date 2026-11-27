@@ -28,12 +28,11 @@ its image under the action.
 namespace PassantCodeQ13.Equivariance
 
 open Finset
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.MinimumWords
 open PassantCodeQ13.MinimumWords.RowUniqueness
 open PassantCodeQ13.SymmetricSquare
 open PassantCodeQ13.WeightTen
-open RelativeConicArcs
 
 /-! ## Bits of an encoded support -/
 
@@ -253,9 +252,9 @@ theorem card_filter_mem_orbitMap (element : ProjectiveElement) (point : Internal
 
 /-- The number of minimum-word supports through a pair of points is unchanged by the action. -/
 theorem pairConcurrence_orbitMap (element : ProjectiveElement) (first second : InternalPoint) :
-    ConicPassantCode.pairConcurrence semanticMinimumSupports (orbitMap element first)
+    IncidenceCode.pairConcurrence semanticMinimumSupports (orbitMap element first)
         (orbitMap element second) =
-      ConicPassantCode.pairConcurrence semanticMinimumSupports first second := by
+      IncidenceCode.pairConcurrence semanticMinimumSupports first second := by
   show (semanticMinimumSupports.filter fun support =>
       orbitMap element first ∈ support ∧ orbitMap element second ∈ support).card = _
   conv_lhs => rw [← image_orbitMap_semanticMinimumSupports element]

@@ -12,7 +12,7 @@ support all of whose points have secant degree exactly two decomposes, at any fi
 unordered pair of secant neighbours of `P`.
 
 This module fixes the normalized internal point `(1,0,2)`, whose index in the coordinate list of
-`RelativeConicArcs.PassantCodeQ13.Geometry` is zero, and provides the finite machinery excluding
+`TavisRuddFiniteGeom.Papers.Q13PassantCode.Geometry` is zero, and provides the finite machinery excluding
 every such configuration.  A configuration is *obstructed* when some passant carries three of its
 points or some point of it has three secant neighbours inside it; neither is possible for a
 ten-point codeword support in which every point has secant degree two.  The search prunes on a

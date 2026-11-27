@@ -36,7 +36,7 @@ DATA = read_lists(PKG / "AssociationTransport/RelationData.lean")
 ORBITS = read_lists(PKG / "MinimumWords/OrbitData.lean")
 
 
-# --- the geometry, from RelativeConicArcs.PassantCodeQ13.Geometry / AssociationAlgebra -----------
+# --- the geometry, from TavisRuddFiniteGeom.Papers.Q13PassantCode.Geometry / AssociationAlgebra -----------
 
 def projective_triples():
     return ([(1, y, z) for y in range(Q) for z in range(Q)]

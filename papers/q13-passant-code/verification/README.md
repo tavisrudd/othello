@@ -29,9 +29,9 @@ certificate and its kernel-checked quadratic-form implication. The old
 weight-ten syndrome shards are likewise retained as an independent replay;
 the theorem-facing proof uses the global moment and stabilizer certificates.
 The normalized transport terminals remain
-`RelativeConicArcs.Gates.PassantCodeQ13.weightEight_semantic_transport`.
+`TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate.weightEight_semantic_transport`.
 The arbitrary-word weight-ten profile terminal is
-`RelativeConicArcs.Gates.PassantCodeQ13.arbitrary_weightTen_profile_transport`.
+`TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate.arbitrary_weightTen_profile_transport`.
 
 ## Derived evidence programs
 
@@ -81,19 +81,20 @@ with `python3 verify_evidence.py`.
 The shared Lean library contains these semantic, reusable modules:
 
 ```text
-RelativeConicArcs/ConicPassantCode.lean
-RelativeConicArcs/PassantCodeQ13/Geometry.lean
-RelativeConicArcs/PassantCodeQ13/PencilIncidence.lean
-RelativeConicArcs/PassantCodeQ13/PencilJoins.lean
-RelativeConicArcs/PassantCodeQ13/Rank.lean
-RelativeConicArcs/PassantCodeQ13/WeightEight.lean
-RelativeConicArcs/PassantCodeQ13/WeightTen.lean
-RelativeConicArcs/PassantCodeQ13/AssociationAlgebra.lean
-RelativeConicArcs/PassantCodeQ13/Reconstruction.lean
-RelativeConicArcs/PassantCodeQ13/StructuralUpgrade.lean
-RelativeConicArcs/PassantCodeQ13/LogicalSpine.lean
-RelativeConicArcs/Gates/PassantCodeQ13.lean
-RelativeConicArcs/Gates/PassantCodeQ13AxiomAudit.lean
+TavisRuddFiniteGeom/Foundation/Coding.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/IncidenceCode.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/Geometry.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/PencilIncidence.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/PencilJoins.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/Rank.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/WeightEight.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/WeightTen.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/AssociationAlgebra.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/Reconstruction.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/StructuralUpgrade.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/LogicalSpine.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/SemanticGate.lean
+TavisRuddFiniteGeom/Papers/Q13PassantCode/SemanticAxiomAudit.lean
 ```
 
 The paper-owned standalone Lake package contains the finite leaves.  Its

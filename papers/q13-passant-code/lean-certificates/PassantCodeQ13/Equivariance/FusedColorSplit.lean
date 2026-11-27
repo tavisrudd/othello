@@ -19,8 +19,7 @@ is obtained from it by the transports of
 namespace PassantCodeQ13.Equivariance
 
 open Finset
-open RelativeConicArcs
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.MinimumWords
 open PassantCodeQ13.MinimumWords.RowUniqueness
 open PassantCodeQ13.WeightTen
@@ -51,7 +50,7 @@ theorem representativeFusedCheck_eq_true : representativeFusedCheck = true := by
 /-- The semantic pair concurrence of two indexed internal points is the count over the displayed
 encoded supports. -/
 private theorem pairConcurrence_indexed (first second : Fin 78) :
-    ConicPassantCode.pairConcurrence semanticMinimumSupports (internalPointAt first)
+    IncidenceCode.pairConcurrence semanticMinimumSupports (internalPointAt first)
         (internalPointAt second) = pairConcurrenceIn minimumWordSupports first.1 second.1 := by
   rw [← indexedPairConcurrence_eq_semantic]
   exact indexedPairConcurrence_eq_pairConcurrenceIn first second
@@ -59,13 +58,13 @@ private theorem pairConcurrence_indexed (first second : Fin 78) :
 /-- The fused-color split holds at each of the six displayed representative pairs. -/
 theorem representativePair_fusedSplit {pair : InternalPoint × InternalPoint}
     (mem : pair ∈ representativePairs)
-    (colorSix : ConicPassantCode.pairConcurrence semanticMinimumSupports pair.1 pair.2 = 6) :
+    (colorSix : IncidenceCode.pairConcurrence semanticMinimumSupports pair.1 pair.2 = 6) :
     (Finset.univ.filter fun middle =>
-        ConicPassantCode.pairConcurrence semanticMinimumSupports pair.1 middle = 7 ∧
-          ConicPassantCode.pairConcurrence semanticMinimumSupports middle pair.2 = 7).card = 2 ∨
+        IncidenceCode.pairConcurrence semanticMinimumSupports pair.1 middle = 7 ∧
+          IncidenceCode.pairConcurrence semanticMinimumSupports middle pair.2 = 7).card = 2 ∨
       (Finset.univ.filter fun middle =>
-        ConicPassantCode.pairConcurrence semanticMinimumSupports pair.1 middle = 7 ∧
-          ConicPassantCode.pairConcurrence semanticMinimumSupports middle pair.2 = 7).card = 4 := by
+        IncidenceCode.pairConcurrence semanticMinimumSupports pair.1 middle = 7 ∧
+          IncidenceCode.pairConcurrence semanticMinimumSupports middle pair.2 = 7).card = 4 := by
   obtain ⟨representative, representative_mem, rfl⟩ := List.mem_map.mp mem
   have index_mem : (Fin.ofNat 78 representative.1, Fin.ofNat 78 representative.2) ∈
       representativeIndexPairs := List.mem_map_of_mem representative_mem
@@ -77,9 +76,9 @@ theorem representativePair_fusedSplit {pair : InternalPoint × InternalPoint}
     rw [← pairConcurrence_indexed]
     exact colorSix
   have middles : (Finset.univ.filter fun middle =>
-      ConicPassantCode.pairConcurrence semanticMinimumSupports
+      IncidenceCode.pairConcurrence semanticMinimumSupports
           (internalPointAt (Fin.ofNat 78 representative.1)) middle = 7 ∧
-        ConicPassantCode.pairConcurrence semanticMinimumSupports middle
+        IncidenceCode.pairConcurrence semanticMinimumSupports middle
           (internalPointAt (Fin.ofNat 78 representative.2)) = 7).card =
       (fusedMiddles (Fin.ofNat 78 representative.1) (Fin.ofNat 78 representative.2)).card := by
     rw [card_filter_univ_internalPoint]

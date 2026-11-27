@@ -1,6 +1,6 @@
 import PassantCodeQ13.Rank
 import PassantCodeQ13.RankTransportData
-import RelativeConicArcs.PassantCodeQ13.Rank
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.Rank
 
 /-!
 # Semantic transports for the finite passant-code certificates
@@ -12,11 +12,11 @@ only after the correspondence has been expressed in the semantic types.
 
 namespace PassantCodeQ13.SemanticTransports
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- The first 42 displayed incidence columns. -/
 def basisColumn (index : Fin 42) : PassantLine → ZMod 2 :=
-  RelativeConicArcs.ConicPassantCode.incidenceColumn Incident
+  TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.incidenceColumn Incident
     (internalPointAt ⟨index.1, Nat.lt_trans index.2 (by decide)⟩)
 
 /-- Apply one recovery functional to a binary vector on the passant lines. -/
@@ -62,7 +62,7 @@ theorem basisColumn_linearIndependent :
 
 /-- Every displayed incidence column is the certified binary combination of the first 42. -/
 theorem incidenceColumn_expansion : ∀ index : Fin 78,
-    RelativeConicArcs.ConicPassantCode.incidenceColumn Incident (internalPointAt index) =
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.incidenceColumn Incident (internalPointAt index) =
       ∑ basisIndex : Fin 42,
         if (RankTransportData.columnExpansionMask index).testBit basisIndex.1 then
           basisColumn basisIndex else 0 := by
@@ -71,7 +71,7 @@ theorem incidenceColumn_expansion : ∀ index : Fin 78,
 /-- The first 42 columns span all semantic incidence columns. -/
 theorem incidenceColumn_span_eq_basisColumn_span :
     Submodule.span (ZMod 2)
-        (Set.range (RelativeConicArcs.ConicPassantCode.incidenceColumn Incident)) =
+        (Set.range (TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.incidenceColumn Incident)) =
       Submodule.span (ZMod 2) (Set.range basisColumn) := by
   apply le_antisymm
   · apply Submodule.span_le.mpr
@@ -91,7 +91,7 @@ theorem incidenceColumn_span_eq_basisColumn_span :
 /-- The executable elimination certificate transports to rank 42 of the semantic incidence map. -/
 theorem incidenceMap_has_rank_fortyTwo : IncidenceMapHasRankFortyTwo := by
   rw [IncidenceMapHasRankFortyTwo, incidenceMap,
-    RelativeConicArcs.CodingBridge.parityCheckMap, Fintype.range_linearCombination,
+    TavisRuddFiniteGeom.Foundation.Coding.parityCheckMap, Fintype.range_linearCombination,
     incidenceColumn_span_eq_basisColumn_span]
   exact finrank_span_eq_card basisColumn_linearIndependent
 

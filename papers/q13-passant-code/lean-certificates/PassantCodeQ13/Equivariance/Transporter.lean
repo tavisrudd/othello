@@ -28,7 +28,7 @@ index, so neither is a search over the matrices or over the pairs.
 
 namespace PassantCodeQ13.Equivariance
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.MinimumWords
 open PassantCodeQ13.SymmetricSquare
 open PassantCodeQ13.WeightTen

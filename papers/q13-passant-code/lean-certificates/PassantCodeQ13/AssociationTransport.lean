@@ -3,7 +3,7 @@ import PassantCodeQ13.AssociationTransport.OrbitS4
 import PassantCodeQ13.AssociationTransport.OrbitDihedralA
 import PassantCodeQ13.AssociationTransport.OrbitDihedralB
 import PassantCodeQ13.AssociationTransport.OrbitDihedralC
-import RelativeConicArcs.PassantCodeQ13.LogicalSpine
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.LogicalSpine
 
 /-!
 # Orbit Gram matrices and the binary association action
@@ -23,7 +23,7 @@ namespace PassantCodeQ13.AssociationTransport
 
 open PassantCodeQ13.AssociationAlgebra
 open PassantCodeQ13.MinimumWords
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 private theorem relationRangeEqKernel
     (B B2 B4 : Matrix Coordinate Coordinate (ZMod 2))
@@ -34,7 +34,7 @@ private theorem relationRangeEqKernel
       1 + B + B2 + B4) :
     LinearMap.range (Matrix.toLin' B) =
       LinearMap.ker (Matrix.toLin' (relationLinearMatrix 0)) := by
-  apply RelativeConicArcs.PassantCodeQ13.LogicalSpine.relation_range_eq_kernel
+  apply TavisRuddFiniteGeom.Papers.Q13PassantCode.LogicalSpine.relation_range_eq_kernel
       (Matrix.toLin' (relationLinearMatrix 0)) (Matrix.toLin' B)
       (Matrix.toLin' B2) (Matrix.toLin' B4)
   · simpa using congrArg Matrix.toLin' A0B
@@ -58,7 +58,7 @@ private theorem orbitSpansKernel
     rw [← Gram, ← Matrix.mul_assoc, rows_zero]
     ext
     simp
-  apply RelativeConicArcs.PassantCodeQ13.LogicalSpine.factorization_forces_orbit_span
+  apply TavisRuddFiniteGeom.Papers.Q13PassantCode.LogicalSpine.factorization_forces_orbit_span
       (Matrix.toLin' (relationLinearMatrix 0)) (Matrix.toLin' B) orbitRows transposeRows
   · simpa [orbitRows, transposeRows] using congrArg Matrix.toLin' Gram
   · exact relationRangeEqKernel B B2 B4 A0B B_squared B2_squared A0_squared

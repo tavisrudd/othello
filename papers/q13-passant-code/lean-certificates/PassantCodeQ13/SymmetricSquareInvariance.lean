@@ -34,7 +34,7 @@ these replace the corresponding enumerations over all 2184 matrices.
 
 namespace PassantCodeQ13.SymmetricSquare
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.MinimumWords
 open PassantCodeQ13.WeightTen
 

@@ -18,7 +18,7 @@ carries a compiled-evaluation axiom.
 
 namespace PassantCodeQ13.Automorphisms
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.AssociationAlgebra
 open PassantCodeQ13.MinimumWords
 open PassantCodeQ13.WeightTen

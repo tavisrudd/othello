@@ -4,7 +4,7 @@ This Lake package checks the finite leaves used by the human structural proof of
 reconstruction of the standard conic plane `XZ-Y^2=0` over `ZMod 13`.  Its
 computations record discovery and handle only bulk that has not admitted useful conceptual
 compression; they are not the narrative proof.  The package depends on the reusable semantic
-definitions in `RelativeConicArcs.PassantCodeQ13`.
+definitions in `TavisRuddFiniteGeom.Papers.Q13PassantCode`.
 
 The weight-ten certificate fixes the internal point `(1,0,2)`.  Seven isolated-profile shards
 partition by the passant fibre containing three further support points.  Seven cycle-profile shards
@@ -17,7 +17,7 @@ profiles and that their syndrome sets are disjoint.
 42-column basis and proves that this executable rank is `Module.finrank` of the semantic incidence
 map. Rank-nullity therefore gives code dimension 36 in the aggregate gate. The tracked generator
 `generate_rank_transport.py` reproduces `PassantCodeQ13.RankTransportData` byte for byte.
-The shared `RelativeConicArcs.PassantCodeQ13.WeightEight` module derives saturation of the seven
+The shared `TavisRuddFiniteGeom.Papers.Q13PassantCode.WeightEight` module derives saturation of the seven
 base pencils from code membership, identifies the 42 semantic passant-join neighbors with the
 three cyclic vertex orbits, checks that tangent holonomy is exactly the displayed adjacency, and
 proves the five-clique bound.  Its terminal theorem excludes a normalized weight-eight word once
@@ -27,7 +27,7 @@ theta-inequality theorem and a separately hashed rank-28 PSD certificate.  Likew
 weight-ten moment is kernel checked algebraically, while the four line-stabilizer and thirty-three
 point-stabilizer leaves are named exact certificates; the older syndrome shards remain an
 independent regression check.
-The shared `RelativeConicArcs.PassantCodeQ13.WeightTen` module then treats an arbitrary supported
+The shared `TavisRuddFiniteGeom.Papers.Q13PassantCode.WeightTen` module then treats an arbitrary supported
 point of an arbitrary weight-ten word: its seven passant fibres are odd, the complementary joins
 are secants, and the support partition forces the isolated `(3,1^6;0)` or cycle `(1^7;2)` profile.
 `PassantCodeQ13.AssociationAlgebra` encodes the four binary elliptic relation matrices used by the

@@ -1,4 +1,4 @@
-import RelativeConicArcs.Gates.PassantCodeQ13
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate
 import PassantCodeQ13.WeightTen.Aggregate
 import PassantCodeQ13.MinimumWords.Reconstruction
 import PassantCodeQ13.MinimumWords.Exhaustion
@@ -32,10 +32,10 @@ open PassantCodeQ13.MinimumWords
 
 /-- The semantic incidence map has rank 42, hence the binary passant code has dimension 36. -/
 theorem incidenceRankAndCodeDimension :
-    RelativeConicArcs.PassantCodeQ13.IncidenceMapHasRankFortyTwo ∧
-      Module.finrank (ZMod 2) RelativeConicArcs.PassantCodeQ13.passantCode = 36 := by
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceMapHasRankFortyTwo ∧
+      Module.finrank (ZMod 2) TavisRuddFiniteGeom.Papers.Q13PassantCode.passantCode = 36 := by
   have rank := PassantCodeQ13.SemanticTransports.incidenceMap_has_rank_fortyTwo
-  exact ⟨rank, RelativeConicArcs.PassantCodeQ13.passantCode_finrank_eq_thirtySix rank⟩
+  exact ⟨rank, TavisRuddFiniteGeom.Papers.Q13PassantCode.passantCode_finrank_eq_thirtySix rank⟩
 
 /-- At the normalized internal point `(1,0,2)` the other internal points split into seven six-point
 passant fibres and thirty-five secant-join neighbours. -/
@@ -67,14 +67,14 @@ theorem cycleWeightTenConfigurationsObstructed
 /-- Every supported point of every semantic weight-ten word has the isolated or cycle pencil
 profile checked by the fixed-base certificate leaves. -/
 theorem arbitraryWeightTenProfileTransport
-    (word : RelativeConicArcs.PassantCodeQ13.InternalPoint → ZMod 2)
-    (word_mem : word ∈ RelativeConicArcs.PassantCodeQ13.passantCode)
-    (weight : RelativeConicArcs.CodingBridge.hammingWeight word = 10)
-    (base : RelativeConicArcs.PassantCodeQ13.InternalPoint)
-    (base_mem : base ∈ RelativeConicArcs.CodingBridge.hammingSupport word) :
-    RelativeConicArcs.PassantCodeQ13.WeightTen.WeightTenPencilProfile
-      (RelativeConicArcs.CodingBridge.hammingSupport word) base :=
-  RelativeConicArcs.Gates.PassantCodeQ13.arbitrary_weightTen_profile_transport
+    (word : TavisRuddFiniteGeom.Papers.Q13PassantCode.InternalPoint → ZMod 2)
+    (word_mem : word ∈ TavisRuddFiniteGeom.Papers.Q13PassantCode.passantCode)
+    (weight : TavisRuddFiniteGeom.Foundation.Coding.hammingWeight word = 10)
+    (base : TavisRuddFiniteGeom.Papers.Q13PassantCode.InternalPoint)
+    (base_mem : base ∈ TavisRuddFiniteGeom.Foundation.Coding.hammingSupport word) :
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.WeightTen.WeightTenPencilProfile
+      (TavisRuddFiniteGeom.Foundation.Coding.hammingSupport word) base :=
+  TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate.arbitrary_weightTen_profile_transport
     word word_mem weight base base_mem
 
 /-- The four displayed projective orbits are kernel orbits of size 91 and binary span rank 36. -/
@@ -110,10 +110,10 @@ theorem fixedPointSlicesAreStabilizerOrbits :
 /-- The intrinsic seven-clique and zero-concurrence test recovers exactly the geometric passant-row
 family from the four displayed minimum-support orbits. -/
 theorem recoveredRowFamilyIsUnique :
-    RelativeConicArcs.PassantCodeQ13.reconstructedRows
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.reconstructedRows
         PassantCodeQ13.MinimumWords.RowUniqueness.semanticMinimumSupports =
-      RelativeConicArcs.ConicPassantCode.rowSupports
-        RelativeConicArcs.PassantCodeQ13.Incident :=
+      TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.rowSupports
+        TavisRuddFiniteGeom.Papers.Q13PassantCode.Incident :=
   PassantCodeQ13.MinimumWords.RowUniqueness.reconstructed_rows_eq_geometric_passant_rows
 
 /-- Each displayed minimum-word orbit spans the kernel of the rho-zero relation matrix. -/
@@ -155,7 +155,7 @@ has constant unary degree 56, and splits the fused concurrence-six color by pair
 The pair-only interface bundles those three clauses with the common unary degree itself, so it is
 a structure carrying data rather than a proposition, and the witness is a definition. -/
 def pairOnlyReconstruction :
-    RelativeConicArcs.PassantCodeQ13.PairOnlyReconstructionCertificate
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.PairOnlyReconstructionCertificate
       PassantCodeQ13.MinimumWords.RowUniqueness.semanticMinimumSupports :=
   PassantCodeQ13.StructuralUpgrade.pairOnlyCertificate
 
@@ -189,7 +189,7 @@ axioms and has a fourteen-point determinant conic. -/
 theorem ambientPlaneIncidence :
     Fintype.card PassantCodeQ13.StructuralUpgrade.PlaneCoordinate = 183 ∧
       (Finset.univ.filter fun point : PassantCodeQ13.StructuralUpgrade.PlaneCoordinate =>
-        RelativeConicArcs.PassantCodeQ13.pointDiscriminant point.1 = 0).card = 14 ∧
+        TavisRuddFiniteGeom.Papers.Q13PassantCode.pointDiscriminant point.1 = 0).card = 14 ∧
       (∀ first second : PassantCodeQ13.StructuralUpgrade.PlaneCoordinate,
         first ≠ second →
           ∃! line : PassantCodeQ13.StructuralUpgrade.PlaneCoordinate,

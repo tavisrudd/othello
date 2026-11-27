@@ -18,7 +18,7 @@ identity.  The generated tables carry no trust: every entry is checked against t
 
 namespace PassantCodeQ13.MinimumWords
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- A zero matrix used only as the out-of-range fallback of total list lookup. -/
 private def zeroMatrix : Matrix2 := ⟨0, 0, 0, 0⟩

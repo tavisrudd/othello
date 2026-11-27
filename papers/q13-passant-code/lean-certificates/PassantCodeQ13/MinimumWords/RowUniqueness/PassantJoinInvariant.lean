@@ -1,5 +1,5 @@
 import PassantCodeQ13.MinimumWords.RowUniqueness.PolarGram
-import RelativeConicArcs.PassantCodeQ13.Reconstruction
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.Reconstruction
 
 /-!
 # The join of two internal points, read in the elliptic parameter
@@ -28,7 +28,7 @@ uniqueness of the join supplied by `PassantCodeQ13.PlaneJoin.existsUnique_incide
 
 namespace PassantCodeQ13.MinimumWords.RowUniqueness
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.PlaneJoin
 open PassantCodeQ13.SymmetricSquare
 

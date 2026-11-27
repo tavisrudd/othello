@@ -83,10 +83,10 @@ pinned Lean toolchain.  Native evaluation is expected to expose declaration-loca
 #print axioms PassantCodeQ13.Gates.Main.recoveredRowFamilyIsUnique
 #print axioms PassantCodeQ13.Gates.Main.minimumOrbitsSpanRhoZeroKernel
 #print axioms PassantCodeQ13.Gates.Main.ellipticSchemeAutomorphismsAreProjective
-#print axioms RelativeConicArcs.PassantCodeQ13.cliqueSize_le_five_of_theta_inequality
-#print axioms RelativeConicArcs.PassantCodeQ13.weightTenMoment_two_shapes
-#print axioms RelativeConicArcs.PassantCodeQ13.pencilConic_doubleRoot_discriminant
-#print axioms RelativeConicArcs.PassantCodeQ13.hiddenCubic_of_quartic
+#print axioms TavisRuddFiniteGeom.Papers.Q13PassantCode.cliqueSize_le_five_of_theta_inequality
+#print axioms TavisRuddFiniteGeom.Papers.Q13PassantCode.weightTenMoment_two_shapes
+#print axioms TavisRuddFiniteGeom.Papers.Q13PassantCode.pencilConic_doubleRoot_discriminant
+#print axioms TavisRuddFiniteGeom.Papers.Q13PassantCode.hiddenCubic_of_quartic
 #print axioms PassantCodeQ13.StructuralUpgrade.unaryDegree_fiftySix
 #print axioms PassantCodeQ13.StructuralUpgrade.pairColorEight_recovers_polarRows
 #print axioms PassantCodeQ13.StructuralUpgrade.fusedColorSix_splits

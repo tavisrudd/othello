@@ -14,9 +14,9 @@
       "sha256": "9401bc1f48fb0c56ec7a21296d9042b986a13149893a84a5d88d2d5c2873349f"
     },
     {
-      "bytes": 1660,
+      "bytes": 1750,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre0/LeftOptions.lean",
-      "sha256": "f222bf4ea3258a3bdce6a7e166d9aedaaa7256704c27ca7dfcafe917b512844f"
+      "sha256": "ddd25e736c5126328322a4fa2a277915a24f0764cc615a626cb383bdb83d470c"
     },
     {
       "bytes": 1318,
@@ -34,9 +34,9 @@
       "sha256": "e5d473cc3d83b04b535e91693f364c59072f379e956c99e49ca2d946009a07cb"
     },
     {
-      "bytes": 1678,
+      "bytes": 1768,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre0/RightOptions.lean",
-      "sha256": "7933f09004ca387b3851d858a054464ad6f044d91fc1e6d9b3ae8eef9363a7a6"
+      "sha256": "933338ff9f4845de024ce99fb0ccf129fd4bf2edd0d8fc0dcd3b7fcd90b5cab7"
     },
     {
       "bytes": 1485,
@@ -84,9 +84,9 @@
       "sha256": "d3c9c324970540cd4874a51d57c3f807b08346da93237e49505d30aafe5e0b50"
     },
     {
-      "bytes": 1660,
+      "bytes": 1750,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre1/LeftOptions.lean",
-      "sha256": "0fc3bdbb18d26042c5d04224addac54d3077280fffb8600e84334f702ab3a15a"
+      "sha256": "e2a6c25233123b7d09865af0d476f1363aaf4dd446cb6a51ad876a22ee75add2"
     },
     {
       "bytes": 1318,
@@ -104,9 +104,9 @@
       "sha256": "ee788bf9d36a84b115c7ec7e8ad56f6d015af373ea2f42cac3e0397aec27369a"
     },
     {
-      "bytes": 1678,
+      "bytes": 1768,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre1/RightOptions.lean",
-      "sha256": "806187896559246ea81068bed31249c82dc68ecd2c80fee782813f0b182f646d"
+      "sha256": "a0a65ee425301001d57305c1d4fe92a40fd653e691f20e0b2da7f5b91fcec2ec"
     },
     {
       "bytes": 1485,
@@ -154,9 +154,9 @@
       "sha256": "6cd879beb9f1bd9f3424bbe542e65b073cf75269808c8f47318224805fa439ec"
     },
     {
-      "bytes": 1660,
+      "bytes": 1750,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre2/LeftOptions.lean",
-      "sha256": "c1930e58e5ee3409af36f8a174ac582e0431e95b1f820b8c8e7838de1e032aed"
+      "sha256": "416089e858d81be4ac2504b018efc93837c4542118754c473c6e6aab77ef42ff"
     },
     {
       "bytes": 1318,
@@ -174,9 +174,9 @@
       "sha256": "5f7dfc7779021e416a37ba74aea808e98e91bb4c42d85d8808e026ff942054e9"
     },
     {
-      "bytes": 1678,
+      "bytes": 1768,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre2/RightOptions.lean",
-      "sha256": "7b8f50daf4b5d462a347a9c456b96cd004eb44d530bb878f6ddc3cadb96114c4"
+      "sha256": "04ca13b1219acaea3046340aa86fe0635efd31eb92a09bad3237c478f9715e95"
     },
     {
       "bytes": 1485,
@@ -224,9 +224,9 @@
       "sha256": "addff0a386fb5464267f4c09f8784f4720d4d0c537784864c1b191cb2dc26321"
     },
     {
-      "bytes": 1660,
+      "bytes": 1750,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre3/LeftOptions.lean",
-      "sha256": "0b8ea05082cba85ef20cb46bbbccfee4abc0cea700b41e4737844bb253aa0e21"
+      "sha256": "c53bdff89fcdd551ba4752d1fb65fd8f70a8636c22d3ef916f6c90c9d20b1f1c"
     },
     {
       "bytes": 1318,
@@ -244,9 +244,9 @@
       "sha256": "fb8ec389f8dd3c1ed0c8564753e6475fec05f1ff23780ea254eb1cbe92f2bc03"
     },
     {
-      "bytes": 1678,
+      "bytes": 1768,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre3/RightOptions.lean",
-      "sha256": "352b42b4c4cb5d9eb1b5b8ae091f502bf18cc483e9323f1a1469df56d7b13962"
+      "sha256": "5fc55588e68dff96460f5857acf80c900ce9c6b8afcc28ba1b405305951c20a2"
     },
     {
       "bytes": 1485,
@@ -294,9 +294,9 @@
       "sha256": "93f39fb14bfb9b1bdbc54e47ca8b94e27e5c6210428d2679300d43f5bf89eb34"
     },
     {
-      "bytes": 1660,
+      "bytes": 1750,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre4/LeftOptions.lean",
-      "sha256": "4b0eb9b223b56eb5bc3c223a60941599a07c027bb4b55a86c08bfb6393394eca"
+      "sha256": "902b9937373bd08609021883fc09fe4900b29246bb5f95163bb434b1dae4e0d8"
     },
     {
       "bytes": 1318,
@@ -314,9 +314,9 @@
       "sha256": "57929174f3c096871bff48f38ea11928b3a6657c551771c1a7dcd924579548a1"
     },
     {
-      "bytes": 1678,
+      "bytes": 1768,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre4/RightOptions.lean",
-      "sha256": "d653a8b2c4b2b32be4783c3b70e89ccf3397b5e290fd63d85c96d0f4de47550e"
+      "sha256": "14b56c93f06b5ebacd4ab85907fbd428a32c54b2b15b029c48a0c884e71d6cc6"
     },
     {
       "bytes": 1485,
@@ -364,9 +364,9 @@
       "sha256": "5c8e8bbf1de3f9d12e7231f519b49215ad5a7cfdae870f8bcd096dd0d5e19ca5"
     },
     {
-      "bytes": 1660,
+      "bytes": 1750,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre5/LeftOptions.lean",
-      "sha256": "717337082e5ccb52771304c934c79fbd26978270c3309c7759491aa20111532c"
+      "sha256": "bd470a26646300d92ec08ad900410b805a0b84e5ab64aa190aa90e460bc530b7"
     },
     {
       "bytes": 1318,
@@ -384,9 +384,9 @@
       "sha256": "057feda3f25a10743d3afb1eb60aadee7abe0d9935de5163e5038d159c041df8"
     },
     {
-      "bytes": 1678,
+      "bytes": 1768,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre5/RightOptions.lean",
-      "sha256": "166be5c56eb2e5fd7b6414bdfb686e62513e3db775793c7d2364784a8ac133d1"
+      "sha256": "0621cd4c52b7480de2f377ea60d5575fc0826944a9d20638eab5472fe82a9838"
     },
     {
       "bytes": 1485,
@@ -434,9 +434,9 @@
       "sha256": "674b7d1ae85b19b7f423389abe01f74d5af18fde8b56446da83cb27c6d46495d"
     },
     {
-      "bytes": 1660,
+      "bytes": 1750,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre6/LeftOptions.lean",
-      "sha256": "653e92e4315878e849e37dee0b43a9a4b5b6e96baffc80c64ee7e5f694f376ac"
+      "sha256": "7c61eee4cc4e9a517a8e7dab08083e74bf27d8de7ec447bc1149a5ffc57b6fef"
     },
     {
       "bytes": 1318,
@@ -454,9 +454,9 @@
       "sha256": "6d18de6619f920136ef1166e656ba9ceeb1d3862c101a085db95a8187ea0bb34"
     },
     {
-      "bytes": 1678,
+      "bytes": 1768,
       "path": "PassantCodeQ13/WeightTen/IsolatedReachability/Fibre6/RightOptions.lean",
-      "sha256": "8d3803dfbb397432db25c3c954f84d12b956e1a93a2026ad19f06e5c14816b12"
+      "sha256": "2225d658e5f08917d9847c1e876d85053841628f96de4330dbfa8516340cd5da"
     },
     {
       "bytes": 1485,
@@ -530,9 +530,9 @@
     }
   ],
   "generator": {
-    "bytes": 19868,
+    "bytes": 19958,
     "path": "generate_weight_ten_reachability.py",
-    "sha256": "73555dca92062bc65595cfd53d561a85c46076dffd2be9af130955344ad19db7"
+    "sha256": "5e623f65298bcb1cabf5b7a3b6b56475aab7858c16f93f38c481de49f4b806f2"
   },
   "ordinary_choices_per_fibre": 6,
   "schema": "q13-isolated-weight-ten-reachability-v1"

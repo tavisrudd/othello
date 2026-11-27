@@ -1,7 +1,7 @@
 import PassantCodeQ13.Automorphisms.TripleOrbit
 import PassantCodeQ13.Automorphisms.FourthAnchor
 import PassantCodeQ13.Automorphisms.Signatures
-import RelativeConicArcs.PassantCodeQ13.LogicalSpine
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.LogicalSpine
 
 /-!
 # Concrete four-anchor transport
@@ -14,7 +14,7 @@ Native evaluation is confined to the three imported leaves; the transport below 
 
 namespace PassantCodeQ13.Automorphisms
 
-open RelativeConicArcs.PassantCodeQ13.LogicalSpine
+open TavisRuddFiniteGeom.Papers.Q13PassantCode.LogicalSpine
 open PassantCodeQ13.AssociationAlgebra
 
 /-- The projective matrix action as an equivalence of the indexed internal points. -/

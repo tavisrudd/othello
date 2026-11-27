@@ -41,7 +41,7 @@ identity clearing the factor two, over ordered pairs.
 
 namespace PassantCodeQ13.MinimumWords.RowUniqueness
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.PlaneJoin
 open PassantCodeQ13.SymmetricSquare
 

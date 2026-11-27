@@ -21,16 +21,16 @@ theorem checked : isolatedRightOptions 0 = PassantCodeQ13.WeightTen.Reachability
   unfold PassantCodeQ13.WeightTen.ReachabilityData.IsolatedFibre0.rightOptions
   unfold isolatedRightOptions remainingFibres columnOptions fibres linesThroughBase columnSyndrome
     incidentAt internalAt passantAt xorColumns
-  unfold RelativeConicArcs.PassantCodeQ13.internalCoordinateList
-    RelativeConicArcs.PassantCodeQ13.passantCoordinateList
-    RelativeConicArcs.PassantCodeQ13.projectiveTripleList
-    RelativeConicArcs.PassantCodeQ13.fieldElements
-    RelativeConicArcs.PassantCodeQ13.pointDiscriminant
-    RelativeConicArcs.PassantCodeQ13.lineDiscriminant
-    RelativeConicArcs.PassantCodeQ13.isNonzeroSquare
-    RelativeConicArcs.PassantCodeQ13.affineTriple
-    RelativeConicArcs.PassantCodeQ13.infiniteTriple
-    RelativeConicArcs.PassantCodeQ13.verticalTriple
+  unfold TavisRuddFiniteGeom.Papers.Q13PassantCode.internalCoordinateList
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.passantCoordinateList
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.projectiveTripleList
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.fieldElements
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.pointDiscriminant
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.lineDiscriminant
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.isNonzeroSquare
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.affineTriple
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.infiniteTriple
+    TavisRuddFiniteGeom.Papers.Q13PassantCode.verticalTriple
   decide +kernel
 
 end PassantCodeQ13.WeightTen.IsolatedReachability.Fibre0.RightOptions

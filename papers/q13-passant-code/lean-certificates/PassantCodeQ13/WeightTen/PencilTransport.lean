@@ -1,14 +1,14 @@
 import Mathlib.Data.List.GetD
 import PassantCodeQ13.WeightTen.Base
-import RelativeConicArcs.PassantCodeQ13.WeightTen
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.WeightTen
 
 /-!
 # The base pencil in both the indexed and the subtype presentation
 
 The finite weight-ten certificates address internal points and passant lines by their position in
-the normalized coordinate lists of `RelativeConicArcs.PassantCodeQ13.Geometry` and record incidence
+the normalized coordinate lists of `TavisRuddFiniteGeom.Papers.Q13PassantCode.Geometry` and record incidence
 in `78`-bit masks.  The pencil-profile theorem
-`RelativeConicArcs.PassantCodeQ13.WeightTen.arbitrary_weightTen_word_has_pencil_profile` instead
+`TavisRuddFiniteGeom.Papers.Q13PassantCode.WeightTen.arbitrary_weightTen_word_has_pencil_profile` instead
 quantifies over the subtypes `InternalPoint` and `PassantLine`.  This module states the dictionary
 between the two presentations at the internal point `(1,0,2)`, which is the point of index zero and
 the base point of the certificates.
@@ -24,7 +24,7 @@ secant neighbour is an internal point other than the base point lying on no comm
 
 namespace PassantCodeQ13.WeightTen.PencilTransport
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.WeightTen
 
 /-- The coordinate triple of the internal point at a displayed index. -/

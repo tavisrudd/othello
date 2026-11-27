@@ -25,7 +25,7 @@ check in this module ranges over the matrices: the only computations are scalar 
 
 namespace PassantCodeQ13.Equivariance
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.MinimumWords
 open PassantCodeQ13.SymmetricSquare
 

@@ -11,7 +11,7 @@ action on every encoded support.  Only the four compact table-orbit comparisons 
 
 namespace PassantCodeQ13.MinimumWords
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.WeightTen
 
 /-- The 28 projective transformations fixing the normalized internal point of index zero. -/

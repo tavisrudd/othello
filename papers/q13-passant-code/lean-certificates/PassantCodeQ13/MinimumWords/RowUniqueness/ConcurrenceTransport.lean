@@ -11,7 +11,7 @@ point triples.
 namespace PassantCodeQ13.MinimumWords.RowUniqueness
 
 open Finset
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- Boolean test that an encoded support contains three displayed indices. -/
 def encodedContainsTriple (support : Nat) (first second third : Fin 78) : Bool :=
@@ -42,7 +42,7 @@ theorem indexedTripleConcurrence_eq_semantic_direct
     (firstIndex secondIndex thirdIndex : Fin 78) :
     indexedTripleConcurrence (internalPointAt firstIndex) (internalPointAt secondIndex)
         (internalPointAt thirdIndex) =
-      RelativeConicArcs.ConicPassantCode.tripleConcurrence semanticMinimumSupports
+      TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.tripleConcurrence semanticMinimumSupports
         (internalPointAt firstIndex) (internalPointAt secondIndex)
         (internalPointAt thirdIndex) := by
   let sourceSupports := minimumSupportCodes.toFinset.filter fun support =>
@@ -86,7 +86,7 @@ theorem indexedTripleConcurrence_eq_semantic_direct
 theorem indexedTripleConcurrence_eq_semantic
     (first second third : InternalPoint) :
     indexedTripleConcurrence first second third =
-      RelativeConicArcs.ConicPassantCode.tripleConcurrence semanticMinimumSupports
+      TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.tripleConcurrence semanticMinimumSupports
         first second third := by
   obtain ⟨firstIndex, rfl⟩ := internalPointAt_bijective.surjective first
   obtain ⟨secondIndex, rfl⟩ := internalPointAt_bijective.surjective second

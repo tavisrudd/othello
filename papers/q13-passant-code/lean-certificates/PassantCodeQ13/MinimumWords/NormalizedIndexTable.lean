@@ -23,7 +23,7 @@ this module is exhaustive over the stated domain and is discharged by kernel red
 
 namespace PassantCodeQ13.MinimumWords
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- Position of a normalized homogeneous representative inside `projectiveTripleList`. -/
 def normalizedPosition (point : Triple) : Nat :=

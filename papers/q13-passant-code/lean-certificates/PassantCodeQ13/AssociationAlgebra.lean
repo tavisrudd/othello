@@ -1,5 +1,5 @@
 import PassantCodeQ13.MinimumWords.Base
-import RelativeConicArcs.PassantCodeQ13.AssociationAlgebra
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.AssociationAlgebra
 
 /-!
 # Executable presentation of the binary elliptic association algebra over `ZMod 13`
@@ -19,7 +19,7 @@ this module.
 
 namespace PassantCodeQ13.AssociationAlgebra
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.WeightTen
 open PassantCodeQ13.MinimumWords
 

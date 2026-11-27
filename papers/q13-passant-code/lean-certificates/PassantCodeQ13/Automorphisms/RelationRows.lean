@@ -19,7 +19,7 @@ this module's import closure to the executable association algebra and the gener
 
 namespace PassantCodeQ13.Automorphisms
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.AssociationAlgebra
 open PassantCodeQ13.AssociationTransport
 

@@ -9,7 +9,7 @@ elimination over the binary field.  Kernel reduction checks rank 42.
 
 The shared semantic theorem uses `Module.finrank`.  A separate symbolic correctness theorem for
 the bit-row evaluator is required to transport this leaf to
-`RelativeConicArcs.PassantCodeQ13.IncidenceMapHasRankFortyTwo`.
+`TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceMapHasRankFortyTwo`.
 -/
 
 namespace PassantCodeQ13.Rank

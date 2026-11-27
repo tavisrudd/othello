@@ -32,7 +32,7 @@ rows, obtained here without enumerating the 364 supports against the 78 rows.
 
 namespace PassantCodeQ13.MinimumWords
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.Equivariance
 open PassantCodeQ13.MinimumWords.RowUniqueness
 open PassantCodeQ13.PlaneJoin

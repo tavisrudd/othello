@@ -28,7 +28,7 @@ anchor image, and distinct matrices have distinct anchor images.
 
 namespace PassantCodeQ13.Automorphisms
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.AssociationAlgebra
 open PassantCodeQ13.AssociationTransport
 open PassantCodeQ13.MinimumWords

@@ -14,7 +14,7 @@ sum is evaluated on the masks and transported through `booleanParityProduct_line
 namespace PassantCodeQ13.AssociationTransport
 
 open PassantCodeQ13.AssociationAlgebra
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- The 78 indexed internal points used as code coordinates. -/
 abbrev Coordinate := Fin 78

@@ -27,7 +27,7 @@ built on top of those definitions.
 
 namespace PassantCodeQ13.AssociationAlgebra
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.AssociationTransport
 open PassantCodeQ13.MinimumWords
 

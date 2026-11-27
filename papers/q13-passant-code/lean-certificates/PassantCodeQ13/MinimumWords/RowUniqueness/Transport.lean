@@ -30,7 +30,7 @@ equality.
 namespace PassantCodeQ13.MinimumWords.RowUniqueness
 
 open Finset
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.PlaneJoin
 open PassantCodeQ13.SymmetricSquare
 
@@ -43,9 +43,9 @@ theorem admissible_seven_set_is_geometric_row
     (vertices_clique : IsPassantClique vertices)
     (vertices_zero : ∀ first ∈ vertices, ∀ second ∈ vertices, ∀ third ∈ vertices,
       first ≠ second → first ≠ third → second ≠ third →
-        RelativeConicArcs.ConicPassantCode.tripleConcurrence
+        TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.tripleConcurrence
           semanticMinimumSupports first second third = 0) :
-    vertices ∈ RelativeConicArcs.ConicPassantCode.rowSupports Incident := by
+    vertices ∈ TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.rowSupports Incident := by
   classical
   choose liftFactor liftFactor_nonzero liftValue using exists_normalizedLift
   set lift : InternalPoint → Triple := fun point => scaleTriple (liftFactor point) point.1
@@ -61,7 +61,7 @@ theorem admissible_seven_set_is_geometric_row
       second_ne_third support support_mem contains
     have vanishing := vertices_zero first first_mem second second_mem third third_mem
       first_ne_second first_ne_third second_ne_third
-    rw [RelativeConicArcs.ConicPassantCode.tripleConcurrence, Finset.card_eq_zero,
+    rw [TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.tripleConcurrence, Finset.card_eq_zero,
       Finset.filter_eq_empty_iff] at vanishing
     exact vanishing support_mem contains
   -- Hence every triple of the set satisfies the residue admissibility condition.
@@ -171,7 +171,7 @@ theorem admissible_seven_set_is_geometric_row
     obtain ⟨_, _, uniqueness⟩ := existsUnique_incident (coordinates_mem base)
       (coordinates_mem other) base_ne_coordinates
     rw [uniqueness line.1 line_data, uniqueness _ join_data]
-  have subset : vertices ⊆ RelativeConicArcs.ConicPassantCode.rowSupport Incident line := by
+  have subset : vertices ⊆ TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.rowSupport Incident line := by
     intro point point_mem
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
     rcases eq_or_ne point base with rfl | point_ne_base
@@ -183,14 +183,14 @@ theorem admissible_seven_set_is_geometric_row
     show dotTriple line.1 point.1 = 0
     rw [line_eq, rescaled, rescale_dot, dotTriple_joinTriple_eq_coordinateDeterminant,
       determinant, mul_zero]
-  have equality : vertices = RelativeConicArcs.ConicPassantCode.rowSupport Incident line :=
+  have equality : vertices = TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.rowSupport Incident line :=
     Finset.eq_of_subset_of_card_le subset (by rw [passantRow_card, vertices_card])
   exact Finset.mem_image.mpr ⟨line, Finset.mem_univ _, equality.symm⟩
 
 /-- The minimum-support hypergraph recovers exactly the 78 geometric passant-row supports. -/
 theorem reconstructed_rows_eq_geometric_passant_rows :
     reconstructedRows semanticMinimumSupports =
-      RelativeConicArcs.ConicPassantCode.rowSupports Incident := by
+      TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode.rowSupports Incident := by
   apply reconstructedRows_eq_passantRows_of_sevenSet_transport semanticMinimumSupports
     geometric_rows_have_zero_triple_concurrence
   intro vertices vertices_card vertices_clique triple_zero

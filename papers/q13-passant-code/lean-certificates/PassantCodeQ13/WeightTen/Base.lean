@@ -1,10 +1,10 @@
-import RelativeConicArcs.PassantCodeQ13.Geometry
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.Geometry
 
 /-!
 # Executable q=13 weight-ten syndrome semantics
 
 The internal points and passant lines are taken from the normalized coordinate lists in
-`RelativeConicArcs.PassantCodeQ13.Geometry`.  A syndrome is a 78-bit natural number whose set bits
+`TavisRuddFiniteGeom.Papers.Q13PassantCode.Geometry`.  A syndrome is a 78-bit natural number whose set bits
 are the incident passant rows.  XOR is therefore addition of incidence columns over `ZMod 2`.
 
 At the fixed internal point `(1,0,2)`, the other coordinates split into seven passant fibres of six
@@ -15,7 +15,7 @@ are split across leaf modules.
 
 namespace PassantCodeQ13.WeightTen
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 
 /-- The normalized internal coordinate at a bounded integer index. -/
 def internalAt (index : Nat) : Triple :=

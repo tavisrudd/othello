@@ -12,13 +12,13 @@ their three syndromes does not.
 This module proves those readings.  The syndrome is accumulated by a fold over the passant indices
 below `78`, so its bit at an index is characterized by induction on the bound rather than by a
 finite search, and the resulting characterization is transported to the incidence relation of
-`RelativeConicArcs.PassantCodeQ13.Geometry` through the dictionary of
+`TavisRuddFiniteGeom.Papers.Q13PassantCode.Geometry` through the dictionary of
 `PassantCodeQ13.WeightTen.PencilTransport`.
 -/
 
 namespace PassantCodeQ13.WeightTen.SyndromeBits
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.WeightTen
 open PassantCodeQ13.WeightTen.PencilTransport
 

@@ -11,7 +11,7 @@ kernel syndromes, disjointness, and binary span ranks.
 
 namespace PassantCodeQ13.MinimumWords
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.WeightTen
 
 /-- A normalized representative of a projective two-by-two matrix. -/

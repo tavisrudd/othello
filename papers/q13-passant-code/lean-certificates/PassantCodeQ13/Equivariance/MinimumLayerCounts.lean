@@ -1,6 +1,6 @@
 import PassantCodeQ13.Equivariance.Transporter
 import PassantCodeQ13.MinimumWords.RowUniqueness.ConcurrenceTransport
-import RelativeConicArcs.PassantCodeQ13.StructuralUpgrade
+import TavisRuddFiniteGeom.Papers.Q13PassantCode.StructuralUpgrade
 
 /-!
 # Counts over the decoded minimum layer, and their behaviour under the projective action
@@ -29,8 +29,7 @@ namespace PassantCodeQ13.Equivariance
 set_option maxRecDepth 4000
 
 open Finset
-open RelativeConicArcs
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.MinimumWords
 open PassantCodeQ13.MinimumWords.RowUniqueness
 open PassantCodeQ13.SymmetricSquare
@@ -82,7 +81,7 @@ theorem indexedUnaryDegree_eq_card (point : InternalPoint) :
 /-- Counting encoded supports through two indices is the semantic pair concurrence. -/
 theorem indexedPairConcurrence_eq_semantic (first second : InternalPoint) :
     indexedPairConcurrence first second =
-      ConicPassantCode.pairConcurrence semanticMinimumSupports first second := by
+      IncidenceCode.pairConcurrence semanticMinimumSupports first second := by
   obtain ⟨firstIndex, rfl⟩ := internalPointAt_bijective.surjective first
   obtain ⟨secondIndex, rfl⟩ := internalPointAt_bijective.surjective second
   have image_eq :
@@ -215,17 +214,17 @@ theorem image_univ_eq_of_orbitMap_equivariant
 action. -/
 theorem fusedCount_orbitMap (element : ProjectiveElement) (first second : InternalPoint) :
     (Finset.univ.filter fun middle =>
-        ConicPassantCode.pairConcurrence semanticMinimumSupports (orbitMap element first) middle
+        IncidenceCode.pairConcurrence semanticMinimumSupports (orbitMap element first) middle
             = 7 ∧
-          ConicPassantCode.pairConcurrence semanticMinimumSupports middle
+          IncidenceCode.pairConcurrence semanticMinimumSupports middle
             (orbitMap element second) = 7).card =
       (Finset.univ.filter fun middle =>
-        ConicPassantCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
-          ConicPassantCode.pairConcurrence semanticMinimumSupports middle second = 7).card := by
+        IncidenceCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
+          IncidenceCode.pairConcurrence semanticMinimumSupports middle second = 7).card := by
   have injective := (orbitMap_bijective element).injective
   rw [← Finset.card_image_of_injective (Finset.univ.filter fun middle =>
-    ConicPassantCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
-      ConicPassantCode.pairConcurrence semanticMinimumSupports middle second = 7) injective]
+    IncidenceCode.pairConcurrence semanticMinimumSupports first middle = 7 ∧
+      IncidenceCode.pairConcurrence semanticMinimumSupports middle second = 7) injective]
   congr 1
   ext middle
   rw [Finset.mem_filter, Finset.mem_image]
@@ -319,7 +318,7 @@ theorem pairNeighborhood_basePoint_eq_polarRow :
       = polarValue (internalAt 0) (internalAt index.1) := by
     rw [show basePoint.1 = internalAt 0 from internalPointAt_val 0, internalPointAt_val index]
   have concurrence :
-      ConicPassantCode.pairConcurrence semanticMinimumSupports basePoint (internalPointAt index) =
+      IncidenceCode.pairConcurrence semanticMinimumSupports basePoint (internalPointAt index) =
         pairConcurrenceIn minimumWordSupports 0 index.1 := by
     rw [← indexedPairConcurrence_eq_semantic]
     exact indexedPairConcurrence_eq_pairConcurrenceIn 0 index

@@ -23,7 +23,7 @@ dictionary this module reuses, that rescaling a representative does not change i
 
 namespace PassantCodeQ13.PlaneJoin
 
-open RelativeConicArcs.PassantCodeQ13
+open TavisRuddFiniteGeom.Papers.Q13PassantCode
 open PassantCodeQ13.SymmetricSquare
 
 /-- Coordinate triples agreeing in all three coordinates are equal. -/
