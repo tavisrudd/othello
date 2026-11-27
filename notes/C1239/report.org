@@ -194,3 +194,20 @@ owned by C1243).
 
 Mystery ledger update: item 3 (characteristic-two P_r strata, inherited) is
 settled by lem:rank-two-strata in every characteristic.  Items 1--2 unchanged.
+
+* Mirror sync (blocked)
+
+~/src/math-papers/high-weight-grs-cosets is clean at 8088bbf (main, equal to
+origin/main) and was not touched.  export-paper-repos.py audit --source-ref
+HEAD refuses with 14 task-lane-id/path findings, all from the Certificate BC
+bundle landed in 657d4f945: the c1225 file stems, the certificate schema
+string "c1225-binary-carrier/1", the script docstring header, and the rows in
+EVIDENCE-MANIFEST.json, EVIDENCE-ROWS.md, REPRODUCING.md,
+package_evidence_bundle.py and verification/evidence.json.  sync hard-refuses
+until they are resolved in the authority.  Fix (not done; needs approval
+because it regenerates the certificate): rename the bundle files to
+task-free stems, change the schema string, regenerate the certificate and
+SHA256SUMS, re-register in package_evidence_bundle.py / evidence.json /
+REPRODUCING.md / CERTIFICATE-SCHEMA.md, --write the evidence manifests,
+replay, then rerun audit and sync.  The stale software manifest (C1243) was
+not reached.
