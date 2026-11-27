@@ -1,0 +1,99 @@
+#+title: C1235 report: C1223 audit correctness fixes, dihedral-schreier-node-kayles (phase 1)
+#+date: 2026-11-26
+
+Source audit: notes/C1223/report--dihedral-schreier-node-kayles.org, math section items 1
+(wild boundary) and 2 (t=0 downstream consequences). Manuscript:
+papers/dihedral-schreier-node-kayles/dihedral_schreier_node_kayles.tex. Line numbers below refer
+to the manuscript after this commit.
+
+* Items
+
+** 1a. Wild residual over q = p^k, k >= 2 (subsec:wild) — CONFIRMED, CORRECTED (lines 1239-1249)
+The old text said D_{2p} has no regular orbit and R_S = P_p. Hand check: in coordinates
+r: t -> t+1, reflection t -> -t, the prime field is the one size-p orbit (stabilizer order 2) and
+each alpha outside F_p has the regular orbit (alpha+F_p) u (-alpha+F_p), since 2 alpha is not in F_p.
+So R_S = P_p + ((p^{k-1}-1)/2) C_{2p}; the Grundy value is unchanged by lem:cycle-zero. The text now
+states this decomposition, cites lem:cycle-zero, and keeps P_p for prime fields.
+
+** 1b. "Smallest odd nontrivial case p=5" — CONFIRMED, CORRECTED (lines 1252-1253)
+p = 3 already gives a legal wild pair (D_6) with path component P_3 and Grundy A002187(3) = 2 != 0,
+an N-position, while every tame D_6 is P. The example now uses p = 3.
+"Generically an N-position" was left as is (it is not false; the upgrade to "always" is a
+math upgrade, out of scope).
+
+** 2a. eq:geometric-P middle condition — CONFIRMED, CORRECTED (line 1026)
+For even d the value is (a_0+a_1) mod 2 (thm:triple-orbit). In the all-nonsplit class (t = 0),
+a_0 = a_1 = 0, so the position is P although neither class is split. The outer equivalence
+P <=> 4n | q -+ 1 holds for both classes. Middle condition changed to "the two reflection classes
+have the same splitting type". The surrounding \quad spacing was reduced to \; to avoid an
+overfull line.
+
+** 2b. Proof of thm:pair-closed (rho = 1 + delta) — CONFIRMED, CORRECTED (lines 1068-1074)
+The proof fixed s: t -> 1/t, which only covers one conjugacy class. With s: t -> lambda/t the two
+classes fix t^2 = lambda and t^2 = lambda omega^{-1}; same splitting type iff omega is a square iff
+2m | q-1. So rho = 1 when delta = 0 and rho in {0,2} when delta = 1; rho = 0 really occurs. The
+theorem statement (and its value formula) is unchanged.
+
+** 2c. Statement of thm:density — CONFIRMED, CORRECTED (lines 1106-1110)
+When 4n | q -+ 1 (h even) and d is odd, the t = 2 and t = 0 classes coexist over the same field
+with opposite outcomes, so "the P/N outcome at q" for fixed (n, type, torus family) is not well
+defined. The statement now fixes the triple in which at least one reflection class is split, which
+is the class modelled by the Section 6 formulas and Corollary cor:pn-congruences; the proof is
+then correct as written. By hand (and in the computation below) the other branch
+(t in {0,1}) also has density 1/2: odd d, n odd: P iff h = 0,1 (mod 4); odd d, n even: P iff
+h = 0,3 (mod 4); even d: P iff h even. Adding that branch to the theorem needs the t = 0 orbit
+formulas, which belong to C307 (phasenote C307 at line 1013 and C307/C308 at line 1124, both left in
+place; neither is discharged by these fixes).
+
+** Front matter
+\date updated to "November 2026" per papers/style-guide.md (no draft qualifier).
+
+** Not touched
+Uncited bibliography entries (Beauville2010, Kobayashi2020, Dickson1901): not attached to the fixed
+passages; left for the prose/apparatus cards. Abstract density sentence, thm:main "congruence
+function of q", m = 2 boundary, Mirror-Involution Lemma: out of scope.
+
+* Computation
+Script notes/C1235/verify_c1235.py builds R_S from actual off-conic points of PG(2,q)
+(conic XZ = Y^2, eq:involution, eq:DS) and computes exact Node-Kayles Grundy values (bitmask
+solver with component splitting; isomorphism-checked memo). The first selected point is fixed to
+one external and one internal representative (PGL_2(q)-equivariance); other points range over all
+off-conic points.
+
+Replay:
+: uv run --no-project --with networkx==3.4.2 python notes/C1235/verify_c1235.py
+Output: notes/C1235/verify_c1235.out (ends "ALL CHECKS PASSED").
+- sha256 verify_c1235.py  42947e924936a0774cd1e202134ea84c535f6e11b1916a3ed80468a24d1bc033
+- sha256 verify_c1235.out 2ba3b1efc1a5eb21b32ad8bc0b8f36ee2deb05248457ba5a6cfa19f11c1cd599
+
+Results:
+- Wild pairs, q in {3,5,7,9,25,27,49}: every pair with ord(ss') = p has R_S = P_p +
+  ((p^{k-1}-1)/2) C_{2p} (q=9: P3+C6; q=25: P5+2C10; q=27: P3+4C6; q=49: P7+3C14) and Grundy
+  A002187(p) (2, 3, 2, 1 respectively).
+- Tame pairs, q in {7,11,13,17,19,23}, m >= 3: rho mod 2 = 1 - delta and the thm:pair-closed value
+  hold for every pair; rho = 0 with delta = 1 occurs for even m at every q (e.g. 8 pairs at q=7).
+- Tame legal triples D_{4n}, same q: thm:triple-orbit holds for every triple; the Section 6 closed
+  formulas hold on the t >= 1 branch; corrected eq:geometric-P holds for every even-d triple
+  (90 even-d t = 0 instances are P); for odd d with h even, t = 0 and t = 2 always have opposite
+  values (first at q = 7, n = 2, matching phasenote C307).
+Search domain is exactly the listed q; stop condition is exhaustion. Trust class: trusted program
+execution (one implementation; no independent replay — the hand derivations above are the second
+check).
+
+* Lean impact
+None. No Lean build, lake, or generator was run. thm:density is Lean-anchored through
+lean/DihedralSchreier/DensityConditional.lean, which proves the arithmetic density-1/2 statement
+for fixed two-of-four h (mod 4) residue sets; the paper change only qualifies which conjugacy class
+the game-to-congruence correspondence refers to, and that class's P-sets are the ones the Lean file
+already covers. No Lean statement changes.
+
+* Formal annotation layer
+None in this paper (no annotation macros or claim map), so notes/formal-annotation-conventions.md
+was not triggered.
+
+* Build
+make -B dihedral (papers/Makefile; lint + latexmk xelatex): exit 0, no Overfull/Underfull/
+LaTeX warnings or undefined references in the log.
+
+* Mirror pending
+No standalone mirror exists under ~/src/math-papers/ for this paper; nothing to propagate.

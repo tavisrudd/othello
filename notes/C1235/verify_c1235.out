@@ -1,0 +1,57 @@
+== wild boundary (p | m) ==
+wild  q= 3=(3^1): 4 pairs, residual P3 expected; Grundy values {2: 4}; A002187(3)=2
+wild  q= 5=(5^1): 8 pairs, residual P5 expected; Grundy values {3: 8}; A002187(5)=3
+wild  q= 7=(7^1): 12 pairs, residual P7 expected; Grundy values {1: 12}; A002187(7)=1
+wild  q= 9=(3^2): 16 pairs, residual P3 + 1 C6 expected; Grundy values {2: 16}; A002187(3)=2
+wild  q=25=(5^2): 48 pairs, residual P5 + 2 C10 expected; Grundy values {3: 48}; A002187(5)=3
+wild  q=27=(3^3): 52 pairs, residual P3 + 4 C6 expected; Grundy values {2: 52}; A002187(3)=2
+wild  q=49=(7^2): 96 pairs, residual P7 + 3 C14 expected; Grundy values {1: 96}; A002187(7)=1
+== tame pairs ==
+pairs q= 7: {'m even, delta=1, rho=0': 8, 'm even, delta=1, rho=2': 6, 'total': 70}
+pairs q=11: {'m even, delta=1, rho=0': 12, 'm even, delta=1, rho=2': 10, 'total': 198}
+pairs q=13: {'m even, delta=1, rho=0': 14, 'm even, delta=1, rho=2': 12, 'total': 286}
+pairs q=17: {'m even, delta=1, rho=0': 54, 'm even, delta=1, rho=2': 48, 'total': 510}
+pairs q=19: {'m even, delta=1, rho=0': 40, 'm even, delta=1, rho=2': 36, 'total': 646}
+pairs q=23: {'m even, delta=1, rho=0': 96, 'm even, delta=1, rho=2': 88, 'total': 966}
+== tame triples D_{4n} ==
+  q= 7 nonsplit n=2 d odd  h%4=2: t=0:G=[1], t=2:G=[0]
+  q= 7 nonsplit n=4 d odd  h%4=1: t=1:G=[1]
+  q= 7 split    n=3 d even h%4=1: t=1:G=[1]
+  q= 7 split    n=3 d odd  h%4=1: t=1:G=[0]
+  q=11 nonsplit n=2 d odd  h%4=3: t=1:G=[0]
+  q=11 nonsplit n=3 d even h%4=2: t=0:G=[0], t=2:G=[0]
+  q=11 nonsplit n=3 d odd  h%4=2: t=0:G=[1], t=2:G=[0]
+  q=11 nonsplit n=6 d odd  h%4=1: t=1:G=[1]
+  q=11 split    n=5 d even h%4=1: t=1:G=[1]
+  q=11 split    n=5 d odd  h%4=1: t=1:G=[0]
+  q=13 nonsplit n=7 d even h%4=1: t=1:G=[1]
+  q=13 nonsplit n=7 d odd  h%4=1: t=1:G=[0]
+  q=13 split    n=2 d odd  h%4=3: t=1:G=[0]
+  q=13 split    n=3 d even h%4=2: t=0:G=[0], t=2:G=[0]
+  q=13 split    n=3 d odd  h%4=2: t=0:G=[1], t=2:G=[0]
+  q=13 split    n=6 d odd  h%4=1: t=1:G=[1]
+  q=17 nonsplit n=3 d even h%4=3: t=1:G=[1]
+  q=17 nonsplit n=3 d odd  h%4=3: t=1:G=[1]
+  q=17 nonsplit n=9 d even h%4=1: t=1:G=[1]
+  q=17 nonsplit n=9 d odd  h%4=1: t=1:G=[0]
+  q=17 split    n=2 d odd  h%4=0: t=0:G=[0], t=2:G=[1]
+  q=17 split    n=4 d odd  h%4=2: t=0:G=[1], t=2:G=[0]
+  q=17 split    n=8 d odd  h%4=1: t=1:G=[1]
+  q=19 nonsplit n=2 d odd  h%4=1: t=1:G=[1]
+  q=19 nonsplit n=5 d even h%4=2: t=0:G=[0], t=2:G=[0]
+  q=19 nonsplit n=5 d odd  h%4=2: t=0:G=[1], t=2:G=[0]
+  q=19 nonsplit n=10 d odd  h%4=1: t=1:G=[1]
+  q=19 split    n=3 d even h%4=3: t=1:G=[1]
+  q=19 split    n=3 d odd  h%4=3: t=1:G=[1]
+  q=19 split    n=9 d even h%4=1: t=1:G=[1]
+  q=19 split    n=9 d odd  h%4=1: t=1:G=[0]
+  q=23 nonsplit n=2 d odd  h%4=2: t=0:G=[1], t=2:G=[0]
+  q=23 nonsplit n=3 d even h%4=0: t=0:G=[0], t=2:G=[0]
+  q=23 nonsplit n=3 d odd  h%4=0: t=0:G=[0], t=2:G=[1]
+  q=23 nonsplit n=4 d odd  h%4=3: t=1:G=[0]
+  q=23 nonsplit n=6 d odd  h%4=2: t=0:G=[1], t=2:G=[0]
+  q=23 nonsplit n=12 d odd  h%4=1: t=1:G=[1]
+  q=23 split    n=11 d even h%4=1: t=1:G=[1]
+  q=23 split    n=11 d odd  h%4=1: t=1:G=[0]
+even-d triple instances that are P with t=0: 90
+ALL CHECKS PASSED

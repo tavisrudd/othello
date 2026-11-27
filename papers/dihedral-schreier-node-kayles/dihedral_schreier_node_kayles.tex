@@ -52,7 +52,7 @@
 \title{Node Kayles on Conic Schreier Graphs:\\
 Dihedral and Polyhedral Templates}
 \author{Tavis Rudd}
-\date{Working draft --- July 2026}
+\date{November 2026}
 
 \begin{document}
 \maketitle
@@ -1022,9 +1022,9 @@ stated. The $\S14$ pair value formula survives unchanged ($t\equiv1+\delta\bmod2
 For the even-$d$ triple the criterion has the geometric form
 \begin{equation}
   R_{T_d}\text{ is P}
-  \quad\Longleftrightarrow\quad
-  \text{both reflection classes are split}
-  \quad\Longleftrightarrow\quad
+  \;\Longleftrightarrow\;
+  \text{the two reflection classes have the same splitting type}
+  \;\Longleftrightarrow\;
   4n\mid q\mp1,
   \label{eq:geometric-P}
 \end{equation}
@@ -1065,12 +1065,13 @@ $\sigma$, so it permutes the two-point set $\Fix(\sigma)$. The stabilizer of a r
 is exactly $\langle\sigma\rangle$, which does not contain the rotation $z$; hence $z$ fixes neither
 point of $\Fix(\sigma)$ and therefore swaps them. So for each reflection class the two rational fixed
 points, when they exist, lie in a single orbit, and each split reflection class contributes exactly
-one reflection orbit. In the split-torus model $r:t\mapsto\omega t$, $s:t\mapsto t^{-1}$ with
-$\omega$ of order $m$, the class $\langle s\rangle$ fixes $t=\pm1$ and is always split, while
-$\langle sr\rangle$ fixes the solutions of $t^2=\omega^{-1}$, which are rational exactly when
-$\omega^{-1}$ is a square, that is when $2m\mid q-1$; the nonsplit-torus model gives the same
-statement with $q+1$. Therefore $\rho=1+\delta$, $(\rho\bmod2)=1-\delta$, and the value is
-$(1-\delta)\,\Grundy(P_m)$.
+one reflection orbit. In the split-torus model $r:t\mapsto\omega t$ with $\omega$ of order $m$, a
+reflection inverts $r$, so it swaps $0$ and $\infty$ and has the form $s:t\mapsto\lambda t^{-1}$
+with $\lambda\in\F_q^\times$. The class of $s$ fixes the solutions of $t^2=\lambda$ and the class of
+$sr$ those of $t^2=\lambda\omega^{-1}$. The two classes therefore have the same splitting type
+exactly when $\omega$ is a square, that is when $2m\mid q-1$; the nonsplit-torus model gives the
+same statement with $q+1$. Hence $\rho=1$ when $\delta=0$ and $\rho\in\{0,2\}$ when $\delta=1$, so
+$(\rho\bmod2)=1-\delta$ and the value is $(1-\delta)\,\Grundy(P_m)$.
 \end{proof}
 
 The even case is the two-generator counterpart of the three-generator group $D_{4n}$ with $m=2n$;
@@ -1103,9 +1104,10 @@ $4n\mid q\mp1$, so period $8n$ suffices.
 
 \begin{theorem}[Density one half]
 \label{thm:density}
-Fix $n\ge2$, a legal triple type, and either the split or the nonsplit torus family. Among
-admissible prime fields, the relative Dirichlet density of P-positions is $\tfrac12$, and the
-relative density of N-positions is also $\tfrac12$.
+Fix $n\ge2$, a legal triple type, and either the split or the nonsplit torus family, and take the
+triple in which at least one reflection class is split, as in the models above. Among admissible
+prime fields, the relative Dirichlet density of P-positions is $\tfrac12$, and the relative density
+of N-positions is also $\tfrac12$.
 \end{theorem}
 
 \begin{proof}
@@ -1235,16 +1237,20 @@ arises is $D_{2p}$, with $r$ a transvection.
 Three consequences follow. First, $r$ has a single fixed point on $\PP^1(q)$ instead of the tame $0$
 or $2$, so the deleted set $D_S=\Fix(r)$ is a single point and the even orbit-deletion pattern of
 Section~\ref{sec:pairs} fails. Second, that fixed point is fixed by the whole group: $D_{2p}$ lies
-in a Borel subgroup and acts reducibly on $\PP^1(q)$, so there is no regular orbit and no cycle
-template $\Cyc_{2p}$; the action splits into the deleted fixed point and one orbit of size $p$ with
-stabilizer of order $2$. The residual is therefore a single path,
+in a Borel subgroup and acts reducibly on $\PP^1(q)$. In affine coordinates with that point at
+infinity, $r:t\mapsto t+1$ and one reflection is $t\mapsto-t$. Write $q=p^k$. The prime field
+$\F_p$ is one orbit of size $p$ with stabilizer of order $2$; for $\alpha\in\F_q\setminus\F_p$
+the orbit $(\alpha+\F_p)\cup(-\alpha+\F_p)$ is regular, because $2\alpha\notin\F_p$. The residual
+is therefore
 \[
-  R_S\cong P_p,\qquad \Grundy(R_S)=\Grundy(P_p)=\mathrm{A}002187(p).
+  R_S\cong P_p\sqcup\tfrac{p^{k-1}-1}{2}\,\Cyc_{2p},\qquad
+  \Grundy(R_S)=\Grundy(P_p)=\mathrm{A}002187(p),
 \]
+by Lemma~\ref{lem:cycle-zero}; over a prime field it is the single path $P_p$.
 Third, because $m=p$ is odd, this directly contradicts the tame law that odd-order dihedral games are
 P-positions (Theorem~\ref{thm:pair-closed}): the wild game $D_{2p}$ is generically an N-position. The
-smallest odd nontrivial case $p=5$ gives $D_{10}$ with $r$ unipotent, $D_S$ a single point, residual
-$P_5$, and $\Grundy=\mathrm{A}002187(5)=3\ne0$ --- an N-position, whereas every tame $D_{10}$ is a
+smallest case $p=3$ gives $D_6$ with $r$ unipotent, $D_S$ a single point, path component $P_3$,
+and $\Grundy=\mathrm{A}002187(3)=2\ne0$ --- an N-position, whereas every tame $D_6$ is a
 P-position. Legal triples cannot be wild at all: a wild rotation is unipotent of odd order and has
 no central involution, so no legal generating triple exists.
 
