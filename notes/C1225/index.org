@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1225
 :LANE:     reed-solomon
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1223 audit report--high-weight-grs-cosets.org upgrade (i).2
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 19:12]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-26 Thu 22:03]
+  Note: Verified TRUE with corrections (4ca6ca230); landed via C1239
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -57,10 +61,15 @@ Gate:
    goes, and every abstract/theorem/Section 9 sentence that changes. Landing in
    the paper is a successor card after user review.
 
-* TODO Verify and land closure of binary r in {6,7}, s>0 deleted-support cases in high_weight_grs_cosets
+* DONE Verify and land closure of binary r in {6,7}, s>0 deleted-support cases in high_weight_grs_cosets
 :PROPERTIES:
 :ID: org:01a21ac6-1c21-734c-a99a-17c9f2f741b9
 :ADDED: [2026-11-26 Thu 19:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-26 Thu 22:03] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
