@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1240
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1224 verified proposal notes/C1224/proposed-manuscript-change.org; open items 1,2,5
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-26 Thu 22:13]
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
+- Card state STARTED → DONE [2026-11-27 Fri 00:06]
+  Note: GU_2 (general GL/Sp/GU_{2d}) proved; Hermitian<->D_tau proved; lit audit (Adriaensen-Ball partial anticipation credited); landed bdf52c826 + referee revision 419d07a91; mirror c855fb2. Lean coverage for new labels pending
   Agent: opus-5.5-medium
   Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
@@ -47,10 +51,15 @@ notes/literature-audit-conventions.md before any novelty sentence; (4) land the
 statement per papers/style-guide.md, paper builds clean, checkers pass, mirror
 sync per notes/export-and-mirror-conventions.md.
 
-* TODO Prove GU_2 isomorphism and Hermitian/D_Frob equivalence, run literature audit, then land C1224 additive conductor rigidity in mds_css_transversal_groups
+* DONE Prove GU_2 isomorphism and Hermitian/D_Frob equivalence, run literature audit, then land C1224 additive conductor rigidity in mds_css_transversal_groups
 :PROPERTIES:
 :ID: org:01a21aee-3e95-736b-8e6f-bdcb66b71227
 :ADDED: [2026-11-26 Thu 19:55]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 00:06] \\
+  Agent: opus-5.5-medium
+  Session-ID: d8c32631-34a1-4a78-a879-8f40e5daf8c4
 :END:
 
 Work every item in Scope and gate. Evidence and per-item outcomes are recorded in
