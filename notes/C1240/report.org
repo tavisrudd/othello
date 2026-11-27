@@ -360,6 +360,15 @@ Validation and commits: see "Revision validation and mirror" below.
 - Annotation layer: this paper has no =formal-annotations.tex= layer; its records are
   =verification/claims.json=, =theorem-map.md=, =formalization-ledger.md= and the novelty ledger,
   which were checked for agreement with the revised statements.  No Lean build was run.
+- Monorepo revision commit: =419d07a91=.
+- Mirror =~/src/math-papers/mds-css-transversal-groups=: clean and level with =origin/main=
+  (=6bd7cb8=) before sync.  =export-paper-repos.py audit= at =419d07a91=: findings=0.  =sync=
+  changed 17 paths (carrying =bdf52c826=, the paper-facing part of =f90bc7e23= as selected by the
+  exporter, and this revision); one ordinary forward commit =c855fb2= ("Add transversal groups
+  over prime-power fields"), not pushed.  =export-paper-repos.py verify=: content
+  =c05297e711518b4ed10de1cac4bc796d34429bb0289323b992a0810f835e2d2d=, 55 tracked files.
+  In the mirror, =release/verify_release.py= reports public tree =b8f6c29b…91d38f=, equal to the
+  authority's (formal companion absent there by design), and =supplement/verify.py --replay= passes.
 
 * Mystery ledger
 :PROPERTIES:
