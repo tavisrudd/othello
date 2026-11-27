@@ -1,0 +1,127 @@
+#+title: C1228 report: C1223 audit correctness fixes in q13-passant-code
+#+date: 2026-11-26
+
+* Scope
+:PROPERTIES:
+:ID: org:01a21adb-651b-732f-969f-4a4838d895d7
+:ADDED: [2026-11-26 Thu 19:35]
+:END:
+
+Phase 1 (manuscript only) of the correctness and precision items flagged in
+notes/C1223/report--q13-passant-code.org.  Each item was re-checked against
+the current source.  File:line references are to
+papers/q13-passant-code/passant_code_q13.tex after the fix.
+
+* Items from "Subtle technical gaps and errors spotted"
+:PROPERTIES:
+:ID: org:01a21adb-651b-732f-969f-4a471f1c0315
+:ADDED: [2026-11-26 Thu 19:35]
+:END:
+
+1. Missing "induced" in the weight-ten m=6 exclusion, lines 413-415.
+   CONFIRMED, CORRECTED.  The shape needs six cycle vertices whose secant
+   graph induced on S is two-regular; the sentence said only "subgraph", and
+   a seven-vertex graph with degrees (3,3,4,4,4,4,4) (orbit 0123) contains a
+   non-induced six-cycle.  verify_weight_ten_moment.py already tests induced
+   six-sets (six_profiles over the induced degree sequence), so the
+   certificate matches the corrected sentence.  Now "the required six-vertex
+   two-regular induced subgraph".  The auditor's cardinality shortcut
+   (|X minus l| < 6) is a proof simplification, not applied.
+2. Missing intersection rows for A_1 e_K = A_3 e_K = 0, table at lines 666-679
+   and eq:scheme at lines 686-695.
+   CONFIRMED, CORRECTED.  "Only the following integral intersection rows are
+   used" listed seven rows, none with A_1 or A_3 on the left, yet eq:scheme
+   asserts A_1(A_9+A_10+A_12) = A_3(A_9+A_10+A_12) = 0.  Added rows
+   A_0A_1 = (0,0,2,1,2,2,0) and A_0A_3 = (0,0,1,2,2,0,2) (columns
+   I,A_0,A_1,A_3,A_9,A_10,A_12), changed "seven" to "nine" representative
+   rows (line 684), and added their parity reductions A_0A_1 = A_3,
+   A_0A_3 = A_1 to eq:scheme (line 690).  Then
+   A_1 e_K = A_1(I+A_0^2) = A_1 + A_0A_3 = 0 and likewise for A_3.
+   Evidence: notes/C1228/intersection_rows.py recomputes all nine printed
+   rows from the paper's own point set and rho (imported from
+   verification/verify_hidden_field.py), asserts each count is independent of
+   the chosen pair, and matches the table; output intersection_rows.out,
+   hashes intersection_rows.sha256.  Replay from the repository root:
+   python3 notes/C1228/intersection_rows.py (expected: "C1228 intersection
+   rows: CHECK OK").  Independent check of the consequence:
+   verify_hidden_field.py --check already certifies A_1 e_K = A_3 e_K = 0 by
+   full 78x78 matrix multiplication over F_2.
+   Not changed: the e_K^2 = e_K remark (auditor notes it needs no computation;
+   that is a simplification, not an error).
+3. Adjoint-model bridges in Section 5 (lines ~884-898): exposition (missing
+   two-line justifications, statements correct).  DEFERRED.
+
+* Items from the prose sections that are correctness or precision defects
+:PROPERTIES:
+:ID: org:01a21adb-651b-732f-969f-4a466f23f11b
+:ADDED: [2026-11-26 Thu 19:35]
+:END:
+
+4. lambda = 1/4 + 1/(-2+u+u^{-1}) without its field, line 606.  CONFIRMED,
+   CORRECTED: "\in \F_{13}" added so 1/4 is not read in Q.
+5. p_{3,9}^{10} = 2 used in Section 5 (line ~822).  Value VERIFIED (= 2) by
+   the same replay script.  The symbol is standard Bose-Mesner notation;
+   a definition is exposition, DEFERRED.
+6. Front-matter date, line 35: updated to November 2026 per the style guide.
+
+* Items rejected or deferred
+:PROPERTIES:
+:ID: org:01a21adb-651b-732f-969f-4a45f3b4e73c
+:ADDED: [2026-11-26 Thu 19:35]
+:END:
+
+- Iverson bracket defined after use, A_0 point/matrix collision, theta
+  terminology, symmetric-square gloss, matching-profile gloss, forward
+  reference to A_9 in the introduction, bold vs blackboard-bold, line-276
+  arithmetic presentation, duplicated sentences at lines ~695 and ~648,
+  line-728 rewording, programme-map caption, drafting-history phrasing,
+  filenames in proofs, intermediate propositions, reading-map TikZ,
+  conclusion open problems: prose/structure, DEFERRED.
+- All "Low-hanging upgrades" (unweighted 2-section as complete invariant,
+  etc.): math upgrades, out of scope.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a21adb-651b-732f-969f-4a446fe77e1b
+:ADDED: [2026-11-26 Thu 19:35]
+:END:
+
+- TeX spacing lint: CHECK OK.
+- nix develop .#manuscript --command python3 verification/check_manuscript_build.py:
+  PASS [16 pages, warning-free]; tracked PDF refreshed with --update.
+- verification/verify_evidence.py: FAILS before reaching any check touched
+  here, on a stale manifest entry
+  ../../lean/RelativeConicArcs/PassantCodeQ13/StructuralUpgrade.lean (that
+  path no longer exists in the monorepo; cf. commit f6178fcce "Move Paper IV
+  semantics to the Q13 paper namespace").  Pre-existing and Lean-side, so not
+  fixed here.  A scratch replay of the same manifest loop that skips only
+  that missing file and the lean-certificates commands passed: 35 file
+  digests OK, and every paper-owned checker (tangent code, weight-eight
+  theta, weight-ten moment, pair reconstruction, minimum geometry, ambient
+  plane, hidden field) returned its expected output.
+
+* Lean impact
+:PROPERTIES:
+:ID: org:01a21adb-651b-732f-969f-4a432c180532
+:ADDED: [2026-11-26 Thu 19:35]
+:END:
+
+No claim_map.json row statement changed.  Fix 1 sits under the
+"minimum-distance" row (Lean boundary: shared semantic transport reaches
+arbitrary weight-ten support); fix 2 sits under the "hidden-field" and
+"orbit-spanning" rows (Lean keeps only the compact operator-field theorem
+relative to the relation data).  Neither edits a Lean-facing statement; the
+Lean weight-ten and operator-field terminals in lean-certificates/
+PassantCodeQ13 were not rebuilt (no Lean run in Phase 1).  Foreign issue for
+the owner: the stale StructuralUpgrade.lean path in
+verification/evidence_manifest.json makes `make evidence` fail in the
+monorepo checkout.
+
+* Mirror pending
+:PROPERTIES:
+:ID: org:01a21adb-651b-732f-969f-4a42baeade0d
+:ADDED: [2026-11-26 Thu 19:35]
+:END:
+
+~/src/math-papers/q13-passant-code: not synchronized (Phase 1 excludes mirror
+sync).  Pending files: passant_code_q13.tex and passant_code_q13.pdf.
