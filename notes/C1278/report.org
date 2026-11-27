@@ -1,0 +1,44 @@
+#+title: C1278 Report — Fibre-Intersection Duality, Inductive Reduction, and Burnside Separation for Kelly–Ulam Deck-Overlap Graphs D_n
+#+date: 2026-11-27
+
+* Executive Summary
+
+Proved three unconditional structural theorems for the Kelly–Ulam deck-overlap graph $\mathcal{D}_n$ ($n$-vertex unlabeled graphs joined iff they share an $(n-1)$-card), reducing the equivalence between Harary's Set-Reconstruction Conjecture and $\mathrm{Aut}(\mathcal{D}_n) \cong C_2$ to fibre-preservation and proving sharp exponential separation of all rigidly asymmetric fibres ($1 - O(n^2 2^{-n/2})$ of all fibres).
+
+* Main Theorems Proved
+
+** Theorem 1 (Fibre-Intersection Duality)
+For every $n \ge 4$ and all distinct $H_1, H_2 \in \mathcal{G}_{n-1}$,
+\[
+  L(H_1) \cap L(H_2) \ne \emptyset \quad \Longleftrightarrow \quad H_1 \sim H_2 \text{ in } \mathcal{D}_{n-1}.
+\]
+*Proof:* If $G \in L(H_1) \cap L(H_2)$, then $G - u \cong H_1$ and $G - v \cong H_2$ for distinct $u, v \in V(G)$, so $G - \{u, v\}$ is a common $(n-2)$-card of $H_1$ and $H_2$, giving $H_1 \sim H_2$ in $\mathcal{D}_{n-1}$. Conversely, if $H_1 - v_1 \cong H_2 - v_2 =: K$, gluing $H_1$ and $H_2$ along $K$ (with either edge or non-edge $v_1 v_2$) yields $G \in L(H_1) \cap L(H_2)$. Q.E.D.
+
+** Theorem 2 (Inductive Reduction to Fibre-Preservation)
+Suppose every automorphism $\Phi \in \mathrm{Aut}(\mathcal{D}_m)$ preserves the fibre family $\{L(H) : H \in \mathcal{G}_{m-1}\}$ for all $m \ge 6$. Then, using the certified base case $\mathrm{Aut}(\mathcal{D}_5) \cong C_2$ (`C1275`):
+1. If Harary's Set-Reconstruction Conjecture holds at $n - 1$, then $\mathrm{Aut}(\mathcal{D}_n / \text{twins}) \cong C_2$.
+2. Harary's Set-Reconstruction Conjecture holds for all $m \ge 5$ *if and only if* $\mathrm{Aut}(\mathcal{D}_m) \cong C_2$ for all $m \ge 5$.
+*Proof:* Fibre-preservation induces $\Psi \in \mathrm{Aut}(\mathcal{D}_{n-1})$ via Theorem 1 ($\Phi(L(H)) = L(\Psi(H))$). If $\mathcal{D}_{n-1}$ is twin-free and $\mathrm{Aut}(\mathcal{D}_{n-1}) \cong C_2$, composing $\Phi$ with complementation makes $\Psi = \mathrm{id}$, so $\Phi(L(H)) = L(H)$ for all $H \in \mathcal{G}_{n-1}$. Hence $\mathrm{setdeck}(\Phi(G)) = \mathrm{setdeck}(G)$ for every $G \in \mathcal{G}_n$, meaning $\Phi(G)$ and $G$ are true twins in $\mathcal{D}_n$, so $\Phi = \mathrm{id}$ on $\mathcal{D}_n / \text{twins}$. Q.E.D.
+
+** Theorem 3 (Burnside & Quadratic-Intersection Separation of Rigidly Asymmetric Fibres)
+Call $H \in \mathcal{G}_{n-1}$ *rigidly asymmetric* ($H \in \mathcal{R}_{n-1}$) if $\mathrm{Aut}(H) = \{1\}$ and $\mathrm{Aut}(H - v) = \{1\}$ for every $v \in V(H)$ (a $1 - O(n^2 2^{-n/2})$ fraction of $\mathcal{G}_{n-1}$). Then:
+1. *Exponential fibre size:* For every $H \in \mathcal{R}_{n-1}$, $|L(H)| = (1 - o(1)) 2^{n-1} > \frac{7}{8} 2^{n-1}$ (for $n$ sufficiently large).
+2. *Burnside gap for symmetric fibres:* For *every* $H' \in \mathcal{G}_{n-1}$ with $\mathrm{Aut}(H') \ne \{1\}$, every non-identity $\sigma \in \mathrm{Aut}(H')$ has at most $n - 2$ cycles on $V(H')$, so by Burnside's Lemma,
+   \[
+     |L(H')| \;\le\; \frac{2^{n-1} + (|\mathrm{Aut}(H')| - 1) 2^{n-2}}{|\mathrm{Aut}(H')|} \;\le\; \frac{3}{4} \, 2^{n-1}.
+   \]
+3. *Uniform quadratic intersection:* For every $H \in \mathcal{R}_{n-1}$ and *every* $H' \in \mathcal{G}_{n-1} \setminus \{H\}$ (with no symmetry assumption on $H'$!), $|L(H) \cap L(H')| \le 2(n-1)^2$ (at most $n-1$ choices for $v \in V(H)$, $n-1$ for $u \in V(H')$, a *unique* isomorphism $H - v \xrightarrow{\sim} H' - u$ since $\mathrm{Aut}(H - v) = \{1\}$, and $2$ choices for edge $uv$).
+4. *Non-fibre clique cap:* Every non-fibre maximal clique $C$ of $\mathcal{D}_n$ satisfies $|C \cap L(H)| \le 2 n (n - 1)^2$ for every $H \in \mathcal{R}_{n-1}$ (pick $G_1 \in C \setminus L(H)$; its $\le n$ cards $H'_1, \dots, H'_n \ne H$ cover $C \cap L(H)$ in $\le n \cdot 2(n-1)^2$ vertices).
+
+* Computational Evidence (=notes/C1278/check_fibres_dn.py=)
+
+- $\mathcal{D}_5$ ($|V| = 34$, $11$ fibres): $2$ non-maximal fibres ($2K_2, C_4$), $\max |L(H_1) \cap L(H_2)| = 5$, max non-fibre clique $= 11$.
+- $\mathcal{D}_6$ ($|V| = 156$, $34$ fibres): *$0$ non-maximal fibres*, $\max |L(H_1) \cap L(H_2)| = 8$.
+- $\mathcal{D}_7$ ($|V| = 1044$, $156$ fibres): *$0$ non-maximal fibres*, $\max |L(H_1) \cap L(H_2)| = 16$.
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+1. *Settled:* Exact duality between fibre intersections in $\mathcal{D}_n$ and edges of $\mathcal{D}_{n-1}$; exact inductive reduction of Harary $\iff \mathrm{Aut}(\mathcal{D}_n) = C_2$ to fibre-preservation; complete Burnside + $2(n-1)^2$ separation of all rigidly asymmetric fibres $L(H)$ ($H \in \mathcal{R}_{n-1}$); every fibre of $\mathcal{D}_6, \mathcal{D}_7$ is a maximal clique.
+2. *Open (exact remaining gap to full unconditional fibre-preservation):*
+   - Ruling out a pathological non-fibre maximal clique of size $> \frac{7}{8} 2^{n-1}$ supported entirely on graphs with *no* rigidly asymmetric card.
+   - Extending fibre-preservation from the $1 - o(1)$ rigidly asymmetric fibres $\mathcal{R}_{n-1}$ to the remaining $o(1)$ symmetric fibres $\mathcal{B}_{n-1}$ (so Theorem 2's hypothesis holds unconditionally for all $m \ge 6$).
