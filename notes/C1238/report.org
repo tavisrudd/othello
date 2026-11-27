@@ -1,0 +1,97 @@
+#+title: C1238 report: migrate q13-passant-code lean-certificates to the Q13PassantCode namespace
+#+date: 2026-11-26
+
+* Outcome
+Migration, guarded build, axiom audit, and full evidence replay all pass.
+Migration commit: af94be708.  Mirror pending (after C1241).
+
+* Cause (bounded inspection)
+- f6178fcce: pure rename (R100) of lean/RelativeConicArcs/PassantCodeQ13/* to
+  lean/TavisRuddFiniteGeom/Papers/Q13PassantCode/*; Gates/PassantCodeQ13.lean became
+  SemanticGate.lean and Gates/PassantCodeQ13AxiomAudit.lean became SemanticAxiomAudit.lean.
+- 71e712ab9, fd68f56f8: namespace RelativeConicArcs.PassantCodeQ13 became
+  TavisRuddFiniteGeom.Papers.Q13PassantCode; RelativeConicArcs.ConicPassantCode was
+  renamed (R080) to ...Q13PassantCode.IncidenceCode with unchanged declaration names.
+- 8d1c3fb92 (not named in the card, found by =git log= on the directory): the Q13
+  semantics now use TavisRuddFiniteGeom.Foundation.Coding instead of
+  RelativeConicArcs.CodingBridge, so the closure no longer imports RelativeConicArcs at all.
+
+* Migration (mechanical)
+Rename map applied to every .lean/.py/.md file of the package
+(script kept in the session scratchpad, not tracked):
+| old                                                                          | new                                                          |
+|------------------------------------------------------------------------------+--------------------------------------------------------------|
+| RelativeConicArcs.Gates.PassantCodeQ13AxiomAudit                             | TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticAxiomAudit |
+| RelativeConicArcs.Gates.PassantCodeQ13                                       | TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate       |
+| RelativeConicArcs.PassantCodeQ13                                             | TavisRuddFiniteGeom.Papers.Q13PassantCode                    |
+| RelativeConicArcs.ConicPassantCode                                           | TavisRuddFiniteGeom.Papers.Q13PassantCode.IncidenceCode      |
+| bare ConicPassantCode.                                                       | IncidenceCode. (resolved through the opened Q13 namespace)   |
+| RelativeConicArcs.CodingBridge.{hammingSupport,hammingWeight,parityCheckMap} | TavisRuddFiniteGeom.Foundation.Coding.(same)                 |
+Also deleted four now-invalid =open RelativeConicArcs= lines (StructuralUpgrade,
+Equivariance/{SupportInvariance,MinimumLayerCounts,FusedColorSplit}); the namespace is
+absent from the import closure.
+
+Pre-check: every referenced old declaration/module was found under its new name in
+lean/TavisRuddFiniteGeom/Papers/Q13PassantCode; nothing was removed, so no stop was needed.
+Statement-drift check: for all 58 changed package files, normalizing both HEAD and the
+new text through the rename map gives identical text (only the regenerated
+weight_ten_reachability_manifest.json differs, in hashes).  No theorem statement changed
+beyond constant renaming; Foundation.Coding.{hammingSupport,hammingWeight,parityCheckMap}
+are the relocated definitions with identical bodies.
+
+Generated data: =generate_weight_ten_reachability.py= was updated by the same map.  A dry
+run showed all 105 generated Lean leaves byte-identical to the renamed tracked files; only
+weight_ten_reachability_manifest.json was stale (generator hash).  Rewritten by the
+generator; =--check= PASS.
+
+READMEs: lean-certificates/README.md (namespace references, via the map).
+verification/README.md: minimal edit only to the two gate-terminal names and the shared
+module list (now TavisRuddFiniteGeom/Foundation/Coding.lean plus the Q13PassantCode files);
+line 71 ("C968", owned by C1241) untouched.
+
+* Build and axiom audit
+#+begin_src sh
+lean/scripts/lean-build-queue.py build PassantCodeQ13.Gates.Main PassantCodeQ13.Gates.AxiomAudit \
+  --lean-root /home/tavis/src/othello/papers/q13-passant-code/lean-certificates --cores 20-23 \
+  --run-dir /home/tavis/lean-build-runs/q13-passant-certificates-20261127-031154 --foreground 590
+#+end_src
+Result: state success (profile single).  Gates.Main built 1:00:10 wall, 8.95 GB peak;
+Gates.AxiomAudit 0:29; aggregate --no-build gate passed.
+Axiom audit (93 =#print axioms= reports): propext, Quot.sound, Classical.choice, plus one
+declaration-local native axiom
+PassantCodeQ13.MinimumWords.fixedPoint_weightTwelve_exhaustion._native.native_decide.ax_1_1.
+No sorryAx; no other axiom.  Consistent with the package's stated allowlist (standard axioms
+plus declaration-local native-decision axioms, AxiomAudit.lean header and README).
+
+Run-state note: the default state root ~/.cache/othello-lean-build is a symlink to
+/cache/tavis/..., which the queue refuses ("must be disk-backed under /home/tavis"), and a
+relative --lean-root is resolved against itself.  Workaround: explicit --run-dir under
+/home/tavis/lean-build-runs and absolute --lean-root.  Reported for build-sys; not fixed here.
+
+* Evidence manifest and replay
+verification/evidence_manifest.json: shared row repointed to
+../../lean/TavisRuddFiniteGeom/Papers/Q13PassantCode/StructuralUpgrade.lean
+(6837 bytes, sha256 7349fecb...dd639); bytes/sha refreshed for SemanticTransports.lean,
+StructuralUpgrade.lean, Gates/Main.lean, Gates/AxiomAudit.lean,
+check_association_transport_statements.py, generate_weight_ten_reachability.py,
+weight_ten_reachability_manifest.json.  JSON formatting round-trips identically.
+=cd papers/q13-passant-code/verification && python3 verify_evidence.py= : exit 0, all
+digests and all 17 commands, ends "Paper-IV q=13 evidence: PASS" (companion present, no
+skips).
+
+* Claim map
+verification/claim_map.json has no Lean module or declaration names and was not changed;
+its statements are prose and cannot drift from this rename.
+
+* Open items / foreign
+- passant_code_q13.tex:1014 still names =RelativeConicArcs.Gates.PassantCodeQ13=; the
+  manuscript is outside this card's allowed paths.  New name:
+  TavisRuddFiniteGeom.Papers.Q13PassantCode.SemanticGate.  Needs a manuscript follow-up.
+- Mirror pending (after C1241): export audit residue (verification/README.md:71,
+  sparse-shadow export files) must be scrubbed first.
+
+* Files changed (af94be708)
+papers/q13-passant-code/lean-certificates/: 54 Lean modules, README.md,
+check_association_transport_statements.py, generate_weight_ten_reachability.py,
+weight_ten_reachability_manifest.json; papers/q13-passant-code/verification/README.md,
+verification/evidence_manifest.json.
