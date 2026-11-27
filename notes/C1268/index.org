@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1268
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f1f-d873-7198-ab32-5f5eef907722
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:29]
+  Note: Probing max non-fibre cliques of G^(2)_6(F_q)
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:33]
+  Note: Constructed explicit maximal Q(i) 9-clique (bad primes {2,5}) in G^(2)_6(F) and exact census q=7..13 (max 7,8,9,7,9)
+  User: tavis
+:END:
+#+title: C1268 — Sharp non-fibre clique bound for G^(2)_6(F) on X(3,6)(F)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f1f-d873-7198-ab32-5f5d78001a7d
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+
+Sharp non-fibre clique bound for G^(2)_6(F) on X(3,6)(F)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f1f-d873-7198-ab32-5f5cc8a7b51e
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+
+Allowed paths: =notes/C1268/=.
+Gate: Exact finite-field census of max non-fibre cliques in $G^{(2)}_6(\mathbb{F}_q)$ ($q=7,8,9,11,13$), explicit symbolic $\mathbb{Q}(i)$ 9-clique construction and reduction-prime verification, and Mystery Ledger in =notes/C1268/report.org=.
+
+* DONE Sharp non-fibre clique bound for G^(2)_6(F) on X(3,6)(F)
+:PROPERTIES:
+:ID: org:01a21f1f-d872-71e2-9628-32105624ba9a
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:33] \\
+  User: tavis
+:END:
+
+Completed; see =notes/C1268/report.org=.
+- Constructed explicit maximal 9-clique over $\mathbb{Q}(i)$ (=notes/C1268/g26_symbolic_9clique.py=) with bad primes $\{2, 5\}$ only, reducing cleanly to every field $F$ with $\mathrm{char}\,F \ne 2, 5$ and $\sqrt{-1} \in F$.
+- Exact finite census (=notes/C1268/g26_cliques_deep.py=): max non-fibre clique = $7, 8, 9, 7, 9$ for $q = 7, 8, 9, 11, 13$.
+- Universal upper bound $|C| \le 25$; tightening $25 \to 9$ recorded as open in Mystery Ledger.

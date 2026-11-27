@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1269
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f1f-d8ab-76b9-a15b-115453712d2b
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 15:29]
+  Note: Proving Problem 7.1 (Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7)
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 15:33]
+  Note: Completely solved Problem 7.1: Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7 (unconditional 6-cycle Schreier proof for n>=9, nauty for n=7,8)
+  User: tavis
+:END:
+#+title: C1269 — Rigidity of the q=n star-transposition Schreier graph G_n(F_n) (Problem 7.1)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f1f-d8ab-76b9-a15b-115345472329
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+
+Rigidity of the q=n star-transposition Schreier graph G_n(F_n) (Problem 7.1)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f1f-d8ab-76b9-a15b-11528d663882
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+
+Allowed paths: =notes/C1269/=.
+Gate: Complete self-contained proof that $\mathrm{Aut}(G_n(\mathbb{F}_n)) \cong S_n \times \mathrm{Aut}(\mathbb{F}_n)$ for all prime powers $n \ge 9$, plus =nauty= certification of $n = 7, 8$ and 6-cycle verification of $n = 9$ (=notes/C1269/schreier_gn_verify.py=).
+
+* DONE Rigidity of the q=n star-transposition Schreier graph G_n(F_n) (Problem 7.1)
+:PROPERTIES:
+:ID: org:01a21f1f-d8ab-76b9-a15b-1151dc3f5b7e
+:ADDED: [2026-11-27 Fri 15:28]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 15:33] \\
+  User: tavis
+:END:
+
+Completely solved Problem 7.1 of Paper II; see =notes/C1269/report.org=.
+- Proved unconditionally for all prime powers $n \ge 9$: star-transposition Schreier model on $\mathrm{PGL}(2,n)\backslash S_{n+1}$, girth $6$, only trivial 2-color hexagons (since $n-6 \ge 3$), exact $n$-edge-coloring recovery, and self-contained 4-line proof of $N_{S_{n+1}}(\mathrm{PGL}(2,n)) = \mathrm{P\Gamma L}(2,n)$.
+- Certified $n = 7$ ($5040 = |S_7|$), $n = 8$ ($120960 = |S_8 \times C_3|$), and $n = 9$ ($36$ hexagons, $0$ nontrivial $C_6$) in =notes/C1269/schreier_gn_verify.py=.

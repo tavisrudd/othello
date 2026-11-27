@@ -25,6 +25,8 @@
 - [2026-11-27 Fri 14:14] [[file:../C1264/index.org][C1264]] — Materialized ~/src/math-papers/m0n-forgetful-rigidity (e51c378) from authority 694e1647e; audit=0, verify=OK, 4/4 mirror replays OK
 - [2026-11-27 Fri 15:00] [[file:../C1266/index.org][C1266]] — Zenodo DOI badge, standard AI disclosure, lit/style audit, codex visual polish, authority commit 222214035, mirror commit fa32bcd (verify PASS)
 - [2026-11-27 Fri 15:14] [[file:../C1267/index.org][C1267]] — Proved full X(d+1,n)(F) (d>=2, n>=d+4, k>=n-d-2) combinatorial rigidity crown, k-of-n threshold collapse, FO interpretability, and finite-field boundary census (X(3,6), X(3,7), X(4,7))
+- [2026-11-27 Fri 15:33] [[file:../C1268/index.org][C1268]] — Constructed explicit maximal Q(i) 9-clique (bad primes {2,5}) in G^(2)_6(F) and exact census q=7..13 (max 7,8,9,7,9)
+- [2026-11-27 Fri 15:33] [[file:../C1269/index.org][C1269]] — Completely solved Problem 7.1: Aut(G_n(F_n)) = S_n x Aut(F_n) for all prime powers n>=7 (unconditional 6-cycle Schreier proof for n>=9, nauty for n=7,8)
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

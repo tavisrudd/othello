@@ -1,0 +1,33 @@
+#+title: C1268 Report — Non-Fibre Cliques of G^(2)_6(F) on X(3,6)(F): Explicit Q(i) 9-Clique and Finite Census
+#+date: 2026-11-27
+
+* Summary
+
+Investigated the sharp maximum non-fibre clique size in the critical $d=2$ forgetful-map graph $G^{(2)}_6(F)$ on $X(3,6)(F)$ (the Gale self-dual $6$-web analogue of the Bol $5$-web $G_5(F)$).
+
+* Main Results
+
+1. *Universal constant upper bound ($|C| \le 25$):*
+   For every field $F$, every non-fibre clique $C$ of $G^{(2)}_6(F)$ meets every fibre $L$ in at most $5$ points (by diagonal-torus rigidity: fixing $3$ points determines a diagonal matrix mapping $(p_0)_2 \mapsto q_2$ uniquely, so any $q \in C \setminus L$ has at most $4$ neighbors in $L$), giving $|C| \le 1 + 6 \cdot 4 = 25$.
+
+2. *Explicit maximal 9-clique over $\mathbb{Q}(i)$ (universal lower bound):*
+   Constructed an explicit 9-clique $C_9 = \{u\} \cup A \cup B$ over $\mathbb{Q}(i)$ ($i^2 + 1 = 0$) with fibre-size profile $[5,1,1,1,1]$ in classes $\{4, 5\}$ and $[2,2,2,2,1]$ in classes $\{0, 1, 2, 3\}$ (a $K_5 \cup K_5$ sharing $u$ linked by a $4 \times 4$ Latin square of classes $\{0,1,2,3\}$):
+   - $u = \big((\tfrac{1+i}{2}, \tfrac{1-i}{2}),\; (\tfrac{1-i}{2}, \tfrac{1+i}{2})\big)$.
+   - $A = \{(a, u_5) : a \in \{(i, 1-i),\; (\tfrac{3+i}{5}, \tfrac{2-i}{5}),\; (1+\tfrac{i}{2}, -\tfrac{i}{2}),\; (\tfrac{1+i}{4}, \tfrac{3-i}{4})\}\}$ (all 5 points of $A \cup \{u\}$ satisfy $x + y = 1$).
+   - $B = \{(u_4, b) : b \in \{(1-i, \tfrac{3+i}{5}),\; (\tfrac{2-i}{5}, i),\; (\tfrac{3-i}{4}, 1+\tfrac{i}{2}),\; (-\tfrac{i}{2}, \tfrac{1+i}{4})\}\}$.
+   - Symbolic verification (=notes/C1268/g26_symbolic_9clique.py=) confirms: all 9 vertices are distinct and legal in $X(3,6)(\mathbb{Q}(i))$, every pair agrees on exactly $1$ of the $6$ forgetful maps, $0$ vertices in $X(3,6)(\mathbb{Q}(i))$ extend $C_9$ to a 10-clique, and all determinant and nonzero coordinate-difference norms are supported *exclusively* on $\{2, 5\}$.
+   - Hence $C_9$ reduces cleanly to a legal, distinct 9-clique in $G^{(2)}_6(F)$ over *every field $F$ with $\mathrm{char}\,F \ne 2, 5$ containing $\sqrt{-1}$* (mirroring the $\mathbb{Q}(\omega)$ 10-clique for $G_5(F)$ whose bad primes were $\{2, 3\}$).
+
+3. *Exact finite-field census (=notes/C1268/g26_cliques_deep.py=):*
+   | $q$ | $|V|$ | $S_6$-orbits | Fibre size | Max non-fibre clique | Note |
+   | --- | ----- | ------------ | ---------- | -------------------- | ---- |
+   | $7$ | $140$ | $3$ | $7$ | $7$ | Gale duality resolution ($\sqrt{-1} \notin \mathbb{F}_7$) |
+   | $8$ | $390$ | $5$ | $13$ | $8$ | $\mathrm{char}\,2$ |
+   | $9$ | $882$ | $7$ | $21$ | $9$ | $\mathrm{char}\,3$, $\sqrt{-1} \in \mathbb{F}_9$ ($[5,5]$ profile) |
+   | $11$ | $3096$ | $15$ | $43$ | $7$ | Drops back to $7$ ($\sqrt{-1} \notin \mathbb{F}_{11}$) |
+   | $13$ | $8030$ | $26$ | $73$ | $9$ | $\sqrt{-1} \in \mathbb{F}_{13}$ ($[5,5]$ profile; has both $i, \omega$) |
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+1. *Settled:* Why max non-fibre clique jumped $7 \to 8 \to 9 \to 7 \to 9$ for $q = 7, 8, 9, 11, 13$: it tracks $\sqrt{-1} \in \mathbb{F}_q$ via the explicit $\mathbb{Q}(i)$ 9-clique (with a $\mathrm{char}\,2$ 8-clique at $q=8$).
+2. *Open:* Proving the conjectured sharp universal upper bound $|C| \le 9$ over all fields $F$ (closing the gap between our proven $|C| \le 25$ and the $\mathbb{Q}(i)$ lower bound $9$, analogous to the $16 \to 10$ Chasles/$V_4$ proof for $G_5(F)$).
