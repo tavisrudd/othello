@@ -1,0 +1,70 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1286
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 4 then 2
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fc7-f2af-71f2-8d2c-b1b60397bf3b
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 18:32]
+  Note: Running fresh-context gpt-6-astra cold referee read on split Paper III-B
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 18:38]
+  Note: Cold referee report on Paper III-B archived (caught twisted-cubic misinterpretation, n<=5 quaternion triviality, char-2 affine gaps, target-field hypotheses)
+  User: tavis
+:END:
+#+title: C1286 — Cold referee read (gpt-6-astra) on split Paper III-B (higher-dim-projective-rigidity)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fc7-f2af-71f2-8d2c-b1b5df7f4345
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+
+Cold referee read (gpt-6-astra) on split Paper III-B (higher-dim-projective-rigidity)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fc7-f2af-71f2-8d2c-b1b42de3bc8d
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+
+Allowed paths: =notes/C1286/=.
+Gate: Fresh-context =gpt-6-astra= journal-style referee report on split Paper III-B
+(=papers/higher-dim-projective-rigidity/higher_dim_projective_rigidity.tex= and
+=verification/verify_paper3b_census.py=).
+
+* DONE Cold referee read (gpt-6-astra) on split Paper III-B (higher-dim-projective-rigidity)
+:PROPERTIES:
+:ID: org:01a21fc7-f2af-71f2-8d2c-b1b3c01acf5b
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 18:38] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Full report in =notes/C1286/2026-11-27-cold-referee-report-3b.md=.
+Verdict: *Reject in present form, reconsideration possible after substantial mathematical revision*
+(7 major comments, 8 minor comments).
+
+- Independently reproduced by referee: all 10 vertex counts, $X(3,6)(\F_7)$ Gale involution
+  + 60 conic fixed points + 0 fibres preserved, finite max non-fibre cliques $7,8,9$ for
+  $q=7,8,9$, and $X(4,7)(\F_9)$ fibre histogram ($180 \times 28$, $30 \times 36$).
+- Real mathematical catches:
+  1. $X(4,7)(\F_9)$ $\{28, 36\}$ split is NOT "off vs on twisted cubic" (every 6-point base
+     determines a 10-point twisted cubic with 4 remaining points in every fibre!).
+  2. Division-ring conjugation on $M_{0,n}(\HH)$ is trivial for $n \le 5$ (faithfulness needs
+     $n \ge 6$); framed $d \ge 2$ proof (iii) incomplete (unproved noncommutative web, $1$ excluded).
+  3. Affine =lem:punctured-web= and additivity: char 2 issues ($b/2$, $y_2 = -t$) + missing
+     $\tilde h(1) = 1$ at $b = 2$ + missing justification of constant term $c_0 \alpha(t)$.
+  4. Projective =thm:Hd= / =thm:collapse=: target field $F'$ cutoff hypothesis, Step 3 ruling
+     out killing both points of $A_1 \cap A_2$, $n=d+4$ disjointness is $B^{(d)}$ (includes
+     equality), cross-dimension intrinsic parameter recovery, and hyperoval-nucleus check.
