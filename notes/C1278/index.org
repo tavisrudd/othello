@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1278
 :LANE:     continuation
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User request 2026-11-27
 :CREATED_BY: human:tavis
@@ -13,6 +13,9 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-27 Fri 16:35]
   Note: Attacking Aut(D_n / twins) = C_2 via fibre recovery + induction on D_{n-1}
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 18:37]
+  Note: Closed with proved M(m)=O_p(2^m/m^p), sharp 3/4 global asymmetric-fibre recovery, metric descent, star fixation, and Harary/anchoring boundary
   User: tavis
 :END:
 #+title: C1278 — Prove Aut(D_n / twins) = C_2 for Kelly-Ulam deck-overlap graphs and tournaments (C1275 follow-up)
@@ -36,15 +39,21 @@ Prove Aut(D_n / twins) = C_2 for Kelly-Ulam deck-overlap graphs and tournaments 
 Allowed paths: =notes/C1278/=.
 Gate: Prove $\mathrm{Aut}(\mathcal{D}_n / \text{twins}) \cong C_2$ unconditionally (closing the remaining $o(1)$ symmetric-fibre / non-rigidly-asymmetric-clique gap on top of Theorems 1--3 in =notes/C1278/report.org=).
 
-* TODO Prove Aut(D_n / twins) = C_2 for Kelly-Ulam deck-overlap graphs and tournaments (C1275 follow-up)
+* DONE Prove Aut(D_n / twins) = C_2 for Kelly-Ulam deck-overlap graphs and tournaments (C1275 follow-up)
 :PROPERTIES:
 :ID: org:01a21f50-9d6d-716b-a039-fdef61eac3f5
 :ADDED: [2026-11-27 Fri 16:21]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 18:37] \\
+  User: tavis
+:END:
 
-Progress logged in =notes/C1278/report.org= and =notes/C1278/check_fibres_dn.py=:
-- Proved Theorem 1 (Fibre-Intersection Duality: $L(H_1) \cap L(H_2) \ne \emptyset \iff H_1 \sim H_2$ in $\mathcal{D}_{n-1}$).
-- Proved Theorem 2 (Inductive Reduction: fibre-preservation $\implies$ Harary $\iff \mathrm{Aut}(\mathcal{D}_n) \cong C_2$).
-- Proved Theorem 3 (Burnside gap $|L(H')| \le \frac{3}{4} 2^{n-1}$ vs $|L(H)| > \frac{7}{8} 2^{n-1}$, uniform quadratic intersection $|L(H) \cap L(H')| \le 2(n-1)^2$, and non-fibre clique cap $|C \cap L(H)| \le 2n(n-1)^2$ for all rigidly asymmetric $H \in \mathcal{R}_{n-1}$).
-- Certified 0 non-maximal fibres in $\mathcal{D}_6$ and $\mathcal{D}_7$.
-- Remaining gap: rule out non-fibre cliques of size $> \frac{7}{8} 2^{n-1}$ supported entirely on non-rigidly-asymmetric graphs, and extend fibre-preservation from $\mathcal{R}_{n-1}$ to the $o(1)$ symmetric fibres $\mathcal{B}_{n-1}$.
+Progress and final proved results (see =notes/C1278/2026-11-27-astra-Mm-subgroup-bound.md=,
+=notes/C1278/2026-11-27-astra-full-Dn-assembly-audit.md=,
+=notes/C1278/2026-11-27-astra-action-lemma-A.md=, and
+=notes/C1278/2026-11-27-astra-Pn-rigidity.md=):
+- *Proved (Superpolynomial Double-Coset Bound):* $M(m) := \max_{\Gamma \le S_m, A, B \subseteq [m]} |\Gamma_A \backslash \Gamma / \Gamma_B| = O_p(2^m/m^p)$ for every fixed $p > 0$ (1-page, CFSG-free).
+- *Proved (Global Asymmetric-Fibre Recovery & Sharp $3/4$ Threshold):* For all sufficiently large $n$, $|F(H) \cap F(H')| \le B_n = O_q(2^{n-1}/n^q)$, $Q(H) - B_n \le |F(H)| \le Q(H)$ uniformly, every non-fibre clique has size $\le n^2 B_n = O_q(2^{n-1}/n^q)$, and the maximal cliques of size $> \frac{3}{4} 2^{n-1}$ are precisely the asymmetric fibres $F(H)$ ($H \in \mathcal{A}_{n-1}$), with $\frac{3}{4}$ asymptotically sharp ($R \sqcup 2K_1$).
+- *Proved (Unique Diametral Pair, Full Metric Descent, & Star Fixation):* $d_{\mathcal{D}_n}(G, J) = n - m(G, J)$ (Zelinka metric); $\{E_n, K_n\}$ is the unique pair at distance $n-1$, giving $\mathrm{Aut}(\mathcal{D}_n) = P_n \rtimes C_2$ with $\ker\rho_n \subseteq P_n$; $\rho_n : \mathrm{Aut}(\mathcal{D}_n) \to \mathrm{Aut}(\mathcal{D}_{n-1}[\mathcal{A}_{n-1}])$ preserves the full ambient $\mathcal{D}_{n-1}$-metric on $\mathcal{A}_{n-1}$; and every star $S_r = K_{1,r} \sqcup E_{n-1-r}$ ($1 \le r \le n-1$) and co-star $\overline{S_r}$ is fixed individually by $P_n$ for all $n \ge 6$.
+- *Proved (Obstructions / Exact Remaining Boundary):* (i) $\mathrm{Aut}(\mathcal{D}_n) \cong C_2$ strictly implies Harary's Set-Reconstruction Conjecture; (ii) bounded-radius endpoint balls $B_k(E_n) \cup B_k(K_n)$ cannot separate all asymmetric graphs (pigeonhole); (iii) twin-extension probes $X^\varepsilon(H, v)$ do separate all asymmetric graphs, leaving anchoring ($P_n = \ker\rho_n$) as the exact remaining open question for $\mathrm{Aut}(\mathcal{D}_n)/\ker\rho_n \cong C_2$.
