@@ -85,11 +85,13 @@ size-$2$-fibre boundary $|X|=n+1$ ($n\ge 2$), the same normalizer quotient
 holds for the star-transposition Schreier graph $\Sch(G\backslash S_{n+1},S)$
 of every permutation group $G\le S_{n+1}$ of minimal degree $\mu(G)\ge 8$.
 Third, on the unlabeled quotient $\overline{\Gamma}_n(X,G)$ ($n\ge f+2$),
-cliques not contained in any fibre have size bounded by a constant depending
-only on $(n,f)$, canonically recovering the two-level fibre-inclusion poset.
-Fourth, for every outlier budget $r\ge 1$ and $n\ge\max(f+2r,f+4)$ under a
-slice-covering condition, $\Gamma^{(r)}_n(X,G)$ canonically recovers
-$\Gamma^{(1)}_n(X,G)$ via $N_r$-undominated maximal cliques, giving
+cliques not contained in any fibre have size bounded by a constant $C(n,f)$
+depending only on $(n,f)$, canonically recovering the two-level
+fibre-inclusion poset whenever every fibre has size strictly greater than
+$C(n,f)$. Fourth, for every outlier budget $r\ge 1$ and $n\ge\max(f+2r,f+4)$
+under (T0)--(T3), diagonal invariance, and a slice-covering condition,
+$\Gamma^{(r)}_n(X,G)$ canonically recovers $\Gamma^{(1)}_n(X,G)$ via
+$N_r$-undominated maximal cliques, giving
 $\Aut(\Gamma^{(r)}_n(X,G))\cong S_n\times(N_{\Aut(\cC)}(G)/G)$. We also show
 that bare freeness on $f$-frames is not sufficient without separation and
 diagonal invariance: non-antipodal spherical configurations in $(S^2,\SO(3))$
@@ -439,7 +441,7 @@ $(\varphi_{B_0}(y_1),\dots,\varphi_{B_0}(y_{|S|}))$ is an $f$-subtuple of
 $\Phi([B_0,y_1,\dots,y_{|S|},z_1,\dots])\in\cM_n(X',G')$, hence is an $f$-frame
 in $\cC'_f(X')$. By freeness of $G'$ on $\cC'_f(X')$, $g_{\mathrm{cyc}}=\id$.
 
-Because these cycles generate $\pi_1(\cG_1(\cC_f))$, parallel transport assigns
+Because these cycles normally generate $\pi_1(\cG_1(\cC_f))$, parallel transport assigns
 to every $B\in\cC_f(X)$ a path-independent representative $B'\in\cC'_f(X')$ and
 chart bijection $\varphi_B:U_B\to U'_{B'}$ agreeing across every edge of
 $\cG_1(\cC_f)$. For each $x\in X$, the set $\{B\in\cC_f(X):x\in U_B\}$ is
@@ -486,12 +488,15 @@ injective, $y'_j=z'_j\in U'_{P'_t}\cap U'_{P'_{t+1}}$ for all $j=1,\dots,m$,
 and $\Phi([P_t,y_1,\dots,y_m])=[P'_t,y'_1,\dots,y'_m]$ is joined by a
 $\pi_s$-edge to $\Phi([P_{t+1},y_1,\dots,y_m])=[P'_{t+1},y'_1,\dots,y'_m]$, so
 $(y'_1,\dots,y'_m)$ is a common extension of $(P'_t,P'_{t+1})$ in $\cC'_n(X')$.
-Thus $\psi$ restricts to a graph isomorphism between the full common-extension
-graphs on $U'_{P'_t}\cap U'_{P'_{t+1}}$ and $U_{P_t}\cap U_{P_{t+1}}$. Since
-the former is connected and contains at least one edge, so is the latter;
-hence $(P_t,P_{t+1})$ is an edge of $\cG_1(\cC_f)$ with slot label $s\ne r$
-(giving $P_{t+1}\in\cF(B,r)$), and its Step~2 alignment from $P_t$ is $P'_{t+1}$.
-This completes the induction.
+Thus $\psi$ maps $U'_{P'_t}\cap U'_{P'_{t+1}}$ bijectively onto
+$U_{P_t}\cap U_{P_{t+1}}$ and restricts to a graph isomorphism between the full
+common-extension graphs on $U'_{P'_t}\cap U'_{P'_{t+1}}$ and
+$U_{P_t}\cap U_{P_{t+1}}$. Since the former is connected and contains at least
+one edge, so is the latter; hence $(P_t,P_{t+1})$ is an edge of $\cG_1(\cC_f)$
+with slot label $s\ne r$ (giving $P_{t+1}\in\cF(B,r)$), and its Step~2
+alignment from $P_t$ is $P'_{t+1}$. This completes the induction, showing
+$\cF'(B',r)\subseteq\{B'_1:B_1\in\cF(B,r)\}$; the reverse inclusion holds by
+Step~2 along paths in $\cF(B,r)$, so $\{B'_1:B_1\in\cF(B,r)\}=\cF'(B',r)$.
 
 For every $B_1\in\cF(B,r)$, we have $b_r\notin U_{B_1}$; by injectivity of
 $\varphi$ and $\varphi(U_{B_1})=U'_{B'_1}$, it follows that
@@ -655,7 +660,8 @@ for the corresponding forgetful-map graphs. Then:
   \item Consequently, $\Aut(\Gamma_n^{\mathrm{na}}(S^2,\SO(3)))$ contains a
     faithful subgroup $C_2^n\rtimes S_n$, and
     $\Aut(\Gamma_n^{\mathrm{ngc}}(S^2,\OO(3)))$ contains a faithful subgroup
-    $(C_2^n/\langle(-1,\dots,-1)\rangle)\rtimes S_n$, strictly larger than
+    $(C_2^n/\langle(-1,\dots,-1)\rangle)\rtimes S_n$; in both cases the full
+    graph automorphism group properly contains the natural subgroup
     $S_n\times(N_{\Aut(\cC)}(G)/G)$.
 \end{enumerate}
 Both (T0) and diagonal invariance fail here: for the non-antipodal family,
@@ -949,7 +955,8 @@ Under the hypotheses of Theorems~\ref{thm:universal} and~\ref{thm:unlabeled},
 does the two-level incidence poset of $\overline{\Gamma}_n(X,G)$ force
 $\Aut(\overline{\Gamma}_n(X,G))\cong N_{\Aut(\cC)}(G)/G$? In particular, is
 $\Aut(\overline{\Gamma}_5(G,G))\cong\Aut(G)$ for all sufficiently large finite
-groups $G$, and is $\overline{\Gamma}_n(\R^d,\Sim(d))$ asymmetric?
+groups $G$, and is $\overline{\Gamma}_n(\R^d,\Sim(d))$ asymmetric on
+$\Conf_n^{\mathrm{aff\text{-}gen}}(\R^d)$ for $d\ge 2$ and $n\ge d+5$?
 \end{problem}
 
 \begin{problem}[Noisy stability of $r$-outlier consistency]
@@ -960,12 +967,12 @@ random edge deletions or false-positive edge insertions?
 
 \begin{problem}[Twin-quotient rigidity of Kelly--Ulam deck-overlap graphs]
 Replacing point configurations by isomorphism classes of $n$-vertex simple
-graphs yields the deck-overlap graph $\cD_n$ (equivalently, the unit-distance
-graph of the Zelinka metric $d_Z(G,H)=n-\mathrm{mcs}(G,H)$). Non-isomorphic
-graphs with identical set-decks are closed twins in $\cD_n$, so
-$\Aut(\cD_n)\cong C_2$ implies Harary's Set-Reconstruction Conjecture
-\cite{Harary1964}. Does the twin quotient satisfy
-$\Aut(\cD_n/\text{twins})\cong C_2$ for all $n\ge 5$?
+graphs ($n\ge 4$) yields the deck-overlap graph $\cD_n$ (equivalently, the
+unit-distance graph of the Zelinka metric $d_Z(G,H)=n-\mathrm{mcs}(G,H)$).
+Non-isomorphic graphs with identical set-decks are closed twins in $\cD_n$, so
+for $n\ge 4$ the equality $\Aut(\cD_n)\cong C_2$ implies Harary's
+Set-Reconstruction Conjecture \cite{Harary1964}. Does the closed-twin quotient
+satisfy $\Aut(\cD_n/\text{twins})\cong C_2$ for all $n\ge 5$?
 \end{problem}
 
 \appendix

@@ -160,13 +160,25 @@ multiplicative $3$-web lemma and establish Theorem~\ref{thm:collapse}(ii).
 Section~\ref{sec:division} records the division-ring unique-edge obstruction
 and $d=1$ versus $d\ge 2$ anti-automorphism split.
 
-\paragraph{Related work.}
-Classical background on projective point sets, Gale duality, and MDS codes
-appears in \cite{DolgachevOrtland1988,MacWilliamsSloane1977}, and projective
-geometry over division rings in \cite{Artin1957}. The $d=1$ theory of
-$G_{n,I}(F)$ on $M_{0,n}(F)$ is proved in \cite{ContinuationPaper,M0nRigidityPaper},
-and the general free $f$-frame meta-theorem at $k=n$ in
-\cite{TransformationGroupPaper}.
+\paragraph{Imported companion results.}
+Two results from the companion papers are used in our proofs and stated here
+explicitly so that all dependencies are visible:
+\begin{enumerate}[label=(I\arabic*),itemsep=2pt]
+  \item \emph{Frame-graph rigidity of $G_{5,4}(F)$ \cite[Theorem~1.1]{ContinuationPaper}, \cite[Theorem~1.2(iii)]{M0nRigidityPaper}:}
+    for any fields $F,F'$ that are infinite or satisfy $|F|,|F'|\ge 9$, every
+    graph isomorphism $G_{5,4}(F)\to G_{5,4}(F')$ preserving the $4$ ordered
+    fibration classes is induced by a unique field isomorphism
+    $\alpha\in\Iso(F,F')$.
+  \item \emph{Free-frame fibre and class recovery \cite[Lemma~2.1]{TransformationGroupPaper}:}
+    for any group $G\le\Sym(X)$ acting freely on $f$-frames and any subset
+    $I\subseteq[n]$ of forgetful classes, in the partial graph
+    $\Gamma_{n,I}(X,G)$ every edge belongs to a unique class when $n\ge f+2$,
+    there are no non-fibre triangles when $n\ge f+3$ (recovering fibres as
+    maximal cliques $\{u,v\}\cup(N(u)\cap N(v))$ whenever every fibre has size
+    $\ge 3$), and disjoint fibres of distinct classes share at most one common
+    transversal when $n\ge f+4$ (recovering the $|I|$ fibration classes when
+    each class's parallel-fibre transversal graph is connected).
+\end{enumerate}
 
 \section{The forbidden-pair graph \texorpdfstring{$B^{(d)}(F)$}{B\textasciicircum(d)(F)} and projective \texorpdfstring{$k=n-d-2$}{k=n-d-2} collapse}
 \label{sec:projective}
@@ -358,19 +370,25 @@ transposing two vertices of the clique $C_0$ (when $k=1$, $|C_0|\ge 3$) gives a
 nontrivial graph automorphism $\tau$ of $C_0$. Extending $\tau$ by the identity
 on $X(d+1,n)(F)\setminus C_0$ gives a graph automorphism of $G^{(d)}_{n,I}(F)$
 that fixes $C_1$ pointwise yet moves $C_0$. No natural automorphism $(\sigma,\alpha)\in(S_I\times S_{I^c})\times\Aut(F)$
-can fix $C_1$ pointwise while moving $C_0$: if $(\sigma,\alpha)$ fixes every
-vertex of $C_1=\pi_I^{-1}(y_1)$, then first $\sigma|_I=\id_I$ (since for
-$k\ge 2$ we may pick $(y_1,x_1,\dots,x_k)\in C_1$ whose $k$ coordinates in $I$
-are pairwise distinct in $U$, and if $\sigma(i)\ne i$ then varying $x_i$ while
-keeping all other coordinates fixed moves the vertex unless $\alpha$ acts
-trivially on every $x_i$ and $\sigma(i)=i$); second, normalizing the first
-$d+2$ points of $y_1$ to $\cB$, the remaining points $x_i$ ($i\in I$) range
-over the complement of at most $\binom{n-1}{d}$ hyperplanes in $\PP^d(F)$
-(nonempty and Zariski-dense in $\PP^d(F)$, containing all of $U$ minus at most
-$\binom{n-1}{d}$ hyperplanes), so $\sigma|_{I^c}$ and $\alpha$ must fix every
-frame point and every coordinate ratio on a complement of $\le\binom{n-1}{d}$
-hyperplanes, forcing $\sigma|_{I^c}=\id$ and $\alpha=\id$ under $|F|>q_0(d,n)$.
-Thus $G^{(d)}_{n,I}(F)$ is not semilinearly rigid.
+can fix $C_1=\pi_I^{-1}(y_1)$ pointwise while moving $C_0$:
+first, normalize the first $d+2$ points of $y_1$ to the standard frame $\cB$.
+Every point $u\in U$ outside the at most $\binom{n-1}{d}$ hyperplanes spanned
+by $y_1$ occurs as coordinate $x_i$ of a configuration in $C_1$ (and for
+$k\ge 2$, any two coordinates $x_i,x_j$ can be varied independently outside
+those hyperplanes, so if $\sigma(i)\ne i$ varying $x_i$ while fixing $x_j$
+produces a tuple moved by $\sigma$, forcing $\sigma|_I=\id_I$). Second,
+because $(\sigma,\alpha)$ fixes $y_1$ and every configuration
+$(y_1,x_1,\dots,x_k)\in C_1$, the induced semilinear map $\varphi$ on
+$\PP^d(F)$ fixes all points of $S:=U\setminus\bigcup_{H\in\cH(y_1)} H$ (a
+complement of at most $N:=\binom{n-1}{d}$ hyperplanes in $\PP^d(F)$). Any
+collineation $\varphi\in\PGammaL_{d+1}(F)$ fixing every point of $S$ is the
+identity: for any line $L\subset\PP^d(F)$ not contained in $\cH(y_1)$, $L$
+contains at least $|F|+1-N\ge 4$ points of $S$ (under $|F|>q_0(d,n)\ge N+3$),
+and any line in $\PP^d(F)$ is met by enough such lines that every point of
+$\PP^d(F)$ lies on a line with $\ge 4$ fixed points; since $\varphi$ fixes a
+projective frame in $S$ and every point of a line through $3$ fixed points,
+$\varphi=\id$ on all of $\PP^d(F)$, forcing $\sigma|_{I^c}=\id$ and
+$\alpha=\id$. Thus $G^{(d)}_{n,I}(F)$ is not semilinearly rigid.
 
 Set the consolidated finite-field cutoff
 \[
@@ -461,22 +479,31 @@ We first recover the $k$ fibration classes:
     the union of the $M$ pencil hyperplanes through the base point of $L_j$ in
     the $(i,j)$-chart. When $j\ne j_0$, the transition from the $(i,j_0)$-chart
     to the $(i,j)$-chart exchanges one frame vector $e_s$ with
-    $x_{j_0}=[x_1:\dots:x_{d+1}]$ (keeping $\mathbf{1}=[1:\dots:1]$ fixed);
-    explicitly, the diagonal-plus-rank-$1$ change of frame sends
-    $[x_1:\dots:x_{d+1}]$ to $[y_1:\dots:y_{d+1}]$ with
-    $y_r=(x_r-x_s)^{-1}$ for $r\ne s$ (up to fixed nonzero frame scalars).
+    $x_{j_0}=[x_1:\dots:x_{d+1}]$ (keeping the other frame vectors and
+    $\mathbf{1}=[1:\dots:1]$ fixed; if $j$ corresponds to $\mathbf{1}$, apply
+    an $S_{d+2}$ frame permutation first). Explicitly, in the replacement frame
+    where $x_{j_0}$ takes slot $s$, the old frame point $e_s$ has normalized
+    coordinates
+    \[
+      y_s = 1, \qquad y_r = \frac{x_r}{x_r-x_s} = 1 + \frac{x_s}{x_r-x_s}
+      \quad (r\ne s).
+    \]
     Each of the $M$ pencil hyperplanes in the $(i,j)$-chart is defined by a
-    linear form supported on at most $3$ coordinates
-    $a y_{r_1}+b y_{r_2}+c y_{r_3}=0$ with $a+b+c=0$ (or
-    $a y_{r_1}+b y_{r_2}=0$ when $r_3=d+2$). Substituting
-    $y_r=(x_r-x_s)^{-1}$ and clearing the common denominator
-    $\prod_t(x_{r_t}-x_s)$ produces a nonzero homogeneous polynomial of degree
-    at most $2$ in $(x_1,\dots,x_{d+1})$ (the degree-$3$ terms vanish because
-    $a+b+c=0$). Over $\F_q$, any proper projective hypersurface of degree
-    $r\le 2$ in $\PP^d(\F_q)$ contains at most
-    $r q^{d-1}+\frac{q^{d-1}-1}{q-1}\le 2\frac{q^d-1}{q-1}$ points (Serre's
-    bound \cite{Serre1991}). Thus each outside fibre $L_j\notin\cP_i$ is
-    disjoint from at most $2M\frac{q^d-1}{q-1}$ fibres of $\cP_i$. Under
+    nonzero linear form supported on at most $3$ coordinates: either a
+    $2$-term form $a y_{r_1}+b y_{r_2}=0$ (which pulls back after clearing at
+    most two linear denominators $x_r-x_s$ to a nonzero homogeneous polynomial
+    of degree at most $2$ in $x$), or a $3$-term form
+    $a y_{r_1}+b y_{r_2}+c y_{r_3}=0$ with $a+b+c=0$ (note that if one index
+    equals $s$, substituting $y_s=1$ and $y_r=x_r/(x_r-x_s)$ clears two linear
+    denominators to degree $\le 2$; if all three indices are distinct from $s$,
+    substituting $y_r=1+x_s/(x_r-x_s)$ cancels the constant terms via
+    $a+b+c=0$, and after clearing the three denominators $\prod_t(x_{r_t}-x_s)$
+    a common nonzero factor $x_s$ cancels on $U$, leaving a nonzero homogeneous
+    polynomial of degree at most $2$ in $x$). Over $\F_q$, any proper
+    projective hypersurface of degree $r\le 2$ in $\PP^d(\F_q)$ contains at
+    most $r q^{d-1}+\frac{q^{d-1}-1}{q-1}\le 2\frac{q^d-1}{q-1}$ points
+    (Serre's bound \cite{Serre1991}). Thus each outside fibre $L_j\notin\cP_i$
+    is disjoint from at most $2M\frac{q^d-1}{q-1}$ fibres of $\cP_i$. Under
     $|F|>2(d+4)M+\binom{d+2}{d}$ (or infinite $F$),
     \[
       |U| \;\ge\; \frac{q^{d+1}-1}{q-1} - \binom{d+2}{d}\frac{q^d-1}{q-1}
@@ -863,11 +890,18 @@ $\AGL_d(F)$ is the $d$-parameter group
 $(x',x_d)\mapsto(x'+x_d v,\,a x_d)$ ($v\in F^{d-1},a\in F^\times$), which is
 still uniquely determined by the image of the single point $(p_0)_j$ outside
 $x_d=0$, uniquely determining $r$ and giving $|C|\le 1+(d+3)(d+1)$ for every
-non-fibre clique (strictly below fibre size under $|F|>q_0^{\mathrm{aff}}$). In
-the fibre-disjointness graph $\overline{\cI}$, two fibres of distinct classes
-are disjoint iff their normalized base points are adjacent in
-$B^{\mathrm{aff}}(d,F)$ (covered by $M=\binom{d+1}{2}$ ratio hyperplanes),
-recovering the $k$ classes as $k$-undominated maximal cliques of $\overline{\cI}$.
+non-fibre clique (strictly below fibre size under $|F|>q_0^{\mathrm{aff}}$). In the fibre-disjointness graph $\overline{\cI}$, fix one reference class
+$j_0\ne i$ and parametrize $\cP_i$ by homogeneous barycentric coordinates
+$[X_0:\dots:X_d]\in U_{\mathrm{aff}}$ relative to the affine frame
+$[n]\setminus\{i,j_0\}$ (with $S:=\sum_{r=0}^d X_r\ne 0$). For any $j\ne j_0$
+corresponding to frame vertex $s$, replacing vertex $s$ by the variable point
+maps the old vertex $s$ to homogeneous barycentric coordinates
+$Y_s=S$, $Y_r=-X_r$ ($r\ne s$). Because this coordinate change is linear, every
+ratio hyperplane $Y_a/Y_b=c$ in the $(i,j)$-chart pulls back to a hyperplane in
+the fixed $(i,j_0)$-chart $U_{\mathrm{aff}}$. Hence each outside fibre
+$L_j\notin\cP_i$ is disjoint from at most $M\frac{q^d-1}{q-1}$ fibres of
+$\cP_i$, and under $|F|>(d+3)M+d+2$ (or infinite $F$) the $k$ classes are
+canonically recovered as the $k$-undominated maximal cliques of $\overline{\cI}$.
 Restricting to any $(n-d-1)$-subset $J\subseteq I$ concludes the proof.
 \end{proof}
 
