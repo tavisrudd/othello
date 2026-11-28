@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1289
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 1 after C1287 Major Revision
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fe5-158b-7054-bc40-2367de3a9aaa
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 19:05]
+  Note: Applying final Paper III-A fixes (direct pi_s-edge lifting in Step 4, unrestricted cycle proof, spherical wording) and running referee read #3
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 19:12]
+  Note: Cold referee read #3 on Paper III-A archived (Major Revision; 4 exact localized proof completions)
+  User: tavis
+:END:
+#+title: C1289 — Final revision + cold referee read #3 on Paper III-A (targeting Accept)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fe5-158b-7054-bc40-236647752325
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+
+Final revision + cold referee read #3 on Paper III-A (targeting Accept)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fe5-158b-7054-bc40-23655c89c375
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+
+Allowed paths: =papers/transformation-group-rigidity/=, =notes/C1289/=.
+Gate: Clean =make distclean && make check= + fresh-context =gpt-6-astra= cold referee
+report #3 in =notes/C1289/2026-11-27-cold-referee-report-3a-v3.md=.
+
+* DONE Final revision + cold referee read #3 on Paper III-A (targeting Accept)
+:PROPERTIES:
+:ID: org:01a21fe5-158b-7054-bc40-2364f4333611
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 19:12] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Verdict: *Major Revision* (zero counterexamples; =lem:phase=,
+=thm:schreier=, =thm:unlabeled=, =thm:outlier= all 100% sound; referee supplied the exact
+3-line inverse-chart repair for Step 4 via global injective $\psi$ before consistency, plus
+explicit homotopy filling for =prop:unrestricted=, affine (T0)--(T3) lemma, and 1-line
+spherical strictness proof). Full report in
+=notes/C1289/2026-11-27-cold-referee-report-3a-v3.md=.
