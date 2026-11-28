@@ -37,6 +37,7 @@
 - [2026-11-27 Fri 17:25] [[file:../C1277/index.org][C1277]] — Drafted Paper III (12 pages, 0 warnings) with deterministic verification bundle (SHA-256 256efecd...)
 - [2026-11-27 Fri 17:35] [[file:../C1281/index.org][C1281]] — Paper III cold referee read complete (Reject; 9 concrete catches; Paper II Prop 5.3 hexagon-wording hotfixed)
 - [2026-11-27 Fri 17:51] [[file:../C1282/index.org][C1282]] — Resolved all 9 major + 8 minor C1281 referee catches, aligned verify_paper3_census.py (SHA-256 9d2d6dd7...), clean PDF rebuild PASS
+- [2026-11-27 Fri 17:55] [[file:../C1280/index.org][C1280]] — Proved exact r-outlier consistency rigidity Aut(Gamma^(r)_n) = Aut(Gamma^(1)_n) for all r>=1, n>=max(f+2r,f+4) and verified r=2 on C_7, D_4, Q_8 via nauty
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

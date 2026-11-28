@@ -2,13 +2,21 @@
 :PROPERTIES:
 :CARD_ID:  C1280
 :LANE:     continuation
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User request 2026-11-27
 :CREATED_BY: human:tavis
 :USER: tavis
 :ID: org:01a21f50-9dd2-73d1-bc87-ae8be1fca3ad
 :ADDED: [2026-11-27 Fri 16:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 17:53]
+  Note: Proving r-outlier consistency rigidity Gamma^(r)_n(X,G)
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 17:55]
+  Note: Proved exact r-outlier consistency rigidity Aut(Gamma^(r)_n) = Aut(Gamma^(1)_n) for all r>=1, n>=max(f+2r,f+4) and verified r=2 on C_7, D_4, Q_8 via nauty
+  User: tavis
 :END:
 #+title: C1280 — r-Outlier consistency graphs Gamma^(r)_n(X,G) and noisy/subsampled stability
 #+date: 2026-11-27
@@ -28,17 +36,19 @@ r-Outlier consistency graphs Gamma^(r)_n(X,G) and noisy/subsampled stability
 :ADDED: [2026-11-27 Fri 16:21]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Allowed paths: =notes/C1280/=.
+Gate: Prove exact $r$-outlier consistency rigidity $\Aut(\Gamma^{(r)}_n(X,G)) = \Aut(\Gamma^{(1)}_n(X,G))$ for all $r \ge 1, n \ge \max(f + 2r, f + 4)$ via $N_r$-undominated maximal cliques and $\binom{n-t}{r-t}$ common $r$-fibre counts, and verify $r = 2, n = 5$ on $C_7, D_4, Q_8$ via =nauty= (=notes/C1280/verify_r_outlier.py=).
 
-* TODO r-Outlier consistency graphs Gamma^(r)_n(X,G) and noisy/subsampled stability
+* DONE r-Outlier consistency graphs Gamma^(r)_n(X,G) and noisy/subsampled stability
 :PROPERTIES:
 :ID: org:01a21f50-9dd2-73d1-bc87-ae882b91e7c2
 :ADDED: [2026-11-27 Fri 16:21]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 17:55] \\
+  User: tavis
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Completed exact $r$-outlier consistency rigidity; see =notes/C1280/report.org= and =notes/C1280/verify_r_outlier.py=.
+- Proved $\Aut(\Gamma^{(r)}_n(X,G)) = \Aut(\Gamma^{(1)}_n(X,G)) \cong S_n \times (N_{\Aut(\cC)}(G)/G)$ for all $r \ge 1$ and $n \ge \max(f+2r, f+4)$ via $N_r$-undominated maximal cliques (with exact multi-$g$ slice bound $r\binom{n-r}{f}$) and exact common $r$-fibre count $\binom{n-t}{r-t}$.
+- Verified $r = 2, f = 1, n = 5$ via =nauty=: $C_7$ ($720$), $D_4$ ($960$), $Q_8$ ($2880$) — exact 3/3 match.

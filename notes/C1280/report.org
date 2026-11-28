@@ -1,0 +1,37 @@
+#+title: C1280 Report — Combinatorial Rigidity of r-Outlier Consistency Graphs Gamma^(r)_n(X,G)
+#+date: 2026-11-27
+
+* Summary
+
+Proved the exact **$r$-outlier consistency rigidity theorem**: for every outlier budget $r \ge 1$ and every free $f$-frame space $(X, G, \cC_n)$ with $n \ge \max(f + 2r, f + 4)$ (and infinite $X$, or finite $|X| > r \binom{n-r}{f}\binom{n}{r} + n$ for $\cC_n = \Conf_n$), the $1$-outlier graph $\Gamma^{(1)}_n(X, G)$ is canonically recovered from the $r$-outlier graph $\Gamma^{(r)}_n(X, G)$, yielding
+\[
+  \Aut\bigl(\Gamma^{(r)}_n(X, G)\bigr) \;=\; \Aut\bigl(\Gamma^{(1)}_n(X, G)\bigr) \;\cong\; S_n \times \bigl(N_{\Aut(\cC)}(G) / G\bigr).
+\]
+
+* Theorem and Complete Proof
+
+*Theorem ($r$-Outlier Consistency Rigidity).*
+Let $(X, G, \cC_n)$ be a free $f$-frame configuration space satisfying (T0)--(T3) of Paper III, let $r \ge 1$, and assume $n \ge \max(f + 2r, f + 4)$ and that no $r$-fibre $L_S(y) = \pi_S^{-1}(y)$ ($|S| = r$) can be covered by $r \binom{n-r}{f}\binom{n}{r}$ codimension-$1$ slices $\{x_j = c\}$ ($j \in S$) (automatic for every infinite projective, affine, Euclidean, spherical, hyperbolic, or conformal space, and for $\cC_n = \Conf_n$ whenever $|X| > r \binom{n-r}{f}\binom{n}{r} + n$). Then:
+1. The $r$-fibres $\{L_S(y)\}$ are precisely the $N_r$-undominated maximal cliques of $\Gamma^{(r)}_n(X, G)$, where $N_r := \binom{n}{r}$.
+2. Two distinct vertices $p, q \in \cM_n(X, G)$ are adjacent in $\Gamma^{(1)}_n(X, G)$ if and only if they belong to exactly $\binom{n-1}{r-1}$ common $r$-fibres.
+3. Consequently, every isomorphism $\Gamma^{(r)}_n(X, G) \to \Gamma^{(r)}_n(X', G')$ is an isomorphism $\Gamma^{(1)}_n(X, G) \to \Gamma^{(1)}_n(X', G')$, and
+   \[
+     \Aut\bigl(\Gamma^{(r)}_n(X, G)\bigr) \;\cong\; S_n \times \bigl(N_{\Aut(\cC)}(G) / G\bigr).
+   \]
+
+*Proof:*
+1. *Outside neighborhood bound on an $r$-fibre:* Fix an $r$-fibre $L_S(y)$ ($|S| = r$) and any vertex $w \notin L_S(y)$. If $u \in L_S(y)$ is adjacent to $w$ in $\Gamma^{(r)}_n(X, G)$, then there exists $g_u \in G$ mapping $u_i \mapsto w_i$ on at least $n - r$ coordinates; at least $(n - r) - r = n - 2r \ge f$ of those coordinates lie outside $S$ (in $y$), forming an $f$-frame. By freeness on $\cC_f(X)$, $g_u$ is uniquely determined by the chosen $f$-subset of $[n]\setminus S$, so $g_u$ takes at most $\binom{n-r}{f}$ values in $G$ as $u$ varies over $L_S(y)$. For each such $g \in G$, since $w \notin L_S(y)$, $g(y)$ disagrees with $w$ on at least one coordinate outside $S$, so $g(u)$ must agree with $w$ on at least one coordinate $j \in S$ (i.e.\ $u_j = g^{-1}(w_j)$). Hence $N(w) \cap L_S(y)$ lies in a union of at most $r \binom{n-r}{f}$ codimension-$1$ slices of $L_S(y)$.
+2. *$N_r$-undominated maximal cliques = $r$-fibres:* By Step 1 and the slice-covering hypothesis, every $L_S(y)$ is a maximal clique and cannot be dominated by $N_r = \binom{n}{r}$ vertices outside $L_S(y)$ (which cover at most $r \binom{n-r}{f} N_r$ slices). Conversely, if $C$ is a non-$r$-fibre maximal clique containing $p_0$, then $C \subseteq \bigcup_{|S|=r} L_S(\pi_S(p_0))$. For each $S$ with $C \cap L_S(\pi_S(p_0)) \ne \emptyset$, pick $q_S \in C \setminus L_S(\pi_S(p_0))$; by Step 1, $C \cap L_S(\pi_S(p_0))$ lies in at most $r \binom{n-r}{f}$ slices, so there exists $w_S \in L_S(\pi_S(p_0)) \setminus C$ dominating $C \cap L_S(\pi_S(p_0))$. Thus $C \subseteq \bigcup_S N(w_S)$ is dominated by at most $N_r$ vertices outside $C$.
+3. *Recovery of $\Gamma^{(1)}_n(X, G)$:* Let $p \ne q$ share an $r$-fibre $L_S(y)$ (witnessed by $g \in G$) and another $r$-fibre $L_{S'}(y')$ (witnessed by $g' \in G$). Because $|([n]\setminus S)\cap([n]\setminus S')| \ge n - 2r \ge f$, $g$ and $g'$ agree on an $f$-frame, so $g = g'$. Thus every $r$-fibre containing both $p$ and $q$ corresponds to the same $g \in G$ and an $r$-subset $S \supseteq D(p, q) := \{i : g(p_i) \ne q_i\}$. Setting $t = |D(p, q)| \in \{1, \dots, r\}$, the number of common $r$-fibres of $p$ and $q$ is exactly $\binom{n-t}{r-t}$, which attains its unique maximum $\binom{n-1}{r-1}$ if and only if $t = 1$, i.e.\ $p \sim q$ in $\Gamma^{(1)}_n(X, G)$. Theorem 1.1 of Paper III finishes the proof. Q.E.D.
+
+* Computational Verification (=notes/C1280/verify_r_outlier.py=)
+
+Tested $r = 2, f = 1, n = 5$ ($n = f + 2r = 5$) via =nauty=:
+- $G = C_7$ ($|V| = 360, |E| = 14{,}400$): $|\Aut(\Gamma^{(2)}_5(C_7, C_7))| = 720 = |S_5 \times \Aut(C_7)|$.
+- $G = D_4$ ($|V| = 840, |E| = 60{,}900$): $|\Aut(\Gamma^{(2)}_5(D_4, D_4))| = 960 = |S_5 \times \Aut(D_4)|$.
+- $G = Q_8$ ($|V| = 840, |E| = 60{,}900$): $|\Aut(\Gamma^{(2)}_5(Q_8, Q_8))| = 2880 = |S_5 \times \Aut(Q_8)|$.
+
+* Mystery Ledger (=ej= + =tt= closeout)
+
+1. *Settled:* Exact $r$-outlier consistency rigidity $\Aut(\Gamma^{(r)}_n(X,G)) = \Aut(\Gamma^{(1)}_n(X,G))$ for all $r \ge 1$ and $n \ge \max(f + 2r, f + 4)$, including the multi-$g$ slice bound $r\binom{n-r}{f}$.
+2. *Open:* Probabilistic stability under random edge deletion/corruption for finite noisy subgraphs (engineering/applied follow-up).
