@@ -1,0 +1,70 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1283
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fa4-22b0-7134-b809-493cb89d6029
+:ADDED: [2026-11-27 Fri 17:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 17:53]
+  Note: Running second fresh-context gpt-6-astra cold referee read on revised Paper III
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 17:58]
+  Note: Second gpt-6-astra cold referee report archived in notes/C1283/2026-11-27-cold-referee-report-2.md
+  User: tavis
+:END:
+#+title: C1283 — Second cold referee read (gpt-6-astra) on revised Paper III
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fa4-22b0-7134-b809-493bccd63b3d
+:ADDED: [2026-11-27 Fri 17:53]
+:END:
+
+Second cold referee read (gpt-6-astra) on revised Paper III
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fa4-22b0-7134-b809-493a7f6c5bcc
+:ADDED: [2026-11-27 Fri 17:53]
+:END:
+
+Allowed paths: =notes/C1283/=.
+Gate: Fresh-context =gpt-6-astra= journal-style referee report on revised Paper III
+(=papers/transformation-group-rigidity/transformation_group_rigidity.tex= and
+=verification/verify_paper3_census.py=) archived in =notes/C1283/2026-11-27-cold-referee-report-2.md=.
+
+* DONE Second cold referee read (gpt-6-astra) on revised Paper III
+:PROPERTIES:
+:ID: org:01a21fa4-22b0-7134-b809-493958a6ed32
+:ADDED: [2026-11-27 Fri 17:53]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 17:58] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Full report in =notes/C1283/2026-11-27-cold-referee-report-2.md=.
+Verdict: *Reject in present form* (8 remaining major gaps, 5 minor comments).
+
+- Passed cleanly: =lem:phase= (free-frame phase transition), =thm:schreier= (Schreier
+  rigidity, minor direct-product/trivial-$G$ clarifications), =prop:unlabeled-fibres=
+  (minor summation/injectivity fix), quaternionic unique-edge obstruction.
+- Remaining major gaps: (1) =thm:universal= gluing (extension of $(f+1)$-tuples, frame
+  preservation on $U_{B_0}$, nonadjacent overlap agreement); (2) Table 1 $S^2$ entry
+  ($\mathrm{Sym}(S^2)$ does not preserve antipodality/great circles) and abstract $|G| \ge 7$
+  hypothesis; (3) =thm:Hd= Step 2 mixed-clique bound ($D+1$ insufficient, raise to
+  $M\binom{d+2}{d}$); (4) =thm:Hd= Step 3–4 finite-field cutoff & $d=4$ star-vs-top +
+  script checks $H^{(3)}$ not $B^{(3)}$; (5) =thm:collapse= explicit class-recovery proofs
+  and negative-threshold component automorphism; (6) affine 3-web extension from punctured
+  domain + $d=3$/char 2; (7) division-ring conjugation on right $\mathbb{P}^1(D)$ vs affine
+  coords + punctured-domain FTPG extension; (8) census script alignment with claims.
+- Strategic editorial note: referee flags that 6 papers are currently compressed into 12
+  pages; either split into two focused papers or expand to ~25 pages with complete proofs.
