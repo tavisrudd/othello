@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1294
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User choice 1 after 8e836b436
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a22054-109e-77a4-8fcf-449ed177f79d
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 21:05]
+  Note: Running final cold referee read on Paper III-B
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 21:11]
+  Note: Paper III-B cold referee report archived (Major Revision; exact 2-line projective/affine critical frame-change formulas supplied)
+  User: tavis
+:END:
+#+title: C1294 — Final verification cold referee read (gpt-6-astra) on Paper III-B
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22054-109e-77a4-8fcf-449d063d4f64
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+
+Final verification cold referee read (gpt-6-astra) on Paper III-B
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22054-109e-77a4-8fcf-449c382ddf36
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+
+Allowed paths: =notes/C1294/=.
+Gate: Fresh-context =gpt-6-astra= cold referee report on Paper III-B in
+=notes/C1294/2026-11-27-cold-referee-report-3b-final.md=.
+
+* DONE Final verification cold referee read (gpt-6-astra) on Paper III-B
+:PROPERTIES:
+:ID: org:01a22054-109e-77a4-8fcf-449bcc19d5cd
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 21:11] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Verdict: *Major Revision* (zero counterexamples; all theorems and
+all exact computations independently verified; referee supplied the exact 2-line formulas
+for projective $y_r = x_r/(x_r - x_s) = 1 + x_s/(x_r - x_s)$ and affine $Y_s = S, Y_r = -X_r$
+critical frame changes, plus a finite-field fixed-point lemma and explicit restatement of
+imported companion lemmas). Full report in
+=notes/C1294/2026-11-27-cold-referee-report-3b-final.md=.

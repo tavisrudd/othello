@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1293
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User choice 1 after 8e836b436
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a22054-105d-74e0-be84-c75f8b072415
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 21:05]
+  Note: Running final cold referee read on Paper III-A
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 21:11]
+  Note: Paper III-A achieved Minor Revision with zero mathematical gaps in all 4 main theorems
+  User: tavis
+:END:
+#+title: C1293 — Final verification cold referee read (gpt-6-astra) on Paper III-A
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22054-105d-74e0-be84-c75e3ba543c7
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+
+Final verification cold referee read (gpt-6-astra) on Paper III-A
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22054-105d-74e0-be84-c75d55b63a10
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+
+Allowed paths: =notes/C1293/=.
+Gate: Fresh-context =gpt-6-astra= cold referee report on Paper III-A in
+=notes/C1293/2026-11-27-cold-referee-report-3a-final.md=.
+
+* DONE Final verification cold referee read (gpt-6-astra) on Paper III-A
+:PROPERTIES:
+:ID: org:01a22054-105d-74e0-be84-c75c3b392901
+:ADDED: [2026-11-27 Fri 21:05]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 21:11] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Verdict: *Minor Revision* — *zero mathematical gaps* in all four main
+theorems (=thm:universal=, =thm:schreier=, =thm:unlabeled=, =thm:outlier=),
+=prop:unrestricted=, =prop:sphere-counterexample=, =cor:metric=, Table 1, and all 10
+verification constructions! Only abstract wording qualification ($|L(S)| > C(n,f)$) and
+minor expositional clarifications requested. Full report in
+=notes/C1293/2026-11-27-cold-referee-report-3a-final.md=.
