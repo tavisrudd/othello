@@ -1,0 +1,64 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1292
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 1 after C1289/C1290
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21ff3-cf0a-7745-a014-e72e3f116f93
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 19:20]
+  Note: Polishing Paper III-B (C1290 4 fixes) + referee read #4
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 19:28]
+  Note: Paper III-B referee read #4: zero counterexamples; all core theorems and computations independently verified; 4 short lemma expansions left
+  User: tavis
+:END:
+#+title: C1292 — Polish Paper III-B (C1290 4 fixes) + cold referee read #4
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21ff3-cf0a-7745-a014-e72dc08945f2
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+
+Polish Paper III-B (C1290 4 fixes) + cold referee read #4
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21ff3-cf0a-7745-a014-e72c84950d24
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+
+Allowed paths: =papers/higher-dim-projective-rigidity/=, =notes/C1292/=.
+Gate: Clean =make distclean && make check= + fresh-context =gpt-6-astra= cold referee
+report #4 in =notes/C1292/2026-11-27-cold-referee-report-3b-v4.md=.
+
+* DONE Polish Paper III-B (C1290 4 fixes) + cold referee read #4
+:PROPERTIES:
+:ID: org:01a21ff3-cf0a-7745-a014-e72bf0de5f9b
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 19:28] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Full report in =notes/C1292/2026-11-27-cold-referee-report-3b-v4.md=.
+
+- *Verified 100% sound (and independently replayed):* =thm:Hd=, =cor:fo-crossdim=,
+  =prop:qi-9clique= (exact Gaussian-rational replay passed; free upgrade: maximal over every
+  extension field of $\Q(i)$!), =prop:x36-gale= (all 10 counts, Gale + 60 conic, $X(3,7)(\F_8)$
+  components, Baer-subline $\{28,36\}$, max cliques $7,8,9$, affine 31-component histogram),
+  =lem:punctured-web=, =lem:aff-pencils=, and =prop:division= (free upgrade: any non-commuting $a,b \in D$).
+- *Remaining items:* (A) write explicit reciprocal-coordinate pullback formula for degree $\le 2$
+  in critical $n=d+4$ (and affine $n=d+3$); (B) replace parenthetical quadric bound with Serre's
+  exact bound $2 q^{d-1} + \frac{q^{d-1}-1}{q-1} \le 2\frac{q^d-1}{q-1}$; (C) add explicit
+  pointwise-fibre faithfulness lemma + restate imported companion hypotheses; (D) note faithful
+  natural action + $G_{5,4}(\F_8)$ lift explicitly.
