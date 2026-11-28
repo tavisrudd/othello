@@ -1,0 +1,64 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1287
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 1->2 after C1285
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fd6-f528-72be-9d2f-7509968a3501
+:ADDED: [2026-11-27 Fri 18:48]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 18:48]
+  Note: Revising Paper III-A to fix all C1285 catches and re-refereeing
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 18:56]
+  Note: Paper III-A upgraded Reject -> Major Revision (4 core results clean; direct-lift fix identified for Step 4)
+  User: tavis
+:END:
+#+title: C1287 — Revise Paper III-A addressing all C1285 referee catches and run second cold referee read
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fd6-f528-72be-9d2f-75083ca417da
+:ADDED: [2026-11-27 Fri 18:48]
+:END:
+
+Revise Paper III-A addressing all C1285 referee catches and run second cold referee read
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fd6-f528-72be-9d2f-750775851257
+:ADDED: [2026-11-27 Fri 18:48]
+:END:
+
+Allowed paths: =papers/transformation-group-rigidity/=, =notes/C1287/=.
+Gate: Clean =make distclean && make check= on revised Paper III-A + fresh-context
+=gpt-6-astra= cold referee report in =notes/C1287/2026-11-27-cold-referee-report-3a-v2.md=.
+
+* DONE Revise Paper III-A addressing all C1285 referee catches and run second cold referee read
+:PROPERTIES:
+:ID: org:01a21fd6-f528-72be-9d2f-750666b57f1e
+:ADDED: [2026-11-27 Fri 18:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 18:56] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Revised Paper III-A committed (=a1b53d370=, 12pp, 0 warnings, green
+=make check=). Cold referee report #2 archived in
+=notes/C1287/2026-11-27-cold-referee-report-3a-v2.md=.
+
+- *Verdict upgraded:* Reject $\to$ *Major Revision*!
+- *Passed cleanly with zero errors:* =lem:phase=, =thm:schreier=, =thm:unlabeled=,
+  =thm:outlier= (i)--(ii), and all 10 verification-script graph constructions.
+- *5 crisp remaining items to reach Accept:* (a) lift edges $(B', \tilde B')$ of $\cF'(B',r)$
+  directly via $\pi_s$-edges rather than quotient graph $\cG_1/G$; (b) require common-extension
+  graph to have at least one edge; (c) soften spherical necessity wording (since $S^2$ fails
+  both (T0) and diagonal invariance); (d) explicit elementary-cycle proof + $f=1$ / 4-cycle
+  bound in =prop:unrestricted=; (e) frame affine Table 1 rows as conditional.
