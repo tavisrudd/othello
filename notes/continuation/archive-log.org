@@ -34,6 +34,7 @@
 - [2026-11-27 Fri 15:57] [[file:../C1274/index.org][C1274]] — Removed transitivity and stabilizer-generation from C1272 (freeness on f-frames suffices; SO(3) on S^2, unrestricted Isom+(R^2), verified non-transitive C_3 on 6 pts |Aut|=1440)
 - [2026-11-27 Fri 16:13] [[file:../C1275/index.org][C1275]] — Computed Aut(D_n)=C_2 for n=5,6,7 and Aut(D_n^tour)=2*2^4 (n=6), 2*2^3 (n=7); proved Harary set-reconstruction twin link, {E_n,K_n} min-deg uniqueness, and dist=n-alpha(G)
 - [2026-11-27 Fri 16:24] [[file:../C1276/index.org][C1276]] — Folded q=n Schreier-graph rigidity (all prime powers n>=7) into Paper II (c0a5fcb76), added G8(F_8) cert, synced and verified mirror (cf2cf65)
+- [2026-11-27 Fri 17:25] [[file:../C1277/index.org][C1277]] — Drafted Paper III (12 pages, 0 warnings) with deterministic verification bundle (SHA-256 256efecd...)
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

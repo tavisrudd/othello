@@ -2,13 +2,21 @@
 :PROPERTIES:
 :CARD_ID:  C1277
 :LANE:     continuation
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User request 2026-11-27
 :CREATED_BY: human:tavis
 :USER: tavis
 :ID: org:01a21f50-9d3c-706d-a8ed-2ad4ff5e81ac
 :ADDED: [2026-11-27 Fri 16:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 17:19]
+  Note: Drafting Paper III: Universal Combinatorial Rigidity of Transformation-Group Configuration Spaces
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 17:25]
+  Note: Drafted Paper III (12 pages, 0 warnings) with deterministic verification bundle (SHA-256 256efecd...)
+  User: tavis
 :END:
 #+title: C1277 — Draft Paper III: Universal Combinatorial Rigidity of Transformation-Group Configuration Spaces (C1267-C1274)
 #+date: 2026-11-27
@@ -28,17 +36,19 @@ Draft Paper III: Universal Combinatorial Rigidity of Transformation-Group Config
 :ADDED: [2026-11-27 Fri 16:21]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Allowed paths: =papers/transformation-group-rigidity/=, =notes/C1277/=.
+Gate: Complete first draft of Paper III (=papers/transformation-group-rigidity/transformation_group_rigidity.tex=), deterministic verification bundle (=verification/verify_paper3_census.py= + =.json= + =SHA256SUMS=), clean =make distclean && make all warnings= (0 warnings, 0 undefined refs, 0 material overfull hboxes).
 
-* TODO Draft Paper III: Universal Combinatorial Rigidity of Transformation-Group Configuration Spaces (C1267-C1274)
+* DONE Draft Paper III: Universal Combinatorial Rigidity of Transformation-Group Configuration Spaces (C1267-C1274)
 :PROPERTIES:
 :ID: org:01a21f50-9d3c-706d-a8ed-2ad1854418df
 :ADDED: [2026-11-27 Fri 16:21]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 17:25] \\
+  User: tavis
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Completed first full draft of Paper III (=papers/transformation-group-rigidity/transformation_group_rigidity.tex=, 12 pages) unifying `C1267`--`C1274` with concluding remarks on `C1275`/`C1278`.
+- Deterministic verification bundle (=verification/verify_paper3_census.py= + =.json=, SHA-256 =256efecdfffa115309521f5c691de5df6033f90f7860b0c6404ed1447ee829cb=): =--check= and =sha256sum -c SHA256SUMS= PASS.
+- Clean PDF build: =make distclean && make all warnings= PASS (12 pages, 0 warnings, 0 undefined refs).
