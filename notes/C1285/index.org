@@ -1,0 +1,65 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1285
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 4 then 2
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fc7-f278-73bd-90e9-380061ed2732
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 18:32]
+  Note: Running fresh-context gpt-6-astra cold referee read on split Paper III-A
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 18:37]
+  Note: Cold referee report on Paper III-A archived (caught real S^2 coordinatewise antipodal counterexample + Step 4 compatibility gap)
+  User: tavis
+:END:
+#+title: C1285 — Cold referee read (gpt-6-astra) on split Paper III-A (transformation-group-rigidity)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fc7-f278-73bd-90e9-37ffe73cd4ef
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+
+Cold referee read (gpt-6-astra) on split Paper III-A (transformation-group-rigidity)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fc7-f278-73bd-90e9-37fe841c7d0c
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+
+Allowed paths: =notes/C1285/=.
+Gate: Fresh-context =gpt-6-astra= journal-style referee report on split Paper III-A
+(=papers/transformation-group-rigidity/transformation_group_rigidity.tex= and
+=verification/verify_paper3a_census.py=).
+
+* DONE Cold referee read (gpt-6-astra) on split Paper III-A (transformation-group-rigidity)
+:PROPERTIES:
+:ID: org:01a21fc7-f277-7515-a003-5533fdaaa5b0
+:ADDED: [2026-11-27 Fri 18:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 18:37] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Full report in =notes/C1285/2026-11-27-cold-referee-report-3a.md=.
+Verdict: *Reject in present form* (7 major comments, 10 minor comments).
+
+- Passed cleanly: =thm:schreier= (add $n \ge 2$), =thm:unlabeled=, =thm:outlier= (i)--(ii)
+  (add distinctness of indexed $r$-fibres + target hypotheses).
+- Genuine counterexample caught: on $(S^2, \SO(3))$ (non-antipodal) and $(S^2, \OO(3))$
+  (non-great-circle), independent sign flips $T_\varepsilon(p_1,\dots,p_n)=(\varepsilon_1 p_1,\dots,\varepsilon_n p_n)$
+  give $C_2^n \rtimes S_n$ and $(C_2^n/\langle-1\rangle) \rtimes S_n$ because the missing-pair
+  graph has $K_{2,2}$ components (so (T2) fails on $S^2$)! Also $\Aut_{\mathrm{gc}}(S^2) \supsetneq \OO(3)$.
+- Remaining proof gap: =thm:universal= Step 4 (frame-coordinate consistency + bijectivity
+  between shifted base-slot constructions) + Table 1 parameter ranges / proofs + abstract
+  $\Gamma^{(2)}_5(G,G)$ $|G| \ge 7$ vs $|G| > 65$ slice bound + Remark 2.2 normalizer collapse.

@@ -41,6 +41,7 @@
 - [2026-11-27 Fri 17:58] [[file:../C1283/index.org][C1283]] — Second gpt-6-astra cold referee report archived in notes/C1283/2026-11-27-cold-referee-report-2.md
 - [2026-11-27 Fri 18:27] [[file:../C1284/index.org][C1284]] — Split Paper III into Paper III-A (10pp, clean make check) and Paper III-B (10pp, clean make check), fixing all C1283 referee catches
 - [2026-11-27 Fri 18:37] [[file:../C1278/index.org][C1278]] — Closed with proved M(m)=O_p(2^m/m^p), sharp 3/4 global asymmetric-fibre recovery, metric descent, star fixation, and Harary/anchoring boundary
+- [2026-11-27 Fri 18:37] [[file:../C1285/index.org][C1285]] — Cold referee report on Paper III-A archived (caught real S^2 coordinatewise antipodal counterexample + Step 4 compatibility gap)
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation
