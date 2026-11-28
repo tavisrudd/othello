@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1290
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 1 after C1288 Major Revision
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fe5-15c3-73ee-bc1f-fca171094fd1
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 19:05]
+  Note: Applying final Paper III-B fixes (hyperplane transversal bound, affine forbidden-pair lemma, d-param stabilizer, appendix trust boundary) and running referee read #3
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 19:14]
+  Note: Cold referee read #3 on Paper III-B archived (Major Revision; 4 surgical fixes left to reach Accept)
+  User: tavis
+:END:
+#+title: C1290 — Final revision + cold referee read #3 on Paper III-B (targeting Accept)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fe5-15c3-73ee-bc1f-fca00bb4b51b
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+
+Final revision + cold referee read #3 on Paper III-B (targeting Accept)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fe5-15c3-73ee-bc1f-fc9f310bc6c8
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+
+Allowed paths: =papers/higher-dim-projective-rigidity/=, =notes/C1290/=.
+Gate: Clean =make distclean && make check= + fresh-context =gpt-6-astra= cold referee
+report #3 in =notes/C1290/2026-11-27-cold-referee-report-3b-v3.md=.
+
+* DONE Final revision + cold referee read #3 on Paper III-B (targeting Accept)
+:PROPERTIES:
+:ID: org:01a21fe5-15c3-73ee-bc1f-fc9e7782becc
+:ADDED: [2026-11-27 Fri 19:03]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 19:14] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Verdict: *Major Revision* (zero counterexamples; =thm:Hd=,
+=cor:fo-crossdim=, =prop:qi-9clique=, =prop:x36-gale=, =lem:punctured-web=, =prop:division=
+all verified clean). Four surgical fixes left to reach Accept: (A) degree-$\le 2$ hypersurface
+bound ($2(d+4)M$) across Cremona chart changes in critical $n=d+4$ class recovery; (B) use
+exact SymPy division in =np2= (no Python =1/1=1.0= float); (C) remove spurious $c \ne -1$
+exclusion in =lem:aff-pencils=; (D) compute and assert the 31-component histogram in
+=verify_affine()=. Full report in =notes/C1290/2026-11-27-cold-referee-report-3b-v3.md=.
