@@ -1,0 +1,71 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1284
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   C1283 referee recommendation and user choice 3
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fba-559c-701a-9809-0085621fb7ab
+:ADDED: [2026-11-27 Fri 18:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 18:17]
+  Note: Splitting Paper III into Paper III-A (transformation-group + outlier rigidity) and Paper III-B (higher-dim projective/affine/MDS rigidity)
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 18:27]
+  Note: Split Paper III into Paper III-A (10pp, clean make check) and Paper III-B (10pp, clean make check), fixing all C1283 referee catches
+  User: tavis
+:END:
+#+title: C1284 — Split Paper III into Paper III-A (transformation-group + outlier rigidity) and Paper III-B (higher-dim projective/affine/MDS rigidity), fixing all C1283 referee catches
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fba-559c-701a-9809-0084237f532a
+:ADDED: [2026-11-27 Fri 18:17]
+:END:
+
+Split Paper III into Paper III-A (transformation-group + outlier rigidity) and Paper III-B (higher-dim projective/affine/MDS rigidity), fixing all C1283 referee catches
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fba-559c-701a-9809-0083ddd79153
+:ADDED: [2026-11-27 Fri 18:17]
+:END:
+
+Allowed paths: =papers/transformation-group-rigidity/=,
+=papers/higher-dim-projective-rigidity/=, =notes/C1284/=.
+Gate: Clean =make distclean && make check= (0 LaTeX warnings + deterministic verification
+bundle check + SHA256SUMS) on both Paper III-A and Paper III-B.
+
+* DONE Split Paper III into Paper III-A (transformation-group + outlier rigidity) and Paper III-B (higher-dim projective/affine/MDS rigidity), fixing all C1283 referee catches
+:PROPERTIES:
+:ID: org:01a21fba-559c-701a-9809-00827cd7c8fc
+:ADDED: [2026-11-27 Fri 18:17]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 18:27] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27:
+- *Paper III-A* (=papers/transformation-group-rigidity/=): focused on free $f$-frame phase
+  transition, universal gluing (fixed extension property, cycle frame-preservation for all
+  $f \ge 1, n \ge f+4$, nonadjacent overlap + frame-value consistency), corrected Table 1
+  ($S^2$ $\Aut_{\mathrm{antip}}/\Aut_{\mathrm{gc}}$, $|G| \ge 7$), Schreier $\mu(G) \ge 8$
+  (commuting direct product + $\mu(\{1\})=\infty$), unlabeled fibre recovery (summation +
+  injectivity), and $r$-outlier consistency rigidity (=C1280=) with =nauty= verification
+  (=verify_paper3a_census.json=, SHA-256 =adc75b31db254243ba9603f64e6ce5a0e8939e2be32de179a33e6ab6b1636afa=).
+- *Paper III-B* (=papers/higher-dim-projective-rigidity/=): focused on $B^{(d)}(F)$ and
+  $X(d+1,n)(F)$ $k = n - d - 2$ collapse (fixed Step 2 clique bound $M\binom{d+2}{d}$,
+  zero-genericity Step 3 support proof + $d=4$ star-vs-top, explicit $k=n-d-2$ / $n=d+5$ /
+  $n=d+4$ class recovery and component-supported negative-threshold automorphism), affine
+  $A(d,n)(F)$ (proved punctured multiplicative $3$-web lemma =lem:punctured-web= directly,
+  handling $d=2,3$ and char 2), $\Q(i)$ $9$-clique (explicit maximality across $a_1$ and
+  $b_1$), Gale-duality conic-arc + $B^{(3)}(\F_{8,9})$ verification
+  (=verify_paper3b_census.json=, SHA-256 =ac5dceae2b5293409b1bafc21d673a36c83173e565f49d255998fb5be46ecb01=),
+  and non-commutative division rings (normalized affine coords on $\PP^1(D)$ + direct
+  punctured-domain proof of framed $d \ge 2$ rigidity).

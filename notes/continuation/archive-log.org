@@ -39,6 +39,7 @@
 - [2026-11-27 Fri 17:51] [[file:../C1282/index.org][C1282]] — Resolved all 9 major + 8 minor C1281 referee catches, aligned verify_paper3_census.py (SHA-256 9d2d6dd7...), clean PDF rebuild PASS
 - [2026-11-27 Fri 17:55] [[file:../C1280/index.org][C1280]] — Proved exact r-outlier consistency rigidity Aut(Gamma^(r)_n) = Aut(Gamma^(1)_n) for all r>=1, n>=max(f+2r,f+4) and verified r=2 on C_7, D_4, Q_8 via nauty
 - [2026-11-27 Fri 17:58] [[file:../C1283/index.org][C1283]] — Second gpt-6-astra cold referee report archived in notes/C1283/2026-11-27-cold-referee-report-2.md
+- [2026-11-27 Fri 18:27] [[file:../C1284/index.org][C1284]] — Split Paper III into Paper III-A (10pp, clean make check) and Paper III-B (10pp, clean make check), fixing all C1283 referee catches
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

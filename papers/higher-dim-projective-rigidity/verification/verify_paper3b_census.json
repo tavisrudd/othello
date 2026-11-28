@@ -44,52 +44,28 @@
    "vertices": 3360
   }
  },
- "f1_groups": [
-  {
-   "aut": 720,
-   "expected": 720,
-   "group": "S_3",
-   "order": 6,
-   "vertices": 120
-  },
-  {
-   "aut": 720,
-   "expected": 720,
-   "group": "C_7",
-   "order": 7,
-   "vertices": 360
-  },
-  {
-   "aut": 960,
-   "expected": 960,
-   "group": "D_4",
-   "order": 8,
-   "vertices": 840
-  },
-  {
-   "aut": 2880,
-   "expected": 2880,
-   "group": "Q_8",
-   "order": 8,
-   "vertices": 840
-  }
- ],
  "projective_d2_d3": {
-  "H3": {
+  "B3_H3": {
    "F_8": {
     "U_size": 120,
     "X47_fibre_sizes": [
      10
     ],
+    "aut_B3": 360,
     "aut_H3": 360,
     "cross_pencil_disjoint": 180
    },
    "F_9": {
     "U_size": 210,
+    "X47_fibre_hist": {
+     "28": 180,
+     "36": 30
+    },
     "X47_fibre_sizes": [
      28,
      36
     ],
+    "aut_B3": 240,
     "aut_H3": 240,
     "cross_pencil_disjoint": 210
    }
@@ -99,6 +75,7 @@
     "fibre_size": 7,
     "gale_fibres_preserved": 0,
     "gale_fixed": 60,
+    "gale_fixed_equals_conic": true,
     "gale_preserves": true,
     "k_auts": {
      "2": 48,
@@ -113,6 +90,7 @@
     "fibre_size": 13,
     "gale_fibres_preserved": 0,
     "gale_fixed": 120,
+    "gale_fixed_equals_conic": true,
     "gale_preserves": false,
     "k_auts": {
      "2": 288,
@@ -127,6 +105,7 @@
     "fibre_size": 21,
     "gale_fibres_preserved": 0,
     "gale_fixed": 210,
+    "gale_fixed_equals_conic": true,
     "gale_preserves": false,
     "k_auts": {
      "2": 96,
@@ -246,30 +225,5 @@
   "p1_conj_normalizes_pgl2": true,
   "p2_conj_breaks_collinearity": true
  },
- "schema": "transformation-group-rigidity/1",
- "unlabeled_and_nontransitive": {
-  "nontransitive_C3_6pts": {
-   "aut": 1440,
-   "expected": 1440,
-   "vertices": 240
-  },
-  "unlabeled": [
-   {
-    "aut": 12,
-    "edges": 1788,
-    "m": 13,
-    "n": 5,
-    "name": "C_13",
-    "vertices": 99
-   },
-   {
-    "aut": 1,
-    "edges": 873,
-    "m": 17,
-    "n": 6,
-    "name": "AGL(1,17)",
-    "vertices": 49
-   }
-  ]
- }
+ "schema": "higher-dim-projective-rigidity/1"
 }

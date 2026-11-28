@@ -16,7 +16,7 @@ $(PDF): $(TEX)
 
 verify:
 	cd verification && sha256sum -c SHA256SUMS
-	cd verification && $(PYTHON) verify_paper3_census.py --check verify_paper3_census.json
+	cd verification && $(PYTHON) verify_paper3a_census.py --check verify_paper3a_census.json
 
 warnings: $(PDF)
 	@if grep -En 'LaTeX Warning|Package .* Warning|undefined references|Citation .* undefined' transformation_group_rigidity.log; then \

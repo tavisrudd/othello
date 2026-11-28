@@ -1,0 +1,102 @@
+{
+ "f1_r1_groups": [
+  {
+   "aut": 720,
+   "edges": 300,
+   "expected": 720,
+   "group": "S_3",
+   "n": 5,
+   "order": 6,
+   "r": 1,
+   "vertices": 120
+  },
+  {
+   "aut": 720,
+   "edges": 1800,
+   "expected": 720,
+   "group": "C_7",
+   "n": 5,
+   "order": 7,
+   "r": 1,
+   "vertices": 360
+  },
+  {
+   "aut": 960,
+   "edges": 6300,
+   "expected": 960,
+   "group": "D_4",
+   "n": 5,
+   "order": 8,
+   "r": 1,
+   "vertices": 840
+  },
+  {
+   "aut": 2880,
+   "edges": 6300,
+   "expected": 2880,
+   "group": "Q_8",
+   "n": 5,
+   "order": 8,
+   "r": 1,
+   "vertices": 840
+  }
+ ],
+ "f1_r2_groups": [
+  {
+   "aut": 720,
+   "edges": 14400,
+   "expected": 720,
+   "group": "C_7",
+   "n": 5,
+   "order": 7,
+   "r": 2,
+   "vertices": 360
+  },
+  {
+   "aut": 960,
+   "edges": 60900,
+   "expected": 960,
+   "group": "D_4",
+   "n": 5,
+   "order": 8,
+   "r": 2,
+   "vertices": 840
+  },
+  {
+   "aut": 2880,
+   "edges": 60900,
+   "expected": 2880,
+   "group": "Q_8",
+   "n": 5,
+   "order": 8,
+   "r": 2,
+   "vertices": 840
+  }
+ ],
+ "schema": "transformation-group-rigidity/2",
+ "unlabeled_and_nontransitive": {
+  "nontransitive_C3_6pts": {
+   "aut": 1440,
+   "expected": 1440,
+   "vertices": 240
+  },
+  "unlabeled": [
+   {
+    "aut": 12,
+    "edges": 1788,
+    "m": 13,
+    "n": 5,
+    "name": "C_13",
+    "vertices": 99
+   },
+   {
+    "aut": 1,
+    "edges": 873,
+    "m": 17,
+    "n": 6,
+    "name": "AGL(1,17)",
+    "vertices": 49
+   }
+  ]
+ }
+}
