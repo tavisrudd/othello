@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1281
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f8f-1e77-73d2-a532-14c9047bd9d2
+:ADDED: [2026-11-27 Fri 17:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 17:30]
+  Note: Running fresh-context gpt-6-astra cold referee read on Paper III
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 17:35]
+  Note: Paper III cold referee read complete (Reject; 9 concrete catches; Paper II Prop 5.3 hexagon-wording hotfixed)
+  User: tavis
+:END:
+#+title: C1281 — Cold referee read (gpt-6-astra) on Paper III (transformation-group-rigidity)
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f8f-1e77-73d2-a532-14c8344e97a5
+:ADDED: [2026-11-27 Fri 17:30]
+:END:
+
+Cold referee read (gpt-6-astra) on Paper III (transformation-group-rigidity)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f8f-1e77-73d2-a532-14c72ebee2b3
+:ADDED: [2026-11-27 Fri 17:30]
+:END:
+
+Allowed paths: =notes/C1281/=.
+Gate: Fresh-context =gpt-6-astra= journal-style cold referee report saved to =notes/C1281/2026-11-27-cold-referee-report.md=.
+
+* DONE Cold referee read (gpt-6-astra) on Paper III (transformation-group-rigidity)
+:PROPERTIES:
+:ID: org:01a21f8f-1e77-73d2-a532-14c6e0e19d64
+:ADDED: [2026-11-27 Fri 17:30]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 17:35] \\
+  User: tavis
+:END:
+
+Completed fresh-context =gpt-6-astra= cold referee read (=notes/C1281/2026-11-27-cold-referee-report.md=).
+Recommendation: Reject in present form; surfaced 9 concrete major catches including:
+- 3.4: alternating $6$-cycle `i,j,i,j,i,j` has *alternating* (distance-$2$) edges of same colour, not *opposite* edges (also affects Paper II Prop 5.3 — hotfix immediately!).
+- 3.1: support exhaustion needed in Thm 1.1 ($X = Y \sqcup \{a,b\}$ counterexample).
+- 3.6: Step 2 of Thm 4.1 ($H_1 \cap H_2 \subset F_0$ does not require pencil centres in $F_0$; bound external degree by $M \binom{d+2}{d}$ instead).
+- 3.9: $\mathrm{O}(3)$ on $S^2$ has $f = 3$, not $f = 2$ (reflection fixes a pair).
+- 3.11: align `verify_paper3_census.py` with all advertised checks.
