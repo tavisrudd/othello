@@ -1,0 +1,67 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1288
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 1->2 after C1286
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21fd7-ac00-766f-9533-9dcd775d2065
+:ADDED: [2026-11-27 Fri 18:49]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 18:49]
+  Note: Revising Paper III-B to fix all C1286 referee catches and re-refereeing
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 19:02]
+  Note: Paper III-B upgraded Reject -> Major Revision (thm:Hd, cor:fo-crossdim, prop:qi-9clique, prop:x36-gale, lem:punctured-web, prop:division all clean; 4 routine fixes left)
+  User: tavis
+:END:
+#+title: C1288 — Revise Paper III-B addressing all C1286 referee catches and run second cold referee read
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21fd7-ac00-766f-9533-9dcc86f4733e
+:ADDED: [2026-11-27 Fri 18:49]
+:END:
+
+Revise Paper III-B addressing all C1286 referee catches and run second cold referee read
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21fd7-ac00-766f-9533-9dcb83145e2a
+:ADDED: [2026-11-27 Fri 18:49]
+:END:
+
+Allowed paths: =papers/higher-dim-projective-rigidity/=, =notes/C1288/=.
+Gate: Clean =make distclean && make check= on revised Paper III-B + fresh-context
+=gpt-6-astra= cold referee report in =notes/C1288/2026-11-27-cold-referee-report-3b-v2.md=.
+
+* DONE Revise Paper III-B addressing all C1286 referee catches and run second cold referee read
+:PROPERTIES:
+:ID: org:01a21fd7-abff-7208-993a-46ef5cdfa6c2
+:ADDED: [2026-11-27 Fri 18:49]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 19:02] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Revised Paper III-B committed (=612d72311=, 11pp, 0 warnings, green
+=make check=). Cold referee report #2 archived in
+=notes/C1288/2026-11-27-cold-referee-report-3b-v2.md=.
+
+- *Verdict upgraded:* Reject $\to$ *Major Revision*!
+- *Passed cleanly with zero errors:* =thm:Hd= (all 4 steps, zero char-2 defects),
+  =cor:fo-crossdim=, =prop:qi-9clique= (40-case maximality + finite maxima $7,8,9$),
+  =prop:x36-gale= (Gale + 60 conic points + Baer-subline $\{28,36\}$ split),
+  =lem:punctured-web=, and =prop:division=.
+- *4 routine remaining items to reach Accept:* (a) fix hyperplane vs codim-2 typo in the
+  common-transversal lower bound; (b) add short self-contained affine forbidden-pair lemma
+  with $d+2$ removed hyperplanes ($M(d+2)$) + $d=3$ triangle-vs-star + $b'\ne 0$; (c) fix
+  affine stabilizer description ($d$-parameter group $(x'+x_d v, a x_d)$ still uniquely pinned
+  by 1 point); (d) clarify exact-integer bound $\le 15{,}120$ applies to rigid tabulated
+  orders (excluding disconnected subthreshold $G^{\mathrm{aff}}_{2,6,2}(\F_7)$).
