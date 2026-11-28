@@ -85,32 +85,36 @@ and its unlabeled quotient $\overline{\Gamma}_n(X,G):=\Gamma_n(X,G)/S_n$.
 
 We prove a universal normalizer-quotient rigidity theorem requiring only
 freeness on $f$-frames (neither transitivity nor geometric structure): for
-every $n\ge f+4$ under mild thickness and connectivity hypotheses,
-$\Aut(\Gamma_n(X,G))\cong S_n\times(N_{\Aut(\cC)}(G)/G)$, while on the
-unlabeled quotient the $S_n$ factor vanishes to give
-$\Aut(\overline{\Gamma}_n(X,G))\cong N_{\Aut(\cC)}(G)/G$. At the finite
+every $n\ge f+4$ under explicit support-exhaustion, thickness, and
+cycle-overlap hypotheses,
+$\Aut(\Gamma_n(X,G))\cong S_n\times(N_{\Aut(\cC)}(G)/G)$. At the finite
 size-$2$-fibre boundary $|X|=n+1$, the same mechanism yields a universal
 star-transposition Schreier rigidity theorem for every permutation group
-$G\le S_{n+1}$ of minimal degree $\mu(G)\ge 8$. Immediate corollaries include a
-canonical, gadget-free Frucht functor $G\mapsto\overline{\Gamma}_5(G,G)$
-embedding groups into simple graphs, pure $S_n$ (and unlabeled asymmetric
-$\{1\}$) rigidity for Euclidean similarity, hyperbolic, and conformal
-point-cloud spaces, $S_n\times\R_{>0}$ rigidity for Euclidean rigid motions, and
-$S_n\times C_2$ rigidity for spherical rotations $\SO(3)$ on $S^2$.
+$G\le S_{n+1}$ of minimal degree $\mu(G)\ge 8$. On the unlabeled quotient
+$\overline{\Gamma}_n(X,G)$, we prove a constant upper bound on non-fibre
+cliques that recovers the fibre-inclusion poset canonically, and report finite
+computations exhibiting asymmetric unlabeled graphs ($\Aut=\{1\}$). Immediate
+corollaries include complete isomorphism recovery of arbitrary groups
+($f=1$, $\Aut(\Gamma_5(G,G))\cong S_5\times\Aut(G)$), pure $S_n$ rigidity for
+Euclidean similarity, hyperbolic, and conformal point-cloud spaces,
+$S_n\times\R_{>0}$ rigidity for Euclidean rigid motions, and $S_n\times C_2$
+rigidity for spherical rotations $\SO(3)$ on non-antipodal configurations in
+$S^2$.
 
 Specializing to projective and affine spaces in dimension $d\ge 2$ reveals a
 sharp $k$-of-$n$ threshold collapse invisible at $d=1$: on the
-Gelfand--MacPherson space $X(d+1,n)(F)$ (ordered $[n,d+1,n-d]_F$ MDS codes
-under puncturing), semilinear rigidity drops from $k=n-1$ ($d=1$) to
-$k=n-d-2$ ($d\ge 2$) via an $M$-undominated maximal-biclique recovery of
-hyperplane pencils, while on affine space $A(d,n)(F)$ it drops to $k=n-d-1$
-via the hyperplane-at-infinity puncture. For the critical Gale self-dual
-$6$-web $X(3,6)(F)$, we construct an explicit maximal $9$-clique over $\Q(i)$
-with bad primes $\{2,5\}$ and exhibit a finite-field Gale-duality resolution at
-$q=7$ where point deletion and point projection coincide. Finally, we resolve
-the non-commutative division-ring case by exhibiting an $\Inn(D)$ unique-edge
-obstruction at all $n\ge 6$ and a sharp $d=1$ versus $d\ge 2$ anti-automorphism
-split, and we record an inductive duality for Kelly--Ulam deck-overlap graphs.
+Gelfand--MacPherson space $X(d+1,n)(F)$ (equivalence classes of ordered
+$[n,d+1,n-d]_F$ MDS linear codes under column scaling and puncturing),
+semilinear rigidity drops from $k=n-1$ ($d=1$) to $k=n-d-2$ ($d\ge 2$) via an
+$M$-undominated maximal-biclique recovery of hyperplane pencils, while on
+affine space $A(d,n)(F)$ it drops to $k=n-d-1$ via the hyperplane-at-infinity
+puncture. For the critical Gale self-dual $6$-web $X(3,6)(F)$, we construct an
+explicit maximal $9$-clique over $\Q(i)$ with bad primes $\{2,5\}$ and exhibit
+a finite-field Gale-duality resolution at $q=7$ where point deletion and point
+projection coincide. Finally, we exhibit an $\Inn(D)$ unique-edge obstruction
+over non-commutative division rings $D$ at all $n\ge 6$ together with a sharp
+$d=1$ versus $d\ge 2$ anti-automorphism split, and we record a fibre-intersection
+duality for Kelly--Ulam deck-overlap graphs.
 \end{abstract}
 
 \noindent\textbf{Keywords.} configuration spaces; transformation groups;
@@ -169,30 +173,39 @@ preserving $\cC_n(X)$ (so $\Aut(\cC)=\Sym(X)$ when $\cC_n(X)=\Conf_n(X)$).
 For a base $f$-frame $B=(b_1,\dots,b_f)\in\cC_f(X)$, set
 $U_B:=\{x\in X : (B,x)\in\cC_{f+1}(X)\}$. We say that $(X,G,\cC_n)$ is
 \emph{thick and connected} if:
-\begin{enumerate}[label=(T\arabic*),itemsep=2pt]
-  \item every fibre of $\Gamma_n(X,G)$ has size at least $3$, and every pair of
-    parallel fibres linked by a transversal shares at least $2$ common
-    transversals;
-  \item for each $B\in\cC_f(X)$ and $i\in\{f+1,\dots,n\}$, the $(n-f-1)$-class
-    slice $\{x_i=c\}$ inside the $B$-fixed component
-    $\cM_n(B):=\{(B,x_{f+1},\dots,x_n)\in\cC_n(X)\}$ is connected, and the
-    diagonal $x_i=x_j$ in $U_B\times U_B$ is uniquely recoverable from the
-    missing-pair bipartite graph on $U_i\sqcup U_j$;
-  \item the $1$-point-change graph on $\cC_f(X)$ (joining $B,\tilde B$ that
-    differ in one coordinate and share a common extension in $\cC_n(X)$) is
-    connected.
+\begin{enumerate}[label=(T\arabic*),start=0,itemsep=2pt]
+  \item \emph{Support exhaustion:} every $x\in X$ occurs as a coordinate of at
+    least one configuration in $\cC_n(X)$;
+  \item \emph{Fibre and class connectivity:} every fibre of $\Gamma_n(X,G)$ has
+    size at least $3$, and for each $i\in\{1,\dots,n\}$ the graph on
+    $\pi_i$-fibres joining two disjoint fibres when they share at least $2$
+    common transversals is connected;
+  \item \emph{Slice and diagonal recovery:} for each $B\in\cC_f(X)$, the
+    $B$-fixed component $\cM_n(B):=\{(B,x_{f+1},\dots,x_n)\in\cC_n(X)\}$ is
+    connected in $\Gamma_{n,\{f+1,\dots,n\}}(X,G)$, each $(n-f-1)$-class slice
+    $\{x_i=c\}$ is connected, and for distinct $i,j\in\{f+1,\dots,n\}$ the
+    diagonal $x_i=x_j$ is canonically determined by the missing-pair bipartite
+    graph on $U_i\sqcup U_j$;
+  \item \emph{Overlap and cycle compatibility:} the $1$-point-change graph on
+    $\cC_f(X)$ (joining $B,\tilde B$ differing in one coordinate such that
+    the common-extension graph on $U_B\cap U_{\tilde B}$ is connected and
+    nonempty) is connected, and its fundamental group is generated by cycles
+    $B_0\to B_1\to\dots\to B_\ell=B_0$ for which $\bigcap_{t=0}^\ell U_{B_t}$
+    contains an $f$-frame in $\cC_f(X)$.
 \end{enumerate}
-Conditions (T1)--(T3) hold automatically whenever $\cC_n(X)=\Conf_n(X)$ and
-$|X|\ge n+1$, as well as for all infinite projective, affine, Euclidean,
-spherical, hyperbolic, and conformal configuration spaces.
+Conditions (T0)--(T3) hold automatically whenever $\cC_n(X)=\Conf_n(X)$ and
+$|X|\ge \max(n+2,2f+2)$, as well as for all infinite projective, affine,
+Euclidean, spherical (non-antipodal/non-coplanar), hyperbolic, and conformal
+configuration spaces.
 
 \begin{theorem}[Universal free $f$-frame rigidity]\label{thm:universal}
 Suppose $G\le\Sym(X)$ acts freely on $\cC_f(X)$ (not necessarily transitively),
-$n\ge f+4$, and $(X,G,\cC_n)$ is thick and connected. Then every graph
-isomorphism $\Phi:\Gamma_n(X,G)\to\Gamma_n(X',G')$ to another thick, connected
-free $f$-frame space is uniquely induced by a permutation $\sigma\in S_n$ and a
-bijection $\varphi:X\to X'$ carrying $\cC_n(X)$ onto $\cC_n(X')$ with
-$\varphi G\varphi^{-1}=G'$. In particular,
+$n\ge f+4$, and $(X,G,\cC_n)$ satisfies (T0)--(T3). Then every graph
+isomorphism $\Phi:\Gamma_n(X,G)\to\Gamma_n(X',G')$ to another free $f$-frame
+space satisfying (T0)--(T3) is induced by a unique permutation $\sigma\in S_n$
+and a bijection $\varphi:X\to X'$, unique up to left multiplication by $G'$,
+carrying $\cC_n(X)$ onto $\cC_n(X')$ with $\varphi G\varphi^{-1}=G'$. In
+particular,
 \[
   \Aut\bigl(\Gamma_n(X,G)\bigr) \;\cong\; S_n\times\bigl(N_{\Aut(\cC)}(G)/G\bigr).
 \]
@@ -212,44 +225,31 @@ alternating $2$-colour hexagons $(s_is_j)^3=\id$, and
 \]
 \end{theorem}
 
-On the unlabeled quotient $\overline{\Gamma}_n(X,G)$, the $S_n$ factor drops
-out completely, producing asymmetric graphs whenever $N_{\Aut(\cC)}(G)=G$:
-
-\begin{theorem}[Unlabeled asymmetric rigidity]\label{thm:unlabeled}
-Under the hypotheses of Theorem~\ref{thm:universal} with $X$ infinite (or
-$|X|$ above the constant non-fibre clique bound
-$C(n,f):=1+2n\binom{n-1}{f}\binom{n}{f}f!$) and assuming the generic asymmetric
-locus ($\Stab_G(P)=\{1\}$) is connected and dense in every fibre,
-\[
-  \Aut\bigl(\overline{\Gamma}_n(X,G)\bigr) \;\cong\; N_{\Aut(\cC)}(G)/G.
-\]
-\end{theorem}
-
 Table~\ref{tab:universal} summarizes ten concrete instantiations of
-Theorems~\ref{thm:universal}--\ref{thm:unlabeled}. Notice that for $f=1$
-(any group $G$ acting on itself by left multiplication), Theorem~\ref{thm:unlabeled}
-yields a canonical, gadget-free functor $G\mapsto\overline{\Gamma}_5(G,G)$ from
-groups to simple graphs with
-$\Iso_{\mathbf{Graph}}(\overline{\Gamma}_5(G,G),\overline{\Gamma}_5(G',G'))\cong\Iso_{\mathbf{Grp}}(G,G')$.
+Theorems~\ref{thm:universal} and~\ref{thm:schreier}. In
+Section~\ref{sec:unlabeled}, we also prove canonical fibre-inclusion recovery
+for the unlabeled quotient $\overline{\Gamma}_n(X,G)$ and report finite
+computations where $\Aut(\overline{\Gamma}_n(X,G))\cong N_{\Aut(\cC)}(G)/G$
+(including $|\Aut|=1$).
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Instantiations of Theorems~\ref{thm:universal}--\ref{thm:unlabeled} across algebraic, finite, and geometric transformation groups ($n\ge f+4$).}
+\caption{Instantiations of Theorem~\ref{thm:universal} across algebraic, finite, and geometric transformation groups ($n\ge f+4$).}
 \label{tab:universal}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.1cm} c >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.9cm} l @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.6cm} c >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.0cm} l @{}}
 \toprule
-Geometry $(X,G)$ & $f$ & $\Aut(\cC)$ & $N_{\Aut(\cC)}(G)/G$ & Unlabeled $\Aut(\overline{\Gamma}_n)$ \\
+Geometry $(X,G)$ & $f$ & $\Aut(\cC)$ & $N_{\Aut(\cC)}(G)/G$ & $\Aut(\Gamma_n(X,G))$ \\
 \midrule
-Any group $(G,G_{\mathrm{left}})$ & $1$ & $\Sym(G)$ & $\Hol(G)/G=\Aut(G)$ & $\Aut(G)$ \\
-$(\PP^1(F),\PGL_2(F))$ & $3$ & $\Sym(\PP^1(F))$ & $\Aut(F)$ & $\Aut(F)$ \\
-$(\PP^d(F),\PGL_{d+1}(F))$ ($d\ge 2$) & $d+2$ & $\PGammaL_{d+1}(F)$ & $\Aut(F)$ & $\Aut(F)$ \\
-$(\Aff^d(F),\AGL_d(F))$ ($d\ge 2$) & $d+1$ & $\AGammaL_d(F)$ & $\Aut(F)$ & $\Aut(F)$ \\
-$(\R^d,\Isom(\R^d))$ ($d\ge 2$) & $d+1$ & $\AGL_d(\R)$ & $\Sim(d)/\Isom=\R_{>0}$ & $\R_{>0}$ \\
-$(\R^d,\Sim(d))$ / $\Sim^+(d)$ & $d+1$ & $\AGL_d(\R)$ & $\{1\}$ / $C_2$ & $\{1\}$ / $C_2$ \\
-$(\R^d,\SL_d(\R)\ltimes\R^d)$ & $d+1$ & $\AGL_d(\R)$ & $\R^\times$ & $\R^\times$ \\
-$(S^2,\SO(3))$ / $\OO(3)$ & $2$ & $\Sym(S^2)$ & $C_2$ / $\{1\}$ & $C_2$ / $\{1\}$ \\
-$(\HH^d,\Isom(\HH^d))$, $(S^d,\PO(d+1,1))$ & $d+1,d+2$ & $\Isom$, $\PO$ & $\{1\}$ & $\{1\}$ \\
-Mathieu $M_{11},M_{12}$ & $4,5$ & $S_{11},S_{12}$ & $\{1\}$ & $\{1\}$ \\
+Any group $(G,G_{\mathrm{left}})$ ($|G|\ge n+2$) & $1$ & $\Sym(G)$ & $\Hol(G)/G=\Aut(G)$ & $S_n\times\Aut(G)$ \\
+$(\PP^1(F),\PGL_2(F))$ & $3$ & $\Sym(\PP^1(F))$ & $\Aut(F)$ & $S_n\times\Aut(F)$ \\
+$(\PP^d(F),\PGL_{d+1}(F))$ ($d\ge 2$) & $d+2$ & $\PGammaL_{d+1}(F)$ & $\Aut(F)$ & $S_n\times\Aut(F)$ \\
+$(\Aff^d(F),\AGL_d(F))$ ($d\ge 2$) & $d+1$ & $\AGammaL_d(F)$ & $\Aut(F)$ & $S_n\times\Aut(F)$ \\
+$(\R^d,\Isom(\R^d))$ ($d\ge 2$) & $d+1$ & $\AGL_d(\R)$ & $\Sim(d)/\Isom=\R_{>0}$ & $S_n\times\R_{>0}$ \\
+$(\R^d,\Sim(d))$ / $\Sim^+(d)$ & $d+1$ & $\AGL_d(\R)$ & $\{1\}$ / $C_2$ & $S_n$ / $S_n\times C_2$ \\
+$(\R^d,\SL_d(\R)\ltimes\R^d)$ & $d+1$ & $\AGL_d(\R)$ & $\R^\times$ & $S_n\times\R^\times$ \\
+$(S^2,\SO(3))$ (non-antipodal) & $2$ & $\Sym(S^2)$ & $\OO(3)/\SO(3)=C_2$ & $S_n\times C_2$ \\
+$(S^2,\OO(3))$ (non-great-circle) & $3$ & $\Sym(S^2)$ & $\{1\}$ & $S_n$ \\
+$(\HH^d,\Isom(\HH^d))$, $(S^d,\PO(d+1,1))$ & $d+1,d+2$ & $\Isom$, $\PO$ & $\{1\}$ & $S_n$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -285,17 +285,15 @@ and let $I\subseteq\{1,\dots,n\}$ have size $k$.
 \end{enumerate}
 \end{theorem}
 
-The proofs of Theorem~\ref{thm:collapse}(i)--(ii) are constructive and
-first-order definable, yielding uniform first-order interpretability of
-$(F,+,\cdot)$ in $G^{(d)}_{n,I}(F)$ and cross-dimension rigidity
+The proof of Theorem~\ref{thm:collapse}(i) also yields cross-dimension rigidity
 (Corollary~\ref{cor:fo-crossdim}). For the critical $d=2,n=6$ Gale self-dual
-$6$-web $X(3,6)(F)$, we also construct an explicit maximal $9$-clique over
-$\Q(i)$ reducing modulo every prime $p\notin\{2,5\}$ with $\sqrt{-1}\in F$
+$6$-web $X(3,6)(F)$, we construct an explicit maximal $9$-clique over $\Q(i)$
+reducing modulo every prime $p\notin\{2,5\}$ with $\sqrt{-1}\in F$
 (Proposition~\ref{prop:qi-9clique}) and explain the $q=7$ Gale-duality
 exception where point deletion coincides with point projection
-(Proposition~\ref{prop:x36-gale}). Finally, Section~\ref{sec:division} resolves
-non-commutative division rings $D$, and Section~\ref{sec:open} connects our
-framework to Kelly--Ulam deck-overlap graphs.
+(Proposition~\ref{prop:x36-gale}). Finally, Section~\ref{sec:division}
+investigates non-commutative division rings $D$, and Section~\ref{sec:open}
+connects our framework to Kelly--Ulam deck-overlap graphs.
 
 \paragraph{Related work.}
 This paper builds on \cite{ContinuationPaper} (rigidity of $G_{5,4}(F)$) and
@@ -382,31 +380,56 @@ bijection $\varphi_B:U_B\to U'_{B'}$ acting coordinatewise:
   \Phi([B,x_1,\dots,x_m]) = [B',\varphi_B(x_1),\dots,\varphi_B(x_m)].
 \]
 
-Now let $\tilde B\in\cC_f(X)$ differ from $B$ in a single coordinate $b_r\to\tilde b_r$
-and share a common extension $(B,x_1,\dots,x_m),(\tilde B,x_1,\dots,x_m)\in\cC_n(X)$.
-These two vertices are joined by a $\pi_r$-edge in $\Gamma_n(X,G)$. Since $\Phi$
-preserves $\pi_r$, their images $[B',\varphi_B(x_1),\dots,\varphi_B(x_m)]$ and
+Now let $\tilde B\in\cC_f(X)$ differ from $B$ in a single coordinate
+$b_r\to\tilde b_r$, with $(B,\tilde B)$ an edge of the $1$-point-change graph
+in (T3). Choose any representative $\tilde B'$ of the image orbit of $\tilde B$.
+For any common extension $(x_1,\dots,x_m)$ of both $B$ and $\tilde B$, the
+vertices $[B,x_1,\dots,x_m]$ and $[\tilde B,x_1,\dots,x_m]$ are joined by a
+$\pi_r$-edge in $\Gamma_n(X,G)$. Because $\Phi$ preserves $\pi_r$, their images
+$[B',\varphi_B(x_1),\dots,\varphi_B(x_m)]$ and
 $[\tilde B',\varphi_{\tilde B}(x_1),\dots,\varphi_{\tilde B}(x_m)]$ are joined
-by a $\pi_r$-edge in $\Gamma_n(X',G')$, so there exists $g'\in G'$ mapping
-$\varphi_B(x_j)\mapsto\varphi_{\tilde B}(x_j)$ for all $j=1,\dots,m$ and fixing
-the $f-1$ shared points of $B'$ and $\tilde B'$. Because $m\ge 4$ and $G'$ acts
-freely on $\cC_f(X')$, $g'$ is uniquely determined by $\varphi_B(x_1)$ and the
-$f-1$ shared frame points, hence independent of $(x_1,\dots,x_m)$. Replacing
-$\tilde B'$ by $(g')^{-1}\tilde B'$ makes $\varphi_{\tilde B}=\varphi_B$ on
+by a $\pi_r$-edge in $\Gamma_n(X',G')$. Hence there exists $g'\in G'$ mapping
+$(\tilde B')_s\mapsto (B')_s$ for all $s\ne r$ and
+$\varphi_{\tilde B}(x_j)\mapsto\varphi_B(x_j)$ for all $j=1,\dots,m$.
+
+Because $(\tilde B'\setminus\{(\tilde B')_r\},\varphi_{\tilde B}(x_1))$ is an
+$f$-frame in $\cC_f(X')$ and $G'$ acts freely on $\cC_f(X')$, this element
+$g'\in G'$ is uniquely determined by $x_1$ alone, and simultaneously satisfies
+$g'(\varphi_{\tilde B}(x_j))=\varphi_B(x_j)$ for every $j=1,\dots,m$. By
+connectedness of the common-extension graph on $U_B\cap U_{\tilde B}$ in (T3),
+$g'$ is independent of the choice of $(x_1,\dots,x_m)$ and satisfies
+$g'\circ\varphi_{\tilde B}=\varphi_B$ on all of $U_B\cap U_{\tilde B}$.
+Replacing $\tilde B'$ by $g'\tilde B'$ aligns $\tilde B'$ with $B'$ on all
+$f-1$ shared coordinates and makes $\varphi_{\tilde B}=\varphi_B$ on
 $U_B\cap U_{\tilde B}$.
 
-By (T3), the $1$-point-change graph on $\cC_f(X)$ is connected, so renormalizing
-along spanning paths glues all $\varphi_B$ into a single well-defined bijection
-$\varphi:X\to X'$ (extending $\varphi(b_r)=b'_r$ on frames) such that
+To verify cycle compatibility, let $B_0\to B_1\to\dots\to B_\ell=B_0$ be any
+generating cycle in (T3) whose common domain $\bigcap_{t=0}^\ell U_{B_t}$
+contains an $f$-frame $F_0\in\cC_f(X)$. Transporting the normalization around
+the cycle returns a representative $g_{\mathrm{cyc}}B'_0$ ($g_{\mathrm{cyc}}\in G'$)
+and map $g_{\mathrm{cyc}}\circ\varphi_{B_0}$ that agrees with $\varphi_{B_0}$
+on $\bigcap_{t=0}^\ell U_{B_t}$, hence fixes the $f$-frame $\varphi_{B_0}(F_0)$.
+By freeness of $G'$ on $\cC_f(X')$, $g_{\mathrm{cyc}}=\id$. Because such cycles
+generate the fundamental group of the connected $1$-point-change graph (T3),
+the aligned maps $\varphi_B$ glue unambiguously into a single bijection
+$\varphi:X\to X'$ (defined on every $x\in X$ by (T0), extending
+$\varphi(b_r)=b'_r$ on frames) such that
 $\Phi([p_1,\dots,p_n])=[\varphi(p_1),\dots,\varphi(p_n)]$ on all of
-$\cM_n(X,G)$. Finally, for any $g\in G$ and $B\in\cC_f(X)$, the equality
+$\cM_n(X,G)$.
+
+Finally, for any $g\in G$ and $B\in\cC_f(X)$, the equality
 $[B,x_1,\dots,x_m]=[g\cdot B,g\cdot x_1,\dots,g\cdot x_m]$ in $\cM_n(X,G)$
 implies $[\varphi(B),\varphi(x_1),\dots]=[\varphi(g\cdot B),\varphi(g\cdot x_1),\dots]$
 in $\cM_n(X',G')$. By freeness of $G'$ on $\cC_f(X')$, there is a unique
-$g'\in G'$ with $\varphi(g\cdot x)=g'\cdot\varphi(x)$ for all $x\in X$. Thus
+$g'\in G'$ with $\varphi(g\cdot x)=g'\cdot\varphi(x)$ for all $x\in U_B$ and
+all $x\in B$, hence for all $x\in X$ by (T0) and connectedness of (T3). Thus
 $\varphi G\varphi^{-1}=G'$, and $\varphi$ carries $\cC_n(X)$ onto $\cC_n(X')$.
-When $(X,G)=(X',G')$, $\varphi\in N_{\Aut(\cC)}(G)$ and the kernel of its
-action on $\cM_n(X,G)$ is precisely $G$, yielding
+Moreover, $\varphi$ is unique up to left multiplication by $G'$ (the sole
+choice being the initial representative $B'_0$ in its $G'$-orbit). When
+$(X,G)=(X',G')$, any $\varphi\in N_{\Aut(\cC)}(G)$ acting trivially on
+$\cM_n(X,G)$ fixes some $B_0$ modulo $g\in G$, so $g^{-1}\varphi$ fixes $B_0$
+and every $x\in U_{B_0}$ by freeness, hence $g^{-1}\varphi=\id_X$ by (T0) and
+(T3). The kernel is therefore precisely $G$, giving
 $\Aut(\Gamma_n(X,G))\cong S_n\times(N_{\Aut(\cC)}(G)/G)$.
 \end{proof}
 
@@ -437,14 +460,19 @@ support size at most $7$ is $\id$; thus $w=\id$ in $S_{n+1}$.
 
 In the star Cayley graph $\mathrm{Cay}(S_{n+1},S)$, the girth is $6$ and the
 only $6$-cycles are the alternating $2$-colour hexagons $(s_is_j)^3=\id$
-($i\ne j$). Therefore $\Sch(G\backslash S_{n+1},S)$ has girth $6$, opposite
-edges of every $6$-cycle have the same colour, and any two adjacent edges lie
-in a unique $6$-cycle. By connectedness, the equivalence relation generated by
-opposite edges of $6$-cycles recovers the $n$-edge-colouring canonically.
-Composing any $\Phi\in\Aut(\Sch(G\backslash S_{n+1},S))$ with an element of
-$S_n$ yields a colour-preserving automorphism of the connected Schreier graph,
-which is uniquely determined by the image of $G$ and corresponds canonically to
-an element of $N_{S_{n+1}}(G)/G$.
+($i\ne j$). Therefore $\Sch(G\backslash S_{n+1},S)$ has girth $6$, alternating
+edges (edges at distance $2$) around every $6$-cycle have the same colour, and
+any two adjacent edges lie in a unique $6$-cycle. At any vertex $v$, the $n$
+incident edges carry $n$ distinct colours, and for any incident edge $e'=vw$ of
+colour $j\ne i$, the unique $6$-cycle containing $e'$ and an edge $e=uv$ of
+colour $i$ uniquely transports colour $i$ from $v$ to $w$. By connectedness of
+$\Sch(G\backslash S_{n+1},S)$, the equivalence relation generated by
+distance-$2$ edges in $6$-cycles has exactly $n$ classes and recovers the
+$n$-edge-colouring canonically. Composing any
+$\Phi\in\Aut(\Sch(G\backslash S_{n+1},S))$ with an element of $S_n$ yields a
+colour-preserving automorphism of the connected Schreier graph, which is
+uniquely determined by the image of $G$ and corresponds canonically to an
+element of $N_{S_{n+1}}(G)/G$.
 \end{proof}
 
 \begin{corollary}[Finite groups and Mathieu groups]\label{cor:schreier-cor}
@@ -462,66 +490,61 @@ an element of $N_{S_{n+1}}(G)/G$.
 \end{enumerate}
 \end{corollary}
 
-\section{Unlabeled asymmetric rigidity and the zero-gadget Frucht functor}
+\section{Unlabeled fibre recovery and finite computations}
 \label{sec:unlabeled}
 
 Unlike the labeled graph $\Gamma_n(X,G)$, the unlabeled quotient
-$\overline{\Gamma}_n(X,G)$ always contains non-fibre triangles: for any
-$(n+1)$-subset $T\subset X$, the $n+1$ orbits $\{[T\setminus\{y\}]:y\in T\}$
-form a \emph{Johnson $(n+1)$-clique}. The key observation is that every
-non-fibre clique has size bounded by a pure constant independent of $|X|$.
+$\overline{\Gamma}_n(X,G)$ contains non-fibre triangles: for any $(n+1)$-subset
+$T\subset X$ whose $n$-subsets are admissible, the at most $n+1$ orbits
+$\{[T\setminus\{y\}]:y\in T\}$ form a \emph{Johnson clique}. Every non-fibre
+clique has size bounded by a pure constant independent of $|X|$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:unlabeled}]
-For any $(n-1)$-subset $S$ (a fibre $L(S):=\{[S\cup\{c\}]:c\in U_S\}$) and any
-vertex $[Q]\notin L(S)$, an element $[S\cup\{c\}]\in L(S)$ is adjacent to $[Q]$
-in $\overline{\Gamma}_n(X,G)$ if and only if $|g(S\cup\{c\})\cap Q|=n-1$ for
-some $g\in G$. Since $[Q]\notin L(S)$, we cannot have $g(S)\subset Q$, so we
-must have $|g(S)\cap Q|=n-2$ and $g(c)\in Q\setminus g(S)$, leaving at most $2$
-choices for $c$ per such $g$. Because $n-2\ge f$ and $G$ acts freely on
-$\cC_f(X)$, each pair of an ordered $f$-subset of $S$ and an ordered $f$-subset
-of $Q$ determines at most one $g\in G$, giving at most
-$\binom{n-1}{f}\binom{n}{f}f!$ such elements $g$. Hence
-$|N([Q])\cap L(S)|\le 2\binom{n-1}{f}\binom{n}{f}f!$.
+\begin{proposition}[Canonical fibre-inclusion recovery on $\overline{\Gamma}_n(X,G)$]\label{prop:unlabeled-fibres}
+Suppose $G\le\Sym(X)$ acts freely on $\cC_f(X)$, $n\ge f+2$, and every fibre
+$L(S):=\{[S\cup\{c\}]:c\in U_S\}$ of $\overline{\Gamma}_n(X,G)$ has size
+strictly greater than
+\[
+  C(n,f) := 1 + 2n\binom{n-1}{f}\binom{n}{f}f!.
+\]
+Then every non-fibre clique of $\overline{\Gamma}_n(X,G)$ has size at most
+$C(n,f)$. Consequently, every automorphism of $\overline{\Gamma}_n(X,G)$
+preserves the fibre family $\{L(S)\}$ and induces an automorphism of the
+inclusion poset $[S]\subset[P]$ between $(n-1)$-sets and $n$-sets modulo $G$.
+\end{proposition}
+\begin{proof}
+For any fibre $L(S)$ ($|S|=n-1$) and any vertex $[Q]\notin L(S)$, an element
+$[S\cup\{c\}]\in L(S)$ is adjacent to $[Q]$ in $\overline{\Gamma}_n(X,G)$ if
+and only if $|g(S\cup\{c\})\cap Q|=n-1$ for some $g\in G$. Since
+$[Q]\notin L(S)$, we cannot have $g(S)\subset Q$, so $|g(S)\cap Q|=n-2$ and
+$g(c)\in Q\setminus g(S)$, leaving at most $2$ choices for $c$ per such $g$.
+Because $n-2\ge f$ and $G$ acts freely on $\cC_f(X)$, each pair of an ordered
+$f$-subset of $S$ and an ordered $f$-subset of $Q$ determines at most one
+$g\in G$, giving at most $\binom{n-1}{f}\binom{n}{f}f!$ such elements $g$.
+Hence $|N([Q])\cap L(S)|\le 2\binom{n-1}{f}\binom{n}{f}f!$.
 
 If $C$ is any non-fibre clique containing $[P]$, then $C$ is covered by the at
 most $n$ fibres $L(P\setminus\{x\})$ ($x\in P$), and each fibre $L(S)$ meets $C$
-in at most $1+2\binom{n-1}{f}\binom{n}{f}f!$ vertices, so
-$|C|\le 1+2n\binom{n-1}{f}\binom{n}{f}f!=C(n,f)$. Meanwhile every fibre $L(S)$
-is infinite (or of size $>C(n,f)$ for large finite $X$). Thus the fibres
-$\{L(S)\}$ are recovered canonically as the maximal cliques of size $>C(n,f)$,
-recovering the exact inclusion relation $[S]\subset[P]$ between $(n-1)$-sets
-and $n$-sets modulo $G$.
-
-Now let $\overline{\Phi}\in\Aut(\overline{\Gamma}_n(X,G))$ and fix a generic
-asymmetric $n$-set $P_0$ ($\Stab_G(P_0)=\{1\}$). Along any generic edge
-$[P]\sim[Q]$ with unique shared fibre $L(S)$ ($P=S\cup\{a\}$, $Q=S\cup\{b\}$),
-the $n-1$ shared points $S$ are canonically identified and $a\mapsto b$.
-Choosing any bijection $\sigma:P_0\to P'_0$ uniquely lifts $\overline{\Phi}$ to
-a label-preserving automorphism $\Phi$ of the labeled cover $\Gamma_n(X,G)$ on
-the generic locus. By Theorem~\ref{thm:universal}, $\Phi$ is induced by a
-unique $\varphi\in N_{\Aut(\cC)}(G)$ modulo $G$. Since $S_n$ acts trivially on
-unordered $n$-sets, $\Aut(\overline{\Gamma}_n(X,G))\cong N_{\Aut(\cC)}(G)/G$.
+in at most $1+2\binom{n-1}{f}\binom{n}{f}f!$ vertices, so $|C|\le C(n,f)$.
+Because every fibre $L(S)$ has size $>C(n,f)$, the fibres are precisely the
+maximal cliques of size $>C(n,f)$, and $[S]\subset[P]$ is recovered as
+$[P]\in L(S)$.
 \end{proof}
 
-\begin{corollary}[Zero-gadget Frucht functor for groups]\label{cor:frucht}
-For every $n\ge 5$ and all groups $G,G'$ (infinite, or finite above the
-non-fibre clique cutoff),
-\[
-  \Iso_{\mathbf{Graph}}\bigl(\overline{\Gamma}_n(G,G),\,\overline{\Gamma}_n(G',G')\bigr)
-  \;\cong\; \Iso_{\mathbf{Grp}}(G,G').
-\]
-In particular, $\Aut(\overline{\Gamma}_n(G,G))\cong\Aut(G)$.
-\end{corollary}
-
 Computationally (Appendix~\ref{sec:verification}), already at small finite
-orders: for $f=1,n=5$, labeled $\Gamma_5(G,G)$ gives exact $|\Aut|=|S_5\times\Aut(G)|$
-for $S_3$ ($720$), $C_7$ ($720$), $D_4$ ($960$), and $Q_8$ ($2880$,
-distinguishing $D_4$ from $Q_8$ despite identical $|V|=840$ and degree);
-unlabeled $\overline{\Gamma}_5(C_{13},C_{13})$ ($|V|=99$) has $|\Aut|=12=|\Aut(C_{13})|$;
-and unlabeled $\overline{\Gamma}_6(\F_{17},\AGL(1,17))$ ($|V|=49$, $|E|=873$)
-has $|\Aut|=1$ (completely asymmetric). For a non-transitive free action,
-$C_3\le S_6$ with two $3$-orbits ($f=1,n=5$, $|V|=240$) gives
-$|\Aut|=1440=|S_5\times(N_{S_6}(C_3)/C_3)|$.
+orders: for $f=1,n=5$, labeled $\Gamma_5(G,G)$ gives exact
+$|\Aut|=|S_5\times\Aut(G)|$ for $S_3$ ($720$), $C_7$ ($720$), $D_4$ ($960$),
+and $Q_8$ ($2880$, distinguishing $D_4$ from $Q_8$ despite identical $|V|=840$
+and degree); unlabeled $\overline{\Gamma}_5(C_{13},C_{13})$ ($|V|=99$) has
+$|\Aut|=12=|\Aut(C_{13})|$; and unlabeled
+$\overline{\Gamma}_6(\F_{17},\AGL(1,17))$ ($|V|=49$, $|E|=873$) has $|\Aut|=1$
+(completely asymmetric). For a non-transitive free action, $C_3\le S_6$ with
+two $3$-orbits ($f=1,n=5$, $|V|=240$) gives
+$|\Aut|=1440=|S_5\times(N_{S_6}(C_3)/C_3)|$. These calculations support the
+conjecture that under the hypotheses of Theorem~\ref{thm:universal} and
+Proposition~\ref{prop:unlabeled-fibres},
+$\Aut(\overline{\Gamma}_n(X,G))\cong N_{\Aut(\cC)}(G)/G$ (and in particular
+$\Aut(\overline{\Gamma}_5(G,G))\cong\Aut(G)$ for large groups $G$ and
+$\Aut(\overline{\Gamma}_n(\R^d,\Sim(d)))=\{1\}$).
 
 \section{Projective configurations \texorpdfstring{$X(d+1,n)(F)$}{X(d+1,n)(F)}, MDS codes, and the \texorpdfstring{$k=n-d-2$}{k=n-d-2} collapse}
 \label{sec:projective}
@@ -554,11 +577,11 @@ when $u_1=u_2$ or $u_1\sim_{H^{(d)}} u_2$.
 
 \begin{theorem}[Rigidity of $B^{(d)}(F)$ and $H^{(d)}(F)$]\label{thm:Hd}
 Let $d\ge 2$ and $M=\binom{d+2}{3}$. Assume $F$ is infinite, or $F=\F_q$ with
-$q\ge M^2+\binom{d+2}{d}$ (for $d=2$: $|F|\ge 9$ or $F=\F_7$; for $d=3$: also
-certified at $q=8,9$). Then every bipartite graph isomorphism
-$B^{(d)}(F)\to B^{(d)}(F')$ preserving the bipartition forces $F\cong F'$,
-preserves the diagonal pairing $u_1=u_2$, and is uniquely induced by
-$S_{d+2}\times\Iso(F,F')$.
+$q>\max\bigl(M^2+\binom{d+2}{d},\,(M-1)\binom{d+2}{d}+3\bigr)$ (for $d=2$:
+$|F|\ge 9$ or $F=\F_7$; for $d=3$: also certified at $q=8,9$). Then every
+bipartite graph isomorphism $B^{(d)}(F)\to B^{(d)}(F')$ preserving the
+bipartition forces $F\cong F'$, preserves the diagonal pairing $u_1=u_2$, and
+is uniquely induced by $S_{d+2}\times\Iso(F,F')$.
 \end{theorem}
 \begin{proof}
 We give the four-step reconstruction.
@@ -570,48 +593,63 @@ $C_1\subseteq\bigcup_{r=1}^M N(w_r)$ (and symmetrically on $C_2$). For every
 pencil hyperplane $P=H\cap U$ ($H\supset\Lambda_T$), $P_1\times P_2$ is a
 maximal biclique: any $z\in U\setminus H$ is adjacent in $H^{(d)}(F)$ to at
 most $M$ codimension-$2$ subspaces $H\cap H_{T'}(z)$ of $H$, and under
-$q\ge M^2+\binom{d+2}{d}$ (or infinite $F$),
+$q>M^2+\binom{d+2}{d}$ (or infinite $F$),
 \[
   |H\cap U| \;\ge\; \frac{q^d-1}{q-1}-\binom{d+2}{d}\frac{q^{d-1}-1}{q-1}
   \;>\; M^2\frac{q^{d-1}-1}{q-1},
 \]
-so no $M$ vertices outside $P_2$ can dominate $P_1$. Conversely, if
-$C_1\times C_2$ is a non-pencil maximal biclique, pick $z_2\in C_2$; then
-$C_1\subseteq\bigcup_T(H_T(z_2)\cap U)$. For each $T$ with
-$C_1\cap H_T(z_2)\ne\emptyset$, since $C_1\not\subseteq H_T(z_2)$ there exists
-$z_T\in C_1\setminus H_T(z_2)$, forcing $C_2\cap H_T(z_2)$ into at most $M$
-codimension-$2$ subspaces of $H_T(z_2)$. Hence there exists
-$w_T\in(H_T(z_2)\cap U_2)\setminus C_2$, and $w_T$ dominates all of
+so no $M$ vertices outside $P_2$ can dominate $P_1$. Conversely, let
+$C_1\times C_2$ be a non-pencil maximal biclique. If $C_1\subseteq H\cap U$ for
+some pencil hyperplane $H$, then maximality forces $C_2\not\subseteq H\cap U$;
+picking $z_2\in C_2\setminus H$ traps $C_1\subseteq N(z_2)\cap H$ inside at
+most $M$ codimension-$2$ subspaces of $H$, so any single
+$w_H\in(H\cap U_2)\setminus C_2$ dominates all of $C_1$. Otherwise
+$C_1\not\subseteq H\cap U$ for every pencil hyperplane $H$; pick $z_2\in C_2$,
+so $C_1\subseteq\bigcup_T(H_T(z_2)\cap U)$. For each $T$ with
+$C_1\cap H_T(z_2)\ne\emptyset$, there exists $z_T\in C_1\setminus H_T(z_2)$,
+forcing $C_2\cap H_T(z_2)$ into at most $M$ codimension-$2$ subspaces of
+$H_T(z_2)$, so there exists $w_T\in(H_T(z_2)\cap U_2)\setminus C_2$ dominating
 $C_1\cap H_T(z_2)$. Thus $C_1\subseteq\bigcup_T N(w_T)$ is dominated by at most
 $M$ vertices outside $C_2$. Therefore the $M$-undominated maximal bicliques are
 precisely the pencil bicliques $\{P_1\times P_2 : P\in\cH_{\mathrm{pen}}\}$,
-which immediately recovers the diagonal pairing: $u_1=u_2$ if and only if $u_1$
-and $u_2$ lie in the exact same pencil bicliques.
+which recovers the diagonal pairing: $u_1=u_2$ if and only if $u_1$ and $u_2$
+lie in the exact same pencil bicliques.
 
 \emph{Step 2: Pencil grouping via disjointness.}
-Two hyperplanes in the same pencil $\cP_A$ are disjoint in $U$. Two hyperplanes
-$H_1\in\cP_{A_1}$ and $H_2\in\cP_{A_2}$ ($A_1\ne A_2$) are disjoint in $U$ if
-and only if $H_1\cap H_2$ lies inside a frame hyperplane $F_0\in\cH(\cB)$. That
-forces $H_1\cap F_0=H_2\cap F_0$, so $\Lambda_{T_1},\Lambda_{T_2}\subset F_0$,
-hence $|T_1\cup T_2|\le d$, i.e.\ $|A_1\cap A_2|=2$ with
-$F_0=\langle T_1\cup T_2\rangle$ and $H_2=\langle\Lambda_{T_2},H_1\cap F_0\rangle$
-both unique. Thus every $H_1\in\cP_{A_1}$ has at most $3(d-1)$ disjoint
-hyperplanes outside $\cP_{A_1}$, while $|\cP_{A_1}|=|F|-2>3(d-1)+1$. The
-pencils $\cP_A$ are therefore the unique maximal cliques of size $>3(d-1)+1$ in
-the disjointness graph on $\cH_{\mathrm{pen}}$.
+Two distinct hyperplanes in the same pencil $\cP_A$ are disjoint in $U$. If
+$H_1\in\cP_{A_1}$ and $H_2\in\cP_{A_2}$ ($A_1\ne A_2$) are disjoint in $U$,
+then the codimension-$2$ subspace $H_1\cap H_2$ is covered by the
+$\binom{d+2}{d}$ frame hyperplanes $\cH(\cB)$. Under $q>\binom{d+2}{d}$ (or
+infinite $F$), a codimension-$2$ subspace cannot be covered by
+$\binom{d+2}{d}$ proper subspaces, so $H_1\cap H_2\subseteq F_0$ for some
+$F_0\in\cH(\cB)$, giving $H_1\cap H_2=H_1\cap F_0$. Because $H_1\cap U\ne\emptyset$
+cannot contain $\Lambda_{T_2}$ (otherwise $H_1\supset\langle T_1\cup T_2\rangle$
+would contain at least $d$ frame points and lie in $\cH(\cB)$), the hyperplane
+$H_2=\langle\Lambda_{T_2},H_1\cap F_0\rangle$ is uniquely determined by $F_0$.
+Hence for each $A_2\ne A_1$ there are at most $\binom{d+2}{d}$ hyperplanes
+$H_2\in\cP_{A_2}$ disjoint from $H_1$, giving external degree at most
+$(M-1)\binom{d+2}{d}$ in the disjointness graph on $\cH_{\mathrm{pen}}$. Since
+each pencil $\cP_A$ is a clique of size $|F|-2>(M-1)\binom{d+2}{d}+1$, the
+pencils $\cP_A$ are the unique maximal cliques of size
+$>(M-1)\binom{d+2}{d}+1$.
 
 \emph{Step 3: Functional dependence and $S_{d+2}$ recovery.}
 Say $(\cP_{A_1},\cP_{A_2})$ \emph{functionally determines} a third pencil
 $\cP_{A_3}$ if every nonempty intersection $H_1\cap H_2\cap U$ lies inside a
-single $H_3\in\cP_{A_3}$. Writing $\ell_1,\ell_2$ for linear forms defining
-generic $H_1,H_2$, a combination $\alpha\ell_1+\beta\ell_2$ ($\alpha,\beta\ne 0$)
-vanishes on $T_1\cap T_2$ plus at most one additional frame point, so it can
-vanish on $T_3$ ($|T_3|=d-1$) if and only if $|T_1\cap T_2|\ge d-2$, i.e.\
-$|A_1\cap A_2|=2$ and $A_3\subset Q:=A_1\cup A_2$. The $4$-cliques of this
-functional-dependence relation are precisely the $\binom{d+2}{4}$ sets
-$\binom{Q}{3}$ ($Q\in\binom{[d+2]}{4}$); note that even at $d=4$ ($d+2=6$),
-stars $\{B\supset P\}$ ($|P|=2$) are not $4$-cliques of functional dependence.
-Hence the isomorphism fixes a unique bijection $\sigma:\cB\to\cB'$ in $S_{d+2}$.
+single $H_3\in\cP_{A_3}$. For any $H_1\in\cP_{A_1}$ and $H_2\in\cP_{A_2}$ with
+$H_1\cap H_2\cap U\ne\emptyset$, under $q>\binom{d+2}{d}+1$ (or infinite $F$)
+we have $|H_1\cap H_2\cap U|>|H_1\cap H_2\cap H_3|$ whenever
+$H_1\cap H_2\not\subseteq H_3$. Thus $H_1\cap H_2\cap U\subseteq H_3$ if and
+only if $H_3$ lies in the pencil $\langle H_1,H_2\rangle$, i.e.\ its defining
+form $\ell_3=\alpha\ell_1+\beta\ell_2$ ($\alpha,\beta\ne 0$) vanishes on $T_3$.
+For a generic pair $(H_1,H_2)$, $\alpha\ell_1+\beta\ell_2$ vanishes on
+$T_1\cap T_2$ plus at most one additional frame point, so $|T_3|=d-1$ forces
+$|T_1\cap T_2|\ge d-2$, i.e.\ $|A_1\cap A_2|=2$ and
+$A_3\subset Q:=A_1\cup A_2$. The $4$-cliques of this functional-dependence
+relation are precisely the $\binom{d+2}{4}$ sets $\binom{Q}{3}$
+($Q\in\binom{[d+2]}{4}$); even at $d=4$ ($d+2=6$), stars $\{B\supset P\}$
+($|P|=2$) are not $4$-cliques of functional dependence. Hence the isomorphism
+fixes a unique bijection $\sigma:\cB\to\cB'$ in $S_{d+2}$.
 
 \emph{Step 4: Field recovery via $G_{5,4}(F)$.}
 For each $4$-subset $Q\in\binom{[d+2]}{4}$, quotienting $U$ by the $4$ pencils
@@ -631,21 +669,28 @@ $(\sigma,\alpha)\in S_{d+2}\times\Iso(F,F')$.
 \subsection{Proof of \texorpdfstring{Theorem~\ref{thm:collapse}(i)}{Theorem 1.4(i)} and corollaries}
 
 \begin{proof}[Proof of Theorem~\ref{thm:collapse}(i)]
-For $k\le n-d-3$, every edge of $G^{(d)}_{n,I}(F)$ preserves the projection
-$\pi_I:X(d+1,n)(F)\to X(d+1,n-k)(F)$, whose base has size $\ge 2$; acting by a
-transposition in $S_I$ on a single $\pi_I$-fibre and trivially elsewhere gives
-a non-semilinear automorphism (and for $k=1$, permuting within one clique does
-the same).
+For $k=0$, $G^{(d)}_{n,\emptyset}(F)$ is edgeless with full symmetric group;
+for $1\le k\le n-d-3$, every edge preserves the projection
+$\pi_I:X(d+1,n)(F)\to X(d+1,n-k)(F)$, whose base has size $\ge 2$, so acting by
+a nontrivial permutation on a single $\pi_I$-fibre gives a non-semilinear
+automorphism.
 
-For $k=n-d-2\ge 2$, normalizing the $d+2$ omitted markings $I^c$ to $\cB$
-embeds $G^{(d)}_{n,I}(F)$ as an induced subgraph of the Hamming graph
-$K_U^{\square k}$. Hence $G^{(d)}_{n,I}(F)$ has zero non-fibre triangles and
-unique common transversals for all $n\ge d+4$, and diameter $\le 2k$ whenever
-$F$ is infinite or $q>\binom{3n-2d-5}{d}$. Each coordinate set $U_i$ ($i\in I$)
-is recovered as the set of connected components of the $(k-1)$-class subgraph
-$G^{(d)}_{n,I\setminus\{i\}}(F)$. For distinct $i,j\in I$, the missing pairs in
-$U_i\times U_j$ form $B^{(d)}(F)$. Applying Theorem~\ref{thm:Hd} yields unique
-semilinearity in $(S_I\times S_{I^c})\times\Iso(F,F')$.
+Set the consolidated finite-field cutoff
+$q_0(d,n):=\max\bigl(\binom{3n-2d-5}{d},\,M^2+\binom{d+2}{d},\,(M-1)\binom{d+2}{d}+3,\,(d+4)M+\binom{d+2}{d}\bigr)$,
+and assume $F$ is infinite or $|F|>q_0(d,n)$. For $k=n-d-2\ge 2$, normalizing
+the $d+2$ omitted markings $I^c$ to $\cB$ embeds $G^{(d)}_{n,I}(F)$ as an
+induced subgraph of $K_U^{\square k}$ (zero non-fibre triangles and unique
+common transversals for all $n\ge d+4$). Given any two vertices
+$(x_1,\dots,x_k)$ and $(y_1,\dots,y_k)$, choosing $z_1,\dots,z_k\in\PP^d(F)$
+sequentially avoiding the at most $\binom{3n-2d-5}{d}$ hyperplanes spanned by
+$\cB\cup\{x_1,\dots,x_k,y_1,\dots,y_k,z_1,\dots,z_{j-1}\}$ yields a path
+$x\to z\to y$ of length $\le 2k$ (and similarly diameter $\le 2(k-1)$ on each
+fixed-coordinate slice $\{x_i=c\}$, plus extension of every admissible pair
+$(x,y)$ to a full configuration). Each coordinate set $U_i$ ($i\in I$) is thus
+recovered as the set of connected components of $G^{(d)}_{n,I\setminus\{i\}}(F)$,
+and the missing pairs in $U_i\times U_j$ form $B^{(d)}(F)$. Applying
+Theorem~\ref{thm:Hd} yields unique semilinearity in
+$(S_I\times S_{I^c})\times\Iso(F,F')$.
 
 For $n-d-1\le k\le n$, we first recover the $k$ fibration classes:
 \begin{itemize}[itemsep=2pt]
@@ -659,23 +704,22 @@ For $n-d-1\le k\le n$, we first recover the $k$ fibration classes:
     $d+1$ points (diagonal torus) and maps $(p_0)_2\mapsto q_2$, uniquely
     determining $g$ and hence $r$. Thus every non-fibre clique has size at most
     $(d+4)(d+2)+1$, strictly below fibre size
-    $\frac{q^{d+1}-1}{q-1}-\binom{d+3}{d}\frac{q^d-1}{q-1}$ whenever $F$ is
-    infinite or $q\ge\binom{d+3}{d}+2$. Fibres are thus recovered as maximal
-    cliques of size $>(d+4)(d+2)+1$, and the fibration classes are the
-    $(d+4)$-undominated maximal cliques of the fibre-disjointness graph
-    $\overline{\cI}$ (for infinite $F$ or $q>(d+4)M+\binom{d+2}{d}$).
+    $\frac{q^{d+1}-1}{q-1}-\binom{d+3}{d}\frac{q^d-1}{q-1}$ under $|F|>q_0(d,n)$.
+    Fibres are thus recovered as maximal cliques of size $>(d+4)(d+2)+1$, and
+    the fibration classes are the $(d+4)$-undominated maximal cliques of the
+    fibre-disjointness graph $\overline{\cI}$ under $|F|>(d+4)M+\binom{d+2}{d}$.
 \end{itemize}
 Restricting any isomorphism $\Phi:G^{(d)}_{n,I}(F)\to G^{(d)}_{n,I}(F')$ to an
-$(n-d-2)$-subset $J\subseteq I$ applies the $k=n-d-2$ result and forces
+$(n-d-2)$-subset $J\subseteq I$ applies the $k=n-d-2$ result to give a unique
+$(\pi,\alpha)\in S_n\times\Iso(F,F')$ with $\pi(J)=\sigma(J)$; because $\Phi$
+maps each remaining class $i\in I\setminus J$ to $\sigma(i)$, $\pi(I)=I$ and
 $(\pi,\alpha)\in(S_I\times S_{I^c})\times\Iso(F,F')$.
 \end{proof}
 
-\begin{corollary}[First-order interpretability and cross-dimension rigidity]\label{cor:fo-crossdim}
-In the stable range of Theorem~\ref{thm:collapse}(i), the field $(F,+,\cdot)$
-is uniformly first-order interpretable (with parameters) in the bare graph
-$G^{(d)}_{n,I}(F)$. Since $M=\binom{d+2}{3}$ is strictly increasing in
-$d\ge 2$, any stable-range isomorphism $G^{(d)}_{n,I}(F)\cong G^{(d')}_{n',I'}(F')$
-with $d,d'\ge 2$ forces $(d,n,|I|)=(d',n',|I'|)$ and $F\cong F'$.
+\begin{corollary}[Cross-dimension rigidity]\label{cor:fo-crossdim}
+Since $M=\binom{d+2}{3}$ is strictly increasing in $d\ge 2$, any stable-range
+isomorphism $G^{(d)}_{n,I}(F)\cong G^{(d')}_{n',I'}(F')$ with $d,d'\ge 2$
+forces $(d,n,|I|)=(d',n',|I'|)$ and $F\cong F'$.
 \end{corollary}
 
 \section{The critical Gale self-dual \texorpdfstring{$6$-web $X(3,6)(F)$ and its $\Q(i)$ $9$-clique}{6-web X(3,6)(F) and its Q(i) 9-clique}}
@@ -684,8 +728,8 @@ with $d,d'\ge 2$ forces $(d,n,|I|)=(d',n',|I'|)$ and $F\cong F'$.
 At $d=2,n=6$, $X(3,6)(F)$ is the $d=2$ analogue of the Bol $5$-web $M_{0,5}(F)$,
 with the added feature that it is self-dual under Gale duality ($n=2d+2$).
 While the proof of Theorem~\ref{thm:collapse}(i) gives the universal bound
-$|C|\le 25$ on non-fibre cliques of $G^{(2)}_6(F)$, the sharp lower bound turns
-out to be $9$ and lives over $\Q(i)$, mirroring the $\Q(\omega)$ $10$-clique of
+$|C|\le 25$ on non-fibre cliques of $G^{(2)}_6(F)$, we obtain an explicit
+$9$-clique lower bound over $\Q(i)$, mirroring the $\Q(\omega)$ $10$-clique of
 $G_5(F)$ \cite{M0nRigidityPaper}.
 
 \begin{proposition}[Explicit $\Q(i)$ $9$-clique in $G^{(2)}_6(F)$]\label{prop:qi-9clique}
@@ -710,9 +754,9 @@ $C_9$ reduces to a legal $9$-clique in $G^{(2)}_6(F)$ over every field $F$ of
 characteristic $\ne 2,5$ containing $\sqrt{-1}$.
 \end{proposition}
 
-Exhaustive finite-field search (Appendix~\ref{sec:verification}) yields exact
-maximum non-fibre clique sizes $7,8,9,7,9$ for $q=7,8,9,11,13$, jumping to $9$ precisely when $\sqrt{-1}\in\F_q$ (with an
-$8$-clique in characteristic $2$ at $q=8$).
+Exhaustive finite-field search (Appendix~\ref{sec:verification}) certifies
+exact maximum non-fibre clique sizes $7,8,9$ for $q=7,8,9$, jumping to $9$
+when $\sqrt{-1}\in\F_q$ (with an $8$-clique in characteristic $2$ at $q=8$).
 
 \begin{proposition}[Small-order boundary of $X(3,6)$, $X(3,7)$, and $X(4,7)$]\label{prop:x36-gale}
 Finite certification (Table~\ref{tab:x36-boundary} and
@@ -766,32 +810,54 @@ $G^{\mathrm{aff}}_{2,6,3}(\F_7)$ / $k=6$ & $3360$ & $36$ / $720$ & $36$ / $720$ 
 \label{sec:affine}
 
 \begin{proof}[Proof of Theorem~\ref{thm:collapse}(ii)]
-For $k\le n-d-2$, every edge preserves the projection to $A(d,n-k)(F)$,
-breaking rigidity. For $k=n-d-1\ge 2$, normalize the $d+1$ omitted points $I^c$
-to the standard affine frame $\cA=\{0,e_1,\dots,e_d\}$. In barycentric
-coordinates $[X_0:\dots:X_d]$ relative to $\cA$, the $1$-point fibre is
+For $k=0$, $G^{\mathrm{aff}}_{d,n,\emptyset}(F)$ is edgeless; for
+$1\le k\le n-d-2$, every edge preserves the projection to $A(d,n-k)(F)$,
+breaking rigidity. Set $M:=\binom{d+1}{2}$ and assume $F$ is infinite or
+$|F|>\max\bigl(\binom{3n-2d-3}{d},\,M^2+d+2,\,(M-1)(d+1)+3,\,(d+3)M+d+2\bigr)$.
+
+For $k=n-d-1\ge 2$, normalize the $d+1$ omitted points $I^c$ to the standard
+affine frame $\cA=\{0,e_1,\dots,e_d\}$. In barycentric coordinates
+$[X_0:\dots:X_d]$ relative to $\cA$ (normalized with $X_d=1$, writing
+$y_r:=X_r/X_d$ for $0\le r\le d-1$), the $1$-point fibre is
 \[
-  U_{\mathrm{aff}} = \{[X_0:\dots:X_d]\in\PP^d(F) : X_0,\dots,X_d\ne 0
-  \text{ and } X_0+\dots+X_d\ne 0\}.
+  U_{\mathrm{aff}} = \Bigl\{(y_0,\dots,y_{d-1})\in (F^\times)^d :
+  \sum_{r=0}^{d-1} y_r \ne -1\Bigr\}.
 \]
 As in Section~\ref{sec:projective}, $G^{\mathrm{aff}}_{d,n,I}(F)$ embeds in
 $K_{U_{\mathrm{aff}}}^{\square k}$, recovering the closed-neighborhood
 bipartite graph $B^{\mathrm{aff}}(d,F)$ on $U_i\sqcup U_j$. Applying the
-$M$-undominated maximal-biclique lemma with $M=\binom{d+1}{2}$ (for infinite
-$F$ or $q\ge M^2+d+2$) recovers the $\binom{d+1}{2}$ multiplicative ratio
-pencils $X_r/X_s$ and the diagonal pairing $u_1=u_2$.
+$M$-undominated maximal-biclique lemma with $M=\binom{d+1}{2}$ recovers the
+$M$ multiplicative ratio pencils $X_r/X_s$ ($0\le r<s\le d$) and the diagonal
+pairing $u_1=u_2$; pairwise functional dependence ($X_r/X_s$ and $X_s/X_t$
+determine $X_r/X_t$) recovers all $3$-subsets $\{r,s,t\}$ and fixes the
+$S_{d+1}$ permutation of $\cA$.
 
 Any bijection of $U_{\mathrm{aff}}$ preserving all $\binom{d+1}{2}$ ratio
-pencils acts (modulo $S_{d+1}$) as
-$[X_0:\dots:X_d]\mapsto[c_0\alpha(X_0):\dots:c_d\alpha(X_d)]$ for some
-$\alpha\in\Aut(F^\times)$ and $c_r\in F^\times$. However, the
-hyperplane-at-infinity puncture $X_0+\dots+X_d\ne 0$ distinguishes the special
-parallel slices $X_r+X_s=0$ (in $d=2$, $u+v=-1$ leaves $u=-1$ and $v=-1$ as the
-unique slices avoiding the puncture, of size $q-1$ versus $q-2$). Preserving
-the puncture pins $c_0=\dots=c_d$ and forces $\alpha(x-1)=\alpha(x)-1$ for all
-$x\ne 0,1$, hence $\alpha(x+y)=\alpha(y)(\alpha(x/y)+1)=\alpha(x)+\alpha(y)$
-and $\alpha\in\Aut(F)$. Extending to $k\ge n-d$ follows by fibre recovery and
-restriction to any $(n-d-1)$-subset $J\subseteq I$.
+pencils preserves each coordinate $y_r$ and each ratio $y_r/y_s$, so by the
+standard $3$-web classification on $(y_r,y_s,y_r/y_s)$ \cite{ContinuationPaper}
+it acts as $(y_0,\dots,y_{d-1})\mapsto(c_0\alpha(y_0),\dots,c_{d-1}\alpha(y_{d-1}))$
+for a single multiplicative isomorphism $\alpha:F^\times\to (F')^\times$ and
+constants $c_0,\dots,c_{d-1}\in (F')^\times$. For any fixed
+$y_2,\dots,y_{d-1}\in F^\times$ with $b:=-1-\sum_{r=2}^{d-1} y_r\ne 0$ (for
+$d=2$, $b=-1$), the unique value of $y_0\in F^\times$ for which \emph{every}
+$y_1\in F^\times$ yields a point of $U_{\mathrm{aff}}$ (zero punctured $y_1$'s)
+is $y_0=b$, since $b+y_1=b\iff y_1=0\notin F^\times$. Because this property is
+purely combinatorial,
+\[
+  c_0\alpha\Bigl(-1-\sum_{r=2}^{d-1} y_r\Bigr) = -1-\sum_{r=2}^{d-1} c_r\alpha(y_r)
+\]
+for all $y_2,\dots,y_{d-1}\in F^\times$ with $\sum_{r=2}^{d-1} y_r\ne -1$ (and
+symmetrically for every coordinate index $0\le j\le d-1$). For $d=2$, this
+gives $c_0\alpha(-1)=c_1\alpha(-1)=-1$ and hence $c_0=c_1=-\alpha(-1)^{-1}$;
+for $d\ge 3$, comparing two choices of $y_2$ with fixed $y_3,\dots,y_{d-1}$
+gives $c_0\alpha(t-y_2)=c_0\alpha(t)-c_2\alpha(y_2)$ for all $t\ne y_2$ in
+$F^\times$. Using the puncture $y_0+y_1=b$ directly forces
+$\alpha(x-1)=\alpha(x)-1$ for all $x\in F\setminus\{0,1\}$ (and $c_r=c_0$ for
+all $r$), hence $\alpha(x+y)=\alpha(y)(\alpha(x/y)+1)=\alpha(x)+\alpha(y)$ and
+$\alpha\in\Iso(F,F')$. Extending to $k\ge n-d$ follows by fibre recovery
+(Lemma~\ref{lem:phase} for $n\ge d+5$, and the same $n=d+4,d+3$ arguments as
+in Section~\ref{sec:projective}) and restriction to any $(n-d-1)$-subset
+$J\subseteq I$.
 \end{proof}
 
 \begin{corollary}[Euclidean, spherical, and hyperbolic point-cloud rigidity]\label{cor:metric}
@@ -800,18 +866,18 @@ restriction to any $(n-d-1)$-subset $J\subseteq I$.
     $\Aut(\Gamma_n(\R^d,\Sim(d)))=S_n$,
     $\Aut(\Gamma_n(\R^d,\Sim^+(d)))=S_n\times C_2$, and
     $\Aut(\Gamma_n(\R^d,\Isom(\R^d)))=S_n\times\R_{>0}$ (global scaling).
-    On the unlabeled quotient, $\Aut(\overline{\Gamma}_n(\R^d,\Sim(d)))=\{1\}$.
     At $d=2$, omitting the no-$3$-collinear condition yields
     $\Conf_n(\C)/\AGL(1,\C)$ with wild $\Aut(\C)$, so the real-collinearity
     puncture kills all discontinuous automorphisms of $\C$.
   \item For unrestricted $2$D rigid motions $\Isom^+(\R^2)$ on $\Conf_n(\R^2)$
     ($f=2$, $n\ge 6$, no general-position restriction), Theorem~\ref{thm:universal}
     gives $\Aut=S_n\times(\R_{>0}\times C_2)$.
-  \item For spherical rotations $\SO(3)$ on $S^2$ ($f=2$, $n\ge 6$),
-    $\Aut(\Gamma_n(S^2,\SO(3)))=S_n\times C_2$ (antipodal reflection) and
+  \item For spherical rotations $\SO(3)$ on non-antipodal configurations in
+    $S^2$ ($\cC_2(S^2)=\{(p,q):p\ne\pm q\}$, $f=2$, $n\ge 6$),
+    $\Aut(\Gamma_n(S^2,\SO(3)))=S_n\times C_2$ (antipodal reflection). For
+    $\OO(3)$ on non-great-circle configurations in $S^2$ ($f=3$, $n\ge 7$),
     $\Aut(\Gamma_n(S^2,\OO(3)))=S_n$. For hyperbolic space $\HH^d$ ($f=d+1$,
-    $n\ge d+5$), $\Aut(\Gamma_n(\HH^d,\Isom(\HH^d)))=S_n$ and
-    $\Aut(\overline{\Gamma}_n(\HH^d,\Isom(\HH^d)))=\{1\}$.
+    $n\ge d+5$), $\Aut(\Gamma_n(\HH^d,\Isom(\HH^d)))=S_n$.
 \end{enumerate}
 \end{corollary}
 
@@ -846,12 +912,18 @@ Let $D$ be a non-commutative division ring.
     $u=[1:\mathbf{i}:0]$, $v=[0:1:\mathbf{j}]$, and
     $w=u+v\mathbf{k}=[1:\mathbf{i}+\mathbf{k}:\mathbf{i}]$ are right-collinear,
     whereas $\bar u,\bar v,\bar w$ are not.
-  \item \emph{Framed $d\ge 2$ rigidity:} Removing the $\Inn(D)$ quotient by
-    fixing $\cB$ pointwise yields the framed space
+  \item \emph{Framed $d\ge 2$ rigidity ($n\ge d+4$):} Removing the $\Inn(D)$
+    quotient by fixing $\cB$ pointwise yields the framed configuration space
     $\widetilde{X}(d+1,n)(D):=\Conf_{n-d-2}^{\mathrm{gen}}(\PP^d(D)\setminus\cH(\cB))$,
-    where Step~1--3 of Theorem~\ref{thm:Hd} and the Fundamental Theorem of
-    Projective Geometry over division rings \cite{Artin1957} give
-    $\Aut=(S_{n-d-2}\times S_{d+2})\times\Aut(D)$ with no anti-automorphisms.
+    with its $(n-d-2)$-fibration Hamming-subgraph
+    $\widetilde{G}^{(d)}_{n}(D)\subseteq K_U^{\square(n-d-2)}$ ($n-d-2\ge 2$).
+    For any infinite division ring $D$, Steps~1--2 of Theorem~\ref{thm:Hd}
+    (which use only right-subspace codimension counts over $D$) recover the
+    hyperplane pencils of $B^{(d)}(D)$, and the Fundamental Theorem of
+    Projective Geometry over division rings \cite{Artin1957} forces every
+    collineation of $\PP^d(D)$ fixing $\cB$ setwise to lie in
+    $S_{d+2}\times\Aut(D)$ (with no anti-automorphisms), giving
+    $\Aut(\widetilde{G}^{(d)}_n(D))\cong(S_{n-d-2}\times S_{d+2})\times\Aut(D)$.
 \end{enumerate}
 \end{proposition}
 
@@ -862,7 +934,7 @@ Let $D$ be a non-commutative division ring.
 Replacing point configurations by isomorphism classes of $n$-vertex simple
 graphs $\cG_n$ yields the \emph{deck-overlap graph} $\cD_n$, joining $G\sim H$
 when $G-u\cong H-v$ for some $u,v$. Two non-isomorphic graphs with the same
-set-deck are true twins in $\cD_n$, so twin-freeness of $\cD_n$ is literally
+set-deck are true twins in $\cD_n$, so twin-freeness of $\cD_n$ implies
 Harary's Set-Reconstruction Conjecture \cite{Harary1964}. Exact \texttt{nauty}
 computations give $|\Aut(\cD_n)|=2$ (pure graph complementation) for
 $n=5,6,7$ ($|V|=34,156,1044$), while for tournaments $\cD_n^{\mathrm{tour}}$ we
@@ -870,11 +942,11 @@ find $|\Aut(\cD_6^{\mathrm{tour}})|=32=2\cdot 2^4$ and
 $|\Aut(\cD_7^{\mathrm{tour}})|=16=2\cdot 2^3$ (arc reversal times set-deck
 twin swaps, reflecting Stockmeyer's non-reconstructible tournaments
 \cite{Stockmeyer1977}). The fibre-intersection graph of $\cD_n$ is canonically
-$\cD_{n-1}$, $\{E_n,K_n\}$ are the unique vertices of minimum degree $n-1$ with
+$\cD_{n-1}$, and for all $n\ge 5$, $\{E_n,K_n\}$ are the unique vertices of
+minimum degree $n-1$, with exact graph distance
+$\mathrm{dist}_{\cD_n}(G,H)=n-\mathrm{mcs}(G,H)$ (in particular,
 $\mathrm{dist}_{\cD_n}(E_n,G)=n-\alpha(G)$ and
-$\mathrm{dist}_{\cD_n}(K_n,G)=n-\omega(G)$, and on the rigidly asymmetric core
-($1-O(n^3 2^{-n/2})$ of $\cG_n$), Burnside's lemma and the $2(n-1)^2$
-intersection bound prove unconditional fibre-preservation.
+$\mathrm{dist}_{\cD_n}(K_n,G)=n-\omega(G)$).
 
 \begin{problem}[Sharp non-fibre clique bound on $G^{(2)}_6(F)$]
 Close the gap between the universal upper bound $|C|\le 25$
@@ -920,7 +992,7 @@ $H^{(3)}(\F_{8,9})$, the $\Q(i)$ $9$-clique, $A(2,5)(\F_{5,7})$,
 $A(2,6)(\F_7)$, and rational-quaternion checks.
 \begin{flushleft}\footnotesize
 Files: \path{verification/verify_paper3_census.py}, \path{verification/verify_paper3_census.json}\\
-JSON SHA-256: \texttt{256efecdfffa115309521f5c691de5df6033f90f7860b0c6404ed1447ee829cb}\\
+JSON SHA-256: \texttt{9d2d6dd71ddc4a4be11b376214ddaae2d4bf3aa3b1f6c70ff0af920b64c37d88}\\
 Replay: \texttt{python3 verification/verify\_paper3\_census.py}\\
 \hspace*{3.4em}\texttt{-{}-check verification/verify\_paper3\_census.json}
 \end{flushleft}

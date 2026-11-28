@@ -239,7 +239,7 @@ def verify_projective_d2_d3():
         x36_res[f"F_{q}"] = dict(vertices=N, fibre_size=len(next(iter(classes[0].values()))),
                                  k_auts=k_auts, gale_preserves=pres, gale_fixed=fixed, gale_fibres_preserved=fib_pres)
 
-    # X(3,7)(F_7) and X(3,7)(F_8) k=7 rigid
+    # X(3,7)(F_7) and X(3,7)(F_8) k=7 rigid, plus F_8 k=3..6 hyperoval-nucleus components
     x37_res = {}
     for q in (7, 8):
         F, verts, classes = build_X3n(q, 7)
@@ -251,7 +251,27 @@ def verify_projective_d2_d3():
                     for j in range(i+1, len(fib)): adj[fib[i]].add(fib[j]); adj[fib[j]].add(fib[i])
         aut7 = nauty_aut_order(N, adj)
         assert aut7 == 5040 * F.e
-        x37_res[f"F_{q}"] = dict(vertices=N, fibre_size=len(next(iter(classes[0].values()))), aut_k7=aut7)
+        entry = dict(vertices=N, fibre_size=len(next(iter(classes[0].values()))), aut_k7=aut7)
+        if q == 8:
+            comp_sizes = {}
+            for k in (3, 4, 5, 6):
+                ak = [set() for _ in range(N)]
+                for c in range(k):
+                    for fib in classes[c].values():
+                        for i in range(len(fib)):
+                            for j in range(i+1, len(fib)): ak[fib[i]].add(fib[j]); ak[fib[j]].add(fib[i])
+                seen = [False]*N; cs = []
+                for u in range(N):
+                    if not seen[u]:
+                        st = [u]; seen[u] = True; sz = 0
+                        while st:
+                            x = st.pop(); sz += 1
+                            for y in ak[x]:
+                                if not seen[y]: seen[y] = True; st.append(y)
+                        cs.append(sz)
+                comp_sizes[str(k)] = sorted(cs)
+            entry["k_component_sizes"] = comp_sizes
+        x37_res[f"F_{q}"] = entry
 
     # H^(3)(F_8) and H^(3)(F_9)
     h3_res = {}
@@ -309,8 +329,90 @@ def verify_qi_9clique():
     for i in range(9):
         for j in range(i+1,9):
             assert sum(1 for c in range(6) if coords[i][c] == coords[j][c]) == 1
+    # Verify exact fibre-size profiles:
+    profiles = []
+    for c in range(6):
+        cnt = {}
+        for i in range(9): cnt[coords[i][c]] = cnt.get(coords[i][c], 0) + 1
+        profiles.append(sorted(cnt.values(), reverse=True))
+    assert profiles == [[2,2,2,2,1],[2,2,2,2,1],[2,2,2,2,1],[2,2,2,2,1],[5,1,1,1,1],[5,1,1,1,1]]
+    # Verify nonzero coordinate-difference norm primes:
+    diff_p = set()
+    for i in range(9):
+        for j in range(i+1, 9):
+            for val in (clique[i][0][0]-clique[j][0][0], clique[i][0][1]-clique[j][0][1],
+                        clique[i][1][0]-clique[j][1][0], clique[i][1][1]-clique[j][1][1]):
+                val = sp.expand(val)
+                if val == 0: continue
+                num, _ = sp.fraction(sp.together(val))
+                for p in sp.factorint(int(sp.expand(num * sp.conjugate(num)))): diff_p.add(p)
+    assert sorted(diff_p) == [2, 5]
+    # Verify maximality (0 extensions in X(3,6)(Q(i))):
+    pts_u = [(1,0,0),(0,1,0),(0,0,1),(1,1,1),(u4[0],u4[1],1),(u5[0],u5[1],1)]
+    pts_a1 = [(1,0,0),(0,1,0),(0,0,1),(1,1,1),(A[0][0],A[0][1],1),(u5[0],u5[1],1)]
+    extra = 0
+    for k in range(4):
+        for m in range(6):
+            if m == k or m == 4: continue
+            fixed = [pts_u[r] for r in range(6) if r not in (k, 4, m)]
+            in_b = lambda v: (d3(v,fixed[1],fixed[2]), d3(fixed[0],v,fixed[2]), d3(fixed[0],fixed[1],v))
+            bu4, ba4, buk = in_b(pts_u[4]), in_b(pts_a1[4]), in_b(pts_u[k])
+            if any(sp.simplify(x)==0 for x in ba4): continue
+            bwk = [sp.cancel(buk[r]*bu4[r]/ba4[r]) for r in range(3)]
+            wk = tuple(sum(bwk[r]*fixed[r][c] for r in range(3)) for c in range(3))
+            wpts = list(pts_u); wpts[k] = wk
+            if any(sp.simplify(d3(wpts[i],wpts[j],wpts[l]))==0 for i in range(6) for j in range(i+1,6) for l in range(j+1,6)): continue
+            wn = np2(wpts)
+            wcoords = [np2(wpts[:c]+wpts[c+1:])[0] for c in range(6)]
+            if all(any(wcoords[c]==coords[j][c] for c in range(6)) for j in range(9)): extra += 1
+    assert extra == 0
     assert sorted(bad_p) == [2, 5]
-    return dict(size=9, bad_primes=sorted(bad_p))
+    # Also compute exact max non-fibre clique sizes in G^(2)_6(F_q) for q=7,8,9:
+    nf_max = {}
+    for q in (7, 8, 9):
+        F, verts, classes = build_X3n(q, 6)
+        N = len(verts); adj = [set() for _ in range(N)]; fib_of = [{} for _ in range(N)]
+        for c in range(6):
+            for fib in classes[c].values():
+                fs = frozenset(fib)
+                for u in fib: fib_of[u][c] = fs
+                for i in range(len(fib)):
+                    for j in range(i+1, len(fib)): adj[fib[i]].add(fib[j]); adj[fib[j]].add(fib[i])
+        v2i = {v: i for i, v in enumerate(verts)}; frame = [(1,0,0),(0,1,0),(0,0,1),(1,1,1)]
+        seen = [False]*N; reps = []
+        for u in range(N):
+            if seen[u]: continue
+            reps.append(u); st = [u]; seen[u] = True
+            while st:
+                x = st.pop()
+                pts = frame + [(a,b,1) for (a,b) in verts[x]]
+                for perm in ((1,0,2,3,4,5),(1,2,3,4,5,0)):
+                    y = v2i[norm_P2_F(F, [pts[p] for p in perm])]
+                    if not seen[y]: seen[y] = True; st.append(y)
+        best = 0
+        for u in reps:
+            for c1 in range(6):
+                for v1 in fib_of[u][c1]:
+                    if v1 == u: continue
+                    for c2 in range(c1+1, 6):
+                        for v2 in (fib_of[u][c2] & adj[v1]):
+                            if v2 == u: continue
+                            cand = adj[u] & adj[v1] & adj[v2]
+                            if 3 + len(cand) <= best: continue
+                            def bk(R, P, X):
+                                nonlocal best
+                                if not P and not X:
+                                    if len(R) > best: best = len(R)
+                                    return
+                                if len(R) + len(P) <= best: return
+                                piv = max(P | X, key=lambda v: len(P & adj[v]))
+                                for v in list(P - adj[piv]):
+                                    bk(R | {v}, P & adj[v], X & adj[v]); P.remove(v); X.add(v)
+                            bk({u, v1, v2}, set(cand), set())
+        nf_max[f"F_{q}"] = best
+    assert nf_max == {"F_7": 7, "F_8": 8, "F_9": 9}
+    return dict(size=9, det_bad_primes=sorted(bad_p), diff_bad_primes=sorted(diff_p),
+                extensions_in_Qi=extra, profiles=profiles, finite_max_non_fibre=nf_max)
 
 def verify_affine():
     def det2(F, p1, p2, p3):

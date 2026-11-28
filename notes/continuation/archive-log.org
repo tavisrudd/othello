@@ -36,6 +36,7 @@
 - [2026-11-27 Fri 16:24] [[file:../C1276/index.org][C1276]] — Folded q=n Schreier-graph rigidity (all prime powers n>=7) into Paper II (c0a5fcb76), added G8(F_8) cert, synced and verified mirror (cf2cf65)
 - [2026-11-27 Fri 17:25] [[file:../C1277/index.org][C1277]] — Drafted Paper III (12 pages, 0 warnings) with deterministic verification bundle (SHA-256 256efecd...)
 - [2026-11-27 Fri 17:35] [[file:../C1281/index.org][C1281]] — Paper III cold referee read complete (Reject; 9 concrete catches; Paper II Prop 5.3 hexagon-wording hotfixed)
+- [2026-11-27 Fri 17:51] [[file:../C1282/index.org][C1282]] — Resolved all 9 major + 8 minor C1281 referee catches, aligned verify_paper3_census.py (SHA-256 9d2d6dd7...), clean PDF rebuild PASS
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation

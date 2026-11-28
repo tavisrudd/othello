@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1282
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 2026-11-27
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21f9d-85f9-75e8-9b5c-7541932e2d38
+:ADDED: [2026-11-27 Fri 17:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 17:47]
+  Note: Revising Paper III to resolve all C1281 referee catches and verification gaps
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 17:51]
+  Note: Resolved all 9 major + 8 minor C1281 referee catches, aligned verify_paper3_census.py (SHA-256 9d2d6dd7...), clean PDF rebuild PASS
+  User: tavis
+:END:
+#+title: C1282 — Major revision of Paper III addressing all C1281 referee comments and verification gaps
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21f9d-85f9-75e8-9b5c-754041bdc365
+:ADDED: [2026-11-27 Fri 17:45]
+:END:
+
+Major revision of Paper III addressing all C1281 referee comments and verification gaps
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21f9d-85f9-75e8-9b5c-753fe479af6c
+:ADDED: [2026-11-27 Fri 17:45]
+:END:
+
+Allowed paths: =papers/transformation-group-rigidity/=, =notes/C1282/=.
+Gate: Address all 9 major + 8 minor catches from =notes/C1281/2026-11-27-cold-referee-report.md=, upgrade =verification/verify_paper3_census.py= + =.json= + =SHA256SUMS=, and pass clean =make distclean && make all warnings= (0 warnings, 0 undefined refs, 0 material overfull hboxes).
+
+* DONE Major revision of Paper III addressing all C1281 referee comments and verification gaps
+:PROPERTIES:
+:ID: org:01a21f9d-85f9-75e8-9b5c-753ed9f25ca8
+:ADDED: [2026-11-27 Fri 17:45]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 17:51] \\
+  User: tavis
+:END:
+
+Resolved all 9 major + 8 minor catches from =C1281=:
+- Added (T0) support exhaustion, (T1) parallel-class connectivity, (T3) overlap + cycle-compatibility, and uniqueness modulo $G'$ in Theorem 1.1.
+- Fixed Theorem 1.2 hexagon proof to alternating (distance-$2$) edges + global colour transport.
+- Replaced unproved unlabeled lifting with airtight Proposition 3.1 (Unlabeled Fibre Recovery) + Conjecture.
+- Fixed Theorem 4.1 Steps 1--3 ($C_1 \subseteq H \cap U$ case, exact external degree $(M-1)\binom{d+2}{d}$, nonempty-intersection justification), consolidated finite-field cutoffs, and restricted Corollary 4.2 to Cross-Dimension Rigidity.
+- Completed all-$d$ affine hyperplane-at-infinity proof, fixed $\OO(3)$ on $S^2$ to $f=3$, fixed Prop 7.1(iii) to $n \ge d+4$, cleaned Section 8 Kelly--Ulam remarks, and aligned =verify_paper3_census.py= (SHA-256 =9d2d6dd7...=).
