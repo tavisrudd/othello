@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1291
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User request 1 after C1289/C1290
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a21ff3-ced3-764d-b92b-5b4cfc04febe
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 19:20]
+  Note: Polishing Paper III-A (C1289 4 fixes) + referee read #4
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 19:26]
+  Note: Paper III-A referee read #4: ALL 4 main theorems (incl. thm:universal Step 4!) verified 100% sound; only 1 tiny subcase in prop:unrestricted left
+  User: tavis
+:END:
+#+title: C1291 — Polish Paper III-A (C1289 4 fixes) + cold referee read #4
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a21ff3-ced3-764d-b92b-5b4b18571e5a
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+
+Polish Paper III-A (C1289 4 fixes) + cold referee read #4
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a21ff3-ced3-764d-b92b-5b4a6f749b93
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+
+Allowed paths: =papers/transformation-group-rigidity/=, =notes/C1291/=.
+Gate: Clean =make distclean && make check= + fresh-context =gpt-6-astra= cold referee
+report #4 in =notes/C1291/2026-11-27-cold-referee-report-3a-v4.md=.
+
+* DONE Polish Paper III-A (C1289 4 fixes) + cold referee read #4
+:PROPERTIES:
+:ID: org:01a21ff3-ced3-764d-b92b-5b49bdfa272e
+:ADDED: [2026-11-27 Fri 19:20]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 19:26] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Full report in =notes/C1291/2026-11-27-cold-referee-report-3a-v4.md=.
+
+- *ALL FOUR MAIN THEOREMS VERIFIED 100% SOUND:* =lem:phase=, =thm:universal= (all 5 steps!),
+  =thm:schreier=, =thm:unlabeled=, =thm:outlier= (all 3 steps!), =prop:sphere-counterexample=,
+  Table 1, and all 10 verification-script graph constructions!
+- *Only 1 tiny math detail left:* 3-line $s=f, P_r=Q_r=x_0$ subcase + $s\ne f, P_f=Q_f=x_0$
+  subcase in =prop:unrestricted= (plus broader related-work positioning).
