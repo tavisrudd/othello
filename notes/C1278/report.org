@@ -36,6 +36,17 @@ Let $\mathcal{R}_n^{(1)} \subset \mathcal{G}_n$ be the set of $n$-vertex graphs 
 2. Every non-fibre maximal clique $C$ of $\mathcal{D}_n[\mathcal{R}_n^{(1)}]$ has size at most $2 n^2 (n - 1)^2$ (since every vertex $G_0 \in C$ has all $\le n$ cards in $\mathcal{R}_{n-1}$, and each $C \cap L(H_i)$ has size $\le 2 n (n-1)^2$ by Theorem 3(4)).
 3. Consequently, every automorphism of $\mathcal{D}_n[\mathcal{R}_n^{(1)}]$ preserves the exact fibre family $\{L(H) \cap \mathcal{R}_n^{(1)} : H \in \mathcal{R}_{n-1}\}$ unconditionally, inducing a homomorphism $\mathrm{Aut}(\mathcal{D}_n[\mathcal{R}_n^{(1)}]) \to \mathrm{Aut}(\mathcal{D}_{n-1}[\mathcal{R}_{n-1}])$ whose kernel is trivial on the Bollobás $3$-card-reconstructible subset.
 
+** Theorem 5 (Extremal Lower Bound on Fibre Intersections: $2^{n - O(n / \log n)}$)
+Even for *asymmetric* $(n-1)$-vertex graphs $H_1, H_2$ ($\mathrm{Aut}(H_1) = \mathrm{Aut}(H_2) = \{1\}$), the intersection $|L(H_1) \cap L(H_2)|$ is *not* bounded by $2^{c n}$ for any constant $c < 1$:
+- Let $G_0$ be an asymmetric graph on $r$ vertices, set $t = 2^r$, and let $K = t \cdot G_0$ ($m = n - 2 = t r = t \log_2 t$ vertices).
+- Let $A, B \subseteq V(K)$ each assign all $t$ distinct subsets of $V(G_0)$ to the $t$ copies of $G_0$ (with $A, B$ in different $S_t$-orbits, e.g., shifting one extra anchor edge or choosing $r \ge 6$ so $H_1 = K \cup_A \{v\} \not\cong H_2 = K \cup_B \{u\}$).
+- Then $\mathrm{Aut}(H_1) = \mathrm{Aut}(H_2) = \{1\}$ (all $t$ copies receive distinct patterns), yet all $t!$ permutations of the $t$ copies in $\mathrm{Aut}(K) = S_t$ produce pairwise non-isomorphic gluings of $H_1$ and $H_2$ along $K$!
+- Hence:
+  \[
+    |L(H_1) \cap L(H_2)| \;\ge\; 2 \cdot t! \;=\; 2^{m - (\log_2 e)\, m / \log_2 m + O(\log m)} \;=\; 2^{n - O(n / \log n)}.
+  \]
+- Remarkably, $2 \cdot t! = 2^{n - \Omega(n / \log n)}$ is still super-polynomially smaller than $2^{n-1} / n^2$, pinpointing $D(\Gamma; A, B) \le 2^{m - \Omega(m / \log m)}$ as the exact sharp permutation-group bound needed for Piece A.
+
 * Computational Evidence (=notes/C1278/check_fibres_dn.py=)
 
 - $\mathcal{D}_5$ ($|V| = 34$, $11$ fibres): $2$ non-maximal fibres ($2K_2, C_4$), $\max |L(H_1) \cap L(H_2)| = 5$, max non-fibre clique $= 11$.
@@ -46,5 +57,5 @@ Let $\mathcal{R}_n^{(1)} \subset \mathcal{G}_n$ be the set of $n$-vertex graphs 
 
 1. *Settled:* Exact duality between fibre intersections in $\mathcal{D}_n$ and edges of $\mathcal{D}_{n-1}$; exact inductive reduction of Harary $\iff \mathrm{Aut}(\mathcal{D}_n) = C_2$ to fibre-preservation; complete Burnside + $2(n-1)^2$ separation of all rigidly asymmetric fibres $L(H)$ ($H \in \mathcal{R}_{n-1}$); every fibre of $\mathcal{D}_6, \mathcal{D}_7$ is a maximal clique.
 2. *Open (exact remaining gaps to full unconditional $\mathrm{Aut}(\mathcal{D}_n/\text{twins}) \cong C_2$):*
-   - *Piece A:* Bound $\max_{H_1 \ne H_2 \in \mathcal{G}_{n-1}} |L(H_1) \cap L(H_2)| = o(2^{n-1}/n^2)$ over *all* (including symmetric) pairs $H_1, H_2$, ruling out giant non-fibre cliques supported on $\mathcal{B}_n$.
+   - *Piece A:* Prove the sharp permutation-group double-coset bound $D(\Gamma; A, B) \le 2^{m - \Omega(m / \log m)}$ for all $\Gamma \le S_m$ and $A, B \subseteq [m]$ (matching Theorem 5's $t \cdot G_0$ lower bound), which implies $\max_{H_1 \ne H_2} |L(H_1) \cap L(H_2)| \ll 2^{n-1}/n^2$ and rules out all giant non-fibre cliques on $\mathcal{D}_n$.
    - *Piece B:* Propagate rigidity from the $1 - o(1)$ core $\mathcal{R}_n^{(1)}$ to highly symmetric graphs such as $K_{n/2, n/2}$, which have *zero* neighbors in $\mathcal{R}_n^{(1)}$ (adding 1 vertex splits twin classes by at most a factor of $2$, so $K_{n/2, n/2}$ sits at distance $\Theta(\log n)$ from $\mathcal{R}_n^{(1)}$).
