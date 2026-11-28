@@ -57,6 +57,7 @@
    },
    "F_9": {
     "U_size": 210,
+    "X47_baer_subline_equiv": true,
     "X47_fibre_hist": {
      "28": 180,
      "36": 30
@@ -221,9 +222,8 @@
   "size": 9
  },
  "quaternions": {
-  "m06_unique_edge_failure": true,
-  "p1_conj_normalizes_pgl2": true,
-  "p2_conj_breaks_collinearity": true
+  "a2_conj_breaks_collinearity": true,
+  "m06_unique_edge_failure": true
  },
  "schema": "higher-dim-projective-rigidity/1"
 }

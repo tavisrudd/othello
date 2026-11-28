@@ -1,18 +1,18 @@
 """Deterministic verification bundle for Paper III-B:
 Higher-Dimensional Projective and Affine Forgetful-Map Rigidity,
-MDS Codes, Division Rings, and the Q(i) Nine-Clique.
+MDS Codes, the Q(i) Nine-Clique, and Division-Ring Obstructions.
 
 Certifies:
 1. Higher-dimensional projective X(3,6)(F_q) (q=7,8,9), Gale duality (q=7 preserves, q=8,9 fail),
    exact conic-arc identification of the 60 Gale-fixed points in X(3,6)(F_7).
-2. X(3,7)(F_7, F_8) (k=7 rigid; F_8 hyperoval-nucleus components of size 120).
+2. X(3,7)(F_7, F_8) (k=7 rigid; F_8 component sizes for k=3..6).
 3. B^(3)(F_8, F_9) (bipartition-preserving |Aut| = 360, 240) and H^(3)(F_8, F_9),
-   exact 30(q-2) cross-pencil disjointness, and twisted-cubic identification of the
-   {28, 36} fibre split in X(4,7)(F_9).
-4. Explicit Q(i) 9-clique in G^(2)_6 (distinct, legal, 1 shared coord/pair, 0 extensions,
-   bad primes {2,5} only) and exact max non-fibre clique sizes for q=7,8,9 (7,8,9).
+   exact 30(q-2) cross-pencil disjointness, and exact Baer-subline identification of the
+   {28, 36} fibre split in X(4,7)(F_9) (30 bases with fibre 36 iff complementary cross-ratio = -1 in F_3).
+4. Explicit Q(i) 9-clique in G^(2)_6 (distinct, legal, 1 shared coord/pair, 0 extensions across all
+   40 ordered class triples, bad primes {2,5} only) and exact max non-fibre clique sizes for q=7,8,9 (7,8,9).
 5. Affine A(2,5)(F_5, F_7) (k=2..5 rigid) and A(2,6)(F_7) (k=2 non-rigid, k=3..6 rigid).
-6. Exact rational-quaternion verification of division-ring theorems.
+6. Exact rational-quaternion verification of the M_{0,6}(H) unique-edge failure and A^2(H) collinearity failure.
 
 Replay (working directory verification/):
   nix-shell -p nauty 'python3.withPackages (ps: [ps.sympy])' --run 'python3 verify_paper3b_census.py --check verify_paper3b_census.json'
@@ -227,15 +227,20 @@ def verify_projective_d2_d3():
         fsizes = sorted({M - 1 - len(H_adj[u]) for u in range(M)})
         entry = dict(U_size=M, aut_H3=aut_H, aut_B3=aut_B, cross_pencil_disjoint=cross_disj, X47_fibre_sizes=fsizes)
         if q == 9:
-            # Verify twisted cubic condition for X(4,7)(F_9):
-            # A point (a,b,c,1) and the 5-frame define a unique twisted cubic C_u;
-            # on F_9, C_u has q+1=10 points, 6 used by frame+u, leaving 4 other points on C_u.
-            # Check count of fibre sizes 28 vs 36:
+            # Verify exact Baer-subline characterization of the {28, 36} fibre split in X(4,7)(F_9):
+            # Under X(4,6)(F_9) = M_{0,6}(F_9), the 4 complementary points of {0,1,inf,a,b,c} in P^1(F_9)
+            # form a Baer subline P^1(F_3) (cross-ratio = 2 = -1 in F_3) iff fibre size == 36.
             fhist = {}
             for u in range(M):
                 fs = M - 1 - len(H_adj[u])
                 fhist[str(fs)] = fhist.get(str(fs), 0) + 1
+                rem = [x for x in range(2, 9) if x not in cands[u]]
+                p1, p2, p3, p4 = rem
+                cr = F.div_t[F.mul_t[sub[p1][p3]][sub[p2][p4]]][F.mul_t[sub[p1][p4]][sub[p2][p3]]]
+                assert (fs == 36) == (cr == 2)
+            assert fhist == {"28": 180, "36": 30}
             entry["X47_fibre_hist"] = fhist
+            entry["X47_baer_subline_equiv"] = True
         h3_res[f"F_{q}"] = entry
     return dict(X36=x36_res, X37=x37_res, B3_H3=h3_res)
 
@@ -408,12 +413,11 @@ def verify_quaternions():
         def __eq__(self, o): return self.v == o.v
     ZERO, ONE, I, J, K = Q(0), Q(1), Q(0,1), Q(0,0,1), Q(0,0,0,1)
     assert J*J*J.inv()==J and J*K*J.inv()==-K and I*I*I.inv()==I and I*K*I.inv()==-K and I*J==K and I*J!=-K
-    u, v = (ONE, I, ZERO), (ZERO, ONE, J)
-    w = tuple(u[r] + v[r]*K for r in range(3))
-    uc, vc, wc = tuple(x.conj() for x in u), tuple(x.conj() for x in v), tuple(x.conj() for x in w)
-    alpha, beta = uc[0].inv()*wc[0], vc[2].inv()*wc[2]
-    assert wc[1] != uc[1]*alpha + vc[1]*beta
-    return dict(m06_unique_edge_failure=True, p1_conj_normalizes_pgl2=True, p2_conj_breaks_collinearity=True)
+    # Affine-chart A^2(H) right-collinearity failure: (0,0), (1,I), (J,K)=(1,I)*J are right-collinear,
+    # whereas their coordinatewise conjugates (0,0), (1,-I), (-J,-K) are not:
+    assert ONE*J == J and I*J == K
+    assert ONE*(-J) == -J and (-I)*(-J) == K and K != -K
+    return dict(m06_unique_edge_failure=True, a2_conj_breaks_collinearity=True)
 
 def main():
     ap = argparse.ArgumentParser()
