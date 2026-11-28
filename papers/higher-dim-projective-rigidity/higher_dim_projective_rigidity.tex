@@ -357,13 +357,20 @@ $G^{(d)}_{n,I}(F)$. On $C_0$, swapping two markings in $I$ (when $k\ge 2$) or
 transposing two vertices of the clique $C_0$ (when $k=1$, $|C_0|\ge 3$) gives a
 nontrivial graph automorphism $\tau$ of $C_0$. Extending $\tau$ by the identity
 on $X(d+1,n)(F)\setminus C_0$ gives a graph automorphism of $G^{(d)}_{n,I}(F)$
-that fixes $C_1$ pointwise yet moves $C_0$. No natural automorphism
-$(\sigma,\alpha)\in(S_I\times S_{I^c})\times\Aut(F)$ can do this: fixing $C_1$
-pointwise fixes the ordering of all markings in $I$ (as generic tuples in $C_1$
-have distinct coordinates in $I$) and fixes every coordinate of every point
-$u\in U$ appearing in $C_1$ (hence fixes all of $F$ and all markings in $I^c$),
-forcing $(\sigma,\alpha)=(\id,\id)$. Thus $G^{(d)}_{n,I}(F)$ is not
-semilinearly rigid.
+that fixes $C_1$ pointwise yet moves $C_0$. No natural automorphism $(\sigma,\alpha)\in(S_I\times S_{I^c})\times\Aut(F)$
+can fix $C_1$ pointwise while moving $C_0$: if $(\sigma,\alpha)$ fixes every
+vertex of $C_1=\pi_I^{-1}(y_1)$, then first $\sigma|_I=\id_I$ (since for
+$k\ge 2$ we may pick $(y_1,x_1,\dots,x_k)\in C_1$ whose $k$ coordinates in $I$
+are pairwise distinct in $U$, and if $\sigma(i)\ne i$ then varying $x_i$ while
+keeping all other coordinates fixed moves the vertex unless $\alpha$ acts
+trivially on every $x_i$ and $\sigma(i)=i$); second, normalizing the first
+$d+2$ points of $y_1$ to $\cB$, the remaining points $x_i$ ($i\in I$) range
+over the complement of at most $\binom{n-1}{d}$ hyperplanes in $\PP^d(F)$
+(nonempty and Zariski-dense in $\PP^d(F)$, containing all of $U$ minus at most
+$\binom{n-1}{d}$ hyperplanes), so $\sigma|_{I^c}$ and $\alpha$ must fix every
+frame point and every coordinate ratio on a complement of $\le\binom{n-1}{d}$
+hyperplanes, forcing $\sigma|_{I^c}=\id$ and $\alpha=\id$ under $|F|>q_0(d,n)$.
+Thus $G^{(d)}_{n,I}(F)$ is not semilinearly rigid.
 
 Set the consolidated finite-field cutoff
 \[
@@ -453,17 +460,23 @@ We first recover the $k$ fibration classes:
     their normalized base points are adjacent in $B^{(d)}(F)$, i.e.\ lie in
     the union of the $M$ pencil hyperplanes through the base point of $L_j$ in
     the $(i,j)$-chart. When $j\ne j_0$, the transition from the $(i,j_0)$-chart
-    to the $(i,j)$-chart exchanges one frame vector with $x_{j_0}$, which acts
-    on projective coordinates by a birational Cremona map whose coordinate
-    ratios have degree at most $2$; hence each of the $M$ pencil hyperplanes in
-    the $(i,j)$-chart pulls back in the fixed $(i,j_0)$-chart $U$ to a proper
-    algebraic hypersurface of degree at most $2$. Over $\F_q$, a hypersurface
-    of degree at most $2$ in $\PP^d(\F_q)$ contains at most
-    $2\frac{q^d-1}{q-1}$ points (by the standard degree-$2$ projective
-    point-count bound $q^{d-1}+(q^{d-1}-1)/(q-1)\le 2(q^d-1)/(q-1)$ on each
-    irreducible component, or $2$ hyperplanes when reducible). Thus each
-    outside fibre $L_j\notin\cP_i$ is disjoint from at most
-    $2M\frac{q^d-1}{q-1}$ fibres of $\cP_i$. Under
+    to the $(i,j)$-chart exchanges one frame vector $e_s$ with
+    $x_{j_0}=[x_1:\dots:x_{d+1}]$ (keeping $\mathbf{1}=[1:\dots:1]$ fixed);
+    explicitly, the diagonal-plus-rank-$1$ change of frame sends
+    $[x_1:\dots:x_{d+1}]$ to $[y_1:\dots:y_{d+1}]$ with
+    $y_r=(x_r-x_s)^{-1}$ for $r\ne s$ (up to fixed nonzero frame scalars).
+    Each of the $M$ pencil hyperplanes in the $(i,j)$-chart is defined by a
+    linear form supported on at most $3$ coordinates
+    $a y_{r_1}+b y_{r_2}+c y_{r_3}=0$ with $a+b+c=0$ (or
+    $a y_{r_1}+b y_{r_2}=0$ when $r_3=d+2$). Substituting
+    $y_r=(x_r-x_s)^{-1}$ and clearing the common denominator
+    $\prod_t(x_{r_t}-x_s)$ produces a nonzero homogeneous polynomial of degree
+    at most $2$ in $(x_1,\dots,x_{d+1})$ (the degree-$3$ terms vanish because
+    $a+b+c=0$). Over $\F_q$, any proper projective hypersurface of degree
+    $r\le 2$ in $\PP^d(\F_q)$ contains at most
+    $r q^{d-1}+\frac{q^{d-1}-1}{q-1}\le 2\frac{q^d-1}{q-1}$ points (Serre's
+    bound \cite{Serre1991}). Thus each outside fibre $L_j\notin\cP_i$ is
+    disjoint from at most $2M\frac{q^d-1}{q-1}$ fibres of $\cP_i$. Under
     $|F|>2(d+4)M+\binom{d+2}{d}$ (or infinite $F$),
     \[
       |U| \;\ge\; \frac{q^{d+1}-1}{q-1} - \binom{d+2}{d}\frac{q^d-1}{q-1}
@@ -546,9 +559,10 @@ $C_9:=\{(u_4,u_5)\}\cup\{(a,u_5):a\in A\}\cup\{(u_4,b):b\in B\}$, where
        \bigl(\tfrac{3-i}{4},1+\tfrac{i}{2}\bigr),\;
        \bigl(-\tfrac{i}{2},\tfrac{1+i}{4}\bigr)\Bigr\}.
 \end{align*}
-Then $C_9$ is a maximal non-fibre $9$-clique in $G^{(2)}_6(\Q(i))$ with
-fibre-size profile $[5,1,1,1,1]$ in classes $\{4,5\}$ and $[2,2,2,2,1]$ in
-classes $\{0,1,2,3\}$. All $3\times 3$ determinant norms and nonzero
+Then $C_9$ is a maximal non-fibre $9$-clique in $G^{(2)}_6(K)$ for every field
+extension $K/\Q(i)$ (since all $40$ unique triangle completions already lie in
+$\Q(i)$), with fibre-size profile $[5,1,1,1,1]$ in classes $\{4,5\}$ and
+$[2,2,2,2,1]$ in classes $\{0,1,2,3\}$. All $3\times 3$ determinant norms and nonzero
 coordinate-difference norms of $C_9$ are supported exclusively on $\{2,5\}$, so
 $C_9$ reduces to a legal $9$-clique in $G^{(2)}_6(F)$ over every field $F$ of
 characteristic $\ne 2,5$ containing $\sqrt{-1}$.
@@ -895,13 +909,15 @@ Let $D$ be a non-commutative division ring.
     whereas for $n\le 5$ conjugation acts trivially because any two imaginary
     parts can be simultaneously negated by $\SO(3)=\Inn(\HH)$), so
     $\Aut^\pm(\HH)/\Inn(\HH)\cong C_2$ acts faithfully on $G_n(\HH)$ for all
-    $n\ge 6$. At $d\ge 2$, by contrast, applying quaternion conjugation
-    coordinatewise on the affine chart $\Aff^2(\HH)\subset\PP^2(\HH)$ breaks
-    right-collinearity: the three points $(0,0)$, $(1,\mathbf{i})$, and
-    $(\mathbf{j},\mathbf{k})=(1,\mathbf{i})\mathbf{j}$ are right-collinear,
-    whereas their coordinatewise conjugates $(0,0)$, $(1,-\mathbf{i})$, and
-    $(-\mathbf{j},-\mathbf{k})$ are not (since
-    $(1,-\mathbf{i})(-\mathbf{j})=(-\mathbf{j},\mathbf{k})\ne(-\mathbf{j},-\mathbf{k})$).
+    $n\ge 6$. At $d\ge 2$, by contrast, for any non-commutative division ring
+    $D$ with non-commuting elements $a,b\in D$ and any anti-automorphism
+    $\sigma$ of $D$ with $\sigma(ab)\ne\sigma(a)\sigma(b)$ (in particular,
+    quaternion conjugation on $\HH$ with $a=\mathbf{i},b=\mathbf{j}$), applying
+    $\sigma$ coordinatewise on the affine chart $\Aff^2(D)\subset\PP^2(D)$
+    breaks right-collinearity: the three points $(0,0)$, $(1,a)$, and
+    $(b,ab)=(1,a)b$ are right-collinear, whereas their coordinatewise images
+    $(0,0)$, $(1,\sigma(a))$, and $(\sigma(b),\sigma(ab))$ are not (since
+    $(1,\sigma(a))\sigma(b)=(\sigma(b),\sigma(a)\sigma(b))\ne(\sigma(b),\sigma(ab))$).
 \end{enumerate}
 \end{proposition}
 
@@ -984,6 +1000,10 @@ Functions}, Ast\'erisque \textbf{165} (1988).
 \bibitem{MacWilliamsSloane1977}
 F.~J.~MacWilliams and N.~J.~A.~Sloane, \emph{The Theory of Error-Correcting
 Codes}, North-Holland, Amsterdam, 1977.
+
+\bibitem{Serre1991}
+J.-P.~Serre, \emph{Lettre \`a M.~Tsfasman}, Ast\'erisque \textbf{198--200}
+(1991), 351--353.
 
 \bibitem{ContinuationPaper}
 T.~Rudd, \emph{Reconstructing Projective Frames from Their Continuation Graphs},
