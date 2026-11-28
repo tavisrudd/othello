@@ -250,10 +250,16 @@ def verify_qi_9clique():
     def d3(u,v,w):
         return u[0]*(v[1]*w[2]-v[2]*w[1]) - u[1]*(v[0]*w[2]-v[2]*w[0]) + u[2]*(v[0]*w[1]-v[1]*w[0])
     def np2(pts):
-        p0,p1,p2,p3 = pts[:4]
+        spts = [tuple(sp.sympify(c) for c in pt) for pt in pts]
+        p0,p1,p2,p3 = spts[:4]
         c0,c1,c2 = d3(p3,p1,p2), d3(p0,p3,p2), d3(p0,p1,p3)
-        return tuple((sp.cancel((d3(v,p1,p2)/c0)/(d3(p0,p1,v)/c2)),
-                      sp.cancel((d3(p0,v,p2)/c1)/(d3(p0,p1,v)/c2))) for v in pts[4:])
+        out = []
+        for v in spts[4:]:
+            x = sp.cancel((d3(v,p1,p2)/c0)/(d3(p0,p1,v)/c2))
+            y = sp.cancel((d3(p0,v,p2)/c1)/(d3(p0,p1,v)/c2))
+            assert not x.atoms(sp.Float) and not y.atoms(sp.Float)
+            out.append((x, y))
+        return tuple(out)
     u4, u5 = ((1+I)/2, (1-I)/2), ((1-I)/2, (1+I)/2)
     A = [(I, 1-I), ((3+I)/5, (2-I)/5), (1+I/2, -I/2), ((1+I)/4, (3-I)/4)]
     B = [(1-I, (3+I)/5), ((2-I)/5, I), ((3-I)/4, 1+I/2), (-I/2, (1+I)/4)]
@@ -388,6 +394,7 @@ def verify_affine():
             pts = frame + list(v)
             for i in range(n): classes[i].setdefault(norm_a2(F, pts[:i]+pts[i+1:]), []).append(idx)
         k_auts = {}
+        entry = dict(vertices=N, fibre_sizes=sorted({len(f) for f in classes[0].values()}))
         for k in range(2, n + 1):
             adj = [set() for _ in range(N)]
             for c in range(k):
@@ -395,7 +402,20 @@ def verify_affine():
                     for i in range(len(fib)):
                         for j in range(i+1, len(fib)): adj[fib[i]].add(fib[j]); adj[fib[j]].add(fib[i])
             k_auts[str(k)] = nauty_aut_order(N, adj)
-        out[f"A(2,{n})(F_{q})"] = dict(vertices=N, fibre_sizes=sorted({len(f) for f in classes[0].values()}), k_auts=k_auts)
+            if (q, n, k) == (7, 6, 2):
+                seen = [False]*N; chist = {}
+                for u in range(N):
+                    if not seen[u]:
+                        st = [u]; seen[u] = True; sz = 0
+                        while st:
+                            x = st.pop(); sz += 1
+                            for y in adj[x]:
+                                if not seen[y]: seen[y] = True; st.append(y)
+                        chist[str(sz)] = chist.get(str(sz), 0) + 1
+                assert chist == {"114": 16, "104": 12, "96": 3}
+                entry["k2_component_hist"] = chist
+        entry["k_auts"] = k_auts
+        out[f"A(2,{n})(F_{q})"] = entry
     return out
 
 def verify_quaternions():

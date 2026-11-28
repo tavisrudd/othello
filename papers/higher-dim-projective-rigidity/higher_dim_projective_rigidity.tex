@@ -368,7 +368,7 @@ semilinearly rigid.
 Set the consolidated finite-field cutoff
 \[
   q_0(d,n) := \max\Bigl(\binom{3n-2d-5}{d},\; M^2+\binom{d+2}{d},\;
-  M\binom{d+2}{d}+2,\; (d+4)M+\binom{d+2}{d},\; \binom{d+3}{d}+d+4\Bigr),
+  M\binom{d+2}{d}+2,\; 2(d+4)M+\binom{d+2}{d},\; \binom{d+3}{d}+d+4\Bigr),
 \]
 and assume $F,F'$ are infinite or $|F|,|F'|>q_0(d,n)$.
 
@@ -445,22 +445,39 @@ We first recover the $k$ fibration classes:
 
     To recover the $k$ fibration classes, form the fibre-disjointness graph
     $\overline{\cI}$ on the set of fibres. Two fibres in the same class $\cP_i$
-    are disjoint. If $L_i\in\cP_i$ and $L_j\in\cP_j$ ($i\ne j$) are disjoint,
-    normalizing the $d+2$ coordinates outside $\{i,j\}$ to $\cB$ shows that
-    $L_i$ and $L_j$ are disjoint if and only if their normalized base points
-    $x_j,y_i\in U$ are adjacent in $B^{(d)}(F)$ (i.e.\ equal or adjacent in
-    $H^{(d)}(F)$). Because $x_j=y_i$ lies in every pencil hyperplane through
-    $y_i$, the set of $\pi_i$-fibres disjoint from $L_j$ is contained in the
-    union of the $M$ pencil hyperplanes through $y_i$ in $U$. Under
-    $|F|>(d+4)M+\binom{d+2}{d}$, no $\le k$ fibres outside $\cP_i$ can dominate
-    $\cP_i$ in $\overline{\cI}$ (and each $\cP_i$ is a maximal clique).
-    Conversely, for any maximal clique $C$ of $\overline{\cI}$ not equal to any
-    $\cP_i$, for each class $\cP_i$ meeting $C$ pick $L'_i\in C\setminus\cP_i$;
-    then $C\cap\cP_i$ lies in at most $M$ pencil hyperplanes of $U$, so there
-    exists a fibre $W_i\in\cP_i\setminus C$ dominating $C\cap\cP_i$ in
-    $\overline{\cI}$. Thus $C\subseteq\bigcup_i N(W_i)$ is dominated by at most
-    $k$ outside fibres, proving that the $k$ fibration classes are precisely
-    the $k$-undominated maximal cliques of $\overline{\cI}$.
+    are disjoint. Fix one reference class $j_0\ne i$ and normalize the $d+2$
+    markings outside $\{i,j_0\}$ to $\cB$, identifying $\cP_i$ with
+    $U\subset\PP^d(F)$ via the remaining coordinate $x_{j_0}\in U$. For any
+    fibre $L_j\in\cP_j$ ($j\ne i$), normalizing the $d+2$ markings outside
+    $\{i,j\}$ to $\cB$ shows that $L_i$ and $L_j$ are disjoint if and only if
+    their normalized base points are adjacent in $B^{(d)}(F)$, i.e.\ lie in
+    the union of the $M$ pencil hyperplanes through the base point of $L_j$ in
+    the $(i,j)$-chart. When $j\ne j_0$, the transition from the $(i,j_0)$-chart
+    to the $(i,j)$-chart exchanges one frame vector with $x_{j_0}$, which acts
+    on projective coordinates by a birational Cremona map whose coordinate
+    ratios have degree at most $2$; hence each of the $M$ pencil hyperplanes in
+    the $(i,j)$-chart pulls back in the fixed $(i,j_0)$-chart $U$ to a proper
+    algebraic hypersurface of degree at most $2$. Over $\F_q$, a hypersurface
+    of degree at most $2$ in $\PP^d(\F_q)$ contains at most
+    $2\frac{q^d-1}{q-1}$ points (by the standard degree-$2$ projective
+    point-count bound $q^{d-1}+(q^{d-1}-1)/(q-1)\le 2(q^d-1)/(q-1)$ on each
+    irreducible component, or $2$ hyperplanes when reducible). Thus each
+    outside fibre $L_j\notin\cP_i$ is disjoint from at most
+    $2M\frac{q^d-1}{q-1}$ fibres of $\cP_i$. Under
+    $|F|>2(d+4)M+\binom{d+2}{d}$ (or infinite $F$),
+    \[
+      |U| \;\ge\; \frac{q^{d+1}-1}{q-1} - \binom{d+2}{d}\frac{q^d-1}{q-1}
+          \;>\; 2(d+4)M\frac{q^d-1}{q-1},
+    \]
+    so no $\le k$ fibres outside $\cP_i$ can dominate $\cP_i$ in $\overline{\cI}$
+    (and each $\cP_i$ is a maximal clique). Conversely, for any maximal clique
+    $C$ of $\overline{\cI}$ not equal to any $\cP_i$, for each class $\cP_i$
+    meeting $C$ pick $L'_i\in C\setminus\cP_i$; then $C\cap\cP_i$ has size at
+    most $2M\frac{q^d-1}{q-1}<|U|$, so there exists a fibre
+    $W_i\in\cP_i\setminus C$ dominating $C\cap\cP_i$ in $\overline{\cI}$. Thus
+    $C\subseteq\bigcup_i N(W_i)$ is dominated by at most $k$ outside fibres,
+    proving that the $k$ fibration classes are precisely the $k$-undominated
+    maximal cliques of $\overline{\cI}$.
 \end{itemize}
 Restricting any isomorphism $\Phi:G^{(d)}_{n,I}(F)\to G^{(d)}_{n,I}(F')$ to an
 $(n-d-2)$-subset $J\subseteq I$ applies the $k=n-d-2$ result to give a unique
@@ -570,10 +587,10 @@ Appendix~\ref{sec:verification}) establishes:
     is semilinearly rigid for $k=2,3,4,5$, while at $k=6$,
     $|\Aut(G^{(2)}_6(\F_7))|=1440=2\cdot|S_6|$. The extra involution is Gale
     duality, which fixes precisely the $60$ configurations lying on a conic in
-    $\PP^2(\F_7)$ (automatically smooth, since no singular conic — a union of
-    two lines — can contain a $6$-arc with no $3$ collinear; verified by the
-    reduced $3\times 3$ conic determinant) and maps $0/120$ original fibres to
-    fibres (creating a disjoint second $6$-class resolution of non-fibre
+    $\PP^2(\F_7)$ (automatically smooth, since no geometrically singular conic
+    --- a union of two lines, possibly coincident --- can contain a $6$-arc
+    with no $3$ collinear; verified by the reduced $3\times 3$ conic
+    determinant) and maps $0/120$ original fibres to fibres (creating a disjoint second $6$-class resolution of non-fibre
     $7$-cliques). Equivalently, in $\PP^2(\F_7)$ (and not for $q=8,9$), the
     point-deletion and point-projection graphs on $6$-arcs coincide (under
     MDS-code duality, the puncturing and shortening graphs on $[6,3,4]_7$ MDS
@@ -710,9 +727,10 @@ $\cA$.
 Inside $\PP^d(F)$, $U_{\mathrm{aff}}$ is the complement of the $d+2$
 hyperplanes $\cH_{\mathrm{aff}}(\cA)$ consisting of the $d+1$ coordinate
 hyperplanes $X_r=0$ and the hyperplane at infinity $\sum_{r=0}^d X_r=0$. Each
-ratio hyperplane $P=\{X_r/X_s=c\}\cap U_{\mathrm{aff}}$ ($c\in F^\times$,
-$c\ne -1$ when $d=2$; in all cases $|P|$ misses at most $d+2$ proper subspaces
-of a projective hyperplane) satisfies
+ratio hyperplane $P=\{X_r/X_s=c\}\cap U_{\mathrm{aff}}$ ($c\in F^\times$;
+note that $c=-1$ is also a valid ratio slice for every $d\ge 2$, including in
+characteristic $2$, since $\sum_{t\notin\{r,s\}} X_t\ne 0$ generically) misses
+at most $d+2$ proper subspaces of a projective hyperplane, so
 \[
   |P| \;\ge\; \frac{q^d-1}{q-1} - (d+2)\frac{q^{d-1}-1}{q-1}
       \;>\; M^2\frac{q^{d-1}-1}{q-1}
@@ -869,7 +887,9 @@ Let $D$ be a non-commutative division ring.
     coordinates, every anti-automorphism $\sigma$ of $D$ (fixing $\infty$)
     normalizes $\PGL_2(D)$, since $\sigma(x+b)=\sigma(x)+\sigma(b)$,
     $\sigma(x^{-1})=\sigma(x)^{-1}$, and
-    $\sigma(ax)=\sigma(x)\sigma(a)=[\sigma(x):\sigma(a)^{-1}]\in\PGL_2(D)$.
+    $\sigma(ax)=\sigma(x)\sigma(a)$, which is realized by the diagonal matrix
+    $\mathrm{diag}(1,\sigma(a)^{-1})\in\PGL_2(D)$ acting on the left on right
+    homogeneous coordinates $[\sigma(x):1]\mapsto[\sigma(x):\sigma(a)^{-1}]=[\sigma(x)\sigma(a):1]$.
     For $n\ge 6$ over $\HH$, quaternion conjugation acts nontrivially on
     $M_{0,n}(\HH)$ (swapping the distinct orbits $p$ and $q$ of part~(i),
     whereas for $n\le 5$ conjugation acts trivially because any two imaginary
@@ -927,7 +947,7 @@ $\{2,5\}$, and finite max non-fibre cliques $7,8,9$ for $q=7,8,9$),
 $A(2,5)(\F_{5,7})$, $A(2,6)(\F_7)$, and rational-quaternion checks.
 \begin{flushleft}\footnotesize
 Files: \path{verification/verify_paper3b_census.py}, \path{verification/verify_paper3b_census.json}\\
-JSON SHA-256: \texttt{d5c3210a454b2c213b4f3c5378253b5659960608975f33a663381cc6e7bd2ee9}\\
+JSON SHA-256: \texttt{e57f36cf239178950714b79c70d93455b0d228a5f0677b1546b70f225327a4a6}\\
 Replay: \texttt{python3 verification/verify\_paper3b\_census.py}\\
 \hspace*{3.4em}\texttt{-{}-check verification/verify\_paper3b\_census.json}
 \end{flushleft}
