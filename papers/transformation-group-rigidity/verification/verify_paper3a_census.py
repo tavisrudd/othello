@@ -1,12 +1,16 @@
-"""Deterministic verification bundle for Paper III-A:
+"""Deterministic finite census bundle for Paper III-A:
 Universal Combinatorial Rigidity of Forgetful-Map and Outlier-Consistency Graphs
 on Transformation-Group Configuration Spaces.
 
-Certifies:
-1. Universal Meta-Theorem (f=1, n=5): S_3 (720), C_7 (720), D_4 (960), Q_8 (2880).
-2. r-Outlier Consistency Rigidity (r=2, f=1, n=5): C_7 (720), D_4 (960), Q_8 (2880).
-3. Unlabeled asymmetric rigidity: C_13 (n=5, |Aut|=12), AGL(1,17) (n=6, |Aut|=1).
+Computes exact finite automorphism-group orders via nauty (dreadnaut) for:
+1. Labeled f=1, n=5 groups: S_3 (720), C_7 (720), D_4 (960), Q_8 (2880).
+2. r=2 outlier-consistency graphs (f=1, n=5): C_7 (720), D_4 (960), Q_8 (2880).
+3. Unlabeled finite examples: C_13 (n=5, |Aut|=12), AGL(1,17) (n=6, |Aut|=1).
 4. Non-transitive free action: C_3 on 6 points (2 orbits, f=1, n=5, |Aut|=1440).
+
+Note: several of these small finite instances lie below the sufficient asymptotic
+cutoffs of the general theorems and illustrate that rigidity already holds at
+small orders.
 
 Replay (working directory verification/):
   nix-shell -p nauty python3 --run 'python3 verify_paper3a_census.py --check verify_paper3a_census.json'
