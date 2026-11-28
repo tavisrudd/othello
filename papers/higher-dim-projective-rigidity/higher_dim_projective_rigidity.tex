@@ -380,14 +380,14 @@ produces a tuple moved by $\sigma$, forcing $\sigma|_I=\id_I$). Second,
 because $(\sigma,\alpha)$ fixes $y_1$ and every configuration
 $(y_1,x_1,\dots,x_k)\in C_1$, the induced semilinear map $\varphi$ on
 $\PP^d(F)$ fixes all points of $S:=U\setminus\bigcup_{H\in\cH(y_1)} H$ (a
-complement of at most $N:=\binom{n-1}{d}$ hyperplanes in $\PP^d(F)$). Any
-collineation $\varphi\in\PGammaL_{d+1}(F)$ fixing every point of $S$ is the
-identity: for any line $L\subset\PP^d(F)$ not contained in $\cH(y_1)$, $L$
-contains at least $|F|+1-N\ge 4$ points of $S$ (under $|F|>q_0(d,n)\ge N+3$),
-and any line in $\PP^d(F)$ is met by enough such lines that every point of
-$\PP^d(F)$ lies on a line with $\ge 4$ fixed points; since $\varphi$ fixes a
-projective frame in $S$ and every point of a line through $3$ fixed points,
-$\varphi=\id$ on all of $\PP^d(F)$, forcing $\sigma|_{I^c}=\id$ and
+complement of at most $N:=\binom{n-1}{d}$ hyperplanes in $\PP^d(F)$). Any collineation $\varphi\in\PGammaL_{d+1}(F)$ fixing every point of $S$ is
+the identity on all of $\PP^d(F)$: for any point $p\in\PP^d(F)$, since
+$|S|\ge\frac{q^{d+1}-1}{q-1}-N\frac{q^d-1}{q-1}>q^{d-1}$ under $|F|>q_0(d,n)$,
+there exist at least two distinct lines $L_1,L_2$ through $p$ each containing a
+point of $S$ (hence not contained in any hyperplane of $\cH(y_1)$); each $L_t$
+meets $S$ in at least $|F|+1-N\ge 2$ fixed points and is therefore preserved
+setwise by $\varphi$, so $\varphi$ fixes their intersection $p=L_1\cap L_2$.
+Thus $\varphi=\id$ on all of $\PP^d(F)$, forcing $\sigma|_{I^c}=\id$ and
 $\alpha=\id$. Thus $G^{(d)}_{n,I}(F)$ is not semilinearly rigid.
 
 Set the consolidated finite-field cutoff
@@ -587,8 +587,8 @@ $C_9:=\{(u_4,u_5)\}\cup\{(a,u_5):a\in A\}\cup\{(u_4,b):b\in B\}$, where
        \bigl(-\tfrac{i}{2},\tfrac{1+i}{4}\bigr)\Bigr\}.
 \end{align*}
 Then $C_9$ is a maximal non-fibre $9$-clique in $G^{(2)}_6(K)$ for every field
-extension $K/\Q(i)$ (since all $40$ unique triangle completions already lie in
-$\Q(i)$), with fibre-size profile $[5,1,1,1,1]$ in classes $\{4,5\}$ and
+extension $K/\Q(i)$ (since all $40$ ordered candidate-completion cases already
+lie in $\Q(i)$), with fibre-size profile $[5,1,1,1,1]$ in classes $\{4,5\}$ and
 $[2,2,2,2,1]$ in classes $\{0,1,2,3\}$. All $3\times 3$ determinant norms and nonzero
 coordinate-difference norms of $C_9$ are supported exclusively on $\{2,5\}$, so
 $C_9$ reduces to a legal $9$-clique in $G^{(2)}_6(F)$ over every field $F$ of

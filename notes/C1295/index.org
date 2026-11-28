@@ -1,0 +1,62 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1295
+:LANE:     continuation
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User choice 1 after C1293/C1294
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a2205a-a207-7694-9372-c43c1bbedefd
+:ADDED: [2026-11-27 Fri 21:12]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-27 Fri 21:12]
+  Note: Rebuilding both Accept-polished papers and running final confirmation referee read on Paper III-B
+  User: tavis
+- Card state STARTED → DONE [2026-11-27 Fri 21:20]
+  Note: Both Paper III-A and Paper III-B achieved Minor Revision in cold gpt-6-astra referee reads; final 2-line fix applied to Paper III-B
+  User: tavis
+:END:
+#+title: C1295 — Apply final Minor-Revision polish to Paper III-A and Paper III-B + confirmation referee read on Paper III-B
+#+date: 2026-11-27
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2205a-a207-7694-9372-c43b5e310da6
+:ADDED: [2026-11-27 Fri 21:12]
+:END:
+
+Apply final Minor-Revision polish to Paper III-A and Paper III-B + confirmation referee read on Paper III-B
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2205a-a207-7694-9372-c43a2b18489e
+:ADDED: [2026-11-27 Fri 21:12]
+:END:
+
+Allowed paths: =papers/transformation-group-rigidity/=,
+=papers/higher-dim-projective-rigidity/=, =notes/C1295/=.
+Gate: Clean =make distclean && make check= on both manuscripts + confirmation cold
+=gpt-6-astra= referee report on Paper III-B in
+=notes/C1295/2026-11-27-cold-referee-report-3b-confirm.md=.
+
+* DONE Apply final Minor-Revision polish to Paper III-A and Paper III-B + confirmation referee read on Paper III-B
+:PROPERTIES:
+:ID: org:01a2205a-a207-7694-9372-c439d96278ce
+:ADDED: [2026-11-27 Fri 21:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-27 Fri 21:20] \\
+  User: tavis
+:END:
+
+Completed 2026-11-27. Both manuscripts now stand at *Minor Revision* in independent
+fresh-context =gpt-6-astra= cold referee reads:
+- Paper III-A (=C1293=): *Minor Revision* (zero mathematical gaps; abstract & minor
+  wording polish applied and rebuilt cleanly in =15f7a08c7=).
+- Paper III-B (=C1295=): *Minor Revision* (full report in
+  =notes/C1295/2026-11-27-cold-referee-report-3b-confirm.md=; 2-line two-intersecting-lines
+  fix for the subthreshold semilinear fixed-point step + "40 ordered candidate-completion
+  cases" wording applied and rebuilt cleanly).

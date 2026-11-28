@@ -51,6 +51,7 @@
 - [2026-11-27 Fri 19:28] [[file:../C1292/index.org][C1292]] — Paper III-B referee read #4: zero counterexamples; all core theorems and computations independently verified; 4 short lemma expansions left
 - [2026-11-27 Fri 21:11] [[file:../C1293/index.org][C1293]] — Paper III-A achieved Minor Revision with zero mathematical gaps in all 4 main theorems
 - [2026-11-27 Fri 21:11] [[file:../C1294/index.org][C1294]] — Paper III-B cold referee report archived (Major Revision; exact 2-line projective/affine critical frame-change formulas supplied)
+- [2026-11-27 Fri 21:20] [[file:../C1295/index.org][C1295]] — Both Paper III-A and Paper III-B achieved Minor Revision in cold gpt-6-astra referee reads; final 2-line fix applied to Paper III-B
 * COMMENT meta
 :PROPERTIES:
 :LANE: continuation
