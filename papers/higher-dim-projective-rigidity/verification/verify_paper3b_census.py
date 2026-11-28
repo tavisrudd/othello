@@ -151,6 +151,7 @@ def verify_projective_d2_d3():
             (a1,b1),(a2,b2) = v; neg = F.neg_t
             return norm_P2_F(F, [(neg[1],neg[a1],neg[a2]),(neg[1],neg[b1],neg[b2]),(neg[1],neg[1],neg[1]),(1,0,0),(0,1,0),(0,0,1)])
         gp = [v2i[gd(v)] for v in verts]
+        assert len(set(gp)) == N and all(gp[gp[i]] == i for i in range(N))
         pres = all(gp[w] in adj[gp[u]] for u in range(N) for w in adj[u])
         fixed_idx = {i for i in range(N) if gp[i] == i}
         conic_idx = {i for i, v in enumerate(verts) if on_conic_F(F, v[0], v[1])}

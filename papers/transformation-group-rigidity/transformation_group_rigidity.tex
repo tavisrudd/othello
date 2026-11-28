@@ -78,8 +78,8 @@ We prove four rigidity theorems for free $f$-frame actions. First, for every
 $n\ge f+4$ under explicit separation, connectivity, diagonal-recovery, and
 cycle-overlap hypotheses (all verified directly for unrestricted configurations
 $\Conf_n(X)$ whenever $|X|\ge\max(n+2,2f+2)$), every graph isomorphism
-$\Gamma_n(X,G)\to\Gamma_n(X',G')$ is induced by a bijection $X\to X'$
-conjugating $G$ onto $G'$, yielding
+$\Gamma_n(X,G)\to\Gamma_n(X',G')$ is induced by a coordinate permutation
+$\sigma\in S_n$ and a bijection $X\to X'$ conjugating $G$ onto $G'$, yielding
 $\Aut(\Gamma_n(X,G))\cong S_n\times(N_{\Aut(\cC)}(G)/G)$. Second, at the finite
 size-$2$-fibre boundary $|X|=n+1$ ($n\ge 2$), the same normalizer quotient
 holds for the star-transposition Schreier graph $\Sch(G\backslash S_{n+1},S)$
@@ -91,12 +91,13 @@ Fourth, for every outlier budget $r\ge 1$ and $n\ge\max(f+2r,f+4)$ under a
 slice-covering condition, $\Gamma^{(r)}_n(X,G)$ canonically recovers
 $\Gamma^{(1)}_n(X,G)$ via $N_r$-undominated maximal cliques, giving
 $\Aut(\Gamma^{(r)}_n(X,G))\cong S_n\times(N_{\Aut(\cC)}(G)/G)$. We also show
-that the diagonal-recovery hypothesis is essential: non-antipodal spherical
-configurations in $(S^2,\SO(3))$ admit an extra coordinatewise sign-flip
-subgroup $C_2^n\rtimes S_n$. Corollaries include complete isomorphism recovery
-of every group $G$ of order $|G|\ge 7$ from $\Gamma_5(G,G)$ (and of every group
-of order $|G|>65$ from $\Gamma^{(2)}_5(G,G)$), together with finite
-computational evidence that rigidity already sets in at smaller orders.
+that bare freeness on $f$-frames is not sufficient without separation and
+diagonal invariance: non-antipodal spherical configurations in $(S^2,\SO(3))$
+admit an extra coordinatewise sign-flip subgroup $C_2^n\rtimes S_n$.
+Corollaries include complete isomorphism recovery of every group $G$ of order
+$|G|\ge 7$ from $\Gamma_5(G,G)$ (and of every group of order $|G|>65$ from
+$\Gamma^{(2)}_5(G,G)$), together with selected small-order examples showing
+that rigidity already sets in at smaller orders.
 \end{abstract}
 
 \noindent\textbf{Keywords.} configuration spaces; transformation groups;
@@ -135,7 +136,7 @@ companion paper \cite{HigherDimRigidityPaper}.
 \subsection{Setup and main theorems}
 
 Let $X$ be a set, let $G\le\Sym(X)$ be a group acting on $X$, and let $f\ge 1$
-and $n\ge f$ be integers. Let $\cC_n(X)\subseteq\Conf_n(X)$ be a nonempty $G$-
+and $n\ge f+2$ be integers. Let $\cC_n(X)\subseteq\Conf_n(X)$ be a nonempty $G$-
 and $S_n$-invariant family of ordered $n$-tuples of distinct elements of $X$.
 For $f\le m\le n$, define $\cC_m(X)\subseteq\Conf_m(X)$ to be the projection of
 $\cC_n(X)$ onto the first $m$ coordinates (equivalently, by $S_n$-invariance,
@@ -173,7 +174,9 @@ $B,\tilde B\in\cC_f(X)$ by an edge of slot label $s\in\{1,\dots,f\}$ when they
 differ only in coordinate $s$ and the \emph{common-extension graph} on
 $U_B\cap U_{\tilde B}$ (joining $x\ne y$ when there exists
 $(x_1,\dots,x_{n-f})$ containing both $x$ and $y$ that extends both $B$ and
-$\tilde B$ to $\cC_n(X)$) is connected and nonempty. For $B\in\cC_f(X)$ and
+$\tilde B$ to $\cC_n(X)$) is connected and contains at least one edge (in
+particular, $B$ and $\tilde B$ admit at least one common extension to
+$\cC_n(X)$). For $B\in\cC_f(X)$ and
 $r\in\{1,\dots,f\}$, let $\cF(B,r)\subseteq\cC_f(X)$ denote the connected
 component of $B$ in the subgraph of $\cG_1(\cC_f)$ obtained by deleting all
 edges of slot label $r$ (so every frame in $\cF(B,r)$ has $b_r$ in slot $r$).
@@ -232,10 +235,12 @@ self-diagonal invariance,
 Proposition~\ref{prop:unrestricted} proves directly that (T0)--(T3) and
 diagonal invariance hold for all unrestricted configuration spaces
 $\cC_n(X)=\Conf_n(X)$ with $|X|\ge\max(n+2,2f+2)$. On the other hand,
-Proposition~\ref{prop:sphere-counterexample} shows that diagonal invariance is
-genuinely necessary: non-antipodal spherical configurations $(S^2,\SO(3))$ fail
-diagonal invariance ($M_{i,j}(B)$ splits into $K_{2,2}$ components) and admit
-an extra coordinatewise sign-flip subgroup $C_2^n\rtimes S_n$.
+Proposition~\ref{prop:sphere-counterexample} shows that bare freeness on
+$f$-frames is not sufficient without (T0)--(T3) and diagonal invariance:
+non-antipodal spherical configurations $(S^2,\SO(3))$ fail both frame
+separation (T0) and diagonal invariance (their $M_{i,j}(B)$ splits into
+$K_{2,2}$ components) and admit an extra coordinatewise sign-flip subgroup
+$C_2^n\rtimes S_n$.
 
 At the finite boundary $|X|=n+1$ (where fibres have size $2$ and (T1) fails),
 the same normalizer quotient persists whenever $G$ has minimal degree
@@ -253,9 +258,11 @@ only $6$-cycles are the alternating $2$-colour hexagons $(s_is_j)^3=\id$, and
 \end{theorem}
 
 \begin{theorem}[Unlabeled fibre-inclusion recovery]\label{thm:unlabeled}
-Suppose $G\le\Sym(X)$ acts freely on $\cC_f(X)$, $n\ge f+2$, and every fibre
-$L(S):=\{[S\cup\{c\}]:c\in U_S\}$ of $\overline{\Gamma}_n(X,G)$ has size
-strictly greater than
+Suppose $G\le\Sym(X)$ acts freely on $\cC_f(X)$, $n\ge f+2$, and for every
+admissible $(n-1)$-subset $S\subset X$ (defining
+$U_S:=\{c\in X\setminus S : S\cup\{c\}\text{ admits an ordering in }\cC_n(X)\}$)
+the fibre $L(S):=\{[S\cup\{c\}]:c\in U_S\}$ of $\overline{\Gamma}_n(X,G)$ has
+size strictly greater than
 \[
   C(n,f) := 1 + 2n\binom{n-1}{f}\binom{n}{f}f!.
 \]
@@ -265,6 +272,10 @@ automorphism of $\overline{\Gamma}_n(X,G)$ preserves $\{L(S)\}$ and induces an
 automorphism of the two-level incidence poset $[S]\subset[P]$ between
 $(n-1)$-set orbits and $n$-set orbits modulo $G$.
 \end{theorem}
+
+For any integer $N\ge 1$, call a maximal clique $C$ of a graph
+\emph{$N$-undominated} if there do not exist at most $N$ vertices
+$w_1,\dots,w_t\notin C$ ($t\le N$) with $C\subseteq\bigcup_{k=1}^t N(w_k)$.
 
 \begin{theorem}[$r$-Outlier consistency rigidity]\label{thm:outlier}
 Let $(X,G,\cC_n)$ be a free $f$-frame configuration space satisfying (T0)--(T3),
@@ -442,27 +453,43 @@ First, $\varphi:X\to X'$ is injective: for any distinct $u,v\in X$, (T0) gives
 a frame $B\in\cC_f(X)$ with $u,v\in U_B$, and since $\varphi_B:U_B\to U'_{B'}$
 is a bijection, $\varphi(u)=\varphi_B(u)\ne\varphi_B(v)=\varphi(v)$.
 
-Next, observe that the slot-$s$ adjacency relation of $\cG_1(\cC_f)/G$ is
-purely graph-theoretic in $(\Gamma_n(X,G),\pi_1,\dots,\pi_n)$: two components
-$\cM_n(B)$ and $\cM_n(\tilde B)$ of $\Gamma_{n,\{f+1,\dots,n\}}(X,G)$ are
-joined by a slot-$s$ edge of $\cG_1(\cC_f)/G$ if and only if there exist
-$\pi_s$-edges between them whose projections to $U_B$ (identifying
-$U_{f+1}=\dots=U_n$) form a nonempty connected common-extension graph. Because
-$\Phi$ is a class-preserving graph isomorphism, $\Phi$ induces a slot-label-preserving
-graph isomorphism $\cG_1(\cC_f)/G\to\cG_1(\cC'_f)/G'$.
+Now fix $B=(b_1,\dots,b_f)\in\cC_f(X)$ and $r\in\{1,\dots,f\}$, with aligned
+image $B'=(b'_1,\dots,b'_f)\in\cC'_f(X')$. We claim that every
+$B'_1\in\cF'(B',r)$ is the aligned image of some $B_1\in\cF(B,r)$. Proceeding
+by induction along a path $B'=P'_0\to P'_1\to\dots\to P'_k=B'_1$ in
+$\cF'(B',r)$, suppose $P_t\in\cF(B,r)$ has aligned image $P'_t$, and let
+$(P'_t,P'_{t+1})$ be an edge of $\cG_1(\cC'_f)$ with slot label $s\ne r$.
+Because the common-extension graph on $U'_{P'_t}\cap U'_{P'_{t+1}}$ is
+connected and contains at least one edge, there exists at least one common
+extension $(x'_1,\dots,x'_m)$ of both $P'_t$ and $P'_{t+1}$ in $\cC'_n(X')$.
+Set $x_j:=\varphi_{P_t}^{-1}(x'_j)\in U_{P_t}$ ($j=1,\dots,m$). Then
+$\Phi([P_t,x_1,\dots,x_m])=[P'_t,x'_1,\dots,x'_m]$ is joined by a $\pi_s$-edge
+in $\Gamma_n(X',G')$ to $[P'_{t+1},x'_1,\dots,x'_m]$. Since $\Phi^{-1}$
+preserves $\pi_s$, $\Phi^{-1}([P'_{t+1},x'_1,\dots,x'_m])$ is a
+$\pi_s$-neighbor of $[P_t,x_1,\dots,x_m]$ in $\Gamma_n(X,G)$, hence admits a
+unique representative $(P_{t+1},x_1,\dots,x_m)\in\cC_n(X)$ where
+$P_{t+1}\in\cC_f(X)$ agrees with $P_t$ on all coordinates outside slot $s$
+(and $P_{t+1}\ne P_t$).
 
-Now fix $B=(b_1,\dots,b_f)\in\cC_f(X)$ and $r\in\{1,\dots,f\}$. Along any path
-in $\cF(B,r)$ (which uses only edges of slot label $s\ne r$), Step~2 keeps the
-$r$th coordinate of the aligned image frame fixed at $b'_r$. Conversely, any
-path in $\cF'(B',r)\subset\cG_1(\cC'_f)$ starting at $B'$ projects to a path of
-slot-$s$ ($s\ne r$) edges in $\cG_1(\cC'_f)/G'$, pulls back under $\Phi^{-1}$
-to a path of slot-$s$ ($s\ne r$) edges in $\cG_1(\cC_f)/G$, and lifts uniquely
-(by freeness of $G$ on $\cC_f(X)$) to a path in $\cF(B,r)$ starting at $B$
-whose aligned image endpoint is the target frame in $\cF'(B',r)$. Thus the
-aligned images $\{B'_1:B_1\in\cF(B,r)\}$ equal the entire set $\cF'(B',r)$.
+Furthermore, $\Phi^{-1}$ maps the connected component $\cM_n(P'_{t+1})$ onto
+$\cM_n(P_{t+1})$, inducing a chart bijection
+$\psi_{P'_{t+1}}:U'_{P'_{t+1}}\to U_{P_{t+1}}$. Applying the uniqueness and
+propagation argument of Step~2 to $\Phi^{-1}$ across the $\pi_s$-edges between
+$\cM_n(P'_t)$ and $\cM_n(P'_{t+1})$ (using connectedness of the
+common-extension graph on $U'_{P'_t}\cap U'_{P'_{t+1}}$) shows that the
+representative $P_{t+1}$ is independent of the chosen common extension
+$(x'_1,\dots,x'_m)$ and that $\psi_{P'_{t+1}}=\varphi_{P_t}^{-1}$ on
+$U'_{P'_t}\cap U'_{P'_{t+1}}$. By symmetry between $\Phi$ and $\Phi^{-1}$,
+$\varphi_{P_t}^{-1}$ maps the common-extension graph on
+$U'_{P'_t}\cap U'_{P'_{t+1}}$ isomorphically onto the common-extension graph on
+$U_{P_t}\cap U_{P_{t+1}}$; thus the latter is connected and contains at least
+one edge, so $(P_t,P_{t+1})$ is an edge of $\cG_1(\cC_f)$ with slot label
+$s\ne r$ (giving $P_{t+1}\in\cF(B,r)$) whose Step~2 alignment from $P_t$ is
+$P'_{t+1}$. This completes the induction.
+
 For every $B_1\in\cF(B,r)$, we have $b_r\notin U_{B_1}$; by injectivity of
 $\varphi$ and $\varphi(U_{B_1})=U'_{B'_1}$, it follows that
-$\varphi(b_r)\notin U'_{B'_1}$. Therefore
+$\varphi(b_r)\notin U'_{B'_1}$. Because $\{B'_1:B_1\in\cF(B,r)\}=\cF'(B',r)$,
 \[
   \varphi(b_r) \;\in\; \bigcap_{B'_1\in\cF'(B',r)}(X'\setminus U'_{B'_1}) \;=\; \{b'_r\}
 \]
@@ -542,28 +569,47 @@ $(f+1)$-tuple of distinct points extends to $\Conf_n(X)$.
   \item \emph{(T3):} For any $B,\tilde B\in\Conf_f(X)$ differing in one slot,
     $|U_B\cap U_{\tilde B}|=|X|-(f+1)\ge m+1\ge 5$, so the common-extension
     graph on $U_B\cap U_{\tilde B}$ is the complete graph on at least $5$
-    vertices, hence nonempty and connected. Thus $\cG_1(\Conf_f(X))$ is the
-    full $1$-coordinate-change graph on $\Conf_f(X)$. Because $|X|\ge 2f+2$,
-    $\cG_1(\Conf_f(X))$ and each subgraph $\{B:x\in U_B\}=\Conf_f(X\setminus\{x\})$
-    are connected. Finally, $\pi_1(\cG_1(\Conf_f(X)))$ is generated by
-    $3$-cycles ($|S|=1$) and $4$-cycles ($|S|=2$): fix a base frame $B_0$ and
-    associate to any frame $B$ a canonical path from $B_0$ to $B$ obtained by
-    first moving any coordinates of $B_0$ that collide with target values of
-    $B$ to fresh values outside $B_0\cup B$ (possible since $|X|\ge 2f+2$) and
-    then moving coordinates $1,\dots,f$ sequentially to $B$. For any edge
-    $B\to\tilde B$, the two canonical paths differ by commuting independent
-    coordinate updates ($4$-cycles) and re-routing single-slot updates
-    ($3$-cycles). On any $3$-cycle or $4$-cycle, the union of the frames has
-    size at most $f+2$, leaving at least $|X|-(f+2)\ge f\ge 2\ge |S|$ common
-    points in $\bigcap U_{B_t}$, which extend $B_0$ to $\Conf_n(X)$ since
-    $|X|\ge n+2$.\qedhere
+    vertices (connected with at least one edge). Thus $\cG_1(\Conf_f(X))$ is
+    the full $1$-coordinate-change graph on $\Conf_f(X)$. Because
+    $|X|\ge 2f+2$, $\cG_1(\Conf_f(X))$ and each subgraph
+    $\{B:x\in U_B\}=\Conf_f(X\setminus\{x\})$ are connected.
+
+    We prove by induction on $f\ge 1$ that $\pi_1(\cG_1(\Conf_f(X)))$ is
+    generated by $3$-cycles (changing $1$ slot, union of frames of size $f+2$)
+    and elementary $4$-squares $(a,c)\to(b,c)\to(b,d)\to(a,d)\to(a,c)$
+    (changing $2$ distinct slots with $a,b,c,d$ pairwise distinct, union of
+    frames of size $f+2$). For $f=1$, $\cG_1(\Conf_1(X))=K_{|X|}$ has $\pi_1$
+    generated by $3$-cycles. For $f\ge 2$, note first that any $2$-step path
+    $P\to Q\to R$ changing distinct slots $r\ne s$ can be commuted modulo
+    $3$-cycles and elementary $4$-squares: if $P_r\ne R_s$, then replacing
+    slot $s$ of $P$ by $R_s$ yields an injective tuple $Q'$ completing an
+    elementary $4$-square $(P,Q,R,Q')$; if $P_r=R_s$, choose a fresh
+    $z\notin Q\cup\{P_r\}$ (possible since $|X|\ge f+2$), replace slot $r$ of
+    $Q$ by $z$ to form $Q_1$ (giving $3$-cycle $(P,Q,Q_1)$), and then replace
+    slot $s$ of $Q_1$ by $R_s$ to form $Q_2$ (giving elementary $4$-square
+    $(Q_1,Q,R,Q_2)$). Now fix $x_0\in X$ and push any closed loop $\gamma$
+    based at $P_0$ with $(P_0)_f=x_0$ into the hyperplane
+    $\{P:P_f=x_0\}\cong\Conf_{f-1}(X\setminus\{x_0\})$: send each vertex $P$
+    to $\bar P$ by changing slot $f$ to $x_0$ in $1$ step if $x_0\notin P$, or
+    if $P_r=x_0$ ($r\ne f$) moving slot $r$ to a fresh $z\notin P\cup\{x_0\}$
+    and then slot $f$ to $x_0$ in $2$ steps. Using the $2$-step commutation
+    rule and $3$-cycles to reconcile fresh-point choices, every edge $P\to Q$
+    of $\gamma$ is homotopic (modulo $3$-cycles and elementary $4$-squares) to
+    a path between $\bar P$ and $\bar Q$ inside $\{P_f=x_0\}$, where the
+    induction hypothesis applies (as $|X\setminus\{x_0\}|\ge 2(f-1)+3$).
+    Finally, on every $3$-cycle ($|S|=1$) or elementary $4$-square ($|S|=2$),
+    the union of the frames has size $f+2$, leaving
+    $|X|-(f+2)\ge\max(n-f,f)\ge 4\ge |S|$ common points in $\bigcap U_{B_t}$,
+    which extend $B_0$ to $\Conf_n(X)$ since $|X|\ge n+2$.\qedhere
 \end{itemize}
 \end{proof}
 
-\begin{proposition}[Spherical counterexample: necessity of diagonal invariance]\label{prop:sphere-counterexample}
+\begin{proposition}[Spherical counterexample: insufficiency of bare freeness]\label{prop:sphere-counterexample}
 Let $X=S^2\subset\R^3$, let $n\ge 6$, and let $\cC_n^{\mathrm{na}}(S^2)$
 (resp.\ $\cC_n^{\mathrm{ngc}}(S^2)$) be the family of ordered $n$-tuples with
-no antipodal pair (resp.\ no three points on a great circle). Then:
+no antipodal pair (resp.\ no three points on a great circle). Write
+$\Gamma_n^{\mathrm{na}}(S^2,\SO(3))$ and $\Gamma_n^{\mathrm{ngc}}(S^2,\OO(3))$
+for the corresponding forgetful-map graphs. Then:
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
   \item $\SO(3)$ acts freely on $\cC_2^{\mathrm{na}}(S^2)$ ($f=2$), and
     $\OO(3)$ acts freely on $\cC_3^{\mathrm{ngc}}(S^2)$ ($f=3$).
@@ -572,28 +618,30 @@ no antipodal pair (resp.\ no three points on a great circle). Then:
     preserves $\cC_n^{\mathrm{na}}(S^2)$ and $\cC_n^{\mathrm{ngc}}(S^2)$,
     commutes with $\OO(3)$, and induces a graph automorphism of the
     forgetful-map graph.
-  \item Consequently, $\Aut(\Gamma_n(S^2,\SO(3)))$ contains a faithful subgroup
-    $C_2^n\rtimes S_n$, and $\Aut(\Gamma_n(S^2,\OO(3)))$ contains a faithful
-    subgroup $(C_2^n/\langle(-1,\dots,-1)\rangle)\rtimes S_n$, exceeding
+  \item Consequently, $\Aut(\Gamma_n^{\mathrm{na}}(S^2,\SO(3)))$ contains a
+    faithful subgroup $C_2^n\rtimes S_n$, and
+    $\Aut(\Gamma_n^{\mathrm{ngc}}(S^2,\OO(3)))$ contains a faithful subgroup
+    $(C_2^n/\langle(-1,\dots,-1)\rangle)\rtimes S_n$, strictly larger than
     $S_n\times(N_{\Aut(\cC)}(G)/G)$.
 \end{enumerate}
-The obstruction is precisely the failure of diagonal invariance: in
-$M_{i,j}(B)$ for a fixed non-antipodal base frame, missing pairs include both
-$x_i=x_j$ and $x_i=-x_j$, decomposing $M_{i,j}(B)$ into $K_{2,2}$ components
-indexed by antipodal pairs, whose independent side-swaps interchange diagonal
-and antipodal matchings.
+Both (T0) and diagonal invariance fail here: for the non-antipodal family,
+$-b_r$ remains excluded from $U_{B_1}$ for every $B_1\in\cF(B,r)$ (violating
+frame separation in (T0)), and $M_{i,j}(B)$ decomposes into $K_{2,2}$
+components indexed by antipodal pairs whose independent side-swaps interchange
+diagonal and antipodal matchings (violating diagonal invariance).
 \end{proposition}
 \begin{proof}
 Statements (i)--(iii) follow directly from the definition of $T_\varepsilon$:
 negating a single coordinate preserves non-antipodality and non-coplanarity of
 any triple, commutes with the diagonal $\OO(3)$-action, and preserves equality
-after deleting any coordinate $i$. For a generic $n$-tuple, no two distinct
-$T_\varepsilon$ agree modulo $\SO(3)$ (since $-I_3\notin\SO(3)$), while modulo
-$\OO(3)$ the kernel of $\varepsilon\mapsto T_\varepsilon$ is $\langle(-1,\dots,-1)\rangle$.
+after deleting any coordinate $i$. Choosing a generic $n$-tuple whose pairwise
+angles $|\langle p_i,p_j\rangle|$ ($i<j$) are all distinct ensures that no
+nontrivial signed permutation in $C_2^n\rtimes S_n$ fixes its $\SO(3)$-orbit
+(and only $(-1,\dots,-1)$ fixes its $\OO(3)$-orbit), proving faithfulness.
 \end{proof}
 
 \begin{corollary}[Concrete instantiations]\label{cor:metric}
-Table~\ref{tab:universal} records verified instantiations of
+Table~\ref{tab:universal} records concrete instantiations of
 Theorem~\ref{thm:universal}:
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
   \item \emph{Arbitrary groups ($f=1$, unrestricted):} By
@@ -605,20 +653,29 @@ Theorem~\ref{thm:universal}:
   \item \emph{Projective line ($f=3$, unrestricted):} By
     Proposition~\ref{prop:unrestricted}, for every field $F$ with
     $|F|\ge\max(n+1,7)$ ($n\ge 7$) on $\Conf_n(\PP^1(F))$,
-    $\Aut(\Gamma_n(\PP^1(F),\PGL_2(F)))\cong S_n\times\Aut(F)$.
+    $\Aut(\Gamma_n(\PP^1(F),\PGL_2(F)))\cong S_n\times\Aut(F)$ (since
+    $N_{\Sym(\PP^1(F))}(\PGL_2(F))=\PGammaL_2(F)$, as any permutation
+    normalizing $\PGL_2(F)$ preserves point stabilizers, cross-ratio-preserving
+    involutions, and the sharp $3$-transitive action; see e.g.\ \cite{M0nRigidityPaper}).
   \item \emph{Unrestricted $2$D rigid motions ($f=2$, unrestricted):} By
     Proposition~\ref{prop:unrestricted}, for $n\ge 6$ on $\Conf_n(\R^2)$,
-    $\Aut(\Gamma_n(\R^2,\Isom^+(\R^2)))\cong S_n\times(\R_{>0}\times C_2)$
-    (since $N_{\Sym(\R^2)}(\Isom^+(\R^2))=\Sim(\R^2)$: any bijection normalizing
-    $\Isom^+(\R^2)$ conjugates point stabilizers $\SO(2)_p$ and translation
-    subgroups, hence preserves lines and circles and lies in $\Sim(\R^2)$).
-  \item \emph{Affine and Euclidean general position ($d\ge 2$, $n\ge d+5$):}
-    On $\Conf_n^{\mathrm{aff\text{-}gen}}(\R^d)$ ($f=d+1$, no $d+1$ points in
-    an affine hyperplane), conditions (T0)--(T3) hold by hyperplane avoidance
-    over $\R$, diagonal invariance holds by the affine forbidden-pair rigidity
-    theorem \cite[Section~4]{HigherDimRigidityPaper}, and
-    $\Aut(\cC)=\AGL_d(\R)$ by the Fundamental Theorem of Affine Geometry over
-    $\R$. Thus $\Aut(\Gamma_n(\R^d,\Isom(\R^d)))=S_n\times\R_{>0}$,
+    $\Aut(\Gamma_n(\R^2,\Isom^+(\R^2)))\cong S_n\times(\R_{>0}\times C_2)$:
+    any $\varphi\in N_{\Sym(\R^2)}(\Isom^+(\R^2))$ conjugates the translation
+    subgroup $T\cong\R^2$ (the unique maximal abelian normal subgroup of
+    $\Isom^+(\R^2)$) to itself, making $\varphi$ an additive bijection up to
+    translation, and conjugates point stabilizers $\SO(2)_p$ to $\SO(2)_{\varphi(p)}$,
+    preserving every circle centered at $p$ (hence mapping circles to circles
+    and forcing $\varphi\in\Sim(\R^2)$).
+  \item \emph{Euclidean general position ($d\ge 2$, $n\ge d+5$, conditional on
+    affine diagonal invariance):} On $\Conf_n^{\mathrm{aff\text{-}gen}}(\R^d)$
+    ($f=d+1$, no $d+1$ points in an affine hyperplane), conditions (T0)--(T3)
+    hold by sequential hyperplane avoidance over $\R$; assuming the affine
+    diagonal-invariance theorem \cite[Section~4]{HigherDimRigidityPaper}, every
+    bijection preserving $\Conf_n^{\mathrm{aff\text{-}gen}}(\R^d)$ preserves
+    affine dependence (since any $d+1$ affinely independent points extend to
+    $\Conf_n^{\mathrm{aff\text{-}gen}}(\R^d)$) and thus lies in $\AGL_d(\R)$
+    by the Fundamental Theorem of Affine Geometry over $\R$. Hence
+    $\Aut(\Gamma_n(\R^d,\Isom(\R^d)))=S_n\times\R_{>0}$,
     $\Aut(\Gamma_n(\R^d,\Sim(d)))=S_n$,
     $\Aut(\Gamma_n(\R^d,\Sim^+(d)))=S_n\times C_2$, and
     $\Aut(\Gamma_n(\R^d,\SL_d(\R)\ltimes\R^d))=S_n\times\R^\times$.
@@ -627,7 +684,7 @@ Theorem~\ref{thm:universal}:
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Verified instantiations of Theorem~\ref{thm:universal} from Corollary~\ref{cor:metric} ($n\ge f+4$).}
+\caption{Instantiations of Theorem~\ref{thm:universal} from Corollary~\ref{cor:metric} ($n\ge f+4$). The last three rows are conditional on affine diagonal invariance \cite{HigherDimRigidityPaper}.}
 \label{tab:universal}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.0cm} c >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.8cm} l @{}}
 \toprule
@@ -890,7 +947,7 @@ concrete experimental evidence that rigidity already holds at small orders,
 not as substitutes for the conceptual proofs.
 
 \medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Transformation-group rigidity finite census bundle.}
+\textbf{Selected small-order finite examples bundle.}
 Computes exact $|\Aut|$ via \texttt{nauty} (\texttt{dreadnaut}) for
 $f=1,n=5$ labeled $\Gamma_5(G,G)$ ($S_3,C_7,D_4,Q_8$), $r=2,f=1,n=5$
 outlier-consistency $\Gamma^{(2)}_5(G,G)$ ($C_7,D_4,Q_8$), unlabeled
@@ -899,8 +956,8 @@ and non-transitive $C_3\le S_6$.
 \begin{flushleft}\footnotesize
 Files: \path{verification/verify_paper3a_census.py}, \path{verification/verify_paper3a_census.json}\\
 JSON SHA-256: \texttt{adc75b31db254243ba9603f64e6ce5a0e8939e2be32de179a33e6ab6b1636afa}\\
-Replay: \texttt{python3 verification/verify\_paper3a\_census.py}\\
-\hspace*{3.4em}\texttt{-{}-check verification/verify\_paper3a\_census.json}
+Replay (from \path{verification/}, with \texttt{dreadnaut} on \texttt{PATH}):\\
+\texttt{python3 verify\_paper3a\_census.py -{}-check verify\_paper3a\_census.json}
 \end{flushleft}
 \end{minipage}
 

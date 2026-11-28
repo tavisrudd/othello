@@ -352,14 +352,18 @@ For $k=0$, $G^{(d)}_{n,\emptyset}(F)$ is edgeless with full symmetric group.
 For $1\le k\le n-d-3$, every edge of $G^{(d)}_{n,I}(F)$ preserves the
 projection $\pi_I:X(d+1,n)(F)\to X(d+1,n-k)(F)$. Since $n-k\ge d+3$, the base
 $X(d+1,n-k)(F)$ contains at least two distinct points $y_0\ne y_1$, and each
-component $C_j:=\pi_I^{-1}(y_j)$ is a union of connected components of
+base fibre $C_j:=\pi_I^{-1}(y_j)$ is a union of connected components of
 $G^{(d)}_{n,I}(F)$. On $C_0$, swapping two markings in $I$ (when $k\ge 2$) or
 transposing two vertices of the clique $C_0$ (when $k=1$, $|C_0|\ge 3$) gives a
 nontrivial graph automorphism $\tau$ of $C_0$. Extending $\tau$ by the identity
 on $X(d+1,n)(F)\setminus C_0$ gives a graph automorphism of $G^{(d)}_{n,I}(F)$
-that fixes $C_1$ pointwise yet moves $C_0$; no element of
-$(S_I\times S_{I^c})\times\Aut(F)$ can act trivially on $C_1$ while acting
-nontrivially on $C_0$, so $G^{(d)}_{n,I}(F)$ is not semilinearly rigid.
+that fixes $C_1$ pointwise yet moves $C_0$. No natural automorphism
+$(\sigma,\alpha)\in(S_I\times S_{I^c})\times\Aut(F)$ can do this: fixing $C_1$
+pointwise fixes the ordering of all markings in $I$ (as generic tuples in $C_1$
+have distinct coordinates in $I$) and fixes every coordinate of every point
+$u\in U$ appearing in $C_1$ (hence fixes all of $F$ and all markings in $I^c$),
+forcing $(\sigma,\alpha)=(\id,\id)$. Thus $G^{(d)}_{n,I}(F)$ is not
+semilinearly rigid.
 
 Set the consolidated finite-field cutoff
 \[
@@ -378,12 +382,20 @@ $(y_1,\dots,y_k)$ (or two fixed $(k-1)$-tuples indexing parallel fibres in class
 $i$), choosing $z_1,\dots,z_k\in\PP^d(F)$ sequentially avoiding the at most
 $\binom{3n-2d-5}{d}$ hyperplanes spanned by
 $\cB\cup\{x_1,\dots,x_k,y_1,\dots,y_k,z_1,\dots,z_{j-1}\}$ yields a path
-$x\to z\to y$ of length $\le 2k$ (and similarly connects any two parallel
-fibres by a chain of pairs differing in one fixed coordinate, each pair sharing
-at least $|U|-\binom{d+2+k}{d}\frac{q^{d-1}-1}{q-1}\ge 2$ common transversals,
-connects every fixed-coordinate slice $\{x_i=c\}$, and extends every admissible
-pair $(x,y)\in U^2\setminus B^{(d)}(F)$ to a full configuration in
-$X(d+1,n)(F)$).
+$x\to z\to y$ of length $\le 2k$. Likewise, any two parallel fibres in class
+$i$ whose fixed $(k-1)$-tuples differ in a single coordinate $j\in I\setminus\{i\}$
+share at least
+\[
+  \frac{q^{d+1}-1}{q-1} - \binom{d+2+k}{d}\frac{q^d-1}{q-1}
+  \;=\; \frac{\bigl(q-\binom{d+2+k}{d}\bigr)q^d + \binom{d+2+k}{d}-1}{q-1}
+  \;\ge\; 2
+\]
+common transversals (every point of $\PP^d(F)$ outside the at most
+$\binom{d+2+k}{d}$ hyperplanes spanned by $\cB$ and the $k$ fixed points gives
+a valid common transversal, and $q>q_0(d,n)\ge\binom{3n-2d-5}{d}\ge\binom{d+2+k}{d}+1$);
+the same hyperplane-avoidance bound connects every fixed-coordinate slice
+$\{x_i=c\}$ and extends every admissible pair $(x,y)\in U^2\setminus B^{(d)}(F)$
+to a full configuration in $X(d+1,n)(F)$.
 
 Hence any graph isomorphism $\Phi:G^{(d)}_{n,I}(F)\to G^{(d)}_{n,I}(F')$
 canonically recovers the $k$ parallel fibration classes (inducing a unique
@@ -474,9 +486,10 @@ some $r$ fibration classes is connected (any $r<n-d-2$ classes preserve the
 projection to $X(d+1,n-r)(F)$ and are disconnected, whereas $r=n-d-2$ is
 connected); hence $n-d-2=n'-d'-2$.
 
-Restricting to any $2$ fibration classes $(i,j)$ within a connected
-$(n-d-2)$-class subgraph recovers the missing-pair bipartite graph $B^{(d)}(F)$
-intrinsically on $U_i\sqcup U_j$. In $B^{(d)}(F)$ over an infinite field, a
+Restricting to a connected $(n-d-2)$-class subgraph and taking connected
+components of its $(n-d-3)$-class subgraphs recovers each coordinate set $U_i$
+and the missing-pair bipartite graph $B^{(d)}(F)$ intrinsically on
+$U_i\sqcup U_j$. In $B^{(d)}(F)$ over an infinite field, a
 maximal biclique $C_1\times C_2$ is \emph{finitely undominated} (cannot be
 dominated by any finite set of vertices outside $C_2$, and symmetrically) if
 and only if it is a pencil biclique $P_1\times P_2$ ($P\in\cH_{\mathrm{pen}}$):
@@ -546,8 +559,8 @@ Exhaustive finite-field search (Appendix~\ref{sec:verification}, seeding from
 every non-fibre triangle modulo $S_6$ symmetry — complete because every edge
 has a unique class, so every non-fibre clique of size $\ge 3$ contains a
 non-fibre triangle) certifies exact maximum non-fibre clique sizes $7,8,9$ for
-$q=7,8,9$, jumping to $9$ when $\sqrt{-1}\in\F_q$ (with an $8$-clique in
-characteristic $2$ at $q=8$).
+$q=7,8,9$ respectively (with $9$ attained at $q=9$ where $\sqrt{-1}\in\F_9$,
+and $8$ in characteristic $2$ at $q=8$).
 
 \begin{proposition}[Small-order boundary of $X(3,6)$, $X(3,7)$, and $B^{(3)}$]\label{prop:x36-gale}
 Finite certification (Table~\ref{tab:x36-boundary} and
@@ -556,13 +569,15 @@ Appendix~\ref{sec:verification}) establishes:
   \item \emph{Gale-duality resolution at $X(3,6)(\F_7)$:} $G^{(2)}_{6,k}(\F_7)$
     is semilinearly rigid for $k=2,3,4,5$, while at $k=6$,
     $|\Aut(G^{(2)}_6(\F_7))|=1440=2\cdot|S_6|$. The extra involution is Gale
-    duality, which fixes precisely the $60$ configurations lying on a smooth
-    conic in $\PP^2(\F_7)$ (verified by the reduced $3\times 3$ conic
-    determinant) and maps $0/120$ original fibres to fibres (creating a
-    disjoint second $6$-class resolution of non-fibre $7$-cliques).
-    Equivalently, in $\PP^2(\F_7)$ (and not for $q=8,9$), the point-deletion
-    and point-projection graphs on $6$-arcs coincide (under MDS-code duality,
-    the puncturing and shortening graphs on $[6,3,4]_7$ MDS codes coincide).
+    duality, which fixes precisely the $60$ configurations lying on a conic in
+    $\PP^2(\F_7)$ (automatically smooth, since no singular conic — a union of
+    two lines — can contain a $6$-arc with no $3$ collinear; verified by the
+    reduced $3\times 3$ conic determinant) and maps $0/120$ original fibres to
+    fibres (creating a disjoint second $6$-class resolution of non-fibre
+    $7$-cliques). Equivalently, in $\PP^2(\F_7)$ (and not for $q=8,9$), the
+    point-deletion and point-projection graphs on $6$-arcs coincide (under
+    MDS-code duality, the puncturing and shortening graphs on $[6,3,4]_7$ MDS
+    codes coincide).
   \item \emph{Inheritance of $G_{5,4}(\F_8)$:} At $X(3,6)(\F_8)$,
     $|\Aut(G^{(2)}_{6,2}(\F_8))|=288=2\cdot|\Gamma_{6,2}(\F_8)|$, inheriting
     the index-$2$ automorphism of $H^{(2)}(\F_8)=G_{5,4}(\F_8)$
@@ -570,15 +585,15 @@ Appendix~\ref{sec:verification}) establishes:
     $X(3,6)(\F_9)$.
   \item \emph{$X(3,7)$ and $B^{(3)}$ boundary:} $G^{(2)}_7(\F_7)$ ($|V|=120$)
     and $G^{(2)}_7(\F_8)$ ($|V|=1200$) are rigid at $k=7$, while
-    $G^{(2)}_{7,k}(\F_8)$ ($k=3,\dots,6$) is disconnected with isolated
-    $120$-vertex components (consistent with configurations in which an
-    omitted marking is the nucleus of a regular hyperoval in $\PP^2(\F_8)$).
-    At $d=3$, both $B^{(3)}(\F_8)$ (bipartition-preserving
-    $|\Aut|=360=|S_5\times\Aut(\F_8)|$) and $B^{(3)}(\F_9)$
-    ($|\Aut|=240=|S_5\times\Aut(\F_9)|$) are rigid, with exact cross-pencil
-    disjointness $30(q-2)$. In $X(4,7)(\F_9)$, the $210$ six-point bases split
-    into $30$ bases with fibre size $36$ and $180$ bases with fibre size $28$;
-    exact verification shows that under the Gale isomorphism
+    $G^{(2)}_{7,k}(\F_8)$ splits into components of sizes $10\times 120$
+    ($k=3$), $3\times 120$ and $840$ ($k=4$), $2\times 120$ and $960$ ($k=5$),
+    and $120$ and $1080$ ($k=6$). At $d=3$, both $B^{(3)}(\F_8)$
+    (bipartition-preserving $|\Aut|=360=|S_5\times\Aut(\F_8)|$) and
+    $B^{(3)}(\F_9)$ ($|\Aut|=240=|S_5\times\Aut(\F_9)|$) are rigid, with exact
+    count $30(q-2)$ of unordered disjoint slice pairs from distinct pencils
+    (cross-pencil disjointness). In $X(4,7)(\F_9)$, the $210$ six-point bases
+    split into $30$ bases with fibre size $36$ and $180$ bases with fibre size
+    $28$; exact verification shows that under the Gale isomorphism
     $X(4,6)(\F_9)\cong M_{0,6}(\F_9)$, fibre size $36$ occurs if and only if
     the $4$ complementary points in $\PP^1(\F_9)$ form a Baer subline
     $\PP^1(\F_3)$ (cross-ratio $-1\in\F_3$).
@@ -676,6 +691,61 @@ Setting $\alpha:=\tilde h=\tilde f=\tilde g$ completes the proof (bijectivity
 of $\psi$ ensures $\alpha$ is a bijection $F^\times\to(F')^\times$).
 \end{proof}
 
+\begin{lemma}[Affine forbidden-pair pencil reconstruction]\label{lem:aff-pencils}
+Let $d\ge 2$ and $M=\binom{d+1}{2}$, and let $F,F'$ be infinite fields or
+finite fields with $|F|,|F'|>\max(M^2+d+2,\,M(d+2)+2)$. Let
+$U_{\mathrm{aff}}=\{(y_0,\dots,y_{d-1})\in(F^\times)^d:\sum_{r=0}^{d-1} y_r\ne -1\}$
+in normalized barycentric coordinates $[X_0:\dots:X_d]$ ($X_d=1$,
+$y_r=X_r/X_d$) relative to the standard affine frame $\cA=\{0,e_1,\dots,e_d\}$,
+and let $B^{\mathrm{aff}}(d,F)$ be the closed-neighborhood bipartite graph on
+$U_1\sqcup U_2$ joining $u_1$ to $u_2$ when $u_1=u_2$ or $\{u_1,u_2\}$ lies in
+an affine hyperplane with some $(d-1)$-subset of $\cA$. Then every
+bipartition-preserving graph isomorphism
+$B^{\mathrm{aff}}(d,F)\to B^{\mathrm{aff}}(d,F')$ recovers the $M$ ratio
+pencils $\{X_r/X_s=\mathrm{const}\}$ ($0\le r<s\le d$), preserves the diagonal
+pairing $u_1=u_2$, and induces a unique permutation $\sigma\in S_{d+1}$ of
+$\cA$.
+\end{lemma}
+\begin{proof}
+Inside $\PP^d(F)$, $U_{\mathrm{aff}}$ is the complement of the $d+2$
+hyperplanes $\cH_{\mathrm{aff}}(\cA)$ consisting of the $d+1$ coordinate
+hyperplanes $X_r=0$ and the hyperplane at infinity $\sum_{r=0}^d X_r=0$. Each
+ratio hyperplane $P=\{X_r/X_s=c\}\cap U_{\mathrm{aff}}$ ($c\in F^\times$,
+$c\ne -1$ when $d=2$; in all cases $|P|$ misses at most $d+2$ proper subspaces
+of a projective hyperplane) satisfies
+\[
+  |P| \;\ge\; \frac{q^d-1}{q-1} - (d+2)\frac{q^{d-1}-1}{q-1}
+      \;>\; M^2\frac{q^{d-1}-1}{q-1}
+\]
+under $q>M^2+d+2$. By the same $M$-undominated maximal-biclique argument as
+Step~1 of Theorem~\ref{thm:Hd}, the $M$-undominated maximal bicliques of
+$B^{\mathrm{aff}}(d,F)$ are precisely $\{P_1\times P_2\}$ for the ratio
+hyperplanes $P$, recovering the diagonal pairing $u_1=u_2$.
+
+Two ratio hyperplanes $H_1\in\cP_{\{r_1,s_1\}}$ and $H_2\in\cP_{\{r_2,s_2\}}$
+from distinct pencils are disjoint in $U_{\mathrm{aff}}$ only if their
+codimension-$2$ intersection $H_1\cap H_2$ is contained in one of the $d+2$
+removed hyperplanes $\cH_{\mathrm{aff}}(\cA)$ (valid under $q>d+2$), which
+uniquely determines $H_2$ from $H_1$ and that removed hyperplane. Hence each
+$H_1$ has at most $d+2$ disjoint neighbors in each other pencil, bounding every
+mixed clique in the disjointness graph by $M(d+2)$. Since each ratio pencil has
+size at least $|F|-2>M(d+2)$, the $M$ ratio pencils are canonically recovered
+as the maximal cliques of size $>M(d+2)$.
+
+Finally, two distinct pencils $\cP_{e_1},\cP_{e_2}$ ($e_1,e_2\in\binom{[d+1]}{2}$)
+functionally determine a third pencil $\cP_{e_3}$ if and only if
+$|e_1\cap e_2|=1$ and $e_3=e_1\triangle e_2$ (the ratio product
+$(X_r/X_s)(X_s/X_t)=X_r/X_t$); thus the $3$-cliques of functional dependence
+are precisely the triangles $\binom{T}{2}$ ($T\in\binom{[d+1]}{3}$). For $d=2$,
+the $3$ pencils directly index $\cA$. For $d=3$ ($d+1=4$), the graph on
+$\binom{[4]}{2}$ joining pairs that lie in a common triangle is $J(4,2)$, whose
+maximal cliques are the $4$ triangles $\binom{T}{2}$ and the $4$ stars
+$\{\{x,y\}:y\ne x\}$; since the $4$ triangles are already distinguished by
+functional dependence, the $4$ stars canonically recover the $4$ points of
+$\cA$. For $d\ge 4$, the stars have size $d\ge 4>3$ and are distinguished by
+size alone, fixing a unique $\sigma\in S_{d+1}$ of $\cA$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:collapse}(ii)]
 For $k=0$, $G^{\mathrm{aff}}_{d,n,\emptyset}(F)$ is edgeless; for
 $1\le k\le n-d-2$, every edge preserves the projection to $A(d,n-k)(F)$, whose
@@ -685,42 +755,35 @@ automorphisms exactly as in Theorem~\ref{thm:collapse}(i).
 Set $M:=\binom{d+1}{2}$ and
 \[
   q_0^{\mathrm{aff}}(d,n) := \max\Bigl(8,\;\binom{3n-2d-3}{d},\;
-  M^2+d+2,\; M(d+1)+2,\; (d+3)M+d+2,\; \binom{d+2}{d}+d+3\Bigr),
+  M^2+d+2,\; M(d+2)+2,\; (d+3)M+d+2,\; \binom{d+2}{d}+d+3\Bigr),
 \]
 and assume $F,F'$ are infinite or $|F|,|F'|>q_0^{\mathrm{aff}}(d,n)$.
 
 \emph{Case $k=n-d-1\ge 2$.}
 Normalize the $d+1$ omitted points $I^c$ to the standard affine frame
-$\cA=\{0,e_1,\dots,e_d\}$. In barycentric coordinates $[X_0:\dots:X_d]$
-relative to $\cA$ (normalized with $X_d=1$, writing $y_r:=X_r/X_d$ for
-$0\le r\le d-1$), the $1$-point fibre is
-\[
-  U_{\mathrm{aff}} = \Bigl\{(y_0,\dots,y_{d-1})\in (F^\times)^d :
-  \sum_{r=0}^{d-1} y_r \ne -1\Bigr\}.
-\]
-As in Section~\ref{sec:projective}, $G^{\mathrm{aff}}_{d,n,I}(F)$ embeds in
-$K_{U_{\mathrm{aff}}}^{\square k}$, recovering the $k$ parallel classes and
-the closed-neighborhood bipartite graph $B^{\mathrm{aff}}(d,F)$ on
-$U_i\sqcup U_j$. Applying the $M$-undominated maximal-biclique argument with
-$M=\binom{d+1}{2}$ (and disjointness clique threshold $M(d+1)$) recovers the
-$M$ multiplicative ratio pencils $X_r/X_s$ ($0\le r<s\le d$) and the diagonal
-pairing $u_1=u_2$; pairwise functional dependence ($X_r/X_s$ and $X_s/X_t$
-determine $X_r/X_t$) recovers all $3$-subsets $\{r,s,t\}$ and fixes the
-$S_{d+1}$ permutation of $\cA$ (for $d=2$, the $3$ pencils directly index the
-$3$ frame points; for $d\ge 3$, $2$-stars of $3$-subsets recover all
-$d+1$ points of $\cA$).
+$\cA=\{0,e_1,\dots,e_d\}$. As in Section~\ref{sec:projective},
+$G^{\mathrm{aff}}_{d,n,I}(F)$ embeds in $K_{U_{\mathrm{aff}}}^{\square k}$,
+recovering the $k$ parallel classes and the closed-neighborhood bipartite graph
+$B^{\mathrm{aff}}(d,F)$ on $U_i\sqcup U_j$. By Lemma~\ref{lem:aff-pencils},
+every isomorphism recovers the $M$ ratio pencils, preserves the diagonal, and
+fixes the $S_{d+1}$ permutation of $\cA$.
 
 Any bijection $\psi:U_{\mathrm{aff}}\to U'_{\mathrm{aff}}$ preserving all
 $\binom{d+1}{2}$ ratio pencils preserves each coordinate $y_r$ and each ratio
-$y_r/y_s$. For any pair of indices $(r,s)$, fixing the remaining coordinates
+$y_r/y_s$ (with surjective coordinate bijections $F^\times\to(F')^\times$).
+For any pair of indices $(r,s)$, fixing the remaining coordinates
 $(y_t)_{t\notin\{r,s\}}$ with $b:=-1-\sum_{t\notin\{r,s\}} y_t\ne 0$ (for $d=2$,
 the empty sum gives $b=-1\ne 0$ in every characteristic) restricts $\psi$ to a
-bijection $W_b\to W'_{b'}$ preserving $(y_r,y_s,y_r/y_s)$. By
-Lemma~\ref{lem:punctured-web}, $\psi$ acts as
+bijection $W_b\to W'_{b'}$ preserving $(y_r,y_s,y_r/y_s)$. Because $W_b$
+($b\ne 0$) has a unique full row $y_r=b$ containing all of $F^\times$ in
+coordinate $y_s$, whereas $W'_0=\{(x,y):x+y\ne 0\}$ has no full row, the image
+parameter satisfies $b'\ne 0$. By Lemma~\ref{lem:punctured-web}, $\psi$ acts as
 $(y_0,\dots,y_{d-1})\mapsto(c_0\alpha(y_0),\dots,c_{d-1}\alpha(y_{d-1}))$ for a
 single multiplicative isomorphism $\alpha:F^\times\to(F')^\times$ and constants
-$c_0,\dots,c_{d-1}\in(F')^\times$. Extend $\alpha$ to $F\to F'$ by
-$\alpha(0):=0$.
+$c_0,\dots,c_{d-1}\in(F')^\times$. Since $\alpha$ is a group isomorphism,
+$F^\times$ contains an element of order $2$ if and only if $(F')^\times$ does,
+so $\mathrm{char}(F)=2\iff\mathrm{char}(F')=2$. Extend $\alpha$ to $F\to F'$
+by $\alpha(0):=0$.
 
 For any fixed $(y_2,\dots,y_{d-1})\in(F^\times)^{d-2}$ with
 $b:=-1-\sum_{r=2}^{d-1} y_r\ne 0$ (empty tuple and $b=-1$ when $d=2$), $y_0=b$
@@ -751,22 +814,26 @@ Canceling $c\sum_{r=2}^{d-1}\alpha(y_r)$ and dividing by $c\alpha(b)\ne 0$
 gives $\alpha(x)+\alpha(1-x)=1$ for all $x\in F\setminus\{0,1\}$. For any
 $u,v\in F^\times$ with $u+v\ne 0$, setting $x=u/(u+v)$ gives
 $\alpha(u)+\alpha(v)=\alpha(u+v)(\alpha(x)+\alpha(1-x))=\alpha(u+v)$. If
-$u+v=0$ ($v=-u$), then $\alpha(-1)^2=\alpha(1)=1$ with $\alpha$ injective on
-$F^\times$ forces $\alpha(-1)=-1$ in every characteristic (in characteristic
-$2$, $-1=1$ and $\alpha(1)=1=-1$), so $\alpha(u)+\alpha(-u)=0=\alpha(0)$.
-Thus $\alpha\in\Iso(F,F')$, and \eqref{eq:aff-punct} gives $c=-\alpha(-1)^{-1}=1$.
+$u+v=0$ ($v=-u$), then $\alpha(-1)=-1$ in every characteristic (since
+$\mathrm{char}(F)=2\iff\mathrm{char}(F')=2$), so
+$\alpha(u)+\alpha(-u)=0=\alpha(0)$. Thus $\alpha\in\Iso(F,F')$, and
+\eqref{eq:aff-punct} gives $c=-\alpha(-1)^{-1}=1$.
 
 \emph{Case $n-d\le k\le n$.}
 For $n\ge d+5$ ($f=d+1$), \cite[Lemma~2.1]{TransformationGroupPaper} recovers
 fibres and classes directly; for $n=d+4$, there are no non-fibre triangles and
 disjoint fibres of distinct classes share at most $d+2$ transversals versus
 $q^d-\binom{d+2}{d}q^{d-1}>d+2$ for adjacent parallel fibres. For the affine
-critical regime $n=d+3$, normalizing the $d$ points outside a non-fibre
-triangle $(p_0,r,q)$ of classes $(i,j,m)$ fixes a $1$-parameter affine scaling
-group uniquely determined by $(p_0)_j\mapsto q_j$, giving $|C|\le 1+(d+3)(d+1)$
-for non-fibre cliques (strictly below fibre size under $|F|>q_0^{\mathrm{aff}}$),
-and in the fibre-disjointness graph $\overline{\cI}$ two fibres of distinct
-classes are disjoint iff their normalized base points are adjacent in
+critical regime $n=d+3$, normalize the $d$ affinely independent points outside
+a non-fibre triangle $(p_0,r,q)$ of pairwise distinct classes $(i,j,m)$ to span
+the hyperplane $x_d=0$; the pointwise stabilizer of those $d$ points in
+$\AGL_d(F)$ is the $d$-parameter group
+$(x',x_d)\mapsto(x'+x_d v,\,a x_d)$ ($v\in F^{d-1},a\in F^\times$), which is
+still uniquely determined by the image of the single point $(p_0)_j$ outside
+$x_d=0$, uniquely determining $r$ and giving $|C|\le 1+(d+3)(d+1)$ for every
+non-fibre clique (strictly below fibre size under $|F|>q_0^{\mathrm{aff}}$). In
+the fibre-disjointness graph $\overline{\cI}$, two fibres of distinct classes
+are disjoint iff their normalized base points are adjacent in
 $B^{\mathrm{aff}}(d,F)$ (covered by $M=\binom{d+1}{2}$ ratio hyperplanes),
 recovering the $k$ classes as $k$-undominated maximal cliques of $\overline{\cI}$.
 Restricting to any $(n-d-1)$-subset $J\subseteq I$ concludes the proof.
@@ -867,10 +934,14 @@ Replay: \texttt{python3 verification/verify\_paper3b\_census.py}\\
 \end{minipage}
 
 \medskip
-\noindent\emph{Trust boundary.} Finite automorphism-group orders (all at most
-$15{,}120$, represented as exact integers) are computed with \texttt{nauty}
-2.9.3 (\texttt{dreadnaut}); symbolic determinant/norm checks use SymPy and
-exact Python rational arithmetic. Checksums are recorded in
+\noindent\emph{Trust boundary.} All rigid tabulated automorphism-group orders
+in Table~\ref{tab:x36-boundary} are at most $15{,}120$ and are computed as
+exact integers with \texttt{nauty} 2.9.3 (\texttt{dreadnaut}); the single
+non-rigid subthreshold graph $G^{\mathrm{aff}}_{2,6,2}(\F_7)$ splits into $31$
+disconnected base fibres (of sizes $16\times 114$, $12\times 104$, and
+$3\times 96$, so $|\Aut|\ge 2^{31}$), whose \texttt{nauty} order is recorded as
+a floating-point string. Symbolic determinant/norm checks use SymPy and exact
+Python rational arithmetic. Checksums are recorded in
 \path{verification/SHA256SUMS}.
 
 \section*{AI assistance disclosure}
