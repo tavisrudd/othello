@@ -2,26 +2,22 @@
 
 **Lane**: `cap`
 
-Updated: 2026-11-28.
+Updated: 2026-11-29.
 
 ## Goal
 
-Prove that `PG(2,q)` is P for every odd prime power `q`. The active
-kernel is the on-conic escape statement: every legal residual
-size-three grid position has a P-valued on-conic size-four extension.
+Determine whether `PG(2,q)` is P for every odd prime power `q`. In the
+unrestricted escape formulation, every five-point arc must admit at least
+one P-valued sixth point.
 
 ## Current state
 
-The established reduction is
-
-```text
-projective frame
-→ residual q×q grid cap game
-→ unique conic through the five fixed arc points
-→ on-conic size-four escape
-→ mixed-capacity residual game
-→ growing-depth survivor and absorption.
-```
+The regular pentad at q = 31 refutes the stronger on-conic escape statement.
+All 27 on-conic sixths give the opponent a win. One seven-point certificate
+covers the last three orbits, and a full projective transport audit leaves
+79 off-conic orbits open at this pentad. A single P-valued off-conic
+sixth preserves unrestricted escape here. If all 79 give the next player
+a win, the empty plane is N. See `../C80/report--on-conic-counterexample.org`.
 
 The fixed-depth and local one-label routes are closed. Total
 capacity-two overload `Ω` is the exact well-founded absorption
@@ -29,7 +25,7 @@ coordinate, and `B_cc` is the structural overload-zero P boundary.
 The q23 defect-rank survivor `F_d` proves that growing-rank repair is
 viable on the certified domain.
 
-The latest C80 result falsifies uniform per-causal-move
+The q = 11 transport test falsifies uniform per-causal-move
 certificate-exchange nonpacking already over `F_11`. For
 
 ```text
@@ -65,6 +61,9 @@ q11/q13 corpus gate remain open.  Report:
 
 ## Active frontier — C80
 
+Decide unrestricted escape for the q = 31 pentad. The positive-overload
+and rematching work below remains relevant to proving continuations.
+
 The November 28 continuation refutes injective unchanged winning-response
 inheritance: a certified q = 13 exchange has two new defects sharing only one
 eligible old label. A response-changing rule within the same ancestral
@@ -94,7 +93,7 @@ If this fails, extract the first support-deficit set with its exact
 field, state, exchange, neighbourhood, and independent replay.
 
 After the rematching theorem, prove opponent-complete entry into the
-globally charged survivor from every on-conic escape root. Only then
+globally charged survivor for at least one legal sixth at every five-point arc. Only then
 does C82 receive a sound geometric reply family to count.
 
 ## Acceptance gate
@@ -177,9 +176,8 @@ only their named fields and domains.
 
 ## Active queue
 
-1. **C80 — highest-EV spine.** Prove global consumed-label Hall
-   surplus and strict support descent, or extract the first
-   support-deficit set.
+1. **C80.** Decide unrestricted escape at the regular q = 31 pentad.
+   A continuation proof via global rematching remains open.
 2. **C82 / C520 — gated.** Count C80's projected geometric reply
    family only after C80 supplies one.
 3. **C81.** Characteristic-5/7 Frobenius/subfield gate.
@@ -193,12 +191,10 @@ for closed C-item provenance.
 
 ## Next action
 
-At q = 31 both fixed opponents leave P after the exceptional six. The
-regular pentad therefore has no winning symmetry-fixed sixth. To decide
-whether it admits a winning on-conic sixth, test its three remaining
-dihedral representatives P(3), P(5), and P(15). A checked P-position
-settles this opening positively. Three checked N-positions would refute
-on-conic escape at this pentad and leave the full game conjecture open.
-See `../C80/report--fixed-q31.org`.
+Test the remaining off-conic sixths at the regular q = 31 pentad. The
+certificate lists one representative per orbit, with the 25 size-five
+orbits first. Stop positively on an independently proved P-valued sixth.
+A negative verdict requires a checked winning opponent move for every
+remaining orbit. See `../C80/report--on-conic-counterexample.org`.
 
-go C80 cap decide the three remaining on-conic sixths at the q31 pentad
+go C80 cap test off-conic escape at the q31 regular pentad

@@ -21,7 +21,11 @@
 
 Legacy queue status at cutover: =[ACTIVE; HIGHEST-EV SPINE; next step = prove global consumed-label Hall surplus and strict support descent, or extract the first support-deficit set]=
 
-The live target is a projectively natural injection from all complete-exchange
+The regular pentad at q = 31 refutes universal on-conic escape. All 27
+on-conic sixths lose for their chooser; the unrestricted test at this pentad
+has 79 off-conic orbits left. [[file:report--on-conic-counterexample.org][Opening counterexample and remaining moves]].
+
+The continuation target is a projectively natural injection from all complete-exchange
 defect births into distinct consumed ancestral labels, with hereditary support
 descent and opponent-complete entry. The local causal-label route is refuted
 at q = 11; C82 remains gated. Historical evidence and rejected routes are in
@@ -40,7 +44,7 @@ at q = 11; C82 remains gated. Historical evidence and rejected routes are in
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-The current bounded investigation, authorized on 2026-11-28, traces one
+The bounded investigation authorized on 2026-11-28 traces one
 certified q = 13 exchange and tests whether an ancestral-secant edge permits
 reuse of an old defect response. It must account for every defect born during
 the complete exchange, export an independently checked survivor certificate,
@@ -64,7 +68,7 @@ collinearity condition alone is not a preservation theorem.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-Current bounded result: unchanged response inheritance has an admitted
+Unchanged response inheritance has an admitted
 two-demand/one-label Hall obstruction. A same-carrier response-changing
 incidence rule repairs all three retained matchings, with explicit winning
 endpoint guards. See [[file:report--incidence-packet.org][the incidence-packet report]].
@@ -86,10 +90,11 @@ orbits. The symmetry-forced reply loses in both orders.
 [[file:report--pentad-q31.org][Order-five outcome and checked strategy certificates]].
 At the preceding exceptional six, P(0) and E each leave a losing position.
 Their 456 and 451 replies all admit a winning counter. Hence all three
-symmetry-fixed sixth choices lose at the regular pentad. The three remaining
-on-conic representatives are 3, 5 and 15.
+symmetry-fixed sixth choices lose at the regular pentad.
 [[file:report--fixed-q31.org][Fixed-opponent proofs and opening reduction]].
-Transport for newly born defects above the boundary,
+The other three on-conic representatives (3, 5 and 15) reach a common
+seven-point losing position in one move. This settles the opening restriction
+negatively. Transport for newly born defects above the boundary,
 multi-birth matching, and the uniform theorem remain open.
 
 * DONE Trace ancestral-secant response reuse

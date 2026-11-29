@@ -1,6 +1,6 @@
 # C80 canonical status ledger
 
-**Lane:** `cap`. **Task:** C80. **As of:** 2026-11-28.
+**Lane:** `cap`. **Task:** C80. **As of:** 2026-11-29.
 
 This is the single current truth ledger for C80. The projective-cap handoff
 remains the program-level routing map; individual reports remain the evidence
@@ -21,6 +21,17 @@ The labels are strict:
 The cross-project
 [`2026-07-26 results summary snapshot`](2026-07-26-results-summary-snapshot.md)
 is an input bank, not C80 status authority.
+
+## Opening counterexample
+
+Uniform on-conic escape is **SETTLED NEGATIVE**. At the regular pentad in
+PG(2,31), all 27 on-conic sixths let the opponent win. The last three
+orbit representatives reach one common seven-point P-position. Its 454
+legal moves are independently checked (**FINITE-CERTIFIED**). The 665
+off-conic moves still unaccounted for form 79 orbits. One P-valued sixth
+would rescue unrestricted escape at this pentad. N at all 79 would make
+the pentad P and the empty plane N. See
+`notes/C80/report--on-conic-counterexample.org`.
 
 ## What works
 
@@ -83,8 +94,8 @@ opponent at the marked six loses. See `notes/C80/report--pentad-q31.org`.
 
 Both fixed opponents also defeat every asymmetric reply (**FINITE-CERTIFIED**).
 The exceptional six is N. All three order-five-fixed sixths at the underlying
-pentad give the next player a win. Its remaining on-conic opening test has
-three representatives, with parameters 3, 5 and 15. Their values are **OPEN**.
+pentad give the next player a win. This supplies the fixed cases used in
+the on-conic counterexample above.
 See `notes/C80/report--fixed-q31.org`.
 
 | result | status | exact scope |
@@ -159,6 +170,10 @@ is impossible.
 
 ## Current frontier
 
+The first opening test is unrestricted escape at the q = 31 regular pentad.
+Its 79 remaining off-conic orbits are listed in the new certificate. The
+continuation work below addresses how a winning candidate might be proved.
+
 The former live C80 statement,
 
 ```text
@@ -173,7 +188,7 @@ is settled negatively by the q11 witness
 Here `Def(A+o)=empty` but `Def(A+o+h)={(0,5),(6,5)}`. The causal
 move is itself a shared old certificate reply for both fibres, so
 the previous secant-carrier alternatives were incomplete and a single
-causal label necessarily branches. The corrected live statement is:
+causal label necessarily branches. The continuation statement is:
 
 ```text
 Define the global consumed-ancestral-label/new-defect incidence relation.

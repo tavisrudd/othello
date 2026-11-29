@@ -55,14 +55,18 @@ struct Plane {
     bool on(int l, Point p) const {
         return l / q == q ? p.x == l % q : mod(p.y - (l / q) * p.x) == l % q;
     }
-    Plane(bool swapped = false, Point extra = {0, 0}) {
+    Plane(bool swapped = false, Point extra = {0, 0},
+          std::array<int, 5> parameters = {1, 2, 4, 8, 16}) {
         for (int i = 1; i < q; ++i)
             for (int j = 1; j < q; ++j)
                 if (i * j % q == 1)
                     inverse[i] = j;
         std::vector<Point> selected{extra};
-        for (int t : {1, 2, 4, 8, 16})
+        for (int t : parameters) {
+            if (t <= 0 || t >= q)
+                throw std::invalid_argument("conic parameter outside the multiplicative group");
             selected.push_back(swapped ? Point{mod(t * t), t} : Point{t, inverse[t]});
+        }
         for (int x = 0; x < q; ++x)
             for (int y = 0; y < q; ++y) {
                 Point p{x, y};
@@ -241,21 +245,27 @@ struct Search {
 } // namespace
 
 int main(int argc, char **argv) {
-    if (argc == 6 &&
-        (std::string(argv[1]) == "--asymmetric" || std::string(argv[1]) == "--counter-proof")) {
-        std::string chart = argv[2];
+    const std::string mode = argc > 1 ? argv[1] : "";
+    const bool conic = argc == 10 && mode == "--conic-counter";
+    if (conic || (argc == 6 && (mode == "--asymmetric" || mode == "--counter-proof"))) {
+        std::string chart = conic ? "P0" : argv[2];
         if (chart != "P0" && chart != "E")
             throw std::invalid_argument("expected P0 or E");
-        Point extra{std::stoi(argv[3]), std::stoi(argv[4])};
+        const int start = conic ? 2 : 3;
+        Point extra{std::stoi(argv[start]), std::stoi(argv[start + 1])};
         if (extra.x < 0 || extra.x >= q || extra.y < 0 || extra.y >= q)
             throw std::invalid_argument("reply outside the affine chart");
-        Plane plane(chart == "E", extra);
+        std::array<int, 5> parameters{1, 2, 4, 8, 16};
+        if (conic)
+            for (int i = 0; i < 5; ++i)
+                parameters[i] = std::stoi(argv[5 + i]);
+        Plane plane(chart == "E", extra, parameters);
         Search search(plane, Rule::game);
         Mask defects = plane.defects(plane.root);
         int counter = search.unanswered(plane.root, defects, {}, 0);
         size_t nodes = 0;
-        if (counter < 0 || std::string(argv[1]) == "--counter-proof") {
-            std::ofstream out(argv[5], std::ios::binary);
+        if (counter < 0 || mode != "--asymmetric") {
+            std::ofstream out(argv[start + 2], std::ios::binary);
             out.exceptions(std::ios::badbit | std::ios::failbit);
             if (counter < 0) {
                 nodes = search.emit(plane.root, defects, {}, 0, out);

@@ -1,0 +1,128 @@
+#+title: The regular pentad at q = 31 refutes uniform on-conic escape
+#+date: 2026-11-29
+
+* Result and consequence
+:PROPERTIES:
+:ID: org:01a22654-a260-7450-ac9c-101ed557f900
+:ADDED: [2026-11-29 Sun 01:03]
+:END:
+
+Every one of the 27 legal on-conic sixth points from the regular pentad
+in PG(2,31) gives the opponent a winning position. This is a finite
+counterexample to the universal on-conic escape statement. Play after
+the sixth point is unrestricted throughout the proof.
+
+The pentad is B = {P(1),P(2),P(4),P(8),P(16)}, where P(t)=(t²,1,t)
+and P(∞)=(1,0,0). The [[file:report--fixed-q31.org][fixed-opponent proof]] disposes of the two
+sixths P(0) and P(∞). The following replies dispose of the other 25.
+Parameters label conic points. Orbit sizes use multiplication by fifth
+roots of unity and inversion.
+
+| Sixth representative | Number of sixths | Winning seventh | Seven-point target |
+|----------------------+------------------+-----------------+--------------------|
+|                    3 |               10 |              15 | K                  |
+|                    5 |               10 |              29 | Image of K under a projectivity |
+|                   15 |                5 |               3 | K                  |
+
+Here K = B ∪ {P(3),P(15)}. The fractional linear map
+t ↦ (t + 28)/(3t + 27) takes the seven parameters B ∪ {5,29} to
+the parameters of K. Its determinant is nonzero modulo 31. Thus one
+losing-position certificate for K proves all three rows. For another
+sixth in the same orbit, transport the response by the same symmetry
+of B that transports the sixth point.
+
+* Certificate for the common seven
+:PROPERTIES:
+:ID: org:01a22654-a260-7450-ac9c-101d832dbe72
+:ADDED: [2026-11-29 Sun 01:03]
+:END:
+
+K has 454 legal eighth moves. After each one, the certificate specifies
+a legal ninth move and proves that the resulting position is losing for
+the player to move. The complete coverage makes K a losing position.
+The certificate covers 47,666,458 positions summed across the 454
+separately checked strategies.
+
+The chart t ↦ (t − 1)/(t − 2) sends selected parameters 1 and 2 to
+0 and ∞. The other five become {2,13,17,21,27}. The two points at
+infinity rule out shared rows and columns. The remaining selected affine
+points are (u,1/u) for those five parameters.
+
+The C++ search uses the compact legal locus. The separate Rust checker
+constructs the full affine board with the two fixed infinity points. Its
+move menu agrees with independent affine determinants and a scan of all
+993 homogeneous plane points. It checks each
+ninth move, reconstructs direct winning endgames, and reads every required
+response from the proof until all alternatives are covered. The Python
+driver checks the projective transforms, orbit partition, per-section
+lengths, position counts and stream digest.
+
+* What remains for the unrestricted game
+:PROPERTIES:
+:ID: org:01a22654-a260-7450-ac9c-101c55cd11e5
+:ADDED: [2026-11-29 Sun 01:03]
+:END:
+
+Of the pentad's 703 legal sixths, 676 are off the conic. Exhausting
+projective images of the three checked seven-point targets accounts for
+11 off-conic sixths as well as all 27 on the conic. This leaves 665 moves
+in 79 orbits of the full pentad stabilizer. There are 25 orbits of size
+five and 54 of size ten. The receipt lists a representative of each in
+normalized homogeneous coordinates.
+
+For the transport check, fix four ordered points of B as a projective
+frame. For each ordered choice of four images in a certified seven,
+there is one frame projectivity. Keep it if it also carries the fifth
+pentad point into that seven. The two points outside the pentad give
+a sixth and its winning seventh in either order. Running the same
+frame test inside B gives its full stabilizer of order ten. The two
+all-conic targets can only reach on-conic sixths because five arc
+points determine their conic. The mixed seven B ∪ {P(∞),E} accounts
+for all 11 transported off-conic exclusions.
+
+One losing off-conic six would establish unrestricted escape for B.
+If every one of the 79 remaining representatives instead gives the next
+player a win, B itself is losing. That would make the empty PG(2,31)
+position winning: the first four legal points always form a projective
+frame, and from every such frame the first player can complete a copy of B
+on move five. The unrestricted value at B and the odd-plane conjecture
+remain open.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22654-a260-7450-ac9c-101b8eb38d74
+:ADDED: [2026-11-29 Sun 01:03]
+:END:
+
+From the Othello root, with GNU C++20 and Rust available:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/conic_sixths.py --check
+nix shell nixpkgs#python313 -c python3 notes/C80/conic_sixths.py --rebuild
+nix shell nixpkgs#python313 -c python3 notes/C80/asymmetric_q31.py --check
+sha256sum --quiet -c notes/C80/conic-sixths.sha256
+#+end_src
+
+The prior fixed proof supplies the two earlier on-conic cases and the
+mixed seven used in the transport audit. The new JSON stores the three
+transports, compact row metadata, and the frontier of unaccounted moves.
+Each row gives the eighth point's two affine coordinates, the ninth
+point's coordinates, legal options after the eighth, certified positions
+and uncompressed proof bytes. The adjacent XZ stream contains the actual
+strategies. Regeneration compares the uncompressed bytes and metadata
+after independent verification.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22654-a260-7450-ac9c-101ab8b13121
+:ADDED: [2026-11-29 Sun 01:03]
+:END:
+
+- The extra-juice pass identifies one common seven-point target for all
+  three sixth-point orbits. A distinct strategy per orbit is unnecessary.
+- The Tao pass exhausts the reach of the existing seven-point witnesses.
+  The mixed target rules out ten more off-conic choices beyond E. A
+  winning off-conic sixth would have to come from the explicit 79 orbits.
+- The common seven's losing value is certified at q = 31. A geometric
+  rule explaining its 454 replies or extending it to other orders remains
+  open. The finite obstruction already settles the uniform on-conic claim.

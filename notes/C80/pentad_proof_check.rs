@@ -147,12 +147,32 @@ mod grid {
         assert_eq!(orbit.first(), Some(&cell));
         assert_eq!(orbit.len(), if cell == 0 { 1 } else { 5 });
         assert!(orbit.iter().all(|p| options.binary_search(p).is_ok()));
-        let eight = seven.play(&board, cell);
-        assert_eq!(eight.moves(&board).len(), legal.parse::<usize>().unwrap());
-        let nine = eight.play(&board, 31 * coord(cx) + coord(cy));
+        verify_winning_counter(
+            &board,
+            &seven,
+            cell,
+            (coord(cx), coord(cy)),
+            legal,
+            nodes,
+            path,
+        );
+    }
+
+    fn verify_winning_counter(
+        board: &Board,
+        seven: &Position,
+        cell: u16,
+        counter: (u16, u16),
+        legal: &str,
+        nodes: &str,
+        path: &str,
+    ) {
+        let eight = seven.play(board, cell);
+        assert_eq!(eight.moves(board).len(), legal.parse::<usize>().unwrap());
+        let nine = eight.play(board, 31 * counter.0 + counter.1);
         let proof = std::fs::read(path).unwrap();
         let mut checker = Checker {
-            board: &board,
+            board,
             stream: &proof,
             deletion: false,
             proved: std::collections::HashMap::new(),
@@ -160,6 +180,44 @@ mod grid {
         checker.visit(&nine);
         assert_eq!(checker.proved.len(), nodes.parse::<usize>().unwrap());
         assert!(checker.stream.is_empty());
+    }
+
+    pub fn verify_conic(args: &[String], menu_only: bool) {
+        assert_eq!(args.len(), if menu_only { 5 } else { 12 });
+        let board = Board::new(31);
+        let cells = args[..5]
+            .iter()
+            .map(|s| {
+                let t: u16 = s.parse().unwrap();
+                assert!((1..31).contains(&t));
+                31 * t + (1..31).find(|u| t * u % 31 == 1).unwrap()
+            })
+            .collect::<Vec<_>>();
+        assert!(is_legal_position(&board, &cells));
+        let (chosen, forbidden) = masks_of(&board, &cells);
+        let seven = Position {
+            cells,
+            chosen,
+            forbidden,
+        };
+        if menu_only {
+            for id in seven.moves(&board) {
+                print!("{id} ");
+            }
+            println!();
+            return;
+        }
+        let xy: Vec<u16> = args[5..9].iter().map(|s| s.parse().unwrap()).collect();
+        assert!(xy.iter().all(|&v| v < 31));
+        verify_winning_counter(
+            &board,
+            &seven,
+            31 * xy[0] + xy[1],
+            (xy[2], xy[3]),
+            &args[9],
+            &args[10],
+            &args[11],
+        );
     }
 
     pub fn verify(dir: &std::path::Path) {
@@ -245,6 +303,11 @@ fn main() {
     let directory = std::env::args().nth(1).expect("proof directory");
     if directory == "--asymmetric" {
         grid::verify_asymmetric(&std::env::args().skip(2).collect::<Vec<_>>());
+    } else if directory == "--conic" || directory == "--conic-menu" {
+        grid::verify_conic(
+            &std::env::args().skip(2).collect::<Vec<_>>(),
+            directory == "--conic-menu",
+        );
     } else {
         grid::verify(std::path::Path::new(&directory));
     }

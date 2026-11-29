@@ -1,9 +1,9 @@
 # 5424 bytes
 f290cea62806cc5d320090eb61b86270afafd01bd104c52d2d955ee7ec0cfa06  notes/C80/asymmetric_q31.py
-# 12168 bytes
-1fefe72be8327a7605c23289c379fbc79d143d83fcbfa093dca3abf2dcbe4fef  notes/C80/pentad_deletion.cpp
-# 9294 bytes
-ecd24f447cf1743efe2269694c5bebfbfa9bf58f49ecd6acb8e1fe53b5b5086b  notes/C80/pentad_proof_check.rs
+# 12693 bytes
+9cb5fb3abc5b63b199e7591eccd7341309fbcbaf991dcc0b715aae52655ad315  notes/C80/pentad_deletion.cpp
+# 11067 bytes
+e32ecb7e313bf548811ea66b6bedf9347b2aa55b87365e02faca81b460d76877  notes/C80/pentad_proof_check.rs
 # 455761 bytes
 b17a4898bee51d267fd48a9291c62008b894afb51cd4dc9acc3333f3d875c668  notes/2026-07-06-grid-cap-solver.rs
 # 16136 bytes
