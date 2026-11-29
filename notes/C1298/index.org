@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1298
+:LANE:     cap
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1297 proves the regular pentad winning and partitions all frame completions into ten five-arc types. Nine opening types remain.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a2281d-3d9d-737c-8d8f-d6da85c35366
+:ADDED: [2026-11-29 Sun 09:22]
+:END:
+#+title: C1298 — Decide the empty order-29 projective cap game
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2281d-3d9d-737c-8d8f-d6d9e4f969a8
+:ADDED: [2026-11-29 Sun 09:22]
+:END:
+
+The [[file:../C1297/report--fixed-six.org][regular pentad]] has a winning sixth. Frame normalization gives ten
+projective classes of five-arcs at order 29. The regular class has
+twelve representatives among the 702 moves from a fixed four-frame.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2281d-3d9d-737c-8d8f-d6d857d7fff0
+:ADDED: [2026-11-29 Sun 09:22]
+:END:
+
+Use card-owned strategies and the cap lane's full-grid checker. One P
+five-arc settles the empty plane as N. To establish a P empty plane,
+certify one P sixth for each of the nine other five-arc classes. The
+[[file:../C80/report--field-invariants.org][frame reduction]] gives both implications.
+
+* TODO Decide the empty order-29 projective cap game
+:PROPERTIES:
+:ID: org:01a2281d-3d9d-737c-8d8f-d6d7a98ee52f
+:ADDED: [2026-11-29 Sun 09:22]
+:END:
+
+Use the canonical fifth representatives from the [[file:../C1297/geometry.py][frame enumerator]].
+Test a single sixth for a losing continuation before exhausting a
+five-arc's sixth menu. Record the covered classes and verify each
+winning strategy against all legal opponent replies.

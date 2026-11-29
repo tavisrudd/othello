@@ -22,6 +22,14 @@ results](../C80/report--field-invariants.org) prove exact move growth under
 field extension and a quadratic lower bound on the number of seven-point
 templates for this kind of projective strategy.
 
+At order 29, the player to move at the regular pentad wins by choosing
+(2,21). All 480 sevenths after that move are covered. The resulting six
+points have 60 projective symmetries. Across odd fields supporting the
+pentad, the fixed sixth leaves exactly (q−5)(q−9) replies.
+The [fixed-six report](../C1297/report--fixed-six.org) gives the proof,
+strategy and independent replay. Nine other five-arc classes remain
+for the empty order-29 game.
+
 ## Earlier approaches
 
 The fixed-depth and local one-label routes are closed. Total
@@ -182,8 +190,7 @@ results below retain their stated scopes.
 
 ## Active queue
 
-1. **C1297.** Decide the unrestricted regular pentad at order 29. The golden-ratio
-   model gives 73 sixth orbits, including one fixed off-conic move.
+1. **C1298.** Decide the empty order-29 game using its nine remaining five-arc types.
 2. **C1296.** Verify the order-31 counterexample in Lean, starting with the
    frame-to-empty implication and the strategy checker.
 3. **C82 / C520.** The original prerequisite was a sound geometric reply
@@ -194,4 +201,4 @@ results below retain their stated scopes.
 The opening values at other orders and the least odd counterexample are
 separate questions.
 
-go C1297 cap test the fixed sixth at order 29
+go C1298 cap decide the empty order-29 game

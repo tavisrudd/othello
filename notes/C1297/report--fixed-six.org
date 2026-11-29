@@ -1,0 +1,186 @@
+#+title: A winning sixth for the regular pentad at order 29
+#+date: 2026-11-29
+
+* The winning move and its certificate
+:PROPERTIES:
+:ID: org:01a22820-2e2a-70c0-aab0-1cb6937d24a7
+:ADDED: [2026-11-29 Sun 09:25]
+:END:
+
+In the unrestricted normal-play cap game on PG(2,29), the regular pentad B
+is N. Play E = (2,21). The resulting six-arc S is P. Here N means the
+player to move can force a win, and P means the player to move loses
+against optimal play. The last legal move wins.
+
+Use the two coordinate points at infinity and the affine conic points
+(t,1/t) for t = 1, 6, 7. A finite cell (x,y) has index 29x+y. The fixed
+sixth E has index 79. The independent checker finds 601 legal moves from
+B and 480 from S. Of the 480 possible sevenths, the following eight
+represent the orbits of the projective stabilizer of S. Each orbit has
+60 elements. The eighth in its row is a winning answer to the seventh.
+
+| Seventh index | Winning eighth index | Legal ninths |
+|---------------+----------------------+--------------|
+|             3 |                  255 |          256 |
+|             4 |                  516 |          260 |
+|             7 |                  675 |          259 |
+|             8 |                  118 |          260 |
+|             9 |                  667 |          259 |
+|            11 |                  173 |          258 |
+|            15 |                  616 |          259 |
+|            94 |                  450 |          261 |
+
+The [[file:fixed-six.json][strategy]] gives a winning tenth for each legal ninth in ascending cell
+order. For example, following E, the seventh (0,3) receives (8,23).
+If the ninth is (3,6), the reply (5,4) leaves a losing position.
+The eight rows store 2,072 tenth moves. The [[file:check.rs][full-grid Rust checker]]
+reconstructs the legal menus after all 480 sevenths, checks all 124,320
+tenth positions with multiplicity, and solves each to terminal play.
+The largest such position has 107 legal elevenths. This checks the
+entire strategy, including the moves transported by projectivities.
+
+Native Ergodis replays the normal-play inference from the checked
+ten-point boundary back to B. As a separate control, it solves every
+reachable position below the ten-point prefix with finite cells
+30, 179, 228, 79, 15, 616, 296, 675. It finds 125,397 distinct positions,
+1,783 distinct successor types and no winning move from that prefix.
+The determinant oracle checks the value at every state of this control.
+
+* A sixth with sixty symmetries across fields
+:PROPERTIES:
+:ID: org:01a22820-2e2a-70c0-aab0-1cb5e9de449c
+:ADDED: [2026-11-29 Sun 09:25]
+:END:
+
+Let q be odd and let λ² = λ+1 in the field. On the conic XY = Z² take
+B in cyclic order ∞, 0, 1, λ, λ², with affine points (t,1/t). Put
+E = (2,2/λ²). For characteristic different from five, the two fixed
+parameters of the rotation solve t²−λ²t+λ² = 0 over the algebraic closure.
+Their chord is X+λ²Y−λ²Z = 0, whose pole is E. Thus the dihedral group
+fixes E. It is legal by the [[file:../C80/report--field-invariants.org][fixed-point description of the regular pentad]].
+In characteristic five these coordinates give the sixth point of the
+conic over the prime field. It is fixed and legal there and in extensions.
+
+There is an additional projectivity visible in the affine chart. The
+half-turn (x,y) ↦ (λ+2−x, 3−λ−y) fixes the two selected points at
+infinity, interchanges the points for 1 and λ², and interchanges the
+point for λ and E. These identities follow from λ⁻¹ = λ−1 and
+λ⁻² = 2−λ. Thus the six points form a single orbit. Deleting any one
+gives the same regular five-arc type over the original field.
+
+The rotation, reflection and half-turn generate a group of order 60.
+To see its order independently of q, label the pentad in cyclic order
+by 0 through 4 and label E by infinity. On these six labels the three
+maps are j ↦ j+1, j ↦ −j and j ↦ 3j/(j−3) over the auxiliary field of
+five elements. Their determinants are squares there. They belong to
+PSL(2,5), which has order 60 and is isomorphic to A₅. See also the
+[[https://fanchung.ucsd.edu/wp/groupb.pdf][classical six-axis action]]. Their group is
+transitive on the six labels and the stabilizer of infinity contains
+the order-ten dihedral subgroup. Thus the generated group has order 60.
+The action is faithful because a projectivity fixing four points of an
+arc fixes a projective frame.
+
+This is the entire projective linear stabilizer of S outside
+characteristic five. Indeed a symmetry fixing E preserves B and its
+unique conic. On the parameter line a four-subset of B has cross ratio
+λ in a suitable order. Its six cross ratios are distinct. The only
+possible coincidences in odd characteristic would be the harmonic
+values −1, 2, 1/2 or a root of λ²−λ+1 = 0, all excluded here by
+λ²−λ−1 = 0. Consequently at most four projectivities preserve that
+four-subset. By the pentad rotation its five four-subsets are equivalent,
+so the stabilizer of B has order at most 20. It contains the group of
+order ten. At order ten or twenty the Sylow five-subgroup is unique.
+Over the algebraic closure its normalizer preserves its pair of fixed
+parameters. With these at zero and infinity and B scaled to the fifth
+roots, a normalizing map preserving B is t ↦ at or t ↦ a/t with a⁵ = 1.
+This gives at most ten possibilities, and hence at most sixty for S.
+In characteristic five S is the full prime-field conic. Its parameter
+line has all 120 prime-field projectivities, and three images determine
+one, giving the full stabilizer there.
+
+* The seventh-move count is (q−5)(q−9)
+:PROPERTIES:
+:ID: org:01a22820-2e2a-70c0-aab0-1cb4a6c5dbfb
+:ADDED: [2026-11-29 Sun 09:25]
+:END:
+
+For any six-arc its fifteen secants cover 15(q+1) points counted with
+multiplicity. Each of the six selected points is counted five times,
+so subtract 24. Away from the arc the chords through a point use
+disjoint endpoints. There are 45 pairs of disjoint chords. Subtracting
+one for each such pair corrects all double intersections. At every
+triple intersection that correction subtracts one too many. If T is
+the number of such triple intersections, the legal count is therefore
+
+  q² + q + 1 − (15(q+1) − 24 − 45 + T) = q² − 14q + 55 − T.
+
+For S, exactly ten of the fifteen perfect matchings of its six vertices
+give three concurrent chords. Fix a pentad vertex v and use the
+reflection fixing v and E. An involution of a projective plane induced
+by a linear map in odd characteristic fixes an axis pointwise and a
+center off it. Its center lies on both chords joining exchanged
+partners. By the arc property neither v nor E lies at the center, so
+their joining line is the axis. Of the three ways to pair the remaining
+four vertices, joining exchanged partners gives an intersection at
+the center, off the axis. In each of the other two pairings the chords
+are exchanged. Their intersection is fixed and lies on the axis, since
+a line through the center is invariant. Thus exactly two matchings per
+v are concurrent. A triple point determines its matching uniquely.
+
+Substitution of T = 10 gives (q−5)(q−9) legal sevenths in every odd
+field supporting the pentad. In particular S is terminal at orders 5
+and 9. At 11, 29 and 31 it has 12, 480 and 572 legal replies. The fixed
+sixth wins for its chooser at 11 and 29, and loses for its chooser at 31.
+The order-11 result uses the complete native game tree. The
+[[file:../C80/report--unrestricted-counterexample.org][order-31 opening strategy]] covers every sixth. The value still requires
+information about play below the six points. The [[file:field-counts.txt][direct determinant counts]]
+check both roots when distinct at fourteen prime powers through 121.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22820-2e2a-70c0-aab0-1cb344221b35
+:ADDED: [2026-11-29 Sun 09:25]
+:END:
+
+Run in the Othello root. The checked toolchain used Python 3.14, GNU
+C++ 15.2, Rust 1.95 and GAP 4.15. The runs use no randomness.
+
+#+begin_src sh
+python3 notes/C1297/solve.py --rebuild --jobs 8
+gap -A -q -b notes/C1297/fixed_six.g | diff - notes/C1297/field-counts.txt
+sha256sum --quiet -c notes/C1297/SHA256SUMS
+#+end_src
+
+Use =--check= in place of =--rebuild= to verify the recorded choices
+directly. The C++ generator uses the sparse line search and the Rust
+checker builds the full grid independently. Its residual game keeps
+forbidden pairs and collinear triples among the remaining cells.
+Both compute ordinary normal play. The [[file:geometry.py][frame enumeration]] tries all
+360 ordered four-point frames in S, verifies the two other images and
+derives the permutations used to expand the recorded choices. The Rust
+checker consumes that expansion without assuming the orbit calculation.
+The checksum manifest records the byte counts and hashes of all inputs
+and outputs used by these two replays. In the private Ergodis checkout,
+the native certificate can be replayed with the following command.
+
+#+begin_src sh
+python3 analysis/projective-cap/fixed.py --order29 --check --jobs 8 --provider "$HOME/.cache/ergodis/target/ergodis/release/libergodis_datalog_module.so"
+#+end_src
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22820-2e2a-70c0-aab0-1cb21a940b52
+:ADDED: [2026-11-29 Sun 09:25]
+:END:
+
+- The 480 legal replies form eight free orbits of size 60 at order 29.
+  Transitivity on the starting six and the exact reply-count formula
+  extend to the whole golden-ratio family. Freeness on its legal replies
+  is field-dependent, as the 12 replies at order 11 already show.
+- The fixed sixth has opposite values at 29 and 31. An arithmetic or
+  geometric criterion for its value when replies remain is open.
+- At order 29 the 702 fifth moves from a frame give ten projective
+  five-arc types. All six deletions of S yield the regular type.
+  The [[file:../C1298/index.org][empty-plane card]] owns the other nine types. One losing type
+  would prove an N empty plane. Winning sixths for all nine would
+  prove a P empty plane.

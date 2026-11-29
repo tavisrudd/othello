@@ -2,13 +2,22 @@
 :PROPERTIES:
 :CARD_ID:  C1297
 :LANE:     cap
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Field-transfer follow-up to C80. The golden-ratio pentad has a complete 601-move sixth menu at order 29 and an undetermined unrestricted value.
 :CREATED_BY: gpt-6.2-astra-xhigh
 :SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :ID: org:01a2268b-0dac-704a-9e45-a9e97ee76c10
 :ADDED: [2026-11-29 Sun 02:02]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-29 Sun 09:13]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-11-29 Sun 09:26]
+  Note: The fixed sixth (2,21) wins from the regular pentad. All 480 sevenths were replayed. The reply count extends to (q−5)(q−9).
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 #+title: C1297 — Decide the regular pentad at order 29
 #+date: 2026-11-29
@@ -19,6 +28,9 @@
 :ID: org:01a2268b-0dac-704a-9e45-a9e89290426d
 :ADDED: [2026-11-29 Sun 02:02]
 :END:
+
+The regular pentad is N. Playing (2,21) leaves a P six-arc. The
+[[file:report--fixed-six.org][strategy and field-uniform proof]] cover all 480 seventh moves.
 
 Use the [[file:../C80/report--field-invariants.org][field-invariant reduction]] for the conic parameters ∞, 0, 1, 6, 7 in
 PG(2,29). This is the nonsplit order-five case. The 601 legal sixths
@@ -38,10 +50,18 @@ the pentad is P, certify a winning seventh after each of the 73 sixth
 orbits. A P pentad implies N for the empty plane. An N pentad leaves the
 other five-arc types to decide.
 
-* TODO Decide the regular pentad at order 29
+* DONE Decide the regular pentad at order 29
 :PROPERTIES:
 :ID: org:01a2268b-0dac-704a-9e45-a9e64e632dd5
 :ADDED: [2026-11-29 Sun 02:02]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-29 Sun 09:14] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-29 Sun 09:26] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Test the fixed sixth first, then the remaining orbit representatives
