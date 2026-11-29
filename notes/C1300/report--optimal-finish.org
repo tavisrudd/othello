@@ -1,0 +1,101 @@
+#+title: Forced finish times in the projective cap game at orders 29 and 31
+#+date: 2026-11-29
+
+* The second player can force move 16 at order 29
+:PROPERTIES:
+:ID: org:01a22879-4fed-7241-bcc8-3951d0748f15
+:ADDED: [2026-11-29 Sun 11:02]
+:END:
+
+From the empty plane of order 29 the second player can force a win by
+move 16. The first player can prevent a second-player win by move 14.
+The second player always finishes on an even move, so the optimal finish
+is exactly 16 when the winner minimizes the time and the loser delays it.
+
+For the upper bound, use the two six-point targets in the [[file:../C1298/report--empty-plane.org][empty-board
+strategy]]. Keep its winning sixths and eighths. For each of 193,979
+recorded ninth moves, supply a tenth that forces a win by 16. Changing
+11,204 of the original tenth moves suffices. All 734 eighth-move
+branches accept a replacement when one is needed. Projective transport
+covers all 702 fifth moves from a frame and all seventh moves at each
+target. The counts of continuations are before expanding symmetric copies.
+
+For the lower bound, the first player selects a regular fifth after any
+four-point frame. Its 601 possible sixths form 73 orbits. In each orbit
+representative the first player can choose the least legal seventh in
+the affine chart. From that seven, unrestricted minimax rules out a
+second-player win by 14. Transport that choice with its representative.
+Both strategies also apply from the regular pentad itself.
+
+* What the two certificates certify
+:PROPERTIES:
+:ID: org:01a22879-4fed-7241-bcc8-3950afb52d84
+:ADDED: [2026-11-29 Sun 11:02]
+:END:
+
+Denote by W the player who is trying to win by the stated deadline.
+At a terminal node W succeeds exactly when W made the last move. A live
+position at the deadline is a failure for W. At W's turn one successful
+child suffices, and on the opponent's turn every legal child must succeed.
+Denial of the deadline allows the opponent either to win or to make a win
+for W take longer. The lower-bound checks quantify over every deviation
+by W. No entry assumes that W follows the upper-bound certificate.
+
+The [[file:deadline.cpp][native search]] tracks which pairs of remaining cells can coexist and
+which triples lie on a line. On selecting x the new menu consists of the
+neighbors of x. Among that menu y and z remain compatible if they were
+previously compatible and x, y and z are noncollinear. The independent
+[[file:replay.rs][Rust replay]] reconstructs the starting menus and compatibility from the
+existing full-grid board. It orders opposing choices separately, verifies
+legal responses and computes the complementary condition that W's
+opponent can escape the deadline. The [[file:coverage.g][GAP frame enumeration]] independently
+checks every orbit representative and its multiplicity.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a22879-4fed-7241-bcc8-394f697ff812
+:ADDED: [2026-11-29 Sun 11:02]
+:END:
+
+Run in the Othello root with Python 3.14, GNU C++ 15.2, Rust 1.95 and
+GAP 4.15. The following commands replay the stored choices from a fresh
+working directory. No random seeds are used.
+
+#+begin_src sh
+work=$(mktemp -d)
+g++ -std=c++20 -O3 -march=x86-64-v3 notes/C1300/deadline.cpp -o "$work/search"
+rustc --edition=2021 -O -Ctarget-cpu=native notes/C1300/replay.rs -o "$work/replay"
+python3 notes/C1300/check_geometry.py 29 gap
+python3 notes/C1300/verify.py 29 lower "$work/replay" --jobs 8
+python3 notes/C1300/verify.py 29 upper "$work/replay" --jobs 8
+sha256sum --quiet -c notes/C1300/SHA256SUMS
+#+end_src
+
+To regenerate the upper choices and compare them with the recorded
+strategy, use the following commands with the same fresh directory.
+Upper rows and corrections are indexed in the order of the authenticated
+predecessor strategy. Entries in a row follow increasing legal cell
+number. Each affine cell is encoded as qx+y after selecting the two
+coordinate points at infinity. Final responses use signed little-endian
+16-bit integers. A negative entry marks an exhausted choice and must be
+replaced by a complete earlier branch before the upper verifier accepts.
+
+#+begin_src sh
+python3 notes/C1300/upper.py 29 "$work" "$work/search" --jobs 8
+python3 notes/C1300/repair.py 29 "$work" "$work/search" --jobs 8
+python3 notes/C1300/lower.py 29 "$work" "$work/search" --jobs 8
+#+end_src
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22879-4fed-7241-bcc8-394ea2122e42
+:ADDED: [2026-11-29 Sun 11:02]
+:END:
+
+- The single branch that formerly allowed a 20-move game at order 29
+  suggested deeper earlier moves might have to change. The entire
+  16-move strategy keeps every sixth and eighth from the original
+  strategy. Fixing only the tenth moves suffices.
+- A shortest complete arc gives a geometric lower bound. At 29 a second
+  player trying to finish at the first admissible even size, 14, can be
+  stopped from the regular pentad against every possible sixth.
