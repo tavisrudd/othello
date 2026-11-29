@@ -1,0 +1,90 @@
+# 26023 bytes
+6f1f7e1e36ff3a3ed5d5f0c410b8d6bacb5be23a73503e669489e4cf06f14c83  notes/2026-07-08-intrusion-census.py
+# 11002 bytes
+5eb096b8eecc872fb961c5f9c385073b32133194f35ed1580b91c537ec8347f8  notes/2026-07-08-zone-repair-geometry.py
+# 9976 bytes
+f84fd2474ada8b917a73ca094fd5265ced4040501e9f3459ebe16694a90aa406  notes/2026-07-08-zone-steering-census.py
+# 6760 bytes
+0df43b36fab5f20bee9fdca006f2b6b1964c9d9df77edbf6acaa2b0b59a778e2  notes/2026-07-25-c80-q23-canonical-rank-zero-sweep.json
+# 15006 bytes
+26c3dbb02228a42d7172550ac49614105f799597ec0d5ac0171656cf7e610fc0  notes/2026-08-30-c80-hall-helper.py
+# 8618 bytes
+8b38504a5693e807843fb902b9c5213bf611cfff17c4b7b44dba1d4333007c2e  notes/C80/conic-entry.json
+# 4381 bytes
+f2561ebba7c8e79e12add89193b75ada48d7f862f31068bd95ca6b9ee13a755d  notes/C80/conic_entry_probe.py
+# 23056 bytes
+1ee1991d0bf7201e5c6a29a670fae4ed91cd313ce673706475c05657416d7a9c  notes/C80/edge_transport_probe.py
+# 26926 bytes
+4874f06030342da0b0f65e077bcd0203edb87e68ef834ba4fbf4b3b53222a4a6  notes/C80/incidence_packet_probe.py
+# 2466 bytes
+15473c9df814cbd5944322fbc796555bdd2bd47fb27a50f6f2876bf9b9dcf670  notes/C80/live-reply-q23.json
+# 3407 bytes
+f598895efad03d54f65cd64839fcc808d358e6ab6871ae0dabdd46b29d29adec  notes/C80/live_reply_probe.py
+# 433 bytes
+dcdcf8e56572eae44a3954376891f02632b6dbe2d44dc3ba927add54440f6cc1  notes/data/c68b-onconic-buckets-q11.txt
+# 536 bytes
+4a5eeb9ddb88e064320ab918cbbcff0b28e7d672a51458b5b90fe9736a06c45a  notes/data/c68b-onconic-buckets-q13.txt
+# 1046 bytes
+8bdac1551cb3df65ec2d4642a1e4505407a7d617ebdcfd9711ea66c95ab0aac4  notes/data/c68b-onconic-buckets-q17.txt
+# 1365 bytes
+ab719ea291e9e68164cec95881369efbaaa0f978d5fc2dbf340cff3ed69caf2a  notes/data/c68b-onconic-buckets-q19.txt
+# 1557 bytes
+e976906da0d3fe03ff466da677abfc1177f40cbe03e45846bbcfebed4ae3c2b2  rust/scripts/a5_stab.py
+# 7552 bytes
+43c9515b3f24e4953ac3a9e506fede2454f0a82fe9af974aae46868f7e111b53  rust/scripts/c496_escape_family_character_probe.py
+# 19518 bytes
+8948a9651b0928955ebd09041c6395cbc4f2287ba274748ce5cebf45a4dc56fd  rust/scripts/c80_adaptive_copycat_survivor.py
+# 21904 bytes
+268b8a839aa8308c1e3b48aa82c6c8bcc7b74d4b6778216830bcfd43ff00bffe  rust/scripts/c80_causal_nonpacking.py
+# 25076 bytes
+7888a330452f7fe4c7cc8d1905aba23d4d2d3d0b8cdaca66eae5c9e0146230f1  rust/scripts/c80_central_involution_rank_datum.py
+# 11151 bytes
+1a0990da6359597994874b1f72d2432b53bf6c2030f5e116632790d297ad727f  rust/scripts/c80_continuation_conic_matching_bridge.py
+# 10797 bytes
+62061beb810d48a35fbe31ce8391b430267623c48656d8618c40028ca1719551  rust/scripts/c80_coupled_overload_tutte_bank.py
+# 9272 bytes
+5c8a200983f50a97a6034b8706dc3b3c2117eb71c376e37e2f4764b7115d8783  rust/scripts/c80_equivariant_live_secant_correspondence.py
+# 13224 bytes
+6a1e005cd4aa962ab628c6c92b1185a15557563e9e260ff8fc4926a8bd029d00  rust/scripts/c80_history_torus_obligation_rewrite.py
+# 8844 bytes
+69c3459ef293486e8ce0bca7f42680ee3ad627ce2a7e85edc2ac8957e82b05d2  rust/scripts/c80_marked_head_orbits.py
+# 21481 bytes
+76b6982a9e534db18b27a01711ffc11407c8516b8e2458096b351c05ed9551aa  rust/scripts/c80_marked_secant_profile_persistence.py
+# 28637 bytes
+c7f8c71030951dbd669750044abf81cd1d7de2aa97c5c2f0c848782e6d7342eb  rust/scripts/c80_marked_secant_spoiler_repair_compare.py
+# 27095 bytes
+3f4dacaa20a8894f8bea2c40bd91d10183b43bf81b95cb375a81135dbbf72bf5  rust/scripts/c80_positive_pairing_shell.py
+# 20147 bytes
+340f7f46b3189420b2ba2517469271fbd1ced68051a7c6988353267795fa1323  rust/scripts/c80_q19_rank_one_incidence_shell.py
+# 10249 bytes
+c406751ee941fdc1b6c84b6e2d479dd2a4d0eb49579a9dd1ddbb01ddc8dc5432  rust/scripts/c80_q23_canonical_rank_zero_sweep.py
+# 23088 bytes
+c64a5b9fe05a49525cebe97bc92d89b2629066f0d46d2e05441e21764da34295  rust/scripts/c80_q23_defect_rank_descent.py
+# 11845 bytes
+4e4a97d5c76fd7951885cef9ca0f9e7f26a13dbef1209be97616eaa2485a802f  rust/scripts/c80_q23_defect_three_update.py
+# 17414 bytes
+25ba9007b580f87e35bd2e411658781d25621d8341f58b22b6022f63458f33f3  rust/scripts/c80_q23_next_control_depth_two.py
+# 13445 bytes
+9d3542a47d998b65d01f3599c259b8175b144b95ccad1bc1fb2c0ea9adcbbb01  rust/scripts/c80_q23_obligation_deletion_rewrite.py
+# 10413 bytes
+71147cef27db6f9a73df7913044cbdef66514dc97da8573fea9f0af2fa76bbd9  rust/scripts/c80_q23_obligation_deletion_sweep.py
+# 13285 bytes
+e2a6add73471702695cd39683fd0b55c35af2e70bb1979f85a6bda1aa6f2bee0  rust/scripts/c80_q23_rank_zero_correspondence.py
+# 19021 bytes
+dbf2d7aa497cea113f0c02391170fd1832fef371e2f4c87466955acbc1081e60  rust/scripts/c80_q23_replacement_lineage.py
+# 12802 bytes
+469238cea7af51daf0ba21d17c609074e1fd6d9c2d1d62e840565ec0df5ef198  rust/scripts/c80_q23_small_shell_falsifier.py
+# 12433 bytes
+d70136673d947f89259a6dab214fee7450505c10580a842c6bd9d51ab69633ce  rust/scripts/c80_response_fibre_census.py
+# 18836 bytes
+11488f316b94ad10f311cf489f6aa4d85a7a06aece3f97661baae8af2aec0c2e  rust/scripts/c80_scale_survivor_falsifiers.py
+# 11090 bytes
+569b06a9376c9121a5a0f2a1693d60c19d5ad96c2528c95f62552abe90639092  rust/scripts/c80_spoiling_fibre_canonicalization.py
+# 10813 bytes
+444ee995dd84cd6c8702a16688e133cea46c0ae10e65511c9f2fc1db68a5e206  rust/scripts/c80_strict_overload_kernel.py
+# 11726 bytes
+f7bd4d77d21d607422a7186f96c704cfd1a63a67fee90f6188a08ecdce2354cd  rust/scripts/c80_tangent_triple_coverage_datum.py
+# 19853 bytes
+822e87e390cd9f25cdda5d030a49c8cf455c208125c70e50ec2202228b5898ef  rust/scripts/c80_tutte_defect_contraction.py
+# 19295 bytes
+ee693d6112f9b79e776ccd94d0552984316b46a8fd997ba93cd57f9c476a8de5  rust/scripts/c80_uncovered_locus_boundary_rewrite.py

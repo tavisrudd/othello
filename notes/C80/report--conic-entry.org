@@ -1,0 +1,186 @@
+#+title: Odd-plane strategy after the autumn 2026 results
+#+date: 2026-11-28
+
+* What would advance the conjecture
+:PROPERTIES:
+:ID: org:01a22612-0523-750d-b561-66eea2810458
+:ADDED: [2026-11-28 Sat 23:50]
+:END:
+
+The opening reduction and the late-game induction leave a gap between them.
+For the on-conic route, every five-point opening needs at least one sixth
+point that hands the other player a losing position (P). From that position
+every legal opponent move needs an answer. A strategy can discard alternative
+sixth points and alternative replies. A counterexample on a freely chosen
+branch refutes a claim about that branch. To refute an opening strategy one
+must eliminate every choice it allows at some required opponent move.
+
+Two archived openings force opposite geometries for a winning on-conic
+move. Use them as a paired test of the same geometric reply rule. Keep the
+q = 23 interior example below as a separate test of recursive play.
+The quantities worth measuring are the number of opponent moves lacking
+any certified reply and whether a different winning opening choice avoids
+the gap. Overall counts of winning replies can conceal an uncovered move.
+
+There is a lower bound on the size of a uniform opening catalogue. A fixed
+conic has binom(q + 1, 5) five-subsets. One orbit of six-subsets under
+PGL(2,q) covers at most 6 |PGL(2,q)| of them, since each six-subset has
+six deletions. With |PGL(2,q)| = (q + 1)q(q − 1), any covering family
+needs at least ⌈(q − 2)(q − 3)/720⌉ six-subset orbits. A finite list of
+individual orbits eventually fails even if every listed position is P.
+A single geometric rule can still describe a growing family of orbits.
+
+C74's balanced-center construction singles out candidate positions
+whose game value still needs a proof. C81 treats its exceptional
+characteristics 5 and 7. C82 and C520 become useful once there is a
+geometric family whose replies preserve the winning strategy. For Ergodis,
+the useful role here is to return the first opponent move for which every
+allowed reply fails a specified rule, with enough evidence to replay it.
+
+* What October's conic bound gives the game
+:PROPERTIES:
+:ID: org:01a22612-0523-750d-b561-66edf42d9ef1
+:ADDED: [2026-11-28 Sat 23:50]
+:END:
+
+Write the conic as a projective line with q + 1 points. For six distinct
+points let c be the number of partitions into three pairs whose chords
+meet at one point. Nagy and Weiner prove a maximum five-vertex codegree of
+15 for this concurrency relation on an affine parametrization of a conic.
+Their proof applies unchanged on the complete conic. Given five points,
+choose the partner of the unknown sixth in five ways and pair the other
+four in three ways. The two known chords meet at a point. The line from
+that point to the chosen partner meets the conic in at most one more point.
+Thus among the q − 4 legal on-conic extensions, at least q − 19 have c = 0.
+In particular this geometric family covers every opening for odd q > 19.
+Source read in part, arXiv HTML v1, §6, proof of Theorem 6.3.
+[[https://arxiv.org/html/2610.28541v1#S6][Nagy and Weiner, October 20]].
+
+There is also a direct game interpretation. A six-point conic position has
+exactly q² − 15q + 60 − c legal off-conic intrusions. Its 15 secants each
+contain q − 1 off-conic points. There are 45 pairs of secants with disjoint
+endpoints, each meeting off the conic. At most three of the secants can pass
+through any such point, and exactly c points lie on three. Inclusion-exclusion
+gives the size of the union. Subtract it from the q² points off the conic.
+Thus an extra concurrency removes exactly one possible opening intrusion.
+
+* Where the winning choices lie
+:PROPERTIES:
+:ID: org:01a22612-0523-750d-b561-66ecb088ce7b
+:ADDED: [2026-11-28 Sat 23:50]
+:END:
+
+The table counts anchored five-point openings {∞,0,a,b,c} on a fixed conic,
+with the three nonzero parameters unordered. For each opening, we classified
+all q − 4 on-conic replies using the frozen game values. “Both” means the
+responder can choose a P completion of either kind.
+
+| q  | P choices only at c = 0 | P choices only at c > 0 | Both |
+|----+-------------------------+-------------------------+------|
+| 11 |                      20 |                       0 |  100 |
+| 13 |                       0 |                     220 |    0 |
+| 17 |                       0 |                     560 |    0 |
+| 19 |                       0 |                       0 |  816 |
+
+- At q = 11 the opening {∞,0,1,3,4} has precisely two on-conic P
+  completions, 7 and 8. Both have c = 0.
+- At q = 17 the opening {∞,0,1,2,5} has a unique on-conic P completion,
+  14, with c = 6. Across all ten six-point orbits at this order, c ≥ 2
+  picks out exactly the five P orbits. The c = 0 orbit is N.
+
+Together these examples rule out any field-independent set of allowed c
+values that both admits only P completions and covers every opening.
+The q = 11 opening forces acceptance of 0 and the q = 17 N orbit forces
+its rejection. A rule depending on more geometry or on the available menu
+is still possible. The two examples also test any proposed induction on
+positions whose six-point symmetries differ.
+
+* An unavoidable positive-overload reply inside one q = 23 position
+:PROPERTIES:
+:ID: org:01a22612-0523-750d-b561-66ebe40c1912
+:ADDED: [2026-11-28 Sat 23:50]
+:END:
+
+The eleventh control in the archived rank-zero sweep reaches overload
+Ω = 72 after the outer moves (12,20) and (16,15). Against its defect
+(14,3), exactly one of the 17 legal replies wins, (18,21), leaving Ω = 1.
+All 14 replies reaching Ω = 0 lose. At the winning endpoint, each of the
+nine opponent moves admits a reply that ends the game or leaves exactly
+two further moves under every continuation. Those replies give a direct
+incidence certificate of P above the overload boundary.
+
+The defect (14,3) was already present before the outer exchange and survives
+both half-moves. This example settles the local necessity of playing on above
+the boundary. Transporting a newly born defect there is a separate open
+question. The choice of this eight-point position is also local. Ten earlier
+choices after the same root opponent already had complete coverage by the
+archived rank-zero correspondence.
+[[file:../2026-07-25-c80-q23-canonical-rank-zero-sweep.md][Original ranked sweep]].
+
+* Other autumn results and where they apply
+:PROPERTIES:
+:ID: org:01a22612-0523-750d-b561-66ea12d16394
+:ADDED: [2026-11-28 Sat 23:50]
+:END:
+
+- Songsuwan's November 17 revision proves that for Node–Kayles, once a
+  vertex has at least one newly attached pendant leaf, attaching two more
+  preserves the Grundy value. This applies directly on our overload-zero
+  conflict graph when the leaf hypothesis holds. A positive-overload
+  position can also forbid triples, so using the same reduction there
+  needs a separate proof. Read in part, arXiv HTML v2, §2, Lemma 2.1.
+  [[https://arxiv.org/html/2512.24221v2#S2][Songsuwan, Leaf-Pair Lemma]].
+- Lund and Zhang's September 27 incidence bounds improve the known bounds
+  in specified higher-codimension ranges. Our points and lines in a plane
+  have codimension one. Also, a count of geometric incidences would still
+  need to enforce that each eligible edge carries a winning continuation.
+  Read in part, arXiv HTML v1, §1.
+  [[https://arxiv.org/html/2609.33365v1#S1][Lund and Zhang, point–flat incidences]].
+- Fijalkow's November parity-game development uses the price-search part
+  of the strongly polynomial linear-programming work. The input explicitly
+  lists each vertex and its successors. The explicit cap game already
+  admits backward induction in linear time in the graph size. A transfer
+  would require a smaller geometric representation that preserves replies.
+  Read in part, author's README, input encoding and main theorem.
+  [[https://github.com/nathanael-fijalkow/ParityGamesInPtime][Fijalkow, ParityGamesInPtime]].
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22612-0523-750d-b561-66e9b3c74e6f
+:ADDED: [2026-11-28 Sat 23:50]
+:END:
+
+From the Othello repository root, with CPython 3.13 and standard library:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/conic_entry_probe.py --check
+nix shell nixpkgs#python313 -c python3 notes/C80/live_reply_probe.py --check
+sha256sum -c notes/C80/conic-entry.sha256
+#+end_src
+
+Use =--write= in place of =--check= to regenerate the two JSON certificates.
+The conic probe trusts the archived P/N labels. It expands the projective
+orbits, verifies complete coverage and recounts concurrent matchings by
+determinants and by projective involutions acting as three transpositions.
+It enumerates legal off-conic points independently of the incidence formula.
+The interior probe independently evaluates all 17 replies by determinant
+legality and by line masks, and records one terminal or terminal-pair
+response for each following opponent move. The checksum manifest pins
+the scripts, imported project sources, inputs and outputs.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22612-0523-750d-b561-66e8709194b2
+:ADDED: [2026-11-28 Sat 23:50]
+:END:
+
+- Settled in the extra-juice and Tao closeout: October's codegree bound
+  gives a field-uniform opening family, and the exact extension menus
+  disprove the simplest field-independent value rule attached to it.
+- Settled on one required q = 23 response: positive overload can be forced
+  for one more exchange, even with 14 overload-zero alternatives.
+- Open: which feature of the replies to the q = 11 and q = 17 openings
+  survives both tests? Hold the rule fixed, permit every legal opponent
+  move, and retain the first move with no certified answer across allowed
+  opening choices. Uniform entry, hereditary support descent, and C82's
+  geometric counting input remain open.

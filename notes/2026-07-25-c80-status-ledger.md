@@ -53,8 +53,18 @@ on all three marked exchanges. Allowing a terminal-pair new endpoint retains
 the same carrier condition and covers the sole birth in each exchange
 (**FINITE-CERTIFIED**). These are two distinct successor positions. Every
 winning defect reply exhausts overload, so positive-overload continuation
-after the defect response and multi-birth Hall coverage above the boundary
-remain **OPEN**. See `notes/C80/report--live-transport.org`.
+after these newly born defects and multi-birth Hall coverage above the
+boundary remain **OPEN**. See `notes/C80/report--live-transport.org`.
+
+The autumn strategy review, `notes/C80/report--conic-entry.org`, separates
+opening coverage from forced continuation inside a chosen position. At q = 11
+some openings have winning on-conic replies only with zero concurrent chord
+matchings. At q = 17 every winning on-conic reply has at least two. A
+field-independent set of allowed concurrency counts that is both sound and
+opening-complete is **SETTLED NEGATIVE**. In the q = 23 rank-zero obstruction,
+the inherited defect (14,3) has one winning reply among 17, leaving positive
+overload (**FINITE-CERTIFIED**). Each of the next nine opponent moves admits
+a geometric response ending play or leaving exactly two further moves.
 
 | result | status | exact scope |
 | --- | --- | --- |

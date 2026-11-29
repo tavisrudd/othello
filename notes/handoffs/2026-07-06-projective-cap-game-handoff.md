@@ -69,8 +69,9 @@ The November 28 continuation refutes injective unchanged winning-response
 inheritance: a certified q = 13 exchange has two new defects sharing only one
 eligible old label. A response-changing rule within the same ancestral
 carrier pencil repairs all three retained matchings, with explicit winning
-endpoint guards. All three successors already have zero overload; live
-transport remains untested. Report: `../C80/report--incidence-packet.org`.
+endpoint guards. Those three successors have zero overload. The later
+q = 23 tests are in `../C80/report--live-transport.org` and
+`../C80/report--conic-entry.org`.
 
 Define a projectively natural bipartite incidence relation between
 
@@ -192,12 +193,12 @@ for closed C-item provenance.
 
 ## Next action
 
-The three q = 23 replacement types have positive-overload successors. The
-fixed quartet rule has an empty neighbor set on each birth. A terminal-pair
-endpoint repairs all three single-demand matchings along the same carrier.
-Every winning defect reply exhausts overload. Follow
-`../C80/report--live-transport.org` for the next test, a winning defect reply
-that must stay above the overload boundary. Uniform coverage, hereditary
-support descent, and opponent-complete entry remain separate gates.
+Use the same geometric response rule on the q = 11 opening {∞,0,1,3,4}
+and the q = 17 opening {∞,0,1,2,5}. The first forces a winning on-conic
+sixth point with no concurrent disjoint chord triple. The second forces
+one with six concurrent matchings. Keep all legal opponent moves and the
+responder's freedom to choose either q = 11 winning completion. An inherited
+q = 23 defect separately forces a positive-overload reply. The evidence
+and proof gates are in `../C80/report--conic-entry.org`.
 
-go C80 cap find a defect response that stays above the overload boundary
+go C80 cap test one reply rule on the forced q11 and q17 conic openings

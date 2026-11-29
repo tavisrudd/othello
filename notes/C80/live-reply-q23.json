@@ -1,0 +1,282 @@
+{
+ "inherited": true,
+ "omega": 72,
+ "opponent": [
+  14,
+  3
+ ],
+ "q": 23,
+ "replies": [
+  {
+   "omega": 0,
+   "reply": [
+    5,
+    13
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    7,
+    10
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    9,
+    21
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    10,
+    7
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    11,
+    16
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    13,
+    19
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    13,
+    22
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    15,
+    10
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 2,
+   "reply": [
+    17,
+    4
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    17,
+    22
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    18,
+    13
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 1,
+   "reply": [
+    18,
+    21
+   ],
+   "value": "P"
+  },
+  {
+   "omega": 1,
+   "reply": [
+    19,
+    16
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    20,
+    22
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    22,
+    7
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    22,
+    9
+   ],
+   "value": "N"
+  },
+  {
+   "omega": 0,
+   "reply": [
+    22,
+    11
+   ],
+   "value": "N"
+  }
+ ],
+ "state": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   12
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   12,
+   20
+  ],
+  [
+   16,
+   15
+  ]
+ ],
+ "winning_reply_continuation": [
+  {
+   "opponent": [
+    5,
+    13
+   ],
+   "remaining": 3,
+   "reply": [
+    17,
+    22
+   ]
+  },
+  {
+   "opponent": [
+    7,
+    10
+   ],
+   "remaining": 2,
+   "reply": [
+    17,
+    22
+   ]
+  },
+  {
+   "opponent": [
+    10,
+    7
+   ],
+   "remaining": 0,
+   "reply": [
+    19,
+    16
+   ]
+  },
+  {
+   "opponent": [
+    15,
+    10
+   ],
+   "remaining": 2,
+   "reply": [
+    17,
+    22
+   ]
+  },
+  {
+   "opponent": [
+    17,
+    4
+   ],
+   "remaining": 0,
+   "reply": [
+    22,
+    7
+   ]
+  },
+  {
+   "opponent": [
+    17,
+    22
+   ],
+   "remaining": 3,
+   "reply": [
+    5,
+    13
+   ]
+  },
+  {
+   "opponent": [
+    19,
+    16
+   ],
+   "remaining": 0,
+   "reply": [
+    10,
+    7
+   ]
+  },
+  {
+   "opponent": [
+    22,
+    7
+   ],
+   "remaining": 0,
+   "reply": [
+    17,
+    4
+   ]
+  },
+  {
+   "opponent": [
+    22,
+    9
+   ],
+   "remaining": 3,
+   "reply": [
+    5,
+    13
+   ]
+  }
+ ]
+}

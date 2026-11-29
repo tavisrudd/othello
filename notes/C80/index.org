@@ -72,9 +72,12 @@ The three retained q = 23 replacement types all enter positive-overload
 successors. The fixed quartet guard misses all three births. The same-carrier
 rule with a terminal-pair new endpoint covers each one. See
 [[file:report--live-transport.org][the positive-overload report]].
-Every winning defect reply on this domain exhausts overload. Coverage for
-live-to-live defect replies, multi-birth matching above the boundary, and
-the uniform theorem remain open.
+Every winning defect reply on this domain exhausts overload. A different
+q = 23 position forces a positive-overload winning reply to an inherited
+defect. At the opening, q = 11 and q = 17 force opposite secant-concurrency
+patterns. [[file:report--conic-entry.org][The autumn strategy review]] gives the two opening tests and
+the interior certificate. Transport for newly born defects above the boundary,
+multi-birth matching, and the uniform theorem remain open.
 
 * DONE Trace ancestral-secant response reuse
 :PROPERTIES:
