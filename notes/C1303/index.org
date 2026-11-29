@@ -1,0 +1,123 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1303
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested separate correspondence about the overlapping one-stabilization theorem, a symmetric-power application to share, and follow-up on citations and replies.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a229a5-c89d-77e0-a47a-ebfc2d22b7de
+:ADDED: [2026-11-29 Sun 16:31]
+:END:
+#+title: C1303 — Write to Gong and Xu and to Katzarkov and Kontsevich about cubic stabilization
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a229a5-c89d-77e0-a47a-ebfb9256077d
+:ADDED: [2026-11-29 Sun 16:31]
+:END:
+
+Tavis wants Gong and Xu to benefit from the overlap between the two papers.
+The first email offers an application of their secant-line argument. The
+second follows up with two recipients of Tavis's August 25 email about a
+citation in their October paper. Both drafts are ready for Tavis to review.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a229a5-c89d-77e0-a47a-ebfa2d718b04
+:ADDED: [2026-11-29 Sun 16:31]
+:END:
+
+Keep the drafts, dates and follow-up in this card. Tavis chooses whether
+to send each email. Close when both decisions are recorded and any specific
+question or citation change arising from the exchange has a disposition.
+
+* TODO Share the symmetric-power application with Gong and Xu
+:PROPERTIES:
+:ID: org:01a229a5-c89d-77e0-a47a-ebf92ef55533
+:ADDED: [2026-11-29 Sun 16:31]
+:END:
+
+Suggested recipients are Ting Gong and Shitan Xu, with the subject
+“Symmetric powers of the two Tschinkel–Zhang cubics.”
+
+#+begin_quote
+Dear Ting and Shitan,
+
+I enjoyed your paper on the first stabilization of cubic threefolds. Your
+secant-line argument in §5 made me realize that one can say something about
+the symmetric powers of the original threefolds in the Tschinkel–Zhang examples.
+
+For each of their cubics X₁ and X₃, my August sharpness note shows that
+X × ℙ² is birational to ℙ⁵ over ℚ. Your birational identification
+of Sym²(X) with X × ℙ³ then gives Sym²(X) birational to ℙ⁶ over ℚ.
+There are also degree-three parametrizations of Sym³(X) and Sym⁴(X) over ℚ.
+For a general triple, there are three choices of a distinguished point.
+For four points, there are three ways to pair them. The respective source
+varieties are X × Sym²(X) and Sym²(Sym²(X)), both rational over ℚ.
+
+Please feel free to use this in a revision or a talk if it is helpful.
+My August manuscript also treats the first stabilization, and I would be
+glad to compare the two arguments if that interests you.
+
+Best,
+Tavis
+
+[[https://doi.org/10.5281/zenodo.22088598][Sharpness note, August 25]]
+[[https://doi.org/10.5281/zenodo.21974256][First-stabilization manuscript, August 17]]
+#+end_quote
+
+* TODO Follow up with Katzarkov and Kontsevich on the citation
+:PROPERTIES:
+:ID: org:01a229a6-c65e-74d5-b06c-c145320511bf
+:ADDED: [2026-11-29 Sun 16:32]
+:END:
+
+Use the August 25 thread, addressed to Ludmil Katzarkov and Maxim Kontsevich,
+with an empty cc field. Tony Pantev and Tony Yue Yu were also on the
+original thread about Proposition 5.22.
+
+#+begin_quote
+Dear Professors Katzarkov and Kontsevich,
+
+I read your October paper, “A quantum connection approach to rationality.”
+In the introduction you credit Gong and Xu for proving that X × ℙ¹ is
+irrational for every smooth complex cubic threefold X.
+
+I wrote to you on August 25 about the same theorem. The argument using
+ordinary Hodge atoms is Theorem 1.1 of my August 17 manuscript. I posted
+it on GitHub and Zenodo, and revised the proof in September. Would you be
+willing to cite my manuscript alongside Gong and Xu in that passage when
+you next revise the paper?
+
+Best,
+Tavis
+
+[[https://doi.org/10.5281/zenodo.21974256][August 17 version discussed in my email]]
+[[https://doi.org/10.5281/zenodo.22702749][September 11 revision]]
+#+end_quote
+
+* TODO Record correspondence and citation follow-up
+:PROPERTIES:
+:ID: org:01a229a6-c65e-74d5-b06c-c144107fd84b
+:ADDED: [2026-11-29 Sun 16:32]
+:END:
+
+Record the send date or decision to set aside each draft. If a reply raises
+a mathematical question, record the question and its resolution. If a
+revision appears, link the relevant passage. At Tavis's next manuscript
+update, revisit citations to both groups. A reply from either group is
+optional for closure.
+
+The following dates can be checked if a question about timing comes up.
+
+- The [[https://doi.org/10.5281/zenodo.21909944][August 12 deposit]] contains the early statement. The August 17 deposit
+  linked above contains the ordinary Hodge atom argument cited in the email.
+- [[https://arxiv.org/abs/2609.21642v1][Gong and Xu's arXiv history]] dates their submission to September 18.
+  The [[https://api.datacite.org/dois/10.48550/arxiv.2609.21642][DataCite record]] dates registration of that DOI to September 21.
+  Record any earlier public version they identify with its own date and link.
+- [[https://arxiv.org/abs/2610.06669v1][The October paper]] was submitted October 5. Use its introduction to
+  locate the passage if the version changes before Tavis sends the email.
