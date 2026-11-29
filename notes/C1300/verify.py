@@ -83,8 +83,22 @@ def lower_rows(q):
         assert tuple(target["seed"]) == seed
         assert [(p, w) for p, w, _ in target["rows"]] == list(group.items())
         for p, w, r in target["rows"]:
-            assert r in legal(q, (*seed, p))
+            assert r == min(legal(q, (*seed, p)))
             yield " ".join(map(str, (*seed, p, r)))
+
+
+def obstruction_rows(q):
+    detail = json.loads((HERE / f"upper-{q}.json").read_bytes())
+    by_row = {}
+    for i, j in detail["exceptions"]:
+        by_row.setdefault(i, []).append(j)
+    for i, (seed, old) in enumerate(leaves(q)):
+        if i in by_row:
+            menu = sorted(legal(q, seed))
+            assert len(menu) == len(old)
+            for j in by_row.pop(i):
+                yield " ".join(map(str, (*seed, menu[j])))
+    assert not by_row
 
 
 def batches(rows, size):
@@ -101,14 +115,16 @@ def batches(rows, size):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("order", type=int, choices=(29, 31))
-    p.add_argument("direction", choices=("upper", "lower"))
+    p.add_argument("direction", choices=("upper", "lower", "obstructions"))
     p.add_argument("binary", type=Path)
     p.add_argument("--jobs", type=int, default=8)
     args = p.parse_args()
     q = args.order
     upper = args.direction == "upper"
-    limit = (16 if q == 29 else 17) - (0 if upper else 2)
-    rows = upper_rows(q) if upper else lower_rows(q)
+    limit = (16 if q == 29 else 17) - (2 if args.direction == "lower" else 0)
+    rows = {"upper": upper_rows, "lower": lower_rows, "obstructions": obstruction_rows}[
+        args.direction
+    ](q)
 
     def run(data):
         subprocess.run(

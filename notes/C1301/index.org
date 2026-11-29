@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1301
+:LANE:     cap
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   The regular fixed six has a universal delaying response to move 15, and the opening strategy certifies fast exceptional sevenths. Classify the nine free seventh orbits at the sharper deadline.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a2288a-9d99-7481-ba80-093058e9c172
+:ADDED: [2026-11-29 Sun 11:21]
+:END:
+#+title: C1301 — Determine which of the 572 winning sevenths at order 31 can force move 17
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2288a-9d99-7481-ba80-092f95871bcf
+:ADDED: [2026-11-29 Sun 11:21]
+:END:
+
+After the regular pentad and its fixed sixth, all 572 legal sevenths win
+for the first player. They form nine orbits of size 60 and two of sizes
+20 and 12. The [[file:../C1300/report--optimal-finish.org][delay strategy]] denies a win by 15 after every seventh.
+The [[file:../C1299/report--field-flip.org][complete seventh-move strategy]] supplies earlier winning choices for all
+eleven representatives.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2288a-9d99-7481-ba80-092e9e2a2e8c
+:ADDED: [2026-11-29 Sun 11:21]
+:END:
+
+Classify all eleven representatives at the 17-move deadline. A positive
+result needs a full strategy against every eighth and later reply. A
+negative result needs one legal eighth from which no ninth can meet the
+deadline. Independently replay each claimed bound and expand the orbit
+counts to the original 572 moves. Keep new work under this card.
+
+* TODO Determine which of the 572 winning sevenths at order 31 can force move 17
+:PROPERTIES:
+:ID: org:01a2288a-9d99-7481-ba80-092d132ebdd2
+:ADDED: [2026-11-29 Sun 11:21]
+:END:
+
+Start with the nine free orbits, using the recorded eighths from C1299.
+Apply the deadline replay and change a ninth move wherever all elevenths
+fail. The two exceptional orbits already attain the optimal finish in
+the corresponding global seven-point targets of C1300.

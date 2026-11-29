@@ -138,8 +138,7 @@ template <size_t W> struct Game {
         }
         continue;
       }
-      order[count++] =
-          (winner || left <= 4 ? degree : int(W) - degree) * int(W) + int(x);
+      order[count++] = degree * int(W) + int(x);
     }
     std::sort(order.begin(), order.begin() + count);
     for (int i = 0; i < count; ++i) {

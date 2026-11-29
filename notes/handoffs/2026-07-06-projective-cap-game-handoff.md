@@ -31,11 +31,15 @@ leaves exactly (q−5)(q−9) replies across the odd fields where the
 pentad exists.
 
 After this fixed sixth the first player loses with every one of 480
-sevenths at 29 and wins with every one of 572 at 31. From the empty
-board the second player can force a win by move 18 at 29 and the first
-player by move 19 at 31. A common line of play and an asymmetric
-seven-point example isolate how changing the field alters which future
-points can be played together. [Field comparison](../C1299/report--field-flip.org)
+sevenths at 29 and wins with every one of 572 at 31. A seven-point
+example with the same selected secants in both fields shows how future
+moves change compatibility. [Field comparison](../C1299/report--field-flip.org)
+
+From the empty board the second player wins in exactly 16 moves at 29
+and the first player in exactly 17 at 31 when the loser delays. These
+durations also hold after the regular pentad and its fixed sixth. A
+common line preserves both optimal durations through move 16 and leaves
+four immediate winning moves at 31. [Optimal finishes](../C1300/report--optimal-finish.org)
 
 ## Earlier approaches
 
@@ -198,8 +202,8 @@ results below retain their stated scopes.
 
 ## Active queue
 
-1. **C1300.** Determine the earliest finishes the winning players can
-   force at orders 29 and 31. The first tighter deadlines are 16 and 17.
+1. **C1301.** Determine which of the 540 symmetry-breaking winning
+   sevenths at 31 attain move 17. Both exceptional orbits do.
 2. **C1296.** Verify the order-31 counterexample in Lean, starting with the
    frame-to-empty implication and the strategy checker.
 3. **C82 / C520.** The original prerequisite was a sound geometric reply
@@ -210,4 +214,4 @@ results below retain their stated scopes.
 The opening values at other orders and the least odd counterexample are
 separate questions.
 
-go C1300 cap determine the optimal finish at orders 29 and 31
+go C1301 cap classify which winning sevenths at 31 can force move 17

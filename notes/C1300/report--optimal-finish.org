@@ -1,6 +1,17 @@
 #+title: Forced finish times in the projective cap game at orders 29 and 31
 #+date: 2026-11-29
 
+With the winner playing to finish as early as possible and the opponent
+delaying, the empty-board game lasts exactly 16 moves at order 29 and
+17 moves at order 31. The second player wins at 29 and the first player
+wins at 31. The same winners and finish times hold at the regular pentad
+and after its symmetry-fixed sixth.
+
+| Plane order | Winner | Guaranteed finish by | Earlier win the opponent can deny |
+|-------------+--------+----------------------+-----------------------------------|
+|          29 | Second |                   16 |                                14 |
+|          31 | First  |                   17 |                                15 |
+
 * The second player can force move 16 at order 29
 :PROPERTIES:
 :ID: org:01a22879-4fed-7241-bcc8-3951d0748f15
@@ -32,21 +43,76 @@ The eight seventh-move orbits in the [[file:../C1297/report--fixed-six.org][fixe
 eighths. Of the 2,072 responses to ninths, 146 change. The lower proof
 explicitly includes E as a singleton sixth orbit.
 
-* At order 31 the second player can prevent a win by 15
+* The first player can force move 17 at order 31
 :PROPERTIES:
 :ID: org:01a22880-f2b1-736f-a850-931f7688e756
 :ADDED: [2026-11-29 Sun 11:11]
 :END:
 
-The first four points form a projective frame. There are 812 legal
-fifths. From each one the second player can select a sixth projectively
-equivalent to one of six specified sets. From these sets there are
+For the upper bound, the first player completes a regular pentad after
+any four-point frame and uses the 23 seven-point targets of the
+[[file:../C80/report--unrestricted-counterexample.org][opening strategy]]. They give at least one seventh against each of the
+703 sixths. All 8,120 eighth-move orbits still use those targets. With
+the original ninth moves, 289,413 of 1,837,579 recorded elevenths miss
+the deadline. Most have replacements at the same turn. In 1,884
+recorded ten-point positions, counted with multiplicity, every eleventh
+misses 17. Their optimum
+is exactly 19, since the [[file:../C1299/finish.json][previous strategy]] wins by 19 from each.
+
+Those obstructions occur after 1,579 distinct recorded eighth-move
+branches. In every such branch the first player can choose a different
+ninth. The [[file:repairs-31.json][earlier replacements]] cover all newly available tenth moves.
+The final Rust replay verifies 1,839,937 eleventh-move responses across
+the 8,120 branches, before expanding projectively equivalent copies.
+It separately checks the 1,884 obstructions without prescribing an
+eleventh. Thus changing the ninth is necessary at each listed parent
+if the opening through the eighth is retained.
+
+For the lower bound the first four points form a projective frame. There
+are 812 legal fifths. From each one the second player can select a sixth projectively
+equivalent to one of six specified sets. The five conic sixes cover
+disjoint sets of 120, 180, 140, 240 and 120 fifth moves. The sixth set
+is the regular pentad with its fixed sixth and covers the remaining 12.
+From these sets there are
 3,472 sevenths before symmetry, or 893 orbit representatives. For each
 representative, the least legal eighth in the displayed affine chart
 denies a win by 15. The independent Rust calculation solves all later
 choices. GAP constructs all the frame maps and verifies that the six
-sets cover every fifth. One of these sets is the regular pentad with
-its fixed sixth, so the bound applies to every one of its 572 sevenths.
+sets cover every fifth. At the fixed sixth the lower bound applies
+after each of the 572 sevenths. The two exceptional seventh orbits,
+of sizes 20 and 12, have upper strategies in targets 2 and 21. Every
+one of these 32 moves therefore wins in exactly 17 under optimal
+resistance. The nine free orbits have 540 further winning sevenths
+whose optimal finish is the subject of [[file:../C1301/index.org][C1301]].
+
+* A common line with optimal resistance in both fields
+:PROPERTIES:
+:ID: org:01a2288b-806b-75e1-a1f0-a87910a83480
+:ADDED: [2026-11-29 Sun 11:22]
+:END:
+
+Start with the regular pentad and its fixed sixth in the golden-ratio
+chart, taking λ = 6 at 29 and λ = 13 at 31. Play these same integer
+affine coordinates in order, reducing in the field of play.
+
+#+begin_example
+(0,7)    (−6,8)     (3,−27)  (−3,−2)   (−13,−5)
+(10,−7)  (20,−14)   (15,−20) (−36,3)   (9,−29)
+#+end_example
+
+At every prefix the winner can still meet move 16 or 17, and the loser
+can still deny the previous winning deadline. Move 16 ends the game at
+29. At 31 it leaves four
+legal points, (6,19), (11,21), (16,14) and (17,19). Each ends the game
+on move 17. For example, take (6,−12), which represents (6,19) at 31.
+The chord of (0,7) and (−13,−5) has equation 12x−13y+91 = 0. At
+(6,−12) the left side is 319 = 11 × 29, with residue 9 modulo 31.
+
+The [[file:matched.json][matched line]] starts with the 20-point seventh orbit at 31, covered by
+global strategy target 2. A separate [[file:matched-nine.proof.xz][ninth-move strategy]] checks the
+particular ninth used here. The [[file:matched.py][replay]] checks the early delaying moves,
+then recomputes the winner and exact finish of every late position.
+This answers the open duration question in the [[file:../C1299/report--field-flip.org][earlier field comparison]].
 
 * What the two certificates certify
 :PROPERTIES:
@@ -72,6 +138,19 @@ legal responses and computes the complementary condition that W's
 opponent can escape the deadline. The [[file:coverage.g][GAP frame enumeration]] independently
 checks every orbit representative and its multiplicity.
 
+Native Ergodis also checks the effect of changing a single response on
+four complete continuation graphs. At 29, after finite cells 0, 30, 310,
+82, 100, 567, 500, replacing 472 by 531 changes the forced finish from
+18 to 16. At 31, after 0, 32, 421, 639, 687, 65, 287, 843, replacing
+165 by 323 changes it from 19 to 17. All four moves preserve the winner.
+The native evaluator certifies the two deadline outcomes in each pair.
+A separate minimax distance computation on the full successor graph
+agrees. In the private Ergodis checkout run the following control.
+
+#+begin_src sh
+python3 analysis/projective-cap/fixed.py --finish-controls --check --provider "$HOME/.cache/ergodis/target/ergodis/release/libergodis_datalog_module.so"
+#+end_src
+
 * Reproduction
 :PROPERTIES:
 :ID: org:01a22879-4fed-7241-bcc8-394f697ff812
@@ -86,12 +165,16 @@ working directory. No random seeds are used.
 work=$(mktemp -d)
 g++ -std=c++20 -O3 -march=x86-64-v3 notes/C1300/deadline.cpp -o "$work/search"
 rustc --edition=2021 -O -Ctarget-cpu=native notes/C1300/replay.rs -o "$work/replay"
+rustc --edition=2021 -O -Ctarget-cpu=native notes/C1299/deadline.rs -o "$work/tail"
 python3 notes/C1300/check_geometry.py 29 gap
 python3 notes/C1300/verify.py 29 lower "$work/replay" --jobs 8
 python3 notes/C1300/verify.py 29 upper "$work/replay" --jobs 8
 python3 notes/C1300/check_geometry.py 31 gap
 python3 notes/C1300/verify.py 31 lower "$work/replay" --jobs 8
+python3 notes/C1300/verify.py 31 upper "$work/replay" --jobs 8
+python3 notes/C1300/verify.py 31 obstructions "$work/replay" --jobs 8
 python3 notes/C1300/fixed.py "$work/search" "$work/replay"
+python3 notes/C1300/matched.py "$work/search" "$work/replay" "$work/tail"
 sha256sum --quiet -c notes/C1300/SHA256SUMS
 #+end_src
 
@@ -108,6 +191,9 @@ replaced by a complete earlier branch before the upper verifier accepts.
 python3 notes/C1300/upper.py 29 "$work" "$work/search" --jobs 8
 python3 notes/C1300/repair.py 29 "$work" "$work/search" --jobs 8
 python3 notes/C1300/lower.py 29 "$work" "$work/search" --jobs 8
+python3 notes/C1300/upper.py 31 "$work" "$work/search" --jobs 8
+python3 notes/C1300/repair.py 31 "$work" "$work/search" --jobs 8
+python3 notes/C1300/lower.py 31 "$work" "$work/search" --jobs 8
 #+end_src
 
 * Mystery ledger
@@ -123,3 +209,10 @@ python3 notes/C1300/lower.py 29 "$work" "$work/search" --jobs 8
 - A shortest complete arc gives a geometric lower bound. At 29 a second
   player trying to finish at the first admissible even size, 14, can be
   stopped from the regular pentad against every possible sixth.
+- At 31 the 1,884 ten-point obstructions force an earlier strategic
+  change. One turn earlier is sufficient in every affected branch.
+  The common optimal line settles the one-move duration difference
+  even with both delaying players playing optimally.
+- The earliest forced finish for each symmetry-breaking seventh at 31
+  is open. [[file:../C1301/index.org][C1301]] can reuse the lower proof and test every opposing
+  eighth on nine seven-point representatives.

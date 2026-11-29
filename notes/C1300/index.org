@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1300
 :LANE:     cap
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   The field-flip audit gives complete winning strategies and exact finish sizes at every recorded boundary. Determine the opening minimax deadlines.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-29 Sun 10:49]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-11-29 Sun 11:25]
+  Note: Optimal empty-board finishes are 16 for the second player at 29 and 17 for the first at 31. Independent replays verify both bounds and a shared optimal line.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -30,9 +34,12 @@ win at 31, with verified bounds on the lengths of the full strategies.
 Minimize the finish move for the winning player while the opponent
 maximizes it. No change to the underlying cap rules is intended.
 
-The order-29 optimal finish is 16. The second player can meet that
-deadline and the first player can prevent a second-player win by 14.
-The [[file:report--optimal-finish.org][optimal finish report]] gives both independently replayed strategies.
+The second player wins in exactly 16 moves at order 29 and the first
+player in exactly 17 at order 31 under optimal resistance. The same
+durations hold after the regular pentad and its fixed sixth. The
+[[file:report--optimal-finish.org][optimal finish report]] gives the winning and delaying strategies and
+a common coordinate sequence achieving both lengths. [[file:../C1301/index.org][C1301]] owns the
+remaining seventh-move finish times at 31.
 
 * Scope and gate
 :PROPERTIES:
@@ -45,13 +52,16 @@ opening deadline needs a win-forcing strategy by the claimed move and
 a delay strategy ruling out the previous finish of the same parity.
 Report inequalities if only one direction is proved.
 
-* STARTED Determine how early the winner can force a finish at orders 29 and 31
+* DONE Determine how early the winner can force a finish at orders 29 and 31
 :PROPERTIES:
 :ID: org:01a2285a-f5ff-71a1-9eb6-afa3a39ae714
 :ADDED: [2026-11-29 Sun 10:29]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-11-29 Sun 10:50] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-29 Sun 11:25] \\
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:

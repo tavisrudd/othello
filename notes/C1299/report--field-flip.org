@@ -309,7 +309,6 @@ python3 analysis/projective-cap/fixed.py --flip-controls --check --provider "$HO
   with one another remains open.
 - The 16- and 17-point sequences each have exactly one terminal field
   and root, though the 17-point sequence is legal in infinitely many
-  fields. Whether optimal resistance from the empty board changes the
-  length by exactly one remains open. [[file:../C1300/index.org][C1300]] requires a winning deadline
-  together with a delaying strategy that rules out the preceding
-  deadline of the same parity.
+  fields. The subsequent [[file:../C1300/report--optimal-finish.org][optimal-finish strategies]] establish that optimal
+  resistance from the empty board also changes the length by exactly
+  one, from 16 at order 29 to 17 at order 31.

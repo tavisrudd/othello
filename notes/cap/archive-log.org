@@ -11,6 +11,7 @@
 - [2026-11-29 Sun 09:26] [[file:../C1297/index.org][C1297]] — The fixed sixth (2,21) wins from the regular pentad. All 480 sevenths were replayed. The reply count extends to (q−5)(q−9).
 - [2026-11-29 Sun 09:45] [[file:../C1298/index.org][C1298]] — The second player wins PG(2,29). Two losing six-arc types cover all 702 legal fifths and are optimal.
 - [2026-11-29 Sun 10:37] [[file:../C1299/index.org][C1299]] — All 480 sevenths lose after the marked six at 29 and all 572 win at 31. The empty-board winners can finish by moves 18 and 19, respectively.
+- [2026-11-29 Sun 11:25] [[file:../C1300/index.org][C1300]] — Optimal empty-board finishes are 16 for the second player at 29 and 17 for the first at 31. Independent replays verify both bounds and a shared optimal line.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cap
