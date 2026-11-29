@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import lzma
+import os
 import struct
 import subprocess
 import time
@@ -34,7 +35,7 @@ def repair_row(folder, binary, q, limit, item):
             break
     else:
         result = [-1]
-    stage = dest.with_suffix(".tmp")
+    stage = dest.with_suffix(f".{os.getpid()}.tmp")
     stage.write_bytes(struct.pack(f"<{len(result)}h", *result))
     stage.replace(dest)
 

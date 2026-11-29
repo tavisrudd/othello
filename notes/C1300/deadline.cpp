@@ -248,7 +248,7 @@ int main(int argc, char **argv) {
   if (seed.size() >= 7 || (q == 29 && seed.size() >= 6)) {
     try {
       run<256>(q, limit, seed, mode);
-      return;
+      return 0;
     } catch (const std::length_error &) {
     }
   }

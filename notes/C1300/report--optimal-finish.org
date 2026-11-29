@@ -27,6 +27,27 @@ the affine chart. From that seven, unrestricted minimax rules out a
 second-player win by 14. Transport that choice with its representative.
 Both strategies also apply from the regular pentad itself.
 
+The same 16-move deadline is sharp after the symmetry-fixed sixth E.
+The eight seventh-move orbits in the [[file:../C1297/report--fixed-six.org][fixed-six strategy]] keep their
+eighths. Of the 2,072 responses to ninths, 146 change. The lower proof
+explicitly includes E as a singleton sixth orbit.
+
+* At order 31 the second player can prevent a win by 15
+:PROPERTIES:
+:ID: org:01a22880-f2b1-736f-a850-931f7688e756
+:ADDED: [2026-11-29 Sun 11:11]
+:END:
+
+The first four points form a projective frame. There are 812 legal
+fifths. From each one the second player can select a sixth projectively
+equivalent to one of six specified sets. From these sets there are
+3,472 sevenths before symmetry, or 893 orbit representatives. For each
+representative, the least legal eighth in the displayed affine chart
+denies a win by 15. The independent Rust calculation solves all later
+choices. GAP constructs all the frame maps and verifies that the six
+sets cover every fifth. One of these sets is the regular pentad with
+its fixed sixth, so the bound applies to every one of its 572 sevenths.
+
 * What the two certificates certify
 :PROPERTIES:
 :ID: org:01a22879-4fed-7241-bcc8-3950afb52d84
@@ -68,6 +89,9 @@ rustc --edition=2021 -O -Ctarget-cpu=native notes/C1300/replay.rs -o "$work/repl
 python3 notes/C1300/check_geometry.py 29 gap
 python3 notes/C1300/verify.py 29 lower "$work/replay" --jobs 8
 python3 notes/C1300/verify.py 29 upper "$work/replay" --jobs 8
+python3 notes/C1300/check_geometry.py 31 gap
+python3 notes/C1300/verify.py 31 lower "$work/replay" --jobs 8
+python3 notes/C1300/fixed.py "$work/search" "$work/replay"
 sha256sum --quiet -c notes/C1300/SHA256SUMS
 #+end_src
 

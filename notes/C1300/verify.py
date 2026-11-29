@@ -8,11 +8,38 @@ from pathlib import Path
 import struct
 import subprocess
 
-from openings import HERE, legal, roots
+from openings import HERE, finite_seed, frames, legal, orbits, roots
 from upper import leaves
 
 
+def upper_opening(q):
+    if q == 29:
+        original = json.loads(
+            lzma.decompress((HERE.parent / "C1298/strategy.json.xz").read_bytes())
+        )
+        required = legal(q, (0, q + 1))
+        fifth = None
+    else:
+        original = json.loads((HERE.parent / "C80/unrestricted-q31.json").read_bytes())
+        _, pentad, _ = finite_seed(q)
+        _, (fifth,) = next(frames(q, pentad))
+        required = legal(q, (0, q + 1, fifth))
+    covered = set()
+    for target in original["targets"]:
+        key = "finite_cells" if q == 29 else "cells"
+        seed = tuple(target[key])
+        assert list(orbits(q, seed)) == [r[0] for r in target["rows"]]
+        for _, rest in frames(q, seed):
+            if fifth is None:
+                covered.update(rest)
+            elif fifth in rest:
+                covered.update(p for p in rest if p != fifth)
+    assert covered == required
+    print(q, "covered opening moves", len(covered), flush=True)
+
+
 def upper_rows(q):
+    upper_opening(q)
     raw = lzma.decompress((HERE / f"upper-{q}.proof.xz").read_bytes())
     detail = json.loads((HERE / f"upper-{q}.json").read_bytes())
     repair_raw = lzma.decompress((HERE / f"repairs-{q}.proof.xz").read_bytes())
