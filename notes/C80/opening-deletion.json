@@ -1,0 +1,2652 @@
+{
+ "openings": [
+  {
+   "moves": [
+    {
+     "deletions": 0,
+     "opponent": [
+      0,
+      2
+     ],
+     "reply": [
+      2,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      0,
+      6
+     ],
+     "reply": [
+      8,
+      5
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      0,
+      10
+     ],
+     "reply": [
+      2,
+      2
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      2,
+      0
+     ],
+     "reply": [
+      5,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      2,
+      2
+     ],
+     "reply": [
+      0,
+      10
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      2,
+      6
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      2,
+      10
+     ],
+     "reply": [
+      5,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      5,
+      5
+     ],
+     "reply": [
+      0,
+      10
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      5,
+      9
+     ],
+     "reply": [
+      2,
+      0
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      5,
+      10
+     ],
+     "reply": [
+      8,
+      5
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      0
+     ],
+     "reply": [
+      2,
+      10
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      2
+     ],
+     "reply": [
+      5,
+      5
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      6
+     ],
+     "reply": [
+      8,
+      7
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      9
+     ],
+     "reply": [
+      2,
+      10
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      8,
+      5
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      8,
+      7
+     ],
+     "reply": [
+      6,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      9,
+      0
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      9,
+      5
+     ],
+     "reply": [
+      0,
+      10
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      9,
+      6
+     ],
+     "reply": [
+      2,
+      10
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      9,
+      7
+     ],
+     "reply": [
+      2,
+      0
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      10,
+      5
+     ],
+     "reply": [
+      0,
+      10
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      10,
+      10
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    }
+   ],
+   "opening": [
+    1,
+    3,
+    4
+   ],
+   "q": 11,
+   "root_defects": 0,
+   "sixth": 7,
+   "symmetry": {
+    "six_set": {
+     "group_order": 5,
+     "orbits": [
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        2,
+        6
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        2,
+        2
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        10
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 4,
+       "fixed_witness": [
+        0,
+        10
+       ],
+       "legal": 4,
+       "opponent": [
+        2,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        0,
+        2
+       ],
+       "legal": 7,
+       "opponent": [
+        2,
+        6
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        8,
+        7
+       ],
+       "legal": 6,
+       "opponent": [
+        6,
+        6
+       ],
+       "size": 1,
+       "stabilizer": 5
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        6,
+        6
+       ],
+       "legal": 11,
+       "opponent": [
+        8,
+        7
+       ],
+       "size": 1,
+       "stabilizer": 5
+      }
+     ]
+    },
+    "sixth_marked": {
+     "group_order": 5,
+     "orbits": [
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        2,
+        6
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        2,
+        2
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        10
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 4,
+       "fixed_witness": [
+        0,
+        10
+       ],
+       "legal": 4,
+       "opponent": [
+        2,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        0,
+        2
+       ],
+       "legal": 7,
+       "opponent": [
+        2,
+        6
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        8,
+        7
+       ],
+       "legal": 6,
+       "opponent": [
+        6,
+        6
+       ],
+       "size": 1,
+       "stabilizer": 5
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        6,
+        6
+       ],
+       "legal": 11,
+       "opponent": [
+        8,
+        7
+       ],
+       "size": 1,
+       "stabilizer": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "moves": [
+    {
+     "deletions": 0,
+     "opponent": [
+      0,
+      2
+     ],
+     "reply": [
+      7,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      0,
+      6
+     ],
+     "reply": [
+      5,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      0,
+      9
+     ],
+     "reply": [
+      2,
+      0
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      2,
+      0
+     ],
+     "reply": [
+      0,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      2,
+      2
+     ],
+     "reply": [
+      7,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      2,
+      6
+     ],
+     "reply": [
+      5,
+      5
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      5,
+      5
+     ],
+     "reply": [
+      2,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      5,
+      8
+     ],
+     "reply": [
+      2,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      5,
+      9
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      5,
+      10
+     ],
+     "reply": [
+      0,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      0
+     ],
+     "reply": [
+      5,
+      8
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      2
+     ],
+     "reply": [
+      2,
+      0
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      6
+     ],
+     "reply": [
+      7,
+      8
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      6,
+      9
+     ],
+     "reply": [
+      5,
+      8
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      7,
+      8
+     ],
+     "reply": [
+      6,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      7,
+      9
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      9,
+      5
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      9,
+      6
+     ],
+     "reply": [
+      0,
+      9
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      10,
+      0
+     ],
+     "reply": [
+      2,
+      2
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      10,
+      2
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      10,
+      5
+     ],
+     "reply": [
+      5,
+      8
+     ]
+    },
+    {
+     "deletions": 0,
+     "opponent": [
+      10,
+      10
+     ],
+     "reply": [
+      0,
+      9
+     ]
+    }
+   ],
+   "opening": [
+    1,
+    3,
+    4
+   ],
+   "q": 11,
+   "root_defects": 0,
+   "sixth": 8,
+   "symmetry": {
+    "six_set": {
+     "group_order": 5,
+     "orbits": [
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        7,
+        9
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        2,
+        0
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        9
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 4,
+       "fixed_witness": [
+        7,
+        9
+       ],
+       "legal": 4,
+       "opponent": [
+        2,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        5,
+        5
+       ],
+       "legal": 7,
+       "opponent": [
+        2,
+        6
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        7,
+        8
+       ],
+       "legal": 6,
+       "opponent": [
+        6,
+        6
+       ],
+       "size": 1,
+       "stabilizer": 5
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        6,
+        6
+       ],
+       "legal": 11,
+       "opponent": [
+        7,
+        8
+       ],
+       "size": 1,
+       "stabilizer": 5
+      }
+     ]
+    },
+    "sixth_marked": {
+     "group_order": 5,
+     "orbits": [
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        7,
+        9
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        2,
+        0
+       ],
+       "legal": 7,
+       "opponent": [
+        0,
+        9
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 4,
+       "fixed_witness": [
+        7,
+        9
+       ],
+       "legal": 4,
+       "opponent": [
+        2,
+        2
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 7,
+       "fixed_witness": [
+        5,
+        5
+       ],
+       "legal": 7,
+       "opponent": [
+        2,
+        6
+       ],
+       "size": 5,
+       "stabilizer": 1
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        7,
+        8
+       ],
+       "legal": 6,
+       "opponent": [
+        6,
+        6
+       ],
+       "size": 1,
+       "stabilizer": 5
+      },
+      {
+       "depth": 0,
+       "fixed_legal": 1,
+       "fixed_witness": [
+        6,
+        6
+       ],
+       "legal": 11,
+       "opponent": [
+        7,
+        8
+       ],
+       "size": 1,
+       "stabilizer": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "moves": [
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      0
+     ],
+     "reply": [
+      4,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      2
+     ],
+     "reply": [
+      3,
+      3
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      4
+     ],
+     "reply": [
+      6,
+      10
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      5
+     ],
+     "reply": [
+      3,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      6
+     ],
+     "reply": [
+      3,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      13
+     ],
+     "reply": [
+      3,
+      16
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      14
+     ],
+     "reply": [
+      3,
+      16
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      0,
+      15
+     ],
+     "reply": [
+      4,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      3,
+      2
+     ],
+     "reply": [
+      4,
+      3
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      3,
+      3
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      3,
+      5
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      3,
+      6
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      3,
+      10
+     ],
+     "reply": [
+      4,
+      3
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      3,
+      15
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      3,
+      16
+     ],
+     "reply": [
+      0,
+      13
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      4,
+      0
+     ],
+     "reply": [
+      0,
+      14
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      4,
+      3
+     ],
+     "reply": [
+      16,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      4,
+      4
+     ],
+     "reply": [
+      3,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      4,
+      5
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      4,
+      6
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      4,
+      10
+     ],
+     "reply": [
+      0,
+      14
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      4,
+      12
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      4,
+      13
+     ],
+     "reply": [
+      7,
+      16
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      6,
+      2
+     ],
+     "reply": [
+      8,
+      8
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      6,
+      3
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      6,
+      5
+     ],
+     "reply": [
+      3,
+      16
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      6,
+      6
+     ],
+     "reply": [
+      4,
+      3
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      6,
+      8
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      6,
+      10
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      6,
+      13
+     ],
+     "reply": [
+      0,
+      15
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      6,
+      16
+     ],
+     "reply": [
+      15,
+      3
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      7,
+      2
+     ],
+     "reply": [
+      4,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      7,
+      4
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      7,
+      5
+     ],
+     "reply": [
+      3,
+      3
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      7,
+      8
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      7,
+      12
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      7,
+      13
+     ],
+     "reply": [
+      9,
+      8
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      7,
+      14
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      7,
+      16
+     ],
+     "reply": [
+      0,
+      14
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      8,
+      0
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      8,
+      2
+     ],
+     "reply": [
+      3,
+      6
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      8,
+      4
+     ],
+     "reply": [
+      12,
+      6
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      8,
+      8
+     ],
+     "reply": [
+      6,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      8,
+      12
+     ],
+     "reply": [
+      3,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      8,
+      13
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      8,
+      15
+     ],
+     "reply": [
+      0,
+      13
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      8,
+      16
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      9,
+      0
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      9,
+      2
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      9,
+      3
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      9,
+      4
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      9,
+      6
+     ],
+     "reply": [
+      4,
+      0
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      9,
+      8
+     ],
+     "reply": [
+      7,
+      13
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      9,
+      12
+     ],
+     "reply": [
+      16,
+      13
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      9,
+      16
+     ],
+     "reply": [
+      7,
+      13
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      10,
+      0
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      10,
+      2
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      10,
+      3
+     ],
+     "reply": [
+      0,
+      13
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      10,
+      8
+     ],
+     "reply": [
+      0,
+      13
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      10,
+      10
+     ],
+     "reply": [
+      3,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      10,
+      12
+     ],
+     "reply": [
+      0,
+      14
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      10,
+      14
+     ],
+     "reply": [
+      3,
+      10
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      11,
+      0
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      11,
+      5
+     ],
+     "reply": [
+      3,
+      10
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      11,
+      6
+     ],
+     "reply": [
+      6,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      11,
+      8
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      11,
+      12
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      11,
+      14
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      11,
+      15
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      12,
+      0
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      12,
+      2
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      12,
+      3
+     ],
+     "reply": [
+      4,
+      12
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      12,
+      6
+     ],
+     "reply": [
+      8,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      12,
+      10
+     ],
+     "reply": [
+      3,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      12,
+      13
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      12,
+      14
+     ],
+     "reply": [
+      0,
+      5
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      12,
+      15
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      13,
+      0
+     ],
+     "reply": [
+      0,
+      14
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      13,
+      4
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      13,
+      6
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      13,
+      10
+     ],
+     "reply": [
+      3,
+      16
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      13,
+      14
+     ],
+     "reply": [
+      0,
+      15
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      13,
+      15
+     ],
+     "reply": [
+      3,
+      10
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      13,
+      16
+     ],
+     "reply": [
+      0,
+      15
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      15,
+      3
+     ],
+     "reply": [
+      6,
+      16
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      15,
+      4
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      15,
+      8
+     ],
+     "reply": [
+      3,
+      16
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      15,
+      10
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      15,
+      12
+     ],
+     "reply": [
+      3,
+      10
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      15,
+      13
+     ],
+     "reply": [
+      0,
+      14
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      15,
+      15
+     ],
+     "reply": [
+      0,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      15,
+      16
+     ],
+     "reply": [
+      0,
+      0
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      16,
+      3
+     ],
+     "reply": [
+      0,
+      6
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      16,
+      4
+     ],
+     "reply": [
+      4,
+      3
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      16,
+      5
+     ],
+     "reply": [
+      3,
+      2
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      16,
+      8
+     ],
+     "reply": [
+      3,
+      10
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      16,
+      12
+     ],
+     "reply": [
+      0,
+      13
+     ]
+    },
+    {
+     "deletions": 1,
+     "opponent": [
+      16,
+      13
+     ],
+     "reply": [
+      9,
+      12
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      16,
+      14
+     ],
+     "reply": [
+      0,
+      4
+     ]
+    },
+    {
+     "deletions": 2,
+     "opponent": [
+      16,
+      16
+     ],
+     "reply": [
+      0,
+      15
+     ]
+    }
+   ],
+   "opening": [
+    1,
+    2,
+    5
+   ],
+   "q": 17,
+   "root_defects": 100,
+   "sixth": 14,
+   "symmetry": {
+    "six_set": {
+     "group_order": 24,
+     "orbits": [
+      {
+       "depth": 2,
+       "fixed_legal": 9,
+       "fixed_witness": [
+        8,
+        4
+       ],
+       "legal": 59,
+       "opponent": [
+        0,
+        0
+       ],
+       "size": 12,
+       "stabilizer": 2
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 58,
+       "fixed_witness": [
+        6,
+        10
+       ],
+       "legal": 58,
+       "opponent": [
+        0,
+        4
+       ],
+       "size": 24,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 60,
+       "fixed_witness": [
+        4,
+        3
+       ],
+       "legal": 60,
+       "opponent": [
+        3,
+        2
+       ],
+       "size": 24,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 9,
+       "fixed_witness": [
+        0,
+        5
+       ],
+       "legal": 59,
+       "opponent": [
+        3,
+        6
+       ],
+       "size": 12,
+       "stabilizer": 2
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 0,
+       "fixed_witness": null,
+       "legal": 63,
+       "opponent": [
+        3,
+        10
+       ],
+       "size": 4,
+       "stabilizer": 6
+      },
+      {
+       "depth": 1,
+       "fixed_legal": 9,
+       "fixed_witness": [
+        16,
+        4
+       ],
+       "legal": 57,
+       "opponent": [
+        4,
+        3
+       ],
+       "size": 12,
+       "stabilizer": 2
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 9,
+       "fixed_witness": [
+        3,
+        16
+       ],
+       "legal": 57,
+       "opponent": [
+        4,
+        4
+       ],
+       "size": 12,
+       "stabilizer": 2
+      }
+     ]
+    },
+    "sixth_marked": {
+     "group_order": 4,
+     "orbits": [
+      {
+       "depth": 2,
+       "fixed_legal": 59,
+       "fixed_witness": [
+        4,
+        5
+       ],
+       "legal": 59,
+       "opponent": [
+        0,
+        0
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 58,
+       "fixed_witness": [
+        6,
+        10
+       ],
+       "legal": 58,
+       "opponent": [
+        0,
+        4
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 59,
+       "fixed_witness": [
+        3,
+        6
+       ],
+       "legal": 59,
+       "opponent": [
+        0,
+        5
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 58,
+       "fixed_witness": [
+        3,
+        5
+       ],
+       "legal": 58,
+       "opponent": [
+        0,
+        6
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 58,
+       "fixed_witness": [
+        3,
+        16
+       ],
+       "legal": 58,
+       "opponent": [
+        0,
+        13
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 59,
+       "fixed_witness": [
+        3,
+        16
+       ],
+       "legal": 59,
+       "opponent": [
+        0,
+        14
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 58,
+       "fixed_witness": [
+        4,
+        5
+       ],
+       "legal": 58,
+       "opponent": [
+        0,
+        15
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 60,
+       "fixed_witness": [
+        4,
+        3
+       ],
+       "legal": 60,
+       "opponent": [
+        3,
+        2
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 58,
+       "fixed_witness": [
+        0,
+        2
+       ],
+       "legal": 58,
+       "opponent": [
+        3,
+        3
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 59,
+       "fixed_witness": [
+        0,
+        5
+       ],
+       "legal": 59,
+       "opponent": [
+        3,
+        6
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 63,
+       "fixed_witness": [
+        4,
+        3
+       ],
+       "legal": 63,
+       "opponent": [
+        3,
+        10
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 60,
+       "fixed_witness": [
+        0,
+        6
+       ],
+       "legal": 60,
+       "opponent": [
+        3,
+        15
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 1,
+       "fixed_legal": 57,
+       "fixed_witness": [
+        16,
+        4
+       ],
+       "legal": 57,
+       "opponent": [
+        4,
+        3
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 57,
+       "fixed_witness": [
+        3,
+        6
+       ],
+       "legal": 57,
+       "opponent": [
+        4,
+        4
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 60,
+       "fixed_witness": [
+        0,
+        0
+       ],
+       "legal": 60,
+       "opponent": [
+        4,
+        6
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 60,
+       "fixed_witness": [
+        0,
+        14
+       ],
+       "legal": 60,
+       "opponent": [
+        4,
+        10
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 59,
+       "fixed_witness": [
+        7,
+        16
+       ],
+       "legal": 59,
+       "opponent": [
+        4,
+        13
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 1,
+       "fixed_legal": 57,
+       "fixed_witness": [
+        8,
+        8
+       ],
+       "legal": 57,
+       "opponent": [
+        6,
+        2
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 59,
+       "fixed_witness": [
+        0,
+        6
+       ],
+       "legal": 59,
+       "opponent": [
+        6,
+        3
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 58,
+       "fixed_witness": [
+        0,
+        4
+       ],
+       "legal": 58,
+       "opponent": [
+        6,
+        10
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 1,
+       "fixed_legal": 57,
+       "fixed_witness": [
+        15,
+        3
+       ],
+       "legal": 57,
+       "opponent": [
+        6,
+        16
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 57,
+       "fixed_witness": [
+        4,
+        4
+       ],
+       "legal": 57,
+       "opponent": [
+        7,
+        2
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 60,
+       "fixed_witness": [
+        0,
+        2
+       ],
+       "legal": 60,
+       "opponent": [
+        7,
+        14
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 57,
+       "fixed_witness": [
+        4,
+        0
+       ],
+       "legal": 57,
+       "opponent": [
+        9,
+        6
+       ],
+       "size": 4,
+       "stabilizer": 1
+      },
+      {
+       "depth": 2,
+       "fixed_legal": 60,
+       "fixed_witness": [
+        7,
+        13
+       ],
+       "legal": 60,
+       "opponent": [
+        9,
+        16
+       ],
+       "size": 4,
+       "stabilizer": 1
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pentad_geometry": [
+  {
+   "fifth_roots": [
+    1,
+    3,
+    4,
+    5,
+    9
+   ],
+   "legal": 0,
+   "q": 11,
+   "representatives": []
+  },
+  {
+   "fifth_roots": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "legal": 320,
+   "q": 31,
+   "representatives": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     3,
+     23
+    ],
+    [
+     3,
+     25
+    ],
+    [
+     3,
+     26
+    ],
+    [
+     3,
+     27
+    ],
+    [
+     3,
+     29
+    ],
+    [
+     3,
+     30
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     5,
+     14
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     5,
+     21
+    ],
+    [
+     5,
+     22
+    ],
+    [
+     5,
+     25
+    ],
+    [
+     5,
+     26
+    ],
+    [
+     5,
+     27
+    ],
+    [
+     5,
+     29
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     7,
+     21
+    ],
+    [
+     7,
+     23
+    ],
+    [
+     7,
+     26
+    ],
+    [
+     7,
+     30
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     11,
+     30
+    ]
+   ]
+  }
+ ]
+}

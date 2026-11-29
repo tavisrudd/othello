@@ -193,12 +193,13 @@ for closed C-item provenance.
 
 ## Next action
 
-Use the same geometric response rule on the q = 11 opening {∞,0,1,3,4}
-and the q = 17 opening {∞,0,1,2,5}. The first forces a winning on-conic
-sixth point with no concurrent disjoint chord triple. The second forces
-one with six concurrent matchings. Keep all legal opponent moves and the
-responder's freedom to choose either q = 11 winning completion. An inherited
-q = 23 defect separately forces a positive-overload reply. The evidence
-and proof gates are in `../C80/report--conic-entry.org`.
+Strict deletion answers all moves at both forced openings. Marking the sixth
+point also isolates a single exceptional eight-point target per odd field
+with q ≡ 1 modulo 5 for choosing an equivariant winning reply. At q = 11
+it is terminal. At q = 31 test a sound geometric continuation on the 32
+representative opponent moves of this target, and preserve the first
+uncovered orbit if the proposed rule fails. The opening certificates,
+uniform stabilizer lemma, and q = 31 representatives are in
+`../C80/report--opening-deletion.org`.
 
-go C80 cap test one reply rule on the forced q11 and q17 conic openings
+go C80 cap test the q31 order-five reply on its 32 opponent orbits

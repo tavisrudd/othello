@@ -76,7 +76,12 @@ Every winning defect reply on this domain exhausts overload. A different
 q = 23 position forces a positive-overload winning reply to an inherited
 defect. At the opening, q = 11 and q = 17 force opposite secant-concurrency
 patterns. [[file:report--conic-entry.org][The autumn strategy review]] gives the two opening tests and
-the interior certificate. Transport for newly born defects above the boundary,
+the interior certificate. Strict defect deletion covers both q = 11 choices
+and the forced q = 17 choice. Marking the sixth point reduces the possible
+opponent stabilizer to order one or five for every odd field. The order-five
+case leaves a single eight-point value question per eligible field.
+[[file:report--opening-deletion.org][Opening certificates and stabilizer proof]].
+Transport for newly born defects above the boundary,
 multi-birth matching, and the uniform theorem remain open.
 
 * DONE Trace ancestral-secant response reuse

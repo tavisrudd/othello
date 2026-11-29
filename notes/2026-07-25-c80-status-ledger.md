@@ -66,6 +66,17 @@ the inherited defect (14,3) has one winning reply among 17, leaving positive
 overload (**FINITE-CERTIFIED**). Each of the next nine opponent moves admits
 a geometric response ending play or leaving exactly two further moves.
 
+Strict deletion covers every opponent after both q = 11 forced-opening
+choices and the unique q = 17 choice (**FINITE-CERTIFIED**). Both q = 11
+roots admit direct answers. At q = 17 the exact minimum is one deletion for
+12 opponents and two for 88. For any odd field, the linear conic-projectivity
+stabilizer of six selected points, their distinguished sixth point and a
+legal opponent has order one or five (**PROVED**, mathematical argument).
+Order five forces one eight-point reply target up to projectivity at each
+eligible field. It is terminal at q = 11. Its value at q = 31 remains open,
+with 32 opponent orbits under a free dihedral action. See
+`notes/C80/report--opening-deletion.org`.
+
 | result | status | exact scope |
 | --- | --- | --- |
 | `Y_NK` boundary law | **PROVED** | Under `capOK`, the residual game is Node--Kayles on the full legal conflict graph, so P is equivalent to Grundy zero. The mathematical proof is reviewed; no claim here of a completed Lean formalization. [Proof](2026-07-23-c523-ynk-guard-proof.md) |

@@ -1,0 +1,188 @@
+#+title: Strict deletion covers the forced openings, and marking the sixth point controls symmetry
+#+date: 2026-11-29
+
+* Outcome at the two openings
+:PROPERTIES:
+:ID: org:01a2261f-b926-7215-a15a-90881eaa2093
+:ADDED: [2026-11-29 Sun 00:05]
+:END:
+
+The same strict-deletion rule answers every opponent move after either
+winning sixth point at q = 11 and after the unique winning sixth point at
+q = 17. The table gives the least number of strict deletions the responder
+must allow in the worst continuation after each individual opponent move.
+Direct exchanges into the small endgame cost zero.
+
+| q  | First five on the conic | Sixth | Direct | One deletion | Two deletions | Uncovered |
+|----+-------------------------+-------+--------+--------------+---------------+-----------|
+| 11 | ∞, 0, 1, 3, 4          |     7 |     22 |            0 |             0 |         0 |
+| 11 | ∞, 0, 1, 3, 4          |     8 |     22 |            0 |             0 |         0 |
+| 17 | ∞, 0, 1, 2, 5          |    14 |      0 |           12 |            88 |         0 |
+
+The inputs are the exact opening choices from [[file:report--conic-entry.org][the conic entry review]].
+Membership follows from incidence and the strict-deletion induction.
+Archived game values identify the openings and play no role in certifying
+their replies.
+
+* The rule and what the test exercises
+:PROPERTIES:
+:ID: org:01a2261f-b926-7215-a15a-9087e8077e59
+:ADDED: [2026-11-29 Sun 00:05]
+:END:
+
+Use the [[file:../2026-07-26-c80-q23-obligation-deletion-rewrite.md][existing hereditary deletion rule]]. The small endgame is terminal
+or has exactly two legal points that can be played together. Such a position
+is P. Write D(S) for the opponents at S with no legal reply directly into
+that endgame. Answer other opponents directly. For each x in D(S) choose
+a reply y such that D(S+x+y) is a proper subset of D(S) and the same rule
+works at S+x+y. If D(S) is empty every opponent already has a direct
+answer. Induction on its cardinality proves the rule sound.
+
+The search increases its deletion budget from zero, allowing the reply
+choice to depend on the opponent. At q = 17 the 12 one-deletion opponents
+are off the conic. All 12 on-conic opponents and the other 76 off-conic
+opponents require two. For those 88, the independent replay checks that
+every first reply still has a defect and that the chosen reply leaves each
+remaining defect answerable into a defect-free position.
+
+Both openings therefore admit complete winning strategies without replacing
+a defect. They give little leverage on the Hall transport question. At
+q = 11 there are no root defects. At q = 17 every legal point is a root
+defect, so any child's defect was already present. The two-deletion
+strategies next reach an empty defect set. A q = 23 archived position
+already requires a replacement within the defect-rank method.
+[[file:../2026-07-26-c80-q23-obligation-deletion-sweep.md][q = 23 deletion obstruction]].
+
+* The information a projective reply may need
+:PROPERTIES:
+:ID: org:01a2261f-b926-7215-a15a-9086af16b3cb
+:ADDED: [2026-11-29 Sun 00:05]
+:END:
+
+A set of eligible replies can respect every symmetry while an individual
+choice breaks one. For a single reply chosen equivariantly, each symmetry
+fixing both the position and the opponent must fix the reply. Conversely,
+a fixed witness per opponent orbit suffices: transport it to all other
+members. This test concerns the first reply at a chosen six-point position.
+
+At q = 17 the six-point set has 24 conic projectivities. The opponent
+(3,10) represents an orbit of four. Its stabilizer has order six and fixes
+none of the 63 legal replies. Thus no deterministic equivariant rule on
+the unordered six-set can even choose a legal reply there. When the sixth
+point 14 is distinguished, the group has order four and acts freely on all
+100 legal opponents. All 25 orbits admit a deletion-optimal first reply.
+At q = 11 either completion has group order five, also after distinguishing
+the sixth point. On each of its six opponent orbits there is an equivariant
+direct answer. Coordinates here are in the grid with the opening conic xy=1.
+
+* A uniform stabilizer lemma for marked sixes
+:PROPERTIES:
+:ID: org:01a2261f-b926-7215-a15a-908584c7397c
+:ADDED: [2026-11-29 Sun 00:05]
+:END:
+
+Let S be six points of a nonsingular conic over an odd finite field, d a
+distinguished member, and o any point legally added to S. Work in the
+linear conic projectivity group PGL(2,q). Let H preserve S and fix d and o.
+Then |H| is 1 or 5. The second case requires q ≡ 1 modulo 5.
+
+To prove this, suppose g in H fixes one further point b of S. Put d and b
+at ∞ and 0 on the parameter line. Then g acts as t ↦ at. Its order divides
+four, since the remaining four members of S lie in the multiplicative group
+and form complete orbits of that length. Any nonidentity g therefore has
+the involution t ↦ −t as a power. In plane coordinates P(t)=(t²,1,t) and
+P(∞)=(1,0,0), the fixed locus of this involution is the line Z=0 and the
+point E=(0,0,1). The line joins two selected points. The point E lies on
+the chord through any selected opposite pair P(t),P(−t). Every fixed
+point is therefore illegal for o. This contradiction proves that H acts
+freely on the five members of S other than d. Its order divides five.
+
+If H has order five in characteristic five, its generator fixing ∞ can
+be put in the form t ↦ t+1. The induced plane action is
+(X,Y,Z) ↦ (X+2Z+Y,Y,Z+Y). Its sole fixed projective point is P(∞), which
+is selected. Thus this case cannot fix o. In other characteristics an
+order-five generator with a rational fixed parameter is diagonalizable
+over the field: its second eigenvalue is rational and distinct. Its
+eigenvalue ratio has order five, so 5 divides q−1. With the other fixed
+parameter at 0, rescale the five unmarked points to the fifth roots of
+unity μ₅. This gives just one exceptional marked-six class per such field.
+
+The three fixed plane points of the dilation are P(∞), P(0) and E. The
+latter two are both legal. P(0) is a new conic point. A chord of two of
+the five finite points contains E only when their parameters are
+opposites, which cannot occur in the odd-order group μ₅. No chord from
+P(∞) to a member of μ₅ contains E either. The line E P(0) is tangent at
+P(0), so the two legal fixed points can be played together. Both point
+stabilizers contain the dilation and hence have order exactly five. Each
+has the other point as its unique possible equivariant reply.
+
+Consequently, for an invariant winning-reply relation that already covers
+every opponent, a single equivariant first choice exists automatically
+away from this exceptional case. In it, testing whether both forced replies
+win is one P-value question for the same eight-point position
+
+  P(∞), P(0), E, and P(t) for t in μ₅.
+
+This is a reduction of the first-choice symmetry question. Existence of
+winning replies, a bounded geometric formula for them, and hereditary
+descent are separate requirements. The argument concerns linear
+projectivities. Extension by field automorphisms needs a separate check.
+
+* First field beyond the terminal example
+:PROPERTIES:
+:ID: org:01a2261f-b926-7215-a15a-90847afb8763
+:ADDED: [2026-11-29 Sun 00:05]
+:END:
+
+At q = 11 the exceptional eight-point position is terminal. At q = 31 it
+has 320 legal opponents. There are exactly 32 orbits under the order-ten
+subgroup generated by t ↦ at for a in μ₅ and t ↦ 1/t. This action is
+free on the legal locus in every odd field with fifth roots of order five.
+Indeed a nonidentity rotation fixes only E in the affine chart. A reflection
+fixes the line x=ay, which contains E and P(r) for the unique r in μ₅
+with r²=a. Both points are selected. The two points at infinity in the
+opening exclude the entire line at infinity.
+
+The certificate lists all 32 representatives. A proof of P for this q = 31
+state can choose one verified winning reply per orbit and transport it.
+Its value is open in this test.
+
+* Replay and trust
+:PROPERTIES:
+:ID: org:01a2261f-b926-7215-a15a-90830cfbaad8
+:ADDED: [2026-11-29 Sun 00:05]
+:END:
+
+From the Othello repository root, using CPython 3.13:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/opening_deletion_probe.py --check
+nix shell nixpkgs#python313 -c python3 notes/C80/opening_deletion_replay.py
+sha256sum --quiet -c notes/C80/opening-deletion.sha256
+#+end_src
+
+Use =--write= in place of =--check= to regenerate =opening-deletion.json=.
+The generator searches legal line masks. The independent replay constructs
+pair conflicts and collinear triples by affine determinants and checks
+the claimed first reply and minimum depth for every opponent. It
+reconstructs the projective action from the chords through each point and
+rechecks fixed-reply availability. The pentad replay independently excludes
+the selected rows, columns and secants by their line equations. The
+checksum manifest records script, dependency, input and output sizes and hashes.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2261f-b926-7215-a15a-90823193da77
+:ADDED: [2026-11-29 Sun 00:05]
+:END:
+
+- Settled in the extra-juice pass: two deletion depths suffice for all 100
+  q = 17 moves. Equality of 88 with the number of off-conic moves is
+  incidental. Twelve off-conic moves cost one and twelve on-conic moves
+  cost two.
+- Settled in the Tao pass: equivariant selection can depend on the history
+  of the six-set. Keeping the sixth point leaves at most one order-five
+  mechanism, and its two forced replies have the same endpoint.
+- Open: the q = 31 exceptional endpoint's game value and a field-uniform
+  winning continuation from arbitrary required openings. The finite
+  certificates establish neither general entry nor Hall transport.
