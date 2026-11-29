@@ -2,7 +2,7 @@
 
 **Lane**: `cap`
 
-Updated: 2026-08-29.
+Updated: 2026-11-28.
 
 ## Goal
 
@@ -64,6 +64,12 @@ q11/q13 corpus gate remain open.  Report:
 `../2026-08-30-c80-ancestral-secant-hall-probe.md`.
 
 ## Active frontier — C80
+
+The November 28 audit refutes unchanged winning-response reuse on every
+ancestral-secant edge, even on an admitted q = 13 exchange. A smaller graph
+with explicit rank-zero continuations still matches both new defects on that
+exchange. The result separates geometric incidence, support accounting, and
+actual continuation. Report: `../C80/report--edge-transport.org`.
 
 Define a projectively natural bipartite incidence relation between
 
@@ -185,10 +191,11 @@ for closed C-item provenance.
 
 ## Next action
 
-Follow `../2026-08-30-c80-ancestral-secant-hall-probe.md`: prove or falsify
-the local charge-transport meaning of the ancestral-secant edge, then bind it
-to the deterministic q11/q13 sidecars and emit the first deficient subset.
-The architecture remains `../2026-08-29-c80-ergodis-transfer-memo.md`; after
-the finite Hall-deficit gates, attempt the field-uniform incidence proof.
+Follow `../C80/report--edge-transport.org`: derive a bounded local incidence
+packet for the two positive rank-zero continuations, then check the same
+packet on a second certified exchange. Count all complete-exchange births,
+including any first-half births that survive the reply. The existing sparse
+matching remains a diagnostic until its continuation semantics is proved;
+uniform Hall/descent and opponent-complete entry remain separate gates.
 
-go C80 cap prove global consumed-label Hall surplus and strict support descent, or extract the first support-deficit set
+go C80 cap derive a geometric packet for the two certified response-reuse continuations

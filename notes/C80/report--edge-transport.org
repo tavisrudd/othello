@@ -1,0 +1,203 @@
+#+title: C80: a certified exchange separates geometric edges from response reuse
+#+date: 2026-11-28
+
+* Result
+:PROPERTIES:
+:ID: org:01a225ef-9268-76fa-867e-2d195dc19b7a
+:ADDED: [2026-11-28 Sat 23:13]
+:END:
+
+An ancestral-secant edge does not guarantee reuse of an old winning response,
+even on a certified q = 13 exchange. The counterexample below has a nonempty
+old winning-response set, but every common legal reply lets the next player
+win immediately on the old side. A decrease in defect rank does not repair
+that failure.
+
+There is also a useful positive result on the same exchange: a smaller graph
+of edges with explicit winning continuations on both sides still matches both
+new defects to distinct consumed labels. This is a finite diagnostic, not a
+field-uniform geometric edge law or an opponent-complete strategy theorem.
+C80 remains open and C82 remains gated.
+
+* Certified exchange and accounting
+:PROPERTIES:
+:ID: org:01a225ef-9268-76fa-867e-2d1886f60541
+:ADDED: [2026-11-28 Sat 23:13]
+:END:
+
+Work over the prime field F_13 with residual grid legality: distinct rows,
+distinct columns, and no three selected affine points collinear. Set
+
+#+begin_example
+A = {(0,7), (2,1), (4,4), (7,3)}
+o = (1,0), h = (5,9), B = A + o + h.
+Def(A) has size 30; Def(B) has size 6.
+Omega(A), Omega(A+o), Omega(B) = 90, 9, 0.
+New defects = {(6,10), (11,11)}; consumed labels = 26.
+#+end_example
+
+Both o and h are old defect labels. A deterministic sample of 16 size-four
+roots, using Python's Random with seed 98508030, contained 15 roots in the
+strict-overload survivor and 32 certified exchanges creating defects. The
+retained exchange maximizes the number of new defects, then minimizes a
+candidate row degree, consumed-label count, and the integer exchange key.
+It is not claimed to minimize the example over all q = 13 states.
+
+An explicit 55-node response directed acyclic graph certifies A and B in the
+strict-overload survivor. Every positive-overload node supplies a legal reply
+for every legal opponent, with strict overload descent. Zero-overload leaves
+have Node--Kayles Grundy value zero. The independent determinant replay checks
+all nodes and all response obligations; it never calls cap-game minimax or
+the primary survivor-membership procedure.
+
+Let D0 = Def(A), D1 = Def(A+o), and D2 = Def(B). A complete exchange has
+
+#+begin_example
+consumed = D0 \ D2
+reply-born = D2 \ (D0 union D1)
+carried first-half births = (D2 intersect D1) \ D0
+whole-exchange births = D2 \ D0.
+|D2| = |D0| - |consumed| + |reply-born| + |carried first-half births|.
+#+end_example
+
+The last term is absent from the support formula in the August 30
+=2026-08-30-c80-hall-rematching-attack.md= report. It is zero in this retained
+exchange and in the 32 discovered certified birth exchanges. Those finite
+zeros do not justify omitting it in a uniform proof. A complete-exchange
+matching must charge all of D2 \ D0, or separately certify the carried births.
+
+* Counterexample to unchanged winning-response reuse
+:PROPERTIES:
+:ID: org:01a225ef-9268-76fa-867e-2d17be5fa0b3
+:ADDED: [2026-11-28 Sat 23:13]
+:END:
+
+Take new defect z = (6,10), consumed old label ell = (1,2), and pre-exchange
+carrier a = (2,1). These three points are collinear, so z--ell is an
+ancestral-secant edge. The label ell has no old small-boundary certificate:
+ell is a defect by definition. Nor can ell itself answer z, because the
+selected carrier makes that move illegal.
+
+The following is the precise proposed implication tested here:
+
+#+begin_quote
+For an ancestral-secant edge z--ell, some old winning reply to ell at A
+remains a legal winning reply to z at B.
+#+end_quote
+
+The old reply set is nonempty: (3,10), (8,0), (8,12), and (12,9) each reach a
+zero-overload P boundary. Nevertheless the complete intersection of legal
+reply sets Legal(A+ell) and Legal(B+z) consists of the following three points.
+
+| Common reply r | Defect rank after A+ell+r | Immediate winning move there | Remaining legal points after that move |
+|----------------+---------------------------+------------------------------+----------------------------------------|
+| (3,6)          |                         2 | (11,11)                      | empty                                  |
+| (11,11)        |                         2 | (3,6)                        | empty                                  |
+| (12,8)         |                         1 | (6,6)                        | empty                                  |
+
+Thus every common legal reply loses on the old side, without needing a
+Grundy calculation. All three reduce rank from 30. The last even strictly
+deletes defects, leaving only {(6,6)}. This refutes both the proposed response
+reuse implication and the inference that rank or strict-set deletion alone
+certifies an old winning response. It does not refute arbitrary relabeling,
+transport with a changed response, or existence of a useful sparse subgraph.
+
+The new defect's former direct certificates are also traced. At A it has
+three small-boundary replies, (3,12), (9,8), and (12,6). At A+o its sole such
+reply is (8,12). The reply h deletes that last certificate on the secant
+through h = (5,9), z = (6,10), and (8,12). The evidence lists every deletion
+carrier and both coordinate-direction obstructions where present.
+
+* A surviving matching with explicit continuations
+:PROPERTIES:
+:ID: org:01a225ef-9268-76fa-867e-2d16d87da109
+:ADDED: [2026-11-28 Sat 23:13]
+:END:
+
+The retained exchange has 52 demand/label pairs and 24 ancestral-secant edges.
+Twenty-two edges permit reuse under strict-defect-deletion tests, but only
+five pass the stronger diagnostic requiring a common response into the
+zero-overload P boundary on both sides. Two of those five give this matching:
+
+| New defect z | Consumed label ell | Carrier a | Common reply r |
+|--------------+--------------------+-----------+----------------|
+| (6,10)       | (8,11)             | (0,7)     | (12,8)         |
+| (11,11)      | (6,8)              | (0,7)     | (8,2)          |
+
+For each row, both A+ell+r and B+z+r have four legal points and no defects.
+The evidence supplies an explicit reply to every opponent at each target,
+ending in the proved small boundary. Consequently these continuations are
+proved P directly, rather than inferred from a scalar rank or selected by an
+unverified value label. The two consumed labels are distinct. The same
+carrier serves both demands, so requiring distinct carriers would discard
+this valid label matching.
+
+The five-edge diagnostic graph uses independently checked boundary outcomes.
+It is not a proposed uniform edge predicate: a usable replacement still needs
+a projectively stated, bounded transport motif explaining those outcomes.
+The matching proves neither that all geometric edges are sound nor that every
+opponent from an escape root admits such an exchange.
+
+* Replay and trust boundary
+:PROPERTIES:
+:ID: org:01a225ef-9268-76fa-867e-2d159b738868
+:ADDED: [2026-11-28 Sat 23:13]
+:END:
+
+All files are under =notes/C80/=. From the Othello repository root:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/edge_transport_probe.py --check
+sha256sum -c notes/C80/edge-transport.sha256
+#+end_src
+
+To reproduce selection and regenerate the evidence:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/edge_transport_probe.py --discover --states 16 --seed 98508030
+#+end_src
+
+=edge-transport-q13.json= contains the exchange, all defect loci, destroyed
+certificates, all 52 response comparisons, the two matchings, small-boundary
+response tables, the survivor response graph, and hashes and byte counts of
+the generator and its 32 imported source files. =edge-transport.sha256= records
+the generator and output hashes and byte counts. The evidence also records the
+Python implementation and exact interpreter version used for generation.
+
+Selection uses the existing bitmask strict-overload kernel. The replay
+recomputes legality by affine determinants, overload from explicit line sets,
+defects from small-boundary responses, and boundary Grundy values from its own
+graph recurrence. The bitmask implementation independently agrees on all
+three defect loci, all 52 old/new response comparisons, boundary outcomes,
+terminal winning moves, and the four traced former certificates. These are
+exact finite checks over F_13, not a Lean formalization or a uniform theorem.
+
+* Mystery ledger and closeout
+:PROPERTIES:
+:ID: org:01a225ef-9268-76fa-867e-2d145b5e42cd
+:ADDED: [2026-11-28 Sat 23:13]
+:END:
+
+- Settled negative: an ancestral-secant edge alone does not imply unchanged
+  reuse of an old winning response, even on an admitted exchange.
+- Settled: strict defect deletion can lead to an N position. It is a measure
+  condition, not a replacement for hereditary survivor membership.
+- Settled on this exchange: pruning to directly certified continuations still
+  leaves a matching of all whole-exchange births to distinct old labels.
+- Open: a bounded projective motif deriving the five surviving edge outcomes
+  without calling a boundary-value oracle. C80 owns this continuation gate.
+- Open: control of carried first-half births and hereditary support decrease
+  on a uniform exchange family. Their absence in this sample is insufficient.
+- Open: opponent-complete entry into such a family; C82 remains gated.
+
+The explicit ej pass strengthened the local counterexample from a failed
+strict-deletion test to failure of any unchanged winning-response reuse.
+Every common old target has an immediate terminal winning move. The tt pass
+separated token accounting, matching existence, and game continuation: only
+the last can validate the proposed semantic edge. It also checked that a
+single carrier may soundly serve distinct labels, so carrier injectivity is
+not the matching resource.
+
+The next bounded investigation is to derive a local incidence packet for the
+two positive rank-zero continuations above and test that exact packet on a
+second certified exchange. No new census or architecture change is needed.

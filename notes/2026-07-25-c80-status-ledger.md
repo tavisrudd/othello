@@ -1,6 +1,6 @@
 # C80 canonical status ledger
 
-**Lane:** `cap`. **Task:** C80. **As of:** 2026-07-29.
+**Lane:** `cap`. **Task:** C80. **As of:** 2026-11-28.
 
 This is the single current truth ledger for C80. The projective-cap handoff
 remains the program-level routing map; individual reports remain the evidence
@@ -23,6 +23,18 @@ The cross-project
 is an input bank, not C80 status authority.
 
 ## What works
+
+The November 28 local transport audit is recorded in
+`notes/C80/report--edge-transport.org`. On a certified q = 13 exchange, an
+ancestral-secant edge has no reusable old winning response: all three common
+legal replies leave the old player an immediate terminal win. Thus unchanged
+winning-response reuse is **SETTLED NEGATIVE** as a property of every such
+edge. A restricted five-edge graph with explicit winning continuations still
+matches both new defects to distinct consumed labels on that one exchange
+(**FINITE-CERTIFIED**). This does not establish a uniform transport law or
+opponent-complete entry. Complete-exchange accounting must include defects
+born on the opponent half-move that persist through the reply; their count is
+zero in the retained exchange, not proved zero uniformly.
 
 | result | status | exact scope |
 | --- | --- | --- |
@@ -129,4 +141,4 @@ Update this file whenever a C80 experiment changes a label, closes an open
 row, or introduces a genuinely new live route. Detailed reports should link
 back here; the program handoff should carry only a concise delta and a link.
 
-go C80 cap prove the uniform certificate-exchange repair lemma and strict-support surplus, or extract the first uncompensated one-to-many replacement
+go C80 cap derive a geometric packet for the two certified response-reuse continuations

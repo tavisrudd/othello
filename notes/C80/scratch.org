@@ -1,0 +1,12 @@
+#+title: C80 working notes
+
+* Command shaping
+:PROPERTIES:
+:ID: org:01a225ef-9275-76a7-88b6-7e812d395c41
+:ADDED: [2026-11-28 Sat 23:13]
+:END:
+
+Reading the complete shared ORG-CARDS.org reference in one command exceeded
+the 10,000-token output rule. Stopped using that output and replaced it with
+the local lifecycle conventions and a bounded heading index. Future contract
+reads must target the applicable sections.

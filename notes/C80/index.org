@@ -9,7 +9,7 @@
 :ID: org:01a21a11-39f9-73ad-b1f9-97a0e52871ae
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
-#+title: C80 — the live crown is a projectively natural Hall rematching from genuinely new defects…
+#+title: C80 — Uniform odd-plane losing-position theorem
 #+date: 2026-11-26
 #+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
 
@@ -21,7 +21,11 @@
 
 Legacy queue status at cutover: =[ACTIVE; HIGHEST-EV SPINE; next step = prove global consumed-label Hall surplus and strict support descent, or extract the first support-deficit set]=
 
-the live crown is a projectively natural Hall rematching from genuinely new defects onto all consumed ancestral labels with strict support descent, then opponent-complete entry; the local causal-label crown is closed-negative at q11 and C82 stays gated → `notes/2026-07-29-c80-causal-one-to-many.md`, `notes/2026-07-25-c80-status-ledger.md`.
+The live target is a projectively natural injection from all complete-exchange
+defect births into distinct consumed ancestral labels, with hereditary support
+descent and opponent-complete entry. The local causal-label route is refuted
+at q = 11; C82 remains gated. Historical evidence and rejected routes are in
+=notes/2026-07-25-c80-status-ledger.md=.
 
 - Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
 - Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
@@ -36,7 +40,14 @@ the live crown is a projectively natural Hall rematching from genuinely new defe
 Review the lane handoff and any linked dated reports for detailed allowed paths,
 prerequisites, and acceptance gates before starting or closing this card.
 
-* STARTED the live crown is a projectively natural Hall rematching from genuinely new defects…
+The current bounded investigation, authorized on 2026-11-28, traces one
+certified q = 13 exchange and tests whether an ancestral-secant edge permits
+reuse of an old defect response. It must account for every defect born during
+the complete exchange, export an independently checked survivor certificate,
+and distinguish a local response witness from opponent-complete entry.
+This does not replace the uniform theorem or release C82.
+
+* STARTED Uniform odd-plane losing-position theorem
 :PROPERTIES:
 :ID: org:01a21a11-39f9-73ad-b1f9-979d3a070f23
 :ADDED: [2026-11-26 Thu 15:54]
@@ -44,3 +55,29 @@ prerequisites, and acceptance gates before starting or closing this card.
 
 Continue work according to the Context and lane handoff above; refine this
 task outline as needed.
+
+* DONE Trace ancestral-secant response reuse
+:PROPERTIES:
+:ID: org:01a225ea-df33-73f2-9ba5-0edf04ffc069
+:ADDED: [2026-11-28 Sat 23:07]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-28 Sat 23:13] \\
+  Agent: gpt-6.1-sol-medium
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Choose a bounded certified q = 13 exchange with new defects, identify the old
+small-boundary certificates destroyed by the exchange, and test a precise
+response-reuse implication on its geometric edges. Record the exact domain,
+support accounting, independent replay, and remaining continuation gate.
+
+Result: an admitted q = 13 ancestral-secant edge can have no unchanged old
+winning response available after the new defect. A smaller five-edge graph
+with explicit winning continuations still matches both births on the retained
+exchange. The 55-node survivor certificate and determinant/bitmask replay are
+recorded in [[file:report--edge-transport.org][the edge-transport report]].
+
+The next gate is a bounded incidence packet deriving the two positive
+rank-zero continuations, checked on a second certified exchange. Boundary
+outcome labels are finite diagnostics, not a uniform geometric edge law.
