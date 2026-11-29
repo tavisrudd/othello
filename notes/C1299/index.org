@@ -32,8 +32,10 @@
 After the regular pentad and its dihedral-fixed sixth, the first player
 has zero winning sevenths out of 480 at order 29 and 572 out of 572 at
 order 31. One common line of play ends on move 16 at 29 and move 17 at
-31. A second example has the same seven rational points and the same
-secant intersections in both fields, with opposite game values.
+31. Among all odd prime powers, those are the only fields where these
+respective prefixes are complete arcs. A second example has the same
+seven rational points and secant intersections in both fields, with
+opposite game values.
 The [[file:report--field-flip.org][field comparison]] gives the geometry, strategies and independent
 replays. From the empty board the second player can force a win by move
 18 at 29 and the first player by move 19 at 31. [[file:../C1300/index.org][C1300]] owns the exact

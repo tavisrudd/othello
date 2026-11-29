@@ -74,6 +74,27 @@ chord also misses the point. This gives a concrete arithmetic mechanism
 on a line valid in both games. The two complete opening strategies
 supply the quantifiers over all opponent deviations.
 
+This exact 16-point prefix is a complete arc only at (q, λ) = (29, 6).
+The 17-point prefix is a complete arc only at (31, 13). These statements
+range over all odd prime powers supporting the opening and both choices
+of λ. To see why the test is finite, 17 points have at most 136 secants.
+For q ≥ 136 their union has at most 136(q+1) < q²+q+1 points. At least
+one further move remains whenever the sequence is legal. Every proper
+extension below that cutoff has characteristic at most 11. In each of
+the characteristics 2, 3, 5, 7 and 11, two of the ten listed affine
+moves have the same x-coordinate, conflicting with the selected point
+at vertical infinity. This also rules out the small prime fields.
+The [[file:terminal_fields.py][finite check]] tries both roots at each remaining prime below 136,
+then checks every possible extra point for each legal prefix of size
+16 or 17. At order 61 move 12 is already illegal for either root.
+
+The 17 points form a legal arc in infinitely many fields. Every triple
+determinant is nonzero over the number field ℚ(√5), since each remains
+nonzero on reduction at (31, 13). Their product is an algebraic integer
+of nonzero norm, since λ is a unit. Thus away from finitely many residue
+characteristics this same sequence gives a legal 17-arc wherever the
+field contains λ. Beyond the cutoff the players can always continue it.
+
 * The extra symmetry orbits have an arithmetic description
 :PROPERTIES:
 :ID: org:01a22861-9bf0-7046-9630-7b15f3975213
@@ -232,6 +253,7 @@ python3 notes/C1298/solve.py --check --jobs 12
 python3 notes/C1299/sevenths.py --check --jobs 12
 python3 notes/C1299/sevenths.py --rational --check --jobs 12
 python3 notes/C1299/line.py --check
+python3 notes/C1299/terminal_fields.py
 python3 notes/C1299/finish.py --corrections-only
 python3 notes/C1299/finish.py --check --jobs 12
 sha256sum --quiet -c notes/C1299/SHA256SUMS
@@ -285,8 +307,9 @@ python3 analysis/projective-cap/fixed.py --flip-controls --check --provider "$HO
   switch compatibility in opposite directions. A criterion predicting
   the winner in a new field from the remaining points and their lines
   with one another remains open.
-- The matching play through move 16 exhibits one extra terminal move at
-  31. Whether optimal resistance from the empty board also changes the
+- The 16- and 17-point sequences each have exactly one terminal field
+  and root, though the 17-point sequence is legal in infinitely many
+  fields. Whether optimal resistance from the empty board changes the
   length by exactly one remains open. [[file:../C1300/index.org][C1300]] requires a winning deadline
   together with a delaying strategy that rules out the preceding
   deadline of the same parity.
