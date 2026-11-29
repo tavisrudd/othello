@@ -41,6 +41,12 @@ durations also hold after the regular pentad and its fixed sixth. A
 common line preserves both optimal durations through move 16 and leaves
 four immediate winning moves at 31. [Optimal finishes](../C1300/report--optimal-finish.org)
 
+From the marked six at 31, every legal seventh and eighth preserves
+the exact 17-move finish. A ninth move can reverse the winner. At 61,
+a reachable 16-point arc leaves 292 legal moves and gives the second
+player a permanent mirror strategy. The order-61 opening value remains open.
+[Two-move classification and mirror proof](../C1301/report--seventh-and-eighth.org)
+
 ## Earlier approaches
 
 The fixed-depth and local one-label routes are closed. Total

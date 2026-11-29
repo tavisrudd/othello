@@ -1,0 +1,69 @@
+{
+  "q": 61,
+  "center": [
+    10,
+    23
+  ],
+  "finite_six": [
+    62,
+    1115,
+    1204,
+    151
+  ],
+  "pairs": [
+    [
+      4,
+      1262
+    ],
+    [
+      223,
+      1043
+    ],
+    [
+      1778,
+      3209
+    ],
+    [
+      1415,
+      3572
+    ],
+    [
+      310,
+      956
+    ]
+  ],
+  "positions": [
+    {
+      "size": 6,
+      "legal": 2912,
+      "blockers": 104
+    },
+    {
+      "size": 8,
+      "legal": 2286,
+      "blockers": 84
+    },
+    {
+      "size": 10,
+      "legal": 1624,
+      "blockers": 56
+    },
+    {
+      "size": 12,
+      "legal": 1040,
+      "blockers": 28
+    },
+    {
+      "size": 14,
+      "legal": 592,
+      "blockers": 6
+    },
+    {
+      "size": 16,
+      "legal": 292,
+      "blockers": 0
+    }
+  ],
+  "final_mirror_pairs": 146,
+  "winner_from_final": 2
+}

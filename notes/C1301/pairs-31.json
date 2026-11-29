@@ -1,0 +1,87 @@
+{
+  "q": 31,
+  "seed": [
+    32,
+    415,
+    454,
+    71
+  ],
+  "pair_orbits": 2211,
+  "unordered_pairs": 128656,
+  "orbit_lengths": {
+    "6": 1,
+    "10": 1,
+    "30": 130,
+    "60": 2079
+  },
+  "checked_elevenths": 495647,
+  "sevenths_forcing_17": 572,
+  "seventh_orbits": [
+    {
+      "seventh": 3,
+      "weight": 60,
+      "legal_eighths": 449,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 4,
+      "weight": 60,
+      "legal_eighths": 449,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 5,
+      "weight": 60,
+      "legal_eighths": 450,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 6,
+      "weight": 60,
+      "legal_eighths": 450,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 7,
+      "weight": 20,
+      "legal_eighths": 448,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 8,
+      "weight": 60,
+      "legal_eighths": 450,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 10,
+      "weight": 60,
+      "legal_eighths": 450,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 11,
+      "weight": 60,
+      "legal_eighths": 449,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 98,
+      "weight": 60,
+      "legal_eighths": 451,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 107,
+      "weight": 60,
+      "legal_eighths": 451,
+      "eighths_denying_17": 0
+    },
+    {
+      "seventh": 180,
+      "weight": 12,
+      "legal_eighths": 451,
+      "eighths_denying_17": 0
+    }
+  ]
+}

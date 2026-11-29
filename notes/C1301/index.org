@@ -2,13 +2,22 @@
 :PROPERTIES:
 :CARD_ID:  C1301
 :LANE:     cap
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   The regular fixed six has a universal delaying response to move 15, and the opening strategy certifies fast exceptional sevenths. Classify the nine free seventh orbits at the sharper deadline.
 :CREATED_BY: gpt-6.2-astra-xhigh
 :SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :ID: org:01a2288a-9d99-7481-ba80-093058e9c172
 :ADDED: [2026-11-29 Sun 11:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-29 Sun 11:31]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-11-29 Sun 11:46]
+  Note: Every legal seventh and eighth preserves the exact order-31 finish on move 17. The report gives the field formula and an order-61 permanent mirror strategy from a 16-point arc.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 #+title: C1301 — Determine which of the 572 winning sevenths at order 31 can force move 17
 #+date: 2026-11-29
@@ -19,6 +28,11 @@
 :ID: org:01a2288a-9d99-7481-ba80-092f95871bcf
 :ADDED: [2026-11-29 Sun 11:21]
 :END:
+
+The [[file:report--seventh-and-eighth.org][classification and field formula]] establish that at order 31 any seventh
+and eighth preserve a first-player win on move 17. At order 29 every
+seventh preserves a second-player win on move 16. At order 61 a separate
+16-point position admits a permanent winning mirror reply.
 
 After the regular pentad and its fixed sixth, all 572 legal sevenths win
 for the first player. They form nine orbits of size 60 and two of sizes
@@ -38,13 +52,22 @@ negative result needs one legal eighth from which no ninth can meet the
 deadline. Independently replay each claimed bound and expand the orbit
 counts to the original 572 moves. Keep new work under this card.
 
-* TODO Determine which of the 572 winning sevenths at order 31 can force move 17
+* DONE Determine which of the 572 winning sevenths at order 31 can force move 17
 :PROPERTIES:
 :ID: org:01a2288a-9d99-7481-ba80-092d132ebdd2
 :ADDED: [2026-11-29 Sun 11:21]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-29 Sun 11:31] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-29 Sun 11:46] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-Start with the nine free orbits, using the recorded eighths from C1299.
-Apply the deadline replay and change a ninth move wherever all elevenths
-fail. The two exceptional orbits already attain the optimal finish in
-the corresponding global seven-point targets of C1300.
+All eleven classes meet the deadline, including the 540 moves with
+trivial stabilizer. The independent native replay covers all 2,211
+unordered pair orbits at deadlines 15 and 17. From the same eight,
+three choices of ninth lead to first in 17, second in 18 or first in
+19. See the [[file:report--seventh-and-eighth.org][report]] for the proof and reproduction commands.

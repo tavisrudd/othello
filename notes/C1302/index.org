@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1302
+:LANE:     cap
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   The order-61 half-turn is vulnerable through size twelve and permanent at a reachable size-sixteen arc. Only size fourteen remains between the proved bounds.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a2289f-af1e-7536-b79c-ff51cccedd55
+:ADDED: [2026-11-29 Sun 11:44]
+:END:
+#+title: C1302 — Find the earliest permanent mirror reply above the regular six at order 61
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2289f-af1e-7536-b79c-ff50cec7b080
+:ADDED: [2026-11-29 Sun 11:44]
+:END:
+
+The [[file:../C1301/report--seventh-and-eighth.org][order-61 mirror certificate]] closes both obstruction lines after five
+swapped pairs and leaves 292 legal moves. The incidence bound leaves
+at least ten points on each line after three pairs. The 15 involutions
+of the regular six form one conjugacy class, so one affine half-turn
+suffices for the existence question.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2289f-af1e-7536-b79c-ff4fac42120d
+:ADDED: [2026-11-29 Sun 11:44]
+:END:
+
+Determine whether an invariant 14-point arc containing the marked six
+and four swapped pairs has no legal point on either obstruction line.
+An explicit arc and independent reply check prove existence. Otherwise
+give a complete, independently checkable exclusion over the four pairs.
+Record the consequences for the earliest permanent mirror under this
+stabilizer. Reachability allows both players to choose the displayed
+moves. Forcing entry from the opening requires a separate proof.
+Keep the search and its certificate under this card.
+
+* TODO Find the earliest permanent mirror reply above the regular six at order 61
+:PROPERTIES:
+:ID: org:01a2289f-af1e-7536-b79c-ff4eeb43a065
+:ADDED: [2026-11-29 Sun 11:44]
+:END:
+
+Use the half-turn about (10,23). Each candidate pair must be jointly
+legal with the previously selected points. Test coverage of the central
+row and column with the full projective secants. A positive witness
+may be sought by a bounded search before investing in exhaustive
+exclusion.

@@ -1,0 +1,290 @@
+#+title: Arbitrary seventh and eighth moves preserve the order-31 finish
+#+date: 2026-11-29
+
+* Where the field flip becomes a strategic choice
+:PROPERTIES:
+:ID: org:01a228a0-a660-75be-a41f-050bed4bbca9
+:ADDED: [2026-11-29 Sun 11:45]
+:END:
+
+Let S consist of the regular conic pentad and its symmetry-fixed sixth. At order
+31 the first player wins in exactly 17 moves after *every* legal
+seventh and eighth. The winner minimizes the finishing move and the
+loser delays it. All 572 sevenths and all 257,312 ordered two-move
+continuations have the same value and duration under optimal continuation.
+At order 29, all 480 sevenths instead give the second player an exact
+16-move finish. The order-29 statement allows the second player to
+choose the eighth.
+
+| Field | Position fixed before optimal continuation | Winner | Finish |
+|-------+--------------------------------------------+--------+--------|
+|    29 | S and any legal seventh                    | Second |     16 |
+|    31 | S and any legal seventh                    | First  |     17 |
+|    31 | S and any legal seventh and eighth         | First  |     17 |
+
+Move nine is the first choice after S that can change the order-31
+outcome. For example, let the seventh be (0,3) and the eighth (3,4).
+The [[file:ninth-31.json][three continuations]] distinguish a slower win from actually giving the
+game away.
+
+| Ninth   | Winner | Exact finishing move |
+|---------+--------+----------------------|
+| (25,8)  | First  |                   17 |
+| (6,30)  | Second |                   18 |
+| (25,19) | First  |                   19 |
+
+At (6,30) the second player can force move 18 by replying (12,25).
+At (25,19) the reply (10,5) denies the first player a win by 17.
+The certificate supplies a complete upper strategy and the opposing
+lower bound in each case. The [[file:../C1300/report--optimal-finish.org][empty-board results]] remain 16 and 17
+for orders 29 and 31. The arbitrary-move statement here concerns S.
+
+* Why an unordered pair suffices
+:PROPERTIES:
+:ID: org:01a228a0-a660-75be-a41f-050ab04ee208
+:ADDED: [2026-11-29 Sun 11:45]
+:END:
+
+In the projective cap game each move adds a point while preserving the
+condition that no three selected points are collinear. The previous
+player wins when no move remains. From any arc S, two points a,b may
+be played in either order whenever their union with S is an arc. Both
+orders leave the same board and the same player to move. Thus for any
+deadline one may label each unordered legal pair by whether the first
+player can meet it. A seventh is successful against every eighth
+exactly when all incident pairs carry a successful label. Projectivities
+of S preserve these labels. This reduction applies over any field.
+
+At 31 the 11 seventh orbits have 448 to 451 legal eighths per seventh.
+Enumerating pairs under the 60 projectivities of S gives the following
+partition. The proof uses one board per orbit.
+
+| Unordered pairs in an orbit | Number of orbits |
+|-----------------------------+------------------|
+|                           6 |                1 |
+|                          10 |                1 |
+|                          30 |              130 |
+|                          60 |            2,079 |
+|                       Total |            2,211 |
+
+The orbit weights sum to 128,656. Every representative admits a
+first-player strategy by 17 and every representative denies a win by
+15, even after the eighth has been fixed. Winning before 17 would
+require winning by 15 since the first player takes the odd moves.
+The [[file:pairs-31.json][orbit profile]] records the full weighted seventh classification. Rust
+replayed 495,647 eleven-point positions, counted with multiplicity.
+
+* A two-move count in every field containing the regular six
+:PROPERTIES:
+:ID: org:01a228a0-a660-75be-a41f-050900ef50c3
+:ADDED: [2026-11-29 Sun 11:45]
+:END:
+
+Let q be a prime power of characteristic greater than five with
+λ²=λ+1 in its field. Use the two coordinate points at infinity, the
+three affine points (t,1/t) for t in {1,λ,λ²}, and (2,2/λ²) for S.
+The formula holds for either root. The game replays use λ=6 at 29, λ=13
+at 31 and λ=18 at 61. Let V be its (q−5)(q−9) legal sevenths.
+
+The 15 secants of S have 15 double intersections and 10 triple
+intersections away from S. At each double D, the two intersecting
+secants use four vertices of S. Draw the two lines from D to the
+unused vertices. Count the resulting 30 lines with multiplicity.
+For a legal seventh a let m(a) be the number of these lines through a.
+Then the exact number of legal eighths after a is
+
+#+begin_example
+d(a) = q² − 20q + 110 − m(a).
+#+end_example
+
+Consequently the number of unordered legal pairs is
+
+#+begin_example
+E(q) = (q−9) [(q−5)(q²−20q+110) − 30] / 2.
+#+end_example
+
+To prove the local formula, count the union of the 21 secants of a
+seven-arc. At each selected vertex six lines meet. Outside the arc at
+most three meet. There are 3 binom(7,4) = 105 pairs of disjoint-endpoint
+secants. If T denotes the number of off-arc triple intersections,
+the count of uncovered points is q²−20q+120−T. The original ten triple
+intersections survive. Every new triple uses one new line from a
+and two old lines through a double D. Its old vertex is one of the two
+unused vertices at D. This gives T=10+m(a).
+
+Each of the 30 lines has exactly ten distinct intersections with the
+old secants. Five old secants meet it at its selected vertex and two at
+D. It passes through no other double. It cannot contain an old triple
+since one of the three concurrent chords already joins that triple to
+its selected vertex. Thus each line has exactly q−9 legal sevenths.
+Summing m(a) over V gives 30(q−9), and the sum of the degrees counts
+each unordered pair twice.
+
+The small incidence verification works over the algebraic integers
+ℤ[λ]. The [[file:pair_formula.py][exact determinant calculation]] checks that the 20 arc determinants
+have absolute norm one. The norms checking a double or triple against
+an old nonincident chord are 1 or 4. For each of the 30 lines,
+the norms against the other 14 double points are 1, 4 or 5. None can
+vanish in the stated characteristics. This certifies the incidence
+argument over field extensions as well as over prime fields.
+
+* What the 30 lines say about a mirror strategy
+:PROPERTIES:
+:ID: org:01a228a0-a660-75be-a41f-0508d1c59b94
+:ADDED: [2026-11-29 Sun 11:45]
+:END:
+
+The [[file:../C1297/report--fixed-six.org][stabilizer of S]] is the alternating group A₅. Each of its 15
+involutions swaps two pairs of vertices, fixes the remaining two,
+and has its center at one of the doubles D. Its axis is the line L
+through the fixed vertices. The exact calculation checks the reflection
+v ↦ 2D L(v)−L(D)v on both swapped pairs for every D. These are 15
+distinct involutions. The line through a legal point a and its
+reflected point passes through D. The axis and D are already blocked.
+
+A mirror reply fails precisely when a lies on one of the two lines
+from D to a fixed vertex. All other lines through D containing a
+selected vertex are old secants. Hence m(a) counts the involutions
+that fail to answer this seventh legally. Across all choices of a and
+of involution, the fraction of failed replies is exactly 2/(q−5).
+It equals 1/13 at 31 and 1/28 at 61.
+
+Even a legal mirror reply leaves a concrete way to break that same
+mirror on the next turn. Neither new point lies on an obstruction line. After k swapped pairs
+the arc has 6+2k points. On either obstruction line the k new paired
+chords meet at the already blocked D, and the 2k new joins to its
+fixed vertex meet at that vertex. Each other new secant removes at
+most one more point. At least q−9−(2k²+8k) legal points on each line
+therefore remain. The two sets are disjoint. At 61, after *any* legal
+first mirror reply, at least 84 legal ninths defeat that same mirror.
+The example below attains 84. Breaking the mirror gives no game value
+by itself.
+
+Conversely, suppose a later arc is invariant under this involution,
+contains S, and every point outside S occurs in a swapped pair.
+If the two obstruction lines have no legal points left, every future
+opposing move then has a legal mirror reply. A line from D through a
+swapped selected point already contains its partner and is blocked.
+All legal moves avoid the axis, and subsequent play only removes legal
+points. Taking mirrors to termination therefore wins for the player
+who replies. This gives a checkable sufficient condition at larger q.
+
+* Larger-order test
+:PROPERTIES:
+:ID: org:01a228a0-a660-75be-a41f-050739f7704f
+:ADDED: [2026-11-29 Sun 11:45]
+:END:
+
+A separate [[file:pair_counts.py][Burnside count]] averages the number of fixed unordered pairs
+over the 60 group elements. Each fixed pair consists of two individually
+fixed vertices or a two-cycle. The identity contributes E(q).
+Explicit enumeration of every pair orbit agrees at 31.
+
+| q | Legal sevenths | Seventh orbits | Unordered pairs | Pair orbits |
+|---+----------------+----------------+-----------------+-------------|
+| 11 |             12 |              1 |              36 |           2 |
+| 19 |            140 |              3 |           6,220 |         119 |
+| 29 |            480 |              8 |          88,740 |       1,534 |
+| 31 |            572 |             11 |         128,656 |       2,211 |
+| 41 |          1,152 |             20 |         558,816 |       9,450 |
+| 59 |          2,700 |             45 |       3,254,100 |      54,560 |
+| 61 |          2,912 |             50 |       3,800,836 |      63,699 |
+
+At 61 native Ergodis evaluated the occupied-secants relation for every
+one of the 50 seven-point representatives. Its checked certificate,
+a bitset board and a determinant enumeration agreed on the entire
+legal eighth menu in each case.
+
+There is also a [[file:mirror-61.json][reachable order-61 position]] with a permanent winning
+reply. Use the affine half-turn about (10,23). After each move in the
+middle column, add its image under this half-turn.
+
+| Selected after the pair | First point of the pair | Legal moves left | Legal points on the two obstruction lines |
+|-------------------------+-------------------------+------------------+-------------------------------------------|
+|                       6 | Starting six            |            2,912 |                                       104 |
+|                       8 | (0,4)                   |            2,286 |                                        84 |
+|                      10 | (3,40)                  |            1,624 |                                        56 |
+|                      12 | (29,9)                  |            1,040 |                                        28 |
+|                      14 | (23,12)                 |              592 |                                         6 |
+|                      16 | (5,5)                   |              292 |                                         0 |
+
+From the last board the second player wins by reflection. All 292 legal
+moves fall into 146 playable mirror pairs. Native Ergodis checked the
+legal menus at all six prefixes and a separate determinant calculation
+checked all 292 immediate replies. The general pairing argument covers
+every later move. Both players cooperate to reach this exhibited arc.
+Whether the second player can force entry from S, and who wins from S
+or the empty board at 61, remain open.
+
+For k=3 pairs, at least ten points on each obstruction line remain at
+61. Thus the earliest a permanent mirror of S can be reached by adding
+pairs is size 14 or 16. [[file:../C1302/index.org][C1302]] isolates the single remaining size.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a228a0-a660-75be-a41f-0506d3f7c5a6
+:ADDED: [2026-11-29 Sun 11:45]
+:END:
+
+Run from the Othello checkout with Python 3.14, GNU C++ 15.2 and Rust
+1.95. The search and replay are native. Python partitions and transports
+positions and reads their certificates. There are no random choices.
+
+#+begin_src sh
+work=$(mktemp -d)
+g++ -std=c++20 -O3 -march=x86-64-v3 notes/C1300/deadline.cpp -o "$work/search"
+rustc --edition=2021 -O -Ctarget-cpu=native notes/C1300/replay.rs -o "$work/replay"
+python3 notes/C1301/classify.py "$work/replay" --jobs 12
+python3 notes/C1301/delay.py "$work/replay" --jobs 12
+python3 notes/C1301/ninth.py "$work/replay"
+python3 notes/C1301/pair_counts.py
+python3 notes/C1301/pair_formula.py
+python3 notes/C1301/mirror61.py
+sha256sum --quiet -c notes/C1301/SHA256SUMS
+#+end_src
+
+To regenerate the upper strategies and independently recalculate the
+delays, use a fresh work directory and the same binaries.
+
+#+begin_src sh
+python3 notes/C1301/classify.py "$work/replay" --rebuild --work "$work" --search "$work/search" --jobs 12
+python3 notes/C1301/delay.py "$work/replay" --search "$work/search" --jobs 12
+python3 notes/C1301/ninth.py "$work/replay" --search "$work/search"
+#+end_src
+
+Both native larger-order comparisons run from the Othello checkout
+using the sibling project's existing projective-cap adapter and native
+Datalog provider.
+
+#+begin_src sh
+python3 notes/C1301/pair_counts.py --native-model ../ergodis-private/analysis/projective-cap --native-provider "$HOME/.cache/ergodis/target/ergodis/release/libergodis_datalog_module.so"
+python3 notes/C1301/mirror61.py --native-model ../ergodis-private/analysis/projective-cap --native-provider "$HOME/.cache/ergodis/target/ergodis/release/libergodis_datalog_module.so"
+#+end_src
+
+The pair proof stores the lexicographically least unordered pair under
+the six-point stabilizer. Each little-endian record contains two
+unsigned 16-bit endpoints, a signed 16-bit ninth, an unsigned 16-bit
+response count, and one unsigned 16-bit eleventh per legal tenth in
+increasing cell order. Cell coordinates are encoded as qx+y. Rust
+reconstructs the board and all legal opposing tenths, checks the chosen
+responses, and solves bounded minimax thereafter. The lower test starts
+from each eight-point board with every ninth available. Two independently
+constructed group actions agree as permutations of every legal seventh.
+The checksum manifest includes the tracked inputs, generator and outputs.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a228a0-a660-75be-a41f-050538549ff7
+:ADDED: [2026-11-29 Sun 11:45]
+:END:
+
+- The two exceptional seventh orbits and the nine orbits with trivial
+  stabilizer have the same optimal time at 31. The lower replay also
+  settles whether the eighth can accelerate the game. Move nine gives
+  exact examples of a two-move delay and a reversal of the winner.
+- The field-independent pair count and the two obstruction lines per
+  involution explain how often an initial mirror is legal and when it
+  becomes a winning strategy. At 61 permanent reflection works from a
+  16-point arc. The lower bound through size 12 leaves size 14 as the
+  open case. Whether a player can force entry into a position admitting
+  permanent reflection from the marked six is a separate strategic gap.
