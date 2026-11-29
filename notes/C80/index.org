@@ -68,8 +68,13 @@ Current bounded result: unchanged response inheritance has an admitted
 two-demand/one-label Hall obstruction. A same-carrier response-changing
 incidence rule repairs all three retained matchings, with explicit winning
 endpoint guards. See [[file:report--incidence-packet.org][the incidence-packet report]].
-All three successors have zero overload; the next test must retain positive
-overload before the defect response. The uniform theorem remains open.
+The three retained q = 23 replacement types all enter positive-overload
+successors. The fixed quartet guard misses all three births. The same-carrier
+rule with a terminal-pair new endpoint covers each one. See
+[[file:report--live-transport.org][the positive-overload report]].
+Every winning defect reply on this domain exhausts overload. Coverage for
+live-to-live defect replies, multi-birth matching above the boundary, and
+the uniform theorem remain open.
 
 * DONE Trace ancestral-secant response reuse
 :PROPERTIES:
@@ -125,3 +130,25 @@ both failures and the repaired matchings with independent replay.
 
 The next discriminating gate is a certified exchange whose successor still
 has positive overload, tested with the same response-changing rule.
+
+* DONE Test response transport above the overload boundary
+:PROPERTIES:
+:ID: org:01a22604-a808-73b2-8aa2-252d45e13ae8
+:ADDED: [2026-11-28 Sat 23:36]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-28 Sat 23:37] \\
+  Agent: gpt-6.2-sol-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Replay the three retained q = 23 replacement types with strict-overload
+survivor certificates. Test the fixed same-carrier rule, including all
+complete-exchange births. If its quartet guard fails, check the existing
+terminal-pair guard on the same endpoints and compare the exact label
+neighborhoods.
+
+The fixed rule gives three singleton deficits. The terminal-pair option
+supplies 3, 8, and 2 labels, respectively. Exact replay covers the 181
+survivor nodes across the three cases and all fifteen defect replies.
+[[file:report--live-transport.org][Evidence and scope]].

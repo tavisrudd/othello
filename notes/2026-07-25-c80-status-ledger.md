@@ -47,6 +47,15 @@ endpoint guards; it matches all births on three retained exchanges
 positive-overload successors, hereditary support updates, and uniform
 opponent-complete entry remain **OPEN**.
 
+The three retained q = 23 replacement types give the first positive-overload
+successor tests of this rule. The fixed quartet guard is **SETTLED NEGATIVE**
+on all three marked exchanges. Allowing a terminal-pair new endpoint retains
+the same carrier condition and covers the sole birth in each exchange
+(**FINITE-CERTIFIED**). These are two distinct successor positions. Every
+winning defect reply exhausts overload, so positive-overload continuation
+after the defect response and multi-birth Hall coverage above the boundary
+remain **OPEN**. See `notes/C80/report--live-transport.org`.
+
 | result | status | exact scope |
 | --- | --- | --- |
 | `Y_NK` boundary law | **PROVED** | Under `capOK`, the residual game is Node--Kayles on the full legal conflict graph, so P is equivalent to Grundy zero. The mathematical proof is reviewed; no claim here of a completed Lean formalization. [Proof](2026-07-23-c523-ynk-guard-proof.md) |
@@ -152,4 +161,4 @@ Update this file whenever a C80 experiment changes a label, closes an open
 row, or introduces a genuinely new live route. Detailed reports should link
 back here; the program handoff should carry only a concise delta and a link.
 
-go C80 cap test same-carrier response transport on a positive-overload successor
+go C80 cap find a defect response that stays above the overload boundary

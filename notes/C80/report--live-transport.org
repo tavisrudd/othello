@@ -1,0 +1,133 @@
+#+title: C80 response transport on positive-overload successors
+#+date: 2026-11-28
+
+* Result
+:PROPERTIES:
+:ID: org:01a22605-c2be-7365-8100-f11303a68e11
+:ADDED: [2026-11-28 Sat 23:37]
+:END:
+
+The fixed same-carrier rule from [[file:report--incidence-packet.org][the q = 13 probe]] fails on each of the
+three retained q = 23 replacement types. Each certified successor has positive
+overload and one new defect. Across its five legal defect replies, none reaches
+an independent quartet. Each defect consequently gives a singleton Hall set
+with an empty neighborhood under the fixed rule.
+
+Keeping the carrier condition and allowing the existing terminal-pair guard
+on the new endpoint supplies 3, 8, and 2 eligible old labels, respectively.
+The guard proves the replies directly from incidence. These three matchings
+each have one demand. In each case the unique winning defect reply exhausts
+overload. The next open case is a defect response that must leave positive
+overload, or a multi-birth exchange whose successor still has positive overload.
+
+* Certified domain
+:PROPERTIES:
+:ID: org:01a22605-c2be-7365-8100-f11223608d7f
+:ADDED: [2026-11-28 Sat 23:37]
+:END:
+
+The domain consists of the three historical q = 23 replacement types, with
+eight selected affine points in each root. Type I is the marked exchange in
+=rust/scripts/c80_q23_replacement_lineage.py=. Types II and III come from the
+marked records in =notes/2026-07-26-c80-q23-first-new-replacement-orbit.json=
+and =notes/2026-07-26-c80-q23-next-marked-replacement-orbit.json=. These cases were
+selected because they were already recorded replacement witnesses. The
+prior q = 13 transport rule was held fixed. Types II and III have the same
+successor and different ancestral states, so the three trials cover two
+distinct successor positions.
+
+| Type | Overload before, halfway, after | Defect counts before, halfway, after | Whole-exchange birth | Birth stage | Consumed labels | Checked survivor nodes |
+|------+---------------------------------+---------------------------------------+----------------------+-------------+-----------------+------------------------|
+| I    | 63, 6, 1                        | 27, 7, 2                              | (21,17)              | Opponent    | 26              | 69                     |
+| II   | 69, 5, 2                        | 34, 2, 1                              | (9,16)               | Reply       | 34              | 76                     |
+| III  | 45, 5, 2                        | 23, 2, 1                              | (9,16)               | Reply       | 23              | 36                     |
+
+Both moves of each exchange come from the old defect set. The strict-overload
+survivor certificates cover both roots and successors and check all opponent
+obligations with strict descent and losing zero-overload leaves. Overlap
+within each certificate is merged. Type I's birth survives from the opponent
+half-move. Counting only reply-born defects would produce a false empty
+demand set for this exchange.
+
+* Endpoint failure and same-carrier repair
+:PROPERTIES:
+:ID: org:01a22605-c2be-7365-8100-f1114d77e3d9
+:ADDED: [2026-11-28 Sat 23:37]
+:END:
+
+The original rule uses a terminal-pair old endpoint and an independent-quartet
+new endpoint. The alternative retains the same carrier and old guard and
+offers the terminal-pair guard as another new endpoint. This guard requires
+a nonempty legal locus with a compatible partner for every legal point and
+no triangle of pairwise compatible points. Every maximal play at that
+endpoint has exactly two moves, so the endpoint is losing.
+
+All fifteen legal defect replies are replayed. Exhaustion of their finite
+games establishes one winning response per case, all with overload zero.
+Each winning target has a three-point compatibility path. The middle point
+can pair with either end, and the two ends conflict. Each case also has one
+defect reply leaving overload one, whose target is winning for the next player.
+
+| Type | Fixed-rule labels | Terminal-pair labels | Example old label | Carrier | Old response | New response |
+|------+-------------------+----------------------+-------------------+---------+--------------+--------------|
+| I    | 0                 | 3                    | (6,21)            | (3,8)   | (19,3)       | (10,13)      |
+| II   | 0                 | 8                    | (11,17)           | (0,0)   | (6,5)        | (13,7)       |
+| III  | 0                 | 2                    | (6,11)            | (2,12)  | (7,16)       | (13,7)       |
+
+In each example the carrier lies on the defect–label line and on the line
+between the two distinct response points. The complete old and new legal loci
+and all compatible pairs are in the evidence. This comparison locates the
+obstruction in the choice of endpoint. The same-carrier condition survives
+these three tests under the terminal-pair option. The endpoint guards establish
+the outcomes. The incidence between the response points provides a constraint
+for selecting the labels and replies.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22605-c2be-7365-8100-f1108e7ad68b
+:ADDED: [2026-11-28 Sat 23:37]
+:END:
+
+Run from the Othello repository root.
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/live_transport_probe.py --check
+sha256sum -c notes/C80/live-transport.sha256
+#+end_src
+
+Use the same command with =--write= instead of =--check= to regenerate the
+artifact. The generator uses determinant legality to compile every label
+neighborhood. The bitmask implementation independently recomputes each
+neighborhood, all legal defect replies, their outcomes, and the endpoint
+guards. Outcome recursion is confined to the five candidates per defect and
+serves as a diagnostic. It does not decide packet admission. Determinant
+replay verifies the explicit survivor response graphs from the bitmask
+strict-overload kernel. The JSON records the runtime and input and source
+hashes. The checksum manifest gives generator and artifact hashes and sizes.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22605-c2be-7365-8100-f10fce1cd953
+:ADDED: [2026-11-28 Sat 23:37]
+:END:
+
+- Settled by the fixed test. The quartet endpoint gives no eligible edge on
+  these positive-overload successors.
+- Settled by the follow-up. Each failing graph has a repair using the same
+  carrier condition with a two-move endpoint on the new side.
+- Settled by replay. Type I needs a charge for a surviving first-half birth.
+  Types II and III share their new endpoint data.
+- Open in C80. Find an admitted multi-birth exchange above the boundary or a
+  new defect that needs a winning response still above it. The three retained
+  graphs have one demand each, and every winning defect reply exhausts overload.
+- Open in C80. Prove hereditary label updates and uniform opponent-complete
+  entry. C82 remains gated.
+
+The ej pass replaced the failed quartet endpoint with the previously proved
+terminal-pair guard and checked the entire new graph. The tt pass classified
+every legal defect response, showing that a better reply selector could not
+keep overload positive in these cases. An independent quartet also has zero
+overload. For the terminal-pair guard, any positive-overload line would
+contain three live points pairwise compatible because the line has no
+selected point, contradicting triangle freedom. A transport rule that ends
+with either of these guards can only certify a step to the boundary.

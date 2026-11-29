@@ -192,10 +192,12 @@ for closed C-item provenance.
 
 ## Next action
 
-Follow `../C80/report--incidence-packet.org`: test the fixed same-carrier
-response-changing rule on a certified exchange whose successor still has
-positive overload. Preserve all complete-exchange births, including surviving
-first-half births. Endpoint packet soundness is proved, but uniform coverage,
-hereditary support descent, and opponent-complete entry remain separate gates.
+The three q = 23 replacement types have positive-overload successors. The
+fixed quartet rule has an empty neighbor set on each birth. A terminal-pair
+endpoint repairs all three single-demand matchings along the same carrier.
+Every winning defect reply exhausts overload. Follow
+`../C80/report--live-transport.org` for the next test, a winning defect reply
+that must stay above the overload boundary. Uniform coverage, hereditary
+support descent, and opponent-complete entry remain separate gates.
 
-go C80 cap test same-carrier response transport on a positive-overload successor
+go C80 cap find a defect response that stays above the overload boundary
