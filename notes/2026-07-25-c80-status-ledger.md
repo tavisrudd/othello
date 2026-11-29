@@ -36,6 +36,17 @@ opponent-complete entry. Complete-exchange accounting must include defects
 born on the opponent half-move that persist through the reply; their count is
 zero in the retained exchange, not proved zero uniformly.
 
+The continuation in `notes/C80/report--incidence-packet.org` strengthens the
+negative: an admitted q = 13 exchange has two new defects whose complete
+unchanged winning-response inheritance graph has only one old label in its
+neighborhood. This is **SETTLED NEGATIVE** for injective unchanged inheritance
+on ancestral secants. Moving old and new responses along another line through
+the same ancestral carrier gives an incidence rule with explicit winning
+endpoint guards; it matches all births on three retained exchanges
+(**FINITE-CERTIFIED**). All three successors have zero overload. Coverage on
+positive-overload successors, hereditary support updates, and uniform
+opponent-complete entry remain **OPEN**.
+
 | result | status | exact scope |
 | --- | --- | --- |
 | `Y_NK` boundary law | **PROVED** | Under `capOK`, the residual game is Node--Kayles on the full legal conflict graph, so P is equivalent to Grundy zero. The mathematical proof is reviewed; no claim here of a completed Lean formalization. [Proof](2026-07-23-c523-ynk-guard-proof.md) |
@@ -141,4 +152,4 @@ Update this file whenever a C80 experiment changes a label, closes an open
 row, or introduces a genuinely new live route. Detailed reports should link
 back here; the program handoff should carry only a concise delta and a link.
 
-go C80 cap derive a geometric packet for the two certified response-reuse continuations
+go C80 cap test same-carrier response transport on a positive-overload successor

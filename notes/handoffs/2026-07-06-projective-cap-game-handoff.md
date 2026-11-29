@@ -65,11 +65,12 @@ q11/q13 corpus gate remain open.  Report:
 
 ## Active frontier — C80
 
-The November 28 audit refutes unchanged winning-response reuse on every
-ancestral-secant edge, even on an admitted q = 13 exchange. A smaller graph
-with explicit rank-zero continuations still matches both new defects on that
-exchange. The result separates geometric incidence, support accounting, and
-actual continuation. Report: `../C80/report--edge-transport.org`.
+The November 28 continuation refutes injective unchanged winning-response
+inheritance: a certified q = 13 exchange has two new defects sharing only one
+eligible old label. A response-changing rule within the same ancestral
+carrier pencil repairs all three retained matchings, with explicit winning
+endpoint guards. All three successors already have zero overload; live
+transport remains untested. Report: `../C80/report--incidence-packet.org`.
 
 Define a projectively natural bipartite incidence relation between
 
@@ -191,11 +192,10 @@ for closed C-item provenance.
 
 ## Next action
 
-Follow `../C80/report--edge-transport.org`: derive a bounded local incidence
-packet for the two positive rank-zero continuations, then check the same
-packet on a second certified exchange. Count all complete-exchange births,
-including any first-half births that survive the reply. The existing sparse
-matching remains a diagnostic until its continuation semantics is proved;
-uniform Hall/descent and opponent-complete entry remain separate gates.
+Follow `../C80/report--incidence-packet.org`: test the fixed same-carrier
+response-changing rule on a certified exchange whose successor still has
+positive overload. Preserve all complete-exchange births, including surviving
+first-half births. Endpoint packet soundness is proved, but uniform coverage,
+hereditary support descent, and opponent-complete entry remain separate gates.
 
-go C80 cap derive a geometric packet for the two certified response-reuse continuations
+go C80 cap test same-carrier response transport on a positive-overload successor

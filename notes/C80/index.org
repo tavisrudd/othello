@@ -47,14 +47,29 @@ the complete exchange, export an independently checked survivor certificate,
 and distinguish a local response witness from opponent-complete entry.
 This does not replace the uniform theorem or release C82.
 
+The continuation authorized on 2026-11-28 fixes an incidence packet from the
+two verified response-reuse witnesses, then tests that unchanged packet on a
+second certified exchange selected without consulting packet acceptance.
+The test must distinguish local soundness from coverage and retain an exact
+uncovered demand or Hall obstruction if matching fails.
+
+After preserving the held-out deficit, one bounded follow-up may allow the
+old response to change along a line through the same ancestral carrier.
+Both endpoint continuations must satisfy explicit incidence guards; the
+collinearity condition alone is not a preservation theorem.
+
 * STARTED Uniform odd-plane losing-position theorem
 :PROPERTIES:
 :ID: org:01a21a11-39f9-73ad-b1f9-979d3a070f23
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-Continue work according to the Context and lane handoff above; refine this
-task outline as needed.
+Current bounded result: unchanged response inheritance has an admitted
+two-demand/one-label Hall obstruction. A same-carrier response-changing
+incidence rule repairs all three retained matchings, with explicit winning
+endpoint guards. See [[file:report--incidence-packet.org][the incidence-packet report]].
+All three successors have zero overload; the next test must retain positive
+overload before the defect response. The uniform theorem remains open.
 
 * DONE Trace ancestral-secant response reuse
 :PROPERTIES:
@@ -78,6 +93,35 @@ with explicit winning continuations still matches both births on the retained
 exchange. The 55-node survivor certificate and determinant/bitmask replay are
 recorded in [[file:report--edge-transport.org][the edge-transport report]].
 
-The next gate is a bounded incidence packet deriving the two positive
-rank-zero continuations, checked on a second certified exchange. Boundary
-outcome labels are finite diagnostics, not a uniform geometric edge law.
+The follow-up is recorded in [[file:report--incidence-packet.org][the incidence-packet report]].
+The original endpoint outcome labels remain finite diagnostics, not a
+uniform geometric edge law.
+
+* DONE Derive and test an incidence packet for response reuse
+:PROPERTIES:
+:ID: org:01a225f3-ba80-7270-9580-f17887ea088a
+:ADDED: [2026-11-28 Sat 23:17]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-28 Sat 23:19] \\
+  Agent: gpt-6.1-sol-medium
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-28 Sat 23:29] \\
+  Agent: gpt-6.1-sol-medium
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Describe the old and new four-point continuations using projective incidence
+and legal-locus coverage, prove their outcomes without a value oracle, and
+test the fixed packet on a different certified q = 13 exchange. Preserve the
+growing-depth uniform target and the opponent-complete entry gate.
+
+Result: the frozen P4 packet fails a second certified exchange; a terminal-pair
+extension covers it but has a genuine two-to-one inheritance obstruction on
+a third exchange. A fixed same-carrier response-changing rule matches all
+three retained birth sets. Its soundness comes from explicit incidence
+endpoint guards, not from the carrier relation alone. The report preserves
+both failures and the repaired matchings with independent replay.
+
+The next discriminating gate is a certified exchange whose successor still
+has positive overload, tested with the same response-changing rule.

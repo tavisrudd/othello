@@ -1,0 +1,262 @@
+#+title: C80: a two-to-one inheritance obstruction and a same-carrier response repair
+#+date: 2026-11-28
+
+* Current result
+:PROPERTIES:
+:ID: org:01a225fe-1a26-7664-bd51-8b6fa68979df
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+Unchanged winning-response inheritance along ancestral secants has a genuine
+Hall obstruction on a certified q = 13 exchange. Both new defects can reuse
+winning responses only through the same consumed label. Every other common
+reply loses immediately on the old side, so improving the boundary detector
+cannot repair that particular unchanged-response graph.
+
+A separate, nonrecursive incidence rule permits the old response point to
+move along a line through the same ancestral carrier. With explicit winning
+endpoint guards, it matches all births on the three retained exchanges. This
+is local finite evidence: all three exchange successors have zero overload.
+The live positive-overload transport and opponent-complete entry gates remain
+open. C80 is not closed and C82 is not released.
+
+* Incidence guards and their soundness
+:PROPERTIES:
+:ID: org:01a225fe-1a26-7664-bd51-8b6e611e747a
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+Fix the selected cap, including the two opening points at infinity. For its
+affine legal locus, two points conflict when they share a row or column, or
+their joining line contains a selected point. Thus the definitions below are
+projective incidence predicates on the marked configuration. Coordinate
+directions are the two fixed selected points at infinity.
+
+** The frozen four-point packet
+:PROPERTIES:
+:ID: org:01a225fe-1a26-7664-bd51-8b6d3b036318
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+The two retained witnesses in =report--edge-transport.org= share this pattern:
+
+- The old target has exactly four legal points, with conflict graph P4,
+  the path on four vertices.
+- The new target has exactly four legal points, all six pairs compatible,
+  and all four triples noncollinear.
+
+The exact legal-locus coverage clauses are essential. In the old path every
+first move has a legal second move, but every triple contains a conflicting
+pair. Every maximal continuation therefore lasts two moves. On the new side
+all four points can be selected in every order; every continuation lasts four
+moves. Both targets are P without Grundy evaluation or a strategy table.
+
+The detector retains all three old conflict witnesses and checks the three
+old nonconflicts, all six new compatibilities, all four triple conditions,
+and exhaustion of both legal loci. It does not consult survivor membership,
+defect rank, overload, or a value oracle when deciding this packet.
+
+** A sufficient terminal-pair guard without a size limit
+:PROPERTIES:
+:ID: org:01a225fe-1a26-7664-bd51-8b6c63b9c67c
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+The four-point restriction fails on the second retained exchange. A sufficient
+extension is the existing terminal-pair branch of the small-boundary shell:
+
+#+begin_example
+Every legal point has a compatible partner.
+No three legal points are pairwise compatible.
+#+end_example
+
+For a nonempty legal locus these conditions again force every continuation
+to last exactly two moves. Any legal triple would have to be pairwise
+compatible, contradicting the second condition. This proves soundness over
+any field and without a bound on the legal-locus size. The condition is
+sufficient, not necessary: collinear triples can be pairwise compatible
+without being jointly playable.
+
+This guard is not a new claim of uniform escape coverage. It identifies one
+already sound branch of the existing shell and avoids a value oracle. The
+new-side guard remains the independent, noncollinear quartet above.
+
+* Fixed tests and the admitted Hall obstruction
+:PROPERTIES:
+:ID: org:01a225fe-1a26-7664-bd51-8b6b360f13b4
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+The first packet was fixed from the original witnesses before the second
+exchange was selected. Selection enumerates the same 16 sampled roots, seed
+98508030, and chooses the smallest integer-key old-labelled certified
+exchange with a birth and a root overload/defect-count profile different from
+the reference. It never consults packet acceptance. There were 14 eligible
+exchanges; none had more than one birth.
+
+The terminal-pair extension was then fixed before a third test, using seed
+98508031 on 16 roots and excluding both earlier root profiles. That domain
+contained ten eligible exchanges, all with multiple births. The same integer
+selection rule chooses the third exchange independently of either packet's
+acceptance. These are bounded deterministic tests, not exhaustive q = 13
+coverage or a claim of globally minimal counterexamples.
+
+| Exchange | Root A | o | h | Omega before, halfway, after | Defect support |
+|----------+--------+---+---+-------------------------------+----------------|
+| Reference | {(0,7),(2,1),(4,4),(7,3)} | (1,0) | (5,9) | 90, 9, 0 | 30 to 6 |
+| Second | {(1,10),(2,11),(3,3),(11,8)} | (0,4) | (7,0) | 108, 9, 0 | 31 to 6 |
+| Third | {(2,4),(4,11),(7,10),(11,12)} | (0,2) | (6,0) | 102, 9, 0 | 26 to 6 |
+
+Every row is admitted: A and A+o+h have complete strict-overload response
+certificates, with strict overload descent across the exchange. Both o and h
+are old defect labels. Whole-exchange births are Def(A+o+h) minus Def(A);
+carried first-half births are counted explicitly and are empty in these three
+rows.
+
+The second exchange has one new defect, (12,5). The fixed P4 packet has no
+edges and fails coverage. The terminal-pair guard gives two edges and covers
+the demand. One witness uses old label (4,9) and unchanged reply (5,6). Its
+old target has six legal points with compatibility graph
+
+#+begin_example
+(10,5) -- (0,2) -- (8,0) -- (0,12),  and  (9,1) -- (10,0).
+#+end_example
+
+That graph is triangle-free and has no isolated vertices. The eight maximal
+ordered continuations all last two moves. The new target is an independent
+quartet with 24 ordered continuations of length four.
+
+The third exchange has new defects Z = {(1,9),(10,8)} and 22 consumed labels.
+For both unchanged-response packets its graph is exactly
+
+#+begin_example
+(1,9)  -> {(3,6)}
+(10,8) -> {(3,6)}.
+#+end_example
+
+Thus |Gamma(Z)| = 1 < 2 = |Z|. Each demand has two reusable responses,
+(9,7) and (12,5), but both attach to the same old label. Exhausting all
+40 common legal response comparisons on every ancestral-secant edge gives
+four old P4/new-quartet witnesses and 36 old targets with an immediate
+terminal winning move. The evidence records those moves. The two-demand
+deficit is therefore exact for unchanged winning-response reuse on the raw
+ancestral-secant graph, not merely a failure of the sufficient detector.
+
+This falsifies that transport interpretation for this admitted exchange.
+It does not exhibit an opponent for which every admitted reply fails, and
+does not refute arbitrary token relabeling or transport that changes the
+response point. Cardinal surplus alone is still positive: 22 labels are
+consumed while only two new labels are needed.
+
+* Same-carrier response motion
+:PROPERTIES:
+:ID: org:01a225fe-1a26-7664-bd51-8b6a034f8110
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+After retaining the unchanged-response deficit, freeze one additional
+geometric degree of freedom. For a candidate defect z, consumed label ell,
+and carrier a selected before the exchange, require
+
+#+begin_example
+a, z, ell are collinear;
+r_old is legal after A+ell and satisfies the terminal-pair endpoint guard;
+r_new is legal after B+z and satisfies the independent-quartet guard;
+either r_old = r_new, or a, r_old, r_new are collinear.
+#+end_example
+
+For distinct responses the two carrier lines are necessarily different:
+a legal old response cannot lie on the already selected secant a--ell.
+Thus this is a two-ray motif in one marked pencil. Both endpoint guards prove
+the continuation; collinearity alone is not a preservation theorem. The rule
+was applied as a bounded follow-up on the retained cases, not presented as
+a held-out success.
+
+| Exchange | Fixed P4 edges / matched demands | Terminal-pair edges / matched demands | Same-carrier edges / matched demands |
+|----------+---------------------------------+---------------------------------------+-------------------------------------|
+| Reference, two demands | 5 / 2 | 5 / 2 | 24 / 2 |
+| Second, one demand | 0 / 0 | 2 / 1 | 8 / 1 |
+| Third, two demands | 2 / 1 | 2 / 1 | 17 / 2 |
+
+Here is the explicit same-carrier repair of the third collision:
+
+| New defect | Old label | Carrier | Old response | New response |
+|------------+-----------+---------+--------------+--------------|
+| (1,9) | (0,1) | (2,4) | (9,0) | (5,6) |
+| (10,8) | (0,6) | (7,10) | (1,0) | (8,3) |
+
+The old labels are distinct. Their old targets have respectively ten and six
+ordered terminal continuations, all of length two; each new target has 24
+continuations of length four. The evidence contains the complete legal loci,
+compatible-pair graphs, incidence witnesses, and exact matching.
+
+* Reproduction and verification
+:PROPERTIES:
+:ID: org:01a225fe-1a26-7664-bd51-8b69bf1f9947
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+From the Othello repository root:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/incidence_packet_probe.py --check
+sha256sum -c notes/C80/incidence-packet.sha256
+#+end_src
+
+Regenerate selection and all three test graphs with:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/incidence_packet_probe.py --write
+#+end_src
+
+The compact =incidence-packet-q13.json= records the three fixed predicates,
+both sampling seeds and all selection conditions, endpoint witnesses,
+all 111 unchanged common-response comparisons, exact deficient neighborhoods,
+the repaired graphs and matchings, and the second and third survivor
+certificates of 42 and 39 nodes. It hashes the reference
+=edge-transport-q13.json= and records hashes and byte counts for all 34 source
+files and the exact Python runtime. =incidence-packet.sha256= supplies the
+generator/output checksums and byte counts.
+
+The primary packet compilation uses determinant legality and explicit
+collinearity. A separate bitmask implementation reconstructs the full
+common-response comparison domain, every same-carrier graph edge, every
+endpoint graph predicate, all reported immediate terminal wins, and every
+maximal continuation count. It checks both positive and missing edges.
+The determinant checker independently verifies the survivor response graphs.
+Packet admission and its proof use no game-value oracle. Survivor membership
+is used only to select the finite admitted test domain; its exported
+certificates are checked separately. This is computational replay plus a
+mathematical soundness argument, not a Lean formalization.
+
+* Mystery ledger and closeout
+:PROPERTIES:
+:ID: org:01a225fe-1a25-7109-a153-fa1447e4e14b
+:ADDED: [2026-11-28 Sat 23:28]
+:END:
+
+- Settled: both original positive witnesses share a P4-to-independent-quartet
+  incidence packet, whose endpoints are P for an elementary reason.
+- Settled negative: that four-point old-side restriction fails the second
+  certified test. A six-point terminal-pair witness repairs that local gap.
+- Settled negative: even a complete detector for unchanged winning-response
+  reuse cannot repair the third exchange's two-to-one label collision.
+- Finite positive: moving the response within the same carrier pencil repairs
+  all three retained matchings, with explicit sound endpoint guards.
+- Open: coverage of the fixed same-carrier rule on other admitted exchanges,
+  especially positive-overload successors. All three present successors have
+  already reached the zero-overload boundary.
+- Open: hereditary support updates for retained defects and all complete
+  births, followed by uniform opponent-complete entry. C80 owns these gates;
+  C82 remains blocked on the resulting geometric family.
+
+The explicit ej pass used a separate seed to challenge the terminal-pair
+extension and exposed the exact shared-label obstruction. The tt pass asked
+whether the failure came from the detector or the inheritance interpretation:
+the 36 immediate-loss witnesses settle that distinction. Allowing one
+response-changing pencil motion then repairs the exact obstruction without
+adding arbitrary charge edges.
+
+The next discriminating test is the unchanged same-carrier rule on a certified
+exchange whose successor still has positive overload. Another boundary-only
+example would not address the remaining growing-depth gap.
