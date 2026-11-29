@@ -73,9 +73,15 @@ roots admit direct answers. At q = 17 the exact minimum is one deletion for
 stabilizer of six selected points, their distinguished sixth point and a
 legal opponent has order one or five (**PROVED**, mathematical argument).
 Order five forces one eight-point reply target up to projectivity at each
-eligible field. It is terminal at q = 11. Its value at q = 31 remains open,
-with 32 opponent orbits under a free dihedral action. See
-`notes/C80/report--opening-deletion.org`.
+eligible field. It is terminal at q = 11. See `notes/C80/report--opening-deletion.org`.
+
+The exceptional eight-point position at q = 31 is N (**FINITE-CERTIFIED**).
+Exactly 160 of its 320 legal moves win for the mover. On the other 160 the
+responder has a strict-deletion strategy. Independent rules replay covers
+all 32 dihedral orbits. Hence the unique equivariant answer to either fixed
+opponent at the marked six loses. The earlier six-point value and legal
+winning alternatives to the forced pair remain **OPEN**. See
+`notes/C80/report--pentad-q31.org`.
 
 | result | status | exact scope |
 | --- | --- | --- |

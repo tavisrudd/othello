@@ -193,13 +193,12 @@ for closed C-item provenance.
 
 ## Next action
 
-Strict deletion answers all moves at both forced openings. Marking the sixth
-point also isolates a single exceptional eight-point target per odd field
-with q ≡ 1 modulo 5 for choosing an equivariant winning reply. At q = 11
-it is terminal. At q = 31 test a sound geometric continuation on the 32
-representative opponent moves of this target, and preserve the first
-uncovered orbit if the proposed rule fails. The opening certificates,
-uniform stabilizer lemma, and q = 31 representatives are in
-`../C80/report--opening-deletion.org`.
+At q = 31 the eight-point target of the order-five reply is winning for
+the next player. All 32 first-move orbits have checked strategies. At the
+earlier exceptional marked six, test the two fixed opponent moves P(0) and E
+separately. For each, seek one legal winning reply outside the forced pair,
+or certify that the opponent move admits no winning reply. This will decide
+whether breaking symmetry repairs these two moves. The full six-point value
+and uniform entry are further gates. See `../C80/report--pentad-q31.org`.
 
-go C80 cap test the q31 order-five reply on its 32 opponent orbits
+go C80 cap test asymmetric replies to the two fixed q31 opponents

@@ -1,0 +1,409 @@
+{
+  "schema": "pentad-response-proof-v1",
+  "q": 31,
+  "root_legal": 320,
+  "representatives_source_sha256": "70d259f89e212e22dff13f0fe55d6f6f8a4622b325f4834c2e5a95de24f739cd",
+  "uncompressed_sha256": "afaa661b1d41095526864bfd1ed2f5edcd4f388511ebaf75c48112e743e91504",
+  "orbits": [
+    {
+      "opponent": [
+        3,
+        5
+      ],
+      "reply": null,
+      "legal_replies": 226,
+      "root_defects": 320,
+      "proved_positions": 106197,
+      "bytes": 127515
+    },
+    {
+      "opponent": [
+        3,
+        7
+      ],
+      "reply": [
+        26,
+        5
+      ],
+      "legal_replies": 225,
+      "root_defects": 320,
+      "proved_positions": 3687,
+      "bytes": 4723
+    },
+    {
+      "opponent": [
+        3,
+        10
+      ],
+      "reply": [
+        20,
+        17
+      ],
+      "legal_replies": 217,
+      "root_defects": 320,
+      "proved_positions": 3135,
+      "bytes": 4071
+    },
+    {
+      "opponent": [
+        3,
+        11
+      ],
+      "reply": [
+        21,
+        6
+      ],
+      "legal_replies": 219,
+      "root_defects": 320,
+      "proved_positions": 3145,
+      "bytes": 4001
+    },
+    {
+      "opponent": [
+        3,
+        18
+      ],
+      "reply": [
+        20,
+        12
+      ],
+      "legal_replies": 220,
+      "root_defects": 320,
+      "proved_positions": 2852,
+      "bytes": 3624
+    },
+    {
+      "opponent": [
+        3,
+        19
+      ],
+      "reply": null,
+      "legal_replies": 224,
+      "root_defects": 320,
+      "proved_positions": 106535,
+      "bytes": 128060
+    },
+    {
+      "opponent": [
+        3,
+        20
+      ],
+      "reply": [
+        18,
+        24
+      ],
+      "legal_replies": 223,
+      "root_defects": 320,
+      "proved_positions": 3588,
+      "bytes": 4640
+    },
+    {
+      "opponent": [
+        3,
+        21
+      ],
+      "reply": [
+        21,
+        3
+      ],
+      "legal_replies": 220,
+      "root_defects": 320,
+      "proved_positions": 3143,
+      "bytes": 4055
+    },
+    {
+      "opponent": [
+        3,
+        22
+      ],
+      "reply": null,
+      "legal_replies": 222,
+      "root_defects": 320,
+      "proved_positions": 96387,
+      "bytes": 115997
+    },
+    {
+      "opponent": [
+        3,
+        23
+      ],
+      "reply": [
+        30,
+        24
+      ],
+      "legal_replies": 224,
+      "root_defects": 320,
+      "proved_positions": 3560,
+      "bytes": 4560
+    },
+    {
+      "opponent": [
+        3,
+        25
+      ],
+      "reply": null,
+      "legal_replies": 223,
+      "root_defects": 320,
+      "proved_positions": 102093,
+      "bytes": 122462
+    },
+    {
+      "opponent": [
+        3,
+        26
+      ],
+      "reply": [
+        22,
+        12
+      ],
+      "legal_replies": 222,
+      "root_defects": 320,
+      "proved_positions": 4028,
+      "bytes": 5160
+    },
+    {
+      "opponent": [
+        3,
+        27
+      ],
+      "reply": null,
+      "legal_replies": 228,
+      "root_defects": 320,
+      "proved_positions": 106173,
+      "bytes": 127402
+    },
+    {
+      "opponent": [
+        3,
+        29
+      ],
+      "reply": [
+        30,
+        6
+      ],
+      "legal_replies": 221,
+      "root_defects": 320,
+      "proved_positions": 3352,
+      "bytes": 4303
+    },
+    {
+      "opponent": [
+        3,
+        30
+      ],
+      "reply": [
+        29,
+        17
+      ],
+      "legal_replies": 220,
+      "root_defects": 320,
+      "proved_positions": 3445,
+      "bytes": 4478
+    },
+    {
+      "opponent": [
+        5,
+        11
+      ],
+      "reply": [
+        13,
+        9
+      ],
+      "legal_replies": 223,
+      "root_defects": 320,
+      "proved_positions": 3679,
+      "bytes": 4730
+    },
+    {
+      "opponent": [
+        5,
+        14
+      ],
+      "reply": null,
+      "legal_replies": 225,
+      "root_defects": 320,
+      "proved_positions": 100710,
+      "bytes": 120943
+    },
+    {
+      "opponent": [
+        5,
+        15
+      ],
+      "reply": null,
+      "legal_replies": 228,
+      "root_defects": 320,
+      "proved_positions": 113813,
+      "bytes": 136915
+    },
+    {
+      "opponent": [
+        5,
+        19
+      ],
+      "reply": null,
+      "legal_replies": 222,
+      "root_defects": 320,
+      "proved_positions": 98820,
+      "bytes": 118686
+    },
+    {
+      "opponent": [
+        5,
+        21
+      ],
+      "reply": [
+        13,
+        20
+      ],
+      "legal_replies": 218,
+      "root_defects": 320,
+      "proved_positions": 3464,
+      "bytes": 4404
+    },
+    {
+      "opponent": [
+        5,
+        22
+      ],
+      "reply": null,
+      "legal_replies": 224,
+      "root_defects": 320,
+      "proved_positions": 108280,
+      "bytes": 130503
+    },
+    {
+      "opponent": [
+        5,
+        25
+      ],
+      "reply": null,
+      "legal_replies": 227,
+      "root_defects": 320,
+      "proved_positions": 110910,
+      "bytes": 133410
+    },
+    {
+      "opponent": [
+        5,
+        26
+      ],
+      "reply": [
+        24,
+        9
+      ],
+      "legal_replies": 219,
+      "root_defects": 320,
+      "proved_positions": 3247,
+      "bytes": 4201
+    },
+    {
+      "opponent": [
+        5,
+        27
+      ],
+      "reply": [
+        30,
+        20
+      ],
+      "legal_replies": 226,
+      "root_defects": 320,
+      "proved_positions": 3471,
+      "bytes": 4462
+    },
+    {
+      "opponent": [
+        5,
+        29
+      ],
+      "reply": null,
+      "legal_replies": 227,
+      "root_defects": 320,
+      "proved_positions": 111392,
+      "bytes": 134057
+    },
+    {
+      "opponent": [
+        7,
+        13
+      ],
+      "reply": null,
+      "legal_replies": 229,
+      "root_defects": 320,
+      "proved_positions": 107446,
+      "bytes": 128955
+    },
+    {
+      "opponent": [
+        7,
+        21
+      ],
+      "reply": null,
+      "legal_replies": 226,
+      "root_defects": 320,
+      "proved_positions": 107099,
+      "bytes": 128603
+    },
+    {
+      "opponent": [
+        7,
+        23
+      ],
+      "reply": [
+        15,
+        19
+      ],
+      "legal_replies": 230,
+      "root_defects": 320,
+      "proved_positions": 3888,
+      "bytes": 5040
+    },
+    {
+      "opponent": [
+        7,
+        26
+      ],
+      "reply": [
+        9,
+        6
+      ],
+      "legal_replies": 224,
+      "root_defects": 320,
+      "proved_positions": 3620,
+      "bytes": 4645
+    },
+    {
+      "opponent": [
+        7,
+        30
+      ],
+      "reply": null,
+      "legal_replies": 226,
+      "root_defects": 320,
+      "proved_positions": 104774,
+      "bytes": 126052
+    },
+    {
+      "opponent": [
+        11,
+        15
+      ],
+      "reply": null,
+      "legal_replies": 223,
+      "root_defects": 320,
+      "proved_positions": 103173,
+      "bytes": 123973
+    },
+    {
+      "opponent": [
+        11,
+        30
+      ],
+      "reply": null,
+      "legal_replies": 225,
+      "root_defects": 320,
+      "proved_positions": 106422,
+      "bytes": 127903
+    }
+  ]
+}

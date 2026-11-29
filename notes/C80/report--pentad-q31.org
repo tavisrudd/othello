@@ -1,0 +1,161 @@
+#+title: The forced order-five reply loses at q = 31
+#+date: 2026-11-29
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a2262e-a019-728c-b9d1-14b983217aea
+:ADDED: [2026-11-29 Sun 00:21]
+:END:
+
+The exceptional eight-point position at q = 31 is N: the player to move
+wins. Exactly 160 of its 320 legal moves win. The first representative in
+the frozen orbit order, (3,5), leaves a P-position with 226 legal replies.
+All 226 hand a winning position back to the player who chose (3,5).
+
+At the preceding marked six-point position, symmetry forces the responder
+to pair two distinguished points. In either order that pair produces this
+same N-position. The forced equivariant reply therefore loses. At q = 11
+the corresponding reply wins by ending the game. The q = 31 result rules
+out a uniform winning strategy that requires this pair to work on every
+exceptional marked six. Whether the responder can win using another reply
+at q = 31, whether the exceptional six is P, and which sixth point to
+choose from the opening five are separate questions.
+
+* Exact test on all opponent moves
+:PROPERTIES:
+:ID: org:01a2262e-a019-728c-b9d1-14b8c0215691
+:ADDED: [2026-11-29 Sun 00:21]
+:END:
+
+Fix the conic P(t)=(t²,1,t), with P(∞)=(1,0,0). The selected points are
+P(∞), P(0), E=(0,0,1), and the five P(t) with t⁵=1. In the affine grid
+the latter five are (t,1/t) for t in {1,2,4,8,16}. The previous
+[[file:report--opening-deletion.org][opening report]] gives the marked-six stabilizer proof and the 32 representatives.
+Here P means the player to move loses, and N means the player to move wins.
+
+| Move from the eight-point position | Orbits | Moves | Certificate |
+|------------------------------------+--------+-------+-------------|
+| Winning, leaving P                 |     16 |   160 | Every reply gives the mover a winning continuation |
+| Losing, leaving N                  |     16 |   160 | The responder can win by strict defect deletion |
+
+Use the original rule. A defect is a move with no reply directly into
+the terminal position or a position with exactly two mutually playable
+points. All 320 moves are defects at the root. After an opponent plays
+x, search its entire legal reply set until a hereditary deletion witness
+is found or the set is exhausted. Each defect step must replace its old
+defect set by a proper subset. Such a strategy proves P by induction on
+the number of defects.
+
+For each uncovered orbit a second strategy gives the stronger result.
+Starting immediately after x, the player who just chose x can answer
+every legal counterplay and eventually move last. The separate checker
+requires the full opponent menu at every certified position. This proves
+that an unrestricted winning reply to x is impossible. Strict deletion
+therefore covers exactly the genuinely answerable moves on this root.
+
+Three rows illustrate the distinction (all coordinates are affine).
+
+| First move | On conic | Legal counters | Result |
+|------------+----------+----------------+--------|
+| (3,5)      | no       |            226 | First mover wins against every counter |
+| (3,21)     | yes      |            220 | (21,3) is a winning strict-deletion reply |
+| (5,25)     | yes      |            227 | First mover wins against every counter |
+
+* Why the 32 representatives are exact
+:PROPERTIES:
+:ID: org:01a2262e-a019-728c-b9d1-14b7ae570b16
+:ADDED: [2026-11-29 Sun 00:21]
+:END:
+
+The order-ten dihedral group acts freely on legal moves, as proved in the
+opening report. It is also the full linear projective stabilizer of this
+eight-point position. Seven selected points lie on the conic C. For a
+stabilizing projectivity g, at least six selected points belong to both C
+and gC. Five points in arc position determine a unique conic, hence gC=C.
+Then g fixes E, the sole selected point off C, and preserves the unordered
+pair of tangent contacts from E, namely P(∞) and P(0). Its parameter action
+is t ↦ at or t ↦ a/t. Preserving the remaining five conic points forces
+a⁵=1, and all ten such maps preserve the position. At the prime order 31
+there are no additional field automorphisms. A point-orbit test in the Rust
+replay verifies all 320 points occur once among the 32 orbits.
+
+* What the new complete-arc bound gives this game
+:PROPERTIES:
+:ID: org:01a22630-e66f-7102-bb1b-e962bfa368bc
+:ADDED: [2026-11-29 Sun 00:24]
+:END:
+
+Schillewaert and Verstraete's November 15 preprint proves the existence of
+complete arcs of size (1 + o(1)) √(3q log q) in the projective plane.
+These arcs are terminal game positions. A strategy targeting one such arc
+would also have to keep play inside it after every legal opponent move.
+Read in part, arXiv HTML v1, introduction, Theorem 1.9.
+[[https://arxiv.org/html/2611.20167v1#S1][Schillewaert and Verstraete, Maximal Independent Sets in Set Systems]].
+
+At this q = 31 root, at least 296 of the 320 legal first moves leave any
+single proposed terminal arc containing the eight selected points. Indeed,
+the 32 lines through a selected point give an upper bound of 33 points in
+an arc. Equality would leave no tangent at any arc point, so the lines
+through an outside point would partition 33 arc points into pairs. Thus
+the arc has at most 32 points, with at most 24 still available inside it.
+A family of completions chosen in response to play could evade this count.
+It would still need a winning continuation for every branch.
+
+* Certificate and replay
+:PROPERTIES:
+:ID: org:01a2262e-a019-728c-b9d1-14b6158b14db
+:ADDED: [2026-11-29 Sun 00:21]
+:END:
+
+The compact certificate gives one independently replayable strategy per
+orbit. A record with a reply certifies P after the first two moves, with
+strict deletion at the entry and at every internal defect exchange. A
+record with a null reply certifies P immediately after the first move,
+using arbitrary legal responses. These winning strategies cover 1,745,528
+distinct positions summed across the separately checked orbits.
+
+The C++ search compresses the residual plane to 320 points and updates
+pair compatibility when a new chord becomes occupied. The Rust checker
+uses the existing full 31 × 31 grid board and its finite-field line masks.
+It computes legality, direct endgame coverage and the defect set itself.
+Each reply to a defect is encoded by its index in the legal reply list
+ordered by the number of further legal moves, then by grid index. The
+stream visits each distinct certified position once per orbit. On covered
+orbits the checker verifies proper inclusion even on revisits. A reply
+that proves an immediate small endgame is recovered by the checker.
+The replay checks the root, the advertised node counts, every orbit and
+the end of each proof section.
+
+From the Othello root with CPython 3.13, Rust and GNU C++20 available:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/pentad_q31.py --check
+nix shell nixpkgs#python313 -c python3 notes/C80/pentad_q31.py --rebuild
+sha256sum --quiet -c notes/C80/pentad-q31.sha256
+#+end_src
+
+=--check= verifies the committed proof without repeating the search.
+=--rebuild= also regenerates the metadata and the uncompressed strategy
+bytes for comparison. =--write= verifies newly generated strategies before
+writing them. The JSON, compressed stream, input geometry, code and source
+dependencies are pinned by the checksum manifest.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2262e-a019-728c-b9d1-14b51eda99dc
+:ADDED: [2026-11-29 Sun 00:21]
+:END:
+
+- Settled in the extra-juice pass: every strict-deletion failure is an actual
+  loss for the responder. Permitting defect replacement cannot rescue any of
+  the 16 uncovered orbits.
+- Settled in the Tao pass: forgetting the conic label gives no additional
+  symmetry at the eight-point position. The two legal on-conic orbits have
+  opposite outcomes, so on-conic membership alone cannot choose a winner.
+- The 16-to-16 split is an exact count. A structural explanation for the
+  equality is still open.
+- Open: after each of the two fixed opponents at the exceptional six,
+  is there a winning reply outside the forced pair? A certified asymmetric
+  alternative would separate failure of the symmetry requirement from a
+  game-theoretically lost response at that earlier move. Neither case alone
+  decides the uniform odd-plane conjecture.
