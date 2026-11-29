@@ -22,13 +22,13 @@ results](../C80/report--field-invariants.org) prove exact move growth under
 field extension and a quadratic lower bound on the number of seven-point
 templates for this kind of projective strategy.
 
-At order 29, the player to move at the regular pentad wins by choosing
-(2,21). All 480 sevenths after that move are covered. The resulting six
-points have 60 projective symmetries. Across odd fields supporting the
-pentad, the fixed sixth leaves exactly (q−5)(q−9) replies.
-The [fixed-six report](../C1297/report--fixed-six.org) gives the proof,
-strategy and independent replay. Nine other five-arc classes remain
-for the empty order-29 game.
+The second player wins the empty PG(2,29) board. Two six-point targets
+give a winning response to every one of the 702 legal fifths from a
+frame. The [order-29 strategy](../C1298/report--empty-plane.org) covers
+all ten five-arc types and certifies 1,080 fifth–sixth pairs. At the
+regular pentad at least eleven sixths win. Its [fixed sixth](../C1297/report--fixed-six.org)
+leaves exactly (q−5)(q−9) replies across the odd fields where the
+pentad exists.
 
 ## Earlier approaches
 
@@ -190,15 +190,14 @@ results below retain their stated scopes.
 
 ## Active queue
 
-1. **C1298.** Decide the empty order-29 game using its nine remaining five-arc types.
-2. **C1296.** Verify the order-31 counterexample in Lean, starting with the
+1. **C1296.** Verify the order-31 counterexample in Lean, starting with the
    frame-to-empty implication and the strategy checker.
-3. **C82 / C520.** The original prerequisite was a sound geometric reply
+2. **C82 / C520.** The original prerequisite was a sound geometric reply
    family. The q = 31 result supplies no uniform family to count.
-4. C74 and C81 concern restricted constructions. C13 and C30 concern
+3. C74 and C81 concern restricted constructions. C13 and C30 concern
    finite proof and certificate work at other orders.
 
 The opening values at other orders and the least odd counterexample are
 separate questions.
 
-go C1298 cap decide the empty order-29 game
+go C1296 cap verify the order-31 counterexample in Lean

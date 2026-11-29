@@ -181,6 +181,5 @@ python3 analysis/projective-cap/fixed.py --order29 --check --jobs 8 --provider "
   geometric criterion for its value when replies remain is open.
 - At order 29 the 702 fifth moves from a frame give ten projective
   five-arc types. All six deletions of S yield the regular type.
-  The [[file:../C1298/index.org][empty-plane card]] owns the other nine types. One losing type
-  would prove an N empty plane. Winning sixths for all nine would
-  prove a P empty plane.
+  The subsequent [[file:../C1298/report--empty-plane.org][empty-plane strategy]] covers all ten types and proves
+  that the second player wins from the empty board.

@@ -1,0 +1,253 @@
+{
+  "q": 29,
+  "strategy_sha256": "a73a977c3df6a69ebd2adc127839316a30c03f0b48c410dd5c40d8c1ebf33471",
+  "targets": [
+    {
+      "finite_cells": [
+        0,
+        30,
+        310,
+        82
+      ],
+      "seventh_orbits": 490,
+      "legal_sevenths": 490,
+      "stored_tenths": 129624,
+      "checked_tenths": 129624,
+      "largest_residual": 114
+    },
+    {
+      "finite_cells": [
+        0,
+        30,
+        646,
+        142
+      ],
+      "seventh_orbits": 244,
+      "legal_sevenths": 488,
+      "stored_tenths": 64355,
+      "checked_tenths": 128710,
+      "largest_residual": 111
+    }
+  ],
+  "golden_pentad_new_sixths": [
+    [
+      4,
+      24
+    ],
+    [
+      5,
+      20
+    ],
+    [
+      11,
+      28
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      19,
+      3
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      25,
+      19
+    ]
+  ],
+  "legal_fifths": 702,
+  "five_types": [
+    {
+      "homogeneous_fifth": [
+        1,
+        2,
+        3
+      ],
+      "affine_index": 310,
+      "frame_fifths": 60,
+      "targets": [
+        0
+      ],
+      "certified_sixths_per_fifth": 2,
+      "canonical_winning_sixths": [
+        82,
+        202
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        2,
+        5
+      ],
+      "affine_index": 186,
+      "frame_fifths": 120,
+      "targets": [
+        0
+      ],
+      "certified_sixths_per_fifth": 1,
+      "canonical_winning_sixths": [
+        395
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        2,
+        6
+      ],
+      "affine_index": 155,
+      "frame_fifths": 120,
+      "targets": [
+        0
+      ],
+      "certified_sixths_per_fifth": 1,
+      "canonical_winning_sixths": [
+        618
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        2,
+        13
+      ],
+      "affine_index": 279,
+      "frame_fifths": 30,
+      "targets": [
+        0
+      ],
+      "certified_sixths_per_fifth": 4,
+      "canonical_winning_sixths": [
+        170,
+        392,
+        586,
+        595
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        3,
+        4
+      ],
+      "affine_index": 646,
+      "frame_fifths": 60,
+      "targets": [
+        1
+      ],
+      "certified_sixths_per_fifth": 1,
+      "canonical_winning_sixths": [
+        142
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        3,
+        7
+      ],
+      "affine_index": 742,
+      "frame_fifths": 120,
+      "targets": [
+        0
+      ],
+      "certified_sixths_per_fifth": 1,
+      "canonical_winning_sixths": [
+        276
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        3,
+        11
+      ],
+      "affine_index": 256,
+      "frame_fifths": 60,
+      "targets": [
+        1
+      ],
+      "certified_sixths_per_fifth": 2,
+      "canonical_winning_sixths": [
+        182,
+        364
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        3,
+        13
+      ],
+      "affine_index": 288,
+      "frame_fifths": 60,
+      "targets": [
+        1
+      ],
+      "certified_sixths_per_fifth": 2,
+      "canonical_winning_sixths": [
+        258,
+        293
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        4,
+        9
+      ],
+      "affine_index": 400,
+      "frame_fifths": 60,
+      "targets": [
+        1
+      ],
+      "certified_sixths_per_fifth": 1,
+      "canonical_winning_sixths": [
+        700
+      ]
+    },
+    {
+      "homogeneous_fifth": [
+        1,
+        5,
+        6
+      ],
+      "affine_index": 170,
+      "frame_fifths": 12,
+      "targets": [
+        0
+      ],
+      "certified_sixths_per_fifth": 10,
+      "canonical_winning_sixths": [
+        78,
+        218,
+        236,
+        279,
+        318,
+        369,
+        458,
+        496,
+        776,
+        796
+      ]
+    }
+  ],
+  "fifth_sixth_pairs": 1080
+}

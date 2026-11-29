@@ -1,0 +1,166 @@
+#+title: The second player wins the empty projective cap game at order 29
+#+date: 2026-11-29
+
+* The opening strategy
+:PROPERTIES:
+:ID: org:01a22831-58a9-7279-8e46-833f7ea7ef65
+:ADDED: [2026-11-29 Sun 09:44]
+:END:
+
+The second player wins unrestricted normal play in PG(2,29). After any
+four legal moves, every one of the 702 legal fifth moves has a sixth
+that reaches a losing six-point position. Two projective types of sixes
+give the entire strategy. The independent full-board checker verifies
+every seventh move from both positions to terminal play. At the
+[[file:../C80/report--unrestricted-counterexample.org][neighboring order 31]] the first player wins.
+
+Four points with no collinear triple form a projective frame. In play
+order, map them to the two coordinate points at infinity, (0,0) and
+(1,1). A finite cell (x,y) has index 29x+y. For the second player's
+sixth, choose a completion projectively equivalent to one of these
+targets. Their first four entries are the common frame.
+
+| Target | Additional affine points | Five-arc types covered | Legal sevenths | Seventh orbits | Checked tenth positions |
+|--------+--------------------------+------------------------+----------------+----------------+-------------------------|
+| A      | (10,20), (2,24)          |                      6 |            490 |            490 |                 129,624 |
+| B      | (22,8), (4,26)           |                      4 |            488 |            244 |                 128,710 |
+
+To see how the strategy handles the opponent's choices, take an ordered
+four-point frame inside either six and map it to the standard frame.
+Either remaining point can be the first player's fifth. The other is
+then a winning sixth for the second player. All 702 legal fifths appear.
+The [[file:frame.g][GAP program]] lists the resulting 1,080 distinct triples as fifth index,
+sixth index and target number (0 for A, 1 for B). Independent arithmetic
+in Python agrees on every triple. For example, fifth (10,20) admits
+sixth (2,24). If the original frame differs from the standard one, map
+both points back by the inverse projectivity.
+
+A terminal position loses for the player to move. From each target the
+second player can answer every seventh with an eighth and each
+subsequent ninth with a tenth that leaves a losing position. Thus each
+target is losing for the first player. Every fifth admits a winning
+sixth, so the four-point position is losing for the player to move.
+All ordered legal openings of length at most four are projectively
+equivalent at their respective lengths. Four alternating turns carry
+the four-point value to the empty board. The resulting values at
+depths zero through five are P, N, P, N, P, N.
+
+* Ten opening types and the number of certified responses
+:PROPERTIES:
+:ID: org:01a22831-58a9-7279-8e46-833e37104014
+:ADDED: [2026-11-29 Sun 09:44]
+:END:
+
+Write the normalized fifth as the homogeneous point (1,y,z). The
+numbers 0, 1, y and z must be distinct. The representative below is
+the least homogeneous fifth over all ordered frames in the five-arc.
+The fourth column counts the distinct sixths supplied by these two
+targets for each individual fifth. Additional sixths can also win.
+
+| (y,z)  | Fifth moves from the frame | Target | Winning sixths per fifth |
+|--------+----------------------------+--------+--------------------------|
+| (2,3)  |                         60 | A      |                        2 |
+| (2,5)  |                        120 | A      |                        1 |
+| (2,6)  |                        120 | A      |                        1 |
+| (2,13) |                         30 | A      |                        4 |
+| (3,4)  |                         60 | B      |                        1 |
+| (3,7)  |                        120 | A      |                        1 |
+| (3,11) |                         60 | B      |                        2 |
+| (3,13) |                         60 | B      |                        2 |
+| (4,9)  |                         60 | B      |                        1 |
+| (5,6)  |                         12 | A      |                       10 |
+
+For the regular pentad the ten sixths supplied by A supplement the
+[[file:../C1297/report--fixed-six.org][fixed winning sixth (2,21)]]. There are therefore at least eleven
+winning moves for the second player at that pentad. For example, (4,24)
+is a newly certified winning sixth in the same golden-ratio chart as
+(2,21). The ten additional moves form a single orbit under the pentad
+stabilizer. That group has order ten and acts freely on these moves,
+since fixing one would stabilize an image of A, whose stabilizer is trivial. The [[file:result.json][result file]] gives all ten in that chart and the winning
+sixth indices for each representative in the standard frame.
+
+* Two targets are optimal, and a bound extends across fields
+:PROPERTIES:
+:ID: org:01a22831-58a9-7279-8e46-833dd4f7165d
+:ADDED: [2026-11-29 Sun 09:44]
+:END:
+
+A single six-arc has only six five-point subsets, so its projective
+images can cover at most six projective five-arc types. The ten types
+at order 29 therefore require at least two targets for a strategy of
+this form. Here two suffice.
+
+Over any finite field of order q ≥ 5, a standard four-frame has
+(q−2)(q−3) possible fifths, by the same (1,y,z) coordinates. A single
+five-arc has 120 ordered four-point frames and contributes at most 120
+distinct fifths. If there are F projective five-arc types, any proof
+covering every fifth by projective images of losing six-arcs needs at
+least ceiling(F/6) distinct six-arc types, hence at least
+
+  ceiling((q−2)(q−3)/720).
+
+More precisely, a six-arc with projective linear stabilizer of order h
+supplies exactly 720/h distinct ordered (fifth,sixth) pairs from a
+standard frame. Each ordering of the six points assigns the first four
+to the frame and designates the last two as the remaining moves. Two
+orderings give the same pair exactly when a stabilizer element carries
+one to the other. Thus even a family with overlaps must satisfy
+sum(720/h) ≥ (q−2)(q−3) to cover the frame. At order 29 the two
+stabilizers have orders one and two. The targets supply 720 and 360
+pairs respectively. This lower bound applies to strategies using
+projective images of fixed six-point targets whenever the second
+player can force a win by this route.
+
+* Independent checks and reproduction
+:PROPERTIES:
+:ID: org:01a22831-58a9-7279-8e46-833c9ca879ea
+:ADDED: [2026-11-29 Sun 09:44]
+:END:
+
+The [[file:strategy.json.xz][compressed certificate]] specifies the seventh representative, the
+winning eighth, and one winning tenth for each ninth in ascending
+affine index order. The generator uses native C++ sparse line search.
+The Rust verifier builds the full affine grid with the two points at
+infinity selected. After transport it checks the whole menu of 978
+seventh moves and all 258,334 ten-point continuations with multiplicity.
+The largest remaining menu contains 114 cells. The verifier computes
+ordinary minimax on that menu, maintaining forbidden pairs and
+collinear triples. It checks both the coverage of opponent moves and
+the losing value left by each recorded tenth. The native Ergodis
+model imports those checked tenth values and verifies the normal-play
+inferences for both targets, every fifth class and the empty board.
+
+Run in the Othello root. The checked tools were Python 3.14, GNU C++ 15.2,
+Rust 1.95 and GAP 4.15. No random seed or search limit enters the proof.
+
+#+begin_src sh
+python3 notes/C1298/solve.py --rebuild --jobs 12
+gap -A -q -b notes/C1298/frame.g | python3 notes/C1298/solve.py --check-frame
+sha256sum --quiet -c notes/C1298/SHA256SUMS
+#+end_src
+
+Use =--check= to replay the tracked strategy directly. The checksum
+manifest gives byte counts and hashes for the strategy, result, search
+and verifier dependencies. To replay the independent normal-play
+inference in the private Ergodis checkout, run
+
+#+begin_src sh
+python3 analysis/projective-cap/fixed.py --empty29 --check --jobs 8 --provider "$HOME/.cache/ergodis/target/ergodis/release/libergodis_datalog_module.so"
+#+end_src
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22831-58a9-7279-8e46-833b42370104
+:ADDED: [2026-11-29 Sun 09:44]
+:END:
+
+- Two projective six-point types suffice, meeting the lower bound at
+  order 29. All ten fifth types now have verified winning responses.
+- The original fixed sixth at the regular pentad is one of at least
+  eleven winning sixths. The exact total remains open. Determining it
+  requires classifying the remaining legal sixths at that pentad.
+- The second player wins at 29 and the first player wins at 31. The
+  opening certificates explain how to win at both orders. A criterion
+  predicting the outcome across fields, and the least odd order with
+  a first-player win, remain open. [[file:../C1296/index.org][C1296]] owns the Lean verification
+  of the order-31 counterexample.

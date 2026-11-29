@@ -29,11 +29,10 @@ mod verify {
 
     include!("../C80/mixed_check.rs");
 
-    pub fn run(path: &str, jobs: usize) {
+    pub fn run(path: &str, jobs: usize, seed: [u16; 4]) {
         assert!(jobs > 0);
         let board = Board::new(29);
-        // The three finite conic points have parameters 1, 6 and 7.
-        let cells = vec![30, 179, 228];
+        let cells = seed[..3].to_vec();
         assert!(is_legal_position(&board, &cells));
         let (chosen, forbidden) = masks_of(&board, &cells);
         let five = Position {
@@ -42,9 +41,11 @@ mod verify {
             forbidden,
         };
         assert_eq!(five.moves(&board).len(), 601);
-        let six = five.play(&board, 79);
+        let six = five.play(&board, seed[3]);
         let menu = six.moves(&board);
-        assert_eq!(menu.len(), 480);
+        if seed == [30, 179, 228, 79] {
+            assert_eq!(menu.len(), 480);
+        }
         let bytes = std::fs::read(path).unwrap();
         assert_eq!(bytes.len() % 2, 0);
         let mut words = bytes
@@ -105,5 +106,13 @@ fn main() {
     let mut args = std::env::args().skip(1);
     let path = args.next().expect("expanded strategy file");
     let jobs = args.next().expect("number of workers").parse().unwrap();
-    verify::run(&path, jobs);
+    let cells: Vec<u16> = args
+        .map(|s| s.parse().expect("affine cell index"))
+        .collect();
+    let seed = if cells.is_empty() {
+        [30, 179, 228, 79]
+    } else {
+        cells.try_into().expect("four finite cells of the six-arc")
+    };
+    verify::run(&path, jobs, seed);
 }
