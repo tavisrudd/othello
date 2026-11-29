@@ -7,6 +7,7 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-29 Sun 01:59] [[file:../C80/index.org][C80]] — The first player wins PG(2,31). All 703 sixth moves at a regular pentad have independently checked winning replies.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cap

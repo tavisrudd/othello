@@ -12,12 +12,17 @@ one P-valued sixth point.
 
 ## Current state
 
-The regular pentad at q = 31 refutes the stronger on-conic escape statement.
-All 27 on-conic sixths give the opponent a win. One seven-point certificate
-covers the last three orbits, and a full projective transport audit leaves
-79 off-conic orbits open at this pentad. A single P-valued off-conic
-sixth preserves unrestricted escape here. If all 79 give the next player
-a win, the empty plane is N. See `../C80/report--on-conic-counterexample.org`.
+C80 settled the universal conjecture negatively. The first player wins
+on the empty PG(2,31) board by completing a regular pentad on move five.
+Its 703 legal sixth moves all have a winning seventh. The independent
+Rust replay checks all 8,120 eighth orbits across 23 seven-point targets.
+The [counterexample report](../C80/report--unrestricted-counterexample.org)
+contains the finite proof and exact replay commands. The [field-transfer
+results](../C80/report--field-invariants.org) prove exact move growth under
+field extension and a quadratic lower bound on the number of seven-point
+templates for this kind of projective strategy.
+
+## Earlier approaches
 
 The fixed-depth and local one-label routes are closed. Total
 capacity-two overload `Ω` is the exact well-founded absorption
@@ -59,10 +64,10 @@ diagnostic only: the projective charge-transport soundness lemma and full
 q11/q13 corpus gate remain open.  Report:
 `../2026-08-30-c80-ancestral-secant-hall-probe.md`.
 
-## Active frontier — C80
+## Former uniform strategy
 
-Decide unrestricted escape for the q = 31 pentad. The positive-overload
-and rematching work below remains relevant to proving continuations.
+The positive-overload and rematching questions below apply to restricted
+continuations. The regular pentad precludes universal entry.
 
 The November 28 continuation refutes injective unchanged winning-response
 inheritance: a certified q = 13 exchange has two new defects sharing only one
@@ -98,7 +103,7 @@ does C82 receive a sound geometric reply family to count.
 
 ## Acceptance gate
 
-C80 advances only with one of:
+Before the counterexample, this strategy had three possible milestones.
 
 - a field-uniform Hall/rematching theorem plus strict-support descent;
 - an explicit support-deficit counterexample;
@@ -138,8 +143,8 @@ or a fixed-depth shell does not pass.
 
 ## Trust and scope
 
-The uniform odd-plane theorem is open. Finite computations certify
-only their named fields and domains.
+The universal odd-plane claim has a finite counterexample. The positive
+results below retain their stated scopes.
 
 | order/family | current trust |
 | --- | --- |
@@ -149,7 +154,8 @@ only their named fields and domains.
 | `q=3,9,17,19` planes | computed P |
 | q23 on-conic escape layer | complete bucket census plus rules-only DAG check |
 | q25 on-conic escape layer | complete all-P bucket census |
-| all odd planes | conjectural; C80 open |
+| q = 31 plane | first-player win, independently replayed finite strategy |
+| all odd planes are P | false by q = 31 |
 
 ## Current files
 
@@ -176,25 +182,14 @@ only their named fields and domains.
 
 ## Active queue
 
-1. **C80.** Decide unrestricted escape at the regular q = 31 pentad.
-   A continuation proof via global rematching remains open.
-2. **C82 / C520 — gated.** Count C80's projected geometric reply
-   family only after C80 supplies one.
-3. **C81.** Characteristic-5/7 Frobenius/subfield gate.
-4. **C13.** q9 finite proof/certificate work.
-5. **C30 engineering tail.** q17/q19 Lean certificate assembly;
-   expensive launch remains separately gated.
+1. **C1296.** Verify the order-31 counterexample in Lean, starting with the
+   frame-to-empty implication and the strategy checker.
+2. **C82 / C520.** The original prerequisite was a sound geometric reply
+   family. The q = 31 result supplies no uniform family to count.
+3. C74 and C81 concern restricted constructions. C13 and C30 concern
+   finite proof and certificate work at other orders.
 
-Base-case and paper-packaging tasks do not advance the uniform crown.
-Use the live queue for exact task allocation and the lookup companion
-for closed C-item provenance.
+The opening values at other orders and the least odd counterexample are
+separate questions.
 
-## Next action
-
-Test the remaining off-conic sixths at the regular q = 31 pentad. The
-certificate lists one representative per orbit, with the 25 size-five
-orbits first. Stop positively on an independently proved P-valued sixth.
-A negative verdict requires a checked winning opponent move for every
-remaining orbit. See `../C80/report--on-conic-counterexample.org`.
-
-go C80 cap test off-conic escape at the q31 regular pentad
+go C1296 cap verify the order-31 counterexample in Lean

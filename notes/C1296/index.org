@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1296
+:LANE:     cap
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Independent proof-assistant follow-up to the fully replayed C80 counterexample in PG(2,31)
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a22683-a1d1-719c-8d75-3d35c73aa83e
+:ADDED: [2026-11-29 Sun 01:54]
+:END:
+#+title: C1296 — Verify the order-31 cap counterexample in Lean
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22683-a1d1-719c-8d75-3d34912e7aae
+:ADDED: [2026-11-29 Sun 01:54]
+:END:
+
+The [[file:../C80/report--unrestricted-counterexample.org][order-31 counterexample]] has a complete native strategy replay. The
+remaining goal is a theorem in the cap game formalization for the empty
+PG(2,31) board. The original computation is local to C80.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22683-a1d1-719c-8d75-3d33f5453224
+:ADDED: [2026-11-29 Sun 01:54]
+:END:
+
+Use the cap formalization named in the lane handoff and this card for
+its certificate bridge. Close on a checked theorem for the empty plane
+and a description of the trusted computation used to discharge the finite
+boundary. A conditional theorem for the opening reduction is an
+intermediate result.
+
+* TODO Verify the order-31 cap counterexample in Lean
+:PROPERTIES:
+:ID: org:01a22683-a1d0-7173-bd5b-c91dfde823e1
+:ADDED: [2026-11-29 Sun 01:54]
+:END:
+
+Prove the implication from a losing five-arc to the winning empty plane.
+Connect the independent geometric certificate to the game recurrence.
+Check a nontrivial eleven-point continuation and then the complete
+strategy, with a reproducible build and replay.

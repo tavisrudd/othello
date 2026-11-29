@@ -1,0 +1,176 @@
+#+title: What transfers between field orders in the projective cap game
+#+date: 2026-11-29
+
+* Incidence transfers. The regular pentad's outcome changes.
+:PROPERTIES:
+:ID: org:01a22687-9fb9-70b0-89c1-2703919ef3f7
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+The same regular five-point configuration gives the player to move a win
+at order 11 and a loss at order 31. Both orders are 11 modulo 20. At both
+orders ten of the fifteen intersections of disjoint pentad chords are
+exterior to the conic. These data do not determine the winner. The
+order-11 conclusion follows from the established losing empty plane and
+the frame reduction below. The [[file:report--unrestricted-counterexample.org][order-31 result]] has a complete strategy.
+
+* An exact field-extension law for every fixed arc
+:PROPERTIES:
+:ID: org:01a22687-9fb9-70b0-89c1-2702a6d60b67
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+Embed PG(2,q) in PG(2,Q), where Q is a power of q. Fix a k-point arc A
+over the smaller field and let Lₛ(A) count its legal moves at order s.
+Then
+
+  L_Q(A) − L_q(A) = (Q − q)(Q + q + 1 − binomial(k,2)).
+
+There are (Q − q)(Q + q + 1) new plane points. A has binomial(k,2)
+distinct secants. Each gains exactly Q − q points. Two old secants
+intersect over the base field, so no newly excluded point is counted
+twice. The legality of every old move is unchanged.
+
+Every arc gains moves in a proper extension, even if it was terminal at
+the original order. The lines through any selected point give k ≤ q + 2,
+and binomial(q + 2,2) < q² + q + 1 ≤ Q + q + 1. For instance, the
+order-31 pentad acquires exactly 914,190 new sixth moves over F₉₆₁.
+An old strategy needs answers on those new branches. Its terminal leaves
+also acquire moves. This is the line-arrangement counting principle in
+a form that only needs incidence in two projective planes.
+[[https://arxiv.org/abs/math/9612217][Björner and Ekedahl, finite-field subspace arrangements]].
+
+* A fixed number of seven-point templates cannot suffice for unbounded q
+:PROPERTIES:
+:ID: org:01a22687-9fb9-70b0-89c1-27010eecfb2b
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+Every five-arc B has ten secants. Their incidences overcount the five
+selected points by 15 and the intersections of disjoint chord pairs by
+15. Each such exterior-to-the-arc intersection is on exactly two
+secants, since three disjoint chords would require six endpoints.
+Consequently B has q² − 9q + 21 legal sixths. For odd q its unique
+conic contributes q − 4, leaving exactly (q − 5)² off the conic.
+Here and below the conic has q + 1 rational points.
+[[https://magma.maths.usyd.edu.au/magma/handbook/text/1841][Magma handbook on five-arcs and classical conics]].
+
+Let h be the order of the projective linear stabilizer of B. A fixed
+seven-point target K contains at most 21 five-subsets. Each five-subset
+equivalent to B admits exactly h projectivities onto B, and either of
+the two remaining images could be the sixth. Thus a single target covers
+at most 42h legal sixths. Any proof covering this entire menu by
+projective images of losing seven-point targets needs at least
+
+  ceiling((q² − 9q + 21)/(42h))
+
+distinct target classes. Four ordered frame images determine a
+projectivity, so the stabilizer acts faithfully on B and h ≤ 120.
+The lower bound grows quadratically with q. The 23-target proof at
+order 31 demonstrates the method at one order. A uniform construction
+along this route must describe a growing family of targets. The bound
+concerns transport by PGL(3,q).
+
+* The regular family and its arithmetic
+:PROPERTIES:
+:ID: org:01a22687-9fb8-7488-821a-b8570ad1d2e2
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+Over any odd field containing a root λ of λ² = λ + 1, take the conic
+parameters S = {∞,0,1,λ,λ²}. The fractional linear map
+t ↦ λ²/(λ² − t) cycles through them in that order. This gives a
+rational model also when the fifth roots of unity lie outside the
+field. At q = 29 take λ = 6, so S = {∞,0,1,6,7}.
+
+For a primitive fifth root z, the transformation taking 1,z,z² to
+∞,0,1 sends z³ to λ = (z+1)²/(z²+z+1) and z⁴ to λ². Indeed
+u = z+1/z satisfies u²+u=1 and λ=(u+2)/(u+1)=1+u. Conjugating
+multiplication by z gives the displayed cycle. This identifies the
+model with the split regular pentads used at orders 11 and 31.
+
+For an off-conic point (X,Y,Z), the discriminant Z²−XY determines its
+tangent type. A nonzero square gives two tangents (exterior), and a
+nonsquare gives no tangent (interior). This follows by solving
+X − 2tZ + t²Y = 0 for the parameter of a tangent, including t = ∞.
+There are q(q+1)/2 exterior points, one per pair of tangents, and
+q(q−1)/2 interior points. Each secant has (q−1)/2 of each type.
+For the secant between 0 and ∞ this follows by varying X/Y over the
+nonzero field elements, and conic projectivities act transitively on
+secants.
+
+Let e count the exterior intersections of disjoint chords of S. For
+the quadruple ∞,0,1,λ the three discriminants are λ, 1−λ and
+λ(λ−1)=1, up to square factors. The order-five automorphism cycles
+the five quadruples of S. Thus e equals five times the number of
+squares in that list, counted with multiplicity. Adding back the
+doubly counted chord intersections gives the numbers of legal sixths
+
+  exterior = q(q+1)/2 − 5(q−1) + e,
+  interior = q(q−1)/2 − 5(q−1) + 15 − e.
+
+In particular 1−λ = −1/λ. When q is 3 modulo 4, exactly two of
+the three discriminants are squares, so e = 10. When q is 1 modulo 4,
+e is 15 if λ is a square and 5 otherwise. This predicts geometry at
+the next test field without an outcome oracle.
+
+| q | On conic | Exterior | Interior | Regular pentad value |
+|---+----------+----------+----------+----------------------|
+| 11 | 7 | 26 | 10 | N |
+| 29 | 25 | 310 | 266 | Open in this audit |
+| 31 | 27 | 356 | 320 | P |
+
+The [[file:field_counts.g][GAP check]] enumerates legal affine cells and counts actual incident
+tangents for both roots when distinct. The [[file:field-counts.txt][counts at fourteen orders]]
+include nonprime orders and run through 121. From the Othello root:
+
+#+begin_src sh
+gap -A -q -b notes/C80/field_counts.g | diff - notes/C80/field-counts.txt
+sha256sum --quiet -c notes/C80/field-counts.sha256
+#+end_src
+
+* Two game statements valid in every odd field
+:PROPERTIES:
+:ID: org:01a22687-9fb8-7488-821a-b85681f04ab6
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+For q ≥ 5, the empty plane is N if and only if some five-arc is P.
+Every legal four-set is a projective frame, and all ordered frames are
+equivalent. From a frame a player can choose any five-arc type. The
+first four plies have a single position type at each depth, so four
+steps preserve the outcome. Equivalently, an N empty plane needs one
+five-arc for which every legal sixth has a P seventh.
+
+At the other end, if k > (q+3)/2 selected points lie on one nonsingular
+conic and these are the entire position, its value is P precisely when
+k is even. An off-conic point pairs conic points on its secants, with at
+most two singleton tangent contacts. A set avoiding every complete pair
+has at most (q+3)/2 points. Above the threshold every off-conic move is
+blocked forever, leaving q+1−k freely playable conic points. The
+threshold for excluding all off-conic moves is sharp. For an exterior
+point take both tangent contacts and one point from each of its
+(q−1)/2 secant pairs.
+
+For mixed positions the entire continuation game is determined by the
+legal points, the forbidden pairs whose chord meets the selected arc,
+and the forbidden collinear triples among the legal points. This follows
+because every illegal extension contains a collinear triple. An
+isomorphism of these incidence structures preserves game value over
+any fields. Opening move counts alone discard the continuation data.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22687-9fb8-7488-821a-b85532be498d
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+- The two outcomes at 11 and 31 separate the regular pentad's value
+  from its order-five symmetry, the residue modulo 20 and its diagonal
+  tangent-type count.
+- The extension law measures the exact number of new opponent options.
+  The target-class lower bound explains why a bounded list of seven-point
+  templates cannot settle unbounded orders by the same coverage argument.
+- The golden-ratio pentad at 29 is a concrete nonsplit test. The counts
+  above establish its complete sixth menu. Its unrestricted value and
+  an arithmetic law predicting the winner across fields remain open.

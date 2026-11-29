@@ -22,16 +22,22 @@ The cross-project
 [`2026-07-26 results summary snapshot`](2026-07-26-results-summary-snapshot.md)
 is an input bank, not C80 status authority.
 
-## Opening counterexample
+## Universal odd-plane conjecture settled negatively
 
-Uniform on-conic escape is **SETTLED NEGATIVE**. At the regular pentad in
-PG(2,31), all 27 on-conic sixths let the opponent win. The last three
-orbit representatives reach one common seven-point P-position. Its 454
-legal moves are independently checked (**FINITE-CERTIFIED**). The 665
-off-conic moves still unaccounted for form 79 orbits. One P-valued sixth
-would rescue unrestricted escape at this pentad. N at all 79 would make
-the pentad P and the empty plane N. See
-`notes/C80/report--on-conic-counterexample.org`.
+The empty plane PG(2,31) is **FINITE-CERTIFIED N**. The universal P claim
+is **SETTLED NEGATIVE**. The first four moves form a projective frame.
+Twelve of its 812 possible fifths complete the same regular pentad up to
+projectivity. All 703 sixths there have a winning seventh, through 23
+seven-point targets. The compact strategy and independent terminal replay
+are in [the counterexample report](C80/report--unrestricted-counterexample.org).
+
+For an arc carried into a larger field the exact new move count is known.
+Transport by a fixed number of seven-point projective classes cannot
+cover unbounded orders. [Uniform statements and proofs](C80/report--field-invariants.org).
+
+The earlier [on-conic result](C80/report--on-conic-counterexample.org)
+settled a restriction of the same opening. The remaining results below
+retain their stated finite or conditional scope.
 
 ## What works
 
@@ -125,7 +131,7 @@ See `notes/C80/report--fixed-q31.org`.
 
 These results provide a sound boundary, a well-founded rank, and an exact
 continuation object. They do **not** yet provide the uniform
-`for every opponent, choose a sound lower-rank reply` theorem needed by C80.
+`for every opponent, choose a sound lower-rank reply` theorem pursued in the earlier continuation strategy.
 
 ## What has been proved to fail
 
@@ -168,11 +174,11 @@ is impossible.
 | Global ancestral-label rematching survivor | The q23 corpus has finite one-to-one causal drops, but q11 disproves per-causal-move exchange nonpacking: one labelled reply creates two uncompensated defects. In that witness seven old labels disappear while only two new defects arise, so global cardinality surplus survives the local branching. | Define a projectively natural consumed-label/new-defect incidence relation and prove a Hall-type rematching with strict support descent, or extract the first support-deficit set. Then prove opponent-complete entry without an explicit growing label table. |
 | C82 abundance | No counting problem is released yet. | First obtain C80's sound opponent-complete geometric fibres; only then count projected replies. |
 
-## Current frontier
+## Earlier continuation question
 
-The first opening test is unrestricted escape at the q = 31 regular pentad.
-Its 79 remaining off-conic orbits are listed in the new certificate. The
-continuation work below addresses how a winning candidate might be proved.
+The order-31 calculation closes the universal opening question. Hall
+rematching can still describe restricted continuations, but a strategy
+from the regular pentad would need a losing sixth to enter. None exists.
 
 The former live C80 statement,
 
@@ -188,7 +194,7 @@ is settled negatively by the q11 witness
 Here `Def(A+o)=empty` but `Def(A+o+h)={(0,5),(6,5)}`. The causal
 move is itself a shared old certificate reply for both fibres, so
 the previous secant-carrier alternatives were incomplete and a single
-causal label necessarily branches. The continuation statement is:
+causal label necessarily branches. The resulting restricted continuation question was:
 
 ```text
 Define the global consumed-ancestral-label/new-defect incidence relation.
@@ -207,4 +213,4 @@ Update this file whenever a C80 experiment changes a label, closes an open
 row, or introduces a genuinely new live route. Detailed reports should link
 back here; the program handoff should carry only a concise delta and a link.
 
-go C80 cap find a defect response that stays above the overload boundary
+go C1296 cap verify the order-31 counterexample in Lean

@@ -182,13 +182,17 @@ mod grid {
         assert!(checker.stream.is_empty());
     }
 
-    pub fn verify_conic(args: &[String], menu_only: bool) {
+    pub fn verify_seven(args: &[String], menu_only: bool, affine_cells: bool) {
         assert_eq!(args.len(), if menu_only { 5 } else { 12 });
         let board = Board::new(31);
         let cells = args[..5]
             .iter()
             .map(|s| {
                 let t: u16 = s.parse().unwrap();
+                if affine_cells {
+                    assert!(t < 31 * 31);
+                    return t;
+                }
                 assert!((1..31).contains(&t));
                 31 * t + (1..31).find(|u| t * u % 31 == 1).unwrap()
             })
@@ -219,6 +223,8 @@ mod grid {
             &args[11],
         );
     }
+
+    include!("mixed_check.rs");
 
     pub fn verify(dir: &std::path::Path) {
         let board = Board::new(31);
@@ -301,12 +307,15 @@ mod grid {
 
 fn main() {
     let directory = std::env::args().nth(1).expect("proof directory");
-    if directory == "--asymmetric" {
+    if directory == "--compact-batch" {
+        grid::verify_compact(&std::env::args().skip(2).collect::<Vec<_>>());
+    } else if directory == "--asymmetric" {
         grid::verify_asymmetric(&std::env::args().skip(2).collect::<Vec<_>>());
-    } else if directory == "--conic" || directory == "--conic-menu" {
-        grid::verify_conic(
+    } else if ["--conic", "--conic-menu", "--mixed", "--mixed-menu"].contains(&directory.as_str()) {
+        grid::verify_seven(
             &std::env::args().skip(2).collect::<Vec<_>>(),
-            directory == "--conic-menu",
+            directory.ends_with("-menu"),
+            directory.starts_with("--mixed"),
         );
     } else {
         grid::verify(std::path::Path::new(&directory));

@@ -2,12 +2,18 @@
 :PROPERTIES:
 :CARD_ID: C80
 :LANE: cap
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-39f9-73ad-b1f9-97a0e52871ae
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-11-29 Sun 01:59]
+  Note: The first player wins PG(2,31). All 703 sixth moves at a regular pentad have independently checked winning replies.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 #+title: C80 — Uniform odd-plane losing-position theorem
 #+date: 2026-11-26
@@ -21,15 +27,18 @@
 
 Legacy queue status at cutover: =[ACTIVE; HIGHEST-EV SPINE; next step = prove global consumed-label Hall surplus and strict support descent, or extract the first support-deficit set]=
 
-The regular pentad at q = 31 refutes universal on-conic escape. All 27
-on-conic sixths lose for their chooser; the unrestricted test at this pentad
-has 79 off-conic orbits left. [[file:report--on-conic-counterexample.org][Opening counterexample and remaining moves]].
+The empty plane PG(2,31) is winning for the first player. This settles
+the universal odd-plane conjecture negatively. After any first four
+moves the first player can complete a regular pentad. All 703 legal
+sixths then give the first player a winning seventh.
+[[file:report--unrestricted-counterexample.org][The opening proof, full strategy and independent replay]].
 
-The continuation target is a projectively natural injection from all complete-exchange
-defect births into distinct consumed ancestral labels, with hereditary support
-descent and opponent-complete entry. The local causal-label route is refuted
-at q = 11; C82 remains gated. Historical evidence and rejected routes are in
-=notes/2026-07-25-c80-status-ledger.md=.
+The [[file:report--field-invariants.org][field-transfer results]] give the exact growth of the legal menu and
+a quadratic lower bound for proofs by seven-point target classes.
+
+The older Hall and defect-transport work concerns restricted positions.
+C82 has no field-uniform winning-reply family to count. Its separate
+hypothesis stays gated. The [[file:../2026-07-25-c80-status-ledger.md][status ledger]] records the earlier results.
 
 - Lane handoff: [[file:../handoffs/2026-07-06-projective-cap-game-handoff.md][2026-07-06-projective-cap-game-handoff.md]]
 - Frozen queue snapshot: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]]
@@ -62,11 +71,27 @@ old response to change along a line through the same ancestral carrier.
 Both endpoint continuations must satisfy explicit incidence guards; the
 collinearity condition alone is not a preservation theorem.
 
-* STARTED Uniform odd-plane losing-position theorem
+The unrestricted opening test at the regular pentad in PG(2,31) stops
+positively on one independently certified losing six. To rule out escape,
+it must exhibit a winning seventh after every one of the 703 legal sixths
+and verify all subsequent opponent alternatives. Either verdict must
+distinguish the pentad value from its consequence for the empty plane.
+
+* DONE Uniform odd-plane losing-position theorem
 :PROPERTIES:
 :ID: org:01a21a11-39f9-73ad-b1f9-979d3a070f23
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-11-29 Sun 01:59] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+The 23 losing seven-point targets cover every legal sixth. The independent
+checker solves each recorded eleven-point continuation to terminal play.
+[[file:report--unrestricted-counterexample.org][Full-plane counterexample]]. The earlier steps below establish restricted
+results that led to this test.
 
 Unchanged response inheritance has an admitted
 two-demand/one-label Hall obstruction. A same-carrier response-changing
@@ -94,8 +119,8 @@ symmetry-fixed sixth choices lose at the regular pentad.
 [[file:report--fixed-q31.org][Fixed-opponent proofs and opening reduction]].
 The other three on-conic representatives (3, 5 and 15) reach a common
 seven-point losing position in one move. This settles the opening restriction
-negatively. Transport for newly born defects above the boundary,
-multi-birth matching, and the uniform theorem remain open.
+negatively. Transport for newly born defects above the boundary and
+multi-birth matching remain separate local questions.
 
 * DONE Trace ancestral-secant response reuse
 :PROPERTIES:

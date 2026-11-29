@@ -11,7 +11,10 @@
 #include <vector>
 
 namespace {
-constexpr int q = 31, n = 352;
+// The 28 secants of an eight-arc leave at most 355 free points. Their
+// incidences overcount the eight selected points by 48, and disjoint pairs
+// of chords account for at most 3 * binomial(8, 4) further duplicates.
+constexpr int q = 31, n = 384;
 using Mask = std::bitset<n>;
 struct Point {
     int x, y;
@@ -56,13 +59,19 @@ struct Plane {
         return l / q == q ? p.x == l % q : mod(p.y - (l / q) * p.x) == l % q;
     }
     Plane(bool swapped = false, Point extra = {0, 0},
-          std::array<int, 5> parameters = {1, 2, 4, 8, 16}) {
+          std::array<int, 5> parameters = {1, 2, 4, 8, 16}, bool affine_cells = false) {
         for (int i = 1; i < q; ++i)
             for (int j = 1; j < q; ++j)
                 if (i * j % q == 1)
                     inverse[i] = j;
         std::vector<Point> selected{extra};
         for (int t : parameters) {
+            if (affine_cells) {
+                if (t < 0 || t >= q * q)
+                    throw std::invalid_argument("cell outside the affine grid");
+                selected.push_back({t / q, t % q});
+                continue;
+            }
             if (t <= 0 || t >= q)
                 throw std::invalid_argument("conic parameter outside the multiplicative group");
             selected.push_back(swapped ? Point{mod(t * t), t} : Point{t, inverse[t]});
@@ -227,7 +236,7 @@ struct Search {
             auto entry =
                 std::find_if(order.begin(), order.end(), [r](auto p) { return p.second == r; });
             unsigned index = static_cast<unsigned>(entry - order.begin());
-            // There are at most 352 labels, so at most two base-128 digits.
+            // There are at most 384 labels, so at most two base-128 digits.
             if (index >= 128) {
                 out.put(static_cast<char>(128 + (index % 128)));
                 index /= 128;
@@ -242,24 +251,36 @@ struct Search {
         return nodes;
     }
 };
+#include "mixed_strategy.hpp"
 } // namespace
 
 int main(int argc, char **argv) {
     const std::string mode = argc > 1 ? argv[1] : "";
-    const bool conic = argc == 10 && mode == "--conic-counter";
-    if (conic || (argc == 6 && (mode == "--asymmetric" || mode == "--counter-proof"))) {
-        std::string chart = conic ? "P0" : argv[2];
+    const bool affine_cells = mode == "--mixed-counter" || mode == "--mixed-strategy";
+    const bool specified_seed = argc == 10 && (mode == "--conic-counter" || affine_cells);
+    if (specified_seed || (argc == 6 && (mode == "--asymmetric" || mode == "--counter-proof"))) {
+        std::string chart = specified_seed ? "P0" : argv[2];
         if (chart != "P0" && chart != "E")
             throw std::invalid_argument("expected P0 or E");
-        const int start = conic ? 2 : 3;
+        const int start = specified_seed ? 2 : 3;
         Point extra{std::stoi(argv[start]), std::stoi(argv[start + 1])};
         if (extra.x < 0 || extra.x >= q || extra.y < 0 || extra.y >= q)
             throw std::invalid_argument("reply outside the affine chart");
         std::array<int, 5> parameters{1, 2, 4, 8, 16};
-        if (conic)
+        if (specified_seed)
             for (int i = 0; i < 5; ++i)
                 parameters[i] = std::stoi(argv[5 + i]);
-        Plane plane(chart == "E", extra, parameters);
+        Plane plane(chart == "E", extra, parameters, affine_cells);
+        if (mode == "--mixed-strategy") {
+            std::ofstream out(argv[start + 2], std::ios::binary);
+            out.exceptions(std::ios::badbit | std::ios::failbit);
+            NormalPlay search{plane};
+            int r = search.strategy(out);
+            out.close();
+            int cell = r < 0 ? -1 : q * plane.points[r].x + plane.points[r].y;
+            std::cout << cell << ' ' << plane.points.size() << '\n';
+            return 0;
+        }
         Search search(plane, Rule::game);
         Mask defects = plane.defects(plane.root);
         int counter = search.unanswered(plane.root, defects, {}, 0);

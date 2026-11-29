@@ -1,0 +1,140 @@
+#+title: A first-player win in the projective cap game of order 31
+#+date: 2026-11-29
+
+* The counterexample
+:PROPERTIES:
+:ID: org:01a22687-9fd3-72b1-9155-c3a2fd2e835e
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+The empty board in PG(2,31) is winning for the first player. This
+disproves the conjecture that every odd-order Desarguesian plane is a
+losing position. A move adds any point that forms no collinear triple
+with the selected points. The last player able to move wins. Write P
+for a loss for the player to move and N for a win.
+
+Let P(t) = (t²,1,t) and B = {P(1),P(2),P(4),P(8),P(16)} over F₃₁.
+The regular pentad B is P. All 703 legal sixth points give the player
+about to play seventh a win. This includes the 27 points on its conic
+and the 676 off it. Every move after the fifth is unrestricted.
+
+Any legal first four moves form an ordered projective frame. Normalize
+them to (1,0,0), (0,1,0), (0,0,1), (1,1,1), in play order. In these
+coordinates the first player chooses (1,18,14) on move five. The same
+normalization of B in the parameter order above gives precisely these
+five points. Thus any fourth move lets the first player hand the second
+player a copy of B. The first and third moves can be arbitrary legal moves.
+
+The frame has 812 legal fifth points in 11 projective classes. Exactly
+12 complete a copy of B, and each is a winning choice for the first
+player. The 23 seven-point proofs used here cover only 62 to 90 of the
+703 sixth replies at each of the other ten classes. Their fifth-point
+values remain undecided by this certificate.
+
+* The winning sevenths
+:PROPERTIES:
+:ID: org:01a22687-9fd3-72b1-9155-c3a1a20b6bc6
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+The [[file:unrestricted-q31.json][opening strategy]] gives a legal seventh and a seven-point target
+for every sixth. Twenty-three targets cover the full menu. To recover a
+projectivity for a particular reply, send four ordered points of the target
+to the first four of B. Retain maps that also carry a target point to
+the fifth of B. The two remaining images are the sixth and seventh in
+either order. Four ordered frame images determine one invertible projectivity.
+
+Of the 703 sixth points, 667 occur under one target and 36 under two.
+Omitting any of the 23 targets loses coverage in this list. Twenty-one
+new mixed targets suffice for the 665 previously unresolved points.
+The mixed fixed-point target and the common conic target from the
+[[file:report--on-conic-counterexample.org][earlier calculation]] complete the cover. This certificate checks both of
+those targets afresh. Its replay needs no previous strategy archive.
+
+Each target has between 448 and 458 legal eighth moves. The 10,466
+eighth moves across the targets reduce to 8,120 representatives. The
+checker enumerates the frame maps carrying each target to itself and
+checks that the orbits partition exactly the legal menu. It also compares
+the projected homogeneous menu with an independent full-grid enumeration.
+
+* Why the certificate decides the game
+:PROPERTIES:
+:ID: org:01a22687-9fd3-72b1-9155-c3a07a318455
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+For each eighth representative the certificate records one legal ninth.
+For every legal tenth after that ninth it records a legal eleventh that
+leaves a P-position. There are 1,837,579 such eleven-point checks, counted
+with multiplicity. Hence each recorded ninth leaves P, each eighth leaves
+N, each of the 23 sevens leaves P, and every sixth leaves N.
+
+The C++ search chooses the moves. The Rust verifier reconstructs the
+board independently. Two occupied points at infinity exclude their
+entire line and prohibit repeated affine rows and columns. After the
+eleventh move the verifier obtains the full legal set L from the
+961-cell grid. For each x in L it obtains the legal set E(x) after
+playing x. If x is played and y lies in E(x), the new options after y are
+E(x) ∩ E(y) with the line xy removed. Every new forbidden triple either
+uses an earlier selected point or the newly selected x and y. This
+proves the update by induction. The verifier evaluates ordinary normal
+play to terminal positions, checking every required P result. It checks
+that each eleven-point menu fits its 128-bit local mask.
+
+An additional control uses target zero. After affine moves 65, 287
+and 97, the recorded eleventh move is 867. Substituting the legal
+339 gives a winning continuation to the opponent, and the Rust verifier
+rejects it. A separate full strategy replay at the nine-point prefix
+checks 110,179 positions with the older defect-based representation.
+
+* Replay and coordinates
+:PROPERTIES:
+:ID: org:01a22687-9fd3-72b1-9155-c39f04272ffc
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+Run these commands from the Othello checkout with Python 3, rustc and GNU C++20 installed.
+
+#+begin_src sh
+sha256sum --quiet -c notes/C80/unrestricted-q31.sha256
+python3 notes/C80/unrestricted_q31.py --check --jobs 12
+python3 notes/C80/unrestricted_q31.py --rebuild --jobs 12
+#+end_src
+
+The first Python command verifies the stored strategy. The second also
+rebuilds it from the 23 target point pairs and compares every chosen
+reply and the complete uncompressed stream. There is no random seed.
+The [[file:unrestricted-q31.sha256][checksum manifest]] records source and evidence sizes and hashes.
+
+A sixth-table row gives the sixth and seventh plane indices and the
+zero-based target index. Plane indices enumerate (1,y,z) in lexicographic
+order, then (0,1,z), then (0,0,1). Target coordinates are normalized
+homogeneous triples. Target rows give the affine eighth and ninth, the
+number of options after the eighth and the number after the ninth.
+In that chart the cell index is 31x + y. The [[file:unrestricted-q31.proof.xz][compressed strategy]]
+stores one little-endian unsigned 16-bit eleventh per legal tenth in
+increasing affine index, in target and row order.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22687-9fd3-72b1-9155-c39e655ee7a5
+:ADDED: [2026-11-29 Sun 01:59]
+:END:
+
+- The restriction to on-conic sixth moves could previously have hidden
+  a winning off-conic escape. Exhausting the full plane settles this
+  completely at B.
+- Reusing every target over all four-point frames certifies all 12 regular
+  completions. None of the other ten five-point classes acquires a full
+  sixth menu from these targets.
+- The order-five symmetry explains how to name the pentad. A geometric
+  criterion predicting its value at different field orders remains open.
+  Determining the least odd counterexample also requires evidence at
+  smaller orders. The certificate establishes order 31.
+- The q = 31 result removes the universal odd-plane conclusion as a
+  target for the Hall and response-transport arguments. Their checked
+  local statements and the results at other individual field orders
+  retain their previous scopes. A proof-assistant replay is a separate
+  verification task.
+
+The [[file:report--field-invariants.org][field-extension and template-counting results]] describe what carries over to other orders.
