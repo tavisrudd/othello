@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1297
+:LANE:     cap
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Field-transfer follow-up to C80. The golden-ratio pentad has a complete 601-move sixth menu at order 29 and an undetermined unrestricted value.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a2268b-0dac-704a-9e45-a9e97ee76c10
+:ADDED: [2026-11-29 Sun 02:02]
+:END:
+#+title: C1297 — Decide the regular pentad at order 29
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2268b-0dac-704a-9e45-a9e89290426d
+:ADDED: [2026-11-29 Sun 02:02]
+:END:
+
+Use the [[file:../C80/report--field-invariants.org][field-invariant reduction]] for the conic parameters ∞, 0, 1, 6, 7 in
+PG(2,29). This is the nonsplit order-five case. The 601 legal sixths
+comprise 25 conic, 310 exterior and 266 interior points. The order-ten
+group partitions them into one singleton, 24 size-five and 48 size-ten
+orbits. In the affine chart P(t) = (t,1/t), the fixed sixth is (2,21).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2268b-0dac-704a-9e45-a9e7d08cd804
+:ADDED: [2026-11-29 Sun 02:02]
+:END:
+
+Use the cap lane research checkout and task-owned proofs. One verified
+P-valued sixth establishes that the regular pentad is N. To establish that
+the pentad is P, certify a winning seventh after each of the 73 sixth
+orbits. A P pentad implies N for the empty plane. An N pentad leaves the
+other five-arc types to decide.
+
+* TODO Decide the regular pentad at order 29
+:PROPERTIES:
+:ID: org:01a2268b-0dac-704a-9e45-a9e64e632dd5
+:ADDED: [2026-11-29 Sun 02:02]
+:END:
+
+Test the fixed sixth first, then the remaining orbit representatives
+as needed. Quantify whole-plane opponent coverage and replay every
+claimed strategy with independent geometry and unrestricted play.

@@ -213,4 +213,4 @@ Update this file whenever a C80 experiment changes a label, closes an open
 row, or introduces a genuinely new live route. Detailed reports should link
 back here; the program handoff should carry only a concise delta and a link.
 
-go C1296 cap verify the order-31 counterexample in Lean
+go C1297 cap test the fixed sixth at order 29

@@ -182,14 +182,16 @@ results below retain their stated scopes.
 
 ## Active queue
 
-1. **C1296.** Verify the order-31 counterexample in Lean, starting with the
+1. **C1297.** Decide the unrestricted regular pentad at order 29. The golden-ratio
+   model gives 73 sixth orbits, including one fixed off-conic move.
+2. **C1296.** Verify the order-31 counterexample in Lean, starting with the
    frame-to-empty implication and the strategy checker.
-2. **C82 / C520.** The original prerequisite was a sound geometric reply
+3. **C82 / C520.** The original prerequisite was a sound geometric reply
    family. The q = 31 result supplies no uniform family to count.
-3. C74 and C81 concern restricted constructions. C13 and C30 concern
+4. C74 and C81 concern restricted constructions. C13 and C30 concern
    finite proof and certificate work at other orders.
 
 The opening values at other orders and the least odd counterexample are
 separate questions.
 
-go C1296 cap verify the order-31 counterexample in Lean
+go C1297 cap test the fixed sixth at order 29
