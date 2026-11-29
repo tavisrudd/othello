@@ -100,6 +100,68 @@ mod grid {
         new.len() < old.len() && new.iter().all(|p| old.binary_search(p).is_ok())
     }
 
+    pub fn verify_asymmetric(args: &[String]) {
+        let [chart, x, y, cx, cy, legal, nodes, path] = args else {
+            panic!("expected chart, reply, counter, legal count, position count and stream");
+        };
+        assert!(chart == "P0" || chart == "E");
+        let coord = |s: &str| {
+            let v = s.parse::<u16>().unwrap();
+            assert!(v < 31);
+            v
+        };
+        let (x, y) = (coord(x), coord(y));
+        let cell = 31 * x + y;
+        let board = Board::new(31);
+        let roots: [u16; 5] = [1, 2, 4, 8, 16];
+        let inv = |t| (1..31).find(|u| t * u % 31 == 1).unwrap();
+        let cells: Vec<_> = roots
+            .iter()
+            .map(|&t| {
+                if chart == "P0" {
+                    31 * t + inv(t)
+                } else {
+                    31 * (t * t % 31) + t
+                }
+            })
+            .collect();
+        assert!(is_legal_position(&board, &cells));
+        let (chosen, forbidden) = masks_of(&board, &cells);
+        let seven = Position {
+            cells,
+            chosen,
+            forbidden,
+        };
+        let options = seven.moves(&board);
+        assert_eq!(options.len(), if chart == "P0" { 456 } else { 451 });
+        let orbit: std::collections::BTreeSet<_> = roots
+            .iter()
+            .map(|&a| {
+                if chart == "P0" {
+                    31 * (x * a % 31) + y * inv(a) % 31
+                } else {
+                    31 * (x * a * a % 31) + y * a % 31
+                }
+            })
+            .collect();
+        assert_eq!(orbit.first(), Some(&cell));
+        assert_eq!(orbit.len(), if cell == 0 { 1 } else { 5 });
+        assert!(orbit.iter().all(|p| options.binary_search(p).is_ok()));
+        let eight = seven.play(&board, cell);
+        assert_eq!(eight.moves(&board).len(), legal.parse::<usize>().unwrap());
+        let nine = eight.play(&board, 31 * coord(cx) + coord(cy));
+        let proof = std::fs::read(path).unwrap();
+        let mut checker = Checker {
+            board: &board,
+            stream: &proof,
+            deletion: false,
+            proved: std::collections::HashMap::new(),
+        };
+        checker.visit(&nine);
+        assert_eq!(checker.proved.len(), nodes.parse::<usize>().unwrap());
+        assert!(checker.stream.is_empty());
+    }
+
     pub fn verify(dir: &std::path::Path) {
         let board = Board::new(31);
         let cells: Vec<u16> = [0, 1, 2, 4, 8, 16]
@@ -181,5 +243,9 @@ mod grid {
 
 fn main() {
     let directory = std::env::args().nth(1).expect("proof directory");
-    grid::verify(std::path::Path::new(&directory));
+    if directory == "--asymmetric" {
+        grid::verify_asymmetric(&std::env::args().skip(2).collect::<Vec<_>>());
+    } else {
+        grid::verify(std::path::Path::new(&directory));
+    }
 }

@@ -11,7 +11,7 @@
 #include <vector>
 
 namespace {
-constexpr int q = 31, n = 320;
+constexpr int q = 31, n = 352;
 using Mask = std::bitset<n>;
 struct Point {
     int x, y;
@@ -55,14 +55,14 @@ struct Plane {
     bool on(int l, Point p) const {
         return l / q == q ? p.x == l % q : mod(p.y - (l / q) * p.x) == l % q;
     }
-    Plane() {
+    Plane(bool swapped = false, Point extra = {0, 0}) {
         for (int i = 1; i < q; ++i)
             for (int j = 1; j < q; ++j)
                 if (i * j % q == 1)
                     inverse[i] = j;
-        std::vector<Point> selected{{0, 0}};
+        std::vector<Point> selected{extra};
         for (int t : {1, 2, 4, 8, 16})
-            selected.push_back({t, inverse[t]});
+            selected.push_back(swapped ? Point{mod(t * t), t} : Point{t, inverse[t]});
         for (int x = 0; x < q; ++x)
             for (int y = 0; y < q; ++y) {
                 Point p{x, y};
@@ -78,14 +78,25 @@ struct Plane {
                 if (legal)
                     points.push_back(p);
             }
-        if (points.size() != n)
-            throw std::logic_error("incorrect legal locus");
-        root.live.set();
+        if (points.size() > n)
+            throw std::logic_error("legal locus exceeds mask capacity");
+        for (size_t i = 0; i < selected.size(); ++i) {
+            for (size_t j = 0; j < i; ++j) {
+                if (selected[i].x == selected[j].x || selected[i].y == selected[j].y)
+                    throw std::invalid_argument("repeated row or column");
+                for (size_t k = 0; k < j; ++k)
+                    if (on(line(selected[j], selected[k]), selected[i]))
+                        throw std::invalid_argument("collinear seed");
+            }
+        }
+        int count = static_cast<int>(points.size());
+        for (int i = 0; i < count; ++i)
+            root.live.set(i);
         for (int l = 0; l < q * (q + 1); ++l)
-            for (int i = 0; i < n; ++i)
+            for (int i = 0; i < count; ++i)
                 if (on(l, points[i]))
                     lines[l].set(i);
-        for (int i = 0; i < n; ++i)
+        for (int i = 0; i < count; ++i)
             for (int j = 0; j < i; ++j) {
                 int l = line(points[i], points[j]);
                 joins[i][j] = joins[j][i] = l;
@@ -142,7 +153,7 @@ struct Plane {
 struct Search {
     const Plane &plane;
     Rule rule;
-    std::array<Position, q> levels;
+    std::vector<Position> levels = std::vector<Position>(q);
     std::unordered_map<Mask, bool> memo;
     std::unordered_set<Mask> written;
     Search(const Plane &p, Rule r) : plane(p), rule(r) {}
@@ -175,22 +186,22 @@ struct Search {
         }
         return -1;
     }
+    int unanswered(const Position &s, const Mask &old, Mask selected, int depth) {
+        std::vector<std::pair<size_t, int>> order;
+        for (int x : Members{old})
+            order.emplace_back(s.compatible[x].count(), x);
+        std::sort(order.begin(), order.end());
+        for (auto [size, x] : order)
+            if (witness(s, old, x, selected, depth) < 0)
+                return x;
+        return -1;
+    }
     bool survives(const Position &s, const Mask &old, Mask selected, int depth) {
         if (old.none())
             return true;
         if (auto it = memo.find(selected); it != memo.end())
             return it->second;
-        std::vector<std::pair<size_t, int>> order;
-        for (int x : Members{old})
-            order.emplace_back(s.compatible[x].count(), x);
-        std::sort(order.begin(), order.end());
-        bool ok = true;
-        for (auto [size, x] : order) {
-            if (witness(s, old, x, selected, depth) < 0) {
-                ok = false;
-                break;
-            }
-        }
+        bool ok = unanswered(s, old, selected, depth) < 0;
         if (memo.size() >= 150000)
             memo.clear();
         memo.emplace(selected, ok);
@@ -212,7 +223,7 @@ struct Search {
             auto entry =
                 std::find_if(order.begin(), order.end(), [r](auto p) { return p.second == r; });
             unsigned index = static_cast<unsigned>(entry - order.begin());
-            // There are at most 320 labels, so at most two base-128 digits.
+            // There are at most 352 labels, so at most two base-128 digits.
             if (index >= 128) {
                 out.put(static_cast<char>(128 + (index % 128)));
                 index /= 128;
@@ -230,14 +241,47 @@ struct Search {
 } // namespace
 
 int main(int argc, char **argv) {
+    if (argc == 6 &&
+        (std::string(argv[1]) == "--asymmetric" || std::string(argv[1]) == "--counter-proof")) {
+        std::string chart = argv[2];
+        if (chart != "P0" && chart != "E")
+            throw std::invalid_argument("expected P0 or E");
+        Point extra{std::stoi(argv[3]), std::stoi(argv[4])};
+        if (extra.x < 0 || extra.x >= q || extra.y < 0 || extra.y >= q)
+            throw std::invalid_argument("reply outside the affine chart");
+        Plane plane(chart == "E", extra);
+        Search search(plane, Rule::game);
+        Mask defects = plane.defects(plane.root);
+        int counter = search.unanswered(plane.root, defects, {}, 0);
+        size_t nodes = 0;
+        if (counter < 0 || std::string(argv[1]) == "--counter-proof") {
+            std::ofstream out(argv[5], std::ios::binary);
+            out.exceptions(std::ios::badbit | std::ios::failbit);
+            if (counter < 0) {
+                nodes = search.emit(plane.root, defects, {}, 0, out);
+            } else {
+                Mask key;
+                key.set(counter);
+                Position half;
+                plane.advance_one(plane.root, counter, half);
+                nodes = search.emit(half, plane.defects(half), key, 0, out);
+            }
+            out.close();
+        }
+        Point next = counter < 0 ? Point{-1, -1} : plane.points[counter];
+        std::cout << (counter < 0 ? "P" : "N") << ' ' << plane.points.size() << ' ' << nodes
+                  << ' ' << next.x << ' ' << next.y << '\n';
+        return 0;
+    }
     if (argc != 4)
         throw std::invalid_argument("expected opponent x y and proof path");
     Plane plane;
     int x = std::stoi(argv[1]), y = std::stoi(argv[2]);
     int i = 0;
-    while (i < n && (plane.points[i].x != x || plane.points[i].y != y))
+    while (i < static_cast<int>(plane.points.size()) &&
+           (plane.points[i].x != x || plane.points[i].y != y))
         ++i;
-    if (i == n)
+    if (i == static_cast<int>(plane.points.size()))
         throw std::invalid_argument("illegal opponent");
     Search search(plane, Rule::deletion);
     Mask old = plane.defects(plane.root);

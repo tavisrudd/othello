@@ -1,0 +1,102 @@
+#+title: Both fixed moves win from the exceptional six at q = 31
+#+date: 2026-11-29
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a22645-687e-720d-a31f-d2a1f5795103
+:ADDED: [2026-11-29 Sun 00:46]
+:END:
+
+At the exceptional six-point position, P(0) and E are both winning moves.
+Each leaves the next player a losing position (P). Every legal reply
+admits a winning counter, including all asymmetric replies. Thus the
+six-point position is winning for the player to move (N). This eliminates
+the exceptional sixth-point choice from the on-conic opening strategy at
+q = 31. The odd-plane conjecture remains open.
+
+| Move from the marked six | Legal replies | Fixed replies | Other order-five orbits | Winning replies |
+|--------------------------+---------------+---------------+-------------------------+-----------------|
+| P(0)                     |           456 |             1 |                      91 |               0 |
+| E                        |           451 |             1 |                      90 |               0 |
+
+Together the strategies certify 19,056,161 positions, counting each
+position once within its orbit proof. For each orbit the certificate gives one legal counter to its representative
+and a strategy proving that the resulting nine-point position is P. The
+strategy answers every move from that position through termination.
+Transport by the order-five group proves the same statement for the entire
+orbit. This establishes the values under unrestricted normal play.
+
+* What this says about the preceding five
+:PROPERTIES:
+:ID: org:01a22645-687e-720d-a31f-d2a062c1bea7
+:ADDED: [2026-11-29 Sun 00:46]
+:END:
+
+Write B for the pentad with conic parameters μ₅ = {1,2,4,8,16}.
+The exceptional six is B plus P(∞). The projectivity interchanging the
+first two homogeneous coordinates acts on the conic by t ↦ 1/t. It
+preserves B and exchanges P(0) and P(∞), so B plus P(0) is N as well.
+From B plus E, playing P(∞) reaches the seven-point P-position certified
+in the second row. Thus B plus E is also N. These are the three fixed
+points of the order-five dilation, whose three eigenvalues are distinct.
+Any winning sixth from B must break this symmetry on its first move.
+
+For the on-conic route, exactly 25 sixth choices remain. Multiplication
+by μ₅ and inversion partition them into three orbits represented by
+parameters 3, 5 and 15, of sizes 10, 10 and 5. This follows by partitioning
+the nonzero field elements outside μ₅ into cosets and pairing each coset
+with its inverse. One P-valued representative suffices for this pentad.
+If all three are N, this pentad refutes the proposed on-conic opening
+reduction. Off-conic strategies and the original game conjecture would
+remain separate questions.
+
+* Geometry and independent replay
+:PROPERTIES:
+:ID: org:01a22645-687e-720d-a31f-d29fd3fe511b
+:ADDED: [2026-11-29 Sun 00:46]
+:END:
+
+In homogeneous coordinates the conic points are P(t)=(t²,1,t), with
+P(∞)=(1,0,0) and E=(0,0,1). For the P(0) branch use the affine chart with
+P(∞) and P(0) at infinity. The five finite seed points are (t,1/t). For
+the E branch first swap the second and third homogeneous coordinates.
+Now P(∞) and the image of E are at infinity and the five affine points
+are (t²,t). In both charts the forced eighth point has coordinates (0,0).
+
+The C++ search computes compatible continuations on the compact legal
+locus. The independent Rust consumer reconstructs the full plane using
+the established grid board, recomputes every legal move, and replays all
+replies to defects. Direct replies to terminal or two-compatible-point
+endgames are reconstructed from the board. The verifier also checks that
+each representative is the minimum of a legal orbit of the claimed size.
+The driver checks disjoint coverage through distinct representatives and
+the total legal count. The previous eight-point certificate still rebuilds
+byte for byte using the shared search and checker.
+
+From the Othello root with GNU C++20, Rust and CPython available:
+
+#+begin_src sh
+nix shell nixpkgs#python313 -c python3 notes/C80/asymmetric_q31.py --check
+nix shell nixpkgs#python313 -c python3 notes/C80/asymmetric_q31.py --rebuild
+sha256sum --quiet -c notes/C80/asymmetric-q31.sha256
+#+end_src
+
+The adjacent JSON records each representative, counter, reply count,
+number of certified positions and section length. The compressed strategy
+stream and its inputs are pinned by the checksum manifest. The previous
+[[file:report--pentad-q31.org][eight-point report]] gives the complete classification of the forced branch.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22645-6879-77e7-84b6-16dd9ae255b7
+:ADDED: [2026-11-29 Sun 00:46]
+:END:
+
+- The extra-juice pass settles a move earlier than the original question.
+  All three symmetry-fixed sixths lose for the player choosing them.
+- The Tao pass reduces the pentad's remaining on-conic question to three
+  explicit game values. The certificates give no verdict on those three.
+- Both seven-point positions are P despite having different numbers of
+  replies. A shared geometric winning strategy for the preceding mover
+  would explain this coincidence and might transfer to larger fields.
+  The finite strategies here establish each value separately.

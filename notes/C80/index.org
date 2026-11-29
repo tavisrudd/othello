@@ -82,9 +82,13 @@ opponent stabilizer to order one or five for every odd field. The order-five
 case leaves a single eight-point value question per eligible field.
 [[file:report--opening-deletion.org][Opening certificates and stabilizer proof]].
 At q = 31 that position is N, with 16 winning and 16 losing first-move
-orbits. The symmetry-forced reply loses in both orders. Whether the earlier
-responder can win by choosing a different point remains open.
+orbits. The symmetry-forced reply loses in both orders.
 [[file:report--pentad-q31.org][Order-five outcome and checked strategy certificates]].
+At the preceding exceptional six, P(0) and E each leave a losing position.
+Their 456 and 451 replies all admit a winning counter. Hence all three
+symmetry-fixed sixth choices lose at the regular pentad. The three remaining
+on-conic representatives are 3, 5 and 15.
+[[file:report--fixed-q31.org][Fixed-opponent proofs and opening reduction]].
 Transport for newly born defects above the boundary,
 multi-birth matching, and the uniform theorem remain open.
 

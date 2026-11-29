@@ -79,9 +79,13 @@ The exceptional eight-point position at q = 31 is N (**FINITE-CERTIFIED**).
 Exactly 160 of its 320 legal moves win for the mover. On the other 160 the
 responder has a strict-deletion strategy. Independent rules replay covers
 all 32 dihedral orbits. Hence the unique equivariant answer to either fixed
-opponent at the marked six loses. The earlier six-point value and legal
-winning alternatives to the forced pair remain **OPEN**. See
-`notes/C80/report--pentad-q31.org`.
+opponent at the marked six loses. See `notes/C80/report--pentad-q31.org`.
+
+Both fixed opponents also defeat every asymmetric reply (**FINITE-CERTIFIED**).
+The exceptional six is N. All three order-five-fixed sixths at the underlying
+pentad give the next player a win. Its remaining on-conic opening test has
+three representatives, with parameters 3, 5 and 15. Their values are **OPEN**.
+See `notes/C80/report--fixed-q31.org`.
 
 | result | status | exact scope |
 | --- | --- | --- |

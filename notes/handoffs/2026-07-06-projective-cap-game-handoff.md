@@ -193,12 +193,12 @@ for closed C-item provenance.
 
 ## Next action
 
-At q = 31 the eight-point target of the order-five reply is winning for
-the next player. All 32 first-move orbits have checked strategies. At the
-earlier exceptional marked six, test the two fixed opponent moves P(0) and E
-separately. For each, seek one legal winning reply outside the forced pair,
-or certify that the opponent move admits no winning reply. This will decide
-whether breaking symmetry repairs these two moves. The full six-point value
-and uniform entry are further gates. See `../C80/report--pentad-q31.org`.
+At q = 31 both fixed opponents leave P after the exceptional six. The
+regular pentad therefore has no winning symmetry-fixed sixth. To decide
+whether it admits a winning on-conic sixth, test its three remaining
+dihedral representatives P(3), P(5), and P(15). A checked P-position
+settles this opening positively. Three checked N-positions would refute
+on-conic escape at this pentad and leave the full game conjecture open.
+See `../C80/report--fixed-q31.org`.
 
-go C80 cap test asymmetric replies to the two fixed q31 opponents
+go C80 cap decide the three remaining on-conic sixths at the q31 pentad
