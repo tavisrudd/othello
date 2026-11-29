@@ -1,0 +1,60 @@
+# 1921 bytes
+18948f63f97ac0fe4d7c862c8f100f34e68b72f9a3379e567ae2009fe8be89f9  notes/C1299/orbits.py
+# 1823 bytes
+95984df24371bf26a3e2690f11d8be06d822f0f40f9b2702daa1c4afb79ced8b  notes/C1299/check_orbits.g
+# 4149 bytes
+87bb3c1dacf5bcded8c1e43c983fc46995c0adcb3e452e1d48e01f52f39794be  notes/C1299/deadline.rs
+# 6766 bytes
+4afffc55983ee9c3a250189ae56b342b59c4762a556b05c955a795d4d8ed8ee2  notes/C1299/sevenths.py
+# 2747 bytes
+3163567c8d26fd5cb84f63a8c33ca6a073ac00b4519e50f7292c19f21a18a976  notes/C1299/rational.py
+# 6188 bytes
+81b243389c8c463bf839f690d96d579fa6547e094e5aee4301422e6f9568aab3  notes/C1299/line.py
+# 6068 bytes
+992298315e3db9272690e04283d18b25ba8a9d3b1ab23a9c23aff623d5f5b4f0  notes/C1299/finish.py
+# 1687 bytes
+0cd2bf9030bd23e0207ffb5a124bea5a0bff0e716f510c23db48da12f499222a  notes/C1299/sevenths-q31.json
+# 1228072 bytes
+2a62bb7979e641c67ad321a4beaaa1942178aff56d2da6d741159b0ef0502ee4  notes/C1299/sevenths-q31.proof.xz
+# 814 bytes
+17199f1aecbfd45986e80875d5a537604b73c542dfe0b55fb286ecb35d84aefe  notes/C1299/rational-q31.json
+# 122548 bytes
+dcb1c7332b4ccc10d14da0773100e08daabfee8a0ab1619374fd403092846078  notes/C1299/rational-q31.proof.xz
+# 3756 bytes
+87b1eebda5b7d4291edb74cda448c20ed83c0c7b4a1f63cebadae0de34e4ce32  notes/C1299/line.json
+# 2334 bytes
+fbf01a89ecd24e9ea62dc4f7c7154859b724deb840dc692c85b797084efb1f34  notes/C1299/finish.json
+# 1053 bytes
+a05e671050d4191d9285e320d2763c4558f1709d4f957e9312e2cf31a44b7cc3  notes/C1297/SHA256SUMS
+# 3230 bytes
+2628880bcfb75650cb6c282c55b1d825fba1eb96c16b0a69e31f042b34fa2702  notes/C1297/geometry.py
+# 10745 bytes
+3facec033ad9223e6d717f3c66c14567c27bb7e53865b3d4b8eefc8e77fcd7f3  notes/C1297/fixed-six.json
+# 1151 bytes
+3c6e4fbe7c61cad3243446387bdf0dbef6ffc005362e75f10d856571ee6cfac8  notes/C1298/SHA256SUMS
+# 2638 bytes
+3bac03a9e74422b7a893b96379f7770f197c14ac8b0c2506ab6412240dab5ba2  notes/C1298/openings.py
+# 235740 bytes
+71b252e78156611b3647c3a6ca24f095c7f8a67b497eaf3f7d0b91cdf33975c8  notes/C1298/strategy.json.xz
+# 3926 bytes
+9f56a505ea459c03c98333d08c71be2a4aa69005645145c448be7ae78eb0d5d8  notes/C1298/result.json
+# 1105 bytes
+0baadb1c6c0c485e08a539b927d5abec89c4a16f4a5a388f2444e59c97221bed  notes/C80/unrestricted-q31.sha256
+# 13838 bytes
+64ed8ca6cc87c04c7f44b1ca7d6f0bf2bdab28435e55422043bf8abf0b2e917b  notes/C80/pentad_deletion.cpp
+# 3275 bytes
+45ad24e3c3252765e6bc9d6ec6e496bca032b90f4f3a869b2b2ab30237f17a7e  notes/C80/mixed_strategy.hpp
+# 11446 bytes
+45627bfa59c8f671a89423eae5f57c2dfe2443d2e0833a73aa53b731e861944d  notes/C80/pentad_proof_check.rs
+# 5347 bytes
+8e62f1e214f7889addfec4401bdb23e073d2fed4b01dfaa9c13ecb5bca458458  notes/C80/mixed_check.rs
+# 3092 bytes
+f86e9110925ddb2d2aebec6add612ea354ec3a85e066544f4755ca6eba277fd2  notes/C80/mixed_sevens.py
+# 3687 bytes
+2f556a34f62cda3395c46850e5d2c1994db26a7f8e2287a163dd5685c1274eac  notes/C80/pentad_transport.py
+# 448620 bytes
+6e0b13b96a431ca56e12ae5019334030c1120326c8e6ca4f11d61ee6fb9cb62b  notes/C80/unrestricted-q31.json
+# 2043044 bytes
+b29de983445c03e57c713d5e0916601bd94d635f2f7a23e24bdc1783966af048  notes/C80/unrestricted-q31.proof.xz
+# 455761 bytes
+b17a4898bee51d267fd48a9291c62008b894afb51cd4dc9acc3333f3d875c668  notes/2026-07-06-grid-cap-solver.rs

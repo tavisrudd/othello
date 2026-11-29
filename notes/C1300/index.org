@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1300
+:LANE:     cap
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   The field-flip audit gives complete winning strategies and exact finish sizes at every recorded boundary. Determine the opening minimax deadlines.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a2285a-f600-7512-bd9b-16d34175b597
+:ADDED: [2026-11-29 Sun 10:29]
+:END:
+#+title: C1300 — Determine how early the winner can force a finish at orders 29 and 31
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2285a-f600-7512-bd9b-16d2a130770d
+:ADDED: [2026-11-29 Sun 10:29]
+:END:
+
+The [[file:../C1299/report--field-flip.org][field comparison]] gives a second-player win at 29 and a first-player
+win at 31, with verified bounds on the lengths of the full strategies.
+Minimize the finish move for the winning player while the opponent
+maximizes it. No change to the underlying cap rules is intended.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2285a-f600-7512-bd9b-16d162b0c269
+:ADDED: [2026-11-29 Sun 10:29]
+:END:
+
+Use card-owned bounded strategies and an independent replay. A sharp
+opening deadline needs a win-forcing strategy by the claimed move and
+a delay strategy ruling out the previous finish of the same parity.
+Report inequalities if only one direction is proved.
+
+* TODO Determine how early the winner can force a finish at orders 29 and 31
+:PROPERTIES:
+:ID: org:01a2285a-f5ff-71a1-9eb6-afa3a39ae714
+:ADDED: [2026-11-29 Sun 10:29]
+:END:
+
+Test a forced finish by 16 at order 29 and by 17 at order 31. Start
+with the parents of boundary positions that miss those deadlines in the
+recorded strategies. A failed replacement at one such parent only rules
+out that restricted opening policy. Check opponent coverage whenever
+earlier choices change.

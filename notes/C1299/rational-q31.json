@@ -1,0 +1,51 @@
+{
+  "q": 31,
+  "finite_six": [
+    0,
+    32,
+    216,
+    513
+  ],
+  "raw_sha256": "68cafd627ae70388de71c6bbc2cc77bc60335d584f27e8590dba9b7180b0a4e3",
+  "winning_sevenths": 1,
+  "orbits": [
+    {
+      "seventh": [
+        29,
+        2
+      ],
+      "orbit": 1,
+      "eighths": 458,
+      "checked_elevens": 104165
+    }
+  ],
+  "labeled_secants": {
+    "6": {
+      "legal_moves": [
+        490,
+        582
+      ],
+      "chords": 15,
+      "incidence_tests": 455,
+      "concurrent_triples": 60,
+      "stabilizers": [
+        1,
+        1
+      ]
+    },
+    "7": {
+      "legal_moves": [
+        378,
+        458
+      ],
+      "chords": 21,
+      "incidence_tests": 1330,
+      "concurrent_triples": 143,
+      "stabilizers": [
+        1,
+        1
+      ]
+    }
+  },
+  "scope": "one specified seventh"
+}

@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1299
+:LANE:     cap
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   User requested a mechanism for the opposite empty-board values. Compare matched openings and test the role of split symmetry.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a22843-b62b-72f4-8642-b949865744d7
+:ADDED: [2026-11-29 Sun 10:04]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-29 Sun 10:04]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-11-29 Sun 10:37]
+  Note: All 480 sevenths lose after the marked six at 29 and all 572 win at 31. The empty-board winners can finish by moves 18 and 19, respectively.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+#+title: C1299 — Identify the geometric and game-value differences between orders 29 and 31
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22843-b62b-72f4-8642-b948f4a0fb97
+:ADDED: [2026-11-29 Sun 10:04]
+:END:
+
+After the regular pentad and its dihedral-fixed sixth, the first player
+has zero winning sevenths out of 480 at order 29 and 572 out of 572 at
+order 31. One common line of play ends on move 16 at 29 and move 17 at
+31. A second example has the same seven rational points and the same
+secant intersections in both fields, with opposite game values.
+The [[file:report--field-flip.org][field comparison]] gives the geometry, strategies and independent
+replays. From the empty board the second player can force a win by move
+18 at 29 and the first player by move 19 at 31. [[file:../C1300/index.org][C1300]] owns the exact
+opening finish times.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22843-b62b-72f4-8642-b947e7c2bd48
+:ADDED: [2026-11-29 Sun 10:04]
+:END:
+
+Compare the legal seventh orbits and their normal-play values on the
+fixed-six branch. Test whether the order-31 winning move depends on a
+symmetry absent at order 29. Check smaller fields as controls and state
+the limits of any arithmetic explanation. Keep the comparison here.
+
+* DONE Identify the geometric and game-value differences between orders 29 and 31
+:PROPERTIES:
+:ID: org:01a22843-b62b-72f4-8642-b9462f180a44
+:ADDED: [2026-11-29 Sun 10:04]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-29 Sun 10:04] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-29 Sun 10:37] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Identify a move-level mechanism with exact geometry and an independently
+checkable value witness. Separate consequences for this opening from
+criteria that would decide the empty board in other fields.

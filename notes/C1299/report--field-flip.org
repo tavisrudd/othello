@@ -1,0 +1,292 @@
+#+title: Why the regular opening changes value between orders 29 and 31
+#+date: 2026-11-29
+
+* The same seventh changes from losing to winning
+:PROPERTIES:
+:ID: org:01a22861-9bf0-7046-9630-7b17470a7937
+:ADDED: [2026-11-29 Sun 10:36]
+:END:
+
+After the regular pentad and its dihedral-fixed sixth E, the first player
+has no winning seventh among 480 choices at order 29. At order 31 every
+one of the 572 legal sevenths wins. The contrast holds even among moves
+with trivial stabilizer. In the common golden-ratio chart, the ordinary
+affine move (0,3) loses at both 19 and 29 and wins at 31.
+
+The first four legal moves form a projective frame. At 29 every fifth
+admits a winning sixth for the second player. At 31 the first player
+can complete the regular pentad and answer every sixth. This comparison
+follows the same fifth and the same algebraically defined sixth in those
+two opening proofs. The result for every seventh concerns that specified
+six. Other sixes can have different responses.
+
+| q | Legal sevenths | Free orbits of 60 | Orbit of 20 | Orbit of 12 | Winning sevenths |
+|---+----------------+-------------------+-------------+-------------+------------------|
+| 11 |             12 |                 0 |             |           1 |                0 |
+| 19 |            140 |                 2 |           1 |             |                0 |
+| 29 |            480 |                 8 |             |             |                0 |
+| 31 |            572 |                 9 |           1 |           1 |              572 |
+
+Projective transport of the earlier order-31 opening certificate covers
+the two exceptional orbits on this six. In that certificate’s
+zero-based numbering, target 2 covers the twenty points and target 21
+covers the twelve. The [[file:sevenths-q31.json][complete seventh-move certificate]] adds the nine free
+orbits. Each of those 540 moves also leaves the unmarked seven with
+trivial projective stabilizer, as a separate frame enumeration verifies.
+A fivefold-symmetric move exists at 11 and loses. A threefold-symmetric
+move exists at 19 and loses. The arithmetic explains which moves exist.
+Either symmetry type alone is insufficient to guarantee a win.
+
+The classification also gives the exact Sprague–Grundy value of this
+six. At 31 every child is losing and therefore has value zero. The
+smallest missing nonnegative value is one. At 11, 19 and 29 the six
+itself is losing and has value zero.
+
+* One extra move decides a common line of optimal play
+:PROPERTIES:
+:ID: org:01a22861-9bf0-7046-9630-7b1698048874
+:ADDED: [2026-11-29 Sun 10:36]
+:END:
+
+Take λ² = λ+1, with λ = 6 at 29 and λ = 13 at 31. Start with the two
+coordinate points at infinity, the three affine points (t,1/t) for
+t = 1, λ, λ², and E = (2,2/λ²). From this six choose the following
+integer coordinates in order and reduce each pair in the playing field.
+
+#+begin_example
+(0,4)    (17,23)   (12,7)   (−2,0)    (4,6)
+(−8,−13) (−13,−9)  (19,−12) (8,−2)    (22,11)
+#+end_example
+
+Every move preserves its mover's optimal win/loss outcome in both games.
+The [[file:line.json][ply-by-ply replay]] checks actual legality and the value of each
+prefix. At 16 selected points, the order-29 arc is complete. At 31
+exactly one point remains, (−5,3). The first player takes it and wins
+on move 17. Fastest-win and longest-resistance play is a stronger
+condition. At the order-31 eleven-point position the losing player could
+delay the finish until move 19.
+
+One obstruction is visible without a solver. The chord of the selected
+points (1,1) and (12,7) has equation 6x−11y+5 = 0. At (−5,3) the
+left-hand side is −58. This chord blocks the move modulo 29. Modulo 31
+the residue is 4, and enumeration verifies that every other selected
+chord also misses the point. This gives a concrete arithmetic mechanism
+on a line valid in both games. The two complete opening strategies
+supply the quantifiers over all opponent deviations.
+
+* The extra symmetry orbits have an arithmetic description
+:PROPERTIES:
+:ID: org:01a22861-9bf0-7046-9630-7b15f3975213
+:ADDED: [2026-11-29 Sun 10:36]
+:END:
+
+Let q have characteristic greater than five and contain a root of
+λ² = λ+1. The [[file:../C1297/report--fixed-six.org][six-point stabilizer]] is A₅, of order 60, and the
+legal seventh menu has (q−5)(q−9) points. Under this group the menu has
+
+- one orbit of 12 points if 5 divides q−1
+- one orbit of 20 points if 3 divides q−1
+- free orbits of size 60 on all remaining points.
+
+For the proof, an involution fixes two of the six vertices and exchanges
+two pairs. Its fixed axis is the chord of the fixed vertices, and its
+center is the intersection of the chords joining exchanged partners.
+Both are blocked. Thus a legal point has odd stabilizer. The only
+possible orders are 1, 3 and 5. A subgroup of order 15 would be cyclic
+by the Sylow theorems, and A₅ has no element of order 15.
+
+For a cyclic subgroup of order five, work over the algebraic closure in
+the conic chart where the five parameters are the fifth roots of unity.
+Its three eigenpoints are the selected pole and the two remaining fixed
+points of the conic rotation. The latter two lie on none of the five
+chords from the pole, since those chords have finite nonzero slopes.
+No pentad chord contains a further conic point. These two legal
+eigenpoints are rational exactly when the rotation splits, or 5 divides
+q−1. The six cyclic subgroups then give twelve points. Each stabilizer
+has order five, so they form a single orbit.
+
+An order-three rotation permutes the six vertices in two triples. Each
+triple is a projective basis. There are three invariant perfect matchings,
+one for each way of pairing the two triples compatibly with the rotation.
+Of the fifteen matchings of all six vertices, five are nonconcurrent.
+The action on these five is faithful because the pentad rotation acts
+as a five-cycle and A₅ is simple. The order-three rotation fixes two of them.
+Thus precisely one of its three invariant matchings is concurrent.
+Its intersection is a rational fixed point on the secants. Any other
+fixed point on a secant would require another invariant concurrent
+matching, since the rotation fixes no chord.
+
+Scale a matrix for the rotation to be the identity on that rational
+eigenvector. Its cube is the identity. On a basis of three cyclically
+permuted vertices its characteristic polynomial is X³−1. The other two
+eigenpoints are therefore rational exactly when 3 divides q−1. There are
+ten order-three subgroups. Their twenty legal eigenpoints then form one
+orbit. The [[file:check_orbits.g][independent frame calculation]] reconstructs every stabilizer and
+compares its actual orbits, point for point, at seven prime orders.
+
+* A rational control for the selected secants
+:PROPERTIES:
+:ID: org:01a22861-9bf0-7046-9630-7b147cdca7b4
+:ADDED: [2026-11-29 Sun 10:36]
+:END:
+
+Use the four standard frame points and the following three homogeneous
+points in order.
+
+#+begin_example
+(−1,−5,5), (1,3,2), (−2,2,1).
+#+end_example
+
+These are identical rational coordinates before reduction. After six
+points, the order-29 position is projectively equivalent to target A
+of the [[file:../C1298/report--empty-plane.org][second-player strategy]]. The seventh therefore loses for its chooser.
+At 31 the seventh wins. Both the six and the seven have trivial
+projective stabilizer over each field.
+
+Every labeled triple of the 21 secants has the same concurrency status
+over the rationals, modulo 29, and modulo 31. Of the 1,330 triples of
+lines, 140 meet at selected points and three more meet away from the
+arc. Thus the projective symmetries and even the
+entire intersection pattern of the selected secants leave the outcome
+undetermined. The continuation game also depends on the remaining
+points and the lines they form with one another.
+
+Two pairs of future points exhibit the missing information. Each of the
+four points is individually legal in both planes. With (1,1) already
+selected, the following determinants govern whether a pair can coexist.
+
+| Further affine points | Determinant with (1,1) | Can play both at 29 | Can play both at 31 |
+|-----------------------+------------------------+---------------------+---------------------|
+| (−4,−3) and (2,−4)   |                     29 | No                  | Yes                 |
+| (−4,−2) and (3,−4)   |                     31 | Yes                 | No                  |
+
+The checker tests all selected points for each pair. Both directions
+occur in this single matched position. Changing the field creates one legal
+continuation and removes another.
+
+There is a counting law here without an embedding of the fields. If an
+arc of k rational points and its labeled secant intersection pattern
+survive reduction at two good orders q and Q, then the difference in
+legal-move counts is (Q−q)(Q+q+1−binomial(k,2)). Each secant has s+1
+points at order s. Its overlaps with the other secants contribute the
+same total correction in both reductions. For the rational six, the
+legal counts are 490 and 582. For the rational seven, they are 378 and
+458. These counts follow directly from its preserved line arrangement
+even though its normal-play value reverses.
+
+* Finishing times separate a strategy bound from a geometric minimum
+:PROPERTIES:
+:ID: org:01a22861-9bf0-7046-9630-7b13621c2b1b
+:ADDED: [2026-11-29 Sun 10:36]
+:END:
+
+Consider the earlier complete empty-board strategies. Follow their
+recorded moves through ten selected points at order 29 and eleven at
+order 31. From each such position, compute how soon the winner can
+force the game to end while the loser tries to delay it. All positions
+at these boundaries are losing for the player to move.
+
+| q | Recorded boundary | Shortest forced finish sizes and number of boundary entries |
+|---+-------------------+-------------------------------------------------------------|
+| 29 | ten points       | 16 in 182,775 cases, 18 in 11,203, 20 in 1                 |
+| 31 | eleven points    | 17 in 1,548,166 cases, 19 in 289,405, 21 in 8              |
+
+The counts are for stored strategy branches with multiplicity, before
+expanding symmetric copies. The two sets of entries come from different
+opening strategies and have no assumed probability distribution.
+
+A rare long entry can be shortened by changing the last recorded move
+at its parent. At 29 the sole exception, with finite prefix
+0, 30, 310, 82, 331, 184, 800, 260, takes 20 points under optimal play
+from that position. Replacing the last cell 260 by 95 reduces its forced
+finish to 16. At 31 there are eight exceptions. Replacing their eleventh
+moves reduces the forced finish from 21 to 17 in every case. All these
+replacements preserve the opening strategy's coverage of opponent moves.
+Thus the second player can force a win by 18 from the empty board at 29,
+and the first player can force a win by 19 at 31. The [[file:finish.json][deadline corrections]]
+give every exceptional prefix and replacement. Each new position is
+checked under unrestricted play.
+
+The smallest possible terminal arcs have size 13 at order 29 and 14 at
+order 31. In each case that smallest size would give the win to the
+player who loses under optimal play from the empty board. The static
+minimum gives a lower bound on a forced finish. Turn parity and the new
+strategies leave 14, 16 or 18 as the optimal finish at 29, and 15, 17
+or 19 at 31. See the original classifications for [[https://combinatorialpress.com/jcmcc-articles/volume-047/minimal-complete-arcs-in-pg2q-q-29/][order 29]] and
+[[https://arxiv.org/abs/1005.3412][order 31]].
+
+* Reproduction and trust boundary
+:PROPERTIES:
+:ID: org:01a22861-9bf0-7046-9630-7b128a6fcb9b
+:ADDED: [2026-11-29 Sun 10:36]
+:END:
+
+Run from the Othello root with Python 3.14, GNU C++ 15.2 for search,
+Rust 1.95 for independent replay, and GAP 4.15 for the frame enumeration.
+The scripts use no random choices to regenerate their results.
+
+#+begin_src sh
+gap -A -q -b notes/C1299/check_orbits.g | python3 notes/C1299/sevenths.py --check-geometry
+python3 notes/C1297/solve.py --check --jobs 12
+python3 notes/C1298/solve.py --check --jobs 12
+python3 notes/C1299/sevenths.py --check --jobs 12
+python3 notes/C1299/sevenths.py --rational --check --jobs 12
+python3 notes/C1299/line.py --check
+python3 notes/C1299/finish.py --corrections-only
+python3 notes/C1299/finish.py --check --jobs 12
+sha256sum --quiet -c notes/C1299/SHA256SUMS
+#+end_src
+
+The two order-31 seventh-move commands accept =--rebuild= to regenerate
+the choices with C++ and compare every word of the proof. For each
+representative seventh the Rust board independently enumerates every
+eighth, checks its supplied ninth, reconstructs every legal tenth and
+solves the position after the supplied eleventh by unrestricted normal
+play. Across the eleven representatives the verifier checks 4,948 eighths
+and 1,106,919 eleven-point positions with multiplicity. The separate
+[[file:rational-q31.json][rational control]] checks 458 eighths and 104,165 eleven-point positions
+for its specified seventh. The checksum manifest
+includes the source of both older certificates used in the finish-time
+comparison, their proof data, and the new checkers and results.
+
+The deadline search tests whether a designated player can force a win
+before a fixed move number. A terminal position wins for the previous
+player. At a nonterminal position the designated player needs one
+successful child and the opponent must have no way to escape the
+deadline. Increasing the bound by two gives the shortest finish the
+winner can force from each recorded boundary position. As an independent
+control, native Ergodis solves complete continuation graphs. Dynamic programming on
+their successor types minimizes distance for the winner and maximizes
+it for the loser. Both methods agree on all four small-field orbit
+representatives and on the selected order-29 and order-31 continuations
+of the common line (544,600 and 87,541 distinct positions). In the
+private Ergodis checkout the control runs with
+
+#+begin_src sh
+python3 analysis/projective-cap/fixed.py --flip-controls --check --provider "$HOME/.cache/ergodis/target/ergodis/release/libergodis_datalog_module.so"
+#+end_src
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22861-9bed-70d6-a4b3-d6e1ecd7ccd8
+:ADDED: [2026-11-29 Sun 10:36]
+:END:
+
+- The earlier certificate favored two rare symmetric replies. Every
+  legal reply wins for its chooser at 31 on this six, even the 540
+  replies that destroy all projective symmetry. The smaller fields
+  invalidate a win criterion based solely on either exceptional orbit.
+  The next larger order with both types is 61. Its 2,912 legal sevenths
+  form 48 free orbits and the same two exceptional orbits. One losing
+  seventh at 61 would disprove the prediction that every seventh wins
+  whenever both types occur. Its six-point game value remains open.
+- The rational seven shows exactly how a common secant arrangement can
+  leave different continuation games. Two pairs of legal future points
+  switch compatibility in opposite directions. A criterion predicting
+  the winner in a new field from the remaining points and their lines
+  with one another remains open.
+- The matching play through move 16 exhibits one extra terminal move at
+  31. Whether optimal resistance from the empty board also changes the
+  length by exactly one remains open. [[file:../C1300/index.org][C1300]] requires a winning deadline
+  together with a delaying strategy that rules out the preceding
+  deadline of the same parity.

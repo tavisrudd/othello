@@ -1,0 +1,151 @@
+[
+  {
+    "q": 29,
+    "original_finish_sizes": {
+      "16": 182775,
+      "18": 11203,
+      "20": 1
+    },
+    "tested_deadline": 18,
+    "guaranteed_by": 18,
+    "corrections": [
+      {
+        "old_finite_prefix": [
+          0,
+          30,
+          310,
+          82,
+          331,
+          184,
+          800,
+          260
+        ],
+        "new_last_cell": 95
+      }
+    ]
+  },
+  {
+    "q": 31,
+    "original_finish_sizes": {
+      "17": 1548166,
+      "19": 289405,
+      "21": 8
+    },
+    "tested_deadline": 19,
+    "guaranteed_by": 19,
+    "corrections": [
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          424,
+          607,
+          639,
+          295,
+          694,
+          555,
+          722
+        ],
+        "new_last_cell": 84
+      },
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          117,
+          382,
+          639,
+          182,
+          694,
+          350,
+          340
+        ],
+        "new_last_cell": 75
+      },
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          117,
+          382,
+          639,
+          182,
+          694,
+          593,
+          550
+        ],
+        "new_last_cell": 68
+      },
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          377,
+          639,
+          731,
+          550,
+          95,
+          184,
+          524
+        ],
+        "new_last_cell": 362
+      },
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          377,
+          639,
+          731,
+          550,
+          95,
+          524,
+          184
+        ],
+        "new_last_cell": 220
+      },
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          204,
+          639,
+          654,
+          860,
+          379,
+          163,
+          939
+        ],
+        "new_last_cell": 76
+      },
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          557,
+          639,
+          669,
+          593,
+          319,
+          197,
+          525
+        ],
+        "new_last_cell": 86
+      },
+      {
+        "old_finite_prefix": [
+          0,
+          32,
+          107,
+          415,
+          639,
+          884,
+          583,
+          377,
+          952
+        ],
+        "new_last_cell": 179
+      }
+    ]
+  }
+]

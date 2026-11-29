@@ -30,6 +30,13 @@ regular pentad at least eleven sixths win. Its [fixed sixth](../C1297/report--fi
 leaves exactly (q−5)(q−9) replies across the odd fields where the
 pentad exists.
 
+After this fixed sixth the first player loses with every one of 480
+sevenths at 29 and wins with every one of 572 at 31. From the empty
+board the second player can force a win by move 18 at 29 and the first
+player by move 19 at 31. A common line of play and an asymmetric
+seven-point example isolate how changing the field alters which future
+points can be played together. [Field comparison](../C1299/report--field-flip.org)
+
 ## Earlier approaches
 
 The fixed-depth and local one-label routes are closed. Total
@@ -162,6 +169,7 @@ results below retain their stated scopes.
 | `q=3,9,17,19` planes | computed P |
 | q23 on-conic escape layer | complete bucket census plus rules-only DAG check |
 | q25 on-conic escape layer | complete all-P bucket census |
+| q = 29 plane | second-player win, independently replayed finite strategy |
 | q = 31 plane | first-player win, independently replayed finite strategy |
 | all odd planes are P | false by q = 31 |
 
@@ -190,14 +198,16 @@ results below retain their stated scopes.
 
 ## Active queue
 
-1. **C1296.** Verify the order-31 counterexample in Lean, starting with the
+1. **C1300.** Determine the earliest finishes the winning players can
+   force at orders 29 and 31. The first tighter deadlines are 16 and 17.
+2. **C1296.** Verify the order-31 counterexample in Lean, starting with the
    frame-to-empty implication and the strategy checker.
-2. **C82 / C520.** The original prerequisite was a sound geometric reply
+3. **C82 / C520.** The original prerequisite was a sound geometric reply
    family. The q = 31 result supplies no uniform family to count.
-3. C74 and C81 concern restricted constructions. C13 and C30 concern
+4. C74 and C81 concern restricted constructions. C13 and C30 concern
    finite proof and certificate work at other orders.
 
 The opening values at other orders and the least odd counterexample are
 separate questions.
 
-go C1296 cap verify the order-31 counterexample in Lean
+go C1300 cap determine the optimal finish at orders 29 and 31

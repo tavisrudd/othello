@@ -1,0 +1,112 @@
+{
+  "q": 31,
+  "finite_six": [
+    32,
+    415,
+    454,
+    71
+  ],
+  "raw_sha256": "2e2443c0c181144dbf48e3898e2d4db7592e327bd4047fcd4f204054d3c67b94",
+  "winning_sevenths": 572,
+  "orbits": [
+    {
+      "seventh": [
+        0,
+        3
+      ],
+      "orbit": 60,
+      "eighths": 449,
+      "checked_elevens": 100355
+    },
+    {
+      "seventh": [
+        0,
+        4
+      ],
+      "orbit": 60,
+      "eighths": 449,
+      "checked_elevens": 100287
+    },
+    {
+      "seventh": [
+        0,
+        5
+      ],
+      "orbit": 60,
+      "eighths": 450,
+      "checked_elevens": 100644
+    },
+    {
+      "seventh": [
+        0,
+        6
+      ],
+      "orbit": 60,
+      "eighths": 450,
+      "checked_elevens": 100709
+    },
+    {
+      "seventh": [
+        0,
+        7
+      ],
+      "orbit": 20,
+      "eighths": 448,
+      "checked_elevens": 99809
+    },
+    {
+      "seventh": [
+        0,
+        8
+      ],
+      "orbit": 60,
+      "eighths": 450,
+      "checked_elevens": 100736
+    },
+    {
+      "seventh": [
+        0,
+        10
+      ],
+      "orbit": 60,
+      "eighths": 450,
+      "checked_elevens": 100723
+    },
+    {
+      "seventh": [
+        0,
+        11
+      ],
+      "orbit": 60,
+      "eighths": 449,
+      "checked_elevens": 100310
+    },
+    {
+      "seventh": [
+        3,
+        5
+      ],
+      "orbit": 60,
+      "eighths": 451,
+      "checked_elevens": 101095
+    },
+    {
+      "seventh": [
+        3,
+        14
+      ],
+      "orbit": 60,
+      "eighths": 451,
+      "checked_elevens": 101169
+    },
+    {
+      "seventh": [
+        5,
+        25
+      ],
+      "orbit": 12,
+      "eighths": 451,
+      "checked_elevens": 101082
+    }
+  ]
+}
