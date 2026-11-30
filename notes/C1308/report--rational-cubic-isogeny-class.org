@@ -1,0 +1,287 @@
+#+title: Rational cubic threefolds in the isogeny classes of the quadratic twists of 324c2
+#+date: 2026-11-30
+
+* Two quadratic twists and one rational cubic for each
+:PROPERTIES:
+:ID: org:01a22dee-dca5-706b-8c40-aba0c96d1e15
+:ADDED: [2026-11-30 Mon 12:29]
+:END:
+
+Let \(E:y^2=x^3-189x-999\) be 324c2 and write \(T=E^{(-19)}\).
+For \(d\in\mathbb Q^*/\mathbb Q^{*2}\), consider smooth cubic
+threefolds \(X/\mathbb Q\) such that their intermediate Jacobian
+\(J(X)\) is isogenous over \(\mathbb Q\) to \((E^{(d)})^5\). The
+following table exhausts their \(\mathbb Q\)-isomorphism classes.
+There is no restriction on the isogeny degree or the pullback of the
+canonical principal polarization.
+
+| Square class of d | Smooth cubic over the rationals | Marked pencil parameter |
+|-------------------+----------------------------------+-------------------------|
+| 1                 | \(X_3\)                          | \(s=3,\ t=3,\ z=9\)     |
+| −19               | \(X_9\)                          | \(s=9,\ t=3/4,\ z=81\)  |
+| Every other class | None                             |                         |
+
+Here the subscript is \(s\) in the [[file:../C1307/report--elliptic-factor.org][marked cubic pencil]].
+In particular the rational direct Fano-surface construction on \(T^5\),
+allowing every smooth cubic over \(\mathbb Q\) and every five rational
+maps from its Fano surface to \(T\), spans precisely the known line in
+the symmetric-fifth Griffiths group. The full group can contain other
+rational cycles. Transfers from cubics over extensions with no rational
+isogeny to this pure power also lie outside this statement.
+
+* A classification independent of isogeny degree
+:PROPERTIES:
+:ID: org:01a22dee-dca5-706b-8c40-ab9fa9a077c4
+:ADDED: [2026-11-30 Mon 12:29]
+:END:
+
+Choose any rational isogeny from \(T^5\) to a principally polarized
+\((B,\lambda)/\mathbb Q\). Write \(D\) for the positive definite
+symmetric matrix of its pullback polarization. The geometric
+endomorphism ring of \(T\) is \(\mathbb Z\) by the two ordinary
+reductions in the [[file:report--isogeny-trace-obstruction.org][non-CM and residual image calculation]].
+Consequently every geometric rational endomorphism of the transported
+fivefold is a multiplicity matrix in \(M_5(\mathbb Q)\) defined over
+\(\mathbb Q\). The alternating pairing is the elliptic pairing times
+\(D\). Let \(M_p\) denote the self-dual lattice of \(B\) inside the
+rational Tate module of \(T^5\).
+
+At odd primes the [[file:report--odd-degree-polarizations.org][local eigenlattice proof]] applies without a
+hypothesis on the degree. At \(p\ge5\), \(M_p\) is the original
+elliptic Tate module tensored with one multiplicity lattice \(L_p\)
+that is self-dual for \(D\). At 3 the two conjugation eigenspaces
+have multiplicity lattices \(L_3^{\#}\) and \(L_3\), with
+\(3L_3^{\#}\subseteq L_3\subseteq L_3^{\#}\). The larger lattice
+occurs on the stable 3-isogeny line modulo 3. A superscript sharp
+means the dual for \(D\).
+
+At 2 the [[file:report--all-scalar-twelve.org][4-division field calculation]] proves that the integral span
+of the Galois image contains \(2M_2(\mathbb Z_2)\). Indeed choose
+four Galois elements reducing modulo four to \(I+2E_{ij}\).
+Their differences from the identity, divided by two, are a basis of
+\(M_2(\mathbb Z_2)\) by reduction modulo two. Write \(M\) for the quotient's Tate lattice
+at 2 and put \(P=M_2(\mathbb Z_2)M\). Saturation gives
+\(P=T_2(T)\otimes U\) for some multiplicity lattice \(U\), and
+\(2P\subseteq M\subseteq P\). By self-duality
+\(P^{\#}\subseteq M\subseteq P^{\#}/2\), using the alternating
+dual on the tensor product and scalar division by two. Saturating
+the latter inclusion gives \(2P\subseteq P^{\#}\). Put
+\(L_2=U^{\#}\). We have \(2L_2^{\#}\subseteq L_2\subseteq L_2^{\#}\).
+
+On \(V=L_2^{\#}/L_2\) the form \(b=2D\bmod2\) is nondegenerate,
+where elements are represented by vectors in \(L_2^{\#}\). In
+\(P/P^{\#}=V\oplus V\), the subgroup \(M/P^{\#}\) is Lagrangian
+and stable under \((x,y)\mapsto(y,x+y)\), a residual Galois generator.
+Its two projections agree and span \(V\) by saturation. Its binary
+dimension equals \(\dim V\), so it is the graph of an operator \(S\)
+on \(V\). The precise conditions are
+\[
+                 S^2+S+I=0,\qquad bS=S^t b .
+\]
+The first condition is stability and the second is isotropy. In
+particular \(a=\dim V\) is even. Conversely every such graph
+gives a stable self-dual Tate lattice with the required saturation.
+
+The local \(L_p\) assemble to a positive definite integral lattice
+\(L\) of rank five. Its discriminant group is killed by six and its
+determinant is \(2^a3^b\), with \(a=0,2,4\) and \(0\le b\le5\).
+Intrinsically \(L=\operatorname{Hom}_{\mathbb Q}(T,B)\) with its
+polarization norm. A vector in the rational Hom space gives an
+integral map exactly when it takes the original elliptic Tate lattice
+into \(M_p\) everywhere. At 3 take the smaller of the two lattices.
+At 2 both \((x,0)\) and \((0,x)\) lie in the residual graph only
+for \(x=0\). These tests give exactly \(L_p\). The local integrality
+criterion follows by clearing denominators and factoring a morphism
+killing the full \(n\)-torsion through multiplication by \(n\).
+
+Conversely take an integral basis of \(L\) with Gram matrix \(D\).
+Write \(K_p=\ker(D\bmod p)\), identified with the \(p\)-primary
+discriminant group by \(v\mapsto v/p\). In the two elliptic
+coordinates enlarge the original lattice by \((v/3,0)\) for
+\(v\in K_3\) on the stable line, and by \((u/2,Su/2)\) for
+\(u\in K_2\), using lifts of these residues. Equivalently quotient
+\(T^5\) by the corresponding rational subgroups of its 3- and
+2-torsion. The kernel is maximal isotropic for the polarization
+with matrix \(D\), so the descended polarization is principal.
+Thus every target arises from a kernel of exponent dividing six
+once the pullback matrix can vary. Two data give polarized-isomorphic
+targets exactly when an integral lattice isometry transports one graph
+to the other. Necessity follows from intrinsic Hom and the Tate
+lattices. Sufficiency follows because the isometry and its inverse
+preserve all quotient Tate lattices and the polarization.
+
+* Seventy-four lattices and eighty polarized isomorphism classes
+:PROPERTIES:
+:ID: org:01a22dee-dca5-706b-8c40-ab9e8ace6d50
+:ADDED: [2026-11-30 Mon 12:29]
+:END:
+
+The [[file:isogeny_class_grams.json][Gram witnesses]] use upper-triangular entries in row order.
+The [[file:isogeny_class_polarizations.py][checker]] enumerates all positive definite genera of the stated
+rank, determinant and local Jordan scales dividing six. These lattices
+are odd: an even Gram matrix modulo two is alternating and has even
+rank, whereas \(5-a\) is odd. Within each genus the checker verifies
+that the supplied Gram matrices are pairwise nonisometric and that
+the sum of reciprocals of their full isometry group orders equals
+the genus mass. This certifies the 74 witnesses without relying on a
+search cutoff. They can also be obtained from Sage's
+=genera((5,0), determinant, max_scale=6)= and =g.representatives()=,
+up to ordering and change of basis.
+
+For each witness the checker enumerates all symmetric binary matrices
+\(bS\), retains precisely the solutions of the graph equations, and
+takes orbits under the full lattice isometry group. In these coordinates
+\(b\) is the reduction of \(KDK^t/2\) for a binary row basis \(K\)
+of \(K_2\) lifted to integers. The stabilizer of the graph is the
+full geometric polarized automorphism group. Its elements are
+rational because the geometric rational endomorphism algebra is
+already defined over \(\mathbb Q\).
+
+| Exponent a at 2 | Genera | Lattices | Polarized classes | Split | Indecomposable |
+|-----------------+--------+----------+-------------------+-------+----------------|
+|               0 |     10 |       12 |                12 |    12 |              0 |
+|               2 |     20 |       40 |                30 |    30 |              0 |
+|               4 |     14 |       22 |                38 |    34 |              4 |
+
+A product decomposition supplies an integral self-adjoint projector
+\(p\), hence a polarized involution \(g=I-2p\) distinct from
+\(\pm I\). Conversely such an involution splits the variety if
+\((I-g)/2\) preserves the quotient lattice. The checker tests all
+involutions in the stabilizer. It can discard any nonidentity
+residue \(g\bmod2\) on \(L\) since an integral projector acts
+integrally on Hom. Independently, for each of the four surviving
+classes it builds the lattice of symmetric endomorphisms from
+\(DP\) symmetric integral and direct quotient-lattice congruences.
+No nonzero endomorphism in that lattice has trace norm at most two,
+excluding a factor of dimension one or two.
+
+The [[file:report--level-twelve-fivefold.org][theta criterion]] tests the characteristic of the unique centered
+triple point required for a smooth cubic. The Galois action on
+quotient 2-torsion is obtained from the five actual mod-four
+generators: matrices congruent modulo four have identical action
+because \(M\) lies between the original lattice and its half
+in the reconstructed coordinates. The verifier also checks complex
+conjugation separately in the original real eigenbasis.
+
+| Hom determinant | Polarized automorphisms | Jointly fixed odd characteristics, automorphisms and Galois | Geometric cubic type |
+|-----------------+-------------------------+-------------------------------------------------------------+----------------------|
+|              48 |                     120 |                                                           1 | \(X_9\)               |
+|             144 |                       8 |                                                           0 | Excluded             |
+|             432 |                       8 |                                                           0 | Excluded             |
+|            1296 |                     120 |                                                           1 | \(X_3\)               |
+
+* Identifying both survivors and descending the cubic
+:PROPERTIES:
+:ID: org:01a22dee-dca5-706b-8c40-ab9d6e90a123
+:ADDED: [2026-11-30 Mon 12:29]
+:END:
+
+The [[file:report--twist-target.org][reciprocal pair]] and the [[file:report--twist-certificate.org][nonvanishing certificate]] give
+\(J(X_3)\sim_{\mathbb Q} E^5\) and \(J(X_9)\sim_{\mathbb Q}T^5\).
+Indeed the five rational incidence maps give independent rational Hom
+vectors: dependence would kill their nonzero alternating projected
+cycle. Their map on the five-dimensional Albanese is therefore an
+isogeny, composing with the rational 3-isogeny on the root elliptic
+factor where necessary.
+
+Thus two actual candidates in the census are \(J(X_9)\) and
+\(J(X_3)^{(-19)}\), twisting the latter polarized variety by its
+central automorphism \([-1]\). Both are geometrically smooth cubic
+intermediate Jacobians. The projectivized tangent cone of the centered
+theta divisor of \(J(X)\) recovers \(X\) over its ground field. A
+central quadratic twist acts by a scalar on the tangent space, hence
+trivially on its projectivization. It leaves the descended cubic cone
+unchanged. See [[https://purehost.bath.ac.uk/ws/portalfiles/portal/373426370/Prym_varieties_and_cubic_threefolds_over_Z.pdf][Prym varieties and cubic threefolds over the integers, Proposition 4.4.24]].
+
+The two candidates are distinct over \(\mathbb Q\). An isomorphism
+would identify their descended cones and thus identify \(X_3\) and
+\(X_9\) over \(\mathbb Q\). Their intermediate Jacobians would then be
+rationally isogenous. For non-CM \(E\), rational Hom between two
+distinct quadratic twists vanishes: the geometric rational Hom line
+carries their nontrivial quotient character. This contradicts the two
+known elliptic-power isogenies. The two candidates therefore account
+for both survivors. The twisted \(J(X_3)\) cannot be a cubic
+intermediate Jacobian over \(\mathbb Q\): its rational cone recovers
+\(X_3\), whose own intermediate Jacobian has the other isogeny class.
+
+The Hom norm distinguishes their lattice rows. At \(s=3\) the
+[[file:../C1307/report--elliptic-factor.org][order-five group sum]] has as image an embedded elliptic curve
+\(C_3\simeq E\). Its induced polarization degree \(m\) divides
+five. Indeed the orthogonal projector on this image is both the
+group average and \(\iota\iota^\dagger/m\) for its inclusion \(\iota\).
+Since five times the projector is integral with image in the curve,
+\(5\iota^\dagger\) factors through multiplication by \(m\).
+The adjoint \(\iota^\dagger\) has connected kernel by duality, so
+it carries the full \(m\)-torsion onto \(C_3[m]\). This implies
+\(m\mid5\). Indecomposability excludes \(m=1\). Twisting the
+inclusion gives a norm-five map from \(T\) to the twisted Jacobian.
+The determinant-48 witness has no vector of norm five while the
+determinant-1296 witness has twelve. This labels the two rows.
+
+Finally central twisting by the character of \(-19d\) takes the
+isogeny class of \((E^{(d)})^5\) to that of \(T^5\) and leaves the
+descended projective theta cone unchanged. Whenever \(X/\mathbb Q\)
+has its intermediate Jacobian in the former class, its twisted
+polarized Jacobian must be one of the two survivors, because it
+is still geometrically a cubic intermediate Jacobian. The cone
+forces \(X\simeq_{\mathbb Q} X_3\) or \(X_9\). Their known rational
+isogeny classes and the vanishing of rational Hom between distinct
+quadratic twists force respectively \(d=1\) and \(d=-19\). Both
+existence statements were verified on the indicated fibres.
+
+* What the classification closes for the cycle
+:PROPERTIES:
+:ID: org:01a22dee-dca5-706b-8c40-ab9c4a0f10d4
+:ADDED: [2026-11-30 Mon 12:29]
+:END:
+
+Given a rational cubic and five rational maps from its Fano surface
+to \(T\), first pass to their Albanese homomorphisms. Translations
+act trivially modulo geometric algebraic equivalence. The
+[[file:report--marking-and-detector.org][degree-one projectors and signed permutation average]] make the
+projected class alternating and multilinear in the five Hom vectors.
+If they are dependent, the projected class vanishes. Otherwise they
+give a rational isogeny to \(T^5\), forcing the cubic to be \(X_9\).
+Changing from its five marked incidence maps to these five vectors
+multiplies the class by the rational determinant. The [[file:report--twist-certificate.org][known class]]
+is nonzero, proving that this direct construction has rank exactly one.
+No assertion about the rank of the entire rational Griffiths group
+is needed.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22dee-dca5-706b-8c40-ab9bcab49b8f
+:ADDED: [2026-11-30 Mon 12:29]
+:END:
+
+From =notes/C1308/= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python isogeny_class_polarizations.py | cmp - isogeny_class_polarizations.json
+sha256sum -c isogeny_class_polarizations.sha256
+#+end_src
+
+The [[file:isogeny_class_polarizations.json][certificate]] records all 44 genus masses, all residual orbits,
+the four trace-norm checks, and the odd-characteristic and Hom-vector
+counts. The [[file:isogeny_class_polarizations.sha256][manifest]] pins the inputs and implementation. Genus
+completeness uses Sage's local genus and mass implementation and
+exact PARI isometry computations. The decomposition tests use two
+different descriptions of symmetric endomorphisms for the four
+indecomposable targets. The geometric identifications use the known
+sources and tangent-cone descent. There has been no independent
+referee review of this census or the descent argument.
+
+- Settled. The complete scalar level-twelve exclusion led to a finite
+  classification for arbitrary rational isogenies. Its 2,880
+  indecomposable kernels occur among the two noncubic isomorphism
+  classes, since every quotient in that family failed the real test.
+- Settled. The second geometric cubic appearing in the census is a
+  central quadratic twist. Projectivizing the tangent cone removes
+  that twist, whereas the rational isogeny class remembers it.
+- Open. For a second rational cycle on \(T^5\), the direct rational
+  Fano route is exhausted. A concrete next source is a cubic with
+  Albanese rationally isogenous to \(T^3\times E^2\). Over
+  \(\mathbb Q(\sqrt{-19})\) identify the two \(E\)-factors with
+  \(T\). Conjugation negates both corresponding maps, giving positive
+  sign on the alternating projection. Existence of a suitable mixed
+  cubic and independence of its transferred cycle both remain open.

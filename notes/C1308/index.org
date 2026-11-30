@@ -26,6 +26,13 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
+The [[file:report--rational-cubic-isogeny-class.org][rational isogeny-class theorem]] classifies smooth cubic threefolds
+over the rationals with intermediate Jacobian rationally isogenous to a
+fifth power of a quadratic twist of 324c2. Exactly the untwisted curve
+and the minus-nineteen twist occur, with one rational cubic each. On
+the latter twist every rational direct Fano-surface construction gives
+a multiple of the known nonzero cycle.
+
 The [[file:report--rational-pair-97.org][176c2 certificate]] proves that two cycles defined over \(\mathbb Q\)
 are independent on the symmetric-fifth summand of the same elliptic
 fifth power. Their local graph rows at 23 and 97 have determinant
@@ -125,7 +132,12 @@ complex conjugation rule out a cubic intermediate Jacobian for all
 16 indecomposable gluings among the 81 tested. The
 [[file:report--all-scalar-twelve.org][complete scalar level-twelve classification]] exhausts all 26,811
 rational kernels on the pure fifth power. The 2,880 indecomposable
-cases all fail the joint odd theta characteristic test.
+cases all fail the joint odd theta characteristic test. The
+[[file:report--rational-cubic-isogeny-class.org][all-degree polarization census]] finds 80 rational polarized classes,
+four indecomposable. Only the known cubic at the marked parameter 9
+realizes a rational intermediate Jacobian in this isogeny class.
+A mixed power with three copies of the twist and two of 324c2 is a
+possible source by quadratic transfer.
 
 A second rational class on this twist would require a different cycle
 construction. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the

@@ -1,0 +1,1950 @@
+{
+  "genera": [
+    [
+      0,
+      0,
+      1,
+      "1/3840"
+    ],
+    [
+      0,
+      1,
+      1,
+      "1/576"
+    ],
+    [
+      0,
+      1,
+      1,
+      "1/768"
+    ],
+    [
+      0,
+      2,
+      1,
+      "1/192"
+    ],
+    [
+      0,
+      2,
+      2,
+      "5/1152"
+    ],
+    [
+      0,
+      3,
+      1,
+      "1/192"
+    ],
+    [
+      0,
+      3,
+      2,
+      "5/1152"
+    ],
+    [
+      0,
+      4,
+      1,
+      "1/576"
+    ],
+    [
+      0,
+      4,
+      1,
+      "1/768"
+    ],
+    [
+      0,
+      5,
+      1,
+      "1/3840"
+    ],
+    [
+      2,
+      0,
+      1,
+      "1/2304"
+    ],
+    [
+      2,
+      0,
+      1,
+      "1/384"
+    ],
+    [
+      2,
+      1,
+      1,
+      "1/192"
+    ],
+    [
+      2,
+      1,
+      2,
+      "1/96"
+    ],
+    [
+      2,
+      1,
+      2,
+      "5/2304"
+    ],
+    [
+      2,
+      1,
+      2,
+      "5/384"
+    ],
+    [
+      2,
+      2,
+      2,
+      "5/384"
+    ],
+    [
+      2,
+      2,
+      2,
+      "5/576"
+    ],
+    [
+      2,
+      2,
+      3,
+      "5/96"
+    ],
+    [
+      2,
+      2,
+      4,
+      "5/192"
+    ],
+    [
+      2,
+      3,
+      2,
+      "5/384"
+    ],
+    [
+      2,
+      3,
+      2,
+      "5/576"
+    ],
+    [
+      2,
+      3,
+      3,
+      "5/96"
+    ],
+    [
+      2,
+      3,
+      4,
+      "5/192"
+    ],
+    [
+      2,
+      4,
+      1,
+      "1/192"
+    ],
+    [
+      2,
+      4,
+      2,
+      "1/96"
+    ],
+    [
+      2,
+      4,
+      2,
+      "5/2304"
+    ],
+    [
+      2,
+      4,
+      2,
+      "5/384"
+    ],
+    [
+      2,
+      5,
+      1,
+      "1/2304"
+    ],
+    [
+      2,
+      5,
+      1,
+      "1/384"
+    ],
+    [
+      4,
+      0,
+      1,
+      "1/768"
+    ],
+    [
+      4,
+      1,
+      1,
+      "1/1440"
+    ],
+    [
+      4,
+      1,
+      1,
+      "1/192"
+    ],
+    [
+      4,
+      1,
+      2,
+      "5/768"
+    ],
+    [
+      4,
+      2,
+      1,
+      "1/576"
+    ],
+    [
+      4,
+      2,
+      2,
+      "5/384"
+    ],
+    [
+      4,
+      2,
+      3,
+      "5/192"
+    ],
+    [
+      4,
+      3,
+      1,
+      "1/576"
+    ],
+    [
+      4,
+      3,
+      2,
+      "5/384"
+    ],
+    [
+      4,
+      3,
+      3,
+      "5/192"
+    ],
+    [
+      4,
+      4,
+      1,
+      "1/1440"
+    ],
+    [
+      4,
+      4,
+      1,
+      "1/192"
+    ],
+    [
+      4,
+      4,
+      2,
+      "5/768"
+    ],
+    [
+      4,
+      5,
+      1,
+      "1/768"
+    ]
+  ],
+  "lattices": [
+    {
+      "determinant": 1,
+      "gram_index": 0,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 3,
+      "gram_index": 1,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 4,
+      "gram_index": 2,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 12,
+      "gram_index": 3,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 1,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 3,
+      "gram_index": 4,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 9,
+      "gram_index": 5,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 12,
+      "gram_index": 6,
+      "orbits": []
+    },
+    {
+      "determinant": 36,
+      "gram_index": 7,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 12,
+      "gram_index": 8,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 9,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 1,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 9,
+      "gram_index": 10,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 27,
+      "gram_index": 11,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 12,
+      "orbits": []
+    },
+    {
+      "determinant": 108,
+      "gram_index": 13,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 12,
+      "gram_index": 14,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 15,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 12,
+      "gram_index": 16,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 17,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 1,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 16,
+      "gram_index": 18,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 12,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 48,
+      "gram_index": 19,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 20,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 48,
+      "gram_index": 21,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 22,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 4,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 4,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 23,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 1,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 24,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 25,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 12,
+      "gram_index": 26,
+      "orbits": []
+    },
+    {
+      "determinant": 36,
+      "gram_index": 27,
+      "orbits": []
+    },
+    {
+      "determinant": 36,
+      "gram_index": 28,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 4,
+      "gram_index": 29,
+      "orbits": []
+    },
+    {
+      "determinant": 9,
+      "gram_index": 30,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 27,
+      "gram_index": 31,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 32,
+      "orbits": []
+    },
+    {
+      "determinant": 108,
+      "gram_index": 33,
+      "orbits": []
+    },
+    {
+      "determinant": 81,
+      "gram_index": 34,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 35,
+      "orbits": []
+    },
+    {
+      "determinant": 324,
+      "gram_index": 36,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 37,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 38,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "orbit_size": 12,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 39,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 40,
+      "orbits": []
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 41,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 12,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 12,
+      "gram_index": 42,
+      "orbits": []
+    },
+    {
+      "determinant": 108,
+      "gram_index": 43,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 1,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 44,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 45,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 46,
+      "orbits": []
+    },
+    {
+      "determinant": 108,
+      "gram_index": 47,
+      "orbits": []
+    },
+    {
+      "determinant": 48,
+      "gram_index": 48,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 12,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 49,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 50,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 51,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 52,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 4,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 4,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 53,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 1,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 54,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 55,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 56,
+      "orbits": []
+    },
+    {
+      "determinant": 36,
+      "gram_index": 57,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 27,
+      "gram_index": 58,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 81,
+      "gram_index": 59,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 60,
+      "orbits": []
+    },
+    {
+      "determinant": 108,
+      "gram_index": 61,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 62,
+      "orbits": [
+        {
+          "automorphism_order": 8,
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "independent_trace_norm": {
+            "gram_determinant": 3057647616,
+            "nonzero_through_five": 8,
+            "nonzero_through_two": 0
+          },
+          "orbit_size": 12,
+          "rational_odd": [],
+          "real_odd_count": 0,
+          "split": false
+        }
+      ]
+    },
+    {
+      "determinant": 243,
+      "gram_index": 63,
+      "orbits": [
+        {
+          "gluing": [],
+          "orbit_size": 1,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 64,
+      "orbits": []
+    },
+    {
+      "determinant": 972,
+      "gram_index": 65,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 66,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 6,
+          "split": true
+        },
+        {
+          "gluing": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 6,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 67,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "orbit_size": 12,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 68,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 2,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 972,
+      "gram_index": 69,
+      "orbits": []
+    },
+    {
+      "determinant": 3888,
+      "gram_index": 70,
+      "orbits": [
+        {
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 12,
+          "split": true
+        }
+      ]
+    },
+    {
+      "determinant": 48,
+      "gram_index": 71,
+      "nonzero_hom_vectors_through_degrees_1_to_5": [
+        0,
+        0,
+        20,
+        50,
+        50
+      ],
+      "orbits": [
+        {
+          "automorphism_order": 120,
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "independent_trace_norm": {
+            "gram_determinant": 339738624,
+            "nonzero_through_five": 32,
+            "nonzero_through_two": 0
+          },
+          "orbit_size": 12,
+          "rational_odd": [
+            1021
+          ],
+          "real_odd_count": 1,
+          "split": false
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 72,
+      "orbits": [
+        {
+          "automorphism_order": 8,
+          "gluing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "independent_trace_norm": {
+            "gram_determinant": 3057647616,
+            "nonzero_through_five": 8,
+            "nonzero_through_two": 0
+          },
+          "orbit_size": 12,
+          "rational_odd": [],
+          "real_odd_count": 0,
+          "split": false
+        }
+      ]
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 73,
+      "nonzero_hom_vectors_through_degrees_1_to_5": [
+        0,
+        0,
+        0,
+        0,
+        12
+      ],
+      "orbits": [
+        {
+          "automorphism_order": 120,
+          "gluing": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "independent_trace_norm": {
+            "gram_determinant": 339738624,
+            "nonzero_through_five": 32,
+            "nonzero_through_two": 0
+          },
+          "orbit_size": 12,
+          "rational_odd": [
+            1023
+          ],
+          "real_odd_count": 1,
+          "split": false
+        }
+      ]
+    }
+  ],
+  "polarized_classes": {
+    "cubic_candidate": 2,
+    "split": 76,
+    "theta_excluded": 2
+  },
+  "schema": 1
+}

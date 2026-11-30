@@ -165,6 +165,6 @@ short-vector search. The remaining orbits use exact PARI enumeration.
   polarizations in two further coordinate orbits. The odd theta test
   excludes both. These are counts of source orbits, with no assertion
   that the resulting polarized fivefolds are mutually nonisomorphic.
-- Open. The second rational cycle on the fixed twist remains unknown.
-  Extending the exclusion beyond the scalar pullback requires allowing
-  general positive definite polarization matrices.
+- The [[file:report--rational-cubic-isogeny-class.org][full rational isogeny-class census]] now includes every positive
+  definite pullback matrix. The second rational cycle on the fixed
+  twist remains unknown.
