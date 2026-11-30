@@ -85,10 +85,9 @@ requires the coefficient prime to avoid the product of \(11^i-1\) for
 (\(11^3=-1\bmod37\)). Thus this sufficient proof of local rigidity
 does not apply. Actual admissibility at 37 remains undecided.
 
-The next local test is at 71 with coefficients modulo 29. There are
-87 points on E over the residue field, −11 is a square, and the order
-of 11 modulo 29 is 28. These facts clear this obstruction at 11.
-The Fano graph value and full admissibility at 29 still need verification.
+The [[file:report--order-two-at-29.org][calculation at 71]] gives a nonzero class at 29 and verifies
+Peng's admissibility conditions for that prime. The analytic implication
+and its dependence on the preprint's cohomological input are discussed there.
 
 * Replay
 :PROPERTIES:

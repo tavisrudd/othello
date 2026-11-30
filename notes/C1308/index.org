@@ -26,15 +26,16 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-On 176c2 the [[file:report--selmer-and-central-value.org][Selmer and analytic bounds]] put two independent rational
-Fano classes in the 7-adic Bloch–Kato Selmer group and restrict the
-symmetric-fifth analytic order to zero or two. Proving exact central
-vanishing would establish order two. The Selmer lower bound also
-holds for density one of the integral parameters in the reciprocal family.
-The [[file:report--central-vanishing-base-change.org][biquadratic transfer]] preserves the analytic order and gives a nonzero
-37-adic Selmer class. At 11 the known local rigidity test misses 37.
-Testing the Fano cycle at 71 with coefficients modulo 29 is the next
-way to meet that local condition.
+On 176c2 the [[file:report--order-two-at-29.org][order-29 graph certificate and admissibility proof]] give a
+primitive 29-adic Fano class. Applying Peng's stated rank-zero theorem
+gives exact symmetric-fifth analytic order two over the rationals.
+Its higher-rank Shimura-cohomology input (Proposition 3.2.4) still
+needs an independently verified reference for an unconditional claim.
+The [[file:report--central-vanishing-base-change.org][biquadratic transfer]] preserves the analytic order. Independently,
+[[file:report--selmer-and-central-value.org][the earlier bounds]] put two rational Fano classes in the 7-adic Selmer
+group of 176c2 and restrict the analytic order to zero or two. The
+7-adic lower bound holds for density one of the integral parameters in
+the reciprocal family.
 
 The [[file:report--quadratic-fano-transfers.org][quadratic-transfer theorem]] exhausts the mixed isogeny classes of
 324c2 and its minus-nineteen twist. Direct Fano transfers to the

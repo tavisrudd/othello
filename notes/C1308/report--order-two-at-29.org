@@ -1,0 +1,228 @@
+#+title: The first 176c2 Fano class at 29 and the analytic order implied by Peng's theorem
+#+date: 2026-11-30
+
+* Statement and dependence on the literature
+:PROPERTIES:
+:ID: org:01a22e43-e7ca-72de-8d85-6d10f9ddd63b
+:ADDED: [2026-11-30 Mon 14:02]
+:END:
+
+Let \(E:y^2=x^3-x^2-77x+289\) be 176c2, let \(F=\mathbb Q(\sqrt3,\sqrt{-11})\),
+and set \(V=\operatorname{Sym}^5 V_{29}(E)(-2)\) in the covariant Tate-module
+convention. The first rational Fano half-trace gives a nonzero class in
+\(H^1_f(\mathbb Q,V)\) whose restriction to \(H^1_f(F,V)\) is nonzero.
+At 71 its graph evaluation on the minimal elliptic curve is (20,32) of
+exact order 29. This result is independent of the analytic rank-zero theorem.
+
+The prime 29 satisfies the six admissibility conditions in Definition 5.1.6 of
+[[https://arxiv.org/pdf/2509.18615v1][Peng, On the Beilinson–Bloch–Kato conjecture for polarized motives]] for this
+symmetric fifth over F. Taking Theorem 5.1.8 of that preprint as stated gives
+\[
+     L(\operatorname{Sym}^5 E,3)=0,\qquad
+     \operatorname{ord}_{s=3}L(\operatorname{Sym}^5 E,s)=2.
+\]
+There is a qualification to citing this as an unconditional result.
+For the ranks involved here, Peng's proof of Proposition 3.2.4 sends the
+reader to a prospective sequel to Kisin–Shin–Zhu for Hypothesis 3.2.3.
+It cites Chen–Zou for the endoscopic classification. The remaining input
+describes the actual Galois representations in the characteristic-zero
+cohomology of standard indefinite unitary Shimura varieties, including an
+almost-cuspidal case in odd rank. This audit verifies the arithmetic of
+our application. We have not independently verified a proof of that input
+for the required ranks six and seven. The precise conclusion currently
+carried by the card is order two assuming Peng's stated rank-zero theorem.
+
+The earlier [[https://arxiv.org/pdf/1912.11942v3][Liu et al., Proposition 3.2.11]] states the cuspidal case and refers its
+higher-rank proof to the same work. [[https://arxiv.org/abs/2602.09831][Corato-Zanarella (2026)]] still lists
+the sequel as in preparation. His independent central-value criterion,
+Theorem 1.1.4, requires the CM extension to be unramified at all finite
+places; our extension ramifies above 11. The public
+[[https://arxiv.org/abs/2110.05381][Kisin–Shin–Zhu stable trace formula]] is the predecessor cited by Peng.
+
+* The cycle calculation
+:PROPERTIES:
+:ID: org:01a22e43-e7ca-72de-8d85-6d0f22daff9f
+:ADDED: [2026-11-30 Mon 14:02]
+:END:
+
+Use branch A, the projector and half-trace of the
+[[file:report--rational-pair-97.org][rational pair on 176c2]]. The two roots of −11 modulo 71 are 29 and 42.
+The pre-isogeny curve has a cyclic group of order 87 with generator
+(1,13). The mod-29 cup system has rank three. Its evaluation on the five
+raw logarithms is (0,−1,0,0,−1) before the factor eight from the cycle
+and the cup normalization. All five logarithms are computed on each
+marking. The two with nonzero coefficient are 81 and 63 on both.
+Thus the graph logarithm is \(-8(81+63)=8\bmod 29\).
+Multiplication by 30 projects the cyclic group of order 87 onto its
+29-primary part and acts as one modulo 29. After the degree-three
+isogeny and the factor nine from the other four graph coordinates, the
+point is (39,38) in the quotient chart for each marking. Their half-sum
+maps to (20,32) on the minimal equation. The projectors, isogeny and
+half-trace have denominators prime to 29. Frobenius on the elliptic Tate
+module at 71 has distinct eigenvalues 1 and 71 modulo 29; the symmetric
+fifth after twisting has a unique fixed direction.
+
+The [[file:selmer_29.json][direct graph evaluation]] sums rational chords line by line. For both
+markings an independent calculation of the two contributing coordinates
+recovers all five edge coordinates using incidence over an extension
+field and sums by Frobenius orbits. It checks 6,027 and 4,116 lines
+against the trace formula, with respectively 3,071 and 1,374 separate
+transverse chord checks per marking. The two procedures share the cubic,
+the line enumerator and isogeny conventions. See the incidence results
+for [[file:selmer_29_incidence_29.json][marking 29]] and [[file:selmer_29_incidence_42.json][marking 42]].
+
+For \(T=\operatorname{Sym}^5 T_{29}(E)(-2)\), the determinant of
+\(1-\mathrm{Frob}_5\) is \(10044/125\equiv14\bmod29\). Thus
+\((V/T)^{G_{\mathbb Q}}=0\). The integral Abel–Jacobi class has nonzero
+reduction and survives in rational cohomology. In particular it is
+indivisible by 29 in the integral cohomology lattice. The
+[[file:report--selmer-and-central-value.org][finite local conditions]] follow as before, using good reduction at the
+coefficient prime. Corestriction after restriction is multiplication by
+four, giving the assertion over F.
+
+* Admissibility of 29
+:PROPERTIES:
+:ID: org:01a22e43-e7ca-72de-8d85-6d0e4e33abe2
+:ADDED: [2026-11-30 Mon 14:02]
+:END:
+
+The maximal real subfield is \(F^+=\mathbb Q(\sqrt3)\), of degree two.
+Take the cuspidal symmetric-fifth lift of the non-CM elliptic form and its
+solvable base change to F. Cuspidality persists: its Galois representation
+stays absolutely irreducible after restriction, as is also proved below
+at 29. The infinity type is cohomological of trivial coefficient and the
+fifth power is conjugate self-dual. The strong coefficient field can be
+taken to be the rationals: the normalized Hecke polynomials are rational
+and the elliptic symmetric powers already furnish the required rational
+compatible system. This is Peng's elliptic case (Lemma 5.1.7(1)). Its
+representation \(\rho_{\Pi,29}(3)\) is precisely V via the Weil pairing.
+The [[file:admissibility_29.py][finite-field checker]] implements the numerical tests below.
+
+1. *Size and good places (Λ1, Λ2).* Here \(r=3\) and \(29\ge 14\). The ramified
+   rational primes of F are 2, 3, 11. The bad primes of E are 2 and 11.
+   Consequently the places in \(\Sigma^\Pi_+\) are exactly those above
+   2, 3, 11 and none is above 29.
+
+2. *Residual image (Λ3, Λ4-1 and the irreducibility in Λ5).* At 11 the
+   split multiplicative curve has Tate valuation three, hence residual
+   inertia over the rationals contains a nontrivial transvection. At 5
+   the characteristic polynomial on \(E[29]\) has discriminant −11,
+   a nonsquare modulo 29. The global image is irreducible. Conjugating
+   the transvection therefore supplies one with a different fixed line.
+   In the basis of these two lines their powers give every upper and
+   lower elementary unipotent over the prime field. They generate
+   \(\mathrm{SL}_2(\mathbb F_{29})\); the cyclotomic determinant gives
+   \(\mathrm{GL}_2(\mathbb F_{29})\). The commutator survives restriction
+   to the abelian extension \(F(\mu_{29})\). Over F the determinant is
+   still surjective: the biquadratic field has no common nontrivial
+   subfield with the cyclic cyclotomic field, whose unique quadratic
+   subfield is \(\mathbb Q(\sqrt{29})\). The symmetric fifth is absolutely
+   irreducible on the special linear group because its highest weight is
+   five, less than 29. The central element −I acts by −1, supplying Λ4-1.
+
+3. *The inert element (Λ4-2).* Since F is Galois, all its CM reflex fields
+   are contained in F, and Peng's reflexive closure is F itself. At 13,
+   the real field splits and the CM extension is inert. Take arithmetic
+   Frobenius at a place of the real field over 13. Its elliptic trace
+   is −4, with roots 5 and 20 modulo 29. In the notation of
+   [[https://arxiv.org/pdf/1912.11942v3][Liu et al., Notation 2.6.2]], \(h_\gamma\) is the first component of the
+   square. Its eigenvalues on the twisted symmetric fifth are
+   \(a^{2(5-i)}b^{2i}/13^4\) for \(0\le i\le5\), giving
+   \(\{1,7,20,23,24,25\}\) in \(\mathbb F_{29}\). The fixed eigenspace has
+   dimension one and −13 is absent. Also \(13^2\ne1\bmod29\).
+   The element lies in the nonidentity component and has order prime to
+   29 since its square has semisimple first component and a scalar
+   second component. This verifies Lemma 2.3.4 directly.
+
+4. *Rigidity at the bad places (Λ5).* Use the explicit sufficient
+   inequalities in the proof of [[https://arxiv.org/pdf/2108.06998v1][Liu et al., Proposition 4.1.1]].
+   The residue sizes in F above 2, 3, 11 are respectively 4, 3, 11.
+   Their orders modulo 29 are 14, 28, 28, all larger than rank six.
+   At 11 the real field splits, the CM extension has ramification
+   index two, and E remains split multiplicative with Tate valuation six.
+   At 3 the curve has good reduction, with trace −1 and residue size
+   three. The ratio of its two roots has order 30 in
+   \(\mathbb F_{29^2}^\times\); none of its powers from −5 through 5
+   equals three, as verified directly.
+
+   At 2 the valuation of the j-invariant over the rationals is 13.
+   Thus E has potentially good reduction, whose j-invariant is zero
+   in characteristic two and hence supersingular. Over the completion
+   of F one can reach good reduction by a totally ramified extension
+   of degree at most 24. Indeed, the finite inertia image on the
+   3-adic Tate module injects into \(\mathrm{SL}_2(\mathbb F_3)\):
+   its determinant is unramified and the kernel of reduction on
+   \(1+3M_2(\mathbb Z_3)\) has no torsion. Modulo the kernel of inertia,
+   lift a residue Frobenius; the closed group it generates splits the
+   quotient onto \(\widehat{\mathbb Z}\). Its fixed subfield has the
+   required degree, trivial residue extension, and good reduction by
+   Néron–Ogg–Shafarevich. This degree is less than 29. The possible
+   supersingular traces over \(\mathbb F_4\) are among −4, −2, 0, 2, 4.
+   The possible eigenvalue-ratio orders are 1, 2, 3; no power can equal
+   an element of order 14. This verifies the good-reduction inequality
+   without choosing a good model. At 29 the field is unramified and
+   good reduction gives regular Fontaine–Laffaille weights spanning
+   five (the six successive weights of the symmetric fifth).
+   The polarized representation is unramified at the other finite places.
+
+5. *Cohomological genericity (Λ6).* The prime 23 splits completely in
+   F and \(a_{23}=3\). The residual roots are 15 and 17. All ratios
+   between distinct symmetric-fifth Satake parameters are contained in
+   \(\{4,5,6,7,9,13,16,20,22,25\}\), which excludes both 1 and 23.
+   A common normalization of the parameters cancels in these ratios.
+   This holds at both real-field places over 23. Chebotarev in the
+   compositum of F with the 29-division field supplies primes with
+   the same data outside any finite enlarged level. At these split
+   places the simple factors have Coxeter number six, below 29.
+   The argument in Peng, Lemma 3.8.2 (L6), using
+   [[https://arxiv.org/pdf/2505.04329v2][Yang–Zhu, Example 1.3 and Theorem 1.5]], gives the required concentration
+   in middle degree for the proper Shimura varieties. Properness here
+   follows from definiteness at the other real place.
+
+* Analytic implication and mystery ledger
+:PROPERTIES:
+:ID: org:01a22e43-e7ca-72de-8d85-6d0d0ec16dcf
+:ADDED: [2026-11-30 Mon 14:02]
+:END:
+
+If the central value over F were nonzero, Peng's Theorem 5.1.8 at 29
+would give a zero Selmer group there. The class computed above rules this
+out. The [[file:report--central-vanishing-base-change.org][three certified nonzero companion twists]] transfer the vanishing to the
+rationals. The [[file:report--selmer-and-central-value.org][curvature calculation]] then gives exact order two. Setting the now-zero
+central term to zero in that calculation further gives
+\(40.146790<L''(3)<40.146793\), under the same theorem.
+
+- The exceptional numerical coincidence at 37 has a concrete replacement.
+  The order of 11 modulo 29 exceeds six, and an actual primitive cycle
+  survives at 29.
+- The outstanding dependency for a self-contained literature chain is
+  the characteristic-zero Shimura-cohomology input described above.
+  Yang–Zhu supplies generic concentration in degree, a different
+  assertion from the specific Galois representation inside that degree.
+  The present calculation gives no upper bound for the Selmer dimension.
+- The two contributing raw coordinates suffice for a second local
+  verification. The vanishing coefficients on the other three are
+  the solution of the complete cup equations for this prime.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22e43-e7c9-70c5-852f-2ee543b8977d
+:ADDED: [2026-11-30 Mon 14:02]
+:END:
+
+From =notes/C1308= with Sage 10.9, run the following and compare stdout
+with the corresponding tracked JSON. The direct and incidence calculations
+choose the lexicographically least generator of order 87; no random choices
+affect the resulting group sums.
+
+#+begin_src sh
+sage -python selmer_29.py
+sage -python selmer_29_incidence.py 29
+sage -python selmer_29_incidence.py 42
+sage -python admissibility_29.py
+sage -python selmer_37.py
+sha256sum -c selmer_29.sha256
+#+end_src
+
+The final cycle command reproduces the previous order-37 control.
+[[file:selmer_29.sha256][The manifest]] pins the programs, outputs and existing input manifests.
