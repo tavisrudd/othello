@@ -1,0 +1,16 @@
+{
+  "strict_prime_norm_bound": 6400,
+  "field_discriminant_absolute": "146507665725543664799646062520263314591114720934133906281470435169691742922847677187815035981791232",
+  "degree": 48,
+  "real_places": 6,
+  "prime_ideals": 843,
+  "free_orbits": 138,
+  "faithful_factor_base_rank": 276,
+  "input_elements": 162,
+  "principal_divisor_rank": 324,
+  "joint_rank": 324,
+  "generation_inequality_margin_in_thousandths": [
+    1122,
+    1123
+  ]
+}

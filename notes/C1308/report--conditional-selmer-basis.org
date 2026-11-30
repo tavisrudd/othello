@@ -1,0 +1,170 @@
+#+title: The two Fano classes span the 176c2 Selmer group under class-group GRH
+#+date: 2026-11-30
+
+* Rank and integral basis
+:PROPERTIES:
+:ID: org:01a22ea0-77bf-70ba-9edb-f33e732ca637
+:ADDED: [2026-11-30 Mon 15:43]
+:END:
+
+For \(E:y^2=x^3-x^2-77x+289\) (176c2), put
+\(T=\operatorname{Sym}^5T_7(E)(-2)\) and \(V=T\otimes\mathbb Q_7\).
+Assume the Riemann hypothesis for the nontrivial unramified ideal-class
+Hecke characters of the marked degree-48 field \(M\). Then
+\[
+ H^1_f(\mathbb Q,V)=\mathbb Q_7 A\oplus\mathbb Q_7 B .
+\]
+The two previously constructed rational Fano classes also give a
+\(\mathbb Z_7\)-basis of the preimage of this Selmer group in integral
+cohomology for the specified lattice \(T\). The [[file:report--rational-pair-97.org][graph determinant at 23 and 97]]
+is a unit, so their reductions are independent and Nakayama gives the
+integral assertion. This is a result for the named elliptic curve and
+coefficient prime.
+
+Unconditionally the calculation gives
+\[
+ 2\leq\dim_{\mathbb Q_7} H^1_f(\mathbb Q,V)\leq 2+\delta,
+ \qquad \delta=\dim_{\mathbb F_7}\mathrm{Cl}(M)[7]_\theta .
+\]
+The [[file:report--seven-adic-selmer-descent.org][residual descent]] embeds the reduction of the saturated Selmer lattice
+in a Kummer space of dimension \(4+\delta\). Two necessary equations
+are independent already on global units. The only use of GRH is to
+show that the small prime ideals tested below generate the ideal class
+group. The [[file:report--order-two-at-29.org][analytic order-two argument]] has a separate outstanding input
+on higher-rank Shimura cohomology. The algebraic calculation gives the
+rank equality with analytic order under the two stated inputs together.
+
+* Four units and two independent equations
+:PROPERTIES:
+:ID: org:01a22ea0-77bf-70ba-9edb-f33d1398e9c0
+:ADDED: [2026-11-30 Mon 15:43]
+:END:
+
+The [[file:selmer_unit_coordinates.json][four units]] are given by 48 integral coordinates each in PARI's
+basis of the marked field. Short elements from products of shared prime
+ideals gave principal divisors with repeated factors. Integer relations
+between their faithful projections cancelled the valuations exactly.
+Expanding the products gave the four units. The verifier starts with
+their coordinates, checks integrality and absolute norm one, and checks
+both relative norms to the degree-16 and degree-24 subfields are one.
+
+At the completely split prime 65731, the four projected units have an
+invertible matrix on the first four marked lines, with determinant
+\(3\bmod7\). Equivariant Dirichlet units give dimension four for this
+character, so these units account for its entire space modulo seventh
+powers. With the [[file:report--selmer-descent-unit-tests.org][ordinary normalization and split marking]] already fixed,
+the two Selmer tests give the following coordinates.
+
+| Unit | Ordinary at 7 | Moment at 65731 |
+|------+---------------+-----------------|
+|    1 |             0 | \((0,4)\)       |
+|    2 |             2 | \((0,4)\)       |
+|    3 |             4 | \((0,1)\)       |
+|    4 |             4 | \((0,4)\)       |
+
+The determinant from the first two units and the second moment
+coordinate is \(-8\equiv6\pmod7\). The first moment coordinate vanishes
+on the whole unit eigenspace. The ordinary equation and the full moment
+at this prime have a two-dimensional common kernel there. These
+arithmetic equations apply to every reduction of a rational Selmer class.
+
+Reversing the character weights gives determinant \(4\bmod7\) on the
+same four lines. Both faithful eigenspaces have dimension four.
+Consequently the four units and their translates by the marked
+generator \(\sigma\) span the full rank-eight simultaneous relative
+norm kernel over \(\mathbb Z_7\). Indeed the two eigenvalues on that
+kernel are distinct modulo seven, so \(u,\sigma u\) recover both
+projections of each \(u\). In particular the index of these eight
+generators in the relative units is finite and prime to seven.
+
+* Small prime ideals and the role of GRH
+:PROPERTIES:
+:ID: org:01a22ea0-77bf-70ba-9edb-f33cf9fda03f
+:ADDED: [2026-11-30 Mon 15:43]
+:END:
+
+Let \(\Delta=\langle\sigma\rangle=\mathrm{Gal}(M/K)\), of order six.
+In its group ring put
+\[
+ J=(1-\sigma^3)(2-\sigma^2-\sigma^4)
+   =2+\sigma-\sigma^2-2\sigma^3-\sigma^4+\sigma^5 .
+\]
+It acts by six on the two faithful characters and by zero on every
+other character. In particular, it suffices to work with ordinary
+fractional ideal divisors modulo seven and apply \(J\).
+
+There are 843 prime ideals of norm less than 6400. Exactly 138 free
+\(\Delta\)-orbits contribute to the faithful part of their span in
+the divisor group, with two dimensions per orbit. The verifier factors
+the principal ideals of [[file:selmer_class_relations.json][162 explicit algebraic integers]]. For each
+divisor \(D\) it uses the principal relations \(JD,\sigma JD\). These
+have rank 324. Adjoining \(J\mathfrak p\) for every one of the 843
+small prime ideals leaves that rank at 324. All computations retain
+the auxiliary primes occurring in the relations. Thus the images of
+all small prime ideals vanish on both faithful components of
+\(\mathrm{Cl}(M)/7\), unconditionally.
+
+The [[https://www.math.u-bordeaux.fr/~kbelabas/pub/OnBach.pdf#page=6][Belabas–Diaz y Diaz–Friedman criterion, Corollary 2.2]],
+uses the signature \((6,21)\), the absolute discriminant
+\(2^{64}7^{49}11^{36}\), and the powers of prime-ideal norms strictly
+below \(T=6400\). Its left side exceeds its right side by a value in
+\((1.122,1.123)\), certified with 128-bit balls. Under the stated
+Hecke GRH these prime ideals generate \(\mathrm{Cl}(M)\). Both faithful
+components of its quotient modulo seven therefore vanish. Applying
+Nakayama to each component of the finite 7-primary group gives
+\(\delta=0\). No class number or conditional PARI class-group output
+is used in the rank test.
+
+* Mystery ledger and unconditional route
+:PROPERTIES:
+:ID: org:01a22ea0-77bf-70ba-9edb-f33bc6c19f3c
+:ADDED: [2026-11-30 Mon 15:43]
+:END:
+
+- The ordinary row and one split-prime moment cut the unit contribution
+  from four to two. The first moment coordinate is identically zero on
+  units for this marking. The second supplies the independent equation.
+- Both faithful components vanish on the full small-prime span.
+  The remaining algebraic question is whether a global faithful
+  7-class can escape this span without GRH.
+- One unconditional route uses the rank-eight relative unit subgroup
+  above in the relative class-number formula. Write \(M_i/K\) for
+  the degree-\(i\) subextension. The zeta quotient
+  \(\zeta_M\zeta_K/(\zeta_{M_2}\zeta_{M_3})\) is the product of the
+  Hecke L-functions of the two faithful characters of \(M/K\).
+  Each has absolute conductor \(2^{16}7^9 11^6\) by the
+  conductor-discriminant formula (square and take the same quotient
+  of absolute discriminants). The task is to rigorously determine
+  the 7-adic valuation of \(h_M h_K/(h_{M_2}h_{M_3})\). This requires
+  a certified special-value enclosure, the regulator and its index
+  correction up to a 7-adic unit, and enough precision and denominator
+  control to recover the valuation. The unit saturation removes one
+  obstruction to this route. The special value and recovery bound
+  are open.
+- The independent analytic question remains the cohomology input to
+  Peng's rank-zero implication or an alternative proof that the
+  central value vanishes on this curve.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22ea0-77bf-70ba-9edb-f33a65f3de7e
+:ADDED: [2026-11-30 Mon 15:43]
+:END:
+
+From =notes/C1308= with Sage 10.9, run
+=sage -python selmer_unit_basis.py= and =sage -python selmer_class_bound.py=.
+Compare stdout with the [[file:selmer_unit_basis.json][unit certificate]] and [[file:selmer_class_bound.json][class-group certificate]].
+Run =sha256sum -c selmer_basis.sha256= to check the scripts, explicit
+inputs, results and earlier input manifest with recorded byte counts.
+
+The unit replay reconstructs the global field and the split-prime
+markings from the elliptic curve. It checks the ordinary logarithm by
+direct modular exponentiation. For the class-group replay, PARI
+factors the principal ideals and transports the ideals themselves
+under the field automorphism. Linear algebra uses every prime
+coordinate. A separate calculation factored the rational norms, took
+individual ideal valuations, and reduced one character coordinate per
+free orbit. Its two rank-162 calculations cover the same 138 orbits.
+Both computations share Sage and PARI field arithmetic. The
+interval test uses Arb and the explicit inequality in the cited
+corollary.

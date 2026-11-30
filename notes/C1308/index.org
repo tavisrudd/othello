@@ -26,18 +26,15 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-The [[file:report--selmer-descent-unit-tests.org][176c2 unit tests]] now give exact ordinary and split-prime rows.
-Two controls give determinant one, each with a different auxiliary
-valuation of one. The projected divisors of 942 mixed inputs are
-independent modulo seven. To obtain a Selmer upper bound, collect
-relations with cancelling valuations and measure the rank of the two
-arithmetic equations on their kernel.
-
-On 176c2 the [[file:report--seven-adic-selmer-descent.org][seven-adic descent plan]] embeds the reductions of the rational
-Selmer lattice into a degree-48 Kummer calculation. Its ambient space has
-four unit directions plus one specified eigenspace of the 7-class group.
-A certified upper bound of two would make the two known cycles an
-integral basis of the propagated Selmer lattice.
+The two rational Fano classes on 176c2 form an integral basis of the
+seven-adic Selmer lattice under GRH for the unramified class characters
+of the descent field. The [[file:report--conditional-selmer-basis.org][basis certificate]] gives four global units and
+two independent necessary equations. Unconditionally the Selmer
+dimension lies between two and two plus the dimension of one specified
+7-class eigenspace. Exact relations kill all 138 relevant prime-ideal
+orbits below norm 6400. GRH enters only in exhausting the class group.
+The four units and their translates also saturate the relative units
+at seven, giving a route to remove this last algebraic assumption.
 
 On 176c2 the [[file:report--order-two-at-29.org][order-29 graph certificate and admissibility proof]] give a
 primitive 29-adic Fano class. Applying Peng's stated rank-zero theorem
@@ -143,13 +140,12 @@ on transverse charts.
 :ADDED: [2026-11-30 Mon 14:24]
 :END:
 
-Use the [[file:report--selmer-descent-unit-tests.org][valuation kernel and marked local tests]] from the
-[[file:report--seven-adic-selmer-descent.org][degree-48 descent]] to bound the specified ideal-class eigenspace
-and certify enough independent local or moment equations. The gate is
-a rigorous upper bound of two on the rational Selmer dimension. To
-identify that dimension unconditionally with the analytic order, also
-close the outstanding cohomology citation or prove central vanishing
-independently on this curve.
+The [[file:report--conditional-selmer-basis.org][basis certificate]] proves the requested upper bound under class-group
+GRH. The unconditional gate is open. Use the saturated relative unit
+subgroup to study the relative class number, or prove unconditional
+generation on the specified 7-class component. Equality with the
+analytic order also needs the outstanding Shimura-cohomology input or
+an independent exact central-vanishing proof.
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:
