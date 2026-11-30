@@ -1,4 +1,4 @@
-#+title: An unconditional special-value test for the faithful 7-class group
+#+title: Four faithful units and one rational test for the 176c2 Selmer bound
 #+date: 2026-11-30
 
 * An exact rational to recover
@@ -7,138 +7,155 @@
 :ADDED: [2026-11-30 Mon 15:48]
 :END:
 
-Let \(K\subset M\) be the marked cyclic sextic extension of the octic
-line field for 176c2, with \(M_i/K\) its degree-\(i\) subextension.
-Let \(\psi\) be either complex order-six character of this extension
-and put \(A=2^{16}7^9 11^6\). The following positive number is rational:
+Let \(M/K\) be the marked cyclic sextic extension of the octic line field,
+\(\sigma\) its generator, and \(M_j/K\) its subextension of degree \(j\).
+Write \(\psi\) for one of its two complex characters of order six and
+\(A=2^{16}7^9 11^6\) for the absolute conductor of its Hecke L-function.
+The four [[file:selmer_unit_coordinates.json][explicit relative units]] determine a four-by-four complex
+logarithm matrix \(Z\) described below. With the normalization of the
+previous regulator certificate, the rational to recover is
 \[
- Y=\frac{A\,|L_K(1,\psi)|^2}{(2\pi)^8 Q_G}
-   =\frac{h_M h_K}{h_{M_2}h_{M_3}\,D i}.
+ W=12^4Y=\left|\frac{\sqrt A\,L_K(1,\psi)}{(4\pi)^4\det Z}\right|^2
+       =\frac{N}{i},\qquad N\in\mathbb Z_{>0},\quad 7\nmid i.
 \]
-Here \(Q_G\) is an explicit archimedean determinant calculated below.
-The positive integers \(D,i\) are prime to seven. In particular
-\(v_7(Y)=0\) would remove the algebraic GRH assumption from the
-[[file:report--conditional-selmer-basis.org][Selmer basis theorem]]. Positive valuation would detect a class
-in at least one of the two faithful characters and would require
-separating them. The octic Hecke value here measures an ideal class
-group. The analytic-order question for the elliptic symmetric fifth
-has its own input.
+Here \(i\) is the index of the four units and their translates in the
+rank-eight group of relative units. A certified interval for the original
+\(Y\) of width below \(10^{-75}\), or for \(W\) of width below \(10^{-71}\),
+suffices to recognize the rational uniquely. The earlier sufficient width
+for \(Y\) was \(10^{-306}\).
 
-The [[file:selmer_relative_regulator.json][certificate]] encloses \(Q_G\), bounds the denominator of \(Y\), and
-gives sufficient absolute precision to recognize \(Y\) uniquely.
-It finds \(Q_G=9.9913381980186\ldots\times10^{21}\) with 326
-certified places after the decimal point. An absolute interval for
-\(Y\) of width below \(10^{-306}\) suffices even at the worst-case
-denominator bound.
-A rigorous special-value enclosure narrow enough to recover \(Y\) is
-the outstanding step on this route.
+If \(v_7(W)=0\), both faithful 7-class components vanish and the
+[[file:report--conditional-selmer-basis.org][two Fano classes span unconditionally]]. A positive valuation counts
+the combined lengths of the two components. Only the component selected
+by the residual descent can permit extra Selmer classes. The special
+value in this formula concerns the class group of \(M\); exact vanishing
+of the elliptic symmetric fifth at its center has a separate [[file:report--order-two-at-29.org][analytic input]].
 
-* Why the unknown indices are prime to seven
+* Why the class-group denominators cancel
 :PROPERTIES:
 :ID: org:01a22ea5-1f3d-7664-906d-1f8d1188c71f
 :ADDED: [2026-11-30 Mon 15:48]
 :END:
 
-Write unit groups modulo torsion additively. All four fields have real
-places, hence torsion \(\{\pm1\}\). Put \(L=U_M\),
-\(S=U_{M_2}+U_{M_3}\) inside \(L\), and let \(C\) be the image of the
-units having both relative norms one. The [[file:report--conditional-selmer-basis.org][unit certificate]] gives eight
-generators for a subgroup \(G\subset C\) of finite index \(i\) prime
-to seven. They are the four explicit units and their \(\sigma\)-translates.
-The rational subspaces of \(S\) and \(C\) meet in zero. With
-\(N_H=\sum_{h\in H}h\), the faithful projector multiple \(J\) satisfies
+Write \(L\) for the units of \(M\) modulo torsion, \(S\) for the sum of
+the units from \(M_2,M_3\), and \(C\) for the image of the units whose
+norms to both fields are one. The known subgroup \(G\subset C\) has index
+\(i\) prime to seven by the two faithful unit minors. Put \(D=[L:S+C]\)
+and \(h_{\rm rel}=h_M h_K/(h_{M_2}h_{M_3})\). We prove
 \[
-  6-J=2N_{\langle\sigma^2\rangle}
-      +3N_{\langle\sigma^3\rangle}-N_\Delta .
+ N=12^4 h_{\rm rel}/D\ \in\mathbb Z_{>0}.
 \]
-Thus \(J L\subset C\), \((6-J)L\subset S\) and
-\(D=[L:S+C]\) divides \(6^{26}\). The index of \(S+G\) in \(L\) is \(D i\).
+For primes away from six, the cyclic-group idempotents split units and
+ideal classes. Extension and norm identify the invariant class groups
+with the classes of each fixed field, since the subgroup orders are
+invertible. Inclusion-exclusion leaves exactly the faithful part of the
+class group in \(h_{\rm rel}\); at these primes \(S+C=L\) locally.
 
-For each field \(F\), let \(R_F\) be the usual regulator, using
-weighted logarithms and omitting one place. Let \(R_{S+G}\) be the
-regulator of that subgroup in \(M\). Then
-\(Q_G=R_{S+G}R_K/(R_{M_2}R_{M_3})\).
-The quotient of Dedekind zeta functions
-\(\zeta_M\zeta_K/(\zeta_{M_2}\zeta_{M_3})\) is
-\(L_K(s,\psi)L_K(s,\bar\psi)\) by character factorization over \(K\).
-The absolute conductor-discriminant identity gives
-\(A^2=|d_M d_K/(d_{M_2}d_{M_3})|\).
-The four signatures for \(K,M_2,M_3,M\) are respectively
-\((2,3),(2,7),(6,9),(6,21)\). Taking residues and substituting
-\(R_{S+G}=D i R_M\) gives the displayed formula for \(Y\).
-For the residue normalization see [[https://math.mit.edu/classes/18.785/2018fa/LectureNotes19.pdf#page=8][Sutherland, Theorem 19.12]].
+For \(\ell=2,3\), take the subgroup \(H=\langle t\rangle\) of order
+\(\ell\), its complement \(H'\), and \(F=M^H\). On \(\ell\)-adic groups let
+\(e=1-|H'|^{-1}\sum_{g\in H'}g\). On applying the invertible-degree
+norm argument to \(H'\), the \(\ell\)-part of \(h_{\rm rel}\) becomes
+\(\#e\mathrm{Cl}(M)_\ell/\#e\mathrm{Cl}(F)_\ell\).
+Put \(U=e(\mathcal O_M^\times\otimes\mathbb Z_\ell)\).
+All fields have a real place and \(e\) kills their roots of unity.
+The fixed units \(U^H\) come from \(F\). The relative units on this
+component are \(C_\ell=\ker N_H\) in \(U\), because \(N_{H'}U=0\).
+The complementary component \((1-e)L_\ell\) comes from \(M^{H'}\), giving
+\(D_\ell=[U:U^H+C_\ell]\), where \(D_\ell\) is the \(\ell\)-part of \(D\).
 
-* The archimedean determinant uses only the eight relative units
+The kernel of extension \(j:e\mathrm{Cl}(F)_\ell\to e\mathrm{Cl}(M)_\ell\)
+injects into \(H^1(H,U)\). Indeed if an extended ideal has generator
+\(x\), its unit cocycle is \(g\mapsto g(x)/x\). A coboundary allows
+one to rescale \(x\) by a unit to a generator in \(F\), and the original
+ideal is principal. This construction commutes with the complement
+action and passage to the \(\ell\)-part.
+See [[https://arxiv.org/abs/math/0605586][González-Avilés on capitulation and unit cohomology]].
+
+Now \(H^1(H,U)=C_\ell/(t-1)U\). Applying \(t-1\) identifies
+\(U/(U^H+C_\ell)\) with \((t-1)U/(t-1)C_\ell\). Hence
+\[
+ D_\ell\,\# H^1(H,U)=[C_\ell:(t-1)C_\ell].
+\]
+On each of the four rational faithful blocks, the eigenvalues of
+\(\sigma\) are \(\xi,\bar\xi\), where \(\xi=e^{\pi i/3}\).
+The right side is \(2^8\) for \(t=\sigma^3\) and \(3^4\) for
+\(t=\sigma^2\). Multiplying \((h_{\rm rel}/D)_\ell\) by this index
+leaves \(\#\operatorname{coker}j\cdot\#H^1(H,U)/\#\ker j\), an integer.
+Thus \(2^8 3^4=12^4\) clears the two possible prime denominators.
+
+* The regulator as a four-by-four determinant
 :PROPERTIES:
 :ID: org:01a22ea5-1f3d-7664-906d-1f8c025d0ef1
 :ADDED: [2026-11-30 Mon 15:48]
 :END:
 
-Write \(X_F\) for the real hyperplane of weighted logarithms at the
-infinite places. The inclusion \(j_{F,L}\) repeats a place with weight
-ratio \(w_v/w_w\), where \(w=1\) at a real place and \(w=2\) at a
-complex one. Use the chart that drops the last coordinate. The sequence
-\[
-  0\to X_K\xrightarrow{I} X_{M_2}\oplus X_{M_3}\oplus\mathbb R^8
-      \xrightarrow{P} X_M\to 0
-\]
-has \(I(k)=(j_{K,M_2}k,-j_{K,M_3}k,0)\).
-The map \(P\) adds the two included vectors and the eight log columns
-of the chosen units with the given real coefficients.
-On the corresponding lattices the kernel is exactly \(U_K\), since
-\(M_2\cap M_3=K\), the torsion groups coincide, and the eight columns
-are independent in the complementary subspace. The image is \(S+G\).
-Taking covolumes gives
-\[
- Q_G=\left|\frac{\det P_{B^c}}{\det I_B}\right|
-     =\sqrt{\frac{\det(PP^{\mathsf t})}{\det(I^{\mathsf t}I)}}.
-\]
-Here \(B\) selects any nonzero four-row minor of \(I\); the complementary
-26 columns belong to \(P\). The second equality follows from
-complementary minors and Cauchy–Binet. This formula cancels the
-three proper-subfield unit lattices before calculating the determinant.
-The verifier encloses all 48 roots, identifies complex conjugation and
-the marked automorphism on them, constructs the subfield places as
-orbits, and computes both determinants with Arb balls.
+The sextic faithful part is a module over \(\mathbb Z[\xi]\).
+The relative norm identities imply \((\sigma^2-\sigma+1)C=0\):
+this operator is \(N_{\langle\sigma^2\rangle}-\sigma N_{\langle\sigma^3\rangle}\).
+On each of four free orbits of infinite places, the six unweighted
+logarithms of a relative unit are
+\((a,b,b-a,-a,-b,a-b)\). On the remaining orbit of length three
+they vanish. Use \(z=a-\xi b\) in each free orbit. The action of
+\(\sigma\) multiplies \(z\) by \(\xi\). Take the four columns of
+\(Z\) from the four units. The ordinary eight-coordinate covolume of
+\(G\) is \(|\det Z|^2\): in each complex coordinate the change from
+\((a,b)\) to \(z\) and the change from a unit and its translate to
+complex scalar multiples have the same absolute area factor.
 
-* A finite denominator bound
+For the usual regulators define \(Q_G=R_{S+G}R_K/(R_{M_2}R_{M_3})\).
+The signatures of \(K,M_2,M_3,M\) are \((2,3),(2,7),(6,9),(6,21)\).
+In the weighted log charts omitting one place, let \(I\) embed
+\(X_K\) diagonally with opposite signs in \(X_{M_2}\oplus X_{M_3}\),
+with eight zero coordinates appended. Let \(P_0\) add the two subfield
+inclusions and the eight faithful chart columns. An inclusion repeats
+each log with weight ratio \(w_v/w_w\), with archimedean weights 1 or 2.
+The corresponding map with the actual units in its last eight columns
+has lattice kernel \(U_K\) and image \(S+G\), by field intersection
+and independence of the relative units. Taking complementary minors
+with \(I_B\) invertible gives the exact chart factor
+\[
+ \kappa=\left|\det(P_0)_{B^c}/\det I_B\right|
+        =5308416=256\cdot 12^4,\qquad Q_G=\kappa |\det Z|^2 .
+\]
+The [[file:selmer_relative_regulator.py][verifier]] computes this factor by rational arithmetic. The compact
+determinant and the full regulator computed by complementary minors
+and Gram determinants agree to all 326 certified decimal places.
+
+Character factorization identifies
+\(\zeta_M\zeta_K/(\zeta_{M_2}\zeta_{M_3})\) with \(L_K(s,\psi)L_K(s,\bar\psi)\).
+The conductor identity is \(A^2=|d_M d_K/(d_{M_2}d_{M_3})|\).
+The [[https://math.mit.edu/classes/18.785/2018fa/LectureNotes19.pdf#page=8][analytic class-number formula]] and \(R_{S+G}=D i R_M\) give
+\(Y=A|L_K(1,\psi)|^2/((2\pi)^8 Q_G)=h_{\rm rel}/(D i)\).
+Substitution of \(\kappa\) gives the formula for \(W\).
+
+* How much precision suffices
 :PROPERTIES:
 :ID: org:01a22ea5-1f3d-7664-906d-1f8b08a89ebb
 :ADDED: [2026-11-30 Mon 15:48]
 :END:
 
-Give logs the norm \(\max_v |\log |u|_v|\), using one unweighted
-ordinary absolute value per embedding. Any nontrivial relative unit
-has log norm at least \(t=1/1024\). Otherwise, at the six real
-embeddings \(|u^2-1|<1/256\), since \(e^{2t}<257/256\). At all 42
-complex embeddings the upper bound is \(513/256\). Their product
-would be less than one, contradicting the nonzero integer
-\(|N_{M/\mathbb Q}(u^2-1)|\). The only possible roots of unity in
-the exact simultaneous norm kernel are trivial.
+In the eight-coordinate chart the maximum of the absolute log values
+has unit ball equal to a product of four hexagons
+\(\max(|a|,|b|,|a-b|)\le1\), each of area three. Distinct relative
+units have log distance at least \(t=1/260\). Otherwise their quotient
+\(u\ne1\) would have \(|u-u^{-1}|\le2\sinh t\) at each of the six real
+embeddings and \(|u-u^{-1}|\le2\cosh t\) at the 42 complex ones.
+The absolute norm would be a nonzero integer strictly below one,
+since \((2\sinh t)(2\cosh t)^7<1\). The only root of unity in the
+simultaneous norm kernel is one.
 
-Let \(S_0\) be an integer upper bound for the sum of the log norms
-of the eight generators, obtained from their certified embeddings.
-Represent the cosets of \(G\) in \(C\) in the centered fundamental
-parallelepiped of \(G\). They have norm at most \(S_0/2\) and are
-mutually at distance at least \(t\). Packing disjoint open balls of
-radius \(t/2\) in this eight-dimensional space gives
-\(i\le (1+1024 S_0)^8\).
-
-For each of the degree-16 and degree-24 fields take an integer upper
-bound \(B_F\) for its Minkowski bound, using \(3<\pi\) and rounding
-up the square root of the discriminant. Each ideal class has an
-integral representative of norm at most \(B_F\). Its number of
-ideals at each norm is bounded by the degree-fold divisor function,
-by comparing Euler factors prime by prime. Summing over norms and
-bounding the harmonic sum gives
-\(h_F\le B_F(1+\log B_F)^{[F:\mathbb Q]-1}\).
-The verifier rounds this estimate up using the binary length of \(B_F\).
-Multiplying the two class-number bounds by \(6^{26}(1+1024S_0)^8\)
-gives an explicit denominator bound \(H\) for \(Y\) in lowest terms.
-Distinct rationals of denominator at most \(H\) differ by at least
-\(1/H^2\). An interval of width below \(1/(2H^2)\) therefore
-suffices. A specific candidate of small denominator may be isolated
-at substantially lower precision by checking its nearest Farey neighbors.
+Balls of radius \(t/2\) about relative-unit lattice points have
+disjoint interiors. Their volume bounds the covolume of \(C\) below.
+Consequently
+\[
+ i\le H=\left\lfloor\frac{|\det Z|^2}{3^4(t/2)^8}\right\rfloor
+   =124222550099444530141089576783353435 .
+\]
+Since \(W=N/i\), distinct candidate values of \(W\) differ by at least
+\(H^{-2}\). For \(Y=W/12^4\) the spacing is at least \((12^4 H^2)^{-1}\).
+The stated widths suffice. For a low-denominator candidate, use its
+two neighbors among rationals of denominator at most \(H\) to decide
+whether a wider certified interval already isolates it.
 
 * Mystery ledger and replay
 :PROPERTIES:
@@ -146,19 +163,17 @@ at substantially lower precision by checking its nearest Farey neighbors.
 :ADDED: [2026-11-30 Mon 15:48]
 :END:
 
-The faithful unit index, the proper-subfield regulators, and the
-denominator bound have all been accounted for in an unconditional
-test. Its remaining numerical input is a certified evaluation of the
-degree-eight Hecke L-function at one, with an explicit truncation
-bound and enough precision to isolate the rational value. A
-floating-point estimate of its value would help choose a precision
-target but cannot by itself determine the valuation.
+The four units serve the local Selmer test, both faithful characters
+of the relative unit group, and the regulator. The rational period
+norm sees both primes of \(\mathbb Z[\xi]\) above seven. The Selmer
+descent uses one. A positive valuation leaves open which prime
+contributes. The Hecke value and the separate central-vanishing
+input for the symmetric fifth remain open.
 
-From =notes/C1308= with Sage 10.9 run =sage -python selmer_relative_regulator.py=
-and compare stdout with [[file:selmer_relative_regulator.json][the certificate]].
-Run =sha256sum -c selmer_relative_regulator.sha256= for hashes and byte
-counts. The [[file:selmer_relative_regulator.py][verifier]] uses 4096-bit Arb root and logarithm enclosures.
-Complementary minors and the Gram determinant give the same certified
-decimal interval. Both checks share the marked algebraic inputs and
-Arb. The script uses the checked field discriminants of the earlier
-descent and never evaluates a Hecke L-function.
+From =notes/C1308= run =sage -python selmer_relative_regulator.py=
+with Sage 10.9. Compare stdout with [[file:selmer_relative_regulator.json][the certificate]] and run
+=sha256sum -c selmer_relative_regulator.sha256=. The script rebuilds
+the marked tower, certifies the embedding permutations, and checks the
+logarithms and determinants with 4096-bit Arb balls. The three determinant
+evaluations share the same field and root enclosures. The integer bound
+uses the local cohomology proof above. The Hecke value is unevaluated.

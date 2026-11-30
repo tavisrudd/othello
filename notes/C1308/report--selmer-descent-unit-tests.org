@@ -10,10 +10,10 @@
 The ordinary test at 7 and the global moment at 65731 now act on explicit
 elements of the marked degree-48 field. Two elements give determinant one.
 Each has a valuation of one at a different auxiliary prime, so both lie
-outside the candidate Selmer space. A separate test proves that all 942 explicitly collected mixed inputs
-have independent projected divisors, even when combined. The two Fano classes still give the
-lower bound of two. The upper bound and the class-group contribution
-\(\delta\) in the [[file:report--seven-adic-selmer-descent.org][descent]] remain open.
+outside the candidate Selmer space. The 942 mixed inputs here have
+independent projected divisors. The [[file:report--conditional-selmer-basis.org][basis certificate]] subsequently
+found four actual units and proved rank two for the necessary equations
+on their span. This report records how the two tests are normalized.
 
 Write \(A,B\) in the table for the two test inputs, independently of the
 names of the Fano cycles. The ordinary coordinate is normalized against
@@ -165,9 +165,9 @@ independent equations there suffice if \(\delta=0\).
 - Settled here: the character orientation, ordinary normalization,
   change of marked basis, and both individual tests can be checked
   without any class-group assumption.
-- Open: two independent constraints on admissible inputs, and a rigorous
-  upper bound for \(\delta\). The previous qualification on exact analytic
-  order, involving the cohomology input to Peng's theorem, also stands.
+- The shared-prime construction in the [[file:report--conditional-selmer-basis.org][basis certificate]] supplies
+  admissible inputs. The unconditional bound on the class contribution
+  is the subject of the [[file:report--relative-class-number.org][relative class-number test]].
 
 From =notes/C1308= with Sage 10.9, compare stdout from each command with
 its like-named JSON. The second command also uses NumPy. The relation

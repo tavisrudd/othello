@@ -19,16 +19,10 @@ Its candidate space has dimension
     \delta=\dim_{\mathbb F_7}\mathrm{Cl}(M)[7]_\theta .
 \]
 Here \(\theta\) is one specified order-six character of \(M/K\).
-The four unit directions are exact. The class-group contribution and
-the rank of the constraints on this space are open.
-
-First project explicit units to this character. Test one global moment at
-65731 and the ordinary-line condition at the degree-one place over 7.
-In parallel bound the character component of the class group. A certified
-\(\delta=0\) and two independent rows of any combination finish the
-algebraic argument. The moment quotient is the seven-torsion of a
-rank-zero elliptic twist. Its arithmetic suggests seeking the second row
-at 7. All the fields and three test primes have been constructed below.
+The [[file:report--conditional-selmer-basis.org][unit and ideal-class certificates]] complete the two-row test
+proposed below. They give the upper bound \(2+\delta\) unconditionally
+and two under class-character GRH. The [[file:report--relative-class-number.org][relative class-number test]]
+uses the same units for the remaining unconditional class-group question.
 
 The payoff also includes an integral assertion. Let \(S_T\) be the
 preimage of \(H^1_f(\mathbb Q,V)\) in \(H^1(G_{\mathbb Q,S},T)\),
@@ -301,10 +295,9 @@ with a geometric basis at the fixed coefficient prime seven.
   representation to a Kummer calculation of degree 48, with precisely
   four unit directions. The field construction also verifies the
   predicted signature \((6,21)\).
-- Open: the order-seven ideal classes in the faithful character,
-  the rank of the residue-symbol matrix, and whether any surplus
-  residual solutions lift. No class-group bound or moment minor is
-  reported by the field checker.
+- The two local rows have rank two on global units. The remaining
+  algebraic question is the unconditional ideal-class contribution in
+  the specified character and, if it survives, which classes lift.
 - Open separately: an independent proof covering the cohomology input
   in Peng's rank-zero implication, or an alternative exact vanishing.
 
@@ -317,5 +310,5 @@ steps by irreducibility, and the field signature by real-root counting.
 An independent permutation calculation gives the predicted archimedean
 orbit lengths. At each split prime the division polynomial and square
 tests are checked against two rational points with primitive Weil pairing.
-Both finite-field checks use Sage. Independent class-group and
-local-constraint verifiers remain deliverables of the attack.
+Both finite-field checks use Sage. The [[file:report--conditional-selmer-basis.org][basis certificate]] gives the
+later local-constraint and projected ideal-relation checks.

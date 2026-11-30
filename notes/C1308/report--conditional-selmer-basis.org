@@ -64,9 +64,21 @@ the two Selmer tests give the following coordinates.
 
 The determinant from the first two units and the second moment
 coordinate is \(-8\equiv6\pmod7\). The first moment coordinate vanishes
-on the whole unit eigenspace. The ordinary equation and the full moment
-at this prime have a two-dimensional common kernel there. These
-arithmetic equations apply to every reduction of a rational Selmer class.
+on the whole unit eigenspace. Write \(H\) for the residual Kummer space,
+\(U\) for its four-dimensional unit subspace, and \(B\) for the pair
+of rows (ordinary, second moment). Since \(B|_U\) is onto, restriction
+of the Kummer class-group map gives an unconditional exact sequence
+\[
+ 0\longrightarrow \ker(B|_U)\longrightarrow \ker(B|_H)
+     \longrightarrow \mathrm{Cl}(M)[7]_\theta\longrightarrow 0 .
+\]
+Indeed, any class-group lift can be adjusted by a unit to kill both
+rows. Their kernel on \(H\) has dimension exactly \(2+\delta\), with
+a two-dimensional unit kernel. The reductions of the two Fano classes
+give a plane in \(\ker(B|_H)\). Identifying that plane with the unit
+kernel before bounding the class group would require showing that
+both geometric reductions have zero ideal-class image. Further local
+conditions and integral liftability can still constrain the full kernel.
 
 Reversing the character weights gives determinant \(4\bmod7\) on the
 same four lines. Both faithful eigenspaces have dimension four.
@@ -127,10 +139,10 @@ is used in the rank test.
 - Both faithful components vanish on the full small-prime span.
   The remaining algebraic question is whether a global faithful
   7-class can escape this span without GRH.
-- The [[file:report--relative-class-number.org][relative class-number formula]] reduces an unconditional test to
-  one degree-eight Hecke L-value over the octic field. The eight
-  relative units give a rigorous regulator enclosure and an explicit
-  rational recovery bound. The certified special value is open.
+- The [[file:report--relative-class-number.org][relative class-number formula]] uses the same four units in a
+  four-by-four determinant. After a fixed normalization, the period
+  norm is an integer divided by their relative-unit index.
+  Its denominator bound gives a sufficient special-value precision.
 - The independent analytic question remains the cohomology input to
   Peng's rank-zero implication or an alternative proof that the
   central value vanishes on this curve.

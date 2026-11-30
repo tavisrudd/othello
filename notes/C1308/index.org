@@ -26,84 +26,47 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-The two rational Fano classes on 176c2 form an integral basis of the
-seven-adic Selmer lattice under GRH for the unramified class characters
-of the descent field. The [[file:report--conditional-selmer-basis.org][basis certificate]] gives four global units and
-two independent necessary equations. Unconditionally the Selmer
-dimension lies between two and two plus the dimension of one specified
-7-class eigenspace. Exact relations kill all 138 relevant prime-ideal
-orbits below norm 6400. GRH enters only in exhausting the class group.
-The four units and their translates also saturate the relative units
-at seven. The [[file:report--relative-class-number.org][relative class-number test]] reduces an unconditional
-attack to a certified octic Hecke special value.
+On 176c2 write \(a=\operatorname{ord}_{s=3}L(\operatorname{Sym}^5E,s)\)
+and \(r=\dim_{\mathbb Q_7}H^1_f(\mathbb Q,\operatorname{Sym}^5V_7(E)(-2))\).
+The unconditional statement is
+\[
+ a\in\{0,2\},\qquad a\le 2\le r\le 2+\delta .
+\]
+The [[file:report--rational-pair-97.org][two rational Fano classes]] generate a direct summand of the
+integral Selmer lattice by the unit graph minor at 23 and 97. The
+[[file:report--selmer-and-central-value.org][center and its second derivative]] give the analytic upper bound.
+Rank equality here is equivalent to both bounds meeting at two.
 
-On 176c2 the [[file:report--order-two-at-29.org][order-29 graph certificate and admissibility proof]] give a
-primitive 29-adic Fano class. Applying Peng's stated rank-zero theorem
-gives exact symmetric-fifth analytic order two over the rationals.
-Its higher-rank Shimura-cohomology input (Proposition 3.2.4) still
-needs an independently verified reference for an unconditional claim.
-The [[file:report--central-vanishing-base-change.org][biquadratic transfer]] preserves the analytic order. Independently,
-[[file:report--selmer-and-central-value.org][the earlier bounds]] put two rational Fano classes in the 7-adic Selmer
-group of 176c2 and restrict the analytic order to zero or two. The
-7-adic lower bound holds for density one of the integral parameters in
-the reciprocal family.
+- Algebraic side. Four global units and two independent necessary
+  equations leave a two-dimensional unit kernel and one possible
+  source of excess, the 7-class eigenspace of dimension \(\delta\).
+  The [[file:report--conditional-selmer-basis.org][basis theorem]] eliminates it under class-character GRH.
+  Unconditionally the [[file:report--relative-class-number.org][same four units give a four-by-four regulator]]
+  and a rational whose 7-adic valuation bounds \(\delta\). A unit
+  numerator finishes this side.
+- Analytic side. It suffices to prove central vanishing. The
+  [[file:report--order-two-at-29.org][first Fano class at coefficient prime 29]] and the
+  [[file:report--central-vanishing-base-change.org][biquadratic transfer]] imply it using Peng's stated rank-zero theorem.
+  Its higher-rank Shimura-cohomology input still needs independent verification.
+- Family scope. The [[file:report--rational-pair-review.org][reciprocal-family specialization]]
+  carries the lower bound two to density one of positive integral
+  parameters. The upper bounds above concern the named fiber 176c2.
 
-The [[file:report--quadratic-fano-transfers.org][quadratic-transfer theorem]] exhausts the mixed isogeny classes of
-324c2 and its minus-nineteen twist. Direct Fano transfers to the
-twist's fifth power span exactly the known rational line for every
-quadratic field except the third cyclotomic field. There the all-degree
-problem reduces to finite data on 74 lattices.
+The other named target is the minus-nineteen twist of 324c2. Its
+[[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two
+directions on the original fifth power over \(\mathbb Q(\sqrt{-19})\).
+The [[file:report--rational-cubic-isogeny-class.org][rational isogeny-class classification]] and
+[[file:report--isogeny-trace-obstruction.org][all-degree pencil obstruction]] explain why the direct rational
+constructions there supply only one line. The [[file:report--quadratic-fano-transfers.org][quadratic transfer classification]]
+leaves the third cyclotomic field open, with 74 lattices to test.
+The task headings below retain the classification and review evidence.
 
-The [[file:report--rational-cubic-isogeny-class.org][rational isogeny-class theorem]] classifies smooth cubic threefolds
-over the rationals with intermediate Jacobian rationally isogenous to a
-fifth power of a quadratic twist of 324c2. Exactly the untwisted curve
-and the minus-nineteen twist occur, with one cubic over the rationals for each. On
-the latter twist every rational direct Fano-surface construction gives
-a multiple of the known nonzero cycle.
-
-The [[file:report--rational-pair-97.org][176c2 certificate]] proves that two cycles defined over \(\mathbb Q\)
-are independent on the symmetric-fifth summand of the same elliptic
-fifth power. Their local graph rows at 23 and 97 have determinant
-\(4\bmod7\). The same certificate works for \(u\equiv7\bmod11155\);
-finite-image specialization gives the lower bound for density one of
-positive integral \(u\) in the reciprocal family. The [[file:report--rational-pair-review.org][three referee reads]]
-support both arguments. A separate exterior-algebra verifier recovers
-the measured graph values at both primes from the raw line sums.
-
-The [[file:report--isogeny-trace-obstruction.org][all-degree obstruction]] proves that rational traces of individual
-pencil cycles through elliptic isogenies span exactly one line on the
-minus-nineteen twist. Only the parameter \(z=81\) survives. The
-[[file:report--isogeny-obstruction-review.org][referee review]] covers both the all-degree obstruction and its
-geometric nonvanishing input.
-
-The [[file:report--twist-certificate.org][order-37 certificate]] proves geometric nonvanishing of the rational
-cycle on the minus-nineteen twist of 324c2. The graph gives zero at
-23 modulo 7 and \((12,14)\) at 31 modulo 37. On the original fifth
-power it and the seed give two independent cycles over
-\(\mathbb Q(\sqrt{-19})\). A reciprocal rational family gives infinitely
-many geometric isogeny classes over each quadratic field where 5 splits
-and 29 and 31 are inert. The [[file:report--twist-target.org][numerical central derivative]] is a separate
-analytic observation.
-
-The [[file:report--marking-and-detector.org][marking and detector calculation]] reduces the test at 23 to one
-weighted sum from three conjugacy classes. The sign change of the
-marking preserves the projected class.
-
-The [[file:report--reciprocal-pair.org][reciprocal-pair construction]] also supplies two rational candidates on
-each of 3776h2 and 6480t1. Their values at the proposed primes are open.
-
-The [[file:report--conjugate-places.org][conjugate-place construction]] gives a rank lower bound of two over
-\(\mathbb Q(\sqrt{181},\sqrt{421})\). Two distinct places above 29
-recover the same marked seed, and opposite Galois characters prove
-independence. A positive-rank genus-one parameter curve gives infinitely
-many geometric isogeny classes with both fields fixed.
-
-The [[file:report--certificate-review.org][two independent mathematical reviews]] support the
-[[file:../C1307/report--frobenius-intersection.org][C1307 certificate]] and the fixed-field result. The seed replay reproduced
-the order-eleven point. The relative chord uses the oriented scaling
-\(-12\) at \(s=3\); the corrected family verifier tests both ordinates.
-[[file:../C1306/index.org][C1306]] owns the generic isogeny-orbit and specialization arguments.
-The finite-prime test on a specified curve can proceed independently.
+The [[file:report--reciprocal-pair.org][reciprocal construction]] also gives pairs to test on 3776h2 and
+6480t1. The [[file:report--conjugate-places.org][conjugate-place construction]] gives rank at least two over
+\(\mathbb Q(\sqrt{181},\sqrt{421})\) and infinitely many geometric
+isogeny classes with the fields fixed. The [[file:report--certificate-review.org][certificate reviews]] connect
+these results to the [[file:../C1307/report--frobenius-intersection.org][C1307 seed]]. [[file:../C1306/index.org][C1306]] owns the generic specialization
+and isogeny-orbit arguments.
 
 * Scope and gate
 :PROPERTIES:
@@ -141,13 +104,13 @@ on transverse charts.
 :ADDED: [2026-11-30 Mon 14:24]
 :END:
 
-The [[file:report--conditional-selmer-basis.org][basis certificate]] proves the requested upper bound under class-group
-GRH. The unconditional gate is open. Enclose the [[file:report--relative-class-number.org][octic Hecke special
-value]] tightly enough to recognize the relative class-number quotient,
-or prove unconditional
-generation on the specified 7-class component. Equality with the
-analytic order also needs the outstanding Shimura-cohomology input or
-an independent exact central-vanishing proof.
+The remaining algebraic test measures the numerator of
+\(W=12^4Y\) modulo seven. Isolate a candidate using the
+[[file:report--relative-class-number.org][four-unit determinant and proven denominator bound]].
+A certified width below \(10^{-75}\) for \(Y\) suffices in the worst case.
+If the valuation is positive, distinguish the two faithful character
+components or impose further Selmer conditions. Exact central vanishing
+of the symmetric fifth remains a separate requirement for rank equality.
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:
