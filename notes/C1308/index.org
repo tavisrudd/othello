@@ -114,6 +114,13 @@ from the certified source at \(z=81\). The [[file:report--isogeny-obstruction-re
 mixed-degree argument, all four parameter choices after local lifting,
 and the extension of the marking identity to every smooth fibre.
 
+The [[file:report--odd-degree-polarizations.org][polarization calculation]] excludes every principally polarized fivefold
+with an odd-degree rational isogeny from the twist's fifth power as a
+cubic intermediate Jacobian. All twelve possible rank-five lattices
+split off an elliptic factor. This includes level-nine gluing on both
+elliptic representatives. The next direct test is rational level-four
+gluing using the action on 4-torsion.
+
 A second rational class on this twist would require a different cycle
 construction. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the
 two-class goal on another target.

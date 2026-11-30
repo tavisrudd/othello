@@ -1,0 +1,253 @@
+#+title: Odd-degree isogenies and principal polarizations on the twist of 324c2
+#+date: 2026-11-30
+
+* Every odd-degree polarized target splits over the rationals
+:PROPERTIES:
+:ID: org:01a22dcf-c81c-723f-808a-14baf730da2d
+:ADDED: [2026-11-30 Mon 11:55]
+:END:
+
+Let \(T\) be the minus-nineteen twist of \(y^2=x^3-189x-999\).
+Suppose a principally polarized abelian fivefold \((B,\lambda)\) over
+\(\mathbb Q\) admits an odd-degree isogeny \(f:T^5\to B\) over
+\(\mathbb Q\). Then \((B,\lambda)\) is a polarized product over
+\(\mathbb Q\) of elliptic curves and abelian surfaces. At least one
+factor is elliptic. The polarization can be any rational principal
+polarization on \(B\). The same conclusion holds starting with any
+mixture of \(T\) and its rational 3-isogenous neighbour, by composing
+with that 3-isogeny on the appropriate coordinates. An odd-degree
+isogeny in the reverse direction also suffices, by duality.
+
+In particular every rational level-nine gluing of the specified products
+splits, including kernels with elements of order nine. A smooth cubic
+threefold has an indecomposable intermediate Jacobian with its canonical
+principal polarization. A direct rational isogeny from its intermediate
+Jacobian to \(T^5\), if one exists, must therefore have even degree.
+The same conclusion holds for the Jacobian of a smooth geometrically
+connected genus-five curve. The [[file:report--twist-certificate.org][known rational cycle]] came by descent
+from a marked surface. Its construction does not require such a rational
+odd-degree isogeny. The second rational class on this twist remains open.
+See [[https://doi.org/10.2307/1970801][Clemens and Griffiths, The Intermediate Jacobian of the Cubic Threefold]].
+
+* From a rational polarization to an integral lattice of rank five
+:PROPERTIES:
+:ID: org:01a22dcf-c81c-723f-808a-14b927ec26e1
+:ADDED: [2026-11-30 Mon 11:55]
+:END:
+
+Use \(f\) to identify the rational Tate module of \(B\) at each prime
+\(p\) with \(V_p(T)\otimes_{\mathbb Q_p}\mathbb Q_p^5\).
+The integral lattice of \(B\) in this identification is \(M_p\).
+Write \(D\) for the positive definite symmetric matrix of
+\(f^*\lambda\) relative to the product polarization on \(T^5\).
+Indeed \(T\) has geometric endomorphism ring \(\mathbb Z\), so the
+endomorphism algebra of the product is the rational matrix algebra
+with transpose as its Rosati involution for the product polarization.
+The pullback pairing is the elliptic Weil pairing times \(D\).
+Since \(\lambda\) is principal, \(M_p\) is self-dual for this
+alternating pairing. At 2 the odd degree of \(f\) gives
+\(M_2=T_2(T)\otimes\mathbb Z_2^5\), and \(D\) is unimodular at 2.
+
+At an odd prime choose an integral eigenbasis \(e,f_0\) for complex
+conjugation on \(T_p(T)\). The eigenvalues are opposite, and the two
+eigenvectors pair to a unit. The two integral projectors
+\((1\pm c)/2\) split
+\[
+ M_p=e\otimes P_p\ \oplus\ f_0\otimes Q_p,\qquad P_p=Q_p^{\#},
+\]
+where the dual uses \(D\) in the multiplicity space. If \(p\ge5\),
+the residual representation is irreducible by the
+[[file:report--isogeny-trace-obstruction.org][residual image calculation]]. Some Galois matrix has an upper-right
+unit and some matrix has a lower-left unit, since otherwise a residual
+coordinate line is stable. Applying them to the two summands and
+projecting gives both inclusions between \(P_p\) and \(Q_p\).
+Thus \(Q_p\) is self-dual at each such prime.
+
+At 3 order the eigenvectors so \(e\bmod3\) spans the unique rational
+kernel. For the two untwisted neighbours the monic 3-division
+polynomials factor as
+\[
+ (x+9)(x^3-9x^2-297x-1323),\qquad
+ (x-3)(x^3+3x^2-9x+9).
+\]
+Both cubics are irreducible. Twisting multiplies the torsion action by
+a scalar character and preserves its stable subgroups. Both neighbours
+have exactly one stable line. A stable cyclic 9-kernel would descend
+after the first quotient to a stable line different from the dual
+kernel, since the preimage of the latter is the full original
+3-torsion. This proves that there is no stable cyclic 9-kernel.
+
+All lower-left coefficients are divisible by 3. At least one is a
+unit times 3, since otherwise the line spanned by \(e\bmod9\) would
+be stable. An upper-right coefficient is a unit by uniqueness of the
+stable line modulo 3. Projecting as above gives
+\[
+            3P_3\ \subseteq\ Q_3\ \subseteq\ P_3=Q_3^{\#}.
+\]
+These inclusions hold at arbitrary depth in the 3-power isogeny graph.
+
+Let \(L\subset\mathbb Q^5\) be the lattice with completions \(Q_p\)
+at odd primes and \(\mathbb Z_2^5\) at 2. It exists by intersecting
+these local conditions with \(\mathbb Q^5\), since almost all of
+them are \(\mathbb Z_p^5\). With bilinear form \(D\) it is positive
+definite, integral, and satisfies \(3L^{\#}\subseteq L\subseteq L^{\#}\).
+In particular \(L^{\#}/L\) is an elementary abelian 3-group of rank
+at most five. This step removes the isogeny degree from the problem.
+
+* Twelve integral lattices exhaust all possibilities
+:PROPERTIES:
+:ID: org:01a22dcf-c81c-723f-808a-14b8fd9eab94
+:ADDED: [2026-11-30 Mon 11:55]
+:END:
+
+Write \(A_2\) for the binary lattice of Gram matrix
+\(\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)\).
+Every positive definite integral lattice of rank five whose
+discriminant group is killed by 3 is isometric to
+\[
+     \langle 1\rangle^i\perp\langle3\rangle^j\perp A_2^h,
+     \qquad i+j+2h=5 .
+\]
+The following mass calculation proves completeness. The twelve
+displayed candidates have determinant \(3^k\) for \(k=j+h\).
+At fixed \(k\) their counts of norm-one vectors, \(2i\),
+distinguish them. Their isometry group orders are
+\(2^{i+j}i!j!\,12^h h!\), also checked directly on every Gram
+matrix. The table lists all global genera of signature \((5,0)\),
+determinant \(3^k\), and local Jordan scale dividing 3. The
+mass convention counts the full orthogonal group. Each entry gives
+one genus and the sum of the reciprocal group orders of its displayed
+candidates. The triples are \((i,j,h)\).
+
+| k | Candidates in one genus | Genus mass |
+|---+-------------------------+------------|
+| 0 | (5,0,0)                 | 1/3840     |
+| 1 | (3,0,1)                 | 1/576      |
+| 1 | (4,1,0)                 | 1/768      |
+| 2 | (2,1,1)                 | 1/192      |
+| 2 | (1,0,2), (3,2,0)        | 5/1152     |
+| 3 | (1,2,1)                 | 1/192      |
+| 3 | (0,1,2), (2,3,0)        | 5/1152     |
+| 4 | (0,3,1)                 | 1/576      |
+| 4 | (1,4,0)                 | 1/768      |
+| 5 | (0,5,0)                 | 1/3840     |
+
+By the genus mass formula every missing class would contribute a
+positive reciprocal. Exact equality in each of the ten genera
+therefore exhausts all classes. The [[file:polarized_odd_degree.py][verifier]] calls the Sage genus
+enumerator and its mass formula, then computes each explicit
+candidate's genus, elementary divisors, shortest-vector count at norm
+one and full automorphism order. See the
+[[https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/genera/genus.html][Sage genus and mass documentation]].
+
+* The integral summands give polarized factors over the rationals
+:PROPERTIES:
+:ID: org:01a22dcf-c81c-723f-808a-14b7ba1b4751
+:ADDED: [2026-11-30 Mon 11:55]
+:END:
+
+Each orthogonal summand of \(L\) gives a rational \(D\)-self-adjoint
+projector \(u\) on \(\mathbb Q^5\) preserving \(L\) and \(L^{\#}\).
+Acting on the multiplicity space and transporting by the original
+rational isogeny gives \(u\in\operatorname{End}_{\mathbb Q}^0(B)\).
+It preserves \(M_p\) at odd primes because it preserves both
+\(Q_p\) and \(Q_p^{\#}\). At 2 it preserves the product Tate
+lattice since it preserves \(L_2=\mathbb Z_2^5\). Consequently
+\(u\) is an actual rational endomorphism. Indeed choose \(d\) clearing
+its denominators. The endomorphism \(du\) kills \(B[d]\), as one
+sees on each primary part from \(uM_p\subseteq M_p\). It
+therefore factors over \(\mathbb Q\) through \([d]\).
+
+The complementary idempotents give mutually inverse addition and
+projection maps between \(B\) and the product of their images.
+Self-adjointness makes the principal polarization block diagonal, so
+each factor inherits a principal polarization. The image dimension is
+the multiplicity rank of the summand. All ranks are one or two, and
+the odd total forces an elliptic factor. Padding smaller powers with
+copies of \(T\) and using uniqueness of the polarized indecomposable
+factors over \(\mathbb C\) also excludes Jacobians of smooth curves of
+genus three or four odd-degree isogenous over \(\mathbb Q\) to the
+corresponding powers of \(T\). See Lemma 3.20 of Clemens and Griffiths.
+
+* The first 3-torsion layer as a separate check
+:PROPERTIES:
+:ID: org:01a22dcf-c81c-723f-808a-14b604cea30a
+:ADDED: [2026-11-30 Mon 11:55]
+:END:
+
+For the scalar product polarization and a rational maximal isotropic
+kernel on \((T^m\times (T')^{5-m})[3]\), the two eigenspaces of
+conjugation split the kernel as \(P\oplus P^\perp\) in paired
+copies of \(\mathbf F_3^5\). Choose the first eigenspace to contain
+the stable line of \(T\). The stable line of \(T'\) has the opposite
+character by the isogeny and its dual. Use symplectic bases on each
+elliptic factor, identical within each type. The diagonal
+characters of each Galois matrix are then constant on each whole
+eigenspace. Its off-diagonal entry from the first eigenspace to the
+second is supported on the \(T'\) block, and the reverse entry on
+the \(T\) block. Each entry is nonzero for some Galois element when
+the corresponding block occurs. Hence stability is equivalent to the
+projection of \(P\) on the \(T'\) block and of \(P^\perp\) on the
+\(T\) block both being totally isotropic for the coordinate dot product.
+
+Exhausting all 2,664 subspaces \(P\) gives the following counts in the
+original labelled coordinates. A coordinate splits whenever the
+corresponding column of either subspace is zero. Orthogonality then
+places the entire opposite coordinate line in the other subspace.
+
+| Copies of T        | 0 | 1 | 2 | 3 | 4 | 5 |
+|--------------------+---+---+---+---+---+---|
+| Rational kernels   |81 |25 | 5 | 5 |25 |81 |
+| Min. split coordinates | 1 | 1 | 2 | 2 | 1 | 1 |
+
+For five equal factors the condition becomes a totally isotropic code
+\(U\subset\mathbf F_3^5\). Every nonzero word has weight three.
+An isotropic plane has eight such words, and each active coordinate is
+nonzero in six of them. Its support is therefore four. An isotropic
+line has support three. This gives a direct explanation of the split
+coordinate at the first level. At a prime other than 3 the rational
+3-isogeny identifies both residual modules. They are irreducible,
+including at 2 by the irreducible 2-division cubic. In a sum of five
+copies every submodule has even dimension, whereas a maximal
+isotropic subspace would have dimension five.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22dcf-c81c-723f-808a-14b55439ee27
+:ADDED: [2026-11-30 Mon 11:55]
+:END:
+
+From =notes/C1308/= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python polarized_odd_degree.py | cmp - polarized_odd_degree.json
+sha256sum -c polarized_odd_degree.sha256
+#+end_src
+
+The [[file:polarized_odd_degree.json][certificate]] lists both division polynomials, the ten genus masses,
+all twelve block decompositions and the level-three kernel counts.
+The [[file:polarized_odd_degree.sha256][manifest]] records byte counts and digests. Enumeration of genera
+and evaluation of their masses are the computational inputs to the
+classification. PARI independently computes the isometry orders of the
+candidates, which the script compares with the block formula. The
+three-adic proof and the descent of integral projectors are mathematical
+arguments. An independent implementation of the genus mass formula has
+not been used.
+
+- Settled by the higher-level test. Scalar level nine, arbitrary
+  powers of three and all other odd-degree rational isogenies give
+  the same rank-five lattice constraint. The earlier split coordinate
+  can become a rational linear combination of coordinates.
+- Settled by the extra implication. The obstruction applies to every
+  principal polarization and to genus-three through genus-five
+  Jacobians of smooth curves on the corresponding odd-degree isogeny
+  classes. It concerns rational isogenies. Geometric isogenies and
+  transfers of cycles from extensions remain available.
+- Open. At 2 conjugation no longer gives integral half-projectors.
+  The residual action on \(T[2]\) is cyclic of order three (the
+  irreducible 2-division cubic has square discriminant), with
+  centralizer \(\mathbf F_4\). A rational scalar level-two kernel is
+  impossible by the dimension count. Test the stable subgroups at
+  scalar level four using the actual action on \(T[4]\), and test any
+  surviving quotient for indecomposability. Identifying a cubic and
+  proving independence from the known cycle are separate gates.

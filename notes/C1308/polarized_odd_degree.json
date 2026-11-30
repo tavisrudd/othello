@@ -1,0 +1,241 @@
+{
+  "curves": [
+    {
+      "j": 790272,
+      "monic_3_division_factors": [
+        [
+          9,
+          1
+        ],
+        [
+          -1323,
+          -297,
+          -9,
+          1
+        ]
+      ]
+    },
+    {
+      "j": 6912,
+      "monic_3_division_factors": [
+        [
+          -3,
+          1
+        ],
+        [
+          9,
+          -9,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "lattice_genera": [
+    {
+      "classes": [
+        {
+          "isometries": 3840,
+          "one_three_A2": [
+            5,
+            0,
+            0
+          ]
+        }
+      ],
+      "exponent": 0,
+      "mass": "1/3840"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 576,
+          "one_three_A2": [
+            3,
+            0,
+            1
+          ]
+        }
+      ],
+      "exponent": 1,
+      "mass": "1/576"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 768,
+          "one_three_A2": [
+            4,
+            1,
+            0
+          ]
+        }
+      ],
+      "exponent": 1,
+      "mass": "1/768"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 192,
+          "one_three_A2": [
+            2,
+            1,
+            1
+          ]
+        }
+      ],
+      "exponent": 2,
+      "mass": "1/192"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 576,
+          "one_three_A2": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "isometries": 384,
+          "one_three_A2": [
+            3,
+            2,
+            0
+          ]
+        }
+      ],
+      "exponent": 2,
+      "mass": "5/1152"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 192,
+          "one_three_A2": [
+            1,
+            2,
+            1
+          ]
+        }
+      ],
+      "exponent": 3,
+      "mass": "1/192"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 576,
+          "one_three_A2": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "isometries": 384,
+          "one_three_A2": [
+            2,
+            3,
+            0
+          ]
+        }
+      ],
+      "exponent": 3,
+      "mass": "5/1152"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 576,
+          "one_three_A2": [
+            0,
+            3,
+            1
+          ]
+        }
+      ],
+      "exponent": 4,
+      "mass": "1/576"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 768,
+          "one_three_A2": [
+            1,
+            4,
+            0
+          ]
+        }
+      ],
+      "exponent": 4,
+      "mass": "1/768"
+    },
+    {
+      "classes": [
+        {
+          "isometries": 3840,
+          "one_three_A2": [
+            0,
+            5,
+            0
+          ]
+        }
+      ],
+      "exponent": 5,
+      "mass": "1/3840"
+    }
+  ],
+  "level_three": [
+    {
+      "copies_of_T": 0,
+      "kernels_by_number_of_split_coordinates": {
+        "1": 40,
+        "2": 40,
+        "5": 1
+      }
+    },
+    {
+      "copies_of_T": 1,
+      "kernels_by_number_of_split_coordinates": {
+        "1": 8,
+        "2": 16,
+        "5": 1
+      }
+    },
+    {
+      "copies_of_T": 2,
+      "kernels_by_number_of_split_coordinates": {
+        "2": 4,
+        "5": 1
+      }
+    },
+    {
+      "copies_of_T": 3,
+      "kernels_by_number_of_split_coordinates": {
+        "2": 4,
+        "5": 1
+      }
+    },
+    {
+      "copies_of_T": 4,
+      "kernels_by_number_of_split_coordinates": {
+        "1": 8,
+        "2": 16,
+        "5": 1
+      }
+    },
+    {
+      "copies_of_T": 5,
+      "kernels_by_number_of_split_coordinates": {
+        "1": 40,
+        "2": 40,
+        "5": 1
+      }
+    }
+  ],
+  "schema": 1
+}
