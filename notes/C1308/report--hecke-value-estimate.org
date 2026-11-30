@@ -1,0 +1,142 @@
+#+title: A numerical candidate and an exact isolation test for the 176c2 Hecke value
+#+date: 2026-11-30
+
+* The candidate
+:PROPERTIES:
+:ID: org:01a22ec9-af68-721c-bfd9-5f70ed01781e
+:ADDED: [2026-11-30 Mon 16:28]
+:END:
+
+For the order-six character of the marked octic field, write
+\(P=|L_K(1,\psi)|^2\). The smoothed estimate using rational primes below
+9,000,000 is \(0.859542006\ldots\). Exact unit arithmetic suggests the candidate
+\[
+ Y=1/6028141824,\qquad W=12^4Y=1/290709.
+\]
+The candidate corresponds to \(P_0=0.8593315231725147\ldots\), using the
+[[file:report--relative-class-number.org][certified regulator]]. Equality would give the two rational Fano classes
+as an unconditional integral Selmer basis on 176c2. The analytic order
+of the elliptic symmetric fifth still has its separate [[file:report--order-two-at-29.org][central-vanishing input]].
+
+* The candidate becomes one after a change of units
+:PROPERTIES:
+:ID: org:01a22ec9-af68-721c-bfd9-5f6f1c51a4b7
+:ADDED: [2026-11-30 Mon 16:28]
+:END:
+
+The [[file:hecke_unit_overgroup.json][eight units]] generate a subgroup \(G'\) of the simultaneous relative
+norm kernel \(C\). The verifier checks absolute norm one, both relative
+norms one, and all eight product identities expressing the original
+generators of \(G\) in the new generators. The determinant of the
+exponent matrix has absolute value \(290709=81\cdot3589\).
+The original generators are independent, so \([G':G]=290709\) exactly.
+Integer relations among short principal divisors first produced a gain
+of 3589; four successive cube roots gave the further factor 81.
+The eight displayed units and their identities suffice for replay.
+
+The earlier integrality argument gives \(W=N/[C:G]\) with \(N\) a
+positive integer and \(7\nmid[C:G]\). Thus
+\[
+  R=290709W=6028141824Y=P/P_0=N/[C:G'] .
+\]
+The target \(R=1\) was suggested by the numerical agreement after this
+independently computed lattice enlargement. For any proved bound
+\([C:G']\le H\), an unconditional enclosure wholly inside
+\((1-1/H,1+1/H)\) proves equality. This follows from the distance of
+a nonintegral fraction of denominator at most \(H\) from 1.
+
+* Smoothed prime sums and their hypotheses
+:PROPERTIES:
+:ID: org:01a22ec9-af68-721c-bfd9-5f6eccd16fae
+:ADDED: [2026-11-30 Mon 16:28]
+:END:
+
+Artin factorization gives \(P=\kappa_M\kappa_K/(\kappa_{M_2}\kappa_{M_3})\),
+where \(\kappa\) denotes a Dedekind zeta residue. The embeddings of the
+four fields are the orbits of nonzero vectors in \(E[7]\) under scalar
+groups of orders 6, 3, 2 and 1, with the action twisted by the square
+of the determinant. At every good prime the elliptic trace and the
+prime modulo seven specify the Frobenius matrix up to conjugacy,
+except for a repeated eigenvalue. In that case complete splitting
+in the octic distinguishes a scalar from a nontrivial Jordan matrix.
+At index primes this test uses the maximal order.
+At 2, 7 and 11 the verifier takes the residue degrees in the four
+maximal orders directly. It also compares the permutation calculation
+with direct prime-ideal decomposition at the good primes below 180 and at 65731.
+
+Using these degrees, the [[file:hecke_value_estimate.py][verifier]] computes the four-field combination
+of the smoothed sums in [[https://arxiv.org/abs/1305.0035][Belabas and Friedman, Theorem 1 and proof]].
+The rational-base contributions cancel. The finite sums use strict
+prime-power cutoffs and 128-bit Arb balls. The rightmost intervals
+include the sum of the four explicit log-error bounds, conditional
+on RH for the four Dedekind zeta functions and for the rational zeta
+function. The central column is the exponential of the smoothed
+log-residue estimate after normalization by \(P_0\).
+
+| Rational-prime cutoff | Estimate of \(R\) | Conditional interval for \(R\) |
+|-----------------------+-------------------+--------------------------------|
+| 10,000 | 1.0013539 | [0.121741, 8.236408] |
+| 100,000 | 0.9985938 | [0.608445, 1.638914] |
+| 1,000,000 | 1.0001086 | [0.882899, 1.132879] |
+| 9,000,000 | 1.0002449 | [0.966069, 1.035630] |
+
+The smoothed estimates support the candidate. The infinite tail has
+no unconditional enclosure of the required accuracy in this calculation.
+
+* Scope of the November GRH results
+:PROPERTIES:
+:ID: org:01a22ec9-af68-721c-bfd9-5f6d3d4cdb1a
+:ADDED: [2026-11-30 Mon 16:28]
+:END:
+
+Alpöge's Dirichlet theorem supplies the rational-zeta input to this
+error estimate. Axiom Math's November 29 extension covers zeta
+functions of totally real and CM fields, uniform-sign finite-order
+characters over totally real fields, and norm-composed Dirichlet twists
+over the stated fields. The Lean development imports three named
+literature theorems. Its [[https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/main.lean][formal theorem statements]] give the scope.
+
+The signatures of \(K,M_2,M_3,M\) are \((2,3),(2,7),(6,9),(6,21)\).
+Each has a real place and a complex place. An automorphism inducing
+complex conjugation at every embedding would be the identity at a
+real embedding, an impossibility at a complex embedding. Thus the
+central-conjugation variant also leaves all four fields outside its hypotheses.
+At the two real places of \(K\), complex conjugation acts respectively
+trivially and by the order-two element of \(\mathrm{Gal}(M/K)\).
+Consequently \(\psi\) has opposite signs there. A Dirichlet norm twist
+has the same parity at both.
+
+One can also check the obstruction after induction to the rationals.
+On the eight lines of \(E[7]\), complex conjugation has two fixed lines
+with opposite signs and three transpositions. Each sign has multiplicity
+four. The complex induced representation is irreducible: the two
+diagonal characters of the Borel inducing character have distinct
+exponents (3 and 4 for \(a^{-1}\det^{-2}\)). The two Bruhat double
+cosets give endomorphism dimension one. For the totally real uniform-sign
+inductions, complex conjugation acts by a scalar; for the covered
+CM permutation norm twists it is central. Thus their irreducible
+constituents cannot directly supply this mixed-sign representation.
+The [[file:report--conditional-selmer-basis.org][small-prime generation proof]] has a different hypothesis, RH for
+unramified class-character L-functions over \(M\). That mixed-signature
+base is also outside the stated extension.
+
+* Mystery ledger and replay
+:PROPERTIES:
+:ID: org:01a22ec9-af68-721c-bfd9-5f6cf8d7c76c
+:ADDED: [2026-11-30 Mon 16:28]
+:END:
+
+The exact overgroup explains the large denominator suggested by the
+original normalization. The value of the normalized rational, and hence
+unconditional vanishing of the faithful 7-class component by this
+route, remain open. A positive seven-adic valuation would combine both
+faithful characters, only one of which enters the Selmer bound.
+
+From =notes/C1308= run =sage -python hecke_value_estimate.py= with Sage
+10.9 and compare stdout with [[file:hecke_value_estimate.json][the estimate certificate]].
+Run =sha256sum -c hecke_value_estimate.sha256= for the inputs, generator
+and output with byte counts. A separate finite Euler-product calculation
+at cutoffs through one million gives \(P\) near 0.8593; the direct
+prime-ideal comparisons and exact power identities do not use
+convergence of that product. The two implementations share PARI for
+elliptic traces and number-field arithmetic.
