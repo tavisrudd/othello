@@ -26,6 +26,12 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
+On 176c2 the [[file:report--selmer-and-central-value.org][Selmer and analytic bounds]] put two independent rational
+Fano classes in the 7-adic Bloch–Kato Selmer group and restrict the
+symmetric-fifth analytic order to zero or two. Proving exact central
+vanishing would establish order two. The Selmer lower bound also
+holds for density one of the integral parameters in the reciprocal family.
+
 The [[file:report--quadratic-fano-transfers.org][quadratic-transfer theorem]] exhausts the mixed isogeny classes of
 324c2 and its minus-nineteen twist. Direct Fano transfers to the
 twist's fifth power span exactly the known rational line for every

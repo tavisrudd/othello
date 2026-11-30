@@ -15,8 +15,9 @@ E^{(-19)}: y^2=x^3-68229x+6852141.
 The fifth symmetric power has conductor \(44\,448\,195\,634\,704\) and
 root number \(+1\). In arithmetic normalization the center is \(s=3\).
 SYMPOW evaluates the central value within \(1.3\cdot10^{-13}\) of zero
-and its second derivative near \(126.7129721\). Its alternate evaluation
-gives the same derivative to the reported precision. These are numerical
+and gives an order-two output near \(126.7129721\) in both evaluations.
+The [[file:report--selmer-and-central-value.org][176c2 normalization check]] distinguishes this output from the
+ordinary second derivative. These are numerical
 values without rigorous error bounds. The later [[file:report--twist-certificate.org][order-37 certificate]]
 proves the first cycle is nonzero modulo geometric algebraic
 equivalence. A second rational cycle on this twist remains open.
@@ -89,7 +90,7 @@ sha256sum -c twist_target.sha256
 #+end_src
 
 [[file:twist_target.json][Geometry, group orders and functional-equation parameters]] and
-[[file:twist_values.txt][central value and second derivative]] are separate outputs. The numerical
+[[file:twist_values.txt][central value and order-two SYMPOW output]] are separate outputs. The numerical
 test sums 83,066,880 terms. The [[https://arxiv.org/abs/math/0604095][Martin–Watkins paper]] describes the
 symmetric-power calculations and their conjectural interpretation.
 

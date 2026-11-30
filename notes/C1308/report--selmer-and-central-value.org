@@ -1,0 +1,213 @@
+#+title: A Selmer rank lower bound and an analytic rank upper bound on 176c2
+#+date: 2026-11-30
+
+* Two rational Selmer classes and two possible analytic orders
+:PROPERTIES:
+:ID: org:01a22e23-7771-71b7-a8a8-d2f9d378d4da
+:ADDED: [2026-11-30 Mon 13:26]
+:END:
+
+Let \(E:y^2=x^3-x^2-77x+289\) be 176c2, \(L(s)=L(\operatorname{Sym}^5 E,s)\)
+in the arithmetic normalization, and \(V=\operatorname{Sym}^5 V_7(E)(-2)\),
+where \(V_7(E)\) is the rational covariant Tate module. Then
+\[
+ \dim_{\mathbb Q_7}H^1_f(\mathbb Q,V)\ge2,\qquad
+ \operatorname{ord}_{s=3}L(s)\in\{0,2\}.
+\]
+The two classes are the étale Abel–Jacobi images of the [[file:report--rational-pair-97.org][certified Fano cycles]].
+The same Selmer lower bound holds for density one of positive integer
+parameters in that report's reciprocal family, with coefficient prime 7 fixed.
+
+On 176c2 the rigorous enclosures are
+\[
+ |L(3)|<0.000008,\qquad 40.146611<L''(3)<40.146971 .
+\]
+The [[file:reciprocal_values.txt][two SYMPOW evaluations]] return approximately 20.07339562 at order two.
+Their numerical output agrees with the Taylor coefficient \(L''(3)/2\).
+A proof that \(L(3)=0\) would now establish exact analytic order two.
+An upper bound of two for the global Selmer dimension is a separate question.
+
+* The Bloch–Kato local conditions
+:PROPERTIES:
+:ID: org:01a22e23-7771-71b7-a8a8-d2f86992e711
+:ADDED: [2026-11-30 Mon 13:26]
+:END:
+
+For every elliptic curve over the rationals and every odd prime \(\ell\), put
+\(V=\operatorname{Sym}^5 V_\ell(E)(-2)\). The Weil pairing gives
+\(V^\vee(1)\simeq V\). In the cohomological convention the same representation
+is the symmetric-fifth summand of \(H^5(E^5_{\overline{\mathbb Q}},\mathbb Q_\ell(3))\).
+
+At a finite prime \(p\ne\ell\), pass to a finite local extension with residue
+cardinality \(q\) where \(E\) has good or split multiplicative reduction.
+In the good case the arithmetic Frobenius eigenvalues on \(V\) have complex
+absolute value \(q^{1/2}\). In the multiplicative case the Tate-curve inertia
+action is unipotent, with a single invariant line on the symmetric fifth.
+On this line the twist leaves arithmetic Frobenius eigenvalue \(q^3\).
+Both computations exclude invariants over the extension, hence also over
+\(\mathbb Q_p\). Self-duality, local Tate duality and the local Euler
+characteristic give \(H^1(\mathbb Q_p,V)=0\). The finite graph evaluations
+at 23 and 97 in the mod-seven certificate are compatible with this statement:
+local rational cohomology can vanish while its torsion-coefficient analogue
+detects global integral classes. Real-place cohomology vanishes in degree one.
+
+At 7 the named elliptic curve has good reduction (its displayed discriminant
+is \(-2^8 11^3\)). Its fifth power has a smooth projective model and the
+homologically trivial cycles extend by closure. The good-reduction
+Abel–Jacobi theorem puts their local classes in the finite subgroup.
+The projector is a rational direct summand.
+See [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Nizioł, On the image of p-adic regulators, Theorem 3.2]].
+The two independent global classes in the earlier certificate therefore give
+the claimed Selmer lower bound.
+
+For the family one can also allow bad reduction at the coefficient prime.
+The local étale Abel–Jacobi image of a homologically trivial cycle is
+de Rham. One formulation uses the syntomic period map and the potentially
+semistable extension obtained by projecting to Hochschild–Serre degree one.
+See [[https://arxiv.org/abs/1309.7620][Nekovář and Nizioł]] and [[https://disegni-daniel.perso.math.cnrs.fr/prtf-ggp.pdf][Disegni and Zhang, Remark 10.1.1]].
+Bloch–Kato's fundamental sequence and local duality give
+\[
+ \dim H^1_g(\mathbb Q_\ell,V)/H^1_f(\mathbb Q_\ell,V)
+ =\dim D_{\rm cris}(V^\vee(1))^{\varphi=1}.
+\]
+The right side vanishes. A fixed vector would persist after a finite
+extension with good or split multiplicative reduction. In the good case
+crystalline Frobenius to the residue degree on the covariant twist has
+complex absolute values \(q^{-1/2}\). In the multiplicative case its
+monodromy kernel is the top power of the cyclotomic line, twisted by
+\(-2\), and the eigenvalue on that line is \(q^{-3}\). This proves
+the finite local condition on every smooth elliptic fibre. The earlier
+global independence theorem thus gives the same density-one estimate
+for the Selmer lower bound, with \(O(\sqrt H\log H)\) exceptional positive
+parameters up to \(H\). No family-wide analytic-order bound was computed.
+
+* Certifying the curvature at the center
+:PROPERTIES:
+:ID: org:01a22e23-7771-71b7-a8a8-d2f737353776
+:ADDED: [2026-11-30 Mon 13:26]
+:END:
+
+For \(m=2d-1=5\) or \(3\), put \(Q=\sqrt N/(2\pi)^d\) and
+\[
+ G(z)=Q^z\prod_{j=1}^d\Gamma(j+z),\qquad F(z)=G(z)L(\operatorname{Sym}^m E,d+z).
+\]
+The exact conductor and sign from PARI are respectively \(659664896,+1\)
+and \(340736,+1\). The gamma factors follow from the Hodge pairs.
+The non-CM symmetric powers are cuspidal by [[https://doi.org/10.1007/s10240-021-00126-4][Newton and Thorne]].
+Consequently \(F\) is entire, is even, and decays vertically in fixed
+strips by Stirling's bound and the polynomial growth of the standard
+automorphic \(L\)-function. For \(k=1,3\) its coefficient of \(z^{k-1}\) is
+\[
+ [z^{k-1}]F(z)=\frac1\pi\int_{-\infty}^{\infty}
+             \frac{F(2+it)}{(2+it)^k}\,dt.
+\]
+Shift the upward vertical contour from 2 to \(-2\). Evenness of \(F\)
+and oddness of \(k\) give opposite integrals, hence twice the original
+integral before dividing by \(2\pi i\).
+
+Here are explicit error bounds for the [[file:central_derivative.py][ball-arithmetic implementation]].
+For \(c>0,\ 0<\theta<\pi/2\), rotating the gamma integral through
+\(\operatorname{sgn}(t)\theta\) gives
+\[
+ \left|\frac{G(c+it)}{(c+it)^k}\right|
+ \le B(c,k,\theta)e^{-d\theta|t|},\quad
+ B(c,k,\theta)=\frac{Q^c\prod_{j=1}^d\Gamma(c+j)}
+ {c^k(\cos\theta)^{dc+d(d+1)/2}} .
+\]
+The Dirichlet coefficients satisfy \(|a_n|\le d_{2d}(n)n^{m/2}\).
+This follows prime by prime from the Weil bound for the local roots.
+At additive potentially good primes one takes inertia invariants, a
+subspace of the potential good-reduction representation. At potentially
+multiplicative primes the local factor is trivial or has one root of
+absolute value one in the arithmetic \(L\)-function convention.
+
+1. Use \(M\) exact coefficients. Only for the omitted series shift to
+   \(c=14\), where the absolute Dirichlet tail is at most
+   \(M^{1-c}\zeta(3/2)^{2d}\le M^{1-c}3^{2d}\).
+   Integrating the envelope with \(\theta=\pi/20\) gives an error at
+   most \(2B(c,k,\theta)M^{1-c}3^{2d}/(\pi d\theta)\).
+2. On the line \(c=2\) integrate the resulting polynomial on the grid
+   \(t=jh,\ h=1/7\). Put \(\theta=\pi/6\) and
+   \(D(c)=B(c,k,\theta)(1+1/(c-1/2))^{2d}\). The extra factor bounds
+   the absolute Dirichlet polynomial by the zeta majorant on the strip.
+   Poisson summation bounds the infinite-grid error by
+   \(2(D(1)+D(3))/(\pi d\theta(e^{2\pi/h}-1))\). Indeed, shift the
+   Fourier integrals for opposite nonzero frequencies to lines 1 and 3,
+   each at distance one, integrate the envelope and sum the resulting
+   geometric series. There is no pole in the strip.
+3. Retain grid indices \(|j|\le J=210\). The omitted ends contribute
+   at most \(2hD(2)e^{-d\theta h(J+1)}/(\pi(1-e^{-d\theta h}))\).
+   The finite sum uses complex balls at 96 bits. Conjugate samples
+   are paired and each coefficient enters a polynomial in
+   \(\exp(-ih\log n)\).
+
+For the fifth power \(M=320000\), \(G(0)=2\), and \(F'(0)=0\).
+Writing \(b=(\log G)'(0)=\log Q+5/2-3\gamma\) and
+\(b'=(\log G)''(0)=\pi^2/2-9/4\), we recover
+\(L''(3)=[z^2]F+(b^2-b')L(3)\). This conversion holds for either
+possible analytic order. The [[file:central_derivative.json][rational endpoints]] enclose both quantities.
+For comparison, PARI's ordinary numerical =lfun(data,3,2)= gives
+40.1467912342853 and the earlier SYMPOW output gives half that value.
+
+* An exact-vanishing test and its missing input
+:PROPERTIES:
+:ID: org:01a22e23-7771-71b7-a8a8-d2f69849a0ab
+:ADDED: [2026-11-30 Mon 13:26]
+:END:
+
+The same enclosure method, using 18,000 coefficients, gives
+\(3<L(\operatorname{Sym}^3E,2)<4\). Clebsch–Gordan for the standard
+two-dimensional parameter, including its monodromy at bad primes,
+therefore gives a test on a different \(L\)-function:
+\[
+ L(3,\operatorname{Sym}^4 E\otimes E)
+   =L(3,\operatorname{Sym}^5 E)\,L(2,\operatorname{Sym}^3 E).
+\]
+Thus exact central vanishing of this \(\mathrm{GL}_5\times\mathrm{GL}_2\)
+Rankin–Selberg value would suffice. A certified nonzero lower bound for
+the companion ensures the product vanishes exactly when the original
+value does. The alternative \(\operatorname{Sym}^3 E\otimes\operatorname{Sym}^2E\)
+also contains \(E(-2)\), whose root number here is \(-1\), so its central
+value already vanishes for an unrelated reason.
+
+Two possible arithmetic inputs are an exact period computation on either
+useful central value, or a proven denominator bound for its ratio to an
+explicitly bounded period. For example, if \(DL(3)/P\) is an integer for
+a known \(D>0\) and real \(P>0\), a strict bound \(|L(3)|<P/D\) proves
+vanishing. Rationality alone gives no separation from zero. An
+unconditional certificate of the requisite kind for this weight-two
+form remains to be found. [[https://doi.org/10.1515/forum-2021-0278][Chen's symmetric-fifth theorem]] has a weight
+hypothesis greater than five. A Selmer converse would be another route.
+Peng proves a rank-zero implication after CM base change under a
+real-base restriction in symmetric degree five and for almost all
+coefficient primes. Applying it directly over \(\mathbb Q\) at 7 is
+outside its hypotheses. See [[https://arxiv.org/pdf/2509.18615][Peng, Theorem A and Conjecture E]].
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22e23-7771-71b7-a8a8-d2f595c51f9e
+:ADDED: [2026-11-30 Mon 13:26]
+:END:
+
+Use SageMath 10.9 with PARI 2.17.3 in =notes/C1308/=.
+
+#+begin_src sh
+set -o pipefail
+sage -python central_derivative.py | cmp - central_derivative.json
+sha256sum -c central_derivative.sha256
+#+end_src
+
+The [[file:central_derivative.sha256][manifest]] pins the script and output. The trusted computational inputs
+are PARI's exact local data and coefficient generator and Sage's Arb
+ball arithmetic. Direct point counts check the prime coefficients at
+thirteen good primes. SYMPOW provides an independent numerical comparison.
+The analytic proof and the local Selmer deduction await separate review.
+
+- Settled. The two rational cycles and the numerical double zero occur
+  on the same curve. The analytic curvature is rigorously positive,
+  and the density-one family already supplies two independent Selmer classes.
+- Settled. Among the two possible analytic orders, vanishing of the
+  central value alone selects order two. The symmetric-cube companion
+  is bounded away from zero for the indicated Rankin–Selberg test.
+- Open. Produce exact central vanishing over the rationals. To identify
+  the full Selmer space one must also bound its dimension above by two.

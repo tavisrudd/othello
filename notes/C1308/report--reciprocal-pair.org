@@ -146,10 +146,12 @@ values \(u,-u\); it does not act as a Galois involution of that rational fibre.
 The earlier C1307 exclusion on the order-three list was for rational
 marked parameters \(s\). The markings here lie in quadratic fields.
 Their half-traces and the reciprocal isomorphism supply two rational
-candidates. Independence on any of these three fibres remains open.
+candidates. The [[file:report--rational-pair-97.org][two-prime certificate]] settles independence on 176c2. The two
+remaining named fibres are open.
 For 176c2 SYMPOW gives central values of magnitude below
-\(7\cdot10^{-15}\) and \(L''(3)\) near \(20.07339562\). This numerical
-test has no rigorous error bound.
+\(7\cdot10^{-15}\) and an order-two output near \(20.07339562\). This agrees with
+the quadratic Taylor coefficient. The [[file:report--selmer-and-central-value.org][interval certificate]] gives
+\(40.146611<L''(3)<40.146971\) for the ordinary derivative.
 
 The proposed explicit matrix on 176c2 uses coefficient prime 7 and
 reduction primes 23 and 97. Both markings split at both primes.
