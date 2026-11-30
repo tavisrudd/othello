@@ -125,7 +125,8 @@ The [[file:tangent-slice.py][4,822-byte verifier]] reads the four block lists fr
 marked points, differentiates the chart, and independently pairs the
 eight printed quadric gradients with the eight vectors above. It also
 checks the triangular pivots, the remarked minor and the rational
-inverse. The [[file:tangent-slice.json][386-byte output]] and [[file:tangent-slice.sha256][hash manifest]] accompany the proof.
+inverse. The [[file:tangent-slice.json][386-byte output]] and [[file:tangent-slice.sha256][hash manifest]] accompany the proof. The manifest also pins the
+5,527-byte source certificate that specifies the block order.
 
 The extra check settled whether a finite witness could cover the entire
 smooth marking space. The eight pivots do so. The earlier four-witness

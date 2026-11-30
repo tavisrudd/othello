@@ -45,6 +45,9 @@ checks. The [[file:report--tangent-slice.org][geometric check]] verifies the eig
 fixed pair in the manuscript's original coordinates. Its conormal matrix
 has eight nonzero triangular pivots throughout the split smooth marking space.
 
+The [[file:report--applications.org][applications report]] derives abstract group reconstruction, rational mixed
+products, and consequences for one-cycle classes from these inputs.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a22a63-5bda-7214-9a36-3128491245d3

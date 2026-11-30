@@ -1,0 +1,164 @@
+#+title: Applications of the two stabilization levels and arithmetic parameter recovery
+#+date: 2026-11-29
+
+* The abstract birational automorphism group recovers the rational parameter
+:PROPERTIES:
+:ID: org:01a22b05-f0ca-7560-bd0a-47a39f7cf114
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+Write \(X_t\) for the manuscript's cubic, \(Y_t=X_t\times\mathbf P^1\),
+and \(G_t=\operatorname{Bir}_{\mathbb C}(Y_t)\). For all but finitely many
+positive rationals \(t\) and every \(u\in\mathbb Q^\times\),
+\[
+                 G_t\simeq G_u\quad\Longleftrightarrow\quad u=\pm t .
+\]
+One more geometric stabilization gives
+\(\operatorname{Bir}_{\mathbb C}(Y_t\times\mathbf P^1)\simeq
+\operatorname{Cr}_5(\mathbb C)\) for every \(t\).
+
+Indeed the [[https://arxiv.org/html/2512.02837v1][reconstruction theorem of Chen, Esser, Regeta, Urech and van Santen, Theorem 1.2]]
+identifies a ruled complex variety up to birational equivalence and an
+automorphism of the ground field from its abstract group. Every
+automorphism of \(\mathbb C\) fixes the equations of each rational
+pencil member. A group isomorphism is therefore equivalent here to
+complex birationality. The [[file:report--degree-five.org][cofinite recovery theorem]] supplies the
+forward implication, and the sign is realized by a coordinate change.
+The bounds of six positive parameters per group, or two if one reduced
+numerator has a prime divisor at least five, follow as well. These are
+consequences of the paper's rational Hodge conservation input. The final
+Cremona identification uses the second stabilization alone.
+
+This yields concrete subgroups of a single Cremona group. Extend each
+action of \(G_t\) to \(Y_t\times\mathbf P^1\) by letting it fix the
+last coordinate, then choose the rationalization of that fivefold.
+The resulting subgroups of \(\operatorname{Cr}_5(\mathbb C)\) are
+pairwise abstractly nonisomorphic outside the finite set of positive
+parameters. The published torus examples distinguish subgroups by
+conjugacy. Here the groups themselves distinguish the parameter.
+For integer \(B\) sufficiently large, the number of distinct groups at
+height at most \(B\) is
+\[
+       2\sum_{n\le B}\varphi(n)-1-c
+       =\frac{6}{\pi^2}B^2+O(B\log B),
+\]
+where the unknown constant \(c\ge0\) counts duplicate positive
+parameters in the finite exceptional classes. The elementary count is
+the number of coprime ordered pairs in \([1,B]^2\), with the pair
+\((1,1)\) counted once.
+
+[[https://arxiv.org/html/2611.14417v1][Voisin's November 10 preprint, Theorem 1.3(a)]]
+gives a different answer on the very general cubic locus. If \(X\) is
+very general, \(X'\) is a smooth cubic threefold, and the abstract
+birational groups of \(X\times\mathbf P^m\) and \(X'\times\mathbf P^n\)
+are isomorphic for \(m,n\ge1\), reconstruction gives birationality up
+to a field automorphism. Dimensions force \(m=n\). Twisting the
+comparison variety to keep \(X\) fixed and applying Voisin shows
+\(X'\simeq X^\sigma\) for some \(\sigma\in\operatorname{Aut}(\mathbb C)\).
+Thus these groups recover a very general cubic at every positive
+stabilization level. The rational pencil gives explicit special
+fourfolds where parameter recovery ends after exactly one further
+projective factor.
+
+* Mixed products of irrational Fano fourfolds
+:PROPERTIES:
+:ID: org:01a22b05-f0ca-7560-bd0a-47a2dda814b4
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+For every \(s,t\in\mathbb Q^\times\) the smooth Fano fourfolds above satisfy
+\[
+ Y_s\times Y_t\ \sim_{\mathbb Q}\ (X_s\times\mathbf P^2)\times X_t
+ \ \sim_{\mathbb Q}\ \mathbf P^5\times X_t\ \sim_{\mathbb Q}\ \mathbf P^8.
+\]
+In the last step use two of the five rational coordinates to rationalize
+\(X_t\). Induction gives rationality over \(\mathbb Q\) of every mixed
+product of at least two factors, with repetitions allowed. Each individual
+factor is irrational over \(\mathbb C\). The [[https://arxiv.org/html/2609.21642v1][September preprint of Gong and Xu, §5]]
+gives a Fano variety with rational self-products and rational symmetric
+square. The pencil supplies the dimension, the common ground field and
+the freedom to choose the factors independently from a family whose
+members are cofinitely distinguished even by their abstract groups.
+Their secant argument also gives \(\operatorname{Sym}^2 X_t\sim_{\mathbb Q}
+X_t\times\mathbf P^3\sim_{\mathbb Q}\mathbf P^6\) for every parameter.
+The same holds for the symmetric square of \(Y_t\) in dimension eight:
+above distinct unordered pairs of cubic points the two affine coordinates
+form a rank-two vector bundle by descent. The mixed-product observation
+can be shared in the correspondence on [[file:../C1303/index.org][C1303]].
+
+* The stabilization operator on birational classes
+:PROPERTIES:
+:ID: org:01a22b05-f0ca-7560-bd0a-47a1ceb10210
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+Let \(\lambda=[\mathbf A^1]\) in the graded birational
+[[https://arxiv.org/abs/1708.05699][Burnside ring of Kontsevich and Tschinkel]]. Its
+degree-\(n\) group is freely generated by birational classes in
+dimension \(n\). Work over \(\mathbb Q\) or \(\mathbb C\).
+For the cofinite separated set put \(d_t=[X_t]-[\mathbf P^3]\).
+Then \(\lambda d_t=[Y_t]-[\mathbf P^4]\ne0\), and
+\(\lambda^2d_t=0\). The \(Y_t\) are pairwise distinct basis elements,
+all irrational, and the \(X_t\) are distinct for the same reason after
+multiplication by \(\lambda\). The two lists lie in different degrees.
+Consequently the submodule generated by the \(d_t\) is
+\[
+       \bigoplus_t \mathbb Z[\lambda]/(\lambda^2)
+\]
+with generators in degree three. The degree-four classes
+\(\lambda d_t\) have pairwise zero products by mixed rationality.
+The earlier squarefree separation already gives infinite rank.
+C1304 supplies the cofinite indexing and the height count.
+This calculation concerns the ring freely generated by birational
+types. A relation in the usual Grothendieck ring of varieties would
+require additional control of boundary classes.
+
+* Integral one-cycle classes on a three-dimensional cubic locus
+:PROPERTIES:
+:ID: org:01a22b05-f0ca-7560-bd0a-47a0ff270bd9
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+Let \(J_i\) be the intermediate Jacobians of any finite list of smooth
+complex members of the manuscript's full family, which has
+three-dimensional moduli image. Every \(J_i\) and their product satisfy
+the integral Hodge conjecture for one-cycles. By stable rationality
+each cubic has universally trivial zero-cycles. [[https://doi.org/10.4171/JEMS/702][Voisin's criterion]]
+makes \(\gamma_i=\theta_i^4/4!\) the class of an integral cycle.
+For the product principal polarization, expanding its minimal class gives
+the sum of \(\gamma_i\) in one factor times the point class in every
+other factor. These products represent an integral cycle. Apply
+[[https://arxiv.org/abs/2202.05230][Beckmann and de Gaay Fortman's integral Fourier theorem]].
+The argument works with additional curve Jacobian factors as well.
+The cofinite pencil supplies an arithmetically distinguished set of
+pairwise nonisogenous fivefolds inside the locus.
+
+For comparison, the minimal class has even divisibility in the group
+of algebraic curve classes for a very general cubic intermediate Jacobian
+in the precise sense that every curve class is an even multiple of it.
+[[https://arxiv.org/abs/2507.15704][Engel, de Gaay Fortman and Schreieder]]
+also [[https://arxiv.org/abs/2512.04902][determine the exact multiple six for a very general principally polarized abelian sixfold]].
+Our mixed products \(J_t\times E\) with an elliptic curve \(E\) have
+minimal multiple one. Stable rationality already supplies the existence
+input. An explicit signed curve representative over \(\mathbb Q\) on a named
+\(J_t\) would add arithmetic information. [[https://arxiv.org/abs/2507.09821][Scavia and Suzuki's direct-summand criterion]]
+would then apply over \(\mathbb Q\) after checking that the principal
+polarization also has a divisor representative over that field.
+
+* Research priorities and mystery ledger
+:PROPERTIES:
+:ID: org:01a22b05-f0c9-762a-a83f-f3b213e7c678
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+- The [[file:../C1305/report--fifth-symmetric-power.org][fifth symmetric power calculation]] is the most substantial follow-up
+  across the cubic portfolio. It combines the separate marked Fermat
+  pencil with Fassina's November theorem and produces a working
+  Griffiths-group construction. Its review proceeds under C1305.
+- The group reconstruction and mixed-product arguments can be used
+  immediately with the stated manuscript inputs. The remaining finite
+  arithmetic exceptional set affects the exact constant in the height
+  count. It does not affect either application above.
+- Complex algebraicity of the minimal class follows on the full family.
+  An explicit cycle over the ground field and a named non-torsion
+  specialization of the separate Fano cycle are distinct open targets.
