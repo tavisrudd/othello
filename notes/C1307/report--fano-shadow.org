@@ -1,0 +1,167 @@
+#+title: An order-eleven local test for the Fano cycle on 324c2
+#+date: 2026-11-30
+
+* What would certify nonvanishing
+:PROPERTIES:
+:ID: org:01a22d01-a0bc-7565-acf9-ce1c68fe2261
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+At \(t=3\), work on the 3-isogenous model \(B=324\mathrm{c}1\),
+\(Y^2=X^3-9X+9\). On the symmetric-fifth summand, the unramified
+integral Abel–Jacobi target at 29 has exactly eleven elements at the
+prime 11. The global integral cohomology has no 11-torsion. A nonzero
+local value would therefore prove a nonzero rational étale Abel–Jacobi
+class and a nonzero geometric Griffiths class for this non-CM fibre.
+The value of the projected surface cycle in this group remains unknown.
+
+A local value can be obtained by intersecting the projected cycle on
+\(B^5_{\mathbf F_{29}}\) with the Frobenius graph on factors 1 and 2
+and the Frobenius graph on factors 3 and 4, and taking the degree-zero
+point on the fifth elliptic curve. Take the sum of the traces of the
+closed points with their intersection multiplicities, or use the Chow
+intersection product on a moved representative. Then take the 11-part
+of the point in the cyclic group of order 33. This is an adaptation of
+the Frobenius correspondence idea in
+[[https://arxiv.org/abs/2412.02015][Ellenberg–Logan–Srinivasan]] (abstract consulted); their termination
+theorem for Ceresa cycles does not provide one for this surface.
+
+* Why the local point is sufficient
+:PROPERTIES:
+:ID: org:01a22d01-a0bc-7565-acf9-ce1bd5d3e542
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+Use arithmetic Frobenius on
+\(T=\operatorname{Sym}^5 T_{11}(B)(-2)\); this is the projected
+part of \(H^5_{\rm et}(B^5,\mathbb Z_{11}(3))\).
+The projectors onto the five degree-one factors and the signed average
+over factor permutations are integral at 11. Each of the five maps to
+the root elliptic curve may be chosen from the oriented root differences
+forming a basis in the sum-zero representation. They yield an isogeny
+on the Albanese. Transport between these choices and the order-five
+elliptic model in the [[file:report--elliptic-factor.org][factor proof]] acts by a nonzero rational
+scalar on the multiplicity determinant, followed by the elliptic isogeny.
+Use the differences from the common rational base line for the five maps.
+
+For a good prime \(p\ne11\) the eigenvalues on \(T\) are
+\(p^{-2}\alpha^{5-i}\beta^i\), with \(\alpha+\beta=a_p\),
+\(\alpha\beta=p\). At 5 the determinant of \(1-F\) is \(10044/125\),
+an 11-adic unit. Hence the global invariants in \(T\otimes\mathbb Q_{11}/\mathbb Z_{11}\)
+vanish, so \(H^1(\mathbb Q,T)\) injects into rational cohomology.
+At 29 the determinant is \(717222924/24389\) and has 11-adic valuation
+one. Consequently \(T/(F-1)T\) has order eleven. The verifier checks
+these determinants both by a degree-five symmetric matrix and by pairing
+conjugate eigenvalues. The cubic at 29 is smooth; its five partial
+derivatives have no common nonzero geometric zero, as the gradient check
+in the verifier confirms.
+
+The Frobenius roots on \(T_{11}(B)/11\) at 29 are \(1,7\); the latter
+has order ten. Take corresponding vectors \(x,y\) with unit symplectic
+pairing. The only surviving source weight is \(x^3y^2\). On the graph
+of Frobenius a contraction pairs one \(x\) with one \(y\). The sum of
+the two orders gives the eigenvalue difference up to a unit pairing and
+sign. In the normalized symmetric tensor for \(x^3y^2\), the two such
+contractions therefore give a multiple of \(x\) with coefficient
+\((7-1)^2/\binom52\) up to a unit. This is nonzero modulo 11.
+Thus the correspondence induces an isomorphism on the local
+order-eleven quotients. The elliptic target identifies with the
+11-part of \(B(\mathbf F_{29})\) by the finite-field Kummer map.
+Isogenies preserve rational nonvanishing, so a successful test on this
+root factor also certifies the class on 324c2.
+
+For geometric algebraic equivalence use the [[file:../C1305/report--hecke-and-specialization.org][coniveau argument]].
+A correspondence from a curve carrying an algebraically trivial class
+would induce a map from level-one cohomology, up to Tate twist, to
+\(\operatorname{Sym}^5H^1(B)\). For non-CM \(B\) this last Hodge
+structure is irreducible of level five, and the map vanishes. Comparison
+and functoriality kill the projected étale Kummer class after a finite
+extension. Restriction is injective on rational cohomology. This proves
+the stated implication from a nonzero local test.
+
+* Computing the incidence morphisms
+:PROPERTIES:
+:ID: org:01a22d01-a0bc-7565-acf9-ce1a80fe7aa3
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+In the six marked coordinates take nine times the coordinates used in
+the elliptic-factor derivation, written as
+\[
+ (-v-2w+3q,-v-2w-3q,2v+w+y,2v+w-y,-v+w+h,-v+w-h).
+\]
+Up to a constant the cubic becomes
+\[
+ v^3+6v^2w+3vw^2-w^3-9(v+w)q^2+vy^2+2qyh+wh^2=0.
+\]
+A line on the chart where \(v,w\) are independent has
+\(q=av+bw,\ y=cv+dw,\ h=ev+fw\).
+On \(w=1\) its intersections with the two incident residual lines occur
+at \((av+b)^2=v\). They give elliptic points
+\((1-v,ev+f+(av+b)(cv+d))\). For \(a\ne0\) reduce the ordinate
+modulo this quadratic to \(mv+n\), where
+\(m=e+ad+c(1/a-b)\) and \(n=f+bd-cb^2/a\).
+The elliptic sum is the explicit morphism on this chart
+\[
+ X=m^2-2+(1-2ab)/a^2,\qquad Y=mX-m-n.
+\]
+For \(a=0\) the second point maps to infinity. When \(v=bw\) and
+\(q,w\) are independent, the two conic points have \(q^2=b\) at
+\(w=1\); summing the two elliptic points works with multiplicities.
+The incidence recipe extends from the generic line to the smooth surface
+by the extension theorem for maps to an abelian variety.
+
+The sixty marked permutations give oriented edge maps \(f_{ij}\)
+on six labels. Reversing an edge negates the value, since it changes
+the elliptic quotient by the hyperelliptic involution. Their linear
+parts correspond equivariantly to \(e_i-e_j\) up to one common nonzero
+scalar. This follows from the two commuting involutions in the
+[[file:report--elliptic-factor.org][root-factor proof]]: the common minus subspace is a single root
+line, and the map is nonconstant already on the computed fibre.
+The sum around any triangle is therefore constant. Its stabilizer
+contains a transposition of the triple (each of the two orbits of
+triples has size ten), so the constant is rational 2-torsion. There
+is none on 324c1. This gives the exact triangle relations. Subtract
+values at a common base line when forming the Albanese maps.
+
+At 29 the main chord formula agreed with direct elliptic addition over
+\(\mathbf F_{29^2}\) on all 1,224 rational lines on its chart: 656
+split intersections, 532 conjugate pairs, and 36 tangencies. Including
+the complementary charts and applying the marking gives 1,527 distinct
+rational lines. Their edge graphs are all connected, so all five maps
+can be evaluated on every rational line. The independent Fano point
+count from \(H^1\), \(H^2=\bigwedge^2 H^1\), and duality is
+\(1+p^2-5(p+1)a_p+10a_p^2+5p=1527\).
+This pointwise check does not evaluate the intersection cycle: closed
+points of higher degree and multiplicities can contribute to its trace.
+On rational points alone Frobenius even agrees with the identity.
+
+* Replay and remaining gate
+:PROPERTIES:
+:ID: org:01a22d01-a0bc-7565-acf9-ce1911e2167e
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+From =notes/C1307= with SageMath 10.9, run
+
+#+begin_src sh
+set -o pipefail
+sage -python fano-shadow.py | cmp - fano-shadow.json
+sha256sum -c arithmetic-checks.sha256
+#+end_src
+
+The [[file:fano-shadow.py][9,197-byte incidence verifier]], [[file:fano-shadow.json][1,361-byte output]], and
+[[file:arithmetic-checks.sha256][checksum manifest]] preserve the input equation, chart conventions,
+point-count cross-checks, and local cohomology test.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22d01-a0bc-7565-acf9-ce186a624176
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+The unknown is one element of an explicit group of order eleven. The
+calculation still needed is the Chow intersection with both graph
+divisors on the signed projected cycle, with trace to the fifth factor
+and with the contributions outside any affine chart included. A zero
+at this prime would leave global nonvanishing open.

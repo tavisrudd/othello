@@ -1,0 +1,87 @@
+{
+  "incidence": {
+    "chord_chart": 1224,
+    "constant_direction_chart": 134,
+    "cover_type": {
+      "inert": 532,
+      "split": 656,
+      "tangent": 36
+    },
+    "curve_order": 33,
+    "endpoint_chart": 1308,
+    "image_size": 32,
+    "marked_surface": {
+      "connected_edge_graphs": 1527,
+      "distinct_lines_seen": 1527,
+      "minimum_visible_edges": 10,
+      "zeta_point_count": 1527
+    },
+    "p": 29,
+    "witnesses": {
+      "inert": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          3,
+          20,
+          10
+        ],
+        [
+          21,
+          27
+        ]
+      ],
+      "split": [
+        [
+          1,
+          1,
+          18
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "tangent": [
+        [
+          5,
+          5,
+          15
+        ],
+        [
+          16,
+          8,
+          27
+        ],
+        [
+          12,
+          11
+        ]
+      ]
+    }
+  },
+  "local_targets": [
+    {
+      "determinant": "10044/125",
+      "ell_valuation": 0,
+      "p": 5,
+      "residual_coinvariant_dimension": 0,
+      "trace": -3
+    },
+    {
+      "determinant": "717222924/24389",
+      "ell_valuation": 1,
+      "p": 29,
+      "residual_coinvariant_dimension": 1,
+      "trace": -3
+    }
+  ]
+}

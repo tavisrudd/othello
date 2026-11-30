@@ -106,8 +106,11 @@ obstruction specific to the chosen construction.
 
 The smooth rational parameter \(t=3\) gives \(y^2=x^3-189x-999\) over
 \(\mathbb Q\) (324c2). The rational projected cycle and the specialization
-are explicit. A detector of its nonzero geometric Griffiths class is
-still needed.
+are explicit. The [[file:report--fano-shadow.org][local test at 29]] reduces a sufficient certificate to the
+11-part of one elliptic point. The incidence maps cover all 1,527 rational
+lines at 29. The closed-point intersection giving the local value remains
+open. The [[file:report--mordell-weil.org][Mordell–Weil calculation]] proves ordinary Albanese rank ten
+over the rational function field and rank five at this fibre.
 
 * Descent on the rational pencil
 :PROPERTIES:

@@ -1,0 +1,227 @@
+#+title: Mordell–Weil ranks on the split cubic pencil
+#+date: 2026-11-30
+
+* Rank of the elliptic factor and of the Albanese
+:PROPERTIES:
+:ID: org:01a22d01-a0af-7340-a054-4fb8202bdaf4
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+Let \(A_s\) be the Albanese of the Fano surface on the split rational
+pencil, with the parameter \(s=(t+6)/t\) of the [[file:report--elliptic-factor.org][elliptic factor computation]].
+Over \(\mathbb Q(s)\) its Mordell–Weil rank is exactly ten. Over
+\(\overline{\mathbb Q}(s)\) its rank is fifteen. At every smooth rational
+parameter the rank over \(\mathbb Q\) is at least five, and outside a finite
+set of rational parameters it is at least ten. At \(s=3\) it is exactly
+five. In particular \(A_s(\mathbb Q)\) is Zariski dense on every smooth
+rational fibre: an infinite subgroup on an elliptic curve is dense, and
+the fifth power of that subgroup is dense in the product.
+
+These are ranks of rational points on abelian varieties. The projected
+codimension-three cycle on the elliptic fifth power still requires its
+own nonvanishing test. None of the rank bounds assumes ERH or BSD.
+
+* Two sections from the marked pencil
+:PROPERTIES:
+:ID: org:01a22d01-a0af-7340-a054-4fb7b3f9fa30
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+The group sums identify \(A_s\) over the base field up to isogeny with
+\(B_s^5\), where, writing \(z=s^2\), \(d=z-5\), the root factor is
+\[
+ y^2=x^3-27d^2(z+3)(z+27)x+54d^3(z+27)(z^2+18z-27).
+\]
+One rational section \(P(s)\) is
+\[
+ x=3(s^4+22s^2+96s+153),\qquad
+ y=108(s^4+8s^3+30s^2+88s+81).
+\]
+The second is \(P(-s)\) on the same equation. For the incidence origin
+of the first, take the line with six marked coordinates
+\((k,l,0,-l,-k,0)\). This is a group translate of the common base line.
+Use the conic chart and \(f(v)\) in the [[file:report--elliptic-factor.org][factor calculation]]. Write
+\(m=t^2+3t+9\). On the chosen line the three coordinates needed to
+intersect the residual lines are
+\[
+ q=tx=t((2t+3)v+t-3)/m,\quad y_0=(-(t+3)v-t)/m,\quad w=(-tv+3)/m .
+\]
+The two incidence points have \(q^2=v\) and \(r=w+qy_0\). Reduce the
+last expression modulo \(q^2-v\) to get a chord of \(r^2=f(v)\).
+The negative of its third intersection is their elliptic sum.
+The change of model in the factor calculation gives the displayed
+section exactly. Alternatively, direct substitution verifies the point
+without using its construction.
+
+At \(s=3\) the change \((x,y)\mapsto (x/144,y/1728)\) gives 324c1,
+\(Y^2=X^3-9X+9\). The two sections give \((15,57)\) and \((3,-3)\).
+The first is \(-2(-3,3)\); the triple of \((-3,3)\) has nonintegral
+abscissa \(-8/9\), proving infinite order by Lutz–Nagell. The second
+has order three. At \(s=-3\) the roles reverse. Specializing any putative
+torsion relation at both points proves independence over the function field.
+
+For every rational point of finite order on an elliptic curve over
+\(\mathbb Q\) its order is in \(1,\ldots,10,12\). For each allowed
+order the verifier computes the rational roots of the division
+polynomial evaluated at \(P\), discards the zeros of the discriminant,
+and independently checks the denominator of \(x(nP)\). The complete
+union is \(\{-3\}\). For \(P(-s)\) it is \(\{3\}\). The discriminant
+is \(6^{12}s^2(s^2+27)^2(s^2-5)^6\). Both zero and infinity are poles
+of \(j\), excluding smooth cubic fibres there. Thus at least one
+section has infinite order at every smooth rational parameter.
+The nonconstant \(j\)-invariant also lets us apply Silverman's
+specialization theorem to the rank-two subgroup. Only finitely many
+rational parameters can lose independence. The argument does not
+identify all rank-one fibres. See [[https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf][Mazur, Theorem 4.1]]
+and [[https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf][Silverman, The Arithmetic of Elliptic Curves, Theorem C.20.3]].
+
+* Upper bounds on the function-field ranks
+:PROPERTIES:
+:ID: org:01a22d01-a0af-7340-a054-4fb68cf54194
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+Over \(\mathbb Q(z)\) let \(B\) be the displayed equation and \(D\)
+its quadratic twist by \(z\). After adjoining \(s=\sqrt z\), the
+rational Mordell–Weil space is the direct sum of the spaces for \(B\)
+and \(D\) before the extension, by the two eigenspaces of the
+involution. The sum and difference of the two independent sections give
+rank at least one on each surface. The same decomposition holds with
+algebraically closed constants.
+
+At \(z=0,-27,5,\infty\) respectively the Kodaira fibres of \(B\) are
+\(I_1,II,I_0^*,I_3\). For \(D\) they are
+\(I_1^*,II,I_0^*,I_3^*\). These lists follow from the short equation
+and the orders of \(c_4\) and the discriminant after minimal scaling
+at infinity. Their Euler numbers give a rational elliptic surface
+for \(B\) and an elliptic K3 surface for \(D\). The trivial lattices
+(fibre, zero section, and fibre components disjoint from the section)
+have ranks eight and eighteen. Shioda–Tate gives geometric
+Mordell–Weil rank two for the rational surface. The two models have
+good surface reduction at 7 and 13: the four bad base points remain
+distinct, the same minimal Kodaira types occur in residue characteristic
+greater than five, and their component resolutions extend over the
+unramified strict local base. In Tate's resolution the multiple branches
+of the starred fibres separate by distinct roots in the residue field
+and hence by étale centres. The nodal multiplicative fibres retain
+their indicated discriminant orders.
+
+For either surface let \(U\) denote the degree-two cohomology modulo
+the trivial lattice, twisted by one. Its dimension is two or four.
+For \(q=p^n\) the trace of normalized Frobenius on \(U\) is
+\(-\sum_{z\in\mathbf P^1(\mathbf F_q)}a_z/q\). This follows by
+counting fibres in the surface trace formula: the zero section, fibre
+class and reducible-fibre components account for the subtracted trivial
+lattice. Use the usual trace at a good fibre, zero at an additive fibre,
+and the split or nonsplit sign at a multiplicative fibre. The verifier
+uses both the cubic character sum and Sage point counting for each good
+fibre.
+
+| Prime | Tr on B | Tr of square on B | Tr on D | Tr of square on D |
+|-------+---------+-------------------+---------+-------------------|
+|     7 |       0 |                 2 |     4/7 |            100/49 |
+|    13 |       0 |                 2 |    4/13 |           484/169 |
+
+On \(B\) the normalized eigenvalues at 7 are \(1,-1\). Specialization
+of the divisor class of a rational section, modulo the unchanged trivial
+lattice, is injective after tensoring with \(\mathbb Q_\ell\). This also
+follows by the nondegenerate height pairing of the geometric
+Mordell–Weil lattice. Thus the arithmetic rank of \(B/\mathbb Q(z)\)
+is exactly one.
+
+On \(D\) the four normalized eigenvalues have absolute value one, occur
+in conjugate pairs away from \(\pm1\), and include one from the known
+section. The fractional trace forces a nonreal pair. The first two
+moments exclude a remaining real pair \(1,-1\), since that would give
+the second moment equal to the square of the first. The eigenvalues
+are therefore \(1,1,u,u^{-1}\) with \(u+u^{-1}=-10/7,-22/13\)
+respectively. These rational nonintegers exclude roots of unity for
+\(u\). By the Tate theorem for K3 surfaces in these characteristics,
+the geometric Picard ranks at both primes are twenty.
+
+Over a sufficiently divisible even extension \(\mathbf F_{p^n}\)
+all twenty algebraic classes are defined. The Artin–Tate formula for
+a K3 gives the discriminant of this geometric lattice, modulo a
+nonzero rational square, as
+\(-p^n(1-u^n)(1-u^{-n})\). The finite Brauer group contributes a
+square. For even \(n\) the square class is \((u+u^{-1})^2-4\),
+which is \(-6\) at 7 and \(-3\) at 13. If the characteristic-zero
+geometric Picard rank were twenty the two specialized lattices would
+contain the same rank-twenty lattice at finite index, forcing their
+discriminant square classes to agree. The known section supplies rank
+nineteen, so the geometric Picard rank is exactly nineteen and the
+geometric Mordell–Weil rank of \(D\) is exactly one. This proves the
+asserted arithmetic and geometric function-field ranks.
+See [[https://arxiv.org/abs/0907.0298][Schütt–Shioda, Elliptic surfaces]] and
+[[https://pub.math.leidenuniv.nl/~luijkrmvan/ps/picone.pdf][van Luijk, §2 and Corollary 2.3]] for the method.
+
+* What the rank-32 paper contributes
+:PROPERTIES:
+:ID: org:01a22d01-a0af-7340-a054-4fb5ee3bbd50
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+[[https://github.com/AxiomMath/erh-preprint/blob/529cccf451fbbf53b29e4b93b6ef904cb2327567/rank32/rank32_paper.pdf][Axiom Math's rank-32 application]] combines the 32 previously known independent
+points on the Elkies–Klagsbrun–Li curve with Jain's relation certificate
+and a bound of 33 on its 2-Selmer dimension. Even Selmer corank cuts
+the upper bound to 32. Its new analytic input concerns Dedekind zeta
+functions of totally real fields. The lower bound and the relation
+matrix are previously published inputs. We used the descent argument
+as a comparison and did not audit the proof of the analytic input or
+replay Jain's certificate.
+
+For 324c1 the cubic 2-division field has polynomial \(x^3-9x+9\).
+It is the real cyclotomic cubic of conductor nine: if
+\(u^3-3u+1=0\), then \(-u^2+u+2\) is a root. Its discriminant is
+81. Minkowski's bound is two, and 2 is inert, so the ordinary class
+number is one. Both bad primes, 2 and 3, are additive and each has a
+single prime above it. The Brumer–Kramer bound gives 2-Selmer dimension
+at most two. The root number is minus one; 2-parity forces Selmer
+corank one. Together with the point of infinite order above this gives
+ordinary rank exactly one and establishes sharpness of the uniform
+rank-five Albanese bound. An independent proof-mode Sage rank check
+agrees. See [[https://arxiv.org/abs/1606.07178][Klagsbrun–Sherman–Weigandt, Proposition 3.1]].
+
+For the whole pencil, \(j_C-1728=(z^2-486z-19683)^2/z^3\) is a square
+at rational \(s\ne0\). At an irreducible 2-division cubic the splitting
+field \(K\) is therefore cyclic cubic and totally real. The field is the
+same for every quadratic twist of that fibre. Axiom's class-group step
+would thus apply to larger specializations where a useful Selmer upper
+bound actually requires a difficult 2-class computation. In this cyclic
+case the normal closure of any ordinary unramified quadratic extension
+of \(K\) has group \(A_4\): the norm element \(1+\sigma+\sigma^2\)
+annihilates the class group because \(\mathbb Q\) has class number one.
+The orbit of a nontrivial quadratic character consequently spans a
+two-dimensional binary representation of \(C_3\), giving
+\(V_4\rtimes C_3\). The ordinary class field preserves total reality.
+At 29 the record curve itself has trace \(-10\), so its Frobenius
+discriminant is \(-16\), a nonsquare modulo 3. It cannot occur in this
+rational 3-isogeny pencil, even up to rational isogeny and quadratic twist.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22d01-a0af-7340-a054-4fb4fb795e76
+:ADDED: [2026-11-30 Mon 08:10]
+:END:
+
+From =notes/C1307= with SageMath 10.9, run
+
+#+begin_src sh
+set -o pipefail
+sage -python pencil-rank.py | cmp - pencil-rank.json
+sha256sum -c arithmetic-checks.sha256
+#+end_src
+
+The [[file:pencil-rank.py][4,478-byte verifier]] and [[file:pencil-rank.json][1,164-byte output]] check the
+sections, the exact torsion specializations, the surface traces and the
+two named curves. The [[file:arithmetic-checks.sha256][manifest]] also pins the companion incidence check.
+
+- The two marked sections span the arithmetic generic Mordell–Weil group
+  over the rationals after tensoring with the rationals. The index in the
+  integral lattice has not been determined.
+- The third independent section over algebraically closed constants comes
+  from the rational elliptic surface over the \(z\)-line. Its arithmetic
+  rank drops by one over the rational constants.
+- Ordinary rational points give no automatic lower bound for the
+  symmetric-fifth Griffiths group. The [[file:report--fano-shadow.org][finite-field cycle test]] describes
+  the separate computation required there.
