@@ -42,8 +42,10 @@ Rank equality here is equivalent to both bounds meeting at two.
   source of excess, the 7-class eigenspace of dimension \(\delta\).
   The [[file:report--conditional-selmer-basis.org][basis theorem]] eliminates it under class-character GRH.
   Unconditionally the [[file:report--relative-class-number.org][same four units give a four-by-four regulator]]
-  and a rational whose 7-adic valuation bounds \(\delta\). A unit
-  numerator finishes this side.
+  and a rational whose 7-adic valuation bounds \(\delta\). The
+  [[file:report--hecke-value-estimate.org][prime sum and exact larger unit subgroup]] now identify a candidate
+  with numerator one. An extra Selmer direction would force an
+  off-line zero for a degree-56 mixed-signature Dedekind zeta function.
 - Analytic side. It suffices to prove central vanishing. The
   [[file:report--order-two-at-29.org][first Fano class at coefficient prime 29]] and the
   [[file:report--central-vanishing-base-change.org][biquadratic transfer]] imply it using Peng's stated rank-zero theorem.
@@ -104,13 +106,13 @@ on transverse charts.
 :ADDED: [2026-11-30 Mon 14:24]
 :END:
 
-The remaining algebraic test measures the numerator of
-\(W=12^4Y\) modulo seven. Isolate a candidate using the
-[[file:report--relative-class-number.org][four-unit determinant and proven denominator bound]].
-A certified width below \(10^{-75}\) for \(Y\) suffices in the worst case.
-If the valuation is positive, distinguish the two faithful character
-components or impose further Selmer conditions. Exact central vanishing
-of the symmetric fifth remains a separate requirement for rank equality.
+Certify the squared modulus of the faithful octic Hecke value near
+\(0.8593315231725147\). The [[file:report--hecke-value-estimate.org][candidate and its exact normalization]]
+reduce spanning to isolating the rational 1. An unconditional enclosure
+inside \([0.859331486,0.859331560]\) suffices by the certified unit bound.
+The November totally-real
+and CM results leave the required mixed-field zero-free input open.
+Exact central vanishing of the symmetric fifth is a separate gate.
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:

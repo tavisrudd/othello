@@ -1,0 +1,14 @@
+{
+  "independent_small_shell_count": 31,
+  "trace_body_volume_lower_bound": "145541563595939920671/2000000000000000",
+  "candidate_L_squared_floor_in_quadrillionths": 859331523172514,
+  "minkowski_square_bound": 707,
+  "relaxed_vectors_including_zero": 41368797,
+  "residue_survivors": [
+    -1,
+    1
+  ],
+  "relative_log_separation": "log(7)",
+  "remaining_index_upper_bound": 22776299,
+  "candidate_Y_radius_reciprocal": 137298760597829376
+}

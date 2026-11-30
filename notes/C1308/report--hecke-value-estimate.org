@@ -14,9 +14,12 @@ For the order-six character of the marked octic field, write
  Y=1/6028141824,\qquad W=12^4Y=1/290709.
 \]
 The candidate corresponds to \(P_0=0.8593315231725147\ldots\), using the
-[[file:report--relative-class-number.org][certified regulator]]. Equality would give the two rational Fano classes
-as an unconditional integral Selmer basis on 176c2. The analytic order
-of the elliptic symmetric fifth still has its separate [[file:report--order-two-at-29.org][central-vanishing input]].
+[[file:report--relative-class-number.org][certified regulator]]. An unconditional enclosure of \(P\) wholly
+inside \([0.859331486,0.859331560]\) would prove \(P=P_0\) and give
+the two rational Fano classes as an integral Selmer basis. The
+certified isolation radius for this candidate in the original \(Y\)
+normalization exceeds \(7.28\cdot10^{-18}\). The analytic order of the
+elliptic symmetric fifth still has its separate [[file:report--order-two-at-29.org][central-vanishing input]].
 
 * The candidate becomes one after a change of units
 :PROPERTIES:
@@ -44,6 +47,58 @@ independently computed lattice enlargement. For any proved bound
 \([C:G']\le H\), an unconditional enclosure wholly inside
 \((1-1/H,1+1/H)\) proves equality. This follows from the distance of
 a nonintegral fraction of denominator at most \(H\) from 1.
+
+* Why eight decimal places can settle this candidate
+:PROPERTIES:
+:ID: org:01a22ecb-be87-7616-a3ec-070eeec160a5
+:ADDED: [2026-11-30 Mon 16:30]
+:END:
+
+For a relative unit the unweighted logs along each free orbit of
+infinite places are \((a,b,b-a,-a,-b,a-b)\). Their hexagon radius is
+\(r=\max(|a|,|b|,|a-b|)\). The sum of squared absolute values along
+the orbit is at most \(2+4\cosh(2r)\), by convexity and evaluation at
+the vertices. The four weights are \((1,2,2,2)\) and the remaining six
+embeddings have absolute value one. Thus if all \(r\le\log7\), the
+squared Minkowski norm is at most \(20+14(49+1/49)<707\).
+
+The [[file:hecke_unit_separation.py][archimedean verifier]] checks the whole ball of squared norm 707
+in the ring of integers. It encloses the Minkowski Gram matrix using
+all 48 roots, scales by \(2^{20}\), rounds entries with errors below
+0.51, and subtracts 25 times the identity. The error has spectral norm
+at most \(48\cdot0.51<25\), giving a rational lower form. An integral
+unimodular change of basis and exact triangular decomposition express
+it as a sum of positive weighted squares. The inverse form bounds each
+integer coordinate. The [[file:hecke_unit_shell.c][integer enumerator]] rounds weights down and
+subtracts a bound for all rounding errors from the absolute linear
+forms (clipping at zero). Every vector in the desired ball is included.
+It accounts for both signs and checks necessary quadratic norm-one
+congruences on two pairs of embeddings at the split prime 65731.
+Of 41,368,797 vectors in the enlarged search, including zero, only
+the constants \(1,-1\) pass. Only \(1\) has both relative norms one.
+At squared radius 250 the exact rational-form shell, including signs
+and zero, agrees with a separate PARI enumeration on all 31 vectors.
+
+In the faithful logarithm space let \(B\) be the body where the
+actual squared Minkowski norm from the eight log coordinates is at
+most 707. Its defining sum of exponentials is convex and symmetric
+by reciprocal pairing. The interiors of the half-body translated by
+distinct relative units are disjoint by the search above. To bound
+its volume below, partition the four hexagon radii in steps of 1/100
+up to 3. Each annulus has area \(3(2j-1)/100^2\) for upper radius
+\(j/100\). Include a product cell when its rounded-up bound for
+\(20+4\sum w_k\cosh(2r_k)\) is at most 707. The included volume
+exceeds 72770. With the covolume of \(G'\) given by the original
+four-unit determinant divided by 290709, lattice packing gives
+\[
+ [C:G']\le \left\lfloor
+  2^8\operatorname{covol}(G')/\operatorname{vol}_{\rm lower}(B)
+ \right\rfloor=22{,}776{,}299.
+\]
+Therefore every other candidate for \(P\) is at distance at least
+\(P_0/22776299>3.7729\cdot10^{-8}\) from \(P_0\). This is an
+unconditional separation bound. The nine-million cutoff supplies
+the estimate and conditional interval below.
 
 * Smoothed prime sums and their hypotheses
 :PROPERTIES:
@@ -120,6 +175,49 @@ The [[file:report--conditional-selmer-basis.org][small-prime generation proof]] 
 unramified class-character L-functions over \(M\). That mixed-signature
 base is also outside the stated extension.
 
+* The mixed-field zero an extra Selmer direction would require
+:PROPERTIES:
+:ID: org:01a22ecb-147e-766b-8da6-bf13834955c5
+:ADDED: [2026-11-30 Mon 16:29]
+:END:
+
+If the two Fano classes fail to span, the [[file:report--conditional-selmer-basis.org][Selmer dimension bound]]
+forces \(\mathrm{Cl}(M)[7]_\theta\ne0\). The same finite 7-primary component
+then has a nonzero quotient modulo seven. Choose a nonzero linear
+functional on its reduction and precompose with the character projector.
+This gives an unramified ideal-class character \(\eta\) of order seven.
+All primes of \(M\) of norm less than 6400 are trivial under \(\eta\) by
+the exact projected principal relations. The strict prime-sum inequality
+at 6400 therefore forces a zero of \(L_M(s,\eta)\) with real part greater
+than one half. In the [[https://www.math.u-bordeaux.fr/~kbelabas/pub/OnBach.pdf#page=5][proof of Belabas–Diaz y Diaz–Friedman, Theorem 2.1]],
+the nonnegativity of the zero sum for this one character on RH already
+gives the contradiction. The functional equation reflects an off-line
+zero into the right half of the critical strip.
+
+By class field theory the kernel of \(\eta\) determines a cyclic
+unramified extension \(H/M\) of degree seven. The kernel is stable under
+\(\Delta=\mathrm{Gal}(M/K)\), which acts faithfully on the quotient.
+Consequently \(H/K\) has group \(C_7\rtimes C_6\), acting on
+\(\mathbb F_7\) by affine transformations. Let \(N\) be the fixed
+field of a complement of order six. In the permutation representation
+on seven points the augmentation part is induced from any nontrivial
+character of \(C_7\): restriction gives all six nontrivial characters
+and the complement permutes them transitively. Artin formalism gives
+\[
+  [N:\mathbb Q]=56,\qquad \zeta_N(s)=\zeta_K(s)L_M(s,\eta).
+\]
+Thus the same off-line zero occurs in \(\zeta_N\). At the split real
+place of \(K\), all seven embeddings of \(N\) are real. At the other
+real place an affine involution acts as \(x\mapsto -x+b\) and fixes
+one point. The three complex places contribute 21 further complex
+pairs. This forces signature \((8,24)\). As a further restriction,
+the regular character of the group gives
+\(\zeta_H\zeta_K^6=\zeta_M\zeta_N^6\).
+The conductor-discriminant identity and unramifiedness of \(H/M\)
+give \(|d_N|=|d_M d_K|=2^{68}7^{56}11^{42}\).
+This describes a hypothetical counterexample if the faithful class
+obstruction exists; it does not assume existence of such an extension.
+
 * Mystery ledger and replay
 :PROPERTIES:
 :ID: org:01a22ec9-af68-721c-bfd9-5f6cf8d7c76c
@@ -140,3 +238,9 @@ at cutoffs through one million gives \(P\) near 0.8593; the direct
 prime-ideal comparisons and exact power identities do not use
 convergence of that product. The two implementations share PARI for
 elliptic traces and number-field arithmetic.
+
+For the isolation radius, run =sage -python hecke_unit_separation.py=
+with a C11 compiler supporting 128-bit integer intermediates. Compare
+stdout with [[file:hecke_unit_separation.json][the shell and packing certificate]] and run
+=sha256sum -c hecke_unit_separation.sha256=. The residue congruences
+and archimedean bounds use the marked field from the descent.
