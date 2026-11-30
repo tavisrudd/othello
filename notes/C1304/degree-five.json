@@ -1,0 +1,47 @@
+{
+  "conjugates": {
+    "degree": 72,
+    "factors_degree_multiplicity_prime": [
+      [
+        2,
+        3,
+        7
+      ],
+      [
+        5,
+        2,
+        7
+      ],
+      [
+        6,
+        1,
+        11
+      ],
+      [
+        10,
+        2,
+        7
+      ],
+      [
+        15,
+        2,
+        13
+      ]
+    ]
+  },
+  "f_to_f": {
+    "finite_field_survivors": 21,
+    "finite_square_class_points": 188,
+    "generators": [
+      [
+        -1,
+        3
+      ]
+    ],
+    "height_32G_bits": 179,
+    "maximum_index": 374,
+    "nonzero_modular_parameters": [],
+    "torsion_order": 2
+  },
+  "f_to_g_rank": 0
+}

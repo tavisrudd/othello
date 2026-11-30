@@ -26,7 +26,7 @@ This working proof strengthens both density statements of the [[file:proof-notes
 It gives a finite exceptional set without identifying its elements. Each
 individual exceptional isogeny class has at most 24 positive parameters by
 the argument here. The [[file:report--low-degree-collisions.org][subsequent low-degree calculation]] strengthens
-that bound to nine.
+that bound to nine, and the [[file:report--degree-five.org][degree-five calculation]] to six.
 
 * Recognizing a rational elliptic factor
 :PROPERTIES:
@@ -239,7 +239,8 @@ arguments are deductions above and require a mathematical review.
   geometrically isogenous intermediate Jacobians remains open here. Points
   on the modular pullbacks give candidates. The other elliptic factors
   can still rule them out. The [[file:report--low-degree-collisions.org][low-degree calculation]] now excludes
-  degrees two, three and four. Degree five remains open.
+  cyclic degrees two, three and four. The [[file:report--degree-five.org][degree-five report]] excludes
+  five, leaving seven as the first unresolved cyclic degree.
 - For height at most \(H\), the number of distinct complex birational
   classes among positive rational parameters differs from the parameter
   count by an eventually constant integer. Beyond the maximum height of

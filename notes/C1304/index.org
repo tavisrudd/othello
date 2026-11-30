@@ -27,13 +27,13 @@
 
 The [[file:report--cofinite-parameter-recovery.org][arithmetic proof]] now gives recovery up to sign for all but finitely
 many rational parameters, against every nonzero rational comparison
-parameter. The [[file:report--low-degree-collisions.org][low-degree proof]] eliminates degrees two, three and four
-for a match from the distinguished elliptic factor to any pencil factor.
-Every geometric isogeny class of intermediate Jacobians now has at most
-nine positive parameters, or three when a numerator has a prime factor
-of at least five. Degree five is the first remaining possibility above degree one.
-The finite set of actual collisions and an independent read of the
-cofinite argument remain open.
+parameter. The [[file:report--low-degree-collisions.org][low-degree proof]] and the [[file:report--degree-five.org][degree-five proof]]
+exclude cyclic degrees two through six for a match from the distinguished
+elliptic factor to any pencil factor. Every geometric isogeny class of
+intermediate Jacobians contains at most six positive parameters, or two
+when a numerator has a prime factor of at least five. Degree seven is
+the first remaining possibility above degree one. The actual exceptional
+pairs remain unknown.
 
 The [[file:proof-notes.tex][original November 29 working proofs]] propose two refinements of the
 [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][cubic stabilization manuscript]]. One asks whether the complex birational
@@ -109,7 +109,7 @@ again from explicit double covers. Both degree-two curves have no points
 above smooth rational pencil parameters. The [[file:low-degree.json][arithmetic certificate]]
 also supports the order-three and order-four exclusions.
 
-The low-degree report strengthens the original companion bound of 24 to
-nine using the possible rational cyclic isogeny degrees. Check its
-count of odd isogenies and the geometric factor multiplicities in the
-independent review.
+The [[file:report--degree-five.org][degree-five report]] strengthens the original companion bound of 24
+to six. It solves both rational-target cases and the conjugate-target case.
+Its [[file:degree-five.json][exact certificate]] includes the rank-one enumeration and the resultant
+obstruction.

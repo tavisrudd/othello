@@ -16,8 +16,10 @@ Write \(f(t)=j(E_t)\), the distinguished elliptic invariant in the
 2. \(E_t\) has no \(K\)-rational cyclic subgroup of order three.
    Consequently no geometric cyclic isogeny from \(E_t\) to any elliptic
    factor of \(J_u\) has degree divisible by three.
-3. There is no degree-four match to any factor of \(J_u\). In addition,
-   no degree divisible by four can match a factor with rational \(j\).
+3. No geometric cyclic isogeny of degree four from \(E_t\) reaches any
+   factor of \(J_u\). For a target with rational \(j\), this holds for
+   every cyclic degree divisible by four. Multiplication by two on
+   \(E_t\) itself has degree four and kernel \(E_t[2]\).
 4. Any geometric isogeny class of intermediate Jacobians contains at
    most nine positive rational pencil parameters. The bound is three
    if one of those parameters has a numerator divisible by a prime at
@@ -26,7 +28,8 @@ Write \(f(t)=j(E_t)\), the distinguished elliptic invariant in the
 The first statement determines both degree-two correspondences on the
 smooth rational pencil. The second also excludes composite degrees such
 as six and nine. The degree-four argument allows the intermediate curve
-to lie outside the pencil. The smallest surviving cyclic degree is five.
+to lie outside the pencil. The [[file:report--degree-five.org][degree-five continuation]] takes the
+smallest surviving cyclic degree to seven and the class bounds to six and two.
 
 * Rational kernels and the degree-two parameter
 :PROPERTIES:
@@ -380,6 +383,5 @@ The verifier has 6,277 bytes and the certificate has 1,729 bytes.
   class. Reaching three in one such class would require a complete
   three-vertex 5-isogeny path after removing the 2-primary steps.
 - Whether two distinct positive rational parameters ever give isogenous
-  intermediate Jacobians remains open. Degree five is now the smallest
-  surviving cyclic degree. On the rational-factor branch its source alone
-  must lift to the normalized pullback of \(X_0(5)\) by \(f\).
+  intermediate Jacobians remains open. The [[file:report--degree-five.org][degree-five continuation]]
+  excludes the next cyclic degree using both degeneracy maps of \(X_0(5)\).
