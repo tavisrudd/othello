@@ -142,7 +142,8 @@ is used in the rank test.
 - The [[file:report--relative-class-number.org][relative class-number formula]] uses the same four units in a
   four-by-four determinant. After a fixed normalization, the period
   norm is an integer divided by their relative-unit index.
-  Its denominator bound gives a sufficient special-value precision.
+  The [[file:report--hecke-value-estimate.org][unit-index bound and isolation interval]] give the current target
+  for an unconditional calculation on 176c2.
 - The independent analytic question remains the cohomology input to
   Peng's rank-zero implication or an alternative proof that the
   central value vanishes on this curve.

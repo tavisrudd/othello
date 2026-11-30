@@ -4,10 +4,10 @@
 
 **Date:** 2026-08-27
 
-> **LIVE MAP ONLY.** This is the routing and state surface for this lane.
-> Per-task detail belongs in the task cards under `notes/cubic-threefolds-tasks/`;
-> proof-level detail belongs in the dated notes those cards link to.  Removed
-> chronology is retained in `2026-08-15-cubic-threefolds-archive.md`.
+> Historical handoff. The current research map and task routing are in
+> [the cubic-threefolds lane entry](../cubic-threefolds/index.org).
+> The program state below records the manuscripts and hypotheses at the
+> time of this handoff.
 
 ## Origin and scope
 

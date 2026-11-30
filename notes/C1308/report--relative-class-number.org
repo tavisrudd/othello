@@ -19,7 +19,10 @@ previous regulator certificate, the rational to recover is
        =\frac{N}{i},\qquad N\in\mathbb Z_{>0},\quad 7\nmid i.
 \]
 Here \(i\) is the index of the four units and their translates in the
-rank-eight group of relative units. A certified interval for the original
+rank-eight group of relative units. The [[file:report--hecke-value-estimate.org][enlarged unit subgroup and isolation test]]
+now give a sufficient interval of width \(7.4\cdot 10^{-8}\) for the
+candidate value of \( |L_K(1,\psi)|^2\). For an arbitrary rational with
+the original denominator bound, a certified interval for the original
 \(Y\) of width below \(10^{-75}\), or for \(W\) of width below \(10^{-71}\),
 suffices to recognize the rational uniquely. The earlier sufficient width
 for \(Y\) was \(10^{-306}\).

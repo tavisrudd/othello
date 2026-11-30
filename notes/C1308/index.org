@@ -76,12 +76,12 @@ and isogeny-orbit arguments.
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-Keep new work under =notes/C1308/=. First seek a certified rational
-cycle on the twist. The larger target is two cycles defined over the
-rationals on the same fifth power with an exact proof of independence
-in the geometric Griffiths group. State the field of definition for each
-result. Central derivatives are numerical evidence and do not certify
-either geometric rank or analytic order.
+The geometric certificates give a rational cycle on the minus-nineteen
+twist and two independent rational cycles on the fifth power of 176c2. The active target on 176c2 is to prove that the two
+classes span the seven-adic Selmer group and that the symmetric-fifth
+L-function has analytic order two. Each conclusion has its own gate
+above. The search for a second rational cycle on the twist remains
+a separate family question. Keep technical evidence under =notes/C1308/=.
 
 * DONE Certify the rational cycle on the minus-nineteen twist
 :PROPERTIES:

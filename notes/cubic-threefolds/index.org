@@ -6,7 +6,34 @@
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-Cubic threefolds and stabilization research.
+The stabilization papers ask when a cubic threefold becomes rational
+after adjoining projective-space factors. The one-factor paper proves
+irrationality after the first stabilization for every smooth complex
+cubic threefold. The two-factor paper exhibits a family where the
+second stabilization is rational. See the [[file:../../papers/summary/README.md][manuscript overview]].
+
+The current arithmetic work uses the Fano surface of lines on a cubic
+threefold to construct cycles on the fifth power of an elliptic curve.
+Its target is an explicit instance of the rank prediction of Bloch–Kato. We want to account for every seven-adic
+Selmer class by cycles and match the dimension of their span with the order of vanishing of the symmetric-fifth L-function.
+
+- *Proved on 176c2.* Two cycles defined over the rationals are
+  independent in the geometric Griffiths group. Their seven-adic
+  classes generate a direct summand of rank two. The analytic order
+  is either zero or two. The [[file:../C1308/report--rational-pair-review.org][reciprocal family]] extends the lower
+  bound to density one of positive integer parameters.
+- *To prove spanning.* The descent leaves one possible source of extra
+  classes. A certified interval for a specific octic Hecke value
+  would eliminate it. [[file:../C1308/index.org][C1308]] owns the calculation and its stopping test.
+- *To prove analytic order two.* It suffices to prove exact central
+  vanishing on 176c2. The [[file:../C1308/report--order-two-at-29.org][coefficient-prime 29 argument]] reduces this
+  to the higher-rank Shimura-cohomology input in Peng’s theorem.
+
+* Routing
+:PROPERTIES:
+:ID: org:01a21a11-3628-76be-aae1-75b9569060b8
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
 
 Cards live at =notes/C<ID>/index.org=. =next/C<ID>= links open TODO, NEXT
 and WAITING work; =active/C<ID>= links STARTED work. Change state only with
@@ -15,12 +42,6 @@ and WAITING work; =active/C<ID>= links STARTED work. Change state only with
 This lane uses card-owned scheduling (SCHEDULING_SCHEMA=1): priority,
 prerequisites and groups belong to each card. =archive-log.org= receives one
 completion line from each =c set ID done --note RESULT=.
-
-* Routing
-:PROPERTIES:
-:ID: org:01a21a11-3628-76be-aae1-75b9569060b8
-:ADDED: [2026-11-26 Thu 15:54]
-:END:
 
 Use =c --lane cubic-threefolds next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
