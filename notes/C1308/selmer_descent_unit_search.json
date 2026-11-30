@@ -1,0 +1,18 @@
+{
+  "fundamental_unit_counts": [
+    8,
+    14
+  ],
+  "products_before_filter": [
+    576,
+    3304
+  ],
+  "products_after_filter": [
+    536,
+    3302
+  ],
+  "absolute_norm_limit": "100000000000000000000000000000000000",
+  "signed_pairs": 3539744,
+  "matches_after_two_primes": 66,
+  "matches_after_three_primes": 0
+}

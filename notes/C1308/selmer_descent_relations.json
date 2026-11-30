@@ -1,0 +1,66 @@
+{
+  "short_sum_norm_elimination": {
+    "inputs": 930,
+    "independent_columns": 930,
+    "removed_per_round": [
+      923,
+      7
+    ],
+    "remaining_indices": []
+  },
+  "joint_divisor_rank": 942,
+  "inputs": 12,
+  "rank": 12,
+  "right_kernel_basis": [],
+  "independent_valuation_rows": [
+    [
+      11,
+      0
+    ],
+    [
+      23,
+      0
+    ],
+    [
+      41,
+      0
+    ],
+    [
+      73,
+      0
+    ],
+    [
+      97,
+      0
+    ],
+    [
+      127,
+      0
+    ],
+    [
+      139,
+      0
+    ],
+    [
+      229,
+      0
+    ],
+    [
+      293,
+      0
+    ],
+    [
+      337,
+      0
+    ],
+    [
+      397,
+      0
+    ],
+    [
+      577,
+      0
+    ]
+  ],
+  "minor_mod_7": 3
+}

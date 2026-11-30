@@ -1,0 +1,183 @@
+#+title: The two 176c2 descent tests and the obstruction in the unit search
+#+date: 2026-11-30
+
+* What the calculation establishes
+:PROPERTIES:
+:ID: org:01a22e7f-caf6-75b4-96d4-d24d2231960b
+:ADDED: [2026-11-30 Mon 15:07]
+:END:
+
+The ordinary test at 7 and the global moment at 65731 now act on explicit
+elements of the marked degree-48 field. Two elements give determinant one.
+Each has a valuation of one at a different auxiliary prime, so both lie
+outside the candidate Selmer space. A separate test proves that all 942 explicitly collected mixed inputs
+have independent projected divisors, even when combined. The two Fano classes still give the
+lower bound of two. The upper bound and the class-group contribution
+\(\delta\) in the [[file:report--seven-adic-selmer-descent.org][descent]] remain open.
+
+Write \(A,B\) in the table for the two test inputs, independently of the
+names of the Fano cycles. The ordinary coordinate is normalized against
+the local value of the primitive field generator. The determinant uses
+the ordinary coordinate and the first coordinate of the moment.
+
+| Input | Ordinary at 7 | Moment at 65731 | Only prime supporting the projected divisor |
+|-------+---------------+-----------------+--------------------------------------------|
+| \(A\) |             0 | \((6,2)\)       | 3270187187                                 |
+| \(B\) |             1 | \((0,1)\)       | 52329024560209                             |
+
+The inputs are differences of algebraic integers from the quadratic and
+cubic subextensions of \(M/K\). Their absolute norms before projection are
+\(-2^4\cdot3270187187\) and \(52329024560209\). At 2 the central involution
+lies in the decomposition group and its contributions cancel. At each
+displayed odd prime there is one prime ideal of residue degree one in
+the divisor of the input, with exponent one. Since the prime is unramified,
+its orbit under \(\Delta=\mathrm{Gal}(M/K)\) has length six. Its coefficient
+in the projected divisor is still one. The two valuations have disjoint
+support, so the two inputs alone give no admissible nonzero combination.
+The [[file:selmer_descent_rows.json][row certificate]] records all three split primes.
+
+* Orientation and independent checks
+:PROPERTIES:
+:ID: org:01a22e7f-caf6-75b4-96d4-d24c04a46553
+:ADDED: [2026-11-30 Mon 15:07]
+:END:
+
+Use a line generator \(P\) and a complement \(Q\) with the prescribed
+Weil pairing. The quadratic coordinate is \(y(P)y(2P)y(3P)\). The cubic
+coordinate is \(x(\phi(Q))\) for the quotient isogeny by the line. Under
+\(P\mapsto3P\), use \(Q\mapsto 3^{-1}Q\). The quadratic coordinate
+changes sign and the cubic coordinate becomes the abscissa of twice its
+point, since \(3^{-1}\equiv-2\bmod7\). This specifies a generator \(\sigma\)
+of \(\Delta\) on the actual number field. At each split prime the resulting
+48 markings are distinct. All agree both with the absolute defining
+polynomial and with the global polynomials for the six automorphisms.
+
+The weights \((1,3,2,-1,-3,-2)\) on the powers of \(\sigma\) give six
+times the character projector modulo 7. At a split prime we compare
+the eight projected line logs with the direct vector sum on all 48
+oriented points. At 65731 replacing a basis \((U,V)\) by \((V,-U)\)
+changes the vector coordinates from \((x,y)\) to \((y,-x)\). The
+recalculated moments on the two inputs are \((2,1)\) and \((1,0)\).
+
+At the prime \(\mathfrak P\) of ramification index two and residue degree
+three over 7, the checker computes both discrete logs in
+\((\mathcal O_M/\mathfrak P^3)^\times\) and the direct residue of the
+342nd power. They give the same ordinary coordinate. All these checks use
+the same Sage and PARI field arithmetic.
+
+* Which global units are relevant
+:PROPERTIES:
+:ID: org:01a22e7f-caf6-75b4-96d4-d24b79672752
+:ADDED: [2026-11-30 Mon 15:07]
+:END:
+
+Put \(M_2=K(\sqrt d)\) and let \(M_3\) be the cubic field from the dual
+isogeny over \(K\). In the free unit lattice of \(M\), the simultaneous
+kernel of the two norms to \(M_2,M_3\) has rank eight. Indeed the unit
+ranks of \(K,M_2,M_3,M\) are \(4,8,14,26\); modulo torsion, the two
+proper subfield spaces intersect over the rationals in the \(K\)-unit
+space. The complementary rank is \(26-(8+14-4)=8\). Equivalently the
+simultaneous norm kernel consists rationally of the two faithful
+characters of the cyclic group of order six. At 7 the idempotents are
+integral, and the chosen character accounts for exactly four directions.
+This isolates the part a unit search needs.
+
+The verifier takes a norm-one unit generating each proper subfield over
+the rationals. Their product generates the entire degree-48 field.
+All three have zero projected split line logs and zero ordinary value.
+Thus even a certified unit of full field degree can contribute nothing
+to the descent. The octic has certified class number one. PARI's class
+group computations on \(M_2,M_3\) returned trivial groups under GRH.
+These computations do not bound the faithful 7-class group of \(M\).
+
+The [[file:selmer_descent_unit_search.json][structured search]] tested sums and
+differences \(v\pm u\) of products of at most three distinct
+PARI unit generators, each with exponent \(1\) or \(-1\), from the indicated
+proper subfields. It retained products whose residues already distinguish
+conjugates over \(K\) at 65731. The pools had 536 and 3302 elements, giving
+3,539,744 signed pairs. None has nonzero absolute norm at most \(10^{35}\)
+supported on \(2,7,11\). For this negative result it suffices to compute
+the norm as the product over the 48 marked embeddings. Of the pairs, 66
+matched a common target at 65731 and 67033; none also matched at 88607.
+This excludes every actual unit from these sums, and the stated family
+of low-support multiples. Units outside this finite set remain available.
+
+* Combining partial relations
+:PROPERTIES:
+:ID: org:01a22e7f-caf6-75b4-96d4-d24a70c110e4
+:ADDED: [2026-11-30 Mon 15:07]
+:END:
+
+An explicit unit basis is optional. Collect algebraic integers \(b_j\)
+with known principal divisors, allowing auxiliary primes. Let \(D\) have
+as its \(j\)-th column the valuations of the projected \(b_j\) modulo 7.
+A vector in \(\ker D\) specifies a product whose fractional ideal is a
+seventh power. This is precisely the ambient group in the descent,
+including its possible ideal-class contribution. Only one scalar row per
+free \(\Delta\)-orbit of primes is needed. On an orbit of length one,
+two or three the weights sum to zero on each stabilizer coset.
+
+Let \(L\) contain the ordinary and split moment rows. On inputs that
+really are admissible, the number of independent constraints found is
+\[
+       \mathrm{rank}\begin{pmatrix}D\\L\end{pmatrix}-\mathrm{rank}(D).
+\]
+This formula prevents a determinant on ramified inputs from being counted
+towards the Selmer upper bound. For input with a nonzero multiple-of-seven
+valuation at the ordinary prime, remove a local seventh power before
+taking its logarithm.
+
+The [[file:selmer_descent_relation_inputs.json][first twelve mixed inputs]] are given
+as coordinates in the marked field's PARI integral basis. They were
+found by looking for small elements in ideals divisible by a high power
+of a degree-one prime over 11, then retaining principal ideals with
+small-prime support. The [[file:selmer_descent_relations.py][independent verifier]]
+factors their principal ideals afresh after global conjugation. Their
+valuation matrix has rank twelve over \(\mathbb F_7\), giving zero
+admissible dimension in this sample. The [[file:selmer_descent_relations.json][certificate]]
+gives a minor of determinant three modulo seven.
+
+A cheaper exact test handles [[file:selmer_descent_sum_inputs.json][930 additional inputs]].
+Each is a signed sum of two short algebraic integers, one from each
+proper subfield. Its coordinates specify the signed, one-based indices
+in the two PARI integral bases, followed by the sign on the quadratic
+summand. Both single-prime controls occur in this set. The checker
+computes all 930 norms in the degree-48 field and factors each exactly.
+If a good prime divides one norm to the first power and none of the
+other remaining norms, the corresponding valuation forces that column's
+coefficient to vanish. Exclude all primes in the norms of the twelve
+earlier inputs. This still eliminates 923 of the 930 columns on the
+first pass and the last seven on the second. Together with the earlier
+minor this proves rank 942 on 942 columns. This is a statement about
+the recorded inputs; the list was discovered using short sums and a
+numerical norm filter, and no completeness of that filter is needed.
+
+New columns must produce dependencies among the same prime orbits. Prioritize relations reusing prime ideals in the
+sample and evaluate the two arithmetic tests on their kernel. Two
+independent equations there suffice if \(\delta=0\).
+
+* Mystery ledger and replay
+:PROPERTIES:
+:ID: org:01a22e7f-caf6-75b4-96d4-d2492e2571ed
+:ADDED: [2026-11-30 Mon 15:07]
+:END:
+
+- Settled here: the character orientation, ordinary normalization,
+  change of marked basis, and both individual tests can be checked
+  without any class-group assumption.
+- Open: two independent constraints on admissible inputs, and a rigorous
+  upper bound for \(\delta\). The previous qualification on exact analytic
+  order, involving the cohomology input to Peng's theorem, also stands.
+
+From =notes/C1308= with Sage 10.9, compare stdout from each command with
+its like-named JSON. The second command also uses NumPy. The relation
+checker verifies the specified inputs directly; it does not rely on
+the heuristic or search order used to discover them. The two modular
+sieves and ideal-factor checks can be replayed separately.
+
+#+begin_src sh
+sage -python selmer_descent_rows.py
+OPENBLAS_NUM_THREADS=1 sage -python selmer_descent_unit_search.py
+sage -python selmer_descent_relations.py
+sha256sum -c selmer_descent_rows.sha256
+#+end_src

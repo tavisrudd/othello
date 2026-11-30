@@ -38,7 +38,7 @@ def archimedean_unit_multiplicity():
     return lengths.count(6)
 
 
-def descent_fields(curve):
+def marked_tower(curve):
     polys = PolynomialRing(QQ, "t")
     octic = polys([-313, 496, 56, -154, -63, 70, -14, -2, 1])
     assert octic.is_irreducible()
@@ -58,21 +58,27 @@ def descent_fields(curve):
     y = PolynomialRing(cubic, "y").gen()
     quadratic = y**2 - cubic(sign_square)
     assert quadratic.is_irreducible()
-    kummer = cubic.extension(quadratic, "c").absolute_field("z")
+    tower = cubic.extension(quadratic, "c")
+    return line_field, kernel, isogeny, sign_square, cubic, tower
+
+
+def descent_fields(curve):
+    line_field, kernel, _, _, _, tower = marked_tower(curve)
+    kummer = tower.absolute_field("z")
     assert kummer.degree() == 48 and kummer.signature() == (6, 21)
     at_seven = pari.nfinit([kummer.defining_polynomial(), [7]])
     local_degrees = sorted([int(p[2]), int(p[3])] for p in pari.idealprimedec(at_seven, 7))
     assert local_degrees == [[2, 3], [21, 2]]
     return {
         "kummer_local_e_f_at_7": local_degrees,
-        "octic_coefficients_ascending": [int(c) for c in octic],
+        "octic_coefficients_ascending": [int(c) for c in line_field.defining_polynomial()],
         "octic_discriminant": int(line_field.discriminant()),
         "octic_signature": list(map(int, line_field.signature())),
         "octic_local_e_f": {
             p: sorted([int(q.ramification_index()), int(q.residue_class_degree())]
                       for q in line_field.primes_above(p)) for p in (2, 7, 11)
         },
-        "kernel_factor_degrees": sorted(int(h.degree()) for h, _ in factors),
+        "kernel_factor_degrees": [int(kernel.degree()), 24 - int(kernel.degree())],
         "absolute_degree": int(kummer.degree()),
         "absolute_signature": list(map(int, kummer.signature())),
     }
