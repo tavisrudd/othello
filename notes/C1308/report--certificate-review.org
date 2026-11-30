@@ -1,6 +1,8 @@
 #+title: Independent review of the order-eleven certificate and its two conjugate specializations
 #+date: 2026-11-30
 
+The later [[file:report--rational-pair-97.org][176c2 calculation]] settles the named rational example left open here.
+
 * Verdict and scope
 :PROPERTIES:
 :ID: org:01a22d73-8aa1-7119-9dcb-737019b8ae23

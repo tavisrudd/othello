@@ -31,7 +31,9 @@ are independent on the symmetric-fifth summand of the same elliptic
 fifth power. Their local graph rows at 23 and 97 have determinant
 \(4\bmod7\). The same certificate works for \(u\equiv7\bmod11155\);
 finite-image specialization gives the lower bound for density one of
-positive integral \(u\) in the reciprocal family.
+positive integral \(u\) in the reciprocal family. The [[file:report--rational-pair-review.org][three referee reads]]
+support both arguments. A separate exterior-algebra verifier recovers
+the measured graph values at both primes from the raw line sums.
 
 The [[file:report--twist-certificate.org][order-37 certificate]] proves geometric nonvanishing of the rational
 cycle on the minus-nineteen twist of 324c2. The graph gives zero at

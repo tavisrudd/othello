@@ -1,0 +1,46 @@
+{
+  "torsion_test": {
+    "p": 5,
+    "trace": -3,
+    "determinant": "10044/125",
+    "mod_7": 1
+  },
+  "graph_checks": [
+    {
+      "p": 23,
+      "rank_on_100_coordinates": 99,
+      "markings": [
+        {
+          "s": 9,
+          "root_log_mod_7": 0
+        },
+        {
+          "s": -9,
+          "root_log_mod_7": 0
+        },
+        {
+          "s": 3,
+          "root_log_mod_7": 3
+        },
+        {
+          "s": -3,
+          "root_log_mod_7": 3
+        }
+      ]
+    },
+    {
+      "p": 97,
+      "rank_on_100_coordinates": 100,
+      "markings": [
+        {
+          "s": 38,
+          "root_log_mod_7": 5
+        },
+        {
+          "s": -38,
+          "root_log_mod_7": 5
+        }
+      ]
+    }
+  ]
+}

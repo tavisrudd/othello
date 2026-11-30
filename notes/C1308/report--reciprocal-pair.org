@@ -1,6 +1,8 @@
 #+title: Two rational Fano cycles on the same elliptic fifth power
 #+date: 2026-11-30
 
+The subsequent [[file:report--rational-pair-97.org][176c2 certificate]] settles the named example and proves the density bound directly from that fibre. The [[file:report--rational-pair-review.org][referee report]] covers this proof.
+
 * A rational family with two cycle sources
 :PROPERTIES:
 :ID: org:01a22d57-5f38-75af-be2b-f7eb9c14f131

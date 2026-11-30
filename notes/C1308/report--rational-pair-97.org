@@ -20,8 +20,22 @@ The first cycle \(A\) is the half-trace from the two markings above
 five factors. The second, \(B\), is the half-trace above \(w\), carried
 to \(C_z\) by the reciprocal isomorphism with chosen scale \(3u/z\)
 from \(C_z\) to \(B_w\). The pencil quotient \(C_z\) is rationally
-isomorphic to \(E\). The signed projector and the half-traces have
-denominators prime to seven.
+isomorphic to \(E\). For either marked Fano surface \(S\) with elliptic
+root curve \(D\), let \(f:S\to D^5\) be the five oriented edge maps with
+a common base line subtracted. With coefficients in \(\mathbb Z_{(7)}\), form
+\[
+ \pi_1=\Delta_D-[0]\times D-D\times[0],\quad
+ P=\left(\tfrac1{120}\sum_{\sigma\in S_5}\mathrm{sgn}(\sigma)\sigma\right)
+       \pi_1^{\otimes5},\qquad Z=P(f_*[S]-[-1]_*f_*[S]).
+\]
+The same formula defines the corresponding projector on the target \(E\). The sign from permuting
+five degree-one cohomology factors makes the retained representation
+the ordinary symmetric fifth. No geometric degree except five survives,
+so these codimension-three cycles are homologically trivial. The
+projected integral arithmetic degree-six class is canonically in
+\(H^1(\mathbb Q,T)\) by Hochschild–Serre, with
+\(T=\operatorname{Sym}^5 T_7(E)(-2)\) on the target. Both the projectors and
+half the marking pushforward are integral at seven.
 
 The [[file:rational_pair_97.json][certificate]] gives the following local graph values on the
 minimal equation. Each logarithm uses the lexicographically first
@@ -37,8 +51,7 @@ entry. The graph maps act on the mod-seven reductions of the global
 projected étale Abel–Jacobi classes. A relation there would therefore
 give a relation in both rows. This proves independence modulo seven.
 
-For \(T=\operatorname{Sym}^5T_7(E)(-2)\), the trace on \(T_7(E)\) at 5
-is \(-3\), and \(\det(1-F_5\mid T)=10044/125=1\bmod7\).
+The trace on \(T_7(E)\) at 5 is \(-3\), and \(\det(1-F_5\mid T)=10044/125=1\bmod7\).
 Thus \((T\otimes\mathbb Q_7/\mathbb Z_7)^{G_{\mathbb Q}}=0\) and
 \(H^1(\mathbb Q,T)\) injects into \(H^1(\mathbb Q,T\otimes\mathbb Q_7)\).
 A dependence over \(\mathbb Q_7\) could now be scaled to an integral
@@ -46,10 +59,94 @@ one with a unit coefficient, contradicting the two rows after reduction.
 Since \(E\) is non-CM its symmetric fifth is irreducible of Hodge level
 five. A geometrically algebraically trivial rational combination is
 represented, after a finite extension, by correspondences from
-curve-point differences. Their projected cohomology maps from level
-one vanish, so the rational étale combination restricts to zero.
-Corestriction contradicts independence. The specialization and
-arithmetic diagonal used here are detailed in the [[file:report--certificate-review.org][seed review]].
+curve-point differences. The projected maps from level-one curve
+cohomology into this irreducible summand vanish. After restriction
+to that field, comparison and functoriality identify the projected
+étale class with the image of a curve Kummer class under the zero map. Corestriction multiplies the relation by
+the field degree, contradicting independence. A relation over
+\(\mathbb C\) spreads and specializes over \(\overline{\mathbb Q}\).
+
+* Why the graphs evaluate the two rational cycles
+:PROPERTIES:
+:ID: org:01a22d9c-98b4-727e-9ffb-2680f4b0ad3d
+:ADDED: [2026-11-30 Mon 10:59]
+:END:
+
+On a good closed fibre take the graphs \(P_2=F(P_1)\) and
+\(P_4=F(P_3)\), with \(F\) the \(p\)-power elliptic endomorphism.
+Intersect with both, push to factor five, and take the elliptic
+logarithm modulo seven. This is a linear functional on the unramified
+projected cycle classes. Here are the checks transferring the
+[[file:../C1307/report--frobenius-intersection.org][arithmetic diagonal proof]] to these primes.
+
+1. At 23 the marked sources reduce to \(s=\pm9,\pm3\). At 97 the
+   measured source has \(s=\pm38\). The [[file:twist_fixed_lines.py][first verifier]] and
+   [[file:rational_pair_97.py][second-prime calculation]] check smoothness for these signs and evaluate
+   the relative chord on nonempty charts. The elliptic models have good
+   reduction. The Néron mapping property extends the generic edge maps
+   over the smooth Fano models, and the chord identifies the special
+   maps there by separatedness. Thus the intersection of the two
+   disjoint-edge divisors specializes from degree 16. The unit-scale
+   dot-product pairing gives 4 on that pair, so the geometric fourfold
+   pairing has scale 4. Proper pushforward, the signed projector and
+   the marking pushforwards commute with specialization. Smooth proper
+   base change, with the same single surviving degree in Leray over
+   the henselian local ring, identifies this closed-fibre evaluation
+   with the restriction of the global class. The [[file:reciprocal_pair.py][pencil check]] also gives smoothness for the
+   second source at 97. Its other sign is isomorphic by the
+   [[file:report--marking-and-detector.org][explicit marking change]].
+2. Write \(W\) for the sum-zero six-letter marking representation.
+   A triangle of oriented edge maps has constant sum, since its
+   linear parts sum to zero. A marking reversing the triangle negates
+   that constant. The root groups have odd orders 21 and 105, so the
+   constant vanishes. The five unbased star edges therefore carry the
+   exact action used in the fixed sums. Normalize the primitive class
+   \(x\in H^1(B,\mathbf F_7)\) to the elliptic logarithm and to zero
+   at the origin. Its complementary class \(y\in H^1(B,\mathbf F_7(1))\)
+   has \(\int xy=1\) and a unique lift since
+   \(H^1(\mathbf F_p,\mathbf F_7(1))=0\). The endomorphism pulls these
+   back by 1 and \(p\), which are distinct at both primes. Translating
+   an edge can add a base-field constant to its \(x\). Two such
+   constants cup to zero. A single constant multiplies the complete
+   alternation of the remaining geometric fourfold pairing. This is
+   an invariant four-form on \(W\), hence zero as
+   \(\bigwedge^4W\simeq W^*\) has no marking invariants. The measured
+   alternating sum thus evaluates the based cycle.
+3. The two copies of \(W\) exhaust geometric degree one by irreducibility,
+   the distinct eigenvalues, and the nonzero calibrated pairing. The
+   Albanese cup inclusion in integral degree two has index two. The
+   first integral homology is torsion-free, so duality also excludes
+   torsion in degree three. Thus at seven these exterior products give
+   geometric degree two after good reduction. See
+   [[https://math.univ-cotedazur.fr/u/beauvill/pubs/Pi1.pdf][Beauville, §3, Proposition 2 and Corollary 3]].
+   On the right of the diagonal apply \(c=1-e_1-e_W\), removing the
+   trivial and \(W\)-isotypic parts. The inverse fourfold cup matrix
+   supplies a lift in arithmetic exterior products. Its possible
+   difference from the projected diagonal lies in
+   \(H^1(\mathbf F_p,H^3(\bar S\times\bar S,\mathbf F_7)(2))\).
+   Only bidegree \((1,2)\) survives on applying \(c\). Its left side
+   consists of copies of \(W\) and its right side contains none.
+   Averaging over the 60 markings is exact modulo seven, so this
+   difference has zero invariant part. Both classes are invariant.
+4. Pull the resulting identity back along \((1,hF)\), cup with each
+   star \(x_i\), and trace. This gives the centrally weighted logs
+   of fixed lines, counted with multiplicity one since \(dF=0\).
+   On an elliptic pair the graph has mixed part
+   \(-x_a y_b+p y_a x_b\) in factor order. Applying both graphs and
+   the terminal logarithm gives \((p-1)^2/10\) times the signed
+   shuffle of three \(x\)'s and two \(y\)'s for a single surface.
+   Subtracting the inverse surface doubles it. The [[file:report--rational-pair-review.org][independent exterior calculation]]
+   verifies that these measurements determine the shuffle, including
+   at 23 where one invariant cup coordinate is lost. The elliptic
+   groups have seven-primary part of order seven, so Kummer identifies
+   the resulting log with that part of the graph point.
+
+On \(T/7T\) the arithmetic Frobenius eigenvalues are \(p^{i-2}\)
+for \(0\le i\le5\). The unramified quotient retains \(i=2,5\) at 23
+and \(i=0,2,4\) at 97. Each graph evaluation selects the \(i=2\)
+contribution. Thus the zero in the first row refers to one measured
+functional. Independence only needs the displayed two evaluations,
+with an independently chosen order-seven generator at each prime.
 
 * Computing the new entry at 97
 :PROPERTIES:
@@ -152,12 +249,25 @@ most \(O(\sqrt H\log H)\) parameters fail to give the stated
 independence or lie outside the smooth open. This counts parameters in
 this family, with an implied constant depending on its finite cover.
 
-1. On a smooth open \(U/\mathbb Q\) containing 7, use the two actual
-   relative cycles (half the pushforward from each degree-two marking
-   cover). Put \(M=T/7T\) for the relative symmetric-fifth local system.
-   The degree-one and permutation projectors leave only geometric
-   degree five. Leray therefore sends the projected mod-seven cycle
-   classes to \(a,b\in H^1(U,M)\), compatibly with specialization.
+1. Take the open \(U\) of the rational \(u\)-line where \(z,w,3u/z\)
+   are finite units, the markings \(s^2=z\), \(r^2=w\) are finite
+   étale, and both marked cubics, their Fano surfaces and the elliptic
+   models are smooth. Restrict to the locus where the edge maps and
+   the normalized isogeny extend. This open can retain the rational
+   point \(u=7\). There the two parameter values are
+   \(-11,-729/11\) in characteristic zero. The four smooth marked
+   reductions and nonempty chord charts at 23 give smoothness and a
+   generic chord chart on each marked fibre above this point. Over the
+   local parameter rings, the generic elliptic maps extend by the Néron
+   property. Finite presentation spreads them after shrinking about the
+   fibre. The degree-three kernel and scale are defined there as well.
+   On each cover take the actual relative cycle \(Z\) defined above,
+   transport it to the target, and take half the finite pushforward.
+   For \(\pi:E_U^5\to U\), the sole projected row of Leray is
+   \(M=P R^5\pi_*\mathbf F_7(3)=\operatorname{Sym}^5 E_U[7](-2)\).
+   Indeed \(H^1_{\rm et}(\bar E,\mathbf F_7)=E[7](-1)\).
+   The two projected degree-six cycle classes therefore give
+   \(a,b\in H^1(U,M)\), compatibly with pullback to every fibre.
 2. Choose cocycles for \(a,b\). Jointly with the linear action \(\rho\)
    they give a finite quotient \(G\) of the arithmetic fundamental
    group via \(g\mapsto(a(g),b(g),\rho(g))\). The classes of the
@@ -169,12 +279,16 @@ this family, with an implied constant depending on its finite cover.
    preserves this independence by injectivity of inflation and
    inherits the torsion test. The integral quantitative Hilbert
    irreducibility theorem gives the stated bound for the parameters
-   with smaller image. Apply it to a primitive polynomial for the
-   finite Galois cover after omitting finitely many poles and branch points.
+   with smaller image. Apply it to the minimal polynomial of a primitive
+   element of the finite Galois extension cut out by this arithmetic image.
+   Its splitting field is the entire extension. Outside the finite set of poles,
+   excluded fibres and discriminant zeros, specialization gives the
+   same decomposition subgroup as the cover, up to conjugacy. The
+   integral theorem allows any constant field.
    See [[https://davidzywina.github.io/papers/Quantitative-HIT.pdf][Zywina, Theorem 1.2 (Cohen–Serre)]].
 4. Only finitely many positive integral \(u\) here can give CM.
    Indeed \(z\to5\) and \(j(E_u)\to32\cdot248^3/125\), a noninteger.
-   Eventually \(j(E_u)\) is a rational noninteger, whereas CM
+   An interval about this limit misses every integer. Eventually \(j(E_u)\) is a rational noninteger, whereas CM
    invariants are algebraic integers. The geometric argument above
    applies to the remaining full-image fibres.
 
@@ -192,6 +306,9 @@ sage -python rational_pair_97.py | cmp - rational_pair_97.json
 sage -python rational_pair_chords.py
 sha256sum -c rational_pair_97.sha256
 #+end_src
+
+The [[file:report--rational-pair-review.org][three referee assessments and exterior-algebra replay]] include the independent
+check from raw line sums to the graph at both primes.
 
 The [[file:rational_pair_97.py][primary verifier]] enumerates reduced-echelon bases in batches, checks
 each fixed-locus size against the cohomological formula, and sums

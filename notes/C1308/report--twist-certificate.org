@@ -1,6 +1,8 @@
 #+title: An order-37 certificate on the minus-nineteen twist and rank two over quadratic fields
 #+date: 2026-11-30
 
+The subsequent [[file:report--rational-pair-97.org][second prime on 176c2]] completes the rational rank-two example proposed here. A second rational class on the minus-nineteen twist remains open.
+
 * One rational cycle on the twist, two classes over a quadratic field
 :PROPERTIES:
 :ID: org:01a22d7e-9f72-70a5-ab8f-1ba760a9a098

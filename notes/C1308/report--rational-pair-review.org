@@ -1,0 +1,147 @@
+#+title: Referee review and independent graph calculation for the two cycles on 176c2
+#+date: 2026-11-30
+
+* Review of the named fibre and the density bound
+:PROPERTIES:
+:ID: org:01a22d9c-98a8-758d-a0bf-f808adadfdd9
+:ADDED: [2026-11-30 Mon 10:59]
+:END:
+
+Three fresh-context mathematical referee reads found no defect invalidating
+the [[file:report--rational-pair-97.org][rank-two lower bound on 176c2]] or its density-one extension. All requested
+revisions to the presentation. The two rational cycles are independent in
+the geometric Griffiths group on the symmetric-fifth summand of one named
+elliptic fifth power. In the reciprocal family, at most
+\(O(\sqrt H\log H)\) positive integral parameters up to \(H\) lie outside
+the good open or fail the lower bound. These are internal model reviews.
+
+- The named-fibre referee checked the definitions of the rational
+  half-traces, graph normalization through the degree-three isogeny,
+  local logs, torsion argument and exclusion of algebraic equivalence.
+  The referee requested a proof gathering the geometric input in one
+  place and a replay of the weighted enumeration. The revised proof
+  specifies the cycle projector, the specialization map and its Tate
+  twist. After the replays and a final read, the referee accepted the
+  named theorem as an internally reviewed result.
+- The diagonal referee checked the change of coefficient prime against
+  the [[file:../C1307/report--frobenius-intersection.org][seed diagonal]], including its arithmetic ambiguity, translations
+  of the edge maps, and specialization of the intersection degree.
+  The unramified target has dimension two at 23 and three at 97. The
+  graph measures a single coordinate in each. In particular the first
+  cycle's zero at 23 leaves its other local coordinate undetermined.
+  Two different prime evaluations still give determinant 4 modulo 7.
+  On rereading, the referee accepted the consolidated proof and requested
+  the normalization and rank distinctions detailed below.
+- The family referee took the named determinant as input and checked
+  how it forces independence in the finite arithmetic image of the two
+  relative cycle classes. The revised proof constructs the smooth open
+  around the rational point 7 and specifies the finite Galois extension
+  to which the integral quantitative Hilbert irreducibility theorem
+  applies. The referee reread the revision and accepted these steps.
+  The bound counts parameters, allowing repeated elliptic isogeny classes.
+
+* Recovering the graph without the invariant cup basis
+:PROPERTIES:
+:ID: org:01a22d9c-98a8-758d-a0bf-f807eaae0f63
+:ADDED: [2026-11-30 Mon 10:59]
+:END:
+
+The two earlier incidence programs at 97 used distinct elliptic chord
+calculations but shared their conversion of raw sums into the graph.
+The [[file:rational_pair_exterior.py][exterior-algebra verifier]] starts with the full-order elliptic logs
+on the four nonidentity conjugacy-class representatives. It constructs
+the marking group as fractional linear transformations on six points,
+recovers the other rows by conjugation, and applies \(c=1-e_1-e_W\).
+The identity row is zero since its star is an invariant vector of \(W\).
+The verifier uses no previously computed graph row or invariant basis.
+
+Let \(G_{ij}=\delta_{ij}+1\) be the root Gram matrix and set
+\(\omega=\left(\begin{smallmatrix}0&G\\-G&0\end{smallmatrix}\right)\)
+on the ten degree-one coordinates. For pairs of indices put
+\(r_{ab}=\omega_{ab}\) and \(D=\bigwedge^2\omega\), the matrix of
+its two-by-two minors. The unit-scale fourfold pairing is
+\(I_0=rr^t-D\). In a symplectic basis \(r^t D^{-1}r=5\), so
+\[
+ I_0^{-1}=-D^{-1}+\tfrac14(D^{-1}r)(D^{-1}r)^t.
+\]
+The right factor of the rank-one term is marking-invariant and is
+removed by \(c\). This gives a direct exterior formula for what remains.
+Write \(R_h(w_i)=e_{h^{-1}i}-e_{h^{-1}5}\). After pulling back by
+\((1,hF)\), the image of \(-D^{-1}\) is the divided square of the
+mixed two-form with matrix
+\[
+ C_h=pG^{-1}R_h^t+R_hG^{-1}.
+\]
+Indeed, with \(v=(x_0,\ldots,x_4,y_0,\ldots,y_4)\), form
+\(\sum_{ab}(\omega^{-1})_{ab}v_a\wedge(hF)^*v_b\). Moving each right
+factor past the next left factor identifies its divided square with
+minus the two-by-two minors of \(\omega^{-1}\) pulled along the graph.
+The mixed matrix is \(-C_h\), whose divided square agrees with that
+of \(C_h\). In \(x_ax_by_cy_d\) order the coefficient is the negative
+\((ab,cd)\)-minor of \(C_h\).
+
+Prepend each of the five \(x_i\) and apply the central projector over
+all 60 markings. This gives a \(300\times100\) matrix \(N\) on all
+three-\(x\), two-\(y\) cup coordinates. Form the signed shuffle row
+\(d\), multiplied by \((p-1)^2/10\) for the two elliptic graphs.
+The verifier solves \(vN=d\) and checks the identity on all 100
+columns. For every marking it also checks that the centrally weighted
+observations \(b\) lie in the image of \(N\). The root log of the
+surface-minus-inverse cycle is then \(8vb\), including the geometric
+scale four. Any solution of the dual equation gives the same value.
+
+| Prime | Rank on 100 coordinates | Markings in order | Root logs modulo 7 |
+|-------+-------------------------+-------------------+--------------------|
+|    23 |                      99 | 9, −9, 3, −3      | 0, 0, 3, 3         |
+|    97 |                     100 | 38, −38           | 5, 5               |
+
+The rank loss at 23 is exactly one even before restricting to marking
+invariants. The dual identity proves that the missing cup direction
+has zero graph value for every compatible input. At 97 all 100 cup
+coordinates in this sector are determined by the unrestricted system.
+The original system restricts to three marking-invariant cup coordinates
+and has ranks 2 and 3, respectively. Both systems compute the same scalar.
+The local symmetric-fifth target dimensions are those in the review above.
+
+* Arithmetic replay and remaining scope
+:PROPERTIES:
+:ID: org:01a22d9c-98a8-758d-a0bf-f8066aff813a
+:ADDED: [2026-11-30 Mon 10:59]
+:END:
+
+From =notes/C1308= with SageMath 10.9 and its bundled NumPy, run
+
+#+begin_src sh
+set -o pipefail
+sage -python twist_fixed_lines.py | cmp - twist_fixed_lines.json
+sage -python rational_pair_97.py | cmp - rational_pair_97.json
+sage -python rational_pair_chords.py
+sage -python rational_pair_exterior.py | cmp - rational_pair_exterior.json
+sha256sum -c twist_fixed_lines.sha256
+sha256sum -c rational_pair_97.sha256
+sha256sum -c rational_pair_exterior.sha256
+#+end_src
+
+The primary replays reproduced the two stored certificates byte for
+byte. The separate chord implementation reproduced all five raw
+coordinates for both signs at 97. The exterior verifier reproduced
+every measured graph value at both primes and derives
+\(\det(1-F_5)=10044/125\) from the point count on the minimal equation
+and the elliptic Frobenius recurrence. Its [[file:rational_pair_exterior.json][output]] and
+[[file:rational_pair_exterior.sha256][manifest]] specify the inputs and results. Both line counts at 97 use
+the same enumeration of descended lines. The alternate algebra check
+takes those line sums as input. The characteristic-zero incidence
+degree and the arithmetic interpretation of the diagonal remain
+geometric ingredients of the proof.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22d9c-98a8-758d-a0bf-f805ed1ddf67
+:ADDED: [2026-11-30 Mon 10:59]
+:END:
+
+The local rank loss and the agreement of both graph computations are
+settled. The certificate leaves the second graph value at 97 free.
+Computing it would complete the local table without improving the lower
+bound. The full geometric rank, the exact analytic vanishing order and
+a second rational class on the minus-nineteen twist remain open.
