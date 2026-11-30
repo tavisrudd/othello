@@ -28,8 +28,9 @@
 The [[file:report--fifth-symmetric-power.org][working proof and exact projection check]] combine the August marked
 Fermat model of the nonstandard alternating-group pencil with Fassina’s
 November derivative formula. They produce a candidate geometric source
-of Griffiths classes on elliptic fifth powers. The working proof includes
-the passage to a very general elliptic curve.
+of Griffiths classes on elliptic fifth powers. The paper comparison now includes the vanishing for the analogous
+surface in a genus-five curve Jacobian. A cold referee accepted the
+very-general theorem with minor revisions and replayed the certificate.
 
 * Scope and gate
 :PROPERTIES:
@@ -42,13 +43,16 @@ cycle projectors, nonvanishing and very-general statement against the
 primary sources. Compare the precise construction with the literature
 on elliptic self-products before making a novelty claim.
 
-* STARTED Audit the Fano cycle in the fifth symmetric power of an elliptic curve
+* DONE Audit the Fano cycle in the fifth symmetric power of an elliptic curve
 :PROPERTIES:
 :ID: org:01a22b02-b4c8-7399-82dd-57787b9c171b
 :ADDED: [2026-11-29 Sun 22:52]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-11-29 Sun 22:55] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-29 Sun 22:58] \\
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -58,3 +62,16 @@ projector and the exclusion of algebraic equivalence for a non-CM
 elliptic curve. Record the strongest surviving statement and any required
 repairs. Identify the closest prior construction in the symmetric fifth
 summand. A single arithmetic specialization is a separate research target.
+
+* TODO Compare cycles on elliptic self-products
+:PROPERTIES:
+:ID: org:01a22b08-6cef-7511-9205-5b5a3d593e2f
+:ADDED: [2026-11-29 Sun 22:58]
+:END:
+
+Read the prior constructions on elliptic self-products with attention to
+the cohomological summand, the construction of the cycle and the ground
+field. Establish what is already known for the fifth symmetric power and
+what the Fano-surface construction adds. The working theorem can be used
+with attribution to its inputs. A novelty claim requires a separate
+documented literature audit.

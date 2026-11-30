@@ -1,7 +1,7 @@
 #+title: A projected Fano surface cycle on the fifth power of an elliptic curve
 #+date: 2026-11-29
 
-* A working theorem for independent review
+* A working theorem and the scope of its review
 :PROPERTIES:
 :ID: org:01a22b05-f0d7-773d-87b3-15889566aa85
 :ADDED: [2026-11-29 Sun 22:55]
@@ -15,7 +15,10 @@ nonzero class in the rational Griffiths group, the group of
 homologically trivial cycles modulo algebraic equivalence. On the
 parameter curve giving the construction, only finitely many smooth
 parameters can annihilate the projected normal function by any
-prescribed positive integer. These are complex-geometric assertions.
+prescribed positive integer, for a fixed integral normalization of the
+projected normal function. These are complex-geometric assertions.
+A cold mathematical review accepted the deduction with the clarifications
+recorded below. Priority of the construction remains open.
 
 The pencil here is Hartlieb's nonstandard \(A_5\)-invariant pencil,
 with its marked Fermat member. C1304's rational parameter recovery
@@ -118,6 +121,8 @@ is a trivial one-dimensional \(A_5\)-module. Averaging over the group
 therefore leaves this functional unchanged and gives a nonzero value
 on the invariant tangent line. Functoriality of the canonical derivative
 under a flat Hodge projection now gives rank one on the pencil at Fermat.
+The rank is computed on the marked pencil before any auxiliary base
+change. An auxiliary cover may ramify at the Fermat parameter.
 This step isolates the fifth symmetric power from the elliptic summands
 of primitive cohomology.
 
@@ -127,8 +132,9 @@ of primitive cohomology.
 :ADDED: [2026-11-29 Sun 22:55]
 :END:
 
-Clear fixed denominators in the flat projection to give a map of integral
-lattices. Its geometric normal function is admissible, since it comes from
+Fix once and for all a positive integer clearing the denominators of the
+flat projection, and use the resulting map of integral lattices to define
+the projected section \(\nu\). Its geometric normal function is admissible, since it comes from
 an algebraic cycle in a smooth projective family and algebraic projectors.
 The derivative at Fermat precludes any multiple from vanishing identically.
 For each positive \(N\), the zero locus of \(N\nu\) on the smooth
@@ -154,6 +160,20 @@ generically finite fibres. The omitted parameters, the torsion loci
 and the CM locus together exclude at most countably many complex
 \(j\)-values. This proves the stated very-general formulation.
 
+There is also an algebraic strengthening for the Griffiths class. Choose
+one such elliptic curve with transcendental invariant \(j_0\). For any
+transcendental complex \(j\), an automorphism of \(\mathbb C\) fixing
+\(\overline{\mathbb Q}\) carries \(j_0\) to \(j\), by extending transcendence
+bases. Conjugate the cycle and the elliptic projector under this
+automorphism. The conjugate is homologically trivial: it is still the
+projected difference of a surface and its inverse image under negation,
+which acts by +1 in cohomological degree six. Algebraic equivalence is
+preserved and reflected by field conjugation, and so is its rational
+quotient. Thus the indicated rational Griffiths summand is nonzero for
+*every transcendental* \(j\). The Abel–Jacobi non-torsion statement above
+uses the normal-function proof on its very-general set. This extra
+argument concerns the Griffiths group alone.
+
 * Replay and questions for review
 :PROPERTIES:
 :ID: org:01a22b05-f0d7-773d-87b3-15847da6585f
@@ -176,7 +196,7 @@ the shuffle signs and checks equivariance for all sixty group elements.
 With \(B_{12}=1\) and the coefficient of \(x_1x_2x_3\) equal to one, all
 ten contributions are \(-2(1+\omega)\). Their sum is
 \(-20(1+\omega)\). The [[file:fano-projection.json][198-byte output]] and [[file:fano-projection.sha256][hash manifest]] record
-these conventions. Fassina's common scalar is external to the calculation.
+these conventions and pin the 4,525-byte input model. Fassina's common scalar is external to the calculation.
 
 ** Mystery ledger
 :PROPERTIES:
@@ -187,10 +207,18 @@ these conventions. Fassina's common scalar is external to the calculation.
 - Settled by the projection: the varying normal function reaches the
   fifth symmetric power even though the isogeny description alone only
   identifies its ambient abelian variety.
-- First review the passage from the Fermat basis to the flat rational
-  projection, its algebraic realization, and the level-one obstruction to
-  algebraic equivalence. The exact finite calculation checks the map at
-  the marked fibre. The geometric conclusions here are a working proof.
+- A fresh-context mathematical referee checked Fassina’s formulas,
+  the Reynolds argument, the alternating factor projector, the
+  algebraic-equivalence obstruction, and the finiteness and dominant-map
+  quantifiers. The referee replayed the checker byte for byte and
+  recommended acceptance with minor revisions. The integral normalization,
+  the effect of ramification, and the input checksum are now explicit.
+  The supplementary field-conjugation observation was added after that read.
+- Collino–Naranjo–Pirola, Proposition 5.17, show that the analogous cycle
+  \(W_2-[-1]_*W_2\) in a genus-five curve Jacobian has vanishing primitive
+  fifth Abel–Jacobi component. Their Fano-surface construction supplies a
+  source with very different behavior after projection to the elliptic
+  fifth symmetric power.
 - Compare the precise cycle and its symmetric-power projection with prior
   constructions on self-products of elliptic curves. [[https://research.rug.nl/en/publications/cycles-l-functions-and-triple-products-of-elliptic-curves/][Buhler–Schoen–Top]]
   treat the symmetric cube and provide a concrete comparison. This is a
