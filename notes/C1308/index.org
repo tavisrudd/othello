@@ -1,0 +1,120 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1308
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a plan to compare explicit rational cycle certificates with central vanishing on quadratic twists and to pursue independence on one elliptic fifth power.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a22d3b-2c69-7499-bb38-206f0df9168f
+:ADDED: [2026-11-30 Mon 09:13]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-30 Mon 09:19]
+  Note: The reciprocal pencil fibre gives the minus-nineteen twist. Its symmetric fifth has numerical order two; the first geometric test uses reduction at 23.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+#+title: C1308 — Test quadratic twists and certify independent symmetric-fifth Fano cycles
+#+date: 2026-11-30
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22d3b-2c69-7499-bb38-206e720dda0e
+:ADDED: [2026-11-30 Mon 09:13]
+:END:
+
+The first target is the quadratic twist by \(-19\) of Cremona 324c2.
+The marked cubic at \(t=3/4\) supplies a rational candidate on its
+elliptic fifth power. The central value of the symmetric fifth is
+numerically consistent with zero and the second derivative is about
+126.713. The [[file:report--twist-target.org][target calculation]] gives the model, analytic precision and
+two small primes for an exact test.
+
+[[file:../C1307/report--frobenius-intersection.org][C1307]] supplies the order-eleven control on 324c2. Its geometric
+interpretation still needs an independent mathematical review.
+[[file:../C1306/index.org][C1306]] owns the generic isogeny-orbit and specialization arguments.
+The finite-prime test on a specified curve can proceed independently.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22d3b-2c69-7499-bb38-206d869b03b0
+:ADDED: [2026-11-30 Mon 09:13]
+:END:
+
+Keep new work under =notes/C1308/=. First seek a certified rational
+cycle on the twist. The larger target is two cycles defined over the
+rationals on the same fifth power with an exact proof of independence
+in the geometric Griffiths group. State the field of definition for each
+result. Central derivatives are numerical evidence and do not certify
+either geometric rank or analytic order.
+
+* TODO Certify the rational cycle on the minus-nineteen twist
+:PROPERTIES:
+:ID: org:01a22d3b-2c69-7499-bb38-206ce86aab17
+:ADDED: [2026-11-30 Mon 09:13]
+:END:
+
+Replay the original detector on 324c2. Obtain a fresh check of the
+arithmetic diagonal, signs, normalization and the inference modulo
+algebraic equivalence. Specialize the relative incidence maps to the
+root factor at \(s=9\). Recompute the five normalized maps, the
+Frobenius correspondences and the needed cohomological linear algebra
+at \((p,\ell)=(23,7)\). Check the dimension and projection at these
+primes. A zero result or an indeterminate projection triggers the
+second test at \((31,37)\). The determinant at 5 is a unit for both.
+Retain the exact output and an independent derivation or replay.
+If both tests are inconclusive, report precisely what each measured
+before selecting a further prime or detector.
+
+* TODO Identify a second rational source on the same fifth power
+:PROPERTIES:
+:ID: org:01a22d3f-a473-7624-a184-8c143657242b
+:ADDED: [2026-11-30 Mon 09:17]
+:END:
+
+Check the change of marking \(s\mapsto-s\) on the five incidence
+maps and their determinant before counting the conjugate fibre as a
+new source. The two cubics are related by a coordinate permutation.
+Look next for a genuinely distinct isogeny branch. Track the isogeny,
+its field, the character under conjugation, the trace to the rationals
+and any cancellation. The two ordinary elliptic sections in C1307
+do not establish independence of surface cycles.
+
+If no independent rational source survives on this target, apply the same
+reciprocal-parameter construction \(s\mapsto27/s\) to a bounded list of
+small rational parameters. For each smooth pair, identify the twist from
+the actual Weierstrass coefficients. Rank candidates by numerical central
+order, conductor and availability of small local detectors, retaining
+the parameter and the defining field for each cycle.
+
+* TODO Prove independence at a common coefficient prime
+:PROPERTIES:
+:ID: org:01a22d3f-a473-7624-a184-8c13ddf51eb9
+:ADDED: [2026-11-30 Mon 09:17]
+:END:
+
+Evaluate both candidates with two local functionals at the same
+coefficient prime, retaining the same rational target and integral
+normalizations. A nonzero two-by-two determinant modulo that prime
+and a global torsion check prove a rank lower bound of two via the
+projected Abel–Jacobi classes. Recheck the argument excluding
+algebraic equivalence. A nonzero twist class and the C1307 class would
+already give independence over \(\mathbb Q(\sqrt{-19})\) by their opposite
+characters; record that intermediate conclusion with its field.
+
+* TODO Determine how far the certificate extends in the pencil
+:PROPERTIES:
+:ID: org:01a22d3f-a473-7624-a184-8c12bc5eae57
+:ADDED: [2026-11-30 Mon 09:17]
+:END:
+
+In parallel with the search for a second source, check good integral
+specialization of every marked map, isogeny, and projector at 29 on
+the C1307 residue class, and good elliptic reduction at 5. The proposed
+family is \(t\equiv3\pmod {145}\). If the maps extend, prove that the
+certificate persists and use the explicit elliptic invariant to separate
+geometric isogeny classes. Use the generic claims only to the extent that
+the C1306 review supports them.

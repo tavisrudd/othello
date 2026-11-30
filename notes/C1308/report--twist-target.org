@@ -1,0 +1,97 @@
+#+title: The minus-nineteen twist of 324c2 as a symmetric-fifth cycle target
+#+date: 2026-11-30
+
+* A rational cubic with a rank-two numerical prediction
+:PROPERTIES:
+:ID: org:01a22d3f-a483-76cf-bbbf-2a3d776a2939
+:ADDED: [2026-11-30 Mon 09:17]
+:END:
+
+Let \(E:y^2=x^3-189x-999\) be 324c2. The cubic at \(t=3/4\) in the
+marked pencil supplies a rational candidate cycle on the fifth power of
+\[
+E^{(-19)}: y^2=x^3-68229x+6852141.
+\]
+The fifth symmetric power has conductor \(44\,448\,195\,634\,704\) and
+root number \(+1\). In arithmetic normalization the center is \(s=3\).
+SYMPOW evaluates the central value within \(1.3\cdot10^{-13}\) of zero
+and its second derivative near \(126.7129721\). Its alternate evaluation
+gives the same derivative to the reported precision. These are numerical
+values without rigorous error bounds. The candidate's nonvanishing and
+the existence of a second rational cycle remain open.
+
+* How the pencil supplies the twist
+:PROPERTIES:
+:ID: org:01a22d3f-a483-76cf-bbbf-2a3c3163778c
+:ADDED: [2026-11-30 Mon 09:17]
+:END:
+
+Write \(B_s\) for the root elliptic factor on which the five oriented
+incidence maps take values, and \(C_s\) for its degree-three quotient.
+Their short equations in the [[file:../C1307/report--elliptic-factor.org][pencil calculation]] depend on \(z=s^2\),
+where \(t=6/(s-1)\). Replacing \(z\) by \(729/z\) exchanges the two
+elliptic invariants. For \(s=3\) the quotient \(C_3\) rescales to \(E\).
+The reciprocal parameter is \(s=27/3=9\). Direct substitution gives
+\[
+ a_4(B_9)=(-19)^2 a_4(C_3),\qquad a_6(B_9)=(-19)^3 a_6(C_3).
+\]
+The same rational scaling by 12 in both models identifies \(B_9\)
+with the displayed twist. The marked surface, its five maps and the
+projector are rational on this fibre. Smooth reduction at 23 proves
+smoothness in characteristic zero. Thus a specific rational cycle is
+available before doing any search over number fields.
+
+At the two proposed good primes the finite group and the torsion
+check on \(T=\operatorname{Sym}^5 T_\ell(E^{(-19)})(-2)\) are as follows.
+
+| Reduction prime | Coefficient prime | Order of the reduced elliptic group | \(\det(1-F_5\mid T)\bmod\ell\) |
+|-----------------+-------------------+------------------------------------+---------------------------------|
+|              23 |                 7 |                                 21 |                               1 |
+|              31 |                37 |                                 37 |                              25 |
+
+Both coefficient primes are coprime to 120, the denominator of the
+permutation projector. A suitable finite group is a prerequisite for
+this test. Its order alone gives no information about the local value
+of the projected cycle. At 5 the twist has the same trace as the original
+curve, so the determinant is again \(10044/125\).
+
+For a second source, the rational parameters \(s\) and \(-s\) require
+a marking check. In six coordinates on \(\sum x_i=0\), write the cubic
+as \(F+tG\), with \(F=\sum x_i^3\) and \(G\) the sum over one orbit of
+ten triples. Multiplication by 2 on \(\mathbb P^1(\mathbb F_5)\) swaps the
+two triple orbits. Their sum is \(e_3=F/3\), so the induced parameter
+change is \(t\mapsto-3t/(3+t)\), equivalently \(s\mapsto-s\).
+The scalar on the projected cycle after identifying elliptic models
+still needs to be tracked.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22d3f-a483-76cf-bbbf-2a3b9b482664
+:ADDED: [2026-11-30 Mon 09:17]
+:END:
+
+Run from =notes/C1308= with SageMath 10.9 and SYMPOW 2.023.7.
+The geometric verifier imports the tracked C1307 marked-pencil equations.
+PARI/GP 2.17.3 provides the symmetric-power conductor and sign. SYMPOW
+independently returns the same sign. The two numerical central-value
+evaluations use different smoothing parameters in SYMPOW and share an
+implementation. No independent central-value implementation or certified
+analytic enclosure has been used here.
+
+#+begin_src sh
+set -o pipefail
+sage -python twist_target.py | cmp - twist_target.json
+sympow -curve '[0,0,0,-68229,6852141]' -rootno 5
+sympow -curve '[0,0,0,-68229,6852141]' -bound 150000000 -maxtable 20 \
+  -sp 5w1p14D0,5w1p10D2 | awk '/^ 5[nw][02]:/{print $1, $2}' | cmp - twist_values.txt
+sha256sum -c twist_target.sha256
+#+end_src
+
+[[file:twist_target.json][Geometry, group orders and functional-equation parameters]] and
+[[file:twist_values.txt][central value and second derivative]] are separate outputs. The numerical
+test sums 83,066,880 terms. The [[https://arxiv.org/abs/math/0604095][Martin–Watkins paper]] describes the
+symmetric-power calculations and their conjectural interpretation.
+
+The [[file:twist_target.sha256][checksum manifest]] covers the 2,307-byte verifier, its 561-byte
+output, the 93-byte numerical output and the 7,434-byte marked-pencil
+input. A second run reproduced the four printed numerical values.
