@@ -18,8 +18,8 @@ rational fibre: an infinite subgroup on an elliptic curve is dense, and
 the fifth power of that subgroup is dense in the product.
 
 These are ranks of rational points on abelian varieties. The projected
-codimension-three cycle on the elliptic fifth power still requires its
-own nonvanishing test. None of the rank bounds assumes ERH or BSD.
+codimension-three cycle on the elliptic fifth power has a separate
+[[file:report--frobenius-intersection.org][order-eleven certificate]]. None of the rank bounds assumes ERH or BSD.
 
 * Two sections from the marked pencil
 :PROPERTIES:
@@ -224,4 +224,4 @@ two named curves. The [[file:arithmetic-checks.sha256][manifest]] also pins the 
   rank drops by one over the rational constants.
 - Ordinary rational points give no automatic lower bound for the
   symmetric-fifth Griffiths group. The [[file:report--fano-shadow.org][finite-field cycle test]] describes
-  the separate computation required there.
+  the separate local computation, now completed in the [[file:report--frobenius-intersection.org][order-eleven certificate]].

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1307
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   The projected Fano cycle and its arithmetic specializations raise the question of a certified cycle over the rationals on a specified curve. The first target is the Cremona isogeny class 816b.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-30 Mon 07:18]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-11-30 Mon 08:46]
+  Note: The Frobenius intersection at 29 certifies a nonzero rational symmetric-fifth Griffiths class on 324c2. See the order-eleven certificate.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -40,8 +44,8 @@ The [[file:report--elliptic-factor.org][elliptic factor calculation]] excludes e
 the rational pencil, even up to isogeny and quadratic twist. Passing to
 a parameter field over any of the four target invariants gives a cycle
 whose trace to the prescribed curve vanishes. At \(t=3\) the same pencil
-does give a rational cycle on the fifth power of 324c2. Certifying this
-individual class is the remaining gate.
+gives a rational cycle on the fifth power of 324c2. The [[file:report--frobenius-intersection.org][order-eleven certificate]] proves
+that its symmetric-fifth geometric Griffiths class is nonzero.
 
 * Scope and gate
 :PROPERTIES:
@@ -86,13 +90,16 @@ for the four isogenous targets. Over 816b1 the parameter has degree
 eight and the elliptic isomorphism needs a further quadratic extension.
 Conjugation negates the transported class on each orbit.
 
-* STARTED Certify a projected class and its descent
+* DONE Certify a projected class and its descent
 :PROPERTIES:
 :ID: org:01a22b35-1a25-766e-823f-912d5682ed95
 :ADDED: [2026-11-29 Sun 23:47]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-11-30 Mon 07:36] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-30 Mon 08:46] \\
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -108,8 +115,9 @@ The smooth rational parameter \(t=3\) gives \(y^2=x^3-189x-999\) over
 \(\mathbb Q\) (324c2). The rational projected cycle and the specialization
 are explicit. The [[file:report--fano-shadow.org][local test at 29]] reduces a sufficient certificate to the
 11-part of one elliptic point. The incidence maps cover all 1,527 rational
-lines at 29. The closed-point intersection giving the local value remains
-open. The [[file:report--mordell-weil.org][Mordell–Weil calculation]] proves ordinary Albanese rank ten
+lines at 29. The [[file:report--frobenius-intersection.org][order-eleven certificate]] recovers the full
+local pairing from twisted fixed lines, including closed points of degrees
+two, three, and five. Its 11-primary value on 324c2 is (21, 1). The [[file:report--mordell-weil.org][Mordell–Weil calculation]] proves ordinary Albanese rank ten
 over the rational function field and rank five at this fibre.
 
 * Descent on the rational pencil

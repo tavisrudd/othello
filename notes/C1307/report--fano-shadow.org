@@ -13,7 +13,8 @@ integral Abel–Jacobi target at 29 has exactly eleven elements at the
 prime 11. The global integral cohomology has no 11-torsion. A nonzero
 local value would therefore prove a nonzero rational étale Abel–Jacobi
 class and a nonzero geometric Griffiths class for this non-CM fibre.
-The value of the projected surface cycle in this group remains unknown.
+The [[file:report--frobenius-intersection.org][order-eleven certificate]] computes it: the 11-primary component is
+(18, 16) on 324c1 and (21, 1) on the stated Vélu pushforward to 324c2.
 
 A local value can be obtained by intersecting the projected cycle on
 \(B^5_{\mathbf F_{29}}\) with the Frobenius graph on factors 1 and 2
@@ -136,7 +137,7 @@ This pointwise check does not evaluate the intersection cycle: closed
 points of higher degree and multiplicities can contribute to its trace.
 On rational points alone Frobenius even agrees with the identity.
 
-* Replay and remaining gate
+* Replay of the incidence maps
 :PROPERTIES:
 :ID: org:01a22d01-a0bc-7565-acf9-ce1911e2167e
 :ADDED: [2026-11-30 Mon 08:10]
@@ -160,8 +161,6 @@ point-count cross-checks, and local cohomology test.
 :ADDED: [2026-11-30 Mon 08:10]
 :END:
 
-The unknown is one element of an explicit group of order eleven. The
-calculation still needed is the Chow intersection with both graph
-divisors on the signed projected cycle, with trace to the fifth factor
-and with the contributions outside any affine chart included. A zero
-at this prime would leave global nonvanishing open.
+The [[file:report--frobenius-intersection.org][order-eleven certificate]] now determines the local element. A projected
+twisted-diagonal calculation accounts for the closed-point contributions
+and evaluates the pairing on the full projective surface.

@@ -16,3 +16,4 @@
 :ID: org:01a21a11-363b-72dc-ae88-f14e1103de29
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
+- [2026-11-30 Mon 08:46] [[file:../C1307/index.org][C1307]] — The Frobenius intersection at 29 certifies a nonzero rational symmetric-fifth Griffiths class on 324c2. See the order-eleven certificate.

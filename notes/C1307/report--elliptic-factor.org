@@ -44,7 +44,7 @@ At \(t=3\) the cubic is smooth and \(C\) is 324c2 over \(\mathbb Q\):
 \]
 Consequently [[file:../C1305/report--fifth-symmetric-power.org][the projected Fano surface construction]] gives a rational
 codimension-three cycle on this particular fifth power. Its nonvanishing
-modulo geometric algebraic equivalence is open.
+modulo geometric algebraic equivalence follows from the [[file:report--frobenius-intersection.org][order-eleven certificate]].
 
 * The elliptic curve cut out by two involutions
 :PROPERTIES:
@@ -250,7 +250,5 @@ the two 3-isogenous models uses the polarization argument above.
 - The absence of 816b from rational fibres has a local explanation at 5.
   The separate twist computation shows why passing to parameter fields and
   taking traces also fails on this target.
-- The specific remaining test is whether the rational projected class on
-  324c2 survives geometric algebraic equivalence. The generic normal
-  function and the smoothness of this fibre supply no individual
-  nonvanishing certificate.
+- The [[file:report--frobenius-intersection.org][order-eleven certificate]] proves nonvanishing of the rational projected
+  class on the smooth fibre 324c2.

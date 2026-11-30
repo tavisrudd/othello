@@ -1,0 +1,335 @@
+#+title: An order-eleven certificate for the symmetric-fifth Fano cycle on 324c2
+#+date: 2026-11-30
+
+* The cycle and the result
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a3586d14bd1d
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+Let \(S\) be the Fano surface of the smooth cubic at \(t=3\) in the
+split pencil of [[file:index.org][C1307]]. Use labels \(0,\ldots,5\) for the six
+coordinate /positions/ in the order \((\infty,0,1,4,2,3)\). Write
+\(B:y^2=x^3-9x+9\) (324c1). Take the five oriented incidence maps
+\(f=(f_{05},f_{15},f_{25},f_{35},f_{45}):S\to B^5\) of the
+[[file:report--fano-shadow.org][incidence calculation]]. Subtracting their values at the marked base line
+gives the Albanese normalization. Let \(P\) retain degree one on each
+elliptic factor and take the signed average of the 120 factor permutations.
+Use rational coefficients and put
+\[
+ Z=P\big(f_*[S]-[-1]_*f_*[S]\big).
+\]
+Let \(\phi:B\to E\) be the normalized Vélu isogeny with kernel
+abscissa 3. Then \(E:y^2=x^3-189x-999\) is 324c2.
+The codimension-three cycle \((\phi^5)_*Z\) is defined over
+\(\mathbb Q\) and has nonzero image in the geometric Griffiths group
+of the symmetric-fifth summand of \(E^5\).
+
+For the certificate, reduce at 29, intersect with the graphs
+\(P_2=F(P_1), P_4=F(P_3)\) of the 29-power Frobenius endomorphism,
+and push the resulting degree-zero cycle to factor five. Its 11-primary
+component on \(B\) is \((18,16)\); on \(E\) for the cycle above it
+is \((21,1)\). Both points have order eleven. The normalization
+includes the signed average and the full surface-minus-inverse
+difference. The proof computes the intersection pairing in arithmetic
+étale cohomology. This suffices to recover the point because the
+elliptic Kummer map on its order-eleven quotient is injective.
+
+* The cup products to recover
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a35714eb95ae
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+Work over \(k=\mathbf F_{29}\) with coefficients \(K=\mathbf F_{11}\).
+Let \(x\in H^1(B,K)\) be the primitive class whose value on a rational
+point is its discrete logarithm modulo 11 relative to \(G=(0,3)\).
+It comes from the unramified isogeny cover (equivalently the Kummer
+map followed by a functional on the Frobenius coinvariants), and its
+value at the origin is zero. The group \(B(k)\) is cyclic of order
+33. The other eigendirection lifts to \(y\in H^1(B,K(1))\) with
+\(\int_{\bar B}xy=1\). Indeed the eigenvalues of the Frobenius
+endomorphism on geometric degree one are 1 and 7 modulo 11, and
+\(H^1(k,K(1))=0\). Thus \(F^*x=x\), \(F^*y=7y\); both lifts
+are odd under inversion and primitive under elliptic addition. For
+\(x\), primitivity also follows by pulling back to the origins and
+using the Künneth formula and the normalization there.
+
+Denote their pullbacks along the star of five maps by \(x_i,y_i\).
+The exact edge identities \(f_{ij}=f_{i5}-f_{j5}\) give two copies
+of the sum-zero six-letter representation \(W\) of \(A_5\) on the
+basis \(w_i=e_i-e_5\). Arithmetic evaluation of the fivefold cups
+gives a functional
+\[
+ L_{I,J}=\int_S x_{i_1}x_{i_2}x_{i_3}y_{j_1}y_{j_2}
+ \quad\in H^1(k,K)=K
+\]
+for increasing triples \(I\) and pairs \(J\). Use arithmetic
+Frobenius to evaluate the final character. The relevant alternating
+sum is \(D=\sum_{I\sqcup J=\{0,\ldots,4\}}\mathrm{sgn}(I,J)L_{I,J}\).
+The functional is invariant under the marking. The fixed subspace
+in the dual of \(\bigwedge^3W\otimes\bigwedge^2W\) has dimension
+three; the verifier obtains it by a Reynolds projector over \(K\).
+Equivalently \(\bigwedge^2 W=3\oplus3'\oplus4\) and
+\(\bigwedge^3W\) is its dual. Here 11 is prime to 60.
+
+* Size of the geometric pairing
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a3568582ae53
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+In the geometric basis \(V=W_x\oplus W_y\), put
+\(\omega(x_i,y_j)=\delta_{ij}+1\), with both same-type blocks zero
+and the rest determined by alternation. Up to a scalar the fourfold
+trace on \(S\) is
+\[
+ I_0(ab,cd)=\omega(a,b)\omega(c,d)-\omega(a,c)\omega(b,d)
+                           +\omega(a,d)\omega(b,c).
+\]
+This follows from the minimal class \([S]=\Theta^3/3!\) in its
+principally polarized Albanese. The \(A_5\)-invariant form between
+the copies of \(W\) is a scalar times the dot product. The geometric
+Albanese and minimal-class formulas specialize at the good prime 29.
+See [[https://www.i2m.univ-amu.fr/perso/xavier.roulleau/Site_Pro/Publications_files/On%20the%20Tate%20conjecture%20for%20the%20fano%20surfaces%20of%20cubic%20threefolds.pdf][Roulleau, On the Tate conjecture for the Fano surfaces of cubic threefolds]],
+in particular the second Betti number 45 and the cup-product argument.
+
+The common scalar can be measured by the degree of two disjoint edge
+maps. The genus-two incidence curve \(D_0\) above the conic through
+the marked line has equation \(r^2=1+6u^2+3u^4-u^6\).
+Its two elliptic quotients to \(B\) are
+\[
+ (1-u^2,r),\qquad (2+u^{-2},r/u^3).
+\]
+Their norms give \(J(D_0)\to B^2\) of degree four: pullbacks from the
+two quotients are complementary under the deck involution, the cross
+composites are zero, and the diagonal composites are multiplication
+by two. The norm map is dual to the sum of the two pullbacks, so the
+degree is the square root of \(\deg[2]_{B^2}=16\).
+
+A general line on the cubic meets two lines of \(D_0\) and hence
+maps to \(D_0^{(2)}\). Conversely two general lines of \(D_0\) are
+skew and span a smooth cubic surface in their hyperplane. The two
+lines have five common transversals on that surface. One is the marked
+base line. The four others are disjoint from it and give exactly the
+four preimages. For the count, in the blowup description take the
+two skew lines as exceptional curves \(E_1,E_2\); the five transversals
+are the transform of the joining line and the four conics through both
+points and three of the other four. They are mutually disjoint.
+Smooth hyperplane sections through the base line form a dense open,
+and their projection from that line has two singular fibres from
+the conic component of the incidence discriminant. This supplies
+the general skew pairs above. Since \(D_0^{(2)}\to J(D_0)\) is
+birational, taking the two sums of elliptic images has degree 16.
+
+The first sum is \(f_{45}\). The linear part of the second spans the
+root for \(f_{23}\): under the commuting marking involutions it belongs
+to the other character in the minus eigenspace of the base involution.
+The two root directions there are \(e_4-e_5,e_2-e_3\).
+The rational Hom space on that character is one-dimensional
+because \(B\) has no complex multiplication and the Albanese is
+isogenous to \(B^5\). To fix the multiple, use the common base line
+and its translates as in =calibration()=. At the two translates indexed
+by the permutations \((0,2,1,4,3,5)\) and \((0,3,1,5,2,4)\)
+(one-line notation), the second sum takes \((15,-57),(15,57)\),
+while \(f_{23}\) takes the respective negatives. The difference
+has abscissa \(1491/361\) on the integral short model and hence has
+infinite order by Lutz–Nagell. Thus the linear parts agree up to
+sign. Translation and sign preserve the degree. In particular the
+geometric trace on the disjoint pair of roots is 16, while \(I_0\)
+gives four. The geometric pairing is \(4I_0\).
+
+This degree also verifies that both geometric five-dimensional
+spaces inject at 11: their kernels are subrepresentations of the
+irreducible \(W\), and their fourfold pairing is nonzero modulo 11.
+They are disjoint Frobenius eigenspaces and exhaust \(H^1(\bar S,K)\).
+The integral cohomology used in degrees one and two has no 11-torsion
+(the Albanese second-cohomology inclusion has index two in characteristic
+zero; equivalently use Poincaré duality and the torsion-free first
+homology of the complex Fano surface). Good reduction gives the same
+dimensions here. The verifier also inverts the 45 by 45 matrix
+\(I_0\) over \(K\), so these wedges give all of \(H^2(\bar S,K)\).
+
+* Twisted fixed points recover the arithmetic diagonal
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a355a954ff3a
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+Let \(c=1-e_1-e_W\) in \(K[A_5]\), where \(e_1,e_W\) are the
+central idempotents for the trivial representation and \(W\). The
+coefficient of \(h\) in \(c\) is
+\[
+ [h=1]-(1+5(\#\operatorname{Fix}(h)-1))/60 .
+\]
+On the right factor of \(S\times S\), apply \(c\) to the diagonal.
+Its geometric cohomology class is now entirely in bidegree \((2,2)\):
+degrees 0 and 4 are trivial and degrees 1 and 3 consist of copies
+of \(W\). In bidegree \((2,2)\) the class of the diagonal is the
+inverse of the cup matrix. Form a lift to arithmetic cohomology using
+the exterior products of the arithmetic \(x_i,y_i\) and that inverse
+matrix, and apply \(c\) on the right. Its total twist is two; nonzero
+inverse coefficients join complementary numbers of \(y\)-factors.
+
+The lifted class equals the projected diagonal in /arithmetic/
+cohomology. Both are invariant for simultaneous \(A_5\) on the two
+factors. By Hochschild–Serre over a finite field their difference lies
+in \(H^1(k,H^3(\bar S\times\bar S,K)(2))\). After applying \(c\),
+the right factor can only have degree two, since in degrees zero, one
+and three only the trivial and five-dimensional representations occur.
+The left factor then has degree one, hence only copies of \(W\).
+It cannot pair invariantly with any right representation retained
+by \(c\). Semisimplicity makes taking invariants exact, so the
+potential ambiguity vanishes. This step is what permits a point count
+to determine an arithmetic cycle class. Equality of geometric
+diagonals alone would leave an undetermined arithmetic term.
+
+For every \(g\), pull the identity back by \((1,gF)\), cup with
+\(x_i\), and take trace. On the fixed-point side one obtains the
+corresponding linear combination of weighted fixed schemes:
+\[
+ b_{g,i}=\sum_h c(g^{-1}h)
+   \log_G\!\left(\sum_{hF(L)=L}f_{i5}(L)\right)\pmod {11}.
+\]
+All intersection multiplicities in these fixed schemes are one:
+the differential of Frobenius is zero. Over the algebraic closure,
+each such line is defined over an extension of degree dividing the
+order of \(h\). Summing its elliptic images over the orbit is precisely
+the closed-point trace compatible with evaluation of \(x_i\).
+
+The verifier descends six coordinates with
+\(X_{h(j)}=X_j^{29}\), imposes the sum-zero relation, and exhausts
+the reduced-echelon charts for rational lines on the descended cubic.
+Each pair of spanning points must kill the four binary cubic
+coefficients, tested by two point values and two polar derivatives.
+The table gives the actual closed-point decomposition. Entries in the
+last column are discrete logarithms modulo 33 in star order.
+
+| Permutation in one-line notation | Geometric count | Closed points by degree | Elliptic sums       |
+|----------------------------------+-----------------+-------------------------+---------------------|
+| 0 1 2 3 4 5                      |           1,527 | 1,527 of degree 1       | 0, 0, 0, 0, 0       |
+| 0 1 3 2 5 4                      |           1,059 | 43 of 1 and 508 of 2    | 18, 18, 18, 18, 0   |
+| 0 2 4 1 5 3                      |             842 | 2 of 1 and 168 of 5     | 32, 0, 0, 0, 0      |
+| 0 4 5 2 3 1                      |             842 | 2 of 1 and 168 of 5     | 0, 0, 0, 0, 0       |
+| 1 2 0 5 3 4                      |             732 | 3 of 1 and 243 of 3     | 31, 31, 31, 0, 0   |
+
+As cross-checks the code sums all geometric points separately, recomputes
+the closed-point traces using reversed edge-chart priority, verifies
+conjugation consistency, and compares every cardinality with Lefschetz
+on \(H^1,H^2=\bigwedge^2H^1,H^3\). The two order-five twists have equal
+counts and different weighted sums.
+
+* Recovering the elliptic point
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a3544ea19998
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+On the cup-product side the action on the right-hand wedges is
+\(\bigwedge^2\operatorname{diag}(g^*,7g^*)\), with
+\(g^*(w_i)=e_{g^{-1}i}-e_{g^{-1}5}\). Apply the same linear combination
+of these matrices to the right index of \(I_0^{-1}\), prepend
+\(x_i\), and multiply the two exterior pairs with their wedge signs.
+The result evaluated on \(L/4\) equals \(b_{g,i}\). The factor four
+comes from using the inverse of the unit-scale matrix. All 300
+equations agree. In the reduced row basis of invariant functionals
+used by the verifier, three independent rows give, modulo 11,
+\[
+ \begin{pmatrix}1&7&0\\6&0&0\\10&7&3\end{pmatrix}
+ \begin{pmatrix}a\\b\\c\end{pmatrix}
+ =\begin{pmatrix}10\\5\\6\end{pmatrix},
+ \qquad (a,b,c)=(10,0,9).
+\]
+On this basis the signed shuffle defining \(D\) evaluates as
+\((5,10,10)\); restoring the factor four gives \(D=10\pmod{11}\).
+
+On two elliptic factors the graph is the pullback of the origin
+along \(FP_a-P_b\). In arithmetic cohomology the class of the origin
+is \(xy\): its geometric normalization is one and inversion excludes
+any arithmetic ambiguity in \(H^1(k,H^1(\bar B,K)(1))\). The mixed
+part of the graph is thus \(-x_a y_b+29y_a x_b\) in factor order.
+Take the two graphs and put \(x\) on the final factor. Applying the
+degree-one projectors removes all other terms. Expanding the alternating
+average gives \((29-1)^2D/10\), also checked by enumerating all 120
+permutations. Basing the edge maps changes \(x_i\) only by constants
+from \(H^1(k,K)\); \(y_i\) has no such ambiguity. The contribution
+of one constant to the alternating sum is the complete alternation
+of a fourfold geometric pairing in its four remaining \(W\)-directions.
+It vanishes by the symmetric dot-product formula above. Products of
+two constants vanish by cohomological dimension. Thus the computed
+projection also applies to the based cycle.
+
+The difference from the inverse surface doubles the answer. The
+discrete logarithm of the local point is \(2(29-1)^2D/10=6\pmod{11}\).
+Its 11-primary representative is \(6G=(18,16)\). Under the normalized
+3-isogeny this point goes to \((2,9)\). Testing the /pushed cycle/
+on 324c2 pulls both mixed graph pairings back through \(\phi\), giving
+one factor of three per graph (the elliptic pairing scales by degree).
+The fifth-factor output is pushed by \(\phi\). Hence the tested point
+there is \(9\phi(6G)=(21,1)\).
+
+* From order eleven to the geometric Griffiths group
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a353aa9ef175
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+The cycle and the correspondences are integral at 11. Its integral
+étale Abel–Jacobi class is in \(H^1(\mathbb Q,T)\), with
+\(T=\operatorname{Sym}^5 T_{11}(B)(-2)\) or the isogenous lattice
+for 324c2. At the good prime 29 compatibility of unramified
+specialization with the cycle class and the elliptic Kummer map sends
+it under the local graph correspondence to the computed residue.
+Consequently the global integral class is nonzero. At 5 the determinant
+of \(1-F\) on \(T\) is \(10044/125\), an 11-adic unit. Hence
+\((T\otimes\mathbb Q_{11}/\mathbb Z_{11})^{G_{\mathbb Q}}=0\).
+The global integral class injects into rational cohomology. This is
+why the finite local value certifies a non-torsion global class.
+
+Finally, geometric algebraic triviality would express the cycle over
+a finite extension, after clearing denominators, by correspondences
+from point differences on curves. A relation over the complex numbers
+descends after spreading its finite algebraic data and specializing
+over \(\overline{\mathbb Q}\). The projected maps from
+\(H^1(C)(-2)\) into \(\operatorname{Sym}^5 H^1(E)\) are zero:
+the non-CM symmetric fifth is an irreducible rational Hodge structure
+of level five, while the source has level one. Comparison and
+functoriality therefore kill the projected étale Kummer classes over
+that extension. Restriction is injective on rational cohomology by
+corestriction. This contradicts the nonzero rational class just proved.
+No non-torsion claim for a complex Abel–Jacobi integral is required.
+
+* Replay and review
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a35220cbdf29
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+From =notes/C1307= with SageMath 10.9 and its bundled NumPy:
+
+#+begin_src sh
+set -o pipefail
+sage -python frobenius-intersection.py | cmp - frobenius-intersection.json
+sha256sum -c frobenius-intersection.sha256
+#+end_src
+
+The [[file:fixed_lines.py][8,255-byte fixed-line calculation]], [[file:frobenius-intersection.py][6,569-byte cohomology calculation]],
+[[file:frobenius-intersection.json][2,137-byte output]], and [[file:frobenius-intersection.sha256][SHA-256 manifest]] include the
+9,197-byte earlier incidence code used for its cubic and permutation
+model. All field arithmetic and linear systems are finite and exact.
+The computation has internal alternative evaluations; the mathematical
+identification of the projected arithmetic diagonal has not received
+an independent referee read.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22d22-8fdc-73a5-9288-a351bd84b54a
+:ADDED: [2026-11-30 Mon 08:46]
+:END:
+
+The local element and nonvanishing for 324c2 are determined. The
+small quotient retaining the three nontrivial arithmetic cup coordinates
+uses the representation gap between degrees one and two on this surface.
+Which other Fano surfaces admit the same reduction is a separate
+question. The certificate supplies one rational class on 324c2; the
+rank of its full geometric Griffiths group remains undetermined.
