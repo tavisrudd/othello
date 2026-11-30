@@ -1,0 +1,86 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.42em}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\begin{document}
+{\large\bfseries Two refinements of the cubic stabilization arguments}\hfill 29 November 2026
+
+\textit{Working proofs for independent review.} The geometric argument replaces the open-set coverage calculation in the upper-bound manuscript. The arithmetic argument strengthens the separation theorem for its rational pencil. Both use results already stated in the manuscripts. Global novelty has not been assessed.
+
+\section*{1. A uniform transverse tangent slice}
+
+Work over an algebraically closed field of characteristic zero. Use the four three-dimensional blocks of the rank-three subtorus in the quartic del Pezzo Cox model, listed in the \href{https://github.com/tavisrudd/cubic-stabilization-irrationality}{upper-bound manuscript}. Relabel the triangle of blowup points formerly numbered $1,2,5$ as the coordinate vertices $1,2,3$. Write $R=(1,1,1)$ and $S=(a,b,c)$ for the other two points, formerly $3,4$. General position makes $a,b,c$ nonzero and pairwise distinct. Write $(x,y,z)$ for plane coordinates and $e_1,e_2,e_3,r,s$ for the corresponding five exceptional coordinates on the dense affine Cox chart. Each line coordinate is its line equation divided by the corresponding two exceptional coordinates, up to a nonzero constant.
+
+Call the four triples $A_i=L_{iR}$, $B_i=L_{iS}$, $C_i=E_i$, and $D_i=L_{jk}$, with $\{i,j,k\}=\{1,2,3\}$. The other four coordinates span the boundary subspace. Among the twelve displayed coordinates keep
+\[
+\begin{array}{llll}
+ A_2=(z-x)/(e_2r), & A_3=(x-y)/(e_3r),
+ &B_2=(az-cx)/(e_2s), &B_3=(bx-ay)/(e_3s),\\
+ C_1=e_1,& C_2=e_2,& D_1=x/(e_2e_3),&D_2=y/(e_1e_3).
+\end{array}
+\]
+The Jacobian determinant in the ordered variables $(e_1,e_2,e_3,r,s,x,y,z)$ equals, up to sign,
+\[
+  \frac{x(a-c)(x-y)(bx-ay)}{e_1e_2^3e_3^5r^3s^3}.
+\]
+In particular these eight coordinates give independent differentials at a general point for \emph{each} smooth marking. One can also recover the chart variables rationally. Set $\xi=(D_1/D_2)(C_2/C_1)=x/y$ and
+\[
+ h=\frac{A_2 B_3}{A_3 B_2}\frac{\xi-1}{b\xi-a}
+ =\frac{z/y-\xi}{a z/y-c\xi}.
+\]
+Thus $z/y=\xi(hc-1)/(ha-1)$ and $e_3/e_2=(A_2/A_3)(\xi-1)/(z/y-\xi)$. The remaining coordinates follow successively from $C_1,C_2,D_2,A_3,B_3$.
+
+Let $W$ be the sum of the four triples. The affine tangent space at a general Cox point projects to an eight-dimensional subspace $U\subset W$. The four omitted coordinate axes $A_1,B_1,C_3,D_3$ complement $U$, by the determinant above. Consequently evaluation of the four-dimensional annihilator $U^\perp$ on these axes is invertible. This annihilator is precisely the space of tangent hyperplanes vanishing on the boundary coordinates.
+
+To replace the axes by the four blocks of a \emph{single} Cox point, fix a general second plane point $(x',y',z')$, set $r=s=1$ and $(e_1,e_2,e_3)=(\tau^{-1},1,\tau)$. As $\tau\to\infty$, the four projective block directions tend respectively to $A_1,B_1,C_3,D_3$. Indeed the first two blocks have weights proportional to $e_i^{-1}$ and the last two to $e_i$ ($D_i$ has a common extra factor $(e_1e_2e_3)^{-1}$). Invertibility is open, so a general finite $\tau$ gives the required Cox point. This proves nonemptiness of the intrinsic evaluation open for every smooth marking. The existing open-intersection and density argument in the tangent-section proposition gives the descended slice. The individually selected axes need only exist over the splitting field. The lattice, tangent-projection, torsor and descent inputs of the surface theorem are still used.
+
+\newpage
+\section*{2. Uniform bounds on rational partners}
+
+Let $X_t$ be the manuscript's pencil $B=ty^3$ with $t\in\Q^*$, let $J_t$ be its intermediate Jacobian, and put $Y_t=X_t\times\PP^1$. We use the manuscript's five-elliptic-factor decomposition over $\overline\Q$, its potential toric rank formula, and, only to pass from isogenies to first-stabilization statements, its \href{https://doi.org/10.5281/zenodo.22702749}{rational Hodge conservation theorem}. All isogenies and birational comparisons below may be taken over $\C$. For abelian varieties over $\overline\Q$, a complex isogeny descends to $\overline\Q$.
+
+The varying rational elliptic factor $E_1(t)$ has invariant
+\[
+ j_1(t)=-\frac{19683}{t^2(16t^2-27)}.
+\]
+It determines $|t|$ among rational parameters. Indeed, $j_1(t)=j_1(u)$ implies $(t^2-u^2)(16(t^2+u^2)-27)=0$. The second factor cannot vanish since the $3$-adic valuation of a nonzero sum of two rational squares is even, whereas $v_3(27)=3$. Changing the signs of $y$ and of one of the two variables in the binary quadratic term identifies $X_t$ and $X_{-t}$.
+
+\textbf{At most 24 positive rational parameters per geometric isogeny class of $J_t$.} Cancel the fixed factor with $j=0$ on both sides of $J_t\sim J_u$ by uniqueness of the simple-factor multiset up to isogeny. The class of $E_1(u)$ must then be one of those of $E_1(t), E_2(t), E_+(t), E_-(t)$. The last two have conjugate $j$-invariants under $\sqrt3\mapsto-\sqrt3$. If either is geometrically isogenous to a curve with rational $j$, they both belong to that same class. Thus at most three of the remaining classes can contribute distinct classes with rational $j$.
+
+Any one geometric elliptic isogeny class contains at most eight rational $j$-values. In the non-CM case, choose elliptic curves $E,E'/\Q$ with the specified rational $j$-values. Their geometric Hom group has rank one. Galois acts on a generator by a sign, so a quadratic twist of the target makes the isogeny rational. \href{https://doi.org/10.1016/0022-314X(82)90025-7}{Kenku's theorem} bounds the number of $\Q$-isomorphism classes in a rational isogeny class by eight. In the CM case the endomorphism field is fixed by isogeny; the \href{https://alozano.clas.uconn.edu/cmoverq/}{class-number-one list} has at most three rational $j$-values per imaginary quadratic field. Multiplying by three and using injectivity on positive parameters proves the bound.
+
+For $t=a/b$ in lowest terms, if a prime $p\ge5$ divides $a$, the bound improves to \textbf{eight}. At such $p$ the total potential toric rank is one, and $E_1(t)$ is the unique potentially multiplicative elliptic factor. Every isogenous $J_u$ has the same rank there, which the pencil's local formula says occurs exactly when $p$ divides the numerator of $u$. Its unique potentially multiplicative factor is likewise $E_1(u)$. Thus $E_1(t)$ and $E_1(u)$ are geometrically isogenous. Both are non-CM, since their $j$-invariants have a pole at $p$.
+
+\textbf{Density-one rigidity.} For a density-one set of positive rationals $t$ (ordered by $H(a/b)=\max(a,b)$), $J_t\sim J_u$ forces $u=\pm t$ for \emph{every} $u\in\Q^*$. The same statement holds for a density-one set of positive integers. Hence the same uniqueness holds if $Y_t$ and $Y_u$ are birational over $\C$, while each $Y_t\times\PP^1$ is rational over $\Q$. The proof and a concrete instance follow.
+
+\newpage
+\section*{3. One specialization proves the generic isogeny test}
+
+Over the open rational parameter line where $j=j_1(t)$ is finite and avoids $0,1728$, take the elliptic family
+\[
+ E:\ y^2=x^3-3kx-2k,\qquad k=j/(j-1728).
+\]
+It has the required $j$-invariant. Quadratic twisting preserves the existence of a rational cyclic subgroup of any given order. At $t=25$ one obtains $j=-19683/6233125$ and $k=729/398920729$. The following good primes rule out a rational cyclic subgroup of every prime order permitted by \href{https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf}{Mazur's theorem}.
+\[
+\begin{array}{c|r|l}
+q & a_q & \ell\ \text{excluded by }X^2-a_qX+q\pmod\ell\\ \hline
+7 & 2 & 13,17,19,37,43,67,163\\
+11&-5 & 2,3\\
+13& 2 & 5,11\\
+17& 5 & 7
+\end{array}
+\]
+Each indicated polynomial has no root in $\mathbf F_\ell$ and $q\ne\ell$. A rational cyclic subgroup would give a Frobenius-stable line, hence a root. The traces can be reproduced by summing $-\left(\frac{x^3-3kx-2k}{q}\right)$ over $x\in\mathbf F_q$. Since $5\mid25$, the local argument on page 2 isolates $E_1(25)$. A generator of the geometric Hom group of non-CM isogenous elliptic curves has cyclic kernel. A noncyclic kernel contains the full $\ell$-torsion for some prime $\ell$, which would make the generator divisible by $\ell$. The kernel is Galois-stable if both curves are defined over $\Q$, since a generator is stable up to sign. A nontrivial cyclic kernel has a characteristic subgroup of prime order. Thus $E_1(25)$ has no geometric isogeny partner with a different rational $j$, and the only positive parameter is $25$.
+
+For each prime $\ell$ in the table, the cyclic subgroups of order $\ell$ form a finite étale cover of the smooth elliptic-family open in characteristic zero. It has no degree-one component over $\Q$. Such a component would give a section over the normal open and hence a rational cyclic subgroup at $25$. Consequently rational parameters with a rational $\ell$-isogeny lie in a thin set. Mazur's list is finite. \href{https://arxiv.org/abs/1011.6465}{Quantitative Hilbert irreducibility} gives density zero for this exceptional set on integers; the corresponding projective-height statement gives density zero on rational parameters (see also \href{https://arxiv.org/abs/2506.13471}{Buggenhout--Cluckers--Salberger--Santens--Vermeulen on projective thin sets}, or the references therein). Proper closed sets on the parameter line can be discarded. Numerators supported only at $2,3$ contribute $O(H\log^2 H)$ rational parameters of height at most $H$, and $O(\log^2 H)$ positive integers. Outside these exceptions the same reasoning as at $25$ gives $u=\pm t$.
+
+\textbf{Inputs and checks.} The reduction ranks and five factors are in Section 6 of the \href{https://github.com/tavisrudd/cubic-stabilization-irrationality}{sharp stabilization manuscript}. The determinant and inverse in Section 1 were checked symbolically over the rational function field. The four Frobenius traces and all root tests were checked by finite arithmetic. These computations do not verify the imported Hodge theorem or the surface theorem's other geometric inputs.
+\end{document}

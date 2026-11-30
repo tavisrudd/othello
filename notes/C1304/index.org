@@ -1,0 +1,86 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1304
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a research card for the two working arguments in the November 29 cubic stabilization proof note.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a22a63-5bda-7214-9a36-312a84a3fe9c
+:ADDED: [2026-11-29 Sun 19:58]
+:END:
+#+title: C1304 — Verify density-one parameter recovery and the eight-coordinate tangent proof
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22a63-5bda-7214-9a36-31296c54ded6
+:ADDED: [2026-11-29 Sun 19:58]
+:END:
+
+The [[file:proof-notes.tex][November 29 working proofs]] propose two refinements of the
+[[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][cubic stabilization manuscript]]. One asks whether the complex birational
+class of a first stabilization usually recovers its rational parameter up
+to sign. The other gives a candidate uniform proof of the tangent lemma
+used for the second stabilization. The note records symbolic and finite-field
+checks. Both deductions await independent mathematical review.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22a63-5bda-7214-9a36-3128491245d3
+:ADDED: [2026-11-29 Sun 19:58]
+:END:
+
+Keep the review, corrections and replayable checks under this card. Give
+each argument its own verdict. An accepted argument needs a proof with
+explicit hypotheses and an independent check against the manuscript
+statement it strengthens or replaces. If an argument falls short, record
+the first unsupported implication and the strongest conclusion that survives.
+
+* TODO Verify the eight-coordinate tangent slice
+:PROPERTIES:
+:ID: org:01a22a63-5bda-7214-9a36-31272a9df974
+:ADDED: [2026-11-29 Sun 19:58]
+:END:
+
+Start with §1 of the working note and compare it with the manuscript's
+=lem:universal-tangent-cover= and =prop:tangent-section=. The question is
+whether eight Cox coordinates can replace the four-witness Gröbner calculation
+for every smooth marking of a quartic del Pezzo surface.
+
+Recompute the eight-coordinate minor and check why it is generically
+nonzero for each marking. Verify that the four omitted axes complement the
+projected tangent space and that the four block directions of a single Cox
+point approach those axes simultaneously. Then check that openness gives
+the transverse point the proposition needs and that the existing descent
+argument applies over the ground field.
+
+* TODO Prove density-one recovery of the rational pencil parameter
+:PROPERTIES:
+:ID: org:01a22a63-fe9e-7470-af8e-b09fb6ca08af
+:ADDED: [2026-11-29 Sun 19:58]
+:END:
+
+Write Y_t = X_t × ℙ¹ for the manuscript's pencil and J_t for the
+intermediate Jacobian of X_t. The target is that for density-one many
+positive rationals t, complex birationality of Y_t and Y_u forces u = ±t
+for every nonzero rational u. For t = a/b in lowest terms with a,b > 0,
+use height max(a,b). Prove the corresponding natural-density statement
+for positive integers. The comparison parameter u is unrestricted in
+both statements. The sign occurs because X_t and X_{−t} are isomorphic.
+The manuscript gives rationality of X_t × ℙ² over ℚ.
+
+Check §§2–3 against =thm:separated-pencil= and =prop:pencil-local-rank=.
+Verify that the distinguished elliptic j-invariant recovers |t| and that a
+prime ≥ 5 dividing the numerator isolates its isogeny class. Replay the
+Frobenius tests at 7, 11, 13 and 17 for t = 25. Check the passage from
+that specialization to thin exceptional sets, including density estimates
+for each ordering. Identify exactly where Hodge conservation gives the
+birational conclusion from the isogeny statement.
+
+Assess the companion bound separately. The proposed maximum is 24 positive
+rational parameters in any geometric isogeny class of J_t. Check the
+count of possible elliptic factors and the rational j-values in each
+class, including the complex multiplication case.
