@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1305
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   The requested comparison with recent work connected the marked Fermat pencil with Fassina’s November derivative theorem and produced a candidate Griffiths-group construction.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-11-29 Sun 22:55]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-11-29 Sun 23:29]
+  Note: Compared earlier elliptic cycles and derived working rank bounds for the projected Fano class. C1306 tracks independent review.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -25,12 +29,14 @@
 :ADDED: [2026-11-29 Sun 22:52]
 :END:
 
-The [[file:report--fifth-symmetric-power.org][working proof and exact projection check]] combine the August marked
-Fermat model of the nonstandard alternating-group pencil with Fassina’s
-November derivative formula. They produce a candidate geometric source
-of Griffiths classes on elliptic fifth powers. The paper comparison now includes the vanishing for the analogous
-surface in a genus-five curve Jacobian. A cold referee accepted the
-very-general theorem with minor revisions and replayed the certificate.
+The [[file:report--fifth-symmetric-power.org][projected Fano surface]] gives a nonzero cycle class on a very general
+elliptic fifth power. A cold referee checked the projection and replayed
+the certificate. The [[file:report--cycle-comparisons.org][literature comparison]] identifies Schoen's elliptic
+cube and the general isogeny argument of Nori and Keast–Kerr.
+The [[file:report--hecke-and-specialization.org][subsequent working proofs]] give infinite rank for transcendental
+elliptic invariants, cofinite geometric rank bounds at bounded algebraic
+degree, and complex Abel–Jacobi rank bounds for density-one sets of
+positive integer invariants. These extensions await independent review.
 
 * Scope and gate
 :PROPERTIES:
@@ -63,10 +69,18 @@ elliptic curve. Record the strongest surviving statement and any required
 repairs. Identify the closest prior construction in the symmetric fifth
 summand. A single arithmetic specialization is a separate research target.
 
-* TODO Compare cycles on elliptic self-products
+* DONE Compare cycles on elliptic self-products
 :PROPERTIES:
 :ID: org:01a22b08-6cef-7511-9205-5b5a3d593e2f
 :ADDED: [2026-11-29 Sun 22:58]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-29 Sun 23:04] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-29 Sun 23:28] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Read the prior constructions on elliptic self-products with attention to

@@ -1,0 +1,341 @@
+#+title: Isogenies and arithmetic specialization of the projected Fano cycle
+#+date: 2026-11-29
+
+* Working conclusions
+:PROPERTIES:
+:ID: org:01a22b23-adb7-77f6-b2df-11275dea0163
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Let \(P\) be the rational correspondence on \(E^5\) which takes degree
+one on every elliptic factor and then alternates the five factors. It
+cuts out \(\operatorname{Sym}^5 H^1(E)\) in degree five. Starting with
+the [[file:report--fifth-symmetric-power.org][projected Fano normal function]], the following arguments give:
+
+1. For a very general complex elliptic curve, isogenies and conjugate
+   branches of the Fano construction give infinitely many independent
+   complex Abel–Jacobi images in this summand.
+2. For every transcendental complex \(j(E)\), the rational vector space
+   \(P\operatorname{Griff}^3(E^5)_{\mathbb Q}\) has countably infinite
+   dimension. Conjugation over \(\overline{\mathbb Q}\) transports the
+   algebraic-equivalence statement.
+3. Fix positive integers \(r,D\). Except at finitely many non-CM
+   algebraic \(j\) of degree at most \(D\), the same geometric rational
+   Griffiths group has dimension at least \(r\). For each such \(j\) the
+   witnesses can be defined over a finite extension of \(\mathbb Q(j)\)
+   of degree bounded in terms of the chosen finite family of witnesses.
+   The arithmetic detector is the rational étale Abel–Jacobi class.
+4. For each fixed positive integer \(r\), the positive integers \(j\) for
+   which \(r\) such cycles have independent /complex/ Abel–Jacobi images
+   have natural density one. Algebraic parameters with this property
+   are also analytically dense in the complex parameter curve and can
+   be chosen with bounded degree for each fixed \(r\).
+
+Both arithmetic assertions for rank one follow directly from the single
+Fano cycle. Higher ranks also use the independence of the isogeny
+transports. The complex density-one assertion uses Hodge genericity and
+is independent of the étale specialization theorem.
+
+These are subsequent working deductions. The earlier cold read covered
+the single Fano class. The [[file:report--cycle-comparisons.org][source comparison]] identifies the antecedents
+of the isogeny method and the specialization theorem.
+
+* A modular curve forces ramification
+:PROPERTIES:
+:ID: org:01a22b23-adb7-77f6-b2df-112682da508d
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Work over \(k=\overline{\mathbb Q}\subset\mathbb C\). Choose a connected
+fine modular curve \(Y=Y(N)\), for instance \(N=3\), with a universal
+elliptic curve. Put \(U=R^1\pi_*\mathbb Q\) and
+\(V=\operatorname{Sym}^5 U(3)\), of weight minus one. Give the pencil
+level structure after a finite base change. All needed families,
+isogenies, lines and cycle projectors spread over curves over a number
+field. The marked pencil and group action are algebraic over a number
+field, matrix units give the elliptic factor up to isogeny, and a
+geometric line on the generic cubic has a finite field of definition.
+The elliptic moduli map is dominant. Thus one obtains an algebraic
+cycle over a dense open of a finite cover of \(Y\).
+
+On any such curve the image of geometric monodromy on \(U\) is
+Zariski dense in \(\mathrm{SL}_2\). After removing branch values, the
+fundamental group maps onto a finite-index subgroup of that of \(Y\).
+Hence \(H^0(V)=0\), also after any further finite cover or removal of
+points. For an admissible normal function the kernel of its rational
+topological invariant in \(H^1(B,V)\) comes from the fixed part. One way
+to see this is to take global flat sections of its extension of
+variations. If the rational local system splits, the fixed part of the
+extension maps isomorphically onto \(\mathbb Q(0)\) in mixed Hodge
+structures and splits the variation. Consequently our nonzero normal
+function gives a nonzero rational Hodge class \(\alpha\) of type
+\((0,0)\) in \(H^1(B,V)\). This is a statement about the varying
+family. [[https://www.math.ens.psl.eu/~charles/rnp184v1.pdf][Charles, §3.3]] gives the topological invariant and its comparison with the
+geometric étale class.
+
+Suppose \(B\to Y\) is finite étale on the entire modular curve.
+Compactify and write \(D\) for its cusps and \(L\) for the Hodge line.
+The logarithmic Kodaira–Spencer isomorphism
+\(L^2\simeq\Omega^1_{\bar B}(\log D)\) pulls back from \(Y\).
+Ramification at cusps is allowed, since the map of log differentials
+is invertible there in characteristic zero. The unipotent canonical
+extension also pulls back. The degree-three Hodge graded piece of the
+logarithmic de Rham complex for \(\operatorname{Sym}^5 U\) is
+\[
+       L\ \xrightarrow{\,3\,\mathrm{KS}\,} L^{-1}\otimes\Omega^1_{\bar B}(\log D).
+\]
+It is an isomorphism because the middle symmetric tensor has three factors
+in the upper Hodge line. Its hypercohomology vanishes. In particular
+there is no rational \((3,3)\) class in degree one. Equivalently the pure
+weight-six part is the parabolic cohomology of Hodge types \((6,0)\)
+and \((0,6)\), the Eichler–Shimura calculation for arbitrary finite-index
+subgroups. [[https://www.numdam.org/item/AST_1983__101-102__365_0.pdf][Zucker, §2 and the reference to HTDC §12]].
+Removing any finite set of extra smooth points gives a quotient in
+the sum of the local terms \(V_b(-1)\), pure of weight one after the
+twist already included in \(V\). Thus extra punctures cannot supply a
+weight-zero Hodge class. This step allows cycles originally spread over
+smaller open subsets.
+
+There is a quantitative version for a finite cover with arbitrary
+ramification. Write \(R_{\rm int}=\sum_{b\mapsto Y}(e_b-1)[b]\) on the
+compact covering curve, with \(D\) still the full reduced inverse image
+of the cusps. Logarithmic Riemann–Hurwitz identifies
+\(\Omega^1_{\bar B}(\log D)=L^2(R_{\rm int})\). Thus the same two-term
+complex is \([L\hookrightarrow L(R_{\rm int})]\), with cokernel of
+length \(\deg R_{\rm int}\). Its degree-one hypercohomology has that
+dimension. The filtered de Rham spectral sequence bounds the dimension
+of the middle Hodge graded piece by this number. Independent rational
+weight-zero Hodge classes remain independent there after scalar
+extension, since a pure sub-Hodge structure of type \((0,0)\) injects
+strictly. On puncturing further, weight-zero classes lift uniquely by
+the residue calculation and strictness. Consequently a single finite
+cover carrying \(r\) independent topological invariants in our summand
+satisfies \(\sum_{b\mapsto Y}(e_b-1)\ge r\).
+
+In particular the trace of \(\alpha\) down to any such unramified cover
+on which one takes a trace is zero. More precisely its own field of
+definition as a rational Betti class must ramify somewhere over the
+interior of \(Y\). To justify the latter formulation, take the direct
+limit of the rational cohomology groups over finite covers and dense
+opens, with pullback as transition. Pullback is injective by trace for
+covers and by localization for deleting points. The absolute Galois
+group of \(k(Y)\) acts through change of branches. Each element is
+defined over a finite extension. If a Hodge class in the limit is
+fixed by the group of a finite extension \(L_0\), use a common finite
+Galois cover on which it is defined, delete the branch points and
+descend by normalized trace to an open in the curve with field \(L_0\).
+Trace preserves Hodge classes. If \(L_0\) were unramified on the interior,
+the previous vanishing would apply. Ramification concerns descent of the
+class. A singular fibre of some chosen model by itself proves nothing
+about this descent.
+
+* Moving the ramification gives independent classes
+:PROPERTIES:
+:ID: org:01a22b23-adb7-77f6-b2df-1125635a6559
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Let \(M\) be the rational span in that limit of all Galois conjugates
+and all iterated individual cyclic-isogeny transports of \(\alpha\).
+Use the finite étale Hecke correspondences on \(Y\) with degree prime
+to \(N\) and congruent to one modulo \(N\), so that quotienting
+transports the symplectic level structure. Include every choice of
+branch. Along a correspondence \(Y\xleftarrow{p} C\xrightarrow{q}Y\),
+the universal isogeny identifies the two pulled-back rational systems
+and their cycle components. This construction keeps the individual
+branches before any sum over isogenies.
+
+If \(M\) had finite dimension, defining a basis over a common finite
+extension would give a finite Galois action on \(M\). The fixed field of
+its kernel has a finite set \(R\) of interior branch points.
+It is nonempty by the preceding descent argument. Take \(x\in R\)
+and an inertia element moving \(v\in M\). For any point \(y\in C\)
+above \(x\) under \(q\), inertia on \(C\) identifies with inertia at
+\(x\), since \(q\) is étale there and residue fields are algebraically
+closed. Under the isogeny the transported class is still moved by
+inertia at \(y\); on the \(p\)-side it is a branch belonging to \(M\).
+Since \(p\) is also étale, \(p(y)\in R\). The same reasoning allows the
+reverse correspondence (or use dual isogenies). Thus \(R\) must contain
+an entire isogeny orbit. That orbit is infinite already on the ordinary
+\(j\)-line: for a period \(\tau\) the lattices of periods \(n\tau\),
+\(n\equiv1\pmod N\), are cyclically isogenous and
+\(\lvert j(n\tau)\rvert\to\infty\). This contradicts finiteness of \(R\).
+
+Nori's isogeny method and its application to elliptic self-products
+precede this argument. [[https://doi.org/10.4310/AJM.2000.v4.n4.a15][Schoen, Theorem 0.1 and §1]] uses modular
+correspondences on an elliptic cube. [[https://arxiv.org/abs/1503.08355][Keast–Kerr, introduction]] give the
+general finite-pullback principle for Griffiths groups. Compare also
+[[https://arxiv.org/abs/1806.09195][Diaz, §4]], which applies it to cycles modulo a prime. Here it is applied
+to rational Hodge classes in cohomology of parameter curves. Each
+transport is realized by a conjugate or an isogeny pullback of an
+algebraic cycle, since the starting class has that property.
+
+Choose countably many independent such invariants. For a finite list,
+work on one common finite cover. Every nonzero rational combination gives
+a normal function with nonzero topological class. After clearing its
+denominators, its fixed multiple can vanish on only a proper algebraic
+subset of the curve, by the [[https://arxiv.org/abs/0910.0628][normal-function zero-locus theorem]].
+Project these finite sets to the \(j\)-line for all rational combinations,
+multiples and finite lists, and exclude the branch and omitted points of
+the corresponding models as necessary. Only countably many values are
+lost. At a remaining \(j\) the list of any prescribed length has independent
+Abel–Jacobi images on the same elliptic fifth power. Non-CM Hodge level
+five kills the projected Abel–Jacobi image of algebraic equivalences,
+as in the original proof.
+
+Algebraic equivalence and the rational correspondences defining the
+summand are preserved under conjugation over \(\overline{\mathbb Q}\).
+Choose a very general transcendental \(j_0\) above and carry it to any
+other transcendental \(j\) by a field automorphism. This proves the
+infinite-rank Griffiths assertion there. For the matching upper bound,
+there are countably many Chow varieties, each with finitely many
+connected components. Their cycles generate a countable group modulo
+algebraic equivalence. This bounds the dimension over \(\mathbb Q\) by
+countable infinity.
+
+* Bounded-degree arithmetic fibres
+:PROPERTIES:
+:ID: org:01a22b23-adb7-77f6-b2df-11242ac0128e
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Fix \(r\) independent rational Betti classes from the construction and
+a prime \(\ell\). Put all families, isogenies and the \(r\) cycles on one
+smooth geometrically connected curve \(B\) over a number field \(K\)
+after enlarging constants. This is possible for a finite list because
+the original construction and the Hecke correspondences are algebraic
+over \(\overline{\mathbb Q}\); conjugates correspond to branches of finite
+covers over that field. Shrink to make the map to an open of the
+\(j\)-line finite of some degree \(h\). Restriction to this common open
+preserves independence.
+
+The comparison of the topological invariant of a cycle with its
+geometric étale Abel–Jacobi extension is functorial for rational
+correspondences ([[https://www.math.ens.psl.eu/~charles/rnp184v1.pdf][Charles, Proposition 15]]). Thus the \(r\) geometric étale
+classes are \(\mathbb Q_\ell\)-independent by tensoring Betti cohomology
+and applying comparison. They are the geometric restrictions of the
+arithmetic classes of the spread cycles. The generic arithmetic classes
+are independent as well because inflation in degree one along the surjection
+from the function-field Galois group to the fundamental group is injective.
+
+Apply [[https://webusers.imj-prg.fr/~anna.cadoret/Specialisation.pdf][Cadoret, Corollary 4.4 (4.4.2)]] to the smooth projective family
+\(E_B^5\to B\) in codimension three. Its target uses degree-five
+cohomology modulo the Lie invariants of the geometric monodromy.
+Our summand has no such invariant, since \(\operatorname{Sym}^5\) is a
+nontrivial irreducible representation of \(\mathrm{SL}_2\). In fact all
+of degree five on this fifth power has no geometric invariants because the
+central element \(-I\) acts as minus one. Consequently the map to
+Cadoret's modified first Abel–Jacobi graded piece loses none of our
+classes. For every fixed degree bound \(d\), specialization is injective
+outside a finite set of closed points of degree at most \(d\) over \(K\).
+In particular it preserves rational linear independence of these cycles'
+étale images. This inference uses the first Abel–Jacobi graded piece,
+and makes no assumption of injectivity of Abel–Jacobi on the whole Chow
+group.
+
+Here is the extra check needed for a *geometric Griffiths group*.
+Suppose a rational combination of these projected cycles on a non-CM
+fibre were algebraically trivial over \(\overline{\mathbb Q}\).
+Over a finite extension one may express it, after clearing denominators,
+as a sum of correspondences applied to differences of points on smooth
+projective curves. Apply \(P\) again, using its idempotence. For each
+correspondence, its map from \(H^1(C)(-2)\) to
+\(\operatorname{Sym}^5 H^1(E)\) vanishes by the Hodge-level argument.
+Comparison kills the same map on étale cohomology. By functoriality,
+the projected images of the étale Kummer classes of the point differences
+then vanish. Restriction to any finite extension is injective on rational
+Galois cohomology by corestriction. This contradicts the specialized
+independence. Equivalence over \(\mathbb C\) gives the same conclusion by
+spreading the finite algebraic-equivalence data and choosing a closed
+point over \(\overline{\mathbb Q}\).
+
+Any algebraic \(j\) of absolute degree at most \(D\) in the open has
+a lift to \(B\) of degree at most \(hD\) over \(K\). Take \(d=hD\)
+and discard the projections of the finite exceptional set and the
+finitely many omitted values. The same lift has field degree at most
+\(h[K:\mathbb Q]\) over \(\mathbb Q(j)\). An isomorphism with a
+prescribed model of the non-CM curve may cost a quadratic extension.
+This proves the third conclusion. For rational \(j\), it gives
+arbitrarily large prescribed lower bounds on the rank away from a finite
+set depending on the bound. It supplies neither an effective list of
+exceptions nor a computed complex regulator at an algebraic point.
+
+* Complex Abel–Jacobi independence at algebraic parameters
+:PROPERTIES:
+:ID: org:01a22b23-adb7-77f6-b2df-11231eb5937a
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Fix the same \(r\) cycles on a single curve \(B/K\), and shrink so that
+\(e:B\to U_j\) is finite étale over an open of the actual \(j\)-line.
+Each cycle defines a geometric mixed Hodge extension of \(\mathbb Q(0)\)
+by \(V\). To see the required field of definition, take the complement
+of the supports in the family of elliptic fifth powers. In the
+localization sequence for its fifth cohomology twisted by three, pull
+back along the cycle's rational class in degree-six cohomology with
+supports. Its image in the ordinary degree-six cohomology is zero.
+The resulting extension by degree-five cohomology is the cycle's
+Abel–Jacobi extension. The support has codimension three, so the
+degree-five term with supports vanishes. Apply the rational projector
+to the kernel. These constructions, the supports and their classes are
+defined over \(K\) after shrinking and enlarging constants. After
+clearing denominators they give a lattice and a filtered algebraic
+connection over \(K\). In particular the projected extensions are
+\(K\)-geometric in the sense of [[https://arxiv.org/html/2606.08882v3][Baldi–Binyamini–Urbanik, Definition 6.3 and §6.1.2]].
+
+Let \(T\) be the direct sum of these extensions on \(B\), recording
+the canonical identifications of their kernels with \(V\). For every
+nonzero rational coefficient vector \(a\), taking the Baer combination
+of the extensions is a subquotient construction on \(T\). Pull back
+over the diagonal copy of \(\mathbb Q(0)\), then push out along
+\(V^r\xrightarrow{a}V\). A rational splitting is equivalent to a Hodge
+vector lifting the generator of its quotient. At a very general point
+all such combinations are nonsplit, as proved above. A Hodge-generic
+point for \(T\) has the same Mumford–Tate group and hence the same
+invariant-vector spaces in every such subquotient, under local flat
+identification. A splitting for any nonzero rational \(a\) would
+therefore persist at a very general point. This proves simultaneous
+independence modulo torsion of all \(r\) complex Abel–Jacobi images at
+every Hodge-generic point for \(T\).
+
+Theorem 6.4 of [[https://arxiv.org/html/2606.08882v3][Baldi–Binyamini–Urbanik, version 3 of November 22, 2026]]
+gives analytic density of such algebraic points of some bounded degree.
+For the integral assertion apply their Theorem 6.6 to the geometric
+finite étale direct image \(e_*T\) on \(U_j\), with affine coordinate
+\(j\) itself. On a finite Galois cover labeling the sheets this direct
+image is the direct sum of the branch variations. Hodge genericity
+for that sum implies it for each summand by projection of the
+Mumford–Tate group. This is also the finite-pushforward reduction
+in their proof of Theorem 6.4. Thus for a set of positive integers
+\(j\) of natural density one, the \(r\) classes have independent
+complex Abel–Jacobi images. Here the cycles may be defined over a
+finite extension of \(\mathbb Q(j)\). Corollary 6.7 supplies effective
+finite lists with a prescribed lower fraction of successes once one
+has explicit equations for the mixed filtered connection. None have
+been computed for the projected Fano family.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22b23-adb7-77f6-b2df-1122733e1c9d
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+- The nonzero Fermat derivative supplies a seed. The step that forces
+  infinitely many independent classes is the incompatibility of a
+  finite branch set with isogeny transport.
+- Ramification is necessary over the smooth modular curve even when
+  one allows arbitrary extra punctures or noncongruence covers. A
+  single smooth cubic witness for the derivative need not be a branch
+  point of the class. Locating an actual branch and writing its inertia
+  action down would make the construction more explicit.
+- Bounded-degree specialization controls each finite list. Its exception
+  set depends on the list. No fixed algebraic \(j\) has been proved by
+  this argument to carry infinitely many independent classes. A density-one
+  assertion for each fixed rank still allows each integer to have finite
+  rank. Nor has a named algebraic \(j\) been certified for the Fano regulator.
+- A fresh referee should check descent in the direct limit, the
+  two pullbacks of inertia on the Hecke correspondence, and passage from
+  the specialized étale invariant to geometric algebraic equivalence.
+  The complex density-one assertion also requires that a rational
+  relation gives an extra invariant in the joint mixed Hodge structure.
+  [[file:../C1306/index.org][C1306]] owns these checks.

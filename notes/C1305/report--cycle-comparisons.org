@@ -1,0 +1,123 @@
+#+title: Elliptic self-products and the projected Fano surface
+#+date: 2026-11-29
+
+* What the comparison establishes
+:PROPERTIES:
+:ID: org:01a22b23-adab-7609-836a-1a0b255363f4
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Schoen's elliptic cube is the closest construction located in this
+comparison. It already uses the orbit of a cycle under elliptic isogenies.
+Keast and Kerr explicitly describe how a geometric normal function on a
+finite pullback of a locally symmetric family can give an infinitely
+generated Griffiths group. The particular geometric input here is a
+Fano surface whose Abel–Jacobi image survives projection onto the fifth
+symmetric power. The [[file:report--fifth-symmetric-power.org][exact projection]] and the
+[[file:report--hecke-and-specialization.org][geometric and arithmetic consequences]] give the details. No field-wide
+priority verdict was reached. Zero sources were reread from start to
+finish for this comparison. The load-bearing passages were read in the
+original papers at the depths recorded below.
+
+For a non-CM elliptic curve, taking a symmetric-cube Abel–Jacobi class
+and multiplying the cycle by a divisor on two extra factors cannot
+recover this fifth-power construction. The resulting map on rational
+Hodge structures would be an SL₂-equivariant map from the symmetric
+cube with a Tate twist into the irreducible symmetric fifth power.
+Those representations have different highest weights. The same applies
+after any algebraic correspondence on the target. This calculation
+explains why changing the codimension in the earlier construction by
+multiplication with a divisor misses the Fano projection.
+
+* Primary sources and scope
+:PROPERTIES:
+:ID: org:01a22b23-adab-7609-836a-1a0a3389bd2c
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+- [[https://diposit.ub.edu/server/api/core/bitstreams/ceb4417f-5945-4b0f-87b8-60425194b508/content][Collino–Naranjo–Pirola, The Fano normal function]]. Partial, institutional
+  manuscript, §5, especially Remark 5.14 and Proposition 5.17. Their
+  primitive Fano normal function is non-torsion on the general cubic
+  locus. The analogous surface difference for a genus-five curve
+  Jacobian has vanishing primitive fifth Abel–Jacobi image.
+- [[https://arxiv.org/html/2304.03214v2][Hartlieb, preprint v2]]. Partial, Proposition 5.7 and Remark 5.8.
+  Identifies the nonstandard alternating-group pencil and its period
+  locus. [[https://arxiv.org/html/2611.12276v1][Fassina, preprint v1, November 9, 2026]]. Partial, §§4.6 and 5,
+  Theorems 4.7 and 5.2. Computes the equivariant derivative at Fermat
+  and proves maximal rank. Our calculation restricts to the invariant
+  tangent and projects to a particular elliptic summand.
+- [[https://pure.rug.nl/ws/portalfiles/portal/3224171/1997JReineAngewMathBuhler.pdf][Buhler–Schoen–Top, 1997 journal version]]. Abstract/metadata only,
+  Groningen copy. Studies one-cycles on elliptic cubes over the
+  rationals and compares rank bounds with numerical orders of vanishing.
+  [[https://doi.org/10.4310/AJM.2000.v4.n4.a15][Schoen, 2000 journal version]]. Partial, §§0–1, Theorems 0.1 and 1.2,
+  and statement of Proposition 3.1 via the publisher's PDF viewer.
+  His genus-three Ceresa cycle on the elliptic cube has an infinite
+  modular orbit modulo certain primes when the elliptic invariant is
+  transcendental. Both PDFs could be consulted online. Direct downloads
+  for the shared cache returned HTTP 403.
+- [[https://arxiv.org/abs/1503.08355][Keast–Kerr, preprint]]. Partial, introduction and §§2.1, 3.
+  They state the finite-pullback principle explicitly and treat a
+  Prym example on Weil abelian sixfolds. [[https://arxiv.org/abs/1806.09195][Diaz, preprint]], partial,
+  §4, especially Definition 4.1 and the proofs using the absolute branch
+  locus, and the setup of §5. Gives a branch-locus argument for cycles
+  modulo a prime and an application to independently varying elliptic
+  factors. Nori's 1989 paper is secondary only here, through Schoen
+  §1 and Keast–Kerr's introduction, both partial.
+- [[https://arxiv.org/abs/2107.06731][Lilienfeldt, arXiv abstract]]. Abstract/metadata only. The spaces
+  in the cited result are Kuga–Sato varieties and their products with
+  powers of a CM elliptic curve. An individual non-CM elliptic fifth
+  power is a different target.
+- [[https://www.numdam.org/item/AST_1983__101-102__365_0.pdf][Zucker, Astérisque survey]], partial, §2 and its pointer to §12 of
+  the original Hodge-theory paper. The modular calculation supplies the
+  Hodge types of parabolic cohomology. [[https://arxiv.org/abs/0910.0628][Brosnan–Pearlstein, arXiv]],
+  abstract/metadata only. Algebraicity of the zero locus of an
+  admissible normal function applies once per integral multiple.
+- [[https://www.math.ens.psl.eu/~charles/rnp184v1.pdf][Charles, IMRN version]]. Partial, §§3.3–3.4, especially Propositions
+  13 and 15 and the fixed-part argument. Compares the geometric Betti
+  and étale cycle extensions. [[https://webusers.imj-prg.fr/~anna.cadoret/Specialisation.pdf][Cadoret, specialization survey]],
+  partial, §§4.3–4.4, especially Corollary 4.4 (4.4.2). Gives
+  injectivity on the modified first Abel–Jacobi graded piece on a curve
+  away from a finite exceptional set at each fixed degree bound.
+- [[https://arxiv.org/html/2606.08882v3][Baldi–Binyamini–Urbanik, preprint v3, November 22, 2026]]. Partial,
+  §§1.2, 6.1 and 6.2, especially Theorems 6.4 and 6.6, the finite
+  pushforward reduction, and Corollary 6.7. Their density-one theorem
+  for integral parameters applies to geometric mixed variations.
+  Applying it to the extensions of a finite set of cycles preserves
+  complex Abel–Jacobi independence on a density-one set of integer
+  elliptic invariants.
+
+* Search and access record
+:PROPERTIES:
+:ID: org:01a22b23-adab-7609-836a-1a092be00333
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+The following four initial web queries returned respectively 12, 7, 21
+and 20 title/URL entries before cross-query deduplication. Subsequent
+targeted queries on Schoen's triple product and on algebraic
+Hodge-generic points led to the two direct comparisons above.
+
+#+begin_example
+"symmetric fifth power" "algebraic cycles" elliptic curve L-function Schoen self-product Abel Jacobi
+"Griffiths group" "fifth power" elliptic curve Fano surface intermediate Jacobian
+Nori isogeny ramification algebraic cycles elliptic self-products Griffiths group fifth symmetric power normal functions spectral sequence
+Abel–Jacobi Fano cycle fifth symmetric power nonstandard A5 pencil elliptic self-product cubic threefold
+Griffiths group powers of elliptic curve symmetric powers Schoen Gordon Lewis Hodge conjecture codimension three fifth power elliptic self product Sym5 cycles elliptic curve infinite dimension
+Algebraic Hodge Generic Points are Dense Baldi Urbanik mixed Hodge structures normal functions Abel Jacobi weakly absolute applications algebraic points 2026 theorem mixed period maps
+#+end_example
+
+The comparison establishes positive antecedents and theorem hypotheses.
+MathSciNet and exhaustive forward-citation graphs were outside this
+search. A literature priority assessment of the precise symmetric-fifth
+statement remains open.
+
+| Shared cache key | SHA-256 of PDF |
+|------------------+----------------|
+| 10.1016/j.matpur.2012.01.006 | f54c8aa55ee4ef83200b05333295fd1692465cf672755278c82922aa57698452 |
+| arXiv:2304.03214 | 3e6e55c0277b44fadbcbea8cd9f1d4501d307caaab6d6fd5314af36c0b49ab01 |
+| arXiv:2611.12276 | 08cafb8f754064e9e7313a3f159c5ca6f2fed6bf082814a8b28b3fd65bdaebb1 |
+| arXiv:1503.08355 | d4a37602d61290f85faa6c777cfe1a0c9526eec6b80414e46f3e60c6a458303a |
+| arXiv:1806.09195 | 69b362d5eaf31038a03b9c5d69ba0a7b8c2f930743ad21c0ab75da2aec65a153 |
+| 10.1093/imrn/rnp184 | 4001c07c5206bfd19527fc8c28f600d4d83c51de236ac3da62778ec35d20a2ff |
+| 10.1090/conm/767/15406 | 6d772d8d4bef171dcb51510f058310b883f1a50f26a0f7794252032afa0e1af9 |
+| arXiv:2606.08882 | 3b5610e9dce96e9331739295afb788fc1719a77d5f98386e8ee4c1a7612af78d |

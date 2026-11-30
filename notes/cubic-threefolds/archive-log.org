@@ -8,6 +8,7 @@
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
 - [2026-11-29 Sun 22:58] [[file:../C1304/index.org][C1304]] — Cofinite rational parameter recovery and a single uniform tangent witness verified. See the two proof reports and the applications report.
+- [2026-11-29 Sun 23:29] [[file:../C1305/index.org][C1305]] — Compared earlier elliptic cycles and derived working rank bounds for the projected Fano class. C1306 tracks independent review.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

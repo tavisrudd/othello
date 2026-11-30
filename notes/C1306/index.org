@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1306
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1305 converted the projected Fano surface into proposed infinite-rank and arithmetic specialization theorems. The earlier cold read covered only the first cycle.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a22b24-400c-7104-b2cd-9dc6e137a7ae
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+#+title: C1306 — Referee the isogeny and arithmetic rank bounds on elliptic fifth powers
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22b24-400c-7104-b2cd-9dc5c8d5fd8d
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+The [[file:../C1305/report--hecke-and-specialization.org][working proof]] develops the consequences of the
+[[file:../C1305/report--fifth-symmetric-power.org][single Fano cycle]]. The [[file:../C1305/report--cycle-comparisons.org][source comparison]] records the independent inputs.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22b24-400c-7104-b2cd-9dc4de89b13d
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Record a fresh mathematical assessment and any repairs in this card.
+Give separate verdicts for the ramification bound, the isogeny orbit,
+bounded-degree geometric rank, and density-one complex Abel–Jacobi rank.
+Track which rank-one statements survive if the orbit argument fails.
+
+* TODO Referee the isogeny and arithmetic rank bounds on elliptic fifth powers
+:PROPERTIES:
+:ID: org:01a22b24-400c-7104-b2cd-9dc3a7ebe858
+:ADDED: [2026-11-29 Sun 23:28]
+:END:
+
+Check the logarithmic Hodge complex, descent of cohomology classes,
+and the inertia groups on both sides of a cyclic isogeny. Verify
+Cadoret's modified graded piece and its consequence modulo geometric
+algebraic equivalence. For the density-one result, verify the geometric
+mixed extension, the Hodge tensor that detects a rational relation, and
+finite pushforward to the actual elliptic invariant line. Cite the exact
+version of each theorem used and record any remaining gaps.

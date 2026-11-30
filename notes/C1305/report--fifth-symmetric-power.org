@@ -219,11 +219,9 @@ these conventions and pin the 4,525-byte input model. Fassina's common scalar is
   fifth Abel–Jacobi component. Their Fano-surface construction supplies a
   source with very different behavior after projection to the elliptic
   fifth symmetric power.
-- Compare the precise cycle and its symmetric-power projection with prior
-  constructions on self-products of elliptic curves. [[https://research.rug.nl/en/publications/cycles-l-functions-and-triple-products-of-elliptic-curves/][Buhler–Schoen–Top]]
-  treat the symmetric cube and provide a concrete comparison. This is a
-  construction with a proof to audit, without a priority determination.
-- The argument has yet to identify a single elliptic curve over a number
-  field for which this projected class is certified non-torsion. A
-  specialization theorem or an independent regulator calculation would
-  make that a substantially stronger arithmetic result.
+- The [[file:report--cycle-comparisons.org][comparison with elliptic self-products]] identifies the antecedent
+  on elliptic cubes and the established isogeny method. Priority of the
+  particular fifth symmetric power construction remains open.
+- The [[file:report--hecke-and-specialization.org][subsequent specialization arguments]] give arithmetic existence
+  results for complex and étale Abel–Jacobi classes. Certifying a
+  specified algebraic parameter remains open.
