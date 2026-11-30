@@ -24,7 +24,9 @@ over \(\mathbf Q\) by the manuscript's upper bound.
 
 This working proof strengthens both density statements of the [[file:proof-notes.tex][original note]].
 It gives a finite exceptional set without identifying its elements. Each
-individual exceptional isogeny class still has at most 24 positive parameters.
+individual exceptional isogeny class has at most 24 positive parameters by
+the argument here. The [[file:report--low-degree-collisions.org][subsequent low-degree calculation]] strengthens
+that bound to nine.
 
 * Recognizing a rational elliptic factor
 :PROPERTIES:
@@ -236,7 +238,8 @@ arguments are deductions above and require a mathematical review.
 - Whether any two distinct positive rational parameters actually have
   geometrically isogenous intermediate Jacobians remains open here. Points
   on the modular pullbacks give candidates. The other elliptic factors
-  can still rule them out. Degree two is the smallest curve to examine.
+  can still rule them out. The [[file:report--low-degree-collisions.org][low-degree calculation]] now excludes
+  degrees two, three and four. Degree five remains open.
 - For height at most \(H\), the number of distinct complex birational
   classes among positive rational parameters differs from the parameter
   count by an eventually constant integer. Beyond the maximum height of

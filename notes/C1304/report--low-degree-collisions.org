@@ -1,0 +1,385 @@
+#+title: Excluding isogeny degrees two, three and four in the rational cubic pencil
+#+date: 2026-11-29
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e10118d8a0d
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+Let \(K=\mathbf Q(\sqrt3)\) and \(E_t:y^2=x^3-243x+1728t^2-1458\).
+Write \(f(t)=j(E_t)\), the distinguished elliptic invariant in the
+[[file:report--cofinite-parameter-recovery.org][cofinite recovery proof]]. For all nonzero rational \(t,u\):
+
+1. No elliptic factor of \(J_u\) is the geometric target of a cyclic
+   degree-two isogeny from \(E_t\). This holds even when \(u=t\).
+2. \(E_t\) has no \(K\)-rational cyclic subgroup of order three.
+   Consequently no geometric cyclic isogeny from \(E_t\) to any elliptic
+   factor of \(J_u\) has degree divisible by three.
+3. There is no degree-four match to any factor of \(J_u\). In addition,
+   no degree divisible by four can match a factor with rational \(j\).
+4. Any geometric isogeny class of intermediate Jacobians contains at
+   most nine positive rational pencil parameters. The bound is three
+   if one of those parameters has a numerator divisible by a prime at
+   least five.
+
+The first statement determines both degree-two correspondences on the
+smooth rational pencil. The second also excludes composite degrees such
+as six and nine. The degree-four argument allows the intermediate curve
+to lie outside the pencil. The smallest surviving cyclic degree is five.
+
+* Rational kernels and the degree-two parameter
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e0f9e2b3655
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+The thirteen rational CM invariants are explicit. Substituting each into
+\(j t^2(16t^2-27)+19683=0\) gives no rational root. This also follows by
+testing \((j-1728)/j=(1-32t^2/27)^2\): among the twelve nonzero rational
+CM invariants only 1728 passes, and \(t^2=27/32\) is impossible over
+\(\mathbf Q\). Thus \(E_t\) is non-CM for every parameter here. See the
+[[https://alozano.clas.uconn.edu/cmoverq/][CM tables]] and the exact polynomial check in [[file:low-degree.py][the verifier]].
+
+For a non-CM source and a fixed target isomorphism class, two isogenies
+of the same degree have the same kernel. After identifying targets their
+elements of the rank-one geometric Hom group differ by a sign. A target
+with rational \(j\) therefore forces a rational kernel, and a target with
+\(j\in K\) forces a \(K\)-stable kernel.
+
+A rational subgroup of order two gives a rational root \(w\) of the
+Weierstrass cubic. Since \(1728t^2=(18-w)(w+9)^2\), all such marked
+sources have
+\[
+ w=18-3r^2,\qquad t=r(9-r^2)/8,\qquad r\in\mathbf Q.
+\]
+Indeed \(r=24t/(w+9)\). The boundary values \(r=0,3,-3\) give \(t=0\).
+Put \(p=r^2(12-r^2)\) and \(h=256(27-p)/p\). The source and quotient
+have invariants \(j=(h+256)^3/h^2,\ j'=(h+16)^3/h\). For example,
+translating the root to zero gives coefficients \(a=3w,b=3w^2-243\) in
+\(y^2=x(x^2+ax+b)\). The quotient has coefficients \(-2a,a^2-4b\),
+which directly gives the displayed \(j'\). The dual parameter is \(4096/h\).
+At a smooth rational parameter all these denominators are nonzero.
+
+* The target with invariant \(g(u)\)
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e0ed7c846d3
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+The second rational invariant is \(g(u)=-(1728u/(16u^2-27))^2\);
+\(-3(g(u)-1728)\) is also a square, namely
+\([72(16u^2+27)/(16u^2-27)]^2\). Since
+\(j'-1728=(h+64)(h-8)^2/h\), a match implies that \(-3h(h+64)\)
+is a square. The case \(h=8\) has \(j'=1728\) and cannot give \(g(u)\).
+Substitution gives
+\[
+ -3h(h+64)=[384(r^2-6)/p]^2(p-27).
+\]
+Thus \(v^2=p-27=-(r^2-3)(r^2-9)\). The point
+\((X,Y)=(-r^2,-rv)\) lies on \(Y^2=X(X+3)(X+9)\).
+This curve has rank zero over \(\mathbf Q\) and its three finite rational
+points have \(X=0,-3,-9\). This forces \(r=0,\pm3\) or \(r^2=3\).
+None gives a nonzero rational pencil parameter.
+
+* Two targets of type \(f\)
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e0d0ce11967
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+Give the dual kernel on \(E_u\) parameter \(s\) and put \(q=s^2(12-s^2)\).
+A rational kernel on the rational model of \(E_u\) follows from the same
+uniqueness argument as on \(E_t\). The equation \(h(r)h(s)=4096\)
+simplifies to
+\[
+ 5pq-144(p+q)+3888=0,\qquad (144-5p)(144-5q)=1296 .
+\]
+Substituting \(p=36-(r^2-6)^2\) and its analogue for \(q\) gives
+\(A^2+B^2=5\), where \(A=6/(r^2-6), B=6/(s^2-6)\).
+It also gives
+\(144-5p=[6(r^2-6)/(s^2-6)]^2\), and symmetrically for \(q\).
+In particular \(v^2=5r^4-60r^2+144\). The point
+\((x,y)=(5r^2,5rv)\) lies on
+\[
+ y^2=x(x^2-60x+720).
+\]
+Pass to \(E:Y^2=X^3-30X-25\) by \(x=4X+20,\ y=8Y\).
+The group is \(E(\mathbf Q)=\mathbf Z G\oplus\langle T\rangle\), where
+\(G=(-1,2)\) and \(T=(-5,0)\) has order two. The analogous construction
+for \(s\) gives a second point \(Q\) on this same rank-one curve.
+For the point \(P\) from \(r\), write
+\[
+ \phi(P)=(16X(P)^2-80X(P)-80)/5=144-5p .
+\]
+The two points satisfy \(\phi(P)\phi(Q)=1296\). This relation makes the
+rank-one height comparison effective.
+
+** An explicit index bound
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e0c1a552ebb
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+Use base-two logarithmic height \(h(a/b)=\log_2\max(|a|,|b|)\) in
+lowest terms and \(h(\infty)=0\). Put
+\(\lambda(P)=\lim_{k\to\infty}4^{-k}h(X(2^kP))\), the canonical
+height for the \(X\)-coordinate. In particular
+\(\lambda(nG+eT)=n^2\lambda(G)\).
+Here are uniform bounds using only the two rational maps involved.
+
+For a base-point-free integral homogeneous pair \(F,G_0\) of degree \(d\)
+with coefficients bounded by \(M\), the lower loss in
+\(h(F/G_0)-d h(X)\) is at most
+\(\log_2(2d(2d-1)!M^{2d-1})\). To see this, multiply the Sylvester
+matrix by its adjugate. This gives identities for the resultant times
+each of the two extreme monomials of degree \(2d-1\). Each right side
+is a sum of at most \(2d\) terms, a cofactor times a degree-\(d-1\)
+monomial times \(F\) or \(G_0\). For a primitive input \((a,b)\),
+\(\gcd(F(a,b),G_0(a,b))\) divides the resultant by the two identities.
+Use the identity for the larger of \(|a|,|b|\) before reducing the output.
+The upper loss is at most \(\log_2((d+1)M)\) by the triangle inequality.
+
+The duplication map has numerator \(X^4+60X^2+200X+900\) and
+denominator \(4(X^3-30X-25)\). Homogenizing to degree four gives
+\(|h(X(2P))-4h(X(P))|<86\). Telescoping gives
+\(|h(X(P))-\lambda(P)|<29\). For \(\phi\), use \(d=2,M=80\), giving
+\(|h(\phi(P))-2h(X(P))|<26\). The numerator or denominator of \(X(8G)\)
+has 154 bits, so \(64\lambda(G)>153-29\) and \(\lambda(G)>1\).
+
+Write \(P=mG+eT,\ Q=nG+e'T\). Since heights of \(\phi(P)\) and \(\phi(Q)\)
+differ by at most \(\log_2(1296)<11\), the triangle inequality gives
+\[
+ 2|m^2-n^2|\lambda(G)<2(26+2\cdot29)+11=179 .
+\]
+For \(|m|\ne|n|\) the larger index in absolute value is at most 45
+because \(k^2-(k-1)^2=2k-1\). If \(|m|=|n|\), the two original
+\(x\)-coordinates agree or have product 720 by translation by \((0,0)\).
+Equality forces \(r^2=s^2\), hence \(2A^2=5\), impossible over
+\(\mathbf Q\). The product would make \((rs)^2=720/25=144/5\), also
+impossible. The \(x=0\) boundary gives \(t=0\).
+
+The exact enumeration of \(0\le n\le45\), with both torsion translates,
+retains points with \((4X+20)/5\) a rational square. Pairing their
+\(\phi\)-values gives exactly the ordered pairs of squares \((0,9),(9,0)\).
+As a second check, for every retained first point the verifier solves
+\((s^2-6)^2=(1296/\phi(P)+36)/5\) directly. Both ordered pairs give
+\(t=u=0\). This exhausts all smooth rational candidates by the index bound.
+
+* The conjugate elliptic factors
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e0b95be60f6
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+For rational \(u\ne0\) the two remaining invariants are distinct conjugates
+in \(K\). Indeed \(6912z/(z+1)^2\) and \(-6912z/(z-1)^2\) could coincide
+only if \(z^2=-1\), where \(z=4u/(3\sqrt3)\) is real and nonzero.
+A degree-two match to one supplies a conjugate pair of distinct kernels
+by uniqueness. The third nonzero 2-torsion point is rational, and the
+other two are exchanged over \(K\). In the marked-root model above the
+quadratic for the remaining roots has discriminant
+\(a^2-4b=27r^2(12-r^2)\). Having splitting field \(K\) would make
+\(12-r^2\) a rational square. This is impossible since a sum of two
+rational squares has even 3-adic valuation and \(v_3(12)=1\).
+The constant factor has \(j=0\) and is CM. This completes degree two.
+
+* Order three over the factor field
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e0a0d074635
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+A cyclic subgroup of order three is defined over \(K\) precisely when
+the common abscissa \(w\) of its two generators lies in \(K\).
+The 3-division polynomial of \(E_t\) is
+\[
+ 3\big[(w-27)(w+9)^3+6912t^2w\big].
+\]
+For \(t\ne0\), \(w=0,-9\) cannot be a root. Set \(z=w/9\),
+\(X=-3z,\ Y=16tz/(z+1)\). The division equation becomes
+\[
+ E_3:\quad Y^2=X(X-3)(X+9).
+\]
+Both \(E_3/\mathbf Q\) and its quadratic twist by 3 have rank zero,
+so \(E_3(K)\) has rank zero by the two eigenspaces for conjugation.
+The split primes 11 and 13 have good reductions of orders 8 and 16.
+Torsion of order prime to the residue characteristic injects under
+reduction. The second prime rules out 11-torsion, so the first bounds
+the full torsion order by eight. The four rational 2-torsion points
+(including the origin) and \((-3,\pm6\sqrt3),(9,\pm18\sqrt3)\)
+exhaust the group. The latter four give \(t^2=27/16\) via
+\(t=Y(z+1)/(16z)\). These are singular pencil values. The finite
+2-torsion abscissas give \(w=0,-9,27\), with the last possible only
+at \(t=0\). Thus even over \(K\) the smooth nonzero pencil has no
+\(K\)-stable line of order three.
+
+Every factor invariant belongs to \(K\). Uniqueness of kernels makes
+a cyclic kernel targeting any such invariant \(K\)-stable, as is its
+unique subgroup of order three whenever the degree is divisible by three.
+
+* Degree four with an unrestricted intermediate elliptic curve
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e092dd6059e
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+If a rational cyclic subgroup of order four doubles to the marked root,
+a generator in the shifted model has rational abscissa \(x\), since its
+only other generator is its negative. The duplication formula gives
+\(0=x(2P)=(x^2-b)^2/(4x(x^2+ax+b))\). Hence \(b=27(r^2-3)(r^2-9)\)
+must be a square. Writing \(v^2=3(r^2-3)(r^2-9)\) gives the rational
+point \((3r^2,3rv)\) on \(Y^2=X(X-9)(X-27)\). This curve has rank zero
+and its finite rational points have \(X=0,9,27\). Only \(r=0,\pm3\)
+are rational possibilities, all with \(t=0\). This excludes rational
+cyclic subgroups of order four, including the characteristic order-four
+subgroup of any larger rational cyclic kernel of degree divisible by four.
+
+For a conjugate target, the first order-two kernel in a \(K\)-stable
+cyclic group of order four must be rational: any nonrational \(K\)-stable
+order-two kernel would have precisely the quadratic 2-division field
+excluded above. Its quotient is therefore a rational middle curve of
+invariant \(J=(h+16)^3/h\). The degree-two quotients of the middle curve
+have three distinct invariants since it is non-CM. One gives the source
+\(F=(h+256)^3/h^2\) by the dual isogeny. A cyclic order-four path cannot
+take that edge back. If its endpoint is \(h_+(u)\), the conjugate path
+has the same rational first step and ends at \(h_-(u)\). Those two
+invariants would have to be the two remaining neighbors.
+
+Write \(\Phi_2(J,Y)/(Y-F)=Y^2+b_1Y+c_1\). The pencil invariants satisfy
+\(h_+h_-=1728(h_++h_-)\), so a match requires \(c_1+1728b_1=0\).
+Exact substitution in the classical modular polynomial gives
+\[
+ c_1+1728b_1=-\frac{(h^2+560h+64)
+ (h^4+544h^3-8976h^2+37120h+64)}{h}.
+\]
+Neither factor has a rational root. The marked first step has rational
+nonzero \(h\), so this eliminates the quadratic targets as well.
+
+* Nine positive parameters per isogeny class
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e0814a3d1fb
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+First fix a geometric elliptic isogeny class containing some \(E_t\)
+and take this rational curve as source. For each \(f(u)\) in the class,
+the primitive geometric isogeny to that invariant has a rational cyclic
+kernel. Quotient first by its odd part, obtaining a rational elliptic
+curve \(V_u\). The remaining map from \(V_u\) to a model with invariant
+\(f(u)\) has degree one or two because the source admits no rational
+cyclic kernel of order four. If two \(V_u\)'s have the same geometric
+invariant, their targets are connected by isogenies of total degree
+one, two or four. The primitive degree is also in that list. Degrees
+two and four have been excluded, and equal invariants give equal positive
+parameters by injectivity of \(f\). Thus \(u\mapsto j(V_u)\) is injective
+on these positive parameters.
+
+Across all the odd kernels on this fixed source, at most one odd prime
+\(\ell\) can occur. Three is excluded. If two different primes at least
+five occurred, their rational subgroups would give a rational cyclic
+subgroup of product order, outside the Mazur–Kenku degree list. See
+[[https://doi.org/10.1112/tlm3.12024][Chiloyan and Lozano-Robledo, Theorem 4.6]]. For the remaining prime, all \(V_u\)'s lie on the same
+path of rational cyclic \(\ell\)-isogenies. Here are the details of the
+path bound, counting geometric invariants so that twists do not duplicate
+vertices.
+
+- At most two distinct lines in the \(\ell\)-torsion can be Galois-stable.
+  Three invariant lines would force every Galois element to act by a
+  scalar, whereas its determinant is the surjective cyclotomic character
+  and includes nonsquares. Twisting these non-CM curves preserves
+  invariant lines.
+- A path of prime isogenies that never takes an immediate dual has
+  cyclic composite. Inductively the preceding cyclic composite maps the
+  original \(\ell\)-torsion to the dual kernel of its last edge. Another
+  outgoing edge leaves this image nonzero, so the new composite cannot
+  kill the full \(\ell\)-torsion. A cycle would yield a nontrivial
+  cyclic endomorphism of a non-CM curve, which is impossible.
+- The degree list forbids a rational cyclic \(\ell^2\)-isogeny for
+  \(\ell\ge7\), and a rational cyclic \(5^3\)-isogeny. The path has at
+  most two vertices for \(\ell\ge7\) and three vertices for \(\ell=5\).
+  If there is no odd prime there is just the original vertex.
+
+This proves a bound of three positive \(u\)'s per *elliptic* class.
+For one class of intermediate Jacobians, cancel the constant factor.
+The two rational factors give at most two elliptic classes, and the
+conjugate pair gives at most one more class containing a rational
+\(j\). Indeed if either is isogenous to a rational curve, its conjugate
+is isogenous to that same curve. Hence at most \(3\cdot3=9\) positive
+parameters occur. When \(p\ge5\) divides a numerator, local rank one
+identifies the same distinguished elliptic class for every partner,
+giving the bound of three. Attainment of either bound is open.
+
+* Recheck of the cofinite proof
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e074a75bf4d
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+The split-prime argument distinguishes the conjugate factors from a rational
+\(j\) because their integrality differs at the two places. The complementary
+case in which both the numerator and \(16a^2-27b^2\) are supported at
+2 and 3 really gives two \(S\)-units summing to one. At the modular point
+with source the Eisenstein maximal order and target the order of conductor
+\(N>1\), each first pullback has four distinct points since the target
+is nonexceptional. The source vanishing orders one or three are coprime
+to four, so the second pullback is connected and has four totally ramified
+places. These checks preserve the genus bound and the finite union over
+rational cyclic degrees. The previous proof remains a working proof
+pending an independent reader.
+
+Degree two now has a second genus calculation. Over the conic
+\(A^2+B^2=5\), the two square roots giving \(r,s\) are
+\(r^2=6(A+1)/A,\ s^2=6(B+1)/B\). Each branches at four geometric points,
+and the two branch sets are disjoint. The same calculation on the mixed
+curve uses the square classes \(p-27,\ 3(144-5p)\) over the \(r\)-line,
+obtained from \(-3(j'-1728)\) and \(-j'\). The two quartics have simple,
+disjoint roots. These square classes recover the mixed parameter because
+the two square roots of \(-g\) and \(-3(g-1728)\) generate its degree-four
+function field. In both cases Riemann–Hurwitz gives \(2g-2=-8+16=8\).
+
+* Evidence and open question
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e06a5cba6de
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+Run the following in =notes/C1304= with SageMath 10.9. The [[file:low-degree.py][verifier]]
+computes rational Mordell–Weil generators in proof mode using mwrank
+with database lookup disabled, checks saturation for \(G\), and verifies
+the rank intervals and torsion orders independently with PARI. It checks
+the map identities symbolically, uses exact rational arithmetic throughout,
+and generates the [[file:low-degree.json][finite certificate]]. The trusted inputs for the
+computer-assisted steps are Sage's proof-mode group algorithms and the
+rational CM list. See the [[https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_rational_field.html][Sage rational elliptic-curve reference]].
+
+#+begin_src sh
+set -o pipefail
+sage -python low-degree.py | cmp - low-degree.json
+sha256sum -c low-degree.sha256
+#+end_src
+
+The verifier has 6,277 bytes and the certificate has 1,729 bytes.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22abb-5fbe-769d-bed9-2e05eea2e1f2
+:ADDED: [2026-11-29 Sun 21:34]
+:END:
+
+- Both genus-five curves have no rational point above smooth rational pencil
+  parameters. In the same-factor case the two maps to a single rank-one
+  elliptic curve make the height bound effective.
+- The order-three obstruction holds over the full quadratic field needed for
+  the conjugate factors because the auxiliary elliptic curve and its twist
+  both have rank zero.
+- Degree four can be excluded even with an unrestricted middle curve.
+  The fixed relation between the two conjugate invariants rules out
+  their occurring as its two forward degree-two neighbors.
+- The bound of nine uses at most three odd-isogeny vertices per elliptic
+  class. Reaching three in one such class would require a complete
+  three-vertex 5-isogeny path after removing the 2-primary steps.
+- Whether two distinct positive rational parameters ever give isogenous
+  intermediate Jacobians remains open. Degree five is now the smallest
+  surviving cyclic degree. On the rational-factor branch its source alone
+  must lift to the normalized pullback of \(X_0(5)\) by \(f\).

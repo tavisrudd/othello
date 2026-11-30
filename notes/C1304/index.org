@@ -27,9 +27,13 @@
 
 The [[file:report--cofinite-parameter-recovery.org][arithmetic proof]] now gives recovery up to sign for all but finitely
 many rational parameters, against every nonzero rational comparison
-parameter. The proof determines an explicit rigid arithmetic progression.
-Identifying the finite set of actual collisions and an independent read of
-the cofinite argument remain open.
+parameter. The [[file:report--low-degree-collisions.org][low-degree proof]] eliminates degrees two, three and four
+for a match from the distinguished elliptic factor to any pencil factor.
+Every geometric isogeny class of intermediate Jacobians now has at most
+nine positive parameters, or three when a numerator has a prime factor
+of at least five. Degree five is the first remaining possibility above degree one.
+The finite set of actual collisions and an independent read of the
+cofinite argument remain open.
 
 The [[file:proof-notes.tex][original November 29 working proofs]] propose two refinements of the
 [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][cubic stabilization manuscript]]. One asks whether the complex birational
@@ -99,11 +103,13 @@ birational conclusion from the isogeny statement.
 The [[file:report--cofinite-parameter-recovery.org][proof report]] establishes the original density targets via Faltings's
 theorem and checks the companion bound. It also computes genus five in
 degree two and gives an independently replayable [[file:isogeny-sieve.json][certificate]] for a whole
-congruence class. Review the factor matching at split primes, geometric
-irreducibility of the two pullbacks and their ramification before accepting
-the stronger statement for the manuscript.
+congruence class. The low-degree report rechecks matching at split primes,
+irreducibility and ramification, and obtains both genus-five calculations
+again from explicit double covers. Both degree-two curves have no points
+above smooth rational pencil parameters. The [[file:low-degree.json][arithmetic certificate]]
+also supports the order-three and order-four exclusions.
 
-Assess the companion bound separately. The proposed maximum is 24 positive
-rational parameters in any geometric isogeny class of J_t. Check the
-count of possible elliptic factors and the rational j-values in each
-class, including the complex multiplication case.
+The low-degree report strengthens the original companion bound of 24 to
+nine using the possible rational cyclic isogeny degrees. Check its
+count of odd isogenies and the geometric factor multiplicities in the
+independent review.

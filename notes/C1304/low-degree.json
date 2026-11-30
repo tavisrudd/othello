@@ -1,0 +1,118 @@
+{
+  "degree_four": {
+    "quadratic_target_rational_h": [],
+    "rational_kernel_group": {
+      "coefficients": [
+        0,
+        -36,
+        0,
+        243,
+        0
+      ],
+      "rank_bounds": [
+        0,
+        0
+      ],
+      "torsion_order": 4
+    }
+  },
+  "degree_three": {
+    "nonzero_recovered_parameter_squared": "27/16",
+    "rank_checks": [
+      {
+        "coefficients": [
+          0,
+          6,
+          0,
+          -27,
+          0
+        ],
+        "rank_bounds": [
+          0,
+          0
+        ],
+        "torsion_order": 4
+      },
+      {
+        "coefficients": [
+          0,
+          18,
+          0,
+          -243,
+          0
+        ],
+        "rank_bounds": [
+          0,
+          0
+        ],
+        "torsion_order": 8
+      }
+    ],
+    "split_prime_point_counts": {
+      "11": 8,
+      "13": 16
+    }
+  },
+  "mixed_factor": {
+    "coefficients": [
+      0,
+      12,
+      0,
+      27,
+      0
+    ],
+    "rank_bounds": [
+      0,
+      0
+    ],
+    "torsion_order": 4
+  },
+  "rational_cm_values_checked": [
+    -262537412640768000,
+    -147197952000,
+    -884736000,
+    -12288000,
+    -884736,
+    -32768,
+    -3375,
+    0,
+    1728,
+    8000,
+    54000,
+    287496,
+    16581375
+  ],
+  "same_factor": {
+    "finite_points_tested_up_to_sign": 91,
+    "generator": [
+      -1,
+      2
+    ],
+    "group": {
+      "coefficients": [
+        0,
+        0,
+        0,
+        -30,
+        -25
+      ],
+      "rank_bounds": [
+        1,
+        1
+      ],
+      "torsion_order": 2
+    },
+    "height_8G_bits": 154,
+    "largest_index": 45,
+    "ordered_squared_parameter_pairs": [
+      [
+        "0",
+        "9"
+      ],
+      [
+        "9",
+        "0"
+      ]
+    ]
+  }
+}
