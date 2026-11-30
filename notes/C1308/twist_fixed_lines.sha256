@@ -1,0 +1,30 @@
+# 12139 bytes  twist_fixed_lines.py
+7ee9d36a0df5047ab7292fd3b2bf83fd73fb92a721766bfca824204e52234fdd  twist_fixed_lines.py
+# 16064 bytes  twist_fixed_lines.json
+2ab33b0d2f1236c65669a006ac459e83f715cbb58ac72e524c57608b44b970e0  twist_fixed_lines.json
+# 4506 bytes  detector_rows.py
+ada76220cc40bf504fc8a7bb3d532cf735437b6a5c12bc060bf67525a57e2383  detector_rows.py
+# 748 bytes  detector_rows.json
+c504f86462617de408abd9d2deedb2ece3b06e9c0d0b99d02670db3baceb8aba  detector_rows.json
+# 6999 bytes  conjugate_pair.py
+0bb62cbf49cd94a440cb74030dfad4892fba436fe3931054d3b6208e9af8f6b4  conjugate_pair.py
+# 5907 bytes  source_orbits.py
+61e4ff92c597392e3246d94e3a881bbf6d1e575c764e865685b527c6ffd47714  source_orbits.py
+# 2307 bytes  twist_target.py
+16f7fa082cab20710e8b03e8c8999cf28141873e6a9bdc41c434a526674f5a5f  twist_target.py
+# 561 bytes  twist_target.json
+b0661d4e7703aa4907506bd0cfbe91823a7e03dfa4536524b650dde6b7acb154  twist_target.json
+# 3889 bytes  reciprocal_pair.py
+163a412a53e94fbff89b6a93cf9f7a8269815333243ed9e9b9687bf63a72dbe9  reciprocal_pair.py
+# 2255 bytes  reciprocal_pair.json
+5e0f53def1e15bdb329bc78e6e292e1dbc1e6bf3327e77de69092936dcf37b97  reciprocal_pair.json
+# 8255 bytes  ../C1307/fixed_lines.py
+b85f05096c5e40bf90a3883d99e14e2006d59179d74a0cbb22395edfece77913  ../C1307/fixed_lines.py
+# 9197 bytes  ../C1307/fano-shadow.py
+4cea412b6b9ada262a633696d5737ccbd9a9a956e566f97fc6d92018de33c298  ../C1307/fano-shadow.py
+# 7434 bytes  ../C1307/elliptic-factor.py
+1385e3f281b1916f24c93cac17878481a409f9986dfbced39c2fa5e8a9badac5  ../C1307/elliptic-factor.py
+# 6569 bytes  ../C1307/frobenius-intersection.py
+bfab1515c3de8bd0a6705aa7fd11bafe8901082401e9124b3e456ae12fd26471  ../C1307/frobenius-intersection.py
+# 2137 bytes  ../C1307/frobenius-intersection.json
+cb2dfbc70b65756ee8f3b5f15f82b1d095ae229431c4b1a37240f17e837ed29f  ../C1307/frobenius-intersection.json

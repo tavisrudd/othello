@@ -1,0 +1,222 @@
+#+title: An order-37 certificate on the minus-nineteen twist and rank two over quadratic fields
+#+date: 2026-11-30
+
+* One rational cycle on the twist, two classes over a quadratic field
+:PROPERTIES:
+:ID: org:01a22d7e-9f72-70a5-ab8f-1ba760a9a098
+:ADDED: [2026-11-30 Mon 10:26]
+:END:
+
+Let \(E:y^2=x^3-189x-999\) be 324c2. The marked cubic at \(t=3/4\)
+gives a cycle defined over \(\mathbb Q\) with nonzero geometric
+Griffiths class on the symmetric-fifth summand of
+\((E^{(-19)})^5\), where \(E^{(-19)}:y^2=x^3-68229x+6852141\).
+Its graph test is zero at 23 modulo 7. At 31 the test gives
+\((12,14)=30(0,5)\), of order 37. We identify the root model at \(s=9\)
+with this short equation by dividing the coordinates by \(12^2,12^3\).
+
+Together with the [[file:../C1307/report--frobenius-intersection.org][order-eleven seed]] this proves a rank lower
+bound of two on the symmetric-fifth summand of \(E^5\), with both cycles
+defined over \(\mathbb Q(\sqrt{-19})\). Conjugation fixes the original
+cycle and negates the transported twist cycle. Their independence follows
+by adding and subtracting the conjugate of a putative rational relation.
+The coefficient primes can differ because the separation takes place in
+the geometric Griffiths group with rational coefficients.
+
+* The two tests on the minus-nineteen twist
+:PROPERTIES:
+:ID: org:01a22d7e-9f72-70a5-ab8f-1ba635baa061
+:ADDED: [2026-11-30 Mon 10:26]
+:END:
+
+The rows below are discrete logarithms of the unbased star-edge sums,
+before the degree-one projectors and signed average. Use the four
+nonidentity representatives in the order specified in the
+[[file:report--marking-and-detector.org][detector calculation]]. The elliptic groups at 23 and 31 are cyclic
+of orders 21 and 37, with generators \((0,2)\) and \((0,5)\)
+on the displayed twist equation. The logarithms in the table are modulo
+the full group order.
+
+| Marking permutation | Lines at 23 | Five logs at 23 | Lines at 31 | Five logs at 31 |
+|---------------------+-------------+-----------------+-------------+-----------------|
+| 013254              |         555 | 3,3,18,18,0     |        1227 | 26,26,22,22,0   |
+| 024153              |         530 | 5,0,0,0,0       |         962 | 26,0,0,0,0      |
+| 045231              |         530 | 11,0,0,0,0      |         962 | 11,0,0,0,0      |
+| 120534              |         588 | 18,18,18,0,0    |         796 | 0,0,0,0,0       |
+
+At 23 the five raw coordinates \((u,v,a,b,w)\) reduce to
+\((3,4,5,4,4)\) modulo 7. The three required classes give
+\(5u+5v+2a+w=49\equiv0\). The other order-five representative
+independently checks \(u+3v+3a+3b=42\equiv0\).
+Two symmetric-fifth eigenlines survive modulo 7 at 23. This graph
+only tests one of them.
+
+At 31 only the graph-detected eigenline survives modulo 37.
+The raw coordinates are \((26,22,26,11,0)\). Restoring the geometric
+fourfold pairing of scale four and the factor two from subtracting the
+inverse surface gives
+\[
+  8(30v+21a+16b+4w)=8(660+546+176)\equiv30\pmod {37}.
+\]
+The cycle and correspondences extend at the tested primes. The
+[[file:report--marking-and-detector.org][relative degree calibration]] gives scale four at \(s=9\).
+The verifier checks smoothness of the marked cubics and compares the
+specialized incidences with the relative chord. The rational twist has
+no rational point of order two, by good reduction at 23 of odd order.
+Thus the constant two-torsion triangle discrepancies vanish as for the
+seed. The [[file:report--certificate-review.org][reviewed arithmetic diagonal]] applies with the same
+five-dimensional root representation. Both 7 and 37 are prime to 60 and
+120, and the pairing on degree two is nonsingular at both primes as
+checked in the detector calculation.
+
+At the good prime 5, \(\det(1-F_5)=10044/125\equiv25\bmod37\)
+on the twisted fifth symmetric power with its Tate normalization.
+The nonzero local image at 31 therefore survives in rational global
+étale cohomology. The twist is geometrically isomorphic to the non-CM
+seed curve. The level-five argument in the review then excludes
+geometric algebraic equivalence to zero. The numerical second
+derivative of the symmetric-fifth \(L\)-function remains a separate
+observation.
+
+* Infinitely many rational elliptic curves over each of a set of quadratic fields
+:PROPERTIES:
+:ID: org:01a22d7e-9f72-70a5-ab8f-1ba5bc848aa0
+:ADDED: [2026-11-30 Mon 10:26]
+:END:
+
+Fix a squarefree integer \(d\) such that 5 splits and 29 and 31 are
+inert in \(L=\mathbb Q(\sqrt d)\). There are infinitely many pairwise
+geometrically non-isogenous elliptic curves defined over \(\mathbb Q\)
+whose symmetric-fifth summands have two independent geometric Griffiths
+classes defined over this same \(L\). One class is rational on the curve,
+and the other is rational on its \(d\)-twist before transport. This
+applies, for example, to \(d=-19\) and \(d=11\).
+
+To construct them, choose an integer \(u\) with
+\(d u^2\equiv-171\bmod 5\cdot29\cdot31\), and put
+\[
+ z=(5d u^2-729)/(d u^2-5),\qquad w=729/z.
+\]
+Such a residue class exists by the Chinese remainder theorem:
+\(-171=-19\cdot3^2\), and \(-19\) is square at 5 and nonsquare at 29
+and 31. Let \(C_z\) and \(B_z\) be the quotient and root elliptic
+curves in the [[file:report--reciprocal-pair.org][reciprocal construction]]. The coefficient identity gives
+\(B_w=C_z^{(\delta)}\) with \(\delta=d(3u/z)^2\). All three primes see
+\(z=9,\ w=81\) in their residue fields. In particular \(d=-19\)
+admits every integer \(u\equiv3\bmod4495\); \(u=3\) gives the named
+example above, up to the indicated rational coordinate scalings.
+
+For any such \(u\), use half the trace of the two markings
+\(s=\pm\sqrt z\), and likewise for \(w\). Here trace means the sum over
+the degree-two marking algebra, including both rational components when
+it splits. This gives actual cycles over \(\mathbb Q\) integral at the
+two coefficient primes. At 29 the two markings for the first source
+split and reduce to \(3,-3\); at 31 those for the second source split
+and reduce to \(9,-9\). Hensel's lemma and good reduction identify the
+local half-traces with the averages of the corresponding finite-field
+cycles. The verifier computes both signs on each fibre: each sign at
+29 gives \((18,16)\) on the seed root, and each sign at 31 gives
+\((12,14)\) on the short twist. The degree-three isogeny to \(C_z\)
+preserves the nonzero 11-primary result at 29. This establishes
+nonvanishing of the two rational half-traces directly at their own primes.
+
+At 5 both elliptic traces are \(-3\), and the determinant above is
+a unit at 11 and 37. The two ordinary reductions of \(C_z\) at 5 and
+29 have Frobenius fields \(\mathbb Q(\sqrt{-11})\) and
+\(\mathbb Q(\sqrt{-107})\). Hence \(C_z\) and its twist are non-CM.
+The same geometric argument and the two opposite characters give
+independence on \(C_z^5\) over \(L\).
+
+For infinitude, fix one admissible residue class of \(u\). The
+nonconstant integral polynomial \(5d u^2-729\) on this progression
+has infinitely many prime divisors. Indeed, given any proposed finite
+set of primes with product \(M\), write the polynomial in the
+progression variable as \(f(n)\), choose \(c=f(n_0)\ne0\), and
+evaluate at \(n_0+c M k\). The integer \(f(n_0+c M k)/c\) is
+\(1\bmod M\) and has unbounded absolute value. A prime \(q\) dividing
+the numerator of \(z\), outside \(2,3,11\), cannot divide its
+denominator because the numerator minus five times the denominator is
+\(-704\). Thus \(j(C_z)=(z+27)(z+243)^3/z^3\) has negative valuation
+at \(q\). A geometric isogeny preserves integrality of \(j\) at each
+prime: factor it into prime-degree isogenies and use the monic integral
+modular equations in both directions. Finitely many geometric isogeny
+classes could supply only finitely many such denominator primes.
+See [[https://math.mit.edu/classes/18.783/2015/LectureNotes21.pdf][Sutherland, the classical modular polynomial]].
+
+* The first row for the rational pair on 176c2
+:PROPERTIES:
+:ID: org:01a22d7e-9f72-70a5-ab8f-1ba460068d11
+:ADDED: [2026-11-30 Mon 10:26]
+:END:
+
+The two rational candidates on 176c2 have graph values
+\((O,(15,6))\) at 23, in the pencil quotient coordinates \(C_{-11}\).
+The nonzero entry has order seven. In particular the second candidate
+is already nonzero in the geometric Griffiths group: 176c2 is non-CM,
+has trace \(-3\) at 5 and hence has \(\det(1-F_5)\equiv1\bmod7\)
+on the twisted fifth symmetric power. For two independent rational
+classes on this named curve it suffices now to detect the first
+candidate modulo seven at a second prime.
+
+Indeed \(u=7,\ z=-11,\ w=729/z\) give \(s=\pm9\) and \(\pm3\)
+respectively over \(\mathbf F_{23}\). Both signs on the first source
+give zero, which stays zero under the isogeny. Both signs on the
+reciprocal source give \(3(0,3)=(17,13)\) on \(y^2=x^3-9x+9\).
+The latter calculation uses raw coordinates \((4,4,2,2,1)\) modulo
+seven for \(s=3\), giving \(5\cdot4+5\cdot4+2\cdot2+1=45\equiv3\).
+The [[file:report--conjugate-places.org][oriented scale]] from short to family is \(-12\). The isomorphism
+from \(B_w\) to \(C_z\) then divides by \(3u/z\) in Weierstrass
+scaling, so the combined scale is \(3\bmod23\) and the point is
+\((15,6)\). Averaging the two equal values verifies the half-trace.
+The planned prime 97 only needs the first column, at \(s=\pm38\).
+
+* Replay and scope of the checks
+:PROPERTIES:
+:ID: org:01a22d7e-9f72-70a5-ab8f-1ba3cf93cf4a
+:ADDED: [2026-11-30 Mon 10:26]
+:END:
+
+From =notes/C1308= with SageMath 10.9 and its bundled NumPy:
+
+#+begin_src sh
+set -o pipefail
+sage -python detector_rows.py | cmp - detector_rows.json
+sage -python twist_fixed_lines.py | cmp - twist_fixed_lines.json
+sha256sum -c twist_fixed_lines.sha256
+#+end_src
+
+The [[file:twist_fixed_lines.py][verifier]] descends the six marked coordinates and enumerates the lines
+of each twisted cubic in reduced echelon charts using the seed enumerator.
+It checks each fixed-locus size against the cohomological point count.
+For each closed orbit it intersects the projected line with \(Q^2=VW\)
+over a quadratic splitting field, with repeated roots counted twice.
+It adds both images using the elliptic group law. Every available edge
+must agree with the reconstructed five star values. An independent
+polynomial-chord evaluation checks an edge wherever its transverse chart
+is available. The Frobenius trace is checked against the permutation of
+the star. This evaluates the whole fixed locus, including higher-degree
+closed points. The [[file:twist_fixed_lines.json][output]] records counts, orbit degrees, chord checks,
+raw sums, normalized points and both marking signs.
+
+At \(s=3,p=29\) the calculation reproduces all four nonidentity
+fixed-line counts, all twenty logs and the normalized point in the
+original certificate. The two methods share the line enumerator but
+use different incidence evaluations. The [[file:twist_fixed_lines.sha256][manifest]] pins the new
+verifier and output, the seed enumerator, model and reference data,
+and the existing detector and torsion checks. A separate execution
+reproduced the complete eight-fibre output byte for byte.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22d7e-9f72-70a5-ab8f-1ba2734dc47d
+:ADDED: [2026-11-30 Mon 10:26]
+:END:
+
+The zero at 23 is an exact cancellation of nonzero edge sums. Whether
+the twist class has a component in the other local mod-seven eigenline
+is open. The computation at 31 settles its global nonvanishing.
+Opposite markings have different raw logs but identical projected
+points in all four tested prime/parameter pairs. This equality makes
+the local half-trace argument available without assuming a generic
+marking comparison. The second independent class defined over
+\(\mathbb Q\) on a single named fifth power remains open.

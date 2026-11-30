@@ -26,12 +26,14 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-The first target is the quadratic twist by \(-19\) of Cremona 324c2.
-The marked cubic at \(t=3/4\) supplies a rational candidate on its
-elliptic fifth power. The central value of the symmetric fifth is
-numerically consistent with zero and the second derivative is about
-126.713. The [[file:report--twist-target.org][target calculation]] gives the model, analytic precision and
-two small primes for an exact test.
+The [[file:report--twist-certificate.org][order-37 certificate]] proves geometric nonvanishing of the rational
+cycle on the minus-nineteen twist of 324c2. The graph gives zero at
+23 modulo 7 and \((12,14)\) at 31 modulo 37. On the original fifth
+power it and the seed give two independent cycles over
+\(\mathbb Q(\sqrt{-19})\). A reciprocal rational family gives infinitely
+many geometric isogeny classes over each quadratic field where 5 splits
+and 29 and 31 are inert. The [[file:report--twist-target.org][numerical central derivative]] is a separate
+analytic observation.
 
 The [[file:report--marking-and-detector.org][marking and detector calculation]] reduces the test at 23 to one
 weighted sum from three conjugacy classes. The sign change of the
@@ -43,8 +45,10 @@ The [[file:report--reciprocal-pair.org][reciprocal-pair construction]] supplies 
 each of 176c2, 3776h2 and 6480t1. Over its rational parameter cover, one
 class is fixed and one is negated by the deck involution. A working
 finite-image argument deduces independence for density one of the integral
-parameters from the C1307 certificate. A named fibre still needs a
-certificate. The test on 176c2 reuses the \(s=9\) computation at 23.
+parameters from the C1307 certificate. On 176c2 the two half-traces
+give \((O,(15,6))\) at 23 on the pencil quotient. The second candidate
+is certified. A nonzero test for the first candidate modulo seven at
+97 would prove independence on this named curve.
 
 The [[file:report--conjugate-places.org][conjugate-place construction]] gives a rank lower bound of two over
 \(\mathbb Q(\sqrt{181},\sqrt{421})\). Two distinct places above 29
@@ -72,23 +76,22 @@ in the geometric Griffiths group. State the field of definition for each
 result. Central derivatives are numerical evidence and do not certify
 either geometric rank or analytic order.
 
-* TODO Certify the rational cycle on the minus-nineteen twist
+* DONE Certify the rational cycle on the minus-nineteen twist
 :PROPERTIES:
 :ID: org:01a22d3b-2c69-7499-bb38-206ce86aab17
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-30 Mon 10:27] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-The seed replay and the review of the arithmetic diagonal, signs,
-normalization and inference modulo algebraic equivalence are complete.
-Specialize the relative incidence maps to the
-root factor at \(s=9\). The degree calibration carries over by smooth
-specialization. Evaluate the three required twisted fixed-line sums and
-apply the verified scalar row modulo 7. A zero result or a failure
-of one of the geometric hypotheses triggers the
-second test at \((31,37)\). The determinant at 5 is a unit for both.
-Retain the exact output and an independent derivation or replay.
-If both tests are inconclusive, report precisely what each measured
-before selecting a further prime or detector.
+The [[file:report--twist-certificate.org][two complete local calculations]] give logarithms 0 at 23 modulo 7 and
+30 at 31 modulo 37. The determinant at 5 is a unit. The checker
+recovers the seed with a separate implementation of the elliptic
+incidence sum and compares the new sums against the relative chord
+on transverse charts.
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:
@@ -115,15 +118,13 @@ reciprocal-pair report independently.
 :ADDED: [2026-11-30 Mon 09:17]
 :END:
 
-Evaluate both candidates with two local functionals at the same
-coefficient prime, retaining the same rational target and integral
-normalizations. The first named pair to test is 176c2 at 23 and 97
-with coefficient prime 7. A nonzero two-by-two determinant modulo that prime
-and a global torsion check prove a rank lower bound of two via the
-projected Abel–Jacobi classes. Recheck the argument excluding
-algebraic equivalence. A nonzero twist class and the C1307 class would
-already give independence over \(\mathbb Q(\sqrt{-19})\) by their opposite
-characters; record that intermediate conclusion with its field.
+On 176c2, test the first candidate at 97 with coefficient prime 7.
+Its two markings reduce to \(s=\pm38\). The row at 23 has zero first
+entry and nonzero second entry, so a nonzero first entry at 97
+certifies independence without evaluating the second entry there.
+Retain both half-trace and isogeny normalizations. The global torsion
+check at 5 and the geometric argument are in the
+[[file:report--twist-certificate.org][twist and first-row calculation]].
 
 * TODO Determine how far the certificate extends in the pencil
 :PROPERTIES:
