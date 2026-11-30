@@ -1,0 +1,211 @@
+#+title: The marking sign, the first isogeny orbits, and the local test at 23
+#+date: 2026-11-30
+
+* Decisions for the twist of 324c2 by minus nineteen
+:PROPERTIES:
+:ID: org:01a22d4c-d25a-71e5-a3e3-7c34d2025a0a
+:ADDED: [2026-11-30 Mon 09:32]
+:END:
+
+The two markings \(s=9,-9\) give the same class modulo geometric algebraic
+equivalence. In fact the projected class on the root model \(B_z^5\) descends
+with rational coefficients to the parameter \(z=s^2\). At the target curve
+the direct parameter orbits and all degree-two neighbours of its two rational
+isogeny-class representatives supply at most the one known candidate by rational
+trace. For the first certificate, at \(p=23,\ell=7\) the 300 fixed-line
+equations only have rank two on the three arithmetic cup coordinates.
+The projected graph is still determined. Three conjugacy classes suffice to
+evaluate it. The arithmetic interpretation relies on the C1307 diagonal argument
+and its applicability on the new fibre.
+
+* The two signs in the marking change
+:PROPERTIES:
+:ID: org:01a22d4c-d25a-71e5-a3e3-7c33c6ed449a
+:ADDED: [2026-11-30 Mon 09:32]
+:END:
+
+Write \(S_s\) for the Fano surface and work first over \(\mathbb Q(s)\).
+In the coordinate order of the [[file:../C1307/report--elliptic-factor.org][pencil model]] the permutation
+\(\gamma=(3,2,0,1,4,5)\) in one-line notation fixes the ordered edge \(45\).
+It lies in the nontrivial normalizer coset of \(A_5\) in
+\(\mathrm{PGL}_2(\mathbb F_5)\). As in the [[file:report--twist-target.org][target calculation]], this coset
+exchanges \(S_s\) and \(S_{-s}\). Write \(f_{ij,s}\) for the oriented edge
+maps to \(B_z\) with the Weierstrass scaling used in C1307.
+
+On the Albanese, the maps span the five-dimensional sum-zero representation
+\(W\) with roots \(e_i-e_j\). Its multiplicity in
+\(\operatorname{Hom}(\operatorname{Alb} S_s,B_z)_{\mathbb Q}\) is one:
+the Albanese is isogenous to \(B_z^5\) and the generic elliptic invariant
+is nonconstant, so the geometric elliptic endomorphism algebra is \(\mathbb Q\).
+After relabeling, the two root systems therefore differ by one rational
+scalar \(c\). Applying the parameter involution twice gives \(c^2=1\),
+since \(\gamma^2\in A_5\) and relabeling already accounts for its action.
+
+Test the fixed ordered edge on the two translates of the common base line
+by \((0,2,1,4,3,5)\) and \((0,3,1,5,2,4)\). On each line intersect with
+the discriminant conic, add the two resulting elliptic points by the
+chord law, and take the difference of the outputs for the two lines.
+Taking the difference removes translations. With \(s\) indeterminate
+the verifier checks that \(\gamma\) negates this difference and that twice
+the difference is nonzero. At \(s=9\) the two source points have
+coordinates \((25200,\pm900288)\); on the relabeled lines the signs
+are reversed. Thus \(c=-1\) in the specified models.
+
+The projected summand is \(\det W\otimes\operatorname{Sym}^5 H^1(B_z)\).
+Its change under relabeling and the common elliptic scalar is
+\(\det(\gamma|W)c^5=(-1)(-1)^5=1\). This comparison holds on the
+projected cycle modulo algebraic equivalence. Indeed translations on
+the connected elliptic product act trivially there. On the product of
+the five degree-one elliptic motives the alternating projector is
+multilinear in the five maps and kills repeated inputs. For the
+multilinearity, the graph of a homomorphism to the elliptic curve after
+the degree-one projector is the normalized Poincaré divisor pulled back
+along that homomorphism, up to the common sign convention. The
+biextension identity makes it additive. Take the product of five such
+correspondences on the diagonal source and alternate the outputs.
+A change of the basis of maps therefore contributes its determinant. This is the
+[[file:../C1305/report--fifth-symmetric-power.org][degree-one projector used to define the cycle]].
+The identity specializes wherever the two marked constructions extend
+smoothly. For a nonsquare \(z\) in characteristic zero, on this locus
+half the trace from \(s=\sqrt z\) gives a rational cycle over the base
+whose geometric Griffiths class restricts to the given one. The
+anti-invariant difference vanishes. The same holds after applying the
+degree-three isogeny defined over the \(z\)-line.
+
+* Excluding the first sources for a second rational class
+:PROPERTIES:
+:ID: org:01a22d4c-d25a-71e5-a3e3-7c3287185b3d
+:ADDED: [2026-11-30 Mon 09:32]
+:END:
+
+The target \(E^{(-19)}\) has two rational isogeny-class members, of
+elliptic invariants 790272 and 6912. For each member \(T\), factor both
+\(j_B(z)-j(T)\) and \(j_C(z)-j(T)\) after clearing denominators.
+On each orbit over its residue field \(F\), for the short coefficients
+\((a,b)\) of the pencil and \((A,B)\) of the target compute
+\(\delta=bA/(aB)\). The verifier checks \(a=\delta^2 A\),
+\(b=\delta^3 B\). A nonsquare norm to \(\mathbb Q\) proves that \(\delta\)
+is nonsquare in \(F\). In that case the involution identifying the models
+acts as \([-1]\), negating the odd projected cycle. Its trace vanishes
+modulo algebraic equivalence by transitivity, including when the marking
+extension is the same quadratic extension, by the preceding sign calculation.
+A square norm alone would require a separate square test in \(F\).
+
+In the direct calculation each quartic gives one rational root and
+one irreducible cubic. The sole matching parameter is \(z=81\), on the
+root model for 790272 and the isogenous quotient for 6912. These two
+constructions are related by the pencil's specified rational isogeny.
+For \(z=9\) the mismatch has square class \(-19\); all the cubic orbits
+also have nonsquare twist norm.
+
+For a degree-two neighbour, the three kernels are conjugate over a
+cyclic cubic field because the 2-division cubic is irreducible with
+square discriminant. The two rationally 3-isogenous curves have the
+same 2-division field. Quotient each representative by one kernel over
+that field, factor both parameter quartics again, and test the norm
+over the linear and cubic orbit in each case. All eight norms are
+nonsquares. Thus tracing single projected pencil cycles through these
+degree-two neighbours adds no rational class. This exhausts the stated
+direct and degree-two tests. Higher isogenies and other cycle sources
+are open. The [[file:source_orbits.json][orbit data]] give the square classes.
+
+* The scalar needed at 23
+:PROPERTIES:
+:ID: org:01a22d4c-d25a-71e5-a3e3-7c3111e9b5b7
+:ADDED: [2026-11-30 Mon 09:32]
+:END:
+
+Use the representative order and unbased edge coordinates of the
+[[file:../C1307/report--frobenius-intersection.org][C1307 fixed-line computation]]. Write \(u,v,a,b,w\) for five logarithms
+of sums of elliptic images. Centralizer invariance gives the following
+five-coordinate vectors:
+
+| Representative | Order | Vector |
+|----------------+-------+-----------------|
+| 012345 | 1 | \((0,0,0,0,0)\) |
+| 013254 | 2 | \((u,u,v,v,0)\) |
+| 024153 | 5 | \((a,0,0,0,0)\) |
+| 045231 | 5 | \((b,0,0,0,0)\) |
+| 120534 | 3 | \((w,w,w,0,0)\) |
+
+The central idempotent of C1307 takes these raw logarithms to the
+right-hand side of the 300 equations \(M L=R(u,v,a,b,w)^t\).
+Let \(G L\) denote the graph functional with unit geometric pairing
+and before doubling the surface. Compute the entire kernel of
+\([M\mid-R]\). A row \(h\) of five coefficients evaluates the desired
+functional precisely when \((G,-h)\) annihilates this kernel.
+This gives the following formulas in the indicated residue field.
+
+| \(p,\ell\) | Rank of \(M\) | \(G L\) | Constraint on raw data |
+|------------+---------------+-------------------------+-------------------------|
+| 29,11 | 3 | \(5v+10a+b+8w\) | none |
+| 23,7  | 2 | \(5u+5v+2a+w\) | \(u+3v+3a+3b=0\) |
+| 31,37 | 3 | \(30v+21a+16b+4w\) | none |
+
+At 29 this formula on the tracked raw data gives the original log 6
+after multiplying by the geometric scale four and the inversion factor
+two. At 23 the cup coordinate lost in the rank drop is killed by \(G\).
+Computing the order-two, order-three and first order-five twists suffices.
+The second order-five twist provides an independent check if computed.
+
+The geometric scale also carries over. Use the intersection of the
+pullbacks of the origin by the same two disjoint edge maps. Over the
+local rings of the rational parameter line at 3 and 9, the root curve
+has good reduction and the Fano surface is smooth and proper. The
+generic edge morphism extends uniquely by the Néron mapping property.
+It agrees with the incidence construction on the special fibre because
+the chord formula specializes on a nonempty open. The verifier tests
+this chart on a marked line; all edges are conjugate. Apply the same
+argument over the local integers at 23 and 31 with \(s=9\), using
+the [[file:twist_target.json][smoothness checks]] and the specialized chord chart. The
+intersection degree of two relative divisor classes on a smooth proper
+family of surfaces is constant by specialization. Thus C1307's degree
+16 propagates to both reductions; the value of the unit-scale dot-product
+pairing on the same two roots is four. The actual scale is four, a unit
+at both coefficient primes. This uses C1307's characteristic-zero
+calibration and avoids a second calibration on the twist. Including the
+surface-minus-inverse factor gives \(2\cdot4=1\bmod 7\), so the displayed
+row at 23 already gives the normalized logarithm. The arithmetic
+diagonal and the interpretation of the weighted counts remain subject
+to the stated geometric review. See [[https://www.math.stonybrook.edu/~kamenova/homepage_files/Bosch_Raynaud_Neron_Model_tc.pdf][Bosch–Lütkebohmert–Raynaud, Néron Models, §1.2]].
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22d4c-d25a-71e5-a3e3-7c3074f69f86
+:ADDED: [2026-11-30 Mon 09:32]
+:END:
+
+At 23 the proposed elliptic graph test supplies one scalar. There is
+room for another local test at the same coefficient prime: the two
+eigenvalues of elliptic Frobenius modulo 7 are 1 and 2, with 2 of
+order three. On the twisted symmetric fifth the eigenvalues are
+\(2^{i-2}\), \(0\le i\le5\). Indices 2 and 5 both survive in the
+unramified quotient. At 31 modulo 37 only index 2 survives. Constructing
+a geometric evaluation of the second direction at 23 could allow two
+cycles to be distinguished there. Its existence as a linear functional
+does not show that a global cycle uses it.
+
+The next source question is which higher isogeny branch has a compatible
+elliptic twist. Apply the norm obstruction before constructing or counting
+its Fano lines. The one known source still needs its own nonzero local
+evaluation.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22d4c-d25a-71e5-a3e3-7c2f1e92d5af
+:ADDED: [2026-11-30 Mon 09:32]
+:END:
+
+Run in =notes/C1308= with SageMath 10.9 and its NumPy. The first verifier
+checks the marking over the rational function field and gives its numerical
+specialization. The second checks all solutions of the linear systems and
+reproduces the original 29-control from the stored raw data. It uses the
+same geometric equations as C1307 and supplies no independent referee
+assessment of their cohomological derivation.
+
+#+begin_src sh
+set -o pipefail
+sage -python source_orbits.py | cmp - source_orbits.json
+sage -python detector_rows.py | cmp - detector_rows.json
+sha256sum -c structural.sha256
+#+end_src

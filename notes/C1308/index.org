@@ -33,6 +33,12 @@ numerically consistent with zero and the second derivative is about
 126.713. The [[file:report--twist-target.org][target calculation]] gives the model, analytic precision and
 two small primes for an exact test.
 
+The [[file:report--marking-and-detector.org][marking and detector calculation]] reduces the test at 23 to one
+weighted sum from three conjugacy classes. The sign change of the
+marking preserves the projected class. Direct traces and degree-two
+neighbour traces on the target isogeny class give at most this first
+candidate.
+
 [[file:../C1307/report--frobenius-intersection.org][C1307]] supplies the order-eleven control on 324c2. Its geometric
 interpretation still needs an independent mathematical review.
 [[file:../C1306/index.org][C1306]] owns the generic isogeny-orbit and specialization arguments.
@@ -60,10 +66,10 @@ either geometric rank or analytic order.
 Replay the original detector on 324c2. Obtain a fresh check of the
 arithmetic diagonal, signs, normalization and the inference modulo
 algebraic equivalence. Specialize the relative incidence maps to the
-root factor at \(s=9\). Recompute the five normalized maps, the
-Frobenius correspondences and the needed cohomological linear algebra
-at \((p,\ell)=(23,7)\). Check the dimension and projection at these
-primes. A zero result or an indeterminate projection triggers the
+root factor at \(s=9\). The degree calibration carries over by smooth
+specialization. Evaluate the three required twisted fixed-line sums and
+apply the verified scalar row modulo 7. A zero result or a failure
+of one of the geometric hypotheses triggers the
 second test at \((31,37)\). The determinant at 5 is a unit for both.
 Retain the exact output and an independent derivation or replay.
 If both tests are inconclusive, report precisely what each measured
@@ -75,13 +81,12 @@ before selecting a further prime or detector.
 :ADDED: [2026-11-30 Mon 09:17]
 :END:
 
-Check the change of marking \(s\mapsto-s\) on the five incidence
-maps and their determinant before counting the conjugate fibre as a
-new source. The two cubics are related by a coordinate permutation.
-Look next for a genuinely distinct isogeny branch. Track the isogeny,
-its field, the character under conjugation, the trace to the rationals
-and any cancellation. The two ordinary elliptic sections in C1307
-do not establish independence of surface cycles.
+Search the next genuinely new isogeny branches. Work on the \(z=s^2\)
+line and first take the norm of the elliptic twist parameter to the
+rationals. A nonsquare norm rules out the trace. For a square norm,
+test the twist in its actual field and determine whether the orbit sum
+survives and is independent. The direct and degree-two cases have
+already been exhausted in the marking report.
 
 If no independent rational source survives on this target, apply the same
 reciprocal-parameter construction \(s\mapsto27/s\) to a bounded list of
