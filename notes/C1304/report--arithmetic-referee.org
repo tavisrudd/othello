@@ -1,0 +1,97 @@
+#+title: Cold referee review of arithmetic parameter recovery
+#+date: 2026-11-29
+
+* Recommendation and scope
+:PROPERTIES:
+:ID: org:01a22ae8-d41b-76e1-ab8e-39652c27a82b
+:ADDED: [2026-11-29 Sun 22:23]
+:END:
+
+An independent GPT-6 Astra subagent reviewed the three C1304 arithmetic
+reports in a fresh context, without the drafting conversation. The
+referee's recommendation was “Accept the arithmetic conclusions after
+minor presentational revision”. This is an internal research review.
+
+The referee found no remaining mathematical objection to cofinite parameter
+recovery, the exclusions of cyclic degrees two through six, or the bounds
+of six and two positive parameters per class. The arithmetic is compatible
+with the five-factor decomposition and local-rank formula stated in the
+pencil manuscript. The referee treated the conic-bundle/Prym calculation,
+rational Hodge conservation and rationality of the second stabilization
+as imported results. The separate tangent-slice proposal was outside the
+review. The reports leave open the exceptional set and whether distinct
+positive parameters ever collide.
+
+* Contribution and correctness
+:PROPERTIES:
+:ID: org:01a22ae8-d41b-76e1-ab8e-396484695eca
+:ADDED: [2026-11-29 Sun 22:23]
+:END:
+
+- *Cofinite recovery.* The split-prime obstruction separates a rational
+  invariant from the two conjugate factors. The exceptional numerator
+  and discriminant conditions lead to an \(S\)-unit equation, and a
+  primitive geometric Hom generator gives a rational cyclic kernel in
+  the rational-target branch. Both first modular pullbacks are connected.
+  The conductor-\(N\) CM point supplies four unramified target preimages
+  with source vanishing orders coprime to four. The second pullback is
+  therefore connected and has genus at least three. The referee found
+  no lost component or rational branch at normalization. This yields
+  finiteness, a stronger conclusion than either density statement.
+- *Degrees two, three and four.* The marked-root parametrization and
+  the equal-index alternatives exhaust the degree-two cases. The
+  quadratic splitting-field obstruction addresses the conjugate targets.
+  The order-three computation works over the full field of the factors.
+  The cyclic degree-four argument correctly admits intermediate elliptic
+  curves outside the pencil and excludes immediate return by the dual.
+- *Degree five.* Both square conditions in the rational \(f\)-target
+  case are necessary. The height inequalities give the index cutoff
+  374. Equality of absolute indices forces \(h^2=125\) or a negative
+  product of positive abscissas. The enumeration includes the linear
+  inverse case. The rank-zero rational mixed-target curve and the
+  conjugate-target resultant cover the remaining factor types.
+- *The six/two bounds.* The degree-two and cyclic degree-four exclusions
+  justify the injection into odd-isogeny vertices. Three vertices would
+  require a 5-path of length two. A rational order-two step anywhere on
+  this path would force a cyclic 50-isogeny at an endpoint. Without an
+  order-two step, adjacent vertices would be degree-five matches within
+  the pencil. Counting eligible geometric elliptic classes then gives
+  the asserted bounds, including in the presence of repeated factors.
+
+* Independent computational verification
+:PROPERTIES:
+:ID: org:01a22ae8-d41b-76e1-ab8e-39637c856156
+:ADDED: [2026-11-29 Sun 22:23]
+:END:
+
+The referee replayed all three verifiers under SageMath 10.9 and verified
+their JSON outputs and checksum manifests. Independently of the degree-five
+verifier's inverse formula and sieve, the referee used PARI to enumerate
+all indices from 0 through 374 with both torsion translates, and solved
+\(X(nG+eT)A(h)-5B(h)=0\) over \(\mathbf Q\). This produced 373 finite
+modular preimages and zero nonzero parameters meeting both square
+conditions. An independent direct point count on the order-three
+auxiliary curve also gave 8 and 16 at 11 and 13 respectively. The
+elliptic group determinations rely on the cited proof-mode algorithms.
+
+* Referee comments and disposition
+:PROPERTIES:
+:ID: org:01a22ae8-d41b-76e1-ab8e-39626918b365
+:ADDED: [2026-11-29 Sun 22:23]
+:END:
+
+- *Scope correction.* The original unqualified sentence excluding
+  degree four was false. Multiplication by two on \(E_t\) has degree
+  four and kernel \(E_t[2]\). The report now explicitly excludes
+  *cyclic* degree-four matches. The referee checked the correction.
+- *Reproducibility.* The degree-five checksum manifest was missing at
+  the first inspection. The referee verified it and replayed the
+  finalized PARI check after the manifest was supplied.
+- *Organization.* The referee requested a consolidated statement showing
+  where geometric inputs and computations enter. It now leads the
+  [[file:report--degree-five.org][degree-five report]]. Both rank-one enumerations refer to the same
+  [[file:report--low-degree-collisions.org::*Height comparison for a rational map][height lemma and normalization]].
+- *Resultant certificate.* The revised proof explains why a prime of
+  full-degree reduction must carry any rational root to a finite residue
+  root. This supplies the explicit link between the modular checks and
+  the rational-root exclusion.

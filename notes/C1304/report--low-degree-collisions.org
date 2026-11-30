@@ -124,12 +124,17 @@ rank-one height comparison effective.
 :ADDED: [2026-11-29 Sun 21:34]
 :END:
 
+*** Height comparison for a rational map
+:PROPERTIES:
+:ID: org:01a22ae8-d43c-71e0-b527-f11ea1e2580a
+:ADDED: [2026-11-29 Sun 22:23]
+:END:
+
 Use base-two logarithmic height \(h(a/b)=\log_2\max(|a|,|b|)\) in
 lowest terms and \(h(\infty)=0\). Put
 \(\lambda(P)=\lim_{k\to\infty}4^{-k}h(X(2^kP))\), the canonical
 height for the \(X\)-coordinate. In particular
 \(\lambda(nG+eT)=n^2\lambda(G)\).
-Here are uniform bounds using only the two rational maps involved.
 
 For a base-point-free integral homogeneous pair \(F,G_0\) of degree \(d\)
 with coefficients bounded by \(M\), the lower loss in
@@ -142,6 +147,12 @@ monomial times \(F\) or \(G_0\). For a primitive input \((a,b)\),
 \(\gcd(F(a,b),G_0(a,b))\) divides the resultant by the two identities.
 Use the identity for the larger of \(|a|,|b|\) before reducing the output.
 The upper loss is at most \(\log_2((d+1)M)\) by the triangle inequality.
+
+*** Application to the degree-two enumeration
+:PROPERTIES:
+:ID: org:01a22ae8-d43c-71e0-b527-f11da45f36d7
+:ADDED: [2026-11-29 Sun 22:23]
+:END:
 
 The duplication map has numerator \(X^4+60X^2+200X+900\) and
 denominator \(4(X^3-30X-25)\). Homogenizing to degree four gives
@@ -328,8 +339,8 @@ with source the Eisenstein maximal order and target the order of conductor
 is nonexceptional. The source vanishing orders one or three are coprime
 to four, so the second pullback is connected and has four totally ramified
 places. These checks preserve the genus bound and the finite union over
-rational cyclic degrees. The previous proof remains a working proof
-pending an independent reader.
+rational cyclic degrees. The [[file:report--arithmetic-referee.org][cold referee report]] records the
+independent review of those deductions and the scope of its verdict.
 
 Degree two now has a second genus calculation. Over the conic
 \(A^2+B^2=5\), the two square roots giving \(r,s\) are

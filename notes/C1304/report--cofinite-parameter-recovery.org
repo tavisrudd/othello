@@ -224,7 +224,8 @@ sha256sum -c isogeny-sieve.sha256
 
 The script has 2,051 bytes and its output has 780 bytes. This check
 establishes the finite congruence certificate. The genus and finiteness
-arguments are deductions above and require a mathematical review.
+arguments are deductions above and are covered by the
+[[file:report--arithmetic-referee.org][independent arithmetic review]].
 
 * Mystery ledger
 :PROPERTIES:
