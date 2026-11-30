@@ -1,0 +1,75 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1307
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   The projected Fano cycle and its arithmetic specializations raise the question of a certified cycle over the rationals on a specified curve. The first target is the Cremona isogeny class 816b.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a22b33-a806-7625-87b1-b697b6cfcb60
+:ADDED: [2026-11-29 Sun 23:45]
+:END:
+#+title: C1307 — Certify a rational symmetric-fifth Fano cycle on a named elliptic curve
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22b33-a806-7625-87b1-b696ab5f9909
+:ADDED: [2026-11-29 Sun 23:45]
+:END:
+
+The [[file:../C1305/report--fifth-symmetric-power.org][Fano surface construction]] gives a projected class on an elliptic fifth
+power. [[file:../C1306/index.org][C1306]] reviews the family-level rank deductions. This card asks for
+one specified elliptic curve over the rationals and a cycle defined over
+the rationals whose projection survives geometric algebraic equivalence.
+
+Start with Cremona 816b1 (LMFDB 816.f3), given by
+\(y^2=x^3-x^2-52x-128\), with \(j=61918288/153\).
+[[https://arxiv.org/pdf/math/0604095][Martin–Watkins, Table 7]] reports numerical evidence for a triple
+central zero of the symmetric-fifth L-function of this isogeny class.
+The cycle construction and its nonvanishing require separate evidence.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22b33-a806-7625-87b1-b695e9a6b736
+:ADDED: [2026-11-29 Sun 23:45]
+:END:
+
+Record evidence under this card. Specify a Weierstrass model, a
+codimension-three cycle with rational coefficients, the field of
+definition of the projected class, and an independently checkable
+proof that its geometric Griffiths class in the symmetric-fifth
+summand is nonzero. A non-torsion complex Abel–Jacobi image suffices.
+An étale certificate must also justify survival modulo geometric
+algebraic equivalence. The arithmetic target is a cycle defined over
+\(\mathbb Q\). A certificate over a named extension is a partial
+result with that field recorded. If a different named curve supplies
+the first certificate, record what has been established for 816b separately.
+
+* TODO Determine the fields of the Fano construction over 816b1
+:PROPERTIES:
+:ID: org:01a22b33-a806-7625-87b1-b6945fb19e7b
+:ADDED: [2026-11-29 Sun 23:45]
+:END:
+
+Identify the points of the marked parameter cover above the specified
+elliptic invariant. Record their residue fields, the twist of the
+elliptic factor, and the Galois action on the projected cycle. Determine
+which orbit sums can give a rational class. The vanishing of the
+generic full trace in the [[file:../C1305/report--hecke-and-specialization.org][working argument]] makes the decomposition
+into specialization orbits relevant.
+
+* TODO Certify a projected class and its descent
+:PROPERTIES:
+:ID: org:01a22b35-1a25-766e-823f-912d5682ed95
+:ADDED: [2026-11-29 Sun 23:47]
+:END:
+
+Choose a surviving orbit or character component. If the relevant
+extension is quadratic, test the invariant class on the given curve
+and the anti-invariant class on its quadratic twist. State the resulting
+curve and field in either case. Give an exact detector or a rigorous
+non-torsion argument for the projected cycle on that fibre. Record any
+obstruction specific to the chosen construction.
