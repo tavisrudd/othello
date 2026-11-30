@@ -54,8 +54,8 @@ the first certificate, record what has been established for 816b separately.
 :ADDED: [2026-11-29 Sun 23:45]
 :END:
 
-Identify the points of the marked parameter cover above the specified
-elliptic invariant. Record their residue fields, the twist of the
+Compute the elliptic invariant of the split rational pencil described
+below, then identify the points above the specified elliptic invariant. Record their residue fields, the twist of the
 elliptic factor, and the Galois action on the projected cycle. Determine
 which orbit sums can give a rational class. The vanishing of the
 generic full trace in the [[file:../C1305/report--hecke-and-specialization.org][working argument]] makes the decomposition
@@ -73,3 +73,85 @@ and the anti-invariant class on its quadratic twist. State the resulting
 curve and field in either case. Give an exact detector or a rigorous
 non-torsion argument for the projected cycle on that fibre. Record any
 obstruction specific to the chosen construction.
+
+* Descent on the rational pencil
+:PROPERTIES:
+:ID: org:01a22b38-adeb-73b7-9e5e-08a6cf5bd710
+:ADDED: [2026-11-29 Sun 23:51]
+:END:
+
+Take the sum-zero subspace of the permutation representation on the six
+points of \(\mathbf P^1(\mathbf F_5)\), with its constant group
+\(G=\mathrm{PSL}_2(\mathbf F_5)\cong A_5\). Double transitivity makes
+the five-dimensional summand absolutely irreducible. Its invariant
+cubics give Hartlieb's nonstandard pencil. Over \(\mathbb Q\) take
+\(F=\sum_i x_i^3\) and \(G_3=\sum_{T\in O}\prod_{i\in T}x_i\), where
+\(O\) is the orbit of the triple \(\{\infty,0,1\}\). This orbit has
+size ten. Indeed the six permutations preserving the triple are all
+in the group, as the determinants of the generators \(x\mapsto1-x\)
+and \(x\mapsto1/x\) are squares modulo five. The forms are independent
+on the sum-zero subspace. On three coordinates supported on a triple,
+with values \((1,1,-2)\), the first form is always \(-6\), while the
+second is \(-2\) or zero according to orbit membership. Since the space
+of invariant cubics has dimension two, \(F+tG_3=0\) parametrizes the
+pencil, including its point at infinity. Source depth is partial,
+[[https://arxiv.org/html/2304.03214v2][Hartlieb, Proposition 5.7 and Remark 5.8]].
+
+The involution \(x\mapsto-x\) fixes \(0,\infty\) and swaps two pairs.
+In the coordinate order \((\infty,0,1,4,2,3)\) its minus eigenspace
+gives the line \([0:0:s:-s:u:-u]\). Every invariant cubic vanishes
+there since the involution negates the argument and the degree is odd.
+This supplies a base line defined over \(\mathbb Q\) in every member.
+
+Write \(K=\mathbb Q(t)\), let \(S\) be the Fano surface of lines in
+the generic member, and use the base line for the Albanese map
+\(S\to A=\operatorname{Alb}(S)\) over \(K\). Over the complex numbers
+this is the usual Fano surface in the intermediate Jacobian. The
+induced action on \(A\) is by group automorphisms over \(K\), even for
+elements that move the base line. For a subgroup \(H\) of order five
+put \(E=\operatorname{im}(\sum_{h\in H}h_*:A\to A)\). In the sum-zero
+representation the invariant line of \(H\) is spanned by the vector
+with entry five at its fixed point and minus one elsewhere. In the
+decomposition of \(H^1(A)\) in C1305 the other tensor factor has
+dimension two. Hence \(E\) is elliptic. Five of the six conjugate
+invariant lines span the representation. Composing the group sum with
+five suitable group elements therefore gives \(A\to E^5\) of full
+rank, an isogeny over \(K\). The degree-one elliptic projectors and
+the alternating factor projector are also defined over \(K\).
+
+It follows that the projected difference of the Fano surface and its
+negative has a representative over \(K\). Its complex normal function
+is the C1305 class up to nonzero normalization. The rational permutation
+model and the marked Fermat model afford the same complex representation,
+the determinant projection changes by a nonzero scalar under basis
+change, and the primitive normal function is independent of the base
+line. This argument descends the cycle along the pencil. The finite
+map from its parameter to the elliptic invariant can still require a
+field extension over a prescribed rational invariant.
+
+If the rank-one specialization steps under review in C1306 hold,
+Cadoret's corollary applied directly to this pencil gives a
+\(\mathbb Q\)-defined cycle with nonzero geometric Griffiths class
+for all but finitely many smooth non-CM rational parameters. Likewise
+the mixed Hodge genericity argument gives a non-torsion complex
+Abel–Jacobi image for density-one positive integer /pencil parameters/.
+Both are rank-one statements. Each uses the elliptic curve produced
+by the rational pencil with its own twist. Determining the fibre
+and twist for 816b1 and certifying a class there remain open.
+See the [[file:../C1305/report--hecke-and-specialization.org][working specialization proofs]] for the precise external inputs.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22b39-9092-7602-8b74-cfee2b58aba6
+:ADDED: [2026-11-29 Sun 23:52]
+:END:
+
+- The common rational line settles the base-point choice. All five
+  elliptic quotient maps are defined over the same rational function field.
+- The unknown is the elliptic curve produced at each parameter. Computing
+  its Weierstrass model gives both the invariant and the twist needed for
+  comparison with 816b1. A rational invariant alone determines only the
+  geometric isomorphism class.
+- One independent class on 816b over the rationals would give a lower
+  bound of one. Matching the observed order three would require three
+  independent rational classes even to obtain the corresponding lower bound.
