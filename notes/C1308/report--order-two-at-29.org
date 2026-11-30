@@ -39,6 +39,45 @@ Theorem 1.1.4, requires the CM extension to be unramified at all finite
 places; our extension ramifies above 11. The public
 [[https://arxiv.org/abs/2110.05381][Kisin–Shin–Zhu stable trace formula]] is the predecessor cited by Peng.
 
+* A supercuspidal-place obstruction to the alternative criterion
+:PROPERTIES:
+:ID: org:01a22ee4-9844-700b-a951-3e981fd7f346
+:ADDED: [2026-11-30 Mon 16:57]
+:END:
+
+Changing the CM field cannot supply hypothesis (3) of
+[[https://arxiv.org/html/2602.09831v1#S1.SS1][Corato-Zanarella, Theorem 1.1.4]]. It asks for a finite place where
+the rank-six local component is supercuspidal. No symmetric fifth of a
+two-dimensional Weil–Deligne parameter over a \(p\)-adic field has this
+property. The same holds for every symmetric power of degree at least four.
+
+Indeed [[https://arxiv.org/abs/math/0304324][local Langlands for general linear groups]] requires an irreducible Weil
+representation with zero monodromy at a supercuspidal place. Nonzero
+monodromy stays nonzero on every positive symmetric power in
+characteristic zero. A reducible two-dimensional Weil representation
+preserves a line and hence its symmetric powers do too.
+
+In the remaining case the Weil representation is irreducible with finite
+inertia image. Some power of Frobenius acts trivially on that finite
+group by conjugation. It commutes with Frobenius as well, so Schur's
+lemma makes it scalar. Thus the projective image is finite. It is
+solvable by the wild-inertia, tame-inertia and Frobenius filtration.
+The [[https://arxiv.org/abs/0909.3942][classification of finite subgroups of \(\mathrm{PGL}_2(\mathbb C)\)]]
+leaves cyclic, dihedral, tetrahedral and octahedral images. In the
+first two cases the two coordinate axes can be chosen as an invariant
+pair, and their pure \(m\)-th powers span a subspace of dimension two.
+In the last two cases the projective group has order at most 24. In its
+double cover in \(\mathrm{SL}_2\), the sum of squares of the irreducible
+degrees with either fixed central sign equals the projective group order.
+Indeed, the two central idempotents split the regular representation
+into equal dimensions. Every degree is at most four. Scalar lifts have the same invariant subspaces, so a symmetric
+power of dimension at least five is reducible.
+
+This obstruction applies after any finite local base extension and any
+character twist. The alternate central-value theorem therefore needs
+a version with a weaker local hypothesis to apply directly here.
+Peng's approach has its separate Shimura-cohomology condition.
+
 * The cycle calculation
 :PROPERTIES:
 :ID: org:01a22e43-e7ca-72de-8d85-6d0f22daff9f

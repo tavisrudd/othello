@@ -26,33 +26,21 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-On 176c2 write \(a=\operatorname{ord}_{s=3}L(\operatorname{Sym}^5E,s)\)
-and \(r=\dim_{\mathbb Q_7}H^1_f(\mathbb Q,\operatorname{Sym}^5V_7(E)(-2))\).
-The unconditional statement is
-\[
- a\in\{0,2\},\qquad a\le 2\le r\le 2+\delta .
-\]
-The [[file:report--rational-pair-97.org][two rational Fano classes]] generate a direct summand of the
-integral Selmer lattice by the unit graph minor at 23 and 97. The
-[[file:report--selmer-and-central-value.org][center and its second derivative]] give the analytic upper bound.
-Rank equality here is equivalent to both bounds meeting at two.
+For the elliptic curve 176c2, two rational cycles on \(E^5\) account
+for the entire seven-adic Selmer group of the symmetric fifth. Their
+classes form an integral basis. The analytic order at the center \(s=3\)
+is either zero or two. Thus proving \(L(\operatorname{Sym}^5E,3)=0\)
+would give equality of the algebraic and analytic ranks on this curve.
 
-- Algebraic side. Four global units and two independent necessary
-  equations leave a two-dimensional unit kernel and one possible
-  source of excess, the 7-class eigenspace of dimension \(\delta\).
-  The [[file:report--conditional-selmer-basis.org][basis theorem]] eliminates it under class-character GRH.
-  Unconditionally the [[file:report--relative-class-number.org][same four units give a four-by-four regulator]]
-  and a rational whose 7-adic valuation bounds \(\delta\). The
-  [[file:report--hecke-value-estimate.org][prime sum and exact larger unit subgroup]] now identify a candidate
-  with numerator one. An extra Selmer direction would force an
-  off-line zero for a degree-56 mixed-signature Dedekind zeta function.
-- Analytic side. It suffices to prove central vanishing. The
-  [[file:report--order-two-at-29.org][first Fano class at coefficient prime 29]] and the
-  [[file:report--central-vanishing-base-change.org][biquadratic transfer]] imply it using Peng's stated rank-zero theorem.
-  Its higher-rank Shimura-cohomology input still needs independent verification.
-- Family scope. The [[file:report--rational-pair-review.org][reciprocal-family specialization]]
-  carries the lower bound two to density one of positive integral
-  parameters. The upper bounds above concern the named fiber 176c2.
+- The [[file:report--rational-pair-97.org][two cycle constructions]] and local evaluations prove independence.
+  The [[file:report--unconditional-selmer-basis.org][unconditional spanning theorem]] uses the Selmer descent and a
+  certified octic Hecke value at one to exclude every extra class.
+- The [[file:report--selmer-and-central-value.org][central derivative bound]] excludes analytic order four or higher.
+  The [[file:report--order-two-at-29.org][coefficient-prime 29 argument]] and [[file:report--central-vanishing-base-change.org][biquadratic transfer]] give vanishing
+  under Peng's stated theorem. Its cohomological input is the active gate.
+- The [[file:report--rational-pair-review.org][reciprocal family]] carries independence to density one of positive
+  integral parameters. The integral basis and the analytic upper bound
+  concern 176c2.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two
@@ -77,11 +65,10 @@ and isogeny-orbit arguments.
 :END:
 
 The geometric certificates give a rational cycle on the minus-nineteen
-twist and two independent rational cycles on the fifth power of 176c2. The active target on 176c2 is to prove that the two
-classes span the seven-adic Selmer group and that the symmetric-fifth
-L-function has analytic order two. Each conclusion has its own gate
-above. The search for a second rational cycle on the twist remains
-a separate family question. Keep technical evidence under =notes/C1308/=.
+twist and two independent rational cycles on the fifth power of 176c2.
+Spanning is proved on 176c2. Central vanishing there and a second
+rational cycle on the twist remain open. Keep technical evidence under
+=notes/C1308/=.
 
 * DONE Certify the rational cycle on the minus-nineteen twist
 :PROPERTIES:
@@ -100,19 +87,40 @@ recovers the seed with a separate implementation of the elliptic
 incidence sum and compares the new sums against the relative chord
 on transverse charts.
 
-* TODO Bound the 176c2 seven-adic Selmer dimension
+* DONE Bound the 176c2 seven-adic Selmer dimension
 :PROPERTIES:
 :ID: org:01a22e58-a232-7214-a26a-759d710831e9
 :ADDED: [2026-11-30 Mon 14:24]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-30 Mon 16:55] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-Certify the squared modulus of the faithful octic Hecke value near
-\(0.8593315231725147\). The [[file:report--hecke-value-estimate.org][candidate and its exact normalization]]
-reduce spanning to isolating the rational 1. An unconditional enclosure
-inside \([0.859331486,0.859331560]\) suffices by the certified unit bound.
-The November totally-real
-and CM results leave the required mixed-field zero-free input open.
-Exact central vanishing of the symmetric fifth is a separate gate.
+The [[file:report--unconditional-selmer-basis.org][octic Hecke calculation]] places the squared modulus in
+\([0.859331516345,0.859331530000]\). The unit-index bound isolates
+\(Y=1/6028141824\) exactly. Both faithful seven-class components
+vanish and the two Fano classes span integrally.
+
+* TODO Prove central vanishing of the symmetric fifth on 176c2
+:PROPERTIES:
+:ID: org:01a22ee2-71c1-75d1-bf84-f1fbee2d212e
+:ADDED: [2026-11-30 Mon 16:55]
+:END:
+
+The [[file:report--order-two-at-29.org][coefficient-prime 29 calculation]] verifies the arithmetic hypotheses.
+Check the characteristic-zero Galois representation in standard
+indefinite unitary Shimura cohomology required by Peng, Proposition
+3.2.4 and Hypothesis 3.2.3, for the ranks six and seven in this
+application. Include the odd-rank almost-cuspidal constituent.
+A proof applying in these cases, or an independent proof of central
+vanishing, would identify the analytic order with the proved dimension two.
+The split supercuspidal-place hypothesis in Corato-Zanarella’s Theorem
+1.1.4 is impossible for this symmetric fifth over any finite base change.
+An independent route would supply a lower bound for the absolute value
+of a nonzero normalized critical value, as quantified in the
+[[file:report--selmer-and-central-value.org][period and denominator test]].
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:

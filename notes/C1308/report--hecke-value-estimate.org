@@ -7,6 +7,10 @@
 :ADDED: [2026-11-30 Mon 16:28]
 :END:
 
+The [[file:report--unconditional-selmer-basis.org][unconditional evaluation]] now isolates the candidate in this report.
+The prime sums below explain how it was found. The exact subgroup and
+spacing bound below are used in the proof.
+
 For the order-six character of the marked octic field, write
 \(P=|L_K(1,\psi)|^2\). The smoothed estimate using rational primes below
 9,000,000 is \(0.859542006\ldots\). Exact unit arithmetic suggests the candidate
@@ -224,11 +228,10 @@ obstruction exists; it does not assume existence of such an extension.
 :ADDED: [2026-11-30 Mon 16:28]
 :END:
 
-The exact overgroup explains the large denominator suggested by the
-original normalization. The value of the normalized rational, and hence
-unconditional vanishing of the faithful 7-class component by this
-route, remain open. A positive seven-adic valuation would combine both
-faithful characters, only one of which enters the Selmer bound.
+The overgroup explains the original denominator. The later unconditional
+enclosure fixes the normalized rational at one and eliminates both
+faithful seven-class components. The full class number and the remaining
+unit index are individually undetermined by this quotient.
 
 From =notes/C1308= run =sage -python hecke_value_estimate.py= with Sage
 10.9 and compare stdout with [[file:hecke_value_estimate.json][the estimate certificate]].

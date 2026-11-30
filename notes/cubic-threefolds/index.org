@@ -14,20 +14,20 @@ second stabilization is rational. See the [[file:../../papers/summary/README.md]
 
 The current arithmetic work uses the Fano surface of lines on a cubic
 threefold to construct cycles on the fifth power of an elliptic curve.
-Its target is an explicit instance of the rank prediction of Bloch–Kato. We want to account for every seven-adic
-Selmer class by cycles and match the dimension of their span with the order of vanishing of the symmetric-fifth L-function.
+On the elliptic curve 176c2 this gives an explicit instance in which
+geometry accounts for every class in a seven-adic Selmer group.
 
-- *Proved on 176c2.* Two cycles defined over the rationals are
-  independent in the geometric Griffiths group. Their seven-adic
-  classes generate a direct summand of rank two. The analytic order
-  is either zero or two. The [[file:../C1308/report--rational-pair-review.org][reciprocal family]] extends the lower
-  bound to density one of positive integer parameters.
-- *To prove spanning.* The descent leaves one possible source of extra
-  classes. A certified interval for a specific octic Hecke value
-  would eliminate it. [[file:../C1308/index.org][C1308]] owns the calculation and its stopping test.
-- *To prove analytic order two.* It suffices to prove exact central
-  vanishing on 176c2. The [[file:../C1308/report--order-two-at-29.org][coefficient-prime 29 argument]] reduces this
-  to the higher-rank Shimura-cohomology input in Peng’s theorem.
+- *Proved on 176c2.* Two rational cycles are independent in the geometric
+  Griffiths group. Their images form an integral basis of the Selmer
+  group for the symmetric fifth at seven. The [[file:../C1308/report--unconditional-selmer-basis.org][basis theorem and certificate]]
+  remove the mixed-field GRH hypothesis.
+- *Family scope.* The [[file:../C1308/report--rational-pair-review.org][reciprocal-family argument]] gives two independent
+  classes for density one of positive integral parameters. The upper
+  bound proving spanning applies to the named curve.
+- *Remaining rank question.* The analytic order on 176c2 is zero or two.
+  It equals the Selmer dimension exactly when the central value vanishes.
+  [[file:../C1308/index.org][C1308]] records the specific rank-six and rank-seven Shimura-cohomology
+  statements needed for the [[file:../C1308/report--order-two-at-29.org][coefficient-prime 29 argument]].
 
 * Routing
 :PROPERTIES:

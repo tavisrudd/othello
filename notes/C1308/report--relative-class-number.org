@@ -170,8 +170,8 @@ The four units serve the local Selmer test, both faithful characters
 of the relative unit group, and the regulator. The rational period
 norm sees both primes of \(\mathbb Z[\xi]\) above seven. The Selmer
 descent uses one. A positive valuation leaves open which prime
-contributes. The Hecke value and the separate central-vanishing
-input for the symmetric fifth remain open.
+contributes. The [[file:report--unconditional-selmer-basis.org][certified Hecke value]] gives valuation zero here. Central
+vanishing for the symmetric fifth remains open.
 
 From =notes/C1308= run =sage -python selmer_relative_regulator.py=
 with Sage 10.9. Compare stdout with [[file:selmer_relative_regulator.json][the certificate]] and run
@@ -179,4 +179,4 @@ with Sage 10.9. Compare stdout with [[file:selmer_relative_regulator.json][the c
 the marked tower, certifies the embedding permutations, and checks the
 logarithms and determinants with 4096-bit Arb balls. The three determinant
 evaluations share the same field and root enclosures. The integer bound
-uses the local cohomology proof above. The Hecke value is unevaluated.
+uses the local cohomology proof above. The later enclosure supplies the Hecke value in this formula.

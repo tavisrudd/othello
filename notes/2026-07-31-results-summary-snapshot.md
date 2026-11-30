@@ -1,6 +1,6 @@
 # Portfolio results summary snapshot
 
-**Date:** 2026-09-17
+**Date:** 2026-09-17. The cubic-threefold section includes a 2026-11-30 arithmetic update.
 
 A self-contained summary of the major results of an ongoing programme in
 finite geometry, coding theory, and combinatorial game theory. It is written
@@ -1242,6 +1242,17 @@ certificate are closed. The higher relative theorem over a localization of
 not another finite-field census.
 
 ## The cubic-threefold stabilization programme: the exotic cubic realization
+
+**Arithmetic follow-up, 2026-11-30.** Fano surfaces of lines in the cubic
+pencil give two rational cycles on the fifth power
+of the elliptic curve 176c2. They are independent modulo geometric
+algebraic equivalence and give an integral basis of the seven-adic
+Bloch–Kato Selmer group for the symmetric fifth (with Tate twist \(-2\)
+in the covariant convention). A certified Hecke value eliminates the
+last possible ideal-class obstruction without GRH. The symmetric-fifth
+L-function has central order zero or two. Exact central vanishing is the
+remaining step toward equality with the Selmer dimension. This result
+is recorded in the research notes. [Theorem and reproducible certificate](C1308/report--unconditional-selmer-basis.org)
 
 This began as quarantined research built after the fifth paper was frozen, and
 it now has several manuscript outputs of its own. The **one-stabilization epilogue** proves

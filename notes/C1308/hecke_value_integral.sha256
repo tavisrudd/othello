@@ -1,0 +1,20 @@
+# 908 bytes  selmer_basis.sha256
+cc1126adb1a5f2bdbb36842573767efb1a1845b8e9a5f6f9c33e2d40a733e496  selmer_basis.sha256
+# 516 bytes  hecke_unit_separation.sha256
+36bfc2d9097e8958f382e2072aac6814d023cfc38ed4aa79fd20c27be0491fb7  hecke_unit_separation.sha256
+# 5627 bytes  selmer_descent_fields.py
+559828f33c06ba03311c72684ac9fbdc8861f51a91828460a3d6f6fba932ffe4  selmer_descent_fields.py
+# 7837 bytes  hecke_value_estimate.py
+ffc9f69858de1ec82dc6bce07299d513310a2e897f5693da9c77c75dd079efbc  hecke_value_estimate.py
+# 9313 bytes  hecke_ray_character.py
+046a572a56d067660cd68e680818133edea3c49cdad4953d4bd845db44861bf1  hecke_ray_character.py
+# 1107 bytes  hecke_ray_character.json
+b393b058725e8a5b2fb60c9d7dbb2d700fd021cb9cc9297d4a2650195be4c00f  hecke_ray_character.json
+# 1519 bytes  hecke_prime_stream.c
+46e5a753de55dbc3aeedc9b624e01ee73877139d785f1cd94fdb5e7e4e865f66  hecke_prime_stream.c
+# 3017 bytes  hecke_prime_moments.cpp
+982dbeb3b0cbc12f1a73c75be405b4325a7dd16b5a0c0d49c23f875393625209  hecke_prime_moments.cpp
+# 11488 bytes  hecke_value_integral.py
+ce60281259eeaab0b5b4ff163d5d8c8ff2ff908fac8067c6b3ee0f6800f58113  hecke_value_integral.py
+# 1149 bytes  hecke_value_integral.json
+c831175429a96f43ee0c534712a4739379edb23bcb2f5e365aa75a3a2a9d6d76  hecke_value_integral.json

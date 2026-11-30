@@ -1,0 +1,248 @@
+#+title: The two Fano classes span the seven-adic Selmer group on 176c2
+#+date: 2026-11-30
+
+* The basis theorem
+:PROPERTIES:
+:ID: org:01a22ee1-a60a-7748-83f9-7fedcd732ba4
+:ADDED: [2026-11-30 Mon 16:54]
+:END:
+
+For the elliptic curve \(E/\mathbb Q\) with Cremona label 176c2, let
+\(T=\operatorname{Sym}^5T_7(E)(-2)\) in the covariant convention.
+The rational Fano cycles \(A,B\) on \(E^5\) give a basis of
+\(H^1_f(\mathbb Q,T\otimes\mathbb Q_7)\). They give a
+\(\mathbb Z_7\)-basis of its preimage in \(H^1(G_{\mathbb Q,S},T)\)
+for \(S=\{2,7,11,\infty\}\). The proof uses no generalized Riemann
+hypothesis. The [[file:report--order-two-at-29.org][analytic order]] of the symmetric fifth at 3 is either
+zero or two. An unconditional proof of central vanishing would establish
+equality with the Selmer dimension.
+
+The decision comes from a different L-function. For the faithful
+order-six Hecke character \(\psi\) of the octic line field \(K\),
+the [[file:hecke_value_integral.json][finite calculation with error bounds]] gives
+\[
+  0.859331516345 \ \le |L_K(1,\psi)|^2 \le\ 0.859331530000 .
+\]
+This entire interval lies inside the [[file:report--hecke-value-estimate.org][unit-index isolation interval]]
+\([0.859331486,0.859331560]\). In that interval the only possible
+normalized rational is \(1\). Thus \(Y=1/6028141824\) and
+\(W=12^4Y=1/290709\) exactly. The seven-adic valuation is zero, so
+the [[file:report--relative-class-number.org][relative class-number formula]] kills both faithful 7-class components.
+The [[file:report--conditional-selmer-basis.org][two independent local equations]] now bound the Selmer dimension
+by two unconditionally. The [[file:report--rational-pair-97.org][unit minor at 23 and 97]] gives both the lower
+bound and the integral basis.
+
+* Recovering the character and the sign of its functional equation
+:PROPERTIES:
+:ID: org:01a22ee1-a60a-7748-83f9-7fec2d07c6a0
+:ADDED: [2026-11-30 Mon 16:54]
+:END:
+
+Start with the marked cyclic sextic extension \(M/K\) in the
+[[file:report--seven-adic-selmer-descent.org][torsion-field construction]]. Its quadratic and cubic subextensions
+determine the two faithful characters up to interchange. Their conductors
+are the quadratic discriminant and the ideal square root of the cubic
+discriminant, by the conductor-discriminant formula. The conductor of
+the product is their ideal least common multiple because the character
+orders are coprime. Its norm is \(200704=448^2\). Only the first real
+place in the defining polynomial's real-root ordering ramifies.
+
+The [[file:hecke_ray_character.py][character verifier]] clears the denominators of the generating
+elements before computing the relative discriminants. It certifies the
+class number and units of the octic with PARI. The ray group is
+\(C_6^2\times C_2^2\). Of its primitive order-six characters, two have
+the required quadratic and cubic norm groups. We choose the character
+taking the value \(\zeta_6^2\) on the octic prime of ramification index
+seven above 11. Complex conjugating this choice preserves the final
+squared modulus. See the [[https://pari.math.u-bordeaux.fr/dochtml/html-stable/Galois_theory_and_class_field_theory.html][PARI class field functions]].
+
+Write \(\mathfrak f\) for the finite conductor and
+\(\mathfrak d\) for the different of \(K\). The product is principal.
+Take a generator \(b\) positive at the sign-ramified real place. In
+the primitive Hecke Gauss-sum formula the ideal correction for
+\(\mathfrak f\mathfrak d/b\) is one. With \(u\) also lifted positive
+at that place, the root number is
+\[
+ \epsilon=\frac{-i}{448}\sum_{u\in(\mathcal O_K/\mathfrak f)^\times}
+    \psi((u))\,\exp(2\pi i\,\operatorname{Tr}(u/b)).
+\]
+This is the principal-ideal case of the Hecke root-number formula.
+See [[https://magma.maths.usyd.edu.au/~watkins/papers/hecke.pdf#page=6][Watkins on the local Gauss factors]]. The additive quotient has exponent 28. The verifier sums all 82,944
+terms exactly in \(\mathbb Q(\zeta_{84})\), checks
+\(\epsilon\bar\epsilon=1\), and compares with PARI's separate
+root-number evaluation. The [[file:hecke_ray_character.json][character certificate]] records \(7\epsilon\)
+in the power basis with \(\zeta_{84}=\exp(2\pi i/84)\).
+
+At good rational primes the character is induced from \(a\det^2\)
+on the marked line, where \(a\) acts on a generator of that line.
+For each orbit of length \(f\) on the eight projective lines, let
+\(\lambda\) be the accumulated scalar for \(\det(g)^2 g\) over the
+orbit. Its inverse Euler factor is \(1-\zeta_6^{\log_3\lambda}T^f\).
+The trace and determinant on \(E[7]\) determine \(g\) up to conjugacy,
+except for a repeated eigenvalue. Complete splitting in the octic
+distinguishes a scalar from a Jordan block. At the good polynomial-index
+prime 41 the maximal order has five places. At 2 and 7 both octic
+places divide the conductor. The factor at 11 is
+\((1-T)(1-\zeta_6^2 T)\), from the two unramified character values.
+Multiplying each good inverse Euler factor by its conjugate recovers
+the four-field zeta quotient on all 48 conjugacy classes. The verifier
+compares individual oriented factors with the ray character at the
+rational primes through 199 and at the completely split prime 65731.
+
+* Bounding all omitted primes without a zero-free hypothesis
+:PROPERTIES:
+:ID: org:01a22ee1-a60a-7748-83f9-7feb62c11425
+:ADDED: [2026-11-30 Mon 16:54]
+:END:
+
+The completed Hecke function, up to a constant, is
+\(\Lambda(w)=D^w\Gamma(w)^4 L(w,\psi)\), with
+\(D=\sqrt{2^{16}7^9 11^6}/(2\pi)^4\). Four gamma factors arise from
+the three complex places and the pair of real places of opposite parity.
+It is entire and satisfies \(\Lambda(w)=\epsilon\overline{\Lambda(1-\bar w)}\).
+For \(c=10\) or 11 put
+\[
+ g_c(w)=\left(\frac{\Gamma(c)\Gamma(c+1)}
+                      {\Gamma(c+w)\Gamma(c+1-w)}\right)^2.
+\]
+This entire weight is symmetric about \(1/2\), with \(g_c(1)=1\).
+Shifting the contour for \(\Lambda(w)g_c(w)/(w-1)\) and using the
+functional equation on the reflected line gives
+\[
+ L(1,\psi)=\frac1{2\pi i}\int_{(7)}
+ D^{w-1}\Gamma(w)^4 g_c(w)
+ \left(\frac{L(w,\psi)}{w-1}+
+       \epsilon\frac{L(w,\bar\psi)}{w}\right)\,dw .
+\]
+At the two outer lines Stirling's formula, the functional equation
+and absolute convergence give polynomial decay. In between, the
+strip bound follows by Phragmén–Lindelöf for the completed function
+times the weight. This justifies the horizontal displacements. See
+also [[https://arxiv.org/abs/math/0207280][Dokchitser on split functional equations]].
+
+Replace both L-functions by their products over \(p\le B=400000000\).
+On \(\Re w=s=7\), the absolute Dirichlet-series mass of omitted ideals
+is at most \(8\zeta(s)^8\sum_{p>B}p^{-s}\). Indeed an omitted ideal is
+divisible by a prime over such a \(p\), with norm at least \(p\), and
+the octic has at most eight such places. Partition \((B,4B]\) into
+intervals of length \(B/64\), use exact prime counts and the left
+endpoint in each, then bound all integers beyond \(4B\) by an integral.
+
+Gamma recurrence makes the absolute weight on \(w=s+it\) a rational
+function of \(t^2\). After division by \(((c-1)!c!)^2\) it equals
+\[
+  \frac{\prod_{k=c+1-s}^{s-1}(k^2+t^2)}
+       {\prod_{j=s}^{s+c-1}(j^2+t^2)} .
+\]
+The denominators are distinct. Partial fractions and
+\(\int_{\mathbb R}(j^2+t^2)^{-1}\,dt/(2\pi)=1/(2j)\) give its
+integral exactly. Multiplying by \(D^{s-1}(1/(s-1)+1/s)\) and the
+omitted mass bounds the error. At \(c=10\) it is below
+\(3.681\cdot 10^{-9}\) in \(L(1,\psi)\).
+
+* Evaluating the finite product with certified rounding
+:PROPERTIES:
+:ID: org:01a22ee1-a60a-7748-83f9-7fea9b08cc53
+:ADDED: [2026-11-30 Mon 16:54]
+:END:
+
+Move the finite-product integral to \(\Re w=3\). All its Euler
+denominators are nonzero for \(\Re w>0\), and this move stays to the
+right of the two kernel poles. Use nodes \(w=3+ijh\) through
+\(|jh|=50\). For \(c=10\) use \(h=1/12\), giving 1,201 nodes.
+For \(c=11\) use \(h=1/13\). On the boundary lines \(x=2,4\), the
+absolute gamma weight is a product of \((j^2+t^2)^{-1}\), times
+\(((c-1)!c!)^2\), with index ranges \([x,x+c-1]\) and \([x,c-x]\).
+Its integral divided by \(2\pi\) is at most \(x/2\) times its value
+at zero, by integrating one denominator and bounding the others at
+zero. Including the zeta and rational factors gives boundary norms
+\(M_2,M_4\). Shifting the nonzero Fourier modes to those lines gives
+trapezoidal error at most
+\((M_2+M_4)/(\exp(2\pi/h)-1)\). The formula is the strip argument of
+[[https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf#page=16][Trefethen and Weideman, Section 5]].
+On the central line the gamma weight decays at least as fast as
+\(((c-1)!c!)^2 |t|^{-(4c-10)}\). Each rational kernel contributes
+one more inverse power. Integrating this decreasing bound from 50
+encloses both omitted node tails.
+
+The [[file:hecke_prime_stream.c][native prime calculation]] covers 21,336,326 rational primes. The
+[[file:hecke_prime_moments.cpp][integer sums]] collect \(\operatorname{tr}(g_p^k)/k\) in the logarithm
+of each local factor, with the trace on inertia invariants at bad
+primes. For \(n=p^k\le 2^{44}\) write \(n=m(1+u)\) with an integer
+bin centre and \(0\le u<1/128\). Sum the first 21 terms of
+\((1+u)^{-w}\) using exact integer moments for both coordinates in
+\(\mathbb Z[\zeta_6]\). The [[file:hecke_value_integral.py][interval calculation]] bounds the remaining
+Taylor terms by a geometric tail using \(|w|\le51\) and
+\(\sum_{p,k}8/(k p^{3k})=8\log\zeta(3)\). Every omitted prime power
+has \(k\ge2\). With \(b=3/4\) its total log error is at most
+\(8(2^{44})^{b-3}\zeta(2b)/(1-2^{-b})\). The calculation inflates
+both complex coordinates before exponentiating and uses 192-bit Arb
+balls throughout the quadrature. It finally adds the three absolute
+errors before squaring the modulus.
+
+Both choices of weight land inside the isolation interval after every
+error is included.
+
+| Weight parameter | Mesh | Enclosure for the squared modulus |
+|------------------+------+-----------------------------------|
+|               10 | 1/12 | [0.859331516345, 0.859331530000]  |
+|               11 | 1/13 | [0.859331514425, 0.859331531920]  |
+
+* Consequences and mystery ledger
+:PROPERTIES:
+:ID: org:01a22ee1-a60a-7748-83f9-7fe90ce6ed6b
+:ADDED: [2026-11-30 Mon 16:54]
+:END:
+
+The isolation also gives \(N=[C:G']\) in the notation of the
+[[file:report--hecke-value-estimate.org][unit subgroup calculation]]. Away from 2 and 3 the valuation of \(N\)
+is the length of the entire faithful ideal-class component.
+Consequently, at each prime \(\ell\ge5\) the order of this component
+equals the \(\ell\)-part of the remaining relative-unit index. The
+order identity requires neither that \(G'=C\) nor a computation of the
+full degree-48 class group.
+
+The same evaluation determines the squared norm of a leading
+coefficient. Reflection at zero gives an exact zero of order four
+for \(L_K(s,\psi)\), since its value at one is nonzero. With the
+[[file:report--relative-class-number.org][four-by-four unit logarithm matrix]] \(Z\),
+\[
+ \left|\lim_{s\to0}s^{-4}L_K(s,\psi)\right|^2
+       =D^2 |L_K(1,\psi)|^2=256|\det Z|^2/290709 .
+\]
+The symmetric-fifth central value remains open. Its rank prediction
+on this curve now reduces to that single vanishing statement. The
+[[file:report--order-two-at-29.org][local symmetric-power argument]] also explains why changing the CM
+base field cannot meet the supercuspidal hypothesis in Corato-Zanarella’s
+alternative criterion.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22ee1-a60a-7748-83f9-7fe8f025e385
+:ADDED: [2026-11-30 Mon 16:54]
+:END:
+
+From =notes/C1308= with Sage 10.9, PARI 2.17.3 and GMP development
+headers, build the two native verifiers and run the following. Where
+headers and libraries use a nonstandard prefix, supply the compiler's
+include and library search paths for those packages.
+
+#+begin_src sh
+cc -O3 -std=c11 hecke_prime_stream.c -lpari -o /tmp/hecke-prime-stream
+c++ -O3 -std=c++17 hecke_prime_moments.cpp -lgmpxx -lgmp -o /tmp/hecke-prime-moments
+sage -python hecke_ray_character.py > /tmp/hecke-ray.json
+cmp /tmp/hecke-ray.json hecke_ray_character.json
+sage -python hecke_value_integral.py --stream /tmp/hecke-prime-stream \
+  --collector /tmp/hecke-prime-moments --jobs 8 > /tmp/hecke-value.json
+cmp /tmp/hecke-value.json hecke_value_integral.json
+sha256sum -c hecke_value_integral.sha256
+#+end_src
+
+The [[file:hecke_value_integral.sha256][manifest]] pins the generators, inputs and compact certificates with
+byte counts. The prime stream and the exact integer moment table are
+reproducible intermediates whose hashes are in the result. The stream
+has independently counted shards and sampled elliptic traces. A
+small complete product is compared at three complex arguments with
+direct prime-ideal evaluations of the ray character. Both full
+quadratures share the prime stream, PARI arithmetic and Arb. Their
+weights, meshes and truncation error bounds differ.

@@ -1,0 +1,39 @@
+{
+  "quadratures": [
+    {
+      "gamma_parameter": 10,
+      "mesh_denominator": 12,
+      "finite_squared_in_trillionths": [
+        859331523172,
+        859331523173
+      ],
+      "unconditional_squared_in_trillionths": [
+        859331516345,
+        859331530000
+      ],
+      "mesh_error_upper_in_quadrillionths": 1184,
+      "node_tail_upper_in_quadrillionths": 1,
+      "log_error_upper_in_units_1e_minus_27": 5
+    },
+    {
+      "gamma_parameter": 11,
+      "mesh_denominator": 13,
+      "finite_squared_in_trillionths": [
+        859331523172,
+        859331523173
+      ],
+      "unconditional_squared_in_trillionths": [
+        859331514425,
+        859331531920
+      ],
+      "mesh_error_upper_in_quadrillionths": 3,
+      "node_tail_upper_in_quadrillionths": 1,
+      "log_error_upper_in_units_1e_minus_27": 5
+    }
+  ],
+  "isolated_normalized_rational": 1,
+  "exact_Y_denominator": 6028141824,
+  "independent_small_product_prime_bound": 197,
+  "prime_stream_sha256": "8d050c149263e58b3dfb6e44182a3172384cb6ac23b7ead138bd2a3790c32d38",
+  "moment_table_sha256": "de9e10c9741fd5ef719bebbc4a7e3280de62bcc5e7679195bc6d8be0861b61b9"
+}

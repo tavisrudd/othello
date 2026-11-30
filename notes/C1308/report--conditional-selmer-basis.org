@@ -7,6 +7,9 @@
 :ADDED: [2026-11-30 Mon 15:43]
 :END:
 
+The [[file:report--unconditional-selmer-basis.org][unconditional basis proof]] now removes the class-character hypothesis
+in the statement below. It uses the same two local equations.
+
 For \(E:y^2=x^3-x^2-77x+289\) (176c2), put
 \(T=\operatorname{Sym}^5T_7(E)(-2)\) and \(V=T\otimes\mathbb Q_7\).
 Assume the Riemann hypothesis for the nontrivial unramified ideal-class
@@ -137,8 +140,8 @@ is used in the rank test.
   from four to two. The first moment coordinate is identically zero on
   units for this marking. The second supplies the independent equation.
 - Both faithful components vanish on the full small-prime span.
-  The remaining algebraic question is whether a global faithful
-  7-class can escape this span without GRH.
+  The certified octic Hecke value also eliminates every global
+  faithful 7-class unconditionally.
 - The [[file:report--relative-class-number.org][relative class-number formula]] uses the same four units in a
   four-by-four determinant. After a fixed normalization, the period
   norm is an integer divided by their relative-unit index.

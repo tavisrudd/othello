@@ -7,6 +7,9 @@
 :ADDED: [2026-11-30 Mon 14:24]
 :END:
 
+The [[file:report--unconditional-selmer-basis.org][unconditional basis theorem]] now discharges the class-group condition
+identified by this descent.
+
 For \(E:y^2=x^3-x^2-77x+289\) (176c2), put
 \(T=\operatorname{Sym}^5T_7(E)(-2)\) in the covariant convention and
 \(V=T\otimes\mathbb Q_7\). The two rational Fano classes \(A,B\)
