@@ -31,6 +31,10 @@ Fano classes in the 7-adic Bloch–Kato Selmer group and restrict the
 symmetric-fifth analytic order to zero or two. Proving exact central
 vanishing would establish order two. The Selmer lower bound also
 holds for density one of the integral parameters in the reciprocal family.
+The [[file:report--central-vanishing-base-change.org][biquadratic transfer]] preserves the analytic order and gives a nonzero
+37-adic Selmer class. At 11 the known local rigidity test misses 37.
+Testing the Fano cycle at 71 with coefficients modulo 29 is the next
+way to meet that local condition.
 
 The [[file:report--quadratic-fano-transfers.org][quadratic-transfer theorem]] exhausts the mixed isogeny classes of
 324c2 and its minus-nineteen twist. Direct Fano transfers to the

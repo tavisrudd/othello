@@ -1,0 +1,102 @@
+#+title: Transferring the central-vanishing question for 176c2 to a CM field
+#+date: 2026-11-30
+
+* The same analytic order over two fields
+:PROPERTIES:
+:ID: org:01a22e34-ca99-7018-90a7-16c3db8eb43c
+:ADDED: [2026-11-30 Mon 13:45]
+:END:
+
+Let \(E:y^2=x^3-x^2-77x+289\), let \(F=\mathbb Q(\sqrt3,\sqrt{-11})\),
+and write \(L_d(s)=L(\operatorname{Sym}^5 E^{(d)},s)\) for the arithmetic
+normalization of the standard L-function of the quadratic twist. Then
+\[
+ \operatorname{ord}_{s=3}L_F(\operatorname{Sym}^5 E,s)
+ =\operatorname{ord}_{s=3}L_1(s)\in\{0,2\}.
+\]
+Indeed the regular representation of the biquadratic Galois group is
+the sum of its four quadratic characters, including the trivial one.
+Artin formalism and the odd exponent five give
+\(L_F=L_1L_3L_{-11}L_{-33}\), including the ramified local factors.
+Each companion factor is nonzero at the center by the following strict
+bounds. The previous [[file:report--selmer-and-central-value.org][curvature bound]] gives the two possible orders.
+
+| Twist | Symmetric-fifth conductor | Coefficients | Lower | Upper |
+|-------+---------------------------+--------------+-------+-------|
+|     3 |                1878498864 |       400000 | 0.945 | 0.947 |
+|   -11 |                7256313856 |       800000 | 5.389 | 5.392 |
+|   -33 |               20663487504 |      1400000 | 0.383 | 0.386 |
+
+[[file:cm_transfer.py][The calculation]] uses the existing rigorous contour bounds with the
+twisted minimal models, their own conductors and independent good-prime
+point counts. All three symmetric fifths have sign +1. For the twist by
+−11 the elliptic curve itself has sign −1. Thus its elliptic central value
+is exactly zero even though its symmetric-fifth central value exceeds
+5.389. An ordinary elliptic winding-symbol zero cannot imply the desired
+symmetric-fifth zero. The higher-rank cohomological period formula of
+[[https://arxiv.org/abs/1106.4249][Grobner and Raghuram, Theorem 6.7.1]] would require evaluating a period
+on the symmetric-fifth automorphic representation of GL(6).
+
+* A nonzero class at coefficient prime 37
+:PROPERTIES:
+:ID: org:01a22e34-ca99-7018-90a7-16c2bd6ad92f
+:ADDED: [2026-11-30 Mon 13:45]
+:END:
+
+For the first rational Fano cycle from the
+[[file:report--rational-pair-97.org][reciprocal-pair construction]], the graph evaluation at 31 sends both
+markings to the same point. In the quotient chart each gives (23,16).
+Their half-trace on the minimal curve is (24,23) of order 37.
+The [[file:selmer_37.json][local certificate]] records all five edge coordinates and checks the
+cup equations and the line count for each conjugacy class. Here the
+characteristic polynomial at 31 has distinct roots 1 and 31 modulo 37,
+as required by the graph construction. The projector denominators
+2, 3 and 5 are all invertible at 37.
+
+Consequently the mod-37 image of the rational cycle is nonzero. For
+\(T=\operatorname{Sym}^5T_{37}(E)(-2)\), Frobenius at 5 has
+\(\det(1-F_5\mid T)=10044/125\equiv25\pmod {37}\).
+This excludes global torsion invariants in \(T\otimes\mathbb Q_{37}/\mathbb Z_{37}\).
+The integral class therefore survives in rational cohomology. The
+[[file:report--selmer-and-central-value.org][local Selmer argument]] applies since E has good reduction at 37.
+Restriction to F preserves the finite local conditions and is injective
+by corestriction. Thus there is a nonzero 37-adic Selmer class over
+both fields. Only one class was tested at 37.
+
+* What still prevents exact central vanishing
+:PROPERTIES:
+:ID: org:01a22e34-ca99-7018-90a7-16c1f14c8bc4
+:ADDED: [2026-11-30 Mon 13:45]
+:END:
+
+[[https://arxiv.org/html/2509.18615v1#S5.SS1][Peng, Theorem 5.1.8]] would imply central vanishing over F given a
+nonzero Selmer class at an admissible coefficient prime. The real subfield
+is quadratic, and modularity over it follows by real quadratic base change
+of the non-CM elliptic modular form. Lemma 5.1.7 gives admissibility
+outside a finite exceptional set. The proven class at 7 falls below the
+required lower bound 14; the class at 37 clears that bound.
+
+At each place of F above 11 the residue field has size 11. The real
+quadratic field splits at 11 and its CM extension is ramified there.
+In dimension six, the multiplicative-reduction argument of
+[[https://arxiv.org/abs/2108.06998][Liu, Tian, Xiao, Zhang and Zhu, Proposition 4.1.1 (arXiv version)]]
+requires the coefficient prime to avoid the product of \(11^i-1\) for
+\(1\le i\le6\). The order of 11 modulo 37 is exactly six
+(\(11^3=-1\bmod37\)). Thus this sufficient proof of local rigidity
+does not apply. Actual admissibility at 37 remains undecided.
+
+The next local test is at 71 with coefficients modulo 29. There are
+87 points on E over the residue field, −11 is a square, and the order
+of 11 modulo 29 is 28. These facts clear this obstruction at 11.
+The Fano graph value and full admissibility at 29 still need verification.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a22e34-ca98-71c7-ab10-dc0cad913d62
+:ADDED: [2026-11-30 Mon 13:45]
+:END:
+
+Use Sage 10.9 with its bundled PARI. In this directory run
+=sage -python cm_transfer.py= and =sage -python selmer_37.py=. Compare
+the outputs with [[file:cm_transfer.json][the twist bounds]] and [[file:selmer_37.json][the graph evaluation]].
+[[file:cm_transfer.sha256][The manifest]] pins both computations and their inputs.

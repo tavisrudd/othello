@@ -42,16 +42,19 @@ def error_budget(power, d, scale, cutoff):
     return alias, omitted_samples, omitted_coefficients
 
 
-def intervals(m, conductor, cutoff, powers):
+def intervals(m, conductor, cutoff, powers, model=(0, -1, 0, -77, 289)):
     d = (m+1)//2
     scale = REAL(conductor).sqrt() / (2*PI)**d
-    data = pari.ellinit([0, -1, 0, -77, 289]).lfunsympow(m)
+    data = pari.ellinit(list(model)).lfunsympow(m)
     assert list(data[2]) == sorted(x for i in range(d) for x in (-i, 1-i))
     assert list(data)[3:6] == [2*d, conductor, 1]
     coefficients = pari.lfunan(data, cutoff)
     # Check the symmetric-power trace against independent good-prime point counts.
+    a1, a2, a3, a4, a6 = model
     for p in (3, 5, 7, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47):
-        affine = sum((y*y - x**3 + x*x + 77*x - 289) % p == 0
+        if conductor % p == 0:
+            continue
+        affine = sum((y*y + a1*x*y + a3*y - x**3 - a2*x*x - a4*x - a6) % p == 0
                      for x in range(p) for y in range(p))
         trace = p - affine
         previous, current = 1, trace
