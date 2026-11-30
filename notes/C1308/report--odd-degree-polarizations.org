@@ -247,7 +247,7 @@ not been used.
   The residual action on \(T[2]\) is cyclic of order three (the
   irreducible 2-division cubic has square discriminant), with
   centralizer \(\mathbf F_4\). A rational scalar level-two kernel is
-  impossible by the dimension count. Test the stable subgroups at
-  scalar level four using the actual action on \(T[4]\), and test any
-  surviving quotient for indecomposability. Identifying a cubic and
-  proving independence from the known cycle are separate gates.
+  impossible by the dimension count. The
+  [[file:report--level-twelve-fivefold.org][level-four and level-twelve calculation]] settles scalar level four and
+  one complete family of mixed gluings. Other even-degree sources and
+  independence from the known cycle remain open.

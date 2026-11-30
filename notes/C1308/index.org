@@ -118,8 +118,12 @@ The [[file:report--odd-degree-polarizations.org][polarization calculation]] excl
 with an odd-degree rational isogeny from the twist's fifth power as a
 cubic intermediate Jacobian. All twelve possible rank-five lattices
 split off an elliptic factor. This includes level-nine gluing on both
-elliptic representatives. The next direct test is rational level-four
-gluing using the action on 4-torsion.
+elliptic representatives. Scalar level four also splits. The
+[[file:report--level-twelve-fivefold.org][level-twelve construction]] gives a geometrically indecomposable
+principal polarization over the rationals. Two automorphisms and
+complex conjugation rule out a cubic intermediate Jacobian for all
+16 indecomposable gluings among the 81 tested. Other 4-primary kernels
+at level twelve remain open.
 
 A second rational class on this twist would require a different cycle
 construction. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the
