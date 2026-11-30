@@ -1,0 +1,155 @@
+{
+  "exceptional_frobenius": [
+    {
+      "neighbour": [],
+      "original": [
+        0,
+        3,
+        6
+      ],
+      "p": 7
+    },
+    {
+      "neighbour": [
+        6,
+        24,
+        29
+      ],
+      "original": [],
+      "p": 31
+    }
+  ],
+  "frobenius_squares": [
+    {
+      "ell": 5,
+      "nonsplit": [
+        7,
+        -1,
+        3
+      ],
+      "split": [
+        13,
+        -1,
+        4
+      ]
+    },
+    {
+      "ell": 7,
+      "nonsplit": [
+        5,
+        -3,
+        6
+      ],
+      "split": [
+        23,
+        3,
+        2
+      ]
+    },
+    {
+      "ell": 11,
+      "nonsplit": [
+        7,
+        -1,
+        6
+      ],
+      "split": [
+        13,
+        -1,
+        4
+      ]
+    },
+    {
+      "ell": 13,
+      "nonsplit": [
+        5,
+        -3,
+        5
+      ],
+      "split": [
+        7,
+        -1,
+        12
+      ]
+    }
+  ],
+  "level_three": [
+    {
+      "dimension": 0,
+      "quadratic": 1,
+      "rational": 1,
+      "spaces": 1,
+      "support": [
+        0
+      ]
+    },
+    {
+      "dimension": 1,
+      "quadratic": 120,
+      "rational": 40,
+      "spaces": 40,
+      "support": [
+        3
+      ]
+    },
+    {
+      "dimension": 2,
+      "quadratic": 1080,
+      "rational": 40,
+      "spaces": 40,
+      "support": [
+        4
+      ]
+    }
+  ],
+  "marked_group": {
+    "fixed_positions": 2,
+    "group": 60,
+    "involutions": 15,
+    "minus_dimension": 2,
+    "plus_dimension": 3
+  },
+  "mod_four": [
+    {
+      "character": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "group": 48,
+      "order": 64
+    },
+    {
+      "character": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "group": 24,
+      "order": 64
+    },
+    {
+      "character": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "group": 24,
+      "order": 64
+    },
+    {
+      "character": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "group": 24,
+      "order": 64
+    }
+  ],
+  "schema": 1
+}

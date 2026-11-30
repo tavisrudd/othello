@@ -1,0 +1,323 @@
+#+title: Quadratic fields and Fano transfers on the minus-nineteen twist of 324c2
+#+date: 2026-11-30
+
+* One mixed cubic and one exceptional quadratic field
+:PROPERTIES:
+:ID: org:01a22e0c-c2dd-73d6-8cfa-df0f8cfbaf61
+:ADDED: [2026-11-30 Mon 13:01]
+:END:
+
+Let \(E:y^2=x^3-189x-999\), \(T=E^{(-19)}\), and
+\(K=\mathbb Q(\sqrt{-19})\). Write \(X_3,X_9\) for the two smooth
+marked cubics in the [[file:report--rational-cubic-isogeny-class.org][rational polarization census]], with intermediate
+Jacobians isogenous over the rationals to \(E^5,T^5\) respectively.
+
+*Mixed-power theorem.* The table gives all smooth cubic threefolds \(X\)
+over \(\mathbb Q\) with \(J(X)\sim_{\mathbb Q}T^a\times E^{5-a}\),
+up to isomorphism over \(\mathbb Q\), with arbitrary isogeny degree.
+
+| Copies \(a\) of \(T\) | Cubic |
+|-----------------------+-------|
+|                     0 | \(X_3\) |
+|                     1 | None |
+|                     2 | \(X_3\) twisted by its marked involution through \(K\) |
+|                     3 | \(X_9\) twisted by its marked involution through \(K\) |
+|                     4 | None |
+|                     5 | \(X_9\) |
+
+*Quadratic-transfer theorem.* Fix a quadratic number field \(F\).
+Allow all smooth cubics over \(F\), including those with no given
+model over the rationals, and five \(F\)-maps from their Fano surfaces
+to \(T_F\). Take the signed symmetric-fifth projected cycle as in the
+[[file:report--marking-and-detector.org][projector calculation]], then trace from \(F\) to \(\mathbb Q\). If
+\(F\ne\mathbb Q(\sqrt{-3})\), these traces span exactly the known
+nonzero rational line in
+\(\operatorname{Griff}^3(T^5_{\overline{\mathbb Q}})\otimes\mathbb Q\).
+Over \(K\) the direct construction before trace spans a two-dimensional
+space with one line in each quadratic character. Only the \(X_9\) line survives trace.
+
+The exceptional field genuinely acquires new labelled isogeny kernels.
+At scalar level three every one of its 1,201 kernels gives a polarized
+product. At arbitrary isogeny degree its search reduces to finite data
+on the same 74 rank-five lattices as the rational census, as described
+below. A second rational class on \(T^5\) remains open.
+
+* Descent of the whole polarized isogeny class
+:PROPERTIES:
+:ID: org:01a22e0c-c2dd-73d6-8cfa-df0ef5b9c28e
+:ADDED: [2026-11-30 Mon 13:01]
+:END:
+
+For a non-CM elliptic curve \(A/\mathbb Q\) and field \(F\) in
+\(\overline{\mathbb Q}\), let \(\mathcal O_\ell(F)\) be the integral
+span of the Galois image on \(T_\ell A\). It is an algebra because
+the image is a group. If \(\mathcal O_\ell(F)=\mathcal O_\ell(\mathbb Q)\)
+at every prime, base change is an equivalence between the categories
+of polarized abelian varieties isogenous over the respective fields to
+\(A^r\), in any rank. Here a polarization means its homomorphism to
+the dual. In particular principal polarizations and isomorphisms descend.
+
+Indeed an \(F\)-isogeny \(A^r\to B\) has finite kernel \(H\). Each
+primary part lies in \(A[\ell^n]^r\) for some \(n\) and is a module
+for the reduction of \(\mathcal O_\ell(F)\) acting diagonally.
+Equality of orders makes \(H\) rational, so the quotient with its
+quotient map descends. For two descended quotients every geometric
+rational homomorphism between them is defined over \(\mathbb Q\):
+transport along their rational isogenies and use
+\(\operatorname{End}^0_{\overline{\mathbb Q}}A=\mathbb Q\).
+This also holds integrally since the Hom groups are torsion-free.
+Applying the same argument to the dual gives descent of the
+polarization, which is still principal if it was principal over \(F\).
+
+For \(E\) here we claim equality of these orders for every quadratic
+\(F\ne\mathbb Q(\sqrt{-3})\). The claim is identical for \(T\)
+since multiplying the matrices of each individual Galois element
+by its scalar twist sign preserves their integral span on any subgroup.
+
+- At \(\ell>13\) the [[file:report--isogeny-trace-obstruction.org][rational residual image calculation]] gives the
+  full general linear group. A subgroup of index at most two contains
+  the upper and lower transvections, each of odd order. Their differences
+  from the identity and their products generate all matrix units.
+  Reduction and Nakayama's lemma give the full integral matrix ring.
+  The large-prime input uses [[https://pi.math.cornell.edu/~zywina/papers/EffectiveModl.pdf][Zywina, Theorem 1.2]].
+- At \(\ell=5,7,11,13\) every Frobenius square belongs to the
+  restricted image. In the table \(p_s,p_n\) give squares with
+  distinct split and irreducible characteristic polynomials. The last
+  two columns give their discriminants \(a_p^2(a_p^2-4p)\bmod\ell\).
+  The split element gives both eigenprojectors over the residue
+  field. The irreducible element preserves neither line, so its two
+  off-diagonal entries are units in that basis. The resulting
+  algebra contains all matrix units, and lifting works as above.
+
+| \(\ell\) | \(p_s\) | \(p_n\) | Split discriminant | Nonsplit discriminant |
+|----------+---------+---------+--------------------+-----------------------|
+|        5 |      13 |       7 |                  4 |                     3 |
+|        7 |      23 |       5 |                  2 |                     6 |
+|       11 |      13 |       7 |                  4 |                     6 |
+|       13 |       7 |       5 |                 12 |                     5 |
+
+- At 2 use \(T\), whose [[file:report--all-scalar-twelve.org][mod-four image]] is the full preimage of
+  the cyclic order-three group modulo two. Write \(H\) for the
+  restricted image modulo four. It still maps onto the cyclic group.
+  Its intersection with \(I+2M_2(\mathbf F_2)\) has binary dimension
+  at least three under \(I+2m\mapsto m\). The coefficient space of
+  all even elements in the additive span of \(H\) is stable under
+  left multiplication by a lift of a residual generator. It is thus
+  an \(\mathbf F_4\)-vector space and must have binary dimension four.
+  The integral order contains lifts of each \(2e_{ij}\) modulo four.
+  Dividing those lifts by two gives a basis of \(M_2(\mathbb Z_2)\),
+  so the order contains \(2M_2(\mathbb Z_2)\). Its residual algebra
+  is still \(\mathbf F_4\), proving equality. Direct enumeration gives
+  order size 64 modulo four for each of the three index-two groups
+  and the full group.
+- At 3 each of \(E\) and its rational 3-isogenous neighbour has a
+  unique stable line even over a quadratic field. Its three other
+  lines have \(x\)-coordinates given by an irreducible rational cubic
+  that cannot acquire a root in a degree-two extension. The two
+  polynomials are in the [[file:report--odd-degree-polarizations.org][odd-degree proof]]. A cyclic stable
+  9-kernel would give a second stable 3-line on the neighbour after
+  quotienting by the first line. For \(F\ne\mathbb Q(\sqrt{-3})\),
+  the mod-three determinant is nontrivial. Choose an element with
+  determinant \(-1\) modulo three. Its eigenvalues are distinct
+  since the representation is triangular modulo three. Hensel
+  lifting gives integral eigenprojectors in the order. In their
+  basis put the stable line first. Some upper-right coefficient is
+  a unit by uniqueness of the line. All lower-left coefficients
+  are divisible by three and at least one has valuation one by
+  the cyclic 9-kernel exclusion. The algebra is exactly the full
+  inverse image of the triangular matrix algebra modulo three, as
+  over the rationals.
+
+For \(K\) alone there is a shorter proof. The untwisted curve \(E\)
+has good reduction at 19. Its prime-to-19 division fields are
+unramified there and therefore disjoint from \(K\). The restricted
+images agree at those primes, and the full residual image at 19 gives
+the matrix-ring proof above. This argument covers the mixed-power
+theorem without any of the other quadratic-field calculations.
+
+* Recovering the cubic, its rational forms and its transferred cycles
+:PROPERTIES:
+:ID: org:01a22e0c-c2dc-71bb-99ae-69b4fd597457
+:ADDED: [2026-11-30 Mon 13:01]
+:END:
+
+The [[file:report--classification-referee.org][reviewed rational census]] gives exactly 80 polarized classes in
+the pure isogeny class of \(T^5\). Exactly two are geometrically
+intermediate Jacobians of smooth cubics, \(J(X_9)\) and the central
+twist \(J(X_3)^{(-19)}\). The descended projective tangent cone of
+the centered theta divisor is respectively \(X_9\) and \(X_3\).
+A central twist acts on tangent vectors by scalars and preserves this
+projective cone. The descent lemma thus gives, for \(F\ne\mathbb Q(\sqrt{-3})\),
+the same 80 classes over \(F\). If a cubic \(X/F\) has \(J(X)\sim_F T^5\),
+the recovery theorem forces \(X\simeq_F X_9\) or \(X_3\).
+The latter works exactly for \(F=K\), since elsewhere the nontrivial
+quotient character on \(\operatorname{Hom}^0(E,T)\) persists. Both
+work over \(K\). See [[https://purehost.bath.ac.uk/ws/portalfiles/portal/373426370/Prym_varieties_and_cubic_threefolds_over_Z.pdf#page=113][Ciurca, Proposition 4.4.24 and Lemma 4.4.28]].
+
+The geometric automorphism group of each marked cubic is precisely
+its rational \(A_5\). Indeed its geometric polarized Jacobian
+automorphism group has order 120 by the census. The functorial
+projective tangent-cone action recovers every cubic automorphism
+and has \(\{\pm1\}\) in its kernel. The faithful marked action already
+supplies 60 automorphisms. Also \(X_3\) and \(X_9\) are geometrically
+distinct. For a geometric isomorphism \(f:X_3\to X_9\), \(f\) and
+each \(\sigma(f)\) induce the same conjugation of automorphism groups
+because all automorphisms on both sides are rational. Then
+\(f^{-1}\sigma(f)\) belongs to the trivial center of \(A_5\).
+This would descend \(f\) to \(\mathbb Q\), contradicting the distinct
+isogeny classes of the two rational Jacobians.
+
+A cubic in any row of the mixed table becomes one of those cubics
+over \(K\). Since the automorphism group is constant, the cocycles
+for each are the conjugacy classes of homomorphisms from the
+order-two Galois group into \(A_5\). These give the trivial class
+and one involution class. The marked involution fixes two of the six
+coordinate positions and exchanges two pairs. Its eigenspaces on
+the sum-zero representation have dimensions three and two. This is
+also its multiplicity representation on the Jacobian up to isogeny:
+the elliptic norm lines span its tangent space and the elliptic
+endomorphisms are scalars. The two rational projectors \((1\pm g)/2\)
+split those isogeny factors. Twisting changes the quadratic character
+on the two-dimensional summand. A linear involution on the coordinate
+hyperplane realizes the descent in projective four-space. This proves
+existence and uniqueness in each indicated row.
+
+For five rational maps over \(F\), the
+[[file:report--rational-cubic-isogeny-class.org][alternating Albanese argument]] gives zero for a dependent tuple and
+an \(F\)-isogeny \(J(X)\to T^5\) otherwise. On the same Fano surface,
+a change of basis multiplies the class by the rational determinant.
+Over \(K\) the \(X_3\) class uses \(E_K\simeq T_K\), whose conjugate
+is its negative. The five maps therefore give the minus character.
+The \(X_9\) class on \(T^5\) is rational. Their separate
+[[file:report--twist-certificate.org][nonvanishing certificates]] give exactly two dimensions over \(K\).
+Trace kills the former and doubles the latter. In every other covered
+quadratic field only \(X_9\) can contribute and tracing its rational
+marked class gives twice the known nonzero class.
+
+* The exceptional local order and the finite search it leaves
+:PROPERTIES:
+:ID: org:01a22e0c-c2dc-71bb-99ae-69b361049a38
+:ADDED: [2026-11-30 Mon 13:01]
+:END:
+
+Over \(F=\mathbb Q(\sqrt{-3})\) the exact order at three, in a Tate
+basis lifting the rational kernel line first, is
+\[
+ R=\left\{\begin{pmatrix}a&b\\3c&d\end{pmatrix}:a\equiv d\bmod3\right\}
+ \subset M_2(\mathbb Z_3).
+\]
+The determinant on 3-torsion is trivial, giving containment in \(R\).
+At the split primes 7 and 31, count roots of the two residual
+division cubics for the nonkernel lines of \(E\) and its neighbour.
+Their root counts are respectively \((3,0)\) and \((0,3)\).
+In the basis \(e/3,f\) of the neighbour the off-diagonal entries
+become \(3b,c\). Thus after subtracting their common diagonal
+residue times the identity, the two Frobenius matrices give elements
+\(u,v\) with \((b,c)\bmod3\) on the two distinct coordinate axes.
+Order them with \(b(u)c(v)\ne0\bmod3\). All their diagonal entries
+are divisible by three. The difference of the diagonals of \(uv\)
+is \(3b(u)c(v)\bmod9\), and its off-diagonal coordinates \(b,c\)
+vanish modulo three. In \(R/3R\) the four independent coordinates
+are \(d,b,c,(a-d)/3\bmod3\). The elements \(I,u,v,uv\) form a basis
+there. Nakayama proves equality. The exception is an index-three
+suborder of the rational order and still contains \(3M_2(\mathbb Z_3)\).
+
+Consequently the all-degree reconstruction on this field uses the same
+integral rank-five lattices \(L\) of discriminant exponent dividing
+six, with the same binary graph at two. At three the additional data
+are a totally isotropic subspace \(W\) of the ternary discriminant
+space \(V=L_3^\#/L_3\), and a nondegenerate symmetric form on \(W\).
+The pairing on \(V\) is \(3D\bmod3\), where \(D\) is the Hom norm.
+Take the combined data up to the integral isometries of \(L\).
+
+Here are the local details. For the self-dual quotient Tate lattice
+\(M\), saturate \(P=M_2(\mathbb Z_3)M=T_3(T)\otimes U\).
+Since \(3P\subset M\subset P\), duality gives \(P^\#\subset M\)
+and \(3M\subset P^\#\). The latter saturated gives \(3P\subset P^\#\)
+because \(P^\#=T_3(T)\otimes U^\#\) is already saturated.
+In \(P/P^\#=V\oplus V\), set \(L_3=U^\#\). The lagrangian
+\(M/P^\#\) is stable under \((x,y)\mapsto(x+y,y)\). Let \(W\)
+be its second projection. Its intersection with the first axis is
+\(W^\perp\), and stability gives \(W\subset W^\perp\). Each \(y\in W\)
+lifts to an \(x\bmod W^\perp\), a functional on \(W\). Isotropy
+means the resulting form on \(W\) is symmetric; saturation means it
+is nondegenerate, since the projections together must span \(V\).
+Conversely these data give a stable, saturated lagrangian and
+hence its self-dual inverse image. A multiplicity vector on both
+coordinate axes in the lagrangian would give a vector in the radical
+of the form. Thus the integral Hom lattice at three is exactly \(U^\#\).
+Gluing with the unchanged local data at all other primes gives the
+same global Hom interpretation and reconstruction as in the rational
+census. In rank five \(\dim W\le2\). This reduces arbitrary isogeny
+degree to finite orbit enumeration on the previously certified lattices.
+
+At scalar level three there is a direct test before saturation.
+Take the product pairing on \(T[3]^5\), put \(V=\mathbf F_3^5\) with
+the dot product, and use a complex-conjugation eigenbasis, stable
+line first. The projective restricted action is exactly the order-three
+unipotent group. For a labelled lagrangian its second projection \(W\)
+is totally isotropic, its intersection with the first axis is \(W^\perp\),
+and now *every* symmetric form on \(W\) gives a lift. No saturation is
+imposed in these fixed coordinates. Descent as a kernel to the
+rationals is equivalent to the form vanishing, since conjugation
+changes its sign. The counts follow.
+
+| Dimension of W | Spaces | Lifts per space | Labelled kernels | Rational kernels | Used coordinates |
+|----------------+--------+-----------------+------------------+------------------+------------------|
+|              0 |      1 |               1 |                1 |                1 |                0 |
+|              1 |     40 |               3 |              120 |               40 |                3 |
+|              2 |     40 |              27 |             1080 |               40 |                4 |
+
+Each isotropic line has weight three, giving \(\binom53 2^2=40\)
+lines. The four lines on an isotropic plane have total weight
+twelve. Each used coordinate occurs on three lines, so the plane
+uses four coordinates. The checker enumerates the 40 planes by pairs
+of perpendicular lines. Every \(W\) thus misses a coordinate.
+There the first axis lies in \(W^\perp\), and the second projection
+is zero. Subtracting this pure first-axis component from any lift
+splits off the elliptic quotient on that coordinate with its principal
+polarization. All 1,201 kernels split, including the 1,120 newly
+defined over \(F\).
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22e0c-c2dc-71bb-99ae-69b29d6d0b1f
+:ADDED: [2026-11-30 Mon 13:01]
+:END:
+
+Run from =notes/C1308/= with standard Python 3. The computation uses
+integer arithmetic, exhaustive finite vector spaces and no random input.
+
+#+begin_src sh
+python3 quadratic_base_change.py | cmp - quadratic_base_change.json
+sha256sum -c quadratic_base_change.sha256
+#+end_src
+
+The [[file:quadratic_base_change.py][checker]] counts affine elliptic points for the small-prime witnesses,
+checks both division cubics at 7 and 31, enumerates the index-two
+subgroups modulo four and their additive spans, counts all isotropic
+spaces and lifts at scalar level three, and enumerates the marked
+projective permutations. For the mod-four enumeration the kernel
+of reduction consists of \(I+2A\) and the displayed rotation splits
+the cyclic quotient. Every binary character kills that rotation and
+restricts to a rotation-invariant linear functional of \(A\).
+The [[file:quadratic_base_change.json][certificate]] and [[file:quadratic_base_change.sha256][manifest]] record the finite checks. SageMath 10.9 separately reproduced the elliptic
+traces, both sets of division-cubic roots at both primes, and good
+reduction at 19 from the elliptic models. The
+large-prime theorem, rational census and cycle nonvanishing are prior
+inputs, linked above. The finite calculations check local steps of the
+new descent argument. The new theorem has not had a separate referee read.
+
+- Settled. The mixed example with three twist factors is unique over
+  the rationals. Its entire splitting field adds exactly one direct
+  Fano direction before trace, and conjugation kills that direction.
+- Settled. Among quadratic fields only the third cyclotomic field
+  changes the integral Galois orders. Its two residual off-diagonal
+  directions at the 3-isogenous neighbours are independent, as
+  witnessed by Frobenius at 7 and 31. The resulting order bounds
+  the global search even at arbitrary isogeny degree.
+- Open. Enumerate simultaneous binary and ternary data up to lattice
+  isometry over the exceptional field, remove polarized products,
+  test the centered theta characteristic, then identify any surviving
+  cubic and its trace. A second independent rational class on \(T^5\)
+  could also have a different geometric origin.

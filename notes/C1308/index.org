@@ -26,6 +26,12 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
+The [[file:report--quadratic-fano-transfers.org][quadratic-transfer theorem]] exhausts the mixed isogeny classes of
+324c2 and its minus-nineteen twist. Direct Fano transfers to the
+twist's fifth power span exactly the known rational line for every
+quadratic field except the third cyclotomic field. There the all-degree
+problem reduces to finite data on 74 lattices.
+
 The [[file:report--rational-cubic-isogeny-class.org][rational isogeny-class theorem]] classifies smooth cubic threefolds
 over the rationals with intermediate Jacobian rationally isogenous to a
 fifth power of a quadratic twist of 324c2. Exactly the untwisted curve
@@ -140,12 +146,15 @@ has its intermediate Jacobian in this rational isogeny class. The
 bound and identify the local criterion for a rational theta
 characteristic. The revised marked isogeny proof uses the rational
 order-five norm maps directly.
-A marked involution twist realizes the mixed power with three copies
-of the twist and two of 324c2. Its quadratic transfer gives the known
-line. An independent mixed source remains open.
+The [[file:report--quadratic-fano-transfers.org][mixed-power classification]] proves that the marked involution twist
+is the unique cubic with three twist factors and two untwisted factors.
+Over the splitting field the direct Fano construction has dimension
+two and trace has rank one. The only quadratic field left for a new
+transfer is the third cyclotomic field. Its 1,201 scalar level-three
+kernels all split. Enumerate the remaining ternary forms and binary
+graphs jointly in the all-degree classification there.
 
-A second rational class on this twist would require a different cycle
-construction. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the
+A second rational class on this twist remains open. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the
 two-class goal on another target.
 
 * DONE Prove independence at a common coefficient prime
