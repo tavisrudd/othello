@@ -1,0 +1,7 @@
+{
+  "group_order": 60,
+  "number_of_triples": 10,
+  "contribution_per_triple": "-2*w - 2",
+  "normalized_projection": "-20*w - 20",
+  "normalization": "B12 = 1, cubic coefficient of x1*x2*x3 = 1"
+}

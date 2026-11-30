@@ -1,0 +1,201 @@
+#+title: A projected Fano surface cycle on the fifth power of an elliptic curve
+#+date: 2026-11-29
+
+* A working theorem for independent review
+:PROPERTIES:
+:ID: org:01a22b05-f0d7-773d-87b3-15889566aa85
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+For a very general complex elliptic curve \(E\), there is a rational
+codimension-three cycle on \(E^5\), obtained from the Fano surface of
+a cubic threefold, with non-torsion Abel–Jacobi image in the
+\(\operatorname{Sym}^5 H^1(E)\) factor. In particular this gives a
+nonzero class in the rational Griffiths group, the group of
+homologically trivial cycles modulo algebraic equivalence. On the
+parameter curve giving the construction, only finitely many smooth
+parameters can annihilate the projected normal function by any
+prescribed positive integer. These are complex-geometric assertions.
+
+The pencil here is Hartlieb's nonstandard \(A_5\)-invariant pencil,
+with its marked Fermat member. C1304's rational parameter recovery
+concerns a different family. The inputs for this construction are
+[[https://arxiv.org/html/2304.03214v2][Hartlieb, Proposition 5.7 and Remark 5.8]],
+the [[file:../2026-08-14-c914-a5-pencil-vs-known-loci.md][marked Fermat model]],
+and [[https://arxiv.org/html/2611.12276v1][Fassina, Theorems 4.7 and 5.2, November 9]].
+The nonzero projection below is the additional calculation. Its
+normalized value measures a representation-theoretic map up to scalar.
+It gives no value for an Abel–Jacobi integral.
+
+* The fifth symmetric power as an algebraic summand
+:PROPERTIES:
+:ID: org:01a22b05-f0d7-773d-87b3-1587fe4bc4be
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+Write \(J=J(X)\) and let \(W\) be the five-dimensional irreducible rational
+representation of \(A_5\). On the marked pencil one has
+\(H^1(J,\mathbb Q)=W\otimes U\), where \(U\) is a rank-two weight-one
+variation. The endomorphism algebra of \(W\) is \(\mathbb Q\), and
+the \(W\)-block of \(\mathbb Q[A_5]\) is \(M_5(\mathbb Q)\).
+Matrix units identify \(J\), up to isogeny, with \(E^5\) for the elliptic
+factor cut out by a rank-one idempotent. These are algebraic maps:
+multiply the rational combinations of group automorphisms by a common
+denominator and take their images. Work on a smooth marked base, allowing
+a finite cover and shrinking for a family of isogenies and a base line for
+the Abel–Jacobi embedding. Equivalently the translation-independent
+primitive normal function is defined before choosing the line.
+
+There is a flat rational projection
+\[
+ \bigwedge^5(W\otimes U)\longrightarrow
+ \det(W)\otimes\operatorname{Sym}^5 U
+\]
+sending a wedge of five pure tensors to their \(W\)-determinant times
+their symmetric product in \(U\). The determinant representation is
+trivial on \(A_5\). The polarization pairs the symmetric invariant
+form on \(W\) with the alternating form on \(U\). Its wedge maps to zero
+in the alternating \(W\)-coordinates, so the projection descends to
+the primitive quotient by \(\theta\wedge H^3(J)\).
+
+This projection is realized on cycles over the isogeny model. Choose a
+rational basis of \(W\). Keep the Künneth component of degree one on
+each of the five elliptic factors, using the elliptic projectors
+\(\Delta_E-[0]\times E-E\times[0]\). Then apply the alternating
+average of the five factor permutations. A transposition of two
+degree-one cohomology classes contributes a Koszul sign, so this
+last projector symmetrizes their ordinary tensor factors. Expanding
+a decomposable wedge in the chosen basis gives precisely the displayed
+determinant projection, up to its fixed nonzero normalization. All these
+correspondences have rational coefficients and preserve Abel–Jacobi.
+
+Apply the construction to the homologically trivial surface cycle
+\(F(X)-[-1]_*F(X)\) on \(J(X)\), where \(F(X)\) is the Abel–Jacobi image
+of the surface of lines. The primitive Abel–Jacobi component is independent
+of the choice of base line. This is the Fano normal function of
+[[https://diposit.ub.edu/server/api/core/bitstreams/ceb4417f-5945-4b0f-87b8-60425194b508/content][Collino–Naranjo–Pirola]].
+It remains to show that projection preserves a nonzero derivative.
+
+* The derivative survives the projection
+:PROPERTIES:
+:ID: org:01a22b05-f0d7-773d-87b3-1586f9cfc728
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+In marked Fermat coordinates the squarefree cubics \(v_S=\prod_{i\in S}x_i\)
+for triples \(S\subset\{1,\ldots,5\}\) are a basis of the degree-three
+Jacobian ring. Its invariant line is the actual tangent to the pencil.
+Indeed the cubic invariants upstairs have dimension two. The degree-three
+Jacobian ideal at Fermat is the image of \(\operatorname{End}(W)\)
+under infinitesimal coordinate change, and this map is injective
+(the 25 monomials \(x_i^2x_j\) are distinct). Taking invariants is exact,
+and the only invariant endomorphisms are scalars. Their image is the
+Fermat form, so the other pencil direction survives.
+
+Fassina computes the full canonical derivative at Fermat, up to a
+*nonzero common scalar*. On \(v_S\) its value is, up to the shuffle
+sign, the primitive class of \(f_S\wedge e_{S^c}\). Here \(e_i\) are
+the five Fermat basis vectors of one Hodge type and \(f_i\) their dual
+basis of the other. On \(A_5\) the determinant twists are trivial.
+Identify the dual copy of \(W\) with the first copy by the invariant
+symmetric isomorphism \(B:W^*\to W\). Its normalization is immaterial.
+
+Every diagonal entry of \(B\) vanishes. In the marked monomial model
+\(W=\operatorname{Ind}_{A_4}^{A_5}\omega\), a point stabilizer
+acts on its own coordinate by a nontrivial cubic character. Its square
+is still nontrivial, forcing that diagonal coefficient of the invariant
+tensor to vanish. All off-diagonal entries are nonzero: the group acts
+doubly transitively on the five points by monomial matrices, so a
+single off-diagonal zero would force all of them to vanish.
+
+Wedge the images of \(f_S\) with the coordinate vectors \(e_{S^c}\).
+The coefficient of \(\det W\), up to sign, is the principal minor
+\(\det B_{S,S}\). For \(S=\{i,j,k\}\) this is
+\(2 B_{ij}B_{jk}B_{ki}\ne0\). Hence the projected derivative
+is a nonzero functional on the whole cubic tangent space. Its target
+in the relevant Hodge bidegree of \(\det W\otimes\operatorname{Sym}^5 U\)
+is a trivial one-dimensional \(A_5\)-module. Averaging over the group
+therefore leaves this functional unchanged and gives a nonzero value
+on the invariant tangent line. Functoriality of the canonical derivative
+under a flat Hodge projection now gives rank one on the pencil at Fermat.
+This step isolates the fifth symmetric power from the elliptic summands
+of primitive cohomology.
+
+* From a derivative to a Griffiths class
+:PROPERTIES:
+:ID: org:01a22b05-f0d7-773d-87b3-15854d539c2f
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+Clear fixed denominators in the flat projection to give a map of integral
+lattices. Its geometric normal function is admissible, since it comes from
+an algebraic cycle in a smooth projective family and algebraic projectors.
+The derivative at Fermat precludes any multiple from vanishing identically.
+For each positive \(N\), the zero locus of \(N\nu\) on the smooth
+parameter curve is algebraic by
+[[https://arxiv.org/abs/0910.0628][Brosnan–Pearlstein]]. It is proper, hence finite.
+A finite cover used to realize the cycles preserves the conclusion:
+the primitive projected function exists on the marked period family,
+and pullback along a dominant curve cannot make it identically zero.
+Thus outside a countable set the image is non-torsion.
+
+For a non-CM elliptic curve the Hodge group of \(H^1(E)\) is
+\(\mathrm{SL}_2\), and \(\operatorname{Sym}^5 H^1(E)\) is irreducible
+of Hodge level five. Abel–Jacobi classes of algebraically trivial
+codimension-three cycles come from Jacobians of curves parametrizing
+algebraic equivalences. The associated correspondences on cohomology
+factor through \(H^1(C)(-2)\), of Hodge level one. There is no nonzero
+Hodge morphism from such a structure into this irreducible level-five
+summand. A non-torsion projected Abel–Jacobi image therefore survives
+algebraic equivalence over \(\mathbb Q\)-coefficients. The elliptic
+\(j\)-map is nonconstant by Hartlieb's one-dimensional period image
+(or Torelli and the non-isotrivial pencil). It is dominant with
+generically finite fibres. The omitted parameters, the torsion loci
+and the CM locus together exclude at most countably many complex
+\(j\)-values. This proves the stated very-general formulation.
+
+* Replay and questions for review
+:PROPERTIES:
+:ID: org:01a22b05-f0d7-773d-87b3-15847da6585f
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+From =notes/C1305= with SageMath 10.9, run
+
+#+begin_src sh
+set -o pipefail
+sage -python fano-projection.py | cmp - fano-projection.json
+sha256sum -c fano-projection.sha256
+#+end_src
+
+The [[file:fano-projection.py][3,148-byte verifier]] uses the tracked [[file:../2026-08-14-c914-a5-pencil-fermat-membership.py][induced model]] and exact arithmetic in
+\(\mathbb Q(\omega)\), \(\omega^2+\omega+1=0\). Reynolds averaging constructs
+both the symmetric tensor and the pencil tangent. Independently of the
+principal-minor proof, it takes ten full five-column determinants with
+the shuffle signs and checks equivariance for all sixty group elements.
+With \(B_{12}=1\) and the coefficient of \(x_1x_2x_3\) equal to one, all
+ten contributions are \(-2(1+\omega)\). Their sum is
+\(-20(1+\omega)\). The [[file:fano-projection.json][198-byte output]] and [[file:fano-projection.sha256][hash manifest]] record
+these conventions. Fassina's common scalar is external to the calculation.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22b05-f0d7-773d-87b3-15831db3c6eb
+:ADDED: [2026-11-29 Sun 22:55]
+:END:
+
+- Settled by the projection: the varying normal function reaches the
+  fifth symmetric power even though the isogeny description alone only
+  identifies its ambient abelian variety.
+- First review the passage from the Fermat basis to the flat rational
+  projection, its algebraic realization, and the level-one obstruction to
+  algebraic equivalence. The exact finite calculation checks the map at
+  the marked fibre. The geometric conclusions here are a working proof.
+- Compare the precise cycle and its symmetric-power projection with prior
+  constructions on self-products of elliptic curves. [[https://research.rug.nl/en/publications/cycles-l-functions-and-triple-products-of-elliptic-curves/][Buhler–Schoen–Top]]
+  treat the symmetric cube and provide a concrete comparison. This is a
+  construction with a proof to audit, without a priority determination.
+- The argument has yet to identify a single elliptic curve over a number
+  field for which this projected class is certified non-torsion. A
+  specialization theorem or an independent regulator calculation would
+  make that a substantially stronger arithmetic result.

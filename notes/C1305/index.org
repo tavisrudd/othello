@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1305
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   The requested comparison with recent work connected the marked Fermat pencil with Fassina’s November derivative theorem and produced a candidate Griffiths-group construction.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a22b02-b4c8-7399-82dd-577bcc2705e6
+:ADDED: [2026-11-29 Sun 22:52]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-29 Sun 22:55]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+#+title: C1305 — Audit the Fano cycle in the fifth symmetric power of an elliptic curve
+#+date: 2026-11-29
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a22b02-b4c8-7399-82dd-577af17c758c
+:ADDED: [2026-11-29 Sun 22:52]
+:END:
+
+The [[file:report--fifth-symmetric-power.org][working proof and exact projection check]] combine the August marked
+Fermat model of the nonstandard alternating-group pencil with Fassina’s
+November derivative formula. They produce a candidate geometric source
+of Griffiths classes on elliptic fifth powers. The working proof includes
+the passage to a very general elliptic curve.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a22b02-b4c8-7399-82dd-5779bac53a5a
+:ADDED: [2026-11-29 Sun 22:52]
+:END:
+
+Keep the mathematical review and evidence under this card. Audit the
+cycle projectors, nonvanishing and very-general statement against the
+primary sources. Compare the precise construction with the literature
+on elliptic self-products before making a novelty claim.
+
+* STARTED Audit the Fano cycle in the fifth symmetric power of an elliptic curve
+:PROPERTIES:
+:ID: org:01a22b02-b4c8-7399-82dd-57787b9c171b
+:ADDED: [2026-11-29 Sun 22:52]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-29 Sun 22:55] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Check the invariant functional in the marked Fermat basis, the cycle-level
+projector and the exclusion of algebraic equivalence for a non-CM
+elliptic curve. Record the strongest surviving statement and any required
+repairs. Identify the closest prior construction in the symmetric fifth
+summand. A single arithmetic specialization is a separate research target.
