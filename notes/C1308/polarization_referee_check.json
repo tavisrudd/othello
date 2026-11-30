@@ -1,0 +1,60 @@
+{
+  "kummer": {
+    "four_division_degree": 48,
+    "nonsquare_products": 15,
+    "splitting_field_degree": 3
+  },
+  "ranks": [
+    {
+      "alternating_classes": 2,
+      "alternating_indecomposable": 2,
+      "genera": 2,
+      "indecomposable_classes": 2,
+      "lattices": 2,
+      "polarized_classes": 2,
+      "product_classes": 0,
+      "rank": 1
+    },
+    {
+      "alternating_classes": 4,
+      "alternating_indecomposable": 1,
+      "genera": 8,
+      "indecomposable_classes": 5,
+      "lattices": 8,
+      "polarized_classes": 8,
+      "product_classes": 3,
+      "rank": 2
+    },
+    {
+      "alternating_classes": 6,
+      "alternating_indecomposable": 0,
+      "genera": 14,
+      "indecomposable_classes": 0,
+      "lattices": 14,
+      "polarized_classes": 14,
+      "product_classes": 14,
+      "rank": 3
+    },
+    {
+      "alternating_classes": 10,
+      "alternating_indecomposable": 1,
+      "genera": 40,
+      "indecomposable_classes": 10,
+      "lattices": 42,
+      "polarized_classes": 45,
+      "product_classes": 35,
+      "rank": 4
+    },
+    {
+      "alternating_classes": 16,
+      "alternating_indecomposable": 2,
+      "genera": 44,
+      "indecomposable_classes": 4,
+      "lattices": 74,
+      "polarized_classes": 80,
+      "product_classes": 76,
+      "rank": 5
+    }
+  ],
+  "schema": 1
+}

@@ -29,7 +29,7 @@
 The [[file:report--rational-cubic-isogeny-class.org][rational isogeny-class theorem]] classifies smooth cubic threefolds
 over the rationals with intermediate Jacobian rationally isogenous to a
 fifth power of a quadratic twist of 324c2. Exactly the untwisted curve
-and the minus-nineteen twist occur, with one rational cubic each. On
+and the minus-nineteen twist occur, with one cubic over the rationals for each. On
 the latter twist every rational direct Fano-surface construction gives
 a multiple of the known nonzero cycle.
 
@@ -135,9 +135,14 @@ rational kernels on the pure fifth power. The 2,880 indecomposable
 cases all fail the joint odd theta characteristic test. The
 [[file:report--rational-cubic-isogeny-class.org][all-degree polarization census]] finds 80 rational polarized classes,
 four indecomposable. Only the known cubic at the marked parameter 9
-realizes a rational intermediate Jacobian in this isogeny class.
-A mixed power with three copies of the twist and two of 324c2 is a
-possible source by quadratic transfer.
+has its intermediate Jacobian in this rational isogeny class. The
+[[file:report--classification-referee.org][cold review and independent product count]] confirm the two-candidate
+bound and identify the local criterion for a rational theta
+characteristic. The revised marked isogeny proof uses the rational
+order-five norm maps directly.
+A marked involution twist realizes the mixed power with three copies
+of the twist and two of 324c2. Its quadratic transfer gives the known
+line. An independent mixed source remains open.
 
 A second rational class on this twist would require a different cycle
 construction. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the

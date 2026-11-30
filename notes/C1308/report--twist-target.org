@@ -1,14 +1,14 @@
 #+title: The minus-nineteen twist of 324c2 as a symmetric-fifth cycle target
 #+date: 2026-11-30
 
-* A rational cubic with a rank-two numerical prediction
+* A cubic over the rationals with a rank-two numerical prediction
 :PROPERTIES:
 :ID: org:01a22d3f-a483-76cf-bbbf-2a3d776a2939
 :ADDED: [2026-11-30 Mon 09:17]
 :END:
 
 Let \(E:y^2=x^3-189x-999\) be 324c2. The cubic at \(t=3/4\) in the
-marked pencil supplies a rational candidate cycle on the fifth power of
+marked pencil supplies a cycle defined over the rationals on the fifth power of
 \[
 E^{(-19)}: y^2=x^3-68229x+6852141.
 \]
@@ -17,8 +17,9 @@ root number \(+1\). In arithmetic normalization the center is \(s=3\).
 SYMPOW evaluates the central value within \(1.3\cdot10^{-13}\) of zero
 and its second derivative near \(126.7129721\). Its alternate evaluation
 gives the same derivative to the reported precision. These are numerical
-values without rigorous error bounds. The candidate's nonvanishing and
-the existence of a second rational cycle remain open.
+values without rigorous error bounds. The later [[file:report--twist-certificate.org][order-37 certificate]]
+proves the first cycle is nonzero modulo geometric algebraic
+equivalence. A second rational cycle on this twist remains open.
 
 * How the pencil supplies the twist
 :PROPERTIES:

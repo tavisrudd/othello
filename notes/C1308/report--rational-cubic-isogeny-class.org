@@ -1,7 +1,7 @@
-#+title: Rational cubic threefolds in the isogeny classes of the quadratic twists of 324c2
+#+title: Cubic threefolds over the rationals in the isogeny classes of the quadratic twists of 324c2
 #+date: 2026-11-30
 
-* Two quadratic twists and one rational cubic for each
+* Two quadratic twists and one cubic over the rationals for each
 :PROPERTIES:
 :ID: org:01a22dee-dca5-706b-8c40-aba0c96d1e15
 :ADDED: [2026-11-30 Mon 12:29]
@@ -15,6 +15,16 @@ following table exhausts their \(\mathbb Q\)-isomorphism classes.
 There is no restriction on the isogeny degree or the pullback of the
 canonical principal polarization.
 
+The proof uses three inputs. The 2- and 3-adic Galois orders and
+residual irreducibility at the other odd primes give the lattice
+classification below. Exact genus masses and finite group calculations
+then leave two polarized candidates. The marked elliptic factors
+supply both candidates, and the arithmetic tangent-cone theorem
+identifies their cubics over the ground field. The nonvanishing of
+the marked cycle enters only in the final Griffiths-group corollary.
+The [[file:report--classification-referee.org][cold referee reports and independent count]] give a second
+derivation of the two-candidate bound.
+
 | Square class of d | Smooth cubic over the rationals | Marked pencil parameter |
 |-------------------+----------------------------------+-------------------------|
 | 1                 | \(X_3\)                          | \(s=3,\ t=3,\ z=9\)     |
@@ -27,13 +37,28 @@ allowing every smooth cubic over \(\mathbb Q\) and every five rational
 maps from its Fano surface to \(T\), spans precisely the known line in
 the symmetric-fifth Griffiths group. The full group can contain other
 rational cycles. Transfers from cubics over extensions with no rational
-isogeny to this pure power also lie outside this statement.
+isogeny to this pure power also lie outside this statement. Here the
+cycle space is the \(\mathbb Q\)-linear span in
+\(\operatorname{Griff}^3(T^5_{\overline{\mathbb Q}})\otimes\mathbb Q\)
+of the indicated classes represented by cycles defined over
+\(\mathbb Q\); algebraic equivalence is taken over the algebraic closure.
 
 * A classification independent of isogeny degree
 :PROPERTIES:
 :ID: org:01a22dee-dca5-706b-8c40-ab9fa9a077c4
 :ADDED: [2026-11-30 Mon 12:29]
 :END:
+
+*Lattice classification proposition.* Fix the elliptic Tate bases
+specified below. The origin-preserving polarized isomorphism classes
+over \(\mathbb Q\) in this isogeny class are in bijection with pairs
+\((L,S)\) up to integral isometry transporting \(S\). Here \(L\) is
+a positive definite integral rank-five lattice with discriminant group
+killed by six. On the 2-primary discriminant space \(V\) with
+bilinear form \(b=2D\bmod2\), the operator \(S\) is self-adjoint and
+satisfies \(S^2+S+I=0\). The condition on \(S\) forces
+\(\dim_{\mathbf F_2}V\) to be even. The lattice is intrinsic and the
+inverse construction is an explicit quotient over \(\mathbb Q\).
 
 Choose any rational isogeny from \(T^5\) to a principally polarized
 \((B,\lambda)/\mathbb Q\). Write \(D\) for the positive definite
@@ -176,22 +201,48 @@ conjugation separately in the original real eigenbasis.
 :ADDED: [2026-11-30 Mon 12:29]
 :END:
 
-The [[file:report--twist-target.org][reciprocal pair]] and the [[file:report--twist-certificate.org][nonvanishing certificate]] give
-\(J(X_3)\sim_{\mathbb Q} E^5\) and \(J(X_9)\sim_{\mathbb Q}T^5\).
-Indeed the five rational incidence maps give independent rational Hom
-vectors: dependence would kill their nonzero alternating projected
-cycle. Their map on the five-dimensional Albanese is therefore an
-isogeny, composing with the rational 3-isogeny on the root elliptic
-factor where necessary.
+*Marked existence.* On each of the two smooth marked cubics the
+rational \(A_5\)-action permutes six coordinates on the sum-zero
+hyperplane \(W\). The tangent representation of the intermediate
+Jacobian is \(W\). The cotangent description of a smooth cubic uses
+the degree-one part of its Jacobian ring, the six-coordinate
+sum-zero representation or its dual here. The partial derivatives
+are quadratic, so specialization introduces no degree-one relations.
+The determinant character on \(A_5\) is trivial and \(W\) is self-dual.
+See the [[file:../C1305/report--fifth-symmetric-power.org][pencil representation]] and
+[[file:../C1307/report--elliptic-factor.org][elliptic-factor construction]].
 
-Thus two actual candidates in the census are \(J(X_9)\) and
-\(J(X_3)^{(-19)}\), twisting the latter polarized variety by its
-central automorphism \([-1]\). Both are geometrically smooth cubic
-intermediate Jacobians. The projectivized tangent cone of the centered
-theta divisor of \(J(X)\) recovers \(X\) over its ground field. A
-central quadratic twist acts by a scalar on the tangent space, hence
-trivially on its projectivization. It leaves the descended cubic cone
-unchanged. See [[https://purehost.bath.ac.uk/ws/portalfiles/portal/373426370/Prym_varieties_and_cubic_threefolds_over_Z.pdf][Prym varieties and cubic threefolds over the integers, Proposition 4.4.24]].
+An order-five subgroup fixing the \(i\)-th coordinate cycles the
+remaining five. Its norm endomorphism has as connected image an
+elliptic subvariety with tangent line
+\(\mathbb Q(6e_i-\mathbf 1)\). All six images are conjugate by
+automorphisms over \(\mathbb Q\). Any five of their tangent lines span
+\(W\), so addition from the product of five copies of the embedded norm
+image \(C_s\) is an isogeny over \(\mathbb Q\). At \(s=3\) the rational
+model gives \(C_3\simeq E\). At \(s=9\) the rational 3-isogeny links
+\(C_9\) to the root factor \(B_9\simeq T\), by the
+[[file:report--twist-target.org][specialized coefficient identities]]. This proves
+\(J(X_3)\sim_{\mathbb Q}E^5\) and \(J(X_9)\sim_{\mathbb Q}T^5\).
+
+*Centered theta cone and central twists.* Let a principally polarized
+abelian variety over a characteristic-zero field become the
+intermediate Jacobian of a smooth cubic over its algebraic closure.
+Any geometric theta divisor has a unique singular point, of
+multiplicity three. Translating that point to the origin gives the
+same effective divisor for every representative, since representatives
+of a principal polarization differ by translation. The centered
+divisor is preserved by descent and is defined over the field.
+Its projectivized tangent cone is therefore intrinsic to the polarized
+variety. For an actual intermediate Jacobian it is the given smooth
+cubic over the ground field. In a central quadratic twist, the
+modified descent acts on tangent vectors by the additional scalar
+\(-1\); its projective action is unchanged. The cone consequently
+descends to the very same cubic, even if the twisted polarized
+variety has no intermediate-Jacobian realization over that field.
+See [[https://purehost.bath.ac.uk/ws/portalfiles/portal/373426370/Prym_varieties_and_cubic_threefolds_over_Z.pdf][Tudor Ciurca, Prym varieties and cubic threefolds over Z (2025), Proposition 4.4.24 and Theorem 4.4.25]].
+
+Thus \(J(X_9)\) and the central twist \(J(X_3)^{(-19)}\) are both
+geometrically cubic candidates in the census for \(T^5\).
 
 The two candidates are distinct over \(\mathbb Q\). An isomorphism
 would identify their descended cones and thus identify \(X_3\) and
@@ -201,13 +252,14 @@ distinct quadratic twists vanishes: the geometric rational Hom line
 carries their nontrivial quotient character. This contradicts the two
 known elliptic-power isogenies. The two candidates therefore account
 for both survivors. The twisted \(J(X_3)\) cannot be a cubic
-intermediate Jacobian over \(\mathbb Q\): its rational cone recovers
+intermediate Jacobian over \(\mathbb Q\), since its rational cone recovers
 \(X_3\), whose own intermediate Jacobian has the other isogeny class.
 
-The Hom norm distinguishes their lattice rows. At \(s=3\) the
+The Hom norm labels the two already identified rows of the census. At \(s=3\) the
 [[file:../C1307/report--elliptic-factor.org][order-five group sum]] has as image an embedded elliptic curve
-\(C_3\simeq E\). Its induced polarization degree \(m\) divides
-five. Indeed the orthogonal projector on this image is both the
+\(C_3\simeq E\). Write \(m\) for the degree of the restricted theta line bundle.
+The polarization homomorphism on the curve has degree \(m^2\). We have
+\(m\mid5\), since the orthogonal projector on this image is both the
 group average and \(\iota\iota^\dagger/m\) for its inclusion \(\iota\).
 Since five times the projector is integral with image in the curve,
 \(5\iota^\dagger\) factors through multiplication by \(m\).
@@ -235,8 +287,12 @@ existence statements were verified on the indicated fibres.
 :ADDED: [2026-11-30 Mon 12:29]
 :END:
 
-Given a rational cubic and five rational maps from its Fano surface
-to \(T\), first pass to their Albanese homomorphisms. Translations
+Let a smooth cubic over \(\mathbb Q\) have five maps from its Fano
+surface to \(T\), defined rationally over \(\mathbb Q\). By Weil's
+extension theorem a rational map from a smooth variety to an abelian
+variety extends to a morphism. Its induced Albanese homomorphism is
+defined over \(\mathbb Q\). Over the algebraic closure a choice of
+base point changes the map only by translation. Translations
 act trivially modulo geometric algebraic equivalence. The
 [[file:report--marking-and-detector.org][degree-one projectors and signed permutation average]] make the
 projected class alternating and multilinear in the five Hom vectors.
@@ -244,9 +300,9 @@ If they are dependent, the projected class vanishes. Otherwise they
 give a rational isogeny to \(T^5\), forcing the cubic to be \(X_9\).
 Changing from its five marked incidence maps to these five vectors
 multiplies the class by the rational determinant. The [[file:report--twist-certificate.org][known class]]
-is nonzero, proving that this direct construction has rank exactly one.
-No assertion about the rank of the entire rational Griffiths group
-is needed.
+is nonzero, so the span of this direct construction is
+one-dimensional over \(\mathbb Q\). The [[file:../C1307/report--frobenius-intersection.org][order-eleven seed on the untwisted power]] and the [[file:report--twist-certificate.org][order-37 certificate on this twist]] are
+the separate arithmetic nonvanishing results.
 
 * Replay and mystery ledger
 :PROPERTIES:
@@ -268,8 +324,11 @@ completeness uses Sage's local genus and mass implementation and
 exact PARI isometry computations. The decomposition tests use two
 different descriptions of symmetric endomorphisms for the four
 indecomposable targets. The geometric identifications use the known
-sources and tangent-cone descent. There has been no independent
-referee review of this census or the descent argument.
+sources and tangent-cone descent. The [[file:report--classification-referee.org][two cold referee reads]]
+reviewed the census and descent. A separate Burnside and product count
+recovers four indecomposable classes and two with the required
+2-primary discriminant form. The same report proves that a Galois-fixed
+theta characteristic exists precisely when this bilinear form is alternating.
 
 - Settled. The complete scalar level-twelve exclusion led to a finite
   classification for arbitrary rational isogenies. Its 2,880
@@ -283,5 +342,5 @@ referee review of this census or the descent argument.
   Albanese rationally isogenous to \(T^3\times E^2\). Over
   \(\mathbb Q(\sqrt{-19})\) identify the two \(E\)-factors with
   \(T\). Conjugation negates both corresponding maps, giving positive
-  sign on the alternating projection. Existence of a suitable mixed
-  cubic and independence of its transferred cycle both remain open.
+  sign on the alternating projection. The [[file:report--classification-referee.org][marked involution twist]] realizes this mixed isogeny type and transfers back
+  to the known line. An independent mixed source remains open.

@@ -1,0 +1,259 @@
+#+title: Referee review of the classification of cubic threefolds over the rationals
+#+date: 2026-11-30
+
+* Verdict and revisions
+:PROPERTIES:
+:ID: org:01a22dfb-3af2-7441-b29c-a6075ed47e26
+:ADDED: [2026-11-30 Mon 12:42]
+:END:
+
+Two fresh-context AI referees reviewed the [[file:report--rational-cubic-isogeny-class.org][classification]] at
+revision =8adede153=. Both found the all-degree conclusion sound
+within their stated review scopes. One recommended acceptance after
+clarification. The arithmetic-geometry referee recommended revision
+before acceptance, conditional on the finite census. Both asked for
+the descent lemma and the inputs to existence and nonvanishing to be
+stated separately.
+
+The revised argument proves the two marked isogenies directly from
+the rational order-five norm maps. The Abel–Jacobi nonvanishing
+certificate is needed only for equality in the cycle corollary.
+A second calculation, described below, recovers 80 polarized classes,
+four geometrically indecomposable classes, and exactly two
+indecomposable classes eligible for the cubic theta test. It
+regenerates its own Gram witnesses and uses neither the submitted
+orbit list nor its decomposition and theta-characteristic routines.
+
+* Referee on the classification and the numerical proof
+:PROPERTIES:
+:ID: org:01a22dfb-3af2-7441-b29c-a60622146f0f
+:ADDED: [2026-11-30 Mon 12:42]
+:END:
+
+- *Contribution and significance.* Removing the isogeny-degree bound
+  and allowing arbitrary rational principal polarizations is the
+  substantive advance. A finite search over scalar kernels alone would
+  not give the theorem.
+- *Correctness.* The referee checked saturation at 2, the dual
+  eigenlattices at 3, the residual graph, its reconstruction and the
+  polarized isomorphism criterion. Taking the lattice to be the
+  intrinsic group of rational homomorphisms rules out an additional
+  global gluing choice. The half-projector criterion detects a
+  genuine geometric product. The theta test is necessary, and the
+  two known geometric examples supply sufficiency for the two survivors.
+- *Evidence.* A SageMath 10.9 replay reproduced the submitted JSON and
+  all five manifest entries. A separate elliptic calculation checked
+  the residual exceptional primes, traces at 5 and 19, the degrees of
+  the 3-division factors of both neighbours, and the fifteen Kummer
+  square tests over the cubic field. The referee read the geometric
+  prerequisites and checked the arithmetic tangent-cone reference.
+  The earlier incidence and Abel–Jacobi calculations were not
+  independently reconstructed.
+- *Exposition and major comments.* State an explicit bijection between
+  polarized targets and isometry classes of lattice and graph data.
+  List the underlying Galois, finite census and geometric inputs.
+  Prove the existence of the two isogenies independently of the
+  projected cycles if possible.
+- *Minor comments and recommendation.* Use “cubic threefold over
+  \(\mathbb Q\)” to avoid the birational meaning of “rational cubic.”
+  Specify origin-preserving isomorphism, distinguish elliptic line
+  bundle degree from degree of the polarization homomorphism, and
+  explain extension of maps to the elliptic curve. Favorable after
+  these revisions, with the supporting propositions available for
+  review.
+
+* Referee on arithmetic descent and the cycle corollary
+:PROPERTIES:
+:ID: org:01a22dfb-3af2-7441-b29c-a605f847bdb2
+:ADDED: [2026-11-30 Mon 12:42]
+:END:
+
+- *Contribution and scope.* The arithmetic distinction between a
+  geometric cubic Jacobian and the Jacobian of a cubic over the
+  ground field determines the answer for every quadratic twist.
+- *Correctness.* Ciurca's Proposition 4.4.24 recovers the cubic over
+  its ground field. The uniquely centered theta divisor and its
+  projective tangent cone are functorial in a polarized isomorphism.
+  The central involution acts by a scalar on the tangent space,
+  so the central twist leaves the descended cone unchanged. Were the
+  two candidate polarized varieties isomorphic over the rationals,
+  that cone would identify two cubics with mutually nonisogenous
+  elliptic-power Jacobians. This excludes the possible extra rational
+  form. The reviewer separately verified the stated rational
+  identifications of the marked factors and the scope of the
+  alternating-map argument. The census was a conditional input in
+  this review.
+- *Major comments.* Give a lemma for central twisting of a geometrically
+  cubic polarized variety. Distinguish the existence isogenies from the
+  later nonvanishing inputs. Define the cycle space using rational
+  coefficients and geometric algebraic equivalence.
+- *Minor comments and recommendation.* Mark the Hom-norm calculation
+  as a labelling of the two rows. Cite the original untwisted
+  nonvanishing proof directly and update the old numerical report on
+  the twist. Revise before acceptance. The requested changes concerned
+  clarity and dependency management. The reviewer identified no
+  counterexample or missing twist.
+
+The classification report now states the lattice proposition and
+centered-cone lemma, gives the direct isogeny proof on the two
+smooth fibres, and identifies the cycle space and its dependencies.
+The [[file:report--twist-target.org][initial numerical report]] now links the proved nonvanishing.
+The arithmetic referee subsequently checked the five-line isogeny
+proof. The classification referee separately checked the following
+theta lemma and the use of the product formula in even and odd ranks.
+
+* A discriminant-form test for the distinguished theta characteristic
+:PROPERTIES:
+:ID: org:01a22dfb-3af2-7441-b29c-a604d0d60e2c
+:ADDED: [2026-11-30 Mon 12:42]
+:END:
+
+Let \(B/\mathbb Q\) be a principally polarized abelian variety
+rationally isogenous to \(T^r\), where \(T\) is the minus-nineteen twist of 324c2.
+Use the pair \((L,S)\) of the classification proposition and write
+\(V=L_2^{\#}/L_2\), with its nondegenerate symmetric binary form
+\(b=2D\bmod2\). A Galois-invariant theta characteristic exists
+if and only if \(b\) is alternating. When it exists it is unique,
+its Arf invariant is \(r\bmod2\), and every polarized geometric
+automorphism fixes it. Here a characteristic is a quadratic
+refinement on geometric two-torsion, with its natural Galois action.
+
+To see this, use the real elliptic eigenbasis and take
+\(R(x,y)=(-y,x-y)\). Its reduction occurs in the full mod-four
+Galois image. All actions below on \(B[2]=M/2M\) depend only on
+this image since the reconstructed 2-adic lattice lies between the
+original lattice and its half. Write \(F\) for the binary Weil pairing.
+The function
+\[
+ q(z)=F(z,Rz)
+\]
+is a quadratic refinement. Its polar form is \(F\) because \(R\)
+is symplectic and \(R+R^{-1}=-I\). It is \(R\)-invariant and
+unique with this property because \(R-I\) is invertible modulo two.
+For its parity choose a vector with \(q(z)=1\), which exists in
+positive rank because the polar form is nondegenerate. The vectors
+\(z,Rz\) span an invariant nondegenerate plane whose three nonzero
+vectors all have value one. Repeating on each invariant orthogonal
+complement gives \(r\) anisotropic planes.
+
+For \(z=(x,y)\in M\), the refinement is the reduction of
+\(D(x,x)-D(x,y)+D(y,y)\) modulo two. The expression is integral
+since it is the pairing with \(Rz\). Write the residues of \(x,y\)
+in \(V\) as \(v,Sv\). Complex conjugation changes this expression
+by \(2D(x,y)\equiv b(v,Sv)\). Put \(a(v)=b(v,Sv)\).
+Self-adjointness and \(S^2=S+I\) give
+\[
+ b(Sv,Sv)=a(v)+b(v,v),\qquad a(Sv)=b(v,v).
+\]
+Thus conjugation preserves \(q\) exactly when \(b\) is alternating.
+In that case all three pairings \(D(x,x),D(x,y),D(y,y)\) are
+integral for \(z\in M\). Replacing \(z\) by \((I+2A)z\), for
+an integral two-by-two matrix \(A\) on elliptic coordinates, changes
+the quadratic expression by an even integer. The congruence subgroup
+and \(R\) generate the mod-four image. This proves the criterion.
+All polarized geometric automorphisms are defined over the rationals
+in this isogeny class, so they preserve the unique invariant
+characteristic. For the four indecomposable rank-five witnesses the
+form is alternating exactly at determinants 48 and 1296. A geometric
+cubic intermediate Jacobian must have its unique centered odd
+characteristic preserved by Galois; satisfying that test alone does
+not identify a cubic.
+
+* Independent counts by rank
+:PROPERTIES:
+:ID: org:01a22dfb-3af2-7441-b29c-a60379d1d709
+:ADDED: [2026-11-30 Mon 12:42]
+:END:
+
+The [[file:polarization_referee_check.py][review program]] builds representatives of each relevant genus in
+ranks one through five with Sage's class enumeration and verifies
+their masses. It constructs all binary operators satisfying
+\(S^2+S+I=0\) as the conjugates of the rational canonical form.
+There are 1, 2 and 112 before imposing self-adjointness in
+dimensions 0, 2 and 4 respectively. For each Gram matrix it retains
+the self-adjoint operators. Burnside's lemma on the image of the
+integral lattice isometry group on \(V\) counts orbits by fixed
+points. The same calculation records those with alternating \(b\).
+
+Let \(A_r\) denote the total number of polarized isomorphism classes
+in rank \(r\), and \(I_r\) the indecomposable count. Polarized
+decomposition into indecomposable factors is unique up to permutation.
+Every geometric factor projection is rational in this isogeny class
+and each factor is rationally isogenous to a power of \(T\).
+Consequently the product counts are ordinary multiset counts:
+\[
+ 1+\sum_{r\ge1} A_r t^r=\prod_{r\ge1}(1-t^r)^{-I_r}.
+\]
+The same identity applies to the classes with alternating \(b\).
+The Hom lattice and its discriminant form are orthogonal sums on
+products, so this condition holds exactly when it holds on every
+factor. Even-dimensional factors enter both calculations. For
+polarized decomposition see [[https://doi.org/10.2307/1970801][Clemens and Griffiths, Lemma 3.20]].
+
+| Rank | All classes | Indecomposable | Alternating form | Indecomposable with alternating form |
+|------+-------------+----------------+------------------+--------------------------------------|
+|    1 |           2 |              2 |                2 |                                    2 |
+|    2 |           8 |              5 |                4 |                                    1 |
+|    3 |          14 |              0 |                6 |                                    0 |
+|    4 |          45 |             10 |               10 |                                    1 |
+|    5 |          80 |              4 |               16 |                                    2 |
+
+In rank five, 76 polarized classes can already be constructed from
+lower-rank factors; 14 of the 16 alternating classes arise as such
+products. This proves the four-class and two-candidate counts without
+testing a single involution for integrality of its half-projector or
+enumerating theta characteristics. The two marked examples and
+central-twist descent then finish the classification as before.
+
+* Replay, trust boundary and mystery ledger
+:PROPERTIES:
+:ID: org:01a22dfb-3af2-7441-b29c-a602faf412ef
+:ADDED: [2026-11-30 Mon 12:42]
+:END:
+
+Use SageMath 10.9 from =notes/C1308/=.
+
+#+begin_src sh
+sage -python polarization_referee_check.py | cmp - polarization_referee_check.json
+sha256sum -c polarization_referee_check.sha256
+#+end_src
+
+The [[file:polarization_referee_check.json][review certificate]] also checks directly in the cubic 2-division
+field that none of the fifteen nonempty products of the four Kummer
+generators is a square; the 4-division field has degree 48.
+The [[file:polarization_referee_check.sha256][manifest]] records the byte counts and hashes. Both census routes
+use Sage's enumeration of genera and genus mass formula and PARI's
+integral isometry routines. The second route has independent
+representatives, residual enumeration, orbit counts, product tests
+and theta eligibility argument. The review is an internal AI
+referee exercise, with no claim of external peer review or publication
+priority.
+
+- Settled. The cubic classification is independent of the Abel–Jacobi
+  nonvanishing computation. The nonzero twist class is still needed to
+  prove that the direct Fano construction spans a line rather than zero.
+- Settled. For this isogeny class the two theta exclusions can be
+  read from the local discriminant pairing at 2. In rank three every
+  principally polarized target splits, so the Jacobian of a smooth
+  geometrically connected genus-three curve over the rationals cannot
+  be rationally isogenous to the cube of any quadratic twist of 324c2.
+  A central twist preserves geometric decomposability.
+- Settled for the proposed mixed control. On \(X_9\) use the rational
+  marked involution \(x\mapsto-x\) on the six positions of
+  \(\mathbb P^1(\mathbf F_5)\). It fixes two positions and swaps two
+  pairs. On the sum-zero representation its eigenspace dimensions are
+  three and two. Twist the cubic by this involution through the
+  character of \(\mathbb Q(\sqrt{-19})/\mathbb Q\). The involution has
+  a rational linear lift of order two on the marked hyperplane, so the
+  descended ambient space is projective four-space. The two rational
+  idempotents on the multiplicity representation of \(J(X_9)\sim T^5\)
+  show that the new Jacobian is rationally isogenous to
+  \(T^3\times E^2\). Over the quadratic field the surface is again
+  the Fano surface of \(X_9\). A full-rank tuple of elliptic maps
+  changes its nonzero projected class by a rational determinant;
+  conjugation changes two signs. Its trace therefore gives a nonzero
+  multiple of the known class. The marked involution is described in
+  the [[file:../C1307/report--elliptic-factor.org][elliptic-factor construction]].
+- Open. A second rational cycle on the twist remains unknown. The
+  next mixed-power search should look beyond this geometric cubic
+  and its marked pencil for an independent transfer.
