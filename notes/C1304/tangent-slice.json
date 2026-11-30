@@ -1,0 +1,24 @@
+{
+  "original": {
+    "tangent_plane": [
+      1,
+      0,
+      1
+    ],
+    "orbit_plane": [
+      0,
+      1,
+      1
+    ],
+    "orbit_exceptionals": [
+      1,
+      -1,
+      1,
+      1,
+      1
+    ],
+    "tangent_and_blocks": "4*a*b**2*(a - b)",
+    "quadric_conormals": "-4*a*b**2*(a - b)"
+  },
+  "remarked_minor": "x*(a - c)*(x - y)*(-a*y + b*x)/(e1*e2**3*e3**5*r**3*s**3)"
+}

@@ -1,0 +1,136 @@
+#+title: One tangent slice on the entire smooth marking space
+#+date: 2026-11-29
+
+* A fixed pair in the published coordinates
+:PROPERTIES:
+:ID: org:01a22b01-467b-76a1-84ca-06badee1f483
+:ADDED: [2026-11-29 Sun 22:50]
+:END:
+
+The geometric existence argument in the [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][tangent-section proposition]]
+has a uniform witness. In the manuscript's own marking, take the tangent
+point with plane coordinates \(z=(1,0,1)\) and all five exceptional
+coordinates one. Take the orbit point with \(z'=(0,1,1)\) and exceptional
+coordinates \((1,-1,1,1,1)\). This pair works over the entire split
+smooth marking space \(ab(a-1)(b-1)(a-b)\ne0\) in characteristic zero.
+The [[file:proof-notes.tex][eight-coordinate argument]] also passes its checks.
+
+Here are the details of the fixed-pair proof. Use the eight quadric
+equations in their printed order in the proof of
+=lem:universal-tangent-cover=. At the tangent point, evaluate their
+differentials on eight vectors in the 16-dimensional Cox coordinate
+space. Four are the boundary axes \(E_3,E_4,L_{34},Q\). The other four
+are the *individual block components of the same orbit point*, written
+\(A,B,C,D\) in the order
+\((L_{13},L_{23},L_{35}), (L_{14},L_{24},L_{45}),
+(E_1,E_2,E_5), (L_{12},L_{15},L_{25})\).
+The line coordinate is the manuscript's oriented equation of its
+line at the plane point divided by the two exceptional coordinates.
+
+Order the equations as \(6,7,4,3,2,1,5,8\) and the vectors as
+\(C,B,E_3,D,A,E_4,L_{34},Q\). The resulting matrix is lower triangular,
+with diagonal
+\[
+  2a,\quad 2(a-b),\quad -b,\quad -1,\quad -b,\quad -1,\quad 1,\quad -1 .
+\]
+In particular all eight differentials are independent. The affine Cox
+cone has dimension eight. On the open where the exceptionals are units
+the five exceptionals and three plane coordinates give a smooth chart:
+three coordinate-line generators recover the plane coordinates, and the
+remaining generators are their Laurent-polynomial reconstructions.
+Thus the eight differentials span the conormal. Their restriction to
+the four boundary axes has rank four, and evaluation on the four block
+vectors identifies the boundary-annihilating conormals with the full
+four-dimensional dual of the block span.
+
+Independently, appending the four block vectors to the eight columns of
+the projected chart differential, in the printed block order, gives
+determinant \(4ab^2(a-b)\). The dual calculation gives its negative in
+the original row and column orders. Both identities hold as polynomials
+in the two free moduli. All four blocks at the orbit point are nonzero.
+The three weight differences form an integral basis, so the torus acts
+freely there.
+
+* Check of the eight-coordinate proof
+:PROPERTIES:
+:ID: org:01a22b01-467b-76a1-84ca-06b92d971e54
+:ADDED: [2026-11-29 Sun 22:50]
+:END:
+
+Relabel old vertices \((1,2,5)\) as the coordinate triangle, old vertex
+3 as \(R=(1,1,1)\), and old vertex 4 as \(S=(a,b,c)\). The letters
+\(a,b,c\) here denote the remarked coordinates. They are nonzero and
+pairwise distinct. The four blocks become the lines to \(R\), the lines
+to \(S\), the triangle exceptionals, and the opposite triangle lines.
+The ordering and signs within each triple may change. An invertible
+diagonal rescaling or a permutation within a block preserves the
+evaluation condition if applied to the points and tangent space together.
+
+On the affine cone the selected chart coordinates, in the order of §1 of
+the working note, have Jacobian determinant
+\[
+ \frac{x(a-c)(x-y)(bx-ay)}{e_1 e_2^3 e_3^5 r^3 s^3}.
+\]
+It is nonzero generically for every smooth marking. Substitution of the
+note's inverse recovers all eight chart coordinates in the rational
+function field. Hence the four omitted axes complement the projected
+tangent space. For a general second plane point take \(r=s=1\) and
+\((e_1,e_2,e_3)=(\tau^{-1},1,\tau)\). The first two triples scale by
+\((\tau,1,\tau^{-1})\), the last two by its inverse. Consequently their
+four block directions tend simultaneously to the omitted axes
+\(A_1,B_1,C_3,D_3\). Openness gives full rank for a general finite value
+of \(\tau\). The fixed-pair proof above avoids this specialization.
+
+* General tangent point and descent
+:PROPERTIES:
+:ID: org:01a22b01-467b-76a1-84ca-06b87cb6fd25
+:ADDED: [2026-11-29 Sun 22:50]
+:END:
+
+Either proof supplies nonemptiness of the intrinsic full-rank open in
+\(Z_{\rm sm}\times Z\) for each split marked surface. The manuscript's
+birational tangent projection is an isomorphism on a dense open of
+pairs. Intersect the two opens in the geometrically integral product.
+At a pair there, the inverse image of the sum-zero hyperplane under
+evaluation gives three independent tangent hyperplanes vanishing on the
+boundary and on the orbit point. All four maximal minors of their block
+evaluations are nonzero. This gives exactly the slice of
+=prop:tangent-section=, including the tangent-projection requirement.
+
+For the four stated Galois types, the set of blocks, the boundary and
+the projection are defined over the base. The intersection therefore
+descends as an open. For the torsor selected using \(S(k)\ne\varnothing\),
+Tschinkel–Zhang's density input supplies a rational tangent point in the
+open projection and a rational orbit point in its nonempty open fibre.
+The three-dimensional kernel of ordinary evaluation is then defined
+over \(k\). The fixed coordinate pair certifies the split open. The
+ground-field triple comes from this separate density argument.
+
+* Reproduction and mystery ledger
+:PROPERTIES:
+:ID: org:01a22b01-467b-76a1-84ca-06b71f6b2b65
+:ADDED: [2026-11-29 Sun 22:50]
+:END:
+
+From =notes/C1304= with SymPy 1.14.0 (tested in SageMath 10.9), run
+
+#+begin_src sh
+set -o pipefail
+sage -python tangent-slice.py | cmp - tangent-slice.json
+sha256sum -c tangent-slice.sha256
+#+end_src
+
+The [[file:tangent-slice.py][4,822-byte verifier]] reads the four block lists from the manuscript's
+[[file:../../papers/cubic-stabilization-irrationality/verification/slice-cover-certificate.json][existing certificate]]. It reconstructs the line equations from pairs of
+marked points, differentiates the chart, and independently pairs the
+eight printed quadric gradients with the eight vectors above. It also
+checks the triangular pivots, the remarked minor and the rational
+inverse. The [[file:tangent-slice.json][386-byte output]] and [[file:tangent-slice.sha256][hash manifest]] accompany the proof.
+
+The extra check settled whether a finite witness could cover the entire
+smooth marking space. The eight pivots do so. The earlier four-witness
+cover remains a verified calculation of those particular opens. The
+single pair proves the geometric input the proposition uses. The new
+calculation imports the torus lattice, tangent-projection theorem and
+torsor density as in the manuscript. Explicit birational coordinates
+on a nonsplit descended quotient require further work under C958.

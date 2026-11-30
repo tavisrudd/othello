@@ -41,7 +41,9 @@ The [[file:proof-notes.tex][original November 29 working proofs]] propose two re
 class of a first stabilization usually recovers its rational parameter up
 to sign. The other gives a candidate uniform proof of the tangent lemma
 used for the second stabilization. The note records symbolic and finite-field
-checks. The tangent argument also awaits independent mathematical review.
+checks. The [[file:report--tangent-slice.org][geometric check]] verifies the eight-coordinate argument and gives a single
+fixed pair in the manuscript's original coordinates. Its conormal matrix
+has eight nonzero triangular pivots throughout the split smooth marking space.
 
 * Scope and gate
 :PROPERTIES:
@@ -55,10 +57,18 @@ explicit hypotheses and an independent check against the manuscript
 statement it strengthens or replaces. If an argument falls short, record
 the first unsupported implication and the strongest conclusion that survives.
 
-* TODO Verify the eight-coordinate tangent slice
+* DONE Verify the eight-coordinate tangent slice
 :PROPERTIES:
 :ID: org:01a22a63-5bda-7214-9a36-31272a9df974
 :ADDED: [2026-11-29 Sun 19:58]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-29 Sun 22:30] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-29 Sun 22:50] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Start with §1 of the working note and compare it with the manuscript's
