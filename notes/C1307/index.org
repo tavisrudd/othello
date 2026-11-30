@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1307
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   The projected Fano cycle and its arithmetic specializations raise the question of a certified cycle over the rationals on a specified curve. The first target is the Cremona isogeny class 816b.
 :CREATED_BY: gpt-6.2-astra-xhigh
 :SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :ID: org:01a22b33-a806-7625-87b1-b697b6cfcb60
 :ADDED: [2026-11-29 Sun 23:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-30 Mon 07:18]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 #+title: C1307 — Certify a rational symmetric-fifth Fano cycle on a named elliptic curve
 #+date: 2026-11-29
@@ -31,6 +36,13 @@ Start with Cremona 816b1 (LMFDB 816.f3), given by
 central zero of the symmetric-fifth L-function of this isogeny class.
 The cycle construction and its nonvanishing require separate evidence.
 
+The [[file:report--elliptic-factor.org][elliptic factor calculation]] excludes every curve in 816b from
+the rational pencil, even up to isogeny and quadratic twist. Passing to
+a parameter field over any of the four target invariants gives a cycle
+whose trace to the prescribed curve vanishes. At \(t=3\) the same pencil
+does give a rational cycle on the fifth power of 324c2. Certifying this
+individual class is the remaining gate.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a22b33-a806-7625-87b1-b695e9a6b736
@@ -48,10 +60,18 @@ algebraic equivalence. The arithmetic target is a cycle defined over
 result with that field recorded. If a different named curve supplies
 the first certificate, record what has been established for 816b separately.
 
-* TODO Determine the fields of the Fano construction over 816b1
+* DONE Determine the fields of the Fano construction over 816b1
 :PROPERTIES:
 :ID: org:01a22b33-a806-7625-87b1-b6945fb19e7b
 :ADDED: [2026-11-29 Sun 23:45]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-30 Mon 07:18] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-11-30 Mon 07:36] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Compute the elliptic invariant of the split rational pencil described
@@ -61,10 +81,20 @@ which orbit sums can give a rational class. The vanishing of the
 generic full trace in the [[file:../C1305/report--hecke-and-specialization.org][working argument]] makes the decomposition
 into specialization orbits relevant.
 
-* TODO Certify a projected class and its descent
+The [[file:report--elliptic-factor.org][field and twist table]] gives all five parameter orbits
+for the four isogenous targets. Over 816b1 the parameter has degree
+eight and the elliptic isomorphism needs a further quadratic extension.
+Conjugation negates the transported class on each orbit.
+
+* STARTED Certify a projected class and its descent
 :PROPERTIES:
 :ID: org:01a22b35-1a25-766e-823f-912d5682ed95
 :ADDED: [2026-11-29 Sun 23:47]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-30 Mon 07:36] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Choose a surviving orbit or character component. If the relevant
@@ -73,6 +103,11 @@ and the anti-invariant class on its quadratic twist. State the resulting
 curve and field in either case. Give an exact detector or a rigorous
 non-torsion argument for the projected cycle on that fibre. Record any
 obstruction specific to the chosen construction.
+
+The smooth rational parameter \(t=3\) gives \(y^2=x^3-189x-999\) over
+\(\mathbb Q\) (324c2). The rational projected cycle and the specialization
+are explicit. A detector of its nonzero geometric Griffiths class is
+still needed.
 
 * Descent on the rational pencil
 :PROPERTIES:
@@ -136,8 +171,8 @@ for all but finitely many smooth non-CM rational parameters. Likewise
 the mixed Hodge genericity argument gives a non-torsion complex
 Abel–Jacobi image for density-one positive integer /pencil parameters/.
 Both are rank-one statements. Each uses the elliptic curve produced
-by the rational pencil with its own twist. Determining the fibre
-and twist for 816b1 and certifying a class there remain open.
+by the rational pencil with its own twist. The computed fibre and twist
+for 816b1 rule out the direct rational trace construction there.
 See the [[file:../C1305/report--hecke-and-specialization.org][working specialization proofs]] for the precise external inputs.
 
 ** Mystery ledger
@@ -148,10 +183,10 @@ See the [[file:../C1305/report--hecke-and-specialization.org][working specializa
 
 - The common rational line settles the base-point choice. All five
   elliptic quotient maps are defined over the same rational function field.
-- The unknown is the elliptic curve produced at each parameter. Computing
-  its Weierstrass model gives both the invariant and the twist needed for
-  comparison with 816b1. A rational invariant alone determines only the
-  geometric isomorphism class.
+- The rational elliptic model has a rational 3-isogeny. The local
+  obstruction at 5 explains the exclusion of 816b. The direct pencil
+  also misses all twelve of the Martin–Watkins fifth-power targets in
+  Table 7 at rational parameters.
 - One independent class on 816b over the rationals would give a lower
   bound of one. Matching the observed order three would require three
   independent rational classes even to obtain the corresponding lower bound.

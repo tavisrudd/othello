@@ -1,0 +1,256 @@
+#+title: The order-five elliptic factor of the split cubic pencil
+#+date: 2026-11-30
+
+* The curve and the arithmetic obstruction
+:PROPERTIES:
+:ID: org:01a22ce2-e1ff-7032-8745-3463580963a8
+:ADDED: [2026-11-30 Mon 07:36]
+:END:
+
+For the marked rational pencil \(F+tG_3\) of [[file:index.org][C1307]], set
+\(s=(t+6)/t\), \(z=s^2\), and \(d=z-5\). Let \(A\) be the Albanese of
+the generic Fano surface and let \(H\subset A_5\) have order five.
+The elliptic curve \(C=\operatorname{im}(\sum_{h\in H} h_*:A\to A)\)
+has the following model over \(\mathbb Q(s)\):
+\[
+ Y^2=X^3-27d^2(z+27)(z+243)X
+       +54d^3(z+27)(z^2-486z-19683).
+\]
+In particular the twist relative to the equation with the factors
+\(d^2,d^3\) removed is \(d\). The map to the elliptic invariant is
+\[
+ j_C=(z+27)(z+243)^3/z^3.
+\]
+It has degree eight in \(s\). The double cover \(s\mapsto z\) is followed
+by the degree-four map for elliptic curves with a cyclic subgroup of order
+three. The order-three subgroup exists over the rational function field.
+
+Every smooth rational fibre has a rational 3-isogeny. At its good prime
+5 the curve 816b1 has trace 2. Its Frobenius polynomial
+\(X^2-2X+5\) is irreducible modulo 3, since its discriminant is
+\(-16\equiv2\pmod 3\). A rational 3-isogeny would give an invariant
+line with an eigenvalue in \(\mathbb F_3\). Rational isogenies preserve the
+Frobenius polynomial, and quadratic twists preserve reducibility. In
+particular no rational parameter gives a curve in the isogeny class 816b,
+even up to quadratic twist. To see that the generic 3-isogeny applies at
+every smooth parameter, the image of the order-five group sum extends as
+an abelian subscheme there (its rational idempotent has denominator five).
+Its 3-torsion is finite étale in characteristic zero, so the generic
+invariant line extends over the local ring of the parameter.
+
+At \(t=3\) the cubic is smooth and \(C\) is 324c2 over \(\mathbb Q\):
+\[
+ y^2=x^3-189x-999,\qquad j=790272.
+\]
+Consequently [[file:../C1305/report--fifth-symmetric-power.org][the projected Fano surface construction]] gives a rational
+codimension-three cycle on this particular fifth power. Its nonvanishing
+modulo geometric algebraic equivalence is open.
+
+* The elliptic curve cut out by two involutions
+:PROPERTIES:
+:ID: org:01a22ce2-e1ff-7032-8745-3462f816d419
+:ADDED: [2026-11-30 Mon 07:36]
+:END:
+
+Use the six marked coordinates
+\((a+x,a-x,b+y,b-y,-a-b+w,-a-b-w)\) in the order
+\((\infty,0,1,4,2,3)\) on \(\mathbf P^1(\mathbb F_5)\).
+Half the cubic is
+\[
+ P+(3a-tb)x^2+L_y y^2+2txyw+L_w w^2,
+\]
+where
+\[
+ P=t(a^3+a^2b-2ab^2-b^3)-3ab(a+b),\quad
+ L_y=ta+(t+3)b,\quad L_w=-(t+3)a-3b.
+\]
+Planes through the base line \(a=b=x=0\) are indexed by \([a:b:x]\).
+The discriminant of the residual conic has a conic component
+\(L_y L_w=t^2x^2\). On it take \(L_w=1\), \(tx=u\), \(L_y=v=u^2\).
+For \(m=t^2+3t+9\) this gives
+\[
+ a=(-3v-t-3)/m,\qquad b=((t+3)v+t)/m,\qquad
+ f(v)=-P(a,b)-(3a-tb)v/t^2.
+\]
+The two residual lines are \(w+uy=r\lambda\), where \(\lambda\) scales
+the chosen direction in the plane and \(r^2=f(u^2)\). The cubic \(f\)
+is separable with nonzero leading and constant terms. Thus the smooth
+completion \(D\) has genus two. Its degree-two quotient
+\((u,r)\mapsto (v,r)\) gives the elliptic curve \(r^2=f(v)\) with its
+rational point at infinity. Writing \(f=\sum f_i v^i\) gives the monic
+Weierstrass coefficients \([0,f_2,0,f_1 f_3,f_0 f_3^2]\). Multiplying
+its \(c_4,c_6\) by \(k^4,k^6\), for \(k=18(z+3)/(s-1)\), gives
+the invariants of the following rationally isomorphic model \(B\):
+\[
+ y^2=x^3-27d^2(z+3)(z+27)x+54d^3(z+27)(z^2+18z-27).
+\]
+Its invariant is \((z+27)(z+3)^3/z\).
+
+The conic component gives an embedded smooth genus-two curve in the
+Fano surface, whose Albanese map is an embedding. See
+[[https://arxiv.org/pdf/1002.4467][Roulleau, §2, Lemma 6, and §3.1]] (partial read). The induced map
+\(J(D)\to A\) is injective. Its image has dimension two since an elliptic
+curve cannot contain the embedded \(D\). A nonzero geometric point of
+its finite kernel would identify two points of \(D\), since any translate
+of the theta divisor \(D\subset J(D)\) meets \(D\). The map
+\(B\to J(D)\) given by pullback is also injective. The double cover
+\(D\to B\) is ramified. A nonzero kernel point would have order two
+by the norm identity, and its associated étale double cover of \(B\)
+would split on \(D\). The map would then factor through that cover,
+forcing its remaining degree-one factor to identify curves of genera two
+and one. These maps on Jacobians are defined over the base field regardless
+of the choice of a base point on \(D\).
+
+The permutations \(h:p\mapsto-p\) and \(g:p\mapsto1/p\) act on
+\((u,r)\) by \((u,-r)\) and \((-u,-r)\), respectively. Both therefore
+act by minus one on \(B\), and \(hg\) acts trivially. In the sum-zero
+permutation representation \(W\) the common minus eigenspace is precisely
+the line generated by \(e_i-e_j\), where \(i=2,j=3\). In
+\(H_1(A,\mathbb Q)\) the representation \(W\) occurs twice. Thus the
+embedded \(B\) is exactly the connected elliptic subvariety for this line.
+The trivial determinant character of \(A_5\) identifies the representation
+on the cotangent space with the indicated permutation summand.
+
+* Identifying the image of the order-five group sum
+:PROPERTIES:
+:ID: org:01a22ce2-e1ff-7032-8745-3461faf1803f
+:ADDED: [2026-11-30 Mon 07:36]
+:END:
+
+Conjugate \(H\) to fix \(i\), let \(T=\sum_{h\in H} h_*\), and write
+\(v_i=6e_i-\mathbf1\). Then \(T(e_i-e_j)=v_i\). For a group element
+\(\gamma\) that interchanges \(i,j\), the map \((1-\gamma)T\) on
+\(B\) is multiplication by six. Hence \(\phi=T|_B:B\to C\) is an
+isogeny and its kernel is contained in \(B[6]\).
+
+Here the polarization determines its 3-primary kernel. Let
+\(e_B=(1-h)(1-g)/4\) and \(e_C=T/5\).
+The principal polarization of the intermediate Jacobian is invariant
+under \(A_5\). Both idempotents are self-adjoint and integral on the
+3-adic Tate module. Each image is a direct summand orthogonal to its
+complement in a self-dual lattice, so its restricted pairing is perfect
+over \(\mathbb Z_3\). The actual Tate lattices of the embedded elliptic
+subvarieties are these images: a subvariety with abelian quotient has
+saturated Tate module. Thus the degrees \(b,c\) of the restricted
+polarizing line bundles on \(B,C\) are 3-adic units. The projection of
+\(v_i\) onto the root line is \(3(e_i-e_j)\). Using
+\(T^\dagger T=5T\) gives \(\phi^*\lambda_C=15\lambda_B\) for the
+restricted polarization homomorphisms, and therefore
+\[
+ c\,\deg(\phi)=15b.
+\]
+In particular exactly one factor of three divides the degree.
+
+Over \(\mathbb Q(s)\) the 2-division cubic of \(B\) is irreducible.
+Its 3-division polynomial has one linear factor and one irreducible
+cubic. The unique rational subgroup of order three has nonzero points with
+\(x=x_0=3d(z+27)\). The 2-primary kernel of \(\phi\) is trivial or
+all of \(B[2]\). In the latter case multiplication by two identifies
+the quotient by \(B[2]\) back with \(B\), carrying the subgroup of order
+three to itself. Thus \(C\) is rationally isomorphic to the quotient by
+the specified 3-subgroup. For the short coefficients \(A_B,B_B\) the
+quotient has coefficients
+\[
+ A_B-10(3x_0^2+A_B),\qquad
+ B_B-14(5x_0^3+3A_B x_0+2B_B).
+\]
+These give the model in the first section. The dual isogeny supplies
+its rational 3-subgroup. For comparison,
+[[https://arxiv.org/abs/1506.05346][van Geemen–Yamauchi, Proposition 3.2]] gives an isogeny decomposition for the
+larger order-five family (partial read).
+
+* Fields, twists, and trace for 816b
+:PROPERTIES:
+:ID: org:01a22ce2-e1ff-7032-8745-34603228e425
+:ADDED: [2026-11-30 Mon 07:36]
+:END:
+
+The fibre above 816b1 is a single orbit, with field
+\(K=\mathbb Q(s)\) given here by the irreducible equation
+\[
+ 153(s^2+27)(s^2+243)^3-61918288s^6=0.
+\]
+For each of the four targets take its short coefficients \(A_0,B_0\)
+recorded in the certificate. At a parameter in the fibre set
+\(\delta=B_C A_0/(A_C B_0)\), where \(A_C,B_C\) are the displayed
+coefficients evaluated there. Then \(A_C=\delta^2 A_0\) and
+\(B_C=\delta^3 B_0\). Each row lists the degree of the parameter field
+and a degree-one place exhibiting a nonsquare unit. The last column gives
+the degree over \(\mathbb Q\) of the field obtained by adjoining both the
+parameter and an isomorphism to the prescribed curve.
+
+| Target | Degree of parameter | Prime | Residue of s | Residue of delta | Degree with isomorphism |
+|--------+---------------------+-------+--------------+------------------+-------------------------|
+| 816b1  |                   8 |    89 |            8 |               60 |                      16 |
+| 816b2  |                   4 |    37 |           29 |                6 |                       8 |
+| 816b2  |                   4 |    37 |            8 |                6 |                       8 |
+| 816b3  |                   8 |    29 |           13 |                3 |                      16 |
+| 816b4  |                   8 |    89 |            9 |               28 |                      16 |
+
+The certificate gives the irreducible polynomial for every orbit. Its
+reduction has a simple root at the place indicated. The gradient ideal
+of the specialized cubic at each of these places has dimension zero
+in affine five-space, so the corresponding projective cubics are smooth
+there and in characteristic zero. All the target invariants differ from
+0 and 1728. The quadratic involution of \(K(\sqrt\delta)/K\) changes any
+identification of the elliptic factor with the fixed target by \([-1]\).
+The projected cycle is odd under simultaneous inversion on the five
+factors, since it is obtained from the difference of the surface and its
+negative using commuting projectors. Its two conjugates therefore cancel
+already in the Chow group. Transitivity of trace kills the transfer to
+\(\mathbb Q\) on each orbit separately. This excludes rational orbit sums
+from this construction at the four target invariants. Existence of other
+cycles on those targets remains open.
+
+* Comparison and reproducibility
+:PROPERTIES:
+:ID: org:01a22ce2-e1ff-7032-8745-345f02a9a872
+:ADDED: [2026-11-30 Mon 07:36]
+:END:
+
+[[https://arxiv.org/pdf/math/0604095][Martin–Watkins, Table 7]] lists twelve non-CM isogeny classes with a
+numerically observed order-three central zero for the fifth symmetric
+power. Across the twelve classes there are 25 member invariants, counted
+within their classes. For each invariant \(j_0\) the verifier constructs
+the complete rational isogeny class and tests the numerator of \(j_C-j_0\)
+for rational roots. There are none. The parameter at infinity is a pole.
+The four higher-conductor input models are transcribed from
+[[https://github.com/JohnCremona/ecdata/tree/master/allcurves][John Cremona's ecdata]] and the other eight come from the Sage Cremona
+database. This is an exhaustive test on precisely the fifth-power,
+order-three entries of that table.
+
+From =notes/C1307= with the Nix SageMath 10.9 distribution and its small
+Cremona database, replay with
+
+#+begin_src sh
+set -o pipefail
+sage -python elliptic-factor.py | cmp - elliptic-factor.json
+sha256sum -c elliptic-factor.sha256
+#+end_src
+
+The [[file:elliptic-factor.py][7,434-byte verifier]], [[file:elliptic-factor.json][2,952-byte certificate]], and
+[[file:elliptic-factor.sha256][SHA-256 manifest]] cover the equations, polynomial factorizations, twists,
+specializations, and rational-root tests. An independent calculation
+within the verifier counts points directly on the original cubic in
+projective four-space. For \((p,t)=(7,2),(11,3),(13,1),(17,2)\), the counts
+are 435, 1629, 2055, 5475. With the elliptic traces \(-1,-3,5,-3\)
+they satisfy \(\#X_t=1+p+p^2+p^3-5p\,a_p(C_t)\) in all four cases.
+These counts check the twist up to isogeny. The distinction between
+the two 3-isogenous models uses the polarization argument above.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22ce2-e1ff-7032-8745-345ef754af66
+:ADDED: [2026-11-30 Mon 07:36]
+:END:
+
+- The factor for the order-five norm and its quadratic twist are determined.
+  The 3-adic restriction of the principal polarization singles out the
+  quotient of the elliptic curve obtained from the genus-two cover.
+- The absence of 816b from rational fibres has a local explanation at 5.
+  The separate twist computation shows why passing to parameter fields and
+  taking traces also fails on this target.
+- The specific remaining test is whether the rational projected class on
+  324c2 survives geometric algebraic equivalence. The generic normal
+  function and the smoothness of this fibre supply no individual
+  nonvanishing certificate.
