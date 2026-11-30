@@ -46,15 +46,16 @@ finite-image argument deduces independence for density one of the integral
 parameters from the C1307 certificate. A named fibre still needs a
 certificate. The test on 176c2 reuses the \(s=9\) computation at 23.
 
-The [[file:report--conjugate-places.org][conjugate-place construction]] gives an explicit rank lower bound of two
-over \(\mathbb Q(\sqrt{181},\sqrt{421})\), conditional on the C1307 certificate.
-Two different places above 29 recover the same marked seed, and opposite
-Galois characters prove independence. A positive-rank genus-one parameter
-curve gives infinitely many geometric isogeny classes with both fields fixed.
-This establishes a number-field intermediate result without a new line count.
+The [[file:report--conjugate-places.org][conjugate-place construction]] gives a rank lower bound of two over
+\(\mathbb Q(\sqrt{181},\sqrt{421})\). Two distinct places above 29
+recover the same marked seed, and opposite Galois characters prove
+independence. A positive-rank genus-one parameter curve gives infinitely
+many geometric isogeny classes with both fields fixed.
 
-[[file:../C1307/report--frobenius-intersection.org][C1307]] supplies the order-eleven control on 324c2. Its geometric
-interpretation still needs an independent mathematical review.
+The [[file:report--certificate-review.org][two independent mathematical reviews]] support the
+[[file:../C1307/report--frobenius-intersection.org][C1307 certificate]] and the fixed-field result. The seed replay reproduced
+the order-eleven point. The relative chord uses the oriented scaling
+\(-12\) at \(s=3\); the corrected family verifier tests both ordinates.
 [[file:../C1306/index.org][C1306]] owns the generic isogeny-orbit and specialization arguments.
 The finite-prime test on a specified curve can proceed independently.
 
@@ -77,9 +78,9 @@ either geometric rank or analytic order.
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-Replay the original detector on 324c2. Obtain a fresh check of the
-arithmetic diagonal, signs, normalization and the inference modulo
-algebraic equivalence. Specialize the relative incidence maps to the
+The seed replay and the review of the arithmetic diagonal, signs,
+normalization and inference modulo algebraic equivalence are complete.
+Specialize the relative incidence maps to the
 root factor at \(s=9\). The degree calibration carries over by smooth
 specialization. Evaluate the three required twisted fixed-line sums and
 apply the verified scalar row modulo 7. A zero result or a failure

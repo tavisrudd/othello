@@ -20,6 +20,43 @@ def twist(z):
     return (5*z-729)/(z-5)
 
 
+def oriented_seed(k, seed_dir):
+    # Add the two seed incidences directly over the splitting field and compare
+    # with the relative chord, which uses a different Weierstrass ordinate.
+    seed = run_path(str(seed_dir / "fixed_lines.py"))
+    extension = GF(29**2, name="v")
+    root = EllipticCurve(k, [-9, 9])
+    family_root, family_quotient = [EllipticCurve(k, ab) for ab in coefficients(k(9))]
+    scale = k(-12)
+
+    def transport(point, model):
+        x, y = point.xy()
+        return model(scale**2 * k(x), scale**3 * k(y))
+
+    base = matrix(k, [(0, 0, 1, -1, 0, 0), (0, 0, 0, 0, 1, -1)])
+    witnesses = []
+    for permutation in [(0, 2, 1, 4, 3, 5), (0, 3, 1, 5, 2, 4)]:
+        line = moved(base, permutation)
+        chart = matrix(k, [seed["unmark"](row) for row in line])
+        chart = chart[:, :2].inverse() * chart
+        point = seed["INCIDENCE"]["direct_incidence"](
+            chart.row(0)[2:], chart.row(1)[2:], extension, root.change_ring(extension))
+        image = edge_image(k(3), line, family_root)
+        assert image == transport(point, family_root) and image != -image
+        witnesses.append([list(map(int, point.xy())), list(map(int, image.xy()))])
+
+    certificate = json.loads((seed_dir / "frobenius-intersection.json").read_text())
+    local_root = transport(root(*certificate["root_shadow_xy"]), family_root)
+    quotient = EllipticCurve(k, [-189, -999])
+    local_quotient = transport(quotient(*certificate["velu_shadow_xy"]), family_quotient)
+    x = PolynomialRing(k, "x").gen()
+    isogeny = family_root.isogeny(x - 3*(k(9)-5)*(k(9)+27))
+    assert isogeny.codomain() == family_quotient and 9*isogeny(local_root) == local_quotient
+    return {"seed_to_family_scale": -12, "edge_witnesses_seed_family": witnesses,
+            "root_shadow_family_xy": list(map(int, local_root.xy())),
+            "quotient_shadow_family_xy": list(map(int, local_quotient.xy()))}
+
+
 def fixed_field():
     x = PolynomialRing(QQ, "x").gen()
     K = NumberField(x*x-181, "a")
@@ -46,11 +83,9 @@ def fixed_field():
     pencil = run_path(str(source))
     marked, _ = pencil["cubic_identity"]()
     k = GF(29)
-    base = matrix(k, [(0, 0, 1, -1, 0, 0), (0, 0, 0, 0, 1, -1)])
-    line = moved(base, (0, 2, 1, 4, 3, 5))
     seed = k(3)
     pencil["check_smooth"](marked, k, 6/(seed-1))
-    assert not edge_image(seed, line, EllipticCurve(k, coefficients(seed**2)[0])).is_zero()
+    orientation = oriented_seed(k, source.parent)
     reductions = []
     for p in (5, 29):
         field = GF(p)
@@ -65,7 +100,7 @@ def fixed_field():
         reductions.append({"p": p, "s_residues": residues, "seed_trace": -3,
                            "square_421": bool(field(421).is_square())})
     return {"s_trace": -17, "s_norm": 27, "K_radicand": 181, "second_radicand": 421,
-            "z": str(z), "local": reductions}
+            "z": str(z), "local": reductions, "at_29": orientation}
 
 
 def parameter_curve():

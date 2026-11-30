@@ -1,11 +1,15 @@
-# 5215 bytes  conjugate_pair.py
-42a420d87f003dc0a71ffdc068a01e3c3a53f05d3d12af83faadbf2688ac8912  conjugate_pair.py
-# 1861 bytes  conjugate_pair.json
-f3fe1aa8ec57317a813cc54455abbed8f1fba9ad53fe6bba9a8a8277833dd427  conjugate_pair.json
+# 6999 bytes  conjugate_pair.py
+0bb62cbf49cd94a440cb74030dfad4892fba436fe3931054d3b6208e9af8f6b4  conjugate_pair.py
+# 2357 bytes  conjugate_pair.json
+26ae95fd86dee7749d3b58816cc791a61879be01d5b1f75ccf7159d1541ebc5f  conjugate_pair.json
 # 5907 bytes  source_orbits.py
 61e4ff92c597392e3246d94e3a881bbf6d1e575c764e865685b527c6ffd47714  source_orbits.py
 # 7434 bytes  ../C1307/elliptic-factor.py
 1385e3f281b1916f24c93cac17878481a409f9986dfbced39c2fa5e8a9badac5  ../C1307/elliptic-factor.py
+# 8255 bytes  ../C1307/fixed_lines.py
+b85f05096c5e40bf90a3883d99e14e2006d59179d74a0cbb22395edfece77913  ../C1307/fixed_lines.py
+# 9197 bytes  ../C1307/fano-shadow.py
+4cea412b6b9ada262a633696d5737ccbd9a9a956e566f97fc6d92018de33c298  ../C1307/fano-shadow.py
 # 2137 bytes  ../C1307/frobenius-intersection.json
 cb2dfbc70b65756ee8f3b5f15f82b1d095ae229431c4b1a37240f17e837ed29f  ../C1307/frobenius-intersection.json
 # 1159 bytes  structural.sha256

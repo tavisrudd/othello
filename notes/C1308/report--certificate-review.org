@@ -1,0 +1,169 @@
+#+title: Independent review of the order-eleven certificate and its two conjugate specializations
+#+date: 2026-11-30
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a22d73-8aa1-7119-9dcb-737019b8ae23
+:ADDED: [2026-11-30 Mon 10:14]
+:END:
+
+Two cold mathematical reads support the geometric rank lower bound of two in
+the [[file:report--conjugate-places.org][fixed-field construction]]. The first referee examined the
+[[file:../C1307/report--frobenius-intersection.org][seed proof]], its incidence prerequisites and verifier. The recommendation
+was acceptance after clarifying integral coefficients, specialization and
+the cohomology reference, subject to a successful independent replay.
+The second referee took the seed value as input, checked the fixed-field
+argument, and requested a correction to the orientation of the family
+model. That referee read the corrected chart proof, replayed the revised
+verifier using scale \(-12\), and accepted the extension argument.
+
+The resulting lower bound holds on the symmetric-fifth summand for one
+explicit elliptic curve over \(\mathbb Q(\sqrt{181})\) and for infinitely
+many pairwise geometrically non-isogenous curves over the same field.
+On each fifth power the two cycles are defined over
+\(\mathbb Q(\sqrt{181},\sqrt{421})\). An explicit example with both
+independent classes defined over \(\mathbb Q\) remains open.
+
+* Why the order-eleven point detects a geometric class
+:PROPERTIES:
+:ID: org:01a22d73-8aa1-7119-9dcb-736f2583326e
+:ADDED: [2026-11-30 Mon 10:14]
+:END:
+
+Work at first with the specified cycle over \(\mathbb Z_{(11)}\). This
+matters because tensoring a finite elliptic group with \(\mathbb Q\)
+would lose the local point. The five degree-one projectors and the
+signed permutation average are defined over this coefficient ring.
+
+1. The seed's exact unbased edge identities and the primitivity of the
+   two elliptic classes under addition give the two copies of \(W\) in
+   arithmetic cohomology itself. The lifts are normalized at the origin.
+   Basing the maps can add constants to the untwisted degree-one lifts.
+   Each resulting fourfold alternating geometric trace is an invariant
+   four-form on \(W\) and vanishes since \(\bigwedge^4 W\simeq W^*\)
+   has no invariants. Two base constants cup to zero over a finite field.
+2. The Albanese pullback in degree two has index two integrally, so it
+   gives the required isomorphism modulo 11. The Fano surface has
+   torsion-free first homology. Poincaré duality then excludes
+   11-torsion in degree three as well, as needed for reduction of
+   degree-two cohomology modulo 11. Smooth proper base change transfers
+   this calculation to the good fibre. The minimal class and the
+   index are given together in [[https://math.univ-cotedazur.fr/u/beauvill/pubs/Pi1.pdf][Beauville, §3, Proposition 2 and the proof of Corollary 3]].
+3. Project the right side of the diagonal away from the trivial and
+   \(W\)-isotypic summands by \(c\). The inverse cup matrix gives its
+   geometric class. Build a lift with the corresponding arithmetic
+   cup products. The difference from the arithmetic diagonal belongs to
+   \(H^1(k,H^3(\bar S\times\bar S,\mathbf F_{11})(2))\). After \(c\),
+   only bidegree \((1,2)\) can contribute. On the left there are only
+   copies of \(W\); on the right \(c\) removes them all. Taking
+   simultaneous \(A_5\)-invariants is exact by averaging over 60
+   elements and commutes with the Galois action. The difference
+   therefore vanishes. This identifies the weighted fixed-point data
+   with the arithmetic pairing.
+4. With \(F\) the 29-power elliptic endomorphism, the graph is defined by
+   \(FP_a-P_b=0\). Its mixed part in factor order is
+   \(-x_a y_b+29y_a x_b\). The two graphs, signed average and
+   surface-minus-inverse give \(2(29-1)^2 D/10=6\bmod 11\), where
+   the geometric pairing of scale four gives \(D=10\). The logarithm
+   uses arithmetic Galois Frobenius to evaluate a character of the
+   finite field. The resulting point is \((18,16)\) on the root
+   curve. On the quotient the two pulled-back graph pairings each
+   contribute a factor of three, giving \(9\phi(18,16)=(21,1)\).
+5. Let \(P\) be the cycle projector and \(T=P H^5_{\rm et}
+   (\bar E^5,\mathbb Z_{11}(3))\). The five degree-one factors kill
+   every geometric cohomological degree except five. Thus the projected
+   degree-six arithmetic cycle class is canonically in \(H^1(K,T)\)
+   by Hochschild–Serre, for the base number field \(K\). At the chosen
+   good place over 29 the smooth Fano model and the good elliptic model
+   extend the construction. The Néron property extends the five maps,
+   and the integral chord chart identifies their specializations.
+   Their proper pushforwards and the projectors give a cycle over the
+   henselian local ring. Applying the same one-row argument there and
+   smooth proper base change identifies its local class with the
+   unramified specialization. The closed-fibre graph and elliptic
+   Kummer test of this class therefore detect the global integral class.
+6. For each source there is a place over 5 where
+   \(\det(1-F_5\mid T)=10044/125\equiv3\bmod11\), for arithmetic
+   Frobenius \(F_5\). There are no global invariants in
+   \(V/T\), \(V=T\otimes\mathbb Q_{11}\). The sequence
+   \(0\to T\to V\to V/T\to0\) makes \(H^1(K,T)\to H^1(K,V)\)
+   injective. This extra prime rules out the possibility that the
+   nonzero integral class is torsion.
+7. A geometric algebraic equivalence spreads and specializes to a
+   relation over a finite extension of \(K\), given by correspondences
+   from curve-point differences. Its rational étale Abel–Jacobi image
+   factors through the induced maps from twisted degree-one curve
+   cohomology. The Hodge group of a non-CM elliptic curve is
+   \(\mathrm{SL}_2\): a proper connected reductive subgroup would be a
+   torus (or trivial) and would have a commutant of dimension at least
+   two on \(H^1\), whereas the Hodge endomorphisms are
+   \(\operatorname{End}(E)\otimes\mathbb Q=\mathbb Q\). The fifth
+   symmetric power is consequently irreducible of level five. The
+   source has level one. Comparison kills these cohomology maps and
+   functoriality kills the projected Kummer images. Restriction followed
+   by corestriction multiplies by the extension degree, giving a
+   contradiction to rational nonvanishing over \(K\).
+
+* Conjugate places, the sign and infinitude
+:PROPERTIES:
+:ID: org:01a22d73-8aa1-7119-9dcb-736e6b24c6f5
+:ADDED: [2026-11-30 Mon 10:14]
+:END:
+
+The two places above 29 test different classes. Each sees the identical
+marked special fibre \(s=3\). Equality of Weierstrass coefficients
+determines the scaling only up to sign. The oriented formula in the
+[[file:report--conjugate-places.org][revised proof]] determines it on the entire common incidence chart.
+Its extension to the smooth surface follows from separatedness.
+Two direct sums on translated base lines distinguish the signs in the
+verifier. For example the seed edge value \((7,12)\) maps to the
+family value \((22,28)\) at 29. Scale \(+12\) would give \((22,1)\).
+The same choice on the root and quotient intertwines the Vélu maps.
+
+After the reciprocal twist is trivialized, conjugation over
+\(\mathbb Q(\sqrt{181})\) fixes one geometric class and negates the
+other. Adding and subtracting a conjugate relation proves independence.
+The referee also checked the two ordinary Frobenius fields excluding
+complex multiplication, the non-torsion point on the parameter curve,
+and the use of Siegel's theorem. Finitely many geometric isogeny
+classes would give a common finite set of possible denominator primes
+for \(j\); the nonconstant \(j\)-function on the genus-one curve then
+allows only finitely many such parameter points. The local conditions
+are preserved by a finite-index subgroup of the parameter curve's
+rational points.
+
+* Replay and remaining scope
+:PROPERTIES:
+:ID: org:01a22d73-8aa1-7119-9dcb-736db4a7c492
+:ADDED: [2026-11-30 Mon 10:14]
+:END:
+
+The complete retained seed program was rerun from its line enumeration
+through its final group computation. Its output matched byte for byte.
+The conjugate-family certificate was also independently rerun. The
+revised verifier compares direct addition over a quadratic finite
+field with the relative chord formula and checks the Vélu pushforward
+in family coordinates. The replays use the original enumerator.
+The two mathematical reviews separately checked the identifications
+which a byte comparison cannot establish.
+
+From the Othello repository root, with SageMath 10.9:
+
+#+begin_src sh
+set -o pipefail
+(cd notes/C1307 && sage -python frobenius-intersection.py | cmp - frobenius-intersection.json && sha256sum -c frobenius-intersection.sha256)
+(cd notes/C1308 && sage -python conjugate_pair.py | cmp - conjugate_pair.json && sha256sum -c conjugate_pair.sha256 && sha256sum -c structural.sha256)
+#+end_src
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22d73-8aa1-7119-9dcb-736c553f6edd
+:ADDED: [2026-11-30 Mon 10:14]
+:END:
+
+The orientation and the possible arithmetic error term in the diagonal
+are settled. The seed fixes one nonzero class over \(\mathbb Q\); the
+conjugate-place construction fixes a lower bound of two over the
+quartic field. Neither calculation gives the full geometric rank. The
+next rational test uses \(s=9\), reduction at 23 and coefficients
+modulo 7, as specified in the [[file:index.org][card]].

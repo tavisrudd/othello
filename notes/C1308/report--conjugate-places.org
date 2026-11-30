@@ -13,14 +13,13 @@ Let \(K=\mathbb Q(\sqrt{181})\), \(L=K(\sqrt{421})\),
  E=C_z:\quad y^2=x^3-27(z-5)^2(z+27)(z+243)x
                 +54(z-5)^3(z+27)(z^2-486z-19683).
 \]
-Subject to the [[file:../C1307/report--frobenius-intersection.org][order-eleven certificate]] and its arithmetic cycle-class
-interpretation, two explicit cycles defined over \(L\) are independent in
+Using the [[file:../C1307/report--frobenius-intersection.org][order-eleven certificate]], two explicit cycles defined over \(L\) are independent in
 the geometric rational Griffiths group of the symmetric-fifth summand
 of \(E^5\). Infinitely many pairwise geometrically non-isogenous curves
 over this same \(K\) have the same property over this same \(L\).
-The original certificate and these deductions still await independent
-mathematical review. The separate question of a named curve with both
-cycles defined over \(\mathbb Q\) is open.
+The [[file:report--certificate-review.org][independent reviews]] cover the seed's arithmetic cycle class and the
+conjugate-place argument. The question of a named curve with both
+independent cycles defined over \(\mathbb Q\) is open.
 
 The saving is in the choice of the two markings. They are conjugate in
 \(K\). At different places above 29 they give exactly the same marked
@@ -60,11 +59,24 @@ specializes the cycles as well as the elliptic curves:
 - The order-three kernel extends at 29 and the normalized Vélu quotient
   specializes. Proper pushforward, simultaneous inversion and the
   projectors commute with specialization. Their denominators are units
-  at 11. The common scaling by 12 identifies the seed Weierstrass models.
+  at 11.
 
-Consequently the chosen local tests give C1307's points of order eleven:
-\((21,1)\) on the quotient for \(A\) and \((18,16)\) on the root for
-\(D\), in its reduced coordinates. At 5 the marking polynomial has
+The oriented identification from each seed model to its family model is
+\((x,y)\mapsto(12^2x,(-12)^3y)\). Indeed at \(t=3\) the relative
+coordinates \((L_y,L_w,tx)\) in the [[file:../C1307/report--elliptic-factor.org][pencil calculation]]
+are \(9(v,w,q)\) in the [[file:../C1307/report--fano-shadow.org][seed coordinates]]. Write \(\xi=v/w\)
+on the discriminant conic and \(r\) for the seed ordinate. Normalizing
+by \(L_w\) gives relative ordinate \(r/9\) and cubic
+\(f(\xi)=(1+6\xi+3\xi^2-\xi^3)/81\). The relative quotient sends
+\((\xi,r/9)\) to
+\((108^2(f_3\xi+f_2/3),108^3 f_3r/9)=(12^2(1-\xi),(-12)^3r)\).
+Addition gives the identity on the chord chart, and equality extends to the
+whole surface. The same scaling transports the kernel and the normalized
+Vélu map. Thus the order-eleven points for \(D\) on the root and \(A\)
+on the quotient are \((18,16),(21,1)\) in seed coordinates and
+\((11,18),(8,12)\) respectively in family coordinates over \(\mathbf F_{29}\).
+
+At 5 the marking polynomial has
 distinct roots 1 and 2. For each source choose the place where its
 marking reduces to 2. The elliptic model depends on the marking through
 its square, and \(2^2=3^2\bmod5\). Its trace is therefore the seed trace
@@ -114,6 +126,10 @@ It has the rational point \(P_0=(-17,1,1)\). Its degree-four map to
 the \(n\)-line is biquadratic and has four distinct geometric branch
 points, the roots of \(n^2-108\) and \(5n^2-1024\). Each has inertia
 of order two and infinity is unramified. Riemann–Hurwitz gives genus one.
+Omit the points at infinity, the zeros of \(h(z-5)(5z-729)\), and the
+parameters where either marking has an undefined chord normalization, a
+singular cubic, or a singular elliptic model. The excluded set is finite,
+and \(P_0\) belongs to the remaining open.
 For a rational point in a sufficiently small 5-adic and 29-adic
 neighborhood of \(P_0\), put \(s=(n+v\sqrt{181})/2\) and \(z=s^2\).
 Its conjugate is \(27/s\). The markings reduce as in the explicit example.
@@ -197,10 +213,10 @@ sha256sum -c structural.sha256
 #+end_src
 
 The [[file:conjugate_pair.json][exact output]] checks the twist both over \(K\) and symbolically on the
-parameter curve, tests the local chord chart and both good elliptic
+parameter curve, compares direct addition of the two seed incidences
+with the relative chord on two marked lines, checks the transported
+points against the Vélu map, and tests both good elliptic
 reductions, verifies the doubled abscissa, and computes the ranks and
 branch counts of the alignment covers. The [[file:conjugate_pair.sha256][manifest]] records input and
-output sizes and hashes. The reduction argument reuses the seed
-arithmetic intersection; no independent point count was performed.
-A referee can isolate that dependency by first treating the two seed
-residues as hypotheses and checking specialization and the sign action.
+output sizes and hashes. The [[file:report--certificate-review.org][review]] records the seed replay, the scope
+of the two mathematical reads, and the sign correction.

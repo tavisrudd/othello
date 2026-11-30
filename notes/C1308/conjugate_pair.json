@@ -61,6 +61,39 @@
   },
   "example": {
     "K_radicand": 181,
+    "at_29": {
+      "edge_witnesses_seed_family": [
+        [
+          [
+            7,
+            12
+          ],
+          [
+            22,
+            28
+          ]
+        ],
+        [
+          [
+            7,
+            17
+          ],
+          [
+            22,
+            1
+          ]
+        ]
+      ],
+      "quotient_shadow_family_xy": [
+        8,
+        12
+      ],
+      "root_shadow_family_xy": [
+        11,
+        18
+      ],
+      "seed_to_family_scale": -12
+    },
     "local": [
       {
         "p": 5,
