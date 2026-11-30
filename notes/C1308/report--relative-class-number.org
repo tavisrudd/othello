@@ -1,0 +1,164 @@
+#+title: An unconditional special-value test for the faithful 7-class group
+#+date: 2026-11-30
+
+* An exact rational to recover
+:PROPERTIES:
+:ID: org:01a22ea5-1f3d-7664-906d-1f8ee55987f2
+:ADDED: [2026-11-30 Mon 15:48]
+:END:
+
+Let \(K\subset M\) be the marked cyclic sextic extension of the octic
+line field for 176c2, with \(M_i/K\) its degree-\(i\) subextension.
+Let \(\psi\) be either complex order-six character of this extension
+and put \(A=2^{16}7^9 11^6\). The following positive number is rational:
+\[
+ Y=\frac{A\,|L_K(1,\psi)|^2}{(2\pi)^8 Q_G}
+   =\frac{h_M h_K}{h_{M_2}h_{M_3}\,D i}.
+\]
+Here \(Q_G\) is an explicit archimedean determinant calculated below.
+The positive integers \(D,i\) are prime to seven. In particular
+\(v_7(Y)=0\) would remove the algebraic GRH assumption from the
+[[file:report--conditional-selmer-basis.org][Selmer basis theorem]]. Positive valuation would detect a class
+in at least one of the two faithful characters and would require
+separating them. The octic Hecke value here measures an ideal class
+group. The analytic-order question for the elliptic symmetric fifth
+has its own input.
+
+The [[file:selmer_relative_regulator.json][certificate]] encloses \(Q_G\), bounds the denominator of \(Y\), and
+gives sufficient absolute precision to recognize \(Y\) uniquely.
+It finds \(Q_G=9.9913381980186\ldots\times10^{21}\) with 326
+certified places after the decimal point. An absolute interval for
+\(Y\) of width below \(10^{-306}\) suffices even at the worst-case
+denominator bound.
+A rigorous special-value enclosure narrow enough to recover \(Y\) is
+the outstanding step on this route.
+
+* Why the unknown indices are prime to seven
+:PROPERTIES:
+:ID: org:01a22ea5-1f3d-7664-906d-1f8d1188c71f
+:ADDED: [2026-11-30 Mon 15:48]
+:END:
+
+Write unit groups modulo torsion additively. All four fields have real
+places, hence torsion \(\{\pm1\}\). Put \(L=U_M\),
+\(S=U_{M_2}+U_{M_3}\) inside \(L\), and let \(C\) be the image of the
+units having both relative norms one. The [[file:report--conditional-selmer-basis.org][unit certificate]] gives eight
+generators for a subgroup \(G\subset C\) of finite index \(i\) prime
+to seven. They are the four explicit units and their \(\sigma\)-translates.
+The rational subspaces of \(S\) and \(C\) meet in zero. With
+\(N_H=\sum_{h\in H}h\), the faithful projector multiple \(J\) satisfies
+\[
+  6-J=2N_{\langle\sigma^2\rangle}
+      +3N_{\langle\sigma^3\rangle}-N_\Delta .
+\]
+Thus \(J L\subset C\), \((6-J)L\subset S\) and
+\(D=[L:S+C]\) divides \(6^{26}\). The index of \(S+G\) in \(L\) is \(D i\).
+
+For each field \(F\), let \(R_F\) be the usual regulator, using
+weighted logarithms and omitting one place. Let \(R_{S+G}\) be the
+regulator of that subgroup in \(M\). Then
+\(Q_G=R_{S+G}R_K/(R_{M_2}R_{M_3})\).
+The quotient of Dedekind zeta functions
+\(\zeta_M\zeta_K/(\zeta_{M_2}\zeta_{M_3})\) is
+\(L_K(s,\psi)L_K(s,\bar\psi)\) by character factorization over \(K\).
+The absolute conductor-discriminant identity gives
+\(A^2=|d_M d_K/(d_{M_2}d_{M_3})|\).
+The four signatures for \(K,M_2,M_3,M\) are respectively
+\((2,3),(2,7),(6,9),(6,21)\). Taking residues and substituting
+\(R_{S+G}=D i R_M\) gives the displayed formula for \(Y\).
+For the residue normalization see [[https://math.mit.edu/classes/18.785/2018fa/LectureNotes19.pdf#page=8][Sutherland, Theorem 19.12]].
+
+* The archimedean determinant uses only the eight relative units
+:PROPERTIES:
+:ID: org:01a22ea5-1f3d-7664-906d-1f8c025d0ef1
+:ADDED: [2026-11-30 Mon 15:48]
+:END:
+
+Write \(X_F\) for the real hyperplane of weighted logarithms at the
+infinite places. The inclusion \(j_{F,L}\) repeats a place with weight
+ratio \(w_v/w_w\), where \(w=1\) at a real place and \(w=2\) at a
+complex one. Use the chart that drops the last coordinate. The sequence
+\[
+  0\to X_K\xrightarrow{I} X_{M_2}\oplus X_{M_3}\oplus\mathbb R^8
+      \xrightarrow{P} X_M\to 0
+\]
+has \(I(k)=(j_{K,M_2}k,-j_{K,M_3}k,0)\).
+The map \(P\) adds the two included vectors and the eight log columns
+of the chosen units with the given real coefficients.
+On the corresponding lattices the kernel is exactly \(U_K\), since
+\(M_2\cap M_3=K\), the torsion groups coincide, and the eight columns
+are independent in the complementary subspace. The image is \(S+G\).
+Taking covolumes gives
+\[
+ Q_G=\left|\frac{\det P_{B^c}}{\det I_B}\right|
+     =\sqrt{\frac{\det(PP^{\mathsf t})}{\det(I^{\mathsf t}I)}}.
+\]
+Here \(B\) selects any nonzero four-row minor of \(I\); the complementary
+26 columns belong to \(P\). The second equality follows from
+complementary minors and Cauchy–Binet. This formula cancels the
+three proper-subfield unit lattices before calculating the determinant.
+The verifier encloses all 48 roots, identifies complex conjugation and
+the marked automorphism on them, constructs the subfield places as
+orbits, and computes both determinants with Arb balls.
+
+* A finite denominator bound
+:PROPERTIES:
+:ID: org:01a22ea5-1f3d-7664-906d-1f8b08a89ebb
+:ADDED: [2026-11-30 Mon 15:48]
+:END:
+
+Give logs the norm \(\max_v |\log |u|_v|\), using one unweighted
+ordinary absolute value per embedding. Any nontrivial relative unit
+has log norm at least \(t=1/1024\). Otherwise, at the six real
+embeddings \(|u^2-1|<1/256\), since \(e^{2t}<257/256\). At all 42
+complex embeddings the upper bound is \(513/256\). Their product
+would be less than one, contradicting the nonzero integer
+\(|N_{M/\mathbb Q}(u^2-1)|\). The only possible roots of unity in
+the exact simultaneous norm kernel are trivial.
+
+Let \(S_0\) be an integer upper bound for the sum of the log norms
+of the eight generators, obtained from their certified embeddings.
+Represent the cosets of \(G\) in \(C\) in the centered fundamental
+parallelepiped of \(G\). They have norm at most \(S_0/2\) and are
+mutually at distance at least \(t\). Packing disjoint open balls of
+radius \(t/2\) in this eight-dimensional space gives
+\(i\le (1+1024 S_0)^8\).
+
+For each of the degree-16 and degree-24 fields take an integer upper
+bound \(B_F\) for its Minkowski bound, using \(3<\pi\) and rounding
+up the square root of the discriminant. Each ideal class has an
+integral representative of norm at most \(B_F\). Its number of
+ideals at each norm is bounded by the degree-fold divisor function,
+by comparing Euler factors prime by prime. Summing over norms and
+bounding the harmonic sum gives
+\(h_F\le B_F(1+\log B_F)^{[F:\mathbb Q]-1}\).
+The verifier rounds this estimate up using the binary length of \(B_F\).
+Multiplying the two class-number bounds by \(6^{26}(1+1024S_0)^8\)
+gives an explicit denominator bound \(H\) for \(Y\) in lowest terms.
+Distinct rationals of denominator at most \(H\) differ by at least
+\(1/H^2\). An interval of width below \(1/(2H^2)\) therefore
+suffices. A specific candidate of small denominator may be isolated
+at substantially lower precision by checking its nearest Farey neighbors.
+
+* Mystery ledger and replay
+:PROPERTIES:
+:ID: org:01a22ea5-1f3d-7664-906d-1f8a770d761c
+:ADDED: [2026-11-30 Mon 15:48]
+:END:
+
+The faithful unit index, the proper-subfield regulators, and the
+denominator bound have all been accounted for in an unconditional
+test. Its remaining numerical input is a certified evaluation of the
+degree-eight Hecke L-function at one, with an explicit truncation
+bound and enough precision to isolate the rational value. A
+floating-point estimate of its value would help choose a precision
+target but cannot by itself determine the valuation.
+
+From =notes/C1308= with Sage 10.9 run =sage -python selmer_relative_regulator.py=
+and compare stdout with [[file:selmer_relative_regulator.json][the certificate]].
+Run =sha256sum -c selmer_relative_regulator.sha256= for hashes and byte
+counts. The [[file:selmer_relative_regulator.py][verifier]] uses 4096-bit Arb root and logarithm enclosures.
+Complementary minors and the Gram determinant give the same certified
+decimal interval. Both checks share the marked algebraic inputs and
+Arb. The script uses the checked field discriminants of the earlier
+descent and never evaluates a Hecke L-function.

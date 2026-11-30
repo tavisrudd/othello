@@ -104,7 +104,7 @@ the auxiliary primes occurring in the relations. Thus the images of
 all small prime ideals vanish on both faithful components of
 \(\mathrm{Cl}(M)/7\), unconditionally.
 
-The [[https://www.math.u-bordeaux.fr/~kbelabas/pub/OnBach.pdf#page=6][Belabas–Diaz y Diaz–Friedman criterion, Corollary 2.2]],
+The [[https://www.math.u-bordeaux.fr/~kbelabas/pub/OnBach.pdf#page=6][Belabas–Diaz y Diaz–Friedman criterion, Corollary 2.2]]
 uses the signature \((6,21)\), the absolute discriminant
 \(2^{64}7^{49}11^{36}\), and the powers of prime-ideal norms strictly
 below \(T=6400\). Its left side exceeds its right side by a value in
@@ -127,20 +127,10 @@ is used in the rank test.
 - Both faithful components vanish on the full small-prime span.
   The remaining algebraic question is whether a global faithful
   7-class can escape this span without GRH.
-- One unconditional route uses the rank-eight relative unit subgroup
-  above in the relative class-number formula. Write \(M_i/K\) for
-  the degree-\(i\) subextension. The zeta quotient
-  \(\zeta_M\zeta_K/(\zeta_{M_2}\zeta_{M_3})\) is the product of the
-  Hecke L-functions of the two faithful characters of \(M/K\).
-  Each has absolute conductor \(2^{16}7^9 11^6\) by the
-  conductor-discriminant formula (square and take the same quotient
-  of absolute discriminants). The task is to rigorously determine
-  the 7-adic valuation of \(h_M h_K/(h_{M_2}h_{M_3})\). This requires
-  a certified special-value enclosure, the regulator and its index
-  correction up to a 7-adic unit, and enough precision and denominator
-  control to recover the valuation. The unit saturation removes one
-  obstruction to this route. The special value and recovery bound
-  are open.
+- The [[file:report--relative-class-number.org][relative class-number formula]] reduces an unconditional test to
+  one degree-eight Hecke L-value over the octic field. The eight
+  relative units give a rigorous regulator enclosure and an explicit
+  rational recovery bound. The certified special value is open.
 - The independent analytic question remains the cohomology input to
   Peng's rank-zero implication or an alternative proof that the
   central value vanishes on this curve.

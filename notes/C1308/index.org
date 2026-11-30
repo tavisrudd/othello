@@ -34,7 +34,8 @@ dimension lies between two and two plus the dimension of one specified
 7-class eigenspace. Exact relations kill all 138 relevant prime-ideal
 orbits below norm 6400. GRH enters only in exhausting the class group.
 The four units and their translates also saturate the relative units
-at seven, giving a route to remove this last algebraic assumption.
+at seven. The [[file:report--relative-class-number.org][relative class-number test]] reduces an unconditional
+attack to a certified octic Hecke special value.
 
 On 176c2 the [[file:report--order-two-at-29.org][order-29 graph certificate and admissibility proof]] give a
 primitive 29-adic Fano class. Applying Peng's stated rank-zero theorem
@@ -141,8 +142,9 @@ on transverse charts.
 :END:
 
 The [[file:report--conditional-selmer-basis.org][basis certificate]] proves the requested upper bound under class-group
-GRH. The unconditional gate is open. Use the saturated relative unit
-subgroup to study the relative class number, or prove unconditional
+GRH. The unconditional gate is open. Enclose the [[file:report--relative-class-number.org][octic Hecke special
+value]] tightly enough to recognize the relative class-number quotient,
+or prove unconditional
 generation on the specified 7-class component. Equality with the
 analytic order also needs the outstanding Shimura-cohomology input or
 an independent exact central-vanishing proof.
