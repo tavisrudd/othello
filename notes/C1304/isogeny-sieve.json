@@ -1,0 +1,61 @@
+{
+  "modulus": 7735,
+  "parameter": 25,
+  "progression_primes": [
+    7,
+    13,
+    17
+  ],
+  "rows": [
+    {
+      "excluded": [
+        13,
+        17,
+        19,
+        37,
+        43,
+        67,
+        163
+      ],
+      "pencil_trace": 2,
+      "prime": 7,
+      "trace": 2
+    },
+    {
+      "excluded": [
+        2,
+        3,
+        13,
+        37,
+        67
+      ],
+      "pencil_trace": -5,
+      "prime": 11,
+      "trace": -5
+    },
+    {
+      "excluded": [
+        5,
+        11,
+        17
+      ],
+      "pencil_trace": -2,
+      "prime": 13,
+      "trace": 2
+    },
+    {
+      "excluded": [
+        2,
+        3,
+        5,
+        7,
+        19,
+        37,
+        163
+      ],
+      "pencil_trace": -5,
+      "prime": 17,
+      "trace": 5
+    }
+  ]
+}

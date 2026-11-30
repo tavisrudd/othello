@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1304
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a research card for the two working arguments in the November 29 cubic stabilization proof note.
 :CREATED_BY: gpt-6.2-astra-xhigh
 :SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :ID: org:01a22a63-5bda-7214-9a36-312a84a3fe9c
 :ADDED: [2026-11-29 Sun 19:58]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-11-29 Sun 20:41]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 #+title: C1304 — Verify density-one parameter recovery and the eight-coordinate tangent proof
 #+date: 2026-11-29
@@ -20,12 +25,18 @@
 :ADDED: [2026-11-29 Sun 19:58]
 :END:
 
-The [[file:proof-notes.tex][November 29 working proofs]] propose two refinements of the
+The [[file:report--cofinite-parameter-recovery.org][arithmetic proof]] now gives recovery up to sign for all but finitely
+many rational parameters, against every nonzero rational comparison
+parameter. The proof determines an explicit rigid arithmetic progression.
+Identifying the finite set of actual collisions and an independent read of
+the cofinite argument remain open.
+
+The [[file:proof-notes.tex][original November 29 working proofs]] propose two refinements of the
 [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][cubic stabilization manuscript]]. One asks whether the complex birational
 class of a first stabilization usually recovers its rational parameter up
 to sign. The other gives a candidate uniform proof of the tangent lemma
 used for the second stabilization. The note records symbolic and finite-field
-checks. Both deductions await independent mathematical review.
+checks. The tangent argument also awaits independent mathematical review.
 
 * Scope and gate
 :PROPERTIES:
@@ -57,10 +68,15 @@ point approach those axes simultaneously. Then check that openness gives
 the transverse point the proposition needs and that the existing descent
 argument applies over the ground field.
 
-* TODO Prove density-one recovery of the rational pencil parameter
+* STARTED Prove density-one recovery of the rational pencil parameter
 :PROPERTIES:
 :ID: org:01a22a63-fe9e-7470-af8e-b09fb6ca08af
 :ADDED: [2026-11-29 Sun 19:58]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-11-29 Sun 20:43] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Write Y_t = X_t × ℙ¹ for the manuscript's pencil and J_t for the
@@ -79,6 +95,13 @@ Frobenius tests at 7, 11, 13 and 17 for t = 25. Check the passage from
 that specialization to thin exceptional sets, including density estimates
 for each ordering. Identify exactly where Hodge conservation gives the
 birational conclusion from the isogeny statement.
+
+The [[file:report--cofinite-parameter-recovery.org][proof report]] establishes the original density targets via Faltings's
+theorem and checks the companion bound. It also computes genus five in
+degree two and gives an independently replayable [[file:isogeny-sieve.json][certificate]] for a whole
+congruence class. Review the factor matching at split primes, geometric
+irreducibility of the two pullbacks and their ramification before accepting
+the stronger statement for the manuscript.
 
 Assess the companion bound separately. The proposed maximum is 24 positive
 rational parameters in any geometric isogeny class of J_t. Check the

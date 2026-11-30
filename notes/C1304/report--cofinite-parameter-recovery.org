@@ -1,0 +1,244 @@
+#+title: All but finitely many first stabilizations recover their rational parameter
+#+date: 2026-11-29
+
+* Statement
+:PROPERTIES:
+:ID: org:01a22a94-3d63-751c-ae46-d7137b00e2db
+:ADDED: [2026-11-29 Sun 20:51]
+:END:
+
+Let \(X_t\) be the pencil \(B=ty^3\) of [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][the sharp stabilization manuscript]],
+\(J_t\) its intermediate Jacobian, and \(Y_t=X_t\times\mathbf P^1\).
+There is a finite set \(F\subset\mathbf Q_{>0}\) such that, for all
+\(t,u\in\mathbf Q^\times\) with \(|t|\notin F\),
+\[
+ J_t\sim_{\mathbf C}J_u \quad\Longleftrightarrow\quad
+ Y_t\sim_{\rm bir,\mathbf C}Y_u \quad\Longleftrightarrow\quad u=\pm t.
+\]
+The isogeny implication below uses the manuscript's five elliptic factors
+and their potential reduction ranks. Birationality implies isogeny by the
+[[https://doi.org/10.5281/zenodo.22702749][rational Hodge conservation theorem]] used in its separated-pencil theorem.
+The coordinate changes \(y\mapsto-y,\ v\mapsto-v\) give
+\(X_t\simeq_{\mathbf Q}X_{-t}\). Every \(X_t\times\mathbf P^2\) is rational
+over \(\mathbf Q\) by the manuscript's upper bound.
+
+This working proof strengthens both density statements of the [[file:proof-notes.tex][original note]].
+It gives a finite exceptional set without identifying its elements. Each
+individual exceptional isogeny class still has at most 24 positive parameters.
+
+* Recognizing a rational elliptic factor
+:PROPERTIES:
+:ID: org:01a22a94-3d63-751c-ae46-d712de86740d
+:ADDED: [2026-11-29 Sun 20:51]
+:END:
+
+Write \(t=a/b\) in lowest terms, \(D_t=16a^2-27b^2\), \(s=4t/(3\sqrt3)\).
+Cancel the fixed \(j=0\) factor from a geometric isogeny of the two
+Jacobians by uniqueness of simple factors with multiplicity. The remaining
+four elliptic factors have invariants
+\[
+ f(t)=-\frac{19683}{t^2(16t^2-27)},\qquad
+ g(t)=-\left(\frac{1728t}{16t^2-27}\right)^2,\qquad
+ h_+(s)=\frac{6912s}{(s+1)^2},\quad h_-(s)=\frac{-6912s}{(s-1)^2}.
+\]
+Potentially multiplicative reduction is equivalent to a pole of \(j\)
+at the chosen place and is preserved by geometric isogenies.
+
+- If some \(p\ge5\) divides \(a\), the local toric rank is one.
+  The same prime divides the numerator of \(u\), and on both sides only
+  the factor with invariant \(f\) has a pole there. Thus \(f(t)\) and
+  \(f(u)\) represent isogenous elliptic curves.
+- If some \(p\ge5\) divides \(D_t\), the rank is three, so \(p\mid D_u\).
+  It splits in \(\mathbf Q(\sqrt3)\), since \(16a^2=27b^2\bmod p\) and
+  \(a,b\) are units. At its two places the two reductions of \(s(u)\)
+  are \(+1,-1\) in opposite order. Each \(h\)-factor has a pole at
+  exactly one place. A rational \(j\)-invariant has the same integrality
+  at both, so its curve cannot be geometrically isogenous to either
+  \(h\)-factor. Hence \(f(t)\) must match \(f(u)\) or \(g(u)\) up to isogeny.
+  This argument uses only potential reduction, so arbitrary twists and the
+  finite field of definition of the isogeny cause no change.
+- The remaining \(t\)'s form a finite set. In this case \(a,D_t\) are
+  units of \(\mathbf Z[1/6]\). Put \(x=b/a\). Then \(16-27x^2=D_t/a^2\)
+  is a unit. Above \(2,3\) in \(\mathbf Q(\sqrt3)\) allow denominators.
+  The two numbers \((4+3\sqrt3 x)/8,(4-3\sqrt3 x)/8\) sum to one,
+  are integral outside these places, and have unit product there. The
+  [[https://arxiv.org/abs/1107.5756][two-variable S-unit theorem]] gives finitely many such pairs.
+
+In the first two cases \(f(t)\) has a pole at \(p\), so its curve is
+non-CM (a CM \(j\) is an algebraic integer). Choose rational models for
+the two matched rational \(j\)'s. Their geometric Hom group has rank one,
+and Galois acts on a generator by a sign. Its kernel is Galois-stable
+and cyclic. A noncyclic kernel contains full \(\ell\)-torsion and the
+generator would then factor through multiplication by \(\ell\).
+Thus there is a rational cyclic isogeny to a curve with the target
+\(j\). Its degree \(N\) belongs to the finite Mazur–Kenku list.
+Its modular point lies in \(X_0(N)(\mathbf Q)\). See
+[[https://doi.org/10.1112/tlm3.12024][Chiloyan and Lozano-Robledo, Theorem 4.6]].
+
+* Degree one gives exactly the sign
+:PROPERTIES:
+:ID: org:01a22a94-3d63-751c-ae46-d7114614a9ad
+:ADDED: [2026-11-29 Sun 20:51]
+:END:
+
+Equality \(f(t)=f(u)\) gives \((t^2-u^2)(16(t^2+u^2)-27)=0\).
+Every nonzero sum of two rational squares has even 3-adic valuation
+(scale the least valuation to zero and reduce modulo three). The
+second factor cannot vanish. Equality \(f(t)=g(u)\) is impossible as
+well. It would make \(-f(t)\) a rational square, hence \(16t^2-27=3r^2\)
+for a rational \(r\). But \(16t^2=3(9+r^2)\) has even valuation on the
+left and odd valuation on the right.
+
+* A genus bound for every nontrivial cyclic degree
+:PROPERTIES:
+:ID: org:01a22a94-3d63-751c-ae46-d710d256923c
+:ADDED: [2026-11-29 Sun 20:51]
+:END:
+
+Fix any \(N>1\). On \(X_0(N)\) write \(j,j'\) for the source and target
+invariants of its universal cyclic isogeny on coarse moduli. For
+\(k=f\) or \(g\), first adjoin a parameter \(u\) satisfying \(k(u)=j'\).
+Call the normalized projective pullback \(B_k\). Next adjoin \(t\)
+satisfying \(f(t)=j\) and normalize to obtain \(C_{N,k}\). We prove that
+this curve is geometrically integral of genus at least three for every
+\(N>1\). Work over \(\mathbf C\) for the genus calculation.
+
+1. The map \(f\) has degree four, with a single zero of order four.
+   Its only branch values are \(0,1728,\infty\). Indeed with
+   \(z=16t^2/27\) one has \(f=432/[z(1-z)]\), and the involution
+   \(z\mapsto1-z\) has fixed point \(z=1/2\) above 1728.
+   Above \(j'=0\) the modular ramification is one or three. After
+   this base change the local ramification of \(f\) is still four,
+   since both orders are coprime to four. This accounts for the whole
+   generic degree and forces \(B_f\) to be connected.
+2. Put \(w=4u/(3\sqrt3)\). Then \(g=-6912w^2/(w^2-1)^2\) and
+   \(g-1728=-1728(w^2+1)^2/(w^2-1)^2\). Thus \(g\) is a degree-four
+   biquadratic cover obtained by adjoining square roots of \(j'\) and \(j'-1728\).
+   Its branch values are also \(0,1728,\infty\). On \(X_0(N)\),
+   \(j'\) and \(j'(j'-1728)\) each have odd order above zero, and
+   \(j'-1728\) has a simple pole at a width-one cusp (use the dual
+   isogeny to exchange the two maps). All three square classes stay
+   nontrivial, so \(B_g\) is also connected of degree four.
+3. There is a point \(P\in X_0(N)(\mathbf C)\) where \(j=0\) and
+   \(j'\notin\{0,1728,\infty\}\). Write
+   \(\mathcal O=\mathbf Z[\zeta_3]\). The inclusion
+   \(\mathbf Z+N\mathcal O\subset\mathcal O\) has cyclic quotient of
+   order \(N\). Take the dual of the resulting isogeny of complex tori.
+   Its source has endomorphism ring \(\mathcal O\), its target the order
+   of conductor \(N>1\). In particular the target has neither exceptional
+   \(j\)-invariant. Both choices of \(k\) are unramified over \(j'(P)\),
+   so \(B_k\) has four distinct points over \(P\).
+4. At each of those four points \(j\) vanishes to order one or three.
+   The order-four zero of \(f(t)\) forces total ramification of the second
+   degree-four pullback at each point. Locally this is the normalization
+   of \(v^4=w^e\) up to a unit, with \(\gcd(4,e)=1\). One such place
+   already forces geometric irreducibility of the second pullback. The
+   four together give, by Riemann–Hurwitz,
+   \[
+    2g(C_{N,k})-2\ \ge\ 4(2g(B_k)-2)+4(4-1)\ \ge\ 4.
+   \]
+
+The modular ramification used here follows from the order-three
+stabilizer above \(j=0\) and the cusp of width one for \(\Gamma_0(N)\).
+See [[https://www.jmilne.org/math/CourseNotes/MF.pdf][Milne, Modular Functions and Modular Forms, proof of Theorem 2.22]].
+The curves and their normalizations are defined over \(\mathbf Q\).
+For fixed \(N,k\), [[https://doi.org/10.1007/BF01388432][Faltings's theorem]] makes \(C_{N,k}(\mathbf Q)\)
+finite. A rational triple \((P,t,u)\) on the smooth fiber product lifts
+to its normalization. The singular locus of the reduced product is
+finite and adds only finitely many triples even if a branch fails to lift
+rationally. Taking the finite union over the allowed degrees and both
+matches proves the statement.
+
+* Independent genus calculation in degree two
+:PROPERTIES:
+:ID: org:01a22a94-3d63-751c-ae46-d70fdf73d532
+:ADDED: [2026-11-29 Sun 20:51]
+:END:
+
+On \(X_0(2)\) use the coordinate \(h\) with \(j=(h+256)^3/h^2\) and
+\(j'=(h+16)^3/h\), exchanged by \(h\mapsto4096/h\).
+See [[https://abel.math.harvard.edu/~elkies/M263.12/index.html][Elkies's explicit degree-two modular parametrization]].
+The factorizations
+\[
+ j-1728=(h+64)(h-512)^2/h^2,\qquad
+ j'-1728=(h+64)(h-8)^2/h
+\]
+give a direct check. Above \(j'=0,1728,\infty\), respectively, the total
+ramification contributions of \(B_f\to X_0(2)\) are \(3,2,1\).
+For \(B_g\) they are \(2,2,2\). In each case the sum is six, giving
+genus zero. For the next degree-four cover, \(h=-256\) gives four points
+of index four, contributing twelve. At \(h=-64\) the first cover has
+already absorbed the ramification of index two at 1728. Over \(h=512\)
+the zero of \(j-1728\) already has order two. At \(h=0\) the pole of
+\(j\) has order two. Over \(h=\infty\) the pole of \(j'\) has order two,
+so the first normalized cover has four unramified points. At each of
+these \(j\) has a simple pole and the next cover contributes one. There
+are no further branch values. Thus \(2g-2=-8+12+4=8\), giving genus
+five for both \(C_{2,f}\) and \(C_{2,g}\).
+
+* An effective family and the uniform bound
+:PROPERTIES:
+:ID: org:01a22a94-3d63-751c-ae46-d70e1782f284
+:ADDED: [2026-11-29 Sun 20:51]
+:END:
+
+Every positive integer \(t\equiv25\bmod 7735\) is individually rigid
+against all rational partners. The same certificate works for rationals
+integral at each prime dividing \(7735=5\cdot7\cdot13\cdot17\)
+and congruent to 25 there modulo each prime. The place 5 selects the
+unique \(f\)-factor. At \(t=25\) the reductions at \(7,11,13,17\) of the
+manuscript's model \(y^2=x^3-243x+1728t^2-1458\) have traces
+\(2,-5,-2,-5\), respectively. For every prime degree on Mazur's list
+at least one good prime of different characteristic has Frobenius
+polynomial with no root modulo that degree. In fact the rows for
+7, 13 and 17 already exclude all the degrees, so the progression imposes
+no condition at 11. The row at 11 is a check at \(t=25\) only. A Galois-stable cyclic
+kernel of degree greater than one would supply a stable prime-order
+subgroup. Thus \(f(t)=f(u)\), which forces the sign as above.
+
+For the bound of 24, at a fixed parameter cancel the constant factor.
+The two conjugate \(h\)-factors can together supply at most one geometric
+class containing a rational \(j\), since Galois fixes the class of an
+elliptic curve defined over \(\mathbf Q\). The two rational factors
+supply at most two more classes. In the non-CM case twisting each target
+puts a rational model in the fixed source's rational isogeny class.
+[[https://doi.org/10.1016/0022-314X(82)90025-7][Kenku's bound]] gives at most eight rational \(j\)-values per class.
+For CM the endomorphism field stays fixed, and the [[https://alozano.clas.uconn.edu/cmoverq/][class-number-one orders]]
+give at most three rational \(j\)-values for any one field.
+Injectivity of \(f\) on positive rationals gives \(3\cdot8=24\).
+
+The [[file:isogeny-sieve.py][Python 3 checker]] counts points on the pencil model by direct enumeration
+and independently computes character sums on the model in the original
+note. The traces can differ by sign under twisting. The checker verifies
+the prime-degree exclusions by root enumeration and by the discriminant
+test, with a separate test in characteristic two. From =notes/C1304= run
+the following to verify the [[file:isogeny-sieve.json][certificate]] and its [[file:isogeny-sieve.sha256][hashes]].
+
+#+begin_src sh
+set -o pipefail
+python3 isogeny-sieve.py | cmp - isogeny-sieve.json
+sha256sum -c isogeny-sieve.sha256
+#+end_src
+
+The script has 2,051 bytes and its output has 780 bytes. This check
+establishes the finite congruence certificate. The genus and finiteness
+arguments are deductions above and require a mathematical review.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22a94-3d63-751c-ae46-d70d9c6e293f
+:ADDED: [2026-11-29 Sun 20:51]
+:END:
+
+- The original thin exceptional set bounds parameters with an outgoing
+  rational isogeny. Another pencil member must satisfy a second parameter
+  equation. Its order-four ramification makes the exceptions to recovery finite.
+- Whether any two distinct positive rational parameters actually have
+  geometrically isogenous intermediate Jacobians remains open here. Points
+  on the modular pullbacks give candidates. The other elliptic factors
+  can still rule them out. Degree two is the smallest curve to examine.
+- For height at most \(H\), the number of distinct complex birational
+  classes among positive rational parameters differs from the parameter
+  count by an eventually constant integer. Beyond the maximum height of
+  the finite exceptional set each additional parameter gives a new class.
+  Determining the constant requires deciding the actual collisions.
