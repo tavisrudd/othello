@@ -1,0 +1,206 @@
+#+title: One finite-field certificate gives two independent cycles over a fixed quartic field
+#+date: 2026-11-30
+
+* The result and its dependence on C1307
+:PROPERTIES:
+:ID: org:01a22d68-1516-7566-aedc-1eede918e2d8
+:ADDED: [2026-11-30 Mon 10:02]
+:END:
+
+Let \(K=\mathbb Q(\sqrt{181})\), \(L=K(\sqrt{421})\),
+\(s=(-17+\sqrt{181})/2\), and \(z=s^2\). Take the explicit elliptic curve
+\[
+ E=C_z:\quad y^2=x^3-27(z-5)^2(z+27)(z+243)x
+                +54(z-5)^3(z+27)(z^2-486z-19683).
+\]
+Subject to the [[file:../C1307/report--frobenius-intersection.org][order-eleven certificate]] and its arithmetic cycle-class
+interpretation, two explicit cycles defined over \(L\) are independent in
+the geometric rational Griffiths group of the symmetric-fifth summand
+of \(E^5\). Infinitely many pairwise geometrically non-isogenous curves
+over this same \(K\) have the same property over this same \(L\).
+The original certificate and these deductions still await independent
+mathematical review. The separate question of a named curve with both
+cycles defined over \(\mathbb Q\) is open.
+
+The saving is in the choice of the two markings. They are conjugate in
+\(K\). At different places above 29 they give exactly the same marked
+finite-field surface and the same maps as the verified computation.
+The rational parametrization of the reciprocal square cover suggested
+this construction; neither Hilbert irreducibility nor descent from the
+unmarked \(z\)-line enters the proof below.
+
+* Two nonzero classes from the same special fibre
+:PROPERTIES:
+:ID: org:01a22d68-1516-7566-aedc-1eec09c09b8f
+:ADDED: [2026-11-30 Mon 10:02]
+:END:
+
+Write \(s'=27/s=(-17-\sqrt{181})/2\), \(w=(s')^2=729/z\). Use the
+marked Fano surface-minus-inverse cycle with the degree-one and
+alternating projectors of C1307. On \(C_z^5\) let \(A\) be its pushforward
+at \(s\) through the specified three-isogeny from the root \(B_z\).
+At \(s'\) take the original projected class \(D\) on \(B_w^5\).
+Both are defined over \(K\).
+
+The polynomial of the markings is \(X^2+17X+27\). Its simple roots
+modulo 29 are 3 and 9. Choose the degree-one place where \(s=3\bmod29\)
+for \(A\), and the conjugate place where \(s'=3\bmod29\) for \(D\).
+At its chosen place each source reduces to the marked cubic at \(t=3\),
+using \(t=6/(s-1)\) on its own branch. For clarity, the computation
+specializes the cycles as well as the elliptic curves:
+
+- The cubic has smooth special fibre and its relative Fano surface
+  is smooth and proper. The common base line and sixty markings are integral.
+- The root elliptic curve has good reduction. The generic edge maps
+  extend by the Néron property. Their reductions agree with C1307 on
+  the nonempty open where the relative incidence chord formula has
+  unit denominators. The verifier checks the chord chart at the
+  common residue \(s=3\), and the other edges follow by relabeling.
+  Based maps are obtained by subtracting the same marked section.
+- The order-three kernel extends at 29 and the normalized Vélu quotient
+  specializes. Proper pushforward, simultaneous inversion and the
+  projectors commute with specialization. Their denominators are units
+  at 11. The common scaling by 12 identifies the seed Weierstrass models.
+
+Consequently the chosen local tests give C1307's points of order eleven:
+\((21,1)\) on the quotient for \(A\) and \((18,16)\) on the root for
+\(D\), in its reduced coordinates. At 5 the marking polynomial has
+distinct roots 1 and 2. For each source choose the place where its
+marking reduces to 2. The elliptic model depends on the marking through
+its square, and \(2^2=3^2\bmod5\). Its trace is therefore the seed trace
+\(-3\). On the twisted fifth symmetric power the determinant of \(1-F_5\)
+is \(10044/125\), an 11-adic unit. Exactly as in C1307 the two integral
+Abel–Jacobi classes each survive in rational cohomology over \(K\).
+The two chosen ordinary reductions at 5 and 29 have Frobenius fields
+\(\mathbb Q(\sqrt{-11})\) and \(\mathbb Q(\sqrt{-107})\). A CM field
+would have to equal both. For these non-CM curves the level-five
+Hodge summand excludes maps from twisted degree-one curve cohomology.
+The C1307 correspondence argument thus proves geometric nonvanishing
+of each class before identifying the elliptic models.
+
+* Independence on a single elliptic fifth power
+:PROPERTIES:
+:ID: org:01a22d68-1516-7566-aedc-1eebdb3543b0
+:ADDED: [2026-11-30 Mon 10:02]
+:END:
+
+By the [[file:report--reciprocal-pair.org][reciprocal coefficient identity]],
+\[
+ B_w=C_z^{(\delta)},\qquad
+ \delta=\frac{9}{z^2}\frac{5z-729}{z-5},\qquad
+ \frac{5z-729}{z-5}=\frac{(16\sqrt{181}+187)^2}{421}.
+\]
+Thus \(B_w\) and \(C_z\) are isomorphic over \(L\). Transport \(D\)
+through this isomorphism on all five factors and call its image \(B\).
+The nontrivial automorphism of \(L/K\) fixes \(A\) and changes the
+isomorphism by simultaneous inversion. Hence it negates \(B\).
+These statements hold in the geometric Griffiths group by the explicit
+cycle definitions. Subtracting a conjugate from any rational relation
+isolates its coefficient on \(B\); adding isolates its coefficient on
+\(A\). Geometric nonvanishing of the two gives independence. No
+non-torsion complex Abel–Jacobi value or analytic central zero is assumed.
+
+* Infinitely many curves over the same fields
+:PROPERTIES:
+:ID: org:01a22d68-1516-7566-aedc-1eea7e599d1c
+:ADDED: [2026-11-30 Mon 10:02]
+:END:
+
+Let \(\mathcal D\) be the smooth projective model of
+\[
+ n^2-181v^2=108,\qquad 5n^2-421h^2=1024 .
+\]
+It has the rational point \(P_0=(-17,1,1)\). Its degree-four map to
+the \(n\)-line is biquadratic and has four distinct geometric branch
+points, the roots of \(n^2-108\) and \(5n^2-1024\). Each has inertia
+of order two and infinity is unramified. Riemann–Hurwitz gives genus one.
+For a rational point in a sufficiently small 5-adic and 29-adic
+neighborhood of \(P_0\), put \(s=(n+v\sqrt{181})/2\) and \(z=s^2\).
+Its conjugate is \(27/s\). The markings reduce as in the explicit example.
+The identical two certificates apply, and the identity
+\[
+ \frac{5z-729}{z-5}=\frac{(16v\sqrt{181}-11n)^2}{421 h^2}
+\]
+keeps the isomorphism field equal to \(L\) on the smooth open.
+
+Here infinitude in that neighborhood can be proved directly. Put
+\(b=181\cdot421,\ a=5b\). There is a nonconstant map from \(\mathcal D\) to
+\[
+ Y^2=X(X-108a)(X-1024b),\qquad (X,Y)=(a n^2,ab\,n v h).
+\]
+It extends between the smooth projective curves. The image \(P\) of
+\(P_0\) has doubled abscissa \(94256982169/1156\), with denominator
+divisible by 17. In an integral short model the change of abscissa
+is \(X_{\rm short}=9X+3a_2\), so the denominator at 17 persists.
+Lutz–Nagell proves that \(P\) has infinite order. The point
+\((17,1,1)\) maps to \(-P\); its difference with \(P_0\) in
+\(\operatorname{Pic}^0(\mathcal D)\) therefore has infinite order.
+With \(P_0\) as origin, take a multiple of that difference inside
+arbitrarily small open subgroups at both primes, using compactness of
+the two local point groups. Its multiples give infinitely many
+rational points meeting the two reduction conditions. The verifier
+also gives an additional rational \(n\) from \(9P\), with the required
+two local residues for the unordered markings.
+
+Finally \(j(C_z)\) is a nonconstant rational function on \(\mathcal D_K\).
+If all these curves lay in finitely many geometric isogeny classes,
+then their elliptic invariants would be integral outside a fixed finite
+set of places of \(K\): potential good reduction is preserved by
+geometric isogeny. Siegel's integral-points theorem applied to this
+function on the genus-one curve contradicts the infinite set just
+constructed. This proves the pairwise non-isogeny assertion after
+passage to an infinite subset. See the rational-function form of
+[[https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AB122815987867C6DD4F8BA5473C52FB/S0010437X97000225a.pdf/quantitative-siegels-theorem-for-galois-coverings.pdf][Siegel's theorem in Bilu, introduction]].
+
+* Why the analogous three-source alignment is harder
+:PROPERTIES:
+:ID: org:01a22d68-1516-7566-aedc-1ee9e9d63b54
+:ADDED: [2026-11-30 Mon 10:02]
+:END:
+
+One natural way to add another source is to use two different parameter
+pairs above the same elliptic invariant. With \(r\) indeterminate put
+\[
+ z_1=27(r^3-1),\quad z_2=27\big(((r+2)/(r-1))^3-1\big),\quad
+ d_i=(5z_i-729)/(z_i-5).
+\]
+The two quotients have the same invariant and \(C_{z_2}\) is the twist
+of \(C_{z_1}\) by \(e=b_2a_1/(a_2b_1)\) in short coefficients.
+The four candidates have square classes \(1,d_1,e,e d_2\). For any
+three to agree on a single rational twist one must make two independent
+ratios square. Exact factorization gives eleven geometric branch points
+for each of the four biquadratic ratio covers. Riemann–Hurwitz gives
+genus eight in every case. Aligning all four gives fourteen branch
+points, degree eight and genus 21. Thus Faltings' theorem permits
+only finitely many rational parameters on each such triple cover.
+This is an obstruction to this particular parametrized construction.
+It neither excludes an exceptional rational triple nor bounds the
+rank of another geometric source. For the three named rational targets
+176c2, 3776h2 and 6480t1, the equation \(j_C(z)=j(E)\) has factor
+degrees 1 and 3. Its sole rational root is respectively \(-11,-59,405\).
+Thus a second distinct rational \(z_i\) above that same quotient
+invariant is already excluded on these particular targets.
+
+* Replay and review
+:PROPERTIES:
+:ID: org:01a22d68-1516-7566-aedc-1ee835f453d1
+:ADDED: [2026-11-30 Mon 10:02]
+:END:
+
+Run from =notes/C1308= with SageMath 10.9.
+
+#+begin_src sh
+set -o pipefail
+sage -python conjugate_pair.py | cmp - conjugate_pair.json
+sha256sum -c conjugate_pair.sha256
+sha256sum -c structural.sha256
+#+end_src
+
+The [[file:conjugate_pair.json][exact output]] checks the twist both over \(K\) and symbolically on the
+parameter curve, tests the local chord chart and both good elliptic
+reductions, verifies the doubled abscissa, and computes the ranks and
+branch counts of the alignment covers. The [[file:conjugate_pair.sha256][manifest]] records input and
+output sizes and hashes. The reduction argument reuses the seed
+arithmetic intersection; no independent point count was performed.
+A referee can isolate that dependency by first treating the two seed
+residues as hypotheses and checking specialization and the sign action.

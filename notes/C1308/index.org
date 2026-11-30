@@ -46,6 +46,13 @@ finite-image argument deduces independence for density one of the integral
 parameters from the C1307 certificate. A named fibre still needs a
 certificate. The test on 176c2 reuses the \(s=9\) computation at 23.
 
+The [[file:report--conjugate-places.org][conjugate-place construction]] gives an explicit rank lower bound of two
+over \(\mathbb Q(\sqrt{181},\sqrt{421})\), conditional on the C1307 certificate.
+Two different places above 29 recover the same marked seed, and opposite
+Galois characters prove independence. A positive-rank genus-one parameter
+curve gives infinitely many geometric isogeny classes with both fields fixed.
+This establishes a number-field intermediate result without a new line count.
+
 [[file:../C1307/report--frobenius-intersection.org][C1307]] supplies the order-eleven control on 324c2. Its geometric
 interpretation still needs an independent mathematical review.
 [[file:../C1306/index.org][C1306]] owns the generic isogeny-orbit and specialization arguments.

@@ -1,0 +1,98 @@
+{
+  "alignment_genera": {
+    "covers": [
+      {
+        "branch_points": 11,
+        "genus": 8,
+        "square_class_rank": 2,
+        "subset": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "branch_points": 11,
+        "genus": 8,
+        "square_class_rank": 2,
+        "subset": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "branch_points": 11,
+        "genus": 8,
+        "square_class_rank": 2,
+        "subset": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "branch_points": 11,
+        "genus": 8,
+        "square_class_rank": 2,
+        "subset": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "branch_points": 14,
+        "genus": 21,
+        "square_class_rank": 3,
+        "subset": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "sole_rational_quotient_parameter": {
+      "176c2": "-11",
+      "3776h2": "-59",
+      "6480t1": "405"
+    }
+  },
+  "example": {
+    "K_radicand": 181,
+    "local": [
+      {
+        "p": 5,
+        "s_residues": [
+          1,
+          2
+        ],
+        "seed_trace": -3,
+        "square_421": true
+      },
+      {
+        "p": 29,
+        "s_residues": [
+          3,
+          9
+        ],
+        "seed_trace": -3,
+        "square_421": false
+      }
+    ],
+    "s_norm": 27,
+    "s_trace": -17,
+    "second_radicand": 421,
+    "z": "-17/2*a + 235/2"
+  },
+  "parameter_curve": {
+    "A": 381005,
+    "doubled_x": "94256982169/1156",
+    "ninth_multiple_parameter": "-28788605637040679085773557925952674004508292493683188836433263353915430371460342306167746232261857727676913217/1926784299953983463336574506638611681508492313732054637083626158175558324211160613823119787230088661635679001",
+    "point": [
+      110110445,
+      -493560354085
+    ]
+  }
+}
