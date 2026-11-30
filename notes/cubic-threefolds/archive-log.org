@@ -7,6 +7,7 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-29 Sun 22:58] [[file:../C1304/index.org][C1304]] — Cofinite rational parameter recovery and a single uniform tangent witness verified. See the two proof reports and the applications report.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
