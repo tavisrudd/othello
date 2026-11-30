@@ -22,7 +22,7 @@ these, 65 split and the other 16 give the same indecomposable
 polarized fivefold up to rational isomorphism. This family supplies
 no second cycle. The [[file:report--odd-degree-polarizations.org][odd-degree theorem]] excludes every odd-degree
 rational isogeny. The level-twelve example shows its parity hypothesis
-is essential. Other level-twelve kernels are open.
+is essential. The [[file:report--all-scalar-twelve.org][full level-twelve calculation]] now covers every rational kernel on this pure fifth power.
 
 * The two subgroups and their rationality
 :PROPERTIES:
@@ -250,8 +250,6 @@ quadratic refinements and needs no approximate theta values.
 - Settled. The example has odd characteristics fixed by its two indicated
   geometric involutions and also has real odd characteristics. The two
   sets are disjoint. This closes the cubic test for its whole orbit.
-- Open. Other level-twelve 4-primary kernels can have different
-  symmetries. Classify those orbits under the actual mod-four action,
-  then apply the joint real and automorphism test to indecomposable
-  quotients. A surviving odd characteristic would still require a
-  unique triple point and a separate cycle independence certificate.
+- The [[file:report--all-scalar-twelve.org][complete scalar level-twelve search]] also excludes the remaining
+  kernels on this pure fifth power. Other pullback polarizations and
+  independence of a second cycle on the twist remain open.

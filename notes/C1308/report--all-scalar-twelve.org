@@ -1,0 +1,170 @@
+#+title: Every rational scalar level-twelve gluing on the twist of 324c2
+#+date: 2026-11-30
+
+* No cubic intermediate Jacobian among 26,811 kernels
+:PROPERTIES:
+:ID: org:01a22de6-c9c6-7122-aa0d-ce8c94de1141
+:ADDED: [2026-11-30 Mon 12:20]
+:END:
+
+Let \(T:y^2=x^3-68229x+6852141\) be the minus-nineteen twist.
+Every rational maximal isotropic subgroup of \(T[12]^5\) for the
+product pairing gives a principally polarized quotient over \(\mathbb Q\).
+Exactly 23,931 labelled kernels give a geometrically decomposable
+polarization. The other 2,880 give geometrically indecomposable
+polarizations. In every such case the polarized automorphisms together
+with complex conjugation fix no odd theta characteristic. Hence none of
+the 26,811 quotients is the intermediate Jacobian of a smooth cubic
+threefold, even over \(\mathbb C\).
+
+The count is for the pure fifth power with scalar pullback polarization
+\(12\lambda_{\rm prod}\). It counts kernels in labelled coordinates;
+isomorphic polarized quotients may occur repeatedly. The
+[[file:report--level-twelve-fivefold.org][first indecomposable example and the geometric theta criterion]]
+give the definitions. The [[file:level_twelve_orbits.json][certificate]] supplies the seven local lattice
+representatives and all outcome counts.
+
+* The actual Galois image on 4-torsion has order 48
+:PROPERTIES:
+:ID: org:01a22de6-c9c6-7122-aa0d-ce8bf794d275
+:ADDED: [2026-11-30 Mon 12:20]
+:END:
+
+The 2-division cubic is irreducible modulo 5, and its discriminant
+is \(1666737^2\). Its splitting field \(K\) is totally real cyclic
+of degree three. Write the three cyclic differences of the roots as
+\(d_1,d_2,d_3\), choosing the labelling for which their product is
+positive. This product is \(1666737=3^5 19^3\), of square class 57.
+
+Over \(K\) the 4-division field is obtained by adjoining the square
+roots of \(-1,d_1,d_2,d_3\). The signs of the differences at the three
+real places are the cyclic shifts of a vector with two negatives:
+the differences sum to zero and their product is positive. Thus they
+span the two-dimensional even subspace of signature vectors. The
+signature of \(-1\) is independent. The only possible nontrivial
+square relation is the product of all three differences. A positive
+rational nonsquare stays nonsquare in the odd-degree field \(K\).
+Kummer theory now gives relative degree 16 and absolute degree 48.
+This is the full inverse image of the residual order-three group
+inside \(\mathrm{GL}_2(\mathbb Z/4)\). For the division-field formula
+see [[https://arxiv.org/abs/1704.06190][Yelton, A note on 8-division fields of elliptic curves, Theorem 1(a)]].
+
+* Seven signed-coordinate orbits at four
+:PROPERTIES:
+:ID: org:01a22de6-c9c6-7122-aa0d-ce8a1642dae5
+:ADDED: [2026-11-30 Mon 12:20]
+:END:
+
+For a local maximal isotropic kernel \(H\), put \(W=2H\); then
+\(H[2]=W^\perp\). The [[file:report--level-twelve-fivefold.org][level-four argument]] shows that \(W\) is a
+Hermitian and Euclidean self-orthogonal \(\mathbf F_4\)-code of
+dimension at most two and misses a coordinate. A weight-two word has
+equal entries. In a weight-four word the coordinate sum is zero, so
+each nonzero symbol occurs an even number of times. Up to permutation
+and scaling there are two shapes, four equal entries or two different
+pairs. In dimension two, a weight-two word must occur: on at most four
+active positions, a nonzero combination can cancel one coordinate and
+weights are even. Subtracting a multiple of this word separates two
+disjoint equal pairs. This exhausts the types in the table.
+
+Choose binary row lifts \(w_i\) of an \(\mathbf F_2\)-basis of \(W\).
+All lifts of the subgroup have generators \(t_i=w_i+2x_i\), together
+with \(2\widetilde{W^\perp}\). The parameters \(x_i\) lie in
+\(\mathbf F_2^{10}/W^\perp\), with one independent binary choice per
+entry of a \(2r\)-by-\(2r\) matrix for \(r=\dim_{\mathbf F_4}W\).
+Isotropy modulo four and invariance under the five generators of the
+actual Galois image are affine linear in those entries. For a
+generator \(g\), subtract the binary combination lifting its action on
+\(W\), divide the residual by two and pair with each original row.
+The residual must vanish in the quotient. The checker solves all these
+equations, then verifies the index, isotropy and stability on the
+resulting integer bases.
+
+A second count explains the lift totals. The differences between
+solutions form the space of invariant symmetric binary forms on \(W\).
+The order-three scalar gives an \(\mathbf F_4\)-structure. Via the
+field trace, its invariant symmetric forms correspond to Hermitian
+matrices over \(\mathbf F_4\). These have binary dimension \(r^2\).
+Each of the occurring word spaces therefore has exactly \(2^{r^2}\)
+lifts, including one when \(r=0\). The checker enumerates the signed
+permutations stabilizing each word space by their action on local
+lattices. The three last rows are the three orbits over the same
+two-pair word space.
+
+| Word type | Labelled word spaces | Lifts in orbit per space | Local kernels | Split per 81 | Indecomposable per 81 |
+|-----------+----------------------+--------------------------+---------------+--------------+-----------------------|
+| Zero | 1 | 1 | 1 | 81 | 0 |
+| One equal pair | 10 | 2 | 20 | 81 | 0 |
+| Four equal | 5 | 2 | 10 | 81 | 0 |
+| Two symbols in pairs | 30 | 2 | 60 | 65 | 16 |
+| Two independent pairs, orbit 1 | 15 | 4 | 60 | 65 | 16 |
+| Two independent pairs, orbit 2 | 15 | 8 | 120 | 81 | 0 |
+| Two independent pairs, orbit 3 | 15 | 4 | 60 | 65 | 16 |
+
+* Exact decomposition and odd theta tests
+:PROPERTIES:
+:ID: org:01a22de6-c9c6-7122-aa0d-ce8918888955
+:ADDED: [2026-11-30 Mon 12:20]
+:END:
+
+A level-twelve kernel is the product of its primary parts. Fixing each
+of the seven local representatives, the verifier uses all 81 rational
+ternary codes from the [[file:report--odd-degree-polarizations.org][3-primary classification]]. A signed permutation
+transporting one 4-primary kernel to another permutes this entire
+3-primary list. Thus orbit size supplies the labelled multiplicity
+without a transitivity assumption on the ternary code.
+
+For each combined integer lattice, the symmetric endomorphism test
+from the [[file:report--level-twelve-fivefold.org][first calculation]] finds a geometric polarized decomposition
+exactly when it finds a nonzero idempotent of rank at most two.
+The trace norm of such an idempotent equals its rank. For each
+indecomposable case the new checker computes the full integral
+endomorphism lattice inside \(M_5(\mathbb Q)\) with norm
+\(\operatorname{tr}(P^tP)\). Any polarized automorphism satisfies
+\(P^tP=I\), hence has norm five. Enumerating all vectors through norm
+five and testing orthogonality gives the full group up to sign. Both
+signs have identical action on 2-torsion.
+
+A cubic intermediate Jacobian has a unique centered symmetric theta
+divisor with a triple point at the origin. Its characteristic is odd
+and fixed by every polarized automorphism and by the real structure,
+as explained in the first calculation. In a real eigenbasis on the
+original elliptic 2-adic Tate module, conjugation has signs \((1,-1)\).
+The checker transports its action to the quotient lattice and tests
+all quadratic refinements of the mod-two Weil form. A binary Walsh
+transform computes their Arf parities, also checking the known counts
+of 496 odd and 528 even characteristics. None of the 48
+indecomposable representative pairs passes this necessary condition.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22de6-c9c6-7122-aa0d-ce889d9080fd
+:ADDED: [2026-11-30 Mon 12:20]
+:END:
+
+From =notes/C1308/= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python level_twelve_orbits.py | cmp - level_twelve_orbits.json
+sha256sum -c level_twelve_orbits.sha256
+#+end_src
+
+The [[file:level_twelve_orbits.py][verifier]] uses the earlier integer lattice and ternary-code routines.
+The [[file:level_twelve_orbits.sha256][manifest]] pins both programs and the output. The Hermitian-form
+count verifies the number of lifts independently of solving the
+affine equations. In the previously tested orbit the signed-coordinate
+multiplicities, the 65/16 split and the theta result agree with the
+separate fixed-kernel certificate, which uses a direct parity count
+and checks indecomposability of its representative by a second
+short-vector search. The remaining orbits use exact PARI enumeration.
+
+- Settled. The earlier calculation used the full inverse image of the
+  residual order-three group as a sufficient test. The division field
+  calculation proves that the test exhausts the actual rational kernels.
+- Settled. Changing the 4-torsion kernel can yield indecomposable
+  polarizations in two further coordinate orbits. The odd theta test
+  excludes both. These are counts of source orbits, with no assertion
+  that the resulting polarized fivefolds are mutually nonisomorphic.
+- Open. The second rational cycle on the fixed twist remains unknown.
+  Extending the exclusion beyond the scalar pullback requires allowing
+  general positive definite polarization matrices.

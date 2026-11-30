@@ -122,8 +122,10 @@ elliptic representatives. Scalar level four also splits. The
 [[file:report--level-twelve-fivefold.org][level-twelve construction]] gives a geometrically indecomposable
 principal polarization over the rationals. Two automorphisms and
 complex conjugation rule out a cubic intermediate Jacobian for all
-16 indecomposable gluings among the 81 tested. Other 4-primary kernels
-at level twelve remain open.
+16 indecomposable gluings among the 81 tested. The
+[[file:report--all-scalar-twelve.org][complete scalar level-twelve classification]] exhausts all 26,811
+rational kernels on the pure fifth power. The 2,880 indecomposable
+cases all fail the joint odd theta characteristic test.
 
 A second rational class on this twist would require a different cycle
 construction. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the
