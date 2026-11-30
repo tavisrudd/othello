@@ -26,6 +26,13 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
+On 176c2 the [[file:report--seven-adic-selmer-descent.org][seven-adic descent plan]] embeds the reductions of the rational
+Selmer lattice into a degree-48 Kummer calculation. Its ambient space has
+four unit directions plus one specified eigenspace of the 7-class group.
+The immediate tests are a global moment and the ordinary condition at 7.
+A certified upper bound of two would make the two known cycles an
+integral basis of the propagated Selmer lattice.
+
 On 176c2 the [[file:report--order-two-at-29.org][order-29 graph certificate and admissibility proof]] give a
 primitive 29-adic Fano class. Applying Peng's stated rank-zero theorem
 gives exact symmetric-fifth analytic order two over the rationals.
@@ -123,6 +130,19 @@ The [[file:report--twist-certificate.org][two complete local calculations]] give
 recovers the seed with a separate implementation of the elliptic
 incidence sum and compares the new sums against the relative chord
 on transverse charts.
+
+* TODO Bound the 176c2 seven-adic Selmer dimension
+:PROPERTIES:
+:ID: org:01a22e58-a232-7214-a26a-759d710831e9
+:ADDED: [2026-11-30 Mon 14:24]
+:END:
+
+Use the [[file:report--seven-adic-selmer-descent.org][degree-48 descent]] to bound the specified ideal-class eigenspace
+and certify enough independent local or moment equations. The gate is
+a rigorous upper bound of two on the rational Selmer dimension. To
+identify that dimension unconditionally with the analytic order, also
+close the outstanding cohomology citation or prove central vanishing
+independently on this curve.
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:

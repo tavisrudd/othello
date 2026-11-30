@@ -1,0 +1,321 @@
+#+title: A degree-48 descent to test whether the two Fano classes span
+#+date: 2026-11-30
+
+* Target and first calculation
+:PROPERTIES:
+:ID: org:01a22e58-a23e-7000-89ab-19e896b83883
+:ADDED: [2026-11-30 Mon 14:24]
+:END:
+
+For \(E:y^2=x^3-x^2-77x+289\) (176c2), put
+\(T=\operatorname{Sym}^5T_7(E)(-2)\) in the covariant convention and
+\(V=T\otimes\mathbb Q_7\). The two rational Fano classes \(A,B\)
+already give a plane in \(H^1_f(\mathbb Q,V)\).
+The missing algebraic inequality is \(\dim H^1_f\leq 2\).
+There is a finite sufficient test in an explicit degree-48 number field \(M\).
+Its candidate space has dimension
+\[
+    4+\delta,\qquad
+    \delta=\dim_{\mathbb F_7}\mathrm{Cl}(M)[7]_\theta .
+\]
+Here \(\theta\) is one specified order-six character of \(M/K\).
+The four unit directions are exact. The class-group contribution and
+the rank of the constraints on this space are open.
+
+First project explicit units to this character. Test one global moment at
+65731 and the ordinary-line condition at the degree-one place over 7.
+In parallel bound the character component of the class group. A certified
+\(\delta=0\) and two independent rows of any combination finish the
+algebraic argument. The moment quotient is the seven-torsion of a
+rank-zero elliptic twist. Its arithmetic suggests seeking the second row
+at 7. All the fields and three test primes have been constructed below.
+
+The payoff also includes an integral assertion. Let \(S_T\) be the
+preimage of \(H^1_f(\mathbb Q,V)\) in \(H^1(G_{\mathbb Q,S},T)\),
+where \(S=\{2,7,11,\infty\}\). It is a saturated lattice. Its reduction
+injects into \(H^1(G_{\mathbb Q,S},T/7)\) by the long exact sequence and
+saturation. The central element \(-I\) excludes global residual
+invariants, hence torsion in this integral cohomology. Once the upper
+bound is two, the [[file:report--rational-pair-97.org][determinant at 23 and 97]]
+already makes \(A,B\) a \(\mathbb Z_7\)-basis of \(S_T\) by Nakayama.
+This strengthening refers to the chosen Tate lattice at seven.
+
+* The residual representation gives a Kummer problem
+:PROPERTIES:
+:ID: org:01a22e58-a23e-7000-89ab-19e718a83679
+:ADDED: [2026-11-30 Mon 14:24]
+:END:
+
+Write \(k=\mathbb F_7\), \(W=E[7]\), \(\epsilon=\det W\).
+The image is \(G=\mathrm{GL}_2(k)\). The Frobenius at 3 has trace
+\(-1\) and nonsquare discriminant \(-11\bmod7\). At 11 split Tate
+reduction with discriminant valuation three supplies a transvection.
+Irreducibility gives a conjugate with a different fixed line. Their
+powers generate both root subgroups over the prime field, hence
+\(\mathrm{SL}_2(k)\), and the determinant is surjective.
+
+Let \(B_0\) be a line stabilizer, \(a\) its character on that line,
+\(b=\epsilon/a\), and \(K=\mathbb Q(W)^{B_0}\). On the nonzero
+vectors of \(W\), take functions satisfying \(f(tv)=t^5f(v)\), with
+the contragredient action twisted by \(\epsilon^3\). Evaluation at one
+generator per line gives an eight-dimensional induced representation
+\(I=\mathrm{Ind}_{B_0}^{G}\chi\), with \(\chi=a^{-5}\epsilon^3=a\epsilon^3\).
+There is an exact sequence
+\[
+  0\longrightarrow T/7\longrightarrow I
+     \xrightarrow{\ m\ } W\epsilon^3\longrightarrow0,\qquad
+  m(f)=\sum_{v\ne0}f(v)v .
+\]
+The first map evaluates degree-five homogeneous polynomials,
+using \(\mathrm{Sym}^5(W^\vee)\epsilon^3\simeq T/7\). A polynomial
+of degree five vanishing on all eight lines is zero. Every degree-six
+monomial sums to zero on \(k^2\), so all the polynomials have zero
+moment. A function supported on one line maps to a nonzero multiple of
+its generator. Dimension proves exactness. This uses \(5=7-2\).
+
+Since \((W\epsilon^3)^{G_{\mathbb Q}}=0\), global cohomology injects
+\(H^1(\mathbb Q,T/7)\) into \(H^1(\mathbb Q,I)\), with image the kernel
+of the induced moment. Shapiro identifies the latter ambient group with
+\(H^1(K,k(\chi))\). Put \(\theta=\epsilon/\chi=a^{-1}\epsilon^{-2}\),
+and let \(M\) be the fixed field of its kernel over \(K\).
+Inflation-restriction and Kummer theory give
+\[
+ H^1(K,k(\chi))\simeq(M^\times/M^{\times7})_\theta .
+\]
+Indeed \(k(\chi)=\mu_7\otimes\theta^{-1}\) and \([M:K]=6\) is prime to
+seven. Project by \(e_\theta=6^{-1}\sum_g\theta(g)^{-1}g\).
+The descent uses the same Kummer and induced-module principles as
+[[https://mathe2.uni-bayreuth.de/stoll/papers/p-descent-long.pdf][Schaefer–Stoll's elliptic descent]].
+The above exact sequence is the calculation for this symmetric fifth.
+
+* Explicit fields and propagated local conditions
+:PROPERTIES:
+:ID: org:01a22e58-a23e-7000-89ab-19e68a08c63d
+:ADDED: [2026-11-30 Mon 14:24]
+:END:
+
+The octic \(K\) has defining polynomial in ascending coefficient order
+\((-313,496,56,-154,-63,70,-14,-2,1)\). It is irreducible and the
+7-division polynomial factors there in degrees 3 and 21. The cubic
+factor \(h\) defines a degree-seven isogeny \(\phi\), so this octic
+is the line field by the orbit size. For a generator \(P\) of its
+kernel, \(y(P)y(2P)y(3P)\) transforms by \(a^3\). Its square is
+\(d=\mathrm{Res}_x(h,x^3-x^2-77x+289)\). The \(x\)-coordinate of a
+nonzero generator \(Q\) of the dual kernel has stabilizer
+\(\ker b^2\). Since \(\theta^{-1}=a^3b^2\), the compositum
+\(K(\sqrt d,x(Q))\) is \(M\). Its quadratic and cubic steps have the
+required degrees. The full division field has degree 2016.
+
+A reduction of a class in \(S_T\) is unramified away from 7.
+At a good prime away from 7, inertia acts trivially on \(T\) and its
+continuous homomorphisms to \(T\) have no torsion. At 2 the conductor
+exponent is four and the curve has potentially good reduction. Thus
+wild inertia has nontrivial finite 2-group image in \(\mathrm{SL}_2\),
+which contains the involution \(-I\), also after reduction. Both the
+residual module and its Tate dual have zero invariants there. The local
+Euler characteristic gives zero first cohomology. At 11 the Tate
+inertia generator has one Jordan block of size six on the symmetric
+fifth modulo seven, since the Tate parameter has valuation three and
+the five lowering coefficients are units. Its difference from the
+identity has saturated image on \(T\) (rank five in both
+characteristics). Thus \((V/T)^I\) lifts from \(V^I\) for inertia
+\(I\). Local rational cohomology at 11 vanishes by duality as in the
+[[file:report--selmer-and-central-value.org][local calculation]], so integral
+classes restrict trivially to inertia there as well. The residual
+unramified line at 11 can be retained, since \(11^3=1\bmod7\).
+
+Unramified Kummer classes over \(M\) away from 7 have valuations
+divisible by seven. At 7 the elliptic curve is ordinary with
+\(a_7=-2\equiv5\), a generator of \(k^\times\). Write \(\omega\) for
+the unramified character on the ordinary quotient of \(W\).
+The diagonal characters are \(\epsilon\omega^{-1},\omega\).
+Inertia supplies the full first factor and Frobenius the full second
+factor. A lift of \((-1,-1)\) raised to its seventh power gives
+\(-I\) in the local image. This element fixes every line and acts
+nontrivially under \(\theta\), hence the permutation module on primes
+of \(M\) above 7 has zero \(\theta\)-part. All finite valuations of the
+Kummer class are therefore multiples of seven.
+
+For \(M(\emptyset,7)=\{x:7\mid v(x)\text{ at all finite places}\}/M^{\times7}\),
+taking ideals in the Kummer sequence gives an exact sequence on the
+\(\theta\)-components of units modulo powers, \(M(\emptyset,7)\), and
+\(\mathrm{Cl}(M)[7]\), in that order. The first term has dimension
+four. Indeed \(K\) has two real and three complex places. At its two
+real places conjugation acts on the chosen line by \(+1,-1\),
+respectively. Thus one splits into six real places of \(M\), the
+other into three complex places. Each complex place of \(K\) gives a
+free orbit of six. On the archimedean places there are four free
+orbits and one orbit of size three. Equivariant Dirichlet units remove
+the trivial character. Reduction preserves the multiplicities because
+six is a unit and its characters split over \(\mathbb Z_7\).
+There is no seventh root of unity of exact order seven in \(M\):
+on \(\ker\theta\), \(\epsilon\) can still take every value (choose
+\(a=\epsilon^{-2}, b=\epsilon^3\)). This proves \(4+\delta\).
+
+* How to certify the upper bound
+:PROPERTIES:
+:ID: org:01a22e58-a23e-7000-89ab-19e52c1c6670
+:ADDED: [2026-11-30 Mon 14:24]
+:END:
+
+1. Produce projected unit candidates. Choose a generator of
+   \(\mathrm{Gal}(M/K)\) from its quadratic and cubic actions and verify
+   its character on the marked torsion data. For a cheap first pair,
+   search short algebraic integers in a reduced basis and check that
+   their absolute norms are units. Project the candidates with
+   \(e_\theta\). Any units with independent constraint images suffice to
+   demonstrate the corresponding rank. Computing a fundamental system
+   of all 26 independent units is optional.
+
+2. Evaluate the moment. At a prime splitting completely on \(E[7]\),
+   mark one common torsion basis and its Weil pairing. Identify the
+   eight embeddings of \(K\) by their kernel lines, orient the six
+   lifts to \(M\) using the torsion generators and the dual isogeny,
+   and convert the seventh-power residue symbols to logs in that same
+   pairing. In the line coordinates \(v_L=(1,t),(0,1)\), each column
+   gives \(m(f)=6\sum_L f(v_L)v_L\). Use local unit representatives at the
+   prime, removing seventh powers when required. Test invariance under
+   a change of torsion basis. The certificate supplies marked bases at
+   65731, 67033 and 88607. A single nonzero \(2\times2\) minor from
+   necessary equations, including ordinary equations from step 4, proves
+   rank at least two. Merely splitting completely gives no evidence that
+   the rows are independent.
+
+   There is a reason to try the ordinary-line row immediately. The moment
+   quotient \(W\epsilon^3\) is \(D[7]\) for \(D=E^{(-7)}\), since the
+   quadratic subfield of the seventh cyclotomic field is
+   \(\mathbb Q(\sqrt{-7})\). Its minimal model has coefficients
+   \((0,1,0,-3789,-91561)\); a two-descent gives rank zero. Sage gives
+   \(L(D,1)/\Omega_D=12\), trivial torsion, one real component and
+   Tamagawa product 12, hence BSD predicts trivial Tate–Shafarevich group.
+   The moment on virtual units is unramified away from bad places and 7.
+   At 2 the wild involution gives local cohomology zero; at 11 the inertia
+   invariant line has Frobenius \(11^4\ne1\bmod7\), so local duality
+   again gives zero. Thus the moment takes values in the ordinary elliptic
+   7-Selmer group of \(D\) with the condition at 7 relaxed. If
+   \(\mathrm{Sha}(D)[7]=0\), the usual 7-Selmer group is zero, and relaxing it
+   injects the enlarged group into a one-dimensional local quotient
+   (local Tate duality and \(D(\mathbb Q_7)[7]=0\)). Indeed the two
+   inertia characters of \(D[7]\) at 7 are \(\epsilon^4,\epsilon^3\).
+   On this prediction even an unlimited set of split primes gives at
+   most one independent moment equation. The descent needs no assumption
+   on \(\mathrm{Sha}(D)\); combine actual rows and certify their joint rank.
+
+3. Bound \(\delta\) rigorously. A conditional class-group run can scout
+   the answer. For a certified zero, it suffices to show
+   \[
+   v_7\!\left(\frac{h(M)h(K)}{h(M_2)h(M_3)}\right)=0
+   \]
+   where \(M_i/K\) is the degree-\(i\) subfield. Extension and norm
+   identify the invariant 7-class groups with those of the subfields
+   since all relative degrees divide six. The quotient consequently
+   counts both faithful character parts together at seven. A positive
+   valuation calls for projecting the class group to the specified
+   character. Alternatively certify the 7-primary part directly by
+   relations with a proven completeness bound. Unit saturation alone
+   cannot bound this ideal-class term.
+
+4. If \(\delta>0\), adjoin Kummer representatives of the relevant
+   ideal classes (an ideal whose seventh power is principal supplies a
+   representative). The rank target becomes \(2+\delta\) on \(4+\delta\)
+   columns. If global moment tests leave too many classes, impose the
+   ordinary condition at 7. The local graded characters of \(T/7\) are
+   \(\epsilon^{i-2}\omega^{5-2i}\) for \(0\le i\le5\).
+   Use the actual rank-three ordinary submodule \(T^+\) with \(i\ge3\).
+   Its negative Hodge–Tate weights and absence of invariants in its
+   Tate dual identify \(H^1_f(\mathbb Q_7,V^+)=H^1(\mathbb Q_7,V^+)\).
+   Both this image and \(H^1_f(\mathbb Q_7,V)\) have dimension three.
+   The residual quotient has zero invariants (at \(i=2\) the
+   unramified character is \(\omega\)); the dual of the positive part
+   twisted by one also has zero invariants (at \(i=3\) it is \(\omega\)).
+   Thus the integral local condition reduces into the three-dimensional
+   image of \(H^1(\mathbb Q_7,T^+/7)\). Compute its map into the induced
+   module with the actual filtration, including its extensions.
+   The two octic completions above 7 have degrees one and seven. The
+   evaluation at the ordinary line already vanishes on \(T^+\), since
+   the alternating pairing used in polynomial evaluation vanishes
+   there on the ordinary factor.
+
+   This first ordinary equation is an explicit small congruence. On that
+   line \(\theta=\epsilon^{-3}\omega\); the inertia image has order two
+   and the residual quotient has order three. The unique prime
+   \(\mathfrak P\) of \(M\) above the degree-one place of \(K\) therefore
+   has \((e,f)=(2,3)\). Local prime decomposition independently gives
+   \((2,3),(21,2)\) over 7. For a global unit representative \(u\) of
+   a projected class, the required local triviality is exactly
+   \[
+        u^{342}\equiv1\pmod{\mathfrak P^3}.
+   \]
+   The exponent \(7^3-1\) kills the residue-field units and is prime
+   to seven. The logarithm identifies \(1+\mathfrak P\) with
+   \(\mathfrak P\) since \(e=2<6\), and multiplication by seven takes
+   \(\mathfrak P\) to \(\mathfrak P^3\). For a linear row use
+   \(z-z^2/2\bmod\mathfrak P^3\), \(z=u^{342}-1\), on the projected
+   units. It lies in a one-dimensional \(k\)-eigenspace by the local
+   Euler characteristic for \(k(\chi)\). For virtual units first remove
+   the valuation, which is a multiple of seven, by a local seventh power.
+
+5. Check the resulting kernel against the existing graph functionals at
+   23 and 97. On \(A,B\) their determinant is \(4\bmod7\), so an
+   equivalent residual success test is zero kernel after also
+   imposing both graph coordinates equal to zero. A residual space
+   larger than two after all local conditions may contain classes
+   that do not lift. In that case test its extra directions for lifting
+   to \(T/49\), including the integral local conditions. The polynomial
+   model above was proved in characteristic seven. Higher descent
+   requires the actual module \(T/49\).
+
+* Independent analytic gate
+:PROPERTIES:
+:ID: org:01a22e58-a23e-7000-89ab-19e469b3a5b7
+:ADDED: [2026-11-30 Mon 14:24]
+:END:
+
+The [[file:report--order-two-at-29.org][29-adic cycle and transfer]] force the central
+value to vanish under [[https://arxiv.org/html/2509.18615v1][Peng, Theorem 5.1.8 as stated]].
+The rigorous nonzero second derivative then gives exact order two. To
+remove the outstanding dependence in that application, match Peng's
+Hypothesis 3.2.3 against a complete proof for the relevant standard
+indefinite unitary varieties over the biquadratic CM field, including
+the packets used in level raising. In rank six its first clause specifies
+the actual middle-degree isotypic representation with multiplicity one.
+In rank seven its second clause specifies which of two constituents
+occurs and a complementary packet member under an inert square-integrable
+local hypothesis. Record the precise group, signature, coefficient,
+finite packet, twists and multiplicity before invoking a comparison.
+
+A second route would be an independent proof of exact central vanishing
+on this named curve. Further numerical precision by itself leaves the
+same logical gap. Either analytic route can proceed while the
+class-group bound is being certified. Combining both completed gates
+would give an explicit instance of the rank equality in Bloch–Kato
+with a geometric basis at the fixed coefficient prime seven.
+
+* Mystery ledger and replay
+:PROPERTIES:
+:ID: org:01a22e58-a23e-7000-89ab-19e3f3976994
+:ADDED: [2026-11-30 Mon 14:24]
+:END:
+
+- Settled here: the choice of seven compresses the six-dimensional
+  representation to a Kummer calculation of degree 48, with precisely
+  four unit directions. The field construction also verifies the
+  predicted signature \((6,21)\).
+- Open: the order-seven ideal classes in the faithful character,
+  the rank of the residue-symbol matrix, and whether any surplus
+  residual solutions lift. No class-group bound or moment minor is
+  reported by the field checker.
+- Open separately: an independent proof covering the cohomology input
+  in Peng's rank-zero implication, or an alternative exact vanishing.
+
+From =notes/C1308= with Sage 10.9, run =sage -python selmer_descent_fields.py=
+and compare stdout with [[file:selmer_descent_fields.json][the certificate]].
+Run =sha256sum -c selmer_descent.sha256= for the generator, certificate
+and prior input manifests. The [[file:selmer_descent_fields.py][generator]]
+checks the octic by constructing its 7-isogeny, the cubic and quadratic
+steps by irreducibility, and the field signature by real-root counting.
+An independent permutation calculation gives the predicted archimedean
+orbit lengths. At each split prime the division polynomial and square
+tests are checked against two rational points with primitive Weil pairing.
+Both finite-field checks use Sage. Independent class-group and
+local-constraint verifiers remain deliverables of the attack.
