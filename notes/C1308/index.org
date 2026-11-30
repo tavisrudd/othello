@@ -39,6 +39,13 @@ marking preserves the projected class. Direct traces and degree-two
 neighbour traces on the target isogeny class give at most this first
 candidate.
 
+The [[file:report--reciprocal-pair.org][reciprocal-pair construction]] supplies two rational candidate cycles on
+each of 176c2, 3776h2 and 6480t1. Over its rational parameter cover, one
+class is fixed and one is negated by the deck involution. A working
+finite-image argument deduces independence for density one of the integral
+parameters from the C1307 certificate. A named fibre still needs a
+certificate. The test on 176c2 reuses the \(s=9\) computation at 23.
+
 [[file:../C1307/report--frobenius-intersection.org][C1307]] supplies the order-eleven control on 324c2. Its geometric
 interpretation still needs an independent mathematical review.
 [[file:../C1306/index.org][C1306]] owns the generic isogeny-orbit and specialization arguments.
@@ -89,11 +96,10 @@ survives and is independent. The direct and degree-two cases have
 already been exhausted in the marking report.
 
 If no independent rational source survives on this target, apply the same
-reciprocal-parameter construction \(s\mapsto27/s\) to a bounded list of
-small rational parameters. For each smooth pair, identify the twist from
-the actual Weierstrass coefficients. Rank candidates by numerical central
-order, conductor and availability of small local detectors, retaining
-the parameter and the defining field for each cycle.
+reciprocal-parameter construction on the square cover of the \(z\)-line.
+The two sources and exact isomorphism are now specified for 176c2 and
+two Martin–Watkins targets. Check the function-field argument in the
+reciprocal-pair report independently.
 
 * TODO Prove independence at a common coefficient prime
 :PROPERTIES:
@@ -103,7 +109,8 @@ the parameter and the defining field for each cycle.
 
 Evaluate both candidates with two local functionals at the same
 coefficient prime, retaining the same rational target and integral
-normalizations. A nonzero two-by-two determinant modulo that prime
+normalizations. The first named pair to test is 176c2 at 23 and 97
+with coefficient prime 7. A nonzero two-by-two determinant modulo that prime
 and a global torsion check prove a rank lower bound of two via the
 projected Abel–Jacobi classes. Recheck the argument excluding
 algebraic equivalence. A nonzero twist class and the C1307 class would

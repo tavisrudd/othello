@@ -1,0 +1,213 @@
+#+title: Two rational Fano cycles on the same elliptic fifth power
+#+date: 2026-11-30
+
+* A rational family with two cycle sources
+:PROPERTIES:
+:ID: org:01a22d57-5f38-75af-be2b-f7eb9c14f131
+:ADDED: [2026-11-30 Mon 09:43]
+:END:
+
+Choose the elliptic target together with two sources. For the root and
+quotient models \(B_z,C_z\) in the [[file:../C1307/report--elliptic-factor.org][marked pencil]], put
+\[
+ z=\frac{5u^2-729}{u^2-5},\qquad w=\frac{729}{z}.
+\]
+Over the good open of this rational \(u\)-line the pencil at \(z\) and the
+reciprocal pencil at \(w\) both supply rational projected surface cycles
+on \(C_z^5\). Examples include 176c2 and two of the
+[[https://magma.maths.usyd.edu.au/users/watkins/papers/antsVII.pdf][Martin–Watkins Table 7]] isogeny classes with a numerically observed
+third-order central zero of the fifth symmetric power.
+
+There is a working deduction stronger than the existence of the candidates.
+Assuming the arithmetic certificate of [[file:../C1307/report--frobenius-intersection.org][C1307]] and the
+[[file:report--marking-and-detector.org][marking comparison]], its two conjugation characters force independence
+over the function field. Hilbert irreducibility then gives two cycles
+defined over \(\mathbb Q\) with independent geometric Griffiths classes
+for density one of positive integral parameters \(u\). The density counts
+parameters in this family. It does not decide a specified fibre.
+The argument below and the arithmetic interpretation of the original
+certificate still await independent review.
+
+* Where the second cycle comes from
+:PROPERTIES:
+:ID: org:01a22d57-5f38-75af-be2b-f7ea8e5f325c
+:ADDED: [2026-11-30 Mon 09:43]
+:END:
+
+Use the convention that a twist by \(\delta\) multiplies the short
+coefficients by \(\delta^2,\delta^3\). Substitution in the pencil gives
+\[
+ B_{729/z}=C_z^{(\delta)},\qquad
+ \delta=\frac9{z^2}\frac{5z-729}{z-5}.
+\]
+The twist becomes trivial precisely on the square cover
+\(u^2=(5z-729)/(z-5)\) away from the zeros and poles. Solving for \(z\)
+gives the rational parameter above, with chosen square root \(3u/z\)
+of \(\delta\). The deck involution over \(z\) is \(u\mapsto-u\).
+The distinct transformation \(u\mapsto27/u\) exchanges \(z\) and \(w\).
+
+Let \(D_z\) be the projected surface-minus-inverse cycle on \(B_z^5\),
+represented over the \(z\)-line by half the trace from the marked
+\(s\)-line, \(s^2=z\). This is an actual cycle with coefficients integral
+at 11. Define \(A\) by pushing \(D_z\) through the rational three-isogeny
+\(B_z\to C_z\) on every factor. Define \(B\) by transporting \(D_w\)
+through the isomorphism \(B_w\to C_z\) specified by \(3u/z\). Both are
+defined over \(\mathbb Q(u)\). The deck involution fixes \(A\) and
+negates \(B\), since changing the square root composes the isomorphism
+with simultaneous inversion. The latter negates the cycle by construction.
+At a rational specialization, the involution exchanges the two parameter
+values \(u,-u\); it does not act as a Galois involution of that rational fibre.
+
+* A finite-image specialization argument
+:PROPERTIES:
+:ID: org:01a22d57-5f38-75af-be2b-f7e9fc081f5c
+:ADDED: [2026-11-30 Mon 09:43]
+:END:
+
+1. Spread the elliptic models, cycles, isogeny and square cover over
+   good opens in characteristic zero. The product of five degree-one
+   projectors, followed by the signed average, is integral at 11. It
+   selects only geometric cohomological degree five for the relative
+   product. Thus Leray identifies the projected degree-six étale
+   cycle class with a degree-one class on the base with coefficients
+   in \(T=\operatorname{Sym}^5 T_{11}(C_z)(-2)\), also with
+   \(M=T/11T\) after reduction. This construction commutes with
+   pullback to good points and to the generic field. A degree-one
+   class for this lisse finite module injects into the generic Galois
+   cohomology by inflation.
+2. At \(z=9\) the two marked points are \(s=3,-3\). The marking
+   comparison gives equal projected classes modulo geometric algebraic
+   equivalence. On these non-CM rational curves the C1307 Hodge-level
+   argument kills the rational étale Abel–Jacobi class of any projected
+   algebraically trivial difference. At 5 the determinant on \(T\) is
+   an 11-adic unit, so integral degree-one classes inject into rational
+   cohomology. Consequently the two integral classes agree and their
+   half-trace specializes to the certified class modulo 11. C1307
+   gives a nonzero residue on both the root and its pushed quotient.
+   This promotion from geometric algebraic equivalence to equality
+   of integral classes is needed for the finite-image argument.
+3. The class of \(A\) is therefore nonzero modulo 11 over \(\mathbb Q(z)\).
+   The class of \(D_w\) is likewise nonzero over \(\mathbb Q(w)\), the
+   same rational function field via the reciprocal change of variable.
+   Restriction to \(K=\mathbb Q(u)\) is injective for both modules:
+   corestriction after restriction multiplies by two. Transport of
+   \(D_w\) is through an isomorphism over \(K\). Thus both classes
+   in \(H^1(K,M)\) are nonzero. Their opposite eigenvalues under
+   \(\mathrm{Gal}(K/\mathbb Q(z))\) give independence over \(\mathbb F_{11}\).
+4. Choose cocycles \(a,b\) representing these classes. The homomorphism
+   \(g\mapsto(a(g),b(g),\rho_M(g))\) has finite image
+   \(G\subset(M\oplus M)\rtimes\mathrm{GL}(M)\). Shrink the open if
+   necessary to realize its fixed field as a finite étale cover.
+   Hilbert irreducibility preserves the full image at rational parameters
+   outside a thin set. Equivalently, use a primitive polynomial for the
+   finite Galois extension and preserve its splitting group. Each
+   nonzero linear combination is nontrivial as a cocycle class of \(G\).
+   Surjectivity from the specialization Galois group gives injective
+   inflation from \(H^1(G,M)\), so all combinations remain nontrivial.
+   The integral form of Hilbert irreducibility gives density one among
+   the positive integers. See [[https://davidzywina.github.io/papers/Quantitative-HIT.pdf][Zywina, Theorem 1.2 (Cohen–Serre)]].
+5. The generic linear image over \(K\) contains an element with
+   \(1-F\) invertible modulo 11. Indeed the point over \(z=9\) has
+   residue field \(\mathbb Q(\sqrt{-19})\), in which 5 splits.
+   The specialized elliptic representation contains the same Frobenius
+   at 5 as C1307 and maps into the generic image. This concerns the
+   elliptic representation alone and can be checked before deleting
+   points to realize the affine cover. The full-image specializations
+   therefore have \(M^{G_{\mathbb Q}}=0\) and
+   \((T\otimes\mathbb Q_{11}/\mathbb Z_{11})^{G_{\mathbb Q}}=0\).
+   Their integral degree-one cohomology injects into rational cohomology.
+   Independent reductions of the two integral classes now imply
+   independence over \(\mathbb Q_{11}\) by reducing a primitive
+   putative relation.
+6. Omit the finitely many rational parameters above rational CM elliptic
+   invariants. If a rational combination of the cycles were geometrically
+   algebraically trivial, correspondences from point differences on
+   curves over a finite extension would give it after clearing denominators.
+   Their projected maps from level-one Hodge structures to the irreducible
+   level-five summand vanish. Étale comparison, Abel–Jacobi functoriality
+   and restriction-corestriction then contradict rational cohomological
+   independence, as in C1307. This gives the geometric Griffiths
+   conclusion while retaining rational fields of definition for both cycles.
+
+* Named targets and the first certificate matrix
+:PROPERTIES:
+:ID: org:01a22d57-5f38-75af-be2b-f7e8a09a73d8
+:ADDED: [2026-11-30 Mon 09:43]
+:END:
+
+| \(u\) | \(z\) | Reciprocal \(w\) | Target | Numerical central order |
+|-------+-------+------------------+--------+-------------------------|
+| 7 | \(-11\) | \(-729/11\) | 176c2 | 2 |
+| 4 | \(-59\) | \(-729/59\) | 3776h2 | 3, Martin–Watkins |
+| \(9/5\) | 405 | \(9/5\) | 6480t1 | 3, Martin–Watkins |
+
+The earlier C1307 exclusion on the order-three list was for rational
+marked parameters \(s\). The markings here lie in quadratic fields.
+Their half-traces and the reciprocal isomorphism supply two rational
+candidates. Independence on any of these three fibres remains open.
+For 176c2 SYMPOW gives central values of magnitude below
+\(7\cdot10^{-15}\) and \(L''(3)\) near \(20.07339562\). This numerical
+test has no rigorous error bound.
+
+The proposed explicit matrix on 176c2 uses coefficient prime 7 and
+reduction primes 23 and 97. Both markings split at both primes.
+At 23 their \(s\)-values up to sign are 9 and 3, reusing the exact two
+marked surfaces already in play. On the first branch transport through
+the degree-three isogeny; on the other use the reciprocal isomorphism.
+Retain those normalizations for both rows. At 97 the corresponding
+values are 38 and 39. The elliptic groups have orders 21 and 105, each
+divisible by 7 exactly once. At 5 the determinant of \(1-F\) is a unit
+at 7 because 176c2 has the same trace \(-3\) as the original control.
+These are eligibility checks. The four cycle evaluations and the rank
+of their matrix remain to be computed. The seemingly cheaper second
+prime 59 illustrates an additional selection rule: its group has order
+63, but the desired graph functional is nonzero on the kernel of the
+fixed-line measurement matrix modulo 7. The current compressed equations
+cannot recover that graph there. The [[file:reciprocal_pair.json][exact verifier output]] gives a kernel
+witness at 59 and working graph functionals at 23 and 97.
+
+There is also a reason to prefer the second prime over more divisor
+tests at 23. Modulo 7 the geometric elliptic Frobenius eigenvalues
+are \(1,2\). A divisor defined over \(\mathbb F_{23}\) has geometric
+eigenvalue \(23=2\bmod 7\) in untwisted degree two, so its component
+across two elliptic degree-one factors uses one of each eigenline.
+The pure eigenvalue-2 fifth tensor cannot be evaluated by two such
+divisors and one terminal degree-one class. Arithmetic corrections to
+divisors pair trivially with a class already in Hochschild–Serre
+filtration one, since the finite field has cohomological dimension one.
+Any detector of that second local direction must use a different
+ingredient from the current pair of rational divisor graphs.
+
+The two order-three targets also share one possible row. At 29 their
+parameter values reduce to the same \(z,w\) and opposite \(u\). Their
+elliptic groups have order 39, admitting coefficient prime 13. Account
+for the sign of the reciprocal isomorphism when transporting the row.
+
+* Replay and remaining review
+:PROPERTIES:
+:ID: org:01a22d57-5f38-75af-be2b-f7e7b7d6b7f8
+:ADDED: [2026-11-30 Mon 09:43]
+:END:
+
+Run from =notes/C1308= with SageMath 10.9, PARI/GP 2.17.3 and SYMPOW
+2.023.7. The verifier checks the identities over a rational function
+field, the rational Weierstrass isomorphisms and labels on three fibres,
+and smoothness of both cubics at the displayed pairs of split primes.
+The numerical file contains two evaluations using different smoothing
+parameters in one implementation. The [[file:reciprocal.sha256][manifest]] records the sizes and
+hashes of both outputs, the verifier and its inputs. The earlier structural
+manifest covers the fixed-line code used to test observability.
+
+#+begin_src sh
+set -o pipefail
+sage -python reciprocal_pair.py | cmp - reciprocal_pair.json
+sympow -curve '[0,-1,0,-77,289]' -bound 15000000 -sp 5w1p14D0,5w1p10D2 \
+  | awk '/^ 5[nw][02]:/{print $1, $2}' | cmp - reciprocal_values.txt
+sha256sum -c reciprocal.sha256
+sha256sum -c structural.sha256
+#+end_src
+
+The finite-image proof uses only one mod-11 seed and the explicit
+quadratic character. It is independent of C1306's generic Hecke-orbit
+claims. An independent reader should check the half-trace at \(z=9\),
+integral specialization and the geometric-algebraic-equivalence step.
