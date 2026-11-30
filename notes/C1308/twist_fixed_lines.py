@@ -126,7 +126,8 @@ def quotient_chart(s, divisor):
     return scale**2*f[3], scale**2*f[2]/3, scale**3*f[3]
 
 
-def fixed_class(g, p, s, divisor, triples, small, log_table):
+def fixed_class(g, p, s, divisor, triples, small, log_table,
+                enumerate_lines=fixed_lines.rational_lines):
     degree, basis = descended_basis(g, p)
     field = basis.base_ring()
     split = GF(p**(2*degree), name="b")
@@ -134,7 +135,7 @@ def fixed_class(g, p, s, divisor, triples, small, log_table):
     big_basis = matrix(split, [[embed(c) for c in row] for row in basis])
     t = 6/(s-1)
     coeffs = cubic_coefficients(basis, t, triples)
-    lines = set(fixed_lines.rational_lines(coeffs))
+    lines = set(enumerate_lines(coeffs))
     count = len(lines)
     trace = small.trace_of_frobenius()
     chi = sum(g[i] == i for i in range(6))-1

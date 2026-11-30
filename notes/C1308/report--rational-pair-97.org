@@ -1,0 +1,227 @@
+#+title: Two independent rational symmetric-fifth cycles on 176c2
+#+date: 2026-11-30
+
+* A named elliptic curve and a two-prime certificate
+:PROPERTIES:
+:ID: org:01a22d88-5ec8-7168-81a2-6fec0165810e
+:ADDED: [2026-11-30 Mon 10:37]
+:END:
+
+Let \(E/\mathbb Q\) be 176c2, with minimal equation
+\(y^2=x^3-x^2-77x+289\). There are two codimension-three cycles
+defined over \(\mathbb Q\) on \(E^5\) with independent classes in
+the geometric Griffiths group with rational coefficients. Both belong
+to the symmetric-fifth summand. In particular the lower bound two is
+on this one summand, and the two fields of definition are both \(\mathbb Q\).
+
+Use the [[file:report--reciprocal-pair.org][reciprocal pair]] at \(u=7\), \(z=-11\), \(w=729/z\).
+The first cycle \(A\) is the half-trace from the two markings above
+\(z\), pushed through the degree-three isogeny \(B_z\to C_z\) on all
+five factors. The second, \(B\), is the half-trace above \(w\), carried
+to \(C_z\) by the reciprocal isomorphism with chosen scale \(3u/z\)
+from \(C_z\) to \(B_w\). The pencil quotient \(C_z\) is rationally
+isomorphic to \(E\). The signed projector and the half-traces have
+denominators prime to seven.
+
+The [[file:rational_pair_97.json][certificate]] gives the following local graph values on the
+minimal equation. Each logarithm uses the lexicographically first
+affine point of exact order seven in the indicated group.
+
+| Prime | Order-seven generator | \(A\)              | \(B\)              | Logs \((A,B)\) |
+|-------+-----------------------+--------------------+--------------------+----------------|
+|    23 | \((0,6)\)             | \(O\)              | \((0,6)\)          | \((0,1)\)      |
+|    97 | \((10,15)\)           | \((60,2)\)         | undetermined       | \((3,*)\)      |
+
+The determinant is \(-3=4\bmod7\) for every value of the remaining
+entry. The graph maps act on the mod-seven reductions of the global
+projected étale Abel–Jacobi classes. A relation there would therefore
+give a relation in both rows. This proves independence modulo seven.
+
+For \(T=\operatorname{Sym}^5T_7(E)(-2)\), the trace on \(T_7(E)\) at 5
+is \(-3\), and \(\det(1-F_5\mid T)=10044/125=1\bmod7\).
+Thus \((T\otimes\mathbb Q_7/\mathbb Z_7)^{G_{\mathbb Q}}=0\) and
+\(H^1(\mathbb Q,T)\) injects into \(H^1(\mathbb Q,T\otimes\mathbb Q_7)\).
+A dependence over \(\mathbb Q_7\) could now be scaled to an integral
+one with a unit coefficient, contradicting the two rows after reduction.
+Since \(E\) is non-CM its symmetric fifth is irreducible of Hodge level
+five. A geometrically algebraically trivial rational combination is
+represented, after a finite extension, by correspondences from
+curve-point differences. Their projected cohomology maps from level
+one vanish, so the rational étale combination restricts to zero.
+Corestriction contradicts independence. The specialization and
+arithmetic diagonal used here are detailed in the [[file:report--certificate-review.org][seed review]].
+
+* Computing the new entry at 97
+:PROPERTIES:
+:ID: org:01a22d88-5ec8-7168-81a2-6feba35ff293
+:ADDED: [2026-11-30 Mon 10:37]
+:END:
+
+Both markings split, with \(s=38,-38\). The root group has order 105.
+Use \(G=(10,34)\) on the pencil root model and take logarithms modulo
+105 before reducing modulo seven. The elliptic trace is \(-7\),
+so the two Frobenius eigenvalues are \(1,-1\bmod7\), distinct as
+required by the graph calculation. The marked cubic is smooth for
+both signs. Its root elliptic model has good reduction, the edge maps
+extend by the Néron property and agree with the specialized conic
+formula on a nonempty chord chart. Consequently the intersection
+degree of two disjoint edges specializes from 16 on the generic
+marked pencil. This is the [[file:report--marking-and-detector.org][degree calibration]] used in the
+arithmetic diagonal at this prime. The five raw coordinates
+\((u_0,v,a,b,w_0)\) come from the order-two, two order-five and
+order-three representatives in the established order. The respective
+numbers of geometric fixed lines are \(10483,9410,9410,8676\) for
+each marking. The [[file:rational_pair_97.json][output]] records all star logs and closed-point degrees.
+
+| \(s\) | \((u_0,v,a,b,w_0)\bmod105\) | \((u_0,v,a,b,w_0)\bmod7\) | Root graph log mod 7 |
+|-------+-----------------------------+---------------------------+----------------------|
+|    38 | \(35,42,68,32,36\)          | \(0,0,5,4,1\)             |                    5 |
+|   -38 | \(7,42,73,37,36\)           | \(0,0,3,2,1\)             |                    5 |
+
+The recomputed unit-scale graph row is \((0,2,2,5,3)\). The geometric
+fourfold pairing has scale four by specialization from the smooth
+pencil, and subtraction of the inverse surface doubles the result.
+Multiplying the row by eight gives respectively \(8(10+20+3)\)
+and \(8(6+10+3)\), both \(5\bmod7\). The representative in the
+seven-primary subgroup is \(75G=(87,90)\), since \(75\equiv5\bmod7\)
+and \(15\mid75\).
+
+Let \(\phi:B_z\to C_z\) be the normalized Vélu map with kernel
+abscissa \(3(z-5)(z+27)\). The two graph pullbacks contribute
+\(3^2\), and the terminal factor contributes \(\phi\). Hence
+\(9\phi(87,90)=(30,3)\) on \(y^2=x^3+29x+75\) at 97. The two
+markings give the same point, so their half-trace has this value.
+In characteristic zero the isomorphism from the pencil quotient to
+the minimal equation is \((X,Y)\mapsto((X+192)/24^2,Y/24^3)\).
+It sends the new point to \((60,2)\), and the [[file:report--twist-certificate.org][earlier point at 23]]
+to \((0,6)\). These identifications fix the signs in the displayed matrix.
+
+* Persistence in the rational pencil
+:PROPERTIES:
+:ID: org:01a22d88-5ec8-7168-81a2-6feadafdcb8f
+:ADDED: [2026-11-30 Mon 10:37]
+:END:
+
+For the reciprocal family put
+\[
+ z=\frac{5u^2-729}{u^2-5},\qquad w=729/z,\qquad E_u=C_z .
+\]
+Every integer \(u\equiv7\bmod11155\) gives two independent classes
+defined over \(\mathbb Q\) in the symmetric-fifth summand of \(E_u^5\).
+Indeed \(11155=5\cdot23\cdot97\). At 23 the two pairs of markings
+split with the same residues as in the fibre \(u=7\). At 97
+only the markings of the first source are needed. The local cycles
+specialize by proper pushforward and the two split half-traces, and
+\(3u/z\) has the same reduction at 23. The two local graph rows retain
+their nonzero determinant. At 5 the determinant on the Tate module
+retains its unit value. Good ordinary reduction at 5 and 23 with
+elliptic traces \(-3,3\) gives the distinct Frobenius fields
+\(\mathbb Q(\sqrt{-11})\) and \(\mathbb Q(\sqrt{-83})\). Thus
+these elliptic curves are non-CM.
+
+There are infinitely many geometric isogeny classes already in this
+progression. The numerator \(5u^2-729\) takes values divisible by
+infinitely many primes. For a nonconstant integral polynomial \(f(n)\)
+on the progression, choose \(c=f(n_0)\ne0\). For any fixed product
+\(M\) of primes, \(f(n_0+cMk)/c\) is \(1\bmod M\) and unbounded.
+The numerator of \(z\) minus five times its denominator is \(-704\).
+Thus outside \(2,3,11\) every new numerator prime gives a pole of
+\(j(E_u)=(z+27)(z+243)^3/z^3\). Geometric isogenies preserve
+integrality of \(j\) at every prime, so finitely many isogeny classes
+would give only finitely many denominator primes.
+
+The original rank-one specialization in the \(t\)-pencil also follows
+directly. For \(t\equiv3\bmod145\), \(s=1+6/t\) reduces to 3 at 5 and
+29. The smooth marked cubic, based incidence maps, normalized isogeny
+and projectors therefore specialize to the seed at 29, while 5 excludes
+11-primary torsion. The two ordinary Frobenius fields are the seed
+fields, so the same argument gives a nonzero rational geometric class
+on \(C_{s^2}^5\). Primes outside \(2,3,5,29\) dividing \(t+6\) give
+\(s=0\) modulo that prime, hence poles of \(j(C_{s^2})\). The same
+argument gives infinitely many geometric isogeny classes here.
+
+* A density-one consequence of the named fibre
+:PROPERTIES:
+:ID: org:01a22d88-5ec8-7168-81a2-6fe92fd9f9de
+:ADDED: [2026-11-30 Mon 10:37]
+:END:
+
+The named rank-two fibre gives a direct proof of the density statement
+on the reciprocal \(u\)-line. For positive integral \(u\le H\), at
+most \(O(\sqrt H\log H)\) parameters fail to give the stated
+independence or lie outside the smooth open. This counts parameters in
+this family, with an implied constant depending on its finite cover.
+
+1. On a smooth open \(U/\mathbb Q\) containing 7, use the two actual
+   relative cycles (half the pushforward from each degree-two marking
+   cover). Put \(M=T/7T\) for the relative symmetric-fifth local system.
+   The degree-one and permutation projectors leave only geometric
+   degree five. Leray therefore sends the projected mod-seven cycle
+   classes to \(a,b\in H^1(U,M)\), compatibly with specialization.
+2. Choose cocycles for \(a,b\). Jointly with the linear action \(\rho\)
+   they give a finite quotient \(G\) of the arithmetic fundamental
+   group via \(g\mapsto(a(g),b(g),\rho(g))\). The classes of the
+   coordinate cocycles in \(H^1(G,M)\) are independent because any coboundary
+   relation would restrict to one at \(u=7\), contradicting the
+   determinant. The same fibre supplies an element of the linear
+   image with \(1-F\) invertible on \(M\), namely Frobenius at 5.
+3. Every specialization with full image in \(G\), up to conjugacy,
+   preserves this independence by injectivity of inflation and
+   inherits the torsion test. The integral quantitative Hilbert
+   irreducibility theorem gives the stated bound for the parameters
+   with smaller image. Apply it to a primitive polynomial for the
+   finite Galois cover after omitting finitely many poles and branch points.
+   See [[https://davidzywina.github.io/papers/Quantitative-HIT.pdf][Zywina, Theorem 1.2 (Cohen–Serre)]].
+4. Only finitely many positive integral \(u\) here can give CM.
+   Indeed \(z\to5\) and \(j(E_u)\to32\cdot248^3/125\), a noninteger.
+   Eventually \(j(E_u)\) is a rational noninteger, whereas CM
+   invariants are algebraic integers. The geometric argument above
+   applies to the remaining full-image fibres.
+
+* Replay and independent arithmetic check
+:PROPERTIES:
+:ID: org:01a22d88-5ec8-7168-81a2-6fe8c7c8bb55
+:ADDED: [2026-11-30 Mon 10:37]
+:END:
+
+From =notes/C1308= with SageMath 10.9 and bundled NumPy:
+
+#+begin_src sh
+set -o pipefail
+sage -python rational_pair_97.py | cmp - rational_pair_97.json
+sage -python rational_pair_chords.py
+sha256sum -c rational_pair_97.sha256
+#+end_src
+
+The [[file:rational_pair_97.py][primary verifier]] enumerates reduced-echelon bases in batches, checks
+each fixed-locus size against the cohomological formula, and sums
+both conic intersections orbit by orbit in a quadratic splitting
+field. It checks the projective tangencies, the extra star edges,
+an independently evaluated transverse chord and Frobenius
+compatibility. It recomputes the graph row and transports the result
+through the actual kernel isogeny and the minimal-model isomorphism.
+
+The [[file:rational_pair_chords.py][second verifier]] instead adds over every geometric fixed line. It
+computes the chord through the two conic images in the line's field of
+definition, including chords with a point at infinity and repeated
+intersections. It uses a path of available edges if the chosen edge
+chart is indeterminate. It recovers all five raw logarithms for both
+markings in the full order-105 elliptic group. The two methods share
+the descended basis and line enumerator. Their incidence evaluations
+and summation orders differ. The [[file:rational_pair_97.sha256][manifest]] also pins the previous row
+at 23 and its support. A second execution of the primary verifier reproduced the full certificate byte for byte.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22d88-5ec7-70e8-98a6-6f7dfe1f0dd0
+:ADDED: [2026-11-30 Mon 10:37]
+:END:
+
+The reciprocal candidates on 176c2 are independent. The two markings
+at 97 have distinct raw sums but the same projected point, as predicted
+by the marking comparison. The second entry at 97 is immaterial to the
+determinant. The full geometric rank, the exact analytic vanishing
+order, and a second rational class on the particular minus-nineteen
+twist remain open. The other two named reciprocal fibres have
+numerical central order three. Their two classes still need their own
+finite-prime certificates.
