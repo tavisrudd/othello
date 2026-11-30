@@ -1,6 +1,8 @@
 #+title: The marking sign, the first isogeny orbits, and the local test at 23
 #+date: 2026-11-30
 
+The later [[file:report--isogeny-trace-obstruction.org][all-degree calculation]] exhausts the higher isogeny branches left open here.
+
 * Decisions for the twist of 324c2 by minus nineteen
 :PROPERTIES:
 :ID: org:01a22d4c-d25a-71e5-a3e3-7c34d2025a0a

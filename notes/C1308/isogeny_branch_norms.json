@@ -1,0 +1,666 @@
+{
+  "6912": {
+    "1": [
+      {
+        "constant": "-9",
+        "degree": 1,
+        "norm_prime_and_residue": [
+          13,
+          2
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          13,
+          9,
+          1
+        ]
+      },
+      {
+        "constant": "-81",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          5,
+          3
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          23,
+          16,
+          3
+        ]
+      },
+      {
+        "constant": "-81",
+        "degree": 1,
+        "pencil": "quotient",
+        "rational_twist_square_root": "36"
+      },
+      {
+        "constant": "-4782969",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          5,
+          3
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          29,
+          13,
+          3
+        ]
+      }
+    ],
+    "19": [
+      {
+        "constant": "12157665459056928801",
+        "degree": 20,
+        "norm_prime_and_residue": [
+          37,
+          22
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          29,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "147808829414345923316083210206383297601",
+        "degree": 60,
+        "norm_prime_and_residue": [
+          23,
+          19
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          43,
+          6,
+          -1
+        ]
+      },
+      {
+        "constant": "147808829414345923316083210206383297601",
+        "degree": 20,
+        "norm_prime_and_residue": [
+          23,
+          7
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          29,
+          7,
+          3
+        ]
+      },
+      {
+        "constant": "39260092771818149473052557510879008881531271834245376524351437833098473006934585226108508724996140473513172757995825977888878576741601",
+        "degree": 60,
+        "norm_prime_and_residue": [
+          29,
+          8
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          29,
+          9,
+          3
+        ]
+      }
+    ],
+    "3": [
+      {
+        "constant": "-81",
+        "degree": 1,
+        "pencil": "root",
+        "rational_twist_square_root": "12"
+      },
+      {
+        "constant": "-4782969",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          7,
+          3
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          29,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "-9",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          31,
+          17
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          23,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "-81",
+        "degree": 9,
+        "norm_prime_and_residue": [
+          7,
+          3
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          23,
+          3,
+          3
+        ]
+      },
+      {
+        "constant": "-9",
+        "degree": 1,
+        "norm_prime_and_residue": [
+          13,
+          2
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          13,
+          9,
+          1
+        ]
+      },
+      {
+        "constant": "-43046721",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          31,
+          23
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          23,
+          3,
+          3
+        ]
+      },
+      {
+        "constant": "-81",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          7,
+          5
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          23,
+          16,
+          3
+        ]
+      },
+      {
+        "constant": "-717897987691852588770249",
+        "degree": 9,
+        "norm_prime_and_residue": [
+          7,
+          3
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          23,
+          13,
+          3
+        ]
+      }
+    ],
+    "4": [
+      {
+        "constant": "531441",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          11,
+          7
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          107,
+          70,
+          12
+        ]
+      },
+      {
+        "constant": "282429536481",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          7,
+          5
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          17,
+          6,
+          -6
+        ]
+      },
+      {
+        "constant": "282429536481",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          11,
+          2
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          17,
+          6,
+          -6
+        ]
+      },
+      {
+        "constant": "11972515182562019788602740026717047105681",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          7,
+          6
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          53,
+          9,
+          -6
+        ]
+      }
+    ],
+    "5": [
+      {
+        "constant": "531441",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          11,
+          10
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          67,
+          59,
+          7
+        ]
+      },
+      {
+        "constant": "282429536481",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          11,
+          2
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          41,
+          18,
+          3
+        ]
+      },
+      {
+        "constant": "282429536481",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          7,
+          5
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          41,
+          25,
+          3
+        ]
+      },
+      {
+        "constant": "11972515182562019788602740026717047105681",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          7,
+          6
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          41,
+          20,
+          3
+        ]
+      }
+    ]
+  },
+  "790272": {
+    "1": [
+      {
+        "constant": "-81",
+        "degree": 1,
+        "pencil": "root",
+        "rational_twist_square_root": "12"
+      },
+      {
+        "constant": "-9",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          5,
+          3
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          23,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "-9",
+        "degree": 1,
+        "norm_prime_and_residue": [
+          13,
+          2
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          13,
+          9,
+          1
+        ]
+      },
+      {
+        "constant": "-43046721",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          5,
+          2
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          23,
+          3,
+          3
+        ]
+      }
+    ],
+    "19": [
+      {
+        "constant": "147808829414345923316083210206383297601",
+        "degree": 20,
+        "norm_prime_and_residue": [
+          23,
+          15
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          29,
+          7,
+          3
+        ]
+      },
+      {
+        "constant": "12157665459056928801",
+        "degree": 60,
+        "norm_prime_and_residue": [
+          43,
+          37
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          29,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "12157665459056928801",
+        "degree": 20,
+        "norm_prime_and_residue": [
+          43,
+          34
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          29,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "477311073811304114486478503581164406916224853039238513850085608145771986880516808459166772134240378240755073828170296740373082348622309614668344831750401",
+        "degree": 60,
+        "norm_prime_and_residue": [
+          23,
+          14
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          29,
+          7,
+          3
+        ]
+      }
+    ],
+    "3": [
+      {
+        "constant": "-9",
+        "degree": 1,
+        "norm_prime_and_residue": [
+          13,
+          6
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          13,
+          9,
+          1
+        ]
+      },
+      {
+        "constant": "-43046721",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          31,
+          15
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          23,
+          3,
+          3
+        ]
+      },
+      {
+        "constant": "-81",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          41,
+          17
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          23,
+          16,
+          3
+        ]
+      },
+      {
+        "constant": "-9",
+        "degree": 9,
+        "norm_prime_and_residue": [
+          13,
+          2
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          29,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "-81",
+        "degree": 1,
+        "pencil": "quotient",
+        "rational_twist_square_root": "12"
+      },
+      {
+        "constant": "-4782969",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          43,
+          29
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          29,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "-9",
+        "degree": 3,
+        "norm_prime_and_residue": [
+          31,
+          17
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          23,
+          13,
+          3
+        ]
+      },
+      {
+        "constant": "-6461081889226673298932241",
+        "degree": 9,
+        "norm_prime_and_residue": [
+          29,
+          21
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          23,
+          16,
+          3
+        ]
+      }
+    ],
+    "4": [
+      {
+        "constant": "282429536481",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          11,
+          10
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          17,
+          6,
+          -6
+        ]
+      },
+      {
+        "constant": "531441",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          23,
+          17
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          53,
+          9,
+          -6
+        ]
+      },
+      {
+        "constant": "531441",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          11,
+          7
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          107,
+          70,
+          12
+        ]
+      },
+      {
+        "constant": "6362685441135942358474828762538534230890216321",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          13,
+          2
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          17,
+          6,
+          -6
+        ]
+      }
+    ],
+    "5": [
+      {
+        "constant": "282429536481",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          11,
+          8
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          41,
+          25,
+          3
+        ]
+      },
+      {
+        "constant": "531441",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          41,
+          27
+        ],
+        "pencil": "root",
+        "place_prime_z_and_target_trace": [
+          41,
+          8,
+          3
+        ]
+      },
+      {
+        "constant": "531441",
+        "degree": 6,
+        "norm_prime_and_residue": [
+          11,
+          10
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          43,
+          6,
+          -1
+        ]
+      },
+      {
+        "constant": "6362685441135942358474828762538534230890216321",
+        "degree": 18,
+        "norm_prime_and_residue": [
+          29,
+          12
+        ],
+        "pencil": "quotient",
+        "place_prime_z_and_target_trace": [
+          83,
+          44,
+          9
+        ]
+      }
+    ]
+  }
+}

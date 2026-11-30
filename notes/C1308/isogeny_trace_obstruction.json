@@ -1,0 +1,121 @@
+{
+  "degree_19_kernels": [
+    {
+      "exit_kernels": 1,
+      "j": 790272,
+      "j_mod_359": 113,
+      "self_kernels": 2
+    },
+    {
+      "exit_kernels": 1,
+      "j": 6912,
+      "j_mod_359": 91,
+      "self_kernels": 2
+    }
+  ],
+  "exit_j": [
+    313,
+    73
+  ],
+  "ordinary_reductions": [
+    {
+      "division_factor_degrees_over_Q": [
+        [
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "j": 790272,
+      "j_mod_19": 5,
+      "rational_3_neighbour_j": 6912,
+      "trace_at_19": -4,
+      "two_torsion_x_mod_19": [
+        3,
+        4,
+        12
+      ]
+    },
+    {
+      "division_factor_degrees_over_Q": [
+        [
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "j": 6912,
+      "j_mod_19": 15,
+      "rational_3_neighbour_j": 790272,
+      "trace_at_19": -4,
+      "two_torsion_x_mod_19": [
+        6,
+        15,
+        17
+      ]
+    }
+  ],
+  "possible_nonsurjective_primes": [
+    2,
+    3
+  ],
+  "quadratic_field_modulus": [
+    7,
+    -1,
+    1
+  ],
+  "quotient_pencil_over_exit": [
+    {
+      "trace": 718,
+      "witness_x": 0,
+      "witness_y": [
+        70,
+        25
+      ],
+      "z": [
+        88,
+        204
+      ]
+    },
+    {
+      "trace": 718,
+      "witness_x": 0,
+      "witness_y": [
+        33,
+        310
+      ],
+      "z": [
+        295,
+        280
+      ]
+    },
+    {
+      "trace": 718,
+      "witness_x": 0,
+      "witness_y": [
+        14,
+        32
+      ],
+      "z": [
+        305,
+        20
+      ]
+    },
+    {
+      "trace": 718,
+      "witness_x": 0,
+      "witness_y": [
+        9,
+        205
+      ],
+      "z": [
+        305,
+        287
+      ]
+    }
+  ]
+}
