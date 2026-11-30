@@ -37,7 +37,9 @@ the measured graph values at both primes from the raw line sums.
 
 The [[file:report--isogeny-trace-obstruction.org][all-degree obstruction]] proves that rational traces of individual
 pencil cycles through elliptic isogenies span exactly one line on the
-minus-nineteen twist. Only the parameter \(z=81\) survives.
+minus-nineteen twist. Only the parameter \(z=81\) survives. The
+[[file:report--isogeny-obstruction-review.org][referee review]] covers both the all-degree obstruction and its
+geometric nonvanishing input.
 
 The [[file:report--twist-certificate.org][order-37 certificate]] proves geometric nonvanishing of the rational
 cycle on the minus-nineteen twist of 324c2. The graph gives zero at
@@ -108,9 +110,9 @@ The [[file:report--isogeny-trace-obstruction.org][all-degree proof]] exhausts th
 reduction and the global Galois orbits leave only powers of 19 from
 two rational representatives. At 359 a supersingular isogeny path
 excludes every positive power. The only rational pencil trace comes
-from the certified source at \(z=81\). The new proof is ready for an
-independent mathematical read, especially the mixed-degree argument
-and the passage from local paths to all global parameter choices.
+from the certified source at \(z=81\). The [[file:report--isogeny-obstruction-review.org][referee review]] checks the
+mixed-degree argument, all four parameter choices after local lifting,
+and the extension of the marking identity to every smooth fibre.
 
 A second rational class on this twist would require a different cycle
 construction. The [[file:report--rational-pair-97.org][named example on 176c2]] already achieves the

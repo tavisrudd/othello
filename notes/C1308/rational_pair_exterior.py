@@ -7,7 +7,6 @@ from pathlib import Path
 
 from sage.all import GF, identity_matrix, matrix, vector
 
-FIELD = GF(7)
 PAIRS = list(combinations(range(5), 2))
 TRIPLES = list(combinations(range(5), 3))
 IDENTITY = tuple(range(6))
@@ -38,13 +37,13 @@ def marking_group():
     return sorted(group)
 
 
-def central_coefficient(g, h):
+def central_coefficient(g, h, field):
     perm = compose(inverse(g), h)
     fixed = sum(i == j for i, j in enumerate(perm))
-    return int(perm == IDENTITY) - (1 + 5*(fixed - 1))/FIELD(60)
+    return int(perm == IDENTITY) - (1 + 5*(fixed - 1))/field(60)
 
 
-def observed_rows(group, classes):
+def observed_rows(group, classes, field):
     """Recover each star by relabeling the five edges at a class representative."""
     sums = {IDENTITY: [0]*5}
     for row in classes:
@@ -53,15 +52,15 @@ def observed_rows(group, classes):
         for g in group:
             back = inverse(g)
             index = compose(g, compose(representative, back))
-            values = [(logs[back[i]] - logs[back[5]]) % 7 for i in range(5)]
+            values = [field(logs[back[i]] - logs[back[5]]) for i in range(5)]
             assert sums.setdefault(index, values) == values
-    return matrix(FIELD, [sums[g] for g in group])
+    return matrix(field, [sums[g] for g in group])
 
 
 def exterior_probe(g, p, gram_inverse):
     """Prepend each x_i to the divided exterior square of the mixed two-form."""
     back = inverse(g)
-    action = matrix(FIELD, 5, 5, lambda i, j: int(back[j] == i) - int(back[5] == i))
+    action = matrix(gram_inverse.base_ring(), 5, 5, lambda i, j: int(back[j] == i) - int(back[5] == i))
     mixed = p*gram_inverse*action.T + action*gram_inverse
     # Moving the first y past the second x negates the corresponding minor.
     square = {(ab, cd): -mixed.matrix_from_rows_and_columns(ab, cd).det()
@@ -81,24 +80,25 @@ def shuffle(triple, pair):
     return (-1)**sum(i > j for i in triple for j in pair)
 
 
-def local_logs(p, markings, reference_key):
+def local_logs(p, markings, reference_key, ell=7):
+    field = GF(ell)
     group = marking_group()
-    central = matrix(FIELD, [[central_coefficient(g, h) for h in group] for g in group])
-    gram_inverse = (identity_matrix(FIELD, 5) + matrix(FIELD, 5, 5, [1]*25)).inverse()
-    probes = matrix(FIELD, [exterior_probe(g, p, gram_inverse) for g in group])
+    central = matrix(field, [[central_coefficient(g, h, field) for h in group] for g in group])
+    gram_inverse = (identity_matrix(field, 5) + matrix(field, 5, 5, [1]*25)).inverse()
+    probes = matrix(field, [exterior_probe(g, p, gram_inverse) for g in group])
     # Flatten the marking and terminal-edge indices, retaining all 100 cup coordinates.
-    exterior = matrix(FIELD, 300, 100, (central*probes).list())
-    graph = vector(FIELD, [FIELD(p-1)**2/10*shuffle(triple, pair)
+    exterior = matrix(field, 300, 100, (central*probes).list())
+    graph = vector(field, [field(p-1)**2/10*shuffle(triple, pair)
                            for triple in TRIPLES for pair in PAIRS])
     dual = exterior.transpose().solve_right(graph)
     assert dual*exterior == graph
     results = []
     for marking in markings:
-        observations = vector(FIELD, (central*observed_rows(group, marking['classes'])).list())
+        observations = vector(field, (central*observed_rows(group, marking['classes'], field)).list())
         assert exterior*exterior.solve_right(observations) == observations
         value = int(8*dual.dot_product(observations))
         assert value == marking[reference_key]
-        results.append({'s': marking['s'], 'root_log_mod_7': value})
+        results.append({'s': marking['s'], f'root_log_mod_{ell}': value})
     return {'p': p, 'rank_on_100_coordinates': int(exterior.rank()), 'markings': results}
 
 

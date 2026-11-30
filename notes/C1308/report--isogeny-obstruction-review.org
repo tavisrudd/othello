@@ -1,0 +1,145 @@
+#+title: Referee review of the all-degree isogeny obstruction on the minus-nineteen twist
+#+date: 2026-11-30
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a22dbd-63c2-70f4-b526-3955dcf457cb
+:ADDED: [2026-11-30 Mon 11:35]
+:END:
+
+The [[file:report--isogeny-trace-obstruction.org][revised theorem]] identifies the rational span of the specified pencil
+traces on the minus-nineteen twist of 324c2. Every trace with
+\(z\ne81\) vanishes, all transports at \(z=81\) are proportional, and
+the rational class at that parameter is nonzero. This gives dimension
+one for this construction. A second rational class on the twist
+remains open.
+
+Three fresh-context internal referees reviewed the all-degree
+obstruction. The ordinary and supersingular referees recommended
+acceptance of their respective arguments after minor clarification.
+The descent referee requested a proof that the marking comparison
+applies at every smooth parameter, and a separate statement of the
+geometric nonvanishing input. All three reread the corresponding
+revisions and accepted them. A fourth referee examined the nonvanishing
+input independently and recommended acceptance after gathering its
+geometric and computational assumptions into one proposition. The
+referee reread the consolidated argument at 31 and confirmed the
+local-to-geometric implication. These are internal mathematical reviews.
+
+* What the review changed
+:PROPERTIES:
+:ID: org:01a22dbd-63c2-70f4-b526-3954599ef901
+:ADDED: [2026-11-30 Mon 11:35]
+:END:
+
+- *Smooth fibres and descent.* The elliptic models can degenerate at
+  \(z=0,5,-27,\infty\). The revised proof exhibits a singular cubic
+  point in each case. At every smooth cubic, both elliptic schemes have
+  good reduction and the based incidence maps extend uniquely over the
+  local parameter ring. Their marking identities therefore specialize
+  even where the original chord chart has a pole. This closes the
+  only coverage gap raised in the reviews. The descent referee also
+  checked cancellation when the two quadratic extensions defining the
+  marking and the primitive transport coincide. Independent multipliers
+  on the five elliptic factors scale the projected class by their product.
+- *Ordinary reduction and mixed degrees.* Fix a place over 19 and any
+  conjugate of the prime-to-19 kernel. The Galois group fixing that
+  torsion still contains the 19-adic special linear group in its image.
+  It can carry the 19-primary part to the connected ordinary subgroup
+  while fixing the chosen prime-to-19 subgroup. The quotient by this
+  subgroup scheme is defined over the unramified local base even when
+  its generators require ramification. The referee checked that the
+  order restriction therefore applies to every conjugate.
+- *Global Galois input.* On the rational 3-isogenous curve with
+  \(j=6912\), the auxiliary-prime list in Zywina's theorem is empty
+  because \(j=2^8 3^3\) and \(j-1728=72^2\). The traces at 5 and 7
+  eliminate all additional exceptional primes above 13 under that
+  theorem. The same two traces give nonsquare discriminants for
+  Frobenius and its square at each of 5, 7, 11 and 13 as coefficient
+  primes, excluding global line orbits of size at most two. This gives
+  an independent check of exactly the image properties used in the
+  proof. See [[https://pi.math.cornell.edu/~zywina/papers/EffectiveModl.pdf][Zywina, Theorem 1.2 and Remark 1.4]].
+- *Supersingular paths.* After a degree-19 step returning to the
+  original invariant at 359, its curve still has Frobenius \([-359]\)
+  over \(\mathbf F_{359^2}\). Its nonexceptional invariant and this
+  sign identify the model over that field, so both loop kernels and
+  the exit can be used again. The twist in the theorem is unramified
+  at 359. At the exit the parameter quartic has four simple roots in
+  the same field. Hensel lifting and global transitivity cover every
+  parameter lying above a proposed kernel. The supersingular referee
+  independently counted all four exit curves and checked the four
+  point witnesses.
+- *The surviving class.* The order-37 input uses the projected
+  surface-minus-inverse at \(s=9\), a rational marking. Its two-graph
+  evaluation at 31 gives \(30(0,5)=(12,14)\). At 5 the determinant
+  of \(1-F_5\) on the twisted symmetric fifth is \(10044/125\),
+  congruent to 25 modulo 37. This makes the map from integral to
+  rational global cohomology injective. Curve correspondences giving
+  a geometric algebraic equivalence would map a level-one Hodge
+  structure into the irreducible level-five summand, hence induce
+  zero on rational cohomology. Restriction and corestriction then
+  contradict the detected class. The fourth referee independently verified
+  the detector row and elliptic arithmetic, taking the raw line sums as
+  input. The full fixed-line calculation was separately replayed.
+  See the [[file:report--twist-certificate.org][original twist computation]] and the
+  [[file:../C1307/report--frobenius-intersection.org][arithmetic diagonal derivation]].
+
+* Independent computational checks
+:PROPERTIES:
+:ID: org:01a22dbd-63c2-70f4-b526-3953827129b8
+:ADDED: [2026-11-30 Mon 11:35]
+:END:
+
+The two all-degree verifiers and the full fixed-line computation for
+the lower bound reproduced their tracked outputs byte for byte. The
+[[file:isogeny_obstruction_review.py][review verifier]] supplies four additional checks.
+
+1. It factors the two plane-cubic expressions giving the exceptional
+   singular fibres. At \(t=\infty\) the affine gradient cone has
+   dimension zero, so this projective cubic is smooth.
+2. Direct point counts on \(y^2=x^3-9x+9\) give \(a_5=-3\) and
+   \(a_7=-1\). The verifier checks the small-prime orbit witnesses.
+3. Direct quadratic-character sums over all \(359^2\) abscissas
+   give trace \(+718\) for each of the four exit curves, against
+   \(-718\) for each isogenous quotient of the starting curve. This
+   calculation uses arithmetic of integer pairs in the specified field.
+4. Starting with the raw order-37 line sums for the two signs at 31,
+   the exterior-minors method gives logarithm 30 for each sign. The
+   measurement matrix has rank 100 on all 100 cup coordinates, and
+   the two-graph functional agrees with the original invariant-basis
+   calculation. The earlier finite-prime certificate used a different
+   linear system. Both routes use the same geometric calibration and
+   recorded line sums. The review also reconstructs the determinant
+   at 5 from the elliptic Frobenius polynomial.
+
+From =notes/C1308= with SageMath 10.9 and its bundled NumPy, run
+
+#+begin_src sh
+set -o pipefail
+sage -python isogeny_trace_obstruction.py | cmp - isogeny_trace_obstruction.json
+sage -python isogeny_branch_norms.py | cmp - isogeny_branch_norms.json
+sage -python twist_fixed_lines.py | cmp - twist_fixed_lines.json
+sage -python isogeny_obstruction_review.py | cmp - isogeny_obstruction_review.json
+sage -python rational_pair_exterior.py | cmp - rational_pair_exterior.json
+sha256sum -c isogeny_trace_obstruction.sha256
+sha256sum -c twist_fixed_lines.sha256
+sha256sum -c isogeny_obstruction_review.sha256
+sha256sum -c rational_pair_exterior.sha256
+#+end_src
+
+The [[file:isogeny_obstruction_review.json][review output]] records the finite checks and their
+[[file:isogeny_obstruction_review.sha256][manifest]] pins the raw inputs. The prime-7 check on 176c2 also
+reproduces its earlier certificate with the shared exterior calculation.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a22dbd-63c2-70f4-b526-3952eb89171a
+:ADDED: [2026-11-30 Mon 11:35]
+:END:
+
+The proof covers every smooth member of the marked pencil and every
+isogeny degree. The two local reductions impose complementary
+restrictions. The explicitly nonzero line settles the contribution of
+the entire construction. The exact rank of the full geometric summand
+and the existence of a second rational class require a different source
+of information.

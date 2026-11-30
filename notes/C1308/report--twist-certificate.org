@@ -60,25 +60,58 @@ inverse surface gives
 \[
   8(30v+21a+16b+4w)=8(660+546+176)\equiv30\pmod {37}.
 \]
-The cycle and correspondences extend at the tested primes. The
-[[file:report--marking-and-detector.org][relative degree calibration]] gives scale four at \(s=9\).
-The verifier checks smoothness of the marked cubics and compares the
-specialized incidences with the relative chord. The rational twist has
-no rational point of order two, by good reduction at 23 of odd order.
-Thus the constant two-torsion triangle discrepancies vanish as for the
-seed. The [[file:report--certificate-review.org][reviewed arithmetic diagonal]] applies with the same
-five-dimensional root representation. Both 7 and 37 are prime to 60 and
-120, and the pairing on degree two is nonsingular at both primes as
-checked in the detector calculation.
+** Geometric nonvanishing of the rational class at \(z=81\)
+:PROPERTIES:
+:ID: org:01a22dbe-1f42-7094-aa62-6b7243892a53
+:ADDED: [2026-11-30 Mon 11:36]
+:END:
 
-At the good prime 5, \(\det(1-F_5)=10044/125\equiv25\bmod37\)
-on the twisted fifth symmetric power with its Tate normalization.
-The nonzero local image at 31 therefore survives in rational global
-étale cohomology. The twist is geometrically isomorphic to the non-CM
-seed curve. The level-five argument in the review then excludes
-geometric algebraic equivalence to zero. The numerical second
-derivative of the symmetric-fifth \(L\)-function remains a separate
-observation.
+For the twist \(T=324\mathrm c2^{(-19)}\), the rational surface class
+from \(s=9\) has nonzero image in
+\(\operatorname{Griff}^3(T^5_{\overline{\mathbb Q}})_{\mathbb Q}\).
+Here are the geometric inputs connecting the preceding row to this
+claim. The marked Fano surface is smooth proper at 31 and the root
+curve has good reduction. Its incidence morphisms extend by the Néron
+property and agree with the specialized chord on a nonempty open.
+Proper pushforward and the degree-one and signed permutation
+projectors commute with specialization. The degree of the two
+disjoint-edge divisors thus remains 16, giving scale four for the
+geometric fourfold pairing. See the
+[[file:report--marking-and-detector.org][relative degree calculation]] and the [[file:../C1307/report--frobenius-intersection.org][original diagonal proof]].
+
+At 31 the Frobenius endomorphism has distinct eigenvalues 1 and 31
+modulo 37. The latter has order four. The finite-field arithmetic
+classes lifting the two directions have the normalizations in the
+diagonal proof since \(H^1(\mathbf F_{31},\mathbf F_{37}(1))=0\).
+The triangle discrepancies are constant rational 2-torsion, since
+reversing a triangle negates its sum. They vanish in the order-37
+elliptic group. Changing the base line leaves the alternating cup
+unchanged. The Albanese cup inclusion in degree two has index two,
+so its basis applies at 37 by good reduction. In the lifted diagonal
+the central marking projector removes the trivial and five-dimensional
+\(W\) summands on the right. Its possible arithmetic ambiguity then
+has right degree two without \(W\) and left degree one consisting
+only of copies of \(W\). It has no simultaneous marking invariants:
+averaging over 60 is exact modulo 37. The graph evaluation therefore
+measures the actual arithmetic class. In the twisted symmetric fifth,
+only index 2 survives the local Frobenius action. The elliptic Kummer
+map detects the computed log 30, giving \((12,14)\).
+
+The projectors have denominators prime to 37. They retain only
+geometric degree five and put the global integral arithmetic class
+in \(H^1(\mathbb Q,M)\), \(M=\operatorname{Sym}^5T_{37}(T)(-2)\).
+At 5, \(\det(1-F_5\mid M)=10044/125\equiv25\bmod37\). Hence
+\((M\otimes\mathbb Q_{37}/\mathbb Z_{37})^{G_{\mathbb Q}}=0\)
+and the integral class injects into rational global cohomology. An
+algebraic equivalence over the algebraic closure descends to a finite
+extension and expresses the cycle by correspondences from curve-point
+differences. Their maps from level-one cohomology into the irreducible
+non-CM symmetric fifth of level five vanish. By comparison and
+functoriality the projected rational étale classes vanish on that
+extension. Corestriction contradicts the rational nonvanishing just
+proved. The [[file:report--isogeny-obstruction-review.org][referee report]] records the independent mathematical read
+and the second graph calculation. The central derivative is a separate
+numerical result.
 
 * Infinitely many rational elliptic curves over each of a set of quadratic fields
 :PROPERTIES:
@@ -156,9 +189,8 @@ The two rational candidates on 176c2 have graph values
 The nonzero entry has order seven. In particular the second candidate
 is already nonzero in the geometric Griffiths group: 176c2 is non-CM,
 has trace \(-3\) at 5 and hence has \(\det(1-F_5)\equiv1\bmod7\)
-on the twisted fifth symmetric power. For two independent rational
-classes on this named curve it suffices now to detect the first
-candidate modulo seven at a second prime.
+on the twisted fifth symmetric power. The [[file:report--rational-pair-97.org][calculation at 97]]
+provides the complementary row and proves independence.
 
 Indeed \(u=7,\ z=-11,\ w=729/z\) give \(s=\pm9\) and \(\pm3\)
 respectively over \(\mathbf F_{23}\). Both signs on the first source
@@ -220,5 +252,6 @@ is open. The computation at 31 settles its global nonvanishing.
 Opposite markings have different raw logs but identical projected
 points in all four tested prime/parameter pairs. This equality makes
 the local half-trace argument available without assuming a generic
-marking comparison. The second independent class defined over
-\(\mathbb Q\) on a single named fifth power remains open.
+marking comparison. The 176c2 example gives two independent rational
+classes. On the minus-nineteen twist the pencil contributes precisely
+one line, by the [[file:report--isogeny-trace-obstruction.org][all-degree argument]].

@@ -17,8 +17,8 @@ isogeny-class representatives supply at most the one known candidate by rational
 trace. For the first certificate, at \(p=23,\ell=7\) the 300 fixed-line
 equations only have rank two on the three arithmetic cup coordinates.
 The projected graph is still determined. Three conjugacy classes suffice to
-evaluate it. The arithmetic interpretation relies on the C1307 diagonal argument
-and its applicability on the new fibre.
+evaluate it. The [[file:report--rational-pair-97.org][specialization at 23]] justifies the arithmetic
+interpretation using the marked diagonal.
 
 * The two signs in the marking change
 :PROPERTIES:
@@ -108,8 +108,8 @@ that field, factor both parameter quartics again, and test the norm
 over the linear and cubic orbit in each case. All eight norms are
 nonsquares. Thus tracing single projected pencil cycles through these
 degree-two neighbours adds no rational class. This exhausts the stated
-direct and degree-two tests. Higher isogenies and other cycle sources
-are open. The [[file:source_orbits.json][orbit data]] give the square classes.
+direct and degree-two tests. The [[file:report--isogeny-trace-obstruction.org][all-degree proof]]
+now excludes higher isogeny traces as well. The [[file:source_orbits.json][orbit data]] give the square classes.
 
 * The scalar needed at 23
 :PROPERTIES:
@@ -168,8 +168,8 @@ at both coefficient primes. This uses C1307's characteristic-zero
 calibration and avoids a second calibration on the twist. Including the
 surface-minus-inverse factor gives \(2\cdot4=1\bmod 7\), so the displayed
 row at 23 already gives the normalized logarithm. The arithmetic
-diagonal and the interpretation of the weighted counts remain subject
-to the stated geometric review. See [[https://www.math.stonybrook.edu/~kamenova/homepage_files/Bosch_Raynaud_Neron_Model_tc.pdf][Bosch–Lütkebohmert–Raynaud, Néron Models, §1.2]].
+diagonal at the new primes is justified for
+[[file:report--rational-pair-97.org][23 modulo 7]] and [[file:report--twist-certificate.org][31 modulo 37]]. See [[https://www.math.stonybrook.edu/~kamenova/homepage_files/Bosch_Raynaud_Neron_Model_tc.pdf][Bosch–Lütkebohmert–Raynaud, Néron Models, §1.2]].
 
 * Mystery ledger
 :PROPERTIES:
@@ -187,10 +187,9 @@ a geometric evaluation of the second direction at 23 could allow two
 cycles to be distinguished there. Its existence as a linear functional
 does not show that a global cycle uses it.
 
-The next source question is which higher isogeny branch has a compatible
-elliptic twist. Apply the norm obstruction before constructing or counting
-its Fano lines. The one known source still needs its own nonzero local
-evaluation.
+The known source has a nonzero evaluation at 31. The all-degree
+obstruction leaves a different cycle construction as the open source
+question on this twist.
 
 * Replay
 :PROPERTIES:

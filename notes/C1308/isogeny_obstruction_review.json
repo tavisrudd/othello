@@ -1,0 +1,65 @@
+{
+  "order_37_lower_bound": {
+    "graph": {
+      "p": 31,
+      "rank_on_100_coordinates": 100,
+      "markings": [
+        {
+          "s": 9,
+          "root_log_mod_37": 30
+        },
+        {
+          "s": -9,
+          "root_log_mod_37": 30
+        }
+      ]
+    },
+    "determinant_at_5": "10044/125",
+    "residue_mod_37": 25
+  },
+  "singular_fibre_checks": {
+    "gradient_cone_dimension_at_t_infinity": 0,
+    "plane_at_t_over_3": "(1/27) * t * (t + 6) * (t^2 - 3*t - 9)",
+    "plane_discriminant": "(49) * (t^2 + 3/7*t + 9/7)^2"
+  },
+  "global_image_checks": {
+    "j": 6912,
+    "model_discriminant": 11664,
+    "prime_traces": {
+      "5": -3,
+      "7": -1
+    },
+    "ell_p_trace_discriminant": [
+      [
+        5,
+        7,
+        -1,
+        3
+      ],
+      [
+        7,
+        5,
+        -3,
+        3
+      ],
+      [
+        11,
+        7,
+        -1,
+        6
+      ],
+      [
+        13,
+        5,
+        -3,
+        2
+      ]
+    ]
+  },
+  "direct_traces_at_exit": [
+    718,
+    718,
+    718,
+    718
+  ]
+}

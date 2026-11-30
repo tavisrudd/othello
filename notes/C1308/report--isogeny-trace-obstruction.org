@@ -7,28 +7,44 @@
 :ADDED: [2026-11-30 Mon 11:16]
 :END:
 
-Let \(T\) be the minus-nineteen twist of 324c2. Among the smooth
-parameters of the marked cubic pencil, the only \(z=s^2\) that can
-contribute a nonzero rational trace to \(T^5\) by an elliptic isogeny
-is \(z=81\). Its [[file:report--twist-certificate.org][order-37 certificate]] gives a nonzero class.
-Consequently these traces span exactly one rational line in the
-symmetric-fifth geometric Griffiths group. A second rational class
-on this particular twist would require a source outside these traces.
-The full geometric rank and analytic order remain open.
+Let \(T:y^2=x^3-68229x+6852141\) be the minus-nineteen twist of
+324c2. For a smooth marked fibre let \(\alpha_s\) be its projected
+surface-minus-inverse cycle on the five root elliptic factors. Allow
+a tuple of elliptic isogenies to \(T\), one per factor. Over any finite
+field of definition \(D/\mathbb Q\) of the data, push the cycle to
+\(T^5\) and take the sum over embeddings of \(D\) into
+\(\overline{\mathbb Q}\). Let \(V\) be the rational span of the resulting
+classes in the symmetric-fifth summand of
+\(\operatorname{Griff}^3(T^5_{\overline{\mathbb Q}})_{\mathbb Q}\).
 
-The statement covers a single marked surface cycle at any algebraic
-parameter, pushed by the same elliptic isogeny on all five factors,
-then traced to \(\mathbb Q\). Rational linear combinations are allowed.
-Use the [[file:report--marking-and-detector.org][marking comparison]] to descend the projected class to
-\(K=\mathbb Q(z)\) modulo geometric algebraic equivalence. Over this
-field the root model \(B_z\) and quotient model \(C_z\) are joined
-by the pencil's rational 3-isogeny \(\phi\). The quotient cycle is
-the pushforward of the root cycle. Composing any isogeny out of the
-root with the dual of \(\phi\) gives a transport out of the quotient,
-up to multiplication by three. On the five degree-one factors this
-scales the class by a nonzero rational scalar, by additivity of the
-degree-one elliptic correspondence on each factor. Thus it suffices
-to treat \(C_z\).
+*Theorem.* Every generator of \(V\) from \(z=s^2\ne81\) vanishes.
+At \(z=81\) all generators are rational multiples of the class
+\(Z_{81}\) given by the marking \(s=9\) on the root model.
+In particular \(V=\mathbb Q Z_{81}\) and \(\dim V=1\).
+
+The all-degree obstruction below gives the containment
+\(V\subseteq\mathbb Q Z_{81}\). The reverse inclusion uses the
+rational marking \(s=9\) and the rational isomorphism \(B_{81}\simeq T\).
+The separate [[file:report--twist-certificate.org][geometric nonvanishing result]] gives \(Z_{81}\ne0\).
+Its integral étale Abel–Jacobi class has nonzero graph evaluation at
+31 modulo 37. At 5 the determinant of \(1-F_5\) on
+\(\operatorname{Sym}^5T_{37}(T)(-2)\) is a 37-adic unit, so the
+integral class survives in rational étale cohomology. Geometric
+algebraic equivalence would express it over a finite extension using
+curve-point differences. Their maps into the irreducible, level-five
+non-CM symmetric fifth vanish by Hodge level and comparison, and
+corestriction preserves rational nonvanishing. The full geometric
+rank and analytic order remain open.
+
+Over \(K=\mathbb Q(z)\) the elliptic root model \(B_z\) and the
+quotient model \(C_z\) are joined by the pencil's 3-isogeny \(\phi\).
+The quotient cycle is its fivefold pushforward. Precomposing a root
+transport with the dual of \(\phi\) gives a quotient transport whose
+composition with \(\phi\) on the root is the original transport
+multiplied by three. A multiplier \(n\) acts by \(n\) on the
+degree-one elliptic motive. The factorwise projectors therefore scale
+the class by the product of the five multipliers. It suffices to treat
+\(C_z\) with the same primitive transport in all five positions.
 
 For non-CM isogenous elliptic curves the geometric Hom group is free
 of rank one. A generator is a cyclic isogeny, since a noncyclic
@@ -39,10 +55,64 @@ Equivalently, work from \(T\) towards \(C_z\) by duality. Write
 \(H\subset T\) for the primitive cyclic kernel of order \(N\).
 The two models with the same elliptic invariant, \(T/H\) and \(C_z\),
 are isomorphic over \(K\) precisely when the twist relating them is
-a square. Otherwise conjugation in that quadratic extension negates
-the transport, and the fifth power changes sign. Transitivity of the
-trace then kills the class. Extending its field of definition further
-cannot change this conclusion. We test this necessary square condition.
+a square. If the twist is nonsquare, take an element \(\tau\in G_K\) inducing
+its nontrivial automorphism. The [[file:report--marking-and-detector.org][marking identity]] gives
+\(\tau\alpha_s=\alpha_s\) modulo geometric algebraic equivalence,
+including when \(\tau\) changes the sign of \(s\). The primitive
+transport \(u\) changes to \(-u\), and hence
+\[
+ \tau (u^{\times5})_*\alpha_s
+ =((-u)^{\times5})_*\alpha_s=-(u^{\times5})_*\alpha_s .
+\]
+The relative trace to \(K\) vanishes, and so does the trace to
+\(\mathbb Q\) by transitivity. This argument also applies when the
+marking and transport quadratic extensions coincide. The square test
+is necessary for a nonzero class.
+
+* The marking identity at every smooth parameter
+:PROPERTIES:
+:ID: org:01a22dbd-63ce-75d6-b736-47c254c582c3
+:ADDED: [2026-11-30 Mon 11:35]
+:END:
+
+On the projective parameter line put \(s=1+6/t\), \(z=s^2\).
+The root and quotient discriminants are respectively
+\(6^{12}z(z+27)^2(z-5)^6\) and \(6^{12}z^3(z+27)^2(z-5)^6\).
+All four possible bad parameters \(z=0,5,-27,\infty\) already have
+singular cubics. To see this, in the
+[[file:../C1307/report--elliptic-factor.org][marked coordinates]] put
+\[
+ P_t(a,b)=t(a^3+a^2b-2ab^2-b^3)-3ab(a+b).
+\]
+On \(y=w=0\) the cubic, up to a scalar, is \(P_t+(3a-tb)x^2\)
+and its derivatives in \(y,w\) vanish. For \(z=\infty,0,5\) the
+parameters satisfy \(t(t+6)(t^2-3t-9)=0\). This polynomial is
+\(27P_t(t/3,1)\). Set \(a=t/3,\ b=1\) and choose
+\(x^2=-\partial_aP_t(a,1)/3\). Euler's identity for the homogeneous
+cubic \(P_t\) gives the remaining derivative in \(b\), so this is a
+singular point. At \(z=-27\) one has \(7t^2+3t+9=0\), and the
+discriminant of \(P_t(a,1)\) in \(a\) is \((7t^2+3t+9)^2\).
+Its repeated root with \(b=1,x=y=w=0\) gives a singular point.
+
+At each smooth geometric parameter the Fano surface is smooth and
+proper over the local parameter ring and both elliptic schemes have
+good reduction. The fibre at \(t=\infty\), where \(z=1\), is smooth:
+the gradient of the coefficient of \(t\) in the marked equation
+vanishes only at the affine origin. Use the local coordinate \(1/t\) there. The generic incidence
+morphisms from the Fano surface to the elliptic scheme extend uniquely
+by the Néron mapping property. Base them at the common marked line. See
+[[https://www.math.stonybrook.edu/~kamenova/homepage_files/Bosch_Raynaud_Neron_Model_tc.pdf][Bosch–Lütkebohmert–Raynaud, Néron Models, §1.2]].
+The identities between based morphisms induced by the marking
+permutation then extend by separatedness, clearing denominators if an
+identity is written in rational Hom. The degree-one projectors, signed
+average and 3-isogeny also extend. Applying multilinearity on the
+special fibre gives the same determinant for the change of marking.
+Its two signs, from the root basis and simultaneous elliptic inversion,
+multiply to \(+1\). Restoring the base translations preserves geometric
+algebraic equivalence. Thus the projected class at every smooth
+parameter agrees with its conjugate at \(-s\); half their trace is
+a representative over \(K\). A pole of a particular chord chart
+introduces no additional parameter exception.
 
 * The prime 19 restricts the part of the degree coprime to 19
 :PROPERTIES:
@@ -57,7 +127,7 @@ of the twisted models, equivariantly on cyclic subgroups because a
 scalar sign preserves every subgroup. Quotienting the twist gives the
 twist of the quotient over the kernel field.
 
-Both untwisted curves have good ordinary reduction at 19, trace \(-4\)
+The two untwisted curves have good ordinary reduction at 19, trace \(-4\)
 and full rational 2-torsion on the closed fibre. Their respective
 elliptic invariants reduce to 5 and 15. The Frobenius \(\pi\) generates
 \(L=\mathbb Q(\sqrt{-15})\), the geometric endomorphism algebra of the
@@ -65,7 +135,11 @@ ordinary reduction. Since \(\pi\) fixes the 2-torsion, \(\pi+3\)
 factors through \([2]\). The endomorphism \(\theta=(\pi+3)/2\)
 satisfies \(\theta^2-\theta+4=0\), of discriminant \(-15\).
 Thus both geometric endomorphism rings are the full ring of integers
-\(\mathcal O_L\).
+\(\mathcal O_L\). The untwisted curves also have good ordinary reduction
+at 5 with trace \(-3\), giving Frobenius field \(\mathbb Q(\sqrt{-11})\).
+A characteristic-zero CM field would embed in both ordinary
+endomorphism algebras. This proves the non-CM assertion for the curves
+and their quadratic twists.
 
 First suppose \(19\nmid N\). Fix a place above 19. The kernel of
 the isogeny on \(E\) is defined over an unramified extension by good
@@ -88,7 +162,8 @@ ramified quadratic twist of a good curve. On the other hand
 \]
 The residue \(-27\) would give \(J=0\). Thus \(C_z\) has good
 reduction unless \(z\equiv5\). A ramified quadratic twist of a good
-curve at 19 has nontrivial inertia on any auxiliary odd Tate module.
+curve at 19 has nontrivial inertia on each Tate module of odd prime
+index different from 19.
 Square compatibility forces \(z\equiv5\) and hence \(J=15\).
 This conclusion holds for every Galois conjugate if the twist is a
 square in the parameter field.
@@ -105,17 +180,38 @@ through \([\ell]\). There are at most two eigenlines, and at most one
 at 3. All conjugates specialize into this same set. Reduction is
 injective on the prime-to-19 torsion at the fixed place.
 
-The certified Sage computation on 324c2 gives possible nonsurjective
-primes exactly 2 and 3. For every \(\ell\ge5\) the global orbit has
-\(\ell+1\) lines. At 2 the irreducible division cubic gives an orbit
-of three. At 3 the division polynomial has a linear and an irreducible
-cubic factor, so only the unique rational 3-kernel can survive. This
-kernel cannot be extended to a stable cyclic subgroup of order nine:
-the action of \(\theta\) on it would give a root of \(x^2-x+4\)
-modulo nine, and none exists. For \(19\nmid N\) this leaves only
-degree one and the rational 3-isogeny. The bound on exceptional
-primes is the unconditional one used in
-[[https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/gal_reps.html#sage.schemes.elliptic_curves.gal_reps.GaloisRepresentation.non_surjective][Sage's non_surjective algorithm]].
+The global orbit of each order-\(\ell\) line has more than two
+members for every \(\ell\ge5\) prime to 19. Moreover the mod-19
+image is \(\mathrm{GL}_2(\mathbf F_{19})\). There is a short check
+of these two inputs on the 3-isogenous curve \(E':y^2=x^3-9x+9\).
+Its invariant is \(6912=2^8 3^3\), with \(6912-1728=72^2\).
+Thus the list of auxiliary primes in
+[[https://pi.math.cornell.edu/~zywina/papers/EffectiveModl.pdf][Zywina, §1.1 and Theorem 1.2]] is empty. The binary system has no
+columns. Use the good-reduction version in Remark 1.4(i). The model
+discriminant is \(2^4 3^6\), minimal at 3 since its valuation is below
+12. The first eligible primes are 5 and 7, of traces \(-3,-1\). At 7 the right-hand side
+is 1 since \(-1\) is a nonsquare. The system is inconsistent there,
+neither trace has a prime divisor above 13, and none of the four
+exceptional pairs in the theorem has positive invariant. It follows
+that the mod-\(\ell\) image is full for every \(\ell>13\).
+
+For \(\ell=5,7,11,13\) use Frobenius at \(p=7,5,7,5\), respectively.
+The four discriminants \(a_p^2-4p\) are \(3,3,6,2\) modulo \(\ell\),
+all nonsquares, and the traces are nonzero. There is no fixed line.
+The squared Frobenius has eigenvalue discriminant
+\(a_p^2(a_p^2-4p)\), also a nonsquare, so no line has orbit size two.
+These computations use only two point counts. The rational 3-isogeny
+transfers all the required residual representations for \(\ell\ne3\).
+The [[file:isogeny_trace_obstruction.py][original verifier]] separately computes the full possible exceptional
+list \(\{2,3\}\) with the unconditional Sage conductor bound.
+
+At 2 the irreducible division cubic gives an orbit of three. At 3
+the division polynomial has a linear and an irreducible cubic factor,
+so only the unique rational 3-kernel can survive. It cannot extend
+to a stable cyclic subgroup of order nine. The action of \(\theta\)
+would supply a root of \(x^2-x+4\) modulo nine, and none exists.
+For \(19\nmid N\) this leaves only degree one and the rational
+3-isogeny.
 
 * Mixed degrees reduce to powers of 19 on two rational curves
 :PROPERTIES:
@@ -141,14 +237,21 @@ that projective group is the whole group. The lifting lemma for 19
 now gives the assertion. See
 [[https://www.math.mcgill.ca/darmon/courses/18-19/gs/serre-mcgill.pdf][Serre, Abelian l-adic representations and elliptic curves, IV, pp. IV-23–IV-24, Lemmas 2–3]].
 
-In particular one can fix any chosen \(m\)-part and move the
-\(19^a\)-part of a conjugate kernel to the connected ordinary subgroup
-at the chosen place. This uses transitivity on primitive lines modulo
-\(19^a\). The connected part of the ordinary \(19^a\)-torsion is
-defined over the local ring, has cyclic generic fibre and reduces to
-the kernel of relative Frobenius to the power \(a\). Quotienting first
-by the \(m\)-part carries this connected subgroup isomorphically onto
-the connected subgroup of the quotient. The resulting local model is
+Fix the place above 19 once. First choose any Galois conjugate of
+the proposed pair consisting of the kernel and its parameter. Let
+\(H_m\) be its prime-to-19 kernel component. Choose a finite
+unramified field \(F/\mathbb Q_{19}\) over which \(H_m\) is defined.
+Now act by \(G_{\mathbb Q(E[m])}\). This fixes \(H_m\) pointwise
+and, by transitivity on primitive lines modulo \(19^a\), can move the
+other component to the generic fibre of the connected subgroup of
+the ordinary \(19^a\)-torsion. Move the parameter by the same
+automorphism; the assumed square relation persists. The subgroup
+scheme is defined over the integers of \(F\), has cyclic generic
+fibre, and reduces to the kernel of the \(a\)-fold relative Frobenius.
+The quotient is defined over \(F\) even when individual generators
+require ramification. Quotienting first by \(H_m\) carries this
+connected subgroup isomorphically to the one on the quotient.
+The resulting local model is
 good over an unramified extension, so the preceding argument again
 forces \(z\equiv5\). Its closed fibre is a Frobenius twist of the
 quotient by the \(m\)-part. Frobenius twist preserves the geometric
@@ -165,8 +268,8 @@ out of one of the two rational representatives.
 :END:
 
 At 359 both rational curves have trace zero, hence their Frobenius
-over \(k=\mathbf F_{359^2}\) is the scalar \([-359]\). Their quadratic
-twists have the same property. Every cyclic 19-power subgroup in the
+over \(k=\mathbf F_{359^2}\) is the scalar \([-359]\). Their minus-nineteen twists have the same
+property after reduction and base change to \(k\). Every cyclic 19-power subgroup in the
 closed fibre is defined over \(k\). The following counts use
 \(v^2-v+7=0\) and \(J_*=313+73v\).
 
@@ -176,7 +279,12 @@ closed fibre is defined over \(k\). The following counts use
 | 6912                      |        91 |                                                 2 |                  1 |
 
 For any \(a\ge1\), take \(a-1\) steps returning to the starting
-invariant and then take the exit to \(J_*\). At each step at most
+invariant and then take the exit to \(J_*\). Every intermediate
+quotient inherits the scalar Frobenius \([-359]\). A return to the
+same invariant therefore gives the starting model up to isomorphism
+over \(k\): the invariant is different from 0 and 1728, and the
+nontrivial quadratic twist over \(k\) would have trace \(+718\).
+The returning and exit kernel counts apply again. At each step at most
 one kernel reverses the previous step, so two distinct returning
 kernels suffice. The exit changes the invariant and cannot reverse
 a returning step. A nonbacktracking chain of prime-degree isogenies
@@ -200,8 +308,10 @@ All four pencil curves instead have trace \(+718\). For each one the
 certificate gives a point with \([360]P\ne0\), which also directly
 distinguishes it from a curve with Frobenius \([-359]\). Since the
 quartic splits simply, every characteristic-zero choice of parameter
-on this branch lies locally in the same unramified field by Hensel's
-lemma. Thus the mismatch persists for every choice. This excludes the
+on this branch lies in the unramified quadratic extension
+of \(\mathbb Q_{359}\) under the chosen embedding, by Hensel's lemma.
+Any isomorphism over its parameter field would persist after this
+local base change. Thus the mismatch persists for every choice. This excludes the
 whole tower, independently of the unknown cycle evaluations there.
 
 The degree-one tests on the two remaining rational representatives
@@ -274,10 +384,9 @@ nonbacktracking construction above.
 :ADDED: [2026-11-30 Mon 11:16]
 :END:
 
-The one surviving pencil source and the failure of every higher
-isogeny trace are accounted for. Allowing a different elliptic isogeny on each of the five factors
-gives the same span because each of the five maps is a multiple of
-the same primitive one. The second rational class suggested
+The [[file:report--isogeny-obstruction-review.org][three referee reads]] cover the smooth-parameter quantifier, mixed
+degrees and the complete 19-power tower. The only surviving source is
+the one at \(z=81\). The second rational class suggested
 by the numerical central order two on this twist remains open. The
 next mathematical question is which independent cycle construction
 could supply it. The two rational cycles and density-one result on
