@@ -246,9 +246,9 @@ the two representatives cancel the constant. The ambient node set has
 25,122,816 elements. Since 349 is one modulo twelve, there are 29
 supersingular geometric \(j\)-values, all with automorphism group
 \(\{\pm1\}\), and \(\psi(2^8 47^2)=866{,}304\) cyclic subgroups per
-value. A calculation using nodes still has to isolate the two
-characters of the optimal quotient integrally at seven and evaluate
-their functions. This is the remaining map in the local test.
+value. The [[file:report--toric-character-at-349.org][quotient character calculation]] proves saturation at seven and
+reduces the search to 32,016 dimensions per embedding. Isolating the
+exact pair and evaluating its node functions remain open.
 
 * The complex computation and replay
 :PROPERTIES:

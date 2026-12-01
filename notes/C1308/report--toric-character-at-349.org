@@ -1,0 +1,230 @@
+#+title: The Heegner edge at 349 on the modular quotient torus
+#+date: 2026-12-01
+
+* The residue that would advance the mirror descent
+:PROPERTIES:
+:ID: org:01a232e6-9ee3-706d-a058-85d5eecbd46d
+:ADDED: [2026-12-01 Tue 11:38]
+:END:
+
+Let \(g\) be the primitive weight-two newform of level
+\(349M\), where \(M=2^8 47^2=565504\), and let \(A_g\) be its optimal
+abelian surface quotient. Write \(D=P_+-P_-\) for the [[file:report--heegner-point.org][marked horizontal
+CM edge]]. Its trace from \(k=\mathbb F_{349^6}\) represents the reduction
+of the specified Heegner point. The pullback of the two target torus
+characters is saturated at seven. We can recover the target lattice
+at seven by intersecting the integral node lattice with the exact
+rational Hecke eigenspace. The search for that eigenspace now has
+32,016 dimensions per coefficient embedding. The further evaluation
+of its node functions on the edge remains open.
+
+Forgetting the tame subgroup gives a control with a known answer.
+Eight of the eleven conjugate supersingular node pairs of \(J_0(349)\)
+detect the traced edge modulo seven. The two tame Atkin–Lehner signs
+of \(g\) each cancel that lower-level calculation. It supplies no
+residue for \(A_g\).
+
+A nonzero residue on \(A_g\) at 349 would certify that the Heegner
+point and its real-multiplication translate generate the free
+Mordell–Weil lattice locally at seven. If the same point localizes
+to zero at seven, it supplies the strict elliptic directions and
+detects the original ramified-line ideal. The [[file:report--fixed-tate-witness.org][conductor-20 marked
+witness]] still requires the marked lift. The symmetric-fifth rank
+remains open.
+
+* Which divisor is principal
+:PROPERTIES:
+:ID: org:01a232e6-9ee3-706d-a058-85d4ce38df97
+:ADDED: [2026-12-01 Tue 11:38]
+:END:
+
+Put \(q=349\). On either normalization component \(C=X_0(M)\), the
+index is 866,304, there are 1,152 cusps and no elliptic points.
+The genus formula gives 71,617. There are 29 supersingular geometric
+\(j\)-values, all with automorphisms \(\{\pm1\}\). Each has a model
+over \(\mathbb F_{q^2}\) with scalar square-field Frobenius, so every
+cyclic tame marking is rational there. This gives at least 25,122,816
+points of \(C(\mathbb F_{q^2})\) and an \(\mathbb F_q\)-gonality bound
+of \(\lceil25,122,816/(q^2+1)\rceil=207\). The difference of the two
+distinct edge vertices cannot be principal even geometrically, by
+positive genus. The traced difference cannot be principal either.
+Its poles would have total degree six, and a function for this rational
+divisor would descend to \(\mathbb F_q\) by Hilbert 90. The gonality
+bound excludes it.
+
+Instead let \(v=\sum n_s[s]\) be the pullback of a character of the
+target torus. It extends to the entire identity component of the
+modular Jacobian because the target has totally toric reduction.
+The generalized Jacobian extension sends a graph cycle to the signed
+branch divisors on the normalization. A character extending to the
+generalized Jacobian splits its pushout by \(\mathbb G_m\), so on the
+chosen component \(\sum n_s[s]=\operatorname{div}(u_v)\), up to orientation.
+Both CM vertices are on the connected 349-component, disjoint from
+the nodes. The Abel map evaluates the character at their difference
+as \(u_v(P_+)/u_v(P_-)\), up to inversion. The constant in the function
+cancels. This switches the principality requirement to a divisor that
+the quotient guarantees is principal. See [[https://doi.org/10.1007/978-3-319-27371-6_5][Lütkebohmert, Proposition 5.2.3]].
+
+Here is the saturation argument. The optimal map \(J\to A_g\) has connected
+generic kernel, so it surjects on geometric seven-torsion. For
+semistable \(J\), the image of \(\tau-1\) for inertia lies in the
+toric seven-torsion. On the target, after unramified splitting and the
+[[file:report--heegner-point.org][prime-to-seven isogeny]], there are two Tate factors with
+period valuations 1 and 3. An inertia element with tame character one
+modulo seven maps onto both toric directions under \(\tau-1\).
+It follows that \(T_J[7]\to T_{A_g}[7]\) is surjective and its
+character pullback is injective modulo seven. By multiplicity one
+at the exact new level and the graph character description of the
+349-new part, the rational \(g\)-space has dimension two. Its
+integral intersection with the degree-zero node lattice contains the
+actual pullback with index prime to seven. Thus for a basis of the
+intersection one may principalize a prime-to-seven multiple of
+each node divisor and use the resulting ratios. Multiplication by
+such an integer preserves the nonvanishing test. Congruent newforms
+can enlarge the simultaneous eigenspace computed solely modulo seven.
+See [[https://grothendiecksga.com/read/sga7/en/9-2.html][SGA 7, Exposé IX, §2]] and [[https://math.berkeley.edu/~ribet/Articles/toulousela.pdf][Ribet on semistable torsion and modular Jacobians]].
+
+* An exact finite-field control
+:PROPERTIES:
+:ID: org:01a232e6-9ee3-706d-a058-85d3381c758a
+:ADDED: [2026-12-01 Tue 11:38]
+:END:
+
+On the component of \(X_0(349)\) obtained by forgetting the tame
+subgroup, the traced marking has divisor function \(f=H_+/H_-\).
+Here \(H_+,H_-\) are the [[file:fricke_seed_heegner_residue.json][two sextics on the branch with square root 135]].
+For a conjugate pair of nodes \((s,s^q)\), the node character has value
+\(z=f(s)/f(s^q)\). It lies in the norm-one group of order 350, where
+the seventh-power test is \(z^{50}=1\). Seven nodes are rational and
+eleven pairs are quadratic. For example, with \(t^2=2\) and \(s=72t\),
+the computed values are
+\[
+ z=208+66t,\qquad z^{50}=293+104t\ne1.
+\]
+As an independent evaluation on the sextic field take the actual adjacent
+\(j\)-values \(a,b\) from the [[file:fricke_seed_heegner_chains.json][horizontal chain]]. The checker forms
+\[
+ u=\frac{(s-a)(s^q-b)}{(s-b)(s^q-a)},\qquad
+ m=\sum_{i=0}^5(-q)^i,\qquad u^m=z .
+\]
+The sign in \(-q\) accounts for the swap of node branches. Since
+\(m\equiv6\bmod7\) and \(50m=-(q^6-1)/7\), evaluation before and
+after tracing gives the same nonvanishing decision on every pair.
+
+After either \(W_{256}\) or \(W_{2209}\), forgetting the tame subgroup
+gives the corresponding horizontal-chain endpoint. The checker verifies
+that each endpoint has the original sextic as minimal polynomial, on
+both genus orbits. Thus both operations preserve each traced divisor
+on the lower curve. Applying \(1-W_{256}\) or \(1-W_{2209}\) kills that
+pushforward identically. The target has sign minus at both places
+by its [[file:report--quadratic-elliptic-selmer.org][weight-two local root numbers]] and the even conductor exponents
+of the unramified twists. See the [[file:fricke_seed_toric_edge.json][complete finite-field certificate]].
+
+* Keeping the markings and reducing the Hecke search
+:PROPERTIES:
+:ID: org:01a232e6-9ee3-706d-a058-85d21ed5d2d1
+:ADDED: [2026-12-01 Tue 11:38]
+:END:
+
+Center the square-level isogeny at its midpoint. At a fixed midpoint
+elliptic curve, a cyclic \(p^{2a}\)-isogeny amounts to an ordered pair
+of transverse cyclic \(p^a\)-lines. The dual of the incoming half and
+the outgoing half give the two lines. Reversing this construction
+recovers the whole isogeny. Thus the 29 supersingular midpoints carry
+384 ordered dyadic pairs at modulus 16 and 2,256 ordered pairs at 47.
+Each tame Atkin–Lehner involution swaps its own pair. A change of basis
+of midpoint torsion simply relabels the lines. This is the split
+Cartan model. See [[https://archive.numdam.org/articles/10.5802/aif.2781/][Bilu–Parent–Rebolledo, §2]].
+
+Arithmetic Frobenius \(F\) preserves the two normalization components
+and acts by minus one on the target characters. There are seven
+rational supersingular midpoints. At each, \(F^2=-349\) on tame
+torsion for a model over \(\mathbb F_q\). Its matrix modulo two is
+nonscalar, since the curve has 350 rational points and cannot have
+full rational two-torsion. At 47 it has two distinct eigenlines.
+In both cases a cyclic basis gives the companion matrix for
+\(X^2+349\). Among the eight actions generated by the two swaps
+and \(F\), the nonidentity actions with fixed markings are
+\(FW_{256}\) and \(FW_{256}W_{2209}\), with 224 and 5,152 fixed markings.
+The signed average gives dimension 3,139,736 for the simultaneous
+three-minus space. Its vectors automatically have degree zero.
+
+Two further restrictions retain the exact \(g\)-packet.
+
+1. At two, forgetting either terminal isogeny must have zero pushforward
+   on \(g\), since its conductor exponent is eight. With a midpoint
+   fixed, each transverse ordered pair of lines modulo eight has a
+   two-by-two array of lifts modulo sixteen. The two pushforwards sum
+   its rows and columns. Their joint kernel has rank one, generated
+   by the product of the two differences. The swap has negative sign,
+   leaving one coordinate for each unordered transverse pair modulo
+   eight. There are \(12\cdot8/2=48\) such coordinates per midpoint.
+
+2. At 47, the two [[file:fricke_seed_heegner_phases.json][known local types]] are the depth-zero cuspidals
+   given by the order-twelve characters with exponents 5 and 1, up to
+   inversion. In the split Cartan model, each finite cuspidal of
+   \(G=\mathrm{PGL}_2(\mathbb F_{47})\) has a unique vector fixed by the
+   diagonal torus: its dimension is 46 and its character vanishes on
+   regular split classes. The average over the torus is one. Its
+   inflated vector at the midpoint is fixed by the conjugate of
+   \(K_0(47^2)\), so local newvector uniqueness identifies the required
+   line. Changing a midpoint basis conjugates the group action and
+   leaves the central projector unchanged. The character formula and
+   local type construction are in [[https://arxiv.org/pdf/2008.06870][Joshi–Spallone, §5]] and [[https://arxiv.org/abs/1008.2796][Loeffler–Weinstein]];
+   see also [[https://doi.org/10.1007/BF01428197][Casselman's newvector theorem]].
+
+The [[file:fricke_seed_toric_type.json][two explicit type projectors]] operate on ordered pairs of
+distinct lines. Their matrix coefficients lie in
+\(\tfrac{1}{2256}\mathbb Z[\sqrt3]\).
+A base column has 51 diagonal-torus orbits. The checker forms it from
+the finite character, verifies the square of each projector and their
+zero product, checks antisymmetry under reversal, and obtains rank 46
+from the diagonal. All denominators are units at seven. Frobenius has
+trace zero on each type over a rational midpoint because its class
+at 47 is regular split. It exchanges the summands at conjugate
+midpoints. The minus-Frobenius dimension for one coefficient embedding
+is consequently \(29\cdot48\cdot46/2=32,016\). The two conjugate
+types together give dimension 64,032 over the rationals. These are
+dimensions of spaces containing the target. They precede isolation
+of the global rank-two character lattice.
+
+* Remaining computation and replay
+:PROPERTIES:
+:ID: org:01a232e6-9ee3-706d-a058-85d11ae07979
+:ADDED: [2026-12-01 Tue 11:38]
+:END:
+
+The next calculation is an away-from-level Brandt operator on the
+29 midpoint curves, transporting their 16- and 47-torsion along each
+isogeny and applying the explicit local projections. The exact dyadic
+type may reduce this further. Match the known Hecke coefficients, certify
+the dimension in characteristic zero, and take the primitive integral
+intersection of the conjugate pair. For reconstructed node functions
+check their divisors exactly on \(X_0(M)\) and evaluate the two CM
+vertices. A nontrivial seventh-power symbol for one target character
+suffices for nonvanishing. Vanishing requires a basis at seven.
+
+A second way to principalize the CM input is available if a short
+Hecke separator is found. At 349, the lower-level Jacobian has good
+reduction, whereas the residual target contains a nontrivial inertia
+transvection by the Tate calculation. Its absolutely irreducible
+two-dimensional coefficient constituent cannot occur among the lower
+residual Hecke systems. Indeed an equality of good-prime traces
+would identify their semisimplifications by Chebotarev. The finite
+away-Hecke algebra on the lower Jacobian and the target consequently
+has distinct residual maximal ideals at seven. Chinese remaindering
+supplies an integral Hecke element acting as one on the target modulo
+its maximal ideal and nilpotently on the full lower module modulo
+seven. The lower characteristic polynomial of that element reduces
+to a power of the variable. Applying the polynomial to the element
+annihilates the lower Jacobian and preserves a unit action on the
+target. This proves existence of a principalized Hecke translate.
+A small explicit operator or its divisor function has yet to be found.
+
+From this directory run the following with SageMath 10.9.
+
+#+begin_src sh
+sage -python fricke_seed_toric_edge.py --check
+sage -python fricke_seed_toric_type.py --check
+sha256sum -c fricke_seed_toric_edge.sha256
+#+end_src

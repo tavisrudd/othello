@@ -1,0 +1,204 @@
+{
+  "F349_gonality_lower_bound": 207,
+  "dimension_after_47_type_per_embedding": 32016,
+  "dimension_after_both_47_types_over_Q": 64032,
+  "full_level_marked_nodes": 25122816,
+  "inputs_sha256": {
+    "heegner_chains": "7bbcaedeeea4d4ce231516a4198d793fa5c725050c647260afa6d333b453a551",
+    "heegner_residue": "696f981cea3731dcfc1b7e87115260109d99718016282f48d7e9bfcf3e610470"
+  },
+  "new_dyadic_dimension_with_negative_sign": 48,
+  "nontrivial_pair_count": 8,
+  "normalization_genus": 71617,
+  "quadratic_field_basis": "1,t with t^2=2 over F349; s is the lexicographically smaller branch",
+  "quadratic_pairs": [
+    {
+      "s": [
+        0,
+        72
+      ],
+      "z": [
+        208,
+        66
+      ],
+      "z_to_50": [
+        293,
+        104
+      ]
+    },
+    {
+      "s": [
+        5,
+        19
+      ],
+      "z": [
+        277,
+        217
+      ],
+      "z_to_50": [
+        1,
+        0
+      ]
+    },
+    {
+      "s": [
+        73,
+        51
+      ],
+      "z": [
+        172,
+        270
+      ],
+      "z_to_50": [
+        241,
+        90
+      ]
+    },
+    {
+      "s": [
+        112,
+        44
+      ],
+      "z": [
+        191,
+        21
+      ],
+      "z_to_50": [
+        1,
+        0
+      ]
+    },
+    {
+      "s": [
+        179,
+        76
+      ],
+      "z": [
+        288,
+        302
+      ],
+      "z_to_50": [
+        338,
+        131
+      ]
+    },
+    {
+      "s": [
+        188,
+        74
+      ],
+      "z": [
+        5,
+        19
+      ],
+      "z_to_50": [
+        293,
+        104
+      ]
+    },
+    {
+      "s": [
+        256,
+        81
+      ],
+      "z": [
+        191,
+        328
+      ],
+      "z_to_50": [
+        1,
+        0
+      ]
+    },
+    {
+      "s": [
+        292,
+        138
+      ],
+      "z": [
+        3,
+        347
+      ],
+      "z_to_50": [
+        293,
+        104
+      ]
+    },
+    {
+      "s": [
+        298,
+        24
+      ],
+      "z": [
+        338,
+        218
+      ],
+      "z_to_50": [
+        338,
+        218
+      ]
+    },
+    {
+      "s": [
+        298,
+        44
+      ],
+      "z": [
+        261,
+        143
+      ],
+      "z_to_50": [
+        338,
+        218
+      ]
+    },
+    {
+      "s": [
+        316,
+        59
+      ],
+      "z": [
+        88,
+        206
+      ],
+      "z_to_50": [
+        338,
+        218
+      ]
+    }
+  ],
+  "quotient_tested": "J0(349), by forgetting the entire tame cyclic subgroup",
+  "rational_nodes": [
+    36,
+    38,
+    110,
+    115,
+    231,
+    289,
+    322
+  ],
+  "split_Cartan_midpoints": {
+    "at_2": {
+      "fixed_by_F": 0,
+      "fixed_by_F_swap": 16,
+      "ordered_transverse": 384
+    },
+    "at_47": {
+      "fixed_by_F": 2,
+      "fixed_by_F_swap": 46,
+      "ordered_transverse": 2256
+    },
+    "dimension_with_three_negative_signs": 3139736,
+    "fixed_counts_bit_order_W256_W2209_F": [
+      25122816,
+      0,
+      0,
+      0,
+      0,
+      224,
+      0,
+      5152
+    ]
+  },
+  "trace_exponent_mod_7": 6
+}
