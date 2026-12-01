@@ -29,8 +29,8 @@
 For the elliptic curve 176c2 the symmetric fifth has seven-adic Selmer
 dimension two, with an integral basis supplied by two rational Fano
 cycles. A [[file:report--joint-frobenius-and-period.org][working proof of central vanishing]] now gives analytic order
-two at \(s=3\). The new cohomology and reciprocity argument is recorded
-for independent review.
+two at \(s=3\). A [[file:report--analytic-rank-referee.org][cold referee review]] recommends major revision. The main outstanding
+check is the localized unitary cohomology comparison.
 
 - The [[file:report--rational-pair-97.org][cycle constructions]] prove independence. The [[file:report--unconditional-selmer-basis.org][basis theorem]] uses
   seven-adic descent and a certified octic Hecke value to prove spanning.

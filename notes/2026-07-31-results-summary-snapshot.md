@@ -1253,8 +1253,9 @@ last possible ideal-class obstruction without GRH. The symmetric-fifth
 L-function has analytic order two at \(s=3\) in a new working proof.
 A nonzero 29-adic Fano class forces central vanishing over a biquadratic
 field, and three nonzero quadratic twist factors transfer it to the
-rationals. The new cohomology and reciprocity argument is awaiting
-independent review. [Selmer basis and certificate](C1308/report--unconditional-selmer-basis.org) · [Analytic argument](C1308/report--joint-frobenius-and-period.org)
+rationals. A cold review found no fatal error and recommends major revision,
+particularly specialist verification of the localized cohomology comparison.
+[Referee assessment](C1308/report--analytic-rank-referee.org). [Selmer basis and certificate](C1308/report--unconditional-selmer-basis.org) · [Analytic argument](C1308/report--joint-frobenius-and-period.org)
 
 This began as quarantined research built after the fifth paper was frozen, and
 it now has several manuscript outputs of its own. The **one-stabilization epilogue** proves

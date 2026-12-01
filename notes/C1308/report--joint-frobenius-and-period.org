@@ -13,8 +13,8 @@ Let \(E:y^2=x^3-x^2-77x+289\). The working result for this curve is
    =\dim_{\mathbb Q_7}H^1_f(\mathbb Q,\operatorname{Sym}^5V_7(E)(-2))=2.
 \]
 The two rational Fano cycles give an [[file:report--unconditional-selmer-basis.org][integral seven-adic basis]].
-The new assertion here is the analytic equality. It is a research-note
-proof awaiting independent review.
+The new assertion here is the analytic equality. A [[file:report--analytic-rank-referee.org][cold referee review]] found no fatal error and recommends major revision.
+Specialist verification of the localized cohomology comparison remains open.
 
 1. A [[file:report--order-two-at-29.org][nonzero 29-adic Fano class]] survives restriction to
    \(F=\mathbb Q(\sqrt3,\sqrt{-11})\).

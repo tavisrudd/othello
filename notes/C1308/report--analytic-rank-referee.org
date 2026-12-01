@@ -1,0 +1,64 @@
+#+title: Cold referee assessment of the analytic rank on 176c2
+#+date: 2026-11-30
+
+* Recommendation and scope
+:PROPERTIES:
+:ID: org:01a22f37-a9b9-75d1-9753-ce041877959c
+:ADDED: [2026-11-30 Mon 18:28]
+:END:
+
+Major revision and a specialist check of the localized Shimura cohomology.
+The cold reviewer found no counterexample to the working proof of exact
+order two. The review checked the main new deductions and selected
+primary-source statements. It did not independently replay the numerical
+certificates or audit the entire separate seven-adic Selmer descent.
+
+The significance of the proposed equality is that two explicit Fano
+cycles would account for the full seven-adic Selmer dimension and the
+order of the symmetric-fifth L-function on the same rational curve.
+The leading Taylor coefficient and a cycle height regulator are a
+further question.
+
+* Correctness and independence of the inputs
+:PROPERTIES:
+:ID: org:01a22f37-a9b9-75d1-9753-ce031e14c3f0
+:ADDED: [2026-11-30 Mon 18:28]
+:END:
+
+| Input | What it contributes |
+|-------+---------------------|
+| [[file:report--unconditional-selmer-basis.org][Seven-adic basis]] | Gives the algebraic rank two and identifies its generators. |
+| [[file:report--order-two-at-29.org][A Fano class at 29]] | Provides one nonzero rational class that survives biquadratic base change. |
+| [[file:report--inertia-and-shimura-cohomology.org][Localized unitary cohomology]] | Supplies the application-specific comparison for the rank-six and rank-seven groups and their congruent systems. |
+| [[file:report--joint-frobenius-and-period.org][Explicit reciprocity]] | Under central nonvanishing the local pairing with the class at 29 contradicts global reciprocity. |
+| [[file:report--central-vanishing-base-change.org][Three companion values]] and [[file:report--selmer-and-central-value.org][curvature]] | Transfer vanishing back to the rationals and distinguish exact order two from higher even orders. |
+
+The reviewer found the inertia interpolation, recovery of multiplicities,
+joint choice of Frobenius detecting the rational class and isolation of
+the unsquared positive eigenline credible. The boundary comparison uses
+exact characteristic-zero roots and bounded integral lattice losses.
+The relevant primary checks were [[https://arxiv.org/html/2509.18615v1#S3.SS2][Peng, Hypothesis 3.2.3 and Proposition 3.2.4]],
+[[https://siyinglee.github.io/files/semi.pdf][Lee, Theorem 2.0.1]], [[https://arxiv.org/html/2509.18615v1#S5.SS1][Peng, Proposition 5.1.5]],
+and [[https://arxiv.org/pdf/1912.11942][Liu–Tian–Xiao–Zhang–Zhu, Proposition C.2.5]]. Peng refers the relevant
+general cohomology comparison to a sequel. The claim here rests on a
+new proof for this case.
+
+* Revisions for a specialist reader
+:PROPERTIES:
+:ID: org:01a22f37-a9b9-75d1-9753-ce026d26346b
+:ADDED: [2026-11-30 Mon 18:28]
+:END:
+
+1. State the localized comparison as a theorem. Specify groups, levels,
+   coefficients, residual localization, all retained systems and exactly
+   where the conclusion concerns actual or semisimplified representations.
+   Match each subsequent use of Peng's hypothesis to the clause it needs.
+2. Exhibit the packet characters and Hodge–Tate multisets giving the
+   six-to-one split. Trace the distinguished and compact cocharacters,
+   the Frobenius convention and the contragredient through the formula.
+3. State the integral singular-boundary lemma separately with its lattice,
+   inertia, exact-root and Hecke hypotheses. Match the even parahoric and
+   odd hyperspecial modules to them.
+4. Keep the algebraic proof and the analytic proof independently readable.
+   Move superseded gates into historical context. The recommendation
+   concerns a load-bearing new theorem whose verification is still open.
