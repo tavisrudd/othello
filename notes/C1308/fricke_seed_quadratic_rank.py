@@ -4,9 +4,35 @@ import argparse
 import json
 from pathlib import Path
 
-from sage.all import EllipticCurve, NumberField, PolynomialRing, QuadraticField
+from sage.all import EllipticCurve, NumberField, PolynomialRing, QuadraticField, kronecker, prod
 
 from fricke_cycle_pair import fricke_map, parameter, velu_quotient
+from fricke_descent_signs import example as seed_local_sign_data
+
+
+def elliptic_root_numbers():
+    # The degree-one Gauss rows belong to the elliptic factor itself.
+    seed = seed_local_sign_data(0)
+    places = seed["local_data_over_K"]
+    assert set(places) == {2, 11, 47, 349}
+    assert all(row[-1] for row in places[349])
+    level = seed["weight_two_level"]
+    assert level == 2**8 * 11**2 * 47**2 * 349
+    seed_signs = {
+        "infinity": -1,
+        "2": seed["dyadic_gauss_signs"][0],
+        "7": 1,
+        "11": int(kronecker(-1, 11)),
+        "47": seed["gauss_signs_at_47"][0],
+        "349": -1,
+    }
+    twist_signs = dict(seed_signs)
+    for prime, exponent in [(2, 8), (11, 2), (47, 2), (349, 1)]:
+        twist_signs[str(prime)] *= int(kronecker(-7, prime)) ** exponent
+    twist_signs["7"] = int(kronecker(-1, 7))
+    sign = int(prod(twist_signs.values()))
+    assert sign == prod(seed_signs.values()) * kronecker(-7, -level) == -1
+    return {"local_signs": twist_signs, "global_sign": sign, "untwisted_level": level}
 
 
 def compute():
@@ -27,6 +53,7 @@ def compute():
     kernel_x, = curve.division_polynomial(3).roots(multiplicities=False)
     assert curve.a1() == curve.a3() == 0
     kernel_y_squared = kernel_x**3 + curve.a2()*kernel_x**2 + curve.a4()*kernel_x + curve.a6()
+    assert not kernel_y_squared.is_square()
     dual_square = -3 * kernel_y_squared
     assert (dual_square / (77 * (94 - 11*a))).is_square()
     assert (kernel_y_squared.galois_conjugate() / dual_square).is_square()
@@ -34,6 +61,18 @@ def compute():
     target = phi.codomain().global_minimal_model()
     conjugate_curve = EllipticCurve(field, [c.galois_conjugate() for c in curve.ainvs()])
     assert target.is_isomorphic(conjugate_curve)
+    # Conjugate the same signed isogeny on the two twisted minimal models.
+    fricke = phi.codomain().isomorphism_to(conjugate_curve) * phi
+    conjugate_phi = conjugate_curve.isogeny(x - kernel_x.galois_conjugate())
+    conjugate_change, = [
+        change for change in conjugate_phi.codomain().isomorphisms(curve)
+        if change.scaling_factor() * conjugate_phi.scaling_factor()
+        == fricke.scaling_factor().galois_conjugate()
+    ]
+    signed_square = conjugate_change * conjugate_phi * fricke
+    triple = curve.scalar_multiplication(3)
+    assert signed_square.x_rational_map() == triple.x_rational_map()
+    assert signed_square.scaling_factor() == triple.scaling_factor() == 3
     scale = phi.scaling_factor() * phi.codomain().isomorphism_to(target).scaling_factor()
 
     bad_primes = set(curve.conductor().prime_factors() + target.conductor().prime_factors())
@@ -99,8 +138,11 @@ def compute():
     assert unit_at_three == [[1, 1, 0], [1, 1, 0], [2, 5, 0]]
 
     return {
-        "schema": 1,
+        "schema": 2,
         "twist": -7,
+        "fricke_square_on_twisted_minimal_model": 3,
+        "rational_three_torsion_order": 1,
+        "descended_weight_two_twist": elliptic_root_numbers(),
         "minimal_ainvs_ascending_in_sqrt94": [[str(c) for c in z.list()] for z in curve.ainvs()],
         "kernel_x_ascending_in_sqrt94": [str(c) for c in kernel_x.list()],
         "kernel_y_squared_ascending_in_sqrt94": [str(c) for c in kernel_y_squared.list()],

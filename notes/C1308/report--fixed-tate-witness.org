@@ -1,0 +1,197 @@
+#+title: The fixed Tate residue as a mirror ray ideal and an elliptic localization test
+#+date: 2026-12-01
+
+* What would decide the test at 349
+:PROPERTIES:
+:ID: org:01a2327b-7662-7078-bf19-937e9cf74e66
+:ADDED: [2026-12-01 Tue 09:41]
+:END:
+
+Use the [[file:report--quadratic-elliptic-selmer.org][quadratic-field comparison]] for the Fricke seed.
+Let \(M/L\) be the marked sextic, \(F/L\) its mirror, and
+\(X=V_M[32]\) the marked virtual units of depth at least 32.
+A member of \(X\) with nonzero fixed-line Tate residue exists if
+and only if one named ideal is nonzero in the mirror ray group
+modulo seven with conductor exponent 20. Such a witness would
+improve the depth-32-only symmetric-fifth upper bound by two and
+certify nondivisibility of the original ramified-line ideal.
+
+An explicit search excludes the entire product span of 192
+marked-field elements. The ray ideal and the elliptic localization
+map still require global arithmetic.
+
+* One projected ideal in the mirror field
+:PROPERTIES:
+:ID: org:01a2327b-7662-7078-bf19-937d81be00ef
+:ADDED: [2026-12-01 Tue 09:41]
+:END:
+
+Above the fixed Tate-line place \(z=57\) of \(L\) at 349, choose
+any prime \(Q\) in \(F\). This place splits in \(F/L\). Write
+\(\mathfrak P\) for the unique prime above seven and
+\[
+ y=e_\kappa[Q]\in (\mathrm{Cl}_{\mathfrak P^{20}}(F)/7)_\kappa .
+\]
+Here \(e_\kappa=6^{-1}\sum_{g\in\operatorname{Gal}(F/L)}
+\kappa(g)^{-1}g\) acts modulo seven. Changing \(Q\) over the same
+place changes \(y\) by a nonzero scalar. The conjugate place
+\(z=260\) gives the other member of the order-twelve orbit.
+
+Interchange \(M,F\) in the [[file:report--reflected-ray-bound.org][ray reflection pairing]].
+A character on \(F\) of conductor exponent at most 25 is given
+by a virtual unit of \(M\) of depth at least \(57-25=32\).
+Moreover exponents 20 and 25 give identical ray quotients on the
+\(\kappa\)-part modulo seven: the local layers from 20 through 24
+carry no scalar-inertia character of weight one modulo six.
+Artin evaluation at \(Q\) in this perfect pairing is the
+fixed-line Tate residue of the marked virtual unit, up to a
+nonzero scalar. One can compute it after adjoining \(\mu_7\):
+the corresponding residue extension has degree two and preserves
+nonvanishing. Thus the fixed-line test has rank two exactly when
+\(y\ne0\), and rank zero exactly when \(y=0\). The rank assertion
+uses the conjugate pair and the nonsquare action of the square
+of the order-twelve generator.
+
+This supplies an opposite certificate as well. Choose \(g\) with
+\(\kappa(g)=3\). In the order \(Q,gQ,\ldots,g^5 Q\) the six
+projector coefficients lift to \((-1,2,3,1,-2,-3)\), since
+the coefficient of \(g^j\) is \(3^{-j}/6\) modulo seven. Let
+\(\mathfrak q\) be the product of those prime powers. A relation
+\(\mathfrak q=(a)\mathfrak b^7\) with \(a\equiv1\pmod{\mathfrak P^{20}}\)
+and \(\mathfrak b\) prime to seven would prove \(y=0\) and
+rule out every marked-field witness of this type. Conversely
+\(y\ne0\) proves that the [[file:report--septic-obstruction-at-349.org][original ramified-line ideal]] in
+\(\mathrm{Cl}(M)/7\) is nonzero, by the elliptic moment followed
+by the mirror injection. Vanishing of \(y\) leaves that original
+ordinary ideal class undecided.
+
+* Two elliptic localization tests
+:PROPERTIES:
+:ID: org:01a2327b-7662-7078-bf19-937c565c65c5
+:ADDED: [2026-12-01 Tue 09:41]
+:END:
+
+Write \(k=\mathbb F_{49}\), \(A=B[7]\) for \(B=E^{(-7)}\),
+and \(K=\mathbb Q(\sqrt{94})\). At seven the four-dimensional
+\(\mathbb F_7\)-space \(H^1(K_7,A)\) is a plane over \(k\) via the
+Fricke action. Its local Tate pairing is symmetric: the sign of
+the degree-one cup product cancels the sign of the Weil pairing.
+The isogeny is adjoint to its conjugate, and conjugation preserves
+the local invariant. Thus the pairing is balanced for the Fricke
+action. Trace duality over \(k/\mathbb F_7\) gives a perfect
+symmetric \(k\)-valued pairing. The elliptic point condition is an
+isotropic \(k\)-line, so the plane is hyperbolic. It has exactly two
+isotropic lines: in coordinates with form \(xy\), they are the axes.
+The second line is intrinsic; its nonzero elements have mirror
+depth 25. Nonzero classes on the point line have depth 31.
+
+With classical conditions away from seven, the global relaxed
+localization is isotropic by reciprocity. Poitou–Tate gives its
+dimension as one over \(k\), so it is exactly one of those lines.
+Let \(b,b_0\) count classical and seven-strict elliptic Selmer
+dimensions over \(\mathbb F_7\).
+
+| Nonzero localization of a relaxed elliptic class | Global consequence |
+|-------------------------------------------------+--------------------|
+| Depth 31 | The relaxed group equals the classical one and \(b-b_0=2\). |
+| Depth 25 | Every classical class is strict at seven and \(b=b_0\). |
+
+At 349 both completions of \(K\) have a two-dimensional local
+space over \(\mathbb F_7\), with an unramified line as the classical
+condition. The Fricke operator interchanges them, so their sum
+has a one-dimensional unramified subspace over \(k\). There is an
+exact test needing no explicit basis of the global Selmer group.
+Write \(S_{i,j}\) for elliptic Selmer with condition \(i\) at seven,
+\(j\) at both places above 349, and classical conditions elsewhere.
+Here \(r,u,0\) mean relaxed, unramified and strict respectively. Then
+\[
+ \dim_k(S_{r,r}/S_{r,u})+\dim_k(S_{0,u}/S_{0,0})=1.
+\]
+Indeed the change from unramified to full at 349 has dimension one
+over \(k\). Its dual change is strict to unramified, with the dual
+of the relaxed condition at seven equal to zero. Poitou–Tate makes
+the two localization images exact annihilators. This comparison
+uses the full conjugate pair of places.
+[[https://doi.org/10.1090/memo/0799][Mazur–Rubin, Kolyvagin Systems, Theorem 2.3.4]].
+
+If a jointly relaxed elliptic class ramifies at 349, every
+seven-strict elliptic class unramified at 349 vanishes there.
+Since the marked moment lands in that strict group, this would
+force \(y=0\). If the joint relaxation allows no such ramification,
+there is a seven-strict elliptic class with nonzero unramified
+localization at 349. Its mirror image detects the original
+ramified-line ideal. Proving that this class comes from a marked
+moment would additionally be necessary to infer \(y\ne0\).
+
+* An excluded product span in the marked field
+:PROPERTIES:
+:ID: org:01a2327b-7662-7078-bf19-937b70ad41eb
+:ADDED: [2026-12-01 Tue 09:41]
+:END:
+
+Write \(X_0,X_1,X_2\) for the marked abscissa generators in cyclic
+order and \(Y\) for the trace-zero quadratic generator. Set
+\(h=(X_0-X_1)/(X_2-X_0)\). Test
+\[
+ h^i(1+h)^j+cY,\qquad -2\le i,j\le2,\quad (i,j)\ne(0,0),
+ \quad 1\le c\le8 .
+\]
+Of 192 elements, 188 have nonzero Tate residue. Cubic rotation sends
+\(h\) to \(-(1+h)/h\); a sign on the monomial is absorbed by
+quadratic conjugation and a rational sign. This leaves 96 orbits
+in the tested set up to that action, of which 94 have nonzero Tate
+residue. Denominator clearing can obscure this symmetry.
+The [[file:fricke_seed_tate_cross_ratio.py][checker]] restores the rational norm and its first derivative
+by dividing out the denominator to powers 96 and 95.
+
+For each of the 94 orbits, the absolute norm has a prime with all
+four properties below. The computation removes excluded prime
+support by repeated gcd and checks that the remaining integer is
+not a seventh power.
+
+- It avoids the field's bad primes and every clearing denominator.
+- It divides the representative's norm to order nonzero modulo seven.
+- It misses the linear coefficient of the translated norm polynomial.
+- It misses the norm numerators of all 95 other orbits, including
+  the two with zero Tate residue.
+
+The third property makes zero a simple root of the translated norm
+polynomial modulo this prime. Consequently a single degree-one prime
+of the marked field divides the representative there. Its sextic
+orbit is free. Projecting that valuation vector to the faithful
+character is nonzero, while all other orbits have zero valuation there.
+Within an orbit its translates have proportional faithful projections;
+the same scalar governs their projected valuations and Tate residues.
+Any product with globally admissible projected valuations therefore
+has zero Tate residue. This excludes the stated span even before
+imposing depth 32. Products involving elements outside it remain open.
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python fricke_seed_tate_cross_ratio.py --check
+sha256sum -c fricke_seed_tate_cross_ratio.sha256
+#+end_src
+
+The [[file:fricke_seed_tate_cross_ratio.json][certificate]] records the orbit counts and tests both residue
+coordinates using the [[file:report--tate-line-residue.org][fixed-line models]]. The [[file:fricke_seed_tate_cross_ratio.sha256][manifest]] pins
+the exact inputs and arithmetic helpers. The orbit identity and
+agreement of the normalized norm and derivative across representatives
+are separate checks on the grouping.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2327b-7662-7078-bf19-937ac7e7b384
+:ADDED: [2026-12-01 Tue 09:41]
+:END:
+
+- Settled. The elliptic localization at seven has precisely two
+  possible global images. Determining which occurs still requires a
+  single globally admissible relaxed elliptic class with nonzero
+  localization there.
+- Settled. Detecting the conductor-20 mirror ideal is equivalent
+  to a nonzero marked Tate witness. The 192 tested elements miss
+  this target throughout their entire product span.
+- Open. Decide the conductor-20 ideal, or compute the one-dimensional
+  elliptic relaxation test at 349. The original marked ideal and the
+  characteristic-zero symmetric-fifth rank remain open.

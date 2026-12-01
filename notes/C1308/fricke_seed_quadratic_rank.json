@@ -72,6 +72,19 @@
       6
     ]
   ],
+  "descended_weight_two_twist": {
+    "global_sign": -1,
+    "local_signs": {
+      "11": -1,
+      "2": -1,
+      "349": 1,
+      "47": -1,
+      "7": -1,
+      "infinity": -1
+    },
+    "untwisted_level": 23880668416
+  },
+  "fricke_square_on_twisted_minimal_model": 3,
   "kernel_x_ascending_in_sqrt94": [
     "-43051625/3",
     "4440436/3"
@@ -115,7 +128,8 @@
       "2089654137259623387915"
     ]
   ],
-  "schema": 1,
+  "rational_three_torsion_order": 1,
+  "schema": 2,
   "three_places_sqrt94_differential_valuation_kernel_valuation_kernel_unit": [
     [
       1,

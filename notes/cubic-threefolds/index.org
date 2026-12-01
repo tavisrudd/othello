@@ -50,9 +50,9 @@ geometry accounts for every class in a seven-adic Selmer group.
   line field. Its kernel at depths 13 and 19 is the reflected ray
   space. A kernel dimension of six bounds the symmetric-fifth rank
   by four, and dimension four proves rank two. The [[file:../C1308/report--quadratic-elliptic-selmer.org][quadratic-field descent]]
-  proves that at least two independent
-  mirror classes reach depth 31. The dimension of the full ray space
-  and the symmetric-fifth rank remain open.
+  proves that at least two independent mirror classes reach depth 31.
+  The [[file:../C1308/report--fixed-tate-witness.org][witness at 349]] exists exactly when a specified mirror ray ideal
+  is nonzero modulo seven. That ideal and the symmetric-fifth rank remain open.
 - *Division fields.* Infinitely many geometric isogeny classes with the Fano
   pair have [[file:../C1308/report--adelic-inversion.org][independent, full 7- and 47-adic images]]. Auxiliary Frobenius
   conditions at 47 can be imposed while keeping the 7-adic congruence
