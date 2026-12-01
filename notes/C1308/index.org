@@ -28,9 +28,12 @@
 
 For the elliptic curve 176c2 the symmetric fifth has seven-adic Selmer
 dimension two, with an integral basis supplied by two rational Fano
-cycles. A [[file:report--joint-frobenius-and-period.org][working proof of central vanishing]] now gives analytic order
-two at \(s=3\). A [[file:report--analytic-rank-referee.org][cold referee review]] recommends major revision. The main outstanding
-check is the [[file:report--localized-comparison.org][localized comparison theorem, packet calculation and boundary lemma]].
+cycles. The [[file:report--176c2-basis-reader.org][single-document basis proof]] collects the geometric and arithmetic
+inputs. The functional equation and certified curvature leave analytic
+orders zero and two. A [[file:report--joint-frobenius-and-period.org][working proof]] excludes zero using a separate
+29-adic argument. The [[file:2026-12-01-referee-response.md][December 1 referee response]] addresses the
+Hermitian pair and Lee's theorem. Independent verification of the full
+[[file:report--localized-comparison.org][packet and integral boundary comparison]] remains the analytic gate.
 
 - The [[file:report--rational-pair-97.org][cycle constructions]] prove independence. The [[file:report--unconditional-selmer-basis.org][basis theorem]] uses
   seven-adic descent and a certified octic Hecke value to prove spanning.
@@ -41,7 +44,7 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   structures differ. Their paired odd quantum spaces with Euler operator
   distinguish the split product fibres but become isometric at \(q=3\).
   First-stabilization birationality remains open.
-- At 29 a [[file:report--order-two-at-29.org][nonzero Fano class]] contradicts central nonvanishing over a
+- In the analytic argument, a [[file:report--order-two-at-29.org][nonzero Fano class at 29]] contradicts central nonvanishing over a
   biquadratic field. The [[file:report--inertia-and-shimura-cohomology.org][inertia calculation at 349]] identifies the
   Galois constituents in that argument. The [[file:report--central-vanishing-base-change.org][three nonzero twist values]]
   and [[file:report--selmer-and-central-value.org][curvature bound]] give the exact order over the rationals.
@@ -205,7 +208,7 @@ vanish and the two Fano classes span integrally.
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
-The [[file:report--joint-frobenius-and-period.org][local-to-global proof]] gives
+The [[file:report--joint-frobenius-and-period.org][working local-to-global proof]] gives
 \(\operatorname{ord}_{s=3}L(\operatorname{Sym}^5(176\mathrm{c}2),s)=2\).
 The positive unsquared Frobenius eigenline at 13 detects the rational
 class at the level-raising primes. The exact Frobenius pair on the

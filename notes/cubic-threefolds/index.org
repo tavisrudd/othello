@@ -62,8 +62,9 @@ geometry accounts for every class in a seven-adic Selmer group.
 - *Analytic rank on 176c2.* A [[file:../C1308/report--joint-frobenius-and-period.org][working proof]] gives exact order two
   for the symmetric-fifth L-function at \(s=3\). It uses a nonzero
   Fano class at 29 and the [[file:../C1308/report--inertia-and-shimura-cohomology.org][unitary cohomology comparison at 349]].
-  A [[file:../C1308/report--analytic-rank-referee.org][cold review]] found no fatal error and recommends major revision and
-  specialist verification of the cohomology comparison. The open
+  The [[file:../C1308/2026-12-01-referee-response.md][December 1 referee response]] checks the two-place Hermitian pair
+  and Lee’s hypotheses. The full localized cohomology and integral
+  boundary comparison still await independent verification. The open
   geometric problem on [[file:../C1308/index.org][C1308]] is a second rational class on the
   minus-nineteen twist of 324c2.
 

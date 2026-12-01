@@ -13,9 +13,9 @@ The rational Fano cycles \(A,B\) on \(E^5\) give a basis of
 \(H^1_f(\mathbb Q,T\otimes\mathbb Q_7)\). They give a
 \(\mathbb Z_7\)-basis of its preimage in \(H^1(G_{\mathbb Q,S},T)\)
 for \(S=\{2,7,11,\infty\}\). The proof uses no generalized Riemann
-hypothesis. The subsequent [[file:report--joint-frobenius-and-period.org][central vanishing argument]]
-gives a working proof that the analytic order at 3 equals this Selmer
-dimension.
+hypothesis. The [[file:report--176c2-basis-reader.org][single-document proof]] brings together the two geometric cycle evaluations, local
+seven-descent and the octic Hecke computation below. The separate
+[[file:report--joint-frobenius-and-period.org][analytic comparison]] uses a 29-adic class and a unitary period.
 
 The decision comes from a different L-function. For the faithful
 order-six Hecke character \(\psi\) of the octic line field \(K\),
@@ -106,6 +106,11 @@ For \(c=10\) or 11 put
                       {\Gamma(c+w)\Gamma(c+1-w)}\right)^2.
 \]
 This entire weight is symmetric about \(1/2\), with \(g_c(1)=1\).
+The completed Hecke function \(\Lambda(w)\) is entire because
+\(\psi\) is a nontrivial primitive Hecke character. The trivial zeros
+cancel the order-four gamma poles at the nonpositive integers.
+Thus the shift from real part 7 to \(-6\) crosses only the pole at
+\(w=1\) of the denominator, with residue \(\Lambda(1)\).
 Shifting the contour for \(\Lambda(w)g_c(w)/(w-1)\) and using the
 functional equation on the reflected line gives
 \[
@@ -174,8 +179,14 @@ bin centre and \(0\le u<1/128\). Sum the first 21 terms of
 \(\mathbb Z[\zeta_6]\). The [[file:hecke_value_integral.py][interval calculation]] bounds the remaining
 Taylor terms by a geometric tail using \(|w|\le51\) and
 \(\sum_{p,k}8/(k p^{3k})=8\log\zeta(3)\). Every omitted prime power
-has \(k\ge2\). With \(b=3/4\) its total log error is at most
-\(8(2^{44})^{b-3}\zeta(2b)/(1-2^{-b})\). The calculation inflates
+has \(k\ge2\). For \(X=2^{44}\) and \(b=3/4\), replace
+\(p^{-3k}\) by the upper bound \(X^{b-3}p^{-bk}\) when \(p^k>X\).
+The trace on inertia invariants has absolute value at most eight
+also at bad primes, since the representation has finite image and
+dimension eight. Dropping \(1/k\) and summing over \(k\ge2\) gives
+\(p^{-2b}/(1-p^{-b})\). The denominator is at least \(1-2^{-b}\).
+Since \(2b=3/2>1\), summing over primes costs at most \(\zeta(2b)\).
+The total log error is at most \(8X^{b-3}\zeta(2b)/(1-2^{-b})\). The calculation inflates
 both complex coordinates before exponentiating and uses 192-bit Arb
 balls throughout the quadrature. It finally adds the three absolute
 errors before squaring the modulus.

@@ -1,0 +1,102 @@
+#+title: An integral seven-adic Selmer basis for the symmetric fifth of 176c2
+#+date: 2026-12-01
+#+options: toc:2 num:nil author:nil
+
+* The theorem and its inputs
+:PROPERTIES:
+:ID: org:01a233af-ae9b-770b-a511-978c59267aca
+:ADDED: [2026-12-01 Tue 15:18]
+:END:
+
+For \(E:y^2=x^3-x^2-77x+289\) and \(T=\operatorname{Sym}^5T_7(E)(-2)\),
+the two reciprocal Fano cycles \(A,B\) form a \(\mathbb Z_7\)-basis of
+the inverse image of \(H^1_f(\mathbb Q,T[1/7])\) in
+\(H^1(G_{\mathbb Q,\{2,7,11,\infty\}},T)\).
+This reader incorporates the geometric calibration, the named local
+calculations and the upper bound in a single Org export. The curve
+324c2 appears in the calibration. The two independence rows of the
+present theorem are measured on 176c2.
+
+| Step | Mathematical input | Exact check |
+|------+--------------------+-------------|
+| 1 | Two reciprocal cubic threefolds and five elliptic incidence maps | Projectors and half-traces integral at seven |
+| 2 | Degree-16 disjoint-edge calibration, arithmetic diagonal, Néron specialization | Graph rows at 23 and 97 have determinant 4 modulo 7 |
+| 3 | Bloch–Kato local conditions and the induced residual representation | Unit space of dimension four; two independent equations at 7 and 65,731 |
+| 4 | Character component of the relative class number and unit index | Index 290,709; certified index bound 22,776,299 |
+| 5 | Octic Hecke value at one and rational isolation | Squared modulus in [0.859331516345, 0.859331530000]; both seven-class components vanish |
+
+* The reciprocal cycle construction
+:PROPERTIES:
+:ID: org:01a233af-ae9b-770b-a511-978b97b26a1e
+:ADDED: [2026-12-01 Tue 15:18]
+:END:
+
+#+INCLUDE: "report--reciprocal-pair.org::*A rational family with two cycle sources" :only-contents t
+#+INCLUDE: "report--reciprocal-pair.org::*Where the second cycle comes from" :only-contents t
+#+INCLUDE: "report--rational-pair-97.org::*A named elliptic curve and a two-prime certificate" :only-contents t
+
+* Calibrating the graph at good reduction
+:PROPERTIES:
+:ID: org:01a233af-ae9b-770b-a511-978af357ea1b
+:ADDED: [2026-12-01 Tue 15:18]
+:END:
+
+The following calculation on the marked smooth pencil identifies the
+geometric intersection scale. Its computation at 11 is the original
+control on 324c2. The subsequent specialization and arithmetic
+diagonal argument give the corresponding statements at seven on
+176c2.
+
+#+INCLUDE: "../C1307/report--frobenius-intersection.org::*Size of the geometric pairing" :only-contents t
+#+INCLUDE: "report--marking-and-detector.org::*The scalar needed at 23" :only-contents t
+#+INCLUDE: "report--rational-pair-97.org::*Why the graphs evaluate the two rational cycles" :only-contents t
+#+INCLUDE: "report--rational-pair-97.org::*Computing the new entry at 97" :only-contents t
+
+* The local Selmer conditions and the residual upper bound
+:PROPERTIES:
+:ID: org:01a233af-ae9b-770b-a511-978994c05655
+:ADDED: [2026-12-01 Tue 15:18]
+:END:
+
+#+INCLUDE: "report--selmer-and-central-value.org::*The Bloch–Kato local conditions" :only-contents t
+#+INCLUDE: "report--seven-adic-selmer-descent.org::*The residual representation gives a Kummer problem" :only-contents t
+#+INCLUDE: "report--seven-adic-selmer-descent.org::*Explicit fields and propagated local conditions" :only-contents t
+#+INCLUDE: "report--conditional-selmer-basis.org::*Four units and two independent equations" :only-contents t
+
+* Eliminating the class-group contribution
+:PROPERTIES:
+:ID: org:01a233af-ae9b-770b-a511-9788b657e173
+:ADDED: [2026-12-01 Tue 15:18]
+:END:
+
+#+INCLUDE: "report--relative-class-number.org::*An exact rational to recover" :only-contents t
+#+INCLUDE: "report--relative-class-number.org::*Why the class-group denominators cancel" :only-contents t
+#+INCLUDE: "report--relative-class-number.org::*The regulator as a four-by-four determinant" :only-contents t
+#+INCLUDE: "report--hecke-value-estimate.org::*The candidate becomes one after a change of units" :only-contents t
+#+INCLUDE: "report--hecke-value-estimate.org::*Why eight decimal places can settle this candidate" :only-contents t
+
+* Certifying the Hecke value and closing the lattice argument
+:PROPERTIES:
+:ID: org:01a233af-ae9a-76a8-a538-5cc3ce276b92
+:ADDED: [2026-12-01 Tue 15:18]
+:END:
+
+#+INCLUDE: "report--unconditional-selmer-basis.org::*Recovering the character and the sign of its functional equation" :only-contents t
+#+INCLUDE: "report--unconditional-selmer-basis.org::*Bounding all omitted primes without a zero-free hypothesis" :only-contents t
+#+INCLUDE: "report--unconditional-selmer-basis.org::*Evaluating the finite product with certified rounding" :only-contents t
+
+The enclosure isolates \(W=1/290709\), a seven-adic unit. The class-number
+identity therefore kills the faithful seven-class components. The local
+upper bound becomes two. The graph minor gives two independent reductions
+in the saturated integral Selmer lattice. The torsion check at 5 makes
+this lattice free; its quotient by the two cycles vanishes by Nakayama.
+
+The [[file:rational_pair_97.json][cycle rows]], [[file:selmer_basis.sha256][unit and local-equation checks]],
+[[file:hecke_unit_separation.sha256][unit-index computation]] and [[file:hecke_value_integral.sha256][octic value certificate]]
+identify the computational inputs. For a single expanded reading copy,
+export this file using Org's HTML exporter. From the repository root:
+
+#+begin_src sh
+emacs --batch -Q notes/C1308/report--176c2-basis-reader.org \
+  --eval "(progn (require 'ox-html) (let ((org-html-link-org-files-as-html nil) (org-html-htmlize-output-type nil)) (org-html-export-to-html)))"
+#+end_src

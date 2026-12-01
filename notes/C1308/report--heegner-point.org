@@ -206,9 +206,17 @@ kernel polynomials. The two separate chains end at the same
 \(j\)-value, as \([\mathfrak p_2]^8=[\mathfrak p_{47}]^2\).
 
 The genus sum at 349 is the trace of the difference between one
-marked CM point in each orbit. Replacing the negative representative by its fifth Frobenius
-conjugate makes it the marked horizontal 2-neighbor of the positive
-representative. The checker matches the next seven 2-isogenies and
+marked CM point in each orbit. Write \(\phi:x\mapsto x^{349}\)
+for arithmetic Frobenius on the residue coordinates and choose the
+positive orbit by the principal ideal class. The first marked
+2-isogeny out of the positive representative has target with
+\(j_{\rm target}=j_-^{349^5}\). The exponent 5 is counted from
+0, hence equals \(-1\) modulo the orbit length six. For the prime
+above 2 the genus character is \((77/2)=-1\). For the prime above
+349 it is \((77/349)=+1\). Thus the edge goes from positive to
+negative and moving within the negative Frobenius orbit preserves
+its sign and its trace. The marked order-256 kernel fixes the
+direction among the two horizontal edges. The checker matches the next seven 2-isogenies and
 checks the commuting 2-edges at both stages of the 47-chain.
 Thus the input is a single directed horizontal edge over the sextic
 residue field. Equivalently its two vertices are the two degeneracy

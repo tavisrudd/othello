@@ -9,7 +9,11 @@
 
 Let \(X_z,X_w\) be a smooth marked reciprocal pair on the good
 icosahedral pencil, \(w=729/z\), with non-CM elliptic root factor.
-The following three assertions hold over the complex numbers.
+The obstruction uses only the common degree of the root markings on
+the connected smooth locus and the extra factor \(3^5\) from the
+3-isogeny on five copies. It is independent of the absolute
+polarization calibration. The following assertions hold over the
+complex numbers.
 
 1. The polarized rational Hodge structures on their middle cohomologies
    are nonisometric. Their underlying rational Hodge structures are isomorphic.

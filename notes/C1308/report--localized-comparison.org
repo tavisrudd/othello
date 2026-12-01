@@ -107,7 +107,12 @@ split good rational prime \(p\) the compact cocharacter is zero, with
 Hecke polynomial \(X-1\). [[https://siyinglee.github.io/files/semi.pdf#page=6][Lee, Theorem 2.0.1 and (2.11.3)]]
 gives the commuting partial Frobenii, their product equal to geometric
 Frobenius, and the minuscule polynomial at the distinguished factor.
-Here ordinary and intersection cohomology agree by properness. With
+Lee proves this directly for abelian-type restrictions of scalars
+in Section 2. Here the common-similitude PEL cover has the same
+adjoint datum and derived group, \(G_{\mathbb Q_p}\) is split,
+the level at \(p>2,\ p\ne29\) is product hyperspecial, and the
+coefficients are trivial. See the [[file:report--inertia-and-shimura-cohomology.org][datum, level and density checks]].
+Ordinary and intersection cohomology agree by properness. With
 Peng's geometric Artin convention, the candidate roots at \(w\mid p\)
 are \(p^{(N-1)/2}\alpha\) for the Satake parameters at \(w^c\).
 Arithmetic Frobenius uses their reciprocals.

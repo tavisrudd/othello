@@ -118,8 +118,16 @@ identity has saturated image on \(T\) (rank five in both
 characteristics). Thus \((V/T)^I\) lifts from \(V^I\) for inertia
 \(I\). Local rational cohomology at 11 vanishes by duality as in the
 [[file:report--selmer-and-central-value.org][local calculation]], so integral
-classes restrict trivially to inertia there as well. The residual
-unramified line at 11 can be retained, since \(11^3=1\bmod7\).
+classes restrict trivially to inertia there as well. More precisely,
+\((V/T)^I=V^I/T^I\simeq\mathbb Q_7/\mathbb Z_7\) by saturation.
+Frobenius on the split multiplicative invariant line is \(11^3\).
+Since \(11^3-1=7\cdot190\) has seven-adic valuation one,
+\((V/T)^{G_{\mathbb Q_{11}}}\) has order seven. The boundary map
+identifies it with \(H^1(\mathbb Q_{11},T)\) as the rational
+invariants and rational first cohomology both vanish. An invariant
+coset lifts in \(V^I\), so its boundary cocycle vanishes on inertia.
+The full integral local group is therefore cyclic of order seven
+and unramified. The residual unramified line at 11 can be retained, since \(11^3=1\bmod7\).
 
 Unramified Kummer classes over \(M\) away from 7 have valuations
 divisible by seven. At 7 the elliptic curve is ordinary with

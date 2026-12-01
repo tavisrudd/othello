@@ -14,7 +14,9 @@ Let \(E:y^2=x^3-x^2-77x+289\). The working result for this curve is
 \]
 The two rational Fano cycles give an [[file:report--unconditional-selmer-basis.org][integral seven-adic basis]].
 The new assertion here is the analytic equality. A [[file:report--analytic-rank-referee.org][cold referee review]] found no fatal error and recommends major revision.
-The [[file:report--localized-comparison.org][localized theorem and boundary lemma]] are ready for specialist verification.
+The [[file:2026-12-01-referee-response.md][December 1 response]] checks the second Hermitian place and the Shimura
+datum against the cited theorems. The full [[file:report--localized-comparison.org][localized comparison and boundary argument]]
+still awaits independent specialist verification.
 
 1. A [[file:report--order-two-at-29.org][nonzero 29-adic Fano class]] survives restriction to
    \(F=\mathbb Q(\sqrt3,\sqrt{-11})\).
@@ -63,18 +65,49 @@ as in [[https://arxiv.org/html/2509.18615v1#S5.SS1][Peng's proof of Theorem 5.1.
 theta and seesaw construction used at \(q_1\). The even
 \(\sigma'_{0,q_2}\) obtained this way has the prescribed base change.
 Uniqueness just proved identifies both its group and representation
-with the already chosen ones. This gives the local nonzero Hom space
-and the compactly induced \(\sigma'_{1,q_2}\) required by Proposition
+with the already chosen ones. There is a second compatibility to
+check on the Hermitian side of the seesaw. Under the central
+nonvanishing assumption, Peng's construction after Arthur
+globalization gives the global even Hermitian space \(V_6\) and
+\(\pi_0\) with base change \(\Pi_0\). The singleton result for
+\(\Pi_{0,q_2}\) identifies the even local GGP input \(V'_6,\pi'_0\)
+with this global pair at \(q_2\), just as the result for its dual
+identifies the skew-Hermitian input \(W'_6,\sigma'_0\).
+Peng's Theorem 4.2.1(1) specifies the odd space of the *pair* as
+\(V'_6\perp L_{(-1)^6}=V'_6\perp\langle1\rangle\). This is
+exactly the localization of the already fixed global
+\(V_7=V_6\perp\langle1\rangle\). In particular its determinant
+class at \(q_2\) is unchanged, and the product of its local Hermitian
+discriminant characters is one by global reciprocity.
+
+There is also a direct local sign check. Write \(\Phi_0\) as the
+sum of the three pairs \(\xi_i\oplus\xi_i^{-1}\) above, with each
+\(\xi_i\) unramified on the quadratic local field. For the normalized
+conjugate-self-dual odd parameter \(\Phi_1\), set
+\(D_i=\xi_i\otimes\Phi_1\). The partner is \(D_i^{c,\vee}\).
+Use an additive character \(\psi\) of the quadratic field trivial
+on its ground field, so \(\psi^c=\psi^{-1}\). Conjugation invariance
+of local factors and the local functional equation give
+\(\epsilon(1/2,D_i,\psi)\epsilon(1/2,D_i^{c,\vee},\psi)=1\).
+Consequently the normalized tensor-product sign is \(+1\) for
+either choice of odd parameter. The isometry of the two Hermitian
+spaces above also checks compatibility without choosing an additive
+character. [[https://arxiv.org/html/2509.18615v1#S4.SS2][Peng, Theorem 4.2.1]].
+
+The local seesaw thus supplies the nonzero Hom space and the
+compactly induced \(\sigma'_{1,q_2}\) required by Proposition
 5.1.5. Apply that proposition with all three finite places. It supplies
 one global \(\sigma_1\) with the nonzero Fourier–Jacobi period. The
-seesaw of Lemma 5.1.4 gives the nonzero definite period, and the theta
+global seesaw of Lemma 5.1.4 gives the nonzero definite period on
+this fixed pair. Local theta compatibility identifies the prescribed
+odd member (Lemma 4.4.3 in the proof of Theorem 5.1.8), and the theta
 splitting character cancels from both prescribed odd base changes.
 The even factor is spherical at both \(q_i\). A nonzero invariant
 pairing with an irreducible spherical factor is nonzero on its spherical
 vector for some vector in the other factor, since the translates of
 the spherical vector span. Thus imposing the prescribed even
 hyperspecial levels there preserves the period. The wild-inertia test
-in the preceding report now applies simultaneously to both factors
+in the linked cohomology report now applies simultaneously to both factors
 in Yang–Zhu's genericity criterion.
 
 * An inert Frobenius detecting this particular rational class
@@ -198,10 +231,17 @@ global Tate pairing. Here is a direct verification.
    from \(p\). On hyperspecial invariants their composite is a unit by
    (PI2), (PI5) and Liu et al., Proposition B.4.3(1). Both integral
    modules are free of equal rank, giving an integral isomorphism.
-   For a simple rank-seven parameter the normalized unramified unitary
-   Satake multiset contains 1. The residual root there is simple.
-   In the almost-cuspidal case the six-dimensional constituent has
-   no residual root 1, and the normalized line has value \(+1\).
+   At this inert hyperspecial place write the unramified unitary
+   parameter in the diagonal torus as \(t\rtimes c\).
+   The normalized base-change parameter is \(t\,c(t)\), with entries
+   \(t_i/t_{8-i}\); its middle entry is \(+1\). Equivalently, in
+   an inverse-stable integral multiset the unique lift \(\alpha\)
+   of a *simple* residual root 1 must equal its inverse. It is
+   \(+1\) since the residue characteristic is 29. The avoidance
+   condition at \(\mathfrak p_*\), transported in the joint
+   representation to the moving prime, excludes 1 from the
+   six-dimensional residual factor of the almost-cuspidal parameter.
+   This identifies its normalized line as the unique \(+1\) lift.
    Indeed it is unramified and conjugate self-dual at this inert place,
    with residual value 1. Thus every contributing odd multiplicity
    space with a residual root 1 has that exact root once.
@@ -305,8 +345,10 @@ specialist verification of its new local arguments.
 - The sign of the unsquared Frobenius is settled at 13. The positive
   sign lets the rational class detect inert primes in the joint
   auxiliary extension.
-- The two places over 349 can be prescribed simultaneously because
-  the even local packet is a singleton on the quasi-split form.
+- At both places over 349 the even packets for the parameter and
+  its dual are singletons. The local odd GGP space is the completion
+  of the same global \(V_6\perp\langle1\rangle\); its normalized
+  tensor-product sign at the added place is \(+1\).
 - The potentially lossy passage to a Hecke quotient preserves the
   boundary integrally here. The exact pair \(p,p^{-1}\) on the
   nearby even group is what makes the residual Frobenius projector

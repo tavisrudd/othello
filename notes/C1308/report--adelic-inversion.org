@@ -188,8 +188,12 @@ Let \(C=K(E_t[N])\), and let \(c\) be the restriction of this inversion.
 Take a nonzero rational function \(f\in C(E_t)\) whose divisor is
 supported on \(E_t[N]\), normalized to have leading Laurent coefficient
 one at the origin in the parameter \(-x/y\). Write \(m=\operatorname{ord}_O f\).
-The divisors of \(c(f)\) and \(f\circ[-1]\) agree, and comparison of
-leading coefficients gives \(c(f)=(-1)^m f\circ[-1]\).
+The parameter \(t=-x/y\) is defined over \(K\), so \(c\) fixes
+it when acting on coefficients. Inverting a point of the short
+Weierstrass curve sends \(y\) to \(-y\) and pulls \(t\) back to
+\(-t\). The divisors of \(c(f)\) and \(f\circ[-1]\) agree. Their
+leading Laurent coefficients are respectively 1 and \((-1)^m\).
+This gives \(c(f)=(-1)^m f\circ[-1]\).
 For \(P\in E_t[N]\) away from the zeros and poles,
 \[
                     c(f(P))=(-1)^m f(P).
