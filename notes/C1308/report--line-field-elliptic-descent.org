@@ -33,6 +33,11 @@ over \(K=\mathbb Q(\sqrt{94})\) is at most four. A bound \(n\le3\) proves
 that it is exactly two. Only a certified upper bound on this one
 kernel is needed. No such numerical bound has been obtained.
 
+The [[file:report--natural-isogeny-ray-kernel.org][dual localization comparison and natural twist]] identify the
+two-prime correction exactly. The natural twist gives a second
+isogeny test for the same ray space with two coordinates at seven
+and unramified conditions everywhere else.
+
 * A marked curve with ordinary reduction over the local splitting field
 :PROPERTIES:
 :ID: org:01a2322a-89fc-759e-8de3-1f71ef3679a6

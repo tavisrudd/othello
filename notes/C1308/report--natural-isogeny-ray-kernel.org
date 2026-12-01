@@ -1,0 +1,239 @@
+#+title: The reflected ray space as an exact kernel on the Fricke seed twist
+#+date: 2026-12-01
+
+* Two local coordinates suffice on the natural twist
+:PROPERTIES:
+:ID: org:01a2324a-787c-77bb-9768-115e36e5f1a5
+:ADDED: [2026-12-01 Tue 08:47]
+:END:
+
+For the supersingular Fricke seed over \(K=\mathbb Q(\sqrt{94})\), let
+\(L\) be its degree-16 line field. Twist the seed by \(-7\) and quotient
+by its marked seven-torsion line over \(L\). Denote this isogeny by
+\(\psi:B\to B'\), and write \(S_{\rm nat}=\operatorname{Sel}_{\hat\psi}(B'/L)\).
+In the sextic mirror \(F/L\), write \(V_F[i]\) for the global mirror
+virtual units whose Kummer localization has depth at least \(i\).
+Then
+\[
+ S_{\rm nat}=V_F[8],\qquad
+ R:=V_F[25]=\ker\big(S_{\rm nat}\longrightarrow
+                 (\bar U^8/\bar U^{25})_\kappa\big).
+\]
+The local quotient has two residue-field coordinates, at depths 13 and
+19. Every class of \(S_{\rm nat}\) already satisfies the depth-one
+equation. There are no exceptional conditions away from seven.
+Consequently an upper bound of six on this kernel proves the
+characteristic-zero symmetric-fifth Selmer dimension over \(K\) is
+at most four. A kernel dimension of four proves it is exactly two.
+These implications use the [[file:report--reflected-ray-bound.org][reflected ray bound]] and the two known Fano
+classes. The kernel dimension remains open.
+
+* The four places over 349 and the formal group at seven
+:PROPERTIES:
+:ID: org:01a2324a-787c-77bb-9768-115dbe46fbab
+:ADDED: [2026-12-01 Tue 08:47]
+:END:
+
+On the short seed model \(y^2=x^3+A x+B_0\), use
+\(B:y^2=x^3+49 A x-343B_0\). The kernel abscissas are \(-7x_i\),
+where \(x_i\) are the three roots of the raw marked cubic. Twisting
+multiplies the marked point character by \(\epsilon^3\), so its value
+is \(\kappa\) and the dual character is \(\theta=\epsilon/\kappa\).
+The checker builds the quotient by Vélu summation and checks both
+\(j\)-invariants against the \(X_0(7)\) coordinate at
+\(t=r/(1+r)\), with \(r\) the seed abscissa ratio. Thus the natural
+curve is also the \(\lambda=\infty\) member of the marked chart.
+
+The denominator *ideal* of \(j(B)\) has norm \(349^4\). At the two
+primes of \(K\) its pole orders are one and three. The seed has split
+multiplicative reduction at both. Since \(-7\) is a nonsquare modulo
+349, the twist is nonsplit multiplicative at both. All four places
+of \(L\) above 349 have residue degree one, so they retain the
+nonsplit character. The pole orders over \(L\) provide an independent
+check on both isogeny orientations.
+
+| Ramification index over 349 | Source pole orders | Corresponding quotient orders |
+|-----------------------------+--------------------+-------------------------------|
+| 1 | 1, 3 | 7, 21 |
+| 7 | 7, 21 | 1, 3 |
+
+At these places each kernel character is unramified and takes value
+\(1\) or \(-1\) on Frobenius. In the trivial case all of local
+\(H^1\) is unramified since \(349\equiv-1\pmod7\). In the nontrivial
+case the unramified group is zero. In both cases the isogeny index
+formula gives point-image order equal to the rational kernel order:
+the nonsplit Tamagawa numbers are one or two and the isogeny
+differential is a unit away from seven. This proves equality with
+the unramified condition even at ramification index seven. Elsewhere
+away from seven both curves are potentially good. There one has
+unramified Kummer image by divisibility over the strict henselization,
+and equality by the same index argument with prime-to-seven component
+groups. [[https://arxiv.org/abs/1208.5519][Dokchitser–Dokchitser, Local invariants of isogenous elliptic curves]].
+
+In the local splitting field \(D\) at seven the twist untwists to
+the good supersingular seed. The norm of its marked abscissa from
+the degree-48 cubic subfield has seven-adic order \(-2\). The unique
+prime has residue degree two and the quadratic extension to \(D\)
+has ramification index two. Thus \(v_D(x)=-2\), and the marked point
+has formal parameter of valuation one. Its six nonzero multiples
+give differential valuation six for \(\psi\) and hence 42 for
+\(\hat\psi\), since \(v_D(7)=48\). The [[file:report--mirror-elliptic-descent.org][formal isogeny calculation]]
+gives precisely \((\bar U^8)_\kappa\) for the dual local image.
+Descent from \(D\) uses degree six, a unit modulo seven. Under local
+duality the opposite isogeny image is \((\bar U^{49})_\theta\),
+since \(56+1-8=49\). Only the final nonzero graded piece, at depth
+55, remains on that side. At depth 25 the annihilator instead
+starts at 32 and retains depths 37, 43 and 55.
+
+Write \(s=\dim_{\mathbb F_7}\operatorname{Sel}_\psi(B/L)\) and let
+\(t_7\) be the rank over \(\mathbb F_7\) of the depth-13 and depth-19
+localization on \(S_{\rm nat}\). The full/strict mirror structures at
+seven have global dimensions \(8+a_F\) and \(a_F\) by reflection.
+Cutting the full local group down to depth eight has codimension two.
+Global duality therefore gives
+\[
+ \dim S_{\rm nat}=6+s,\qquad
+ \dim R=6+s-t_7,\qquad
+ \dim_{\mathbb Q_7}H^1_f(K,V_7)\le4+s-t_7.
+\]
+Both \(s\) and \(t_7\) are even: their intrinsic unit filtrations
+are preserved by the order-twelve symmetry, whose generator has
+irreducible quadratic minimal polynomial on the selected component.
+In particular \(t_7\in\{0,2,4\}\). A proof that \(s=0\) would already
+give the upper bound of four. If \(s\le2\), one class with nonzero
+depth-13 or depth-19 coordinate would suffice. The old depth-one
+obstruction still concerns spanning the *whole* shallow quotient.
+For the kernel problem it eliminates one required measurement.
+
+There is also an exact check on what computing \(s\) entails. Write
+\(j_1\) for the dimension of the depth-one image of all mirror
+virtual units, and \(a_F\) for the mirror class-group dimension.
+Since \(\dim V_F=8+a_F\) and \(S_{\rm nat}=V_F[8]\), one gets
+\[
+                  s=a_F+2-j_1,\qquad j_1\in\{0,2\}.
+\]
+On the opposite side this says \(s\) is \(a_F\) plus the dimension
+of the marked global localization lying in the last unit layer at
+depth 55. Thus a vanishing certificate for \(s\) would also prove
+that the mirror class component vanishes and that genuine mirror
+units fill the first residue-field coordinate. This explains the
+arithmetic still required of the classical elliptic computation.
+
+* The two-prime duality test on the ordinary auxiliary curve
+:PROPERTIES:
+:ID: org:01a2324a-787c-77bb-9768-115c9086a31f
+:ADDED: [2026-12-01 Tue 08:47]
+:END:
+
+Keep the [[file:report--line-field-elliptic-descent.org][ordinary parameter-two curve]] if its point searches or
+isogeny descent supply better global witnesses. Let \(N\subset R\)
+be its shallow kernel, \(n=\dim N\), and \(E=\{v_1,v_2\}\) its two
+exceptional places above 241 and 939647066822877166132000557586601.
+The following Selmer structures over \(L\) are on the dual kernel
+\(C'=\mathbb F_7(\theta)\). Their Cartier duals are on
+\(C=\mathbb F_7(\kappa)\). Away from \(E\) and seven all four
+conditions are unramified.
+
+| Group | Local condition at seven in the respective Kummer field | At each place of \(E\) |
+|-------+--------------------------------------------------------+------------------------|
+| \(N\) | mirror depth 25 | zero |
+| \(R\) | mirror depth 25 | unramified |
+| dual of \(N\), denoted \(T\) | original marked depth 32 | full |
+| dual of \(R\), denoted \(T_0\) | original marked depth 32 | unramified |
+
+The depths are orthogonal by \(56+1-25=32\). Each exceptional place
+has residue cardinality different from one modulo seven. Here
+\(C=\mu_7\), and the dual local quotient on \(T\) has its one
+coordinate given by valuation modulo seven. Let \(d\) be the rank
+of the two valuations on \(T\) together. Poitou–Tate gives exact
+orthogonal complements for the localization images, hence
+\[
+ \dim R=n+2-d,\qquad \dim T=n,\qquad \dim T_0=n-d.
+\]
+For the middle equality the initial full/strict difference is eight.
+Cutting six local dimensions at seven and two at \(E\) leaves
+difference zero for \(N,T\). The classical opposite isogeny Selmer
+group at parameter two is strict at seven and embeds into \(T\).
+One of its classes can witness a nonzero \(d\). Its localization rank
+alone gives only a lower bound for \(d\), since \(T\) also accepts
+nonzero depth-32 classes. [[https://doi.org/10.1090/memo/0799][Mazur–Rubin, Kolyvagin Systems, Theorem 2.3.4]].
+
+For odd \(n\), evenness of \(\dim R\) forces \(d=1\). For even \(n\),
+either \(d=0\) or \(d=2\). Consequently one nonzero valuation suffices
+at \(n=4\) to prove exact symmetric-fifth rank two, and at \(n=6\)
+to prove its upper bound of four. In these even cases a witness exists
+if and only if a witness with values \((1,0)\) exists: a nonzero
+image must be the whole plane. The parity used here is a proved
+coefficient symmetry of the ray group. An exact characteristic-zero
+rank of two would warrant revisiting the positive-sign coefficient
+parity prediction.
+
+Concretely, choose one prime \(Q_i\) of \(M\) over each \(v_i\).
+Both \(v_i\) split completely in \(M/L\) since \(\theta\) is trivial
+there. Write \(c_i=e_\theta[Q_i]\) in the conductor-32 ray group
+modulo seven. The [[file:report--reflected-ray-bound.org][ray pairing]] identifies the two evaluations
+on \(R\) with its pairings against these classes, up to independent
+nonzero scalars. Thus \(d\) is also the dimension of the relations
+between \(c_1,c_2\) over \(\mathbb F_7\). A relation certifies ray
+divisibility by seven of the corresponding projected ideal. The two
+primes lie over distinct rational primes, so conjugacy does not
+supply their relation.
+
+* A bounded search at 241 and replay
+:PROPERTIES:
+:ID: org:01a2324a-787c-77bb-9768-115b89115c80
+:ADDED: [2026-12-01 Tue 08:47]
+:END:
+
+At the selected line-field prime over 241 the base generator reduces
+to 175. In the original sextic \(M\) its six lifts have
+\(X=41,144,201\) and \(Y=\pm54\). The [[file:fricke_seed_241_span.json][product-span certificate]]
+tests 576 integral candidates \(a+X^i+Y(b+cX)\). Here \(i=1,2\),
+\(-3\le b,c\le3\), and \(a\) is the balanced residue making the
+element vanish at exactly one lift. The verifier omits unmixed
+forms and the factorable case \(i=1, b=ac\). Quadratic conjugation
+pairs the candidates and negates their faithful projections.
+
+For each of the 288 pairs there is a prime outside the allowed
+support that occurs in no other pair's norm. It divides the constant
+term of the norm polynomial and misses the linear coefficient,
+so exactly one degree-one prime divides the representative there.
+Its norm exponent is nonzero modulo seven, as certified by an exact
+seventh-power test after removing shared prime factors. Its valuation
+therefore detects that pair's projected exponent difference. Even
+allowing all primes above 2, 7, 11, 47 and both exceptional rational
+primes, the entire generated span meets the admissible projected
+classes only at zero. This leaves the two ray ideal classes undecided.
+
+Replay from =notes/C1308= with SageMath 10.9:
+
+#+begin_src sh
+sage -python fricke_seed_natural_isogeny.py --check
+sage -python fricke_seed_241_span.py --check
+sha256sum -c fricke_seed_natural_isogeny.sha256
+#+end_src
+
+The [[file:fricke_seed_natural_isogeny.json][reduction certificate]] checks the complete denominator ideal over
+the quadratic field and the four local pole orders independently
+from the source and quotient formulas in the degree-16 field. The
+norm-polynomial search uses PARI resultants and Sage integer
+arithmetic. A separate nested-norm calculation corroborated the
+288 private obstructions. The [[file:fricke_seed_natural_isogeny.sha256][manifest]] records the generators,
+outputs and field inputs.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2324a-787c-77bb-9768-115ad278736d
+:ADDED: [2026-12-01 Tue 08:47]
+:END:
+
+- Settled. The natural twist supplies the full target kernel. Loss of
+  the depth-one coordinate prevents it from spanning the full local
+  space, but does not affect the kernel.
+- Settled. A single nonzero opposite valuation can settle either
+  borderline even case on the ordinary curve. The 288 tested
+  directions yield no such valuation with admissible global support.
+- Open. The numerical quantities \(s,t_7\) for the natural isogeny
+  and \(n,d\) for the ordinary one remain uncomputed. The marked
+  kernel field still has degree 96 even though the isogeny is defined
+  over the line field. A numerical upper bound is the next gate.
