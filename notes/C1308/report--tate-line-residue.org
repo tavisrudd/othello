@@ -1,0 +1,142 @@
+#+title: The additional local equation at the fixed Tate line above 349
+#+date: 2026-11-30
+
+* The augmented ray bound
+:PROPERTIES:
+:ID: org:01a23000-7e25-742d-b38f-ea7050ee59c6
+:ADDED: [2026-11-30 Mon 22:07]
+:END:
+
+At \(t=0\), let \(H\) be the octic line field, \(M/H\) the marked
+cyclic extension of degree twelve, and \(\theta\) its faithful character
+over \(k=\mathbb F_{49}\). Let \(v_{\mathrm T}\) be the degree-one
+prime of \(H\) above \(349\) corresponding to the fixed Tate line.
+Write \(\mathfrak P_7\) for the unique prime of \(M\) above seven and put
+\[
+ \mathfrak n=\mathfrak P_7^{32}\prod_{Q\mid v_{\mathrm T}}Q,\qquad
+ h_\theta^+=\dim_k(\mathrm{Cl}_{\mathfrak n}(M)/7\otimes k)_\theta .
+\]
+The dimension \(r\) of one characteristic-zero descended Selmer
+factor satisfies \(1\le r\le h_\theta^+-2\). The added residue equation
+is at \(v_{\mathrm T}\). The ramified octic prime supplies the
+[[file:report--relative-ray-and-fixed-support.org][faithful valuation orbit]].
+
+At \(349\) the fixed line of the transvection on
+\(U=\operatorname{Sym}^5\bar W\otimes\epsilon^{-2}\) is the fifth power
+of the Tate cyclotomic line. To see its uniqueness, write a degree-five
+polynomial in two variables and apply a nontrivial translation over
+\(\mathbb F_7\). A term of positive translation degree at most five
+cannot be invariant because its leading difference has nonzero
+coefficient. Frobenius acts on the fixed line of \(U\) by
+\(349^3=-1\bmod 7\), so \(H^0(\mathbb Q_{349},U)=0\).
+The self-duality \(U^\vee(1)\simeq U\) gives \(H^2=0\) by local Tate
+duality. The Euler characteristic at a prime different from seven
+then gives \(H^1(\mathbb Q_{349},U)=0\). The injection into the
+induced representation in the
+[[file:report--positive-fibre-parity.org][direct descent]] and the local Shapiro maps therefore impose
+the zero Kummer class at both places of \(H\) above \(349\).
+
+The decomposition group over \(v_{\mathrm T}\) has order two and
+\(\theta(\operatorname{Frob})=-1\). Each of its six primes in \(M\) has
+residue field \(\mathbb F_{349^2}\). Its units modulo seventh powers
+form a one-dimensional \(\mathbb F_7\)-space, with the residue
+Frobenius acting by \(349=-1\bmod 7\). The induced module on all six
+primes thus has \(\theta\)-multiplicity one over \(k\). The ramified
+octic prime splits completely in \(M/H\), with residue fields
+\(\mathbb F_{349}\). These have no unit quotient modulo seventh powers.
+
+Let \(V\) be the \(\theta\)-component of the global virtual units, of
+dimension \(4+\delta\), where
+\(\delta=\dim_k(\mathrm{Cl}(M)/7\otimes k)_\theta\).
+Weak approximation lets us normalize a virtual unit to valuation zero
+simultaneously at the primes of \(\mathfrak n\) by dividing by a seventh
+power. Let \(B_7\) and \(B_{\mathrm T}\) be the two local unit quotients.
+The [[file:report--seed-local-unit-equations.org][depth calculation]] gives \(\dim_k B_7=5\), while
+\(\dim_k B_{\mathrm T}=1\). The ray exact sequence gives
+\[
+ V\longrightarrow B_7\oplus B_{\mathrm T}\longrightarrow
+ (\mathrm{Cl}_{\mathfrak n}(M)/7\otimes k)_\theta
+ \longrightarrow(\mathrm{Cl}(M)/7\otimes k)_\theta\longrightarrow0.
+\]
+A principal ray class divisible by seven has a representative whose
+divisor becomes a seventh power after removing a ray generator, as in
+the single-prime argument. The kernel on \(V\) has dimension
+\(h_\theta^+-2\) and contains the residual image of the saturated Selmer
+lattice. Forgetting the primes above \(v_{\mathrm T}\) changes the ray
+dimension by zero or one. The resulting change in the upper bound
+remains undetermined.
+
+* Residue calculation on the existing candidate columns
+:PROPERTIES:
+:ID: org:01a23000-7e25-742d-b38f-ea6f25842e6f
+:ADDED: [2026-11-30 Mon 22:07]
+:END:
+
+The localized marked tower has two base residues over \(v_{\mathrm T}\)
+with \(h=16\). Each has three values of the cubic generator \(X\) and
+an irreducible quadratic for \(Y\). The table lists the cubic orbit in
+precomposition order under the scalar inertia generator \(\sigma\) at
+seven, calibrated by \(\theta(\sigma)=5\).
+
+| Base residue \(z\) | Cubic orbit | Quadratic equation |
+|--------------------+-------------+--------------------|
+|                 57 | 63, 276, 254 | \(Y^2+247=0\) |
+|                260 | 73, 95, 286 | \(Y^2+305=0\) |
+
+The checker uses the same discriminant root as the local evaluator at
+seven. Precomposition by \(\sigma\) advances the cubic orbit and
+negates \(Y\), so \(\sigma^3\) is residue Frobenius on each quadratic
+field. Raising a residue unit to the power \(17400=(349^2-1)/7\)
+and taking its logarithm in the seventh roots of unity gives a
+coordinate in \(\mathbb F_7\). Averaging the six precomposed logarithms
+with weights \(5^{-j}/6\) projects onto the character value five.
+
+The two coordinates record the combined \(\theta,\theta^7\) condition
+for combinations over \(\mathbb F_7\). A combination passes the
+faithful test when both coordinates vanish. An arbitrary \(k\)-linear
+combination requires separating the two extensions of the inertia
+character.
+
+The product in the local kernel at seven from the
+[[file:fricke_seed_targeted_products.json][targeted product certificate]]
+has Tate coordinates \((3,4)\). Its
+[[file:fricke_seed_repair_local.json][two-prime repair]] has coordinates
+\((4,5)\). Both products are units at all six Tate-line primes and
+fail the added local equation. As controls, \(X\) gives \((0,0)\) and
+\(X+Y\) gives \((2,6)\). The replay compares the direct residue
+products with the sum of projected logarithms and checks the sign
+of the projector by one step of precomposition.
+
+| Candidate columns | Prior equations on columns | Kernel dimension over \(\mathbb F_7\) | Tate rank on kernel |
+|-------------------+----------------------------+-----------------------------------------+---------------------|
+| 17 eligible ratios | Five depths at seven | 7 | 2 |
+| 24 repair sources | Five depths at seven | 14 | 2 |
+| 24 repair sources | Five depths and both repair valuations | 12 | 2 |
+
+These ranks measure the Tate condition on the stated candidate spaces.
+Private good-prime valuation obstructions still exclude those products
+from the space of global virtual units. The ordinary class of the
+projected ideal above the ramified octic prime remains open.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23000-7e25-742d-b38f-ea6e018fe81a
+:ADDED: [2026-11-30 Mon 22:07]
+:END:
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+basis=$(mktemp)
+sage -python fricke_seed_maximal_order.py --export-basis "$basis" --check
+sage -python fricke_seed_tate_residue.py "$basis" --check
+sha256sum -c fricke_seed_tate_residue.sha256
+#+end_src
+
+The manifest pins the verifier (11,425 bytes), its output (1,753 bytes)
+and the input certificates.
+The output records the reduced maximal-order basis fingerprint. The
+field equations, finite residue calculations and matrix ranks are
+exact. The ray inequality follows from the descent, local cohomology
+and the ray exact sequence above. The augmented ray rank and the
+ramified-octic-prime class remain open.
