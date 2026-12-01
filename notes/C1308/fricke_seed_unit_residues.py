@@ -193,7 +193,7 @@ def main():
         inputs = [[1] + [0]*95, [2] + [0]*95, [1] + [0]*69 + [1] + [0]*25]
     else:
         inputs = json.loads(args.vectors.read_text())
-    output = json.dumps(run(args.basis, inputs), sort_keys=True, indent=2) + '\n'
+    output = json.dumps(run(args.basis, inputs), sort_keys=True, separators=(',', ':')) + '\n'
     if args.check:
         if output != Path(__file__).with_suffix('.json').read_text():
             raise SystemExit('Local coordinate certificate differs from replay')
