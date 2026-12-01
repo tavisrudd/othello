@@ -149,6 +149,32 @@ in its Laurent expansion after the exceptional-variable sign change.
 [[https://arxiv.org/html/2307.13555#S5][Iritani, Theorem 5.18]];
 [[https://arxiv.org/html/2604.10028v1#S2][Iritani, Proposition 3]].
 
+At the explicit small product locus one can say exactly which rational
+specializations lose the distinction. Fix \(q\in\mathbb Q^\times\) and
+let \(A=\mathbb Q[h]/(h^2-q)\), a quadratic étale algebra. The two
+specialized odd spaces, with their Hodge-group action, normalized
+pairing and centered Euler operator, are isometric if and only if
+\[
+                       q\in 3\mathbb Q^{\times2}.
+\]
+Indeed commuting with \(C=2h\) is \(A\)-linearity. On the elliptic
+multiplicity space the normalized rational pairing is the trace of the
+\(A\)-bilinear form with matrix \(B\): the trace pairing on \(1,h\)
+is \(\operatorname{diag}(2,2q)\). An \(A\)-linear map preserving its
+trace preserves the \(A\)-valued form, by testing all \(A\)-multiples
+and using nondegeneracy of the trace. Thus the problem is congruence
+of \(B\) and \(3B\) over \(A\). Dimension five forces three to be a
+square in \(A\), and a scalar square root suffices. A split \(A\)
+fails this test; the only quadratic field that passes is
+\(\mathbb Q(\sqrt3)\). For instance at \(q=3\), multiplication by
+\(h\) on the fibre is the rational matrix
+\(\left(\begin{smallmatrix}0&3\\1&0\end{smallmatrix}\right)\); it
+commutes with \(C\) and multiplies both the raw and the corrected
+target pairings by three. It gives exactly the isometry from the first
+cubic to the second. This concerns the specialized odd linear data.
+The full connection, an integral structure, or a specified valued
+germ could carry additional information.
+
 There are two precise ways this observation could detect the reciprocal
 pair if the rational specializations can be compared.
 
@@ -174,16 +200,16 @@ pair if the rational specializations can be compared.
 The unsolved step is compatible transport to rational endpoint germs
 through *successive* blowup charts, including mixed bulk directions
 and irregular surface centers. The existing proof compares complex
-representation multiplicities chart by chart. A varying nondegenerate
-form can give different rational square classes at different regular
-points: a moving vector \((1,x,x)\) in a constant Euclidean space has
-norm one at zero and three at one. For Guéré's Proposition 18 the
+representation multiplicities chart by chart. Already on the product
+the two partners can be distinguished at \(q=1\) and become isometric
+at \(q=3\). For Guéré's Proposition 18 the
 full odd spaces must be middle on ambient and center. The product
 fourfold has odd cohomology in degrees three and five, and an irregular
 surface center in one and three. Schur complements or formal projectors
 alone supply no common rational specialization. A focused question for
-Guéré is whether the rational Hasse invariant at three of the normalized
-unordered selected pair can be transported through these chart changes.
+Guéré is whether the normalized unordered selected pair has a rational
+specialization through these chart changes that preserves its Hasse
+invariant at three at the split product endpoints.
 No conservation result for the projected Fano extension class enters
 the argument. [[file:report--guere-and-reciprocal-partners.org][Hypothesis audit and product-blowup control]];
 [[https://arxiv.org/html/2610.40811v1#S2][Guéré, Proposition 18 and Corollary 19]].

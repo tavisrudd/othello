@@ -76,12 +76,20 @@ def certificate():
     assert root_basis.transpose()*corrected*root_basis == matrix.identity(field, 2)
     assert root_basis.transpose()*product_metric*root_basis == matrix.diagonal(
         field, [1/(2*t), -1/(2*t)])
+    # At q=3 multiplication by h identifies the forms of the two partners.
+    h_at_three = matrix(QQ, [[0, 3], [1, 0]])
+    raw = matrix(QQ, [[0, 1], [1, 0]])
+    normalized = raw * (2*h_at_three)
+    for pairing in (raw, normalized):
+        assert h_at_three.transpose() * pairing * h_at_three == 3*pairing
+    assert h_at_three**2 == 3*matrix.identity(QQ, 2)
     return {
         "inputs_sha256": {p: sha256(b).hexdigest() for p, b in zip(fixtures, files)},
         "nonintegral_j": j_values, "root_gram": [list(map(int, row)) for row in gram],
         "source_and_partner_degrees": list(map(int, degrees)),
         "source_and_partner_square_classes": square_classes,
         "doubled_hasse_source_and_partner": local, "both_corrected_branch_weights": [1, 1],
+        "q_three_pairing_and_euler_isometry_on_fibre": [list(map(int, row)) for row in h_at_three],
     }
 
 
