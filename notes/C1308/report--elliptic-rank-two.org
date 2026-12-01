@@ -1,0 +1,247 @@
+#+title: The natural elliptic twist has rank two over the Fricke quadratic field
+#+date: 2026-12-01
+
+* Rank, rational points and the strict Selmer group
+:PROPERTIES:
+:ID: org:01a2328f-b679-75fd-aa8f-c9901ce215ee
+:ADDED: [2026-12-01 Tue 10:03]
+:END:
+
+For the parameter-zero Fricke seed, let \(K=\mathbb Q(\sqrt{94})\)
+and \(B=E^{(-7)}\). Then
+\[
+ \operatorname{ord}_{s=1} L(B/K,s)=\operatorname{rank} B(K)=2,
+ \qquad |\Sha(B/K)|<\infty,\qquad \Sha(B/K)[3^\infty]=0.
+\]
+The two independent depth-31 mirror classes may therefore be taken
+from actual Mordell–Weil points. Their coordinates are unknown.
+The strict characteristic-zero elliptic Selmer group at seven vanishes.
+The finite-level strict dimension, the conductor-20 ray ideal at 349
+and the characteristic-zero *symmetric-fifth* rank remain open.
+
+The [[file:fricke_seed_elliptic_derivative.json][derivative certificate]] bounds the two weight-two factors at
+their arithmetic central point, with the embeddings fixed by the
+signed degree-three isogeny below. Their conductor is
+\(N=2^8 7^2 11^2 47^2 349=1{,}170{,}152{,}752{,}384\).
+Each factor has [[file:report--quadratic-elliptic-selmer.org][root number minus one]].
+
+| Coefficient embedding | Outward-rounded interval for \(L'(f,1)\) |
+|-----------------------+-----------------------------------------|
+| Positive \(\sqrt3\) | [48.3828409, 48.3893871] |
+| Negative \(\sqrt3\) | [79.7761905, 79.7827367] |
+
+* Recovering the signed coefficients at inert primes
+:PROPERTIES:
+:ID: org:01a2328f-b679-75fd-aa8f-c98fefcb1cda
+:ADDED: [2026-12-01 Tue 10:03]
+:END:
+
+The Weil restriction \(A=\operatorname{Res}_{K/\mathbb Q}B\) is
+simple over \(\mathbb Q\) with endomorphism ring \(\mathbb Z[\sqrt3]\).
+By modularity of abelian varieties of GL(2)-type over \(\mathbb Q\)
+it is isogenous to the modular quotient attached to a weight-two
+newform. The determinant of the [[file:report--coefficient-descent.org][Fricke descent]] is cyclotomic, so
+the nebentypus is trivial. Its conjugate embeddings give the two
+factors of \(L(B/K,s)\).
+[[https://arxiv.org/abs/alg-geom/9208002][Ribet, Abelian varieties over Q and modular forms, Theorem 4.4]],
+together with the proved Serre modularity conjecture.
+
+At a good split prime use the elliptic trace over \(\mathbb F_p\) at
+either place. At a good inert prime let \(\lambda:B^\sigma\to B\)
+be the signed Fricke isogeny and put \(D=\lambda\circ\mathrm{Frob}_p\)
+on the reduced elliptic curve. Then \(D^2=[3]\mathrm{Frob}_{p^2}\)
+and \(\deg D=3p\). If the Hecke coefficient is \(b\sqrt3\), then
+\(\operatorname{tr} D=3b\), and hence
+\[
+ b^2=(a_{p^2}(B)+2p)/3.
+\]
+To decide the sign, take points \(P\in B(\mathbb F_{p^2})\).
+The characteristic polynomial of \(D\) on such points gives
+\([3b]D(P)=[3(p+1)]P\). The [[file:fricke_seed_weight_two_primes.gp][prime generator]]
+accepts a sign only when the other gives a different point. It
+counts points with PARI, checks the signed isogeny in characteristic
+zero (including its square), and verifies membership of each finite
+field image. These exact group-law comparisons avoid any sign
+choice from numerical approximation. The additive primes have
+coefficient zero; the nonsplit multiplicative prime 349 has
+coefficient minus one. At every bad prime the Euler polynomial
+has degree at most one.
+
+* Certifying the two derivatives and passing to algebraic rank
+:PROPERTIES:
+:ID: org:01a2328f-b679-75fd-aa8f-c98e991ff1ff
+:ADDED: [2026-12-01 Tue 10:03]
+:END:
+
+For \(T=\sqrt N/(2\pi)\) the weight-two Mellin integral split at its
+Fricke symmetry point gives, for sign minus,
+\[
+ L'(f,1)=2\sum_{n\ge1}\frac{a_n}{n}E_1(n/T),
+ \qquad E_1(x)=\int_x^\infty e^{-u}\frac{du}{u}.
+\]
+The generator tabulates all 148,933 prime rows through two million.
+The [[file:fricke_seed_elliptic_derivative.py][evaluator]] uses the exact Hecke recurrence in
+\(\mathbb Z[\sqrt3]\) and 104-bit Arb arithmetic. After the first
+2,048 terms it sums the cubic Taylor polynomial of the weight on
+short blocks against exact integer moments. The fourth derivative
+has its greatest absolute value at the left endpoint, since the
+weight is completely monotone; the absolute fourth moment bounds
+the Taylor error.
+
+For the tail use \(|a_n|\le d(n)\sqrt n\) and
+\(E_1(x)\le e^{-x}/x\). On each block of length \(H=\lceil T/16\rceil\)
+the divisor hyperbola bound is
+\(\sum_{x<n\le x+H}d(n)\le H(2+\log(x+H))+2\sqrt{x+H}\).
+Indeed pair the divisors about \(\sqrt{x+H}\) and bound the count
+of multiples of each small divisor by \(H/d+1\). Dividing this
+bound by \(x^{3/2}\) gives a decreasing function of \(x\); summing
+the exponential weights geometrically yields a tail below 0.003270
+per embedding. The block error is below 0.00000369 per embedding.
+Even the elementary bound \(d(n)\le2\sqrt n\) gives an independent
+tail bound \(4T^2 e^{-M/T}/M<0.54\) at \(M=2{,}000{,}000\),
+sufficient for positivity in both cases. Each analytic order is
+therefore exactly one.
+
+For the arithmetic implication, choose an auxiliary imaginary
+quadratic field split at the level primes with nonzero central value
+for the quadratic twist of one embedding. This is the prescribed-local-
+conditions nonvanishing theorem of Friedberg–Hoffstein. The
+base-change derivative is nonzero. Gross–Zagier gives a nontorsion
+traced Heegner point on the modular quotient over the auxiliary
+field. Complex conjugation acts on its rational class by the
+negative of the untwisted root number, here +1 (the modular form in
+this argument is already the native minus-seven twist).
+Nekovář's Euler-system theorem gives finite index for its coefficient
+span and finite Tate–Shafarevich group over the auxiliary field.
+The variety has no CM: geometrically it is isogenous to the square
+of a non-CM elliptic curve. These results apply at the even level
+above. Restriction to the auxiliary field has finite kernel on
+\(\Sha\), killed by two. Passing through the rational isogeny and
+Weil restriction gives rank two and finite \(\Sha(B/K)\). Finally
+the certified three-Selmer dimension two, already exhausted by
+\(B(K)/3B(K)\), forces \(\Sha(B/K)[3^\infty]=0\).
+[[https://annals.math.princeton.edu/1995/142-2/p04][Friedberg–Hoffstein]],
+[[https://doi.org/10.4153/CJM-2011-077-6][Nekovář, Proposition 2.10.3]],
+[[https://www.cambridge.org/core/books/abs/lfunctions-and-galois-representations/euler-system-method-for-cm-points-on-shimura-curves/238DD71B774BD86BE904D7A81371E64C][Nekovář, The Euler system method for CM points on Shimura curves, Theorem 3.2]].
+
+* What the rank decides at seven and 349
+:PROPERTIES:
+:ID: org:01a2328f-b679-75fd-aa8f-c98d0e2586b3
+:ADDED: [2026-12-01 Tue 10:03]
+:END:
+
+The seven-adic elliptic Selmer space is now \(B(K)\otimes\mathbb Q_7\).
+Both this space and \(B(K_7)\otimes\mathbb Q_7\) (using the local
+seven-adic completion) are lines over \(\mathbb Q_7(\sqrt3)\). A
+nontorsion point has nonzero local logarithm, since the kernel of the
+logarithm on the local group is torsion. Equivariance for the Fricke
+endomorphism therefore makes localization an isomorphism. This
+settles strict localization after tensoring with \(\mathbb Q_7\);
+its integral index still matters modulo seven.
+
+Write \(s,s_0\) for the classical and seven-strict elliptic dimensions
+over \(\mathbb F_7\). Since \(s\equiv2\bmod4\) and the image has
+dimension zero or two, there are exactly two cases.
+
+| Strict dimension | Classical localization modulo seven |
+|------------------+-------------------------------------|
+| \(s_0\equiv0\bmod4\) | Surjective onto the two-dimensional point image |
+| \(s_0\equiv2\bmod4\) | Zero |
+
+In particular \(s_0<4\) is equivalent to \(s=2\), now also equivalent
+to \(\Sha(B/K)[7^\infty]=0\). A strict bound by two alone does not
+select the row. More precisely, let \(I\) be the cokernel of the
+map from the completed free Mordell–Weil lattice to the local
+seven-adic lattice. Both are free of rank one over
+\(\mathbb Z_7[\sqrt3]\), and \(I\) is finite. Tensoring the lattice
+map with \(\mathbb Q_7/\mathbb Z_7\) gives a surjection with kernel
+isomorphic to \(I\). The Kummer exact sequence consequently gives
+\[
+ 0\to I\to \operatorname{Sel}^{\rm str}_{7^\infty}(B/K)
+       \to\Sha(B/K)[7^\infty]\to0.
+\]
+This distinguishes two inputs to the strict group: the local index of
+the global points and finite Tate–Shafarevich classes.
+
+For a point \(P\in B(K)\) the finite-level tests are small. At seven
+reduce \(4P\) on a minimal model. The component number is four,
+and the smooth identity component modulo the formal subgroup is
+additive of order 49 and exponent seven. There is no rational
+local seven-torsion. Thus \(7B_0=B_1\) by index, and nonidentity
+smooth reduction of \(4P\) certifies that classical localization
+is surjective by Fricke symmetry. At either place above 349 the
+component number is one and the nonsplit torus has order 350.
+Nonidentity reduction of \(50P\) there detects its local class
+modulo seven. A point passing the strict test at seven and the
+nonzero test at 349 would therefore detect the original marked
+ideal via the mirror injection. Certifying the fixed-line ray witness
+additionally requires a marked moment, as in the
+[[file:report--fixed-tate-witness.org][two-place comparison]].
+
+* An explicit soluble three-covering
+:PROPERTIES:
+:ID: org:01a2328f-b679-75fd-aa8f-c98c6f57e040
+:ADDED: [2026-12-01 Tue 10:03]
+:END:
+
+Put \(a=\sqrt{94}\), \(d=77(94-11a)\), \(J=K(\delta)\) with
+\(\delta^2=d\), and let \(\alpha\) be the norm-one anti-unit from the
+[[file:fricke_seed_three_cover.py][cover checker]]. It fixes the choice by exact field embeddings
+and checks noncubeness at the split places above three. On \(B^\sigma\)
+take coordinates \(X=9(x-r),Y=27y\) at its marked three-kernel abscissa
+\(r\). Direct substitution gives \(Y^2=X^3+d(mX+c)^2\), where
+\(m=-446-46a\), \(c=5631900197+580886152a\).
+Write \(\alpha Z^3=C+\delta H\), \(Z=z_0+\delta z_1\). The plane cubic
+\[
+ H=m\,N_{J/K}(Z)W+cW^3
+\]
+maps to \(B^\sigma\) by \(X=N(Z)/W^2\), \(Y=C/W^3\). This is the
+three-isogeny descent equation: \(Y+\delta(mX+c)=\alpha (Z/W)^3\).
+At \(W=0\) the class of \(\alpha\) would be both fixed and
+anti-invariant modulo cubes, contradicting noncubeness. Vanishing
+of the three-primary Tate–Shafarevich group now proves that this
+specific Selmer covering has a \(K\)-point. A nontrivial isogeny
+class comes from a nontorsion point since rational three-torsion
+vanishes.
+
+The [[file:fricke_seed_three_cover.json][point search]] uses a reduced integral basis of \(J\) weighted by
+\(|\alpha|^{1/3}\) at each archimedean place. It checks all 40,752,448
+primitive rows modulo sign in \([-48,48]^4\), allowing arbitrary
+\(W\in K\). At the 32 residue tests the leading coefficient is a
+unit, so local roots must be integral. Exactly 58 rows survive, and
+exact polynomial factorization over \(K\) excludes all 58. The
+small-box reference implementation verifies the native sieve. This
+leaves the coordinates and the mod-seven image of a generator open.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a2328f-b678-7661-aaa7-4907f50e3f27
+:ADDED: [2026-12-01 Tue 10:03]
+:END:
+
+From =notes/C1308= use PARI/GP, SageMath 10.9 and a C++17 compiler.
+
+#+begin_src sh
+gp -fq fricke_seed_weight_two_primes.gp > /tmp/fricke-weight-two-primes.txt
+sage -python fricke_seed_elliptic_derivative.py --prime-table /tmp/fricke-weight-two-primes.txt --cutoff 2000000 --both | cmp - fricke_seed_elliptic_derivative.json
+sage -python fricke_seed_elliptic_derivative.py --self-test
+sage -python fricke_seed_three_cover.py --check
+sha256sum -c fricke_seed_elliptic_rank.sha256
+#+end_src
+
+The prime table is regenerated from the exact GP model; its digest
+is in the derivative certificate. A second coefficient recurrence
+and direct PARI exponential-integral sum gave truncated values
+48.38611388 and 79.77946357. The evaluator also checks its normalization
+on 37a1 and compares blocked and direct Arb weights on a test array.
+The [[file:fricke_seed_elliptic_rank.sha256][manifest]] includes both generators and the earlier curve data.
+
+- Settled. Both elliptic factors have simple central zeros. Global
+  points supply two mirror classes, and strict characteristic-zero
+  elliptic localization vanishes.
+- Open. The cover has a rational point over \(K\), but coordinates
+  are missing. Finite-place minimization and joint reduction of all
+  three coordinates offer a more targeted point search.
+- Open. Compute the local index or bound the finite strict group.
+  Neither the conductor-20 ideal nor the symmetric-fifth rank follows
+  from the analytic rank of the auxiliary elliptic curve.

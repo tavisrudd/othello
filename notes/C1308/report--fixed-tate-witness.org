@@ -17,8 +17,11 @@ improve the depth-32-only symmetric-fifth upper bound by two and
 certify nondivisibility of the original ramified-line ideal.
 
 An explicit search excludes the entire product span of 192
-marked-field elements. The ray ideal and the elliptic localization
-map still require global arithmetic.
+marked-field elements. On the mirror side an integral starter
+has the specified valuation at 349 and satisfies the conductor-20
+condition at seven. A separate good prime obstructs each of its
+first five shifts. The ray ideal and the finite elliptic localization
+map remain open; the auxiliary elliptic curve has [[file:report--elliptic-rank-two.org][rank two]].
 
 * One projected ideal in the mirror field
 :PROPERTIES:
@@ -179,6 +182,51 @@ the exact inputs and arithmetic helpers. The orbit identity and
 agreement of the normalized norm and derivative across representatives
 are separate checks on the grouping.
 
+* A mirror element with the required local divisor
+:PROPERTIES:
+:ID: org:01a2328f-b684-77da-bf27-b2435e9af032
+:ADDED: [2026-12-01 Tue 10:03]
+:END:
+
+In the cubic and quadratic subfields of the mirror take the
+zero-indexed integral basis elements \(u=b_5\) and \(w=b_{15}\)
+from the [[file:fricke_seed_mirror_fixed_ray.py][fixed-ray checker]]. Over the degree-one line place \(z=57\)
+their residues are \(151,146,256\) and \(195,154\), respectively.
+Exactly one of the six sums is 346 modulo 349. For
+\[
+       a_t=u+w-346+7\cdot349^2t
+\]
+the absolute norm has valuation one at 349 for \(t=0\); its
+translated norm polynomial has linear coefficient 273 modulo 349.
+Thus precisely the intended degree-one prime divides \(a_0\),
+with valuation one. Adding a multiple of \(349^2\) preserves that
+divisor at every prime over 349. The local evaluator, on the
+independently reconstructed 96 tower coordinates, finds that
+\(a_0\) is a unit at seven and its faithful projection vanishes
+at all three shallow depths. Adding a multiple of seven preserves
+this result since the absolute ramification index there is 48.
+Consequently the whole integral family passes the two local
+tests, after applying the projector.
+
+For \(-2\le t\le2\) each absolute norm has a good-prime cofactor
+coprime to the linear coefficient and all four other norms which
+is not a seventh power. The preceding simple-root argument
+therefore excludes the entire projected product span of these
+five elements from a nonzero ray relation. This gives explicit
+representatives of the desired local conditions while locating
+the remaining obstruction away from seven and 349.
+
+From =notes/C1308= use SageMath 10.9:
+
+#+begin_src sh
+sage -python fricke_seed_mirror_fixed_ray.py --check
+sha256sum -c fricke_seed_mirror_fixed_ray.sha256
+#+end_src
+
+The [[file:fricke_seed_mirror_fixed_ray.json][certificate]] records all five norm valuations, derivative
+residues and private-cofactor checks, together with the zero local
+coordinates. The [[file:fricke_seed_mirror_fixed_ray.sha256][manifest]] pins the tower, evaluator and inputs.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a2327b-7662-7078-bf19-937ac7e7b384
@@ -191,7 +239,8 @@ are separate checks on the grouping.
   localization there.
 - Settled. Detecting the conductor-20 mirror ideal is equivalent
   to a nonzero marked Tate witness. The 192 tested elements miss
-  this target throughout their entire product span.
+  this target throughout their entire product span. The first five
+  local mirror starters have mutually private global obstructions.
 - Open. Decide the conductor-20 ideal, or compute the one-dimensional
   elliptic relaxation test at 349. The original marked ideal and the
   characteristic-zero symmetric-fifth rank remain open.

@@ -16,8 +16,9 @@ For the parameter-zero Fricke seed, put \(K=\mathbb Q(\sqrt{94})\) and
 Thus at least two independent global mirror virtual units have local
 depth at least 31. A quartic descent at the coefficient prime
 \(\Pi=\sqrt3\) and an independent elliptic root-number computation
-both give the odd parity needed at seven. Their representatives and
-the value of \(b\) remain open.
+both give the odd parity needed at seven. The [[file:report--elliptic-rank-two.org][two central derivatives]]
+now prove that these classes can be supplied by Mordell–Weil points.
+Their coordinates and the value of \(b\) remain open.
 
 The local comparisons also connect two previously separate tests at
 349. A marked-field virtual unit of depth at least 32 with a nonzero
@@ -289,7 +290,8 @@ is \(\mathcal O_3/(\Pi^2)\). In the basis \((\Pi t,t)\) for any
 module generator \(t\), the Fricke operator is
 \(\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\).
 This determines the action up to choice of basis. In particular
-the Mordell–Weil rank over \(K\) is zero or two. To pass to seven,
+the three-descent bounds the Mordell–Weil rank over \(K\) by two.
+The [[file:report--elliptic-rank-two.org][derivative computation]] attains this bound. To pass to seven,
 apply [[https://msp.org/ant/2013/7-5/ant-v7-n5-p03-s.pdf#page=17][Nekovář, Theorem 4.3(b)]] to \(\mathcal B/\mathbb Q\). The base
 and coefficient fields are totally real, the dimension is the
 coefficient degree, the endomorphism ring is maximal, and the pole
@@ -373,8 +375,8 @@ single witness.
 - Settled. The Fricke action at three is one nilpotent Jordan block.
   The local root numbers independently give the same elliptic parity.
 - Open. The smallest possible elliptic seven-Selmer dimension is two.
-  A bound below six would prove equality. The quartic descent leaves
-  the actual Mordell–Weil rank at zero or two.
+  A bound below six would prove equality. Since the Mordell–Weil rank
+  is two, equality is equivalent to vanishing of seven-primary Sha.
 - Open. To lower the symmetric-fifth bound, certify the dimension
   of the reflected ray space or exhibit a globally admissible marked
   class with a nonzero moment. The two guaranteed depth-31 mirror
