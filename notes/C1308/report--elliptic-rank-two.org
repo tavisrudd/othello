@@ -178,6 +178,30 @@ ideal via the mirror injection. Certifying the fixed-line ray witness
 additionally requires a marked moment, as in the
 [[file:report--fixed-tate-witness.org][two-place comparison]].
 
+The [[file:fricke_seed_point_local.py][point evaluator]] accepts rational coordinates in the quadratic
+basis and compares each point with its Fricke image. Its local
+controls distinguish a nonzero class from its sevenfold multiple
+at all three places. A second derivation gives a small test on the
+good curve. Let \(M=K_7(\varpi)\), \(\varpi^2=-7\), and transport
+\(P\) to the anti-invariant point \(Q\in E(M)\). The ramified
+involution fixes the residue field, so the reduction of \(Q\) is
+two-torsion and \(2Q\) is formal. The formal logarithm preserves
+valuations on the maximal ideal since the absolute ramification
+index is two. Its anti-invariant image is \(\varpi\mathcal O_{K_7}\).
+As multiplication by two is invertible modulo seven, this gives
+\[
+ P\in7B(K_7)\quad\Longleftrightarrow\quad
+ t(2Q)\in\varpi^3\mathcal O_M,
+ \qquad t=-x/y
+\]
+on a good integral Weierstrass model, with \(t(O)=0\).
+For a formal anti-invariant point divisible by seven in \(E(M)^-\),
+its divisor by seven is formal as well, since the reduction of the
+divisor is killed by both two and seven. Using \(64Q\) gives the
+same depth test. Globally, rank two and absence of seven-torsion
+give \(\dim\Sha[7]=s-2\equiv0\pmod4\). Thus any certified bound
+\(s\le5\) would prove \(\Sha[7^\infty]=0\). Such a bound remains open.
+
 * An explicit soluble three-covering
 :PROPERTIES:
 :ID: org:01a2328f-b679-75fd-aa8f-c98c6f57e040
@@ -213,6 +237,23 @@ exact polynomial factorization over \(K\) excludes all 58. The
 small-box reference implementation verifies the native sieve. This
 leaves the coordinates and the mod-seven image of a generator open.
 
+The [[file:fricke_seed_cover_minimum.json][finite-place minimization]] gives a globally integral ternary cubic
+whose discriminant ideal equals the minimal discriminant ideal of
+its Jacobian \(B\). Only the two primes over three have positive
+initial level. At \(a\equiv-1\bmod3\) the level drops twice by one.
+At \(a\equiv1\bmod3\) two transformations give a net drop of one.
+The certificate gives the invertible coordinate change and equation
+scale. This uses the ternary-cubic minimization over number fields
+in [[https://arxiv.org/abs/0908.1741][Cremona–Fisher–Stoll]]. The subsequent real-place computation uses
+the two embeddings of this particular quadratic field.
+
+The [[file:fricke_seed_cover_reduction.json][joint reduction and search]] uses six integer coordinates for the
+three integral variables over \(K\). Reduction at six degree-one
+places eliminates all 119,390,824 primitive rows modulo sign in
+\([-12,12]^6\). Some rows intersect the previous search. One explicit
+row outside the old box has primitive old \(Z\)-coordinates
+\((-37,-40,71,-37)\). These exclusions leave global solubility intact.
+
 * Replay and mystery ledger
 :PROPERTIES:
 :ID: org:01a2328f-b678-7661-aaa7-4907f50e3f27
@@ -226,6 +267,9 @@ gp -fq fricke_seed_weight_two_primes.gp > /tmp/fricke-weight-two-primes.txt
 sage -python fricke_seed_elliptic_derivative.py --prime-table /tmp/fricke-weight-two-primes.txt --cutoff 2000000 --both | cmp - fricke_seed_elliptic_derivative.json
 sage -python fricke_seed_elliptic_derivative.py --self-test
 sage -python fricke_seed_three_cover.py --check
+sage -python fricke_seed_cover_minimum.py --check
+sage -python fricke_seed_cover_reduction.py --check
+sage -python fricke_seed_point_local.py --check
 sha256sum -c fricke_seed_elliptic_rank.sha256
 #+end_src
 
@@ -240,8 +284,8 @@ The [[file:fricke_seed_elliptic_rank.sha256][manifest]] includes both generators
   points supply two mirror classes, and strict characteristic-zero
   elliptic localization vanishes.
 - Open. The cover has a rational point over \(K\), but coordinates
-  are missing. Finite-place minimization and joint reduction of all
-  three coordinates offer a more targeted point search.
+  are missing. The globally minimal model and its reduced six-coordinate search
+  exclude the stated box. The local tests await a global witness.
 - Open. Compute the local index or bound the finite strict group.
   Neither the conductor-20 ideal nor the symmetric-fifth rank follows
   from the analytic rank of the auxiliary elliptic curve.
