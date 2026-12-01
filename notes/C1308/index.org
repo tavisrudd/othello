@@ -56,7 +56,9 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   nondivisibility. In the [[file:report--mirror-kummer-search.org][second cyclic sextic]], all 4,096 shifts of the
   local starter tested have independent good-prime obstructions.
   Their [[file:report--mirror-pencil-obstruction.org][entire product span]] therefore misses the desired class.
-  In the original field the
+  A [[file:report--torus-isogeny.org][degree-seven isogeny of a rational surface]] realizes this
+  descent. Genuine mirror units can all be recovered from
+  [[file:report--torus-unit-trace.org][integral traces in degree 32]]. In the original field the
   [[file:report--tate-line-residue.org][Tate residue equation]] cuts
   the old seven-dimensional candidate kernel to five over \(\mathbb F_7\).
   The [[file:report--degree-sixteen-support.org][degree-16 test]] decides the outside-prime valuation condition

@@ -35,8 +35,8 @@ geometry accounts for every class in a seven-adic Selmer group.
   [[file:../C1308/report--tate-line-residue.org][residue equation at 349]] give an upper bound from one ray class
   component. [[file:../C1308/report--reflected-ray-bound.org][Reflection at seven]] turns the conductor-32 rank into
   three residue-field equations on global mirror virtual units. A
-  separate [[file:../C1308/report--septic-obstruction-at-349.org][degree-seven field test]] would detect
-  nondivisibility of the marked ideal class.
+  [[file:../C1308/report--torus-isogeny.org][degree-seven torus isogeny]] realizes the descent and gives the
+  [[file:../C1308/report--septic-obstruction-at-349.org][field test]] for nondivisibility of the marked ideal class.
 - *Division fields.* Infinitely many geometric isogeny classes with the Fano
   pair have [[file:../C1308/report--adelic-inversion.org][independent, full 7- and 47-adic images]]. Auxiliary Frobenius
   conditions at 47 can be imposed while keeping the 7-adic congruence

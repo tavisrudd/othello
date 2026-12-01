@@ -1,0 +1,144 @@
+#+title: Two rational tori with reflected degree-seven kernels on the Fricke seed
+#+date: 2026-11-30
+
+* The mirror field splits the kernel
+:PROPERTIES:
+:ID: org:01a23033-a198-768a-8182-3eaf668aabbd
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+On the positive-sign seed the two faithful Kummer problems are
+degree-seven isogeny descents on two-dimensional tori. Each isogeny
+kernel splits over the other sextic field. The earlier genus-12
+covers are pullbacks of one of these isogenies. Its fibre on the
+explicit starter has the two desired splitting types at 349 and is
+ramified at 677. The [[file:report--torus-unit-trace.org][integral trace criterion]] gives a way to look
+for a global unit before testing its local equations.
+
+Use the [[file:report--mirror-kummer-search.org][two certified cyclic sextics]] over \(L=KH\) of degree 16 over
+\(\mathbb Q\). Let \(E\) denote either one, \(\chi\) its defining
+character and \(s\) the generator with \(\chi(s)=3\) in \(\mathbb F_7\).
+Write \(E_2,E_3\) for the intermediate fields of relative degrees two
+and three. The torus \(T_E\) is the common kernel of the norms to
+both fields inside \(\operatorname{Res}_{E/L}\mathbb G_m\).
+Over \(E\) its six successive coordinates are
+\((u,v,v/u,1/u,1/v,u/v)\), as follows directly from the two norm
+equations. This proves connectedness and dimension two. The action
+of \(s\) sends \((u,v)\) to \((v,v/u)\), so \(s^2-s+1=0\) in
+the endomorphism ring.
+
+Set \(\phi=s-3,\ \bar\phi=s^{-1}-3\), in additive notation for
+endomorphisms. Each has determinant seven and \(\phi\bar\phi=[7]\).
+In split coordinates \(\phi(u,v)=(v/u^3,1/(uv^2))\). Its kernel
+consists of \((z,z^3)\), \(z\in\mu_7\). If \(g|_E=s^j\), the descent
+action on the first coordinate of a point is \(g\) applied to its
+coordinate numbered \(-j\). On this kernel it raises \(z\) to
+\(\epsilon(g)3^{-j}\), where \(\epsilon\) is the cyclotomic character.
+Thus
+\[
+   T_M[\phi]\simeq\mathbb F_7(\kappa),\qquad
+   T_F[\phi]\simeq\mathbb F_7(\theta).
+\]
+Here \(M,F\) are the original and mirror sextics and
+\(\theta\kappa=\epsilon\). These finite groups are Cartier dual.
+The tori themselves have different minimal splitting fields and
+their rational character representations admit no nonzero
+\(L\)-homomorphisms between them. The duality occurs on their
+seven-point kernels.
+
+The connecting homomorphism gives
+\[
+ T_E(L)/\phi T_E(L)
+ \ \simeq\ H^1(L,\mathbb F_7(\epsilon/\chi))
+ \ \simeq\ (E^\times/E^{\times7})_{\chi}.
+\]
+Indeed restriction to \(E\) kills \(H^1(L,T_E)\) by Hilbert 90, so
+restriction followed by corestriction shows that six kills it. Its
+\(\phi\)-kernel is killed by seven and hence vanishes. The second
+isomorphism follows by restriction across the prime-to-seven
+extension and Kummer theory over \(E\), where \(\epsilon/\chi\)
+acts as \(\epsilon\). Descent imposes the indicated \(\chi\)-eigencondition.
+An arbitrary torus point can have both primitive components modulo
+seventh powers. In the displayed isomorphism its representative is
+the first split coordinate of \(\bar\phi\) of that point.
+
+* The genus-12 cover and the degree-seven field
+:PROPERTIES:
+:ID: org:01a23033-a198-768a-8182-3eaea7799e8c
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+Write \(b=(-1,2,3,1,-2,-3)\) for the [[file:report--mirror-pencil-obstruction.org][old projector]] in
+\(\mathbb Z[\langle s\rangle]\), and set \(c=s^{-1}(1-s^2)(1-s^3)\).
+The latter takes values in \(T_E\). Multiplication of polynomials
+modulo \(s^6-1\) gives
+\[
+                 \bar\phi c=b,\qquad \phi b=7c .
+\]
+For a candidate \(\alpha\) put \(Q=c(\alpha)\), and write its first two
+coordinates as \(A,B\). Solving \(\phi(u,v)=Q\) gives
+\[
+        v=A u^3,\qquad u^7=(A^2B)^{-1}=b(\alpha).
+\]
+The degree-seven fibre is defined over \(L\). Its displayed Kummer
+equation is over \(E\). Translating the target by a fixed torus point
+realizes any twist in the faithful Kummer component. Applied to an
+affine pencil, the equation gives the previous six branch points
+and genus 12. The opposite isogeny over \(b(\alpha)\) already has
+the section \(c(\alpha)\).
+
+For the mirror starter the [[file:fricke_seed_torus_septic.json][septic certificate]] computes the fibre at the
+two marked places over 349. A trace of the six coordinates has
+irreducible characteristic polynomial at \(z=75\). At \(z=278\)
+a weighted trace separates all seven rational points. These are
+two local choices of a generator of the same finite cover. At 677
+the [[file:fricke_seed_mirror_starter_support.json][starter valuation]] is nonzero modulo seven after projection,
+so the Kummer fibre ramifies there. This is an explicit ramified
+example of the [[file:report--septic-obstruction-at-349.org][affine septic construction]]. An everywhere-unramified
+extension over \(M\) is still required to detect the marked class.
+
+* What the stabilization paper shares
+:PROPERTIES:
+:ID: org:01a23033-a198-768a-8182-3eaded75f518
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+In the [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][second-stabilization proof]] the rational surface is the residual
+torus \(T_0/T_3\) in the quotient of the projective Cox model.
+Both arguments use rationality of two-dimensional tori.
+The Galois actions say more about the relationship.
+[[https://doi.org/10.1070/IM1967v001n03ABEH000580][Voskresenskii, On two-dimensional algebraic tori II]].
+
+The [[file:../../papers/cubic-stabilization-irrationality/verification/slice-cover-certificate.json][type \(I_3\) character matrices]] for the residual torus are
+\[
+ J=\begin{pmatrix}-1&0\\1&1\end{pmatrix},\qquad
+ R=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}.
+\]
+They satisfy \(J^2=R^3=1\) and \(JRJ=R^{-1}\), giving image \(S_3\).
+On restriction to rotations, \(R-2\) and \(R^{-1}-2\) are
+degree-seven isogenies with product \([7]\). They are the same
+Eisenstein-integer factors as above, where \(R=s^2=s-1\).
+For the full type \(I_3\) action the reflection exchanges them.
+The two rotation eigenlines modulo seven are distinct, with
+eigenvalues 2 and 4. The reflection swaps them, so neither descends
+as a seven-point subgroup over that base. Dualizing the lattice and
+applying the cyclotomic scalar twist preserves this conclusion.
+The quadratic extension fixed by the rotations defines both
+isogenies. The Fricke sextic gives a globally defined choice.
+
+* Replay and open questions
+:PROPERTIES:
+:ID: org:01a23033-a198-768a-8182-3eac1c20a4df
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+From =notes/C1308= run =sage -python fricke_seed_torus_septic.py --check=
+with SageMath 10.9. The [[file:fricke_seed_torus.sha256][manifest]] pins the local field inputs, checker
+and output. The proof of the unramified class-group pairing and
+its three shallower ray conditions is in the [[file:report--reflected-ray-bound.org][reflection report]].
+
+- Settled. The kernel character determines the opposite sextic,
+  and the group-ring factorization identifies the genus-12
+  construction with the correctly oriented isogeny pullback.
+- Open. Certification of genuine unit images at seven and of the
+  mirror class-group component is still needed for the rank bound.

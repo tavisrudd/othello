@@ -1,0 +1,215 @@
+#+title: Finding genuine mirror units from integral traces of degree 32
+#+date: 2026-11-30
+
+* An exact search for units
+:PROPERTIES:
+:ID: org:01a23033-a189-7230-a2b6-597c43d15374
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+Let \(E=F\) be the degree-96 mirror, \(L=KH\) the degree-16 base,
+and \(E_2,E_3\) its quadratic and cubic intermediate fields over
+\(L\). Write \(T\) for the [[file:report--torus-isogeny.org][primitive sextic torus]]. Its integral
+points \(T_{\rm u}=T(L)\cap\mathcal O_E^\times\) have rank 16.
+They form a free module of rank eight over \(\mathbb Z[\zeta_6]\).
+Indeed the two conjugate primitive character multiplicities in the
+units are eight apiece by the [[file:report--reflected-ray-bound.org][archimedean unit calculation]]. The
+two norm conditions cut out precisely those characters over
+\(\mathbb Q\). A real embedding leaves only the torsion candidates
+\(\pm1\), and the cubic norm excludes \(-1\). The Eisenstein integers
+form a principal ideal domain. In particular \(T_{\rm u}/\phi T_{\rm u}\)
+has dimension eight over \(\mathbb F_7\), for \(\phi=s-3\).
+This quotient injects into \(T(L)/\phi T(L)\): if \(\phi(w)\) is
+a unit, applying \(\bar\phi\) shows that \(w^7\) is a unit as well.
+The projected unit classes in either description therefore agree
+by the primitive eigenspace decomposition.
+
+Every nonidentity point of \(T_{\rm u}\) can be found by enumerating
+\(h\in\mathcal O_{E_2}\setminus L\). With \(\bar h\) the quadratic
+conjugate, put \(A=h+\bar h,\ B=h\bar h\), and form
+\[
+ G_h(X)=X^3-AX^2+(A+B-3)X-(A^2-2A-2B+2).
+\]
+The exact acceptance test is that \(G_h\) have a root
+\(x\in E_3\setminus L\). Recover the unit by
+\[
+       u=\frac{x+1-h}{x^2-1-hx+\bar h}.
+\]
+This search enforces global integrality before evaluating the three
+local equations at seven. In particular it avoids computing the
+full degree-96 unit group in order to certify an individual unit.
+
+If the genuine units span all six \(\mathbb F_7\) coordinates of
+the three equations, the full virtual-unit image also has rank six.
+The [[file:report--reflected-ray-bound.org][reflected formula]] then gives
+\(\dim V_F[25]=2+a_F\), where \(a_F=\dim(\mathrm{Cl}(F)/7)_\kappa\).
+The known Fano lower bound \(\dim V_F[25]\ge4\) already forces
+\(a_F\ge2\) in that case. If \(a_F=2\) and the units surject, the
+seven-adic Selmer dimension over \(K\) is exactly two. If \(a_F=4\)
+and the units surject, its upper bound is four. None of these
+unit ranks or class-group ranks has been established on the seed.
+
+To prove the test, let \(u_i\) be the three conjugates of a torus
+point over \(E_2\). Their product is one, and the quadratic
+involution sends each \(u_i\) to \(u_i^{-1}\). Thus \(h=\sum u_i\)
+and the \(u_i\) are roots of
+\(P_h(Z)=Z^3-hZ^2+\bar h Z-1\). Integrality of \(h\) is necessary
+and sufficient for this torus point to be a unit, by the monic
+polynomial and its constant coefficient. The same trace polynomial
+over finite fields is the representation used by XTR. Here the
+integral trace must reconstruct a root in a fixed number field.
+[[https://www.cs.ru.nl/E.Verheul/papers/crypto2000/crypto2000.pdf#page=4][Lenstra and Verheul, The XTR Public Key System, Lemma 2.2.1]].
+
+If \(h\in L\) then \(P_h\)
+has the root 1. The odd-degree cyclic extension \(E/E_2\) contributes
+no quadratic roots, so \(u\in E_2\), and the cubic norm yields
+\(u^3=1\). Only the identity occurs in this field. For a nonidentity
+point the traces \(x_i=u_i+u_i^{-1}\) are distinct. If one lies in
+\(L\), all three are equal, which would confine a three-element orbit
+to at most two roots. Expanding their elementary symmetric functions
+gives \(G_h\).
+
+Conversely suppose \(G_h(x)=0\) with \(x\in E_3\setminus L\).
+Reduce \(P_h(Z)\) modulo \(Z^2-xZ+1\). Its remainder is \(DZ-N\)
+with \(D=x^2-1-hx+\bar h,\ N=x+1-h\).
+The resultant of these two monic polynomials, with the quadratic
+first, is \(-G_h(x)\): it is the product over the three roots of
+\(P_h\) of \(u_i^2-xu_i+1\). The three formal traces have polynomial
+\(G_h\) even before one knows their splitting field.
+If \(D=0\), a common root forces \(N=0\), contrary to
+\(h\notin L=E_2\cap E_3\). Thus \(u=N/D\) solves both equations.
+Since \(x=u+u^{-1}\notin L\), \(u\notin E_2\) and \(P_h\) is its
+cubic minimal polynomial there. Over \(E_3\) it has degree two:
+if \(u\in E_3\), subtracting the two conjugates of \(P_h(u)=0\)
+gives \(u(u+1)=0\), contrary to \(x\notin L\). Its two relative
+norms are therefore one. The proof also gives the necessary
+discriminant test
+\[
+ \operatorname{disc}(G_h)=(h-\bar h)^2\operatorname{disc}(P_h),
+ \qquad
+ \operatorname{disc}(P_h)=(B+6A+9)^2-4(A+3)^3 .
+\]
+Indeed \(x_i-x_j=(u_i-u_j)(1-u_k)\). The discriminant of a
+primitive generator of the cyclic cubic \(E_3/L\) is a nonzero
+square in \(L\). Matching its splitting field remains necessary.
+
+* An archimedean obstruction in the recorded field coordinates
+:PROPERTIES:
+:ID: org:01a23033-a189-7230-a2b6-597bf0ac3a24
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+Let \(Y\) be the compact quadratic generator from the
+[[file:fricke_seed_mirror_field.json][mirror field model]], \(d=(Y-\bar Y)^2\), and write \(h=a+cY\)
+with \(a,c\in L\). For every genuine nonidentity torus unit,
+\[
+                  N_{L/H}(c)\notin\mathbb Q.
+\]
+In particular an arbitrary \(a\in L\) and any
+\(c\in K=\mathbb Q(\sqrt{94})\) can never give its trace. This
+excludes denominators and arbitrarily large coefficients throughout
+that family. In fact \(N_{L/H}(c)\) must generate the entire octic
+field \(H\) over \(\mathbb Q\). The [[file:report--positive-fibre-parity.org][full residual image over \(K\)]]
+acts doubly transitively on the eight marked lines. The action on
+the embeddings of \(H\) is therefore primitive already on restriction
+to \(G_K\), excluding proper intermediate fields of \(H/\mathbb Q\).
+The statement about the coefficient uses this specific basis. The
+underlying bound on \(h-\bar h\) is intrinsic.
+
+Write \(\iota\) for the nontrivial automorphism of \(L/H\).
+Integrality of \(h-\bar h\) implies \(c^2d\in\mathcal O_L\).
+If \(r=c\iota(c)\) is rational, then \(r^2 d\iota(d)\) is integral.
+The content of \(d\iota(d)\) in an integral basis of \(L\) is
+\(1,707,552=2\cdot924^2\). Hence the reduced denominator of \(r\)
+divides 924. Two real embeddings of \(L\) exchanged by \(\iota\)
+have \(d<0\). At both, the three \(u_i\) have absolute value one
+because the quadratic involution acts by complex conjugation.
+Thus \(|h-\bar h|\le6\) at each, giving
+\[
+       |r|\sqrt{d\iota(d)}\le36 .
+\]
+At this pair \(16,491,110,761<d\iota(d)<16,491,110,762\), which
+forces \(|r|<1/924\). Therefore \(r=c=0\) and the trace yields only
+the identity. The [[file:fricke_seed_torus_unit_trace.json][trace certificate]] checks the content in the
+maximal order and isolates all four real embeddings exactly.
+
+* A rational chart and its integrality test
+:PROPERTIES:
+:ID: org:01a23033-a189-7230-a2b6-597ae7207603
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+For an explicit chart put \(\delta=(Y-\bar Y)/2,\ D_0=\delta^2\).
+For \(x\in E_3\) let \(e_2(x)\) be the second elementary symmetric
+function of its conjugates over \(L\). The Cayley map
+\(u=(x+\delta)/(x-\delta)\) satisfies both norms precisely when
+\(e_2(x)=-D_0\). Every nonidentity torus point gives such an \(x\)
+by \(x=\delta(u+1)/(u-1)\).
+The [[file:fricke_seed_torus_chart.py][chart construction]] finds an \(L\)-basis \(p,q,r\) with
+\(e_2(vp+sq+tr)=vs-t^2\). Since \(D_0\) is a nonsquare,
+every affine solution has \(s\ne0\), and all are given by
+\[
+         x=sq+tr+\frac{t^2-D_0}{s}\,p,\qquad (s,t)\in L^\times\times L .
+\]
+This is the cyclic sextic torus chart in the actual mirror tower.
+Rubin and Silverberg use the quadratic-over-cubic norm description
+in their finite-field parametrization. [[https://www.math.uci.edu/~asilverb/bibliography/ceilidh.pdf#page=9][Rubin and Silverberg, Torus-Based Cryptography, §5.1]].
+
+For a chart point define \(W=N_{E_3/L}x+D_0\operatorname{Tr}_{E_3/L}x\).
+The norm of \(x-\delta\) to \(E_2\) is \(W\). Summing the three
+fractions giving \(u_i\) yields
+\[
+        h=3+\frac{4D_0}{W}(\delta-\operatorname{Tr}_{E_3/L}x).
+\]
+Thus an arbitrary chart point is a genuine unit exactly when
+\(h+\bar h\) and \(h\bar h\) are integral in the degree-16 base.
+For the 136 integer pairs \(1\le s\le8,\ |t|\le8\), a denominator
+outside \(\{2,7,11,47,349\}\) already occurs in the rational norm
+of \(u+u^{-1}-2\). At 23 the same test excludes 220 of 506 residue
+pairs with \(s\ne0\). These are obstructions to integrality.
+Divisibility of valuations by seven, the weaker virtual-unit
+condition, is a separate test. [[file:fricke_seed_torus_chart.json][Chart certificate]].
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a23033-a189-7230-a2b6-5979d6c6706f
+:ADDED: [2026-11-30 Mon 23:03]
+:END:
+
+The first [[file:fricke_seed_torus_trace_search.json][integral-trace run]] tested 9,610 elements. Its domain is
+an integer from \(-2\) to 2 plus a signed sum of one or two
+distinct nonconstant PARI integral-basis elements of \(E_2\).
+At the unique prime over seven both norms of a unit reduce to
+powers of the same element, since inertia acts through the full
+sextic group. Its square and cube must be one, so the trace must
+reduce to 3. This leaves 112 traces, including 64 outside \(L\).
+At the two degree-one places of \(L\) above 17 with \(z=16,10\),
+the prescribed cubic splits completely. Each reduction of \(G_h\)
+must therefore split, allowing repeated roots. The first place
+leaves 12 traces and the second eliminates all 12. The search
+finds no nonidentity unit in this specified pool.
+
+From =notes/C1308= with SageMath 10.9, run
+
+#+begin_src sh
+sage -python fricke_seed_torus_chart.py --check
+sage -python fricke_seed_torus_unit_trace.py --check
+sage -python fricke_seed_torus_trace_search.py --check
+sha256sum -c fricke_seed_torus.sha256
+#+end_src
+
+The [[file:fricke_seed_torus.sha256][manifest]] records hashes and sizes. The trace checker independently
+verifies the polynomial identities on the split torus and on the
+integral cyclotomic example \(u=\zeta_7\); the latter is a control
+over a different field. The chart checker compares its closed norm
+formula with tower arithmetic on an explicit point.
+
+- Settled. Enumerating integral traces in the quadratic subfield
+  captures the entire global torus-unit group. An exact archimedean
+  and denominator calculation removes the rational-relative-norm
+  slopes in the compact quadratic basis.
+- Open. The rank of the three local equations on these eight unit
+  classes is uncomputed. Independent seventh-power residues at
+  auxiliary primes can certify independence of units found this
+  way. A basis for these units still leaves the mirror class-group
+  contribution in the [[file:report--reflected-ray-bound.org][ray bound]].
