@@ -1,0 +1,285 @@
+#+title: Descending the Fano pair to two conjugate symmetric-fifth motives
+#+date: 2026-11-30
+
+* Two different outcomes in the same family
+:PROPERTIES:
+:ID: org:01a22f58-dbfa-722d-b5a4-5eae2b3157a6
+:ADDED: [2026-11-30 Mon 19:04]
+:END:
+
+Let \(K=\mathbb Q(\sqrt{94})\), \(D=\mathbb Q(\sqrt3)\), and use the
+[[file:report--fricke-cycle-pair.org][norm-27 family and its cycles]] with
+\(u=(-11+\sqrt{94})(1+t\sqrt{94})/(1-t\sqrt{94})\). The elliptic curve
+is \(E_u=C_z\) with \(z=(5u^2-729)/(u^2-5)\).
+Each of the two coefficient embeddings of \(D\) gives a degree-six
+symmetric-fifth motive over \(\mathbb Q\) carrying an explicit nonzero
+Fano class. Their product is the symmetric-fifth L-function over \(K\).
+This applies on the previously certified smooth progression \(t\in115\mathbb Z\).
+It is independent of the proposed analytic comparison on 176c2.
+
+| Parameter | Sign of each descended factor | Consequence at the arithmetic center \(s=3\) |
+|-----------+-------------------------------+----------------------------------------------|
+| \(0\) | \(+1\) | The order over \(K\) is zero or at least four. Exact order two is excluded. |
+| \(-230\) | \(-1\) | Each factor vanishes. The order over \(K\) is at least two. |
+
+The calculations below distinguish the two signs. At both parameters
+the seven-adic Selmer rank over \(K\) is at least two. At the first,
+the Bloch–Kato rank conjecture would force rank at least four, hence
+another pair of independent seven-adic directions. At the second, exact
+order two requires two simple zeros. Neither the exact Selmer ranks nor
+the exact analytic orders are known here.
+
+* Motives, cycles and Selmer groups over the rationals
+:PROPERTIES:
+:ID: org:01a22f58-dbfa-722d-b5a4-5eadec75cf6e
+:ADDED: [2026-11-30 Mon 19:04]
+:END:
+
+Write \(E=E_u\), let \(\sigma\) generate \(\mathrm{Gal}(K/\mathbb Q)\),
+and use the degree-three isogeny \(\lambda:E^\sigma\to E\) with
+\(\lambda\,{}^\sigma\lambda=[3]\). For an embedding of \(D\) into a
+coefficient field, define a two-dimensional representation \(r_+\) on
+the Tate module of \(E\) with extended scalars. Use its ordinary action
+on \(G_K\), and use \(\lambda g/\sqrt3\) on \(g\notin G_K\).
+The isogeny identity proves the group law, including the product of
+two elements outside \(G_K\). The Weil pairing scales by three under
+\(\lambda\), so \(\det r_+=\varepsilon_\ell\) on both cosets.
+Changing the sign of \(\sqrt3\) gives
+\(r_-=r_+\otimes\eta_K\) where \(\eta_K\) is the quadratic character of
+\(K\). The same construction uses rational isogenies of the degree-one
+motives and is compatible across coefficient primes.
+
+Let \(M_\pm=\operatorname{Sym}^5 r_\pm(-2)\) and
+\(V=\operatorname{Sym}^5 V_7(E)(-2)\). Each \(M_\pm\) has a perfect
+alternating pairing valued in the cyclotomic character. The odd power
+gives \(M_-=M_+\otimes\eta_K\). Over \(D_7=\mathbb Q_7(\sqrt3)\),
+\[
+ (\operatorname{Ind}_{G_K}^{G_{\mathbb Q}}V)\otimes D_7
+       \simeq M_+\oplus M_- .
+\]
+At the level of cycles regard \(E^5/K\) as a scheme over \(\mathbb Q\)
+by composition of structure maps. After base change it has two geometric
+components. On the projected degree-five motive of this scheme, the
+conjugate isogenies give a rational off-diagonal correspondence \(T\)
+satisfying \(T^2=3^5\). Over \(D\) its two projectors are
+\((1\pm T/(9\sqrt3))/2\). Applied to the cycle \(B\), their restrictions
+on the chosen component are
+\[
+ Z_\pm=\tfrac12\bigl(B\pm A/(9\sqrt3)\bigr).
+\]
+The old seven-adic independence of \(A,B\) survives scalar extension,
+so both projected classes are nonzero. They are classes on motives
+over \(\mathbb Q\) with \(D\)-coefficients.
+
+Shapiro's lemma respects the finite local conditions. Away from seven
+use inertia restriction and the decomposition by places. At seven use
+Shapiro on both sides of the map defining the crystalline condition.
+The two summands are exchanged by coefficient conjugation, so their
+Selmer dimensions over \(D_7\) agree, and
+\[
+ \dim_{D_7} H^1_f(\mathbb Q,M_+)
+ =\dim_{D_7} H^1_f(\mathbb Q,M_-)
+ =\tfrac12\dim_{\mathbb Q_7} H^1_f(K,V).
+\]
+Thus one upper bound over the coefficient field would settle both
+algebraic ranks for a given fibre.
+
+* Automorphy and what coefficient conjugation controls
+:PROPERTIES:
+:ID: org:01a22f58-dbfa-722d-b5a4-5eacaac4c2c1
+:ADDED: [2026-11-30 Mon 19:04]
+:END:
+
+The abelian surface \(\operatorname{Res}_{K/\mathbb Q}E\) has rational
+endomorphism algebra \(D\). Over \(K\), the two non-CM elliptic factors
+are isogenous, so the algebra becomes \(M_2(\mathbb Q)\). Descent acts
+on this algebra by conjugation by the matrix interchanging the factors
+with square three. Its centralizer is \(D\). Thus the surface is simple
+of \(\mathrm{GL}_2\)-type over \(\mathbb Q\). By [[https://arxiv.org/abs/alg-geom/9208002][Ribet, Theorem 4.4]],
+and [[https://www.math.ucla.edu/~shekhar/papers/results.pdf][Khare–Wintenberger, Section 10.2]], the two representations come
+from conjugate non-CM weight-two newforms \(f_+,f_-\) with trivial
+nebentypus. Their quadratic inner twist is \(f_-=f_+\otimes\eta_K\).
+[[https://arxiv.org/abs/2009.07180][Newton–Thorne]] supplies the cuspidal symmetric-power transfers. Artin
+formalism, including the ramified factors, gives in the weight-five
+arithmetic normalization
+\[
+ L_K(\operatorname{Sym}^5 E,s)
+ =L_+(s)L_-(s),\qquad L_\pm(s)=L(\operatorname{Sym}^5 f_\pm,s).
+\]
+
+Both factors have the same sign. At a finite prime use the algebraic
+weight-five Weil–Deligne normalization and standard conductor-zero
+additive character. With conductor exponent \(a\) the local epsilon
+constant at zero is the unitary root number times \(p^{3a}\). That
+root number is a sign by self-duality with trivial unitary determinant.
+Changing coefficient embedding commutes with epsilon constants (and
+the determinant correction for monodromy). Conjugating the additive
+character changes it by a unit, on which the determinant is trivial.
+Thus the rational number \(\pm p^{3a}\) and the conductor are unchanged.
+At infinity the Hodge types coincide. See [[https://arxiv.org/abs/1312.3485][Česnavičius, Theorem 1.1]]
+for coefficient change in Deligne's local theory.
+
+There is a stronger conclusion about vanishing itself. [[https://arxiv.org/pdf/1106.4249#page=31][Grobner–Raghuram, Section 8.1.4]]
+treats odd symmetric powers. In rank six the exterior-square
+decomposition, in unitary normalization with trivial determinant, is
+\(\operatorname{Sym}^{8}\oplus\operatorname{Sym}^{4}\oplus 1\).
+Newton–Thorne supplies the cuspidal transfers in degrees eight, five
+and four required there. The symmetric fifth admits a Shalika model,
+and the arithmetic center three is critical (the Hodge pairs are
+\((0,5),(1,4),(2,3)\) and their reverses). [[https://arxiv.org/pdf/1106.4249#page=35][Their Corollary 8.5.1]]
+then gives \(L_+(3)=0\) if and only if \(L_-(3)=0\). Their rational
+cohomological normalization differs by the common norm twist specified
+in Section 8.1.4. It gives the same assertion at the corresponding
+critical point. The theorem makes no claim about conjugating derivatives.
+
+Consequently exact total order two requires the common sign to be minus.
+In that case \(L_K''(3)=2L_+'(3)L_-'(3)\), so a single rigorous
+nonzero curvature certificate for the product would suffice to show
+that both zeros are simple.
+
+* Local signs for the two specified fibres
+:PROPERTIES:
+:ID: org:01a22f58-dbf9-7391-a6ea-9a3a506f6ef2
+:ADDED: [2026-11-30 Mon 19:04]
+:END:
+
+The [[file:fricke_descent_signs.json][certificate]] gives the complete bad reduction data over \(K\).
+Away from 2 and 47 the extension is unramified. At either parameter
+11 is inert of type \(I_0^*\). The tame quadratic inertia character
+acts as a scalar on the symmetric fifth. The unramified unitary part
+has determinant one, so its root number after this twist is
+\(W(\xi)^6=\xi(-1)^3=-1\). At \(t=0\), 349 splits and the reduction
+is split multiplicative, of types \(I_1,I_3\). At \(t=-230\) the
+split multiplicative primes are 624191 and 13863233539.
+Each contributes minus one from the six-dimensional special
+representation. The extra primes 13, 61 and 6277 on the second curve
+have type II over \(K\), tame inertia order six, and \(p=1\bmod12\).
+Frobenius fixes the two inertia lines, so each of the three dual
+character pairs has root number \(\theta^j(-1)=1\) for \(j=1,3,5\).
+Both curves have good reduction at 3. At infinity the three factors
+give \(i^{6+4+2}=1\).
+
+At 47 the reduction over the ramified quadratic field is type II,
+with minimal discriminant valuation two. Its tame inertia has order
+six. Over \(\mathbb Q_{47}\) the inertia eigencharacter therefore has
+order twelve, since its square generates the restricted characters.
+Frobenius interchanges its eigenlines as \(47=-1\bmod12\). After
+unitary normalization the two-dimensional representation is induced
+from a character \(\mu\) of the unramified quadratic field. Its
+determinant is one, so \(\mu(47)=-1\) and its unit part is trivial on
+base-field units. The symmetric fifth is the sum of the three induced
+characters \(\mu^j\), \(j=1,3,5\), by pairing opposite monomials.
+The unramified induction constant for our additive character is one.
+On the residue quotient of order 48 the trace-zero line represents
+the element of order two; every character of order dividing twelve
+takes value one there. The conductor-one Gauss sum therefore gives
+minus one on each pair, including its uniformizer factor. The product
+is minus one. The script checks the trace-bucket Gauss sums exactly.
+
+* The dyadic sign
+:PROPERTIES:
+:ID: org:01a22f58-dbf9-7391-a6ea-9a39d0607b51
+:ADDED: [2026-11-30 Mon 19:04]
+:END:
+
+Both curves have type II, minimal discriminant valuation 10 and
+elliptic conductor exponent 10 over \(K_2\). The induced four-dimensional
+conductor is \(|\mathrm{disc}(K)|^2N(\mathfrak f_E)\); coefficient
+conjugation gives equal conductor exponents on its two rank-two
+summands. Since \(v_2(376)=3\) and the ramified place has residue
+degree one, each descended rank-two conductor exponent is eight.
+
+Here are the reasons a quadratic character computation suffices at 2.
+
+1. The rational 3-isogeny over \(K_2\) preserves a line on \(E[3]\).
+   Inertia has trivial determinant there, so the wild 2-group in the
+   triangular residual image consists of scalar signs. The kernel of
+   reduction in the 3-adic group is pro-three, hence wild inertia over
+   \(K_2\) acts by scalar signs also in characteristic zero. Over
+   \(\mathbb Q_2\) projective wild inertia therefore has order at most
+   two. It is central in projective inertia, and the quotient is cyclic
+   of odd order. Potential good reduction makes these groups finite.
+   Projective inertia is cyclic, so all inertia operators commute.
+2. Good reduction requires ramification index divisible by three,
+   since \(12\mid10e\) after passing to good reduction. Thus the
+   finite inertia image has a nontrivial projective tame 3-part (a
+   scalar of order three would violate determinant one). Frobenius
+   acts by squaring on tame inertia and interchanges the two inertia
+   lines. Again the unitary representation is induced from \(\mu\)
+   on the unramified quadratic field \(M=\mathbb Q_2(\omega)\),
+   \(\omega^2+\omega+1=0\). It has \(\mu(2)=-1\) and is trivial on
+   base-field units. Unramified induction gives conductor exponent four
+   for \(\mu\). All its odd powers in the symmetric fifth retain that
+   conductor because they preserve the order of every wild value.
+3. Put \(\delta=1+2\omega=\sqrt{-3}\). After removing the unramified
+   uniformizer sign, the character is trivial on \(\mathbb Q_2^\times\).
+   The [[https://www.math.iitb.ac.in/~dprasad/lift.pdf#page=4][Fröhlich–Queyrut formula]] gives its sign as its value on
+   \(\delta\). The removed factor contributes \((-1)^4=1\). Since
+   \(\delta^2=-3\) is a rational unit, each odd power gives the same
+   sign \(\mu(\delta)\).
+4. In \(MK_2\) take \(\beta=1+\sqrt{94}\,\omega^2\). Its norm to
+   \(M\) is \(1-94\omega=\delta-96\omega\), congruent to \(\delta\)
+   modulo 16. Thus \(\mu(N\beta)=\mu(\delta)\). This unit acts by
+   that same scalar sign on both inertia lines. By local reciprocity
+   its value can be read on the kernel of the 3-isogeny over \(MK_2\).
+   In the [[file:../C1307/report--elliptic-factor.org][root model]] the kernel coordinate
+   \(x=3(z-5)(z+27)\) has \(y^2=108^2(z-5)^3(z+27)\).
+   The target has the dual kernel character, identical over \(MK_2\)
+   because that field contains the cube roots of unity. Consequently
+   \(\mu(\delta)=(\beta,(z-5)(z+27))_{MK_2}\). It is minus one at
+   both parameters. The computation checks the result again by the
+   product of all odd-place Hilbert symbols in the biquadratic field.
+   The three dyadic Gauss sums also evaluate directly to minus one.
+
+* Verification and next target
+:PROPERTIES:
+:ID: org:01a22f58-dbf9-7391-a6ea-9a387024d34d
+:ADDED: [2026-11-30 Mon 19:04]
+:END:
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+set -o pipefail
+sage -python fricke_descent_signs.py | cmp - fricke_descent_signs.json
+sha256sum -c fricke_descent_signs.sha256
+#+end_src
+
+The [[file:fricke_descent_signs.sha256][manifest]] pins the 5,789-byte script, the 2,697-byte result and the
+3,835-byte parameter and isogeny input. The script uses Tate's algorithm
+for bad reduction. At 2 it checks global Hilbert reciprocity and directly
+sums primitive characters of the local unit quotient modulo 16 with
+the measured trace-zero sign. At 47 it groups the finite-field sum by
+trace. The arithmetic uses exact cyclotomic and number-field operations.
+The calculations support the two tabulated fibres. The deduction from
+local parameters to Weil representations is the mathematical argument
+above and merits independent local review.
+
+The negative-sign example gives one geometric class and at least one
+analytic zero per coefficient embedding. Its weight-two modular level is
+already \(14670797589825205191215770227762273536\). A search for a
+smaller-conductor negative-sign curve with a surviving local Fano class
+is a better route to a certified first derivative and a Selmer upper
+bound. Proving simplicity and a one-dimensional coefficient-field
+Selmer space on infinitely many fibres would require uniform input for
+both of those bounds.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22f5c-0420-7376-a5b4-b64266e14364
+:ADDED: [2026-11-30 Mon 19:08]
+:END:
+
+- The positive-sign seed poses a geometric question. If the rank conjecture
+  holds, it has a second independent Selmer class over the coefficient
+  field. Finding its source would give a test of what the cubic construction misses.
+- The negative-sign fibre poses two independent arithmetic questions.
+  Is either factor's seven-adic Selmer dimension at most one? Are both
+  first derivatives nonzero? A single Selmer bound settles the first
+  question for both embeddings. A nonzero product of derivatives settles the second.
+- A height comparison with the arithmetic theta cycles of
+  [[https://arxiv.org/abs/2006.06139][Li and Liu]] would require a correspondence identifying their cycles with
+  the projected Fano classes, including the fields of definition. An Euler
+  system would additionally need classes for a fixed motive over varying
+  fields with norm relations and a reciprocity law. The Fricke isogeny
+  relates conjugate fibres and supplies neither comparison.

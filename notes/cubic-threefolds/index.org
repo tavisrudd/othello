@@ -26,7 +26,10 @@ geometry accounts for every class in a seven-adic Selmer group.
   bound proving spanning applies to the named curve. The [[file:../C1308/report--fricke-cycle-pair.org][Fricke symmetry]]
   explains why the two classes come together. Over \(\mathbb Q(\sqrt{94})\)
   it forces even seven-adic Selmer dimension and gives rank at least two
-  on infinitely many geometric isogeny classes.
+  on infinitely many geometric isogeny classes. The [[file:../C1308/report--coefficient-descent.org][descended classes and root numbers]]
+  give two examples worth distinguishing. At parameter −230 each factor
+  has a geometric class and a forced central zero. At parameter zero the
+  rank conjecture predicts at least four Selmer dimensions over the quadratic field.
 - *Analytic rank on 176c2.* A [[file:../C1308/report--joint-frobenius-and-period.org][working proof]] gives exact order two
   for the symmetric-fifth L-function at \(s=3\). It uses a nonzero
   Fano class at 29 and the [[file:../C1308/report--inertia-and-shimura-cohomology.org][unitary cohomology comparison at 349]].

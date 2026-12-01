@@ -43,6 +43,10 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
 - The [[file:report--fricke-cycle-pair.org][Fricke isogeny]] exchanges the classes. Over \(\mathbb Q(\sqrt{94})\)
   this gives two independent Fano classes on infinitely many geometric
   isogeny classes and forces even seven-adic Selmer dimension.
+  The [[file:report--coefficient-descent.org][coefficient-field descent]] gives one nonzero class on each of two
+  conjugate factors over the rationals. The local sign calculations force
+  analytic order at least two at parameter −230 and exclude exact order
+  two at parameter zero. The exact ranks on these fibres remain open.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two

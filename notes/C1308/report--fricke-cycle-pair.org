@@ -210,8 +210,10 @@ follows from the shape. The identity concerns the conjugate quadratic
 fibres.
 
 The pair is the smallest nonzero orbit allowed by the isogeny. The
-seven-adic upper bound on 176c2 comes from its arithmetic. The analytic
-rank on the quadratic family and an upper bound there remain open.
+seven-adic upper bound on 176c2 comes from its arithmetic. The
+[[file:report--coefficient-descent.org][descended root numbers]] force two central zeros on one quadratic fibre
+and exclude exact order two on another. Both exact orders and a
+seven-adic upper bound for either fibre remain open.
 The Beilinson–Bloch–Kato rank conjecture predicts the geometric and
 analytic counts should agree when the cycles exhaust the Selmer group.
 On 176c2 a rank-two *leading-term* comparison would additionally require

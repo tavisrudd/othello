@@ -1257,6 +1257,14 @@ rationals. A cold review found no fatal error and recommends major revision,
 particularly specialist verification of the localized cohomology comparison.
 [Referee assessment](C1308/report--analytic-rank-referee.org). [Selmer basis and certificate](C1308/report--unconditional-selmer-basis.org) · [Analytic argument](C1308/report--joint-frobenius-and-period.org)
 
+Over \(\mathbb Q(\sqrt{94})\), the cubic pencil gives two independent Fano
+classes on infinitely many geometric isogeny classes. A degree-three isogeny
+descends the construction to two conjugate motives over the rationals, each
+with a nonzero class. At parameter −230 both symmetric-fifth factors have a
+forced central zero. At parameter zero exact total order two is excluded,
+so the rank conjecture predicts a second pair of Selmer classes. The exact
+ranks on these two fibres remain open. [Descent and sign calculation](C1308/report--coefficient-descent.org).
+
 This began as quarantined research built after the fifth paper was frozen, and
 it now has several manuscript outputs of its own. The **one-stabilization epilogue** proves
 that \(X\times\mathbf P^1\) is irrational for every smooth complex cubic
