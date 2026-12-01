@@ -91,8 +91,10 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   The [[file:report--principal-miller-divisors.org][two principal node divisors]] are explicit. Ordinary Jacobian reduction of
   their balanced coefficient carries leads to a [[file:report--bounded-miller-at-349.org][prime-field Miller computation]]
   with 144 and 157 evaluated witnesses of pole degree at most 8,838. A
-  nodal control has order seven. The target calculation still needs the
-  global section spaces of the smooth quotient.
+  nodal control has order seven. A split grid gives native products on
+  1,880 sextic values for fixed deck sign and certifies a 66-dimensional
+  trace span through eight infinity fibres. The next requirement is a
+  full basis through three infinity fibres on the smooth quotient.
   The [[file:report--fixed-tate-witness.org][fixed-line test at 349]] reduces to one mirror
   ray ideal of conductor exponent 20. Its nonvanishing would prove
   nondivisibility of the ramified-line ideal and improve the
