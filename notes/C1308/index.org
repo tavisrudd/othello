@@ -49,8 +49,10 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   two at parameters zero and 115. The [[file:report--positive-fibre-parity.org][parity and direct descent analysis]]
   finds that zero is supersingular at seven and 115 is ordinary. For
   the seed, [[file:report--seed-local-unit-equations.org][five equations at seven]] give an upper bound from one ray
-  class rank. The full degree-96 integer ring is explicit. Computing
-  the rank of the global unit images and the exact Selmer ranks remains open.
+  class rank. In the full degree-96 integer ring, [[file:report--targeted-prime-relations.org][17 targeted ratios]]
+  yield a seven-dimensional space of products meeting the local tests.
+  Every nonzero product in that space retains obstructions at seven or
+  more other rational primes. The global unit images and Selmer ranks remain open.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two

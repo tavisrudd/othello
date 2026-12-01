@@ -34,6 +34,9 @@ The finite condition consists of the three deepest local unit directions.
 One can now test a global candidate by reduction modulo \(\mathfrak P^{32}\).
 The four global unit images and the ray class rank have yet to be determined.
 The lower bound over \(K\) remains two. Seven-parity predicts at least four.
+The [[file:report--targeted-prime-relations.org][targeted relation search]] constructs products satisfying the local
+condition and three chosen prime-ideal constraints and bounds the number
+of other primes where those products still fail.
 
 * The three finite depths
 :PROPERTIES:
