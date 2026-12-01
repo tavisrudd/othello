@@ -1,0 +1,245 @@
+#+title: A prescribed seven-isogeny over the degree-16 Fricke line field
+#+date: 2026-12-01
+
+* The two exceptional local conditions
+:PROPERTIES:
+:ID: org:01a2322a-89fc-759e-8de3-1f72ea267d90
+:ADDED: [2026-12-01 Tue 08:12]
+:END:
+
+The mirror-field rank problem on the supersingular Fricke seed can be
+tested on an elliptic curve over the line field \(L\) itself. At
+parameter \(\lambda=2\) its dual isogeny Selmer group consists exactly
+of the mirror virtual units satisfying two extra unramified local
+equations. Both are defined over the original line field. The two equations
+occur at split multiplicative primes above 241 and
+939647066822877166132000557586601.
+
+Write \(\phi:A\to A'\) for the marked seven-isogeny and
+\(S'=\operatorname{Sel}_{\hat\phi}(A'/L)\) for the dual isogeny
+Selmer group. Compose localization at seven with the six-dimensional
+shallow quotient (depths 1, 13, 19) to obtain the map \(P_7\).
+Set \(n=\dim_{\mathbb F_7}\ker(P_7|S')\). Then
+\[
+ n\le \dim V_F[25]\le n+2.
+\]
+The order-twelve symmetry makes the middle space linear over
+\(\mathbb F_{49}\), so its dimension over \(\mathbb F_7\) is even.
+The two known Fano directions give a lower bound of four for this
+space, and the reflected ray bound puts the characteristic-zero
+Selmer dimension at most \(\dim V_F[25]-2\). Hence \(n\le5\)
+proves that the characteristic-zero symmetric-fifth Selmer dimension
+over \(K=\mathbb Q(\sqrt{94})\) is at most four. A bound \(n\le3\) proves
+that it is exactly two. Only a certified upper bound on this one
+kernel is needed. No such numerical bound has been obtained.
+
+* A marked curve with ordinary reduction over the local splitting field
+:PROPERTIES:
+:ID: org:01a2322a-89fc-759e-8de3-1f71ef3679a6
+:ADDED: [2026-12-01 Tue 08:12]
+:END:
+
+Greenberg, Rubin, Silverberg and Stoll, Theorems 3.6 and 3.10, give
+the prescribed-character family over any number field. One uses the
+cubic character \(\kappa^4\), then twists by the quadratic character
+\(\kappa^3\). Remark 3.13 identifies the marked parameter curve as a
+twist of \(X_1(7)\). The family and its rational parametrization are
+prior work. The calculation here selects and verifies a member for
+the specific [[file:report--reflected-ray-bound.org][Fricke ray bound]].
+[[https://arxiv.org/pdf/1007.4617#page=11][Greenberg–Rubin–Silverberg–Stoll]].
+
+Let \(F/L\) be the sextic mirror with character \(\kappa\),
+\(F_3\) its cubic subfield and \(\delta^2=d\) its marked quadratic
+radicand. The abscissas \(x_1,x_2,x_4\) of the seed torsion line
+give \(r=(x_1-x_2)/(x_2-x_4)\). Its cubic rotation \(q\) sends
+\(r\) to \(-1/(1+r)\). In the chart
+\[
+ r_\lambda=(\lambda r-1)/(r+\lambda+1),\qquad
+ t=r_\lambda/(1+r_\lambda)
+\]
+we have \(q(t)=(t-1)/t\). Indeed the change in \(r\) commutes with
+its rotation. It is invertible for \(\lambda=2\), and varying
+\(\lambda\) parametrizes the twisted line, since the determinant
+of the fractional linear map from \(\lambda\) to \(r_\lambda\)
+is \(r^2+r+1\ne0\).
+
+The Tate model has \((a_1,a_2,a_3,a_4,a_6)=(1-c,-b,-b,0,0)\)
+with \(c=t(t-1), b=tc\) and \(P=(0,0)\). Its abscissas on
+\(P,2P,4P\) are \(0,b,c\). Put
+\[
+ m=1+t^{-2}+(t-1)^{-2},\quad s=\delta m,\quad
+ A:\ y^2=x^3-s^4c_4(t)x/48-s^6c_6(t)/864 .
+\]
+The multiplier satisfies \(q(m)=t^2m\). With \(q\) fixing \(\delta\),
+the coefficients descend to \(L\) and the point with short
+coordinates \((s^2b_2/12,-s^3b/2)\) goes to its double.
+Applying the rotation three times gives \([8]P=P\) for the
+nonzero point. The quadratic involution negates it. Thus the marked
+kernel has character \(\kappa\) and the dual kernel has character
+\(\theta=\epsilon/\kappa\), where \(\epsilon\) is cyclotomic modulo
+seven. These assertions are checked directly in the field tower.
+
+Take \(\lambda=2\). In the degree-48 cubic field over the rationals,
+the unique prime above seven has residue degree two. The absolute
+norms of \(r-4,r_2-2,t-3\) have seven-adic orders \(4,44,44\).
+So the Tate model reduces to its smooth fibre at \(t=3\bmod7\).
+The reduced discriminant is 1 and the marked point generates all
+seven points over \(\mathbb F_7\). Over the
+completion \(D\) of \(F\), the short model is isomorphic to this
+good ordinary model and \(\phi\) has étale kernel. Over \(D\) its
+boundary lands in unramified cohomology, by étaleness. On this
+unramified line the totally ramified group of \(D/L_v\) acts by the
+nontrivial kernel character. The invariant subspace is zero. Restriction
+is injective since the extension degree is six. Thus the \(\phi\)
+point image at \(v\mid7\) is zero, and local Tate duality makes the
+dual point image the full local cohomology. The calculation uses the
+marked reduction, since the value of \(j\) alone cannot determine
+the orientation.
+
+* Away from seven and the global rank criterion
+:PROPERTIES:
+:ID: org:01a2322a-89fc-759e-8de3-1f70784a5433
+:ADDED: [2026-12-01 Tue 08:12]
+:END:
+
+Write \(U=(t^3-8t^2+5t+1)/(t(t-1))\in L\). The quotient
+coordinate gives
+\[
+ J(U)=(U^2+13U+49)(U^2+5U+1)^3/U,\quad
+ j(A)=J(U),\quad j(A')=J(49/U).
+\]
+The checker verifies the second curve by Vélu's formulas. Away from
+seven poles of \(j(A)\) are exactly the zeros and poles of \(U\).
+Positive valuation gives the canonical Tate kernel (the pole order
+of the quotient is seven times that of the source). Negative
+valuation gives the noncanonical kernel. At a potentially
+multiplicative place the character of the noncanonical kernel is
+the quadratic Tate splitting character. Its quadratic part here is
+\(-7d\) for the dual kernel and \(d\) for the marked kernel. The
+square classes also agree with the independent \(-c_6(A)\) test.
+
+| Pole order of \(j(A)\) | Type of \(\phi\) | Split rational primes | Nonsplit rational primes |
+|------------------------+------------------+-----------------------+--------------------------|
+| 1 | canonical | 241, 939647066822877166132000557586601 | 17, 601, 255217 |
+| 7 | noncanonical | none | 17096415008838059, 20724489363795251 |
+
+Each entry denotes a unique simple prime of \(U\) with absolute
+ramification and residue degrees one. Factoring the numerator and
+denominator ideals separately proves completeness. The poles of
+\(j\) also certify that this specialization is non-CM.
+
+At potentially good places of residue characteristic other than
+seven, geometric component groups have order prime to seven.
+Over the strict henselization multiplication by seven is surjective
+on points, so both Kummer images are unramified. Equality follows
+from the local isogeny index formula: the differential is a unit
+and both Tamagawa numbers are prime to seven, so the seven-part
+of the cokernel order equals the rational kernel order. This is
+the order of the unramified cohomology of the kernel.
+
+At a split Tate place the canonical map is \(x\mapsto x^7\) from
+\(E(q)\) to \(E(q^7)\). Its point image in cohomology is full,
+and its dual has zero point image. Relative to unramified conditions
+this adds one dimension to the canonical side and removes one on
+the dual side. At a nonsplit multiplicative place pass to the
+quadratic splitting field. The discrepancy is a line with nontrivial
+quadratic action, so it has no invariants. Equivalently for the
+noncanonical kernel its unramified group is zero, and the assertion
+for the canonical kernel follows by duality. All archimedean
+cohomology vanishes at the odd prime seven.
+
+Let \(E\) be the two split places in the table. After pairing with
+the marked generator over \(F\), everywhere unramified conditions
+away from seven and the full condition at seven give exactly
+\(V_F\). Restriction and corestriction work since \([F:L]=6\). At the same time,
+the valuation component at seven is killed by the nontrivial
+inertia character. Thus
+\[
+ S'=\ker\big(V_F\longrightarrow
+             \textstyle\bigoplus_{v\in E} H^1_{\rm ur}(L_v,A'[\hat\phi])\big).
+\]
+Both targets have dimension one. Intersect with the shallow kernel to
+obtain the bounds on \(n\) above. This also shows why the two split
+primes can be treated individually and why their mere presence does
+not prove the two equations independent. In the opposite direction
+\[
+ a_F=\dim\ker\big(\operatorname{Sel}_\phi(A/L)\longrightarrow
+       \textstyle\bigoplus_{v\in E}
+       H^1(L_v,A[\phi])/H^1_{\rm ur}(L_v,A[\phi])\big)
+\]
+by unramified reflection. All other local conditions already agree.
+Global Selmer duality gives
+\(\dim S'-\dim\operatorname{Sel}_\phi=8-2=6\): the unmodified
+full/strict pair has dimensions \(8+a_F,a_F\) by the unit sequence
+and reflection. Changing at the two split primes subtracts one per
+place from their dimension difference. Cassels' isogeny ratio supplies
+a consistency check on a classical descent. The shallow localization rank remains an independent input.
+[[https://arxiv.org/abs/1010.3334][Miller–Stoll, explicit descent over the rationals]].
+
+One cheaper pair of certificates would also suffice. The difference
+of six proves that the auxiliary dual Selmer group already has
+dimension at least six. If a descent bounds it by seven, then
+\(a_F\le\dim\operatorname{Sel}_{\phi}\le1\). Its
+\(\mathbb F_{49}\)-structure forces \(a_F=0\). One explicit mirror
+virtual unit with any nonzero shallow coordinate would then give
+\(j\ge2\) by the same order-twelve symmetry on the shallow image.
+The ray bound \(6+a_F-j\) would be at most four. The witness can
+come from any construction of a global mirror virtual unit.
+
+* What the auxiliary quadratic extension costs
+:PROPERTIES:
+:ID: org:01a2322a-89fc-759e-8de3-1f6fae061d88
+:ADDED: [2026-12-01 Tue 08:12]
+:END:
+
+For the previous [[file:report--mirror-elliptic-descent.org][complex-multiplication curve]] over \(L(\omega)\),
+let \(s\) be its common isogeny Selmer dimension, \(k\) the full
+localization rank of the opposite \(\phi\)-Selmer group, and \(h\)
+the shallow rank of \(W_F\cap W_{F^\flat}\). Here \(W_i\) denotes
+the full local image of mirror virtual units in field \(i\) and
+flat means twist by \(-3\). Write \(j=\dim P_7 W_F\). For actual
+ranks, the exact identity is
+\[
+ j-a_F=(h+k-s)+a_{F^\flat}+(j-h).
+\]
+Indeed the kernel of full localization for \(\phi\) is strict at
+both primes over seven. The involution interchanging the two primes
+preserves this kernel. Its even and odd parts are respectively
+the strict virtual units for \(M\) and \(M^\flat\), of dimensions
+\(a_F\) and \(a_{F^\flat}\) by reflection. The twisted character
+pair is still independent: the original compositum is unramified
+over \(L\) at three, whereas \(L(\sqrt{-3})\) is ramified there.
+Over this quadratic field the two pairs coincide. Their products
+are both \(\epsilon\) and their completions at seven agree. The same
+reflection proof applies. Thus \(s-k=a_F+a_{F^\flat}\), and
+\(j-h\ge0\) measures the shallow image lost to matching. This
+explains the advantage of working over \(L\) and why a small CM
+Selmer dimension alone does not settle the original problem.
+
+* Genus twelve, replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a2322a-89fc-759e-8de3-1f6ee2fc3fc3
+:ADDED: [2026-12-01 Tue 08:12]
+:END:
+
+The genus-12 comparison can be decided at the level of marked cyclic
+covers. In Greenberg–Rubin–Silverberg–Stoll's Theorem 5.4 the six
+branch exponents modulo seven are three copies each of 1 and \(-1\).
+For a nonconstant [[file:report--mirror-pencil-obstruction.org][mirror projector pencil]] the six exponents are
+\((-1,2,3,1,-2,-3)\), all distinct modulo seven. A change of base
+coordinate permutes the exponents and a deck-generator change
+multiplies them all by one unit. Hence the cyclic covers are
+geometrically inequivalent with their deck groups. Their Chabauty
+point list over the rationals supplies no point list for the mirror.
+
+From =notes/C1308= run =sage -python fricke_seed_line_isogeny.py --check=
+with SageMath 10.9 and =sha256sum -c fricke_seed_line_isogeny.sha256=.
+The [[file:fricke_seed_line_isogeny.json][certificate]] contains the two short coefficients over the degree-16
+power basis, absolute norm orders, the marked good reduction and
+the complete pole table. An independent calculation used the
+denominator ideal of \(j\) directly and checked splitting by
+\(-c_6\) on the short model. Both calculations use PARI for number
+field arithmetic. The remaining arithmetic input is a global
+isogeny descent with the specified shallow condition. Working over a
+smaller base does not by itself lower the degree of the kernel
+splitting field used by a descent algorithm.

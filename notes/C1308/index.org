@@ -71,12 +71,13 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   confine potential detecting exponents to a triangle boundary. The
   first possible boundary is excluded for sixteen rational scalars.
   The [[file:report--mirror-unit-evaluation.org][mirror local evaluator]] now checks all six shallow coordinates on
-  actual field elements. A [[file:report--mirror-elliptic-descent.org][CM elliptic curve with the prescribed kernel]]
-  reaches all of them locally. Its global isogeny Selmer image at seven
-  is the intersection of the mirror and its explicit quadratic twist's
-  virtual-unit images. An upper bound on either CM isogeny Selmer group
-  and lower bounds on the two local images give a single-curve sufficient
-  test for the symmetric-fifth upper bound of four. All three numbers are open.
+  actual field elements. The [[file:report--mirror-elliptic-descent.org][ordinary CM curve]] reaches these directions
+  locally but requires matching with a quadratic twist. An explicit
+  [[file:report--line-field-elliptic-descent.org][seven-isogeny over the degree-16 line field]] removes that constraint.
+  Its dual Selmer group consists of the mirror virtual units subject
+  to two known local equations away from seven. A shallow kernel of
+  dimension at most five proves the symmetric-fifth upper bound of
+  four. Its dimension remains open.
   The [[file:report--torus-curves-and-base-change.org][genus bound for rational families]] identifies the cubic
   base change where relative quadratic units can generate that source.
   In the original field the

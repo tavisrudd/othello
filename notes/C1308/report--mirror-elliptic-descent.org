@@ -27,6 +27,10 @@ of virtual units described below. The
 tested abscissa expressions. The original [[file:report--reflected-ray-bound.org][ray bound]] still needs the
 image of global virtual units and the class-group contribution.
 
+An [[file:report--line-field-elliptic-descent.org][explicit non-CM specialization over the line field]] now realizes
+the same local orientation at seven. Its only extra conditions on
+global mirror virtual units occur at two split multiplicative primes.
+
 * The mirror as the field of a complex-multiplication isogeny kernel
 :PROPERTIES:
 :ID: org:01a2320b-72a0-7715-aa97-29e88ec2aa2b
