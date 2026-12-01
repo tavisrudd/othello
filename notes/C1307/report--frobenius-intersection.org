@@ -75,6 +75,7 @@ Equivalently \(\bigwedge^2 W=3\oplus3'\oplus4\) and
 
 * Size of the geometric pairing
 :PROPERTIES:
+:CUSTOM_ID: geometric-pairing
 :ID: org:01a22d22-8fdc-73a5-9288-a3568582ae53
 :ADDED: [2026-11-30 Mon 08:46]
 :END:

@@ -16,12 +16,14 @@ exact order 29. This result is independent of the analytic rank-zero theorem.
 
 The prime 29 satisfies the six admissibility conditions in Definition 5.1.6 of
 [[https://arxiv.org/pdf/2509.18615v1][Peng, On the Beilinson–Bloch–Kato conjecture for polarized motives]] for this
-symmetric fifth over F. Taking Theorem 5.1.8 of that preprint as stated gives
+symmetric fifth over F. Assume the [[file:report--localized-comparison.org][localized unitary comparison]]
+and its integral boundary compatibility at 29, and that Peng's reciprocity
+law applies with both prescribed places above 349. Under these hypotheses
+the rank-zero implication in Theorem 5.1.8 gives
 \[
      L(\operatorname{Sym}^5 E,3)=0,\qquad
      \operatorname{ord}_{s=3}L(\operatorname{Sym}^5 E,s)=2.
 \]
-There is a qualification to citing this as an unconditional result.
 For the ranks involved here, Peng's proof of Proposition 3.2.4 sends the
 reader to a prospective sequel to Kisin–Shin–Zhu for Hypothesis 3.2.3.
 It cites Chen–Zou for the endoscopic classification. The remaining input

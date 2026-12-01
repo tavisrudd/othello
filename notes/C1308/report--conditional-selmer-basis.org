@@ -39,6 +39,7 @@ rank equality with analytic order under the two stated inputs together.
 
 * Four units and two independent equations
 :PROPERTIES:
+:CUSTOM_ID: unit-kernel
 :ID: org:01a22ea0-77bf-70ba-9edb-f33d1398e9c0
 :ADDED: [2026-11-30 Mon 15:43]
 :END:

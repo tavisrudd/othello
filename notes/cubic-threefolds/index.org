@@ -12,61 +12,16 @@ irrationality after the first stabilization for every smooth complex
 cubic threefold. The two-factor paper exhibits a family where the
 second stabilization is rational. See the [[file:../../papers/summary/README.md][manuscript overview]].
 
-The current arithmetic work uses the Fano surface of lines on a cubic
-threefold to construct cycles on the fifth power of an elliptic curve.
-On the elliptic curve 176c2 this gives an explicit instance in which
-geometry accounts for every class in a seven-adic Selmer group.
+The [[file:findings.org][findings outline]] is the entry point for the Fano-cycle work and its
+connections to stabilization. It links each result to its proof,
+computational evidence and outstanding checks. On 176c2, two Fano
+cycles give a [[file:findings.org::#basis][computer-assisted integral Selmer basis]]. The
+[[file:findings.org::#analytic][analytic order]] is zero or two, with a conditional argument for two.
 
-- *Proved on 176c2.* Two rational cycles are independent in the geometric
-  Griffiths group. Their images form an integral basis of the Selmer
-  group for the symmetric fifth at seven. The [[file:../C1308/report--unconditional-selmer-basis.org][basis theorem and certificate]]
-  remove the mixed-field GRH hypothesis.
-- *Reciprocal cubics.* The two sources of the 176c2 cycles have isomorphic
-  rational Chow motives over \(\mathbb Q(\sqrt{-11})\). Yet every isogeny
-  between their intermediate Jacobians has degree three times a square.
-  The [[file:../C1308/report--reciprocal-polarizations.org][degree argument]] holds for every smooth non-CM pair on the marked
-  reciprocal pencil. Whether their first stabilizations are birational is open.
-- *Family scope.* The [[file:../C1308/report--rational-pair-review.org][reciprocal-family argument]] gives two independent
-  classes for density one of positive integral parameters. The upper
-  bound proving spanning applies to the named curve. The [[file:../C1308/report--fricke-cycle-pair.org][Fricke symmetry]]
-  explains why the two classes come together. Over \(\mathbb Q(\sqrt{94})\)
-  it forces even seven-adic Selmer dimension and gives rank at least two
-  on infinitely many geometric isogeny classes. The [[file:../C1308/report--coefficient-descent.org][descended classes and root numbers]]
-  force a central zero on each factor at parameter −230. At parameters
-  zero and 115, seven-parity predicts at least four Selmer dimensions
-  over the quadratic field. The [[file:../C1308/report--positive-fibre-parity.org][positive-sign fibres]] admit different
-  tests because their reductions at seven are supersingular and ordinary.
-  For the supersingular seed, [[file:../C1308/report--seed-local-unit-equations.org][five equations at seven]] and a
-  [[file:../C1308/report--tate-line-residue.org][residue equation at 349]] give an upper bound from one ray class
-  component. [[file:../C1308/report--reflected-ray-bound.org][Reflection at seven]] turns the conductor-32 rank into
-  three residue-field equations on global mirror virtual units. A
-  [[file:../C1308/report--torus-isogeny.org][degree-seven torus isogeny]] realizes the descent and gives the
-  [[file:../C1308/report--septic-obstruction-at-349.org][field test]] for nondivisibility of the marked ideal class. The
-  [[file:../C1308/report--mirror-cubic-conductor.org][mirror unit calculation]] reduces the genuine-unit search to relative
-  quadratic units and three local coordinates over the field of order 49.
-  Two [[file:../C1308/report--mirror-unit-equation.org][marked torsion units]] can detect the ideal at 349 only on an
-  explicit boundary of exponent pairs. The [[file:../C1308/report--natural-isogeny-ray-kernel.org][natural minus-seven twist]]
-  gives an exact classical isogeny Selmer test over the degree-16
-  line field. Its kernel at depths 13 and 19 is the reflected ray
-  space. A kernel dimension of six bounds the symmetric-fifth rank
-  by four, and dimension four proves rank two. The auxiliary elliptic
-  twist has [[file:../C1308/report--elliptic-rank-two.org][analytic and Mordell–Weil rank two]] over the quadratic
-  field. Its points give two independent mirror classes of depth at
-  least 31. Their localization modulo seven is still unknown.
-  The [[file:../C1308/report--fixed-tate-witness.org][witness at 349]] exists exactly when a specified mirror ray ideal
-  is nonzero modulo seven. That ideal and the symmetric-fifth rank remain open.
-- *Division fields.* Infinitely many geometric isogeny classes with the Fano
-  pair have [[file:../C1308/report--adelic-inversion.org][independent, full 7- and 47-adic images]]. Auxiliary Frobenius
-  conditions at 47 can be imposed while keeping the 7-adic congruence
-  conditions fixed at any finite level.
-- *Analytic rank on 176c2.* A [[file:../C1308/report--joint-frobenius-and-period.org][working proof]] gives exact order two
-  for the symmetric-fifth L-function at \(s=3\). It uses a nonzero
-  Fano class at 29 and the [[file:../C1308/report--inertia-and-shimura-cohomology.org][unitary cohomology comparison at 349]].
-  The [[file:../C1308/2026-12-01-referee-response.md][December 1 referee response]] checks the two-place Hermitian pair
-  and Lee’s hypotheses. The full localized cohomology and integral
-  boundary comparison still await independent verification. The open
-  geometric problem on [[file:../C1308/index.org][C1308]] is a second rational class on the
-  minus-nineteen twist of 324c2.
+The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
+Its two marked residues at 349 and the local test at seven remain open.
+The [[file:../C1308/index.org][C1308 work card]] also tracks a second rational cycle on the
+minus-nineteen twist of 324c2.
 
 * Routing
 :PROPERTIES:

@@ -68,6 +68,7 @@ the field degree, contradicting independence. A relation over
 
 * Why the graphs evaluate the two rational cycles
 :PROPERTIES:
+:CUSTOM_ID: graph-functional
 :ID: org:01a22d9c-98b4-727e-9ffb-2680f4b0ad3d
 :ADDED: [2026-11-30 Mon 10:59]
 :END:

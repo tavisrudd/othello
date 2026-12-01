@@ -26,131 +26,12 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-For the elliptic curve 176c2 the symmetric fifth has seven-adic Selmer
-dimension two, with an integral basis supplied by two rational Fano
-cycles. The [[file:report--176c2-basis-reader.org][single-document basis proof]] collects the geometric and arithmetic
-inputs. The functional equation and certified curvature leave analytic
-orders zero and two. A [[file:report--joint-frobenius-and-period.org][working proof]] excludes zero using a separate
-29-adic argument. The [[file:2026-12-01-referee-response.md][December 1 referee response]] addresses the
-Hermitian pair and Lee's theorem. Independent verification of the full
-[[file:report--localized-comparison.org][packet and integral boundary comparison]] remains the analytic gate.
-
-- The [[file:report--rational-pair-97.org][cycle constructions]] prove independence. The [[file:report--unconditional-selmer-basis.org][basis theorem]] uses
-  seven-adic descent and a certified octic Hecke value to prove spanning.
-  The [[file:report--guere-and-reciprocal-partners.org][reciprocal source cubics]] are geometrically nonbirational with
-  isomorphic rational Chow motives over their common marking field.
-  The [[file:report--reciprocal-polarizations.org][marked polarizations]] have determinant ratio \(3^5\) on every
-  smooth non-CM reciprocal pair. Even their unpolarized integral Hodge
-  structures differ. Their paired odd quantum spaces with Euler operator
-  distinguish the split product fibres but become isometric at \(q=3\).
-  First-stabilization birationality remains open.
-- In the analytic argument, a [[file:report--order-two-at-29.org][nonzero Fano class at 29]] contradicts central nonvanishing over a
-  biquadratic field. The [[file:report--inertia-and-shimura-cohomology.org][inertia calculation at 349]] identifies the
-  Galois constituents in that argument. The [[file:report--central-vanishing-base-change.org][three nonzero twist values]]
-  and [[file:report--selmer-and-central-value.org][curvature bound]] give the exact order over the rationals.
-- The [[file:report--rational-pair-review.org][reciprocal family]] gives independence for density one of positive
-  integral parameters. The equality of ranks concerns 176c2.
-- The [[file:report--fricke-cycle-pair.org][Fricke isogeny]] exchanges the classes. Over \(\mathbb Q(\sqrt{94})\)
-  this gives two independent Fano classes on infinitely many geometric
-  isogeny classes and forces even seven-adic Selmer dimension.
-  The [[file:report--coefficient-descent.org][coefficient-field descent]] gives one nonzero class on each of two
-  conjugate factors over the rationals. The local sign calculations force
-  analytic order at least two at parameter −230 and exclude exact order
-  two at parameters zero and 115. The [[file:report--positive-fibre-parity.org][parity and direct descent analysis]]
-  finds that zero is supersingular at seven and 115 is ordinary. For
-  the seed, [[file:report--seed-local-unit-equations.org][five equations at seven]] give an upper bound from one ray
-  class rank. Among the bad primes [[file:report--relative-ray-and-fixed-support.org][one valuation orbit survives]],
-  above the ramified line-field prime at 349. Its class modulo seven
-  decides whether a virtual relation can realize this valuation.
-  A [[file:report--septic-obstruction-at-349.org][degree-seven extension with prescribed splitting]] would certify
-  nondivisibility. In the [[file:report--mirror-kummer-search.org][second cyclic sextic]], all 4,096 shifts of the
-  local starter tested have independent good-prime obstructions.
-  Their [[file:report--mirror-pencil-obstruction.org][entire product span]] therefore misses the desired class.
-  A [[file:report--torus-isogeny.org][degree-seven isogeny of a rational surface]] realizes this
-  descent. Genuine mirror units can all be recovered from
-  [[file:report--torus-unit-trace.org][integral traces in degree 32]]. The [[file:report--mirror-cubic-conductor.org][mirror unit calculation]] reduces
-  the genuine-unit source to four dimensions over the residue field of
-  order 49. For the [[file:report--mirror-unit-equation.org][two marked torsion units]], the valuations above 349
-  confine potential detecting exponents to a triangle boundary. The
-  first possible boundary is excluded for sixteen rational scalars.
-  The [[file:report--mirror-unit-evaluation.org][mirror local evaluator]] now checks all six shallow coordinates on
-  actual field elements. The [[file:report--natural-isogeny-ray-kernel.org][natural minus-seven twist]] realizes the
-  reflected ray space exactly as the kernel of two residue-field
-  coordinates on its dual seven-isogeny Selmer group over the line
-  field. Dimension at most six proves the symmetric-fifth upper
-  bound of four. Over the [[file:report--quadratic-elliptic-selmer.org][quadratic field]], the natural twist has
-  classical elliptic seven-Selmer dimension two modulo four. Its
-  [[file:report--elliptic-rank-two.org][two simple central zeros]] prove Mordell–Weil rank two and finite
-  Tate–Shafarevich group. Points supply two independent depth-31
-  mirror directions. A [[file:report--heegner-point.org][specific Heegner point]] and its Fricke translate span
-  the Mordell–Weil group up to finite index. Its real logarithm is
-  certified and one integer multiplier suffices for elliptic coordinate
-  recovery. The index at seven is open. At 349 the point is the trace
-  of the difference across one explicit horizontal 2-isogeny. Its
-  [[file:report--toric-character-at-349.org][quotient character lattice is saturated at seven]]. The [[file:report--marked-hecke-and-miller.org][marked Hecke calculation]] isolates the
-  residual line and removes the normalization torsion ambiguity. The
-  two [[file:report--marked-cm-coordinates.org][marked CM coordinates and the supersingular branches]] are now explicit
-  on the genus-2,209 curve.
-  The [[file:report--principal-miller-divisors.org][two principal node divisors]] are explicit. Ordinary Jacobian reduction of
-  their balanced coefficient carries leads to a [[file:report--bounded-miller-at-349.org][prime-field Miller computation]]
-  with 144 and 157 evaluated witnesses of pole degree at most 8,838. A
-  nodal control has order seven. A split grid gives native products on
-  1,880 sextic values for fixed deck sign and certifies a 66-dimensional
-  trace span through eight infinity fibres. A [[file:report--modular-miller-sections.org][weight-two reference divisor]]
-  reduces the required input to one basis of 2,211 forms with marked
-  and node evaluations. Level 4,418 supplies a 245-dimensional cusp
-  subspace. An exact decomposition of the full calculation reduces
-  the common input to 612 weight-two forms on the ordered genus-517
-  curve. Four mixed seeds have a [[file:report--mixed-hecke-orbit.org][good-prime Hecke orbit of rank 317]],
-  including 268 cuspidal directions. Adjoining the 27 single-endpoint
-  forms gives rank 341. Products of just 63 inputs through Hecke index
-  17 cover the required Fricke-plus weight four and all higher weights
-  six, eight and ten. All of weight four needs cutoff 45. The two marked
-  residues require values on the cusp jets, elliptic fibres and node
-  divisors. The primitive target rows take 904 and 879 ordinary
-  Jacobian operations.
-  The [[file:report--fixed-tate-witness.org][fixed-line test at 349]] reduces to one mirror
-  ray ideal of conductor exponent 20. Its nonvanishing would prove
-  nondivisibility of the ramified-line ideal and improve the
-  depth-32-only bound by two. On the [[file:report--line-field-elliptic-descent.org][ordinary auxiliary curve]], Poitou–Tate identifies
-  the two-prime correction with opposite valuations. The 288 tested
-  valuation directions at 241 miss the admissible space. The global
-  kernel dimension remains open.
-  The [[file:report--torus-curves-and-base-change.org][genus bound for rational families]] identifies the cubic
-  base change where relative quadratic units can generate that source.
-  In the original field the
-  [[file:report--tate-line-residue.org][Tate residue equation]] cuts
-  the old seven-dimensional candidate kernel to five over \(\mathbb F_7\).
-  The [[file:report--degree-sixteen-support.org][degree-16 test]] decides the outside-prime valuation condition
-  for any field element. The [[file:report--equivariant-denominator.org][general denominator criterion]]
-  applies to one-dimensional residual characters.
-  [[file:report--reflected-ray-bound.org][Reflection at seven]] identifies the conductor-32 ray rank with
-  the dimension of the mirror virtual units satisfying three
-  residue-field equations. Two relative ray norms also give a
-  sufficient upper-bound test.
-  The earlier [[file:report--targeted-prime-relations.org][bounded relation searches]] leave other prime obstructions.
-  The global unit images and the Selmer rank of this fibre remain open.
-- On an explicit progression with the two Fano classes, the
-  [[file:report--adelic-inversion.org][7- and 47-power division fields]] are linearly disjoint over \(K\)
-  and both images are full. Simultaneous inversion at every torsion
-  level explains why normalized torsion evaluations miss the required
-  odd Kummer component.
-
-The other named target is the minus-nineteen twist of 324c2. Its
-[[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two
-directions on the original fifth power over \(\mathbb Q(\sqrt{-19})\).
-The [[file:report--rational-cubic-isogeny-class.org][rational isogeny-class classification]] and
-[[file:report--isogeny-trace-obstruction.org][all-degree pencil obstruction]] explain why the direct rational
-constructions there supply only one line. The [[file:report--quadratic-fano-transfers.org][quadratic transfer classification]]
-leaves the third cyclotomic field open, with 74 lattices to test.
-The task headings below retain the classification and review evidence.
-
-The [[file:report--reciprocal-pair.org][reciprocal construction]] also gives pairs to test on 3776h2 and
-6480t1. The [[file:report--conjugate-places.org][conjugate-place construction]] gives rank at least two over
-\(\mathbb Q(\sqrt{181},\sqrt{421})\) and infinitely many geometric
-isogeny classes with the fields fixed. The [[file:report--certificate-review.org][certificate reviews]] connect
-these results to the [[file:../C1307/report--frobenius-intersection.org][C1307 seed]]. [[file:../C1306/index.org][C1306]] owns the generic specialization
-and isogeny-orbit arguments.
+The [[file:../cubic-threefolds/findings.org][cubic-threefold findings]] organize the results by mathematical question.
+For 176c2, start with the [[file:../cubic-threefolds/findings.org::#basis][integral Selmer basis and its independent checks]]
+or the [[file:../cubic-threefolds/findings.org::#analytic][conditional analytic comparison]]. For current arithmetic work,
+the [[file:../cubic-threefolds/findings.org::#mirror][mirror-field computation at the Fricke seed]] gives the remaining
+test at 349 and the separate local condition at seven. The
+[[file:../cubic-threefolds/findings.org::#twist][census on the minus-nineteen twist]] leads to this card's open geometric task.
 
 * Scope and gate
 :PROPERTIES:
@@ -160,8 +41,8 @@ and isogeny-orbit arguments.
 
 The geometric certificates give a rational cycle on the minus-nineteen
 twist and two independent rational cycles on the fifth power of 176c2.
-The working proof on 176c2 identifies the analytic order with the
-Selmer dimension. A second rational cycle on the twist remains open. Keep technical evidence under
+On 176c2 the analytic order is zero or two. Equality with the Selmer
+dimension requires the localized unitary comparison and its use in reciprocity. A second rational cycle on the twist remains open. Keep technical evidence under
 =notes/C1308/=.
 
 * DONE Certify the rational cycle on the minus-nineteen twist
@@ -197,7 +78,7 @@ The [[file:report--unconditional-selmer-basis.org][octic Hecke calculation]] pla
 \(Y=1/6028141824\) exactly. Both faithful seven-class components
 vanish and the two Fano classes span integrally.
 
-* DONE Prove central vanishing of the symmetric fifth on 176c2
+* DONE Give a conditional argument for central vanishing on 176c2
 :PROPERTIES:
 :ID: org:01a22ee2-71c1-75d1-bf84-f1fbee2d212e
 :ADDED: [2026-11-30 Mon 16:55]
@@ -208,7 +89,8 @@ vanish and the two Fano classes span integrally.
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
-The [[file:report--joint-frobenius-and-period.org][working local-to-global proof]] gives
+Assuming the [[file:report--localized-comparison.org][localized comparison and integral boundary compatibility]]
+and the applicability of Peng’s reciprocity law, the [[file:report--joint-frobenius-and-period.org][local-to-global argument]] gives
 \(\operatorname{ord}_{s=3}L(\operatorname{Sym}^5(176\mathrm{c}2),s)=2\).
 The positive unsquared Frobenius eigenline at 13 detects the rational
 class at the level-raising primes. The exact Frobenius pair on the

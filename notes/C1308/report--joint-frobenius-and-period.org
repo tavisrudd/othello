@@ -7,7 +7,10 @@
 :ADDED: [2026-11-30 Mon 17:55]
 :END:
 
-Let \(E:y^2=x^3-x^2-77x+289\). The working result for this curve is
+Let \(E:y^2=x^3-x^2-77x+289\). Assume the [[file:report--localized-comparison.org][localized unitary cohomology
+comparison]] at 29, including the integral boundary comparison at every
+level used, and the applicability of Peng's reciprocity law with the
+two prescribed places above 349. Under these hypotheses,
 \[
  \operatorname{ord}_{s=3}L(\operatorname{Sym}^5E,s)
    =\dim_{\mathbb Q_7}H^1_f(\mathbb Q,\operatorname{Sym}^5V_7(E)(-2))=2.

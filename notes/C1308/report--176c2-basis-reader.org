@@ -12,8 +12,9 @@ For \(E:y^2=x^3-x^2-77x+289\) and \(T=\operatorname{Sym}^5T_7(E)(-2)\),
 the two reciprocal Fano cycles \(A,B\) form a \(\mathbb Z_7\)-basis of
 the inverse image of \(H^1_f(\mathbb Q,T[1/7])\) in
 \(H^1(G_{\mathbb Q,\{2,7,11,\infty\}},T)\).
-This reader incorporates the geometric calibration, the named local
-calculations and the upper bound in a single Org export. The curve
+This computer-assisted proof incorporates the geometric calibration, the named local
+calculations and the upper bound in a single Org export. The [[file:../cubic-threefolds/findings.org::#basis][findings outline]]
+links each step to its certificates and the independent checks requested by the referee. The curve
 324c2 appears in the calibration. The two independence rows of the
 present theorem are measured on 176c2.
 
@@ -21,7 +22,7 @@ present theorem are measured on 176c2.
 |------+--------------------+-------------|
 | 1 | Two reciprocal cubic threefolds and five elliptic incidence maps | Projectors and half-traces integral at seven |
 | 2 | Degree-16 disjoint-edge calibration, arithmetic diagonal, Néron specialization | Graph rows at 23 and 97 have determinant 4 modulo 7 |
-| 3 | Bloch–Kato local conditions and the induced residual representation | Unit space of dimension four; two independent equations at 7 and 65,731 |
+| 3 | Bloch–Kato local conditions and the induced residual representation | Four unit directions, one local constraint at 7 and one global moment constraint measured at 65,731 |
 | 4 | Character component of the relative class number and unit index | Index 290,709; certified index bound 22,776,299 |
 | 5 | Octic Hecke value at one and rational isolation | Squared modulus in [0.859331516345, 0.859331530000]; both seven-class components vanish |
 
