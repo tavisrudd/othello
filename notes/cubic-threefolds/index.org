@@ -31,6 +31,8 @@ geometry accounts for every class in a seven-adic Selmer group.
   zero and 115, seven-parity predicts at least four Selmer dimensions
   over the quadratic field. The [[file:../C1308/report--positive-fibre-parity.org][positive-sign fibres]] admit different
   tests because their reductions at seven are supersingular and ordinary.
+  For the supersingular seed, the [[file:../C1308/report--seed-local-unit-equations.org][five local equations and maximal order]]
+  reduce the upper bound to one component of a ray class group.
 - *Analytic rank on 176c2.* A [[file:../C1308/report--joint-frobenius-and-period.org][working proof]] gives exact order two
   for the symmetric-fifth L-function at \(s=3\). It uses a nonzero
   Fano class at 29 and the [[file:../C1308/report--inertia-and-shimura-cohomology.org][unitary cohomology comparison at 349]].

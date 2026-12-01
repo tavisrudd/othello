@@ -7,6 +7,10 @@
 :ADDED: [2026-11-30 Mon 19:59]
 :END:
 
+The missing pair of Selmer classes is still a prediction. On this fibre
+we can now specify exactly what any proposed unit must do at seven and
+compute that test in the full ring of integers.
+
 For the \(t=0\) curve over \(K=\mathbb Q(\sqrt{94})\), let \(r\) be the Selmer
 dimension of one descended factor over \(\mathbb Q_7(\sqrt3)\). The
 dimension over \(K\) is \(2r\). Use the [[file:report--positive-fibre-parity.org][octic line field \(H\) and its
@@ -194,7 +198,10 @@ quotient by seven have the same character multiplicity by the
 elementary-divisor theorem over each unramified coefficient ring.
 Since \(\dim B=5\), taking dimensions gives the displayed
 ray rank minus one. In particular the existing Fano class already
-forces ray rank at least two in this specific character.
+forces ray rank at least two in this specific character. If the ray rank
+is two then the descended Selmer dimension is exactly one. The positive
+sign and coefficient-field parity predict ray rank at least three.
+Ray rank three gives the desired upper bound of two per descended factor.
 
 For computing the rank, the cyclic order-six action over \(KH\)
 suffices. Choose a generator \(g\) of \(\mathrm{Gal}(M/KH)\) and set
@@ -279,6 +286,28 @@ elements is precisely a nonzero rank-one tensor in
 why a very short element of full absolute degree can still be
 irrelevant, and gives an exact filter for the unit search.
 
+Even allowing norm transfers from other subfields of the same normal
+closure cannot reduce the source degree below 96. To see this, let
+\(Z\) be the scalar subgroup, of order twelve. The character
+\(\theta\) restricts faithfully to \(Z\). A subgroup \(J\) meeting
+\(Z\) nontrivially fixes only elements whose conjugates and multiplicative
+transfers have zero faithful projection. If \(J\cap Z=1\), it embeds
+in \(G/Z=\mathrm{PGL}_2(7)\), of order 336. If seven divides
+\(|J|\), then either its Sylow seven-subgroup is normal and its
+projective image lies in a Borel of order 42, or two unipotent
+subgroups generate \(\mathrm{SL}_2(7)\) in the lift, including \(-I\).
+If seven does not divide \(|J|\), its order divides 48. The only
+possibility above 42 is 48, which would contain a full projective
+Sylow two-subgroup. Such a group is dihedral of order 16, generated
+by the nonsplit torus of order eight and its Frobenius involution.
+It has no lift disjoint from the scalars: an order-eight rotation
+conjugate to its inverse would have inverse eigenvalues, whose ratio
+has order at most four. Its projective order would have to be eight.
+Thus \(|J|\le42\), so its fixed field has degree at least
+\(4032/42=96\). This argument concerns multiplicative transfers in
+the marked normal closure. It explains the lower degree limit of that
+particular way of finding units.
+
 * Global search and verification
 :PROPERTIES:
 :ID: org:01a22f8b-2a57-700a-9a33-5a1544998ffb
@@ -333,6 +362,63 @@ and the marked field input. The absolute discriminant check is independent
 of the HNF index calculation. A multiplication matrix checks the
 minimum norm computed by resultants in each search.
 
+An individual virtual unit can also be excluded without factoring its
+norm. For an integral candidate \(\alpha\) let \(n=N(\alpha)\) and
+\(c=n\,\operatorname{Tr}(1/\alpha)\), the linear coefficient of
+\(N(T+\alpha)\). Remove from \(|n|\) all prime support in \(c\) or
+the field discriminant. If the remaining cofactor is not a seventh
+power then some good prime \(\ell\) has \(7\nmid v_\ell(n)\) and
+\(\ell\nmid c\). Multiplication by \(\alpha\) modulo \(\ell\) has
+zero as a simple characteristic root. Since the reduced integer
+ring is a product of residue fields, there is exactly one prime
+ideal dividing \(\alpha\) over \(\ell\) and its residue degree is
+one. Its orbit over \(H\) is free. A nonzero valuation survives the
+faithful projector, so the candidate cannot give a virtual unit.
+This argument needs no assumption on the index of the order generated
+by \(\alpha\).
+
+The [[file:fricke_seed_virtual_screen.json][virtual-unit certificate]] checks this obstruction on every
+one of the 4,592 surviving maximal-order candidates. Moreover, their
+2,135 distinct absolute norms correspond to 2,135 single orbits under
+\(\operatorname{Gal}(M/H)\) and sign. The checker compares the relative characteristic polynomials
+over \(L\), including the involution of \(L/H\). After also stripping
+all rational primes occurring in any other distinct norm, every orbit
+still has a witness. In the faithful character, the conjugates from
+each orbit span one line over \(k\). Its private valuation is nonzero
+on that line and zero on every other line. Thus the entire projected
+span of the candidates injects into good-prime valuations. Even
+arbitrary products of their conjugates over \(H\) give no nonzero virtual
+unit. This conclusion is restricted to the stated 9,216 elements
+and their multiplicative span.
+
+There is an explicit cancellation just outside this search. Number the
+reduced integral basis from zero and take
+\[
+  \alpha=1+b_{49},\qquad \beta=b_{12}+b_{82}+b_{84}.
+\]
+At the degree-one prime over \(p=76303\) with
+\((z,X,Y)=(16849,68657,54659)\bmod p\), both elements vanish. Their
+absolute norms modulo \(p^2\) are respectively \(170p\) and \(33402p\).
+Consequently \(\beta/\alpha\) has valuation zero at every prime over \(p\).
+The same certificate finds a different good-prime valuation that survives
+faithful projection. This quotient cancels one obstruction and exhibits
+the remaining requirement for a relation among several principal divisors.
+
+The [[file:fricke_seed_unit_residues.py][local evaluator]] accepts a JSON array of integral vectors with 96
+coordinates in this basis. Its reference cases include the local units
+\(1,2\), which pass, and \(1+b_{70}\), which fails at depth one.
+The [[file:fricke_seed_unit_tests.sha256][test manifest]] pins the valuation and local-coordinate scripts
+(12,395 and 9,770 bytes), their certificates (1,020 and 4,280 bytes)
+and their field and basis inputs. Both tests use the same exported basis.
+
+#+begin_src sh
+basis=$(mktemp)
+sage -python fricke_seed_maximal_order.py --export-basis "$basis" --check
+sage -python fricke_seed_virtual_screen.py "$basis" --check
+sage -python fricke_seed_unit_residues.py "$basis" --check
+sha256sum -c fricke_seed_unit_tests.sha256
+#+end_src
+
 The [[file:fricke_seed_units.sha256][manifest]] pins the field and local scripts (5,089 and 4,458 bytes),
 their outputs (28,491 and 2,472 bytes), and the 3,835-byte elliptic
 model input. The computations check irreducibility, maps between field
@@ -352,8 +438,10 @@ mathematical deductions.
 - The four unit directions come from the archimedean places. Which
   of their reductions meet the three-dimensional finite plane remains
   a global arithmetic question. Elements from proper intermediate
-  fields of \(M/H\) have zero faithful projection. Mixed elements need
-  verified principal divisors or certified ray class computations.
+  fields of \(M/H\) have zero faithful projection. The singles, pairs
+  and all their products are exhausted. A search using principal
+  divisors must cancel every projected valuation simultaneously;
+  the pair at \(76303\) provides a concrete first relation at one prime.
 - A ray rank of three would imply \(r\le2\). Proving \(r=2\) also
   requires a second characteristic-zero class over the coefficient
   field or an independent lower-bound theorem. Even an exact
