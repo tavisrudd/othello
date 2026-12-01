@@ -1,21 +1,289 @@
-#+title: Cubic threefolds, Fano cycles and symmetric fifths
+#+title: Cubic threefolds, stabilization, Fano cycles and symmetric fifths
 
-A cubic threefold supplies a surface of lines. In the icosahedral pencil,
-five elliptic maps carry that surface to an algebraic cycle on \(E^5\).
-On one elliptic curve, 176c2, two such cycles account for the whole
-seven-adic Selmer group. In families the construction gives lower bounds.
-The first two branches below give the two sides of the proposed rank equality
-on 176c2. The mirror-field computation has its own branch and concerns a
-different curve over a quadratic field.
+For a smooth complex cubic threefold \(X\), adjoining one projective line
+leaves \(X\) irrational. In an explicit family, adjoining a second makes it
+rational. The [[#papers][earlier papers]] also determine integral classes on the
+intermediate Jacobian and its theta divisor. In the icosahedral pencil,
+the surface of lines supplies algebraic cycles on elliptic fifth powers.
+Two of these cycles account for the seven-adic Selmer group on 176c2.
+The mirror-field computation concerns a different curve over a quadratic field.
 
 | Question | Current answer |
 |----------+----------------|
+| [[#stabilization-papers][How many projective factors make a cubic rational?]] | One never suffices for a smooth complex cubic threefold. Two suffice on the sharpness family. |
+| [[#pencil-papers][What integral geometry does the intermediate Jacobian carry?]] | Divisor products give the minimal class on the six-axis pencil. The theta divisor of every smooth complex cubic threefold has distinct integral defects at two and three. |
+| [[#quantum-papers][Which quantum comparisons are available?]] | The discrepancy-one flip and Hodge-atom papers supply comparison tools. Birational invariance of the framed monodromy count has two explicit hypotheses. |
 | [[#basis][What spans the Selmer group on 176c2?]] | Two explicit Fano cycles give an unconditional, computer-assisted integral basis. Independent checks requested by Fable are listed with the proof. |
 | [[#analytic][Does the analytic order agree?]] | The order is zero or two. Exact order two is conditional on the localized unitary comparison and its use in reciprocity. |
 | [[#families][What persists in families?]] | Density-one independence on the reciprocal pencil. Fricke symmetry gives at least two seven-adic dimensions on infinitely many geometric isogeny classes. |
 | [[#mirror][Where could additional classes occur?]] | At the Fricke seed \(t=0\), the auxiliary elliptic rank is two. Rank four for the symmetric fifth is a prediction. The marked residues at 349 are open. |
 | [[#twist][What happens on the minus-nineteen twist of 324c2?]] | One rational cycle is detected. The marked rational pencil yields one line. A second rational direction is open. |
 | [[#birational][What does stabilization preserve?]] | The reciprocal partners have the same rational motive over their marking field and different integral Hodge structures. Birationality after one stabilization is open for this pair. |
+
+* Earlier papers and their abstracts
+:PROPERTIES:
+:CUSTOM_ID: papers
+:ID: org:01a233cd-d3a2-74bb-a074-cd19d9cd3a69
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+The two stabilization papers establish the lower and upper bounds.
+The six-axis and resolvent papers study the same nonstandard cubic pencil
+used in the [[#families][Fano-cycle construction]]. The theta-divisor paper concerns
+every smooth complex cubic threefold. The final group gives the quantum
+methods and the conditional framed-monodromy refinement.
+
+The abstracts below are taken from the current manuscript sources.
+The original cubic-threefold epilogue grew out of [[file:../../papers/chordal-conference-reconstruction/chordal_conference_reconstruction.pdf][Clebsch Paper V]].
+
+** First and second stabilization
+:PROPERTIES:
+:CUSTOM_ID: stabilization-papers
+:ID: org:01a233cd-d3a2-74bb-a074-cd18c74845ea
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+*** One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd17e1128af2
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+We prove that \(X\times\mathbf{P}^1\) is irrational for every smooth complex cubic
+threefold \(X\). More generally, for every smooth complex Fano threefold of
+Picard rank one, \(X\times\mathbf{P}^1\) is rational if and only if \(X\) is rational.
+The proof constructs numerical birational invariants of fourfolds from
+selected generalized eigenspaces of quantum multiplication. The key step
+is to show that points, curves, and surfaces contribute zero to these
+invariants in the quantum blowup formula. Weak factorization then gives
+birational invariance, and quantum product calculations determine the
+invariants after product with \(\mathbf{P}^1\). For the nine irrational families,
+a refinement retaining Hodge structures shows that birationality of
+\(X\times\mathbf{P}^1\) and \(Y\times\mathbf{P}^1\) forces an isomorphism of their rational
+third cohomology as Hodge structures. The numerical irrationality proofs
+are independent of this refinement.
+#+end_quote
+
+[[file:../../papers/cubic-stabilization-m1/irrationality_after_one_stabilization.pdf][PDF]] · [[file:../../papers/cubic-stabilization-m1/cubic_stabilization_m1.tex][Manuscript source]] · [[https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/irrationality_after_one_stabilization.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.21909943][DOI]]
+
+*** Two-Variable Rationalization and Sharp Stabilization of Cubic Threefolds
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd1655b1dfdd
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+We construct a three-parameter family of smooth cubic threefolds whose
+least rational stabilization has dimension two over every extension of
+their characteristic-zero ground field. The construction rests on a
+surface theorem: every stably rational smooth quartic del Pezzo surface
+becomes rational after multiplication by the affine plane. A saturated
+rank-three subtorus of the projective Cox model has rational quotient,
+and equivariant torsor splitting leaves a rational two-dimensional torus.
+The cubic lower bound is supplied by the one-stabilization irrationality
+theorem. In an explicit rational pencil, we decompose intermediate
+Jacobians up to geometric isogeny into five elliptic factors and compute
+their potential toric ranks. These ranks separate a positive-density set
+of squarefree integral parameters. Hodge conservation then gives infinitely
+many pairwise nonbirational irrational fourfolds, each rational after one
+further projective-line factor. The rationalization and arithmetic
+calculations are independent of the two companion obstruction theorems.
+#+end_quote
+
+[[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.pdf][PDF]] · [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][Manuscript source]] · [[https://github.com/tavisrudd/cubic-stabilization-irrationality/blob/main/cubic_stabilization_irrationality.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.21937490][DOI]] · [[https://doi.org/10.5281/zenodo.22088598][August 25 sharpness note]]
+
+** The cubic pencil and the intermediate Jacobian
+:PROPERTIES:
+:CUSTOM_ID: pencil-papers
+:ID: org:01a233cd-d3a2-74bb-a074-cd15ed7181c6
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+*** Integral Divisor Products on the Nonstandard A₅-Invariant Cubic Pencil
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd14a555ab97
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+We study the nonstandard \(A_5\)-invariant pencil of smooth cubic
+threefolds.  A six-axis polarization identifies its exotic two-primary
+gluing packet and constrains odd-degree product decompositions of the
+intermediate Jacobian.  An all-degree integral graph-saturation theorem then
+proves algebraicity of the primitive minimal class for every smooth member.
+Consequently every member is universally \(CH_0\)-trivial.  The family is
+non-isotrivial, and all but its Fermat point lie outside both the
+separated-variable locus and the explicit coprime-degree family of
+Yang–Yu–Zhu.  Combined with the one-stabilization theorem for cubic
+threefolds, this gives a non-isotrivial family whose products with
+\(\mathbf{P}^1\) are universally \(CH_0\)-trivial and irrational.
+#+end_quote
+
+[[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf][PDF]] · [[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.tex][Manuscript source]] · [[https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.21909943][Collection DOI]]
+
+*** The Discriminant Resolvent of the A₅-Cubic Pencil
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd13904ea74b
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+The nonstandard \(A_5\)-invariant pencil of cubic threefolds carries a
+five-sheet packet of stable principal gluing kernels: three rational and
+two golden.  We identify it with the two proper quotients of the ordered
+\(E[2]\)-torsor on the actual elliptic norm axis: the rational triple is the
+root cover, and the golden pair is its sign, or discriminant, cover.  For the
+signed cubic parameter \(t\), put \(T=81t^2\).  The norm-axis period is
+\(j=(T+27)(T+3)^3/T\); the root and sign resolvents are \(X_0(6)\) and
+\(r^2=T\), and their common Galois closure belongs to
+\(\Gamma_0(3)\cap\Gamma(2)\).  Pullback to the signed cubic line splits the
+sign cover and turns the root cover into a cyclic \(A_3\)-splitting cover,
+ramified exactly over the fibres with five \(A_2\)-points.  We separate the
+modular cusps from the other cubic degenerations and identify the chordal
+hyperelliptic limit with an elliptic fifth power at the same modular value.
+#+end_quote
+
+[[file:../../papers/cubic-gluing-resolvent/cubic_gluing_resolvent.pdf][PDF]] · [[file:../../papers/cubic-gluing-resolvent/cubic_gluing_resolvent.tex][Manuscript source]] · [[https://github.com/tavisrudd/cubic-gluing-resolvent/blob/main/cubic_gluing_resolvent.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.22051120][DOI]]
+
+*** Integral Cohomology and Modular Decomposition for the Theta Divisor of a Cubic Threefold
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd12b56b63bd
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+Let \(\Theta\) be the theta divisor of the intermediate Jacobian of a
+smooth complex cubic threefold, and let
+\(\sigma:M=\operatorname{Bl}_0\Theta\to\Theta\) be its resolution.  We
+compute the integral middle lattice \(IH^3(\Theta,\mathbf{Z})\): it is free of rank
+\(130\), and its Lefschetz saturation quotient is \((\mathbf{Z}/2)^{10}\).  The
+Fano difference map identifies the glue and its dual escape lattice.  We
+determine \(R\sigma_*\Z_M[4]\), split off two
+point objects over \(\mathbf{Z}\) and prove that the residual perverse factor has
+central map \(\mathbf{Z}\xrightarrow{-3}\mathbf{Z}\).  It acquires a third point summand
+after inverting three, but none integrally; modulo three it becomes
+length-three uniserial.  Finally, we lift the local order-three
+link class to an infinite-order Fano class and prove that ordinary and
+intersection cohomology agree in degrees at least four.  The factor three
+also forces relative hard Lefschetz to fail modulo three.
+#+end_quote
+
+[[file:../../papers/blown-up-theta-lattice/blown_up_theta_lattice.pdf][PDF]] · [[file:../../papers/blown-up-theta-lattice/blown_up_theta_lattice.tex][Manuscript source]] · [[https://github.com/tavisrudd/blown-up-theta-lattice/blob/main/blown_up_theta_lattice.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.22036585][DOI]]
+
+** Quantum cohomology, Hodge atoms and framed monodromy
+:PROPERTIES:
+:CUSTOM_ID: quantum-papers
+:ID: org:01a233cd-d3a2-74bb-a074-cd118092065c
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+*** Standard Flips of Discrepancy One: Extremal J-Normalization and the Meijer Aperture at ν = 1
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd1046d5e132
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+Shen and Shoemaker compute the extremal quantum spectrum of a standard flip
+\(X\dashrightarrow X'\) with exceptional locus \(\mathbf{P}(V)\subset X\),
+\(\operatorname{rank} V=r\), \(\operatorname{rank} V'=s\), and show that the Gamma-class decomposition of
+\(H^{*}(X)\) attached to the Belmans–Fu–Raedschelders semiorthogonal
+decomposition is a decomposition into asymptotic classes.  Their Theorem 4.4,
+which identifies an explicit hypergeometric series with the extremal
+\(J\)-function of the local model, assumes \(r-s>1\); their Remark 4.5(3)
+asserts that for \(r-s\le1\) the series is not \(J\)-normalized; and the
+Barnes asymptotic expansion of their Section 7 is applied under the same
+inequality.  Their Theorem 1.2 is printed only for \(r-s>1\), while their
+Theorems 1.4, 9.9 and 9.14 and their Corollary 1.5 are stated in a range that
+includes blow-ups.  The printed proof chain for these later statements does
+not reach the discrepancy-one case \(r=s+1\), \(s\ge1\), which contains every
+codimension-two blow-up.
+
+We supply the two missing steps.  First, the degree-\(d\) summand of their
+formula (35) has \(z\)-order at most \(1-s-(r-s)d\); for \(r=s+1\) and
+\(s\ge1\) this is at most \(-1\) for every \(d\ge1\), so the series is
+\(z\mathbf{1}+\bar{\mathbf t}+O(z^{-1})\), with \(\mathbf{1}\) the unit class and
+\(\bar{\mathbf t}=t+\ln(q)c_{1}(T)\) the extremal parameter; no mirror-map
+correction arises, and
+uniqueness of the \(J\)-slice of Givental's cone identifies the series with
+the extremal \(J\)-function.  We prove the cone membership that this uses
+instead of quoting Remark 4.5(3) for it, whose printed attribution passes
+through a lemma of their Section 9 that presupposes Theorem 4.4: for split
+bundles it follows from
+Brown's toric-fibration theorem together with the twisted theory of
+Coates and Givental, in the form proved by Coates, Corti, Iritani and Tseng,
+and the general case follows by a flag-bundle pullback
+and a deformation to the associated graded.  None of these inputs restricts
+\(r-s\).  The only remaining formal failure of the normalization is the
+degenerate endpoint \((r,s)=(1,0)\), whose point fibres contain
+no extremal line.  Second, at \(\nu:=r-s=1\) the
+sector printed after their Lemma 7.4 is unavailable: their own Theorem A.1
+is valid on \(|\arg t|<(\nu+\epsilon)\pi\) with \(\epsilon=1\) only for
+\(\nu>1\) and \(\epsilon=\tfrac12\) at \(\nu=1\).  The correct
+\(\epsilon=\tfrac12\) sector is still an open sector about the
+nonzero-eigenvalue ray, and the later argument uses the expansion only along
+that ray.  Once these repaired inputs are supplied, their Sections 9.1–9.4 impose
+no further restriction on the discrepancy, and Theorems 1.2, 1.4, 9.9
+and 9.14 and Corollary 1.5 extend to every standard flip with
+\(r=s+1\) and \(s\ge1\).  No other part of the standard-flip argument is
+altered: the correction is confined to the \(J\)-normalization of the extremal
+hypergeometric series and to the Barnes aperture at \(\nu=1\).
+#+end_quote
+
+[[file:../../papers/discrepancy-one-flips/discrepancy_one_flips.pdf][PDF]] · [[file:../../papers/discrepancy-one-flips/discrepancy_one_flips.tex][Manuscript source]] · [[https://github.com/tavisrudd/discrepancy-one-flips/blob/main/discrepancy_one_flips.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.21924798][DOI]]
+
+*** Hodge Atoms as Occurrence-Indexed Marker Ledgers
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd0f964355dd
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+Hodge atoms are defined from connected components of the reduced unramified
+Euler spectral cover of a maximal non-archimedean A-model \(F\)-bundle,
+followed by elementary identifications supplied by disjoint unions, blowups,
+and projective bundles.  We isolate the categorical mechanism behind this
+construction.  Expanding the degree of each spectral component into labelled
+occurrences, we form the thin groupoid generated by the elementary
+correspondences and the free commutative monoid on its connected components.
+Its universal fold recovers the Hodge-atom chemical formula, makes the three
+operation laws formal, and separates the abstract atom quotient from the
+generally coarser quotient by isomorphism of geometric atomic \(F\)-bundles.
+Killing the generators carried in dimension at most \(d-2\) gives an effective
+quotient in which weak factorization makes the ledger birationally invariant
+for smooth projective \(d\)-folds.  As a one-step consequence, if an atom of a
+smooth \(n\)-fold cannot be carried in dimension at most \(n-1\), then every
+rank-two projective bundle carrying that occurrence is irrational.  All
+quantum-cohomological comparison results enter only through an explicit
+provider record.
+#+end_quote
+
+[[file:../../papers/hodge-atom-marker-ledger/hodge_atom_marker_ledger.pdf][PDF]] · [[file:../../papers/hodge-atom-marker-ledger/hodge_atom_marker_ledger.tex][Manuscript source]] · [[https://github.com/tavisrudd/hodge-atom-marker-ledger/blob/main/hodge_atom_marker_ledger.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.22036390][DOI]]
+
+*** Framed Formal Monodromy of Cubic Threefolds
+:PROPERTIES:
+:ID: org:01a233cd-d3a2-74bb-a074-cd0e7be3e9f7
+:ADDED: [2026-12-01 Tue 15:50]
+:END:
+
+#+begin_quote
+We define a framed formal-monodromy count \(\nu_6\) for the numerical small
+even quantum connection and compute
+\(\nu_6(X)=2\) and \(\nu_6(X\times\mathbf{P}^1)=4\) for every smooth cubic
+threefold.  The calculation and product formula are unconditional.  Under an
+explicit reconstruction-tail hypothesis, the count satisfies blowup and
+projective-bundle formulas; under a separate residual divisor-tagging
+hypothesis for the remaining surface centers, it is birationally invariant
+through dimension four.  These hypotheses give a conditional second proof
+of one-step irrationality and the conditional identity \(\nu_6(V)=2\) for
+prime Fano threefolds of genus eight.  We isolate the exact comparison
+statements still needed to make the refinement unconditional. A strictly
+admissible specialization on \(F_1\) shows why the tagging hypothesis
+must be restricted to actual center maps.
+#+end_quote
+
+[[file:../../papers/cubic-stabilization-m1/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf][PDF]] · [[file:../../papers/cubic-stabilization-m1/companions/cubic-framed-monodromy/cubic_framed_monodromy.tex][Manuscript source]] · [[https://github.com/tavisrudd/cubic-stabilization-m1/blob/main/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf][GitHub PDF]] · [[https://doi.org/10.5281/zenodo.21909943][Collection DOI]]
 
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:
@@ -339,7 +607,7 @@ stabilizations. In the pencil studied on C1304, first stabilization
 recovers the rational parameter up to sign outside a finite exceptional
 set, while the second stabilization is rational over \(\mathbb Q\).
 This pencil has a different parameter from the Fricke family.
-[[file:../../papers/summary/README.md][Stabilization manuscripts]] · [[file:../C1304/report--cofinite-parameter-recovery.org][parameter recovery]] · [[file:../C1304/index.org][tangent calculation and birational automorphism groups]]
+[[#stabilization-papers][The two stabilization papers]] · [[file:../C1304/report--cofinite-parameter-recovery.org][parameter recovery]] · [[file:../C1304/index.org][tangent calculation and birational automorphism groups]]
 
 * Notation across the reports
 :PROPERTIES:

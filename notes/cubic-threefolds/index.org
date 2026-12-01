@@ -6,17 +6,15 @@
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-The stabilization papers ask when a cubic threefold becomes rational
-after adjoining projective-space factors. The one-factor paper proves
-irrationality after the first stabilization for every smooth complex
-cubic threefold. The two-factor paper exhibits a family where the
-second stabilization is rational. See the [[file:../../papers/summary/README.md][manuscript overview]].
+The [[file:findings.org][lane findings outline]] opens with the [[file:findings.org::#papers][earlier papers, their abstracts and PDFs]].
+The two stabilization papers prove irrationality after one projective-line
+factor for every smooth complex cubic threefold and rationality after two
+on an explicit family. The companion papers cover the cubic pencil, the
+theta divisor and quantum cohomology.
 
-The [[file:findings.org][findings outline]] is the entry point for the Fano-cycle work and its
-connections to stabilization. It links each result to its proof,
-computational evidence and outstanding checks. On 176c2, two Fano
-cycles give a [[file:findings.org::#basis][computer-assisted integral Selmer basis]]. The
-[[file:findings.org::#analytic][analytic order]] is zero or two, with a conditional argument for two.
+In the arithmetic work, two Fano cycles on 176c2 give a
+[[file:findings.org::#basis][computer-assisted integral Selmer basis]]. Its [[file:findings.org::#analytic][analytic order]] is zero or
+two, with a conditional argument for two.
 
 The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
 Its two marked residues at 349 and the local test at seven remain open.
