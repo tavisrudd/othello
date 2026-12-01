@@ -70,6 +70,13 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   order 49. For the [[file:report--mirror-unit-equation.org][two marked torsion units]], the valuations above 349
   confine potential detecting exponents to a triangle boundary. The
   first possible boundary is excluded for sixteen rational scalars.
+  The [[file:report--mirror-unit-evaluation.org][mirror local evaluator]] now checks all six shallow coordinates on
+  actual field elements. A [[file:report--mirror-elliptic-descent.org][CM elliptic curve with the prescribed kernel]]
+  reaches all of them locally. Its global isogeny Selmer image at seven
+  is the intersection of the mirror and its explicit quadratic twist's
+  virtual-unit images. An upper bound on either CM isogeny Selmer group
+  and lower bounds on the two local images give a single-curve sufficient
+  test for the symmetric-fifth upper bound of four. All three numbers are open.
   The [[file:report--torus-curves-and-base-change.org][genus bound for rational families]] identifies the cubic
   base change where relative quadratic units can generate that source.
   In the original field the

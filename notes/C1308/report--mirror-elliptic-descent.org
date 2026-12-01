@@ -1,0 +1,308 @@
+#+title: An ordinary elliptic curve realizing every local mirror direction at seven
+#+date: 2026-12-01
+
+* Two elliptic constructions with different local images
+:PROPERTIES:
+:ID: org:01a2320b-72a0-7715-aa97-29e96d9d39fb
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+On the Fricke seed over \(K=\mathbb Q(\sqrt{94})\), let \(F/L\) be the
+cyclic sextic mirror over the degree-16 line field and \(\kappa\) its
+marked character modulo seven. Write \(D\) for its completion at
+seven. The three shallow equations test depths 1, 13 and 19, each of
+dimension two over \(\mathbb F_7\). We now have an exact evaluator on
+actual elements of \(F\), and an explicit elliptic curve over
+\(L(\zeta_3)\) whose local isogeny descent followed by norm surjects
+onto all three equations. The natural elliptic twist of the seed over
+\(L\) can supply only depths 13 and 19 in this quotient.
+
+A global point on the new curve supplies a mirror *virtual unit*. Its
+valuations are multiples of seven; its image at seven can be checked
+individually. The construction alone gives no nonzero global image,
+no basis of genuine units and no new Selmer dimension. The exact global
+image of the isogeny Selmer group is the intersection of two local images
+of virtual units described below. The
+[[file:fricke_seed_mirror_cm_curve.json][curve equation and residue witnesses]] exclude the first 2,401
+tested abscissa expressions. The original [[file:report--reflected-ray-bound.org][ray bound]] still needs the
+image of global virtual units and the class-group contribution.
+
+* The mirror as the field of a complex-multiplication isogeny kernel
+:PROPERTIES:
+:ID: org:01a2320b-72a0-7715-aa97-29e88ec2aa2b
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+Put \(B=L(\omega)\), \(\omega^2+\omega+1=0\). Since \(F\) has a real
+place, \(F\) and \(B\) are disjoint over \(L\). Let \(r\) be the
+[[file:report--mirror-unit-equation.org][marked ratio of abscissa differences]] and \(q\) the cubic rotation
+induced by doubling the marked seven-torsion point. Set
+\[
+ R=r+\omega^2q(r)+\omega q^2(r),\qquad q(R)=\omega R.
+\]
+This resolvent is nonzero in the recorded model. Its cube belongs
+to \(B\). Let \(\delta\) be the recorded quadratic generator of the
+mirror with \(d=\delta^2\in L\). The generator \(\sigma\) of
+\(\mathrm{Gal}(F/L)\) with \(\kappa(\sigma)=3\) acts on the cubic as
+\(q^2\), since \(3=-4\bmod7\) on abscissas, and sends \(\delta\)
+to \(-\delta\). Thus \(u=\delta/R\) has \(\sigma(u)=-\omega u\) and
+\(F B=B(u)\). Define
+\[
+ k=3(1-\omega)/4,\qquad b_0=(k-1)/k^3,\qquad
+ A:\ y^2=x^3+b_0u^6.
+\]
+Here \(u^6=d^3/(R^3)^2\) and the equation is over \(B\). In
+\(A(FB)\) take \(P=(u^2/k,u^3/k)\). The automorphism
+\([\omega](x,y)=(\omega x,y)\) satisfies \([2]P=[\omega]P\) by the
+chord law. Hence \(P\) generates the kernel of
+\(\phi=2-[\omega]\), of degree seven. Moreover
+\(\sigma P=(\omega^2x(P),-y(P))=[-4]P=[3]P\). This identifies the
+actual character and its field. The dual endomorphism is
+\(\hat\phi=2-[\omega^2]\), with \(\hat\phi\phi=[7]\).
+
+A point of \(A(B)\) gives a class for \(\hat\phi\). Restrict to
+\(FB\) and pair its coefficient with \(P\) via the isogeny pairing.
+This gives a multiplicative class transforming through \(\kappa\).
+Take its norm to \(F\). At every residue characteristic other than
+seven the point is divisible by seven over the maximal unramified
+extension of the local field of \(FB\). Indeed \(j(A)=0\) gives
+potentially good reduction. The geometric component group has order
+at most four when reduction is additive, and is trivial for good
+reduction. Multiplication by seven is surjective on the connected
+smooth special fibre and on its formal kernel over the strictly
+henselian ring. Thus the isogeny boundary is unramified, and the
+Kummer valuation is divisible by seven. One can check the latter
+after adjoining \(\mu_7\), an unramified extension there. At seven
+the valuation has trivial Galois action, whereas \(\kappa\) is
+nontrivial on inertia. Norm preserves divisibility, proving the
+virtual-unit assertion. This applies equally to global isogeny
+Selmer classes satisfying the local point conditions.
+
+* Why depth one is accessible
+:PROPERTIES:
+:ID: org:01a2320b-72a0-7715-aa97-29e786229cf5
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+The two primes of \(B/L\) at seven are distinguished by
+\(\omega=2,4\bmod7\). Both completions of \(FB\) are \(D\), with
+ramification index 48, residue degree two and \(\mu_7\subset D\).
+Over \(FB\) the curve is isomorphic to \(y^2=x^3+b_0\).
+At the two cyclotomic primes the valuations of \(b_0\) in
+\(\mathbb Q(\omega)\) are respectively one and zero. In \(D\) both
+are divisible by six, so rescaling gives a unit coefficient and good
+ordinary reduction. The certificate checks all six possible nonzero
+residue coefficients over \(\mathbb F_7\); more generally in
+characteristic seven every smooth \(j=0\) curve is ordinary, since
+the Hasse coefficient of \(x^6\) in \((x^3+b)^3\) is \(3b\).
+
+| Residue of \(\omega\) | \(v_D(\hat\phi'(0))\) | Local image in the mirror character |
+|-----------------------+----------------------+--------------------------------------|
+| 4 | 48 | Entire unit eigenspace, including depths 1, 13 and 19 |
+| 2 | 0  | Zero |
+
+At four, \(\hat\phi\) has connected height-one kernel. For a height-one
+formal isogeny with rational kernel, \(\mu_7\subset D\), and differential
+valuation \(t\), the image of the \(m\)th formal subgroup is
+\(\bar U_D^{56-7t/6+m}\), where bars denote images modulo seventh
+powers. For \(t=48\), formal points already supply \(\bar U_D^1\).
+Restriction to \(D\) recovers its entire \(\kappa\)-part from points
+over the local base: the relative degree is six and the restriction
+followed by trace on an invariant point class gives six times the
+class. On the Kummer side invariance before evaluation at \(P\)
+becomes the \(\kappa\)-character. At two the dual kernel is étale
+and the local boundary over \(D\) is unramified by smooth proper
+reduction. The unramified Kummer line transforms under scalar inertia
+by the cyclotomic character \(d_0^2\), while \(\kappa(d_0 I)=d_0\).
+Its mirror part vanishes. Local norm from the split pair adds the two
+components; the nonzero side can therefore realize the full local
+target. The local theorem concerns freely chosen *local* points.
+[[https://arxiv.org/pdf/1010.2600#page=10][Hiranouchi–Hirayama, Theorem 2.10, after Kawachi]];
+[[file:report--seed-local-unit-equations.org][certified local division field and scalar action]].
+
+For comparison let \(E'\) be the \(-7\)-twist of the original
+elliptic seed. The generator \(P'\) of the marked line on this twist
+has character \(a(ab)^3=a^{-2}b^3=\kappa\), in the two diagonal
+characters of the line stabilizer. Use the dual of the isogeny with
+kernel \(\langle P'\rangle\). Over \(D\) the twist untwists to the
+good supersingular curve. All six nonzero formal kernel parameters
+have valuation one by the recorded division-polynomial calculation.
+The degree-seven formal quotient has differential valuation six, by
+Weierstrass preparation on those roots. Its dual has differential
+valuation 42 since the composition is multiplication by seven.
+The same formula puts the dual Kummer image of the formal points
+in \(\bar U_D^8\), with equality. All residue-curve points have order
+prime to seven by supersingularity. After taking the mirror character,
+depth one is absent, and the first two available shallow depths are
+13 and 19. This is an exact obstruction to spanning by points on
+this particular twist over the line field.
+
+Over \(K_7\) the twist points give still deeper classes. Untwist over
+the ramified quadratic \(K_7(\sqrt{-7})\subset D\); the untwisted
+point is anti-invariant, so twice its reduction is zero. Its double
+is formal of depth at least 24 in \(D\), since 24 is the relative
+ramification index over this quadratic field. The image thus belongs
+to \(\bar U_D^{31}\). Doubling does not change membership in this
+subspace modulo seven. In particular a search for twist points over
+\(K\) cannot address the shallow rank.
+
+* The global image is an intersection in a single local field
+:PROPERTIES:
+:ID: org:01a2320b-72a0-7715-aa97-29e602b31a6b
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+Let \(F_3/L\) be the cubic subfield. Form a second cyclic sextic
+\(F^\flat=F_3(\sqrt{-3}\,\delta)\) with character
+\(\kappa\eta\), where \(\eta\) cuts out \(B/L\). Choose the embedding
+of \(B\) corresponding to \(\omega=4\) at seven. Since \(-3\) is
+a square in \(\mathbb Q_7\), the mirror and this twist have the same
+completion \(D\). For either field write \(V_i\) for the virtual units
+in its specified character and \(W_i=\ell_i(V_i)\) for their full
+localization at seven modulo seventh powers. Then
+\[
+ \ell_F\!\left(N_{FB/F}\operatorname{Sel}_{\hat\phi}(A/B)\right)
+          = W_F\cap W_{F^\flat}, \qquad
+ \dim\operatorname{Sel}_{\hat\phi}(A/B)
+ =\dim\ker\ell_F+\dim\ker\ell_{F^\flat}+\dim(W_F\cap W_{F^\flat}).
+\]
+On the left use the isogeny pairing with \(P\) before taking norm.
+All dimensions here are over \(\mathbb F_7\). Intersect the full local
+images before projecting to the three shallow coordinates.
+
+For the proof, at every finite place of \(B\) away from seven the
+local isogeny image equals unramified cohomology with coefficients
+in \(C=A[\hat\phi]\). Containment follows from divisibility by seven
+over the maximal unramified extension as above, applied over \(B\)
+itself. For equality, the formal pro-residue-characteristic subgroup
+is mapped bijectively to itself by \(\hat\phi\). On the remaining
+finite quotient the kernel and cokernel of this endomorphism have
+the same size. Meanwhile \(H^1_{\rm ur}(B_v,C)\) has size
+\(\#C^{G_{B_v}}\), by the Frobenius coinvariant formula on \(C^{I_v}\).
+This gives equality even at the additive places. There are no real
+places of \(B\). Restriction to \(FB\) preserves and reflects
+unramifiedness since the relative degree divides six. For its Kummer
+classes at residue characteristic different from seven, this is precisely
+divisibility of valuations by seven. Over seven, valuations vanish
+modulo seven by the nontrivial inertia character.
+
+Thus the global Selmer condition inside the \(\kappa\)-part of the
+virtual units of \(FB\) is a single strict condition at the place
+\(\omega=2\). This follows from the two local images above and
+inflation–restriction for \(FB/B\). Let \(J\) generate
+\(\mathrm{Gal}(FB/F)\). The \(J\)-even part descends to \(V_F\).
+On the \(J\)-odd part \(J\sigma^3\) acts trivially; its fixed field
+is \(F^\flat\), so this part descends to \(V_{F^\flat}\). Extension
+and half-norm identify the respective summands, since two is a unit
+modulo seven. After identifying the two local completions by \(J\),
+the evaluations of a pair \((v,w)\) are
+\((\ell_F v+\ell_{F^\flat}w,\ell_F v-\ell_{F^\flat}w)\).
+The second must vanish, while norm is \(2v\). This proves both
+identities. In particular a global CM construction can supply a given
+mirror localization exactly when the twisted field supplies it too.
+
+There is a consequence for the class-group term in the original rank
+bound. The opposite isogeny \(\phi\) has dual kernel generated by a
+point of character \(\theta=\epsilon/\kappa\); its field over \(B\)
+is \(MB\), where \(M\) is the original marked sextic. Every element
+of \(\ker\ell_M\) extends to a \(\phi\)-Selmer class over \(B\):
+it is unramified away from seven and zero at both places above seven.
+Degree-two extension and norm make the extension injective.
+The [[file:report--reflected-ray-bound.org][unramified reflection pairing]] identifies the dimension of this
+kernel with \(a_F=\dim_{\mathbb F_7}(\mathrm{Cl}(F)/7)_\kappa\).
+In fact an independently computed upper bound on either CM isogeny
+Selmer dimension would bound \(a_F\). Both rational kernels are
+trivial because their point fields have degree greater than one.
+For an endomorphism of the same local elliptic curve its local Selmer
+ratio is the inverse normalized absolute value of its differential:
+use Haar measure on the compact local group. Hence the product of the
+local ratios for \(\phi\) is one by the product formula on \(2-\omega\).
+Cassels' isogeny formula gives equal dimensions on the two sides.
+Moreover the coprime factors of seven in \(\mathbb Z[\omega]\) split
+the full seven-Selmer group, including its local point conditions.
+Thus
+\[
+       a_F\ \le\ \dim\operatorname{Sel}_{\phi}(A/B)
+            =\dim\operatorname{Sel}_{\hat\phi}(A/B)
+            =\tfrac12\dim\operatorname{Sel}_7(A/B).
+\]
+This is a reduction to a classical elliptic Selmer computation over
+a degree-32 field. Its value and the cost of obtaining a certified
+upper bound there are open.
+[[https://lemkeoliver.github.io/papers/22-ShaElements.pdf#page=5][Bhargava–Klagsbrun–Lemke Oliver–Shnidman, Proposition 2.1]].
+
+These inequalities give a single-curve sufficient test for the
+rank-four *upper bound*. Let \(s\) be the common isogeny Selmer
+dimension or any certified upper bound on it. Let \(h\) be a lower
+bound on the rank of the shallow localization of the normed
+\(\hat\phi\)-classes at the full place \(\omega=4\). Let \(k'\) be
+a lower bound on the rank of the localization of \(\phi\)-classes
+at the opposite place \(\omega=2\), in the original marked Kummer
+field's local realization. Then
+\[
+                    h+k'\ \ge\ s+2
+       \quad\Longrightarrow\quad
+       \dim_{\mathbb Q_7} H^1_f(K,V_7)\le4
+\]
+for the positive-sign symmetric-fifth seed of C1308. Indeed the
+embedded \(a_F\)-dimensional subspace of the opposite Selmer group
+vanishes locally, so \(a_F\le s-k'\). The mirror's shallow rank \(j\)
+satisfies \(j\ge h\). Substitute in the recorded sufficient condition
+\(j\ge a_F+2\). One may certify the lower bounds by points or by
+isogeny Selmer classes. Even a proof of the numerical inequality
+would leave the possible characteristic-zero ranks two and four
+to distinguish. The ranks \(s,h,k'\) have yet to be computed.
+
+The comparison field has the same number of real and complex embeddings
+as \(F\). At the four real places of \(L\), twisting by \(-3\) exchanges
+the two split and two nonsplit quadratic fibres. At finite primes
+away from three, the two faithful characters agree on inertia and on
+every higher ramification group up to their common identification, so
+the relative discriminants have the same valuation. At three \(F/L\)
+and \(L/\mathbb Q\) are unramified; the twist has tame inertia of
+order two in a regular sextic permutation representation, of conductor
+exponent three. Hence \(|d_{F^\flat}|=3^{48}|d_F|\).
+
+* An initial search for global points
+:PROPERTIES:
+:ID: org:01a2320b-72a0-7715-aa97-29e5b08ad525
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+Writing \(R^*\) for the conjugate of \(R\) under \(\omega\mapsto
+\omega^2\), take \(x=dV/(RR^*)\) and \(T=r+q(r)+q^2(r)\).
+The curve equation requires
+\[
+ d\bigl(V^3(R/R^*)^3+b_0\bigr)
+\]
+to be square in \(B\), by multiplying its right-hand side by
+\((R^3/d)^2\). The search uses \(V=a+bT+\omega(c+eT)\) with all four
+integer coefficients between minus three and three. At simple
+degree-one reductions where the two resolvents are nonzero,
+2,390 of the 2,401 tuples fail at 181 and the remaining eleven at
+241. No height bound for arbitrary points is known here. An
+isogeny descent, or rational points obtained from a different
+construction, can still supply a nonzero global image.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a2320b-729f-77b2-895b-7db69bea87fc
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+Run =sage -python fricke_seed_mirror_cm_curve.py --check= from
+=notes/C1308= with SageMath 10.9. The [[file:fricke_seed_mirror_cm_curve.json][certificate]] gives the two
+degree-16 coefficient rows of the CM curve over \(L(\omega)\).
+The verifier constructs the cubic rotation from elliptic doubling,
+checks its eigenvector exactly, and checks the order and orientation
+of the marked point independently on the constant model. The
+[[file:fricke_seed_mirror_cm_curve.sha256][manifest]] records the scripts and field inputs.
+
+- The missing depth-one direction in the supersingular elliptic
+  construction is explained by the dual differential valuation 42.
+  Ordinary complex multiplication gives a local construction for it.
+- A global point or isogeny Selmer class on the displayed curve with
+  nonzero norm at seven remains to be exhibited. A classical isogeny
+  descent on the degree-32 base could supply both the global dimension
+  bound and access to the two required local maps. The sufficient
+  inequality \(h+k'\ge s+2\) is still unverified.

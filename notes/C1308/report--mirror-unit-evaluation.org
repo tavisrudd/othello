@@ -1,0 +1,160 @@
+#+title: Testing true global candidates in the mirror unit quotient at seven
+#+date: 2026-12-01
+
+* The local map on global tower coordinates
+:PROPERTIES:
+:ID: org:01a2320b-7293-7507-b8c4-1489f9fcfb68
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+For the Fricke seed the carrier of the genuine units has rank four
+over \(\mathbb F_{49}\), and the shallow local target has rank three.
+The [[file:fricke_seed_mirror_local.py][evaluator]] takes an actual mirror element in the 96 coordinates
+\(z^kX^jY^i\), with \(k\) varying fastest. For an element that is a
+unit at seven it returns the six \(\mathbb F_7\) coordinates of the
+three shallow obstructions of its \(\kappa\)-projection. It also
+recognizes a locally integral nonunit. Use a representative normalized
+at seven when starting with a virtual unit whose valuation is a
+nonzero multiple of seven.
+
+Saturating the cubic/quadratic product order at seven adds index 49
+and reaches discriminant valuation 94, the [[file:fricke_seed_torus_conductor.json][field discriminant exponent]].
+The unique completed field has ramification index 48 and residue
+degree two. A tame-character parameter \(T\) and a lift of
+\(\sqrt{94}\) supply a power basis modulo seven. In
+\(\mathbb F_{49}[T]/T^{25}\) read the coefficients at 1, 13 and 19 of
+\(T f'(T)/f(T)\). This logarithmic derivative kills seventh powers
+and turns products into sums. Averaging over the six inertia elements
+on the linear target selects the exponents congruent to one modulo
+six. Depth seven is invisible here, as its terms can be removed by
+seventh powers. More generally, factor a truncated unit successively
+as a product of \(1+c_nT^n\). Its first nonzero term of degree prime
+to seven contributes a nonzero logarithmic coefficient in that
+degree. Frobenius is onto the residue field. Together these facts
+give the depth-25 test on the indicated eigenspace. The coordinates
+depend on the chosen local parameter; the kernel and ranks of images
+of actual elements do not.
+
+Six independent controls give the six coordinate vectors individually.
+The [[file:fricke_seed_mirror_local.json][certificate]] also checks additivity on products and the vanishing
+of a seventh power. The previously constructed global Chinese-remainder
+starter \(\alpha\) passes a stronger condition. Its exact coordinates
+put \((\alpha-1)/49\) in the 7-maximal lattice, hence
+\(\alpha\in 1+\mathfrak P^{96}\). The logarithm divided by seven
+has depth at least 48, above the exponential threshold eight, so
+\(\alpha\) is locally a seventh power. Its [[file:report--mirror-kummer-search.org][known good-prime valuations]]
+still obstruct a global virtual unit. These controls verify the
+local target. They contribute zero certified directions from global
+genuine units.
+
+* Four cubic units obtained from two torsion orders
+:PROPERTIES:
+:ID: org:01a2320b-7293-7507-b8c4-148850c435ff
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+Write \(x_i=x(iP)\) for a generator of the marked seven-torsion line
+and \(q(x_i)=x_{2i}\). The abscissa \(x_3^*\) of the rational cyclic
+three-isogeny kernel is fixed over \(K\). In the cubic subfield put
+\[
+ r=(x_1-x_2)/(x_2-x_4),\qquad t=(x_1-x_3^*)/(x_2-x_3^*).
+\]
+Each of \(r,1+r,t,q(t)\) and its inverse satisfies a monic polynomial
+over \(\mathbb Z[S^{-1}]\), for \(S=\{2,7,11,47,349\}\). The two
+ordinate ratios give no further generators: elliptic doubling gives
+\(y(2P)/y(P)=r/(1+r)^2\) and \(y(4P)/y(2P)=-(1+r)/r^2\).
+Meanwhile the valuations of the four cubic units at the marked
+three-place orbits are as follows, in the column order above.
+
+| Orbit | Joint valuation rows |
+|-------+----------------------|
+| 75    | \((-1,-1,0,0),(0,1,0,0),(1,0,0,0)\) |
+| 278   | \((-3,-3,-3,-1),(0,3,4,-3),(3,0,-1,4)\) |
+
+The first orbit separates the first two generators. The minor on
+the last two columns at 278 has determinant 13 up to sign; it stays
+invertible modulo two and seven. Thus these are four independent
+cubic \(S\)-units. To produce the desired mirror character one must
+still pass from the cubic subfield to a mixed element of the sextic.
+For the [[file:report--mirror-unit-equation.org][trace-one construction]] take
+\(b=c r^i(1+r)^j t^k q(t)^l\). All six valuations of \(b\) must
+be nonpositive and even; one must be zero to detect either marked
+residue. At \(v_{349}(c)=0\) the two triple sums are zero, so every
+exponent vanishes by rank four. For \(c=\pm p^{\pm1}/349^2\) and
+\(p\in\{2,7,11,47\}\), solving the two valuation triangles and the
+index-13 congruence leaves 4,927 exponent quadruples per scalar.
+Of these 2,145 lie on a detecting boundary. For the sixteen scalars,
+all 34,320 boundary tuples have a nonsquare good-prime witness for
+\((1-b)/d\), where \(d\) defines the mirror quadratic part.
+This exclusion holds for arbitrary integer exponents at the stated
+scalars. It leaves other scalars and unrelated constructions open.
+[[file:fricke_seed_mirror_torsion_units.json][Torsion and valuation certificate]].
+
+* Direct search in the degree-96 maximal order
+:PROPERTIES:
+:ID: org:01a2320d-b83f-745f-a411-70c8a7be2b6b
+:ADDED: [2026-12-01 Tue 07:41]
+:END:
+
+The cubic/quadratic product order has index
+\((2\cdot7\cdot47)^2=432964\) in the maximal order. Saturating at
+these primes gives the absolute discriminant
+\(2^{280}7^{94}11^{48}47^{88}349^{72}\), independently matching
+the relative conductor calculation. On each of the two reduced integral
+bases, the search tested every basis vector and both \(b_i\pm b_j\)
+for \(i<j\), up to overall sign. The resulting 9,216 candidates on
+each basis include 4,596 and 4,608 mixed tensors respectively. A
+rank-one tensor is a product from the two proper intermediate fields
+and has zero primitive projection. None of the mixed inputs on
+either basis has absolute norm supported on \(S\).
+
+On the product-order basis a stronger test also excludes the primitive
+projection of each mixed input as a virtual \(S\)-unit. Let \(c_0,c_1\)
+be the constant and linear coefficients of its absolute characteristic
+polynomial. From \(|c_0|\) remove by repeated greatest common divisors
+all factors supported on \(S\) or on \(c_1\). In all 4,596 cases
+the cofactor fails the exact seventh-power test. At any prime dividing
+it, zero is a simple root modulo that prime. Since the prime is
+unramified, exactly one degree-one prime \(P\) divides the input, with
+valuation the valuation of the absolute norm. Its \(L\)-prime splits
+in the sextic. Thus a conjugate term of the faithful projector with
+nonzero coefficient detects this valuation modulo seven whenever it is
+not divisible by seven. The result concerns individual candidates.
+It does not determine relations among their products. The trial to
+initialize the absolute field for ideal reduction and the separate
+two-input collision run reached their bounds without a result.
+[[file:fricke_seed_mirror_small_units_maximal.json][Maximal order and reduced-basis census]];
+[[file:fricke_seed_mirror_small_units_projection.json][projected valuation certificate]].
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a2320b-7293-7507-b8c4-148778d6962e
+:ADDED: [2026-12-01 Tue 07:39]
+:END:
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python fricke_seed_mirror_local.py --check
+sage -python fricke_seed_mirror_torsion_units.py --check
+set -o pipefail
+export OPENBLAS_NUM_THREADS=1
+sage -python fricke_seed_mirror_small_units.py | cmp - fricke_seed_mirror_small_units.json
+sage -python fricke_seed_mirror_small_units.py --primitive-screen | cmp - fricke_seed_mirror_small_units_projection.json
+sage -python fricke_seed_mirror_small_units.py --maximal | cmp - fricke_seed_mirror_small_units_maximal.json
+sha256sum -c fricke_seed_mirror_evaluation.sha256
+#+end_src
+
+A positional JSON file supplies a list of tower coordinate vectors.
+The default local replay reconstructs the tracked starter from its
+field data. [[file:fricke_seed_mirror_evaluation.sha256][Input, checker and output hashes]].
+
+- The local test on actual mirror coordinates is settled, including
+  sufficiency on the projected shallow quotient and the stronger
+  local seventh-power statement for the starter.
+- The extra three-isogeny abscissa increases the cubic generator rank
+  from two to four. No tested boundary produced a faithful global unit.
+- The image of genuine units at seven, the mirror class-group component
+  and the Selmer rank remain open. The [[file:report--mirror-elliptic-descent.org][explicit ordinary CM descent]]
+  gives a new source of global virtual units and characterizes its
+  local image in terms of two number fields.

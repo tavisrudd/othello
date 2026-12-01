@@ -45,7 +45,12 @@ geometry accounts for every class in a seven-adic Selmer group.
   [[file:../C1308/report--mirror-cubic-conductor.org][mirror unit calculation]] reduces the genuine-unit search to relative
   quadratic units and three local coordinates over the field of order 49.
   Two [[file:../C1308/report--mirror-unit-equation.org][marked torsion units]] can detect the ideal at 349 only on an
-  explicit boundary of exponent pairs. The class-group contribution remains open.
+  explicit boundary of exponent pairs. An [[file:../C1308/report--mirror-elliptic-descent.org][ordinary CM isogeny]] realizes
+  the mirror character and reaches all three local conditions at seven.
+  Its global image is the intersection of the virtual-unit images for
+  the mirror and its quadratic twist by \(-3\). A sufficient test for
+  the upper bound of four now uses the two isogenies of that one curve.
+  Their Selmer dimensions and local image ranks remain open.
 - *Division fields.* Infinitely many geometric isogeny classes with the Fano
   pair have [[file:../C1308/report--adelic-inversion.org][independent, full 7- and 47-adic images]]. Auxiliary Frobenius
   conditions at 47 can be imposed while keeping the 7-adic congruence
