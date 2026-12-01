@@ -98,7 +98,8 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   and node evaluations. Level 4,418 supplies a 245-dimensional cusp
   subspace. An exact decomposition of the full calculation reduces
   the common input to 612 weight-two forms on the ordered genus-517
-  curve, whose independence can be checked on one fibre.
+  curve. One fibre certifies 31 evaluable forms, including four
+  independent of all sums of single-endpoint functions.
   The [[file:report--fixed-tate-witness.org][fixed-line test at 349]] reduces to one mirror
   ray ideal of conductor exponent 20. Its nonvanishing would prove
   nondivisibility of the ramified-line ideal and improve the

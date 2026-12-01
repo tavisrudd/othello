@@ -15,7 +15,8 @@ The even and odd dimensions are 1,117 and 1,094. Giving this one basis
 in evaluation coordinates would generate all four ambient spaces used
 by divisor arithmetic. The two marked residues at 349 are still open. The classical reduction
 below shows that 612 evaluable weight-two forms on a genus-517 curve
-would supply this calculation.
+would supply this calculation. The single-fibre test below gives
+31 such forms. Four require both marked 47-lines.
 
 Write \(Y\) for the smooth untwisted descent over \(k=\mathbb F_{349}\),
 \(C\) for its reduced divisor of 72 cusps, \(F=t^*(\infty)\), and \(O\)
@@ -171,7 +172,13 @@ inside this space. All 245 now have expansions through \(q^{299}\).
 The 234 new directions have a unit minor. Eleven corrected oldforms
 from level 94 complete the table; its native pivot minor has
 determinant 310 modulo 349, also checked by independent integer
-arithmetic.
+arithmetic. The sparse Hecke replay uses a single Manin symbol,
+projects its images onto the embedded dual and recovers the
+canonical coefficient basis with two native reductions. It
+reproduced the full 242-form table through coefficient 299 in
+43 to 56 seconds on one core, against about 13 minutes for the
+dense reference generation. Neither timing includes the target
+Miller chains.
 
 *Mystery ledger.* The apparent abundance of low-pole cancellations
 in the original trace family is resolved: at pole bound three its
@@ -310,3 +317,76 @@ has degree 4,419. The private replay checks the local equations,
 Fricke counts and both dimension drops. Realizing the coefficient
 spaces on the marked points and the node divisors remains the input
 needed for the arithmetic at 349.
+
+* Weight-two evaluations on one fibre
+:PROPERTIES:
+:ID: org:01a2337d-1fa8-7496-a4e8-a5e43626470c
+:ADDED: [2026-12-01 Tue 14:22]
+:END:
+
+At \\(t=20\\) all 48 line kernels split into individually labelled
+degree-23 factors over \\(\\mathbb F_{349^2}\\). Their 2,256 ordered
+pairs give a reduced evaluation fibre. A basis recipe may be
+tested by expanding its values in the two prime-field coordinates.
+The degree bound 1,128 makes the resulting rank a global one.
+
+Keeping just one 47-line and the distinguished two-torsion point
+gives \\(X_0(94)\\). It has genus 11, four cusps and no effective
+elliptic stabilizers, hence only 14 weight-two forms. The two
+endpoint pullbacks share the one-dimensional space on \\(X_0(2)\\).
+Their combined dimension is therefore at most 27.
+
+This upper bound is attained by globally evaluable formulas.
+For a primitive generator \\(R=P+Q_2\\) of a marked order-94
+line, with \\(P\\) on the 47-line, form products of the chord
+slopes of \\((R,[a]R)\\) and \\((R,[b]R)\\) and sum over the 23
+primitive abscissas. The product is independent of the sign of
+the generator. The chord slopes are weight-one modular forms in
+the marked torsion-point construction. The arithmetic checks the
+multiplication maps on the elliptic curve and descent under
+Frobenius. Ergodis finds rank 14 for each endpoint and rank 27
+jointly, including the elementary torsion traces. Thus further
+one-endpoint formulas cannot increase this span. The full classical
+weight-two space has 585 directions modulo these pullbacks.
+[[https://arxiv.org/abs/0903.1439][Khuri-Makdisi's torsion-point construction]]
+
+Four further forms genuinely use both lines. On a short Weierstrass
+equation \\(y^2=x^3+Ax+B\\), let \\(p,q\\) be the abscissas of points on
+the two lines. The product of the chord slopes for \\((P,Q)\\) and
+\\((P,-Q)\\) is
+\\[
+                  (p^2+pq+q^2+A)/(p-q).
+\\]
+Sum over the 23 abscissas on each line and independently choose
+whether to translate each line's primitive points by the marked
+two-torsion point. The four sums have rank four modulo all
+functions of the form \\(f(L)+g(M)\\) with values in the quadratic
+field on this fibre. After expansion in prime-field coordinates,
+the additive space has dimension 190 and the augmented matrix has
+rank 194, with pivot minor determinant 95 modulo 349. For one pair
+of lines all four sums also agree with direct root evaluation.
+
+The 31 explicit forms are therefore independent globally. Exchanging
+the endpoints negates the chord product. On the four variants it
+interchanges the two one-sided translations with a minus sign and
+negates the other two, adding one even and three odd forms.
+The 31 split as 15 even and 16 odd. This is a different certificate
+from the 245 independent cusp expansions, whose evaluations at the
+target divisors are still needed. Extending the mixed chord products
+is now an explicit route to the remaining 581 directions.
+
+For the next search, average the product of slopes of \\((P,Q)\\)
+and \\(([a]P,[b]Q)\\) over the choices of sign. Writing \\(p_a,q_b\\)
+for the multiplied abscissas, the result is
+\\[
+ \\frac{y_P y_{[a]P}+y_Q y_{[b]Q}}{(p-q)(p_a-q_b)} .
+\\]
+The successful four sums are the case \\((a,b)=(1,-1)\\), including
+the two independent translation choices. For multipliers prime to
+47 the denominators are nonzero on distinct lines of this fibre.
+Each numerator term is independent of the chosen ordinate sign.
+Quadratic Frobenius acts transitively on the 23 abscissas of each
+kernel. Once the two kernel fields have been embedded in the same
+degree-23 extension, the double trace can therefore be computed
+from 23 relative Frobenius positions and one field trace. Whether
+these additional sums span the other 581 directions is open.
