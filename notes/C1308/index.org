@@ -46,7 +46,10 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   The [[file:report--coefficient-descent.org][coefficient-field descent]] gives one nonzero class on each of two
   conjugate factors over the rationals. The local sign calculations force
   analytic order at least two at parameter −230 and exclude exact order
-  two at parameter zero. The exact ranks on these fibres remain open.
+  two at parameters zero and 115. The [[file:report--positive-fibre-parity.org][parity and direct descent analysis]]
+  finds that zero is supersingular at seven and 115 is ordinary. For
+  the seed, the descended seven-torsion line field reduces the upper
+  bound to units and one class-group component. The exact ranks remain open.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two

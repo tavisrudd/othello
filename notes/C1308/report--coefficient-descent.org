@@ -272,7 +272,9 @@ both of those bounds.
 
 - The positive-sign seed poses a geometric question. If the rank conjecture
   holds, it has a second independent Selmer class over the coefficient
-  field. Finding its source would give a test of what the cubic construction misses.
+  field. The [[file:report--positive-fibre-parity.org][parity and direct descent analysis]] verifies the dyadic norm
+  obstruction modulo eight and identifies the unit and class-group components
+  in which an additional seven-adic class would have to survive.
 - The negative-sign fibre poses two independent arithmetic questions.
   Is either factor's seven-adic Selmer dimension at most one? Are both
   first derivatives nonzero? A single Selmer bound settles the first
