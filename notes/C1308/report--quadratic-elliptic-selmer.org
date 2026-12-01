@@ -1,0 +1,336 @@
+#+title: Elliptic Selmer classes in the depth-31 mirror space
+#+date: 2026-12-01
+
+* What the quadratic-field descent proves
+:PROPERTIES:
+:ID: org:01a2326b-b487-71fa-a4cd-3bfa70450cfd
+:ADDED: [2026-12-01 Tue 09:24]
+:END:
+
+For the parameter-zero Fricke seed, put \(K=\mathbb Q(\sqrt{94})\) and
+\(B=E^{(-7)}\). Its classical elliptic Selmer groups satisfy
+\[
+ \dim_{\mathbb F_3}\operatorname{Sel}_3(B/K)=2,\qquad
+ b:=\dim_{\mathbb F_7}\operatorname{Sel}_7(B/K)\equiv2\pmod4.
+\]
+Thus at least two independent global mirror virtual units have local
+depth at least 31. Their existence follows from a quartic descent and
+parity. Their representatives and the value of \(b\) remain open.
+
+The local comparisons also connect two previously separate tests at
+349. A marked-field virtual unit of depth at least 32 with a nonzero
+fixed-line Tate residue proves that the projected ideal at the
+ramified line is nonzero modulo seven. The same witness cuts the
+depth-32-only symmetric-fifth upper bound by at least two dimensions.
+The characteristic-zero rank on this fibre remains open.
+
+* The two representations and their elliptic maps
+:PROPERTIES:
+:ID: org:01a2326b-b487-71fa-a4cd-3bf92eba092e
+:ADDED: [2026-12-01 Tue 09:24]
+:END:
+
+Let \(p\) be an odd prime, \(V=E[p]\) of full image over a number
+field \(K\), \(\epsilon=\det V\), and \(\nu=\epsilon^{(p-1)/2}\).
+Write \(L\) for the degree-\(p+1\) field of a marked line. If its
+character is \(a\), put \(\alpha=a\nu\), \(\beta=(\epsilon/a)\nu\).
+The twist by \((-1)^{(p-1)/2}p\) has \(A=B[p]=V\nu\). Its marked
+isogeny \(\psi:B_L\to B'\) and dual have kernels of characters
+\(\alpha,\beta\). For \(I_\gamma=\operatorname{Ind}_{G_L}^{G_K}\gamma\) and
+\(W=\operatorname{Sym}^{p-2}V\otimes\epsilon^{-(p-3)/2}\) one has
+\[
+ 0\to W\to I_\alpha\xrightarrow{m}A\to0,\qquad
+ 0\to A\xrightarrow{i} I_\beta\to W\to0.
+\]
+For the first sequence realize the induction as functions on nonzero
+vectors satisfying \(f(tv)=t^{p-2}f(v)\), with the contragredient
+action twisted by \(\nu\). Homogeneous polynomials of degree \(p-2\)
+evaluate injectively there and transform as \(W\). Their moment
+\(m(f)=\sum_{v\ne0} f(v)v\) vanishes since each degree-\(p-1\)
+monomial sums to zero on the plane. A function supported on one line
+hits its generator up to a unit. Dimensions give exactness. Up to
+normalizing the line coordinate, this map sums the inclusions of all
+marked lines. An equivariant section would give a map from \(A\) to
+\(\alpha\) on the line stabilizer by Frobenius reciprocity, although
+its only one-dimensional quotient has character \(\beta\ne\alpha\).
+Cartier duality gives the second sequence since \(A,W\) are self-dual
+up to the cyclotomic twist (\((p-2)!\) is invertible). The first
+sequence at seven was already used in the
+[[file:report--seven-adic-selmer-descent.org][symmetric-fifth descent]].
+
+Under Shapiro, \(m\) on cohomology includes the marked kernel in
+\(A\) and takes corestriction. On a local or global isogeny Kummer
+class of \(Q\in B'(L)\) its value is the multiplication-by-\(p\)
+Kummer class of \(\operatorname{Tr}_{L/K}(\hat\psi Q)\). The map
+\(i\) restricts to \(L\) and projects by \(\psi\). It sends the
+Kummer class of \(P\in B(K)\) to the dual-isogeny Kummer class of
+\(P\) over \(L\). The formulas apply to the local images defining
+the classical Selmer groups, also when a place splits. Both injections
+at the start of the respective global cohomology sequences hold since
+the central element \(-I\) acts by minus one on \(A,W\).
+
+* Three exact mirror conditions at seven
+:PROPERTIES:
+:ID: org:01a2326b-b487-71fa-a4cd-3bf88c557155
+:ADDED: [2026-12-01 Tue 09:24]
+:END:
+
+Specialize to \(p=7\). Then \(\alpha=\kappa,\ \beta=\theta\) in the
+[[file:report--natural-isogeny-ray-kernel.org][natural-isogeny report]]. Its mirror field \(F/L\) cuts out \(\kappa\)
+and its marked field \(M/L\) cuts out \(\theta\). Write \(V_F[j]\)
+and \(V_M[j]\) for the respective character parts of virtual units
+(all valuations divisible by seven) with local unit depth at least
+\(j\). Via Shapiro and Kummer, \(i\) maps \(H^1(K,A)\) into the
+mirror multiplicative group modulo seventh powers. Its preimages are
+
+| Mirror condition | Elliptic condition over \(K\), classical away from seven |
+|------------------+----------------------------------------------------------|
+| \(V_F[25]\)      | Relaxed at seven (all local cohomology)                  |
+| \(V_F[31]\)      | Classical Kummer image at seven                         |
+| \(V_F[32]\)      | Strict at seven (local class zero)                       |
+
+Indeed the unique local splitting field \(D/K_7\) is cyclic tame of
+degree 48. The inertia exponents of \(A\) are 25 and 31, obtained by
+adding 24 to 1 and 7. Over \(D\), Kummer theory realizes
+\(H^1(K_7,A)\) as equivariant maps from \(A^\vee(1)\simeq A\)
+to \(D^\times/D^{\times7}\). Evaluating on the marked point gives
+\(i\). Its orbit spans \(A\), so evaluation is injective. The
+\(\kappa\)-unit layers occur at depths \(1,13,19,25,31,37,43,55\).
+At depth \(j\) the two inertia weights are \(j,7j\bmod48\). Only
+25 and 31 have the required pair. Semisimplicity over the order-48
+group and the local Euler characteristic give image dimension four,
+two per layer. Consequently the whole image has depth at least 25,
+its intersection with depth 31 has dimension two, and its intersection
+with depth 32 vanishes. The [[file:report--mirror-elliptic-descent.org][formal-group calculation]] sends
+\(B(K_7)\) to depth 31. Since \(B(K_7)[7]=0\) and \([K_7:\mathbb Q_7]=2\),
+the elliptic Kummer image fills that two-dimensional intersection.
+Thus a nonzero classical elliptic localization has exact depth 31.
+By local duality the opposite moment maps depth 25 onto all local
+elliptic cohomology, with kernel depth 32 on that subspace. In
+particular the natural isogeny point image, whose sole graded layer
+is depth 55, has zero moment. For every local point \(Q\in B'(L_7)\)
+this says \(\operatorname{Tr}_{L_7/K_7}(\hat\psi Q)\in7B(K_7)\).
+
+At good places away from seven, injection of the unramified modules
+is injective on inertia cohomology, so the preimage is unramified.
+At 2, 11 and 47 the inertia image contains \(-I\), and local duality
+and the Euler characteristic give \(H^1(K_v,A)=H^1(K_v,W)=0\).
+At either place over 349 the [[file:report--tate-line-residue.org][Tate calculation]] gives
+\(H^j(K_v,W)=0\) for \(j=0,1,2\). Both cohomology comparison maps
+there are isomorphisms. The classical condition on nonsplit
+multiplicative \(B\) is the unramified line since its Tamagawa
+number is prime to seven. The induced target has precisely one
+unramified dimension, on the ramified orbit for \(i\) and on the
+fixed line for \(m\). Indeed on the fixed Tate line the twist makes
+\(\kappa=1,\theta=-1\) on Frobenius, and on the other orbit these
+values are reversed. Inclusion, restriction and corestriction
+preserve unramified classes. The archimedean groups vanish.
+
+* The depth-32 moment and the ideal at 349
+:PROPERTIES:
+:ID: org:01a2326b-b487-71fa-a4cd-3bf703460856
+:ADDED: [2026-12-01 Tue 09:24]
+:END:
+
+Write \(R=V_F[25]\), \(r=\dim R\), \(X=V_M[32]\). The
+[[file:report--reflected-ray-bound.org][mirror and marked global duality]] gives \(\dim X=r-2\): the local
+mirror subspace of depth 25 has dimension ten in the space of
+dimension sixteen and its annihilator is depth 32. The global
+full/strict dimension difference is eight, which becomes two.
+Since the entire local image of \(i\) has depth 25, its local
+adjoint \(m\) vanishes on depth 32. Hence
+\[
+ m(X)\subset\operatorname{Sel}^{\rm str}_7(B/K),\qquad
+ \dim_{\mathbb Q_7} H_f^1(K,\operatorname{Sym}^5 V_7(E)(-2))
+ \ \le\ r-2-\dim_{\mathbb F_7}m(X).
+\]
+Here the twist notation uses the Tate module of the curve. Reduction
+of the finite Selmer lattice injects into \(X\) by the
+[[file:report--seed-local-unit-equations.org][finite-condition computation]] and has zero moment by the first
+exact sequence. This is an upper bound on the characteristic-zero
+group. The reverse sequence embeds the classical elliptic group in
+\(R\), without identifying its classes with symmetric-fifth classes.
+
+Let \(y\in X\). Then \(i m(y)\) is a global mirror virtual unit
+locally trivial at seven, hence an everywhere-unramified character
+of \(M\) by the [[file:report--reflected-ray-bound.org][unramified reflection pairing]]. At either prime of \(K\)
+over 349 its evaluation on the marked ramified-line ideal equals,
+up to a nonzero scalar, the fixed-line Tate residue of \(y\).
+This follows from the two isomorphisms of unramified lines above.
+In the recorded coordinates the sources have \(z=57,260\) in \(M\);
+the corresponding mirror evaluations are at \(z=75,278\) in \(F\).
+Thus any nonzero fixed-line residue on \(X\) rules out seven-divisibility
+of the [[file:report--septic-obstruction-at-349.org][projected marked ideal class]]. The two-place Tate localization
+has rank zero or two: the cyclic order-twelve action permutes the
+places and its square acts by a nonsquare on this character component.
+A nonzero residue therefore gives \(\dim m(X)\ge2\). Conversely,
+seven-divisibility of the marked class forces the Tate equation
+to vanish on all of \(X\). This accounts for the same two coordinates
+as the earlier augmented ray calculation. For example, \(r=8\) and
+one such witness would give a characteristic-zero upper bound of
+four. At \(r=6\) the same certificate would give exact rank two.
+
+Put \(b_0=\dim\operatorname{Sel}^{\rm str}_7(B/K)\). The Fricke
+endomorphism preserves the local point condition and squares to 3.
+Therefore \(b-b_0\) is zero or two. Poitou–Tate for the elliptic
+relaxed and strict structures gives relaxed dimension \(2+b_0\).
+All strict classes embed in the locally trivial mirror space dual to
+\((\mathrm{Cl}(M)/7)_\theta\). In particular
+\(b\le2+\dim(\mathrm{Cl}(M)/7)_\theta\).
+A certificate of zero for that class component would give \(b=2\)
+and \(m(X)=0\). Alternatively, finding an elliptic relaxed class
+of exact depth 25 would force \(b=b_0\): the relaxed group is then
+strictly larger than the classical one. This would certify at least
+two unramified mirror characters, before evaluating either at 349.
+If instead \(b=2\) and an elliptic class has nonzero localization
+at seven, then \(b_0=0\). In that case every depth-32 marked
+virtual unit has zero Tate residue, regardless of whether the
+marked ideal class vanishes.
+
+* A certified three-isogeny descent and parity at seven
+:PROPERTIES:
+:ID: org:01a2326b-b487-71fa-a4cd-3bf65d73718f
+:ADDED: [2026-12-01 Tue 09:24]
+:END:
+
+Let \(f:B\to B^\sigma\) be the degree-three Fricke isogeny. The
+signed composition is \(f^\sigma f=[3]\) on the seed and twisting by
+the rational number \(-7\) preserves it. On the minimal model in the
+[[file:fricke_seed_quadratic_rank.json][certificate]] the unique rational root of the three-division
+polynomial determines the kernel up to sign. Write \(d=y(P_f)^2\).
+The isogeny cohomology embeds in the anti-invariant multiplicative
+classes modulo cubes of \(J=K(\sqrt{-3d})\) by Kummer theory. A
+defining polynomial over \(\mathbb Q\) is
+\[
+ t^4-14664t^2-318472t-16399710 .
+\]
+Its certified class number is eight. Of the two independent units,
+one dimension modulo cubes is anti-invariant: the invariant part
+comes from the rank-one units of \(K\), by norm and extension.
+
+At the six bad places (above 2, 7, 11, 47 and twice above 349),
+the kernel has no local point of order three. The source and target
+have equal Tamagawa numbers, and the differential is a unit since
+the residue characteristic differs from three. Their local isogeny
+quotients vanish. At all places away from three the anti-unit line
+is unramified: over \(J\) this follows from being a unit, and
+restriction to \(J\) detects ramification since its degree divides
+two. The unramified subgroup at the bad places vanishes with the
+kernel invariants. At good places away from three the point condition
+is unramified.
+
+At the two places of \(K\) above three both curves have good
+reduction. At \(\sqrt{94}\equiv1\) the differential has valuation
+one and \(J\) splits. The kernel is the connected \(\mu_3\) and
+the flat Kummer image is the whole unit line. At
+\(\sqrt{94}\equiv2\) the differential is a unit, the kernel is
+étale and \(J/K\) is ramified. Its anti-invariant valuation is
+automatically zero. Consequently all Selmer classes are virtual
+units everywhere. Since three does not divide the class number,
+only the global anti-unit line is available. On its generator \(u\)
+the valuations of \(u-1\) over three are 1, 1 and 5, the last at
+ramification index two. The first two certify a noncube unit.
+At the ramified place the logarithm on \(U_2\) identifies its cubes
+with \(U_4\), so the class is even locally trivial there. This
+proves \(\dim\operatorname{Sel}_f(B/K)=1\). Conjugation gives the
+same result for the dual isogeny.
+
+Let \(\mathcal B=\operatorname{Res}_{K/\mathbb Q} B\). Over \(K\)
+the Fricke isogeny and its conjugate interchange the two factors,
+giving an endomorphism \(\Pi\) over \(\mathbb Q\) with \(\Pi^2=3\).
+It is self-adjoint for the descended product principal polarization
+since \(f^\sigma=\hat f\).
+The pole of \(j\) at 349 excludes CM. Thus endomorphisms of the two
+factors over \(K\) are scalars, their cross-homomorphisms are
+generated by the primitive degree-three isogenies, and conjugation
+interchanges the diagonal entries and the cross entries. This gives
+\(\operatorname{End}_{\mathbb Q}\mathcal B=\mathbb Z[\sqrt3]\),
+the full real quadratic integer ring. Weil restriction identifies
+its \(\Pi\)-Selmer group with the computed \(f\)-Selmer group,
+including all local conditions.
+
+At both coefficient primes \(\lambda=(\Pi),(7)\) the rational
+\(\lambda\)-torsion vanishes, by the kernel character at three and
+the full residual image at seven. Thus the residual Selmer group is
+the \(\lambda\)-torsion of the infinite Selmer group. Its dimension
+over the residue field is its coefficient corank plus an even integer.
+Indeed the finite quotient of the primary Tate–Shafarevich group by
+its divisible subgroup has a perfect odd-primary alternating
+Cassels–Tate pairing, balanced over the coefficient ring by
+self-adjointness. Over the coefficient discrete valuation ring,
+trace duality refines this to a perfect pairing valued in the local
+fraction field modulo the ring, after choosing a generator of the
+inverse different. It is alternating since \(\langle ax,x\rangle
+=\langle x,ax\rangle=-\langle ax,x\rangle\) at odd residue
+characteristic. Splitting off a maximal-order element with a dual
+partner gives pairs of identical elementary divisors.
+[[https://annals.math.princeton.edu/1999/150-3/p10][Poonen–Stoll, The Cassels–Tate pairing on polarized abelian varieties]].
+
+At \((\Pi)\) the residual dimension one forces corank one and no
+finite quotient. Since \(3=\Pi^2\), its three-torsion has order
+nine, proving the stated three-Selmer dimension. In particular
+the Mordell–Weil rank over \(K\) is zero or two. To pass to seven,
+apply [[https://msp.org/ant/2013/7-5/ant-v7-n5-p03-s.pdf#page=17][Nekovář, Theorem 4.3(b)]] to \(\mathcal B/\mathbb Q\). The base
+and coefficient fields are totally real, the dimension is the
+coefficient degree, the endomorphism ring is maximal, and the pole
+at 349 prevents potentially good reduction everywhere. At both odd
+coefficient primes the theorem gives the same parity, namely that
+of the analytic order of either coefficient constituent. Both
+constituents therefore have odd central order. The infinite
+seven-Selmer corank is odd over \(\mathbb Q_7(\sqrt3)\). Since
+seven is inert, the residual dimension over \(\mathbb F_{49}\) is
+also odd. This proves the mod-four statement without assuming
+finiteness of the Tate–Shafarevich group or the symmetric-fifth
+parity conjecture.
+
+* Computation, replay and remaining arithmetic
+:PROPERTIES:
+:ID: org:01a2326b-b487-71fa-a4cd-3bf537e49bd0
+:ADDED: [2026-12-01 Tue 09:24]
+:END:
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python fricke_seed_quadratic_rank.py --check
+sha256sum -c fricke_seed_quadratic_rank.sha256
+#+end_src
+
+The [[file:fricke_seed_quadratic_rank.py][checker]] reconstructs the curve, Fricke square, isogeny, local
+differential, Kummer field, proven class number and fundamental
+units. It uses Sage number-field arithmetic and PARI certification.
+The local-depth and representation arguments above are mathematical
+deductions. An independent computation using
+\(K(\sqrt{77(94-11\sqrt{94})})\) gave the same class number and
+anti-unit dimension. The [[file:fricke_seed_quadratic_rank.sha256][manifest]] includes the shared curve constructor.
+
+The classical descent also identifies its outstanding arithmetic.
+The stabilizer of a nonzero point of \(B[7]\) first fixes its line
+and then kills \(\kappa\), so its point field is precisely \(F\),
+of degree 48 over \(K\). The classical descent over the quadratic
+base therefore uses the same absolute degree-96 mirror field.
+The two unconditional deep classes give a lower bound on that
+space. The upper-bound calculation still needs global control of
+\(R\) or a nonzero moment on \(X\). The marked-field residue test
+above can certify a moment and decide the ideal at 349 with a
+single witness.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2326c-4f7b-70e5-8cef-213cfa4b6d92
+:ADDED: [2026-12-01 Tue 09:24]
+:END:
+
+- Settled. The natural twist comes from the two line representations
+  for every odd prime. At seven the quadratic-field classical
+  condition picks out precisely the elliptic part of depth 31.
+- Settled. The marked fixed-line residue can produce the ramified-line
+  ideal certificate. Its contribution to the moment agrees with the
+  existing local condition at 349.
+- Open. The smallest possible elliptic seven-Selmer dimension is two.
+  A bound below six would prove equality. The quartic descent leaves
+  the actual Mordell–Weil rank at zero or two.
+- Open. To lower the symmetric-fifth bound, certify the dimension
+  of the reflected ray space or exhibit a globally admissible marked
+  class with a nonzero moment. The two guaranteed depth-31 mirror
+  classes alone supply neither certificate.

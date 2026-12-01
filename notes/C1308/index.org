@@ -75,7 +75,12 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   reflected ray space exactly as the kernel of two residue-field
   coordinates on its dual seven-isogeny Selmer group over the line
   field. Dimension at most six proves the symmetric-fifth upper
-  bound of four. On the [[file:report--line-field-elliptic-descent.org][ordinary auxiliary curve]], Poitou–Tate identifies
+  bound of four. Over the [[file:report--quadratic-elliptic-selmer.org][quadratic field]], the natural twist has
+  classical elliptic seven-Selmer dimension two modulo four. Its
+  classes give at least two independent depth-31 mirror directions.
+  A depth-32 marked virtual unit with nonzero fixed-line residue
+  at 349 would certify nondivisibility of the ramified-line ideal
+  and improve the upper bound by two. On the [[file:report--line-field-elliptic-descent.org][ordinary auxiliary curve]], Poitou–Tate identifies
   the two-prime correction with opposite valuations. The 288 tested
   valuation directions at 241 miss the admissible space. The global
   kernel dimension remains open.

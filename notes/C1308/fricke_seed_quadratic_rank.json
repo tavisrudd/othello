@@ -1,0 +1,134 @@
+{
+  "anti_unit_at_three_e_valuation_minus_one_valuation_plus_one": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      5,
+      0
+    ]
+  ],
+  "bad_places_p_sqrt94_kodaira_target_kodaira_tamagawa_kernel_valuation_kernel_unit": [
+    [
+      2,
+      0,
+      "II",
+      "II",
+      1,
+      1,
+      null
+    ],
+    [
+      7,
+      null,
+      "I0*",
+      "I0*",
+      4,
+      3,
+      null
+    ],
+    [
+      11,
+      null,
+      "I0*",
+      "I0*",
+      4,
+      3,
+      null
+    ],
+    [
+      47,
+      0,
+      "II",
+      "II",
+      1,
+      1,
+      null
+    ],
+    [
+      349,
+      73,
+      "I1",
+      "I3",
+      1,
+      0,
+      119
+    ],
+    [
+      349,
+      276,
+      "I3",
+      "I1",
+      1,
+      2,
+      6
+    ]
+  ],
+  "kernel_x_ascending_in_sqrt94": [
+    "-43051625/3",
+    "4440436/3"
+  ],
+  "kernel_y_squared_ascending_in_sqrt94": [
+    "-2288345354507341477502/27",
+    "236024801741648255413/27"
+  ],
+  "kummer_class_number": 8,
+  "kummer_polynomial_ascending": [
+    -16399710,
+    -318472,
+    -14664,
+    0,
+    1
+  ],
+  "kummer_unit_invariants": [
+    2,
+    0,
+    0
+  ],
+  "minimal_ainvs_ascending_in_sqrt94": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ],
+    [
+      "-1114818010324069",
+      "114984698156020"
+    ],
+    [
+      "-20259948540320346247447",
+      "2089654137259623387915"
+    ]
+  ],
+  "schema": 1,
+  "three_places_sqrt94_differential_valuation_kernel_valuation_kernel_unit": [
+    [
+      1,
+      1,
+      -3,
+      1
+    ],
+    [
+      2,
+      0,
+      0,
+      1
+    ]
+  ],
+  "twist": -7
+}
