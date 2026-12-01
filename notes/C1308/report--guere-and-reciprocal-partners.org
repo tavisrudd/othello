@@ -12,7 +12,10 @@ The two cubics supplying the independent projected Fano classes on
 marking field \(k=\mathbb Q(\sqrt{-11})\). Their principally polarized
 intermediate Jacobians distinguish their complex birational classes. Whether their products with \(\mathbb P^1\) are
 birational remains open in this argument. That is a concrete test
-which an integral polarized conservation theorem would decide.
+which either rational polarized or integral unpolarized conservation
+would decide. The [[file:report--reciprocal-polarizations.org][marked isogeny degree calculation]] distinguishes even the
+underlying complex abelian varieties throughout the smooth non-CM
+reciprocal family, independently of the Fano classes.
 The construction comes from the reciprocal icosahedral pencil, a
 different pencil from [[file:../C1304/index.org][C1304's parameter-recovery theorem]].
 

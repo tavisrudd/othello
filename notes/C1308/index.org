@@ -36,7 +36,9 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   seven-adic descent and a certified octic Hecke value to prove spanning.
   The [[file:report--guere-and-reciprocal-partners.org][reciprocal source cubics]] are geometrically nonbirational with
   isomorphic rational Chow motives over their common marking field.
-  Guéré's comparison leaves the polarized first-stabilization question open.
+  The [[file:report--reciprocal-polarizations.org][marked polarizations]] have determinant ratio \(3^5\) on every
+  smooth non-CM reciprocal pair. Even their unpolarized integral Hodge
+  structures differ. First-stabilization birationality remains open.
 - At 29 a [[file:report--order-two-at-29.org][nonzero Fano class]] contradicts central nonvanishing over a
   biquadratic field. The [[file:report--inertia-and-shimura-cohomology.org][inertia calculation at 349]] identifies the
   Galois constituents in that argument. The [[file:report--central-vanishing-base-change.org][three nonzero twist values]]

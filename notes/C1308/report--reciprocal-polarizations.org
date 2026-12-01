@@ -1,0 +1,203 @@
+#+title: Rational polarizations distinguish reciprocal cubic threefolds
+#+date: 2026-12-01
+
+* The Jacobians differ even as unpolarized abelian varieties
+:PROPERTIES:
+:ID: org:01a23069-3629-7056-8162-204163ba83d5
+:ADDED: [2026-12-01 Tue 00:02]
+:END:
+
+Let \(X_z,X_w\) be a smooth marked reciprocal pair on the good
+icosahedral pencil, \(w=729/z\), with non-CM elliptic root factor.
+The following three assertions hold over the complex numbers.
+
+1. The polarized rational Hodge structures on their middle cohomologies
+   are nonisometric. Their underlying rational Hodge structures are isomorphic.
+2. Every isogeny between their intermediate Jacobians has degree
+   \(3n^2\) for a positive integer \(n\). Consequently their integral
+   Hodge structures already differ after forgetting the polarizations.
+3. The cubics are geometrically nonbirational. For their first
+   stabilizations, either rational polarized conservation or integral
+   unpolarized conservation would suffice to distinguish them.
+
+For \(z=-11,\ w=-729/11\), the rational Chow motives agree over
+\(k=\mathbb Q(\sqrt{-11})\) and the two projected Fano classes are
+independent in the common arithmetic target. The polarization argument
+works independently of those classes. It also distinguishes the reciprocal
+pairs giving 3776h2 and 6480t1. All three elliptic curves have nonintegral
+rational \(j\), which excludes complex multiplication. Smoothness, the
+markings and the two elliptic maps are inputs from the pencil construction.
+[[file:report--guere-and-reciprocal-partners.org][Ground-field motives and geometric birational criterion]];
+[[file:report--reciprocal-pair.org][reciprocal elliptic models]].
+
+* A degree-three elliptic isogeny on five factors
+:PROPERTIES:
+:ID: org:01a23069-3629-7056-8162-20403064efde
+:ADDED: [2026-12-01 Tue 00:02]
+:END:
+
+Write \(J_z=J(X_z)\), \(B_z\) for its root elliptic curve, and
+\(f:J_z\to B_z^5\) for the five oriented edge maps in the basis
+\(e_i-e_5\) for \(0\le i<5\). The dual relative to the principal
+polarizations is \(F_z^{\rm root}:B_z^5\to J_z\). Its polarization
+matrix relative to the elliptic product polarization is
+\[
+ B_{\rm root}=2G,\qquad G=I_5+\mathbf1\mathbf1^{\mathsf T},\qquad
+ \det G=6.
+\]
+Indeed the entry of \(f f^\dagger\) at two edges is their Rosati
+pairing. The marked group acts two-transitively on the six letters,
+so its invariant symmetric forms on the augmentation representation
+are multiples of the dot product. The minimal class of the Fano surface,
+\([S]=\Theta^3/3!\), identifies the intersection of two elliptic fibre
+divisors on \(S\) with their two-by-two Rosati Gram determinant. For
+disjoint roots the dot product gives determinant four. The geometric
+map to the two elliptic factors has degree sixteen, by the degree-four
+map to the symmetric square of the marked genus-two curve followed by
+its degree-four elliptic norm map. Thus the positive scalar is two.
+The maps of abelian schemes and their Rosati composites specialize on
+the connected smooth marked open. The diagonal and cross composites
+are the indicated integer multiplications on that open: their action on
+the elliptic integral local system is locally constant. This transports
+the calibration from the computed fibre. [[file:../C1307/report--frobenius-intersection.org][Disjoint-edge degree and sign calibration]];
+[[file:../C1307/report--elliptic-factor.org][construction of the root and quotient elliptic curves]].
+
+Take the common reference \(E=C_z\), the quotient by the marked
+three-isogeny \(\phi_z:B_z\to C_z\). For \(X_z\) precompose
+\(F_z^{\rm root}\) with the product of the dual three-isogenies
+\(E\to B_z\). For \(X_w\) use \(B_w\simeq E\) over the common
+geometric marking field. On the rational parameter cover this
+isomorphism uses the square root \(3u/z\) of the reciprocal twist.
+The polarizations pulled back under the resulting isogenies
+\(F_z,F_w:E^5\to J_z,J_w\), respectively, are
+\[
+ B_z'=6G,\qquad B_w'=2G.
+\]
+For an isogeny to a principally polarized variety, the polarization
+homomorphism of the pullback has degree \((\deg F)^2\). For the positive
+matrix on a non-CM elliptic power this is \((\det B)^2\). Consequently
+\(\deg F_z=46656\), \(\deg F_w=192\), of square classes one and three.
+The absolute degree calibration can even be dropped from the obstruction:
+the two root markings have the same degree on the connected smooth
+open, and precomposition multiplies only the first degree by \(3^5\).
+The ratio \(3^5\) has square class three. Every rational Hodge
+automorphism of \(H^1(E)^{\oplus5}\) acts on multiplicities through
+\(\mathrm{GL}_5(\mathbb Q)\), even when the marking is forgotten. A
+rational congruence would change the determinant by a square. A
+similitude does exist, with multiplier three.
+
+For any complex isogeny \(a:J_z\to J_w\), the quasi-isogeny
+\(M=F_w^{-1}aF_z\) satisfies
+\[
+ \deg a=\frac{192}{46656}(\det M)^2.
+\]
+A positive integer of this square class is three times an integer
+square. In particular a degree-one isogeny is impossible. An
+integral Hodge isomorphism in degree three would induce an isomorphism
+of the unpolarized intermediate Jacobians. For geometric
+nonbirationality use the Clemens–Griffiths invariant: each entire
+cubic intermediate Jacobian is its indecomposable principally
+polarized non-Jacobian factor. [[https://annals.math.princeton.edu/1972/95-2/p06][Clemens and Griffiths]].
+
+More generally two such marked cubics with geometrically isogenous
+non-CM root elliptics have isometric rational polarized middle Hodge
+structures exactly when an elliptic isogeny between the root curves
+has square degree. In a common marking the forms are \(2G\) and
+\(2dG\) for elliptic degree \(d\). Necessity follows from the
+odd-dimensional determinant; sufficiency follows by rescaling by
+\(1/\sqrt d\). Changing the elliptic isogeny changes the degree
+by a rational square. Nonisogenous elliptics already give
+nonisomorphic rational Hodge structures.
+
+Over any finite extension of the number field of both markings and maps,
+Faltings identifies the rational Tate-module commutant with
+\(M_5(\mathbb Q_\ell)\). At three the determinant of a putative unpolarized
+Tate-lattice isomorphism would have to have both zero valuation and odd
+valuation, by the same index formula. At seven the two marking isogenies
+have unit degree, so identify the unpolarized integral Tate modules. Their
+paired rational Tate modules still differ there since three is a nonsquare
+modulo seven. These local assertions concern Galois-equivariant maps.
+
+* A branch-independent pairing and the missing specialization
+:PROPERTIES:
+:ID: org:01a23069-3629-7056-8162-203fa6f83c14
+:ADDED: [2026-12-01 Tue 00:02]
+:END:
+
+At the small product point, write \(h^2=q\) for the quantum fibre
+relation and \(P\) for the product pairing. With \(t^2=q\), the
+two idempotents \(e_\pm=(1\pm h/t)/2\) have metric weights
+\(\pm1/(2t)\). Recover the original cubic pairing by multiplying by
+the *inverse* weights \(\pm2t\). This has a definition on the unordered
+pair. For the two separated selected eigenvalues put
+\[
+ C=\kappa_{\rm odd}^{\rm ss}
+       -\tfrac12(\lambda_++\lambda_-)\,1,
+ \qquad P_C(x,y)=P(x,Cy).
+\]
+Here \(\kappa\) uses the positive Euler-multiplication convention.
+The whole primary spaces are orthogonal, and \(C\) acts by opposite
+nonzero scalars, so the alternating form \(P_C\) on their odd sum is
+nondegenerate. At the endpoint \(C=2h\star\); the fibre matrix of
+\(P_C\) in the unsplit basis \(1,h\) is \(\operatorname{diag}(2,2q)\),
+and in the split idempotents it is \(I_2\). On a single matched
+generic blowup chart this construction is functorial under the
+pairing-preserving, Euler-intertwining comparison at the connection
+parameter zero. The selector removes the odd center contributions.
+Iritani also gives rational coefficients for the ambient projection
+in its Laurent expansion after the exceptional-variable sign change.
+[[https://arxiv.org/html/2307.13555#S5][Iritani, Theorem 5.18]];
+[[https://arxiv.org/html/2604.10028v1#S2][Iritani, Proposition 3]].
+
+There are two precise ways this observation could detect the reciprocal
+pair if the rational specializations can be compared.
+
+- At a split product point, retaining the unordered doubled multiplicity
+  form \(B\oplus B\) is enough. It has square determinant for either
+  cubic, but its Hasse invariant at three is opposite for the two
+  cubics. Indeed scaling a diagonal rank-ten form of square determinant
+  by three changes the Hasse invariant by \((3,3)_3^{45}=(3,-1)_3=-1\).
+  The same sign changes at two; it agrees at seven.
+- At the product collision work over \(\mathbb Q((q))\). Its
+  multiplicity quadratic form is \(2B(x)+2qB(y)\). For definite
+  rational \(B\), each nonzero term has valuation twice the minimum
+  entry valuation in its vector (plus one for the second term).
+  The two valuations have opposite parity. The lattices of vectors
+  of nonnegative and positive norm valuation are thus respectively
+  \(\mathbb Q[[q]]^5\oplus\mathbb Q[[q]]^5\) and
+  \(q\mathbb Q[[q]]^5\oplus\mathbb Q[[q]]^5\). The induced residue
+  form on their quotient is \(2B\). Hence a rational Hodge-equivariant
+  isometry over compatible valued germs, inducing the identity on
+  the rational residue field, would already distinguish the pair.
+  The squared eigenvalue difference specializes to \(16q\).
+
+The unsolved step is compatible transport to rational endpoint germs
+through *successive* blowup charts, including mixed bulk directions
+and irregular surface centers. The existing proof compares complex
+representation multiplicities chart by chart. A varying nondegenerate
+form can give different rational square classes at different regular
+points: a moving vector \((1,x,x)\) in a constant Euclidean space has
+norm one at zero and three at one. For Guéré's Proposition 18 the
+full odd spaces must be middle on ambient and center. The product
+fourfold has odd cohomology in degrees three and five, and an irregular
+surface center in one and three. Schur complements or formal projectors
+alone supply no common rational specialization. A focused question for
+Guéré is whether the rational Hasse invariant at three of the normalized
+unordered selected pair can be transported through these chart changes.
+No conservation result for the projected Fano extension class enters
+the argument. [[file:report--guere-and-reciprocal-partners.org][Hypothesis audit and product-blowup control]];
+[[https://arxiv.org/html/2610.40811v1#S2][Guéré, Proposition 18 and Corollary 19]].
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23069-3629-7056-8162-203ee77fb62c
+:ADDED: [2026-12-01 Tue 00:02]
+:END:
+
+From =notes/C1308=, run =sage -python reciprocal_polarizations.py --check=
+and =sha256sum -c reciprocal_polarizations.sha256=. The
+[[file:reciprocal_polarizations.py][Sage calculation]] verifies the root Gram determinants, all three
+non-CM checks, the doubled local Hasse symbols, and the symbolic product
+metric in both bases. Its [[file:reciprocal_polarizations.json][certificate]] uses the recorded marked elliptic
+models and calibrated edge values. The geometric degree-sixteen proof
+and pencil specialization are the mathematical inputs.
