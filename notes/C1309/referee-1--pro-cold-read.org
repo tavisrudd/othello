@@ -1,0 +1,13 @@
+#+title: C1309 — Cold Referee Report 1 (Pro model)
+#+date: 2026-12-01
+
+Target: =notes/C1309/draft--formal-kkpy-4-5-and-hodge-atoms.tex= (commit =e08e08ab4=)
+Verdict: Major Revision (6 major comments, 11 minor comments)
+
+* Major comments summary
+1. Target rings $A_{\comp}^{\bl}, A_{\comp}^{\pb}$ omit $t^{(2)}_{\mathrm{alg}}, s^{(2)}_{j,\mathrm{alg}}$ and misplace $t^0, s_j^0$ outside the graded completion; grouping by $Q^{i_*d} q^{-\rho_Z\cdot d/(r-1)}$ mixes $q$-degrees from $\varsigma_j^\circ$; $\iota_{\widehat X}, \iota_{\PP(V)}$ need explicit factorization through completed $(\tilde\tau, Q)$ / $(\hat\tau, Q)$ rings.
+2. Section 1 needs $k\subset\C$ with fixed fiber-functor isomorphism to $H_B^\bullet(-,\C)$, ample-class filtration for non-nef $c_1(X)$, $H^2(X)^{G,\mathrm{transc}} = (N_1(X_\C)_\C)^\perp \cap H^2(X)^G$, and explicit restriction to $K=\overline{K}$ or trivial $G$-action on $\NS(X_\C), \NE(X_\C)$ (to exclude $G=\mathrm{Mot}_K$ over non-closed $K$).
+3. Theorem 4.2(2): ring structure on $\Z^{\oplus\FAtoms_G^K}$ is unproved and obstructed by non-Henselianity of $K_{X\times Y}^G$ and lack of representative independence; additive homomorphism $K_0(\Var_K)\to\Z^{\oplus\FAtoms_G^K}$ is sound.
+4. Scalar grading shift $cI$ contradicts pairing horizontality ($2cP_2=0 \implies c=0$) and is unnecessary since Iritani / Iritani–Koto intertwine $\nabla_{z\partial_z}$ and $P$ on the nose; define/remove $\langle j\rangle$.
+5. Proposition 2.2: $-z$ sign swap in horizontality ODE ($z\partial_z P + A(-z)^T P + P A(z) = 0$); $A_0(\ker N)\subset(\ker N)^\perp$ is false for $\dim\ker N\ge 2$ (rank-4 counterexample); in (3), prove $N^T P_0 = P_0 N$ in rank 2 forces $P_0$ symmetric.
+6. Theorem 4.4(3) overstates $\Q$-Hodge descent for individual RM/CM blocks over $\C$; Section 5(1) asserts a false literal embedding $\mathcal{O}(B_X^G)\hookrightarrow R_X^G$.

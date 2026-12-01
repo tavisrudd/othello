@@ -1,0 +1,11 @@
+#+title: C1309 — Cold Referee Report 2 (Neon model)
+#+date: 2026-12-01
+
+Target: =notes/C1309/draft--formal-kkpy-4-5-and-hodge-atoms.tex= (commit =e08e08ab4=)
+Verdict: Major Revision (3 major comments, 8 minor comments)
+
+* Major comments summary (converges with Report 1)
+1. M1: Misspecification of $A_{\comp}^{\bl}, A_{\comp}^{\pb}$ (missing $t^{(2)}_{\mathrm{alg}}, s^{(2)}_{j,\mathrm{alg}}$; $t^0, s_j^0$ must be completed because $\iota_{\widehat X}(X_\ell)$ is an infinite series in $q^{-1}(s_0^0 - t^0)$); verify completed rings are integral domains and write out convergence/injectivity of $\iota_{\widehat X}, \iota_{\PP(V)}$.
+2. M2: Proposition 2.2(2) false for $\dim\ker N\ge 2$ (explicit rank-4 counterexample); Proposition 2.2(3) needs the rank-2 proof that $N^T P_0 = P_0 N$ forces $P_0$ symmetric; fix $z \leftrightarrow -z$ swap in ODE.
+3. M3: Theorem 4.2(2) ring structure on $\Z^{\oplus\FAtoms_G^K}$ unproved (no definition on abstract atoms, $t_{\mathrm{mix}}$-Henselization / representative independence / associativity missing); make $\C^\times$-scaling proof of $\lambda_1-\lambda_2\in\C\implies 0$ explicit.
+4. Additional minor catches: $G$ (not merely $\epsilon_G$) must act trivially on $H^2(\PP^1_K)$; $d=0$ cup product is degree $0$ in $\tau$; avoid $u_a$ collision with $H^{\ge 4}$ coordinates; formal exponents in $L/\Z$ invariant up to $\operatorname{Aut}_\C(L)$ unless in $\C/\Z$; Section 5(1) comparison via convergent/ungraded completion rather than literal $\mathcal{O}(B_X^G)\hookrightarrow R_X^G$.

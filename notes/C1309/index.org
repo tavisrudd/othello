@@ -43,8 +43,9 @@ Acceptance evidence: full-text comparison of KKPY (=arXiv:2508.05105v2= §4.2, �
 
 Initial full-text analysis completed in [[file:report--formal-kkpy-4-5-analysis.org][report--formal-kkpy-4-5-analysis.org]].
 General-rank formal KKPY Theorem 4.5 & 4.11 + formal $G$-atom / Hodge-atom foundation drafted in [[file:draft--formal-kkpy-4-5-and-hodge-atoms.tex][draft--formal-kkpy-4-5-and-hodge-atoms.tex]].
+Two independent cold-read referee reports recorded in [[file:referee-1--pro-cold-read.org][referee-1--pro-cold-read.org]] and [[file:referee-2--neon-cold-read.org][referee-2--neon-cold-read.org]]; all major and minor comments incorporated into the revised draft.
 
 Next steps (pending user choice / Gong–Xu reply):
-1. Cold-read / adversarial referee check of =draft--formal-kkpy-4-5-and-hodge-atoms.tex= (or promote to a standalone manuscript / joint note with Gong & Xu).
+1. Second-pass cold check or promotion of =draft--formal-kkpy-4-5-and-hodge-atoms.tex= to a standalone note / joint paper with Gong & Xu.
 2. Check coefficient-field descent of Iritani's ambient ($j=0$) paired isomorphism for rational polarization square classes (reciprocal-cubic connection) and compare with =arXiv:2610.40811=.
 3. Fetch and check Voisin's =arXiv:2611.14417= if desired.
