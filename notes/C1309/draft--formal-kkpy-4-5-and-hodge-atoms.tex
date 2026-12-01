@@ -112,14 +112,18 @@ Whenever we compare a finite collection of varieties (for instance, all
 varieties and centers in a weak factorization), we replace $G$ by a finite-type
 reductive quotient through which their cohomology representations factor.
 
-Let $X$ be a connected smooth projective $K$-variety of dimension $n$, and put
+Let $X$ be a \emph{geometrically connected} smooth projective $K$-variety of
+dimension $n$ (general smooth projective $K$-varieties are treated componentwise
+over the connected components of $X_\C$, as in
+Definition~\ref{def:local-formal-atoms}), and put
 $V_X:=H^\bullet(X)\otimes_k\C\cong H_B^\bullet(X_\C,\C)$.  Because
 $\epsilon_G\in G$ acts by parity, the $G$-fixed subspace
 \[
  V_X^G := H^\bullet(X)^G\otimes_k\C \;\subset\; H^{\ev}(X_\C,\C)
 \]
 is purely even.  Because $G$ acts trivially on $H^2(\PP^1_K)$ and on geometric
-algebraic cycles, $V_X^G$ contains $1_X\in H^0(X_\C,\C)$ and $\NS(X_\C)_\C$.
+algebraic cycles, $V_X^G$ contains $1_X\in H^0(X_\C,\C)=\C\cdot 1_X$ and
+$\NS(X_\C)_\C$.
 
 \begin{definition}[Reduced $G$-fixed base ring]
 \label{def:reduced-ring}
@@ -129,8 +133,10 @@ classes.  Define
 \[
  H^2(X)^{G,\mathrm{transc}} := (N_1(X)_\C)^\perp \cap H^2(X_\C,\C)^G,
 \]
-the orthogonal complement of $\NS(X_\C)_\C$ in $H^2(X_\C,\C)^G$ under the
-Lefschetz pairing, so that $H^2(X_\C,\C)^G = \NS(X_\C)_\C \oplus H^2(X)^{G,\mathrm{transc}}$.
+the orthogonal complement under the canonical evaluation pairing with
+$N_1(X)_\C$ (equivalently, for $\dim X\ge 2$, the Lefschetz pairing with
+$\NS(X_\C)_\C$), so that
+$H^2(X_\C,\C)^G = \NS(X_\C)_\C \oplus H^2(X)^{G,\mathrm{transc}}$.
 Choose homogeneous bases of $V_X^G$ consisting of $1_X$ (coordinate $v$,
 degree $2$), a basis of $\NS(X_\C)_\C$ (coordinates $\sigma^{(2)}_{\mathrm{alg}}$,
 degree $0$), a basis of $H^2(X)^{G,\mathrm{transc}}$ (coordinates
@@ -164,11 +170,13 @@ quantum product $\star_\tau$ lie in $R_X^G$.
 \end{lemma}
 
 \begin{proof}
-Because $V_X^G$ is purely even, $R_X^G$ is commutative.  For an integral ample
-class $H$ on $X_\C$, every slice $\{d\in\NE(X) : H\cdot d = m\}$ is finite;
-taking the lowest $(H\cdot d + |\beta|)$-filtered piece (which is a nonzero
-polynomial in $\C[\mathbf{x}_d^X, u, v, \sigma^{(2)}_{\mathrm{tr}}]$) shows
-that $R_X^G$ has no zero divisors, even when $c_1(X)$ is not nef.
+Because $V_X^G$ is purely even, $R_X^G$ is commutative.  Since
+$\NE(X)\subset N_1(X)$ is a submonoid of a free abelian group, the polynomial
+monoid algebra $\C[\NE(X)][u,v,\sigma^{(2)}_{\mathrm{tr}}]$ is an integral
+domain, and for an integral ample class $H$ on $X_\C$ the filtration by
+$H\cdot d + |\beta|$ is additive and separated with finite slices.  Taking the
+lowest-filtered nonzero piece shows that $R_X^G$ has no zero divisors, even
+when $c_1(X)$ is not nef.
 
 Fix $f\in R_X^G$ and $d\in\NE(X)$.  By definition, $f$ has finitely many
 homogeneous degrees and bounded polynomial degree in
@@ -183,8 +191,9 @@ $\star_\tau$ is the classical cup product, which is independent of $\tau$
 For $d\ne 0$, the string equation eliminates $v$; the divisor equation absorbs
 $\sigma^{(2)}_{\mathrm{alg}}$ into $\mathbf{x}_d^X$ and kills every
 $\delta\in H^2(X)^{G,\mathrm{transc}}$ because $\delta\cdot d = 0$.  Hence all
-structure constants of $\star_\tau$ lie in $R_X^G$ (and $E_X\star_\tau$ is
-linear in $v,\sigma^{(2)}_{\mathrm{tr}}$).  (When $G=\Hod$, the Lefschetz
+structure constants of $\star_\tau$ lie in $R_X^G$, and $E_X\star_\tau$ is
+linear in $v$ and independent of $\sigma^{(2)}_{\mathrm{tr}}$ (since
+$\deg\sigma^{(2)}_{\mathrm{tr}}=0$).  (When $G=\Hod$, the Lefschetz
 $(1,1)$-theorem gives $H^2(X)^{G,\mathrm{transc}}=0$.)
 \end{proof}
 
@@ -251,7 +260,8 @@ Because $\lambda-\mu\in(\overline{K}_X^G)^\times$ for $\lambda\ne\mu$, the
 Sylvester operator $X\mapsto U_\lambda X - X U_\mu = (\lambda-\mu)X + (N_\lambda X - X N_\mu)$
 is invertible on $\Hom(V_{X,\mu},V_{X,\lambda})$.  Coefficientwise recursion in
 $z$ yields the unique normalized regular gauge $G(z)=I+O(z)$ block-diagonalizing
-$\nabla_{z\partial_z}$.  If any base/Novikov connection matrix or pairing block
+$\nabla_{z\partial_z}$.  If any base/Novikov connection matrix (where each derivation of $R_X^G$ extends
+uniquely to $\overline{K}_X^G$ since $\mathrm{char}(K_X^G)=0$) or pairing block
 had a first nonzero off-diagonal Laurent coefficient $X z^m$, the lowest
 off-diagonal coefficient of flatness (resp.\ pairing horizontality) would read
 $U_\lambda X - X U_\mu = 0$ (resp.\ $U_\lambda^T X - X U_\mu = 0$, invertible
@@ -370,7 +380,8 @@ define
  := \C((q^{-1/r'}))[[Q,\,s_0,\dots,s_{r-1}]]_{\gr},
  \label{eq:Acomp-pb}
 \end{equation}
-with $Q^d$ indexed by $d\in\NE(B)$ and $\deg q = 2r$.  Put
+with $Q^d$ indexed by $d\in\NE(B)$, $\deg Q^d = 2(c_1(B)+c_1(V))\cdot d$
+(matching \cite[Theorem~5.1(3)]{IritaniKoto}), and $\deg q = 2r$.  Put
 $K_{\comp}^{\pb}:=\Frac(A_{\comp}^{\pb})$.
 
 \begin{lemma}[Domain property of external target rings]
@@ -462,8 +473,10 @@ For any homogeneous $f\in R_{\widehat X}^G$, a fixed
 $(Q^{\varphi_*\widetilde d}, (\widetilde\tau')^\beta, (\widetilde\tau_{\mathrm{alg}}^{(2)})^\gamma)$
 in a given homogeneous degree uniquely determines the $q$-exponent
 $-[E]\cdot\widetilde d$, and since $\widetilde d\mapsto(\varphi_*\widetilde d, -[E]\cdot\widetilde d)$
-is injective on $N_1(\widehat X)$, it uniquely determines $\widetilde d$.  Thus
-$\psi_{\widehat X}$ is well-defined and continuous.  Specializing
+is injective on $N_1(\widehat X)$, it uniquely determines $\widetilde d$.  Thus $\psi_{\widehat X}$ is well-defined and continuous on each homogeneous
+piece (since fixed homogeneous degree and bounded
+$H\cdot\varphi_*\widetilde d + |\widetilde\tau|$ allow only finitely many
+tuples $(\widetilde d,\beta,\delta)$).  Specializing
 $\widetilde\tau^{(2)}_{\mathrm{alg}}=0$ in $\psi_{\widehat X}(f)=0$ kills the
 exponential factors and leaves distinct monomials
 $Q^{\varphi_*\widetilde d}q^{-[E]\cdot\widetilde d}$ for distinct
@@ -471,15 +484,20 @@ $\widetilde d\in\NE(\widehat X)$, forcing every polynomial coefficient of
 $\mathbf{x}_{\widetilde d}^{\widehat X}$ in $f$ to vanish; hence
 $\psi_{\widehat X}$ and $\iota_{\widehat X}$ are injective.  The identical
 factorization through $\C((q^{-1/r'}))[[Q,\hat\tau]]_{\gr}$ via
-\cite[Theorem~5.1(5)]{IritaniKoto} proves well-definedness and injectivity of
-$\iota_{\PP(V)}$.
+\cite[Theorem~5.1(5)]{IritaniKoto}---using injectivity of
+$\widetilde d\mapsto(\pi_*\widetilde d,p\cdot\widetilde d)$ on
+$N_1(\PP_B(V))$ and $\deg(Q^{\pi_*\widetilde d}q^{p\cdot\widetilde d}) = 2c_1(\PP_B(V))\cdot\widetilde d$---proves
+well-definedness and injectivity of $\iota_{\PP(V)}$.
 
 \emph{Case 2: $\iota_{\mathrm{amb}}$ and $\iota_j^{\pb}$.}
-Here $d\mapsto d$ (resp.\ $d\mapsto(d,-c_1(V)\cdot d/r)$) is already injective
-on $\NE(X)$ (resp.\ $\NE(B)$).  Specializing $t^{(2)}_{\mathrm{alg}}=0$
-(resp.\ $s_{j,\mathrm{alg}}^{(2)}=0$) leaves distinct $Q^d$-monomials with
-injective polynomial translations by $\tau^\circ$ (resp.\ $\varsigma_j^\circ$),
-proving injectivity immediately.
+Here $d\mapsto d$ (resp.\ $d\mapsto(d,-c_1(V)\cdot d/r)$, with
+$\deg(Q^d q^{-c_1(V)\cdot d/r})=2c_1(B)\cdot d$) is already injective on
+$\NE(X)$ (resp.\ $\NE(B)$), and substituting the $Q$-degree-$0$ shift
+$\tau^\circ$ (resp.\ $\varsigma_j^\circ$) is well-defined by fixed-class
+polynomiality (Lemma~\ref{lem:domain-poly}).  Specializing
+$t^{(2)}_{\mathrm{alg}}=0$ (resp.\ $s_{j,\mathrm{alg}}^{(2)}=0$) leaves
+distinct $Q^d$-monomials with injective polynomial translations by
+$\tau^\circ$ (resp.\ $\varsigma_j^\circ$), proving injectivity immediately.
 
 \emph{Case 3: $\iota_j:R_Z^G\to A_{\comp}^{\bl}$ (the center summands).}
 Well-definedness of $\iota_j$ on the reduced ring follows from the string and
@@ -628,7 +646,7 @@ $s_0^0,\dots,s_{r-1}^0$.
 
 \begin{definition}[Formal local $G$-atoms]
 \label{def:local-formal-atoms}
-For a connected smooth projective $K$-variety $X$, let
+For a geometrically connected smooth projective $K$-variety $X$, let
 $\chi_X(T)=\det(TI - E_X\star_\tau)\in K_X^G[T]$ be the characteristic
 polynomial of Euler multiplication on $V_X\otimes_\C K_X^G$, and let
 \[
@@ -638,8 +656,9 @@ be the unique factorization of its square-free part into monic irreducible
 polynomials over $K_X^G$.  The finite set $\mathcal{O}_G(X)$ is the set of
 \emph{formal local $G$-atoms} of $X$, with multiplicity
 $m_X(\alpha):=\deg f_\alpha$ (the size of the corresponding
-$\Gal(\overline{K}_X^G/K_X^G)$-orbit of eigenvalues in $\Lambda_X$).  For
-disconnected $X=\bigsqcup_i X_i$, set
+$\Gal(\overline{K}_X^G/K_X^G)$-orbit of eigenvalues in $\Lambda_X$).  For an
+arbitrary smooth projective $K$-variety $X$ with geometric connected components
+$X_\C=\bigsqcup_i X_i$, set
 $\mathcal{O}_G(X):=\bigsqcup_i \mathcal{O}_G(X_i)$.
 \end{definition}
 
@@ -696,13 +715,17 @@ Theorem~\ref{thm:formal-4-11}, forms an occurrence provider in the sense of
 \begin{proof}
 Items~(1) and~(3) follow directly from \cite[Theorems~2.2 and~2.3]{RuddLedger}
 once the occurrence bijections are supplied by Theorems~\ref{thm:formal-4-5}
-and~\ref{thm:formal-4-11}.  Item~(2) follows from Bittner's presentation of
-$K_0(\Var_K)$ by blowup relations.
+and~\ref{thm:formal-4-11}.  Item~(2) follows from Bittner's presentation of $K_0(\Var_K)$ by blowup
+relations: for any smooth (possibly geometrically disconnected) $K$-subvariety
+$Z\subset X$, the blowup $\Bl_Z X$ reduces over $\C$ to sequential blowups
+along the connected components of $Z_\C$ (with codimension-$0$ and -$1$
+components trivial), so the blowup identity in~(1) applies componentwise.
 \end{proof}
 
 \begin{remark}[Products and $t_{\mathrm{mix}}$-Henselianity]
 \label{rem:products}
-At the unmixed locus $t_{\mathrm{mix}}=0$, Behrend's product formula
+Put $R_{X,0}^G:=R_X^G/(v_X)$ and $K_{X,0}^G:=\Frac(R_{X,0}^G)$, and similarly
+for $Y$.  At the unmixed locus $t_{\mathrm{mix}}=0$, Behrend's product formula
 \cite{Behrend} gives $\QDM(X\times Y)|_{t_{\mathrm{mix}}=0}\cong\QDM(X)\boxtimes\QDM(Y)$,
 with Euler eigenvalues $\lambda+\mu$ ($\lambda\in\Lambda_X$, $\mu\in\Lambda_Y$).
 Specializing $v_X=v_Y=0$, the $\C^\times$-scaling automorphism $c\cdot x = c^{\deg x}x$
@@ -791,7 +814,8 @@ and~\ref{thm:formal-4-11}.
 
 (3) Finite-dimensional representations of the reductive group $G_\C$ are rigid
 under extension of algebraically closed fields $L\supset\C$, and regular gauges
-$G(z)\in\mathrm{GL}(L[[z]])$ conjugate $G(0)$ on $E_\lambda/zE_\lambda$ while
+$G(z)\in\mathrm{GL}(L[[z]])$ act via $G(0)$ on $E_\lambda/zE_\lambda$
+(conjugating $N_\lambda$ and acting by congruence on $P_\lambda(0)$) while
 preserving all formal $z$-connection invariants.
 \end{proof}
 
@@ -807,12 +831,15 @@ non-Archimedean analytic framework of \cite{KKPY,GongXu}:
  \item \textbf{Local formal monodromy vs.\ global interior monodromy.}
        While $\mathcal{O}(B_X^G)$ (defined over $\overline{k}$ with entire
        functions in $v$ and non-homogeneous series) does not embed literally
-       into $R_X^G$, the Euler characteristic polynomial $\chi_X(T)$ is
-       homogeneous with coefficients in the convergent subring
-       $R_X^{G,\mathrm{conv}}\subset R_X^G$ inside a common overfield
-       containing $\C$ and $\overline{k}$.  Each global analytic irreducible
-       factor over $\mathcal{M}(B_X^G)$ may split into several formal Galois
-       orbits over $K_X^G$, giving a surjection
+       into $R_X^G$, it embeds into the full (ungraded) formal completion
+       $\widehat{R}_X^G$ inside a common overfield containing $\C$ and
+       $\overline{k}$.  Because $\chi_X^{\red}(T)=\chi_{X,0}^{\red}(T-v)$ is
+       homogeneous (with $\deg T=2$) and $v$-translation invariant, every monic
+       factor of $\chi_X^{\red}(T)$ over $\mathcal{M}(B_X^G)\hookrightarrow\Frac(\widehat{R}_X^G)$
+       has the form $g_0(T-v)$ with homogeneous coefficients in
+       $K_{X,0}^G\subset K_X^G$.  Each global analytic irreducible factor over
+       $\mathcal{M}(B_X^G)$ therefore splits into formal Galois orbits over
+       $K_X^G$, giving a surjection
        $\mathcal{O}_G(X)\twoheadrightarrow\pi_0(\widetilde U_X)$.  For
        birational obstructions, a finer local partition before quotienting
        cannot weaken obstructions once Theorems~\ref{thm:formal-4-5}

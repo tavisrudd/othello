@@ -44,6 +44,7 @@ Acceptance evidence: full-text comparison of KKPY (=arXiv:2508.05105v2= §4.2, �
 Initial full-text analysis completed in [[file:report--formal-kkpy-4-5-analysis.org][report--formal-kkpy-4-5-analysis.org]].
 General-rank formal KKPY Theorem 4.5 & 4.11 + formal $G$-atom / Hodge-atom foundation drafted in [[file:draft--formal-kkpy-4-5-and-hodge-atoms.tex][draft--formal-kkpy-4-5-and-hodge-atoms.tex]].
 Two independent cold-read referee reports recorded in [[file:referee-1--pro-cold-read.org][referee-1--pro-cold-read.org]] and [[file:referee-2--neon-cold-read.org][referee-2--neon-cold-read.org]]; all major and minor comments incorporated into the revised draft.
+Second-pass Neon verification cold-read recorded in [[file:referee-3--neon-rev2-verification.org][referee-3--neon-rev2-verification.org]] (Accept with minor revisions); all 2 major and 8 minor items applied.
 
 Next steps (pending user choice / Gong–Xu reply):
 1. Second-pass cold check or promotion of =draft--formal-kkpy-4-5-and-hodge-atoms.tex= to a standalone note / joint paper with Gong & Xu.
