@@ -1,0 +1,90 @@
+{
+  "cm_vertices": [
+    {
+      "candidate_index_zero_based": 7,
+      "oriented_moment": [
+        337,
+        298,
+        251,
+        219,
+        102,
+        138
+      ],
+      "signed_y": [
+        181,
+        348,
+        89,
+        188,
+        326,
+        102
+      ],
+      "t": [
+        276,
+        142,
+        162,
+        62,
+        24,
+        303
+      ],
+      "v": [
+        313,
+        180,
+        138,
+        277,
+        34,
+        249
+      ]
+    },
+    {
+      "candidate_index_zero_based": 6,
+      "oriented_moment": [
+        117,
+        3,
+        267,
+        319,
+        114,
+        250
+      ],
+      "signed_y": [
+        132,
+        28,
+        258,
+        104,
+        160,
+        220
+      ],
+      "t": [
+        300,
+        330,
+        148,
+        84,
+        268,
+        16
+      ],
+      "v": [
+        125,
+        127,
+        40,
+        232,
+        207,
+        150
+      ]
+    }
+  ],
+  "field": "F349[a]/H_plus(a)",
+  "inputs_sha256": {
+    "fricke_seed_toric_cm_class_lifts.json": "f753aa76ab7acd3e39cae51823545654df759a8305b9c2f9c29a914163991a87",
+    "fricke_seed_toric_cm_transport.json": "ce7fd570c3c308de5e5b8ca206533a9b915fa07c7fbec118ea3049373d4bc2bc",
+    "fricke_seed_toric_dyadic.json": "175e0387b52aa22350be08da3adb35c62e8b3ae3f0c9da13763001f0c006941b",
+    "fricke_seed_toric_marking_formula.json": "7fa8d083ba58474573c0fcc284b81b16cc39a7f895a9469814e64c64d2887b72",
+    "fricke_seed_toric_miller_model.json": "0cbbdfe1787242639324a836c28cf1523c7bf1208a5169fa811df69296a13ff1"
+  },
+  "sqrt2_in_base": [
+    98,
+    232,
+    263,
+    213,
+    253,
+    122
+  ]
+}

@@ -295,10 +295,9 @@ Both are simple roots of \(\Phi_{47}\) there. The surviving midpoint
 invariants belong to opposite irreducible CM sextics, so the two
 vertices remain distinct even after taking the quotient. Eight pairs
 \((t,v)\) in each fibre solve the equations over \(k\); the polynomial
-test does not select the actual level-16 orientations. Matching the
-explicit level markings to those coordinates and performing
-divisor reduction and evaluation on the normalized function field
-remain. An addition chain can accumulate function ratios, using
+test leaves the level-16 orientation undetermined by itself. The
+[[file:report--marked-cm-coordinates.org][signed torsion and CM class calculations]] select both points independently.
+Divisor reduction and function evaluation on the normalization remain. An addition chain can accumulate function ratios, using
 disjoint intermediate supports. Neither the eigenvector nor the
 affine model evaluates that ratio on its own. See
 [[https://arxiv.org/abs/math/0105182][Khuri-Makdisi]] and [[https://doi.org/10.1006/jsco.2001.0513][Hess]] for the required curve arithmetic.
@@ -323,8 +322,8 @@ the Hecke vector. Generically the orbit polynomial
 same generic line cover. Using the two
 kernel values in the symmetric-pair and orientation formulas gives
 an unambiguous 47-part of the local coordinates over every node. The
-global coefficients of this alternative orbit polynomial have yet
-to be interpolated.
+[[file:report--marked-cm-coordinates.org][first jets of the original modular polynomial]] now distinguish every branch
+without needing the global coefficients of this alternative polynomial.
 
 * Reproducibility
 :PROPERTIES:

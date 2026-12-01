@@ -1,0 +1,131 @@
+{
+  "analytic_other_generator_permutation": [
+    7,
+    2,
+    5,
+    0,
+    3,
+    6,
+    1,
+    4
+  ],
+  "analytic_reference_label": [
+    8,
+    -1
+  ],
+  "analytic_translation_index": 1,
+  "field": "F349[a]/H_plus(a)",
+  "input_sha256": {
+    "fricke_seed_heegner_residue.json": "696f981cea3731dcfc1b7e87115260109d99718016282f48d7e9bfcf3e610470",
+    "fricke_seed_toric_dyadic.json": "175e0387b52aa22350be08da3adb35c62e8b3ae3f0c9da13763001f0c006941b",
+    "fricke_seed_toric_miller_model.json": "0cbbdfe1787242639324a836c28cf1523c7bf1208a5169fa811df69296a13ff1"
+  },
+  "principal_CM_eigenlines_mod_32_after_S": [
+    [
+      1,
+      21
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "rational_dyadic_twist": -2,
+  "rows_in_order": [
+    "positive vertex",
+    "adjacent negative vertex"
+  ],
+  "selected_lifts": [
+    {
+      "candidate_index": 6,
+      "ordered_47_endpoints": [
+        [
+          244,
+          86,
+          230,
+          325,
+          210,
+          46
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "t": [
+        276,
+        142,
+        162,
+        62,
+        24,
+        303
+      ],
+      "v": [
+        36,
+        169,
+        211,
+        72,
+        315,
+        100
+      ]
+    },
+    {
+      "candidate_index": 7,
+      "ordered_47_endpoints": [
+        [
+          212,
+          312,
+          81,
+          310,
+          180,
+          201
+        ],
+        [
+          179,
+          171,
+          2,
+          275,
+          293,
+          314
+        ]
+      ],
+      "t": [
+        300,
+        330,
+        148,
+        84,
+        268,
+        16
+      ],
+      "v": [
+        224,
+        222,
+        309,
+        117,
+        142,
+        199
+      ]
+    }
+  ],
+  "sqrt_twist": [
+    66,
+    142,
+    170,
+    1,
+    206,
+    189
+  ],
+  "theta_eigenvalues_mod_32": [
+    3,
+    30
+  ],
+  "theta_eigenvalues_mod_47": [
+    23,
+    25
+  ],
+  "untwisted_arithmetic_frobenius": "(t,v) -> (t^349,-v^349)"
+}

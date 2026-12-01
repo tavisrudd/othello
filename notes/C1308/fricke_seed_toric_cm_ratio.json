@@ -1,0 +1,39 @@
+{
+  "branch_degree": 96,
+  "control_function": "(1+v)/(1-v)",
+  "inputs_sha256": {
+    "fricke_seed_toric_cm_coordinates.json": "899b513ef6a85a8ed7521e130f754927dac050854011ad101dd3d4478d2ac6b2",
+    "fricke_seed_toric_cm_transport.json": "ce7fd570c3c308de5e5b8ca206533a9b915fa07c7fbec118ea3049373d4bc2bc",
+    "fricke_seed_toric_dyadic.json": "175e0387b52aa22350be08da3adb35c62e8b3ae3f0c9da13763001f0c006941b",
+    "fricke_seed_toric_evaluation_curve.json": "2263e3a04510211a62c6948230d923ef022b969b48eb097283977fd734e4fde8"
+  },
+  "prym_dimension": 1128,
+  "ratio": [
+    29,
+    205,
+    291,
+    147,
+    34,
+    203
+  ],
+  "residue": [
+    336,
+    289,
+    287,
+    324,
+    85,
+    161
+  ],
+  "residue_order": 7,
+  "unsigned_profile": {
+    "cusps": 72,
+    "genus": 1081,
+    "index": 13536,
+    "order_three_elliptic_points": 0,
+    "order_two_elliptic_points": 48,
+    "width_counts": {
+      "94": 48,
+      "376": 24
+    }
+  }
+}
