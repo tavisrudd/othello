@@ -30,7 +30,7 @@ For the elliptic curve 176c2 the symmetric fifth has seven-adic Selmer
 dimension two, with an integral basis supplied by two rational Fano
 cycles. A [[file:report--joint-frobenius-and-period.org][working proof of central vanishing]] now gives analytic order
 two at \(s=3\). A [[file:report--analytic-rank-referee.org][cold referee review]] recommends major revision. The main outstanding
-check is the localized unitary cohomology comparison.
+check is the [[file:report--localized-comparison.org][localized comparison theorem, packet calculation and boundary lemma]].
 
 - The [[file:report--rational-pair-97.org][cycle constructions]] prove independence. The [[file:report--unconditional-selmer-basis.org][basis theorem]] uses
   seven-adic descent and a certified octic Hecke value to prove spanning.
@@ -121,8 +121,8 @@ The [[file:report--joint-frobenius-and-period.org][local-to-global proof]] gives
 The positive unsquared Frobenius eigenline at 13 detects the rational
 class at the level-raising primes. The exact Frobenius pair on the
 nearby even unitary group makes projection of the singular Abel–Jacobi
-class compatible with the Hecke quotient. The new proof has not yet
-had an independent referee read.
+class compatible with the Hecke quotient. The [[file:report--analytic-rank-referee.org][cold referee]] requested a specialist check of the
+[[file:report--localized-comparison.org][localized theorem]].
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:

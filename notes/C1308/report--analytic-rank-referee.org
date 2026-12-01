@@ -43,6 +43,9 @@ and [[https://arxiv.org/pdf/1912.11942][Liu–Tian–Xiao–Zhang–Zhu, Proposi
 general cohomology comparison to a sequel. The claim here rests on a
 new proof for this case.
 
+The [[file:report--localized-comparison.org][revised theorem and local lemma]] now give the packet characters,
+normalizations and a map to their uses in Peng. Specialist verification is open.
+
 * Revisions for a specialist reader
 :PROPERTIES:
 :ID: org:01a22f37-a9b9-75d1-9753-ce026d26346b

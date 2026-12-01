@@ -14,7 +14,7 @@ Let \(E:y^2=x^3-x^2-77x+289\). The working result for this curve is
 \]
 The two rational Fano cycles give an [[file:report--unconditional-selmer-basis.org][integral seven-adic basis]].
 The new assertion here is the analytic equality. A [[file:report--analytic-rank-referee.org][cold referee review]] found no fatal error and recommends major revision.
-Specialist verification of the localized cohomology comparison remains open.
+The [[file:report--localized-comparison.org][localized theorem and boundary lemma]] are ready for specialist verification.
 
 1. A [[file:report--order-two-at-29.org][nonzero 29-adic Fano class]] survives restriction to
    \(F=\mathbb Q(\sqrt3,\sqrt{-11})\).
@@ -293,8 +293,8 @@ contradicts the local pairing for sufficiently large \(m\).
 Thus the central value vanishes over \(F\). Its [[file:report--central-vanishing-base-change.org][three companion quadratic twist factors]] are rigorously nonzero, so
 \(L(\operatorname{Sym}^5E,3)=0\) over the rationals. The [[file:report--selmer-and-central-value.org][even sign and certified curvature]] imply exact order two. This is a working proof
 for \(E=176\mathrm{c}2\) using the cited automorphic, geometric and
-reciprocity results. Its new local arguments are specific to this
-application and have not undergone independent referee review.
+reciprocity results. The [[file:report--analytic-rank-referee.org][cold referee]] recommended major revision and
+specialist verification of its new local arguments.
 
 * Mystery ledger
 :PROPERTIES:

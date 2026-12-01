@@ -1,0 +1,191 @@
+#+title: The localized unitary cohomology comparison required on 176c2
+#+date: 2026-11-30
+
+* Statement for specialist verification
+:PROPERTIES:
+:ID: org:01a22f4e-f1a8-767c-9c94-77308ce9034f
+:ADDED: [2026-11-30 Mon 18:53]
+:END:
+
+The [[file:report--analytic-rank-referee.org][referee]] asked which part of Peng's cohomology hypothesis is needed.
+The following is the theorem proposed in the [[file:report--inertia-and-shimura-cohomology.org][inertia and reconstruction proof]].
+Its most sensitive conclusion identifies the actual Galois representation
+on each Hecke multiplicity space. A dimension count alone would leave
+the six-dimensional summand unidentified.
+
+Fix \(F^+=\mathbb Q(\sqrt3)\), \(F=F^+(\sqrt{-11})\), \(\ell=29\) and
+an identification of complex and algebraic 29-adic coefficients. For
+\(N=6,7\), use the standard indefinite unitary groups of Peng's
+Sections 3.4–3.9. Their signatures are \((N-1,1)\) at the distinguished
+real place and \((N,0)\) at the other. The residual Hecke localization is
+at the even symmetric fifth of 176c2 or the corresponding odd auxiliary
+system constructed [[file:report--joint-frobenius-and-period.org][at the two places above 349]]. Under the central
+nonvanishing assumption that construction supplies the odd system.
+Take every characteristic-zero finite part \(\pi_f\) from a congruent
+standard pair occurring at the levels used there. Set
+\[
+ W(\pi_f)=\operatorname{Hom}_{G(\mathbb A_f)}
+ (\iota\pi_f,\varinjlim_K H^{N-1}_{\rm et}(\mathrm{Sh}_K\otimes_F
+ \bar F,\overline{\mathbb Q}_{29})),\qquad D=\rho_{\rm BC(\pi),29}.
+\]
+Here \(G=\mathrm{Res}_{F^+/\mathbb Q}U(V)\), the limit runs over neat
+levels, and \(D\) has the common rank-\(N\) normalization of Peng (3.1).
+
+1. If the base change is cuspidal, \(W(\pi_f)\simeq D^c\).
+2. If it is almost cuspidal, then \(N=7\) and \(D=R\oplus C\), with
+   \(R\) irreducible of dimension six and \(C\) a character. The two
+   finite parts paired by changing the member at one auxiliary place
+   above 349 give \(R^c\) and \(C^c\), one each. These are isomorphisms
+   of actual representations over \(\overline{\mathbb Q}_{29}\).
+3. At neat finite level take \(\dim\pi_f^K\) copies of each part.
+   The complementary parts at infinite level may have different
+   multiplicities at finite level. For the originally selected odd
+   system, \(C=\varepsilon_{29}^{-3}\) by Peng, Remark 2.1.2.
+   Hence \(C^c(3)\) is the trivial line.
+
+[[https://arxiv.org/html/2509.18615v1#S3.SS2][Peng, Hypothesis 3.2.3 and Proposition 3.2.4]] specify the general
+comparison and refer its higher-rank proof here to a sequel. The
+localized proof also uses Peng's congruent-pair and local-global
+results and the previously stated arithmetic hypotheses on this
+particular residual pair. The theorem imports no analytic-rank
+conclusion.
+
+* The packet calculation
+:PROPERTIES:
+:ID: org:01a22f4e-f1a8-767c-9c94-772f77c39f3b
+:ADDED: [2026-11-30 Mon 18:53]
+:END:
+
+Write the real parameter exponents in descending order
+\(a_j=N-1-2j\), \(0\le j<N\). A cohomological discrete series has
+one negative coordinate, say \(j\). Of its \(N-1\) noncompact positive
+roots, \(j\) connect earlier coordinates to that coordinate and
+\(N-1-j\) connect it to later coordinates. The discrete-series
+relative Lie algebra cohomology contributes one line of middle degree.
+These counts give its two Hodge indices, with their order reversed
+under complex conjugation. The compact real place contributes degree
+zero. In the cuspidal packet the global component group modulo the
+center is trivial, so every label occurs once for the fixed finite part.
+The Hodge–Tate weights are the integers from zero to \(N-1\), once each,
+in the convention that the cyclotomic character has weight minus one.
+Compare [[https://arxiv.org/pdf/1912.11942#page=170][Liu et al., Proposition C.3.1]] for the cuspidal real packet.
+
+For a rank-seven parameter with a character of real exponent \(a_k\),
+write \(e_j\) for the sign generator of the \(j\)-th coordinate. Relative
+to the compact label the character for negative coordinate \(j\) has
+value \((-1)^{[i=j]}\) on \(e_i\). Equivalently the ratio of labels
+\(j,j'\) is minus one exactly on \(e_j,e_{j'}\). This relative formula
+removes the common normalization of the packet. The global noncentral
+generator singles out the character, so its restriction at infinity
+is \(e_k\). At the auxiliary inert place the local irreducible six
+and line give independent signs \(e_R,e_C\); fixing the inner form
+fixes the value on \(e_R e_C\). Interchanging its two enhancements
+changes the value on \(e_C\). In the global multiplicity formula all
+other local factors stay fixed. Thus one finite part accepts precisely
+\(j=k\); its partner accepts the other six. This uses the generic
+packet formula in [[https://arxiv.org/abs/1409.3731][Kaletha–Mínguez–Shin–White, Theorems 1.6.1 and 1.7.1]];
+the exceptional label is the one in [[https://arxiv.org/html/2509.18615v1#S3.SS5][Peng, Lemma 3.5.3]].
+The partner occurs in the tower even when its invariants at a specified
+level are zero.
+
+For the original character the exponents are \(6,4,2,0,-2,-4,-6\)
+and \(k=3\). The exceptional line has type \((3,3)\). Its six-dimensional
+partner contains each remaining type once; after twisting by three its
+weights are \(-3,-2,-1,1,2,3\). A congruent lift can have a different
+character. For reconstruction only the combined regular list and the
+one-versus-six partition are needed.
+
+* Frobenius normalization and actual representations
+:PROPERTIES:
+:ID: org:01a22f4e-f1a8-767c-9c94-772e256bbcc6
+:ADDED: [2026-11-30 Mon 18:53]
+:END:
+
+The Deligne homomorphism in [[https://arxiv.org/pdf/1912.11942#page=26][Liu et al., Section 3.2]] is
+\((\operatorname{diag}(1,\ldots,1,\bar z/z),1)\). Thus at a completely
+split good rational prime \(p\) the compact cocharacter is zero, with
+Hecke polynomial \(X-1\). [[https://siyinglee.github.io/files/semi.pdf#page=6][Lee, Theorem 2.0.1 and (2.11.3)]]
+gives the commuting partial Frobenii, their product equal to geometric
+Frobenius, and the minuscule polynomial at the distinguished factor.
+Here ordinary and intersection cohomology agree by properness. With
+Peng's geometric Artin convention, the candidate roots at \(w\mid p\)
+are \(p^{(N-1)/2}\alpha\) for the Satake parameters at \(w^c\).
+Arithmetic Frobenius uses their reciprocals.
+
+The place choice can be calibrated before any Hecke localization.
+A finite-order determinant twist multiplies the geometric eigenvalues
+by the character from the rank-one canonical model (Liu et al.,
+Proposition 3.2.11 in rank one). If that scalar is \(z\), the opposite
+Satake choice would multiply the candidates by \(z^{-1}\). Lee's
+relation holds on every twisted tower eigenpacket. Testing powers of a
+twist with \(\mathrm{ord}(z^2)>N\) would then put more than \(N\)
+distinct translates of a single eigenvalue among \(N\) roots.
+The [[file:report--inertia-and-shimura-cohomology.org][determinant-torus argument]] supplies the twists. They may leave
+the residual localization because this test uses the full tower.
+Chebotarev over \(F\) now gives spectral containment in \(D^c\).
+
+The [[file:report--inertia-and-shimura-cohomology.org][reconstruction lemmata]] do the remaining work. In rank six the residual
+representation is irreducible. In cuspidal rank seven the pro-seven
+inertia element at 349 and an irreducible companion exclude a
+characteristic-zero line. For the two endoscopic finite parts their
+combined Hodge multiset agrees with that of \(D^c\); at the same inertia
+element the relative scalar on the six-dimensional block has order
+seven. Reconstruction on the full Galois image identifies the irreducible
+semisimplifications. Each individual multiplicity space has the
+dimension of that one constituent, hence is itself irreducible.
+This last argument works separately on each finite part.
+
+* Integral boundary and the uses in Peng
+:PROPERTIES:
+:ID: org:01a22f4e-f1a8-767c-9c94-772d10b52d49
+:ADDED: [2026-11-30 Mon 18:53]
+:END:
+
+For clarity, the integral implication is a separate local lemma.
+Let \(M\) be a finite free lattice over a complete discrete valuation
+ring of residue characteristic 29, carrying a continuous local Galois
+action at residue characteristic different from 29. Let a Hecke
+algebra commute with the action. Suppose arithmetic Frobenius on
+\(M(-1)[1/29]\) acts as the identity on the entire generalized summand
+reducing to eigenvalue one. Hensel factorization splits off this summand
+on the lattice by a polynomial in Frobenius. On its complement
+Frobenius minus one is invertible with polynomial inverse. For any
+Hecke ideal \(J\) there is therefore a natural isomorphism
+\[
+ H^1_{\rm sing}(F_w,M)/J \simeq H^1_{\rm sing}(F_w,M/JM).
+\]
+Indeed the singular quotient is the Frobenius invariants of
+\(H^1(I_w,M)\) by inflation–restriction. Compute inertia cohomology by
+first taking invariants under the prime-to-29 kernel and then tame
+coinvariants, with the Frobenius twist above. Averaging and coinvariants
+commute with the Hecke quotient. Both the Frobenius polynomial projector
+and the polynomial inverse descend to those modules, giving the claim.
+This works over the original coefficient ring even when one identifies
+its characteristic-zero constituents over a splitting field varying
+with the level. Congruence to one alone would fail for a free line on
+which Frobenius acts by one plus a uniformizer.
+
+| Place in Peng | Input supplied here or in the linked application |
+|---------------+--------------------------------------------------|
+| Lemma 3.4.7 and Proposition 3.5.2 | Every odd congruent constituent, its residual spectrum, and the exceptional label in Lemma 3.5.3. |
+| Theorem 3.6.2 and Proposition 3.6.3 | Actual rank-six representations on the relevant even levels. The residual rigidity and level-raising hypotheses are separate inputs. |
+| Lemma 3.7.6 and Propositions 3.7.7–8 | Both ranks in the localized nearby-cycles terms, followed by the integral boundary lemma. |
+| Theorem 3.9.2, (3.6), (3.10) and local purity | At fixed odd level project onto the trivial summands after twisting; at moving level apply the integral lemma. |
+
+For the last two rows the [[file:report--joint-frobenius-and-period.org][boundary calculation]] takes the even
+almost-self-dual parahoric and odd hyperspecial level after the odd
+intertwiner. [[https://arxiv.org/pdf/1912.11942#page=170][Liu et al., Proposition C.2.5]] gives exact even Satake
+roots \(p,p^{-1}\). With the residue field of size \(p^2\), the twisted
+even arithmetic eigenvalues are \(1,p^2\). The odd residual root one
+lifts to the exact root one on each contributing part. The simple
+residual tensor pairing in (3.6) selects \(p^2\) with one before the
+inertia twist, giving the required scalar identity. Loss from comparison
+of different lattices on the fixed odd level is bounded once, independently
+of the moving level.
+
+The remaining specialist question is whether the spectral identification
+and the reconstruction from regular weights apply together to every
+congruent tower constituent with these conventions. The finite-level
+projection and the explicit reciprocity law require their own checks.
+This revision resolves the referee's request to expose those implications;
+the working proof continues to carry the referee's major-revision verdict.
