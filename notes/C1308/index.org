@@ -48,8 +48,9 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   analytic order at least two at parameter −230 and exclude exact order
   two at parameters zero and 115. The [[file:report--positive-fibre-parity.org][parity and direct descent analysis]]
   finds that zero is supersingular at seven and 115 is ordinary. For
-  the seed, the descended seven-torsion line field reduces the upper
-  bound to units and one class-group component. The exact ranks remain open.
+  the seed, [[file:report--seed-local-unit-equations.org][five equations at seven]] give an upper bound from one ray
+  class rank. The full degree-96 integer ring is explicit. Computing
+  the rank of the global unit images and the exact Selmer ranks remains open.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two

@@ -208,6 +208,77 @@ The same rule applies to the image of the four unit directions. Its
 orientation is fixed by the scalar inertia action at the unique prime
 over seven.
 
+* The maximal order from the quadratic and cubic subfields
+:PROPERTIES:
+:ID: org:01a22f90-fbfc-76d2-9855-2fe2226c6c47
+:ADDED: [2026-11-30 Mon 20:06]
+:END:
+
+Put \(L=KH\). Write \(Y_2=L(Y)\), \(X_3=L(X)\), where \(Y_2/L\) is
+quadratic and \(X_3/L\) is cyclic cubic. For a field \(J\) let \(d_J\)
+denote its absolute discriminant in absolute value. Then
+\[
+ d_M=d_{X_3}(d_{Y_2}/d_L)^3
+       =2^{280}7^{94}11^{48}47^{88}349^{72}.
+\]
+The exact index of \(A=\mathcal O_{X_3}\mathcal O_{Y_2}\) in
+\(\mathcal O_M\) is \((2\cdot7\cdot47)^2=432964\).
+
+Indeed the relative discriminants of the two subfields are the conductors
+of the quadratic character and the pair of nontrivial cubic characters,
+respectively. Write their conductor ideals as \(f_2,f_3\) for one
+character of each order. The supported subfield discriminants give
+\(N_{L/\mathbb Q}(f_3^2)=2^4 7^4 47^4\). At any cubic ramification
+prime the cubic part is therefore tame. Above all three primes the
+elliptic inertia contains \(-I\) over \(K\), as in the
+[[file:report--positive-fibre-parity.org][seed descent]]. It fixes each line and acts nontrivially through the
+quadratic character over \(L\). The conductor of each order-six
+character is consequently \(f_2\): products of characters of coprime
+orders cannot cancel on a ramification subgroup. The conductor–
+discriminant formula for \(M/L\) now gives \(f_2^3 f_3^2\), yielding
+the asserted absolute discriminant. The discriminant of the product
+order is \(d_{Y_2}^3 d_{X_3}^2/d_L^6\) by the trace pairing on the
+tensor product of the two integer rings over \(\mathcal O_L\).
+Its quotient by \(d_M\) is \(N(f_3^2)\), the square of the stated index.
+
+There is a constructive saturation. For each \(p=2,7,47\), choose
+\(a\in\mathcal O_{Y_2}\) with valuation \(e_{\mathfrak q/p}-1\) at
+every \(\mathfrak q\mid p\), and \(b\in\mathcal O_{X_3}\) with
+valuation two at each prime over \(p\). Approximation gives both.
+At a prime of \(L\) where the cubic extension ramifies, both subfields
+are totally ramified locally with coprime indices two and three.
+There \(ab/p\) has normalized valuation \(-3+2\cdot2=1\) in \(M\).
+Where the cubic is unramified its valuation is at least \(-1+2=1\),
+and away from \(p\) it is integral. Adjoining these elements and their
+multiples by \(\mathcal O_L\) supplies the missing lattices.
+The exact row indices and final trace discriminant check maximality.
+A maximal order makes ideal arithmetic available while leaving the
+unit and ray class computations open.
+
+The two fields are also exhaustive sources of inherited elements.
+The residual image in \(\mathrm{GL}_2(k)\) is
+\(G=\mathrm{GL}_2(\mathbb F_7)\langle\sqrt3 I\rangle\), with the
+rational matrices giving the image over \(K\). Let \(B\) stabilize
+the marked line and \(N=\ker(\theta:B\to\mu_{12})\). Inside the
+rational upper triangular matrices with diagonal \(a,b\), the equation
+for \(N\) is \(a^3=b^2\). Hence \(a^3=b^2=1\) in \(\mathbb F_7^\times\).
+There are no other elements of \(N\) since \(\theta^6=\eta_K\).
+In particular \(N\) contains the full upper unipotent group and its
+determinant is surjective onto \(\mathbb F_7^\times\).
+
+A subgroup containing \(N\) either stays in \(B\) or contains a
+conjugate unipotent group on a different line. In the latter case
+the two root groups generate \(\mathrm{SL}_2(\mathbb F_7)\); the
+determinants in \(N\) then give all of \(\mathrm{GL}_2(\mathbb F_7)\).
+Its index in \(G\) is two, so the only resulting subfields are \(K\)
+and \(\mathbb Q\). The subgroups within \(B\) correspond to subgroups
+of the cyclic group \(B/N\). Consequently every proper subfield of
+\(M\) lies in \(X_3\) or \(Y_2\). A product of any number of inherited
+elements is precisely a nonzero rank-one tensor in
+\(Y_2\otimes_L X_3\). Its faithful projection vanishes. This explains
+why a very short element of full absolute degree can still be
+irrelevant, and gives an exact filter for the unit search.
+
 * Global search and verification
 :PROPERTIES:
 :ID: org:01a22f8b-2a57-700a-9a33-5a1544998ffb
@@ -238,6 +309,29 @@ sage -python fricke_seed_marked_field.py | cmp - fricke_seed_marked_field.json
 sage -python fricke_seed_local_units.py | cmp - fricke_seed_local_units.json
 sha256sum -c fricke_seed_units.sha256
 #+end_src
+
+The [[file:fricke_seed_product_order.py][product-order construction]] and
+[[file:fricke_seed_maximal_order.py][saturation]] each export their reduced integral basis on request.
+Both use exact lattice operations; the approximate Minkowski embedding
+only selects a unimodular change of basis. Searching the 96 basis
+elements and each sum and difference of distinct basis elements gives
+9,216 candidates in each order. The product order has 4,576 candidates
+outside the multiplicative product of the two subfields; the maximal
+order has 4,592. The least cofactor after removing primes 2, 7, 11, 47
+and 349 falls from 506 bits to 457 bits after saturation. No such
+candidate in either order has norm supported entirely on those primes.
+
+#+begin_src sh
+sage -python fricke_seed_product_order.py --check
+sage -python fricke_seed_maximal_order.py --check
+sha256sum -c fricke_seed_order.sha256
+#+end_src
+
+The [[file:fricke_seed_order.sha256][order manifest]] pins the product-order and maximal-order scripts
+(11,267 and 4,327 bytes), their certificates (2,094 and 5,264 bytes)
+and the marked field input. The absolute discriminant check is independent
+of the HNF index calculation. A multiplication matrix checks the
+minimum norm computed by resultants in each search.
 
 The [[file:fricke_seed_units.sha256][manifest]] pins the field and local scripts (5,089 and 4,458 bytes),
 their outputs (28,491 and 2,472 bytes), and the 3,835-byte elliptic
