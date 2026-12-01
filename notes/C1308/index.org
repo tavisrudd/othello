@@ -53,15 +53,19 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   above the ramified line-field prime at 349. Its class modulo seven
   decides whether a virtual relation can realize this valuation.
   A [[file:report--septic-obstruction-at-349.org][degree-seven extension with prescribed splitting]] would certify
-  nondivisibility. In the [[file:report--mirror-kummer-search.org][second cyclic sextic]] the first candidate
-  meets the specified local conditions at seven and 349 and fails
-  the global test at 677. In the original field the
+  nondivisibility. In the [[file:report--mirror-kummer-search.org][second cyclic sextic]], all 4,096 shifts of the
+  local starter tested have independent good-prime obstructions.
+  Their [[file:report--mirror-pencil-obstruction.org][entire product span]] therefore misses the desired class.
+  In the original field the
   [[file:report--tate-line-residue.org][Tate residue equation]] cuts
   the old seven-dimensional candidate kernel to five over \(\mathbb F_7\).
   The [[file:report--degree-sixteen-support.org][degree-16 test]] decides the outside-prime valuation condition
   for any field element. The [[file:report--equivariant-denominator.org][general denominator criterion]]
   applies to one-dimensional residual characters.
-  Two relative ray norms give a sufficient upper-bound test.
+  [[file:report--reflected-ray-bound.org][Reflection at seven]] identifies the conductor-32 ray rank with
+  the dimension of the mirror virtual units satisfying three
+  residue-field equations. Two relative ray norms also give a
+  sufficient upper-bound test.
   The earlier [[file:report--targeted-prime-relations.org][bounded relation searches]] leave other prime obstructions.
   The global unit images and the Selmer rank of this fibre remain open.
 - On an explicit progression with the two Fano classes, the

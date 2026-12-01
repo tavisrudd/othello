@@ -56,9 +56,11 @@ inertia of order six and residue degree two.
 
 Write \(U_n=1+\mathfrak P_D^n\), and take its image in
 \(D^\times/D^{\times7}\). Below \(7e/(7-1)=56\), the positive graded
-pieces occur at depths prime to seven. At depths zero and 56 the
-valuation and exceptional unramified directions have trivial scalar
-action. At a positive depth \(n<56\) the scalar \(d\) acts by \(d^n\).
+pieces occur at depths prime to seven. The valuation direction has
+trivial scalar action. The exceptional unramified Kummer line at
+depth 56 has cyclotomic scalar action \(d^2\), since the unramified
+degree-seven Galois group has trivial inertia action. At a positive
+depth \(n<56\) the scalar \(d\) acts by \(d^n\).
 Thus the \(\theta\)-space can occur exactly at the eight depths
 \(1,13,19,25,31,37,43,55\). Each contributes one dimension over \(k\):
 on the residue field the nontrivial residue automorphism acts by

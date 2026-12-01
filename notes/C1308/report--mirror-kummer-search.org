@@ -205,7 +205,9 @@ pins the 3,189-byte support checker and its 471-byte output.
 
 - Settled. The two local tests at 349 and the seventh-power condition
   at seven can be solved together by explicitly recorded field
-  elements. The first candidate fails at 677.
+  elements. The [[file:report--mirror-pencil-obstruction.org][4,096 translates of the starter]] have independent
+  valuation obstructions. The [[file:report--reflected-ray-bound.org][mirror pairing]] also identifies the
+  shallower local condition that measures the conductor-32 ray rank.
 - Open. A virtual unit with all the prescribed local behavior would
   detect the original ideal class. No such unit, or relation proving
   the opposite divisibility, has been certified.

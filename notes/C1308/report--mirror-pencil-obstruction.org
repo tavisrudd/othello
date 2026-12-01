@@ -1,0 +1,129 @@
+#+title: Private prime divisors exclude the product span of 4,096 mirror candidates
+#+date: 2026-11-30
+
+* A valuation obstruction for the entire span
+:PROPERTIES:
+:ID: org:01a2301d-65e4-74f0-a0b3-aa6f7e642feb
+:ADDED: [2026-11-30 Mon 22:39]
+:END:
+
+On the fixed positive-sign Fricke seed, the [[file:report--mirror-kummer-search.org][mirror field]] \(F\)
+is cyclic of degree six over \(L\). Let \(s\) generate its group
+with \(\kappa(s)=3\), and put \(b=(-1,2,3,1,-2,-3)\). For
+\(\alpha\in F^\times\) write
+\(\pi(\alpha)=\prod_{j=0}^5s^j(\alpha)^{b_j}\).
+The integral starter \(\alpha_0\) prescribes a nontrivial residue
+at the first marked place above 349 and a trivial one at the second.
+Each translate \(\alpha_h=\alpha_0+49\cdot349h\) for integer \(h\)
+preserves these local conditions and the seventh-power condition at seven.
+Here \(h\) varies a field element on a single cubic fibre.
+
+For \(0\le h\le4095\), the 4,096 projected elements
+\(\pi(\alpha_h)\) have linearly independent valuation vectors
+modulo seven outside \(S=\{2,7,11,47,349\}\).
+Thus every one of the \(7^{4096}-1\) nonzero exponent vectors gives
+a product with an inadmissible valuation. Each column has a
+rational prime that detects it and occurs in none of the other
+absolute norms. The [[file:fricke_seed_mirror_feedback_arithmetic.json][certificate]] proves existence of those primes
+using greatest common divisors and integer seventh-root tests.
+
+Let \(f(T)=N_{F/\mathbb Q}(\alpha_0+49\cdot349T)\),
+\(n_h=|f(h)|\), and let \(B_h\) be the largest divisor of \(n_h\)
+coprime to the bad primes, \(f'(h)\), and all \(n_i\) for \(i\ne h\).
+All 4,096 values of \(B_h\) fail to be seventh powers. Take any
+\(p\mid B_h\) for which \(7\nmid v_p(n_h)\). The norm polynomial
+has a simple root at \(h\) modulo \(p\). Its reduction is a product
+over residue embeddings at the primes above \(p\), since \(p\) is
+unramified. Consequently exactly one prime of \(F\) over \(p\)
+divides \(\alpha_h\), and it has absolute residue degree one. Its
+base prime splits completely in \(F/L\). At this prime the identity
+coefficient of \(b\) gives \(-v_p(n_h)\) for the projected valuation,
+while every other column has valuation zero. This proves independence
+even though the certificate never names most of the primes.
+The private cofactors have bit lengths from 2,161 to 2,547.
+
+The checker forms \(f\) by relative and absolute resultants and
+checks its values and trace coefficients at both endpoints by
+direct tower arithmetic. Repeated greatest common divisors remove
+entire prime supports, including higher powers. For each of the
+4,096 distinct norms a product tree computes the gcd with the
+product of the other norms. At \(h=1\) the independent degree-16
+denominator test also rejects the projection for either choice
+of cubic orientation. The optional small-prime diagnostics exhibit
+individual primes for 18 of the first 32 shifts. The proof for the
+whole span uses no factorization of the 4,096 norms.
+
+* When can a line produce infinitely many candidates?
+:PROPERTIES:
+:ID: org:01a2301d-65e4-74f0-a0b3-aa6edb9855ab
+:ADDED: [2026-11-30 Mon 22:39]
+:END:
+
+For this sextic projector every projective line over \(L\) has
+one of two behaviors. The projection is constant on it, or only
+finitely many points on it have all projected valuations divisible
+by seven outside a prescribed finite \(S\). This applies to all
+\(L\)-points on the line, including shifts with denominators.
+
+Take a two-dimensional \(L\)-subspace spanned by \(u,v\in F\).
+On an affine chart its elements up to \(L^\times\) are \(v(T+w)\),
+with \(w=u/v\) and \(T\in L\). The sum of the projector weights
+is zero, so the choice of scalar does not affect \(\pi\). If \(w\)
+lies in a proper intermediate field, its conjugates repeat with
+period two or three. The weights in each congruence class of that
+period sum to zero. Thus \(\pi(v(T+w))=\pi(v)\), including the
+point at infinity.
+
+Otherwise \(w\) has six distinct relative conjugates. The function
+\[
+       R(T)=\pi(v)\prod_{j=0}^5(T+s^jw)^{b_j}\in F(T)
+\]
+has six distinct finite zeros or poles of order prime to seven and
+has order zero at infinity. The group of \(S\)-virtual units in
+\(F^\times/F^{\times7}\) is finite by the \(S\)-unit theorem and
+finiteness of the \(S\)-class group. Choose one representative
+\(\eta\) per class. On each twist \(Y^7=R(T)/\eta\), the order of
+any one branch point makes the smooth projective cover geometrically
+connected. Each of the six branch points contributes six to
+Riemann–Hurwitz, giving \(2g-2=-14+36=22\).
+An admissible \(T\) gives an \(F\)-rational point on one of these
+finitely many genus-12 curves. Faltings's theorem makes the union
+finite. It supplies no numerical height bound or list of the
+remaining rational points. [[https://doi.org/10.1007/BF01388432][Faltings, Endlichkeitssätze für abelsche Varietäten über Zahlkörpern]].
+
+For the tested line \(v_{677}(N_{F/\mathbb Q}\alpha_0)=1\).
+By transitivity the absolute norm is a
+\([F:\mathbb Q(\alpha_0)]\)-th power, so \(\alpha_0\) generates
+\(F\) over \(\mathbb Q\). The nonconstant case applies.
+The finiteness statement concerns single projective points on any
+fixed line. The stronger independence statement for products
+concerns the specific 4,096 points tested above.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a2301d-65e4-74f0-a0b3-aa6dba6dc201
+:ADDED: [2026-11-30 Mon 22:39]
+:END:
+
+From =notes/C1308= with SageMath 10.9, run
+
+#+begin_src sh
+starter=$(mktemp)
+sage -python fricke_seed_mirror_field.py --check --export-starter "$starter"
+sage -python fricke_seed_mirror_feedback_arithmetic.py "$starter" --check
+sha256sum -c fricke_seed_mirror_feedback_arithmetic.sha256
+#+end_src
+
+The [[file:fricke_seed_mirror_feedback_arithmetic.py][arithmetic checker]] and its 3,530-byte output are pinned with their
+inputs and helper modules in the [[file:fricke_seed_mirror_feedback_arithmetic.sha256][checksum manifest]]. The norm polynomial
+is reproducible with =--export-polynomial=. Its byte count and
+fingerprint appear in the output.
+
+- Settled. The required local residues persist throughout the integer
+  line. Independent prime divisors exclude all nonzero products in
+  the finite span. Genus 12 explains the scarcity of admissible
+  points on any nonconstant line.
+- Open. The existence of a strict mirror virtual unit detecting 349,
+  the individual local image ranks at seven and the predicted extra
+  Selmer classes remain undecided. The [[file:report--reflected-ray-bound.org][reflected ray bound]] gives a
+  separate target in the global virtual-unit group.

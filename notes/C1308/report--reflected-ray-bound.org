@@ -1,0 +1,153 @@
+#+title: Three equations in the mirror field for the Fricke seed ray bound
+#+date: 2026-11-30
+
+* The mirror of the conductor at seven
+:PROPERTIES:
+:ID: org:01a2301d-65f0-7295-a27c-a39e1a7890f1
+:ADDED: [2026-11-30 Mon 22:39]
+:END:
+
+At the Fricke parameter zero, the ray group used in the
+[[file:report--seed-local-unit-equations.org][upper bound on the Selmer dimension]] has a second description.
+Take the two cyclic sextics \(M,F\) over \(L=KH\) in the
+[[file:report--mirror-kummer-search.org][mirror construction]], with characters \(\theta,\kappa\), respectively.
+Their product is the cyclotomic character \(\epsilon\) modulo seven.
+Let \(V_F\) consist of \(\kappa\)-classes in \(F^\times/F^{\times7}\)
+whose finite valuations are all divisible by seven. Write \(V_F[n]\)
+for the subspace whose localization at seven belongs to the image
+of \(1+\mathfrak P_F^n\) modulo seventh powers. All dimensions below
+are over \(\mathbb F_7\) and use the order-six characters over \(L\).
+
+Let \(r\) be the dimension of one descended Selmer factor over
+\(\mathbb Q_7(\sqrt3)\). Then
+\[
+  \dim(\mathrm{Cl}_{\mathfrak P_M^{32}}(M)/7)_\theta
+     =\dim V_F[25],\qquad
+  1\le r\le \tfrac12\dim V_F[25]-1 .
+\]
+Depth 25 requires three residue-field coordinates to vanish, at
+depths 1, 13 and 19, each over \(\mathbb F_{49}\).
+The known Fano class forces \(\dim V_F[25]\ge4\).
+A certified dimension of at most six would bound the Selmer
+dimension over \(K\) by four. Producing four independent elements
+of \(V_F[25]\) would realize the lower bound in the mirror. An
+upper bound requires control over all virtual units there.
+
+More explicitly, if \(a_F\) is the mirror class-group dimension and
+\(j\) the joint rank of the three shallow equations on \(V_F\), then
+\(\dim V_F[25]=8+a_F-j\). The desired upper bound through this
+ray group is equivalent to \(j\ge a_F+2\). Since \(j\le6\) and the
+dimensions come in coefficient-conjugate pairs, the possibilities
+are \(a_F=0,2,4\), requiring ranks at least \(2,4,6\), respectively.
+
+* The unramified pairing and the marked class
+:PROPERTIES:
+:ID: org:01a2301d-65f0-7295-a27c-a39dbfe3802b
+:ADDED: [2026-11-30 Mon 22:39]
+:END:
+
+Put \(C=MF=M(\mu_7)=F(\mu_7)\), with group
+\(\Delta=C_6\times C_6\) over \(L\). For \(E=M,F\), let \(A_E\) be
+the corresponding component of \(\mathrm{Cl}(E)/7\), \(V_E\) its
+virtual units, and \(W_E\) the image of \(V_E\) at seven.
+Class field theory and Kummer theory over \(C\) give a perfect pairing
+between \(\mathrm{Cl}(C)/7\) and the classes defining everywhere
+unramified Kummer extensions of \(C\), with values in \(\mu_7\).
+The \(\theta\)-part on the ideal side pairs perfectly with the
+\(\epsilon\theta^{-1}=\kappa\) part on the Kummer side.
+Extension and norm identify the ideal component with \(A_M\).
+Indeed their two composites are multiplication by six and the group
+norm for \(C/M\), and six is invertible modulo seven. The identical
+argument on multiplicative classes descends the Kummer component to \(F\).
+
+Away from seven unramifiedness is equivalent to divisibility of the
+valuations by seven. Degree-six base change preserves and reflects
+that condition. At seven, the unique prime of \(M\) is fixed by
+\(\operatorname{Gal}(M/L)\), so any equivariant unramified character
+in the faithful component kills its Frobenius. Its restriction to the
+decomposition group over \(M\) is therefore trivial. The completions
+of \(M,F,C\) at a compatible choice of primes over seven coincide.
+This proves that the descended Kummer class must be locally a seventh
+power. The converse follows by restriction. The proof applies with
+the fields interchanged. Thus
+\[
+ A_M\times\ker(V_F\longrightarrow W_F)\longrightarrow\mu_7,
+ \qquad
+ A_F\times\ker(V_M\longrightarrow W_M)\longrightarrow\mu_7
+\]
+are perfect pairings. In particular the two residue evaluations of
+the first kernel at the marked places \(z=75,278\) above 349 have
+joint rank zero or two. Under reciprocity these are evaluations on
+\(x,gx\), up to nonzero choices of local coordinates. Here \(x\)
+is the [[file:report--septic-obstruction-at-349.org][projected ideal class]] and \(g^2=3\) on its component.
+If \(x\ne0\), these vectors are independent because 3 is a nonsquare
+modulo seven. A mirror class with a nonzero evaluation at either
+place would already decide nondivisibility.
+
+* Exact annihilators at seven
+:PROPERTIES:
+:ID: org:01a2301d-65f0-7295-a27c-a39cc2764c8d
+:ADDED: [2026-11-30 Mon 22:39]
+:END:
+
+Put \(a_E=\dim A_E\) and \(\rho_E=\dim W_E\). The virtual-unit
+sequence has kernel the units modulo seventh powers, and quotient
+the corresponding component of \(\mathrm{Cl}(E)[7]\).
+The latter has dimension \(a_E\) by the elementary-divisor theorem
+on the character summand. In both fields the unit multiplicity is
+eight. The six complex places of \(L\) each contribute one.
+Of the four real places, two split in each sextic. Indeed
+\(\epsilon(c)=-1\) at complex conjugation and the two marked real
+lines have opposite eigenvalues. The passing pair exchanges between
+the sextics. Neither contains a primitive seventh root of unity.
+The two global pairings therefore give
+\[
+  \rho_M=8+a_M-a_F,\qquad \rho_F=8+a_F-a_M .
+\]
+
+At seven the common scalar inertia acts by \(d\) on each character
+and by \(d^2\) on \(\mu_7\). Local Hilbert duality pairs the two
+character spaces perfectly. Each has dimension 16 from the eight
+depths \(1,13,19,25,31,37,43,55\), each of residue degree two.
+For global virtual units in the two components the local symbols on
+\(C\) vanish away from seven by the tame Hilbert symbol formula and
+at infinity by oddness. At the six places over seven the symbols
+agree after transport, since \(\theta\kappa=\epsilon\). Their
+product is one by reciprocity, and six is prime to seven. Hence
+\(W_F\subseteq W_M^\perp\). The identity \(\rho_M+\rho_F=16\) gives
+equality. This is the character reflection of classical class field
+theory. [[https://numdam.org/item/JTNB_1998__10_2_399_0/][Gras, Théorèmes de réflexion]].
+
+To allow conductor \(\mathfrak P_M^{32}\) in the Artin character,
+replace triviality at seven by triviality on local units of depth 32.
+In the common completion \(e=48\). Local reciprocity identifies the
+Hilbert orthogonal of that unit group with the image of the units of
+depth \(7e/(7-1)+1-32=25\). This proves the asserted ray identity.
+The factor one half in the bound converts the order-six eigenspace
+to either of the two coefficient-conjugate order-twelve characters
+over the octic field. [[https://arxiv.org/pdf/0909.2541#page=2][Dalawat, Further remarks on local discriminants, §1]].
+
+If the ray modulus also contains the primes above the fixed Tate
+line at 349, allow arbitrary mirror valuations over \(z=57,260\).
+The exponent-one modulus allows all tame characters of order seven
+there. The mirror splits at both base places, giving one valuation
+coordinate per orbit. The kernel of the two valuations recovers
+\(V_F[25]\). The two places are exchanged over \(H\). A generator
+of \(\operatorname{Gal}(F/H)\) can be chosen with square acting by
+3 on this eigenspace. Its polynomial \(T^2-3\) is irreducible over
+\(\mathbb F_7\), so the joint valuation image has dimension zero or
+two. These places differ from the two marked residue evaluations
+used to detect \(x\).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2301d-65f0-7295-a27c-a39b7e3e7e68
+:ADDED: [2026-11-30 Mon 22:39]
+:END:
+
+- Settled. The strict mirror kernel tests the ordinary class at 349.
+  The larger depth-25 space measures the conductor-32 upper bound.
+- Open. The four guaranteed mirror directions have no explicit
+  independent representatives here. Their existence alone gives
+  neither the two evaluation values of a strict class nor the exact
+  seven-adic Selmer rank.
