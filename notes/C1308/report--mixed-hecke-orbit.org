@@ -262,6 +262,110 @@ of Ergodis. For all higher Hecke translates and the basis conversion,
 the [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][private replay]] also uses the native Ergodis sextic product worker
 and Sage/PARI isogeny and polynomial arithmetic.
 
+* Six closed cusps and the first Miller coefficient space
+:PROPERTIES:
+:ID: org:01a233ef-9196-74d2-a8bd-fd25a6627e8f
+:ADDED: [2026-12-01 Tue 16:27]
+:END:
+
+All 63 generators now have Taylor coefficients through order 41 at
+every geometric cusp. These cover the prescribed cusp orders for
+all eight coefficients of \(L(3F)\). For the coefficient of the
+monomial 1, the [[file:../../../ergodis-private/analysis/miller-grid/first_miller_coefficient.json][basis calculation]] gives 588 explicit functions
+and their values at both marked CM points above 349. This coefficient
+space consists of Fricke-invariant functions with poles bounded by
+\(35 C_\infty\). It is one input to the two Miller chains.
+
+** The six local expansions
+:PROPERTIES:
+:ID: org:01a233ef-9196-74d2-a8bd-fd241314648e
+:ADDED: [2026-12-01 Tue 16:27]
+:END:
+
+At either width \(w=47,94\), the two orderings of a multiplicative
+and a transverse line give rational cusps. The other 46 cusps are
+indexed by a nonzero difference of affine slopes modulo 47. Frobenius
+multiplies that difference by 349, of order 46 modulo 47. Use one
+representative with slopes \((0,1)\) over
+\(k=\mathbb F_{349}(\zeta_{47})\). Thus each width needs two series
+over the prime field and one over \(k\). The midpoint Tate parameter
+is \(q^w\). The marked two-torsion parameter is \(-1\) at width 47
+and \(q^{47}\) at width 94.
+
+The calculation uses the weight-one addition formula for a chord
+slope at two torsion points. For their Tate parameters \(P,Q\), the
+slope in this normalization is \(G(P)+G(Q)-G(PQ)\), with \(G\) the
+odd logarithmic theta derivative corrected for its change under a
+period. Multiplying two such sums avoids dividing long series with
+vanishing constant terms. The [[file:../../../ergodis-private/analysis/miller-grid/tate_chord_jets.py][series calculation]] multiplies the two
+variables by exact integer arithmetic with a checked bound on every
+coefficient. [[https://dlmf.nist.gov/23.10.E2][Weierstrass addition formula]]
+
+Write \(a_m\) for a mixed seed coefficient. For each good index
+\(n\) used here the translated coefficient is
+\[
+ [q^m]T_n f=\sum_{de=n,\ d\mid m}d\,\sigma_{d/e}(a_{em/d}).
+\]
+Here \(\sigma_j(\zeta_{47})=\zeta_{47}^j\) on the affine cusp and
+is trivial at the two rational cusps. Indeed the Tate quotient
+\(z\mapsto z^d\) has target parameter
+\(\xi_e^b q^{d/e}\) in the marked cusp chart. Since \(e\) is coprime
+to the width, one can choose the phase lift preserving the first
+slope zero and the marked two-torsion. The second slope becomes
+\(d/e\) modulo 47. Summing the phases retains multiples of \(e\);
+the weight-two differential contributes \(d^2/n\) per branch.
+
+All four standard seed series agree with the previous 690-coefficient
+Fourier certificate. The 216 constant terms of the nine mixed blocks
+at the six closed cusps agree with the earlier residue computation
+after multiplication by the cusp width. An [[file:fricke_seed_closed_cusp_checks.py][independent checker]]
+uses short Tate abscissas and division of the chord expression to
+recover orders zero through two for all four seeds at all six cusps.
+At both degree-46 cusps it also sums the three degree-three quotient
+branches that contribute to orders one and two of \(T_3\). This tests
+the Galois direction and phase on nonconstant terms. Run
+=nix shell nixpkgs#sage -c sage -python notes/C1308/fricke_seed_closed_cusp_checks.py --check=
+from the Othello root. [[file:fricke_seed_closed_cusp_checks.json][Independent coefficients]] · [[file:fricke_seed_closed_cusp_checks.sha256][Checksum manifest]]
+
+** Fricke signs and an explicit basis of 588 functions
+:PROPERTIES:
+:ID: org:01a233ef-9196-74d2-a8bd-fd23f1299333
+:ADDED: [2026-12-01 Tue 16:27]
+:END:
+
+At the affine cusp put \(h=w/47\). Exchanging the lines replaces the
+chart parameter by \(\zeta_{47}^{1/h}q\) to restore first slope zero.
+On coefficient \(a_m\) the involution therefore acts by
+\(a_m\mapsto\zeta_{47}^{m/h}\sigma_{-1}(a_m)\). Multiplying a signed
+coefficient by \(\zeta_{47}^{-m/(2h)}\) gives the ordinary eigenspace
+of inversion. For the odd sign divide also by
+\(\zeta_{47}-\zeta_{47}^{-1}\). Each sign now uses 23 prime-field
+coordinates at the affine cusp and one for the rational pair, per
+coefficient and per width.
+
+On the 63 generators the combined jet ranks through orders zero to
+six are 32, 45, 49, 53, 57, 61 and 63. Thus the first seven
+coefficients at the six cusps already distinguish the generators.
+Their Fricke eigenspaces have dimensions 23 even and 40 odd. Native
+Ergodis elimination on products of the same sign selects 876
+independent even weight-four forms. Restriction through order 41
+at 96 cusps is injective in weight four, since \(96\cdot42>2256\),
+the degree of the weight-four line bundle.
+
+The numerator of the first coefficient must vanish to order twelve
+at width 94. The resulting matrix has rank \(12\cdot24=288\).
+Subtracting the pivot combinations from the remaining 588 products
+and dividing by the weight-four form \(s\) gives 588 independent
+functions. The previous Riemann–Roch dimension of 588 gives
+completeness. As a normalization check the solver recovers the
+constant function in this basis. In the short Tate frame its
+numerator is \(s=-16(3e^2+A)\), for marked abscissa \(e\) and short
+Weierstrass coefficient \(A\). Its jets through order 41 are the
+constant −1 at width 47 and zero at width 94. The recovered
+combination evaluates to exactly one at both marked CM vertices.
+The [[file:../../../ergodis-private/analysis/miller-grid/first_miller_coefficient.recipe.zlib][basis and marked values]] and the [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][native replay and format]] are
+in the private sibling checkout.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a233a4-d2d2-72a9-8d47-912a16af1c2c
@@ -273,20 +377,16 @@ and Sage/PARI isogeny and polynomial arithmetic.
   divisors, all missing directions at cutoff 17 are in a weight and
   sign that the eight coefficients never use. The cusp and Fourier
   minors and the pencil argument account for the difference.
-- *Computational gate.* The 63 marked CM values and a nonzero control
-  symbol are available. Complete the required cusp jets at both cusp
-  fibres, the elliptic-fibre conditions and the evaluations on the
-  supersingular node divisors. Use them to construct the two prescribed
-  Miller chains and evaluate those chains at the marked edge.
-  Six closed cusps suffice for the vanishing tests. At each of the
-  two widths, 47 and 94, the two multiplicative/transverse orderings
-  give rational cusps. The remaining 46 cusps are indexed by a
-  nonzero difference modulo 47. Frobenius multiplies it by
-  349 modulo 47, which has order 46 (its square is 24 and its
-  23rd power is −1). Vanishing through a specified order at one
-  representative implies the same at all its conjugates for a
-  section over the prime field. Keep the full degree-46 residue
-  field when forming those linear constraints.
+- *Settled at the cusps.* All eight coefficient spaces have the needed
+  cusp jets of their generators. The first coefficient space has an
+  explicit basis with values at both marked points. Seven Taylor
+  coefficients per cusp already distinguish all 63 generators.
+- *Computational gate.* Construct the seven remaining coefficient
+  bases. The four weight-six spaces can use the existing six-cusp
+  table for global independence since their degree is 3,384.
+  Elliptic-fibre compatibility, the lifted anchor conditions,
+  supersingular-node evaluations and the two prescribed Miller chains
+  remain open.
 - *Arithmetic gate.* Even a nontrivial marked value would still
   require the independent depth comparison at seven for the
   proposed Selmer application. Seven-primitivity of this Heegner
