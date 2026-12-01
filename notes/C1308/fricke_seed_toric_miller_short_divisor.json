@@ -1,0 +1,232 @@
+{
+  "array_bytes": 6280704,
+  "array_format_for_sha256": "little-endian signed int64 in row-major order, no header",
+  "array_sha256": "65e57f9b2eec919f9eae159a594e53219b4e5cc1fdc69d0a984479cd75c986c6",
+  "array_shape": [
+    29,
+    12,
+    1128,
+    2
+  ],
+  "axes": [
+    "midpoint in transport order",
+    "signed dyadic block in projector order",
+    "lexicographic pair of 47 lines, infinity = 47",
+    "basis (1, sqrt(3))"
+  ],
+  "baseline_array_multiplier_mod_7": 3,
+  "characteristic_polynomial_check": {
+    "coefficient_sha256_uint16_little_endian": "824ead0ab0743a88cd3065ca4c6db279bc6759ba27999b33bf5abf5724af3802",
+    "dimension": 184,
+    "prime": 65003,
+    "sparse_operator_zero_on_both_92_dimensional_summands": true
+  },
+  "checks": {
+    "baseline_array_hash_reproduced": true,
+    "coordinatewise_congruence_checked_entries": 785088,
+    "final_coefficient_bound": 235601408,
+    "projective_hecke_compositions_checked": true,
+    "traversal_order": [
+      {
+        "operator_applications": {
+          "19": 18,
+          "3": 9,
+          "5": 28
+        },
+        "outer_to_inner": [
+          "3",
+          "5",
+          "19"
+        ],
+        "peak_absolute_bound": 15555232
+      },
+      {
+        "operator_applications": {
+          "19": 4,
+          "3": 26,
+          "5": 8
+        },
+        "outer_to_inner": [
+          "19",
+          "5",
+          "3"
+        ],
+        "peak_absolute_bound": 23675300
+      }
+    ],
+    "traversal_orders_agree_exactly": true
+  },
+  "coefficient_spots": [
+    {
+      "baseline": [
+        3105544909440,
+        942487731392
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "short": [
+        -22553920,
+        15362016
+      ]
+    },
+    {
+      "baseline": [
+        -1783501098848,
+        -328869784256
+      ],
+      "position": [
+        0,
+        7,
+        91
+      ],
+      "short": [
+        83439552,
+        10999712
+      ]
+    },
+    {
+      "baseline": [
+        213712783104,
+        -1716392107808
+      ],
+      "position": [
+        14,
+        5,
+        564
+      ],
+      "short": [
+        1081856,
+        1583904
+      ]
+    },
+    {
+      "baseline": [
+        3724083473248,
+        -406263059872
+      ],
+      "position": [
+        28,
+        11,
+        1127
+      ],
+      "short": [
+        119636896,
+        23485216
+      ]
+    }
+  ],
+  "components": {
+    "rational": {
+      "baseline_coefficient_gcd": 32,
+      "baseline_maximum_absolute_coefficient": 8134366146464,
+      "baseline_positive_degree": 579805990356675136,
+      "baseline_primitive_array_positive_degree": 18118937198646098,
+      "baseline_to_short_degree_floor_ratio": 37308,
+      "coefficient_gcd": 32,
+      "geometric_support": 784752,
+      "geometric_support_per_midpoint": [
+        27072,
+        27072,
+        27072,
+        27072,
+        27024,
+        27024,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27024
+      ],
+      "maximum_absolute_coefficient": 235601408,
+      "negative_divisor_degree": 15540786250944,
+      "nonzero_signed_coordinates": 392376,
+      "positive_divisor_degree": 15540786250944,
+      "primitive_array_positive_degree": 485649570342
+    },
+    "sqrt3": {
+      "baseline_coefficient_gcd": 32,
+      "baseline_maximum_absolute_coefficient": 4915437583072,
+      "baseline_positive_degree": 333786462839022848,
+      "baseline_primitive_array_positive_degree": 10430826963719464,
+      "baseline_to_short_degree_floor_ratio": 37175,
+      "coefficient_gcd": 32,
+      "geometric_support": 784752,
+      "geometric_support_per_midpoint": [
+        27072,
+        27072,
+        27072,
+        27072,
+        27024,
+        27024,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27024,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27072,
+        27024
+      ],
+      "maximum_absolute_coefficient": 134290624,
+      "negative_divisor_degree": 8978677192448,
+      "nonzero_signed_coordinates": 392376,
+      "positive_divisor_degree": 8978677192448,
+      "primitive_array_positive_degree": 280583662264
+    }
+  },
+  "eigenvector_multiplier_mod_7": 4,
+  "hecke_terms": 33,
+  "hecke_value_at_target": 96,
+  "input_sha256": {
+    "fricke_seed_toric_annihilator.json": "aabf1e49c4329b7e838e5f9083f9bb22a93b951bbf28ed13d88fa24749344344",
+    "fricke_seed_toric_dyadic.json": "175e0387b52aa22350be08da3adb35c62e8b3ae3f0c9da13763001f0c006941b",
+    "fricke_seed_toric_evaluation_curve.json": "2263e3a04510211a62c6948230d923ef022b969b48eb097283977fd734e4fde8",
+    "fricke_seed_toric_hecke_vector.json": "898d53e70614fdaa60f2d5631a0eaccd05ca877cd9a1072ed7a36023d72421d4",
+    "fricke_seed_toric_miller_divisor.json": "21775fc953fd7bdbf31db1bb3a6646c3ffb6bf195a64750440936d937dcec4fd",
+    "fricke_seed_toric_sparse_annihilator.json": "df580e799935f8bbf0087f4623c3e1199f1ae13c9e646495b7910e6c8da6b1ca",
+    "fricke_seed_toric_transport.json": "4e9bf28cb6b25db24ef4de26d7f4d82ea5ee177daf90ca1c6a0a0ec2e2f781cc",
+    "fricke_seed_toric_transport_19.json": "a37164ac84e9f27285a6a870c85ef41e7145edeb80ae5467378bcf91d245be66",
+    "fricke_seed_toric_type.json": "dee96c6a9778b2a78fbe428992400b107d7a1fe9d97a4120c0de71dcd4cffa67"
+  },
+  "norm_factor": 32,
+  "normalization_quotient_genus": 2209,
+  "normalization_sign": "stored coefficient at the positive sheet; negate at the negative sheet",
+  "primitive_degree_convention": "coefficientwise quotient by the gcd; the normed array is principal",
+  "schema": 1
+}

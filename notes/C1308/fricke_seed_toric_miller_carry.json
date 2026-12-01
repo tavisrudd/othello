@@ -1,0 +1,59 @@
+{
+  "basis": [
+    {
+      "basis_row": [
+        1,
+        -2
+      ],
+      "carry_positive_degree_before_picard_reduction": 3471483067709,
+      "carry_signed_sheet_sha256_int64": "65a0a83ebb2b7fc3c388e2a3813e346a0e0d42eeacf74dcdac8ff851cc7dd2f1",
+      "final_function_positive_degree_bound": 640893,
+      "low_digit_positive_degree": 609967,
+      "low_digit_signed_sheet_sha256_int8": "bcdd3d49e2b52dbdf930948c672fc970fbaaf77e366a3e3fd08af53bae007d56"
+    },
+    {
+      "basis_row": [
+        3,
+        2
+      ],
+      "carry_positive_degree_before_picard_reduction": 7019973846139,
+      "carry_signed_sheet_sha256_int64": "6b4fab5c665fe9164de74ed0e414dbb2c831968762a761e3dacd165b29029f72",
+      "final_function_positive_degree_bound": 699275,
+      "low_digit_positive_degree": 668349,
+      "low_digit_signed_sheet_sha256_int8": "86fc3358f410bc4cd0cf5d5cd82b172372170ba70c5e8b80f80596c2f58e0ff1"
+    }
+  ],
+  "basis_determinant_mod_7": 1,
+  "carry_representative_degree_bound": 4418,
+  "distinct_signed_rows_up_to_negation": 24,
+  "elliptic_carry_control": {
+    "a4_a6": [
+      1,
+      7
+    ],
+    "field": 29,
+    "function_values": [
+      19,
+      3
+    ],
+    "low_digit_divisor_degree": 0,
+    "minus": [
+      1,
+      26
+    ],
+    "plus": [
+      1,
+      3
+    ],
+    "residue": 25,
+    "torsion": [
+      0,
+      6
+    ]
+  },
+  "genus": 2209,
+  "input_sha256": {
+    "fricke_seed_toric_miller_short_divisor.json": "1c7337a1afbf3bf51ee24982a1c05635dcf27ba3ab8d2d00ce928de3d2934535"
+  },
+  "source_array_sha256": "65e57f9b2eec919f9eae159a594e53219b4e5cc1fdc69d0a984479cd75c986c6"
+}

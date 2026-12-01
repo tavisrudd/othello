@@ -88,8 +88,9 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   residual line and removes the normalization torsion ambiguity. The
   two [[file:report--marked-cm-coordinates.org][marked CM coordinates and the supersingular branches]] are now explicit
   on the genus-2,209 curve.
-  The [[file:report--principal-miller-divisors.org][two principal node divisors]] are explicit. Evaluating their
-  functions on this edge would determine the optimal-quotient residue.
+  The [[file:report--principal-miller-divisors.org][two principal node divisors]] are explicit. Ordinary Jacobian reduction of
+  their balanced coefficient carries would bound the two remaining function
+  degrees by 640,893 and 699,275 for the optimal-quotient test.
   The [[file:report--fixed-tate-witness.org][fixed-line test at 349]] reduces to one mirror
   ray ideal of conductor exponent 20. Its nonvanishing would prove
   nondivisibility of the ramified-line ideal and improve the

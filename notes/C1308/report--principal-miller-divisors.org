@@ -7,18 +7,22 @@
 :ADDED: [2026-12-01 Tue 12:40]
 :END:
 
-The [[file:fricke_seed_toric_miller_divisor.json][divisor certificate]] reconstructs both principal divisors on the
+The [[file:fricke_seed_toric_miller_short_divisor.json][short divisor certificate]] gives two integral principal divisors on the
 genus-2,209 quotient \(Y\), in the coefficient basis \((1,\sqrt3)\).
 Their functions are to be evaluated at the [[file:report--marked-cm-coordinates.org][two marked CM vertices]].
-The large support is a feature of the integral lift. A compact
-generator suffices to reproduce it.
+The shorter correspondence reduces their positive degrees more than
+37,000-fold. After an ordinary Jacobian reduction, the two functions
+whose CM values are needed can have degrees at most *640,893* and
+*699,275*. The divisor arrays are computed. Computing the two Jacobian
+representatives still precedes this last function evaluation.
 
-| Coefficient | Support on \(Y\) | Degree of positive part | Largest absolute coefficient |
-|-------------+----------------+-------------------------+------------------------------|
-| \(1\)        |        784,752 |     579,805,990,356,675,136 |            8,134,366,146,464 |
-| \(\sqrt3\)   |        784,752 |     333,786,462,839,022,848 |            4,915,437,583,072 |
+| Coefficient | First positive degree | Short positive degree | Short maximum coefficient (absolute) |
+|-------------+-----------------------+-----------------------+--------------------------------------|
+| Rational    | 579,805,990,356,675,136 | 15,540,786,250,944 | 235,601,408 |
+| √3          | 333,786,462,839,022,848 | 8,978,677,192,448 | 134,290,624 |
 
-The negative part has the same degree in each row. The two supports
+Each short divisor has support on 784,752 geometric sheets. The
+negative part has the same degree in each row. The two supports
 are both the complement of the 336 Frobenius-fixed sheets among all
 785,088 geometric sheets. Each pair of sheets related by the deck
 involution has opposite coefficients. The array stores one sheet per
@@ -36,7 +40,8 @@ integral columns of the fixed tame projectors. A signed dyadic block is
 a numerator column of \(32e_2\) up to sign. The 47-adic columns are
 those of \(2256e_{47,5}\). Writing the lift in these columns puts it in
 the image of integral correspondences on the full normalization.
-On that image the degree-24 operator \(P(T_3)\) vanishes on the
+On that image the [[file:fricke_seed_toric_miller_divisor.json][original divisor certificate]] uses the degree-24
+annihilator. The operator \(P(T_3)\) vanishes on the
 normalization Jacobian. Indeed, its composition with the numerator
 projector is zero in the rational endomorphism algebra, and the
 integral endomorphism group is torsion-free. This kills the divisor
@@ -54,6 +59,102 @@ test is insensitive to the nonzero scalar 6. Simply dividing the
 integer array by its coefficient gcd can introduce a nonprincipal
 divisor.
 
+* A shorter Hecke correspondence
+:PROPERTIES:
+:ID: org:01a23320-bab5-7392-a3e8-1b29af81f448
+:ADDED: [2026-12-01 Tue 12:41]
+:END:
+
+A [[file:fricke_seed_toric_sparse_annihilator.json][33-term integral polynomial]] \(H(T_3,T_5,T_{19})\) also vanishes on the
+required characteristic-zero normalization space. Its scalar on both
+target embeddings is 96, a unit modulo seven. Each occurrence of
+\(T_{19}\) has even exponent, so conjugating its target eigenvalue
+leaves this scalar unchanged. The weighted degree bound for the
+signed correspondence is 10,690,779 in ordinary monomials, or
+3,979,369 in cyclic isogenies after cancelling backtracking. These
+numbers bound the number of isogeny paths with multiplicity. Actual
+divisor degrees depend on cancellations at their endpoints.
+
+Applying this correspondence to the same lift gives the smaller
+divisors in the table. Their coefficients agree with four times the
+normalized residual line, equivalently three times the baseline array,
+modulo seven. Two reversed orders of evaluating the commuting operators
+agree in every integral coefficient. The norm factor 32 is retained in
+both arrays.
+
+For the verification, the good Hecke operators commute and are
+self-adjoint on compact homology with trivial central character. The
+trace of \(H^2\) is therefore a sum of real squares. Reconstructing
+157 trace moments on the 184-dimensional rational space from three
+split primes gives zero for this trace over the integers. The
+coefficient bounds use \(|a_\ell|\leq\ell+1\), and the Chinese remainder
+modulus exceeds twice the largest required trace bound. Direct
+specialization also gives the zero matrix in each of the two
+92-dimensional summands at each check prime.
+
+As a comparison, an [[file:fricke_seed_toric_short_relation.json][exact search in \(T_3,T_5\)]] finds no rational
+polynomial relation of total degree at most seven and one relation
+in degree eight. Weighted lattice reduction through degree fourteen
+gives a seven-unit with monomial path bound 70,698,785.
+This comparison concerns the relations actually found and supplies no
+optimality claim for the path bound.
+
+* Balanced coefficients and the two Jacobian classes still needed
+:PROPERTIES:
+:ID: org:01a23325-1e87-7239-897f-6880a69b8a4e
+:ADDED: [2026-12-01 Tue 12:46]
+:END:
+
+The symbol takes values modulo seventh powers. Exploiting this safely
+requires keeping the divisor class of the integer quotient when its
+coefficients are reduced modulo seven. The following construction
+moves that work to the ordinary Jacobian, where it needs no CM
+evaluations.
+
+For an integral principal divisor \(D\) above, or any integral
+combination of the two, write \(D=D_0+7D_1\) coefficientwise with digits
+in \([-3,3]\). Both terms have degree zero, since the two sheets have
+opposite coefficients. In the ordinary Jacobian of \(Y/k\), choose
+\(R\sim D_1\), disjoint from the two CM points. Then
+\[
+ G=D_0+7R,\qquad D-G=7\operatorname{div}(u)
+\]
+for a \(k\)-rational function \(u\). Thus \(G\) is principal and its
+function has exactly the same seventh-power symbol at the CM edge as
+the function of \(D\). Computing \([D_1]\) may use the large signed
+integer coefficients, but ordinary Jacobian operations suffice.
+
+There is an explicit degree guarantee. Fix a \(k\)-point \(P_0\) away
+from the two CM points, for instance a supersingular branch. For
+\(g=2209\) the complete linear system of \(D_1+2gP_0\) is basepoint
+free by Riemann–Roch. Sections vanishing at either CM point form two
+proper subspaces; their union cannot contain the whole space. An
+effective representative \(E\) disjoint from the CM points therefore
+exists over \(k\). Taking \(R=E-2gP_0\) bounds the positive degree of
+\(G\) by \(\deg D_0^++7\cdot4418\).
+
+The [[file:fricke_seed_toric_miller_carry.json][balanced-coefficient certificate]] tests all 24 nonzero basis rows
+over \(\mathbb F_7\) up to sign. Relative to the short divisor array,
+the two lowest-degree independent rows are
+
+| Row on the rational and √3 coordinates | Positive degree of balanced digits | Upper bound for the CM function degree |
+|----------------------------------------+-----------------------------------+----------------------------------------|
+| (1, −2)                                |                           609,967 |                                640,893 |
+| (3, 2)                                 |                           668,349 |                                699,275 |
+
+Their determinant is 8, congruent to 1 modulo seven, so these two
+ratios decide the original pair of symbols. The certificate includes
+hashes for both carries and verifies the integral identity in every
+entry. Neither of the two reduced representatives \(R\) has yet been
+computed.
+
+A small independent control shows why keeping \(R\) matters. On
+\(y^2=x^3+x+7\) over \(\mathbb F_{29}\), the point \(T=(0,6)\)
+has order seven. For \(D=7([T]-[O])\) all balanced digits vanish.
+The chord-and-tangent function with divisor \(D\) evaluates to 19 and
+3 at \((1,3)\) and \((1,26)\). The symbol is \((19/3)^4=25\), of order
+seven. In this control the entire residue comes from the carry.
+
 * Reproducibility
 :PROPERTIES:
 :ID: org:01a2331f-4dc9-73f8-b3c1-3a11655eb7ac
@@ -64,10 +165,14 @@ From this directory with SageMath 10.9, run
 
 #+begin_src sh
 OPENBLAS_NUM_THREADS=1 sage -python fricke_seed_toric_miller_divisor.py --check
+sage -python fricke_seed_toric_short_relation.py --check
+sage -python fricke_seed_toric_sparse_annihilator.py --check
+OPENBLAS_NUM_THREADS=1 sage -python fricke_seed_toric_miller_short_divisor.py --check --dump /tmp/c1308-short-divisor.npy
+sage -python fricke_seed_toric_miller_carry.py --check --array /tmp/c1308-short-divisor.npy
 sha256sum -c fricke_seed_toric_principal_divisors.sha256
 #+end_src
 
-Add ~--dump /path/to/divisor.npy~ to emit the array. The SHA-256 in the
+Both divisor checkers accept ~--dump /path/to/divisor.npy~. The SHA-256 in the
 certificate covers the 6,280,704 coefficient bytes in row-major
 little-endian signed 64-bit order, excluding the NumPy header.
 Reloading the emitted array reproduces the same digest. Computing the
