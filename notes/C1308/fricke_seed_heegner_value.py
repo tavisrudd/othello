@@ -18,13 +18,13 @@ HEEGNER_DISCRIMINANT = -231
 CUTOFF = 200_000
 
 
-def central_sum(values, level):
+def central_sum(values, level, real=REAL):
     """Horner sum at the central point and a geometric Deligne tail."""
-    scale = REAL(level).sqrt()/(2*REAL.pi())
+    scale = real(level).sqrt()/(2*real.pi())
     q = (-1/scale).exp()
-    total = REAL.zero()
+    total = real.zero()
     for n in range(len(values)-1, 0, -1):
-        total = q*(total+REAL(values[n])/n)
+        total = q*(total+real(values[n])/n)
     # Each coefficient in either embedding has |a_n| <= d(n)*sqrt(n) <= 2n.
     return 2*total, 4*q**len(values)/(1-q)
 

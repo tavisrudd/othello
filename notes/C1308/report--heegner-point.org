@@ -10,8 +10,12 @@
 For \(K=\mathbb Q(\sqrt{94})\) and the natural twist \(B=E^{(-7)}\),
 the [[file:report--elliptic-rank-two.org][rank theorem]] supplies two Mordell–Weil directions. Both can now
 be obtained, up to finite index, from one specified CM divisor and
-its Fricke translate. We know its height is positive. Whether this
-point is divisible by seven locally at 7 or 349 remains open.
+its Fricke translate. Gross–Zagier gives positive height. At 349
+the local input is a single explicit horizontal 2-isogeny over
+\(\mathbb F_{349^6}\); evaluating the optimal quotient on its two
+vertices is still open. Over the reals, certified periods reduce
+coordinate recovery to one integer multiplier. The local classes
+at 7 and 349 and the symmetric-fifth rank remain open.
 
 Let \(f\) be a weight-two newform of the surface
 \(A=\operatorname{Res}_{K/\mathbb Q}B\), with either real coefficient
@@ -80,11 +84,11 @@ The genus sum is fixed by the kernel of \(\Omega\); its coefficient
 under complex conjugation on the quotient is
 \(w_{N_0}(g)\Omega(\mathfrak n)=+1\). Indeed
 \(\chi_{77}(N_0)=1\), \(\varepsilon(g)=-1\), and in weight two
-\(w_{N_0}(g)=-\varepsilon(g)\). Conjugation takes a CM isogeny
-to the Fricke dual of the inverse ideal class, translated by the
-level ideal. This gives the stated factor after summing the genus
-character. The common cusp terms cancel since the character is
-nontrivial. Thus \(P_\Omega\) descends under the 77-twist to a
+\(w_{N_0}(g)=-\varepsilon(g)\). In these conventions complex conjugation sends
+\(x_{\mathfrak a}\) to \(W_{N_0}x_{\bar{\mathfrak a}\mathfrak n}\):
+the Fricke dual of the pair for \(\mathfrak b\) is represented by
+\(\mathfrak b\mathfrak n^{-1},\mathfrak b/N_0\). Replacing infinity by
+its Fricke image adds a fixed divisor times \(\sum\Omega=0\). Thus \(P_\Omega\) descends under the 77-twist to a
 rational nontorsion point of \(A_g^{(77)}\). Under any rational
 isogeny to \(A\) it gives a point of \(B(K)\); together with its
 Fricke translate it spans \(B(K)\otimes\mathbb Q\).
@@ -210,7 +214,8 @@ Thus the input is a single directed horizontal edge over the sextic
 residue field. Equivalently its two vertices are the two degeneracy
 images of the continued nine-step 2-chain. Taking a trace permits
 this choice of representative without changing the genus sum.
-The local computation can proceed without global elliptic coordinates. Over the unramified
+The local computation can proceed without global elliptic coordinates.
+Over the unramified
 degree-six extension the two nonsplit tori of the elliptic surface
 split. At the two places the geometric component orders are 1 and
 3 (multiplicative types \(I_1,I_3\)), so the component groups and
@@ -232,8 +237,10 @@ two CM roots or their two genus signs alone does not evaluate that
 quotient map.
 
 In the two-component model of \(X_0(N_0)\), pulling back a character
-of the optimal quotient torus gives a function on the ordinary part
-of the chosen component, up to a basepoint constant. Its possible
+of the optimal quotient torus gives a function on the smooth part
+of the chosen component, up to a basepoint constant. Both marked
+points have connected 349-subgroup. Taking a smooth basepoint on
+that same component puts each Abel image in the identity component. Its possible
 zeros and poles are supersingular nodes. Ratios of its values at
 the two representatives cancel the constant. The ambient node set has
 25,122,816 elements. Since 349 is one modulo twelve, there are 29
@@ -264,6 +271,9 @@ The geometric cutoffs use an upper bound of 40 on each coefficient
 of the cusp antiderivative. One obtains the local factors via the
 twisted newvector expansion of [[https://doi.org/10.1007/s00605-021-01537-5][Assing–Corbett, Proposition 4.1]]
 and [[https://arxiv.org/abs/1412.5570][Saha, Propositions 2.23, 2.28 and 2.30]].
+In weight two the antiderivative coefficient \(w a_g(n;\mathfrak a)/n\)
+at width \(w\) equals \((a_g(n_0)/n_0)\prod W_p\) up to a unit phase,
+where \(n_0\) is prime to the level. This accounts for the width.
 For a supercuspidal prime the unit-character expansion of its local
 Whittaker value uses additive Gauss coefficients times unit-modulus
 epsilon factors, restricted by the twist conductor. Parseval for
@@ -271,11 +281,22 @@ the additive phase and Cauchy–Schwarz bound this by
 \(\sqrt{\varphi(p^{\min(k,e-k)})}\) for a nontrivial cusp depth
 (and by one at an endpoint). This gives bounds \(\sqrt8,\sqrt{46}\),
 and one at 2, 47 and 349. The coprime part is bounded by two via
-Deligne. The largest of the six cutoffs for absolute truncation
-error below \(10^{-12}\) in the full signed sum is 1,209,952.
-A rigorously evaluated point additionally requires checking the
-slash-operator phases and the integration against an independent
-expansion; period normalization is needed to recognize its coordinates.
+Deligne. For absolute tail error below \(10^{-24}\) in the full signed sum,
+the largest of the six cutoffs is 1,969,324.
+The [[file:fricke_seed_heegner_integrals.json][integral certificate]] evaluates every chart in 160-bit ball
+arithmetic and bounds the two real representatives, in the normalized
+differentials \(2\pi i g_\pm(z)\,dz\), by
+\[
+ [-1.28846928064095273123290653,-1.28846928064095273123290452],\qquad
+ [-6.09395503123655577641197925,-6.09395503123655577641197725].
+\]
+It compares a difference of primitives in a nontrivial cusp chart
+against a separate ordinary expansion at infinity. The computed
+differences agree to within \(10^{-15}\) with a combined certified
+Fourier tail below \(1.055\times10^{-9}\). A distinct Atkin–Lehner
+check compares the deep and shallow dyadic expansions. The six-chart
+identity is in the period quotient; the two displayed real numbers
+specify a particular lift of the point.
 
 Every cusp image on \(A_g\) equals the image of infinity. All the
 cusps of \(X_0(N_0)\) are defined over \(\mathbb Q(\zeta_{752})\);
@@ -288,15 +309,86 @@ characteristic divides the other count. Thus the optimal quotient
 has trivial torsion over the cusp field. Changing the cusp used
 for integration introduces no correction on the quotient.
 
+An even modular symbol supplies real units for the two coordinates.
+For \(d=13\) set \(\Lambda_\pm=\sqrt{13} L(g_\pm\otimes\chi_{13},1)\).
+The finite Gauss sum identifies the pair with the sum of the
+integrals from infinity to \(a/13\), weighted by \(\chi_{13}(a)\);
+the equality follows by the radial limit of the Fourier series.
+Each path closes on \(A_g\) by the cusp calculation, so
+\(\Lambda=(\Lambda_+,\Lambda_-)\) is an actual real period. Both
+coordinates are positive. Since \(a_{19}(g_+)=-\sqrt3\), the
+integral Hecke endomorphism \(U=-T_{19}\) acts as
+\((\sqrt3,-\sqrt3)\) on the two differential coordinates. Hence
+\(\Lambda,U\Lambda\) are linearly independent and span a finite-index
+sublattice of the real periods. The [[file:fricke_seed_heegner_periods.json][period certificate]] gives the
+coordinates of our particular logarithm as
+\[
+ u\Lambda+vU\Lambda,\quad
+ -0.21762091838435946359131418\le u\le-0.21762091838435946359131402,\quad
+ 0.06005461307852691507466763\le v\le0.06005461307852691507466773.
+\]
+
+This gives a discrete search for the algebraic point. After a
+rational comparison isogeny and the positive real identification of
+the twist, \(\Lambda\) maps to \((m,n)\) in units of the real periods
+of the two elliptic curves, for some integers \(m,n\). The Fricke
+map interchanges the real circles, with integral winding numbers
+\(s,t\) satisfying \(st=3\). Consequently the elliptic logarithms in
+those units have representatives \((mu+snv,nu+tmv)\).
+
+In fact one integer suffices. Let \(S=A_g^{(77)}\) and use the
+positive real identification of the twist. Evaluation on \(\Lambda\)
+gives an injection
+\[
+ \operatorname{Hom}_{\mathbb Q}(S,A)\otimes\mathbb Q
+   \longrightarrow H_1(A(\mathbb R)^0,\mathbb Q).
+\]
+Every nonzero rational morphism between these simple isogenous
+surfaces is a quasi-isogeny, so none kills a nonzero period. Both
+spaces have dimension two over \(\mathbb Q\): composition with a fixed
+quasi-isogeny identifies the first with \(\mathbb Q(\sqrt3)\);
+the second comes from two real elliptic circles. Thus the map is an
+isomorphism and integral homomorphisms have a full-rank image.
+There is a least positive \(m_0\) for which \((m_0,0)\) occurs.
+If the corresponding isogeny factored through \([7]\),
+one would obtain \((m_0/7,0)\) integrally, contradicting minimality.
+The residual irreducibility argument therefore makes its degree
+prime to seven. The multiplier \(m_0\) itself can include the
+seven-part of the period index.
+
+On the minimal model the kernel ordinate squared is positive at
+\(\sqrt{94}>0\) and negative at the other embedding, as seen from
+the exact value in the [[file:fricke_seed_quadratic_rank.json][Fricke kernel certificate]].
+All three kernel points lie in the identity circle on the positive
+side. Hence the map from the positive circle to the negative has
+absolute winding number three, its dual has absolute winding one.
+It follows that a common positive integer multiple of the circle
+coordinates \((u,\pm3v)\), with the sign set by differential
+orientation, recovers a nontorsion \(K\)-point. The first multiplier
+coming from an integral comparison on this axis gives the correct
+mod-seven tests. Its value and the arithmetic period index are
+unknown. Point recognition from approximate coordinates requires
+verification in the exact equation over \(K\).
+
+The [[file:fricke_seed_heegner_recognition.json][first recognition run]] used multipliers 1 through 256. The two
+signs have identical elliptic abscissas. Simultaneous numerical
+reconstruction across the two embeddings produced 6,957 distinct
+candidates; exact square tests over \(K\) rejected every one. These
+numerical lattices give no exhaustive height cutoff, so the run
+leaves the least multiplier open.
+
 From =notes/C1308= regenerate the signed prime prefix and replay:
 
 #+begin_src sh
-FRICKE_PRIME_HIGH=200000 gp -fq fricke_seed_weight_two_primes.gp > /tmp/fricke-heegner-primes.txt
+FRICKE_PRIME_HIGH=2000000 gp -fq fricke_seed_weight_two_primes.gp > /tmp/fricke-heegner-primes.txt
 sage -python fricke_seed_heegner_value.py --prime-table /tmp/fricke-heegner-primes.txt --check
 sage -python fricke_seed_heegner_geometry.py --check
 sage -python fricke_seed_heegner_phases.py --prime-table /tmp/fricke-heegner-primes.txt --check
 sage -python fricke_seed_heegner_residue.py --check
 sage -python fricke_seed_heegner_chains.py --check
+sage -python fricke_seed_heegner_integrals.py --prime-table /tmp/fricke-heegner-primes.txt --check
+sage -python fricke_seed_heegner_periods.py --prime-table /tmp/fricke-heegner-primes.txt --check
+sage -python fricke_seed_heegner_recognition.py --check
 sha256sum -c fricke_seed_heegner.sha256
 #+end_src
 
