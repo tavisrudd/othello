@@ -1,0 +1,183 @@
+#+title: A degree-16 test for all good-prime valuations in the Fricke descent
+#+date: 2026-11-30
+
+* What can now be decided for one candidate
+:PROPERTIES:
+:ID: org:01a22fee-9229-74cf-bccf-7f6ce27fd97c
+:ADDED: [2026-11-30 Mon 21:48]
+:END:
+
+Given an element \(\alpha\) of the marked degree-96 field, we can
+decide exactly whether its projected divisor vanishes modulo seven
+outside \(S=\{2,7,11,47,349\}\). The computation uses one ideal in
+degree 16, its integer Smith form and sixteen perfect-power tests.
+It needs neither the prime factorization of the candidate's norm nor
+the degree-96 class group. It also tests whether the specific lift of
+the projected element is an actual \(S\)-unit.
+
+This decides a global condition for any field element proposed by
+the native relation search. Constructing enough global elements and
+bounding the remaining ray class component are still necessary for a
+Selmer upper bound. The [[file:report--relative-ray-and-fixed-support.org][fixed-prime calculation]] specifies the
+one orbit at 349 on which to target candidate generation.
+
+* From six signed valuations to one denominator ideal
+:PROPERTIES:
+:ID: org:01a22fee-9229-74cf-bccf-7f6b1b952ccc
+:ADDED: [2026-11-30 Mon 21:48]
+:END:
+
+Let \(M/L\) be the marked cyclic sextic over the degree-16 field
+\(L=KH\), with \(q=g^2\) the generator calibrated by \(\theta(q)=3\).
+Put \(c=q^3\) and \(X_3=M^{\langle c\rangle}\). For \(\alpha\ne0\)
+take the multiplicative group-ring action
+\[
+ b(T)=-1+2T+3T^2+T^3-2T^4-3T^5,\qquad \beta=\alpha^{b(q)} .
+\]
+Modulo seven these coefficients are \(3^{-i}/6\) at \(T^i\).
+Thus \(\beta\bmod M^{\times7}\) is exactly the \(q=3\) projection
+of \(\alpha\). It detects the coefficient-conjugate pair
+\(\theta,\theta^7\); for a field element the two vanish together.
+
+Over the integers \(b(T)=(1-T^3)(1+T)(3T-1)\), so that
+\(\Phi_6(T)b(T)=(1-T^6)(3T-1)\). Consequently
+\[
+ c\beta=\beta^{-1},\qquad (q^2\beta)\beta=q\beta
+\]
+as field identities. Form \(t=\beta+\beta^{-1}\in X_3\) and
+\[
+ \operatorname N_{X_3/L}(T-t)=T^3-e_1T^2+e_2T-e_3,\qquad
+ I=(\mathcal O_L+e_2\mathcal O_L+e_3\mathcal O_L)^{-1}.
+\]
+For every place \(v\) of \(L\) splitting completely in \(M\), choose
+\(P\mid v\) and put \(x=v_P(\beta)\), \(y=v_P(q\beta)\).
+The next value is \(y-x\) and inversion supplies the opposite three.
+The denominator exponent is
+\[
+ v(I)=|x|+|y|+|y-x|=2\max(|x|,|y|,|y-x|).
+\]
+Indeed when all three signed values are nonzero, the three traces have
+valuations \(-|x|,-|y|,-|y-x|\) and their product \(e_3\) attains
+the displayed denominator. If exactly one signed value is zero, the
+other two traces have negative valuation. Their product is the unique
+lowest-valuation summand in \(e_2\). If all three vanish, both
+coefficients are integral. At a nonsplit place the six valuations
+have a nontrivial stabilizer in \(C_6\). The \(\Phi_6\) identity
+puts them in the faithful rational character space, which has zero
+invariants under every nontrivial subgroup. Hence all six vanish.
+
+The residual projector gives \(y\equiv3x\bmod7\), so that
+\(y-x\equiv2x\bmod7\). Divisibility by seven of any one of the
+three signed values implies divisibility of the other two. Since
+two is invertible, the formula for \(v(I)\) gives the following tests.
+
+- \(\beta\) has zero valuation everywhere outside \(S\) if and only
+  if \(I\) is supported on \(S\).
+- \(\beta\) has valuation divisible by seven everywhere outside \(S\)
+  if and only if the part of \(I\) outside \(S\) is a seventh ideal power.
+
+The second equivalence tests the class modulo seventh powers.
+Integrality in the first tests the particular integer lift \(b\).
+The denominator of the single number \(e_3\) can lose information
+when the third trace has positive valuation. Keeping \(e_2\) also
+accounts for that case.
+
+* Testing the ideal without factoring its norm
+:PROPERTIES:
+:ID: org:01a22fee-9229-74cf-bccf-7f6a0715dca5
+:ADDED: [2026-11-30 Mon 21:48]
+:END:
+
+Every rational prime outside \(S\) is unramified in \(L\). At such
+a prime \(p\), the additive group of \(\mathcal O_L/I\) has elementary
+divisors \(p^{v_{\mathfrak p}(I)}\), each repeated \(f_{\mathfrak p}\)
+times for \(\mathfrak p\mid p\) (padding with trivial factors as
+needed). This follows by completing at \(p\), since \(p\) is a
+uniformizer in each factor. Take the sixteen Smith invariant factors
+of the integral ideal in a maximal-order basis. Remove powers of
+the five primes in \(S\) from each factor. All sixteen remaining
+integers are perfect seventh powers exactly when the condition holds.
+All sixteen equal one exactly when \(\beta\) is an \(S\)-unit.
+
+The [[file:fricke_seed_projected_trace.py][field calculation]] uses
+\(\gamma=\alpha^{-1}(q\alpha)^2(q^2\alpha)^3\) and
+\(t=(\operatorname{Tr}_{M/X_3}\gamma)^2/
+\operatorname N_{M/X_3}\gamma-2\). Multiplying \(\gamma\) by
+\(\operatorname N_{M/X_3}\alpha\) simplifies its computation. The
+[[file:fricke_seed_trace_ideal.py][ideal checker]] verifies inversion of the coefficient ideal and the
+Smith determinant against its norm.
+
+An independent implementation checks the Newton polygons of
+\(\operatorname N_{X_3/\mathbb Q}(T-t)\). At a prime outside \(S\)
+all ramification indices are one in \(X_3\); negative root valuations
+equal the negatives of the absolute projected valuations. The
+[[file:fricke_seed_trace_support.py][rational polynomial checker]] groups denominators into coprime
+integer bases by gcd and uses exact integer roots. For a base \(A\),
+each positive polygon slope \(a/b\) requires \(A\) to be a perfect
+\(7b/\gcd(a,7b)\)-th power. This expresses the condition at every
+prime dividing \(A\) without factoring it.
+
+* The first targeted elements and the controls
+:PROPERTIES:
+:ID: org:01a22fee-9229-74cf-bccf-7f69df3a6f79
+:ADDED: [2026-11-30 Mon 21:48]
+:END:
+
+Write \(P=(349,z-75,X-19,Y-22)\). The element
+\(\alpha=X+Y-41\) vanishes there, and its absolute norm has
+349-adic valuation one. It is a unit at the other eleven primes in
+the split orbit. Its projected valuation at \(P\) is \(-1\bmod7\).
+The degree-16 test detects an obstruction outside \(S\); at 23 the
+positive Newton slopes are 1, 2 and 3. Feed this detecting prime into
+the next element \(\alpha'=23\alpha+349\). It has valuation one at
+\(P\) and is a unit everywhere above 23. The same test still detects
+an obstruction, this time witnessed at 4733.
+
+| Field input | Valuations divisible by seven outside \(S\) | Positive trace slopes at a detecting or control prime |
+|-------------+---------------------------------------------+--------------------------------------------------------|
+| \(X\) | Yes, projected element is 1 | Trace equals 2 |
+| \(X+Y\) | No | \(2,4,6\) at 23 |
+| \((X+Y)^7\) | Yes, with nonzero valuations | \(14,28,42\) at 23 |
+| \(X+Y-41\) | No | \(1,2,3\) at 23 |
+| \(23(X+Y-41)+349\) | No | No positive slope at 23, and \(1,2,3\) at 4733 |
+
+The two implementations agree on all four mixed examples. The seventh
+power checks the difference between exact support and divisibility
+in the actual field. The two targeted elements demonstrate that a
+repair at one place can preserve the desired valuation at 349 while
+still failing the global test.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22fee-9229-74cf-bccf-7f68ad26c41c
+:ADDED: [2026-11-30 Mon 21:48]
+:END:
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python fricke_seed_projected_trace.py --check
+python3 fricke_seed_trace_support.py --check
+#+end_src
+
+For a new candidate pass =--vector my-vector.json= to the field
+checker. Its input is an array of 96 rational coordinates on
+\(z^kX^jY^i\) with \(k\) varying fastest, followed by \(j\), then
+\(i\). Use =--absolute-polynomial= with the same vector to export an
+independent input for the Newton-polygon checker. The [[file:fricke_seed_projected_trace.sha256][checksum manifest]]
+pins the field checker (7,928 bytes), its output (2,089), the ideal
+checker (2,531), the Newton checker (8,414) and its reference output
+(2,034). The marked-field input is 28,491 bytes and the prime-orbit
+input is 1,371. The [[file:fricke_seed_unit_tests.sha256][tower and maximal-order dependencies]] and the
+[[file:report--relative-ray-and-fixed-support.org][orbit construction]] have separate replay instructions.
+
+- Settled. For a proposed field element the good-prime support decision
+  is exact, even when the norm has large unfactored cofactors. The
+  integer lift and the two faithful coefficient orbits are distinguished
+  by the calibrated inertia action.
+- Open. The projected ideal class at 349, the full ray multiplicity
+  and the missing Selmer directions remain undetermined. A projected
+  \(S\)-unit with nonzero valuation modulo seven at the selected orbit
+  would settle the first of these. A virtual \(S\)-unit alone can give
+  divisibility of the projected class in the ambient class group while
+  leaving its 7-primary order undetermined.

@@ -49,13 +49,14 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   two at parameters zero and 115. The [[file:report--positive-fibre-parity.org][parity and direct descent analysis]]
   finds that zero is supersingular at seven and 115 is ordinary. For
   the seed, [[file:report--seed-local-unit-equations.org][five equations at seven]] give an upper bound from one ray
-  class rank. In the full degree-96 integer ring, [[file:report--targeted-prime-relations.org][17 targeted ratios]]
-  yield a seven-dimensional space of products meeting the local tests.
-  Every nonzero product in that space retains obstructions at seven or
-  more other rational primes. The new 24-source correction clears the
-  places over 367 and 1373; every correction of the chosen product in
-  that pool still has at least fourteen other detecting primes. The global
-  unit images and Selmer rank of this fibre remain open.
+  class rank. Among the bad primes [[file:report--relative-ray-and-fixed-support.org][one valuation orbit survives]],
+  above the ramified line-field prime at 349. Its projected ideal class
+  decides whether this valuation survives modulo seven. A
+  [[file:report--degree-sixteen-support.org][degree-16 ideal test]] now decides whether any proposed field
+  element meets every valuation condition outside the bad primes.
+  Two relative ray norms give a sufficient upper-bound test.
+  The earlier [[file:report--targeted-prime-relations.org][bounded relation searches]] leave other prime obstructions.
+  The global unit images and the Selmer rank of this fibre remain open.
 - On an explicit progression with the two Fano classes, the
   [[file:report--adelic-inversion.org][7- and 47-power division fields]] are linearly disjoint over \(K\)
   and both images are full. Simultaneous inversion at every torsion
