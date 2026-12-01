@@ -1,0 +1,153 @@
+{
+  "bounded_nodal_control": {
+    "function_degree": 2256,
+    "pole_fibre_t": 32,
+    "residue_ascending": [
+      336,
+      289,
+      287,
+      324,
+      85,
+      161
+    ],
+    "residue_order": 7,
+    "split_point_block": 10,
+    "split_point_node": 5,
+    "split_point_positive_pair": [
+      0,
+      41
+    ],
+    "zero_fibre_t": 20
+  },
+  "field": 349,
+  "input_sha256": {
+    "fricke_seed_toric_cm_coordinates.json": "899b513ef6a85a8ed7521e130f754927dac050854011ad101dd3d4478d2ac6b2",
+    "fricke_seed_toric_cm_transport.json": "ce7fd570c3c308de5e5b8ca206533a9b915fa07c7fbec118ea3049373d4bc2bc",
+    "fricke_seed_toric_marking_formula.json": "7fa8d083ba58474573c0fcc284b81b16cc39a7f895a9469814e64c64d2887b72",
+    "fricke_seed_toric_miller_carry.json": "1408bfd4d2abef1872f5663681e5e6aa7008d08eb27d5cb41f69cca0561d9464",
+    "fricke_seed_toric_miller_short_divisor.json": "1c7337a1afbf3bf51ee24982a1c05635dcf27ba3ab8d2d00ce928de3d2934535",
+    "fricke_seed_toric_node_jets.json": "bbb6a48228029618d6b1aaa40a08b1635a267d864fcb0caf012868a07af5c923",
+    "fricke_seed_toric_transport.json": "4e9bf28cb6b25db24ef4de26d7f4d82ea5ee177daf90ca1c6a0a0ec2e2f781cc"
+  },
+  "source_array_sha256": "65e57f9b2eec919f9eae159a594e53219b4e5cc1fdc69d0a984479cd75c986c6",
+  "terminal_bridge_control": {
+    "before_bridge": 1,
+    "bridge": 25,
+    "terminal_equation": "y-8",
+    "with_bridge": 25
+  },
+  "untwisted_divisor_descent": {
+    "quadratic_places": 392376,
+    "rational_sheets": 336,
+    "rational_t_fibres": [
+      {
+        "block": 10,
+        "first_positive_rational_pair_index": 40,
+        "node": 5,
+        "rational_points": 46,
+        "t": 20
+      },
+      {
+        "block": 6,
+        "first_positive_rational_pair_index": 35,
+        "node": 19,
+        "rational_points": 46,
+        "t": 32
+      },
+      {
+        "block": 7,
+        "first_positive_rational_pair_index": 44,
+        "node": 11,
+        "rational_points": 46,
+        "t": 88
+      },
+      {
+        "block": 5,
+        "first_positive_rational_pair_index": 46,
+        "node": 28,
+        "rational_points": 46,
+        "t": 89
+      },
+      {
+        "block": 0,
+        "first_positive_rational_pair_index": 34,
+        "node": 16,
+        "rational_points": 46,
+        "t": 116
+      },
+      {
+        "block": 7,
+        "first_positive_rational_pair_index": 15,
+        "node": 8,
+        "rational_points": 46,
+        "t": 119
+      },
+      {
+        "block": 10,
+        "first_positive_rational_pair_index": 33,
+        "node": 4,
+        "rational_points": 46,
+        "t": 126
+      },
+      {
+        "block": 8,
+        "first_positive_rational_pair_index": 546,
+        "node": 4,
+        "rational_points": 2,
+        "t": 223
+      },
+      {
+        "block": 5,
+        "first_positive_rational_pair_index": 454,
+        "node": 8,
+        "rational_points": 2,
+        "t": 230
+      },
+      {
+        "block": 2,
+        "first_positive_rational_pair_index": 411,
+        "node": 16,
+        "rational_points": 2,
+        "t": 233
+      },
+      {
+        "block": 7,
+        "first_positive_rational_pair_index": 415,
+        "node": 28,
+        "rational_points": 2,
+        "t": 260
+      },
+      {
+        "block": 5,
+        "first_positive_rational_pair_index": 824,
+        "node": 11,
+        "rational_points": 2,
+        "t": 261
+      },
+      {
+        "block": 4,
+        "first_positive_rational_pair_index": 768,
+        "node": 19,
+        "rational_points": 2,
+        "t": 317
+      },
+      {
+        "block": 8,
+        "first_positive_rational_pair_index": 371,
+        "node": 5,
+        "rational_points": 2,
+        "t": 329
+      }
+    ],
+    "support_places_by_degree_1_2": [
+      [
+        336,
+        392208
+      ],
+      [
+        336,
+        392208
+      ]
+    ]
+  }
+}

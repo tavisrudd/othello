@@ -1,0 +1,235 @@
+#+title: Bounded Miller evaluation of the two marked Heegner residues
+#+date: 2026-12-01
+
+* What the reduction buys
+:PROPERTIES:
+:ID: org:01a23334-efdb-7649-b9e5-ea7b0ea6b8ab
+:ADDED: [2026-12-01 Tue 13:03]
+:END:
+
+For the Fricke seed at 349, both target symbols can be computed with
+individual rational functions of pole degree at most *8,838*. The
+[[file:fricke_seed_toric_miller_descent.json][two integral divisors descend]] to the displayed untwisted curve over
+the prime field. Only the marked evaluations need the sextic field.
+The [[file:fricke_seed_toric_miller_schedule.json][packed schedules]] use 144 and 157 function witnesses respectively,
+including the terminal witness. They require an ordinary Jacobian
+calculation for each of the two [[file:report--principal-miller-divisors.org][balanced coefficient carries]].
+
+One bounded addition supported on actual supersingular fibres has been
+evaluated. The target residue is open. The missing computational input
+is a basis of global sections and the resulting multiplication and
+divisor reduction on the normalized genus-2,209 curve. The grid,
+cusp expansions and sample sections below give tests for that input.
+A nonzero residue in the optimal quotient would establish information
+at 349; the [[file:report--fixed-tate-witness.org][mirror witness]] also needs a local condition at seven.
+
+* The divisor identity and its last witness
+:PROPERTIES:
+:ID: org:01a23334-efdb-7649-b9e5-ea7a4cb52503
+:ADDED: [2026-12-01 Tue 13:03]
+:END:
+
+Let \(P,Q\) be the [[file:report--marked-cm-coordinates.org][marked CM vertices]], \(k=\mathbb F_{349^6}\),
+\(d=2g+1=4419\) and \(H\) an effective divisor of degree \(d\) avoiding
+the marked points. Represent a Jacobian class by \(A-H\) with
+\(A\geq0\) of degree \(d\). For two inputs choose
+\(C\sim A+B-H\) effective of degree \(d\). An addition witness has
+\[
+   \operatorname{div}(f)=A+B-C-H,\qquad
+   e(f)=\big(f(P)/f(Q)\big)^{(349^6-1)/7}.
+\]
+Its pole degree is at most \(2d\). Witnesses can avoid \(P,Q\) and
+their deck images. A degree-\(d\) linear system is basepoint free;
+the bad rational sections lie in at most four proper linear subspaces,
+which cannot exhaust a vector space over \(\mathbb F_{349}\). Constants
+cancel. Multiplying the evaluated witnesses with their addition-chain
+multiplicities telescopes to the desired residue. An equal-class test
+at the end still needs a function with divisor \(A-B\), of pole degree
+at most \(d\). This is a bound for the mathematical witnesses. A
+section-ring implementation can use larger auxiliary linear spaces.
+
+Indeed \(0\to k^\times\to J_{P+Q}(k)\to J(k)\to0\) is exact for the
+two rational marked points over \(k\). Passage modulo seven starts
+with the connecting map \(J(k)[7]\to k^\times/k^{\times7}\). Its
+value on a divisor class of order seven is the ratio of the function
+of its sevenfold multiple, up to the orientation convention. Thus the
+chain must retain the ordinary carry class and the individual witness
+ratios. On the previous elliptic test over \(\mathbb F_{29}\), use
+\(H=3O\) and choose \(H+\operatorname{div}(y-8)\) for the last zero-class
+representative. The emitted symbol before the bridge is 1. The bridge
+for \(y-8\) gives 25, the independently computed symbol of order seven.
+For the underlying algorithms see [[https://arxiv.org/html/1003.2563][Bruin, §3.6]] and
+[[https://arxiv.org/abs/math/0105182][Khuri-Makdisi, Linear algebra algorithms for divisors on an algebraic curve]].
+
+* Descent and a control on the actual curve
+:PROPERTIES:
+:ID: org:01a23334-efdb-7649-b9e5-ea79e0bd7879
+:ADDED: [2026-12-01 Tue 13:03]
+:END:
+
+Write \(Y_0\) for the smooth normalization of the untwisted equation
+\(v^2=(1-2t^2)(t-1)(s^2-4p)\) over \(\mathbb F_{349}\).
+It becomes the required curve over \(k\). On its coordinates Frobenius
+is entrywise 349th power. Compared with the canonical modular model
+this composes arithmetic Frobenius with the deck involution
+\(\iota(v)=-v\). The target node divisors change sign under each of
+those two actions and are fixed by their product.
+
+There is also an independent coefficient-level test. Conjugate the
+midpoint, \(t\), the positive signed dyadic ordinate and the ordered
+pair of normalized endpoint jets \((j',dj'/dJ)\). Reordering the pair
+contributes its sign. On all 785,088 labelled sheets the resulting
+involution fixes both integer coefficient arrays. Among these sheets
+336 are rational over \(\mathbb F_{349}\); the others form 392,376
+quadratic places. Each target support consists of 336 rational places
+and 392,208 quadratic places. Balanced division by seven preserves
+the same invariance. The principal divisors have principal functions
+over the prime field by descent (or by base change for their
+one-dimensional spaces of sections). The residue test still uses
+the chosen embeddings of the two CM points in \(k\). Its value can
+be computed by norming the ratio first to \(\mathbb F_{349^2}\),
+then raising to \((349^2-1)/7\).
+
+For an actual addition let \(F_a\) be the degree-2,256 fibre \(t=a\).
+At \(a=20\) take the positive point \(R\) at midpoint index 5, block
+10, line indices 0 and 41; the node permutation fixes it over the
+prime field. Both \(F_{20}\) and \(F_{32}\) are reduced supersingular
+fibres. Choose a rational cusp \(O\) as below, and temporarily let
+\(H=dO\). Use inputs \(A=R+(d-1)O\) and
+\(B=F_{20}-R+(d-2255)O\), and output \(C=F_{32}+(d-2256)O\).
+The first input represents the nonzero class \([R-O]\), since the
+curve has positive genus. The addition witness is
+\((t-20)/(t-32)\), of degree 2,256. Its symbol at the two marked
+vertices has order seven and coefficients
+\([336,289,287,324,85,161]\) in the recorded sextic basis. This control
+uses an even function under the deck involution. Its divisor and
+symbol are distinct computations from the signed Hecke target.
+
+* One side of each deck pair suffices
+:PROPERTIES:
+:ID: org:01a23334-efdb-7649-b9e5-ea7877e6c0a5
+:ADDED: [2026-12-01 Tue 13:03]
+:END:
+
+Use the rational deck-fixed cusp \(O\) whose unsigned 47-pair consists
+of the multiplicative Tate line and the standard complementary line.
+In a Tate basis \(T\) acts by translation and an arithmetic Frobenius
+lift acts by \(\operatorname{diag}(349,1)\). Changing the latter lift
+by inertia does not change the cusp. On the marked label the
+translation orbit has length 752, the deck transformation acts by
+\(T^{376}\), and Frobenius by \(T^{188}\). The cusp is rational in
+both descents because the deck involution fixes it.
+
+For a positive effective sum \(A\) of nodes, the negative side of
+a signed divisor is \(\iota A\). Compute the positive addition chain
+once. Its deck transform gives the negative chain by evaluating the
+same functions also at \(\iota P,\iota Q\). This identity applies to
+these divisors and does not require that \(\iota\) negate every class
+of the Jacobian. For ordinary carries, aggregate by binary digit,
+then subtract the deck transform. For the low digits, add the positive
+aggregate to seven times the ordinary carry representative (chain
+1, 2, 3, 6, 7) and bridge to the negative aggregate.
+
+| Rows in the original divisor basis | Ordinary carry operations | Evaluated witness functions |
+|-----------------------------------+---------------------------+-----------------------------|
+| \((1,-2)\)                          |                     1,076 |                         144 |
+| \((3,2)\)                           |                     1,129 |                         157 |
+
+The ordinary counts include one inversion per row. The right column
+counts witness functions, each potentially evaluated at four points.
+It includes the final bridge. Leaves are degree-\(d\) effective
+divisors formed by padding batches with \(O\); constructing the
+corresponding section subspaces and finding suitable representatives
+also costs work. Placing quadratic places first in batches of capacity
+4,418 preserves entire Frobenius orbits and gives the same counts.
+These are operation counts, with no wall-clock estimate.
+
+* Matching the degree bound to the function-field model
+:PROPERTIES:
+:ID: org:01a23334-efdb-7649-b9e5-ea77901553fc
+:ADDED: [2026-12-01 Tue 13:03]
+:END:
+
+Let \(F=t^*(\infty)\), of degree 2,256. The cusp above has width eight
+on the unsigned dyadic curve, hence ramification index \(752/8=94\)
+for \(t\). In particular
+\[
+                 H=2F-93O
+\]
+is an effective, rational, deck-invariant divisor of degree 4,419.
+Padding a leaf of degree \(n\) by \((d-n)O\) adds the class
+\(dO-H\) to its representation relative to \(H\). That class is
+deck-invariant. All such offsets, with the same chain multiplicities
+on both sides, cancel when the deck transform is subtracted. For the
+sevenfold addition choose \(R=E-H\) directly in the actual carry class. The padded leaves do not determine that choice.
+
+For \(m=1,2,3,4\), the space \(H^0(mH)\) is cut out in \(H^0(2mF)\)
+by the first \(93m\) Taylor coefficients at \(O\), using the local
+trivialization for pole order \(188m\). Riemann–Roch makes the
+codimension exactly \(93m\); the target dimensions are 2,211, 6,630,
+11,049 and 15,468. To compute the cusp jets, order the two 47-neighbours
+locally as the multiplicative and other neighbour. Let \(j(r)\) be the
+other neighbour and \(b=t/y\). The source is \(j(r^{47})\), while the
+multiplicative neighbour is \(j(r^{2209})\). Then \(r\) and \(b\)
+have orders 16 and 47 at \(O\), so \(w=r^3/b\) is a uniformizer.
+Writing \(h=1/t\) gives \(h=b^2(h^2-2)(1-h)\). The leading terms of
+the relation with \(j(r^{47})\) give \(r=256 w^{16}+\cdots\).
+The [[file:fricke_seed_toric_section_cusp.json][prime-field cusp expansion]] records 373 relative coefficients per
+model coordinate, and verifies both modular-polynomial branches. An
+expression with leading cancellation can require deeper coordinate
+expansions to recover the desired section jet.
+
+Nine ordinary fibres over \(\mathbb F_{349^6}\) give a reduced
+[[file:fricke_seed_toric_section_grid.json][evaluation divisor]] of degree 20,304. Restriction to it is injective
+through \(8F\), of degree 18,048. Each fibre algebra is explicit from
+the two distinct roots of the 47-modular polynomial after choosing
+the square root of \((1-2t^2)(t-1)\) there. Multiplication in these
+algebras is available. This grid supplies evaluation coordinates;
+recovering the image of the global section space in the grid is
+the computational bottleneck.
+
+There are also explicit sections beyond powers of \(t\). In the
+dyadic Weierstrass model let \(r_L\) be the sum of the 23 distinct
+nonzero abscissas of a 47-line and use the ordered lines \(L,M\).
+Then \(U=(r_L+r_M)/t\) belongs to \(H^0(3F)\) and
+\(V=y(r_L-r_M)/(t(t-1))\) belongs to \(H^0(4F)\). The integral
+division polynomial bounds the abscissas at finite places and bounds
+their poles at infinity by \(4F\). Near \(t=0\) each abscissa is
+divisible by \(t\) after rescaling the Weierstrass coefficients.
+At \(t=1\) each has valuation at least half that of \(t-1\), and \(y\)
+supplies the other half. Both formulas are invariant under changing
+the simultaneous ordering. At \(t=20\), \(U\) varies within the fibre
+and \(V\) takes the two values 118 and −118 on opposite sheets.
+The [[file:fricke_seed_toric_section_functions.json][kernel-polynomial evaluation]] checks the two assertions independently
+of formal cusp expansions.
+
+* Remaining question and replay
+:PROPERTIES:
+:ID: org:01a23334-efdb-7649-b9e5-ea76487e2856
+:ADDED: [2026-12-01 Tue 13:03]
+:END:
+
+A complete set of normalized functions regular off \(F\) would give
+the required ambient spaces. One precise target follows from the
+splitting of \(t_*\mathcal O_{Y_0}\) on the projective line.
+It has one trivial summand and 2,255 summands of the form
+\(\mathcal O(-e_i)\) with \(1\leq e_i\leq3\). The lower bound uses
+geometric connectedness; the upper bound uses \(H^1(2F)=0\).
+A basis of this module adapted to the pole filtration therefore
+needs generators only through \(3F\). Such a basis, its multiplication
+table and its evaluations at the marked points and divisor support
+would enable the outstanding additions. Neither the ambient basis nor
+the run of the two target chains is certified here.
+
+Run from this directory with SageMath 10.9. The first command
+regenerates the authenticated coefficient array if needed.
+
+#+begin_src sh
+OPENBLAS_NUM_THREADS=1 sage -python fricke_seed_toric_miller_short_divisor.py --check --dump /tmp/c1308-short-divisor.npy
+python3 fricke_seed_toric_miller_schedule.py --array /tmp/c1308-short-divisor.npy --check
+sage -python fricke_seed_toric_miller_descent.py --array /tmp/c1308-short-divisor.npy --check
+sage -python fricke_seed_toric_section_grid.py --check
+sage -python fricke_seed_toric_section_functions.py --check
+sage -python fricke_seed_toric_section_cusp.py --check
+sha256sum -c fricke_seed_toric_bounded_miller.sha256
+#+end_src

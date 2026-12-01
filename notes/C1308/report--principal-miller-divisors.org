@@ -14,7 +14,9 @@ The shorter correspondence reduces their positive degrees more than
 37,000-fold. After an ordinary Jacobian reduction, the two functions
 whose CM values are needed can have degrees at most *640,893* and
 *699,275*. The divisor arrays are computed. Computing the two Jacobian
-representatives still precedes this last function evaluation.
+representatives still precedes this last function evaluation. The
+[[file:report--bounded-miller-at-349.org][bounded Miller computation]] evaluates the corresponding symbols with
+individual witnesses of pole degree at most 8,838.
 
 | Coefficient | First positive degree | Short positive degree | Short maximum coefficient (absolute) |
 |-------------+-----------------------+-----------------------+--------------------------------------|
