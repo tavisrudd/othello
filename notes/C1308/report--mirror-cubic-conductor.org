@@ -1,0 +1,200 @@
+#+title: The mirror cubic conductor, local trace tests and the unit lattice
+#+date: 2026-11-30
+
+* The fixed field imposes more than a square discriminant
+:PROPERTIES:
+:ID: org:01a2304d-bc67-7408-a155-db6b569519c7
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+Let \(E/L\) be the cyclic sextic mirror, of absolute degrees 96 and
+16, with intermediate fields \(E_2,E_3\) of relative degrees two and
+three. The conductor of \(E/E_2\) is the product of one prime each
+above 2, 7 and 47, with exponent one and residue degree two.
+Its absolute norm is \(432964=(2\cdot7\cdot47)^2\). Its square is
+the relative discriminant. The compact cubic generator is integral
+but the norm of its order index has 370 bits. The
+[[file:fricke_seed_torus_conductor.json][ideal certificate]] compares the actual relative discriminant to the
+square of the prime product in the maximal order, identifies the
+compatible embedding of \(L\), and recovers the independently recorded
+absolute discriminant exponents via the tower. These are computations
+in the recorded field models using PARI's exact number-field algorithms.
+
+For \(h\in\mathcal O_{E_2}\setminus L\), any genuine torus unit
+reconstructed from this trace generates \(E/E_2\). Hence the polynomial
+discriminant of \(P_h=Z^3-hZ^2+\bar hZ-1\) must generate the relative
+field discriminant times a square integral index ideal. The corresponding
+criterion for its [[file:report--torus-unit-trace.org][trace cubic]] \(G_h\) uses \(E_3/L\).
+Here \(N_{L/\mathbb Q}\mathfrak d_{E_3/L}=(2\cdot7\cdot47)^4\).
+The absolute norms of these two different relative discriminants happen
+to agree. For either, checking a rational norm is weaker than checking
+the ideal, and even the ideal identity need not specify the cubic field.
+
+Take a signed sum of one or two distinct nonconstant elements of the
+recorded PARI integral basis of \(E_2\), plus an integer in \([-32,32]\).
+These counts concern the specified expressions.
+
+| Exact condition | Count |
+|-----------------+-------|
+| Initial traces | 124,930 |
+| \(h\equiv 3\) at seven | 7,008 |
+| Also \(h\notin L\) | 6,336 |
+| Of these, local square discriminant for \(G_h\) | 6,336 |
+| Of these, \(G_h\) generates the prescribed local cubic | 1,668 |
+| Also passes both previously used split places at 17 | 102 |
+| Of all 6,336, positive square absolute norm of \(\operatorname{disc}G_h\) | 0 |
+
+All 6,336 satisfy integer divisibility by the relative discriminant
+norm. Thus computing the conductor adds no exclusion to the unscaled
+global norm-square test in this pool. It supplies an exact constraint
+on future inputs. At seven there are three ramified cubic lines:
+the valuation and the residue unit modulo cubes distinguish them over
+the completion with residue field \(\mathbb F_{49}\). For
+\(\eta=h-3\), \(a=(\eta-\bar\eta)^2\) and \(v_L(a)=1\), one has
+\[
+ G_h(2+T)=T^3-(\eta+\bar\eta)T^2+\eta\bar\eta T-a .
+\]
+This is Eisenstein, and the noncanceling Cardano radical agrees with
+\(a\) modulo the square of the uniformizer. Its cube class gives the
+actual local field. This direct comparison agrees on all 5,848 rows
+of that type with the full local Cardano calculation. There were
+also 248 split and 240 unramified irreducible rows.
+[[file:fricke_seed_torus_trace_conductor_search.json][Trace certificate]].
+
+* Exact cubic-field matching entirely over the degree-16 base
+:PROPERTIES:
+:ID: org:01a2304d-bc67-7408-a155-db6a1d535427
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+For a trace that passes preliminary tests, it previously sufficed to
+search for a root of \(G_h\) in the degree-48 field \(E_3\).
+One can decide the same question by square and cubic root tests in
+\(L\). Let \(f\) define \(E_3/L\) and \(g=G_h\). Depress each monic
+cubic by translation, writing \(X^3+p_iX+q_i\). Reject a zero or
+nonsquare discriminant for \(g\). Set \(d^2=\operatorname{disc}(f)
+\operatorname{disc}(g)\). Accept exactly when at least one of
+\[
+ Y^3-3p_f p_g Y-\frac{27q_f q_g\ \pm d}{2}
+\]
+has a root in \(L\). Switching the sign of \(d\) just interchanges
+the tests. The [[file:fricke_seed_torus_cubic_match.json][checker]] accepts a nonintegral trace from an explicit
+point of the mirror torus and a changed generator for the prescribed
+cubic. It rejects the independent real seventh cyclotomic cubic
+despite its square discriminant, as well as split, singular and
+nonsquare controls. These are controls of field matching. Integrality
+of \(h\) remains essential to recognize a genuine unit.
+
+Indeed over \(L(\sqrt{-3})\) the Kummer generator of a cubic with
+square discriminant is \(R_i=-q_i/2+
+\sqrt{-3}\sqrt{\operatorname{disc}(i)}/18\), of norm
+\((-p_i/3)^3\). Each \(p_i\ne0\) by a real embedding. The two cubic
+fields coincide exactly when \(R_g R_f\) or \(R_g\bar R_f\) is a cube:
+their Kummer lines then agree, and adjoining a quadratic field cannot
+identify distinct cyclic cubic extensions. A split \(g\) cannot
+match the fixed nontrivial line. For either product \(W\), put
+\(n=p_f p_g/9\), so \(N(W)=n^3\). If \(W=V^3\), then \(N(V)=n\)
+since \(L\) has no nontrivial cube root of unity, and \(x=V+\bar V\)
+solves \(x^3-3nx=\operatorname{Tr}W\). Conversely, from a root one
+recovers \(V=(W+nx)/(x^2-n)\) using \(W^2-(\operatorname{Tr}W)W+n^3=0\).
+When \(x^2=n\), \(W=-x^3\) already. Scaling \(Y=3x\) gives the two
+displayed cubics. Comparison of cubic fields by resolvents is
+classical. [[https://arxiv.org/abs/0810.0382][Hoshi and Miyake, On the field intersection problem of generic polynomials]].
+
+* Four generators over the order-twelve coefficient ring
+:PROPERTIES:
+:ID: org:01a2304d-bc67-7408-a155-db69f463f30d
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+The signatures of \(L,E_2,E_3,E\) are respectively \((4,6),(4,14),
+(12,18),(12,42)\); their Dirichlet ranks are \(9,17,29,53\).
+The primitive rational component has rank \(53-17-29+9=16\) by
+subtracting the two proper subfield components and restoring their
+intersection. Its integral torus units \(T_{\rm u}\) have no torsion:
+a real embedding leaves only \(\pm1\) and the cubic norm excludes
+\(-1\). This verifies the previously obtained Eisenstein rank eight.
+Units drawn exclusively from intermediate fields of \(E/L\) project
+to zero in the faithful component. The general subfield algorithms
+depend on which norm relations the Galois group admits.
+[[https://arxiv.org/abs/2002.12332][Biasse, Fieker, Hofmann and Page]].
+
+There is a smaller coefficient count on this seed. Over its octic
+line field \(H\), \(E/H\) is [[file:report--reflected-ray-bound.org][cyclic of degree twelve]]. Choose a generator
+\(g\) with \(g^2=s\), where \(s\) acts as the chosen sextic rotation.
+Thus \(\Phi_{12}(g)=\Phi_6(g^2)=0\) on \(T_{\rm u}\). It is torsion-free
+over \(R=\mathbb Z[\zeta_{12}]\) by its rational representation.
+This ring is the full integer ring with discriminant 144, and its
+Minkowski bound \(24(4/\pi)^2\sqrt{144}/4^4<2\) proves class number
+one. Hence \(T_{\rm u}\) is free of rank four over \(R\).
+Modulo \(\phi=s-3\) the quotient of \(R\) is
+\(\mathbb F_7[g]/(g^2-3)=\mathbb F_{49}\). The three shallow local
+conditions at seven give a filtered target of dimension three over
+this field, using the order-twelve action (coordinate bases can be
+chosen compatibly). Three independent projected images suffice for
+surjectivity. At least one \(\mathbb F_{49}\)-line of genuine unit
+classes lies in the depth-25 kernel already by dimension. Explicit
+generators, the image rank and the mirror class-group component remain
+open. A [[file:report--torus-curves-and-base-change.org][quadratic norm-one unit search]] captures the full source modulo \(\phi\).
+
+* Relative quadratic candidates and the denominator test
+:PROPERTIES:
+:ID: org:01a2304d-bc67-7408-a155-db68f4413696
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+Write \(E=E_3(\delta)\), \(\delta^2=D\in L\), and
+\(\alpha=A+\delta B\) with \(A,B\in E_3\). Let \(v=\alpha/\bar\alpha\)
+and \(u=v/q(v)\) for the cubic generator \(q\) fixing \(\delta\).
+Both norm conditions on \(u\) hold identically. Set
+\(n=A^2-DB^2,\ J=Bq(A)-Aq(B)\). Direct expansion gives
+\[
+            u+u^{-1}-2=\frac{4D J^2}{n\,q(n)} .
+\]
+Thus \(u\) is a unit outside \(S\) exactly when this quotient is
+integral there in \(E_3\). The monic quadratic with constant term
+one proves sufficiency, and the norm-one equation gives necessity.
+This test allows arbitrary cancellations among conjugate prime ideals.
+
+The [[file:fricke_seed_relative_quadratic_search.json][relative quadratic certificate]] uses the 12 indicated nonbase cubic
+integral basis elements, the eight indicated quadratic basis
+differences with their conjugates, and shifts from \(-2\) to 2.
+Each of the 480 numerator candidates has a degree-one prime outside
+\(S=\{2,7,11,47,349\}\) with nonzero valuation modulo seven, isolated
+by the norm derivative. On grouping by absolute norm there are 300
+signed Galois orbits over \(H\). Each has such a prime absent from
+the other orbits. At that prime the conjugate valuation vectors are
+distinct coordinate axes, with nonzero common coefficient up to
+permutation. Equivariant projection therefore detects every nonzero
+component of the cyclic orbit module there. A product canceling all
+these valuations gives zero in the selected Kummer component. The
+degree-48 denominator test independently verifies failure on the
+smallest individual cofactor. Two candidates from the elliptic
+doubling formula also require square roots in \(E_3\); their rational
+norms both fail the square test.
+
+A more directed search can prescribe support at places with nontrivial
+sextic decomposition group, whose prime divisors are killed by
+primitive projection. The denominator criterion tests full cancellation
+when additional factors occur. A successful unit still has to be
+evaluated at seven and tested for independence.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a2304d-bc67-7408-a155-db67f0cacb12
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python fricke_seed_torus_conductor.py --check
+sage -python fricke_seed_torus_cubic_match.py --check
+sage -python fricke_seed_relative_quadratic_search.py --check
+sage -python fricke_seed_torus_trace_conductor_search.py --check
+sha256sum -c fricke_seed_torus.sha256
+#+end_src
+
+The [[file:fricke_seed_torus.sha256][manifest]] records sizes and hashes for the checkers, field inputs
+and outputs. The [[file:report--reflected-ray-bound.org][Selmer bound]] still depends on the whole space of virtual
+units. The conductor and the finite trace exclusion do not settle it.

@@ -1,0 +1,169 @@
+#+title: The cubic base change where the genus obstruction disappears
+#+date: 2026-11-30
+
+* A sharp threshold for one-parameter searches
+:PROPERTIES:
+:ID: org:01a2304d-bc4c-7039-b7b2-9e1c57eda177
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+Let \(E/L\) be either cyclic sextic on the [[file:report--torus-isogeny.org][Fricke seed]],
+\(E_2,E_3\) its quadratic and cubic subfields over \(L\), and \(T\)
+its two-dimensional primitive norm torus. Let \(\ell\equiv1\bmod 3\)
+be prime and \(\phi\) one of its Eisenstein isogenies of degree \(\ell\).
+The following applies to any cyclic sextic of number fields.
+
+For a rational map \(\mathbb P^1_B\dashrightarrow T_B\) over a finite
+extension \(B/L\), pull back \(\phi\) and normalize the projective cover.
+Suppose this cover is geometrically connected. Then the sharp minimum
+genus depends on \(B\cap E\) as follows.
+
+| \(B\cap E\) | minimum geometric branch count | minimum genus | genus at seven |
+|-------------+--------------------------------+---------------+----------------|
+| \(L\)       |                              6 | \(2\ell-2\)   |             12 |
+| \(E_2\)     |                              3 | \((\ell-1)/2\) |              3 |
+| \(E_3\) or \(E\) |                         2 | 0             |              0 |
+
+Thus the [[file:report--mirror-pencil-obstruction.org][six branches on the original pencil]] already attain the
+minimum among all rational parametrizations over \(L\). For any finite
+set \(S\), a rational family with geometrically connected pullback has
+only finitely many \(B\)-parameters whose Kummer valuations outside
+\(S\) are multiples of \(\ell\), unless \(B\) contains \(E_3\).
+Over \(E_3\) there is such a family with infinitely many admissible
+specializations, even for the trivial Kummer class. The result is
+per curve and per field. It supplies no height cutoff.
+
+Over \(D=EB\) the generic class is represented by \(f\in
+D(t)^\times/D(t)^{\times\ell}\) in the faithful character of
+\(\operatorname{Gal}(D/B)\). This follows from the split-coordinate
+Kummer sequence for \(\phi\). The valuation modulo \(\ell\) at a
+closed point with \(v_P(f)\ne0\bmod\ell\) forces its stabilizer to
+act trivially through the character. Thus every orbit of such closed
+points has size \(d=[D:B]\). Each contributes \(d\deg_D(P)\)
+geometric branch points. If there are none, \(\operatorname{div}f\)
+is an \(\ell\)-multiple and \(\operatorname{Pic}^0(\mathbb P^1_D)=0\),
+so the class comes from \(D^\times\). Its geometric pullback splits.
+For a connected cover with \(b\) geometric branch points,
+Riemann–Hurwitz gives \(g=(\ell-1)(b-2)/2\). In the split case
+\(d=1\) a nonconstant Kummer class still needs two branch points.
+The \(S\)-virtual classes in \(D^\times/D^{\times\ell}\) form a finite
+group by the \(S\)-unit and \(S\)-class exact sequence. Each
+admissible parameter away from the finite exceptional set gives
+a \(D\)-point on one of these finitely many twists. Faltings applies
+when the tabulated genus is at least two.
+[[https://doi.org/10.1007/BF01388432][Faltings, Endlichkeitssätze für abelsche Varietäten über Zahlkörpern]].
+
+For \(d=6,3\), take \(w\) generating \(D/B\) and let
+\(\sigma\) generate its Galois group. Project \(t+w\) onto the
+faithful character modulo \(\ell\). Its \(d\) coefficients are all
+nonzero, proportional to successive powers of a primitive
+\(d\)-th root in \(\mathbb F_\ell\), and sum to zero modulo \(\ell\).
+The class branches at exactly the \(d\) conjugates of \(-w\).
+It comes from a torus point over \(B(t)\) by the isogeny connecting
+map: \(H^1(B(t),T)\) is killed by \(d\) since \(D(t)\) splits the
+torus, so its \(\phi\)-kernel vanishes. For \(d\le2\), the residual
+action on the lattice is scalar. Then \(T_B=U^2\) with \(U\) the
+quadratic norm-one torus for \(D/B\), or \(\mathbb G_m\) when split.
+Integral changes of basis exhibit \(\phi\) as \(([\ell],1)\).
+Over the target curve \(U\times\{1\}\) its pullback is
+\([\ell]:U\to U\), a connected map of rational curves. Infinitely
+many \(B\)-points of \(U\) give distinct \(\ell\)-power targets.
+A nonconstant parametrization can also have geometrically split
+pullback, for example one obtained by composing with \(\phi\).
+
+* Genuine units on curves and the relative unit search
+:PROPERTIES:
+:ID: org:01a2304d-bc4c-7039-b7b2-9e1b2bf13ec3
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+There is a stronger finiteness statement for genuine \(S\)-units.
+Over \(L\), or any \(B\) with \(E_3\not\subset B\), each proper
+geometrically integral curve in \(T_B\) contains only finitely many
+points whose split coordinates are \(S\)-units. This includes curves
+on which the generic Kummer class is constant. On the normalization,
+a boundary point has a nonzero vector of orders of the two split
+coordinates. Each nonidentity element of the residual rotation group
+of order \(d=3\) or 6 fixes no nonzero vector. The closed boundary
+points over \(D\) therefore have free orbits, giving at least three
+geometric boundary points. At least one exists since a projective
+curve admits no nonconstant regular functions. Siegel's theorem on
+integral points applies after enlarging \(S\) for the finite model
+and normalization. [[https://math.berkeley.edu/~vojta/cime/cime.pdf#page=59][Vojta, statement of Siegel's theorem]].
+
+In the mirror the global torus units have rank 16. The powers of any
+one nonidentity unit are Zariski dense in the surface. The connected
+component of their closure is a positive-dimensional \(L\)-subtorus,
+and the order-three rotation makes the rational lattice irreducible.
+Thus finitely many curves cannot contain all genuine units.
+
+Over \(E_3\) the quadratic norm-one unit group
+\(P=\ker(N_{E/E_3}:\mathcal O_E^\times\to\mathcal O_{E_3}^\times)\)
+has rank \(53-29=24\). The norm contains squares of base units.
+This gives an integral version of the genus-zero family on this seed.
+More directly, with \(q\) generating \(\operatorname{Gal}(E/E_2)\),
+every \(v\in P\) gives a genuine unit \(v/q(v)\) on the original
+torus. Its two norms telescope or follow from \(v\in P\).
+The image contains \(T_{\rm u}^3\) because
+\((1-q)(1-q^{-1})=3\) on \(T_{\rm u}\). Hence these projections
+generate *all* its classes modulo the degree-seven isogeny. It
+suffices to find relative quadratic units and evaluate their projected
+local coordinates. Extending the field merely to take seventh powers
+would give the trivial class. [[file:report--mirror-cubic-conductor.org][Integral unit rank and local test]].
+
+* Which prime isogenies descend in the two papers?
+:PROPERTIES:
+:ID: org:01a2304d-bc4c-7039-b7b2-9e1a26c6fc18
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+On the stabilization paper's [[file:../../papers/cubic-stabilization-irrationality/verification/slice-cover-certificate.json][type I₃ character lattice]], the rotation
+\(R\) and reflection \(J\) satisfy \(JRJ=R^{-1}\).
+A cyclic vector for \(R\) is the first coordinate vector, hence its
+integral centralizer is \(\mathbb Z[R]=\mathbb Z[\zeta_3]\).
+On the cyclic torus the generator \(s\) satisfies \(s^2-s+1=0\),
+with \(R=s^2\) under the rotation identification. For every split prime
+the two norm-\(\ell\) factors give conjugate kernels. Only the cyclic
+torus defines them individually over its base. The reflection swaps
+the lines in the stabilization lattice, leaving endomorphism ring
+\(\mathbb Z\). Inert primes have irreducible rotation modulo \(\ell\).
+
+At three the rotation has a single invariant line. For the recorded
+matrices \(R=\left(\begin{smallmatrix}0&1\\-1&-1\end{smallmatrix}\right)\)
+and \(J=\left(\begin{smallmatrix}-1&0\\1&1\end{smallmatrix}\right)\),
+it is spanned by \((1,1)\) modulo three and the character quotient
+is trivial. The corresponding subgroup is \(\mu_3\). Its quotient
+torus has character lattice \((R-R^{-1})\Lambda\), the index-three
+inverse image of this line. Since \(R-R^{-1}\) anticommutes with
+\(J\), this quotient is the sign twist. It cannot be isomorphic
+to the source: a degree-three endomorphism would contradict the
+scalar endomorphism ring. Over the cyclic base the same map is
+a degree-three self-isogeny.
+
+At seven the original and mirror kernels are Cartier dual in two
+dimensions. For any split \(\ell\ge13\) this fails on the same seed.
+Write \(\chi_\ell\) for the faithful order-six character selecting
+one factor and \(\epsilon_\ell\) for the cyclotomic character.
+The kernel field cut out by \(\epsilon_\ell/\chi_\ell\) has exact
+degree \(\ell-1\) over \(L\). Indeed an \(\ell\)-adic place of \(E\)
+unramified over \(\mathbb Q_\ell\) gives the full cyclotomic inertia
+image and trivial \(\chi_\ell\) there. The [[file:fricke_seed_torus_conductor.json][mirror discriminant]]
+and [[file:fricke_seed_maximal_order.json][original discriminant]] leave only 349 to check among these primes.
+There is an absolutely unramified place over its Tate line in each
+sextic. [[file:report--relative-ray-and-fixed-support.org][Original places]]; [[file:report--mirror-kummer-search.org][mirror places]].
+
+In fact the least torus dimension for *containing the Cartier dual*
+is \(\varphi(\ell-1)\). Its character group must be a quotient of
+the integral character lattice modulo \(\ell\) with character
+\(\epsilon_\ell/\chi_\ell\). Choose an element acting by a primitive
+residue scalar of order \(m=\ell-1\). Its integral action has finite
+order. Some cyclotomic factor of its characteristic polynomial reduces
+to zero at that scalar, hence has index \(m\ell^a\) and degree at least
+\(\varphi(m)\). Conversely the rank-\(\varphi(m)\) lattice
+\(\mathbb Z[\zeta_m]\) with action through the lifted character
+and reduction at \(\zeta_m\mapsto\) a primitive residue scalar
+realizes the quotient. This constructs a subgroup and a quotient
+isogeny; a self-isogeny of that higher-dimensional torus would be
+an additional assertion. Already at 13 the minimum dimension is four.
+The shared Eisenstein rotation therefore extends to all split primes,
+while the two-dimensional mirror pair is special to seven.

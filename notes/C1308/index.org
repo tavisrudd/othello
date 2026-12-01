@@ -34,6 +34,9 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
 
 - The [[file:report--rational-pair-97.org][cycle constructions]] prove independence. The [[file:report--unconditional-selmer-basis.org][basis theorem]] uses
   seven-adic descent and a certified octic Hecke value to prove spanning.
+  The [[file:report--guere-and-reciprocal-partners.org][reciprocal source cubics]] are geometrically nonbirational with
+  isomorphic rational Chow motives over their common marking field.
+  Guéré's comparison leaves the polarized first-stabilization question open.
 - At 29 a [[file:report--order-two-at-29.org][nonzero Fano class]] contradicts central nonvanishing over a
   biquadratic field. The [[file:report--inertia-and-shimura-cohomology.org][inertia calculation at 349]] identifies the
   Galois constituents in that argument. The [[file:report--central-vanishing-base-change.org][three nonzero twist values]]
@@ -58,7 +61,11 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   Their [[file:report--mirror-pencil-obstruction.org][entire product span]] therefore misses the desired class.
   A [[file:report--torus-isogeny.org][degree-seven isogeny of a rational surface]] realizes this
   descent. Genuine mirror units can all be recovered from
-  [[file:report--torus-unit-trace.org][integral traces in degree 32]]. In the original field the
+  [[file:report--torus-unit-trace.org][integral traces in degree 32]]. The [[file:report--mirror-cubic-conductor.org][mirror unit calculation]] reduces
+  the genuine-unit source to four dimensions over the residue field of
+  order 49. The [[file:report--torus-curves-and-base-change.org][genus bound for rational families]] identifies the cubic
+  base change where relative quadratic units can generate that source.
+  In the original field the
   [[file:report--tate-line-residue.org][Tate residue equation]] cuts
   the old seven-dimensional candidate kernel to five over \(\mathbb F_7\).
   The [[file:report--degree-sixteen-support.org][degree-16 test]] decides the outside-prime valuation condition

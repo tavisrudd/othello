@@ -1,0 +1,246 @@
+#+title: What Guéré's blowup comparison can distinguish on reciprocal cubic partners
+#+date: 2026-11-30
+
+* The reciprocal test pair
+:PROPERTIES:
+:ID: org:01a2304d-bc59-7595-81e8-613772a29a4a
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+The two cubics supplying the independent projected Fano classes on
+176c2 have isomorphic rational Chow motives already over their common
+marking field \(k=\mathbb Q(\sqrt{-11})\). Their principally polarized
+intermediate Jacobians distinguish their complex birational classes. Whether their products with \(\mathbb P^1\) are
+birational remains open in this argument. That is a concrete test
+which an integral polarized conservation theorem would decide.
+The construction comes from the reciprocal icosahedral pencil, a
+different pencil from [[file:../C1304/index.org][C1304's parameter-recovery theorem]].
+
+Indeed, take \(u=7\), \(z=-11\), \(w=-729/11\). The two marked source
+cubics can be taken over \(\mathbb Q(\sqrt{-11})\) by choosing
+\(s=\sqrt{-11}\) and \(s'=27/s\). Their Jacobians are each
+geometrically isogenous to \(E^5\) for \(E=176\mathrm{c}2\) over
+\(\mathbb Q\). Its \(j=-199794688/1331\) is nonintegral, so
+\(\operatorname{End}_{\mathbb C}(E)=\mathbb Z\). An isomorphism
+of cubics would identify their Fano surfaces. The two sets of five
+maps from their Albanese varieties to \(E\) would become two bases
+of the same five-dimensional rational Hom space. Alternating the
+five maps changes the projected Fano class by the determinant of
+this basis change. Translations vanish modulo algebraic equivalence,
+and each marking half-trace restricts to its original projected
+geometric class. Thus the classes on \(E^5\) would be proportional
+in the geometric Griffiths group, contradicting their independence.
+This argument uses the named fibre's verified geometric independence.
+It also applies at the density-one set of good positive integral
+reciprocal parameters with independent classes, omitting the finitely
+many CM parameters. [[file:report--marking-and-detector.org][Marking and determinant calculation]];
+[[file:report--rational-pair-review.org][two-class certificate and density statement]].
+
+Cubic Torelli now distinguishes the principal polarizations. Moreover,
+the indecomposable non-Jacobian principally polarized factor of the
+intermediate Jacobian is a birational invariant of a threefold here:
+curve blowups add Jacobian factors and point blowups add none.
+For a smooth cubic this factor is its whole intermediate Jacobian.
+This proves nonbirationality before stabilization. For the motive,
+a smooth complex cubic threefold is Fano with representable rational
+zero-cycles; its Picard and Albanese motives vanish and \(b_2=b_4=1\).
+Its rational Chow motive is the four common Tate summands plus
+\(h^1(J)\otimes\mathbb L\), up to isogeny. This proves the claimed
+complex motivic isomorphism and gives the same geometric motivic
+consequence for cubics covered by the existing rational Hodge
+conservation theorem. [[https://annals.math.princeton.edu/1972/95-2/p06][Clemens and Griffiths]];
+[[https://arxiv.org/html/0806.0173#S5][Gorchinskiy and Guletskiĭ, Theorem 8]].
+
+The stronger field statement uses the explicit markings. Write \(S\) for
+the Fano surface of either source and \(I\subset S\times X\) for the
+universal line. The five oriented edge maps \(S\to E\), composed with
+the indicated isogeny or reciprocal isomorphism, are defined over \(k\).
+One may base them at the marked line. Their induced Albanese map is
+an isogeny, so their pullbacks span \(H^1(S)\). Let \(a\) be the
+Plücker ample class on \(S\), and \(h\) the hyperplane class on \(X\).
+Use the elliptic degree-one projectors and
+\[
+ \pi_3^X=\Delta_X-\tfrac13\sum_{i=0}^{3}h^{3-i}\times h^i .
+\]
+The four complementary projectors are orthogonal and split off the
+Tate summands over \(k\), since \(\int_X h^3=3\). The five graph
+pullbacks, multiplication by \(a\), and \(I_*\) give a correspondence
+over \(k\) from \(h^1(E)^{\oplus5}\otimes\mathbb L\) to
+\((X,\pi_3^X)\). It is an isomorphism on rational realization:
+ample cup identifies \(H^1(S)\) and \(H^3(S)\) up to Tate twist,
+and \(I_*:H^3(S)\to H^3(X)\) is dual to the classical
+Abel–Jacobi isomorphism \(H^3(X)\to H^1(S)(-1)\).
+
+Over \(\bar k\) the middle motive is a twisted Picard motive by
+Gorchinskiy–Guletskiĭ, with the numerical divisor and curve duals
+chosen as \(h\) and \(h^2/3\). Morphisms between Picard motives of
+abelian varieties with rational coefficients are homomorphisms up to
+isogeny, contravariantly. Thus our particular correspondence with
+invertible realization has a Chow inverse over \(\bar k\). Spread the
+inverse and the identities it satisfies to a finite extension of
+\(k\). Its normalized transfer is a two-sided inverse over \(k\)
+because the forward map is defined there. Consequently both cubic
+motives over \(k\) are
+\[
+ \mathbf 1\oplus\mathbb L\oplus
+ (h^1(E)^{\oplus5}\otimes\mathbb L)\oplus\mathbb L^2\oplus\mathbb L^3 .
+\]
+The same proof works for good reciprocal fibres where the five maps
+on each side are defined over the common marking field and give the
+two Albanese isogenies. The rational half-traces on \(E^5\) alone
+would not descend the cubic varieties or this motive comparison to
+\(\mathbb Q\). [[file:../C1307/report--elliptic-factor.org][Marked maps and rational isogeny]];
+[[file:report--rational-pair-97.org][the two sets of five maps]]; [[https://arxiv.org/html/0806.0173#S5][middle-motive decomposition]].
+
+* What Proposition 18 actually compares
+:PROPERTIES:
+:ID: org:01a2304d-bc59-7595-81e8-6136bb403efe
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+Guéré works with smooth complex projective varieties. His \(K\) is a
+coefficient field. The minus sign denotes the entire odd part of
+the transcendental lattice modulo torsion. Since rational Hodge
+classes have even degree, \(T^-_{Y,\mathbb Q}=H^{\rm odd}(Y,\mathbb Q)\).
+For the blowup of \(Y\) in a smooth center \(Z\) of codimension \(r\),
+Proposition 18 assumes that *both full parity spaces* are supported
+in the middle degree of their respective varieties. For that parity
+the initial comparison is the identity on the ambient block and
+preserves the combined exceptional block. For \(r=2\) it is
+\(i\,\mathrm{id}\) on the single exceptional block. The scalar leaves
+the conjugated algebra unchanged; it does not give a multiplication
+by \(i\) on an integral Betti lattice.
+Corollary 19 identifies the ambient coefficient algebra in the
+classical decomposition. At \(r>2\) conjugation by \(\Phi\) remains
+on the exceptional copies. The hat on the center algebra denotes its
+blowup coefficient base change. Proposition 24 and the integral
+fourfold application use *even* parity with no degree-two
+transcendental classes. [[https://arxiv.org/html/2610.40811v1#S2][Guéré, §§2–3, Propositions 18 and 24, Corollary 19]].
+
+One useful positive control is a cubic threefold blown up along a
+smooth curve. Odd cohomology is middle on both, including a curve
+of positive genus. Here the quantum coefficient-algebra blocks agree
+with the two classical summands. The classical integral splitting is
+\(\pi^*H^3(X,\mathbb Z)\oplus j_*p^*H^1(C,\mathbb Z)(-1)\), with
+orthogonal summands and the exceptional intersection sign. This is
+a threefold blowup step. On any fourfold or surface, concentration
+of odd cohomology in middle degree forces it to vanish. On
+\(X\times\mathbb P^1\) there are nonzero copies in degrees 3 and 5;
+on an irregular surface center there are nonzero groups in 1 and 3.
+
+A first-stabilized check with a genuinely irregular center is possible.
+Take a smooth positive-genus curve \(C\subset X\), for instance a smooth
+plane section. The blowup along \(C\times\mathbb P^1\) is exactly
+\((\mathrm{Bl}_C X)\times\mathbb P^1\) by flat base change. Apply the
+threefold comparison first. At the small product locus the product
+formula tensors this identification with the \(\mathbb P^1\) quantum
+factor. Wherever the relevant ambient and center primary factors are
+separated and the cubic packet is retained, the sum over its two
+fiber branches is the classical ambient odd subspace
+\(H^3(X)\otimes H^*(\mathbb P^1)\) in the product coordinates:
+the curve's primary factors have zero selected odd contribution.
+The two branch idempotents sum to the identity on the fiber factor.
+Classically the ambient lattice is the integral direct summand
+\(\pi^*H^3(X,\mathbb Z)\otimes H^*(\mathbb P^1,\mathbb Z)\);
+restricting the degree-three part to a fiber recovers its cubic
+polarization. This is a comparison on a product blowup with a known
+projection and on the indicated quantum locus. The first untested
+case is a fourfold blowup which does not preserve that product
+description, or continuation in mixed bulk directions.
+
+The proof of Proposition 18 explains why simply selecting a subspace
+does not repair the mismatch. The off-diagonal equations use
+restriction and Gysin vanishing, and positive-degree algebraic cup
+operations must annihilate the relevant terms of the normal-bundle
+and Fourier-transform formulas. On an irregular surface ample cup
+product sends \(H^1\) isomorphically onto \(H^3\). In our
+[[file:../../papers/cubic-stabilization-m1/sections/06-hodge-conservation.tex][existing comparison]]
+the center's *selected representation* vanishes only after selecting
+whole primary factors by their even data. The center's odd
+cohomology and the maps that could mix it with an ambient lattice
+may still be nonzero. A codimension-three curve center additionally
+contributes two differently twisted exceptional copies.
+
+There is an obstruction even at the product endpoint. With
+\(h\star h=q\) on \(\mathbb P^1\), the separated projectors are
+\((1\pm h/\sqrt q)/2\). Changing the square root interchanges them.
+On odd cohomology these lines in the two-dimensional multiplicity
+space mix degrees 3 and 5. Their sum recovers the full odd space.
+A branch therefore cannot simply be intersected with a constant
+integral Betti lattice to recover \(H^3(X,\mathbb Z)\) with its
+principal polarization. Our regular \(z\)-lattice is a lattice over
+a formal coefficient ring. Its integrality at \(z=0\) controls the
+residue calculation.
+
+Outside the scalar case the change of frame can depend on the
+Novikov and bulk variables. Conjugacy of formal families only
+transports a projector to another formal projector. For instance,
+conjugating \(\mathrm{diag}(0,1)\) by \(1+tE_{12}\) adds the coefficient
+\(E_{12}\) in degree one. Extracting coefficients before or after
+such a change can give different constant algebras. This illustrates
+the extra proof obligation for a selected-block analogue; it is
+independent of Guéré's constant-scalar codimension-two conclusion.
+His Lemmas 16–17 explain the role of block preservation and scalar
+initial data under Birkhoff factorization.
+[[https://arxiv.org/html/2610.40811v1#S2][Guéré, Proposition 15 through Corollary 19]].
+
+* Three extensions and what would prove them
+:PROPERTIES:
+:ID: org:01a2304d-bc59-7595-81e8-6135fc90a5b6
+:ADDED: [2026-11-30 Mon 23:32]
+:END:
+
+1. *Integral polarized conservation.* Seek a branch-independent
+   selected sum or filtration with a canonical saturated integral
+   subquotient, its alternating pairing, and an endpoint recovering a
+   single polarized \(H^3(X)\). Prove comparison and independence
+   through weak factorization, in particular for irregular surface
+   centers and codimension-three curve centers. Rational semisimple
+   cancellation of two equal representations supplies neither a
+   unimodular isometry nor integral cancellation. The first local
+   test is the off-diagonal comparison on the odd multiplicity space
+   for an irregular center. A positive result for the endpoints
+   would distinguish the named first stabilizations by Torelli.
+
+2. *Ground-field rational motives.* A complex Hodge isomorphism of
+   the middle cohomologies yields a geometric isogeny of intermediate
+   Jacobians. For abelian varieties over a number field it is defined
+   over a finite extension. The explicit reciprocal elliptic isogeny
+   and marking correspondences already act over their recorded fields
+   and produce rational cycles by half-trace. An arbitrary geometric
+   isogeny has no such descent data. One sufficient route for cubic
+   endpoints is an invertible ground-field Galois-equivariant map
+   on their rational Tate modules, Faltings's isogeny theorem, and
+   incidence correspondences over that field identifying the middle
+   motives. A direct Chow correspondence over the ground field with
+   inverse on the middle projectors is another route. The full
+   classical blowup motive does split over the field of the blowup.
+   Its exceptional summands do not automatically identify the
+   quantum-selected projector. Conjugate center or curve-class
+   orbits and the arithmetic Tate twists must be accounted for.
+   [[file:../../papers/cubic-stabilization-m1/sections/11-arithmetic-partners.tex][Existing arithmetic conclusion]].
+
+3. *Projected Fano Abel–Jacobi classes.* The distinguished object
+   is a homologically trivial cycle and its extension class in a
+   symmetric-fifth realization. Pure cohomology alone cannot record
+   the extension. The known reciprocal correspondence and parameter
+   involution already give \(TB=A,\ TA=3^5B\) on the family, with the
+   same identities after Abel–Jacobi. At \(u=7\) the two
+   seven-adic classes in the common target are independent. Their
+   equality under that target identification is ruled out. These
+   data do not assert independence of the two complex Abel–Jacobi
+   values at that named point. A new conservation statement for
+   stabilized birational maps would need a correspondence carrying
+   the marked Fano cycle (or its regulator line, with its sign and
+   scalar convention) and functorial control of the extensions under
+   blowups. An intrinsic proof about a Fano cycle line, or an
+   integral polarized endpoint theorem followed by Torelli and
+   functoriality of the Fano surface, would have implications beyond
+   equality of the underlying motives.
+   [[file:report--fricke-cycle-pair.org][Reciprocal correspondence and Abel–Jacobi identities]].
+
+The primary remaining arithmetic computation is the
+[[file:report--mirror-cubic-conductor.org][projected mirror unit image at seven]]. The blowup comparison gives no
+new upper or lower bound on the Selmer rank. The Guéré source audited
+here is arXiv:2610.40811v1, PDF pages 8–12 for the comparison, SHA-256
+=aa2c1d072cbe9a6fbdf5718e4dcdd877cb314c23e6b396c58909d0281df7e541=.
