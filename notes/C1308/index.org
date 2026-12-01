@@ -65,7 +65,10 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   descent. Genuine mirror units can all be recovered from
   [[file:report--torus-unit-trace.org][integral traces in degree 32]]. The [[file:report--mirror-cubic-conductor.org][mirror unit calculation]] reduces
   the genuine-unit source to four dimensions over the residue field of
-  order 49. The [[file:report--torus-curves-and-base-change.org][genus bound for rational families]] identifies the cubic
+  order 49. For the [[file:report--mirror-unit-equation.org][two marked torsion units]], the valuations above 349
+  confine potential detecting exponents to a triangle boundary. The
+  first possible boundary is excluded for sixteen rational scalars.
+  The [[file:report--torus-curves-and-base-change.org][genus bound for rational families]] identifies the cubic
   base change where relative quadratic units can generate that source.
   In the original field the
   [[file:report--tate-line-residue.org][Tate residue equation]] cuts

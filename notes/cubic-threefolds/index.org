@@ -21,6 +21,11 @@ geometry accounts for every class in a seven-adic Selmer group.
   Griffiths group. Their images form an integral basis of the Selmer
   group for the symmetric fifth at seven. The [[file:../C1308/report--unconditional-selmer-basis.org][basis theorem and certificate]]
   remove the mixed-field GRH hypothesis.
+- *Reciprocal cubics.* The two sources of the 176c2 cycles have isomorphic
+  rational Chow motives over \(\mathbb Q(\sqrt{-11})\). Yet every isogeny
+  between their intermediate Jacobians has degree three times a square.
+  The [[file:../C1308/report--reciprocal-polarizations.org][degree argument]] holds for every smooth non-CM pair on the marked
+  reciprocal pencil. Whether their first stabilizations are birational is open.
 - *Family scope.* The [[file:../C1308/report--rational-pair-review.org][reciprocal-family argument]] gives two independent
   classes for density one of positive integral parameters. The upper
   bound proving spanning applies to the named curve. The [[file:../C1308/report--fricke-cycle-pair.org][Fricke symmetry]]
@@ -39,7 +44,8 @@ geometry accounts for every class in a seven-adic Selmer group.
   [[file:../C1308/report--septic-obstruction-at-349.org][field test]] for nondivisibility of the marked ideal class. The
   [[file:../C1308/report--mirror-cubic-conductor.org][mirror unit calculation]] reduces the genuine-unit search to relative
   quadratic units and three local coordinates over the field of order 49.
-  The class-group contribution remains open.
+  Two [[file:../C1308/report--mirror-unit-equation.org][marked torsion units]] can detect the ideal at 349 only on an
+  explicit boundary of exponent pairs. The class-group contribution remains open.
 - *Division fields.* Infinitely many geometric isogeny classes with the Fano
   pair have [[file:../C1308/report--adelic-inversion.org][independent, full 7- and 47-adic images]]. Auxiliary Frobenius
   conditions at 47 can be imposed while keeping the 7-adic congruence
