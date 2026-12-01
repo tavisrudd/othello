@@ -20,6 +20,8 @@ evaluated. The target residue is open. The missing computational input
 is a basis of global sections and the resulting multiplication and
 divisor reduction on the normalized genus-2,209 curve. The grid,
 cusp expansions and rank-certified trace sections below give tests for that input.
+A [[file:report--modular-miller-sections.org][weight-two reference divisor]] of the same degree turns the input into
+one modular-form basis with a prescribed jet at the rational cusp.
 A nonzero residue in the optimal quotient would establish information
 at 349; the [[file:report--fixed-tate-witness.org][mirror witness]] also needs a local condition at seven.
 
@@ -256,10 +258,12 @@ would enable the outstanding additions. Neither the ambient basis nor
 the run of the two target chains is certified here.
 
 *Mystery ledger.* The one dependence among the 67 trace sections is
-a global identity, certified by full-grid vanishing. Only five of these
-sections have certified pole bound at most \(3F\); the ambient space
-has dimension 4,560. Recovering that space, its cusp conditions and
-the terminal witnesses is the outstanding geometric computation.
+a global identity, certified by full-grid vanishing. The complete
+cusp calculation gives an exact five-dimensional intersection of
+the trace span with \(H^0(3F)\), of dimension 4,560. Translated
+traces increase the explicit subspace to eight. The weight-two
+route requires a 2,211-dimensional basis with evaluations at the
+marked and divisor points to compute the terminal witnesses.
 
 Run from this directory with SageMath 10.9. The first command
 regenerates the authenticated coefficient array if needed.

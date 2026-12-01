@@ -1,0 +1,312 @@
+#+title: A weight-two modular basis problem for the two Heegner residues
+#+date: 2026-12-01
+
+* A degree-4,419 reference divisor from weight two
+:PROPERTIES:
+:ID: org:01a23367-4924-74a3-b325-7705c61998a0
+:ADDED: [2026-12-01 Tue 13:58]
+:END:
+
+The genus-2,209 curve has an explicit rational, deck-invariant reference
+divisor of the degree required by the [[file:report--bounded-miller-at-349.org][bounded Miller chains]]. Its
+2,211-dimensional section space is the space of weight-two forms on
+the actual descended curve vanishing to order 69 at one rational cusp.
+The even and odd dimensions are 1,117 and 1,094. Giving this one basis
+in evaluation coordinates would generate all four ambient spaces used
+by divisor arithmetic. The two marked residues at 349 are still open. The classical reduction
+below shows that 612 evaluable weight-two forms on a genus-517 curve
+would supply this calculation.
+
+Write \(Y\) for the smooth untwisted descent over \(k=\mathbb F_{349}\),
+\(C\) for its reduced divisor of 72 cusps, \(F=t^*(\infty)\), and \(O\)
+for the rational cusp used to pad the Miller leaves. All modular forms
+below use the descent on \(Y\). Its further quadratic twist exchanges
+the arithmetic descent of the odd part. Put \(u=1-2t^2\) and
+\(\eta=dt/u\). Write \(R_+,R_-\) for the ramification divisors above
+\(t=1,-1\). The divisor of \(\eta\) as a section of \(\Omega^1_Y(C)\) is
+\[
+                 F+R_++R_- .
+\]
+Indeed, at either root of \(u\), \(dt/u\) has a simple logarithmic pole,
+including after tame ramification. At infinity its differential order is
+\(e-1\), hence its logarithmic order is \(e=94\). At remaining finite
+points its zeros are exactly the zeros of \(dt\).
+
+The following geometric counts use the ordered 47-line pairs on one
+dyadic sheet. At either finite dyadic cusp and at infinity, inertia
+translates the affine labels and exchanges the two lines. Over the two
+finite elliptic parameters it acts by the order-two elliptic permutation
+on both entries, with an exchange at \(t=1\). That permutation has 24
+transpositions and no fixed lines since \(-1\) is nonsquare modulo 47.
+Elsewhere the dyadic map already absorbs the elliptic ramification.
+The counts sum to ramification degree 8,928, as required by
+Riemann–Hurwitz for \(Y\to\mathbb P^1_t\).
+
+| Parameter | Geometric points of ramification index shown |
+|-----------+---------------------------------------------|
+| each root of \(u\), infinity | 24 of index 94 each |
+| \(1\) | 48 of index one and 1,104 of index two |
+| \(-1\) | 1,128 of index two |
+
+Thus \(\deg R_+=1,104\), \(\deg R_-=1,128\). Take
+\[
+                  H'=F+R_++R_- -69O .
+\]
+The coefficient at \(O\) is 25, so \(H'\) is effective. Its support
+lies above cusps or \(j=1728\). Both the supersingular nodes in
+characteristic 349 and the marked CM points avoid that support.
+Dividing logarithmic differentials by \(\eta\) identifies
+\[
+  H^0(Y,H')\simeq H^0(Y,\Omega^1_Y(C)(-69O))=M_2(Y)(-69O).
+\]
+Here \(M_2\) denotes geometric weight-two forms, identified with
+differentials having at most simple poles at cusps. Riemann–Roch
+gives 2,280 dimensions before the trim. Its 69 conditions are
+independent because \(\deg H'=4,419=2g+1\). All 72 cusps are fixed
+by the deck involution and the unsigned quotient has genus 1,081.
+Even logarithmic differentials therefore have dimension 1,152;
+the remaining 1,128 are odd and have zero cusp residues. In an
+anti-invariant uniformizer at \(O\), the first 69 logarithmic
+coefficients contain 35 even and 34 odd coefficients.
+
+The section ring of a line bundle of degree at least \(2g+1\) on a
+smooth curve is generated in degree one. Thus the dimensions of the
+spaces obtained from products are 2,211, 6,630, 11,049 and 15,468 in
+degrees one through four. This follows by successive application of
+[[https://arxiv.org/abs/math/0105182][Khuri-Makdisi's multiplication lemma]]. The degree, the padding
+point and deck invariance permit the same leaf batches and witness
+degree bound 8,838 as before. The carry representatives and all
+divisor reductions must actually be computed in this new reference
+divisor.
+
+* The original three-fibre space
+:PROPERTIES:
+:ID: org:01a23367-4924-74a3-b325-7704f844b6c1
+:ADDED: [2026-12-01 Tue 13:58]
+:END:
+
+There is a separate exact description of the full original target.
+On the modular curve use the weight-four form
+\[
+                  s=E_4/(4x-1),\qquad x=(1-2t^2)^2 .
+\]
+It satisfies \(s^3=64\Delta/x\) by the midpoint formula
+\(j=64(4x-1)^3/x=E_4^3/\Delta\). At either finite cusp, \(x\)
+has order 188 and \(\Delta\) has order 188. At each point over
+infinity, \(x\) has pole order 376 and \(\Delta\) has zero order
+752. Thus \(\operatorname{div}(s)=4F\). Weight four descends to the
+coarse curve: the only nontrivial effective elliptic stabilizers
+have order two and their lifts act trivially in weight four. On
+the displayed Weierstrass model \(s=-16(1-x)\) in its invariant
+differential trivialization. It follows that \(H^0(4F)=M_4(Y)/s\)
+as a space of functions, and that \(H^0(3F)\) is obtained by
+imposing one reduced fibre on these 6,816 weight-four forms and
+dividing by \(s(t-a)\) for a rational regular parameter \(a\).
+Evaluation at that fibre has rank 2,256 by Riemann–Roch. Five
+rational parameters with fully labelled fibres over the quadratic
+field are 20, 32, 88, 89 and 116. Their elliptic curves are
+supersingular; the parameter fibres on the smooth curve are reduced.
+
+For a second check let \(D\) be the union of the reduced cusp fibres
+and the two reduced fibres over \(t=\pm1\). The logarithmic divisor
+of \(dt/[u(t^2-1)]\) in \(\Omega^1_Y(D)\) is exactly \(3F\).
+Consequently \(H^0(3F)\simeq H^0(\Omega^1_Y(D))\). The 2,280
+weight-two logarithmic differentials supply half this space. The
+quotient is the residue space at the 2,280 noncuspidal points
+in \(D\), by \(H^1(\Omega^1_Y(C))=0\). Both descriptions work in
+characteristic 349.
+
+* Computed sections and remaining arithmetic
+:PROPERTIES:
+:ID: org:01a23367-4923-734a-a2a0-fa242b6ffac1
+:ADDED: [2026-12-01 Tue 13:58]
+:END:
+
+The original 66-dimensional trace span has exact intersection
+dimensions 1, 2, 3, 5, 11, 17, 25, 45, 66 through \(0F,\ldots,8F\).
+Two Tate expansions suffice: one at the multiplicative/affine pair,
+one at an affine/affine pair. Frobenius permutes the 23 nonzero
+affine differences modulo sign transitively. The computation tests
+752 relative coefficients, checks the duplication identities, and
+subtracts the unique global relation. A separate finite-fibre division
+experiment on the same 67 generators found five independent quotients
+after imposing the five rational slices.
+
+Translating the 47-torsion points by the distinguished two-torsion
+point, and taking a normalized difference for its two conjugate
+companions, produces new global functions. For \(B=1-x\) the two
+new abscissa expressions are \(B/X\) and
+\(u(X^2-B)/(X^2+2BX+B)\). The second is the difference of the
+two companion translations divided by \(2\sqrt{-B}\), with a choice
+of ordering. On the split grid Ergodis certifies independent spans
+of dimensions 4, 8 and 18 through \(2F,3F,4F\). In particular the
+evaluations of the three new directions through \(3F\) are linearly
+independent of the five earlier evaluations on the verified grid.
+
+For a source of weight-two forms, forget the dyadic marking and the
+ordering of the two 47-lines. The resulting split-Cartan normalizer
+curve is \(X_0(47^2)/w_{47^2}\), of genus 77 with 24 cusps. Its
+mixed cusp has width 47. At \(O\) the pullback has local degree 16,
+so the trim cuts out the coefficients of orders one through four
+from its cusp forms. A modular-symbol computation modulo 349 gives
+77 independent Fricke-plus expansions at that cusp, 73 new and four
+old. Their coefficient minor has determinant 14. The first four
+jets have rank four. Native reduction gives 73 independent
+combinations satisfying the trim; this kernel need not coincide
+with the 73-dimensional new subspace. The 23 further logarithmic directions on the
+lower curve are accounted for by residue theory.
+
+Keeping the marked two-torsion point gives the intermediate quotient
+\(Z=X_0(2\cdot47^2)/w_{47^2}\), of genus 253. The mixed cusp above
+the width-two cusp of \(X_0(2)\) has width 94 in the marked
+description, hence local degree \(752/94=8\) at \(O\). In the classical
+\(X_0(2\cdot47^2)\) coordinate this cusp is the image of infinity
+under \(W_2\). This involution commutes with \(w_{47^2}\), so its
+translates give the expansions at the required cusp. Pullback
+requires order at least nine. The 253 Fricke-plus cusp forms have
+rank eight on coefficients one through eight, even when restricted
+to the 242 forms new at 47. Thus 245 independent forms pass the
+trim, including 234 in the part new at 47. The earlier 73 lie
+inside this space. All 245 now have expansions through \(q^{299}\).
+The 234 new directions have a unit minor. Eleven corrected oldforms
+from level 94 complete the table; its native pivot minor has
+determinant 310 modulo 349, also checked by independent integer
+arithmetic.
+
+*Mystery ledger.* The apparent abundance of low-pole cancellations
+in the original trace family is resolved: at pole bound three its
+intersection is exhausted by the five original functions. The new
+modular model identifies which normalized functions are needed for
+the Miller calculation. A complete basis with evaluations or an
+equivalent means to impose the marked-point and node divisors is
+still missing. Formal expansions at a lower-level cusp certify
+independence and vanishing, whereas the two target residues require
+those further evaluations.
+
+The [[file:../../../ergodis-private/analysis/miller-grid/modular-sections.md][private arithmetic replay]] records the native kernels, witness
+minors and input hashes. The defining covers and marked cusp are in
+the [[file:report--marked-hecke-and-miller.org][quotient construction]] and the [[file:report--bounded-miller-at-349.org][bounded Miller report]].
+
+* Eight classical coefficient spaces for the full calculation
+:PROPERTIES:
+:ID: org:01a23372-5a43-7039-9221-0eb9b1ca9766
+:ADDED: [2026-12-01 Tue 14:11]
+:END:
+
+There is an exact reduction of the full reference space to classical
+modular forms of level 4,418 and weights at most ten. The largest
+coefficient space needed has dimension 1,008. This identifies the
+inputs for a finite computation. Their full evaluation tables and
+the two marked residues have yet to be computed.
+
+Let \\(M=X_0(2\\cdot47^2)\\) and let \\(w=w_{47^2}\\). A cyclic
+isogeny chain of degree \\(47^2\\) specifies two distinct ordered
+47-lines on its midpoint elliptic curve. Conversely, two distinct
+lines give such a chain by composing the incoming dual with the
+outgoing isogeny. Transport the marked two-torsion point along the
+chain. The resulting midpoint map \\(M\\to X_0(2)=\\mathbb P^1_x\\)
+has degree 2,256. Fricke reverses the two lines and preserves \\(x\\).
+
+Over the untwisted prime-field model form the compositum
+\\[
+ k(W)=k(M)(u,t,y),\\qquad
+ u^2=x,\\quad t^2=(1-u)/2,\\quad y^2=u(t-1).
+\\]
+The 47-line cover has geometric monodromy
+\\(\\operatorname{PSL}_2(\\mathbb F_{47})\\), by the surjection of
+\\(\\Gamma_0(2)\\) onto \\(\\operatorname{SL}_2(\\mathbb F_{47})\\).
+The normal closure of the dyadic tower is a two-group extension.
+Geometric disjointness follows from simplicity, so the eight
+monomials \\(b_{abc}=u^a t^b y^c\\), for binary exponents, are a
+basis over \\(k(M)\\). The function field of \\(Y\\) is the fixed
+field of the simultaneous action of \\(w\\) and \\(y\\mapsto-y\\).
+Indeed \\(y(z_1-z_2)\\) gives the generator in the
+[[file:report--marked-hecke-and-miller.org][endpoint presentation]].
+In the expansion of a function on \\(Y\\), the coefficient of
+\\(b_{abc}\\) has Fricke sign \\((-1)^c\\).
+
+First compute \\(L(3F)\\). For \\(g\\) in that space the coefficient
+of \\(b_{abc}\\) is
+\\[
+        c_{abc}=\\tfrac18\\operatorname{Tr}_{W/M}(g/b_{abc}).
+\\]
+This trace extraction follows by successively tracing down the three
+quadratic extensions. Write \\(C_0,C_\\infty\\) for the reduced cusp
+fibres of the midpoint map and \\(E\\) for its reduced fibre at
+\\(x=1\\). Their geometric degrees are 48, 48 and 1,128.
+The coefficient has allowable pole divisor
+\\(k_0 C_0+k_1 E+k_\\infty C_\\infty\\), where
+\\[
+ k_0=\\left\\lfloor47(2a+c)/4\\right\\rfloor,\\quad
+ k_1=\\max(b,c),\\quad
+ k_\\infty=\\left\\lfloor47(6-4a-2b-3c)/8\\right\\rfloor .
+\\]
+At \\(x=0\\), measured in units of the order of \\(x\\), the orders of
+\\(u,t,y\\) are \\(1/2,0,1/4\\). At infinity their pole orders in
+units of the pole order of \\(x\\) are \\(1/2,1/4,3/8\\). At \\(x=1\\)
+either \\(t\\) or \\(y\\) can have a simple zero in the quadratic local
+parameter. The ramification indices of the midpoint map at the three
+fibres are 47, 2, 47. These observations give the bounds, including
+required zeros when \\(k_\\infty<0\\).
+
+All eight coefficient spaces can be computed using holomorphic forms
+and cusp conditions. On \\(M\\) the weight-four forms \\(s\\) and \\(xs\\)
+above have divisors \\(47 C_\\infty\\) and \\(47 C_0\\). The weight-two
+form \\(B=dx/x\\), viewed as a logarithmic differential, has divisor
+\\(E\\). For \\(m_i=\\lceil k_i/47\\rceil\\) at the two cusps, multiply
+each coefficient by \\((xs)^{m_0}s^{m_\\infty}B^{k_1}\\). The resulting
+form must vanish to orders \\(47m_i-k_i\\) at those cusps. Apply the
+Fricke sign to the quotient by this specified form; this description
+is independent of a choice of slash-operator normalization.
+
+There is a smaller common input. The ordered curve has no effective
+elliptic stabilizers and has 96 cusps. Its weight-two line bundle
+is the logarithmic canonical bundle, of degree 1,128 on a curve of
+genus 517. This exceeds \(2g+1\), so products of the 612 classical
+weight-two sections span the full spaces of weights four through
+ten. At any one of the five certified rational parameter choices the
+ordered midpoint fibre contains 2,256 distinct points. Restriction
+there is injective for weight two. Thus a single native rank-612
+minor on such a fibre would prove that a collection of evaluable
+weight-two forms spans the common input. The resulting recipes must
+also be evaluated on the cusp jets, elliptic fibres and target
+divisors to perform the later reductions.
+
+| \\(u^at^by^c\\) | Sign | Weight | Cusp orders at zero, infinity | Dimension |
+|----------------+------+--------+-------------------------------+-----------|
+| 1              | +    |      4 | 0, 12                         |       588 |
+| \\(t\\)          | +    |      6 | 0, 24                         |       852 |
+| \\(u\\)          | +    |      8 | 24, 36                        |       564 |
+| \\(ut\\)         | +    |      6 | 24, 0                         |       852 |
+| \\(y\\)          | −    |     10 | 36, 30                        |       984 |
+| \\(ty\\)         | −    |     10 | 36, 42                        |       696 |
+| \\(uy\\)         | −    |      6 | 12, 6                         |     1,008 |
+| \\(uty\\)        | −    |      6 | 12, 18                        |       720 |
+
+To check the dimensions, \\(M\\) has genus 517 and its Fricke quotient
+has genus 253. The 24 fixed points are the elliptic pairs whose
+entries are exchanged by elliptic inertia. For a coefficient divisor
+of degree \\(d\\), its invariant part descends to a divisor of degree
+\\((d-24k_1)/2\\). Both divisors have degree above twice genus minus
+two, so Riemann–Roch gives both sign dimensions.
+
+At each cusp every reconstructed term separately satisfies the pole
+bound. Over \\(x=1\\) it can have at most a simple pole. In the local
+parameter \\(\\lambda^2=x-1\\), its residue must vanish on the branches
+\\(t=0,1,-1\\). Substitution gives three independent conditions per
+ordinary Fricke pair. At each fixed point only an odd coefficient
+can have a \\(1/\\lambda\\) term, leaving two conditions. The certified
+two local matrix ranks give a possible codimension of
+\\(552\\cdot3+24\\cdot2=1,704\\). All conditions together characterize
+\\(L(3F)\\), so its known dimension 4,560 also verifies that these
+ranks are achieved globally in the 6,264-dimensional direct sum.
+
+Finally, multiplying a section of \\(H'\\) by \\(t^2-1\\) gives an
+element of \\(L(3F)\\) vanishing at the two reduced fibres over
+\\(t=1,-1\\), with 69 further jets at \\(O\\) in its \\(3F\\) frame.
+Conversely these conditions suffice after division. Riemann–Roch
+gives full rank \\(1,152+1,128+69=2,349\\) since the resulting divisor
+has degree 4,419. The private replay checks the local equations,
+Fricke counts and both dimension drops. Realizing the coefficient
+spaces on the marked points and the node divisors remains the input
+needed for the arithmetic at 349.
