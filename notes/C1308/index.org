@@ -40,6 +40,9 @@ check is the localized unitary cohomology comparison.
   and [[file:report--selmer-and-central-value.org][curvature bound]] give the exact order over the rationals.
 - The [[file:report--rational-pair-review.org][reciprocal family]] gives independence for density one of positive
   integral parameters. The equality of ranks concerns 176c2.
+- The [[file:report--fricke-cycle-pair.org][Fricke isogeny]] exchanges the classes. Over \(\mathbb Q(\sqrt{94})\)
+  this gives two independent Fano classes on infinitely many geometric
+  isogeny classes and forces even seven-adic Selmer dimension.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two

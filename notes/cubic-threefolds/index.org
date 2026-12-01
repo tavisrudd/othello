@@ -23,7 +23,10 @@ geometry accounts for every class in a seven-adic Selmer group.
   remove the mixed-field GRH hypothesis.
 - *Family scope.* The [[file:../C1308/report--rational-pair-review.org][reciprocal-family argument]] gives two independent
   classes for density one of positive integral parameters. The upper
-  bound proving spanning applies to the named curve.
+  bound proving spanning applies to the named curve. The [[file:../C1308/report--fricke-cycle-pair.org][Fricke symmetry]]
+  explains why the two classes come together. Over \(\mathbb Q(\sqrt{94})\)
+  it forces even seven-adic Selmer dimension and gives rank at least two
+  on infinitely many geometric isogeny classes.
 - *Analytic rank on 176c2.* A [[file:../C1308/report--joint-frobenius-and-period.org][working proof]] gives exact order two
   for the symmetric-fifth L-function at \(s=3\). It uses a nonzero
   Fano class at 29 and the [[file:../C1308/report--inertia-and-shimura-cohomology.org][unitary cohomology comparison at 349]].

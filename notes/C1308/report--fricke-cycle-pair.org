@@ -1,0 +1,218 @@
+#+title: Why a Fano class in the reciprocal pencil has a partner
+#+date: 2026-11-30
+
+* What the symmetry forces
+:PROPERTIES:
+:ID: org:01a22f3a-cc7a-770a-892a-2448e5cb0e4f
+:ADDED: [2026-11-30 Mon 18:31]
+:END:
+
+A degree-three isogeny carries the Fano class of one reciprocal cubic
+to the other. Over the parameter curve it supplies a second independent
+direction as soon as the first class is nonzero. On 176c2 the local
+calculations at 23 and 97 show that both survive specialization. A
+separate seven-adic descent proves that they span. The proposed equality
+with analytic order two has a [[file:report--analytic-rank-referee.org][separate review and verification gate]].
+
+There is a specialization where this symmetry becomes Galois conjugation.
+Over the fixed real quadratic field \(L=\mathbb Q(\sqrt{94})\), infinitely
+many pairwise geometrically non-isogenous elliptic curves in the pencil
+have two explicit \(L\)-rational Fano classes, independent in the geometric
+Griffiths group and in their seven-adic symmetric-fifth Selmer group.
+On these curves that *whole* Selmer group has even dimension. The
+construction gives a lower bound of two.
+
+* The Fricke isogeny and the two cycle classes
+:PROPERTIES:
+:ID: org:01a22f3a-cc7a-770a-892a-244731fb75cf
+:ADDED: [2026-11-30 Mon 18:31]
+:END:
+
+On the good open of the [[file:report--reciprocal-pair.org][reciprocal pencil]] write
+\[
+ z=(5u^2-729)/(u^2-5),\quad v=27/u,\quad w=z(v)=729/z,
+ \qquad k_u=3u/z.
+\]
+Let \(E_u=C_z\), and let \(\phi_z:B_z\to C_z\) be the normalized
+Vélu isogeny of degree three in the [[file:../C1307/report--elliptic-factor.org][explicit quotient model]].
+The coordinate scaling \((x,y)\mapsto(k_u^2x,k_u^3y)\) goes from
+\(C_z\) to \(B_w\). Call its inverse \(i_u:B_w\to C_z\).
+For the half-traced Fano cycle \(D_z\), the two classes are
+\(A_u=(\phi_z^{\times5})_*D_z\) and \(B_u=(i_u^{\times5})_*D_w\).
+Here a subscript \(u\) on a cycle distinguishes it from the root curve \(B_z\).
+
+Define \(\lambda_u=\phi_z i_v^{-1}:E_v\to E_u\). The modular
+involution on \(X_0(3)\) exchanges a cyclic isogeny with its dual.
+Our equations determine its lift, including the sign. A normalized Vélu
+map pulls back the invariant differential with factor one. Hence
+\(\lambda_u\lambda_v\) pulls it back with factor
+\((k_u k_v)^{-1}=3\). In characteristic zero an elliptic endomorphism
+with zero differential is zero. Subtracting multiplication by three gives
+\(\lambda_u\lambda_v=[3]\).
+
+Let \(T\) apply \(u\mapsto v\) to a class then push forward by
+\(\lambda_u^{\times5}\). On the symmetric fifth, multiplication by three
+on the elliptic curve contributes a factor of three on each of the
+five degree-one motives. The same identities hold after applying
+Abel–Jacobi. Thus
+\[
+ TB=A,\qquad TA=3^5B,\qquad (T/9)^2=3.
+\]
+In particular the rational span of a nonzero \(B\) and its partner has
+dimension two: a rational eigenvalue of \(T/9\) would square to three.
+There is another way to see the independence over any coefficient field
+of characteristic different from two and three. The deck involution
+\(u\mapsto-u\) fixes \(A\) and negates \(B\), since it changes the
+sign of \(k_u\). The isogeny exchanges the two eigenspaces. On the
+parameter curve these operations compare sections. At a rational point
+such as \(u=7\), the Fricke partner is the *different* rational point
+\(27/7\). A one-dimensional specialization is possible until a local
+calculation rules it out.
+
+* The Hodge-theoretic source of the first direction
+:PROPERTIES:
+:ID: org:01a22f3a-cc7a-770a-892a-2446b3cac665
+:ADDED: [2026-11-30 Mon 18:31]
+:END:
+
+The Fano surface of lines embeds in the intermediate Jacobian.
+Subtracting its inverse gives the homologically trivial cycle studied
+by [[https://arxiv.org/abs/1109.1456][Collino, Naranjo and Pirola]]. On this marked pencil the five-dimensional
+icosahedral representation \(W\) occurs with an elliptic multiplicity
+space \(H\) of dimension two in \(H^1(J)=W\otimes H\). In degree five,
+alternating the five \(W\) coordinates selects
+\(\det W\otimes\operatorname{Sym}^5 H\) with multiplicity one. Changing the
+basis of the five elliptic maps therefore multiplies the projected cycle
+by a determinant. A second marking of the same source can only rescale it.
+
+[[https://arxiv.org/abs/2611.12276][Fassina's November calculation]] determines the derivative of the Fano
+normal function at Fermat. The [[file:../C1305/report--fifth-symmetric-power.org][calculation on the pencil]] shows its
+projection to this particular summand is nonzero. After pulling back
+to a cover trivializing the markings, half-trace has the same projected
+normal function rationally. The [[file:report--marking-and-detector.org][marking comparison]] gives equality
+modulo algebraic equivalence, whose image in this summand vanishes
+on non-CM elliptic fibres by Hodge level. Equality on this dense locus
+gives equality of rational sections. Isogeny then preserves non-torsion.
+
+This gives a short complex proof for this particular pair. In the group of
+admissible normal functions tensored with the rationals, the Fricke
+identities give independence. After fixing integral multiples, the zero set
+of each nonzero integral combination is proper and algebraic, hence finite
+on the parameter curve, by [[https://arxiv.org/abs/0910.0628][Brosnan and Pearlstein]]. Outside the countable
+union the two complex Abel–Jacobi images are independent modulo torsion.
+The [[file:report--rational-pair-97.org][finite-prime certificate]] answers the additional question of independence
+on a specified rational fibre.
+
+* Real multiplication over one fixed quadratic field
+:PROPERTIES:
+:ID: org:01a22f3a-cc7a-770a-892a-2445bf8e9976
+:ADDED: [2026-11-30 Mon 18:31]
+:END:
+
+Take \(u_0=-11+\sqrt{94}\), a root of \(X^2+22X+27\). Its conjugate
+is \(27/u_0\). For \(E=E_{u_0}\), the map \(\lambda_u:E^\sigma\to E\)
+is defined over \(L\). Thus \(E\) is a degree-three quadratic
+\(\mathbb Q\)-curve, an elliptic curve isogenous to its Galois conjugate.
+On \(\operatorname{Res}_{L/\mathbb Q}E\), the matrix with off-diagonal
+entries \(\lambda_u,\lambda_v\) descends to the rationals and squares to
+three. This exhibits real multiplication on the abelian surface, in the
+setting of [[https://arxiv.org/abs/alg-geom/9208002][Ribet]] and [[https://doi.org/10.1112/S0024611500012570][Quer]].
+
+On \(H^1_f(L,\operatorname{Sym}^{2r+1}V_7(E)(-r))\), let \(T_r\)
+apply conjugation and the induced isogeny. Conjugation permutes the
+local conditions, and isogeny respects them. Functoriality on cohomology
+makes the square the action of \([3]\), namely \(3^{2r+1}\).
+The normalized operator \(3^{-r}T_r\) squares to three. Since three is
+a nonsquare modulo seven, every such Selmer group is a vector space
+over \(\mathbb Q_7(\sqrt3)\), including the zero space. The same conclusion
+holds at coefficient primes where three is a nonsquare in the local field.
+For the symmetric fifth, a single nonzero Fano class now forces its partner.
+
+To see nonvanishing, choose the places with \(\sqrt{94}=-5\bmod23\)
+and \(\sqrt{94}=-2\bmod5\). Both have residue degree one, and \(u_0\)
+reduces to 7 at both. The smooth marked reductions, the traces defining
+the cycles, and the reciprocal scale at 23 therefore give the same
+specialized class as at \(u=7\). The [[file:report--rational-pair-97.org][known graph row]] sends \(B\)
+to a point of order seven with nonzero mod-seven logarithm. At 5 the
+elliptic trace is \(-3\), and \(\det(1-F_5\mid\operatorname{Sym}^5 T_7(-2))\)
+is one modulo seven. Thus the integral cohomology injects into rational
+cohomology, and \(B\) survives there. At the coefficient prime
+there is a short uniform good-reduction check. Seven is inert in \(L\).
+Every \(u\) in the norm-27 family is a unit there with residual norm
+six. The only possible poles of \(z\), or zeros of \(z(z+27)\), require
+\(u^2=5,3,6\) respectively modulo seven. All three values are nonsquares
+in \(\mathbb F_7\), so Frobenius would send \(u\) to \(-u\) and its norm
+would be \(-u^2\), which is never six for those three values. Also
+\(z=5\) would require \(25=729\bmod7\). The quotient discriminant is
+\(1296^3(z-5)^6(z+27)^2z^3\), so it is a unit. The good-reduction
+Abel–Jacobi theorem puts both cycles in the finite local condition at
+seven. At other finite places the [[file:report--selmer-and-central-value.org][local duality and weight argument]]
+applies over the completions of \(L\). Hence \(A,B\) are independent
+Selmer classes. The ordinary Frobenius fields at 5 and
+23 are \(\mathbb Q(\sqrt{-11})\) and \(\mathbb Q(\sqrt{-83})\), which excludes
+CM. The same Hodge-level argument as on 176c2 gives geometric Griffiths
+independence.
+
+Keep \(L\) fixed and set
+\[
+ u(t)=u_0\frac{1+t\sqrt{94}}{1-t\sqrt{94}},\qquad t\in115\mathbb Z.
+\]
+Every such \(u\) has norm 27 and the same two reductions. All parameters
+on the smooth open give the two independent classes. To separate geometric
+isogeny classes, use \(j(C_z)=(z+27)(z+243)^3/z^3\). It has a pole at
+\(u=27/\sqrt5\), which gives a finite \(t\)-value over \(L(\sqrt5)\) by
+inverting the displayed linear fractional function. Choose a rational
+prime split completely in this biquadratic field, away from bad reduction
+of this parametrization and the poles of the finitely many earlier
+elliptic invariants. At a chosen place reduce this \(t\)-value and impose
+that congruence together with \(t=0\bmod115\). Chinese remaindering
+gives a smooth specialization with negative valuation of \(j\) there.
+The earlier curves have integral \(j\) there. Potential good reduction
+is invariant under geometric isogeny, so this produces another class
+at each step.
+
+* Verification and remaining questions
+:PROPERTIES:
+:ID: org:01a22f3a-cc7a-770a-892a-24443c808935
+:ADDED: [2026-11-30 Mon 18:31]
+:END:
+
+The proof above computes the sign from invariant differentials. As an
+independent check on the named quadratic example, [[file:fricke_cycle_pair.py][the Sage script]]
+compares the composed rational map with tripling, including its
+differential. It checks the two residue curves, the order of the
+previously certified graph point, and the twisted symmetric-fifth
+determinant by a six-dimensional matrix. It also checks all eight norm-27
+residues at the inert prime seven. The [[file:fricke_cycle_pair.json][output]] uses the
+[[file:rational_pair_97.json][existing graph certificate]] as input. Its derivation is in the linked
+two-prime report. The [[file:fricke_cycle_pair.sha256][hash manifest]] covers the script (3,835 bytes),
+output (454 bytes), and graph input (4,483 bytes). From =notes/C1308=
+with SageMath 10.9, replay using
+
+#+begin_src sh
+sage -python fricke_cycle_pair.py | cmp - fricke_cycle_pair.json
+sha256sum -c fricke_cycle_pair.sha256
+#+end_src
+
+Real multiplication also gives a concrete regulator test on the
+quadratic family. Suppose a symmetric cycle-height pairing is invariant
+under conjugation and satisfies the projection formula on the projected
+summand. For \(f=\lambda_u^{\times5}\), pushforward is invertible on that
+summand over the rationals. As \(f_*f^*=3^5\), also \(f^*f_*=3^5\).
+It follows that \(U=T/9\) scales the pairing by three. In the basis
+\((B,UB)=(B,A/9)\) the height matrix and its determinant must be
+\[
+ \begin{pmatrix}h&b\\b&3h\end{pmatrix},\qquad 3h^2-b^2.
+\]
+This identifies two heights to evaluate and a consistency check for a
+future computation. Neither nondegeneracy nor a leading-term formula
+follows from the shape. The identity concerns the conjugate quadratic
+fibres.
+
+The pair is the smallest nonzero orbit allowed by the isogeny. The
+seven-adic upper bound on 176c2 comes from its arithmetic. The analytic
+rank on the quadratic family and an upper bound there remain open.
+The Beilinson–Bloch–Kato rank conjecture predicts the geometric and
+analytic counts should agree when the cycles exhaust the Selmer group.
+On 176c2 a rank-two *leading-term* comparison would additionally require
+a height regulator of these generators and the period and local factors.

@@ -1,0 +1,27 @@
+{
+  "conjugate_composition": 3,
+  "det_one_minus_frob5_mod_7": 1,
+  "field_radicand": 94,
+  "good_residues_above_7": 8,
+  "local_comparisons": [
+    {
+      "elliptic_trace": -3,
+      "prime": 5,
+      "u": 2,
+      "z": 4
+    },
+    {
+      "elliptic_trace": 3,
+      "prime": 23,
+      "u": 7,
+      "z": 12
+    }
+  ],
+  "normalized_square_on_symmetric_fifth": 3,
+  "order_of_B_graph_at_23": 7,
+  "u_minimal_polynomial": [
+    27,
+    22,
+    1
+  ]
+}
