@@ -37,6 +37,7 @@ completion line from each =c set ID done --note RESULT=.
 
 Use =c --lane cubic-threefolds next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
+- [[file:../2026-08-15-cubic-threefolds-discovery-track.md][Incidental discoveries and subsequent dispositions]]
 - Legacy lane handoff and context: [[file:../handoffs/2026-08-15-cubic-threefolds.md][2026-08-15-cubic-threefolds.md]]
 - Frozen legacy queue and archive: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]], [[file:../2026-07-07-codex-task-queue-archive.md][2026-07-07-codex-task-queue-archive.md]]
 

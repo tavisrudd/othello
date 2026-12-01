@@ -82,58 +82,37 @@ curve and is Fricke invariant.
 |            43 |               115 |                       95 |                at most 1,739 |
 |            45 |               119 |                       96 |                        1,740 |
 
-*Weight four.* The degree of \(L\) is 1,128. Riemann–Roch gives
-\(\dim M_4=1740\) and surjectivity onto all 96 cusp values. The
-cuspidal kernel \(S_4=H^0(L^2(-C))\) has dimension 1,644. Native
-Fourier rank at cutoff 17 is at least 1,721 (minor determinant
-279 modulo 349), and native rank on the cusps is exactly 77.
-Subtracting gives \(S_4\subset V_{17}^2\). All 48 Fricke-even
-boundary values are in its restriction image. To check this, the
-19 independent linear obstructions are applied to all symmetrized
-cusp coordinates and give zero. Thus \(M_4^+\subset V_{17}^2\).
-The remaining 19 directions in weight four are Fricke odd.
+Two rank certificates and a pencil prove sufficiency for the eight
+coefficient spaces.
 
-*Weight six.* On one endpoint of level 94 take the two forms
-\[
- A=E_2(q)-2E_2(q^2),\qquad B=E_2(q)-47E_2(q^{47}).
-\]
-They are proportional to the marked two-torsion abscissa and the
-sum of the 23 primitive abscissas on the marked 47-line. Their
-products with the 38 weight-four sections have rank 62, the
-entire weight-six dimension at level 94. Since that space is
-basepoint free, the pair \(A,B\) has no common zero. This remains
-true on the ordered curve: its endpoint map pulls back the
-logarithmic canonical bundle, with tame cusp ramification and no
-effective elliptic stabilizers on either curve.
+1. The sole weight-four row is even. The [[file:../../../ergodis-private/analysis/miller-grid/first_miller_coefficient.json][signed product minor]]
+   has rank 876 and determinant 8 modulo 349. The even dimension is exactly
+   876 because the row of dimension 588 imposes 288 independent cusp
+   conditions by the [[file:report--modular-miller-sections.org::#row-restriction][restriction sequence]]. Hence all even
+   weight-four forms are contained in \(V_{17}^2\).
+2. Set \(A=E_2(q)-2E_2(q^2)\), \(B=E_2(q)-47E_2(q^{47})\) on
+   one level-94 endpoint and \(G=F_{00}\). Products of \(V_{17}^2\)
+   with \(A,B,G\) have [[file:../../../ergodis-private/analysis/miller-grid/hecke_target_cubes.json][Fourier rank 2,868]], with minor determinant
+   346. This equals \(h^0(L^3)\), giving every weight-six form.
+3. \(A,B\) have no common zero. On the endpoint their products with
+   weight four fill the globally generated weight-six space (rank
+   62). Pullback preserves this property. The pencil sequence for
+   \(A,B\) tensored by \(L^m\) has kernel \(L^{m-1}\), with
+   \(H^1(L^{m-1})=0\) for \(m\ge2\). Starting at weight six it gives
+   weights eight and ten. The [[file:report--modular-miller-sections.org::#row-restriction][signed cusp kernels]] then select the
+   prescribed numerators.
 
-Write \(G=F_{00}\) for the unshifted mixed chord form. The
-rectangle test puts \(G\) outside the pencil spanned by \(A,B\).
-There is a one-dimensional cokernel to multiplication by \(A,B\)
-from two copies of \(S_4=H^0(K_M L)\) into
-\(S_6=H^0(K_M L^2)\). Indeed the pencil sequence there has kernel
-\(K_M\), and \(H^1(K_M L)=0\). The boundary of \(G\) in
-\(H^1(L^{-1})\) for the original pencil is nonzero. By Serre
-duality it pairs nontrivially with some
-\(s\in H^0(K_M L)\). The connecting map sends \(Gs\) to
-this pairing in \(H^1(K_M)\). Hence \(A,B,G\) together take
-\(S_4\) onto \(S_6\). At the cusps, multiplying the 77-dimensional
-image of \(V_{17}^2\) by \(A\) and \(G\) already gives rank 96.
-It follows that
-\[
-                (A,B,G)V_{17}^2=M_6,\qquad \dim M_6=2868 .
-\]
-Here parentheses denote the linear span of the three multipliers.
-An independent Fourier calculation with the same three multipliers
-gives native rank 2,868 and minor determinant 346 modulo 349.
-
-*Weights eight and ten.* Tensoring the pencil sequence by \(L^m\)
-has kernel \(L^{m-1}\). Its first cohomology vanishes for
-\(m\ge2\), since \(\deg L>2g-2\). Thus \(A M_{2m}+B M_{2m}\)
-supplies the full next weight for \(m\ge2\). Starting from the
-certified \(M_6\) gives \(M_8\) and \(M_{10}\) using just these
-two single-endpoint multipliers. This constructs the ambient
-sections for all eight target spaces; the previously specified
-Fricke signs, cusp jets and elliptic-fibre conditions still apply.
+The boundary ranks explain why 17 works. Its squared products have
+rank 1,721 on the curve and rank 77 at the cusps. Their kernel
+therefore contains all 1,644 weight-four cusp forms. All 48 even
+boundary values satisfy the 19 boundary obstructions, so the
+remaining directions are odd. There is also a geometric check in
+weight six. On cusp forms the pencil cokernel is \(H^1(K_M)\),
+of dimension one. The rectangle test puts \(G\) outside the pencil,
+so its connecting class in \(H^1(L^{-1})\) pairs nontrivially with
+some section of \(K_M L\) by Serre duality. Multiplying by \(G\)
+supplies the missing cuspidal direction. Products of \(A,G\) with the 77
+boundary values span all 96 cusp values.
 
 *Full weight four as a control.* At cutoff 45 an independent Fourier
 minor has determinant 22 modulo 349. The cusp obstruction at 43
@@ -343,11 +322,38 @@ of inversion. For the odd sign divide also by
 coordinates at the affine cusp and one for the rational pair, per
 coefficient and per width.
 
-On the 63 generators the combined jet ranks through orders zero to
-six are 32, 45, 49, 53, 57, 61 and 63. Thus the first seven
-coefficients at the six cusps already distinguish the generators.
-Their Fricke eigenspaces have dimensions 23 even and 40 odd. Native
-Ergodis elimination on products of the same sign selects 876
+The ranks through orders zero to six are 32, 45, 49, 53, 57, 61
+and 63. The last two missing directions come from one differential
+on the level-94 endpoint curve. Let \(p,q\) be its two cusps where
+the marked 47-line is transverse. Each endpoint map is unramified
+there and has index 47 over the other two cusp types. A holomorphic
+differential has zero constant coefficient in a logarithmic frame.
+Through depth six the ramified cusps therefore impose no further
+conditions on its pullback. At \(p,q\) one needs a zero of order
+five as an ordinary differential. Since the genus is 11, these ten
+conditions leave at least one dimension in \(H^0(K_{94}-5p-5q)\).
+The only shared line of the two endpoint spaces is the level-two
+section with nonzero cusp value, so these cusp-form pullbacks are
+independent. The measured kernel has dimension two, so these
+account for all of it. At depth
+seven the kernel vanishes.
+
+The [[file:fricke_seed_endpoint_jet_kernel.py][level-94 check]] recovers dimensions 3, 1 and 0 at depths five,
+six and seven over both \(\mathbb Q\) and \(\mathbb F_{349}\). It
+uses \(w_{47}\) to move the cusp pair to \(\infty,w_2\infty\),
+then imposes the first Fourier conditions on a differential and its
+\(w_2\)-pullback. The surviving line is \(w_2\)-even. A separate
+modular-symbol calculation checks the reduced Fourier basis. From the
+Othello root run =nix shell nixpkgs#sage -c sage -python notes/C1308/fricke_seed_endpoint_jet_kernel.py --check=.
+[[file:fricke_seed_endpoint_jet_kernel.json][Kernel coordinates]] · [[file:fricke_seed_endpoint_jet_kernel.sha256][Checksums]] · [[https://pari.math.u-bordeaux.fr/dochtml/html/Modular_forms.html#mfatkin][PARI operator convention]]
+
+The Fricke sign split also follows from the markings. Swapping the
+two 14-dimensional endpoint spaces with one common invariant line
+contributes 14 even and 13 odd dimensions. Each of the nine independent
+mixed blocks contributes one even and three odd directions. Fricke
+negates the two diagonal traces and exchanges the off-diagonal traces
+with a minus sign. This gives 23 even and 40 odd. Native Ergodis elimination
+on products of the same sign selects 876
 independent even weight-four forms. Restriction through order 41
 at 96 cusps is injective in weight four, since \(96\cdot42>2256\),
 the degree of the weight-four line bundle.
@@ -372,22 +378,29 @@ in the private sibling checkout.
 :ADDED: [2026-12-01 Tue 15:06]
 :END:
 
-- *Settled.* Four mixed forms account for 317 weight-two directions.
-  The sharp cutoff for all weight four is 45. For the actual Miller
-  divisors, all missing directions at cutoff 17 are in a weight and
-  sign that the eight coefficients never use. The cusp and Fourier
-  minors and the pencil argument account for the difference.
-- *Settled at the cusps.* All eight coefficient spaces have the needed
-  cusp jets of their generators. The first coefficient space has an
-  explicit basis with values at both marked points. Seven Taylor
-  coefficients per cusp already distinguish all 63 generators.
-- *Computational gate.* Construct the seven remaining coefficient
-  bases. The four weight-six spaces can use the existing six-cusp
-  table for global independence since their degree is 3,384.
-  Elliptic-fibre compatibility, the lifted anchor conditions,
-  supersingular-node evaluations and the two prescribed Miller chains
-  remain open.
-- *Arithmetic gate.* Even a nontrivial marked value would still
-  require the independent depth comparison at seven for the
-  proposed Selmer application. Seven-primitivity of this Heegner
-  direction and the symmetric-fifth rank-four prediction remain open.
+- *Why does cutoff 17 suffice?* Its squares contain every cusp form
+  of weight four. All 19 missing boundary directions are odd, whereas
+  the sole weight-four numerator is even. The three stated multipliers
+  fill weight six, and the basepoint-free pencil then raises the weight.
+  The 317-dimensional Hecke orbit and the full weight-four cutoff 45
+  are useful controls.
+- *Why are seven coefficients needed?* The two endpoint copies of
+  the level-94 differential above account for the entire defect at
+  depth six. The separate 23/40 sign split follows from line exchange.
+- *Which bases still need computation?* The first of eight is
+  explicit. The [[file:report--modular-miller-sections.org::#row-restriction][signed restriction sequence]]
+  gives all eight cusp codimensions. One ambient basis per sign in
+  weight six supplies the four weight-six kernels and the sources for
+  both weight-ten kernels. Extract those bases and their marked
+  values. For weight eight use the longer standard Fourier jet
+  alongside the six-cusp table. The clearing section itself explains
+  why the uniform depth-42 test loses a direction.
+- *What does the test at 349 establish?* The control function has
+  order-seven symbol at the actual marked edge. The two functions
+  with the prescribed Hecke divisors still require elliptic-fibre
+  compatibility, the lifted anchor, node evaluations and the Miller
+  chains. Their symbols, the separate localization at seven and the
+  conductor-20 marked lift remain open. The [[file:report--fixed-tate-witness.org][two-place criterion]]
+  identifies which witnesses certify which ideal. The bound on the
+  reflected ray space and the conjectural symmetric-fifth rank four
+  remain separate arithmetic questions.

@@ -1,0 +1,51 @@
+{
+  "level": 94,
+  "weight": 2,
+  "last_Fourier_exponent": 25,
+  "genus": 11,
+  "pivot_minor_determinant": "-322565202176",
+  "fields": {
+    "Q": {
+      "dimensions": {
+        "5": 3,
+        "6": 1,
+        "7": 0
+      },
+      "depth_six_line_in_echelon_basis": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        -2,
+        1,
+        0,
+        2
+      ],
+      "w2_eigenvalue": 1
+    },
+    "F349": {
+      "dimensions": {
+        "5": 3,
+        "6": 1,
+        "7": 0
+      },
+      "depth_six_line_in_echelon_basis": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        348,
+        347,
+        1,
+        0,
+        2
+      ],
+      "w2_eigenvalue": 1
+    }
+  }
+}

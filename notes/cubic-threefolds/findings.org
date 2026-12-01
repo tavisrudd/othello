@@ -511,10 +511,16 @@ CM vertices in the Fourier basis and Taylor coefficients through order
 41 at all six closed cusps. The first of eight coefficient spaces has
 an explicit basis of 588 functions evaluated at both vertices. An
 explicit control function gives a residue of order seven on the edge.
-The remaining coefficient bases, elliptic-fibre and anchor conditions,
-and node evaluations are still needed for the two prescribed functions. A point strict at seven and nonzero at
-349 would detect the original ideal. Passing from such an elliptic point
-to the conductor-20 mirror witness requires the additional marked lift.
+The seven remaining coefficient spaces share a construction. The
+degree-two involution exchanges two rows, and the odd weight-six
+cusp conditions supply both weight-ten rows. Weight eight has a
+single extra Fourier check. Their bases and marked evaluations
+remain to be constructed. [[file:../C1308/report--modular-miller-sections.org::#row-restriction][Proof and exact cusp ranks]]
+
+The two prescribed functions also require elliptic-fibre and anchor
+conditions and evaluations on their node divisors. A point strict at
+seven and nonzero at 349 would detect the original ideal. To reach
+the conductor-20 mirror witness one must also supply the marked lift.
 
 - [[file:../C1308/report--toric-character-at-349.org][Quotient character lattice]] → [[file:../C1308/report--marked-hecke-and-miller.org][Hecke line and annihilator]] → [[file:../C1308/report--marked-cm-coordinates.org][marked endpoints and branches]]
 - [[file:../C1308/report--principal-miller-divisors.org][Principal divisors]] → [[file:../C1308/report--bounded-miller-at-349.org][bounded Miller evaluation]] → [[file:../C1308/report--modular-miller-sections.org][modular sections]] → [[file:../C1308/report--mixed-hecke-orbit.org][marked values, six cusp expansions and the first coefficient basis]]

@@ -204,8 +204,9 @@ the [[file:report--marked-hecke-and-miller.org][quotient construction]] and the 
 There is an exact reduction of the full reference space to classical
 modular forms of level 4,418 and weights at most ten. The largest
 coefficient space needed has dimension 1,008. This identifies the
-inputs for a finite computation. Their full evaluation tables and
-the two marked residues have yet to be computed.
+inputs for the Miller computation. The weight-four basis is evaluated
+at both marked points. The other seven bases and the two prescribed
+residues remain open.
 
 Let \\(M=X_0(2\\cdot47^2)\\) and let \\(w=w_{47^2}\\). A cyclic
 isogeny chain of degree \\(47^2\\) specifies two distinct ordered
@@ -267,18 +268,8 @@ form must vanish to orders \\(47m_i-k_i\\) at those cusps. Apply the
 Fricke sign to the quotient by this specified form; this description
 is independent of a choice of slash-operator normalization.
 
-There is a smaller common input. The ordered curve has no effective
-elliptic stabilizers and has 96 cusps. Its weight-two line bundle
-is the logarithmic canonical bundle, of degree 1,128 on a curve of
-genus 517. This exceeds \(2g+1\), so products of the 612 classical
-weight-two sections span the full spaces of weights four through
-ten. At any one of the five certified rational parameter choices the
-ordered midpoint fibre contains 2,256 distinct points. Restriction
-there is injective for weight two. Thus a single native rank-612
-minor on such a fibre would prove that a collection of evaluable
-weight-two forms spans the common input. The resulting recipes must
-also be evaluated on the cusp jets, elliptic fibres and target
-divisors to perform the later reductions.
+The following table specifies the eight numerator kernels. The
+[[file:report--mixed-hecke-orbit.org][marked evaluation report]] gives the cusp jets and the explicit first basis.
 
 | \\(u^at^by^c\\) | Sign | Weight | Cusp orders at zero, infinity | Dimension |
 |----------------+------+--------+-------------------------------+-----------|
@@ -291,12 +282,121 @@ divisors to perform the later reductions.
 | \\(uy\\)         | −    |      6 | 12, 6                         |     1,008 |
 | \\(uty\\)        | −    |      6 | 12, 18                        |       720 |
 
-To check the dimensions, \\(M\\) has genus 517 and its Fricke quotient
-has genus 253. The 24 fixed points are the elliptic pairs whose
-entries are exchanged by elliptic inertia. For a coefficient divisor
-of degree \\(d\\), its invariant part descends to a divisor of degree
-\\((d-24k_1)/2\\). Both divisors have degree above twice genus minus
-two, so Riemann–Roch gives both sign dimensions.
+** One restriction sequence for the eight rows
+:PROPERTIES:
+:CUSTOM_ID: row-restriction
+:ID: org:01a233fd-4a2b-76a6-9e04-9a1aa1ee3c72
+:ADDED: [2026-12-01 Tue 16:42]
+:END:
+
+Let \(L=\Omega^1_M(C_0+C_\infty)\), and write
+\(S_m^\epsilon(a,b)=H^0(M,L^m(-aC_0-bC_\infty))^\epsilon\).
+The table gives the sign \(\epsilon\), weight \(2m\) and cusp orders
+\((a,b)\) of each numerator. Dividing by its clearing form recovers
+the coefficient function. All eight dimensions follow from
+\[
+ \dim S_m^\epsilon(a,b)=564m-252-24(a+b)
+           -12\,\mathbf1_{\epsilon\ne(-1)^m}.
+\]
+Indeed the quotient by Fricke has genus 253 and there are 24 fixed
+points, all away from the cusps. At each fixed point the involution
+acts by \(-1\) on a differential and hence by \((-1)^m\) on the
+fibre of \(L^m\). Every section of the opposite sign vanishes to
+order at least one there. Removing one copy of each fixed point makes
+the sign-twisted bundle descend because its stabilizers act trivially.
+The degree downstairs is half of \(1128m-48(a+b)\), less twelve
+in the opposite sign. Each resulting degree exceeds \(2\cdot253-2\), so
+Riemann–Roch gives the formula. The sign correction also holds for
+the untrimmed weights used below.
+
+The associated cusp restriction has rank exactly \(24(a+b)\).
+Every new order imposes one scalar per Fricke orbit on the geometric
+cusps of that fibre. Surjectivity follows from the same positive
+degree after imposing the jets, or by subtracting the two dimensions.
+
+- The degree-two quotient of the marked elliptic curve, with dual
+  two-torsion on its target, transports both 47-lines and commutes
+  with their exchange. This is the involution \(w_2\) on \(M\).
+  In a dyadic model with coefficients \(a_2,a_4\), the base coordinate
+  is \(x=1-a_2^2/(4a_4)\). Substitution of the quotient coefficients
+  \((-2a_2,a_2^2-4a_4)\) gives \(1/x\). Pullback therefore exchanges
+  the two even weight-six kernels for \(t,ut\), each of dimension 852.
+  On coefficient functions it swaps their pole divisors
+  \(E+23C_\infty\) and \(E+23C_0\). Evaluating the transported basis
+  at a marked point requires its \(w_2\)-image or the pullback matrix.
+  The difference \(C_0-C_\infty\) has exact order 47 in the
+  geometric Picard group. Its 47-fold multiple is the divisor of
+  \(x\), while a principal difference would give a 47th root of
+  \(x\) in the function field after scaling. That cyclic degree-47
+  subextension contradicts the simple geometric monodromy group of
+  the midpoint cover. In particular the two pole divisors, differing
+  by 23 times this class, are genuinely distinct in the Picard group.
+- The odd weight-six kernel for \(uty\) lies inside that for \(uy\).
+  Twelve further orders at infinity impose 288 independent conditions.
+  The same inclusion relates \(ty\) to \(y\) in weight ten. Thus the
+  smaller kernels have dimensions \(1008-288=720\) and \(984-288=696\).
+
+** Constructing the two weight-ten rows from weight six
+:PROPERTIES:
+:ID: org:01a233fd-4a2b-76a6-9e04-9a193b6ebeee
+:ADDED: [2026-12-01 Tue 16:42]
+:END:
+
+The midpoint sections \(s,xs\) of \(L^2\) vanish to order 47 on
+opposite cusp fibres and have no common zero. For \(a,b\le47\),
+multiplication \((U,V)\mapsto sU+xsV\) gives the sheaf sequence
+\[
+ 0\longrightarrow L^{m-4}
+ \xrightarrow{T\mapsto(xsT,-sT)}
+ L^{m-2}(-aC_0)\oplus L^{m-2}(-bC_\infty)
+ \longrightarrow L^m(-aC_0-bC_\infty)\longrightarrow0.
+\]
+At a zero cusp \(s\) is a unit in its local frame and \(xs\)
+already vanishes to order 47. At an infinity cusp their roles
+reverse. This proves local surjectivity and identifies the displayed
+kernel. For \(m=5\), \(H^1(L)=0\), so exactness passes to global
+sections and either Fricke sign. In particular
+\[
+ S_5^-(36,b)=s S_3^-(36,0)+xs S_3^-(0,b),\qquad b=30,42.
+\]
+The common summand is \(s(xs)H^0(L)^-\), of dimension 312.
+The same formula gives \(\dim H^0(L^3)^-=1440\). Applying the restriction
+sequence to each one-sided condition gives source dimensions 576 and
+720 (or 432). Their sums modulo the intersection give 984 and 696.
+One odd weight-six ambient basis and its cusp flags thus supply both
+weight-ten numerators. Their marked values require only multiplication
+by \(s,xs\) and the specified denominator. Explicit bases for these
+rows still have to be extracted from the spanning lists.
+
+** Certifying the weight-eight row with existing Fourier data
+:PROPERTIES:
+:ID: org:01a233fd-4a2b-76a6-9e04-9a185c9a852f
+:ADDED: [2026-12-01 Tue 16:42]
+:END:
+
+At weight eight \(s(xs)\) itself is an even numerator for the \(u\)
+row. It vanishes to order 47 at every cusp and represents the constant
+coefficient function 1. At depth 47 this is exactly the kernel line.
+Dividing any numerator that vanishes to order 47 at every cusp by
+\(s(xs)\) gives a regular function on the projective curve, hence a
+constant. One further coefficient at any one cusp detects this line.
+In particular 48 is the sharp uniform depth for injectivity, since \(96\cdot48>4512=\deg L^4\).
+
+The existing 42 coefficients at all cusps can instead be combined with
+the standard Fourier expansion through exponent 282. For an even form,
+vanishing at that rational cusp gives the same order at its distinct
+Fricke partner. The total vanishing degree is at least
+\(96\cdot42+2(283-42)=4514\). This is an injectivity certificate
+for relations between even products. The [[file:../../../ergodis-private/analysis/miller-grid/classical_product_span_hecke17.json][existing 63-input Fourier calculation]]
+uses 3,385 coefficients at the standard cusp. The mixed
+precision test specifies which of those data to replay when selecting
+the 564 basis elements. That selection remains open.
+
+** Elliptic compatibility and the lifted anchor
+:PROPERTIES:
+:ID: org:01a233fd-4a2b-76a6-9e04-9a1735571e72
+:ADDED: [2026-12-01 Tue 16:42]
+:END:
 
 At each cusp every reconstructed term separately satisfies the pole
 bound. Over \\(x=1\\) it can have at most a simple pole. In the local

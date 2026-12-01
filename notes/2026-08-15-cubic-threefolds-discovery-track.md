@@ -308,3 +308,53 @@ structural reason (e.g. the Euler-vector grading of the twisted theory)
 forcing the pairing-degenerate local factor to be graded-local at `0`?
 **Evidence:** CHECKED exactly for MM 2-24 only.
 **Status:** open lead
+
+### 2026-12-01 — disposition of the factor-three boundary lead
+
+**Graduated → C934.** The August 20 entry asked whether the order-three
+link class survives globally and how the integral decomposition attaches
+at the triple point. The theta-lattice paper answers both. An
+infinite-order class constructed from the Fano surface restricts to the
+link generator. The quotient of the degree-four cohomology of the smooth
+locus by integral intersection cohomology is cyclic of order three.
+The remaining perverse factor has central map multiplication by −3.
+The all-degree additive table is still an open part of C934.
+[Proof, §7](../papers/blown-up-theta-lattice/sections/07-integral-decomposition.tex) · [C934](C934/index.org)
+
+### 2026-12-01 — a degree-twelve function on the level-94 endpoint curve
+
+**Provenance.** C1308 was explaining the last two directions invisible
+to six cusp coefficients on the level-4,418 curve. They are pullbacks of
+one weight-two differential from level 94. The pole orders of functions
+on that smaller curve were incidental. [Jet-kernel proof](C1308/report--mixed-hecke-orbit.org)
+
+**Observation.** Let \(D=p+q\) on \(X_0(94)\), for the two transverse
+cusps exchanged by \(w_2\). Over both the rationals and the field with
+349 elements, the dimensions of \(H^0(K-5D)\) and \(H^0(K-6D)\) are
+one and zero. Riemann–Roch in genus eleven gives
+\(h^0(5D)=1\) and \(h^0(6D)=2\). A nonconstant function with poles
+bounded by \(6D\) is unique up to scaling and an additive constant.
+The involution preserves its pole divisor, so it has a pole of order six
+at each cusp and degree twelve.
+
+One may choose the function odd under \(w_2\). In the sequence from
+\(5D\) to \(6D\), the two top polar coefficients are exchanged. The
+one-dimensional cokernel is dual to the even differential in
+\(H^0(K-5D)\); hence the new function modulo constants is odd. The
+degree is minimal for this *balanced two-cusp pole bound*. An explicit
+formula for the odd function would give a separate check on this
+two-cusp geometry.
+
+**Evidence.** Checked Fourier ranks in both characteristics and the
+divisor argument above. **Status.** Open lead for the explicit formula.
+[Coefficients and involution](C1308/fricke_seed_endpoint_jet_kernel.json)
+
+### 2026-12-01 — disposition of the August 18 Guéré revision watch
+
+Guéré posted version two on September 4. Its theorem identifies the
+primitive Hodge structure of a rational smooth complex cubic fourfold
+with the twisted middle cohomology of a projective K3 surface. This
+closes the watch for the revision. The separate August 18 question
+about a surface representative of the cubic-threefold atom still
+requires a comparison of the evaluation maps in the revised formalism
+with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.04518v2)

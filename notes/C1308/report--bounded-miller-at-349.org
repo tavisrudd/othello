@@ -262,9 +262,10 @@ the run of the two target chains is certified here.
 a global identity, certified by full-grid vanishing. The complete
 cusp calculation gives an exact five-dimensional intersection of
 the trace span with \(H^0(3F)\), of dimension 4,560. Translated
-traces increase the explicit subspace to eight. The weight-two
-route requires a 2,211-dimensional basis with evaluations at the
-marked and divisor points to compute the terminal witnesses.
+traces increase that particular subspace to eight. The later
+[[file:report--mixed-hecke-orbit.org][63-generator construction]] supplies the eight coefficient spaces
+on the genus-517 curve. Its [[file:report--modular-miller-sections.org::#row-restriction][signed cusp kernels]] are the current
+route to the terminal witnesses.
 
 Run from this directory with SageMath 10.9. The first command
 regenerates the authenticated coefficient array if needed.
