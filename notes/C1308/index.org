@@ -79,8 +79,11 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   classical elliptic seven-Selmer dimension two modulo four. Its
   [[file:report--elliptic-rank-two.org][two simple central zeros]] prove Mordell–Weil rank two and finite
   Tate–Shafarevich group. Points supply two independent depth-31
-  mirror directions. The explicit three-covering has a rational point
-  over the quadratic field, whose coordinates remain unknown.
+  mirror directions. A [[file:report--heegner-point.org][specific Heegner point]] and its Fricke translate span
+  the Mordell–Weil group up to finite index. Their index at seven is
+  open. At 349 the point is the trace of the difference across one
+  explicit horizontal 2-isogeny. Its image on the optimal quotient
+  remains open.
   The [[file:report--fixed-tate-witness.org][fixed-line test at 349]] reduces to one mirror
   ray ideal of conductor exponent 20. Its nonvanishing would prove
   nondivisibility of the ramified-line ideal and improve the

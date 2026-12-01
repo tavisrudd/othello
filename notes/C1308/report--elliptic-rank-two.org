@@ -14,7 +14,8 @@ and \(B=E^{(-7)}\). Then
  \qquad |\Sha(B/K)|<\infty,\qquad \Sha(B/K)[3^\infty]=0.
 \]
 The two independent depth-31 mirror classes may therefore be taken
-from actual Mordell–Weil points. Their coordinates are unknown.
+from actual Mordell–Weil points. A [[file:report--heegner-point.org][specific genus-character Heegner sum]] supplies
+a generator up to rational real multiplication. Its coordinates are unknown.
 The strict characteristic-zero elliptic Selmer group at seven vanishes.
 The finite-level strict dimension, the conductor-20 ray ideal at 349
 and the characteristic-zero *symmetric-fifth* rank remain open.

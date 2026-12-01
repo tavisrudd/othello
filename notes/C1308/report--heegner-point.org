@@ -1,0 +1,306 @@
+#+title: A specific Heegner point for the mirror descent
+#+date: 2026-12-01
+
+* A nontorsion point with a twelve-term formula
+:PROPERTIES:
+:ID: org:01a232b3-8165-77f5-b7e7-04396f0a6a26
+:ADDED: [2026-12-01 Tue 10:42]
+:END:
+
+For \(K=\mathbb Q(\sqrt{94})\) and the natural twist \(B=E^{(-7)}\),
+the [[file:report--elliptic-rank-two.org][rank theorem]] supplies two Mordell–Weil directions. Both can now
+be obtained, up to finite index, from one specified CM divisor and
+its Fricke translate. We know its height is positive. Whether this
+point is divisible by seven locally at 7 or 349 remains open.
+
+Let \(f\) be a weight-two newform of the surface
+\(A=\operatorname{Res}_{K/\mathbb Q}B\), with either real coefficient
+embedding. Write \(\chi_d\) for the quadratic character of fundamental
+discriminant \(d\). The primitive twist \(g=f\otimes\chi_{77}\) has level
+\[
+  N_0=2^8\,47^2\,349=197{,}360{,}896.
+\]
+At 7 and 11 the twist cancels scalar ramified quadratic inertia.
+Equivalently, over \(K\) the elliptic twist \(B^{(77)}\) has good reduction
+at both places, and \(K/\mathbb Q\) is unramified there. Other conductor
+exponents are preserved by unramified twisting. Thus the original
+level is \(77^2 N_0\). The optimal quotient \(A_g\) of \(J_0(N_0)\) is
+isogenous over \(\mathbb Q\) to \(A^{(77)}\).
+
+Take \(H=\mathbb Q(\sqrt{-231})\). All three level primes split in
+\(H\). The genus character \(\Omega\) associated to \((-231)=77(-3)\)
+cuts out the unramified quadratic extension \(H(\sqrt{77})/H\).
+Let \(\theta=(1+\sqrt{-231})/2\) and fix the norm-\(N_0\) ideal
+\(\mathfrak n=(N_0,\theta-(48{,}270{,}459+1)/2)\).
+For a fractional ideal \(\mathfrak a\) put
+\(x_{\mathfrak a}=[\mathbb C/\mathfrak a\to
+\mathbb C/(\mathfrak a\mathfrak n^{-1})]\). The integral point on
+the optimal quotient is
+\[
+  P_\Omega=\pi_g\!\left(\sum_{[\mathfrak a]\in\mathrm{Cl}(H)}
+      \Omega(\mathfrak a)[x_{\mathfrak a}-\infty]\right).
+\]
+Here \(\pi_g:J_0(N_0)\to A_g\) is the quotient morphism. The class
+group is \(C_6\times C_2\), with six signs of each kind.
+
+Genus-character induction gives the exact factorization
+\[
+ L(g/H,\Omega,s)=L(f,s)L(g\otimes\chi_{-3},s).
+\]
+Both twist discriminants are prime to \(N_0\), and
+\(\chi_{-231}(-N_0)=-1\). The quadratic-twist sign formula and
+\(\varepsilon(f)=-1\) give the complementary factor sign \(+1\).
+Its conductor is \(9N_0\). The [[file:fricke_seed_heegner_value.json][central-value certificate]] gives the
+following outward-rounded enclosures. The middle column uses the
+[[file:fricke_seed_elliptic_derivative.json][earlier derivative certificate]].
+
+| Embedding of \(\sqrt3\) | \(L'(f,1)\) | \(L(g\otimes\chi_{-3},1)\) |
+|-------------------------+------------+----------------------------|
+| Positive | [48.3828, 48.3894] | [1.2596716418, 1.2596716480] |
+| Negative | [79.7761, 79.7828] | [2.1042884982, 2.1042885043] |
+
+For the last column the good elliptic traces over the inert residue
+fields at 7 and 11 are \(-14,-22\). Both restored degree-two Hecke
+traces therefore vanish. Their good Euler recurrences still contribute
+at prime squares. At all other primes twist the signed coefficients
+of \(f\) by \(\chi_{-231}\), taking the bad Euler recurrence at 2, 3,
+47 and 349. For \(T=\sqrt{9N_0}/(2\pi)\) the central value equals
+\(2\sum a_n e^{-n/T}/n\). After 200,000 terms, Deligne's bound
+\(|a_n|\le d(n)\sqrt n\le2n\) gives a geometric tail below
+\(3.016\times10^{-9}\) for either embedding. The verifier uses ball
+arithmetic and checks the normalization on 11a1.
+
+Gross–Zagier now gives positive height of the \(g\)-projection.
+The ring-class conductor is one, every level prime splits, and
+\(\gcd(231,N_0)=1\), so both Heegner hypotheses of
+[[https://arxiv.org/pdf/1408.1733][Cai–Shu–Tian, Theorem 1.1]] apply. The two conjugate embeddings
+belong to a single real-multiplication surface.
+
+The genus sum is fixed by the kernel of \(\Omega\); its coefficient
+under complex conjugation on the quotient is
+\(w_{N_0}(g)\Omega(\mathfrak n)=+1\). Indeed
+\(\chi_{77}(N_0)=1\), \(\varepsilon(g)=-1\), and in weight two
+\(w_{N_0}(g)=-\varepsilon(g)\). Conjugation takes a CM isogeny
+to the Fricke dual of the inverse ideal class, translated by the
+level ideal. This gives the stated factor after summing the genus
+character. The common cusp terms cancel since the character is
+nontrivial. Thus \(P_\Omega\) descends under the 77-twist to a
+rational nontorsion point of \(A_g^{(77)}\). Under any rational
+isogeny to \(A\) it gives a point of \(B(K)\); together with its
+Fricke translate it spans \(B(K)\otimes\mathbb Q\).
+
+* Why the surface comparison preserves the tests modulo seven
+:PROPERTIES:
+:ID: org:01a232b3-8165-77f5-b7e7-04383eee84b3
+:ADDED: [2026-12-01 Tue 10:42]
+:END:
+
+The comparison isogeny can always be chosen with degree prime to
+seven. To see this, let \(V=B[7]\) over \(K\). It is absolutely
+irreducible by the [[file:report--adelic-inversion.org][full residual image]]; twisting by \(-7\)
+acts on the residual image by the automorphism
+\(h\mapsto(\det h)^3 h\). The degree-three isogeny identifies
+\(V^\sigma\simeq V\). For
+\(W=A[7]=\operatorname{Ind}_{G_K}^{G_{\mathbb Q}} V\), Frobenius
+reciprocity gives \(\dim_{\mathbb F_7}\operatorname{End}_{G_{\mathbb Q}}W=2\).
+The rational Fricke operator squares to 3, a nonsquare modulo seven.
+The endomorphism algebra is therefore \(\mathbb F_{49}\).
+Restriction to \(G_K\) is semisimple. For any global submodule an
+equivariant retraction over \(G_K\) can be averaged over the two
+cosets, since two is invertible. Thus \(W\) is semisimple and its
+endomorphism field forces it to be irreducible.
+
+If a rational isogeny out of \(A\) has degree divisible by seven,
+its kernel meets \(A[7]\) nontrivially and hence contains it.
+Factoring through \([7]\) removes \(7^4\) from its degree. Iteration
+gives a prime-to-seven isogeny, and a quasi-inverse has the same
+property. In particular the optimal surface \(A_g^{(77)}\) and \(A\)
+have identical zero/nonzero tests on local point quotients modulo
+seven. At split 349 this applies to the pair of places together.
+Labeling an individual place can require choosing the comparison.
+The integral map from the modular Jacobian to its optimal quotient
+still matters: multiplication of a rational Hecke projector by a
+multiple of seven can erase the information we need.
+
+A nonzero residue of \(P_\Omega\) at either rational prime proves
+that it generates the global free Mordell–Weil lattice modulo seven
+over \(\mathbb F_{49}\). At seven a nonzero residue forces surjective
+classical localization. A zero residue at seven together with a
+nonzero residue at 349 puts the Mordell–Weil directions in the
+strict group and detects the original ramified-line ideal via the
+mirror injection. Deducing nonvanishing of the conductor-20 marked
+class from this would still require a marked lift, as explained in
+the [[file:report--fixed-tate-witness.org][two-place comparison]].
+
+* The local calculation at 349
+:PROPERTIES:
+:ID: org:01a232b3-8165-77f5-b7e7-04373441fd32
+:ADDED: [2026-12-01 Tue 10:42]
+:END:
+
+Both \(H\) and \(\mathbb Q(\sqrt{77})\) split at 349. On the
+chosen branch \(\sqrt{77}=135\bmod349\), the reductions of the two
+degree-six CM class polynomials have coefficients as follows.
+
+| Genus sign | Coefficients from \(x^6\) to the constant term, modulo 349 |
+|------------+-----------------------------------------------------------|
+| + | 1, 320, 190, 278, 180, 281, 157 |
+| − | 1, 239, 51, 251, 302, 205, 307 |
+
+The factors are coprime and irreducible. The sign is fixed by the
+principal class under the positive real embedding of \(\sqrt{77}\).
+At the other branch the factors exchange. Thus there are just two
+ordinary Frobenius orbits, each of length six. The
+[[file:fricke_seed_heegner_residue.json][CM reduction certificate]] gives the two factors and the ideal-class
+arithmetic for the specified level orientation.
+
+In fact the marked ordinary moduli points can be specified over
+\(k=\mathbb F_{349^6}\) using only Frobenius and torsion kernels.
+In the complex chart \(\theta=A\tau+(B+1)/2\) acts on the cyclic
+generator \(1/N_0\) by \((B+1)/2\), so the three marked eigenvalues
+of \(\theta\) are 62, 1905 and 135 modulo 256, 2209 and 349.
+Choose the branch on which \(\theta\) acts on the tangent space by
+135. The order of the CM endomorphism ring is maximal before and
+after ordinary reduction. On a representative curve \(C/k\) of
+positive trace 56,229,350 the Frobenius endomorphism is
+\[
+ \pi=26{,}016{,}911+4{,}195{,}528\theta.
+\]
+The norm is \(349^6\); the choice of conjugate follows from the
+zero differential of Frobenius. Quadratic twisting gives this model
+from either sextic representative of negative trace. Then the
+following three factors specify its marked cyclic subgroup:
+
+| Order | Subgroup |
+|-------+----------|
+| \(47^2\) | \(\ker(\pi-[53])\) on \(C[2209]\) |
+| \(2^8\) | \([8]\ker(\pi-[1279])\) on \(C[2048]\) |
+| \(349\) | The connected order-349 subgroup, \(\ker(\mathrm{Frob}_{349})\) |
+
+For 47 the coefficient of \(\theta\) is a unit and the two eigenvalues
+are distinct modulo 47. At two its valuation is three. Lifting from
+256 to 2048, the selected line is killed by \(\pi-[1279]\), while
+the other line contributes only eight-torsion. Applying \([8]\)
+removes the latter. At 349 the elements of the selected ideal act as zero on the
+tangent space. Its order-349 kernel is connected because the curve
+is ordinary.
+The marked tame ideal satisfies
+\([\mathfrak p_2]^8[\mathfrak p_{47}]^2=[\mathfrak p_{349}]^4\)
+in \(\mathrm{Cl}(H)\); the endpoint alone forgets the choice of subgroup.
+
+The [[file:fricke_seed_heegner_chains.json][isogeny-chain certificate]] constructs the tame subgroups on
+one representative of each sextic over the same finite field.
+On the negative-trace models the marked horizontal 256-subgroup
+is rational, and an order-256 point distinguishes its initial
+2-isogeny from the opposite horizontal direction. Each subsequent
+horizontal step avoids the dual of the previous step. At 47 the
+marked Frobenius eigenvalue is \(-6\bmod47\); its 23 nonzero
+abscissas form an irreducible degree-23 kernel polynomial, while
+the opposite abscissas are all rational. The checker reconstructs
+all ten separable isogenies per representative and fingerprints their
+kernel polynomials. The two separate chains end at the same
+\(j\)-value, as \([\mathfrak p_2]^8=[\mathfrak p_{47}]^2\).
+
+The genus sum at 349 is the trace of the difference between one
+marked CM point in each orbit. Replacing the negative representative by its fifth Frobenius
+conjugate makes it the marked horizontal 2-neighbor of the positive
+representative. The checker matches the next seven 2-isogenies and
+checks the commuting 2-edges at both stages of the 47-chain.
+Thus the input is a single directed horizontal edge over the sextic
+residue field. Equivalently its two vertices are the two degeneracy
+images of the continued nine-step 2-chain. Taking a trace permits
+this choice of representative without changing the genus sum.
+The local computation can proceed without global elliptic coordinates. Over the unramified
+degree-six extension the two nonsplit tori of the elliptic surface
+split. At the two places the geometric component orders are 1 and
+3 (multiplicative types \(I_1,I_3\)), so the component groups and
+the formal groups contribute nothing modulo seven. The same holds
+for the optimal quotient by the prime-to-seven comparison.
+
+Put \(q=349\). On each split multiplicative coordinate the trace
+down to the nonsplit torus is exponentiation by
+\(1-q+q^2-q^3+q^4-q^5\). This exponent is 6 modulo seven.
+Equivalently the composition of restriction and trace on rational
+local classes is multiplication by six. Since both residue tori have
+the same seven-primary order after extension, trace induces an
+isomorphism on their point quotients modulo seven. Once the image of
+the marked difference in the optimal quotient torus is known, its
+nonvanishing can be checked over \(\mathbb F_{349^6}\) by raising
+each coordinate to \((349^6-1)/7\). One may first multiply by any
+prime-to-seven integer killing the component group. Distinguishing
+two CM roots or their two genus signs alone does not evaluate that
+quotient map.
+
+In the two-component model of \(X_0(N_0)\), pulling back a character
+of the optimal quotient torus gives a function on the ordinary part
+of the chosen component, up to a basepoint constant. Its possible
+zeros and poles are supersingular nodes. Ratios of its values at
+the two representatives cancel the constant. The ambient node set has
+25,122,816 elements. Since 349 is one modulo twelve, there are 29
+supersingular geometric \(j\)-values, all with automorphism group
+\(\{\pm1\}\), and \(\psi(2^8 47^2)=866{,}304\) cyclic subgroups per
+value. A calculation using nodes still has to isolate the two
+characters of the optimal quotient integrally at seven and evaluate
+their functions. This is the remaining map in the local test.
+
+* The complex computation and replay
+:PROPERTIES:
+:ID: org:01a232b3-8164-70bb-bc9a-c36056874fd7
+:ADDED: [2026-12-01 Tue 10:42]
+:END:
+
+The [[file:fricke_seed_heegner_geometry.json][oriented forms and cusp charts]] specify every term of the genus
+sum. Complex conjugation composed with Fricke pairs the 12 terms
+without fixed points. Six signed real parts suffice per embedding.
+The certificate minimizes the product of the transformed leading
+coefficient and cusp width. Its six minima, divided by 262,448,
+are 5, 4, 4, 2, 2 and 1. The slowest exponential scale is about
+27,483 terms. The [[file:fricke_seed_heegner_phases.json][local phase certificate]] assigns the two possible
+inducing characters at each of 2 and 47 to the signed coefficient
+embeddings. With the recorded additive character convention, a
+Dirichlet twist and its weight-two Fricke identity at
+\(i/\sqrt{N_{\rm twist}}\) exclude the wrong choice in each case.
+The geometric cutoffs use an upper bound of 40 on each coefficient
+of the cusp antiderivative. One obtains the local factors via the
+twisted newvector expansion of [[https://doi.org/10.1007/s00605-021-01537-5][Assing–Corbett, Proposition 4.1]]
+and [[https://arxiv.org/abs/1412.5570][Saha, Propositions 2.23, 2.28 and 2.30]].
+For a supercuspidal prime the unit-character expansion of its local
+Whittaker value uses additive Gauss coefficients times unit-modulus
+epsilon factors, restricted by the twist conductor. Parseval for
+the additive phase and Cauchy–Schwarz bound this by
+\(\sqrt{\varphi(p^{\min(k,e-k)})}\) for a nontrivial cusp depth
+(and by one at an endpoint). This gives bounds \(\sqrt8,\sqrt{46}\),
+and one at 2, 47 and 349. The coprime part is bounded by two via
+Deligne. The largest of the six cutoffs for absolute truncation
+error below \(10^{-12}\) in the full signed sum is 1,209,952.
+A rigorously evaluated point additionally requires checking the
+slash-operator phases and the integration against an independent
+expansion; period normalization is needed to recognize its coordinates.
+
+Every cusp image on \(A_g\) equals the image of infinity. All the
+cusps of \(X_0(N_0)\) are defined over \(\mathbb Q(\zeta_{752})\);
+the cusp denominator satisfies \(\gcd(c,N_0/c)\mid752\).
+The differences are torsion by Manin–Drinfeld. At the good primes
+13,537 and 19,553, which split completely in that cyclotomic field,
+point counts on the isogenous Weil restriction are \(13{,}522^2\)
+and \(19{,}521^2\). These orders are coprime, and neither residue
+characteristic divides the other count. Thus the optimal quotient
+has trivial torsion over the cusp field. Changing the cusp used
+for integration introduces no correction on the quotient.
+
+From =notes/C1308= regenerate the signed prime prefix and replay:
+
+#+begin_src sh
+FRICKE_PRIME_HIGH=200000 gp -fq fricke_seed_weight_two_primes.gp > /tmp/fricke-heegner-primes.txt
+sage -python fricke_seed_heegner_value.py --prime-table /tmp/fricke-heegner-primes.txt --check
+sage -python fricke_seed_heegner_geometry.py --check
+sage -python fricke_seed_heegner_phases.py --prime-table /tmp/fricke-heegner-primes.txt --check
+sage -python fricke_seed_heegner_residue.py --check
+sage -python fricke_seed_heegner_chains.py --check
+sha256sum -c fricke_seed_heegner.sha256
+#+end_src
+
+The next arithmetic gate is evaluating the integral optimal-quotient
+map on the marked CM difference at 349, or the finite localization
+at seven. Either result would test the named elliptic point. The
+symmetric-fifth rank and the conductor-20 ray class remain open.

@@ -21,7 +21,8 @@ marked-field elements. On the mirror side an integral starter
 has the specified valuation at 349 and satisfies the conductor-20
 condition at seven. A separate good prime obstructs each of its
 first five shifts. The ray ideal and the finite elliptic localization
-map remain open; the auxiliary elliptic curve has [[file:report--elliptic-rank-two.org][rank two]].
+map remain open. The auxiliary elliptic curve has [[file:report--elliptic-rank-two.org][rank two]]. Its
+[[file:report--heegner-point.org][specified Heegner point]] gives an elliptic input for both local tests.
 
 * One projected ideal in the mirror field
 :PROPERTIES:
