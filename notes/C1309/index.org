@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1309
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Gong-Xu email: gap in KKPY Thm 4.5 and whether faithful center base-change gives general formal Hodge atoms
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a23370-1bd1-775b-a6ea-874927cd6bc1
+:ADDED: [2026-12-01 Tue 14:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-01 Tue 14:08]
+  User: tavis
+:END:
+#+title: C1309 — Formal analogue of KKPY Theorem 4.5 via faithful center base-change
+#+date: 2026-12-01
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23370-1bd1-775b-a6ea-874888ecddff
+:ADDED: [2026-12-01 Tue 14:08]
+:END:
+
+Formal analogue of KKPY Theorem 4.5 via faithful center base-change
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23370-1bd1-775b-a6ea-8747113c3f65
+:ADDED: [2026-12-01 Tue 14:08]
+:END:
+
+Allowed paths: =notes/C1309/=, =notes/cubic-threefolds/=.
+Acceptance evidence: full-text comparison of KKPY (=arXiv:2508.05105v2= §4.2, §5.2–5.4), Gong–Xu (=arXiv:2609.21642v1= §§2–4), and =papers/cubic-stabilization-m1/=, isolating the exact gap in KKPY Theorem 4.5, testing rank-independence and formal-object transport of faithful center base-change, and specifying the research roadmap.
+
+* STARTED Analyze KKPY Theorem 4.5 gap and general formal Hodge-atom foundation
+:PROPERTIES:
+:ID: org:01a23370-1bd0-76da-a2f9-eeaa68c9dd23
+:ADDED: [2026-12-01 Tue 14:08]
+:END:
+
+Initial full-text analysis completed in [[file:report--formal-kkpy-4-5-analysis.org][report--formal-kkpy-4-5-analysis.org]].
+Next steps (pending user choice / Gong–Xu reply):
+1. Draft the general-rank Formal Blowup & Projective-Bundle Decomposition Theorem + formal $G$-atom foundation (integrating =lem:faithful-center-base-change=, =lem:hodge-fixed-comparison=, and =papers/hodge-atom-marker-ledger/=).
+2. Check coefficient-field descent of Iritani's ambient ($j=0$) paired isomorphism for rational polarization square classes (reciprocal-cubic connection) and compare with =arXiv:2610.40811=.
+3. Fetch and check Voisin's =arXiv:2611.14417= if desired.

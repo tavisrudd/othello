@@ -1,0 +1,92 @@
+#+title: C1309 — Analysis of the KKPY Theorem 4.5 Gap and Formal Hodge Atoms via Faithful Center Base-Change
+#+date: 2026-12-01
+
+* Sources consulted
+- KKPY: L. Katzarkov, M. Kontsevich, T. Pantev, T. Y. Yu, /Birational Invariants from Hodge Structures and Quantum Multiplication/, =arXiv:2508.05105v2= (litcache sha256 =2c5c9f0a...6ff64=), §§3.5, 4.2–4.3, 5.1–5.4.
+- Gong–Xu: T. Gong, S. Xu, /Irrationality of the first stabilization of a complex smooth cubic threefold/, =arXiv:2609.21642v1= (litcache sha256 =e9e7e390...787f=), §§2–4 (esp. Lemmas 3.4–3.5 and Theorem 3.6).
+- Rudd (=m1=): =papers/cubic-stabilization-m1/sections/{02-qdm-marker,03-blowup-centers,06-hodge-conservation,09-general-operations}.tex=.
+- Rudd (marker ledger): =papers/hodge-atom-marker-ledger/hodge_atom_marker_ledger.tex=.
+
+* 1. Exact anatomy of the gap in KKPY Theorem 4.5
+
+In KKPY §4.2 (pp. 45–47), Theorem 4.5 asserts a canonical isomorphism of maximal non-Archimedean analytic $F$-bundles between $(\widehat{\mathcal{H}}, \widehat\nabla)/\widehat{\mathcal{U}}$ for $\widehat X = \Bl_Z X$ and $(\mathcal{H}', \nabla')/\mathcal{U}'$ for $X' = X \sqcup Z^{\sqcup(r-1)}$ over nonempty analytic domains $\widehat{\mathcal{U}} \subset B_{\widehat X}$ and $\mathcal{U}' \subset B_{X'}$.
+
+The proof invokes Lemma 4.6 (a homogeneous convergence bound for power series in $k[p,p^{-1}][[y_1,\dots,y_m]]$ on $|y_i| < \epsilon$, $|p| \in (\epsilon^{-1/(2\alpha)}, \epsilon^{-1/(2\beta)})$) on Iritani's formal coordinate changes $(\tau(\tilde\tau), \varsigma_j(\tilde\tau))$ and bundle isomorphism $\Psi$ from [Iri25, Thm. 5.18], and then concludes in one sentence by "locally taking the quotient by the canonical foliations on the base of the over-maximal F-bundles."
+
+Four concrete gaps lie between Lemma 4.6 and Theorem 4.5:
+
+1. *Target landing failure (large higher-degree coordinates).*
+   The prescribed analytic base $B_Y$ requires $v_Y(Q) \in \mathrm{Amp}(Y)_{\mathbb{R}}$ and higher-degree bulk coordinates $|t_i| < 1$ ($\deg \alpha_i \ge 4$). At $Q = \tilde\tau = 0$, by homogeneity a nonzero target coordinate of degree $d \ge 4$ in $\varsigma_j$ is a complex multiple of $q^{(2-d)/(2(r-1))}$. Because $v(q) > 0$ (required for $v_{\widehat X}(\tilde Q) = R\operatorname{pr}^*\omega - [E]$ to be ample), $|q| < 1$ forces $|q^{(2-d)/(2(r-1))}| > 1$. Thus the unscaled image of Iritani's map lands *outside* the open unit discs $D_{<1}$ of $B_Z$. Lemma 4.6 proves convergence of the map, not that it lands in $B_{X'}$, nor that the target quantum products converge at those unscaled large coordinates.
+2. *Non-small complex divisor shifts $h_j$.*
+   Iritani's initial divisor shift $\delta_j(0,q,0) = h_j = \frac{2\pi i(j - 1/2)}{r-1} c_1(N_{Z/X})$ has norm $1$ in the non-Archimedean field $K$. Absorbing $\delta_j$ into the Novikov torus $T_Z$ via the divisor equation requires splitting $\exp_{\C}(h_j \cdot \beta)\exp_K((\delta_j - h_j)\cdot\beta)$ so that $\exp_K$ is only applied to $|\delta_j - h_j| < 1$. KKPY omits this step.
+3. *Openness / local isomorphism on the maximal quotient.*
+   KKPY never proves that the induced map between maximal bases (after quotienting the redundancy foliation / absorbing divisors) is an analytic isomorphism of open domains: one needs invertibility of the specialized Jacobian $J_R = d_{\tilde\tau} F_R(0)$ at a rigid point $(Q_*, q_*)$ and the analytic inverse function theorem for the divisor-absorption charts.
+4. *Inverse convergence and $u$-adic lattice preservation.*
+   KKPY does not verify simultaneous convergence of $\Psi^{-1}$ on the same domain, nor that $\Psi, \Psi^{-1}$ are regular at $u=0$ on the analytic domain (preserving the $u$-adic lattices).
+
+**How Gong–Xu patch this analytically (Theorem 3.6, pp. 15–18).**
+Working on the Hodge-class base $B_X^{\mathrm{Hdg}}$ (fixed locus of the Hodge group):
+- They introduce the grading symmetry $F_\lambda(x,u) = (S_\lambda x, \lambda^2 u)$ (Lemma 3.5) with $\lambda = s^{-1}$ ($v(\lambda) = -1$). Under $S_\lambda$, degree-$d$ target coordinates gain valuation $(d-2)(1 - \frac{1}{2(r-1)}) > 0$ ($d \ge 4$), pulling them strictly into $D_{<1}$, while the shifted Novikov valuation classes $R\omega - 2c_1(X)$ and $Ri^*\omega - \frac{c_1(N)}{r-1} - 2c_1(X')$ remain ample for $R \gg 0$.
+- They separately prove normal convergence of the *unscaled* target quantum products for $R \gg 0$ (using $|Q_Y^\beta| \le |s|^{(R-C)\omega_0\cdot\beta}$ to beat $M^{A+B\omega_0\cdot\beta}$), so Iritani's formal identities become analytic before applying $S_\lambda$.
+- They prove $\det J_0(q) = c(q')^m \ne 0$ by homogeneity and $\|J_0(q_*)^{-1}(J_R - J_0(q_*))\| < 1$ for $R \gg 0$, giving local analytic isomorphisms via $A_{\mathrm{src}}, A_{\mathrm{tar}}$.
+- Notably, Gong–Xu's Theorem 3.6 is *already* rank-independent on $B_X^{\mathrm{Hdg}}$ (up to finite étale covers of Novikov tori and the constant rescaling $u \mapsto \lambda^2 u$); only their Proposition 2.6 and §3.1 use rank 2.
+
+* 2. Assessment of the formal faithful center base-change programme
+
+**2.1 Rank-independence.**
+Every foundational ingredient in =m1= is 100% independent of rank:
+- =lem:faithful-center-base-change= (=03-blowup-centers.tex=) and =lem:hodge-fixed-comparison= (=06-hodge-conservation.tex=): Vandermonde injectivity of $\iota_j : R_{Z,\mathrm{src}}^{\mathrm{red}} \hookrightarrow A_j$ uses only graded completion, finiteness of bounded ample-degree slices of $\overline{\mathrm{NE}}(Z)$, separation of $N_1(Z)$ by algebraic divisors (all fixed by $G = \mathrm{Hod}$), and asymmetry (target variables $s_{j,k}$ absent from source).
+- =prop:generic-spectral-connection-splitting= (=02-qdm-marker.tex=): Sylvester invertibility block-diagonalizes $\nabla_{z\partial_z}$, all base/Novikov derivations, and the horizontal Poincaré pairing (nondegenerate on each block), and commutes with any reductive $G$ over the $G$-fixed base.
+- Independent unit-shift separation: the resultant of scalar-translated characteristic polynomials in $u_i - u_j$ separates the $r$ summands generically in any rank.
+- Rank 2 enters *only* in the downstream invariant (=lem:A0preserve=, =lem:cyclic-primary-persistence=, =prop:rank2-rigidity=). Even pairing horizontality (=lem:A0preserve=) generalizes: for any centered nilpotent $N$, $N^T P_0 = P_0 N$ gives $\ker(N^j)^\perp = \operatorname{im}(N^j)$ and $(A_0 x, y) + (x, A_0 y) = 0$ on $\ker N$ (giving $A_0(\ker N) \subset \operatorname{im} N$ in any rank). In rank 2, it proves $a_{21}=0$ universally, simplifying Gong–Xu's case-by-case check.
+
+**2.2 Formal analogue of KKPY Theorem 4.5 in full generality.**
+The faithful center base-change method establishes a complete, purely algebraic/formal analogue of KKPY Theorem 4.5 (and Theorem 4.11 for projective bundles) with *no* non-Archimedean analysis, *no* convergence estimates, *no* $u$-rescaling, and *no* finite étale torus covers:
+
+- *Object:* For any smooth projective $X/K$ ($K \subset \C$) and $(G, \epsilon_G)$-symmetric Weil cohomology theory $H^\bullet(-)$, form the formal reduced $G$-fixed A-model $F$-bundle $\mathrm{QDM}(X)^{\mathrm{red},G}$ over $R_X^G = \C[[X_d, u]]_{\mathrm{gr}}[v]$ with fraction field $K_X^G = \operatorname{Frac}(R_X^G)$.
+  - Note on $H^2(Z)^{\mathrm{transc}}$: for $G = \mathrm{Hod}$, Lefschetz $(1,1)$ gives $H^2(Z)^{\mathrm{Hod}} = \mathrm{NS}(Z)_{\Q}$, so no transcendental degree-2 variables occur. For smaller $G$ (e.g. $G = \Z/2$), transcendental $H^2$ classes have degree $0$, but by the divisor equation they drop out of all $d \ne 0$ invariants and enter $d = 0$ only polynomially (degree $\le 3$ in $\Phi$), so the graded-polynomiality hypothesis of =lem:faithful-center-base-change= still holds. Odd bulk variables are Grassmann, hence automatically polynomial.
+- *Formal Blowup Theorem:* Over Iritani's common target domain $A_{\mathrm{comp}}$ with fraction field $K_{\mathrm{comp}}$, there are *injective* continuous base-change maps $\iota_{\widehat X} : R_{\widehat X}^G \hookrightarrow A_{\mathrm{comp}}$, $\iota_0 : R_X^G \hookrightarrow A_{\mathrm{comp}}$, $\iota_j : R_Z^G \hookrightarrow A_{\mathrm{comp}}$ ($1 \le j \le r-1$) and a canonical $G$-equivariant regular isomorphism of formal paired $F$-bundles over $A_{\mathrm{comp}}[[z]]$ intertwining $\nabla_{z\partial_z}$, all base/Novikov derivations (by chain rule), and the Poincaré pairing (up to Tate suspension):
+  $$\iota_{\widehat X}^*\mathrm{QDM}(\widehat X)^{\mathrm{red},G} \;\cong\; \iota_0^*\mathrm{QDM}(X)^{\mathrm{red},G} \oplus \bigoplus_{j=1}^{r-1} \iota_j^*\mathrm{QDM}(Z)^{\mathrm{red},G}\langle j \rangle.$$
+- *Transport of entire formal atomic objects:* Over $\overline{K}_{\mathrm{comp}}[[z]]$, independent unit shifts keep the $r$ summands spectrally disjoint. Each geometric eigenvalue $\lambda \in \overline{K}_X^G$ carries a complete formal $G$-atomic block
+  $$\mathcal{A}_{X,\lambda} = (E_\lambda, \nabla_{z\partial_z}^0, \nabla_{\mathrm{base}}, (\cdot,\cdot)_\lambda, G\text{-action})$$
+  over $\overline{K}_X^G[[z]]$, and the comparison transports the *entire* multiset of formal $G$-atomic blocks (preserving arbitrary-rank Turrittin–Levelt / Katz–Deligne formal normal forms, pairings, and $G$-representations).
+
+**2.3 Equivalence relations, coefficient extensions, and decomposition operations.**
+- *Spectral / Galois-orbit level ($\mathrm{FAtoms}_G^K$):* Factor the reduced Euler characteristic polynomial $\chi_X^{\mathrm{red}}(T) = \prod_{\alpha \in \mathcal{O}(X)} f_\alpha(T)$ into irreducibles over $K_X^G$, with $\operatorname{mult}_\alpha(X) = \deg(f_\alpha)$. Under blowup, field embeddings $K_\bullet^G \hookrightarrow K_{\mathrm{comp}}$ refine irreducible factors while preserving total degree, yielding the exact algebraic analogue of KKPY (5.15):
+  $$\mathcal{O}(\widehat X) \twoheadleftarrow \mathcal{O}_{\mathrm{comp}}(\widehat X) \xrightarrow{\;\sim\;} \mathcal{O}_{\mathrm{comp}}(X') \twoheadrightarrow \mathcal{O}(X) \sqcup \mathcal{O}(Z)^{\sqcup(r-1)}.$$
+  This plugs *directly* into the occurrence-indexed marker ledger (=papers/hodge-atom-marker-ledger/=) to produce the formal atom set $\mathrm{FAtoms}_G^K$, chemical formula $\mathrm{CF}_G^{\mathrm{form}}(X)$, and Grothendieck-ring homomorphism $\mathrm{cf}_G^{\mathrm{form}} : K_0(\mathrm{Var}_K) \to \Z^{\oplus \mathrm{FAtoms}_G^K}$ (with product compatibility via $\Bl_Z X \times Y = \Bl_{Z \times Y}(X \times Y)$).
+- *Geometric formal block level ($\mathrm{FAtoms}_G^{K,F}$):* Define two formal $G$-atomic blocks over $L_1[[z]], L_2[[z]]$ to be equivalent if there exist $\C$-algebra field embeddings $L_1 \hookrightarrow L \hookleftarrow L_2$ into a common algebraically closed overfield $L$ over which they become regularly isomorphic (up to common scalar grading shift / Tate suspension). Transitivity is automatic by field amalgamation ($L_1 \otimes_{L_2} L_3$ modulo a maximal ideal). Conjugate roots in the same $\operatorname{Gal}(\overline{K}_X^G/K_X^G)$-orbit are equivalent via $\sigma : \overline{K}_X^G \xrightarrow{\sim} \overline{K}_X^G$, giving the formal analogue of KKPY Propositions 5.22–5.23: $\mathrm{FAtoms}_G^K \to \mathrm{FAtoms}_G^{K,F}$.
+
+**2.4 What is lost (and what is not lost) vs. the analytic framework.**
+- *Lost:*
+  1. Global analytic monodromy of $\widetilde U_X \to U_X$ around interior discriminant walls away from the large-volume cusp: since $\mathcal{O}(B_X^G) \hookrightarrow R_X^G$, $\mathcal{O}_{\mathrm{form}}(X) \twoheadrightarrow \pi_0(\widetilde U_X)$ can be strictly finer. *Crucial upside:* a finer partition before quotienting cannot weaken birational obstructions as long as blowup/bundle relations hold!
+  2. Transcendental/analytic $z$-structures: Stokes matrices and the $\widehat\Gamma$-integral lattice of flat sections at $z \ne 0$.
+  3. Direct evaluation at non-cusp rigid points $b \in U_X$ without a formal expansion/persistence path from the small-quantum locus.
+- *Preserved:* Full formal $z$-lattices and regular formal gauges in arbitrary rank, all Turrittin–Levelt slopes and formal exponents, horizontal Poincaré pairings over $\overline{K}$, full $G$-representations (rational Hodge structures modulo Tate twists), and all blowup/projective-bundle/disjoint-union/product operations.
+
+**2.5 Pairings, rational Hodge data, and the reciprocal-cubic problem.**
+- *General rational Hodge conservation:* The formal framework preserves $[E_\lambda/zE_\lambda] \in \mathrm{Rep}_\C(G)$ and the nondegenerate $G$-invariant pairing $(\cdot,\cdot)_\lambda$ over $\overline{K}$ on *every* block of *any* rank, generalizing =m1= Part II beyond rank-2/rank-3 blocks.
+- *Reciprocal-cubic obstruction (precise boundary):* On the reciprocal cubic pair $X_1, X_2$ over $\Q(\sqrt{-11})$, $H^3(X_1,\Q) \cong H^3(X_2,\Q)$ as rational Hodge structures, while every isogeny $J(X_1) \to J(X_2)$ has degree $3 \cdot \square$. For a simple non-CM rational Hodge structure with $\operatorname{End}_{\mathrm{Hdg}} = \Q$, the pairing scaling factor $\varphi^*\omega_2 = \lambda \omega_1$ defines a *purely rational* invariant $[\lambda] \in \Q^\times/(\Q^\times)^2$ (here $[3] \ne [1]$).
+  - *Why pure $\overline{K}$-formal atoms miss it:* Over $\overline{K} \supset \C$, $\sqrt{3}$ exists, collapsing $[3] = [1]$ in $(\overline{K}^\times)^2$.
+  - *What would be needed to capture it:* Either (a) descending the paired formal comparison on the ambient summand to a field $L$ with $3 \notin (L^\times)^2$ (delicate: for fourfold weak factorization, codimension $r=3$ introduces $i$ and $r=4$ introduces $\sqrt{-3}$, whose compositum $\Q(\zeta_{12})$ contains $\sqrt{3}$!), or (b) retaining integral / $\widehat\Gamma$ / real-Hodge-metric structures beyond pure $\overline{K}[[z]]$ formal connections.
+
+* 3. Recommended research plan and reply to Gong–Xu
+
+1. *Immediate high-EV deliverable (formal foundation paper / joint paper candidate):*
+   Write a clean, self-contained formal foundation of $G$-atoms and Hodge atoms:
+   - Formal Blowup & Projective-Bundle Decomposition Theorem (formal analogue of KKPY Theorems 4.5 & 4.11 in arbitrary rank, for any $(G, \epsilon_G)$-symmetric Weil cohomology theory, over $R_X^G$).
+   - Formal $G$-atoms $\mathrm{FAtoms}_G^K$ and geometric formal $G$-atomic blocks $\mathrm{FAtoms}_G^{K,F}$ via the occurrence-ledger construction (=hodge-atom-marker-ledger=), proving the $K_0(\mathrm{Var}_K)$ ring homomorphism, arbitrary-rank $G$-representation and formal-connection invariance, and explicit comparison with the analytic theory (what is preserved vs. Stokes/$\widehat\Gamma$/global monodromy).
+   - Pairing-horizontality generalization (=lem:A0preserve= in arbitrary rank, and its immediate simplification of Gong–Xu's rank-2 logarithmicity check).
+2. *Follow-up check (medium EV, targeted):*
+   Check whether the ambient summand's paired formal isomorphism in Iritani [Iri25, Thm 5.18] over $\Q$ (for $j=0$, where $h_0=0$) preserves the rational polarization square class $[\lambda] \in \Q^\times/(\Q^\times)^2$ (or real Hodge signature/positivity) across fourfold weak factorization — and compare with =arXiv:2610.40811= (integral Hodge structures and atoms of fourfolds) for the reciprocal-cubic problem.
+3. *What to ask Gong and Xu in the reply:*
+   - Share their exact list of issues in KKPY Theorem 4.5 (confirming whether they found anything beyond the four gaps above: target landing outside $D_{<1}$, norm-1 shifts $h_j$, Jacobian/openness on the maximal quotient, and $\Psi^{-1}$/lattice regularity).
+   - Note that their Theorem 3.6 already fixes the analytic blowup isomorphism in arbitrary rank on $B_X^{\mathrm{Hdg}}$ (up to finite étale torus covers and $u \mapsto \lambda^2 u$), while faithful center base-change gives a purely algebraic/formal analogue of KKPY Theorem 4.5 & 4.11 in arbitrary rank without non-Archimedean analysis or $u$-rescaling.
+   - Propose comparing the two foundations (analytic on $B_X^{\mathrm{Hdg}}$ vs. formal over $R_X^G$ + occurrence ledger) and potentially collaborating on a clean general-rank formal/analytic Hodge-atom foundation paper (plus checking whether Voisin's =arXiv:2611.14417= interacts with arbitrary-rank formal Hodge conservation).
+
+* Mystery ledger
+- *Settled:* Exact technical gap in KKPY Theorem 4.5 (four distinct omissions, led by unscaled higher-degree coordinates landing outside $D_{<1}$); rank-independence of =lem:faithful-center-base-change= and =lem:hodge-fixed-comparison=; exact formal analogue of KKPY (5.15) and Propositions 5.22–5.23; exact boundary of what is lost formally (global interior monodromy, Stokes/$\widehat\Gamma$ integral structure, non-cusp rigid-point evaluation).
+- *Open (evidence gap / next gate):*
+  1. Whether the ambient ($j=0$) paired formal comparison in Iritani [Iri25, Thm 5.18] can preserve a rational polarization square class $[\lambda] \in \Q^\times/(\Q^\times)^2$ without introducing $\sqrt{3}$ across codim-3 and codim-4 blowups (relevant to reciprocal cubics; gate: check coefficient field of $\Psi|_{j=0}$ in [Iri25, §5.8] and compare with =arXiv:2610.40811=).
+  2. Whether Gong–Xu identified any *additional* gap in KKPY Theorem 4.5 beyond the four identified above (gate: their reply).
+  3. Exact interaction with Voisin's =arXiv:2611.14417= (not yet fetched/read; separate follow-up if desired).
