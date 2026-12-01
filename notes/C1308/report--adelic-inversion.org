@@ -1,0 +1,232 @@
+#+title: Independent 7- and 47-power division fields in the Fricke family
+#+date: 2026-11-30
+
+* What the two torsion representations remember
+:PROPERTIES:
+:ID: org:01a22fd3-eb40-760c-8687-9a1983fc47c6
+:ADDED: [2026-11-30 Mon 21:19]
+:END:
+
+Let \(K=\mathbb Q(a)\), \(a=\sqrt{94}\), and \(E_t/K\) be the elliptic
+curve on the [[file:report--fricke-cycle-pair.org][reciprocal Fricke family]] defined below. There are infinitely
+many geometric isogeny classes with the two previously constructed
+Fano classes for which
+\[
+  \operatorname{im}(\rho_{7^\infty},\rho_{47^\infty})
+  =\mathrm{GL}_2(\mathbb Z_7)\times\mathrm{GL}_2(\mathbb Z_{47}).
+\]
+The seed \(t=0\) is among them. Thus arbitrarily deep Frobenius
+conditions on the 47-power torsion can be imposed independently of
+conditions on the 7-power torsion.
+
+There is exactly one intersection with the *whole* prime-to-47 tower.
+Write \(F_{47}=K(E_t[47^\infty])\) and let \(F^{(47)}\) be the compositum
+of \(K(E_t[n])\) over \(47\nmid n\). Then
+\[
+  F_{47}\cap F^{(47)}=K(\sqrt{-47})=K(\sqrt{-2}).
+\]
+The full adelic image also contains simultaneous scalar inversion.
+This prevents normalized functions with torsion-supported divisors from
+supplying the odd Kummer component sought in the [[file:report--targeted-prime-relations.org][unit search]].
+These are claims about division fields and a specified construction of
+classes. The Selmer rank of the positive-sign seed is still open.
+
+* Local input and an arithmetic progression
+:PROPERTIES:
+:ID: org:01a22fd3-eb40-760c-8687-9a180b5e4972
+:ADDED: [2026-11-30 Mon 21:19]
+:END:
+
+Put \(u_0=a-11,\ u=u_0(1+ta)/(1-ta),\ z=(5u^2-729)/(u^2-5)\)
+and \(d=z-5\). Take the short Vélu quotient \(y^2=x^3+Ax+B\) with
+\[
+ A=-27d^2(z+27)(z+243),\qquad
+ B=54d^3(z+27)(z^2-486z-19683),\qquad
+ \Delta=6^{12}d^6(z+27)^2z^3 .
+\]
+All parameter statements concern smooth fibres where these expressions
+are defined. Valuations give a uniformizer value one. The
+[[file:fricke_seed_torsion_units.json][arithmetic certificate]] gives the following seed data.
+
+| Residue characteristic | Place of \(K\) | Calculation |
+|------------------------+----------------+-------------|
+| 47 | \(a\) a uniformizer | \(v(A),v(B),v(\Delta)=1,1,2\) |
+| 349 | \(a\equiv276\) | \(v(z)=1,\ v(c_4)=0,\ v(\Delta)=3,\ v(j)=-3\) |
+| 13 | \(a\equiv9\) | 18 points, trace \(-4\), Frobenius discriminant \(11\bmod47\), a nonsquare |
+| 5 | \(a\equiv2\) | 9 points, trace \(-3\), Frobenius discriminant \(3\bmod7\), a nonsquare |
+
+Set \(D=13\cdot47\cdot349^2=74420411\). For \(t\in D\mathbb Z\),
+\(u-u_0=2t a u_0/(1-ta)\) has valuation at least 1, 3 and 2 at the
+chosen places over 13, 47 and 349 respectively. The denominator \(u^2-5\)
+stays a unit there, so the same bounds apply to \(z-z_0\). These
+congruences preserve the reduction at 13, the valuation-one factor
+\(z+27\) at 47, and the valuation-one factor \(z\) at 349. They suffice
+for the 47-adic and adelic-inversion conclusions. Restrict further
+to \(t\in115D\mathbb Z\) to preserve the reductions at 5 and 23
+used in the two Fano classes and the 7-adic image.
+
+* A copy of \(\mathrm{SL}_2(\mathbb Z_{47})\) acting only at 47
+:PROPERTIES:
+:ID: org:01a22fd3-eb40-760c-8687-9a17eb9aaa62
+:ADDED: [2026-11-30 Mon 21:19]
+:END:
+
+At the specified place over 349 the reduction is multiplicative. Over
+an unramified extension it is split, with Tate parameter of valuation
+three. Away from 349 the inertia matrices in the Tate basis are
+unipotent, with off-diagonal entry three times the respective tame
+character. In particular a pro-47 Sylow subgroup of inertia gives the
+*full* additive root group at 47. Its projections at primes other than
+47 and 349 vanish, since those unipotent images are pro-\(\ell\).
+At 349 the kernel of reduction of \(\mathrm{GL}_2(\mathbb Z_{349})\)
+is pro-349 and \(47\nmid349(349-1)(349+1)\), so the 349-adic projection
+also vanishes. This uses [[https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf][Tate uniformization]].
+
+The Frobenius at 13 has irreducible characteristic polynomial modulo 47.
+It therefore takes the first root group's line to a transverse line.
+Primitive lifts of the two directions form a \(\mathbb Z_{47}\)-basis;
+in this basis the two full root groups are the upper and lower elementary
+unipotents. They generate \(\mathrm{SL}_2(\mathbb Z_{47})\) by row
+elimination over the local ring. Conjugation preserves triviality of
+all other components. Thus this special linear group acts while fixing
+\(F^{(47)}\) pointwise.
+
+* Exact determinant constraint and the quadratic intersection
+:PROPERTIES:
+:ID: org:01a22fd3-eb40-760c-8687-9a160d428950
+:ADDED: [2026-11-30 Mon 21:19]
+:END:
+
+Let \(H=\operatorname{Gal}(\overline K/F^{(47)})\). The determinant
+is the cyclotomic character by the Weil pairing. At 47 its image on
+inertia is exactly \((\mathbb Z_{47}^{\times})^2\): local inertia
+has index two in the inertia over \(\mathbb Q_{47}\), and it fixes
+\(\sqrt{-47}=a\sqrt{-2}/2\), since adjoining the square root of the
+unit \(-2\) is unramified there. This is the quadratic character of
+the mod-47 cyclotomic extension. The rational cyclotomic inertia
+surjects onto \(\mathbb Z_{47}^{\times}\).
+
+Over the maximal unramified local field, adjoin \(s\) with \(s^6=a\).
+The change \(x=s^2X,\ y=s^3Y\) gives a good model, with valuations
+\((2,0,0)\) for its \(A,B,\Delta\) over the extended field.
+Consequently inertia on the whole prime-to-47 tower has order dividing
+six. This is the good-reduction direction of the
+[[https://wstein.org/papers/bib/Serre-Tate-Good_Reduction_of_Abelian_Varieties.pdf][Néron–Ogg–Shafarevich criterion]]. Restricting inertia to \(H\) can shrink
+its determinant by index dividing six. The square subgroup has only
+23- and 47-primary finite quotients, so it is unchanged. Conversely
+\(K(\sqrt{-47})=K(\sqrt{-2})\subset K(\mu_8)\subset F^{(47)}\),
+so every element of \(H\) has square determinant at 47. Together with
+the supported special linear group this proves
+\[
+   \rho_{47^\infty}(H)
+   =\{g\in\mathrm{GL}_2(\mathbb Z_{47}):\det(g)\in(\mathbb Z_{47}^\times)^2\}.
+\]
+The global determinant is unrestricted because \(K\) ramifies at 2
+and the rational 47-power cyclotomic tower is unramified there.
+Hence the global 47-adic image is all of \(\mathrm{GL}_2(\mathbb Z_{47})\).
+The fixed field of the displayed index-two subgroup is precisely
+\(K(\sqrt{-47})\), proving the asserted intersection. Equivalently,
+the adelic image is the fibre product of the full 47-adic group and
+the actual prime-to-47 image over their action on this quadratic field.
+For the terminology of division-field entanglements see
+[[https://ems.press/journals/rmi/articles/10143993][Daniels–Lozano-Robledo–Morrow]].
+
+* Independence at seven and simultaneous inversion
+:PROPERTIES:
+:ID: org:01a22fd3-eb40-760c-8687-9a154a78ea7b
+:ADDED: [2026-11-30 Mon 21:19]
+:END:
+
+On \(115D\mathbb Z\), the same multiplicative prime gives a full
+unipotent root group in the 7-adic projection since seven does not
+divide three. The Frobenius at 5 moves its residual line, giving the
+second root group. Again the cyclotomic determinant is full, so the
+7-adic image is \(\mathrm{GL}_2(\mathbb Z_7)\). Its unique quadratic
+subfield is \(K(\sqrt{-7})\): a quadratic character kills the two
+pro-7 elementary root groups, so factors through the determinant. This
+field ramifies over seven, whereas \(K(\sqrt{-47})\) is unramified there.
+The 7-power tower lies in \(F^{(47)}\), so its intersection with the
+47-power tower is \(K\). Galois disjointness gives the full product
+image. For example, at prime ideals of \(K\) splitting completely on
+\(E_t[7^m]\), the conditional density of irreducible Frobenius on
+\(E_t[47]\) is \(47/96\) for every \(m\ge1\). This follows from
+Chebotarev: the irreducible-matrix proportion in \(\mathrm{GL}_2(\mathbb F_q)\)
+is \(q/(2(q+1))\).
+
+There is an explicit auxiliary prime for the seed already at residue
+characteristic 49939. Take \(a\equiv12582\). The curve reduces to
+\(y^2=x^3+44081x+15153\); the two points \((6374,21622)\) and
+\((7323,5583)\) give a basis of \(E[7]\). Its Frobenius trace is
+\(-334\), giving discriminant \(19\bmod47\), a nonsquare. This place
+exhibits both prescribed behaviours at once.
+
+The progression still has infinitely many geometric isogeny classes.
+For any finite list of earlier fibres, choose a new prime splitting in
+\(K(\sqrt5)\) outside the modulus and the denominators of their
+\(j\)-invariants. As in the [[file:report--fricke-cycle-pair.org][Fricke argument]], impose the residue of a
+finite pole of \(j(t)\) there along with \(t\equiv0\bmod115D\). At a
+smooth specialization the new \(j\)-invariant is nonintegral at that
+place. Potentially good reduction distinguishes it from every earlier
+geometric isogeny class.
+
+For the inversion assertion on \(D\mathbb Z\), take a local inertia
+element sending \(s\) to \(-s\). The good model descends to the
+field of \(s^2\); the change of variables therefore acts by \([-1]\)
+on all prime-to-47 torsion. Its 47-adic determinant is a square. By
+the calculation of \(\rho_{47^\infty}(H)\), multiply by an element of
+\(H\) whose 47-adic component changes its action there to \(-I\).
+The resulting single element acts by \(-I\) at every level and is
+central in the torsion image.
+
+* Consequence for the missing class
+:PROPERTIES:
+:ID: org:01a22fd3-eb40-760c-8687-9a14f3be6c15
+:ADDED: [2026-11-30 Mon 21:19]
+:END:
+
+Let \(C=K(E_t[N])\), and let \(c\) be the restriction of this inversion.
+Take a nonzero rational function \(f\in C(E_t)\) whose divisor is
+supported on \(E_t[N]\), normalized to have leading Laurent coefficient
+one at the origin in the parameter \(-x/y\). Write \(m=\operatorname{ord}_O f\).
+The divisors of \(c(f)\) and \(f\circ[-1]\) agree, and comparison of
+leading coefficients gives \(c(f)=(-1)^m f\circ[-1]\).
+For \(P\in E_t[N]\) away from the zeros and poles,
+\[
+                    c(f(P))=(-1)^m f(P).
+\]
+The sign is a seventh power. Thus the Kummer class of this value is
+fixed by \(c\), and its projection to a character odd on \(c\) vanishes.
+The same holds for multiplicative products and norms to marked subfields,
+since inversion is central in the torsion image. In particular for the
+seed this excludes all such normalized torsion evaluations as sources
+of the faithful marked class, at every auxiliary torsion level. The
+argument allows functions with principal torsion-supported divisors;
+an arbitrary scaling factor could introduce an independent field element.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a22fd3-eb40-760c-8687-9a13ea98e78f
+:ADDED: [2026-11-30 Mon 21:19]
+:END:
+
+From =notes/C1308= run the following with SageMath 10.9.
+
+#+begin_src sh
+set -o pipefail
+sage -python fricke_seed_torsion_units.py | cmp - fricke_seed_torsion_units.json
+sha256sum -c fricke_seed_torsion_units.sha256
+#+end_src
+
+The [[file:fricke_seed_torsion_units.py][5,937-byte verifier]] checks the short model symbolically against a
+separate Vélu isogeny calculation and checks all three finite-field
+point counts by explicit enumeration and Sage cardinality. The
+[[file:fricke_seed_torsion_units.json][2,403-byte certificate]] records the normalized valuations and the
+progression. The image and Kummer assertions are deductions from these data.
+
+- The quadratic intersection is forced by roots of unity already present
+  in both towers. The local calculations exhaust the possibilities for
+  any further intersection.
+- The two Fano classes persist on the progression. Their construction
+  uses cycles rather than normalized torsion evaluations. The existence
+  and geometric origin of an additional pair on the positive-sign seed
+  remain open.

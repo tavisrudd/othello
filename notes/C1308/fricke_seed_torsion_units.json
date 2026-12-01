@@ -1,0 +1,128 @@
+{
+  "adelic_witnesses": {
+    "family": {
+      "local_u_square_minus_5_residues": {
+        "13": 12,
+        "349": 71,
+        "47": 22,
+        "5": 1
+      },
+      "local_z_residues": {
+        "13": 7,
+        "349": 0,
+        "47": 20,
+        "5": 1
+      },
+      "parameter_modulus": 74420411,
+      "valuation_z_plus_27_at_47": 1,
+      "with_fricke_cycle_modulus": 8558347265
+    },
+    "frobenius": {
+      "a_residue": 9,
+      "discriminant_mod_image_prime": 11,
+      "image_prime": 47,
+      "point_count": 18,
+      "prime": 13,
+      "reduced_A_B": [
+        8,
+        0
+      ],
+      "trace": -4
+    },
+    "frobenius_mod_7": {
+      "a_residue": 2,
+      "discriminant_mod_image_prime": 3,
+      "image_prime": 7,
+      "point_count": 9,
+      "prime": 5,
+      "reduced_A_B": [
+        1,
+        4
+      ],
+      "trace": -3
+    },
+    "multiplicative": {
+      "a_residue": 276,
+      "prime": 349,
+      "valuation_z_c4_discriminant_j": [
+        1,
+        0,
+        3,
+        -3
+      ]
+    },
+    "seed_split_at_seven_irreducible_at_47": {
+      "a_residue": 12582,
+      "discriminant_mod_image_prime": 19,
+      "image_prime": 47,
+      "independent_seven_torsion": [
+        [
+          6374,
+          21622
+        ],
+        [
+          7323,
+          5583
+        ]
+      ],
+      "point_count": 50274,
+      "prime": 49939,
+      "reduced_A_B": [
+        44081,
+        15153
+      ],
+      "trace": -334
+    }
+  },
+  "field_radicand": 94,
+  "valuations_at_unique_primes": {
+    "11": {
+      "dual_kernel_square_class": 1,
+      "j_invariant": 0,
+      "model_A_B_discriminant": [
+        2,
+        4,
+        6
+      ],
+      "ramification_index": 1,
+      "residue_degree": 2,
+      "untwisted_A_B_discriminant": [
+        0,
+        1,
+        0
+      ]
+    },
+    "2": {
+      "dual_kernel_square_class": 1,
+      "j_invariant": 29,
+      "model_A_B_discriminant": [
+        37,
+        49,
+        106
+      ],
+      "ramification_index": 2,
+      "residue_degree": 1,
+      "untwisted_A_B_discriminant": [
+        17,
+        19,
+        46
+      ]
+    },
+    "47": {
+      "dual_kernel_square_class": 1,
+      "j_invariant": 1,
+      "model_A_B_discriminant": [
+        1,
+        1,
+        2
+      ],
+      "ramification_index": 2,
+      "residue_degree": 1,
+      "untwisted_A_B_discriminant": [
+        1,
+        1,
+        2
+      ]
+    }
+  }
+}

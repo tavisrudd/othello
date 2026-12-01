@@ -33,6 +33,10 @@ geometry accounts for every class in a seven-adic Selmer group.
   tests because their reductions at seven are supersingular and ordinary.
   For the supersingular seed, the [[file:../C1308/report--seed-local-unit-equations.org][five local equations and maximal order]]
   reduce the upper bound to one component of a ray class group.
+- *Division fields.* Infinitely many geometric isogeny classes with the Fano
+  pair have [[file:../C1308/report--adelic-inversion.org][independent, full 7- and 47-adic images]]. Auxiliary Frobenius
+  conditions at 47 can be imposed while keeping the 7-adic congruence
+  conditions fixed at any finite level.
 - *Analytic rank on 176c2.* A [[file:../C1308/report--joint-frobenius-and-period.org][working proof]] gives exact order two
   for the symmetric-fifth L-function at \(s=3\). It uses a nonzero
   Fano class at 29 and the [[file:../C1308/report--inertia-and-shimura-cohomology.org][unitary cohomology comparison at 349]].

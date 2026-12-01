@@ -52,7 +52,15 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   class rank. In the full degree-96 integer ring, [[file:report--targeted-prime-relations.org][17 targeted ratios]]
   yield a seven-dimensional space of products meeting the local tests.
   Every nonzero product in that space retains obstructions at seven or
-  more other rational primes. The global unit images and Selmer ranks remain open.
+  more other rational primes. The new 24-source correction clears the
+  places over 367 and 1373; every correction of the chosen product in
+  that pool still has at least fourteen other detecting primes. The global
+  unit images and Selmer rank of this fibre remain open.
+- On an explicit progression with the two Fano classes, the
+  [[file:report--adelic-inversion.org][7- and 47-power division fields]] are linearly disjoint over \(K\)
+  and both images are full. Simultaneous inversion at every torsion
+  level explains why normalized torsion evaluations miss the required
+  odd Kummer component.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two
