@@ -20,6 +20,8 @@ the native relation search. Constructing enough global elements and
 bounding the remaining ray class component are still necessary for a
 Selmer upper bound. The [[file:report--relative-ray-and-fixed-support.org][fixed-prime calculation]] specifies the
 one orbit at 349 on which to target candidate generation.
+The [[file:report--equivariant-denominator.org][general denominator criterion]] identifies the group hypothesis
+and explains where the two-coefficient formula applies.
 
 * From six signed valuations to one denominator ideal
 :PROPERTIES:

@@ -1,0 +1,196 @@
+#+title: Testing equivariant Kummer valuations by one denominator ideal in the base field
+#+date: 2026-11-30
+
+* The base-field criterion
+:PROPERTIES:
+:ID: org:01a23006-b11a-7493-8989-9e1dff90bed1
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+The [[file:report--degree-sixteen-support.org][degree-16 test for the Fricke fibre]] is an instance of a general
+fact. On a one-dimensional residual character, a prime of the base
+sees either zero at every prime above it modulo \(\ell\), or a
+nonzero value at every one. A denominator ideal can record the largest
+absolute valuation in that fibre. This gives an exact divisibility
+test downstairs for each proposed element.
+
+Let \(E/F\) be a finite Galois extension of number fields, let
+\(\ell\) be prime, and take \(u\in E^\times\). Suppose there is a
+character \(\chi:\operatorname{Gal}(E/F)\to\mathbb F_\ell^\times\)
+such that \([gu]=\chi(g)[u]\) in \(E^\times/E^{\times\ell}\), written
+additively. Let \(S\) contain the finite primes of \(F\) ramified in
+\(E/F\). Define the integral ideal of \(\mathcal O_F\)
+\[
+ J=\{a\in\mathcal O_F: au,\ a/u\in\mathcal O_E\}.
+\]
+Then for every \(v\notin S\),
+\[
+ v(J)=\max_{w\mid v}|w(u)|,\qquad
+ \ell\mid v(J)\quad\Longleftrightarrow\quad
+ \ell\mid w(u)\ \text{for every }w\mid v.
+\]
+All valuations are normalized to take values in \(\mathbb Z\). Indeed
+\(w(a)=v(a)\) outside \(S\). The two integrality conditions give the
+maximum formula. For \(w'=g^{-1}w\) the eigenclass hypothesis gives
+\(w'(u)\equiv\chi(g)w(u)\bmod\ell\). Every multiplier is nonzero, so
+divisibility of the maximum is equivalent to simultaneous
+divisibility. Vanishing of \(v(J)\) detects ordinary unit support as
+well. The proof permits nonabelian Galois groups and requires no bound
+on \(\ell\) once the displayed eigenclass hypothesis holds.
+
+* Inversion and a formula using coefficients in the base
+:PROPERTIES:
+:ID: org:01a23006-b11a-7493-8989-9e1c1a7399a7
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+Suppose \(c\) is an involution with \(cu=u^{-1}\), and let
+\(D=E^{\langle c\rangle}\), \(t=u+u^{-1}\). Now
+\[
+ J=\{a\in\mathcal O_F: at\in\mathcal O_D\}.
+\]
+Indeed at any \(w\) with \(w(u)\ne0\) the two summands have distinct
+valuations and \(w(t)=-|w(u)|\). At a unit place \(t\) is integral.
+This equality of ideals holds even at ramified places. The use of
+unramified primes in the preceding theorem removes the ramification
+index from the divisibility test. Centrality of \(c\) is unnecessary
+for taking this trace.
+
+Here is a way to compute the test using coefficients in \(F\) without
+a maximal-order basis for \(E\). Write
+\[
+ f(T)=\operatorname N_{D/F}(T-t)=T^m+a_1T^{m-1}+\cdots+a_m,\qquad
+ h=\operatorname{lcm}(1,\ldots,m),
+\]
+and form the integral ideal
+\[
+ W=\bigl(\mathcal O_F+\textstyle\sum_{j=1}^m
+              a_j^{h/j}\mathcal O_F\bigr)^{-1}.
+\]
+Outside \(S\), \(W=J^h\) locally. To prove this, extend \(v\) to an
+algebraic closure with its base normalization. If the smallest root
+valuation is \(s<0\) and occurs \(j\) times, the product of those
+roots is the unique least-valuation term in the \(j\)th elementary
+symmetric function. All the other coefficients satisfy
+\(v(a_i)\ge is\). Thus \(v(W)=-hs\). If every root is integral then
+\(v(W)=0\), including when \(t=0\). Consequently the outside-\(S\) part of \(W\) is
+an \((h\ell)\)th ideal power exactly when the projected valuations are
+all divisible by \(\ell\). If \(\gcd(h,\ell)=1\), testing for an
+\(\ell\)th power already suffices. Without inversion one can apply
+the coefficient construction to \(u\) and \(u^{-1}\) together.
+
+Where the rational primes being tested are also unramified in
+\(F/\mathbb Q\), the elementary divisors of \(\mathcal O_F/J\) give
+the [[file:report--degree-sixteen-support.org][integer Smith test]]. To remove entire rational primes from the
+test, take \(S\) to include every place above each excluded rational
+prime. These choices concern the final integer implementation. The
+ideal criterion itself is local at each place of \(F\).
+
+* Why the sextic formula uses only two coefficients
+:PROPERTIES:
+:ID: org:01a23006-b11a-7493-8989-9e1b7ac804a7
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+For a cyclic sextic \(E/F=\langle q\rangle\), take
+\(\ell\equiv1\bmod 6\) and \(d\in\mathbb F_\ell^\times\) of order
+six. One can lift the residual \(q=d\) projector to an integral group
+ring element \(b\) annihilated by \(\Phi_6(q)\). Indeed
+\((T^6-1)/\Phi_6(T)\) vanishes on the other rational factors and is a
+unit at both primitive roots modulo \(\ell\). Multiply it by an
+integral lift of a polynomial taking the desired reciprocal at \(d\)
+and zero at \(d^{-1}\). For \(u=\alpha^{b(q)}\), the signed valuations
+are \(x,y,y-x,-x,-y,x-y\) around a split orbit. At a nonsplit orbit
+they vanish by the faithful rational character relation. Inversion
+fixes a cubic intermediate field. For the coefficients in
+\(f(T)=T^3-e_1T^2+e_2T-e_3\), the Fricke calculation therefore gives
+the ideal identity
+\[
+      (\mathcal O_F+e_2\mathcal O_F+e_3\mathcal O_F)^{-1}=J^2 .
+\]
+The local identity is \(|x|+|y|+|y-x|=2\max(|x|,|y|,|y-x|)\). It
+explains why the two unweighted coefficients work for every such
+cyclic sextic extension and prime, including the seed at seven. It
+also gives the exact integral normalization of its degree-16 ideal.
+
+* A split cyclotomic counterexample to the unweighted extension
+:PROPERTIES:
+:ID: org:01a23006-b11a-7493-8989-9e1a704951b1
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+Take \(E=\mathbb Q(\zeta_{17})\), \(F=\mathbb Q\), \(\ell=17\),
+\(q(\zeta)=\zeta^3\), and \(\alpha=2-\zeta\).
+Its norm is the prime \(p=131071\), which splits completely.
+Put \(v=(-16,3,9,-7,13,-12,-2,-6)\) and let \(b=(-v,v)\) on the
+sixteen successive powers of \(q\). Since \(v_i\equiv3^i\bmod17\)
+and \(1/16\equiv-1\bmod17\), \(b\) lifts the projector to
+\(q=3^{-1}\bmod17\). Put \(u=\alpha^{b(q)}\). The involution
+\(q^8\) inverts \(u\), and at the sixteen primes dividing \(p\) its
+valuations are exactly the entries of \(b\), in orbit order.
+
+For \(t=u+u^{-1}\) the ordinary common denominator of the coefficients
+of its degree-eight polynomial is \(p^{68}\). Its exponent is the sum
+of the eight pole orders, all positive, so the constant coefficient
+attains it. This is a seventeenth power even though every one of the
+sixteen projected valuations fails divisibility by seventeen. The
+true denominator \(J=(p^{16})\) detects the failure. This example
+retains both the eigencharacter and exact inversion; the failed step
+is replacing the maximum by an unweighted sum.
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+sage -python equivariant_denominator_example.py --check
+#+end_src
+
+The [[file:equivariant_denominator_example.sha256][checksum manifest]] pins the 3,526-byte checker and its 623-byte
+output. The replay compares the folded polynomial with the full
+characteristic polynomial, computes the scalar denominator of \(t\)
+in the integral cyclotomic basis, and recomputes the maximum from the
+weighted coefficients. The split-prime valuation calculation above
+gives an independent proof.
+
+The [[file:equivariant_denominator_seed.py][Fricke seed cross-check]] compares the weighted ideal with the
+specialized two-coefficient ideal. It verifies \(W=I^3\) exactly
+for \(X+Y-41\) and \((X+Y)^7\), and confirms that \(I\) is a square
+in both cases. After removing the primes in \(S\), PARI's
+=idealispower= rejects the first ideal as a seventh power and accepts
+the second, agreeing with the Smith calculation. From =notes/C1308=
+run =sage -python equivariant_denominator_seed.py --check=. The
+[[file:equivariant_denominator_seed.sha256][seed-check manifest]] pins the 3,182-byte script, its 470-byte output
+and the arithmetic inputs.
+
+* Literature comparison and mystery ledger
+:PROPERTIES:
+:ID: org:01a23006-b11a-7493-8989-9e19659e0f3d
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+The comparison below is bounded. Three sources were read in part and
+none in full. A priority claim or a performance comparison would
+require additional work.
+
+- [[https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#idealispower][PARI/GP, idealispower]], partial, official online manual entry.
+  PARI tests whether a supplied fractional ideal is an ideal power
+  and can return its root. This is the existing implementation against
+  which to compare the last step. The theorem above identifies which
+  ideal in the smaller field tests a given upstairs eigenclass.
+- [[https://arxiv.org/html/2002.12332][Biasse, Fieker, Hofmann and Page]], partial, arXiv v4 HTML,
+  Definition 2.1 and §4.3. Their group-algebra identity expresses the
+  identity using subgroup norms and underlies reconstruction of
+  \(S\)-unit groups via subfields and saturation. The denominator
+  criterion here decides the support of one supplied element.
+- [[https://doi.org/10.1090/S0025-5718-1987-0866107-1][Gras, Special Units in Real Cyclic Sextic Fields]], partial,
+  §§1–2 of the published paper via a web-rendered PDF. Gras already
+  uses the \(\Phi_6\) relation to describe relative units. The
+  hexagonal valuation pattern in the sextic case arises from that
+  same relation.
+
+- Settled. The maximum criterion generalizes; the cheaper
+  two-coefficient identity follows from sextic symmetry. The cyclic
+  degree-16 example separates those two facts.
+- Open. The exact degree and speed advantage over established ideal
+  operations depends on how the candidate and the field are presented.
+  The arithmetic obstruction at 349 is a question about an ideal
+  *class*. Detecting an ideal power alone cannot decide it.
