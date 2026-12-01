@@ -506,14 +506,16 @@ residue-field coordinates on a dual isogeny Selmer group cuts out \(R\).
 The Heegner trace reduces to a horizontal 2-isogeny. Two explicit
 principal divisors encode the desired seventh-power residues. On the
 genus-517 curve, 63 weight-two inputs generate all coefficient spaces
-used by the two Miller chains. The remaining calculation is to evaluate
-those sections on the cusp jets, elliptic fibres and nodes, then run
-the chains on the marked edge. A point strict at seven and nonzero at
+used by the two Miller chains. All 63 now have values at both marked
+CM vertices in the Fourier basis. An explicit control function gives
+a residue of order seven on that edge. The two prescribed functions
+still require cusp jets, elliptic-fibre conditions and node evaluations
+to construct their Miller chains. A point strict at seven and nonzero at
 349 would detect the original ideal. Passing from such an elliptic point
 to the conductor-20 mirror witness requires the additional marked lift.
 
 - [[file:../C1308/report--toric-character-at-349.org][Quotient character lattice]] → [[file:../C1308/report--marked-hecke-and-miller.org][Hecke line and annihilator]] → [[file:../C1308/report--marked-cm-coordinates.org][marked endpoints and branches]]
-- [[file:../C1308/report--principal-miller-divisors.org][Principal divisors]] → [[file:../C1308/report--bounded-miller-at-349.org][bounded Miller evaluation]] → [[file:../C1308/report--modular-miller-sections.org][modular sections]] → [[file:../C1308/report--mixed-hecke-orbit.org][63 inputs and the outstanding marked evaluations]]
+- [[file:../C1308/report--principal-miller-divisors.org][Principal divisors]] → [[file:../C1308/report--bounded-miller-at-349.org][bounded Miller evaluation]] → [[file:../C1308/report--modular-miller-sections.org][modular sections]] → [[file:../C1308/report--mixed-hecke-orbit.org][63 marked values per vertex and the nonzero control]]
 
 Some native Ergodis evidence for this branch lives in the private
 sibling checkout. The linked reports identify which calculations use it.

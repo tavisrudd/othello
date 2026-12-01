@@ -18,7 +18,8 @@ logarithmic weight two. Genus 517 and 96 cusps give
 \(517+96-1=612\). These are dimensions of modular-form spaces.
 For the two actual divisors, just *63 weight-two forms*, using
 individual Hecke indices through 17, generate everything the
-calculation needs. The two marked seventh-power residues are still open.
+calculation needs. All 63 have been evaluated at both marked CM points. The two prescribed
+seventh-power residues are still open.
 
 The first translate has an independent geometric witness. On the
 fibre at 20, normalized degree-three isogenies transport both
@@ -196,6 +197,71 @@ the excess counts over the reduced fibres gives these bounds. They
 apply to this affine-coordinate ansatz. More general modular
 sections are covered by the positive certificate above.
 
+* All 63 generators at the two marked CM vertices
+:PROPERTIES:
+:ID: org:01a233e3-7e81-71dd-9406-1caa1d34ea70
+:ADDED: [2026-12-01 Tue 16:14]
+:END:
+
+The [[file:../../../ergodis-private/analysis/miller-grid/marked_endpoint_coordinates.json][two 63-entry rows]] give the values of the generators in the
+same order and differential convention as the product calculation.
+They belong to the two oriented complex multiplication (CM) vertices
+of the horizontal edge, candidates 7 and 6 in the
+[[file:report--marked-cm-coordinates.org][marking certificate]]. Each row contains 27 single-endpoint forms
+and four mixed traces for each odd Hecke index from 1 through 17.
+
+The marking determines the ordered 47-lines and the distinguished
+two-torsion point. Normalize its short abscissa to \(2B/3\), with
+\(B=1-(1-2t^2)^2\). The normalized quotient isogenies then preserve
+the chosen invariant differential. Sum over Frobenius orbits of cyclic
+kernels and divide by the index. At index nine there are twelve cyclic
+kernels and one additional quotient by the full three-torsion. A
+line followed by its dual kernel verifies that the latter contributes
+one copy of the seed. All sums descend to the specified sextic field.
+
+The geometric and Fourier endpoint bases have change-of-basis
+determinant 315 modulo 349. The two cusp charts give one level-94
+series in \(q\) and the other in \(q^{47}\). In the respective
+level-94 parameters, coefficients through order 24 identify each
+endpoint form and five further coefficients agree. An independent
+point calculation over \(\mathbb F_{349^{138}}\) recovers all 27
+endpoint values and the four untranslated mixed traces at each
+vertex. Direct summation on the Tate curve also recovers all four
+mixed expansions through order 17 at the multiplicative/transverse
+cusp.
+
+** A nonzero seventh-power control on the marked edge
+:PROPERTIES:
+:ID: org:01a233e3-7e81-71dd-9406-1ca903ff6a60
+:ADDED: [2026-12-01 Tue 16:14]
+:END:
+
+Let \(A\) be the marked short abscissa divided by 180 and put
+\(f=y F_{00}/A\). Exchanging the ordered 47-lines negates the mixed
+trace \(F_{00}\) and fixes \(A\). The simultaneous sign change of
+\(y\) therefore makes \(f\) a rational function on the descended
+curve \(Y\). Both marked values are finite and nonzero. For
+\(z=f(P_7)/f(P_6)\), in the fixed ascending sextic power basis,
+\[
+ z^{(349^6-1)/7}=(146,60,62,25,264,188).
+\]
+This element has order seven. The same signal survives passage to
+the norm-one torus of order 350. If \(N\) denotes the norm to
+\(\mathbb F_{349^2}\), then \((N(z)/N(z)^{349})^{50}\) is the
+inverse of the displayed symbol. This example exercises the marked
+branches, double-sum orientation and residue test together. The
+divisors of the two functions prescribed by the Hecke quotient
+are different. Their values and the resulting Selmer bound remain
+open.
+
+Run =nix shell nixpkgs#sage -c sage -python notes/C1308/fricke_seed_marked_chord_checks.py --check=
+from the Othello root. The [[file:fricke_seed_marked_chord_checks.py][standalone checker]] uses the two existing
+CM marking files, the elliptic group law and direct finite-field sums.
+The [[file:fricke_seed_marked_chord_checks.json][values and control]] and [[file:fricke_seed_marked_chord_checks.sha256][checksum manifest]] replay independently
+of Ergodis. For all higher Hecke translates and the basis conversion,
+the [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][private replay]] also uses the native Ergodis sextic product worker
+and Sage/PARI isogeny and polynomial arithmetic.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a233a4-d2d2-72a9-8d47-912a16af1c2c
@@ -207,12 +273,20 @@ sections are covered by the positive certificate above.
   divisors, all missing directions at cutoff 17 are in a weight and
   sign that the eight coefficients never use. The cusp and Fourier
   minors and the pencil argument account for the difference.
-- *Computational gate.* Implement the 63 inputs on the cusp jets,
-  elliptic fibres and supersingular node divisors, with at least one
-  direct marked-fibre and independent local-expansion check. Then
-  construct the two bounded Miller chains and evaluate them at the
-  CM edge. Formal Fourier data certify generation but do not give
-  those marked values.
+- *Computational gate.* The 63 marked CM values and a nonzero control
+  symbol are available. Complete the required cusp jets at both cusp
+  fibres, the elliptic-fibre conditions and the evaluations on the
+  supersingular node divisors. Use them to construct the two prescribed
+  Miller chains and evaluate those chains at the marked edge.
+  Six closed cusps suffice for the vanishing tests. At each of the
+  two widths, 47 and 94, the two multiplicative/transverse orderings
+  give rational cusps. The remaining 46 cusps are indexed by a
+  nonzero difference modulo 47. Frobenius multiplies it by
+  349 modulo 47, which has order 46 (its square is 24 and its
+  23rd power is −1). Vanishing through a specified order at one
+  representative implies the same at all its conjugates for a
+  section over the prime field. Keep the full degree-46 residue
+  field when forming those linear constraints.
 - *Arithmetic gate.* Even a nontrivial marked value would still
   require the independent depth comparison at seven for the
   proposed Selmer application. Seven-primitivity of this Heegner
