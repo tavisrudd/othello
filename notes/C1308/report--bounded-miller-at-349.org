@@ -225,11 +225,17 @@ vanishes on the entire injective grid. Every one of the 480 endpoint
 kernels passed a Vélu codomain check. Their products on each of the
 ten fibres recover the full division polynomial. The private
 [[file:../../../ergodis-private/analysis/miller-grid/README.md][native arithmetic report and replay]]
-at revision =e070a7a1= contains the pole estimates, section indices,
+at revision =853ed548= contains the pole estimates, section indices,
 minors and timings. On the same first fibre, multiplication of \(U,V\)
 took 2.23 seconds in the original quotient algebra, 1.69 milliseconds
 in split Sage coordinates and 60.3 microseconds in native code. These
 are warm multiplication costs after building both representations.
+Starting with the loaded grid and its kernel traces, the 67 section
+vectors now take 58.1 milliseconds to construct, down from 6.17
+seconds in the first split-grid implementation. Both perform the
+same 98 native products. Indexing the endpoints and gathering their
+packed traces account for the improvement. Both produced identical
+vectors. Computing the independent minors is timed separately.
 
 * Remaining question and replay
 :PROPERTIES:
