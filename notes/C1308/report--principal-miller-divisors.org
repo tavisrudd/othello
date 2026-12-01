@@ -1,0 +1,75 @@
+#+title: Exact principal divisors for the Heegner residue at 349
+#+date: 2026-12-01
+
+* Integral input for the two function evaluations
+:PROPERTIES:
+:ID: org:01a2331f-4dc9-73f8-b3c1-3a136454745d
+:ADDED: [2026-12-01 Tue 12:40]
+:END:
+
+The [[file:fricke_seed_toric_miller_divisor.json][divisor certificate]] reconstructs both principal divisors on the
+genus-2,209 quotient \(Y\), in the coefficient basis \((1,\sqrt3)\).
+Their functions are to be evaluated at the [[file:report--marked-cm-coordinates.org][two marked CM vertices]].
+The large support is a feature of the integral lift. A compact
+generator suffices to reproduce it.
+
+| Coefficient | Support on \(Y\) | Degree of positive part | Largest absolute coefficient |
+|-------------+----------------+-------------------------+------------------------------|
+| \(1\)        |        784,752 |     579,805,990,356,675,136 |            8,134,366,146,464 |
+| \(\sqrt3\)   |        784,752 |     333,786,462,839,022,848 |            4,915,437,583,072 |
+
+The negative part has the same degree in each row. The two supports
+are both the complement of the 336 Frobenius-fixed sheets among all
+785,088 geometric sheets. Each pair of sheets related by the deck
+involution has opposite coefficients. The array stores one sheet per
+pair, and both coefficient coordinates.
+
+* Why these divisors are principal
+:PROPERTIES:
+:ID: org:01a2331f-4dc9-73f8-b3c1-3a12e219c660
+:ADDED: [2026-12-01 Tue 12:40]
+:END:
+
+Start with the residual Hecke character \(r\) in the two coefficient
+coordinates. A lift \(L\) with \(L\equiv47r\bmod7\) is assembled from
+integral columns of the fixed tame projectors. A signed dyadic block is
+a numerator column of \(32e_2\) up to sign. The 47-adic columns are
+those of \(2256e_{47,5}\). Writing the lift in these columns puts it in
+the image of integral correspondences on the full normalization.
+On that image the degree-24 operator \(P(T_3)\) vanishes on the
+normalization Jacobian. Indeed, its composition with the numerator
+projector is zero in the rational endomorphism algebra, and the
+integral endomorphism group is torsion-free. This kills the divisor
+classes themselves.
+
+Apply \(1-F\), with \(F\) Frobenius on the marked nodes, and take the
+norm of the resulting principal divisors from the normalization to
+\(Y\). The quotient map has degree 32. In the signed-sheet coordinates
+the exact output is therefore \(32P(T_3)(1-F)L\); it reduces to
+\(32\cdot144\cdot2\cdot47\,r=6r\pmod7\). The checker verifies this
+identity entry by entry and verifies the four residual actions of
+\(T_3,T_5,T_{19},F\) on the original character. Expanded and factored
+implementations of \(P(T_3)\) agree as integer arrays. The seventh-power
+test is insensitive to the nonzero scalar 6. Simply dividing the
+integer array by its coefficient gcd can introduce a nonprincipal
+divisor.
+
+* Reproducibility
+:PROPERTIES:
+:ID: org:01a2331f-4dc9-73f8-b3c1-3a11655eb7ac
+:ADDED: [2026-12-01 Tue 12:40]
+:END:
+
+From this directory with SageMath 10.9, run
+
+#+begin_src sh
+OPENBLAS_NUM_THREADS=1 sage -python fricke_seed_toric_miller_divisor.py --check
+sha256sum -c fricke_seed_toric_principal_divisors.sha256
+#+end_src
+
+Add ~--dump /path/to/divisor.npy~ to emit the array. The SHA-256 in the
+certificate covers the 6,280,704 coefficient bytes in row-major
+little-endian signed 64-bit order, excluding the NumPy header.
+Reloading the emitted array reproduces the same digest. Computing the
+functions of these or equivalent divisors remains the step that
+decides the target residue.
