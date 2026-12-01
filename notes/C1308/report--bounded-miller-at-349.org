@@ -13,7 +13,8 @@ individual rational functions of pole degree at most *8,838*. The
 the prime field. Only the marked evaluations need the sextic field.
 The [[file:fricke_seed_toric_miller_schedule.json][packed schedules]] use 144 and 157 function witnesses respectively,
 including the terminal witness. They require an ordinary Jacobian
-calculation for each of the two [[file:report--principal-miller-divisors.org][balanced coefficient carries]].
+calculation for each of the two [[file:report--principal-miller-divisors.org][balanced coefficient carries]]. The primitive principal divisors now
+reduce the ordinary counts to 904 and 879, respectively.
 
 One bounded addition supported on actual supersingular fibres has been
 evaluated. The target residue is open. The missing computational input

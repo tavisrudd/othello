@@ -1,0 +1,219 @@
+#+title: The Hecke span of the mixed chord forms and its use in the Miller calculation
+#+date: 2026-12-01
+
+* Four seeds generate 317 independent weight-two directions
+:PROPERTIES:
+:ID: org:01a23393-e427-76d2-868b-e168cef6bad6
+:ADDED: [2026-12-01 Tue 14:47]
+:END:
+
+On \(X_0(4418)\) over \(\mathbb F_{349}\), the four explicit
+[[file:report--modular-miller-sections.org][mixed chord traces]] generate a subspace of dimension *317* under all
+Hecke operators away from 2 and 47, already using four good primes
+distinct from the characteristic. Its intersection with cusp forms
+has dimension 268 and its residue image has dimension 49. The
+\(T_3\) orbit alone has dimension 261. Adding the 27 forms obtained
+from single endpoints gives dimension 341. The ambient space is
+logarithmic weight two. Genus 517 and 96 cusps give
+\(517+96-1=612\). These are dimensions of modular-form spaces.
+For the two actual divisors, just *63 weight-two forms*, using
+individual Hecke indices through 17, generate everything the
+calculation needs. The two marked seventh-power residues are still open.
+
+The first translate has an independent geometric witness. On the
+fibre at 20, normalized degree-three isogenies transport both
+47-lines and the marked two-torsion point. Summing the four values
+and dividing by three gives \(T_3\) in the differential normalization.
+Four-cycle differences cancel every sum of single-endpoint
+functions. An eight-column minor with determinant 298 modulo 349
+proves that the four seeds and their four translates are independent
+even after quotienting by these sums. This test needs only 25
+ordered corners. Root evaluations, Frobenius and endpoint exchange
+check the transport. [[https://wstein.org/msri06/refs/Diamond-Im-Modular_forms_and_modular_curves.pdf][Diamond and Im, section 12.4]]
+
+For the full orbit, evaluate the same traces on a Tate curve at
+the multiplicative/affine cusp. In the classical coordinate its
+midpoint parameter is \(q^{47}\). The resulting four series match
+all 690 coefficients in a rank-612 expansion table made from
+modular symbols and Eisenstein series. Thus equality in these
+coordinates certifies equality of forms in this space.
+
+The characteristic-zero good-prime algebra has dimension at most
+391. There are at most \(4+3+157+181=345\) primitive cuspidal
+systems at the four contributing levels and at most 46 Eisenstein
+systems. The operators agree on degeneracy copies, by
+[[https://wstein.org/books/modform/modform/newforms.html][Atkin–Lehner theory]]. The logarithmic differential lattice commutes
+with reduction at 349 by vanishing of its first cohomology, so the
+upper bound also holds here. The computed operator
+\[
+                T_3+7T_5+23T_7+53T_{11}
+\]
+has 391 distinct eigenvalues over the algebraic closure. Its powers
+therefore span the whole good-prime algebra. Applying powers zero
+through 390 to the four seed coordinates gives the claimed rank.
+This certifies completeness even for untested good primes.
+
+An independent calculation at all 96 geometric cusps recovers the
+same good-prime residue rank 49. Adding the bad-prime operators at
+2 and 47 raises the residue rank to 51. The full log space has 95
+residue directions. The [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][private replay]]
+gives the arithmetic convention, scripts and finite-field witnesses.
+
+* Sixty-three inputs supply all eight target coefficient spaces
+:PROPERTIES:
+:ID: org:01a233a4-d2d3-77a2-8f89-8a66767f8fee
+:ADDED: [2026-12-01 Tue 15:06]
+:END:
+
+Let \(M=X_0(4418)\), let \(C\) be its reduced cusp divisor and put
+\(L=\Omega^1_M(C)\). Denote \(H^0(L^m)\) by \(M_{2m}\).
+Let \(V_N\) be the 27 single-endpoint forms and the four mixed forms
+acted on by \(T_n\) for each odd \(n\le N\) prime to 47. Superscripts
+on \(V_N\) denote spans of products. The eight
+[[file:report--modular-miller-sections.org][coefficient spaces]] require the Fricke-plus part of weight four and
+subspaces of weights six, eight and ten. The denominator \(s\) of
+the sole weight-four coefficient is pulled back from the midpoint
+curve and is Fricke invariant.
+
+| Largest index | Weight-two inputs | Rank of squares at cusps | Rank of squares on the curve |
+|---------------+-------------------+--------------------------+------------------------------|
+|            17 |                63 |                       77 |                        1,721 |
+|            43 |               115 |                       95 |                at most 1,739 |
+|            45 |               119 |                       96 |                        1,740 |
+
+*Weight four.* The degree of \(L\) is 1,128. Riemann–Roch gives
+\(\dim M_4=1740\) and surjectivity onto all 96 cusp values. The
+cuspidal kernel \(S_4=H^0(L^2(-C))\) has dimension 1,644. Native
+Fourier rank at cutoff 17 is at least 1,721 (minor determinant
+279 modulo 349), and native rank on the cusps is exactly 77.
+Subtracting gives \(S_4\subset V_{17}^2\). All 48 Fricke-even
+boundary values are in its restriction image. To check this, the
+19 independent linear obstructions are applied to all symmetrized
+cusp coordinates and give zero. Thus \(M_4^+\subset V_{17}^2\).
+The remaining 19 directions in weight four are Fricke odd.
+
+*Weight six.* On one endpoint of level 94 take the two forms
+\[
+ A=E_2(q)-2E_2(q^2),\qquad B=E_2(q)-47E_2(q^{47}).
+\]
+They are proportional to the marked two-torsion abscissa and the
+sum of the 23 primitive abscissas on the marked 47-line. Their
+products with the 38 weight-four sections have rank 62, the
+entire weight-six dimension at level 94. Since that space is
+basepoint free, the pair \(A,B\) has no common zero. This remains
+true on the ordered curve: its endpoint map pulls back the
+logarithmic canonical bundle, with tame cusp ramification and no
+effective elliptic stabilizers on either curve.
+
+Write \(G=F_{00}\) for the unshifted mixed chord form. The
+rectangle test puts \(G\) outside the pencil spanned by \(A,B\).
+There is a one-dimensional cokernel to multiplication by \(A,B\)
+from two copies of \(S_4=H^0(K_M L)\) into
+\(S_6=H^0(K_M L^2)\). Indeed the pencil sequence there has kernel
+\(K_M\), and \(H^1(K_M L)=0\). The boundary of \(G\) in
+\(H^1(L^{-1})\) for the original pencil is nonzero. By Serre
+duality it pairs nontrivially with some
+\(s\in H^0(K_M L)\). The connecting map sends \(Gs\) to
+this pairing in \(H^1(K_M)\). Hence \(A,B,G\) together take
+\(S_4\) onto \(S_6\). At the cusps, multiplying the 77-dimensional
+image of \(V_{17}^2\) by \(A\) and \(G\) already gives rank 96.
+It follows that
+\[
+                (A,B,G)V_{17}^2=M_6,\qquad \dim M_6=2868 .
+\]
+Here parentheses denote the linear span of the three multipliers.
+An independent Fourier calculation with the same three multipliers
+gives native rank 2,868 and minor determinant 346 modulo 349.
+
+*Weights eight and ten.* Tensoring the pencil sequence by \(L^m\)
+has kernel \(L^{m-1}\). Its first cohomology vanishes for
+\(m\ge2\), since \(\deg L>2g-2\). Thus \(A M_{2m}+B M_{2m}\)
+supplies the full next weight for \(m\ge2\). Starting from the
+certified \(M_6\) gives \(M_8\) and \(M_{10}\) using just these
+two single-endpoint multipliers. This constructs the ambient
+sections for all eight target spaces; the previously specified
+Fricke signs, cusp jets and elliptic-fibre conditions still apply.
+
+*Full weight four as a control.* At cutoff 45 an independent Fourier
+minor has determinant 22 modulo 349. The cusp obstruction at 43
+makes 45 a sharp cutoff for full weight four in this sequence. A
+sparse completion of \(V_{17}^2\) uses \(A\,T_nG\) for every odd
+\(19\le n\le45\), plus \(F_{01}T_nG\) for \(n=23,25,33,35,39\).
+Their quotient minor has determinant 213 with the certificate's
+normalization of \(A\). All use just 14 additional translates of
+one seed. On the width-94 affine cusp the original odd span has
+dimension nine out of 23. Each individual translated seed can add
+at most one odd direction with the allowed factors, giving the
+matching lower bound. These corrections are optional for the
+actual divisors.
+
+* Testing witnesses in incomplete linear systems
+:PROPERTIES:
+:ID: org:01a23396-79a8-7134-859a-1d9d3ed29e8f
+:ADDED: [2026-12-01 Tue 14:50]
+:END:
+
+A whole weight-two basis is a sufficient input. There is a direct
+certificate for one addition even when the available section spaces
+are incomplete. Write \(d=4,419\). With input divisors \(A,B\) of
+degree \(d\), exhibit a nonzero section
+\(s\in L(3H'-A-B)\) and form the effective residual divisor
+\(S=\operatorname{div}(s)+3H'-A-B\). It has degree \(d\). A
+second section \(r\in L(2H'-S)\) defines
+\(C=\operatorname{div}(r)+2H'-S\). Then
+\[
+              \operatorname{div}(s/r)=A+B-C-H'.
+\]
+Exact divisor containment and the degree checks certify these
+sections wherever they were found. The chosen evaluations must be
+regular and nonzero at the two marked points. The final bridge
+requires the actual prescribed output representative. Fourier
+agreement between two already modular candidates can certify an
+identity; by itself it does not establish these prescribed local
+conditions on a node divisor.
+
+The simplest subspace fails on the actual packed leaves. For
+\(m=3\), the base-only part of \(L(mH')\) is spanned by one and
+\(1/(t+1)\). The unramified points above \(t=1\) forbid a pole
+there, the rational anchor forbids a pole at infinity, and \(t=-1\)
+admits a simple pole. A nonzero member can vanish on at most one
+finite parameter fibre. A full binary leaf uses at least four
+parameter values and a full balanced-digit leaf uses at least two.
+Thus this base-only subspace cannot perform even the first flip
+for those leaves.
+
+In the original balanced row convention, a stronger
+target-specific obstruction also survives arbitrary changes in the
+degree-4,419 carry representative. Writing functions as rational
+expressions in the signed affine coordinate \(v\) over
+\(\mathbb F_{349}(t)\), the maximum of numerator and denominator
+degree in \(v\) must be at least 385 and 392 for the two rows.
+Indeed a numerator or denominator of degree \(m\) on a fibre can
+vanish at at most \(m\) distinct values after removing the common
+power of the fibre parameter. Changing each excess value requires
+at least one unit of multiplicity in the carry divisor. Summing
+the excess counts over the reduced fibres gives these bounds. They
+apply to this affine-coordinate ansatz. More general modular
+sections are covered by the positive certificate above.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a233a4-d2d2-72a9-8d47-912a16af1c2c
+:ADDED: [2026-12-01 Tue 15:06]
+:END:
+
+- *Settled.* Four mixed forms account for 317 weight-two directions.
+  The sharp cutoff for all weight four is 45. For the actual Miller
+  divisors, all missing directions at cutoff 17 are in a weight and
+  sign that the eight coefficients never use. The cusp and Fourier
+  minors and the pencil argument account for the difference.
+- *Computational gate.* Implement the 63 inputs on the cusp jets,
+  elliptic fibres and supersingular node divisors, with at least one
+  direct marked-fibre and independent local-expansion check. Then
+  construct the two bounded Miller chains and evaluate them at the
+  CM edge. Formal Fourier data certify generation but do not give
+  those marked values.
+- *Arithmetic gate.* Even a nontrivial marked value would still
+  require the independent depth comparison at seven for the
+  proposed Selmer application. Seven-primitivity of this Heegner
+  direction and the symmetric-fifth rank-four prediction remain open.

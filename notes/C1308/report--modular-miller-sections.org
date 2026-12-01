@@ -15,8 +15,9 @@ The even and odd dimensions are 1,117 and 1,094. Giving this one basis
 in evaluation coordinates would generate all four ambient spaces used
 by divisor arithmetic. The two marked residues at 349 are still open. The classical reduction
 below shows that 612 evaluable weight-two forms on a genus-517 curve
-would supply this calculation. The single-fibre test below gives
-31 such forms. Four require both marked 47-lines.
+would supply this calculation. The single-fibre test gives 31 such forms. Four require both marked
+47-lines. Their [[file:report--mixed-hecke-orbit.org][Hecke translates and products]] now supply every required
+higher weight directly. Just 63 inputs with Hecke indices through 17 suffice for all eight target spaces. Computing the node and marked-point values is the remaining step.
 
 Write \(Y\) for the smooth untwisted descent over \(k=\mathbb F_{349}\),
 \(C\) for its reduced divisor of 72 cusps, \(F=t^*(\infty)\), and \(O\)
@@ -388,5 +389,5 @@ Each numerator term is independent of the chosen ordinate sign.
 Quadratic Frobenius acts transitively on the 23 abscissas of each
 kernel. Once the two kernel fields have been embedded in the same
 degree-23 extension, the double trace can therefore be computed
-from 23 relative Frobenius positions and one field trace. Whether
-these additional sums span the other 581 directions is open.
+from 23 relative Frobenius positions and one field trace. The later [[file:report--mixed-hecke-orbit.org][product certificate]] supplies the required higher weights without
+constructing the other 581 weight-two directions.

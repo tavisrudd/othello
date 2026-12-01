@@ -98,8 +98,14 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   and node evaluations. Level 4,418 supplies a 245-dimensional cusp
   subspace. An exact decomposition of the full calculation reduces
   the common input to 612 weight-two forms on the ordered genus-517
-  curve. One fibre certifies 31 evaluable forms, including four
-  independent of all sums of single-endpoint functions.
+  curve. Four mixed seeds have a [[file:report--mixed-hecke-orbit.org][good-prime Hecke orbit of rank 317]],
+  including 268 cuspidal directions. Adjoining the 27 single-endpoint
+  forms gives rank 341. Products of just 63 inputs through Hecke index
+  17 cover the required Fricke-plus weight four and all higher weights
+  six, eight and ten. All of weight four needs cutoff 45. The two marked
+  residues require values on the cusp jets, elliptic fibres and node
+  divisors. The primitive target rows take 904 and 879 ordinary
+  Jacobian operations.
   The [[file:report--fixed-tate-witness.org][fixed-line test at 349]] reduces to one mirror
   ray ideal of conductor exponent 20. Its nonvanishing would prove
   nondivisibility of the ramified-line ideal and improve the
