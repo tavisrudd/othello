@@ -8,7 +8,7 @@ from fricke_seed_product_order import (BAD_PRIMES, BASE_DEGREE, canonical_json,
                                       supported_discriminant)
 
 
-def analyze_cubic(base_polynomial_pari, relative_charpoly_degree3_pari):
+def analyze_cubic(base_polynomial_pari, relative_charpoly_degree3_pari, *, include_smith=False):
     """Test the common denominator of the last two coefficients away from S.
 
     For a projected trace these coefficients capture its entire negative
@@ -42,12 +42,16 @@ def analyze_cubic(base_polynomial_pari, relative_charpoly_degree3_pari):
         for prime in BAD_PRIMES:
             value //= prime**value.valuation(prime)
         outside.append(value)
-    return {
+    strings = [str(value) for value in outside]
+    result = {
         "s_primes": list(BAD_PRIMES),
         "s_integral": all(value == 1 for value in outside),
         "denominator_is_seventh_power_outside_s": all(
             value.nth_root(7, truncate_mode=True)[1] for value in outside
         ),
         "smith_outside_s_bits": [int(value.nbits()) for value in outside],
-        "smith_outside_s_sha256": sha256(canonical_json([str(value) for value in outside])).hexdigest(),
+        "smith_outside_s_sha256": sha256(canonical_json(strings)).hexdigest(),
     }
+    if include_smith:
+        result["smith_outside_s"] = strings
+    return result

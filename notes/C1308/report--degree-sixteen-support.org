@@ -163,10 +163,11 @@ python3 fricke_seed_trace_support.py --check
 For a new candidate pass =--vector my-vector.json= to the field
 checker. Its input is an array of 96 rational coordinates on
 \(z^kX^jY^i\) with \(k\) varying fastest, followed by \(j\), then
-\(i\). Use =--absolute-polynomial= with the same vector to export an
-independent input for the Newton-polygon checker. The [[file:fricke_seed_projected_trace.sha256][checksum manifest]]
-pins the field checker (7,928 bytes), its output (2,089), the ideal
-checker (2,531), the Newton checker (8,414) and its reference output
+\(i\). Add =--smith= to obtain the sixteen integer factors for gcd
+comparisons between candidates. Use =--absolute-polynomial= to export
+an independent input for the Newton-polygon checker. The [[file:fricke_seed_projected_trace.sha256][checksum manifest]]
+pins the field checker (8,188 bytes), its output (2,089), the ideal
+checker (2,663), the Newton checker (8,414) and its reference output
 (2,034). The marked-field input is 28,491 bytes and the prime-orbit
 input is 1,371. The [[file:fricke_seed_unit_tests.sha256][tower and maximal-order dependencies]] and the
 [[file:report--relative-ray-and-fixed-support.org][orbit construction]] have separate replay instructions.

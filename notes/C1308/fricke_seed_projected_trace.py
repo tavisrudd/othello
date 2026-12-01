@@ -80,12 +80,15 @@ class MarkedTrace:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vector", type=Path, help="JSON array of 96 rational tower coordinates")
-    parser.add_argument("--absolute-polynomial", action="store_true",
-                        help="with --vector, return the independent rational Newton-polygon input")
+    outputs = parser.add_mutually_exclusive_group()
+    outputs.add_argument("--absolute-polynomial", action="store_true",
+                         help="with --vector, return the independent rational Newton-polygon input")
+    outputs.add_argument("--smith", action="store_true",
+                         help="with --vector, include all sixteen invariant factors outside S")
     parser.add_argument("--check", action="store_true", help="check the built-in field examples")
     args = parser.parse_args()
-    if args.absolute_polynomial and not args.vector:
-        parser.error("--absolute-polynomial requires --vector")
+    if (args.absolute_polynomial or args.smith) and not args.vector:
+        parser.error("--absolute-polynomial and --smith require --vector")
     if args.vector and args.check:
         parser.error("choose --vector or --check")
     pari.allocatemem(100_000_000, 1_000_000_000, silent=True)
@@ -97,7 +100,7 @@ def main():
         if args.absolute_polynomial:
             result = [str(c) for c in model.absolute_coefficients(relative)]
         else:
-            result = analyze_cubic(model.base, relative)
+            result = analyze_cubic(model.base, relative, include_smith=args.smith)
         print(canonical_json(result).decode(), end="")
         return
     x, y = BASE_DEGREE, 3*BASE_DEGREE
