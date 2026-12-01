@@ -28,9 +28,9 @@ It cites Chen–Zou for the endoscopic classification. The remaining input
 describes the actual Galois representations in the characteristic-zero
 cohomology of standard indefinite unitary Shimura varieties, including an
 almost-cuspidal case in odd rank. This audit verifies the arithmetic of
-our application. We have not independently verified a proof of that input
-for the required ranks six and seven. The precise conclusion currently
-carried by the card is order two assuming Peng's stated rank-zero theorem.
+our application. The later [[file:report--inertia-and-shimura-cohomology.org][localized cohomology calculation]] and
+[[file:report--joint-frobenius-and-period.org][integral reciprocity argument]] give a working proof in ranks six
+and seven for this curve.
 
 The earlier [[https://arxiv.org/pdf/1912.11942v3][Liu et al., Proposition 3.2.11]] states the cuspidal case and refers its
 higher-rank proof to the same work. [[https://arxiv.org/abs/2602.09831][Corato-Zanarella (2026)]] still lists
@@ -234,8 +234,8 @@ central term to zero in that calculation further gives
 - The exceptional numerical coincidence at 37 has a concrete replacement.
   The order of 11 modulo 29 exceeds six, and an actual primitive cycle
   survives at 29.
-- The outstanding dependency for a self-contained literature chain is
-  the characteristic-zero Shimura-cohomology input described above.
+- The later [[file:report--inertia-and-shimura-cohomology.org][argument using inertia at 349]] addresses the
+  characteristic-zero Shimura-cohomology input identified here.
   Yang–Zhu supplies generic concentration in degree, a different
   assertion from the specific Galois representation inside that degree.
   The present calculation gives no upper bound for the Selmer dimension.

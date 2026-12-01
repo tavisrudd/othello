@@ -8,7 +8,8 @@
 :END:
 
 The [[file:report--unconditional-selmer-basis.org][unconditional basis theorem]] gives Selmer dimension two on 176c2.
-The analytic argument below still allows orders zero and two.
+The analytic bound here allows orders zero and two. The subsequent
+[[file:report--joint-frobenius-and-period.org][working proof of central vanishing]] selects order two.
 
 Let \(E:y^2=x^3-x^2-77x+289\) be 176c2, \(L(s)=L(\operatorname{Sym}^5 E,s)\)
 in the arithmetic normalization, and \(V=\operatorname{Sym}^5 V_7(E)(-2)\),

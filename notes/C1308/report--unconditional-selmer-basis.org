@@ -13,9 +13,9 @@ The rational Fano cycles \(A,B\) on \(E^5\) give a basis of
 \(H^1_f(\mathbb Q,T\otimes\mathbb Q_7)\). They give a
 \(\mathbb Z_7\)-basis of its preimage in \(H^1(G_{\mathbb Q,S},T)\)
 for \(S=\{2,7,11,\infty\}\). The proof uses no generalized Riemann
-hypothesis. The [[file:report--order-two-at-29.org][analytic order]] of the symmetric fifth at 3 is either
-zero or two. An unconditional proof of central vanishing would establish
-equality with the Selmer dimension.
+hypothesis. The subsequent [[file:report--joint-frobenius-and-period.org][central vanishing argument]]
+gives a working proof that the analytic order at 3 equals this Selmer
+dimension.
 
 The decision comes from a different L-function. For the faithful
 order-six Hecke character \(\psi\) of the octic line field \(K\),

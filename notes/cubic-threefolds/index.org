@@ -24,11 +24,12 @@ geometry accounts for every class in a seven-adic Selmer group.
 - *Family scope.* The [[file:../C1308/report--rational-pair-review.org][reciprocal-family argument]] gives two independent
   classes for density one of positive integral parameters. The upper
   bound proving spanning applies to the named curve.
-- *Remaining rank question.* The analytic order on 176c2 is zero or two.
-  It equals the Selmer dimension exactly when the central value vanishes.
-  The [[file:../C1308/report--inertia-and-shimura-cohomology.org][auxiliary prime 349]] distinguishes the two odd-rank Galois
-  constituents in the [[file:../C1308/report--order-two-at-29.org][coefficient-prime 29 argument]]. [[file:../C1308/index.org][C1308]] tracks the
-  remaining compatibility with the auxiliary period and level raising.
+- *Analytic rank on 176c2.* A [[file:../C1308/report--joint-frobenius-and-period.org][working proof]] gives exact order two
+  for the symmetric-fifth L-function at \(s=3\). It uses a nonzero
+  Fano class at 29 and the [[file:../C1308/report--inertia-and-shimura-cohomology.org][unitary cohomology comparison at 349]].
+  Independent review of this new argument is pending. The open
+  geometric problem on [[file:../C1308/index.org][C1308]] is a second rational class on the
+  minus-nineteen twist of 324c2.
 
 * Routing
 :PROPERTIES:

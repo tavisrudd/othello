@@ -1,0 +1,318 @@
+#+title: Simultaneous auxiliary conditions for the rational Fano class
+#+date: 2026-11-30
+
+* Equality of ranks on 176c2
+:PROPERTIES:
+:ID: org:01a22f19-6cb9-7110-ac86-28e57456238b
+:ADDED: [2026-11-30 Mon 17:55]
+:END:
+
+Let \(E:y^2=x^3-x^2-77x+289\). The working result for this curve is
+\[
+ \operatorname{ord}_{s=3}L(\operatorname{Sym}^5E,s)
+   =\dim_{\mathbb Q_7}H^1_f(\mathbb Q,\operatorname{Sym}^5V_7(E)(-2))=2.
+\]
+The two rational Fano cycles give an [[file:report--unconditional-selmer-basis.org][integral seven-adic basis]].
+The new assertion here is the analytic equality. It is a research-note
+proof awaiting independent review.
+
+1. A [[file:report--order-two-at-29.org][nonzero 29-adic Fano class]] survives restriction to
+   \(F=\mathbb Q(\sqrt3,\sqrt{-11})\).
+2. Under central nonvanishing over \(F\), Peng's theta construction
+   gives a nonzero period. The [[file:report--inertia-and-shimura-cohomology.org][local choice at 349]] identifies the
+   Galois representations in its cohomological argument. The first
+   section below verifies both places can be prescribed together.
+3. At an inert prime detecting the Fano class, explicit reciprocity
+   produces a dual local class. The positive Frobenius eigenline and
+   the integral change of coefficients are proved below. The local
+   pairing contradicts global reciprocity.
+4. The [[file:report--central-vanishing-base-change.org][three other factors over the biquadratic field]] are nonzero.
+   Thus the rational central value vanishes. The [[file:report--selmer-and-central-value.org][curvature bound]]
+   then gives the exact order.
+
+* The two places above 349
+:PROPERTIES:
+:ID: org:01a22f18-ef12-7739-9136-721df385a415
+:ADDED: [2026-11-30 Mon 17:54]
+:END:
+
+The [[file:report--inertia-and-shimura-cohomology.org][cohomology comparison]] prescribes identical local parameters at
+the two primes of \(\mathbb Q(\sqrt3)\) above 349. Both prescriptions
+can be made in Peng's globalization. The global datum that has to be
+fixed first is the even representation \(\sigma_0\). At the second
+place its local component is forced by its base change.
+
+Indeed a direct point count gives
+\[
+  -\sum_{x\bmod349}\left(\frac{x^3-x^2-77x+289}{349}\right)=14.
+\]
+The Frobenius roots \(\alpha,\beta\) have 349-adic valuations 0 and 1
+in some order. After base change to the unramified quadratic extension,
+the unitary normalized symmetric-fifth parameters are
+\((\alpha/\beta)^{5-2i}\), \(0\le i\le5\). They form three distinct
+dual pairs, and no member is self-dual. The centralizer in the unitary
+local parameter is a product of three tori. The component group is
+trivial, so the packet on the union of even pure inner forms has a
+single member, on the quasi-split form. It is spherical. The same
+argument applies to the dual parameter for \(\sigma_0\).
+See [[https://arxiv.org/abs/1409.3731][Kaletha–Mínguez–Shin–White, Theorem 1.6.1]].
+
+Under the central nonvanishing assumption, first choose \(W_6,\sigma_0\)
+as in [[https://arxiv.org/html/2509.18615v1#S5.SS1][Peng's proof of Theorem 5.1.8]] with the original places
+\(\mathfrak p_*,q_1\). At \(q_2\) repeat the local Gan–Gross–Prasad,
+theta and seesaw construction used at \(q_1\). The even
+\(\sigma'_{0,q_2}\) obtained this way has the prescribed base change.
+Uniqueness just proved identifies both its group and representation
+with the already chosen ones. This gives the local nonzero Hom space
+and the compactly induced \(\sigma'_{1,q_2}\) required by Proposition
+5.1.5. Apply that proposition with all three finite places. It supplies
+one global \(\sigma_1\) with the nonzero Fourier–Jacobi period. The
+seesaw of Lemma 5.1.4 gives the nonzero definite period, and the theta
+splitting character cancels from both prescribed odd base changes.
+The even factor is spherical at both \(q_i\). A nonzero invariant
+pairing with an irreducible spherical factor is nonzero on its spherical
+vector for some vector in the other factor, since the translates of
+the spherical vector span. Thus imposing the prescribed even
+hyperspecial levels there preserves the period. The wild-inertia test
+in the preceding report now applies simultaneously to both factors
+in Yang–Zhu's genericity criterion.
+
+* An inert Frobenius detecting this particular rational class
+:PROPERTIES:
+:ID: org:01a22f18-ef12-7739-9136-721cb97d2899
+:ADDED: [2026-11-30 Mon 17:54]
+:END:
+
+A local period argument needs level-raising primes where the global
+Selmer class has unramified localization of arbitrarily large
+exponent modulo powers of 29. In applying a single-representation
+abundance lemma to this problem, the auxiliary Frobenius data must
+be kept fixed. The rational Fano class permits a direct construction.
+
+Put \(T=\operatorname{Sym}^5 T_{29}(E)(-2)\), \(V=T[1/29]\), and take
+a cocycle \(z:G_{\mathbb Q}\to T\) representing the [[file:report--order-two-at-29.org][nonzero rational Fano class at 29]]. Its restriction to \(G_F\) remains nonzero over
+\(\mathbb Q_{29}\). Multiply by a fixed power of 29 to kill its integral
+localizations at the finitely many places over the bad set. Their
+rational localizations vanish by the local calculation in the Selmer
+report, and none of these places divides 29.
+
+Use the degree-one inert prime above a sufficiently large rational prime
+with the same Frobenius as 13 in \(F(E[29])/\mathbb Q\) for Peng's
+\(\mathfrak p_*\). On the *unsquared* rational representation \(T/29\),
+the six eigenvalues in the order \(i=0,\ldots,5\) are
+\[
+  5^{5-i}20^i/13^2=(13,23,5,20,22,1)\pmod {29}.
+\]
+The unique fixed line of the square has sign \(+1\) before squaring.
+This sign matters for a class descending from \(\mathbb Q\). Choose
+the odd local datum and a Weil lift at \(\mathfrak p_*\) as in Peng,
+Appendix A.1 and Theorem 5.1.8. Keep the prime-to-29 part of its image
+in the *joint* compact group of the two polarized representations,
+the rational representation \(T\), the cyclotomic character and the
+quadratic field. This element \(\gamma\) exists in the procyclic closure
+of the image. Reduction preserves the semisimple eigenvalues and the
+quadratic sign. A small congruence kernel is pro-29, so \(\gamma\)
+has finite order prime to 29. In particular the simple residual
+\(+1\) line on \(T\) lifts to a \(+1\) line, the other eigenvalues
+having squares different from 1. The generalized fixed space on the
+tensor product is confined to the trivial odd summand, by the avoidance
+condition at \(\mathfrak p_*\) in Peng's construction.
+
+Let \(K\subseteq G_F\) be the kernel of all these representations at
+full 29-adic precision. Then \(z(K)\) spans \(V\). To see this, write
+\(\Gamma=G_F/K\) and regard the joint linear representation over
+\(\mathbb Q_{29}\) by restriction of scalars. One may include both CM
+conjugates of the odd representation to realize the polarized image.
+All constituents on \(G_F\) are semisimple, so the identity component
+of the joint algebraic monodromy group \(H\) is reductive. The
+\(\mathbb Q_{29}\)-Lie algebra of \(\Gamma\) is invariant under the
+Zariski-dense group \(\Gamma\), hence is an ideal in \(\operatorname{Lie}H\)
+and is reductive. Its action on \(V\) is irreducible by the open image
+theorem for the non-CM elliptic curve. The determinant on \(V\) is the
+third power of the cyclotomic character, with open image in its
+one-dimensional Lie group. Some element of the Lie center therefore
+has nonzero determinant differential and acts as a nonzero scalar
+on \(V\). Exponentiating a sufficiently small multiple gives a central
+element in an open subgroup of \(\Gamma\) acting by a scalar different
+from one. The central-element cocycle identity kills \(H^1\) there
+over \(\mathbb Q_{29}\). Restriction and corestriction give
+\(H^1(\Gamma,V)=0\). Inflation–restriction now makes \(z|_K\) nonzero.
+Its image spans a nonzero invariant subspace of the irreducible \(V\).
+
+Lift \(\gamma\) to \(g\in G_{F^+}\) and let \(P\) be the integral
+projector onto the fixed line of \(T(g)^2\), given by averaging over
+that finite cyclic group. On its image \(T(g)=1\). For \(k\in K\)
+the cocycle identity gives
+\[
+   Pz((kg)^2)=2P\bigl(z(k)+z(g)\bigr).
+\]
+Choose \(k=1\) if the right side is already nonzero. Otherwise choose
+\(k\) using the spanning assertion. This single element preserves every
+auxiliary Frobenius condition and has fixed finite valuation \(b\) on the
+projected class. For each \(m>b\), apply Chebotarev to the joint
+representations and the affine cocycle modulo \(29^m\), also retaining
+\(F/F^+\). Degree-one primes of \(F^+\) can be chosen outside any fixed
+finite set. The CM type induced from the imaginary quadratic subfield
+has unramified local reflex field of degree two at the selected rational
+primes. All their residue and level-raising conditions (PI1–5) follow
+from this choice and the joint image modulo the indicated power, as
+in Peng, Section 3.9. Their Frobenius is represented by \(kg\), the prime is inert
+in \(F\), and its Frobenius over \(F\) is the square. At such a prime
+the unramified localization has exponent at least \(m-b\) in 29-adic
+units. Extending coefficients multiplies the corresponding valuation
+by the fixed ramification index. This proves the required uniform
+lower bound for the named class while controlling both auxiliary
+systems. It uses the fact that this class descends from the rationals.
+
+* The singular boundary commutes with the Hecke quotient
+:PROPERTIES:
+:ID: org:01a22f18-ef12-7739-9136-721b87277d54
+:ADDED: [2026-11-30 Mon 17:54]
+:END:
+
+Let \(M=H_0\otimes H_1\) be the two localized integral middle
+cohomology lattices with the twists of Peng, Theorem 3.9.2. Write
+\(J=(\mathfrak n_0,\mathfrak n_1)\) for the two Hecke ideals, and
+\(\Phi\) for arithmetic Frobenius at the moving place \(w\) of \(F\).
+Its residue field has size \(p^2\). On these lattices the natural map
+\[
+   H^1_{\mathrm{sing}}(F_w,M)/J
+     \longrightarrow H^1_{\mathrm{sing}}(F_w,M/JM)
+\]
+is an isomorphism. This identifies the actual boundary class computed
+on the special fiber with its image in the quotient used in the
+global Tate pairing. Here is a direct verification.
+
+1. On the even nearby inner form at \(\mathfrak p\), the finite
+   representation has invariants under the stabilizer of the almost
+   self-dual lattice. [[https://arxiv.org/pdf/1912.11942v3#page=170][Liu–Tian–Xiao–Zhang–Zhu, Proposition C.2.5]]
+   forces the base-change Satake multiset of each such representation
+   to contain \(p,p^{-1}\) exactly as complex numbers. The level
+   identification is their Notation 5.10.1. On
+   \(H_0=\rho_{\Pi'}^c(3)\) this gives arithmetic Frobenius eigenvalues
+   \(1,p^2\), the Frobenius normalization contributing a factor \(p\).
+   The residual eigenvalue \(p^2\) has multiplicity one on each
+   rank-six representation, by the choice of \(\gamma\).
+2. The odd factor may be evaluated at hyperspecial level. The
+   intertwiners in Peng, Lemma 3.4.7 commute with the Hecke action away
+   from \(p\). On hyperspecial invariants their composite is a unit by
+   (PI2), (PI5) and Liu et al., Proposition B.4.3(1). Both integral
+   modules are free of equal rank, giving an integral isomorphism.
+   For a simple rank-seven parameter the normalized unramified unitary
+   Satake multiset contains 1. The residual root there is simple.
+   In the almost-cuspidal case the six-dimensional constituent has
+   no residual root 1, and the normalized line has value \(+1\).
+   Indeed it is unramified and conjugate self-dual at this inert place,
+   with residual value 1. Thus every contributing odd multiplicity
+   space with a residual root 1 has that exact root once.
+3. By (3.6), duality and the integral polarizations, the only residual
+   pairing giving eigenvalue 1 on \(M(-1)\) pairs the even root \(p^2\)
+   with the odd root 1. This is a statement about each pair of
+   characteristic-zero Hecke constituents. The [[file:report--inertia-and-shimura-cohomology.org][multiplicity-space comparison]] identifies the actual representations in that decomposition.
+   On each contributing pair the residual root is simple and lifts to
+   the exact eigenvalue 1. Consequently \(\Phi\) acts identically on
+   the whole characteristic-zero summand reducing to 1, including
+   all its multiplicities. Factor the characteristic polynomial over
+   the complete coefficient ring into the two relatively prime Hensel
+   factors for the root 1 and its complement modulo the maximal ideal.
+   The resulting integral projector on \(M(-1)\) is a polynomial in
+   \(\Phi\), commutes with the Hecke algebra, and splits off that
+   summand. The lattice is free, so \(\Phi\) is already the identity
+   there. On the complement \(\Phi-1\) is an integral automorphism
+   whose inverse is polynomial in \(\Phi\).
+4. Write \(I'\) for the kernel of the tame 29-adic projection of
+   inertia. This is a pro-prime-to-29 group. Its image on our lattice
+   is finite of order invertible in the coefficient ring. Averaging
+   commutes with Hecke quotients. On the invariants of \(I'\) choose
+   a generator \(t\) of the remaining \(\mathbb Z_{29}(1)\).
+   The continuous cohomology of a procyclic group gives
+   \(H^1(I,M)=M^{I'}/(t-1)M^{I'}\), with the Frobenius action twisted
+   by \(-1\). Indeed conjugation sends \(t\) to \(t^{p^2}\).
+   Taking these coinvariants commutes with the quotient by \(J\).
+   The integral Frobenius projector just constructed descends through
+   both operations, since \(\Phi\) preserves \(M^{I'}\) and its
+   coinvariant relations. On the resulting quotient Frobenius still
+   acts identically on its image and has invertible \(\Phi-1\) on
+   the complement. Taking invariants is consequently projection onto
+   this direct summand and commutes with \(J\). This proves the
+   asserted natural isomorphism.
+
+* Central vanishing on the named curve
+:PROPERTIES:
+:ID: org:01a22f18-ef12-7739-9136-721aeb655c71
+:ADDED: [2026-11-30 Mon 17:54]
+:END:
+
+Assume \(L(\operatorname{Sym}^5E/F,3)\ne0\). The two-place construction
+above gives the nonzero definite period. Peng's local results in
+Sections 3.4–3.7 only use the cohomology comparison on systems
+congruent to the chosen residual ones. Lemma 3.4.6 gives their
+possible base changes. The [[file:report--inertia-and-shimura-cohomology.org][comparison at 349]] covers the cuspidal and
+almost-cuspidal cases at 29. The even rigidity and genericity were
+checked in the [[file:report--order-two-at-29.org][admissibility report]], and the two-place wild-inertia
+test supplies the odd genericity.
+
+In Section 3.5 the characteristic-zero decomposition (3.4) runs over
+the finite parts in the localized odd cohomology. Lemma 3.5.3 uses the
+exceptional real label on the one-dimensional piece. Section 3.6 uses
+the corresponding even localizations in the level-raising and deformation
+comparisons. Lemma 3.7.6 then uses these two calculations on the
+nearby-cycles terms, and Proposition 3.7.7 applies them to the boundary
+map. The purity argument at the end of Theorem 3.9.2 uses the same
+localized tensor product. Each use concerns a constituent covered by
+the comparison at 29.
+
+Peng, Proposition 3.7.7 computes the boundary of the integral
+Abel–Jacobi class in the cokernel of the nearby-cycles map. Proposition
+3.7.8(1–2) identifies its image modulo \(J\) with the definite period
+element up to an invertible Hecke operator. The natural isomorphism
+above preserves the element under projection of its coefficients,
+giving (3.10) with exponent at least \(m-m_{\rm per}\).
+The definite level and the odd hyperspecial lattice are fixed in
+advance. Removing the moving prime from the Hecke algebra does not
+alter the ideal image on these fixed modules for all but finitely many
+primes. Indeed their Hecke images in the endomorphisms, together with
+the eigencharacter in the coefficient ring, are finite modules over a
+Noetherian ring. A finite set of Hecke operators generates each image
+as an algebra, so primes outside the supports of those operators may be
+removed. Transport at the moving odd level is integral by step 2 above.
+
+The [[file:report--inertia-and-shimura-cohomology.org][finite-level projection]] to individual trivial odd summands now gives
+a derived class satisfying (3.8–3.9) with singular exponent \(m-O(1)\).
+All constants come from fixed lattices and the nonzero period. The
+rational Fano class has unramified exponent \(m-O(1)\) at the same
+place by the joint Frobenius construction. The two local conditions
+are dual cyclic modules of rank one over the truncated coefficient
+ring. Hence their local Tate pairing has exponent \(m-O(1)\). At the
+fixed bad places the Fano class was killed by one fixed multiplier.
+Away from those places and the coefficient prime the paired classes
+are unramified. The contribution at the coefficient prime is killed
+by the different as in Peng's proof of Theorem 3.9.2. Global reciprocity
+contradicts the local pairing for sufficiently large \(m\).
+
+Thus the central value vanishes over \(F\). Its [[file:report--central-vanishing-base-change.org][three companion quadratic twist factors]] are rigorously nonzero, so
+\(L(\operatorname{Sym}^5E,3)=0\) over the rationals. The [[file:report--selmer-and-central-value.org][even sign and certified curvature]] imply exact order two. This is a working proof
+for \(E=176\mathrm{c}2\) using the cited automorphic, geometric and
+reciprocity results. Its new local arguments are specific to this
+application and have not undergone independent referee review.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22f18-ef12-7739-9136-7219490c233f
+:ADDED: [2026-11-30 Mon 17:54]
+:END:
+
+- The sign of the unsquared Frobenius is settled at 13. The positive
+  sign lets the rational class detect inert primes in the joint
+  auxiliary extension.
+- The two places over 349 can be prescribed simultaneously because
+  the even local packet is a singleton on the quasi-split form.
+- The potentially lossy passage to a Hecke quotient preserves the
+  boundary integrally here. The exact pair \(p,p^{-1}\) on the
+  nearby even group is what makes the residual Frobenius projector
+  sufficient.
+- The rank equality concerns this curve. A family-wide upper bound
+  and a second rational class on the separate minus-nineteen twist
+  remain open. Independent checking of the local comparison and
+  reciprocity argument would be particularly valuable before using
+  the named-curve result in a manuscript.

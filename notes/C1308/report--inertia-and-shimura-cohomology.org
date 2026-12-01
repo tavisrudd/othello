@@ -7,8 +7,8 @@
 :ADDED: [2026-11-30 Mon 17:41]
 :END:
 
-The analytic question on [[file:report--order-two-at-29.org][176c2]] is whether the central order is zero
-or two. Peng's argument works with the cohomology of two unitary groups
+The [[file:report--joint-frobenius-and-period.org][analytic argument for 176c2]] gives a working proof of exact central
+order two. Peng's argument works with the cohomology of two unitary groups
 over \(F^+=\mathbb Q(\sqrt3)\), with CM field \(F=F^+(\sqrt{-11})\) and
 coefficient prime 29. Localizing its Hecke algebra retains every
 characteristic-zero system congruent to the chosen system. Computing the
@@ -29,9 +29,8 @@ Their ratio has order seven. This gives two conclusions at 29.
    disconnected part of the Galois image.
 
 The first conclusion and the reconstruction lemma below do not assume
-Peng's cohomology hypothesis. Applying the second to the geometric
-multiplicity spaces requires the comparison of conventions described
-below. The seven-adic [[file:report--unconditional-selmer-basis.org][integral basis theorem]] is independent of this work.
+Peng's cohomology hypothesis. The determinant-twist calculation below fixes the Frobenius convention
+for the geometric multiplicity spaces. The seven-adic [[file:report--unconditional-selmer-basis.org][integral basis theorem]] is independent of this work.
 
 * An auxiliary parameter with prescribed inertia
 :PROPERTIES:
@@ -221,8 +220,7 @@ Frobenii multiply to geometric Frobenius. The cocharacter at the compact
 factor is zero, so its polynomial is \(X-1\). At the distinguished factor
 the polynomial is the minuscule degree-\(N\) polynomial with Satake
 factor \(v^{(N-1)/2}\). This follows from [[https://siyinglee.github.io/files/semi.pdf#page=6][Lee, Theorem 2.0.1]] and
-equation (2.11.3). The 2026 [[https://arxiv.org/abs/2603.24921][Igusa stacks theorem of Daniels, van Hoften,
-Kim and Zhang]] also gives partial Eichler–Shimura relations in this setting.
+equation (2.11.3). The 2026 [[https://arxiv.org/abs/2603.24921][Igusa stacks theorem of Daniels, van Hoften, Kim and Zhang]] also gives partial Eichler–Shimura relations in this setting.
 
 One can distinguish the two split places without guessing a
 contragredient convention. The standard and dual choices have scalar
@@ -314,10 +312,9 @@ must survive projection to at least one of the \(b\) line copies. If
 \(b=0\), (3.10) already gives a contradiction. Each line projection
 is defined on the odd factor before tensoring, as required for (3.9).
 This removes the equal-multiplicity requirement on this projection.
-The comparison must still be transported integrally as the level-raising
-prime varies.
+The [[file:report--joint-frobenius-and-period.org][integral boundary comparison]] transports this to the varying level.
 
-* Torsion cohomology and the remaining check
+* Simultaneous genericity for torsion cohomology
 :PROPERTIES:
 :ID: org:01a22f0c-4f90-744b-a4c9-2bb4ffbc794a
 :ADDED: [2026-11-30 Mon 17:41]
@@ -350,21 +347,11 @@ distinct eigenvalues and the residue norm is 1 modulo 29. This meets
 Yang–Zhu's criterion on both factors. Complex conjugation may invert
 the eigenvalues, which preserves the test.
 
-The remaining globalization check is to realize the two prescribed local
-parameters in one auxiliary representation with the nonzero
-Fourier–Jacobi period of Peng's Proposition 5.1.5. The proposition allows
-any finite prescribed set, but fixes the global even representation
-\(\sigma_0\) first. The new local model must occur on that same global
-inner form with the required period. At 349 direct point counting gives
-\(a_{349}(176\mathrm{c}2)=14\). The curve has ordinary reduction, so
-the normalized Frobenius ratio is of infinite order. At each of
-\(q_1,q_2\) the even base change consists of three distinct pairs of
-mutually conjugate-dual unramified characters, with no self-dual
-character. This is the favorable case for prescribing both local data.
-The local Gan–Gross–Prasad and theta choices, the global inner-form
-condition and the fixed-level period must be checked together. This is
-the outstanding implication in this report. Until it is established,
-the independently supported analytic orders remain zero and two.
+The [[file:report--joint-frobenius-and-period.org][joint Frobenius and period argument]] makes both prescriptions in
+one global representation. Ordinary reduction at 349 forces the even
+local packet on both sides. The same report verifies the integral
+change of coefficients at the moving level-raising prime and gives
+the central vanishing argument.
 
 * Mystery ledger
 :PROPERTIES:
@@ -379,6 +366,6 @@ the independently supported analytic orders remain zero and two.
   projection. The only loss allowed there is bounded independently of
   the level-raising exponent.
 - The explicit two-place wild inertia test supplies the missing joint
-  Frobenius pattern if both local prescriptions survive globalization.
+  Frobenius pattern for the two prescribed local components.
   This is distinct from the tame order-seven element used for
   characteristic-zero reconstruction.

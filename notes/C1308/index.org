@@ -26,22 +26,20 @@
 :ADDED: [2026-11-30 Mon 09:13]
 :END:
 
-For the elliptic curve 176c2, two rational cycles on \(E^5\) account
-for the entire seven-adic Selmer group of the symmetric fifth. Their
-classes form an integral basis. The analytic order at the center \(s=3\)
-is either zero or two. Thus proving \(L(\operatorname{Sym}^5E,3)=0\)
-would give equality of the algebraic and analytic ranks on this curve.
+For the elliptic curve 176c2 the symmetric fifth has seven-adic Selmer
+dimension two, with an integral basis supplied by two rational Fano
+cycles. A [[file:report--joint-frobenius-and-period.org][working proof of central vanishing]] now gives analytic order
+two at \(s=3\). The new cohomology and reciprocity argument is recorded
+for independent review.
 
-- The [[file:report--rational-pair-97.org][two cycle constructions]] and local evaluations prove independence.
-  The [[file:report--unconditional-selmer-basis.org][unconditional spanning theorem]] uses the Selmer descent and a
-  certified octic Hecke value at one to exclude every extra class.
-- The [[file:report--selmer-and-central-value.org][central derivative bound]] excludes analytic order four or higher.
-  The [[file:report--order-two-at-29.org][coefficient-prime 29 argument]] and [[file:report--central-vanishing-base-change.org][biquadratic transfer]] give vanishing
-  under Peng's stated theorem. The [[file:report--inertia-and-shimura-cohomology.org][comparison using inertia at 349]]
-  treats all congruent cuspidal lifts and separates the two odd-rank pieces.
-- The [[file:report--rational-pair-review.org][reciprocal family]] carries independence to density one of positive
-  integral parameters. The integral basis and the analytic upper bound
-  concern 176c2.
+- The [[file:report--rational-pair-97.org][cycle constructions]] prove independence. The [[file:report--unconditional-selmer-basis.org][basis theorem]] uses
+  seven-adic descent and a certified octic Hecke value to prove spanning.
+- At 29 a [[file:report--order-two-at-29.org][nonzero Fano class]] contradicts central nonvanishing over a
+  biquadratic field. The [[file:report--inertia-and-shimura-cohomology.org][inertia calculation at 349]] identifies the
+  Galois constituents in that argument. The [[file:report--central-vanishing-base-change.org][three nonzero twist values]]
+  and [[file:report--selmer-and-central-value.org][curvature bound]] give the exact order over the rationals.
+- The [[file:report--rational-pair-review.org][reciprocal family]] gives independence for density one of positive
+  integral parameters. The equality of ranks concerns 176c2.
 
 The other named target is the minus-nineteen twist of 324c2. Its
 [[file:report--twist-certificate.org][order-37 class]] is nonzero. Together with the seed it gives two
@@ -67,8 +65,8 @@ and isogeny-orbit arguments.
 
 The geometric certificates give a rational cycle on the minus-nineteen
 twist and two independent rational cycles on the fifth power of 176c2.
-Spanning is proved on 176c2. Central vanishing there and a second
-rational cycle on the twist remain open. Keep technical evidence under
+The working proof on 176c2 identifies the analytic order with the
+Selmer dimension. A second rational cycle on the twist remains open. Keep technical evidence under
 =notes/C1308/=.
 
 * DONE Certify the rational cycle on the minus-nineteen twist
@@ -104,25 +102,24 @@ The [[file:report--unconditional-selmer-basis.org][octic Hecke calculation]] pla
 \(Y=1/6028141824\) exactly. Both faithful seven-class components
 vanish and the two Fano classes span integrally.
 
-* TODO Prove central vanishing of the symmetric fifth on 176c2
+* DONE Prove central vanishing of the symmetric fifth on 176c2
 :PROPERTIES:
 :ID: org:01a22ee2-71c1-75d1-bf84-f1fbee2d212e
 :ADDED: [2026-11-30 Mon 16:55]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-11-30 Mon 17:55] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-The [[file:report--order-two-at-29.org][coefficient-prime 29 calculation]] verifies the arithmetic hypotheses.
-The [[file:report--inertia-and-shimura-cohomology.org][comparison at 349]] reconstructs the rank-six and rank-seven Galois
-representations from split Frobenius and their Hodge weights. It also
-gives a two-place test for the auxiliary torsion cohomology and allows
-unequal multiplicities in the final projection. Trace these inputs
-through the auxiliary period and the choice of the level-raising prime.
-Central vanishing would identify the analytic order with the proved
-Selmer dimension two.
-The split supercuspidal-place hypothesis in Corato-Zanarella’s Theorem
-1.1.4 is impossible for this symmetric fifth over any finite base change.
-An independent route would supply a lower bound for the absolute value
-of a nonzero normalized critical value, as quantified in the
-[[file:report--selmer-and-central-value.org][period and denominator test]].
+The [[file:report--joint-frobenius-and-period.org][local-to-global proof]] gives
+\(\operatorname{ord}_{s=3}L(\operatorname{Sym}^5(176\mathrm{c}2),s)=2\).
+The positive unsquared Frobenius eigenline at 13 detects the rational
+class at the level-raising primes. The exact Frobenius pair on the
+nearby even unitary group makes projection of the singular Abel–Jacobi
+class compatible with the Hecke quotient. The new proof has not yet
+had an independent referee read.
 
 * TODO Identify a second rational source on the same fifth power
 :PROPERTIES:
