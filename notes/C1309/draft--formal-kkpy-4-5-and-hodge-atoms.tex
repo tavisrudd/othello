@@ -1,0 +1,777 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,amscd,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbf{C}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\N}{\mathbf{N}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\QDM}{\operatorname{QDM}}
+\newcommand{\Occ}{\operatorname{Occ}}
+\newcommand{\CF}{\operatorname{CF}}
+\newcommand{\FAtoms}{\operatorname{FAtoms}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\comp}{\mathrm{comp}}
+\newcommand{\bl}{\mathrm{bl}}
+\newcommand{\pb}{\mathrm{pb}}
+\newcommand{\Hod}{\mathrm{Hod}}
+\newcommand{\Var}{\mathrm{Var}}
+
+\title{A Formal Analogue of KKPY Theorem~4.5 and Arbitrary-Rank Formal $G$-Atoms via Faithful Center Base Change}
+\author{Working Technical Draft --- C1309}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a purely algebraic, arbitrary-rank formal analogue of the blowup
+and projective-bundle decomposition theorems for $A$-model $F$-bundles
+(Theorems~4.5 and~4.11 of Katzarkov--Kontsevich--Pantev--Yu), bypassing
+non-Archimedean analytic domains, convergence radii, and grading rescalings.
+Working over the reduced graded-completed $G$-fixed base ring $R_X^G$ of a
+smooth projective variety $X$ for any $(G,\epsilon_G)$-symmetric Weil
+cohomology theory, we prove a unified faithful base-change lemma showing that
+Iritani's blowup comparison and the Iritani--Koto projective-bundle comparison
+induce injective continuous homomorphisms from every intrinsic ambient and
+center base ring into a common external target domain.  Over the algebraic
+closure of the common fraction field, independent unit shifts keep the summands
+spectrally disjoint and transport the entire multiset of formal $G$-atomic
+blocks---retaining full formal $z$-lattices, arbitrary-rank regular gauges,
+horizontal Poincar\'e pairings, and $G$-representations.  Coupled with the
+occurrence-indexed marker ledger, this yields formal $G$-atoms
+$\FAtoms_G^K$, formal geometric $G$-atomic blocks $\FAtoms_G^{K,F}$, a
+Grothendieck-ring homomorphism
+$\mathrm{cf}_G^{\mathrm{form}}:K_0(\Var_K)\to\Z^{\oplus\FAtoms_G^K}$, and
+weak-factorization birational invariants in arbitrary rank.  We also record
+an arbitrary-rank pairing-horizontality constraint and delineate precisely what
+is lost relative to the analytic framework (global interior monodromy,
+Stokes/$\widehat\Gamma$ integral structures, and rational polarization square
+classes over algebraically closed overfields).
+\end{abstract}
+
+%======================================================================
+\section{Setup: reduced formal $G$-equivariant quantum $D$-modules}
+\label{sec:setup}
+%======================================================================
+
+Fix a field $K\subset\C$ and a $(G,\epsilon_G)$-symmetric Weil cohomology
+theory $H^\bullet:\mathcal{C}_K\to\Rep_k(G)$ factoring through pure Andr\'e
+motives over $K$, where $k$ has characteristic zero, $G$ is a proreductive
+algebraic group over $k$, and $\epsilon_G\in G$ is a central element of order
+two acting by $(-1)^m$ on $H^m(X)$ and trivially on $H^2(\PP^1_K)$
+\cite[Definition~5.1]{KKPY}.  Our primary examples are:
+\begin{itemize}
+ \item $G=\Hod$, $k=\Q$, $K=\C$, $H^\bullet(-)=H^\bullet(-,\Q)$ (formal Hodge
+       atoms);
+ \item $G=\Z/2=\langle\epsilon_G\rangle$, $k=\Q$ (even-base full-cohomology
+       atoms).
+\end{itemize}
+Whenever we compare a finite collection of varieties (for instance, all
+varieties and centers in a weak factorization), we replace $G$ by a finite-type
+reductive quotient through which their cohomology representations factor.
+
+Let $X$ be a connected smooth projective $K$-variety of dimension $n$, and put
+$V_X:=H^\bullet(X)\otimes_k\C$.  Because $\epsilon_G\in G$ acts by parity, the
+$G$-fixed subspace
+\[
+ V_X^G := H^\bullet(X)^G\otimes_k\C \;\subset\; H^{\ev}(X)\otimes_k\C
+\]
+is purely even.  It contains the unit $1_X\in H^0(X)$ and all algebraic
+cohomology classes, in particular $\NS(X)_\C\subset H^2(X)$.
+
+\begin{definition}[Reduced $G$-fixed base ring]
+\label{def:reduced-ring}
+Let $N_1(X)$ be the lattice of integral numerical curve classes on $X$ and
+$\NE(X)\subset N_1(X)$ the monoid of effective numerical curve classes.  Choose
+homogeneous bases of $V_X^G$ consisting of the unit $1_X$ (coordinate $v$,
+degree $2$), a basis of $\NS(X)_\C$ (coordinates $\sigma^{(2)}_{\mathrm{alg}}$,
+degree $0$), a complementary basis of $H^2(X)^{G,\mathrm{transc}}$
+(coordinates $\sigma^{(2)}_{\mathrm{tr}}$, degree $0$), and a basis of
+$H^{\ge 4}(X)^G$ (coordinates $u=(u_\alpha)$, each of strictly negative degree
+$2-\deg\phi_\alpha\le -2$).  For $d\in\NE(X)$, form the combined
+divisor-equation generator
+\[
+ X_d := Q_X^d\exp\bigl(\sigma^{(2)}_{\mathrm{alg}}\cdot d\bigr),
+ \qquad \deg X_d = 2c_1(X)\cdot d.
+\]
+Define the \emph{reduced $G$-fixed coefficient ring}
+\begin{equation}
+ R_X^G := \C[[X_d,\,u]]_{\gr}\bigl[v,\,\sigma^{(2)}_{\mathrm{tr}}\bigr],
+ \label{eq:RXG}
+\end{equation}
+where $\C[[X_d,u]]_{\gr}$ is the graded completion in the sense of
+\cite[Section~2.2]{IritaniBlowup}: its elements are finite sums of homogeneous
+formal series in $X_d$ ($d\in\NE(X)$) and $u_\alpha$.
+\end{definition}
+
+\begin{lemma}[Domain and fixed-class polynomiality]
+\label{lem:domain-poly}
+The ring $R_X^G$ is a commutative integral domain of characteristic zero.  For
+every element $f\in R_X^G$ and every fixed curve class $d\in\NE(X)$, the
+coefficient of $X_d$ in $f$ is a polynomial in $(u,v,\sigma^{(2)}_{\mathrm{tr}})$.
+Moreover, all genus-zero Gromov--Witten structure constants of the $G$-fixed
+quantum product $\star_\tau$ lie in $R_X^G$.
+\end{lemma}
+
+\begin{proof}
+Because $V_X^G$ is purely even, $R_X^G$ is commutative.  Choosing an integral
+ample class $H$ on $X$ gives a positive grading on $\NE(X)$ by $H\cdot d$ with
+finite slices; leading-term arguments in $(H\cdot d, \text{total }u\text{-degree})$
+show that $R_X^G$ has no zero divisors.
+
+Fix $f\in R_X^G$ and $d\in\NE(X)$.  By definition, $f$ has finitely many
+homogeneous degrees and bounded polynomial degree in $v$ and
+$\sigma^{(2)}_{\mathrm{tr}}$.  Since every coordinate $u_\alpha$ has strictly
+negative degree ($\le -2$), a fixed total degree and fixed $d$ permit only
+finitely many monomials in $u$.  Hence the coefficient of $X_d$ is polynomial in
+$(u,v,\sigma^{(2)}_{\mathrm{tr}})$.
+
+Finally, for the quantum product on $V_X$ with parameter $\tau\in V_X^G$, the
+string equation makes dependence on $v$ polynomial (in fact $v$ appears only as
+a shift in the Euler field, not in $\star_\tau$), and the divisor equation
+makes dependence on $\sigma^{(2)}_{\mathrm{alg}}$ enter $d\ne 0$ terms solely
+through $X_d = Q_X^d\exp(\sigma^{(2)}_{\mathrm{alg}}\cdot d)$ and $d=0$ terms
+polynomially (degree $\le 1$ in $\star_\tau$).  Since every
+$\delta\in H^2(X)^{G,\mathrm{transc}}$ pairs to zero with every algebraic curve
+class $d\in\NE(X)$, the divisor equation forces all $d\ne 0$ invariants with a
+$\delta$-insertion to vanish; thus $\sigma^{(2)}_{\mathrm{tr}}$ enters only
+the classical $d=0$ cup product, polynomially (degree $\le 1$ in $\star_\tau$).
+(Note that when $G=\Hod$, the Lefschetz $(1,1)$-theorem gives
+$H^2(X)^{G,\mathrm{transc}}=0$.)
+\end{proof}
+
+Set $K_X^G:=\Frac(R_X^G)$ and fix an algebraic closure $\overline{K}_X^G$.
+The \emph{reduced formal $G$-equivariant quantum $D$-module}
+$\QDM(X)^{\red,G}$ is the free $R_X^G[[z]]$-module $V_X\otimes_\C R_X^G[[z]]$
+equipped with:
+\begin{enumerate}
+ \item the flat meromorphic connection
+ \[
+  \nabla_{\partial_{t^\alpha}} = \partial_{t^\alpha} + z^{-1}(\phi_\alpha\star_\tau),
+  \qquad
+  \nabla_{\xi_D} = \xi_D + z^{-1}(D\star_\tau),
+  \qquad
+  \nabla_{z\partial_z} = z\partial_z - z^{-1}(E_X\star_\tau) + \mu_X,
+ \]
+ where $\xi_D(X_d)=(D\cdot d)X_d$ for $D\in\NS(X)_\C$,
+ $E_X=c_1(X)+\sum_\alpha(1-\frac{\deg\phi_\alpha}{2})t^\alpha\phi_\alpha$,
+ and $\mu_X|_{H^k(X)}=\frac{k-n}{2}$;
+ \item the $z$-sesquilinear horizontal Poincar\'e pairing
+ $P_X(f,g)=\int_X f(-z)\cup g(z)$;
+ \item the linear $G_\C$-action on $V_X$ (trivial on $R_X^G[[z]]$), which
+ commutes with $\nabla$ and preserves $P_X$ by $G_\C$-equivariance of
+ Gromov--Witten invariants \cite[Lemma~7]{IritaniHodge}.
+\end{enumerate}
+
+%======================================================================
+\section{Arbitrary-rank spectral splitting and pairing horizontality}
+\label{sec:splitting}
+%======================================================================
+
+Let $U:=E_X\star_\tau\in\End_{K_X^G}(V_X\otimes_\C K_X^G)$.  Over
+$\overline{K}_X^G$, decompose $V_X\otimes_\C\overline{K}_X^G = \bigoplus_{\lambda\in\Lambda_X} V_{X,\lambda}$
+into the distinct generalized eigenspaces of $U$, so that
+$U|_{V_{X,\lambda}} = \lambda I + N_\lambda$ with $N_\lambda$ nilpotent.
+
+\begin{proposition}[Arbitrary-rank formal spectral splitting]
+\label{prop:formal-splitting}
+After base change to $\overline{K}_X^G[[z]]$, there is a unique formal gauge
+$G(z)=I+O(z)\in\mathrm{GL}(V_X\otimes_\C\overline{K}_X^G[[z]])$, regular at
+$z=0$ and block off-diagonal in positive powers of $z$, that block-diagonalizes
+$\nabla_{z\partial_z}$ into whole primary summands
+\[
+ \QDM(X)^{\red,G}\otimes_{R_X^G[[z]]}\overline{K}_X^G[[z]]
+ \;\cong\;
+ \bigoplus_{\lambda\in\Lambda_X} E_{X,\lambda}.
+\]
+In this gauge:
+\begin{enumerate}
+ \item every base and Novikov logarithmic derivation $\nabla_\partial$ is block
+       diagonal;
+ \item the horizontal Poincar\'e pairing $P_X$ is block diagonal and restricts
+       to a nondegenerate horizontal pairing $P_{X,\lambda}$ on each
+       $E_{X,\lambda}$;
+ \item the gauge $G(z)$ commutes with $G_\C$, so each $E_{X,\lambda}$ is a
+       $G_\C$-equivariant formal paired $z$-connection over $\overline{K}_X^G[[z]]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $\lambda-\mu\in(\overline{K}_X^G)^\times$ for $\lambda\ne\mu$, the
+Sylvester operator $X\mapsto U_\lambda X - X U_\mu = (\lambda-\mu)X + (N_\lambda X - X N_\mu)$
+is invertible on $\Hom(V_{X,\mu},V_{X,\lambda})$.  Coefficientwise recursion in
+$z$ yields the unique normalized regular gauge $G(z)=I+O(z)$ block-diagonalizing
+$\nabla_{z\partial_z}$.  If any base/Novikov connection matrix or pairing block
+had a first nonzero off-diagonal Laurent coefficient $X z^m$, the lowest
+off-diagonal coefficient of flatness (resp.\ pairing horizontality) would read
+$U_\lambda X - X U_\mu = 0$ (resp.\ $U_\lambda^T X - X U_\mu = 0$, which is
+equivalently invertible because $U_\lambda^T$ has the same eigenvalue $\lambda$),
+forcing $X=0$.  Nondegeneracy of $P_X$ then makes each diagonal restriction
+$P_{X,\lambda}$ nondegenerate.  Finally, $G_\C$ commutes with $\nabla_{z\partial_z}$
+and preserves each $V_{X,\lambda}$; by uniqueness of the normalized gauge,
+$g G(z) g^{-1} = G(z)$ for all $g\in G_\C$.
+\end{proof}
+
+For each primary block $E_{X,\lambda}$, centering by $e^{-\lambda/z}$ produces
+the centered vertical connection
+\begin{equation}
+ \nabla^0_{z\partial_z} = z\partial_z - A(z),
+ \qquad
+ A(z) = z^{-1}N + A_0 + zA_1 + \cdots,
+ \label{eq:centered-conn}
+\end{equation}
+with $N=N_\lambda$ nilpotent.  The next proposition generalizes the rank-two
+pairing-horizontality lemma of \cite[Lemma~2.2]{RuddM1} to arbitrary rank.
+
+\begin{proposition}[Arbitrary-rank pairing horizontality]
+\label{prop:pairing-horizontality}
+Let $(E,\nabla^0_{z\partial_z},P)$ be any centered formal primary block of
+arbitrary rank with nondegenerate horizontal pairing $P(z)=P_0+zP_1+\cdots$
+satisfying
+\[
+ z\partial_z P(z) + A(z)^T P(z) + P(z) A(-z) = 0.
+\]
+Then:
+\begin{enumerate}
+ \item $N^T P_0 = P_0 N$, so $N$ is self-adjoint for $P_0$ and
+       $(\ker N^j)^\perp = \im N^j$ for all $j\ge 1$.
+ \item For all $x,y\in\ker N$,
+       \[
+        P_0(A_0 x,\,y) + P_0(x,\,A_0 y) = 0.
+       \]
+       In particular, $A_0(\ker N)\subset (\ker N)^\perp = \im N$ if
+       $P_0$ is symmetric (e.g.\ on even cohomology); more generally, if
+       $x\in\ker N$ is isotropic for $P_0(A_0-,-)$ then $A_0 x\in(\ker N)^\perp$.
+ \item When $\rk E=2$ and $N\ne 0$ (so $\ker N = \im N$ is a maximal isotropic
+       line), $A_0(\ker N)\subset\ker N$ holds universally, so the canonical
+       elementary modification $E^\sharp=\{s\in E : s\bmod z\in\ker N\}$ is
+       automatically logarithmic.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The $z^{-1}$ coefficient of horizontality is $N^T P_0 - P_0 N = 0$ (the minus
+sign comes from $A(-z)$), proving~(1).  The $z^0$ coefficient is
+\[
+ A_0^T P_0 + P_0 A_0 + N^T P_1 - P_1 N = 0.
+\]
+Evaluating on $(x,y)$ with $x,y\in\ker N$ kills both $N$-terms and gives
+$P_0(A_0 x,y)+P_0(x,A_0 y)=0$.  When $P_0$ is symmetric and $\rk\ker N = 1$
+(or whenever $x=y$ in characteristic zero), this gives $P_0(A_0 x,x)=0$.
+In particular, if $\rk E=2$ and $N\ne 0$, then $\ker N = \im N = (\ker N)^\perp$
+is one-dimensional, so $P_0(A_0 x,x)=0$ forces $A_0 x\in (\ker N)^\perp=\ker N$.
+\end{proof}
+
+\begin{remark}
+In \cite[Section~2.4 and Lemmas~4.1, 4.3]{GongXu}, logarithmicity of the
+rank-two modified lattice $L^\sharp$ (vanishing of $a_{21}$) is verified by
+explicit computation on each test variety and propagated locally by flow
+arguments.  Proposition~\ref{prop:pairing-horizontality}(3) establishes
+$a_{21}=0$ unconditionally for every paired rank-two even/Hodge-class QDM
+factor with $N\ne 0$.
+\end{remark}
+
+%======================================================================
+\section{Unified faithful base change and formal KKPY Theorems~4.5 \& 4.11}
+\label{sec:formal-4-5}
+%======================================================================
+
+We now treat blowups and projective bundles in a single formal framework.
+
+\subsection{Blowup and projective-bundle comparison targets}
+
+\paragraph{Blowups.}
+Let $i:Z\hookrightarrow X$ be a smooth connected closed subvariety of
+codimension $r\ge 2$, $\varphi:\widehat X:=\Bl_Z X\to X$ the blowup, $E$ the
+exceptional divisor, $\rho_Z:=c_1(N_{Z/X})$, and
+$s:=r-1$ if $r$ is even and $s:=2(r-1)$ if $r$ is odd \cite[(5.11)]{IritaniBlowup}.
+Following \cite[Theorem~5.18 and Section~5.8.2]{IritaniBlowup}, let
+$t\in V_X^G$ and $s_0,\dots,s_{r-2}\in V_Z^G$ be independent external $G$-fixed
+coordinates, and let $A_{\comp}^{\bl}$ be the $G$-fixed numerical graded
+completion
+\[
+ A_{\comp}^{\bl}
+ := \C((q^{-1/s}))[[Q,\,t',\,s_0',\dots,s_{r-2}']]_{\gr}
+    \bigl[t^0,\,s_0^0,\dots,s_{r-2}^0,\,t^{(2)}_{\mathrm{tr}},\,s_{j,\mathrm{tr}}^{(2)}\bigr]
+\]
+with $Q^d$ indexed by $d\in\NE(X)$ (the $z$-free coefficient ring of Iritani's
+external direct sum restricted to $G$-fixed coordinates), and set
+$K_{\comp}^{\bl}:=\Frac(A_{\comp}^{\bl})$.
+
+\paragraph{Projective bundles.}
+Let $\pi:\PP_B(V)\to B$ be the projectivization of a rank-$r$ vector bundle
+$V\to B$ ($r\ge 2$), with $r':=r$ if $r-1$ is even and $r':=2r$ if $r-1$ is
+odd \cite[Theorem~5.1]{IritaniKoto}.  Let $s_0,\dots,s_{r-1}\in V_B^G$ be
+independent external $G$-fixed coordinates, let $A_{\comp}^{\pb}$ be the
+corresponding $z$-free graded completion over $\C((q^{-1/r'}))[[Q,s_0',\dots,s_{r-1}']]$
+(with $Q^d$ indexed by $d\in\NE(B)$), and set
+$K_{\comp}^{\pb}:=\Frac(A_{\comp}^{\pb})$.
+
+\begin{lemma}[Unified faithful base change]
+\label{lem:unified-faithful}
+\begin{enumerate}
+ \item For a codimension-$r$ blowup $\widehat X=\Bl_Z X\to X$ ($r\ge 2$),
+       Iritani's comparison induces continuous $\C$-algebra homomorphisms
+       \[
+        \iota_{\widehat X}:R_{\widehat X}^G\longrightarrow A_{\comp}^{\bl},
+        \qquad
+        \iota_{\mathrm{amb}}:R_X^G\longrightarrow A_{\comp}^{\bl},
+        \qquad
+        \iota_j:R_Z^G\longrightarrow A_{\comp}^{\bl}
+        \quad (0\le j\le r-2),
+       \]
+       given on combined divisor-equation generators by
+       \begin{align}
+        \iota_{\widehat X}(X_{\widetilde d})
+         &= Q^{\varphi_*\widetilde d}\,q^{-[E]\cdot\widetilde d}\,
+            \exp\bigl(\widetilde\tau^{(2)}(t,s)\cdot\widetilde d\bigr),
+         \label{eq:iota-bl-up}\\
+        \iota_{\mathrm{amb}}(X_d)
+         &= Q^d\,\exp\bigl((\tau^{\circ,(2)}+t^{(2)}_{\mathrm{alg}})\cdot d\bigr),
+         \label{eq:iota-bl-amb}\\
+        \iota_j(X_d)
+         &= Q^{i_*d}\,q^{-\rho_Z\cdot d/(r-1)}\,
+            \exp\bigl((\varsigma_j^{\circ,(2)}+s_{j,\mathrm{alg}}^{(2)})\cdot d\bigr).
+         \label{eq:iota-bl-cen}
+       \end{align}
+       Every one of $\iota_{\widehat X},\iota_{\mathrm{amb}},\iota_0,\dots,\iota_{r-2}$ is
+       \emph{injective}, hence induces a field embedding into $K_{\comp}^{\bl}$.
+ \item For a rank-$r$ projective bundle $\PP_B(V)\to B$ ($r\ge 2$), the
+       Iritani--Koto comparison induces injective continuous $\C$-algebra
+       homomorphisms
+       \[
+        \iota_{\PP(V)}:R_{\PP(V)}^G\hookrightarrow A_{\comp}^{\pb},
+        \qquad
+        \iota_j^{\pb}:R_B^G\hookrightarrow A_{\comp}^{\pb}
+        \quad (0\le j\le r-1),
+       \]
+       hence field embeddings into $K_{\comp}^{\pb}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove injectivity of $\iota_j$ in~(1); the other cases are strictly easier
+because their raw Novikov maps are already injective on $N_1$ (namely
+$\widetilde d\mapsto(\varphi_*\widetilde d,-[E]\cdot\widetilde d)$ on
+$N_1(\widehat X)$, $d\mapsto d$ on $N_1(X)$, $\widetilde d\mapsto(\pi_*\widetilde d,p\cdot\widetilde d)$
+on $N_1(\PP(V))$, and $d\mapsto(d,-c_1(V)\cdot d/r)$ on $N_1(B)$), and
+the invertible joint bulk Jacobians \cite[Theorem~5.18(7)]{IritaniBlowup} and
+\cite[Theorem~5.1(5)]{IritaniKoto} identify the source and target coordinates.
+
+For $\iota_j:R_Z^G\to A_{\comp}^{\bl}$, existence of the substitution on the
+reduced ring follows from the string and divisor equations
+\cite[Remarks~2.3 and~5.6, (5.47)--(5.48)]{IritaniBlowup}.  Choose an integral
+ample divisor $H$ on $X$; its restriction $i^*H$ is ample on $Z$, and
+$H\cdot i_*d = (i^*H)\cdot d$.  Every bounded $(i^*H)$-degree slice of $\NE(Z)$
+is finite, and the initial shifts $\varsigma_j^\circ$ have nonnegative
+$H$-Novikov degree.
+
+Suppose $0\ne f\in R_Z^G$ satisfies $\iota_j(f)=0$, and take the lowest
+$(i^*H)$-degree nonzero homogeneous piece of $f$.  By
+Lemma~\ref{lem:domain-poly}, for each $d$ in this finite slice, the coefficient
+$p_d(u,v,\sigma^{(2)}_{\mathrm{tr}})$ of $X_d$ is a polynomial.  At this lowest
+Novikov degree, only the Novikov-degree-zero part of $\varsigma_j^\circ$
+contributes: translating the polynomial variables $(u,v,\sigma^{(2)}_{\mathrm{tr}})$
+by its non-divisor/unit/transcendental components is an injective substitution
+on polynomials, and its algebraic divisor component $h_{Z,j}$ multiplies each
+$\exp(s_{j,\mathrm{alg}}^{(2)}\cdot d)$ by a nonzero scalar in $\C^\times$.
+Grouping terms with the same untagged target monomial
+$Q^{i_*d}q^{-\rho_Z\cdot d/(r-1)}$, some nonempty finite subset $F\subset\NE(Z)$
+satisfies a relation
+\[
+ \sum_{d\in F} a_d\,\exp\!\left(\sum_{k=1}^\rho (D_k\cdot d)\,s_{j,k}\right) = 0,
+ \qquad a_d\ne 0,
+\]
+where $D_1,\dots,D_\rho\in\NS(Z)$ are integral algebraic divisors separating
+$N_1(Z)$ (all lying in $V_Z^G$), and the coefficients $a_d$ lie in a
+characteristic-zero domain independent of the target variables $s_{j,k}$
+(this target-only asymmetry is essential: $R_Z^G$ contains no separate
+divisor variables).  Because the exponent vectors
+$(D_1\cdot d,\dots,D_\rho\cdot d)\in\Z^\rho$ are pairwise distinct for
+$d\in F$, there is an integral line $s_{j,k}=m_k w$ on which the scalars
+$\sum_k m_k(D_k\cdot d)$ are pairwise distinct.  Differentiating $0,\dots,|F|-1$
+times at $w=0$ yields an invertible Vandermonde system, forcing $a_d=0$, a
+contradiction.
+\end{proof}
+
+\begin{theorem}[Formal Blowup Decomposition --- formal analogue of KKPY Theorem~4.5]
+\label{thm:formal-4-5}
+Let $Z\subset X$ be a smooth connected closed subvariety of codimension
+$r\ge 2$, and $\widehat X=\Bl_Z X$.  Then:
+\begin{enumerate}
+ \item Over $A_{\comp}^{\bl}[[z]]$, Iritani's comparison restricts to a
+       canonical $G_\C$-equivariant isomorphism of formal paired quantum
+       $D$-modules, regular at $z=0$ in both directions:
+       \begin{equation}
+        \Psi:\;
+        \iota_{\widehat X}^*\QDM(\widehat X)^{\red,G}
+        \;\xrightarrow{\;\sim\;}\;
+        \iota_{\mathrm{amb}}^*\QDM(X)^{\red,G}
+        \;\oplus\;
+        \bigoplus_{j=0}^{r-2}\iota_j^*\QDM(Z)^{\red,G}\langle j\rangle,
+        \label{eq:formal-blowup-iso}
+       \end{equation}
+       intertwining $\nabla_{z\partial_z}$, all base and Novikov logarithmic
+       derivations (via the chain rule), and the horizontal Poincar\'e pairing
+       $P_{\widehat X}$ with $P_X\oplus P_Z^{\oplus(r-1)}$.
+ \item After passing to $\overline{K}_{\comp}^{\bl}[[z]]$, the spectra of the
+       $r$ summands on the right-hand side of \eqref{eq:formal-blowup-iso} are
+       pairwise disjoint.  Consequently, $\Psi$ induces a bijection between the
+       geometric primary blocks of $\widehat X$ and the disjoint union of the
+       geometric primary blocks of $X$ and $r-1$ copies of $Z$, identifying
+       each block $(E_\lambda,\nabla_{z\partial_z}^0,\nabla_{\mathrm{base}},P_\lambda,G_\C)$
+       with the faithful base change along $\iota_\bullet$ of its intrinsic
+       counterpart (up to common scalar grading shift on the $Z$-summands).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By \cite[Theorem~5.18(1)--(3),(5)--(7) and Section~5.8.2]{IritaniBlowup},
+$\Psi$ and $\Psi^{-1}$ are mutually inverse isomorphisms of graded completed
+$\C[z]$-modules intertwining the full quantum connection and the Poincar\'e
+pairing $P_{\widehat X}\leftrightarrow P_X\oplus P_Z^{\oplus(r-1)}$, and their
+coefficientwise realizations are regular at $z=0$ in both directions
+\cite[Remark~1.5]{IritaniBlowup}.  By
+\cite[Proposition~8, Lemma~10, and Corollary~11]{IritaniHodge} (whose proof uses
+only $G_\C$-invariance of algebraic classes and Gromov--Witten invariants, hence
+applies verbatim to any $(G,\epsilon_G)$-symmetric Weil cohomology theory), the
+joint coordinate map $(\tau,\varsigma_0,\dots,\varsigma_{r-2})$ and its inverse
+restrict to inverse maps on $G$-fixed loci and $\Psi$ is $G_\C$-equivariant.
+By Lemma~\ref{lem:unified-faithful}(1), every pullback $\iota_\bullet^*$ is a
+faithful base change from the intrinsic reduced ring $R_\bullet^G$.
+
+(2) Passing to fraction fields along the embeddings of
+Lemma~\ref{lem:unified-faithful}(1) is faithfully flat.  In $A_{\comp}^{\bl}$,
+the unit coordinates $t^0, s_0^0,\dots,s_{r-2}^0$ of the $r$ external summands
+are algebraically independent.  Translating the $a$-th unit coordinate shifts
+its Euler operator by $u_a I$.  For any two summands $a\ne b$, the resultant of
+their shifted Euler characteristic polynomials is a monic polynomial in
+$u_a-u_b$, hence nonzero in $K_{\comp}^{\bl}$.  Thus the spectra of the $r$
+summands are pairwise disjoint in $\overline{K}_{\comp}^{\bl}$.  Uniqueness of
+the formal spectral splitting (Proposition~\ref{prop:formal-splitting})
+therefore identifies the primary blocks of $\iota_{\widehat X}^*\QDM(\widehat X)^{\red,G}$
+with the disjoint union of those of $\iota_{\mathrm{amb}}^*\QDM(X)^{\red,G}$ and
+$\iota_j^*\QDM(Z)^{\red,G}\langle j\rangle$, preserving regularity at $z=0$,
+derivations, pairings, and $G_\C$-actions.
+\end{proof}
+
+\begin{theorem}[Formal Projective-Bundle Decomposition --- formal analogue of KKPY Theorem~4.11]
+\label{thm:formal-4-11}
+Let $\pi:\PP_B(V)\to B$ be a rank-$r$ projective bundle ($r\ge 2$).  Over
+$A_{\comp}^{\pb}[[z]]$, the Iritani--Koto comparison
+\cite[Theorem~5.1]{IritaniKoto} restricts to a canonical $G_\C$-equivariant
+regular isomorphism of formal paired quantum $D$-modules
+\begin{equation}
+ \Phi:\;
+ \iota_{\PP(V)}^*\QDM(\PP_B(V))^{\red,G}
+ \;\xrightarrow{\;\sim\;}\;
+ \bigoplus_{j=0}^{r-1}\iota_j^{\pb,*}\QDM(B)^{\red,G}\langle j\rangle,
+ \label{eq:formal-pb-iso}
+\end{equation}
+intertwining $\nabla$, all base/Novikov derivations, and the Poincar\'e
+pairing.  Over $\overline{K}_{\comp}^{\pb}[[z]]$, the $r$ summands are
+spectrally disjoint, inducing a blockwise bijection carrying each formal
+$G$-atomic block to its intrinsic faithful base change.
+\end{theorem}
+
+\begin{proof}
+Regularity at $z=0$ in both directions, connection intertwining, pairing
+preservation, and invertible joint bulk Jacobian are
+\cite[Theorem~5.1(1)--(6) and Remark~5.3]{IritaniKoto}; faithfulness of
+$\iota_{\PP(V)}$ and $\iota_j^{\pb}$ is Lemma~\ref{lem:unified-faithful}(2).
+For $G_\C$-equivariance, note that in \cite[Section~5.2]{IritaniKoto} the
+comparison $\Phi$ is constructed from the fundamental solution $M_V(\tau)$ of
+$B$ and the quantum Riemann--Roch operator $\Delta_V^\lambda$ (which involves
+only multiplication by the algebraic Chern classes $c_i(V)$), and its initial
+conditions $\varsigma_j|_{Q=\hat\tau=0}=r\lambda_j-\frac{2\pi i j}{r}c_1(V)+O(q^{-1/r})$
+and $\Phi_j(\phi_i p^k)|_{Q=\hat\tau=0}=\frac{1}{\sqrt r}\lambda_j^{k-(r-1)/2}(\phi_i+O(q^{-1/r}))$
+involve only $G_\C$-fixed algebraic classes.  Thus $\Phi$ and $\varsigma_j$ are
+$G_\C$-equivariant by the same argument as \cite[Proposition~8 and Lemma~10]{IritaniHodge}.
+Disjointness of spectra over $\overline{K}_{\comp}^{\pb}$ follows from the
+independent unit coordinates $s_0^0,\dots,s_{r-1}^0$.
+\end{proof}
+
+%======================================================================
+\section{Formal $G$-atoms, formal Hodge atoms, and the universal ledger}
+\label{sec:formal-atoms}
+%======================================================================
+
+\begin{definition}[Formal local $G$-atoms]
+\label{def:local-formal-atoms}
+For a connected smooth projective $K$-variety $X$, let
+$\chi_X(T)=\det(TI - E_X\star_\tau)\in K_X^G[T]$ be the characteristic
+polynomial of Euler multiplication on $V_X\otimes_\C K_X^G$, and let
+\[
+ \chi_X^{\red}(T) = \prod_{\alpha\in\mathcal{O}_G(X)} f_\alpha(T)
+\]
+be the unique factorization of its square-free part into monic irreducible
+polynomials over $K_X^G$.  The finite set $\mathcal{O}_G(X)$ is the set of
+\emph{formal local $G$-atoms} of $X$, with multiplicity
+$m_X(\alpha):=\deg f_\alpha$ (equivalently, the size of the corresponding
+$\Gal(\overline{K}_X^G/K_X^G)$-orbit of eigenvalues in $\Lambda_X$).  For
+disconnected $X=\bigsqcup_i X_i$, set
+$\mathcal{O}_G(X):=\bigsqcup_i \mathcal{O}_G(X_i)$.
+\end{definition}
+
+Under a codimension-$r$ blowup $\widehat X=\Bl_Z X$, Theorem~\ref{thm:formal-4-5}
+gives a factorization of $\iota_{\widehat X}(\chi_{\widehat X}^{\red}(T))$ over
+$K_{\comp}^{\bl}$ into the pairwise coprime polynomials
+$\iota_{\mathrm{amb}}(\chi_X^{\red}(T))$ and $\iota_j(\chi_Z^{\red}(T))$ ($0\le j\le r-2$).
+Every irreducible factor over $K_\bullet^G$ splits over $K_{\comp}^{\bl}$ into
+irreducible factors whose degrees sum to its original degree.  We therefore
+obtain the exact algebraic counterpart of \cite[(5.15)]{KKPY}:
+\begin{equation}
+ \mathcal{O}_G(\widehat X)
+ \;\twoheadleftarrow\;
+ \mathcal{O}_{\comp}(\widehat X)
+ \;\xrightarrow{\;\sim\;}\;
+ \mathcal{O}_{\comp}(X')
+ \;\twoheadrightarrow\;
+ \mathcal{O}_G(X)\sqcup \mathcal{O}_G(Z)^{\sqcup(r-1)},
+ \label{eq:formal-5-15}
+\end{equation}
+and the exact counterpart for projective bundles from
+Theorem~\ref{thm:formal-4-11}.
+
+\begin{theorem}[Formal occurrence provider and Grothendieck-ring homomorphism]
+\label{thm:formal-ledger}
+The assignment $X\mapsto(\mathcal{O}_G(X),m_X)$, together with the
+degree-expanding occurrence bijections induced by isomorphisms, disjoint
+unions, \eqref{eq:formal-5-15} (Theorem~\ref{thm:formal-4-5}), and
+Theorem~\ref{thm:formal-4-11}, forms an occurrence provider in the sense of
+\cite[Definition~2.1]{RuddLedger}.  Consequently:
+\begin{enumerate}
+ \item Let $\FAtoms_G^K:=\pi_0(\Pi_G)$ be the quotient of the occurrence
+       groupoid, and
+       $\CF_G^{\mathrm{form}}(X):=\sum_{\alpha\in\mathcal{O}_G(X)} m_X(\alpha)[q(\alpha)]\in\Z_{\ge 0}^{\oplus\FAtoms_G^K}$
+       the formal chemical formula.  It satisfies
+       \begin{align*}
+        \CF_G^{\mathrm{form}}(X\sqcup Y) &= \CF_G^{\mathrm{form}}(X) + \CF_G^{\mathrm{form}}(Y),\\
+        \CF_G^{\mathrm{form}}(\Bl_Z X) &= \CF_G^{\mathrm{form}}(X) + (r-1)\CF_G^{\mathrm{form}}(Z),\\
+        \CF_G^{\mathrm{form}}(\PP_B(V)) &= r\,\CF_G^{\mathrm{form}}(B).
+       \end{align*}
+ \item By Bittner's presentation of $K_0(\Var_K)$, the assignment
+       $[X]\mapsto\CF_G^{\mathrm{form}}(X)$ descends to a well-defined
+       abelian-group homomorphism
+       \[
+        \mathrm{cf}_G^{\mathrm{form}}:K_0(\Var_K)\longrightarrow \Z^{\oplus\FAtoms_G^K}.
+       \]
+       Furthermore, Cartesian product of varieties induces a commutative,
+       associative, unital ring structure on $\Z^{\oplus\FAtoms_G^K}$ making
+       $\mathrm{cf}_G^{\mathrm{form}}$ a ring homomorphism.
+ \item For $d\ge 2$, the dimension-filtered projection
+       $\rho_{d-2}(\CF_G^{\mathrm{form}}(X))\in\Z_{\ge 0}^{\oplus(\FAtoms_G^K\setminus\FAtoms_{G,\dim\le d-2}^K)}$
+       is a birational invariant of smooth projective $d$-folds, vanishing on
+       rational $d$-folds.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items~(1) and~(3) follow directly from \cite[Theorems~2.2 and~2.3]{RuddLedger}
+once the occurrence bijections are supplied by Theorems~\ref{thm:formal-4-5}
+and~\ref{thm:formal-4-11}.  For~(2), Bittner's theorem gives the additive map
+$K_0(\Var_K)\to\Z^{\oplus\FAtoms_G^K}$.  For the ring structure, Behrend's
+product formula identifies $\QDM(X\times Y)|_{t_{\mathrm{mix}}=0}$ with
+$\QDM(X)\boxtimes\QDM(Y)$, whose Euler operator is
+$(E_X\star_{t_X})\otimes I + I\otimes(E_Y\star_{t_Y})$ with eigenvalues
+$\lambda+\mu$ ($\lambda\in\Lambda_X$, $\mu\in\Lambda_Y$).  If
+$\lambda_1+\mu_1=\lambda_2+\mu_2$ at $v_{X\times Y}=0$, then
+$\lambda_1-\lambda_2=\mu_2-\mu_1$ lies in
+$\overline{K}_X^G\cap\overline{K}_Y^G=\C$ (since the Novikov and bulk variables
+of $X$ and $Y$ are algebraically independent); by homogeneity of degree~$2$ of
+the Euler eigenvalues, the only degree-$2$ constant is $0$, so
+$\lambda_1=\lambda_2$ and $\mu_1=\mu_2$.  Thus distinct pairs $(\lambda,\mu)$
+remain spectrally disjoint at $t_{\mathrm{mix}}=0$, and turning on mixed
+$G$-fixed bulk parameters $t_{\mathrm{mix}}$ can only refine each continued
+primary block $E_{X,\lambda}\otimes E_{Y,\mu}$ over $\overline{K}_{X\times Y}^G$.
+Because $(\Bl_Z X)\times Y \cong \Bl_{Z\times Y}(X\times Y)$ and
+$\PP_B(V)\times Y \cong \PP_{B\times Y}(V\boxtimes\mathcal{O}_Y)$, the product
+operation preserves the generating blowup and projective-bundle relations and
+therefore descends to a well-defined bilinear multiplication on
+$\Z^{\oplus\FAtoms_G^K}$ for which $\mathrm{cf}_G^{\mathrm{form}}$ is a ring
+homomorphism.
+\end{proof}
+
+\begin{definition}[Formal geometric $G$-atomic blocks]
+\label{def:formal-geometric-atoms}
+For $X$ smooth projective over $K$ and $\lambda\in\Lambda_X\subset\overline{K}_X^G$,
+the \emph{formal geometric $G$-atomic block} $\mathcal{A}_{X,\lambda}$ is the
+centered primary summand
+\[
+ \mathcal{A}_{X,\lambda}
+ := \bigl(E_{X,\lambda},\;\nabla^0_{z\partial_z},\;P_{X,\lambda},\;G_\C\text{-action}\bigr)
+ \quad\text{over }\overline{K}_X^G[[z]].
+\]
+Two formal geometric $G$-atomic blocks $\mathcal{A}_1$ (over $L_1[[z]]$) and
+$\mathcal{A}_2$ (over $L_2[[z]]$) are \emph{equivalent} if there exist an
+algebraically closed overfield $L$ and $\C$-algebra embeddings
+$L_1\hookrightarrow L\hookleftarrow L_2$ such that, after base change to
+$L[[z]]$, $\mathcal{A}_1$ and $\mathcal{A}_2$ become isomorphic via a
+$G_\C$-equivariant regular gauge $G(z)\in\mathrm{GL}(L[[z]])$ intertwining the
+centered $z$-connections (up to a common scalar grading shift $cI$, $c\in\Q$)
+and the horizontal pairings.  Denote by $\FAtoms_G^{K,F}$ the set of
+equivalence classes of formal geometric $G$-atomic blocks.
+\end{definition}
+
+\begin{theorem}[Formal analogue of KKPY Propositions~5.22--5.23]
+\label{thm:formal-5-22}
+\begin{enumerate}
+ \item Common-overfield equivalence on formal geometric $G$-atomic blocks is an
+       equivalence relation.
+ \item The assignment $\lambda\mapsto[\mathcal{A}_{X,\lambda}]$ is constant on
+       $\Gal(\overline{K}_X^G/K_X^G)$-orbits and on all elementary
+       correspondences, inducing a canonical map
+       \[
+        \FAtoms_G^K \longrightarrow \FAtoms_G^{K,F}.
+       \]
+ \item On every class $[\mathcal{A}]\in\FAtoms_G^{K,F}$, the following
+       arbitrary-rank invariants are well-defined:
+       \begin{itemize}
+        \item the isomorphism class of the $G_\C$-representation
+              $[E_\lambda/zE_\lambda]\in\Rep_\C(G)$ (hence, for $G=\Hod$, the
+              rational Hodge structure up to Tate twists);
+        \item the formal Turrittin--Levelt / Katz--Deligne classification of
+              the centered $z$-connection $(E_\lambda,\nabla^0_{z\partial_z})$
+              (nilpotent Jordan type of $N_\lambda$, irregular slopes, formal
+              exponents modulo common shift, canonical modified lattices);
+        \item the nondegenerate $G_\C$-invariant pairing on $E_\lambda/zE_\lambda$
+              over an algebraically closed overfield.
+       \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Reflexivity and symmetry are immediate.  For transitivity, if
+$\mathcal{A}_1\sim\mathcal{A}_2$ via $L_1\hookrightarrow L_{12}\hookleftarrow L_2$
+and $\mathcal{A}_2\sim\mathcal{A}_3$ via $L_2\hookrightarrow L_{23}\hookleftarrow L_3$,
+pick any maximal ideal $\mathfrak{m}\subset L_{12}\otimes_{L_2} L_{23}$ and let
+$L:=\overline{(L_{12}\otimes_{L_2} L_{23})/\mathfrak{m}}$.  Because $L_{12},L_{23}$
+are fields containing $L_2$, the canonical maps $L_{12}\to L\leftarrow L_{23}$
+are field embeddings agreeing on $L_2$, so $\mathcal{A}_1\cong\mathcal{A}_2\cong\mathcal{A}_3$
+over $L[[z]]$.
+
+(2) If $\lambda_2=\sigma(\lambda_1)$ for $\sigma\in\Gal(\overline{K}_X^G/K_X^G)$,
+then $\sigma:\overline{K}_X^G\xrightarrow{\sim}\overline{K}_X^G$ is a $\C$-algebra
+automorphism fixing $K_X^G$ and carrying $\mathcal{A}_{X,\lambda_1}$ to
+$\mathcal{A}_{X,\lambda_2}$; hence $[\mathcal{A}_{X,\lambda_1}]=[\mathcal{A}_{X,\lambda_2}]$.
+Invariance under blowups and projective bundles is immediate from
+Theorems~\ref{thm:formal-4-5}(2) and~\ref{thm:formal-4-11}.
+
+(3) Finite-dimensional representations of the reductive group $G_\C$ are rigid
+under extension of algebraically closed fields of characteristic zero, and
+regular gauges $G(z)\in\mathrm{GL}(L[[z]])$ conjugate $G(0)$ on
+$E_\lambda/zE_\lambda$ while preserving all formal $z$-connection invariants.
+\end{proof}
+
+%======================================================================
+\section{Comparison with the analytic framework and scope boundaries}
+\label{sec:comparison}
+%======================================================================
+
+We summarize the exact relationship between the formal foundation above and the
+non-Archimedean analytic framework of \cite{KKPY,GongXu}:
+
+\begin{enumerate}
+ \item \textbf{Local monodromy vs.\ global interior monodromy.}
+       Expanding analytic functions on $B_X^G$ at the large-volume cusp gives
+       an embedding $\mathcal{O}(B_X^G)\hookrightarrow R_X^G$, hence
+       $\operatorname{Frac}\mathcal{O}(B_X^G)\hookrightarrow K_X^G$.
+       Therefore each global analytic component in $\pi_0(\widetilde U_X)$ may
+       split into several formal Galois orbits in $\mathcal{O}_G(X)$, giving a
+       surjection $\mathcal{O}_G(X)\twoheadrightarrow\pi_0(\widetilde U_X)$.
+       For birational obstructions, a finer local partition before quotienting
+       can never lose an obstruction once Theorems~\ref{thm:formal-4-5}
+       and~\ref{thm:formal-4-11} supply the blowup and projective-bundle
+       relations.
+ \item \textbf{What is genuinely lost formally.}
+       Replacing analytic $F$-bundles by formal $\overline{K}[[z]]$-connections
+       forgets: (a) analytic Stokes matrices and the $\widehat\Gamma$-integral
+       lattice of flat sections at $z\ne 0$; (b) global analytic continuation
+       around interior discriminant walls; and (c) direct evaluation at
+       non-cusp rigid points $b\in U_X$ without a formal persistence argument
+       from the small-quantum locus.
+ \item \textbf{Pairings and the rational polarization square-class boundary.}
+       Although Theorem~\ref{thm:formal-5-22}(3) retains the full $G$-representation
+       (hence the rational Hodge structure $H^k(X,\Q)$ modulo Tate twists) and
+       the nondegenerate pairing over $\overline{K}$, passing to an
+       algebraically closed overfield $\overline{K}\supset\C$ erases rational
+       polarization square classes.  Concretely, for two non-CM cubic
+       threefolds $X_1,X_2$ with isomorphic rational Hodge structures
+       $H^3(X_1,\Q)\cong H^3(X_2,\Q)$ whose intermediate Jacobians admit only
+       isogenies of degree $3\cdot\square$, the ratio of polarizations defines
+       the nontrivial square class $[3]\in\Q^\times/(\Q^\times)^2$, which
+       collapses to $[1]$ in $(\overline{K}^\times)^2$.  Detecting such
+       arithmetic/integral polarization obstructions requires either descending
+       the paired ambient comparison to a field not containing $\sqrt{3}$
+       (obstructed in general fourfold weak factorization by codimension-$3$
+       and -$4$ roots of unity $i,\sqrt{-3}$, whose compositum contains
+       $\sqrt{3}$) or incorporating integral/$\widehat\Gamma$ structures.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{GongXu}
+T.~Gong and S.~Xu,
+\emph{Irrationality of the first stabilization of a complex smooth cubic
+threefold}, arXiv:2609.21642v1 (2026).
+
+\bibitem{IritaniBlowup}
+H.~Iritani,
+\emph{Quantum cohomology of blowups}, arXiv:2307.13555v3 (2025).
+
+\bibitem{IritaniHodge}
+H.~Iritani,
+\emph{Notes on the decomposition theorem for blowups}, arXiv:2604.10028v2 (2026).
+
+\bibitem{IritaniKoto}
+H.~Iritani and Y.~Koto,
+\emph{Quantum cohomology of projective bundles}, arXiv:2307.03696v4 (2026).
+
+\bibitem{KKPY}
+L.~Katzarkov, M.~Kontsevich, T.~Pantev, and T.~Y.~Yu,
+\emph{Birational invariants from Hodge structures and quantum multiplication},
+arXiv:2508.05105v2 (2026).
+
+\bibitem{RuddM1}
+T.~Rudd,
+\emph{One-stabilization irrationality and Hodge conservation for Fano
+threefolds}, preprint (2026).
+
+\bibitem{RuddLedger}
+T.~Rudd,
+\emph{Hodge atoms as occurrence-indexed marker ledgers}, preprint (2026).
+\end{thebibliography}
+
+\end{document}
