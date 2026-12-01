@@ -248,7 +248,8 @@ supersingular geometric \(j\)-values, all with automorphism group
 \(\{\pm1\}\), and \(\psi(2^8 47^2)=866{,}304\) cyclic subgroups per
 value. The [[file:report--toric-character-at-349.org][quotient character calculation]] proves saturation at seven and
 reduces the search to 32,016 dimensions per embedding. Isolating the
-exact pair and evaluating its node functions remain open.
+exact residual line is now done in the [[file:report--marked-hecke-and-miller.org][marked Hecke calculation]].
+Evaluating its node functions remains open.
 
 * The complex computation and replay
 :PROPERTIES:

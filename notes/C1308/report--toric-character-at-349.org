@@ -14,9 +14,10 @@ CM edge]]. Its trace from \(k=\mathbb F_{349^6}\) represents the reduction
 of the specified Heegner point. The pullback of the two target torus
 characters is saturated at seven. We can recover the target lattice
 at seven by intersecting the integral node lattice with the exact
-rational Hecke eigenspace. The search for that eigenspace now has
-32,016 dimensions per coefficient embedding. The further evaluation
-of its node functions on the edge remains open.
+rational Hecke eigenspace. The two projectors below give 32,016 dimensions per coefficient
+embedding. The [[file:report--marked-hecke-and-miller.org][subsequent dyadic and marked Hecke calculation]] isolates the
+residual eigenline and descends the evaluation to a genus-2,209 curve.
+The value on the edge remains open.
 
 Forgetting the tame subgroup gives a control with a known answer.
 Eight of the eleven conjugate supersingular node pairs of \(J_0(349)\)
@@ -194,7 +195,8 @@ of the global rank-two character lattice.
 :ADDED: [2026-12-01 Tue 11:38]
 :END:
 
-The next calculation is an away-from-level Brandt operator on the
+The [[file:report--marked-hecke-and-miller.org][marked operator and integral annihilator]] carry out the following
+Hecke step. Its input is an away-from-level Brandt operator on the
 29 midpoint curves, transporting their 16- and 47-torsion along each
 isogeny and applying the explicit local projections. The exact dyadic
 type may reduce this further. Match the known Hecke coefficients, certify

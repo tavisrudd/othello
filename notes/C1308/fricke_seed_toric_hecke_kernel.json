@@ -1,0 +1,72 @@
+{
+  "blocks": [
+    {
+      "dimension": 8004,
+      "dyadic_signs": [
+        1,
+        1
+      ],
+      "matches_dyadic_type": false,
+      "matrix_sha256": [
+        "eb4e8bb5f7a43bcb7ee860469e7cfd7c2ecf49f7d46324d0f4dbb2da3d078274"
+      ],
+      "nullity": 0,
+      "rank": 8004
+    },
+    {
+      "dimension": 8004,
+      "dyadic_signs": [
+        1,
+        -1
+      ],
+      "matches_dyadic_type": true,
+      "matrix_sha256": [
+        "52de417c183010a6e3ec320c0248806a0269623069d0a3782f8db44445d3647e"
+      ],
+      "nullity": 1,
+      "rank": 8003
+    },
+    {
+      "dimension": 8004,
+      "dyadic_signs": [
+        -1,
+        1
+      ],
+      "matches_dyadic_type": false,
+      "matrix_sha256": [
+        "2e68c7d6f554ce6df094eff111851e2969e54572f83fdea2367e2fbaf46185c6"
+      ],
+      "nullity": 0,
+      "rank": 8004
+    },
+    {
+      "dimension": 8004,
+      "dyadic_signs": [
+        -1,
+        -1
+      ],
+      "matches_dyadic_type": false,
+      "matrix_sha256": [
+        "0a87f47612f584a6bba07e88ee36bd4890b6cef5b5cb83e19af3fc4a051a3ad6"
+      ],
+      "nullity": 0,
+      "rank": 8004
+    }
+  ],
+  "coefficient_embedding": {
+    "47_type_exponent": 5,
+    "sqrt3": 4
+  },
+  "dyadic_type_sha256": "175e0387b52aa22350be08da3adb35c62e8b3ae3f0c9da13763001f0c006941b",
+  "prime": 13,
+  "projector_sha256": "dee96c6a9778b2a78fbe428992400b107d7a1fe9d97a4120c0de71dcd4cffa67",
+  "rank_mode": "linear_combination",
+  "residue_degree": 1,
+  "target_eigenvalues": {
+    "3": -1,
+    "5": -3
+  },
+  "total_nullity": 1,
+  "transport_sha256": "4e9bf28cb6b25db24ef4de26d7f4d82ea5ee177daf90ca1c6a0a0ec2e2f781cc",
+  "weight_T5": 1
+}

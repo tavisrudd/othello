@@ -1,0 +1,43 @@
+{
+  "ambient_dimension_over_F7": 1104,
+  "dimension_over_F7": 184,
+  "input_sha256": {
+    "fricke_seed_toric_dyadic.json": "175e0387b52aa22350be08da3adb35c62e8b3ae3f0c9da13763001f0c006941b",
+    "fricke_seed_toric_type.json": "dee96c6a9778b2a78fbe428992400b107d7a1fe9d97a4120c0de71dcd4cffa67"
+  },
+  "joint_kernel_dimension": 0,
+  "trials": [
+    {
+      "minpoly_ascending": [
+        0,
+        0,
+        2,
+        1,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        2,
+        4,
+        3,
+        0,
+        2,
+        0,
+        2,
+        5,
+        6,
+        5,
+        0,
+        0,
+        1,
+        1
+      ],
+      "scale": 0,
+      "target": 6,
+      "target_kernel_dimension": 0,
+      "value_mod_7": 3
+    }
+  ]
+}

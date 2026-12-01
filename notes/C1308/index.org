@@ -84,9 +84,10 @@ check is the [[file:report--localized-comparison.org][localized comparison theor
   certified and one integer multiplier suffices for elliptic coordinate
   recovery. The index at seven is open. At 349 the point is the trace
   of the difference across one explicit horizontal 2-isogeny. Its
-  [[file:report--toric-character-at-349.org][quotient character lattice is saturated at seven]]. Explicit tame projectors
-  reduce the search to 32,016 dimensions per embedding. The residue on
-  the optimal quotient remains open.
+  [[file:report--toric-character-at-349.org][quotient character lattice is saturated at seven]]. The [[file:report--marked-hecke-and-miller.org][marked Hecke calculation]] isolates the
+  residual line and removes the normalization torsion ambiguity. The
+  remaining function evaluation descends to a genus-2,209 curve.
+  The residue on the optimal quotient remains open.
   The [[file:report--fixed-tate-witness.org][fixed-line test at 349]] reduces to one mirror
   ray ideal of conductor exponent 20. Its nonvanishing would prove
   nondivisibility of the ramified-line ideal and improve the

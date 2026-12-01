@@ -1,0 +1,36 @@
+{
+  "degree_from_normalization": 32,
+  "dyadic_signed": {
+    "cusps": 3,
+    "genus": 1,
+    "index": 24,
+    "order_three_elliptic_points": 0,
+    "order_two_elliptic_points": 2,
+    "width_counts": {
+      "4": 2,
+      "16": 1
+    }
+  },
+  "dyadic_unsigned": {
+    "cusps": 3,
+    "genus": 0,
+    "index": 12,
+    "order_three_elliptic_points": 0,
+    "order_two_elliptic_points": 2,
+    "width_counts": {
+      "2": 2,
+      "8": 1
+    }
+  },
+  "full_quotient": {
+    "cusps": 72,
+    "genus": 2209,
+    "index": 27072,
+    "order_three_elliptic_points": 0,
+    "order_two_elliptic_points": 48,
+    "width_counts": {
+      "188": 48,
+      "752": 24
+    }
+  }
+}

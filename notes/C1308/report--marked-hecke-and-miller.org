@@ -1,0 +1,368 @@
+#+title: The marked Hecke line and evaluation of the CM edge at 349
+#+date: 2026-12-01
+
+* The two Hecke calculations
+:PROPERTIES:
+:ID: org:01a232fc-aeff-7770-896a-8f146a8c5028
+:ADDED: [2026-12-01 Tue 12:02]
+:END:
+
+For the Heegner point on the parameter-zero Fricke seed, the [[file:report--toric-character-at-349.org][torus
+calculation at 349]] requires a character on the marked supersingular
+nodes and its value on the CM edge. The marked operators isolate the residual eigenline, and an explicit
+characteristic-zero Hecke operator annihilates the normalization component. The value of
+the character on the edge, its consequence for the Mordell–Weil index
+at seven, and the stricter mirror-field witness remain open.
+
+The marked nodes belong to the special fibre of \(X_0(349M)\), where
+\(M=2^8 47^2\). They are indexed by 29 supersingular midpoint curves
+with ordered tame torsion lines. The optimal quotient \(A_g\) is totally
+toric at 349. The normalization components are copies of \(X_0(M)\).
+Their Jacobian has good reduction at 349. These are different Hecke
+modules. The target has \(a_3(g)=-1,\ a_5(g)=-3\); the entire
+relevant normalization space has no \(-1\) eigenvector for \(T_3\)
+modulo seven. This distinction is what permits a residual node
+character to be used in evaluating a global point.
+
+* Marked isogenies and the two local coefficient spaces
+:PROPERTIES:
+:ID: org:01a232fc-aeff-7770-896a-8f13eee782e9
+:ADDED: [2026-12-01 Tue 12:02]
+:END:
+
+For each midpoint choose the model over \(\mathbb F_{349^2}\) with
+square-field Frobenius \([-349]\). Its full 16-torsion is rational
+over the fourth extension of that field and its full 47-torsion over
+the twenty-third. The [[file:fricke_seed_toric_transport.json][transport certificate]] picks two points of each
+order and checks that their Weil pairing has that same order. For
+each degree-three or degree-five isogeny and for Frobenius it stores
+the target midpoint and the two projective matrices on those bases.
+The images of the two basis abscissas and the abscissa of their sum
+fix the relative signs. Weil pairings recover the matrix entries.
+Projectively, a change of sign of the model isomorphism has no effect.
+
+There are 116 directed degree-three edges and 174 degree-five edges.
+Every edge has a unique marked dual of the same degree. Frobenius
+squares to a scalar and commutes with both operators. The two orders
+of the degree-three and degree-five operations give identical multisets
+of target midpoints /and both transport matrices/ at all 29 sources.
+This checks the transport before passing to Hecke eigenvectors.
+
+At 47 each embedding selects its own [[file:fricke_seed_toric_type.json][46-dimensional cuspidal
+type]]. At two both embeddings select the /same/ 12-dimensional type
+inside the 48-dimensional space cut out by the two terminal trace
+conditions. Its projector has twelve disjoint four-coordinate blocks
+\(u u^t/4\), with entries of \(u\) equal to \(\pm1\). Each torsion matrix
+acts on these twelve blocks by a signed permutation. Frobenius has
+zero trace on the 47-type at a rational midpoint, so imposing its
+minus sign gives \(29\cdot12\cdot46/2=8004\) dimensions per embedding.
+
+For the dyadic identification, twist by the quartic determinant
+character with \(\chi(5)=i\), \(\chi(-1)=1\), to obtain the primitive
+unramified-quadratic inducing character of conductor exponent three.
+Its supercuspidal conductor exponent is six. On twisting back, keep
+track of the newvector at exponent eight. The primitive type has
+dimension four. In the Cartan-double-coset restriction to
+\(K=\mathrm{GL}_2(\mathbb Z_2)\), distance zero has no diagonal-fixed
+vector after restoring the twist: \(\operatorname{diag}(9,1)\) acts by
+minus one. At distance at least two the congruence invariants would
+require invariants under the upper unipotents of level four, whereas
+the primitive type has unipotent characters of exact conductor eight.
+Distance one induces from an index-three Iwahori subgroup and yields
+the 12-dimensional type. Newvector uniqueness puts the marked line
+there. See [[https://arxiv.org/pdf/1008.2796][Loeffler–Weinstein, Proposition 3.4 and Theorems 3.5 and
+3.10]] and [[https://doi.org/10.1007/BF01428197][Casselman]].
+
+To compute its character, on \(1+4M_2\) the two additive weights
+are the two conjugate regular elements of \(\mathbb F_4\). Fourier
+inversion of the primitive character formula on the unramified torus
+separates these weights. Their commutator pairing on \(1+2M_2\) gives
+dimension two each and zero trace away from the centralizer of a
+weight. The two inducing characters agree on principal units after
+aligning by conjugation. The [[file:fricke_seed_toric_dyadic.py][exact calculation]] checks equality of
+the resulting characters on all 3,072 elements of the finite projective
+group, inner product one, and the character projector on every column
+of both signed marking spaces. The [[file:fricke_seed_toric_dyadic.json][denominator-four projector]] has
+rank twelve on the antisymmetric space and rank zero on the symmetric
+space.
+
+* The characteristic-zero line and its reduction at seven
+:PROPERTIES:
+:ID: org:01a23305-11dc-74e6-8457-28711de227e0
+:ADDED: [2026-12-01 Tue 12:11]
+:END:
+
+For the two target shifts write \(L=(T_3+1)+(T_5+3)\).
+At a place of the coefficient field above 13 with \(\sqrt3=4\), the four
+8,004-dimensional dyadic blocks of the earlier 32,016-dimensional
+space have ranks 8,004, 8,003, 8,004 and 8,004 for \(L\).
+Thus the nullity over the coefficient field in characteristic zero
+is at most one. Occurrence of the newform gives equality. See the
+[[file:fricke_seed_toric_hecke_kernel.json][rank certificate]].
+
+At seven, in the dyadic block selected by the conductor calculation
+and the 47-type with exponent five, the same sum has nullity three
+over \(\mathbb F_{49}\). Imposing the two individual equations leaves
+one line. The [[file:fricke_seed_toric_hecke_vector.json][normalized vector]] satisfies
+\[
+ T_3 v=-v,\qquad T_5 v=-3v,\qquad T_{19}v=-\sqrt3\,v.
+\]
+The last equality is a check using [[file:fricke_seed_toric_transport_19.json][580 independent degree-19
+edges]], each checked against its dual and both smaller marked
+correspondences. For 3 and 5 the coefficients of the untwisted form
+are 1 and 3 and the quadratic twist character is minus at both.
+At 19 the original coefficient is \(-\sqrt3\) for this embedding and
+the twist character is plus. Restriction of scalars records 16,008
+residue coordinates in a specified basis of the dyadic block. The
+first nonzero marked coefficient used for normalization equals one.
+The companion line comes from coefficient Frobenius.
+
+The [[file:report--toric-character-at-349.org][seven-saturation of the optimal pullback]] gives a nonzero
+reduction of the characteristic-zero line inside the computed joint
+kernel. A one-dimensional kernel therefore identifies its reduction
+even if congruent forms enlarge a generalized eigenspace. Knowing
+this vector by itself would leave a divisor-evaluation ambiguity.
+
+* Removing the torsion ambiguity in Miller evaluation
+:PROPERTIES:
+:ID: org:01a232fc-aeff-7770-896a-8f12d16f442b
+:ADDED: [2026-12-01 Tue 12:02]
+:END:
+
+Let \(D=P_+-P_-\) over \(k=\mathbb F_{349^6}\) denote the directed CM
+edge. Both vertices lie on the same normalization component. For an
+exact target character the signed node divisor on each component is
+principal. A Miller computation can evaluate its function on \(D\)
+by tracking ratios through divisor addition and reduction. Reducing
+the node coefficients modulo seven without further information loses
+an ambiguity: if two principal divisors differ by \(7Y\), the class
+of \(Y\) can be nonzero rational seven-torsion. The two evaluations
+then differ by a Frey–Rück pairing with the normalization class of
+\(D\). See [[https://doi.org/10.1090/S0025-5718-1994-1218343-6][Frey–Rück]].
+
+There is a way to use /arbitrary integral lifts/ of the genuine
+residual eigenline. Let \(h\) be a Hecke correspondence integral at
+seven, scalar by a seven-unit on the target, which kills the
+Jacobian of the two normalization components. A fixed integer prime
+to seven can clear denominators. For each integral degree-zero node
+divisor \(n\), both signed branch divisors of \(hn\) are principal.
+This is functoriality of the graph-to-normalization divisor map
+for correspondences. Choose an integral lift \(n\) of an actual target
+character modulo seven. If the true lift is \(v\), then \(n-v=7y\)
+locally at seven. Since \(hy\) also has principal branch divisors,
+the function for \(hn\) differs from the one for \(hv\) by a seventh
+power and a constant, after clearing prime-to-seven denominators.
+Evaluation on \(D\) cancels constants. Raising the ratio to
+\((|k|-1)/7\) gives the target zero/nonzero test. For an eigenline
+over \(\mathbb F_{49}\), take its two coordinates in an \(\mathbb F_7\)
+basis and extend the residue pairing linearly. The two
+coefficient embeddings are related by the residue-field automorphism.
+
+For the separation, realize the lower level in its centered split-Cartan
+model. The Manin-symbol module for the selected dyadic and 47-adic
+types starts with 1,104 dimensions over \(\mathbb F_7\) (restriction of
+scalars from \(\mathbb F_{49}\)). Quotient by the images of \(1+S\) and
+\(1+U+U^2\), where \(S,U\) have projective orders two and three.
+The quotient has dimension 184. The universal Heilbronn matrices
+give the good Hecke operators. The [[file:fricke_seed_toric_separator.py][checker]] verifies that both
+operators descend to the quotient and commute. On this quotient the
+minimal polynomial of \(T_3\) modulo seven has degree 23 and takes
+the value three at minus one. The full list of coefficients is in
+the [[file:fricke_seed_toric_separator.json][separator certificate]]. See [[https://perso.imj-prg.fr/wp-content/uploads/merel-pub/Essen.pdf][Merel on universal Hecke operators]].
+
+The local type projectors are well-defined correspondences integral
+at seven. Pass to full tame level, average the finite group action
+with its character, then descend to the split-Cartan invariants.
+The finite group orders and stabilizer degrees have no factor seven.
+Use the sum of the two conjugate 47-projectors for a rational
+correspondence. On the normalization, multiplying by this combined
+tame projector kills complementary types. On the high-level target
+it acts as the identity. Thus the separation extends from the
+restricted Manin calculation to the two entire normalization Jacobians.
+At the residual level only, one can use any lift of the modular
+polynomial above after applying the tame projector: it sends rational
+normalization classes to seven-divisible classes. This suffices to
+remove the Frey–Rück ambiguity when evaluating against the translated
+CM divisor. Exact annihilation also makes the translated divisor principal.
+
+The [[file:fricke_seed_toric_annihilator.json][integral annihilator]] is stronger. Over both embeddings, the
+characteristic polynomial on the lower space factors into polynomials
+of degrees \(1,2,6,6,9\) with multiplicities \(8,4,8,8,8\).
+The squarefree product \(P\) has degree 24 and
+\[
+                         P(-1)=144.
+\]
+The checker reconstructs the monic degree-184 characteristic
+polynomial from 27 split primes. The CRT modulus exceeds
+\(2\cdot5^{184}\). The bound follows from \(|a_3|\le4\), including
+any boundary eigenvalues. The congruence-subgroup symbols use only
+the order-two and order-three relations. Local projector denominators
+and finite level group orders are units at the reconstruction primes,
+so the rational tame summand and its symbol quotient specialize
+there with the recorded dimensions. The finite cuspidal type at 47
+has no upper-unipotent invariants and excludes cusp boundary classes.
+On compact homology the good Hecke operator is semisimple by
+Eichler–Shimura and self-adjointness. Thus \(P(T_3)\) annihilates the
+tame Jacobian summand in characteristic zero. An integral multiple of
+the rational tame projector with denominator prime to seven extends
+this to an annihilator on the entire normalization.
+
+In practice one can lift the two residual coordinates /within the
+exact rational tame type/, using the explicit projector columns.
+Then the difference from a true lift, divided by seven, still
+belongs to that type locally at seven. Applying \(P(T_3)\) to these
+node divisors suffices, with any necessary prime-to-seven denominators
+cleared. This keeps all isogeny operations on the supersingular
+nodes. The original two CM vertices can be used for evaluation.
+
+* An explicit smaller curve for the Miller computation
+:PROPERTIES:
+:ID: org:01a23305-11dc-74e6-8457-28703e7d3c4e
+:ADDED: [2026-12-01 Tue 12:11]
+:END:
+
+The twelve dyadic blocks have disjoint support. Each of the 384
+original dyadic markings has a block label and one sign, with sixteen
+markings above each signed label. Reversing the ordered 47-pair
+also reverses the target character. Thus the target depends only
+on its dyadic block, the unordered pair at 47 and the product of
+the two orientation signs. This is an equivariant quotient of tame
+markings, defined independently of the chosen torsion bases. It gives
+a degree-32 modular-curve map \(\pi:X_0(M)\to Y\) defined over
+\(\mathbb F_{349}\). The stabilizer contains the original split
+Cartans, whose determinants are surjective. The checker verifies
+geometric transitivity using the generators of the modular group.
+
+The coset index of \(Y\) is 27,072. The order-two and order-three
+elliptic point counts are 48 and zero. Translation has 48 cycles
+of width 188 and 24 of width 752. The genus formula gives *2,209*.
+The 25,122,816 nodal markings become 785,088 points above the
+29 supersingular midpoints. For a compatible principal divisor
+\(\operatorname{div}(f)=\pi^*E\), the function-field norm has divisor
+\(32E\). Its pullback equals \(f^{32}\) up to a constant. Evaluating
+on the images of the marked CM vertices scales the symbol by
+\(32P(-1)=4608\equiv2\pmod7\), up to any chosen denominator-clearing
+unit. In particular the quotient preserves the nonvanishing decision.
+See the [[file:fricke_seed_toric_evaluation_curve.json][degree, cusp and genus certificate]].
+
+There is a function-field presentation over \(k=\mathbb F_{349^6}\).
+Let \(\Phi_{47}\) be the classical modular polynomial. Put
+\[
+ x=(1-2t^2)^2,\qquad J=64(4x-1)^3/x .
+\]
+At generic \(J\), take \(s,p\) such that the monic quadratic
+\(Z^2-sZ+p\) divides \(\Phi_{47}(J,Z)\), with distinct roots.
+Adjoin \(v\) satisfying
+\[
+                 v^2=(1-2t^2)(t-1)(s^2-4p).
+\]
+Taking the smooth projective normalization gives \(Y_k\). In
+particular the division condition is just the vanishing of the two
+remainder coefficients in \(Z\). This presentation describes the
+function field and does not supply precomputed Riemann–Roch spaces.
+
+Here is a derivation. The unsigned dyadic block remembers the missing
+third line modulo two, as the checker verifies on every marking.
+The corresponding curve has genus zero, maps to \(X_0(2)\) with
+degree four and has cusp widths \(8,2,2\). For an elliptic model
+\(y^2=z(z^2+Az+B)\) with its marked point at zero, use
+\(x=1-A^2/(4B)\); the formula for \(j\) gives \(J\) above.
+The width-two cusp of \(X_0(2)\) is \(x=\infty\) and the width-one
+cusp is \(x=0\). Over them the map has ramification indices
+\((4)\) and \((2,2)\). Over the elliptic point \(x=1\) there is
+one double and two simple points. Put the unique pole at infinity
+and the double point over one at zero. The map is then the square
+of a quadratic with no linear term, of the form \((1-ct^2)^2\).
+The signed dyadic curve has genus one, two elliptic points and cusp
+widths \(16,4,4\); its double cover of the unsigned curve branches
+at the three cusps and exactly one of its two elliptic points. That
+last point is rational because the map is rational and it is the
+unique branch point of that kind. Normalize its coordinate to one.
+Then \(c=2\), and the signed curve has equation
+\(y^2=d(1-2t^2)(t-1)\) with \(d\in\mathbb F_{349}^{\times}\). All
+such constants are squares in \(k\). On the ordered 47-pair, write
+the two generic endpoint invariants as \(z_1,z_2\). Reversing both
+signs fixes \(v=y(z_1-z_2)\), giving the stated double cover of the
+unordered-pair model.
+
+For the two actual edge vertices, the [[file:fricke_seed_toric_miller_model.json][CM fibre certificate]] computes
+the midpoint, both 47-neighbour invariants, the unique descending
+2-neighbour and the resulting \(X_0(2)\) coordinate. The two endpoints
+of the 47 pair at the midpoint have classes differing from the source
+by \(\mathfrak p_2^4\) and \(\mathfrak p_2^4\mathfrak p_{47}^2\);
+the latter is principal by the recorded class-group relations.
+Both are simple roots of \(\Phi_{47}\) there. The surviving midpoint
+invariants belong to opposite irreducible CM sextics, so the two
+vertices remain distinct even after taking the quotient. Eight pairs
+\((t,v)\) in each fibre solve the equations over \(k\); the polynomial
+test does not select the actual level-16 orientations. Matching the
+explicit level markings to those coordinates and performing
+divisor reduction and evaluation on the normalized function field
+remain. An addition chain can accumulate function ratios, using
+disjoint intermediate supports. Neither the eigenvector nor the
+affine model evaluates that ratio on its own. See
+[[https://arxiv.org/abs/math/0105182][Khuri-Makdisi]] and [[https://doi.org/10.1006/jsco.2001.0513][Hess]] for the required curve arithmetic.
+
+At supersingular points many different 47-isogenies have the same
+endpoint invariant. Only 30,744 of the 785,088 sheets have two simple
+endpoint roots. On 31,128 sheets both endpoints even have the same
+\(j\). The plain affine endpoint coordinates therefore lose precisely
+the branch information needed on much of the node divisor.
+
+An alternative coordinate separates all 48 lines at every midpoint.
+Use the universal curve \(y^2=z^3+3k_0z+2k_0\) with
+\(k_0=J/(1728-J)\), and let \(K_L(Z)\) be the degree-23 monic kernel
+polynomial for a 47-line \(L\). With the single constant 1, the
+[[file:fricke_seed_toric_node_chart.json][kernel values]] \(K_L(1)\) are pairwise distinct on each of the 29
+supersingular fibres. The checker factors the division polynomial and
+independently recovers each value using the field norm of a marked
+torsion abscissa. It stores the values in the same slope order as
+the Hecke vector. Generically the orbit polynomial
+\(\prod_L(U-K_L(1))\) has coefficients in
+\(\mathbb F_{349}(J)\). Adjoining one of its 48 roots specifies one line and gives the
+same generic line cover. Using the two
+kernel values in the symmetric-pair and orientation formulas gives
+an unambiguous 47-part of the local coordinates over every node. The
+global coefficients of this alternative orbit polynomial have yet
+to be interpolated.
+
+* Reproducibility
+:PROPERTIES:
+:ID: org:01a232fc-aeff-7770-896a-8f11369eb47e
+:ADDED: [2026-12-01 Tue 12:02]
+:END:
+
+From this directory, use SageMath 10.9 for the geometry and modular
+symbols. The dyadic checker uses the Python standard library.
+
+#+begin_src sh
+python3 fricke_seed_toric_dyadic.py --check
+sage -python fricke_seed_toric_transport.py --check
+sage -python fricke_seed_toric_transport.py --extra-prime 19 --check
+sage -python fricke_seed_toric_evaluation_curve.py --check
+sage -python fricke_seed_toric_miller_model.py --check
+sage -python fricke_seed_toric_node_chart.py --check
+OPENBLAS_NUM_THREADS=1 sage -python fricke_seed_toric_separator.py --check
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 sage -python fricke_seed_toric_annihilator.py --check
+sha256sum -c fricke_seed_toric_transport.sha256
+sha256sum -c fricke_seed_toric_hecke_kernel.sha256
+#+end_src
+
+For the two large rank checks, compile the FFLAS–FFPACK helper and
+use the following commands in the same directory. The residual replay
+also checks the normalized vector against the three marked operators.
+
+#+begin_src sh
+fflas=$(nix path-info nixpkgs#fflas-ffpack)
+blas=$(nix path-info nixpkgs#openblas)
+gmp_dev=$(nix path-info nixpkgs#gmp.dev)
+gmp_lib=$(nix path-info nixpkgs#gmp)
+g++ -O3 $("$fflas/bin/fflas-ffpack-config" --cflags) -I"$gmp_dev/include" \
+  fricke_seed_toric_hecke_rank.cpp -L"$blas/lib" -L"$gmp_lib/lib" \
+  $("$fflas/bin/fflas-ffpack-config" --libs) -o /tmp/fricke-toric-rank
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 sage -python fricke_seed_toric_hecke_kernel.py \
+  --rank-helper /tmp/fricke-toric-rank --check fricke_seed_toric_hecke_kernel.json
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 sage -python fricke_seed_toric_hecke_kernel.py \
+  --rank-helper /tmp/fricke-toric-rank --residual --block 1 -1 --eigenvector \
+  --transport19 fricke_seed_toric_transport_19.json --check fricke_seed_toric_hecke_vector.json
+#+end_src
