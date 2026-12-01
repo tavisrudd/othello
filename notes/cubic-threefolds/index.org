@@ -26,8 +26,9 @@ geometry accounts for every class in a seven-adic Selmer group.
   bound proving spanning applies to the named curve.
 - *Remaining rank question.* The analytic order on 176c2 is zero or two.
   It equals the Selmer dimension exactly when the central value vanishes.
-  [[file:../C1308/index.org][C1308]] records the specific rank-six and rank-seven Shimura-cohomology
-  statements needed for the [[file:../C1308/report--order-two-at-29.org][coefficient-prime 29 argument]].
+  The [[file:../C1308/report--inertia-and-shimura-cohomology.org][auxiliary prime 349]] distinguishes the two odd-rank Galois
+  constituents in the [[file:../C1308/report--order-two-at-29.org][coefficient-prime 29 argument]]. [[file:../C1308/index.org][C1308]] tracks the
+  remaining compatibility with the auxiliary period and level raising.
 
 * Routing
 :PROPERTIES:

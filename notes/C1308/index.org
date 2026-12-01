@@ -37,7 +37,8 @@ would give equality of the algebraic and analytic ranks on this curve.
   certified octic Hecke value at one to exclude every extra class.
 - The [[file:report--selmer-and-central-value.org][central derivative bound]] excludes analytic order four or higher.
   The [[file:report--order-two-at-29.org][coefficient-prime 29 argument]] and [[file:report--central-vanishing-base-change.org][biquadratic transfer]] give vanishing
-  under Peng's stated theorem. Its cohomological input is the active gate.
+  under Peng's stated theorem. The [[file:report--inertia-and-shimura-cohomology.org][comparison using inertia at 349]]
+  treats all congruent cuspidal lifts and separates the two odd-rank pieces.
 - The [[file:report--rational-pair-review.org][reciprocal family]] carries independence to density one of positive
   integral parameters. The integral basis and the analytic upper bound
   concern 176c2.
@@ -110,12 +111,13 @@ vanish and the two Fano classes span integrally.
 :END:
 
 The [[file:report--order-two-at-29.org][coefficient-prime 29 calculation]] verifies the arithmetic hypotheses.
-Check the characteristic-zero Galois representation in standard
-indefinite unitary Shimura cohomology required by Peng, Proposition
-3.2.4 and Hypothesis 3.2.3, for the ranks six and seven in this
-application. Include the odd-rank almost-cuspidal constituent.
-A proof applying in these cases, or an independent proof of central
-vanishing, would identify the analytic order with the proved dimension two.
+The [[file:report--inertia-and-shimura-cohomology.org][comparison at 349]] reconstructs the rank-six and rank-seven Galois
+representations from split Frobenius and their Hodge weights. It also
+gives a two-place test for the auxiliary torsion cohomology and allows
+unequal multiplicities in the final projection. Trace these inputs
+through the auxiliary period and the choice of the level-raising prime.
+Central vanishing would identify the analytic order with the proved
+Selmer dimension two.
 The split supercuspidal-place hypothesis in Corato-Zanarella’s Theorem
 1.1.4 is impossible for this symmetric fifth over any finite base change.
 An independent route would supply a lower bound for the absolute value
