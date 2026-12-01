@@ -295,8 +295,8 @@ that routine. The class-group bound is a mathematical deduction.
   parity prediction and still needs a congruent anchor and the Iwasawa
   hypotheses. A single trace excludes the known negative-sign fibre.
 - For the seed, the next arithmetic targets are \(\delta\) and the
-  images of the four unit directions in the local finite-condition
-  quotient and the moment map. Residual classes satisfying those
+  images of the four unit directions. The [[file:report--seed-local-unit-equations.org][five local equations at seven]]
+  identify the finite plane and give an upper bound from one ray class rank. Residual classes satisfying those
   conditions still need a characteristic-zero lift.
 - Exact dimension four over \(K\), or an upper bound of four plus a
   matching lower bound, would determine the dimension of the quotient by

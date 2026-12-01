@@ -1,0 +1,266 @@
+#+title: Five local unit equations for the supersingular positive-sign seed
+#+date: 2026-11-30
+
+* The local condition and the global rank bound
+:PROPERTIES:
+:ID: org:01a22f8b-2a57-700a-9a33-5a193a4f8749
+:ADDED: [2026-11-30 Mon 19:59]
+:END:
+
+For the \(t=0\) curve over \(K=\mathbb Q(\sqrt{94})\), let \(r\) be the Selmer
+dimension of one descended factor over \(\mathbb Q_7(\sqrt3)\). The
+dimension over \(K\) is \(2r\). Use the [[file:report--positive-fibre-parity.org][octic line field \(H\) and its
+degree-12 cyclic extension \(M/H\)]] with character \(\theta\), and put
+\(k=\mathbb F_{49}\). Let \(\mathfrak P\) be the unique prime of \(M\)
+over seven. The earlier upper bound involved four unit directions and
+the \(\theta\)-component of the ordinary ideal class group. Imposing
+the local condition at seven gives the single bound
+\[
+  1\le r\le
+  \dim_k\bigl((\mathrm{Cl}_{\mathfrak P^{32}}(M)/7)\otimes_{\mathbb F_7}k
+             \bigr)_\theta-1 .
+\]
+The right side is the exact dimension of the global virtual units
+satisfying the local descent condition at seven. The global moment,
+finite conditions at other primes, and lifting to characteristic zero
+can further decrease the Selmer dimension.
+
+The [[file:fricke_seed_local_units.json][five local equations]] and [[file:fricke_seed_marked_field.json][degree-96 field polynomial]] are explicit.
+The finite condition consists of the three deepest local unit directions.
+One can now test a global candidate by reduction modulo \(\mathfrak P^{32}\).
+The four global unit images and the ray class rank have yet to be determined.
+The lower bound over \(K\) remains two. Seven-parity predicts at least four.
+
+* The three finite depths
+:PROPERTIES:
+:ID: org:01a22f8b-2a57-700a-9a33-5a188a4ee91d
+:ADDED: [2026-11-30 Mon 19:59]
+:END:
+
+Write \(D=M_{\mathfrak P}\) and \(K_7=\mathbb Q_{7^2}\). Over \(K_7\)
+the residual elliptic inertia is the nonsplit Cartan of order 48, and
+Frobenius over \(K_7\) centralizes it. The local line stabilizer inside
+this Cartan is the scalar group of order six. On it \(\theta(dI)=d\),
+so its kernel is trivial. The octic line field is totally ramified
+at seven and \(M\) contains \(KH\). Consequently \(D\) has \(e=48\),
+\(f=2\) and contains the whole marked seven-torsion and \(\mu_7\).
+The local group over the octic is cyclic of order 12, with scalar
+inertia of order six and residue degree two.
+
+Write \(U_n=1+\mathfrak P_D^n\), and take its image in
+\(D^\times/D^{\times7}\). Below \(7e/(7-1)=56\), the positive graded
+pieces occur at depths prime to seven. At depths zero and 56 the
+valuation and exceptional unramified directions have trivial scalar
+action. At a positive depth \(n<56\) the scalar \(d\) acts by \(d^n\).
+Thus the \(\theta\)-space can occur exactly at the eight depths
+\(1,13,19,25,31,37,43,55\). Each contributes one dimension over \(k\):
+on the residue field the nontrivial residue automorphism acts by
+Frobenius times a scalar, giving both extensions of the inertia
+character with multiplicity one after coefficient extension.
+For the unit filtration and Kummer ramification formula see
+[[https://arxiv.org/abs/0909.2541][Dalawat]].
+
+To identify the finite condition, first restrict to \(K_7\).
+The trace-zero crystalline rank-two representation splits there
+into the two conjugate crystalline characters with labelled cyclotomic
+Hodge exponents \((1,0),(0,1)\), up to unramified factors.
+This is the trace-zero Lubin–Tate description. Equivalently, in the
+filtered Frobenius module choose the filtration line and its Frobenius
+translate. They are distinct by weak admissibility, and Frobenius
+squared is scalar. Over the unramified quadratic base the two residue
+embeddings give two rank-one filtered modules by taking alternate
+lines in the two components. Each has one positive Hodge exponent
+and Newton total one in the convention where the cyclotomic exponent
+is positive. The splitting is integral on the Tate lattice: an inertia
+element has two distinct residual eigenvalues, so its eigenprojectors
+have unit denominators. Tensor products give the integral symmetric
+monomials. See also [[https://www.imo.universite-paris-saclay.fr/~christophe.breuil/PUBLICATIONS/Hangzhou.pdf#page=46][Berger–Breuil on the trace-zero case]].
+
+The six characters in the twisted fifth power have labelled exponents
+\((h,1-h)\) and their reverses for \(h=1,2,3\).
+Project a finite integral extension of the trivial character onto one
+monomial. Twist that extension by a crystalline character of labelled
+exponents \((0,h-1)\), choosing the reversed labels for its conjugate.
+The two constituents now have exponents \((h,0)\) and \((0,h-1)\).
+The whole crystalline extension has width at most three. Residual
+rank-one twists have trivial wild inertia. By the mod-seven
+[[https://arxiv.org/pdf/1405.3861#page=1][Fontaine–Laffaille ramification bound, as proved by Abrashkin]],
+all upper ramification groups of \(K_7\) with Serre index \(u>3/6\)
+act trivially on the reduction. Tame base change to \(D\) multiplies
+the upper break by 48, giving a bound of 24. Conventions indexing
+inertia by one shift both sides of the break comparison by one.
+
+Restrict the cohomology class to \(D\) and evaluate at the marked line
+in the induced representation. This is the restriction of its Shapiro
+class. The restriction is injective on local cohomology of the line
+character since 12 is prime to seven. A nonzero Kummer class of
+largest unit depth \(n<56\) has upper break \(56-n\) over \(D\).
+This bounds the image of the finite condition by the subspace at
+depth at least 32, whose graded depths are \(37,43,55\).
+The source has dimension three by the Bloch–Kato dimension formula.
+It injects after reduction: the finite lattice is saturated,
+there are no residual invariants, and the local moment quotient has
+no inertia invariants. Thus the inclusion is equality.
+
+One can also locate the moment separately on the associated graded.
+Its residual inertia characters have level-two exponents 25 and 31.
+Dualizing into Kummer theory sends exponent \(j\) to \(8-j\bmod48\),
+giving the same two depths in reversed order. The complete local
+test above incorporates these two equations. The congruence exponent
+32 is minimal on the marked space: exponent 31 still retains the
+nonfinite graded piece at depth 31.
+
+* Evaluating a marked global element
+:PROPERTIES:
+:ID: org:01a22f8b-2a57-700a-9a33-5a171cc1e8be
+:ADDED: [2026-11-30 Mon 19:59]
+:END:
+
+Choose \(T^{48}=7\) over \(K_7\), with the reduction of \(\sqrt{94}\)
+denoted \(s\), \(s^2=3\). The division polynomial verifies this tame
+presentation directly. At the chosen good model the short coefficients
+reduce to \(3,0\). The seventh division polynomial reduces to the
+constant \(-1\); its leading coefficient in characteristic zero is 7.
+Substitute \(x=T^{-2}x_0\). The reduced equation at \(T=0\) becomes
+\(x_0^{24}=1\) with 24 simple square roots of unity in the residue
+field (each is a square). For each such \(x_0\) there are two choices
+for the scaled \(y\)-coordinate with leading square \(x_0^3\).
+Hensel lifting supplies all 48 nonzero points. The formal parameter
+of any one has valuation one, giving the full tame extension.
+Scalar inertia sends \(T\) to \(dT\): the leading formal parameter
+of \([d]P\) is \(d\) times that of \(P\).
+
+For an actual field element \(v\) that is a unit at \(\mathfrak P\),
+let \(a_n(v)\) be the coefficient of \(T^n\) in \(T v'/v\), computed in
+\(\mathbb F_{49}[T]/(T^{32})\) with differentiation followed by
+multiplication by \(T\). This is valid because \(v_D(7)=48\).
+The full \(\theta\)-projection of \(v\) satisfies the finite condition
+at seven exactly when
+\[
+ a_1(v)=a_{13}(v)=a_{19}(v)=a_{25}(v)=a_{31}(v)=0.
+\]
+Indeed, the logarithmic derivative of a product adds, and its kernel
+on truncated units is the subgroup of seventh powers, since the
+residue field is perfect. Projection to the scalar inertia character
+\(d\) keeps exponents \(1\bmod6\). The coefficient at 7 equals the
+seventh power of the coefficient at 1; this follows by expanding a
+product of factors \(1-bT^j\) in the truncated unit group.
+The other five coefficients are independent. Scalar projection retains
+\(\theta\) and \(\theta^7\); for a field element (a class with
+\(\mathbb F_7\)-coefficients), the two projections are coefficient
+conjugates. One vanishes exactly when both do. For a general
+\(k\)-linear combination, use the full order-12 idempotent, or work
+over \(\mathbb F_7\) with a collection closed under the cyclic action.
+
+There is a global uniformizer at \(\mathfrak P\) in the earlier marked
+coordinates \(X,Y\):
+\[
+ w=\frac{X^3Y}{X^3Y^2-1}.
+\]
+The certificate evaluates \(X,Y\) from the marked point \(P,2P,4P\)
+and a primitive seventh root of unity; the valuations of \(X,Y\) and
+\(X^3Y^2-1\) are respectively \(6,-9,8\). For \(n=1,13,19,25,31\)
+the five elements \(1+w^n\) give a triangular matrix with nonzero
+diagonal. This tests the field embedding as well as all five coefficient
+equations. These elements may have divisors at other primes. Their
+local independence gives no rank reduction on the four global units.
+
+* Why the ray class rank suffices
+:PROPERTIES:
+:ID: org:01a22f8b-2a57-700a-9a33-5a16f2768128
+:ADDED: [2026-11-30 Mon 19:59]
+:END:
+
+The previous descent restricts the global Kummer class to the
+\(\theta\)-part \(V\) of elements with every valuation divisible by
+seven, modulo seventh powers. Its dimension is \(4+\delta\), where
+\(\delta\) is the \(\theta\)-dimension of ordinary seven-torsion
+ideal classes. Multiplying by a seventh power of \(w\) normalizes the
+valuation at \(\mathfrak P\) to zero. With
+\(B=((\mathcal O_M/\mathfrak P^{32})^\times/7\otimes k)_\theta\),
+the exact sequence is
+\[
+ V\longrightarrow B\longrightarrow
+ (\mathrm{Cl}_{\mathfrak P^{32}}(M)/7\otimes k)_\theta
+ \longrightarrow(\mathrm{Cl}(M)/7\otimes k)_\theta\longrightarrow0.
+\]
+For exactness in the middle, a residue class whose principal ray
+class is seven times an ideal class has a representative \(z\)
+with \((z)=J^7(b)\), \(b\equiv1\bmod\mathfrak P^{32}\).
+Then \(z/b\) is the required virtual unit. The reverse inclusion
+follows by taking ideals. Applying the character idempotent preserves
+exactness. For the finite ordinary class group, seven-torsion and
+quotient by seven have the same character multiplicity by the
+elementary-divisor theorem over each unramified coefficient ring.
+Since \(\dim B=5\), taking dimensions gives the displayed
+ray rank minus one. In particular the existing Fano class already
+forces ray rank at least two in this specific character.
+
+For computing the rank, the cyclic order-six action over \(KH\)
+suffices. Choose a generator \(g\) of \(\mathrm{Gal}(M/KH)\) and set
+\(d=\theta(g)\in\mathbb F_7^\times\), a primitive sixth root.
+For a module obtained by extending coefficients from \(\mathbb F_7\),
+the \(d\)-eigenspace of \(g\) splits over \(k\) as the two
+coefficient-conjugate characters \(\theta,\theta^7\) of the order-12
+group; their dimensions agree. Thus the required ray rank is half the
+nullity of \(g-d\) on the ray classes modulo seven over \(\mathbb F_7\).
+The same rule applies to the image of the four unit directions. Its
+orientation is fixed by the scalar inertia action at the unique prime
+over seven.
+
+* Global search and verification
+:PROPERTIES:
+:ID: org:01a22f8b-2a57-700a-9a33-5a1544998ffb
+:ADDED: [2026-11-30 Mon 19:59]
+:END:
+
+The [[file:fricke_seed_marked_field.py][field generator]] derives the octic from a marked line on the seed,
+computes its invariant cubic and quadratic equations over \(KH\),
+and checks both changes of primitive element. Their sum \(b\) has
+an irreducible monic integral polynomial of degree 96.
+For every \(c\) from −256 through 256, the norm of \(b-c\) contains
+a factor outside the polynomial discriminant and every other shift
+norm whose exponent is nonzero modulo seven. The test removes the
+complete shared support by successive greatest common divisors and
+checks that the remaining cofactor is not a seventh power.
+Any prime witnessing this has a unique degree-one prime ideal dividing
+\(b-c\), as its reduction is the simple root \(c\). It splits over
+the octic in \(M/H\). Projecting therefore retains a nonzero valuation
+on its free orbit. Consequently even products of cyclic conjugates
+of all 513 shifts have zero intersection with the virtual-unit space
+in the faithful character, except for the zero class.
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+set -o pipefail
+sage -python fricke_seed_marked_field.py | cmp - fricke_seed_marked_field.json
+sage -python fricke_seed_local_units.py | cmp - fricke_seed_local_units.json
+sha256sum -c fricke_seed_units.sha256
+#+end_src
+
+The [[file:fricke_seed_units.sha256][manifest]] pins the field and local scripts (5,089 and 4,458 bytes),
+their outputs (28,491 and 2,472 bytes), and the 3,835-byte elliptic
+model input. The computations check irreducibility, maps between field
+generators, the marked order-seven point and multiplicativity of the
+local test. The local filtration and the ray-rank identity are
+mathematical deductions.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a22f8b-2a57-700a-9a33-5a1402fba16d
+:ADDED: [2026-11-30 Mon 19:59]
+:END:
+
+- The position of the finite plane at seven is determined. Supersingularity
+  makes the local representation isoclinic, while the separate labelled
+  Hodge exponents bound how deeply a crystalline extension can ramify.
+- The four unit directions come from the archimedean places. Which
+  of their reductions meet the three-dimensional finite plane remains
+  a global arithmetic question. Elements from proper intermediate
+  fields of \(M/H\) have zero faithful projection. Mixed elements need
+  verified principal divisors or certified ray class computations.
+- A ray rank of three would imply \(r\le2\). Proving \(r=2\) also
+  requires a second characteristic-zero class over the coefficient
+  field or an independent lower-bound theorem. Even an exact
+  seven-adic rank would leave the geometric source of that class open.
