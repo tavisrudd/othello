@@ -31,8 +31,10 @@ geometry accounts for every class in a seven-adic Selmer group.
   zero and 115, seven-parity predicts at least four Selmer dimensions
   over the quadratic field. The [[file:../C1308/report--positive-fibre-parity.org][positive-sign fibres]] admit different
   tests because their reductions at seven are supersingular and ordinary.
-  For the supersingular seed, the [[file:../C1308/report--seed-local-unit-equations.org][five local equations and maximal order]]
-  reduce the upper bound to one component of a ray class group.
+  For the supersingular seed, [[file:../C1308/report--seed-local-unit-equations.org][five equations at seven]] and a
+  [[file:../C1308/report--tate-line-residue.org][residue equation at 349]] give an upper bound from one ray class
+  component. A separate [[file:../C1308/report--septic-obstruction-at-349.org][degree-seven field test]] would detect
+  nondivisibility of the marked ideal class.
 - *Division fields.* Infinitely many geometric isogeny classes with the Fano
   pair have [[file:../C1308/report--adelic-inversion.org][independent, full 7- and 47-adic images]]. Auxiliary Frobenius
   conditions at 47 can be imposed while keeping the 7-adic congruence

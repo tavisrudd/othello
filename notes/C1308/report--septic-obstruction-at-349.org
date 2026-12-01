@@ -1,0 +1,202 @@
+#+title: Two class-group questions at 349 and a septic field that would distinguish them
+#+date: 2026-11-30
+
+* Which class-group question does a candidate answer?
+:PROPERTIES:
+:ID: org:01a23006-b127-75cf-a47f-06a484114204
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+At the positive-sign seed fix the [[file:report--relative-ray-and-fixed-support.org][marked prime]]
+\(P=(349,z-75,X-19,Y-22)\) in \(M\). Let \(L=KH\) be the degree-16
+field, and \(q\) the generator of the cyclic sextic \(M/L\)
+calibrated by \(\theta(q)=3\bmod7\). For the ideal class calculation
+we can work over \(\mathbb F_7\) with the coefficient-conjugate pair
+\(\theta,\theta^7\). Set
+\[
+ \mathfrak a=\prod_{j=0}^{5}(q^jP)^{b_j},
+ \qquad b=(-1,2,3,1,-2,-3),\qquad
+ A=\mathrm{Cl}(M)/7,\quad x=[\mathfrak a]\in A .
+\]
+The image of \(b(q)\) modulo seven is the projector to \(q=3\).
+Nondivisibility of \(x\)'s ideal representative can be proved by
+one septic field over \(L\), or by one [[file:report--mirror-kummer-search.org][virtual unit with prescribed
+residues in a second cyclic sextic]]. The conditions for both
+certificates are explicit.
+
+| Desired certificate | Exact test |
+|---------------------+------------|
+| A virtual relation \((\alpha)=\mathfrak a\mathfrak b^7\) | \(x=0\), equivalently \([\mathfrak a]\in7\mathrm{Cl}(M)\) |
+| Such a relation with prescribed local seventh-power congruences | Vanishing of the same ideal in the corresponding ray class group modulo seven |
+| A genuine \(S\)-unit giving a unit coefficient on the marked valuation line | The integral projected generator vanishes in the 7-primary class group |
+
+The first equivalence is the definition of the ideal class group.
+For the second, local seventh powers can be removed by a global
+seventh power using weak approximation, followed by the same argument
+in ray ideals. The [[file:report--tate-line-residue.org][local calculation]] gives the modulus for the
+five equations at seven and the unit residue at the other line over
+349. The third test follows from the integral \(S\)-unit sequence on
+the full \(\theta\) component. The integer weights defining
+\(\mathfrak a\) lift a *residual* projector; the integral statement
+uses the Teichmüller idempotent. If the class group has a cyclic
+summand of order 49, seven times a generator has order seven and is
+zero modulo seven. Hence the order alone does not decide the first
+test.
+
+A nonzero prescribed valuation at the marked prime is allowed only in
+this relaxed calculation. A Selmer class at the seed localizes to
+zero at 349. Existence of the first relation would therefore be
+information about the ideal class and the local obstruction, without
+supplying a missing Selmer class by itself.
+
+* An equivalent obstruction in degree seven over the base
+:PROPERTIES:
+:ID: org:01a23006-b127-75cf-a47f-06a3f25c1160
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+Write \(v=P\cap L\). It splits completely in \(M/L\).
+Then \(x\ne0\) if and only if there is a degree-seven field \(B/L\)
+with all the following properties.
+
+1. Its normal closure \(T/L\) has group
+   \(\operatorname{AGL}_1(\mathbb F_7)\). The subfield fixed by the
+   translations is the specified extension \(M/L\). Conjugation by a
+   lift of the specified \(q\) multiplies translations by 3.
+2. The relative discriminant ideals satisfy
+   \(\mathfrak d_{B/L}=\mathfrak d_{M/L}\).
+3. The prime \(v\) is inert in \(B/L\).
+
+One may additionally require that the other ramified-line prime
+\(v'\) of \(L\) at 349 split completely in \(B/L\). These primes have
+\(z=75,278\), respectively. Thus a search can require a 7-cycle at
+one base prime and seven fixed points at the other. Splitting refers
+to the field; reduction of a defining polynomial certifies it when
+the order it generates has index prime to the place.
+
+To prove the forward implication choose a linear functional on the
+\(q=3\) eigenspace of \(A\) detecting \(x\), and compose it with the
+projector. The resulting \(\lambda:A\to\mathbb F_7\) satisfies
+\(\lambda(P)\ne0\) and \(\lambda(qa)=3\lambda(a)\).
+Ordinary class field theory gives a cyclic degree-seven extension
+\(T/M\) unramified everywhere. Its kernel in the class group is
+stable under \(q\), so \(T/L\) is Galois. Equivariance of the Artin
+map gives the stated action. The extension of \(C_6\) by \(C_7\)
+splits by coprimality. The fixed field of a complement is the
+required septic. At \(v\) the Frobenius lies in the translations
+because \(v\) splits in \(M\). A nonzero translation is a 7-cycle,
+giving inertness. The opposite Artin convention inverts Frobenius
+and gives the same splitting test.
+
+For the stronger assertion, let \(g\) generate \(\mathrm{Gal}(M/H)\)
+with \(q=g^2\), so \(v'=g(v)\). On the \(q=3\) subspace \(A_3\),
+the action of \(g\) satisfies \(g^2=3\). Since 3 is a nonsquare in
+\(\mathbb F_7\), \(x\) and \(gx\) are linearly independent whenever
+\(x\ne0\). Choose \(\lambda(x)=1\) and \(\lambda(gx)=0\).
+The corresponding Frobenius at \(v'\) is the identity. More exactly,
+if \(s=\dim_{\mathbb F_7} A_3\) and \(x\ne0\), there are \(7^{s-2}\)
+such septic fields up to \(L\)-isomorphism. Indeed these are the
+normalized functionals with the two stated values. Different
+kernels give different normal closures, and the complements in any
+one closure are conjugate.
+
+For the converse, the discriminant identity below proves \(T/M\)
+unramified at finite places. An odd-order cyclic extension cannot
+ramify at infinity. The Artin map now provides a functional with the
+specified action. Inertness forces \(\lambda(P)\ne0\) for every
+choice over \(v\), hence \(\lambda(\mathfrak a)\ne0\).
+
+* The discriminant condition includes wild ramification
+:PROPERTIES:
+:ID: org:01a23006-b127-75cf-a47f-06a25e8ccc0c
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+Let \(U\) be the translations and \(J\) a subgroup of the affine
+group. Write \(D_J\) for its image in \(C_6\). The two permutation
+representations in the conductor-discriminant formula act on seven
+affine points and six points of the quotient regular action. If
+\(J\cap U=1\), then \(J\) fixes an affine point by averaging its
+orbit in \(\mathbb F_7\). On the remaining six points it acts freely.
+The two codimensions of invariants are both \(6-6/|D_J|\). If
+\(J\cap U\ne1\), then \(U\subset J\); the affine action is transitive.
+Its codimension exceeds the quotient codimension by \(6/|D_J|\).
+
+Apply these equalities to each lower ramification subgroup in the
+Artin conductor formula. All contributions to the difference are
+nonnegative. The inertia term is positive exactly when \(T/M\)
+ramifies. Thus equality of relative discriminants is equivalent to
+unramifiedness over \(M\), including at wild primes.
+
+For this seed the relative norm and the required absolute
+discriminant are
+\[
+ N_{L/\mathbb Q}\mathfrak d_{B/L}=2^{112}7^{10}11^{48}47^{16},
+ \qquad
+ |d_B|=|d_L d_M|=2^{308}7^{108}11^{48}47^{100}349^{84}.
+\]
+These follow from the two tower discriminant formulas with
+\([M:L]=6\) and \([B:L]=7\). The field sought is septic *over \(L\)*,
+of absolute degree 112. One such extension proves nondivisibility.
+To infer divisibility from a field search requires exhaustion of all
+extensions meeting these conditions.
+
+The eigenspace-to-affine-field construction has a classical
+class-field-theoretic precedent. Cohen, Rubinstein-Salzedo and
+Thorne describe the conjugation action and use it for their
+discriminant identities. Here the specified sextic field, its
+orientation, and the two contrasting places at 349 determine the
+search. The source was read in part, in the authors' posted version,
+at the statement on conjugation and Proposition 3.7.
+[[https://thornef.github.io/ohno-nakagawa3.pdf#page=5][Identities for field extensions generalizing the Ohno–Nakagawa relations]].
+
+* What the division towers can detect
+:PROPERTIES:
+:ID: org:01a23006-b127-75cf-a47f-06a10b1a6cdc
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+On the seed the [[file:report--adelic-inversion.org][simultaneous scalar inversion]] acts as
+\(c=q^3\) on \(M\). In any finite division field over \(K\) containing
+\(M\), this scalar is central. Consequently its conjugation on the
+Galois group over \(M\) fixes every character. For any unramified
+character furnished by such a field, the Artin values on \(P'\) and
+\(cP'\) agree. The coefficients in \(b\) at opposite positions have
+opposite signs, so the character kills \(\mathfrak a\). A detecting
+septic must therefore provide an extension outside this division
+tower. This supplies an exclusion for the dual certificate search
+in addition to the earlier exclusion for torsion evaluations.
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a23006-b127-75cf-a47f-06a029df1029
+:ADDED: [2026-11-30 Mon 22:14]
+:END:
+
+From =notes/C1308= run
+
+#+begin_src sh
+set -o pipefail
+python3 fricke_seed_septic_resolvent.py | cmp - fricke_seed_septic_resolvent.json
+#+end_src
+
+The [[file:fricke_seed_septic_resolvent.py][checker]] enumerates all 26 subgroups of the affine group and
+independently counts their orbits in both permutation actions. It
+checks the discriminants against the pinned field data and the
+splitting alternatives above 349 against the two Tate local models.
+The two-coordinate calculation also checks all 48 nonzero vectors on
+the character line and their normalized detecting functionals. The
+[[file:fricke_seed_septic_resolvent.sha256][checksum manifest]] pins the 7,349-byte checker, its 3,477-byte output
+and the product-order, maximal-order and local-sign inputs (2,094,
+5,264 and 2,697 bytes). These checks characterize a
+potential witness; none supplies a defining polynomial for it.
+
+- Settled. Ordinary divisibility, ray divisibility, and the integral
+  \(S\)-unit index have different certificates. Nondivisibility in the
+  ordinary group has an exact field-theoretic witness with a specified
+  resolvent, discriminant and splitting condition.
+- Open. No such septic, qualifying element \(\gamma\), or
+  principal-modulo-sevenths relation is known here. The computed
+  residue equation at 349 tests local
+  admissibility of supplied elements; both the ordinary class \(x\)
+  and the characteristic-zero rank remain undetermined.

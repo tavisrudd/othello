@@ -1,0 +1,211 @@
+#+title: A second cyclic sextic field for detecting the ideal class at 349
+#+date: 2026-11-30
+
+* Constructing the witness by Kummer theory in a second sextic field
+:PROPERTIES:
+:ID: org:01a2300d-0288-713c-b295-f3e0e942e2e7
+:ADDED: [2026-11-30 Mon 22:21]
+:END:
+
+On the positive-sign seed let \(L=KH\), where \(H\) is the octic line
+field and \(K=\mathbb Q(\sqrt{94})\). Let \(M/L\) be the original marked
+cyclic sextic and let \(x\) be the [[file:report--septic-obstruction-at-349.org][marked ideal class modulo seven]].
+A virtual unit with two specified residues in a second field would
+certify \(x\ne0\) if it is locally a seventh power at seven.
+On \(G_L\) write \(a,b\) for the diagonal characters on the
+marked line of \(E[7]\) and its quotient. They range independently
+over \(\mathbb F_7^\times\), since the full line stabilizer acts over
+\(L\). Put \(\epsilon=ab\) and
+\[
+ \theta=a^3b^{-2},\qquad \kappa=\epsilon/\theta=a^{-2}b^3.
+\]
+The exponent matrix has determinant \(5\), a unit modulo six, so the
+cyclic sextics cut out by \(\theta\) and \(\kappa\) are disjoint over
+\(L\). Denote the second by \(F\). Their compositum is also
+\(M(\mu_7)=F(\mu_7)\). In the marked elliptic coordinates it is
+enough to construct
+\[
+ F=L\bigl(x(P_7),\sqrt{-7}\,Y\bigr),
+\]
+where \(P_7\) generates the marked torsion line and \(Y\) is the
+product of its three marked ordinates in the original tower. The
+stabilizer of \(x(P_7)\) is \(a=\pm1\) on the line; it cuts out the
+cubic character \(a^{-2}\). The quadratic character of \(Y\) is
+\(a^3\), and that of \(\sqrt{-7}\) is \(\epsilon^3\). Their product
+has character \(b^3\). In particular a pure septic \(T^7-u\) over
+\(L\) cannot supply the required affine resolvent: its full sextic
+resolvent would be \(L(\mu_7)\), which differs from \(M\).
+Here \(\kappa\) is the restriction of the character \(\chi\) from
+the original line descent. The Kummer calculation uses its Cartier
+dual \(\theta=\epsilon/\kappa\) as the cohomology coefficient.
+
+* Three tests for a detecting element
+:PROPERTIES:
+:ID: org:01a2300d-0288-713c-b295-f3dfffa6c7dc
+:ADDED: [2026-11-30 Mon 22:21]
+:END:
+
+The class \(x\) is nonzero if and only if a single class
+\([\gamma]\in(F^\times/F^{\times7})_\kappa\) meets all three conditions.
+
+1. All finite valuations away from seven are divisible by seven.
+2. The representative \(\gamma\) is a seventh power locally at the unique prime over seven.
+3. At the places above \(z=75\) and \(z=278\) over 349, the unit
+   residue after removing a local seventh power gives respectively a
+   nontrivial and a trivial class modulo seventh powers. One may
+   choose any prime above each base place.
+
+Indeed, choose an identification of \(\mathbb F_7(\theta)\) with
+\(\mu_7\) over \(F\). Inflation–restriction and Kummer theory give
+\[
+ H^1(L,\mathbb F_7(\theta))
+       \simeq (F^\times/F^{\times7})_\kappa .
+\]
+The invariant classes in twisted cohomology satisfy the displayed
+\(\kappa\) condition because the natural action on \(\mu_7\) is
+\(\epsilon\). The degree of \(F/L\) is prime to seven. Over the
+compositum \(MF\) the extension attached to \(\gamma\) is obtained
+by adjoining its seventh root. Passing from \(M\) to \(MF\) preserves
+and reflects ramification of a cyclic degree-seven character since
+the base change has degree six. Away from seven Kummer ramification
+is therefore equivalent to a valuation nonzero modulo seven.
+
+At seven the scalar inertia element \(dI\) has
+\(\theta(dI)=\kappa(dI)=d\), so both sextics are totally ramified
+at the unique base place. In an unramified lift over \(M\), inertia
+over \(L\) is a complement in the affine group. Its normalizer is
+itself. Consequently the local extension over \(M\) splits, and the
+local cocycle over \(L\) is a coboundary since the complement has
+order six. This proves necessity of the local seventh-power condition;
+sufficiency follows by restriction to \(MF\). The earlier
+[[file:report--seed-local-unit-equations.org][full marked local division field]] already has degree six over the
+completion of \(L\), so the two completed sextics coincide there.
+For a normalized unit, seventh-power membership can be tested modulo
+the 57th power of the maximal ideal: the logarithm identifies \(U_9\)
+with the ninth ideal power, and multiplication by seven raises depth
+by 48.
+
+At the two marked places over 349 the original character is trivial
+and the cyclotomic character on Frobenius is \(-1\). The second
+sextic therefore has unramified residue degree two there. Raising a
+normalized residue to \(17400=(349^2-1)/7\) tests its class. It must
+differ from one at the first place and equal one at the second. The
+nonzero residue forces a nonzero class over \(M\); its normal closure
+then has the required affine group. Under the character condition
+all choices of a prime within each orbit give equivalent tests.
+
+* Imposing the local conditions before the search
+:PROPERTIES:
+:ID: org:01a2300d-0288-713c-b295-f3de2a172cf9
+:ADDED: [2026-11-30 Mon 22:21]
+:END:
+
+The local requirements can be built into candidate generation. Choose
+a generator \(s\) of \(\mathrm{Gal}(F/L)\) with \(\kappa(s)=3\).
+By the Chinese remainder theorem choose an integral \(\alpha\)
+congruent to 1 modulo \(49\mathcal O_F\), with a non-seventh-power
+residue at one of the three primes over \(z=75\) and residue 1 at
+the other two and all three over \(z=278\). Put
+\(\gamma=\alpha^{b(s)}\) with weights \((-1,2,3,1,-2,-3)\) on the
+successive powers of \(s\). At seven the first congruence has depth
+at least 96. At the chosen prime
+of residue degree two only the terms \(j=0,3\) contribute to the
+seventh-power residue symbol. Their weights are \(-1,+1\) and
+\(s^3\) acts on that symbol as \(-1\), so the resulting discrete
+logarithm is \(-2\) times the original, hence nonzero. At \(z=278\)
+the symbols are all trivial. Thus this family already satisfies both
+local gates. The remaining test is simultaneous divisibility of the
+valuations away from seven. For this primitive sextic lift it can be
+implemented by one ideal-power call in \(L\). Form the cubic of
+\(\gamma+\gamma^{-1}\) over \(L\) and its two-coefficient ideal
+\(I=(1,e_2,e_3)^{-1}\). At split places its exponent is twice the
+largest absolute valuation. At nonsplit places the faithful integral
+lift has zero valuations, including at seven. Thus the global
+condition for this CRT family is precisely =idealispower(nf,I,7)=,
+using the maximal order of \(L\). This version also checks places
+ramified over the rationals, which the outside-\(S\) integer Smith
+implementation had set aside. See the [[file:report--equivariant-denominator.org][base-field proof and PARI comparison]].
+
+* Field discriminants and checks
+:PROPERTIES:
+:ID: org:01a2300d-0288-713c-b295-f3dd86c9293d
+:ADDED: [2026-11-30 Mon 22:21]
+:END:
+
+The two sextics have identical relative discriminant ideals. At
+primes away from seven their characters restrict to inverse characters
+on inertia since \(\epsilon\) is unramified. At seven they agree on
+inertia. The conductor-discriminant formula applied to the six
+characters gives the equality, even at wild places away from seven.
+This provides an independent field-construction check.
+
+There is a second symmetry over \(K\). The fields \(M\) and \(F\)
+are arithmetically equivalent and are not \(K\)-isomorphic. In
+\(\operatorname{Gal}(K(E[7])/K)=\mathrm{GL}_2(\mathbb F_7)\) their
+fixing subgroups consist of upper triangular matrices with arbitrary
+upper-right entry and with diagonal in \(\mu_3\times\mu_2\) or
+\(\mu_2\times\mu_3\), respectively. For unequal diagonal entries the
+conjugacy class depends only on their unordered pair, with seven
+choices of the upper-right entry on either side. The only equal
+diagonal allowed is \((1,1)\); the two subgroups then give exactly
+the same matrices. Their permutation characters are equal, giving
+equal Dedekind zeta functions by Artin formalism. A conjugation
+between the two subgroups would normalize their common unique
+Sylow seven-subgroup. Its normalizer is the upper triangular group,
+which fixes the ordered diagonal in its abelian quotient. The two
+diagonal subgroups differ, so no such conjugation exists. Thus the
+zeta function treats the two fields alike while the marked local
+conditions distinguish them.
+
+The [[file:fricke_seed_mirror_field.json][field certificate]] factors the monic seventh division polynomial
+over \(L\) into irreducible factors of degrees 3 and 21. It uses the
+unique cubic and the quadratic twist by \(-7\) to construct the two
+subfields, of absolute degrees 48 and 32. Prime decomposition in
+their maximal orders gives three residue-degree-two primes in \(F\)
+over each of \(z=75,278\). The other two base places, \(z=57,260\),
+split completely. The use of maximal orders matters because different
+primes can give the same root of the compact cubic generator modulo 349.
+
+The first integral starter is \(\alpha=1+49uw\). The cubic integer
+\(u\) is \(49^{-1}\) in one selected residue field above \(z=75\) and
+zero in the other cubic residue fields above 349. In the quadratic
+subfield \(w\) is an integral basis element for which \(1+w\) has
+nontrivial seventh-power symbol. The certificate specifies both
+integral coordinates and the selected residue maps. The \(b(s)\)
+projection therefore has the required symbols at the two marked
+places and is locally a seventh power at seven. It does fail the
+global test. The [[file:fricke_seed_mirror_starter_support.py][starter support checker]] finds that the norm of
+\(\alpha\) has valuation exactly one at 677, which is unramified in
+the field. Hence \(\alpha\) is divisible by precisely one prime
+there, with residue degree and valuation both one. Its prime in \(L\)
+splits completely in the mirror sextic. At this prime the identity
+term of \(b(s)\) has coefficient \(-1\), while none of the other
+conjugate factors has a valuation there. This detects the projected
+obstruction independently of the generator orientation.
+
+From =notes/C1308= with SageMath 10.9 run
+
+#+begin_src sh
+starter=$(mktemp)
+sage -python fricke_seed_mirror_field.py --check --export-starter "$starter"
+sage -python fricke_seed_mirror_starter_support.py "$starter" --check
+#+end_src
+
+The [[file:fricke_seed_mirror_field.sha256][field manifest]] pins the 8,759-byte generator, its 39,385-byte
+output and the underlying curve and field inputs. The CRT residue
+checks in the subfields and the inertia argument above give
+independent checks of the prescribed local behavior. The same manifest
+pins the 3,189-byte support checker and its 471-byte output.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2300f-9fb9-72a8-aec8-90848d52f6c1
+:ADDED: [2026-11-30 Mon 22:24]
+:END:
+
+- Settled. The two local tests at 349 and the seventh-power condition
+  at seven can be solved together by explicitly recorded field
+  elements. The first candidate fails at 677.
+- Open. A virtual unit with all the prescribed local behavior would
+  detect the original ideal class. No such unit, or relation proving
+  the opposite divisibility, has been certified.

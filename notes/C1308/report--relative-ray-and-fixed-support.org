@@ -107,9 +107,11 @@ character, hence the asserted \(S\)-unit rank five.
   virtual units satisfy the five local equations and the other Selmer
   conditions is a further calculation.
 
-Testing a projected ideal only in the ambient class group modulo seven
-can miss a nonzero class divisible by seven. The test concerns its
-actual 7-primary order. For relation collection, prime factors at
+For an actual \(S\)-unit the index is controlled by the 7-primary
+order. For a relation allowing seventh powers of arbitrary ideals,
+the test is instead vanishing of the projected class in the ambient
+class group modulo seven. See the [[file:report--septic-obstruction-at-349.org][septic-field obstruction]]
+for the two criteria and their certificates. For relation collection, prime factors at
 nonsplit places of \(H\) disappear under projection. Detecting a
 relation requires accounting for every surviving split-place valuation.
 

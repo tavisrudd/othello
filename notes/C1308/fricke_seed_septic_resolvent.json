@@ -1,0 +1,154 @@
+{
+  "absolute_base_discriminant": {
+    "2": 28,
+    "349": 12,
+    "47": 12,
+    "7": 14
+  },
+  "absolute_marked_discriminant": {
+    "11": 48,
+    "2": 280,
+    "349": 72,
+    "47": 88,
+    "7": 94
+  },
+  "absolute_septic_discriminant": {
+    "11": 48,
+    "2": 308,
+    "349": 84,
+    "47": 100,
+    "7": 108
+  },
+  "affine_subgroups": [
+    {
+      "image_order": 1,
+      "septic_minus_sextic_codimension": 0,
+      "septic_orbits": 7,
+      "sextic_orbits": 6,
+      "subgroup_count": 1,
+      "subgroup_order": 1,
+      "translation_order": 1
+    },
+    {
+      "image_order": 2,
+      "septic_minus_sextic_codimension": 0,
+      "septic_orbits": 4,
+      "sextic_orbits": 3,
+      "subgroup_count": 7,
+      "subgroup_order": 2,
+      "translation_order": 1
+    },
+    {
+      "image_order": 3,
+      "septic_minus_sextic_codimension": 0,
+      "septic_orbits": 3,
+      "sextic_orbits": 2,
+      "subgroup_count": 7,
+      "subgroup_order": 3,
+      "translation_order": 1
+    },
+    {
+      "image_order": 6,
+      "septic_minus_sextic_codimension": 0,
+      "septic_orbits": 2,
+      "sextic_orbits": 1,
+      "subgroup_count": 7,
+      "subgroup_order": 6,
+      "translation_order": 1
+    },
+    {
+      "image_order": 1,
+      "septic_minus_sextic_codimension": 6,
+      "septic_orbits": 1,
+      "sextic_orbits": 6,
+      "subgroup_count": 1,
+      "subgroup_order": 7,
+      "translation_order": 7
+    },
+    {
+      "image_order": 2,
+      "septic_minus_sextic_codimension": 3,
+      "septic_orbits": 1,
+      "sextic_orbits": 3,
+      "subgroup_count": 1,
+      "subgroup_order": 14,
+      "translation_order": 7
+    },
+    {
+      "image_order": 3,
+      "septic_minus_sextic_codimension": 2,
+      "septic_orbits": 1,
+      "sextic_orbits": 2,
+      "subgroup_count": 1,
+      "subgroup_order": 21,
+      "translation_order": 7
+    },
+    {
+      "image_order": 6,
+      "septic_minus_sextic_codimension": 1,
+      "septic_orbits": 1,
+      "sextic_orbits": 1,
+      "subgroup_count": 1,
+      "subgroup_order": 42,
+      "translation_order": 7
+    }
+  ],
+  "input_sha256": {
+    "fricke_descent_signs.json": "f8578241439bc1604b0cf9beb7cc83cd48c5b84167c9725416056abdc7fb15c7",
+    "fricke_seed_maximal_order.json": "830636032858086f4b257b99934c8fbeefccb2a54416942465d6bc13165c5047",
+    "fricke_seed_product_order.json": "4696eabd6dc3a39fc23a60a74183b1a696b69be7c51c31a767b91e255098448b"
+  },
+  "local_at_349": {
+    "K_split_multiplicative_types": [
+      "I1",
+      "I3"
+    ],
+    "absolute_septic_inertia_cycle_counts": {
+      "1": 14,
+      "7": 14
+    },
+    "branches_at_each_K_prime": [
+      {
+        "L_over_K_ramification": 1,
+        "L_over_K_residue_degree": 1,
+        "M_over_L_frobenius_order": 2,
+        "septic_over_L_frobenius_cycle_types": [
+          [
+            1,
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "L_over_K_ramification": 7,
+        "L_over_K_residue_degree": 1,
+        "M_over_L_frobenius_order": 1,
+        "septic_over_L_frobenius_cycle_types": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            7
+          ]
+        ]
+      }
+    ]
+  },
+  "normalized_asymmetric_functionals_on_each_nonzero_character_line": 1,
+  "relative_septic_discriminant_norm": {
+    "11": 48,
+    "2": 112,
+    "47": 16,
+    "7": 10
+  },
+  "schema": 1,
+  "septic_absolute_degree": 112
+}
