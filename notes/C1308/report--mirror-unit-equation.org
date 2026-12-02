@@ -199,16 +199,14 @@ over two, impossible in a degree-48 field. More generally any point
 must have \(\operatorname{Tr}_{E_3/L}(x)/3\) on the required side of
 \(4^{-1/7}\) at each real place.
 
-The next discovery query is for a quadratic Mumford divisor. Evolve
-can propose coefficient patterns for \(g=X^2+g_1X+g_0\) and
-\(h=h_1X+h_0\) in the cubic field. Fast finite-field reductions can
-reject a nonzero remainder. Acceptance requires the exact identity
-\(g\mid Dh^2+4X^7-1\), the resultant evaluation above, the strict
-localization at seven and the detecting residue combination at 349.
-The affine-abscissa obstruction applies only to rational points of
-the stated form. Degree-two divisors with nonreal support remain
-eligible. A search adapter for this global coefficient space remains
-to be built.
+The [[file:report--quadratic-mirror-divisors.org][degree-two search]] gives a second obstruction. Every ordinate line
+with pole order at most two at seven gives an irreducible septic there,
+at any coefficient height. Pole order three admits local irreducible
+quadratic supports. On a support with nonzero constant term, the
+square class of that term selects the regional trace test whenever
+the trace denominator is nonzero. Five bounded coefficient families
+give no global divisor. Two of them realize the prescribed local
+conditions at seven and 349 throughout and fail at auxiliary primes.
 
 * A restriction independent of exponent bounds
 :PROPERTIES:

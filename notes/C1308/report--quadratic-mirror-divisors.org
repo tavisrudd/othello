@@ -1,0 +1,212 @@
+#+title: Quadratic divisors on the Fricke mirror curve
+#+date: 2026-12-01
+
+* A sharp local obstruction at seven
+:PROPERTIES:
+:ID: org:01a23520-0a20-7591-b9d9-fde8d1791f0b
+:ADDED: [2026-12-01 Tue 22:00]
+:END:
+
+A degree-two divisor on \(G_D:Dy^2=1-4x^7\) could supply the missing
+mirror character if its evaluation is a local seventh power at seven,
+nontrivial at the mark 75 above 349, and trivial at the mark 278. Write
+\(E_3/L\) for the cyclic cubic field of definition and \(E=E_3(\sqrt D)\)
+for the mirror. A quadratic support has equation \(g=X^2+BX+C\), with
+ordinate \(h=h_0+h_1X\) satisfying \(g\mid 4X^7-1+Dh^2\).
+[[file:report--mirror-unit-equation.org::#genus-three-source][Evaluation on the Jacobian and the virtual-unit theorem]]
+
+*Theorem.* At the unique place of \(E_3\) above seven, normalize the
+valuation by \(\nu(7)=24\). If both \(h_0,h_1\) have valuation at least
+\(-2\), the septic is irreducible over the completion. This excludes every
+such ordinate globally, at every coefficient height. Pole order three is
+sharp for local quadratic factorization. The global marked image and the
+symmetric-fifth Selmer rank remain open.
+
+Indeed the residue degree is two, and the cubic layer over \(L\) is
+totally ramified. The exact norm over \(L/\mathbb Q\) of the radicand
+has 7-adic valuation 18, hence \(\nu(D)=27\).
+Set \(A=h(2)\), \(S=h_1\), \(m=\min(24,27+2\nu(A))\),
+\(n=\min(24,27+2\nu(S))\), using \(\nu(0)=+\infty\).
+In \(4(2+U)^7-1+D(A+SU)^2\) the constant and quadratic coefficients
+have valuations \(m,n\). In both places the competing valuations have
+opposite parity. The linear coefficient has valuation at least
+\((m+n)/2\), and those in degrees three through six have valuation 24.
+Thus if \(7n\ge5m\) the Newton polygon is a single edge from \((0,m)\)
+to \((7,0)\). When \(7\nmid m\), the root valuation has denominator seven,
+so every irreducible factor has degree divisible by seven. In the other
+region, \(7n<5m\), the vertex \((2,n)\) gives a quadratic factor over
+the completion. For pole order at most two, \(m,n\in\{23,24\}\),
+which proves the exclusion. [[file:report--seed-local-unit-equations.org][Local inertia and residue field]]
+
+At pole order at most three a quadratic factor requires \(\nu(A)=-3\).
+Then \(m=21\), and all seven roots have \(\nu(x-2)=3\). For a
+uniformizer \(\pi\), substituting \(U=\pi^3 V\) and dividing by
+\(\pi^{21}\) leaves a nonzero constant plus \(4V^7\) in the residue
+field. Its unique root is nonzero. Every possible quadratic support
+in this region therefore satisfies
+\[
+ \nu(B+4)=\nu(C-4)=3,\qquad \nu(g(2))=6,\qquad \nu(B^2-4C)>6.
+\]
+Both roots have the same first residue after translation and scaling.
+
+To see sharpness, take \(x_0=2+\pi^3t\) with \(t\) a unit.
+The leading residue of \(\pi^6(1-4x_0^7)/D\) is a fixed nonzero
+scalar times \(\bar t^7\). Frobenius permutes the residue field, so
+one may choose a nonzero square. Hensel lifting gives a local point
+with \(\nu(y_0)=-3\). Its ordinate is analytic near \(x_0\) with
+slope \(-14x_0^6/(D y_0)\) of valuation zero. Take a nearby abscissa
+in the unramified quadratic extension, outside the base field, and its
+conjugate. The secant through the two conjugate points descends and has
+unit slope and intercept of valuation \(-3\). Its support is irreducible
+quadratic locally. This construction establishes local factorization.
+The strict seventh-power condition is treated separately below.
+
+* Two square tests replace the ordinate search
+:PROPERTIES:
+:ID: org:01a23520-0a20-7591-b9d9-fde7425f36dd
+:ADDED: [2026-12-01 Tue 22:00]
+:END:
+
+In the quadratic algebra \(E_3[X]/g\), write \(F=1-4X^7\),
+\(M=D\operatorname{Nm}(h)\) and \(T=\operatorname{Tr}(h)\). Then
+\[
+ M^2=\operatorname{Nm}(F),\qquad DT^2=\operatorname{Tr}(F)+2M.
+\]
+For \(T\ne0\) the two tests suffice. Cayley–Hamilton gives
+\(h=(F+M)/(DT)\), whose square is \(F/D\). The unprojected evaluation is
+\[
+ Z=\frac{1+M+\sqrt D\,T}{1+M-\sqrt D\,T},\qquad
+ (1+M)^2-DT^2=16C^7.
+\]
+The last identity is the norm of \(1-F=4X^7\). If \(C\ne0\), trace
+zero gives \(Z=1\). At \(C=0\) a global ordinate would require
+\(D h(0)^2=1\), although \(D\) is nonsquare in \(E_3\).
+
+At 349, for \(C(1+M)\ne0\) and \(Z\ne\pm1\),
+\(4/(Z+Z^{-1}+2)=16C^7/(1+M)^2\). Hence the constant term of the
+support selects the [[file:report--mirror-unit-equation.org::#regional-search][regional trace rule]] before choosing the ordinate.
+The symbol is trivial exactly when \(Z^{25}+Z^{-25}=2\chi(C)\),
+where \(\chi\) is the quadratic character. On actual divisor
+reductions, Ergodis-Evolve recovered each sign from 58 inverse pairs
+and classified all 29 held-out pairs in each region. Native Ergodis
+products supplied the independent labels \(Z^{50}=1\). At the
+three branches the projective test combines the possible symbol
+exponents with weights \(1,4,2\). Exceptional reductions and possible
+poles are retained conservatively.
+
+* Five bounded searches and their local controls
+:PROPERTIES:
+:ID: org:01a23520-0a20-7591-b9d9-fde6e429e1ee
+:ADDED: [2026-12-01 Tue 22:00]
+:END:
+
+The rows count coefficient tuples surviving all usable degree-one
+places at the primes in the displayed order. Fixing a support allows
+every ordinate over \(E_3\). Fixing an ordinate allows every quadratic
+support. The boxes overlap and their counts should be read separately.
+
+| Coefficients varied | Initial tuples | 17 | 29 | 181 | 241 | 601 | 643 | 23 |
+|---------------------+----------------+-------------+--------+-----+-----+-----+-----+----|
+| Ordinary support | 43,033,680 | 195,224 | 403 | 0 | | | | |
+| Ordinary ordinate | 43,046,721 | 1,164,504 | 35,294 | 100 | 22 | 2 | 0 | |
+| Support with prescribed local data | 43,046,721 | 187,255 | 394 | 0 | | | | |
+| Ordinate with prescribed local data | 43,046,721 | 1,144,319 | 33,037 | 95 | 3 | 0 | | |
+| Ordinate with poles of order at most three | 43,046,721 | 1,154,252 | 34,284 | 140 | 16 | 2 | 2 | 0 |
+
+In the ordinary box each coefficient is a combination of \(1,w,qw,z\)
+with integer multipliers from \(-4\) through 4. Here \(z\) generates
+\(L\), \(q r=-1/(1+r)\) is cubic rotation on the marked cross-ratio,
+and \(w=(r+2)/(r^2+r+1)-1\). The support count omits \(C=0\) and
+pairs of coefficients both in \(L\). For a separable support over \(L\),
+adjoin its roots and both square roots of \(F/D\) there. The splitting
+field obtained has degree a power of two. Interpolating at the two
+roots puts every possible ordinate in that field, so its coefficients
+in the cyclic cubic \(E_3\) already lie in \(L\). At a repeated root
+the ordinate value and its derivative follow from one square root and
+the differentiated curve equation. A zero ordinate at such a root
+is impossible since \(1-4X^7\) is separable. Thus a base-field support
+gives zero after faithful cubic projection. Of the eligible supports, at
+most 108,949 admit the marked residue pattern at 349 before any
+other test. The norm of \(w\) over \(\mathbb Q\) has 7-adic valuation
+\(-4\), giving \(\nu(w)=\nu(qw)=-2\). The theorem explains the entire
+ordinary ordinate row, even for unbounded seven-integral multipliers.
+
+The last row uses \(7/D\) times combinations of \(1,s,qs,z\), where
+\(s=(r+2)/(r^2+r+350)-1\) is integral at seven. In fact \(r\) and
+\(1+r\) are units by their cyclic product identities, and
+\(r=qr\bmod\pi\) gives \(r^2+r+1=0\bmod\pi\).
+Only \(\pm(7/D)(-z+(4+z)X)\) survived through 643.
+At the degree-one place \(z=7,r=5,D=4\bmod23\) their common septic
+has squarefree factor degrees \(1,3,3\). It has no quadratic factor.
+
+For the two prescribed rows, scale \(x=\lambda U\) with
+\(\lambda=-1/(49D)\) and \(H(U)=7^7D^4 h(\lambda U)\). The equation
+becomes \(H^2=4U^7+7^{14}D^7\). At seven prescribe the support
+\((U-1)(U-4)\), or fix \(H(U)=-1+3U\) modulo the maximal ideal.
+The support has two unit roots with square right sides. Conversely
+the fixed line gives two simple septic roots there. Each branch lifts.
+In each case \(\nu(x)=-75\), so \(\nu(\sqrt D\,y)=-525/2\).
+Measured with \(v_7(7)=1\), the evaluation
+\((1+\sqrt D y)/(1-\sqrt D y)\) differs from \(-1\) by an element
+of valuation \(525/48>2\). Hensel lifting at \(-1\) makes it a seventh
+power in the mirror completion.
+
+At mark 75, where \(D=102\bmod349\), use
+\(g=X^2-3X-3,\ h=337+265X\) on the first branch. Its torus trace
+is 10 and its symbol is nonzero. Use \(g=X^2+2,\ h=201+290X\)
+on the other two branches, with trace 94 and trivial symbol.
+At mark 278 use the latter support throughout and scale its ordinate
+by a square root of \(102/44\). These supports are irreducible
+quadratics and simple septic factors. The fixed-support reductions
+lift by taking a square root in the unramified quadratic algebra.
+For fixed ordinates the simple factors lift. Independent congruences
+at seven and both marks impose these data throughout each box.
+Explicitly set \(e=(z-278)[(75-278)^{-1}]_{349}\),
+\(j=s(s+1)[2^{-1}]_{349}\), using least nonnegative residue lifts.
+Each normalized coefficient is
+\(b+7(a_0+a_1e+a_2ej)+2443(k_0+k_1s+k_2qs+k_3z)\).
+The integers \(k_i\) range from \(-4\) through 4. The four rows
+\((b,a_0,a_1,a_2)\) for \(B,C,H_0,H_1\) and all five survivor counts
+are in the [[file:../../../ergodis-private/analysis/miller-grid/mirror_quadratic_divisors.json][replay output]].
+
+* Mystery ledger and next test
+:PROPERTIES:
+:ID: org:01a23520-0a20-7591-b9d9-fde53ab647cb
+:ADDED: [2026-12-01 Tue 22:00]
+:END:
+
+- *Settled.* The failure of integral ordinate lines at seven has a
+  height-independent explanation and an exact local pole threshold.
+  At the first permissible order every support reduces to a double
+  root after scaling. The strict and marked conditions also coexist
+  on explicit degree-two local divisors in the separately prescribed boxes.
+- *Open.* Does the mirror curve supply any global marked divisor?
+  A height-independent next test is the nontrivial cubic component of
+  \(\operatorname{Sel}_2(J_D/E_3)\). Since
+  \(\mathbb F_2[C_3]=\mathbb F_2\times\mathbb F_4\), Kummer injection
+  bounds the rank growth over \(L\) by twice the dimension of this
+  component over \(\mathbb F_4\). If it vanishes, torsion-freeness makes
+  every point of the Jacobian fixed by cubic rotation. The evaluation
+  is equivariant since the rotation fixes \(\sqrt D\). Its faithful
+  component then vanishes in every divisor degree.
+  A positive upper bound would still require a global point or another
+  obstruction. The mirror Selmer group can also contain torsor classes.
+
+The [[file:../../../ergodis-private/analysis/miller-grid/mirror_quadratic_divisors.py][search adapter]] checks its support and ordinate tables independently
+by exhausting both ordinate coefficients at 17 and 29. At repeated
+support reductions the support sieve allows possible denominator
+cancellation. The ordinate sieve uses integrality of monic factors
+of the septic with unit leading coefficient. Ergodis supplies quadratic
+characters and marked field products, NumPy enumerates the boxes, and
+standalone PARI supplies exact field arithmetic. Replay from the private
+Ergodis checkout with NumPy, cypari2 and the three native workers.
+
+#+begin_src sh
+set -o pipefail
+targets="$HOME/.cache/ergodis/target"
+PYTHONPATH=../ergodis/python python3 analysis/miller-grid/mirror_quadratic_divisors.py \
+  --rpc "$targets/ergodis/release/ergodis-rpc" \
+  --product "$targets/ergodis-private/release/ergodis-tools" \
+  --evolve "$targets/ergodis-private/release/hadamard" --notes ../othello/notes/C1308 \
+  | cmp - analysis/miller-grid/mirror_quadratic_divisors.json
+#+end_src
