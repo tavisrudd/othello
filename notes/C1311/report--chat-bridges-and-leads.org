@@ -11,6 +11,9 @@ the same parameter space is visible both over \(\mathbf Q\) and modulo 11.
 The [[#hitchin][portfolio comparison]] identifies the two conference planes with
 Hitchin's marked icosahedra on \(xyz=0\). Their reductions at five give
 the residue conic in the six-slot Vandermonde construction.
+The [[file:report--frobenius-and-hodge-transports.org][Frobenius and Hodge calculation]] identifies the five matchings with
+five genus-two self-isogenies, determines the integral code conductor,
+and tests whether the conference tensor generates the missing Hodge class.
 
 The [[file:report--distinct-branch-catalan-basis.org][companion proof]] develops the Vandermonde construction in all degrees.
 The first open test is a tree with two branching vertices. The question
