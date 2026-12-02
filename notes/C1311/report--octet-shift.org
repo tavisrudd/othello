@@ -1,0 +1,321 @@
+#+title: Two independent fourfold generators of arbitrarily large order on elliptic eightfolds
+#+date: 2026-12-02
+
+* Two generators are necessary
+:PROPERTIES:
+:CUSTOM_ID: theorem
+:ID: org:01a238dd-26d6-76fb-85b8-6658399ca5ae
+:ADDED: [2026-12-02 Wed 15:25]
+:END:
+
+For every integer \(b\ge2\) there are products of eight mutually isogenous
+non-CM complex elliptic curves on which every integral Hodge class is
+algebraic and the middle Hodge lattice modulo lower-degree products is
+\[
+                 \mathbf Z/b\ \oplus\ \mathbf Z/b^{N-4}
+\]
+for every sufficiently large \(N\) depending on \(b\). Thus *both*
+invariant factors can be made arbitrarily large at any one prime,
+or with any prescribed finite set of prime divisors. Two projected abelian fourfolds
+generate this quotient. The cubic Veronese supplies the growing
+factor at fixed \(b\). A tangent construction supplies a generator
+modulo it. A single fourfold cannot generate the quotient when both
+factors are nontrivial.
+
+Here are the products. Write the eight integers
+\((0,8,13,21,26,37,38,41)\) in binary. Replace \(2^j\) by \(X^j\)
+in each expansion to obtain polynomials \(r_i(X)\). Take \(X=b\),
+\(\delta=(1,3,3,0,0,3,0,4)\), and form the eight elliptic lattices
+in one common rational marking
+\[
+  L_i=\left\langle (1,r_i(b)),\; b^{N+\delta_i}(0,1)\right\rangle .
+\]
+Their indices are powers of \(b\). The quotient above is that of the
+multidegree \((1,\ldots,1)\) lattice \(H\) by all products \(P\) of
+positive lower-codimension integral Hodge classes. Every other
+codimension-four component has a point factor. The integral Künneth
+projectors on an elliptic curve give the same quotient for the whole
+middle Hodge group. Integral algebraicity on smaller supports
+follows from the [[file:report--free-row-generation.org][six-slot theorem]].
+
+For \(b=2\) we determined the answer at /every/ depth and gave
+two rational planes valid throughout the family.
+
+| Common shift \(N\) | \(H/P\) | Quotient after adjoining the Veronese |
+|-------------------+-----------+--------------------------------------|
+| 0, 1 | 0 | 0 |
+| 2, 3, 4 | \(\mathbf Z/2\) | \(\mathbf Z/2\) |
+| \(N\ge5\) | \(\mathbf Z/2\oplus\mathbf Z/2^{N-4}\) | \(\mathbf Z/2\) |
+
+Write the Veronese rows as \(v_i=(1,r_i,r_i^2,r_i^3)\).
+For the second plane keep six rows and replace rows 1 and 3 by
+\((0,3,1,1)\) and \((-1,11,151,1971)\). Each plane specifies a
+rational tensor line. The [[file:report--grassmannian-normalization.org::#balancing][balancing theorem]] realizes its primitive integral
+projection on the actual product by scaling the multiplicity rows.
+The required scalings may depend on the depths. Cycles here include
+their integral multilinear Künneth projections.
+
+* How a common shift acts on an integral Hodge lattice
+:PROPERTIES:
+:CUSTOM_ID: limit
+:ID: org:01a238dd-26d6-76fb-85b8-665724e8455a
+:ADDED: [2026-12-02 Wed 15:25]
+:END:
+
+Fix a prime \(p\), any \(2m\) distinct rational directions, transverse
+frames and fixed integer depth offsets, with \(m\ge2\). Add \(N\) to
+every offset. For sufficiently large \(N\) the local indecomposable
+Hodge quotient has the form
+\[
+              B\oplus\mathbf Z/p^{N+c}.
+\]
+The finite abelian \(p\)-group \(B\) and integer \(c\) depend on the
+fixed data. The primitive full Veronese class generates the displayed
+cyclic summand. The argument gives a finite lattice calculation of
+both constants. This statement concerns Hodge groups. Algebraicity of
+all their elements requires generators for \(B\) as well.
+
+To see the stabilization, use word evaluations on each even support
+and include the offsets in those evaluations. The degree of a word is
+the number of transverse test directions. A shift multiplies its
+evaluation by \(p^{N|w|}\). Filter the rational Hodge space by the
+least degree of a nonzero word. The Vandermonde product on an even
+partition of \(2r\) slots into \(k\) blocks begins in degree \(r-k\).
+Its first possible word in that degree takes the earliest
+\(|C|/2-1\) slots in each block \(C\). Its coefficient is nonzero for
+distinct directions. The [[file:report--distinct-branch-catalan-basis.org][Catalan selector bijection]] gives a rational
+basis with different first words. Within each degree the leading
+columns are triangular, so this basis is adapted to the filtration
+even when some directions coincide modulo \(p\).
+
+On each degree \(j\), take a basis of the /saturation/ of its rational
+leading word space and lift it rationally to the filtered space.
+For a lifted column \(y\) of degree \(j\), use
+\(p^{-Nj}\operatorname{diag}(p^{N|w|})y\) on the shifted product.
+All higher word entries tend to zero. For large \(N\) they are
+integral and vanish modulo \(p\). The leading columns on each degree
+are saturated and the degrees have disjoint word supports. Thus the
+shifted columns form a basis of the actual integral local Hodge group.
+
+Use these bases on all supports. Products across complementary proper
+supports generate \(P\): only disjoint supports can contribute to the
+multilinear component. In the full basis their coordinate matrix has
+entries \(a_{ij}p^{N(h_i-k_j)}\), for target degree \(h_i\) and sum of
+source degrees \(k_j\). An entry with \(h_i<k_j\) is zero. The unique
+top row has \(h_i=m-1\), and \(k_j\le m-2\). Divide that row by a
+further \(p^N\) and specialize \(p^N\) to zero in the resulting
+matrix. The specialization has full rational rank. The proper
+selectors supply the lower leading degrees. In degree \(m-2\) the
+rational Pfaffian expansion expresses the full determinant as a sum of
+brackets times complementary single-block determinants. On this
+relation the degree-\(m-2\) symbols cancel and the retained top
+coordinate is nonzero. Changing lifts cannot spoil the argument:
+one may choose the unique top lift on each participating proper
+support proportional to its determinant. See the [[file:report--octet-depth.org::#gaps][rational expansion]]
+and [[https://arxiv.org/abs/0906.5096][Sturmfels–Velasco, Theorem 3.1]].
+
+Let \(K\) be the column lattice of the specialized matrix in these
+coordinates. Its top coordinate can have fixed denominators. For all
+large \(N\), the difference from the row-divided matrix lies in
+\(pK\) columnwise, since \(K\) is full rank and all remaining entries
+decay. The two images agree by reduction modulo \(pK\). Hence \(P\)
+is exactly \(K\) with its last row scaled by \(p^N\). Let \(B\) be the
+cokernel of the projection of \(K\) onto the lower coordinates, and
+write \(K\cap\mathrm{top}=p^c\mathbf Z_p\). Lift a Smith basis of
+the lower projection to \(K\). Once \(N\) is large, each scaled top
+entry of a lift is divisible by its lower Smith pivot. Integral row
+operations then split off the lower pivots while fixing the top axis.
+This proves the formula and the assertion about the Veronese.
+
+* The quadratic word that proper products miss
+:PROPERTIES:
+:CUSTOM_ID: detector
+:ID: org:01a238dd-26d6-76fb-85b8-665619326891
+:ADDED: [2026-12-02 Wed 15:25]
+:END:
+
+On an octet the four leading degrees have dimensions \(1,5,7,1\).
+The degree-zero lattice is generated by a normalized product of
+brackets. For affine directions \(r_i\), a degree-one leading vector
+is a relation among the columns \((1,r_i,r_i^2)\), with inverse
+offset scaling on the columns. This follows by differentiating the
+three infinitesimal projective transformations at a zero of the
+invariant, and the relation space has the required dimension five.
+Choose a three-column minor of minimum valuation. Its fundamental
+four-term relations form an integral basis by Cramer's rule. Each is
+the symbol of the quartet determinant on those four slots multiplied
+by two disjoint nonvanishing brackets. Hence both lower degrees are
+integrally generated by proper products in the limit.
+
+Degree two comes from precisely the 28 partitions of type \(2+6\)
+and the 35 partitions of type \(4+4\). Each block contributes its
+one-dimensional top degree. For a block of size \(2r\), its leading
+word on a set \(J\) of size \(r-1\) is, up to sign and transverse
+units, the product of the Vandermondes on \(J\) and its complement.
+At two, a primitive leading proper product has a one at a given pair exactly when the
+two component words both minimize their offset weight plus their
+Vandermonde valuations. This explains why the binary support can be
+read from pairwise ray contacts and offsets.
+
+For the displayed configuration every normalized proper quadratic
+symbol is even on the word with transverse slots *3 and 4*. The
+mixed plane at \(b=2\) has an odd coefficient there. Its words of
+degrees zero and one vanish identically. For example at the free
+rows the consecutive differences \((v_{k+1}-r_i v_k)_{k=0}^2\)
+are proportional to \((3,1,1)\), while these differences vanish on
+the six Veronese rows. The eight unperturbed tensor rows span at most
+six dimensions. Replacing a single test row cannot produce a nonzero
+eight-by-eight determinant. The exact checker verifies this vanishing
+and the normalized quadratic coefficient.
+
+** Why stretching gives two unbounded orders
+:PROPERTIES:
+:ID: org:01a238dd-26d6-76fb-85b8-6655f9b95e33
+:ADDED: [2026-12-02 Wed 15:25]
+:END:
+
+Treat \(X\) as an indeterminate. Multiply each word by its offset
+weight as a power of \(X\). For each block divide its word vector by
+the smallest power of \(X\) on its leading degree. At least one
+leading coefficient is a unit at each prime at \(X=0\): the integer
+coefficient vector is primitive. At every prime dividing \(b\), substitution
+of \(X=b\) therefore supplies the required leading normalization. Form the
+28-by-63 quadratic matrix \(M(X)\). Append the triple word on slots
+1, 4 and 5 as a last row and multiply that row by \(X^4\).
+Call the resulting polynomial matrix \(A(X)\). The normalized
+full determinant is a unit on this triple. It measures the top
+coordinate after choosing rational lifts of the degree-two space
+whose triple entry vanishes. In the row-divided limit, products of
+smaller degrees contribute only to their own degrees. This leaves
+exactly the 63 columns just described for degrees two and three.
+
+| Matrix | Rational rank at zero | Binary rank at zero | Binary exponents of nonzero Smith factors at \(X=2\) |
+|--------+-----------------------+---------------------+------------------------------------------------------|
+| \(M\) | 6 | 6 | \(0,0,0,0,0,0,1\) |
+| \(A\) | 7 | 7 | \(0,0,0,0,0,0,0,1\) |
+
+The following integral check explains why the same construction works at
+every prime. For each polynomial matrix \(D\) in the table, every
+nonzero Smith factor of \(D(0)\) is one. Pair \(D'(0)\) with integral
+bases of the left and right nullspaces of \(D(0)\). In both cases the
+resulting matrix has rank one and its entries have gcd one. Indeed,
+after integral row and column operations put \(D(0)\) in identity-block
+form, the entries of this pairing are precisely the first derivatives
+of the bordered minors using that block. Thus at each prime at least
+one maximal minor has a unit linear coefficient and zero constant term.
+All maximal minors vanish at zero. For \(p\mid b\) and \(t=v_p(b)\),
+their least valuation at \(X=b\) is exactly \(t\), with every smaller
+Smith factor a unit. The lower group is \(\mathbf Z/p^t\).
+Removing the auxiliary \(X^4\) subtracts \(4t\) from the joint
+determinant valuation, giving \(c=-4t\). The common shift \(b^N\) has
+valuation \(Nt\). Taking the maximum threshold over the primes
+dividing \(b\) and combining the primary groups gives the opening formula.
+
+Two direct unfiltered calculations also check the arithmetic. At
+\(X=4\) with binary depths \(18+2\delta_i\) the quotient is
+\(\mathbf Z/4\oplus\mathbf Z/1024\). At \(b=6,N=12\) it is
+\(\mathbf Z/6\oplus\mathbf Z/1{,}679{,}616\). The Veronese leaves
+a group of order four and six respectively.
+
+** A geometric generator for the second factor at every stretch
+:PROPERTIES:
+:ID: org:01a238dd-26d6-76fb-85b8-66546ee3aa4a
+:ADDED: [2026-12-02 Wed 15:25]
+:END:
+
+Take the same two free slots 1 and 3. At the base point where both
+multiplicity rows equal the fifth Veronese row, the determinant
+vanishes identically. Its tangent space is
+\(T=F(v_5,\cdot)+F(\cdot,v_5)\). For every actual slot lattice
+the [[file:report--octet-depth.org::#tangent][tangent approximation argument]] gives algebraic classes throughout
+the saturated tangent space. It also realizes the primitive reduction
+of any integral tangent vector by one balanced nearby fourfold.
+
+Compute the nine constant and linear words and the 28 quadratic words
+of the eight tangent columns over \(\mathbf Q(X)\). First take the
+kernel of the nine lower rows. Its quadratic image has dimension four.
+Column elimination regular at \(X=0\), followed by saturation of its
+constant image, gives four columns whose constant coordinates at
+the pair of slots 3 and 4 are \((0,0,0,1)\). The checker solves for
+a rational tangent preimage of the last column. The constant column is
+integral. Write the difference from each constant entry as \(X f/g\)
+with integral polynomials. All the resulting denominator constants are
+\(\pm1\). The same holds for the preimage denominators after removing
+powers of \(X\). For every \(p\mid b\) the specialized column is therefore
+integral at \(p\) and its detector entry is one modulo \(p\). Every
+proper quadratic column at that entry has zero constant term. The detector
+is an ordinary integral word coordinate on the full product. Proper
+generators of degrees zero and one have zero reduction in that word
+for sufficiently large common shift, by the separate-degree basis above.
+
+Fix \(b\) and increase \(N\). The tangent direction has no lower words.
+Its quadratic detector stays a unit at every \(p\mid b\), and its higher
+words eventually vanish modulo \(p\). It generates the cyclic lower
+quotient at each such prime. One nearby rational fourfold works at all
+these primes simultaneously: take the rational tangent perturbation
+parameter to be a sufficiently high power of \(b\), then balance the
+resulting graph on the fixed product. At primes away from \(b\) the slots
+agree integrally and divisor matchings span. This proves integral
+algebraicity in every degree. The second plane obtained in this way
+can depend on both \(b\) and \(N\). A sharp uniform threshold for \(N\)
+is open.
+
+* The marked kernel can demand more than the full product
+:PROPERTIES:
+:CUSTOM_ID: kernel
+:ID: org:01a238dd-26d6-76fb-85b8-6653e04c60e7
+:ADDED: [2026-12-02 Wed 15:25]
+:END:
+
+On the different octet of slopes 0 through 7 at depths
+\((7,5,7,7,5,7,3,4)\), fix slots 3 through 8 as marks. The sum of
+the six saturated tangent lattices leaves \(\mathbf Z/2\oplus\mathbf Z/4\)
+inside the rank-ten contraction kernel. The full Veronese leaves
+\(\mathbf Z/2\); using instead free rows \((1,0,10,2)\) and
+\((1,-63,-61,-35)\) leaves \(\mathbf Z/4\). Using both gives index
+one. In the ambient rank-fourteen Hodge lattice, proper products
+alone leave only \(\mathbf Z/2\) and the Veronese fills it. The
+tangent index of a marked kernel is thus insufficient to determine how
+many extra cycles the full product requires.
+
+* Mystery ledger and verification
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a238dd-26d6-76fb-85b8-6652a36e7627
+:ADDED: [2026-12-02 Wed 15:25]
+:END:
+
+| Question | Disposition |
+|----------+-------------|
+| Can two independent high-order directions be necessary already in codimension four at two? | Yes. The two factors in the displayed stretched family are both realized geometrically. Taking \(b=p^t\) with large \(t\), then \(N\) large, makes both orders arbitrarily large. The derivative certificate also covers composite \(b\). |
+| Why did earlier equal-depth examples need just one fourfold? | Their quadratic proper products saturate. Here the pair of slots 3 and 4 detects an independent quadratic defect. A fixed-ray calculation determines it before the final common shift. |
+| Can a single shift make two elementary divisors grow indefinitely on fixed distinct rays? | No. There is only one highest jet. The second exponent in this example grows by changing the rays and the offsets. |
+| Do tangent directions repair every quadratic defect on an octet? | Open. Determine whether the joint quadratic images of the marked tangent spaces and the proper products always saturate the seven-dimensional lattice. The general integral Hodge statement for arbitrary octets remains open. |
+
+The [[file:octet-shift.gp][generator]], [[file:octet-shift.json][certificate]] and [[file:octet-shift.sha256][manifest]] use PARI/GP 2.17.3,
+native Ergodis and jq. In manifest order the byte counts are 12,921,
+720, 9,318 and 5,682. Inputs, row conventions and exact planar
+markings are in the generator. Bit zero is slot 1. The pair detector
+has mask 12 and the triple anchor has mask 25. The direct Smith checks
+use the saturated lattices of *all* proper supports. For the family with \(b=2\) the effective stable threshold is 12; independent full integral
+checks cover shifts 0 through 12. Native Ergodis checks eight binary
+ranks. Exact rational-function identities and integer Smith forms use
+PARI. An internal proof audit checked the fixed-ray stabilization and
+its Hodge-versus-algebraic scope. External review remains open.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/octet-shift
+gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_SHIFT_RANKS=1 gp -fq -s 256M "$base.gp" | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    actual=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$actual" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 8
+)
+#+end_src

@@ -26,8 +26,10 @@ six-slot lattice at all primes. The [[file:../C1311/report--quartet-surface-tran
 [[file:../C1311/report--veronese-hodge-classes.org][Abelian subvarieties]] also furnish indecomposable classes in unbounded
 codimension. For the cubic application see the [[file:../C1311/report--integral-hodge-matchings.org][all-powers theorem]].
 The [[file:../C1311/report--chat-bridges-and-leads.org][C1311 research map]] connects the signed Clebsch cubic, the
-[[file:../C1311/report--distinct-branch-catalan-basis.org][distinct-branch integral basis]] and conformal blocks. The first open single-isogeny block has eight
-non-CM slots and a ten-dimensional two-input contraction kernel.
+[[file:../C1311/report--distinct-branch-catalan-basis.org][distinct-branch integral basis]] and conformal blocks. On explicit [[file:../C1311/report--octet-shift.org::#theorem][eightfolds with comparable depths]], two projected abelian
+fourfolds are required, and both quotient orders can be arbitrarily
+large. Arbitrary non-CM octets still have an open integral generation
+problem in their quadratic word space.
 
 The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
 Its two marked residues at 349 and the local test at seven remain open.

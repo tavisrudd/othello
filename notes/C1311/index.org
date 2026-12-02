@@ -138,18 +138,21 @@ the sharper indices and the optimal generators for their specific markings.
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
-The [[file:report--octet-depth.org::#theorem][two binary octet families]] have integral Hodge in every degree and
-middle indecomposable quotient of order \(2^{\max(0,N-2)}\). In three
-marked examples the six [[file:report--octet-depth.org::#tangent][tangent lattices]] leave indices 16, 8 and 2 in
-the contraction kernel. One primitive Veronese fourfold fills each.
-The [[file:report--octet-depth.org::#separation][separation proof]] covers every octet at primes at least five.
+The [[file:report--octet-shift.org::#theorem][unequal-depth theorem]] gives integral Hodge in every degree on
+eightfolds with middle quotient \(\mathbf Z/b\oplus\mathbf Z/b^{N-4}\)
+for every integer \(b\ge2\) and sufficiently large common shift \(N\). Both
+invariant factors can be arbitrarily large. A second fourfold detects
+a quadratic word missed by all proper products. With fixed distinct rays
+the [[file:report--octet-shift.org::#limit][general shift theorem]] allows just one unbounded invariant factor.
+The [[file:report--octet-shift.org::#kernel][marked kernel example]] also requires two fourfolds beyond its six
+tangent spaces, even when its ambient product requires only one.
 
-Determine whether primitive fourfolds generate every fixed contraction
-kernel on an actual product. Start with an octet at two having comparable
-unequal depths, using the finite projective test when tangent lattices
-leave a residual quotient. Prove separation for arbitrary octets at two
-and three. Compare contraction at an internal edge with the saturated
-lattice and identify its index and algebraic cycles.
+Determine whether the quadratic images of all marked tangent spaces and
+proper products saturate the seven-dimensional quadratic lattice for
+arbitrary binary octets. A failure must supply its detector and residual
+index. Also determine when the primitive fourfolds generate an arbitrary
+fixed contraction kernel, and establish separation at two and three;
+the [[file:report--octet-depth.org::#separation][large-prime proof]] covers primes at least five.
 
 * TODO Independently review the higher-codimension theorems
 :PROPERTIES:

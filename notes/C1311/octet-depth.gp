@@ -153,4 +153,4 @@ go()={
   require(a[4..7]==[3,30,[[14,14],[14,14],[14,14]],[-2,-4,-6]] && b[4..7]==[3,52,[[14,14],[14,14],[14,14]],[-2,-4,-5]],"Stable ranges and quotient exponents");
   if(!emit_native,print("{\"fields\":[\"configuration\",\"even_support_counts\",\"octet_partitions\",\"stable_from_depth\",\"frame_congruence_exponent\",\"small_depth_full_and_proper_partition_binary_ranks\",\"minimum_intercepts_for_slopes_1_2_3\",\"stable_basis_partition_masks\"],\"families\":[",a,",",b,"],\"tangent_controls_depths_and_index\":",controls,",\"marked_fields\":[\"depths\",\"tangent_index\",\"kernel_index_after_fourfold\",\"proper_index\",\"ambient_index_after_fourfold\",\"unbalanced_projection_content\"],\"marked\":",hard,",\"separated_decade_contact_depths_rank_tested_blocks\":",gap_example(),"}"));
 };
-iferr(go(),failure,print(failure);quit(1));
+if(octet_depth_library_only!=1,iferr(go(),failure,print(failure);quit(1)));

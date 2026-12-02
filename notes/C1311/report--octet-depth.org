@@ -367,7 +367,7 @@ generators directly.
 |----------+------------------------+-------------------|
 | Can a fixed small prime force new generators of arbitrarily high degree? | Yes. Depth gaps greater than the sum of pairwise contacts give a Catalan basis with one monomial per generator. The exponent eventually increases by one at each common shift. | For comparable depths the leading coordinates can collide. Determine which overlapping residues still give a basis. |
 | Why do two common-depth octets both give exponent \(N-2\)? | The minimum already occurs on a two-block product. The three-block intercepts agree, while the four-block intercepts differ. | Derive the common two-block intercept directly from the tree or its cross-ratios. The certificate establishes it on two congruence neighborhoods. |
-| Do the six marked tangent spaces suffice? | In the three harder examples they leave exactly the same cyclic order as the full proper-product quotient. A single smooth Veronese plane supplies the missing generator. | Test whether the order can differ, or more than one further fourfold direction can be required on a fixed marked kernel. |
+| Do the six marked tangent spaces suffice? | In the three harder examples they leave exactly the same cyclic order as the full proper-product quotient. A single smooth Veronese plane supplies the missing generator. | The [[file:report--octet-shift.org::#kernel][unequal-depth example]] separates these indices and needs two further directions in the marked kernel. Arbitrary fixed marks remain open. |
 | Can the middle generator persist under powers? | For an example having order \(p^a\), the quotient by lower-degree products on its \(q\)-th power contains \((\mathbf Z/p^a)^{q^{2m}}\) as a direct summand. Choose one of the \(q\) copies of each original factor. These integral Künneth components are disjoint. Projection and pullback identify their quotients with that of the original product. | Algebraicity of all Hodge classes on such powers would also require control of supports with repeated directions. |
 
 * Replay and scope of review
@@ -379,7 +379,7 @@ generators directly.
 
 The [[file:octet-depth.gp][generator]], [[file:octet-depth.json][certificate]], [[file:quartet-transfer.gp][shared determinant routines]] and
 [[file:octet-depth.sha256][SHA-256 manifest]] use PARI/GP 2.17.3, native Ergodis and jq. In
-manifest order the files are 9,286, 1,318 and 5,682 bytes. Each family
+manifest order the files are 9,318, 1,318 and 5,682 bytes. Each family
 uses all 379 even partitions of eight slots. Bit zero denotes the first
 slot. The stored basis masks specify all fourteen generators. Native
 Ergodis independently row-reduces the selected binary generators on
