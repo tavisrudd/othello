@@ -1,0 +1,67 @@
+// Characteristic-zero projection-centre certificate for the six-axis pencil.
+// t and s are the coefficients of the orbit cubic and the sum of cubes.
+ring universal = 0,(x,y,z,a,b,c,t,s),dp;
+poly g = t*(x^3+x^2*y-2*x*y^2-y^3)-3*s*x*y*(x+y)+(3*s*x-t*y)*z^2;
+poly conic = (t*x+(t+3*s)*y)*(-((t+3*s)*x+3*s*y))-(t*z)^2;
+proc directional(poly h)
+{
+  return(a*diff(h,x)+b*diff(h,y)+c*diff(h,z));
+}
+proc atPoint(poly h,poly X,poly Y,poly Z)
+{
+  return(subst(subst(subst(h,x,X),y,Y),z,Z));
+}
+poly polar = (directional(directional(g))/2)^2-4*atPoint(g,a,b,c)*directional(g);
+// Independent check by interpolating the residual quadratic at lambda = +/-1.
+// All substitutions below use shifts in distinct coordinate variables.
+poly plusValue = atPoint(g,x+a,y+b,z+c);
+poly minusValue = atPoint(g,x-a,y-b,z-c);
+poly cubicCoefficient = atPoint(g,a,b,c);
+poly linearCoefficient = (plusValue-minusValue)/2-cubicCoefficient;
+poly squareCoefficient = (plusValue+minusValue)/2-g;
+if (polar != squareCoefficient^2-4*cubicCoefficient*linearCoefficient)
+{
+  ERROR("line interpolation disagrees with polar differentiation");
+}
+// Values at the three coordinate points and their three pairwise sums
+// determine a ternary conic. The reference value here is -t^2.
+list px = 1,0,1,1,0;
+list py = 0,1,1,0,1;
+list pz = 0,0,0,1,1;
+ideal minors;
+for (int j=1;j<=5;j++)
+{
+  minors[j] = atPoint(conic,0,0,1)*atPoint(polar,px[j],py[j],pz[j])
+            - atPoint(polar,0,0,1)*atPoint(conic,px[j],py[j],pz[j]);
+}
+ring finite = 0,(i,j,t),(dp(2),dp(1));
+map point = universal,0,0,0,1,0,0,t,1;
+map lineChart = universal,0,0,0,i,1,0,t,1;
+map planeChart = universal,0,0,0,i,j,1,t,1;
+proc checkEliminant(ideal equations,poly expected)
+{
+  ideal eliminated = eliminate(std(equations),i*j);
+  ideal eliminationBasis = std(eliminated);
+  if (size(eliminationBasis)!=1 || reduce(expected,eliminationBasis)!=0
+      || reduce(eliminationBasis[1],std(ideal(expected)))!=0)
+  {
+    ERROR("elimination ideal differs");
+  }
+  return(expected);
+}
+poly first = checkEliminant(point(minors),t);
+poly second = checkEliminant(lineChart(minors),t^2*(7*t^2+3*t+9)^2);
+poly third = checkEliminant(planeChart(minors),t^2);
+string finiteData = "{\"finite_eliminants\":[\""+string(first)+"\",\""
+                  +string(second)+"\",\""+string(third)+"\"]";
+map section = universal,i,1,0,0,0,0,t,1;
+poly binaryCubic = section(g);
+poly singularity = resultant(binaryCubic,diff(binaryCubic,i),i);
+if (singularity != -t*(7*t^2+3*t+9)^2){ERROR("binary cubic resultant differs");}
+string binaryData = ",\"binary_resultant\":\""+string(singularity)+"\"";
+ring infinity = 0,(a,b,c),dp;
+map atInfinity = universal,0,0,0,a,b,c,1,0;
+int lengthAtInfinity = vdim(std(atInfinity(minors)));
+if (lengthAtInfinity!=36){ERROR("centre cone at infinity differs");}
+print(finiteData+binaryData+",\"infinity_cone_length\":"+string(lengthAtInfinity)+"}");
+quit;

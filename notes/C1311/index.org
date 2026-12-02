@@ -178,8 +178,14 @@ Consolidate the proof of codimensions two and three for external
 review. The later shift and two-fourfold proofs, integral six-axis
 chart and cubic-power transfer still need independent review. Complete
 the predecessor search, including the integral Fourier and Pontryagin
-literature, before manuscript circulation. The [[file:report--fable-followup.org::#pencil][sharpness-pencil test]]
-explains what an extension to glued isogeny quotients would require.
+literature, before manuscript circulation. Fable’s [[file:report--fable-research.org::#results][two one-cycle controls]] now give split-cover indices 64 on
+the non-CM six-axis chart and 48 on the squarefree sharpness fibres.
+An odd-degree axis and Fano divisors give explicit integral representatives.
+For the three marked octets, [[file:report--fable-research.org::#octets][pushforward from split products]] preserves
+divisor products even for mixed isogenies. The known fourfolds supply
+glued sources. The next eight-slot question is whether these connected
+subvarieties span at arbitrary finite depths. The [[file:report--fable-research.org::#conic][six-axis centre calculation]]
+excludes the marked residual-root construction on every smooth fibre.
 
 * TODO Lift the cubic-character divisor class to a Brauer class
 :PROPERTIES:

@@ -178,10 +178,9 @@ In particular, any integral algebraic representative of the minimal
 class on these pencil members must contain a component whose
 normalization has genus at least two. An abelian variety contains no
 rational curve, and each elliptic curve in it is a translate of an
-elliptic subvariety. A constructive target for Route 1 is to recover
-the missing class using higher-genus curves or correspondences, starting
-with \(X_5\). The individual polarization degrees \(d_i\), and hence
-the numerical order of this class for \(X_5\), still need to be measured.
+elliptic subvariety. The [[file:report--fable-research.org::#cycle][Fano cycle construction]] now recovers this class explicitly.
+The five degrees are \((4,3,12,4,4)\), giving minimal-class order
+12 and full split-cover index 48 on the squarefree subfamily.
 A theorem for an arbitrary abelian variety isogenous to an elliptic
 product requires further input, even if its rational isogeny type is known.
 
@@ -197,7 +196,7 @@ product requires further input, even if its rational isogeny type is known.
 | Two- and three-codimensional Hodge classes and every degree through seven factors | Fable found no counterexample or proof error. The [[file:report--free-row-generation.org][main proof]] also covers unlimited CM repeats and at most seven copies of each non-CM type. A manuscript-grade consolidation and cold external review remain due. |
 | High-degree results | Fable verified separated depths and the cyclic lower bound, and replayed the two binary families. The exact-exponent expansion is now written out. The shift proof, two-fourfold proof, integral six-axis chart and cubic-power correspondence still need independent review. |
 | Priority | The referee's spot check does not close the C1311 literature audit. No priority claim is made here. |
-| Other strategic routes | Exact analytic order on 176c2 still needs the comparison in C1308. The arbitrary-depth octet remains the first open product block. For Route 4 the separation question should be stated for cubic threefolds: in the general class of smooth projective varieties the Barlow surface already has universal \(\mathrm{CH}_0\)-triviality and is of general type. |
+| Other strategic routes | Exact analytic order on 176c2 still needs the comparison in C1308. The arbitrary-depth octet remains the first open product block. The [[file:report--fable-research.org::#octets][split-cover closure argument]] settles the proposed search on the three marked fixtures; the [[file:report--fable-research.org::#conic][centre calculation]] excludes the marked sharpness construction throughout the smooth six-axis pencil. For Route 4 the separation question should be stated for cubic threefolds: in the general class of smooth projective varieties the Barlow surface already has universal \(\mathrm{CH}_0\)-triviality and is of general type. |
 
 External source depth for these deductions: zero publications read in
 full during this response. The three sources below were checked in part.
