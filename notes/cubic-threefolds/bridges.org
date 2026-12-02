@@ -1,0 +1,177 @@
+#+title: What the Clebsch, cubic and arithmetic constructions carry
+
+The Clebsch marking recovers actual divisors on the Fano surface. Two further
+deductions turn the existing residual arithmetic into a lifting obstruction
+and a density of primes. The last section proposes a different geometric
+source of cycles. The marked mirror-field computation remains the primary
+arithmetic task. Source reading for this comparison was partial for three
+external papers, with zero read in full during this comparison.
+
+* The five Clebsch matchings and the ten elliptic fibres
+:PROPERTIES:
+:ID: org:01a23588-c575-75b0-b422-d718e84f5607
+:ADDED: [2026-12-01 Tue 23:54]
+:END:
+
+Take the fifteen distinguished genus-two curves on a Fano surface of type
+\(A_5\). Write \(D_g\) for the curve indexed by an involution. Each
+involution lies in two of the six dihedral subgroups of order ten. Any two
+subgroups share just one involution, by double counting and two-transitivity.
+Thus the curves are the fifteen edges of a complete graph on six axes.
+
+Two distinct edges share a vertex precisely when their involutions generate
+a dihedral group of order ten, or equivalently when their curves have
+intersection number one. Erase all labels. The six sets of five pairwise
+once-intersecting curves recover the six vertices. Indeed, a family of
+pairwise incident edges with no common endpoint has at most three members.
+
+Each Klein four subgroup contributes three commuting involutions. No two
+commuting involutions lie in a dihedral group of order ten, so their three
+edges have six distinct endpoints. The five Klein four subgroups partition
+the involutions, yielding five perfect matchings. These triples can also be
+recognized as the connected components of the intersection-zero graph.
+They give the distinguished one-factorization of the Clebsch six-set,
+intrinsically up to relabelling. The abstract identification is forced by
+the six-point action. The [[file:../../papers/clebsch-rigidity/clebsch_rigidity.tex::Self-polar structure][self-polar triangles in Paper I]] already give this
+factorization. [[file:../2026-08-10-c904-paper-v-manuscript-closeout.md][Paper V]] already places the conference cubic and the
+chordal cubic in this pencil.
+
+The ten other matchings give geometric information. Each normalizer of a
+subgroup of order three is an \(S_3\). Its three involutions give disjoint
+edges with pairwise curve intersection two. There are ten such subgroups
+and fifteen matchings altogether. In the Clebsch six-arc these ten are the
+concurrent chord triples. On the Fano surface each gives the effective
+divisor \(B_M=\sum_{e\in M}D_e\), a fibre of an elliptic fibration by
+Roulleau's Theorem 11(C). For a matching in the distinguished five the
+same sum has square \(-12\). For a matching in the ten it has square zero.
+The theorem about the fibration is essential to the latter interpretation.
+
+Let \(A_v=\sum_{e\ni v}D_e\) be the fibre of the elliptic fibration
+attached to a vertex by Theorem 11(D). Then
+\[
+ \sum_{M\text{ in the ten}} B_M
+   = 2\sum_e D_e = \sum_v A_v,\qquad A_v\cdot B_M=12.
+\]
+The first equality counts each involution in two \(S_3\)'s. For the
+intersection, the unique edge of \(M\) through \(v\) pairs to zero with
+\(B_M\), since \(-4+2+2=0\). Each other edge through \(v\) meets two
+edges of \(M\) at their endpoints, contributing one apiece. Its remaining
+pairing is zero or two according to whether it belongs to the same Klein
+four as that third edge. The star uses all five Klein fours, and the
+matching uses three. Hence two of the four contributions are two and
+two are four. This gives a numerical check on any correspondence between
+the two systems of elliptic quotients.
+
+Over a characteristic-zero field preserving this configuration, the five
+matchings and six vertices have the same splitting field and discriminant
+square class as étale label algebras. Indeed the stabilizer of the
+factorization acts faithfully as \(S_5\) on the five and by the action on
+the six Sylow-five subgroups on the six. A transposition on the five fixes
+no Sylow-five subgroup (its normalizer in \(S_5\) is the affine group on
+five points, which has no single transposition). It exchanges three pairs
+on the six, so the sign characters agree. Both can be trivial. The signed
+conference matrix requires a marking, and the intersection table alone is
+constant along the pencil. A further question is whether the two systems
+of quotient maps also transport a varying period or projected cycle class.
+
+* The residual moment carries a sparse Galois obstruction
+:PROPERTIES:
+:ID: org:01a23588-c575-75b0-b422-d7171ec72982
+:ADDED: [2026-12-01 Tue 23:54]
+:END:
+
+In the [[file:../C1308/report--seven-adic-selmer-descent.org][residual descent]],
+write \(0 \to M \to I \xrightarrow{m} U \to 0\) for the symmetric-fifth
+module, the eight line coordinates, and the two-dimensional elliptic
+twist, respectively. Over \(\mathbb F_7\) the columns of \(m\) represent
+each of the eight projective lines once. Thus its kernel is the
+seven-ary \([8,6,3]\) Hamming code. Every nonzero syndrome \(x\in U\)
+has a unique one-coordinate preimage \(s(x)\). Set \(s(0)=0\).
+Uniqueness and the monomial action make \(s\) Galois equivariant.
+
+For a cocycle \(c\) in \(U\), its obstruction to lifting to cohomology
+with values in \(I\) is represented in \(H^2(K,M)\) by
+\[
+ (g,h)\longmapsto s(x)+s(y)-s(x+y),\qquad x=c(g),\quad y=g c(h).
+\]
+This is the coboundary of the lifted cochain. Each value is zero for
+dependent vectors, or has exactly three nonzero coordinates for independent
+vectors. This allows local or global cocycles from elliptic descent to be
+tested with sparse relations. It is the cohomology class of the resulting
+two-cocycle that has to vanish. Selmer local conditions are a further test.
+
+* Two Fano classes predict simultaneous detection at split primes
+:PROPERTIES:
+:ID: org:01a23588-c575-75b0-b422-d716750a2a61
+:ADDED: [2026-12-01 Tue 23:54]
+:END:
+
+For 176c2 put \(L=\mathbb Q(E[7])\). Use the two independent mod-seven
+classes from the [[file:../C1308/report--176c2-basis-reader.org][Fano graph minor]] and the full residual linear image
+recorded in the [[file:../C1308/report--seven-adic-selmer-descent.org][descent]]. Restriction to \(L\) preserves independence
+because the central scalar \(-I\) acts as \(-1\) on \(M\), killing
+\(H^1(\mathrm{GL}_2(\mathbb F_7),M)\). The two restricted classes give
+homomorphisms into \(M\). Their joint image is all of \(M^2\): the module
+\(M\) is absolutely simple, so every proper submodule of the direct sum
+of two copies is annihilated by a nonzero scalar linear combination.
+Such a relation would contradict independence.
+
+The resulting extension has degree \(7^{12}\) over \(L\). Among good
+rational primes splitting completely in \(L\), the conditional density
+where both classes are linearly independent in the unramified local
+cohomology at that single prime is
+\[
+ (1-7^{-6})(1-7^{-5}).
+\]
+Chebotarev gives this count because independence is invariant under
+simultaneous conjugation and \(M\) has dimension six. Evaluating enough
+coordinates of both cycles at a chosen prime is a separate geometric
+calculation. This deduction uses the independence certificate alone.
+
+* A Prym construction to test for the symmetric seventh
+:PROPERTIES:
+:ID: org:01a23588-c575-75b0-b422-d715760bc40b
+:ADDED: [2026-12-01 Tue 23:54]
+:END:
+
+There is an exact precedent inside the cubic calculation. Project a smooth
+cubic threefold from a general line. The resulting étale double cover of
+a plane quintic gives its intermediate Jacobian as a Prym. The two special
+subvarieties over the plane linear system are translates of the Fano
+surface and its negative after choosing the identifications. Thus the
+difference of the two geometric branches already supplies the cycle shape
+used for the symmetric fifth.
+
+For the next odd power, take a connected étale double cover of a genus-eight
+curve and a complete basepoint-free \(g^3_9\). Its two special threefolds
+in the seven-dimensional Prym have the same integral class
+\(4\Xi^4/4!\). Their difference has an Abel–Jacobi image in middle degree
+seven. On a sevenfold isogenous to \(E^7\) for non-CM \(E\), only cycles
+of dimension three can reach \(\operatorname{Sym}^7 H^1(E)\) this way:
+the highest \(\mathrm{SL}_2\)-weight in \(H^k\) is at most
+\(\min(k,14-k)\), and \(k=2(7-d)-1\) for a cycle of dimension \(d\).
+
+Riemann–Roch makes the residual system of a complete \(g^3_9\) a
+degree-five pencil. This gives a place to start looking for covers with an
+elliptic-power Prym. Here \(\rho(8,3,9)=0\), outside the positive-dimension
+hypothesis in Arap's algebraic-equivalence theorem. The existence of a
+suitable non-CM elliptic-power example, nonvanishing of the projected
+normal function and arithmetic descent are three open steps.
+
+* Sources and scope of the comparison
+:PROPERTIES:
+:ID: org:01a23588-c575-75b0-b422-d714dc10498c
+:ADDED: [2026-12-01 Tue 23:54]
+:END:
+
+- Roulleau, [[https://arxiv.org/abs/1002.4467][Genus 2 curve configurations on Fano surfaces]]. Partial,
+  arXiv v1, Theorem 11(B–F), (3.1), Lemma 14 and Corollary 16.
+  Cache =arXiv:1002.4467=, SHA-256 =c66706bfa8977656043a8c068d9f2cabc7e72dc0f53eac3fab680ac82172c7bd=.
+- Höring, [[https://www.numdam.org/articles/10.1016/j.crma.2007.04.008/][M-regularity of the Fano surface]]. Partial, published version,
+  §2 through the identification of \(F_0,F_1\), recalling the Prym
+  construction. Cache =10.1016/j.crma.2007.04.008=, SHA-256
+  =06a41a3e04b5dd41cd67298021f6719a6ab20cbaeb6acebec39f9f04ccb96c88=.
+- Arap, [[https://arxiv.org/abs/0910.3931][Algebraic cycles on Prym varieties]]. Partial, arXiv v4,
+  Theorem 1.3 and §3.1. The genus-eight application here is a proposed
+  use of the construction. Cache =arXiv:0910.3931=, SHA-256
+  =026d8c91f2fce61f2c0be8c3cd6831333c7a594f8c1b177ea2adc800acd281c2=.
