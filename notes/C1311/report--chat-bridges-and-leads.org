@@ -8,13 +8,16 @@ cubic picks a distinguished line in it. A different construction, using
 six points on a conic, gives an abelian threefold whose class can be
 integral and indecomposable. The difference between these two points of
 the same parameter space is visible both over \(\mathbf Q\) and modulo 11.
+The [[#hitchin][portfolio comparison]] identifies the two conference planes with
+Hitchin's marked icosahedra on \(xyz=0\). Their reductions at five give
+the residue conic in the six-slot Vandermonde construction.
 
 The [[file:report--distinct-branch-catalan-basis.org][companion proof]] develops the Vandermonde construction in all degrees.
 The first open test is a tree with two branching vertices. The question
 is whether the cycles on its two parts can be glued without losing a
 factor of the residue prime. This note records the route to that test,
 the other leads worth keeping, and the observations that could falsify
-them. Six external primary papers are cited directly below. None was
+them. Seven external primary papers are cited directly below. None was
 read in full for this note. Versions, selected passages and cache records
 are given at the end. This is a record of ideas and arguments, without
 a priority assessment.
@@ -100,6 +103,104 @@ comes from an individual abelian threefold with rational multiplicity
 plane over the non-CM elliptic endomorphism field \(\mathbf Q\).
 The splitting at 11 is explained by the same quadratic equation.
 This supplies a test case for any proposed single-cycle construction.
+
+** Hitchin's two icosahedra and the prime five
+:PROPERTIES:
+:CUSTOM_ID: hitchin
+:ID: org:01a237b1-182e-7417-bb03-74f63850514c
+:ADDED: [2026-12-02 Wed 09:58]
+:END:
+
+The [[file:../../papers/summary/ABSTRACTS.md][portfolio abstracts]] point to an identification of the actual planes.
+Hitchin gives two regular icosahedra on \(xyz=0\). The
+[[file:../../papers/clebsch-passages/sections/04-arithmetic-specialization.tex][arithmetic specialization proposition]] identifies their six-axis sets
+as the entire characteristic-zero incidence fibre. Write \(A_t\) for
+the \(3\times6\) matrix of the ordered representatives in the
+[[file:../../papers/clebsch-passages/sections/02-orientation-cover.tex][Clebsch chart]], where \(t^2=t+1\). The paper's
+[[file:../../papers/clebsch-passages/sections/03-marked-sheet-transport.tex][Gram and frame identities]] give
+\[
+ \frac{A_t^{\mathsf T}A_t}{2(t+2)}
+   =\frac12\left(I+\frac C{2t-1}\right),\qquad (2t-1)^2=5 .
+\]
+This is the projector onto the row plane of \(A_t\).
+Conjugating \(t\mapsto1-t\) gives the complementary projector. Thus
+the two ordered Hitchin configurations are the two Gale-dual plane
+lifts of the conference tensor, after matching order and column signs.
+A relabelling identifies their unmarked projective classes. In the
+incidence fibre over \([xyz]\) the Galois involution interchanges the
+icosahedra. In the Coble moduli problem the involution takes the
+annihilator. The ambient bases and branch divisors differ: respectively
+harmonic cubics in \(\mathbf P^6\) with branch sextic, and complementary
+Plücker products in \(\mathbf P^4\) with branch quartic.
+
+The older [[file:../../papers/clebsch-passages/sections/05-conference-operator.tex][conference-operator theorem]] already gives the signed minor
+\(4c_I\), the two spectral projectors, and the six Joubert coordinates
+\(Z_T\) of the Segre cubic \(\sum Z_T=\sum Z_T^3=0\).
+Dehomogenizing the Hodge tensor gives one of these coordinates.
+Its hyperplane \(Z_{T_0}=0\) cuts out the diagonal Clebsch cubic
+surface. In centered dual coordinates this hyperplane is
+\(W=(5,-1,-1,-1,-1,-1)\), with 5 in position \(T_0\).
+In the normalization of Howard–Millson–Snowden–Vakil §2.3,
+substitution in the Coble equation gives
+\[
+ 324V^2=4\sum W_T^4-\left(\sum W_T^2\right)^2
+       =4(625+5)-30^2=1620,\qquad V^2=5 .
+\]
+The [[file:../../papers/clebsch-passages/sections/01-introduction.tex][arithmetic incidence-cover theorem]] gives \(z^2=5J_0\). At the paper's
+chart representative of \(xyz\), \(\sigma_3=4/25\) and
+\(J_0=16\sigma_3^2\). Thus \((25z/16)^2=5\) as well. This compares
+the two marked degree-two fibres over \(\mathbf Q\), up to the sign
+of the generator. A comparison of the two full families is open here.
+
+The [[file:../../papers/clebsch-rigidity/clebsch_rigidity.tex][Clebsch normal-form and uniform-rigidity proposition]] already
+records that the two golden roots coalesce in characteristic five, the
+six vertices lie on their conic, and the projective stabilizer jumps
+from \(A_5\) to \(S_5\). In Hitchin's coordinates \(t=3\bmod5\) and
+each column has norm \(t+2=0\). The six distinct columns exhaust the
+smooth conic \(X^2+Y^2+Z^2=0\) over \(\mathbf F_5\). The row plane is
+its own annihilator, since \(A_3 A_3^{\mathsf T}=0\) and it has rank
+three. Up to a marking and column scalings, this is the degree-two
+Veronese image of all six directions in \(\mathbf P^1(\mathbf F_5)\).
+Its complementary Plücker products are units. It follows that the
+reductions of the conference and Vandermonde tensor lines agree in
+this marking. In the dual coordinates the hyperplane becomes tangent
+to the Segre cubic at \([0:1:1:1:1:1]\) modulo five, as its gradient
+verifies. The quartic value 1620 has five-adic valuation one. This
+calculation concerns the displayed integral axes and Coble equation.
+The earlier paper leaves the integral spread of Hitchin's incidence
+comparison at five unspecified.
+
+For any six distinct marked directions in characteristic zero, the
+operator theorem gives the dual coordinates of the tangent as
+\(W_T(t)=Z_T(t)^2-\frac16\sum_U Z_U(t)^2\). Thus the six-slot
+Vandermonde invariant is projectively \(\sum_T W_T(t)Z_T(x)\).
+Both describe the unique hyperplane vanishing to order two at those
+directions. The [[file:report--veronese-hodge-classes.org::#six][jet and image-lattice calculation]] supplies the integral
+normalization. The mod-five configuration keeps no record of the six
+depths \(d_i\). The order \(5^{\min d_i}\), including 25 when the
+minimum is two, uses the normalized cycles and products on proper
+supports.
+
+Three further intersections in the portfolio sharpen this comparison.
+
+- [[file:../../papers/mds_css_transversal_groups/sections/10-scalar-certificates.tex][Uniform H₃/GRS separation]] explicitly singles out five as the
+  characteristic where the icosahedral code becomes generalized
+  Reed–Solomon. The [[file:../../papers/mds_css_transversal_groups/sections/05-logical-clifford-phase.tex][six-point transversal-group criterion]] identifies
+  the conic as the fixed-label Gale locus. It gives fixed-coordinate
+  logical symplectic image \(\mathrm{SL}_2(5)\) for this reduction and
+  the split torus at 11. At 11 it is the twelve uncovered points that
+  lie on the conic, as in the [[file:../../papers/mds_css_transversal_groups/sections/12-six-point-syndrome-example.tex][worked Clebsch example]].
+- [[file:../../papers/clebsch-factorization/clebsch_factorization.tex][Quadratic Trade Rigidity]] already uses a Gale identity
+  \(ADA^{\mathsf T}=0\) on its 14- and 22-point configurations.
+  [[file:../../papers/chordal-conference-reconstruction/chordal_conference_reconstruction.tex][Chordal and Conference Cubics]] distinguishes its residual choice
+  of chordal line from global conference negation. These statements
+  concern different marked objects.
+- The closest predecessor for the integral assertion is the
+  [[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/03-divisor-products.tex][six-axis all-degree graph-saturation theorem]]. On its marked graph
+  lattice, divided powers of divisors are ordinary products. The
+  distinct-branch theorem measures the quotient by all lower-degree
+  products and constructs a higher-dimensional cycle attaining its
+  exact order. This comparison covers the portfolio's stated results.
 
 * Six points, eight points and the geometry of jets
 :PROPERTIES:
@@ -302,14 +403,18 @@ The [[file:distinct-branch-audit.gp][native PARI/GP checker]] compares integral 
 tensor word evaluations against an independent enumeration of even
 partitions. It tests seven specified configurations at 3, 5, 7 and 11,
 including zero depth, an unequal-depth eight-slot case and a ten-slot
-case. An independent calculation in the integral slot bases saturates
+case. The checker also substitutes both original Hitchin frames into the
+spectral projectors, verifies their Gale pairing and full residue arc
+at five, and evaluates the Coble quartic at the marked hyperplane.
+An independent calculation in the integral slot bases saturates
 every proper support before multiplying. For the six slots of depths
 \((2,2,8,10,10,12)\) at five, the proper-product quotient has order
 25 and the single Veronese image fills it. The zero-depth quartet has
 trivial quotient. The checker also verifies all twenty signed complementary minors, both
 six-column arcs and both conics among all 133 projective points over
 \(\mathbf F_{11}\). The [[file:distinct-branch-audit.json][compact output]] and [[file:distinct-branch-audit.sha256][hashes]] are tracked. These
-finite checks do not test the all-degree proof by induction or the
+finite checks use a 5,513-byte driver, its 5,682-byte quartet dependency
+and a 1,192-byte certificate. They do not test the all-degree proof by induction or the
 repeated-branch conjecture. The earlier [[file:quartet-transfer.gp][quartet checker]] independently
 computes several overlapping small cases using actual tensor lattices.
 The chat's 115 trials have no supplied seed or data.
@@ -326,6 +431,10 @@ The following are partial primary-text reads. Cache keys and SHA-256
 values identify the versions used. Sources on the earlier cubic and
 elliptic-product results are registered in their linked reports.
 
+- [[https://arxiv.org/abs/0706.0088][Hitchin, Spherical harmonics and the icosahedron]]. arXiv v1,
+  introduction and the two icosahedra on \(xyz=0\). Cache
+  =10.1090/crmp/047/14=,
+  =33cb8b2e5b7102c0adaeb1c00af1e8d1702f5fd086fa1abfddb739c149d05eeb=.
 - [[https://arxiv.org/abs/0906.5096][Sturmfels–Velasco, Blow-ups and spinor varieties]]. arXiv v1,
   Theorem 3.1 and Lemma 5.1. Cache =arXiv:0906.5096=,
   =e760495cde71e9207b2ac7fccaf8199c2338f80d7a14725574679cf3a1f28928=.

@@ -67,6 +67,20 @@ conference() = {
     print1(if(s>0,",",""),"{\"eigenvalue_mod_11\":",lift(Mod(s,11)),",\"holes\":",#holes,",\"conic\":",lift(Vec(c)),"}"));
   print1("]");
 };
+hitchin_axes(t) = [0,0,1,-1,t,-t;t,t,0,0,-1,-1;1,-1,t,t,0,0];
+hitchin_fibre() = {
+  my(t=Mod('x,'x^2-'x-1), root=2*t-1, A=hitchin_axes(t), Abar=hitchin_axes(1-t));
+  my(C=(A~*A-(t+2)*matid(6))/t);
+  require(C^2==5*matid(6) && A~*A/(2*(t+2))==(matid(6)+C/root)/2,"marked spectral projector");
+  require(A*Abar~==matrix(3,3) && Abar~*Abar/(2*(3-t))==(matid(6)-C/root)/2,"conjugate Gale plane");
+  my(H=Mod(hitchin_axes(3),5));
+  require(matrank(H)==3 && H*H~==matrix(3,3),"Gale fixed plane at five");
+  for(i=1,4,for(j=i+1,5,for(k=j+1,6,require(matdet(vecextract(H,[1,2,3],[i,j,k]))!=0,"arc at five"))));
+  for(j=1,6,require((H[,j]~*H[,j])==0,"axis outside the residue conic"));
+  my(W=[5,-1,-1,-1,-1,-1], quartic=4*sum(i=1,6,W[i]^4)-sum(i=1,6,W[i]^2)^2);
+  require(quartic==324*5,"Coble fibre coordinate");
+  print1("{\"coble_quartic\":",quartic,",\"coble_sheet_coordinate_squared\":",quartic/324,",\"self_dual_rank_mod_5\":",matrank(H),"}");
+};
 quotient_trial(p, depths) = {
   my(n=#depths, lattices=vector(n,i,ray_slope(i-2,p^depths[i])));
   my(proper=proper_blocks(lattices), before=smith_nonzero(proper));
@@ -84,6 +98,8 @@ branch_audit() = {
   quotient_trial(5,[2,2,8,10,10,12]);
   print1("],\"conference_signed_minors\":20,\"conference_conics\":");
   conference();
+  print1(",\"marked_hitchin_fibre\":");
+  hitchin_fibre();
   print("}");
 };
 iferr(branch_audit(),failure,print(failure);quit(1));
