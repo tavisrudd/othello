@@ -18,8 +18,11 @@ logarithmic weight two. Genus 517 and 96 cusps give
 \(517+96-1=612\). These are dimensions of modular-form spaces.
 For the two actual divisors, just *63 weight-two forms*, using
 individual Hecke indices through 17, generate everything the
-calculation needs. All 63 have been evaluated at both marked CM points. The two prescribed
-seventh-power residues are still open.
+calculation needs. All eight coefficient bases have now been evaluated
+at both marked CM points. Twelve functions from the coefficient of 1
+already interpolate arbitrary values there inside \(L(3F)\).
+The two prescribed seventh-power residues remain open.
+[[#signed-marked-bases][Basis certificates and interpolation]]
 
 The first translate has an independent geometric witness. On the
 fibre at 20, normalized degree-three isogenies transport both
@@ -372,6 +375,78 @@ combination evaluates to exactly one at both marked CM vertices.
 The [[file:../../../ergodis-private/analysis/miller-grid/first_miller_coefficient.recipe.zlib][basis and marked values]] and the [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][native replay and format]] are
 in the private sibling checkout.
 
+* All eight coefficient bases and an interpolation basis at 349
+:PROPERTIES:
+:CUSTOM_ID: signed-marked-bases
+:ID: org:01a23424-58cd-77de-b805-c61faa14e806
+:ADDED: [2026-12-01 Tue 17:25]
+:END:
+
+Each basis below has been evaluated at candidates 7 and 6. In each
+sextic residue field the six entries are in ascending power-basis order.
+Together the rows give 6,264 basis functions for the coefficient spaces
+before elliptic compatibility is imposed.
+
+| Coefficient | Weight | Sign | Cusp orders at zero, infinity | Dimension | Marked rank over F349 |
+|-------------+--------+------+-------------------------------+-----------+-----------------------|
+| 1           |      4 | +    | 0, 12                         |       588 |                    12 |
+| t           |      6 | +    | 0, 24                         |       852 |                    12 |
+| u           |      8 | +    | 24, 36                        |       564 |                    12 |
+| ut          |      6 | +    | 24, 0                         |       852 |                    12 |
+| y           |     10 | −    | 36, 30                        |       984 |                    12 |
+| ty          |     10 | −    | 36, 42                        |       696 |                    12 |
+| uy          |      6 | −    | 12, 6                         |     1,008 |                    12 |
+| uty         |      6 | −    | 12, 18                        |       720 |                    12 |
+
+The calculation projects cubes of linear combinations of the 63 forms
+onto both Fricke signs. On the six closed cusps, Ergodis selects 1,428
+even and 1,440 odd independent numerators. Their minors have
+determinants 88 and 231 modulo 349. These exhaust the signed
+weight-six spaces by [[file:report--modular-miller-sections.org::#row-restriction][Riemann–Roch on the Fricke quotient]].
+The four cusp restrictions have ranks 576, 576, 432 and 720 for
+\(t,ut,uy,uty\), respectively. Even fourth powers, checked also
+through exponent 282 at the standard cusp, give the 2,004-dimensional
+even weight-eight space with determinant 14.
+
+For weight ten the odd weight-six restrictions give source dimensions
+576 and 720 for \(y\), or 576 and 432 for \(ty\). Multiplying the two
+lists by \(s\) and \(xs\) gives 984 and 696 independent numerators,
+with minor determinants 89 and 3. Both intersections have dimension
+312 as predicted by the pencil sequence. The extra standard-cusp
+coefficients through exponent 846 distinguish relations on the joined
+lists. A signed form vanishing on the full probe would have total
+vanishing at least \(96\cdot42+2(847-42)=5642\), above its degree
+5,640. The second long expansion follows from Fricke exchange.
+
+The weight-two denominator is normalized to the short abscissa \(e\)
+of the marked point of order two. Its divisor is \(E\), since
+\(36e^2=xs-s\). The even rows \(t,ut,u\) all recover the constant
+function 1. The odd rows \(y,ty\) both recover \(F_{00}/e\) at the
+two marked vertices, using chord values checked by elliptic group
+addition. This is the coefficient of the previously verified
+order-seven control up to the scalar 180.
+
+There is a useful reduction for the next linear system. The first
+twelve basis functions for the coefficient of 1 have a marked minor
+of determinant 225. Since these functions have poles only at infinity
+within the allowed bound, they already lie in \(L(3F)\). Multiplying
+their marked matrix by its recorded inverse gives twelve functions
+with the twelve coordinate vectors as values. Thus the elliptic
+compatibility equations leave a surjective evaluation map on
+\(L(3F)\), with kernel dimension \(4560-12=4548\). The twelve functions
+can be used to subtract marked coordinates from any other member.
+The lifted anchor imposes further conditions, and the values of the
+functions with the two prescribed divisors still have to be computed.
+
+From the Othello root, run
+=python3 notes/C1308/fricke_seed_marked_basis_checks.py --check= for
+the eight minors and the twelve interpolation identities. Add
+=--from-recipes ../ergodis-private/analysis/miller-grid= to extract the
+values from the full recipes. The standalone check uses integer
+arithmetic modulo 349. The private generator replays the cusp
+restrictions and verifies independent determinants and control values.
+[[file:fricke_seed_marked_basis_checks.json][Interpolation matrices]] · [[file:fricke_seed_marked_basis_checks.sha256][Checksums]] · [[file:../../../ergodis-private/analysis/miller-grid/signed_miller_bases.json][Full basis summary]] · [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][Recipe and native replay]]
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a233a4-d2d2-72a9-8d47-912a16af1c2c
@@ -387,14 +462,11 @@ in the private sibling checkout.
 - *Why are seven coefficients needed?* The two endpoint copies of
   the level-94 differential above account for the entire defect at
   depth six. The separate 23/40 sign split follows from line exchange.
-- *Which bases still need computation?* The first of eight is
-  explicit. The [[file:report--modular-miller-sections.org::#row-restriction][signed restriction sequence]]
-  gives all eight cusp codimensions. One ambient basis per sign in
-  weight six supplies the four weight-six kernels and the sources for
-  both weight-ten kernels. Extract those bases and their marked
-  values. For weight eight use the longer standard Fourier jet
-  alongside the six-cusp table. The clearing section itself explains
-  why the uniform depth-42 test loses a direction.
+- *Can the coefficient spaces separate the two markings?* All eight
+  do. Twelve explicit functions still separate them after the 1,704
+  elliptic conditions on the coefficient sum. Constructing the full
+  4,560-dimensional kernel requires evaluating the residue maps at
+  \(x=1\). The lifted anchor and the prescribed node divisors come next.
 - *What does the test at 349 establish?* The control function has
   order-seven symbol at the actual marked edge. The two functions
   with the prescribed Hecke divisors still require elliptic-fibre

@@ -17,7 +17,7 @@ by divisor arithmetic. The two marked residues at 349 are still open. The classi
 below shows that 612 evaluable weight-two forms on a genus-517 curve
 would supply this calculation. The single-fibre test gives 31 such forms. Four require both marked
 47-lines. Their [[file:report--mixed-hecke-orbit.org][Hecke translates and products]] now supply every required
-higher weight directly. Just 63 inputs with Hecke indices through 17 suffice for all eight target spaces. Computing the node and marked-point values is the remaining step.
+higher weight directly. Just 63 inputs with Hecke indices through 17 suffice for all eight target spaces. All eight bases now have marked-point values. Their coupled restrictions and node values remain to be computed.
 
 Write \(Y\) for the smooth untwisted descent over \(k=\mathbb F_{349}\),
 \(C\) for its reduced divisor of 72 cusps, \(F=t^*(\infty)\), and \(O\)
@@ -204,9 +204,9 @@ the [[file:report--marked-hecke-and-miller.org][quotient construction]] and the 
 There is an exact reduction of the full reference space to classical
 modular forms of level 4,418 and weights at most ten. The largest
 coefficient space needed has dimension 1,008. This identifies the
-inputs for the Miller computation. The weight-four basis is evaluated
-at both marked points. The other seven bases and the two prescribed
-residues remain open.
+inputs for the Miller computation. All eight bases are evaluated at both marked points.
+Their [[file:report--mixed-hecke-orbit.org::#signed-marked-bases][interpolation certificates]] precede the coupled restrictions
+and the computation of the two prescribed residues.
 
 Let \\(M=X_0(2\\cdot47^2)\\) and let \\(w=w_{47^2}\\). A cyclic
 isogeny chain of degree \\(47^2\\) specifies two distinct ordered
@@ -269,7 +269,7 @@ Fricke sign to the quotient by this specified form; this description
 is independent of a choice of slash-operator normalization.
 
 The following table specifies the eight numerator kernels. The
-[[file:report--mixed-hecke-orbit.org][marked evaluation report]] gives the cusp jets and the explicit first basis.
+[[file:report--mixed-hecke-orbit.org][marked evaluation report]] gives the cusp jets and all eight bases.
 
 | \\(u^at^by^c\\) | Sign | Weight | Cusp orders at zero, infinity | Dimension |
 |----------------+------+--------+-------------------------------+-----------|
@@ -365,8 +365,8 @@ sequence to each one-sided condition gives source dimensions 576 and
 720 (or 432). Their sums modulo the intersection give 984 and 696.
 One odd weight-six ambient basis and its cusp flags thus supply both
 weight-ten numerators. Their marked values require only multiplication
-by \(s,xs\) and the specified denominator. Explicit bases for these
-rows still have to be extracted from the spanning lists.
+by \(s,xs\) and the specified denominator. The [[file:report--mixed-hecke-orbit.org::#signed-marked-bases][two extracted bases]] have independent minors
+of determinants 89 and 3.
 
 ** Certifying the weight-eight row with existing Fourier data
 :PROPERTIES:
@@ -389,8 +389,8 @@ Fricke partner. The total vanishing degree is at least
 \(96\cdot42+2(283-42)=4514\). This is an injectivity certificate
 for relations between even products. The [[file:../../../ergodis-private/analysis/miller-grid/classical_product_span_hecke17.json][existing 63-input Fourier calculation]]
 uses 3,385 coefficients at the standard cusp. The mixed
-precision test specifies which of those data to replay when selecting
-the 564 basis elements. That selection remains open.
+precision test gives an explicit basis of 564 functions. Their values
+at both vertices recover the constant function.
 
 ** Elliptic compatibility and the lifted anchor
 :PROPERTIES:
@@ -415,9 +415,9 @@ element of \\(L(3F)\\) vanishing at the two reduced fibres over
 Conversely these conditions suffice after division. Riemann–Roch
 gives full rank \\(1,152+1,128+69=2,349\\) since the resulting divisor
 has degree 4,419. The private replay checks the local equations,
-Fricke counts and both dimension drops. Realizing the coefficient
-spaces on the marked points and the node divisors remains the input
-needed for the arithmetic at 349.
+Fricke counts and both dimension drops. The coefficient spaces have marked values at both vertices. The
+remaining inputs are the explicit elliptic residue and anchor matrices
+and the evaluations on the node divisors.
 
 * Weight-two evaluations on one fibre
 :PROPERTIES:
