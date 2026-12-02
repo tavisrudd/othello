@@ -636,3 +636,259 @@ cases. The only extension worth pursuing is Route 1.
 Route 1 first (best probability times payoff, feeds the prior papers,
 cheap first step), then Route 2, then Route 3, with Route 4 as a long
 shot.
+
+* Addendum: review of the follow-up results (commit 0886ecd7a)
+:PROPERTIES:
+:CUSTOM_ID: addendum-followup
+:ID: org:01a2391d-426c-71ca-9644-e8df8d7c39af
+:ADDED: [2026-12-02 Wed 16:35]
+:END:
+
+Reviewed: [[file:report--fable-research.org][the follow-up research report]] in full, the Singular generator
+=fable-conic.sing= with its certificate and manifest, and the added
+lines of the follow-up ledger and the cubic-threefold findings in that
+commit. Verdict scale as above. Nothing here was checked against the
+cited papers (Casalaina-Martin–Marquand–Zhang, Beauville,
+Clemens–Griffiths) or against the C1307 and C1310 inputs it imports.
+
+| Claim                                                            | Location in the research report | Verdict                                                      |
+|------------------------------------------------------------------+---------------------------------+--------------------------------------------------------------|
+| Pushforward between products of curves preserves the divisor ring | =#octets=, first two paragraphs | verified                                                     |
+| No split cover repairs the octet deficits 16, 8, 2               | =#octets=, third paragraph      | verified (corollary)                                         |
+| Each abelian subvariety class is a glued-source pushforward      | =#octets=, fifth paragraph      | verified                                                     |
+| Künneth projections stay in the span of abelian classes          | =#octets=, last paragraph       | plausible with gaps                                          |
+| Fano image is the even-theta-degree sublattice; cycle formula    | =#cycle=                        | verified given the two classical Fano identities             |
+| Six-axis split-cover quotient \((\mathbf Z/2)^6\), order two     | =#control=                      | verified given the C1310 lattice and its two indices         |
+| Sharpness-pencil degrees \((4,3,12,4,4)\)                        | =#degrees=                      | plausible with gaps; not replayable                          |
+| Sharpness-pencil quotient \(\mathbf Z/12\oplus(\mathbf Z/2)^2\)  | =#index=                        | verified conditional on the degrees and three stated inputs  |
+| Elimination certificate                                          | =#conic=, =fable-conic.sing=    | verified by replay                                           |
+| "No marked involution gives the residual-root cover"             | =#conic=                        | plausible with gaps in the geometric reduction               |
+| No coefficient-line shortcut for 176c2                           | =#routes=                       | verified (elementary)                                        |
+
+** The split-cover closure lemma
+:PROPERTIES:
+:CUSTOM_ID: addendum-closure
+:ID: org:01a2391d-426c-71ca-9644-e8dea9f9449a
+:ADDED: [2026-12-02 Wed 16:35]
+:END:
+
+The statement is true as written: any morphism, integral coefficients,
+curves of any genus, pushforward. I checked both steps.
+
+1. /Integration along one curve./ For \(q:C\times Z\to Z\), the three
+   integral Künneth components of a divisor class are each integral of
+   type \((1,1)\), hence divisor classes. In a product of divisors only
+   terms of \(C\)-degree two survive \(q_*\): one point factor, or two
+   mixed factors \(M_iM_j\). \(q_*(M_iM_j)\) is an integral \((1,1)\)
+   class on \(Z\), so a divisor. Point-times-mixed and triple-mixed
+   terms have \(C\)-degree three and vanish.
+2. /Graph./ \(\Gamma_f\subset X\times Y\) is the intersection of the
+   smooth divisors \(\{y_j=f_j(x)\}\), each cut by a different target
+   coordinate, so the intersection is transverse and
+   \([\Gamma_f]\in R(X\times Y)\). Then
+   \(f_*\alpha=\mathrm{pr}_{Y*}(\mathrm{pr}_X^*\alpha\cdot[\Gamma_f])\)
+   and step 1 applies one source curve at a time.
+
+I tried to break it and could not. The addition map and graphs of
+isogenies are covered by step 2. A curve \(C\to\prod E_i\) of higher
+genus gives a one-cycle class, and one-cycle blocks have at most two
+singleton slots, so they are divisor products anyway. The sharpest test
+is the quartet example of [[#quartet][the surface theorem]]: the map
+\((x,y)\mapsto(x+y,x-y,x,y)\) from \(E^2\) has degree four onto its
+image, so the pushforward of the unit is
+\(4(-16U+32V)=-64U+128V\), which lies in the divisor ring
+\(\langle32U,64V\rangle\), while the image class \(-16U+32V\) does not.
+This is consistent with the lemma, and it shows what the lemma really
+says: a split source only ever delivers the image class multiplied by
+the covering degree.
+
+Consequences worth stating explicitly in the report:
+
+- The integral closure *fails* for abelian sources in general: the
+  inclusion of a non-split abelian surface into a product of elliptic
+  curves pushes the unit outside the divisor ring. Rationally the
+  closure of the divisor-generated (Lefschetz) classes under
+  homomorphisms is Milne's theorem, which is in the literature cache
+  (=10.1215/S0012-7094-99-09620-5=, not reread here). The lemma is the
+  integral form for split varieties, and the examples show that
+  splitness cannot be dropped.
+- The surfaces, threefolds and fourfolds that C1311 uses are therefore
+  necessarily non-split abelian varieties whenever their projected
+  class is not a divisor product. Non-split abelian surfaces isogenous
+  to \(E^2\) do exist for non-CM \(E\) (adjoin \(u/p\) for a rank-two
+  \(u\) modulo \(p\); a splitting would have covolume of even
+  valuation), so there is no contradiction.
+- The lemma does *not* answer rStation Question 5.3 negatively. That
+  question allows glued abelian sources, and the fifth paragraph of
+  =#octets= shows every abelian subvariety class is such a pushforward
+  with coefficient one (\(Y\times B\to A\) by addition, cut by point
+  divisors on \(B\)). Combined with the main theorem this answers the
+  generation form of the question positively in codimension at most
+  three, subject to the gap below. What the lemma kills is only my
+  proposed test through split covers.
+
+Gap: the last paragraph of =#octets= asserts that applying the degree-zero
+and degree-two elliptic projectors to an abelian subvariety class gives
+integer combinations of classes of translated abelian subvarieties. The
+mechanism (cut by a coordinate fibre and insert a factor, or project and
+insert a point) is right, but multiplicities, non-reduced or
+disconnected fibres, and the case where the coordinate is constant on
+\(Y\) are not written out. This affects only the reformulation "every
+projected class is a sum of glued-source pushforwards", not
+algebraicity.
+
+Novelty: I know of no reference for the integral lemma; it is short
+enough to be folklore. I ran no search for it. It should be presented as
+a lemma with the Milne comparison, not as a headline.
+
+** The split-cover indices and the minimal class
+:PROPERTIES:
+:CUSTOM_ID: addendum-indices
+:ID: org:01a2391d-426c-71ca-9644-e8dd8c7718e0
+:ADDED: [2026-12-02 Wed 16:35]
+:END:
+
+There is no replay command for the index computations; they are hand
+proofs. I checked the arithmetic.
+
+/Lattice being spanned./ \(P\) is the span of pushforwards of one-cycle
+classes from all isogenies from products of elliptic curves onto \(J\).
+The reduction to "span of all elliptic images" is correct: Hodge classes
+in \(H_1(E_i)\otimes H_1(E_j)\) are homomorphisms, and a graph minus its
+coordinate terms is the cross term. The index is taken in the full
+saturated lattice \(H\) of integral Hodge one-cycle classes.
+
+/Six-axis control./ With \(Q=6I-\mathbf 1\mathbf 1^t\) one has
+\(\det Q=6^4\), the map \(T\mapsto QTQ\) on symmetric matrices has
+determinant \(6^{24}\), and with the divisor-form indices
+\(2^{18},3^{14}\) the source classes have index \(2^6 3^{10}\) in \(H\).
+The three-part is recovered by elliptic images through the heart and the
+two-part is not, because \(U^2+U+1\) has no eigenvector over
+\(\mathbf F_2\). \(Q^{-1}=(I+\mathbf 1\mathbf 1^t)/6\) confirms order two
+for the minimal class. The report states that =configuration.gp= was
+replayed for the two indices; I did not repeat that.
+
+/Sharpness pencil./ Given degrees \((4,3,12,4,4)\), \(P=\sum\mathbf Z d_ie_i\)
+and \(H/P\subset\bigoplus\mathbf Z/d_i\). The counting is right: the
+three-part is the diagonal \(\mathbf Z/3\) by primitivity of \([E_i]\);
+the two-part has order at most \(2\cdot2^3\) once all four coordinates
+share parity and no singleton occurs, and the vectors from
+\(2\cdot\mathrm{id}\), \(\sigma-1\), \(\tau-1\) halve to
+\((1,1,1,1),(0,0,1,1),(0,1,0,1)\), which are independent with no
+weight-one combination. The conditional inputs, none of which I
+verified, are: the degree computation in =#degrees= (a chain of
+polarization-type and kernel statements resting on the cited
+identification of the two eigen-subvarieties); the description of the
+gluing along full two-torsion groups; and the eigen-signs of the two
+involutions on the four elliptic quotients.
+
+/Index 48 against order 12./ The minimal class generates a cyclic
+subgroup of order 12, and the quotient of \(H/P\) by it is
+\((\mathbf Z/2)^2\), generated by the classes of the symmetric
+endomorphisms \(\sigma\) and \(\tau\). These are not mysterious: every
+class in \(H\) is algebraic as soon as the minimal class is (this is
+also Beckmann–de Gaay Fortman Theorem 1.1, (v) implies (iv)), and here
+directly because the Fano image has index two and the degree-three axis
+is odd. So the remaining order-four part is known algebraic; it simply
+is not carried by elliptic curves or by the minimal class.
+
+/Cycle formula./ Checked. In a symplectic basis
+\(x_i\theta^3/3!=\gamma-c_i\); with \([a(S)]=\theta^3/3!\) the projection
+formula gives \(a_*a^*D_c=d\gamma-c\); \(a^*\theta=2I\) gives
+\(a_*I=2\gamma\), consistent with \(\theta^4/3!=4\gamma\) and with
+\(I^2=5\). For odd \(d\) the stated combination equals \(\gamma\), with
+incidence coefficient one for \(d=3\) and two for \(d=5\). I did not
+verify \(D_{[E]}=r^*[0]\) beyond the split case, nor the two classical
+identities against their sources.
+
+Two remarks on significance, not grades:
+
+- The criterion "an algebraic curve of odd theta degree on \(J\) is
+  equivalent to algebraicity of the minimal class" is, as far as I
+  recall, already how Voisin produces her loci of universally
+  \(\mathrm{CH}_0\)-trivial cubics. The report disclaims priority; the
+  manuscript should cite it as known.
+- If the six-axis Jacobian contains an elliptic curve of theta degree
+  five, as =#cycle= asserts in one sentence, this gives a very short
+  second proof of the minimal-class theorem of the six-axis companion
+  paper. That sentence deserves a full proof and a positioning decision,
+  since it bears on how that paper's main theorem is presented.
+
+** The six-axis centre calculation
+:PROPERTIES:
+:CUSTOM_ID: addendum-conic
+:ID: org:01a2391d-426c-71ca-9644-e8dc25babd6d
+:ADDED: [2026-12-02 Wed 16:35]
+:END:
+
+| Check                                                    | Result                                             |
+|----------------------------------------------------------+----------------------------------------------------|
+| =sha256sum -c notes/C1311/fable-conic.sha256=            | both files OK                                      |
+| =Singular -q fable-conic.sing= vs JSON, degree order     | identical (Singular 4.4.1 via =nixpkgs#singular=)  |
+| Same with the two lexicographic substitutions            | identical                                          |
+
+The script's logic is sound. Proportionality of the polar conic and the
+determinant conic is imposed through the five minors against the
+reference point \((0,0,1)\), which is sufficient because the reference
+value \(-t^2\) (or \(-1\) at the infinite parameter) is nonzero on every
+smooth member. The three centre charts cover the plane. A nonvanishing
+eliminant excludes centres over that parameter. The infinite parameter
+is handled by finite length of the affine cone. The exceptional roots of
+\(7t^2+3t+9\) are singular members by the double-root argument, which I
+checked.
+
+Gaps, all in the translation from geometry to these equations:
+
+- I did not verify that \(g\) and \(Q\) are the fixed plane cubic and
+  determinant conic of the six-axis model; they are imported from C1307.
+- The step "the marked cover is the residual-root cover only if
+  \(Q_o\propto Q\)" and the treatment of degree-three line bundles other
+  than the plane polarization are argued in a few dense sentences in the
+  second paragraph of =#conic=. The computation itself covers projection
+  in the given plane embedding only, as the report says.
+- "All fifteen involutions are conjugate" is right for \(A_5\); the
+  argument needs each member, not just the pencil, to be invariant,
+  which holds for this pencil by construction.
+
+The conclusion is correctly scoped as excluding one construction. It
+says nothing about stable rationality of the six-axis members.
+
+** Open questions
+:PROPERTIES:
+:CUSTOM_ID: addendum-open
+:ID: org:01a2391d-426c-71ca-9644-e8dba76aa7ec
+:ADDED: [2026-12-02 Wed 16:35]
+:END:
+
+- Which glued abelian varieties isogenous to elliptic products have an
+  odd-degree curve? The two controls succeed for different reasons (an
+  odd axis exists), and the first-step test showed split covers alone
+  never suffice. The positive theorem of Route 1 is therefore a question
+  about odd-degree curves on glued lattices, not about split covers.
+- Is there a principally polarized variety isogenous to an elliptic
+  product on which every elliptic curve has even degree and the minimal
+  class is still algebraic, or not algebraic?
+- For arbitrary octets, which non-split fourfolds are needed? The lemma
+  shows the search space must consist of glued sources.
+
+** Recommended next actions
+:PROPERTIES:
+:CUSTOM_ID: addendum-next
+:ID: org:01a2391d-426c-71ca-9644-e8daff0b14bd
+:ADDED: [2026-12-02 Wed 16:35]
+:END:
+
+1. Write the degree computation \((4,3,12,4,4)\) as a checkable
+   calculation: period matrices or homology lattices of the five axes in
+   one exact script, with the polarization restricted to each. This is
+   the only unreplayable input to the index 48.
+2. Prove or retract the degree-five elliptic axis on the six-axis
+   Jacobian, and decide how the short proof of the minimal-class theorem
+   is positioned against the companion paper and against Voisin.
+3. State the closure lemma as a numbered lemma with the Milne
+   comparison and the quartet example as its sharpness, and write out
+   the projector paragraph with multiplicities.
+4. Redirect Route 1 to the odd-degree-curve question on glued lattices;
+   redirect the octet search to glued fourfolds only.
+5. Have the geometric reduction in the centre calculation read by
+   someone with the sharpness paper open.
