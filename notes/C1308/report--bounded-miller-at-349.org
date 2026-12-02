@@ -255,8 +255,9 @@ geometric connectedness; the upper bound uses \(H^1(2F)=0\).
 A basis of this module adapted to the pole filtration therefore
 needs generators only through \(3F\). Such a basis, its multiplication
 table and its evaluations at the marked points and divisor support
-would enable the outstanding additions. Neither the ambient basis nor
-the run of the two target chains is certified here.
+would enable the outstanding additions. The later [[file:report--mixed-hecke-orbit.org::#three-fibre-basis][three-fibre basis]]
+gives the full space with marked evaluations. The node evaluations
+and the two target chains remain open.
 
 *Mystery ledger.* The one dependence among the 67 trace sections is
 a global identity, certified by full-grid vanishing. The complete
@@ -264,8 +265,9 @@ cusp calculation gives an exact five-dimensional intersection of
 the trace span with \(H^0(3F)\), of dimension 4,560. Translated
 traces increase that particular subspace to eight. The later
 [[file:report--mixed-hecke-orbit.org][63-generator construction]] supplies the eight coefficient spaces
-on the genus-517 curve. Its [[file:report--modular-miller-sections.org::#row-restriction][signed cusp kernels]] are the current
-route to the terminal witnesses.
+on the genus-517 curve. After elliptic regularity their basis has
+4,560 functions. The next restrictions select the reference space
+of dimension 2,211.
 
 Run from this directory with SageMath 10.9. The first command
 regenerates the authenticated coefficient array if needed.

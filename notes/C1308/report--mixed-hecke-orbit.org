@@ -19,8 +19,9 @@ logarithmic weight two. Genus 517 and 96 cusps give
 For the two actual divisors, just *63 weight-two forms*, using
 individual Hecke indices through 17, generate everything the
 calculation needs. All eight coefficient bases have now been evaluated
-at both marked CM points. Twelve functions from the coefficient of 1
-already interpolate arbitrary values there inside \(L(3F)\).
+at both marked CM points. The 1,704 elliptic conditions now give a [[#three-fibre-basis][basis of \(L(3F)\)]] with both
+marked values. Twelve functions from the coefficient of 1 interpolate
+arbitrary values there.
 The two prescribed seventh-power residues remain open.
 [[#signed-marked-bases][Basis certificates and interpolation]]
 
@@ -447,6 +448,62 @@ arithmetic modulo 349. The private generator replays the cusp
 restrictions and verifies independent determinants and control values.
 [[file:fricke_seed_marked_basis_checks.json][Interpolation matrices]] · [[file:fricke_seed_marked_basis_checks.sha256][Checksums]] · [[file:../../../ergodis-private/analysis/miller-grid/signed_miller_bases.json][Full basis summary]] · [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][Recipe and native replay]]
 
+* The full 4,560-dimensional space through three infinity fibres
+:PROPERTIES:
+:CUSTOM_ID: three-fibre-basis
+:ID: org:01a2342b-68b4-735d-b14e-b8d71f52f8d7
+:ADDED: [2026-12-01 Tue 17:33]
+:END:
+
+On the untwisted curve \(Y/\mathbb F_{349}\) the native calculation
+gives a basis of \(L(3F)\) with values at both marked points.
+It starts with the 6,264 coefficients and imposes the 1,704 elliptic
+conditions using the [[file:report--modular-miller-sections.org][three principal-part equations]].
+
+| Source coefficient | Input | Pivot corrections | Free basis rows |
+|--------------------+-------+-------------------+-----------------|
+| 1                  |   588 |                 0 |             588 |
+| t                  |   852 |               552 |             300 |
+| u                  |   564 |                 0 |             564 |
+| ut                 |   852 |                 0 |             852 |
+| y                  |   984 |               576 |             408 |
+| ty                 |   696 |                 0 |             696 |
+| uy                 | 1,008 |               576 |             432 |
+| uty                |   720 |                 0 |             720 |
+| Total              | 6,264 |             1,704 |           4,560 |
+
+The common even weight-ten numerator space has dimension 1,404.
+Its multiples of \(e\) have dimension 852. The corresponding odd
+dimensions are 1,560 and 984. Nonzero cusp minors with determinants
+270 and 265 select coordinates on these two ambient spaces. In these
+coordinates an elliptic residue is the class of the numerator modulo
+the multiples of \(e\). Every free row is corrected by the unique
+combination of pivot rows that cancels its three branch residues.
+The replay checks the cancellation on every row. It also checks that
+the constant coefficients of \(t,ut\) have zero principal part and
+that the two constructions of \(F_{00}/e\) give the same principal part.
+
+Multiplication by the dyadic monomials before pivot correction gives
+the marked values of the functions on \(Y\). The twelve interpolants
+above still split that evaluation. To reach the space used in the
+Miller chains, one must now impose vanishing at the two reduced fibres
+of \(t=1,-1\) and the 69 lifted jets at \(O\). Those 2,349 conditions
+select \(H^0(H')\), of dimension 2,211, after division by \(t^2-1\).
+The two reduced fibres can now be tested by four first- and
+second-order divisibilities by the same abscissa. Their target
+dimensions are 576, 576, 576 and 552. The corresponding numerical
+kernel and the 69 anchor jets remain to be computed. The two target
+residues also require the supersingular-node evaluations and Miller
+chains.
+
+From the private =analysis/miller-grid= directory, run
+=sage -python three_fibre_basis.py --binary "$worker" --check= using
+the same Ergodis worker as for the signed bases. The integer
+interpolation check above covers the first twelve marked functions.
+The identification of the numerical kernel with \(L(3F)\) uses the
+geometric branch calculation and Riemann–Roch.
+[[file:../../../ergodis-private/analysis/miller-grid/three_fibre_basis.json][Dimensions and pivots]] · [[file:../../../ergodis-private/analysis/miller-grid/three_fibre_basis.recipe.zlib][Basis recipe and values]] · [[file:../../../ergodis-private/analysis/miller-grid/HECKE-SHA256SUMS][Checksums]]
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a233a4-d2d2-72a9-8d47-912a16af1c2c
@@ -463,15 +520,17 @@ restrictions and verifies independent determinants and control values.
   the level-94 differential above account for the entire defect at
   depth six. The separate 23/40 sign split follows from line exchange.
 - *Can the coefficient spaces separate the two markings?* All eight
-  do. Twelve explicit functions still separate them after the 1,704
-  elliptic conditions on the coefficient sum. Constructing the full
-  4,560-dimensional kernel requires evaluating the residue maps at
-  \(x=1\). The lifted anchor and the prescribed node divisors come next.
+  do. The joint marked kernel in \(L(3F)\) has dimension 4,548.
+- *How do the 1,704 elliptic constraints couple the eight bases?*
+  The coefficient of \(t\) controls one even principal part, and
+  \(y,uy\) control the two odd parts. Divisibility by the midpoint
+  abscissa tests all three on the available jets. The 4,560 basis
+  functions surviving these constraints now have both marked values.
 - *What does the test at 349 establish?* The control function has
   order-seven symbol at the actual marked edge. The two functions
-  with the prescribed Hecke divisors still require elliptic-fibre
-  compatibility, the lifted anchor, node evaluations and the Miller
-  chains. Their symbols, the separate localization at seven and the
+  with the prescribed Hecke divisors still require the two reduced
+  fibre restrictions, the lifted anchor, node evaluations and the
+  Miller chains. Their symbols, the separate localization at seven and the
   conductor-20 marked lift remain open. The [[file:report--fixed-tate-witness.org][two-place criterion]]
   identifies which witnesses certify which ideal. The bound on the
   reflected ray space and the conjectural symmetric-fifth rank four

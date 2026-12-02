@@ -17,7 +17,7 @@ by divisor arithmetic. The two marked residues at 349 are still open. The classi
 below shows that 612 evaluable weight-two forms on a genus-517 curve
 would supply this calculation. The single-fibre test gives 31 such forms. Four require both marked
 47-lines. Their [[file:report--mixed-hecke-orbit.org][Hecke translates and products]] now supply every required
-higher weight directly. Just 63 inputs with Hecke indices through 17 suffice for all eight target spaces. All eight bases now have marked-point values. Their coupled restrictions and node values remain to be computed.
+higher weight directly. Just 63 inputs with Hecke indices through 17 suffice for all eight target spaces. All eight bases now have marked-point values. Their elliptic kernel is explicit. The lifted anchor and node values remain to be computed.
 
 Write \(Y\) for the smooth untwisted descent over \(k=\mathbb F_{349}\),
 \(C\) for its reduced divisor of 72 cusps, \(F=t^*(\infty)\), and \(O\)
@@ -205,8 +205,8 @@ There is an exact reduction of the full reference space to classical
 modular forms of level 4,418 and weights at most ten. The largest
 coefficient space needed has dimension 1,008. This identifies the
 inputs for the Miller computation. All eight bases are evaluated at both marked points.
-Their [[file:report--mixed-hecke-orbit.org::#signed-marked-bases][interpolation certificates]] precede the coupled restrictions
-and the computation of the two prescribed residues.
+Their [[file:report--mixed-hecke-orbit.org::#signed-marked-bases][interpolation certificates]] also extend to the 4,560-dimensional elliptic kernel.
+The two prescribed residues remain open.
 
 Let \\(M=X_0(2\\cdot47^2)\\) and let \\(w=w_{47^2}\\). A cyclic
 isogeny chain of degree \\(47^2\\) specifies two distinct ordered
@@ -409,14 +409,97 @@ two local matrix ranks give a possible codimension of
 \\(L(3F)\\), so its known dimension 4,560 also verifies that these
 ranks are achieved globally in the 6,264-dimensional direct sum.
 
+The elliptic equations admit a calculation entirely at the cusps. Write
+\(n_i\) for the signed numerator in the table. Clear every possible
+elliptic pole with the common denominator \(D=s(xs)e\), where \(e\) is
+the midpoint two-torsion abscissa. The six common numerators are
+\[
+ (T,T',A,B,C,D')=((xs)n_t,sn_{ut},n_y,n_{ty},sn_{uy},sn_{uty}).
+\]
+The coefficients of 1 and \(u\) are already regular at the elliptic
+fibre. Use the following two quotient spaces.
+\[
+ Q_+=S_5^+(24,24)/e S_4^+(24,24),\qquad
+ Q_-=S_5^-(12,30)/e S_4^-(12,30).
+\]
+Since \(e\) is Fricke invariant, has simple zeros exactly on \(E\)
+and is a unit at both cusp fibres, the kernel of restriction to \(E\)
+is exactly the indicated multiple of \(e\). The signed dimension
+formula gives \(1404-852=552\) and \(1560-984=576\). The quotient
+therefore records the entire even or odd principal part.
+
+The three equations are
+\[
+        T-T'=0\ \,\text{in }Q_+,\qquad
+        A+C=0,\quad A-B-C+D'=0\ \,\text{in }Q_- .
+\]
+Indeed, over a geometric point of \(E\) write \(x=1+\lambda^2\)
+in a local parameter after rescaling by a unit. For \(u=1\) at the
+point, \(t\) has a simple zero and \(y\) is a unit. For \(u=-1\)
+the two values of \(t\) are 1 and −1. On the former branch \(y\) has
+a simple zero, and on the latter its two unit values are opposite.
+Substitution in the monomials gives precisely the displayed equations.
+All branches lie over the same point of \(E\). The quotient signs
+also account for the vanishing of the even principal part at the
+24 fixed points.
+
+This explains why only three coefficient blocks need pivot rows.
+The \(t\) restriction has kernel of dimension 300 after division by
+\(e\). Similarly the \(y\) and \(uy\) restrictions have kernels
+of dimensions 408 and 432. The remaining line bundles have quotient
+degrees 552, 660 and 684, all above \(2\cdot253-2\). Thus their
+images have dimensions \(852-300=552\), \(984-408=576\) and
+\(1008-432=576\), exhausting their respective quotients. The two
+odd pivot columns have branch coordinates \((1,1)\) and \((1,-1)\),
+which are independent in characteristic 349. Both regular numerator
+subspaces and the three projected equations can be computed from
+the existing signed cusp and Fourier expansions.
+[[file:report--mixed-hecke-orbit.org::#three-fibre-basis][Kernel construction and independent controls]]
+
+The next two reduced-fibre restrictions also have a cusp-only test.
+For a section already regular, vanishing downstairs at \(t=\pm1\)
+is equivalent to vanishing on every lift. Since the common denominator
+vanishes simply upstairs, its total numerator must vanish modulo
+\(e^2\). At both branches \(u=-1+O(e^2)\) and \(t=\pm1+O(e^2)\).
+At the positive branch the two values of \(y\) vanish simply with
+opposite leading coefficients. At the negative branch they equal
+\(\pm\sqrt2+O(e^2)\). Taking sums and differences on both branches,
+with \(n_1,n_u\) the original even numerators, gives the four divisibility conditions
+\[
+\begin{aligned}
+ (xs)n_1-n_u &\equiv 0 \pmod e, &
+ T-T' &\equiv 0 \pmod {e^2},\\
+ A+B-C-D' &\equiv 0 \pmod e, &
+ A-B-C+D' &\equiv 0 \pmod {e^2}.
+\end{aligned}
+\]
+Here \(N_1-N_u=e((xs)n_1-n_u)\) in the common denominator.
+Divisibility can be tested in the same signed expansions by using
+the matching lower-weight subspace. On the previously computed
+kernel the first-order parts of the two square conditions already
+vanish. The four new target dimensions, in display order, are
+576, 576, 576 and 552. For example the even square condition uses
+\(S_4^+(24,24)/e S_3^+(24,24)\), of dimension \(852-276\);
+the odd square uses \(S_4^-(12,30)/e S_3^-(12,30)\), of dimension
+\(984-432\). The first target uses cusp orders \((24,12)\)
+and has dimension \(1140-564\). The sum 2,280 equals the number
+of geometric points in the two reduced fibres. Riemann–Roch
+gives the same codimension because the remaining divisor has degree
+4,488 on a curve of genus 2,209. Constructing this numerical kernel
+and then imposing the 69 jets at the single cusp is the next computation.
+The [[file:../../../ergodis-private/analysis/miller-grid/classical-tower.json][local jet check]] compares the four tests against direct branch
+substitution. Together with regularity the ranks are seven at an
+ordinary pair and five at a fixed point, giving the additional
+codimension \(552(7-3)+24(5-2)=2280\).
+
 Finally, multiplying a section of \\(H'\\) by \\(t^2-1\\) gives an
 element of \\(L(3F)\\) vanishing at the two reduced fibres over
 \\(t=1,-1\\), with 69 further jets at \\(O\\) in its \\(3F\\) frame.
 Conversely these conditions suffice after division. Riemann–Roch
 gives full rank \\(1,152+1,128+69=2,349\\) since the resulting divisor
 has degree 4,419. The private replay checks the local equations,
-Fricke counts and both dimension drops. The coefficient spaces have marked values at both vertices. The
-remaining inputs are the explicit elliptic residue and anchor matrices
+Fricke counts and both dimension drops. The elliptic kernel now has an explicit basis and marked values.
+The remaining inputs include the reduced-fibre and anchor matrices
 and the evaluations on the node divisors.
 
 * Weight-two evaluations on one fibre

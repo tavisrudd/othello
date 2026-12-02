@@ -515,8 +515,13 @@ do this inside \(L(3F)\), leaving a marked kernel of dimension 4,548.
 An explicit control function has an order-seven residue on the edge.
 [[file:../C1308/report--mixed-hecke-orbit.org::#signed-marked-bases][Bases, interpolation and independent checks]]
 
-The two prescribed functions still require the explicit elliptic-fibre
-and anchor restrictions and evaluations on their node divisors. A point strict at
+The 1,704 elliptic conditions have also been imposed. Their kernel
+has an explicit basis of 4,560 functions with both marked values.
+The two reduced fibres and the 69 anchor jets select the next
+space of dimension 2,211. The node evaluations and Miller chains
+remain open. [[file:../C1308/report--mixed-hecke-orbit.org::#three-fibre-basis][Elliptic kernel and next restrictions]]
+
+A point strict at
 seven and nonzero at 349 would detect the original ideal. To reach
 the conductor-20 mirror witness one must also supply the marked lift.
 
