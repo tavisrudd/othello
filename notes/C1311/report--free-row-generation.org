@@ -1,0 +1,348 @@
+#+title: Integral Hodge classes in codimension three on products of complex elliptic curves
+#+date: 2026-12-02
+
+* The theorem
+:PROPERTIES:
+:CUSTOM_ID: theorem
+:ID: org:01a23891-e39c-755f-8a6f-0a3dea2a6d8d
+:ADDED: [2026-12-02 Wed 14:03]
+:END:
+
+Every integral Hodge class of codimension three, or of dimension three,
+on a product of complex elliptic curves is algebraic. The integral
+Hodge conjecture holds in every degree on a product of at most seven
+such curves. More generally it holds in every degree when no non-CM
+isogeny class occurs more than seven times, with arbitrary CM
+multiplicities. These statements concern products with their actual
+integral cohomology lattices.
+
+The new case uses one copy of \(H^1\) from each of six mutually
+isogenous non-CM factors. For any five distinct rational test directions,
+the [[file:report--resonant-sextets.org::#plane][free-row plane]] supplies the entire rank-three kernel obtained by
+evaluating those five inputs. A finite list of these integral kernels
+generates the rank-five Hodge lattice for *every* choice of the six
+elliptic lattices. Three test directions per slot suffice simultaneously
+at every prime. The depth bounds from the previous work still compute
+which particular classes attain optimal weight, but the construction
+here eliminates all exceptional sextets for algebraicity.
+
+* The integral realization of a kernel
+:PROPERTIES:
+:CUSTOM_ID: realization
+:ID: org:01a23891-e39c-755f-8a6f-0a3cb09bacf0
+:ADDED: [2026-12-02 Wed 14:03]
+:END:
+
+Write \(A=\prod_{i=1}^6 E_i\) and use isogenies to identify the six
+rational elliptic cohomology spaces with one rational two-space \(V\).
+Let \(L_i=H^1(E_i,\mathbf Z)\). The multilinear Hodge lattice \(H\) is
+the intersection of its rational Hodge subspace with \(\bigotimes_i L_i\).
+It is saturated, since it is the intersection with a rational subspace.
+The diagonal non-CM Hodge group is \(\mathrm{SL}_2\). The space of
+invariant six-tensors has dimension five by the bracket basis
+(or the third Catalan number). Rational rescalings or changes of
+marking preserve this description while the integral lattices stay fixed.
+
+Use the cup-product pairing on each elliptic curve to identify
+\(H\) with a lattice of integral multilinear forms on the *test*
+cohomology lattices. This identification is unimodular on each actual
+factor. In an oriented integral basis, the functional with coefficients
+\((a,b)\) on a cohomology column is pairing against \((-b,a)\), using
+\(\langle h,w\rangle=h_1w_2-h_2w_1\). Product integration adds at most
+one common exterior sign. In a shared rational marking the determinant
+pairings may acquire a rational scalar for each factor. Their product
+changes all values by the same scalar and hence preserves the
+projective tensor lines. Tests, pairings and reductions below always
+use the actual integral lattices.
+
+Take five pairwise distinct rational directions \(x_j\) in the common
+test space, leaving input \(i\) free. The two evaluations of \(H\) at a
+basis in slot \(i\) cut out a saturated lattice \(W\) inside \(H\).
+They are independent over \(\mathbf Q\): pair slot \(i\) with either
+of two different fixed slots in a bracket matching. The other four
+distinct fixed directions give nonzero bracket factors, and the two
+resulting forms on slot \(i\) are independent. Thus \(W\) has rank three.
+
+Set \(v_j=(x_{j,1}^2,x_{j,1}x_{j,2},x_{j,2}^2)\) for the five fixed
+multiplicity rows. Let the remaining row \(r\) range over \(\mathbf Q^3\).
+The multilinear determinant with six rows \(v_j\otimes w_j\) and
+\(r\otimes w_i\) represents a rational invariant. It is linear in \(r\).
+When the five fixed inputs take their marked values, their rows span
+at most four dimensions by the cubic Veronese parametrization. The
+determinant vanishes for all \(w_i\). Its balanced-word coordinates
+include \(\pm\det(r,v_j,v_k)\det(v_l,v_m,v_n)\) for each complementary
+pair and triple of the five indices. Every triple determinant is
+nonzero. The intersection of the three pair spans from any independent
+triple is zero, proving injectivity in \(r\). This identifies the full
+rational kernel \(W_{\mathbf Q}\) with the free row space.
+
+Here is the normalization required for integral cycles. Each rational
+multiplicity plane defines, after clearing denominators and composing
+with isogenies, a connected abelian threefold \(Y\subset A\).
+Multilinear test integrals of \([Y]\) are transversal determinants
+of the pullback map on \(H^1\), divided by the covolume of its image
+in the chosen rational marking. Indeed restriction to the connected
+subtorus is surjective on integral \(H^1\): its integral homology is
+primitive in that of \(A\). Thus the full column lattice of the six
+pairs gives the correct denominator. Signs from Poincaré duality
+interchange the two test columns when expressing the cohomology
+coefficients. The integral Chow–Künneth projector in each elliptic
+slot is \(\Delta-E_i\times[0]-[0]\times E_i\). Their product extracts
+precisely the multilinear component, as an integral cycle class.
+
+The [[file:report--grassmannian-normalization.org::#balancing][row-balancing lemma]] makes this *projected* class primitive on
+the fixed target. For clarity, at a prime \(p\) choose an invertible
+transversal \(B\) of minimum determinant valuation. In its basis the
+chosen columns are the identity and the partners form a matrix \(M\).
+All principal minors of \(M\) are integral, as each compares another
+transversal to \(B\). Give the edge \(j\to k\) cost \(v_p(M_{kj})\).
+A negative minimum mean cycle is impossible. Subtract its mean and
+choose a shortest cycle of that minimum mean. Shortest-path potentials
+then make all edges nonnegative and the chosen cycle tight. A tight
+chord would close a shorter tight cycle. Thus on the selected vertices
+the cycle is the unique permutation of minimum weight, forcing a
+negative-valuation principal determinant. Integer potentials for the
+original costs now scale each pair of columns by a common power of
+\(p\), making all partner columns integral in the new transversal
+basis. That transversal generates the full column lattice, so its
+projected coordinate is a unit. Paired column scaling is just
+rescaling the corresponding rational multiplicity row. All transversal
+numerators change by a common factor, preserving the projective line.
+Only primes dividing the initial projected content or the chosen
+denominators need attention. Rational products of the local scalings
+work simultaneously, since the other prime powers are units locally.
+It follows that either sign of every primitive generator of a rational
+line in \(W\) is an integral algebraic class. No primitivity assertion
+about the full fundamental class alone would give this conclusion.
+
+* Three test directions per slot separate every residue
+:PROPERTIES:
+:CUSTOM_ID: separation
+:ID: org:01a23891-e39c-755f-8a6f-0a3b0f24103c
+:ADDED: [2026-12-02 Wed 14:03]
+:END:
+
+The following linear argument applies to any rank-five saturated
+lattice of multilinear forms in six rank-two integral slots.
+In each test lattice choose a unimodular basis \(u_j,v_j\) and take
+the triple \(u_j,v_j,u_j+v_j\). The bases can be chosen so all 18
+rational directions are distinct in the common marking. In a basis
+\(e,f\), the pairs \(e+nf,e+(n+1)f\) are unimodular and their three
+directions avoid any given finite set for all but finitely many
+integers \(n\). Each triple remains projectively distinct modulo
+every prime. No common residue marking across factors is needed.
+
+Form \(W\) for each choice of a free slot among the first five and
+each triple choice in the other five. We claim that the sum of these
+\(5\cdot3^5\) lattices equals \(H\). Choose a prime \(p\) and any
+nonzero \(\ell\in(H/pH)^*\). Project the evaluation map for six test
+vectors to
+\[
+       V_p=(H/pH)^*/\langle\ell\rangle,\qquad \dim V_p=4.
+\]
+Pure evaluations span this quotient: saturation embeds \(H/pH\) in
+the ambient tensor, and the pure dual tensors span its dual.
+
+Suppose that in all the prescribed fibers the two projected
+evaluations in the free slot are dependent. Fixing a free slot,
+each two-row minor is a binary homogeneous quadratic separately in
+each of the five fixed test vectors. Its values on the product of
+the five triples determine it. For one binary quadratic the
+coefficients of \(X^2,Y^2,XY\) are recovered from its values at
+\((1,0),(0,1),(1,1)\) by one subtraction; iteration handles the
+product. In particular this interpolation holds at two. Therefore
+the minors vanish identically in every tested slot.
+
+Over the algebraic closure pass to an affine chart in all six
+variables. Choose a nonzero projected coordinate polynomial as
+denominator. Since coordinates are linear in each variable, the
+vanishing minors imply that every coordinate ratio is independent
+of each of the first five variables as a rational function. This
+is the identity for proportional linear polynomials, valid also
+in positive characteristic. Their ratios depend at most on the
+sixth variable. To bound the span, specialize the first five variables
+at a point where the denominator remains nonzero as a polynomial
+in the sixth. The entire rational image then lies on the projective
+line (possibly a point) swept by the last linear pencil. Any linear
+equation for that line vanishes identically before specialization by
+the ratio identities, hence on every pure evaluation. This contradicts
+the four-dimensional span. It would also suffice to use all six
+free slots, in which case all ratios would be constant.
+
+Consequently a tested fiber supplies two rows independent after
+projection modulo \(\ell\). The unprojected rows together with
+\(\ell\) are independent. The map defined by the two integral rows
+has rank two modulo \(p\), so its Smith factors are units at \(p\).
+Its integral kernel reduces onto the kernel of the two reduced
+rows. This kernel contains a vector on which \(\ell\) is nonzero.
+Hence the sum of the listed integral kernels is detected by every
+nonzero \(\ell\): its reduction is all of \(H/pH\).
+The sum is a subgroup of a finite-rank free abelian group. Its
+quotient in \(H\) has zero reduction at every prime, hence is zero.
+A basis of each saturated rank-three kernel consists of vectors
+primitive in \(H\) and in the ambient tensor. The geometric
+realization above therefore gives a single finite generating list of
+at most \(3\cdot5\cdot3^5=3645\) projected threefold classes for the
+integral lattice. This upper bound needs no factorization of an
+isogeny degree.
+
+* Other isogeny types and all integral Künneth blocks
+:PROPERTIES:
+:CUSTOM_ID: products
+:ID: org:01a23891-e39c-755f-8a6f-0a3a11063ca2
+:ADDED: [2026-12-02 Wed 14:03]
+:END:
+
+A block of degree \(2r\) on a product of \(n\) elliptic curves has
+at most \(2\min(r,n-r)\) singleton \(H^1\) slots. Each other slot
+contributes the unit or a point class. For distinct elliptic isogeny
+classes the rational Hodge group is the product of the separate
+groups, acting diagonally on repeated copies. This is
+[[https://doi.org/10.2996/kmj/1138847263][Imai, On the Hodge groups of some abelian varieties, pp. 367–370]].
+The integral invariants factor as well: intersect each invariant
+subspace with its integral tensor lattice, extend a basis of that
+saturated intersection to an integral basis, and tensor the bases.
+Every surviving class carries an even number of singletons in each
+isogeny class, as \(-1\) acts in each Hodge group.
+
+For a non-CM class with two or four singletons use divisors and the
+[[file:report--quartet-surface-transfer.org::#global][four-factor surface theorem]]. Six singletons are treated above.
+For a CM isogeny class the [[file:report--integral-hodge-matchings.org::#cm][two-tensor basis]] gives integral divisor
+generation in all degrees, including unequal local conductors. Its
+inputs are the actual rank-two lattices of an elliptic product, which
+already split as a direct sum of slots. External products of these
+cycles represent the factorized classes. This proves the claims at
+the start, including all powers in codimension and dimension three.
+The argument concerns algebraicity over \(\mathbf C\); descending the
+cycles to a prescribed arithmetic ground field is a separate question.
+
+* Exact examples on the fixed products
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a23891-e39b-727d-80c7-f11809d97ca9
+:ADDED: [2026-12-02 Wed 14:03]
+:END:
+
+Keeping just the six original free-row planes can miss the old
+optimal-weight test. At two take the affine slopes
+\((181,16,10,0,172,14)\) and respective depths \((0,6,1,4,1,0)\).
+The full weighted jet matrix has largest binary Smith exponent five.
+Restricting to each of the six integral kernels of the original value
+and one original first derivative gives four in every case. The
+separation proof instead takes probes in each actual integral test
+lattice and generates \(H\) directly.
+
+| Product | Index after lower products | After adding the ten old hyperplane kernels | New projected cycles used | Final integral index |
+|---------+----------------------------+--------------------------------------------+---------------------------+---------------------|
+| Binary skew depths \((3,3,6,6,7,7)\) | 8 | 2 | 15 | 1 |
+| Binary fixed-mark miss above | 1 | 1 | 21 | 1 |
+| Ternary paired rays of contact one, depths \((2,3,4,5,6,7)\) | 3 | 3 | 18 | 1 |
+
+The last column uses only the displayed new cycles. The checker starts
+with the saturated multilinear lattice, selects fiber kernels increasing
+their integral span, solves the rational free-row determinant system
+for each kernel basis vector, balances its rows at all bad primes, and
+recomputes the full connected-image index and its 64 projected word
+minors. It verifies each resulting column equals the target up to sign,
+and checks that their integral Hermite form is the identity. Thus these
+are certificates of actual integral classes. Native Ergodis independently
+checks the binary ranks of the three generated lattices and the three
+lower-product controls. The proof for other products uses the separation
+argument, independently of these examples.
+
+The [[file:free-row-generation.gp][generator]], [[file:free-row-generation.json][certificate]] and [[file:free-row-generation.sha256][digest manifest]] use PARI/GP 2.17.3,
+native Ergodis and jq. Sizes are 5,040 bytes (generator), 771 (JSON),
+6,362 and 5,682 (shared generators, in manifest order). Replay from
+the Othello root:
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/free-row-generation
+gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_FREE_ROW_RANKS=1 gp -fq -s 256M "$base.gp" | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    actual=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$actual" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 6
+)
+#+end_src
+
+* The next geometric test in eight slots
+:PROPERTIES:
+:CUSTOM_ID: eight
+:ID: org:01a23891-e39b-727d-80c7-f117d545077e
+:ADDED: [2026-12-02 Wed 14:03]
+:END:
+
+For eight non-CM slots the invariant space has dimension fourteen.
+Freeze six distinct test directions and allow two test inputs to vary.
+Their four evaluation rows have rank four: multiply the earlier
+[[file:report--four-deep-sextets.org][rank-four restriction]] on six slots by a bracket on two remaining
+distinct fixed directions. The contraction kernel has dimension ten.
+
+Take the six fixed multiplicity rows on the cubic Veronese curve,
+\(v_j=\nu_3(x_j)\), and two unrestricted multiplicity rows \(r,s\) in
+four dimensions. The multilinear determinant vanishes with six inputs
+fixed since six unperturbed rows lie in a five-dimensional quartic
+Veronese space. The bilinear construction spans the full ten-dimensional
+kernel over \(\mathbf Q\):
+
+- Balanced words placing both free rows on the same side give all six
+  alternating forms on \(r,s\). Their coefficients are determinants
+  \(\det(r,s,v_i,v_j)\) times nonzero four-point Vandermondes. Four
+  fixed independent Veronese rows suffice for their pair wedges to span.
+- On the diagonal \(r=s=z\), the opposite-side words give quadrics
+  \(P_I(z)P_{I^c}(z)\). Here \(P_I\) is the cubic binary form with
+  roots the three indexed fixed marks, viewed as a linear form on
+  the coordinates of \(z\). Normalize using the products of their
+  linear factors. All these quadrics restrict to the same nonzero
+  sextic on the cubic Veronese.
+- Their differences include the three quadrics of the twisted cubic.
+  Reserve two distinct linear factors \(c,d\). For the other four
+  factors take each partition into quadratic products \(A,B\).
+  The difference \(P_{Ac}(z)P_{Bd}(z)-P_{Ad}(z)P_{Bc}(z)\) evaluates
+  the wedge of \(A,B\) under the two-by-three matrix for the pairing
+  \((q,l)\mapsto z(ql)\), up to the nonzero determinant of \(c,d\).
+  In monomial coordinates the matrix has rows \((z_0,z_1,z_2)\) and
+  \((z_1,z_2,z_3)\), with three independent minors. For four distinct
+  linear factors normalize to \(X,Y,X+Y,X+tY\). The three wedges in
+  the quadratic monomial basis have rows \((-1,0,t),(1,t,t),(1,1,t)\),
+  with determinant \(\pm2t(t-1)\ne0\). Hence the diagonal contributes
+  at least four dimensions. Together with the six independent forms
+  vanishing on the diagonal this attains ten.
+
+The calculation is rational. The parameter space for the two free rows
+is \(\mathbf P^3\times\mathbf P^3\), of dimension six, inside a target
+\(\mathbf P^9\). Individual fourfolds cannot realize every rational line
+in that kernel. Determine whether their primitive projected classes
+*integrally span* it in the actual slot lattices, starting at two.
+One must also show that enough two-slot kernels separate the full
+lattice at the residue prime. The sextet proof does not supply either
+integral assertion. The certificate checks the rational rank on one
+explicit octet using the 70 complementary word rows.
+
+* Mystery ledger and review
+:PROPERTIES:
+:CUSTOM_ID: review
+:ID: org:01a23891-e39b-727d-80c7-f116135e7b34
+:ADDED: [2026-12-02 Wed 14:03]
+:END:
+
+| Question | Disposition |
+|----------+-------------|
+| Can all six distinguished planes miss an optimal weight? | Yes. The displayed binary fixture misses by one on every original plane. |
+| Can any residual six-slot class escape all projective-plane generators? | Settled negatively. A quadratic in one projective input is determined by three test values even in characteristic two. Applying this in five inputs separates every residual hyperplane. |
+| Does a primitive threefold class necessarily have primitive multilinear projection? | Its projection can have content. Paired row rescalings put a unit transversal in the projected class on the fixed product. |
+| What is special about six? | The kernel has dimension three and the unrestricted multiplicity row gives a linear isomorphism. In eight slots the two-free-row kernel has rational dimension ten, with integral generation open. |
+
+A fresh internal referee read of the argument found no counterexample
+and requested explicit Poincaré-dual conventions, the integral image
+normalization, and the Künneth scope. These are included above.
+The referee reviewed the supplied proof outline. It did not replay the
+code or independently check the entire earlier quartet and CM results.
+External review and a comparison for priority remain open.

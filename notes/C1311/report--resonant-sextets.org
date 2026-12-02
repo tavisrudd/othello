@@ -8,7 +8,9 @@ factors. *If \(q_3\ge60T\), the entire six-slot integral Hodge lattice is
 algebraic locally.* The threshold also covers unequal depths with
 \(q_3=q_1+q_2\). Every remaining profile reduces by integral isogeny
 transport to one with maximum depth below \(62T\). The reduction gives a
-finite problem for each fixed set of rays. Its bound grows with \(T\).
+finite problem for each fixed set of rays. Its bound grows with \(T\). The subsequent
+[[file:report--free-row-generation.org][integral generation theorem]] settles algebraicity for all remaining
+profiles by varying the five test directions.
 
 The geometric reason is that five points determine a conic. Fix their
 five Veronese rows and allow the sixth row to move anywhere in the

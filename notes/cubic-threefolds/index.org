@@ -17,19 +17,17 @@ In the arithmetic work, two Fano cycles on 176c2 give a
 two, with a conditional argument for two.
 
 Integral Hodge classes on elliptic products are the first geometric
-research priority. The [[file:../C1311/report--quartet-surface-transfer.org][surface theorem]] settles codimension two on
-arbitrary products. In codimension three the [[file:../C1311/report--grassmannian-normalization.org::#hyperplanes][Grassmannian calculation]]
-reduces the outstanding six-factor block to one cyclic obstruction. The
-[[file:../C1311/report--six-slot-depth-and-powers.org::#powers][common cyclic-degree theorem]] proves algebraicity in codimension three
-on all powers of products of same-degree cyclic quotients. The
-[[file:../C1311/report--resonant-sextets.org][projective plane of threefold classes]] reduces the local six-factor
-problem on fixed rays to bounded depths and gives density one in
-every codimension for six or seven cyclic prime-power quotients.
+research priority. The [[file:../C1311/report--free-row-generation.org][threefold generation theorem]] proves integral
+algebraicity in codimension and dimension three on every product of
+complex elliptic curves, and in every degree through seven factors.
+Five fixed Veronese rows give projective planes of threefold classes.
+Three test directions in each integral slot suffice to generate the
+six-slot lattice at all primes. The [[file:../C1311/report--quartet-surface-transfer.org][surface theorem]] covers four slots.
 [[file:../C1311/report--veronese-hodge-classes.org][Abelian subvarieties]] also furnish indecomposable classes in unbounded
 codimension. For the cubic application see the [[file:../C1311/report--integral-hodge-matchings.org][all-powers theorem]].
 The [[file:../C1311/report--chat-bridges-and-leads.org][C1311 research map]] connects the signed Clebsch cubic, the
-[[file:../C1311/report--distinct-branch-catalan-basis.org][distinct-branch integral basis]] and conformal blocks. The first open
-gluing test uses two branching vertices.
+[[file:../C1311/report--distinct-branch-catalan-basis.org][distinct-branch integral basis]] and conformal blocks. The first open single-isogeny block has eight
+non-CM slots and a ten-dimensional two-input contraction kernel.
 
 The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
 Its two marked residues at 349 and the local test at seven remain open.

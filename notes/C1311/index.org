@@ -44,11 +44,13 @@ The [[file:report--integral-hodge-matchings.org][higher-codimension calculation]
 on the non-CM fivefold is zero. The proof extends to every power and
 identifies the exact tree criterion for locally split non-CM slots. Each
 arithmetic or motivic application below has its own mathematical test.
-The [[file:report--quartet-surface-transfer.org][surface theorem]] now settles codimension two on arbitrary products
-of complex elliptic curves. The [[file:report--veronese-hodge-classes.org][higher-dimensional theorem]] constructs
-indecomposable algebraic classes and identifies their leading terms with
-sections of a Cox ring. The [[file:report--grassmannian-normalization.org::#hyperplanes][six-slot hyperplane theorem]] bounds the possible
-nonalgebraic quotient by one explicit cyclic group. The [[file:report--six-slot-depth-and-powers.org::#powers][common cyclic-degree theorem]] settles codimension three on all powers of products of cyclic quotients of any fixed non-CM elliptic curve when the isogenies have the same degree.
+The [[file:report--free-row-generation.org][threefold generation theorem]] proves the integral Hodge conjecture
+in codimension and dimension three on arbitrary products of complex elliptic
+curves, and in every degree through seven factors. The six-slot step uses
+a finite list of abelian threefolds on the fixed product. The earlier
+[[file:report--quartet-surface-transfer.org][surface theorem]] handles four slots. The [[file:report--veronese-hodge-classes.org][higher-dimensional theorem]]
+constructs indecomposable algebraic classes and identifies their leading
+terms with sections of a Cox ring.
 Record the base field and distinguish geometric from rational divisor
 classes. Keep evidence here and link it back to C1310.
 
@@ -100,55 +102,41 @@ projecting and adding \(32U\). The [[file:report--quartet-surface-transfer.org::
 cyclic quotient for stars and binary quartets, including unequal depths.
 The [[file:quartet-transfer.json][determinant certificate]] gives the marked surface's image index four.
 
-* TODO Extend the six-slot construction to clustered residue directions
+* DONE Extend the six-slot construction to clustered residue directions
 :PROPERTIES:
 :ID: org:01a2373b-bbbf-76dd-907e-7d1ba4fd9012
 :ADDED: [2026-12-02 Wed 07:49]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-02 Wed 14:04] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-The [[file:report--grassmannian-normalization.org::#balls][finite tree calculation]] settles every sextet in the radius-three
-ball at two and radius-two ball at three. In general the [[file:report--grassmannian-normalization.org::#hyperplanes][ten triple
-coordinates]] leave at most one cyclic obstruction. At a prime where all
-their primitive normals coincide modulo that prime, construct a
-threefold with unit value on that normal. The equal-depth distinct-ray
-case extends to [[file:report--six-slot-depth-and-powers.org::#weighted][six distinct directions of arbitrary positive depths]]. The
-[[file:report--six-slot-depth-and-powers.org::#sphere][sphere theorem]] covers every configuration of six equal depths, including
-repetitions. Center the remaining unequal-depth problem at a median.
-Classify repeated directions where all ten normals reduce to one
-direction and find a plane attaining its minimum valuation. The
-[[file:report--grassmannian-normalization.org::#three-pairs][unequal-depth three-pair criterion]] and bounded checks still apply.
-The [[file:report--one-edge-transport.org][one-edge theorem]] settles every position of the sixth binary
-factor for the repeated-slot example. The original order-two quotient
-disappears at all three neighbors. Four other branches retain an explicit
-threefold generator at every depth. In any even multilinear block, a
-symmetry of the fixed factors moving the child's line modulo its defining
-prime power reduces the edge to isogeny transport. Apply this test
-before searching for a new plane on a clustered sextet.
-The [[file:report--clustered-sextets.org][clustered-sextet theorem]] settles a diameter-seven binary family
-that survives every such shortening. One conic threefold generates the
-cyclic quotient of order \(2^{N-1}\) by lower products. At every prime,
-compare the sum of the two smallest depths with the largest depth plus
-the largest first-jet Smith exponent. If this suffices, the conic
-supplies the geometric class. The correction is zero whenever no first
-direction contains three slots. The [[file:report--four-deep-sextets.org][four-deep criterion]] gives a
-complementary extremal product. On fixed distinct rays the two criteria
-and edge transport prove algebraicity outside a bounded strip about
-\(q_3=q_1+q_2\). Inside the strip, the binary family of paired depths
-\((N,2N,2N+1)\) leaves index two after all ten hyperplane kernels
-and lower products. An explicitly rescaled threefold supplies a generator
-of the full cyclic quotient of order \(2^N\) by lower products.
-The [[file:report--resonant-sextets.org][two independent shallow depths]] are now covered whenever
-\(q_1\ge15T\), where \(T\) is the largest ray contact. Freeing a
-single multiplicity row realizes a projective plane of Hodge tensors
-and proves algebraicity whenever \(q_3\ge60T\). Every remaining
-profile reduces to depths below \(62T\) on these rays. In this finite
-region test whether the planes obtained by fixing five directions
-meet the optimal primitive residues. Prioritize residual indices
-surviving the ten coordinate hyperplanes and proper products.
-The distinct-branch proof covers every admissible prime and arbitrary
-depths. For a tree with two branching vertices, compare contraction at
-their internal edge with the saturated multilinear lattice. Determine
-both its integral index and the corresponding algebraic cycle.
+The [[file:report--free-row-generation.org::#separation][three-direction separation proof]] covers every six-slot product.
+For each choice of five rational test marks the allowed tensors form
+a projective plane and each primitive rational direction is algebraic
+by row balancing. Three test directions per slot, taken in its own
+integral lattice, suffice at every prime. The [[file:report--free-row-generation.org::#evidence][cycle certificates]]
+recover the full integral lattice even in examples with residual
+indices two and three after the ten original hyperplanes.
+
+The [[file:report--four-deep-sextets.org][binary families]] and the [[file:report--resonant-sextets.org][finite-depth calculation]] retain
+the sharper indices and the optimal generators for their specific markings.
+
+* TODO Determine integral generation in the eight-slot contraction kernel
+:PROPERTIES:
+:ID: org:01a23892-9a91-7736-9750-035634eeb623
+:ADDED: [2026-12-02 Wed 14:04]
+:END:
+
+The [[file:report--free-row-generation.org::#eight][two-free-row construction]] spans the ten-dimensional contraction
+kernel rationally for six distinct fixed test directions. Determine
+whether its primitive fourfold classes span the integral kernel,
+starting at two, and whether the resulting kernels separate the
+fourteen-dimensional lattice after reduction. For configurations with
+two branching vertices, compare contraction at the internal edge
+with the saturated lattice and identify the index and algebraic cycles.
 
 * TODO Independently review the higher-codimension theorems
 :PROPERTIES:
@@ -165,7 +153,10 @@ credible. It did not inspect the integral chart, code, or new transfer
 and Cox reports. Review these new proofs in full, including the uniform
 specialization step. Review the distinct-branch proof's connected-image
 normalization, tree bijection, simultaneous unit minors and Pfaffian
-recursion. Broad priority remains open.
+recursion. The new six-slot proof has had an outline-level referee read.
+Audit its integral balancing and mixed-isogeny corollary against the written
+proofs, and check predecessors for the unrestricted codimension-three
+statement before manuscript circulation. Broad priority remains open.
 
 * TODO Lift the cubic-character divisor class to a Brauer class
 :PROPERTIES:
