@@ -254,7 +254,7 @@ hyperplanes. Away from special loci the general reconstruction has a
 quadratic equation; the double cover and its Igusa quartic branch locus
 are classical. The use of integral primitive hyperplanes here also uses
 the row-balancing theorem.
-[[https://arxiv.org/abs/0906.2437][Howard, Millson, Snowden and Vakil, The relations among invariants of points on the projective line, §2]]
+[[https://arxiv.org/abs/0906.2437][Howard, Millson, Snowden and Vakil, The relations among invariants of points on the projective line, §1]]
 
 ** From a rational open set to a saturated integral hyperplane
 :PROPERTIES:
@@ -584,5 +584,5 @@ other prime, every integral Hodge class on that sixfold is algebraic.
 Spanning by the normalized hyperplanes is one such local criterion.
 The unrestricted problem is whether a unit-valued plane always exists
 at the primes dividing the hyperplane index. Cases with a different
-branching pattern or outside the unequal-depth criterion still require
-a proof.
+branching pattern or outside the unequal-depth criterion are treated
+further in the [[file:report--six-slot-depth-and-powers.org][sphere and unequal-depth results]]. Unrestricted unequal-depth configurations with repeated directions remain open.

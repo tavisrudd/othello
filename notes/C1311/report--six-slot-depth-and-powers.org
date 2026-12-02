@@ -1,0 +1,451 @@
+#+title: Six elliptic lattices on a sphere, cyclic isogenies, and the exact quotient on powers
+#+date: 2026-12-02
+
+Let \(E\) be a non-CM complex elliptic curve and \(N\ge1\). On any
+product of cyclic degree-\(N\) quotients of \(E\), all integral Hodge
+classes in codimension three and in dimension three are algebraic. The
+factors can repeat in arbitrary multiplicities. In particular the
+result holds on every power of such a product and in all degrees on
+products of at most seven such factors.
+
+An explicit product of six cyclic degree-180 quotients has another
+property. On its \(m\)-th power the quotient of codimension-three
+Hodge classes by products of lower-degree classes is exactly
+\((\mathbf Z/30)^{m^6}\). Pullbacks of one threefold class give its
+generators. The general cyclic-isogeny theorem below is a local proof;
+the exact order-30 example additionally uses an exhaustive integral
+Smith calculation.
+
+* The local theorem
+:PROPERTIES:
+:CUSTOM_ID: sphere
+:ID: org:01a2377e-b53c-73fd-b468-76ff74a5afed
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+Suppose the six marked vertices in the Bruhat–Tits tree of
+\(\mathrm{PGL}_2(\mathbf Q_p)\) lie at distance \(d\) from a common
+vertex, with repetitions allowed. Their multilinear integral Hodge block
+is generated locally by projected abelian threefold classes. To see
+which class closes the possible cyclic quotient, write the six lattices
+as \(L_i=\langle x_i,p^d y_i\rangle\) in a common unimodular lattice
+\(M\), with \(\det(x_i,y_i)\) a unit. Choose the lifts \(x_i\) on
+distinct rational lines, by adding multiples of \(p^d y_i\) if needed.
+For \(0\le r\le d\), group the six rays by their projective reductions
+modulo \(p^r\), taking a single group at zero. Let \(\tau\) be the
+largest \(r\) for which *each group has even cardinality*. Equivalently,
+it is the maximum over perfect pairings of the smallest capped contact
+\(\min(d,v_p\det(x_i,x_j))\) of a paired pair. Indeed the pairs at
+level \(r\) must lie within their groups, and each even group can be
+paired internally.
+
+Let \(S\) be the central rank-five invariant lattice in \(M^{\otimes6}\)
+and \(H\) the lattice with the marked slots. The minimum central
+content exponent of a nonzero class of \(H\) is
+\[
+                         m_{\min}=4d-\tau.
+\]
+The plane with rows \((x_{i,1}^2,x_{i,1}x_{i,2},x_{i,2}^2)\) attains
+that exponent after primitive normalization on the fixed product.
+
+Here is why this suffices. The ten balanced central-word coordinates
+span the dual of \(S\) integrally (use the balanced words and their
+complements). A central primitive tensor has a unit in some word.
+If a plane attains \(m_{\min}\), that word attains its minimum valuation
+on \(H\). Its primitive functional on \(H\) takes a unit value on the
+plane. Its saturated kernel is algebraic by the [[file:report--grassmannian-normalization.org::#hyperplanes][six-slot hyperplane theorem]].
+The [[file:report--grassmannian-normalization.org::#balancing][balancing theorem]] realizes the primitive plane line by an actual
+abelian threefold. These are local assertions in characteristic zero;
+all rank computations on the first residue directions use \(\mathbf F_p\).
+
+** The integral tests on a tensor
+:PROPERTIES:
+:ID: org:01a2377e-b53c-73fd-b468-76feb05bfc00
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+Use the common determinant form to identify \(M\) and its dual. An
+integral class in the marked product has central form \(p^m h\) for some
+primitive \(h\in S\). Up to units the dual slot lattice is \(p^{-d}L_i\).
+For \(J\subseteq\{1,\ldots,6\}\), write \(h_J\) for evaluation at
+\(y_i\) for \(i\in J\) and \(x_i\) elsewhere. The exact membership tests
+are
+\[
+             v_p(h_J)\ge c-d|J|,\qquad c=6d-m.
+\]
+First or mixed derivatives in an affine chart give these evaluations
+when the complementary basis vectors are the coordinate derivatives.
+Changing each complement by a unit or a multiple of \(x_i\) preserves the
+tests. The central products of three determinant brackets span \(S\)
+integrally by the [[file:report--integral-hodge-matchings.org::#tree][common-lattice case]].
+
+Use the following determinant for the conic plane,
+\[
+ G(w_1,\ldots,w_6)=\det\bigl((x_{i,1}^2,x_{i,1}x_{i,2},x_{i,2}^2)
+                               \otimes w_i\bigr)_{i=1}^6 .
+\]
+It is an invariant multilinear form. Its balanced coefficients, up to
+sign, are the products of the two complementary triple Vandermondes.
+Write \(G_0\) for its central primitive form. The conic construction represents the classical duality of six-point configurations between the Segre cubic and the Igusa quartic. The calculation here uses its integral word coefficients.
+[[https://arxiv.org/html/0906.2437v1][Howard, Millson, Snowden and Vakil, §1, six points]]
+
+Both its value and all
+first derivatives at the six marked rays vanish exactly. Indeed the six
+unvaried rows lie in the four-dimensional kernel of the surjection
+sending \((a^2,ab,b^2)\otimes(u,v)\) to \((av-bu)(a,b)\).
+On that kernel the rows are cubic Veronese rows. Consequently the
+valuation of the unnormalized second derivative in slots \(i,j\) is
+\[
+  v_p[x_i,x_j]+\sum_{a<b,\ a,b\notin\{i,j\}} v_p[x_a,x_b].
+\]
+The first term is the determinant in the two-dimensional quotient and
+the sum comes from the four-row cubic Vandermonde. Here \([x,y]=\det(x,y)\).
+
+** Residue configurations having an odd group
+:PROPERTIES:
+:ID: org:01a2377e-b53c-73fd-b468-76fdb7472988
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+Except for the case in which all rays have the same reduction, it is
+enough here to prove injectivity of the value, first, and second
+derivative evaluations on \(S/pS\). It implies \(c\le2d\) for any
+primitive class. The centrally primitive conic attains \(c=2d\) because
+its value and first derivatives vanish. In these cases \(\tau=0\).
+
+- If all group sizes are at most two and some are odd, there are at
+  least four distinct residue rays. Fix three distinct anchor rays,
+  taking one from each doubled group. The three remaining rays are
+  pairwise distinct. Evaluation and the three free first derivatives
+  have rank four. For each free slot its cross ratio with the anchors
+  is the ratio of two matchings, after pairing the other two free
+  slots. Choose a cross-ratio denominator nonvanishing at that slot.
+  The three ratios have independent differentials, and a matching has
+  nonzero value there. The kernel of the four tests is the conic line.
+  Its primitive reduction is nonzero since one can split the repeated
+  pairs across two triples of distinct colors. Choose two slots of
+  different colors so the remaining four colors are distinct, by
+  moving one slot from each doubled group and filling any vacancy with
+  a singleton. Their second derivative is a unit by the formula above.
+- If exactly three slots have a common reduction, call them \(A\), with
+  complement \(B\). Over the residue field use \(A=(1,\epsilon_i)\)
+  at \(\epsilon_i=0\), and \(B=(v_j,1)\).
+  The value of a matching joining all three pairs across \(A,B\) is a
+  unit. Its evaluation kernel has dimension four. Choose one of the
+  two pairs \(12,13\) in \(A\), one of \(45,46\) in \(B\), and join the
+  remaining slots. These four matchings vanish at the point. Their
+  mixed \(A,B\) derivatives are the tensor products of two independent
+  differences in each triple, up to signs. Thus the mixed derivatives
+  distinguish them, even when two or all three \(B\)-rays coincide.
+- If four slots have a common reduction and the other two are
+  distinct, the first derivatives on the four common rays span the
+  three differences between their affine coordinates. This follows
+  by pairing two common rays and matching the other two with the
+  outliers. The kernel is the two-dimensional space \([56]\) times
+  the quartet matching space. Its second derivatives on the four
+  common rays detect both independent quadratic matching polynomials
+  since \([56]\) is a unit.
+- For five slots of one color and one of a second, take these colors
+  as a basis of the residue space. Changing two of the five equal
+  slots gives all ten balanced words up to complement.
+
+** Even groups and the four-plus-two calculation
+:PROPERTIES:
+:ID: org:01a2377e-b53c-73fd-b468-76fc59985f55
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+With three pairs of distinct colors, the [[file:report--grassmannian-normalization.org::#three-pairs][three-pair proof]] gives
+\(c=2d+\min(t_1,t_2,t_3)\) when all contacts \(t_i<d\). For
+coincident slots choose lifts with contact exactly \(d\). The same two
+bounds apply: the four shallow cubic columns have minimum maximal-minor
+valuation \(\min t_i\), and the deep columns contribute \(2d\).
+The intersection argument uses \(d\ge\min t_i\). The mixed derivative
+bound in the linked proof also allows equality.
+
+The other even pattern with at least two colors has four rays \(A\)
+and two rays \(B\). Write the first four as \((1,a_i)\), with
+\(a_i\in p\mathbf Z_p\). Normalize the last two to \((0,1),(b,1)\);
+put \(t_B=v_p(b)\). Let \(t_A=\min v_p(a_i-a_j)\) within \(A\)
+and let \(u_A\) be the largest possible minimum contact of a pairing
+of the four. Here \(\tau=\min(d,t_B,u_A)\).
+
+Suppose a primitive central form \(F\) passes the tests with
+\(c=2d+k\), \(k>0\). Write its affine expression as
+\[
+ \sum C_i\epsilon_i+v_5Q_D(\epsilon)+v_6Q_E(\epsilon)
+             +v_5v_6 T(\epsilon).
+\]
+This follows from balanced weight and multilinearity; \(Q_D,Q_E\)
+are squarefree quadratics and \(T\) is cubic. The map to the four
+linear coefficients \(C_i\) has saturated rank-three image, the
+sum-zero lattice, since the pair matchings give the differences.
+Its kernel is \([56]\) times the integral quartet matching space.
+Indeed over any residue field the three differences and two independent
+quartet matchings give five independent vectors, including in
+characteristic two.
+
+The first \(A\) derivatives give \(C_i+b\partial_i Q_E(a)\in
+p^{d+k}\mathbf Z_p\), so \(C_i=0\bmod p\). Thus some coefficient
+\(E_{ij}\) of \(Q_E\) is a unit. The derivatives in \(i,j\), and in
+\(i,j,6\), are \(bE_{ij}\) and \(E_{ij}\). They force
+\(k\le t_B,d\). The mixed \(i,6\) tests now give
+\(\partial_iQ_E(a)\in p^k\mathbf Z_p\), so \(C_i\in p^{2k}\mathbf Z_p\).
+The first derivative in slot six gives \(Q_E(a)\in p^{d+k}\mathbf Z_p\).
+Use the saturated map to \(C\) to subtract \(p^{2k}\) times an integral
+form and kill \(C\). The resulting primitive quartet form \(g\) satisfies
+\[
+                   g(a)\in p^{2k}\mathbf Z_p,\qquad
+                   \nabla g(a)\in p^k\mathbf Z_p^4 .
+\]
+
+These inequalities force \(k\le u_A\). If \(k>t_A\), translate and
+divide the four coordinates by \(p^{t_A}\); the primitive quartet
+quadratic has zero gradient at the resulting nonconstant residue tuple.
+At \((0,r,s,t)\) the gradients of the basis quadrics
+\((a_1-a_2)(a_3-a_4)\) and \((a_1-a_3)(a_2-a_4)\) are
+\((s-t,t-s,-r,r)\) and \((r-t,-s,t-r,s)\). Vanishing of either
+gradient gives two equal pairs. If both are nonzero and proportional,
+summing the appropriate two entries gives \(r-s=t=s-r\);
+for odd \(p\) this gives \(t=0,r=s\). Over \(\mathbf F_2\) a
+nonconstant tuple is of type two-plus-two or three-plus-one. At
+\((0,0,0,1)\) the two gradients are independent, excluding the latter.
+Relabel the resulting pairs as \(12,34\), with contacts \(t_1,t_2>t_A\).
+Set \(t_*=\min(t_1,t_2)\). If \(k>t_*\), the gradient of the first
+quadratic has minimum valuation \(t_*\) and that of the second \(t_A\).
+Their coefficients \(\alpha,\beta\) are primitive. Cancellation thus
+forces \(\alpha\) a unit and \(v_p(\beta)=t_*-t_A\). In the value of
+the quadratic the two terms have valuations \(t_1+t_2\) and
+\(t_*+t_A\). The latter is smaller than both the former and \(2k\),
+a contradiction. If \(k\le t_A\), any pairing already suffices.
+
+Conversely, put \(s\) equal to the smallest /sum/ of two pair contacts
+over matchings on \(A\), and \(u\) equal to the smallest sum of three
+pair contacts within a triple of \(A\). Then \(u\ge s+u_A\).
+If \(u_A>t_A\), the four rays split into two pairs of contacts at least
+\(u_A\) with all cross contacts \(t_A\), so \(s=2t_A\) and
+\(u=2t_A+u_A\). If \(u_A=t_A\), take any triangle with contact values
+\(r,r,r'\) where \(r'\ge r\). A matching of the four has sum at most
+\(r+r'\): pair the fourth with the vertex opposite the tight edge if
+their contact is at most \(r\), and otherwise use two cross edges.
+Since \(r\ge t_A\), the required inequality follows.
+
+The content valuation of the raw conic is \(s\). Splitting \(B\) across
+the triples gives an \(A\)-matching sum; keeping \(B\) together costs
+at least \(t_B+u\). The second-derivative formula gives valuation at
+least \(s+t_B\) when both moved slots belong to one group and at least
+\(u\) when they belong to different groups. The primitive conic therefore
+has second derivatives divisible by \(p^\tau\); it passes all higher
+tests for \(c=2d+\tau\) since \(\tau\le d\). This proves sharpness.
+
+If all six rays share a first branch, move the central vertex one edge
+into that branch. Every depth drops by one and each capped contact falls
+by one. The new central invariant lattice is \(p^3S\), since a common
+basis change acts on each of three brackets by its determinant. Thus the
+minimum in the old coordinates is three plus the new minimum, exactly
+as \(4d-\tau\) requires. At depth zero the central lattice and marked
+lattice coincide. This completes the cases.
+
+* Six distinct first branches with arbitrary depths
+:PROPERTIES:
+:CUSTOM_ID: weighted
+:ID: org:01a2377e-b53c-73fd-b468-76fbea10cff2
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+Suppose all six first directions are different and the sorted positive
+depths are \(d_1\le\cdots\le d_6\). Put \(D=\sum d_i\). The marked
+lattice is generated locally by projected threefolds, and the minimum
+central exponent is
+\[
+                    D-\max(d_3,d_1+d_2).
+\]
+Indeed the test on a primitive central \(h\) at scale \(p^m\) is
+\(v_p(h_J)\ge c-\sum_{j\in J}d_j\), where \(c=D-m\). If \(c>d_3\),
+the value and first derivatives in the three smallest slots vanish
+modulo \(p\). Using the other three slots as anchors, the cross-ratio
+argument gives rank four for those tests and identifies their kernel
+with the conic line. The second derivative in slots one and two is a
+unit on its primitive reduction. Thus \(c\le d_1+d_2\).
+The primitive conic passes the tests for \(c=d_1+d_2\) because its
+value and all first derivatives vanish. This proves the formula when
+\(d_3\le d_1+d_2\).
+
+For \(d_3>d_1+d_2\), use a product of the bracket on the first two
+slots with the four-slot tangent form on the last four. The latter is
+the determinant of the four rows \(x_i\otimes w_i\); it vanishes with
+all four rays unchanged and has a unit central coefficient. Any jet of
+the product of weight less than \(d_3\) leaves all last four rays fixed.
+Thus the product passes the tests with \(c=d_3\). Its rational line
+comes from a three-plane: take both first rows in one fixed coordinate
+line and put the other four coefficient rows \(x_i\) in a complementary
+two-plane. The determinant factors as claimed and is primitive centrally.
+Balancing realizes the primitive class in \(H\). In either regime a
+unit in some central word proves local algebraicity as in the sphere
+theorem.
+
+* Global consequences and the exact quotient on powers
+:PROPERTIES:
+:CUSTOM_ID: powers
+:ID: org:01a2377e-b53c-73fd-b468-76fa6a7f44e8
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+** A common cyclic isogeny degree suffices
+:PROPERTIES:
+:ID: org:01a2377e-b53c-73fd-b468-76f9d42c5aca
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+For any cyclic degree-\(N\) isogeny \(E\to E_i\) the pullback of
+\(H^1(E_i,\mathbf Z)\) has Smith factors \(1,N\) in \(H^1(E,\mathbf Z)\).
+Consequently each local vertex is at distance \(v_p(N)\) from the
+same center, including after repeating any factors. In codimension or
+dimension three every multidegree has at most six singleton slots;
+blocks with at most four are covered by the [[file:report--quartet-surface-transfer.org::#global][surface theorem]].
+A six-singleton block is algebraic by the local theorem at every prime.
+The integral subgroup generated by geometric classes has full rational
+rank, hence finite index; spanning at every prime gives index one.
+Integral elliptic Künneth projectors and products with the origin and
+unit classes realize these blocks on the original product. On up to
+seven factors every even multidegree has at most six singletons.
+
+The same argument works whenever the marked lattices at each prime lie
+on a common sphere, even if one chooses different centers prime by prime.
+For the six-slot assertion on arbitrary powers it also suffices that
+each local occupied set lies in one of the [[file:report--grassmannian-normalization.org::#balls][exhaustively tested tree balls]],
+since that enumeration included repetitions.
+
+** One threefold can meet the local bounds simultaneously
+:PROPERTIES:
+:ID: org:01a2377e-b53c-73fd-b468-76f8fdab8cc1
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+Let \(K\) be the sum of the ten integral coordinate kernels for a fixed
+sixfold block, with cyclic quotient of order \(g\). The subgroup of
+\(H/K\) generated by all projected threefolds can be generated by *one*
+such class. For each \(p^s\Vert g\), choose a local plane with minimal
+normal valuation \(e_p<s\) if there is one. This asks that a rescaled
+complementary-minor vector be integral and that one primitive normal
+evaluate to valuation \(e_p\); these conditions are open. Simultaneously
+approximate the finitely many matrices and the auxiliary rescaling
+scalars by rational ones. The approximation yields the same local tests
+and a nonzero multilinear image. Global row balancing then gives the
+primitive generator of its rational line. Its normal valuation cannot
+increase at any chosen prime; local minimality prevents it from
+decreasing. At primes where the attainable subgroup is zero there
+is no further condition. If it is zero everywhere the assertion is
+vacuous. This proves simultaneous attainment for the subgroup of
+threefold classes, without assuming universal algebraicity.
+
+** A product with exactly one order-30 generator per six distinct types
+:PROPERTIES:
+:ID: org:01a2377e-b53c-73fd-b468-76f7e2227971
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+Take any non-CM complex elliptic curve and mark its integral first
+cohomology by \(e,f\). Specify six cyclic-index-180 sublattices. For
+the first four use \(\langle e+af,180f\rangle\) with
+\(a=0,66,37,103\), respectively. For the last two use
+\(\langle be+f,-180e\rangle\) with \(b=0,174\). Each is the
+pullback lattice of a cyclic isogeny from the chosen elliptic curve:
+dually its sublattice corresponds to a superlattice of the period
+lattice with cyclic quotient. Write \(E_1,\ldots,E_6\) for the targets.
+The markings combine three pairs of rays at depth two at both two and
+three with six distinct rays at depth one at five.
+
+For \(A=\prod_i E_i^{m_i}\), let \(Q_3(A)\) denote the quotient of the
+degree-six integral Hodge lattice by all products of positive lower
+codimensions. For all multiplicities \(m_i\ge0\),
+\[
+             Q_3(A)\simeq(\mathbf Z/30)^{\prod_{i=1}^6 m_i}.
+\]
+In particular every proper subcollection of these six labeled types has
+\(Q_3=0\) on every power. All degree-six Hodge classes on the full
+family are algebraic by the preceding theorem.
+
+To compute the quotient, discard multidegrees containing a doubled
+slot: their integral Hodge lattice is the factor point times an integral
+degree-four block. In a six-singleton multidegree the product subgroup
+is exactly the sum of the pair-by-quartet products on its fifteen
+partitions. This holds integrally in each multidegree because the
+Künneth components of each lower Hodge class are themselves integral
+Hodge classes. Consequently quotients on different subsets form a
+direct sum. There are \(\binom{11}{6}=462\) unordered type multisets.
+The [[file:six-slot-powers.json][exact calculation]] gives five unit Smith factors for all 461 patterns
+having a repeat. On the multiset with six distinct types the factors are
+\(1,1,1,1,30\). The conic defined by the marked first columns has
+pullback index 194,400; appending its actual projected fundamental
+class gives five unit factors. Choosing one of the \(m_i\) copies of
+each type gives exactly \(\prod_i m_i\) independent summands. Their
+generators are the pullbacks along these coordinate projections of the
+same threefold class on \(\prod E_i\). Reducing the quotient modulo two
+also proves that fewer than \(\prod_i m_i\) additive generators cannot
+suffice, even when lower-degree products are available.
+
+More generally, codimension-three integral algebraicity on *every*
+power of an actual elliptic product \(B\) is equivalent to its
+validity on \(B^3\). A six-singleton pattern using at least four
+labeled factors uses any one factor at most three times, so it occurs
+on \(B^3\). A pattern using at most three different factors has at
+most three occupied local vertices in any one non-CM isogeny class
+and is already generated by divisors by the [[file:report--integral-hodge-matchings.org::#tree][three-leaf theorem]].
+Different isogeny classes split and CM components are covered by the
+previous results. To transport a class from a product containing a
+given subset, extend with unit classes and restrict back by inserting
+the origins; both operations respect algebraic cycles. This is a
+sufficient finite-power test; optimality of the third power is open.
+
+* Evidence and mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a2377e-b53c-73fd-b468-76f68a97f39a
+:ADDED: [2026-12-02 Wed 09:03]
+:END:
+
+The [[file:six-slot-powers.gp][native PARI/GP checker]] computes every one of the 462 global Smith
+forms from all saturated proper supports. Independently of the jet
+proof it checks the sphere formula against exact integer lattices.
+For each configuration it saturates all 15 bracket matchings by double
+integer kernels, transports central-word normals to that integral basis,
+and separately computes the primitive conic vector using all word
+determinants and the full image lattice. It compares the least valuation
+in both calculations to the bottleneck computed from pairings. The
+[[file:six-slot-powers.json][certificate]] covers all 462 six-multisets on the binary sphere of radius
+two, all 84 on the ternary sphere of radius one, and nine deeper
+four-plus-two controls at two, three and five. Nine mixed-depth tests at
+five independently check the conic and split constructions on both
+sides of the depth threshold. These finite checks
+support the proof in the stated domains. The global quotient uses the
+specified six integer lattices.
+
+#+begin_src sh
+set -o pipefail
+gp -fq -s 256M notes/C1311/six-slot-powers.gp | cmp - notes/C1311/six-slot-powers.json
+sha256sum -c notes/C1311/six-slot-powers.sha256
+#+end_src
+
+Run from the Othello root with PARI/GP 2.17.3. The [[file:six-slot-powers.sha256][manifest]] covers
+the 4,202-byte checker, its 5,682-byte shared quartet routines and the
+788-byte JSON certificate. Native Ergodis independently gives binary
+rank four for the lower-product generators of the order-30 example and
+rank five after appending the conic. To replay those two ranks in Bash:
+
+#+begin_src sh
+set -o pipefail
+for size in 5 6; do
+  ergodis binary-linear-distance --input <(jq --argjson n "$size" \
+    '{label:"degree-180",coordinate_count:64,generators:(.powers_slopes_patterns_trivial_smith_index_closed_binary_rows[6][:$n])}' \
+    notes/C1311/six-slot-powers.json) | jq .rank
+done
+#+end_src
+
+| Question | Disposition |
+|----------+-------------|
+| What does an extra power of divisibility count on a sphere? | One further level at which every projective residue class has even occupancy. The conic attains exactly the resulting exponent. |
+| Must a different threefold close the cyclic direction at each prime? | Simultaneous weak approximation and global balancing give one on the specified sixfold. |
+| Can the number of necessary algebraic generators grow on powers while the cycle map stays surjective? | The degree-180 example has exactly \(m^6\) necessary and sufficient generators modulo lower products. |
+| Which configurations can still obstruct the six-slot theorem? | Seek unequal depths with repeated first directions, outside the existing three-pair and finite-ball criteria. Center first at a tree median to keep each outgoing component at most half the six marks. |
+| Which proof merits independent scrutiny first? | The four-plus-two gradient and valuation argument, especially at two, and the transfer of primitive conic lines to actual subvarieties. The full new proof has yet to receive independent referee review. |

@@ -48,7 +48,7 @@ The [[file:report--quartet-surface-transfer.org][surface theorem]] now settles c
 of complex elliptic curves. The [[file:report--veronese-hodge-classes.org][higher-dimensional theorem]] constructs
 indecomposable algebraic classes and identifies their leading terms with
 sections of a Cox ring. The [[file:report--grassmannian-normalization.org::#hyperplanes][six-slot hyperplane theorem]] bounds the possible
-nonalgebraic quotient by one explicit cyclic group.
+nonalgebraic quotient by one explicit cyclic group. The [[file:report--six-slot-depth-and-powers.org::#powers][common cyclic-degree theorem]] settles codimension three on all powers of products of cyclic quotients of any fixed non-CM elliptic curve when the isogenies have the same degree.
 Record the base field and distinguish geometric from rational divisor
 classes. Keep evidence here and link it back to C1310.
 
@@ -94,7 +94,12 @@ ball at two and radius-two ball at three. In general the [[file:report--grassman
 coordinates]] leave at most one cyclic obstruction. At a prime where all
 their primitive normals coincide modulo that prime, construct a
 threefold with unit value on that normal. The equal-depth distinct-ray
-case has a [[file:report--veronese-hodge-classes.org::#six][proof in all depths]]. The [[file:report--grassmannian-normalization.org::#three-pairs][three-pair theorem]] now handles arbitrary common depth and some unequal outer depths. Skew-depth controls show that the split-triple test can fail even when the hyperplanes already span. Classify arbitrary-depth trees where all ten normals reduce to one direction and find a unit-valued plane there.
+case extends to [[file:report--six-slot-depth-and-powers.org::#weighted][six distinct directions of arbitrary positive depths]]. The
+[[file:report--six-slot-depth-and-powers.org::#sphere][sphere theorem]] covers every configuration of six equal depths, including
+repetitions. Center the remaining unequal-depth problem at a median.
+Classify repeated directions where all ten normals reduce to one
+direction and find a plane attaining its minimum valuation. The
+[[file:report--grassmannian-normalization.org::#three-pairs][unequal-depth three-pair criterion]] and bounded checks still apply.
 For more than eight distinct uniform-depth slots, identify or eliminate
 the possible finite set of exceptional residue primes in the Cox argument.
 

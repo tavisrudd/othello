@@ -19,7 +19,9 @@ two, with a conditional argument for two.
 Integral Hodge classes on elliptic products are the first geometric
 research priority. The [[file:../C1311/report--quartet-surface-transfer.org][surface theorem]] settles codimension two on
 arbitrary products. In codimension three the [[file:../C1311/report--grassmannian-normalization.org::#hyperplanes][Grassmannian calculation]]
-reduces the outstanding six-factor block to one cyclic obstruction.
+reduces the outstanding six-factor block to one cyclic obstruction. The
+[[file:../C1311/report--six-slot-depth-and-powers.org::#powers][common cyclic-degree theorem]] proves algebraicity in codimension three
+on all powers of products of same-degree cyclic quotients.
 [[file:../C1311/report--veronese-hodge-classes.org][Abelian subvarieties]] also furnish indecomposable classes in unbounded
 codimension. For the cubic application see the [[file:../C1311/report--integral-hodge-matchings.org][all-powers theorem]].
 
