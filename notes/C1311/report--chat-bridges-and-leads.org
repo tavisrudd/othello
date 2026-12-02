@@ -1,0 +1,351 @@
+#+title: From the Clebsch cubic to integral Hodge classes on elliptic products
+#+date: 2026-12-02
+
+The most useful idea in the chat brainstorms is a way to predict which
+algebraic cycles an isogeny forces us to add. Six elliptic slots give a
+five-dimensional space of rational Hodge tensors. The signed Clebsch
+cubic picks a distinguished line in it. A different construction, using
+six points on a conic, gives an abelian threefold whose class can be
+integral and indecomposable. The difference between these two points of
+the same parameter space is visible both over \(\mathbf Q\) and modulo 11.
+
+The [[file:report--distinct-branch-catalan-basis.org][companion proof]] develops the Vandermonde construction in all degrees.
+The first open test is a tree with two branching vertices. The question
+is whether the cycles on its two parts can be glued without losing a
+factor of the residue prime. This note records the route to that test,
+the other leads worth keeping, and the observations that could falsify
+them. Six external primary papers are cited directly below. None was
+read in full for this note. Versions, selected passages and cache records
+are given at the end. This is a record of ideas and arguments, without
+a priority assessment.
+
+* What the previous work already supplies
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-99976197b93a
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+| Question from chat | Where it stands |
+|--------------------+-----------------|
+| When do ordinary divisors suffice? | The [[file:report--integral-hodge-matchings.org][weighted matching theorem]] proves the common-apartment criterion and handles a tripod. Divisor generation on all powers in the locally split non-CM case has a three-leaf criterion. Even a trivalent hull can have four leaves and a defect. |
+| What happens on the cubic pencil? | The same report treats the six-axis charts at two and three and transfers algebraicity from powers of the intermediate Jacobian to powers of the smooth cubic through an integral correspondence. |
+| What happens to the first missing divisor product? | The [[file:report--quartet-surface-transfer.org][quartet theorem]] constructs its replacement with a projected abelian surface. Integral codimension-two algebraicity applies to arbitrary products of complex elliptic curves. |
+| What was known in degree three? | The [[file:report--grassmannian-normalization.org][Grassmannian calculation]] leaves at most one cyclic obstruction in a six-slot non-CM isotypic block. The [[file:report--six-slot-depth-and-powers.org][sphere and powers results]] cover six equal depths with collisions and products of same-degree cyclic quotients in codimension three. |
+| Did CM already receive a treatment? | The [[file:report--integral-hodge-matchings.org::#cm][CM argument]] handles different orders within a CM isogeny class. The non-CM tree proof uses a different rational invariant space. |
+| Why was an exceptional set of primes expected? | The [[file:report--veronese-hodge-classes.org::#cox][first Cox-ring argument]] specialized characteristic-zero generation, giving all equal-depth stars at good primes. Explicit unit determinants now remove that restriction and allow unequal depths on distinct branches. |
+
+* The signed Clebsch cubic as a Hodge tensor
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-9996116678a8
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+Use the symmetric pentagon conference matrix \(B\) with first row
+off-diagonal \(+1\), cycle edges \(+1\) on the other five letters and
+diagonals of that pentagon \(-1\). For \(I=\{i,j,k\}\), put
+\(c_I=B_{ij}B_{jk}B_{ki}\). In the ordinary tensor-slot convention,
+\[
+ T_B=\sum_{|I|=3}c_I e_I f_{I^c}
+       \in ((\mathbf Q^2)^{\otimes6})^{\mathrm{SL}_2}.
+\]
+Indeed \(B^2=5I\) gives \(\sum_{k\ne i,j}c_{ijk}=0\), and
+\(c_{I^c}=-c_I\) gives the complementary equations. These are
+the lowering and raising equations at weight zero. Its coefficients
+are primitive integers in the central marking. It is algebraic there
+by the integral matching basis. For the exceptional \(A_5\) action its
+line is canonical: the invariant-space character is the number of fixed
+triples minus the number of fixed pairs. Its values at orders \(1,2,3,5\)
+are \(5,1,2,0\), giving the trivial summand and the irreducible
+four-dimensional summand. Changing to exterior slot conventions records
+the permutation sign. The [[file:../../papers/clebsch-passages/README.md][conference cubic paper]] and
+[[file:../../papers/clebsch-rigidity/README.md][deep-hole reconstruction paper]] give the earlier constructions.
+
+** What the two conference eigenspaces carry
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-9995030eb03c
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+For increasing \(I,I^c\), write \(\epsilon_I\) for the shuffle sign.
+All twenty complementary minors satisfy
+\(\epsilon_I\det B_{I,I^c}=4c_I\). The projectors
+\((1\pm B/\sqrt5)/2\) have rank three. If their row space has matrix
+\(R\), the orthogonal projection is \(R^t(RR^t)^{-1}R\). Its \(I,I^c\)
+minor is \(\Delta_I(R)\Delta_{I^c}(R)/\det(RR^t)\). Thus both
+three-planes have the same projective signed complementary products.
+Over \(\mathbf F_{11}\), their eigenvalues are \(4\) and \(-4\). Their
+six columns are arcs. In the marking with the first three columns the
+identity, the twelve points on no secant lie on the respective conics
+\[
+ 2(x^2+y^2+z^2)+xy+xz+yz=0,\qquad
+ 9(x^2+y^2+z^2)+xy+xz+yz=0.
+\]
+This is an independently reproducible instance of the Clebsch code
+criterion. The conics here contain the /uncovered points/.
+
+There is a useful arithmetic test of the proposed correspondence. Suppose
+one rational multiplicity plane realizes \(T_B\), projectively, by a
+single fundamental class. Since all complementary products are nonzero,
+all minors are nonzero. Row operations and independent column scalings
+normalize its matrix to \([I_3\mid(1,1,1),(1,a,b),(1,c,d)]\). Column
+scalings multiply every complementary product by the same scalar.
+Write \(\epsilon_I\Delta_I\Delta_{I^c}=\lambda c_I\). The equations
+at \(124,134,145,146\) give \(b=c=a+\lambda,\ d=a+2\lambda\).
+At \(125,126\) they give \(b(b-1)=d(a-1)=-\lambda\). Substitution
+forces \(\lambda(\lambda+1)=0\), hence \(\lambda=-1\) and
+\(b^2-b-1=0\). Both conjugate lifts exist by the projectors.
+Thus a rational algebraic Hodge tensor has two geometric plane lifts
+modulo the markings, both defined over \(\mathbf Q(\sqrt5)\). Neither
+comes from an individual abelian threefold with rational multiplicity
+plane over the non-CM elliptic endomorphism field \(\mathbf Q\).
+The splitting at 11 is explained by the same quadratic equation.
+This supplies a test case for any proposed single-cycle construction.
+
+* Six points, eight points and the geometry of jets
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-999437eaf304
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+For six slots the moduli of marked points on a line maps to the Segre
+cubic in \(\mathbf P^4\). Its tangent hyperplane at six distinct points
+picks the unique invariant with a double zero there. The dual variety
+is the Igusa quartic. The complementary-Plücker map from six points in
+the plane gives the Coble double cover, with Gale involution. Its
+ramification is the locus of configurations lying on a conic. The
+degree-two Veronese construction lands on this locus. The conference
+construction instead has two distinct conjugate lifts. The
+[[file:report--veronese-hodge-classes.org::#six][six-slot jet calculation]] explains why the tangent construction supplies the
+extra threefold class. A coincidence of invariant-space dimensions alone
+could not distinguish these cases.
+
+For eight slots the invariant space has dimension 14. The projective
+moduli space is the singular locus of the distinguished skew cubic in
+\(\mathbf P^{13}\), dual to a skew quintic in the eight-point geometry.
+The equal-depth jet dimensions predicted by the basis are \(1,8,13,14\)
+in increasing level. An explicit test of a stronger geometrical
+interpretation is to compute the osculating annihilators at eight
+marked points and at a controlled collision. Compare the actual
+subspaces and leading forms with the determinant generators. Matching
+ranks alone would miss a different position of the filtration.
+
+The Coble fourfold also has conic-bundle models over the quintic del
+Pezzo surface with discriminants in the Wiman–Edge pencil. A birational
+lead is to track the two conference lifts and the ramified Veronese lift
+through one explicit conic-bundle model. A map on marked divisors or
+cycles would connect the models to the cubic programme. No such
+transport is known here.
+
+* The filtration from conformal blocks and the Cox ring
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-9993b37b5d91
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+Over \(\mathbf C\), take distinct finite marked parameters \(t_i\).
+On a homogeneous degree-\(m\) multiaffine invariant \(F\), put
+\(D_t=\sum_i t_i\partial_{x_i}\). The largest power of \(s\) in
+\(F(x+st)=s^m F(t+x/s)\) is \(m-\operatorname{ord}_t F\).
+Taylor expansion therefore gives
+\[
+ \ker D_t^{\ell+1}
+     =\{ F:\operatorname{ord}_t F\ge m-\ell\}
+\]
+inside the invariant space. Looijenga gives precisely this equivalence
+in Definition 1.1 and Lemma 1.3 for genus-zero \(\mathfrak{sl}_2\)
+conformal blocks. Our application identifies the resulting filtration
+in the local integral Hodge problem. Each intermediate fusion label differs by one from the
+previous one and must stay between zero and \(\ell\), beginning and
+ending at zero. The resulting Dyck paths have maximum height at most
+\(\ell\). Their successive counts explain *which* statistic occurs in
+the equal-depth Smith factors. This derivation is over characteristic
+zero. The integral proof uses squarefree evaluations and unit minors,
+including at primes where an ordinary higher derivative can vanish
+because its factorial vanishes. Unequal depths require weighted
+evaluations beyond the single level parameter.
+
+There is an explicit algebra behind the level-one generators. On an
+even support \(B\), the determinant \(G_B\) is the even generator
+\(\Psi_B\) of Sturmfels–Velasco, up to markings and the Cox grading
+variable. Vanishing of its low jets, normalization as a connected
+abelian image, and the unit leading term have separate proofs.
+Their Lemma 5.1 identifies the determinants as Cox generators. Their
+Theorem 3.1 gives the Pfaffian identity used to compute the precise
+order of the indecomposable class. The Cox presentation alone supplies
+neither its integral normalization nor this order.
+
+Two suggestions in the brainstorm explain the route to the proof.
+The first obtains a divisibility bound by propagating translation
+invariance through the coordinatewise powers of the marked point
+using the infinitesimal Möbius action. A Vandermonde matrix then has
+full rank. The characteristic-free proof instead uses the actual mixed
+jets, so this auxiliary argument carries no small-characteristic
+assumption into the theorem. The second counts selected words by
+telescoping the bounded-height Dyck generating functions
+\(L_0=0,\ L_1=1,\ L_{j+1}=(1-xL_j)^{-1}\).
+The companion proof gives a reversible word-to-tree construction and
+also identifies the height of each individual selector.
+
+* Research leads and the information each bridge could carry
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-999298178c2e
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+1. *Integral factorization at one internal edge.* Take a six- or
+   eight-slot hull with two branching vertices and unequal depths,
+   starting with a collision \(t_1\equiv t_2\bmod p\). The vertex
+   Vandermonde now has nonunit minors. Record the edge length, the
+   intermediate \(\mathrm{SL}_2\) weight and the integral lattices
+   in the two tensor factors. Compare the lattice generated by
+   contracting the proposed vertex cycles with the exact multilinear
+   Smith lattice. A unit index and an algebraic correspondence for
+   contraction are both needed. A nonunit index identifies the weight
+   and prime requiring correction. Use the [[file:report--grassmannian-normalization.org::#balls][existing finite balls]]
+   and [[file:report--six-slot-depth-and-powers.org][equal-depth sextets]] as controls. The trivalent four-leaf
+   counterexample already rules out a criterion using maximum valence
+   alone. This is the highest-priority extension.
+2. *A constructive integral Hodge theorem for elliptic products.*
+   Test whether fundamental classes of rational multiplicity planes,
+   their integral Künneth components and isogeny pushforwards of
+   divisor products exhaust all residual factors. Local planes may
+   be approximated by rational planes only after checking the index
+   of the full connected image. A positive answer on arbitrary trees
+   would treat the non-CM isotypic multilinear problem. Combining
+   different isogeny classes and CM blocks uses the appropriate
+   invariant decomposition. The unrestricted statement is open here.
+3. *Arithmetic descent of the cycles.* For a non-CM elliptic factor
+   over a number field, compare the geometric \(\ell\)-adic Tate
+   lattice with the same saturated matching lattice after extending
+   the field of definition of the isogenies. Then compute the Galois
+   action on generators. Restricting to invariants and averaging
+   denominators can differ integrally. The conference pair gives a
+   concrete quadratic test. A geometric result over a finite extension
+   and integral cycles over the original field are distinct targets.
+4. *Powers of K3 surfaces.* The existing elliptic-to-cubic transfer
+   suggests looking for correspondences with Shioda–Inose or Kummer
+   surfaces. Calculate the pull-push index on the transcendental
+   integral lattice, especially at two, before taking tensor powers.
+   The particular \(X_3\) precedent and its assumptions are recorded
+   in the [[file:report--integral-hodge-matchings.org::#literature][earlier source audit]]. A rational isometry alone cannot transfer
+   this integral statement.
+5. *Moduli of parabolic bundles, tropical trees and mathematical physics.*
+   Manon's factorization suggests which edge weights to try. Tropical
+   Grassmannians record valuations of brackets, and level-truncated
+   fusion spaces give dimension tests, including in the language of
+   anyons. The arithmetic information sought is the elementary divisor
+   of each integral edge contraction. A numerical fusion-path count
+   gives no such divisor or physical realization. No quantum algorithm
+   or physical application is asserted.
+
+** Earlier cubic, arithmetic and reconstruction leads
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-9991924ffd02
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+The [[file:../C1310/report--fano-configuration-and-moving-class.org][fifteen-curve report]] owns the intrinsic binary heart and its
+\(\mathbf F_4\) spread, the conference sign, exotic polarization,
+the index-six Néron–Severi lattice and its Galois module. The proposed
+identification with five real-multiplication-preserving Richelot kernels
+needs an actual correspondence on two-torsion. Other tests are to
+recover the icosahedral subconfigurations in the Klein cubic, compute
+the modular period map with its marking and monodromy, and compare the
+degree-three, five and six permutation discriminants on nonsplit forms.
+Only after verifying the sign characters and the two full images would
+the proposed \(S_5\times_{C_2}S_3\) entanglement follow. For data
+reconstruction, the fifteen-curve matrix offers a small exact test of
+what a rational spectral projector, an integral lattice and reduction
+modulo two can each recover. The abstract analogy with coding or
+isogeny cryptography supplies no security assessment.
+
+The [[file:index.org][remaining C1311 tasks]] retain four other applications of that lattice.
+The cyclic Brauer construction requires lifting a norm relation through
+\(\operatorname{Pic}^0\). The algebraic motive projector requires integral
+control at two and three beyond a rational cohomological splitting.
+Degree-zero divisor intersections can be tested in the Albanese kernel.
+At finite-field specializations one needs the enlarged integral divisor
+lattice before extracting a Brauer order. The [[file:../cubic-threefolds/findings.org::#birational][reciprocal-partner results]]
+also motivate testing transport of polarized, motivic or Fano-marked
+structures under stabilization. Each transport has its own hypotheses.
+
+The [[file:../cubic-threefolds/findings.org::#mirror][Fricke mirror-field work]] remains the primary arithmetic problem.
+Its proposed path runs from an auxiliary elliptic Heegner point via
+the marked residue at 349 and local conditions at seven to a reflected
+ray class. Related ideas include cyclotomic torus isogenies, class-group
+reflection, and auxiliary elliptic isogeny Selmer structures for higher
+symmetric powers. The Hodge calculations in this card supply no new
+localization, Selmer upper bound or analytic order. The
+[[file:../cubic-threefolds/bridges.org][lane bridge notes]] retain separate tests involving Frobenius and Pryms.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23796-6e1f-71be-8059-435c7c8e76e4
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+| Question | Evidence and status |
+|----------+---------------------|
+| Why does a level from mathematical physics appear in Smith form? | Settled for equal-depth distinct branches. The jet condition is Looijenga's level condition, and the integral pivots are counted by the same height statistic. |
+| Why can a rational signed tensor fail to come from one rational three-plane? | Settled for the conference tensor. Its marked plane coordinates force \(b^2-b-1=0\), and both conjugates exist. |
+| How large is the missing contribution on an unequal-depth star? | The companion proof gives the exact order \(p^{\min d_i}\). The six-slot index-25 test checks both the lower-degree quotient and its geometric generator. |
+| What survives a collision of marked directions? | Open in general. A two-vertex computation must identify an integral contraction and compare its index with the saturated word lattice. |
+| Can a Hodge generator or its individual plane descend to the ground field? | Open beyond the cases specified above. Compute the Galois action and integral descent index separately. |
+
+* Evidence and source register
+:PROPERTIES:
+:ID: org:01a23795-bf94-7618-9a93-999099f14bac
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+The [[file:distinct-branch-audit.gp][native PARI/GP checker]] compares integral Smith factors from all
+tensor word evaluations against an independent enumeration of even
+partitions. It tests seven specified configurations at 3, 5, 7 and 11,
+including zero depth, an unequal-depth eight-slot case and a ten-slot
+case. An independent calculation in the integral slot bases saturates
+every proper support before multiplying. For the six slots of depths
+\((2,2,8,10,10,12)\) at five, the proper-product quotient has order
+25 and the single Veronese image fills it. The zero-depth quartet has
+trivial quotient. The checker also verifies all twenty signed complementary minors, both
+six-column arcs and both conics among all 133 projective points over
+\(\mathbf F_{11}\). The [[file:distinct-branch-audit.json][compact output]] and [[file:distinct-branch-audit.sha256][hashes]] are tracked. These
+finite checks do not test the all-degree proof by induction or the
+repeated-branch conjecture. The earlier [[file:quartet-transfer.gp][quartet checker]] independently
+computes several overlapping small cases using actual tensor lattices.
+The chat's 115 trials have no supplied seed or data.
+
+Replay from the Othello root with PARI/GP 2.17.3:
+
+#+begin_src sh
+gp -q -s 256M notes/C1311/distinct-branch-audit.gp > /tmp/distinct-branch-audit.json
+cmp /tmp/distinct-branch-audit.json notes/C1311/distinct-branch-audit.json
+sha256sum -c notes/C1311/distinct-branch-audit.sha256
+#+end_src
+
+The following are partial primary-text reads. Cache keys and SHA-256
+values identify the versions used. Sources on the earlier cubic and
+elliptic-product results are registered in their linked reports.
+
+- [[https://arxiv.org/abs/0906.5096][Sturmfels–Velasco, Blow-ups and spinor varieties]]. arXiv v1,
+  Theorem 3.1 and Lemma 5.1. Cache =arXiv:0906.5096=,
+  =e760495cde71e9207b2ac7fccaf8199c2338f80d7a14725574679cf3a1f28928=.
+- [[https://webspace.science.uu.nl/~looij101/sl2casenew2.pdf][Looijenga, Unitarity of SL(2)-conformal blocks in genus zero]].
+  Author PDF, introduction, Definition 1.1, Remark 1.2 and Lemma 1.3.
+  Cache =Looijenga:sl2casenew2=,
+  =6394dcd10303278ff21c2e13f034db90dca2f21a159769f828722c5685a456f2=.
+- [[https://arxiv.org/abs/0910.0577][Manon, The algebra of conformal blocks]]. arXiv v7,
+  introduction and Theorem 1.1 on degeneration for a marked stable
+  curve. Cache =arXiv:0910.0577=,
+  =03b8f868d992dc566588aaeaba1665a6544d5ffad9c3d4de4ec45c08d2031b15=.
+- [[https://arxiv.org/abs/0710.5916][Howard–Millson–Snowden–Vakil, Six points in projective space]].
+  arXiv v1, §§2.2–2.3 on Gale duality, the double cover and
+  the conic locus. Cache =arXiv:0710.5916=,
+  =d2da258cd8513a9b782a8270baa82acc51bc8d552e18db104967c2a08bffebfc=.
+- [[https://arxiv.org/abs/1103.5255][Howard–Millson–Snowden–Vakil, The geometry of eight points]].
+  arXiv preprint, abstract and opening statement of the skew
+  cubic/quintic duality. Cache =arXiv:1103.5255=,
+  =f2d40f4e75e9726ec57c7ff24f8a34e488bfd191a51a6370fc84d78e36f9f227=.
+- [[https://arxiv.org/abs/1712.08906][Cheltsov–Kuznetsov–Shramov, Coble fourfold and Wiman–Edge sextics]].
+  arXiv v4, abstract and introduction on the conic bundles and
+  their discriminants. Cache =arXiv:1712.08906=,
+  =14c94b0b671cf5e172893086fed33f6600a593d74a5a83efda5384978022c598=.

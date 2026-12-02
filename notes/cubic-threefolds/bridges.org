@@ -7,6 +7,11 @@ source of cycles. The marked mirror-field computation remains the primary
 arithmetic task. Source reading for this comparison was partial for three
 external papers, with zero read in full during this comparison.
 
+The [[file:../C1311/report--chat-bridges-and-leads.org][integral Hodge research map]] follows a second route from the signed
+Clebsch cubic. It identifies its six-slot tensor, explains the two
+conjugate plane lifts and links the elliptic lattice calculation to
+conformal blocks and the gluing problem on a tree.
+
 * The five Clebsch matchings and the ten elliptic fibres
 :PROPERTIES:
 :ID: org:01a23588-c575-75b0-b422-d718e84f5607

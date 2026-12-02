@@ -1,0 +1,222 @@
+#+title: Integral Hodge classes on distinct branches of the elliptic lattice tree
+#+date: 2026-12-02
+
+For a product of mutually isogenous non-CM elliptic curves, fix a prime
+\(p\). If the local lattices occupy distinct branches at one vertex, the
+integral Hodge lattice over \(\mathbf Z_p\) has a basis of products of
+projected abelian subvarieties. The depths can differ. On a multilinear
+support of size \(2m\ge4\), the quotient by products of lower positive
+degrees is cyclic of order \(p^{\min_i d_i}\). This determines exactly
+how much one new abelian \(m\)-fold contributes.
+
+The argument below develops the distinct-branch suggestion from chat.
+The exact quotient for unequal depths also follows. A card-level proof
+and finite controls are available for review. Repeated directions in a
+multilinear support require a separate argument. In particular, a power
+repeats directions even when its original factors occupied distinct ones.
+The [[file:report--chat-bridges-and-leads.org][research map]] relates the construction to the earlier Clebsch tensor,
+the conformal-block filtration and the first open gluing problem.
+
+* Local lattices and normalized classes
+:PROPERTIES:
+:ID: org:01a23795-c388-7261-b1e7-e3d18cfcb77e
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+Write \(R=\mathbf Z_p\). Identify the factors' rational first cohomology
+through elliptic isogenies. Relative to a representative \(M=R^2\) of
+the chosen vertex, rescale each lattice to
+\(L_i=\langle x_i,p^{d_i}z_i\rangle\), where \([x_i,z_i]\) is a unit,
+\([u,v]=\det(u,v)\), and \([x_i,x_j]\) is a unit for \(i\ne j\).
+Homotheties multiply all tensors on a fixed support by a common scalar
+and respect products between disjoint supports. Order the slots by
+increasing \(d_i\), breaking ties once. Zero depths can also be used
+when auxiliary distinct directions have been supplied, as in the shift
+argument below. There are at most \(p+1\) distinct directions.
+
+The rational multilinear Hodge space on \(2m\) slots is the diagonal
+\(\mathrm{SL}_2\) invariant space, with the Tate twist understood. Its
+dimension is the Catalan number \(C_m\). The central integral lattice
+\(W\) has a noncrossing matching basis by the
+[[file:report--integral-hodge-matchings.org][matching argument]]. Identify \(M\) with its dual by the determinant.
+Put \(D=\sum_i d_i\). For a multilinear polynomial \(F\), write \(F_J\)
+for its value at the word with \(z_i\) in slots \(J\) and \(x_i\)
+elsewhere. Integrality at the actual slots is equivalent to
+\(p^{-D+\sum_{i\in J}d_i}F_J\in R\) for every \(J\). Indeed the dual
+basis, up to units, is \(p^{-d_i}[x_i,-],[z_i,-]\).
+These evaluations give all tensor coordinates.
+
+For a block \(B\) of size \(2r\), let \(v_i=\operatorname{Ver}_{r-1}(x_i)\)
+in the ordinary monomial basis in two variables. Put
+\[
+ G_B(w)=\det(v_i\otimes w_i)_{i\in B},\qquad
+ w_B=\sum_{i\in B}d_i-\sum_{\text{first }r-1\text{ in } B}d_i .
+\]
+The primitive class supplied by the connected image cycle on \(B\) is
+\(Z_B=p^{w_B}G_B\), up to a unit. Here is the index calculation that
+allows us to use this class integrally.
+
+There is a split surjection \(R^{2r}\to R^{r-1}\) given by subtracting
+adjacent coordinates, sending \(v_i\otimes w\) to
+\([x_i,w]\operatorname{Ver}_{r-2}(x_i)\), up to a common choice of sign.
+Its kernel consists of the \(r+1\) independent coordinates of the
+degree-\(r\) monomials with their shared entries repeated. Any \(r+1\)
+shallow columns \(v_i\otimes x_i\) span this kernel by the homogeneous
+Vandermonde determinant. In the quotient every set of \(r-1\) deep
+columns \(v_i\otimes p^{d_i}z_i\) has determinant valuation equal to the
+sum of its depths. Their lattice therefore has index with valuation
+equal to the sum of the smallest \(r-1\) depths. For \(r=1\) the
+quotient is zero and the index is one. The same calculation on exactly
+\(2r\) columns shows \((G_B)_J=0\) for \(|J|<r-1\). Every
+\(|J|=r-1\) gives a unit, the product of the two Vandermonde determinants
+on \(J\) and its complement and the transverse brackets on \(J\).
+
+To see the geometric normalization, choose rational lifts for the
+\(x_i\) in the central marking. Preserving their lines to precision
+\(p^{d_i}\) preserves \(L_i\), and one can also preserve each residue
+line. A central rational basis can be chosen by the same approximation.
+The matrix of the \(v_i\) defines a rational homomorphism from \(E^r\)
+to the product. Clear denominators and use its connected image. On
+integral first cohomology the image of restriction to a connected
+abelian subvariety is surjective, since the quotient has free integral
+homology. In the rational source coordinates its pullback lattice is
+therefore the full lattice spanned by the shallow and deep columns
+above. Integration on the connected image divides the determinant of
+the test forms by this lattice index, as in the
+[[file:report--grassmannian-normalization.org][image normalization proof]]. The target volume contributes \(p^{\sum_{i\in B}d_i}\).
+This proves the exponent \(w_B\) for the fundamental class itself.
+The integral elliptic Künneth projectors, given by the origin, the
+diagonal and their complements, extract its multilinear component.
+Clearing the parametrization denominators does not change its image.
+
+* A unit pivot for each plane tree
+:PROPERTIES:
+:ID: org:01a23795-c388-7261-b1e7-e3d0cdefc0b1
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+Partition the support into nonempty even blocks. For a partition \(P\),
+take \(G_P=\prod_{B\in P}G_B\) and \(Z_P=\prod_{B\in P}Z_B\).
+Let \(I(P)\) be the union of the first \(r-1\) slots in each block
+of size \(2r\). Order word rows by increasing depth sum, then increasing
+cardinality, then preferring earlier indices at the first difference.
+Every nonzero word must vary at least \(r-1\) slots per block. The first
+possible row is \(I(P)\), where the unscaled coefficient is a unit.
+No earlier row survives. The exponent in the scaling of \(Z_P\) is
+\(D-\sum_{i\in I(P)}d_i\), so its coefficient in the actual dual basis
+at the same row is also a unit. Thus distinct selectors give a unit
+triangular minor both centrally and after scaling.
+
+Here is a counting proof. A selectable binary word is a shuffle of
+words \(1^k0^{k+2}\), one for each block. For a length-\(2m\) word with
+\(s\) ones it requires \(b=m-s\) blocks. Let \(O(q)\) count the ones
+before the \(q\)-th zero. Start at the first zero. Assign all currently
+unassigned preceding ones to the current block, say \(c_j\) of them,
+and take the next \(c_j+2\) zeros. Ones passed en route wait for the next
+block. The next starting zero has index \(q_{j+1}=O(q_j)+2j+1\).
+
+To prove completeness, take any witnessing shuffle, ordering its blocks
+by first zero at positions \(a_1,\ldots,a_b\) in the zero list. The first
+\(a_{j+1}-1\) zeros belong to the first \(j\) blocks. The ones assigned
+to those blocks all precede zero \(a_j\). Hence
+\(a_{j+1}\le O(a_j)+2j+1\), giving \(a_j\le q_j\) by induction.
+For \(j\le b\), \(q_j\le s+2j-1\) lies in the zero list. Thus
+\(O(q_b)=s\), and the greedy procedure finishes exactly at the last
+zero. Conversely a completed greedy parse witnesses the selection.
+
+Strip the initial \(1^{c_1}\). Slice the rest at the successive
+starting zeros. Slice \(j\) begins with a zero and contains \(c_j+2\)
+zeros and \(c_{j+1}\) ones, with \(c_{b+1}=0\). Delete its initial
+zero. The runs of zeros separated by its ones now give \(c_{j+1}+1\)
+nonnegative child counts summing to \(c_j+1\). Read the slices in
+reverse order, preserving order within each slice. They prescribe the
+successive levels of a rooted ordered tree, starting with one root.
+Its height is \(b\) and its number of edges is
+\(\sum_j(c_j+1)=s+b=m\). Conversely the ordered child counts at each
+level reconstruct every slice and the stripped prefix. This bijection
+gives exactly \(C_m\) selectors, stratified by tree height. At each
+selector choose its greedy partition once.
+
+* Smith factors and the indecomposable quotient
+:PROPERTIES:
+:ID: org:01a23795-c388-7261-b1e7-e3cf618da230
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+The unit minors now have full rational Hodge rank. Each set of columns
+spans a primitive lattice in its ambient tensor module, hence equals
+the entire intersection with the rational invariant subspace. In these
+two bases the inclusion of the actual Hodge lattice into \(W\) is
+diagonal, with exponents \(D-\sum_{i\in I(P)}d_i\), ordered as needed
+for Smith form. Other elliptic Künneth blocks reduce to smaller
+multilinear supports and point classes. These conclusions are local at
+\(p\). Local generation at every prime by actual algebraic cycles
+implies integral generation globally since the quotient is a finitely
+generated abelian group.
+
+At equal positive depth \(d\), a height-\(b\) tree gives exponent
+\((m+b)d\). The multiplicities below are in order of increasing height.
+
+| Slots | Multiplicities |
+|-------+----------------|
+| 4 | 1, 1 |
+| 6 | 1, 3, 1 |
+| 8 | 1, 7, 5, 1 |
+| 10 | 1, 15, 18, 7, 1 |
+
+Fix \(m\ge2\) and put \(t=\min d_i\). Every basis element except the
+unique single-block \(Z_S\) is a proper product. To determine its order
+modulo all proper products, replace \(d_i\) by \(d_i-t\), keeping the
+same directions and tie order. On a partition with \(k\) blocks the
+scaling changes by \(p^{(m+k)t}\). At the smaller depths, every such
+product has integral coordinates in the selected basis. Its coefficient
+on the single-block basis vector at the original depths is therefore
+divisible by \(p^{(k-1)t}\). Expanding arbitrary lower-degree classes on
+their proper supports reduces to these products. This gives the lower
+bound \(p^t\).
+
+For the reverse bound split the ordered support \(S\) into the first
+\(m\) and last \(m\) slots. Take the auxiliary \(y_i\) equal to one
+basis vector on the first half and the other on the second. For an even
+\(T\) of size \(2r\) the homogeneous Okada identity is, up to ordering,
+\[
+ \operatorname{Pf}\left(\frac{[w_i,w_j][y_i,y_j]}{[x_i,x_j]}\right)_{T}
+   =\frac{G_T(w)G_T(y)}{\prod_{i<j\in T}[x_i,x_j]} .
+\]
+The denominators are units. On \(S\) and on \(S-\{1,j\}\) for \(j\)
+in the last half, the auxiliary determinant factors as two unit
+Vandermondes. Row-one expansion expresses \(G_S\) as a sum of
+\([w_1,w_j]G_{S-\{1,j\}}\) with unit coefficients. For every such
+\(j\) the sum of the two normalization exponents is \(w_S+d_1\).
+Consequently \(p^t Z_S\) is decomposable. Together the two bounds
+identify the full quotient with \(R/(p^t)\). The formula concerns
+positive-codimension products in the multilinear block. Projecting a
+product onto this block only retains terms with disjoint supports.
+
+For example, start with one elliptic curve and modify each of \(N\)
+slots only at \(p\), along distinct branches. At other primes the central
+matching argument applies. In each codimension \(m\ge2\) the global
+quotient by products of lower-degree Hodge classes is then
+\[
+ \bigoplus_{\substack{S\subseteq\{1,\dots,N\}\\|S|=2m}}
+       \mathbf Z/p^{\min_{i\in S}d_i}\mathbf Z .
+\]
+Any block with a degree-two elliptic slot factors off its point class.
+The remaining multilinear supports are independent direct summands by
+the integral Künneth projectors. Choosing \(p+1\ge 2m\) and all depths
+positive gives an algebraic indecomposable in any requested codimension.
+
+* Evidence and remaining gates
+:PROPERTIES:
+:ID: org:01a23795-c388-7261-b1e7-e3cef11ed61a
+:ADDED: [2026-12-02 Wed 09:28]
+:END:
+
+The [[file:quartet-transfer.json][earlier Smith calculations]] tested four-, six- and eight-slot examples.
+The [[file:distinct-branch-audit.json][companion checks]] test the unequal-depth formula in central
+matching coordinates and the conference example. See the
+[[file:report--chat-bridges-and-leads.org][research map]] for replay, literature read depths and the proposed
+two-vertex test. Chat reported 115 further random trials. Their inputs
+were not supplied and are excluded from our evidence. Independent
+review of the full written proof, especially its cycle normalization and
+the integral gluing question for a repeated direction, remains open.
