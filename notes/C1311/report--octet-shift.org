@@ -290,7 +290,7 @@ many extra cycles the full product requires.
 | Can two independent high-order directions be necessary already in codimension four at two? | Yes. The two factors in the displayed stretched family are both realized geometrically. Taking \(b=p^t\) with large \(t\), then \(N\) large, makes both orders arbitrarily large. The derivative certificate also covers composite \(b\). |
 | Why did earlier equal-depth examples need just one fourfold? | Their quadratic proper products saturate. Here the pair of slots 3 and 4 detects an independent quadratic defect. A fixed-ray calculation determines it before the final common shift. |
 | Can a single shift make two elementary divisors grow indefinitely on fixed distinct rays? | No. There is only one highest jet. The second exponent in this example grows by changing the rays and the offsets. |
-| Do tangent directions repair every quadratic defect on an octet? | Open. Determine whether the joint quadratic images of the marked tangent spaces and the proper products always saturate the seven-dimensional lattice. The general integral Hodge statement for arbitrary octets remains open. |
+| Do tangent directions repair every quadratic defect on an octet? | The [[file:report--octet-triangles.org::#theorem][subsequent triangle proof]] settles the leading lattice for all distinct fixed rays and offsets at every prime. One tangent suffices beyond proper products. The full finite-depth problem remains open. |
 
 The [[file:octet-shift.gp][generator]], [[file:octet-shift.json][certificate]] and [[file:octet-shift.sha256][manifest]] use PARI/GP 2.17.3,
 native Ergodis and jq. In manifest order the byte counts are 12,921,

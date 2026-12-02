@@ -18,6 +18,7 @@ The mirror-field computation concerns a different curve over a quadratic field.
 | [[file:../C1311/report--free-row-generation.org][Which elliptic products satisfy integral Hodge in codimension three?]] | All products of complex elliptic curves, also in dimension three. Every degree is covered through seven factors. An explicit sixfold still has \(m^6\) independent order-30 classes modulo lower products on its \(m\)-th power. |
 | [[file:../C1311/report--octet-depth.org::#gaps][Can one prime force algebraic generators of unbounded codimension?]] | Yes. Even at two, sufficiently separated depths give algebraic generation and cyclic middle quotients of unbounded order. On two explicit eightfold families the fourfold generator has exact order \(2^{\max(0,N-2)}\). |
 | [[file:../C1311/report--octet-shift.org::#theorem][Can two independent fourfolds both be necessary?]] | Yes. On explicit elliptic eightfolds the quotient by lower products is \(\mathbf Z/b\oplus\mathbf Z/b^{N-4}\) for every \(b\ge2\) and all sufficiently large \(N\). Two projected fourfolds fill it. Both orders can grow without bound in fixed dimension. |
+| [[file:../C1311/report--octet-triangles.org::#theorem][Can any sufficiently deep fixed octet need a third fourfold?]] | Two suffice beyond lower-degree products, and some examples need both. At any prime one may fix eight distinct local directions and arbitrary depth offsets, then increase their common depth. |
 | [[#elliptic-sextets][Can a sextet need a new algebraic cycle?]] | On binary families the quotient by lower products is cyclic of order \(2^{N-1}\) or \(2^N\). An explicit abelian threefold supplies a generator in each case. |
 | [[#quantum-papers][Which quantum comparisons are available?]] | The discrepancy-one flip and Hodge-atom papers supply comparison tools. Birational invariance of the framed monodromy count has two explicit hypotheses. |
 | [[#basis][What spans the Selmer group on 176c2?]] | Two explicit Fano cycles give an unconditional, computer-assisted integral basis. Independent checks requested by Fable are listed with the proof. |
@@ -403,8 +404,18 @@ This permits arbitrarily high generating codimension and arbitrarily
 large torsion order with just the prime two. On the [[file:../C1311/report--octet-shift.org::#theorem][unequal-depth family]]
 a second generator survives modulo the Veronese, detected by one
 quadratic test on slots 3 and 4. A tangent fourfold fills it at every
-stretch for sufficiently large common depth. The general eightfold
-problem remains open. See the [[file:../C1311/report--octet-depth.org::#gaps][general argument]].
+stretch for sufficiently large common depth.
+
+The [[file:../C1311/report--octet-triangles.org::#theorem][sharp two-fourfold bound]] now covers *every* fixed set of eight
+distinct local directions and fixed depth offsets for mutually isogenous
+non-CM factors. At any prime and every sufficiently large common shift,
+pair-times-sextet products supply six saturated directions in the
+seven-dimensional quadratic layer. Their [[file:../C1311/report--octet-triangles.org::#cycles][weighted triangle boundaries]]
+come from the tree of residue discs. One tangent fourfold supplies the
+seventh direction when needed, and the Veronese supplies the top one.
+For a family modified only at that prime this gives integral Hodge
+algebraicity on the eightfold in every degree. The depth threshold
+depends on the chosen data. Arbitrary finite depths remain open.
 
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:

@@ -1,0 +1,366 @@
+#+title: Two fourfolds suffice on sufficiently deep elliptic eightfolds
+#+date: 2026-12-02
+
+* A sharp bound along every fixed octet of distinct rays
+:PROPERTIES:
+:CUSTOM_ID: theorem
+:ID: org:01a238ef-0f72-767c-b5ff-694a36ce9397
+:ADDED: [2026-12-02 Wed 15:45]
+:END:
+
+Fix a prime \(p\) and eight mutually isogenous complex elliptic factors
+without complex multiplication. In one rational elliptic marking choose
+eight local frames \((x_i,z_i)\) with distinct lines \(\mathbf Q_p x_i\),
+and fix integer offsets \(\delta_i\). Prescribe the local slot lattices
+\[
+       L_i(N)=\langle x_i,p^{N+\delta_i}z_i\rangle_{\mathbf Z_p}.
+\]
+There is a threshold depending on these data. At every larger common
+shift, lower-degree products and at most two projected abelian fourfolds
+generate the integral Hodge lattice of the eight-singleton block over
+\(\mathbf Z_p\). One fourfold is the cubic Veronese. The other, when
+needed, is obtained by perturbing two multiplicity rows. These are
+algebraic cycles on the given product, using integral Künneth projection.
+
+The quotient by *all* lower products is eventually
+\[
+           \mathbf Z/p^e\ \oplus\ \mathbf Z/p^{N+c}
+\]
+with fixed \(e\geq0\) and \(c\in\mathbf Z\). An exponent zero denotes a
+trivial factor. The [[#detector][scalar test]] computes \(e\). The
+[[file:report--octet-shift.org::#theorem][stretched family]] attains two necessary generators and arbitrarily large
+\(e\) at any prescribed prime. This settles the quadratic-layer question
+left by the [[file:report--octet-shift.org::#limit][fixed-ray shift theorem]].
+
+In particular, take a product with these local lattices at \(p\) and
+identical elliptic slot lattices away from \(p\). Every integral Hodge
+class on the eightfold is algebraic, in every codimension, for all
+sufficiently large shifts. The other Künneth blocks use at most six
+singleton slots and point classes, covered by the [[file:report--free-row-generation.org::#separation][six-slot theorem]].
+The same local-to-global conclusion holds when the condition is imposed
+at each of finitely many exceptional primes, with the corresponding
+threshold at each. These statements concern the eightfold itself.
+Arbitrary finite depths and the eight-slot CM case remain open. The background source check covered one published theorem in part,
+with zero sources read in full for this report.
+
+* The seven quadratic coefficients as bilinear forms
+:PROPERTIES:
+:CUSTOM_ID: gale
+:ID: org:01a238ef-0f72-767c-b5ff-69493f0037d4
+:ADDED: [2026-12-02 Wed 15:45]
+:END:
+
+Write \(K=\mathbf Q_p\), \(O=\mathbf Z_p\). A word coefficient evaluates
+a multilinear invariant with the transverse vector in a chosen subset
+of slots and the marked vector in every other slot. The common shift
+multiplies a word of size \(j\) by \(p^{Nj}\). Before the shift the
+four successive rational leading spaces have ranks \(1,5,7,1\). For
+a leading vector of degree \(j\), first lift it with all lower words
+exactly zero. On the shifted lattice normalize by \(p^{-Nj}\). For
+large \(N\) its higher words vanish modulo \(p\). This works for any
+fixed finite list of lifts. On each leading space its integral lattice
+is the intersection with the integral word coordinates. The earlier
+[[file:report--octet-shift.org::#limit][basis and shift proof]] justifies passage from these symbols to the
+actual integral lattice.
+
+Choose one affine chart over \(K\) for the eight marks \(t_i\). In that
+chart write \(x_i=s_i(1,t_i)\) and
+\(z_i=a_i(1,t_i)+b_i(0,1)\). On a leading quadratic word all terms
+with fewer than two transverse replacements vanish. Its coefficient
+therefore differs from the affine Hessian by the common factor
+\(\prod s_i\) and the two slot factors \(u_i=p^{\delta_i}b_i/s_i\).
+The common factor can be absorbed into the bilinear form. The \(u_i\)
+are retained separately, including their valuations.
+
+Put \(P(T)=\prod_i(T-t_i)\) and
+\[
+  b_i'=w_i(1,t_i,t_i^2,t_i^3,t_i^4),\qquad w_i=u_i/P'(t_i).
+\]
+The quadratic symbols are the values \(F(b_i',b_j')\), for symmetric
+bilinear forms \(F\) on \(K^5\) satisfying \(F(b_i',b_i')=0\) for all
+eight slots. Here is a derivation. For the affine invariant, differentiate
+the three infinitesimal projective transformations with vector fields
+\(1,t,t^2\). At a zero with vanishing gradient the Hessian annihilates
+all three vectors. Multiaffinity gives diagonal zero. The five columns
+\((t_i^k/P'(t_i))_i\), \(0\le k\le4\), form a basis of the annihilator
+of the three Vandermonde columns by polynomial interpolation. This gives
+the bilinear form description after applying the slot factors. Its
+dimension is seven. Restriction to the diagonal of the moment curve
+gives all polynomials of degree at most eight, and evaluation at eight
+distinct marks imposes eight independent conditions on fifteen symmetric
+entries. Thus it accounts for the entire rational leading space.
+
+The integral structure matters at two as well as at odd primes. Form
+\(M=\sum_i O b_i'\) and choose five of the eight generators giving a
+basis of *this lattice*, by reduction modulo \(pM\). Integral word
+values and exact zero diagonals imply \(F(M,M)\subset O\). In the
+chosen basis the ten off-diagonal entries determine the form, and the
+other three diagonal equations cut out a saturated submodule of
+\(O^{10}\). Its ten coordinate functionals therefore generate the
+integral dual of the seven-dimensional lattice. This works even when
+every mark reduces to the same point in the original affine chart.
+
+* Six directions are generated by triangles at every prime
+:PROPERTIES:
+:CUSTOM_ID: cycles
+:ID: org:01a238ef-0f72-767c-b5ff-6948f2060525
+:ADDED: [2026-12-02 Wed 15:45]
+:END:
+
+Write \(F(X,Y)\) for the form on two moment vectors with unit leading
+coordinate. Then \(F(T,T)=\lambda P(T)\). The subspace with
+\(\lambda=0\) consists of \((X-Y)^2 S(X,Y)\) with \(S\) symmetric of
+bidegree at most \((2,2)\). It has dimension six. The bracket on slots
+\(i,j\) times the top sextet determinant on the complement has zero
+quadratic rows meeting either removed slot: both replacements are
+needed in the sextet. Its polynomial vanishes identically upon setting
+either variable to \(t_i\) or \(t_j\) by interpolation. In particular
+its diagonal has a double zero at each and \(\lambda=0\). The remaining
+bidegree and the two prescribed rows force its polynomial, up to scalar, to be
+\[
+ (X-Y)^2 q_{ij}(X)q_{ij}(Y),\qquad q_{ij}(X)=(X-t_i)(X-t_j).
+\]
+The symbol is nonzero by the sextet Vandermonde formula. For its
+primitive geometric normalization, after the common shift normalize the bracket
+by its nonzero value, and the sextet by its least quadratic valuation.
+Their minima multiply on disjoint slots. The [[file:report--grassmannian-normalization.org::#balancing][fixed-product balancing lemma]]
+realizes the primitive determinant on the sextet.
+
+Let \(A\) be the five Gale basis indices. Set
+\[
+ h_a=w_a\prod_{l\in A\setminus\{a\}}(t_a-t_l),\qquad
+ \gamma_{ab}=h_a h_b(t_a-t_b)\quad(a<b).
+\]
+For a removed pair in \(A\) the ten basis entries are zero except on
+the edges of its complementary triangle \(a,b,c\). Substituting the
+displayed \(q_{ij}\) and multiplying by that triangle's Vandermonde
+gives its signed boundary with edge weights \(\gamma\). For \(a<b<c\)
+the signs on \(ab,ac,bc\) are \(+,-,+\), up to global sign. Ordinary
+triangle boundaries span the six-dimensional cycle space of the
+complete graph on five vertices. Thus the rational space with
+\(\lambda=0\) is precisely the edge-weighted cycle space. Its integral
+lattice consists of the weighted circulations \((\gamma_e f_e)_e\)
+for which all entries are integral, with \(e\) ranging over the ten edges.
+
+Here the primitive triangle boundaries already saturate. For any
+integer \(r\), retain the edges with \(v_p(\gamma_{ab})\ge r\).
+After rescaling the affine coordinate we may take all marks integral;
+a common rescaling of the displayed edge weights merely shifts the
+thresholds. The common initial segment of leaves \(a,b\) in the
+tree of residue discs has length \(v_p(t_a-t_b)\). Extend each
+leaf to depth \(C-2v_p(h_a)\) with \(C\) sufficiently large. Then
+the distance between two leaves is \(2C-2v_p(\gamma_{ab})\).
+The retained graph is the intersection graph of balls of radius
+\(C-r\) in the geometric tree, for thresholds with any retained
+edges and sufficiently large \(C\).
+
+The classical subtree characterization of chordal graphs applies here.
+For the needed direction, root the tree and choose a ball whose closest
+point to the root has greatest depth. Every intersecting ball contains
+that point, so its neighbors form a clique. Remove it and repeat.
+It follows by splitting cycles along chords that every circulation in
+a threshold graph over \(\mathbf F_p\) is a sum of triangle boundaries.
+For an integral weighted circulation let \(s=\min_e v_p(f_e)\).
+The reduction of \(p^{-s} f\) is a circulation on the threshold graph
+at \(-s\). Lift a triangle decomposition and subtract the corresponding
+multiples of \(p^s\) times weighted triangle boundaries. Each multiple
+is integral and belongs to the lattice of the primitive triangle.
+The least coefficient valuation increases. Iteration converges in the
+closed lattice generated by the ten primitive triangles. This proves
+saturation over \(O\), including residue characteristic two.
+
+Gavril's [[https://doi.org/10.1016/0095-8956(74)90094-X][subtree theorem]] supplies the graph-theoretic precedent. Read
+depth: partial, published version, abstract and Theorem 3 statement and
+opening proof. Cache key =10.1016/0095-8956(74)90094-X=, SHA-256
+=4d64c7926248a82764e86fb7d9a2dcb37e74365a2be4a8a07dec2f1ef860fd59=.
+The weighted edge lattice and its identification with sextet symbols
+are derived above.
+
+* One tangent supplies the seventh direction when necessary
+:PROPERTIES:
+:CUSTOM_ID: tangent
+:ID: org:01a238ef-0f72-767c-b5ff-6947ee5eb52d
+:ADDED: [2026-12-02 Wed 15:45]
+:END:
+
+Choose three indices \(i,j,k\). In the fourfold determinant keep six
+cubic Veronese rows fixed, let rows \(i,j\) vary, and set both to the
+row at \(k\). The determinant vanishes at this base point. Its
+differential has rational rank six by the [[file:report--octet-depth.org::#tangent][simple base-point calculation]].
+Its order-two part has quadratic image precisely
+\[
+               H_{ij}=H_{ik}=H_{jk}=0.
+\]
+To see the inclusion, in each derivative one pair of multiplicity rows
+is equal. Factor off the bracket of that pair. Projection from its
+Veronese row sends the five remaining fixed rows to conic rows. If
+their five test directions are held fixed, their tensor rows span at
+most the four-dimensional space of binary cubics. The residual sextet
+determinant therefore vanishes for every value of its free test slot.
+Thus every tangent vanishes when only the three chosen tests vary.
+Its first derivatives are supported on the other five marks and satisfy
+the three independent projective relations. Their rank is at most two.
+
+The kernel of these first derivatives in the rank-six tangent has
+dimension at least four. Its quadratic image is injective. The only
+rational direction of order at least three is the full Veronese,
+and every tangent vanishes when the three chosen *test* directions all
+coincide because of the bracket factors. The full Veronese is nonzero
+on some such tests: set those three and a fourth slot to one basis
+vector, the other four to the second, and use the two nonzero
+four-row Vandermonde determinants. Finally the three pair evaluations
+are independent on the rational quadratic space. In \((X-Y)^2 S(X,Y)\)
+use symmetric products of the degree-two Lagrange polynomials at the three
+marks to isolate each pair. The claimed kernel has dimension four, proving
+equality.
+
+Every primitive symbol in its saturated lattice is accessible at large
+depth. Lift the symbol to a tangent with lower words exactly zero.
+Clear the finitely many higher-word denominators by the common shift.
+At this fixed depth the derivative \(D(a,b)\) is the projective limit
+of actual determinants on rows \(v_k+\epsilon a,v_k+\epsilon b\),
+since the bilinear remainder after division by \(\epsilon\) is
+\(\epsilon F(a,b)\). Take \(v_p(\epsilon)\) sufficiently large and
+balance the resulting rational plane on the actual product. The
+primitive projected class has the required reduction up to a unit.
+For local marks in \(\mathbf Q_p\), rational approximation of all
+multiplicity rows preserves this primitive projective reduction.
+This uses an actual fourfold and does not divide its cycle class.
+
+Suppose a nonzero residual functional \(\eta\) annihilates the proper
+symbols. Project the ten dual edge evaluations in the Gale basis
+modulo the line \(\langle\eta\rangle\). They span dimension six. If a
+triangle has three independent projected edges, its three integral
+evaluations map onto \(O^3\). The saturated coordinate kernel reduces
+onto the residual kernel, and \(\eta\) is nonzero there. A tangent
+fourfold therefore detects it.
+
+Otherwise any six independent projected edges form a triangle-free
+graph. A triangle-free graph with six edges on five vertices is
+\(K_{2,3}\): a vertex of degree at least three exists, its neighbors
+are independent, and degree four would leave at most four edges.
+In the degree-three case the remaining vertex must join all three
+neighbors. Every within-part edge projects to zero: its vector lies
+in two disjoint pairs of independent cross-edge spans by triangle
+dependence. Remove the two vertices of the smaller part in a
+pair-times-sextet product. Its primitive symbol has zero rows meeting
+either vertex and some unit entry among the ten basis coordinates.
+That entry is internal to the other part, hence a multiple of
+\(\eta\) modulo \(p\). This contradicts annihilation. Since proper
+symbols already span six saturated directions, at most one tangent
+is needed.
+
+* Computing the bounded factor by a scalar
+:PROPERTIES:
+:CUSTOM_ID: detector
+:ID: org:01a238ef-0f72-767c-b5ff-69465a45562f
+:ADDED: [2026-12-02 Wed 15:45]
+:END:
+
+For \(H_{ab}=F(b_a',b_b')\) in the five basis slots define
+\[
+     d(H)=\sum_{a<b\,\in A}\frac{H_{ab}}{h_a h_b}.
+\]
+Lagrange interpolation gives the vector at infinity as
+\(\sum_{a\in A} b_a'/h_a\). Comparing the leading coefficient of
+\(F(T,T)\) gives \(\lambda=2d(H)\) in \(K\). Use the same \(d\) on
+both source and target lattices, also at two. If \(S\) denotes the
+full integral quadratic lattice, its image under \(d\) is a principal
+fractional ideal. The pair-times-sextets generate its saturated kernel.
+
+For a split \(U|V\) into quartets let \(Q_U(X)=\prod_{i\in U}(X-t_i)\),
+and define
+\[
+ m_{U|V}=\min_{i\in U}v_p(w_i Q_V(t_i))+
+          \min_{j\in V}v_p(w_j Q_U(t_j)).
+\]
+Its proper product is proportional to
+\(Q_U(X)Q_V(Y)+Q_U(Y)Q_V(X)\). Indeed the affine first-derivative
+circuit of a quartet has coordinates proportional to
+\(u_i/Q'_U(t_i)=w_i Q_V(t_i)\); the two circuits multiply on disjoint
+slots. In the displayed normalization the least word valuation is
+\(m_{U|V}\), and \(d=1\). After making the symbol primitive the valuation
+of its detector is \(-m_{U|V}\). Thus the bounded exponent is
+\[
+        e=\min_{U|V}(-m_{U|V})-v_p(d(S)),
+\]
+using 35 unordered splits and one rank-seven lattice. A basis of \(S\)
+comes from the eight exact diagonal equations. This avoids a Smith
+calculation on the full 256-word Hodge lattice to obtain this exponent.
+
+Degrees zero and one are generated integrally by matching products and
+quartet circuits by the [[file:report--octet-shift.org::#detector][minimum-minor argument]]. In the fixed-shift
+limit the only proper products contributing to degree two there have
+types \(2+6\) or \(4+4\). The lower projection of the limiting proper
+lattice consequently has cokernel \(O/p^e\). The earlier
+[[file:report--octet-shift.org::#limit][shift theorem]] splits it from the line generated by the top Veronese
+at all sufficiently large shifts. Choosing the tangent and Veronese
+representatives together with the lower products gives generators on
+the actual lattice, by reduction modulo \(p\). A sufficient depth is effective for rational input. Choose the fourteen
+lifts just used, with primitive leading word vectors. For each lift
+\(Y\) of degree \(j\) and each nonzero higher word \(w\), require
+\[
+       N\ \ge\ \left\lceil\frac{1-v_p(Y_w)}{|w|-j}\right\rceil.
+\]
+Take the maximum over this finite list and the lower bounds for
+nonnegative slot depths. At and above it the higher entries vanish
+modulo \(p\). Tangent approximation is then performed at the chosen
+depth. This gives a sufficient threshold, dependent on the lifts.
+
+At finitely many bad primes the two global fourfolds can also be chosen simultaneously. Approximate the respective local eight-by-four rational plane matrices
+at each prime and then apply fixed-product balancing. At primes where
+all elliptic lattices agree, lower products already generate.
+
+* Checks and mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a238ef-0f72-767c-b5ff-694519fde462
+:ADDED: [2026-12-02 Wed 15:45]
+:END:
+
+The [[file:octet-triangle.gp][PARI/GP 2.17.3 checker]] constructs the Hessians independently from the
+105 bracket matchings, compares them with the Gale forms, and evaluates
+each of the 56 tangent determinants on one marking per unordered triple.
+It verifies the weighted triangle identities in a minimum-valuation Gale
+basis, tests primitivity in that basis, and compares the scalar formula
+with the Smith invariants of all 63 primitive proper symbols. The ranks
+below refer to the residue field. The two binary cases also have
+independent native Ergodis rank checks on the full matrices of 28, 63
+and 252 columns. See the
+[[file:octet-triangle.json][exact output]] and [[file:octet-triangle.sha256][manifest]]. The generator is 7,028 bytes and the
+output is 259 bytes. Run the commands below from the Othello root.
+The finite calculations exercise the rational identifications and the
+integral normalization on five inputs. The argument above supplies the
+universal quantifier.
+
+| Rays and offsets (listed in the checker) | Prime | Pair and sextet | All proper | With tangents | Bounded factor |
+|-----------------------------------------+-------+-----------------+------------+---------------+----------------|
+| Earlier two-generator example           |     2 |               6 |          6 |             7 | Order 2        |
+| Consecutive marks, equal offsets        |     2 |               6 |          7 |             7 | Trivial        |
+| Three-adic clustered marks              |     3 |               6 |          7 |             7 | Trivial        |
+| Five-adic clustered marks               |     5 |               6 |          7 |             7 | Trivial        |
+| Stretched two-generator family at nine  |     3 |               6 |          6 |             7 | Order 9        |
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/octet-triangle
+gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_TRIANGLE_RANKS=1 gp -fq -s 256M "$base.gp" | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    actual=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$actual" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 6
+)
+#+end_src
+
+| Question | Disposition |
+|----------+-------------|
+| Why do the 28 pair-times-sextet products repeatedly have rank six? | Settled. Ten of them, chosen from an integral Gale basis, give weighted triangle boundaries. Tree contact makes every threshold graph chordal and the diagonal-zero lattice saturated. |
+| How much can tangents add? | Settled for the quadratic layer. One suffices and the stretched examples require it. The single growing factor lies in the separate top degree. |
+| What remains before all elliptic eightfolds? | At finite depth, higher word coefficients of lifts may be nonintegral after leading normalization. Determine when the triangle decomposition lifts through the full word filtration, starting with two and three. CM factors have a different rational invariant space. |
+| What remains before manuscript circulation? | External verification of the geometric balancing and the integral arguments, and the existing C1311 priority audit. This report makes no priority claim. |

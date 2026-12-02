@@ -147,12 +147,19 @@ the [[file:report--octet-shift.org::#limit][general shift theorem]] allows just 
 The [[file:report--octet-shift.org::#kernel][marked kernel example]] also requires two fourfolds beyond its six
 tangent spaces, even when its ambient product requires only one.
 
-Determine whether the quadratic images of all marked tangent spaces and
-proper products saturate the seven-dimensional quadratic lattice for
-arbitrary binary octets. A failure must supply its detector and residual
-index. Also determine when the primitive fourfolds generate an arbitrary
-fixed contraction kernel, and establish separation at two and three;
-the [[file:report--octet-depth.org::#separation][large-prime proof]] covers primes at least five.
+The [[file:report--octet-triangles.org::#theorem][sharp two-fourfold theorem]] settles quadratic saturation for all
+eight distinct fixed rays at every prime, with arbitrary fixed depth
+offsets. Six directions come from pair-times-sextet products. One
+tangent fills the remaining direction when needed. The bounded factor
+in the deep indecomposable quotient is cyclic, and its [[file:report--octet-triangles.org::#detector][exponent]] follows
+from 35 quartet splits. The two-generator family above attains the bound.
+
+Determine whether these generators lift through the full word filtration
+at arbitrary finite depths, starting at two and three. Track the first
+higher-word denominator that prevents a primitive leading class from
+lifting. The generation of an arbitrary fixed contraction kernel and
+separation at two and three remain open. The [[file:report--octet-depth.org::#separation][large-prime separation proof]]
+covers primes at least five.
 
 * TODO Independently review the higher-codimension theorems
 :PROPERTIES:
