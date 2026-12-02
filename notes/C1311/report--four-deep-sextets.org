@@ -7,7 +7,8 @@ dividing \(p^B\). The integral Hodge conjecture holds in every codimension
 on \(\prod_i E/C_i\) for a proportion at least \(1-O_p(p^{-B/5})\).
 The count is over ordered choices of subgroups, with repetitions allowed.
 A second sampling law, in which the depths themselves are uniform,
-gives a lower bound of \(1-O_p(1/B)\).
+gives a lower bound of \(1-O_p(1/B)\). The [[file:report--resonant-sextets.org][subsequent finite-depth
+theorem]] sharpens both rates and resolves the growing-depth strip.
 
 Two different classes explain the result on six fixed rays. The
 [[file:report--clustered-sextets.org][first-derivative criterion]] selects a conic threefold. A complementary

@@ -137,9 +137,14 @@ and edge transport prove algebraicity outside a bounded strip about
 \((N,2N,2N+1)\) leaves index two after all ten hyperplane kernels
 and lower products. An explicitly rescaled threefold supplies a generator
 of the full cyclic quotient of order \(2^N\) by lower products.
-Let the two shallow depths vary independently in the strip and determine
-whether a rescaled conic or the shallow-pair times quartet product
-generates the residual quotient.
+The [[file:report--resonant-sextets.org][two independent shallow depths]] are now covered whenever
+\(q_1\ge15T\), where \(T\) is the largest ray contact. Freeing a
+single multiplicity row realizes a projective plane of Hodge tensors
+and proves algebraicity whenever \(q_3\ge60T\). Every remaining
+profile reduces to depths below \(62T\) on these rays. In this finite
+region test whether the planes obtained by fixing five directions
+meet the optimal primitive residues. Prioritize residual indices
+surviving the ten coordinate hyperplanes and proper products.
 The distinct-branch proof covers every admissible prime and arbitrary
 depths. For a tree with two branching vertices, compare contraction at
 their internal edge with the saturated multilinear lattice. Determine

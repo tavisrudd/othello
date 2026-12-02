@@ -1,0 +1,388 @@
+#+title: A projective plane of algebraic cycles and a finite depth test for elliptic sextets
+#+date: 2026-12-02
+
+Fix six distinct boundary directions of the local isogeny tree of a
+non-CM elliptic curve. Let \(T\) be the longest initial path shared by
+two directions and \(q_1\le\cdots\le q_6\) the ordered depths of the six
+factors. *If \(q_3\ge60T\), the entire six-slot integral Hodge lattice is
+algebraic locally.* The threshold also covers unequal depths with
+\(q_3=q_1+q_2\). Every remaining profile reduces by integral isogeny
+transport to one with maximum depth below \(62T\). The reduction gives a
+finite problem for each fixed set of rays. Its bound grows with \(T\).
+
+The geometric reason is that five points determine a conic. Fix their
+five Veronese rows and allow the sixth row to move anywhere in the
+plane. The resulting abelian threefolds realize every rational line
+in the three-dimensional space of invariant forms vanishing with those
+five inputs fixed. A binary example needs the extra freedom to beat
+both the marked conic and five natural lower-product directions.
+
+For six independently uniform cyclic subgroups of order dividing \(p^B\)
+on a fixed complex non-CM curve, the proportion left open in any
+codimension is \(O_p(p^{-B})\), and admits a further power saving below.
+If the six depths are instead uniform on \(1,\ldots,B\), the proportion
+is \(O_p(B^{-3})\). These are upper bounds on what the proof leaves open.
+
+* The two shallow factors can have independent depths
+:PROPERTIES:
+:CUSTOM_ID: pencil
+:ID: org:01a2386e-a554-75d2-80b7-cbc261bd1537
+:ADDED: [2026-12-02 Wed 13:25]
+:END:
+
+Use the [[file:report--clustered-sextets.org][central invariant lattice]] \(S\) of rank five. For an oriented
+unimodular frame \((x_i,y_i)\) write \(h_J\) for evaluation of a form
+with \(y_i\) in slots \(i\in J\) and \(x_i\) elsewhere. The optimal weight
+is the maximum over primitive \(h\in S\) of
+\[
+ c(h)=\min_J\bigl(v_p(h_J)+\textstyle\sum_{i\in J}q_i\bigr).
+\]
+Attaining it on a geometrically realized primitive line suffices by the
+[[file:report--grassmannian-normalization.org::#hyperplanes][coordinate-hyperplane theorem]]. Write \(u=q_1,v=q_2,s=u+v\), and
+\(q_j=s+d_j\) for \(j=3,\ldots,6\). Put \(d=d_3=\min d_j\).
+
+The four entries obtained by leaving the first two inputs free define
+a rank-four map. Its image contains \(p^{8T}\mathbf Z_p^4\) by the
+[[file:report--four-deep-sextets.org][four-input restriction minor]]. Project onto the three entries at
+\(\varnothing,\{1\},\{2\}\). This integral coordinate projection is
+surjective. The projected map has rank three and largest nonzero Smith
+valuation \(b_0\le8T\). Two forms span its rational kernel:
+
+- The primitive conic \(G\) vanishes on every single replacement. Its
+  evaluation on \(\{1,2\}\) is nonzero, with valuation \(g\le7T\) by the
+  [[file:report--six-slot-depth-and-powers.org][second-derivative Vandermonde formula]].
+- The product \(K=[12]Q_{3456}\) of a bracket and the primitive quartet
+  relation vanishes even on \(\{1,2\}\). Put \(k_j=v_p(K_{\{j\}})\) for
+  each deep slot. Each is at most \(4T\). Before dividing by its central
+  content, take the quartet relation
+  \([35](x)[46](x)[34][56]-[34](x)[56](x)[35][46]\).
+  Differentiating in slot 3 gives, up to a unit,
+  \([46](x)[56](x)[45](x)\). Permuting the four slots gives the other
+  three derivatives up to sign for this relation (the cross-product
+  changes by a unimodular quartet basis change). The shallow pair adds
+  \(v_p[x_1,x_2]\). All brackets here are nonzero.
+
+Set \(t=\max(g,\min_{j\ge3}(d_j+k_j))\). The exact two-direction formula is
+\[
+ u\ge\max\{b_0+\max(0,-d),\ t-d\}
+ \quad\Longrightarrow\quad
+ \max c(h)=s+t=\max\{c(G),c(K)\}.
+\]
+The weight of every other row involving a deep replacement and at
+least one more replacement is at least \(s+d+u\). On the remaining
+rows, \(G\) has only its shallow double replacement and \(K\) only its
+deep single replacements. Hence one of the two forms attains \(s+t\).
+
+If a primitive competitor did better, its three projected entries
+would be divisible by \(p^{u+t+1}\). Smith reduction puts it within
+\(p^rS\) of an integral kernel vector \(h_0=AG+BK\), where
+\(r=t+1+\max(0,-d)\) and \(A,B\in\mathbf Q_p\). Replacing the
+competitor by \(h_0\) preserves its required divisibility on the shallow
+double replacement and all deep singles. The first gives
+\(v_p(A)+g>t\). A deep slot minimizing \(d_j+k_j\) gives
+\(v_p(B)+d_j+k_j>t\). Thus \(A,B\) are both divisible by \(p\),
+contradicting primitivity. This proof also covers a nonsaturated
+integral span of the two displayed vectors.
+
+In particular, if \(u\ge15T\) the sextet is algebraic. When
+\(d\le-7T\), the [[file:report--four-deep-sextets.org][previous clipping and conic theorem]] applies. Otherwise
+\(b_0+\max(0,-d)\le15T\) and \(t-d\le\max(7T-d,4T)\le14T\).
+The extremal product is algebraic by the quartet theorem and the
+extremal conic by integral row balancing. Clipping transports
+algebraicity back to the original lattices.
+
+* Five fixed directions give a projective plane of cycles
+:PROPERTIES:
+:CUSTOM_ID: plane
+:ID: org:01a2386e-a554-75d2-80b7-cbc1f8974ae4
+:ADDED: [2026-12-02 Wed 13:25]
+:END:
+
+Allow \(u=q_1\) to be small. Write \(n=q_2\) and \(q_j=n+e_j\)
+for \(2\le j\le6\), with \(0=e_2\le\cdots\le e_6\). Let
+\(W\subset S\) be the kernel of the two evaluations at \(\varnothing\)
+and \(\{1\}\). These rows are another split projection of the four
+restriction rows, so \(W\) is saturated of rank three and the map has
+largest Smith valuation \(b_{00}\le8T\).
+
+Take five multiplicity rows \(v_j=(x_{j,1}^2,x_{j,1}x_{j,2},x_{j,2}^2)\)
+for \(j=2,\ldots,6\). Use an unrestricted first row \(r\) and the
+determinant with rows \(v_j\otimes w_j\) (and \(r\otimes w_1\)).
+It depends linearly on \(r\). Setting the last five inputs to their
+marked values puts their rows in a four-dimensional cubic Veronese
+space, so both cheap evaluations vanish. Moreover its balanced-word
+coefficients include, up to signs,
+\[
+ \det(r,v_i,v_j)\det(v_k,v_l,v_m)
+\]
+for every partition of the five deep indices into a pair and a triple.
+Every triple determinant is nonzero. A vector belonging to the spans
+of all pairs must be zero, since any three of the five rows are
+independent. The determinant map is therefore a linear isomorphism
+from the rational three-dimensional row space to \(W\) over the field
+of the markings.
+
+There is a classical interpretation of this plane. Fix the five
+directions and vary the first point of \(\mathbf P^1\). Evaluation of
+the matching invariants is linear in that point, and the two independent
+cheap rows span the resulting line on the Segre cubic. Then
+\(\mathbf P(W)\) parametrizes the hyperplanes containing this line.
+The five marked points vary over \(M_{0,5}\), whose compactification
+is a degree-five del Pezzo surface. This is the forgetful-map
+description of the Segre lines. See [[https://arxiv.org/abs/1501.06432][Dolgachev, Corrado Segre and nodal cubic threefolds]].
+
+Our free-row construction gives a rational section of the complementary
+Plücker map over this plane. In characteristic zero, the Igusa branch
+quartic restricts to a /double conic/ there. Indeed the linear row
+isomorphism identifies the plane with \(\mathbf P^2_r\). Away from the
+five coincidence points the configuration is stable: at most three
+points are collinear and all are distinct. In this locus branching is
+exactly the condition that all six points lie on a conic. The five
+fixed points determine that conic uniquely. Thus the restricted
+quartic is nonzero, and its only possible divisorial support is this
+irreducible conic. Degree forces multiplicity two. For the classical
+double cover and its branch condition see [[https://arxiv.org/abs/0906.2437][Howard, Millson, Snowden and Vakil, §1]].
+The local Smith calculation can select a point away from the conic.
+
+For rational data, *every* rational projective point of \(W\) gives an
+abelian threefold with a nonzero multilinear class. The [[file:report--grassmannian-normalization.org::#balancing][general row-balancing
+theorem]] applies to every rational full-rank plane with a nonzero
+transversal. It rescales the six rows on the fixed product to make
+the projection primitive. The five fixed rows already have rank three.
+For \(p\)-adic data, select a required point and approximate the five
+marks and its free row simultaneously by rationals. The determinant
+varies polynomially. Any prescribed finite congruence on its primitive
+direction is preserved by sufficiently close approximation, after
+accounting for the finite central content. The form still comes from
+an actual rational plane. This asserts realization of the needed
+congruences for irrational local markings.
+
+Define a ten-row integral map on \(W\) by
+\[
+ Lh=(p^{e_j}h_{\{j\}},\ p^{u+e_j}h_{\{1,j\}})_{j=2}^6.
+\]
+It is injective. The single replacements, together with the two cheap
+rows, force an element of its kernel to be a multiple of \(G\), and
+\(G_{\{1,2\}}\ne0\). Let \(\mu\) be the largest of its three Smith
+valuations in a basis of the saturated lattice \(W\). Then
+\[
+ n\ge\max(\mu,u+b_{00})\quad\Longrightarrow\quad
+                \max c(h)=n+\mu.
+\]
+Indeed a primitive Smith vector in \(W\) has this weight, since two
+deep replacements already cost at least \(2n\). A competitor with
+weight greater than \(n+\mu\) has its two cheap rows divisible by
+\(p^{n+\mu+1-u}\). Approximate it modulo \(p^{\mu+1}\) by an element
+of \(W\) using \(b_{00}\). This gives a primitive vector with every
+entry of \(Lh\) divisible by \(p^{\mu+1}\), contrary to the Smith
+exponent. The free-row construction makes an optimizer algebraic.
+
+There is an effective bound on this three-dimensional calculation.
+Let \(a\le5T\) be the first-jet exponent and \(g=v_p(G_{\{1,2\}})\le7T\).
+Then \(\mu\le\max(e_6+a+g,u+g)\). Otherwise a primitive optimizing
+vector in \(W\) has its full first jet divisible by \(p^{\mu-e_6}\).
+Smith reduction makes it a unit multiple of \(G\) modulo \(p^{g+1}\).
+Its mixed entry at \(\{1,2\}\) has valuation \(g\), contradicting the
+inequality imposed by \(L\) there.
+
+* The remaining test is finite on fixed rays
+:PROPERTIES:
+:CUSTOM_ID: core
+:ID: org:01a2386e-a554-75d2-80b7-cbc00ccdaccd
+:ADDED: [2026-12-02 Wed 13:25]
+:END:
+
+A sextet still uncovered must have \(u<15T\) by the two-direction
+argument and \(-7T<q_3-u-v<8T\) by the previous depth bounds.
+For \(q_3>0\), shorten the largest depths by [[file:report--one-edge-transport.org][one-edge transport]] until
+\(q_6\le q_3+2T\). This preserves the three smallest depths, so the
+clipped \(e_6=q_6-v\) is below \(u+10T\). The previous section now
+gives \(\mu\le u+22T\). If \(v\ge u+22T\), the three-dimensional
+construction settles the clipped sextet and transport settles the
+original. Thus any remaining test satisfies
+\[
+ q_1<15T,\qquad q_2<37T,\qquad q_3<60T,
+ \qquad q_6^{\rm clipped}<62T.
+\]
+The comparisons of jet weights also hold at depth zero. If \(q_3=0\)
+and \(T\ge1\), take bounded radius one in the edge-transport argument,
+giving \(q_6^{\rm clipped}\le1+2T<62T\) directly. If \(T=0\) and
+\(q_3\ge u+v\), the four-deep test already applies. In the remaining
+case \(q_3<u+v\) one has \(q_3>0\), and clipping followed by the
+first-jet test covers it. This includes trivial cyclic subgroups in
+the counting theorems.
+
+* Two binary examples
+:PROPERTIES:
+:CUSTOM_ID: examples
+:ID: org:01a2386e-a554-75d2-80b7-cbbf5384b2bc
+:ADDED: [2026-12-02 Wed 13:25]
+:END:
+
+On the [[file:report--four-deep-sextets.org][canonical binary rays]] take
+\((u,v,u+v,u+v,u+v+1,u+v+1)\), with arbitrary \(2\le u\le v\).
+The marked conic has optimal weight \(u+v+4\) throughout.
+At \(u=v=2\) the eight weighted rows (value, six singles, shallow
+double) have Smith factors \(1,4,8,32,8448\), with largest binary
+valuation eight. At larger depths these row weights grow
+coordinatewise at most as fast as \(u+v\). A hypothetical strict
+improvement at the larger depths therefore contradicts the base
+Smith bound. The conic vanishes on all singles, and each of its
+nonzero row weights increases at least as fast as \(u+v\). Its
+shallow double evaluation is 528, of valuation four, giving equality.
+
+The same row scalings \((4,4,2,2,1,1)\) realize its primitive
+line for all these depths. At the base the full image index has
+valuation 14. Its transversal using precisely the two shallow
+replacements attains that index: the projected class is primitive
+there and this transversal attains the minimum conic weight eight.
+Every nonzero full image minor uses at least two transverse columns,
+since all unvaried columns span at most four dimensions. Any two
+transverse columns have total depth increment at least
+\((u-2)+(v-2)\). The shallow transversal attains this increment.
+Thus the image index has valuation \(u+v+10\) and the projection
+stays primitive. With the hyperplane kernels it generates the
+lattice in every case. In six exact samples the same plane suffices
+with lower products alone, whose index is \(2^u\). The all-depth
+formula for this latter index was previously proved on \(u=v\).
+
+For an example where the free row supplies a different optimizer,
+take the binary affine slopes \((70,81,83,14,15,62)\), \(u=2\) and
+deep offsets \((0,0,0,1,5)\). The ten-row map has Smith factors
+\(2,12,48\) and the cheap exponent is one. The optimal weight is
+\(n+4\) for every \(n\ge4\). The marked conic has weighted
+ten-row score three, and the five primitive shallow-bracket times
+quartet relations have scores \(2,1,2,1,2\). The single free row
+\((0,1,0)\) has score four. It lies off the Veronese conic.
+This separates these specified directions; other choices of conic
+markings and other constructions can also work.
+
+* Counting marked products
+:PROPERTIES:
+:CUSTOM_ID: density
+:ID: org:01a2386e-a554-75d2-80b7-cbbe4c98eb7b
+:ADDED: [2026-12-02 Wed 13:25]
+:END:
+
+For independent Haar directions let \(R\) count, over positive
+levels, the sum of \(|C|-1\) over occupied classes \(C\) at that
+level. Then \(T\le R\). Revealing the directions in order shows that
+\(R\) is the sum of five increments, each the longest contact of
+the new ray with a preceding one. Conditional on the previous rays
+its point mass at \(m\) is \(O_p(p^{-m})\) by the exact tree sphere
+counts. Hence \(\mathbf E p^{sR}<\infty\) for every \(s<1\).
+
+We need a sharper deterministic estimate \(a\le3R/4\).
+Order the six leaves so each collision class is an interval. Match
+positions \(i,i+3\) for \(i=1,2,3\). For a choice of three anchors
+let \(A\) be the sum of their three pair contacts, \(F\) the largest
+pair contact of the three free leaves, and \(M_0,M_1\) the sum and
+maximum contact of the matching. The [[file:report--four-deep-sextets.org][triangular first-jet proof]]
+gives \(a\le\max(M_0,A+F+M_1)\): the value pivot costs \(M_0\),
+each diagonal derivative pivot costs at most \(A+F\), and taking a
+first derivative of the value pivot loses at most \(M_1\).
+
+First strip \(t\) common edges of all six rays. In coordinates
+\(x_i=(1,p^t z_i)\), with complement \((0,1)\), the value row is
+\(p^{3t}\) times its normalized value and the single rows are
+\(p^{2t}\) times theirs by determinant covariance. Changing unimodular
+complements adds value rows and unit scalings. The Smith cost increases
+by at most \(3t\) (the row lattice contains \(p^{3t}\) times the
+normalized row lattice), and \(R\) increases by \(5t\).
+
+On the normalized tree the matching has no edge internal to a cluster
+of size at most three, one at size four, and two at size five. Thus
+\(M_0\le3R/4\). Alternate anchor and free colors, choosing the parity so
+the size-five cluster, if present, contains two anchors. At sizes
+\(2,3,4,5\) the contributions bounding \(A+F+M_1\) are respectively
+\(0,1,3,3\). Here each occupied class contributes its number of
+anchor pairs, at most one unit if it has a free pair, and at most
+one if it contains an edge of the matching. Without a size-four
+class these bounds suffice. If there is a size-four class, every
+such class has the same four labels. Put one anchor inside it and
+the other two outside. The bounds become \(1,1,2,3\): any size-three
+class lies inside the chosen four, and any size-five class contains
+them. The smaller total cost is at most the weighted average of
+the two plans with weights \(1/4,3/4\). Its charge per class is at
+most \(3(|C|-1)/4\). Restoring common edges proves the bound.
+
+For a fixed complex non-CM \(E\) and prime \(p\), independently sample
+six cyclic subgroups of order dividing \(p^B\), uniformly including
+the trivial subgroup. Independent sphere-weighted depths and Haar
+directions give exactly this law. Set \(D_i=B-\operatorname{depth}(C_i)\).
+For any single deficit, both the point mass and tail at \(d\ge0\)
+are \(O_p(p^{-d})\), uniformly in \(B\). Let \(U\) be the sum of
+the two largest deficits. Failure of the first-jet criterion implies
+\(U>B-a\). The largest deficit also exceeds \(B-15T\).
+Condition on the rays and choose the labels of the largest two
+deficits. There are at most \(15T+1\) possibilities for the first.
+For each, its point mass times the tail required of the second
+is \(O_p(p^{a-B})\). Since \(\mathbf E[(1+T)p^a]<\infty\), the
+uncovered proportion is \(O_p(p^{-B})\).
+
+The third-largest deficit exceeds \(B-60T\) by the finite-depth
+theorem. Sum over its label as well. Independence adds a factor
+bounded by \(O_p(\min(1,p^{-B+60T}))\). For any
+\(0<\delta<1/240\), bound this factor by \(O_p(p^{-\delta B+60\delta T})\).
+The relevant exponential moment is finite since \(3/4+60\delta<1\).
+This strengthens the uncovered bound to \(O_{p,\delta}(p^{-(1+\delta)B})\).
+
+If depths are independently uniform on \(1,\ldots,B\), uncovered
+profiles have three specified distinct labels with depths below
+\(60T\). A union bound over label choices and the finite third moment
+of \(T\) give \(O_p(B^{-3})\). Both counting laws are on ordered
+subgroups with repetition. At other primes the six lattices agree.
+All remaining Künneth components reduce to quartets, pairs and
+point divisors. Hence the conclusion is integral algebraicity in
+every codimension on the sampled sixfolds. For seven independent
+factors the same holds by a union bound over the seven sextets. For
+\(m\ge6\) factors, the same argument costs a factor of \(\binom m6\)
+and proves algebraicity in codimensions at most three or at least
+\(m-3\), whenever every six-subset passes. The summable exceptional
+bounds also give eventual success almost surely for fixed \(m\) under
+any coupling across integer radii, by the first Borel–Cantelli lemma.
+
+* Computational checks and mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: checks
+:ID: org:01a2386e-a554-75d2-80b7-cbbd40d1250c
+:ADDED: [2026-12-02 Wed 13:25]
+:END:
+
+The [[file:resonant-sextets.gp][PARI/GP generator]] checks the two-direction formula by exact Smith
+reduction of all 64 weighted rows in 1,269 profiles at 2, 3 and 5.
+It checks the collision estimate on every six-element subset of the
+12 marked directions at binary depth three and ternary depth two,
+and the six directions at depth one at five (1,849 subsets total).
+It computes the binary base minor data, six two-parameter index
+examples, and the off-conic example. Native Ergodis independently
+checks 12 binary ranks of the proper and augmented images on the
+same matrices. The all-depth results use the proofs above. The
+[[file:resonant-sextets.json][certificate]] and [[file:resonant-sextets.sha256][digest manifest]] record the deterministic results and inputs.
+Sizes in bytes are 5,653 (generator), 624 (certificate), 6,362 and
+5,682 (shared generators, in manifest order). Replay from the Othello
+root with PARI/GP 2.17.3, native Ergodis, and jq:
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/resonant-sextets
+gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_RESONANCE_RANKS=1 gp -fq -s 256M "$base.gp" | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    actual=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$actual" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 12
+)
+#+end_src
+
+| Question | Disposition |
+|----------+-------------|
+| Does equality of depth-growth rates require a new cycle at every depth? | Settled for growing minimum depth. Two complementary sets of evaluations select the conic or the shallow-pair product. |
+| What if one shallow factor stays fixed? | Five sufficiently deep factors lead to a rank-three Smith problem. Freeing one multiplicity row realizes every rational direction in that space. |
+| What can defeat all three depth arguments? | After clipping, only a bounded sextet on the chosen rays. The next test is coverage of optimal residue classes by the free-row planes from different choices of five directions in that bounded region. |
+| Do these bounds count actual failures of the integral Hodge conjecture? | Only sufficient tests were counted. The general six-factor conjecture and an optimal exceptional rate remain open. |
