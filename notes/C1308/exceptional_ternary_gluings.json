@@ -1,0 +1,1289 @@
+{
+  "lattice_count": 74,
+  "lattices": [
+    {
+      "determinant": 36,
+      "gram_index": 9,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 9,
+      "gram_index": 10,
+      "graphs": [
+        {
+          "binary_graph": [],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [
+            627
+          ],
+          "labelled": 4,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 27,
+      "gram_index": 11,
+      "graphs": [
+        {
+          "binary_graph": [],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [
+            1023
+          ],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 13,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 15,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 23,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 24,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 25,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 28,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 27,
+      "gram_index": 31,
+      "graphs": [
+        {
+          "binary_graph": [],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [
+            825
+          ],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 81,
+      "gram_index": 34,
+      "graphs": [
+        {
+          "binary_graph": [],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [
+            1023
+          ],
+          "labelled": 176,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 36,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 17
+          },
+          "fixed_odd": [],
+          "labelled": 176,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 37,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 39,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 41,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 14
+          },
+          "fixed_odd": [],
+          "labelled": 176,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 43,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 44,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 8
+          },
+          "fixed_odd": [],
+          "labelled": 20,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 49,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 50,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 52,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 53,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [],
+          "labelled": 20,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [],
+          "labelled": 20,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 54,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 2,
+            "theta_excluded": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 2,
+            "theta_excluded": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 55,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 8
+          },
+          "fixed_odd": [],
+          "labelled": 20,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "counts": {
+            "split": 8
+          },
+          "fixed_odd": [],
+          "labelled": 20,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 36,
+      "gram_index": 57,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 27,
+      "gram_index": 58,
+      "graphs": [
+        {
+          "binary_graph": [],
+          "counts": {
+            "split": 2
+          },
+          "fixed_odd": [
+            528
+          ],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 81,
+      "gram_index": 59,
+      "graphs": [
+        {
+          "binary_graph": [],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [
+            924
+          ],
+          "labelled": 20,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 108,
+      "gram_index": 61,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2,
+            "theta_excluded": 2
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 144,
+      "gram_index": 62,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "theta_excluded": 2
+          },
+          "fixed_odd": [],
+          "labelled": 4,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 243,
+      "gram_index": 63,
+      "graphs": [
+        {
+          "binary_graph": [],
+          "counts": {
+            "split": 4
+          },
+          "fixed_odd": [
+            1023
+          ],
+          "labelled": 800,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 972,
+      "gram_index": 65,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 19,
+            "theta_excluded": 5
+          },
+          "fixed_odd": [],
+          "labelled": 800,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 66,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "counts": {
+            "split": 2,
+            "theta_excluded": 15
+          },
+          "fixed_odd": [],
+          "labelled": 176,
+          "survivors": []
+        },
+        {
+          "binary_graph": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2,
+            "theta_excluded": 15
+          },
+          "fixed_odd": [],
+          "labelled": 176,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 67,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "counts": {
+            "survives": 2
+          },
+          "fixed_odd": [
+            37
+          ],
+          "labelled": 8,
+          "survivors": [
+            {
+              "orbit_size": 4,
+              "rank": 1,
+              "tensor": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "orbit_size": 4,
+              "rank": 1,
+              "tensor": [
+                2,
+                1,
+                1,
+                1,
+                2,
+                2,
+                1,
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "determinant": 324,
+      "gram_index": 68,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "split": 2,
+            "theta_excluded": 7
+          },
+          "fixed_odd": [],
+          "labelled": 176,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 3888,
+      "gram_index": 70,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "split": 18,
+            "theta_excluded": 24
+          },
+          "fixed_odd": [],
+          "labelled": 800,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 432,
+      "gram_index": 72,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "counts": {
+            "theta_excluded": 4
+          },
+          "fixed_odd": [],
+          "labelled": 8,
+          "survivors": []
+        }
+      ]
+    },
+    {
+      "determinant": 1296,
+      "gram_index": 73,
+      "graphs": [
+        {
+          "binary_graph": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "counts": {
+            "survives": 2
+          },
+          "fixed_odd": [
+            1023
+          ],
+          "labelled": 20,
+          "survivors": [
+            {
+              "orbit_size": 10,
+              "rank": 1,
+              "tensor": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "orbit_size": 10,
+              "rank": 1,
+              "tensor": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                2,
+                0,
+                0,
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "new_orbits": {
+    "split": 190,
+    "survives": 4,
+    "theta_excluded": 78
+  },
+  "retained_rational_classes": 80,
+  "schema": 1,
+  "split_four_prime": 521,
+  "two_division_roots": [
+    155,
+    175,
+    191
+  ]
+}

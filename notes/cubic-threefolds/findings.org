@@ -581,10 +581,15 @@ On its \(-19\) twist, the test at 31 detects an order-37 class.
 The two directions are independent on the original fifth power over
 \(\mathbb Q(\sqrt{-19})\). On the twist over \(\mathbb Q\), the all-degree
 isogeny and trace argument exhausts rational sources of the marked
-pencil. A second rational source remains open.
+pencil. The all-degree quadratic census now excludes a second line
+from *any* smooth cubic over any quadratic number field. Of the 272
+additional polarized classes over the third cyclotomic field, 190 split,
+78 fail the characteristic test, and the four remaining theta divisors
+have nonzero gradients at all odd characteristics. A second rational
+source by a different construction remains open.
 
 - [[file:../C1307/report--frobenius-intersection.org][First named cycle]], [[file:../C1307/report--mordell-weil.org][Albanese ranks]], [[file:../C1308/report--twist-target.org][twist and numerical prediction]] and [[file:../C1308/report--twist-certificate.org][order-37 certificate]]
-- [[file:../C1308/report--isogeny-trace-obstruction.org][All-degree trace obstruction]] · [[file:../C1308/report--isogeny-obstruction-review.org][independent checks]] · [[file:../C1308/report--quadratic-fano-transfers.org][quadratic transfers and 74 remaining lattices over the third cyclotomic field]]
+- [[file:../C1308/report--isogeny-trace-obstruction.org][All-degree trace obstruction]] · [[file:../C1308/report--isogeny-obstruction-review.org][independent checks]] · [[file:../C1308/report--quadratic-fano-transfers.org::#exceptional-complete][completed quadratic transfer census and theta certificate]]
 
 ** Which rational cubics occur in the isogeny class?
 :PROPERTIES:

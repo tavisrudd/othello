@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "control": false,
+      "gradient_above_two_to_minus_80": 496,
+      "gram_index": 67,
+      "possible_odd": [],
+      "tensor": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "control": false,
+      "gradient_above_two_to_minus_80": 496,
+      "gram_index": 67,
+      "possible_odd": [],
+      "tensor": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "control": false,
+      "gradient_above_two_to_minus_80": 496,
+      "gram_index": 73,
+      "possible_odd": [],
+      "tensor": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "control": false,
+      "gradient_above_two_to_minus_80": 496,
+      "gram_index": 73,
+      "possible_odd": [],
+      "tensor": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "control": true,
+      "gradient_above_two_to_minus_80": 495,
+      "gram_index": 73,
+      "possible_odd": [
+        631
+      ],
+      "tensor": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "elliptic_period_interval": "[0.4627069203770820206007250339783748176868181011719568823146083575658022204211805015132+/-1e-85]",
+  "schema": 1
+}

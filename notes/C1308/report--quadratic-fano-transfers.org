@@ -29,8 +29,7 @@ up to isomorphism over \(\mathbb Q\), with arbitrary isogeny degree.
 Allow all smooth cubics over \(F\), including those with no given
 model over the rationals, and five \(F\)-maps from their Fano surfaces
 to \(T_F\). Take the signed symmetric-fifth projected cycle as in the
-[[file:report--marking-and-detector.org][projector calculation]], then trace from \(F\) to \(\mathbb Q\). If
-\(F\ne\mathbb Q(\sqrt{-3})\), these traces span exactly the known
+[[file:report--marking-and-detector.org][projector calculation]], then trace from \(F\) to \(\mathbb Q\). For every such field these traces span exactly the known
 nonzero rational line in
 \(\operatorname{Griff}^3(T^5_{\overline{\mathbb Q}})\otimes\mathbb Q\).
 Over \(K\) the direct construction before trace spans a two-dimensional
@@ -38,9 +37,9 @@ space with one line in each quadratic character. Only the \(X_9\) line survives 
 
 The exceptional field genuinely acquires new labelled isogeny kernels.
 At scalar level three every one of its 1,201 kernels gives a polarized
-product. At arbitrary isogeny degree its search reduces to finite data
-on the same 74 rank-five lattices as the rational census, as described
-below. A second rational class on \(T^5\) remains open.
+product. The [[#exceptional-complete][all-degree census and theta test]] exclude all 272 new
+polarized classes over this field. A second rational class by any
+other construction remains open.
 
 * Descent of the whole polarized isogeny class
 :PROPERTIES:
@@ -279,6 +278,103 @@ splits off the elliptic quotient on that coordinate with its principal
 polarization. All 1,201 kernels split, including the 1,120 newly
 defined over \(F\).
 
+** The exceptional field also gives exactly one rational line
+:PROPERTIES:
+:CUSTOM_ID: exceptional-complete
+:ID: org:01a234b2-b4cf-72c4-97f2-90d862f3faa4
+:ADDED: [2026-12-01 Tue 20:00]
+:END:
+
+Over the third cyclotomic field there are 352 polarized isomorphism
+classes in the stated pure isogeny class. They include the 80 classes
+of the rational census. None of the 272 additional classes is the
+intermediate Jacobian of a smooth cubic, even over the complex numbers.
+
+| Additional classes | Reason for exclusion |
+|-------------------+----------------------|
+| 190 | Principal polarization is a product |
+| 78 | No Galois-fixed odd theta characteristic |
+| 4 | Every odd theta gradient is nonzero |
+
+For the ternary space with Gram matrix \(B\), write the columns of
+\(U\) for a basis of the isotropic subspace. A nondegenerate symmetric
+form on this subspace has inverse matrix \(H\). The corresponding
+lagrangian consists of \((x,MBx)\), where \(M=UHU^t\).
+Indeed the second projection has image \(W\), and the first coordinate
+of a lift pairs with \(W\) through the prescribed form. This gives
+each gluing once if the basis of \(W\) is in reduced echelon form.
+An isometry with ternary action \(h\) sends the tensor to \(hMh^t\).
+The [[file:exceptional_ternary_gluings.py][finite census]] takes orbits under the stabilizer of each binary
+graph in the certified 74-lattice list. The zero tensor recovers
+the rational census. A product is equivalent to an integral
+orthogonal projector, or an involution \(g\ne\pm I\) for which
+\((I-g)/2\) is integral. The test on the binary graph is the
+rational one. At three, two is a unit, so fixing the tensor under
+\(g\) suffices. This tests all projectors, since an integral
+projector acts on the integral Hom lattice. [[file:exceptional_ternary_gluings.json][Orbit representatives and counts]]
+
+The two-torsion test is common to all ternary gluings of a given
+binary graph. Over the exceptional field the full rational mod-four
+image survives. At 521 the cubic for the two-torsion splits with
+roots 155, 175, 191. All pairwise differences and minus one are
+squares, so the full four-torsion is rational over the residue field.
+Frobenius there acts nontrivially on the third roots of unity since
+521 is 2 modulo 3. This proves disjointness from the four-division
+field. A cubic requires a Galois-fixed odd quadratic refinement
+because its theta divisor has a unique triple point. The sieve tests
+all 1,024 refinements on the binary quotient. A group element
+satisfying \(O^2+O+1=0\) on its two-torsion has no fixed vector,
+so at most one refinement can be fixed by the whole group.
+[[file:report--all-scalar-twelve.org][Four-division field]] · [[https://arxiv.org/abs/math/0307015][Mumford's theta criterion and its converse]]
+
+Two ternary orbits over each of Hom determinants 432 and 1,296
+pass both tests. We calculated all 496 odd gradients in each case.
+Use the real period of \(T\) as the first elliptic basis vector
+and the positive imaginary period as the second. Conjugation is
+diagonal in this rectangular basis. The rational 3-isogeny kernel
+has abscissa 171 above the largest real branch root and real
+ordinates, so its line is the first axis modulo three. The binary
+order is basis-independent. If the three roots of the Weierstrass
+cubic are \(e_1>e_2>e_3\), put \(m=(e_2-e_3)/(e_1-e_3)\).
+The positive imaginary period divided by the real period, with its
+factor of \(i\) removed, is
+\(\operatorname{AGM}(1,\sqrt{1-m})/\operatorname{AGM}(1,\sqrt m)\).
+
+In each gluing the exact alternating form on the quotient lattice
+is unimodular. An integral symplectic basis gives the period matrix
+to which the [[file:exceptional_theta_gradient.c][native FLINT checker]] applies its ball-arithmetic
+theta jets. At every odd characteristic on all four candidates
+at least one first derivative has absolute value greater than
+\(2^{-80}\) in these coordinates. An odd theta function with a
+triple point at zero would have all first derivatives zero.
+As a positive control, the zero tensor over determinant 1,296
+recovers the known cubic case. Exactly one odd gradient there
+has all five components containing zero, the independently
+predicted count. Its ball enclosure alone does not establish its
+vanishing. [[file:exceptional_cubic_theta.json][Gradient certificate]] · [[file:exceptional_cubic_theta.py][Exact period-lattice construction]] · [[https://flintlib.org/doc/acb_theta/index.html][FLINT theta conventions]]
+
+It follows that for *every* quadratic number field the traces of
+the signed Fano construction span exactly the known rational line
+on the minus-nineteen twist. The statement includes arbitrary isogeny
+degree and arbitrary smooth cubic threefolds over that field. A second
+cycle arising from another construction or from higher-degree descent
+remains open.
+
+From =notes/C1308=, using SageMath 10.9 and FLINT 3.6 with its
+development headers, replay the census and the independent known-cubic
+control as follows. The [[file:exceptional_quadratic.sha256][manifest]] pins inputs and outputs. The
+trusted computational inputs are the earlier 74-lattice classification,
+PARI's integral isometry generators, exact finite linear algebra and
+FLINT's rigorous enclosures.
+
+#+begin_src sh
+set -o pipefail
+sage -python exceptional_ternary_gluings.py | cmp - exceptional_ternary_gluings.json
+cc -O2 exceptional_theta_gradient.c $(pkg-config --cflags --libs flint) -o /tmp/c1308-theta
+sage -python exceptional_cubic_theta.py /tmp/c1308-theta exceptional_ternary_gluings.json | cmp - exceptional_cubic_theta.json
+sha256sum -c exceptional_quadratic.sha256
+#+end_src
+
 * Replay and mystery ledger
 :PROPERTIES:
 :ID: org:01a22e0c-c2dc-71bb-99ae-69b29d6d0b1f
@@ -316,8 +412,7 @@ new descent argument. The new theorem has not had a separate referee read.
   directions at the 3-isogenous neighbours are independent, as
   witnessed by Frobenius at 7 and 31. The resulting order bounds
   the global search even at arbitrary isogeny degree.
-- Open. Enumerate simultaneous binary and ternary data up to lattice
-  isometry over the exceptional field, remove polarized products,
-  test the centered theta characteristic, then identify any surviving
-  cubic and its trace. A second independent rational class on \(T^5\)
-  could also have a different geometric origin.
+- Settled. All 272 additional binary and ternary gluing orbits over
+  the exceptional field are excluded. The quadratic Fano transfer has
+  rational rank one for every quadratic field. Whether a different
+  geometric construction gives a second rational cycle remains open.
