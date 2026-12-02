@@ -20,6 +20,14 @@ The mirror-field computation concerns a different curve over a quadratic field.
 | [[#twist][What happens on the minus-nineteen twist of 324c2?]] | One rational cycle is detected. The marked rational pencil yields one line. A second rational direction is open. |
 | [[#birational][What does stabilization preserve?]] | The reciprocal partners have the same rational motive over their marking field and different integral Hodge structures. Birationality after one stabilization is open for this pair. |
 
+For the [[#basis][176c2 basis]], the geometric precedent is the Fano normal function
+and the closest earlier arithmetic construction in our [[file:../C1305/report--cycle-comparisons.org][elliptic-product comparison]]
+uses an elliptic cube. Numerical excess vanishing of symmetric fifths
+also has an [[file:../C1308/report--selmer-and-central-value.org][earlier survey]]. The claim to assess on 176c2 is that two
+specified rational Fano cycles generate the entire integral Selmer lattice.
+The [[file:../C1308/report--mirror-isogeny-and-fermat.org::#source-depth][Fermat references]] concern a separate genus-three Jacobian used
+in the search for a marked class at the Fricke seed.
+
 * Earlier papers and their abstracts
 :PROPERTIES:
 :CUSTOM_ID: papers

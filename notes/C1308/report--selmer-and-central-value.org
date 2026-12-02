@@ -8,8 +8,8 @@
 :END:
 
 The [[file:report--unconditional-selmer-basis.org][unconditional basis theorem]] gives Selmer dimension two on 176c2.
-The analytic bound here allows orders zero and two. The subsequent
-[[file:report--joint-frobenius-and-period.org][working proof of central vanishing]] selects order two.
+The analytic bound here allows orders zero and two. Exact order two
+is conditional on the [[file:report--joint-frobenius-and-period.org][localized comparison used to deduce central vanishing]].
 
 Let \(E:y^2=x^3-x^2-77x+289\) be 176c2, \(L(s)=L(\operatorname{Sym}^5 E,s)\)
 in the arithmetic normalization, and \(V=\operatorname{Sym}^5 V_7(E)(-2)\),
@@ -21,6 +21,18 @@ where \(V_7(E)\) is the rational covariant Tate module. Then
 The two classes are the étale Abel–Jacobi images of the [[file:report--rational-pair-97.org][certified Fano cycles]].
 The same Selmer lower bound holds for density one of positive integer
 parameters in that report's reciprocal family, with coefficient prime 7 fixed.
+
+There is a direct numerical precedent. In 2006 Martin and Watkins reported
+569 apparent double zeros and 12 apparent triple zeros in 46,105 non-CM
+fifth-symmetric-power tests. Their Table 7 entry for conductor 176 is
+the *seventh* power on 176a. Table 6 gives aggregate counts, so it
+cannot identify the fifth-power result on 176c2 individually. The
+additional assertions here concern the cycles, their integral span and
+the separate analytic certification on a specified curve.
+[[https://arxiv.org/abs/math/0604095][Martin–Watkins, §5, Tables 6–7]].
+Read depth =partial=, arXiv v2, §5 and the two tables. Cache
+=arXiv:math/0604095=, SHA-256
+=516f84e2eb35a29e2ece61922986a17ee50894f24e9763af0df230df98391c87=.
 
 On 176c2 the rigorous enclosures are
 \[

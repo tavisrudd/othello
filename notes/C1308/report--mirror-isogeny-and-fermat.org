@@ -1,6 +1,15 @@
 #+title: The Fermat quotient behind the marked mirror problem
 #+date: 2026-12-01
 
+Shu's seven-descent determines an exact comparison case. The untwisted
+Jacobian has rank zero over \(\mathbb Q(\zeta_7)\), and torsion accounts
+for its entire first isogeny Selmer group there. The strict mirror group
+concerns the quadratic twist over the cubic extension \(E_3/L\).
+The [[#source-depth][source record]] covers 19 works across this report and its 2-descent
+companion. Zero were read in full. Fifteen were read in part, two at
+abstract or metadata depth, and two through secondary sources.
+This was a targeted reading for applications. Priority remains open.
+
 * The marked group is also a genus-three isogeny Selmer group
 :PROPERTIES:
 :ID: org:01a2354c-3c1b-768c-8f0e-dc95f6809e01
@@ -133,9 +142,10 @@ Ekedahl–Oort type \([0,1,1]\) and \(a\)-number two for the untwisted
 genus-three fibre. Thus equality of the labelled partitions is exact,
 with an independent geometric interpretation. Whether a map of integral
 group schemes explains the ramified-twist Kummer representatives and
-their higher coefficients remains an open question. Yui's description
-of the Fermat \(p\)-divisible group up to isogeny provides a second
-comparison for the slopes. [[https://www.sciencedirect.com/science/article/pii/0021869380902367][Yui]]
+their higher coefficients remains an open question. Pries and Ulmer
+attribute the Newton polygons of the full Fermat curves to Yui,
+Theorem 4.2. The slopes in our ledger follow independently from point counts.
+[[https://www.sciencedirect.com/science/article/pii/0021869380902367][Yui, via the introduction of Pries–Ulmer]]
 
 * What the Fermat literature supplies
 :PROPERTIES:
@@ -156,6 +166,23 @@ comparison for the slopes. [[https://www.sciencedirect.com/science/article/pii/0
    must give trivial first-descent residue. The [[file:report--quadratic-mirror-divisors.org][trace-10 quadratic divisor]]
    supplies a positive control. [[https://doi.org/10.1016/j.jpaa.2009.01.008][Torsion points on the jacobian of a Fermat quotient]]
 
+   *A direct precedent for constructing units.* The same authors
+   subsequently used this Jacobian to prove septic reciprocity. Their
+   model \(Y^2=X^7+1/4\) is our untwisted curve under \(X=-v,\ Y=u-1/2\).
+   They take a product of function values on torsion and determine
+   three conjugate valuations modulo seven, with weights \(1,4,5\)
+   (Proposition 4.1). Section 5 exhibits a unit obtained from torsion.
+   Thus constructing arithmetic units and controlling their valuations
+   through functions on this particular Jacobian has an explicit precedent.
+   Their product \(A(\mathfrak p)\) in (4.1) belongs to the cyclotomic
+   field. Scalar extension of that product has trivial faithful cubic
+   projection in our compositum. Even before projection, each real
+   cyclotomic unit reduces at 349 into \(\mathbb F_{349}^{\times}\),
+   because Frobenius is complex conjugation. That group has order
+   348, prime to seven. Those units give trivial seventh-power
+   residues at our marks. These last two deductions concern our
+   application. [[https://doi.org/10.4064/aa146-4-1][Clement Fernández–Echarri Hernández–Gómez Ayala, §§3–5]]
+
 2. *Higher descent and the obstruction to coming from points.* McCallum
    and Tzermias study \(v^p=u^a(1-u)^b\) over \(\mathbb Q(\zeta_p)\)
    using local pairings and higher \(\lambda\)-descents. Their reduction
@@ -163,15 +190,22 @@ comparison for the slopes. [[https://www.sciencedirect.com/science/article/pii/0
    \(q(1/4)=3\bmod7\) and \(-2abc\,q(1/4)=5\bmod7\): the untwisted
    curve is wild non-split over the cyclotomic field. Their wild-split
    Theorem 1.1 has different hypotheses, and the reduction type must
-   be checked after our ramified base change. Stoll gives the
+   be checked after our ramified base change. Their Theorem 1.2(b)
+   *does* apply over \(\mathbb Q(\zeta_7)\). At the odd index
+   \(k=(7+3)/2=5\) a nontrivial unit image would require seven to divide
+   the numerator of \(B_{7-k}=B_2=1/6\). Hence
+   \(\Sha[\lambda^2]/\lambda\Sha[\lambda^3]=0\) over that field.
+   The first-descent calculation below gives the stronger vanishing
+   there. Stoll gives the
    complementary hyperelliptic calculation for \(Y^2=X^\ell+A\) over
    \(\mathbb Q(\zeta_\ell)\) for suitable rational integer \(A\);
    our monic model has \(A=2^{12}D^7\) over the line field.
    [[https://arxiv.org/abs/math/0210483][McCallum–Tzermias]] · [[https://eref.uni-bayreuth.de/id/eprint/6234/][Stoll]]
 
-   One shortcut is already excluded. Greenberg's rationality of all
-   \(J[\lambda^3]\) for the untwisted Fermat quotient makes the first
-   three torsion layers rational over \(E(\zeta_7)\). This field has
+   [[https://www.numdam.org/item/CM_1980__42_3_345_0/][Greenberg, Proposition 1]] proves rationality of all
+   \(J[\lambda^3]\) for the untwisted Fermat quotient over the
+   cyclotomic field. Thus the first three torsion layers of our twist
+   become rational over \(E(\zeta_7)\). This field has
    degree prime to seven over \(F\). For \(H_i=J[\lambda^i]\),
    \(i=2,3\), the Cartier-dual surjection \(H_i^D\to H^D\) therefore
    splits as a Galois-module map over \(F\): these kernels are killed
@@ -196,11 +230,43 @@ comparison for the slopes. [[https://www.sciencedirect.com/science/article/pii/0
    on \(dx/y,x\,dx/y,x^2dx/y\) of our hyperelliptic factor are
    \(\{1,2,3\}\); its type has trivial stabilizer. The Klein quartic
    has the imprimitive type \(\{1,2,4\}\), so its reduction to an
-   elliptic cube does not transfer. Shu's Jacobi-sum root-number
-   formulae concern rational parameters in twisted Fermat curves.
-   To use them over \(F\) one must incorporate the number-field
-   quadratic character \(\delta\) and the local conductors.
+   elliptic cube does not transfer.
    [[https://arxiv.org/abs/1403.0807][Fité–González–Lario]] · [[https://arxiv.org/abs/1809.09285][Shu]]
+
+   *Exact cyclotomic comparison.* Apply Shu's Theorem 1.4 to the
+   untwisted \(J_0=\operatorname{Jac}(C_{7,1})\) over
+   \(K_0=\mathbb Q(\zeta_7)\), with triple \((1,1,5)\) and integer
+   parameter 1. Seven is regular, and no prime divides the parameter.
+   The upper bound is \((7-3)/4=1\). The rational order-seven
+   branch class gives a nonzero kernel of \(\lambda\) on the finite
+   group \(J_0(K_0)_{\rm tors}\). Its \(\lambda\)-cokernel has the
+   same order and injects into the full Kummer image. Thus
+   \(\dim_{\mathbb F_7}\operatorname{Sel}_{\lambda}(J_0/K_0)=1\).
+   The Mordell–Weil lattice is a torsion-free
+   \(\mathbb Z[\zeta_7]\)-module. Each free direction after
+   localization at \((\lambda)\) would add one dimension. Hence
+   \(\operatorname{rank}J_0(K_0)=0\) and \(\Sha(J_0/K_0)[\lambda]=0\).
+   Since \(7\) is a unit times \(\lambda^6\), the seven-primary
+   Tate–Shafarevich group vanishes as well.
+
+   Shu's Theorem 4.16 even labels the one Selmer generator \(E_4\).
+   In its formula \(B=q(1/4)/4=6\bmod7\), a nonsquare. Theorem 4.8
+   gives local depths \(4,5,6,7\) at the cyclotomic prime. These
+   are calibration data for any implementation. Shu works over
+   \(K_0\) with rational integer parameters. The strict group over
+   \(E_3\) involves a different field, quadratic character and local
+   restriction at seven. The bound of one applies to the comparison
+   field alone. [[https://arxiv.org/pdf/1809.09285v5][Shu, Theorems 1.4, 4.8 and 4.16]]
+
+   This comparison has a classical predecessor. Gross and Rohrlich,
+   §4, Proposition 4.1, attribute the untwisted first descent to
+   Faddeev and work out the triple \((1,1,p-2)\) immediately afterward.
+   Their Selmer number omits the rational kernel-torsion dimension.
+   Shu flags a sign error in the second printed case of that proposition.
+   At seven it matters: substituting the nonsquare \(B=6\) into the
+   1978 formula as printed gives a negative number. The independent
+   upper bound plus rational torsion above avoids that sign entirely.
+   [[https://doi.org/10.1007/BF01403161][Gross–Rohrlich, pp. 217–218]] · [[https://www.mathnet.ru/eng/tm1732][Faddeev, 1961, bibliographic record]]
 
    Otsubo gives a useful negative test for a regulator construction.
    In our degree-seven factor \((a,b)=(1,1)\), symmetry makes two of
@@ -254,3 +320,56 @@ comparison for the slopes. [[https://www.sciencedirect.com/science/article/pii/0
   certification gates. Seven-primitivity of an elliptic Heegner
   point and the symmetric-fifth characteristic-zero rank require the
   separate comparisons in the [[file:../cubic-threefolds/findings.org::#mirror][lane findings]].
+
+* Source versions, read depth and access
+:PROPERTIES:
+:CUSTOM_ID: source-depth
+:ID: org:01a2355e-3a23-7201-ad6b-60c4fa1d8cfa
+:ADDED: [2026-12-01 Tue 23:08]
+:END:
+
+This shared record covers both reports. Each digest identifies the PDF
+in the shared literature cache. Four intended paper PDFs were unavailable
+from the publisher and the Faddeev scan was inaccessible from Math-Net.
+The entries specify the available evidence. The scope was direct overlap
+with the arithmetic constructions. No citing-graph closure or portfolio
+priority verdict was attempted.
+
+- *Poonen–Schaefer* — =partial=. MIT author PDF dated 10 February 1997, §§7–9, especially Proposition 7.1 and Theorems 9.3–9.4. Weil pairing and function evaluation.
+  Cache =10.1515/crll.1997.488.141=, SHA-256 =0b6ac56490e0ea313dbc436d738bfa343461345920b7466413b06d16e34c4454=.
+- *Česnavičius* — =partial=. arXiv v4, §2, Proposition 2.7(d). Good reduction gives trivial component groups away from the isogeny degree.
+  Cache =arXiv:1301.4724=, SHA-256 =5fb7c540d089f967d7432ad1ac2ed66e823d8e42ba2432c4933942bbb0433891=.
+- *Mazur–Rubin–Silverberg* — =partial=. arXiv v2, introduction and §§2, 4, in particular Theorem 4.5. Restriction-of-scalars decomposition. The circulant and its marked reduction are calculated here.
+  Cache =arXiv:math/0609066=, SHA-256 =3cb735a4bba705858f0d6580f82c3ef2d3c107010f2657ec8f46b9a1634977c1=.
+- *Pries–Ulmer* — =partial=. Published NYJM PDF, introduction, Theorems 6.1 and 7.1 and §8. Fermat character partition in characteristic two. The change of depth index for the twist is ours.
+  Cache =arXiv:2010.15160=, SHA-256 =ae288f5cff3c1be24a6f87491b1de5cee370451f19d552283da52bea5b551601=.
+- *Yui* — =secondary only=. Pries–Ulmer (partial, published introduction, p. 706) attribute the full Fermat Newton polygons to Yui, Theorem 4.2. Publisher PDF returned HTTP 403.
+  Source identifier =10.1016/0021-8693(80)90236-7=. No PDF cached.
+- *Clement Fernández–Echarri Hernández–Gómez Ayala, torsion* — =partial=. 2009 published text, publisher-indexed abstract and opening discussion on its two aims. Explicit torsion for primes five and seven. PDF returned HTTP 403. The divisor tables were not replayed.
+  Source identifier =10.1016/j.jpaa.2009.01.008=. No PDF cached.
+- *Greenberg* — =partial=. Published NUMDAM scan, §1 and Proposition 1 on p. 352. Checked the rationality statement against the scanned page image.
+  Cache =NUMDAM:CM_1980__42_3_345_0=, SHA-256 =c1c95a86a0fff2b5cec2083a86247e51d6eed28a8fd2fad9670c6357410f5909=.
+- *McCallum–Tzermias* — =partial=. arXiv v1, §1, reduction criterion, Theorems 1.1–1.2 and remark on the Bernoulli obstruction after Theorem 1.2.
+  Cache =arXiv:math/0210483=, SHA-256 =2497482ca6eb09a311bbaae3b3fc79030334275add0d059cc8d7f9b2770dea1a=.
+- *Stoll* — =abstract/metadata only=. 1998 published-paper abstract in the Bayreuth repository and the author’s publication list. The publisher PDF endpoint returned HTML. Used for the rational integer parameter only.
+  Source identifier =10.1515/crll.1998.076=. No PDF cached.
+- *Barrera Salazar–Pacetti–Tornaría* — =partial=. arXiv v1, §2 (norm-kernel descent), Theorem 3.4 and Hypotheses 5.2. The countercheck at 11 uses our valuation masks.
+  Cache =arXiv:2308.08663=, SHA-256 =c9daa6561e9c56b4e8626f6124956a98dfacd666ef7300c0a6889964391fde3a=.
+- *Fité–González–Lario* — =partial=. arXiv v2, §2, Proposition 2.1 and Lemma 2.10. Fermat quotient CM types and Jacobi-sum factors.
+  Cache =arXiv:1403.0807=, SHA-256 =42a2c9f84f205759c7f9795afcdbb37ae614b77facc7310a43785b5b7c003c39=.
+- *Shu* — =partial=. arXiv v5, introduction, Hypothesis (I), Theorems 1.4, 1.6, 4.8 and 4.16. The introduction identifies the sign correction. Specializing these formulae and comparing them with our twist are our deductions.
+  Cache =arXiv:1809.09285=, SHA-256 =063c4d4f89464b441ab6b434e99b5a82fc6968ce1a993262bd8a36dfd03f83da=.
+- *Otsubo, Fermat regulators* — =partial=. arXiv v1, introduction and §4, statement of Theorem 4.14 on the regulator of the Fermat symbol.
+  Cache =arXiv:0909.3002=, SHA-256 =b824399725a1a641898c543c6155d411afd01c6c246a50a79839c11d9564821b=.
+- *Otsubo, Jacobi-sum special values* — =partial=. arXiv v1, Corollary 3.6 and §4.3. Equality of the two translated regulators when the exponents coincide.
+  Cache =arXiv:1404.7476=, SHA-256 =2424d56b547d0172ea25fdcef749e015b721ae6701c19d2307f0d8299a98a3cd=.
+- *Brunault–Lilienfeldt–Nemoto* — =partial=. arXiv v1, HTML and PDF, §§2.3, 4, 6 and 7, especially Corollaries 4.8 and 7.4 and Theorem 6.7. Diagonal motivic class.
+  Cache =arXiv:2606.24532=, SHA-256 =13ae3fb0f3b7e05ba14477b660d1a684a88a7cc55c6f7c21c240e9ec8cfe8143=.
+- *Schaefer* — =abstract/metadata only=. 1995 published abstract via ScienceDirect. Publisher PDF returned HTTP 403. For the norm-kernel description used in the companion see the separately checked §2 of Barrera Salazar–Pacetti–Tornaría.
+  Source identifier =10.1006/jnth.1995.1044=. No PDF cached.
+- *Gross–Rohrlich* — =partial=. Published 1978 Göttingen scan, §4, pp. 217–218. Checked the Selmer-number convention, signs and the (1,1,p−2) example against both page images.
+  Cache =10.1007/BF01403161=, SHA-256 =a34a90449efcfd0a4f513c95f8c272818b02883512b7f5b7c81ae7a74f88fce0=.
+- *Faddeev* — =secondary only=. 1961 Russian original identified in Math-Net. PDF retrieval returned HTTP 403. Mathematical attribution via Gross–Rohrlich (partial, §4) and Shu (partial, introduction). No direct claim about how the original prints the sign.
+  Source identifier =MathNet:tm1732=. No PDF cached.
+- *Clement Fernández–Echarri Hernández–Gómez Ayala, septic reciprocity* — =partial=. 2011 published IMPAN PDF, introduction, §3 model, (4.1), Propositions 4.1–4.2 and the unit following (5.4). Evaluating functions at torsion and controlling valuations on this Jacobian precedes our application.
+  Cache =10.4064/aa146-4-1=, SHA-256 =a3ca83d659df18296ff482066b384cccc89e4acbc68ff38b8e0ce192d0aee322=.

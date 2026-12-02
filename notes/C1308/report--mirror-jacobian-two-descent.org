@@ -1,6 +1,10 @@
 #+title: The 2-Selmer localization map for the mirror Jacobian
 #+date: 2026-12-01
 
+Zero papers were read in full in the associated literature comparison.
+The [[file:report--mirror-isogeny-and-fermat.org::#source-depth][shared source record]] gives read depth and access for the cited
+odd-degree descent and its modern formulation.
+
 * What remains global
 :PROPERTIES:
 :ID: org:01a2354c-3c27-7022-a55d-c8a07e5d3d1b
@@ -32,7 +36,7 @@ global cohomology with the norm kernel on squareclasses. The inverse to
 passage modulo base squareclasses sends \(u\) to \(u/\mathrm N(u)\)
 modulo squares. Both the branch norm and the cubic projector split on
 squareclasses, on units modulo squares, and on class-group two-torsion.
-[[https://www.sciencedirect.com/science/article/pii/S0022314X8571044X][Schaefer's odd-degree 2-descent]]
+[[https://www.sciencedirect.com/science/article/pii/S0022314X8571044X][Schaefer's odd-degree 2-descent]] · [[https://arxiv.org/abs/2308.08663][Barrera Salazar–Pacetti–Tornaría, Theorem 2.1 and (2.4)]]
 
 The exact virtual-unit sequence, with valuations even outside \(S\),
 gives the claimed source. The signatures of \(B,B_0,F,L\) are
