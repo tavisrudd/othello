@@ -1,0 +1,258 @@
+#+title: Brief for the C1311 agent: Fable review findings, strategic routes and external work
+#+date: 2026-12-02
+
+* Purpose and sources
+:PROPERTIES:
+:CUSTOM_ID: purpose
+:ID: org:01a23918-2dd5-75f4-bd59-11abb2f3ee11
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+
+Self-contained hand-off of an independent Fable referee pass over C1311,
+plus three follow-up questions answered by the same reviewer. The full
+referee report is [[file:report--fable-review.org][the Fable review]]; its last section lists the
+strategic routes. Grading of the current work is deliberately omitted.
+Claims marked "reviewer memory" were not re-checked against sources.
+
+* Review findings
+:PROPERTIES:
+:CUSTOM_ID: findings
+:ID: org:01a23918-2dd5-75f4-bd59-11aa625e6bb3
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+
+1. [[file:report--free-row-generation.org][Codimension-three theorem]]: verified step by step (class formula
+   with covolume, free-row parametrization of the rank-three kernel,
+   row-balancing lemma, three-probe separation). An independent
+   separation test on nine random sextets gave index one each time.
+2. Inputs verified: the [[file:report--quartet-surface-transfer.org][four-slot surface theorem]], the CM
+   unequal-conductor lemma and the three-leaf criterion. The four-slot
+   case has a shorter proof via the balancing lemma; use it to replace
+   the tree case analysis.
+3. [[file:report--octet-depth.org][Depth-gap theorem]]: verified, including the cyclic quotient of
+   order at least \(p^s\) at a fixed prime. Selector count equals the
+   Catalan number through twelve slots (brute force).
+4. Gap: the "exact exponent, eventually \(s + a_2\)" paragraph is only
+   sketched. The Okada identity it uses checks numerically; the
+   row-expansion step is not written out. The headline needs only the
+   proved lower bound. Fix or downgrade the paragraph.
+5. Two binary eightfold families: sound as computer-assisted statements.
+   Veronese uniform-bound and Cox-ring passages: plausible with gaps,
+   superseded by the distinct-branch proof.
+6. Replays: all manifests verify; free-row, octet-depth,
+   quartet-transfer and hodge-lattice generators reproduce their JSON
+   byte for byte. =ergodis= was not on PATH, so the native rank leg was
+   replaced by an independent GF(2) elimination (6/6 and 262/262 ranks
+   match). The octet-shift generator replays; its mathematics, the
+   six-axis and cubic-power sections, and the secondary sextet, Richelot
+   and del Pezzo reports were not reviewed.
+7. Largest residual risk: every check of the cycle normalization shares
+   one code lineage. An independent Plücker-vector check is the top
+   technical action.
+
+* Novelty status
+:PROPERTIES:
+:CUSTOM_ID: novelty
+:ID: org:01a23918-2dd5-75f4-bd59-11a91796683d
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+
+- Known: divisors and one-cycles on elliptic products
+  (Beckmann–de Gaay Fortman); up to three factors (Grabowski); dimension
+  \(k\) from codimension \(k\) via Beckmann–de Gaay Fortman Fourier
+  duality, which the reports do not cite. Add that citation.
+- Claimed earlier, unrefereed: self-powers and isomorphic factors (Liu,
+  Zenodo; rStation 136, whose Question 5.3 poses the general case).
+- Looks new within what was checked: codimension two and three on
+  arbitrary elliptic products, all degrees through seven non-CM repeats,
+  the three-leaf criterion, the fixed-prime unbounded-order generators.
+- Not settled: four web searches and partial reads only. A formal audit
+  per =notes/literature-audit-conventions.md= is still required; the
+  main open risk is a codimension-two route via the integral Fourier
+  transform with divided powers.
+- OpenAI catalog (github.com/openai/math, Nov 2026; see [[#openai][below]]):
+  checked, does not pre-empt C1311 or C1308. Include it in the audit
+  record.
+
+* Relation to C1308 and the prior papers
+:PROPERTIES:
+:CUSTOM_ID: packaging
+:ID: org:01a23918-2dd5-75f4-bd59-11a8ecbc86af
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+
+- Keep C1311 and C1308 as separate papers. C1311 (Hodge classes, over
+  \(\mathbf{C}\)) proves nothing C1308 (homologically trivial Fano
+  cycles on \(E^5\), Selmer classes over \(\mathbf{Q}\)) needs, and vice
+  versa.
+- Paper A from C1311: "The integral Hodge conjecture in codimension two
+  and three on products of elliptic curves": balancing lemma, free-row
+  theorem, CM lemma, all degrees through seven factors; one section for
+  the tree criterion and the fixed-prime generators; eight slots stated
+  as the open problem.
+- Bridge (short note or a section of Paper A): every integral Hodge class
+  on every power of \(J(X)\) and \(X\) is algebraic for the six-axis
+  pencil; integral Künneth projectors on \(J(X)\) are algebraic. This
+  lives in the matchings report's six-axis and cubic-power sections,
+  which were not verified.
+- Real dependencies: the six-axis \(A_5\) pencil companion (its
+  graph-saturation theorem and local charts feed the bridge; C1311
+  upgrades "minimal class algebraic" to "every integral Hodge class on
+  every power"). C1311's integral projectors make C1308's Sym^5
+  projection integral, supporting a \(\mathbf{Z}_7\)-basis claim: one
+  sentence and a citation.
+- Not a dependency: the two-variable rationalization paper splits
+  intermediate Jacobians into elliptic factors only up to isogeny, which
+  does not transport integral statements; cite as motivation only.
+
+* Strategic routes, ranked by expected value
+:PROPERTIES:
+:CUSTOM_ID: routes
+:ID: org:01a23918-2dd5-75f4-bd59-11a712305fa8
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+
+** Route 1: one-cycles on abelian varieties isogenous to elliptic products
+:PROPERTIES:
+:ID: org:01a23918-2dd5-75f4-bd59-11a631feda2c
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+- Target: every integral Hodge class of dimension one on a complex
+  abelian variety isogenous to a product of elliptic curves is
+  algebraic. Corollary: every smooth cubic threefold whose intermediate
+  Jacobian is so isogenous is universally \(\mathrm{CH}_0\)-trivial
+  (Voisin). Alternative: an explicit such cubic over \(\mathbf{Q}\) with
+  non-algebraic minimal class.
+- Missing: \(A\) is a glued lattice without the slot decomposition
+  every C1311 theorem assumes.
+- Feasibility: positive about 35% (two to four months); negative about
+  5%. Risk: may already follow from Voisin's direct-summand criterion.
+- First step: on the six-axis lattice (known answer, control) and one
+  Jacobian from the two-variable family, compute the index, in the
+  saturated lattice of dimension-one Hodge classes, of the span of
+  elliptic-curve classes and pushforwards of curve classes from product
+  isogenous covers. Index one on the second proves a new case.
+
+** Route 2: exact rank two for Sym^5 of 176c2 (C1308)
+:PROPERTIES:
+:ID: org:01a23918-2dd5-75f4-bd59-11a5f75d2974
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+- Target: \(\operatorname{ord}_{s=3} L(\operatorname{Sym}^5 E,s) = 2\),
+  equal to the seven-adic Bloch–Kato Selmer rank with the Fano cycles as
+  basis; then a family version.
+- Missing: localized unitary comparison and integral boundary
+  comparison. Feasibility 30–40% (one curve), under 10% (family).
+- First step: specialist check of the localized comparison; in
+  parallel, numerical Beilinson–Bloch height determinant of the two
+  cycles against \(L''(3)/2\).
+
+** Route 3: all degrees on all elliptic products, or a counterexample
+:PROPERTIES:
+:ID: org:01a23918-2dd5-75f4-bd59-11a44942555f
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+- Open case: \(2m \ge 8\) singleton slots in one non-CM class; primes
+  two and three open at eight slots (kernel parametrized bilinearly).
+- Feasibility: proof about 30%; counterexample under 5%.
+- First step: on the three hard octets (tangent indices 16, 8, 2), test
+  whether pushforwards of divisor products from isogenous products in a
+  small tree ball already generate (the rStation Question 5.3
+  mechanism). With integral Fourier transform and Pontryagin divided
+  powers this becomes lattice theory where induction on tree distance is
+  plausible.
+
+** Route 4: universal CH_0-triviality versus stable rationality
+:PROPERTIES:
+:ID: org:01a23918-2dd5-75f4-bd59-11a31da5104c
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+- Target: a six-axis member that is not stably rational, or every member
+  rational after \(\times \mathbf{P}^2\).
+- Feasibility: first about 3–5%, second about 20%.
+- First step: decide whether six-axis members admit the quartic
+  del Pezzo fibration the two-variable rationalization uses.
+
+** Not recommended
+:PROPERTIES:
+:ID: org:01a23918-2dd5-75f4-bd59-11a2096cad59
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+Codimension two on general abelian varieties (one-cycles already fail
+for very general ones).
+
+* OpenAI catalog: pre-emption and leverage
+:PROPERTIES:
+:CUSTOM_ID: openai
+:ID: org:01a23918-2dd5-75f4-bd59-11a140c8c2e8
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+
+Source: github.com/openai/math (=overview.tex=, "OpenAI Research
+Catalog", 2026-11-24): 730 manuscripts from an unnamed internal model,
+partly Lean-formalized; its README says unformalized results "could have
+issues". Read: abstracts, theorem statements and method passages of the
+CM rational Hodge paper (catalog 032) and its four companions (Weil
+classes on abelian powers; abelian covers and Gale correspondences; two
+Kuga–Satake papers), Milne's rationality conjecture (001), irrational
+cubic fourfolds (054), and the three BSD papers (002).
+
+- Pre-emption: none. Every Hodge paper is rational (CM paper Theorem
+  1.1: \(\mathrm{CH}^p(A)_{\mathbf{Q}}\) onto rational Hodge classes);
+  integer mentions are "clear a denominator". Nothing on integral
+  classes on elliptic products, generation by divisor products over
+  \(\mathbf{Z}\), or isogenous-cover pushforwards. BSD papers are corank
+  at most one for elliptic curves only; nothing on symmetric powers or
+  Fano surfaces.
+- Route 1: no usable import. Their cycles ("pullbacks of abelian
+  morphisms, up to rational denominators", CM paper Lemma 2.4) are
+  C1311's raw ingredients without covolume normalization or balancing.
+- Route 2: modest. The Selmer converse and exact-BSD papers might
+  shorten rank-zero/one side checks on quadratic twists in the
+  three-twist descent if those twists have Selmer corank at most one;
+  they do not apply to the rank-two auxiliary curve over
+  \(\mathbf{Q}(\sqrt{94})\) and do not close the unitary comparison.
+- Route 3: heuristic only. Hazama's reduction (cited in the CM paper's
+  introduction) spans the rational balance kernel by antipodal pairs and
+  four-label square relations; an integral analogue would transport
+  four-slot data to eight slots. Gale correspondences are CM/Fermat
+  based and do not reach non-CM lattices.
+- Route 4: the one real lead. The cubic fourfold paper carries a lattice
+  invariant through weak factorization ("divisorial cocycle"
+  bookkeeping, Theorem 1.1); if sound it might extend the
+  one-stabilization invariants to higher-dimensional centres. It is also
+  a positioning read for the one-stabilization paper's open whole-H^3
+  conservation priority question.
+- New route: integral Hodge on CM abelian varieties beyond elliptic
+  products, starting with codimension two on powers of one simple CM
+  abelian variety whose lattice splits into rank-one modules over the CM
+  order; C1311's CM lemma is the template. Feasibility about 40% with
+  splitting, low without. Uses the catalog only to know which classes
+  should be algebraic.
+- Dependence rule: use none of the catalog as a logical dependency. Its
+  =lean/formalization.yaml= lists the CM theorem only with scope "Partial
+  progress." and review "unchecked". CM Lemma 2.4 and the Hazama
+  reduction are short enough to check by hand or trace to refereed
+  sources. If Route 2 uses the Selmer converse for a twist, certify that
+  twist independently by classical descent.
+
+* Recommended actions, ranked
+:PROPERTIES:
+:CUSTOM_ID: actions
+:ID: org:01a23918-2dd5-75f4-bd59-11a0d3dd2ea1
+:ADDED: [2026-12-02 Wed 16:30]
+:END:
+
+1. Formal novelty audit for codimension two and three (include
+   Beckmann–de Gaay Fortman Fourier duality, Grabowski, Liu, rStation
+   136, the OpenAI catalog record above).
+2. Independent Plücker-vector check of the cycle normalization.
+3. Consolidate Paper A as a manuscript-grade proof, then a cold external
+   referee read.
+4. Route 1 first step (index computation on the six-axis lattice and one
+   two-variable-family Jacobian).
+5. Fix or downgrade the exact-exponent paragraph in the octet-depth
+   report; retire or relabel superseded sextet reports as examples;
+   close stdin in replay blocks.
+6. Review the octet-shift report and the six-axis and cubic-power
+   sections, which no independent pass has covered.
