@@ -124,6 +124,14 @@ threefold generator at every depth. In any even multilinear block, a
 symmetry of the fixed factors moving the child's line modulo its defining
 prime power reduces the edge to isogeny transport. Apply this test
 before searching for a new plane on a clustered sextet.
+The [[file:report--clustered-sextets.org][clustered-sextet theorem]] settles a diameter-seven binary family
+that survives every such shortening. One conic threefold generates the
+cyclic quotient of order \(2^{N-1}\) by lower products. At every prime,
+compare the sum of the two smallest depths with the largest depth plus
+the largest first-jet Smith exponent. If this suffices, the conic
+supplies the geometric class. The correction is zero whenever no first
+direction contains three slots. Seek a remaining configuration where
+this test and the hyperplane-plus-products calculation both fail.
 The distinct-branch proof covers every admissible prime and arbitrary
 depths. For a tree with two branching vertices, compare contraction at
 their internal edge with the saturated multilinear lattice. Determine
