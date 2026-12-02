@@ -1,0 +1,24 @@
+# 5845 bytes
+999c08ee8d278b7b07394243962062798faeaefe795f11e523caeaf8dec221c7  fricke_seed_toric_node_reductions.py
+# 2566 bytes
+71af2f43ce0adf67db0bbed6b41fe247a954f2478d4c38d82c07d463bda2d7c7  fricke_seed_toric_node_reductions.json
+# 6955 bytes
+ccc6f9920ff6af3c9af83016c2a4e471323120dec8b5d3ebbef0705e96197660  fricke_seed_toric_bucket_schedule.py
+# 6101 bytes
+fe1dc0a5ecc99853437f8c60cb3489a8d494dea73832f27fde5534db14382e3f  fricke_seed_toric_bucket_schedule.json
+# 33513 bytes
+4e9bf28cb6b25db24ef4de26d7f4d82ea5ee177daf90ca1c6a0a0ec2e2f781cc  fricke_seed_toric_transport.json
+# 61807 bytes
+bbb6a48228029618d6b1aaa40a08b1635a267d864fcb0caf012868a07af5c923  fricke_seed_toric_node_jets.json
+# 13261 bytes
+693a249bd0f6164eba406d35f213af25870d158f73bc66e6fa47f93f9ac5a151  fricke_seed_toric_node_chart.json
+# 7897 bytes
+7fa8d083ba58474573c0fcc284b81b16cc39a7f895a9469814e64c64d2887b72  fricke_seed_toric_marking_formula.json
+# 5974 bytes
+1c7337a1afbf3bf51ee24982a1c05635dcf27ba3ab8d2d00ce928de3d2934535  fricke_seed_toric_miller_short_divisor.json
+# 4914 bytes
+908f8cf393048ce2aefba1bf4095aa30cc75fa73d5c3fb7cd5e4967294776dca  ../../../ergodis-private/analysis/miller-grid/target_witness_kernel.json
+# 4554 bytes
+c72143eb9bf777abc0dd61049e0e1d287e6638452a5261642f7407756832f993  ../../../ergodis-private/analysis/miller-grid/support_orbit.py
+# 4712 bytes
+ffc9ea297c323b11a76ce6537e8009893d360bb74a05d6e2772edae5dcdebc15  ../../../ergodis-private/analysis/miller-grid/support_orbit.json

@@ -547,7 +547,8 @@ A first support test is specified in the [[file:fricke_seed_toric_miller_short_d
 Its positive sheet at midpoint 0, dyadic block 0 and line pair
 \((0,1)\) (pair index 0) has coefficients \((-22553920,15362016)\).
 Its midpoint \(j=72\sqrt2\) and its conjugate are distinct. This
-quadratic place tests both divisors. For the ordinary interpolation grid,
+quadratic place tests both divisors. The [[file:report--bounded-miller-at-349.org::#five-reductions][support evaluation]] now gives
+all 63 classical generator values there in both orders. For the ordinary interpolation grid,
 [[file:report--bounded-miller-at-349.org][one through four complete fibre pairs]] suffice in degrees one through four.
 
 From the private =analysis/miller-grid= directory, with the worker

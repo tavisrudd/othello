@@ -25,8 +25,10 @@ individual witnesses of pole degree at most 8,838.
 
 Each short divisor has support on 784,752 geometric sheets. The
 negative part has the same degree in each row. The two supports
-are both the complement of the 336 Frobenius-fixed sheets among all
-785,088 geometric sheets. Each pair of sheets related by the deck
+are both the complement of the 336 sheets fixed by the canonical
+modular Frobenius \(F\) among all 785,088 geometric sheets. On the
+untwisted curve the arithmetic action is \(\iota F\). Its 336 rational
+sheets are in the two supports, alongside 392,208 quadratic places. Each pair of sheets related by the deck
 involution has opposite coefficients. The array stores one sheet per
 pair, and both coefficient coordinates.
 
@@ -134,9 +136,10 @@ untwisted model, and a rational principal divisor over the finite
 field has a function there by Hilbert 90.
 
 The primitive scheduling rows give the inverses of the former two
-seventh-power symbols. They need 904 and 879 ordinary operations
-and 144 and 157 evaluated witnesses, respectively. The two marked
-values remain open. [[file:../../../ergodis-private/analysis/miller-grid/target_witness_kernel.json][Pullback, integral projector and schedule certificate]]
+seventh-power symbols. Binary packing gave 904 and 879 ordinary operations and 144 and
+157 evaluated witnesses. The [[file:report--bounded-miller-at-349.org::#five-reductions][signed windows and shared marked buckets]] reduce these to
+486 and 473 ordinary operations and 131 marked witnesses in total.
+The two marked values remain open. [[file:../../../ergodis-private/analysis/miller-grid/target_witness_kernel.json][Pullback, integral projector and schedule certificate]]
 
 * Balanced coefficients and the two Jacobian classes still needed
 :PROPERTIES:

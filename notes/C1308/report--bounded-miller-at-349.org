@@ -11,20 +11,191 @@ For the Fricke seed at 349, both target symbols can be computed with
 individual rational functions of pole degree at most *8,838*. The
 [[file:fricke_seed_toric_miller_descent.json][two integral divisors descend]] to the displayed untwisted curve over
 the prime field. Only the marked evaluations need the sextic field.
-The [[file:fricke_seed_toric_miller_schedule.json][packed schedules]] use 144 and 157 function witnesses respectively,
-including the terminal witness. They require an ordinary Jacobian
-calculation for each of the two [[file:report--principal-miller-divisors.org][balanced coefficient carries]]. The primitive principal divisors now
-reduce the ordinary counts to 904 and 879, respectively.
+The [[#five-reductions][current schedules]] require 486 and 473 ordinary Jacobian operations
+and share 131 marked function witnesses across the two rows, including
+both terminal bridges. These are algebraic operation counts. The
+carries and witness functions still require divisor arithmetic.
 
-One bounded addition supported on actual supersingular fibres has been
-evaluated. The target residue is open. The missing computational input
-is a basis of global sections and the resulting multiplication and
-divisor reduction on the normalized genus-2,209 curve. The grid,
-cusp expansions and rank-certified trace sections below give tests for that input.
-A [[file:report--modular-miller-sections.org][weight-two reference divisor]] of the same degree turns the input into
-one modular-form basis with a prescribed jet at the rational cusp.
+The [[file:report--mixed-hecke-orbit.org::#reference-basis][2,211 reference functions]] have their four marked values. All 63
+coefficient generators have also been evaluated at the first quadratic
+place common to both node divisors. Evaluation of the reference functions
+there, extension to the required support, and the two Hecke symbols remain open.
 A nonzero residue in the optimal quotient would establish information
 at 349; the [[file:report--fixed-tate-witness.org][mirror witness]] also needs a local condition at seven.
+
+* Five reductions for the two Hecke residues
+:PROPERTIES:
+:CUSTOM_ID: five-reductions
+:ID: org:01a23477-02b5-7673-bb77-3dbf72a31925
+:ADDED: [2026-12-01 Tue 18:55]
+:END:
+
+The first two reductions describe how to evaluate the 63 generators on
+the supersingular nodes. The third concerns multiplication of reference
+sections on the ordinary grid. The last two shorten the original
+[[file:report--principal-miller-divisors.org][primitive divisor schedules]] while retaining their integral carries.
+
+** Recover a labelled 47-kernel directly from its tangent
+:PROPERTIES:
+:ID: org:01a23477-02b5-7673-bb77-3dbe118c54d9
+:ADDED: [2026-12-01 Tue 18:55]
+:END:
+
+Let \(J\) be the source invariant and \((j',m)\) its recorded target
+and tangent. In the standard chart write \(k(j)=j/(1728-j)\). The
+[[file:report--marked-cm-coordinates.org][tangent formula]] gives \(c=47Jm/j'\), so the actual normalized
+Vélu target has coefficients \(3k(j')c^2,2k(j')c^3\). The
+Bostan–Morain–Salvy–Schost algorithm takes the source, this target
+and degree 47 and returns the monic kernel polynomial in the
+quadratic field. Both models are short and \(349>4\cdot47+4\).
+This replaces factoring a degree-1,104 division polynomial at each
+source and also supports recovering a single requested line.
+
+Across the 29 midpoints all 1,392 recovered polynomials have degree
+23 and the recorded transport labels at 1. Their Vélu quotients give
+the required normalized targets, and the 48 polynomials at each
+source multiply back to its full division polynomial. Of these
+branches, 1,112 share a target invariant with another branch at the
+same source. The tangent identifies which polynomial to recover.
+[[file:fricke_seed_toric_node_reductions.json][Kernel hashes and counts]] · [[https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_curve_isogeny.html#sage.schemes.elliptic_curves.ell_curve_isogeny.compute_isogeny_bmss][Normalized-isogeny algorithm]]
+
+** Reuse one ordered coefficient evaluation across dyadic lifts
+:PROPERTIES:
+:ID: org:01a23477-02b5-7673-bb77-3dbd406a3a22
+:ADDED: [2026-12-01 Tue 18:55]
+:END:
+
+In each of the 29 fibres the twelve signed dyadic blocks give three
+distinct \(x=(1-2t^2)^2\), each with four values of \(t\). The
+omitted two-torsion abscissa \(e\) and the differential scaling
+\(2(1-x)/(3e)\) agree on all four. Thus, for fixed ordered
+47-lines, the 63 generators have identical values there. Only the
+explicit monomials in \(u,t,y\) and the final divisor factor must
+be specialized separately. In the known Fricke eigenbasis reversing
+the ordered pair fixes 23 generators and negates 40.
+
+There are \(29\cdot3\binom{48}{2}=98,136\) unordered coefficient
+frames. Frobenius fixes 168, leaving *49,152* orbits. The checker
+uses both the endpoint and the tangent to permute lines. At a fixed
+midpoint the fixed unordered pairs consist of pairs of fixed lines
+and transpositions. For each orbit one ordered evaluation suffices.
+At the first support point (midpoint 0, block 0, lines 0 and 1) the
+replay calculates all 63 values over the quadratic field and verifies
+the reversed orientation against the independently determined Fricke
+matrix. Signed divisor multiplicities still belong to individual sheets.
+[[file:../../../ergodis-private/analysis/miller-grid/support_orbit.json][First support values in both orders]] · [[file:report--mixed-hecke-orbit.org::#reference-basis][Reference basis and support coordinates]]
+
+** Two multipliers suffice above degree two
+:PROPERTIES:
+:ID: org:01a23477-02b5-7673-bb77-3dbc9ed50767
+:ADDED: [2026-12-01 Tue 18:55]
+:END:
+
+Write \(L=\mathcal O_Y(H')\) and view the constant function as a section
+\(s_0\) with zero divisor \(H'\). There exists a prime-field section
+\(s_1\) nonvanishing on this support. In fact more than 92 percent
+of all \(s_1\in H^0(L)\) work. To see the finite-field issue explicitly,
+the support contains 24 points over infinity and 2,232 elliptic
+ramification points over \(j=1728\). None of the latter is rational.
+A rational point there would give a Frobenius-stable unordered pair
+of distinct 47-lines up to an automorphism of the midpoint. On
+\(y^2=x^3-x\) all automorphisms are rational, and their projective
+action has exponent two. The fourth power of Frobenius would fix each
+line. Direct point counting gives trace \(-10\), and the fourth
+power has characteristic discriminant 23 modulo 47, a nonsquare.
+
+A rational point imposes one condition on \(s_1\). Any nonrational
+closed point imposes at least two because \(L\) is very ample and
+separates conjugates. The union bound for failure is at most
+\(24/349+1116/349^2<0.078\). This proves existence over the ground
+field. A specific multiplier remains to be extracted. One exact test
+for a proposed pair is full rank 11,049 for
+\((a,b)\mapsto s_0a+s_1b\) from \(H^0(2H')^2\) to \(H^0(3H')\).
+A common zero forces rank loss, and the pencil sequence gives
+surjectivity for a pair without a common zero.
+
+For any passing pair the graded section ring is free over the polynomial
+ring in \(s_0,s_1\), with respectively *1, 2,209 and 2,209*
+basis generators in degrees zero, one and two. Indeed two sections
+of a basepoint-free pencil have only the relations
+\((s_1h,-s_0h)\) on every graded piece. The quotient by the pencil has
+Hilbert function given by the second differences of
+\(1,2211,6630,11049,15468,\ldots\), hence \(1,2209,2209,0,\ldots\).
+Lifts of a basis of the quotient generate by induction, and the
+same dimensions give linear independence of their polynomial
+multiples. Once the degree-one and degree-two complements are known,
+the bases in degrees three and four follow by multiplication by
+the pencil, without new basis searches. General products still
+need to be expressed in those coordinates.
+[[file:report--modular-miller-sections.org][Reference divisor, support and dimensions]] · [[file:fricke_seed_toric_node_reductions.json][Frobenius calculation]]
+
+** Use signed windows for the ordinary seven-carries
+:PROPERTIES:
+:ID: org:01a23477-02b5-7673-bb77-3dbb6becb675
+:ADDED: [2026-12-01 Tue 18:55]
+:END:
+
+For the two primitive rows \((3,1),(2,-1)\) retain the exact integral
+identity \(D=D_0+7D_1\). To assemble \([D_1]\), put each point in
+a bucket of a fixed digit magnitude. Its sign selects the sheet or
+its deck transform. A bucket holds whole rational or quadratic places,
+in packs of geometric degree at most 4,418. Descending cumulative
+sums form the weighted sum for one window. Doubling and adding these
+window totals recovers the integer coefficient. All padding at the
+fixed cusp cancels on subtracting the deck transform.
+
+For an absolute carry \(n\), let \(q_j\) be \(n/2^j\) rounded to
+nearest with ties up. A window of bit positions \([i,j)\) has digit
+\(q_i-2^{j-i}q_j\); applying the original sign makes this an odd
+function of the signed carry. Dynamic programming selects widths at
+most seven. The two width lists, least significant first, are
+\((5,5,6,5,1,1)\) and \((5,5,6,5,1)\). They give *486 and 473*
+ordinary operations, previously 904 and 879. The replay reconstructs
+every carry and recounts all window operations on formal generators.
+These figures include the ordinary inverse and the final subtraction.
+
+** Share the marked additions across the two rows
+:PROPERTIES:
+:ID: org:01a23477-02b5-7673-bb77-3dbad3d5e99f
+:ADDED: [2026-12-01 Tue 18:55]
+:END:
+
+At each deck pair take the two balanced digits in \([-3,3]\) and
+choose their simultaneous sign so that the first nonzero digit is
+positive. Discard the zero pair. Each of the 24 remaining types
+defines an effective Frobenius-rational bucket on the selected sheets.
+Build these 24 bucket representatives once in 99 packs, hence 75
+marked additions. Each input sheet occurs at most once across the
+buckets. To use a negative coordinate, take the exact deck transform
+of the same representative and its witnesses, whose four marked
+values are already available. This preserves the witness divisors.
+
+In either row, join the buckets by absolute digit 1, 2 or 3. Taking
+three successive running sums forms the weighted combination. Each
+row needs 18 bucket joins, four weighted additions, four operations
+on its actual carry to form \(7R\), one addition to the positive
+side and the terminal equal-class bridge. This gives *131 marked
+witnesses* across both rows, previously 301. The single-row variants
+need 82 and 85 respectively, if the first nonzero residue suffices.
+All chain weights act on witness products with multiplicity, and
+the identical deck-invariant padding cancels. The two ordinary
+carries, CM-disjoint representatives and both bridges remain part
+of the joint construction.
+[[file:fricke_seed_toric_bucket_schedule.json][Bucket counts and replayable schedules]] · [[file:fricke_seed_toric_five_reductions.sha256][Inputs and checksums]]
+
+The counts omit construction of leaf subspaces, representative
+selection and the cost of an individual Jacobian operation. From the
+Othello root with SageMath 10.9 the following commands replay the
+two finite certificates and the support evaluation. The first command
+regenerates the authenticated short divisor array if needed.
+
+#+begin_src sh
+card=notes/C1308
+sage -python "$card/fricke_seed_toric_miller_short_divisor.py" --check --dump /tmp/c1308-short-divisor.npy
+sage -python "$card/fricke_seed_toric_bucket_schedule.py" --array /tmp/c1308-short-divisor.npy --check
+sage -python "$card/fricke_seed_toric_node_reductions.py" --check
+sage -python ../ergodis-private/analysis/miller-grid/support_orbit.py --check
+#+end_src
 
 * The divisor identity and its last witness
 :PROPERTIES:
@@ -280,6 +451,11 @@ traces increase that particular subspace to eight. The later
 [[file:report--mixed-hecke-orbit.org][63-generator construction]] supplies the eight coefficient spaces
 on the genus-517 curve. Elliptic regularity leaves 4,560 functions. The reduced fibres and
 anchor jets cut out an explicit basis of 2,211 reference sections.
+The repeated endpoint invariants now resolve into individual 47-kernel
+polynomials using one tangent each. The first support frame has all
+63 generator values. A prime-field pencil exists for the ambient
+multiplications. Its explicit second section, the degree-two complement,
+and the two Hecke symbols remain to be computed.
 
 Run from this directory with SageMath 10.9. The first command
 regenerates the authenticated coefficient array if needed.
