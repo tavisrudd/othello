@@ -21,7 +21,9 @@ research priority. The [[file:../C1311/report--quartet-surface-transfer.org][sur
 arbitrary products. In codimension three the [[file:../C1311/report--grassmannian-normalization.org::#hyperplanes][Grassmannian calculation]]
 reduces the outstanding six-factor block to one cyclic obstruction. The
 [[file:../C1311/report--six-slot-depth-and-powers.org::#powers][common cyclic-degree theorem]] proves algebraicity in codimension three
-on all powers of products of same-degree cyclic quotients.
+on all powers of products of same-degree cyclic quotients. The
+[[file:../C1311/report--four-deep-sextets.org][density theorem]] covers every codimension for a proportion tending to one
+of ordered sextets of cyclic quotients through increasing prime-power degree.
 [[file:../C1311/report--veronese-hodge-classes.org][Abelian subvarieties]] also furnish indecomposable classes in unbounded
 codimension. For the cubic application see the [[file:../C1311/report--integral-hodge-matchings.org][all-powers theorem]].
 The [[file:../C1311/report--chat-bridges-and-leads.org][C1311 research map]] connects the signed Clebsch cubic, the

@@ -16,7 +16,8 @@ The mirror-field computation concerns a different curve over a quadratic field.
 | [[file:../C1311/report--integral-hodge-matchings.org][What does the gluing determine in higher codimension?]] | Ordinary divisor products generate integral Hodge classes on all powers of the intermediate Jacobian. The universal cycle transfers algebraicity to all powers of the smooth cubic. |
 | [[file:../C1311/report--quartet-surface-transfer.org][Which Hodge classes survive failure of divisor generation?]] | Integral classes in codimension two on arbitrary products of elliptic curves, and all degrees through five factors, have algebraic representatives. [[file:../C1311/report--veronese-hodge-classes.org][Explicit abelian cycles]] give indecomposable classes in unbounded codimension. |
 | [[file:../C1311/report--grassmannian-normalization.org::#hyperplanes][How much can remain in codimension three on six elliptic curves?]] | At most one cyclic obstruction on the non-CM isotypic block. The [[file:../C1311/report--six-slot-depth-and-powers.org::#powers][common cyclic-degree theorem]] settles all powers in codimension and dimension three. An explicit sixfold has exactly \(m^6\) independent order-30 classes modulo lower products on its \(m\)-th power. |
-| [[#elliptic-sextets][Can a sextet need a new algebraic cycle?]] | On an explicit family, lower products leave a cyclic quotient of order \(2^{N-1}\). One abelian threefold generates it, giving integral algebraicity in every codimension. |
+| [[#elliptic-sextets][How often do six elliptic quotients satisfy integral Hodge?]] | For six cyclic subgroups chosen independently and uniformly through order \(p^B\) on a fixed non-CM curve, all codimensions are covered for a proportion at least \(1-O_p(p^{-B/5})\). |
+| [[#elliptic-sextets][Can a sextet need a new algebraic cycle?]] | On binary families the quotient by lower products is cyclic of order \(2^{N-1}\) or \(2^N\). An explicit abelian threefold supplies a generator in each case. |
 | [[#quantum-papers][Which quantum comparisons are available?]] | The discrepancy-one flip and Hodge-atom papers supply comparison tools. Birational invariance of the framed monodromy count has two explicit hypotheses. |
 | [[#basis][What spans the Selmer group on 176c2?]] | Two explicit Fano cycles give an unconditional, computer-assisted integral basis. Independent checks requested by Fable are listed with the proof. |
 | [[#analytic][Does the analytic order agree?]] | The order is zero or two. Exact order two is conditional on the localized unitary comparison and its use in reciprocity. |
@@ -332,7 +333,23 @@ directions coincide, \(a=0\). For any six fixed distinct boundary rays,
 increasing each depth by the same amount eventually meets the bound.
 See the [[file:../C1311/report--clustered-sextets.org][first-derivative criterion and proof]].
 
-** An explicit binary family
+There is a complementary test when four factors are much deeper than
+the first two. Evaluate the four deep inputs and leave the shallow
+pair free. If \(b\) is the largest nonzero Smith valuation of this map,
+then \(q_3\ge q_1+q_2+b\) suffices. A divisor on the shallow pair
+times a quartet class supplies an extremal product. Together with
+edge transport, the two tests leave only a bounded strip about
+\(q_3=q_1+q_2\) on six fixed distinct rays. See the
+[[file:../C1311/report--four-deep-sextets.org][restriction map and the depth bounds]].
+
+This yields an all-codimension counting theorem. Fix a complex non-CM
+elliptic curve \(E\) and a prime \(p\). Choose six cyclic subgroups
+\(C_i\) independently and uniformly among those of order dividing
+\(p^B\). The [[file:../C1311/report--four-deep-sextets.org][density theorem]] gives integral algebraicity of every
+Hodge class on \(\prod_i E/C_i\) for a proportion at least
+\(1-O_p(p^{-B/5})\) of ordered choices.
+
+** Two explicit binary families
 :PROPERTIES:
 :ID: org:01a2384d-8d5e-7280-92c6-16583a3ef8d4
 :ADDED: [2026-12-02 Wed 12:48]
@@ -345,7 +362,16 @@ edges respectively. For every \(N\ge2\), \(H/P\) is cyclic of order
 the conic construction generates the quotient. The raw conic leaves
 index two. The other Künneth components reduce to point divisors and the
 [[file:../C1311/report--quartet-surface-transfer.org][quartet theorem]], giving integral algebraicity in every codimension on
-these sixfolds. Algebraicity for arbitrary non-CM sextets remains open.
+these sixfolds.
+
+On the same rays at depths \((N,2N,2N+1)\), the cyclic quotient
+\(H/P\) has order \(2^N\) for every \(N\ge2\). Even after adjoining
+all ten coordinate hyperplane kernels to \(P\), a class of order two
+remains. Multiplying the six conic rows by \(4,4,2,2,1,1\) gives an
+abelian threefold whose multilinear class generates \(H/P\). The
+unscaled threefold with \(P\) leaves index four. See the [[file:../C1311/report--four-deep-sextets.org][index proof
+and computational certificate]]. Algebraicity for arbitrary non-CM
+sextets remains open.
 
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:

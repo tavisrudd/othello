@@ -130,8 +130,16 @@ cyclic quotient of order \(2^{N-1}\) by lower products. At every prime,
 compare the sum of the two smallest depths with the largest depth plus
 the largest first-jet Smith exponent. If this suffices, the conic
 supplies the geometric class. The correction is zero whenever no first
-direction contains three slots. Seek a remaining configuration where
-this test and the hyperplane-plus-products calculation both fail.
+direction contains three slots. The [[file:report--four-deep-sextets.org][four-deep criterion]] gives a
+complementary extremal product. On fixed distinct rays the two criteria
+and edge transport prove algebraicity outside a bounded strip about
+\(q_3=q_1+q_2\). Inside the strip, the binary family of paired depths
+\((N,2N,2N+1)\) leaves index two after all ten hyperplane kernels
+and lower products. An explicitly rescaled threefold supplies a generator
+of the full cyclic quotient of order \(2^N\) by lower products.
+Let the two shallow depths vary independently in the strip and determine
+whether a rescaled conic or the shallow-pair times quartet product
+generates the residual quotient.
 The distinct-branch proof covers every admissible prime and arbitrary
 depths. For a tree with two branching vertices, compare contraction at
 their internal edge with the saturated multilinear lattice. Determine

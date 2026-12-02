@@ -1,0 +1,344 @@
+#+title: Four deep elliptic factors, a sharp change of generator, and density on isogeny balls
+#+date: 2026-12-02
+
+Fix a non-CM complex elliptic curve \(E\) and a prime \(p\). Choose six
+cyclic subgroups \(C_i\) independently and uniformly from those of order
+dividing \(p^B\). The integral Hodge conjecture holds in every codimension
+on \(\prod_i E/C_i\) for a proportion at least \(1-O_p(p^{-B/5})\).
+The count is over ordered choices of subgroups, with repetitions allowed.
+A second sampling law, in which the depths themselves are uniform,
+gives a lower bound of \(1-O_p(1/B)\).
+
+Two different classes explain the result on six fixed rays. The
+[[file:report--clustered-sextets.org][first-derivative criterion]] selects a conic threefold. A complementary
+test selects a product of a divisor on the two shallow factors and a
+class on the four deep ones. After [[file:report--one-edge-transport.org][one-edge transport]], their unresolved
+depths lie in a strip of bounded width about \(q_3=q_1+q_2\), where
+\(q_1\le\cdots\le q_6\). The width depends on the six rays. Outside
+this equality of growth rates, every fixed positive linear depth
+progression is eventually covered.
+
+Inside the strip, on the [[file:report--clustered-sextets.org][canonical binary rays]] with pair depths
+\((N,2N,2N+1)\), all six leaves resist one-edge shortening and the
+coordinate hyperplanes plus lower products leave index two. A single
+abelian threefold generates the full quotient \(\mathbf Z/2^N\) by
+lower products for every \(N\ge2\). The first-derivative test at the
+displayed center fails for every \(N\ge3\).
+
+* Restricting to the two shallow factors
+:PROPERTIES:
+:ID: org:01a2385c-19ff-770b-8545-e241074e6eb5
+:ADDED: [2026-12-02 Wed 13:04]
+:END:
+
+Let \(S\) be the rank-five central lattice of invariant multilinear
+forms on six slots of \(\mathbf Z_p^2\). Take unimodular frames
+\((x_i,y_i)\) with distinct boundary lines over \(\mathbf Q_p\), and use
+\(L_i=\langle x_i,p^{q_i}y_i\rangle\) with positive ordered depths.
+For \(h\in S\), write \(h_J\) for evaluation with \(y_i\) in slots
+of \(J\) and \(x_i\) elsewhere, and put
+\(c(h)=\min_J(v_p(h_J)+\sum_{i\in J}q_i)\).
+The [[file:report--clustered-sextets.org][jet calculation]] shows that maximizing \(c\) over primitive forms
+minimizes the central content of the resulting primitive Hodge class.
+
+Evaluate slots 3 to 6 at their marked vectors, leaving slots 1 and 2
+free. Write \(R:S\to M^*\otimes M^*\) for this rank-four map and \(b\)
+for the largest valuation of its nonzero Smith factors. Its primitive
+kernel generator \(K\) is the product of the shallow bracket \([12]\)
+and the primitive relation between the two deep quartet invariants at
+the four marked points. The quartet relation exists because evaluating
+a rank-two invariant space at four distinct rays has rank one.
+
+Here are integral coordinates for the rank calculation. Use the five
+matching forms
+\[
+ A=[12][34][56],\quad B=[12][35][46],\quad C=[13][24][56],
+ \quad D=[15][26][34],\quad E_0=[13][25][46].
+\]
+They form a saturated basis: the five coefficient words with zero-based
+bitmasks \(7,11,13,19,21\) give determinant \(-1\), with bit 0 for slot 1
+and bit value 1 for the second basis vector. These are the ordinary
+bracket coordinates of [[https://arxiv.org/abs/0906.2437][Howard–Millson–Snowden–Vakil, §3]].
+In the coordinates \([w,x_3],[w,x_5]\) on each shallow input the three
+restrictions \(C,D,E_0\) have pivots on the two diagonal entries and
+one off-diagonal entry, and \(B\) supplies the alternating form.
+Changing back to the integral coordinates, the determinant of these
+four columns is, up to sign,
+\[
+ [35]^2[46]^2[34][36][45][56],
+\]
+where the brackets in this display are evaluated on the marked rays.
+This proves the rank and the kernel description. If
+\(T=\max_{i<j}v_p[x_i,x_j]\), it also gives \(b\le8T\).
+
+*Four-deep criterion.* If \(q_3\ge q_1+q_2+b\), \(K\) maximizes \(c\).
+For a minimizing jet of \(K\), write \(k=v_p(K_J)\). Every nonzero jet
+uses a deep slot, so \(c(K)\ge k+q_3\). Were a primitive \(h\) to improve
+on \(K\), its four restriction entries would all be divisible by
+\(p^{c(K)+1-q_1-q_2}\). Smith reduction gives
+\(h\equiv uK\bmod p^{k+1}S\) for a unit \(u\). The minimizing jet then
+still has valuation \(k\), a contradiction.
+
+The two factors of \(K\) can be normalized separately in their slot
+lattices; the product of primitive tensors on disjoint supports is
+primitive. The divisor theorem and the [[file:report--quartet-surface-transfer.org][quartet theorem]] supply algebraic
+representatives. Minimum central content gives a unit on a primitive
+central-word functional. Its whole kernel is algebraic by the
+[[file:report--grassmannian-normalization.org::#hyperplanes][hyperplane theorem]]. Thus those kernels together with proper products
+span the Hodge lattice under this criterion. Proper products alone need
+not span it. For \(p\)-adic rays, rational approximations within the
+prescribed slots preserve the finite valuation tests, as in the first-jet
+argument.
+
+* Depths left to check and the counting consequences
+:PROPERTIES:
+:ID: org:01a2385c-19ff-770b-8545-e2400ef5bafc
+:ADDED: [2026-12-02 Wed 13:04]
+:END:
+
+Write \(a\) for the largest nonzero Smith valuation of the value and
+six first derivatives. One has \(a\le5T\). Fix three anchor rays
+\(u,v,w\) and free rays \(i,j,k\). Take matching polynomials
+\(D_i=[iv][uw][jk]\), \(N_i=[iu][vw][jk]\). Use the integral form
+\[
+ F_i=[iv](x)[uw](x)\,N_i-[iu](x)[vw](x)\,D_i .
+\]
+It vanishes at \(x\) along with its derivatives in free slots \(j,k\).
+Its derivative in \(i\) is, up to a unit, \([uv][uw][vw][jk]\)
+evaluated at \(x\), of valuation at most \(4T\). Choose these forms
+for all three free slots. As fourth column use any matching \(f\),
+whose value has valuation at most \(3T\). The ratio of each of its
+free derivatives to its value has valuation at least \(-T\) because
+only one bracket changes. In the value and three free rows, solve for
+an arbitrary target in \(p^{5T}\mathbf Z_p^4\). Matching the value
+uses an integral multiple of \(f\) and leaves derivative residuals in
+\(p^{4T}\mathbf Z_p\); each divides by its diagonal pivot. These four
+rows have the same rational kernel as all seven. Their Smith bound
+therefore bounds the exponent for the full first-jet map.
+
+Clip the largest depth while \(q_6>q_3+2T\). Apply the one-edge
+theorem with bounded radius \(q_3\) and two fixed distant rays
+\(x_4,x_5\): the transverse coefficient on the sixth ray has
+valuation \(q_3+v_p[x_6,x_4]+v_p[x_6,x_5]\le q_3+2T\).
+Reorder the depths after each shortening. Their sum decreases, and
+the two shallowest depths and the third order statistic stay fixed.
+At termination \(q_6-q_3\le2T\). Cycles propagate back along the
+clipped edges. Accordingly either inequality on the *original* depths
+is sufficient for algebraicity:
+\[
+             q_1+q_2\ge q_3+7T,\qquad
+             q_3\ge q_1+q_2+8T.
+\]
+The first uses the conic after clipping and the second the four-deep
+restriction. For fixed distinct rays this leaves only
+\(-7T<q_3-q_1-q_2<8T\). For depths growing linearly it leaves only the
+possible equality of the third slope and the sum of the two smallest.
+Early depths on such a progression still require their own test.
+
+For the counts, start with six independent Haar rays in
+\(\mathbf P^1(\mathbf Z_p)\). There are \((p+1)p^{d-1}\) vertices at
+positive depth \(d\). The truncation of a Haar ray is uniform there.
+Two rays agree to depth \(d\) with probability \(1/((p+1)p^{d-1})\).
+A union bound over 15 pairs gives
+\(\Pr(T>k)\le15/((p+1)p^k)\) and \(\mathbf E T\le15p/(p^2-1)\).
+The rays are distinct almost surely.
+
+- *Uniform vertices through depth \(B\).* Independently draw each depth
+  with probability proportional to its sphere size, with one vertex at
+  depth zero. The resulting tuple is exactly uniform on the ball to the
+  sixth power. Write \(D_i=B-\operatorname{depth}(C_i)\), and let \(U\)
+  be the sum of the two largest deficits. The sphere counts give
+  \(\Pr(D_i\ge s)\le c_p p^{-s}\) uniformly in \(B\), so
+  \(\mathbf E(p^{D_i/5})\) is bounded independently of \(B\).
+  Also \(p^{U/5}\le\sum_{i<j}p^{D_i/5}p^{D_j/5}\), whose expectation
+  is bounded by independence. Now \(q_1+q_2=2B-U\) and \(q_6\le B\).
+  Failure of the conic inequality implies \(5T>B-U\), since \(a\le5T\).
+  Conditional on the depths, the ray-contact tail bounds this probability
+  by \(c'_p p^{-(B-U)/5}\), increasing the constant to cover integer
+  rounding and negative thresholds. Averaging gives \(O_p(p^{-B/5})\).
+  The chance that any subgroup is trivial is \(O_p(p^{-B})\) and may
+  be added to use the positive-depth criterion throughout. The random
+  ray lifts supply a sufficient test for the sampled vertices.
+- *Uniform depths from 1 through \(B\).* Draw these independently and
+  uniformly, then choose each vertex uniformly at its depth. Conditional
+  on the rays, fix five depths and designate the remaining label as a
+  candidate for the third-smallest. When that label realizes this rank,
+  the two smallest fixed depths sum to \(q_1+q_2\), also in ties.
+  At most \(15T+1\) depths of the candidate can lie in the displayed
+  strip. Summing over six labels and averaging \(T\) gives \(O_p(1/B)\)
+  for the proportion left open.
+
+A depth-\(d\) vertex is an index-\(p^d\) primitive sublattice of the
+central \(H^1(E)\), equivalently a cyclic degree-\(p^d\) quotient of
+\(E\) with its marking. At every other prime all six lattices agree.
+The common-lattice result settles the six-slot block there. All other
+Künneth blocks reduce to point divisors and the divisor or quartet
+theorem. The local criteria therefore yield integral algebraicity in
+all codimensions on the stated complex sixfolds. These counting
+statements do not give a lower bound on the number of counterexamples.
+
+* An exact change of optimal class at every prime
+:PROPERTIES:
+:ID: org:01a2385c-19ff-770b-8545-e23f1991f6de
+:ADDED: [2026-12-02 Wed 13:04]
+:END:
+
+Take three pairs on three different first directions, each pair having
+contact one. Give the shallow pair depths \(q,q\) and the other four
+depth \(n\), where \(2\le q\le n\). For arbitrary lifts with those
+contacts, the maximum of \(c\) over primitive invariants is
+\[
+             \max\{\min(2q+3,q+n+1),\ n+2\}.
+\]
+The conic is optimal for \(n\le2q+1\). The product \(K\) is optimal
+for \(n\ge2q+1\). They tie at \(2q+1\).
+
+For the conic the [[file:report--six-slot-depth-and-powers.org][second-jet determinant formula]] gives valuation three
+on a pair in one branch and one on a cross-branch pair. Its central
+normalization is primitive because splitting all three pairs between
+two complementary triples gives unit Vandermondes. Higher jets cost
+at least \(2q+n\), so its weight is exactly \(\min(2q+3,q+n+1)\).
+Here \(a=0\). If \(n\le q+2\), a minimizing cross pair has valuation
+one. If \(q+2<n\le2q\), a minimizing shallow pair has valuation
+three. In both ranges the [[file:report--clustered-sextets.org][minimizing-jet test]] certifies optimality.
+
+Write \(K=A-\alpha B\), with
+\(\alpha=[34][56]/([35][46])\) evaluated on the four deep rays.
+Its valuation is two and \(K\) is primitive. On replacing one deep
+vector, the normalized quartet has valuation exactly one: its intact
+pair contributes one and the correction has valuation at least two.
+The unaltered shallow bracket contributes one. Replacing a shallow
+vector can lose at most one, offset by its positive depth; using at
+least two deep replacements costs at least \(2n\). Thus \(c(K)=n+2\).
+The restriction has Smith valuations \(0,0,1,1\): modulo \(p\),
+\(C/[56](x)\) and \(D/[34](x)\) on restriction give the two diagonal
+directions, while \(E_0\) and \(B\) give one off-diagonal direction
+and the alternating form. These divided restrictions form a unit basis,
+and \(R(A)=\alpha R(B)\). Hence \(b=1\) and the four-deep criterion
+applies from \(n=2q+1\). This proves local algebraicity throughout
+the two-parameter family even when the conic ceases to be optimal.
+
+* A binary family missed by the earlier tests
+:PROPERTIES:
+:ID: org:01a2385c-19ff-770b-8545-e23e92e4ae56
+:ADDED: [2026-12-02 Wed 13:04]
+:END:
+
+Use the six fixed primitive vectors
+\((1,0),(1,2),(1,1),(1,3),(0,1),(4,1)\), with the same integral
+complements as in the [[file:report--clustered-sextets.org][preceding family]]. The depths here are
+\((N,N,2N,2N,2N+1,2N+1)\). The three residual lengths are
+\((N-1,2N-1,2N-1)\), so no leaf can move under the other five's
+pointwise stabilizer. The deep restriction has \(b=2\), by the same
+diagonal argument using the deep pair contacts one and two.
+At \(N\ge3\) the minimizing conic jet at the displayed center is on
+the shallow pair, of valuation four and weight \(2N+4\). The largest
+depth is \(2N+1\), so the first-derivative sufficient inequality
+misses by one. At \(N=3\) the checker also tested all 29 vertices
+in the hull as centers with the displayed rays, and at \(N=4\) all
+39. The test succeeded at none.
+
+Let \(P\) be lower products and \(H\) the sextet block. For every \(N\ge2\)
+one has
+\[
+ [H:P]=2^N,\qquad [H:P+\textstyle\sum_i\ker\ell_i]=2,\qquad
+ [H:P+\mathbf Z Z_{\rm raw}]=4,\qquad [H:P+\mathbf Z Z_{\rm bal}]=1.
+\]
+The \(\ell_i\) are the ten primitive triple-word functionals. For
+\(Z_{\rm bal}\) multiply the six conic rows by \(4,4,2,2,1,1\);
+for \(Z_{\rm raw}\) use the unscaled rows. Both denote the multilinear
+components of the integral connected image classes. \(H/P\) is cyclic.
+All indices are global for these integral markings because the
+odd-prime slot lattices are the common one.
+
+Here are the finite inputs to the proof for all depths. In the
+word-filtration argument of the [[file:report--clustered-sextets.org][preceding family]], weight a deep choice
+by one in each shallow slot and by two in each of the other slots.
+At \(N=2\) the rational and binary ranks agree at every threshold on
+all 15 pairs, 15 quartets and the sextet. Thus the basis dual to the
+highest-weight unit pivots scales by \(2^{(N-2)w_i}\).
+The full weights are \(10,9,9,8,8\). Of the 30 pair-times-quartet
+columns, fifteen have weight ten, fourteen weight nine, and only one
+weight eight. A product column has zero coordinates on higher-weight
+pivots: a word above its weight must exceed the corresponding pivot
+weight on at least one factor.
+
+All nonzero minors have nonnegative slope as functions of \(N-2\)
+in their binary valuations. Every full minor must use a weight-ten
+column and can use at most one weight-eight column. Its slope is at
+least \(10+3\cdot9+8-44=1\). The proper Smith factors are
+\((1,1,1,1,4)\) and \((1,1,1,1,8)\) at \(N=2,3\). A determinant with
+valuation three at the second depth has starting valuation two and
+slope one. A unit four-minor there has zero starting valuation and
+slope. This proves the proper quotient formula.
+
+In the adapted marking the raw and balanced conics both have weight
+eight. Each full image determinant needs at least two deep columns
+because the shallow columns span at most four dimensions. The
+starting and next image-index valuations are \(6,8\) for the raw
+plane and \(14,16\) for the balanced plane, forcing slope two forever.
+In the common word marking the numerator scales with total weight ten,
+which leaves weight eight after division. The value and the
+first derivatives vanish, so neither conic has higher-weight
+coordinates. Augmenting by the balanced column gives a unit full
+minor at both starting depths; it stays a unit. The product of the
+row scalars is \(2^6\) and the index ratio has valuation eight, so the
+raw class is four times the balanced class up to a binary unit.
+
+Finally, each primitive triple-word row at \(N=2\) has a unit among
+its two weight-eight coordinates. At \(N=2+h\), multiply its entries
+by \(2^{h(w_i-8)}\); the row stays primitive. The index after adjoining
+all hyperplane kernels is the gcd of the two-row minors of the first
+row against each other row and its evaluations on the proper columns.
+Indeed quotienting by the kernel of the first row leaves one copy
+of the coefficient ring, and restriction to each other primitive
+kernel gives precisely the ideal of its two-row minors. Each such
+minor or product evaluation now has nonnegative valuation slope.
+Their minimum valuation is one at \(h=0,1\), forcing a constant witness
+of valuation one. This gives the asserted residual index two. The
+balanced threefold proves integral algebraicity in every codimension
+as in the preceding family.
+
+* Evidence and mystery ledger
+:PROPERTIES:
+:ID: org:01a2385c-19ff-770b-8545-e23d5c2e4eea
+:ADDED: [2026-12-02 Wed 13:04]
+:END:
+
+From the Othello root use PARI/GP 2.17.3, native Ergodis and jq. The
+[[file:four-deep-sextets.gp][generator]] computes the optimal weight by saturation in all 64 words,
+independently of the restriction argument. It checks the phase formula
+in 63 cases at 2, 3 and 5, a control with all six rays in the same
+binary residue direction, the two hull enumerations, five depths of the
+skew family, and the finite inputs for the all-depth minor proof.
+Ergodis independently checks 57 ranks using the same binary matrices.
+The [[file:four-deep-sextets.json][certificate]] records the results. The [[file:four-deep-sextets.sha256][manifest]] also covers both shared
+generator dependencies.
+The file sizes are 6,094 bytes (new generator), 2,021 (certificate),
+6,362 (clustered-sextet library), and 5,682 (quartet library). The
+density bounds use the exact sphere counts and inequalities, with no
+sampling assumption beyond the two stated distributions.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/four-deep-sextets
+gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_DEEP_RANKS=1 gp -fq -s 256M "$base.gp" | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    actual=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$actual" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 57
+)
+#+end_src
+
+| Question | Result or remaining test |
+|----------+--------------------------|
+| Does deeper always favor the conic? | The contact-one family switches to an extremal product at \(n=2q+1\); for larger \(n\) the conic is suboptimal. |
+| Can all three earlier tests miss? | On the skew binary family the leaves are fixed and the hyperplane residual has order two. The first-jet test at the displayed center fails for \(N\ge3\); four row rescalings suffice. |
+| How many depth parameters remain? | With fixed distinct rays, after clipping the four deepest depths lie within \(2T\) of one another. Their smallest lies in a strip of width \(15T\) about the sum of the two shallowest. |
+| What remains in codimension three? | In the strip, let the shallow depths vary independently. Test whether the conic and the shallow-bracket times quartet relation span the residual after the hyperplane kernels. The two-sided inequality gives no universal answer there. |

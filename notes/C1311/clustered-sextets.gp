@@ -111,4 +111,4 @@ main()={
   forstep(n=2,12,2,listput(controls,check_case(2,cluster,offset,n)));
   print("{\"search_fields\":[\"contacts\",\"movable_slots\",\"conic_weight\",\"jet_test_passes\",\"hyperplanes_plus_proper_index\"],\"search_at_234\":",check_search(),",\"pair_quartet_sextet_flag_counts\":",flags,",\"raw_and_weighted_image_index_exponents\":",indices,",\"family_fields\":[\"N\",\"jet_smith_exponent\",\"optimal_weight\",\"witness_jet_valuation\",\"central_content_exponent\",\"proper_smith\",\"hyperplanes_plus_proper_index\",\"proper_plus_raw_index\",\"proper_plus_weighted_index\"],\"family\":",family,",\"control_fields\":[\"p\",\"N\",\"jet_smith_exponent\",\"conic_weight\",\"witness_jet_valuation\",\"criterion_passes\",\"optimal_weight\",\"hyperplanes_plus_proper_index\"],\"controls\":",Vec(controls),"}");
 };
-iferr(main(),failure,print(failure);quit(1));
+if(cluster_library_only!=1,iferr(main(),failure,print(failure);quit(1)));

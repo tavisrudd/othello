@@ -307,7 +307,7 @@ the all-depth proof. Six explicit depths through \(N=12\) supplement
 the two endpoint checks. The [[file:clustered-sextets.json][certificate]] also includes odd-prime cases
 and six examples on a single binary residue branch. Ergodis independently
 checks 67 binary ranks from the same word matrices. The [[file:clustered-sextets.sha256][manifest]]
-covers the generator (6,334 bytes), certificate (1,377 bytes) and
+covers the generator (6,362 bytes), certificate (1,377 bytes) and
 shared [[file:quartet-transfer.gp][determinant checker]] (5,682 bytes).
 
 | Question | Result or next test |
@@ -315,4 +315,4 @@ shared [[file:quartet-transfer.gp][determinant checker]] (5,682 bytes).
 | Are the first sextets beyond the binary ball explained by one-edge transport? | Four of the six contact profiles at paired depths \((2,3,4)\) have every leaf fixed. The first-derivative criterion proves algebraicity for all six. |
 | Why does the exact index keep doubling? | Full proper-product minors gain at least one power per common depth increment. The first two Smith forms force a minor attaining that bound forever. |
 | Is the conic always optimal on a cluster? | The rays \((1,4i)\), \(0\le i<6\), at depths \(2+(0,1,2,0,1,2)\) give conic weight seven against optimum eight. The hyperplanes and lower products already generate there. |
-| Which configurations still merit a new construction? | Seek a sextet for which stabilizer pruning, the first-derivative criterion and the hyperplane-plus-products test all fail. Triple coincidence at the residue level or depths violating the two-smallest bound are the remaining possibilities for that search. |
+| Which configurations still merit a new construction? | The [[file:report--four-deep-sextets.org][skew family]] at paired depths \((N,2N,2N+1)\) supplies such a sextet for \(N\ge3\) at the original center. One rescaled threefold fills the gap. |
