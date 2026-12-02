@@ -53,6 +53,13 @@ Local degree-two invariants used below are consequently combinations of
 base-changed global divisor classes. No descent of an individual eigenvector
 or Hodge-theoretic invariants in characteristic \(p\) is required.
 
+The saturation test used throughout is elementary. If invariant columns
+over a DVR have a unit minor of size equal to the rational invariant
+rank, their span is a direct summand of the ambient tensor lattice.
+An integral invariant lies in their rational span, and in a basis extending
+these columns it has integral coefficients. This proves equality with
+the intersection lattice.
+
 In the exterior algebra each multidegree has zero, one or two entries in
 each slot. A double entry contributes its primitive determinant, itself a
 degree-two invariant. Removing all such slots leaves an even number \(2s\)
@@ -200,8 +207,8 @@ scales on the two within-side pairs are 4 and 8; on each cross pair they
 are 8. Thus \(32U,64V\) generate the product image by Plücker.
 Their reductions are the same nonzero tensor over \(\mathbf F_2\).
 Consequently \((32U+64V)/2=16U+32V\) is an integral Hodge tensor
-generating the quotient. Realizing this specified tensor by an algebraic
-cycle is the remaining problem.
+generating the quotient. The [[file:report--quartet-surface-transfer.org::#surface][projected addition/subtraction surface]] realizes this tensor after
+one divisor-product correction.
 
 * Transporting the six-axis graph from homology to cohomology
 :PROPERTIES:
@@ -477,7 +484,7 @@ and of results on trees is still needed before making a priority claim.
 | Can a finite quotient hide beyond the modular rank checks? | Settled for the non-CM fivefold in degree four by integral Smith form; the unit-minor proof covers all powers. |
 | Is the path condition necessary? | Settled for a direct sum of elliptic slots. A tripod suffices. Four extreme slots already give a deficit, including in a trivalent tree. |
 | Does ramification of the CM field defeat the method? | The two-pair proof works in the order basis even at ramified primes and unequal conductors. |
-| Are all missing classes on general four-leaf configurations algebraic? | First target: the explicit binary quartet at two. Find an algebraic representative of its order-two coset, for instance via an isogeny pushforward and integral product-of-curves projectors. Compare with the known star at three. |
+| Are all missing classes on general four-leaf configurations algebraic? | Yes for products of elliptic curves. The [[file:report--quartet-surface-transfer.org::#local][surface theorem]] treats both hull types at every depth. |
 | Is there a criterion without a local slot decomposition? | Study a glued lattice with no such decomposition. Its rational elliptic isogeny type alone gives no integral answer. |
 | What descends to the original number field? | Determine Galois actions on generating divisors and obstruction to descent of their integral combinations. |
 | Is the result ready for circulation? | Seek a fresh independent proof review of the three-leaf criterion, CM variant and cubic transfer, and a wider predecessor search. |

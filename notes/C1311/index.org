@@ -44,6 +44,10 @@ The [[file:report--integral-hodge-matchings.org][higher-codimension calculation]
 on the non-CM fivefold is zero. The proof extends to every power and
 identifies the exact tree criterion for locally split non-CM slots. Each
 arithmetic or motivic application below has its own mathematical test.
+The [[file:report--quartet-surface-transfer.org][surface theorem]] now settles codimension two on arbitrary products
+of complex elliptic curves. The [[file:report--veronese-hodge-classes.org][higher-dimensional theorem]] constructs
+indecomposable algebraic classes and identifies their leading terms with
+sections of a Cox ring.
 Record the base field and distinguish geometric from rational divisor
 classes. Keep evidence here and link it back to C1310.
 
@@ -62,17 +66,34 @@ The [[file:report--integral-hodge-matchings.org::#certificate][direct Smith calc
 settles all degrees and powers; the [[file:report--integral-hodge-matchings.org::#cubic-powers][universal correspondence]] transfers
 the result to the cubics.
 
-* TODO Construct the missing class on the binary quartet at two
+* DONE Construct the missing class on the binary quartet at two
 :PROPERTIES:
 :ID: org:01a235c9-1214-70f6-acae-f28784336c37
 :ADDED: [2026-12-02 Wed 01:04]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-02 Wed 07:49] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-The [[file:report--integral-hodge-matchings.org::#four-branches][four-leaf example]] has a cyclic order-two quotient by divisor products.
-The report identifies a generator as \(16U+32V\) in rational bracket
-coordinates. Construct an algebraic representative, testing pushforwards
-from isogenous fourfolds.
-Compare with the known representative for the star at three.
+The [[file:report--quartet-surface-transfer.org::#surface][addition/subtraction surface]] gives the generator \(16U+32V\) after
+projecting and adding \(32U\). The [[file:report--quartet-surface-transfer.org::#local][local proof]] realizes the entire
+cyclic quotient for stars and binary quartets, including unequal depths.
+The [[file:quartet-transfer.json][determinant certificate]] gives the marked surface's image index four.
+
+* TODO Extend the six-slot construction to clustered residue directions
+:PROPERTIES:
+:ID: org:01a2373b-bbbf-76dd-907e-7d1ba4fd9012
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+Determine whether products from smaller supports and an abelian threefold
+generate the saturated Hodge block for every six-slot tree. Begin with
+three pairs at unequal internal lengths above two. The [[file:report--veronese-hodge-classes.org::#tests][direct six-slot controls]]
+settle one clustered tree and a distinct-ray example of mixed depths.
+For more than eight distinct uniform-depth slots, identify or eliminate
+the possible finite set of exceptional residue primes in the Cox argument.
 
 * TODO Independently review the higher-codimension theorems
 :PROPERTIES:
@@ -82,7 +103,12 @@ Compare with the known representative for the star at three.
 
 Review the local three-leaf proof, the mixed-conductor CM argument and
 the integral cubic correspondence. Complete a predecessor search beyond
-the two matching preprints before manuscript circulation.
+the two matching preprints before manuscript circulation. A fresh referee
+reviewed a supplied proof extract and recommended major revision for
+exposition and auditable inputs. It found the tripod and CM arguments
+credible. It did not inspect the integral chart, code, or new transfer
+and Cox reports. Review these new proofs in full, including the uniform
+specialization step; broad priority remains open.
 
 * TODO Lift the cubic-character divisor class to a Brauer class
 :PROPERTIES:

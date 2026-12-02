@@ -1,0 +1,248 @@
+#+title: Algebraic surfaces fill every four-slot Hodge defect on products of elliptic curves
+#+date: 2026-12-02
+
+The binary quartet in C1311 has an explicit answer. Take the image of
+\((x,y)\mapsto(x+y,x-y,x,y)\) in the four isogenous elliptic quotients.
+Its multilinear class is \(-16U+32V\). Adding the divisor product \(32U\)
+gives the requested \(16U+32V\).
+
+The same construction, with rows chosen from the four local elliptic
+lattices, fills /every/ four-slot defect. It follows that the integral
+Hodge conjecture holds in codimension two on any actual product of
+complex elliptic curves, and in every codimension on every such product
+of at most five curves. This gives a partial answer to Question 5.3 of
+the [[https://rstation.ai/problems/hodge_conjecture/papers/136][elliptic-product preprint]]. A second calculation shows why surfaces
+cannot suffice in every degree: six distinct residue directions can require
+an abelian threefold class. In arbitrarily high dimensions, the analogous
+constructions give algebraic classes outside the ring generated in smaller
+positive codimensions. [[file:report--veronese-hodge-classes.org][Six slots and the higher-dimensional construction]]
+
+* The fundamental class in four tensor slots
+:PROPERTIES:
+:CUSTOM_ID: surface
+:ID: org:01a2373b-bbce-7774-93b8-16a0f368604d
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+Fix a non-CM complex elliptic isogeny class, a rational marking by one
+member \(E\), and four \(H^1\) lattices \(L_i\) in its rational two-space.
+Write \([ij]=e_i f_j-f_i e_j\), \(U=[12][34]\), \(V=[13][24]\), in
+tensor-slot order \(1,2,3,4\). These tensors span the rational four-singleton
+Hodge block. The only divisor products in that block are the three
+matchings made with the /primitive/ pair brackets.
+
+Choose four rows \(v_i\in\mathbf Q^2\) of total rank two. The associated
+rational homomorphism from \(E^2\) to the product defines a connected image
+surface \(B\) after clearing denominators. Multiplying the map by an integer
+does not change the image. Its integral cohomology in degree one pulls
+back to \(N=\sum_i v_i\otimes L_i\): restriction to an abelian subvariety
+is surjective on integral \(H^1\), since the quotient is a torus with
+free homology. The top integral on the image uses the covolume of \(N\).
+In oriented coordinates, put \(C=\prod_i\operatorname{covol}(L_i)\)
+and \(I=\operatorname{covol}(N)\). With \(\Delta_{ij}=\det(v_i,v_j)\),
+the four-singleton part of the fundamental class of the /image/ is
+\[
+ \pi_{1111}[B]=\frac C I\bigl(\Delta_{13}\Delta_{24}U-
+                                    \Delta_{12}\Delta_{34}V\bigr).
+\]
+Indeed, integrate four test one-forms by pulling them to \(E^2\) and
+dividing the resulting determinant by \(I\). Pairing against words with
+two \(e\)'s and two \(f\)'s yields the two complementary minors. In the
+target the integral of its rational coordinate volume is \(1/C\).
+With interlaced orientation \(e_1f_1e_2f_2\cdots\), these pairings give
+the displayed signs. On each elliptic factor the integral correspondence
+\(\Delta-[0]\times E_i-E_i\times[0]\) selects \(H^1\).
+Their exterior product \(\pi_{1111}\) therefore extracts an actual
+integral algebraic cycle. Merely pushing the fundamental class of the
+parameter space can multiply the desired answer by the kernel order.
+
+In the binary example \(L_1=\langle2e,f\rangle,\ L_2=\langle e+f,2f\rangle,\
+L_3=\langle e,4f\rangle,\ L_4=\langle e+2f,4f\rangle\), so \(C=64\).
+Using rows \((1,1),(1,-1),(1,0),(0,1)\) gives \(I=4\) and the two
+minor products are \(-1,-2\). For a hand check of \(I\), in the dual
+parameter kernel the last two slots force \(x=(0,X/4)\),
+\(y=(-Y/2,Y/4)\) modulo the standard lattice. The first two require just
+\(X+Y=0\bmod4\). The map therefore has degree four onto its image. With
+the natural isogenies from \(E\) to the four factors understood, this
+proves the formula in the opening paragraph. The [[file:quartet-transfer.gp][independent determinant
+calculation]] checks it against all sixteen integral words.
+
+* Local four-leaf proof
+:PROPERTIES:
+:CUSTOM_ID: local
+:ID: org:01a2373b-bbce-7774-93b8-169fe9f1266f
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+Use \(O=\mathbf Z_p\); all determinants below are measured up to units.
+The [[file:report--integral-hodge-matchings.org::#tree][three-leaf theorem]] settles configurations whose hull has at most
+three leaves. Otherwise the four occupied vertices are the four leaves.
+Their hull is either a star or two branch points joined by an inner edge
+path of length \(\ell>0\). Write \(d_i>0\) for the pendant lengths and
+\(m=\min d_i\). In both cases the quotient of the saturated invariant
+lattice by the matching products is cyclic of order \(p^m\), generated
+by a projected image surface.
+
+** Star
+:PROPERTIES:
+:ID: org:01a2373b-bbce-7774-93b8-169ec4aa75ee
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+At the central vertex take \(L_i=\langle x_i,p^{d_i}z_i\rangle\), with
+\((x_i,z_i)\) unimodular and the \(x_i\) in distinct residue lines. Put
+\(R=\sum d_i\). The [[file:report--integral-hodge-matchings.org::#four-branches][two-row minor calculation]] gives matching generators
+\(p^RU,p^RV\) and quotient \(O/p^m\). Choose the coefficient rows
+\(v_i=x_i\) in central coordinates. The tensors \(x_i\otimes x_i\)
+generate the kernel of the determinant functional
+\(v\otimes w\mapsto\det(v,w)\): three distinct residue lines give
+independent quadratic Veronese columns in the rank-three kernel.
+Each deep column \(x_i\otimes p^{d_i}z_i\) has determinant a unit times
+\(p^{d_i}\). Thus \(I=p^m\), while both minor products are units. The
+surface has exact order \(p^m\) modulo products. This includes the known
+index-three example and replaces its pushforward of a divisor square with
+a projected abelian surface.
+
+** Binary hull
+:PROPERTIES:
+:ID: org:01a2373b-bbce-7774-93b8-169dd65d08ca
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+Root the tree at the left branch point and put factors \(1,2\) on the
+left and \(3,4\) on the right. After common coordinates and homotheties,
+\[
+ L_i=\langle (1,a_i),p^{d_i}(0,1)\rangle \quad(i=1,2),\qquad
+ L_j=\langle(p^\ell b_j,1),p^{\ell+d_j}(1,0)\rangle \quad(j=3,4).
+\]
+The two \(a\)'s are distinct modulo \(p\), as are the two \(b\)'s. Such
+coordinates follow by making the inner path point towards \((0,1)\) in
+the left lattice, then reading the right two outgoing directions in the
+right endpoint's basis. Write \(R=\sum d_i+2\ell\). The primitive
+matching products generate
+\[
+ O\,p^{R-\ell}U+O\,p^R V.
+\]
+Indeed the right pair shares \(\ell\) steps from the root, the left
+and cross pairs share none, and the two cross matchings have the same
+scale and satisfy Plücker's relation.
+
+Here is an upper bound independent of the surface. Write \(u,v\) for
+the coefficients of an integral tensor in that normalized pair of
+generators. Take the two deep covectors to be
+\((-a_i,1)/p^{d_i}\) on the left and
+\((1,-p^\ell b_j)/p^{\ell+d_j}\) on the right. Evaluation on four deep
+covectors gives \(A u+B v\in O\) with \(A,B\) units. Replace the deep
+covector at position \(i\) by its shallow partner, \((1,0)\) on the left
+or \((0,1)\) on the right. The new row is
+\(p^{d_i}A_i u+p^{\ell+d_i}B_i v\in O\) with \(A_i\) a unit and
+\(B_i\in O\). These valuations follow by taking the two bracket
+determinants; the within-right determinant has valuation \(\ell\) before
+changing the covector. Eliminating \(v\) by the all-deep row gives
+\(p^{d_i}u\in O\) since \(\ell>0\). Taking a shortest pendant bounds
+the whole quotient by \(p^{-m}O/O\) via \(u\bmod O\).
+
+For the lower bound and algebraicity take \(g=\operatorname{diag}(1,p^\ell)\).
+Set \(v_i=g x_i=(1,p^\ell a_i)\) on the left and
+\(v_j=p^{-\ell}g x_j=(b_j,1)\) on the right, where \(x\) is the first
+displayed generator of its slot. The primitive functional
+\(v\otimes w\mapsto\det(v,gw)\) vanishes on the four shallow columns.
+Modulo \(p\) the two left columns span
+\((1,0)\otimes O^2\) after reduction, and the two right columns span
+\(O^2\otimes(0,1)\) after reduction. Together they have dimension three,
+so they generate the full kernel over \(O\). On the four deep columns
+the functional has valuations \(\ell+d_i\). Hence \(I=p^{\ell+m}\).
+The two minor products have valuations zero and \(\ell\), respectively.
+Since \(C=p^R\), the normalized coefficient \(u\) of the fundamental
+class has valuation \(-m\). This attains the bound.
+
+* Global theorem for products of elliptic curves
+:PROPERTIES:
+:CUSTOM_ID: global
+:ID: org:01a2373b-bbce-7774-93b8-169c46cfd473
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+In an actual product of isogenous non-CM elliptic curves, a rational
+marking identifies all lattices with global rank-two lattices in the same
+space. There are finitely many bad primes. At each of them the local image
+rows above can be approximated by rational rows, returning to the original
+marking and absorbing individual homotheties into the rows. All quantities
+which ensure generation are locally constant under sufficiently close
+approximation: the valuations of the two nonzero minor products and the
+covolume of \(N\), the latter given by the minimum valuation of its maximal
+minors. Clearing a common denominator scales the two source coordinates
+and leaves the image surface unchanged. It suffices to use one surface per
+bad prime. The finite integral quotient by divisor products is generated
+if the proposed classes generate its localization at each prime.
+
+More generally, for any product \(A=\prod_{i=1}^n E_i\) of smooth complex
+elliptic curves, each integral Hodge block with at most four singleton
+slots is algebraic. Doubled and empty slots contribute a point and the
+unit class. Group the remaining slots by elliptic isogeny class.
+Imai's product theorem gives a product of the Hodge groups on the
+distinct classes. The integral invariant lattice consequently factors
+too: each rational factor's intersection with its lattice is primitive,
+and a basis of that intersection extends to a basis of the full lattice.
+The tensor product in these bases computes the intersection for the
+product group. A block with an odd count in any group vanishes. For one
+CM isogeny class the [[file:report--integral-hodge-matchings.org::#cm][local two-tensor proof]] gives integral divisor
+generation; for a non-CM class use pair divisors or the four-slot
+result above. External products of the resulting cycles finish.
+[[https://doi.org/10.2996/kmj/1138847263][Imai, On the Hodge groups of some abelian varieties]]
+
+It follows that codimension two and dimension two are both covered for
+arbitrary \(n\): in either case at most four slots can be singletons.
+For \(n\le5\) every even multidegree has at most four singletons, so
+the integral Hodge conjecture holds in all degrees. More generally this
+holds in any dimension if each non-CM isogeny class occurs at most five
+times, with arbitrary CM multiplicities. The arguments about algebraic
+surfaces use genuine elliptic factors and their integral projectors.
+A rational isogeny to such a product does not by itself transport this
+conclusion integrally.
+
+* Evidence, sources and remaining questions
+:PROPERTIES:
+:ID: org:01a2373b-bbce-7774-93b8-169b5c074b4e
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+The deterministic [[file:quartet-transfer.gp][PARI/GP checker]] builds each integral pair bracket in the
+original slot bases, computes image cohomology by Hermite normal form and
+evaluates the projected image on every dual word. It uses no predicted
+Smith form or coefficient to construct the cycle. The [[file:quartet-transfer.json][certificate]] records
+before/after Smith factors and image indices. Besides the marked binary
+example it checks a star of depths \(2,3,4,5\) at three and a binary tree
+at three with inner length two and pendants \(3,2,4,3\). Both quotients
+are cyclic of order nine. The threefold controls are explained in the
+[[file:report--veronese-hodge-classes.org][companion report]]. The exact determinant and covector proofs above give a
+separate check. Replay in the Othello root with PARI/GP 2.17.3.
+
+#+begin_src sh
+set -o pipefail
+gp -fq -s 64M notes/C1311/quartet-transfer.gp | cmp - notes/C1311/quartet-transfer.json
+sha256sum -c notes/C1311/quartet-transfer.sha256
+#+end_src
+
+The [[file:quartet-transfer.sha256][manifest]] covers the 5,659-byte checker and its 507-byte output. The lookup for Imai was a
+partial primary-text read of the proposition in §2 of the published paper
+and its isotypic formulation on p. 370. The comparison to lelong_ridge is
+a partial primary-text read of Theorem 3.1 and Propositions 5.1–5.2 and
+Question 5.3 in rStation 136. Its Proposition 5.2 already proves
+algebraicity of the four-quotient example at three. These specific
+comparisons establish neither global priority nor a negative literature
+result.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a2373b-bbce-7774-93b8-169a98972ed6
+:ADDED: [2026-12-02 Wed 07:49]
+:END:
+
+| Question | Answer or remaining test |
+|----------+--------------------------|
+| Which geometric cycle accounts for the missing two-torsion coset? | The projected image of the addition/subtraction surface, corrected by one divisor product. |
+| Why is there a denominator? | The map from the parameter surface has a finite kernel. Taking the connected image contributes exactly its lattice covolume. |
+| Does it work when the branch points differ? | Yes. The inner length appears in both the matching scale and the pullback index; the residual defect only sees the shortest pendant. |
+| Can this prove algebraicity without integral divisor generation? | Yes, in every four-slot block and globally in the degrees stated above. |
+| What can first escape this argument? | Six singleton slots in a single non-CM isogeny class. Distinct residue rays have an explicit threefold construction. General clustered six-slot configurations remain the next test. |
