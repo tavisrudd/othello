@@ -37,7 +37,9 @@ valuation control. Its [[file:report--quadratic-mirror-divisors.org][quadratic d
 threshold at seven. The [[file:report--mirror-jacobian-two-descent.org][genus-three 2-descent]] now has a complete local
 map. Its [[file:report--mirror-isogeny-and-fermat.org][Fermat quotient and degree-seven isogeny]] identify the possible
 contribution from torsors. The
-[[file:../cubic-threefolds/findings.org::#twist][census on the minus-nineteen twist]] leads to this card's open geometric task.
+[[file:../cubic-threefolds/findings.org::#twist][census on the minus-nineteen twist]] leads to this card's open geometric task. Five elliptic fibrations give an
+[[file:../C1310/report--fano-configuration-and-moving-class.org::#moving][independent presentation of the projected class]]. The [[file:../C1311/report--integral-hodge-matchings.org][integral Hodge calculation]]
+is tracked separately.
 
 * Scope and gate
 :PROPERTIES:
@@ -50,6 +52,30 @@ twist and two independent rational cycles on the fifth power of 176c2.
 On 176c2 the analytic order is zero or two. Equality with the Selmer
 dimension requires the localized unitary comparison and its use in reciprocity. A second rational cycle on the twist remains open. Keep technical evidence under
 =notes/C1308/=.
+
+* TODO Certify the marked mirror class at the Fricke seed
+:PROPERTIES:
+:ID: org:01a235c9-120a-7257-a284-cee92ca61463
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Keep this the primary arithmetic calculation. Evaluate the marked
+target at 349 and impose the independent local depth condition at seven.
+Record the two target residues, or a certificate ruling out the proposed
+witness. Identify what the result proves about the residual class before
+using it to bound the characteristic-zero Selmer group.
+
+* TODO Cross-check the 176c2 cycle through five elliptic fibrations
+:PROPERTIES:
+:ID: org:01a235c9-120a-7257-a284-cee8f7de2831
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Use the five cyclic triple quotients and a coherent orientation to
+compute a finite-field row directly from the graphs of these fibrations.
+At 23 the predicted row is (0,4); at 97 the first coordinate is 5.
+Check the degree-three elliptic quotient and the reciprocal half-trace
+marking. Doubling the computed class should give the earlier root class.
 
 * DONE Certify the rational cycle on the minus-nineteen twist
 :PROPERTIES:

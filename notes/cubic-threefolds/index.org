@@ -16,6 +16,10 @@ In the arithmetic work, two Fano cycles on 176c2 give a
 [[file:findings.org::#basis][computer-assisted integral Selmer basis]]. Its [[file:findings.org::#analytic][analytic order]] is zero or
 two, with a conditional argument for two.
 
+The [[file:../C1311/report--integral-hodge-matchings.org][higher-codimension Hodge calculation]] is the first geometric priority.
+The remaining explicit test is to represent the missing order-two class
+on the trivalent four-curve example by an algebraic cycle.
+
 The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
 Its two marked residues at 349 and the local test at seven remain open.
 The [[file:../C1308/index.org][C1308 work card]] also tracks a second rational cycle on the

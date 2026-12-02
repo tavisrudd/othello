@@ -1,0 +1,536 @@
+#+title: From fifteen genus-two curves to the divisor lattice and the varying Fano class
+#+date: 2026-12-02
+
+On the smooth complex icosahedral pencil with non-CM elliptic factor, the
+fifteen distinguished curves and one incidence divisor generate the full
+geometric Néron–Severi lattice of the Fano surface. The index of the fifteen
+curves alone is exactly six. Their unlabelled intersections also recover the
+binary coefficient space of the intermediate Jacobian and its two possible
+conference signs. To pass from this constant configuration to a varying
+Abel–Jacobi class, use the elliptic /maps/ associated with ten reducible
+fibres. Five of them recover the existing projected Fano class with an
+explicit factor of two. This gives a second geometric presentation of the
+class and a way to test a period calculation.
+
+These are deductions from the [[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/02-six-axis-polarization.tex][six-axis gluing theorem]], Roulleau's
+configuration and the marked root-map calculation. The proofs below use
+geometric divisor classes; descent of a line bundle over a number field is
+an additional question. The [[file:../cubic-threefolds/bridges.org][matching dictionary]] gives the incidence
+argument without coordinates. Four external sources were read in part for
+this comparison, zero in full. Source sections are recorded below.
+
+* The full geometric Néron–Severi lattice has index six over the curve lattice
+:PROPERTIES:
+:CUSTOM_ID: lattice
+:ID: org:01a235c0-6a80-75c6-970a-fb1c511d3b51
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Write \(S\) for the Fano surface, \(J=\operatorname{Alb}(S)\),
+\(\alpha:S\to J\) for an Albanese embedding, \(C\) for the incidence
+class of lines meeting a line, and \(\Lambda=\sum_e\mathbf Z D_e\)
+for the fifteen-curve lattice. On the stated non-CM locus,
+\[
+ \operatorname{NS}(S)=\Lambda+\mathbf Z C,\qquad
+ \operatorname{NS}(S)/\Lambda\simeq\mathbf Z/6,\qquad
+ |\operatorname{disc}\operatorname{NS}(S)|=2^{22}3^4 .
+\]
+
+** Local integrality of divisor forms
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb1bcae372e1
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Let \(E\) denote the common primitive norm axis. The six-axis presentation
+is \(f:E\otimes L\to J\) with
+\(L=\mathbf Z^\Omega/\mathbf Z\mathbf1\), \(|\Omega|=6\).
+In the basis omitting the sixth axis the polarization matrix is
+\(Q=6I_5-\mathbf1\mathbf1^t\), with determinant \(6^4\).
+The non-CM hypothesis identifies rational divisor forms on the source with
+symmetric five-by-five matrices \(B\) tensored with the elliptic symplectic
+form. This follows also from the Rosati description on \(E^5\). Pullback
+from \(J\) selects exactly the forms integral on its homology lattice:
+pullback is a rational Hodge isomorphism and integral classes of type
+\((1,1)\) are divisors.
+
+Locally at \(p=2,3\), put \(H_p=\ker(Q\bmod p)\subset L/pL\).
+It is four-dimensional. The homology lattice of \(J\) is obtained from the
+source by adjoining \(1/p\) times lifts of the geometric kernel
+\(K_p\subset H_p\otimes E[p]\). Pairing a fractional lift with the source
+lattice requires \(B\bmod p\) to annihilate \(H_p\): at three the kernel
+uses all of \(H_3\) on one elliptic line, and at two the first projection
+of the graph is all of \(H_2\). This leaves one symmetric coefficient on the
+one-dimensional quotient in place of fifteen, giving index \(p^{14}\).
+
+- At three choose the first elliptic basis vector along the selected line.
+  The fractional lifts pair to zero with each other. This finishes the
+  integrality test at three.
+- At two the kernel is \(\{(x,Tx):x\in H_2\}\), where
+  \(T^2+T+1=0\). Lift a basis of \(H_2\) to a direct summand, and in this
+  basis write the heart-by-heart block of \(B\) as \(2D\).
+  Pairing two fractional lifts gives the remaining condition
+  \(D(x,Ty)=D(Tx,y)\bmod 2\). The ten entries of a symmetric
+  four-by-four block are free before this test. The balanced forms are
+  precisely the traces of symmetric \(\mathbf F_4\)-bilinear forms on
+  \(\mathbf F_4^2\). In fact the values \(D(ax,y)\) for
+  \(a\in\mathbf F_4\) uniquely recover the field-valued form by trace
+  duality. There are three entries over \(\mathbf F_4\), hence six
+  dimensions over \(\mathbf F_2\). This gives four additional conditions,
+  or index \(2^4\).
+
+Away from six the source and target lattices agree. Thus in *divisor-form
+coordinates* the index in \(\operatorname{Sym}_5(\mathbf Z)\) is
+\(2^{18}3^{14}\). This argument tests both original and fractional
+generators, accounting for potential denominators on the quotient.
+
+** The determinant and the missing generator
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb1acddd9b6b
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Write \(X=Q^{-1}B\), \(Y=Q^{-1}B'\). Since
+\([S]=\Theta^3/3!\), the Fano intersection form on pulled-back divisor
+classes is \(\operatorname{tr}(X)\operatorname{tr}(Y)-\operatorname{tr}(XY)\).
+Indeed it is the mixed coefficient in \(\det(Q+sB+tB')/\det Q\).
+At \(Q=I\) the diagonal block has Gram matrix
+\(\mathbf1\mathbf1^t-I_5\) and the ten off-diagonal basis elements
+have square \(-2\). The absolute determinant is \(4\cdot2^{10}\).
+Congruence by \(Q^{-1/2}\) scales this Gram determinant by
+\((\det Q)^{-6}\), since the determinant of congruence by \(P\) on
+symmetric five-by-five matrices is \((\det P)^6\). Therefore
+\[
+ |\operatorname{disc}\alpha^*\operatorname{NS}(J)|
+ = 2^{12}6^{-24}(2^{18}3^{14})^2=2^{24}3^4.
+\]
+The Albanese pullback has index two and the incidence class supplies its
+other coset (Beauville, Proposition 2 and Remark 4). Thus the discriminant
+on \(S\) is \(2^{22}3^4\). Roulleau's Theorem 11(F) gives
+\(|\operatorname{disc}\Lambda|=2^{24}3^6\). The square root of the ratio
+is six. Finally \(D_e\cdot C=2\), and the sum of all fifteen curves has
+intersection \(12\) with every \(D_e\). Rank fifteen and nondegeneracy
+give \(\sum_e D_e=6C\) in \(\operatorname{NS}(S)\). Its coordinates in
+the independent curve basis show that \(C\) has exact order six modulo
+\(\Lambda\). The sum relation already appears in the
+[[file:../2026-08-10-c904-relative-minimal-cycle-two-primary-gate.md][August incidence calculation]].
+
+** The discriminant group remembers two different four-dimensional modules
+:PROPERTIES:
+:CUSTOM_ID: discriminant
+:ID: org:01a235c0-6a80-75c6-970a-fb19dbeb48de
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Replacing one curve by \(C\) gives an integral basis. The Smith form
+of its intersection pairing has five unit entries followed by
+\(2,2,4,4,4,4,24,24,24,24\). Consequently the discriminant group \(D\)
+has two-primary part \(D_2=(\mathbf Z/2)^2\oplus(\mathbf Z/4)^4
+\oplus(\mathbf Z/8)^4\) and three-primary part \((\mathbf Z/3)^4\).
+The [[file:configuration.gp][native PARI/GP checker]] obtains the Smith form directly from the
+matching table. Separately it computes the local integrality indices by
+Smith reduction on all pairs of homology generators, independently of the
+dimension counts above. The [[file:configuration.json][certificate]] and [[file:configuration.sha256][manifest]] can be replayed
+from the repository root. The checker is 2,388 bytes and the output is 188 bytes. Run =gp -fq notes/C1310/configuration.gp | cmp - notes/C1310/configuration.json=.
+
+Let \(N\) be the unsigned edge–axis incidence matrix and \(P\) the
+edge–matching incidence matrix for the distinguished five. Write \(G\) for
+the curve Gram matrix. Directly from the intersection rule,
+\[
+ G=2\mathbf1\mathbf1^t-2I-NN^t-2PP^t.
+\]
+For sum-zero axis coordinates \(x\) and matching coordinates \(y\) this
+gives \(GNx=-6Nx,\ GPy=-8Py\). The two-coordinate systems have different
+integral consequences:
+
+- The last layer \(4D_2\) is the even-sum module on the *five matchings*.
+  For integral sum-zero \(y\), \(Py/8\) is dual to the curves and pairs
+  to zero with \(C\). Thus \(Py/2\) defines an element of \(4D_2\).
+  The even vectors modulo two all lift to sum-zero vectors. If \(Py/2\)
+  belongs to \(\operatorname{NS}(S)\), then \(Py\) modulo two is constant
+  on all edges (use \(6C=\sum D_e\)). This forces \(y=0\bmod2\) since
+  there are five matching labels. The Smith form gives surjectivity.
+- The intermediate layer \((D_2[2]\cap 2D_2)/4D_2\) is the *six-axis
+  heart*. Send a sum-zero lift \(x\) to \(Nx/2\). This is dual to the
+  lattice and is unchanged modulo the lattice by adding a constant mod
+  two to \(x\). To see it lies in \(2D_2\), pair with arbitrary two-torsion
+  \(a/2\) in the discriminant group. Here \(a\) can be chosen in the
+  curve lattice: writing \(a=a_0+bC\), its pairing with \(C\) forces
+  \(b\) even. Duality with the curves gives \(Ga=0\bmod2\), hence
+  \(N^ta\) is constant modulo two. Then
+  \((Nx/2,a/2)=-6x^tN^ta/4\) is integral. The perfect discriminant
+  pairing identifies the annihilator of two-torsion with \(2D_2\).
+  If \(Nx=Py+\mathrm{constant}\bmod2\), sum over each perfect matching.
+  The sum of \(x\) over all six axes is zero, so all five entries of
+  \(y\) coincide and their even sum forces zero. Then \(Nx\) constant
+  forces \(x\) constant. This gives injectivity on the heart; the Smith
+  form gives four target dimensions. In particular this layer inherits
+  the field action recovered below.
+
+An element of order three fixes two dimensions on the matching module and
+zero on the axis heart. This rules out an equivariant identification of
+the last layer with the heart. Over \(\mathbf Q\), the curve matrix has
+eigenvalues \(12,-8,-6,-2\) with multiplicities \(1,4,5,5\).
+The orthogonal projector onto the axis eigenspace is
+\(NN^t/4-\mathbf1\mathbf1^t/6\), since \(N^tN=4I+\mathbf1\mathbf1^t\).
+This gives exact targets for experiments recovering a configuration from
+partial intersection data.
+
+** The arithmetic divisor lattice and its first cohomology
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb180ba04d3a
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+For a characteristic-zero ground field preserving the configuration on the
+non-CM locus, the incidence class \(C\) is Galois invariant. Over an
+algebraic closure all incidence divisors are algebraically equivalent,
+and also \(6C=\sum D_e\) fixes the class uniquely. Thus as a Galois module
+the geometric lattice has presentation
+\[
+ 0\longrightarrow\mathbf Z\xrightarrow{(\mathbf1,-6)}
+ \mathbf Z^{15}\oplus\mathbf Z\longrightarrow
+ \operatorname{NS}(S_{\bar k})\longrightarrow0.
+\]
+For every finite image \(G\leq S_5\) preserving the configuration this
+gives \(H^1(G,\operatorname{NS}(S_{\bar k}))
+\simeq\operatorname{Hom}(G,\mathbf Z/3)\). Indeed the permutation
+lattice has vanishing first cohomology. Shapiro and
+\(H^2(G,\mathbf Z)=\operatorname{Hom}(G,\mathbf Q/\mathbf Z)\) identify
+the required kernel as characters killed by six and trivial on every
+edge stabilizer. These stabilizers are subgroups of an order-eight group.
+Every Sylow two-subgroup fixes an edge, since there are fifteen edges.
+Thus exactly the order-dividing-three characters survive. For example
+\(S_5,A_5\) give zero, whereas \(A_4,C_3\) each give \(\mathbf Z/3\).
+An algebraic Brauer calculation must also account for
+\(\operatorname{Pic}^0(S_{\bar k})\), the connecting maps and descent.
+
+* What the intersection matrix recovers at two
+:PROPERTIES:
+:CUSTOM_ID: heart
+:ID: org:01a235c0-6a80-75c6-970a-fb1736625052
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+The six axes are reconstructed as maximal sets of five pairwise
+once-intersecting curves. Send the edge \(ij\) to \(v_{ij}=e_i+e_j\)
+in \(H=\operatorname{Aug}(\mathbf F_2^\Omega)/\langle\mathbf1\rangle\).
+These are its fifteen distinct nonzero vectors. The dot product of two
+images is the intersection parity, so this surjection induces the
+canonical symplectic isomorphism
+\((\Lambda/2\Lambda)/\operatorname{rad}\simeq H\). Here one must use
+the curve lattice: in the saturated lattice the incidence class is
+orthogonal modulo two to the curves and has odd square five.
+
+The five triples of mutually disjoint curves give five isotropic planes
+partitioning the nonzero vectors. Their pointwise plane stabilizer
+algebra (maps carrying each plane into itself) is a field \(R\simeq
+\mathbf F_4\). Indeed take two planes as summands, identify them using a
+third diagonal plane, and express the other two as graphs. Both graph
+operators and their differences with the identity are invertible on a
+binary plane, so they are the two mutually inverse elements of order three.
+Preserving all five planes now means applying the same element of their
+centralizer to both summands. This is exactly \(R\). The \(A_5\)-action
+on \(R\) is trivial, hence \(R\) agrees with the commutant in the
+six-axis theorem.
+
+There is a unique \(R\)-valued alternating form \(\delta\) with trace
+the given pairing. To construct it, use trace duality on \(b(ax,y)\).
+Every \(R\)-line is one of the five isotropic planes, hence
+\(b(ax,x)=0\) for all \(a\), and polarization gives self-adjointness
+of the scalars. These identities give \(R\)-bilinearity and alternation.
+For a triangle of axes use
+\[
+ d(i,j,k)=\delta(v_{ij},v_{ik}).
+\]
+Its trace is one and its value is independent of the order of the three
+vertices. The two possible values are precisely the two primitive scalars.
+On a four-set the four triangle values sum to zero by bilinearity. Through
+any fixed edge each value occurs twice: the determinant functional has
+four vectors in each trace-one fibre, paired by addition of that edge.
+After naming one value positive, the four-set identity reconstructs the
+triangle signs as products of edge signs (fix one row positive). Pair
+balance makes each off-diagonal entry of the square of the Seidel matrix
+zero, and the diagonal is five. This recovers both opposite conference
+cubics, up to switching of the matrices. Choosing which cubic is positive
+requires an orientation. The [[https://github.com/tavisrudd/chordal-conference-reconstruction][chordal–conference paper]] already identifies
+global negation with Frobenius on this heart and distinguishes the separate
+residual chordal-line choice. The construction above starts with the
+intersection numbers on \(S\). It recovers a residual field action;
+an integral golden operator on \(H^1(J)\) would require a separate lift.
+
+* The ten elliptic fibrations carry the varying symmetric fifth
+:PROPERTIES:
+:CUSTOM_ID: moving
+:ID: org:01a235c0-6a80-75c6-970a-fb1626412978
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Work first on the good marked non-CM locus. Each of the ten concurrent
+matchings gives a fibre of a map to an elliptic curve (Roulleau,
+Theorem 11(C) and Lemma 17). Its \(S_3\) acts on the six axes in two
+orbits \(U,U^c\) of size three. Its order-three subgroup gives the two
+triples; its involutions have fixed axes, so they preserve each triple.
+The ten subgroups give all ten partitions: the stabilizer of a triple
+in \(A_5\) has order six and has just one subgroup of order three.
+In \(L_{\mathbf Q}\) the fixed line is spanned by \(u_U=\sum_{i\in U}e_i\),
+with \(u_{U^c}=-u_U\). Lemma 17 identifies the elliptic quotient by
+contracting the two standard \(S_3\)-summands. Its Rosati-dual image
+is exactly the fixed elliptic subvariety.
+
+** One three-isogeny identifies all ten targets
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb1546a920c7
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Write \(\ell\subset E[3]\) for the line in the geometric gluing kernel
+\(K_3=H_3\otimes\ell\), and \(B=E/\ell\). For a primitive coefficient
+vector \(u\) let \(\lambda_u:E\to J\) be the associated axis sum.
+For either a triple \(u_U\) or a root \(e_i-e_j\), \(u\bmod3\) is
+nonzero in \(H_3\). The intersection of its elliptic line with \(K_3\)
+is exactly \(\ell\). At two the exotic graph contains no nonzero pure
+binary tensor: the two coordinates of \((x,Tx)\) are independent for
+every nonzero \(x\). The source kernel is killed by six, so
+\(\ker\lambda_u=\ell\) in both cases. There is a primitive embedding
+\(b_u:B\hookrightarrow J\) such that \(\lambda_u=b_u\pi\) for the
+same quotient \(\pi:E\to B\). All the sums and their signs can consequently
+be compared as homomorphisms out of a single elliptic curve.
+
+For triples \(U,V\) this gives
+\[
+ b_U^\dagger b_V=[\,2|U\cap V|-3\,].
+\]
+Indeed the six-axis form on the two sums is \(6|U\cap V|-9\) and the
+isogeny has degree three. The induced polarization degrees are three
+on a triple and four on a root. The root diagonal agrees with the
+independent [[file:../C1308/report--reciprocal-polarizations.org][degree calibration]] for the five edge maps. The primitive images on
+roots are the [[file:../C1307/report--elliptic-factor.org][embedded root curves]] there. Identifying one with \(B\)
+and transporting under \(A_5\) fixes the root maps up to a common sign:
+their homomorphisms have the same image and degree, and the generic
+elliptic automorphisms are \(\{\pm1\}\). Thus \(B\) is the varying
+root curve of the existing construction. Its period in the \(z=s^2\)
+chart is \(j(B_z)=(z+27)(z+3)^3/z\). The six-axis period is its
+three-isogenous partner \(j(C_z)=(z+27)(z+243)^3/z^3\).
+
+** Five fibrations give half the projected root cycle
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb14fdac62c9
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Label the axes \(1,\ldots,6\). Take consecutive triples on the pentagon
+\(1,\ldots,5\), giving \(123,234,345,451,512\).
+Their coefficient determinant in \(e_1,\ldots,e_5\) is three in absolute
+value. The circulant determinant is the product of \(1+x+x^2\) over
+\(x^5=1\); the four nontrivial factors multiply to one. The five
+roots \(e_i-e_6\) have matrix \(I+\mathbf1\mathbf1^t\) of determinant
+six. The triple lattice contains the roots: differences of triples with
+two common vertices give every \(e_i-e_j\), and the displayed five
+triples generate all vectors whose coordinate sum is divisible by three.
+The root lattice therefore has index two in the triple lattice. As an
+independent determinant check, the five-triple polarization has determinant
+\(3^2 6^4/3^5=48\), against \(192\) for the root marking.
+
+Compose the Albanese embedding with the five dual elliptic maps, using
+the same base line, and apply C1308's projector to the surface minus its
+inverse. On the five degree-one factors it is alternating and multilinear
+in the maps, by the normalized Poincaré correspondence. Therefore, with
+compatible orientations,
+\[
+              Z_{\rm root}=2Z_{\rm triples}
+\]
+on the projected class. The [[file:../C1308/report--marking-and-detector.org][determinant argument]] works modulo geometric
+algebraic equivalence; the same change of based homomorphisms acts by its
+determinant on the projected étale Abel–Jacobi realization. Both changes
+are legitimate over \(\mathbf Z_{(7)}\). Use geometric markings first,
+then the same half-traces and target isogenies as in the root construction.
+On 176c2 the two triple classes therefore span the same seven-adic
+lattice as the two root classes. In the oriented normalization the
+[[file:../C1308/report--rational-pair-97.org][existing graph rows]] predict \((0,4)\) at 23 and \((5,*)\) at 97,
+with determinant one modulo seven. These are predictions by transport.
+An evaluation directly from the ten fibrations would give an independent test.
+
+* Arithmetic orientation on nonsplit configurations
+:PROPERTIES:
+:CUSTOM_ID: orientation
+:ID: org:01a235c0-6a80-75c6-970a-fb13db2c9a50
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Suppose a characteristic-zero \(k\)-form of the polarized Jacobian and
+the geometric configuration descends with its six embedded norm axes
+permuted by Galois, as on the marked smooth component after base change.
+Let \(i_v:E_v\hookrightarrow J\) be their primitive inclusions and
+\(q_v=i_v^\dagger\). For distinct axes put \(t_{uv}=-q_ui_v\) and
+put \(t_{vv}=1\). In a coherent geometric marking \(i_v s_v\), the
+off-diagonal Gram entries are \([-1]\), so \(t_{uv}=s_u s_v^{-1}\).
+These isomorphisms satisfy the cocycle condition and are Galois covariant.
+They descend a common elliptic curve \(E/k\) even if no axis is rational.
+The isogeny over \(k\) has source \(E\otimes L\) with its permutation
+action. Splitting this source as five copies over \(k\) is a further issue.
+
+The selected exotic graph gives a distinguished identification of the
+two orientations. For \(V=E[2]\) there is a unique field embedding
+\[
+ \iota:R\to\operatorname{End}_{\mathbf F_2}(V),\qquad
+ (a\otimes1)x=(1\otimes\iota(a))x\quad(x\in K_2).
+\]
+For \(K_2=\{(h,Th)\}\), the matrix of \(\iota(T)\) is
+\(\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\).
+This proves existence and uniqueness on a generator; the characterization
+makes the identification equivariant and independent of bases. Its
+primitive elements induce the two cyclic orders on \(V-\{0\}\).
+An odd permutation in the six-axis stabilizer \(S_5\) exchanges the
+two primitive scalars on \(H\); on \(V\) this is precisely the sign of
+the permutation of its three nonzero elements. Thus
+\[
+ [\operatorname{disc}(A_\Omega)]=[\Delta_E]\quad
+ \text{in } k^\times/k^{\times2},
+\]
+where \(A_\Omega=(\bar k^\Omega)^{G_k}\) denotes the étale algebra of the Galois set of
+axes (equivariant functions into \(\bar k\)). The common class can be
+trivial. The tensor decomposition in degree five gives
+\(\operatorname{Sym}^5 H^1(E)\otimes\det L_{\mathbf Q}\), up to the
+common Tate twist in the Abel–Jacobi realization. Here \(\det L\) is
+the axis sign, so this is the symmetric fifth of the discriminant twist
+of this descended \(E\). A separately chosen Weierstrass model can
+already absorb that twist.
+
+The five matching labels have the same sign and splitting field as the six
+axes. If a form realizes full \(S_5\) on the axes and full \(S_3\) on
+\(E[2]\), the joint Galois group is \(S_5\times_{C_2}S_3\) of order
+360. Indeed the matching signs force a common quadratic field and the
+groups have no larger common quotient. Equal-parity Frobenius class pairs
+then have density twice the product of the two separate class densities;
+opposite-parity pairs have density zero. Constructing a form with both full
+images is an additional task. The explicit involution form below has only
+a quadratic axis action.
+
+** What happens on 176c2
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb1208473e5e
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Put \(d=z-5\). Factoring the discriminants of the two explicit
+[[file:../C1307/report--elliptic-factor.org][Weierstrass equations]] gives
+\[
+ \Delta(B_z)=6^{12}d^6(z+27)^2z,\qquad
+ \Delta(C_z)=6^{12}d^6(z+27)^2z^3.
+\]
+Indeed \(j(B_z)-1728=(z^2+18z-27)^2/z\) and
+\(j(C_z)-1728=(z^2-486z-19683)^2/z^3\); substitution in
+\(\Delta=-16(4A^3+27B^2)\) gives the displayed identities everywhere
+on the smooth chart. Since \(w=729/z\), both reciprocal markings
+adjoin the same square root up to \(27/z\). For \(z=-11\), the
+minimal model of \(C_z=176{\rm c}2\) has discriminant \(-2^8 11^3\).
+The marking field \(\mathbf Q(\sqrt{-11})\) is forced throughout this
+example by the general sign resolvent.
+
+For an explicit unmarked descent choose \(x\mapsto2/x\) on the six
+axes \(\mathbf P^1(\mathbf F_5)\). Its determinant is nonsquare and
+it is an involution with no fixed axes. It takes the pencil at \(s\)
+to the one at \(-s\), as does every element of the outer coset. Combined
+with conjugation, it gives a descent datum for the cubic with three
+conjugate axis pairs. The common root elliptic curve on this particular
+form is \(B_z^{(z)}\): the [[file:../C1308/report--marking-and-detector.org][marked edge-map comparison]] gives the
+elliptic scalar \(-1\) after factoring off the axis permutation, and
+changing the outer transporter by an element of \(A_5\) only relabels
+the maps. The descended norm axis is \(C_z^{(z)}\) on the non-CM
+locus. Over \(\mathbf Q(s)\) it is \(C_z\), and over the base it is
+three-isogenous to \(B_z^{(z)}\). A non-CM curve cannot be isogenous
+over the base to a nontrivial quadratic twist of itself, since its
+geometric rational endomorphism algebra is \(\mathbf Q\).
+The determinant sign from the axes cancels this elliptic twist on the
+fifth power. This recovers the existing sign \((-1)(-1)^5=+1\) and
+the rational half-traces on the untwisted target. The independent choice
+of reciprocal isomorphism \(3u/z\) is made afterward. This derivation
+specifies a form after forgetting the ordered marking.
+
+* What the modular calculation can still detect
+:PROPERTIES:
+:CUSTOM_ID: periods
+:ID: org:01a235c0-6a80-75c6-970a-fb1184075e07
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+The [[file:../../papers/cubic-gluing-resolvent/cubic_gluing_resolvent.tex][discriminant-resolvent paper]] already uniformizes the signed coarse
+parameter: in its convention \(r^2=T,\ r=9t\) and
+\(t(\tau)=3(\eta(3\tau)/\eta(\tau))^6\). The sign curve is the
+index-eight level curve specified by the level-three line and even
+mod-two action. Its coarse \(j\)-map describes the elliptic period.
+In the C1307 norm-axis chart \(T=729/z\); the two sign fields agree.
+The actual-axis comparison in that paper records the twist
+\((T+27)(T-729/5)\) relative to the Tate model. The full arithmetic
+family, its singular fibres and its mixed extension require these data.
+
+The open period problem is to compute the normal function of
+\(Z_{\rm triples}\). Start with a smooth marked neighbourhood, pull back
+the elliptic Gauss–Manin connection with its actual twist, and take its
+symmetric fifth. Choose a cyclic differential and a local period lift of
+the normal function. Applying the resulting order-six scalar differential
+operator kills the homogeneous periods and leaves an inhomogeneous term.
+The root and triple constructions predict a factor of two in that term
+when the differential and coordinate agree. Compare the infinitesimal
+invariant with the [[file:../C1305/report--fifth-symmetric-power.org][marked Fermat calculation]] in a regular chart. At each
+deleted point distinguish scalar twist inertia, modular cusp monodromy
+and singularities of the extension itself. A decisive audit would locate
+the extension in the admissible variation on the actual open base and
+check its boundary and Hodge classes. A comparison with parabolic
+cohomology of an untwisted universal family alone does not do this.
+No inhomogeneous term or height regulator has yet been measured here.
+
+* Mystery ledger and independent tests
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb10c64cc0ec
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+| Question | Finding or decisive test |
+|----------+--------------------------|
+| What saturates the curves on a non-CM member? | Settled from the gluing and Albanese comparison. Adjoin the incidence class. Complex multiplication can raise the Picard rank; the Klein fibre has its own rank-25 lattice. |
+| Do the ten geometric fibres see the varying motive? | The five-triple determinant carries the existing class with exact factor two. A direct triple-map row at 23 or 97 would check the transfer independently. A new independent class requires another source. |
+| Does the intersection table select a sign? | It gives the pair. A chosen geometric gluing identifies its torsor with elliptic two-torsion orientation. The residual chordal-line choice requires additional data. |
+| Can one recover the icosahedral subsets on the Klein fibre? | Search the 55-curve coloured intersection table for induced copies of the 15-curve configuration, quotient by its automorphisms, and compare all embeddings with the two proposed orbits of eleven subgroups. Roulleau's zero intersection there also covers products of order six. Tests must distinguish accidental copies before identifying any Mathieu design. |
+| Can Richelot isogenies realize the heart? | On an explicit genus-two model compare the six branch points with the six axes as Galois sets and their paired two-torsion with \(H\). Then test the five kernels under an actual correspondence. The order-five isogeny decomposition alone does not fix an integral two-adic marking. In characteristic zero a faithful geometric \(A_5\)-action on the Weierstrass points of one smooth genus-two curve is impossible: on \(\mathbf P^1\) its point stabilizers are cyclic, so its smallest orbit has size twelve. An arithmetic identification or a correspondence varying among curves is a different, testable target. |
+
+On an abelian surface with a Rosati-self-adjoint maximal real action by
+\(\mathbf Z[(1+\sqrt5)/2]\), the five scalar lines in its two-torsion
+are precisely its five scalar-stable maximal isotropic planes. In the
+ordinary absolutely simple finite-field setting of Brooks–Jetchev–Wesolowski,
+the inert-prime calculation distinguishes five neighbours preserving maximal
+local real multiplication and ten with real order of local conductor two.
+On the icosahedral locus the abelian-surface isogeny factor is geometrically
+isogenous to \(E^2\), so absolute simplicity fails there. The finite-plane
+statement transfers given compatible symplectic and scalar identifications;
+the finite-field endomorphism-order conclusion has its own hypotheses.
+
+The primary C1308 arithmetic calculation is still the
+[[file:../cubic-threefolds/findings.org::#mirror][marked mirror-field computation]].
+
+* Sources
+:PROPERTIES:
+:ID: org:01a235c0-6a80-75c6-970a-fb0ffe86e457
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+- Roulleau, [[https://arxiv.org/abs/1002.4467][Genus 2 curve configurations on Fano surfaces]]. Partial,
+  arXiv v1, Theorem 11(C,D,F), Lemma 17 and (3.1) with Corollary 16.
+  Cache =arXiv:1002.4467=, SHA-256
+  =c66706bfa8977656043a8c068d9f2cabc7e72dc0f53eac3fab680ac82172c7bd=.
+- Beauville, [[https://arxiv.org/abs/1304.5588][On the second lower quotient of the fundamental group]].
+  Partial, arXiv v3, Fano surface example, Proposition 2 and Remark 4.
+  The image of the integral pullback is detected by parity of intersection
+  with the incidence curve. Integral \((1,1)\) classes give the divisor
+  assertion. Cache =arXiv:1304.5588=, SHA-256
+  =31c1f356136094f553783a5cc1c9ae2b2b7d1c24d1aab4a9c50f2e5dd70e384d=.
+- Van Geemen and Yamauchi, [[https://arxiv.org/abs/1506.05346][On intermediate Jacobians of cubic threefolds admitting an automorphism of order five]].
+  Partial, arXiv v3, introduction and Proposition 3.2. The genus-two
+  two-torsion comparison in the ledger is a proposed test. Cache
+  =arXiv:1506.05346=, SHA-256
+  =f263d78728391fc9c1ff836293a484e5caec66b3178ecab3aa1d54b14855baed=.
+- Brooks, Jetchev and Wesolowski, [[https://doi.org/10.1007/s40993-017-0087-5][Isogeny graphs of ordinary abelian varieties]].
+  Partial, published Theorem 6.4 and arXiv v1 inert case §7.1.1.
+  Cache =arXiv:1609.09793=, SHA-256
+  =d48c94da027d2fdac613a404d26d257347f082dd60139b110858c2ac642726f6=.

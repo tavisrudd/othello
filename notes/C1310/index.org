@@ -1,0 +1,99 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1310
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Follow up the index-six calculation, the conference orientation, and the elliptic maps from the ten reducible fibres, with C1308 retaining its mirror-field priority.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a235a4-7f4b-7596-b2c7-25ff100dfb0d
+:ADDED: [2026-12-02 Wed 00:25]
+:END:
+#+title: C1310 — Recover the integral geometry and arithmetic of the fifteen Fano curves
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a235a4-7f4b-7596-b2c7-25fedf0ac7b0
+:ADDED: [2026-12-02 Wed 00:25]
+:END:
+
+The [[file:report--fano-configuration-and-moving-class.org][geometric report]] derives the index-six lattice, two different binary
+discriminant layers, the arithmetic orientation and the five-fibration
+presentation of the moving Fano class. [[file:../C1308/index.org][C1308]] owns the independent
+cycle check on 176c2 and the primary mirror-field calculation. [[file:../C1311/index.org][C1311]]
+owns the Hodge, Brauer and Chow applications.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a235a4-7f4b-7596-b2c7-25fda4d92ec5
+:ADDED: [2026-12-02 Wed 00:25]
+:END:
+
+Retain the geometric proofs, replayable evidence and review here.
+Before manuscript promotion obtain independent review of local saturation,
+descent and moving-cycle transport, and audit the literature for each
+proposed headline. For the Richelot comparison require an actual map
+on a specified model or an obstruction to such a map.
+
+* TODO Referee the saturated lattice and its discriminant layers
+:PROPERTIES:
+:ID: org:01a235a4-7f4b-7596-b2c7-25fca9dc42dd
+:ADDED: [2026-12-02 Wed 00:25]
+:END:
+
+Check the fractional homology lifts at two and three, the incidence
+overlattice, and the maps from the five matching and six axis modules.
+Reproduce the [[file:configuration.gp][Smith certificate]] independently. Verify the special-fibre
+hypotheses and compare the exact index statement with Roulleau and
+subsequent work before a manuscript or outreach about priority.
+
+* TODO Compare real multiplication and Richelot kernels on an explicit model
+:PROPERTIES:
+:ID: org:01a235c0-6a74-7572-a8d6-129c97b720d2
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Determine the base field, polarization, two-adic endomorphism order and
+Galois action on the six branch points. Construct a symplectic map from
+the axis heart intertwining both field actions and check the five stable
+kernels under actual isogenies. Track any even-degree isogeny. On the
+icosahedral locus the surface factor is geometrically isogenous to
+\(E^2\); the finite-field graph theorem has an absolute-simplicity hypothesis.
+
+* TODO Test the joint splitting field on a nonsplit cubic
+:PROPERTIES:
+:ID: org:01a235c0-6a74-7572-a8d6-129b13121eb8
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Compute both Galois images and their intersection on an explicit twist.
+The order-360 fibre product needs full images on the five matching labels
+and the three elliptic torsion labels. Test paired Frobenius signs and
+record any obstruction to full image.
+
+* TODO Calculate the normal function on the signed modular curve
+:PROPERTIES:
+:ID: org:01a235c0-6a74-7572-a8d6-129a32fc4654
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Start with the existing uniformization and the actual elliptic twist.
+Compute the inhomogeneous period or boundary extension, compare with the
+Fermat infinitesimal invariant and the factor-two identity, and specify
+the normalization needed to fix an absolute period.
+
+* TODO Recover the Klein subconfigurations and test incomplete incidence data
+:PROPERTIES:
+:ID: org:01a235c0-6a74-7572-a8d6-1299f0fe353b
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Enumerate induced copies in the full 55-curve coloured graph; certify
+their automorphism orbits, overlaps and any recovered design. For
+reconstruction from incomplete data, mask or perturb the 15-curve
+matrix and compare spectral and modular recovery with an exact uniqueness
+certificate or two indistinguishable completions. State the noise model
+and what data about the gluing remain identifiable.

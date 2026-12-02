@@ -1,0 +1,483 @@
+#+title: Integral Hodge classes on elliptic powers, the three-leaf criterion, and powers of icosahedral cubics
+#+date: 2026-12-02
+
+For every smooth complex member \(X\) of the six-axis pencil with non-CM elliptic
+factor, ordinary products of integral divisor classes generate the integral
+Hodge ring of \(J(X)^n\) for every \(n\). Every integral Hodge class on \(X^n\)
+is algebraic as well. On \(J(X)\) the first open calculation was in degree
+four. Its quotient by ordinary divisor products is zero. An independent
+Smith calculation on the ten-dimensional glued lattice gives fifty unit
+factors. The proof for all powers uses no numerical cutoff.
+
+The local result has a sharp converse for a direct sum of elliptic slots.
+View their homothety classes as vertices of the Bruhat–Tits tree of
+\(\mathrm{PGL}_2\). Ordinary divisor generation holds on all powers exactly
+when the finite subtree spanned by these vertices has at most three leaves.
+A common apartment contains precisely the path-shaped configurations (including one vertex). Two adjacent trivalent vertices
+can already support a counterexample. This criterion concerns generation by
+divisors. A missing class may still be algebraic, as it is in the known
+four-quotient example at three. The separate CM argument covers unequal
+local conductors and also applies to the smooth CM fibres of the pencil.
+
+* The local problem and descent
+:PROPERTIES:
+:CUSTOM_ID: setup
+:ID: org:01a235c9-121f-7120-aecf-04ba02faedbd
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Let \(A/\mathbf C\) be isogenous to \(E^m\). In the non-CM case fix
+\(H^1(A,\mathbf Q)=W\otimes V\), where \(V=H^1(E,\mathbf Q)\), \(W\) is the
+multiplicity space, and the Hodge group is the diagonal \(\mathrm{SL}(V)\).
+In degree \(2r\) take the rational invariant subspace, with its usual Tate
+twist. Its intersection with \(\bigwedge^{2r}H^1(A,\mathbf Z)\) is the full
+integral Hodge lattice. By Lefschetz \((1,1)\) this intersection in degree two
+equals divisor classes. Write \(P^r\) for the image of their ordinary
+\(r\)-fold cup product. These definitions apply to \(A^n\) as well.
+
+At a prime \(p\), allow a finite unramified extension \(O/\mathbf Z_p\),
+with fraction field \(F\) and uniformizer \(p\). The slot hypothesis is an
+\(F\)-basis of \(W_F\) for which the integral cohomology is a direct sum
+of full rank-two lattices \(L_i\subset V_F\), one in each multiplicity
+line. The choices can be local and need not give global elliptic factors.
+A single change of basis on \(V_F\) preserves the common diagonal group.
+Unrelated changes on the different slots can serve as coordinate charts
+only if the invariant tensors are transformed along with them.
+
+The integral intersection commutes with these flat extensions. Indeed it
+is the kernel of the map to the rational quotient by the invariant
+subspace. Images of multiplication and their cokernels commute with flat
+extension as well. Thus a zero product cokernel over \(O\) descends to
+\(\mathbf Z_p\); checking every \(p\) gives equality over \(\mathbf Z\).
+Local degree-two invariants used below are consequently combinations of
+base-changed global divisor classes. No descent of an individual eigenvector
+or Hodge-theoretic invariants in characteristic \(p\) is required.
+
+In the exterior algebra each multidegree has zero, one or two entries in
+each slot. A double entry contributes its primitive determinant, itself a
+degree-two invariant. Removing all such slots leaves an even number \(2s\)
+of singleton entries. Their rational invariant space has dimension
+\(\binom{2s}{s}-\binom{2s}{s-1}\) by the characteristic-zero tensor rule
+for \(\mathrm{SL}_2\). In a fixed even degree the number of singleton entries
+is always even. Positions and exterior signs are fixed once in each block.
+
+* A common apartment gives a unimodular basis
+:PROPERTIES:
+:CUSTOM_ID: apartment
+:ID: org:01a235c9-121f-7120-aecf-04b9ee479efc
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+In a common elliptic basis \(e,f\) suppose
+\(L_i=O p^{a_i}e_i\oplus O p^{b_i}f_i\). The exponents can be negative.
+Sort slots by decreasing \(a_i-b_i\), breaking ties once and for all.
+For \(i<j\) the primitive integral bracket is
+\[
+ p^{w_{ij}}(e_i f_j-f_i e_j),\qquad
+ w_{ij}=\max(a_i+b_j,b_i+a_j)=a_i+b_j.
+\]
+Here juxtaposition across slots is tensor product, with an overall
+Koszul sign upon taking the exterior product. In the integral letters
+\(x_i=p^{a_i}e_i,\ y_i=p^{b_i}f_i\) its expression is
+\(x_i y_j-p^{(a_i-b_i)-(a_j-b_j)}y_i x_j\).
+Compare words at the /greatest/ differing slot, with \(y>x\).
+The leading term is \(x_i y_j\) with unit coefficient even at a tie.
+
+For a noncrossing perfect matching take the product of its primitive brackets.
+The largest position touched by any reversal changes from \(y\) to \(x\).
+The resulting leading word therefore records precisely the right endpoints.
+Reading left to right, pair each right endpoint with the most recent
+unpaired left endpoint. This recovers the matching. The Catalan number of
+columns has distinct unit leading entries, giving a triangular minor of
+unit determinant. The product span is a direct summand of the ambient
+lattice of full invariant rank, hence equals the saturated invariant
+lattice. This holds in all multidegrees and survives any repetition of the
+slots, which proves the assertion for all self-powers.
+
+* The three-leaf criterion
+:PROPERTIES:
+:CUSTOM_ID: tree
+:ID: org:01a235c9-121f-7120-aecf-04b810af873f
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Take the convex hull of the occupied vertices \([L_i]\) in the tree over
+\(F\). For a single vertex adopt the convention that it satisfies the
+at-most-three-leaves condition. Under the slot hypothesis the following
+are equivalent locally:
+
+1. The integral product cokernel vanishes in every degree on every power.
+2. It vanishes on the four-distinct-singleton blocks of degree four of \(A\).
+3. The hull has at most three leaves.
+
+For sufficiency only a tripod needs proof. Root it at its branch vertex.
+On arm \(c\) choose a basis \(u_c,v_c\) of the central lattice adapted to
+the farthest occupied point. Up to individual homotheties all slots on this
+arm are \(L_i=\langle u_c,p^{d_i}v_c\rangle\), with \(d_i\) their
+distances from the center. The three \(u_c\) reduce to distinct lines.
+Assign all central slots to any one arm and use that arm's basis for them.
+Order slots by arm and, within each arm, by increasing depth, with fixed
+ties. Take the same reverse lexicographic comparison as above.
+
+Within one arm the primitive bracket has unit leading word \(xy\), by
+the apartment calculation. Between arms its unit leading word is \(yy\).
+Indeed, in central coordinates the coefficient on the two transverse
+directions is a unit times \(\det(u_c,u_{c'})\). Scaling the rational
+bracket by \(p^{d_i+d_j}\) makes its \(yy\) coefficient a unit and every
+other coefficient integral, also for \(d_i=0\). This permits a direct
+count of distinct unit leading words.
+
+For \(n_c\) singleton slots on arm \(c\), choose \(k_c\) letters \(x\)
+that can each be paired to a later \(y\) on that arm. The ballot count is
+\[
+ d(n_c,k_c)=\binom{n_c}{k_c}-\binom{n_c}{k_c-1}
+ \quad (0\le k_c\le\lfloor n_c/2\rfloor).
+\]
+Fix one such pairing for each word. There remain \(m_c=n_c-2k_c\)
+unmatched letters \(y\). They admit pairings across arms precisely when
+the three \(m_c\) satisfy the triangle inequalities and their total is
+even. For instance the number of pairs between arms 1 and 2 must be
+\((m_1+m_2-m_3)/2\). The constructed products have the prescribed words
+as unit leading terms. Their number is exactly the rational invariant rank:
+\(d(n,k)\) is the multiplicity of \(\operatorname{Sym}^{n-2k}V\) in
+\(V^{\otimes n}\), and a tensor of three such symmetric powers has a
+one-dimensional invariant precisely for those triangle and parity conditions.
+The same triangular-minor argument proves saturation for arbitrary repetitions.
+
+For necessity take four distinct extreme occupied vertices. Each is still
+a leaf in their four-vertex hull. At leaf \(i\), every path to a partner
+starts with the same edge. Its direction determines a line in \(L_i/pL_i\)
+(the neighboring index-\(p\) sublattice). In coordinates \(L_i=\langle u,v\rangle\),
+a partner along that edge can be written up to scaling as
+\(\langle u',p^d v'\rangle\) in an adapted basis with \(\bar u'=\bar u\)
+up to scalar. The primitive bracket is, up to a unit,
+\(u'_i(p^d v'_j)-p^d v'_i u'_j\). Modulo \(p\) it has rank one, and the line
+at endpoint \(i\) is this fixed first-edge line, independently of the partner.
+Thus every matching reduces to the same tensor line in the fourfold block.
+The saturated lattice has rational rank two and is primitive in the ambient
+tensor lattice. Its mod-\(p\) rank is two. In this block the only products
+of degree-two invariants are the three matchings: the multigrading is
+integral and a repeated slot cannot contribute. Product generation fails
+already on \(A\). No assumption on the valences of the internal vertices is
+needed. This proves the equivalence. Without a local direct sum of slots
+the criterion makes no assertion.
+
+* Four-branch index and a trivalent counterexample
+:PROPERTIES:
+:CUSTOM_ID: four-branches
+:ID: org:01a235c9-121f-7120-aecf-04b74cd36465
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Suppose four slots lie on distinct first edges from one vertex at positive
+distances \(d_1,\ldots,d_4\). Then the degree-four multilinear quotient is
+\(O/p^{\min_i d_i}O\). Take coordinates \(x_i,p^{d_i}z_i\) at each slot,
+where \((x_i,z_i)\) is a unimodular central basis and the four \(x_i\) have
+distinct reductions. All three primitive matching products are the rational
+matchings times the same \(p^{\sum d_i}\), up to units. Plücker's relation
+allows any two to be used as the columns. Their all-\(y\) coefficients are
+units. Every row with \(x\) in positions \(I\ne\varnothing\) is divisible
+by \(p^{\sum_{i\in I}d_i}\), so all two-row minors are divisible by
+\(p^{\min d_i}\). Divide each column by its all-\(y\) entry. In the row with
+a single \(x_i\), the coefficient divided by \(p^{d_i}\) is, up to a
+fixed sign, \(\det(z_i,x_j)/\det(x_i,x_j)\), where \(j\) is the partner
+of \(i\). Replacing \(j\) by \(k\) changes this by a unit: the numerator of
+the difference is, up to sign, \(\det(z_i,x_i)\det(x_j,x_k)\). Taking
+a shallowest \(i\) gives the sharp minor and Smith factors \(1,p^{\min d_i}\).
+
+In the tree over \(\mathbf Q_2\) each vertex has three neighbors. Take the two adjacent centers
+\(\langle e,f\rangle,\langle e,2f\rangle\) and their four outside neighbors
+\[
+ \langle2e,f\rangle,\quad\langle e+f,2f\rangle,\quad
+ \langle e,4f\rangle,\quad\langle e+2f,4f\rangle .
+\]
+The hull is trivalent. Direct integral Smith reduction gives factors
+\(1,2\). Taking the standard local lattices at all other primes realizes
+the example by four complex elliptic curves in one non-CM isogeny class.
+More explicitly, write \(U=[12][34],\ V=[13][24]\) in rational
+tensor-slot order for the unscaled common bracket. The primitive pair
+scales on the two within-side pairs are 4 and 8; on each cross pair they
+are 8. Thus \(32U,64V\) generate the product image by Plücker.
+Their reductions are the same nonzero tensor over \(\mathbf F_2\).
+Consequently \((32U+64V)/2=16U+32V\) is an integral Hodge tensor
+generating the quotient. Realizing this specified tensor by an algebraic
+cycle is the remaining problem.
+
+* Transporting the six-axis graph from homology to cohomology
+:PROPERTIES:
+:CUSTOM_ID: six-axis
+:ID: org:01a235c9-121f-7120-aecf-04b6221f9a6b
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Write the source homology as \(\Lambda\otimes M\), of ranks five and two.
+The polarization on \(\Lambda\) has Smith factors \(1,6,6,6,6\).
+The local description of the target homology adjoins \(1/p\) times the
+lifts of a subspace of \((\Lambda/p)\otimes(M/p)\). At two it is
+\(\{(h,Th):h\in H_2\}\) on the four-dimensional radical, with
+\(T^2+T+1=0\) over \(\mathbf F_2\). At three it is \(H_3\otimes\ell\)
+for one line of \(M/3\). These are the respective kernels on the connected
+smooth base. [[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/02-six-axis-polarization.tex][Principal gluing packet and its persistence]] · [[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/03-divisor-products.tex][Six-axis local chart and minimal-class theorem]]
+
+At two take \(O=\mathbf Z_2[\omega]\) with \(\omega^2+\omega+1=0\).
+The two residue eigenspaces have dimension two each. Lift a basis of these
+eigenspaces and a complementary fifth vector to a basis of \(\Lambda_O\).
+No integral characteristic equation for an arbitrary lift of \(T\) is needed:
+only its residue graph enters the overlattice. In the elliptic factor take
+\(m_+=e+\omega f,\ m_-=e+\omega^2 f\). Their determinant is a unit.
+In the two \(+\) slots the target homology adjoins \(m_+/2\); in the two
+\(-\) slots it adjoins \(m_-/2\). The last slot is standard. Dualizing in
+the /common dual basis/ gives \(H^1\) exponents \((1,0),(1,0),(0,1),(0,1),(0,0)\).
+Changing to the other exotic graph exchanges the signs. At three lift the
+selected elliptic line and a complement. Four dual slots have type \((1,0)\)
+and the fifth has type \((0,0)\). At the remaining primes the source map is
+an integral isomorphism. All these configurations lie on paths. Repeating
+the charts proves ordinary divisor generation in all degrees of every
+power of the non-CM intermediate Jacobian. The argument uses the lattice
+of \(J\) itself. The index-six computation on its Fano surface supplies
+geometric context and is independent of this proof.
+
+* A CM extension with unequal local conductors
+:PROPERTIES:
+:CUSTOM_ID: cm
+:ID: org:01a235c9-121f-7120-aecf-04b5bd2f73ba
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Assume a *direct sum of rank-two slots* as in the local theorem, now for
+powers of a single CM elliptic curve up to isogeny. The rational Hodge group
+is the norm-one torus. Its invariants on \(2s\) singletons have dimension
+\(\binom{2s}{s}\) by the two opposite weights. Even a product of two CM
+elliptic curves has more pair invariants than the single alternating bracket.
+
+Put \(K=\operatorname{End}^0(E)\otimes F\). This is a quadratic étale
+\(F\)-algebra. Fix \(1,t\) as a basis of its maximal order over \(O\),
+with \(t^2-st+q=0\) in this paragraph (here \(s\) denotes the trace).
+Scale each slot by its own \(K^\times\), which commutes with the Hodge group.
+It then has basis \(x_i=1,\ y_i=p^{c_i}t\) with \(c_i\ge0\).
+Indeed first scale the maximal-order ideal generated by the lattice to the
+unit ideal. In the field case the lattice now contains a unit. In the split
+case each coordinate projection is onto \(O\), and the union of the two
+proper residue kernels cannot cover the lattice modulo \(p\), even at two.
+Divide by such a unit to get \(1\) in the lattice. Projection along \(1\)
+then gives precisely the ideal \(p^{c_i}O\), proving the asserted basis.
+
+Order slots by increasing \(c_i\). On \(i<j\) use the two integral tensors
+\[
+ B_{ij}=p^{c_j}(1\otimes t-t\otimes1),\qquad
+ U_{ij}=p^{c_i+c_j}(t\otimes t-s\,1\otimes t+q\,1\otimes1).
+\]
+Under either same-embedding evaluation both tensors vanish. They are
+therefore in the mixed, weight-zero subspace. In the scaled slot bases the
+unit leading words are \(xy\) and \(yy\), respectively, for the reverse
+lexicographic order above. The other term of \(B_{ij}\) has coefficient
+\(-p^{c_j-c_i}\). In \(U_{ij}\) the remaining coefficients are integral
+since \(s,q\in O\). These statements require no integral torus eigensplitting.
+
+For \(2h\) singletons choose a word with \(k\le h\) letters \(x\), each
+pairable to a later \(y\). Use \(B\) on those pairs and \(U\) to pair the
+remaining \(y\)'s. The number of distinct leading words is
+\(\sum_{k=0}^h(\binom{2h}{k}-\binom{2h}{k-1})=\binom{2h}{h}\).
+This supplies a saturated basis even at ramified primes and when the
+conductors differ. It proves generation on all powers of a product of
+mutually isogenous CM elliptic curves. It also applies to any isogenous
+abelian variety with the required local slot decompositions. In particular,
+the same geometric six-axis homology charts give the assertion at smooth
+CM fibres of the pencil, using the enlarged divisor lattice there. The
+reported ranks \(1,15,50,50,15,1\) refer only to the non-CM case.
+
+* From intermediate Jacobians to cubic powers
+:PROPERTIES:
+:CUSTOM_ID: cubic-powers
+:ID: org:01a235c9-121f-7120-aecf-04b41aee9738
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Let \(X\) be a smooth complex cubic threefold, \(J=J(X)\). Assume that
+\(\mu=\theta^4/4!\) is algebraic and that every integral Hodge class
+on every \(J^n\) is algebraic. Then every integral Hodge class on every
+\(X^n\) is algebraic. Both inputs hold on the smooth six-axis pencil
+by the minimal-class theorem and the calculations above.
+
+Voisin's Theorems 1.1, 1.6 and 1.7 give a universal cycle
+\(Z\in\mathrm{CH}^2(J\times X)\) with Abel–Jacobi map the identity.
+It induces the integral isomorphism
+\(Z_*:H^9(J,\mathbf Z)\to H^3(X,\mathbf Z)\) with its degree shift:
+duality identifies \(H^9(J)\) with \(H_1(J)\), and the induced map is the
+one on integral periods of that identity. Cup product with \(\mu\) is an
+integral isomorphism \(H^1(J)\to H^9(J)\). In a symplectic basis for the
+principal polarization each basis vector goes to its signed complementary
+basis element. Use any integral algebraic cycle representing \(\mu\).
+Composing its cup correspondence with \(Z\) gives a cycle of codimension
+six on \(J\times X\) and the Hodge isomorphism
+\(F:H^1(J)(-1)\simeq H^3(X)\). The principal polarizations identify the
+inverse up to convention sign with the transpose of \(Z\) in the relevant
+degrees. For algebraicity of the transferred classes it already suffices
+that the inverse on cohomology is an integral Hodge isomorphism.
+[[https://doi.org/10.4171/JEMS/702][Voisin, On the universal CH₀ group of cubic hypersurfaces]]
+
+Integral cohomology of \(X\) is torsion free. Its even groups have
+primitive algebraic generators \(1,h,[\ell],[\mathrm{pt}]\), with \(\ell\)
+a line and \(h\cdot\ell=1\). Since \(h^2=3[\ell]\), using \(h^2\) in
+place of the line would lose integrality. Each Künneth summand of a
+Hodge class on \(X^n\) is integral and Hodge. For \(k\) middle slots its
+odd part corresponds via \(F^{-1}\) to an integral Hodge tensor in the
+\(H^1(J)^{\otimes k}\) summand of \(H^k(J^k)\), with the Tate twists
+removed. The number \(k\) is even. Choose an algebraic cycle on \(J^k\)
+whose full class is this tensor and push it through \(F^{\boxtimes k}\).
+Exterior multiplication by the even generators and summation recover the
+original class. This also covers \(k=0\). Integral algebraic cohomological
+projectors on \(X\) can be written as the four corresponding dual products
+and the remaining middle part of the diagonal. The transfer establishes
+cohomological algebraicity; a lifting of general projectors to specified
+Chow-motive splittings would require control of rational equivalence.
+
+* Arithmetic consequence and its ground field
+:PROPERTIES:
+:CUSTOM_ID: tate
+:ID: org:01a235c9-121f-7120-aecf-04b33b15a8ef
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+For a number-field model of the non-CM case, extend the number field so
+the isogeny and its elliptic factor are defined. On a fixed power, call a
+twisted integral \(\ell\)-adic class /geometric Tate/ if it is fixed by
+some open subgroup of the absolute Galois group. Serre's open image theorem
+identifies the rational invariant space, after the Tate twist, with the
+same diagonal \(\mathrm{SL}_2\) invariant space as in Betti cohomology:
+the image of every open subgroup is Zariski dense in \(\mathrm{GL}_2\)
+on the elliptic factor, and the scalar action cancels the twist. Integral
+Betti–étale comparison identifies the saturated lattices after tensoring
+with \(\mathbf Z_\ell\). Divisors from geometric Néron–Severi classes can
+be defined over a finite extension (the geometric NS group does not change
+on extension of algebraically closed fields in characteristic zero).
+Thus every geometric integral Tate class on these Jacobian powers is a
+\(\mathbf Z_\ell\)-linear combination of products of divisors over a finite
+extension. Cycles defined over the original field present a separate descent
+problem. These statements concern number-field models and give no
+finite-characteristic specialization theorem.
+
+Integral cohomological Künneth projectors on \(J\) are another consequence.
+Each projector is an integral Hodge class in the middle cohomology of
+\(J\times J\) by torsion freeness and unimodular duality. The product theorem
+there supplies an integral algebraic representative.
+
+* Exact calculation in the original fivefold
+:PROPERTIES:
+:CUSTOM_ID: certificate
+:ID: org:01a235c9-121f-7120-aecf-04b2e388cbe2
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+The [[file:hodge-lattice.gp][native PARI/GP calculation]] starts on the source homology \(\mathbf Z^{10}\)
+in \(x\)-then-\(y\) order. Take \(H_{ij}=1+[i=j]\) for \(1\le i\le5\),
+\(1\le j\le4\), and the four-by-four \(T\) from the six-axis paper. Adjoin
+the columns of \((H,HT)/2\) and \((H,0)/3\), with the two blocks stacked.
+Only the local three-line and two-graph choices matter; simultaneous
+changes of elliptic coordinates at two and three can be made independently
+by lifting from \(\mathrm{SL}_2(\mathbf Z/6)\). A column Hermite basis of
+this homology lattice has covolume \(6^{-4}\). The fifteen rational two-forms
+have block matrices \(\left(\begin{smallmatrix}0&B\\-B&0\end{smallmatrix}\right)\)
+for symmetric \(B\). Pull these back to the period basis. The dual of the
+lattice of evaluation rows gives exactly the coefficients for all integral
+divisors. Its index in the source symmetric matrices is \(2^{18}3^{14}\),
+also obtained independently in the [[file:../C1310/report--fano-configuration-and-moving-class.org::#lattice][divisor calculation]].
+
+All ordered wedges of the fifteen basis forms span a rank-50 sublattice
+of the rank-210 fourth exterior power. Its fifty nonzero Smith factors
+are /all one/. Rational invariant theory gives the same dimension 50.
+This checks the entire integral result in degree four without diagonalizing
+at two or assuming a bound on the possible bad primes. Separately the
+checker multiplies the previous degree's modular basis by the original
+fifteen divisors. The ranks from degrees zero through ten at each of
+\(2,3,5\) are \(1,15,50,50,15,1\). These are dimensions of the reduced
+/product image/. Computing the invariant group of a finite matrix group
+modulo \(p\) would answer a different question.
+
+Three controls use direct Smith reduction on the original 16 tensor
+coordinates of a quartet. The trivalent binary example at two has factors
+\(1,2\); a star at three of depths \(2,3,4,5\) gives \(1,9\); the center
+and three neighbors at two give \(1,1\).
+
+A separate CM control takes the integral kernel of multiplication from
+each pair of quadratic lattices to the quadratic algebra and forms every
+product along the three matchings. It uses conductor exponents 2, 0, 3, 1
+without sorting. At two it tests Gaussian ramification, Eisenstein inertia,
+and splitting for discriminant minus seven. At three it tests Eisenstein
+ramification. In each case all six nonzero Smith factors are units.
+
+Exact linear algebra and the
+six-axis input are the computational trust boundary. The triangular
+proof establishes the statements for unbounded dimensions and depths.
+
+Run from the Othello root with PARI/GP 2.17.3. The [[file:hodge-lattice.json][certificate]]
+contains the exact Smith and modular checks. The [[file:hodge-lattice.sha256][checksum manifest]]
+covers the 4,384-byte checker and its 241-byte output.
+
+#+begin_src sh
+set -o pipefail
+gp -fq -s 128M notes/C1311/hodge-lattice.gp | cmp - notes/C1311/hodge-lattice.json
+sha256sum -c notes/C1311/hodge-lattice.sha256
+#+end_src
+
+* Literature comparison and research agenda
+:PROPERTIES:
+:CUSTOM_ID: literature
+:ID: org:01a235c9-121f-7120-aecf-04b18b6e76b5
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+- Zongmin Liu, /Integral Hodge Lattices of Powers of Elliptic Curves:
+  Unimodular Matching Bases/, Zenodo v1. Partial primary-text read of
+  Theorem 1.1, Proposition 3.1, Proposition 4.1 and §5. Liu proves the
+  noncrossing and CM tableau bases and the integral result for self-powers
+  of one elliptic curve. The proof already uses unit leading words and
+  local descent. Our additional steps are the weighted primitive brackets
+  on unequal slots, the tripod count, and the four-leaf obstruction.
+  The CM argument permits different local conductors. Cache key
+  =10.5281/zenodo.21778251=, SHA-256
+  =758eb88d8aa84f2b7ee89e852a6991058074279079a5f74e99cb8c45de3cfafa=.
+  [[https://doi.org/10.5281/zenodo.21778251][Primary paper]]
+- /The integral Hodge conjecture on powers of elliptic curves and of the
+  K3 surface \(X_3\)/, lelong_ridge, rStation 136. Partial primary-text read
+  of Theorem 3.1, Remark 3.2, Propositions 5.1–5.2 and Question 5.3 in the
+  posted HTML. This is a separate source from Liu. Its theorem assumes
+  isomorphic non-CM factors within an isogeny class and a common
+  endomorphism ring within a CM class. It tests some mixed CM orders.
+  Its four distinct degree-three quotients already have deficit three.
+  Proposition 5.2 supplies an algebraic representative via isogeny pushforward
+  in that example. The new four-branch formula recovers its index at unit
+  depths and predicts larger elementary divisors at greater depths.
+  [[https://rstation.ai/problems/hodge_conjecture/papers/136][Primary paper and supplementary material]]
+- Claire Voisin, /On the universal \(CH_0\) group of cubic hypersurfaces/.
+  Partial primary-text read of published Theorems 1.1, 1.6, 1.7 and the
+  intermediate-Jacobian conventions. The earlier cached preprint is
+  =arXiv:1407.7261=, SHA-256
+  =514e5634d920f4b8e9c6797f3de5ad34afea65624ba23cc764d329ebcdd2c4e4=.
+  Her equivalence provides the universal cycle used here.
+  [[https://doi.org/10.4171/JEMS/702][Published paper]]
+- The number-field step uses Serre's elliptic open image theorem; the Hodge
+  and tree arguments do not depend on it. Partial read of Theorem 1.1 in
+  the author's online preprint on open-image computation, which states the
+  theorem for a number field. [[https://pi.math.cornell.edu/~zywina/papers/OpenImageANTS.pdf][Zywina, Open image computations for elliptic curves over number fields]]
+
+This comparison establishes the specific differences from the cited results.
+A broad prior-art audit of integral invariant theory on heterogeneous lattices
+and of results on trees is still needed before making a priority claim.
+
+* Mystery ledger and next tests
+:PROPERTIES:
+:CUSTOM_ID: agenda
+:ID: org:01a235c9-121f-7120-aecf-04b0cd26fa80
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+| Question | Result or next test |
+|----------+---------------------|
+| Can a finite quotient hide beyond the modular rank checks? | Settled for the non-CM fivefold in degree four by integral Smith form; the unit-minor proof covers all powers. |
+| Is the path condition necessary? | Settled for a direct sum of elliptic slots. A tripod suffices. Four extreme slots already give a deficit, including in a trivalent tree. |
+| Does ramification of the CM field defeat the method? | The two-pair proof works in the order basis even at ramified primes and unequal conductors. |
+| Are all missing classes on general four-leaf configurations algebraic? | First target: the explicit binary quartet at two. Find an algebraic representative of its order-two coset, for instance via an isogeny pushforward and integral product-of-curves projectors. Compare with the known star at three. |
+| Is there a criterion without a local slot decomposition? | Study a glued lattice with no such decomposition. Its rational elliptic isogeny type alone gives no integral answer. |
+| What descends to the original number field? | Determine Galois actions on generating divisors and obstruction to descent of their integral combinations. |
+| Is the result ready for circulation? | Seek a fresh independent proof review of the three-leaf criterion, CM variant and cubic transfer, and a wider predecessor search. |

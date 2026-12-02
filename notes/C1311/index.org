@@ -1,0 +1,135 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1311
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Use the geometric Néron–Severi calculation on C1310 to investigate integral Hodge saturation, algebraic Brauer classes, Chow cycles and arithmetic specialization. Begin in codimension two.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:ID: org:01a235ab-46f1-74b5-9536-5cf642b82474
+:ADDED: [2026-12-02 Wed 00:32]
+:CARD_PRIORITY: A
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-02 Wed 00:55]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- CARD_PRIORITY (none) → A [2026-12-02 Wed 00:58]
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+#+title: C1311 — Test integral Hodge classes, motives and rational lines using the saturated Fano lattice
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a235ab-46f1-74b5-9536-5cf5955f261f
+:ADDED: [2026-12-02 Wed 00:32]
+:END:
+
+Use the [[file:../C1310/report--fano-configuration-and-moving-class.org::#lattice][index-six calculation]], its [[file:../C1310/report--fano-configuration-and-moving-class.org::#discriminant][Smith factors and Galois module]],
+and the [[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/03-divisor-products.tex][six-axis divisor-product theorem]]. The Fano surface \(S\) and its
+five-dimensional intermediate Jacobian \(J\) have different integral
+divisor lattices. Use the descended Riemann forms for products on \(J\).
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a235ab-46f0-7766-aaf8-c5efa487611c
+:ADDED: [2026-12-02 Wed 00:32]
+:END:
+
+The [[file:report--integral-hodge-matchings.org][higher-codimension calculation]] has priority. Its degree-four Smith quotient
+on the non-CM fivefold is zero. The proof extends to every power and
+identifies the exact tree criterion for locally split non-CM slots. Each
+arithmetic or motivic application below has its own mathematical test.
+Record the base field and distinguish geometric from rational divisor
+classes. Keep evidence here and link it back to C1310.
+
+* DONE Determine the integral codimension-two Hodge defect
+:PROPERTIES:
+:ID: org:01a235ab-46f0-7766-aaf8-c5eec1b1ceb6
+:ADDED: [2026-12-02 Wed 00:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-02 Wed 01:05] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+The [[file:report--integral-hodge-matchings.org::#certificate][direct Smith calculation]] gives fifty unit factors. The [[file:report--integral-hodge-matchings.org::#tree][three-leaf proof]]
+settles all degrees and powers; the [[file:report--integral-hodge-matchings.org::#cubic-powers][universal correspondence]] transfers
+the result to the cubics.
+
+* TODO Construct the missing class on the binary quartet at two
+:PROPERTIES:
+:ID: org:01a235c9-1214-70f6-acae-f28784336c37
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+The [[file:report--integral-hodge-matchings.org::#four-branches][four-leaf example]] has a cyclic order-two quotient by divisor products.
+The report identifies a generator as \(16U+32V\) in rational bracket
+coordinates. Construct an algebraic representative, testing pushforwards
+from isogenous fourfolds.
+Compare with the known representative for the star at three.
+
+* TODO Independently review the higher-codimension theorems
+:PROPERTIES:
+:ID: org:01a235c9-1214-70f6-acae-f2866246215e
+:ADDED: [2026-12-02 Wed 01:04]
+:END:
+
+Review the local three-leaf proof, the mixed-conductor CM argument and
+the integral cubic correspondence. Complete a predecessor search beyond
+the two matching preprints before manuscript circulation.
+
+* TODO Lift the cubic-character divisor class to a Brauer class
+:PROPERTIES:
+:ID: org:01a235c0-6a8d-71d0-a0e2-0cee75801577
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Construct a twist with cyclic cubic splitting field and five length-three
+curve orbits. For a sum \(D\) of one representative per orbit, \(D-2C\)
+has norm zero in the geometric Néron–Severi group and gives an order-three
+character. Check descent of divisor representatives, including the
+incidence class when no rational line is known. Compute the obstruction
+in \(\operatorname{Pic}^0\) and seek a function with the required principal
+norm divisor. With an unramified nonconstant class, test local solubility
+of the surface of lines at every place and evaluate the Brauer–Manin sum.
+
+* TODO Determine the integral obstruction to the algebraic motive projector
+:PROPERTIES:
+:ID: org:01a235c0-6a8d-71d0-a0e2-0cedd3c41353
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Use the inverse intersection form to construct the rational projector.
+Test that its denominator on full integral cohomology is the discriminant
+exponent 24 using primitivity and unimodularity. Compare with the rational
+middle-motive Albanese isomorphism; seek integral Chow projectors away from
+six and identify the extensions at two and three.
+
+* TODO Test divisor intersections in the Albanese kernel
+:PROPERTIES:
+:ID: org:01a235c0-6a8d-71d0-a0e2-0cec6ce00da1
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+Compute the Albanese images of the actual rational zero-cycles
+\(D_iD_j-(D_i\cdot D_j)K_S^2/45\) and the representations in their span.
+For the part remaining in the Albanese kernel, seek an explicit rational
+equivalence or a specialization or invariant detecting nonvanishing.
+
+* TODO Determine the specialized divisor and Brauer lattices
+:PROPERTIES:
+:ID: org:01a235c0-6a8d-71d0-a0e2-0ceb6a38a79b
+:ADDED: [2026-12-02 Wed 00:55]
+:END:
+
+At good elliptic-power reductions check geometric Picard ranks 25 in the
+ordinary case and 45 in the supersingular case using the appropriate
+Hermitian endomorphism orders. Compute an example of each lattice and
+its discriminant. Specify the finite field, Frobenius invariants, torsion
+and normalization before applying Artin–Tate to a Brauer-group order.

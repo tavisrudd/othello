@@ -71,8 +71,9 @@ no Sylow-five subgroup (its normalizer in \(S_5\) is the affine group on
 five points, which has no single transposition). It exchanges three pairs
 on the six, so the sign characters agree. Both can be trivial. The signed
 conference matrix requires a marking, and the intersection table alone is
-constant along the pencil. A further question is whether the two systems
-of quotient maps also transport a varying period or projected cycle class.
+constant along the pencil. With a coherent marking, five elliptic quotient
+maps recover half of the projected root class. Computing its inhomogeneous
+period remains open. [[file:../C1310/report--fano-configuration-and-moving-class.org::#moving][Cycle transport and its index]]
 
 * The residual moment carries a sparse Galois obstruction
 :PROPERTIES:
