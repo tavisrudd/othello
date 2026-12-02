@@ -485,16 +485,11 @@ that the two constructions of \(F_{00}/e\) give the same principal part.
 
 Multiplication by the dyadic monomials before pivot correction gives
 the marked values of the functions on \(Y\). The twelve interpolants
-above still split that evaluation. To reach the space used in the
-Miller chains, one must now impose vanishing at the two reduced fibres
-of \(t=1,-1\) and the 69 lifted jets at \(O\). Those 2,349 conditions
-select \(H^0(H')\), of dimension 2,211, after division by \(t^2-1\).
-The two reduced fibres can now be tested by four first- and
-second-order divisibilities by the same abscissa. Their target
-dimensions are 576, 576, 576 and 552. The corresponding numerical
-kernel and the 69 anchor jets remain to be computed. The two target
-residues also require the supersingular-node evaluations and Miller
-chains.
+above split the evaluation on \(L(3F)\). Vanishing on the two
+reduced fibres \(t=1,-1\) contributes 2,280 further conditions,
+with target dimensions 576, 576, 576 and 552. The last 69 conditions
+are at the rational cusp \(O\). The resulting reference basis is
+constructed below.
 
 From the private =analysis/miller-grid= directory, run
 =sage -python three_fibre_basis.py --binary "$worker" --check= using
@@ -503,6 +498,66 @@ interpolation check above covers the first twelve marked functions.
 The identification of the numerical kernel with \(L(3F)\) uses the
 geometric branch calculation and Riemann–Roch.
 [[file:../../../ergodis-private/analysis/miller-grid/three_fibre_basis.json][Dimensions and pivots]] · [[file:../../../ergodis-private/analysis/miller-grid/three_fibre_basis.recipe.zlib][Basis recipe and values]] · [[file:../../../ergodis-private/analysis/miller-grid/HECKE-SHA256SUMS][Checksums]]
+
+* The marked reference basis for the two Miller chains
+:PROPERTIES:
+:CUSTOM_ID: reference-basis
+:ID: org:01a23461-2a6e-76b4-b605-fa27428f93a4
+:ADDED: [2026-12-01 Tue 18:31]
+:END:
+
+On the untwisted curve over \(\mathbb F_{349}\), the calculation
+constructs all 2,211 basis functions of \(L(H')\) and evaluates them
+at the CM points \(P_7,P_6\) and their deck transforms. The evaluation
+map onto the four sextic residue fields has a rank-24 minor with
+determinant 158 modulo 349. Thus 24 explicit
+interpolants prescribe arbitrary values at all four markings, and
+the subspace vanishing there has dimension 2,187.
+
+| Coefficients | Input | After elliptic and reduced-fibre conditions | After 69 jets |
+|--------------+-------+---------------------------------------------+---------------|
+| \(1,u\) | 1,152 | 576 | 559 |
+| \(t,ut\) | 1,704 | 576 | 558 |
+| \(y,ty,uy,uty\) | 3,408 | 1,128 | 1,094 |
+| Total | 6,264 | 2,280 | 2,211 |
+
+The tests in the [[file:report--modular-miller-sections.org][branch and cusp calculation]] split into these three independent
+systems. Each uses one common numerator and its signed quotient
+modulo \(e\) or \(e^2\) for each branch equation. The replay cancels
+all conditions on every basis row and checks its two marked values
+against evaluation through the earlier 4,560-function basis.
+At the lifted cusp the eight monomials occupy distinct orders modulo
+eight. Extending the 63 inputs at just one width-94 cusp from
+exponent 41 through 49 recovers all 69 coefficients of \(g/t^3\).
+The anchor minor has determinant 328 modulo 349. The three blocks
+lose 17, 18 and 34 dimensions. Dividing surviving
+functions by \(t^2-1\) gives the marked reference basis, including
+the constant function. The deck involution fixes the first 1,117
+basis functions and negates the last 1,094.
+
+The full replay constructs the kernel from signed numerators. The
+independent checker uses the earlier cusp chart to verify the local
+parameter and integer arithmetic to check the 69 jet positions, the
+anchor minor and all 24 interpolation identities. The specific Hecke functions
+still require evaluations on their supersingular divisors and divisor
+arithmetic. None of the interpolants supplies those divisor conditions.
+[[file:fricke_seed_reference_basis_checks.json][Integer minors and interpolants]] · [[file:fricke_seed_reference_basis_checks.sha256][Checksums]] · [[file:../../../ergodis-private/analysis/miller-grid/miller_reference_basis.recipe.zlib][Basis recipe and marked values]]
+
+A first support test is specified in the [[file:fricke_seed_toric_miller_short_divisor.json][short-divisor certificate]].
+Its positive sheet at midpoint 0, dyadic block 0 and line pair
+\((0,1)\) (pair index 0) has coefficients \((-22553920,15362016)\).
+Its midpoint \(j=72\sqrt2\) and its conjugate are distinct. This
+quadratic place tests both divisors. For the ordinary interpolation grid,
+[[file:report--bounded-miller-at-349.org][one through four complete fibre pairs]] suffice in degrees one through four.
+
+From the private =analysis/miller-grid= directory, with the worker
+defined in the [[file:../../../ergodis-private/analysis/miller-grid/hecke-orbits.md][native replay instructions]], run
+
+#+begin_src sh
+sage -python anchor_cusp.py --check
+sage -python miller_reference_basis.py --binary "$worker" --check
+python3 ../../../othello/notes/C1308/fricke_seed_reference_basis_checks.py --from-recipe miller_reference_basis.recipe.zlib --check
+#+end_src
 
 * Mystery ledger
 :PROPERTIES:
@@ -526,11 +581,17 @@ geometric branch calculation and Riemann–Roch.
   \(y,uy\) control the two odd parts. Divisibility by the midpoint
   abscissa tests all three on the available jets. The 4,560 basis
   functions surviving these constraints now have both marked values.
+- *Why do eight extra coefficients suffice for 69 jets?* Ramification
+  of order eight splits the numerator tests into disjoint congruence
+  classes. The deepest numerator needs exponent 49. The 69-column
+  minor verifies independence on the reduced-fibre kernel.
+- *Which marking constraints survive the anchor?* Both deck signs
+  still surject onto the pair of sextic fields. The joint map on
+  all four markings is therefore surjective.
 - *What does the test at 349 establish?* The control function has
   order-seven symbol at the actual marked edge. The two functions
-  with the prescribed Hecke divisors still require the two reduced
-  fibre restrictions, the lifted anchor, node evaluations and the
-  Miller chains. Their symbols, the separate localization at seven and the
+  with the prescribed Hecke divisors still require evaluations at the nodes in their support and the
+  two Miller chains. Their symbols, the separate localization at seven and the
   conductor-20 marked lift remain open. The [[file:report--fixed-tate-witness.org][two-place criterion]]
   identifies which witnesses certify which ideal. The bound on the
   reflected ray space and the conjectural symmetric-fifth rank four

@@ -23,10 +23,12 @@ DIMENSIONS = {
 
 
 def invert(rows):
-    aug = [v[:] + [int(i == j) for j in range(N)] for i, v in enumerate(rows)]
+    size = len(rows)
+    assert size and all(len(r) == size for r in rows)
+    aug = [v[:] + [int(i == j) for j in range(size)] for i, v in enumerate(rows)]
     det = 1
-    for j in range(N):
-        pivot = next(i for i in range(j, N) if aug[i][j] % P)
+    for j in range(size):
+        pivot = next(i for i in range(j, size) if aug[i][j] % P)
         if pivot != j:
             aug[j], aug[pivot] = aug[pivot], aug[j]
             det = -det
@@ -39,7 +41,7 @@ def invert(rows):
                 aug[i] = [
                     (c - factor * d) % P for c, d in zip(row, aug[j], strict=True)
                 ]
-    return det, [r[N:] for r in aug]
+    return det, [r[size:] for r in aug]
 
 
 def extract(directory):

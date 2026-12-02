@@ -11,13 +11,12 @@ The genus-2,209 curve has an explicit rational, deck-invariant reference
 divisor of the degree required by the [[file:report--bounded-miller-at-349.org][bounded Miller chains]]. Its
 2,211-dimensional section space is the space of weight-two forms on
 the actual descended curve vanishing to order 69 at one rational cusp.
-The even and odd dimensions are 1,117 and 1,094. Giving this one basis
-in evaluation coordinates would generate all four ambient spaces used
-by divisor arithmetic. The two marked residues at 349 are still open. The classical reduction
-below shows that 612 evaluable weight-two forms on a genus-517 curve
-would supply this calculation. The single-fibre test gives 31 such forms. Four require both marked
-47-lines. Their [[file:report--mixed-hecke-orbit.org][Hecke translates and products]] now supply every required
-higher weight directly. Just 63 inputs with Hecke indices through 17 suffice for all eight target spaces. All eight bases now have marked-point values. Their elliptic kernel is explicit. The lifted anchor and node values remain to be computed.
+The even and odd dimensions are 1,117 and 1,094. Products of these sections generate all four ambient spaces used by
+divisor arithmetic. On the genus-517 coefficient curve, four mixed
+forms and the endpoint forms yield 63 inputs with Hecke indices through
+17. These suffice for all eight coefficient spaces. The
+[[file:report--mixed-hecke-orbit.org::#reference-basis][reference basis and its four marked evaluations]] are explicit. Evaluation on the
+supersingular support and the two Miller chains remain open.
 
 Write \(Y\) for the smooth untwisted descent over \(k=\mathbb F_{349}\),
 \(C\) for its reduced divisor of 72 cusps, \(F=t^*(\infty)\), and \(O\)
@@ -185,11 +184,9 @@ Miller chains.
 in the original trace family is resolved: at pole bound three its
 intersection is exhausted by the five original functions. The new
 modular model identifies which normalized functions are needed for
-the Miller calculation. A complete basis with evaluations or an
-equivalent means to impose the marked-point and node divisors is
-still missing. Formal expansions at a lower-level cusp certify
-independence and vanishing, whereas the two target residues require
-those further evaluations.
+the Miller calculation. The reference basis now separates both marked vertices and their deck
+transforms. The prescribed node divisors still require values on their
+support to construct the functions in the two target residues.
 
 The [[file:../../../ergodis-private/analysis/miller-grid/modular-sections.md][private arithmetic replay]] records the native kernels, witness
 minors and input hashes. The defining covers and marked cusp are in
@@ -485,22 +482,54 @@ the odd square uses \(S_4^-(12,30)/e S_3^-(12,30)\), of dimension
 and has dimension \(1140-564\). The sum 2,280 equals the number
 of geometric points in the two reduced fibres. Riemann–Roch
 gives the same codimension because the remaining divisor has degree
-4,488 on a curve of genus 2,209. Constructing this numerical kernel
-and then imposing the 69 jets at the single cusp is the next computation.
+4,488 on a curve of genus 2,209. The numerical kernel has the predicted dimension 2,280.
 The [[file:../../../ergodis-private/analysis/miller-grid/classical-tower.json][local jet check]] compares the four tests against direct branch
 substitution. Together with regularity the ranks are seven at an
 ordinary pair and five at a fixed point, giving the additional
 codimension \(552(7-3)+24(5-2)=2280\).
 
-Finally, multiplying a section of \\(H'\\) by \\(t^2-1\\) gives an
-element of \\(L(3F)\\) vanishing at the two reduced fibres over
-\\(t=1,-1\\), with 69 further jets at \\(O\\) in its \\(3F\\) frame.
-Conversely these conditions suffice after division. Riemann–Roch
-gives full rank \\(1,152+1,128+69=2,349\\) since the resulting divisor
-has degree 4,419. The private replay checks the local equations,
-Fricke counts and both dimension drops. The elliptic kernel now has an explicit basis and marked values.
-The remaining inputs include the reduced-fibre and anchor matrices
-and the evaluations on the node divisors.
+Multiplication by \(t^2-1\) identifies \(L(H')\) with the sections
+of \(L(3F)\) vanishing on both reduced fibres and to order 69 in
+the \(t^3\) frame at \(O\). There is a shortcut for the last test.
+In the ordered width-94 chart write \(q\) for the base parameter.
+Its valuation at the lift is eight. The pole orders of \(u,t,y\)
+are 188, 94 and 141. If a signed numerator has order \(m\) downstairs
+and its denominator has order \(d\), its contribution to the order of
+\(g/t^3\) is
+\[
+ 282-47h+8(m-d),\qquad h=4i+2j+3k
+\]
+for the monomial \(u^it^jy^k\). Here \(d=47\) if the denominator
+contains \(s\), and zero otherwise. The eight values of \(h\) are
+distinct modulo eight. Consequently the least order among nonzero
+terms occurs only once. At any prescribed depth one can test the
+eight numerator orders separately.
+
+For the actual Taylor coefficients take \(a=[q^{47}]s=-16\) and
+\(z=t/y\). The relations \(u=1-2t^2,\ y^2=u(t-1),\ x=u^2\)
+give \(xz^8=1/4+O(z^2)\). Since \(xq^{47}=1/(4a)+O(q^{47})\),
+\(w=q^6/z\) is a uniformizer and \(q/(aw^8)\) has constant term one.
+Its unique eighth root with constant one gives a parameter
+\(r=w(q/(aw^8))^{1/8}\). Then \(q=ar^8\) and
+\(z=a^6r^{47}(1+O(r^{94}))\). In this parameter the leading terms
+of \(t,u,y\) are \(-1/(2z^2),-1/(2z^4),-1/(2z^3)\) respectively,
+with relative error starting in order 94 or higher. The units of
+\(s/q^{47},xs,e\) are \(a,1/4,1/12\) to the precision used. Thus
+through order 68 every Taylor coefficient comes from one numerator
+coefficient times a known scalar. Only the chosen rational cusp needs
+eight extra coefficients of each of the 63 inputs.
+
+The earlier [[file:fricke_seed_toric_section_cusp.json][independent cusp chart]] gives a sign check. Its parameter
+is \(W=R^3/z\), with \(j(R)\) the other neighbour. Equality of
+the source Tate periods gives \(R=q^2\) since the prime field has
+no nontrivial 47th roots of unity. The leading unit of \(R/W^{16}\)
+is 256. The identity for \(xq^{47}\) selects \(-16\) for the unit
+of \(q/W^8\). The leading units of \(tW^{94},yW^{141}\) are 193
+and 141. Their ratio is 88, equal to \(a^6\). Both coordinate units
+have no correction in orders 1 through 93. Thus this independently
+constructed parameter agrees with the normalized parameter to all
+orders used in the trim.
+[[file:report--mixed-hecke-orbit.org::#reference-basis][Dimensions, marked interpolants and replay]]
 
 * Weight-two evaluations on one fibre
 :PROPERTIES:

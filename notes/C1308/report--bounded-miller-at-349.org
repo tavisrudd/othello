@@ -219,6 +219,19 @@ of fixed sign under the deck involution, one value per exchanged
 pair of orbits suffices, giving 1,880 values. This applies to the
 even section \(U\), the odd section \(V\) and their odd product.
 
+For the [[file:report--mixed-hecke-orbit.org::#reference-basis][marked reference space]], the split grid has a smaller sufficient
+subset. For each \(1\le m\le4\), any \(m\) complete conjugate pairs
+of fibres distinguish all sections of \(mH'\). Their evaluation
+divisor has degree \(4512m>4419m=\deg(mH')\), so a section in the
+kernel must vanish identically. This number of pairs is minimal
+among subsets made of complete conjugate pairs. With \(m-1\) pairs
+the target dimension is only \(4512(m-1)<4419m-2208=h^0(mH')\).
+Thus one can use nested grids of one, two, three and four pairs for
+the four degrees. Even in degree four this uses eight of the ten
+fibres, or 1,504 sextic values per section of fixed deck sign. The
+fifth pair is available for an independent interpolation check. The
+supersingular support is a separate evaluation set.
+
 The first four power sums of the kernel abscissas yield 67 explicit
 trace monomials, symmetrized or antisymmetrized and divided by known
 base factors. Their span subject to the displayed pole bounds has
@@ -255,8 +268,8 @@ geometric connectedness; the upper bound uses \(H^1(2F)=0\).
 A basis of this module adapted to the pole filtration therefore
 needs generators only through \(3F\). Such a basis, its multiplication
 table and its evaluations at the marked points and divisor support
-would enable the outstanding additions. The later [[file:report--mixed-hecke-orbit.org::#three-fibre-basis][three-fibre basis]]
-gives the full space with marked evaluations. The node evaluations
+would enable the outstanding additions. The later [[file:report--mixed-hecke-orbit.org::#reference-basis][reference basis]] gives the section space for the divisor \(H'\)
+with evaluations at all four chain markings. The node evaluations
 and the two target chains remain open.
 
 *Mystery ledger.* The one dependence among the 67 trace sections is
@@ -265,9 +278,8 @@ cusp calculation gives an exact five-dimensional intersection of
 the trace span with \(H^0(3F)\), of dimension 4,560. Translated
 traces increase that particular subspace to eight. The later
 [[file:report--mixed-hecke-orbit.org][63-generator construction]] supplies the eight coefficient spaces
-on the genus-517 curve. After elliptic regularity their basis has
-4,560 functions. The next restrictions select the reference space
-of dimension 2,211.
+on the genus-517 curve. Elliptic regularity leaves 4,560 functions. The reduced fibres and
+anchor jets cut out an explicit basis of 2,211 reference sections.
 
 Run from this directory with SageMath 10.9. The first command
 regenerates the authenticated coefficient array if needed.

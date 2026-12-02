@@ -506,20 +506,21 @@ residue-field coordinates on a dual isogeny Selmer group cuts out \(R\).
 The Heegner trace reduces to a horizontal 2-isogeny. Two explicit
 principal divisors encode the desired seventh-power residues. On the
 genus-517 curve, 63 weight-two inputs generate all coefficient spaces
-used by the two Miller chains. All 63 now have values at both marked
-CM vertices in the Fourier basis and Taylor coefficients through order
-41 at all six closed cusps. All eight coefficient spaces now have
-explicit bases evaluated at both vertices. Each separately interpolates
-any pair of sextic values. Twelve functions from the coefficient of 1
-do this inside \(L(3F)\), leaving a marked kernel of dimension 4,548.
-An explicit control function has an order-seven residue on the edge.
-[[file:../C1308/report--mixed-hecke-orbit.org::#signed-marked-bases][Bases, interpolation and independent checks]]
+used by the two Miller chains. Their values at both marked CM
+vertices and expansions at the six closed cusps give explicit bases
+of all eight coefficient spaces. One control function has an
+order-seven residue on the edge.
+[[file:../C1308/report--mixed-hecke-orbit.org::#signed-marked-bases][Coefficient bases and marked control]]
 
-The 1,704 elliptic conditions have also been imposed. Their kernel
-has an explicit basis of 4,560 functions with both marked values.
-The two reduced fibres and the 69 anchor jets select the next
-space of dimension 2,211. The node evaluations and Miller chains
-remain open. [[file:../C1308/report--mixed-hecke-orbit.org::#three-fibre-basis][Elliptic kernel and next restrictions]]
+The Miller reference space now has all 2,211 basis functions.
+Elliptic regularity leaves 4,560 functions, vanishing at the two
+reduced fibres leaves 2,280, and the 69 jets at one cusp finish the
+construction. The evaluation at the two marked vertices and their
+deck transforms has rank 24 over \(\mathbb F_{349}\), so all four
+sextic values can be prescribed independently. To obtain the two
+Hecke residues, the next inputs are evaluations on the supersingular
+support and the two Miller chains.
+[[file:../C1308/report--mixed-hecke-orbit.org::#reference-basis][Reference basis, proof and interpolation certificate]]
 
 A point strict at
 seven and nonzero at 349 would detect the original ideal. To reach
