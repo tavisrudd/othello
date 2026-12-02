@@ -20,10 +20,9 @@
 :ADDED: [2026-11-29 Sun 16:31]
 :END:
 
-Tavis wants Gong and Xu to benefit from the overlap between the two papers.
-The first email offers an application of their secant-line argument. The
-second follows up with two recipients of Tavis's August 25 email about a
-citation in their October paper. Both drafts are ready for Tavis to review.
+Tavis contacted Ting Gong and Shitan Xu about the first-stabilization
+theorem. They agreed to cite his paper. The separate draft to Katzarkov
+and Kontsevich concerns the attribution in their October paper.
 
 * Scope and gate
 :PROPERTIES:
@@ -41,7 +40,9 @@ question or citation change arising from the exchange has a disposition.
 :ADDED: [2026-11-29 Sun 16:31]
 :END:
 
-Suggested recipients are Ting Gong and Shitan Xu, with the subject
+The draft below offers an application of Gong and Xu's secant-line
+argument. Whether Tavis shared this application in the exchange is open.
+The proposed subject was
 “Symmetric powers of the two Tschinkel–Zhang cubics.”
 
 #+begin_quote
@@ -105,6 +106,9 @@ Tavis
 :ID: org:01a229a6-c65e-74d5-b06c-c144107fd84b
 :ADDED: [2026-11-29 Sun 16:32]
 :END:
+
+On December 1, 2026, Tavis reported Gong and Xu's agreement to cite
+his paper. Link the citation here when their revision appears.
 
 Record the send date or decision to set aside each draft. If a reply raises
 a mathematical question, record the question and its resolution. If a
