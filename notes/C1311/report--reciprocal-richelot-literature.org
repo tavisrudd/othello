@@ -24,6 +24,8 @@ two five-kernel sets and their division fields on 176c2, over
 rational axis matchings. The bounded searches below found no source
 establishing that combination. This is an internal audit result.
 The scope does not support a published priority claim.
+The [[file:report--self-gluing-division-tower.org][follow-up on the classical matches]] uses the self-gluing to compute
+the projective division fields at every power of two.
 
 | Claim in play | Attribution and consequence |
 |---------------+----------------------------|

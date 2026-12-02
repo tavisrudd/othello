@@ -1,0 +1,231 @@
+#+title: Ascher's degree-one del Pezzo surfaces and the quartic stabilization theorem
+#+date: 2026-12-02
+
+A marked degree-one del Pezzo surface can carry the sharpness paper's
+quartic surface in its Picard lattice. The marking consists of three
+disjoint exceptional curves. Forgetting their simultaneous choice of
+sign can change stable rationality over the ground field while
+preserving the entire genus-four branch curve, its Jacobian and its
+tritangents. There is also a restriction on the twelve-point
+comparison with Bring's curve: an icosahedral action on the base
+forces a K3 elliptic pencil with twelve cusps in the K3 case and
+excludes a rational elliptic surface with that base action.
+
+Screened all 26 titles in the [[https://arxiv.org/search/?searchtype=author&query=Ascher%2C+K&abstracts=show&size=50&order=][supplied Ascher author search]] on
+2 December 2026. Selected papers on del Pezzo surfaces, their elliptic
+or double-cover models, plane quartic cycles, and arithmetic of ruling
+covers. Five additional Ascher papers and two primary predecessors
+were read in part for this note, none cover to cover. The companion
+[[file:report--devleming-and-bring.org][DeVleming review]] covers the joint papers pertinent to the comparison.
+The source register below records what was inspected. This is a
+research comparison. Priority of the combined formulation is open.
+
+* A degree-one corollary over the actual ground field
+:PROPERTIES:
+:ID: org:01a2382e-8017-742c-97c1-5db93dbd17b3
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Let \(k\) have characteristic zero. Let \(S_1/k\) be a smooth
+degree-one del Pezzo surface with a Galois-stable unordered triple
+\(\mathcal E=\{E_1,E_2,E_3\}\) of pairwise disjoint exceptional curves.
+If its geometric Picard lattice is stably permutation, then
+\[
+                         S_1\times\mathbf P^2\quad\text{is }k\text{-rational}.
+\]
+The three curves need not be individually defined over \(k\).
+Contract them together. The geometric contraction is unique and
+descends; equivalently the contraction face is Galois invariant.
+Its image \(S_4\) is a smooth quartic del Pezzo surface over \(k\).
+The unique base point of the anticanonical pencil on \(S_1\) gives
+a \(k\)-point on \(S_4\). The blowup formula is equivariant:
+\[
+ \operatorname{Pic}\bar S_1 =
+ f^*\operatorname{Pic}\bar S_4\oplus\mathbf Z[\mathcal E].
+\]
+Thus stable permutation for either Picard lattice is equivalent to
+stable permutation for the other. The [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex::thm:two-variable][quartic theorem of the sharpness paper]]
+applies to \(S_4\), and \(f\) is birational over \(k\).
+This is an upper bound for the surface. The sharp lower bound for
+the cubic total space still comes from the first-stabilization theorem.
+
+Conversely, a stably rational quartic del Pezzo over \(k\) has
+Zariski-dense \(k\)-points by dominance from a rational variety.
+Choose three general \(k\)-points so their blowup is del Pezzo.
+This gives degree-one models of the quartic examples, including over
+the function field of a cubic fibration. It gives a model over the
+generic point; producing a regular model over the whole base is a
+separate problem.
+
+* The exact sign lost by the branch curve
+:PROPERTIES:
+:ID: org:01a2382e-8017-742c-97c1-5db836ae94c3
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+For a smooth degree-one surface let \(K\) denote its canonical class.
+The roots \(r_i=E_i+K\) have square \(-2\) and mutual pairing \(-1\).
+Their Gram lattice is \(A_3(-1)\) (use the three differences from a
+fixed fourth coordinate in the standard \(A_3\) model). In
+\(K^\perp=E_8(-1)\) the orthogonal complement is exactly
+\(f^*K_{S_4}^{\perp}=D_5(-1)\). Orthogonality to the roots there
+is equivalent to orthogonality to the three exceptional divisors,
+which is precisely the pullback condition. Both determinants are
+four. Their orthogonal sum therefore has index four in \(E_8(-1)\).
+This identifies the quartic root data directly inside the degree-one
+model. The sharpness paper's rank-three Cox subtorus requires its
+own Galois and character-lattice hypotheses. The \(A_3\) here
+records the contraction.
+
+The bi-anticanonical map is the double cover of a quadric cone in
+Ascher–Bejleri, Proposition 2.2. Its Bertini involution sends \(E_i\)
+to \(E_i'=-2K-E_i\). The pair gives a single tritangent plane to
+the genus-four branch curve. For a tritangent triple that admits
+disjoint lifts, there are exactly two disjoint lift triples. Indeed
+\(E_i\cdot E_j'=2\) for \(i\ne j\), while changing all three lifts
+preserves disjointness. A Galois-stable unordered triple downstairs
+therefore supplies a degree-at-most-two character acting on the two
+choices upstairs. Its vanishing is equivalent to descent of that
+triple's quartic contraction. Twisting by this character and the
+Bertini involution makes the choices individually rational as sets.
+One must test the Picard hypothesis on the resulting surface.
+
+This distinction is visible even for split examples. Blow up eight
+rational points in general position over \(\mathbf Q\). The resulting
+\(S_1\) is rational. Its twist by the Bertini involution for any
+nontrivial quadratic character has the same branch curve over
+\(\mathbf Q\). All 120 tritangent planes and the entire branch
+two-torsion marking agree. But \(K^2=1\) gives the integral splitting
+\(\operatorname{Pic}\bar S_1=\mathbf ZK\oplus E_8(-1)\), and the twist
+acts by \(-1\) on the second summand. Thus
+\[
+       H^1(C_2,\operatorname{Pic}\bar S_1^{\,\mathrm{tw}})
+          \simeq(\mathbf Z/2)^8 .
+\]
+This obstructs stable rationality over \(\mathbf Q\). The same
+argument applies after extension to a finite Picard splitting field
+of a nonsplit starting surface, provided the chosen quadratic
+extension stays nontrivial over it. Stable rationality over the
+original field would persist after that base change. In particular
+the degree-one models obtained from the sharpness quartics have
+Bertini twists with identical branch data for which *no*
+stabilization is rational over the ground field, whenever such a
+quadratic extension is available. Both twists have a rational
+anticanonical base point.
+
+There is a uniform choice in the sharpness paper itself. For its
+arithmetic pencil \(B=t y^3\), work over \(F=\mathbf Q(a)\), \(a=x/y\),
+with integral \(t\) in the paper's squarefree family. Use the twist
+by \(\sqrt a\). In the paper's equation for the pencil of quadrics,
+the fibre at \(a=0\) has determinant proportional to
+\[
+                   (T^2-3)(T^3-\tfrac94 T-t).
+\]
+The cubic discriminant is \(27(27-16t^2)/16\), and the product of
+the cubic values at \(\pm\sqrt3\) is \(t^2-27/16\). Both are nonzero
+for integral \(t\). The five simple roots give a smooth quartic
+fibre. Its sixteen exceptional lines form a finite étale scheme
+near \(a=0\) (their normal bundles are \(\mathcal O(-1)\)); they
+generate the geometric Picard group, so the Picard splitting field
+is unramified there. Three rational blowup centres add three trivial
+Picard generators. The extension \(F(\sqrt a)/F\) is ramified there
+and remains nontrivial over that Picard splitting field. This proves
+for every such \(t\), over the *same* \(F\), the upper bound on the
+original model and the obstruction for its explicit quadratic twist.
+Stable irrationality here concerns the twisted generic surface over
+\(F\). A conclusion for the total threefold over \(\mathbf Q\)
+would require a separate argument.
+
+The ingredients have precise precedents. Zarhin, Theorem 2.10 and
+its Galois formulation in §2, identifies \(E_8/2\) with the
+branch curve's \(J[2]\) by restriction, compatibly with pairings.
+Bogomolov–Prokhorov, Theorem 1.1, computes this geometric
+involution cohomology as \((\mathbf Z/2)^{2g}\) for a fixed curve
+of genus \(g\); Bertini has \(g=4\). The additional use here is to
+locate exactly where contraction and the quartic upper bound depend
+on data lost on passing to the branch curve. Bring's canonical
+quadric is smooth. The degree-one branch curve has a quadric cone;
+the [[file:../2026-07-19-c390-clebsch-bring-e8-lagrangian-upgrades.md][C390 comparison]] already records this distinction.
+
+* Twelve points distinguish the two elliptic surface constructions
+:PROPERTIES:
+:ID: org:01a2382e-8017-742c-97c1-5db7990cd5d3
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Ascher–Bejleri compare degree-one del Pezzo surfaces with rational
+elliptic surfaces by blowing up the anticanonical base point. Their
+Theorem 1.3 resolves the map given by the binary degree-twelve
+discriminant \(4A^3+27B^2\). On the [[file:report--devleming-and-bring.org][Bring K3]], C390's twelve
+points carry different local information.
+
+Over \(\mathbf C\), consider a relatively minimal Jacobian elliptic
+surface over \(\mathbf P^1\) whose fibration admits a group action
+inducing the icosahedral \(A_5\)-action on the base. The function \(j\)
+is invariant, hence is constant or has degree at least 60. A minimal
+Weierstrass discriminant has degree \(12\chi(\mathcal O)\), which
+bounds the degree of \(j\). Both a rational elliptic surface and an
+elliptic K3 therefore have constant finite \(j\). Singular fibres
+are additive and each contributes at least two to the Euler number.
+Every orbit on the base has at least twelve points.
+
+For a rational elliptic surface this would require Euler number at
+least 24 instead of 12. For a K3 it forces exactly twelve fibres,
+each of type II, and \(j=0\). This explains the cusp configuration
+of both Bring pencils from symmetry alone. It also reconstructs
+their relative Jacobians over \(\mathbf C\): in homogeneous
+Weierstrass coordinates they have equation \(y^2=x^3+b_{12}(s,t)\),
+where \(b_{12}\) has simple zeros at precisely the twelve C390
+branch points. It is unique up to a constant absorbed by a sixth
+root. Over a smaller field this constant can retain a sextic twist,
+and recovering the genus-one torsor is another problem.
+The shared twelve-point set does not itself exclude a rational
+elliptic surface after forgetting the lift of the \(A_5\) action.
+
+* Two further uses of Ascher's work
+:PROPERTIES:
+:ID: org:01a2382e-8017-742c-97c1-5db6b411c356
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+- Ascher–Dasaratha–Perry–Zhou use the relative scheme of lines on a
+  quadric surface bundle to recover its even Clifford class on the
+  discriminant cover. This suggests a specific comparison of the
+  two ruling covers from family 2.18. Over the splitting field of
+  the cubic algebra, put \(a_i=t^2-u_i\). Our diagonal quadric is
+  \(\langle1,-ha_1,-ha_2,-ha_3\rangle\). Over its discriminant
+  extension the even Clifford class is represented by the quaternion
+  \((ha_1,ha_2)\), using the products of the first basis vector with
+  the next two Clifford generators. This gives a target for a
+  residue or local evaluation on the actual 176c2 pair. The authors'
+  derived equivalence uses a fourfold with *two* quadric surface
+  projections onto planes and smooth discriminants. Our other
+  projection has conic fibres; their equivalence does not follow.
+- Ascher–Lee, Remark 5.14, locate a weighted partial desingularization
+  of the quotient of eight unordered points on a line in the plane
+  quartic wall crossing. This gives the [[file:report--chat-bridges-and-leads.org][eight-slot Hodge calculation]]
+  a geometric test on the ordered cover: compare a collision of four
+  points with the local jet filtration, then examine what survives
+  permutation descent. Their Theorems 1.2–1.3 use rational Chow and
+  cohomology of the moduli stack. Integral saturation on the elliptic
+  product, particularly at two, needs its own calculation.
+
+* Sources and read depths
+:PROPERTIES:
+:ID: org:01a2382e-8017-742c-97c1-5db5d67ebcc5
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Each link is a primary work and supplies the arXiv cache key. The
+first five are the additional Ascher papers read in part for this
+screen. The last two establish the classical antecedents.
+
+| Source | Version, read depth and passages | Cached PDF SHA-256 |
+|--------+----------------------------------+--------------------|
+| [[https://arxiv.org/abs/1802.00805][Ascher–Bejleri, degree-one del Pezzos via elliptic fibrations]] | v3, partial, introduction and Theorems 1.1–1.3 | 7ab22a3a13db603bb98bf0f42d3ba768c372096520faeac91e7fb87638c59190 |
+| [[https://arxiv.org/abs/1910.05198][Ascher–Bejleri, double covers and degree-one del Pezzos]] | v1, partial, Theorem 1.1 and Propositions 2.2 and 2.4 | fbacebe00bb89a525d78f391f122ab03a91b12c1483f60be7e7cf2b87a5d9bed |
+| [[https://arxiv.org/abs/1902.10686][Ascher–Bejleri, elliptic K3 compactifications]] | v5, partial, introduction and Theorem 1.1; the input has a section, hence the relative Jacobians are the immediate comparison | c4e29970ad762c2c93c8e37a64a5042f77a73b6ab1d368cfa8f345cbf8f1d3de |
+| [[https://arxiv.org/abs/1506.01374][Ascher–Dasaratha–Perry–Zhou, twisted K3s and rational points]] | v2, partial, Theorems 1.1–1.2, §§2–3 and Theorem 3.9 | cbde30d205a067a507ef4527a1d12c2517bafb5a48431d17cd5100dd262364a6 |
+| [[https://arxiv.org/abs/2605.20045][Ascher–Lee, Chow and cohomology of plane quartic moduli]] | v1, partial, Theorems 1.1–1.3 and Remark 5.14 | 96c55c6944ff66b349d87fb06683a20c1aa63a94ffe5ac27689a8715e3aa97a7 |
+| [[https://arxiv.org/abs/math/0605592][Zarhin, degree-one del Pezzo surfaces and Jacobians]] | partial, §2, especially Lemma 2.4, Theorem 2.10 and its Galois formulation | d8598e8247addb7075c40a7eb5fe1c88280dfe5cd0ae5eb46c187c18ad2cc62e |
+| [[https://arxiv.org/abs/1306.3045][Bogomolov–Prokhorov, stable conjugacy I]] | partial, introduction, Theorem 1.1 and Corollary 1.2 | 541c13bac04c3d1d30d1b1904116f4a41d7e1205aa632b7cb9817301b49a7e2d |

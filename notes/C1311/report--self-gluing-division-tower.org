@@ -1,0 +1,237 @@
+#+title: The elliptic division fields of the reciprocal genus-two kernel towers
+#+date: 2026-12-02
+
+The five Richelot kernels on either marked 176c2 partner are the first
+level of the same infinite tower. Over \(K=\mathbf Q(\zeta_5,\sqrt{-11})\)
+their level-\(2^n\) splitting field has degree \(12\cdot8^{n-1}\).
+Here the objects being split are subgroups of a genus-two Jacobian.
+The theorem compares their fields with projective elliptic division
+fields and gives the exact difference. The [[file:report--reciprocal-richelot.org][cubic calculation]]
+identifies the two surfaces to which it applies.
+
+* Which classical matches to build on
+:PROPERTIES:
+:ID: org:01a2382e-7fff-71dd-a5a9-942adc272a2c
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+The [[file:report--reciprocal-richelot-literature.org][predecessor audit]] records the consulted passages, read depths
+(one full, eleven partial), citation screens and coverage limits.
+Three adjacent questions arose from those sources.
+
+| Classical input | Adjacent question | Decision |
+|-----------------+-------------------+----------|
+| Howe–Leprévost–Poonen, Proposition 4 and the remark after Corollary 7, give the order-three self-gluing. Their example already exhibits the tetrahedral action by the audit's calculation. | What does gluing preserve about elliptic division fields above the first level? | Derive the pointwise stabilizer for all levels. Test it by exhaustive enumeration at levels two and four. |
+| Shaska–Völklein, Remarks 1–2, identify the equal-period component and study isogenies inside one split Jacobian. Djukanović, Corollary 2.5, also uses elliptic gluing. | What arithmetic do two different Jacobians share under an odd isogeny of their elliptic components? | Prove transport at every level and compute the entire sequence of degrees for the reciprocal partners. |
+| Ortega, Proposition 2.5, gives the integral Prym decomposition behind the square on the order-five side. | Does the decomposition also transport the Fano cycles? | Defer. The Prym homomorphisms alone supply no equality of the marked cycles in a Chow group. |
+
+The following are deductions from these inputs. Priority for the
+all-level statement has not been established. Serre's original
+open-image result is a separate background source, read in part
+(introduction, p. 259, statement (1)). It supplies the eventual
+growth corollary below. The exact degree calculation on 176c2 uses
+explicit inertia instead. [[https://doi.org/10.1007/BF01405076][Serre, Propriétés galoisiennes]],
+cache =10.1007/BF01405076=, SHA-256
+=93970ed93730194af8bed0f1f59d29cbed061d20f34f4bcffc079ad8aedf01d5=.
+
+* Elliptic lifts describe the transverse kernels
+:PROPERTIES:
+:ID: org:01a2382e-7fff-71dd-a5a9-9429d751d932
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Let \(E/k\) be an elliptic curve in characteristic zero with a
+Galois-equivariant order-three automorphism \(\nu\) of \(E[2]\).
+Form the principally polarized quotient \(B=E^2/\Gamma_\nu\).
+The self-adjoint matrix \(\theta=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)\)
+preserves the graph since \(\nu^2+\nu+1=0\). Self-adjointness descends
+from the product polarization, whose double is pulled back from \(B\).
+The order \(O=\mathbf Z_2[\theta]\) is unramified quadratic, and
+\(T_2B\) is a torsion-free, hence free, \(O\)-module of rank two.
+Write \(O_n=O/2^nO\).
+
+At level \(n\ge1\) consider the free rank-one direct summands of
+\(B[2^n]\) over \(O_n\). Each is maximal isotropic. For a primitive
+Tate-module lift \(t\), self-adjointness and alternation imply
+\(2\langle t,\theta t\rangle=0\) in the torsion-free target.
+Thus the entire summand is isotropic and has the required order.
+There are \(5\cdot4^{n-1}\) lines on this projective line over \(O_n\).
+This choice follows primitive kernels of type
+\((\mathbf Z/2^n)^2\); nonfree kernels at higher levels would give
+a different counting question.
+
+At level one the distinguished line \(L_\infty\) is the image of
+\(E[2]^2\). The \(4^n\) lines above the four other residue lines are
+in Galois-equivariant bijection with the matrices
+\[
+ N\in\operatorname{End}(E[2^{n+1}]),\qquad
+ N\bmod2=\nu,\qquad N^2+N-I=0 .
+\]
+The line is the image of the graph of \(N\). Indeed representatives
+of \(B[2^n]\) are pairs with \(2^nQ=\nu\,2^nP\), modulo \(\Gamma_\nu\).
+The map \((P,Q)\mapsto 2P\) is well defined into \(E[2^n]\). On a
+transverse line it is invertible as an additive map by reduction
+modulo two and Nakayama's lemma. The preimage of the line therefore
+projects injectively on its first coordinate and has the same order
+as \(E[2^{n+1}]\). It is a graph extending \(\nu\). Applying \(\theta\)
+gives exactly the polynomial above. Conversely such a graph modulo
+\(\Gamma_\nu\) is isomorphic additively to \(E[2^n]\) by \(2P\).
+Its reduction has the irreducible quadratic scalar action, so it
+generates a free \(O_n\)-line with primitive reduction. Multiplication
+by two on lines corresponds to reduction of \(N\). Galois acts on
+the matrices by conjugation.
+
+* The common stabilizer and the field lost at one step
+:PROPERTIES:
+:ID: org:01a2382e-7fff-71dd-a5a9-9428ef6d738c
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Let \(P_n(E)\) be the fixed field of the scalars on \(E[2^n]\)
+and \(F_n\) the splitting field of the genus-two kernels over \(k\).
+Three transverse lines with distinct reductions form a projective
+frame over the local ring \(O_n\). A projectivity fixing them is scalar.
+Consequently the transverse lines already determine \(F_n\).
+
+Put \(R=\mathbf Z/2^{n+1}\) and fix one graph \(N_0\). Its centralizer
+in \(\operatorname{End}_R(E[2^{n+1}])\) is \(C=R[N_0]\). Indeed a
+nonzero residue vector and its image under \(N_0\) lift to a cyclic
+basis. The common stabilizer, before intersection with the elliptic
+Galois image, consists exactly of
+\[
+       M\in C^\times,\qquad M\bmod2^n\text{ scalar over }\mathbf Z/2^n .
+\]
+To prove necessity, identify the module with \(C\) and let \(\sigma\)
+denote unramified conjugation. In the decomposition
+\(\operatorname{End}_R(C)=C\oplus C\sigma\), evaluation on \(1,N_0\)
+has unit determinant since \(N_0-\overline N_0\) is a unit.
+Conjugate \(N_0\) by \(1+2\sigma\), which reduces to the identity.
+The coefficient of \(\sigma\) in this other root is
+\(2(\overline N_0-N_0)/(1-4)\). A multiplier \(M\in C^\times\) commuting
+with both roots must satisfy \(M=\bar M\bmod2^n\), giving the scalar
+condition. Conversely every root is \(N_0+2D\), so the two stated
+conditions suffice for commutation.
+
+Modulo scalar units this stabilizer has order two. At the last
+binary digit the quotient is the additive group
+\(\mathbf F_4/\mathbf F_2\). Intersecting with the actual image gives
+\[
+ P_n(E)\subseteq F_n\subseteq P_{n+1}(E),\qquad
+ [P_{n+1}(E):F_n]\le2,\qquad
+ \bigcup_n F_n=\bigcup_n P_n(E).
+\]
+At \(n=1\) the determinant of \(I+2D\) is
+\(1+2\operatorname{Tr}_{4/2}D\bmod4\). Its nontrivial coset has
+trace one. The Weil pairing therefore gives \(P_2(E)=F_1\,k(i)\).
+If \(E\) is non-CM over a number field, open image includes all
+sufficiently deep congruence subgroups. The projective elliptic
+degree then grows by eight per level (four binary matrix entries
+modulo one scalar), and both successive stabilizer gaps are two.
+Thus \([F_{n+1}:F_n]=8\) for all sufficiently large \(n\).
+
+An elliptic isogeny of odd degree \(d\) carries \(\nu\) to one of the
+two order-three automorphisms on the target. If it is the inverse of
+the chosen automorphism, the signed swap \((P,Q)\mapsto(Q,-P)\)
+interchanges the graphs and takes \(\theta\) to \(-1-\theta\).
+Consequently the squared elliptic isogeny descends to an isogeny
+of degree \(d^2\) pulling the target polarization back to \(d\)
+times the source polarization. It identifies the two sets of lines
+at every level. A quadratic twist by simultaneous negation fixes
+each subgroup, so the identifications of subgroup fields persist
+when comparison of individual torsion points requires a twist.
+
+* Exact degrees on the reciprocal pair
+:PROPERTIES:
+:ID: org:01a2382e-7fff-71dd-a5a9-94277f8c1226
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Use the curve \(E:y^2=x^3-x^2-77x+289\). Over the marked field \(K\)
+the previous root-curve comparison identifies the respective
+projective torsion representations with that of \(E\), through odd
+isogenies and possible quadratic twists. We first compute the
+image on the elliptic Tate module over \(\mathbf Q\).
+
+The displayed model has \(c_4=3712\) and
+\(\Delta=-2^8\,11^3\). It is minimal and multiplicative at 11.
+Over the unramified splitting extension the Tate parameter has
+valuation three. On the Tate basis of roots of unity and roots of
+the parameter, inertia thus contains every upper unipotent matrix
+over \(\mathbf Z_2\). Indeed the units have \(2^r\)-th roots over
+the maximal unramified extension by Hensel's lemma, and multiplying
+the tame parameter by three is invertible on \(\mathbf Z_2\).
+At 181 the trace is \(-13\), so Frobenius has order three modulo
+two. It takes the primitive line fixed by this unipotent subgroup
+to a different line modulo two. Use the two lines as a basis.
+The subgroup and its conjugate are then the full upper and lower
+unipotents. They generate \(\mathrm{SL}_2(\mathbf Z_2)\) by elementary row
+operations. The cyclotomic determinant is onto over \(\mathbf Q\),
+giving the full \(\mathrm{GL}_2(\mathbf Z_2)\).
+
+The two-division discriminant has square class \(-11\), so
+\(\mathbf Q(\sqrt{-11})\) lies in the division tower. Good reduction
+at five makes that tower unramified there, and the inertia group at
+five in \(K\) fixes exactly \(\mathbf Q(\sqrt{-11})\). This determines
+the entire intersection. Over \(K\) the elliptic image is the full
+inverse image of \(C_3\subset\mathrm{GL}_2(\mathbf F_2)\).
+It follows that \([P_n(E):K]=3\cdot8^{n-1}\) and the stabilizer
+gap is exactly two at every level. For both reciprocal partners
+we obtain
+\[
+              [F_n:K]=12\cdot 8^{n-1}\quad(n\ge1).
+\]
+The first degrees are 12, 96, 768 and 6144. The degree-twelve
+field is independently identified by both cubic sextics in the
+[[file:report--reciprocal-richelot.org][original comparison]].
+
+* Two independent good-reduction tests
+:PROPERTIES:
+:ID: org:01a2382e-7fff-71dd-a5a9-942667c18f2b
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+At primes above 181 and 311, the marked parameters \((w,w')\) can
+be chosen as \((4,52)\) and \((58,57)\). Both reflection sextics
+have good reduction and factor in degrees \((3,3)\) at 181 and
+\((1,1,1,1,1,1)\) at 311. The common elliptic model has traces
+\(-13,-12\). The action on the rational rank-two \(O\)-module
+has the elliptic characteristic polynomial up to quadratic twist:
+on the elliptic square the order acts on the multiplicity factor.
+
+At 181 the residual Frobenius has distinct eigenvalues in
+\(\mathbf F_4\), and lifts to two distinct eigenlines over \(O\).
+Exactly two primitive kernels are rational at every level.
+For the eigenvalue ratio \(r=\alpha/\beta\),
+\(v_2(r^3-1)=v_2(a_{181}^2-181)=2\), since \(\alpha-\beta\) is a
+unit. At 311 the sextic splits, so Frobenius \(M\) is the identity
+modulo two. Choosing its elliptic sign, \((M-I)/2\) has trace \(-7\)
+and determinant 81. Its reduction has distinct eigenvalues in
+\(\mathbf F_4\). For \(n\ge2\) a line is fixed exactly when its
+reduction at level \(n-1\) is one of its two eigenlines. Each has
+four lifts, giving eight rational kernels. Here \(v_2(r-1)=1\)
+and \(v_2(r+1)=2\). For \(v_2(s-1)\ge2\), the factorization
+\(s^2-1=(s-1)(s+1)\) gives \(v_2(s^2-1)=v_2(s-1)+1\).
+This gives the following orders.
+
+| Prime | Fixed at level one | Fixed for \(n\ge2\) | Order of projective Frobenius |
+|-------+--------------------+---------------------+-------------------------------|
+| 181 | 2 | 2 | \(3\cdot2^{\max(0,n-2)}\) |
+| 311 | 5 | 8 | 1 at level one, \(2^{\max(1,n-2)}\) thereafter |
+
+The prime 311 distinguishes the first extension and 181 distinguishes
+every subsequent extension independently of the global degree proof.
+The [[file:self-gluing-tower.gp][PARI/GP checker]] enumerates all graph lifts through level 32,
+checks the stabilizer against every eligible matrix modulo 4 and 8,
+and counts the projective fixed points by both affine charts through
+level 32. The [[file:self-gluing-tower.jsonl][five output rows]] and the [[file:self-gluing-tower.sha256][hashes]] pin the
+2,599-byte checker and 436-byte output. Run from the Othello root
+with PARI/GP 2.17.3. The last input checks the extra 181 sextic row.
+
+#+begin_src sh
+gp -fq notes/C1311/self-gluing-tower.gp > /tmp/c1311-tower.jsonl
+cmp /tmp/c1311-tower.jsonl notes/C1311/self-gluing-tower.jsonl
+sha256sum -c notes/C1311/self-gluing-tower.sha256
+gp -fq <<'GP'
+read("notes/C1311/reciprocal-richelot.gp");check_row(181,4,[3,3]);
+GP
+#+end_src

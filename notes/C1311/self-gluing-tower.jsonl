@@ -1,0 +1,5 @@
+{"n":1,"all_lines":5,"transverse":4,"fixed_181_311":[2, 5],"orders_181_311":[3, 1]}
+{"n":2,"all_lines":20,"transverse":16,"fixed_181_311":[2, 8],"orders_181_311":[3, 2]}
+{"n":3,"all_lines":80,"transverse":64,"fixed_181_311":[2, 8],"orders_181_311":[6, 2]}
+{"n":4,"all_lines":320,"transverse":256,"fixed_181_311":[2, 8],"orders_181_311":[12, 4]}
+{"n":5,"all_lines":1280,"transverse":1024,"fixed_181_311":[2, 8],"orders_181_311":[24, 8]}

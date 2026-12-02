@@ -1,0 +1,212 @@
+#+title: From DeVleming's conic bundles and K3 moduli to the Clebsch and reciprocal cubics
+#+date: 2026-12-02
+
+The November genus-four paper accepts Bring's curve from C390 as an
+actual branch curve. Its two trigonal maps become two isotrivial
+genus-one fibrations on a single K3. The original conic-bundle paper
+also accepts the reciprocal genus-two curves themselves, as ruling
+covers of smooth threefolds in family 2.18. These are two different
+constructions. The Kummer surfaces of the reciprocal Jacobians give
+a third comparison, where the odd isogeny acts on individual nodes.
+The [[file:report--ascher-del-pezzo-sharpness.org][Ascher companion]] explains when the twelve cusp locations
+determine the relative Jacobian and relates degree-one del Pezzo
+surfaces to the quartic stabilization bound.
+
+Screened all 18 results of the [[https://arxiv.org/search/math?searchtype=author&query=DeVleming%2C+K][supplied arXiv math author search]]
+on 2 December 2026 by title and abstract. The selection criterion was
+an identifiable object, correspondence, period or cycle group in
+C1311, C390 or the cubic portfolio. Read seven papers from the list
+in part and none in full. Three further primary sources were read in
+part for the Bring model and the group classification. The source
+register records the passages and cached copies. This is a relevance
+review. The review makes no claim of priority or citation closure.
+
+* Bring's curve gives two elliptic pencils with the C390 branch values
+:PROPERTIES:
+:ID: org:01a2382e-800b-750a-be24-56b885baa936
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Write \(s_j=\sum_{i=1}^5 x_i^j\). The Clebsch diagonal cubic surface
+is \(s_1=s_3=0\). Its invariant quadric section \(C:s_1=s_2=s_3=0\)
+is Bring's curve. On \(Q:s_1=s_2=0\) it has type \((3,3)\). This
+is exactly the smooth input of the genus-four period construction in
+Ascher–DeVleming–Luo–Liu–Zhao. The triple cover has the explicit
+complete-intersection model
+\[
+             s_1=s_2=0,\qquad w^3=s_3 .
+\]
+The cover is smooth because \(C\) is smooth. Adjunction and the
+complete-intersection cohomology sequence give a K3 surface \(Y\).
+The deck transformation multiplies \(w\) by \(\zeta_3\) and fixes
+the ramification curve \(C\). Coordinate permutations lift \(S_5\).
+These equations use the Clebsch *surface*, separately from the
+cubic-threefold pencil in the next section.
+
+Pull either ruling of \(Q_{\mathbf C}\) back to \(Y\). Its general
+fibre is a cyclic triple cover of a line branched at three points:
+it has genus one, and its Jacobian has \(j=0\) since the deck
+transformation of order three has fixed points. The discriminant
+support is exactly the branch support of \(C\to\mathbf P^1\) for
+that ruling. Riemann–Hurwitz gives total branching 12. The induced
+\(A_5\)-action on either base is the icosahedral action, whose
+smallest orbit has 12 elements. Therefore there are exactly twelve
+simple branch values for each ruling. At each such value the
+restricted cubic has one double and one simple root. The fibre is
+an irreducible rational curve with an ordinary cusp, of Kodaira type II.
+The two sequences of twelve cusps each give Euler number 24.
+This argument supplies genus-one fibrations without a choice of section.
+
+The [[file:../2026-07-19-c390-clebsch-bring-e8-lagrangian-upgrades.md][July C390 computation]] identifies the branch supports of the two
+rulings in specific coordinates. In its mod-11 calculation the support
+is \(\mathbf P^1(\mathbf F_{11})\). Thus the old branch certificate
+locates the cusps of the characteristic-zero pencils. Interpreting
+its reduction as a statement about a smooth integral K3 model at
+11 requires checking the model at that prime.
+
+There is a short period calculation. The group \(A_5\) is symplectic
+because its character on the holomorphic two-form is trivial.
+The usual symplectic fixed-point counts give traces \(22,6,4,2\)
+on \(H^2\) for orders \(1,2,3,5\). Averaging over \(1,15,20,24\)
+elements gives invariant rank four. Its orthogonal complement is
+algebraic over \(\mathbf C\). The two ruling classes are invariant
+and have Gram matrix \(U(3)\), since pullback multiplies their
+intersection by three. Hence \(\rho(Y)=20\). The deck action is
+nontrivial on the holomorphic two-form (equivalently, use the
+residue of the complete intersection), so the rank-two transcendental
+space has complex multiplication by \(\mathbf Q(\sqrt{-3})\).
+This determines the rational endomorphism field. The integral
+transcendental lattice and the action on the fibration markings
+would allow a sharper comparison with C390's theta modules.
+
+There is reason to consult the newer group tables here. Zhang's
+arXiv Theorem B restricts the transcendental character to order
+one or two when \(A_5\) is normal. The explicitly commuting deck
+transformation on this smooth cover has order three on the form.
+Brandhorst–Hofmann Table 3 lists \(A_5.\mu_3\) with group identifier
+\((180,19)\) and also two \(A_5.\mu_6\) entries. Our permutation
+and deck group \(S_5\times C_3\) has identifier \((360,119)\)
+(GAP 4.15.1, =IdGroup(DirectProduct(SymmetricGroup(5),CyclicGroup(3)))=).
+That row has one class of saturated actions in the table. Identifying
+the explicit marked fibrations is finer than naming the abstract group.
+The project-level question
+is what the two *marked* pencils and the twelve values carry.
+
+* A smooth family 2.18 model for the reciprocal sextics
+:PROPERTIES:
+:ID: org:01a2382e-800b-750a-be24-56b70edf3527
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Before this review the only occurrence of arXiv:2403.09557 located
+in Othello was the [[file:../cubic-threefolds-tasks/c925-fanography-h12-source.yaml][C925 Fanography source]], as a K-stability reference.
+The shared cache returned no entry. The current reading includes the
+introduction and §§1.2–1.3. On the smooth plane-quartic locus the
+authors recall the 63 quadratic determinantal representations and
+the corresponding étale double covers. Our construction uses a
+different part of their family: its plane quartic is reducible.
+
+Over the marked field write the actual [[file:report--reciprocal-richelot.org][reflection sextic]]
+in even coordinates as \(y^2=c\prod_i(t^2-u_i)\), with \(c\ne0\)
+and the \(u_i\) distinct and nonzero. Put \(A=k[u]\) for the
+corresponding étale cubic algebra. On \(\mathbf P(A)\) take the
+ternary forms \(Q_0(x)=\operatorname{Tr}(x^2)\) and
+\(Q_1(x)=\operatorname{Tr}(ux^2)\). Form the double cover
+\[
+         v^2=h(t_0^2Q_0-t_1^2Q_1)
+         \quad\text{of }\mathbf P^1\times\mathbf P(A)
+\]
+with \(v\) the coordinate of \(\mathcal O(1,1)\). Let \(d_A\) be
+the determinant of the trace pairing in the chosen basis.
+The rank-four quadric over \(\mathbf P^1\) has determinant
+\(-h^3d_A\prod_i(t_0^2-u_it_1^2)\). Choose \(h=-c/d_A\).
+The ratio of leading constants is a square, so the double cover
+that separates the two rulings recovers the specified sextic
+over the marked field, including its twist.
+
+After splitting \(A\), the branch form is diagonal with entries
+\(t_0^2-u_it_1^2\). A singular point on a conic fibre can occur
+only at its null coordinate and at a simple zero of that entry,
+where the derivative in the base direction is nonzero. This proves
+smoothness of the branch surface and of the threefold. Over
+\(\mathbf P(A)\) the conic discriminant is proportional to \(Q_0 Q_1\).
+Both conics are smooth. Distinct \(u_i\) imply transverse intersection:
+proportional gradients would force support on just one eigenvector,
+which cannot lie on \(Q_0=0\). There are four geometric nodes.
+Thus the split pairing of the six Weierstrass points has a geometric
+consequence visible in the other projection. Computing the relative
+scheme of lines and its Brauer class over the ruling double cover is
+the next test for a correspondence between the two reciprocal models.
+The shared kernel tower alone does not determine that Brauer class.
+
+* The reciprocal Kummer quartics retain the arithmetic marking
+:PROPERTIES:
+:ID: org:01a2382e-800b-750a-be24-56b6e9b6aafd
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Let \(B\) be either reflection Jacobian. Its Kummer quartic has
+sixteen nodes indexed by \(B[2]\); the zero node is rational.
+The degree-nine polarized isogeny commutes with inversion and
+descends to a degree-nine rational map of resolved Kummer surfaces.
+It identifies all sixteen nodes on the singular models. Over the
+176c2 marking field their orbit sizes are \(1,3,12\). Indeed the
+tetrahedral subgroup of \(\mathrm{SL}_2(\mathbf F_4)\) is the full
+stabilizer of a line. Its three nonzero vectors are one orbit.
+On the other twelve, the upper unipotents move the first coordinate
+freely and the cyclic diagonal scales the second transitively.
+This gives explicit Galois sets to compare under specialization.
+
+Two DeVleming papers apply in different polarizations. For the
+Kummer quartic let \(H\) be the hyperplane pullback to its resolution
+and \(N_0\) the exceptional curve over the zero node. Then
+\((H-N_0)^2=4-2=2\); projection from the node realizes degree two.
+This is a direct instance of Bejleri–Chen–Church–DeVleming,
+Theorem 4.8. The useful arithmetic comparison is the action on the
+other fifteen nodes. Degree of irrationality two by itself is
+already explained by projection. The quartic K3 paper, Theorem 1.1,
+provides the ambient comparison between quartic equations and periods.
+
+On the source side of the self-gluing, \(\operatorname{Km}(E^2)\)
+has another degree-four polarization. Quotient each elliptic curve
+by inversion to obtain a double cover of \(\mathbf P^1\times\mathbf
+P^1\) branched along four fibres of each ruling. The sixteen
+crossings give its sixteen nodes. The source belongs to the
+\((4,4)\) branch family of Ascher–DeVleming–Liu, with a smoothable
+nodal branch divisor. The isogeny \(E^2\to B\) gives a degree-four
+rational map of these Kummer models. A comparison of their limiting
+periods would have to track the polarizations on both sides.
+
+The 2019 Chow-constant paper gives a useful exclusion. By Proposition D
+a Chow-constant fibration is cohomologically constant. The Albanese
+map of a smooth cubic Fano surface is an embedding, so its holomorphic
+one-forms span its cotangent space at every point. A map from that
+surface to a curve cannot pull them all back: they would span at most
+one cotangent direction. Thus its maximal Chow-constant fibration is
+birational. This rules out collapsing the Fano surface to a curve by
+that method. It leaves open the individual degree-zero intersections
+in the Albanese kernel. The 2025 Hassett–Keel paper supplies boundary
+models if a varying genus-four reflection quotient is also studied.
+Its input would be the genus-four quotient, separately from its Prym.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a2382e-800b-750a-be24-56b593237bcb
+:ADDED: [2026-12-02 Wed 12:15]
+:END:
+
+Cache keys are the linked arXiv identifiers. Each row records a partial
+read in this review. No work in this register was read in full.
+
+| Source | Version and passages consulted | Cached PDF SHA-256 |
+|--------+--------------------------------+--------------------|
+| [[https://arxiv.org/abs/2403.09557][DeVleming–Ji–Kennedy-Hunt–Quek, conic bundles]] | v1, partial, §§1.2–1.3, Theorem 6 statement | cb6750ba12ff7a7fff7fd8799ee081ba1eb2a9f0de1c863665b03630f022cbda |
+| [[https://arxiv.org/abs/2611.10415][Ascher et al., genus-four K-moduli]] | v1, partial, introduction, Theorems 1.1–1.2 and period construction | 226610309191b9e94bf901c7cac16e80ee8fcd26dd78cf4f43d35f87df92f1e7 |
+| [[https://arxiv.org/abs/2611.14294][Bejleri et al., irrationality and Noether–Lefschetz loci]] | v1, partial, Theorems 1.1–1.5 and 4.8, §4.3 | daa05819d9dbf050dc5bf3ed22e66940d50b2065c1532f0fd6e84eeafac58d73 |
+| [[https://arxiv.org/abs/2108.06848][Ascher–DeVleming–Liu, quartic K3 surfaces]] | v2, partial, Theorem 1.1 and its interpretation | 37e3d2a27edaf43d370396f7ab6dccf730bed3a6864dda2f880d40bd32214b06 |
+| [[https://arxiv.org/abs/2006.06816][Ascher–DeVleming–Liu, curves on a quadric]] | v2, partial, Theorems 1.1–1.2 | ccf592405feddfed5dbdf51909b5244c0d9342d9ed7913d323283610d783f2da |
+| [[https://arxiv.org/abs/1909.01483][DeVleming–Stapleton, Chow-constant fibrations]] | v1, partial, introduction, Theorem A and Propositions D–E | 77a360160c0a9deaf4c6583fa52f1022e71f35b471e246d0c33b4d8015df11d2 |
+| [[https://arxiv.org/abs/2504.20312][Ascher et al., Hassett–Keel in genus four]] | v1, partial, introduction and statements of Theorems 1.1–1.2 | e091697422c20e52d6cdeba8e895d7d2aa9594c8732bba1ee42fb7e997b26b48 |
+| [[https://arxiv.org/abs/2208.13692][Braden–Disney-Hogg, Bring's curve]] | partial, Definition 2.1, §2 and Clebsch-hexagon and ruling passages; earlier read documented on C390 | 567eff9fb44ef3e59cc9ebed6de32806be91a756cffb152a0448e747346580d5 |
+| [[https://arxiv.org/abs/math/0506610][Zhang, alternating groups and K3 surfaces]] | v1, partial, introduction and Theorems A–C | d2c55d1872a6931c01a79f004de1d46bd61af7e7cc258c0b370937d84815ed44 |
+| [[https://arxiv.org/abs/2112.07715][Brandhorst–Hofmann, finite K3 automorphism groups]] | v4, partial, Table 3, p. 39 and database reference | 1059e38c85ceac5c2728faf938d216c9ed544d3a2cc031c287fea0c7e22b5c34 |

@@ -60,7 +60,14 @@ The [[file:report--reciprocal-richelot.org][reciprocal genus-two comparison]] id
 Richelot kernel, constructs a polarized degree-nine isogeny between
 the two surfaces, and determines their common tetrahedral action on
 two-torsion at 176c2. The [[file:report--reciprocal-richelot-literature.org][literature audit]] locates the equal-period
-family and the self-gluing construction in earlier work.
+family and the self-gluing construction in earlier work. The
+[[file:report--self-gluing-division-tower.org][division-field calculation]] extends the comparison to every power
+of two and gives the exact field degrees. The
+[[file:report--devleming-and-bring.org][DeVleming literature review]] connects the July Bring-curve calculation
+to a K3 surface and realizes the reciprocal sextics in Fano family 2.18.
+The [[file:report--ascher-del-pezzo-sharpness.org][Ascher comparison]] gives a degree-one model of the sharpness
+quartics and a Bertini twist with the same branch curve and an
+obstruction to stable rationality over the generic surface field.
 
 * DONE Determine the integral codimension-two Hodge defect
 :PROPERTIES:
