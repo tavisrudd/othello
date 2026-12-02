@@ -415,9 +415,9 @@ and strictness at depth three. External review is open.
 #+begin_src sh
 set -euo pipefail
 base=notes/C1311/octet-depth
-gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+gp -fq -s 256M "$base.gp" </dev/null | cmp - "$base.json"
 sha256sum -c "$base.sha256"
-C1311_OCTET_RANKS=1 gp -fq -s 256M "$base.gp" | (
+C1311_OCTET_RANKS=1 gp -fq -s 256M "$base.gp" </dev/null | (
   count=0
   while IFS= read -r job; do
     expected=$(jq -er .expected <<< "$job")

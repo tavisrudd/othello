@@ -17,6 +17,13 @@ an abelian threefold class. In arbitrarily high dimensions, the analogous
 constructions give algebraic classes outside the ring generated in smaller
 positive codimensions. [[file:report--veronese-hodge-classes.org][Six slots and the higher-dimensional construction]]
 
+For the main theorem the shortest proof is now the [[file:report--grassmannian-normalization.org::#four][balanced rational-plane argument]].
+Rows \((1,0),(0,1),(1,1),(s,t)\) have projective class
+\((-s,s-t)\), an invertible rational change of two coordinates.
+Thus every rational Hodge line occurs. The balancing lemma realizes its
+primitive integral generator on the fixed product. The tree proof below
+also computes which divisor products miss each line.
+
 * The fundamental class in four tensor slots
 :PROPERTIES:
 :CUSTOM_ID: surface
@@ -222,7 +229,7 @@ separate check. Replay in the Othello root with PARI/GP 2.17.3.
 
 #+begin_src sh
 set -o pipefail
-gp -fq -s 64M notes/C1311/quartet-transfer.gp | cmp - notes/C1311/quartet-transfer.json
+gp -fq -s 64M notes/C1311/quartet-transfer.gp </dev/null | cmp - notes/C1311/quartet-transfer.json
 sha256sum -c notes/C1311/quartet-transfer.sha256
 #+end_src
 

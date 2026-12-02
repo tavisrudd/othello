@@ -175,10 +175,14 @@ Plücker coordinates with the six-slot kernel on a balanced example.
 The [[file:report--octet-depth.org::#gaps][depth proof]] displays the missing rational Pfaffian coefficients.
 
 Consolidate the proof of codimensions two and three for external
-review. The later shift and two-fourfold proofs, integral six-axis
-chart and cubic-power transfer still need independent review. Complete
-the predecessor search, including the integral Fourier and Pontryagin
-literature, before manuscript circulation. Fable’s [[file:report--fable-research.org::#results][two one-cycle controls]] now give split-cover indices 64 on
+review. The fixed-ray shift and the six-axis and cubic-power arguments
+have now had an internal second read. Independent derivations of the
+stretched family's derivative and tangent matrices, an external manuscript
+read, and broader priority coverage remain open. The [[file:report--fourier-priority-audit.org::#sources][targeted priority audit]]
+now covers Fourier duality, divided powers, the thesis and the two nearby
+preprints; it rules out the proposed split-product construction.
+The [[file:report--quartic-cm-surfaces.org::#theorem][simple CM surface theorem]] gives divisor generation through codimension
+three on all powers after inverting two, integrally for odd real discriminant. Fable’s [[file:report--fable-research.org::#results][two one-cycle controls]] now give split-cover indices 64 on
 the non-CM six-axis chart and 48 on the squarefree sharpness fibres.
 An odd-degree axis and Fano divisors give explicit integral representatives.
 For the three marked octets, [[file:report--fable-research.org::#octets][pushforward from split products]] preserves

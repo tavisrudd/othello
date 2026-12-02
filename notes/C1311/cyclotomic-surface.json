@@ -1,0 +1,1 @@
+{"pair_rank":4,"tests":[{"slots":4,"shape":[256, 48],"rank_at_5":36,"graded_smith_unit_counts":[3, 6, 8, 9, 6, 3, 1]},{"slots":6,"shape":[4096, 960],"rank_at_5":400,"graded_smith_unit_counts":[14, 40, 66, 85, 81, 59, 34, 15, 5, 1]}]}

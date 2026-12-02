@@ -18,6 +18,8 @@ can already support a counterexample. This criterion concerns generation by
 divisors. A missing class may still be algebraic, as it is in the known
 four-quotient example at three. The separate CM argument covers unequal
 local conductors and also applies to the smooth CM fibres of the pencil.
+The [[file:report--fourier-priority-audit.org::#bridge][bridge review]] records the common CM action, the cubic-specific use of
+Voisin and the coefficient and ground-field conditions for projectors.
 
 * The local problem and descent
 :PROPERTIES:
@@ -306,7 +308,10 @@ on every \(J^n\) is algebraic. Then every integral Hodge class on every
 \(X^n\) is algebraic. Both inputs hold on the smooth six-axis pencil
 by the minimal-class theorem and the calculations above.
 
-Voisin's Theorems 1.1, 1.6 and 1.7 give a universal cycle
+For a smooth cubic threefold, Voisin's Theorem 1.7 first gives universal
+\(\mathrm{CH}_0\)-triviality from algebraicity of the minimal class. The
+resulting Chow decomposition gives a cohomological decomposition.
+Theorem 1.6 then supplies a universal cycle
 \(Z\in\mathrm{CH}^2(J\times X)\) with Abel–Jacobi map the identity.
 It induces the integral isomorphism
 \(Z_*:H^9(J,\mathbf Z)\to H^3(X,\mathbf Z)\) with its degree shift:
@@ -423,7 +428,7 @@ covers the 4,384-byte checker and its 241-byte output.
 
 #+begin_src sh
 set -o pipefail
-gp -fq -s 128M notes/C1311/hodge-lattice.gp | cmp - notes/C1311/hodge-lattice.json
+gp -fq -s 128M notes/C1311/hodge-lattice.gp </dev/null | cmp - notes/C1311/hodge-lattice.json
 sha256sum -c notes/C1311/hodge-lattice.sha256
 #+end_src
 

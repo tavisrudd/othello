@@ -1,0 +1,123 @@
+#+title: Divisor generation through codimension three on powers of a simple CM abelian surface
+#+date: 2026-12-02
+
+* The theorem and its integral boundary
+:PROPERTIES:
+:CUSTOM_ID: theorem
+:ID: org:01a23928-3c6e-7749-b1d9-ca3501258f60
+:ADDED: [2026-12-02 Wed 16:47]
+:END:
+
+Let \(A\) be a simple complex abelian surface with an action of the full ring of integers \(\mathcal O_K\) of a quartic CM field. Write \(F=K^+\) for its real quadratic field. On every \(A^n\), ordinary divisor products generate the integral Hodge classes in codimensions two and three after inverting two. If \(\operatorname{disc}(F)\) is odd, the assertion holds over \(\mathbf Z\). This is a computer-assisted proof; its only numerical step is a pair of small graded Smith calculations described below.
+
+For principally polarized \(A\) the condition on the real discriminant is sharp for this joint divisor-generation assertion. If it is even, products of two divisors on \(A\) give exactly \(2\mathbf Z[\mathrm{pt}]\) in \(H^4(A,\mathbf Z)\). The omitted point is itself an algebraic cycle. The conjecture about algebraicity and the stronger statement about divisor products have different answers to this first test.
+
+For example, take the Jacobian \(B\) of the smooth projective curve \(y^2=x^5-1\). Then \(K=\mathbf Q(\zeta_5)\) and \(F=\mathbf Q(\sqrt5)\). The order-five automorphism acts on the two holomorphic differentials with eigenvalues \(\zeta_5,\zeta_5^2\), and its integral action supplies the full cyclotomic order. The cocharacter signs in the two conjugate pairs are \((1,1)\); the field automorphism \(\zeta_5\mapsto\zeta_5^2\) takes this vector to one of the two signs of \((-1,1)\). Thus the Hodge torus has rank two and four distinct weights. Its rational commutant is \(K\), giving simplicity. Divisors generate the stated degrees on every power, including at five. On \(B^n\) the integral Hodge conjecture also holds in /dimensions/ two and three, and in every codimension for \(n\le3\). For this last deduction use algebraicity of the integral Fourier correspondence for a product of Jacobians and Fourier duality as in [[file:report--fourier-priority-audit.org::#operations][the source audit]]. No theorem from the OpenAI catalog is an input.
+
+* The Hodge lattice and the primes unramified in the real field
+:PROPERTIES:
+:CUSTOM_ID: local
+:ID: org:01a23928-3c6e-7749-b1d9-ca340f3a9fd3
+:ADDED: [2026-12-02 Wed 16:47]
+:END:
+
+Write \(U=H^1(A,\mathbf Z)\). Rationally it is a \(K\)-line, integrally a fractional \(\mathcal O_K\)-ideal. Hence locally it is free of rank one over the maximal order. Simplicity implies \(\operatorname{End}^0(A)=K\): the rational endomorphism algebra is a division algebra acting on a four-dimensional rational space and already contains \(K\). The Hodge group lies in the two-dimensional norm-one torus. If its dimension were one, all four weights of the Hodge circle would still be \(+1\) or \(-1\), each twice. Its geometric commutant would have dimension eight, whereas the actual rational Hodge commutant has dimension four. Thus the Hodge group is the whole norm-one torus, acting diagonally on powers. In a splitting field the four weights are \(e_1,-e_1,e_2,-e_2\). On \(m=2r\) tensor slots the invariant rank is \(\binom{m}{r}^2\): the linear change \((x,y)\mapsto(x+y,x-y)\) takes the four steps to all sign pairs, and each sign coordinate must balance.
+
+We compute the intersection of this rational invariant space with the actual integral tensor or exterior lattice. Base change by a finite unramified local extension commutes with that intersection, with the divisor-product image and with its cokernel, as in the [[file:report--integral-hodge-matchings.org::#setup][flat descent argument]]. Here all references to invariant classes include the usual Tate twist. Local invariant degree-two classes are combinations of global divisor classes by integral Lefschetz (1,1).
+
+If \(p\) is unramified in \(F\), first split the real quadratic algebra by an unramified base extension. The idempotents are integral. This gives two independent quadratic norm-one groups and two integral rank-two elliptic-type slots on each copy of \(A\). A block of the exterior algebra factors over the two groups. The integral invariant intersection factors too: each invariant lattice is saturated, and splitting it as a direct summand over a DVR computes the intersection of the tensor product. The [[file:report--integral-hodge-matchings.org::#cm][quadratic-slot lemma]] applies separately, including when \(K/F\) ramifies. This proves local divisor generation in /all/ degrees and all powers at these primes, including two when the real discriminant is odd.
+
+* Odd primes ramified in the real field
+:PROPERTIES:
+:CUSTOM_ID: odd
+:ID: org:01a23928-3c6e-7749-b1d9-ca333bcc885a
+:ADDED: [2026-12-02 Wed 16:47]
+:END:
+
+Work after a finite unramified base change, with base DVR \(O\), residue field \(k\) and fraction field \(L\). Suppose \(F/L\) in these local coordinates is ramified quadratic. There are two cases for the CM algebra above it.
+
+1. *Two conjugate components.* If the relative quadratic algebra splits or is unramified, it splits after extending the residue field. The two copies of the real ramified order reduce to \(k[u]/u^2\). The Hodge weights in the two components have opposite signs; within either component there are two embeddings of the real field. Rationally, an invariant pair joining opposite components identifies the same real embedding, so it is the kernel of \(u_1-u_2\), taking \(u\) to be a real uniformizer on both. The rational kernel has dimension two and its integral intersection is saturated. The residue kernel also has dimension two, with basis \(xy+yx, yy\) in the letters \(x=1,y=u\). Thus these two tensors lift to integral pair classes. There are no pairs on a single sign.
+
+   Fix a word of component signs on \(2r\) slots. The invariant rank vanishes unless there are \(r\) signs of each kind; when balanced its dimension is \(\sum_i\binom ri^2=\binom{2r}{r}\). Reorder the slots to alternate their signs. For each binary word for which every suffix has at least as many \(y\)'s as \(x\)'s, delete adjacent \(xy\)'s, then pair the remaining \(y\)'s adjacently. Each deletion preserves the alternating component signs. Hence every pair uses opposite components. Choose the first tensor on the \(xy\) pairs and the second on the \(yy\) pairs. Reading from the greatest differing slot with \(y>x\) gives the prescribed word as the unique leading word in the residue. There are \(\binom{2r}{r}\) such words by the ballot count. This supplies a unit minor for every tensor degree in this case.
+
+2. *A totally ramified quartic field.* The relative quadratic extension is tame since \(p\ne2\); choose an imaginary uniformizer \(u\) with \(\bar u=-u\), by adjoining a square root of a real uniformizer times a unit. Its absolute ramification index four implies that \(u\) generates the local quartic field and its ring of integers over \(O\) (Eisenstein polynomial). The residue algebra is \(k[u]/u^4\). In two tensor slots the rational invariants are the kernel of \(u_1+u_2\), since two distinct embeddings of \(u\) sum to zero exactly when they are conjugate. The rational rank is four. In the residue letters \(e_a=u^a,\ 0\le a\le3\), the four tensors
+   \[
+   T_j=\sum_{a+b=3+j}(-1)^a e_a\otimes e_b,\qquad 0\le j\le3,
+   \]
+   span the residue kernel: multiplication by \(u_1+u_2\) cancels adjacent terms, and its cokernel \(k[u_1,u_2]/(u_1^4,u_2^4,u_1+u_2)\) has dimension four. The saturated characteristic-zero intersection reduces injectively with that same dimension, so every \(T_j\) lifts to an integral divisor on a pair of slots.
+
+   For four and six slots form every perfect matching and take all choices of \(T_j\) on its edges. The following are the numbers of nonzero Smith entries in the successive total-letter-degree blocks of these /integer/ matrices. Every nonzero entry is one.
+
+   | Slots | Total degrees | Unit counts in successive blocks | Total |
+   |-------+---------------+----------------------------------+-------|
+   | 4 | 6 to 12 | 3, 6, 8, 9, 6, 3, 1 | 36 |
+   | 6 | 9 to 18 | 14, 40, 66, 85, 81, 59, 34, 15, 5, 1 | 400 |
+
+   Consequently the lifts attain the rational invariant rank over every residue field in this case. This single computation covers all odd totally ramified primes and every surface in the theorem. It uses the residue algebra, so it does not assume that any one cyclotomic model describes the characteristic-zero surface.
+
+** What the same certificate proves at wild two
+:PROPERTIES:
+:CUSTOM_ID: wild
+:ID: org:01a23928-e826-7471-9f8d-13cb6d991321
+:ADDED: [2026-12-02 Wed 16:48]
+:END:
+
+Even if \(F\) ramifies at two, the /four- and six-singleton tensor blocks/ on distinct surface factors are generated by pair divisors. In the split relative case the alternating-sign proof above works unchanged in residue characteristic two. In the remaining case the completion is totally ramified of degree four. Choose any uniformizer \(u\). It generates the full lattice over the local base, and its residual algebra has basis \(1,u,u^2,u^3\). Conjugation fixes the residue field. The leading coefficient of \(\bar u/u\) has square one since conjugation is an involution, so in characteristic two \(\bar u=u+\) terms of higher degree in the residual algebra.
+
+The generic pair kernel is now cut out by \(u_1-\bar u_2\). Substituting \(\bar u_2\) for \(u_2\) is an automorphism of the residue algebra, so the residue kernel still has dimension four and equals the reduction of the saturated pair lattice. Its basis consists of the four previous antidiagonals (all signs are plus), with \(u_2\) replaced by \(\bar u_2\). Filter words by total exponent. These tensors have the previous \(T_j\) as lowest homogeneous parts; all corrections strictly raise total degree. For each graded block take matching columns independent on reduction modulo two, using the unit Smith entries. Their filtered lifts are independent: in a putative residue relation take the least total degree with a nonzero coefficient and pass to that graded piece. The combined ranks are again 36 and 400. This proves the assertion without an imaginary uniformizer at two.
+
+In particular any remaining defect in these cohomological degrees requires a repeated exterior slot on a surface factor. This explains how the exact point defect can coexist with a saturated four-singleton tensor block on the same powers.
+
+* Exterior slots and the obstruction at two
+:PROPERTIES:
+:CUSTOM_ID: exterior
+:ID: org:01a23928-3c6e-7749-b1d9-ca326cae0c01
+:ADDED: [2026-12-02 Wed 16:47]
+:END:
+
+Integral Künneth on \(A^n\) gives slot degrees from zero to four. At odd \(p\) there is a unimodular alternating form on \(U\) locally, invariant under the norm-one group. In the totally ramified case use \((x,y)\mapsto\operatorname{Tr}(\xi x\bar y)\) with \(\xi\) an imaginary generator of the codifferent: multiply a generator of the inverse different of the real quadratic field by \(1/(2u)\) for the relative inverse different. In the split case take opposite real codifferent generators on the two components. Transfer the form through a local maximal-order basis of \(U\). Its inverse gives an invariant \(\omega\in\bigwedge^2U\), hence a local divisor class. In a symplectic basis, multiplication by \(\omega\) identifies \(U\) integrally with \(\bigwedge^3U\), and \(\omega^2/2\) generates \(\bigwedge^4U\). This replaces every slot of degree three or four by a smaller slot and divisor products. For every remaining degree-two slot use the integral local section \(v\wedge w\mapsto(v\otimes w-w\otimes v)/2\) of exterior multiplication. The tensor lift is invariant and has at most four or six slots, respectively. On returning by exterior multiplication, each pair divisor is pulled back along the appropriate factor maps or diagonal, giving an ordinary divisor. This proves the asserted generation in exterior cohomology. The divide-by-two step occurs only at odd primes.
+
+Suppose \(A\) is principally polarized with class \(\theta\). Divisors identify via Rosati with real integers \(a\in\mathcal O_F\). On a surface \(\int D_a^2/2=N_{F/\mathbf Q}(a)\), since the square of the Euler characteristic is the rational determinant on \(H^1\), and the sign is fixed by \(\theta\) and polynomial continuation. Polarizing gives \(\int D_aD_b=\operatorname{Tr}(a)\operatorname{Tr}(b)-\operatorname{Tr}(ab)\). If \(\operatorname{disc}(F)\) is even then the trace of every real integer is even. As \(\int\theta^2=2\), this proves the exact point-class obstruction at two. Restriction to one factor shows the same failure of degree-four divisor generation on all powers. This computation does not give a nonalgebraic class.
+
+For principally polarized surfaces this leaves just five Künneth profiles to test for /algebraicity/ at a real ramified two. Write the positive exterior degrees in descending order. In codimension two the profiles are \((2,2)\) and \((2,1,1)\). In codimension three they are \((2,2,2),(2,2,1,1),(2,1,1,1,1)\). Indeed the point supplies any degree-four slot integrally. Cup product with the principal polarization identifies a degree-one slot with a degree-three slot integrally, also at two; apply its cohomological inverse to the input before multiplying back by the divisor. The smaller degree blocks then come from lower codimension, and the four- and six-singleton cases were settled above. The five tests suffice on every power. The two codimension-two tests should be done first because their results feed the reduction in codimension three.
+
+* Evidence, review and remaining questions
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a23928-3c6e-7749-b1d9-ca31edcb7ff7
+:ADDED: [2026-12-02 Wed 16:47]
+:END:
+
+The [[file:cyclotomic-surface.gp][PARI/GP generator]] builds the integer matrices above from all rows and matchings. Independently it takes the saturated kernel of \(S\otimes S-I\), with \(S\) the companion matrix of \(\Phi_5\). Its characteristic-zero eigenvalues in two slots give precisely the four conjugate pairs. For the genus-two Jacobian, reduction of the resulting products at five gives ranks 36 and 400 in matrices of sizes \(256\times48\) and \(4096\times960\). The four-slot characteristic-zero Smith test also gives 36 units. Native Ergodis independently checks the 11 graded binary ranks at most 15; exact integral Smith forms in GP cover every block. These checks certify the tensor calculation. The Hodge-group identification, lifts and exterior passage are the mathematical parts of the proof. No Lean or external referee verification has been performed.
+
+Replay from the Othello root with PARI/GP 2.17.3, the native Ergodis CLI and jq. The [[file:cyclotomic-surface.json][certificate]] and [[file:cyclotomic-surface.sha256][checksum manifest]] are adjacent to the generator. The generator is 2,856 bytes and the certificate is 234 bytes.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/cyclotomic-surface
+gp -fq -s 900M "$base.gp" </dev/null | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_CM_BINARY=1 gp -fq -s 128M "$base.gp" </dev/null | (
+  count=0
+  while IFS= read -r job; do
+    rank=$(jq -c .input <<<"$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$rank" = "$(jq -er .expected <<<"$job")"
+    count=$((count+1))
+  done
+  test "$count" = 11
+)
+#+end_src
+
+** Mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: mysteries
+:ID: org:01a23928-3c6e-7749-b1d9-ca30678bf24c
+:ADDED: [2026-12-02 Wed 16:47]
+:END:
+
+| Question | Result or remaining gate |
+|----------+--------------------------|
+| Which ramification affects the elliptic-slot proof? | The two real embeddings coalescing. Ramification of the imaginary quadratic extension alone is harmless in the quadratic-slot chart. |
+| Does a ramified quartic prime already introduce a denominator in four or six tensor slots? | The totally ramified model has only unit Smith entries; filtering by uniformizer degree handles wild conjugation at two. The opposite-component case has a ballot basis in every tensor degree. |
+| Why can an algebraic generator still be missed at two? | With even real discriminant and a principal polarization, divisor intersections are exactly twice the primitive point lattice. |
+| What remains for surfaces? | At ramified real primes above two, determine which additional algebraic generators fill higher Künneth blocks. In the odd totally ramified model a proof for arbitrary matching length would remove the four- and six-slot restriction. Nonmaximal orders change the input lattice. |

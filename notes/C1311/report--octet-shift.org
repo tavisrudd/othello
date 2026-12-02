@@ -303,14 +303,14 @@ use the saturated lattices of *all* proper supports. For the family with \(b=2\)
 checks cover shifts 0 through 12. Native Ergodis checks eight binary
 ranks. Exact rational-function identities and integer Smith forms use
 PARI. An internal proof audit checked the fixed-ray stabilization and
-its Hodge-versus-algebraic scope. External review remains open.
+its Hodge-versus-algebraic scope. A second internal cold read checked the scaling direction, the rank jump after division of the top row, equality of the lattices modulo \(pK\) for large shifts, and the final Smith splitting. For the rank jump it suffices that the Pfaffian expansion is rational: its terms all have source degree \(m-2\), their lower symbols cancel, and their weighted sum gives the nonzero full determinant in degree \(m-1\). The precise double-alternant identity and split auxiliary specialization appear in [[https://arxiv.org/pdf/0906.5096][Sturmfels–Velasco, Theorem 3.1 and proof of Lemma 5.3]]. That cold read used the previously proved selector filtration and primitive normalization. Independent review of the stretched family's derivative and tangent matrices, beyond replaying the saved generator, remains open.
 
 #+begin_src sh
 set -euo pipefail
 base=notes/C1311/octet-shift
-gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+gp -fq -s 256M "$base.gp" </dev/null | cmp - "$base.json"
 sha256sum -c "$base.sha256"
-C1311_SHIFT_RANKS=1 gp -fq -s 256M "$base.gp" | (
+C1311_SHIFT_RANKS=1 gp -fq -s 256M "$base.gp" </dev/null | (
   count=0
   while IFS= read -r job; do
     expected=$(jq -er .expected <<< "$job")

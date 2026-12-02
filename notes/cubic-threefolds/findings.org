@@ -417,6 +417,14 @@ For a family modified only at that prime this gives integral Hodge
 algebraicity on the eightfold in every degree. The depth threshold
 depends on the chosen data. Arbitrary finite depths remain open.
 
+The [[file:../C1311/report--quartic-cm-surfaces.org::#theorem][quartic CM extension]] reaches beyond elliptic products. On every power of a simple
+abelian surface with the full CM ring, divisors generate through codimension
+three after inverting two. Odd real-quadratic discriminant gives the integral
+theorem. For a principal polarization and even real discriminant, divisor
+intersections on the surface generate exactly twice the point lattice.
+The [[file:../C1311/report--fourier-priority-audit.org::#operations][Fourier comparison]] identifies which integral operations preserve the divisor
+ring on split elliptic products.
+
 Fable's [[file:../C1311/report--fable-review.org::#correctness][review]] checked the general six-slot proof. A separate
 [[file:../C1311/report--fable-followup.org::#normalization][homology calculation]] verifies that balancing changes the projected
 content from four to one on the example with depths \((2,2,4,4,5,5)\).
