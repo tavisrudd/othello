@@ -14,8 +14,9 @@ The first statement uses the action of a quadratic order on two-torsion.
 The second can already be detected one digit beyond reduction mod five.
 
 This extends the [[file:report--chat-bridges-and-leads.org::#hitchin][marked Hitchin fibre comparison]]. The arithmetic model
-here is auxiliary. An identification with a varying Fano Jacobian or
-a correspondence of algebraic cycles on a cubic remains open. Two
+here is auxiliary. The [[file:report--reciprocal-richelot.org][actual cubic comparison]] now identifies the
+varying genus-two factor and gives a Frobenius obstruction to a
+marking by the six axes. Two
 external primary sources were read in part, zero in full, for this note.
 
 * From the five matchings to five Richelot endomorphisms
@@ -350,7 +351,7 @@ sha256sum -c notes/C1311/hitchin-transport.sha256
 | Which kernels respect the conference scalar? | Settled for the auxiliary Jacobian. Their marked half-Frobenius action and the kernels of \(1+u_i\) give the same five matchings. |
 | Does the conference tensor generate the missing Hodge class? | Settled in the negative over the marked \(\mathbf Z_5\) star. The empty jet has valuation one. |
 | Which information do code products retain? | The primitive square lattice determines the conductor ideal. Both conjugate sheets give the same lattice. |
-| What could connect to the actual cubic? | On a varying genus-two factor, compare the labelled two-torsion and real-multiplication operator on the nose, including the degree of the isogeny at two. An abstract isogeny or the same six labels cannot supply this comparison. |
+| What connects to the actual cubic? | The [[file:report--reciprocal-richelot.org][root-square isogeny]] selects one split kernel on the non-CM locus. On the 176c2 pair the other four form a Galois orbit. A polarized three-isogeny on each elliptic factor transports all five kernels between the two genus-two Jacobians. |
 | What survives a collision of the six directions? | Compute first and second jets on the two components separately. The one-vertex calculation supplies the normalization and a counterexample to residue-only gluing. |
 
 - Matthew Bisatt, /Root number of the Jacobian of \(y^2=x^p+a\)/,

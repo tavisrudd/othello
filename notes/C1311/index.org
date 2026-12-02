@@ -56,6 +56,10 @@ The [[file:report--chat-bridges-and-leads.org][research map]] traces the Clebsch
 and the conformal-block filtration to a concrete gluing test. The
 [[file:report--distinct-branch-catalan-basis.org][distinct-branch proof]] gives a local basis in all degrees and the
 exact order of the class needed beyond proper products.
+The [[file:report--reciprocal-richelot.org][reciprocal genus-two comparison]] identifies the cubic's split
+Richelot kernel, constructs a polarized degree-nine isogeny between
+the two surfaces, and determines their common tetrahedral action on
+two-torsion at 176c2.
 
 * DONE Determine the integral codimension-two Hodge defect
 :PROPERTIES:

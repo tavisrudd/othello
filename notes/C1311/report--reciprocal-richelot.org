@@ -1,0 +1,318 @@
+#+title: The genus-two factor of the icosahedral pencil and its reciprocal Richelot kernels
+#+date: 2026-12-02
+
+The genus-two curve on the actual cubic has two degree-two maps to
+copies of the root elliptic curve. Its unique split Richelot quotient
+on the non-CM locus is the product of those curves. On reciprocal
+cubics, the elliptic three-isogeny induces a polarized \((3,3)\)-isogeny
+of these genus-two Jacobians geometrically. It identifies their five
+real-multiplication-stable Richelot kernels. On the 176c2 pair the two
+sets of five have common Galois image \(A_4\) over the split marking
+field. One kernel is fixed and the other four form a single orbit.
+All five combinatorial matchings of the marked axes are rational over
+that field. Thus a universal Galois-equivariant matching of the two
+five-element sets is impossible, even on the motivating pair.
+
+These are deductions from the [[file:../C1310/report--fano-configuration-and-moving-class.org][six-axis gluing]], the
+[[file:../C1307/report--elliptic-factor.org][root and axis periods]] and three published constructions below.
+The explicit equation check and the small-prime witnesses are
+[[file:reciprocal-richelot.gp][replayable]]. Three external primary texts were read in part, zero
+in full for this comparison. No priority assessment was made.
+
+* Which surface sits in the cubic Jacobian
+:PROPERTIES:
+:ID: org:01a237d7-0ba2-77ff-86b4-4b915d92857b
+:ADDED: [2026-12-02 Wed 10:39]
+:END:
+
+Work in characteristic zero. For an order-five rotation \(g\) and a
+geometric reflection \(h\), write \(A=J(X)\) and \(B=(1-h)A\).
+The reflection has trace one on the five-dimensional tangent space.
+Its minus surface is the one in question. Roulleau's genus-two curve
+\(D_h\) on the Fano surface is the double cover of the conic in the
+discriminant of projection from the pointwise fixed line. On the
+smooth transverse locus, the theorem of Casalaina-Martin, Marquand
+and Zhang identifies \((B,\Theta_A|_B)\) with
+\((J(D_h),2\Xi)\), where \(\Xi\) is principal.
+
+There is a second description using the van Geemen–Yamauchi chart.
+Require their smooth conic-discriminant quintic and the non-Galois
+quartic tower of Proposition 3.6. Write \(\widetilde H,H\) for the
+curves of genera 11 and 6, and \(D',D_0\) for the reflection
+quotients of genera 4 and 2. Define \(s\) by its quotient of genus
+four to avoid any sign ambiguity between the two lifts. The top map
+\(q:\widetilde H\to D'\) has eight branch points. Its pullback on
+Jacobians is injective. Indeed \(q_*\mathcal O=\mathcal O\oplus L^{-1}\)
+with \(\deg L=4\), so a degree-zero bundle whose pullback has a
+section must be trivial. Pullback embeds the connected Prym
+\(P(D'/D_0)\) into \(A=P(\widetilde H/H)\). Its image is the whole
+connected \(s\)-fixed part of \(A\) by the difference of quotient
+genera. On \(A\) the two lifts of the reflection differ by negation.
+Since \(h\) has three positive directions, this image is \(B\).
+Pullback multiplies Jacobian polarizations by two. The Jacobian theta
+restricts to twice the principal Prym theta in both towers (étale
+upstairs, two branch points downstairs). Hence the restriction from
+\(A\) is \(2\Xi\), in agreement with the fixed-line construction.
+Proposition 3.6 identifies the lower Prym as a principally polarized
+variety with \(J(C_{a,b})\) for the sextic in (3.5). Thus the two
+genus-two curves agree geometrically by Torelli. The equality of
+polarization morphisms follows integrally by cancelling two. The model
+at \(b=8\) requires a separate analysis.
+
+* The split kernel comes from the two root curves
+:PROPERTIES:
+:ID: org:01a237d7-0ba2-77ff-86b4-4b90380bbb46
+:ADDED: [2026-12-02 Wed 10:39]
+:END:
+
+In the six-axis chart label the axes \(\infty,0,1,2,3,4\), let
+\(g:j\mapsto j+1\), \(h:j\mapsto-j\), and take the root vectors
+\(d_1=e_1-e_4,\ d_2=e_2-e_3\). They span the integral minus
+lattice in \(\mathbf Z^6/\mathbf Z\mathbf1\). To see primitivity,
+set the infinity coordinate to zero. Anti-invariance then sets the
+zero coordinate to zero and determines one coordinate from each pair.
+Let \(E\) be the norm axis and \(R=E/\ell_3\) the root elliptic curve.
+The root inclusions span \(B\). The six-axis form on the two root
+vectors is \(12I_2\). Passing through the common degree-three quotient
+gives \(4I_2\) for the pullback from \(A\), or \(2I_2\) from \(B\).
+The sum of root maps is therefore a polarized isogeny
+\[
+      R^2\longrightarrow (B,\Xi),\qquad \deg=4 .
+\]
+Its kernel is contained in \(R[2]^2\). It meets neither coordinate
+axis nor the diagonal: for a primitive coefficient direction in the
+span of \(d_1,d_2\) the exotic kernel contains no nonzero pure binary
+tensor. Equivalently, apply the six-axis kernel before the odd
+three-isogeny. Thus the kernel is the graph of an automorphism
+\(\nu\) of \(R[2]\) with no nonzero fixed point, necessarily of order
+three. The ordered root pair chooses between \(\nu\) and \(\nu^{-1}\).
+The dual degree-four isogeny has split target \(R^2\).
+
+If \(R\) is non-CM, all elliptic subvarieties of \(R^2\) have
+primitive integer slopes \((a,b)\) up to sign. Each maps injectively
+to \(B\) by the pure-tensor observation. Conversely every elliptic
+subvariety of \(B\) has such a connected preimage. Its polarization
+degree is \(2(a^2+b^2)\). Only the two coordinate curves have degree
+two. Any split Richelot quotient yields two such curves by the dual
+isogeny: the product coordinates pull back the principal polarization
+with degree two, and a degree-one elliptic subvariety would decompose
+the principally polarized genus-two Jacobian. Therefore the split
+Richelot kernel is unique.
+
+The endomorphism \(\theta=g+g^{-1}\) preserves \(B\), is self-adjoint
+and acts on the ordered root vectors by the matrix
+\(\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)\).
+It satisfies \(\theta^2+\theta-1=0\). Thus \(B[2]\) is two-dimensional
+over \(\mathbf F_4\). The five scalar lines are isotropic for the
+principal Weil pairing: for any scalar \(a=b^2\),
+\(\langle x,ax\rangle=\langle bx,bx\rangle=0\).
+These are precisely the scalar-stable maximal isotropic subgroups.
+The unique split kernel is one of them since \(\theta\) commutes with
+the root-sum isogeny with the displayed action on its source. The
+pairing used here is that of \(\Xi\). Restricting the cubic pairing on
+two-torsion gives zero.
+
+* The branch involution and elliptic periods in the published sextic
+:PROPERTIES:
+:ID: org:01a237d7-0ba2-77ff-86b4-4b8f5c7754d8
+:ADDED: [2026-12-02 Wed 10:39]
+:END:
+
+Write the marked cubic as \(F+\lambda G_3\) in the [[file:../C1307/index.org][C1307 convention]],
+and put \(s=(6+\lambda)/\lambda,\ w=\sqrt5/s,\ z=s^2=5/w^2\).
+Use a primitive fifth root \(\zeta\) with \(\sqrt5=1+2(\zeta+\zeta^{-1})\).
+In trace-zero coordinates take \(Z_\infty=-5h\) and
+\(Z_j=h+\sum_{k=1}^4x_k\zeta^{jk}\). The ten orbit triples are the
+translates of \(\{\infty,0,1\}\) and \(\{0,1,3\}\).
+After dividing by \(6+\lambda\), the coefficients at
+\(h^3,hx_1x_4,hx_2x_3,x_1^2x_3+x_4^2x_2,x_2^2x_1+x_3^2x_4\) are
+\[
+ (A,B_0,C,D,E_0)=
+ (-20,\ 5(1-3w),\ 5(1+3w),\ 5(1+w)/2,\ 5(1-w)/2).
+\]
+Substitute \(h=y,\ (x_1,x_4)=\beta(x,z_0),\
+(x_2,x_3)=\gamma(u,v_0)\) with
+\(\beta=C/(2E_0),\ \gamma=D\beta/(2E_0)\).
+After dividing by \(E_0\gamma^2\beta\), the standard cubic of Lemma 1.2
+of the order-five paper has parameters
+\[
+ a=-\frac{32(1-w)^4}{(1+w)^2(1+3w)^3},\qquad
+ b=\frac{8(1-3w)(1-w)^2}{(1+3w)(1+w)^2}.
+\]
+These rational-function identities apply wherever the chart and the
+sextic are regular and smooth.
+
+For their sextic coordinate \(t\), set
+\(v=((w+1)/t+2w)/(1-w)\). The branch involution is simply
+\(v\mapsto5/v\). Indeed substitute \(t=(w+1)/((1-w)v-2w)\)
+in (3.5) and homogenize to degree six. The resulting polynomial
+\(H\) satisfies \(v^6H(5/v)=125H(v)\). Conjugating by
+\(v=\sqrt5(1+x)/(1-x)\) gives an even sextic \(\sum_{i=0}^3c_i x^{2i}\).
+One elliptic quotient has cubic coefficients \((c_0,c_1,c_2,c_3)\),
+the other has their reverse, via \(x\mapsto1/x\) on the hyperelliptic
+model. Direct substitution in the cubic discriminant formula gives
+the same invariant for both:
+\[
+ j=\frac{(3w^2+5)^3(27w^2+5)}{5w^6}
+   =\frac{(z+3)^3(z+27)}z=j(R).
+\]
+This calculation checks the period independently of the root-lattice
+proof. Equality of \(j\) by itself would leave a twist. In the \(t\)
+coordinate the paired roots satisfy
+\[
+ (-w^2+10w-5)tt'+2w(w+1)(t+t')+(w+1)^2=0.
+\]
+It makes the three quadratic factors members of one linear pencil,
+as required for a split Richelot quotient.
+
+* The degree-five gluing in the cubic
+:PROPERTIES:
+:ID: org:01a237d7-0ba2-77ff-86b4-4b8ec8c2f766
+:ADDED: [2026-12-02 Wed 10:39]
+:END:
+
+Let \(P=(g-1)A\). The map \(m:B^2\to P,\ (u,v)\mapsto u+gv\)
+is an isogeny: the distinct rotation eigenspaces are interchanged
+in pairs by reflection, so the two tangent surfaces are complementary.
+Using \(h|_B=-1\), the two mixed entries of \(m^*\Theta_A\) agree,
+and their sum is the restriction pairing composed with \(\theta\).
+Thus in the principal marking \(\Xi\) the matrix is
+\[
+           \begin{pmatrix}2&\theta\\\theta&2\end{pmatrix}.
+\]
+Its polarization has degree \(25\): its determinant over
+\(\mathbf Q(\sqrt5)\) is \(4-\theta^2=3+\theta\) of norm five,
+and the rational first homology of \(B\) has rank two over that
+field. The [[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/02-six-axis-polarization.tex][six-axis polarization calculation]] already gives \(P\)
+polarization type \((1,1,1,5)\). Therefore \(\deg m=1\).
+The order-five moving fourfold is *isomorphic as an abelian variety*
+to the square of the actual genus-two Jacobian, with the displayed
+nonproduct polarization. The existing degree-25 isogeny
+\(E\times P\to A\) identifies the two polarization kernels
+anti-isometrically. On \(B^2\) the latter is precisely
+\(\{(-v,v):v\in B[2-\theta]\}\): \(2-\theta\) has norm five, the
+displayed subgroup has order 25 and the matrix kills it.
+This gives the genus-two interpretation of the previously computed
+five-primary gluing. In particular this product-to-cubic map has no
+kernel at two.
+
+* What crosses between the reciprocal partners
+:PROPERTIES:
+:ID: org:01a237d7-0ba2-77ff-86b4-4b8dee303421
+:ADDED: [2026-12-02 Wed 10:39]
+:END:
+
+Write \(w'=5/(27w)\), so \(z'=729/z\). The [[file:../C1308/report--reciprocal-pair.org][reciprocal elliptic
+comparison]] gives a three-isogeny \(R_z\to R_{z'}\) after the specified
+quadratic twist; for \(z=-11\) its twist parameter has square root
+\(3\cdot7/z\). On the common marked field use the ordered root inclusions,
+or work geometrically. The isogeny carries the order-three operator on
+elliptic two-torsion to one of the two order-three operators on the
+target. If it is inverse to the selected one, compose on squared factors
+with \((u,v)\mapsto(v,-u)\). This sends the graph of \(\nu\) to the graph
+of \(\nu^{-1}\) and conjugates the displayed matrix for \(\theta\) to
+\(-1-\theta\). The diagonal three-isogeny now descends through both
+graphs to an isogeny of genus-two Jacobians of degree nine. Pulling
+back to the root square shows that it pulls the target principal
+polarization back to three times the source one. Its kernel is the
+image of the two copies of the cyclic three-isogeny kernel. It
+identifies the five Richelot kernels and the split member. Quadratic
+twisting by negation acts trivially on the Jacobian two-torsion.
+
+There is also an exact recipe for the residual representation. On a
+marked field with the root maps and \(\nu\) defined, choose a matrix
+\(N\) on \(R[4]\) lifting \(\nu\). A point of \(B[2]\) lifts to a pair
+\((P,Q)\in R[4]^2\) with \(2Q=\nu(2P)\), modulo the graph on
+\(R[2]\). Coordinates \((a,b)=(2P,Q-NP)\) identify the quotient
+with \(R[2]^2\) as an additive group. If \(M\) is the Galois matrix
+on \(R[4]\), its action in these coordinates is
+\[
+ (a,b)\longmapsto\bigl(\bar M a,\
+             \bar M b+((MN-NM)/2\bmod2)a\bigr).
+\]
+The commutator is even since \(\nu\) is defined. In particular over
+the two-division field the representation is trivial exactly when the
+four-division image commutes with \(N\) modulo four. Changing the lift
+only changes coordinates. This explains how a split six-axis marking
+can coexist with moving Richelot kernels.
+
+** Exact image on the 176c2 reciprocal pair
+:PROPERTIES:
+:ID: org:01a237d7-0ba2-77ff-86b4-4b8ce7ff334e
+:ADDED: [2026-12-02 Wed 10:39]
+:END:
+
+Work over \(K=\mathbf Q(\zeta_5,\sqrt{-11})\), so the six axes,
+rotation and reflection are marked. The six branch points encode
+two-torsion faithfully by the even-subset construction. The
+self-adjoint scalar makes Galois act through \(\mathrm{SL}_2(\mathbf F_4)\):
+trace duality recovers a nondegenerate alternating \(\mathbf F_4\) form
+from the principal Weil pairing. The unique split kernel is rational
+and its stabilizer has order twelve and is isomorphic to \(A_4\).
+Both elliptic periods are nonintegral rational numbers on these
+fibres, hence non-CM.
+
+The following primes split completely in \(K\). For each row \(w^2=-5/11\)
+and the reciprocal \(w'\) is chosen as above. Both reduced sextics have
+unit discriminant and the displayed factor degrees.
+
+| Prime | \(w\) | \(w'\) | Both Frobenius patterns |
+|-------+-------+--------+-------------------------|
+|    31 |    15 |     18 | \(3,3\)                 |
+|   311 |    58 |     57 | \(1,1,1,1,1,1\)         |
+|   401 |     6 |    354 | \(1,1,2,2\)             |
+
+Thus each image in \(A_4\) contains elements of orders three and
+two. There is no subgroup of order six in \(A_4\), so both images
+are all of \(A_4\). Its action on the five scalar lines fixes one
+and is transitive on the other four. The odd isogeny above identifies
+the two full representations over the marked field, so their
+two-division fields coincide. This last assertion uses the graph
+construction and the reciprocal elliptic comparison; equality of
+a few Frobenius rows alone would not suffice.
+
+The six branch points themselves form a single orbit. Burnside's
+formula counts \((6+3\cdot2+8\cdot0)/12=1\) using the two
+nonidentity cycle types above. There is nevertheless a three-letter
+marking which does transport. In the even sextic the six points are
+\((\pm\sqrt{u_i},0)\), where \(u_i\) are the three roots of the
+elliptic quotient cubic. The quotient map sends each opposite pair
+to one nonzero point of \(R[2]\), with the point over infinity as
+origin. Thus the three pairs are the three nonzero elliptic
+two-torsion points as a Galois set. Their splitting field is the
+cyclic cubic field \(K(R[2])=K(176\mathrm c2[2])\), since the root
+and norm curves are three-isogenous and twists preserve two-torsion.
+Over that field the remaining Galois group is the normal Klein four
+subgroup. Adjoining the square roots of any two of the three roots
+of the even-model cubic gives the common genus-two division field:
+the three sign changes have even total parity. This yields a
+radical description directly from the published equation.
+
+* Source boundaries and mystery ledger
+:PROPERTIES:
+:ID: org:01a237d7-0ba2-77ff-86b4-4b8b66011ad4
+:ADDED: [2026-12-02 Wed 10:39]
+:END:
+
+- [[https://arxiv.org/abs/1506.05346][Van Geemen and Yamauchi]], partial, §§1–3, especially Propositions
+  2.1, 3.3–3.6 and §3.7. The order-five authors already obtain the
+  maximal real order on the genus-two Jacobian. Cache =arXiv:1506.05346=,
+  SHA-256 =f263d78728391fc9c1ff836293a484e5caec66b3178ecab3aa1d54b14855baed=.
+- [[https://arxiv.org/abs/1002.4467][Roulleau]], partial, §3.1, Corollary 8, Lemmas 6 and 9. The conic
+  double cover on the Fano surface and the sign of the geometric
+  involution are his. Cache =arXiv:1002.4467=, SHA-256
+  =c66706bfa8977656043a8c068d9f2cabc7e72dc0f53eac3fab680ac82172c7bd=.
+- [[https://arxiv.org/abs/2210.14397][Casalaina-Martin, Marquand and Zhang]], partial, arXiv Theorem 2.9.
+  Their polarized identification already supplies the factor of two.
+  Cache =arXiv:2210.14397=, SHA-256
+  =6a8ce41af47def059a90f987f65cdda22c9540357d23ba80bdccc2dc8b351874=.
+
+| Question | Outcome or remaining test |
+|----------+---------------------------|
+| Which five kernels can the two domains share? | The reciprocal genus-two Jacobians share all five through an odd polarized isogeny. The constant axis matchings cannot label them equivariantly over the marking field. |
+| Where do the four moving kernels get their field? | The commutator on elliptic four-torsion gives it. On the 176c2 pair the projective action is the full tetrahedral group. |
+| Is there a canonical cycle correspondence on the two Fano surfaces? | The quotient and isogeny give correspondences on the Jacobians. Compute the induced map on the two marked genus-two divisors and their translations in the Albanese before drawing a conclusion about the Fano normal function. |
+| How general is divisor generation on clustered elliptic products? | This comparison supplies actual correspondences on an isogeny locus. The integral gluing of multilinear Hodge lattices across a second branching vertex remains the C1311 proof target. |
+
+Replay the exact identities and Frobenius rows from the Othello root with
+=gp -fq notes/C1311/reciprocal-richelot.gp= (PARI/GP 2.17.3).
