@@ -34,7 +34,9 @@ test at 349 and the separate local condition at seven. The
 [[file:report--mirror-unit-equation.org::#strict-surface][strict abelian-surface comparison]] preserves both marked evaluations and
 the [[file:report--mirror-unit-equation.org::#genus-three-source][genus-three construction]] gives a global divisor search with automatic
 valuation control. Its [[file:report--quadratic-mirror-divisors.org][quadratic divisor search]] proves a sharp local pole
-threshold at seven and excludes five bounded coefficient families. The
+threshold at seven. The [[file:report--mirror-jacobian-two-descent.org][genus-three 2-descent]] now has a complete local
+map. Its [[file:report--mirror-isogeny-and-fermat.org][Fermat quotient and degree-seven isogeny]] identify the possible
+contribution from torsors. The
 [[file:../cubic-threefolds/findings.org::#twist][census on the minus-nineteen twist]] leads to this card's open geometric task.
 
 * Scope and gate

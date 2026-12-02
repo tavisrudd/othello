@@ -1,0 +1,209 @@
+#+title: The 2-Selmer localization map for the mirror Jacobian
+#+date: 2026-12-01
+
+* What remains global
+:PROPERTIES:
+:ID: org:01a2354c-3c27-7022-a55d-c8a07e5d3d1b
+:ADDED: [2026-12-01 Tue 22:48]
+:END:
+
+Let \(J=\operatorname{Jac}(Dy^2=1-4x^7)\), \(F=E_3\), and
+\(G=\operatorname{Gal}(F/L)=C_3\). Write a superscript \( * \) for the
+nontrivial factor of \(\mathbb F_2[G]=\mathbb F_2\times\mathbb F_4\).
+The ordinary 2-Selmer group satisfies the exact formula
+\[
+ s=\dim_{\mathbb F_4}\operatorname{Sel}_2(J/F)^*
+   =c+66-\operatorname{rank}_{\mathbb F_4}\lambda .
+\]
+All local conditions defining \(\lambda\) are explicit. Its target dimensions
+over \(\mathbb F_4\) are 48 above two, 16 above 11, and two above 47.
+The global source has dimension \(66+c\). Neither its class-group term
+\(c\) nor the rank of the map on global generators has been computed.
+In particular \(s=0\) requires both \(c=0\) and a surjective localization.
+The [[file:report--quadratic-mirror-divisors.org][divisor search]] and the
+[[file:report--mirror-isogeny-and-fermat.org][degree-seven isogeny interpretation]] explain why vanishing matters at 349.
+
+Take \(B=F(2^{1/7})\), \(B_0=L(2^{1/7})\), and invert the primes above
+11 and 47 in all four fields. Then \(c\) is the dimension over \(\mathbb F_4\)
+of the faithful part of the kernel of the norm on the two-torsion of the
+\(S\)-class groups from \(B\) to \(F\). The branch algebra of the curve
+is \(B=F(t)\), \(t^7=1/4\). The odd-degree hyperelliptic descent identifies
+global cohomology with the norm kernel on squareclasses. The inverse to
+passage modulo base squareclasses sends \(u\) to \(u/\mathrm N(u)\)
+modulo squares. Both the branch norm and the cubic projector split on
+squareclasses, on units modulo squares, and on class-group two-torsion.
+[[https://www.sciencedirect.com/science/article/pii/S0022314X8571044X][Schaefer's odd-degree 2-descent]]
+
+The exact virtual-unit sequence, with valuations even outside \(S\),
+gives the claimed source. The signatures of \(B,B_0,F,L\) are
+\((12,162),(4,54),(12,18),(4,6)\). The ordinary unit contribution is
+\(((174-58)-(30-10))/2=48\) over \(\mathbb F_4\). Inverting 11 and
+47 adds 18. To see this, count the roots of the branch polynomial in
+Frobenius orbits at each place and subtract one for the base norm.
+The change from \(L\) to \(F\), divided by two, is 16 at 11 and two at
+47. These are also the local quotient dimensions at those primes.
+
+| Prime | Places of L, with multiplicity and absolute (e,f) | Absolute (e,f) in F above each | Local condition |
+|-------+---------------------------------------------------+--------------------------------+-----------------|
+| 2 | one (2,2), one (6,2) | (6,2), (6,6) respectively | Dyadic basis below |
+| 7 | one (8,2) | (24,2) | Local cohomology zero |
+| 11 | eight (1,2) | (1,6) | Unit coordinates zero |
+| 47 | one (2,2), two (6,1) | (6,2), (6,3) respectively | Unit coordinates zero |
+| 349 | two (1,1), two (7,1) | three copies at each | Good reduction, even valuations suffice |
+
+The relative quadratic discriminant over \(L\) has absolute norm
+\(2^{36}7^2 11^{16}47^4\). The untwisted curve has good reduction outside
+seven, including at two by the integral model \(z(1-z)=x^7\).
+At all remaining odd primes the unramified condition is even valuation.
+Above seven the polynomial \(T^7-2\) translated by 2 is Eisenstein
+over \(\mathbb Q_7\) and the base ramification indices are prime to
+seven. The branch algebra is a field of odd degree there. Norm on local
+squareclasses is an isomorphism at this odd residue characteristic.
+The real norm kernel on squareclasses is trivial because only one
+finite branch point is real.
+
+* A full dyadic basis from three families of divisors
+:PROPERTIES:
+:ID: org:01a2354c-3c27-7022-a55d-c89f399b0e22
+:ADDED: [2026-12-01 Tue 22:48]
+:END:
+
+Normalize \(v_K(2)=6\) at either dyadic completion \(K\) of \(F\).
+Write \(f=[k:\mathbb F_2]\), either 2 or 6. The odd valuation of \(D\)
+is respectively 15 or 5. The branch field \(A=K(t)\) is totally ramified
+of degree seven, with \(v_A(t)=-12\), \(v_A(2)=42\). A unit of depth
+\(d\) differs from one by an element of valuation \(d\).
+
+| Degree of local divisor \(j\) | Leading depths of its independent Kummer classes |
+|-------------------------------+--------------------------------------------------|
+| 1 | 9, 23, 37, 51, 65, 79 |
+| 3 | 13, 27, 41, 55, 69, 83 |
+| 5 | 3, 17, 31, 45, 59, 73 |
+
+For \(j=1,3,5\), choose \(b=-DY^2/4\) of valuation \(-m\), with \(m\)
+odd and \(d=7m-12j\) between zero and 84. For each \(r^j=b\), the equation
+\(x^{7-j}(x^j-b)=1/4\) has a unique root near \(r\). Indeed \(u=x/r\)
+satisfies \(u^{7-j}(u^j-1)=1/(4r^7)\); the derivative at one is the
+unit \(j\), so \(v_K(u-1)=d/j\). The \(j\) roots, together with
+\(y=Yx^{(7-j)/2}\), give a divisor over \(K\). Subtract \(j\) times
+infinity. Its 2-Kummer class modulo base squareclasses is \(P=\prod(1-t/x)\)
+by the monic model \(X=-4Dx\). The factors discarded in this normalization
+have product in \(K^\times\).
+
+In the product one may replace \(x\) by \(r\) through depth \(d\):
+each replacement has depth at least \(8d/j>d\). Thus \(P\) first
+differs from one by \(-t^j/b\). Its norm is also one modulo depth \(d\),
+and the norm belongs to \(K\), so its first possible depth in \(A\)
+is strictly larger since \(7\nmid d\). The norm-corrected class has
+the same leading residue. As the leading residue of \(Y\) varies, its
+inverse square gives every nonzero residue coefficient. Choose an
+\(\mathbb F_2\)-basis of \(k\) in each of the 18 layers. A square unit
+cannot have an odd leading depth below \(2v_A(2)=84\), by expanding
+\((1+a)^2\). Taking the first nonzero layer in any relation proves
+independence. The local index formula gives
+\(\dim J(K)/2J(K)=3[K:\mathbb Q_2]=18f\), since \(J(K)[2]=0\).
+This proves spanning. The quotient has the other 18 odd nonmultiples
+of seven below 84, with residues \(1,4,5\bmod7\), as its associated
+graded. Membership of an actual unit requires the higher terms of the basis.
+
+Those terms are field-independent polynomials to the required precision.
+Put \(V=t^j/b\), take \(s(\xi)=\xi(1-s(\xi)^7)^{1/j}\) at zero, and
+define \(G_j(V)=\prod_{\xi^j=V}(1-s(\xi))\). Then \(P=G_j(V)\).
+Lagrange inversion on \(\log(1-s)\), followed by the sum over the
+\(j\) conjugates, gives
+\[
+ -k[V^k]\log G_j=(-1)^h {k-1\choose h},\qquad h=\lfloor(jk-1)/7\rfloor.
+\]
+The largest powers needed are \(9,6,28\) for \(j=1,3,5\). Terms of
+depth above 84 are squares. The [[file:../../../ergodis-private/analysis/miller-grid/mirror_two_descent.json][coefficient lists]] were checked independently
+by formal series reversion and a resultant.
+
+The same proof works for \(Dy^2=1-4x^n\) over any dyadic local field
+with \(e=v_K(2)\), \(n\ge3\) odd, \(\gcd(n,2e)=1\), and \(v_K(D)\)
+odd. Use every odd \(j<n\), \(d=nm-2ej\) with odd \(m\) and \(0<d<2ne\).
+The root valuation forces the branch field to have degree \(n\).
+The error has depth at least \((n+1)d/j>d\). There are \(e\) depths
+per \(j\), giving \((n-1)ef/2\) independent classes, the full dimension.
+This extension is a consequence of the calculation here. Its priority
+relative to general dyadic descent algorithms has not been assessed.
+
+* An explicit local condition at every odd ramified place
+:PROPERTIES:
+:ID: org:01a2354c-3c27-7022-a55d-c89e82916ee9
+:ADDED: [2026-12-01 Tue 22:48]
+:END:
+
+Use \(c_0=-4D\) as the odd-valuation coordinate for a squareclass.
+For a Frobenius-stable even subset \(I\) of the seven residue roots
+\(t_i^7=1/4\), the local torsion Kummer class has valuation mask \(I\).
+In a component indexed by \(j\notin I\) its unit part is
+\(\prod_{i\in I}(t_i-t_j)\). In a selected component divide off \(c_0\)
+and take \(\prod_{i\notin I}(t_i-t_j)\). The cancelled zero factor in
+the monic model is replaced by the polynomial derivative modulo
+squares. Distinct parity masks prove independence and the odd-place
+local index is \(\#J(K)[2]\), proving exhaustion.
+
+At 11 all relevant residue fields contain \(\mathbb F_{11^2}\), and
+the roots over \(\mathbb F_{11}\) are in \(\mathbb F_{11^3}\). Every
+difference is a square in the compositum. At 47 take \(Q=47^3\).
+The differences between distinct seventh roots of unity in
+\(\mathbb F_{Q^2}\), after multiplying by a base root in \(\mathbb F_{47}\),
+are squares. Indeed \((u-v)^{Q-1}=-1/(uv)\), and \((Q+1)/2\) is even
+and divisible by seven. Grouping the differences into Frobenius
+orbits expresses each unit part as products of norms of squares:
+a pair containing a nonrational root already generates the full
+splitting field over the indicated residue component, at 11 as
+well as at 47. Thus all unit masks are zero. The same rule fails
+at 13. Native Ergodis tested the residue norms, and Evolve recovered
+the zero-unit rule on the two nontrivial residue extensions,
+classifying all 1,366 and 22 held-out rows respectively.
+
+* Global generators and the first excluded span
+:PROPERTIES:
+:ID: org:01a2354c-3c27-7022-a55d-c89d019f4b13
+:ADDED: [2026-12-01 Tue 22:48]
+:END:
+
+Let \(y\) be the recorded compact integral generator of \(F/L\) and
+\(\alpha^7=2\). The 1,008 primitive tuples \((a,b,c,d)\) up to sign
+with coefficient bound three and \(ad-bc\ne0\) give
+\(\beta=(ay+b)-(cy+d)\alpha\). Even after applying both the septic norm
+projection and \(1-\sigma\) for cubic rotation, *no nonempty product*
+of these generators belongs to the required global virtual-unit space.
+
+Here is a factorization-free certificate. Set \(N=(ay+b)^7-2(cy+d)^7\).
+From \(|N_{F/\mathbb Q}N|\) remove all prime factors shared with
+\(2\cdot7\cdot11\cdot47(ad-bc)N_{L/\mathbb Q}\operatorname{Tr}_{F/L}N\)
+or with the absolute norms of other rows. The residual integer is a
+nonsquare in each row. At a prime of odd multiplicity choose a place
+of \(F\) where \(N\) has odd valuation. Coprimality with the determinant
+puts \(\beta\) on just one linear branch; the other branches acquire
+odd parity on division by the septic norm. Nonvanishing of the cubic
+trace modulo the prime means some cubic conjugate has no valuation
+there. Hence the valuation vector is moved by rotation, and its
+difference survives at some place over this same rational prime.
+The prime occurs in no other row. A product tree checks exclusivity.
+This explains why a larger search for short expressions is a poor
+substitute for actual relative \(S\)-units or class relations.
+
+* Evidence and mystery ledger
+:PROPERTIES:
+:ID: org:01a2354c-3c27-7022-a55d-c89c6e7a4e21
+:ADDED: [2026-12-01 Tue 22:48]
+:END:
+
+The [[file:../../../ergodis-private/analysis/miller-grid/mirror_two_descent.py][adapter]] uses standalone PARI for the field tower, branch norms and
+resultants, native Ergodis for residue characters, and Ergodis-Evolve
+for blind holdout. Its [[file:../../../ergodis-private/analysis/miller-grid/mirror_two_descent.json][output]] pins both field inputs. From the private
+checkout set =PYTHONPATH=../ergodis/python= and run the adapter with
+=--notes ../othello/notes/C1308=, =--rpc= pointing to =ergodis-rpc= and
+=--evolve= pointing to the standing =hadamard= worker. Compare stdout
+byte-for-byte with the output.
+
+- *Settled.* Every localization condition is known, including complete
+  dyadic representatives. The local calculation at 349 enters the
+  marked seven-descent and does not impose a special 2-Selmer condition.
+- *Open.* Compute the mixed \(S\)-class component \(c\) or certify
+  ranks of localization on genuinely global relative units. A nonzero
+  \(c\) already precludes this 2-descent proving zero rank growth.
+  A positive 2-Selmer dimension alone does not establish any rank growth.

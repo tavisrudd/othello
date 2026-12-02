@@ -181,16 +181,11 @@ are in the [[file:../../../ergodis-private/analysis/miller-grid/mirror_quadratic
   root after scaling. The strict and marked conditions also coexist
   on explicit degree-two local divisors in the separately prescribed boxes.
 - *Open.* Does the mirror curve supply any global marked divisor?
-  A height-independent next test is the nontrivial cubic component of
-  \(\operatorname{Sel}_2(J_D/E_3)\). Since
-  \(\mathbb F_2[C_3]=\mathbb F_2\times\mathbb F_4\), Kummer injection
-  bounds the rank growth over \(L\) by twice the dimension of this
-  component over \(\mathbb F_4\). If it vanishes, torsion-freeness makes
-  every point of the Jacobian fixed by cubic rotation. The evaluation
-  is equivariant since the rotation fixes \(\sqrt D\). Its faithful
-  component then vanishes in every divisor degree.
-  A positive upper bound would still require a global point or another
-  obstruction. The mirror Selmer group can also contain torsor classes.
+  The [[file:report--mirror-jacobian-two-descent.org][2-descent now determines the entire local map]].
+  Its global class-group term and localization rank remain unknown.
+  Vanishing of the nontrivial 2-Selmer component would rule out a
+  global marked divisor in every degree. The [[file:report--mirror-isogeny-and-fermat.org][degree-seven isogeny]]
+  identifies the corresponding obstruction from torsors.
 
 The [[file:../../../ergodis-private/analysis/miller-grid/mirror_quadratic_divisors.py][search adapter]] checks its support and ordinate tables independently
 by exhausting both ordinate coefficients at 17 and 29. At repeated

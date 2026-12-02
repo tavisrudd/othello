@@ -490,7 +490,14 @@ admissible valuations everywhere. For quadratic divisors, any ordinate line
 with poles of order at most two at seven gives an irreducible septic.
 Order three admits local quadratic divisors. Five bounded families fail
 at other primes, including two built to pass seven and both marks at
-349. The global marked image is open. [[file:../C1308/report--quadratic-mirror-divisors.org][Sharp local bound, residue rules and global search]]
+349. [[file:../C1308/report--quadratic-mirror-divisors.org][Sharp local pole bound and search]]
+
+The [[file:../C1308/report--mirror-jacobian-two-descent.org][genus-three 2-Selmer computation]] has an explicit localization target
+of dimension 66 over the four-element field. Its global rank is open.
+The [[file:../C1308/report--mirror-isogeny-and-fermat.org][Fermat quotient and its degree-seven isogeny]] identify exactly how
+points and torsors can contribute to the strict mirror group. An explicit
+isogeny preserves the rank and 2-Selmer group across three cubic fields
+and kills the marked residue on transferred points.
 
 - [[file:../C1308/report--seed-local-unit-equations.org][Five local equations at seven]], [[file:../C1308/report--relative-ray-and-fixed-support.org][the surviving valuation]] and [[file:../C1308/report--tate-line-residue.org][the Tate residue at 349]]
 - [[file:../C1308/report--reflected-ray-bound.org][Reflected conductor and three residue-field equations]], [[file:../C1308/report--septic-obstruction-at-349.org][degree-seven detecting extensions]] and [[file:../C1308/report--fixed-tate-witness.org][the marked ideal and the two-place criterion]]
