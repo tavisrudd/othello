@@ -515,14 +515,24 @@ order-seven residue on the edge.
 The Miller reference space now has all 2,211 basis functions.
 Elliptic regularity leaves 4,560 functions, vanishing at the two
 reduced fibres leaves 2,280, and the 69 jets at one cusp finish the
-construction. The evaluation at the two marked vertices and their
-deck transforms has rank 24 over \(\mathbb F_{349}\), so all four
-sextic values can be prescribed independently. We have evaluated the
+construction. The deck involution has 96 fixed points. Their parity
+forces independent interpolation at the four sextic CM markings
+(rank 24) and after adding the first quadratic support point (rank 26).
+Among the four-point support orbits disjoint from the markings, at
+most one can give rank 27 in place of 28.
+[[file:../C1308/report--modular-miller-sections.org::#forced-interpolation][Fixed-point argument and boundary case]]
+
+We have evaluated the
 63 generators at the first supersingular support orbit. Labelled
 47-kernels can be recovered from their tangents, and 49,152 coefficient
-frames cover the node calculation. New signed schedules need 959
-ordinary operations and 131 marked witnesses in total. The two
+frames cover the node calculation. Signed schedules need 959
+ordinary operations and 131 marked witnesses in total. Leading pole
+coefficients certify the two-section pencil, and its missing quadratic
+directions form \(H^1(Y,\mathcal O_Y)\). A single class of the marked
+CM edge controls the choice of seventh root in both rows. It is
+nonzero in the Jacobian. Its divisibility by seven and the two
 Hecke residues remain open.
+[[file:../C1308/report--bounded-miller-at-349.org::#local-pencil][Local pencil and quadratic complement]] · [[file:../C1308/report--principal-miller-divisors.org::#carry-character][Common class in the quadratic twist of the Prym]]
 [[file:../C1308/report--bounded-miller-at-349.org::#five-reductions][Five reductions, first support values and replay]]
 [[file:../C1308/report--mixed-hecke-orbit.org::#reference-basis][Reference basis, proof and interpolation certificate]]
 

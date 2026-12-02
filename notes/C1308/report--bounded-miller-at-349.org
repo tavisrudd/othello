@@ -87,6 +87,7 @@ matrix. Signed divisor multiplicities still belong to individual sheets.
 
 ** Two multipliers suffice above degree two
 :PROPERTIES:
+:CUSTOM_ID: local-pencil
 :ID: org:01a23477-02b5-7673-bb77-3dbc9ed50767
 :ADDED: [2026-12-01 Tue 18:55]
 :END:
@@ -108,11 +109,36 @@ A rational point imposes one condition on \(s_1\). Any nonrational
 closed point imposes at least two because \(L\) is very ample and
 separates conjugates. The union bound for failure is at most
 \(24/349+1116/349^2<0.078\). This proves existence over the ground
-field. A specific multiplier remains to be extracted. One exact test
-for a proposed pair is full rank 11,049 for
-\((a,b)\mapsto s_0a+s_1b\) from \(H^0(2H')^2\) to \(H^0(3H')\).
-A common zero forces rank loss, and the pencil sequence gives
-surjectivity for a pair without a common zero.
+field. A specific multiplier remains to be extracted.
+
+There is a local test for any candidate \(s\). Put \(D=H'\) and
+\(A_D=H^0(D,\mathcal O_D)\), of dimension 4,419. The canonical section
+\(s_0=1\) has zero divisor \(D\), including multiplicities. Quotienting
+degree two and degree three by multiples of \(s_0\) gives respectively
+\(H^0(D,L^2|_D)\) and \(H^0(D,L^3|_D)\) by Riemann–Roch. Modulo these
+multiples, \((a,b)\mapsto s_0a+sb\) is simply multiplication by
+\(s|_D\). At a point of multiplicity \(m\), a local frame identifies
+this map with multiplication in \(\mathcal O_{Y,p}/(z^m)\).
+The candidate passes exactly when its constant coefficient is nonzero at every
+point of the reduced support. In the rational-function model this says
+that \(s\) attains the full allowed pole at every point of \(H'\).
+For nonzero \(s\), the defect from rank 11,049 is exactly
+\(\deg H'-\deg(s)_\infty\), counting residue degrees. Thus the local
+test also identifies the missing pole orders of a failed candidate.
+
+For a passing \(s\), divide by it to trivialize \(L|_D\) and put
+\(V=\{(u/s)|_D:u\in H^0(L)\}\). The missing degree-two directions
+are described by the isomorphisms
+\[
+ H^0(L^2)/(s_0H^0(L)+sH^0(L))\simeq A_D/V\simeq H^1(Y,\mathcal O_Y).
+\]
+The first identification divides a restricted section by \(s^2\).
+The second is the restriction sequence for \(s_0\), using \(H^1(L)=0\).
+The dimensions are \(4419-2210=2209\). Candidate products \(uv\)
+can be selected by multiplying their two restrictions in \(A_D\) and
+testing independence modulo \(V\). The reduced support suffices to
+test a pencil. This quadratic calculation uses the full multiplicities
+of \(D\), and the selected products themselves supply the global lifts.
 
 For any passing pair the graded section ring is free over the polynomial
 ring in \(s_0,s_1\), with respectively *1, 2,209 and 2,209*
@@ -454,8 +480,14 @@ anchor jets cut out an explicit basis of 2,211 reference sections.
 The repeated endpoint invariants now resolve into individual 47-kernel
 polynomials using one tangent each. The first support frame has all
 63 generator values. A prime-field pencil exists for the ambient
-multiplications. Its explicit second section, the degree-two complement,
-and the two Hecke symbols remain to be computed.
+multiplications. The [[#local-pencil][leading pole coefficients]] now test any
+candidate for its second section. That section and the degree-two
+complement still need explicit representatives. The [[file:report--modular-miller-sections.org::#forced-interpolation][fixed-point count]]
+explains marked rank 24 and forces rank 26 with the first quadratic
+support point. Its complete orbit has rank 27 or 28. The
+[[file:report--principal-miller-divisors.org::#carry-character][marked Prym class]] is nonzero, and its divisibility by seven decides
+whether arbitrary rational deck-odd carry roots preserve the symbol.
+The two target residues remain to be computed.
 
 Run from this directory with SageMath 10.9. The first command
 regenerates the authenticated coefficient array if needed.
