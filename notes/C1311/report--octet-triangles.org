@@ -40,7 +40,9 @@ singleton slots and point classes, covered by the [[file:report--free-row-genera
 The same local-to-global conclusion holds when the condition is imposed
 at each of finitely many exceptional primes, with the corresponding
 threshold at each. These statements concern the eightfold itself.
-Arbitrary finite depths and the eight-slot CM case remain open. The background source check covered one published theorem in part,
+Arbitrary finite depths for eight slots in one non-CM isogeny class remain
+open. A direct product of CM elliptic factors, including eight in one
+class, already has [[file:report--integral-hodge-matchings.org::#cm][integral divisor generation]]. The background source check covered one published theorem in part,
 with zero sources read in full for this report.
 
 * The seven quadratic coefficients as bilinear forms
@@ -362,5 +364,5 @@ C1311_TRIANGLE_RANKS=1 gp -fq -s 256M "$base.gp" | (
 |----------+-------------|
 | Why do the 28 pair-times-sextet products repeatedly have rank six? | Settled. Ten of them, chosen from an integral Gale basis, give weighted triangle boundaries. Tree contact makes every threshold graph chordal and the diagonal-zero lattice saturated. |
 | How much can tangents add? | Settled for the quadratic layer. One suffices and the stretched examples require it. The single growing factor lies in the separate top degree. |
-| What remains before all elliptic eightfolds? | At finite depth, higher word coefficients of lifts may be nonintegral after leading normalization. Determine when the triangle decomposition lifts through the full word filtration, starting with two and three. CM factors have a different rational invariant space. |
+| What remains before all elliptic eightfolds? | At finite depth, higher word coefficients of lifts may be nonintegral after leading normalization. Determine when the triangle decomposition lifts through the full word filtration, starting with two and three. Direct CM products are covered separately by the norm-one torus argument. |
 | What remains before manuscript circulation? | External verification of the geometric balancing and the integral arguments, and the existing C1311 priority audit. This report makes no priority claim. |

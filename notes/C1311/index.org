@@ -167,19 +167,19 @@ covers primes at least five.
 :ADDED: [2026-12-02 Wed 01:04]
 :END:
 
-Review the local three-leaf proof, the mixed-conductor CM argument and
-the integral cubic correspondence. Complete a predecessor search beyond
-the two matching preprints before manuscript circulation. A fresh referee
-reviewed a supplied proof extract and recommended major revision for
-exposition and auditable inputs. It found the tripod and CM arguments
-credible. It did not inspect the integral chart, code, or new transfer
-and Cox reports. Review these new proofs in full, including the uniform
-specialization step. Review the distinct-branch proof's connected-image
-normalization, tree bijection, simultaneous unit minors and Pfaffian
-recursion. The new six-slot proof has had an outline-level referee read.
-Audit its integral balancing and mixed-isogeny corollary against the written
-proofs, and check predecessors for the unrestricted codimension-three
-statement before manuscript circulation. Broad priority remains open.
+Fable's [[file:report--fable-review.org::#correctness][independent review]] checked the general quartet and sextet
+proofs, row balancing, CM slots with unequal conductors, and the
+fixed-prime separated-depth basis. Its replays included the two explicit
+binary octets. The [[file:report--fable-followup.org::#normalization][independent homology check]] now compares all 64 projected
+Plücker coordinates with the six-slot kernel on a balanced example.
+The [[file:report--octet-depth.org::#gaps][depth proof]] displays the missing rational Pfaffian coefficients.
+
+Consolidate the proof of codimensions two and three for external
+review. The later shift and two-fourfold proofs, integral six-axis
+chart and cubic-power transfer still need independent review. Complete
+the predecessor search, including the integral Fourier and Pontryagin
+literature, before manuscript circulation. The [[file:report--fable-followup.org::#pencil][sharpness-pencil test]]
+explains what an extension to glued isogeny quotients would require.
 
 * TODO Lift the cubic-character divisor class to a Brauer class
 :PROPERTIES:

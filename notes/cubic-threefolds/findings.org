@@ -417,6 +417,15 @@ For a family modified only at that prime this gives integral Hodge
 algebraicity on the eightfold in every degree. The depth threshold
 depends on the chosen data. Arbitrary finite depths remain open.
 
+Fable's [[file:../C1311/report--fable-review.org::#correctness][review]] checked the general six-slot proof. A separate
+[[file:../C1311/report--fable-followup.org::#normalization][homology calculation]] verifies that balancing changes the projected
+content from four to one on the example with depths \((2,2,4,4,5,5)\).
+On the [[file:../C1311/report--fable-followup.org::#pencil][sharpness pencil]], every integral Hodge one-cycle on the
+intermediate Jacobian is algebraic. For squarefree \(t>1\) prime to six,
+even all isogenies from split elliptic products miss the minimal class:
+their one-cycles push to the five elliptic axes. A representative of
+the minimal class must involve a curve of geometric genus at least two.
+
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:
 :CUSTOM_ID: basis

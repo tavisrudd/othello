@@ -32,7 +32,9 @@ Homotheties multiply all tensors on a fixed support by a common scalar
 and respect products between disjoint supports. Order the slots by
 increasing \(d_i\), breaking ties once. Zero depths can also be used
 when auxiliary distinct directions have been supplied, as in the shift
-argument below. There are at most \(p+1\) distinct directions.
+argument below. There are at most \(p+1\) residue directions at one vertex. The
+[[file:report--octet-depth.org::#gaps][depth-gap theorem]] also handles rays in a common residue direction when
+the successive depth gaps exceed their total pairwise contact.
 
 The rational multilinear Hodge space on \(2m\) slots is the diagonal
 \(\mathrm{SL}_2\) invariant space, with the Tate twist understood. Its

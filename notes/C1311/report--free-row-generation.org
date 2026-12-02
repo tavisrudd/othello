@@ -133,7 +133,9 @@ integers \(n\). Each triple remains projectively distinct modulo
 every prime. No common residue marking across factors is needed.
 
 Form \(W\) for each choice of a free slot among the first five and
-each triple choice in the other five. We claim that the sum of these
+each triple choice in the other five. The common rational marking makes
+each such fibre a rank-three kernel. Distinctness modulo each prime is
+used separately for the interpolation step. We claim that the sum of these
 \(5\cdot3^5\) lattices equals \(H\). Choose a prime \(p\) and any
 nonzero \(\ell\in(H/pH)^*\). Project the evaluation map for six test
 vectors to
@@ -205,8 +207,14 @@ saturated intersection to an integral basis, and tensor the bases.
 Every surviving class carries an even number of singletons in each
 isogeny class, as \(-1\) acts in each Hodge group.
 
-For a non-CM class with two or four singletons use divisors and the
-[[file:report--quartet-surface-transfer.org::#global][four-factor surface theorem]]. Six singletons are treated above.
+Two non-CM singletons give a divisor. For four, use surface rows
+\((1,0),(0,1),(1,1),(s,t)\). Their complementary minor products have
+homogeneous coordinates \((-s,s-t)\) in the two-bracket-product basis.
+This invertible linear map realizes every rational line. Row balancing
+then realizes its primitive integral generator on the actual product.
+The [[file:report--grassmannian-normalization.org::#four][surface formula]] gives the signs. The separate tree calculation
+determines the index of the divisor products. Six singletons are
+treated above.
 For a CM isogeny class the [[file:report--integral-hodge-matchings.org::#cm][two-tensor basis]] gives integral divisor
 generation in all degrees, including unequal local conductors. Its
 inputs are the actual rank-two lattices of an elliptic product, which

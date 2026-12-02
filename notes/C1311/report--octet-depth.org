@@ -40,7 +40,8 @@ unperturbed rows lie in the degree-\(r\) symmetric space of dimension
 \(\det(x_i,z_i)\nu_{r-2}(x_i)\); subtraction of adjacent coordinates
 gives the quotient integrally. For \(r=1\) the Vandermonde on the two-element complement
 is the bracket of the two rays. Thus the leading coefficient is nonzero
-and its valuation is at most \(T\).
+and its valuation is at most \(T\), the contact summed over the whole
+product, which bounds the sum on every support.
 
 For every other nonzero word \(J\), its depth sum exceeds that of
 \(I_B\) by at least \(\min(d_1,\min_i(d_{i+1}-d_i))\). For a word
@@ -78,15 +79,27 @@ order directly.
 More precisely the exponent is \(\min_{k\ge2}((k-1)s+a_k)\), where
 \(a_k\) is the least initial valuation of a nonzero last coordinate
 among the \(k\)-block products, or infinity for an empty set. The
-two-block minimum is finite. Over the rationals the full determinant
-is a sum of a bracket times a determinant on the complementary
-\(2m-2\) slots: take the auxiliary arguments of Okada's identity
-equal to the two coordinate directions on two halves of size \(m\)
-and expand its Pfaffian along one row. The needed Vandermondes on the
-halves are nonzero for distinct rational directions. Thus at least one
-two-block product has nonzero last coordinate. The exponent eventually
-equals \(s+a_2\). Varying the integer shift therefore realizes every
-sufficiently large exponent exactly, for the same prime and codimension. See [[https://projecteuclid.org/journals/journal-of-commutative-algebra/volume-2/issue-2/Blow-ups-of-bf-Pn-3-at-n-points-and/10.1216/JCA-2010-2-2-223.pdf#page=7][Sturmfels–Velasco, Theorem 3.1]].
+two-block minimum is finite. Write \(G_T(w)\) for the Veronese
+determinant on a support \(T\), and \(D_T=\prod_{i<j\in T}[x_i,x_j]\).
+Choose auxiliary tests \(y\) equal to the first basis vector on the
+first half of \(S\) and to the second on the other half. Okada's
+identity gives the Pfaffian on \(T\) as \(\pm G_T(w)G_T(y)/D_T\).
+Substitute it into the row-one expansion, on both the full support and
+each complementary minor. With \(T_j=S\setminus\{1,j\}\) this gives
+\[
+ G_S(w)=\sum_{j>m}\pm
+ \frac{D_S\,[y_1,y_j]G_{T_j}(y)}
+      {G_S(y)[x_1,x_j]D_{T_j}}\,
+ [w_1,w_j]G_{T_j}(w).
+\]
+Each auxiliary determinant factors as two nonzero Vandermondes, since
+the two halves of its support have equal size and the rays are distinct.
+The coefficients are rational and can have denominators at \(p\).
+Taking the coordinate of \(G_S\) in the rational selector basis
+shows that at least one two-block term has nonzero last coordinate.
+The exponent eventually equals \(s+a_2\), so varying the shift realizes
+every sufficiently large exponent at the same prime and codimension.
+See [[https://doi.org/10.1216/JCA-2010-2-2-223][Sturmfels–Velasco, Theorem 3.1]] and the [[file:report--distinct-branch-catalan-basis.org][distinct-branch expansion]].
 
 For explicit global examples take \(x_i=(1,i-1), z_i=(0,1)\),
 \(T=\sum_{j=1}^{2m-1}v_p(j!)\), and \(d_i=i(T+1)+s\), with indices
@@ -135,7 +148,8 @@ and integral point classes. Thus this also gives the entire
 indecomposable quotient in codimension four. For \(N=3,4,5,6\) its
 order is \(2,4,8,16\).
 
-Both conclusions persist if each \(F_i\) is replaced by any integral
+This family calculation uses exact finite certificates and the valuation
+argument below to cover every depth. Both conclusions persist if each \(F_i\) is replaced by any integral
 unimodular frame congruent to it entrywise modulo \(2^{30}\) for the
 first family or \(2^{52}\) for the second, simultaneously for every
 \(N\). These are sufficient precisions. The unrestricted octet problem
@@ -226,9 +240,14 @@ in the table. A precision \(K\) strictly greater than
 \]
 preserves every inequality and at least one attaining minor for each
 minimum. In particular a formerly zero replacement minor cannot lower
-the answer. The same precision preserves the first nonzero word
-layers and their binary residues, including the three shallow depths.
-The universal rank bound above keeps lower layers identically zero.
+the answer. For each block \(B\), put \(h_B=|B|/2-1\) and let \(m_B(N)\) be the
+least valuation of its weighted words. A degree-\(h_B\) word gives
+\(m_B(N)\le c_B+Nh_B\). All words below \(h_B\) vanish identically
+for every frame by the universal rank bound. In every other word the
+change has valuation at least \(K+N|w|>c_B+Nh_B\). Hence dividing by
+\(2^{m_B(N)}\) preserves the primitive block reduction at *every*
+\(N\ge0\), including shallow depths where a higher word attains the
+minimum. Disjoint block products preserve these reductions as well.
 Evaluating the bound gives the stated 30 and 52.
 
 * What the two-free-row construction recovers

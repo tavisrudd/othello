@@ -1,0 +1,220 @@
+#+title: What Fable verified and what elliptic covers miss on the sharpness pencil
+#+date: 2026-12-02
+
+* What the review changes
+:PROPERTIES:
+:CUSTOM_ID: scope
+:ID: org:01a238ff-3228-7178-85bb-7b3462314b4d
+:ADDED: [2026-12-02 Wed 16:02]
+:END:
+
+The primary-source checks below cover three publications in part and zero in full.
+Fable checked the codimension-two and codimension-three arguments, the
+row-balancing proof, and integral divisor generation for CM elliptic
+products with unequal conductors. The [[file:report--fable-review.org::#correctness][verdict table]] distinguishes a
+proof read from a computational replay. Fable replayed the two-generator
+shift example. The general [[file:report--octet-triangles.org::#theorem][two-fourfold theorem]] came later and still
+needs an independent proof read. The first unrestricted block for actual
+elliptic products is eight singleton slots in one *non-CM* isogeny class.
+
+Two items now have direct answers. The [[#normalization][independent sixfold calculation]]
+recovers the primitive projected class in all 64 integral coordinates.
+The [[file:report--octet-depth.org::#gaps][fixed-prime depth proof]] now displays the rational coefficients in
+the Pfaffian expansion, and its [[file:report--octet-depth.org::#mechanism][precision argument]] includes shallow
+depths at which a higher word attains the minimum. The main proof also
+uses [[file:report--grassmannian-normalization.org::#four][row balancing for four slots]]. For codimension three specifically, four factors give one-cycles, five
+factors give dimension two, and the six-slot proof enters from six factors
+onwards. Manuscript consolidation, an outside referee read and the
+priority audit remain open.
+
+Fable's [[file:report--fable-review.org::#route-isogenous][highest-ranked extension]] concerns one-cycles on abelian varieties
+*isogenous* to elliptic products. There is a precise limit to the
+suggested test. On infinitely many explicit intermediate Jacobians in
+our sharpness pencil, elliptic curves and all one-cycles pushed forward
+from isogenous elliptic products miss the minimal class, although the
+minimal class is algebraic. The [[#pencil][pencil argument]] explains how to use
+these Jacobians as controls for a construction using higher-genus curves.
+
+* Independent homology check on a balanced threefold
+:PROPERTIES:
+:CUSTOM_ID: normalization
+:ID: org:01a238ff-3228-7178-85bb-7b33d0af4785
+:ADDED: [2026-12-02 Wed 16:02]
+:END:
+
+Take the [[file:report--four-deep-sextets.org][six fixed rays and row scalings]] at \(N=2\).
+The first test columns are \((1,0),(1,2),(1,1),(1,3),(0,1),(4,1)\).
+The second columns are \((0,1)\) in the first four slots and \((-1,0)\)
+in the last two, multiplied respectively by \(2^{2},2^{2},2^4,2^4,2^5,2^5\).
+For \(x_i=(a_i,b_i)\) the raw multiplicity row is \((a_i^2,a_i b_i,b_i^2)\).
+The six balanced row multipliers are \((4,4,2,2,1,1)\).
+
+In the homology bases dual to those integral tests, construct the
+\(12\)-by-\(6\) map from the parameter threefold. Take its integral
+annihilator, then the integral kernel of that annihilator. The resulting
+six columns span the homology of the connected image. Their 924 maximal
+minors are its complete Plücker vector up to orientation. To reconstruct
+the expected Hodge line independently, take the five bracket matchings
+from the [[file:report--four-deep-sextets.org][restriction calculation]] and impose vanishing of the value and
+six first derivatives on the rays. This leaves a single rational line.
+Evaluate a generator on the 64 integral words and primitive-normalize.
+
+| Map | Index of parameter image in saturated homology | Gcd of 924 Plücker coordinates | Gcd of 64 transversal coordinates |
+|-----+-----------------------------------------------+--------------------------------+-----------------------------------|
+| Raw conic | 64 | 1 | 4 |
+| Balanced conic | 16,384 | 1 | 1 |
+
+After fixing orientation, the raw transversal vector is exactly four
+times the predicted primitive vector. The balanced transversal vector
+agrees entry by entry. This example exercises both the connected-image
+correction and the change in content under multilinear projection.
+
+From the Othello root, use PARI/GP 2.17.3. The standalone
+[[file:balancing-independent.gp][generator]] is 2,568 bytes and the [[file:balancing-independent.json][certificate]] is 540 bytes. It imports no
+code from the earlier determinant checkers. The calculation relies on
+PARI's integral kernels and exact determinants. It checks the displayed
+example; the [[file:report--grassmannian-normalization.org::#balancing][balancing lemma]] gives the general result.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/balancing-independent
+gp -fq -s 256M "$base.gp" </dev/null | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+#+end_src
+
+* The minimal class modulo all split elliptic covers
+:PROPERTIES:
+:CUSTOM_ID: covers
+:ID: org:01a238ff-3228-7178-85bb-7b321d41243d
+:ADDED: [2026-12-02 Wed 16:02]
+:END:
+
+Let \((A,\theta)\) be a complex principally polarized abelian variety
+isogenous to a product of pairwise nonisogenous elliptic curves.
+Write \(C_i\subset A\) for the embedded elliptic subvariety of the
+\(i\)-th isogeny type, and \(d_i=\deg(\theta|_{C_i})\).
+Then in rational curve cohomology,
+\[
+       \gamma_\theta=\frac{\theta^{g-1}}{(g-1)!}
+                    =\sum_i \frac{[C_i]}{d_i}.
+\]
+Indeed the sum map \(f:\prod C_i\to A\) is an isogeny. Its pulled-back
+polarization has diagonal entries \(d_i\) and zero off-diagonal entries
+because there are no cross homomorphisms. Its polarization degree gives
+\(\deg f=\prod_i d_i\). Expand \(f^*\theta^{g-1}/(g-1)!\) and push down.
+Each coordinate curve maps isomorphically onto its embedded image,
+and \(f_* f^*\) acts by \(\deg f\).
+
+Consider the subgroup of integral curve cohomology generated by all
+elliptic curves in \(A\) and by pushforwards of integral one-cycle
+classes under *all* isogenies from products of elliptic curves to \(A\).
+It is exactly \(\sum_i\mathbf Z[C_i]\). Indeed, a split cover has one
+factor in each of the distinct isogeny classes. By integral Künneth in
+\(H_2\), its Hodge lattice of one-cycles is the direct sum of its integral
+coordinate-curve lines. A cross term would give a rational Hodge
+homomorphism between nonisogenous elliptic curves. Each coordinate
+curve pushes to an integer multiple of the corresponding \(C_i\).
+Conversely each \(C_i\) occurs via the sum map. All elliptic subvarieties
+of any one type have this same image, since the type has multiplicity one.
+
+The classes \([C_i]\) are rationally independent. Consequently the
+order of \(\gamma_\theta\) modulo this subgroup is exactly
+\(\operatorname{lcm}_i d_i\). If \(A\) is indecomposable as a principally
+polarized variety and \(g>1\), every \(d_i>1\): a degree-one restriction
+makes the polarization adjoint a retraction onto \(C_i\). Its complementary
+kernel gives a polarized product decomposition. This argument measures
+the index of the proposed sources along the minimal-class line. The
+full quotient of the integral Hodge lattice may have further factors.
+
+* Applying the test to the cubic pencil
+:PROPERTIES:
+:CUSTOM_ID: pencil
+:ID: org:01a238ff-3228-7178-85bb-7b3158bfe895
+:ADDED: [2026-12-02 Wed 16:02]
+:END:
+
+The [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex][sharpness paper]], Theorem “Separated first stabilizations” and the
+five-factor formula in “Elliptic quotients and reduction”, gives an
+explicit test. Take any squarefree integer \(t>1\) prime to six. Choose
+\(p\mid t\) and \(q\mid16t^2-27\), both prime. The second integer
+is positive, odd and prime to \(3t\), so \(q\ge5\) and \(q\ne p\).
+In \(\mathbf Q(\sqrt3)\), \(q\) splits: \((4t/3)^2=3\bmod q\).
+Put \(s=4t/(3\sqrt3)\). At the two primes above \(q\), its residues
+are respectively \(1,-1\). At any place above \(p\), it has positive
+valuation. Substitution in the five published \(j\)-invariants gives
+these pole sets among the three chosen places.
+
+| Factor | Place above \(p\) | \(s=1\bmod q\) | \(s=-1\bmod q\) |
+|--------+-------------------+----------------+-----------------|
+| \(E_0\), with \(j=0\) | | | |
+| \(E_1\), with \(j=432/(s^2(1-s^2))\) | pole | pole | pole |
+| \(E_2\), with \(j=-6912s^2/(s^2-1)^2\) | | pole | pole |
+| \(E_+\), with \(j=6912s/(s+1)^2\) | | | pole |
+| \(E_-\), with \(j=-6912s/(s-1)^2\) | | pole | |
+
+A pole means potentially multiplicative reduction, an invariant under
+isogeny and further finite extension. A geometric isogeny between curves
+defined over number fields descends to some finite extension. The five
+different signatures thus prove pairwise nonisogeny even over \(\mathbf C\).
+For \(t=5\) take \(p=5\) and \(q=373\). This example and the entire
+displayed family meet the multiplicity-one hypothesis above.
+
+The intermediate Jacobian of a smooth cubic threefold is indecomposable
+as a principally polarized abelian variety (Clemens–Griffiths). Thus the
+subgroup from all split covers misses \(\theta^4/4!\) on every one of
+these fibres. Yet \(X_t\times\mathbf P^2\) is rational, so \(X_t\) has
+universally trivial \(\mathrm{CH}_0\). Voisin's cubic criterion gives
+algebraicity of its minimal class. Beckmann–de Gaay Fortman's Theorem
+1.1 then gives algebraicity of *every* integral Hodge one-cycle on
+\(J(X_t)\). This last implication already applies throughout the smooth
+three-parameter sharpness family, using its stable rationality alone.
+It also holds for one-cycles on finite products of these principally
+polarized Jacobians, since algebraicity of the minimal class is stable
+under polarized products (remark following Theorem 1.1).
+The five-factor formulas used to exclude elliptic covers concern the
+displayed one-parameter pencil.
+
+In particular, any integral algebraic representative of the minimal
+class on these pencil members must contain a component whose
+normalization has genus at least two. An abelian variety contains no
+rational curve, and each elliptic curve in it is a translate of an
+elliptic subvariety. A constructive target for Route 1 is to recover
+the missing class using higher-genus curves or correspondences, starting
+with \(X_5\). The individual polarization degrees \(d_i\), and hence
+the numerical order of this class for \(X_5\), still need to be measured.
+A theorem for an arbitrary abelian variety isogenous to an elliptic
+product requires further input, even if its rational isogeny type is known.
+
+* Review boundaries and remaining decisions
+:PROPERTIES:
+:CUSTOM_ID: gates
+:ID: org:01a238ff-3228-7178-85bb-7b30c61fb8fd
+:ADDED: [2026-12-02 Wed 16:02]
+:END:
+
+| Item | Disposition |
+|------+-------------|
+| Two- and three-codimensional Hodge classes and every degree through seven factors | Fable found no counterexample or proof error. The [[file:report--free-row-generation.org][main proof]] also covers unlimited CM repeats and at most seven copies of each non-CM type. A manuscript-grade consolidation and cold external review remain due. |
+| High-degree results | Fable verified separated depths and the cyclic lower bound, and replayed the two binary families. The exact-exponent expansion is now written out. The shift proof, two-fourfold proof, integral six-axis chart and cubic-power correspondence still need independent review. |
+| Priority | The referee's spot check does not close the C1311 literature audit. No priority claim is made here. |
+| Other strategic routes | Exact analytic order on 176c2 still needs the comparison in C1308. The arbitrary-depth octet remains the first open product block. For Route 4 the separation question should be stated for cubic threefolds: in the general class of smooth projective varieties the Barlow surface already has universal \(\mathrm{CH}_0\)-triviality and is of general type. |
+
+External source depth for these deductions: zero publications read in
+full during this response. The three sources below were checked in part.
+
+- Voisin, /On the universal CH₀ group of cubic hypersurfaces/, preprint
+  Theorem 1.7 and Corollary 2.2 (the Barlow example). Cache key
+  =arXiv:1407.7261=, SHA-256
+  =514e5634d920f4b8e9c6797f3de5ad34afea65624ba23cc764d329ebcdd2c4e4=.
+  [[https://arxiv.org/abs/1407.7261][Preprint]].
+- Beckmann and de Gaay Fortman, /Integral Fourier transforms and the
+  integral Hodge conjecture for one-cycles on abelian varieties/,
+  published Theorem 1.1 and Theorem 1.2. Cache key
+  =10.1112/S0010437X23007133=, SHA-256
+  =f866906d17ba67a72ab6e03786df6caa4ce440e96fec0e2136e133ed4c60afca=.
+  [[https://doi.org/10.1112/S0010437X23007133][Published paper]].
+- Clemens and Griffiths, /The intermediate Jacobian of the cubic
+  threefold/, published introduction (irreducibility of the polarized
+  intermediate Jacobian). Cache key =10.2307/1970801=, SHA-256
+  =6cfe96ecb81179ce2756cb114414d3db1eab46274665c96c582d7f42c7a60a60=.
+  [[https://doi.org/10.2307/1970801][Published paper]].

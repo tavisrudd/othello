@@ -173,8 +173,10 @@ approximation: the valuations of the two nonzero minor products and the
 covolume of \(N\), the latter given by the minimum valuation of its maximal
 minors. Clearing a common denominator scales the two source coordinates
 and leaves the image surface unchanged. It suffices to use one surface per
-bad prime. The finite integral quotient by divisor products is generated
-if the proposed classes generate its localization at each prime.
+bad prime. At a given prime the subgroup containing all these surfaces
+already contains its chosen local generator. Contributions from the other
+surfaces can only enlarge that subgroup. This proves generation on every
+primary component of the finite quotient by divisor products.
 
 More generally, for any product \(A=\prod_{i=1}^n E_i\) of smooth complex
 elliptic curves, each integral Hodge block with at most four singleton

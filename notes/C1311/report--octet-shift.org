@@ -8,6 +8,8 @@
 :ADDED: [2026-12-02 Wed 15:25]
 :END:
 
+The following computer-assisted family theorem uses exact determinant
+and Smith calculations together with the common-shift argument.
 For every integer \(b\ge2\) there are products of eight mutually isogenous
 non-CM complex elliptic curves on which every integral Hodge class is
 algebraic and the middle Hodge lattice modulo lower-degree products is
