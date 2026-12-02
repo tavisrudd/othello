@@ -1,0 +1,480 @@
+#+title: Independent referee review of the C1311 integral Hodge results on products of elliptic curves
+#+date: 2026-12-02
+
+* Scope and method
+:PROPERTIES:
+:CUSTOM_ID: scope
+:ID: org:01a238e6-0e85-7428-bf41-75bce94f64aa
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+This is a fresh-context referee read of the C1311 reports. Priority went
+to [[file:report--free-row-generation.org][the codimension-three theorem]] and [[file:report--octet-depth.org][the fixed-prime depth theorem]],
+then to their dependencies: [[file:report--quartet-surface-transfer.org][the four-slot surface theorem]], the CM and
+tree sections of [[file:report--integral-hodge-matchings.org][the matching report]], [[file:report--distinct-branch-catalan-basis.org][the distinct-branch basis]], the
+balancing lemma in [[file:report--grassmannian-normalization.org::#balancing][the normalization report]], and
+[[file:report--veronese-hodge-classes.org][the Veronese report]]. The sextet depth reports, the one-edge transport,
+the six-slot power report, the Richelot, del Pezzo and Frobenius reports
+were only skimmed at the level of their opening statements and are not
+assessed below.
+
+The octet-depth report was read at commit =d299f3c5b=. During the review
+a later commit =b1b2f981d= landed. It commits the one-line library guard
+in =octet-depth.gp= that was previously uncommitted drift, re-pins
+=octet-depth.sha256=, edits two lines of the octet-depth report, and
+adds =report--octet-shift.org= with its generator. The octet-shift
+report is replayed below but its mathematics is *not reviewed* here.
+
+Each proof step was checked by hand. Where a step was a pure lattice or
+combinatorial statement I also tested it with code written for this
+review, sharing nothing with the C1311 generators.
+
+* Summary of the contributions
+:PROPERTIES:
+:CUSTOM_ID: summary
+:ID: org:01a238e6-0e85-7428-bf41-75bbc0942a8f
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+The work studies the integral Hodge lattice of a product
+\(A=\prod E_i\) of complex elliptic curves, block by block in the
+integral Künneth decomposition. The contributions, in order of weight:
+
+1. Every integral Hodge class of codimension two or three, and of
+   dimension two or three, on any product of complex elliptic curves is
+   algebraic. The integral Hodge conjecture holds in all degrees when no
+   non-CM isogeny class occurs more than seven times.
+2. The classes needed beyond divisor products are multilinear Künneth
+   projections of abelian subvarieties given by rational "multiplicity
+   planes". A row-balancing lemma shows that the primitive integral
+   generator of the rational line of such a projection is itself the
+   projection of an actual abelian subvariety of the fixed product.
+3. Divisor products generate the integral Hodge ring locally exactly
+   when the hull of the slot lattices in the Bruhat–Tits tree has at
+   most three leaves (for a direct sum of slots). One CM isogeny class
+   is always divisor-generated, also with unequal conductors.
+4. For slot lattices with depth gaps exceeding the total pairwise
+   contact, an explicit Catalan basis of projected abelian subvarieties
+   exists at one fixed prime, in every dimension. The quotient of the
+   middle multilinear Hodge lattice by products of lower-degree Hodge
+   classes is cyclic of arbitrarily large order at that prime.
+5. Exact quotients for distinct-branch configurations, two binary
+   eightfold families, tangent-lattice generation, and a separation
+   statement for eight slots at primes at least five.
+
+* Correctness, theorem by theorem
+:PROPERTIES:
+:CUSTOM_ID: correctness
+:ID: org:01a238e6-0e85-7428-bf41-75ba9e47adb6
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+Verdict scale: *verified* (every step checked, no gap found),
+*plausible with gaps* (argument convincing but some step is only
+sketched), *not reviewed*.
+
+| Result                                                 | Location                                   | Verdict                                   |
+|--------------------------------------------------------+--------------------------------------------+-------------------------------------------|
+| Six-slot rational kernel equals the free row space     | free-row-generation, =#realization=        | verified                                  |
+| Row-balancing lemma                                    | grassmannian-normalization, =#balancing=   | verified                                  |
+| Three probes per slot generate the six-slot lattice    | free-row-generation, =#separation=         | verified, and tested independently        |
+| Künneth reduction, codimension three, seven factors    | free-row-generation, =#products=           | verified given the rows below             |
+| Four-slot surface theorem, codimension two             | quartet-surface-transfer                   | verified (star by hand; see note)         |
+| CM class with unequal conductors                       | integral-hodge-matchings, =#cm=            | verified                                  |
+| Apartment basis and three-leaf criterion               | integral-hodge-matchings, =#apartment=, =#tree= | verified at reading level            |
+| Depth-gap Catalan basis at a fixed prime               | octet-depth, =#gaps=                       | verified                                  |
+| Cyclic quotient of order at least \(p^s\)              | octet-depth, =#gaps=, first subsection     | verified                                  |
+| Exact exponent \(\min_k((k-1)s+a_k)\), eventually \(s+a_2\) | same subsection                       | plausible with gaps                       |
+| Two binary eightfold families, quotient \(2^{\max(0,N-2)}\) | octet-depth, =#theorem=, =#mechanism= | verified as a computer-assisted statement |
+| Congruence neighbourhoods \(2^{30}\), \(2^{52}\)       | octet-depth, =#mechanism=, second subsection | plausible with gaps                     |
+| Tangent lattices are algebraic                         | octet-depth, =#tangent=                    | verified                                  |
+| Terminating local test                                 | octet-depth, =#tangent=, subsection        | sketch only; no claim depends on it       |
+| Eight-slot separation at \(p\ge5\)                     | octet-depth, =#separation=                 | verified at reading level                 |
+| Exact distinct-branch quotient \(p^{\min d_i}\)        | distinct-branch-catalan-basis              | verified at reading level                 |
+| Uniform denominator bound and indecomposability        | veronese-hodge-classes, =#normalized=, =#indecomposable= | plausible with gaps; superseded |
+| Cox-ring leading terms, good primes                    | veronese-hodge-classes, =#cox=             | plausible with gaps; ineffective primes   |
+| Six-axis Jacobian powers and cubic powers              | integral-hodge-matchings, =#six-axis=, =#cubic-powers= | not reviewed beyond the replay  |
+
+** The codimension-three theorem
+:PROPERTIES:
+:CUSTOM_ID: free-row
+:ID: org:01a238e6-0e85-7428-bf41-75b99dc3499a
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+I found no error. The chain is:
+
+1. /Class formula./ For a rational plane with rows \(r_i\), the
+   multilinear component of the class of the connected image \(Y\) is
+   the vector of transversal determinants of the pulled-back test forms
+   divided by the covolume of the full column lattice. This is correct:
+   \(H_1(Y,\mathbf Z)\) is primitive in \(H_1(A,\mathbf Z)\), so the
+   class is the primitive Plücker vector, and the integral elliptic
+   projectors \(\Delta-E\times0-0\times E\) cut out its transversal
+   coordinates.
+2. /Free row./ With five rows \(\nu_2(x_j)\) and test inputs
+   \(w_j=x_j\), the rows \(x_j^2\otimes x_j\) lie in
+   \(\operatorname{Sym}^3\), of dimension four, so the determinant
+   vanishes for every sixth row and sixth input. Linearity and
+   injectivity in the free row hold by the balanced-word coordinates
+   \(\pm\det(r,v_j,v_k)\det(v_l,v_m,v_n)\). Hence every rational line of
+   the rank-three kernel \(W\) is the line of a projected threefold.
+3. /Balancing./ I rechecked the minimum-mean-cycle argument. Loops are
+   handled by the one-by-one principal minors; a zero-reduced-cost
+   permutation on the vertex set of a chordless tight cycle is that
+   cycle; potentials cancel on permutations. The conclusion that a
+   matrix with all principal minors integral is diagonally conjugate to
+   an integral matrix is right, and paired column scaling is a row
+   scaling of the plane. Scalings at different primes do not interact.
+4. /Separation./ The interpolation of a binary quadratic from
+   \((1,0),(0,1),(1,1)\) is valid in every characteristic. Vanishing
+   minors in five free slots force the projected point to depend on the
+   sixth variable only, so pure evaluations would span at most a line in
+   a four-dimensional quotient. The lift from independence modulo \(p\)
+   to surjectivity of the reduced kernel is standard.
+
+Independent test of step 4 as a lattice statement: on nine sextets of
+lattices with random depths at 2, 3, 5 and mixed 2·3, including repeated
+slots and the trivalent binary quartet padded by two standard slots, the
+sum of the three-probe kernels over five free slots equals the saturated
+invariant lattice (index one each time). Restricting to fibres whose
+five directions are pairwise distinct in the common marking changed
+nothing, and every such fibre had kernel rank three. This test does not
+exercise the cycle normalization; see [[#major][major comment 3]].
+
+Points that need tightening but are not errors:
+
+- =#realization= uses "test lattice", "cohomology column" and "common
+  test space" before fixing which of \(H^1\) and \(H_1\) carries the
+  rows. The argument is insensitive to the choice, because the
+  symplectic identification is equivariant and unimodular slotwise, but
+  a reader has to reconstruct this.
+- =#separation= needs the five fixed directions distinct in the common
+  marking for the realization, and projectively distinct modulo \(p\)
+  in each slot for interpolation. Both are arranged in the first
+  paragraph; the two requirements should be stated as separate
+  hypotheses.
+- =#products= rests on Imai's product theorem for Hodge groups, read
+  partially. The needed statement is standard.
+
+** The codimension-two theorem and its inputs
+:PROPERTIES:
+:CUSTOM_ID: quartet
+:ID: org:01a238e6-0e85-7428-bf41-75b81ddcd5b3
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+The star computation checks by hand: \(C=p^R\), \(I=p^m\), both minor
+products units, so the projected surface is
+\(p^{R-m}(aU-bV)\) with units \(a,b\) against matching generators
+\(p^RU,p^RV\). The binary-hull upper and lower bounds are convincing; I
+did not recompute every valuation there. Note that the report's own
+later tools give a shorter proof that does not need the case analysis:
+by the four-slot formula every rational line of the rank-two block is
+the line of some projected surface (take rows
+\((1,0),(0,1),(1,1),(1,t)\)), and the balancing lemma then makes its
+primitive generator algebraic. This is what the section "Every rational
+four-slot line has a rational plane" of the normalization report says,
+and it should be the proof of record.
+
+The CM section is correct. The normal form \(\langle1,p^{c}t\rangle\)
+after scaling by \(K^\times\) is right, including the split case at two.
+\(B_{ij}\) and \(U_{ij}\) lie in the kernel of multiplication
+\(K\otimes K\to K\), which is the \((1,1)\) part; their leading words
+are \(xy\) and \(yy\) with unit coefficients; the ballot count gives
+\(\binom{2h}{h}\) distinct leading words. Local divisor generation then
+descends because the local pair lattice is the completed Néron–Severi
+part.
+
+The three-leaf necessity argument is correct: at a leaf all partner
+paths leave by one edge, so all three matchings reduce to one tensor
+line while the saturated lattice has rank two modulo \(p\).
+
+** The depth-gap theorem
+:PROPERTIES:
+:CUSTOM_ID: depth-gap
+:ID: org:01a238e6-0e85-7428-bf41-75b78295298a
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+Verified. The leading coefficient at \(I_B\) is the product of two
+homogeneous Vandermondes and the frame determinants, so its valuation
+is at most \(T\). Any other nonzero word costs at least one further gap
+or the depth \(d_r\ge d_1\), each exceeding \(T\), and unweighted
+coefficients are integral. So the normalized class reduces to a single
+coordinate word, products reduce to unions of selectors, and distinct
+selectors give independence modulo \(p\).
+
+The count of selectors was checked independently: enumerating all
+partitions into even blocks, the number of distinct selector unions on
+\(2m\) ordered slots is the Catalan number for every \(m\le6\).
+
+The lower bound \(p^s\) on the order of the single-block generator is
+correct: re-expressing a \(k\)-block product at shift \(s\) multiplies
+its coefficient on the single-block basis vector by \(p^{(k-1)s}\), and
+proper products on proper supports generate the decomposables because
+the same basis theorem holds on every sub-support. The example's
+contact \(T=\sum_j v_p(j!)\) and the ten-factor control's contact 75
+are both right.
+
+Gap: the "more precisely" paragraph asserts that some two-block product
+has nonzero last coordinate by expanding an Okada Pfaffian along a row.
+The identity itself is right (I confirmed
+\(\operatorname{Pf}([w_i,w_j][y_i,y_j]/[x_i,x_j])=\pm G(w)G(y)/\prod[x_i,x_j]\)
+numerically on random rational data for supports of size two through
+eight). What is missing is one written line showing that the row
+expansion places \(G_S\) in the rational span of two-block products
+\([w_1,w_j]G_{S-\{1,j\}}\); the distinct-branch report does this with
+unit coefficients, but here the Vandermondes are only nonzero, and the
+reference to Sturmfels–Velasco at the end of the paragraph is attached
+to the wrong sentence.
+
+** The two eightfold families
+:PROPERTIES:
+:CUSTOM_ID: families
+:ID: org:01a238e6-0e85-7428-bf41-75b650f80991
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+The inference from the certificate to the theorem is sound: the strict
+inequality with slope three fixes the content exponent for
+\(N\ge3\); a basis modulo two in the actual word coordinates plus
+saturation gives a \(\mathbf Z_2\)-basis; the valuation formula
+\(v_2(\lambda_\pi)+s_{[8]}-s_\pi\) is the coefficient of the full
+determinant after renormalization. The statement "every integral Hodge
+class on \(A_N\) is algebraic" is also covered at depths one and two
+independently of the certificate's sub-support ranks, since supports of
+size at most six fall under the general theorems above. The
+neighbourhood bounds are a routine perturbation argument; I did not
+recompute the two exponents.
+
+** Veronese report
+:PROPERTIES:
+:CUSTOM_ID: veronese
+:ID: org:01a238e6-0e85-7428-bf41-75b5abd83bfe
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+The index \(p^{(k-1)d}\) of the Veronese image lattice is correct. The
+"useful uniform bound" in =#normalized= argues through a three-point
+slice and Taylor coefficients in a way I could follow but not fully
+verify; the phrase "expanding on the slice uses integral coordinate
+changes and unit tangent directions" hides the actual estimate. The
+conclusion is reproved exactly, with a complete argument, in the
+distinct-branch report, so nothing downstream depends on this passage.
+The Cox-ring section is a characteristic-zero identification followed
+by a spreading-out argument with an ineffective prime set; it reads as
+correct given Castravet–Tevelev, whose theorem I did not read. It is
+context, not a dependency.
+
+* Computational replay
+:PROPERTIES:
+:CUSTOM_ID: replay
+:ID: org:01a238e6-0e85-7428-bf41-75b4123a7895
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+PARI/GP 2.17.3 through =nix shell nixpkgs#pari=, from the Othello root.
+
+| Check                                                            | Result                                                       |
+|------------------------------------------------------------------+--------------------------------------------------------------|
+| =sha256sum -c= on every =notes/C1311/*.sha256= at start          | all OK except working-tree =octet-depth.gp= (the known drift) |
+| =git show d299f3c5b:notes/C1311/octet-depth.gp= hash             | =40237e2e…ab81=, equal to the manifest of that commit        |
+| Same manifests after commit =b1b2f981d=                          | all OK, including =octet-shift.sha256=                       |
+| =gp -fq -s 256M free-row-generation.gp= vs JSON                  | identical; JSON =b44482a5…8395=                              |
+| =gp -fq -s 256M octet-depth.gp= (both commits) vs JSON           | identical; JSON =1d48e5f1…9f6d=                              |
+| =quartet-transfer.gp= vs JSON                                    | identical; JSON =9680712d…0c7=                               |
+| =hodge-lattice.gp= vs JSON                                       | identical; JSON =1bafafb4…ce53=                              |
+| =octet-shift.gp= vs JSON (not otherwise reviewed)                | identical, about eleven seconds                              |
+| =C1311_FREE_ROW_RANKS=1= jobs, ranks over \(\mathbf F_2\)        | 6 of 6 equal the expected ranks                              |
+| =C1311_OCTET_RANKS=1= jobs, ranks over \(\mathbf F_2\)           | 262 of 262 equal the expected ranks                          |
+
+Deviations from the stated replay commands:
+
+- =ergodis= is not on =PATH= in this environment, so the native rank
+  leg was *not* run as written. I replaced it with a short Gaussian
+  elimination over \(\mathbf F_2\) written for this review. This is an
+  independent check of the same jobs, but it is not the Ergodis replay
+  the reports name.
+- One invocation of the rank-job mode hung until standard input was
+  closed. I did not isolate the cause (it may have been my own pipeline
+  through a stale debug binary). Running with =</dev/null= completed in
+  seconds. The replay blocks would be more robust with stdin closed.
+
+Additional checks written for this review (scratch only, not committed):
+the three-probe separation test on nine random sextets, the selector
+count against Catalan numbers through twelve slots, and the Okada
+identity on random data.
+
+* Novelty and prior work
+:PROPERTIES:
+:CUSTOM_ID: novelty
+:ID: org:01a238e6-0e85-7428-bf41-75b3ddcdc4df
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+What I consulted. This is a referee's spot check, not an audit under
+=notes/literature-audit-conventions.md=.
+
+- Beckmann and de Gaay Fortman, /Integral Fourier transforms and the
+  integral Hodge conjecture for one-cycles on abelian varieties/, cache
+  key =10.1112/S0010437X23007133=, SHA-256 =f866906d…afca=. Partial
+  read: Theorems 1.1 and 1.2 and the paragraph after Theorem 1.3.
+- The rStation 136 preprint by lelong_ridge, fetched once and read
+  through a summary of Theorem 3.1, Propositions 5.1 and 5.2 and
+  Question 5.3. It is an agent-community preprint with an attached
+  reviewer report; I could not establish any journal refereeing.
+- Liu's Zenodo preprint only through the description in the matching
+  report and a search hit; not reopened.
+- Four web searches on 2026-12-02: integral Hodge conjecture for
+  products of elliptic curves in codimension two; integral Hodge
+  classes on powers or products of elliptic curves generated by
+  divisors; integral Hodge conjecture for \(E^n\) and abelian varieties
+  isogenous to products of elliptic curves (extended mode); Liu's title.
+  Titles and snippets only. Hits included Benoist–Ottem, Colliot-Thélène,
+  Engel–de Gaay Fortman–Schreieder on matroids, de Gaay Fortman on real
+  abelian threefolds, Kahn on fullness, and Totaro's citation of
+  Grabowski. None states the codimension-two or -three result.
+
+Assessment.
+
+| Claim                                                         | Status against what was checked                                                                 |
+|---------------------------------------------------------------+-------------------------------------------------------------------------------------------------|
+| Divisors and one-cycles on elliptic products                  | Known: Lefschetz, and Beckmann–de Gaay Fortman Theorem 1.2                                      |
+| All degrees on at most three factors                          | Known: Grabowski for abelian threefolds                                                         |
+| Self-powers, isomorphic non-CM factors, equal CM orders       | Claimed earlier by Liu and by rStation 136 Theorem 3.1 (both unrefereed)                        |
+| Index-three four-curve example and its algebraicity           | rStation 136 Propositions 5.1–5.2                                                               |
+| "Dimension \(k\)" given "codimension \(k\)"                   | Follows from Beckmann–de Gaay Fortman: \(Z^{2i}(A)\simeq Z^{2g-2i}(\hat A)\) for products of Jacobians |
+| Codimension two on arbitrary elliptic products                | Looks new; answers part of rStation Question 5.3                                                |
+| Codimension three; all degrees through seven non-CM repeats   | Looks new                                                                                       |
+| Three-leaf criterion; unequal CM conductors                   | Looks new                                                                                       |
+| Indecomposable algebraic classes of every codimension, unbounded order at one prime | Looks new; the phenomenon has no counterpart in the sources checked       |
+| Balancing lemma                                               | New in this setting; the report itself notes the kinship with valuated matroid intersection      |
+
+I could not settle whether a specialist already knows codimension two
+on elliptic products by another route (for instance through the
+divided-power Pontryagin structure of Moonen–Polishchuk combined with
+the integral Fourier transform). I found no such statement, but I read
+no paper in full for this purpose and ran no citation-graph closure.
+The nearest refereed result is still one-cycles. The two closest
+sources are from the last few months and unrefereed, which cuts both ways: the
+question is visibly "in the air", and priority should be fixed quickly.
+
+* Exposition
+:PROPERTIES:
+:CUSTOM_ID: exposition
+:ID: org:01a238e6-0e85-7428-bf41-75b293336211
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+The statements of the two headline theorems are precise about the base
+field (complex), about using the actual integral lattices, and about
+geometric rather than rational cycles. They are not yet paper-ready:
+
+- Core vocabulary (slot, singleton, depth, contact, multiplicity plane,
+  balanced word, selector, test lattice) is introduced by use across
+  several reports and never defined in one place.
+- The proof of the main theorem is distributed over the free-row,
+  normalization, quartet and matching reports, with intermediate sextet
+  reports that the final argument supersedes.
+- "Indecomposable" and the quotient \(H/P\) describe ring generation by
+  lower-degree Hodge classes. A reader skimming could mistake a nonzero
+  quotient for an obstruction. The octet-depth opening should say in
+  its first sentence that all classes involved are algebraic.
+- Proof paragraphs are dense to the point of omitting the subject of
+  sentences ("Subtract its mean…", "Shortest-path potentials then…").
+
+* Major comments
+:PROPERTIES:
+:CUSTOM_ID: major
+:ID: org:01a238e6-0e85-7428-bf41-75b1e3855dc4
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+1. Write one self-contained proof of the main theorem with a fixed
+   lemma chain: class formula with covolume; balancing; rational line
+   of a four-slot and of a six-slot kernel; three-probe separation;
+   Künneth reduction with Imai; CM lemma. Use the balancing route for
+   four slots so that the tree case analysis becomes an illustration of
+   the exact quotient and not a dependency.
+2. Cite Beckmann–de Gaay Fortman for the duality between codimension
+   and dimension and for one-cycles, and Grabowski for threefolds. State
+   which parts of the theorem are then formally new: codimension two and
+   three with at least four factors, and the middle degrees on six and
+   seven factors.
+3. The cycle normalization is the single point where an error would
+   invalidate everything, and all current evidence for it shares one
+   code lineage (=quartet-transfer.gp=, =clustered-sextets.gp=). Add an
+   independent implementation that computes the primitive Plücker
+   vector of the saturated image lattice directly for one balanced
+   example with nontrivial content, and compares its transversal
+   coordinates with the claimed primitive kernel vector.
+4. Run the literature audit under the repository conventions before any
+   "to our knowledge" sentence, with full-text reads of Beckmann–de Gaay
+   Fortman, Grabowski, Totaro on threefolds, Engel–de Gaay
+   Fortman–Schreieder, and Moonen–Polishchuk, and a forward-citation
+   pass on the first.
+5. Separate what is proved in general from what is computer-assisted.
+   The two eightfold families and the octet-shift results are finite
+   certified computations extended by a monotonicity argument; say so in
+   their statements.
+6. Close the gap in the exact-exponent paragraph of the depth-gap
+   section, or weaken the claim to the lower bound, which is all the
+   opening assertion needs.
+7. State the eight-slot frontier once, plainly: eight singleton slots in
+   one non-CM isogeny class is the first open block, hence products
+   with a non-CM class repeated eight or more times in the middle
+   degrees.
+
+* Minor comments
+:PROPERTIES:
+:CUSTOM_ID: minor
+:ID: org:01a238e6-0e85-7428-bf41-75b0a4b7e297
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+- free-row-generation, =#separation=: "free slot among the first five"
+  and the count \(5\cdot3^5\) are right, but the generating list uses
+  kernels of rank three only when the five directions are distinct;
+  say that the basis choice guarantees this for every listed fibre.
+- octet-depth, =#gaps=: "its valuation is at most \(T\)" should say that
+  \(T\) is taken over all slots of the product, so the bound holds on
+  every support.
+- octet-depth, =#separation=: the step from thirteen independent
+  polynomials to thirteen distinct leading supports deserves one
+  sentence (echelonize under a generic weight order).
+- distinct-branch report still says there are at most \(p+1\) usable
+  directions; add a forward pointer to the depth-gap theorem that
+  removes the restriction.
+- quartet report: the phrase "it suffices to use one surface per bad
+  prime" needs the remark that a class adjusted at one prime is a unit
+  multiple of a matching product at the others.
+- The replay blocks name byte sizes that already changed once between
+  the two commits; hashes alone would be more stable.
+- This review file has unstamped Org headings; stamp it with the card
+  tooling if it is kept.
+- The card's open item "Independently review the higher-codimension
+  theorems" is addressed by this report only for the results marked
+  verified above.
+
+* Recommended next actions, ranked
+:PROPERTIES:
+:CUSTOM_ID: next
+:ID: org:01a238e6-0e85-7428-bf41-75af3e432ddc
+:ADDED: [2026-12-02 Wed 15:35]
+:END:
+
+1. Consolidated manuscript-grade proof of codimension two and three and
+   of all degrees through seven non-CM repeats (major comment 1), then a
+   cold external referee read.
+2. Literature audit and a short priority note or preprint; the adjacent
+   preprints make timing matter (major comments 2 and 4).
+3. Independent Plücker-vector check of the cycle normalization (major
+   comment 3).
+4. Eight-slot generation in one non-CM class: either extend the
+   two-free-row construction with balancing to all of the rank-ten
+   kernel, or find an octet where the Veronese fourfolds provably fail.
+5. Review of =report--octet-shift.org= and of the six-axis and cubic
+   power sections, which this report does not cover.
+6. Housekeeping: fix the exact-exponent paragraph, retire or relabel the
+   superseded sextet reports as examples, close stdin in replay blocks.
