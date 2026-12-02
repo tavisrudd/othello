@@ -1,0 +1,299 @@
+#+title: Predecessors of the reciprocal Richelot comparison
+#+date: 2026-12-02
+
+* What the literature settles
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abcc3589405a
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+One of twelve primary works was read in full and eleven in part.
+The genus-two family with two isomorphic elliptic quotients is
+already classified. An explicit published source also glues an
+elliptic curve to itself by the same order-three operation on its
+two-torsion. Its example already yields the tetrahedral action, as
+the calculation below shows. The square of the order-five moving
+factor has an independent derivation from a published integral Prym
+decomposition.
+
+The [[file:report--reciprocal-richelot.org][C1311 comparison]] locates the cubic's actual reflection curve in
+this literature. The remaining question of priority concerns a
+specific arithmetic statement: the reciprocal identification of the
+two five-kernel sets and their division fields on 176c2, over
+\(\mathbf Q(\zeta_5,\sqrt{-11})\), with orbit sizes \(1+4\) against five
+rational axis matchings. The bounded searches below found no source
+establishing that combination. This is an internal audit result.
+The scope does not support a published priority claim.
+
+| Claim in play | Attribution and consequence |
+|---------------+----------------------------|
+| Fifteen genus-two curves on the Fano surface and an elliptic fifth power | Roulleau gives the curves, proves their smoothness in type \(A_5\), and explicitly states the elliptic fifth-power isogeny in the proof of Theorem 11(F). Hartlieb places the pencil on a one-dimensional special locus. |
+| A genus-two reflection factor with golden real multiplication and a doubled polarization | Van Geemen–Yamauchi give the order-five model, the genus-two Prym identification and the maximal real order. Casalaina-Martin–Marquand–Zhang identify the geometrically anti-invariant part with the fixed-line conic-cover Jacobian equipped with twice its principal polarization. |
+| The isomorphic elliptic quotients and unique split kernel | Shaska–Völklein classify the equal-\(j\) component; the coefficient calculation below identifies our curve on it. Their generic curve has exactly two elliptic subfields of degree two. These give one complementary pair, hence one split Richelot kernel. Katsura–Takashima count individual split kernels by long reduced involutions in their finite-characteristic setting. The C1311 root-lattice proof supplies the characteristic-zero interpretation and identifies the two geometric root maps. |
+| Five real-multiplication-stable kernels | These are the five lines of a two-dimensional space over \(\mathbf F_4\). Brooks–Jetchev–Wesolowski give the inert-prime lattice calculation in the ordinary absolutely simple setting. The trace-pairing argument in C1311 applies directly to this geometrically split surface. |
+| An order-three graph on the elliptic square, with an \(A_4\) action on the genus-two two-torsion | Howe–Leprévost–Poonen give this self-gluing explicitly. Our calculation of the group for their 676D1 example appears below. The bare group type and the \(1+4\) action already arise away from cubic threefolds. |
+| The reciprocal polarized \((3,3)\)-isogeny | Once the two graphs have been identified, the product of the elliptic three-isogeny with itself descends through them. The cubic-specific input identifies those graphs on the two reflection Jacobians at \(z\) and \(729/z\). Djukanović treats the related problem of gluing two isogenous elliptic components into one genus-two Jacobian. Shaska–Völklein's Remark 2 also concerns elliptic subfields of one genus-two curve. |
+| The order-five moving fourfold is a square | Ortega's cyclic-cover theorem and its reformulation by Lange–Ortega apply to the covering tower. Restriction gives exactly the square map of C1311, as explained below. The six-axis proof gives a second calculation and identifies the five-primary kernel in the marked surface. |
+
+* Two checks that change the attribution
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abcb3c57e1e3
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+For an even sextic \(c_0+c_1x^2+c_2x^4+c_3x^6\), normalizing its
+leading and constant terms as in Shaska–Völklein gives
+\[
+ u=\frac{c_1c_2}{c_0c_3},\qquad
+ v=\frac{c_2^3}{c_0c_3^2}+\frac{c_1^3}{c_0^2c_3}.
+\]
+For the actual sextic of C1311, substitution as rational functions
+of the pencil parameter gives exactly
+\[
+   u=9-j/256,\qquad v=9(u-3),\qquad
+   j=(z+3)^3(z+27)/z .
+\]
+The other equal-\(j\) equation \(v^2=4u^3\) fails identically as a
+family identity (its two sides can agree at exceptional fibres).
+Thus the coarse genus-two moduli map factors through the particular
+\(j\)-line in their Remark 1. This strengthens an attribution based
+only on equality of the elliptic periods. Twists, the marked maps on
+Jacobians and the fields over which those maps descend require the
+separate arithmetic argument.
+
+Howe–Leprévost–Poonen, in the remark following Corollary 7, take
+\(E:y^2=x^3-169x+845\). They explicitly use a cyclic permutation
+of its three nonzero two-torsion points to glue \(E\) to itself.
+Applying their Proposition 4 with one of the two cyclic orders
+gives the branch sextic
+\[
+                  x^6-66x^4-69x^2-1.
+\]
+This is a calculation from their example. We do not attribute the
+sextic's Galois-group calculation to them. Put
+\(q(U)=U^3-66U^2-69U-1\). It is irreducible by the rational root
+test and has discriminant \(4563^2\). Its three roots have product
+one. Consequently the six signed square roots have Galois group
+contained in \(V_4\rtimes C_3=A_4\), mapping onto \(C_3\).
+At 31 the sextic has two linear factors and two distinct irreducible
+quadratic factors. The resulting involution and its conjugates
+generate the normal \(V_4\). This proves that the full image is
+\(A_4\) over \(\mathbf Q\). The same self-adjoint golden matrix as
+in C1311 preserves the graph because \(\nu^2+\nu+1=0\) on \(E[2]\).
+The marked split kernel is fixed, and the resulting faithful
+projective action on the five scalar lines has orbits \(1+4\).
+
+The [[file:reciprocal-richelot.gp][checker]] substitutes the dihedral invariants in the function field
+and constructs the older sextic from Proposition 4, using the two
+cyclic orderings of the roots as the source and target markings.
+It checks the cubic discriminant and the separable factor pattern,
+and independently calls PARI's sextic Galois-group routine.
+The last three rows of the [[file:reciprocal-richelot.out][output]] concern the 176c2 pair. The
+argument identifying its two division fields uses the odd isogeny,
+in addition to those rows. PARI/GP 2.17.3, deterministic inputs.
+From the Othello root:
+#+begin_src sh
+gp -fq notes/C1311/reciprocal-richelot.gp > /tmp/c1311-richelot.out
+cmp /tmp/c1311-richelot.out notes/C1311/reciprocal-richelot.out
+sha256sum -c notes/C1311/reciprocal-richelot.sha256
+#+end_src
+The [[file:reciprocal-richelot.sha256][manifest]] pins the 3,882-byte checker and the 332-byte output.
+
+* The scope of the Prym square theorem
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abcac6fd2a70
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+In the smooth tower of van Geemen–Yamauchi, let \(g\) be the rotation
+and \(j\) the commuting deck involution on \(\widetilde H\). The map
+\(\widetilde H\to\widetilde H/\langle g\rangle\) is étale cyclic of
+degree five. Their Proposition 3.1 gives the hyperelliptic genus-three
+base. The reflection that fixes the coordinate \(w\) descends to the
+hyperelliptic involution: it exchanges the two sheets over \(w\).
+Its quotient \(D'\) upstairs has genus four. These are the hypotheses
+of Ortega's Proposition 2.5 in odd degree. In the marking of
+Lange–Ortega's Theorem 2.1(a) the resulting abelian-variety
+isomorphism is
+\[
+       J(D')^2 \longrightarrow (1-g)J(\widetilde H),
+                 \qquad (u,v)\longmapsto u+gv
+\]
+with pullback of \(J(D')\) understood. It commutes with \(j\), since
+\(j\) commutes with both the reflection and the rotation. Taking
+images of \(1-j\) on both sides therefore restricts the isomorphism
+to the square of \(P(D'/D_0)\) on the left and
+\((1-g)P(\widetilde H/H)\) on the right. Images here are connected
+abelian subvarieties, so this argument introduces no division by two.
+This is our application of the older theorem to the cubic tower.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abc93e4eb8b0
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+Each entry gives the version actually consulted and its shared PDF
+cache key and SHA-256. Sections refer to the listed version. Claims
+about other editions have not been inferred from these copies.
+
+- [[https://arxiv.org/abs/math/0307151][Ortega]], =full text=, arXiv v1, all seven pages. §§1–2, especially
+  Proposition 2.5, give the unpolarized product; §3 computes the
+  polarization entries by pullback and norm. Key =arXiv:math/0307151=,
+  =afcdf03a3e844a9f60cda328698aa87bc3a3bd305e8ef12c5b6ceafa1bc9b0a7=.
+- [[https://arxiv.org/abs/math/0107142][Shaska–Völklein]], =partial=, arXiv v1, introduction and §2 through
+  Theorem 1, Remarks 1–2 and equations (2)–(7). Key =arXiv:math/0107142=,
+  =4c972c8aab9eccc169aec8e9440405e730ec4c0aef2ff09f45896e7e02247d6a=.
+- [[https://arxiv.org/abs/math/9809210][Howe–Leprévost–Poonen]], =partial=, arXiv v1, Part 3, Propositions
+  3–4 including the elliptic quotient maps in the proof, Corollary 5,
+  and the self-gluing discussion at Corollaries 6–7 and the following
+  remark. Key =arXiv:math/9809210=,
+  =1730ca25f09f57eeda0a703ed6917b58c9c924d497e132f2e6565b2dbacd095c=.
+- [[https://arxiv.org/abs/1601.04082][Lange–Ortega]], =partial=, arXiv v1, introduction and §2,
+  Theorem 2.1(a), including the explicit marking by rotation.
+  Key =arXiv:1601.04082=,
+  =7d707ca3f716191aab8137e2e9f40251b262791146a7174b09d9ba04a2e2b1df=.
+- [[https://arxiv.org/abs/2003.00633][Katsura–Takashima]], =partial=, arXiv v5, §§1–2 (standing
+  characteristic \(p>5\)), §4, equations (4.1)–(4.2), Propositions
+  4.3 and 4.5, counting distinct outgoing kernels.
+  Key =arXiv:2003.00633=,
+  =bc40ea198cb8384573afff5176ab8735622823cb5f60130a86b2e647f15147e0=.
+- [[https://arxiv.org/abs/1609.09793][Brooks–Jetchev–Wesolowski]], =partial=, arXiv v1, §1.2 and
+  §7.1.1, Proposition 7.2, on ordinary absolutely simple varieties.
+  Key =arXiv:1609.09793=,
+  =d48c94da027d2fdac613a404d26d257347f082dd60139b110858c2ac642726f6=.
+- [[https://doi.org/10.5802/jtnb.1312][Djukanović]], =partial=, published 2025 PDF, abstract, §1 on
+  complementary covers, §2, statements of Proposition 2.2 and
+  Corollary 2.5 and its following remark. Key =10.5802/jtnb.1312=,
+  =28b868250672d2367eda1cd4f305c29b133ed4f0d5e178d6c17f48da71fd9627=.
+- [[https://arxiv.org/abs/1002.4467][Roulleau]], =partial=, arXiv v1, §3.1, Corollary 8, Lemma 9;
+  proof of Theorem 11(F), Lemma 19 and the paragraph on the
+  Albanese following the pencil equation. Key =arXiv:1002.4467=,
+  =c66706bfa8977656043a8c068d9f2cabc7e72dc0f53eac3fab680ac82172c7bd=.
+- [[https://arxiv.org/abs/1506.05346][Van Geemen–Yamauchi]], =partial=, arXiv v3, §§1.3–1.4, §§2.2–2.6,
+  §§3.2–3.4 and §3.7, including Propositions 2.1, 3.1 and 3.6.
+  Key =arXiv:1506.05346=,
+  =f263d78728391fc9c1ff836293a484e5caec66b3178ecab3aa1d54b14855baed=.
+- [[https://arxiv.org/abs/2210.14397][Casalaina-Martin–Marquand–Zhang]], =partial=, arXiv v2, Theorem
+  2.9 and its proof invoking Proposition 2.8. Key =arXiv:2210.14397=,
+  =6a8ce41af47def059a90f987f65cdda22c9540357d23ba80bdccc2dc8b351874=.
+- [[https://arxiv.org/abs/2304.03214][Hartlieb]], =partial=, arXiv v2, Proposition 5.7 and Remark 5.8.
+  Key =arXiv:2304.03214=,
+  =3e6e55c0277b44fadbcbea8cd9f1d4501d307caaab6d6fd5314af36c0b49ab01=.
+- [[https://arxiv.org/abs/1609.03981][Beshaj–Yamauchi]], =partial=, arXiv v1, abstract and §5.1, the
+  nodal quintic case, equation (5) and its quotient tower. The five
+  nodes change the hypotheses of the smooth tower used here.
+  Key =arXiv:1609.03981=,
+  =f101f9b553d6335335afbc8b7313a4c89a4f84c23a668e65394c185306e1aeab=.
+
+* Search coverage on 2026-12-02
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abc8d7a13977
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+** Forward citations of the order-five paper
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abc7c11b606b
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+Seed DOI =10.4310/PAMQ.2016.v12.n1.a5=, arXiv =1506.05346=.
+The three DOI queries resolved the same title. The returned identifier
+was used for each citing-list query. Counts are records, before
+deduplicating versions.
+
+| Service | Seed count | Retrieved set |
+|---------+------------+---------------|
+| OpenAlex | 5 | 4 with the default filter, all 5 with =include_xpac=true= |
+| Crossref | 2 | Metadata count =is-referenced-by-count=; no citing list used |
+| Semantic Scholar | 4 | 4 records, of which two carry the same singular-Prym DOI |
+
+Exact requests:
+#+begin_example
+https://api.openalex.org/works/https://doi.org/10.4310/PAMQ.2016.v12.n1.a5
+https://api.openalex.org/works?filter=cites:W2963929032&per_page=100&select=id,doi,title,abstract_inverted_index
+https://api.openalex.org/works?filter=cites:W2963929032&include_xpac=true&per_page=100&select=id,doi,title,abstract_inverted_index
+https://api.crossref.org/works/10.4310/PAMQ.2016.v12.n1.a5
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.4310/PAMQ.2016.v12.n1.a5?fields=title,citationCount,externalIds
+https://api.semanticscholar.org/graph/v1/paper/12007562ba7542ee6d02d9c291828d76fe9baf1d/citations?fields=title,abstract,externalIds&limit=100
+#+end_example
+
+Each count above came from a successful HTTP 200 JSON record, matching
+title and numeric count. The OpenAlex arXiv-DOI alias resolved to
+the same work ID. Crossref returned 404 for the separate arXiv DOI;
+the Semantic Scholar arXiv alias returned 429. Neither response was
+counted as zero. The DOI queries succeeded independently.
+
+Screened all five OpenAlex titles and their available abstracts, and
+all four Semantic Scholar records. For the record missing an OpenAlex
+abstract the Semantic Scholar preprint supplied it. The discriminator
+was “retain work on the order-five or icosahedral pencil or its dihedral
+Prym tower for primary-text inspection.” This retained W4410242858
+and W2963073409, recorded above. W3190769481 and W7064155916 concern
+the Calabi problem, W3007951135 an Eckardt involution. These three
+were screened at =abstract/metadata only=, using the OpenAlex records.
+The graph check is one hop from this one seed.
+
+** Subject and identifier searches
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abc652d4fd11
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+The following exact subject strings located positive comparators via web
+search. The result lists were used for discovery:
+#+begin_example
+genus 2 degree two elliptic subcovers isomorphic elliptic subcovers isomorphic quotient elliptic involutions Shaska Völklein locus j equal
+Shaska Völklein elliptic subfields automorphisms genus 2 function fields v=9 u-27 arXiv isomorphic elliptic subfields unique given j
+Howe Leprévost Poonen large torsion subgroups split jacobians genus two three arxiv proposition 4 3-isogeny genus two (3,3) maps gluing
+genus 2 curves decomposed Richelot isogenies elliptic involution long automorphism Katsura Takashima Theorem 1 nonhyperelliptic
+Angela Ortega Variétés de Prym associées aux revêtements n-cycliques d'une courbe hyperelliptique arxiv isomorphism polarisation matrix
+genus 2 Shanks simplest cubic y² x^6 t x^4 (t+3) x^2 two isomorphic elliptic subcovers family
+#+end_example
+
+The identifier searches bear on the specific 176c2 claim. Both web
+queries below returned an explicit empty result. OpenAlex returned
+HTTP 200 with =meta.count= zero and an empty list for each of the two
+strings. The zbMATH queries returned its structured 404 message
+“successful access. No results found.” Controls on the same endpoints
+distinguish these from access failures. On zbMATH the DOI lookup
+returned record 6711977 and the same conjunction syntax on
+="Richelot" & "isogenies"= returned 23 records.
+#+begin_example
+web: "176c2" "Richelot" cubic threefold genus two
+web: "176.c2" "Richelot" "genus 2"
+OpenAlex /works, search: "176c2" AND "Richelot"
+OpenAlex /works, search: "176.c2" AND "Richelot"
+OpenAlex parameters: per_page=20&select=id,display_name,doi
+zbMATH /v1/document/_search, search_string: "176c2" & "Richelot"
+zbMATH /v1/document/_search, search_string: "176.c2" & "Richelot"
+zbMATH /v1/document/_search, search_string: "icosahedral" & "Richelot"
+zbMATH parameters: results_per_page=20
+#+end_example
+
+MathSciNet was NOT COVERED. Its public search URL returned an
+application shell, and no authenticated search results were obtained.
+Google Scholar returned HTTP 403 to the query
+="reciprocal" "Richelot" "cubic threefolds"= and was NOT COVERED.
+The searches cannot exclude an example described solely by an equation,
+a different curve label, or an entry in an unsearched database.
+The outputs above identify the documented search boundary.
+
+* Where the attribution belongs
+:PROPERTIES:
+:ID: org:01a23812-61c5-77fe-ac9e-abc581264df7
+:ADDED: [2026-12-02 Wed 11:44]
+:END:
+
+The [[file:report--reciprocal-richelot.org][proof report]] points here for the antecedents. The card and the
+[[file:report--frobenius-and-hodge-transports.org][earlier comparison]] state mathematical results without asserting
+priority. The related stabilization and gluing manuscripts, their
+available claim maps and novelty ledgers, the six-axis companion, the
+July results snapshot (including its later 176c2 update), and the
+portfolio README, ABSTRACTS and VERIFICATION were checked for a
+reciprocal-Richelot priority claim. The 176c2 snapshot passage concerns
+the symmetric fifth. No matching novelty sentence required a change
+on those surfaces. No standalone manuscript or owning novelty-ledger
+row was identified for this genus-two comparison. A public novelty
+sentence would require that row and an explicit link to this audit.

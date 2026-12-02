@@ -16,8 +16,11 @@ five-element sets is impossible, even on the motivating pair.
 These are deductions from the [[file:../C1310/report--fano-configuration-and-moving-class.org][six-axis gluing]], the
 [[file:../C1307/report--elliptic-factor.org][root and axis periods]] and three published constructions below.
 The explicit equation check and the small-prime witnesses are
-[[file:reciprocal-richelot.gp][replayable]]. Three external primary texts were read in part, zero
-in full for this comparison. No priority assessment was made.
+[[file:reciprocal-richelot.gp][replayable]]. The [[file:report--reciprocal-richelot-literature.org][predecessor audit]] identifies the reflection curves
+with the classified equal-\(j\) locus and recovers the tetrahedral
+group on an earlier self-gluing example. It records the separate
+search for priority on the 176c2 reciprocal pair. The original
+three sources listed below were read in part.
 
 * Which surface sits in the cubic Jacobian
 :PROPERTIES:
@@ -157,7 +160,9 @@ the same invariant for both:
    =\frac{(z+3)^3(z+27)}z=j(R).
 \]
 This calculation checks the period independently of the root-lattice
-proof. Equality of \(j\) by itself would leave a twist. In the \(t\)
+proof. The dihedral invariants of this sextic also give the
+[[file:report--reciprocal-richelot-literature.org][Shaska–Völklein equal-period component]],
+\(u=9-j/256,\ v=9(u-3)\). Equality of \(j\) by itself would leave a twist. In the \(t\)
 coordinate the paired roots satisfy
 \[
  (-w^2+10w-5)tt'+2w(w+1)(t+t')+(w+1)^2=0.
@@ -192,6 +197,9 @@ nonproduct polarization. The existing degree-25 isogeny
 anti-isometrically. On \(B^2\) the latter is precisely
 \(\{(-v,v):v\in B[2-\theta]\}\): \(2-\theta\) has norm five, the
 displayed subgroup has order 25 and the matrix kills it.
+The [[file:report--reciprocal-richelot-literature.org][Prym comparison]] also deduces the square isomorphism from
+Ortega's cyclic-cover theorem by restricting to the connected image
+of the commuting deck involution minus the identity.
 This gives the genus-two interpretation of the previously computed
 five-primary gluing. In particular this product-to-cubic map has no
 kernel at two.

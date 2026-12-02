@@ -1,0 +1,6 @@
+Fourier coefficients, VGY normalization, v -> 5/v and both quotient j maps verified.
+Shaska-Voelklein invariants: u=9-j/256, v=9*(u-3).
+Self-gluing of 676D1: cubic in x^2 [1,-66,-69,-1], sextic group A4.
+p=31 w=15 reciprocal=18 both [3, 3]
+p=311 w=58 reciprocal=57 both [1, 1, 1, 1, 1, 1]
+p=401 w=6 reciprocal=354 both [1, 1, 2, 2]

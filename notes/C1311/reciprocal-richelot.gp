@@ -19,7 +19,7 @@ check_fourier() = {
     require(P==[-120,30,30,15,15]*[A,B,C,D,E]~ && Q==co*[A,B,C,D,E]~,"Fourier chart"));
 };
 check_family() = {
-  my(w='w,co=ab(w),f=sext(co[1],co[2]),h,k,d=Mod(y,y^2-5),c,j);
+  my(w='w,co=ab(w),f=sext(co[1],co[2]),h,k,d=Mod(y,y^2-5),c,j,u,v);
   my(A=-20,B=5*(1-3*w),C=5*(1+3*w),D=5*(1+w)/2,E=5*(1-w)/2);
   my(beta=C/(2*E),gamma=D*beta/(2*E),scale=E*gamma^2*beta);
   require([A,B*beta^2,C*gamma^2,D*beta^2*gamma,E*gamma^2*beta]/scale==[co[1],co[2],2,2,1],"normalization");
@@ -31,6 +31,26 @@ check_family() = {
   j=(3*w^2+5)^3*(27*w^2+5)/(5*w^6);
   require(quotient_j(c)==j && quotient_j(Vecrev(c))==j,"elliptic periods");
   require(j==subst((x+27)*(x+3)^3/x,x,5/w^2),"root period");
+  u=c[2]*c[3]/(c[1]*c[4]);
+  v=c[3]^3/(c[1]*c[4]^2)+c[2]^3/(c[1]^2*c[4]);
+  require(u==9-j/256 && v==9*(u-3) && v^2!=4*u^3,"Shaska-Voelklein component");
+};
+gluing_ratio(a,b) = {
+  my(da=vector(3,i,a[(i+1)%3+1]-a[i%3+1]),db=vector(3,i,b[(i+1)%3+1]-b[i%3+1]));
+  sum(i=1,3,da[i]^2/db[i])/sum(i=1,3,a[i]*db[i])
+};
+check_self_gluing() = {
+  my(f=y^3-169*y+845,r=Mod(y,f),s=-3*r^2-23*r+338);
+  my(a=[r,s,-r-s],b=[s,-r-s,r],ratio,p,squared=x^3-66*x^2-69*x-1);
+  require(#Set(a)==3 && vector(3,i,subst(f,y,a[i]))==[0,0,0],"conjugate elliptic roots");
+  ratio=gluing_ratio(b,a)/gluing_ratio(a,b);
+  p=prod(i=1,3,x^2+ratio*subst(deriv(f,y),y,b[i])/subst(deriv(f,y),y,a[i]));
+  require(p==subst(squared,x,x^2),"Howe-Leprevost-Poonen graph sextic");
+  p=subst(squared,x,x^2);
+  require(polisirreducible(squared) && poldisc(squared)==4563^2,"cyclic cubic quotient");
+  require(poldisc(p)%31 && vecsort(apply(poldegree,factormod(p,31)[,1]~))==[1,1,2,2],"order-two Frobenius");
+  require(polgalois(p)[1..2]==[12,1],"independent sextic group check");
+  print("Self-gluing of 676D1: cubic in x^2 [1,-66,-69,-1], sextic group A4.");
 };
 check_row(p,w,expected) = {
   my(W=Mod(w,p),u=5/(27*W),rows=[W,u],f,co,pattern);
@@ -44,6 +64,8 @@ check_row(p,w,expected) = {
 main() = {
   check_fourier(); check_family();
   print("Fourier coefficients, VGY normalization, v -> 5/v and both quotient j maps verified.");
+  print("Shaska-Voelklein invariants: u=9-j/256, v=9*(u-3).");
+  check_self_gluing();
   check_row(31,15,[3,3]); check_row(311,58,[1,1,1,1,1,1]); check_row(401,6,[1,1,2,2]);
 };
 iferr(main(),err,print(err);quit(1));

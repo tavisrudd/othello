@@ -59,7 +59,8 @@ exact order of the class needed beyond proper products.
 The [[file:report--reciprocal-richelot.org][reciprocal genus-two comparison]] identifies the cubic's split
 Richelot kernel, constructs a polarized degree-nine isogeny between
 the two surfaces, and determines their common tetrahedral action on
-two-torsion at 176c2.
+two-torsion at 176c2. The [[file:report--reciprocal-richelot-literature.org][literature audit]] locates the equal-period
+family and the self-gluing construction in earlier work.
 
 * DONE Determine the integral codimension-two Hodge defect
 :PROPERTIES:
