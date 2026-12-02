@@ -117,6 +117,13 @@ repetitions. Center the remaining unequal-depth problem at a median.
 Classify repeated directions where all ten normals reduce to one
 direction and find a plane attaining its minimum valuation. The
 [[file:report--grassmannian-normalization.org::#three-pairs][unequal-depth three-pair criterion]] and bounded checks still apply.
+The [[file:report--one-edge-transport.org][one-edge theorem]] settles every position of the sixth binary
+factor for the repeated-slot example. The original order-two quotient
+disappears at all three neighbors. Four other branches retain an explicit
+threefold generator at every depth. In any even multilinear block, a
+symmetry of the fixed factors moving the child's line modulo its defining
+prime power reduces the edge to isogeny transport. Apply this test
+before searching for a new plane on a clustered sextet.
 The distinct-branch proof covers every admissible prime and arbitrary
 depths. For a tree with two branching vertices, compare contraction at
 their internal edge with the saturated multilinear lattice. Determine

@@ -1,0 +1,223 @@
+#+title: One-edge transport for integral Hodge classes on elliptic products
+#+date: 2026-12-02
+
+Moving one copy of the repeated elliptic factor in the [[file:report--grassmannian-normalization.org::#balls][binary sextet]]
+one edge in *any* of its three directions kills the order-two quotient
+by lower-codimension products. The two outward moves already generate
+the entire new Hodge lattice by such products, and so does every
+descendant of either. An explicit calculation and a stabilizer argument
+also settle *every* position of the sixth factor with the other five
+fixed. Four other infinite branches do require a threefold. The
+certificate gives one at the mouth of each branch.
+
+The stabilizer argument works for any prime and any even number of
+mutually isogenous non-CM elliptic slots. It turns a theorem on a
+finite ball into a theorem with one arbitrarily distant factor. Up to
+three distant factors can be allowed when their first directions are
+distinct. The claim concerns the indicated multilinear integral Hodge
+block locally at the indicated prime.
+
+* The three neighbors and the full binary tree
+:PROPERTIES:
+:ID: org:01a2383c-6cc5-7593-b8e8-72d8ffe4b5a1
+:ADDED: [2026-12-02 Wed 12:30]
+:END:
+
+Use a central basis \((e,f)\) of \(M=\mathbf Z_2^2\). Hold the five
+lattices
+\[
+ \langle e,2f\rangle,\quad \langle e+f,8f\rangle,\quad
+ \langle e+3f,8f\rangle,\quad \langle f,-8e\rangle,\quad
+ \langle 2e+f,-8e\rangle
+\]
+fixed in this order, and put the moving factor first. It starts at
+\(L=\langle e,2f\rangle\). Write \(H\) for the rank-five integral
+multilinear Hodge lattice and \(P\) for the span of all proper-support
+products. The [[file:report--quartet-surface-transfer.org][quartet theorem]] makes every generator of \(P\) algebraic.
+
+Represent each neighboring vertex by an index-two sublattice of \(L\).
+The edge index uses this convention in all three rows.
+
+| Moving slot                              | Index in the starting Hodge lattice | New \(H/P\) |
+|------------------------------------------+------------------------------------+-------------|
+| \(2M=\langle 2e,2f\rangle\)               |                                  8 | zero        |
+| \(\langle e,4f\rangle\)                   |                                 16 | zero        |
+| \(\langle e+2f,4f\rangle\)                |                                 16 | zero        |
+
+The starting \(H/P\) is \(\mathbf Z/2\). The certificate uses the
+primitive representative \(M\) for the inward neighbor. The inclusion
+\(H(L)\subset H(M)\) has index four, so \(2H(M)\subset H(L)\) has
+index \(2^5/4=8\). Swapping the two original equal factors gives the
+identical conclusion for moving the other copy.
+
+For the full classification, write \(X(d,t)=\langle e+tf,2^df\rangle\)
+and \(Y(d,t)=\langle te+f,-2^de\rangle\), with \(t\) even in the
+second chart. Root the tree at \(M\). A cone consists of a vertex and
+all its descendants. The following table gives *all* nonzero \(H/P\).
+
+| Moving vertex or cone                       | \(H/P\)        | Row exponents for the new threefold at its first vertex |
+|---------------------------------------------+----------------+---------------------------------------------------------|
+| The single vertex \(X(1,0)\)                 | \(\mathbf Z/2\) | \((1,1,0,0,0,0)\)                                       |
+| Cones at \(X(3,5),X(3,7),Y(3,4),Y(3,6)\)     | \(\mathbf Z/2\) | \((0,1,0,0,0,0)\)                                       |
+
+For slot \(i\) with the displayed basis \((s_i,z_i)\), write
+\((u_i,v_i)=s_i+i z_i\) in the central basis. Row \(i\) of the
+multiplicity plane is \(2^{w_i}(u_i^2,u_iv_i,v_i^2)\), where \(w\)
+is the indicated row-exponent vector. Use the multilinear component
+of the connected image's integral fundamental class. Its normalization
+is the determinant of the full image lattice, computed *before*
+projection. The starting threefold with its original rows misses the
+order-two quotient at all four new cone mouths. The displayed rows hit
+it in each case. Along the cone, push this cycle through the isogenies
+on the moving factor. This constructs all the missing generators.
+
+* The stabilizer test
+:PROPERTIES:
+:ID: org:01a2383c-6cc5-7593-b8e8-72d739c684f6
+:ADDED: [2026-12-02 Wed 12:30]
+:END:
+
+Let \(V=\mathbf Q_p^2\), \(M=\mathbf Z_p^2\), and let \(N\) be the tensor
+lattice of the fixed factors. Put \(I=(V^{\otimes 2m})^{\mathrm{SL}_2}\),
+the rational multilinear Hodge tensors after extension of coefficients,
+with the Tate twist suppressed. On \(I\), diagonal \(g\in\mathrm{GL}_2\)
+acts by \(\det(g)^m\). Indeed the torus weights force exactly \(m\)
+occurrences of each basis vector, and one can factor \(g\) into a
+diagonal matrix and a determinant-one matrix.
+
+Choose a basis \(x,y\) of \(M\) adapted to the *child*. The parent
+and child lattices are \(L_d=\langle x,p^d y\rangle\) and
+\(L_{d+1}=\langle x,p^{d+1}y\rangle\).
+Suppose \(g\in\mathrm{GL}(M)\) preserves each fixed lattice and the
+coefficient \(c\) of \(y\) in \(gx\) satisfies \(v_p(c)\le d\). Then
+\[
+ H(L_{d+1})=p H(L_d),\qquad P(L_{d+1})=p P(L_d).
+\]
+In particular multiplication by \(p\) identifies their quotients \(H/P\).
+
+To prove the first equality, write a child tensor as
+\(x\otimes u+y\otimes v\), with \(u\in N, v\in p^{d+1}N\).
+Let \(G\) denote the action on the fixed factors and \(h\) the
+\(y\)-coefficient of \(gy\). Relative invariance gives
+\[
+ \det(g)^m v=cGu+hGv .
+\]
+Since \(G\) preserves \(N\) bijectively, \(u\in p^{d+1-v_p(c)}N\).
+Dividing the full tensor by \(p\) gives a parent tensor. The reverse
+inclusion follows from \(pL_d\subset L_{d+1}\). The same argument
+applies to every even proper support containing the moving slot. All
+other supports stay fixed, giving the equality for \(P\).
+Equivalently, it suffices for a symmetry of the fixed slots to move the
+projective line of the child modulo \(p^{d+1}\).
+
+For geometric transport, realize the child as an index-\(p\)
+sublattice in integral \(H^1\), leaving the other primes unchanged.
+On dual homology lattices this gives a degree-\(p\) isogeny from the
+parent elliptic curve to the child. Its pullback in the common
+rational marking is the identity. Its pushforward on the marked
+rational tensors is therefore \(p\) times the identity. It carries an
+algebraic parent class to the required integral child class. A push
+on one factor also carries an exterior product of disjoint supports
+to the corresponding product. The finite-flat identity
+\(f_*f^*=\deg(f)\) is recorded in [[https://stacks.math.columbia.edu/tag/02RH][Stacks, Lemma 42.15.2]].
+
+* A finite calculation controls infinite branches
+:PROPERTIES:
+:ID: org:01a2383c-6cc5-7593-b8e8-72d6ead79615
+:ADDED: [2026-12-02 Wed 12:30]
+:END:
+
+If all fixed slots lie in a ball of radius \(R\) around \(M\), choose
+representatives between \(p^R M\) and \(M\). With an oriented
+unimodular basis \(x,y\), the transvection
+\[
+ g(z)=z+p^R\det(y,z)y
+\]
+preserves all of them and \(v_p(\det(x,gx))=R\). It works also for
+\(R=0\). Thus every edge going out from depth \(d\ge R\) transports
+\(H\) and \(P\) by multiplication by \(p\). Knowing the Hodge and
+algebraic lattices coincide at a cone mouth proves they coincide
+throughout that cone.
+
+Here \(R=3\), so the 22 vertices through depth three suffice. On the
+two outward branches from the original repeated slot one can start
+earlier. In the basis \(e,f\), the matrix
+\[
+ g=\begin{pmatrix}1&0\\4&5\end{pmatrix}
+\]
+preserves each fixed slot. For \(x=e+tf\) with \(t\) even,
+\(\det(x,gx)=4(1+t)\). Every edge from depth two onward in this
+direction is therefore scalar. The index 16 on the preceding edge
+shows this depth is sharp for the whole rank-five lattice.
+
+More generally, let \(R\ge1\). Allow up to three slots outside the
+ball if their first directions from \(M\) are pairwise distinct. To
+shorten one, choose primitive vectors \(a,b\) along the other two
+distant slots, taking any transverse direction for missing vectors.
+The matrix
+\[
+ g(z)=z+p^R a\det(b,z)
+\]
+is invertible, is the identity modulo \(p^R\), and preserves the
+lines of both \(a,b\) by unit scalars. Hence it preserves their entire
+rays of vertex lattices, as well as every bounded slot. For the moved
+direction \(x\),
+\[
+ v_p(\det(x,gx))=R+v_p(\det(x,a))+v_p(\det(b,x)).
+\]
+Both extra terms vanish for distinct first directions. Truncate at
+depth \(R\), one distant slot at a time, then transport the cycles
+outward in reverse order. The same formula allows partial shortening
+when first directions coincide and the sum of the two contacts is
+small enough.
+
+Two consequences use existing C1311 results.
+
+- The [[file:report--grassmannian-normalization.org::#balls][binary radius-three and ternary radius-two certificates]]
+  prove six-slot local algebraicity with one slot arbitrarily far out,
+  or with up to three arbitrarily far out in distinct first directions.
+- At *any* prime, if truncation to depth \(R\) puts all six marks on
+  one sphere, the [[file:report--six-slot-depth-and-powers.org::#sphere][sphere theorem]] gives the same conclusion under the
+  preceding transport hypotheses. Proper-product quotients can also be
+  read off at the truncated configuration.
+
+* Evidence and mystery ledger
+:PROPERTIES:
+:ID: org:01a2383c-6cc5-7593-b8e8-72d50af420bb
+:ADDED: [2026-12-02 Wed 12:30]
+:END:
+
+From the Othello root, with PARI/GP 2.17.3, native Ergodis and jq
+on the path, run
+
+#+begin_src sh
+bash notes/C1311/one-edge-transport-replay.sh
+sha256sum -c notes/C1311/one-edge-transport.sha256
+#+end_src
+
+The [[file:one-edge-transport.gp][generator]] exhausts the root and the two projective charts through
+depth three. It computes the saturation of the rational matching
+span in all 64 words, each lower product from the saturated pair
+and quartet lattices, inclusion into the parent's word basis,
+and the integral image class at each exceptional vertex. The
+[[file:one-edge-transport.json][certificate]] gives all 22 rows. Its edge index column is the
+base-two logarithm and uses \(-1\) at the root. Six direct checks at
+depths 12 through 15 recompute the Hodge and proper-product lattices
+from scratch. On all four exceptional cones they also transport the
+cycle from depth three through an isogeny of degree 512 to 4,096 and
+verify that its image fills the quotient. The proof above covers the
+intervening depths and all other descendants. The [[file:one-edge-transport-replay.sh][replay]] also
+sends 53 binary rank tests to Ergodis, including every parent
+inclusion and every proper-product span. Ergodis checks the modular
+linear algebra independently and uses the same exact word matrices.
+The geometric normalization uses the established [[file:quartet-transfer.gp][determinant checker]].
+The [[file:one-edge-transport.sha256][manifest]] covers those four files. Their byte counts are 4,966
+(generator), 1,061 (certificate), 815 (replay), and 5,682 (shared checker).
+
+| Question | Result or remaining test |
+|----------+--------------------------|
+| Does a repeated-slot generator stay necessary after one move? | Settled for all three neighbors. Each new quotient is zero. |
+| Can a genuinely new threefold be necessary elsewhere with these same fixed factors? | Settled. Four entire cones need an order-two generator. Explicit row changes and isogeny transport supply it. |
+| Why does testing a finite ball suffice? | A symmetry moving the child forces every integral tensor at that vertex to be divisible by \(p\) in its parent. |
+| Where does that test stop? | Three other depth-\(D\) rays distinct modulo \(p\) force their common integral stabilizer to be scalar modulo \(p^D\). In the basis given by two rays the off-diagonal entries vanish modulo \(p^D\), and the third forces the diagonals to agree. The transport test gives no shortening below \(D\) in a fourth direction. |
+| What would settle more of codimension three? | Among unequal-depth clustered sextets, isolate those left after all available stabilizer shortenings. Where all ten primitive normals coincide, a geometric class with unit evaluation is still required. |
