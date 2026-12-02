@@ -478,3 +478,161 @@ geometric rather than rational cycles. They are not yet paper-ready:
    power sections, which this report does not cover.
 6. Housekeeping: fix the exact-exponent paragraph, retire or relabel the
    superseded sextet reports as examples, close stdin in replay blocks.
+
+* Strategic routes to strengthen the programme
+:PROPERTIES:
+:CUSTOM_ID: routes
+:ID: org:01a238f3-2db9-70f8-be9f-3a7074c210fd
+:ADDED: [2026-12-02 Wed 15:49]
+:END:
+
+Added after the review as a follow-up question: which targets would
+most raise the reach of C1311, C1308 and the prior cubic-threefold
+papers. This is reviewer judgement from the reports read here plus
+memory of the literature; claims resting on memory are flagged and
+have not been checked. Routes are ranked by expected value
+(probability of success times payoff).
+
+** Route 1: one-cycles on abelian varieties isogenous to elliptic products
+:PROPERTIES:
+:CUSTOM_ID: route-isogenous
+:ID: org:01a238f3-2db9-70f8-be9f-3a6f65a202d0
+:ADDED: [2026-12-02 Wed 15:49]
+:END:
+
+- Target :: for every complex abelian variety \(A\) isogenous to a
+  product of elliptic curves, every integral Hodge class of dimension
+  one is algebraic. Corollary: every smooth cubic threefold whose
+  intermediate Jacobian is isogenous to a product of elliptic curves has
+  algebraic minimal class, hence is universally \(\mathrm{CH}_0\)-trivial
+  (Voisin's criterion). Alternative outcome: an explicit such cubic over
+  \(\mathbf{Q}\) whose minimal class is not algebraic, hence not stably
+  rational.
+- Why it matters :: it replaces the six-axis pencil theorem by a
+  statement about a whole Hodge-theoretic locus, including the
+  three-parameter family of the two-variable rationalization paper. From
+  memory (not re-read), Engel–de Gaay Fortman–Schreieder prove
+  non-algebraicity only for very general cubics, so an explicit stably
+  irrational cubic over \(\mathbf{Q}\) would be new. Either outcome
+  speaks to the integral-Hodge and stable-rationality community.
+- Carries over :: the class formula with covolume, balancing, the local
+  tree analysis, and the six-axis graph-saturation charts.
+- Missing :: \(A\) is a glued lattice with no slot decomposition, which
+  every C1311 theorem currently assumes. A negative result would also
+  need an obstruction; the matroid degeneration method is built for very
+  general members.
+- Feasibility :: positive theorem about 35%, two to four months.
+  Explicit negative about 5%.
+- Main risk :: the positive statement may already follow from Voisin's
+  "direct summand of a product of Jacobians" criterion by an argument
+  not known to the reviewer.
+- First step :: on the six-axis lattice (answer known, a control) and on
+  one Jacobian from the two-variable family, compute the index, in the
+  saturated lattice of dimension-one Hodge classes, of the lattice
+  spanned by classes of elliptic curves in \(A\) and pushforwards of
+  curve classes from product isogenous covers. Index one on the second
+  lattice proves a new case immediately.
+
+** Route 2: exact rank two for the symmetric fifth power of 176c2, then a family
+:PROPERTIES:
+:CUSTOM_ID: route-rank-two
+:ID: org:01a238f3-2db9-70f8-be9f-3a6ecf0941af
+:ADDED: [2026-12-02 Wed 15:49]
+:END:
+
+- Target :: \(\operatorname{ord}_{s=3} L(\operatorname{Sym}^5 E, s) = 2\)
+  for \(E\) = 176c2, equal to the seven-adic Bloch–Kato Selmer rank,
+  with the two Fano cycles as a basis. Then the same for infinitely many
+  reciprocal parameters, or a theorem "analytic order two implies Selmer
+  rank two, spanned by Fano cycles" on the family.
+- Why it matters :: current Beilinson–Bloch–Kato technology for
+  Rankin–Selberg motives reaches ranks zero and one. A rank-two equality
+  for a non-CM degree-six motive with an explicit cycle basis would be a
+  first; a family version would be considerably stronger than one curve.
+- Carries over :: the unconditional Selmer basis, the certified bound on
+  \(L''(3)\), the density-one lower bound, and the
+  \(\mathbf{Q}_7(\sqrt{3})\)-structure that forces classes to come in
+  pairs.
+- Missing :: the localized unitary comparison and the integral boundary
+  comparison. For a family, also an upper bound not tied to one
+  class-group computation.
+- Feasibility :: single curve 30–40% (that proof was not checked here);
+  family under 10%.
+- Obstruction :: rank-two Euler-system arguments do not exist in
+  general.
+- First step :: have a specialist check the localized comparison in
+  isolation. In parallel, compute the Beilinson–Bloch height determinant
+  of the two cycles against \(L''(3)/2\) numerically; agreement to many
+  digits is persuasive evidence by itself.
+
+** Route 3: all degrees on all products of elliptic curves, or a counterexample
+:PROPERTIES:
+:CUSTOM_ID: route-all-degrees
+:ID: org:01a238f3-2db9-70f8-be9f-3a6d88082df4
+:ADDED: [2026-12-02 Wed 15:49]
+:END:
+
+- Target :: every integral Hodge class on every product of complex
+  elliptic curves is algebraic. The open case is \(2m \ge 8\) singleton
+  slots in one non-CM class.
+- Why it matters :: a proof completes the answer for a natural class. A
+  counterexample would be striking: the rational Hodge conjecture is
+  known there and no topological obstruction exists on a torus.
+- Carries over :: balancing, Catalan bases, separation at primes at
+  least five, the tangent-lattice closure argument.
+- Missing :: for eight slots the kernel is parametrized bilinearly, so
+  its integral points need not span; primes two and three are open.
+- Feasibility :: proof about 30%, months. Counterexample under 5%, since
+  it needs a new obstruction.
+- First step :: on the three hard octets (tangent indices 16, 8, 2),
+  test whether pushforwards of divisor products from all isogenous
+  products within a small tree ball already generate. This is the
+  mechanism of rStation Question 5.3; with the integral Fourier
+  transform and Pontryagin divided powers it would turn the problem into
+  pure lattice theory, where an induction on tree distance is plausible.
+
+** Route 4: separate universal CH_0-triviality from stable rationality
+:PROPERTIES:
+:CUSTOM_ID: route-stable
+:ID: org:01a238f3-2db9-70f8-be9f-3a6c5eac2b7f
+:ADDED: [2026-12-02 Wed 15:49]
+:END:
+
+- Target :: either some smooth member of the six-axis pencil is not
+  stably rational (\(X \times \mathbf{P}^m\) irrational for all \(m\)), or
+  every member is rational after \(\times \mathbf{P}^2\).
+- Why it matters :: the first outcome would give a universally
+  \(\mathrm{CH}_0\)-trivial variety that is not stably rational, a
+  long-standing open question (reviewer's recollection). The second
+  outcome extends the two-variable rationalization.
+- Carries over :: the quantum-eigenspace invariants, Hodge conservation,
+  the torsor-splitting rationalization.
+- Missing :: the invariants are proved only for one stabilization, and
+  the two-variable paper shows some cubics become rational at level two,
+  so no naive extension can work.
+- Feasibility :: first outcome about 3%, second about 20%.
+- First step :: decide whether the six-axis members admit the quartic
+  del Pezzo fibration structure the two-variable rationalization uses.
+
+** Route 5: wider classes
+:PROPERTIES:
+:CUSTOM_ID: route-wider
+:ID: org:01a238f3-2db9-70f8-be9f-3a6b69b225e7
+:ADDED: [2026-12-02 Wed 15:49]
+:END:
+
+Codimension two on general abelian varieties is not a sensible target:
+one-cycles already fail for very general ones. Jacobians, CM type and
+Weil type lack a rational Hodge conjecture to stand on beyond special
+cases. The only extension worth pursuing is Route 1.
+
+** Recommended order
+:PROPERTIES:
+:CUSTOM_ID: route-order
+:ID: org:01a238f3-2db9-70f8-be9f-3a6ae6781eb7
+:ADDED: [2026-12-02 Wed 15:49]
+:END:
+
+Route 1 first (best probability times payoff, feeds the prior papers,
+cheap first step), then Route 2, then Route 3, with Route 4 as a long
+shot.
