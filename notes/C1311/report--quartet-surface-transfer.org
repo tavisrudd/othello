@@ -224,7 +224,7 @@ gp -fq -s 64M notes/C1311/quartet-transfer.gp | cmp - notes/C1311/quartet-transf
 sha256sum -c notes/C1311/quartet-transfer.sha256
 #+end_src
 
-The [[file:quartet-transfer.sha256][manifest]] covers the 5,659-byte checker and its 507-byte output. The lookup for Imai was a
+The [[file:quartet-transfer.sha256][manifest]] covers the 5,682-byte checker and its 507-byte output. The lookup for Imai was a
 partial primary-text read of the proposition in §2 of the published paper
 and its isotypic formulation on p. 370. The comparison to lelong_ridge is
 a partial primary-text read of Theorem 3.1 and Propositions 5.1–5.2 and
@@ -245,4 +245,4 @@ result.
 | Why is there a denominator? | The map from the parameter surface has a finite kernel. Taking the connected image contributes exactly its lattice covolume. |
 | Does it work when the branch points differ? | Yes. The inner length appears in both the matching scale and the pullback index; the residual defect only sees the shortest pendant. |
 | Can this prove algebraicity without integral divisor generation? | Yes, in every four-slot block and globally in the degrees stated above. |
-| What can first escape this argument? | Six singleton slots in a single non-CM isogeny class. Distinct residue rays have an explicit threefold construction. General clustered six-slot configurations remain the next test. |
+| What can first escape this argument? | Six singleton slots in a single non-CM isogeny class. Distinct residue rays have an explicit threefold construction. The [[file:report--grassmannian-normalization.org::#hyperplanes][ten coordinate hyperplanes]] bound the remaining obstruction for arbitrary clustered sextets. |

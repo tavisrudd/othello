@@ -47,7 +47,8 @@ arithmetic or motivic application below has its own mathematical test.
 The [[file:report--quartet-surface-transfer.org][surface theorem]] now settles codimension two on arbitrary products
 of complex elliptic curves. The [[file:report--veronese-hodge-classes.org][higher-dimensional theorem]] constructs
 indecomposable algebraic classes and identifies their leading terms with
-sections of a Cox ring.
+sections of a Cox ring. The [[file:report--grassmannian-normalization.org::#hyperplanes][six-slot hyperplane theorem]] bounds the possible
+nonalgebraic quotient by one explicit cyclic group.
 Record the base field and distinguish geometric from rational divisor
 classes. Keep evidence here and link it back to C1310.
 
@@ -88,10 +89,12 @@ The [[file:quartet-transfer.json][determinant certificate]] gives the marked sur
 :ADDED: [2026-12-02 Wed 07:49]
 :END:
 
-Determine whether products from smaller supports and an abelian threefold
-generate the saturated Hodge block for every six-slot tree. Begin with
-three pairs at unequal internal lengths above two. The [[file:report--veronese-hodge-classes.org::#tests][direct six-slot controls]]
-settle one clustered tree and a distinct-ray example of mixed depths.
+The [[file:report--grassmannian-normalization.org::#balls][finite tree calculation]] settles every sextet in the radius-three
+ball at two and radius-two ball at three. In general the [[file:report--grassmannian-normalization.org::#hyperplanes][ten triple
+coordinates]] leave at most one cyclic obstruction. At a prime where all
+their primitive normals coincide modulo that prime, construct a
+threefold with unit value on that normal. The equal-depth distinct-ray
+case has a [[file:report--veronese-hodge-classes.org::#six][proof in all depths]]. The [[file:report--grassmannian-normalization.org::#three-pairs][three-pair theorem]] now handles arbitrary common depth and some unequal outer depths. Skew-depth controls show that the split-triple test can fail even when the hyperplanes already span. Classify arbitrary-depth trees where all ten normals reduce to one direction and find a unit-valued plane there.
 For more than eight distinct uniform-depth slots, identify or eliminate
 the possible finite set of exceptional residue primes in the Cox argument.
 

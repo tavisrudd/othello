@@ -1,0 +1,588 @@
+#+title: Primitive Grassmannian classes, a shorter quartet theorem, and the six-slot quotient
+#+date: 2026-12-02
+
+On six mutually isogenous non-CM elliptic curves, the quotient of the
+integral Hodge lattice by algebraic cycles in codimension three is cyclic.
+The [[#hyperplanes][ten coordinate hyperplanes]] give an explicit bound on its order. When
+the six local lattices form [[#three-pairs][three pairs at a common depth]], one conic
+threefold eliminates the obstruction at that prime, however far out the
+pairs lie. An [[#balls][exact enumeration]] covers two finite tree neighborhoods,
+including configurations with repeated vertices.
+
+Both results use a normalization on the fixed elliptic product. For every
+rational plane with nonzero multilinear projection, one can rescale its
+rows so that the projected fundamental class of its connected image is
+primitive. For four isogenous non-CM factors the plane map covers every
+rational Hodge line. Thus each primitive class in the four-singleton
+block is the projection of one abelian surface, giving a second proof
+of the [[file:report--quartet-surface-transfer.org::#global][unrestricted codimension-two theorem]].
+
+* Balancing a chosen plane
+:PROPERTIES:
+:CUSTOM_ID: balancing
+:ID: org:01a23753-82dc-7475-8c18-6e795bcde2e7
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+Let \(A=\prod_{i=1}^{2k} E_i\) with the \(E_i\) in one non-CM isogeny
+class. Choose a common rational elliptic marking. A rational \(k\)-plane
+is represented by a full-rank \(2k\)-by-\(k\) matrix with rows \(v_i\).
+If its multilinear projection is nonzero, the claim is that independent
+rational row scalings can make this projection primitive on the /fixed/
+target \(A\). Row rescaling generally changes the abelian subvariety.
+It preserves its projective multilinear class: the central word with \(k\)
+entries in each elliptic basis direction has coefficient proportional
+to \(\pm\Delta_I(v)\Delta_{I^c}(v)\), and every such product is multiplied
+by \(\prod_i\lambda_i\); the image-lattice covolume is also a single
+scalar. This formula follows by expanding one determinant of the pulled
+back test forms, as in the [[file:report--quartet-surface-transfer.org::#surface][quartet formula]].
+
+At \(p\), make the \(2k\)-row matrix \(D\) whose paired columns are
+\(v_i\otimes L_{i,1},v_i\otimes L_{i,2}\) for an integral basis of
+\(H^1(E_i,\mathbf Z_p)=L_i\). Write \(n=2k\) for the number of pairs
+and rows. The word integrals of the image are, up to the exterior signs,
+the determinants of the transversals (one column from each pair) divided
+by the covolume of the full column lattice. The valuation of this
+covolume is the least valuation of /all/ maximal minors, including
+nontransversal ones.
+
+Choose an invertible transversal \(B\) minimizing the valuation among
+transversals. In its coordinates the chosen columns are the identity and
+their partners are an \(n\)-by-\(n\) matrix \(M\). Every principal minor
+of \(M\) is integral: replacing exactly those columns of \(B\) gives another
+transversal and divides its determinant by \(\det B\).
+
+** Integer potentials from the principal minors
+:PROPERTIES:
+:ID: org:01a23753-82dc-7475-8c18-6e78cd1cbe62
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+Form the directed graph \(j\to i\) with integer cost \(v_p(M_{ij})\)
+where \(M_{ij}\ne0\). It has no negative cycle. Otherwise take a cycle
+of minimum mean cost \(\mu<0\), and among all minimizing cycles take one
+of shortest length \(s\). Subtract \(\mu\) from the edge costs. There are
+now no negative cycles, so shortest-path potentials make every reduced
+cost nonnegative. All edges of the selected cycle have reduced cost
+zero. A zero-cost edge joining two of its vertices other than in cyclic
+succession would close a shorter zero-cost cycle along the original
+cycle. Thus in the principal minor on the selected vertices the chosen
+permutation is the unique permutation with total reduced cost zero.
+Its determinant term has valuation \(s\mu<0\); every other term has
+strictly larger valuation. This contradicts integrality of that principal
+minor. Loops are included in the argument.
+
+In the original integer costs, shortest paths from a new source with
+zero-cost edges to all vertices therefore give integers \(w_i\) satisfying
+\(w_i\le w_j+v_p(M_{ij})\). Add a common constant if desired.
+Scale the two columns of pair \(i\) by \(p^{w_i}\), equivalently scale
+row \(v_i\) of the plane. In the rescaled transversal basis the partner
+matrix is \(\operatorname{diag}(p^{-w_i})M\operatorname{diag}(p^{w_i})\),
+which is integral. The chosen transversal now generates the full image
+lattice. Its word integral is a unit. The projected fundamental class
+is therefore primitive locally. This argument is a determinantal instance
+of the weight-splitting principle in valuated matroid intersection;
+the proof above gives the needed special case directly. Partial
+primary-source read of Murota's abstract for context.
+[[https://doi.org/10.1137/S0895480195279994][Murota, Valuated Matroid Intersection I]]
+
+For a fixed rational plane and global integral slot bases, only finitely
+many primes require a change: any fixed nonzero transversal minor and
+the common denominators suffice to bound that set. Set
+\(\lambda_i=\prod_p p^{w_i(p)}\). At other primes the individual scaling
+factors are units, which preserve the computed primitivity. After clearing
+one common denominator the rows define a homomorphism from \(E^k\) to the
+specified product. Take its connected image and apply the integral elliptic
+projectors. The class is primitive at every prime and has the required
+rational line. The construction applies for any shape of the marked tree.
+
+* Every rational four-slot line has a rational plane
+:PROPERTIES:
+:CUSTOM_ID: four
+:ID: org:01a23753-82dc-7475-8c18-6e77c3e3e0f3
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+Use rows \((1,0),(0,1),(1,1),(s,t)\). In the convention of the
+surface formula their two complementary minor products give homogeneous
+coordinates \((-s,s-t)\) in the basis \(U,V\). The map \((s,t)\mapsto
+(-s,s-t)\) is invertible over \(\mathbf Q\). Choosing the desired line
+and applying the balancing theorem proves the single-surface assertion
+for every primitive four-slot class. It includes lines with some vanishing
+minor, since the proof requires just one nonzero transversal.
+
+There is a further integral consequence. In cohomology, applying the
+elliptic \(H^1\) projector to a fundamental class yields an /integer sum
+of fundamental classes of abelian subvarieties/. The diagonal summand
+preserves the class. The point-to-curve summand restricts at the zero
+point of one factor and then takes the product with that elliptic curve.
+If the projection to the factor is surjective, the fibre is a finite
+union of translates of an abelian subvariety, all with the same
+cohomological class. If the projection is constant, use a general point
+in the same cohomology class to see that the intersection is zero.
+The curve-to-point summand projects away from the factor and inserts the
+origin; proper pushforward gives a degree times the image when dimensions
+are preserved and zero otherwise. Iterate this argument over the factors.
+
+On a product of elliptic curves the integral divisor group in cohomology
+is generated by factor-point and homomorphism-graph classes. Indeed each
+off-diagonal entry is a homomorphism between the corresponding elliptic
+curves under the principal polarizations, obtained by the cross component
+of its graph. Intersections of such divisor classes are integer combinations
+of abelian-subvariety classes: translate to proper intersection, whose
+nonempty components are translates of the connected intersection of the
+underlying groups. Thus the positive four-slot result, including the
+lower-degree and CM pieces used in its global corollary, can be expressed
+using fundamental classes alone. This is a statement about integral
+cohomology classes on the product, not an identity up to rational
+equivalence of all their translated cycles.
+
+* What the complete quotient measures at six
+:PROPERTIES:
+:CUSTOM_ID: q3
+:ID: org:01a23753-82dc-7475-8c18-6e76c77a0e8e
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+For six elliptic factors set
+\(Q_3=\mathrm{Hdg}^6/(\mathrm{Hdg}^2\cdot\mathrm{Hdg}^4)\), taking
+the integral image of the product map. Every multidegree with a doubled
+slot factors integrally as a point on that elliptic factor times a
+degree-four Hodge class. Hence \(Q_3\) is exactly the all-singleton
+quotient. There, products are the sum over fifteen pairs of their
+primitive bracket times the complete saturated invariant lattice on the
+complementary quartet, in the non-CM isotypic case. Mixed isogeny classes
+and CM blocks are covered by the previous results. Solving every sextet
+would settle codimension three on arbitrary products and all codimensions
+on products of at most seven curves.
+
+For the distinct-ray example at five the /complete/ global group is
+\(\mathbf Z/5\), with every other primary part zero. The integral Smith
+factors after all lower products are \(1,1,1,1,5\). Adjoining the
+projected Veronese threefold gives five ones. For the three-pair binary
+example at two the corresponding answers are \(1,1,1,1,2\) and five ones.
+Thus the entire integral Hodge conjecture holds on /both/ sixfolds. The
+earlier numbers \(5,5,5,25\) and \(2,2,2,4\) refer to the smaller ring
+generated by divisors. For arbitrary six distinct rays at common depth
+\(d\), the local \(Q_3\) is cyclic of order \(p^d\), by the
+[[file:report--veronese-hodge-classes.org::#six][jet proof]]. Its generator is the threefold.
+
+The projective plane-image criterion gives a precise version of the
+stronger conjecture. For each integral tensor lattice, do the primitive
+vectors on rational complementary-minor image lines span its full
+invariant sublattice? Balancing removes the index-normalization problem
+completely. Weak approximation can be used if different planes are
+needed at different primes. A general rational five-coordinate target
+in the six-slot space cannot simply be assigned a plane by copying
+the four-slot linear formula.
+
+* A cyclic bound for every isotypic sextet
+:PROPERTIES:
+:CUSTOM_ID: hyperplanes
+:ID: org:01a23753-82dc-7475-8c18-6e75584db88a
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+Let \(H\) be the saturated rank-five lattice in the six-singleton block
+of six mutually isogenous non-CM elliptic curves. For an unordered
+triple and its complement, evaluate the tensor in a common elliptic
+basis on the corresponding three-versus-three word. Divide the resulting
+rational functional by its content on \(H\) to obtain a primitive
+integral functional \(\ell_I\), up to sign. There are ten. A simultaneous
+change of elliptic basis scales the rational word evaluations by the
+same determinant power, since a matching is a product of three brackets.
+
+*Theorem.* For each \(I\), the integral span of projected abelian
+threefold classes contains \(H\cap\ker\ell_I\). In particular the quotient
+of \(H\) by these algebraic classes is cyclic. Its order divides
+\[
+   g=\gcd_{I<J}\operatorname{content}(\ell_I\wedge\ell_J).
+\]
+This also bounds the integral Hodge conjecture defect on the whole
+sixfold. A pair of distinct projective normal directions modulo \(p\)
+settles algebraicity at \(p\). When all ten reduce to one direction,
+a single projected abelian threefold evaluating to a unit on that
+direction suffices. The indecomposable quotient \(Q_3\) uses only
+products of lower classes; this theorem bounds the potentially
+nonalgebraic quotient after also allowing threefolds.
+
+** Rational planes over the coordinate hyperplanes
+:PROPERTIES:
+:ID: org:01a23753-82dc-7475-8c18-6e740026ae5e
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+Permute the slots to take the coordinate belonging to the first three.
+In the Grassmannian chart with row matrix \([I_3;M]\), its value is
+\(\det M\). The other nine values are, up to fixed signs and transposition,
+\(m_{ij}\operatorname{cof}_{ij}(M)\). These ten evaluations specify the
+entire projective Hodge point since the common-basis words can be supported
+only in weight zero, and complementary words agree up to sign.
+
+Write \(q_\sigma=\operatorname{sgn}(\sigma)\prod_i m_{i,\sigma(i)}\).
+The nine entries are sums of the two \(q_\sigma\) with a specified
+\(\sigma(i)=j\); their row and column sums give \(\det M\). The associated
+linear map has kernel generated by adding one constant to the three even
+coordinates and its negative to the three odd ones. Indeed each even
+permutation shares an entry with each odd permutation. Thus this map has
+rank five and identifies its quotient with the rational Hodge-coordinate
+space. The signed products satisfy
+\[
+    \prod_{\sigma\;\mathrm{even}}q_\sigma
+       +\prod_{\sigma\;\mathrm{odd}}q_\sigma=0 .
+\]
+After the indicated translation by \(t\), the two cubic terms in \(t\)
+cancel and the quadratic coefficient is \(\sum q_\sigma=\det M\).
+On the coordinate hyperplane the equation is generically linear in
+\(t\). For example \(M=((1,1,1),(1,2,3),(2,3,4))\) has determinant zero,
+all six products nonzero, and linear coefficient
+\((8\cdot6+8\cdot3+6\cdot3)-(4\cdot4+4\cdot9+4\cdot9)=2\).
+Thus over a nonempty rational open subset a unique rational translation
+recovers all six signed products.
+
+For explicit rational reconstruction remove the permutation signs and
+write the products as \(u_{123},u_{231},u_{312},u_{132},u_{213},u_{321}\)
+in one-line notation. Rescale them all by
+\(u_{132}/(u_{231}u_{312})\). In the resulting, rescaled coordinates put
+\(b=u_{231},\ c=u_{312},\ d=u_{213},\ a=u_{321}\).
+The matrix with rows \((1,1,1),(1,a,b),(1,c,d)\) has exactly the
+prescribed projective products. The two remaining identities are
+\(bc=u_{132}\) and \(ad=u_{123}\), the latter following from equality of
+the even and odd unsigned products. This gives a rational plane over the
+open subset. Permuting slots proves the same for each of the ten
+hyperplanes. Away from special loci the general reconstruction has a
+quadratic equation; the double cover and its Igusa quartic branch locus
+are classical. The use of integral primitive hyperplanes here also uses
+the row-balancing theorem.
+[[https://arxiv.org/abs/0906.2437][Howard, Millson, Snowden and Vakil, The relations among invariants of points on the projective line, §2]]
+
+** From a rational open set to a saturated integral hyperplane
+:PROPERTIES:
+:ID: org:01a23753-82dc-7475-8c18-6e73d27866de
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+Fix a prime and a primitive basis vector of \((H\cap\ker\ell_I)\otimes
+\mathbf Z_p\). Its projective residue neighborhood meets the rational
+open set above in rational points: rational points of a rational linear
+space are dense locally, and the complement of a proper algebraic subset
+is locally dense. For any such rational line, balancing realizes its
+/global/ primitive generator, whose reduction agrees with the chosen
+basis vector up to a unit. Applying this to a basis and reducing modulo
+\(p\) gives a full-rank minor in the hyperplane. This works also at
+\(p=2\), since the nonvanishing condition on the reconstruction polynomial
+is in characteristic zero, even if its coefficient at the displayed
+example is even. As this holds for each prime, the span of the threefold
+classes from that hyperplane is its entire integral lattice.
+
+Fix one primitive normal \(a\). Then \(H/\ker a\simeq\mathbf Z\).
+For another primitive normal \(b\), the image \(a(\ker b)\) is the ideal
+generated by the content of \(a\wedge b\): in an integral basis with
+\(b=(1,0,0,0,0)\) both sides are the gcd of the remaining coordinates
+of \(a\). The index of the sum of the ten hyperplanes is therefore the
+gcd for the pairs involving \(a\). Each choice of \(a\) computes the
+same index, so this equals the gcd over all pairs. Quotienting further
+by the other threefolds or by all algebraic cycles gives the asserted
+divisibility. All other Künneth blocks are algebraic by the quartet
+theorem. A single sextet can have a nonzero \(Q_3\) and still have every
+integral Hodge class algebraic.
+
+** A decision problem on a specified sextet
+:PROPERTIES:
+:ID: org:01a2375f-2fce-749e-b651-ebc988a755c1
+:ADDED: [2026-12-02 Wed 08:28]
+:END:
+
+Given rational marked lattice matrices, the index of the group generated
+by all projected abelian threefolds is decidable in principle. First
+compute \(H\), the ten primitive normals and \(g\) by integral linear
+algebra. At each \(p\mid g\), fix one primitive normal \(a\) and set
+\(s=v_p(g)\). For a six-by-three matrix \(R\) let \(P(R)\) be its vector
+of signed complementary minor products, expressed in a rational basis
+which is an integral basis of \(H\). Its five entries are polynomials
+with rational coefficients. For \(0\le e<s\) test
+\[
+  \exists R,\lambda\text{ over }\mathbf Q_p:\qquad
+  y=\lambda P(R)\in\mathbf Z_p^5,\qquad
+  a(y)\notin p^{e+1}\mathbf Z_p.
+\]
+The least successful \(e\), or \(s\) if there is none, is exactly the
+remaining index exponent. Indeed the ten algebraic hyperplanes already
+give the ideal \(p^s\) after applying \(a\). Each successful test is
+open in the entries of \(R,\lambda\); rational approximation and global
+row balancing supply an actual primitive threefold class with normal
+valuation at most \(e\). Conversely an actual class attaining that
+valuation gives a local solution. A single plane may be chosen separately
+at each prime to compute the additive span.
+
+This is an existential formula over a fixed p-adic field. Its
+decidability follows from the classical decision theorem for that field.
+This observation supplies a precise possible input to a solver. The
+finite and infinite families above use the more direct determinant
+and derivative certificates. A positive index in this test would leave
+open the possibility of algebraic cycles from other constructions.
+[[https://doi.org/10.2307/1970476][Ax and Kochen, Diophantine Problems over Local Fields III, Decidable Fields]]
+
+* Three pairs at arbitrary common depth
+:PROPERTIES:
+:CUSTOM_ID: three-pairs
+:ID: org:01a2375a-2bb1-72a2-bf23-3d82637fd5d4
+:ADDED: [2026-12-02 Wed 08:23]
+:END:
+
+*Theorem.* Fix any prime \(p\). From a central vertex take three distinct
+first branches, each carrying two marked slots at distance \(q\) from
+the center. Within branch \(j\) the two paths coincide for \(t_j\) edges,
+where \(1\le t_j<q\). Set \(d=\min_j t_j\). All integral Hodge classes
+in the sextet block are algebraic locally at \(p\), for every \(q\) and
+all unit coordinates of the rays. The projected conic threefold has
+pullback index of valuation \(2q+d\) and takes a unit value on a
+primitive triple normal. This proves an infinite family of clustered
+cases, including unequal internal lengths.
+
+Write the lattices \(L_i=\langle x_i,p^q z_i\rangle\) inside a common
+unimodular lattice, with \(\det(x_i,z_i)\) a unit. For
+\(x_i=(a_i,b_i)\) choose the plane row \(r_i=(a_i^2,a_ib_i,b_i^2)\).
+Rational representatives can be chosen in each prescribed local
+direction by approximation. Two calculations give the same exponent.
+
+** Index of the threefold
+:PROPERTIES:
+:ID: org:01a2375a-2bb1-72a2-bf23-3d81e55d8baf
+:ADDED: [2026-12-02 Wed 08:23]
+:END:
+
+On the six-dimensional pullback space, in the order
+\((a^2u,a^2v,abu,abv,b^2u,b^2v)\), apply the surjective map
+\((y_1,\ldots,y_6)\mapsto(y_2-y_3,y_4-y_5)\).
+On a column \((a^2,ab,b^2)\otimes(u,v)\) its value is
+\(\det((a,b),(u,v))(a,b)\). The shallow columns \(r_i\otimes x_i\)
+belong to its primitive rank-four kernel \(K\), with coordinates
+\((a_i^3,a_i^2b_i,a_ib_i^2,b_i^3)\) there. A four-column determinant
+is the homogeneous Vandermonde product of the six pair brackets.
+Its minimum valuation is \(d\): take the two slots of a pair realizing
+\(d\) and one slot from each other branch. Any four slots repeat a
+branch. Three distinct residue rays give three independent cubic
+columns modulo \(p\), so the shallow span has cyclic quotient of order
+\(p^d\) in \(K\).
+
+The six deep columns \(p^q r_i\otimes z_i\) map onto \(p^q\mathbf Z_p^2\)
+since two different branches give a unit determinant after division by
+\(p^q\). Any deep combination in \(K\) lies in \(p^qK\), already in the
+shallow span. The image-lattice index therefore has valuation \(2q+d\).
+For a triple choosing one slot in each branch, both complementary conic
+minors are unit Vandermonde products. The value on this triple realizes
+the full denominator \(p^{2q+d}\) in the normalization below.
+
+** An upper bound for every integral Hodge tensor
+:PROPERTIES:
+:ID: org:01a2375a-2bb1-72a2-bf23-3d80b1b87c0a
+:ADDED: [2026-12-02 Wed 08:23]
+:END:
+
+Use the common determinant to identify the elliptic vector space with
+its dual. It identifies the dual lattice with \(p^{-q}L_i\) up to a
+unit. Accordingly write an integral cohomology tensor as the common
+basis multilinear bracket form \(p^{6q}F\); integrality says that
+\(F\) evaluates integrally on \(L_1\times\cdots\times L_6\).
+For the threefold, the central word coefficients of \(F\) are the
+signed complementary minor products divided by the pullback covolume,
+up to a common unit. This follows either from the determinant formula
+or by converting each paired test basis through its determinant.
+
+Choose one anchor in each branch. A common unimodular coordinate
+change and unit rescalings send them to \((0,1),(1,0),(1,1)\).
+The three unanchored rays have coordinates \((u,1),(1,v),(1,1+w)\).
+Permute the branches so \(v_p(u)=d\). Both \(v\) and \(w\) have
+positive valuation. The six matchings pairing anchors with free slots
+include, up to signs, a basis of the five-dimensional invariant space
+whose restrictions are
+\[
+    uvw,\quad w,\quad (1+w)(1-u),\quad v-1,\quad v(1-u).
+\]
+The last four polynomials have a unimodular matrix of values and first
+derivatives at the origin. Its determinant is a unit at the actual
+point as well. Subtract their integral linear combination from
+\(uvw\) to give a form \(F_0\) with zero value and zero first
+derivatives there. The mixed derivative \(\partial_v\partial_w F_0=u\)
+also shows that the five forms are independent.
+
+Expand \(F=bF_0+\sum c_j B_j\) with \(B_j\) the last four forms.
+Testing the value and replacing one free vector by its \(p^q\)-scaled
+coordinate derivative shows that every \(c_j\) has denominator at most
+\(p^q\). Replace both the second and third free vectors by the scaled
+derivatives. The four \(B_j\) have zero mixed derivative and hence
+\(p^{2q}bu\) is integral. Every coefficient in this integral matching
+basis expansion has denominator at most \(p^{2q+d}\). In particular
+every triple-word evaluation satisfies the same bound. The splitting
+triple for the conic attains it. Its normalized integral functional
+thus evaluates to a unit on the conic class. Its whole kernel is
+algebraic by the [[#hyperplanes][hyperplane theorem]], proving the assertion.
+
+** A sufficient condition for unequal outer depths
+:PROPERTIES:
+:ID: org:01a2375a-2bb1-72a2-bf23-3d7f1ce75462
+:ADDED: [2026-12-02 Wed 08:23]
+:END:
+
+Write \(q_i\) for the individual depths, each strictly larger than the
+contact length of its pair. Put
+\[
+ h=\min_{i<j}\bigl(q_i+q_j+v_p\det(x_i,x_j)\bigr).
+\]
+The deep trace columns then have index exponent \(h\) by their
+two-column minors, and the conic has index exponent \(h+d\). All
+deep combinations in the kernel are again covered by the shallow
+span since \(\min_i q_i>d\).
+
+Suppose a minimizing pair consists of slots in *different* branches,
+and the contact order of the third branch is \(d\). Take the two
+minimizers as the free slots for \(v,w\). If one can take a third free
+slot of depth at most \(h+d\) in the remaining branch, then the
+first-derivative bounds are at worst \(p^{h+d}\). The mixed derivative
+test gives the same bound from \(q_v+q_w+t_u=h+d\). Replacing
+\(6q\) above by \(\sum q_i\) gives local algebraicity just as before.
+This criterion covers some configurations of six different depths.
+Same-branch minimizing pairs and unboundedly unbalanced configurations
+require further work.
+
+There is a concrete reason to test the hyperplanes before searching for
+a conic with a prescribed value. Over two take contacts \((1,1,1)\) and depths
+\((2,2,n,n,n,n)\). For \(n=4\) the lower-product index is four, the hyperplanes
+reduce it to two, and row balancing takes the split-triple value from even
+to odd. For every \(n=5,6,7,8,9\) the lower-product index is still four but the
+hyperplanes already span. At \(n=6,7,8,9\) even the balanced conic misses the
+unit test for that particular normal. These finite controls show why a
+proof requiring the same conic to attain the same triple normal in all
+trees would be too strong.
+
+The [[file:six-slot-planes.json][independent lattice checks]] use the double integral kernel of the
+ordinary matching matrix to compute the primitive split-triple normal.
+They find conic index exponents 5 and 18 at two, 16 at three, and 10
+in an unequal-depth example at five. Direct evaluations on the
+normalized normal are respectively 15, 14,388,363, 3,381,054,040, and
+7,969,104, all units at the indicated primes.
+
+* Exact local coverage at two and three
+:PROPERTIES:
+:CUSTOM_ID: balls
+:ID: org:01a23753-82dc-7475-8c18-6e7263918200
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+Fix a vertex in the Bruhat–Tits tree of \(\mathrm{PGL}_2(\mathbf Q_p)\).
+The table includes every unordered multiset of six vertices in the
+specified closed ball, with repeated slots and internal vertices allowed.
+Changing the center or independently changing slot homotheties transports
+the local conclusion. Each listed quotient is by *all* products on proper
+supports. In every case adjoining the computed abelian cycles gives the full
+saturated Hodge lattice.
+
+| Prime and radius | Vertices | Six-multisets | Orbits checked | Trivial \(Q_3\) | Nontrivial \(Q_3\) |
+|------------------+----------+---------------+----------------+-----------------+---------------------|
+| 2, radius 3 | 22 | 296,010 | 3,974 | 291,250 | 4,696 of order 2 and 64 of order 4, each cyclic |
+| 3, radius 2 | 17 | 74,613 | 516 | 73,091 | 1,522 cyclic of order 3 |
+
+The hyperplane theorem settles 3,648 of the 4,760 binary cases with
+nontrivial \(Q_3\) and 928 of the 1,522 ternary cases, using only the
+ten normalized functionals. In the others the index of the hyperplanes
+and lower products is genuinely 2 or 4 at two, and 3 at three. Balanced
+conic planes fill the remaining cyclic group. This is also an independent
+way to isolate examples that require the last unit-direction test.
+
+** A repeated slot still needs a threefold
+:PROPERTIES:
+:ID: org:01a23753-82dc-7475-8c18-6e711b858f6f
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+At two take the six lattices
+\[
+ (\langle e,2f\rangle,\ \langle e,2f\rangle,\ \langle e+f,8f\rangle,\
+  \langle e+3f,8f\rangle,\ \langle f,-8e\rangle,\ \langle 2e+f,-8e\rangle).
+\]
+Their lower-product Smith factors are \((1,1,1,1,2)\). A naïve extension
+of the four-slot shortest-pendant formula would give order one because
+two slots coincide. Five binary orbits contradict that extension.
+The following rational plane gives a direct check of the new class.
+Start with rows
+\[
+ (1,2,4),\ (1,4,16),\ (1,25,625),\ (1,35,1225),\
+ (1600,-40,1),\ (2116,-46,1).
+\]
+The image-lattice index before balancing is 144 and the projected word
+vector has content 14. Double the first two rows. The index becomes
+1,152 and the content becomes 7, a unit at two. Appending this integral
+vector to the lower products gives five unit Smith factors globally.
+This is a concrete example where correcting the normalization changes
+the conclusion obtainable from the same projective Hodge line.
+
+Ergodis independently computes binary rank four for the lower products
+and rank five after adding the last generator. The [[file:six-slot-planes.json][sparse 64-coordinate
+row supports]] are the same integral determinant data reduced modulo two.
+With the native Ergodis executable on the path, replay from Bash:
+
+#+begin_src sh
+set -o pipefail
+for length in 5 6; do
+  ergodis binary-linear-distance --input <(jq --argjson n "$length" \
+    '{label:"six-slot",coordinate_count:64,generators:(.binary_sample_rows[:$n])}' \
+    notes/C1311/six-slot-planes.json) | jq .rank
+done
+#+end_src
+
+** Coverage, certificate and replay
+:PROPERTIES:
+:ID: org:01a23753-82dc-7475-8c18-6e70a9a4fb33
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+The [[file:six-slot-planes.gp][checker]] represents a depth-\(a\) tree vertex by a projective primitive
+pair modulo \(p^a\). It enumerates the six-multisets, groups them under
+explicit root-preserving integral linear changes, and checks that the
+orbit sizes sum to \(\binom{v+5}{6}\) for \(v\) vertices. Three or fewer
+distinct vertices use the existing [[file:report--integral-hodge-matchings.org::#tree][three-leaf theorem]]. For the others,
+integral double kernels give the full pair and quartet invariant
+lattices before taking all products. Smith factors in the ambient
+64-word lattice give the index in the saturated rank-five space.
+
+For every nontrivial quotient the checker also constructs explicit
+conic planes. For a slot basis \((x_i,z_i)\) try ray lifts
+\(x_i+ti z_i=(a_i,b_i)\) with \(t=0,1,2,3\) and coefficient rows
+\((a_i^2,a_ib_i,b_i^2)\). The balancing algorithm checks its integer
+potential inequalities. The separate full-image determinant routine
+computes each fundamental class, and a final Smith form checks
+saturation. None of the tested orbits remains open. In 45 binary and
+seven ternary orbit representatives the unbalanced candidates examined
+up to the same stopping point still left an index. This compares those
+specific candidate pools only.
+
+The [[file:six-slot-planes.json][output]] records quotient orders and their frequencies, the first
+weighted example, shortest-pendant exceptions, and triples giving the
+indices of lower products, of hyperplanes, and of their sum. The last
+index follows by applying one primitive normal to the proper products
+and taking the gcd with the hyperplane index. The [[file:six-slot-planes.sha256][manifest]] covers the
+9,019-byte six-slot source, the 5,682-byte shared determinant routines
+and the 1,539-byte JSON output. Replay with PARI/GP 2.17.3 from the
+Othello root.
+
+#+begin_src sh
+set -o pipefail
+gp -fq -s 256M notes/C1311/six-slot-planes.gp | cmp - notes/C1311/six-slot-planes.json
+sha256sum -c notes/C1311/six-slot-planes.sha256
+#+end_src
+
+** Consequence and remaining test
+:PROPERTIES:
+:ID: org:01a23753-82dc-7475-8c18-6e6fe2a42b33
+:ADDED: [2026-12-02 Wed 08:15]
+:END:
+
+If an isotypic non-CM sextet has local configurations in these balls
+at two and three and satisfies a proved generation criterion at every
+other prime, every integral Hodge class on that sixfold is algebraic.
+Spanning by the normalized hyperplanes is one such local criterion.
+The unrestricted problem is whether a unit-valued plane always exists
+at the primes dividing the hyperplane index. Cases with a different
+branching pattern or outside the unequal-depth criterion still require
+a proof.

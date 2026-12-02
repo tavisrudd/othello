@@ -113,5 +113,4 @@ check_all()={
   require(sixth[3]==32 && valuation(seventh[3],7)==3,"Veronese index");
   print("{\"binary_coefficients\":",Vec(ab),",\"binary\":",first,",\"star\":",second,",\"long_binary\":",third,",\"six_star\":",fourth,",\"mixed_six_star\":",fifth,",\"six_binary_pairs\":",sixth,",\"eight_star\":",seventh,"}");
 };
-iferr(check_all(),failure,print(failure);quit(1));
-quit;
+if(transfer_library_only!=1,iferr(check_all(),failure,print(failure);quit(1)));

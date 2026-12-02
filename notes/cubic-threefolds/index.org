@@ -16,10 +16,12 @@ In the arithmetic work, two Fano cycles on 176c2 give a
 [[file:findings.org::#basis][computer-assisted integral Selmer basis]]. Its [[file:findings.org::#analytic][analytic order]] is zero or
 two, with a conditional argument for two.
 
-The [[file:../C1311/report--integral-hodge-matchings.org][higher-codimension Hodge calculation]] is the first geometric priority.
-A [[file:../C1311/report--quartet-surface-transfer.org][projected abelian surface]] now realizes that class and fills every
-four-slot defect on elliptic products. The [[file:../C1311/report--veronese-hodge-classes.org][six-slot frontier]] concerns
-clustered directions and the geometry of the next integral generator.
+Integral Hodge classes on elliptic products are the first geometric
+research priority. The [[file:../C1311/report--quartet-surface-transfer.org][surface theorem]] settles codimension two on
+arbitrary products. In codimension three the [[file:../C1311/report--grassmannian-normalization.org::#hyperplanes][Grassmannian calculation]]
+reduces the outstanding six-factor block to one cyclic obstruction.
+[[file:../C1311/report--veronese-hodge-classes.org][Abelian subvarieties]] also furnish indecomposable classes in unbounded
+codimension. For the cubic application see the [[file:../C1311/report--integral-hodge-matchings.org][all-powers theorem]].
 
 The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
 Its two marked residues at 349 and the local test at seven remain open.
