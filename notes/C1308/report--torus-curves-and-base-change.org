@@ -71,6 +71,59 @@ many \(B\)-points of \(U\) give distinct \(\ell\)-power targets.
 A nonconstant parametrization can also have geometrically split
 pullback, for example one obtained by composing with \(\phi\).
 
+** The genus-zero pencil represents every descended virtual class
+:PROPERTIES:
+:CUSTOM_ID: all-descended-classes
+:ID: org:01a234be-5b68-7407-9120-4d21fa65daa9
+:ADDED: [2026-12-01 Tue 20:13]
+:END:
+
+Over the cubic intermediate field \(B=E_3\), fix the Smith coordinates
+above, with isogeny \(([7],1)\) on \(U^2\) and
+\(U=\ker(N_{E/B})\). The *one fixed* target curve \(U\times\{1\}\)
+represents every class in \(T(L)/\phi T(L)\) after restriction,
+with infinitely many parameters for each class. Thus the
+[[file:report--reflected-ray-bound.org][at least four independent depth-25 mirror directions]] all occur on
+this pencil. It has at least \(7^4-1=2400\) distinct nonzero descended
+classes satisfying the global virtual-unit and shallow local conditions.
+The [[file:report--quadratic-elliptic-selmer.org][two independent depth-31 elliptic directions]] likewise give at
+least 48 distinct nonzero classes in that deeper subspace.
+
+Indeed the image of \(T(L)/\phi\) in \(T(B)/\phi\) is injective.
+Restriction followed by norm multiplies by three on a group of
+exponent seven. In Smith coordinates, the second coordinate of any
+target point can be removed by the isogeny, and the first is
+defined modulo \(U(B)^7\). Every representative gives a point on
+the fixed curve. Multiplication by seventh powers of a nontorsion
+relative norm-one unit gives infinitely many distinct representatives
+with the same Kummer class. For a direct normalization in the split
+field, let \(\tau\) generate \(\operatorname{Gal}(E/B)\).
+If \([a]\in E^\times/E^{\times7}\) belongs to the faithful component,
+then \(u=(a/\tau a)^4\) has norm one and \([u]=8[a]=[a]\).
+Genuine units stay units under this operation. In particular the
+[[file:report--mirror-cubic-conductor.org][guaranteed line of genuine units over the field of 49 elements]]
+already gives 48 nonzero shallow classes from integral norm-one units.
+
+There is an explicit projection for arbitrary norm-one inputs.
+Orient the sextic generator \(s\) by \(\chi(s)=3\), and put
+\(\rho=s^2\). On the norm-one part apply
+\[
+             u\longmapsto u\,(\rho u)^{-3}(\rho^2u)^2 .
+\]
+The coefficients \((1,4,2)\) modulo seven are three times the
+order-three projector for \(\chi(\rho)=2\). The quadratic
+involution already acts by minus one. At a place where the cubic
+field splits and the quadratic field is inert with residue size
+349 downstairs, the three inputs are units of norm-one residue.
+If \(h_j\) is the 50th power of the reduction of \(\rho^ju\)
+at one chosen prime, the projected residue is
+\(h_0h_1^{-3}h_2^2\). Evaluating this expression at the two marked
+places and testing local seventh-power membership at seven gives
+the [[file:report--mirror-kummer-search.org][strict detector conditions]] for a globally admissible
+mirror input. The shallow classes proved to exist above can have
+trivial residues at both places. Their existence determines neither
+the marked ideal nor the dimension of the full reflected ray group.
+
 * Genuine units on curves and the relative unit search
 :PROPERTIES:
 :ID: org:01a2304d-bc4c-7039-b7b2-9e1b2bf13ec3

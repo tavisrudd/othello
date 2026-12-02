@@ -555,8 +555,14 @@ sibling checkout. The linked reports identify which calculations use it.
 The complete degree-16 valuation test applies to an individual
 candidate. Exact obstructions rule out the entire product span of one
 4,096-shift family. They leave open the existence of classes elsewhere
-in the mirror field. The torus description also explains why rational
+in the mirror field. The [[file:../C1308/report--mirror-unit-equation.org::#trace-one-impossible][four-generator trace-one theorem]] excludes every
+exponent and every scalar in the seed quadratic field. The valuations
+at 349 force even powers and the real embeddings then give incompatible
+upper and lower bounds on the same cubic norm. The torus description also explains why rational
 pencils encounter curves of genus at least twelve on the original base.
+Over the cubic intermediate field, [[file:../C1308/report--torus-curves-and-base-change.org::#all-descended-classes][one genus-zero pencil]] contains at
+least 2,400 distinct nonzero descended shallow classes. Their marked
+residues and explicit independent representatives are still open.
 
 - [[file:../C1308/report--degree-sixteen-support.org][Degree-16 valuation test]] and [[file:../C1308/report--equivariant-denominator.org][general denominator criterion]]
 - [[file:../C1308/report--targeted-prime-relations.org][Targeted relations]], [[file:../C1308/report--mirror-kummer-search.org][mirror candidates]] and [[file:../C1308/report--mirror-pencil-obstruction.org][product-span obstruction]]

@@ -86,8 +86,8 @@ index-13 congruence leaves 4,927 exponent quadruples per scalar.
 Of these 2,145 lie on a detecting boundary. For the sixteen scalars,
 all 34,320 boundary tuples have a nonsquare good-prime witness for
 \((1-b)/d\), where \(d\) defines the mirror quadratic part.
-This exclusion holds for arbitrary integer exponents at the stated
-scalars. It leaves other scalars and unrelated constructions open.
+The [[file:report--mirror-unit-equation.org::#trace-one-impossible][real-sign theorem]] now excludes every exponent tuple and every
+scalar in the seed quadratic field, including all rational scalars.
 [[file:fricke_seed_mirror_torsion_units.json][Torsion and valuation certificate]].
 
 * Direct search in the degree-96 maximal order

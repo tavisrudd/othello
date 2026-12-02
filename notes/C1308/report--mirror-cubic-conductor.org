@@ -173,10 +173,10 @@ smallest individual cofactor. Two candidates from the elliptic
 doubling formula also require square roots in \(E_3\); their rational
 norms both fail the square test.
 
-A [[file:report--mirror-unit-equation.org][trace-one unit calculation]] now gives a necessary condition for the
-two marked torsion-coordinate generators to detect the ideal at 349.
-The denominator exponent must be divisible by six. Residue tests exclude
-the first possible boundary for sixteen rational scalars.
+The [[file:report--mirror-unit-equation.org::#trace-one-impossible][real-sign obstruction]] excludes all trace-one units from the four
+cubic torsion-coordinate generators with scalars in the seed quadratic
+field. It uses even valuations at 349 and opposite norm inequalities
+at two real embeddings.
 
 A more directed search can prescribe support at places with nontrivial
 sextic decomposition group, whose prime divisors are killed by

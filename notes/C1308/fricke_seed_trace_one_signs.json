@@ -1,0 +1,79 @@
+{
+  "inputs_sha256": {
+    "fricke_parity_descent.json": "f5bda01974387bfa6affaa6aa7e20a9e4315f5ce7fab9f2e1a2c80053009ca34",
+    "fricke_seed_marked_field.json": "a73c44857f21baead11002a872c07a250dedc1e3d74d80198e5f487162c3d997",
+    "fricke_seed_mirror_field.json": "1736db6b9ab986b1265bb960e05b73fbfca35ff5759ec6470c574fd6b50ecc95",
+    "fricke_seed_mirror_torsion_units.json": "fd5b37f38b4a70c7dcb23c57da93c3d5323a233b4aec2fe2ba5f4ba0c69de55e"
+  },
+  "integer_determinant": -117,
+  "parity_rank": 6,
+  "schema": 1,
+  "signs_sqrt94_and_quadratic_radicand": [
+    [
+      -1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      1,
+      -1
+    ]
+  ],
+  "valuation_matrix": [
+    [
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      -3,
+      -3,
+      -3,
+      -1
+    ],
+    [
+      0,
+      1,
+      0,
+      3,
+      4,
+      -3
+    ],
+    [
+      0,
+      1,
+      3,
+      0,
+      -1,
+      4
+    ]
+  ]
+}

@@ -22,21 +22,93 @@ the three abscissa differences belongs, up to sign, to
 \(\langle r,s\rangle\). The minimal polynomials of each generator
 and its inverse are monic over \(\mathbb Z[S^{-1}]\).
 
-For a rational scalar \(c\ne0\) try to realize \(b=c r^i s^j\) as
-\(1-Dy^2\), \(y\in E_3\), with integer exponents. A solution capable
-of detecting the marked class must satisfy all the following conditions:
+The trace-one construction gives only the trivial solution for any
+scalar in the seed quadratic field and any powers of the four
+torsion-coordinate units. The [[#trace-one-impossible][real-sign proof]] closes the scalar
+and exponent searches below. The fixed ideal and the image of the
+full mirror-unit group at seven remain undetermined.
+
+** Two real signs exclude the entire four-generator construction
+:PROPERTIES:
+:CUSTOM_ID: trace-one-impossible
+:ID: org:01a234bd-8d6b-7315-9419-0567554c3c10
+:ADDED: [2026-12-01 Tue 20:12]
+:END:
+
+Write \(E_3/L\) for the cyclic cubic subfield and \(E_2=L(\sqrt D)\)
+for the quadratic subfield of the mirror. Take the four cubic units
+\(r,s=1+r,t,q(t)\) in the [[file:report--mirror-unit-evaluation.org][torsion-coordinate calculation]], where \(q\)
+generates the cubic rotation. For every \(c\in K^\times\), with
+\(K=\mathbb Q(\sqrt{94})\), the only solution of
 \[
- v_{349}(c)=-6a,\quad a\ge1,\qquad i,j\in2\mathbb Z,\qquad
- \max\{-i-j,j,i\}=14a.
+        1-Dy^2=c\,r^i s^j t^k q(t)^l,
+        \qquad y\in E_3,\quad (i,j,k,l)\in\mathbb Z^4,
 \]
-Here the assertion about detection concerns the relative unit and its
-faithful cyclic-character projections constructed below. For each such
-scalar the test needs at most \(63a\) exponent pairs. The only possible
-nontrivial evaluation for these orientations is over the line-field
-place \(z=278\). A nonzero evaluation there would suffice after the
-other virtual-unit conditions have been proved. The reflected class at
-349 and the image of the full group of mirror units at seven remain
-undetermined. [[file:report--reflected-ray-bound.org][Reflection pairing and the two marked evaluations]].
+is \(y=0,\ c=1,\ i=j=k=l=0\). In particular this excludes every
+rational scalar with arbitrary numerator and denominator.
+
+At each of the two marked places above 349, the cubic field splits
+and the quadratic field is unramified inert on all three branches.
+The left side is the quadratic norm of \(1+y\sqrt D\). Its six
+valuations are even. Put \(d_1,d_2\) for the local valuations of
+\(c\) on the two triples. The six valuation rows, applied to
+\((d_1,d_2,i,j,k,l)\), have determinant \(-117\). Thus all four
+exponents are even. Equivalently, summing each triple first forces
+\(d_1,d_2\) even. The first triple then forces \(i,j\) even and the
+second forces \(k,l\) even. This argument applies even to a scalar
+in \(L\).
+
+At the four real embeddings of \(L\), the sign pairs of
+\((\sqrt{94},D)\) are all four possibilities. Each real place of
+\(L\) splits into three real places of \(E_3\), since this extension
+is cyclic of odd degree. Fix *one* real embedding of \(K\). At an
+extension with \(D<0\), a nonzero \(y\) gives \(1-Dy^2>1\) on all
+three branches. Even exponents now force \(c>0\) at this embedding.
+The norms of \(r,t,q(t)\) are one and the norm of \(s\) is minus one,
+so the product of the three values is \(c^3>1\). At the extension
+of the same embedding with \(D>0\), the right side is positive on
+every branch and the left side is strictly below one. Their product
+gives \(c^3<1\). This contradiction forces \(y=0\). The six
+valuations are then exactly zero. Invertibility over the rationals
+forces all exponents to vanish and the equation gives \(c=1\).
+
+The [[file:fricke_seed_trace_one_signs.json][certificate]] uses exact real algebraic signs, verifies the embedded
+square root of 94, and reads the six rows from the earlier valuation
+certificate. The signatures \((4,6),(4,14),(12,18)\) of \(L,E_2,E_3\)
+independently give two positive and two negative signs of \(D\). The
+cyclic degree-twelve extension over the octic line field exchanges
+the two embeddings of \(K\) above each real place of that field and
+preserves splitting in \(E_2\). This gives the same pairing of
+signs. [[file:report--mirror-cubic-conductor.org][Field signatures, cyclic action and local models]]
+
+The proof gives a restriction on any wider trace-one search. For a
+totally positive monomial factor of cubic norm one, a base scalar
+must be greater than one at every real place with \(D<0\) and strictly
+between zero and one at every real place with \(D>0\). Scalars in
+\(K\) cannot have that pattern. General virtual units need not have
+a trace-one representative of this four-generator form, so the
+marked ray ideal and the two residues at 349 remain open.
+
+The octic line field has two real places, one for each sign of \(D\).
+Dirichlet's unit theorem supplies a totally positive unit greater
+than one at the negative place and less than one at the positive
+place. Indeed the logarithmic unit lattice has full rank in the
+norm-zero hyperplane, which meets this open cone, and squaring fixes
+signs. By taking a multiple of its exponent we may also make the unit
+congruent to one modulo any prescribed finite ideal. Multiplying a
+totally positive trial scalar by a sufficiently large such power can
+therefore meet the two strict inequalities while preserving prescribed
+finite unit congruences. Solubility of the cubic-field equation for
+that scalar is a separate requirement.
+
+From =notes/C1308= run the exact SageMath 10.9 replay.
+
+#+begin_src sh
+set -o pipefail
+sage -python fricke_seed_trace_one_signs.py | cmp - fricke_seed_trace_one_signs.json
+sha256sum -c fricke_seed_trace_one_signs.sha256
+#+end_src
+
 
 * From a trace-one element to a primitive unit
 :PROPERTIES:
