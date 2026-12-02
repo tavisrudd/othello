@@ -1,0 +1,411 @@
+#+title: Integral Hodge generators at one fixed prime in every codimension
+#+date: 2026-12-02
+
+* One fixed prime suffices in every codimension
+:PROPERTIES:
+:CUSTOM_ID: gaps
+:ID: org:01a238c7-3373-7668-8f6a-2cafbcefcd2e
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+Fix a prime \(p\), including \(p=2\). For every \(m\ge2\) and \(e\ge1\)
+there exist products of \(2m\) mutually isogenous non-CM elliptic curves
+whose integral Hodge classes are all algebraic and whose middle
+multilinear Hodge group modulo products of lower degrees is cyclic of
+order at least \(p^e\), a power of this same \(p\). A projected abelian
+\(m\)-fold generates that quotient. Only the prime \(p\) occurs in the
+elliptic isogenies needed to construct the products.
+
+The local criterion gives the construction. Choose integral rational
+frames \((x_i,z_i)\) unimodular at \(p\), with pairwise distinct
+lines \(\mathbf Q_p x_i\), and put
+\[
+ T=\sum_{i<j} v_p(\det(x_i,x_j)), \qquad
+ L_i=\langle x_i,p^{d_i}z_i\rangle .
+\]
+If \(d_1>T\) and \(d_{i+1}-d_i>T\) for every \(i\), these slot
+lattices have a basis of algebraic Hodge classes over \(\mathbf Z_p\)
+on every multilinear support. The directions may all have the same
+reduction modulo \(p\). Given fixed frames the requirement is a finite,
+sufficient bound on the depths.
+
+To prove this, on a support \(B\) of size \(2r\) let \(I_B\) be its
+first \(r-1\) slots. Use the determinant with multiplicity rows
+\(\nu_{r-1}(x_i)\) from the [[file:report--distinct-branch-catalan-basis.org][distinct-branch calculation]].
+All words of size below \(r-1\) vanish. At \(I_B\) the determinant is,
+up to sign, the product of the Vandermondes on \(I_B\) and its
+complement, times \(\prod_{i\in I_B}\det(x_i,z_i)\). Indeed the
+unperturbed rows lie in the degree-\(r\) symmetric space of dimension
+\(r+1\). In the quotient each replaced row becomes
+\(\det(x_i,z_i)\nu_{r-2}(x_i)\); subtraction of adjacent coordinates
+gives the quotient integrally. For \(r=1\) the Vandermonde on the two-element complement
+is the bracket of the two rays. Thus the leading coefficient is nonzero
+and its valuation is at most \(T\).
+
+For every other nonzero word \(J\), its depth sum exceeds that of
+\(I_B\) by at least \(\min(d_1,\min_i(d_{i+1}-d_i))\). For a word
+of the same size one must move a selected index later in the ordering.
+For a larger word the least possible weight already costs an additional
+positive depth. Since all unweighted coefficients are integral,
+the entry at \(I_B\) is the unique minimum after weighting, including
+its actual valuation. Consequently the balanced primitive algebraic class
+reduces to exactly one coordinate word. Disjoint block products reduce
+to the unions of their selectors. The [[file:report--distinct-branch-catalan-basis.org][plane-tree bijection]] counts
+exactly the required Catalan number of distinct unions on each support.
+Their reductions are independent, so they generate the entire saturated
+local Hodge lattice. This is the step which removes the previous bound
+of \(p+1\) directions in the distinct-branch construction.
+
+** Growing order of the single-block generator
+:PROPERTIES:
+:ID: org:01a238c7-3373-7668-8f6a-2cae8b8627c5
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+Choose one partition for each selector. On \(2m\) indices every
+chosen basis element except the single-block determinant is a proper
+product, since a partition into \(k\) blocks selects exactly \(m-k\)
+slots. The quotient is cyclic. Shift every depth by \(s\ge0\). The
+normalizing content exponent of a block of size \(2r\) increases by
+\((r-1)s\), and for a \(k\)-block partition it increases by \((m-k)s\).
+In the resulting integral basis, the valuation of its last coordinate
+therefore increases by \((k-1)s\). Proper product generators exhaust
+all decomposables by applying the same basis on every proper support.
+In particular the quotient exponent is at least \(s\), since all
+coordinates at the initial depths were integral. This proves arbitrary
+order directly.
+
+More precisely the exponent is \(\min_{k\ge2}((k-1)s+a_k)\), where
+\(a_k\) is the least initial valuation of a nonzero last coordinate
+among the \(k\)-block products, or infinity for an empty set. The
+two-block minimum is finite. Over the rationals the full determinant
+is a sum of a bracket times a determinant on the complementary
+\(2m-2\) slots: take the auxiliary arguments of Okada's identity
+equal to the two coordinate directions on two halves of size \(m\)
+and expand its Pfaffian along one row. The needed Vandermondes on the
+halves are nonzero for distinct rational directions. Thus at least one
+two-block product has nonzero last coordinate. The exponent eventually
+equals \(s+a_2\). Varying the integer shift therefore realizes every
+sufficiently large exponent exactly, for the same prime and codimension. See [[https://projecteuclid.org/journals/journal-of-commutative-algebra/volume-2/issue-2/Blow-ups-of-bf-Pn-3-at-n-points-and/10.1216/JCA-2010-2-2-223.pdf#page=7][Sturmfels–Velasco, Theorem 3.1]].
+
+For explicit global examples take \(x_i=(1,i-1), z_i=(0,1)\),
+\(T=\sum_{j=1}^{2m-1}v_p(j!)\), and \(d_i=i(T+1)+s\), with indices
+starting at one. Away from \(p\) the slots agree integrally, so divisor
+matchings generate there. At \(p\) the preceding bases consist of
+actual algebraic classes by [[file:report--grassmannian-normalization.org::#balancing][balancing on the given product]].
+Local spanning at every prime gives global spanning. Point classes and
+the smaller multilinear supports cover all degrees. Taking \(s=e\)
+gives the opening assertion. This construction changes the product with
+\(m\) and \(s\). Unrestricted products with comparable depths remain
+the principal open case.
+
+* Two eightfold families with the exact quotient at every depth
+:PROPERTIES:
+:CUSTOM_ID: theorem
+:ID: org:01a238c7-3373-7668-8f6a-2cad64250562
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+Fix a complex elliptic curve without complex multiplication. Identify its
+integral first cohomology with a marked rank-two lattice. For each of eight
+factors take the sublattice with basis the columns of
+\(L_i=F_i\operatorname{diag}(1,2^N)\), for \(N\geq0\). Each lattice defines
+an isogenous elliptic curve. Write \(A_N\) for their product. Use either
+of these ordered lists of unimodular frames. Here \(F(t)=[(1,t),(0,1)]\)
+and \(G(t)=[(t,1),(-1,0)]\), with columns inside brackets.
+
+| Family | Eight frames |
+|--------+--------------|
+| Affine slopes | \(F(0), F(1),\ldots,F(7)\) |
+| Three binary branches | \(F(0), F(2), F(4), F(6), F(1), F(3), G(0), G(2)\) |
+
+Every integral Hodge class on \(A_N\) is algebraic. Let \(H\) be its
+rank-fourteen integral Hodge lattice in multidegree \((1,\ldots,1)\),
+and \(P\) the part generated by products of positive lower-codimension
+integral Hodge classes. Then
+\[
+                 H/P\simeq \mathbf Z/2^{\max(0,N-2)}\mathbf Z.
+\]
+The generator is the integral multilinear projection of one abelian
+fourfold. Its rational multiplicity plane has rows on the cubic
+Veronese of the eight frame directions. Independent row scalings may
+be required to make its projection primitive on the given product.
+The other Künneth components use at most six first-cohomology slots
+and integral point classes. Thus this also gives the entire
+indecomposable quotient in codimension four. For \(N=3,4,5,6\) its
+order is \(2,4,8,16\).
+
+Both conclusions persist if each \(F_i\) is replaced by any integral
+unimodular frame congruent to it entrywise modulo \(2^{30}\) for the
+first family or \(2^{52}\) for the second, simultaneously for every
+\(N\). These are sufficient precisions. The unrestricted octet problem
+remains open.
+
+* Why a finite calculation proves the assertion at all depths
+:PROPERTIES:
+:CUSTOM_ID: mechanism
+:ID: org:01a238c7-3373-7668-8f6a-2cac4258b3dd
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+For an even support \(B\) of size \(2r\), put
+\(v_i=\nu_{r-1}(F_i e_1)\), in the ordinary monomial basis. For a binary
+test word \(w\), let \(u_B(w)\) be the determinant with rows
+\(v_i\otimes F_i e_{1+w_i}\) on this support. At depth \(N\) the
+word acquires the factor \(2^{N|w|}\). These evaluations determine the
+projected integral cohomology coordinates up to the signed word
+complement, an integral isomorphism by elliptic Poincaré duality.
+The [[file:report--grassmannian-normalization.org::#balancing][balancing lemma on a fixed product]] realizes the primitive vector on
+this rational line by an actual subvariety followed by the integral
+Künneth projector. No division of a cycle in the Chow group is involved.
+
+Set \(h_B=r-1\). Words of smaller weight vanish identically for all
+frames. Indeed the unperturbed rows are evaluations of binary degree
+\(r\) monomials, spanning at most \(r+1\) dimensions. Each replaced
+row adds at most one. Write \(c_B=\min_{|w|=h_B} v_2(u_B(w))\).
+For all 127 nonempty even supports in each family the checker verifies
+that \(c_B\) is finite and that, for every nonzero higher word,
+\[
+       v_2(u_B(w))+3(|w|-h_B)>c_B .
+\]
+Thus for every \(N\geq3\) the content exponent is exactly
+\(s_B=Nh_B+c_B\). The normalized binary vector is constant in this
+range. Its ones occur at the weight-\(h_B\) words attaining the minimum.
+
+For an even partition \(\pi\), the determinant products have disjoint
+supports, so \(s_\pi=\sum_{B\in\pi}s_B\). On every support, these
+products have binary rank equal to its Catalan Hodge rank. On the octet,
+13 proper products and the single full determinant form a basis modulo
+two in the 256 actual integral word coordinates. Saturation of the
+Hodge lattice then makes them a basis over \(\mathbf Z_2\). Applying
+the same rank calculation on every smaller support establishes that all
+proper partitions generate \(P\) locally. In a product contributing to
+multidegree \((1,\ldots,1)\), the two positive multidegrees have
+disjoint even supports. Integral elliptic Künneth projectors isolate
+these components. This identifies \(P\) independently of the chosen
+generators. At depths zero, one and two proper partitions already give
+all fourteen dimensions modulo two. Away from two all the factor
+lattices agree locally, where the noncrossing divisor matchings form
+an integral basis. See the [[https://zenodo.org/records/21778251][self-power matching theorem]] and the
+[[file:report--integral-hodge-matchings.org][local matching proof]].
+
+** The exact order and the congruence neighborhoods
+:PROPERTIES:
+:ID: org:01a238c7-3373-7668-8f6a-2cabe45b7435
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+Use the same fourteen /unnormalized/ columns at depth zero as a rational
+basis. Write \(\lambda_\pi\) for the last, full-determinant coordinate
+of the product belonging to a proper partition. After the first thirteen
+basis vectors are killed, its last coordinate has binary valuation
+\[
+                 v_2(\lambda_\pi)+s_{[8]}-s_\pi .
+\]
+This has slope one, two or three according as the partition has two,
+three or four blocks. Taking the minimum over every proper partition
+with nonzero coordinate gives the quotient exponent.
+
+| Family | Minimum with two blocks | Three blocks | Four blocks |
+|--------+-------------------------+--------------+-------------|
+| Affine slopes | \(N-2\) | \(2N-4\) | \(3N-6\) |
+| Three binary branches | \(N-2\) | \(2N-4\) | \(3N-5\) |
+
+The two-block term attains the minimum throughout \(N\geq3\).
+All coefficient identities are checked in rational word coordinates.
+
+For the neighborhood assertion, let \(D\) be the nonzero 14-row
+minor used for this rational basis, \(d=v_2(D)\), and \(D_\pi\) the
+corresponding last-column replacement. All are integral polynomials
+in the frame entries. For each slope \(j\) let \(a_j\) be its intercept
+in the table. A precision \(K\) strictly greater than
+\[
+ \max\left(d,\ \max_B c_B,\
+ \max_{\pi\text{ proper}}
+     \{a_{|\pi|-1}+d+\sum_{B\in\pi}c_B-c_{[8]}\}\right)
+\]
+preserves every inequality and at least one attaining minor for each
+minimum. In particular a formerly zero replacement minor cannot lower
+the answer. The same precision preserves the first nonzero word
+layers and their binary residues, including the three shallow depths.
+The universal rank bound above keeps lower layers identically zero.
+Evaluating the bound gives the stated 30 and 52.
+
+* What the two-free-row construction recovers
+:PROPERTIES:
+:CUSTOM_ID: tangent
+:ID: org:01a238c7-3373-7668-8f6a-2caafb3f1e09
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+For six distinct rational marks let \(v_i=\nu_3(x_i)\) and \(U=\mathbf Q^4\).
+The [[file:report--free-row-generation.org::#eight][rank-ten calculation]] gives a surjection
+\(F:U\otimes U\to W\) onto their contraction kernel. Its kernel is
+exactly the six-dimensional span of \(v_i\otimes v_i\). Three equal
+multiplicity rows force every test determinant to vanish, and six
+different degree-six Veronese evaluations are independent.
+
+The rank-one base points are precisely the six squares up to scalar.
+Indeed the alternating coordinates force the two rows to be proportional.
+On the diagonal the three twisted-cubic quadrics cut out the Veronese
+curve, and the remaining quadric restricts to the sextic with the six
+distinct marked roots. This also computes the differential at each
+point. The alternating equations first force the two projective tangent
+vectors to agree, the cubic quadrics leave only the tangent to the curve,
+and the simple root cuts that tangent. Thus each image
+\(T_i=F(v_i\otimes U+U\otimes v_i)\) has dimension six.
+
+All integral elements in each \(T_i\) are algebraic on any actual
+octet with these rational marks. For a rational integral target
+\(h=F(a,v_i)+F(v_i,b)\), expansion at the base point gives
+\[
+ F(v_i+\epsilon a,v_i+\epsilon b)/\epsilon=h+\epsilon F(a,b).
+\]
+For primitive \(h\) at a prime \(p\), take rational \(\epsilon\) of
+arbitrarily large \(p\)-valuation. Balancing gives primitive algebraic
+columns converging projectively to \(h\); an integral scalar removes
+the unit modulo any prescribed \(p^k\). The completed subgroup generated
+by these columns is a submodule of a finite free \(\mathbf Z_p\)-module
+and is closed. This proves local membership at every prime, hence
+integral membership. The argument establishes generation by cycles,
+including sums of projected classes.
+
+The six tangent lattices alone sometimes span \(W\). On affine slot
+slopes \((0,1,0,1,2,3,4,5)\), with the six fixed test slopes
+\(0,\ldots,5\), their sum has index one at the three depth vectors in
+the certificate. The following cases show exactly where this shortcut
+loses information. Here the six fixed marks are the third through
+eighth slot directions and the free slots are the first two.
+
+| Frames and depths | Tangent index in \(W\) | Proper-product index in \(H\) | Both indices after adjoining the primitive full Veronese projection |
+|-------------------+------------------------+--------------------------------+--------------------------------------------------------------------|
+| Affine slopes, depth 6 | 16 | 16 | 1 |
+| Three binary branches, depth 5 | 8 | 8 | 1 |
+| Three binary branches, depths 3 through 10 | 2 | 2 | 1 |
+
+The raw connected-image projections have contents 1, 6 and 3
+respectively. The fixed-product balancing lemma is necessary to interpret
+the primitive-column calculation. In particular the unequal-depth example
+also satisfies integral Hodge in every codimension.
+
+** A terminating local test for a fixed set of marks
+:PROPERTIES:
+:ID: org:01a238c7-3373-7668-8f6a-2ca9d03ee1d8
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+Use integral coordinates in \(W\) and clear common denominators in
+\(F\). The primitive reductions of all rational graph directions can
+be decided at a given \(p\). In each affine chart of
+\(\mathbf P^3\times\mathbf P^3\) about a rational base point, translate
+the point to the origin. Write \(F(t)=D t+Q(t)\) in six local variables,
+with integral quadratic remainder. The derivative has rank six. If
+\(a\) is the largest elementary-divisor valuation of \(D\), then for
+\(n=\min_j v_p(t_j)>a\) the content valuation of \(D t\) is at most
+\(n+a<2n\). Thus every direction in that ball reduces into the saturated
+tangent lattice, already accounted for above. The complement of six
+such neighborhoods in the compact projective domain has no zero.
+Subdivide residue balls there until a nonzero coordinate fixes the
+primitive reduction modulo \(p\); continuity and compactness guarantee
+termination. A rank calculation now decides local generation by this
+particular family, including possible failure. Implementation for
+arbitrary octets and a proof uniform in the slot lattices remain open.
+
+* When the contractions separate different integral classes
+:PROPERTIES:
+:CUSTOM_ID: separation
+:ID: org:01a238c7-3373-7668-8f6a-2ca85d112e6a
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+For any eight mutually isogenous non-CM factors and any prime \(p\geq5\),
+their saturated two-free-slot contraction kernels jointly span the
+reduction of the fourteen-dimensional Hodge lattice. This settles the
+separation step at these primes. Realizing all elements of every such
+kernel by cycles is a separate integral generation problem.
+
+Indeed for any nonzero functional \(\ell\) on the reduced lattice take a
+basis of its thirteen-dimensional kernel. In the eight local integral
+bases these tensors give independent squarefree polynomials in eight
+variables on the affine test chart, because the lattice is saturated.
+Use distinct subset weights (powers of two) to echelonize their leading
+monomials. The thirteen different supports realize all four traces on
+some pair of slots. A family of subsets of an eight-set avoiding this
+has size at most nine: on deleting the last variable the union of the
+two slices again avoids a shattered pair, and their intersection contains
+at most one set. Induction gives the bound. This is the dimension-one
+case of [[https://doi.org/10.1016/0097-3165(72)90019-2][Sauer's lemma]].
+
+Choose four polynomials realizing the four traces. Decompose each into
+the four coefficients in the chosen variables. The resulting determinant
+is a nonzero polynomial in the six remaining variables. The four
+leading monomials occur together in exactly one permutation of its
+expansion. Every other term has smaller total weight, since the total
+contribution of the chosen pair is constant across permutations.
+After homogenizing, the determinant has degree four in each remaining
+projective slot. Five distinct marks in each slot detect it, by
+univariate interpolation in succession. Lift the successful marks to
+rational directions distinct in the common marking. The four
+contraction rows are independent on \(\ker\ell\) modulo \(p\).
+Their integral map is therefore locally surjective, and its saturated
+kernel has a class detected by \(\ell\). Varying \(\ell\) proves the claim.
+
+At two and three the projective grids are smaller. A rank drop on
+reduction can also enlarge the kernel of a reduced matrix beyond the
+reduction of its integral kernel. A fixed-mark calculation should
+saturate in characteristic zero before reduction. The two binary families
+above bypass this separation question by supplying actual algebraic
+generators directly.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a238c8-0b51-759a-aa41-c7d354df21f4
+:ADDED: [2026-12-02 Wed 15:02]
+:END:
+
+| Question | What the proof settles | What remains open |
+|----------+------------------------+-------------------|
+| Can a fixed small prime force new generators of arbitrarily high degree? | Yes. Depth gaps greater than the sum of pairwise contacts give a Catalan basis with one monomial per generator. The exponent eventually increases by one at each common shift. | For comparable depths the leading coordinates can collide. Determine which overlapping residues still give a basis. |
+| Why do two common-depth octets both give exponent \(N-2\)? | The minimum already occurs on a two-block product. The three-block intercepts agree, while the four-block intercepts differ. | Derive the common two-block intercept directly from the tree or its cross-ratios. The certificate establishes it on two congruence neighborhoods. |
+| Do the six marked tangent spaces suffice? | In the three harder examples they leave exactly the same cyclic order as the full proper-product quotient. A single smooth Veronese plane supplies the missing generator. | Test whether the order can differ, or more than one further fourfold direction can be required on a fixed marked kernel. |
+| Can the middle generator persist under powers? | For an example having order \(p^a\), the quotient by lower-degree products on its \(q\)-th power contains \((\mathbf Z/p^a)^{q^{2m}}\) as a direct summand. Choose one of the \(q\) copies of each original factor. These integral Künneth components are disjoint. Projection and pullback identify their quotients with that of the original product. | Algebraicity of all Hodge classes on such powers would also require control of supports with repeated directions. |
+
+* Replay and scope of review
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a238c7-3373-7668-8f6a-2ca7a219f2bf
+:ADDED: [2026-12-02 Wed 15:01]
+:END:
+
+The [[file:octet-depth.gp][generator]], [[file:octet-depth.json][certificate]], [[file:quartet-transfer.gp][shared determinant routines]] and
+[[file:octet-depth.sha256][SHA-256 manifest]] use PARI/GP 2.17.3, native Ergodis and jq. In
+manifest order the files are 9,286, 1,318 and 5,682 bytes. Each family
+uses all 379 even partitions of eight slots. Bit zero denotes the first
+slot. The stored basis masks specify all fourteen generators. Native
+Ergodis independently row-reduces the selected binary generators on
+every even support and the finite proper-product controls. The exact
+rational coordinates, minors and strict inequalities are checked by GP.
+A ten-factor control takes rays of slopes 0, 2, …, 18, all in one
+binary residue direction. Its total contact is 75. At depths 76, 152,
+…, 760 the checker verifies the unique minimizing word on each of the
+54 blocks used by the chosen 42 independent products. The
+all-dimensional proof is independent of this control. Internal readers
+checked the depth-gap and cyclic quotient arguments, including saturation
+and strictness at depth three. External review is open.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/octet-depth
+gp -fq -s 256M "$base.gp" | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_OCTET_RANKS=1 gp -fq -s 256M "$base.gp" | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    actual=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$actual" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 262
+)
+#+end_src

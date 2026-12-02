@@ -50,7 +50,10 @@ curves, and in every degree through seven factors. The six-slot step uses
 a finite list of abelian threefolds on the fixed product. The earlier
 [[file:report--quartet-surface-transfer.org][surface theorem]] handles four slots. The [[file:report--veronese-hodge-classes.org][higher-dimensional theorem]]
 constructs indecomposable algebraic classes and identifies their leading
-terms with sections of a Cox ring.
+terms with sections of a Cox ring. The [[file:report--octet-depth.org::#gaps][depth-gap theorem]] gives integral
+algebraic generation in every degree at a single fixed prime, including
+two, on products of unbounded dimension with the specified depths. The
+order of a required middle generator is unbounded at that same prime.
 Record the base field and distinguish geometric from rational divisor
 classes. Keep evidence here and link it back to C1310.
 
@@ -124,19 +127,29 @@ indices two and three after the ten original hyperplanes.
 The [[file:report--four-deep-sextets.org][binary families]] and the [[file:report--resonant-sextets.org][finite-depth calculation]] retain
 the sharper indices and the optimal generators for their specific markings.
 
-* TODO Determine integral generation in the eight-slot contraction kernel
+* STARTED Determine integral generation in the eight-slot contraction kernel
 :PROPERTIES:
 :ID: org:01a23892-9a91-7736-9750-035634eeb623
 :ADDED: [2026-12-02 Wed 14:04]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-02 Wed 14:56] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-The [[file:report--free-row-generation.org::#eight][two-free-row construction]] spans the ten-dimensional contraction
-kernel rationally for six distinct fixed test directions. Determine
-whether its primitive fourfold classes span the integral kernel,
-starting at two, and whether the resulting kernels separate the
-fourteen-dimensional lattice after reduction. For configurations with
-two branching vertices, compare contraction at the internal edge
-with the saturated lattice and identify the index and algebraic cycles.
+The [[file:report--octet-depth.org::#theorem][two binary octet families]] have integral Hodge in every degree and
+middle indecomposable quotient of order \(2^{\max(0,N-2)}\). In three
+marked examples the six [[file:report--octet-depth.org::#tangent][tangent lattices]] leave indices 16, 8 and 2 in
+the contraction kernel. One primitive Veronese fourfold fills each.
+The [[file:report--octet-depth.org::#separation][separation proof]] covers every octet at primes at least five.
+
+Determine whether primitive fourfolds generate every fixed contraction
+kernel on an actual product. Start with an octet at two having comparable
+unequal depths, using the finite projective test when tangent lattices
+leave a residual quotient. Prove separation for arbitrary octets at two
+and three. Compare contraction at an internal edge with the saturated
+lattice and identify its index and algebraic cycles.
 
 * TODO Independently review the higher-codimension theorems
 :PROPERTIES:

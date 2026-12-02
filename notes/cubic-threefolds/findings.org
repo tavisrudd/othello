@@ -16,6 +16,7 @@ The mirror-field computation concerns a different curve over a quadratic field.
 | [[file:../C1311/report--integral-hodge-matchings.org][What does the gluing determine in higher codimension?]] | Ordinary divisor products generate integral Hodge classes on all powers of the intermediate Jacobian. The universal cycle transfers algebraicity to all powers of the smooth cubic. |
 | [[file:../C1311/report--quartet-surface-transfer.org][Which Hodge classes survive failure of divisor generation?]] | Integral classes in codimension two on arbitrary products of elliptic curves, and all degrees through five factors, have algebraic representatives. [[file:../C1311/report--veronese-hodge-classes.org][Explicit abelian cycles]] give indecomposable classes in unbounded codimension. |
 | [[file:../C1311/report--free-row-generation.org][Which elliptic products satisfy integral Hodge in codimension three?]] | All products of complex elliptic curves, also in dimension three. Every degree is covered through seven factors. An explicit sixfold still has \(m^6\) independent order-30 classes modulo lower products on its \(m\)-th power. |
+| [[file:../C1311/report--octet-depth.org::#gaps][Can one prime force algebraic generators of unbounded codimension?]] | Yes. Even at two, sufficiently separated depths give algebraic generation and cyclic middle quotients of unbounded order. On two explicit eightfold families the fourfold generator has exact order \(2^{\max(0,N-2)}\). |
 | [[#elliptic-sextets][Can a sextet need a new algebraic cycle?]] | On binary families the quotient by lower products is cyclic of order \(2^{N-1}\) or \(2^N\). An explicit abelian threefold supplies a generator in each case. |
 | [[#quantum-papers][Which quantum comparisons are available?]] | The discrepancy-one flip and Hodge-atom papers supply comparison tools. Birational invariance of the framed monodromy count has two explicit hypotheses. |
 | [[#basis][What spans the Selmer group on 176c2?]] | Two explicit Fano cycles give an unconditional, computer-assisted integral basis. Independent checks requested by Fable are listed with the proof. |
@@ -392,9 +393,14 @@ abelian threefold whose multilinear class generates \(H/P\). The
 unscaled threefold with \(P\) leaves index four. See the [[file:../C1311/report--four-deep-sextets.org][index proof
 and computational certificate]]. The same row scalings give an optimal
 class when the shallow pair has [[file:../C1311/report--resonant-sextets.org::#examples][independent depths \(2\le u\le v\)]]
-and the deep pairs have depths \(u+v,u+v+1\). The [[file:../C1311/report--free-row-generation.org::#eight][next integral problem]] has eight
-non-CM factors. Its two-free-row construction spans the contraction
-kernel over the rationals.
+and the deep pairs have depths \(u+v,u+v+1\). For eight factors the [[file:../C1311/report--octet-depth.org::#theorem][common-depth calculation]]
+gives a cyclic quotient of order \(2^{\max(0,N-2)}\) on two binary families.
+A projected abelian fourfold generates it. More generally, for any
+prime and any number of distinct rational directions, sufficiently large
+successive depth gaps give an integral algebraic basis on every support.
+This permits arbitrarily high generating codimension and arbitrarily
+large torsion order with just the prime two. Comparable depths on
+unrestricted configurations remain open. See the [[file:../C1311/report--octet-depth.org::#gaps][general argument]].
 
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:
