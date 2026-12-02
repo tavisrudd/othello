@@ -1,6 +1,215 @@
 #+title: Which marked torsion units can detect the ideal above 349?
 #+date: 2026-12-01
 
+* The strict mirror group is an isogeny Selmer group in dimension two
+:PROPERTIES:
+:CUSTOM_ID: strict-surface
+:ID: org:01a23503-fe75-71b9-9305-2aef77cf87dc
+:ADDED: [2026-12-01 Tue 21:29]
+:END:
+
+Let \(L\) be the degree-16 line field, \(E/L\) the cyclic sextic mirror
+cut out by \(\kappa\), and \(\omega\) the mod-seven cyclotomic character.
+There is an abelian surface over \(L\) with a degree-seven isogeny
+\(\phi\) such that
+\[
+ \ker\!\left(\operatorname{Sel}_\phi(L)\longrightarrow
+                 \prod_{v\mid7} H^1(L_v,\ker\phi)\right)
+ \simeq
+ \left\{[u]\in(E^\times/E^{\times7})_\kappa:
+      7\mid v_w(u)\ \text{for every finite }w,\
+      [u]_w=0\ \text{for }w\mid7\right\}.
+\]
+The identification commutes with localization at both marked places
+over 349. Thus the [[file:report--mirror-kummer-search.org][marked ideal test]] can be performed on this strict
+Selmer group over \(L\), with the original pair of local evaluations.
+This identifies the entire group available for that test. Its marked
+image has yet to be computed.
+
+Take the elliptic curve \(E_0=49\mathrm a1\), of discriminant \(-343\),
+with coefficients \([1,-1,0,-2,-1]\). Its rational seven-isogeny has
+kernel \(C_0\) with abscissa polynomial \(x^3+x^2-2x-1\).
+Its character \(\nu\) is unramified outside seven, so by
+Kronecker–Weber it is a power of \(\omega\): a character of order
+dividing six on the seven-adic units factors through reduction modulo
+seven. Frobenius at three acts as five on \(C_0\), and three generates
+\(\mathbb F_7^\times\). Hence \(\nu=\omega^5\). The
+[[file:fricke_seed_trace_one_signs.json][certificate]] checks all three kernel abscissas over \(\mathbb F_{3^6}\).
+
+Twist \(E_0^2\) to a surface \(A/L\) by the descent action \(S^{j(g)}g\),
+where
+\[
+ S=\begin{pmatrix}0&-1\\1&1\end{pmatrix},\qquad
+ 3^{j(g)}=\kappa(g)/\nu(g)\quad\text{in }\mathbb F_7^\times .
+\]
+The integral matrix has order six and preserves the positive form
+with rows \((2,1),(1,2)\). In \(C_0^2\) the vector \((1,-3)\) has
+\(S\)-eigenvalue three. It defines a cyclic subgroup \(H\subset A\)
+with character \(\kappa\). The dual of the quotient isogeny is the
+desired \(\phi:(A/H)^\vee\to A^\vee\), with kernel
+\(\mu_7\otimes\kappa^{-1}\). On this seed its character is precisely
+\(\theta=a^3b^{-2}\), since \(\kappa=a^{-2}b^3\) and \(\omega=ab\).
+Restriction to \(E\) identifies the first cohomology of this kernel
+with the \(\kappa\)-part of \(E^\times/E^{\times7}\), since six is
+invertible modulo seven.
+
+For \(v\nmid7\) at which \(\kappa\) is unramified, both the twist
+and its isogenous quotient have good reduction. The isogeny extends
+with finite étale kernel. Reduction, Lang's theorem over the residue
+field and the isomorphism on formal groups identify its Kummer image
+with unramified cohomology. Under restriction to \(E\), this is
+exactly the valuation-divisible-by-seven condition. If \(\kappa\)
+ramifies, neither the kernel nor its Tate dual has inertia invariants.
+Local duality and the Euler characteristic formula then give
+\(H^1(L_v,\ker\phi)=0\). At real places odd-order cohomology vanishes.
+At places above seven impose zero on both sides, where restriction
+is injective by the same prime-to-seven degree argument.
+This proves the identification for any number field and any
+\(\mathbb F_7^\times\)-valued character, using its splitting field.
+The strict condition at seven is essential to the stated formula.
+[[https://arxiv.org/abs/1301.4724][Česnavičius on local images of isogenies at good reduction]]
+
+** A genus-three source whose evaluations have no prime-support defect
+:PROPERTIES:
+:CUSTOM_ID: genus-three-source
+:ID: org:01a23503-fe75-71b9-9305-2aee26ef8d8e
+:ADDED: [2026-12-01 Tue 21:29]
+:END:
+
+Write \(E_3/L\) for the cubic subfield and \(E=E_3(\sqrt D)\).
+Consider the smooth projective genus-three curve
+\[
+                  G_D:\quad Dy^2=1-4x^7
+\]
+and its Jacobian \(J_D\). An \(E_3\)-rational divisor class gives a
+mirror virtual unit by evaluating \(f=(1+y\sqrt D)/(1-y\sqrt D)\).
+Indeed at any point with \(x\ne0,\infty\) put
+\(\alpha=(1+y\sqrt D)/2\) and \(\beta=1-\alpha\).
+Their product is \(x^7\). At any finite prime, negative valuations
+of either factor force equal valuations of both. Otherwise a positive
+valuation forces the other valuation to be zero. In either case
+\(v(\alpha/\beta)\) is divisible by seven, including at primes over
+two. Taking residue-field norms from closed points preserves this
+property.
+
+The divisor of \(f\) equals \(7(P_- - P_+)\) with
+\(P_\pm=(0,\pm1/\sqrt D)\). Indeed \(x\) is a uniformizer there
+and \(f(\infty)=-1\). The difference has exact order seven because
+a function with a single simple pole would have degree one.
+Weil reciprocity now makes evaluation well-defined on \(J_D(E_3)/7\):
+principal divisors evaluate to seventh powers. The rational point
+at infinity permits divisor representatives over \(E_3\), which
+can be moved off the two zeros and poles. Quadratic conjugation
+inverts \(f\). Applying the [[file:report--torus-curves-and-base-change.org::#all-descended-classes][cubic projector]] gives the required faithful
+component. This use of a torsion divisor is classical explicit
+descent. [[https://math.mit.edu/~poonen/papers/descent.pdf][Poonen–Schaefer]] · [[https://arxiv.org/abs/1109.3723][Gillibert–Levin on specialization of torsion line bundles]]
+
+For a Mumford representative with monic \(g(X)\) of degree at most
+three and \(y=h(X)\), check \(g\mid Dh^2+4X^7-1\). Away from \(P_\pm\)
+the class evaluates to the quotient of
+\(\operatorname{Res}(g,1+\sqrt D h)\) and
+\(\operatorname{Res}(g,1-\sqrt D h)\), up to a sign which is a
+seventh power. Such a representative with the specified localization
+at seven and the marked symbols gives a global certificate directly.
+
+All 49 pairs of local marked symbols occur on this curve with trivial
+local class at seven. At a marked place choose one of the three split
+cubic branches. As detailed [[#marked-local-solubility][below]], any nontrivial symbol is realized by a
+norm-one residue \(z\) for which \(1-4z/(1+z)^2\) is a nonsquare.
+Choose \(x\) with \(x^7=z/(1+z)^2\) in the residue field. This is
+possible because seven is coprime to 348. The nonzero ordinate lifts
+by Hensel's lemma. Use the point at infinity for trivial evaluations,
+including at seven. This is a statement about local points chosen
+independently. A global divisor with detecting residues remains
+unknown.
+
+The [[file:fricke_seed_trace_one_signs.json][point-count certificate]] gives
+\(\#J_D(\mathbb F_{17})=4914\) and
+\(\#J_D(\mathbb F_{29})=22807\) at good degree-one places of
+\(E_3\). These orders are coprime and each residue characteristic
+is excluded by the other count. Thus \(J_D(E_3)\) is torsion-free.
+Any global divisor giving a nonzero faithful evaluation requires
+\(\operatorname{rank}J_D(E_3)-\operatorname{rank}J_D(L)\ge2\):
+the cubic rotation must act nontrivially on the rational
+Mordell–Weil space and its nontrivial rational representation
+has dimension two. At either marked place the local Frobenius
+polynomial is \((T^2+349)^3\), giving \(350^3\) points on the
+reduced Jacobian. These results control the local groups and exclude
+global torsion as a source. A class in the strict isogeny Selmer
+group above can also come from a nontrivial torsor.
+
+** Two regional trace rules and a global obstruction for affine abscissas
+:PROPERTIES:
+:CUSTOM_ID: regional-search
+:ID: org:01a23503-fe75-71b9-9305-2aedc916d7c8
+:ADDED: [2026-12-01 Tue 21:29]
+:END:
+
+At a marked place write \(t=z+z^{-1}\) for the trace of a norm-one
+residue \(z\ne\pm1\), and \(b=4/(t+2)\). Ergodis-Evolve received the
+25 traces \(z^j+z^{-j}\), \(1\le j\le25\), as opaque numerical fields.
+The labels came from independent native products testing \(z^{50}=1\).
+Each of the two square classes of \(b\) contains 87 inverse pairs.
+In each region Evolve selected a single coordinate from 58 training
+pairs, with zero refinement rounds. It recovered all 29 held-out labels.
+
+| Region                 | Exact test for a trivial seventh-power symbol | Errors if applied in the other region |
+|------------------------+-----------------------------------------------+---------------------------------------|
+| \(b\) a square         | \(z^{25}+z^{-25}=2\)                          |                                    12 |
+| \(b\) a nonsquare      | \(z^{25}+z^{-25}=-2\)                         |                                    12 |
+
+Indeed \(\chi(b)=z^{175}\), where \(\chi\) is the base-field quadratic
+character. If \(z^{50}=1\), then \(z^{25}=\pm1\) and \(z^{175}\)
+is the same sign. Conversely a trace of \(2\) or \(-2\) forces
+\(z^{25}=1\) or \(-1\) respectively. The [[file:../../../ergodis-private/analysis/miller-grid/mirror_local_counts.json][native output]] also gives the
+monic degree-12 polynomial in \(t\) cutting out the 12 failing pairs
+in each region. For \(z=\pm1\) the seventh-power symbol is trivial.
+The native prime-field character census independently reproduces the
+elliptic and genus-three point counts, including the counts through
+the cubic extension of each residue field. [[file:../../../ergodis-private/analysis/miller-grid/mirror_local_counts.py][Native replay and training query]]
+
+From the Ergodis private root, use Python 3.13+ with NumPy as the
+driver. The two native workers perform the field arithmetic and the
+standing Evolve worker fits the regional predicates.
+
+#+begin_src sh
+set -o pipefail
+targets="$HOME/.cache/ergodis/target"
+PYTHONPATH=../ergodis/python python3 analysis/miller-grid/mirror_local_counts.py \
+  --rpc "$targets/ergodis/release/ergodis-rpc" \
+  --product "$targets/ergodis-private/release/ergodis-tools" \
+  --evolve "$targets/ergodis-private/release/hadamard" --notes ../othello/notes/C1308 \
+  | cmp - analysis/miller-grid/mirror_local_counts.json
+#+end_src
+
+In a first global search, try \(x=m+nr\) on \(G_D\), with integral
+\(|m|,|n|\le100,\ n\ne0\). Native residue tests leave 1,348 of
+40,200 pairs at 17, twelve after 29 and none after 181. In fact
+*every* \(m\in K=\mathbb Q(\sqrt{94})\) and \(n\in L\) is impossible.
+For a nonzero ordinate the three real conjugates of \(x\) must all
+exceed \(4^{-1/7}\) at a place with \(D<0\) and all lie below it
+at a place with \(D>0\). The conjugates of \(r\) are cyclically
+permuted by \(r\mapsto-1/(1+r)\). One lies in each of
+\((-\infty,-1),(-1,0),(0,\infty)\). Thus \(m\) lies between the
+extreme conjugates of \(m+nr\), even for a slope in \(L\). The two
+opposite signs of \(D\) above the same embedding of \(K\) force
+opposite strict inequalities for \(m\). A zero ordinate would give
+\(x^7=1/4\), which requires ramification degree divisible by seven
+over two, impossible in a degree-48 field. More generally any point
+must have \(\operatorname{Tr}_{E_3/L}(x)/3\) on the required side of
+\(4^{-1/7}\) at each real place.
+
+The next discovery query is for a quadratic Mumford divisor. Evolve
+can propose coefficient patterns for \(g=X^2+g_1X+g_0\) and
+\(h=h_1X+h_0\) in the cubic field. Fast finite-field reductions can
+reject a nonzero remainder. Acceptance requires the exact identity
+\(g\mid Dh^2+4X^7-1\), the resultant evaluation above, the strict
+localization at seven and the detecting residue combination at 349.
+The affine-abscissa obstruction applies only to rational points of
+the stated form. Degree-two divisors with nonreal support remain
+eligible. A search adapter for this global coefficient space remains
+to be built.
+
 * A restriction independent of exponent bounds
 :PROPERTIES:
 :ID: org:01a2306e-9790-741c-a986-6d57670c80d0
@@ -109,6 +318,121 @@ sage -python fricke_seed_trace_one_signs.py | cmp - fricke_seed_trace_one_signs.
 sha256sum -c fricke_seed_trace_one_signs.sha256
 #+end_src
 
+
+** A torsion-free elliptic curve governs the first line-field candidate
+:PROPERTIES:
+:CUSTOM_ID: halving-test
+:ID: org:01a23503-fe75-71b9-9305-2aece0e25275
+:ADDED: [2026-12-01 Tue 21:29]
+:END:
+
+Allow the scalar \(c\) to range over the degree-16 line field \(L\).
+Fix a square monomial \(h^2\) with \(h\in E_3^\times\setminus L^\times\),
+as the valuation parity requires. Set
+\[
+ a=(Dh^2)^{-1},\qquad {\cal E}_h:\ v^2=f(x)=N_{E_3/L}(x+a).
+\]
+The three conjugates of \(a\) are distinct, since \(E_3/L\) is cyclic
+cubic. Then \(1-Dy^2=ch^2\) has a solution \(y\in E_3\) exactly when
+\(-c/D\) is the abscissa of a finite point of \(2{\cal E}_h(L)\).
+There is no point above \(c=0\), since \(D\) remains nonsquare in
+the odd-degree extension \(E_3\).
+
+Indeed \(u=y/h\) must satisfy \(u^2=x+a\). From such a root put
+\(v=-N(u)\) and let \(s_1,s_2\) be the first two elementary symmetric
+functions of its three conjugates. The point
+\((x+s_2,-v-s_1s_2)\) doubles to \((x,v)\) by the tangent formula.
+Conversely, for \(Q=(q,v_0)\) with \(2Q=(x,v)\), set
+\(m=f'(q)/(2v_0)\). Evaluating the tangent identity
+\(f(X)-(v_0+m(X-q))^2=(X-q)^2(X-x)\) at \(X=-a\) gives the
+square root \(u=v_0/(q+a)-m\). Irreducibility of \(f\) excludes
+rational two-torsion and makes these denominators nonzero.
+
+For the first choice \(h=r\), the entire torsion group
+\({\cal E}_r(L)_{\rm tors}\) vanishes. Two simple degree-one places
+from the [[file:fricke_seed_mirror_unit_exponent_sieve.json][split-place table]] give the following good reductions.
+
+| Residue prime | Line-field root | Three shifts in \(f\) | Number of points |
+|---------------+-----------------+-----------------------+------------------|
+|            17 |              10 | 3, 5, 11              |               16 |
+|            29 |               3 | 2, 10, 17             |               28 |
+
+Every torsion prime other than 17 and 29 divides their greatest
+common divisor, four. Each residue characteristic is excluded by
+the count at the other place. Irreducibility excludes two. Thus the
+global square equation for \(h=r\), allowing *any* \(c\in L^\times\),
+is soluble if and only if \({\cal E}_r(L)\) has positive Mordell–Weil
+rank. A point of infinite order would give infinitely many distinct
+scalars by doubling its multiples. Integrality outside the allowed
+primes and the two marked local tests would still have to be checked
+on those scalars.
+
+The model can be written with a single trace from the degree-48 field.
+Set \(A=\operatorname{Tr}_{E_3/L}(r)\). The three ratios are
+\(r,-1/(1+r),-(1+r)/r\), with product one and pair sum \(-A-3\).
+With \(X=Dx=-c\) and \(V=D^2v\) the model for \(h=r\) becomes
+\[
+ V^2=D\left[X^3+(A^2+4A+9)X^2+(A^2+2A+6)X+1\right].
+\]
+
+** The prescribed local signs and marked residue coexist for \(h=r\)
+:PROPERTIES:
+:CUSTOM_ID: marked-local-solubility
+:ID: org:01a23503-fe74-702c-850e-d1a2fcd7d0aa
+:ADDED: [2026-12-01 Tue 21:29]
+:END:
+
+There are infinitely many \(c\in L^\times\) for which the equation
+with \(h=r\) is soluble at all real places, at every place over seven
+and at both marked places over 349. With trivial seventh-power class
+at seven, *every pair* of seventh-power residue symbols at the two
+marked places can be realized locally.
+
+At a real place choose \(c\) positive, above all three \(r_j^{-2}\)
+if \(D<0\) and below all three if \(D>0\). At a place over seven take
+\(c=-Db^2\) with \(b\in L_v\) sufficiently large in the local
+absolute value. On every cubic branch
+\((1-cr^2)/D=b^2r^2(1+1/(Db^2r^2))\) is a square by Hensel's
+lemma. The norm-one ratio \((1+y\sqrt D)/(1-y\sqrt D)\) tends to
+\(-1\) as \(|b|_v\) grows. Seventh powers contain an open neighborhood
+of \(-1\) in each completion of the mirror.
+
+At 75 take \(v(c)=-6\) with nonsquare unit part. All three valuations
+of \(cr_j^2\) are negative. On each branch \(1-cr_j^2\) then has
+the square class of \(D\), since the quadratic extension is unramified
+inert and \(-1\) is square. All three norm-one ratios reduce to
+\(-1\). At 278 take \(c\) so that \(cr_j^2\) reduces to 200 on the
+branch with \(v(r_j)=3\). Then \(v(c)=-6\) and the other two products
+have negative valuation and nonsquare unit part. On the distinguished
+branch take \(z\) a root of \(Z^2-5Z+1\) over \(\mathbb F_{349}\).
+It has order 350 and
+\[
+ 4z/(1+z)^2=200,\qquad z^{50}=300+116z\ne1.
+\]
+Both 200 and \(1-200\) are nonsquares. The square equation therefore
+lifts there too, with norm-one ratio reducing to \(z\) or \(z^{-1}\).
+The three seventh-power classes on this orbit have exactly one nonzero
+coordinate. Its projection to either faithful cubic character is
+nonzero, since every coefficient of the cyclic character projector
+is a unit modulo seven.
+
+For any desired nonzero symbol, replace \(z\) by \(z^k\) with \(k\)
+odd in the required nonzero class modulo seven. The unit
+\(4z^k/(1+z^k)^2\) is a nonsquare: its quadratic character is
+\((z^k)^{175}=-1\), using \((1+z^k)^{348}=z^{-k}\). Its complement
+is the square of \((z^k-1)/(z^k+1)\), on which Frobenius acts as
+minus one, so the complement too is a nonsquare in the base residue
+field. The unit-branch construction works at either marked place.
+Use \(v(c)=-2\) at 75 and \(-6\) at 278, twice the negative of the
+unique maximum valuation of \(r_j\). To prescribe the trivial
+symbol at either place, choose any still lower even valuation and
+nonsquare unit part. Weak approximation in \(L\) realizes the two
+independent choices with the conditions at seven and infinity.
+This proves local
+compatibility at the specified places. The global rank of
+\({\cal E}_r\), the outside-prime valuations and the marked Selmer
+witness remain open. The [[file:fricke_seed_trace_one_signs.json][exact replay]] checks the two point counts and
+the finite-field identity above.
 
 * From a trace-one element to a primitive unit
 :PROPERTIES:

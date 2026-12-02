@@ -187,6 +187,49 @@ real-base restriction in symmetric degree five and for almost all
 coefficient primes. Applying it directly over \(\mathbb Q\) at 7 is
 outside its hypotheses. See [[https://arxiv.org/pdf/2509.18615][Peng, Theorem A and Conjecture E]].
 
+** The full fifth cohomology already has central order at least 150
+:PROPERTIES:
+:CUSTOM_ID: full-fifth-cohomology
+:ID: org:01a23503-fe81-73d2-a5d4-b49d81f50013
+:ADDED: [2026-12-01 Tue 21:29]
+:END:
+
+For \(E=176\mathrm{c}2\) over \(F=\mathbb Q(\sqrt3,\sqrt{-11})\),
+the central value of \(H^5(E^5/F)\) vanishes regardless of the
+analytic order of the symmetric fifth. Write \(V=H^1(E)\). The three
+largest torus weights in \(\bigwedge^5(V^{\oplus 5})\) have
+multiplicities \(1,25,100\), from choosing the five basis vectors
+in the two weight spaces. Taking successive differences gives
+\[
+ H^5(E^5)=\operatorname{Sym}^5 V
+ \oplus(\operatorname{Sym}^3 V\otimes\det V)^{\oplus24}
+ \oplus(V\otimes\det^2 V)^{\oplus75}.
+\]
+The last summand contributes \(L(E/F,s-2)^{75}\). The rational
+twists by \(1,3,-11,-33\) have conductors \(176,396,1936,4356\)
+and signs \(-1,+1,-1,+1\), respectively. Biquadratic factorization
+and the two odd signs give \(\operatorname{ord}_{s=1}L(E/F,s)\ge2\).
+The remaining symmetric-power factors are holomorphic at the centre.
+Hence the full fifth cohomology has order at least \(75\cdot2=150\).
+The signs and conductors can be replayed in SageMath.
+
+#+begin_src python
+from sage.all import EllipticCurve
+E = EllipticCurve("176c2")
+for d in (1, 3, -11, -33):
+    T = E.quadratic_twist(d)
+    print(d, T.conductor(), T.root_number())
+#+end_src
+
+The nonvanishing hypothesis of Corollary D in Peng's May 2026 thesis
+therefore fails here. Corollary E does isolate the desired symmetric
+power over \(F\), but excludes a finite set of coefficient primes.
+In addition, the proof of Proposition 3.2.0.4 refers the cohomology
+input over a nonrational totally real base in ranks at least three
+to a sequel. The thesis alone does not verify the input needed at
+29 in our [[file:report--localized-comparison.org][localized argument]]. The unconditional alternatives for the
+symmetric fifth remain zero and two. [[https://dspace.mit.edu/entities/publication/e6ae5604-5e5a-48e4-aea3-10fadd467cb0][Peng's thesis, Corollaries D and E, Remark 1.1.0.8 and Proposition 3.2.0.4]] · [[file:report--central-vanishing-base-change.org][Biquadratic twist factorization]]
+
 * Replay and mystery ledger
 :PROPERTIES:
 :ID: org:01a22e23-7771-71b7-a8a8-d2f595c51f9e

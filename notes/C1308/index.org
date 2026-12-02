@@ -31,6 +31,9 @@ For 176c2, start with the [[file:../cubic-threefolds/findings.org::#basis][integ
 or the [[file:../cubic-threefolds/findings.org::#analytic][conditional analytic comparison]]. For current arithmetic work,
 the [[file:../cubic-threefolds/findings.org::#mirror][mirror-field computation at the Fricke seed]] gives the remaining
 test at 349 and the separate local condition at seven. The
+[[file:report--mirror-unit-equation.org::#strict-surface][strict abelian-surface comparison]] preserves both marked evaluations and
+the [[file:report--mirror-unit-equation.org::#genus-three-source][genus-three construction]] gives a global divisor search with automatic
+valuation control. The
 [[file:../cubic-threefolds/findings.org::#twist][census on the minus-nineteen twist]] leads to this card's open geometric task.
 
 * Scope and gate

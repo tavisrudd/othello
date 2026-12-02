@@ -338,6 +338,10 @@ rg -n 'C210|210' ..
   `git add -p` or `git add -A`.
 
 ## Build, test, and dependencies
+- Before using SageMath for a calculation, try both native Ergodis and
+  Ergodis-Evolve on that calculation.
+- Evolve rules may apply to a subregion. Record the conditions that select it,
+  check the rule within that region, and use those conditions when applying it.
 - We are on NixOS. Use `nix shell`/`nix develop` or `uv` for Python dependencies
   such as SymPy, and use the Nix-provided Sage environment. Never assume that
   `python3`, `sympy`, or `sage` is available directly on `PATH`.
