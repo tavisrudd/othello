@@ -43,3 +43,21 @@ gp -fq -s 1G notes/C1320/six-pin-proper-kernel.gp </dev/null
 #+end_src
 
 The last line returns =["ternary cancellation", 34775839, 26]=. The calculation is confined to the stated depths. For other inputs it suggests testing the map from relations among *evaluations* of proper products into \(K/S_8\), even when every individually vanishing proper factor has already been included.
+
+* The relations among evaluations compute the missing quotient
+:PROPERTIES:
+:ID: org:01a23e18-9e3b-76d4-b0d1-08ce9d25a081
+:ADDED: [2026-12-03 Thu 15:48]
+:END:
+
+The ternary calculation illustrates an exact sequence valid for any pinned configuration. Index the unordered proper even bipartitions by \(j\). Let \(D_j=H_{B_j}\otimes H_{B_j^c}\), \(\mu:\bigoplus_jD_j\to H\) be the sum of products, and \(I_j=e(\mu D_j)\) in the free-word lattice. Write \(P=\operatorname{im}\mu\) and \(S=\sum_j\mu(\ker(e\mu|_{D_j}))\). This \(S\) agrees with the subgroup of individually vanishing products: the evaluation on each summand is the tensor product of the two supported evaluations, and both images are free over the local discrete valuation ring. Splitting onto the images shows its kernel is the sum of the two one-factor kernels tensored with their complements.
+
+There is a canonical isomorphism
+\[
+ \frac{\ker(\bigoplus_j I_j\xrightarrow{\sum} \sum_jI_j)}
+      {\mathrm{image}(\ker\mu\longrightarrow\bigoplus_jI_j)}
+ \simeq \frac{K\cap P}{S}.
+\]
+Given a relation among evaluated products, lift each component in its own \(D_j\) and sum the products. Different lifts differ by \(S\), every class on the right has such lifts, and the sum is zero modulo \(S\) precisely when the lifts can be corrected to an element of \(\ker\mu\). This argument does not assume that proper products generate \(H\).
+
+In particular, if the evaluations of a known collection of proper products constitute an integral basis of \(e(P)\), one can subtract their uniquely determined interpolation from every other product. The resulting integral kernel elements, together with \(S\), exhaust \(K\cap P\). The sixteen columns in the ternary certificate implement this procedure over \(\mathbf Z_3\). It gives a test on other marked inputs in which failure of every single vanishing factor need not trigger a search for a new abelian fivefold.
