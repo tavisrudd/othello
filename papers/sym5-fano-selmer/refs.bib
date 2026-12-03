@@ -1,11 +1,9 @@
-% Bibliographic fields are filled only from the repository or from the
-% shared literature cache (/tmp/persistent/tavis/lit-search).  A field
-% that could not be checked against a consulted source is omitted and the
-% entry carries a note beginning "UNVERIFIED".  The literature audit
-% (literature-audit.md, C1322 phase 4) must complete and check every such
-% entry against the source before release, and must record the read depth
-% of every entry; no entry below has been read at full text for this
-% paper.
+% Bibliographic fields are filled only from a consulted source: the first
+% page or title page of the cached file, the arXiv API, or Crossref
+% metadata, as recorded per entry in literature-audit.md (C1322 phase 4,
+% 3 December 2026).  A field that could not be checked is omitted, and an
+% entry or locator that could not be checked carries a note beginning
+% "UNVERIFIED".  Read depth for every entry is in literature-audit.md.
 
 @misc{EllipticIntegralHodge,
   author = {Rudd, Tavis},
@@ -16,22 +14,163 @@
     papers/elliptic-integral-hodge in the source repository}
 }
 
-@misc{Hartlieb,
+@article{Hartlieb,
   author = {Hartlieb, Moritz},
   title = {Special subvarieties in the locus of intermediate {J}acobians
     of cubic threefolds},
-  year = {2023},
-  note = {arXiv:2304.03214v2 (author, title and version checked against
-    the cached file).  UNVERIFIED: journal reference Math. Z. 310
-    (2025), article 52, copied from the bibliography of a companion
-    manuscript}
+  journal = {Math. Z.},
+  volume = {310},
+  number = {3},
+  year = {2025},
+  pages = {Paper No. 52},
+  doi = {10.1007/s00209-025-03745-3},
+  note = {Read as arXiv:2304.03214v2}
 }
 
 @misc{Fassina,
   author = {Fassina, Lorenzo},
   title = {The rank of the {F}ano normal function via the {F}ermat cubic},
   year = {2026},
-  note = {arXiv:2611.12276v1 (checked against the cached file)}
+  note = {arXiv:2611.12276v1}
+}
+
+@article{CNP,
+  author = {Collino, Alberto and Naranjo, Juan Carlos and Pirola, Gian
+    Pietro},
+  title = {The {F}ano normal function},
+  journal = {J. Math. Pures Appl.},
+  volume = {98},
+  number = {3},
+  year = {2012},
+  pages = {346--366},
+  doi = {10.1016/j.matpur.2012.01.006},
+  note = {Read as arXiv:1109.1456v3}
+}
+
+@article{ClemensGriffiths,
+  author = {Clemens, C. Herbert and Griffiths, Phillip A.},
+  title = {The intermediate {J}acobian of the cubic threefold},
+  journal = {Ann. of Math. (2)},
+  volume = {95},
+  year = {1972},
+  pages = {281--356},
+  doi = {10.2307/1970801}
+}
+
+@incollection{BeauvillePi1,
+  author = {Beauville, Arnaud},
+  title = {On the second lower quotient of the fundamental group},
+  booktitle = {Algebraic and Complex Geometry},
+  series = {Springer Proc. Math. Stat.},
+  volume = {71},
+  publisher = {Springer},
+  year = {2014},
+  pages = {41--45},
+  doi = {10.1007/978-3-319-05404-9_2}
+}
+
+@incollection{Collino,
+  author = {Collino, Alberto},
+  title = {The fundamental group of the {F}ano surface {I}, {II}},
+  booktitle = {Algebraic Threefolds (Varenna, 1981)},
+  series = {Lecture Notes in Math.},
+  volume = {947},
+  publisher = {Springer},
+  year = {1982},
+  pages = {209--220},
+  note = {Bibliographic data from the reference list of
+    Beauville, On the second lower quotient.  UNVERIFIED: not consulted; the statement used
+    is taken from Beauville, On the second lower quotient, Section 3}
+}
+
+@article{AltmanKleiman,
+  author = {Altman, Allen B. and Kleiman, Steven L.},
+  title = {Foundations of the theory of {F}ano schemes},
+  journal = {Compositio Math.},
+  volume = {34},
+  number = {1},
+  year = {1977},
+  pages = {3--47}
+}
+
+@article{BuhlerSchoenTop,
+  author = {Buhler, Joe and Schoen, Chad and Top, Jaap},
+  title = {Cycles, {$L$}-functions and triple products of elliptic
+    curves},
+  journal = {J. Reine Angew. Math.},
+  volume = {492},
+  year = {1997},
+  pages = {93--133},
+  doi = {10.1515/crll.1997.492.93}
+}
+
+@article{SchoenFiniteField,
+  author = {Schoen, Chad},
+  title = {On the computation of the cycle class map for nullhomologous
+    cycles over the algebraic closure of a finite field},
+  journal = {Ann. Sci. \'Ecole Norm. Sup. (4)},
+  volume = {28},
+  number = {1},
+  year = {1995},
+  pages = {1--50},
+  doi = {10.24033/asens.1708}
+}
+
+@article{GrossSchoen,
+  author = {Gross, Benedict H. and Schoen, Chad},
+  title = {The modified diagonal cycle on the triple product of a pointed
+    curve},
+  journal = {Ann. Inst. Fourier (Grenoble)},
+  volume = {45},
+  number = {3},
+  year = {1995},
+  pages = {649--679}
+}
+
+@misc{EllenbergLoganSrinivasan,
+  author = {Ellenberg, Jordan and Logan, Adam and Srinivasan, Padmavathi},
+  title = {Certifying nontriviality of {C}eresa classes of curves},
+  year = {2024},
+  note = {arXiv:2412.02015v1}
+}
+
+@misc{ShnidmanSweeting,
+  author = {Shnidman, Ari and Sweeting, Naomi},
+  title = {Griffiths non-vanishing in families of triple products of
+    curves},
+  year = {2026},
+  note = {arXiv:2612.00332v1}
+}
+
+@misc{LoefflerZerbesSym3,
+  author = {Loeffler, David and Zerbes, Sarah Livia},
+  title = {On the {B}loch--{K}ato conjecture for the symmetric cube},
+  year = {2020},
+  note = {arXiv:2005.04786v2.  Publication data not checked}
+}
+
+@misc{Mundy,
+  author = {Mundy, Sam},
+  title = {Eisenstein series for {$G_2$} and the symmetric cube
+    {B}loch--{K}ato conjecture},
+  year = {2022},
+  note = {arXiv:2202.03585v2.  Publication data not checked}
+}
+
+@misc{MartinWatkins,
+  author = {Martin, Phil and Watkins, Mark},
+  title = {Symmetric powers of elliptic curve {$L$}-functions},
+  year = {2006},
+  note = {arXiv:math/0604095v2.  Publication data not checked}
+}
+
+@misc{Dainobu,
+  author = {Dainobu, Naoto},
+  title = {Ideal class groups of number fields and {B}loch--{K}ato's
+    {T}ate--{S}hafarevich groups for symmetric powers of elliptic
+    curves},
+  year = {2022},
+  note = {arXiv:2204.07759v1.  Publication data not checked}
 }
 
 @misc{Peng,
@@ -39,16 +178,17 @@
   title = {On the {B}eilinson--{B}loch--{K}ato conjecture for polarized
     motives},
   year = {2025},
-  note = {arXiv:2509.18615v1 (checked against the cached file);
-    preprint}
+  note = {arXiv:2509.18615v1; preprint}
 }
 
 @misc{Lee,
-  author = {Lee},
-  howpublished = {\url{https://siyinglee.github.io/files/semi.pdf}},
-  note = {UNVERIFIED: every field except the URL, which is the one cited
-    in the source notes (Section 2, Theorem 2.0.1).  Not in the
-    literature cache}
+  author = {Lee, Si Ying},
+  title = {Semisimplicity of \'etale cohomology of certain {S}himura
+    varieties},
+  year = {2022},
+  note = {arXiv:2206.07283.  Read in the version at
+    \url{https://siyinglee.github.io/files/semi.pdf}, which carries no
+    date; that it agrees with an arXiv version was not checked}
 }
 
 @misc{YangZhu,
@@ -56,98 +196,98 @@
   title = {On the generic part of the cohomology of {S}himura varieties
     of abelian type},
   year = {2025},
-  note = {arXiv:2505.04329v2 (checked against the cached file);
-    preprint}
+  note = {arXiv:2505.04329v2; preprint}
 }
 
-@misc{LTXZZ,
+@article{LTXZZ,
   author = {Liu, Yifeng and Tian, Yichao and Xiao, Liang and Zhang, Wei
     and Zhu, Xinwen},
   title = {On the {B}eilinson--{B}loch--{K}ato conjecture for
     {R}ankin--{S}elberg motives},
-  year = {2021},
-  note = {arXiv:1912.11942v3 (checked against the cached file).
-    UNVERIFIED: publication data}
+  journal = {Invent. Math.},
+  volume = {228},
+  number = {1},
+  year = {2022},
+  pages = {107--375},
+  doi = {10.1007/s00222-021-01088-4},
+  note = {Read as arXiv:1912.11942v3}
 }
 
 @misc{KMSW,
-  author = {Kaletha and M{\'i}nguez and Shin and White},
-  note = {arXiv:1409.3731, Theorems 1.6.1 and 1.7.1 as cited in the
-    source notes.  UNVERIFIED: title, year, first names and publication
-    status.  Not in the literature cache}
+  author = {Kaletha, Tasho and Minguez, Alberto and Shin, Sug Woo and
+    White, Paul-James},
+  title = {Endoscopic classification of representations: inner forms of
+    unitary groups},
+  year = {2014},
+  note = {arXiv:1409.3731v3.  Publication status not checked}
 }
 
-@misc{NewtonThorne,
-  author = {Newton and Thorne},
-  note = {doi:10.1007/s10240-021-00126-4, the identifier cited in the
-    source notes for the cuspidality of symmetric powers of non-CM
-    holomorphic newforms.  UNVERIFIED: title, journal, volume, year,
-    first names, and the number of the theorem used.  Not in the
-    literature cache}
+@article{NewtonThorne,
+  author = {Newton, James and Thorne, Jack A.},
+  title = {Symmetric power functoriality for holomorphic modular forms,
+    {II}},
+  journal = {Publ. Math. Inst. Hautes \'Etudes Sci.},
+  volume = {134},
+  year = {2021},
+  pages = {117--152},
+  doi = {10.1007/s10240-021-00126-4},
+  note = {Read as arXiv:2009.07180v2}
 }
 
-@misc{Niziol,
-  author = {Nizio{\l}},
-  title = {On the image of \(p\)-adic regulators},
-  note = {Theorem 3.2, as cited in the source notes from
-    \url{https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf}.
-    UNVERIFIED: journal, year, first name.  Not in the literature cache}
+@article{Niziol,
+  author = {Nizio{\l}, Wies{\l}awa},
+  title = {On the image of {$p$}-adic regulators},
+  journal = {Invent. Math.},
+  volume = {127},
+  year = {1997},
+  pages = {375--400}
 }
 
-@misc{BeauvillePi1,
-  author = {Beauville},
-  howpublished = {\url{https://math.univ-cotedazur.fr/u/beauvill/pubs/Pi1.pdf}},
-  note = {Section 3, Proposition 2 and Corollary 3, as cited in the
-    source notes.  UNVERIFIED: title, journal, year.  Not in the
-    literature cache}
-}
-
-@misc{RoulleauTate,
-  author = {Roulleau},
-  title = {On the {T}ate conjecture for the {F}ano surfaces of cubic
-    threefolds},
-  note = {As cited in the source notes for the class of the Fano
-    surface in its Albanese variety.  UNVERIFIED: journal, year, first
-    name, and the location of the statement used.  Not in the
-    literature cache}
-}
-
-@misc{BLR,
-  author = {Bosch and L{\"u}tkebohmert and Raynaud},
+@book{BLR,
+  author = {Bosch, Siegfried and L{\"u}tkebohmert, Werner and Raynaud,
+    Michel},
   title = {N{\'e}ron Models},
-  note = {Section 1.2, as cited in the source notes.  UNVERIFIED:
-    publisher, year, first names}
+  publisher = {Springer},
+  year = {1990},
+  doi = {10.1007/978-3-642-51438-8},
+  note = {UNVERIFIED: the locator \S1.2 is carried from the source notes;
+    the book could not be accessed}
 }
 
-@misc{AltmanKleiman,
-  author = {Altman and Kleiman},
-  note = {UNVERIFIED: every field.  Smoothness of the Fano scheme of
-    lines of a smooth cubic threefold over a field of any
-    characteristic and over a base.  This reference is not in the
-    source notes, which assert the statement without citation; the
-    audit must identify the source}
+@article{Jannsen,
+  author = {Jannsen, Uwe},
+  title = {Continuous \'etale cohomology},
+  journal = {Math. Ann.},
+  volume = {280},
+  number = {2},
+  year = {1988},
+  pages = {207--245},
+  doi = {10.1007/BF01456052}
 }
 
-@misc{BlochKato,
-  author = {Bloch and Kato},
-  note = {UNVERIFIED: every field.  Definition of \(H^1_f\) and the
-    dimension formula for de Rham representations.  Named in the source
-    notes without bibliographic data}
+@incollection{BlochKato,
+  author = {Bloch, Spencer and Kato, Kazuya},
+  title = {{$L$}-functions and {T}amagawa numbers of motives},
+  booktitle = {The Grothendieck Festschrift, Vol.~I},
+  series = {Progr. Math.},
+  volume = {86},
+  publisher = {Birkh\"auser},
+  year = {1990},
+  pages = {333--400},
+  note = {UNVERIFIED: the location in this paper of the dimension formula
+    for \(H^1_f\); the paper could not be accessed.  Bibliographic data
+    from the reference list of Dainobu (arXiv:2204.07759)}
 }
 
-@misc{Jannsen,
-  author = {Jannsen},
-  note = {UNVERIFIED: every field.  Continuous \'etale cohomology and
-    the Hochschild--Serre spectral sequence for cycle classes.  This
-    reference is not in the source notes; the audit must identify the
-    source}
-}
-
-@misc{TrefethenWeideman,
-  author = {Trefethen and Weideman},
-  note = {Section 5, as cited in the source notes from
-    \url{https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf}.
-    UNVERIFIED: title, journal, year}
+@article{TrefethenWeideman,
+  author = {Trefethen, Lloyd N. and Weideman, J. A. C.},
+  title = {The exponentially convergent trapezoidal rule},
+  journal = {SIAM Rev.},
+  volume = {56},
+  number = {3},
+  year = {2014},
+  pages = {385--458},
+  doi = {10.1137/130932132}
 }
 
 @misc{PARI,

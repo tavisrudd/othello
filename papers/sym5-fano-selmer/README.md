@@ -57,7 +57,8 @@ make check    # also fails on any LaTeX warning
 
 - `sym5_fano_selmer.tex`, `sections/`: the manuscript.
 - `claim-proof-novelty-ledger.md`: one row per claim with labels, proof
-  status, review verdicts and controls. No novelty statement exists.
+  status, review verdicts and controls. Novelty verdicts are its rows N1-N3
+  only; this README carries none.
 - `literature-audit.md`: audit skeleton, the imports the draft cites, and the
   searches still required.
 - `verification/README.md`: every certificate bundle with paths, hashes and

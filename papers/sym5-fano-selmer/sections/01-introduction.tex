@@ -6,9 +6,8 @@
 %  - Held back by decision: the mirror-field descent, the Fricke-seed
 %    family over Q(sqrt 94), and the Heegner-point computations of the
 %    source task.  Do not cite them as results.
-%  - No novelty or priority sentence until the audit in
-%    literature-audit.md is done; claim-proof-novelty-ledger.md is the
-%    only home for such text.
+%  - Novelty and priority text lives only in claim-proof-novelty-ledger.md
+%    (rows N1-N3); the Related work paragraph quotes rows N1 and N2.
 
 Let \(E\) be the elliptic curve
 \[
@@ -156,20 +155,66 @@ Theorem~\ref{thm:analytic-order}.}
 
 \subsection*{Related work}
 
-The pencil of cubic threefolds is the one studied in
-\cite[Proposition~5.7 and Remark~5.8]{Hartlieb}.
-% TODO(C1322 phase 4, literature audit).  Positioning paragraph, to be
-% written only from sources read at full text and recorded in
-% literature-audit.md.  Candidates named in the source notes and by the
-% internal referee, none read for this paper:
-%   Collino--Naranjo--Pirola (Fano normal function); Fassina (canonical
-%   derivative at the Fermat member); Buhler--Schoen--Top (cycles on E^3
-%   and Sym^3); Martin--Watkins (numerical central orders of symmetric
-%   powers); Ellenberg--Logan--Srinivasan (Frobenius correspondences and
-%   Ceresa cycles); Schaefer--Stoll (descent through induced modules);
-%   Bloch--Kato results for symmetric powers.
-\pending{a paragraph placing the construction and the theorem in the
-literature, after the audit recorded in \texttt{literature-audit.md}}
+% Written from literature-audit.md (C1322 phase 4, 3 December 2026).
+% The priority sentence at the end quotes ledger rows N1 and N2 of
+% claim-proof-novelty-ledger.md; change it only through those rows.
+The pencil of cubic threefolds is the one studied by Hartlieb, who shows
+that its intermediate Jacobians are isogenous to fifth powers of
+elliptic curves \cite[Proposition~5.7 and Remark~5.8]{Hartlieb}.  The
+difference of the Fano surface and its image under inversion in the
+intermediate Jacobian is the \emph{Fano cycle} of Collino, Naranjo and
+Pirola, who prove that the primitive part of its normal function over
+the moduli of cubic threefolds is not torsion, so that for a general
+cubic the two surfaces are not algebraically equivalent
+\cite[Theorem~1.1]{CNP}; Fassina proves that this normal function has
+maximal rank \cite[Theorem~1.1]{Fassina}.  The cycles \(A\) and \(B\) are
+images of Fano cycles of two arithmetic members of the pencil, projected
+to the symmetric fifth power.
+
+The closest arithmetic precedent is the work of Buhler, Schoen and Top on
+the symmetric cube \cite{BuhlerSchoenTop}.  They build one-cycles on
+\(E^3\) from curves of genus three, show that their \(\ell\)-adic
+Abel--Jacobi classes have infinite order by reducing modulo a prime and
+pairing with a correspondence to an elliptic curve over the finite
+field, use isogenies to produce a second cycle, and obtain a Griffiths
+group of rank at least two for infinitely many curves, which they compare
+with numerically computed orders of vanishing of
+\(L(\Sym^3E,s)\) \cite[\S0, \S3 and \S6]{BuhlerSchoenTop}.  Our lower
+bound follows the same route, with the graphs of Frobenius as the
+correspondences.  Schoen studies the cycle class map for homologically
+trivial cycles over finite fields through the Hochschild--Serre spectral
+sequence \cite{SchoenFiniteField}, and Ellenberg, Logan and Srinivasan
+certify that Ceresa classes are non-torsion by pairing the reduction of
+the Ceresa cycle with the graph of Frobenius at many primes
+\cite{EllenbergLoganSrinivasan}.  Shnidman and Sweeting prove that the
+Griffiths group of \(E^3\) has positive rank for a density-one set of
+curves in a one-parameter family, via modified diagonal cycles
+\cite{GrossSchoen,ShnidmanSweeting}.
+
+On the Selmer side, Liu, Tian, Xiao, Zhang and Zhu prove vanishing of
+Bloch--Kato Selmer groups of Rankin--Selberg motives in analytic rank
+zero, and rank one when the class of a diagonal cycle is nonzero
+\cite{LTXZZ}.  For symmetric powers of elliptic curves, Peng proves, in
+analytic rank zero, vanishing for all but finitely many \(\ell\) of the
+Selmer groups of odd symmetric powers of a modular non-CM elliptic curve
+over a totally real field other than \(\Q\), after base change to a CM
+quadratic extension \cite[Theorem~A]{Peng};
+Loeffler and Zerbes treat the symmetric cube of a level-one form in
+analytic rank zero \cite{LoefflerZerbesSym3}; and Mundy constructs, under
+consequences of Arthur's conjectures, a nonzero Selmer class for the
+symmetric cube when the \(L\)-function vanishes to odd order
+\cite{Mundy}.  Dainobu relates Bloch--Kato groups of \(\Sym^jV_p(E)\),
+\(j\le p-2\), to class groups of the \(p\)-division field
+\cite[Theorem~1.1]{Dainobu}; our upper bound also passes through a class
+group, of a subfield of \(\Q(E[7])\), for \(j=p-2\).  Martin and Watkins
+computed central orders of symmetric power \(L\)-functions of non-CM
+curves numerically and found double zeros for the symmetric fifth power
+\cite[Tables~6 and~7]{MartinWatkins}.  Within a literature search
+recorded on 3 December 2026 that did not cover MathSciNet, we did not
+find an earlier basis of a Bloch--Kato Selmer group of rank greater than
+one of a symmetric power of an elliptic curve given by algebraic cycles,
+nor an earlier use of Fano surfaces of cubic threefolds to produce
+cycles on powers of an elliptic curve.
 
 \subsection*{Notation}
 

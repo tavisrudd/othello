@@ -3,10 +3,10 @@
 Status of this ledger: v1 draft, December 2026, in step with
 `sym5_fano_selmer.tex` and its sections. It is the single home of every
 novelty statement for this paper (`notes/literature-audit-conventions.md`,
-"Novelty text has one home"). **No novelty or priority statement exists for
-this paper.** The literature audit has not been run; `literature-audit.md`
-lists the searches required. The manuscript, its README and this ledger carry
-no sentence of the form "to our knowledge", "first" or "new" as a claim.
+"Novelty text has one home"). The literature audit was run on 3 December 2026
+(`literature-audit.md`); its verdicts are rows N1 to N3 in § Novelty below.
+The manuscript quotes rows N1 and N2 once, at the end of the Related work
+paragraph of the introduction. No other surface may state them.
 
 Review verdicts are those of the internal cold referee
 `notes/C1308/2026-12-01-fable-cold-referee-report.md` (sections C1 to C4; its
@@ -78,11 +78,11 @@ every certificate are in `verification/README.md`.
 - v2 target route. Same architecture with K4 completed and a fourth row at
   1087.
 - Computational supplement. See B6, B10, B11, B12.
-- Novelty. None stated. Positioning required against Buhler–Schoen–Top
-  (symmetric cube), Collino–Naranjo–Pirola (Fano cycle) and known Bloch–Kato
-  results for symmetric powers, none of which has been read for this paper.
-- Open gaps. Cold read of the manuscript; the audit; verification of every
-  imported statement marked UNVERIFIED in `refs.bib`.
+- Novelty. Rows N1 and N2 below.
+- Open gaps. Cold read of the manuscript; the two imported statements still
+  marked UNVERIFIED in `refs.bib` (the Bloch–Kato dimension formula
+  locator, B8; the Néron mapping property locator, B5) and the
+  torsion-freeness of H_1 of the Fano surface, held at secondary depth (B5).
 
 ### B2 `prop:edge-maps`, `prop:sym5-projector`, `def:fano-cycle`
 
@@ -109,9 +109,13 @@ every certificate are in `verification/README.md`.
   integral Künneth projectors of the companion paper
   (`notes/C1311/report--fourier-priority-audit.org` `#bridge`). The manuscript
   cites the companion in one remark (`rem:paper-a`), for context.
-- Open gaps. The smoothness of the Fano scheme in all characteristics and
-  over a base is cited to a reference that the source notes do not name
-  (`AltmanKleiman`, UNVERIFIED).
+- Literature. Smoothness, dimension two and geometric connectedness of the
+  Fano scheme over any field: Altman–Kleiman (1.4), (1.12), (1.16)(i); over
+  a discrete valuation ring: their Theorem (4.2) on the universal family,
+  by base change (auditor's inference). The isotypic decomposition of H^1
+  is argued in the text; Hartlieb, proof of Proposition 5.7 and Remark 5.8,
+  is cited for comparison (his Proposition 5.7 does not itself state it).
+- Open gaps. None from the literature audit.
 
 ### B3 `lem:models`, `def:cycles-AB`, `prop:reciprocal-pair`
 
@@ -143,9 +147,11 @@ every certificate are in `verification/README.md`.
   `notes/C1307/report--frobenius-intersection.org`.
 - Review. Followed by the referee, no error found.
 - Depends on computation. No.
-- Open gaps. Compatibility of the l-adic cycle class with specialization on
-  a smooth proper scheme over a discrete valuation ring is used as standard,
-  without a citation.
+- Literature. Compatibility of the Abel–Jacobi class with specialization:
+  Buhler–Schoen–Top, Proposition 3.1 (cited in Step 7 since the audit).
+  Hochschild–Serre for continuous cohomology and the cycle class: Jannsen
+  (3.4), (3.23).
+- Open gaps. None from the literature audit.
 
 ### B5 `thm:graph-functional` part (3), `lem:calibration`, `lem:fano-cohomology`, `lem:arithmetic-diagonal`
 
@@ -166,9 +172,15 @@ every certificate are in `verification/README.md`.
   descent.
 - Depends on computation. The calibration uses one explicit evaluation at the
   member s = 3 (`frobenius-intersection`, `calibration()`).
-- Open gaps. Imported facts with UNVERIFIED bibliography: the class
-  theta^3/3! of the Fano surface, torsion-freeness of H_1 and the index two of
-  the exterior square in H^2. Direct value of the functional (K4) pending.
+- Literature. Class theta^3/3!: Clemens–Griffiths, Proposition 13.1 (full
+  statement read); the earlier citation to Roulleau was replaced. Index two
+  of the exterior square in H^2: Beauville, §3 Proposition 2 and the exact
+  sequence of Remark 4. The previous locator "Corollary 3" did not support
+  the use (it concerns the lower central series).
+- Open gaps. Torsion-freeness of H_1(S, Z) is due to Collino (LNM 947), not
+  consulted; it is read only as recalled in Beauville §3 (secondary depth).
+  Néron mapping property, BLR §1.2: book not accessible, locator
+  UNVERIFIED. Direct value of the functional (K4) pending.
 
 ### B6 `lem:smoothness`, `lem:detector`, `prop:independence`, `cor:independence`
 
@@ -210,8 +222,13 @@ every certificate are in `verification/README.md`.
 - Proof source. `notes/C1308/report--selmer-and-central-value.org`;
   `notes/C1308/report--seven-adic-selmer-descent.org`.
 - Review. Checked by hand by the referee.
-- Open gaps. Imported with UNVERIFIED bibliography: Nizioł's theorem on
-  Abel–Jacobi classes at good reduction; the Bloch–Kato dimension formula.
+- Literature. Nizioł, Theorem 3.2 (Invent. Math. 127, 1997): the image of
+  the cycle class map on homologically trivial cycles of a smooth projective
+  scheme over a complete discrete valuation ring of mixed characteristic
+  lies in H^1_f. Matches the use in `cor:cycles-in-selmer`.
+- Open gaps. The Bloch–Kato dimension formula is cited to Bloch–Kato without
+  a locator; the paper could not be accessed. The formula is stated, with
+  attribution to Nguyen Quang Do, in Dainobu Proposition 5.2 (read).
 
 ### B9 `prop:image`, `prop:induced`, `cor:kummer`, `prop:kummer-space`
 
@@ -299,10 +316,17 @@ every certificate are in `verification/README.md`.
 - Review. Accepted; certificate replayed byte for byte.
 - v1 proof route. Certificate-backed: `central_derivative`.
 - Depends on computation. Yes.
-- Open gaps. Imports cuspidality of the symmetric fifth power from
-  Newton–Thorne (`refs.bib` entry UNVERIFIED apart from the DOI; theorem
-  number not identified). Conductor 2^12 11^5 and sign +1 are taken from
-  PARI's local computation, with no derivation in the text.
+- Literature. The DOI is Newton–Thorne II (Publ. IHÉS 134, 2021). Its
+  Theorem A gives cuspidality of Sym^n for every regular algebraic non-CM
+  cuspidal representation of GL_2 over Q, including those supercuspidal at
+  some prime (paper I excluded these; E has conductor exponent 4 at 2), and
+  Corollary B gives entire continuation of the completed Sym^n L-function of
+  a non-CM elliptic curve. Now cited as Theorem A and Corollary B.
+- Open gaps. The functional equation and boundedness in vertical strips are
+  standard consequences of cuspidality on GL_6 together with the local
+  compatibility in Theorem A, but no source for them is cited. Conductor
+  2^12 11^5 and sign +1 are taken from PARI's local computation, with no
+  derivation in the text.
 
 ### B15 `rem:conditional-order`
 
@@ -332,3 +356,64 @@ every certificate are in `verification/README.md`.
   from the unit row (2,2), committed before K1 measured it. Two independent
   checks; chance 1/49 for a random plane. The comparison map of K2 is not
   part of the manuscript.
+
+## Novelty
+
+Search depth for every row: `literature-audit.md` (3 December 2026): arXiv
+and zbMATH Open queries, three-graph forward citations of Buhler–Schoen–Top,
+Collino–Naranjo–Pirola and Hartlieb, web discovery queries, and the sources
+read there. MathSciNet and Google Scholar NOT COVERED, so every sentence keeps
+the search qualifier.
+
+### N1 Fano surfaces as a source of cycles on powers of an elliptic curve
+
+- Claim. The Fano cycle of a member of the icosahedral pencil, pushed to
+  R_z^5 by the edge maps and projected to the symmetric fifth power, gives a
+  homologically trivial cycle on a fifth power of an elliptic curve (B2, B3).
+- Closest sources. Collino–Naranjo–Pirola (the Fano cycle and its normal
+  function, general cubic, Hodge-theoretic); Fassina (rank of that normal
+  function); Hartlieb (the pencil and the isogeny to E^5). None constructs
+  cycles on E^5 or evaluates the Fano cycle arithmetically.
+- Verdict. Not found within the audited scope.
+- Permissible sentence (quoted in the introduction): "Within a literature
+  search recorded on 3 December 2026 that did not cover MathSciNet, we did
+  not find [...] an earlier use of Fano surfaces of cubic threefolds to
+  produce cycles on powers of an elliptic curve."
+
+### N2 A cycle basis of a Selmer group of rank greater than one for a symmetric power
+
+- Claim. B1: an explicit Z_7-basis by algebraic cycles of the integral
+  Bloch–Kato Selmer lattice of Sym^5 T_7(E)(-2), of rank two, with a proved
+  upper bound.
+- Closest sources. Buhler–Schoen–Top: Griffiths group of the Sym^3 motive of
+  E^3 of rank at least two for infinitely many curves, by a lower bound only,
+  compared with empirical L-orders; no Selmer upper bound. LTXZZ: rank one
+  from a diagonal cycle for Rankin–Selberg motives. Peng, Loeffler–Zerbes:
+  analytic rank zero (vanishing). Mundy: one Selmer class for Sym^3,
+  conditional. Shnidman–Sweeting: Griffiths rank at least one for Sym^3 in a
+  family. Martin–Watkins: numerical double zeros of L(Sym^5 E, s), no cycles.
+- Verdict. Not found within the audited scope. The lower-bound half is
+  partially anticipated in method and in rank (two) for Sym^3 by
+  Buhler–Schoen–Top.
+- Permissible sentence (quoted in the introduction): "Within a literature
+  search recorded on 3 December 2026 that did not cover MathSciNet, we did
+  not find an earlier basis of a Bloch–Kato Selmer group of rank greater
+  than one of a symmetric power of an elliptic curve given by algebraic
+  cycles [...]."
+
+### N3 Method of the lower bound
+
+- Claim. B4, B5: graph-of-Frobenius functionals on reductions of the cycle,
+  evaluated through the arithmetic diagonal by lines fixed by twisted
+  Frobenius maps.
+- Closest sources. Buhler–Schoen–Top §0, §3 (reduction modulo p and pairing
+  with a correspondence over the finite field); Ellenberg–Logan–Srinivasan
+  (pairing the reduced Ceresa cycle with the graph of Frobenius at many
+  primes); Schoen 1995 (cycle class over finite fields via Hochschild–Serre).
+- Verdict. Partially anticipated: the reduce-and-pair-with-Frobenius
+  principle is in these sources. The evaluation through an A_5-idempotent
+  diagonal and fixed lines was not found, but this was searched only through
+  the queries of the audit.
+- Permissible sentence. None asserting priority. Use the positioning in the
+  introduction ("Our lower bound follows the same route, with the graphs of
+  Frobenius as the correspondences").
