@@ -1,0 +1,40 @@
+#+title: Two possible Smith shapes for the integral Weil obstruction
+#+date: 2026-12-03
+
+* The very general Eisenstein component
+:PROPERTIES:
+:ID: org:01a23cdf-2335-74b0-934d-9896ba251777
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Take the connected marked period domain of principally polarized fourfolds with standard free Eisenstein lattice of Hermitian signature \((2,2)\) and diagonal entries \(1,1,-1,-1\). Let \(O=\mathbf Z[\omega]\), \(\rho=1-\omega\), \(I\) the saturated integral lattice in the rational degree-four Weil plane, and \(J_{\rm alg}\subset I\) the pure classes of integral cycles. On a very general fibre
+\[
+ J_{\rm alg}=nI\quad\text{or}\quad n\rho I,\qquad n\ge1 .
+\]
+The possible Smith factors are \((n,n)\) and \((n,3n)\). **One primitive algebraic Weil component would bound the index by three.** A primitive component outside \(\rho I\) would prove equality. Rational algebraicity, giving positive rank, is the external input from Markman's Weil-class theorem; the ideal-shape argument also applies without this input if the zero subgroup is allowed. [[https://arxiv.org/abs/2509.23403][Markman, Theorem 1.2]] [[file:report--2026-12-03-a-target-alternatives.org][Source audit and component]]
+
+* Pure and mixed classes
+:PROPERTIES:
+:ID: org:01a23cdf-2335-74b0-934d-9895ef8a0902
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+In the four coordinate pairs pick integral bases \(x_i,y_i\) in which a complex eigenvector is \(x_i+\omega y_i\); write \(W\) for the product of the four eigenvectors in the exterior algebra. The coefficients of \(\operatorname{Tr}(aW)\) are \(\operatorname{Tr}(a\omega^k)\), up to orientation. Integrality of the first two traces is equivalent to membership of \(a\) in the inverse different of \(O\), and implies integrality for all \(k\). Thus \(I\) is free of rank one over \(O\). The automorphism multiplying by \(\omega\) on the variety acts by \(\omega^4=\omega\) on one Weil eigenline, and by its conjugate on the other. It preserves algebraic cycles integrally, so \(J_{\rm alg}\) is an ideal times \(I\).
+
+For the very general rational Hodge group the other degree-four invariant is \(\theta^2\). Indeed the complexified derived group is \(\mathrm{SL}_4\), acting on the standard plus its dual: the two fourth exterior determinants and the identity on the second exterior power supply the three invariants. The Hodge circle fixes the determinant lines because the signature is balanced. The generic derived group on the full unitary domain follows by varying the circle through its conjugates: these generate a noncentral normal connected subgroup in the simple special unitary group. In the diagonal lattice \(\gamma=\theta^2/2\) has coefficient a unit on a word with two complete coordinate pairs, and every Weil word uses one coordinate from each pair. Thus the integral Hodge lattice splits as \(\mathbf Z\gamma\oplus I\).
+
+Given an integral algebraic class \(m\gamma+w\), doubling and subtracting \(m\theta^2\) makes \(2w\) algebraic. Subtracting its \(\omega\)-pullback from the original class gives \(\rho w\) up to an Eisenstein unit. The ideals \((2)\) and \((\rho)\) are coprime, so \(w\) itself is algebraic. A primitive Weil component of a mixed cycle is consequently sufficient for the index bound.
+
+* Why the ideal is fixed by conjugation
+:PROPERTIES:
+:ID: org:01a23cdf-2335-74b0-934d-9894d4c5c0d6
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+The integral map \(S:(z_1,z_2,z_3,z_4)\mapsto(\bar z_3,\bar z_4,\bar z_1,\bar z_2)\) sends the Hermitian pairing \(h\) to \(-\bar h\). It preserves the alternating polarization \(\operatorname{Tr}(h/(\omega-\bar\omega))\). It carries a period \(K\) to \(SKS^{-1}\) in the same domain, identifies their underlying polarized varieties, and conjugates the scalar action.
+
+For clarity, constancy of the marked very general algebraic subgroup is needed here. On the finite-level moduli component take a relative projective embedding. Exclude images of nondominant components of the countably many relative Hilbert schemes. For each dominant component take its normalization and Stein factor and discard the complement of a dense open over which the finite factor is étale. A family of subschemes has locally constant cohomology class in the marked local system. The label is constant on each connected fibre over the finite factor and continues along a lifted path in that factor. In the marked domain the inverse image of the open is path connected, as the complement of a proper analytic subset. Thus each summand of a cycle at one very general point occurs with the same marking at another. Reverse the path for equality of the subgroups. Choose \(K\) and \(SKS^{-1}\) simultaneously very general by excluding also the inverse images under \(S\); this use only requires avoidance of countably many proper analytic subsets. The common labelled subgroup is therefore preserved by a semilinear automorphism of \(I\). It acts as conjugation times a unit. This is transport between two fibres.
+
+Conjugation forces equal valuations at split conjugate prime ideals. Inert primes are already rational generators, and \(\rho^2\) is associated to 3. Consequently every nonzero conjugation-stable integral ideal has one of the two asserted shapes. To settle the generic integral target, the missing input is an actual primitive cycle component, followed if necessary by a class surviving modulo \(\rho I\). On a product of two balanced Eisenstein surfaces the degree-two Weil classes of each surface are integral divisor classes and their saturated Künneth tensor contains the integral fourfold Weil plane. This special-fibre construction by itself gives no such generic cycle.
+
+A fresh gpt-6-astra mathematical review checked the symplectic sign, marked constancy argument, ideal classification and mixed-cycle extraction. It emphasized that primitivity is required in the integral Weil lattice itself. A mixed class may be primitive in the full Hodge lattice while its Weil component is divisible.

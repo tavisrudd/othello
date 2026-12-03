@@ -105,3 +105,5 @@ and the real-multiplication fourfold test (=rm-fourfold.gp=), whose missing
 classes are divided powers of divisors.
 
 The [[file:report--field-gluing-all-powers.org][irreducible prime-power gluing theorem]] proves the integral Hodge conjecture in all degrees on every power of these indecomposable fourfolds. The [[file:report--mixed-adjugates.org][mixed adjugate calculation]] gives an explicit minimal class in the field-of-sixteen example. The nonsemisimple path case needs a Jacobian map with odd-degree self-pairing. On the very general real cyclotomic fourfold the minimal class has exact order two modulo divisor products; its algebraicity remains open.
+
+The [[file:report--cm-jacobian-cube.org][Jacobian cube]] now satisfies integral Hodge in every degree. The [[file:report--hilbert-siegel-parity.org][Hilbert–Siegel family]] has full codimension-two defect \((\mathbf Z/2)^d\) on a very general simple \(4d\)-fold. The [[file:report--eisenstein-weil-index.org][Eisenstein index calculation]] restricts the two Smith factors but still needs an integral cycle on a very general fibre.

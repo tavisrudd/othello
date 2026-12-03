@@ -7,7 +7,7 @@
 :ADDED: [2026-12-03 Thu 08:03]
 :END:
 
-The highest-return alternative already gives a negative family. The best positive experiment reduces to one Künneth block at one prime. The third choice attacks exceptional Hodge classes directly. Costs below refer to reaching a decisive test. This is research triage; priority of the proposed statements is unaudited. Four external sources were read in part, zero in full.
+The Hilbert–Siegel family now has exact integral defect \((\mathbf Z/2)^d\) in every constructed dimension \(4d\). The [[file:report--cm-jacobian-cube.org][CM cube]] satisfies integral Hodge in every degree. The [[file:report--eisenstein-weil-index.org][Weil index]] has two possible Smith shapes; obtaining a primitive generic cycle is the outstanding geometric test. The rankings below record the inputs and original choice of experiments. Costs below refer to reaching a decisive test. This is research triage; priority of the proposed statements is unaudited. Four external sources were read in part, zero in full.
 
 1. *Specialize a Hilbert–Siegel family to a product with a known obstruction. Highest EV; proof and cold review complete.* On very general simple abelian eightfolds in an explicit \(\mathbf Q(\sqrt5)\)-multiplication component, the cokernel of the integral codimension-two cycle map is exactly \((\mathbf Z/2)^2\). At a product of two very general fourfolds, restrictions to the two factors distinguish the divided squares of the polarization and a second real-multiplication divisor. Ordinary divisor products give the matching upper bound. The same construction gives simple \(4d\)-folds with exact two-primary defect \((\mathbf Z/2)^d\) for every \(d\). The next publication decision is whether the explicit integral quotient or the unbounded rank already appears in the literature. The specialization is a consequence of the existing parity theorem. [[file:report--hilbert-siegel-parity.org][Proof and scope]]
 
@@ -35,7 +35,7 @@ For the *original cyclotomic fourfold*, a negative route is to find a smooth spe
 :ADDED: [2026-12-03 Thu 08:03]
 :END:
 
-The independent parities in the Hilbert–Siegel family are explained by the diagonals of symmetric multiplication matrices modulo two. The CM and Weil saturation indices remain open. The former is cheaper because both its bad prime and its last tensor block are identified. None of these arguments uses the finite-depth elliptic octet conjecture.
+The independent parities in the Hilbert–Siegel family are explained by the diagonals of symmetric multiplication matrices modulo two. The CM calculation now gives saturation in the last block. The very general Weil index remains open. None of these arguments uses the finite-depth elliptic octet conjecture.
 
 Primary-source depths in the shared literature cache (SHA-256):
 - Engel–de Gaay Fortman–Schreieder, [[https://arxiv.org/abs/2507.15704v4][matroids]], partial, cached v4, introduction, Theorem 1.1, Corollary 1.2 and introductory statement of the matroidal criterion, =0b22fe30fa822e27c5baaa1b6573ee2647fc453fc2cf412d3e512bc9b48eb478=.

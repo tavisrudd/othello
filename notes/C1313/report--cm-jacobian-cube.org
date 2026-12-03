@@ -1,0 +1,57 @@
+#+title: Integral Hodge classes in every degree on the cube of the seventh-cyclotomic Jacobian
+#+date: 2026-12-03
+
+* Theorem and reduction to one prime
+:PROPERTIES:
+:ID: org:01a23cdf-2342-7096-9834-ec154c421406
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Let \(J\) be the Jacobian of the smooth projective curve \(y^2=x^7-1\) over \(\mathbf C\). Every integral Hodge class on the ninefold \(J^3\) is the class of an integral algebraic cycle. This is a computer-assisted consequence of a rank-288 exterior-algebra calculation and previously established results. Priority of the conclusion has not been assessed.
+
+The [[file:report--trace-ideal-threshold.org::#zeta7][earlier theorem]] gives divisor generation in codimensions two and three on every power, and in every degree locally at primes other than seven. The integral Fourier correspondence on products of Jacobians exchanges codimensions \(i\) and \(9-i\). It suffices to treat codimension four. In a degree-eight Künneth summand with some factor of degree \(k\ge4\), Fourier on that factor alone changes its degree to \(6-k\) and the total to \(14-2k\le6\). Both transforms are algebraic on integral cohomology. Apply the inverse transform to an integral cycle in the resulting pure summand. For this Jacobian, one can also see integrality directly: the Poincaré formula represents each divided polarization power by an integral cycle. The identity for the Poincaré class on the product, as the addition pullback of the polarization minus its two factor pullbacks, makes its exponential a product of three integral algebraic exponentials. The remaining profile is \((3,3,2)\) up to permutation. The Künneth decomposition is integral since all factors have torsion-free cohomology. Each summand of a Hodge class is itself an integral Hodge class. [[file:../C1311/report--fourier-priority-audit.org::#operations][Fourier source audit]]
+
+* Integral divisor coordinates at seven
+:PROPERTIES:
+:ID: org:01a23cdf-2342-7096-9834-ec1443cb951a
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Write \(K=\mathbf Q(\zeta_7)\). The homology lattice is a fractional ideal of its integer ring. Choose an element of the ideal generating it at seven and use it as the rational marking on all copies. Then the local test lattice is \(\mathbf Z_7[z]\), with \(z=\zeta_7-\zeta_7^{-1}\). Indeed \(z\) is a uniformizer of the totally ramified sextic extension and generates the ring over \(\mathbf Z_7\). The script also checks the Eisenstein minimal polynomial. Conjugation sends \(z\) to \(-z\). Let \(\lambda\) extract the coefficient of \(z^5\) in the rational power basis. It is integral locally and anti-invariant under conjugation.
+
+On two different factors take the alternating cross form with its ordered block
+\[
+       (x,y)\longmapsto \lambda(z^t x\bar y),\qquad 0\le t\le5.
+\]
+On one factor the same expression is alternating for \(t=0,2,4\). The norm-one Hodge torus preserves each expression. Hence these rational forms are divisor classes after clearing denominators by integers prime to seven, by integral Lefschetz (1,1). Their pure factor degrees allow us to take ordinary products directly in the specified profile.
+
+Modulo seven the power basis multiplies in \(\mathbf F_7[z]/(z^6)\). The ordered coefficient on inputs \(z^a,z^b\) is \((-1)^b\) if \(a+b+t=5\) and zero otherwise. The script checks every such coefficient against the actual number-field multiplication, including exponents exceeding five. Wedges of four forms are homogeneous for total basis exponent. Each grade can thus be reduced separately.
+
+* Rank and certification
+:PROPERTIES:
+:ID: org:01a23cdf-2342-7096-9834-ec1301702d90
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+In characteristic zero the six weights on each factor are \(\pm e_1,\pm e_2,\pm e_3\). The third exterior power has eight triple-sign weights of multiplicity one and six single-coordinate weights of multiplicity two. Its tensor square has zero-weight multiplicity 32 and multiplicity 16 at each of the twelve two-coordinate weights. The second exterior power has three zero weights and one of each two-coordinate weight. Thus (3(32)+12(16)=288). As a separate check, counting zero-weight words in \(\wedge^3\otimes\wedge^3\otimes\wedge^2\) gives 288. At seven the nonempty grades 7 through 20 have ranks
+\[
+ 1,2,6,11,20,28,38,41,42,37,28,20,9,5.
+\]
+Their sum is 288. The rational Hodge subspace intersected with the integral ambient lattice is saturated. Full residual rank inside the ambient lattice therefore proves that the divisor products span that intersection locally. Together with generation at all other primes this proves the missing profile. Fourier supplies algebraicity for the other middle profiles; the theorem asserts algebraicity of all classes.
+
+The calculation is deterministic. It enumerates the nondecreasing quadruples of the displayed divisors with the required degrees, discards zero columns, and reduces the matrices over the indicated field. For every nonempty grade a second implementation reconstructs a full rank-size minor by recursive alternating evaluation on ordered tuples of actual field-basis inputs. It checks every entry against the sparse-wedge result and records a nonzero determinant modulo seven. This cross-check uses no wedge masks or multiplication routine from the first construction. The integer Smith forms of the same signed truncated-model matrices have only 1 and 2 as nonzero factors. These auxiliary matrices describe the actual local model after reduction at seven. Their factors at two do not measure any geometric defect. Ergodis independently recovers the same ranks over 349 on exactly these signed matrices. The Ergodis replay checks elimination; it shares the generated columns. The rational Hodge-group and Fourier identifications are geometric inputs.
+
+From the Othello root with PARI/GP 2.17.3 and the native Ergodis tools binary on PATH (or ERGODIS_TOOLS pointing to it):
+
+#+begin_src sh
+set -eo pipefail
+export C1313_LIBRARY=1
+sha256sum -c notes/C1313/cm-cube.sha256
+gp -fq -s 1G notes/C1313/cm-cube.gp </dev/null | cmp - notes/C1313/cm-cube.json
+CM_CUBE_MATRICES=1 gp -fq -s 1G notes/C1313/cm-cube.gp </dev/null |
+  python3 notes/C1313/cm-cube-native.py | cmp - notes/C1313/cm-cube-native.json
+#+end_src
+
+A fresh gpt-6-astra referee independently derived the weight count and checked the Fourier and saturation arguments. Its tool host could not access the certificate. The PARI and native replays were performed separately.
+
+The [[file:cm-cube.sha256][manifest]] includes sizes, scripts and outputs. The calculation settles the cube; larger powers introduce additional middle profiles.

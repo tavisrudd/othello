@@ -271,7 +271,7 @@ Inputs: the Hodge group identification; exact unit Smith forms for all five prof
 |-------+-----------+----------------------+-------------------|
 | 1 | 3 | all | none |
 | 2 | 6 | all | none |
-| 3 | 9 | 0 to 3 and 6 to 9 | 4, 5 |
+| 3 | 9 | all, by the [[file:report--cm-jacobian-cube.org][middle-block calculation]] | none |
 | \(n\ge3\) | \(3n\) | 0 to 3 and \(3n-3\) to \(3n\) | 4 to \(3n-4\) |
 
 So the integral Hodge conjecture holds in every degree on \(J\) and on \(J\times J\). The same statements hold for any simple threefold with multiplication by \(\mathbf Z[\zeta_7]\) as far as divisor generation goes; the passage to dimensions two and three uses that \(J\) is a Jacobian.
