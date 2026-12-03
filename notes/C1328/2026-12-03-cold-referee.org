@@ -1,0 +1,240 @@
+#+title: Cold referee report: Robust Local-Unitary Rigidity of Stabilizer AME States
+#+date: 2026-12-03
+
+* Review scope
+
+Independent cold read of the 48-page December 2026 PDF, papers/ame_lu/ame-lu.pdf.
+SHA-256: ce0245d64fdbbd2d7d8b0cb426eb52d480302fa44dde07b1bd8c20f1ea9e613c.
+All page references below are the printed PDF pages. I read the manuscript,
+including appendices and bibliography, without manuscript sources, development
+history, other reviews, or formal/software artifacts. I inspected the rendered
+page 33 to check the Choi conjugation and the operational inequalities. This is
+an assessment of the submitted mathematical argument, not a literature-priority
+audit or verification of the cited external theorems and software.
+
+* Summary and contribution
+
+The paper proves that a product unitary carrying an even-party stabilizer AME
+state to another such state is Clifford on every individual party, for arbitrary
+additive prime-power stabilizers and at least four parties. The proof identifies
+complete matched local Weyl bases in every minimum-support marginal. A standard
+diagonal-tensor uniqueness argument then recovers the Weyl axes. The resulting
+minimum-support transition maps give a complete finite equivalence invariant,
+constructive recognition, and an intrinsic local endomorphism algebra.
+
+The second principal contribution is quantitative. Three-region cleaning and a
+finite Fourier concentration argument round individual factors to Cliffords.
+Stabilizer-overlap quantization selects an exact symmetry branch inside an
+explicit neighborhood. A balanced-cut estimate gives collective residual
+control. The paper applies this to an encoder with stabilizer-AME Choi state,
+showing that sufficiently small average leakage of a physical product unitary
+controls its worst-case implementation error relative to an exactly transversal
+logical Clifford. Further results concern optimal marginal tests, stochastic
+conversion, and restrictions on the endomorphism algebra at four and six parties.
+
+* Significance and scope
+
+The principal statements are useful and sufficiently substantial for a research
+journal in quantum information or mathematical quantum theory. The exact proof
+is short because the AME condition supplies an unusually strong support
+property; this is a strength. The arbitrary-additive formulation matters: the
+local label group is symplectic over the prime field, and the extension-field
+example on page 16 concretely shows why restricting to SL_2(F_q) would lose
+actual symmetries.
+
+The quantitative branch is the greater technical contribution. In particular,
+the combination of collective generator control and code compression explains
+why an average-input quantity can yield an operator-norm guarantee without the
+usual square-root-of-logical-dimension conversion loss. The paper appropriately
+distinguishes its factorwise conclusion from a pre-existing logical Clifford
+obstruction, and attributes the diagonal-tensor and exact cleaning mechanisms.
+I have not independently checked the paper's priority assertions against the
+external literature.
+
+The result is local in defect. Its error coefficient is dimension independent,
+but its certified entry threshold is not. The paper also explicitly leaves
+global character compatibility unresolved outside its shrinking neighborhood.
+Neither the constant-radius symplectic compatibility result nor logical
+Hilbert--Schmidt rounding should be read as the stronger worst-case physical
+implementation result at constant radius.
+
+* Correctness assessment
+
+I found no blocking mathematical error in the principal proofs or in the
+operational corollary. The following are the load-bearing checks underlying
+that assessment.
+
+1. Exact rigidity, pages 7--9, Lemma 3.1 and Propositions 3.2--3.5: the support
+   subgroup has at least q^2 elements by a restriction-kernel count, and at most
+   q^2 by injection into any retained coordinate. The full-support property and
+   complete matched local bases follow. There are at least three tensor factors
+   precisely because m >= 2. This avoids the Bell-pair exception. The argument
+   requires only additive groups, not F_q-linearity.
+
+2. Transition classification, pages 10--14: the half-set direct sum really
+   generates the entire Lagrangian label space. Consequently preservation of
+   the selected minimum-support groups is enough. Lemma 4.2 correctly restores
+   stabilizer characters after matching label spaces. The prime-field
+   determinant reduction and the constant-dimensional quadratic-form decision
+   argument are consistent with their promised-input arithmetic model.
+
+3. Quantitative cleaning, pages 25--26, Lemmas 6.1--6.2: localization uses the
+   intersection of the complements of two correctable regions; scalar
+   compression of the localized operator is sufficient, so preservation of the
+   code by that commutator is not silently assumed. Fourier concentration gives
+   a dominant Weyl coefficient. The additive-label argument and character
+   averaging then establish exact symplecticity without a characteristic-
+   dependent separation constant.
+
+4. Collective estimate and branch selection, pages 27--30, Proposition 6.5 and
+   Theorem 6.7: the minimum-support witness families for opposite halves are
+   disjoint for m >= 2. The separate m = 2 estimate supplies the case not covered
+   by the simpler higher-m bound. The centered-logarithm threshold supplies
+   spectral spread at most pi; the second threshold supplies D^2 <= q/4. The
+   two-uniform second moment and the stabilizer-overlap gap then select the
+   exact branch before residual stability is applied. This order is essential
+   and is respected in the text.
+
+5. Constant-radius transition compatibility, pages 31--32, Proposition 6.9:
+   two-site maximal mixing controls the localized commutator comparison, and
+   prime-field character averaging removes small-root-of-unity concerns.
+   Character repair is existential and need not be close. The text correctly
+   does not infer a stronger global radius from this proposition.
+
+** Focused operational audit: Corollary 6.11, pages 32--33
+
+Let A = V^dagger T V, with singular values s_a in [0,1]. Its average leakage is
+ell = q^{-1} sum_a (1-s_a^2). The unitary polar factor Q minimizes the normalized
+squared implementation distance, giving epsilon^2 = 2q^{-1} sum_a (1-s_a).
+The inequalities ell <= epsilon^2 <= 2 ell follow termwise, including singular
+A. Extending the polar partial isometry to a unitary is valid in the square
+logical space. In the small-error regime the same construction is unambiguous
+for the purpose of the existence claim; no uniqueness of Q is required.
+
+With the stated Choi convention, the reference factor is conjugate(Q), not Q
+or Q^dagger. The PDF has the correct conjugation. Its overlap with the original
+Choi state is q^{-1} Tr(Q^dagger A), real and nonnegative. Therefore its
+phase-optimized state-vector defect is exactly epsilon. Theorem 6.7 applies
+under the displayed epsilon < R_clean hypothesis. Its exact product symmetry
+g_0 tensor K gives K V = V G with G = (g_0^T)^{-1}, a logical Clifford. Dropping
+the reference generator gives the required physical generator budget.
+
+For m >= 3, the reference plus any two physical sites is an AME-controlled
+set. Hence compression of any operator B on those physical sites is
+V^dagger B V = q^{-|S|} Tr(B) I. The mixed terms in H^2 vanish because the
+one-site generators are traceless, giving
+
+  V^dagger H^2 V = q^{-1} sum_j ||h_j||_F^2 I.
+
+The scalar inequality |exp(it)-1|^2 <= t^2 passes through functional calculus
+and compression, so the operator-norm implementation error is at most pi
+epsilon. This step does not require H to preserve the code.
+
+For m = 2, pairwise physical compression is not available: the reference plus
+two physical sites exceeds the AME guarantee. The manuscript explicitly avoids
+that step. Single-site compression gives
+||h_j V||_op = ||h_j||_F/sqrt(q); the triangle inequality and Cauchy--Schwarz over
+exactly three physical sites give sqrt(3) pi epsilon. This handles the smallest
+allowed regime correctly, with no missing distance-three assumption.
+
+The leakage-only sufficient condition is
+
+  ell < min{1/(64q), 1/(128 pi^2 n)},  n = 2m.
+
+Within it the implementation-error constants multiplying sqrt(ell) are
+pi sqrt(2) for m >= 3 and pi sqrt(6) for m = 2. They are independent of q and n.
+This is an encoded-input operator-norm guarantee, including leakage, not an
+operator-norm approximation on the entire physical Hilbert space. The stated
+factor-two extension to channels follows by the usual two-term isometry
+expansion, also after tensoring an ancilla. No recovery map or postselection is
+being silently used.
+
+The exact-Choi and physical-product hypotheses are material. This does not
+cover arbitrary codes, arbitrary physical unitaries, approximate AME encoders,
+mixed preparations, or an arbitrary reparametrization V R of the same code.
+Section 4.5, page 20, correctly explains the last distinction through Pauli
+compatibility. The zero-leakage endpoint gives an exact transversal Clifford,
+consistent with Corollary 1.3. The estimates and proof use no odd-characteristic
+assumption and apply to both prime and extension fields wherever the promised
+AME state exists. No conclusion is claimed by Corollary 6.11 outside its entry
+condition.
+
+* Exposition and organization
+
+The main theorem appears early and the support mechanism is communicated well.
+The four-qutrit example is especially useful: it distinguishes label data from
+character data and supplies a concrete extension-field caution. The quantitative
+proof exposes the three separate tasks of local rounding, branch selection,
+and collective control. The comparison with Appendix B helps prevent a local
+Taylor argument from being mistaken for global entry control. The operational
+corollary is compact but reconstructible.
+
+The manuscript is nevertheless broad for its central message. Sections 4--5
+delay the quantitative theorem by roughly fifteen pages; the reading map on
+page 6 and the explicit skip direction on page 9 mitigate this. The lengthy
+partial-formalization table is candid but has less mathematical value for the
+ordinary reader than the operational corollary, which is absent from the early
+numbered headline statements. Some editorial rebalancing would improve the
+paper without changing its theorem package.
+
+* Major comments
+
+There are no blocking major correctness requests from this read. The following
+substantive presentation requests should be addressed in revision.
+
+1. Make the entry-threshold qualification explicit in the abstract's operational
+   sentence (page 1). The preceding robust theorem supplies context, but the
+   phrase "small average leakage" can be read as an absolute leakage threshold.
+   State "below the corresponding dimension- and length-dependent threshold"
+   or an equally short qualification. The uniform constant and shrinking
+   neighborhood are different conclusions. Corollary 6.11 itself is precise.
+
+2. Give the operational corollary a short introduction-level statement, including
+   its two regimes and its leakage-only condition, or a conspicuous reference
+   near Theorem 1.2 (page 3). This would make the principal practical gain
+   discoverable and prevent readers from conflating it with Corollary 6.10's
+   weaker logical Hilbert--Schmidt statement at constant radius. This is a
+   hierarchy/navigation request, not a demand for a new result.
+
+3. The artifact discussion (pages 42--44) explicitly says it is not a pinned,
+   independently reproducible formal artifact. That is an honest boundary and
+   does not compromise the conceptual proofs. However, the phrase "software
+   bundle" on page 44 should have a precise accessible identifier if that bundle
+   is part of the submitted contribution. Otherwise reduce this passage to a
+   disclosure of internal checks. A journal reader cannot assess or reproduce
+   an unspecified accompanying implementation from this PDF alone.
+
+* Minor comments
+
+1. Page 33: explicitly write the leakage-only threshold as the minimum above,
+   perhaps parenthetically, to make its dependence visible without returning to
+   page 29. This also makes the abstract's uniformity qualification easy to check.
+
+2. Page 33: spell out that the m = 2 estimate uses compression of h_j^2 on one
+   physical site. The present line is correct, but this five-word bridge would
+   help readers see why it does not assume two-site correctability.
+
+3. Pages 2 and 25: state once that all Hilbert--Schmidt distances to a Clifford
+   are optimized over scalar phase. The theorem displays already do this, but
+   short prose descriptions sometimes omit it.
+
+4. Page 43, Table 3: if retained, add an explicit row or phrase for Corollary
+   6.11's average-leakage-to-worst-case composition. The current broad Section 6
+   row is accurate but does not name this operational result.
+
+5. Pages 35--36: the conclusion repeats much of the exact-results catalogue.
+   Consider shortening that paragraph so that the last discussion of character
+   discrepancy and the distinction between the two rounding radii stands out.
+
+* Editorial recommendation
+
+Accept subject to minor revision, on mathematical grounds. The manuscript offers
+a coherent exact rigidity mechanism and a technically meaningful robust
+extension, with useful constructive and operational consequences. The main
+proofs are self-contained at the relevant new steps and the supplied
+hypotheses are adequate for the average-leakage claim in both m >= 3 and m = 2.
+I found no blocking defect requiring a new argument. Revision should primarily
+sharpen the abstract's uniformity language, make the operational theorem easier
+to locate, and identify or trim the ancillary artifact claims. This recommendation
+does not certify bibliographic completeness, external-source accuracy, or the
+uninspected software/formal artifacts.
