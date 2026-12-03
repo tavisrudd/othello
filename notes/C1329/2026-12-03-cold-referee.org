@@ -54,3 +54,28 @@ The paper is nevertheless broad: the title theorem, prime-power trichotomy, asso
 
 * Final editorial assessment
 The central algebra and the new determinant reconstruction give a plausible publishable contribution. I recommend focused revision rather than rejection or wholesale reorganization. Acceptance should require a precise field-valid principal-minor citation, a permutation-safe bracket invariant, and an explicit coherent lift in the optional splitting theorem. The stale extension-field open problem and artifact access are straightforward corrections. No new mathematical counterexample was found in this PDF-only review.
+
+* Re-review and disposition — revised PDF at 272069577
+Re-review date: 2026-12-03. I read the revised PDF's affected statements and proofs, including Section 4, Corollary 6.3, Appendix B.1, the end of Theorem F.1, and the verification appendix. This remains a PDF-only review; no external source or artifact replay is represented as independently checked here.
+
+** Disposition of the acceptance conditions
+1. Principal-minor input: addressed in the manuscript. Section 4, p.15, now states the precise irreducibility/no-cut implication, specifies arbitrary fields and n >= 4, identifies Loewy Theorem 1, and points to the arbitrary-field formulation in the original abstract and the general cut-transpose theorem. The matrices in the proof satisfy the displayed hypotheses. This meets the requested citation/scope clarification. Verification of the cited source itself remains the ordinary external-reference trust boundary, rather than an unstated field restriction.
+
+2. Bracket orientation: addressed mathematically. Theorem 6.1, p.19, and Appendix B.1, p.24, now use the permutation-safe squared multiset with multiplicities six and four. Distinct values recover their ratio unambiguously by multiplicity, and equality of the two values handles z=1. No characteristic-dependent cancellation of integer multiplicities is involved: these are multiset counts, not field-valued coefficients. The fixed-party association tensor retains all twenty triples, as now explicitly explained in Remark 4.2, p.16.
+
+3. Coherent lift: addressed. Theorem F.1, p.35, now uses the same genuine odd-field Weil representation at every site and includes the permutation action. This supplies a homomorphism on the semidirect product. Exact Egorov covariance preserves the CSS stabilizer character because the symmetric Weyl lift equals X(c)Z(h) for c dot h=0. The constructed label complement therefore lifts as a subgroup, rather than merely as a set of individually corrected elements.
+
+4. Extension-field orbit statement: addressed and usefully strengthened. Corollary 6.3, p.20, proves the full unmarked regular-pencil iff over odd prime powers. Necessity follows by applying Theorem 4.1 after the party permutation and then recovering z from the squared complementary products. Sufficiency follows from common Frobenius and the all-odd-field projective quotient. The proof does not presume that the particular additive intertwiner is semilinear, so Hermitian and subfield-enhanced automorphisms are not excluded accidentally. The former open sufficient direction has been replaced by a justified theorem.
+
+5. Supplement access: addressed. Appendix G, p.36, supplies a versioned DOI and the replay command, and distinguishes the released computational supplement from the present theoretical additions. I did not run the replay.
+
+** Added determinant interpretation and scope
+The new Hodge-association paragraph (p.15) is internally correct. With tensor rows ordered into the two w-components, Laplace expansion along the first m rows produces exactly epsilon(S) Delta_S Delta_S-complement times the indicated x/y monomial. Thus the coefficient vector really is alpha(C), over every field, with the displayed convention. This is an algebraic identification; it does not import a Hodge-theoretic hypothesis into the finite-field classification.
+
+The stronger unmarked result remains restricted to this regular pencil and to odd prime powers; the all-prime-power fixed-party theorem remains separately stated. The revised formalization discussion on p.37 correctly limits the Lean fragment to covariance/normalization facts and does not claim a formal proof of Loewy's converse or quantum equivalence.
+
+** Remaining nonblocking wording suggestion
+Appendix B.1, p.24, says reversing an oriented pair changes its sign. This is true for the signed association coordinate epsilon(S) Delta_S Delta_S-complement when m=3, whereas the bare commutative product of the two brackets does not change under exchanging its factors. The surrounding sentence should ideally say “signed products” explicitly. The squared multiset actually used in the proof is unambiguous and correct, so this wording issue does not affect the argument or block acceptance.
+
+** Final disposition
+The journal conditions in the original report are met at the manuscript level. I find no remaining blocking mathematical defect in the revised portions. Recommendation after re-review: accept, subject to ordinary editorial/reference checks. This recommendation retains the explicitly stated reliance on the imported rigidity and principal-minor theorems; it is not a claim to have independently audited their sources or the released computational artifacts.
