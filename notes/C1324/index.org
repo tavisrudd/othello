@@ -103,3 +103,13 @@ Author steer (2026-12-03): priority first. Put the codimension-four theorem
 into Paper A now with a complete proof, enough to stamp priority with a
 draft release; restructuring and a companion split may follow later. Step 3
 moves after the release. Novelty wording still waits for the audit addendum.
+
+General balancing lemma (agy / Gemini 4 Neon xhigh, 2026-12-03):
+=report--balancing-general.org= and =balancing-general/= (verifier,
+results, PARI replay; all five recorded hashes verify; the replay passes
+from the repository root: 9 cases, 69 multidegrees, 39 sign flips). Claims
+Theorem A for any subtorus of any product of complex tori in any
+multidegree, a lattice version (Theorem B), a potentials-free local lemma
+(Lemma C), and an l-adic version (Corollary D). Not yet independently
+reviewed; not in v0.4.0. Queued for the next Paper A release after an
+independent review and a check whether the statement is classical.

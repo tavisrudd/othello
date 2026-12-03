@@ -1,0 +1,1019 @@
+#+title: C1324 — The Balancing Lemma in Natural Generality (Proof, Audit of Sketch P2, and Exact Checks)
+#+date: 2026-12-03
+
+* Executive summary
+:PROPERTIES:
+:CUSTOM_ID: summary
+:END:
+
+*Verdict: proved in full generality, with no counterexample to the balancing statement itself.*
+The general balancing lemma proposed in =notes/C1324/report--canonical-proofs.org= (Section P2) holds
+verbatim — and in fact slightly more sharply — for any complex subtorus (in particular, any abelian
+subvariety) \(Y \subset A = \prod_{i=1}^r A_i\) of a finite product of complex tori (or complex
+abelian varieties) and any K\"unneth multidegree \(d = (d_1,\dots,d_r)\) with \([Y]_d \ne 0\).  More
+abstractly, it is a theorem about any saturated sublattice \(L \subset \bigoplus_{i=1}^r M_i\) of a
+direct sum of finite-rank free abelian groups (Theorem [[#thm-lattice-balancing]]), and its local core
+is a potentials-free proof of valuated Rado with capacities (Lemma [[#lem-local-rado]]).  An
+\(\ell\)-adic version holds over any field \(K\) for primes \(\ell \ne \operatorname{char}(K)\)
+(Corollary [[#cor-ladic]]).
+
+Two sharper facts emerge from the complete proof:
+1. *Integral diagonal isogenies suffice.*  The torus action of \((\mathbf{Q}^\times)^r\) factors
+   through \((\mathbf{Q}^\times)^r / \mathbf{Q}^\times\), and balancing requires only positive
+   rational weights; clearing denominators shows that the balanced subvariety is simply the image
+   \(Y' = \mu_n(Y)\) under an integral diagonal isogeny \(\mu_n = ([n_1],\dots,[n_r])\colon A\to A\)
+   with \(n_i \in \mathbf{Z}_{>0}\), \(\gcd(n_1,\dots,n_r)=1\), and every prime factor of
+   \(\prod_i n_i\) dividing \(C = \operatorname{cont}([Y]_d)\).  Moreover \([Y']_d = \frac{1}{C}[Y]_d\)
+   lies on the exact positive ray \(\mathbf{Q}_{>0}[Y]_d\), and whenever at least one \(d_i\) is
+   odd, negating \(n_i\) on such a factor yields an abelian subvariety \(Y'' = \mu_{n'}(Y)\) with
+   \([Y'']_d = -\frac{1}{C}[Y]_d\).
+2. *Canonical local balancing polyhedron.*  At each prime \(p\), the set of balancing exponent
+   vectors \(w \in \mathbf{Z}^r\) is the set of integer points of a canonical polyhedron
+   \(P_p(Y,d)\) independent of the choice of minimizing basis \(B\), and every minimizing basis
+   becomes a \(\mathbf{Z}_p\)-basis of \(\sum_i p^{w_i} N_{i,p}\) for every
+   \(w \in P_p(Y,d)\cap \mathbf{Z}^r\).
+
+*What fails or cannot be dropped:*
+- The nonvanishing hypothesis \([Y]_d \ne 0\) cannot be dropped.
+- Paper A's secondary conclusion ("both generators of \(\mathbf{Q}\alpha(v)\cap H\) are classes of
+  algebraic cycles on \(A\)") *does not* transfer automatically to arbitrary higher-dimensional
+  abelian variety factors without assuming that the \(d\)-block K\"unneth projector preserves
+  integral algebraic cycles (automatic for elliptic curves and principally polarized abelian
+  surfaces, or when \(d_i \in \{0, 2g_i\}\) on factors of dimension \(\ge 2\), but not automatic for
+  general abelian varieties of dimension \(\ge 2\)).
+- When all \(d_i\) are even, the negative primitive generator \(-\frac{1}{C}[Y]_d\) need not be the
+  projection of any effective complex subtorus (e.g. \(Y = A_1\times\{0\}\), \(d=(2g_1,0,\dots,0)\)).
+- Two distinct nonzero multidegrees \(d \ne d'\) cannot in general be balanced simultaneously
+  (explicitly verified on a \(2\)-isogeny \(Y\subset E_1\times E_2\) where \(P_2(Y,(2,0))\) and
+  \(P_2(Y,(0,2))\) are disjoint).
+
+*Exact computational checks:* All statements (including CM factors with non-rational endomorphisms
+and unequal conductors, a mixed product \(S\times E_1\times E_2\), a product of three simple CM
+abelian surfaces with CM by \(\mathbf{Q}(\zeta_5)\), Paper A's =ex:trivalent=, direct negative-cycle
+descents of lengths \(s=3,4\) exercising every permutation of \(S_3\) and \(S_4\), and a
+deterministic sweep of 60 lattice configurations / 452 multidegrees) are verified in exact
+arbitrary-precision arithmetic in =notes/C1324/balancing-general/verify_balancing.py= and
+independently replayed in PARI/GP (=replay_check.gp=, 9 featured cases / 69 multidegree instances /
+39 odd-slot sign flips, 0 failures).
+
+* 1. Precise statements and hypothesis audit
+:PROPERTIES:
+:CUSTOM_ID: sec-statements
+:END:
+
+** 1.1 Conventions and K\"unneth notation
+:PROPERTIES:
+:CUSTOM_ID: subsec-conventions
+:END:
+
+Let \(A = \prod_{i=1}^r A_i\) be a finite product of complex tori (\(r \ge 1\)), where
+\(A_i = V_i / M_i\) has complex dimension \(g_i = \dim_{\mathbf{C}} V_i \ge 0\) and
+\(M_i = H_1(A_i, \mathbf{Z})\) is a free abelian group of rank \(2g_i\).  Put
+\(V = \bigoplus_{i=1}^r V_i\), \(M = H_1(A, \mathbf{Z}) = \bigoplus_{i=1}^r M_i\), and
+\(g = \sum_{i=1}^r g_i = \dim_{\mathbf{C}} A\).
+
+The Pontryagin product (induced by addition \(A\times A \to A\)) gives a canonical ring isomorphism
+\[
+  H_*(A, \mathbf{Z}) \;\cong\; \bigwedge\nolimits^* H_1(A, \mathbf{Z}) = \bigwedge\nolimits^* M,
+\]
+and the K\"unneth decomposition in homology degree \(m\) is
+\[
+  H_m(A, \mathbf{Z})
+  \;=\; \bigwedge\nolimits^m \left(\bigoplus_{i=1}^r M_i\right)
+  \;=\; \bigoplus_{\substack{d_1+\dots+d_r = m \\ 0 \le d_i \le 2g_i}}
+        \bigotimes_{i=1}^r \bigwedge\nolimits^{d_i} M_i
+  \;=\; \bigoplus_{\substack{d_1+\dots+d_r = m \\ 0 \le d_i \le 2g_i}}
+        \bigotimes_{i=1}^r H_{d_i}(A_i, \mathbf{Z}).
+\]
+For a complex subtorus \(Y \subset A\) of complex dimension \(k\), let \(W = T_0 Y \subset V\) be
+its tangent space at \(0\), so \(Y = W / \Lambda_Y\) with \(\Lambda_Y = W \cap M = H_1(Y, \mathbf{Z})\).
+Because \(A/Y\) is a complex torus, the sequence
+\(0 \to H_1(Y,\mathbf{Z}) \to H_1(A,\mathbf{Z}) \to H_1(A/Y,\mathbf{Z}) \to 0\)
+is exact with torsion-free quotient, so \(\Lambda_Y\) is a saturated sublattice of \(M\) of rank
+\(2k\).  Giving \(W\) its canonical complex orientation and choosing a positively oriented
+\(\mathbf{Z}\)-basis \(u_1,\dots,u_{2k}\) of \(\Lambda_Y\), the homology fundamental class of \(Y\)
+is the primitive Pl\"ucker vector
+\[
+  [Y] \;=\; u_1 \wedge \dots \wedge u_{2k} \;\in\; \bigwedge\nolimits^{2k} M = H_{2k}(A,\mathbf{Z}),
+\]
+which generates \(\bigwedge^{2k} \Lambda_Y = (\bigwedge^{2k}(\Lambda_Y\otimes\mathbf{Q})) \cap \bigwedge^{2k} M\)
+with its sign fixed by the complex orientation of \(Y\).
+
+For a multidegree \(d = (d_1,\dots,d_r) \in \mathbf{Z}_{\ge 0}^r\) with \(\sum_{i=1}^r d_i = 2k\),
+write \([Y]_d \in \bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z})\) for the multidegree-\(d\) K\"unneth
+component of \([Y]\).  When \([Y]_d \ne 0\), its *content* is the unique positive integer
+\(C = \operatorname{cont}([Y]_d) \in \mathbf{Z}_{>0}\) such that \(\frac{1}{C}[Y]_d\) is a
+primitive vector of the free abelian group \(\bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z})\).
+
+For \(n = (n_1,\dots,n_r) \in (\mathbf{Z}\setminus\{0\})^r\), let
+\(\mu_n = ([n_1],\dots,[n_r])\colon A\to A\) denote the diagonal isogeny acting as multiplication by
+\(n_i\) on \(A_i\).  More generally, for \(\lambda = (b_1/a_1,\dots,b_r/a_r) \in (\mathbf{Q}^\times)^r\)
+with \(a_i,b_i \in \mathbf{Z}\setminus\{0\}\), define the diagonal quasi-isogeny translate
+\[
+  Y_\lambda \;:=\; \bigl(\mu_a^{-1}(\mu_b(Y))\bigr)^\circ \;=\; \exp\bigl(D_\lambda(W)\bigr) \;\subset\; A,
+\]
+where \(D_\lambda = \bigoplus_{i=1}^r \lambda_i \operatorname{id}_{V_i}\).  Note that
+\(Y_{c\lambda} = Y_\lambda\) for every \(c \in \mathbf{Q}^\times\) (since \(D_{c\lambda}(W) = c D_\lambda(W) = D_\lambda(W)\)),
+and clearing denominators with \(N = \operatorname{lcm}(a_1,\dots,a_r) > 0\) and
+\(n_i = N \lambda_i \in \mathbf{Z}\setminus\{0\}\) gives \(Y_\lambda = \mu_n(Y)\)
+(Lemma [[#lem-torus-isogeny]] below).
+
+** 1.2 Theorem A (General Balancing Lemma for complex tori and abelian varieties)
+:PROPERTIES:
+:CUSTOM_ID: thm-general-balancing
+:END:
+
+#+begin_quote
+*Theorem A (General Balancing Lemma).*
+Let \(A = \prod_{i=1}^r A_i\) be a finite product of complex tori (respectively, complex abelian
+varieties), with \(\dim_{\mathbf{C}} A_i = g_i\) and \(g = \sum_{i=1}^r g_i\).  Let \(Y \subset A\)
+be a complex subtorus (respectively, an abelian subvariety) of dimension \(k \ge 0\), let
+\(d = (d_1,\dots,d_r) \in \mathbf{Z}_{\ge 0}^r\) satisfy \(\sum_{i=1}^r d_i = 2k\), and assume that
+the K\"unneth component \([Y]_d \in \bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z})\) is nonzero.  Let
+\(C = \operatorname{cont}([Y]_d) \in \mathbf{Z}_{>0}\).
+
+Then there exist positive integers \(n_1,\dots,n_r \in \mathbf{Z}_{>0}\), with
+\(\gcd(n_1,\dots,n_r) = 1\) and every prime factor of \(\prod_{i=1}^r n_i\) dividing \(C\), such
+that the image complex subtorus (respectively, abelian subvariety) \(Y' := \mu_n(Y) \subset A\)
+under the diagonal isogeny \(\mu_n = ([n_1],\dots,[n_r])\colon A \to A\) satisfies
+\[
+  [Y']_d \;=\; \frac{1}{C}\,[Y]_d.
+\]
+In particular:
+1. \([Y']_d\) is the primitive generator of the positive rational ray
+   \(\mathbf{Q}_{>0}[Y]_d \cap \bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z})\).
+2. Under Poincar\'e duality \(H_{2k}(A,\mathbf{Z}) \xrightarrow{\sim} H^{2(g-k)}(A,\mathbf{Z})\),
+   the cohomology K\"unneth component of \([Y']\) in
+   \(\bigotimes_{i=1}^r H^{2g_i - d_i}(A_i,\mathbf{Z})\) is primitive in that K\"unneth summand,
+   and therefore primitive in the saturated sublattice of integral Hodge classes of that block.
+3. If at least one \(d_i\) is odd, replacing \(n_i\) by \(-n_i\) on such a factor produces an image
+   complex subtorus (respectively, abelian subvariety) \(Y'' = \mu_{n'}(Y)\) with
+   \([Y'']_d = -\frac{1}{C}[Y]_d\).
+4. If \(A = \prod_{i=1}^r A_i\) and \(Y \subset A\) are abelian varieties defined over a subfield
+   \(K \subset \mathbf{C}\), then \(Y' = \mu_n(Y)\) (and \(Y''\) in (3)) is also defined over \(K\).
+#+end_quote
+
+** 1.3 Theorem B (Pure Lattice Balancing) and Lemma C (Local Valuated Rado)
+:PROPERTIES:
+:CUSTOM_ID: thm-lattice-balancing
+:END:
+
+Theorem A is the geometric realization of a purely integral linear-algebraic theorem requiring no
+complex structure, no evenness of ranks, and no polarization:
+
+#+begin_quote
+*Theorem B (Pure Lattice Balancing).*
+Let \(M_1,\dots,M_r\) be finitely generated free abelian groups, set \(M = \bigoplus_{i=1}^r M_i\),
+and let \(L \subset M\) be a saturated sublattice of rank \(m \ge 0\).  Fix an orientation on
+\(L \otimes \mathbf{R}\) and let \(v_L \in \bigwedge^m M\) be the positively oriented generator of
+\(\bigwedge^m L\).  Let \(d = (d_1,\dots,d_r) \in \mathbf{Z}_{\ge 0}^r\) satisfy
+\(\sum_{i=1}^r d_i = m\), and suppose that the component \((v_L)_d \in \bigotimes_{i=1}^r \bigwedge^{d_i} M_i\)
+is nonzero, with content \(C = \operatorname{cont}((v_L)_d) \in \mathbf{Z}_{>0}\).
+
+Then there exist positive integers \(n_1,\dots,n_r \in \mathbf{Z}_{>0}\) with
+\(\gcd(n_1,\dots,n_r) = 1\) and every prime factor of \(\prod_{i=1}^r n_i\) dividing \(C\) such
+that, for \(D_n = \bigoplus_{i=1}^r n_i \operatorname{id}_{M_i\otimes\mathbf{Q}}\) and the
+saturated sublattice \(L_n := D_n(L\otimes\mathbf{Q}) \cap M\) (endowed with the orientation
+transported from \(L\otimes\mathbf{R}\) via \(D_n\)),
+\[
+  (v_{L_n})_d \;=\; \frac{1}{C}\,(v_L)_d.
+\]
+#+end_quote
+
+Both Theorem A and Theorem B rest locally at each prime \(p\) on:
+
+#+begin_quote
+*Lemma C (Local balancing / valuated Rado with capacities).*
+:PROPERTIES:
+:CUSTOM_ID: lem-local-rado
+:END:
+Let \(p\) be a prime, let \(r \ge 1\), let \(d_1,\dots,d_r \in \mathbf{Z}_{\ge 0}\) with
+\(m := \sum_{i=1}^r d_i\), and let \(V\) be a \(\mathbf{Q}_p\)-vector space of dimension \(m\).
+Let \(N_1,\dots,N_r \subset V\) be finitely generated \(\mathbf{Z}_p\)-submodules.  Suppose there
+exists a tuple \(B = (B_1,\dots,B_r)\) of subsets \(B_i \subset N_i\) of cardinality
+\(|B_i| = d_i\) whose disjoint union \(\bigsqcup_{i=1}^r B_i\) is a \(\mathbf{Q}_p\)-basis of \(V\)
+(in particular the \(B_i\) are pairwise disjoint).  Fix a nonzero volume form
+\(\det\colon \bigwedge^m V \xrightarrow{\sim} \mathbf{Q}_p\).  Then:
+1. The valuation \(v_p(\det(B))\) attains a finite minimum \(m_d \in \mathbf{Z}\) over all such
+   valid basis tuples \(B = (B_1,\dots,B_r)\).
+2. For any minimizing tuple \(B = (B_1,\dots,B_r)\) (i.e., \(v_p(\det(B)) = m_d\)), there exist
+   integers \(w_1,\dots,w_r \in \mathbf{Z}\) — which may be chosen in \(\mathbf{Z}_{\ge 0}\) with
+   \(\min_i w_i = 0\) — such that
+   \[
+     \sum_{i=1}^r p^{w_i} N_i \;=\; \bigoplus_{i=1}^r p^{w_i} \mathbf{Z}_p B_i.
+   \]
+3. For any \(w = (w_1,\dots,w_r) \in \mathbf{Z}^r\), there exists a valid tuple
+   \(B' = (B'_1,\dots,B'_r)\) with \(\sum_{i=1}^r p^{w_i} N_i = \bigoplus_{i=1}^r p^{w_i} \mathbf{Z}_p B'_i\)
+   if and only if \(w\) satisfies the difference inequalities \(w_i - w_j \le c_B(j \to i)\) of
+   Section [[#sec-proof-local]] for one (equivalently every) minimizing tuple \(B\); in that case
+   every minimizing tuple \(B\) satisfies \(\sum_{i=1}^r p^{w_i} N_i = \bigoplus_{i=1}^r p^{w_i} \mathbf{Z}_p B_i\).
+#+end_quote
+
+** 1.4 Corollary D (\(\ell\)-adic balancing over arbitrary fields)
+:PROPERTIES:
+:CUSTOM_ID: cor-ladic
+:END:
+
+#+begin_quote
+*Corollary D (\(\ell\)-adic balancing over arbitrary fields).*
+Let \(K\) be any field, let \(A = \prod_{i=1}^r A_i\) be a product of abelian varieties over \(K\),
+let \(Y \subset A\) be a \(k\)-dimensional abelian subvariety over \(K\), and let
+\(d = (d_1,\dots,d_r) \in \mathbf{Z}_{\ge 0}^r\) satisfy \(\sum_{i=1}^r d_i = 2k\).  Let \(\Sigma\)
+be a finite set of primes not containing \(\operatorname{char}(K)\), and assume that the
+multidegree-\(d\) K\"unneth component \([Y]_{\ell, d} \in \bigotimes_{i=1}^r \bigwedge^{d_i} T_\ell(A_i)\)
+of the \(\ell\)-adic homology fundamental class of \(Y_{\bar K}\) is nonzero for every
+\(\ell \in \Sigma\).  Then there exist positive integers \(n_1,\dots,n_r \in \mathbf{Z}_{>0}\),
+supported solely on primes in \(\Sigma\) with \(\gcd(n_1,\dots,n_r)=1\), such that for the separable
+\(K\)-isogeny \(\mu_n = ([n_1],\dots,[n_r])\colon A \to A\) and the \(K\)-abelian subvariety
+\(Y' := \mu_n(Y) \subset A\), the component \([Y']_{\ell, d}\) is primitive in
+\(\bigotimes_{i=1}^r \bigwedge^{d_i} T_\ell(A_i)\) and lies in \(\mathbf{Q}_{>0}[Y]_{\ell, d}\)
+for every \(\ell \in \Sigma\) (and for every prime \(q \notin \Sigma \cup \{\operatorname{char}(K)\}\)
+where \([Y]_{q, d}\) was already primitive).
+#+end_quote
+
+** 1.5 Exact accounting of hypotheses: what drops and what cannot
+:PROPERTIES:
+:CUSTOM_ID: subsec-hypotheses
+:END:
+
+Paper A's =lem:balancing= (=sections/03-balancing.tex=, lines 11–20) assumes:
+(H1) \(A = \prod_{i=1}^{2k} E_i\) is a product of elliptic curves (\(g_i = 1\));
+(H2) the factors \(E_i\) are mutually isogenous;
+(H3) the \(E_i\) have no complex multiplication;
+(H4) a common marking \(\varphi_i\colon E \to E_i\) is fixed and \(Y\) is given by a \(2k\times k\)
+     rational multiplicity matrix \(v\);
+(H5) the K\"unneth multidegree is the multilinear block \(d = (1,\dots,1)\);
+(H6) \(\alpha(v) \ne 0\) (equivalently \([Y]_d \ne 0\)).
+
+The table records the exact status of every hypothesis and conclusion:
+
+| Hypothesis / feature | Status in General Balancing | Exact reason |
+|---+---+---|
+| (H1) Elliptic curves (\(g_i=1\)) | *Dropped* for primitivity of \([Y']_d\); *partially needed* for the algebraicity corollary | Primitivity holds for any complex tori / abelian varieties (and any free \(\mathbf{Z}\)-modules \(M_i\)). To conclude that \([Y']_d\) itself is an algebraic cycle class on \(A\), one additionally needs the \(d\)-block K\"unneth projector to preserve integral algebraic cycles (holds for curves, principally polarized abelian surfaces, or when \(d_i \in \{0, 2g_i\}\) on factors with \(g_i \ge 2\), but not in general for \(g_i \ge 2\)). |
+| (H2) Mutually isogenous factors | *Dropped* | Only the saturated sublattice \(H_1(Y,\mathbf{Z}) \subset \bigoplus_i H_1(A_i,\mathbf{Z})\) enters; factors may lie in arbitrary isogeny classes. |
+| (H3) No complex multiplication | *Dropped* | Integer diagonal isogenies \([n_i] \in \operatorname{End}(A_i)\) exist for every abelian variety / complex torus (CM or non-CM) and act as scalars \(n_i^{d_i}\) on \(H_{d_i}(A_i,\mathbf{Z})\). CM homomorphisms may be used to construct \(Y\) and are never needed in \(\mu_n\). |
+| (H4) Common marking & multiplicity matrix \(v\) | *Dropped* | Intrinsic to \(Y \subset \prod_i A_i\); row scaling of \(v\) is replaced by \(\mu_n(Y)\). |
+| (H5) Multidegree \(d=(1,\dots,1)\) | *Dropped* | Works for any \(d \in \mathbf{Z}_{\ge 0}^r\) with \(\sum d_i = 2k\), including \(d_i = 0\) and \(d_i \ge 2\). Only the sign-flip conclusion (3) (realizing \(-[Y']_d\) as an effective subvariety \(\mu_{n'}(Y)\)) requires some \(d_i\) to be odd. |
+| (H6) \([Y]_d \ne 0\) | *Cannot be dropped* | If \([Y]_d = 0\), then \([\mu_n(Y)]_d = 0\) for all \(n\), never primitive. |
+| Finite generation of \(N_i\) (local lemma) | *Cannot be dropped* | If \(N_i \subset V\) is not finitely generated over \(\mathbf{Z}_p\) (e.g. \(N_i = \mathbf{Q}_p e_1\)), \(v_p(\det B)\) and \(c(j\to i)\) are unbounded below. |
+| Discrete valuation (integrality of \(v_p\)) | *Cannot be dropped* for integral \(w\) | Over a ramified valuation (e.g. \(v_p(p_{14})=v_p(p_{23})=1/2\) with \(v_p(p_{12})=0, v_p(p_{34})=1\)), balancing requires half-integral \(w_1 - w_2 = 1/2 \notin \mathbf{Z}\). |
+| Simultaneous balancing of \(d \ne d'\) | *False in general* | For the graph \(Y\) of a \(2\)-isogeny \(E_1\to E_2\), \(P_2(Y,(2,0))=\{w_1-w_2\le 0\}\) and \(P_2(Y,(0,2))=\{w_1-w_2\ge 1\}\) are disjoint. |
+
+* 2. Complete referee-level proof and audit of Sketch P2
+:PROPERTIES:
+:CUSTOM_ID: sec-proof
+:END:
+
+** 2.1 Audit of Sketch P2 (=notes/C1324/report--canonical-proofs.org=, lines 135–212)
+:PROPERTIES:
+:CUSTOM_ID: subsec-audit-p2
+:END:
+
+The mathematical architecture of Sketch P2 is sound: the local lemma, the potentials-free uniqueness
+idea, and the intrinsic Pl\"ucker interpretation all go through.  However, the sketch contains seven
+specific inaccuracies or missing links that must be repaired before refereeing:
+
+1. *Incorrect eigenvector claim (line 167).*  P2 states that "the K\"unneth component of multidegree
+   \(d\) is an eigenvector of weight \(\lambda^d\)."  That is true of the *unnormalized* pushforward
+   \((\mu_n)_*[Y]_d\) (or the action of \(D_\lambda\) on \(\bigwedge^{2k} H_1(A,\mathbf{Q})\)), not
+   of the normalized fundamental class \([Y_\lambda]_d\).  The actual law is
+   \([\mu_n(Y)]_d = \frac{\prod_i n_i^{d_i}}{\deg(\mu_n|_Y)} [Y]_d\) (Proposition [[#prop-scaling]]).
+   The denominator \(\deg(\mu_n|_Y) = [H^1(Y,\mathbf{Z}) : \sum_i n_i N_i]\) is essential: without
+   it, multiplying by integers could never cancel prime factors of \(\operatorname{cont}([Y]_d)\).
+2. *Unnecessary quasi-isogeny definition and non-CM Grassmannian chart (lines 165–169).*  P2 writes
+   \(Y_\lambda = (\mu_a^{-1} \mu_b Y)^0\) for \(\lambda \in (\mathbf{Q}^\times)^r\).  In fact the
+   action factors through \((\mathbf{Q}^\times)^r / \mathbf{Q}^\times\), so clearing denominators
+   replaces \((\mu_a^{-1}\mu_b Y)^\circ\) by the ordinary image \(\mu_n(Y)\) of an integral
+   diagonal isogeny with \(n_i \in \mathbf{Z}_{>0}\), \(\gcd(n_1,\dots,n_r)=1\)
+   (Lemma [[#lem-torus-isogeny]]).  Also, the identification
+   \(\{\text{abelian subvarieties isogenous to } E^k\} = \operatorname{Gr}(k, \operatorname{Hom}(E,A)\otimes\mathbf{Q})\)
+   (line 169) is over \(\mathbf{Q}\) only when \(\operatorname{End}^0(E)=\mathbf{Q}\) (non-CM); with
+   CM it is a Grassmannian over the imaginary quadratic field \(\operatorname{End}^0(E)\).
+3. *Missing orientation, Pontryagin product, and Poincar\'e duality degree shift (lines 159–163, 170–172).*
+   P2 omits (a) that \(H_{2k}(A,\mathbf{Z}) = \bigwedge^{2k} H_1(A,\mathbf{Z})\) is the Pontryagin
+   product isomorphism, (b) that the complex orientation fixes the sign of \([Y]\) and ensures
+   \([Y']_d \in \mathbf{Q}_{>0}[Y]_d\), (c) that Poincar\'e duality maps homology multidegree
+   \((d_1,\dots,d_r)\) to cohomology multidegree \((2g_1-d_1,\dots,2g_r-d_r)\) (equal to \(d\) in
+   Paper A only because \(g_i = d_i = 1\)), and (d) that for non-algebraic complex tori \(Y\) is a
+   complex subtorus (not an abelian subvariety) and Paper A's "in particular ... is algebraic"
+   sentence needs integral algebraic K\"unneth projectors.
+4. *Missing geometric-to-local bridge and global assembly (lines 170–176).*  P2 never defines the
+   lattices \(N_i\) from \(Y \subset \prod_i A_i\).  They live in *cohomology*
+   \(H^1(Y,\mathbf{Q})\) (dual to \(H_1(Y,\mathbf{Z}) \hookrightarrow \bigoplus M_i\)):
+   \(N_i := \operatorname{im}(H^1(A_i,\mathbf{Z}) \to H^1(Y,\mathbf{Z}))\).  The sketch omits the
+   proof that \((\mu_n|_Y)^* H^1(\mu_n(Y),\mathbf{Z}) = \sum_i n_i N_i\) (which depends on
+   saturation of \(H_1(\mu_n(Y),\mathbf{Z}) \subset H_1(A,\mathbf{Z})\)), the equivalence between
+   \([Y]_d \ne 0\) and existence of a basis \(B = \bigsqcup B_i\), the local primitivity criterion,
+   and the global assembly over \(\Sigma = \{p \mid \operatorname{cont}([Y]_d)\}\) (showing primes
+   \(q \notin \Sigma\) stay primitive).
+5. *Unjustified existence of minima and \(d_i = 0\) / non-edge cases in Lemma C (lines 173–178).*
+   "\(\mathbf{Z}_p\)-lattices in subspaces" must be stated as finitely generated
+   \(\mathbf{Z}_p\)-submodules of \(V\), and one must prove that \(v_p(\det B)\) is bounded below
+   and attains its minimum \(m_d\), and that \(c(j \to i)\) is attained on finite generating sets
+   (with no edge \(j\to i\) when \(d_i = 0\) or \(\alpha_b(N_j) = 0\)).  The existence and simplicity
+   of a minimum-mean minimal-length cycle \(\tau\) also require proof.
+6. *Gaps in the block replacement and potentials-free uniqueness step (lines 178–186).*
+   - P2 must verify that the selected \(b_i \in B_i\) (\(i\in S\)) are distinct (because \(\tau\) is a
+     simple cycle so \(\tau\colon S\to S\) is bijective and the \(B_i\) are pairwise disjoint),
+     justify \(\det(B') = \det(A)\det(B)\) via the block-triangular transition matrix, and note that
+     \(\det(A)\ne 0\) automatically implies linear independence of \(B'\).
+   - The cases \(s = 1\) (where \(|\operatorname{Sym}(S)| = 1\)) and \(s \ge 2\) (which forces
+     \(i = \sigma(j) \ne j\) and shows that \(C\) omits \(\tau(j)\), hence \(|V(C)| \le s-1\)) are
+     not separated.
+   - Line 184 writes "\(\sigma \cup \tau\)"; this must be the *multiset union*
+     \(E(\sigma) \sqcup E(\tau)\) because \(\sigma\) and \(\tau\) can share edges for \(s \ge 4\)
+     (ordinary set union would destroy the edge-count identity \(\ell(C)+\ell(W)=2s\) and the cost
+     identity \(\operatorname{cost}(C)+\operatorname{cost}(W)=2s\mu\)).  The lower bound
+     \(\operatorname{cost}(W) \ge \ell(W)\mu\) requires the elementary closed-walk cycle
+     decomposition (Lemma [[#lem-walk-decomp]]).
+7. *Precision of the tropical remark (lines 190–194).*  The function
+   \(g(w) = \min_J(v_p(p_J) + \langle \operatorname{wt} J, w\rangle) - \langle d, w\rangle\) is
+   bounded above by \(m_d = \min_{\operatorname{wt} J = d} v_p(p_J)\); balancing says specifically
+   that \(\max_w g(w) = m_d\) (attained at an integral \(w \in \mathbf{Z}^r\)).  An arbitrary
+   non-Pl\"ucker vector can have \(\max_w g(w) < m_d\) (e.g. \(v_p(p_{(2,0)}) = v_p(p_{(0,2)}) = 0\),
+   \(v_p(p_{(1,1)}) = 1\) gives \(\max_w g(w) = 0 < 1\)), so the Pl\"ucker / valuated-matroid
+   structure (M-convexity of \(d \mapsto m_d\)) is essential.
+
+All seven points are repaired completely in Sections [[#sec-proof-local]]–[[#sec-proof-global]] below.
+
+** 2.2 Proof of Lemma C (Local balancing / valuated Rado with capacities)
+:PROPERTIES:
+:CUSTOM_ID: sec-proof-local
+:END:
+
+We first record the elementary graph-theoretic lemma that replaces potentials and tight edges.
+
+#+begin_quote
+*Lemma (Closed-walk decomposition).*
+:PROPERTIES:
+:CUSTOM_ID: lem-walk-decomp
+:END:
+In any finite directed graph \(G\) (loops allowed), every closed directed walk \(W\) of length
+\(\ell \ge 1\) decomposes as a multiset of edge-disjoint simple directed cycles \(C_1,\dots,C_t\)
+with \(\sum_{a=1}^t \ell(C_a) = \ell\).
+#+end_quote
+
+/Proof./  Induction on \(\ell\).  If the \(\ell\) vertices visited by \(W = (v_0 \to v_1 \to \dots \to v_\ell = v_0)\)
+are pairwise distinct (ignoring \(v_\ell = v_0\)), then \(W\) is already a simple directed cycle
+(a loop when \(\ell = 1\)).  Otherwise choose indices \(0 \le a < b < \ell\) with \(v_a = v_b\) and
+\(b - a\) minimal.  By minimality of \(b - a\), the subwalk \(C_1 = (v_a \to \dots \to v_b)\) has no
+repeated internal vertex, so it is a simple directed cycle of length \(1 \le b - a \le \ell - 1\).
+Deleting \(C_1\) from \(W\) leaves a closed directed walk \(W'\) of length
+\(1 \le \ell - (b - a) < \ell\), to which the induction hypothesis applies. \(\square\)
+
+/Proof of Lemma C./
+If \(m = 0\), then \(V = 0\), \(d_i = 0\) and \(N_i = 0\) for all \(i\), \(B_i = \varnothing\), and
+every \(w \in \mathbf{Z}^r\) satisfies \(\sum_i p^{w_i} N_i = 0 = \bigoplus_i p^{w_i}\mathbf{Z}_p B_i\)
+(with \(c_B(j\to i) = +\infty\) for all \(i,j\)).  Assume now \(m \ge 1\).
+
+*Part (1): existence of a minimizing tuple.*
+Each \(N_i\) is a finitely generated \(\mathbf{Z}_p\)-submodule of \(V\), so
+\(L := \sum_{i=1}^r N_i\) is a finitely generated \(\mathbf{Z}_p\)-submodule of \(V\).  Since some
+tuple \(B = (B_1,\dots,B_r)\) with \(B_i \subset N_i\) forms a \(\mathbf{Q}_p\)-basis of \(V\),
+\(L\) spans \(V\) over \(\mathbf{Q}_p\), so \(L\) is a full-rank \(\mathbf{Z}_p\)-lattice in \(V\).
+Choose a \(\mathbf{Z}_p\)-basis \(e_1,\dots,e_m\) of \(L\) and set
+\(a := v_p(\det(e_1,\dots,e_m)) \in \mathbf{Z}\).  Any valid basis tuple \(B\) consists of \(m\)
+elements of \(L\), whose transition matrix from \((e_1,\dots,e_m)\) has entries in \(\mathbf{Z}_p\)
+and nonzero determinant; hence \(v_p(\det(B)) \ge a\).  Since the set of valuations
+\(\{v_p(\det(B))\}\) is a nonempty subset of \(\mathbf{Z}_{\ge a}\), it attains a finite minimum
+\(m_d \in \mathbf{Z}\).  (Equivalently, fixing a finite generating set \(G_i\) of each \(N_i\),
+multilinearity of \(\det\) shows that the minimum is attained on the finite set of tuples with
+\(B_i \subset G_i\).)
+
+*Part (2): existence of balancing weights \(w\).*
+Fix a minimizing tuple \(B = (B_1,\dots,B_r)\) with \(v_p(\det(B)) = m_d\).  For every \(y \in V\),
+expand \(y\) uniquely in the basis \(\bigsqcup_{i=1}^r B_i\):
+\[
+  y \;=\; \sum_{i=1}^r \sum_{b \in B_i} \alpha_b(y)\, b, \qquad \alpha_b(y) \in \mathbf{Q}_p.
+\]
+For each pair \((j, i) \in \{1,\dots,r\}^2\), define
+\[
+  c_B(j \to i) \;:=\; \inf\bigl\{v_p(\alpha_b(y)) : y \in N_j,\ b \in B_i,\ \alpha_b(y) \ne 0\bigr\}
+  \;\in\; \mathbf{Z} \cup \{+\infty\},
+\]
+with the convention \(\inf \varnothing = +\infty\) (which occurs whenever \(d_i = 0\), or whenever
+\(\alpha_b(N_j) = 0\) for all \(b \in B_i\)).  If \(G_j\) is a finite \(\mathbf{Z}_p\)-generating
+set of \(N_j\), then \(\mathbf{Q}_p\)-linearity of \(\alpha_b\) and the ultrametric inequality give
+\(v_p(\alpha_b(\sum_{g\in G_j} r_g g)) \ge \min_{g\in G_j} v_p(\alpha_b(g))\) for all
+\(r_g \in \mathbf{Z}_p\); hence whenever \(c_B(j \to i) < +\infty\), it is a finite integer attained
+by some pair \((y, b) \in N_j \times B_i\) (in fact with \(y \in G_j\)).
+
+Form the weighted directed graph \(G\) on vertex set \(\{1,\dots,r\}\) having a directed edge
+\(j \to i\) of integer cost \(c_B(j \to i)\) whenever \(c_B(j \to i) < +\infty\).  Notice that for
+any \(w = (w_1,\dots,w_r) \in \mathbf{Z}^r\) and any \(y \in N_j\),
+\[
+  p^{w_j} y \;=\; \sum_{i=1}^r \sum_{b \in B_i} \bigl(p^{w_j - w_i} \alpha_b(y)\bigr)\,(p^{w_i} b)
+\]
+lies in \(\bigoplus_{i=1}^r p^{w_i} \mathbf{Z}_p B_i\) for all \(j\) and all \(y \in N_j\) if and
+only if \(w_j - w_i + v_p(\alpha_b(y)) \ge 0\) whenever \(\alpha_b(y) \ne 0\), which is equivalent
+to
+\[
+  w_i \;\le\; w_j + c_B(j \to i) \qquad \text{for every directed edge } j \to i \text{ of } G.
+\]
+Since \(B_i \subset N_i\) gives \(\bigoplus_i p^{w_i} \mathbf{Z}_p B_i \subseteq \sum_i p^{w_i} N_i\)
+automatically (the sum on the left being direct because \(\bigsqcup_i B_i\) is a basis), it suffices
+to prove that \(G\) contains no closed directed walk of negative total cost.  Indeed, once that is
+shown, adjoin a source vertex \(0\) with edges \(0 \to v\) of cost \(0\) for all
+\(v \in \{1,\dots,r\}\).  Because \(G\) has no negative cycle, every walk from \(0\) to \(v\) can be
+shortened to a simple path without increasing its cost, so the shortest-path distance
+\(w_v := \operatorname{dist}(0, v) \in \mathbf{Z}\) is well-defined and finite, and satisfies
+\(w_i \le w_j + c_B(j \to i)\) on every edge \(j \to i\) of \(G\).  Replacing \(w_v\) by
+\(w_v - \min_u w_u\) preserves all differences \(w_j - w_i\) and yields \(w_v \in \mathbf{Z}_{\ge 0}\)
+with \(\min_v w_v = 0\).
+
+*Claim: \(G\) has no closed directed walk of negative cost.*
+Suppose for contradiction that \(G\) admits a closed directed walk of negative cost.  By
+Lemma [[#lem-walk-decomp]], the mean cost of any closed directed walk of length \(\ell \ge 1\) is a
+weighted average of the mean costs of simple directed cycles.  Since \(G\) is finite, there are only
+finitely many simple directed cycles; therefore the minimum mean cost \(\mu < 0\) over all closed
+directed walks of positive length in \(G\) is attained by a simple directed cycle.  Among all simple
+directed cycles of mean cost \(\mu\), choose one, \(\tau\), with the fewest vertices; let
+\(S = V(\tau) \subseteq \{1,\dots,r\}\) and \(s = |S| \ge 1\).  Write \(\tau\colon S \to S\) for
+the cyclic permutation sending each vertex \(j \in S\) to its successor on \(\tau\).
+
+Because \(j \to \tau(j)\) is an edge of \(G\) for every \(j \in S\), we have
+\(c_B(j \to \tau(j)) < +\infty\) (and in particular \(d_{\tau(j)} > 0\)), so we may choose a vector
+\(y_j \in N_j\) and a basis element \(b_{\tau(j)} \in B_{\tau(j)}\) such that
+\[
+  v_p\bigl(\alpha_{b_{\tau(j)}}(y_j)\bigr) \;=\; c_B(j \to \tau(j)) \qquad (j \in S).
+\]
+Since \(\tau\colon S \to S\) is a bijection, as \(j\) ranges over \(S\) the index \(i = \tau(j)\)
+visits every element of \(S\) exactly once.  Because the sets \(B_i\) (\(i \in S\)) are pairwise
+disjoint subsets of \(B\), this selects \(s\) distinct elements \(\{b_i : i \in S\}\) of \(B\), one
+from each \(B_i\) (\(i \in S\)).  Order the \(m\)-tuple \(B\) with \((b_i)_{i\in S}\) first and the
+remaining \(m - s\) elements \(B \setminus \{b_i : i\in S\}\) last.  Form a new ordered \(m\)-tuple
+\(B'\) by replacing \(b_i\) with \(y_i \in N_i\) in slot \(i\) for each \(i \in S\), leaving all
+other entries unchanged.  Then \(B'\) still has \(d_k\) entries belonging to \(N_k\) for every
+\(k \in \{1,\dots,r\}\).
+
+Expressing the columns of \(B'\) in the basis \(B\), the \(s\) replaced columns \((y_j)_{j\in S}\)
+have \(b_i\)-coordinate \(A_{ij} := \alpha_{b_i}(y_j)\) for \(i \in S\), while the remaining
+\(m - s\) columns are standard basis vectors in the complementary coordinates.  The change-of-basis
+matrix from \(B\) to \(B'\) is therefore block lower-triangular of the form
+\(\bigl(\begin{smallmatrix} A & 0 \\ * & I_{m-s} \end{smallmatrix}\bigr)\), where
+\(A = (A_{ij})_{i,j\in S}\), so
+\[
+  \det(B') \;=\; \det(A)\,\det(B).
+\]
+Expand \(\det(A) = \sum_{\sigma \in \operatorname{Sym}(S)} \operatorname{sgn}(\sigma) \prod_{j\in S} A_{\sigma(j), j}\).
+For every \(i, j \in S\), since \(y_j \in N_j\) and \(b_i \in B_i\), either \(A_{ij} = 0\) or
+\(j \to i\) is an edge of \(G\) with \(v_p(A_{ij}) \ge c_B(j \to i)\).  For any permutation
+\(\sigma \in \operatorname{Sym}(S)\) with \(\prod_{j\in S} A_{\sigma(j), j} \ne 0\), every
+\(j \to \sigma(j)\) is an edge of \(G\), and \(\sigma\) decomposes into disjoint simple directed
+cycles \(C_1,\dots,C_t\) of lengths \(\ell_1,\dots,\ell_t\) with \(\sum_{a=1}^t \ell_a = s\).
+Since every cycle in \(G\) has mean cost at least \(\mu\),
+\[
+  v_p\!\left(\prod_{j\in S} A_{\sigma(j), j}\right)
+  \;=\; \sum_{j\in S} v_p(A_{\sigma(j), j})
+  \;\ge\; \sum_{j\in S} c_B(j \to \sigma(j))
+  \;=\; \sum_{a=1}^t \operatorname{cost}(C_a)
+  \;\ge\; \sum_{a=1}^t \ell_a \mu
+  \;=\; s\mu.
+\]
+For \(\sigma = \tau\), equality holds in every step, so the \(\tau\)-term has valuation exactly
+\(s\mu\).
+
+We claim that \(\sigma = \tau\) is the *unique* permutation in \(\operatorname{Sym}(S)\) whose
+term achieves valuation \(s\mu\).  Suppose \(\sigma \in \operatorname{Sym}(S)\) also achieves
+valuation \(s\mu\).  Then every inequality above is an equality; in particular
+\(\operatorname{cost}(C_a) = \ell_a \mu\) for every cycle \(C_a\) of \(\sigma\).  By the minimality
+of \(s\) among simple directed cycles of mean cost \(\mu\), every cycle \(C_a\) of \(\sigma\) has
+length \(\ell_a \ge s\).  Since \(\sum_{a=1}^t \ell_a = s\), we must have \(t = 1\) and
+\(\ell_1 = s\), so \(\sigma\) is a single \(s\)-cycle on \(S\) of total cost \(s\mu\).
+
+If \(s = 1\), then \(|\operatorname{Sym}(S)| = 1\) and \(\sigma = \tau\) immediately.  Assume now
+\(s \ge 2\) and suppose for contradiction that \(\sigma \ne \tau\).  Choose a vertex \(j \in S\)
+with \(i := \sigma(j) \ne \tau(j)\).  Since \(\sigma\) is an \(s\)-cycle with \(s \ge 2\), we
+also have \(i \ne j\).  List the vertices of \(S\) along \(\tau\) starting at \(j\):
+\[
+  j = v_0 \xrightarrow{\tau} v_1 \xrightarrow{\tau} v_2 \xrightarrow{\tau} \dots
+  \xrightarrow{\tau} v_{s-1} \xrightarrow{\tau} v_0 = j,
+\]
+where \(v_1 = \tau(j)\).  Since \(i \in S \setminus \{v_0, v_1\}\), we have \(i = v_m\) for some
+integer \(2 \le m \le s - 1\).  Form:
+- the simple directed cycle \(C\):
+  \(v_0 \xrightarrow{\sigma} v_m \xrightarrow{\tau} v_{m+1} \xrightarrow{\tau} \dots \xrightarrow{\tau} v_{s-1} \xrightarrow{\tau} v_0\),
+  which has length \(\ell(C) = 1 + (s - m) \le s - 1\) (it omits \(v_1 = \tau(j)\)); and
+- the closed directed walk \(W\) consisting of the \(\sigma\)-path from \(i = v_m\) to \(j = v_0\)
+  (all \(s - 1\) edges of \(\sigma\) other than \(j \to i\)) followed by the \(\tau\)-path
+  \(v_0 \xrightarrow{\tau} v_1 \xrightarrow{\tau} \dots \xrightarrow{\tau} v_m\) (the \(m\) edges
+  of \(\tau\) not in \(C\)), which has length \(\ell(W) = (s - 1) + m = 2s - \ell(C) \ge s + 1 \ge 1\).
+
+As multisets of directed edges of \(G\), we have the exact partition
+\(E(C) \sqcup E(W) = E(\sigma) \sqcup E(\tau)\) (handling shared edges of \(\sigma\) and \(\tau\)
+with multiplicity), so
+\[
+  \operatorname{cost}(C) + \operatorname{cost}(W)
+  \;=\; \operatorname{cost}(\sigma) + \operatorname{cost}(\tau)
+  \;=\; 2s\mu.
+\]
+On the other hand, \(C\) is a cycle and \(W\) decomposes into simple directed cycles by
+Lemma [[#lem-walk-decomp]], so \(\operatorname{cost}(C) \ge \ell(C)\mu\) and
+\(\operatorname{cost}(W) \ge \ell(W)\mu\).  Because \(\ell(C) + \ell(W) = 2s\), summing gives
+\[
+  2s\mu \;=\; \operatorname{cost}(C) + \operatorname{cost}(W)
+  \;\ge\; \bigl(\ell(C) + \ell(W)\bigr)\mu \;=\; 2s\mu.
+\]
+Hence equality holds in both inequalities; in particular \(\operatorname{cost}(C) = \ell(C)\mu\).
+Thus \(C\) is a simple directed cycle in \(G\) of mean cost \(\mu\) with \(\ell(C) \le s - 1 < s\)
+vertices, contradicting the choice of \(\tau\).
+
+Therefore \(\sigma = \tau\) is the unique term of \(\det(A)\) with valuation \(s\mu\), while every
+other term has valuation strictly greater than \(s\mu\).  By the strict ultrametric triangle
+inequality in \(\mathbf{Q}_p\),
+\[
+  v_p(\det(A)) \;=\; s\mu \;<\; 0.
+\]
+In particular \(\det(A) \ne 0\), so \(\det(B') = \det(A)\det(B) \ne 0\).  Hence the entries of
+\(B'\) are linearly independent over \(\mathbf{Q}_p\) (so \(B'\) has no repeated entries and forms a
+valid basis tuple drawn from \(N_1,\dots,N_r\) with \(d_k\) elements from each \(N_k\)), and
+\(v_p(\det(B')) = v_p(\det(B)) + s\mu < v_p(\det(B)) = m_d\), contradicting the minimality of
+\(B\).  This proves the claim and Part (2).
+
+*Part (3): canonical balancing polyhedron.*
+Suppose \(w \in \mathbf{Z}^r\) and \(B' = (B'_1,\dots,B'_r)\) is any valid tuple such that
+\(L' := \sum_{i=1}^r p^{w_i} N_i = \bigoplus_{i=1}^r p^{w_i}\mathbf{Z}_p B'_i\).  For any valid
+tuple \(B = (B_1,\dots,B_r)\), the \(m\) elements of \(\bigsqcup_i p^{w_i} B_i\) lie in \(L'\), so
+their determinant has valuation at least that of the \(\mathbf{Z}_p\)-basis \(\bigsqcup_i p^{w_i} B'_i\)
+of \(L'\):
+\[
+  v_p(\det(B)) + \sum_{i=1}^r d_i w_i \;\ge\; v_p(\det(B')) + \sum_{i=1}^r d_i w_i.
+\]
+Cancelling \(\sum_i d_i w_i\) shows \(v_p(\det(B')) \le v_p(\det(B))\) for all valid \(B\), so
+\(v_p(\det(B')) = m_d\) (every such \(B'\) is minimizing).  Conversely, if \(B\) is any minimizing
+tuple (\(v_p(\det(B)) = m_d\)), then \(\bigsqcup_i p^{w_i} B_i\) consists of \(m\) elements of the
+rank-\(m\) \(\mathbf{Z}_p\)-lattice \(L'\) whose determinant has the same valuation
+\(m_d + \sum_i d_i w_i\) as a \(\mathbf{Z}_p\)-basis of \(L'\), so \(\bigsqcup_i p^{w_i} B_i\) is
+itself a \(\mathbf{Z}_p\)-basis of \(L'\).  As established in Part (2),
+\(L' = \bigoplus_i p^{w_i}\mathbf{Z}_p B_i\) holds if and only if \(w_i - w_j \le c_B(j \to i)\) on
+every edge of \(G_B\). \(\square\)
+
+** 2.3 From geometry to lattices: the class scaling formula and local primitivity
+:PROPERTIES:
+:CUSTOM_ID: sec-proof-global
+:END:
+
+We first establish the equivalence between quasi-isogeny translates and diagonal isogeny images, and
+derive the exact scaling law for \([\mu_n(Y)]_d\).
+
+#+begin_quote
+*Lemma (Diagonal quasi-isogeny translates = diagonal isogeny images).*
+:PROPERTIES:
+:CUSTOM_ID: lem-torus-isogeny
+:END:
+Let \(A = \prod_{i=1}^r A_i = V/M\) be a product of complex tori, let \(Y = W/(W\cap M) \subset A\)
+be a complex subtorus, and let \(\lambda = (b_1/a_1,\dots,b_r/a_r) \in (\mathbf{Q}^\times)^r\) with
+\(a_i,b_i \in \mathbf{Z}\setminus\{0\}\).  Set \(N := \operatorname{lcm}(a_1,\dots,a_r) > 0\) and
+\(n_i := N \lambda_i \in \mathbf{Z}\setminus\{0\}\).  Then
+\[
+  \bigl(\mu_a^{-1}(\mu_b(Y))\bigr)^\circ \;=\; \mu_n(Y) \;=\; \exp\bigl(D_\lambda(W)\bigr),
+\]
+and \(H_1(\mu_n(Y),\mathbf{Z}) = D_n(H_1(Y,\mathbf{Q})) \cap M = D_\lambda(H_1(Y,\mathbf{Q})) \cap M\).
+If \(A\) is a product of abelian varieties and \(Y\) is an abelian subvariety, then \(\mu_n(Y)\) is
+an abelian subvariety of \(A\); if \(A\) and \(Y\) are defined over a subfield \(K \subset \mathbf{C}\),
+so is \(\mu_n(Y)\).
+#+end_quote
+
+/Proof./  The holomorphic endomorphism \(\mu_n\colon A \to A\) lifts to the \(\mathbf{C}\)-linear
+automorphism \(D_n = \bigoplus_{i=1}^r n_i \operatorname{id}_{V_i} = N D_\lambda\) of \(V\).  Because
+\(W\) is a \(\mathbf{C}\)-vector subspace of \(V\), \(D_n(W) = N D_\lambda(W) = D_\lambda(W)\) is a
+\(\mathbf{C}\)-subspace of dimension \(k = \dim_{\mathbf{C}} Y\).  Since \(W \cap M_{\mathbf{Q}}\)
+has \(\mathbf{Q}\)-dimension \(2k\) and \(D_\lambda\) preserves \(M_{\mathbf{Q}}\), the intersection
+\(D_\lambda(W) \cap M\) is a lattice of rank \(2k\) in \(D_\lambda(W)\), so
+\(Z := (D_\lambda(W) + M)/M \cong D_\lambda(W)/(D_\lambda(W)\cap M)\) is a compact connected complex
+Lie subgroup (complex subtorus) of \(A\) with \(H_1(Z,\mathbf{Z}) = D_\lambda(H_1(Y,\mathbf{Q})) \cap M\).
+By \(\exp \circ D_n = \mu_n \circ \exp\), we have \(\mu_n(Y) = \mu_n(\exp(W)) = \exp(D_n(W)) = Z\).
+Likewise, \(\mu_a^{-1}(\mu_b(Y)) = (D_a^{-1}(D_b(W)) + D_a^{-1}(M))/M = (D_\lambda(W) + D_a^{-1}(M))/M\)
+is a finite union of cosets of \(Z\) (since \([D_a^{-1}(M):M] < \infty\)), so its identity component
+is \(Z = \mu_n(Y)\).  When \(A\) and \(Y\) are abelian varieties (over \(K\)), each
+\([n_i]\colon A_i \to A_i\) is a morphism of abelian varieties (defined over \(K\)), so the
+scheme-theoretic image \(\mu_n(Y)\) is an abelian subvariety of \(A\) (defined over \(K\)). \(\square\)
+
+#+begin_quote
+*Proposition (Exact scaling law and local primitivity criterion).*
+:PROPERTIES:
+:CUSTOM_ID: prop-scaling
+:END:
+In the setting of Theorem A, let \(\iota_Y\colon Y \hookrightarrow A\) be the inclusion and put
+\[
+  N_i \;:=\; \operatorname{im}\bigl(H^1(A_i,\mathbf{Z}) \xrightarrow{\mathrm{pr}_i^*} H^1(A,\mathbf{Z})
+  \xrightarrow{\iota_Y^*} H^1(Y,\mathbf{Z})\bigr) \;\subset\; H^1(Y,\mathbf{Z}) \;\subset\; H^1(Y,\mathbf{Q}).
+\]
+Fix any \(n = (n_1,\dots,n_r) \in (\mathbf{Z}\setminus\{0\})^r\) and put \(Y' := \mu_n(Y)\).  Then:
+1. The restriction \(\mu_n|_Y\colon Y \to Y'\) is a holomorphic isogeny of positive degree
+   \[
+     \deg(\mu_n|_Y) \;=\; \left[H^1(Y,\mathbf{Z}) : \sum_{i=1}^r n_i N_i\right] \;>\; 0.
+   \]
+2. For every multidegree \(d = (d_1,\dots,d_r)\) with \(\sum_{i=1}^r d_i = 2k\),
+   \[
+     [Y']_d \;=\; \frac{\prod_{i=1}^r n_i^{d_i}}{\deg(\mu_n|_Y)}\,[Y]_d
+     \qquad \text{in } \bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z}).
+   \]
+3. For any multidegree \(d\) with \(\sum_{i=1}^r d_i = 2k\):
+   - \([Y]_d \ne 0\) if and only if there exist subsets \(B_i \subset N_i\) of size \(d_i\) whose
+     disjoint union \(\bigsqcup_{i=1}^r B_i\) is a \(\mathbf{Q}\)-basis of \(H^1(Y,\mathbf{Q})\).
+   - For a prime \(p\), setting \(N_{i,p} := N_i \otimes \mathbf{Z}_p \subset H^1(Y,\mathbf{Q}_p)\),
+     the class \([Y']_d\) is primitive at \(p\) in \(\bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z})\)
+     if and only if there exist subsets \(B_i \subset N_{i,p}\) of size \(d_i\) such that
+     \[
+       \sum_{i=1}^r n_i N_{i,p} \;=\; \bigoplus_{i=1}^r n_i \mathbf{Z}_p B_i.
+     \]
+#+end_quote
+
+/Proof./
+(1) Since \(\mu_n\colon A \to A\) has invertible differential \(D_n\), the map
+\(f := \mu_n|_Y\colon Y \to Y'\) is a surjective holomorphic homomorphism between complex tori of
+the same dimension \(k\), hence a holomorphic isogeny with positive topological degree
+\(\deg(f) = |\ker f| = [H_1(Y',\mathbf{Z}) : f_* H_1(Y,\mathbf{Z})] = [H^1(Y,\mathbf{Z}) : f^* H^1(Y',\mathbf{Z})]\).
+Because \(Y' \subset A\) is a complex subtorus, \(H_1(Y',\mathbf{Z})\) is saturated in
+\(H_1(A,\mathbf{Z})\), so \(H_1(A,\mathbf{Z})/H_1(Y',\mathbf{Z})\) is free abelian.  Applying
+\(\operatorname{Hom}_{\mathbf{Z}}(-,\mathbf{Z})\) shows that the restriction
+\(\iota_{Y'}^*\colon H^1(A,\mathbf{Z}) \twoheadrightarrow H^1(Y',\mathbf{Z})\) is surjective.
+From \(\iota_{Y'} \circ f = \mu_n \circ \iota_Y\) we obtain
+\[
+  f^* H^1(Y',\mathbf{Z})
+  \;=\; f^* \iota_{Y'}^* H^1(A,\mathbf{Z})
+  \;=\; \iota_Y^* \mu_n^* \left(\bigoplus_{i=1}^r \mathrm{pr}_i^* H^1(A_i,\mathbf{Z})\right)
+  \;=\; \sum_{i=1}^r n_i N_i,
+\]
+giving (1).
+
+(2) In homology \(H_{2k}(A,\mathbf{Z})\), pushforward of the fundamental class along the surjective
+holomorphic map \(f = \mu_n|_Y\colon Y \to Y'\) satisfies
+\[
+  (\mu_n)_* [Y] \;=\; (\iota_{Y'})_* f_* [Y] \;=\; \deg(f)\,[Y'].
+\]
+On each factor \(A_i\), \(([n_i])_*\) acts on \(H_1(A_i,\mathbf{Z})\) as multiplication by \(n_i\),
+and therefore on \(H_{d_i}(A_i,\mathbf{Z}) = \bigwedge^{d_i} H_1(A_i,\mathbf{Z})\) as multiplication
+by \(n_i^{d_i}\).  Hence \((\mu_n)_*\) acts on the K\"unneth summand
+\(\bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z})\) as multiplication by \(\prod_{i=1}^r n_i^{d_i}\).
+Projecting \((\mu_n)_*[Y] = \deg(f)[Y']\) to multidegree \(d\) gives (2).
+
+(3) Write \(M_i^* = H^1(A_i,\mathbf{Z})\) and let \(\rho = \iota_Y^*\colon \bigoplus_i M_i^* \twoheadrightarrow H^1(Y,\mathbf{Z})\).
+Under the unimodular Kronecker pairing between \(\bigotimes_{i=1}^r \bigwedge^{d_i} M_i\) and
+\(\bigotimes_{i=1}^r \bigwedge^{d_i} M_i^*\), the evaluation of \([Y]_d\) on a pure decomposable
+tensor \(\omega = \bigotimes_{i=1}^r (\alpha_{i,1}\wedge\dots\wedge\alpha_{i,d_i})\)
+(\(\alpha_{i,s} \in M_i^*\)) is
+\[
+  \langle [Y]_d,\, \omega \rangle
+  \;=\; \langle [Y],\, \mathrm{pr}_1^*\omega_1 \cup \dots \cup \mathrm{pr}_r^*\omega_r \rangle
+  \;=\; \det_{H^1(Y,\mathbf{Z})}\!\bigl(\rho(\alpha_{1,1}),\dots,\rho(\alpha_{r,d_r})\bigr),
+\]
+where \(\det_{H^1(Y,\mathbf{Z})}\colon \bigwedge^{2k} H^1(Y,\mathbf{Q}) \xrightarrow{\sim} \mathbf{Q}\)
+is evaluation on \([Y] = u_1 \wedge \dots \wedge u_{2k}\) (normalizing \(\det_{H^1(Y,\mathbf{Z})}\)
+to take \(\mathbf{Z}\)-bases of \(H^1(Y,\mathbf{Z})\) to \(\pm 1\)).  Because pure decomposable
+tensors generate \(\bigotimes_{i=1}^r \bigwedge^{d_i} M_i^*\) over \(\mathbf{Z}\) and the Kronecker
+pairing is unimodular, \([Y]_d \ne 0\) if and only if some choice of \(\alpha_{i,s} \in M_i^*\)
+makes this determinant nonzero, i.e., some choice of \(d_i\) vectors \(B_i \subset N_i = \rho(M_i^*)\)
+forms a \(\mathbf{Q}\)-basis of \(H^1(Y,\mathbf{Q})\).
+
+Similarly, at a prime \(p\), \([Y']_d\) is primitive at \(p\) if and only if there exist
+\(\alpha_{i,s} \in M_i^* \otimes \mathbf{Z}_p\) such that \(v_p(\langle [Y']_d, \omega \rangle) = 0\).
+By (2) and multilinearity of \(\det_{H^1(Y,\mathbf{Z})}\), putting \(\beta_{i,s} = \rho(\alpha_{i,s}) \in N_{i,p}\),
+\[
+  \langle [Y']_d,\, \omega \rangle
+  \;=\; \frac{\prod_{i=1}^r n_i^{d_i}}{\deg(\mu_n|_Y)}\,
+        \det_{H^1(Y,\mathbf{Z})}\!\bigl(\beta_{1,1},\dots,\beta_{r,d_r}\bigr)
+  \;=\; \frac{\det_{H^1(Y,\mathbf{Z})}\!\bigl(n_1\beta_{1,1},\dots,n_r\beta_{r,d_r}\bigr)}
+             {\bigl[H^1(Y,\mathbf{Z}) : \sum_{i=1}^r n_i N_i\bigr]}.
+\]
+The \(p\)-adic valuation of the denominator equals the \(p\)-adic covolume of
+\(L'_{p} := \sum_{i=1}^r n_i N_{i,p}\) inside \(H^1(Y,\mathbf{Z}_p)\).  Since every vector
+\(n_i \beta_{i,s}\) lies in \(n_i N_{i,p} \subseteq L'_p\), the ratio has \(p\)-adic valuation \(0\)
+if and only if the \(2k\) vectors \(\{n_i \beta_{i,s}\}\) form a \(\mathbf{Z}_p\)-basis of \(L'_p\),
+i.e., writing \(B_i = \{\beta_{i,1},\dots,\beta_{i,d_i}\} \subset N_{i,p}\),
+\(\sum_{i=1}^r n_i N_{i,p} = \bigoplus_{i=1}^r n_i \mathbf{Z}_p B_i\). \(\square\)
+
+** 2.4 Proof of Theorem A, Theorem B, and Corollary D
+:PROPERTIES:
+:CUSTOM_ID: subsec-proof-theorems
+:END:
+
+/Proof of Theorem A./
+Let \(C = \operatorname{cont}([Y]_d) \in \mathbf{Z}_{>0}\), and let \(\Sigma\) be the finite set of
+primes dividing \(C\).  By Proposition [[#prop-scaling]](3), since \([Y]_d \ne 0\), the submodules
+\(N_{i,p} = N_i \otimes \mathbf{Z}_p \subset H^1(Y,\mathbf{Q}_p)\) satisfy the hypotheses of
+Lemma [[#lem-local-rado]] for every prime \(p\).  For each \(p \in \Sigma\), Lemma [[#lem-local-rado]](2)
+yields integers \(w_1(p),\dots,w_r(p) \in \mathbf{Z}_{\ge 0}\) with \(\min_i w_i(p) = 0\) and
+subsets \(B_i^{(p)} \subset N_{i,p}\) of size \(d_i\) such that
+\[
+  \sum_{i=1}^r p^{w_i(p)} N_{i,p} \;=\; \bigoplus_{i=1}^r p^{w_i(p)} \mathbf{Z}_p B_i^{(p)}.
+\]
+Define
+\[
+  n_i \;:=\; \prod_{p \in \Sigma} p^{w_i(p)} \;\in\; \mathbf{Z}_{>0} \qquad (i = 1,\dots,r).
+\]
+By construction every prime factor of \(\prod_{i=1}^r n_i\) lies in \(\Sigma\) (hence divides \(C\)),
+and for every \(p \in \Sigma\) some \(i\) has \(w_i(p) = 0\), so \(\gcd(n_1,\dots,n_r) = 1\).
+
+Let \(Y' := \mu_n(Y)\).  We verify that \([Y']_d\) is primitive at every prime \(q\):
+- *If \(q \in \Sigma\):* for each \(i\), \(n_i = u_i q^{w_i(q)}\) with \(u_i \in \mathbf{Z}_q^\times\),
+  so \(n_i N_{i,q} = q^{w_i(q)} N_{i,q}\) and \(n_i \mathbf{Z}_q B_i^{(q)} = q^{w_i(q)} \mathbf{Z}_q B_i^{(q)}\).
+  Thus \(\sum_i n_i N_{i,q} = \bigoplus_i n_i \mathbf{Z}_q B_i^{(q)}\), and Proposition [[#prop-scaling]](3)
+  shows that \([Y']_d\) is primitive at \(q\).
+- *If \(q \notin \Sigma\):* every \(n_i\) is a \(q\)-adic unit, so \(\prod_i n_i^{d_i} \in \mathbf{Z}_q^\times\)
+  and \(\sum_i n_i N_{i,q} = \sum_i N_{i,q} = H^1(Y,\mathbf{Z}_q)\), whence
+  \(v_q(\deg(\mu_n|_Y)) = 0\).  By Proposition [[#prop-scaling]](2), the scalar
+  \(\gamma := \frac{\prod_i n_i^{d_i}}{\deg(\mu_n|_Y)}\) is a \(q\)-adic unit, and since \([Y]_d\)
+  was already primitive at \(q\), \([Y']_d = \gamma [Y]_d\) remains primitive at \(q\).
+
+Therefore \([Y']_d\) is primitive in \(\bigotimes_{i=1}^r H_{d_i}(A_i,\mathbf{Z})\).  Because
+\(\gamma > 0\) and \(\operatorname{cont}([Y']_d) = 1\), taking contents in \([Y']_d = \gamma [Y]_d\)
+gives \(1 = \gamma C\), i.e. \(\gamma = 1/C\) and \([Y']_d = \frac{1}{C}[Y]_d\).
+
+Consequence (1) is immediate.  For (2), Poincar\'e duality on \(A_i\) is an isomorphism
+\(H_{d_i}(A_i,\mathbf{Z}) \xrightarrow{\sim} H^{2g_i - d_i}(A_i,\mathbf{Z})\), and the product
+Poincar\'e duality on \(A\) carries \(\bigotimes_i H_{d_i}(A_i,\mathbf{Z})\) isomorphically (up to a
+sign depending only on \((d_i, g_i)\)) onto \(\bigotimes_i H^{2g_i - d_i}(A_i,\mathbf{Z})\), hence
+preserves primitivity; since the integral Hodge classes in that K\"unneth block form a saturated
+sublattice (intersection of the block with a rational subspace) containing the cohomology class of
+\([Y']_d\), primitivity in the block implies primitivity in the Hodge lattice.  For (3), if
+\(d_{i_0}\) is odd, put \(n'_{i_0} = -n_{i_0}\) and \(n'_i = n_i\) (\(i \ne i_0\)); then
+\((-n_{i_0}) N_{i_0} = n_{i_0} N_{i_0}\) leaves \(\deg(\mu_{n'}|_Y) = \deg(\mu_n|_Y)\) unchanged,
+while \(\prod_i (n'_i)^{d_i} = -\prod_i n_i^{d_i}\), so Proposition [[#prop-scaling]](2) gives
+\([\mu_{n'}(Y)]_d = -\frac{1}{C}[Y]_d\).  Consequence (4) follows from Lemma [[#lem-torus-isogeny]].
+\(\square\)
+
+/Proof of Theorem B (Pure Lattice Balancing)./
+The proof is identical, replacing \(H_1(Y,\mathbf{Z}) \subset \bigoplus_i H_1(A_i,\mathbf{Z})\) by
+\(L \subset \bigoplus_i M_i\) and \(H^1(Y,\mathbf{Z})\) by \(L^* = \operatorname{Hom}_{\mathbf{Z}}(L,\mathbf{Z})\).
+Saturation of \(L_n = D_n(L\otimes\mathbf{Q}) \cap M\) in \(M\) implies that
+\(M^* \twoheadrightarrow L_n^*\) is surjective, so pulling back along \(D_n\colon L \hookrightarrow L_n\)
+identifies \(D_n^*(L_n^*) = \sum_i n_i N_i \subset L^*\) (where
+\(N_i = \operatorname{im}(M_i^* \to L^*)\)), with positive index
+\([L_n : D_n(L)] = [L^* : \sum_i n_i N_i]\).  Transporting orientation via \(D_n\) gives
+\((\bigwedge^m D_n)(v_L) = [L_n : D_n(L)]\, v_{L_n}\), whose multidegree-\(d\) component is
+\((v_{L_n})_d = \frac{\prod_i n_i^{d_i}}{[L^* : \sum_i n_i N_i]} (v_L)_d\).  Applying
+Lemma [[#lem-local-rado]] at each prime \(p \mid C\) and assembling \(n_i = \prod_{p\mid C} p^{w_i(p)}\)
+yields \((v_{L_n})_d = \frac{1}{C}(v_L)_d\). \(\square\)
+
+/Proof of Corollary D (\(\ell\)-adic version)./
+For every prime \(\ell \ne \operatorname{char}(K)\), the exact sequence
+\(0 \to Y_{\bar K} \to A_{\bar K} \to (A/Y)_{\bar K} \to 0\) induces a short exact sequence of
+free \(\mathbf{Z}_\ell\)-modules \(0 \to T_\ell(Y) \to \bigoplus_i T_\ell(A_i) \to T_\ell(A/Y) \to 0\),
+so \(T_\ell(Y)\) is saturated in \(\bigoplus_i T_\ell(A_i)\).  Put
+\(N_{i,\ell} := \operatorname{im}(T_\ell(A_i)^* \to T_\ell(Y)^*) \subset T_\ell(Y)^*\).  For each
+\(\ell \in \Sigma\), Lemma [[#lem-local-rado]](2) produces \(w_i(\ell) \in \mathbf{Z}_{\ge 0}\)
+with \(\min_i w_i(\ell) = 0\) such that
+\(\sum_i \ell^{w_i(\ell)} N_{i,\ell} = \bigoplus_i \ell^{w_i(\ell)} \mathbf{Z}_\ell B_i^{(\ell)}\).
+Put \(n_i := \prod_{\ell \in \Sigma} \ell^{w_i(\ell)} \in \mathbf{Z}_{>0}\).  Because
+\(\operatorname{char}(K) \nmid n_i\) for all \(i\), \(\mu_n = ([n_1],\dots,[n_r])\colon A \to A\)
+is an \'etale (separable) \(K\)-isogeny, and its restriction \(\mu_n|_Y\colon Y \to Y' := \mu_n(Y)\)
+is a separable \(K\)-isogeny whose degree divides a power of \(\prod_{\ell\in\Sigma} \ell\) and
+satisfies \(v_\ell(\deg(\mu_n|_Y)) = v_\ell([T_\ell(Y)^* : \sum_i n_i N_{i,\ell}])\) for every
+prime \(\ell \ne \operatorname{char}(K)\).  The pushforward identity
+\((\mu_n)_*[Y]_\ell = \deg(\mu_n|_Y)[Y']_\ell\) in \(H_{2k}(A_{\bar K},\mathbf{Z}_\ell) = \bigwedge^{2k} T_\ell(A)\)
+gives \([Y']_{\ell,d} = \frac{\prod_i n_i^{d_i}}{\deg(\mu_n|_Y)}[Y]_{\ell,d}\), which is primitive
+for every \(\ell \in \Sigma\) (by the same Kronecker pairing criterion over \(\mathbf{Z}_\ell\)) and
+preserves primitivity at every prime \(q \notin \Sigma \cup \{\operatorname{char}(K)\}\) because
+\(n_i \in \mathbf{Z}_q^\times\). \(\square\)
+
+** 2.5 Remark: tropical Pl\"ucker function and M-convexity
+:PROPERTIES:
+:CUSTOM_ID: rem-tropical
+:END:
+
+In coordinates (a \(\mathbf{Z}\)-basis of each \(M_i\) and an oriented \(\mathbf{Z}\)-basis of
+\(L = H_1(Y,\mathbf{Z})\), giving a \(2g \times 2k\) saturated integer matrix \(U\)), the Pl\"ucker
+coordinates \(p_J\) are the \(2k \times 2k\) minors of \(U\), indexed by \(2k\)-element row sets
+\(J\) of weight \(\operatorname{wt}(J) \in \mathbf{Z}_{\ge 0}^r\).  At a prime \(p\), set
+\(m_e := \min_{\operatorname{wt}(J)=e} v_p(p_J)\) for each multidegree \(e\) with \([Y]_e \ne 0\).
+For any \(w \in \mathbf{Z}^r\), the valuation of \(\deg(\mu_{p^w}|_Y)\) is
+\(f(w) := \min_J (v_p(p_J) + \langle \operatorname{wt}(J), w\rangle) = \min_e (m_e + \langle e, w\rangle)\),
+so \(g(w) := f(w) - \langle d, w\rangle \le m_d\) for all \(w \in \mathbf{R}^r\).
+
+Lemma [[#lem-local-rado]](2)–(3) asserts precisely that the polyhedron
+\[
+  P_p(Y,d) \;=\; \bigl\{w \in \mathbf{R}^r : g(w) = m_d\bigr\}
+  \;=\; \bigl\{w \in \mathbf{R}^r : w_i - w_j \le c_B(j \to i)\ \forall i,j\bigr\}
+\]
+is nonempty and contains an integer point (in fact all vertices of \(P_p(Y,d)/\mathbf{R}(1,\dots,1)\)
+are integral because the graph incidence matrix is totally unimodular and \(c_B(j\to i) \in \mathbf{Z}\)).
+In particular, every nonzero multidegree \(d\) of \([Y]\) has an integral supporting slope
+\(w \in \mathbf{Z}^r\) to the lower convex hull of \(\{(e, m_e)\}\): this is the integral
+subdifferential property of the M-convex function \(e \mapsto m_e\).  As \(d\) varies over all
+nonzero multidegrees of \([Y]\), the polyhedra \(P_p(Y,d)\) form the normal fan of the regular
+subdivision induced by \(e \mapsto m_e\), so two distinct multidegrees \(d \ne d'\) can be
+simultaneously balanced at \(p\) if and only if \(P_p(Y,d) \cap P_p(Y,d') \cap \mathbf{Z}^r \ne \varnothing\).
+
+* 3. Exact computational verification
+:PROPERTIES:
+:CUSTOM_ID: sec-computation
+:END:
+
+** 3.1 Verification scripts, replay commands, and artifact hashes
+:PROPERTIES:
+:CUSTOM_ID: subsec-artifacts
+:END:
+
+All computational artifacts live in =notes/C1324/balancing-general/= and use exact arbitrary-precision
+integer and rational arithmetic (zero floating-point operations).
+
+- *Working directory:* repository root =/home/tavis/src/othello=.
+- *Primary verification & regeneration (Python 3.13.18, standard library only):*
+  #+begin_src sh
+  python3 notes/C1324/balancing-general/verify_balancing.py
+  python3 notes/C1324/balancing-general/verify_balancing.py --check
+  #+end_src
+- *Independent replay verifier (PARI/GP 2.17.3 / GMP via Nix):*
+  #+begin_src sh
+  nix shell nixpkgs#pari -c gp -q notes/C1324/balancing-general/replay_check.gp
+  #+end_src
+- *Checksum verification:*
+  #+begin_src sh
+  (cd notes/C1324/balancing-general && sha256sum -c SHA256SUMS)
+  #+end_src
+
+| File (under =notes/C1324/balancing-general/=) | Bytes | SHA-256 |
+|---+---+---|
+| =verify_balancing.py= | 51677 | =502827b002881dd1ef9b19accc7e8ae5db7f8cb950e4a5c8e5878829834b4600= |
+| =results.json= | 84584 | =97dd4a41f0f4376ed3067e22eb72c13b290607704bf95e902319b2534f7547ec= |
+| =featured_witnesses.gp= | 6261 | =fe3d2d0bb96842c51e92a3bea6bdef77a08fcc3929aa03838f104ce121f267cd= |
+| =replay_check.gp= | 4578 | =41daf48a75d8861dbd6ca10f6400d804d2ecf2092739929b372871d7a82e3462= |
+| =replay_check.out= | 754 | =c3bd3a2f0fda14bb5911f75ef5db44b18f1d53df641aa221b70925d973162664= |
+
+** 3.2 Summary of verified examples
+:PROPERTIES:
+:CUSTOM_ID: subsec-examples
+:END:
+
+For every featured example and every checked multidegree \(d\), =verify_balancing.py= constructs a
+saturated basis \(U\) of \(H_1(Y,\mathbf{Z})\), verifies complex/CM operator invariance where
+applicable (\(J_A U = U R\) or \(M_{\zeta_5} U = U R\)), computes \(n = (n_1,\dots,n_r)\) by
+executing Lemma [[#lem-local-rado]] at each \(p \mid C\) (Bellman-Ford shortest paths, checking
+absence of negative cycles and the tropical inequality \(v_p(p_J)+\langle \operatorname{wt} J - d, w\rangle \ge m_d\)
+for every nonzero Pl\"ucker coordinate \(p_J\)), forms \(U' = \operatorname{sat}(D_n U)\), and
+verifies independently:
+(a) saturation of \(U'\) (\(\gcd\) of all maximal minors is \(1\));
+(b) \(\deg(\mu_n|_Y) = [H_1(Y',\mathbf{Z}) : D_n H_1(Y,\mathbf{Z})] = [H^1(Y,\mathbf{Z}) : \sum_i n_i N_i]\);
+(c) \(\prod_i n_i^{d_i} / \deg(\mu_n|_Y) = 1/C\);
+(d) coordinate-by-coordinate exact equality \(U'_J = U_J / C\) (with sign \(+1\)) on every
+    multidegree-\(d\) Pl\"ucker coordinate \(J\), with \(\gcd = 1\);
+(e) preservation of complex/CM invariance on \(U'\); and
+(f) whenever some \(d_i\) is odd, exact sign-flip realization \(U''_J = -U_J / C\) by negating \(n_i\).
+
+The independent PARI/GP script =replay_check.gp= reads only the matrices \(U\) and witnesses
+\((d, C, n, \deg)\) from =featured_witnesses.gp=, re-computes saturation via PARI/GP's own
+=matsnf(A,1)=, and independently verifies (a)–(d) and (f) across all 9 featured examples (69
+multidegree instances, 39 odd-slot sign flips), passing with 0 discrepancies (=replay_check.out=).
+
+| Example | Ambient product \(A\) (blocks \([2g_i]\)) | \(\operatorname{rank} H_1(Y)\) | Multidegrees checked (nontrivial \(C > 1\)) | Sample multidegree \(d\) | Initial content \(C\) | Balancing \(n\) | \(\deg(\mu_n\vert_Y)\) |
+|---+---+---+---+---+---+---+---|
+| =ex1= | \(E_1 \times E_2\), isogenies at \(2,3,5\) (\([2,2]\)) | 2 | 3 (3) | \((2,0)\) | 160 | \((1, 40)\) | 160 |
+| =ex1= | (same) | 2 | — | \((1,1)\) | 4 | \((1, 4)\) | 16 |
+| =ex2a= | \(E_1 \times E_2 \times E_3\), non-CM (\([2,2,2]\)) | 2 | 6 (6) | \((0,1,1)\) | 30 | \((30, 3, 10)\) | 900 |
+| =ex2b= | \(E_1 \times E_2 \times E_3\), non-CM (\([2,2,2]\)) | 4 | 6 (6) | \((1,1,2)\) | 144 | \((16, 9, 1)\) | 20736 |
+| =ex3a= | 4 CM curves, \(\mathbf{Q}(i)\), conductors \(1,2,3,6\) (\([2,2,2,2]\)) | 4 | 6 (6) | \((1,1,1,1)\) | 15 | \((15, 5, 3, 15)\) | 50625 |
+| =ex3a= | (same; non-rational \(\mathbf{Q}(i)\) map, \(J_A\)-invariant) | 4 | — | \((2,1,1,0)\) | 360 | \((15, 40, 18, 360)\) | 58320000 |
+| =ex3b= | 3 CM curves, \(\mathbf{Q}(\sqrt{-3})\), conductors \(1,3,7\) (\([2,2,2]\)) | 2 | 6 (5) | \((0,2,0)\) | 91 | \((91, 1, 91)\) | 91 |
+| =ex4= | Mixed \(S \times E_1 \times E_2\), non-split surface \(S\) (\([4,2,2]\)) | 4 | 9 (9) | \((2,1,1)\) | 3 | \((1, 3, 3)\) | 27 |
+| =ex4= | (same) | 4 | — | \((3,1,0)\) | 1260 | \((1, 21, 420)\) | 26460 |
+| =ex5a= | 3 simple CM surfaces \(S_1\times S_2\times S_3\), \(\mathbf{Q}(\zeta_5)\) (\([4,4,4]\)) | 4 | 15 (14) | \((2,1,1)\) | 9 | \((1, 3, 3)\) | 81 |
+| =ex5a= | (same; \(M_{\zeta_5}\)-invariant) | 4 | — | \((3,1,0)\) | 270 | \((1, 6, 30)\) | 1620 |
+| =ex5b= | 3 simple CM surfaces \(S_1\times S_2\times S_3\), \(\mathbf{Q}(\zeta_5)\) (\([4,4,4]\)) | 8 | 15 (15) | \((3,3,2)\) | 360 | \((15, 10, 6)\) | 43740000000 |
+| =ex5b= | (same) | 8 | — | \((4,3,1)\) | 144 | \((3, 2, 6)\) | 559872 |
+| =ex6= | Paper A =ex:trivalent=, unbalanced rows \((6,4,15,2)\) (\([2,2,2,2]\)) | 4 | 3 (3) | \((1,1,1,1)\) | 180 | \((10, 15, 4, 30)\) | 3240000 |
+
+Additional targeted tests in =verify_balancing.py=:
+- *Disjoint balancing polyhedra (=ex1b=):* On \(E_1 \times E_2\) with a \(2\)-isogeny
+  (\(N_1 = \langle e_1, e_2\rangle\), \(N_2 = \langle 2e_1, e_2\rangle\), \(p=2\)), the script
+  verifies \(P_2(Y,(2,0)) = \{w_1 - w_2 \le 0\}\), \(P_2(Y,(1,1)) = \{0 \le w_1 - w_2 \le 1\}\), and
+  \(P_2(Y,(0,2)) = \{w_1 - w_2 \ge 1\}\), confirming that \((2,0)\) and \((0,2)\) cannot be
+  simultaneously balanced.
+- *Paper A agreement (=ex6=):* Balancing the unbalanced trivalent matrix in multidegree \((1,1,1,1)\)
+  reproduces the exact Pl\"ucker vector of Paper A's balanced matrix with rows
+  \((1,1),(1,-1),(1,0),(0,1)\).
+- *Direct negative-cycle descent (=descent_s3=, =descent_s4=):* Starting from deliberately
+  non-optimal bases at \(p = 2\) (one with \(r=3, d=(1,1,1)\) and a length-\(3\) negative cycle; one
+  with \(r=4, d=(2,1,1,1)\) exercising capacity \(d_1 = 2\) and a length-\(4\) negative cycle), all
+  \(3! = 6\) (resp. \(4! = 24\)) permutations in \(\det(A)\) are nonzero; in both cases \(\tau\) is
+  verified to be the unique minimum-valuation permutation (valuation \(-3\) vs. next-best \(-1\) for
+  \(s=3\); valuation \(-4\) vs. next-best \(-2\) for \(s=4\)), and the replacement strictly decreases
+  \(v_2(\det B)\) from \(3 \to 0\) (resp. \(4 \to 0\)), reaching the global minimum \(m_d = 0\).
+- *Deterministic sweep:* 60 lattice/sublattice configurations generated by a fixed LCG seed
+  (=20261203=), spanning block shapes \([2,2]\), \([2,2,2]\) (\(m=2,4\)), \([4,2]\), \([4,2,2]\),
+  \([2,2,2,2]\), and odd-block pure-lattice shape \([3,3,2]\) (\(m=4\)): *452 multidegree instances
+  checked, 0 failures* (444 with nontrivial content up to \(C = 157950\) and up to 4 distinct primes;
+  354 with at least one \(d_i = 0\); 396 with some \(d_i \ge 2\); 264 odd-slot sign flips; 188
+  all-even multidegrees).
+
+** 3.3 Certification boundary
+:PROPERTIES:
+:CUSTOM_ID: subsec-boundary
+:END:
+
+- *What the computation certifies:* exact satisfaction of Theorems A and B, Proposition
+  [[#prop-scaling]], and Lemma [[#lem-local-rado]] on the 9 featured geometric examples (69
+  multidegrees), 2 negative-cycle descent tests, 1 disjoint-polyhedra counterexample to simultaneous
+  balancing, and 60 sweep configurations (452 multidegrees), with independent PARI/GP confirmation
+  of all 69 featured instances.
+- *What it does not certify:* universal validity across all abelian varieties (which is established
+  by the proof in Section [[#sec-proof]], not by finite testing).
+- *Trusted boundary:* Python 3.13.18 exact =int=/=Fraction= arithmetic and, independently, PARI/GP
+  2.17.3 / GMP =matsnf= and =matdet=.
+
+* 4. Relation to Paper A and impact on manuscript length
+:PROPERTIES:
+:CUSTOM_ID: sec-paper-a
+:END:
+
+** 4.1 Derivation of Paper A's =lem:balancing= and =lem:principal-minors= as special cases
+:PROPERTIES:
+:CUSTOM_ID: subsec-special-case
+:END:
+
+1. *Paper A's =lem:balancing= from Theorem A.*
+   Let \(E_1,\dots,E_{2k}\) be mutually isogenous complex elliptic curves without CM, with common
+   marking \(\varphi_i\colon E \to E_i\), and let \(v\) be a rational \(2k\times k\) multiplicity
+   matrix with \(\alpha(v) \ne 0\).  After clearing denominators, \(v\) defines
+   \(\psi\colon E^k \to A = \prod_{i=1}^{2k} E_i\) with image abelian subvariety \(Y = \psi(E^k)\)
+   of dimension \(k\).  By Paper A's =lem:class-formula=, the cohomology K\"unneth component
+   \(\pi[Y]\) in the multilinear block \(\bigotimes_{i=1}^{2k} H^1(E_i,\mathbf{Z})\) is a nonzero
+   rational multiple of \(\alpha(v)\), so the homology K\"unneth component \([Y]_{(1,\dots,1)}\)
+   (corresponding to \(\pi[Y]\) under Poincar\'e duality, since \(2g_i - 1 = 1\)) is nonzero.
+
+   Apply Theorem A with \(r = 2k\), \(A_i = E_i\) (\(g_i = 1\)), and \(d = (1,\dots,1)\).  It yields
+   positive integers \(n_1,\dots,n_{2k} \in \mathbf{Z}_{>0}\) such that \(Y' = \mu_n(Y)\) has
+   \([Y']_{(1,\dots,1)}\) primitive in \(\bigotimes_i H_1(E_i,\mathbf{Z})\), hence \(\pi[Y']\) is
+   primitive in the multilinear Hodge lattice \(H\) (Theorem A(2)) and lies on the rational line
+   \(\mathbf{Q}\pi[Y] = \mathbf{Q}\alpha(v)\).  Moreover, \(\mu_n \circ \psi\) has \(i\)-th
+   coordinate \(n_i \psi_i\), which is the homomorphism associated to the matrix with rows
+   \(n_i v_i\), so \(Y' = (\mu_n \circ \psi)(E^k)\) is literally the abelian subvariety of the
+   rescaled matrix (taking \(\lambda_i = n_i \in \mathbf{Z}_{>0} \subset \mathbf{Q}^\times\)).
+   Finally, on a product of elliptic curves the multilinear K\"unneth projector
+   \(\bigotimes_{i=1}^{2k}(\Delta_{E_i} - E_i\times[0] - [0]\times E_i)\) is an integral algebraic
+   correspondence (=sections/02-kunneth-blocks-and-class-formula.tex=, lines 16–21), so \(\pi[Y']\)
+   and its negative \(-\pi[Y']\) (which is also \(\pi[\mu_{n'}(Y)]\) with \(n'_1 = -n_1\) by
+   Theorem A(3)) are both classes of algebraic cycles on \(A\).
+
+2. *Paper A's =lem:principal-minors= from Lemma C (and equivalence of the negative-cycle core).*
+   Given an \(n\times n\) matrix \(M\) over \(\mathbf{Q}_p\) whose principal minors of every size
+   lie in \(\mathbf{Z}_p\), take \(V = \mathbf{Q}_p^n\) with standard basis \(e_1,\dots,e_n\),
+   \(r = n\), \(d = (1,\dots,1)\), and \(N_i := \mathbf{Z}_p e_i + \mathbf{Z}_p (M e_i)\).  The
+   transversal picking \(M e_i\) for \(i \in S\) and \(e_i\) for \(i \notin S\) has determinant
+   \(\pm \det(M_{S,S}) \in \mathbf{Z}_p\); by multilinearity every valid tuple has integral
+   determinant, so \(B = (\{e_1\},\dots,\{e_n\})\) minimizes \(v_p(\det B)\) at \(m_d = 0\).
+   Lemma C(2) gives integers \(w_1,\dots,w_n\) with
+   \(\sum_i p^{w_i} N_i = \bigoplus_i p^{w_i}\mathbf{Z}_p e_i\), meaning
+   \(p^{w_j - w_i} M_{ij} \in \mathbf{Z}_p\) for all \(i,j\), i.e.,
+   \(\operatorname{diag}(p^{-w_i}) M \operatorname{diag}(p^{w_i}) \in M_n(\mathbf{Z}_p)\).
+
+   Conversely, the negative-cycle step of Lemma C can be deduced in four lines from
+   =lem:principal-minors=: if \(G\) has *any* simple negative cycle \(\tau\) on \(S\) (not even
+   minimum-mean), picking \((y_j, b_{\tau(j)})\) realizing \(c_B(j\to\tau(j))\) produces an
+   \(s\times s\) matrix \(A_{ij} = \alpha_{b_i}(y_j)\) whose *every* principal minor
+   \(\det(A_{T,T})\) (\(T \subseteq S\)) lies in \(\mathbf{Z}_p\) (replacing \(\{b_i\}_{i\in T}\)
+   by \(\{y_i\}_{i\in T}\) preserves all group sizes \(d_k\) and multiplies \(\det B\) by
+   \(\det(A_{T,T})\)), contradicting =lem:principal-minors= because the cycle sum
+   \(\sum_{j\in S} v_p(A_{\tau(j),j}) < 0\) is invariant under diagonal conjugation.
+
+** 4.2 Would the general version shorten any proof in Paper A?
+:PROPERTIES:
+:CUSTOM_ID: subsec-shortening
+:END:
+
+A section-by-section audit of =papers/elliptic-integral-hodge/sections/= shows a sharp split:
+
+1. *Within =03-balancing.tex= and =02-kunneth-blocks-and-class-formula.tex=: modest shortening (~15–25 lines).*
+   - Adopting the potentials-free uniqueness step (Lemma [[#lem-walk-decomp]] + closed walk \(W\))
+     *directly shortens =lem:principal-minors=* by ~6–8 lines, removing reduced costs \(c' = c - \mu\),
+     potentials \(\pi_i\), and tight edges.
+   - Replacing =lem:principal-minors= + =lem:balancing= with Lemma C + Theorem A also allows
+     deleting the local matrix-\(D\) / transversal clause at the end of =lem:class-formula=
+     (=02-kunneth-blocks-and-class-formula.tex=, lines 155–161 and 195–198, ~11 lines), which is
+     used *only* inside the current proof of =lem:balancing=.  The intrinsic proof of Theorem A +
+     Lemma C is roughly 10–15 lines shorter than the current =03-balancing.tex= (plus the 3-line
+     deduction of the row-scaling formulation), so the net saving across Sections 2–3 is ~15–25
+     lines while vastly enlarging the scope of the theorem.
+   - However, =lem:class-formula= itself *cannot* be removed from Paper A: the explicit multilinear
+     form \(\alpha(v)\) and its balanced-word minors (=rem:balanced-words=) remain required in
+     Sections 4 (=lem:free-row=), 6 (=ex:trivalent=, =thm:depth-gap=), 11 (=conj:association=,
+     =rem:six-points=), and 12 (=prop:eightfold-families=).
+2. *Across the rest of Paper A (Sections 4, 5, 5a, 6, 7, 11, 12): no shortening.*
+   Every downstream call to =lem:balancing= (=04-free-row-and-separation.tex= lines 44, 96, 202;
+   =06-tree-criterion-and-fixed-prime-generators.tex= line 303; =11-open-problems.tex= line 51;
+   =12-eight-slot-examples.tex= line 52) invokes it already as a one-line black box.  Nor does
+   Theorem A shorten =lem:cm-slots= (which proves generation by divisor classes, stronger than
+   abelian subvarieties) or =prop:abelian-generation= (which combines =cor:four-slots=,
+   =thm:six-slots=, =lem:cm-slots=, and =lem:abelian-span=).
+3. *Strategic value:* the main payoff of the general version is conceptual clarity (eliminating the
+   artificial marking/non-CM/elliptic hypotheses from balancing) and direct reusability in
+   extensions — higher-dimensional abelian variety factors, non-multilinear blocks, CM factors, and
+   \(\ell\)-adic cohomology over finite fields (Corollary [[#cor-ladic]], relevant to C1321).
+
+* 5. Mystery ledger (=ej= + =tt= closeout)
+:PROPERTIES:
+:CUSTOM_ID: sec-mystery-ledger
+:END:
+
+| Item / question | Status | Resolution or exact gate |
+|---+---+---|
+| Why does the balancing polyhedron \(P_p(Y,d)\) not depend on the choice of minimizing basis \(B\), and why does every minimizing \(B\) work for every \(w \in P_p(Y,d)\cap\mathbf{Z}^r\)? | *Settled* | Proved in Lemma [[#lem-local-rado]](3): scaling shifts every weight-\(d\) determinant valuation by the same \(\sum_i d_i w_i\), so any basis generating \(\sum_i p^{w_i} N_{i,p}\) must attain \(m_d\), and any other minimizing basis then has the same determinant valuation inside the same lattice. |
+| Why do integral diagonal isogenies \(\mu_n\) (\(n \in \mathbf{Z}_{>0}^r, \gcd=1\)) suffice without quasi-isogenies \((\mu_a^{-1}\mu_b Y)^\circ\)? | *Settled* | Proved in Lemma [[#lem-torus-isogeny]]: \((\mathbf{Q}^\times)^r\) acts through \((\mathbf{Q}^\times)^r/\mathbf{Q}^\times\), and balancing uses only positive weights, so clearing denominators produces \(n \in \mathbf{Z}_{>0}^r\) with \(\mu_n(Y) = (\mu_a^{-1}\mu_b Y)^\circ\). |
+| Why does \(n \in \mathbf{Z}_{>0}^r\) always hit the exact positive ray \(+\frac{1}{C}[Y]_d\), and when is \(-\frac{1}{C}[Y]_d\) also realized by an abelian subvariety \(\mu_{n'}(Y)\)? | *Settled* | Proved in Proposition [[#prop-scaling]](1)–(2) and Theorem A(3): \(\deg(\mu_n\vert_Y) > 0\) is always positive for holomorphic \(\mu_n\) and invariant under sign flips of \(n_i\) (as \(-N_i = N_i\)), while \((\mu_n)_*\) multiplies \([Y]_d\) by \(\prod n_i^{d_i}\); thus \(-\frac{1}{C}[Y]_d\) is realized whenever some \(d_i\) is odd, and can be obstructed by K\"ahler positivity when all \(d_i\) are even. |
+| Can two distinct nonzero multidegrees \(d \ne d'\) always be balanced simultaneously? | *Settled (No)* | The polyhedra \(P_p(Y,d)\) form the normal fan of the M-convex function \(e \mapsto m_e\); on a \(2\)-isogeny \(Y \subset E_1 \times E_2\), \(P_2(Y,(2,0))\) and \(P_2(Y,(0,2))\) are disjoint (verified in =ex1b=). |
+| Does Paper A's "in particular ... is an algebraic cycle" corollary extend automatically to products of higher-dimensional abelian varieties? | *Settled (No without extra hypothesis)* | Requires integral algebraicity of the \(d\)-block K\"unneth projector (automatic for elliptic curves, principally polarized abelian surfaces, or \(d_i \in \{0, 2g_i\}\) on factors of dimension \(\ge 2\); not automatic for general abelian varieties of dimension \(\ge 2\)). |
+| Does balancing extend to crystalline homology/cohomology at the defining prime \(\ell = p = \operatorname{char}(K) > 0\)? | *Open (out of scope)* | Corollary [[#cor-ladic]] covers all \(\ell \ne \operatorname{char}(K)\) via separable \(\ell\)-power isogenies. The \(\ell = p\) case requires crystalline cycle-class pushforwards for inseparable isogenies \([p]\); deferred to finite-field work (C1321) if needed. |
+
+No unresolved mystery remains within the scope of this task (complex tori, complex abelian
+varieties, pure lattices, and \(\ell\)-adic homology for \(\ell \ne \operatorname{char}(K)\)).

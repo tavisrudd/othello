@@ -1,0 +1,10 @@
+OK ex1_two_elliptic_isogenies                  checked= 3 multidegrees
+OK ex2a_three_elliptic_dim1                    checked= 6 multidegrees
+OK ex2b_three_elliptic_dim2                    checked= 6 multidegrees
+OK ex3a_cm_Qi_four_curves_dim2                 checked= 6 multidegrees
+OK ex3b_cm_Qsqrtm3_three_curves_dim1           checked= 6 multidegrees
+OK ex4_mixed_surface_and_two_elliptic          checked= 9 multidegrees
+OK ex5a_three_simple_surfaces_Qzeta5_dim2      checked=15 multidegrees
+OK ex5b_three_simple_surfaces_Qzeta5_dim4      checked=15 multidegrees
+OK ex6_paper_a_trivalent_unbalanced            checked= 3 multidegrees
+REPLAY PASS: 9 featured cases, 69 multidegree instances, 39 odd-slot sign flips verified independently in PARI/GP.
