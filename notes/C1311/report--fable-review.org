@@ -892,3 +892,265 @@ says nothing about stable rationality of the six-axis members.
    redirect the octet search to glued fourfolds only.
 5. Have the geometric reduction in the centre calculation read by
    someone with the sharpness paper open.
+
+* Compression opportunities
+:PROPERTIES:
+:CUSTOM_ID: compression
+:ID: org:01a2393e-88b7-729a-babf-140d18304b01
+:ADDED: [2026-12-02 Wed 17:12]
+:END:
+
+Read for this section: [[file:report--quartic-cm-surfaces.org][the quartic CM report]] and
+[[file:report--fourier-priority-audit.org][the Fourier audit]] in full, and the four-slot section of the
+normalization report. The sharpness-axis and even-axis reports of commit
+=a2a4c3ad4= were not read. Nothing below was executed; the proposals are
+proof sketches for the C1311 agent to write up and check. Where I see no
+compression I say so.
+
+** 1. The main theorem: four lemmas, no case analysis, no certificate
+:PROPERTIES:
+:CUSTOM_ID: compress-main
+:ID: org:01a2393e-88b7-729a-babf-140cde7e9bbc
+:ADDED: [2026-12-02 Wed 17:12]
+:END:
+
+The proof of codimension two and three does not need the tree at all.
+It compresses to the following chain, each step with a hand proof
+already present somewhere in the reports.
+
+- /Lemma A (class formula)./ Transversal determinants over the covolume
+  of the column lattice.
+- /Lemma B (balancing)./ As in the normalization report.
+- /Lemma C (free row), one statement for both codimensions./ Fix
+  \(2m-1\) rational rows and let the last row \(r\) range over
+  \(\mathbf Q^m\). The multilinear class is linear in \(r\), so its
+  image is a rational subspace \(W_{\mathbf Q}\) of the Hodge space, and
+  by Lemma B every primitive vector of the saturation \(W\) is
+  algebraic. For \(m=2\) with rows \((1,0),(0,1),(1,1)\) the map is an
+  isomorphism onto the whole rank-two block; this is the existing
+  balanced four-slot proof. For \(m=3\) with Veronese rows it is an
+  isomorphism onto the kernel of five evaluations.
+- /Lemma D (separation)/, needed only for \(m=3\).
+- Künneth reduction with Imai, and the CM lemma.
+
+Two further shortenings inside this chain:
+
+- In Lemma D use all six free slots, as the separation section itself
+  remarks. The projected evaluation map is then constant in every
+  variable, which contradicts the four-dimensional span in one line; the
+  paragraph about specializing five variables and the pencil in the
+  sixth disappears. The cost is a longer generating list, which nobody
+  uses.
+- State Lemma C for arbitrary fixed rows, not only Veronese rows. The
+  Veronese choice is needed only to identify the image with an
+  evaluation kernel, which is what Lemma D consumes.
+
+What this removes from the proof of record: the apartment and tripod
+bases, the star and binary-hull analysis, the distinct-branch basis, and
+the clustered, four-deep, resonant, one-edge and six-slot-power reports.
+They remain as results on exact quotients, not as dependencies. I
+estimate the main theorem at five to six manuscript pages.
+
+Certificates: none is load-bearing for the main theorem even now. After
+the rewrite this should be said explicitly; =free-row-generation.json=,
+=quartet-transfer.json= and the sextet certificates are examples and
+normalization controls.
+
+Where no compression is available. I do not see a uniform
+unit-leading-word or representation-theoretic statement over
+\(\mathbf Z\) that replaces Lemma C and Lemma D. Leading-word bases
+exist exactly where the generators can be chosen with one dominant
+coordinate (apartment, tripod, CM, distinct branches, separated depths).
+A general sextet has no such basis known, and the unbounded
+indecomposable quotients show that no basis built from divisor-type
+tensors can exist. The "finite list of abelian threefolds" is an
+artifact of the three-probe interpolation and is harmless; it can be
+replaced by the phrase "primitive vectors of the kernels \(W\)", but the
+kernels themselves cannot be avoided by anything I can see. The
+three-probe interpolation also has to stay: passing to a larger residue
+field would give test directions that are not rational, and the
+realization needs rational planes.
+
+Confidence: high that the four-lemma chain is complete (it is the chain
+I verified). Risk: low; the only thing dropped is case analysis that the
+chain never used.
+
+** 2. Leading words: one shared lemma, and what the quartic Smith forms resist
+:PROPERTIES:
+:CUSTOM_ID: compress-leading
+:ID: org:01a2393e-88b7-729a-babf-140b3541c285
+:ADDED: [2026-12-02 Wed 17:12]
+:END:
+
+/A shared lemma./ Four arguments are the same argument: the apartment
+basis, the tripod basis, the elliptic CM lemma, and the "two conjugate
+components" case of the quartic report. Proposed statement, in two
+parts.
+
+- /Unit leading words./ Let \(T\) be a tensor product of free modules
+  over a discrete valuation ring with ordered letter bases, ordered by
+  comparing words at the greatest differing slot. If a set of elements
+  of a saturated sublattice \(H\subset T\) has pairwise distinct leading
+  words with unit coefficients, and their number is the rank of \(H\),
+  they form a basis of \(H\). Leading words multiply over disjoint
+  supports.
+- /Ballot parse./ Given pair tensors with unit leading words \(xy\)
+  (for an admissible ordered pair) and \(yy\), every word in which each
+  \(x\) can be matched to a later admissible \(y\) is the leading word
+  of one product; the count is the ballot sum, \(\binom{2h}{h}\) when
+  both types are available everywhere and the Catalan number when only
+  \(xy\) is.
+
+The tripod is the same lemma with "admissible" meaning "same arm" and
+\(yy\) allowed across arms. This is one page shared by both papers and
+replaces four separate proofs.
+
+The distinct-branch Catalan basis is *not* subsumed by the ballot parse:
+its generators are blocks of every even size with leading words of
+shape \(1^k0^{k+2}\), and its count is by plane trees. It does use the
+first part of the lemma. It can instead be merged with the depth-gap
+theorem: one theorem whose hypothesis is "at the selector the weighted
+coefficient is the strict minimum, or all contacts vanish and ties are
+broken by the fixed order", with the triangular argument covering ties
+and the uniqueness argument covering contacts. Risk: the two regimes
+handle equal depths differently, and a merged statement must keep the
+tie case visibly separate.
+
+/The two graded Smith calculations./ I tried the obvious hand argument
+and it fails, which is worth recording. In the residue algebra
+\(k[u_i]/(u_i^4)\) the pair classes are the principal ideal generated by
+\(\tau_{ij}=(u_i^4-u_j^4)/(u_i+u_j)\), since \(T_j=\pm u_i^jT_0\) and
+\(T_0=\tau_{ij}\) generates the annihilator of \(u_i+u_j\). So the span
+in question is the ideal \(I=(\prod_{e\in M}\tau_e)_M\) over perfect
+matchings, and the claim is \(\dim_kI=\binom{2r}{r}^2\). With leading
+term \(u_i^3\) for \(\tau_{ij}\), monomial multiples of the generators
+give only 28 distinct leading monomials on four slots, not 36: the
+matchings \(\{13,24\}\) and \(\{14,23\}\) share their left endpoints.
+The remaining eight come from differences of generators. A hand proof
+therefore needs the initial ideal of \(I\), which is a real computation
+and, for all \(r\), the open problem the report already lists.
+
+What can be done instead:
+
+- Reformulate the certificate as the statement "\(I\) is the reduction
+  of the ideal of functions vanishing at the unbalanced points of the
+  grid \(\{u_i^4=\pi\}\)", and certify it by a Gröbner basis of \(I\)
+  over \(\mathbf Z\) with all leading coefficients \(\pm1\) for four and
+  six slots. That is a list of polynomials a reader can check by
+  reduction, and it is prime-independent by inspection, in place of
+  Smith forms of matrices with 256 and 4096 rows.
+- Use the symmetric group on slots and the sign \(u\mapsto-u\) to cut
+  the six-slot computation down to orbit representatives.
+
+No hand argument is available today. Confidence that a unit-coefficient
+Gröbner certificate exists: moderate; it is equivalent to what the Smith
+forms already assert.
+
+** 3. Depth-gap theorem and the selector count
+:PROPERTIES:
+:CUSTOM_ID: compress-selectors
+:ID: org:01a2393e-88b7-729a-babf-140a506aeeb5
+:ADDED: [2026-12-02 Wed 17:12]
+:END:
+
+The count needs only half of its present proof. Distinct selectors give
+classes with independent reductions inside a lattice of rank \(C_m\),
+so there are *at most* \(C_m\) selectors for free. What must be proved
+is only that there are *at least* \(C_m\): an injection from plane trees
+with \(m\) edges to selectors together with the witnessing partition.
+The completeness paragraph of the distinct-branch report (every
+witnessing shuffle is found by the greedy parse) can be deleted, and the
+statement "exactly \(C_m\)" becomes a corollary of the theorem instead
+of an input. The brute-force enumeration I ran is then a sanity check
+with no role in the proof.
+
+I looked for a closed-form membership test and did not find one: the
+suffix condition "zeros exceed ones by at least two after every one" is
+necessary but admits \(\{1,3\}\) on six slots, which is not a selector.
+The greedy description is the natural one. No further compression.
+
+For the two binary eightfold families I see no hand derivation of the
+common intercept \(N-2\); the report's own mystery ledger says the same.
+A smaller check is available: the conclusion "every integral Hodge
+class is algebraic" needs only the full-support ranks, because supports
+of size at most six are covered by the main theorem. The sub-support
+ranks are needed only to identify the decomposable part \(P\). Splitting
+the certificate along that line makes the algebraicity half much
+smaller and independent of most rank jobs.
+
+** 4. One closure lemma for split products
+:PROPERTIES:
+:CUSTOM_ID: compress-closure
+:ID: org:01a2393e-88b6-758f-94aa-0c2abd19bd82
+:ADDED: [2026-12-02 Wed 17:12]
+:END:
+
+The split-cover lemma and the three numbered deductions of the Fourier
+audit are instances of one statement.
+
+/Lemma (correspondence closure)./ For products \(X,Y\) of smooth
+projective curves, any class \(\kappa\in R(X\times Y)\) acts by
+\(\alpha\mapsto\mathrm{pr}_{Y*}(\mathrm{pr}_X^*\alpha\cdot\kappa)\) and
+maps \(R(X)\) into \(R(Y)\).
+
+Proof: pullback and cup product preserve \(R\) by definition, and
+projection along one curve preserves \(R\) by the three-component
+Künneth expansion of a divisor.
+
+Everything else is a list of kernels lying in \(R\): graphs of
+morphisms (transverse intersection of coordinate divisors), integral
+Künneth projectors (points and diagonals), and on elliptic products the
+Poincaré exponential (divided powers of a divisor: a one-factor
+component has square zero, a pair component has half-square an integer
+multiple of two points, and the binomial formula for divided powers).
+Pontryagin product and its divided powers follow by conjugating with
+Fourier. This replaces the separate proofs in the octet section and in
+the audit by one lemma and one table of kernels, and it makes the
+escape route explicit: the class of a non-split abelian subvariety is
+not the action of any kernel in \(R\).
+
+Confidence: high. Risk: the divided-power step is specific to elliptic
+factors; for curves of higher genus the lemma still holds but the
+Poincaré kernel is not available, so the Fourier row of the table must
+be stated for elliptic products only.
+
+** 5. Smaller checks for load-bearing certificates
+:PROPERTIES:
+:CUSTOM_ID: compress-certs
+:ID: org:01a2393e-88b6-758f-94aa-0c29083d9762
+:ADDED: [2026-12-02 Wed 17:12]
+:END:
+
+| Certificate               | Role                                             | Smaller equivalent check                                                                          |
+|---------------------------+--------------------------------------------------+---------------------------------------------------------------------------------------------------|
+| =hodge-lattice.json=      | control for the six-axis degree-four statement   | ranks of the product image modulo 2 and 3 only; away from 6 the lattice is a self-power           |
+| =octet-depth.json=        | load-bearing for the two eightfold families      | split into full-support ranks (algebraicity) and sub-support ranks (identification of \(P\))      |
+| =cyclotomic-surface.json= | load-bearing for the quartic theorem             | unit-coefficient Gröbner basis of the matching ideal, or one explicit minor of determinant ±1     |
+| =free-row-generation.json= | example only                                    | none needed                                                                                       |
+| =quartet-transfer.json=   | example and normalization control                | none needed once the balanced four-slot proof is the proof of record                              |
+| =fable-conic.json=        | load-bearing for the centre exclusion            | already minimal                                                                                   |
+
+In the first row the full Smith form of the degree-four product lattice
+can be dropped without loss, because the only primes at which the
+six-axis lattice differs from a self-power are two and three.
+
+** Summary by payoff
+:PROPERTIES:
+:CUSTOM_ID: compress-summary
+:ID: org:01a2393e-88b6-758f-94aa-0c28e3848cd6
+:ADDED: [2026-12-02 Wed 17:12]
+:END:
+
+1. Four-lemma proof of the main theorem with the unified free-row
+   lemma; removes all tree case analysis and every certificate from the
+   proof of record.
+2. Correspondence-closure lemma with a table of kernels; replaces the
+   split-cover lemma and the Fourier deductions.
+3. Shared unit-leading-word and ballot-parse lemma for the apartment,
+   tripod, elliptic CM and quartic split cases.
+4. Selector count reduced to an injection; completeness paragraph
+   deleted.
+5. Certificate splits and modular replacements in the table above.
+6. No compression found for: the separation lemma beyond the six-slot
+   shortcut, the totally ramified quartic computation, the intercept of
+   the two eightfold families, and the balancing lemma.
