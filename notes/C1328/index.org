@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1328
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Author requested the AME leakage upgrade, Lean assessment and cold review after the 2026-12-03 literature comparison.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:ID: org:01a23e24-4a15-704d-b4db-e4515c40213a
+:ADDED: [2026-12-03 Thu 16:01]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-03 Thu 16:02]
+  Note: Revise the AME paper and test the companion.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:END:
+#+title: C1328 — Bound worst-case encoded gate error from the average leakage of a physical product unitary
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23e24-4a15-704d-b4db-e450488cf390
+:ADDED: [2026-12-03 Thu 16:01]
+:END:
+
+Bound worst-case encoded gate error from the average leakage of a physical product unitary
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23e24-4a15-704d-b4db-e44f0f70d442
+:ADDED: [2026-12-03 Thu 16:01]
+:END:
+
+=papers/ame_lu/=, its owned Lean companion and =notes/C1328/=. Include a reproducible PDF, the operational corollary with the small-leakage hypothesis and the four-party constant, a precise formal-coverage statement, and a fresh journal-style referee report.
+
+* TODO Bound worst-case encoded gate error from the average leakage of a physical product unitary
+:PROPERTIES:
+:ID: org:01a23e24-4a15-704d-b4db-e44e5ed8789c
+:ADDED: [2026-12-03 Thu 16:01]
+:END:
+
+Compare the released Theorem 6.7 and Corollary 6.10 with the operational estimate and verify the two uniformity regimes. Use the existing paper and export gates. The comparison of the relevant literature is in
+=notes/ame-lu/2026-12-03-association-and-leakage-literature.org=.
