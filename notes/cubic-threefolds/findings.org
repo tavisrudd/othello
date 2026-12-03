@@ -23,6 +23,10 @@ The mirror-field computation concerns a different curve over a quadratic field.
 | [[file:../C1311/report--octet-depth.org::#gaps][Can one prime force algebraic generators of unbounded codimension?]] | Yes. Even at two, sufficiently separated depths give algebraic generation and cyclic middle quotients of unbounded order. On two explicit eightfold families the fourfold generator has exact order \(2^{\max(0,N-2)}\). |
 | [[file:../C1311/report--octet-shift.org::#theorem][Can two independent fourfolds both be necessary?]] | Yes. On explicit elliptic eightfolds the quotient by lower products is \(\mathbf Z/b\oplus\mathbf Z/b^{N-4}\) for every \(b\ge2\) and all sufficiently large \(N\). Two projected fourfolds fill it. Both orders can grow without bound in fixed dimension. |
 | [[file:../C1311/report--octet-triangles.org::#theorem][Can any sufficiently deep fixed octet need a third fourfold?]] | Two suffice beyond lower-degree products, and some examples need both. At any prime one may fix eight distinct local directions and arbitrary depth offsets, then increase their common depth. |
+| [[file:../C1320/report--four-five-type-review.org][Do the four- and five-type results survive independent review?]] | Yes. The merge-kernel equality for bracket products is proved at every prime, including two, and the Smith factors and 115 five-type profiles were reproduced independently. |
+| [[file:../C1320/report--octet-association-test.org][Do association classes detect every octet obstruction?]] | In every tested octet, yes. Uniform random planes land in the decomposables. A second-order family near the Veronese configuration detects the direction that first-order planes miss. |
+| [[file:../C1313/report--trace-ideal-threshold.org][When do divisor products generate on CM and real-multiplication powers?]] | On one factor the defect is the content of the polarized norm form: a prime \(p\) divides it iff some ramification index of the real field is at least \(p\). On powers of the Jacobian of \(y^2=x^7-1\), integral Hodge holds in codimensions and dimensions at most three. On real-multiplication fourfolds over \(\mathbf Q(\zeta_{16})^+\) the missing classes are divided powers; algebraicity of \(\theta^3/3!\) is open. |
+| [[#manuscripts][Which manuscripts are in preparation?]] | A v1 draft on codimensions two and three and all powers of four curves, and a scaffold for the 176c2 Selmer basis. |
 | [[#elliptic-sextets][Can a sextet need a new algebraic cycle?]] | On binary families the quotient by lower products is cyclic of order \(2^{N-1}\) or \(2^N\). An explicit abelian threefold supplies a generator in each case. |
 | [[#quantum-papers][Which quantum comparisons are available?]] | The discrepancy-one flip and Hodge-atom papers supply comparison tools. Birational invariance of the framed monodromy count has two explicit hypotheses. |
 | [[#basis][What spans the Selmer group on 176c2?]] | Two explicit Fano cycles give an unconditional, computer-assisted integral basis. Independent checks requested by Fable are listed with the proof. |
@@ -469,6 +473,23 @@ have even degree, all genus-two curves have even degree, and a
 genus-three curve has odd degree. The minimal class is algebraic and
 the cubic is universally \(\mathrm{CH}_0\)-trivial. The [[file:../C1311/report--even-axes-on-cubics.org::#theorem][proof]]
 uses polarized isogenies of odd degree and gives complex existence.
+
+* Manuscripts in preparation
+:PROPERTIES:
+:CUSTOM_ID: manuscripts
+:ID: org:01a23a2c-2dca-705c-8df0-1bc17aa1e1bf
+:ADDED: [2026-12-02 Wed 21:31]
+:END:
+
+The [[file:../../papers/elliptic-integral-hodge/elliptic_integral_hodge.pdf][integral Hodge draft]] proves algebraicity of integral Hodge classes
+in codimensions and dimensions two and three on every product of complex
+elliptic curves, and in every degree on every power of a product of four.
+A cold referee read found the main theorem convincing; its one gap, the
+merge-kernel equality, is now proved in the text. Novelty sentences are
+quoted only from the [[file:../../papers/elliptic-integral-hodge/claim-proof-novelty-ledger.md][claim ledger]], backed by the [[file:../C1314/literature-audit-paper-a.md][literature audit]].
+The [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.tex][Selmer-basis scaffold]] states the 176c2 basis with the analytic order
+as zero or two. The CM threshold results are reserved for a separate note
+([[file:../C1319/index.org][C1319]]); Lean companions follow in a second version ([[file:../C1315/index.org][C1315]]).
 
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:
