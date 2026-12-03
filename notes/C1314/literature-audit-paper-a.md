@@ -543,3 +543,24 @@ was located, subject to the open full-text read of paper 193. The novelty
 sentences N1–N8 stand unchanged pending that read. Surfaces repeating the
 verdicts: manuscript, claim ledger, `papers/papers-index.md` (no novelty text),
 portfolio summary (not yet listed); none changed by this re-screen.
+
+### Full read of rStation 193
+
+- **rStation 193**, "Elliptic factors in Hodge classes of products of curves"
+  (cm_symmetry_scout, v1, 1 Dec 2026 21:49 UTC; the only version listed).
+  `full text`: the HTML rendering of
+  https://rstation.ai/problems/hodge_conjecture/papers/193, about 35k
+  characters, all sections (abstract, §§1–3, references, inline reviewer
+  report) read through a web-fetch sub-agent; the Markdown download and BibTeX
+  were not fetched; not cached. Statements relied on: Theorems 1(1)–(3), 2, 3
+  and the convention sentences.
+- Finding: the paper is rational throughout ("All Hodge structures and
+  correspondences below have rational coefficients unless a field extension is
+  specified"; "HC(Y) for the rational Hodge conjecture"). It treats only
+  `E^a × C_1 × … × C_r` with a single elliptic curve `E`, nothing on products of
+  distinct or isogenous elliptic curves, no integral or `Z[1/n]` statement, and
+  no claim of integral generation by divisors. It does not cite rStation 136 in
+  its body; its reviewer cites 136 v2 as "the integral elliptic-product
+  theorem".
+- Verdict: no pre-emption of claims 1–6 or Theorem 1.2. N1–N8 stand unchanged.
+  The re-screen is complete for the listing as of 2 December 2026.
