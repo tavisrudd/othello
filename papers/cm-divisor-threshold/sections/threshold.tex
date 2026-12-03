@@ -24,7 +24,8 @@ For each prime \(p\),
  \quad\Longleftrightarrow\quad k\ge p
  \quad\text{and some }v\mid p\text{ has } e_v\ge p .
 \]
-No principal polarization is required.
+No principal polarization is required. In codimension zero the empty
+product generates the Hodge lattice.
 \end{theorem}
 
 The proof uses a local determinant pairing to represent a Hodge class
@@ -82,7 +83,14 @@ is its multiplier ring
  (E\otimes\Q_p)\cap\operatorname{End}_{\Z_p}(L_k).
 \]
 
-We show that this ring is \(E\). After finite unramified extension
+The following lattice statement identifies this multiplier ring.
+
+\begin{lemma}[Integral multiplier ring]\label{lem:multiplier-ring}
+With \(L_k\) and \(E\) as above, the integral multiplier ring of \(L_k\)
+in \(E\otimes\Q_p\) is \(E\).
+\end{lemma}
+\begin{proof}
+After finite unramified extension
 to a discrete valuation ring \(W\), \(R_W=R\otimes W\) is monogenic.
 Indeed, split its residue fields and take a uniformizer in each
 totally ramified factor. Shift these generators so their residues
@@ -99,11 +107,15 @@ is divisible over \(W\) by the Vandermonde determinant and the
 quotient is symmetric. Evaluation in \(R_W^{\otimes k}\) expresses
 the exterior basis element as a symmetric operator applied to
 \(1\wedge z\wedge\cdots\wedge z^{k-1}\).
-Consequently \(L_k\otimes W\) is cyclic and faithful for \(E_W\),
-hence its regular module. Every integral operator commuting with
-\(E_W\) is then multiplication by an element of \(E_W\). This applies
-to the multiplier ring since its rational algebra is commutative.
-Faithful flatness gives the equality over \(\Z_p\).
+The map from \(E_W\) to \(L_k\otimes W\) taking an operator to
+its value at this cyclic vector is surjective. Its kernel kills the
+entire module by commutativity and hence vanishes by the definition
+of \(E_W\) as an image. Thus \(L_k\otimes W\) is the regular module.
+Every integral operator commuting with \(E_W\) is then multiplication
+by an element of \(E_W\). This applies to the multiplier ring since its
+rational algebra is commutative. Faithful flatness gives the equality
+over \(\Z_p\).
+\end{proof}
 
 \subsection{Transfer and the residual tuples}
 
@@ -142,10 +154,11 @@ evaluation has nilpotent kernel and residue field equal to the
 base residue field. Its idempotent acts on the exterior power
 as the projection onto the tensor product of local exterior powers
 of degrees \(\mu_i\). This projection is nonzero exactly when
-\(\mu_i\le e_i\) at each residual point \(i\). These are all the
-residual characters of \(E_W\), since its action on the exterior
-power remains faithful after reduction by the regular-module
-description.
+\(\mu_i\le e_i\) at each residual point \(i\) of length \(e_i\).
+The action of \(E_W\) is faithful by definition before reduction.
+After reduction it is still faithful because the module is regular
+by the proof of Lemma~\ref{lem:multiplier-ring}. Thus the surviving
+orbit components give exactly the residual characters of \(E_W\).
 
 At such a character the transfer evaluated on \(b\in B/pB\) is
 \(\prod_i\mu_i!\) times the sum of the distinct ordered residue
@@ -153,9 +166,11 @@ evaluations of \(b\) in the orbit. The distinct evaluations are
 independent, as seen by applying them to the corresponding
 idempotents. Hence the transfer vanishes at the character exactly
 when some \(\mu_i\ge p\). This is the stabilizer-order test for
-transfer \cite[Theorem~2.1]{ShankWehlau}. The quotient modulo \(p\)
-is nonzero exactly when an admissible multiset has an entry at
-least \(p\). Such a multiset exists precisely under the two
+transfer \cite[Theorem~2.1]{ShankWehlau}. The residual algebra is
+finite dimensional. An ideal is proper exactly when it is contained
+in a maximal ideal, so the quotient modulo \(p\) is nonzero exactly
+when some residual character kills the transfer. This occurs when
+an admissible multiset has an entry at least \(p\). Such a multiset exists precisely under the two
 conditions of Theorem~\ref{thm:all-degree-threshold}, since the
 total available multiplicity is \(g\ge k\).
 

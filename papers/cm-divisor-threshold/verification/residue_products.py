@@ -1,10 +1,10 @@
 """Build signed divisor-product matrices for the sextic residue algebras."""
+import argparse
 from collections import defaultdict
 from itertools import combinations, product
 import json
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 
 
@@ -153,7 +153,7 @@ def residue_certificate():
                     columns = blocks[key]
                     rows = sorted(set().union(*columns))
                     entries = [[column.get(row, 0) for row in rows] for column in columns]
-                    commands.write(f'checkBlock({entries});\n')
+                    commands.write(f'checkBlock({list(key)},{entries});\n')
                 commands.write("endProfile();\n")
                 cases += 1
         commands.write("quit;\n")
@@ -163,14 +163,27 @@ def residue_certificate():
         )
     if replay.stderr:
         raise SystemExit(replay.stderr.decode())
-    results = [json.loads(line) for line in replay.stdout.splitlines()]
-    if len(results) != cases:
-        raise SystemExit(f"expected {cases} rank records, got {len(results)}")
-    return results
+    profiles, blocks = [], []
+    for line in replay.stdout.splitlines():
+        record = json.loads(line)
+        if "grade" in record:
+            blocks.append(record)
+        else:
+            profiles.append(record)
+    if len(profiles) != cases:
+        raise SystemExit(f"expected {cases} rank records, got {len(profiles)}")
+    return profiles, blocks
+
+
+def json_lines(records):
+    return "".join(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n" for row in records)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 1:
-        raise SystemExit("usage: python3 residue_products.py")
-    for result in residue_certificate():
-        print(json.dumps(result, sort_keys=True, separators=(",", ":")))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--blocks", type=Path, help="save the blockwise rank and minor certificate")
+    args = parser.parse_args()
+    profiles, blocks = residue_certificate()
+    print(json_lines(profiles), end="")
+    if args.blocks is not None:
+        args.blocks.write_text(json_lines(blocks), encoding="utf-8")

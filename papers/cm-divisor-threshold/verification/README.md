@@ -36,11 +36,32 @@ degrees on each factor and algebra component, and by total exponents
 at the real places. `residue_rank.gp` checks each block's exact rank
 and finds a nonzero minor of that size by pivoting modulo 65521. It
 reduces the matrix at every odd prime dividing the minor. In the
-96 records of `residue_products.jsonl`, the only odd rank losses are
+96 model/profile records of `residue_products.jsonl`, the only odd rank losses are
 one in profile (6) and two in profile (3,3), both at three and both
 for the models with a totally ramified real cubic. These ranks give
 the number of cyclic factors, with exponent information supplied
 separately where stated in the paper.
+
+`residue_blocks.jsonl` gives the dimensions, exact ranks,
+minor row and column sets, signed integer determinants, determinant
+factorizations and the odd-prime ranks for the nonempty blocks. Row
+and column indices are one-based. The rows are the ascending exterior
+words that occur in the block. The columns are the recursively generated
+nondecreasing divisor tuples with nonzero products in the block. The
+`grade` array first records the component degrees on each factor and
+then the total exponents at the real places in the model order.
+For a model piece with two conjugate components its exponent is
+recorded at the lower component index and its partner has a zero
+entry. Regenerate both files from the paper root with
+
+```sh
+nix develop .#manuscript -c python3 verification/residue_products.py --blocks residue_blocks.jsonl > residue_products.jsonl
+```
+
+Run this command in a scratch directory containing the source distribution
+if comparing regenerated files with the released checksums. The usual
+verification entry point makes that comparison in a temporary directory.
+
 
 `jacobian_cube.py` checks the coefficients of the Eisenstein model
 against its reduction and recomputes the fourteen graded ranks modulo
@@ -65,7 +86,7 @@ exclusion on basis tuples for the quartic and quintic examples. The
 contents are 8 and 20. Fast mode also recomputes the nine quartic
 maximal-order norm contents. Full mode checks the entire Eisenstein table.
 
-## Fields and ranks
+## Supplement Table S1. Sextic fields and rank checks
 
 Each sextic polynomial below defines its CM field over the rationals. All fourteen have five exact codimension-two profiles and nine exact codimension-three profiles. The last column records the extra modular checks in the two remaining codimension-three profiles.
 

@@ -60,8 +60,9 @@ The full replay requests up to 4 GB of PARI stack.
   each ramified cubic place or over both places of real splitting type
   \((2,1)\). There are 96 model/profile cases. A checked integer rank
   and an exact nonzero maximal minor bound the list of primes in each
-  block. Reduction at those odd primes gives only the four recorded
-  rank losses. The independent torus weight count agrees with the sum
+  block. The public certificate records the dimensions, selected minors,
+  factorizations and odd ranks of all 7,843 nonempty blocks. Reduction
+  at those odd primes gives only the four recorded rank losses. The independent torus weight count agrees with the sum
   of the exact characteristic-zero ranks.
 - The cube calculation checks the Eisenstein power basis at seven
   and uses graded exterior products in Python. The independent
@@ -80,6 +81,27 @@ The full replay requests up to 4 GB of PARI stack.
 These programs verify the arithmetic matrices and norm coefficients.
 The derivation of the lattice and its relation to algebraic cycles
 belongs to the paper proofs.
+
+* Referee response
+:PROPERTIES:
+:ID: org:01a23e1c-4007-710f-821c-45550d467e96
+:ADDED: [2026-12-03 Thu 15:52]
+:END:
+
+The [[file:cold-referee-report.md][PDF-only journal referee]] recommended
+publication after revision, subject to a checkable supplement. The referee
+independently reproduced the quartic unit Smith factors, the two seventh-
+cyclotomic singleton ranks, and all fourteen ranks in the cube calculation.
+
+The revised manuscript labels each computational theorem and corollary.
+Its supplement appendix identifies the version, replay commands and evidence
+for each claim. Supplement Table S1 identifies the field-specific domain,
+and the appendix lists separate outputs for the Smith, divided-square and
+graph-image checks. The odd-prime supplement now records each selected
+maximal minor and the resulting prime-by-prime tests. The proof text
+also isolates the multiplier-ring lemma, explains the reduction of the
+faithful action and the inverse Fourier correspondence, and gives the
+Künneth and column-generation details requested by the referee.
 
 * Mystery ledger
 :PROPERTIES:

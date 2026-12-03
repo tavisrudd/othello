@@ -25,8 +25,9 @@ python3 seventh_cyclotomic.py >"$tmp/seventh"
 cmp "$tmp/seventh" seventh_cyclotomic.jsonl
 python3 jacobian_cube.py >"$tmp/cube"
 cmp "$tmp/cube" jacobian_cube.json
-python3 residue_products.py >"$tmp/residue"
+python3 residue_products.py --blocks "$tmp/residue-blocks" >"$tmp/residue"
 cmp "$tmp/residue" residue_products.jsonl
+cmp "$tmp/residue-blocks" residue_blocks.jsonl
 "${CXX:-c++}" -O2 -std=c++17 jacobian_cube_pfaffian.cpp -o "$tmp/cube-pfaffian"
 "$tmp/cube-pfaffian" >"$tmp/pfaffian"
 cmp "$tmp/pfaffian" jacobian_cube_pfaffian.txt

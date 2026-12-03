@@ -10,7 +10,7 @@
       ]
     },
     "residue-products": {
-      "role": "Computes all codimension-two and codimension-three product ranks on the six odd residue types. Exact ranks and nonzero integer minors bound the odd reduction tests.",
+      "role": "Computes all codimension-two and codimension-three product ranks on the six odd residue types. The public block records give exact integer ranks, selected minors, their factorizations and the odd modular ranks.",
       "checksum_manifest": "verification/SHA256SUMS",
       "commands": [
         "./verification/check.sh --fast",

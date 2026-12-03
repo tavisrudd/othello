@@ -1,4 +1,4 @@
-  1851 check.sh
+  1929 check.sh
   4634 check_results.py
   7374 closeout.gp
   8483 closeout.json
@@ -8,16 +8,17 @@
    924 content-smoke.txt
   2858 cyclotomic-surface.gp
    234 cyclotomic-surface.json
-  1372 evidence.json
+  1418 evidence.json
    624 jacobian_cube.json
   2341 jacobian_cube.py
   3671 jacobian_cube_pfaffian.cpp
     75 jacobian_cube_pfaffian.txt
   3966 modular-ranks.gp
   1092 modular-ranks.json
+1822123 residue_blocks.jsonl
   8528 residue_products.jsonl
-  7092 residue_products.py
-  1105 residue_rank.gp
+  7570 residue_products.py
+  1582 residue_rank.gp
   4096 rm-fourfold.gp
   2739 rm-fourfold.json
    214 seventh_cyclotomic.jsonl
@@ -25,4 +26,4 @@
   6354 trace-ideal-four-factor.json
  13347 trace-ideal.gp
  18262 trace-ideal.json
-104743 total
+1927945 total

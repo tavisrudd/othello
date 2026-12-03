@@ -48,8 +48,9 @@ The trace ideal is the unit ideal at odd primes and \(2O\) at two,
 since the two residue conjugates agree and \(\Tr(1)=2\).
 
 For a totally ramified cubic, \(m(1,1)=2\) and
-\(m(1,b)=\Tr(b)-b\). As \(2b=\Tr(b)m(1,1)-2m(1,b)\), their span contains \(2R\), and
-at odd primes it is all of \(R\). At two put \(k=O/2\) and let \(\tau\)
+\(m(1,b)=\Tr(b)-b\). The identity \(2b=\Tr(b)m(1,1)-2m(1,b)\)
+puts \(2R\) in the span of the values of \(m\) on \(R\times R\).
+At odd primes this span is all of \(R\). At two put \(k=O/2\) and let \(\tau\)
 be the residue map from \(R/2R\) onto \(k\). The trace reduces to
 \(3\tau=\tau\). Hence \(m(a,b)\) reduces to \(\tau(a)b+\tau(b)a\).
 These elements span precisely \(\ker\tau\), as one sees by taking
@@ -87,8 +88,10 @@ leading words are \(xy\) and \(yy\).
 
 Use every word for which each suffix has at least as many \(y\)'s as
 \(x\)'s. Match each \(x\) to a later \(y\) and pair the remaining \(y\)'s.
-The corresponding product has that word as leading word with unit
-coefficient. The reflection principle counts \(\binom{2h}{h}\) such
+For example, \(xyyy\) gives the leading word of the first pair
+tensor in slots \(1,2\) times the second in slots \(3,4\).
+The corresponding product has the prescribed leading word with
+unit coefficient. The reflection principle counts \(\binom{2h}{h}\) such
 words, the entire invariant rank by the two opposite weights. The unit
 triangular minor gives integral generation, also for ramified quadratic
 algebras and in residue characteristic two. An odd number of singleton
@@ -98,7 +101,7 @@ lattice is a direct summand of its ambient free module. Faithful flatness
 descends the conclusion.
 \end{proof}
 
-\begin{theorem}[Quartic CM surfaces]\label{thm:quartic-cm}\evidence{sextic-power-replay}
+\begin{theorem}[Quartic CM surfaces, computer-assisted]\label{thm:quartic-cm}\evidence{sextic-power-replay}
 On powers of a simple quartic CM surface, divisors generate the integral
 Hodge classes in codimensions two and three after inverting two, and
 integrally if the real quadratic discriminant is odd. For even real
