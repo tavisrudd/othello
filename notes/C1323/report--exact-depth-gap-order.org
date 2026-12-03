@@ -1,0 +1,84 @@
+#+title: Exact order of the primitive class in the fixed-prime depth-gap family
+#+date: 2026-12-03
+
+* Exact cyclic order
+:PROPERTIES:
+:ID: org:01a23cdf-2359-71d8-8cbc-82ef18d2e786
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+In the family of Paper A's Corollary on cyclic quotients of large order, let \(n=2m\ge4\), \(x_i=(1,i-1)\), \(z_i=(0,1)\), \(T=\sum_{j=1}^{n-1}v_p(j!)\), \(d_i=i(T+1)+e\), and \(a=\lfloor\log_p(n-1)\rfloor\). Then, for every prime and every \(e\ge0\),
+\[
+ H/\Pi\simeq\mathbf Z/p^{\,d_1-a}.
+\]
+Here \(H\) is the multilinear integral Hodge block and \(\Pi\) is spanned by products on complementary positive even supports. The exponent \(d_1-a\) is the shortest pendant length. The same proof applies to these rays with arbitrary depths \(d_1>T,\ d_{i+1}-d_i>T\), locally at \(p\). The geometry of the contact residues is used in proving sharpness. [[file:../../papers/elliptic-integral-hodge/sections/06-tree-criterion-and-fixed-prime-generators.tex][Paper A, depth-gap theorem and unbounded-order corollary]]
+
+* Shorten until the first branch
+:PROPERTIES:
+:ID: org:01a23cdf-2359-71d8-8cbc-82ee2b747254
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Write \(s=d_1-a\), \(b_i=d_i-s\), so \(b_1=a\), \(b_i>T\) for \(i>1\), and consecutive gaps exceed \(T\). The integrality tests for an invariant form use either \(x_i\) or \(p^{b_i}z_i\) in each slot. For a block \(B\) of size \(2r\) write \(G_B\) for the Veronese determinant and \(I_B\) for its first \(r-1\) indices. The cited theorem proves that all word evaluations below transverse cardinality \(r-1\) vanish and that the valuation of the unweighted \(I_B\)-evaluation is at most \(T\), by its two Vandermonde factors. For \(r\ge2\) the least valuation is attained uniquely there. Any competitor of the same cardinality increases the total depth by more than \(T\). One of larger cardinality costs at least the depth of the \(r\)-th slot of \(B\) beyond the minimal sum, also more than \(T\).
+
+For a pair \(i<j\) the nonzero possibilities are \(j-i,-p^{b_i},p^{b_j}\). The empty word always minimizes. Only the word transverse at 1 can tie, and then \(i=1,\ v_p(j-1)=a\). Divide each form by its content and rescale by a unit to make the selector coefficient one. Every extra surviving entry strictly increases cardinality. On each even support use the Catalan-sized family of partitions with distinct selectors supplied by the plane-tree proof in Paper A. Ordered by selector size, the selected evaluations of their products form a triangular matrix modulo \(p\) with unit diagonal. Hence these products are an integral basis: they span rationally by dimension and every integral form has integral coordinates by inversion of this minor. This proof includes \(b_1=0\).
+
+* A two-block product realizes the sharp bound
+:PROPERTIES:
+:ID: org:01a23cdf-2359-71d8-8cbc-82ed428ae5b5
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Put \(C=\{2,\ldots,m-1\}\), \(I=C\cup\{1\}\). For each \(m\le j\le2m\) multiply the normalized pair on \(\{1,j\}\) by the normalized single block on its complement. The latter has unique selector \(C\), also for \(m=2\) where it is a pair avoiding 1. The reduction in word coordinates is exactly
+\[
+ e_C-\overline{p^a/(j-1)}\, e_I.
+\]
+The quotient is taken in \(\mathbf Z_p\) before reduction. If \(a=0\), the denominators are distinct nonzero residues. If \(a>0\), the interval \([m-1,2m-1]\) contains a multiple of \(p^a\) (use \(p^a\) itself if it lies in the interval, otherwise round \(m-1\) up to a multiple), and a nonmultiple. All denominators are below \(p^{a+1}\). Thus the difference of two reductions is a nonzero multiple of \(e_I\). The single full block reduces to \(e_I\); the selected reductions are independent. At least one of these two-block products therefore has a unit coordinate on the full block at \(b\).
+
+Increasing all depths by \(s\) multiplies the content of a \(2r\)-block by \(p^{(r-1)s}\), since the selector remains minimal and any pair tie is broken in favor of its empty word. In the common rational invariant space a normalized \(k\)-block product becomes \(p^{-(m-k)s}\) times its old value, with compatible unit normalizations. Its coordinate on the new full block is consequently \(p^{(k-1)s}\) times the old coordinate. The supportwise bases show that *every* proper product expands into normalized partition products with \(k\ge2\). Hence the top coefficient is always divisible by \(p^s\); the two-block witness attains it. All other basis vectors are proper products. This proves the local cyclic order. Away from \(p\) the original family's lattices agree and matching products generate integrally, giving the global conclusion.
+
+The largest contact of the first ray with another ray is \(a\), attained at \(j=1+p^a\) (any \(j\) for \(a=0\)). The other rays include one in a different direction from that partner when viewed from the splitting vertex. Thus the first leaf meets the hull of the others at depth \(a\). Every other contact is at most \(a\), and all other depths are larger. This gives the asserted shortest arm. With \(a=0\) at least three distinct residue directions meet at the root.
+
+* Remaining scope
+:PROPERTIES:
+:ID: org:01a23cdf-2359-71d8-8cbc-82ec6a67af2a
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+A fresh gpt-6-astra read checked the proof against the stated selector theorem, including arity four, all primes and zero first shortened depth. The argument uses the two distinct tail residues above. The general shortest-arm assertion fails on the six-leaf example below. The two-generator octets on C1320 also prevent a universal cyclic formula without hypotheses.
+
+* A depth-gap sextet with six leaves disproves the general pendant law
+:PROPERTIES:
+:ID: org:01a23cdf-2359-71d8-8cbc-82eb367682b1
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+At three take slopes \((0,3,1,2,4,5)\), the usual vertical transverse vectors, and depths \((4,8,12,16,20,24)\). There are exactly three pairs of contact one and all other contacts vanish. Hence \(T=3\), the first depth and all gaps exceed \(T\). All six slots are leaves, with pendant lengths \((3,7,11,15,19,23)\). The quotient is cyclic of order *81*, whereas the least arm predicts 27. Thus a correction which only changes the treatment of interior or coincident slots cannot repair the general assertion.
+
+The failure has a direct explanation. Shorten the depths by three as in the proof above. Every quartet then reduces to its singleton selector. The only pair with an extra surviving coordinate at 1 is the pair \(\{1,2\}\). Its complementary quartet has selector \(\{3\}\), so their product has no coefficient on the top selector \(\{1,2\}\). Every other pair times a complementary quartet also has zero coefficient there, as does any product of three pairs. The supportwise bases at shortened depths therefore put the top coefficient of *every* proper product in \(3\mathbf Z_3\). Transport back to the original depths gives divisibility by at least \(3^4\), already refuting the shortest-arm prediction without a computer. The exact lattice test supplies the matching upper bound.
+
+For general frames in the depth-gap regime there is an exact finite replacement. Fix the selector basis of *raw* partition determinants. Let \(c_P\) be the coefficient of its full block in the rational expansion of the raw product for partition \(P\). For each block let \(w_B=\sum_{i\in I_B}d_i+v_p(g_{I_B})\), with the latter valuation given by the two Vandermonde products in the depth-gap theorem. Then the quotient is cyclic and its exponent is the power of \(p\) with valuation
+\[
+  \min_{P\text{ proper},\,c_P\ne0}\left(v_p(c_P)+w_S-\sum_{B\in P}w_B\right).
+\]
+Indeed dividing each raw product by its content multiplies its top coordinate by exactly this relative power, up to a unit. Proper normalized products span the entire proper lattice by the supportwise bases; the non-top selected basis vectors are proper. This is the general coefficient calculation used in Paper A's eightfold examples, now applied on every depth-gap chamber. It is explicit in the decorated rays; a simplification depending only on the abstract metric tree remains open.
+
+* Exact replay including an interior-slot control
+:PROPERTIES:
+:ID: org:01a23cdf-2359-71d8-8cbc-82ea87b4cbb8
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+The [[file:pendant-test.gp][generator]] implements row-minor descent. Start with a rational basis of matching tensors on each support. A square evaluation submatrix is minimal when every row of the full evaluation matrix has integral coordinates in its rows. Each nonintegral coordinate gives a single-row replacement strictly decreasing its determinant valuation. At termination the inverse gives the exact basis dual to the word tests. On complementary supports multiply these basis forms and take Smith factors in the target. The procedure treats interior and coincident slots by exactly the same rule. An independent Lie-equation saturation and integral proper-product calculation from C1320 checks every output. The distance from a marked vertex to the hull of the other five is the minimum of \((d_{ij}+d_{ik}-d_{jk})/2\) over distinct \(j,k\ne i\).
+
+The [[file:pendant-test.json][certificate]] also reproduces the earlier interior-slot sextet, with pendant lengths \((1,1,4,3,0,2)\) and quotient of order three. A separate deterministic sample used 36 sextets per prime at two, three and five, uniformly sampling each slot's affine chart, slope in \([0,p^3)\) and depth in \([0,5]\). The generator pins the seeds. The two lattice computations agreed on all 108. The shortest-arm prediction missed one of these trials at three. Only eight random kits had six leaves, so the designed all-leaf counterexample is more informative here. Columns of the trial summaries are prime, all-leaf count, all-leaf misses, remaining count, remaining misses.
+
+From the Othello root with PARI/GP 2.17.3:
+
+#+begin_src sh
+set -eo pipefail
+sha256sum -c notes/C1323/pendant-test.sha256
+gp -fq -s 1G notes/C1323/pendant-test.gp </dev/null | cmp - notes/C1323/pendant-test.json
+#+end_src
+
+The [[file:pendant-test.sha256][manifest]] includes the generator, input library and certificate with their byte counts. For the two original binary octets the appendix already computes the intercept from the top coefficient. Its numerical equality with a shortest arm does not follow from a universal pendant law. The geometric reason for that equality on those two special configurations remains an open part of the card.
