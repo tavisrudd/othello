@@ -1,13 +1,25 @@
 # Literature audit
 
-**Status: skeleton. The formal audit has not been run.** This file follows
-`notes/literature-audit-conventions.md`. Until it is complete, no manuscript,
-README or summary may carry a novelty, priority or "to our knowledge"
-sentence for this paper; such sentences live only in
-`claim-proof-novelty-ledger.md` and are quoted from there.
+**Status: audited for v1.** The accepted audit for this paper is
+`notes/C1314/literature-audit-paper-a.md` (run 2026-12-02), which follows
+`notes/literature-audit-conventions.md` and owns the verdicts, the source
+records with read depths, the screened sets, the forward-citation closure, the
+search log and the coverage statement. Its proposed ledger rows A1 to A6 are
+merged into `claim-proof-novelty-ledger.md` as novelty rows N1 to N6, and the
+manuscript quotes those rows only.
 
-Sources read at full text so far: **none**. Every source below was read in
-part, by review, or as metadata only.
+Read depth of that audit: two sources at full text (the later Liu Zenodo
+record and rStation 136 version 2); every other source partial, secondary or
+metadata only. MathSciNet and Google Scholar were NOT COVERED, so every
+novelty sentence keeps "to our knowledge" and names its scope.
+
+Not audited: the four-curve all-powers theorem (`thm:four-curve-powers`), the
+balancing and principal-minor lemmas taken separately, and the material moved
+to the separate note on abelian varieties with complex multiplication (item 4
+below and search 7).
+
+The remainder of this file is the pre-audit skeleton, kept as a record of the
+searches that the C1314 audit did not close.
 
 ## What the deliverable needs
 
@@ -103,3 +115,7 @@ Surfaces that repeat a novelty statement and must be updated together:
 the manuscript introduction, `claim-proof-novelty-ledger.md`, `README.md`,
 `papers/papers-index.md`, `papers/papers-planning.md`, any results snapshot
 or public summary. At scaffold time none of them carries a novelty sentence.
+
+After the v1 draft (C1318) the manuscript and the ledger carry the novelty
+rows N1 to N7; the ledger's "Surfaces carrying this text" table lists every
+surface and its state.

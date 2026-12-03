@@ -1,58 +1,118 @@
-\section{Computational checks}\label{sec:computational-checks}
+\section{Evidence and computational checks}\label{sec:computational-checks}
 
-% PURPOSE.  One place for every computation.  State for each certificate
-% what it cross-checks, how large it is, and whether any statement of the
-% paper still depends on it.  File names, hashes and replay commands live
-% in verification/README.md and are not repeated in proofs.
-%
-% VERSION PLAN.
-%  v1: statements marked computer-assisted may cite the existing
-%      certificates as external verification artifacts.
-%  v2: each such statement gets the structural argument named beside it,
-%      and the computation becomes a cross-check; Lean where practical.
-%
-% Trust categories to keep apart (style guide, "Computational and formal
-% evidence"): statements proved in the text; results imported by
-% citation; certificate-checked computations; trusted executions.  There
-% is no Lean development for this paper yet.
-
-Theorem~\ref{thm:main} and the lemmas of
-Sections~\ref{sec:blocks}--\ref{sec:all-degrees} are proved in the text
-and depend on no computation.  The computations below test the
-normalization of Lemma~\ref{lem:class-formula} on examples, and support
-the statements marked computer-assisted in
-Sections~\ref{sec:tree} and~\ref{sec:cm-abelian}.
+This section states, once, on what each result rests.  File names,
+digests and replay commands are in the file
+\texttt{verification/README.md} that accompanies the source.  There is
+no formal proof development for this paper.
 
 \begin{center}
 \small
-\begin{tabular}{@{}p{0.27\textwidth}p{0.40\textwidth}p{0.25\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
 \toprule
-Computation & What it checks & Role\\
+Kind of evidence & Statements\\
 \midrule
-Four-slot transfer & class formula and balancing on the lattices of
-  Example~\ref{ex:trivalent} & cross-check\\
-Free-row generation, three sextets & Theorem~\ref{thm:six-slots} on
-  three products, index one after balancing & cross-check\\
-Independent Pl\"ucker replay & primitive Pl\"ucker vector against the
-  claimed kernel vector & cross-check\\
-Two octet families & Proposition~\ref{prop:eightfold-families} &
-  statement depends on it\\
-Graded Smith forms, \(k[u]/u^4\) & ranks \(36\) and \(400\) in
-  Theorem~\ref{thm:quartic-cm} & statement depends on it\\
-Sextic field table & Theorem~\ref{thm:sextic-cm} (cross-check),
-  Proposition~\ref{prop:sextic-powers}, Corollary~\ref{cor:zeta7} &
-  last two depend on it\\
-Six-axis degree-four lattice & Theorem~\ref{thm:six-axis-powers} in
-  degree four on \(J(X)\) & cross-check\\
+Proved in the text &
+  Theorem~\ref{thm:main} and
+  Sections~\ref{sec:blocks}--\ref{sec:all-degrees};
+  Section~\ref{sec:tree}; Section~\ref{sec:correspondence-closure};
+  Proposition~\ref{prop:eight-separation}.
+  Theorem~\ref{thm:four-curve-powers} is deduced in the text from
+  Proposition~\ref{prop:four-type-smith}, whose proof is given in
+  outline.\\
+Imported by citation &
+  the Lefschetz theorem on \((1,1)\)-classes; the product theorem for
+  Hodge groups \cite{Imai}, used in
+  Proposition~\ref{prop:kunneth-reduction}; the theorem of Sauer used
+  in Proposition~\ref{prop:eight-separation}; the results of
+  \cite{Voisin} and of the companion paper used in the coda.
+  Remark~\ref{rem:fourier} cites \cite{BeckmannDeGaayFortman} for an
+  alternative derivation and is not an input.\\
+Certificate-checked computation &
+  Proposition~\ref{prop:eightfold-families}, the only statement that
+  depends on a computation.\\
+Trusted execution &
+  the binary rank computations inside that certificate; the sixteen
+  coordinates of Example~\ref{ex:trivalent}.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-% TODO for each row when writing v1: mathematical search domain,
-% completeness argument, exact-arithmetic assumptions, acceptance
-% criterion, toolchain (PARI/GP 2.17.3; native Ergodis for binary ranks;
-% jq), what the two verifiers share, and whether the result is
-% certificate-checked, independently reproduced or trusted as an
-% execution.  The internal referee replayed the first, second, fourth
-% and seventh rows byte for byte, with the Ergodis rank leg replaced by
-% an independent elimination over F_2.
+\paragraph{The computation behind Proposition~\ref{prop:eightfold-families}.}
+The statement concerns two explicit families of eight lattices
+depending on a depth \(N\ge0\) at the prime two.  The mathematical
+domain is finite for each family: the \(127\) nonempty subsets \(B\) of
+even size of the eight slots, and all \(379\) partitions of the eight
+slots into sets of even size.  For each \(B\), with \(|B|=2r\), the
+generator computes over \(\Q\) the values \(u_B(w)\) of the form
+\(G_B\) of Section~\ref{sec:tree} at the words \(w\) in the frame bases;
+at depth \(N\) the coordinate at \(w\) is \(2^{N|w|}u_B(w)\), where
+\(|w|\) is the number of deep letters.  Words with \(|w|<r-1\) vanish,
+as in Step~1 of the proof of Theorem~\ref{thm:depth-gap}.  The
+acceptance criteria are the following.
+\begin{enumerate}
+\item With \(c_B=\min_{|w|=r-1}v_2(u_B(w))\), the inequality
+  \(v_2(u_B(w))+3(|w|-r+1)>c_B\) holds for every word with
+  \(|w|>r-1\) and \(u_B(w)\ne0\).  It follows that for all \(N\ge3\)
+  the content of \(G_B\) has exponent \(N(r-1)+c_B\) and that the
+  reduction modulo two of the primitive class does not depend on \(N\).
+\item On every subset of even size the products over partitions have
+  rank modulo two equal to the Catalan number; on the full set thirteen
+  products over proper partitions and the class \(Z_S\) of the full set
+  are independent modulo two in the \(256\) word coordinates.  Since the
+  Hodge lattice is saturated, they form a basis over \(\Z_2\).
+\item For every proper partition \(\mathcal P\) the generator computes
+  the coefficient \(\lambda_{\mathcal P}\in\Q\) of \(G_S\) when the
+  form \(\prod_{B\in\mathcal P}G_B\) is written in the rational basis
+  given by the fourteen forms of (2).  The recorded minima of
+  \(v_2(\lambda_{\mathcal P})+c_S-\sum_{B\in\mathcal P}c_B\) over the
+  partitions with two, three and four blocks are \(-2\), \(-4\) and
+  \(-6\) for the first family and \(-2\), \(-4\) and \(-5\) for the
+  second.  For \(N\le2\) the products over proper partitions have rank
+  fourteen modulo two.
+\end{enumerate}
+The argument that these finitely many checks give the statement for
+every \(N\) is in the proof of
+Proposition~\ref{prop:eightfold-families}.  The generator is a PARI/GP
+script (version 2.17.3) working in exact rational arithmetic, with no
+randomness; it writes a certificate of the minima, the chosen basis and
+the \(262\) rank instances.  The ranks over \(\F_2\) are computed a
+second time by a separate program.  An internal review regenerated the
+certificate byte for byte and recomputed all \(262\) ranks with an
+independent elimination over \(\F_2\).  The determinant routines are
+shared between the generator and the cross-checks listed below, so the
+normalization of Lemma~\ref{lem:class-formula} is tested independently
+only by the last of them.  Away from the prime two the eight lattices
+coincide, and no computation is involved there.
+
+\paragraph{Cross-checks of statements proved in the text.}
+The following computations test statements that do not depend on them.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\toprule
+Computation & What it tests\\
+\midrule
+Four-slot transfer & the coordinates and the index two of
+  Example~\ref{ex:trivalent}; Lemma~\ref{lem:class-formula} on that
+  example\\
+Free-row generation on three products of six curves &
+  Theorem~\ref{thm:six-slots}: explicit balanced threefolds whose
+  projections generate the rank-five lattice, index one in each case\\
+Independent Pl\"ucker computation &
+  Lemmas~\ref{lem:class-formula} and~\ref{lem:balancing} on one balanced
+  threefold: the homology lattice of the image is computed directly and
+  its \(64\) transversal coordinates are compared with the predicted
+  primitive vector; this program shares no code with the others\\
+Powers of two four-curve products &
+  Proposition~\ref{prop:four-type-smith} on a binary and a ternary
+  example with two copies of each curve\\
+Ten-factor control &
+  Theorem~\ref{thm:depth-gap} for ten vectors with the same reduction
+  modulo two\\
+\bottomrule
+\end{tabular}
+\end{center}
+An internal review also tested Lemma~\ref{lem:separation} on nine
+further products of six curves and the count of selectors in
+Theorem~\ref{thm:depth-gap} up to twelve slots; those runs were not
+archived and are mentioned only as history.

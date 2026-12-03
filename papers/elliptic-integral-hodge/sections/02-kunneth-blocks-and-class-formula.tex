@@ -1,97 +1,230 @@
 \section{K\"unneth blocks and the class of an abelian subvariety}
 \label{sec:blocks}
 
-% PURPOSE.  Fix all vocabulary in one place (the internal review found it
-% scattered: slot, singleton, common marking, multiplicity plane, test
-% lattice, word, transversal), reduce the main theorem to all-singleton
-% blocks in one isogeny class, and prove the class formula with its
-% covolume denominator.  State once which of H^1 and H_1 carries the rows;
-% the argument is insensitive to the choice because the symplectic
-% identification is unimodular slot by slot, but the reader must not have
-% to reconstruct this.
+This section fixes the vocabulary, reduces Theorem~\ref{thm:main} to one
+isogeny class and to tensor products of first cohomology groups, and
+computes the K\"unneth projection of the class of an abelian subvariety.
 
-\subsection{Blocks, slots and the invariant lattice}
+\subsection{Blocks and slots}\label{subsec:blocks}
 
-% TODO: definitions.
-%  - Integral Kunneth decomposition of H^{2r}(A,Z) for A = prod E_i; in a
-%    block each factor contributes degree 0, 1 or 2.  A factor of degree
-%    one is a \emph{singleton slot}; degree 0 contributes the unit and
-%    degree 2 the point class.
-%  - For mutually isogenous non-CM factors: a \emph{common rational
-%    marking} identifies every H^1(E_i,Q) with one two-dimensional space
-%    V; L_i = H^1(E_i,Z) is a lattice in V.  The Hodge group is the
-%    diagonal SL(V).
-%  - The \emph{multilinear Hodge lattice} H of 2m singleton slots is the
-%    intersection of the rational SL_2-invariants with the tensor product
-%    of the L_i.  It is saturated.  Its rank is the Catalan number C_m
-%    (two for four slots, five for six slots, fourteen for eight).
-%  - Cup product on each factor identifies H with a lattice of integral
-%    multilinear forms on the test lattices; signs as in
-%    notes/C1311/report--free-row-generation.org, anchor "realization".
+Let \(A=\prod_{i=1}^nE_i\).  By the K\"unneth formula
+\(H^{2r}(A,\Z)\) is the direct sum of its \emph{blocks}
+\[
+  \bigotimes_iH^{a_i}(E_i,\Z),\qquad a_i\in\{0,1,2\},\quad\sum_ia_i=2r .
+\]  A factor with \(a_i=1\) is a \emph{singleton slot} of
+the block; a factor with \(a_i=0\) contributes the unit and a factor
+with \(a_i=2\) the class of a point.  The projector onto a block is the
+exterior product of the correspondences \(E_i\times[0]\),
+\(\Delta_{E_i}-E_i\times[0]-[0]\times E_i\) and \([0]\times E_i\) on the
+factors.  It is integral, algebraic and a morphism of Hodge structures.
+Consequently a class on \(A\) is an integral Hodge class, or algebraic,
+exactly when each of its block components is.
 
-\begin{proposition}[Reduction to singleton blocks]\label{prop:kunneth-reduction}
+For a set \(S\) of factors, the \emph{multilinear Hodge lattice}
+\(H(S)\) is the group of integral Hodge classes in
+\(\bigotimes_{i\in S}H^1(E_i,\Z)\subset H^{|S|}(\prod_{i\in S}E_i,\Z)\).
+It is the intersection of a lattice with a rational subspace, hence a
+saturated sublattice: if a multiple of a class of the tensor product
+lies in \(H(S)\), so does the class.  The integral Hodge classes of a
+block with singleton slots \(S\) are the exterior products of the
+classes in \(H(S)\) with point classes on the factors with \(a_i=2\).
+
+\begin{proposition}[Reduction to one isogeny class]\label{prop:kunneth-reduction}
 Let \(A\) be a product of \(n\) complex elliptic curves.
 \begin{enumerate}
-\item A K\"unneth block of degree \(2r\) has at most \(2\min(r,n-r)\)
-  singleton slots.
-\item The rational Hodge group of \(A\) is the product of the Hodge groups
-  of its isogeny classes, each acting diagonally on the repeated factors
-  \cite{Imai}.
-\item The integral Hodge lattice of a block is the tensor product of the
-  integral Hodge lattices of its isogeny classes, and every nonzero block
-  has an even number of singleton slots in each isogeny class.
+\item A block of degree \(2r\) has at most \(2\min(r,n-r)\) singleton
+  slots.
+\item Let \(S\) be a set of factors and let \(S_1,\dots,S_k\) be its
+  intersections with the isogeny classes of the factors.  Then
+  \(H(S)=H(S_1)\otimes\dots\otimes H(S_k)\), and \(H(S_c)=0\) when
+  \(|S_c|\) is odd.
 \end{enumerate}
-Consequently every integral Hodge class on \(A\) is algebraic as soon as
-the classes in the all-singleton blocks of each single isogeny class are.
+Consequently every integral Hodge class on \(A\) is algebraic as soon
+as, for every set \(S\) of mutually isogenous factors that occurs as the
+singleton slots of one isogeny class in a block, every class in \(H(S)\)
+is algebraic on \(\prod_{i\in S}E_i\).
 \end{proposition}
-\scaffold{proved and reviewed internally, given the product theorem for
-Hodge groups, which was read only in part (anchor products)}
-{notes/C1311/report--free-row-generation.org}
 
-% TODO: proof.  Factorization of integral invariants: intersect each
-% invariant subspace with its integral tensor lattice, extend a basis of
-% the saturated intersection to an integral basis, tensor the bases.
-% Evenness: -1 lies in each Hodge group.
+The proof uses one imported result: for pairwise non-isogenous elliptic
+curves the Hodge group of a product of powers is the product of the
+Hodge groups of the curves \cite{Imai}.
+% UNVERIFIED: the statement and page range of Imai's theorem were taken
+% from the source reports and from the citations in the two preprints;
+% the article itself was not consulted for this draft.
 
-\subsection{The class formula}
+\begin{proof}
+(1) If the block has \(s\) singleton slots and \(d\) factors of degree
+two, then \(s+2d=2r\) and \(s+d\le n\).  Hence \(s\le2r\) and
+\(d\ge2r-n\), so \(s=2r-2d\le2(n-r)\).
 
-A \emph{multiplicity plane} is a rational \(k\)-plane in \(\Q^{2k}\),
-given by a full-rank \(2k\times k\) rational matrix with rows
-\(v_1,\dots,v_{2k}\).  After clearing denominators the rows define a
-homomorphism \(E^k\to A=\prod_{i=1}^{2k}E_i\) for an elliptic curve \(E\)
-in the common isogeny class; let \(Y\subset A\) be its connected image.
+(2) Put \(T_c=\bigotimes_{i\in S_c}H^1(E_i,\Z)\).  By the product
+theorem the Hodge group acts on \(\bigotimes_cT_c\otimes\Q\) through the
+product of the Hodge groups of the isogeny classes, each acting on its
+own tensor factor.  The rational Hodge classes are therefore
+\(\bigotimes_cI_c\), where \(I_c\subset T_c\otimes\Q\) is the space of
+invariants of the \(c\)th group.  The lattice \(H(S_c)=T_c\cap I_c\) is
+saturated in \(T_c\), so a basis of it extends to a basis of \(T_c\).
+Tensoring these bases shows that \(\bigotimes_cH(S_c)\) is a direct
+summand of \(\bigotimes_cT_c\) with rational span \(\bigotimes_cI_c\);
+it therefore equals \(H(S)\).  The element \(-1\) of the Hodge group of
+an isogeny class acts on \(T_c\) by \((-1)^{|S_c|}\), which gives the
+last assertion.
+
+For the consequence, a class in a block is a sum of exterior products
+of classes in the lattices \(H(S_c)\) and of point classes, and exterior
+products of algebraic classes are algebraic.
+\end{proof}
+
+\subsection{One isogeny class without complex multiplication}
+\label{subsec:marking}
+
+Let \(E_1,\dots,E_{2m}\) be mutually isogenous complex elliptic curves
+without complex multiplication.  A \emph{common marking} is an elliptic
+curve \(E\) with isogenies \(\varphi_i\colon E\to E_i\).  Put
+\(V=H^1(E,\Q)\) and
+\[
+  L_i=\varphi_i^*H^1(E_i,\Z)\subset V .
+\]
+The \(L_i\) are lattices in the two-dimensional space \(V\); we call
+them the \emph{slot lattices}.  The Hodge group of \(E\) is \(\SL(V)\),
+so \(\varphi_1^*\otimes\dots\otimes\varphi_{2m}^*\) identifies the
+multilinear Hodge lattice with
+\[
+  H=(L_1\otimes\dots\otimes L_{2m})\cap(V^{\otimes2m})^{\SL(V)} .
+\]
+The space of invariants has dimension the Catalan number \(C_m\): fixing
+an isomorphism \(\det\colon\bigwedge^2V\to\Q\), it is spanned by the
+products of the brackets \([ij](w)=\det(w_i,w_j)\) over the perfect
+matchings of the slots, and the noncrossing matchings give a basis.
+
+We shall describe elements of \(H\) by their values on test vectors.
+The cup product on \(E_i\) is a unimodular alternating form on
+\(H^1(E_i,\Z)\), and it transports to a unimodular form
+\(\langle\ ,\ \rangle_i\) on \(L_i\) that is a rational multiple of
+\(\det\).  A tensor \(h\in V^{\otimes2m}\) defines the multilinear form
+\[
+  F_h(w_1,\dots,w_{2m})=\langle h,\,w_1\otimes\dots\otimes w_{2m}\rangle,
+\]
+the product of the pairings \(\langle\ ,\ \rangle_i\) in the slots.
+Because each pairing is unimodular on \(L_i\) and \(\SL(V)\)-invariant,
+\(h\mapsto F_h\) identifies \(H\) with the lattice of
+\(\SL(V)\)-invariant multilinear forms on \(V^{2m}\) that take integer
+values on \(L_1\times\dots\times L_{2m}\).  We use this identification
+throughout and call \(L_i\) the \emph{test lattice} of slot \(i\).  If
+\(x_i,y_i\) is a basis of \(L_i\), the \emph{coordinates} of a form are
+its values at the \(2^{2m}\) \emph{words}, the tuples with \(x_i\) or
+\(y_i\) in each slot.  A form in \(H\) is a primitive vector of \(H\)
+exactly when its coordinates have no common prime factor, because \(H\)
+is saturated in the lattice of all integral multilinear forms.
+
+The same definitions apply over \(\Z_p\), with \(L_i\otimes\Z_p\) in
+\(V\otimes\Q_p\), and the lattice so defined is \(H\otimes\Z_p\).
+
+\subsection{The class formula}\label{subsec:class-formula}
+
+Since \(E\) has no complex multiplication,
+\(\Hom(E,E_i)\otimes\Q=\Q\varphi_i\).  A rational \(2k\times k\) matrix
+\(v\) with rows \(v_i=(v_{i1},\dots,v_{ik})\) therefore defines, after
+multiplication by a common denominator, a homomorphism
+\[
+  \psi\colon E^k\to A=\prod_{i=1}^{2k}E_i,\qquad
+  \psi_i=\sum_jv_{ij}\,\varphi_i\circ\pr_j .
+\]
+The image \(Y=\psi(E^k)\) is an abelian subvariety of \(A\) that does
+not depend on the denominator.  We call \(v\) a \emph{multiplicity
+matrix} and \(Y\) its abelian subvariety.  Identify \(H^1(E^k,\Q)\) with
+\(\Q^k\otimes V\), so that \(\psi_i^*w=v_i\otimes\varphi_i^*w\), and put
+\[
+  \alpha(v)(w_1,\dots,w_{2k})
+     =\det(v_1\otimes w_1,\dots,v_{2k}\otimes w_{2k}),
+  \qquad
+  N(v)=\sum_{i=1}^{2k}v_i\otimes L_i\subset\Q^k\otimes V,
+\]
+where the determinant is taken in a basis of \(\Z^k\otimes H^1(E,\Z)\).
+The form \(\alpha(v)\) is \(\SL(V)\)-invariant, and it vanishes if \(v\)
+has rank less than \(k\).
 
 \begin{lemma}[Class formula]\label{lem:class-formula}
-Let \(E_1,\dots,E_{2k}\) be mutually isogenous complex elliptic curves
-without complex multiplication, with a common rational marking, and let
-\(Y\subset A\) be the connected image of a multiplicity plane with rows
-\(v_i\).  Fix a prime \(p\) and a basis \(L_{i,1},L_{i,2}\) of
-\(H^1(E_i,\Z_p)\), and let \(D\) be the \(2k\)-rowed matrix whose paired
-columns are \(v_i\otimes L_{i,1}\) and \(v_i\otimes L_{i,2}\).  Then the
-multilinear K\"unneth component of \([Y]\), obtained by applying the
-integral projector \(\Delta_{E_i}-E_i\times[0]-[0]\times E_i\) in every
-factor, has as its coordinates, up to the exterior signs, the
-determinants of the transversals of \(D\) (one column from each pair)
-divided by the covolume of the full column lattice of \(D\).  The
-valuation of this covolume is the least valuation of all maximal minors
-of \(D\), transversal or not.
+Let \(v\) be a multiplicity matrix with \(\alpha(v)\ne0\), and let \(Y\)
+be its abelian subvariety.  Then \(Y\) has dimension \(k\), the group
+\(N(v)\) is a lattice in \(\Q^k\otimes V\), and the component of \([Y]\)
+in the multilinear Hodge lattice \(H\) is the form
+\[
+  \pi[Y]=\pm\frac{\alpha(v)}{\covol N(v)},
+\]
+where the covolume is measured in the basis used for the determinant
+and the sign depends only on \(k\).  For a prime \(p\) and bases
+\(x_i,y_i\) of \(L_i\otimes\Z_p\), let \(D\) be the matrix with the
+\(4k\) columns \(v_i\otimes x_i\), \(v_i\otimes y_i\).  The coordinates
+of \(\alpha(v)\) are the determinants of the \emph{transversals} of
+\(D\), the square submatrices with one column from each pair, and the
+valuation of \(\covol N(v)\) is the least valuation of all maximal
+minors of \(D\), transversal or not.
 \end{lemma}
-\scaffold{proved and reviewed internally (step 1 of the verified chain).
-All machine checks of this normalization share one code lineage; an
-independent Pl\"ucker-vector replay is recorded in
-notes/C1311/report--fable-followup.org and was not reviewed here}
-{notes/C1311/report--grassmannian-normalization.org}
 
-% TODO: proof.  H_1(Y,Z) is primitive in H_1(A,Z), so restriction to Y is
-% surjective on integral H^1 and [Y] is the primitive Plucker vector of
-% the image lattice; the elliptic projectors cut out the transversal
-% coordinates.  Give the explicit expansion for k = 2 as the model case
-% (notes/C1311/report--quartet-surface-transfer.org, anchor "surface").
+\begin{proof}
+Since \(\alpha(v)\ne0\), the matrix \(v\) has rank \(k\), the map
+\(\psi\) has finite kernel, and the vectors \(v_i\otimes w_i\) span
+\(\Q^k\otimes V\) for suitable \(w_i\in L_i\); so \(Y\) has dimension
+\(k\) and \(N(v)\) is a lattice.  Scaling \(v\) by an integer scales
+\(\alpha(v)\) and \(\covol N(v)\) by the same factor, so we may assume
+that \(\psi\) is a homomorphism.
+
+The Poincar\'e pairing on \(A\) pairs the multilinear block with itself,
+and it is the product of the cup products of the factors up to a sign
+depending only on \(k\).  The component of \([Y]\) in that block is
+therefore the form
+\[
+  (w_1,\dots,w_{2k})\longmapsto
+  \pm\int_Y\pr_1^*w_1\cup\dots\cup\pr_{2k}^*w_{2k},
+  \qquad w_i\in H^1(E_i,\Z).
+\]
+Pulling back along the isogeny \(\psi\colon E^k\to Y\) gives
+\begin{align*}
+  \int_Y\pr_1^*w_1\cup\dots\cup\pr_{2k}^*w_{2k}
+   &=\frac1{\deg\psi}\int_{E^k}\psi_1^*w_1\cup\dots\cup\psi_{2k}^*w_{2k}\\
+   &=\pm\frac{\det(v_1\otimes\varphi_1^*w_1,\dots,
+                  v_{2k}\otimes\varphi_{2k}^*w_{2k})}{\deg\psi}.
+\end{align*}
+It remains to identify the degree.  The homology \(H_1(Y,\Z)\) is a
+primitive sublattice of \(H_1(A,\Z)\), because \(Y\) is a subtorus.
+Restriction \(H^1(A,\Z)\to H^1(Y,\Z)\) is therefore surjective, and
+\(\psi^*H^1(Y,\Z)=\psi^*H^1(A,\Z)=N(v)\).  The degree of the isogeny
+\(\psi\colon E^k\to Y\) is the index of \(\psi^*H^1(Y,\Z)\) in
+\(H^1(E^k,\Z)\), which is \(\covol N(v)\).
+
+The local statement is the definition of the coordinates together with
+the fact that the covolume of the lattice spanned by the columns of a
+matrix over \(\Z_p\) of full rank is, up to a unit, the greatest common
+divisor of its maximal minors.
+\end{proof}
+
+The formula involves one division, by the degree of \(E^k\to Y\).  It is
+the source of every class in this paper that is not a product of
+divisors (Remark~\ref{rem:why-balancing}).
 
 \begin{remark}[Row scaling]\label{rem:row-scaling}
 Multiplying the row \(v_i\) by \(\lambda_i\in\Q^\times\) usually changes
-the subvariety \(Y\), but it multiplies every transversal determinant by
-\(\prod_i\lambda_i\).  The rational line spanned by the multilinear
-component of \([Y]\) therefore depends only on the rows up to independent
-scaling.
+the subvariety \(Y\), but it multiplies \(\alpha(v)\) by
+\(\prod_i\lambda_i\).  The rational line \(\Q\alpha(v)\) therefore
+depends only on the rows up to independent scaling, and
+\(\alpha(gv)=\det(g)^2\alpha(v)\) for \(g\in\GL_k(\Q)\).
 \end{remark}
+
+\begin{remark}[Balanced words]\label{rem:balanced-words}
+Let \(e,f\) be a basis of \(V\).  At a word with \(e\) in the slots of a
+set \(I\) and \(f\) elsewhere, \(\alpha(v)\) takes the value
+\(\pm\Delta_I(v)\Delta_{I^c}(v)\) if \(|I|=k\), where \(\Delta_I\) is the
+minor of \(v\) on the rows in \(I\), and zero otherwise.  These values
+determine \(\alpha(v)\).
+\end{remark}
+
+\begin{example}[Two slots]\label{ex:two-slots}
+For \(k=1\) and rows \((a)\), \((b)\) the subvariety \(Y\) is the image
+of \(E\) under \((a\varphi_1,b\varphi_2)\), a curve in \(E_1\times
+E_2\), and \(\alpha(v)=ab\det(w_1,w_2)\).  The lattice \(H\) has rank
+one, generated by the \emph{primitive bracket} of \(L_1\) and \(L_2\),
+the multiple of \([12]\) with coprime integer coordinates.  It is the
+mixed K\"unneth component of a divisor class, as it must be by the
+Lefschetz theorem on \((1,1)\)-classes.
+\end{example}

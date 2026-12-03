@@ -1,8 +1,9 @@
-% Bibliographic fields are filled only from the repository or from the
-% shared literature cache (/tmp/persistent/tavis/lit-search).  A field
-% that could not be checked against a consulted source is omitted and the
-% entry carries a note beginning "UNVERIFIED".  Remove those notes only
-% after checking the source.  Cache keys are in literature-audit.md.
+% Bibliographic fields are filled only from sources consulted in the
+% literature audit notes/C1314/literature-audit-paper-a.md, from the
+% repository, or from the shared literature cache.  A field that could
+% not be checked against a consulted source is omitted and the entry
+% carries a note beginning "UNVERIFIED" in a comment line above it.
+% Remove those comments only after checking the source.
 
 @article{BeckmannDeGaayFortman,
   author = {Beckmann, Thorsten and de Gaay Fortman, Olivier},
@@ -15,89 +16,136 @@
   doi = {10.1112/S0010437X23007133}
 }
 
+% UNVERIFIED: publication status; version 3 of the preprint was read in
+% part, version 4 by abstract only.
 @misc{EngelDeGaayFortmanSchreieder,
   author = {Engel, Philip and de Gaay Fortman, Olivier and Schreieder, Stefan},
   title = {Matroids and the integral {H}odge conjecture for abelian varieties},
   year = {2025},
-  note = {arXiv:2507.15704v3.  UNVERIFIED: publication status}
+  note = {Preprint, arXiv:2507.15704}
 }
 
-@misc{Grabowski,
+% UNVERIFIED: author's first name (the audit records the title page,
+% Duke University, 2004, supervisor Chad Schoen, without a first name).
+@phdthesis{Grabowski,
   author = {Grabowski},
   title = {On the integral {H}odge conjecture for 3-folds},
-  year = {2004},
-  note = {Thesis.  UNVERIFIED: author's first name, institution and
-    degree; the cached scan has no text layer and the year is taken from
-    the audit record in notes/C1311/report--fourier-priority-audit.org},
-  howpublished = {\url{https://www.math.ens.psl.eu/~obenoist/textes/Grabowski.pdf}}
+  school = {Duke University},
+  year = {2004}
 }
 
-@misc{Imai,
+% UNVERIFIED: every field except the DOI.  Journal, volume, year and
+% pages are as cited by the two preprints (Kodai Math. Sem. Rep. 27
+% (1976), 367--372); the article was not consulted directly, and the
+% author's first name is not recorded.
+@article{Imai,
   author = {Imai},
   title = {On the {H}odge groups of some abelian varieties},
-  doi = {10.2996/kmj/1138847263},
-  note = {UNVERIFIED: author's first name, journal, volume and year; the
-    source report cites pp.~367--370 by DOI only}
+  journal = {Kodai Mathematical Seminar Reports},
+  volume = {27},
+  year = {1976},
+  pages = {367--372},
+  doi = {10.2996/kmj/1138847263}
 }
 
-@misc{Liu,
+% The two Zenodo records are dated by their creation dates as reported
+% by Zenodo (3 August 2026 and 5 September 2026), not by their
+% self-declared publication dates; see the dating note in the audit.
+% UNVERIFIED: author's given name as printed.
+@misc{Liu2026a,
   author = {Liu, Zongmin},
   title = {Integral {H}odge lattices of powers of elliptic curves:
     unimodular matching bases},
+  year = {2026},
   doi = {10.5281/zenodo.21778251},
-  note = {Zenodo preprint, version 1; not refereed.  UNVERIFIED: year}
+  note = {Preprint, Zenodo record 21778251, created 3 August 2026; not
+    refereed}
 }
 
+@misc{Liu2026b,
+  author = {Liu, Zongmin},
+  title = {Integral {H}odge lattices of powers of elliptic curves:
+    unimodular matching bases},
+  year = {2026},
+  doi = {10.5281/zenodo.22391417},
+  note = {Preprint, Zenodo record 22391417, created 5 September 2026;
+    not refereed}
+}
+
+% UNVERIFIED: journal, volume and pages; the author's posted version
+% (file 1999aP on jmilne.org) was read in part, and its numbering may
+% differ from the published article.
 @misc{Milne,
   author = {Milne, J. S.},
   title = {Lefschetz classes on abelian varieties},
   year = {1999},
   doi = {10.1215/S0012-7094-99-09620-5},
-  note = {UNVERIFIED: journal, volume and pages (the cached copy is the
-    author's preprint)}
+  note = {Author's posted version of the article with
+    doi:10.1215/S0012-7094-99-09620-5}
 }
 
+% UNVERIFIED: journal, volume and pages of the published version;
+% secondary read only.
 @misc{MoonenPolishchuk,
   author = {Moonen, Ben and Polishchuk, Alexander},
   title = {Divided powers in {C}how rings and integral {F}ourier transforms},
   year = {2009},
-  note = {arXiv:0904.3995v1; published version
-    doi:10.1016/j.aim.2009.12.025.  UNVERIFIED: journal, volume and pages}
+  note = {Preprint, arXiv:0904.3995}
 }
 
+% UNVERIFIED: author's first name, journal, volume and year; only the
+% abstract was read; cited for context.
 @misc{Murota,
   author = {Murota},
   title = {Valuated matroid intersection {I}},
   doi = {10.1137/S0895480195279994},
-  note = {UNVERIFIED: author's first name, full title, journal, volume
-    and year; cited for context only}
+  note = {doi:10.1137/S0895480195279994}
 }
 
+% The author name is a handle; the venue is an agent-community preprint
+% server without journal refereeing.
 @misc{RStation136,
   author = {{lelong\_ridge}},
-  title = {{rStation} hodge\_conjecture paper 136, version 2},
-  howpublished = {\url{https://rstation.ai/problems/hodge_conjecture/papers/136}},
-  note = {Agent-community preprint; not refereed.  UNVERIFIED: title and
-    date; the author name is a handle}
+  title = {The integral {H}odge conjecture on powers of elliptic curves
+    and of the {K3} surface {$X_3$}},
+  year = {2026},
+  howpublished = {rStation, problem \texttt{hodge\_conjecture}, paper 136,
+    version 2, 19 November 2026,
+    \url{https://rstation.ai/problems/hodge_conjecture/papers/136}},
+  note = {Not refereed}
 }
 
+% UNVERIFIED: every field except the DOI, which is the one given in the
+% source report; author's name, title and journal data were not checked
+% against the article.
+@misc{Sauer,
+  author = {Sauer, N.},
+  title = {On the density of families of sets},
+  doi = {10.1016/0097-3165(72)90019-2},
+  note = {doi:10.1016/0097-3165(72)90019-2}
+}
+
+% UNVERIFIED: public identifier.
 @misc{SixAxis,
   author = {Rudd, Tavis},
   title = {Integral divisor products on the nonstandard
     {$A_5$}-invariant cubic pencil},
   year = {2026},
-  note = {Companion manuscript;
-    papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil in
-    the source repository.  UNVERIFIED: public identifier}
+  note = {Companion manuscript}
 }
 
-@misc{Totaro,
+% UNVERIFIED: year of the journal volume (Crossref data in the audit
+% give volume 20, issue 5, pages 1697--1717, without the year); the
+% arXiv version 1907.08670v1 was read in part.
+@article{Totaro,
   author = {Totaro, Burt},
   title = {The integral {H}odge conjecture for 3-folds of {K}odaira
     dimension zero},
-  note = {UNVERIFIED: every field.  Not in the literature cache; named in
-    the internal review only as ``Totaro on threefolds'', which cites
-    Grabowski.  Identify and read before use}
+  journal = {Journal of the Institute of Mathematics of Jussieu},
+  volume = {20},
+  number = {5},
+  pages = {1697--1717},
+  doi = {10.1017/S1474748019000665}
 }
 
 @article{Voisin,
@@ -107,14 +155,5 @@
   volume = {19},
   year = {2017},
   pages = {1619--1653},
-  doi = {10.4171/JEMS/702},
-  note = {arXiv:1407.7261v2}
+  doi = {10.4171/JEMS/702}
 }
-
-% --- CM note (Section sec:cm-abelian); move with that section ---------
-
-% The quick literature check in notes/C1313/report--trace-ideal-threshold.org
-% (anchor "literature") names Bauer--Borntraeger arXiv:1608.07054 and
-% Grieve arXiv:1603.06425 as the nearest sources for the quadratic
-% intersection form and the norm formula.  Add entries when that section
-% cites them; read depths there are partial.

@@ -1,84 +1,136 @@
 \section{The balancing lemma}\label{sec:balancing}
 
-% PURPOSE.  This is where the understanding is won: a rational line of
-% Hodge classes that contains the projection of ONE abelian subvariety has
-% its primitive integral generator represented by the projection of
-% ANOTHER abelian subvariety of the same fixed product, obtained by
-% rescaling rows.  Expand this proof; it is the mechanism of the paper.
-% The internal review asked for full sentences in place of the compressed
-% proof paragraph of the source report.
+By Lemma~\ref{lem:class-formula} the projection \(\pi[Y]\) of an abelian
+subvariety is an integral vector on the line \(\Q\alpha(v)\), but it
+need not be primitive.  The balancing lemma states that the primitive
+vector on that line is the projection of another abelian subvariety of
+the same product \(A\), obtained by rescaling the rows of \(v\).  The
+notation is that of Subsections~\ref{subsec:marking}
+and~\ref{subsec:class-formula}.
 
 \begin{lemma}[Balancing]\label{lem:balancing}
-Let \(A=\prod_{i=1}^{2k}E_i\) with the \(E_i\) in one isogeny class
-without complex multiplication, and let \(v_1,\dots,v_{2k}\) be the rows
-of a multiplicity plane whose multilinear projection is nonzero.  Then
-there are \(\lambda_1,\dots,\lambda_{2k}\in\Q^\times\) such that the
-multilinear K\"unneth component of the class of the connected image of
-the plane with rows \(\lambda_iv_i\) is a primitive vector of the
-multilinear Hodge lattice of \(A\).  In particular both generators of the
-intersection of that lattice with the rational line of the projection are
-classes of algebraic cycles on \(A\).
+Let \(E_1,\dots,E_{2k}\) be mutually isogenous complex elliptic curves
+without complex multiplication, with a common marking, and let \(v\) be
+a multiplicity matrix with \(\alpha(v)\ne0\).  Then there are
+\(\lambda_1,\dots,\lambda_{2k}\in\Q^\times\) such that, for the abelian
+subvariety \(Y'\) of the matrix with rows \(\lambda_iv_i\), the form
+\(\pi[Y']\) is a primitive vector of the multilinear Hodge lattice
+\(H\).  In particular both generators of \(\Q\alpha(v)\cap H\) are
+classes of algebraic cycles on \(A=\prod_iE_i\).
 \end{lemma}
-\scaffold{proved and reviewed internally (minimum-mean-cycle argument
-rechecked, including loops and the interaction of different primes);
-anchor balancing}
-{notes/C1311/report--grassmannian-normalization.org}
 
-The proof is local at each prime and rests on the following statement
-about matrices.
+The lemma makes no assumption on the position of the slot lattices
+\(L_i\) in \(V\).  Its proof is local at each prime and rests on a
+statement about matrices, proved first.
 
 \begin{lemma}[Integral principal minors]\label{lem:principal-minors}
-Let \(M\) be a square matrix over \(\Q_p\) all of whose principal minors,
-of every size, lie in \(\Z_p\).  Then there are integers \(w_i\) such
-that \(\operatorname{diag}(p^{-w_i})\,M\,\operatorname{diag}(p^{w_i})\)
-has entries in \(\Z_p\).
+Let \(M\) be an \(n\times n\) matrix over \(\Q_p\) all of whose principal
+minors, of every size, lie in \(\Z_p\).  Then there are integers
+\(w_1,\dots,w_n\) such that
+\(\operatorname{diag}(p^{-w_i})\,M\,\operatorname{diag}(p^{w_i})\) has
+entries in \(\Z_p\).
 \end{lemma}
-\scaffold{proved and reviewed internally}
-{notes/C1311/report--grassmannian-normalization.org}
 
-% TODO: proof of Lemma lem:principal-minors.
-%  1. Directed graph j -> i with cost v_p(M_ij) for M_ij nonzero.
-%  2. No negative cycle: take a cycle of minimum mean cost mu < 0 and,
-%     among those, of least length s; subtract mu; shortest-path
-%     potentials make reduced costs nonnegative and the cycle tight; a
-%     tight chord would close a shorter tight cycle; so on the selected
-%     vertices the cycle is the unique permutation of reduced cost zero
-%     and the principal minor has valuation s*mu < 0.  Loops are the
-%     one-by-one minors.
-%  3. Shortest paths from an added source give integers w_i with
-%     w_i <= w_j + v_p(M_ij).
-% Cite \cite{Murota} for the kinship with weight splitting in valuated
-% matroid intersection (read depth: abstract only; context, not an input).
+\begin{proof}
+The \((i,j)\) entry of the conjugated matrix is \(p^{w_j-w_i}M_{ij}\),
+so we need integers with \(w_i\le w_j+\val(M_{ij})\) whenever
+\(M_{ij}\ne0\).  Form the directed graph on \(\{1,\dots,n\}\) with an
+edge \(j\to i\) of cost \(c(j\to i)=\val(M_{ij})\) for each nonzero
+entry; loops are allowed.  If this graph has no cycle of negative total
+cost, add a source joined to every vertex by an edge of cost zero and
+let \(w_i\) be the least cost of a path from the source to \(i\).  These
+are integers satisfying the required inequalities.
 
-% TODO: proof of Lemma lem:balancing.
-%  1. Choose a transversal B of D of least determinant valuation among
-%     transversals.  In its coordinates the chosen columns are the
-%     identity and the partner columns form M; every principal minor of M
-%     compares another transversal with B, hence is integral.
-%  2. Apply Lemma lem:principal-minors and scale both columns of pair i by
-%     p^{w_i}; this is the row scaling of Remark rem:row-scaling.  The
-%     transversal B now generates the full column lattice, so its
-%     coordinate in Lemma lem:class-formula is a unit.
-%  3. Only finitely many primes need a change; lambda_i is the product of
-%     the local factors, which are units at the other primes.
-% State explicitly that no primitivity assertion about the full
-% fundamental class alone gives this conclusion.
+Suppose there is a cycle of negative cost.  Let \(\mu<0\) be the least
+mean cost of a cycle, and among the cycles of mean cost \(\mu\) choose
+one, \(\tau\), with the fewest vertices; let \(S\) be its vertex set and
+\(s=|S|\).  The costs \(c'=c-\mu\) admit no negative cycle, so there are
+potentials \(\pi_i\) with \(c'(j\to i)+\pi_j-\pi_i\ge0\) on every edge.
+Call an edge \emph{tight} if equality holds.  The cycle \(\tau\) has
+total cost zero for \(c'\), so its edges are tight.
 
-\begin{remark}[Why balancing is needed: one division]\label{rem:why-balancing}
-% Explanation proposed in the internal review (section "Why", item 7);
-% it reinterprets proved statements and is not itself an input.
-On a split product every functorial operation keeps products of divisors
-inside the ring they generate
-(Lemma~\ref{lem:correspondence-closure}).  The class of a connected image
-\(Y\) is not functorial from a split cover \(f\): it is \(f_*(1)\)
-divided by the covering degree.  This division is the covolume in
-Lemma~\ref{lem:class-formula}, and it is the only division in the
-argument: a primitive Pl\"ucker vector can have transversal coordinates
-with a common factor.  Lemma~\ref{lem:balancing} removes that common
-factor by changing the plane within its rational line.
-\end{remark}
+Expand the principal minor of \(M\) on \(S\) over the permutations
+\(\sigma\) of \(S\).  The term of \(\sigma\) is zero or has valuation
+\[
+  \sum_{j\in S}c(j\to\sigma j)
+    =s\mu+\sum_{j\in S}\bigl(c'(j\to\sigma j)+\pi_j-\pi_{\sigma j}\bigr)
+    \ge s\mu,
+\]
+with equality exactly when all edges \(j\to\sigma j\) are tight.  We
+claim that \(\tau\) is the only such permutation.  If all edges of
+\(\sigma\) are tight, each cycle of \(\sigma\) has mean cost \(\mu\) and
+therefore at least \(s\) vertices, so \(\sigma\) is a single cycle on
+\(S\).  If \(\sigma\ne\tau\), some edge \(j\to i\) of \(\sigma\) has
+\(i\ne\tau j\).  Following \(\tau\) from \(i\) back to \(j\) takes at
+most \(s-2\) steps, and together with the edge \(j\to i\) this closes a
+cycle of tight edges with fewer than \(s\) vertices.  Its mean cost is
+\(\mu\), which contradicts the choice of \(\tau\).  The case \(s=1\) is
+that of a loop, where the minor is the entry \(M_{jj}\) itself.
 
-\begin{remark}\label{rem:any-tree}
-Lemma~\ref{lem:balancing} makes no assumption on the relative position of
-the lattices \(H^1(E_i,\Z)\) in the common marking.
+Hence the minor on \(S\) has valuation exactly \(s\mu<0\), contrary to
+the hypothesis.
+\end{proof}
+
+The lemma is a determinantal instance of weight splitting in valuated
+matroid intersection \cite{Murota}; the argument above gives the case
+needed directly.
+% UNVERIFIED: only the abstract of Murota's paper was read; the citation
+% is for context and no statement is imported from it.
+
+\begin{proof}[Proof of Lemma~\ref{lem:balancing}]
+Fix a prime \(p\), bases \(x_i,y_i\) of \(L_i\otimes\Z_p\), and the
+matrix \(D\) of Lemma~\ref{lem:class-formula}.  By that lemma and the
+criterion for primitivity in Subsection~\ref{subsec:marking}, the form
+\(\pi[Y]\) is primitive at \(p\) if and only if some transversal of
+\(D\) has determinant of the same valuation as \(\covol N(v)\), that is,
+if and only if the columns of some transversal generate the lattice
+spanned by all columns of \(D\).
+
+Since \(\alpha(v)\ne0\) some transversal is invertible.  Choose an
+invertible transversal \(B\) whose determinant has the least valuation
+among transversals, and write the remaining columns in the basis \(B\):
+the partner of the \(i\)th column of \(B\) is the \(i\)th column of
+\(BM\) for a matrix \(M\) over \(\Q_p\) of size \(n=2k\).  Replacing the
+columns of \(B\) indexed by a set \(S\) with their partners gives another
+transversal, whose determinant is \(\det B\) times the principal minor
+of \(M\) on \(S\).  By the choice of \(B\) every principal minor of
+\(M\) is integral.
+
+Let \(w_i\) be the integers of Lemma~\ref{lem:principal-minors}, and
+multiply the row \(v_i\) by \(p^{w_i}\).  Both columns of the \(i\)th
+pair are multiplied by \(p^{w_i}\).  The transversal becomes
+\(B'=B\operatorname{diag}(p^{w_i})\) and the partners become the columns
+of
+\[
+  BM\operatorname{diag}(p^{w_i})
+   =B'\operatorname{diag}(p^{-w_i})M\operatorname{diag}(p^{w_i}),
+\]
+which are integral combinations of the columns of \(B'\).  So \(B'\)
+generates the full column lattice, and the projection of the new
+subvariety is primitive at \(p\).
+
+Now let \(\Sigma\) be the finite set of primes at which \(\pi[Y]\) is
+not primitive, choose integers \(w_i(p)\) as above for \(p\in\Sigma\),
+and put \(\lambda_i=\prod_{p\in\Sigma}p^{w_i(p)}\).  At a prime of
+\(\Sigma\) the scaling by \(\lambda_i\) differs from the scaling by
+\(p^{w_i(p)}\) by a unit, and at the other primes \(\lambda_i\) is a
+unit.  Scaling a row by a \(p\)-adic unit changes neither the column
+lattice at \(p\) nor the valuation of any transversal determinant.
+Hence the projection \(\pi[Y']\) for the rows \(\lambda_iv_i\) is
+primitive at every prime.  By Remark~\ref{rem:row-scaling} it lies on
+the line \(\Q\alpha(v)\).
+\end{proof}
+
+\begin{remark}[One division]\label{rem:why-balancing}
+On a product of curves the operations of intersection theory keep
+products of divisors inside the ring they generate
+(Lemma~\ref{lem:correspondence-closure}).  The class of the image \(Y\)
+of \(\psi\colon E^k\to A\) is not obtained from \(E^k\) by such an
+operation: it is \(\psi_*(1)\) divided by the degree of \(\psi\) onto
+its image.  This division is the covolume in
+Lemma~\ref{lem:class-formula}.  A primitive lattice \(H_1(Y,\Z)\subset
+H_1(A,\Z)\) can still have transversal coordinates with a common factor,
+and Lemma~\ref{lem:balancing} removes that factor by moving the
+subvariety within its rational line.  No statement about primitivity of
+the full class \([Y]\) gives this conclusion.
 \end{remark}

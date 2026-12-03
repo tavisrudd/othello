@@ -1,156 +1,232 @@
 \section{One free row: four and six singleton slots}\label{sec:free-row}
 
-% PURPOSE.  Prove algebraicity in the four-slot block (codimension two)
-% and the six-slot block (codimension three) of one non-CM isogeny class.
-% One lemma serves both: fix all rows of a multiplicity plane but one and
-% let the last row vary.  For four slots the resulting linear map covers
-% the whole Hodge space.  For six slots it covers a rank-three kernel, and
-% a separation lemma shows that finitely many such kernels generate the
-% rank-five lattice at every prime.  The tree-based case analysis of the
-% source reports is NOT used here; it reappears in Section
-% sec:tree as a computation of exact quotients.
+Throughout this section \(E_1,\dots,E_{2m}\) are mutually isogenous
+complex elliptic curves without complex multiplication with a common
+marking, \(L_i\subset V\) are the slot lattices, and \(H\) is the
+multilinear Hodge lattice, viewed as a lattice of forms
+(Subsection~\ref{subsec:marking}).  We prove that every class in \(H\)
+is algebraic for \(m=2\) and \(m=3\).  One construction serves both
+cases: fix all rows of a multiplicity matrix but one and let the last
+row vary.  For \(m=2\) the resulting classes fill \(H\otimes\Q\).  For
+\(m=3\) they fill a subspace of dimension three, and the work is to show
+that finitely many such subspaces generate \(H\) over \(\Z\).
 
-Throughout, \(E_1,\dots,E_{2m}\) are mutually isogenous complex elliptic
-curves without complex multiplication with a common rational marking, and
-\(H\) is the multilinear Hodge lattice of their \(2m\) singleton slots.
+\subsection{The free row}
 
 \begin{lemma}[Free row]\label{lem:free-row}
-Fix rational rows \(v_1,\dots,v_{2m-1}\in\Q^m\).  For \(r\in\Q^m\) let
-\(\alpha(r)\in H\otimes\Q\) be the multilinear form
-\(w\mapsto\det(v_1\otimes w_1,\dots,v_{2m-1}\otimes w_{2m-1},r\otimes
-w_{2m})\).  Then \(\alpha\) is linear, and every primitive vector of the
-saturation \(W\subset H\) of its image is the class of an algebraic cycle
-on \(\prod E_i\).
+Fix a slot \(i\) and rational rows \(v_j\in\Q^m\) for \(j\ne i\).  For
+\(r\in\Q^m\) let \(\alpha_i(r)\) be the form \(\alpha(v)\) of the matrix
+with rows \(v_j\) and with \(r\) in row \(i\).  Then \(\alpha_i\) is
+linear in \(r\), and every element of the saturated lattice
+\[
+  W=\alpha_i(\Q^m)\cap H
+\]
+is the class of an algebraic cycle on \(\prod_jE_j\).
 \begin{enumerate}
-\item For \(m=2\) and rows \((1,0),(0,1),(1,1)\), the map \(\alpha\) is an
-  isomorphism of \(\Q^2\) onto \(H\otimes\Q\): in the basis
-  \(U=[12][34]\), \(V=[13][24]\) of bracket products, the row \((s,t)\)
-  has homogeneous coordinates \((-s,s-t)\).
-\item For \(m=3\), five pairwise distinct rational directions
-  \(x_1,\dots,x_5\) and rows
-  \(v_j=(x_{j,1}^2,x_{j,1}x_{j,2},x_{j,2}^2)\), the map \(\alpha\) is an
-  isomorphism of \(\Q^3\) onto the rational span of the rank-three
-  lattice
+\item For \(m=2\), \(i=4\) and rows \((1,0),(0,1),(1,1)\), the map
+  \(\alpha_4\) is an isomorphism of \(\Q^2\) onto \(H\otimes\Q\).
+\item For \(m=3\), let \(x_j=(x_{j,1},x_{j,2})\in V\), \(j\ne i\), be
+  five pairwise non-proportional vectors, written in a basis of \(V\),
+  and take \(v_j=(x_{j,1}^2,\,x_{j,1}x_{j,2},\,x_{j,2}^2)\).  Then
+  \(\alpha_i\) is an isomorphism of \(\Q^3\) onto the rational span of
   \[
-   W=\{h\in H: h(x_1,\dots,x_5,w)=0\ \text{for all } w\}.
+   W=\{h\in H:\ h\text{ vanishes whenever } w_j=x_j \text{ for all }
+       j\ne i\},
   \]
+  and this lattice has rank three.
 \end{enumerate}
 \end{lemma}
-\scaffold{the two cases are proved and reviewed internally; the unified
-statement for arbitrary fixed rows is the form proposed in the review
-(section Compression opportunities) and still has to be written out}
-{notes/C1311/report--fable-review.org}
 
-% TODO: proof.
-%  - Algebraicity: Lemma lem:class-formula identifies alpha(r), up to a
-%    rational scalar, with the multilinear component of the class of the
-%    plane with last row r; Lemma lem:balancing gives the primitive
-%    generator.  Lines with some vanishing minor are included: one nonzero
-%    transversal is enough.
-%  - (1): notes/C1311/report--grassmannian-normalization.org, anchor
-%    "four"; signs from the surface formula in
-%    notes/C1311/report--quartet-surface-transfer.org, anchor "surface".
-%  - (2): notes/C1311/report--free-row-generation.org, anchor
-%    "realization".  The rows x_j^2 (x) x_j lie in Sym^3, of dimension
-%    four, so the determinant vanishes at the marked inputs; injectivity
-%    from the balanced-word coordinates
-%    +-det(r,v_j,v_k) det(v_l,v_m,v_n); rank of W equals three because the
-%    two evaluations in the free slot are independent over Q.
-%  - State the two distinctness hypotheses separately: the five directions
-%    distinct in the common marking (realization), and projectively
-%    distinct modulo p in each slot (interpolation, next lemma).
+\begin{proof}
+Linearity is that of a determinant in one of its columns.  A nonzero
+element of \(W\) is an integral multiple of a primitive vector \(h\) of
+\(H\), and \(h=\alpha_i(r)\) for some \(r\) because the image of
+\(\alpha_i\) is a rational subspace.  By Lemma~\ref{lem:balancing} the
+generators \(\pm h\) of \(\Q\alpha_i(r)\cap H\) are algebraic.
+
+(1) By Remark~\ref{rem:balanced-words}, with last row \(r=(s,t)\) the
+form \(\alpha_4(r)\) has the values \(\pm\Delta_{12}\Delta_{34}=\pm(t-s)\)
+and \(\pm\Delta_{13}\Delta_{24}=\pm s\) at two balanced words.  So
+\(\alpha_4\) is injective, and \(H\otimes\Q\) has dimension
+\(C_2=2\).
+
+(2) We may take \(i=6\).  For \(1\le j\le5\) the vector
+\(v_j\otimes x_j\) in \(\Q^3\otimes V\) is the image of the cube
+\(x_j^3\) under the inclusion of \(\Sym^3V\) in \(\Sym^2V\otimes V\),
+written in monomial coordinates.  These five vectors lie in a subspace
+of dimension four, so they are linearly dependent, and \(\alpha_6(r)\)
+vanishes when \(w_j=x_j\) for \(j\le5\), whatever \(r\) and \(w_6\)
+are.  Thus the image of \(\alpha_6\) lies in \(W\otimes\Q\).
+
+The lattice \(W\) is the kernel of the map
+\[
+  H\to\Hom(V,\Q),\qquad h\mapsto\bigl(w_6\mapsto h(x_1,\dots,x_5,w_6)\bigr).
+\]
+This map is surjective after tensoring with \(\Q\).  Indeed the
+matching forms \([61][23][45]\) and \([62][13][45]\) go to nonzero
+multiples of the linear forms \(\det(w_6,x_1)\) and \(\det(w_6,x_2)\),
+which are independent.  So \(W\) has rank \(C_3-2=3\).
+
+For injectivity, Remark~\ref{rem:balanced-words} gives among the values
+of \(\alpha_6(r)\) the products
+\[
+  \pm\det(r,v_j,v_k)\det(v_l,v_a,v_b),\qquad\{j,k,l,a,b\}=\{1,\dots,5\}.
+\]
+Each determinant \(\det(v_l,v_a,v_b)\) is a Vandermonde determinant of
+three distinct points of \(\PP^1\) and is nonzero.  If
+\(\alpha_6(r)=0\), then \(r\) lies in the span of \(v_j,v_k\) for every
+pair.  The spans of \(\{v_1,v_2\}\), \(\{v_1,v_3\}\) and \(\{v_2,v_3\}\)
+meet in zero because \(v_1,v_2,v_3\) are independent.  So \(r=0\), and
+\(\alpha_6\) maps \(\Q^3\) isomorphically onto \(W\otimes\Q\).
+\end{proof}
 
 \begin{corollary}[Four slots]\label{cor:four-slots}
-Every integral Hodge class in the four-singleton block of four mutually
-isogenous complex elliptic curves without complex multiplication is
-algebraic.  Each primitive class in that block is the multilinear
-projection of one abelian surface in the product.
+Every integral Hodge class in the multilinear Hodge lattice of four
+mutually isogenous complex elliptic curves without complex
+multiplication is algebraic.  Each primitive class in that lattice is,
+up to sign, the projection \(\pi[Y]\) of one abelian surface \(Y\) in
+the product.
 \end{corollary}
-\scaffold{proved and reviewed internally; this balanced proof is to be
-the proof of record in place of the star and binary-hull analysis}
-{notes/C1311/report--grassmannian-normalization.org}
+
+\begin{proof}
+Lemma~\ref{lem:free-row}(1) gives \(W=H\), and every rational line in
+\(H\otimes\Q\) is \(\Q\alpha(v)\) for a matrix with rows
+\((1,0),(0,1),(1,1),(s,t)\).  Lemma~\ref{lem:balancing} applies to it.
+\end{proof}
+
+The corollary includes the lines on which some minor of \(v\) vanishes;
+Lemma~\ref{lem:balancing} needs only \(\alpha(v)\ne0\).
+
+\subsection{Separation}
+
+For \(m=3\) the lattices \(W\) of Lemma~\ref{lem:free-row}(2) have rank
+three in a lattice of rank five.  The next lemma shows that a finite
+collection of them spans \(H\).  The reader may retain two points.
+First, the test vectors are taken from a basis of each slot lattice, so
+that they stay distinct modulo every prime.  Second, the argument is an
+interpolation of forms that are quadratic in each slot, and three points
+of \(\PP^1(\F_p)\) are available for every \(p\).
 
 \begin{lemma}[Separation with three probes per slot]\label{lem:separation}
-Let \(m=3\).  In each test lattice choose a unimodular basis \(u_j,v_j\)
-such that the eighteen directions \(u_j,v_j,u_j+v_j\) are pairwise
-distinct in the common marking.  For each choice of a free slot \(i\) and
-of one of the three directions in each of the other five slots, let
-\(W\subset H\) be the saturated lattice of forms vanishing when those
-five inputs are inserted.  Then the lattices \(W\), over all such
-choices, together span \(H\).
+Let \(m=3\).  For each slot \(j\) let \(u_j,u_j'\) be a basis of the
+test lattice \(L_j\), and call \(u_j\), \(u_j'\) and \(u_j+u_j'\) the
+\emph{probes} of slot \(j\).  For a slot \(i\) and a choice \(t\) of one
+probe \(t_j\) in each slot \(j\ne i\) put
+\[
+  W(i,t)=\{h\in H:\ h\text{ vanishes whenever } w_j=t_j
+           \text{ for all } j\ne i\}.
+\]
+Then the lattices \(W(i,t)\), over all \(i\) and \(t\), together span
+\(H\).
 \end{lemma}
-\scaffold{proved and reviewed internally; tested independently on nine
-random sextets (index one each time).  The source takes the free slot
-among the first five; the review recommends all six, which shortens the
-proof}
-{notes/C1311/report--free-row-generation.org}
 
-% TODO: proof (anchor "separation" of the source).
-%  1. Fix p and a nonzero functional l on H/pH; project evaluations to
-%     the four-dimensional quotient of (H/pH)^* by l.  Pure evaluations
-%     span it because H is saturated.
-%  2. If the two projected evaluations in the free slot were dependent on
-%     every listed fibre, the two-row minors, which are binary quadratics
-%     in each fixed input, would vanish identically: a binary quadratic is
-%     recovered from its values at (1,0), (0,1), (1,1) in every
-%     characteristic, including two.
-%  3. Vanishing minors make every coordinate ratio independent of each
-%     free variable; with all six slots free the ratios are constant,
-%     contradicting the four-dimensional span.
-%  4. A fibre with two independent projected rows has an integral kernel
-%     reducing onto the kernel of the reduced rows, which contains a
-%     vector detected by l.  Conclude at every p, then globally.
+\begin{proof}
+It suffices to show, for every prime \(p\) and every nonzero linear form
+\(\ell\) on \(\bar H=H/pH\), that the reduction of some \(W(i,t)\) is
+not contained in \(\ker\ell\).  The sum of the \(W(i,t)\) then reduces
+onto \(\bar H\) for every \(p\), and a subgroup of \(H\) with this
+property is \(H\).
+
+Fix \(p\) and \(\ell\), and put \(\bar L_j=L_j/pL_j\).  Since \(H\) is
+saturated in the lattice of integral multilinear forms, \(\bar H\) is a
+space of multilinear forms on \(\prod_j\bar L_j\), of dimension five.
+For \(w\in\prod_j\bar L_j\) let \(\mathrm{ev}_w\in\bar H^*\) be
+evaluation at \(w\).  The evaluations span \(\bar H^*\).  Let
+\[
+  \Phi(w)\in Q=\bar H^*/\F_p\ell,\qquad \dim Q=4,
+\]
+be the image of \(\mathrm{ev}_w\); it is multilinear in \(w\), and its
+values span \(Q\).
+
+\emph{Step 1: a good probe gives a kernel not contained in \(\ker\ell\).}
+Suppose that for some \(i\) and \(t\) the two vectors
+\(\Phi(t,u_i)\) and \(\Phi(t,u_i')\), with the probes \(t_j\) in the
+slots \(j\ne i\), are linearly independent in \(Q\).  Then
+\(\mathrm{ev}_{(t,u_i)}\), \(\mathrm{ev}_{(t,u_i')}\) and \(\ell\) are
+independent in \(\bar H^*\).  The integral map \(H\to\Z^2\),
+\(h\mapsto(h(t,u_i),h(t,u_i'))\), has kernel \(W(i,t)\) and has rank two
+modulo \(p\).  It is therefore surjective over \(\Z_p\), and the
+reduction of its kernel is the kernel of the reduced map, a space of
+dimension three on which \(\ell\) does not vanish.
+
+\emph{Step 2: interpolation.}
+Suppose instead that for every \(i\) and \(t\) the two vectors are
+dependent.  Fix \(i\).  In a basis of \(Q\), the \(2\times2\) minors of
+the pair \(\Phi(w,u_i),\Phi(w,u_i')\) are functions of the five vectors
+\(w_j\), \(j\ne i\), that are homogeneous quadratic in each \(w_j\).  A
+binary quadratic form \(aX^2+bXY+cY^2\) over any field is determined by
+its values \(a\), \(c\) and \(a+b+c\) at \((1,0)\), \((0,1)\) and
+\((1,1)\).  In the coordinates of the bases \(u_j,u_j'\) the probes are
+these three points, so, applying this in one slot after another, the
+minors vanish identically, over \(\F_p\) and over its algebraic closure
+\(k\).  Hence for every \(i\) and every choice of the other five
+vectors over \(k\), the linear map \(w_i\mapsto\Phi(w)\) has rank at
+most one.
+
+\emph{Step 3: the image of \(\Phi\) lies in a line.}
+Let \(w,w'\) be two six-tuples over \(k\), and let \(w^{(j)}\) be the
+tuple that agrees with \(w'\) in the first \(j\) slots and with \(w\) in
+the others.  The tuples \(w^{(j-1)}\) and \(w^{(j)}\) differ in slot
+\(j\) only, so by Step~2 the vectors \(\Phi(w^{(j-1)})\) and
+\(\Phi(w^{(j)})\) are proportional.  If all \(\Phi(w^{(j)})\),
+\(0\le j\le6\), are nonzero, then \(\Phi(w)\) and \(\Phi(w')\) are
+proportional.  The condition that they are all nonzero defines an open
+subset of the space of pairs \((w,w')\), and it is nonempty, being a
+finite intersection of nonempty open subsets of an affine space.  So
+\(\Phi(w)\wedge\Phi(w')=0\) on a dense open set and hence everywhere.
+The values of \(\Phi\) then span at most a line, which contradicts
+\(\dim Q=4\).
+
+So the hypothesis of Step~1 holds for some \(i\) and \(t\).
+\end{proof}
 
 \begin{theorem}[Six slots]\label{thm:six-slots}
-Every integral Hodge class in the six-singleton block of six mutually
-isogenous complex elliptic curves without complex multiplication is
-algebraic.  The rank-five lattice \(H\) is generated by finitely many
-multilinear projections of abelian threefolds in the product; the
-construction of Lemma~\ref{lem:separation} gives at most \(3645\) of
-them.
+Every integral Hodge class in the multilinear Hodge lattice of six
+mutually isogenous complex elliptic curves without complex
+multiplication is algebraic.  The lattice is generated by the
+projections \(\pi[Y]\) of finitely many abelian threefolds \(Y\) in the
+product.
 \end{theorem}
-\scaffold{proved and reviewed internally.  The three worked sextets of
-the source are examples and normalization controls, not inputs}
-{notes/C1311/report--free-row-generation.org}
 
-% PROOF OF RECORD (structural, no certificate): Lemma lem:class-formula,
-% Lemma lem:balancing, Lemma lem:free-row, Lemma lem:separation.  Use all
-% six free slots in the separation lemma so that the projected evaluation
-% is constant in every variable and the contradiction is one line.  The
-% phrase "finite list of threefolds" can be replaced by "primitive
-% vectors of the kernels W"; the count 3645 is an artifact of the
-% three-probe interpolation and no reader needs it.
-% TODO: proof: Lemma lem:separation, Lemma lem:free-row (2) for each
-% listed kernel, and a basis of each saturated rank-three kernel.
+\begin{proof}
+Choose the bases \(u_j,u_j'\) of the test lattices so that the eighteen
+probes are pairwise non-proportional in \(V\).  This is possible: if
+\(e,f\) is a basis of \(L_j\), then so is \(e+nf,\ e+(n+1)f\) for every
+integer \(n\), and its three probes avoid any given finite set of lines
+for all but finitely many \(n\).  For each \(i\) and \(t\) the five
+probes \(t_j\) are then pairwise non-proportional, and \(W(i,t)\) is the
+lattice of Lemma~\ref{lem:free-row}(2) for \(x_j=t_j\).  Every element
+of \(W(i,t)\) is algebraic, and a basis of it consists of primitive
+vectors of \(H\), each of the form \(\pm\pi[Y]\) by
+Lemma~\ref{lem:balancing}.  By Lemma~\ref{lem:separation} these lattices
+span \(H\).
+\end{proof}
 
-\begin{remark}[Why codimension two and three]\label{rem:why-two-three}
-% Explanation proposed in the internal review (section "Why", item 1).
-% Confidence there: high for the dimension count and the cases m = 2, 3;
-% moderate that the identification with classical association is exact
-% in this normalization.  Check before printing the Coble sentence.
-The class of an abelian \(m\)-fold with rows \(v_1,\dots,v_{2m}\) is the
-form \(w\mapsto\det(v_i\otimes w_i)\), invariant under \(\SL_m\) on the
-rows and \(\SL_2\) on the test vectors.  It pairs the degree-one
-invariants of \(2m\) points of \(\mathbf P^{m-1}\) with those of \(2m\)
-points of \(\mathbf P^1\); both spaces have dimension the Catalan number
-\(C_m\).  The rational lines of abelian-subvariety classes therefore
-form a subvariety of \(\mathbf P(H\otimes\Q)\) of dimension at most
-\((m-1)^2\), inside a projective space of dimension \(C_m-1\).  These
-numbers are \(1,1\) for \(m=2\) and \(4,4\) for \(m=3\), and \(9,13\)
-for \(m=4\).  For \(m=2\) and \(m=3\) abelian subvarieties sweep out the
-whole Hodge space projectively, which is what
-Lemma~\ref{lem:free-row} uses.  For \(m\ge4\) they lie on a proper
-subvariety, and no free-row argument can reach every class; see
-Section~\ref{sec:open-problems}.
-\end{remark}
+Two different conditions on the probes are used.  Realization
+(Lemma~\ref{lem:free-row}) needs the five fixed directions to be
+distinct in the common marking \(V\).  Interpolation
+(Lemma~\ref{lem:separation}) needs the three probes of each slot to be
+distinct in \(\PP(\bar L_j)\) for every prime, which holds because they
+come from a basis of \(L_j\); no comparison between different slots
+modulo \(p\) is needed.
 
-\begin{remark}[Why three probes suffice at every prime]\label{rem:why-probes}
-% Review, section "Why", item 3.
-Lemma~\ref{lem:separation} is an interpolation statement.  The six-slot
-minors are quadratic in each test slot and need three residue points,
-which \(\mathbf P^1(\F_p)\) has for every \(p\).  The corresponding
-eight-slot determinant has degree four in each slot and needs five
+\begin{remark}[Why three probes, and why not larger residue fields]
+\label{rem:why-probes}
+The minors in Step~2 are quadratic in each slot and need three points of
+\(\PP^1(\F_p)\), which exist for every \(p\).  Passing to a larger
+residue field would supply more points but not rational directions, and
+Lemma~\ref{lem:free-row} needs rational rows.  The corresponding
+determinant for eight slots has degree four in each slot and needs five
 points, hence \(p\ge5\) in Proposition~\ref{prop:eight-separation}.
 \end{remark}
-% TODO: one worked example with nontrivial content, taken from the table
-% of exact examples in the source (anchor "evidence").
+
+\begin{remark}[Why \(m\le3\)]\label{rem:why-two-three}
+By Remark~\ref{rem:row-scaling} the line \(\Q\alpha(v)\) depends only on
+the class of \(v\) modulo \(\GL_m\) and row scaling, that is, on a
+configuration of \(2m\) points in \(\PP^{m-1}\).  Such configurations
+have \((m-1)^2\) parameters, and \(\PP(H\otimes\Q)\) has dimension
+\(C_m-1\).  The numbers agree for \(m=2\) and \(m=3\).  For \(m\ge4\)
+the lines \(\Q\alpha(v)\) lie in a proper subvariety of
+\(\PP(H\otimes\Q)\), and no single linear family of matrices can fill
+\(H\otimes\Q\); see Section~\ref{sec:open-problems}.
+\end{remark}

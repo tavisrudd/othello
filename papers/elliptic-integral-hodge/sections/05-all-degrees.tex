@@ -1,101 +1,169 @@
 \section{Complex multiplication and the proof of the main theorem}
 \label{sec:all-degrees}
 
-% PURPOSE.  Treat an isogeny class with complex multiplication, where
-% divisor products generate in every degree, and assemble Theorem
-% thm:main.  The CM lemma below is the only CM statement the main theorem
-% needs; Section sec:cm-abelian is independent of it in the other
-% direction and can be removed without touching this section.
+For an isogeny class with complex multiplication, products of divisor
+classes generate the integral Hodge classes in every degree.  The proof
+exhibits a basis by a triangularity argument that is used again in
+Section~\ref{sec:tree}, so we state that argument first.
+
+\subsection{Unit leading words}
+
+Let \(O\) be a discrete valuation ring and let \(T=T_1\otimes\dots\otimes
+T_n\) be a tensor product of free \(O\)-modules of rank two, each with an
+ordered basis \(x_i<y_i\).  The \emph{words}, the tensors with \(x_i\) or
+\(y_i\) in each slot, form a basis of \(T\).  Order the words by
+comparing two of them at the greatest slot in which they differ.  The
+\emph{leading word} of a nonzero element of \(T\) is the greatest word
+with nonzero coefficient.
+
+\begin{lemma}[Unit leading words]\label{lem:leading-words}
+\begin{enumerate}
+\item Let \(H\subset T\) be a saturated submodule of rank \(\rho\).  If
+  \(\rho\) elements of \(H\) have pairwise distinct leading words, each
+  with a unit coefficient, they form a basis of \(H\).
+\item If two elements are supported on disjoint sets of slots, the
+  leading word of their product is the union of their leading words, and
+  its coefficient is the product of the two leading coefficients.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Order the elements by their leading words.  The matrix of their
+coefficients at these \(\rho\) words is triangular with units on the
+diagonal.  The elements therefore span a direct summand of \(T\) of rank
+\(\rho\) contained in \(H\), and a direct summand of full rank in a
+saturated submodule is the whole submodule.
+
+(2) Let the supports be \(I\) and \(J\).  If a pair of words \((a,b)\)
+on \(I\) and \(J\) differs from the pair \((a^*,b^*)\) of leading words,
+the greatest slot at which \(a\cup b\) and \(a^*\cup b^*\) differ lies
+in \(I\) or in \(J\), and there \(a^*\) or \(b^*\) carries the greater
+letter.
+\end{proof}
+
+A word on \(n\) slots is a \emph{ballot word} if each \(x\) can be
+matched to a later \(y\), distinct letters \(x\) receiving distinct
+partners.  By the ballot theorem the ballot words with exactly \(k\)
+letters \(x\) number
+\[
+  d(n,k)=\binom{n}{k}-\binom{n}{k-1}\qquad(0\le k\le n/2),
+\]
+and \(\sum_{k=0}^hd(2h,k)=\binom{2h}{h}\).
 
 \subsection{One isogeny class with complex multiplication}
 
 \begin{lemma}[CM slots with unequal conductors]\label{lem:cm-slots}
 Let \(E_1,\dots,E_n\) be mutually isogenous complex elliptic curves with
 complex multiplication.  Then products of divisor classes generate the
-integral Hodge classes of every degree on \(\prod E_i\).  The orders
-\(\operatorname{End}(E_i)\) may differ, and no prime is excluded.
+integral Hodge classes of every degree on \(\prod_iE_i\).  The orders
+\(\End(E_i)\) may differ, and no prime is excluded.
 \end{lemma}
-\scaffold{proved and reviewed internally (normal form, including the
-split case at two; leading words; ballot count); anchor cm}
-{notes/C1311/report--integral-hodge-matchings.org}
 
-% TODO: proof, local at p after a finite unramified base change O/Z_p.
-%  1. K = End^0(E) (x) F, quadratic etale; 1, t a basis of its maximal
-%     order with t^2 - s t + q = 0.  Scaling slot i by K^* gives the
-%     normal form L_i = <1, p^{c_i} t>, c_i >= 0.
-%  2. Order slots by increasing c_i.  For i < j the tensors
-%       B_ij = p^{c_j} (1 (x) t - t (x) 1),
-%       U_ij = p^{c_i + c_j} (t (x) t - s 1 (x) t + q 1 (x) 1)
-%     are integral, of Hodge type, with unit leading words xy and yy.
-%  3. For 2h singletons the leading words are counted by the ballot sum
-%     sum_k (binom(2h,k) - binom(2h,k-1)) = binom(2h,h), the rank of the
-%     invariants of the norm-one torus.
-%  4. Saturation test over a DVR; descent from O to Z_p and then to Z
-%     (notes/C1311/report--integral-hodge-matchings.org, anchor "setup").
-% PROOF OF RECORD (structural, no certificate): Lemma lem:leading-words
-% below, shared with Proposition prop:apartment and the tripod case of
-% Theorem thm:three-leaf.
+\begin{proof}
+By Subsection~\ref{subsec:blocks} it suffices to show that for every set
+\(S\) of \(2h\) factors the multilinear Hodge lattice \(H(S)\) is
+spanned by the products, over the perfect matchings of \(S\), of
+classes in the lattices \(H(\{i,j\})\).  These classes are divisor
+classes on \(E_i\times E_j\) by the Lefschetz theorem.  Let
+\(P(S)\subset H(S)\) be the span of the products.  It suffices to prove
+\(P(S)\otimes\Z_p=H(S)\otimes\Z_p\) for every prime \(p\), and both
+sides are computed from the lattices \(H^1(E_i,\Z_p)\), because
+intersecting a lattice with a rational subspace commutes with the flat
+extension \(\Z\to\Z_p\).
 
-\begin{lemma}[Unit leading words]\label{lem:leading-words}
-Let \(T\) be a tensor product of free modules of finite rank over a
-discrete valuation ring, each with an ordered basis of letters, and order
-words by comparing them at the greatest slot in which they differ.  Let
-\(H\subset T\) be a saturated sublattice of rank \(\rho\).
-\begin{enumerate}
-\item If \(\rho\) elements of \(H\) have pairwise distinct leading words
-  with unit coefficients, they form a basis of \(H\).  Leading words
-  multiply over disjoint supports.
-\item Suppose pair tensors are given with unit leading word \(xy\) for
-  each admissible ordered pair of slots and \(yy\) for each pair.  Then
-  every word in which each \(x\) can be matched to a later admissible
-  \(y\) is the leading word of one product of pair tensors.  When every
-  ordered pair is admissible their number on \(2h\) slots is
-  \(\binom{2h}{h}\); when only \(xy\) is available it is the Catalan
-  number.
-\end{enumerate}
-\end{lemma}
-\scaffold{proposed in the internal review as the common form of four
-proved arguments (apartment, tripod, elliptic CM, split quartic case);
-the individual arguments are proved and reviewed, the shared statement is
-not yet written out}
-{notes/C1311/report--fable-review.org}
+Fix \(p\) and an isogeny from a curve \(E\) to each \(E_i\); let
+\(K_0=\End(E)\otimes\Q\), an imaginary quadratic field, and
+\(K=K_0\otimes\Q_p\).  Then \(V_p=H^1(E,\Q_p)\) is a free \(K\)-module
+of rank one, the slot lattices \(L_i\) are \(\Z_p\)-lattices in \(V_p\),
+and the Hodge group is the group \(U\) of elements of norm one in
+\(K_0\), acting through \(K\).  Multiplying one slot by an element of
+\(K^\times\) commutes with \(U\) and carries Hodge classes, pair classes
+and their products to the same objects for the new lattices.  We use
+this to normalize.
 
-\begin{remark}[Why the count is a ballot number and survives ramification]
-\label{rem:why-ballot}
-% Review, section "Why", item 2.
-For a class with complex multiplication the Hodge group is a torus, its
-invariants on \(2h\) slots are the balanced words, and
-\(\binom{2h}{h}\) counts them.  The proof uses the order basis \(1,t\)
-and not eigenvectors of the torus.  It is therefore a statement about a
-unipotent filtration, not about a splitting, and it holds at ramified
-primes and for unequal conductors without change.
-\end{remark}
+\emph{Normal form.}  Let \(1,t\) be a \(\Z_p\)-basis of the maximal order
+\(\cO_K\), with \(t^2-\sigma t+q=0\), and identify \(V_p\) with \(K\).
+We claim that after scaling \(L_i=\langle1,p^{c_i}t\rangle\) with
+\(c_i\ge0\).  The \(\cO_K\)-module generated by \(L_i\) is principal, so
+we may scale it to \(\cO_K\).  Then \(L_i\) contains a unit of
+\(\cO_K\).  If \(K\) is a field this holds because \(L_i\) is not
+contained in the maximal ideal.  If \(K=\Q_p\times\Q_p\), each
+coordinate projection maps \(L_i\) onto \(\Z_p\); the elements whose
+first coordinate is not a unit form a proper subgroup of \(L_i\), and so
+do those whose second coordinate is not a unit, and a group is not the
+union of two proper subgroups.  Dividing by such a unit we get
+\(1\in L_i\subset\cO_K\), and the image of \(L_i\) in
+\(\cO_K/\Z_p\cong\Z_p\) is \(p^{c_i}\Z_p\) for some \(c_i\ge0\).
+
+\emph{Pair classes.}  Order the slots so that \(c_i\) increases, and
+write \(x_i=1\), \(y_i=p^{c_i}t\) for the basis of \(L_i\).  For
+\(i<j\) put
+\begin{align*}
+ B_{ij}&=p^{c_j}(1\otimes t-t\otimes1)
+       =x_iy_j-p^{c_j-c_i}\,y_ix_j,\\
+ U_{ij}&=p^{c_i+c_j}(t\otimes t-\sigma\,1\otimes t+q\,1\otimes1)
+       =y_iy_j-\sigma p^{c_i}\,x_iy_j+qp^{c_i+c_j}\,x_ix_j .
+\end{align*}
+Both lie in \(L_i\otimes L_j\).  Both lie in the kernel of the
+multiplication map \(K\otimes_{\Q_p}K\to K\).  Under the isomorphism
+\(K\otimes K\cong K\times K\), \(a\otimes b\mapsto(ab,a\bar b)\), that
+kernel is the second factor, on which \(u\otimes u\) acts by
+\(u\bar u=1\) for \(u\in U\); on the first factor it acts by \(u^2\).
+So the kernel is the space of \(U\)-invariants, and
+\(B_{ij},U_{ij}\in H(\{i,j\})\otimes\Z_p\).  Their leading words are
+\(x_iy_j\) and \(y_iy_j\), with coefficient one.
+
+\emph{Basis.}  For each ballot word on the \(2h\) slots of \(S\) fix a
+matching of its letters \(x\) to later letters \(y\) and pair the
+remaining letters \(y\) arbitrarily; their number is even.  The product
+of the \(B_{ij}\) over the first kind of pair and the \(U_{ij}\) over
+the second has the given word as its leading word, with coefficient one,
+by Lemma~\ref{lem:leading-words}(2).  This gives \(\binom{2h}{h}\)
+elements of \(P(S)\otimes\Z_p\) with distinct unit leading words.  The
+rank of \(H(S)\) is also \(\binom{2h}{h}\): over an algebraic closure
+\(U\) acts on \(V\) with two opposite weights, and the invariants in
+\(V^{\otimes2h}\) are spanned by the words with \(h\) letters of each
+weight.  Lemma~\ref{lem:leading-words}(1) gives
+\(P(S)\otimes\Z_p=H(S)\otimes\Z_p\).
+\end{proof}
+
+The proof uses the basis \(1,t\) of the maximal order and never an
+eigenbasis of the torus.  This is why it holds at ramified primes, at
+the prime two, and for unequal conductors without change.
 
 \subsection{Proof of the main theorem}
 
-% TODO: assemble Theorem thm:main.
-%  - Proposition prop:kunneth-reduction reduces to all-singleton blocks in
-%    one isogeny class.
-%  - CM class: Lemma lem:cm-slots.
-%  - Non-CM class: two singletons give a divisor (Lefschetz); four,
-%    Corollary cor:four-slots; six, Theorem thm:six-slots.
-%  - Codimension r <= 3 or dimension r <= 3 on n factors: at most
-%    2 min(r, n-r) <= 6 singleton slots.  A non-CM class repeated at most
-%    seven times contributes at most six singletons to any block.
-%  - Remark: algebraicity is over C; descent of the cycles to a given
-%    field of definition is not addressed.
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:kunneth-reduction} it suffices to show that
+every class in \(H(S)\) is algebraic, where \(S\) is the set of singleton
+slots of one isogeny class in a block and \(|S|\) is even.  If the class
+has complex multiplication this is Lemma~\ref{lem:cm-slots}, for every
+\(|S|\).  Suppose it has none.  For \(|S|=0\) there is nothing to prove;
+for \(|S|=2\) the classes are divisor classes by the Lefschetz theorem;
+for \(|S|=4\) and \(|S|=6\) the statement is
+Corollary~\ref{cor:four-slots} and Theorem~\ref{thm:six-slots}.
+
+(1) A block of degree \(2r\) on \(n\) factors has at most
+\(2\min(r,n-r)\) singleton slots, hence at most six when \(r\le3\) or
+\(n-r\le3\).
+
+(2) If an isogeny class without complex multiplication occurs at most
+seven times, it contributes an even number of singleton slots, at most
+seven, hence at most six.
+\end{proof}
+
+Algebraicity here is over \(\C\).  We do not address the descent of the
+cycles to a given field of definition of the curves.
 
 \begin{remark}[Complementary degrees]\label{rem:fourier}
 For a product of Jacobians with its product principal polarization the
 integral Fourier transform is algebraic and exchanges algebraicity of
 integral Hodge classes in codimension \(i\) and in dimension \(i\)
-\cite[Theorem~1.1 and Lemma~3.2(ii)]{BeckmannDeGaayFortman}.  This gives
-the dimension-two and dimension-three statements of
-Theorem~\ref{thm:main} from the codimension statements; the K\"unneth
-argument above proves them directly.  It does not produce the classes in
-the middle four- and six-slot blocks; see
+\cite[Theorem~1.1 and Lemma~3.2(ii)]{BeckmannDeGaayFortman}.  This
+derives the statements of Theorem~\ref{thm:main}(1) on classes of
+dimension two and three from the statements on codimension; the count
+of singleton slots above proves them directly.  The Fourier transform
+does not produce the classes of Corollary~\ref{cor:four-slots} and
+Theorem~\ref{thm:six-slots} from divisors; see
 Section~\ref{sec:correspondence-closure}.
 \end{remark}
-\scaffold{imported; the cited paper was read in part (Theorem 1.1, the
-product remark after it, Lemma 3.2(ii), Theorem 3.8)}
-{notes/C1311/report--fourier-priority-audit.org}

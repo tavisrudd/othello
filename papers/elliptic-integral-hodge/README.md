@@ -1,21 +1,20 @@
-# The integral Hodge conjecture in codimension two and three on products of elliptic curves
+# The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves
 
-**Status: draft scaffold, December 2026.** The section files hold theorem
-statements, their source reports and review status, and proof outlines as
-comments. No proof is written out yet and no PDF is released.
+**Status: v1 draft, December 2026.** Proofs are written out; the draft has had
+internal review of its source arguments only and no external referee.
 
 The paper proves that on a product of complex elliptic curves every integral
 Hodge class of codimension two or three, and of dimension two or three, is
-algebraic, and that the integral Hodge conjecture holds in every degree when
-no isogeny class without complex multiplication occurs more than seven times.
-The classes beyond products of divisors are Künneth projections of abelian
-subvarieties; a balancing lemma makes the primitive generator of each such
-rational line algebraic on the fixed product. Further sections give the
-tree criterion for generation by divisors, generators of unbounded order at
-one fixed prime, a closure lemma for correspondences between split products,
-an application to powers of the six-axis cubic threefolds, and a
-self-contained section on simple abelian varieties with complex
-multiplication.
+algebraic; that the integral Hodge conjecture holds in every degree when each
+isogeny class without complex multiplication occurs at most seven times; and
+that it holds on every power of a product of four elliptic curves. The classes
+beyond products of divisors are Künneth projections of abelian subvarieties; a
+balancing lemma makes the primitive generator of each such rational line
+algebraic on the fixed product. Further sections give the tree criterion for
+generation by divisors, generators of unbounded order at one fixed prime, and
+a closure lemma for correspondences between products of curves. An appendix
+records two computer-assisted families of products of eight curves, and a
+closing remark states a consequence for powers of certain cubic threefolds.
 
 ## Build
 
@@ -25,26 +24,27 @@ From this directory, run:
 make
 ```
 
-`make check` additionally fails on LaTeX warnings; the scaffold does not pass
-it yet because of long source paths in the status markers.
+`make check` additionally fails on LaTeX warnings; the v1 draft passes it.
 
 ## Where things are
 
 - `claim-proof-novelty-ledger.md`: one row per claim with proof source,
-  review verdict, v1 and v2 proof routes, computational supplement and
-  novelty status. It is the only place a novelty statement may live.
-- `literature-audit.md`: audit skeleton and the searches still required. The
-  formal audit has not been run.
+  review verdict, v1 and v2 proof routes and computational supplement, and the
+  novelty rows. It is the only place a novelty statement may live; the
+  manuscript quotes it.
+- `literature-audit.md`: pointer to the accepted audit
+  `notes/C1314/literature-audit-paper-a.md` and the searches still open.
 - `verification/README.md`: the certificates the paper cites, with hashes and
   replay commands.
-- `sections/09-cm-abelian-varieties.tex`: self-contained so that it can be
-  split into a separate note.
+- `sections/09-cm-abelian-varieties.tex`: not part of this paper. The material
+  on abelian varieties with complex multiplication moves to a separate note;
+  the file is kept here unchanged until that note exists.
 
 ## Source task cards
 
 - C1311 (`notes/C1311/`): the elliptic-product results, the internal referee
-  report `report--fable-review.org` and its brief.
-- C1313 (`notes/C1313/report--trace-ideal-threshold.org`): the content
-  threshold for abelian threefolds with complex multiplication.
-- C1314 (`notes/C1314/`): this scaffold.
+  report `report--fable-review.org`, and the statements of record in
+  `report--fable-followup.org` (anchor `paper-a`).
+- C1314 (`notes/C1314/`): scaffold and literature audit.
+- C1318 (`notes/C1318/`): this draft.
 - Companion: `papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/`.

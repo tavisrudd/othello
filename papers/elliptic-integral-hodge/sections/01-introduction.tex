@@ -1,19 +1,13 @@
 \section{Introduction}\label{sec:introduction}
 
-% PURPOSE.  State the object and the main theorem on the first page, name
-% the mechanism (projected abelian subvarieties and the balancing lemma),
-% give the proof strategy as a fixed lemma chain, and place the result
-% against the closest prior work.  No priority sentence may appear here
-% until the audit in literature-audit.md is complete; novelty wording is
-% quoted from claim-proof-novelty-ledger.md only.
-
 Let \(A=E_1\times\cdots\times E_n\) be a product of complex elliptic
 curves.  An \emph{integral Hodge class} of codimension \(r\) on \(A\) is
 an element of \(H^{2r}(A,\Z)\) of type \((r,r)\); the cohomology of \(A\)
 is torsion free.  The integral Hodge conjecture for \(A\) in codimension
 \(r\) asserts that every such class is an integral combination of classes
-of algebraic subvarieties.  All statements concern the actual integral
-lattices of the given product, not a product isogenous to it.
+of algebraic subvarieties.  All statements below concern the actual
+integral lattices of the given product, not those of a product isogenous
+to it.
 
 \begin{theorem}[Main theorem]\label{thm:main}
 Let \(A\) be a product of complex elliptic curves.
@@ -21,77 +15,176 @@ Let \(A\) be a product of complex elliptic curves.
 \item Every integral Hodge class of codimension two or three on \(A\) is
   algebraic, and so is every integral Hodge class of dimension two or
   three.
-\item If no isogeny class of elliptic curves without complex
-  multiplication occurs more than seven times among the factors of \(A\),
+\item If each isogeny class of elliptic curves without complex
+  multiplication occurs at most seven times among the factors of \(A\),
   then every integral Hodge class on \(A\) is algebraic.  Isogeny classes
   with complex multiplication may occur with any multiplicity.
 \end{enumerate}
 In particular the integral Hodge conjecture holds in every degree on a
 product of at most seven complex elliptic curves.
 \end{theorem}
-\scaffold{proved and reviewed internally (codimension three and the
-codimension-two inputs each verified step by step in the internal referee
-pass); no external referee; consolidated proof not yet written}
-{notes/C1311/report--free-row-generation.org}
 
-% TODO: plain-language paragraph after the theorem.  Content, from
-% notes/C1311/report--fable-review.org (sections "Summary of the
-% contributions" and "Why codimension two and three"):
-%  - divisor products do NOT generate in codimension two or three; the
-%    quotient is already p^{min d_i} on four factors (Proposition
-%    prop:four-branch);
-%  - the extra classes are multilinear Kunneth projections of abelian
-%    subvarieties given by rational multiplicity planes;
-%  - Lemma lem:balancing makes the primitive generator of the rational
-%    line of such a projection algebraic on the fixed product;
-%  - in codimension two and three the abelian subvarieties sweep out the
-%    whole Hodge space projectively (Lemma lem:free-row); from eight
-%    singleton factors on they do not (Section sec:open-problems).
+Part~(2) asserts nothing about eight mutually isogenous factors without
+complex multiplication; that case is open in codimension four
+(Problem~\ref{prob:eight-slots}).  A second theorem covers arbitrarily
+many factors drawn from four curves.
 
-\paragraph{Strategy.}
-% TODO: one paragraph.  The proof of Theorem thm:main is the chain
-%   Lemma lem:class-formula (class formula with covolume)
-%   Lemma lem:balancing (row balancing)
-%   Lemma lem:free-row (one free row; both codimensions)
-%   Lemma lem:separation (three probes per slot; six slots only)
-%   Proposition prop:kunneth-reduction (Kunneth blocks, Imai)
-%   Lemma lem:cm-slots (one CM isogeny class, unequal conductors)
-% No computer certificate enters this chain.  Say so once, here.
+\begin{theorem}[Powers of a product of four curves]\label{thm:four-curve-powers}
+Let \(E_1,\dots,E_4\) be complex elliptic curves, let
+\(n_1,\dots,n_4\ge0\), and put \(B=\prod_{i=1}^4E_i^{n_i}\).
+\begin{enumerate}
+\item Every integral Hodge class on \(B\) is algebraic.  It is an
+  integral combination of classes of abelian subvarieties of \(B\).
+\item If the four curves are not mutually isogenous, or have complex
+  multiplication, products of divisor classes generate the integral
+  Hodge classes on \(B\).
+\item Suppose the four curves are mutually isogenous without complex
+  multiplication.  Let \(H_4\) be the lattice of integral Hodge classes
+  in the K\"unneth component \(\bigotimes_iH^1(E_i,\Z)\) of
+  \(H^4(E_1\times\dots\times E_4,\Z)\), and \(P_4\subset H_4\) the
+  subgroup spanned by products of divisor classes.  Then \(H_4/P_4\) is
+  cyclic, of order \(D\) say.  There is one abelian surface
+  \(Y\subset E_1\times\dots\times E_4\) such that the integral Hodge
+  classes on \(B\) are generated, as a ring, by divisor classes and the
+  pullbacks of \([Y]\) under the projections
+  \(B\to E_1\times\dots\times E_4\) that select one copy of each curve.
+  The quotient of the group of integral Hodge classes on \(B\) by the
+  subring generated by divisor classes has exponent exactly
+  \(D^{\min_in_i}\).
+\end{enumerate}
+\end{theorem}
+
+The two theorems overlap but neither contains the other.
+Theorem~\ref{thm:main} allows any number of distinct curves and bounds
+the multiplicity of each isogeny class without complex multiplication;
+Theorem~\ref{thm:four-curve-powers} allows any multiplicities and bounds
+the number of distinct curves by four.
+
+\paragraph{The key idea.}
+Divisors do not suffice.  Already on four mutually isogenous curves the
+integral Hodge classes of codimension two can contain the products of
+divisor classes with index a prescribed prime power
+(Proposition~\ref{prop:four-branch}).  The missing classes come from
+abelian subvarieties.  For \(2m\) mutually isogenous curves without
+complex multiplication, a rational \(2m\times m\) matrix \(v\) with rows
+\(v_i\) defines an abelian subvariety \(Y\subset A\) of dimension \(m\),
+the image of a homomorphism \(E^m\to A\).  The component of \([Y]\) in
+\(\bigotimes_iH^1(E_i,\Z)\) is, as a multilinear form on test classes
+\(w_i\),
+\[
+  \pm\frac{\det(v_1\otimes w_1,\dots,v_{2m}\otimes w_{2m})}{\covol(N)},
+  \qquad N=\sum_iv_i\otimes H^1(E_i,\Z),
+\]
+by Lemma~\ref{lem:class-formula}.  The numerator spans a rational line
+that depends on the rows only up to independent scaling.  The
+denominator is a covering degree, and it can leave the form with a
+common factor: an abelian subvariety is primitive as a cycle, but its
+K\"unneth projection need not be.  The balancing lemma
+(Lemma~\ref{lem:balancing}) removes the factor.  After a suitable
+rescaling of the rows by rational numbers, the projection of the new
+abelian subvariety is a primitive vector of the lattice of integral
+Hodge classes.  Hence the primitive generator of every such rational
+line is algebraic on the given product.
+
+It remains to produce enough lines.  The line \(\Q\det(v_i\otimes w_i)\)
+is unchanged when \(v\) is multiplied by an element of \(\GL_m(\Q)\) or
+its rows are scaled, so these lines form a family of dimension at most
+\((m-1)^2\).  They lie in the projective space of the rational Hodge
+classes, whose dimension is \(C_m-1\) for the Catalan number
+\(C_m=\frac1{m+1}\binom{2m}{m}\).  The two numbers are \(1,1\) for
+\(m=2\) and \(4,4\) for \(m=3\); for \(m=4\) they are \(9\) and \(13\).
+This count is the reason the method reaches codimension three and
+multiplicity seven.  We use it only as motivation.  What is proved is
+that for \(m=2\) every rational Hodge line arises
+(Corollary~\ref{cor:four-slots}), and that for \(m=3\) the lines arising
+from finitely many linear families of matrices contain enough primitive
+vectors to generate the integral lattice at every prime
+(Theorem~\ref{thm:six-slots}).
+
+\paragraph{Strategy of the proof.}
+The K\"unneth decomposition and the product theorem for Hodge groups
+reduce Theorem~\ref{thm:main} to one isogeny class and to the tensor
+product of \(2m\) copies of \(H^1\), with \(m\le3\)
+(Proposition~\ref{prop:kunneth-reduction}).  For a class with complex
+multiplication, products of divisors generate in every degree, also when
+the endomorphism rings differ (Lemma~\ref{lem:cm-slots}).  Without
+complex multiplication the proof has four steps: the class formula
+(Lemma~\ref{lem:class-formula}); balancing
+(Lemma~\ref{lem:balancing}); a linear family of matrices obtained by
+fixing all rows but one (Lemma~\ref{lem:free-row}), which for \(m=2\)
+covers the whole Hodge space and for \(m=3\) covers a kernel of rank
+three; and, for \(m=3\) only, a separation lemma showing that finitely
+many such kernels span the rank-five lattice
+(Lemma~\ref{lem:separation}).  The difficulty lies in the second and
+fourth steps.  Balancing is a statement about matrices over a discrete
+valuation ring whose principal minors are integral.  Separation must
+hold at every prime, including two, and for every position of the six
+lattices; it comes down to interpolating a binary quadratic form from
+three points.  The proofs of Theorems~\ref{thm:main}
+and~\ref{thm:four-curve-powers} use no computation.
 
 \paragraph{Further results.}
-% TODO: two or three sentences pointing to Theorem thm:three-leaf (when
-% divisor products generate), Theorem thm:depth-gap (unbounded cyclic
-% quotients at one fixed prime), Lemma lem:correspondence-closure (what
-% Fourier transforms and split covers cannot produce), and Theorem
-% thm:six-axis-powers (powers of the six-axis cubics).  Section
-% sec:cm-abelian is independent of the rest and treats simple CM abelian
-% surfaces and threefolds.
+Theorem~\ref{thm:three-leaf} determines when products of divisors
+generate all integral Hodge classes on all powers: locally at \(p\), the
+lattices \(H^1(E_i,\Z_p)\) must span a subtree of the Bruhat--Tits tree
+with at most three leaves.  Theorem~\ref{thm:depth-gap} and
+Corollary~\ref{cor:unbounded-order} give, for every prime \(p\) and
+every \(m\ge2\), products of \(2m\) curves on which every integral Hodge
+class is algebraic while the classes of codimension \(m\), modulo
+products of integral Hodge classes of lower degree, form a cyclic group
+of arbitrarily large \(p\)-power order.
+Lemma~\ref{lem:correspondence-closure} shows that correspondences
+between products of curves whose kernels are polynomials in divisor
+classes never produce a class outside the ring generated by divisors;
+the abelian subvarieties above are therefore not products of curves.
+One statement of the paper is computer-assisted,
+Proposition~\ref{prop:eightfold-families} in the appendix;
+Section~\ref{sec:computational-checks} separates the kinds of evidence.
 
 \paragraph{Relation to earlier work.}
-% TODO after the audit.  Facts recorded so far (read depths in
-% literature-audit.md):
-%  - divisors: Lefschetz (1,1); one-cycles on products of Jacobians and the
-%    exchange of codimension i and dimension i: \cite{BeckmannDeGaayFortman}
-%    (Theorem 1.1, Lemma 3.2(ii));
-%  - all degrees on abelian threefolds: \cite{Grabowski}; see also
-%    \cite{Totaro};
-%  - self-powers and isomorphic factors, claimed in unrefereed preprints:
-%    \cite{Liu}, \cite{RStation136} (whose Question 5.3 poses the general
-%    case and whose Propositions 5.1-5.2 treat an index-three four-curve
-%    example);
-%  - failure of the integral Hodge conjecture for one-cycles on very
-%    general principally polarized abelian varieties of dimension at least
-%    four: \cite{EngelDeGaayFortmanSchreieder};
-%  - rational closure of Lefschetz classes under homomorphisms:
-%    \cite{Milne};
-%  - what is then formally new in Theorem thm:main: codimension two and
-%    three with at least four factors, and the middle degrees on six and
-%    seven factors.
-The integral Hodge conjecture is known for divisors and, on products of
-Jacobians, for one-cycles \cite{BeckmannDeGaayFortman}; the same paper
-exchanges codimension \(i\) and dimension \(i\) on such products.  It
-holds on abelian threefolds \cite{Grabowski}; see also \cite{Totaro}.  It
-fails for one-cycles on very general principally polarized abelian
-varieties of dimension at least four
-\cite{EngelDeGaayFortmanSchreieder}.  Self-powers of one elliptic curve
-are treated in the preprints \cite{Liu,RStation136}.
+The integral Hodge conjecture is known for divisors by the Lefschetz
+theorem on \((1,1)\)-classes and, on products of Jacobians, for
+one-cycles \cite{BeckmannDeGaayFortman}.  It holds on abelian threefolds
+\cite{Grabowski}; see also \cite{Totaro}.  It fails for one-cycles on
+very general principally polarized abelian varieties of dimension at
+least four \cite{EngelDeGaayFortmanSchreieder}.  The statements about
+priority in the rest of this paragraph are quoted from the claim ledger
+that accompanies the source of this paper, where the search behind them
+is recorded.
+
+For Theorem~\ref{thm:main}(1): To our knowledge, and within a literature
+search recorded on 2 December 2026 that did not cover MathSciNet, the
+integral Hodge conjecture in codimension two and three was previously
+known on products of elliptic curves only for at most three factors
+\cite{Grabowski,BeckmannDeGaayFortman}, and, in the unrefereed preprints
+\cite{Liu2026a,Liu2026b} and \cite{RStation136}, for self-powers and for
+products whose isogenous factors share an endomorphism ring (CM) or are
+isomorphic (non-CM).  The general question is posed as Question~5.3 of
+\cite{RStation136}; the dimension-two and dimension-three statements
+follow from the codimension statements by the integral Fourier duality
+of \cite{BeckmannDeGaayFortman}.
+
+For Theorem~\ref{thm:main}(2) on at most seven factors: For at most
+three factors this is known \cite{Grabowski,BeckmannDeGaayFortman}.  For
+four to seven factors we are not aware, within the same search, of an
+earlier proof outside the special products treated in
+\cite{Liu2026a,Liu2026b} and \cite{RStation136}.
+
+For Theorem~\ref{thm:three-leaf}: We did not find a criterion of this
+kind in the sources searched.  The one-vertex case is Theorem~3.1 of
+\cite{RStation136} and, for self-powers, \cite{Liu2026a,Liu2026b}; a
+four-leaf failure at the prime three is Proposition~5.1 of
+\cite{RStation136}.
+
+For Corollary~\ref{cor:unbounded-order}: The only earlier instance known
+to us of an algebraic integral Hodge class on an elliptic product lying
+outside the divisor ring is the index-three class of
+\cite[Propositions~5.1--5.2]{RStation136}; we found no statement about
+indecomposable classes of higher degree or of unbounded order in the
+sources searched.
+
+Question~5.3 of \cite{RStation136} asks about every codimension and
+allows as sources all abelian varieties isogenous to the target.
+Theorem~\ref{thm:main}, Theorem~\ref{thm:four-curve-powers} and
+Corollary~\ref{cor:no-split-source} each address a specified part of
+that question, and the question as a whole remains open.

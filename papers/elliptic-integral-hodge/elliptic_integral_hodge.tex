@@ -24,28 +24,28 @@
 \newcommand{\Q}{\mathbf Q}
 \newcommand{\C}{\mathbf C}
 \newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
 \newcommand{\cO}{\mathcal O}
 \newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\Nm}{\operatorname{N}}
 \newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\pr}{\mathrm{pr}}
 \newcommand{\pt}{\mathrm{pt}}
+\newcommand{\val}{v_p}
 
-% Scaffold marker: review status and source report of a statement.
-% Remove every use before submission; the claim ledger keeps the record.
-\newcommand{\scaffold}[2]{\par\smallskip\noindent
-  {\small\textsf{[Status: #1. Source: }\nolinkurl{#2}\textsf{]}}\par\smallskip}
-
-\title{The Integral Hodge Conjecture in Codimension Two and Three\\
-  on Products of Elliptic Curves}
+\title{The Integral Hodge Conjecture in Codimensions\\
+  Two and Three for Products of Elliptic Curves}
 \author{Tavis Rudd\thanks{\texttt{tavisrudd@damnsimple.com}}}
 \date{December 2026}
 \hypersetup{
-  pdftitle={The Integral Hodge Conjecture in Codimension Two and Three on Products of Elliptic Curves},
+  pdftitle={The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves},
   pdfauthor={Tavis Rudd},
   pdfsubject={Integral Hodge classes on products of complex elliptic curves},
   pdfkeywords={integral Hodge conjecture, elliptic curve, abelian variety,
-    algebraic cycle, Bruhat--Tits tree, complex multiplication}
+    algebraic cycle, Bruhat--Tits tree}
 }
 
 \begin{document}
@@ -55,35 +55,37 @@
 Let \(A\) be a product of complex elliptic curves.  We prove that every
 integral Hodge class of codimension two or three on \(A\), and every
 integral Hodge class of dimension two or three, is algebraic.  The
-integral Hodge conjecture holds on \(A\) in every degree when no isogeny
-class without complex multiplication occurs more than seven times among
-the factors.  Products of divisors do not suffice: the missing classes
-are K\"unneth projections of abelian subvarieties, and a balancing lemma
+integral Hodge conjecture holds on \(A\) in every degree when each
+isogeny class without complex multiplication occurs at most seven times
+among the factors, and on every power of a product of four elliptic
+curves.  Products of divisors do not suffice.  The missing classes are
+K\"unneth projections of abelian subvarieties, and a balancing lemma
 shows that the primitive generator of the rational line of such a
 projection is again the projection of an abelian subvariety of the same
-product.  We determine when divisor products do generate locally, in
+product.  We determine when products of divisors generate locally, in
 terms of the Bruhat--Tits tree, and we construct products on which the
-middle Hodge lattice modulo products of lower-degree classes is cyclic of
-arbitrarily large order at one fixed prime.  The first open case is a
+middle Hodge lattice modulo products of lower-degree classes is cyclic
+of arbitrarily large order at one fixed prime.  The first open case is a
 block of eight factors in one isogeny class without complex
 multiplication.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Integral Hodge conjecture; elliptic curve;
-abelian variety; algebraic cycle; Bruhat--Tits tree; complex
-multiplication.
+abelian variety; algebraic cycle; Bruhat--Tits tree.
 
 \input{sections/01-introduction}
 \input{sections/02-kunneth-blocks-and-class-formula}
 \input{sections/03-balancing}
 \input{sections/04-free-row-and-separation}
 \input{sections/05-all-degrees}
+\input{sections/05a-four-curve-powers}
 \input{sections/06-tree-criterion-and-fixed-prime-generators}
 \input{sections/07-correspondence-closure}
-\input{sections/08-six-axis-bridge}
-\input{sections/09-cm-abelian-varieties}
 \input{sections/10-computational-checks}
 \input{sections/11-open-problems}
+
+\appendix
+\input{sections/12-eight-slot-examples}
 
 \section*{AI assistance disclosure}
 
