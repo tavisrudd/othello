@@ -1,0 +1,63 @@
+#+title: Two tests for matroidal monodromy and a hyperelliptic family with quartic real multiplication
+#+date: 2026-12-02
+
+* The real-multiplication cusp has no rational rank-one direction
+:PROPERTIES:
+:CUSTOM_ID: cusp
+:ID: org:01a23a34-ea6b-71c1-a976-30287596a4d6
+:ADDED: [2026-12-02 Wed 21:41]
+:END:
+
+Put \(F=\mathbf Q(\zeta_{16})^+\), \(a=2\cos(\pi/8)\), and \(O=\mathbf Z[a]\). At the standard cusp use \(O\oplus O^\vee\), paired by the trace, with \(O^\vee\) the inverse different. The unipotent translations from the first summand into its dual have rational parameter \(b\in F\) and symmetric form
+\[
+ Q_b(x,y)=\operatorname{Tr}_{F/\mathbf Q}(bxy).
+\]
+Parameters in the inverse different give integral forms. In the basis \(1,a,a^2,a^3\) the matrix entries are \(\operatorname{Tr}(ba^{i+j})\), \(0\leq i,j\leq3\). For \(b=1\) the matrix has rows \((4,0,8,0),(0,8,0,24),(8,0,24,0),(0,24,0,80)\), by \(a^4-4a^2+2=0\). The positive cone consists of totally positive parameters, viewed as positive coefficients of the four squares of the real embeddings. For rational \(b\ne0\), multiplication by \(b\) is invertible on \(F\), hence \(Q_b\) has rank four. More intrinsically any nonzero unipotent logarithm on the rank-two \(F\)-module has rational rank four. This also covers other cusps and finite level change.
+
+Engel, de Gaay Fortman and Schreieder require each nonloop coordinate monodromy form of their matroidal family to be a positive multiple of a rank-one integral square. The rational cusp cone has no such rays, so there is no rank-four regular matroid to feed to their Theorem 1.6 on this family. Decomposing one real positive form into real squares does not produce the required rational loops. This closes the proposed direct hypothesis check. It leaves the minimal class of the very general Hilbert modular fourfold open. Source read in part: Theorem 1.6 and Definition 4.1 of arXiv:2507.15704v3, cached PDF SHA-256 f0284c8249c07ab5e3d9e5e49504662fad26de205563ab5a48aea27e742741ee. [[https://arxiv.org/abs/2507.15704v3][Matroids and the integral Hodge conjecture for abelian varieties]]
+
+* An explicit nonconstant hyperelliptic subfamily
+:PROPERTIES:
+:CUSTOM_ID: hyperelliptic
+:ID: org:01a23a34-ea6b-71c1-a976-3027d3b89f94
+:ADDED: [2026-12-02 Wed 21:41]
+:END:
+
+Define \(D_8\) by \(D_8(z+z^{-1})=z^8+z^{-8}\). For \(t\ne\pm2\) the smooth genus-four curve
+\[
+ C_t:\quad y^2=(x+2)(D_8(x)+t)
+\]
+has a Jacobian with Rosati-self-adjoint integral multiplication by all of \(O\). This supplies an explicit positive locus for \(\theta^3/3!\), represented by the Abel curve. The construction below proves the assertion directly; no priority claim is made for this Dickson-polynomial family.
+
+On the genus-eight cover \(Y_t:v^2=z(z^{16}+tz^8+1)\) put
+\[
+ \sigma(z,v)=(\zeta_8z,\zeta_{16}v),\qquad
+ \tau(z,v)=(z^{-1},v/z^9).
+\]
+Here \(\tau\sigma\tau=\sigma^{-1}\). The invariant functions \(x=z+z^{-1},\,y=v(z+1)/z^5\) give the displayed equation and generate the fixed field by the quadratic equation for \(z\). Its branch polynomial is squarefree for \(t\ne\pm2\): the only finite critical values of \(D_8\) are \(\pm2\), by differentiating its defining identity, and \(D_8(-2)=2\).
+
+For the quotient map \(\pi:Y_t\to C_t\) take \(T=\pi_*\sigma_*\pi^*\) on the Jacobian. It is integral. On the pullback of the quotient, \(\pi^*T=(1+\tau_*)\sigma_*\pi^*=(\sigma_*+\sigma_*^{-1})\pi^*\), so its Rosati adjoint agrees with it. The holomorphic differentials \(z^j dz/v\) for \(0\le j<8\) have rotation eigenvalues \(\zeta_{16}^{2j+1}\); inversion pairs \(j\) with \(7-j\) with a minus sign. On the invariant differentials the four eigenvalues of \(T\) are the primitive real conjugates of \(a\). Hence \(\mathbf Z[T]\simeq\mathbf Z[a]=O\), using the integral basis theorem for the maximal real cyclotomic field. No projector divided by two is used to construct \(T\).
+
+The family varies in moduli. As \(t\) tends to \(-2\), two branch points approach the same interior double root of \(D_8(x)-2\), and two further branch points can be chosen with distinct limits different from that root. Their cross-ratio tends to a boundary value, whereas an isotrivial smooth hyperelliptic family has a fixed finite multiset of cross-ratios. Torelli gives a nonconstant locus of principally polarized Jacobians. Algebraicity on this curve in moduli does not establish algebraicity at the very general point of the four-dimensional locus.
+
+* An indecomposable glued elliptic fourfold with every elliptic degree even
+:PROPERTIES:
+:CUSTOM_ID: glued
+:ID: org:01a23a34-ea6b-71c1-a976-30261bc57996
+:ADDED: [2026-12-02 Wed 21:41]
+:END:
+
+Here is an explicit test in the requested dimension. Let \(E\) be non-CM. Choose a symplectic basis of \(E[2]\), write \(E^4[2]=\mathbf F_2^4\oplus\mathbf F_2^4\), and let \(K\) be the graph of the symmetric binary adjacency matrix \(A\) of the path on four vertices. It is maximal isotropic. The quotient \(X=E^4/K\) carries the principal polarization pulling back to twice the product polarization. The characteristic polynomial of \(A\) modulo two is \(t^4+t^2+1\), by the tridiagonal recurrence. Neither \(A\) nor \(A-I\) has a kernel. Thus \(K\) meets the two-torsion of each primitive elliptic multiplicity line trivially. Every elliptic subvariety is the image of such a line since \(\operatorname{End}^0 E=\mathbf Q\); its theta degree is \(2\sum v_i^2\) for a primitive integral column \(v\). In particular an odd theta degree cannot be obtained from an elliptic subvariety.
+
+The polarization is indecomposable. A prospective factor of dimension \(r\) pulls back in the connected component to a rational multiplicity plane with a primitive integral basis matrix \(N\) of size \(4\times r\). Before dividing by the intersection with \(K\) the Euler characteristic of the restricted line bundle is \(2^r\det(N^tN)\). The intersection with \(K\) has size at most \(2^r\), since projection on its first coordinate embeds it in the reduction of this \(r\)-plane. A principal restriction would force \(\det(N^tN)=1\) and the whole binary plane to be \(A\)-stable. The determinant is the sum of squares of the maximal minors, so the plane would be a coordinate subspace. The path graph has no nonempty proper stable coordinate subspace. This excludes a polarized product decomposition.
+
+Over the full-level elliptic modular curve the rational local system is four copies of that of \(E\). At a cusp each nonzero logarithm acts with rank four; its form on the four-dimensional weight quotient is proportional over \(\mathbf Q\) to the product form \(\sum_i x_i^2\), with the scalar depending on the marking and polarization. The finite gluing changes the integral lattice and preserves that rank. Thus the rank-one monodromy hypothesis fails also for this one-parameter family. Even elliptic degrees alone give no conclusion about curves of higher genus or about the algebraicity of the minimal class.
+
+* Mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: questions
+:ID: org:01a23a34-ea6a-7541-97cf-8b33f80417e5
+:ADDED: [2026-12-02 Wed 21:41]
+:END:
+
+The absence of rank-one rational rays is forced by field multiplication in the first family and by diagonal elliptic monodromy in the second. The cover supplies the full order, resolving the possible conductor-two ambiguity in the hyperelliptic construction. The open questions are algebraicity at the very general Hilbert modular point and a geometric one-cycle representing the minimal class of the glued example. A method that only computes degrees of elliptic subcurves cannot decide either question.
