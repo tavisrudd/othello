@@ -48,8 +48,11 @@ Section~\ref{sec:quantitative} &
 exact line transport, defect invariance, product-intertwiner composition, and
 lossless transfer of a supplied threshold and coefficient are kernel checked;
 the cleaning inputs remain manuscript proofs \\
-Robust transition compatibility and character obstruction &
-Section~\ref{sec:quantitative} & manuscript only \\
+Robust compatibility and encoded gate error &
+Section~\ref{sec:quantitative} and
+Corollary~\ref{cor:average-leakage-rounding} &
+compatibility and character obstruction are manuscript only; the encoded
+norm estimate from a supplied scalar Gram identity is kernel checked \\
 Two-uniform discreteness and local stability & Appendix B &
 only the generator splitting, single-exponential identity, polarized
 second-moment identity, and absence of a nonscalar continuous symmetry are
@@ -67,13 +70,20 @@ declarations, and claims no end-to-end formalization of any theorem family.
 All principal results are proved in the manuscript independently of these
 partial formal developments.
 
-The exact cleaning inputs are cited at their use in
-Section~\ref{sec:quantitative}; the leakage, rounding and spectral-chart
-arguments are manuscript proofs.  The new verification and four-party
-algebra conclusions have no additional formal coverage.
+For Corollary~\ref{cor:average-leakage-rounding}, the module
+\texttt{EncodedPhaseResidual} checks phase-residual domination by the
+generator in spectral coordinates and the encoded norm bound from a supplied
+scalar compressed Gram matrix.  It also checks the finite-sum inequalities
+relating leakage and squared defect for numbers in \([0,1]\).
+The polar optimization and Choi lift, global branch selection, AME marginal
+proof of the Gram identity, and four-party estimate are manuscript arguments.
+The formal-statement adequacy ledger in the source archive names the
+corresponding declarations.
 
 The accompanying Python implementation returns compact symplectic witnesses
-and verifies their determinant and block equations.  Its exact test domains,
-independent reference routines, seed and source/output hashes are recorded
-in the software bundle.  These are implementation checks, not a formal proof
-or an exhaustive test of the AME promise.
+and verifies their determinant and block equations.  In the manuscript's
+source archive, \texttt{software/prime-recognition/README.md} identifies
+the implementation, exact test domains, independent oracles, seed, and
+source/output hashes.  Run \texttt{make software-check} from the archive
+root to replay the tests.  The mathematical proofs are independent of
+these implementation checks.

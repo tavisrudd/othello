@@ -179,7 +179,9 @@ The results have manuscript proofs, with standard inputs cited at their use.
 The theorem proofs do not depend on a computation or certificate. The
 companion recognition implementation has exhaustive small-field regression
 tests and independent reference oracles. Selected support, axis, holonomy, character, Choi and second-moment
-algebraic cores have partial Lean formalizations. The principal rigidity,
+algebraic cores have partial Lean formalizations. The encoded
+operator-norm estimate also has a conditional Lean proof given a scalar
+compressed Gram matrix. The principal rigidity,
 verification, low-party algebra and spectral-chart theorems are not
 end-to-end formalized. Appendix D states the precise boundary; the paper does
 not supply a self-contained replay contract for those partial developments.

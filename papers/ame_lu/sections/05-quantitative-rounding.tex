@@ -26,7 +26,8 @@ Disjointness gives a complementary exact-code hierarchy bound
 not a new qualitative transversal-gate obstruction.  It is the robust step:
 an implementation with leakage error \(\varepsilon\) forces every nested
 logical Weyl commutator within \(8\varepsilon\) of a scalar, after which a
-Fourier argument gives an explicit Clifford distance.
+Fourier argument gives an explicit Clifford distance.  Hilbert--Schmidt
+distances to a Clifford are minimized over scalar phases.
 
 \AMEFigureFour
 
@@ -709,8 +710,9 @@ If \(\varepsilon<R^{\mathrm{clean}}_{2m,q}\), there is a logical Clifford
   \sqrt3\,\pi\varepsilon, & m=2.
  \end{cases}
 \]
-In particular, \(2\ell<(R^{\mathrm{clean}}_{2m,q})^2\) suffices for the
-same estimate with \(\sqrt{2\ell}\) in place of \(\varepsilon\).
+In particular, the leakage-only condition
+\(\ell<\min\{1/(64q),1/(128\pi^2 n)\}\), where \(n=2m\), suffices for
+the same estimate with \(\sqrt{2\ell}\) in place of \(\varepsilon\).
 \end{corollary}
 
 \begin{proof}
@@ -754,7 +756,7 @@ physical sites.  Tracelessness kills the mixed terms
 \[
  V^\dagger H^2V=q^{-1}\sum_j\lVert h_j\rVert_F^2\,I .
 \]
-For \(m=2\) the one-site identity still gives
+For \(m=2\), compressing each \(h_j^2\) by the one-site identity gives
 \(\lVert h_j V\rVert_{\mathrm{op}}=q^{-1/2}\lVert h_j\rVert_F\).
 The triangle inequality for \(HV\) and Cauchy--Schwarz over the three
 physical sites give the factor \(\sqrt3\).

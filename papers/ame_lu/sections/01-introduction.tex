@@ -136,6 +136,15 @@ a balanced-cut estimate using minimum-support labels then gives the
 collective residual bound in \((1.3)\).  The radius is a
 certified lower bound, not an optimality claim.
 
+For the encoder obtained by treating one AME party as the logical input,
+Corollary~\ref{cor:average-leakage-rounding} applies to a product unitary on
+the remaining parties.  If its average leakage \(\ell\) on the maximally
+mixed code input satisfies \(\ell<\min\{1/(64q),1/(128\pi^2 n)\}\), then
+its worst-case encoded-input error, up to phase, from an exact transversal
+Clifford is at most \(\pi\sqrt{2\ell}\) for \(m\geq3\) and
+\(\pi\sqrt{6\ell}\) for \(m=2\).  The error constants are independent of
+\(q\) and \(n\); the sufficient leakage threshold depends on both.
+
 Here approximation refers to the state-vector defect of a product unitary
 acting on an exact code state.  This differs from approximate
 Eastin--Knill results, where error correction itself is relaxed; see, for
