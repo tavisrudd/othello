@@ -49,6 +49,7 @@ For integers \(0\le k_c\le n_c/2\) put \(a_c=n_c-2k_c\) and
 with \(d(n,k)\) the ballot numbers of Section~\ref{sec:all-degrees}.
 Moreover \(H(S)\) has a basis of placed classes, and the basis vectors
 with \(j\) copies of \(G\) account for the summands \(\Z_p/\delta^j\).
+The \(j=0\) summands are trivial, as are all summands when \(\delta=1\).
 \end{proposition}
 
 The proof occupies the next two subsections.  Scaling the test
@@ -202,7 +203,7 @@ images of the noncrossing matching products span \(P_{\mathfrak g}\),
 and those of the matchings outside \(N_{\mathfrak g}\) are zero.  We
 claim that the images of the matchings in \(N_{\mathfrak g}\) are
 linearly independent, hence a basis of \(P_{\mathfrak g}\).  Write
-\(u_g=X_ge+Y_gf\) in one basis of \(V_p\), and order monomials by
+\(u_g=X_ge+Y_gf\) in a common rational basis of \(V_p\), and order monomials by
 comparing the exponents of \(Y_g\) beginning with the last group.  For
 groups \(g<g'\) the leading monomial of \(B_{gg'}\) is \(X_gY_{g'}\).
 The leading monomial of the image of a matching therefore records, for
@@ -212,8 +213,10 @@ precede its left endpoints: a left endpoint \(i\) followed in the same
 group by a right endpoint \(j\) of a pair \(\{k,j\}\) would be paired
 with a slot between \(i\) and \(j\), hence in the group, or with a slot
 beyond \(j\), and then its pair would cross \(\{k,j\}\).  So the
-leading monomial determines which slots are right endpoints, and a
-noncrossing matching is determined by that set.  Distinct matchings of
+leading monomial determines which slots are right endpoints, and each
+right endpoint must be paired with the latest unmatched left endpoint.
+This proves independence over \(\Q_p\), regardless of the valuations of
+the leading coefficients.  Distinct matchings of
 \(N_{\mathfrak g}\) have distinct leading monomials.
 
 \emph{The merge on these bases.}  Split \(N_{\mathfrak g}\) according to
@@ -277,7 +280,11 @@ functions \(\mathcal BF^{h-j}G^j\), \(0\le j\le h\), form a basis of the
 saturated lattice \(H_{\mathfrak g}\): \(F\) and \(G\) are independent
 modulo \(p\) as polynomials because \(H_4\) is saturated, their ratio is
 then transcendental over \(\F_p\), and \(\mathcal B\) is nonzero modulo
-\(p\).  Every monomial in the primitive brackets is \(\mathcal B\) times
+\(p\).  The displayed reductions are therefore linearly independent:
+a dependence would give a polynomial relation for \(\bar F/\bar G\).
+Their lifts span a saturated sublattice of the coefficient lattice and
+have the full rational invariant span, so they generate \(H_{\mathfrak g}\).
+Every monomial in the primitive brackets is \(\mathcal B\) times
 a product of \(h\) elements of \(P_4=\langle F,\delta G\rangle\), so
 \(P_{\mathfrak g}\) has the basis \(\mathcal BF^{h-j}(\delta G)^j\).
 Finally \(\mathcal BF^{h-j}G^j\) is the image of a placed class with
@@ -322,7 +329,7 @@ in \(P_{\mathfrak g}\), the claim follows.
 \emph{Step 3: counting.}  Step~2 writes the basis for \(\mathfrak g\)
 as the union of the basis for \(\mathfrak g'\) and of the basis for
 \(\mathfrak g^-\).  Unwind this for the grouping into singletons, one
-type \(c\) at a time, and record the size \(\sigma\) of the group \(g\)
+type \(c\) at a time in a fixed order (an empty type contributes the empty path), and record the size \(\sigma\) of the group \(g\)
 of that type that is being enlarged; initially \(\sigma=1\), one slot
 having been chosen as \(g\).  Passing to \(\mathfrak g'\) replaces
 \(\sigma\) by \(\sigma+1\) and passing to \(\mathfrak g^-\) replaces it by
@@ -372,7 +379,10 @@ because each copy uses one copy of every curve.  Conversely, take
 \(\min_in_i\) copies of each curve as singleton slots and \(k_c=0\); the
 tuple is admissible with \(h=\min_in_i\), and
 Proposition~\ref{prop:four-type-smith} gives a summand of that exact
-order at each prime dividing \(D\).
+local order \(p^{v_p(D)\min_i n_i}\) at each \(p\mid D\).
+The projection to this balanced subproduct has a section obtained by
+inserting origins.  Both pullbacks preserve the divisor ring, so the
+class retains its order on \(B\).
 
 \emph{The other cases.}  For a class with complex multiplication,
 Lemma~\ref{lem:cm-slots} applies.  If the four curves are not mutually

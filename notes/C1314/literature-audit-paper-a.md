@@ -487,3 +487,14 @@ claims:
 Recommended follow-up before any release beyond v1: an authenticated MathSciNet pass on MSC
 14C25/14C30/14K with "integral Hodge"; a re-screen of the rStation list and of Zenodo on the
 release day; and a full-text read of Beckmann–de Gaay Fortman §§3–5.
+
+## Addendum for Theorem 1.2 (arbitrary multiplicities of four curves), 2 December 2026
+
+No new source was read in full in this addendum. It reuses the two full-text reads recorded above. The comparison concerns arbitrary multiplicities of four possibly isogenous, nonisomorphic complex elliptic curves, one abelian surface for the non-CM quartet, and the exponent of the quotient by divisor products.
+
+- Liu, later Zenodo version, DOI 10.5281/zenodo.22391417, **partial reread**, Theorem 1.1 in the cached text identified above. Ordinary divisors generate on every self-power of a single curve.
+- rStation 136 v2, **partial reread**, Theorem 3.1 and §5 of the versioned manuscript identified above. Theorem 3.1 permits arbitrary multiplicities under its common-order CM and isomorphic-within-class non-CM hypotheses. Propositions 5.1–5.2 treat a particular product of four distinct 3-isogenous curves with index three. The example concerns one copy of each. Question 5.3 asks a question in greater generality.
+
+The two exact web queries were \`"integral Hodge" "products of four elliptic curves" powers isogenous integral classes divisor\` and \`"integral Hodge conjecture" "products of elliptic curves" arbitrary powers isogenous integral 2026\`. The first 12 displayed result titles across the combined search were inspected for an all-powers result on a heterogeneous quartet. The overlapping primary item was rStation 136. This was a keyword screen; no new citing set was enumerated. MathSciNet and Google Scholar remain **NOT COVERED**. Recheck the live rStation list on release day.
+
+Use the positive comparison in ledger row N8. This search does not establish a first-in-literature claim. The manuscript, README, results snapshot and portfolio require no priority-text change.

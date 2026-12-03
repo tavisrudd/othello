@@ -1,43 +1,22 @@
 # Verification artifacts
 
-**Status: v1 draft.** The generators and certificates below live in the task
-folders of the source repository. Nothing has been copied here, and nothing
-was rerun for the v1 draft. Before a public release each bundle is copied into
-this directory with its manifest, following
-`notes/research-reproducibility-conventions.md` and
-`notes/export-and-mirror-conventions.md`.
+The computer-assisted claim in Appendix A is the proposition on two families of elliptic eightfolds. The `octet/` directory contains its complete PARI/GP generator, shared determinant routines, expected output and SHA-256 manifest. The other computations below are checks on results proved in the text.
 
-Hashes are SHA-256 values recorded in the adjacent `.sha256` manifests on
-2026-12-02. Replay commands are copied from the source reports and run from
-the repository root. Tools: PARI/GP 2.17.3 (`nix shell nixpkgs#pari`), jq, and
-the native `ergodis` CLI for the binary rank legs.
+## Replay Appendix A
 
-Roles: **v1 dependency** means a statement of the first draft is
-computer-assisted and cites the certificate; **cross-check** means the
-statement is proved in the text and the computation tests it. The manuscript
-describes the search domain, acceptance criteria and trust boundary in its
-section "Evidence and computational checks"; file names, hashes and commands
-are only here.
-
-## v1 dependencies
-
-The only computer-assisted statement of v1 is `prop:eightfold-families`
-(Appendix A).
-
-### Two octet families (`prop:eightfold-families`)
-
-| File                              | SHA-256                                                            |
-|-----------------------------------|--------------------------------------------------------------------|
-| `notes/C1311/octet-depth.gp`      | `d31724aef739dc7e55145437a1b6aa621628175fd227b98e8a4b7c779069357f` |
-| `notes/C1311/octet-depth.json`    | `1d48e5f12b3f054e104a2221a51abe50e19aa19a3869b014dda7db3786469f6d` |
-| `notes/C1311/quartet-transfer.gp` | `65970c1fc5f7be92e29e7b530ed4aaa7230a6bdba3ec445638a8a5ce3c26c8a7` |
+From `verification/octet/`, with PARI/GP 2.17.3, run:
 
 ```sh
 set -euo pipefail
-base=notes/C1311/octet-depth
-gp -fq -s 256M "$base.gp" </dev/null | cmp - "$base.json"
-sha256sum -c "$base.sha256"
-C1311_OCTET_RANKS=1 gp -fq -s 256M "$base.gp" </dev/null | (
+sha256sum -c SHA256SUMS
+gp -fq -s 256M octet-depth.gp </dev/null | cmp - octet-depth.json
+```
+
+The following independent binary elimination uses the Ergodis native CLI and jq. It checks the rank of each of the 262 matrices generated from the same input. The generator and rank replay both passed on the packaged copies.
+
+```sh
+set -euo pipefail
+OCTET_RANKS=1 gp -fq -s 256M octet-depth.gp </dev/null | (
   count=0
   while IFS= read -r job; do
     expected=$(jq -er .expected <<< "$job")
@@ -48,10 +27,6 @@ C1311_OCTET_RANKS=1 gp -fq -s 256M "$base.gp" </dev/null | (
   test "$count" = 262
 )
 ```
-
-The internal referee recorded a mismatch between the working-tree generator
-and one manifest during the review and matching hashes after a later commit.
-Run `sha256sum -c` first.
 
 ## Cross-checks
 

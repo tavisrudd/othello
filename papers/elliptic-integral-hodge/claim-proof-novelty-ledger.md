@@ -42,7 +42,7 @@ would be unproved today without the certificate.
 | A14 | `lem:correspondence-closure` | Correspondences in the divisor ring preserve the divisor ring           | verified (pushforward case)         | no                     | Section 8              |
 | A15 | `cor:kernels`                | Graphs, projectors, Fourier, divided powers lie in the divisor ring     | not reviewed line by line           | no                     | Section 8              |
 | A16 | `rem:cubic-bridge`           | Six-axis pencil: powers of J(X) and of X (demoted to a closing remark)  | internal read only                  | no                     | Coda                   |
-| A18 | `thm:four-curve-powers`      | All powers of a product of four curves; exponent D^min(n_i)             | proved; reviewed at report level   | no                     | Sections 1 and 6       |
+| A18 | `thm:four-curve-powers`      | All powers of a product of four curves; exponent D^min(n_i)             | proved; Section 6 cold read       | no                     | Sections 1 and 6       |
 | O1  | `prob:eight-slots`           | Eight singleton slots in one non-CM class                               | open                                | n/a                    | Section 10             |
 | O2  | `conj:association`           | Integral association conjecture                                         | open                                | n/a                    | Section 10             |
 | O4  | `prob:piecewise-linear`      | Elementary divisors piecewise linear in the hull's edge lengths         | open                                | n/a                    | Section 10             |
@@ -200,10 +200,20 @@ that the sentence can be quoted in a manuscript. No other word is changed.
   source] each address a specified part of that question, and the question as
   a whole remains open."
 
+### N8 — arbitrary multiplicities in a quartet (A18)
+
+Liu's Theorem 1.1 covers self-powers of one curve. Theorem 3.1 of rStation
+136 covers products under its common-order and within-class isomorphism
+hypotheses, and its Propositions 5.1–5.2 treat one index-three quartet.
+Theorem 1.2 allows any separate multiplicities of four arbitrary curves and
+computes the divisor-quotient exponent in the non-CM isogenous case.
+
+Source and coverage: the Theorem 1.2 addendum in the C1314 audit. This is
+a comparison of theorem statements; no priority claim is licensed.
+
 ### Claims with no novelty row
 
-`thm:four-curve-powers` (A18) has not been audited; the manuscript makes no
-novelty statement about it. The same holds for `lem:balancing`,
+The manuscript makes no separate novelty statement about `lem:balancing`,
 `lem:principal-minors` and `lem:cm-slots` taken separately.
 
 ### Surfaces carrying this text

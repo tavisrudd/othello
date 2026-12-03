@@ -1,7 +1,6 @@
 # The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves
 
-**Status: v1 draft, December 2026.** Proofs are written out; the draft has had
-internal review of its source arguments only and no external referee.
+**Status: v1 draft, December 2026.** Proofs are written out. The manuscript has received internal referee reads, including a separate review of Section 6.
 
 The paper proves that on a product of complex elliptic curves every integral
 Hodge class of codimension two or three, and of dimension two or three, is

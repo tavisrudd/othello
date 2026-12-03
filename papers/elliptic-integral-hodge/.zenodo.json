@@ -1,0 +1,9 @@
+{
+  "title": "The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves",
+  "creators": [{"name": "Rudd, Tavis"}],
+  "description": "Every integral Hodge class of codimension or dimension two or three on a product of complex elliptic curves is algebraic. The integral Hodge conjecture holds in every degree if each non-CM isogeny class occurs at most seven times, and on all powers of a product of four elliptic curves. The paper determines how the integral divisor quotient changes on repeated copies of four isogenous non-CM curves.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": ["integral Hodge conjecture", "elliptic curves", "abelian varieties", "algebraic cycles"]
+}
