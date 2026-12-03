@@ -244,7 +244,9 @@ polarizedContent(multiplication) = {
 permanentContent(pol) = {
   my(F=nfinit(pol), g=poldegree(pol), I=matid(g));
   require(F.r2==0, "totally real field expected");
-  my(content=polarizedContent(vector(g,k,matrix(g,g,i,j,nfeltmul(F,I[,k],I[,j])[i]))));
+  my(multiplication=vector(g,k,
+    matconcat(vector(g,j,nfalgtobasis(F,nfeltmul(F,I[,k],I[,j]))))));
+  my(content=polarizedContent(multiplication));
   my(guess=1);
   foreach(factor(F.disc)[,1],p, foreach(idealprimedec(F,p),P, guess*=p^(P.f*valuation(P.e!,p))));
   Str("{\"real_field\":\"",pol,"\",\"disc\":",F.disc,",\"content\":",content,",\"ramification_factorial_product\":",guess,"}")

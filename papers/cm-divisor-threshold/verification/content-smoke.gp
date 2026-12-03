@@ -16,5 +16,10 @@ contentControl(pol) = {
   require(direct==coefficients,"coefficient extraction disagrees with mixed determinant");
   print(pol," content=",coefficients);
 };
-iferr(contentControl(x^4-4*x^2+2);contentControl(x^5+2),e,print(e);quit(1));
+runContentControls() = {
+  contentControl(x^4-4*x^2+2);
+  contentControl(x^5+2);
+  foreach(quartics,f,print(permanentContent(f)))
+};
+iferr(runContentControls(),e,print(e);quit(1));
 quit;

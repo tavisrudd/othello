@@ -4,8 +4,8 @@
   8483 closeout.json
    482 conjugation-smoke.gp
     42 conjugation-smoke.txt
-   850 content-smoke.gp
-    45 content-smoke.txt
+   954 content-smoke.gp
+   924 content-smoke.txt
   2858 cyclotomic-surface.gp
    234 cyclotomic-surface.json
   1372 evidence.json
@@ -23,6 +23,6 @@
    214 seventh_cyclotomic.jsonl
   2029 seventh_cyclotomic.py
   6354 trace-ideal-four-factor.json
- 13285 trace-ideal.gp
+ 13347 trace-ideal.gp
  18262 trace-ideal.json
-103698 total
+104743 total

@@ -13,8 +13,8 @@ generate in every degree. Ordinary divisor products in codimension \(k\)
 have index divisible by \(p\) exactly when \(k\ge p\) and a ramification
 index of the real field above \(p\) is at least \(p\). The top codimension
 is the determinant norm character and recovers the polarized-norm
-content. The proof of the threshold and the underlying finite algebra
-have been checked independently of the implementation.
+content. The [[file:report--independent-threshold-cube.org][independent check]] verifies the
+threshold and the finite algebra before the computational applications.
 
 In powers of a simple sextic CM threefold, the six odd residue models
 rule out odd rank losses in codimension two. In codimension three only
@@ -53,7 +53,8 @@ gives the inputs and algorithm for each exact computation. The
 [[file:../../papers/cm-divisor-threshold/verification/SHA256SUMS][checksum manifest]]
 and [[file:../../papers/cm-divisor-threshold/verification/BYTES][byte counts]]
 identify the public scripts and outputs. Full replay uses the pinned Nix
-development shell and requests up to 4 GB of PARI stack.
+development shell with PARI/GP 2.17.3, Python 3.14.6 and GCC 15.3.0.
+The full replay requests up to 4 GB of PARI stack.
 
 - The six residue models cover the two relative quadratic types over
   each ramified cubic place or over both places of real splitting type
@@ -72,7 +73,8 @@ development shell and requests up to 4 GB of PARI stack.
 - Exact coefficients of the norm polynomial replace the previous
   rounding guards. Independent mixed determinants by inclusion and
   exclusion confirm the controls \(x^4-4x^2+2\) and \(x^5+2\),
-  of contents 8 and 20. The complete closeout output is unchanged
+  of contents 8 and 20. Fast mode also recomputes all nine quartic
+  contents in their integer bases. The complete closeout output is unchanged
   after replacing the local valuation calculations by exact arithmetic.
 
 These programs verify the arithmetic matrices and norm coefficients.

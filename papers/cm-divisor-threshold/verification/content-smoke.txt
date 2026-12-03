@@ -1,2 +1,11 @@
 x^4 - 4*x^2 + 2 content=8
 x^5 + 2 content=20
+{"real_field":"x^4 - x^3 - 3*x^2 + x + 1","disc":725,"content":1,"ramification_factorial_product":1}
+{"real_field":"x^4 - x^3 - 4*x^2 + 4*x + 1","disc":1125,"content":1,"ramification_factorial_product":1}
+{"real_field":"x^4 - 5*x^2 + 5","disc":2000,"content":4,"ramification_factorial_product":4}
+{"real_field":"x^4 - 4*x^2 + 2","disc":2048,"content":8,"ramification_factorial_product":8}
+{"real_field":"x^4 - 4*x^2 + 1","disc":2304,"content":8,"ramification_factorial_product":8}
+{"real_field":"x^4 - 2*x^3 - 3*x^2 + 4*x + 1","disc":4752,"content":12,"ramification_factorial_product":12}
+{"real_field":"x^4 - 9*x^2 + 3*x + 3","disc":217593,"content":3,"ramification_factorial_product":3}
+{"real_field":"x^4 - 6*x^2 + 6","disc":13824,"content":24,"ramification_factorial_product":24}
+{"real_field":"x^4 - 12*x^2 + 18","disc":18432,"content":8,"ramification_factorial_product":8}

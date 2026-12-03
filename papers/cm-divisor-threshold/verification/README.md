@@ -62,8 +62,8 @@ multiplicity tuple is multiplied by the product of the multiplicity
 factorials. The gcd gives the polarized content. `content-smoke.gp`
 independently evaluates the mixed determinants using inclusion and
 exclusion on basis tuples for the quartic and quintic examples. The
-contents are 8 and 20. The complete quartic and Eisenstein data are
-in the full replay.
+contents are 8 and 20. Fast mode also recomputes the nine quartic
+maximal-order norm contents. Full mode checks the entire Eisenstein table.
 
 ## Fields and ranks
 
