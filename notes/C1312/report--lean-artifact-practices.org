@@ -1,0 +1,48 @@
+#+title: What a reviewer can check in a public Lean companion
+#+date: 2026-12-03
+
+* Decision
+:PROPERTIES:
+:ID: org:01a23d2c-6c55-733c-be7d-91df3a02b9dc
+:ADDED: [2026-12-03 Thu 11:30]
+:END:
+
+Give the reviewer a short path from a numbered paper claim to an independently readable Lean statement, its proof entry point, and any material difference between the two arguments. Use the existing claim map as the source for that view. Pilot an independent statement comparator on one theorem. Record exactly which declarations it checks, separately from the mathematical coverage of the paper. Preserve the existing one-way export and dependency pins.
+
+Three questions deserve different answers. A reader can compare hypotheses, objects and conclusion with the paper. A proof checker can establish that a named term has a specified Lean type with the permitted axioms. A clean replay can establish that a specific exported revision contains the files and pins required to perform that check. A successful answer to one cannot supply the other two.
+
+* Public artifacts inspected
+:PROPERTIES:
+:ID: org:01a23d2c-6c55-733c-be7d-91dec01b297d
+:ADDED: [2026-12-03 Thu 11:30]
+:END:
+
+- *Anthropic, a research-paper companion.* In the invariant-subspace project the README starts at a Mathlib-only =Statement.lean= with three formulations, then links their proofs in =Solution.lean=. It explicitly assigns comparison with the paper to the reader. =DEVIATIONS.md= distinguishes a change of proof, such as a different sufficient numerical threshold, from a change of theorem formulation. The separate =Challenge.lean= supplies the trusted formal targets. The README documents the build, per-theorem axiom output, and a comparator run using a second kernel. The toolchain and Mathlib revisions belong to this particular project. [[https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/README.md][Reader instructions and pins]] · [[https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/DEVIATIONS.md][Worked deviations]]
+- *OpenAI, two research papers.* The Navier–Stokes and Euler repository links the papers and distinguishes its versioned Lean build from independent checking. Each comparator configuration names a challenge module, a solution module, two exact declarations, the three permitted axioms (=propext=, =Quot.sound=, =Classical.choice=), and enables =nanoda=. The Navier–Stokes targets credit an adaptation of Google DeepMind's Formal Conjectures statement. This is a concrete way to let a reviewer examine where the reference statement came from, what a compiler accepted, and exactly which results the independent checker was asked to verify. [[https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/README.md][Papers and build]] · [[https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/ComparatorChallenges/README.md][Statement credit and independent replay]] · [[https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/ComparatorChallenges/NavierStokes.json][Navier–Stokes configuration]] · [[https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/ComparatorChallenges/Euler.json][Euler configuration]]
+- *Tao and collaborators, Polynomial Freiman–Ruzsa.* The project publishes a blueprint, API documentation and examples. Its Palomar configuration compares six headline statements from three papers through short solution adapters. The README identifies entropy formulations proved elsewhere in the project and explains why they fall outside the comparison: the allowed Mathlib vocabulary lacks Shannon entropy and entropic Ruzsa distance. A claim can have a complete proof while its enrollment in a particular comparator is empty. [[https://github.com/teorth/pfr/blob/d22ce56dc815e4bc08c9577b2d77571ee218d46d/README.md][Project guide and scope]] · [[https://github.com/teorth/pfr/blob/d22ce56dc815e4bc08c9577b2d77571ee218d46d/formalization.yaml][Provenance and limitations]]
+- *Google DeepMind, statement corpus.* The formal-IMO project records origins in file headers, associates formal declarations with named contest problems, and permits named subparts beside the full target. It warns that downstream English transcriptions can disagree. For a paper companion, link the actual paper revision and distinguish a proved subpart from the full claim. [[https://github.com/google-deepmind/formal-imo/blob/a85d84b97c8e88a352c136b1e29c355139609bea/README.md][Formal-IMO conventions]]
+- *OpenAI, proof-search infrastructure.* Lean-Gym starts a search against a named declaration. When a tactic reports no goals, its wrapper checks the resulting term against the original target and checks for proof holes. This is a useful validation of generated proofs in a benchmark. The research-paper release above addresses the separate question of who supplied the target and how a reader can identify it. [[https://github.com/openai/lean-gym/blob/1585ac4d2e56a1ceb72243ce859645b9d0069d34/README.md][REPL and validation examples]] · [[https://openai.com/index/formal-math/][OpenAI research account]]
+
+* What to adopt here
+:PROPERTIES:
+:ID: org:01a23d2c-6c55-733c-be7d-91dd3be04631
+:ADDED: [2026-12-03 Thu 11:30]
+:END:
+
+1. *Adopt a reader-facing statement and deviations view.* For each selected headline, show the paper revision and label, the exact Lean declaration, the scope of the formal claim, and material changes of proof route. Derive it from the claim map wherever possible. A change of proof can preserve the complete statement; an extra mathematical premise can change its coverage. The existing statement and signature digests should continue to trigger review. A digest does not record a change in the proof route behind a stable signature. [[file:../formal-annotation-conventions.md][Current claim map and limits]]
+2. *Pilot an independently specified target.* Use a Mathlib-only target when the mathematics can be stated faithfully there. Link its provenance and record the comparison configuration, axiom allowlist, checker versions and actual replay result. Keep challenge placeholders outside the solution import closure. For claims requiring project-level concepts, retain the audited bridge and record the reason for excluding them from a restricted comparator.
+3. *Keep a single authority.* Export through the existing allowlist and test the standalone artifact by the existing guarded workflow. Reuse the source and evidence registries, axiom audit and return path to author review. A blanket three-file rule, a second handwritten coverage inventory or a proof-search service would add maintenance without improving a reviewer's ability to check the claim. [[file:../export-and-mirror-conventions.md][Export and replay conventions]]
+
+* One-theorem pilot
+:PROPERTIES:
+:ID: org:01a23d2c-6c55-733c-be7d-91dcd3cfe3ed
+:ADDED: [2026-12-03 Thu 11:30]
+:END:
+
+Use the cubic-stabilization companion's =lem:dvr-rank-one=, already recorded as complete. Start with its terminal =rankOne_finiteMatrix_generated_iff_pairwise_midpoint_of_dvr=. The row explains which completeness and unramifiedness hypotheses Lean can drop, and which geometric construction of the depth data is outside the lemma. It also names five supporting terminals. Comparing the headline equivalence would be a single, well-defined test. [[file:../../papers/cubic-stabilization-m1/lean/verification/claims.json][Claim map]]
+
+A reviewer should be able to find the paper's domain, both implications of the equivalence, the corresponding Lean quantifiers and the reason for each changed hypothesis. Use an independently reviewed target and a thin adapter through the public API. If the relevant matrix lattice cannot be expressed readably using Mathlib alone, document the required definition and the bridge as the pilot result. Replay the exported proof under the existing guards, record precisely which terminal passed, and preserve the cost of that replay.
+
+Test three failures before proposing a shared change. Dropping one direction of the equivalence while keeping a compiling proof must fail the comparison. Introducing a transitive proof hole must fail the axiom audit. Weakening both the reference and its solution together can pass a comparator; changing the target digest must trigger a fresh comparison with the numbered lemma. A clean export should also expose any accidentally private import.
+
+This was a source and workflow review. The upstream builds were not replayed, and the pilot remains a proposal. A Sol subagent supplied the independent comparison and pilot critique. The coordinator inspected the cited primary artifacts at the linked revisions and recorded the report.

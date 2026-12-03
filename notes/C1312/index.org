@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1312
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   anthropics/formal-math@6bb031d (isp-hilbert-spaces etc.) packages each Lean project as Statement.lean (Mathlib-only imports) / Solution.lean / Challenge.lean comparator statements / DEVIATIONS.md (formal vs paper) with pinned Lean+Mathlib and an explicit note that statement-paper match is not machine-checked; assess what to adopt (e.g. per-companion deviations file, Mathlib-only statement file) against notes/formal-annotation-conventions.md and notes/export-and-mirror-conventions.md
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 11:28]
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-12-03 Thu 11:30]
+  Note: Documented public Lean artifact practices and a one-theorem comparator pilot.
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -35,7 +39,7 @@ Compare anthropics/formal-math Lean artifact layout with our formal-annotation a
 
 Review and write under =notes/C1312/=. Compare the pinned Anthropic example, public OpenAI Lean work, and other prominent Lean projects with the current formal-annotation and export conventions. Use primary sources and identify their versions, artifact roles, statement-review process, and what their checks establish. Give concrete adoption decisions and a small pilot. Shared conventions and release tools are outside this review.
 
-* STARTED Compare public Lean artifacts and recommend a reviewer workflow
+* DONE Compare public Lean artifacts and recommend a reviewer workflow
 :PROPERTIES:
 :ID: org:01a2390a-9058-73bb-90a3-97283323a0d7
 :ADDED: [2026-12-02 Wed 16:15]
@@ -44,9 +48,12 @@ Review and write under =notes/C1312/=. Compare the pinned Anthropic example, pub
 - State "STARTED"       from "TODO" [2026-12-03 Thu 11:28] \\
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- State "DONE"       from "STARTED" [2026-12-03 Thu 11:30] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
-Deliver the source-linked comparison and actionable recommendations in report--lean-artifact-practices.org.
+The [[file:report--lean-artifact-practices.org][completed review]] compares Anthropic, OpenAI, the PFR project and DeepMind. It recommends a reader-facing deviations view and a single independently specified comparator target, using the existing claim map and export gates. The pilot is scoped to the DVR rank-one equivalence.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.

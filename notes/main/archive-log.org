@@ -11,6 +11,7 @@
 - [2026-11-26 Thu 16:45] [[file:../C1223/index.org][C1223]] — Completed prose/clarity and mathematical upgrade audit of all 25 papers under papers/ (25 Org reports in notes/C1223/report--*.org + cross-paper synthesis in notes/C1223/index.org); c check passes
 - [2026-11-27 Fri 09:53] [[file:../C1248/index.org][C1248]] — Updated papers/summary/README.md (4c5dc414f) and synced ~/src/math-papers/math-papers-summary (22bd40b) for high-weight-grs-cosets, mds-css-transversal-groups, discrepancy-one-flips, and chordal-conference-reconstruction
 - [2026-11-27 Fri 10:19] [[file:../C1249/index.org][C1249]] — Rewrote papers/summary/README.md (13.8k->2.9k words), split ABSTRACTS.md, added Mermaid map + 4 visually verified SVGs, removed unused telemetry charts (auth 2b9dc790b; mirror 971ed32 + a020e61)
+- [2026-12-03 Thu 11:30] [[file:../C1312/index.org][C1312]] — Documented public Lean artifact practices and a one-theorem comparator pilot.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
