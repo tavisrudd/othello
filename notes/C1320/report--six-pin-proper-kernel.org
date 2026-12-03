@@ -1,0 +1,45 @@
+#+title: A ternary six-pin relation that requires cancellation between proper products
+#+date: 2026-12-03
+
+* Exact obstruction
+:PROPERTIES:
+:ID: org:01a23e15-56fe-77ec-b795-8eeb7431b6b6
+:ADDED: [2026-12-03 Thu 15:45]
+:END:
+
+Use the example in [[file:report--six-pin-quartet-products.org][the six-pin quartet report]]: slots have slopes \(0,1,\ldots,9\), the first six have depth four and are pinned, and the last four have depth two and remain free. Write \(K\) for the kernel of simultaneous evaluation of the six pins. At three there is an integral relation among proper products which cannot be written as a sum of proper products that vanish individually. The quotient by *all* individually vanishing proper products is cyclic of order three. At two, individually vanishing products already generate \(K\). Thus the identical quartet Smith factors at two and three conceal different integral mechanisms on the same marked slopes.
+
+For an even support \(Q\), let \(K_Q\) be the saturated kernel of evaluating all pins belonging to \(Q\), and \(H_{Q^c}\) the full integral invariant lattice on its complement. Write \(S_j\) for the sum of \(K_Q\otimes H_{Q^c}\) over proper even supports with \(|Q|\le j\). Every pure product that vanishes after evaluation belongs to such a summand: its two factors use disjoint free variables, and their evaluated tensor can vanish over the fraction field only when a factor vanishes. More factors can be grouped. Supports with fewer than four pins have zero kernel. The projective linear group has a dense orbit on tuples of at most three distinct lines, and the rational covariants are separately homogeneous. A covariant which evaluates to zero on those pins and all free inputs is therefore identically zero.
+
+| Prime | Positive elementary-divisor exponents of \(K/S_4\) | Of \(K/S_6\) | Of \(K/S_8\) |
+|-------+------------------------------------------+-------------+-------------|
+|     2 | 1, 1, 1, 2                               | none        | none        |
+|     3 | 1, 1, 1, 2                               | 1, 1        | 1           |
+
+In particular, adding all saturated sextet kernels closes the dyadic example. At three, saturated octets supply one of the last two directions. The remaining one requires cancellation of nonzero evaluations.
+
+* An explicit cancellation at three
+:PROPERTIES:
+:ID: org:01a23e15-56fe-77ec-b795-8eeaa608e800
+:ADDED: [2026-12-03 Thu 15:45]
+:END:
+
+On each proper support use the noncrossing bracket matrix evaluated on all word vectors, saturating by the transpose row Hermite form. The checker specifies a matrix \(B\) of 16 pair-times-octet classes and a quartet-times-sextet class \(u\). The quartet belongs to zero-based slots \(0,3,7,8\). Write \(e\) for evaluation at the six pins, with results in the 16 word coordinates on the four free factors. The square matrix \(eB\) has determinant prime to three. Therefore
+\[
+ v=34775839\bigl(u-B(eB)^{-1}e(u)\bigr)
+\]
+is an integral combination of proper products; the displayed scalar clears all denominators and is a ternary unit. Every one of its 16 evaluations is zero over the integers. Adjoining \(v\) to \(S_8\) increases its word rank modulo three from 25 to 26. This proves the claimed repair. It also proves that proper products generate the entire local ten-slot lattice here: the kernel is accounted for, and the 16 columns of \(B\) already generate the free target locally.
+
+* Exact certificate and scope
+:PROPERTIES:
+:ID: org:01a23e15-56fe-77ec-b795-8ee9b3be99bc
+:ADDED: [2026-12-03 Thu 15:45]
+:END:
+
+[[file:six-pin-proper-kernel.gp][The PARI/GP checker]] calculates each small invariant basis, imposes the pinned evaluation equations over the rationals and saturates the resulting word lattice. It takes the exterior products with the full complementary lattice. The three cumulative matrices have 75, 407 and 641 columns. The ambient saturation of each is the rational six-pin kernel intersected with the word lattice, since the first already has rational rank 26. Modular Smith elimination recovers all 26 valuations within precision eight, and the independent final rank test verifies the ternary lift. From the repository root run
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/six-pin-proper-kernel.gp </dev/null
+#+end_src
+
+The last line returns =["ternary cancellation", 34775839, 26]=. The calculation is confined to the stated depths. For other inputs it suggests testing the map from relations among *evaluations* of proper products into \(K/S_8\), even when every individually vanishing proper factor has already been included.
