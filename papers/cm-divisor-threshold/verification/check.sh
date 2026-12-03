@@ -27,9 +27,9 @@ run 1G conjugation-smoke.gp conjugation-smoke.txt CM_DIVISOR_LIBRARY=1
 run 900M cyclotomic-surface.gp cyclotomic-surface.json
 run 1G rm-fourfold.gp rm-fourfold.json CM_DIVISOR_LIBRARY=1
 if [[ $mode == --full ]]; then
+  run 3G trace-ideal.gp trace-ideal-four-factor.json CM_DIVISOR_FOUR_FACTOR=1
   run 4G closeout.gp closeout.json CM_DIVISOR_LIBRARY=1
   run 3G modular-ranks.gp modular-ranks.json CM_DIVISOR_LIBRARY=1
   run 4G trace-ideal.gp trace-ideal.json
-  run 3G trace-ideal.gp trace-ideal-four-factor.json CM_DIVISOR_FOUR_FACTOR=1
 fi
 echo "Verification passed ($mode)."

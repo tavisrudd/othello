@@ -110,14 +110,68 @@ graphForms(W) = {
     listput(answer,Vec(form))));
   Vec(answer)
 };
-\\ Hermite reduction preserves the integral row lattice. Each batch replaces
-\\ the accumulated generators by a basis before the next rows are included.
-\\ Transposition and these basis changes preserve all nonzero Smith factors.
-rowLatticeSmith(M) = {
-  my(n=matsize(M)[1], cols=matsize(M)[2], H=matrix(cols,0));
-  forstep(i=1,n,128,
-    H=mathnf(matconcat([H, vecextract(M,[i..min(i+127,n)], [1..cols])~])));
-  select(v->v!=0,matsnf(H))
+\\ Return pivot indices among the original rows and columns. Keeping a basis
+\\ between batches preserves the rank and lets a full-rank minor end the scan.
+pivotsAt(M,p,target,rowOrder,columnOrder) = {
+  my(rows=[],cols=[]);
+  forstep(i=1,#rowOrder,192,
+    my(candidates=concat(rows,Vec(rowOrder[i..min(i+191,#rowOrder)])));
+    my(piv=matindexrank(Mod(vecextract(M,candidates,columnOrder),p)));
+    rows=vecextract(candidates,piv[1]);
+    cols=vecextract(columnOrder,piv[2]);
+    if(#rows==target,break));
+  [rows,cols]
+};
+shuffledIndices(n) = {
+  my(indices=[1..n]);
+  forstep(i=n,2,-1,
+    my(j=1+random(i), value=indices[i]);
+    indices[i]=indices[j]; indices[j]=value);
+  indices
+};
+\\ The gcd of any collection of nonzero maximal minors bounds the index.
+\\ Additional minors only reduce the work of factoring that bound.
+minorBound(M,target,rows,cols) = {
+  my(bound=0);
+  for(trial=1,8,
+    my(P=pivotsAt(M,65521,target,rows,cols));
+    require(#P[1]==target,"maximal minor reaches the rational target rank");
+    bound=gcd(bound,abs(matdet(vecextract(M,P[1],P[2]))));
+    my(rest=bound);
+    forprime(p=2,200,rest/=p^valuation(rest,p));
+    if(rest<2^32,break);
+    rows=shuffledIndices(#rows); cols=shuffledIndices(#cols));
+  bound
+};
+\\ After removing a p-unit pivot block B, the remaining Smith factors have
+\\ valuation one exactly when its Schur complement divided by p has full
+\\ residual rank modulo p. One Newton step lifts the inverse of B modulo p^2.
+checkFirstPowers(M,p,P,loss,cols) = {
+  my(s=#P[1], B=vecextract(M,P[1],P[2]), R=vecextract(M,P[1],cols));
+  my(T=lift(Mod(B,p)^-1), X=lift(Mod((2*matid(s)-T*B)*T,p^2)*Mod(R,p^2)));
+  my(n=matsize(M)[1], basis=matrix(0,#cols));
+  forstep(i=1,n,40,
+    my(block=vecextract(M,[i..min(i+39,n)],cols));
+    my(residual=block-vecextract(block,[1..matsize(block)[1]],P[2])*X);
+    require(content(residual)%p==0,"Schur complement is divisible by the prime");
+    basis=lift(matimage(matconcat([basis;Mod(residual/p,p)])~))~;
+    if(matsize(basis)[1]==loss,return(1)));
+  error("remaining Smith factors require higher prime powers")
+};
+fourFactorSmith(M,target) = {
+  my(rows=[1..matsize(M)[1]],cols=[1..matsize(M)[2]]);
+  my(bound=minorBound(M,target,rows,cols), rest=bound, primes=List());
+  forprime(p=2,200,
+    if(rest%p==0,listput(primes,p); rest/=p^valuation(rest,p)));
+  require(rest<2^36,"cofactor of the minor bound exceeds the trial limit");
+  primes=concat(Vec(primes),Vec(factor(rest)[,1]));
+  my(smith=vector(target,i,1));
+  foreach(primes,p,
+    my(P=pivotsAt(M,p,target,rows,cols), s=#P[1], loss=target-s);
+    if(loss,
+      if(valuation(bound,p)>loss,checkFirstPowers(M,p,P,loss,cols));
+      for(i=s+1,target,smith[i]*=p)));
+  smith
 };
 profileSmith(lattices,profile,extra=[]) = {
   my(n=#profile, k=vecsum(profile)/2, L=divisorList(lattices,n));
@@ -127,7 +181,8 @@ profileSmith(lattices,profile,extra=[]) = {
   foreach(columns,form, foreach(form,term, if(!mapisdefined(rows,term[1]), count++; mapput(rows,term[1],count))));
   my(M=matrix(count,#columns));
   for(c=1,#columns, foreach(columns[c],term, M[mapget(rows,term[1]),c]=term[2]));
-  my(smith=if(n==4 && k==3,rowLatticeSmith(M),select(v->v!=0,matsnf(M))), expected=hodgeRank(profile), enlarged=[]);
+  my(expected=hodgeRank(profile), enlarged=[]);
+  my(smith=if(n==4 && k==3,fourFactorSmith(M,expected),select(v->v!=0,matsnf(M))));
   require(#smith==expected, "divisor products must attain the rational Hodge rank");
   if(#extra,
     my(E=matrix(count,#extra,r,c,0));
