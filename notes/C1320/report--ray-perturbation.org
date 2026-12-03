@@ -1,0 +1,86 @@
+#+title: Three altered ray markings preserve ternary ten-slot generation
+#+date: 2026-12-03
+
+The proper products and the cubic-pin and quartic associations generate
+the full ternary local Hodge lattice for every pair of integers
+\(b,g\ge1\) on each of the following slope markings. The first six slots
+have depth \(b+g\), and the final four have depth \(b\).
+
+| Slopes | Change from the progression |
+|--------+-----------------------------|
+| \((0,1,2,3,4,5,6,7,8,12)\) | Move the last shallow ray |
+| \((0,1,2,3,4,14,6,7,8,9)\) | Move the last deep ray |
+| \((9,-8,20,3,22,5,-3,34,17,45)\) | Simultaneous changes preserving all slopes modulo nine |
+
+* Why one depth test suffices per marking
+
+For a word \(w\), let \(W(w)\) be its number of second tests and its
+number of deep second tests, in that order. With \(D=(b,g)\), the
+integer matching rows at depth \(D\) have factors \(3^{W(w)D}\).
+At the reference depth \((6,12)\), use minimum-valuation elimination
+to choose word pivots in each proper support, then normalize each
+rational matching basis to the identity on its pivot words. A column
+with pivot weight \(h\) has a rational coefficient at word \(w\)
+times \(3^{(W(w)-h)D}\). For a primitive association the checker
+starts from its raw determinant and takes \(h\) from a unit word at
+the reference depth. Changing depths rescales every coefficient by
+the same word-weight rule.
+
+For each marking the checker selects 42 proper-product and association
+columns whose projected word minor is a unit at the reference depth.
+Each nonzero word coefficient of each selected proper factor and
+association has valuation \(v+\delta D\), with both coordinates of
+\(\delta\) nonnegative and \(v+\delta(1,1)\ge0\). The marked columns
+are therefore integral throughout the quadrant. In every determinant
+term the total weight change equals the sum of the selected row
+weights minus the sum of the selected column weights. The checker
+finds this difference is \((0,0)\) on each marking, so the minor stays
+a unit. Since the rational matching space has dimension 42, the
+projection to these 42 words is injective and the columns generate
+the integral Hodge lattice.
+
+* Uniformity in the slopes
+
+The association determinants have structural word zeros. For the
+cubic-pin construction, the six first pin test rows span at most
+five dimensions and adding the four first shallow rows raises this
+to at most seven. A nonzero word must have at least three second
+tests, at least one of them deep. For the quartic Veronese, all first
+test rows span at most six dimensions, so every nonzero word has at
+least four second tests. These bounds hold for arbitrary slopes by
+the graph-rank argument in the
+[[file:report--ternary-cubic-witness.org][association construction]].
+In particular the weight shifts from base weights \((3,1)\) and
+\((4,0)\) remain coordinatewise nonnegative as the slopes vary.
+
+For selected proper factors, a pivot-chart coefficient is a quotient
+of two polynomial minors in the slopes. If every numerator with a
+negative coordinate in its weight shift vanishes identically, a
+single sufficiently small three-adic neighborhood preserves the
+valuation inequalities and unit projected minor for all depths in
+the quadrant. Indeed, the remaining inequalities need only be
+checked at \((1,1)\), and denominator valuations and the reference
+unit condition are stable in such a neighborhood. A zero verified
+at only one marking does not establish this identity. The three
+certificates use separate fixed markings, and the polynomial
+identities for a full neighborhood remain to be checked.
+
+* Exact replay
+
+From the repository root run
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/ray-perturbation.gp > /tmp/ray-perturbation.out
+cmp /tmp/ray-perturbation.out notes/C1320/ray-perturbation.out
+sha256sum -c notes/C1320/ray-perturbation.sha256
+#+end_src
+
+The output gives the slopes, reference depth, projected rank,
+minor weight difference, number of distinct shifts in the selected
+columns, and minimum unweighted valuation. It uses PARI/GP exact
+arithmetic and the tracked matching and valuation-elimination
+routines. The pivot identity and projected unit minor cross-check
+the elimination. The replay certifies all depths through the
+word-coefficient inequalities rather than a cutoff on depth.
+The generator, output and matching dependency are respectively
+2,938, 195 and 7,283 bytes.
