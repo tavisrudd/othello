@@ -13,10 +13,14 @@ Review verdicts are those of the internal cold referee
 recommendation was major revision with the two headline claims treated
 separately), of `notes/C1308/2026-12-01-referee-response.md`, and of the four
 controls requested by that referee, `notes/C1322/K1` to `K4` (2026-12-03).
-The verdicts apply to the source reports. The manuscript itself has had one
-cold referee read (`notes/C1322/cold-referee-report.md`, PDF at `51de1a25b`,
-major revision); the revision answering it is recorded in
-`notes/C1322/response-to-cold-referee.md`. There has been no external referee
+The verdicts apply to the source reports. The manuscript itself has had two
+cold referee reads (`notes/C1322/cold-referee-report.md`, PDF at `51de1a25b`,
+and `notes/C1322/cold-referee-report-2.md`, PDF at `832a13bfc`; both major
+revision); the revisions answering them are recorded in
+`notes/C1322/response-to-cold-referee.md` and
+`notes/C1322/response-to-cold-referee-2.md`. The canonical-proof review
+`notes/C1322/report--canonical-proofs.org` is the source of the v2 targets
+marked "(canonical review)". There has been no external referee
 and no Lean formalization.
 
 Version plan. In v1 the theorems are computer-assisted and cite the
@@ -177,8 +181,25 @@ every certificate are in `verification/README.md`.
   s = 2, p = 61, coefficients mod 13 gives the graph functional log 5, equal
   to the prediction of the method; it confirms 4 I_0 by point counts in eight
   of nine test pairs, including the degree-16 pair. K4 works in an analogous
-  setting (coefficient prime 13, even group order), so it tests the
-  mechanism, not the rows of B6.
+  setting (coefficient prime 13), so it tests the mechanism, not the rows
+  of B6.
+- Revision 2. The hypothesis "#R_z(F_p) odd" is removed from part (3): the
+  triangle relation now carries a constant t_ij in R(F_p)[2], which log_G and
+  the cohomology classes x, y do not see (proof in Step 1). `lem:calibration`
+  now names the parameter scheme U (smooth X_s, nonsingular D and R_z), the
+  Néron extension of f_45, f_23 over U, and constancy of the degree as an
+  alternating sum of Euler characteristics of line bundles (Hartshorne V
+  Ex. 1.1, III.9.9; standard, locators not reread). The calibration cubic is
+  renamed f_9 (F is Frobenius).
+- v2 target (canonical review P1). The scale four from the polarization:
+  f_45 ∘ f_45^† = [±4] from θ|_S ≡ 2C_L and the hyperelliptic structure of
+  D, removing the witness at s = 3, the non-CM member and the family
+  argument. Needs the locator of θ|_S ≡ 2C_L and the multiplicity in step 5.
+- v2 target (canonical review P3). Define Λ_p intrinsically as the pairing of
+  the Frobenius coinvariant with the dual invariant x^3y^2; state
+  `lem:arithmetic-diagonal` as a general rigidity lemma for a finite group
+  action and a central idempotent; read L as End_{A_5}(∧^2W)^∨ (dim 3 = 1+0+2)
+  through the Cauchy decomposition.
 - Revision. The calibration witness is printed in `lem:calibration`: R′:
   Y^2 = X^3 + 6X^2 + 3X − 1, isomorphism (X, Y) ↦ (X + 2, Y) to R_9, lines
   L_1 = ⟨e1−e4, e3−e5⟩, L_2 = ⟨e1−e5, e2−e4⟩, values f′(L_1) = −f_23(L_1) =
@@ -210,12 +231,19 @@ every certificate are in `verification/README.md`.
   correlated way.
 - v1 proof route. Certificate-backed: `notes/C1308/rational_pair_97.json`,
   `notes/C1308/detector_rows.json`, `notes/C1322/K1/k1_independence_row.json`.
-- v2 target route. A fourth row at 1409 for a minor without a zero (1087
-  fails the odd-order hypothesis; K1's prime scan records #E(F_1087) = 1120).
+- v2 target route. A fourth row at 1087 or 1409 for a minor without a zero
+  (since revision 2, 1087 is admissible: the odd-order hypothesis was removed;
+  #E(F_1087) = 1120).
+- v2 target (canonical review P2). The detector lemma as one polynomial
+  identity in p over Z[1/30][p]; the method should fail exactly when
+  3a_p^2 ≡ 2p (mod ℓ) (scan over thirteen ℓ in the review), which also opens
+  p ≡ 3, 5 (mod 7) through F^2. Needs the symbolic run; the factor is
+  empirical.
 - Revision. Transport table `tab:transport` (generators, T_1, images,
   logarithms) added, with the verifier `verification/transport_table.py`.
-  `rem:prime-choice` now requires odd #E(F_p) and records that residue 4 is
-  found in the span by the K1 prime scan but is not covered by `lem:detector`.
+  `rem:prime-choice` records that residue 4 is found in the span by the K1
+  prime scan but is not covered by `lem:detector`. Revision 2: the odd-order
+  condition is dropped and 1087 is listed with 23, 97, 653, 1409, 1453.
 - Depends on computation. Yes.
 - Open gaps. K1 shares the fixed-class evaluator, the detector row and the
   transport with the original computation. No structural reason for the two
@@ -231,6 +259,9 @@ every certificate are in `verification/README.md`.
   complex multiplication. It no longer passes through B1, so it does not
   depend on the upper bound or on the octic value.
 - Review. "Standard and fine for non-CM E."
+- Revision 2. The passage from C to the algebraic closure is spelled out:
+  spread the data over a ring finitely generated over a number field,
+  shrink to a smooth base, specialize at a closed point.
 
 ### B8 `prop:local-conditions`, `cor:cycles-in-selmer`, `lem:torsion-free`
 
@@ -284,6 +315,11 @@ every certificate are in `verification/README.md`.
   not what the certificate computes and was removed. The line-log matrices
   (det 3 for θ, det 4 for θ^{−1}) are printed.
 - v1 proof route. Certificate-backed: `notes/C1308/selmer_basis.sha256`.
+- Revision 2. New witness `verification/residue_markings.json`: torsion basis,
+  Weil pairing, line generators and the six places of M above each line at
+  65731, 67033, 88607, with the residues of the four units at the 48 places
+  above 65731; the program recomputes the projected line logs and moments
+  and asserts agreement with `selmer_unit_basis.json`.
 - Depends on computation. Yes.
 
 ### B11 `lem:index-prime`, `lem:integrality`, `prop:class-number`, `lem:overgroup`, `lem:packing`
@@ -312,13 +348,18 @@ every certificate are in `verification/README.md`.
   x^6 − 1 instead of by characters (referee minor comment).
 - v1 proof route. Certificate-backed: `selmer_relative_regulator`,
   `hecke_value_estimate` (unit identities), `hecke_unit_separation`.
+- Revision 2. `hecke_unit_separation.json` records `enumeration_evidence`:
+  Gram scale 2^20, largest rounding error 0.498101, shift 25, SHA-256 of the
+  integral form, of the LLL transform and of the enumeration input; replayed
+  twice byte for byte. Class number of K attributed to
+  `selmer_descent_rows` (bnfcertify) in the text, matching the README.
 - Depends on computation. Yes.
 
 ### B12 `prop:hecke-value`, `cor:delta-zero`
 
-- Statement. 0.859331516345 < |L_K(1,ψ)|^2 < 0.859331530000; also
-  Re L_K(1,ψ) ∈ [0.926538261406, 0.926538268771] and
-  Im L_K(1,ψ) ∈ [−0.029297896088, −0.029297888723] (c = 10). Hence
+- Statement. 0.859331516026 < |L_K(1,ψ)|^2 < 0.859331530319; also
+  Re L_K(1,ψ) ∈ [0.926538261234, 0.926538268943] and
+  Im L_K(1,ψ) ∈ [−0.029297896260, −0.029297888551] (c = 10). Hence
   N = [C:G'], N is prime to 7, and both faithful 7-class components vanish.
 - Convention fixed in the manuscript (`conv:psi`). ψ = ι∘(η ε^2) with
   ι(3) = e^{πi/3}; ψ is 1 on the prime above 11 of ramification index one and
@@ -347,8 +388,30 @@ every certificate are in `verification/README.md`.
   The certificate now also records Re and Im of the finite-product value and
   their enclosures, widened by the modulus bound (i)+(ii), which bounds each
   part; earlier output fields unchanged on replay.
+- Revision 2 (second referee, major comment 2). New `lem:trapezoid`
+  (Trefethen–Weideman Theorem 5.1 with the boundary lines kept apart; read in
+  the cached paper) used by both analytic certificates, and `lem:prime-tail`:
+  Σ_{p>X} p^{−7} ≤ (7/(6(log X − 1.1)) − 1/(log X − 1)) X^{−6} < 2.2446e−54 at
+  X = 4·10^8 from Dusart, arXiv:1002.0442v1, Theorem 6.9 (6.6) (read). The
+  certified tail now uses this bound; exact prime counts (2.1441e−54) are a
+  check only. The elementary bound X^{−6}/6 is eighteen times larger and
+  would not separate (the canonical review's suggestion fails). Weight on
+  Re w = 7 integrated exactly (W_10 = 7848090412646400/86822723,
+  W_11 = 45524312064000/392863) with |w−1| ≥ 6, |w| ≥ 7; J_2, J_4, node,
+  Taylor/binning (4.75e−27) and omitted prime powers (8.2e−29) printed.
+  Euler tail 3.853e−9 (c = 10), 4.939e−9 (c = 11). Phragmén–Lindelöf applied
+  to the entire Λ g_c with polynomial growth from Rademacher's convexity
+  bound as stated in Thorner–Zaman, arXiv:1604.01750v2, Lemma 2.3 (read;
+  Rademacher's paper itself not accessible). ζ(Re w)^8 range corrected to
+  Re w > 1. Separation: |H/H_0 − 1| < 8.32e−9 < 1/22776299. The notation is
+  now H = |L_K(1,ψ)|^2 and H_0 (was P, P_0).
 - Open gaps. No replay of the octic certificate independent of its author.
   Replay from the supplement: about two minutes with twenty jobs.
+- v2 target (canonical review P6, declined for v1). Restate the class-number
+  identity at s = 0 over Z[ξ] (leading term |L^{(4)}(0,ψ)/4!|^2, constant 12
+  as a resultant). Declined in v1: the certified quantity is L_K(1,ψ), so the
+  s = 0 form needs the functional equation back to s = 1 and does not shorten
+  the proof.
 
 ### B13 `thm:upper-bound`
 
@@ -405,6 +468,10 @@ every certificate are in `verification/README.md`.
   over Q, including those supercuspidal at some prime (paper I excluded
   these; σ_2 is supercuspidal, induced from Q_2(ζ_3)). Read depths in
   `literature-audit.md` records 16 and 34–41.
+- Revision 2. The discretization bound of the quadrature is now an
+  application of `lem:trapezoid` (x_0 = 2, a = 1, J_± ≤ 2D(2±1)/(3πϑ));
+  the numbers are unchanged. The canonical review's P8 (the theorem needs only
+  [z^2]Φ > 0) is a v2 restatement, not adopted.
 - Open gaps. (1) Boundedness in vertical strips for GL_6 × GL_1 is taken
   from Cogdell Theorem 9.1, whose text attributes it in this range to
   Gelbart–Shahidi; Gelbart–Shahidi is held at abstract/metadata depth. The
