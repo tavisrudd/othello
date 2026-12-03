@@ -1,0 +1,229 @@
+#+title: Referee review of the four-type and five-type integral Hodge theorems on elliptic products
+#+date: 2026-12-02
+
+* Verdicts
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98ef7a5db449
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+Reviewed at commits 0b7f2cf8e (four types), 92fbb01e9 and d2af67dd4 (five types). Both reports are committed; nothing in notes/C1311 was uncommitted at review time. Cold read: this review used only the two target reports, the reports they cite, and its own calculation.
+
+| Target | Verdict | Condition |
+|--------+---------+-----------|
+| Four types: local Smith formula per multilinear block ([[file:../C1311/report--four-type-powers.org::#smith][statement]]) | Verified | Uses the quartet index and three-leaf criterion as cited inputs |
+| Four types: integral Hodge conjecture on every power, single surface, exponent \(D^n\) ([[file:../C1311/report--four-type-powers.org::#theorem][statement]]) | Verified | Cited inputs: balanced surface realization, CM slot theorem, Imai factorization |
+| Kernel equality \(\ker(\mu\vert P_{s,1})=[u,z]P_{s-1}\) (Paper A cold referee, item 6) | Verified: proved at every prime, see [[#kernel][the kernel section]] | Exposition too compressed; no extra input needed |
+| Five specified lattices, three growing multiplicities ([[file:../C1311/report--five-type-restitution.org::#result][statement]]) | Verified | Cited input: the codimension-three theorem for the five six-slot profiles with one doubled label; the finite calculation replays and is independently reproduced below |
+| Five arbitrary curves, two growing multiplicities, coefficients \(\mathbf Z[1/2]\) (statement 1) | Verified | Same cited codimension-three theorem, now for arbitrary sextets with one doubled lattice |
+| Three growing multiplicities, coefficients \(\mathbf Z[1/2]\) (statement 2) | Verified as stated; the hypothesis is stronger than the proof needs | See [[#sharpen][sharpening]] |
+| Dyadic obstruction \(\partial(q)=V\bmod(H(W)+2W)\) | Verified | None |
+| Universal bound \(2H_8\subseteq P\) for four equal and four arbitrary slots | Verified | None |
+
+The cited inputs were read and spot-checked where they enter, not refereed again. No counterexample was found to any claim. No step was found that is valid rationally but fails integrally.
+
+* The kernel equality on bracket products
+:PROPERTIES:
+:CUSTOM_ID: kernel
+:ID: org:01a239fe-de1f-716d-898f-98ee20edca88
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+This is the centre of the verdict. The cold referee of Paper A (notes/C1318/cold-referee-report.md, item 6) isolates it: for the merge \(\mu\) of a block variable \(u\) of degree \(s\) with a further same-type variable \(z\), polynomial divisibility gives only
+\[
+ [u,z]P_{s-1}\subseteq\ker(\mu|P_{s,1})\subseteq[u,z]H_{s-1},
+\]
+and the Smith statement needs equality on the left. The objection is correct about divisibility. Division by a primitive bracket does not preserve membership in \(P\). The equality is nevertheless *true at every prime*, and the four-type report already contains the input that proves it: the weighted noncrossing basis of its [[file:../C1311/report--four-type-powers.org::#planar][planar section]]. The fusion section invokes it in four sentences. The proof below is that argument written out. Verdict: *proved; no extra input needed*; the exposition must be expanded, and Paper A must carry the lemma explicitly.
+
+** Statement
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98ed6b246981
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+Work over \(O=\mathbf Z_p\), any \(p\). Fix labelled slots whose lattices span a finite subtree, and a circular order of the slots compatible with a planar embedding of that tree, equal lattices consecutive. Fix a partition of some runs of equal slots into blocks, among them a block \(u\) of \(s\ge1\) copies of \(L\) immediately followed by a singleton \(z\) with the same lattice \(L\). Write \(P_{s,1}\) for the span of all products of primitive pair brackets after these identifications, \(P_{s+1}\) for the same after also identifying \(z\) with \(u\), and \(P_{s-1}\) for the lattice with one copy of \(u\) and the slot \(z\) deleted. Then
+\[
+ \ker\bigl(\mu:P_{s,1}\to P_{s+1}\bigr)=[u,z]\,P_{s-1},
+\]
+with \([u,z]=xy'-yx'\) the primitive bracket, and \(\mu\) is onto.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98ec1168c65d
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+/Step 1, integral straightening on labelled slots./ For slots \(a,b,c,d\) in circular order, Plücker reads \([ac][bd]=\pm[ab][cd]\pm[ad][bc]\) with coefficients \(\pm1\). With \(2w_{ij}=c_i+c_j+\operatorname{dist}\), the four-point condition for a boundary order of a planar tree gives \(w_{ac}+w_{bd}\ge w_{ab}+w_{cd}\) and \(\ge w_{ad}+w_{bc}\): the paths \(ac\) and \(bd\) meet. For two identical slots \(a,b\) at a vertex \(L\) this is the triangle inequality \(d_{cd}\le d_{cL}+d_{Ld}\), and equality \(w_{ac}+w_{bd}=w_{ad}+w_{bc}\); zero-length leaves are allowed throughout. Hence a product of two crossing *primitive* brackets is an \(O\)-combination of the two uncrossed products of primitive brackets. The only coefficients are \(\pm1\) times nonnegative powers of \(p\): nothing is divided, so residue characteristic two is not special. Uncrossing terminates, so the weighted noncrossing diagrams \(p^{W_M}[M]\) span the labelled \(P\); they are \(K\)-independent, hence an \(O\)-basis. This is the straightening lemma with normalization factors that the referee asks for.
+
+/Step 2, basis after identification./ Under identification a noncrossing diagram with an arc inside a block maps to zero. Let \(N\) be the set of noncrossing diagrams with no arc inside any block. A diagram in \(N\) is determined by its image, since the multiset of partners of a block fixes the noncrossing arrangement. The images of \(N\) span the rational invariants of \(\bigotimes\operatorname{Sym}^{a_c}V\) (the merge is rationally onto), and \(|N|\) equals the dimension of that space (classical: Clebsch–Gordan count, or Jones–Wenzl projectors in the Temperley–Lieb basis). So the weighted images of \(N\) are an \(O\)-basis of the identified \(P\), for every block pattern. The weights do not change under identification because the identified lattices are equal.
+
+/Step 3, the merge on bases./ Split \(N_{s,1}=N_a\sqcup N_b\) according to whether \(z\) is joined to a point of \(u\).
+
+1. A diagram in \(N_b\) has no arc among the \(s+1\) points of \(u\cup z\), and conversely; so \(N_b=N_{s+1}\) as sets of diagrams, with the same weights. Thus \(\mu\) maps the weighted \(N_b\) bijectively onto the basis of \(P_{s+1}\).
+2. A diagram in \(N_a\) is killed by \(\mu\). Its arc to \(z\) starts at the last point of \(u\): any point of \(u\) between would have to be matched inside the arc, hence inside the block. Deleting the arc gives a diagram in \(N_{s-1}\); conversely adding an arc between adjacent points to a diagram in \(N_{s-1}\) creates no crossing and no internal arc. So the weighted \(N_a\) is exactly \([u,z]\) times the basis of \(P_{s-1}\).
+
+If \(v=v_a+v_b\in P_{s,1}\) with \(\mu(v)=0\), then \(\mu(v_b)=0\), so \(v_b=0\) by 1, and \(v=v_a\in[u,z]P_{s-1}\) by 2. Surjectivity is 1. \(\square\)
+
+** What the proof uses, and where it would fail
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98eb5c7cd69f
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+1. A circular order compatible with the tree in which the merged copies are adjacent. Always available: copies of one vertex are consecutive zero-length leaves.
+2. Primitive bracket weights depend only on the two lattices. This is why merging equal lattices preserves weights; merging merely homothetic or distinct lattices is not covered and is not used.
+3. The count \(|N|=\dim\) of step 2. It is the only non-elementary input and is characteristic-zero.
+
+No assumption on \(p\), on \(s\), on the number of lattice types, or on the other blocks. In particular the equality holds for five and more types; what fails beyond four types is the fully merged saturated basis, not this kernel statement.
+
+** Direct test
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98eac87737c2
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+The bundle [[file:merge-kernel-equality.gp][merge-kernel-equality.gp]] computes \(\ker(\mu|P_{s,1})\) as an integer kernel on a Hermite basis of \(P_{s,1}\) and compares it with the span of the merged matchings containing the arc \((u,z)\). It uses no planar order and no noncrossing basis. Results in [[file:merge-kernel-equality.out][merge-kernel-equality.out]]:
+
+| Prime | \(s\) | Domain | Unequal |
+|-------+-------+--------+---------|
+| 2 | 1, 2, 3, 4 | every \(L\) and every multiset of other slots of the listed sizes in the radius-two ball; seeded samples in radius three and for \(s=3\) with four other slots | none |
+| 3 | 1, 2, 3, 4 | the same in the radius-one ball; seeded samples in radius two | none |
+
+Repeated other slots are merged into blocks, so several simultaneous blocks are covered. The control line has power: on the binary quartet with one doubled label the same code finds \([u,z]P\) of index two in \([u,z]H\) and of index one in \(\ker(\mu|P)\). So the middle lattice of the referee's sandwich sits at the lower end, as the proof says. No counterexample exists in the scanned domain; by the proof none exists at all.
+
+** Requested change
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98e9b21f5c51
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+In the four-type report and in Paper A, state the lemma above as a numbered statement with steps 1–3, and cite it at the sentence "then use the ordinary-product kernel equality". The present text ("The planar basis proves the same kernel statement on the ordinary-product lattice" followed by the deletion bijection) is correct but compressed below what a referee can check, and Paper A's version evidently reads as an appeal to divisibility.
+
+* The passage from symmetric variables back to labelled slots
+:PROPERTIES:
+:CUSTOM_ID: lifting
+:ID: org:01a239fe-de1f-716d-898f-98e86e1ba3d0
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+This is the point Codex asked about. The argument is valid over \(\mathbf Z_p\) for every prime, including two and three. It never divides by a factorial and never uses exactness of an invariants functor. Its three ingredients were checked separately.
+
+** Left exactness of an unmerge step
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98e7861b6a94
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+For \(m:\operatorname{Sym}^sL\otimes L\otimes R\to\operatorname{Sym}^{s+1}L\otimes R\), write an element as \(x'P+y'Q\) with \(P,Q\) of degree \(s\) in \((x,y)\). Then \(xP+yQ=0\) forces \(P=-yR_0,\ Q=xR_0\) because \(O[x,y]\) tensored with any free \(O\)-module has \(x,y\) as a regular sequence. So \(\ker m=(xy'-yx')\cdot(\operatorname{Sym}^{s-1}L\otimes R)\) on ambient lattices, with \(xy'-yx'\) the primitive bracket of \(L\) with itself. Intersecting with rational invariants gives \(\ker(m|_{H_{\rm up}})=\omega\cdot H_{\rm low}\). Integrality of the quotient needs nothing beyond the ambient statement. This holds at two and three with no change.
+
+** Surjectivity comes only from placed lifts
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98e6770e6c94
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+The sequence \(0\to\omega H_{\rm low}\to H_{\rm up}\to H_{\rm down}\) is not right exact for formal reasons. The reports are correct to say so. Surjectivity is supplied by explicit preimages:
+
+1. Four types. The fully merged saturated lattice in multidegree \(a\) has basis \(BF^{h-j}G^j\). Each basis vector is literally the merge of one multilinear tensor: the forced brackets, the copies of \(F\) and the copies of \(G\) occupy disjoint labelled slots, and the slot count of type \(c\) is exactly \(a_c\). So the generator has its algebraic lift before any merge is undone.
+2. Five types. The Smith source columns are merges of multilinear classes on the residual slots (all saturated classes on at most six slots, proper-support products on eight). The forced product \(B\) uses \(k_{ij}+k_{ik}\) further slots of type \(i\), and \(r_i+k_{ij}+k_{ik}=a_i\), so \(B\) times a residual generator is again the merge of a multilinear product on disjoint slots.
+
+At an unmerge the lift of a placed class is the same multilinear class evaluated with one identification fewer. Given \(h\in H_{\rm up}\), expand \(m(h)\) in placed classes downstairs with coefficients in \(O\), subtract the lifts, and the difference lies in \(\omega H_{\rm low}\), which is spanned by placed classes by induction on the slot number. Spanning suffices for algebraicity (five types). For the Smith statement (four types) the same step shows that lifts of a basis together with \(\omega\) times a basis of \(H_{\rm low}\) form a basis of \(H_{\rm up}\).
+
+The induction is over patterns "one block of merged copies plus remaining singletons for each type". This family is closed under the kernel step (block size \(s-1\), one singleton fewer) and the base case is needed in every multidegree of every smaller slot number. Both reports supply that: four types by the cross-ratio pencil in every multidegree, five types by forced-bracket division in every multidegree. Hence the multiplicity independence follows.
+
+** Saturation at two and three
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98e5f1eb34d4
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+1. \(H\) at every stage is saturated by definition. The only claim is that the listed vectors span it, proved above.
+2. Base case, four types. Saturation of \(\{BF^{h-j}G^j\}\) uses Gauss's lemma for \(B\) and algebraic independence of \(\bar F,\bar G\) over \(\mathbf F_p\). The latter is correct: \(\bar F,\bar G\) are linearly independent because \(H_4\) is saturated, and \(\mathbf F_p\) is algebraically closed in a rational function field, so a homogeneous relation would force \(\bar F/\bar G\in\mathbf F_p\). No restriction on \(p\).
+3. Base case, five types. Division by forced primitive brackets preserves integrality by additivity of the content valuation. No restriction on \(p\). What remains is the finite residual list, and there the report does not argue: it computes. This is the right division of labour at two.
+4. Ordinary products. The equality \(\ker(P_{\rm up}\to P_{\rm down})=\omega P_{\rm low}\) is the one place where a merge could lose saturation of \(P\). It is proved in [[#kernel][the kernel section]]; valid at every prime.
+
+Where averaging is used it is confined to odd primes (normalized polarization in statement 1 and 2) and to \(p\ne3\) for cubes; the degree-three residual at three is the star, treated separately and correctly.
+
+* Four types: step check
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98e4f826b685
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+1. Planar basis. The uncrossing inequality \(w_{ac}+w_{bd}\ge\) both uncrossings is the four-point condition for a boundary order of a planar tree; correct, and \(2w_{ij}=c_i+c_j+\operatorname{dist}\) is an integer by parity. Weighted noncrossing diagrams therefore span \(P\) and are a basis.
+2. After identification. The independence of noncrossing diagrams without an internal arc is argued by leading monomials in a compressed way. It is true, and has a one-line replacement: their number equals \(\dim(\bigotimes_c\operatorname{Sym}^{a_c}V)^{\mathrm{SL}_2}\) and they span because the merge is rationally surjective on invariants.
+3. Fully merged formula. Forced exponents \((a_i+a_j-s)_+\), residual degree \(\min(a_4,s-a_1)\) and \(P=\bigoplus_j O\,BF^{h-j}(\delta G)^j\) (from \(P_4=OF+O\delta G\)) all check.
+4. Path count. Ballot numbers \(b(n,k)\) and independence across types check. Rank total equals the Catalan number in each example tried (octet: \(3+4+6+1=14\)).
+5. Geometry. \(G=\pm\pi_{1111}[Y]\) for one connected surface by the balanced-plane statement; the other Künneth components of \([Y]\) are divisor products; placements are pullbacks along coordinate projections. The abelian-subvariety statement is correct in cohomology.
+6. Exponent. \(j\le\min n_i\) and the tuple with all \(k_i=0\) attains it. Correct.
+
+Independent calculation (own implementation, see [[#replay][replay]]): labelled \(H/P\) on the binary quartet is \((\mathbf Z/2)^3\) for multiplicities \((3,2,2,1)\), \((\mathbf Z/2)^5\) for \((3,3,1,1)\) and \((1,3,3,1)\), \(\mathbf Z/2\oplus\mathbf Z/4\) for \((2,2,2,2)\), trivial for three types \((3,3,2)\); on the ternary star \((\mathbf Z/9)^3\) and \(\mathbf Z/9\oplus\mathbf Z/81\). All agree with the formula. Every merge tried, full or partial, maps the labelled saturated lattice onto the saturated symmetric lattice, and the merged image of \(P\) has the predicted factors.
+
+* Five types: step check
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98e3877e96b1
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+1. Forced brackets. \(2e_{ij}\ge a_i+a_j-a_k-t\) and \(k_{ij}+k_{ik}\ge a_i-t\) check; parity makes \(k_{ij}\) integral. Residual profiles lie in \(\{0,1,2\}^3\times\{0,1\}^2\); with two growing labels the residual heavy sum is at most \(t\le3\).
+2. Profile enumeration. The counts 15, 45, 45, 10 and five rank-zero profiles check by hand and by machine.
+3. Statement 1. Residual list \((2,0;1,1)\), \((3,0;1,1,1)\), \((2,1;1,1,1)\) plus multilinear cases is complete. Polarization is an integral equivariant section at odd primes.
+4. Dyadic obstruction. Lifts of \(q=x^2U+xyV+y^2T\) have off-diagonal coefficients \((V\pm K)/2\) with \(K\) a rational four-slot invariant; integrality is equivalent to \(K\in H(W)\), \(K\equiv V\bmod 2W\). Rank three and exponent two of the cokernel check.
+5. Eight slots. \(\pi:D'\to K\) is onto because adjacent transpositions connect words of equal weight; \(\ker\pi\) is the primitive line \(r\); \(\phi r=2\); \(2-r\phi\) descends to \(s\) with \(\pi s=2\). The star is primitive, so the first subtraction is integral. Correct.
+
+* Replay and independent calculation
+:PROPERTIES:
+:CUSTOM_ID: replay
+:ID: org:01a239fe-de1f-716d-898f-98e20f004905
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+1. Codex bundles. Both manifests verify. With PARI/GP 2.17.3 both generators reproduce their committed JSON byte for byte (about eleven seconds together).
+2. Ergodis is not on the path in this environment. As a substitute, the rank jobs emitted by the five-type generator were reduced by a separate binary elimination: all emitted jobs have the expected rank.
+3. Independent implementation, [[file:four-five-type-review.gp][four-five-type-review.gp]]. It shares no code with notes/C1311. Saturated invariants are the integer kernel of the raising and lowering operators of \(\mathfrak{sl}_2\) on the tensor product of symmetric powers, not the double kernel of a matching span. Results are in [[file:four-five-type-review.out][four-five-type-review.out]], bound by the [[file:four-five-type-review.sha256][manifest]].
+
+| Check | Domain | Result |
+|-------+--------+--------|
+| Four-type Smith formula | Binary quartet and ternary star, multiplicity patterns listed above | Agrees |
+| Five specified lattices | Every nonzero even profile in \(\{0,1,2\}^5\) with at most three doubled labels | No nonunit factor; rank-zero count agrees |
+| \(A^2BCDF\) six-slot defect | Quotient by proper-support products | Order two, as claimed |
+| Dyadic obstruction | Every choice of a doubled vertex and four further vertices, five distinct, in the radius-two ball at two; pseudorandom sample (seed 20261202, 25 per mille) of the same in radius three | No nonzero cokernel |
+| \(2H_8\subseteq P\) | Seeded sample, four equal and four arbitrary vertices, radius three at two | Quotient trivial in every sample |
+| Residual \((2,2,2;1,1)\) | Seeded samples of five distinct vertices, radius three at two and radius two at three | Proper-support products already merge onto all symmetric invariants |
+
+The negatives are bounded by exactly these domains and stop conditions. They are evidence, not theorems.
+
+#+begin_src sh
+set -euo pipefail
+gp -fq -s 2G notes/C1320/four-five-type-review.gp </dev/null | cmp - notes/C1320/four-five-type-review.out
+gp -fq -s 2G notes/C1320/merge-kernel-equality.gp </dev/null | cmp - notes/C1320/merge-kernel-equality.out
+sha256sum -c notes/C1320/four-five-type-review.sha256
+#+end_src
+
+* Recommended fixes and upgrades for Codex
+:PROPERTIES:
+:CUSTOM_ID: sharpen
+:ID: org:01a239fe-de1f-716d-898f-98e192e58ce6
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+0. Promote the kernel equality on bracket products to a numbered lemma with its three-step proof ([[#kernel][kernel section]]), in the four-type report and in Paper A.
+1. State the induction of the fusion section explicitly: the pattern family, the inductive assertion (a basis of placed polynomials for \(H\); their \(\delta^j\)-multiples for \(P\)), and that the base case is used in every multidegree of every smaller slot number. All of it is present implicitly; a referee has to reconstruct it.
+2. Replace the leading-monomial independence sketch after identification by the dimension count.
+3. Say once that the divisor subring is graded by Künneth blocks, so the exponent statement can be read block by block.
+4. Statement 2 asks for algebraicity of the eight-singleton block. The lifting argument needs less: that merges of algebraic classes fill the saturated invariants of \(\operatorname{Sym}^2\otimes\operatorname{Sym}^2\otimes\operatorname{Sym}^2\otimes L_4\otimes L_5\). In every sample above proper-support products already do this, at two and at three. If that holds in general, three growing multiplicities need no new eight-slot class and no \(\mathbf Z[1/2]\).
+5. The dyadic test never failed in the complete radius-two scan. A proof that \(V\in H(W)+2W\) always holds would remove \(\mathbf Z[1/2]\) from statement 1. A possible entry: \(U,V,T\) span a copy of the adjoint representation in \(W_{\mathbf Q}\) with \(V\) of weight zero, so the claim is a congruence modulo two between the adjoint and trivial isotypic parts of \(W\); for \(W=L\otimes L\) it is \(x\otimes y+y\otimes x\equiv x\otimes y-y\otimes x\).
+6. The five-type replay block needs Ergodis on the path. Record a fallback, or state the dependency next to the manifest.
+7. Make the dependence on the codimension-three theorem explicit in the five-type result paragraph: only the profiles with one doubled label and four singletons use it; all other six-slot profiles have at most four types and follow from the four-type theorem.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a239fe-de1f-716d-898f-98e013ca4860
+:ADDED: [2026-12-02 Wed 20:42]
+:END:
+
+| Question | Status |
+|----------+--------|
+| Can a merge lose saturation at two or three? | No. Left exactness is the regular-sequence identity; surjectivity is by placed lifts; the ordinary-product kernel equality is proved from the weighted noncrossing basis and confirmed by direct calculation at two and three. |
+| Is the dyadic lifting obstruction ever nonzero? | Not in the scanned domains. Universal vanishing is open; owner C1311. |
+| Does the eight-slot residual ever need a new class? | Not in the samples. Open in general; owner C1311. |

@@ -1,0 +1,12 @@
+four labelled binary 1111 [2] 3221 [2, 2, 2] 3311 [2, 2, 2, 2, 2] 1331 [2, 2, 2, 2, 2] 2222 [2, 4] three-types-332 []
+four labelled star 1111 [9] 3221 [9, 9, 9] 2222 [9, 81]
+four merged [H,P] binary 2222 [[], [2, 4]] 3221 [[], [2]] 3311 [[], [2]]
+four partial [H,P] binary (2+1,2,2,1) [[], [2, 2]] (2,1+1,1+1,1+1) [[], [2, 4]]
+four merged [H,P] star 2222 [[], [9, 81]] 3221 [[], [9]]
+five A2BCDF H/proper [2] H/matchings [2, 4, 4]
+five profiles [15, 45, 45, 10] rank-zero 5 nonunit []
+obstruction radius 2 permille 0 tested 1260 cokernels Mat([[], 1260])
+obstruction radius 3 permille 25 tested 3297 cokernels Mat([[], 3297])
+eight L^4 M1..M4 at 2: Mat([[], 24])
+residual 22211 at 2 radius 3: proper Mat([[], 40]) labelled Mat([[], 40])
+residual 22211 at 3 radius 2: proper Mat([[], 20]) labelled Mat([[], 20])
