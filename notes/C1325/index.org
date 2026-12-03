@@ -67,3 +67,11 @@ citations from memory, need an audit):
 - J certificate: the truncated model had full rank at every prime tried.
 v2 scope to decide with the author: J^3 plus these, each with an independent
 check before manuscript text.
+
+Citations from =notes/C1327/report--kahn-engel-schreieder.org= (=098794bfa=):
+cite Kahn (arXiv 2602.11135, Proposition 1.1 and Corollary 1.12) in the
+real-multiplication fourfold question: divided powers of divisors are étale
+classes, so the question is an instance of his Question 1.11; optionally
+after the y^2 = x^7 - 1 corollary. Engel-Schreieder optional; cite
+Engel-de Gaay Fortman-Schreieder (not yet cited). Draft bib entries and
+ledger row N2 are in the report. Neither paper pre-empts any result.
