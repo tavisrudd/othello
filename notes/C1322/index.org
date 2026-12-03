@@ -30,6 +30,27 @@ Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
 
 Define allowed paths and acceptance evidence before implementation.
 
+Release deliverables (required before closing):
+- Export: commit the authority (rebuilt PDF included), then
+  =papers/scripts/export-paper-repos.py= plan, audit (zero findings),
+  materialize (first export) or sync into =~/src/math-papers/<repo>=, mirror
+  commit with a public release-note message, =verify=, and =make check= in the
+  mirror. Never push; the author pushes.
+- README: rewrite the paper README to the standard of
+  =papers/continuation-graph-rigidity/README.md=,
+  =papers/high_weight_grs_cosets/README.md=, =papers/ame_lu/README.md= and
+  =papers/elliptic-integral-hodge/README.md=: DOI badge (once the author
+  supplies the DOI), author and date, "Read the paper" link, the question,
+  main results with scope, how the proof works, proof and evidence boundary,
+  verification commands, files, citation, license. No novelty wording.
+- Portfolio summary: update =papers/summary/README.md= (manuscript count,
+  portfolio-map node and edges, highlight bullet, catalogue row with PDF, repo
+  and abstract links) and =papers/summary/ABSTRACTS.md= (links and DOI badge,
+  one-line orientation, verbatim abstract, priority boundary quoted exactly
+  from the claim ledger); commit, then copy both files over
+  =~/src/math-papers/math-papers-summary= and commit there with a public
+  message. Add the paper to =papers/papers-index.md=.
+
 * TODO Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
 :PROPERTIES:
 :ID: org:01a23a70-4d70-70de-9a02-3e1d0fbd6e95
