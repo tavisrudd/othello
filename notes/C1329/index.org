@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1329
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author requested the MDS–CSS association upgrade, Lean assessment and cold review after the 2026-12-03 literature comparison.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 16:02]
   Note: Revise the MDS–CSS paper and test the companion.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 16:32]
+  Note: Referee recommends acceptance. Paper 1e38a62 and Lean 7dad946 checked. See 2026-12-03-upgrade.org.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -36,10 +40,16 @@ Classify marked CSS–AME states by the Frobenius orbit of their association for
 
 =papers/mds_css_transversal_groups/=, its owned Lean companion and =notes/C1329/=. Include the marked prime and prime-power cases, the complementary-minor proof, a worked example, precise formal coverage, a reproducible PDF and a fresh journal-style referee report.
 
-* TODO Classify marked CSS–AME states by the Frobenius orbit of their association form
+* DONE Classify marked CSS–AME states by the Frobenius orbit of their association form
 :PROPERTIES:
 :ID: org:01a23e24-5bbc-76f9-b23d-d41c6a359fd3
 :ADDED: [2026-12-03 Thu 16:01]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 16:32] \\
+  Theorem 4.1 and the odd-field pencil corollary passed PDF review and both standalone checks.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Check both directions, characteristic and sign conventions, the Loewy cut condition and the one common Frobenius orbit. Use the existing paper and export gates. The comparison of the relevant literature is in

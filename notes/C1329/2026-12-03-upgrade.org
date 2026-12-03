@@ -35,6 +35,18 @@ block exchange. Their gate and axiom audit pass. The determinant-to-minors
 identification, its no-cut converse, and the equivalence of quantum states
 are manuscript proofs. The classification as a whole has no Lean terminal.
 
+* Release checks
+The source and audit fact records at f5e1354b4 include the new module.
+The source manifest at ded4f4af9 verifies 24 paper artifacts and 73 formal
+companion artifacts. The 39-page PDF has SHA-256
+b2c85b4eeb222ee72716c737440c4236af7b7a352542fd21d202094ad926a386.
+The shared finitegeom companion at 7dad946 includes all six new lemmas.
+Its guarded gate and public axiom audit passed; all 99 MDS declarations
+matched their recorded axiom sets.
+The source and standalone release checks each replayed all nine evidence
+bundles. Standalone commit 1e38a62 reproduced the PDF byte-for-byte and
+passed the export-tree comparison.
+
 * Mystery ledger
 The closeout asked what happens when the marking is forgotten in the
 regular six-point pencil. The ten squared complementary products have two
