@@ -1,0 +1,34 @@
+#+title: Binary two-depth decet chart with four deeper rays
+#+date: 2026-12-03
+
+* Result
+
+At 2, for slopes zero through nine with the first six at depth b and
+the last four at depth b+g, proper products and the same three association
+lines described in [[file:binary-decet-chart-report.org][the six-deeper-ray chart]] generate the
+rank-42 local lattice for all b,g >= 0. The g=0 boundary follows from
+the progression theorem. The computation covers b=0, b=1 and b>=2
+with g>=1, respectively, using samples (0,1), (1,8) and (4,8).
+It concerns these fixed rays and the prime 2 only.
+
+* Certificate and replay
+
+The script uses the same matching bases, determinant matrices, unit-minor
+and affine valuation checks as the six-deeper-ray chart, but gives the
+last four slots the extra weight g. The output records the sample,
+rank, determinant weight, region type and lower g bound, number of
+inequalities, and number of failures. All tested inequalities hold
+on the stated regions, and the selected unit minor has constant weight.
+The trusted boundary is PARI/GP exact arithmetic and the tracked matching
+generator. From the repository root run:
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/binary-decet-chart-reverse.gp > /tmp/binary-decet-chart-reverse.out
+cmp /tmp/binary-decet-chart-reverse.out notes/C1320/binary-decet-chart-reverse.out
+sha256sum -c notes/C1320/binary-decet-chart-reverse.sha256
+#+end_src
+
+PARI/GP 2.17.3 was used. A separate process replayed the calculation
+and compared its complete output byte for byte. The checksum manifest
+records the generator, output, and shared matching dependency, of 2,528,
+98, and 7,283 bytes respectively.
