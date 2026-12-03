@@ -1,0 +1,284 @@
+#+title: Independent octet test of the integral association conjecture
+#+date: 2026-12-02
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e0b7e531f8b
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+On every octet tested, the decomposables \(P\) together with balanced
+primitive classes of sampled rational \(8\times4\) planes generate the
+integral Hodge lattice \(H\). No functional on \(H/(P+pH)\) escaped the
+sampled planes, so there is no candidate counterexample to separation
+modulo \(p\) at two or three.
+
+The result depends on where one samples. Planes with independent
+uniform integer entries never left \(P\) on any octet. Detection is
+confined to \(p\)-adically thin regions, and each region sees one
+direction only:
+
+- planes close to the cubic Veronese of the slot rays generate a cyclic
+  subgroup of \(H/P\), the whole quotient when it is cyclic;
+- on the two-generator octets that subgroup has index \(p\), and the
+  remaining functional is detected by planes of the second-order family
+  described [[*Sampling distributions][below]], which has no relation to proximity to the Veronese
+  plane.
+
+This supports the conjecture on the configurations Codex singled out and
+on a random scan, and it shows that a sampling test with a single
+unstructured distribution is uninformative in either direction.
+
+* Setup
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e0a0b374b07
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+A slot is a lattice \(L_i=\langle x_i,p^{d_i}z_i\rangle\) in one common
+rational marking. Everything is computed in form-value coordinates: a
+tensor is the vector of values of a multilinear form on the \(2^8\)
+words of slot basis vectors. The C1311 routines store the
+Poincaré-dual coefficients (signed word complement); the two
+descriptions differ by one unimodular map, so indices and Smith forms
+are comparable. The constructions below share no code with C1311.
+
+- \(H\) is built twice. First as the integral kernel of the two
+  nilpotent generators of \(\mathfrak{sl}_2\) acting on forms in the
+  slot bases, saturated with =matrixqz=. Second as the saturation of the
+  span of all perfect-matching bracket monomials. The generator requires
+  equal Hermite forms.
+- \(P\) is the span of products \(H_A\otimes H_{A^c}\) over all proper
+  even supports containing the first slot, with each factor the
+  saturated invariant lattice on its own support, written in exact
+  coordinates of the basis of \(H\).
+- The class of a plane with rows \(v_i\) is the vector of transversal
+  determinants of the columns \(v_i\otimes S_ie_k\), divided by the
+  covolume of the lattice of all sixteen columns. The primitive class
+  divides out the remaining content.
+- Balancing is executed, not assumed: for each prime of the content the
+  generator picks a transversal of least valuation, computes integer
+  potentials by relaxation on the partner matrix, rescales the rows, and
+  requires that the class of the rescaled connected image be primitive
+  and equal to the primitive class up to sign. This passed on every
+  non-degenerate sample in the main certificate.
+- A Smith normal form of \(P\) in \(H\) gives maps
+  \(H\to\mathbf Z/d_k\) for the nontrivial factors. The image of a class
+  is recorded as a vector in \(\bigoplus_k\mathbf Z/d_k\); its reduction
+  modulo \(p\) is its row of the pairing matrix against the basis of
+  functionals on \(H/(P+pH)\).
+
+** Sampling distributions
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e0947e9b6a4
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+Entries are drawn with PARI's =random= after =setrand(seed)=; each block
+of each octet has its own seed, recorded in the certificate.
+
+| Name    | Definition                                                                            |
+|---------+---------------------------------------------------------------------------------------|
+| U(R)    | independent uniform integer entries in \([-R,R]\)                                     |
+| V(k,R)  | Veronese rows \(\nu_3(x_i)\) plus \(p^k\) times U(R)                                  |
+| T(R)    | row \(i\) is \(a_i\nu_3(x_i)+b_iD(x_i,u)\); \(a_i,b_i\), \(u\in\mathbf Z^3\) as in U(R) |
+| TP(k,R) | T(R) plus \(p^k\) times U(R)                                                          |
+
+Here \(D(x,u)\) is a row whose adjacent differences
+\(v_{k+1}x_1-v_kx_2\) are proportional to \(u\). The three difference
+functionals vanish on every \(\nu_3(x)\otimes x\), so the eight
+unperturbed tensor rows of a T plane span at most six dimensions and all
+words of degree at most one vanish. This is the common generalization of
+the mixed plane in the [[file:../C1311/report--octet-shift.org::#detector][stretched-family report]], which changes two rows
+with \(u=(3,1,1)\); here all eight rows move and \(u\) is random.
+
+* Positive control: the index-16 octet
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e088fa3d35e
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+Slots \(\langle(1,i),(0,64)\rangle\), \(i=0,\dots,7\).
+
+- \(H/P\simeq\mathbf Z/16\), recovered by the construction above.
+- The plane with Veronese rows except last row \((1,7,49,471)\)
+  (\(t=128\)) has full image covolume \(2^{24}\). The class of the
+  actual connected fourfold has content three, maps to \(9\in\mathbf Z/16\),
+  and so has order sixteen; \(P\) and this unrescaled class have index
+  one. This confirms the [[file:../C1311/report--fable-structural-tests.org::#octet][C1311 statement]].
+- For \(t=2^s\), \(s=0,\dots,9\), the order of the primitive class is
+  \(1,1,1,1,2,4,8,16,16,16\), matching \(2^{\min(4,\max(0,s-3))}\).
+- The Veronese plane itself has covolume \(2^{24}\cdot 9\) and a
+  primitive class.
+- Sampling: U(3) and U(50), 400 planes each, all in \(P\). V(k,3), 200
+  planes each: all in \(P\) for \(k=3\); 3 nonzero for \(k=4\);
+  nonzero for every plane from \(k=6\); generators (odd image) are
+  28 of 200 at \(k=6\) and all 200 at \(k=7,8\). The first generator
+  found is a V(6,3) plane, with primitive raw class.
+
+* Two-generator octets
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e07006388e1
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+Slots \(\langle(1,r_i),(0,2^{N+\delta_i})\rangle\) with
+\(r=(0,8,13,21,26,37,38,41)\), \(\delta=(1,3,3,0,0,3,0,4)\). The
+construction gives \(H/P\simeq\mathbf Z/2\oplus\mathbf Z/4\) at \(N=6\)
+and \(\mathbf Z/2\oplus\mathbf Z/16\) at \(N=8\), as in the C1311 table.
+
+Images in \(\mathbf Z/2\oplus\mathbf Z/4\) at \(N=6\):
+
+| Block                  | Planes | Images (count)                                 |
+|------------------------+--------+------------------------------------------------|
+| U(3), U(50)            |    800 | all zero (two degenerate)                      |
+| V(5,3)                 |    200 | all zero                                       |
+| V(6,3)                 |    200 | (0,0) 195, (0,2) 4, (1,1) 1                    |
+| V(7,3)                 |    200 | (0,0) 123, (0,2) 64, (1,1) 9, (1,3) 4          |
+| V(8,3)                 |    200 | (0,2) 101, (1,1) 86, (1,3) 13                  |
+| V(9,3), V(10,3)        |    400 | (1,1) 337, (1,3) 63                            |
+| T(5)                   |    600 | (0,0) 548, (1,2) 17, degenerate 35             |
+| T(50)                  |    600 | (0,0) 586, (1,2) 13, degenerate 1              |
+| TP(10,5), TP(12,5)     |    800 | (0,0) 789, (1,2) 11                            |
+
+Every V image lies in the cyclic subgroup generated by \((1,1)\), of
+index two. The functional \(\varphi_1+\varphi_2\) on \(H/(P+2H)\)
+vanishes on all 1,200 V planes. Every nonzero T or TP image is the
+element \((1,2)\) of order two, on which that functional is one and
+\(\varphi_2\) is zero.
+
+Two witnesses, with pairing matrix
+\(\begin{pmatrix}1&1\\1&0\end{pmatrix}\) modulo two (rows: witnesses;
+columns: \(\varphi_1,\varphi_2\)), of rank two:
+
+| Witness          | Covolume   | Raw content | Balancing row scalings | Image | Smith of \(P\) + class |
+|------------------+------------+-------------+------------------------+-------+------------------------|
+| V(6,3), no. 178  | \(2^{25}\) |           8 | (2,2,1,8,8,1,8,2)      | (1,1) | 2                      |
+| T(5), no. 7      | \(2^{15}\) |         400 | (20,20,1,20,40,1,20,5) | (1,2) | 4                      |
+
+Rows of the V witness: (193,−64,−128,0), (−63,8,−64,640),
+(1,141,−23,2133), (−63,−43,377,9389), (−127,218,804,17384),
+(−191,−27,1497,50781), (129,102,1508,54808), (65,41,1745,68793).
+
+Rows of the T witness: (3,−10,−10,8), (−5,−20,−140,−1136),
+(−5,−90,−1195,−15515), (0,5,110,2306), (2,27,677,17622),
+(5,160,5895,218135), (−1,−38,−1444,−54872), (−2,−102,−4202,−172266).
+
+\(P\) with both classes has index one. At \(N=8\) the same pattern
+holds: V images fill the index-two cyclic subgroup generated by
+\((1,13)\), T and TP images are \((0,0)\) or the order-two element
+\((1,8)\), and one V(10,3) plane with one T(5) plane give index one.
+
+No functional is undetected, so there is nothing to recheck as a
+counterexample. The second method was still run on the positive
+conclusion: see [[*Replay and evidence][cross-check]].
+
+* Further octet types at two and three
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e0626ced575
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+| Octet                                              | \(p\) | \(H/P\)                              | V planes alone                        | With T, TP        |
+|----------------------------------------------------+-------+--------------------------------------+---------------------------------------+-------------------|
+| three binary branches, depth 5                     |     2 | \(\mathbf Z/8\)                      | index one from V(5,3)                 | T(5) all zero     |
+| affine slopes 0..7, depths (7,5,7,7,5,7,3,4)       |     2 | \(\mathbf Z/2\)                      | index one from V(4,3)                 | T(5) all zero     |
+| affine slopes 0..7, depth 3                        |     3 | \(\mathbf Z/9\)                      | index one from V(2,3)                 | one nonzero T(5)  |
+| stretched octet at \(b=3\), \(N=6\)                |     3 | \(\mathbf Z/3\oplus\mathbf Z/9\)     | images in \(0\oplus\mathbf Z/9\) only | index one         |
+
+On the ternary stretched octet the V planes never touch the
+\(\mathbf Z/3\) factor (1,200 planes) and T planes supply it with images
+\((2,3)\) and \((1,6)\), both of order three. Uniform planes are zero on
+all four.
+
+A scan mode draws random octets with distinct affine rays and depths in
+a band: twenty at two (rays below 64, depths 5 to 8) and twelve at three
+(rays below 27, depths 2 to 4). Of these, 24 have nontrivial quotient,
+all cyclic, of orders 2, 4, 8 at two and 3 at three. V planes alone
+reach index one on each of them. An earlier unrecorded scan with depths
+from one upward found only trivial quotients; it is not part of the
+evidence.
+
+* What this does and does not establish
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e058cd0c124
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+- It confirms the C1311 quotients on seven named octets by a second
+  construction, and the content, covolume and order statements at
+  \(t=128\).
+- It shows that generators need not be Veronese or the specific mixed
+  plane: random members of two explicit regions work, and the balanced
+  class of each is realized by an executed row rescaling.
+- It gives no density or uniformity statement. A plane is detected only
+  when its low-degree words vanish to a \(p\)-adic precision that grows
+  with depth, so the detecting set has small measure and uniform
+  sampling returns zero.
+- It is finite evidence. Non-cyclic quotients were tested only on the
+  stretched family; the random scan produced none.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e042a42e5fd
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+| Question                                                                                         | Disposition                                                                                                                                                                                                                                     |
+|--------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Why do uniform planes never detect anything?                                                     | Settled at the level of mechanism. A class is nonzero in \(H/P\) only if its coordinate on the top jets is a unit after normalization, which forces the lower words to vanish modulo a power of \(p\) growing with depth. The V thresholds in \(k\) show this directly, and agree with the residue class modulo 128 in the C1311 pencil. |
+| Why does the Veronese region see only a cyclic subgroup on two-generator octets?                 | Consistent with the fixed-ray shift theorem: there is one highest jet. Observed, not proved here: all 1,200 V planes at each of \(N=6\) and \(b=3\) are blind to one functional.                                                                |
+| Why are all nonzero T images of order exactly \(p\), and a single element at two?                | Consistent with T classes having quadratic leading degree, so they map to the bounded factor. Not proved here.                                                                                                                                  |
+| Which T planes detect? The rate is two to three percent and does not move with radius or \(p^k\) perturbation. | Open. The valuations of \(a_i,b_i\) and \(u\) on the 17 detecting T(5) planes at \(N=6\) show no simple pattern. Gap: a congruence description of the detecting locus inside T. Owner: the triangle and detector analysis in C1311.            |
+| Do non-cyclic quotients occur away from the stretched family?                                    | Open. The scan found none among 24 nontrivial random octets. Gap: a search targeted at the quadratic detector, for instance through the scalar test of the C1311 triangle report.                                                              |
+| Is there a functional no plane detects?                                                          | None found. Every functional on every tested octet is detected. A counterexample would have to live on a configuration outside these.                                                                                                           |
+
+* Replay and evidence
+:PROPERTIES:
+:ID: org:01a239fa-a5e0-7275-8d97-7e0387e08098
+:ADDED: [2026-12-02 Wed 20:37]
+:END:
+
+The [[file:octet-association.gp][generator]], [[file:octet-association.json][main certificate]], [[file:octet-association-scan.json][scan certificate]], [[file:octet-association-crosscheck.json][cross-check output]] and
+[[file:octet-association.sha256][SHA-256 manifest]] use PARI/GP 2.17.3 from =nixpkgs#pari=. Run from the
+Othello root inside =nix shell nixpkgs#pari=. The main and cross-check
+runs take about ten minutes each, the scan about six. In manifest order
+the files are 15,330, 18,968, 5,128 and 49 bytes, followed by the C1311
+slot routines used read-only by the cross-check (5,682 bytes). The main
+and scan certificates were regenerated once and compared byte for byte.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1320/octet-association
+gp -fq -s 1G "$base.gp" </dev/null | cmp - "$base.json"
+C1320_SCAN=1 gp -fq -s 1G "$base.gp" </dev/null | cmp - "$base-scan.json"
+C1320_CROSSCHECK=1 gp -fq -s 1G "$base.gp" </dev/null | cmp - "$base-crosscheck.json"
+sha256sum -c "$base.sha256"
+#+end_src
+
+- The main certificate records, per octet: slots, the quotient, every
+  block with distribution, parameters, seed, count, degenerate count,
+  the number of samples on which balancing was executed, and the tally
+  of images in \(H/P\); the witnesses with rows, covolume, raw content,
+  balancing scalings, balanced covolume, image and Smith factors of
+  \(P\) plus the class; the pairing matrix modulo \(p\), its rank, the
+  undetected functionals, and the nonzero reductions seen by each
+  distribution. Smith lists omit unit factors, so an empty list is index
+  one.
+- The scan certificate records rays, depths, quotient, Smith factors
+  after the V blocks and at the end, and the number of planes used.
+- Cross-check: with =C1320_CROSSCHECK=1= the same run also loads the
+  C1311 slot routines read-only and requires, for each octet, the same
+  quotient of \(H\) by proper products, the same covolume for each
+  witness plane, the same Smith factors after adjoining each witness
+  class, and the same final Smith factors, all in the dual word
+  convention. Its output is the number of comparisons per octet.
+- Internal checks on every run: the two constructions of \(H\) agree;
+  every class has exact integral coordinates in \(H\); the control
+  assertions and the pencil order formula hold; balancing ends with a
+  primitive class on the same line.
+- Not checked: Ergodis is not on =PATH= in this environment, so the
+  repository's Ergodis-first step was not available; ranks modulo \(p\)
+  are computed in PARI. The trusted boundary is PARI's exact integer
+  linear algebra and its seeded generator, whose stream is tied to the
+  PARI version.
