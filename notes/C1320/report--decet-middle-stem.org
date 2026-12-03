@@ -1,0 +1,155 @@
+#+title: Integral generation on a two-parameter dyadic family of ten elliptic slots
+#+date: 2026-12-03
+
+* Theorem and generator order
+:PROPERTIES:
+:ID: org:01a23d99-f346-77fc-b316-60681946e57d
+:ADDED: [2026-12-03 Thu 13:30]
+:END:
+
+Take four copies of the root lattice in a non-CM elliptic isogeny class over
+the dyadic integers. In one rational elliptic basis take six further lattices
+with bases
+\[
+              (1,i2^h),\quad (0,2^{h+k}),\qquad 0\le i\le5.
+\]
+For every pair of integers \(h,k\ge0\), products on proper supports and
+projected abelian fivefolds generate the full multilinear integral Hodge
+lattice. The quotient by all products on proper supports is cyclic of order
+\[
+           2^{\min(h,\max(0,k-3h-3))}.
+\]
+In particular, with \(h\) fixed the first new generator appears at
+\(k=3h+4\) if \(h>0\), and its order reaches \(2^h\) at \(k=4h+3\).
+The lattice with these integer bases is unmodified at every odd prime.
+The same order therefore holds over the integers for the associated product
+of isogenous complex elliptic curves. On that tenfold the integral Hodge
+conjecture follows in every degree. Every other block has at most eight
+singleton slots and is covered by the [[file:report--dyadic-octet.org][octet theorem]].
+
+The only new input required by the [[file:report--decet-generator-order.org][generator-order proof]] is the
+surjectivity of an auxiliary diagonal map on eight slots. It puts the
+labelled four-hub kernel in proper products even at two. The least pair
+contact is \(h\), and the largest sum of contacts is
+\(5h+\max_{0\le i\le5}v_2(i!(5-i)!)=5h+3\). Thus the deficit is
+\(M=\max(0,4h+3-k)\). Substitution in the charge formula gives the
+displayed answer. The unit-resultant splitting gives the trivial merged
+quotient when \(h=0\). The continuations may coincide at the marked
+depths, since the formula uses distinct rational continuations of the
+actual lattice slots.
+
+* A rank-nine diagonal image
+:PROPERTIES:
+:ID: org:01a23d99-f346-77fc-b316-6067b83475f3
+:ADDED: [2026-12-03 Thu 13:30]
+:END:
+
+Retain two hub slots and the six exterior slots. Write \(H\) for the
+saturated rational invariant space in the 256 integral word coordinates,
+\(Q\) for the saturated invariant space after identifying the two hub
+arguments, and \(K\) for the kernel. Here an integral quadratic means
+that its three coefficients in the hub variables are integral. The
+diagonal projection adds the two mixed word values and leaves the two
+square coefficients unchanged. Use bracket matchings at \(h=k=0\) to
+take nine rational columns independent after projection, then five further
+columns with the two hub arguments paired. Together they give an adapted
+basis of the fourteen-dimensional rational space. Call the three resulting
+integral coordinate matrices \(B_H,B_Q,B_K\).
+
+For a row with \(j\) vertical entries at the hubs and exterior transverse
+set \(T\), its values throughout the family are its base values times
+\(2^{(4-j)h+|T|k}\). Indeed every surviving term in a product of four
+brackets uses four vertical components in total. Each exterior vertical
+component acquires \(2^h\), and each selected transverse column contributes
+another \(2^k\). The mixed rows in the quadratic have the same weight
+for both summands.
+
+For each matrix \(B_V\) write \(g_V(h,k)\) for the least valuation of
+a nonzero maximal minor after row scaling. The row lattice has this
+index exponent in standard coordinates. The integral coefficient lattice
+of invariant tensors is its dual; its determinant has valuation \(-g_V\).
+Since the rational bases are adapted and the integral kernel equals the
+intersection with its rational subspace, multiplicativity of determinants
+gives the diagonal index exponent
+\[
+         v_2[Q:\operatorname{diag}H]=g_Q+g_K-g_H .
+\]
+This computes surjectivity in the saturated target, including the mixed
+coefficient at two.
+
+* Finite proof for unbounded parameters
+:PROPERTIES:
+:ID: org:01a23d99-f346-77fc-b316-6066bb6a8bb7
+:ADDED: [2026-12-03 Thu 13:30]
+:END:
+
+On a cone with consecutive primitive rays \(a,b\) from the checker,
+write \((h,k)=sa+tb\). The checker verifies that the rays cover the
+quadrant with determinant of absolute value one, so all lattice points
+in the cone have integral \(s,t\ge0\). Each minor has valuation
+\(c+u s+v t\), with \(c\ge0\). For each of the three matrices compute
+the least slopes \(u_0,v_0\) at the two rays by ranking the successive
+row-weight subspaces. The checker exhibits one nonsingular row basis
+attaining both slopes, by greedy minimization of their sum and checking
+that this equals the sum of the separate minima. Let \(C\) be the
+largest intercept of these three exhibited bases.
+
+For each matrix the normalized function \(g_V-u_0s-v_0t\) is
+nondecreasing in each variable and lies in \([0,C]\). When \(s\ge C\),
+any minor with strictly greater first slope costs at least \(C\) after
+normalization. The exhibited basis always costs at most \(C\). Thus
+replacing \(s\) by \(C\) preserves the minimum, including ties. The
+same holds for \(t\). The checker verifies cancellation of the three
+linear slope terms separately along each ray. It remains to compare the
+three normalized minima on \([0,C]^2\). A rectangle is constant for
+all three functions if their respective opposite-corner values agree;
+otherwise bisect it. PARI computes the exact maximal-minor valuations
+as the valuations of determinants of row Hermite forms.
+
+The computation covers 24 cones with \(C\le11\), using 277 distinct
+parameter points. The maximum diagonal index exponent is zero. At
+\((0,0),(4,7),(8,19)\) a second construction takes the saturated
+integral kernel of the two Lie algebra generators and computes the Smith
+invariants of its diagonal image directly. All nine nonzero invariant
+factors are one at each point.
+
+* Independent depth variations on fixed rays
+:PROPERTIES:
+:ID: org:01a23d99-f346-77fc-b316-606597ec4977
+:ADDED: [2026-12-03 Thu 13:30]
+:END:
+
+The finite reduction also works for six arbitrary fixed distinct integral
+slopes \(b_i\), with marks \(2^h b_i\) and *independent* external depths
+\(h+k_i\). Replace the row weight by
+\((4-j)h+\sum_{i\in T}k_i\). Subdivide the nonnegative orthant by all
+row-weight order hyperplanes for the three matrices and take a unimodular
+refinement. On each cone a single ordering of the rows extends the weak
+ordering at every generating ray. Greedy basis selection in that order
+therefore minimizes all slopes simultaneously. Apply the intercept cap
+argument in each cone coordinate. The three slopes cancel along each
+ray because doubling any integral quadratic gives its integral bilinear
+polarization on the two labelled hub slots. The diagonal index exponent
+is therefore bounded by nine everywhere, which forces its linear slope
+along each ray to vanish. This decides surjectivity of the auxiliary diagonal for all depths
+on each fixed sextuple of integral slopes. A positive index in that
+test would leave other geometric lifts available. The 24-cone computation
+settles the equal-external-depth family specified in the theorem; the
+general finite reduction gives a test for the others.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23d99-f346-77fc-b316-6064305b52c2
+:ADDED: [2026-12-03 Thu 13:30]
+:END:
+
+Use PARI/GP 2.17.3 from the Othello root. The [[file:decet-middle-stem.gp][checker]]
+imports the matching enumeration and Lie algebra equations from
+[[file:octet-association.gp][the octet library]]. The [[file:decet-middle-stem.json][record]] lists the
+bounding rays, determinant caps and verified rectangles for each cone.
+The [[file:decet-middle-stem.sha256][manifest]] pins both sources and the record.
+
+#+begin_src sh
+sha256sum -c notes/C1320/decet-middle-stem.sha256
+gp -fq -s 256000000 notes/C1320/decet-middle-stem.gp </dev/null | cmp - notes/C1320/decet-middle-stem.json
+#+end_src
