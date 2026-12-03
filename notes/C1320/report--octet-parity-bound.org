@@ -15,7 +15,8 @@ codimensions on products of at most nine curves. At two the octet is
 integrally generated whenever its eight lattice vertices are distinct,
 including vertices in the interior of their hull. A possible nonzero
 cokernel requires a repeated vertex of the more specific form described below.
-There is no example here of a nonzero cycle-class cokernel.
+For each individual eight-slot block the possible quotient is cyclic of
+order at most two. There is no example here of a nonzero cycle-class cokernel.
 
 Work locally in the eight-singleton block of one non-CM isogeny class.
 Write \(H\) for its integral multilinear invariant forms and \(G\) for the
@@ -222,3 +223,90 @@ descent, ternary exchange, dyadic demand cases and surplus-path bound.
 The claims use the previously recorded fixed-product balancing, five-pin
 kernel, five-type and three-leaf results. This report makes no priority
 claim.
+
+* Only one dyadic direction can remain in an eight-slot block
+:PROPERTIES:
+:ID: org:01a23d54-4c3a-7129-9c92-901ff625f257
+:ADDED: [2026-12-03 Thu 12:14]
+:END:
+
+In fact \(H/G\) for a single octet is either zero or cyclic of order
+two. The distinction between a single Künneth block and the direct
+sum of many blocks matters for this assertion.
+
+It suffices to take an unresolved quintet at two and root at its
+crowded vertex \(v\). Remove one resident pin. The four remaining
+pins can continue rationally with all six mutual contacts exact: the
+demand at \(v\) has fallen to three and each arm carries at most two
+pins. Keep these four rational test pins fixed, and let the fifth test
+pin at \(v\) vary as \(s x+t y\) in a rational root basis. Write
+\(A(s,t):H\to U\) for the resulting linear pencil of maps to the
+rank-eight integral lattice of forms on the three free slots.
+
+Let \(S_2\) be the lattice of homogeneous quadratic sections
+\(h(s,t)\in H[s,t]_2\) satisfying \(A(s,t)h(s,t)=0\) identically.
+It is saturated in a lattice of rank \(14\cdot3=42\). Its rank is at
+least 14. Indeed the target of the section map consists of the
+\(8\cdot4=32\) coefficients of a trilinear-form-valued cubic. At each
+of the four distinct rational projective values where the moving pin
+equals a fixed pin \(u\), the output evaluated on three further copies
+of \(u\) vanishes. Every invariant eight-slot form vanishes on five copies
+of one vector: in a basis starting with that vector only four-four
+weight-zero words contribute. The four resulting conditions on the
+target are independent over \(\mathbf Q_2\), by scalar cubic interpolation
+at four distinct points and the nonzero evaluation functional at each.
+Thus the section map has rank at most 28.
+
+All three coefficients of each such quadratic section lie in \(G\).
+Choose three rational primitive pairs reducing to the three distinct
+points of \(\mathbf P^1(\mathbf F_2)\), avoiding exact equality to any
+fixed pin. Evaluating the section at those three pairs gives elements of
+the integral five-pin kernel and hence of \(G\). The homogeneous quadratic
+interpolation matrix has unit determinant (the product of the three pair
+brackets). This argument applies to sections with 2-adic coefficients
+because the kernel statement holds for integral lattices at rational pins.
+
+By saturation the reductions of the sections form a space of dimension
+at least 14 over \(\mathbf F_2\). At the generic moving parameter their
+values have rank at least five over \(\mathbf F_2(t)\). Indeed, if the
+rank were \(r\), projection to \(r\) suitable coordinates of \(H/2H\)
+would be injective on their rational-function span. Polynomials of
+degree at most two in those coordinates form a binary space of
+dimension \(3r\).
+
+To count these five dimensions together with eight image directions,
+choose a sufficiently large finite residue extension. Choose the moving
+pin away from the four fixed directions as required for exact truncated
+contacts, and away from the finitely many zeros of a nonzero rank-five
+section minor. Lift it to an unramified integral point. The reduced
+quadratic sections provide five independent vectors of the extended
+image of \(G\) in \(H/2H\), killed by this evaluation. To see that the
+same geometric lattice gives all eight evaluation directions, apply the
+determinant-coefficient proof above with variables in the moving
+multiplicity row as well as the three free rows. Integrality on the
+open set of primitive continuations uses the same \(W(S)\) inequalities
+for all four independently variable rows. Each coefficient is still a
+single rational determinant. Evaluate the moving multiplicity row at
+the chosen fifth test pin. The quintet now has zero excess, and the
+eight free continuations give an integral basis after evaluation.
+Thus the reduction of \(G\) has dimension at least \(5+8=13\) in the
+rank-14 block. Field extension preserves this rank. Together with
+\(2H\subseteq G\) this proves the assertion.
+
+In particular, a counterexample in one octet would require a *unique*
+nonzero binary functional annihilating the association and product
+classes. An additional independent kernel direction, or any class
+detected by that functional, suffices on that octet.
+
+There is a shorter sufficient test on the *four fixed pins*. Let \(b\)
+be the nullity modulo two of four-pin evaluation from \(H/2H\) to the
+rank-16 four-slot word space, computed on a saturated integral basis of
+\(H\). If this evaluation has rank at least eleven, then \(G=H\).
+Indeed its kernel is precisely the common constant kernel of \(A(s,t)\)
+modulo two. If the reduced quadratic sections have generic rank \(r\),
+evaluate them at two distinct generic points over an extension field.
+The two evaluations impose at most \(2r\) conditions. Sections vanishing
+at both points are their two linear factors times a constant vector in
+the common kernel. Thus \(14\le 2r+b\). When \(b\le3\) this gives
+\(r\ge6\), and six kernel directions with eight evaluation directions
+fill the block. Smaller four-pin rank leaves the test inconclusive.
