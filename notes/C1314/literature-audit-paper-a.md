@@ -831,3 +831,57 @@ untouched), the paper README (carries no novelty sentence), the public summary r
 Zenodo deposit title (both state the codimension-two-and-three or at-most-seven scope; stale after
 the merge; not edited here), `papers/papers-index.md` and `papers/papers-planning.md` (not
 inspected).
+
+### Rerun of the arXiv queries (2026-12-03, 14:41 to 15:10 MST)
+
+Endpoint `https://export.arxiv.org/api/query` (`sortBy=submittedDate`, descending, `max_results=50`,
+plain generic User-Agent). Spacing 6 s between queries at first, then 25 s after the first
+slowdown; backoff 30 to 60 s, at most three retries per query. The run was stopped on instruction
+after sustained refusal, so only five of the twenty planned queries were attempted and three
+returned data. Raw responses and the request log are in the session scratchpad (not durable).
+
+Returned data (HTTP 200):
+
+| Query (`search_query=`)                                              | Time (MST) | Hits |
+| -------------------------------------------------------------------- | ---------- | ---- |
+| `abs:"integral Hodge conjecture" AND abs:"abelian varieties"`        | 14:46      | 8    |
+| `abs:"integral Hodge" AND abs:elliptic`                              | 14:47      | 3    |
+| `abs:"Hodge classes" AND abs:"products of elliptic curves"`          | 14:50      | 0    |
+
+Refused (HTTP 429 or 503 on the first attempt and on all three retries): `abs:"integral Hodge" AND
+abs:"elliptic curves"` (14:41 to 15:02) and `abs:"integral Hodge" AND abs:isogenous` (14:51 to
+15:06). A seventh attempt, `abs:"integral" AND abs:"algebraic cycles" AND abs:"product of elliptic
+curves"`, was refused twice (15:08, 15:09) before the run was stopped.
+
+Not run (no request sent): `abs:"divided powers" AND abs:"abelian varieties"`, `abs:"integral Tate
+conjecture" AND abs:elliptic`, the codimension-two and Lefschetz queries of 2026-12-02, the new
+queries (`"integral Hodge conjecture" AND (elliptic OR "abelian variet*")` for 2024-2026;
+`"integral Hodge" AND "product of elliptic curves"`; `"integral Hodge" AND (codimension OR
+"one-cycles") AND abelian`), and all author queries (Beckmann, de Gaay Fortman, Engel, Schreieder,
+Grabowski, Liu; 2025-2026).
+
+Hits in the 2025-2026 window, all `abstract/metadata only` (arXiv API abstract and version date):
+
+- arXiv:2507.15704v4 (2026-12-01), Engel, de Gaay Fortman, Schreieder: already recorded at
+  `partial` (record 23 above).
+- arXiv:2509.06707v1 (2025-09-08), Milne, integral Tate for abelian varieties: already recorded
+  (record 11).
+- arXiv:2607.20954v1 (2026-07-23), new excluded minors for the matroid class M_3: curve classes
+  on very general principally polarized abelian varieties at the prime 3. Dismissed: curve classes,
+  not elliptic products, no codimension-four statement.
+- arXiv:2605.26407v1 (2026-05-26), refined index obstructions for Brauer classes: new
+  counterexamples to the integral Hodge conjecture, illustrated on abelian varieties. Dismissed:
+  counterexamples, not positive results for products of elliptic curves.
+- arXiv:2401.06577v3 (2025-11-04), abelian varieties with no power isogenous to a Jacobian: title
+  only, off topic.
+
+All other hits are pre-2025 and already in the 2026-12-02 record (2202.05230, 2212.03046,
+2211.04061, 2211.02710, and two unrelated titles).
+
+Verdict. Nothing changes the addendum's conclusions: no pre-emption of C1, C2 or C3 was found.
+The strength of this negative is unchanged, not increased. Of the arXiv gap, three of the ten
+2026-12-02 queries were reproduced (identical counts 8, 3, 0 to the earlier run, which also
+returned all-years totals), the other seven and every new and author query remain unrun, and the
+gap statement above ("Re-run the ten arXiv queries ... before release") stays open. Another
+attempt should be spaced well apart from this one, since the endpoint refused four to five
+consecutive requests spaced 25 to 60 s apart.
