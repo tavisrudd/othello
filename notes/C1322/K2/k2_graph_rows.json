@@ -228,6 +228,129 @@
     5,
     3
    ]
+  },
+  {
+   "A": {
+    "log_mod_7": 5,
+    "point": [
+     262,
+     644
+    ]
+   },
+   "B": {
+    "log_mod_7": 2,
+    "point": [
+     262,
+     9
+    ]
+   },
+   "fixed_symmetric_power_indices": [
+    2,
+    5
+   ],
+   "markings": [
+    {
+     "fixed_line_counts": [
+      427695,
+      426410,
+      426410,
+      427728
+     ],
+     "pencil_quotient_point": [
+      530,
+      307
+     ],
+     "raw_mod_7": [
+      6,
+      0,
+      0,
+      5,
+      6
+     ],
+     "root_log_mod_7": 1,
+     "s": 51,
+     "source": "z"
+    },
+    {
+     "fixed_line_counts": [
+      427695,
+      426410,
+      426410,
+      427728
+     ],
+     "pencil_quotient_point": [
+      530,
+      307
+     ],
+     "raw_mod_7": [
+      1,
+      0,
+      2,
+      0,
+      6
+     ],
+     "root_log_mod_7": 1,
+     "s": -51,
+     "source": "z"
+    },
+    {
+     "fixed_line_counts": [
+      427695,
+      426410,
+      426410,
+      427728
+     ],
+     "pencil_quotient_point": [
+      530,
+      346
+     ],
+     "raw_mod_7": [
+      6,
+      0,
+      1,
+      4,
+      5
+     ],
+     "root_log_mod_7": 2,
+     "s": 231,
+     "source": "w"
+    },
+    {
+     "fixed_line_counts": [
+      427695,
+      426410,
+      426410,
+      427728
+     ],
+     "pencil_quotient_point": [
+      530,
+      346
+     ],
+     "raw_mod_7": [
+      1,
+      0,
+      3,
+      6,
+      5
+     ],
+     "root_log_mod_7": 2,
+     "s": -231,
+     "source": "w"
+    }
+   ],
+   "minimal_generator": [
+    42,
+    103
+   ],
+   "order_176c2": 651,
+   "p": 653,
+   "raw_to_unit_graph": [
+    5,
+    5,
+    2,
+    0,
+    1
+   ]
   }
  ]
 }

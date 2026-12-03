@@ -16,24 +16,28 @@ This control asks referee major comment 2 directly: do the graph
 functionals of \(A,B\) and the local Kummer classes of the two kernel
 units define the same plane at several primes?
 
-*Status: prediction registered, third graph prime pending.* With the
-graph data now available (full rows at 23 and 97, the \(B\) entry at 97
-computed here) the comparison is consistent but has no spare equation:
-two primes always fit the change of basis. The descent rows at 23 and
-97 are independent (determinant 3), as the theorem requires, and the
-fitted change of basis is invertible. The descent then predicts the
-graph row at the next eligible prime: \((\lambda_{653}(A),\lambda_{653}(B))
-=(5,2)\) modulo 7, for the C1308 generator convention. That row is two
-independent checks (one if only the ratio \(5:2\) is used). Its raw
-logs are being computed by control K1 (=../K1/data/653-*.json=, still
-running when this bundle was committed). To complete the test, rerun
-=k2_graph_rows.py= and =k2_compare.py= once those four files are
-nonempty: the 653 row is then read in the K1 format, and
-=k2_compare.json= reports =independent_checks: 2= and =consistent=.
-A mismatch at 653 is a finding against the basis theorem or against
-the normalization in #comparison; it must not be absorbed by refitting. The descent side alone passes
-every internal check (#descent-checks), including vanishing moments of
-the kernel at two split primes not used to define it.
+*Verdict: consistent.* The descent kernel and the Fano classes span the
+same plane modulo 7 at 23, 97 and 653. The change of basis was fitted at
+23 and 97 only: \(A\equiv k_1+5k_2\), \(B\equiv5k_1+3k_2\)
+(determinant 6), up to the universal constant \(U\). From the descent
+row \(\nu_{653}=(2,2)\) it predicted the graph row
+\((\lambda_{653}(A),\lambda_{653}(B))=(5,2)\). That prediction was
+committed in b467bd904 before any 653 graph data existed. The graph
+row computed from the K1 raw logs (commit 3fbc9a43b) is \((5,2)\).
+=k2_compare.json= records =independent_checks: 2=, =consistent: true=
+and stacked rank 2. A random plane would pass both checks with
+probability \(1/49\); the ratio-only (scalar-free) check alone has
+probability \(1/7\). Nothing was refitted after the 653 data arrived.
+The descent rows at 23 and 97 are independent (determinant 3). The
+descent side also passes every internal check (#descent-checks),
+including vanishing moments of the kernel at two split primes not used
+to define it.
+
+Scope: three primes with full graph rows, and two independent checks
+beyond the fit. The test confirms the normalization of #comparison
+jointly with the theorem. A wrong prime-dependent factor would most
+likely have failed at 653, but one prime cannot exclude every
+alternative normalization.
 
 * The comparison map
 :PROPERTIES:
@@ -140,7 +144,7 @@ computed; whether the power-basis route also ran.
 |   349 |           6 |     2 |     336 |       4 | (3,6)        | (5,3)     | (6,6)               | sources inert   | tower only |
 |   383 |           5 |     6 |     357 |       4 | (1,0)        | (3,0)     | (3,1)               | no formula      | both       |
 |   647 |           3 |     6 |     651 |       1 | (3,5)        | (2,1)     | (0,6)               | no formula      | both       |
-|   653 |           2 |     3 |     651 |       2 | (5,5)        | (2,2)     | (5,2)               | pending (K1)          | both       |
+|   653 |           2 |     3 |     651 |       2 | (5,5)        | (2,2)     | (5,2)               | (5,2)                 | both       |
 
 The fit at 23 and 97 gives, modulo 7 and up to the universal \(U\),
 \(A\equiv k_1+5k_2\) and \(B\equiv5k_1+3k_2\); the change of basis
@@ -212,7 +216,8 @@ prime listed.
   and the transport through \(9\phi\), the reciprocal isomorphism and
   the minimal model. New: a seven-primary log table allowing a
   non-cyclic root group. The 653 raw logs come from control K1
-  (=../K1/k1_marked_sums.py=, its own line enumerator).
+  (=../K1/k1_marked_sums.py= with its own \(O(p^3)\) line enumerator,
+  commit 3fbc9a43b), read in the K1 format (full-order generator).
 - Both sides share Sage/PARI finite-field and number-field arithmetic.
   They share no intermediate data: the descent never sees a cycle, and
   the graph side never sees \(M\).
@@ -244,8 +249,15 @@ Tool versions: SageMath 10.9, PARI/GP 2.17.3, Python 3.13 (nixpkgs).
 Checksums of every script, certificate, raw-log file and the C1308
 inputs read are in =SHA256SUMS=.
 
+Incident: during development this control ran
+=pkill -f k1_marked_sums.py= to stop its own runs. That pattern also
+matched control K1's processes, so it may have killed a K1 run that
+was active around 23:22 on 2026-12-02. K1's 653 jobs were later
+(re)started and completed (data dated 2026-12-03 03:21–03:27, commit
+3fbc9a43b). After that, this control stopped its own runs by PID only.
+
 What the bundle certifies: the descent values \(\nu_p\) and their
-internal checks at the listed primes; the graph entries at 23 and 97;
+internal checks at the listed primes; the graph entries at 23 and 97 and the assembled row at 653 from the K1 raw logs;
 the fitted change of basis and the predicted rows. It does not certify
 the universal comparison constant \(U\) (absorbed), the C1308 graph
 method itself (reused), or anything at primes not listed.

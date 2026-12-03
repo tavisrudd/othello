@@ -8,10 +8,10 @@ b72893cea3848c58c21b2967495f16e20ca1f5ecd7d6112118d22f8382650303  k2_marked_sums
 c59c26c3727766f0e4d4e69160a87b03367f26c718d52f18768cf4d5253194d2  k2_compare.py
 # 11779 bytes  k2_descent_rows.json
 fed1b778e5fd5c9aaa6bd751dd558863991932edde4da59e07f2550c5a0ece7b  k2_descent_rows.json
-# 2924 bytes  k2_graph_rows.json
-41ed735257e46f80c12220e46dda1c951c6d7ac4b1525cb3b99d6101b58c6642  k2_graph_rows.json
-# 1064 bytes  k2_compare.json
-fa9f8b5c7c821e7e1d9c04a3e62457bbb89ae6cc46ce8ea622b4fb792ff4d482  k2_compare.json
+# 4499 bytes  k2_graph_rows.json
+94af9bb7e97c1fc38777e9fff9cd43d1267a804184d0f3752a7ef771b0652840  k2_graph_rows.json
+# 1256 bytes  k2_compare.json
+fb359fdb1d6cfc63801275eff02b6a6f81b4acc4909425dfb9fb5bb8c13afbdd  k2_compare.json
 # 1027 bytes  data/23-w--3.json
 c3471c331430b597bb85b8e7306e43874c50dde144bed63072d07a493aaea535  data/23-w--3.json
 # 1026 bytes  data/23-w-3.json
@@ -28,6 +28,18 @@ c745da14103844ccb718aa9a22cc81383e892a740c6270c196a8a8cabd1e0bb2  data/23-z--9.j
 efbf5f10d1f580ddb30f3f4915ea1fcb134a4324631e4d904c2152143938ae2d  data/97-z--38.json
 # 1033 bytes  data/97-z-38.json
 56aeca55695cffd3f59e4c71dd2a396ba8c661a4e74bb11172e9b8ab1481d8ce  data/97-z-38.json
+# 1426 bytes  ../K1/data/653-w--231.json
+8078d5b131bf0968995eecbef9ea845eec19dcab5dc27f06584b0634208b3bde  ../K1/data/653-w--231.json
+# 1458 bytes  ../K1/data/653-w-231.json
+792208e51db0126b27ed7525880cfebd2e9b158579472b64e12a035ec876bfaa  ../K1/data/653-w-231.json
+# 1425 bytes  ../K1/data/653-z--51.json
+6b117fb1f0d7c0d33d72f4f36377d76d23ae4b56e8515a2612c61df468bad471  ../K1/data/653-z--51.json
+# 1458 bytes  ../K1/data/653-z-51.json
+85397e4f13cd24514930095cf70b1d25cf26f97467f355638f27346ec2d4daa7  ../K1/data/653-z-51.json
+# 6365 bytes  ../K1/k1_marked_sums.py
+98461c8bbd31c7c1bf784bdf7855e0923a7521c8c7c18b9cb14f44b6e669cdf3  ../K1/k1_marked_sums.py
+# 7918 bytes  ../K1/k1_lines.py
+0e9a8ea086504bd981f5f94471e1d18028acf129fde06bbc63bfb97df88efac9  ../K1/k1_lines.py
 # 12074 bytes  ../../C1308/selmer_descent_rows.py
 ab43014d7126c970da7a545450c49c4a457096c3e9c511b9a8e793bee9250821  ../../C1308/selmer_descent_rows.py
 # 5627 bytes  ../../C1308/selmer_descent_fields.py
