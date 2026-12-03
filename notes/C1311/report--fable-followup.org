@@ -35,6 +35,25 @@ from isogenous elliptic products miss the minimal class, although the
 minimal class is algebraic. The [[#pencil][pencil argument]] explains how to use
 these Jacobians as controls for a construction using higher-genus curves.
 
+* Paper A statements and proofs of record
+:PROPERTIES:
+:CUSTOM_ID: paper-a
+:ID: org:01a239c6-e294-77e6-b874-68410909b2a6
+:ADDED: [2026-12-02 Wed 19:41]
+:END:
+
+| Statement over \(\mathbf C\) | Proof to cite | Review and scope |
+|----------------------------+---------------+------------------|
+| On every product of elliptic curves, integral Hodge holds in codimensions and dimensions two and three. | [[file:report--grassmannian-normalization.org::#four][Four-slot surface]], [[file:report--free-row-generation.org::#theorem][four-lemma consolidation]], [[file:report--free-row-generation.org::#separation][integral six-slot separation]] and [[file:report--free-row-generation.org::#products][CM, mixed factors and complementary degrees]]. | The main argument is by hand. Fable read the constituent proofs; the short consolidated presentation awaits the manuscript referee. Earlier case searches and Cox-ring generation are unnecessary for this theorem. |
+| All degrees through seven factors; also all degrees when each non-CM isogeny class occurs at most seven times, with unrestricted CM multiplicities. | [[file:report--free-row-generation.org::#products][Integral Künneth reduction]]. | Even singleton supports in each non-CM class have size at most six. No assertion for eight arbitrary isogenous non-CM factors follows from this count. |
+| For locally split non-CM elliptic slots, divisors generate in every degree on every power locally iff the occupied tree has at most three leaves. | [[file:report--integral-hodge-matchings.org::#setup][Local lattice and descent]] and [[file:report--integral-hodge-matchings.org::#tree][tripod and four-leaf obstruction]]. | Fable checked at reading level. Count leaves of the occupied hull; a trivalent tree can have four leaves. CM elliptic slots use a separate [[file:report--integral-hodge-matchings.org::#cm][order-lattice proof]]. |
+| At each fixed prime, in every codimension \(m\ge2\), there are \(2m\)-fold products satisfying integral Hodge in all degrees with a cyclic middle quotient of arbitrarily large \(p\)-power order modulo lower products. | [[file:report--octet-depth.org::#gaps][Depth-gap theorem]], with the [[file:report--distinct-branch-catalan-basis.org][selector count]] and row balancing. | Fable checked the basis and unbounded lower bound. The sharper eventual exponent now has an explicit Pfaffian expansion; the original verdict preceded that repair. Named finite octet Smith results have separate computer-assisted proofs. |
+| For products of smooth projective curves, kernels in the ordinary divisor ring preserve that ring on integral cohomology. | [[file:report--fable-research.org::#octets][Correspondence lemma, graph proof and slot-projector multiplicities]]. For elliptic products see [[file:report--fourier-priority-audit.org::#operations][Fourier and divided powers]]. | Fable checked the pushforward argument. The reformulation by arbitrary isogenous sources uses the separate construction and the two slot-projector formulas. |
+| For smooth members \(X\) of the specified nonstandard \(A_5\) pencil, ordinary divisors generate all integral Hodge classes on \(J(X)^n\); every integral Hodge class on \(X^n\) is algebraic. | [[file:report--integral-hodge-matchings.org::#six-axis][Actual local charts]], [[file:report--integral-hodge-matchings.org::#cm][CM specializations]], [[file:report--integral-hodge-matchings.org::#cubic-powers][cubic transfer]] and [[file:report--fourier-priority-audit.org::#bridge][Voisin hypotheses]]. The [[file:report--fable-research.org::#cycle][degree-five primitive axis]] gives an independent short route to algebraicity of the minimal class. | Uses the companion's integral gluing on the smooth locus; the index-six Néron–Severi calculation is independent. Fable's initial review covered the replay; a later internal read covered chart transport and the cubic transfer. An external read is outstanding. |
+| Additional all-powers theorem for four actual elliptic curves. | [[file:report--four-type-powers.org][Quartet generator and elementary divisors]]. | Separately proved after the Fable report. The local proof received an internal cold read; the manuscript-level geometric and literature review remains open. Optional for v1. |
+
+Question 5.3 in rStation 136 asks about every codimension and allows all abelian sources isogenous to the target. The split-source closure, the two proven codimensions, and the four-curve all-powers case each address a specified part of that question. C1314 owns the manuscript's priority audit.
+
 * Independent homology check on a balanced threefold
 :PROPERTIES:
 :CUSTOM_ID: normalization

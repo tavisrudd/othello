@@ -10,8 +10,11 @@ The same construction, with rows chosen from the four local elliptic
 lattices, fills /every/ four-slot defect. It follows that the integral
 Hodge conjecture holds in codimension two on any actual product of
 complex elliptic curves, and in every codimension on every such product
-of at most five curves. This gives a partial answer to Question 5.3 of
-the [[https://rstation.ai/problems/hodge_conjecture/papers/136][elliptic-product preprint]]. A second calculation shows why surfaces
+of at most five curves. Question 5.3 of the
+[[https://rstation.ai/problems/hodge_conjecture/papers/136][elliptic-product preprint]] asks about all codimensions and also about
+generation by pushforwards from isogenous abelian varieties. The theorem
+here proves algebraicity in codimension two; Proposition 5.2 of that
+preprint already handles its four-quotient example at three. A second calculation shows why surfaces
 cannot suffice in every degree: six distinct residue directions can require
 an abelian threefold class. In arbitrarily high dimensions, the analogous
 constructions give algebraic classes outside the ring generated in smaller
