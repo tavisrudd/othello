@@ -30,6 +30,19 @@ Split the CM divisor-product threshold material into its own note
 
 Define allowed paths and acceptance evidence before implementation.
 
+Pipeline (same as Paper A): scaffold a folder modelled on
+=papers/elliptic-integral-hodge/=; move =sections/09-cm-abelian-varieties.tex=
+and ledger rows C1-C8 and O3 from Paper A; write the v1 draft per
+=papers/style-guide.md= from =notes/C1313/report--trace-ideal-threshold.org=
+(content formula as proved: content divides e!, p divides it iff some e_P >= p,
+exact for e < 2p; the y^2=x^7-1 Jacobian corollary; the real-multiplication
+fourfold question as an open problem); literature audit per
+=notes/literature-audit-conventions.md= (trace forms on real-multiplication
+surfaces, fixed divisors of norm forms, Bhargava factorials); cold referee read
+by gpt-6-astra via Codex; registration, =.zenodo.json=, export per
+=notes/export-and-mirror-conventions.md=, index and portfolio-summary entries;
+author approval before any push or DOI.
+
 * TODO Split the CM divisor-product threshold material into its own note
 :PROPERTIES:
 :ID: org:01a239c4-84e0-742c-8224-8938807ffbd3

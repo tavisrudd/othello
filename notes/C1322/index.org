@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1322
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Follows the Paper A pipeline (C1314 scaffold, C1318 draft, cold read, audit, export). Folder papers/sym5-fano-selmer/ (title: Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve). Steps: (1) read the C1305/C1307/C1308 source reports the scaffold skipped (notes/C1308/report--176c2-basis-reader.org first) and fill the class-number normalization and replay commands; (2) close the verification gaps from notes/C1308/2026-12-01-fable-cold-referee-report.md (independent controls: B at 97, second nonzero minor, octic Hecke value by an independent route; move any private-checkout Ergodis evidence into a public, replayable form); (3) v1 draft per papers/style-guide.md, analytic order 'zero or two' with exact order two only as a conditional remark, mirror-field/Fricke/Heegner material excluded; (4) literature audit per notes/literature-audit-conventions.md (Fano normal functions, Abel-Jacobi on Fano surfaces, Bloch-Kato Selmer for symmetric powers, Euler systems), ledger rows before any novelty sentence; (5) cold referee read by gpt-6-astra via Codex; (6) .zenodo.json, repositories.toml and lean/trust/papers.toml registration, export per notes/export-and-mirror-conventions.md, index and portfolio-summary entries; author approval before any push or DOI.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a23a70-4d70-70de-9a02-3e20378ad832
+:ADDED: [2026-12-02 Wed 22:46]
+:END:
+#+title: C1322 — Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23a70-4d70-70de-9a02-3e1face57983
+:ADDED: [2026-12-02 Wed 22:46]
+:END:
+
+Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23a70-4d70-70de-9a02-3e1ee3f28443
+:ADDED: [2026-12-02 Wed 22:46]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
+:PROPERTIES:
+:ID: org:01a23a70-4d70-70de-9a02-3e1d0fbd6e95
+:ADDED: [2026-12-02 Wed 22:46]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
