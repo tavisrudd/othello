@@ -10,6 +10,7 @@ import RelativeConicArcs.AMELU.AutomorphismExactSequence
 import RelativeConicArcs.AMELU.NonabelianExtensionInvariant
 import RelativeConicArcs.AMELU.PartyExtensionSplitting
 import RelativeConicArcs.AMELU.EncoderTransversal
+import RelativeConicArcs.AMELU.EncodedPhaseResidual
 import RelativeConicArcs.AMELU.DiagonalIsoduality
 import RelativeConicArcs.Gates.AMELUDictionary
 import RelativeConicArcs.Gates.AMELUStabilizerDictionary
@@ -53,7 +54,9 @@ LU-to-LC rigidity theorem, the unconditional Frobenius-sector divisor,
 explicit Gale-multiplier, sector-disjointness, and field-automorphism
 equivariance results for the extension-field pencil, the marginal-moment separator, the
 fixed-party logical phase, the exact four-copy separator, and the transport
-divisor.
+divisor. It also imports the singular-value leakage inequalities and the
+operator-norm bound for encoded phase displacement under a scalar compressed
+generator-square hypothesis.
 
 The dictionary statements are unconditional.  The classification,
 marginal-moment, extension-field orbit, logical-phase, four-copy, transport,

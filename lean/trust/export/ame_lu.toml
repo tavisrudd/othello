@@ -30,7 +30,9 @@ local-unitary to local-Clifford terminal over an explicit marginal Weyl
 expansion, the unconditional equal-phase MDS--CSS specialization, holonomy
 reductions for normal and arbitrary subgroups, projective Clifford finiteness,
 and the associated product-unitary topological groups and scalar-phase
-quotients.
+quotients. The quantitative results include the singular-value comparison of
+average leakage with Choi defect and the phase displacement estimate on an
+encoding.
 """
 
 correspondence = """
@@ -51,6 +53,15 @@ equivalence over the explicit marginal Weyl expansion realization, and the
 equal-phase MDS--CSS specialization is unconditional.  The holonomy reductions
 treat normal and arbitrary subgroups separately, and the finiteness of the
 projective Clifford group is proved rather than assumed.
+
+For contraction singular values, the sum of squared-singular-value defects
+lies between one and two times the sum of singular-value defects. In an
+orthonormal generator eigenbasis, the pointwise phase displacement is bounded
+by the generator displacement. If the compressed generator square is a
+nonnegative scalar multiple of the identity, the phase displacement restricted
+to the encoding is bounded in operator norm by the square root of that
+scalar. The manuscript proves the scalar compression from the code hypotheses
+and derives the polar and rounding statements.
 """
 
 boundary = """
@@ -73,7 +84,8 @@ This audit prints the axioms of every terminal exported with this boundary: the
 stabilizer dictionary and shortening statements, the diagonal-axis theorem, the
 transition and atlas structure, the intertwining criterion, the local-unitary to
 local-Clifford rigidity terminal, the equal-phase MDS--CSS specialization, the
-holonomy reductions, and projective Clifford finiteness.
+holonomy reductions, projective Clifford finiteness, and the leakage and
+encoded phase displacement estimates.
 """
 
 readme_anchor = "  axiom audit."

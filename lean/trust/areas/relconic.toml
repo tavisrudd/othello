@@ -583,6 +583,9 @@ coverage_rule = "closure"
 [[gate]]
 module = "RelativeConicArcs.Gates.AMELUAggregate"
 terminals = [
+  "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
+  "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
+  "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram",
   "RelativeConicArcs.AMELU.isMDSCode2m_iff_projection_bijective",
   "RelativeConicArcs.AMELU.isMDSCode2m_dualCode",
   "RelativeConicArcs.AMELU.genericShorteningGenerator",
@@ -1442,6 +1445,9 @@ expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 [[gate]]
 module = "RelativeConicArcs.Gates.AMELUTwoUniformRigidity"
 terminals = [
+  "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
+  "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
+  "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram",
   "RelativeConicArcs.AMELU.Multipartite.stateInner_localGeneratorSum_mulVec",
   "RelativeConicArcs.AMELU.Multipartite.stateInner_self_localGeneratorSum_mulVec",
   "RelativeConicArcs.AMELU.Multipartite.eq_zero_of_stateInner_self_eq_zero",
@@ -1471,6 +1477,21 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.AMELUTwoUniformRigidityAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.singularValue_leakage_sandwich"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate", "RelativeConicArcs.Gates.AMELUTwoUniformRigidity"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate", "RelativeConicArcs.Gates.AMELUTwoUniformRigidity"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate", "RelativeConicArcs.Gates.AMELUTwoUniformRigidity"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.Multipartite.stateInner_localGeneratorSum_mulVec"

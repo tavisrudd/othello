@@ -8,12 +8,16 @@ atlas, and rigidity terminals; the length-generic equal-phase MDS--CSS
 rigidity, topological symmetry, and transversal terminals; and the six-party
 dictionary, admitted-pencil classification, marginal-moment separator,
 fixed-party logical phase, extension-field pencil-sector algebra, four-copy
-separator, and transport-divisor terminals.  The
-finite graph cardinalities use exhaustive native evaluation; all other
-listed declarations are checked without native evaluation.
+separator, and transport-divisor terminals. The audit also covers the
+singular-value leakage and encoded phase displacement inequalities.
+All listed declarations have kernel-checked proofs.
 -/
 
 open RelativeConicArcs.AMELU
+
+#print axioms singularValue_leakage_sandwich
+#print axioms norm_phaseResidual_le_generator
+#print axioms opNorm_encodedPhaseResidual_le_of_scalar_gram
 
 #print axioms isMDSCode2m_iff_projection_bijective
 #print axioms isMDSCode2m_dualCode

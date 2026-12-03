@@ -66,6 +66,7 @@ theorem opNorm_encodedPhaseResidual_le_of_scalar_gram
   change (((c ^ 2 : ℝ) : ℂ) * (‖x‖ : ℂ) ^ 2).re ≤ (c * ‖x‖) ^ 2
   rw [← Complex.ofReal_pow, ← Complex.ofReal_mul, Complex.ofReal_re, mul_pow]
 
+omit [DecidableEq ι] in
 /-- For contraction singular values, the Choi defect and the average leakage
 differ by at most a factor of two after their common normalization. -/
 theorem singularValue_leakage_sandwich (s : ι → ℝ)
