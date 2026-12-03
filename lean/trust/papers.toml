@@ -345,3 +345,9 @@ id = "cm_divisor_threshold"
 dir = "papers/cm-divisor-threshold"
 main = "cm_divisor_threshold.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym5_fano_selmer"
+dir = "papers/sym5-fano-selmer"
+main = "sym5_fano_selmer.tex"
+lane = "cubic-threefolds"
