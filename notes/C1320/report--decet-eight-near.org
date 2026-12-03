@@ -1,0 +1,158 @@
+#+title: Integral separation with eight nearby vertices and two arbitrary slots
+#+date: 2026-12-03
+
+* A dyadic theorem without a repeated-vertex hypothesis
+:PROPERTIES:
+:ID: org:01a23dda-bbf4-72a6-86ea-37fab70ba138
+:ADDED: [2026-12-03 Thu 14:41]
+:END:
+
+In a ten-slot block, suppose eight vertices are at distance at most one
+from some vertex of the dyadic tree. The other two can be anywhere.
+Divisor and codimension-two classes on disjoint supports generate the
+entire local integral Hodge lattice. In particular the quotient by all
+lower-degree products is zero. For example the eight nearby slots can
+consist of two copies of each vertex of the ball, with neither distant
+vertex repeated. A global tenfold conclusion follows if the remaining
+primes are also covered, as when every lattice is unmodified away
+from two.
+
+In a ball of radius one the eight slots use at most the hub and its
+three neighbours. As in the [[file:report--decet-quadratic-ball.org::*Two arbitrary exterior slots and four near the hub][two-slot reduction]], choose exact
+continuations of the other two marks with contact \(c\) and normalize
+their directions to \((1,0),(1,2^c)\). The rank-one operators of that
+argument preserve all eight shallow slots. They shorten the other
+two depths to \(c+a,c+b\) where \(a,b\in\{0,1\}\). This use of
+enlargement preserves both the Hodge lattice and the product lattice
+used here: on a proper factor the same operator preserves every
+other slot of that factor, so differentiating gives equality of its
+integral lattice before and after enlargement. None of the original
+depths or rational directions is bounded in advance.
+
+If \(c=0\) all vertices belong to the radius-one ball. If \(c>0\) and
+one tail length is zero, the two distant marks lie on one path from
+the hub. In both cases the hull has at most three leaves and divisor
+products suffice by the [[file:../../papers/elliptic-integral-hodge/sections/06-tree-criterion-and-fixed-prime-generators.tex][three-leaf theorem]].
+It remains to treat two sibling vertices at depth \(c+1\), for all
+\(c\ge1\). The nearby marks have 165 possible unordered multiplicity
+patterns relative to the chosen coordinates.
+
+* Why a finite set of ranks suffices
+:PROPERTIES:
+:ID: org:01a23dda-bbf4-72a6-86ea-37f965f394f1
+:ADDED: [2026-12-03 Thu 14:41]
+:END:
+
+Use every pair and every quartet of slots. In a pair the bracket
+spans the rational support. In an ordered quartet use
+\([1,2][3,4]\) and \([1,3][2,4]\), with moving labels last.
+Write \(y=2^c\). When a matching uses the bracket between the two moving
+slots divide this bracket by \(y\); its four values on their bases
+are \((1,-2,2,0)\) in binary word order. All resulting word matrices
+\(B(y)\) are integral polynomial matrices, spanning the required
+rational support for \(y\ne0\).
+
+They also have full rational rank at zero. With one moving slot,
+evaluation on its common limiting vector \(e\) detects any rational
+invariant by transitivity of \(\mathrm{SL}_2\) on nonzero vectors.
+With two moving slots, a quartet has a divided-bracket column visible
+on a one-transverse word and a complementary column visible on the
+all-aligned remote word. This is the pair limit argument in rank two.
+The bracket on a remote pair itself stays nonzero.
+
+Let \(C\) be a basis of the integral row lattice of \(B(0)\). The
+columns of \(B(0)C^{-1}\) form a saturated basis. Whenever
+\(c>v_2(\operatorname{denominator}(C^{-1}))\), the matrix
+\(B(2^c)C^{-1}\) is locally integral and has exactly the same
+reduction. In particular its columns give a basis of the actual
+saturated Hodge lattice on that pair or quartet. Across all support
+types the largest cutoff is two.
+
+Multiply the reduced basis tensors on disjoint supports and take
+their rank in the 1,024 word coordinates. If the rank is 42 these
+products already give a primitive lattice of full rational rank.
+The integral quartet factors are algebraic by Paper A's four-slot
+theorem. At every one of the 165 multiplicity patterns, rank is 42
+at the boundary and at \(c=0,1,2\); the zero-contact case supplies
+an extra control. The stable boundary handles every \(c\ge3\).
+This proves separation on the original ten slots.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23dda-bbf4-72a6-86ea-37f8e15edc95
+:ADDED: [2026-12-03 Thu 14:41]
+:END:
+
+The [[file:decet-eight-near.gp][checker]] uses the exact row Hermite form on each small
+support. It packs each binary tensor into a word mask and performs
+binary elimination. Multiplication of factors on disjoint supports
+is bitwise intersection after repeating the entries on the unused
+slots. At six configurations in each of the four runs it checks the
+42 independent input columns again by direct modular matrix rank.
+The [[file:decet-eight-near.json][certificate]] and [[file:decet-eight-near.sha256][manifest]]
+are replayable from the Othello root with PARI/GP 2.17.3. The checker
+is 2,994 bytes and its output is 123 bytes. A separate Terra session
+replayed the checker and reproduced all four counts, rank 42, and
+cutoff two. The limiting argument above supplies the infinite tail.
+
+#+begin_src sh
+sha256sum -c notes/C1320/decet-eight-near.sha256
+gp -fq -s 320000000 notes/C1320/decet-eight-near.gp </dev/null | cmp - notes/C1320/decet-eight-near.json
+#+end_src
+
+* General bounded-core consequence
+:PROPERTIES:
+:ID: org:01a23dda-bbf4-72a6-86ea-37f74d9138ac
+:ADDED: [2026-12-03 Thu 14:41]
+:END:
+
+At any fixed prime, fix a radius \(R\), bound all but two slots of an
+even block inside that ball, and allow the other two to vary freely.
+The quotient by all proper Hodge products has uniformly bounded
+exponent (for at least four total slots). Here even the two varying
+rational directions can change. Shorten their tails to length at
+most \(R\) by the same operators. There are finitely many bounded
+frames and tail lengths after normalizing their two continuations.
+The only unbounded parameter in any remaining stratum is their
+common contact \(c\).
+
+For a fixed stratum choose a rational matching basis adapted to the
+remote bracket, starting with that bracket times a matching basis
+on the other slots. Divide these columns by \(y=p^c\). As before
+the limiting matrix has full rational rank. The one-transverse
+words separate the bracket columns; vanishing on the all-aligned
+remote pair forces an invariant into that bracket kernel. The row
+lattice has a fixed inverse-denominator cutoff. Past it, the
+integral invariant coefficient lattice is constant in this adapted
+basis. Every basis column is an integral proper product throughout:
+in the divided columns the bracket values are
+\((1,-p^a,p^b,0)\), and in the others all brackets are integral.
+Their span has fixed finite index in the stabilized coefficient
+lattice. This bounds the proper-product cokernel through the tail,
+and the finitely many remaining cases give the uniform bound.
+
+In fact the Smith group itself eventually stabilizes on each
+stratum. Apply the same adapted-basis argument on each even proper
+support containing both moving positions. A support containing just
+one has injective limiting evaluation and needs no divided column.
+Thus eventually each such source has a fixed coefficient lattice in
+its adapted basis. Its products expressed in the target adapted
+basis have Laurent-polynomial entries in \(y\), with fixed rational
+coefficients. All determinantal divisors have eventually affine
+valuation in \(c\), by taking the lowest nonzero power of \(y\) in
+each minor. The uniform bound forces every Smith exponent to be
+eventually constant. This yields a finite test for proper-product
+generation at any fixed \(R\). A nonzero stable quotient could
+still be generated by full-support algebraic cycles.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23dda-bbf3-73ce-9685-320c805c4782
+:ADDED: [2026-12-03 Thu 14:41]
+:END:
+
+The moving-pair bracket accounts for every invariant direction lost
+at coincidence. Its integral normalization makes the boundary
+rank applicable at arbitrarily long finite contacts. How this
+mechanism interacts with three independently varying distant marks
+in the unrestricted ten-slot block remains open.
