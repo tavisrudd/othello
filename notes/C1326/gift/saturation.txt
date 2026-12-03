@@ -1,0 +1,4 @@
+d=1  Smith=[1]  parity_rank=1
+d=2  Smith=[1, 1, 1]  parity_rank=2
+d=3  Smith=[1, 1, 1, 1, 1, 1]  parity_rank=3
+d=4  Smith=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]  parity_rank=4
