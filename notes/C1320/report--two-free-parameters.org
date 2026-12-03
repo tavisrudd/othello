@@ -1,0 +1,55 @@
+#+title: A two-parameter association family with uniform content control
+#+date: 2026-12-03
+
+* A family that detects both missing cubic directions
+:PROPERTIES:
+:ID: org:01a23e4f-a7c8-712f-8666-f8e14fb07701
+:ADDED: [2026-12-03 Thu 16:48]
+:END:
+
+At the ternary ten-slot input with depths eight on slopes zero through five and three on slopes six through nine, proper products have residual rank 39. The ordinary quartic Veronese brings it to 40. In the cubic-pin construction, set the first two free parameters to zero. The two choices \((s_6,s_7,s_8,s_9)=(0,0,-1,-1),(0,0,-1,0)\) then raise the rank successively to 41 and 42. The [[file:ternary-cubic-witness.gp][exact checker]] normalizes the full determinant and independently reconstructs all its words from the matching space.
+
+This restricted family has a finite separation test at bounded contact even when the ten depths vary independently, with the free slots preceding the pins in depth order. The proof below works on \(2m\) slots for every \(m\ge4\). It permits a finite search including genuine full-support classes beyond the single Veronese in the [[file:report--finite-contact-separation.org][bounded-contact theorem]].
+
+* The first possible determinant coefficient
+:PROPERTIES:
+:ID: org:01a23e4f-a7c8-712f-8666-f8e02e597107
+:ADDED: [2026-12-03 Thu 16:48]
+:END:
+
+Use affine first tests \((1,t_i)\) at distinct integral slopes, with transverse test \((0,1)\) before depth scaling. Take \(m+1\) pinned multiplicity rows \((1,t_i,\ldots,t_i^{m-2},0)\) in dimension \(m\). The remaining \(m-1\) rows have the form
+\[
+ (x_0,x_1,\ldots,x_{m-2},1),\qquad
+ x_0=s_i,\quad x_j=t_i x_{j-1}+c_j,
+ \quad c_1=c_2=1,\quad c_j=0\ (j\ge3).
+\]
+Choose one pin \(i\) and \(m-3\) free labels \(F\) for second tests. Write \(P\) for the set of pins, and \(l,r\) for the two remaining free labels. In the unscaled word tensor this coefficient, up to sign, is
+\[
+ \Delta(P\setminus\{i\})\,(t_r-t_l)\,
+ \det\bigl((x_0,\ldots,x_{m-3})_j\bigr)_{j\in\{i\}\cup F},
+\]
+where the pin row in the last minor is \((1,t_i,\ldots,t_i^{m-3})\) and \(\Delta\) is the Vandermonde product. In particular, if \(s_j=0\) throughout \(F\), the last determinant is \(\pm\Delta(F)\), independently of the two remaining free parameters.
+
+Indeed, write graph rows in two \(m\)-coordinate blocks \((a,b)\). Pass to the quotient by the space of aligned pin rows using
+\[
+  (b_0-a_1,\ldots,b_{m-3}-a_{m-2},a_{m-1},b_{m-1}).
+\]
+These are integral quotient coordinates: the complementary coordinates can be taken to be \(a_0,\ldots,a_{m-2},b_{m-2}\), giving a unimodular change of basis. The surviving \(m\) aligned pin rows have determinant \(\pm\Delta(P\setminus\{i\})\) on those complementary coordinates. The two aligned free rows project to \((-c_1,\ldots,-c_{m-2},1,t_l)\) and the corresponding vector at \(t_r\). On the transverse rows the next-to-last quotient coordinate vanishes. Eliminating the two aligned free rows gives the factor \(t_r-t_l\) and leaves precisely the displayed minor. When the indicated parameters vanish, removing the pin row and the first column leaves evaluations of monic polynomials of consecutive degrees \(0,\ldots,m-4\). Their determinant is Vandermonde.
+
+* Independent depths and the finite parameter test
+:PROPERTIES:
+:ID: org:01a23e4f-a7c6-7091-8bca-141362836656
+:ADDED: [2026-12-03 Thu 16:48]
+:END:
+
+Order by increasing depth, with the \(m-1\) free slots first. Let \(F\) be the earliest \(m-3\) free slots, with their parameters zero, and \(i\) the first pin. The aligned pin rows span dimension \(m\); the aligned free rows contribute at most two further dimensions by the displayed quotient. Every nonzero word therefore needs at least \(m-2\) transverse rows and at least one transverse pin. The word \(I=F\cup\{i\}\) simultaneously minimizes the number of second tests in every suffix. Within a pin suffix starting after \(i\) its count is zero. At the start of the pins it is one. At a suffix starting in the free slots the two lower bounds are one and \(m-2\) minus the number of preceding free labels; the chosen word attains their maximum.
+
+After dividing by \(p^{\sum_{j\in I}d_j}\), all word coefficients are thus integer polynomials in slopes and parameters times nonnegative suffix-gap powers. The coefficient at \(I\) has valuation
+\[
+ c = v_p\bigl(\Delta(P\setminus\{i\})(t_r-t_l)\Delta(F)\bigr)
+ \le \left(\binom m2+1+\binom{m-3}{2}\right)h,
+ \qquad h=\max_{i<j}v_p(t_i-t_j).
+\]
+This bounds the content of the whole column uniformly in the two integral parameters and all sorted depths. For precision \(p^a\), retaining \(a+c\) digits of slopes and parameters and clipping successive gaps at \(a+c\) suffices to recover the primitive word line to that precision, provided the neighboring input has the same bound (one may use the displayed uniform bound on both). In fact the scaled columns agree to the larger precision by the suffix argument, and removal of their common content loses at most \(c\) digits. This covers all integral values of the two parameters, including at two and three. Rational parameter representatives give geometric association classes on the finite-depth product by balancing.
+
+In particular one can adjoin the entire family to the finite residual test, using the larger of its required precision and that for the proper supports and Veronese. The search is over two scalar residue classes per ordered choice. By multilinearity the unnormalized tensor is affine in each of them. The finite test includes the possible content changes at their common zero loci. Coverage of all ten-slot functionals by these families remains open.

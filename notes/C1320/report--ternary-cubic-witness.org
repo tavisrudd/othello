@@ -72,5 +72,4 @@ PARI/GP exact arithmetic and the tracked noncrossing matching generator.
 The reconstruction checks the determinant against the independent
 matching description of the word space.
 
-The checksum manifest includes the generator, its output and the
-matching dependency. Their sizes are respectively 2,175, 213 and 7,283 bytes.
+The [[file:report--two-free-parameters.org][two-parameter construction]] gives a second completion of the rank-39 input, with uniform content control at independent depths. The checksum manifest includes the generator, its output and the matching dependency (2,863, 274 and 7,283 bytes).

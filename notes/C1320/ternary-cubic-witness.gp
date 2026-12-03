@@ -51,9 +51,24 @@ tw_check(b,g,tests) = {
   print([b,g,initial,Vec(values)])
 };
 
+tw_two_parameters() = {
+  my(d=concat(vector(6,i,8),vector(4,i,3)));
+  my(H=tw_local([1..10],d),R=Vec(matindexrank(Mod(H,3))[1]));
+  my(P=tw_proper(d,R),ranks=List(),contents=List());
+  listput(ranks,matrank(P));
+  foreach([[],[0,0,-1,-1],[0,0,-1,0]],parameters,
+    my(witness=tw_witness(d,parameters),C=witness[2],coords=vecextract(C,R));
+    if(H*vecextract(H,R,[1..42])^(-1)*coords!=C,error("failed word reconstruction"));
+    P=matconcat([P,Mod(coords,3)]);
+    listput(ranks,matrank(P));listput(contents,witness[1]));
+  if(Vec(ranks)!=[39,40,41,42],error("two-parameter completion failed"));
+  print(["last two free parameters",Vec(ranks),Vec(contents)])
+};
+
 iferr({
   tw_check(2,5,[[[-1,-1,-1,-1],[13,42,2]]]);
   tw_check(3,2,[[[0,-1,-1,-1],[13,41]],[[],[16,42,0,2]]]);
   tw_check(3,5,[[[-1,-1,-1,-1],[16,40]],[[0,-1,-1,-1],[16,41]],[[],[16,42,0,2]]]);
+  tw_two_parameters();
 },err,print(err);quit(1));
 quit;
