@@ -160,6 +160,8 @@ The [[file:report--five-type-restitution.org::#bound][five-type reduction]] boun
 
 The [[file:report--association-cuts.org::#result][C1320 separation investigation]] proves an integral one-channel gluing statement and identifies its limitation. On the depth-five octet at two and three, even all saturated spaces allowed by rank loss along original tree edges together with the Veronese miss a residue direction. The [[file:report--association-cuts.org::#boundary][nonuniform-plane obstruction]] grows at every prime along distinct fixed rays. A [[file:report--association-cuts.org::#finite][finite full-rank chart test]] gives a stopping condition for unrestricted separation on fixed slots; general generation is open.
 
+The [[file:report--shallow-octet-separation.org::#theorem][radius-two octet theorem]] proves separation for every configuration in either small-prime ball. Proper products suffice throughout the dyadic ball. Eight ternary orbits need a projected abelian fourfold. The [[file:report--shallow-octet-separation.org::#powers][five-curve calculation]] allows any three multiplicities to grow in either ball.
+
 Determine whether these generators lift through the full word filtration
 at arbitrary finite depths, starting at two and three. Track the first
 higher-word denominator that prevents a primitive leading class from
