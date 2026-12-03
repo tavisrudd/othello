@@ -129,11 +129,158 @@ The middle component of the class of the graph of \(\alpha\in\mathcal O_K\) in \
 :ADDED: [2026-12-02 Wed 17:49]
 :END:
 
-For a totally real field of degree \(g\) the corresponding invariant is the content of the polarization of \(g!\,N\). The certificate records it for a list of totally real quartic fields. In every case it equals
+For a totally real field of degree \(g\) the corresponding invariant is the content of the polarization of \(g!\,N\). The certificate records it for a list of totally real quartic fields. On that list it equals
 \[
 \prod_{\mathfrak p}\bigl(p\text{-part of }e_{\mathfrak p}!\bigr)^{f_{\mathfrak p}},
 \]
-the product over the primes of \(F\) with ramification index \(e_{\mathfrak p}\) and residue degree \(f_{\mathfrak p}\). The same formula gives the trace ideal for real quadratic fields and \(c(F)\) for cubic fields. So the expected rule in every dimension is: divisor products miss the point class at \(p\) exactly when some prime of \(F\) above \(p\) has ramification index at least \(p\).
+the product over the primes of \(F\) with ramification index \(e_{\mathfrak p}\) and residue degree \(f_{\mathfrak p}\). This product formula is *not* true in general: the [[#local-content][local analysis]] proves only that it is an upper bound, exact when every \(e_{\mathfrak p}<2p\), and exhibits local rings where the content is smaller. What is proved in every degree is the threshold: divisor products miss the point class at \(p\) exactly when some prime of \(F\) above \(p\) has ramification index at least \(p\).
+
+* Closeout: structure of the cokernel, real multiplication and the local content
+:PROPERTIES:
+:CUSTOM_ID: closeout
+:ID: org:01a239a6-1171-73d4-8e3a-b2d5cc6c8777
+:ADDED: [2026-12-02 Wed 19:05]
+:END:
+
+The [[file:closeout.gp][closeout script]] and its [[file:closeout.json][certificate]] support this section.
+
+** The codimension-two cokernel is a Hermitian module
+:PROPERTIES:
+:CUSTOM_ID: hermitian
+:ID: org:01a239a6-1171-73d4-8e3a-b2d4c5c88f71
+:ADDED: [2026-12-02 Wed 19:05]
+:END:
+
+Locally \(NS(A^n)\) is the lattice \(\operatorname{Herm}_n(\mathcal O_K)\) of Hermitian matrices, through \(H\mapsto\operatorname{Tr}_{K/\mathbf Q}(\xi_0\,x^{t}H\bar y)\): diagonal entries lie in \(\mathcal O_F\) and off-diagonal entries in \(\mathcal O_K\). The divided square \(\gamma(D)=D^2/2\) is an integral Hodge class, and \(\gamma(D+D')=\gamma(D)+\gamma(D')+DD'\). So modulo products of two divisors \(\gamma\) is additive, kills \(2\,NS\), and commutes with pullback by every endomorphism of \(A^n\); in particular it is equivariant for \(GL_n(\mathcal O_K)\) acting by \(H\mapsto g^*Hg\). The equivariance is by naturality and was not separately machine-checked.
+
+On \(A^2\), for every field of the certificate with \(2\) ramified in \(F\), the script verifies:
+
+- \(\gamma\) maps onto the cokernel \((\mathbf Z/2)^4\), so divisor products and divided squares of divisors together generate the integral Hodge classes of codimension two;
+- its kernel is exactly \(\mathfrak a\,NS(A^2)+2NS(A^2)\) for an ideal \(\mathfrak a\subset\mathcal O_F\) of index two, computed from the single-factor block;
+- \(\mathfrak a^2+2\mathcal O_F\) has index four, so \(\mathfrak a\) is the ramified prime above two in both ramification types.
+
+Since the only non-unit profiles are \((4)\) and \((2,2)\), this gives, on those fields and for every \(n\),
+\[
+\operatorname{coker}\cong\operatorname{Herm}_n(\mathcal O_K)\otimes_{\mathcal O_F}\mathcal O_F/\mathfrak a ,
+\]
+of order \(2^{n+2\binom n2}=2^{n^2}\): one factor for each diagonal entry and \(\mathcal O_K/\mathfrak a\mathcal O_K\) for each off-diagonal entry. In the partially ramified case \(\mathfrak a\) differs from the span of the \(m(a,b)\), which is the other prime above two.
+
+In codimension three the dependence on the CM extension is through the relative trace, not the norm. The relative norms span \(\mathcal O_F\) on every field, so the norm image does not discriminate. Let \(t\) be the length of \(\mathcal O_F/\operatorname{Tr}_{K/F}\mathcal O_K\) at \(\mathfrak a\). On every field with \(2\) ramified in \(F\), including four further CM extensions run only for this purpose, the number of factors two is \(3+\min(t,2)\) in profile \((4,2)\) and \(6+3\min(t,2)\) in profile \((2,2,2)\). The observed values of \(t\) run from zero to three. When \(2\) is unramified in \(F\) there is no defect even if \(K/F\) is wild.
+
+** What needs complex multiplication and what needs only real multiplication
+:PROPERTIES:
+:CUSTOM_ID: real-multiplication
+:ID: org:01a239a6-1171-73d4-8e3a-b2d3299c90fa
+:ADDED: [2026-12-02 Wed 19:05]
+:END:
+
+The derivation on a single \(A\) never uses the imaginary part of \(K\). It uses: \(H^1\) is locally free of rank two over \(\mathcal O_F\); the invariant alternating forms are \(\operatorname{Tr}_{F/\mathbf Q}(a\delta\det)\) with \(\delta\) a local generator of the inverse different, unimodular for \(a=1\); the Pfaffian is the norm; and the Hodge classes of \(A\) are the zero-weight classes, which are the same for the norm-one torus and for \(\operatorname{Res}_{F/\mathbf Q}SL_2\).
+
+*Statement.* Let \(F\) be totally real of degree \(g\) and \(A\) a complex abelian \(g\)-fold with an action of \(\mathcal O_F\) whose Hodge classes are the invariants of \(\operatorname{Res}_{F/\mathbf Q}SL_2\). This holds when the Hodge group is that group (generic real multiplication) and when it is the norm-one torus of a CM extension. Then the divisor classes are locally \(D_a\), \(a\in\mathcal O_F\), the product \(D_{a_1}\cdots D_{a_g}\) is the permanent form times the point, and products of \(g\) divisors span \(c(F)\mathbf Z[\mathrm{pt}]\) with \(c(F)\) its content. Here the content measures the failure of the divisor-generated subring to be saturated in the integral Hodge ring. For \(g=3\) the index in \(H^4\) is as in part 2. The script confirms both indices with the derivations of \(\mathfrak{sl}_2\) over the real cubic field in place of the imaginary multiplications.
+
+*Powers.* With real multiplication only, the mixed divisor lattice on a pair of factors has rank three, and the computed cokernel in codimension two has one factor two in each of \((4)\) and \((2,2)\): it is \(\operatorname{Sym}_n(\mathcal O_F)\otimes\mathcal O_F/\mathfrak a\), of order \(2^{n(n+1)/2}\). The statements that need complex multiplication are those involving mixed classes from \(\mathcal O_K\setminus\mathcal O_F\): the second factor two in \((2,2)\) and hence the exponent \(n^2\), the dependence on the relative trace in codimension three, and the graph classes of non-real endomorphisms. In codimension three the real-multiplication cokernels on \(A^2\) are in the certificate; the prime three again enters only in \((6)\) and \((3,3)\).
+
+** The local content
+:PROPERTIES:
+:CUSTOM_ID: local-content
+:ID: org:01a239a6-1171-73d4-8e3a-b2d29936f31c
+:ADDED: [2026-12-02 Wed 19:05]
+:END:
+
+Let \(R\) be a totally ramified extension of degree \(e\) of an unramified base \(W\) with residue map \(\tau\), and let \(T\) be the permanent form of \(R\) over \(W\).
+
+*Proved.* The conjugates of an element are congruent to its residue modulo the prime of the normal closure, so as polynomials in the coordinates \(N(a)\equiv\tau(a)^e\) modulo \(p\). Polarization is linear in the coefficients, hence
+\[
+T(a_1,\dots,a_e)\equiv e!\,\tau(a_1)\cdots\tau(a_e)\pmod p .
+\]
+Together with \(T(1,\dots,1)=e!\) this gives: \(p\) divides the content exactly when \(e\ge p\); the content divides \(e!\); and it is exactly \(p\) when \(p\le e<2p\). On a product of rings the permanent of a block-diagonal matrix is the product of the block permanents and tuples with the wrong block sizes give zero, so the content is multiplicative. After an unramified base change, a prime with invariants \((e,f)\) contributes \(f\) copies of a totally ramified ring of degree \(e\). Therefore
+\[
+p\mid c(F)\iff e_{\mathfrak p}\ge p\text{ for some }\mathfrak p\mid p,\qquad
+\sum_{\mathfrak p\mid p,\ e_{\mathfrak p}\ge p}f_{\mathfrak p}\ \le\ v_p(c(F))\ \le\ \sum_{\mathfrak p\mid p}f_{\mathfrak p}\,v_p(e_{\mathfrak p}!),
+\]
+with equality throughout when every \(e_{\mathfrak p}<2p\). This covers all quadratic and cubic fields.
+
+*Refuted.* The exact formula \(v_p=f\,v_p(e!)\) fails once \(e\ge2p\). On the power basis of a uniformizer, \(T(\pi^{k_1},\dots,\pi^{k_e})=\prod_k m_k!\cdot m_\lambda(\pi_1,\dots,\pi_e)\), where \(m_k\) is the multiplicity of the exponent \(k\) and \(m_\lambda\) the monomial symmetric function at the conjugates. For \(x^5+2\) at \(p=2\), a tame case, the exponents \((2,1,1,1,0)\) give \(3!\cdot(-5e_5)=\pm60\), of valuation two against \(v_2(5!)=3\). The certificate lists Eisenstein models:
+
+| Model | \(p\) | \(v_p\) of content | \(v_p(e!)\) |
+|-------+-------+--------------------+-------------|
+| \(x^4-4x^2+2\), \(x^4+2x^2+2\) | 2 | 3 | 3 |
+| \(x^4+2x+2\), \(x^4+2x^3+2\), \(x^4+2x^3+2x^2+2\) | 2 | 2 | 3 |
+| \(x^5+2\) | 2 | 2 | 3 |
+| \(x^6+2\), \(x^6+2x^5+2\) | 2 | 4 | 4 |
+| \(x^6+2x^3+2\), \(x^6+2x^4+2x+2\) | 2 | 3 | 4 |
+| \(x^6+3\), \(x^6+3x^5+3\), \(x^6+3x^3+3\) | 3 | 2 | 2 |
+| \(x^5+5\), \(x^5+5x^4+5\) | 5 | 1 | 1 |
+
+*Open.* The exact valuation for \(e\ge2p\). For \(e=4\), \(p=2\) the listed models are consistent with valuation \(1+v_2(\text{trace ideal})\), from \(T(1,1,1,a)=3!\operatorname{Tr}(a)\), but this is not a general rule: both values occur at \(e=6\) with the same trace ideal.
+
+** The conjecture in every dimension
+:PROPERTIES:
+:CUSTOM_ID: all-g
+:ID: org:01a239a6-1171-73d4-8e3a-b2d196c3c78b
+:ADDED: [2026-12-02 Wed 19:05]
+:END:
+
+*Conjecture.* Let \(A\) be a simple complex abelian \(g\)-fold with an action of the ring of integers of a CM field of degree \(2g\) and nondegenerate CM type. Then on every \(A^n\) divisor products generate the integral Hodge classes after inverting the primes \(p\le g\). More precisely, a prime \(p\) contributes to some cokernel exactly when a prime of the real subfield above \(p\) has ramification index at least \(p\).
+
+Nondegeneracy is needed for divisors to generate rationally. Since ramification indices are at most \(g\), the precise form implies the first.
+
+Evidence. In top degree on \(A\) it is the proved threshold above. For \(g=2\) it is the surface theorem in codimensions two and three. For \(g=3\) every computed block on every field has a \(\{2,3\}\)-group as cokernel, vanishing at \(p\) unless the ramification condition holds; the fields include the odd ramified primes \(5,7,37,71,107\) of the real cubic fields, partially ramified three, and wild relative ramification over an unramified two. At primes unramified in the real field the quadratic-slot argument applies in every degree.
+
+What would refute it: a non-unit Smith factor at a prime \(p>g\) ramified in the real field, or at a prime \(p\le g\) with all ramification indices below \(p\) (for example \(p=3\) partially ramified in a cubic field in an uncomputed profile, or \(p=3\) with index two in a quartic field). The uncomputed places where this could occur are the profiles \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\) for \(g=3\), every power for \(g\ge4\), and middle degrees on \(A\) itself for \(g\ge4\), where the exterior passage divides by \(k!\) for slot degrees up to \(g\).
+
+** A fourfold with real multiplication: the missing classes are divided powers
+:PROPERTIES:
+:CUSTOM_ID: rm-fourfold
+:ID: org:01a239ab-bef2-7741-a381-dd5a890be540
+:ADDED: [2026-12-02 Wed 19:11]
+:END:
+
+The [[file:rm-fourfold.gp][fourfold script]] takes \(H^1=\mathcal O_F\oplus\mathcal O_F\) for a totally real quartic field \(F\), with Hodge group \(\operatorname{Res}_{F/\mathbf Q}SL_2\), and computes the integral Hodge lattices in \(H^4,H^6,H^8\) as saturated kernels of the derivations of \(\mathfrak{sl}_2(\mathcal O_F)\); their ranks are \(6,4,1\), and divisors generate rationally. The [[file:rm-fourfold.json][certificate]] gives the index of the span of divisor products, and the index after adjoining the pure divided powers \(D^k/k!\), \(D\in NS(A)\).
+
+| \(F\) (disc) | above 2: \((e,f)\) | above 3: \((e,f)\) | index in \(H^4\) | index in \(H^6\) | index in \(H^8\) | with \(D^k/k!\) |
+|--------------+--------------------+--------------------+------------------+------------------+------------------+-----------------|
+| 725 | (1,4) | (1,4) | 1 | 1 | 1 | 1 |
+| 1125 | (1,4) | (2,2) | 1 | 1 | 1 | 1 |
+| 2048 | (4,1) | (1,4) | 4 | 16 | 8 | 1 |
+| 2000 | (2,2) | (1,4) | 4 | 16 | 4 | 1 |
+| 217593 | (1,1),(1,3) | (4,1) | 1 | 3 | 3 | 1 |
+| 4752 | (2,2) | (4,1) | 4 | 48 | 12 | 1 |
+
+The index in \(H^8\) equals the permanent content computed independently in the main certificate. The threshold \(e\ge p\) governs all three degrees; ramification index two at three is harmless. In every case the divisor products together with the classes \(D^k/k!\) generate all integral Hodge classes. So the missing curve classes are exactly the classes \(D^3/3!\), which for an ample \(D\) are the minimal-type classes of the polarization \(D\), and the missing surface classes are the \(D^2/2\).
+
+Two consequences, and the sharp question.
+
+1. If no prime of \(F\) above two or three has \(e\ge p\) (first two rows), every abelian fourfold with real multiplication by \(\mathcal O_F\) and this Hodge group satisfies the integral Hodge conjecture in every degree, by divisor products alone. In particular when it is principally polarized its minimal class \(\theta^3/3!\) is an integral combination of products of three divisors, hence algebraic, whether or not it is a Jacobian. This does not contradict Matsusaka's criterion, which needs an effective curve in the class.
+2. On the locus where \(A\) is a Jacobian with its theta polarization, all integral Hodge curve classes are algebraic by the Fourier argument [[#zeta7][used below]]. The Schottky form restricts to a Hilbert modular form on the four-dimensional Hilbert modular variety of \(F\), so we expect this locus to be a divisor there (our inference, not checked against a source).
+3. *Question.* Let \(F\) be a totally real quartic field with a prime above two of ramification index at least two, for instance \(\mathbf Q(\zeta_{16})^+\). For the very general principally polarized abelian fourfold with real multiplication by \(\mathcal O_F\), are the classes \(D^3/3!\), in particular \(\theta^3/3!\), algebraic? A negative answer gives explicit non-algebraic integral Hodge classes of order two modulo divisor products on a four-dimensional family; a positive answer needs a geometric construction outside the Jacobian divisor.
+
+Memory-based context, not checked for this note: Engel, de Gaay Fortman and Schreieder (arXiv:2507.15704, cached; only keyword-searched here) are recalled to prove that the minimal curve class is not algebraic on a very general principally polarized abelian variety of dimension at least four; whether their degeneration argument specializes to a Hilbert modular family is the content of the question. It is also recalled that every principally polarized fourfold is a Prym, on which twice the minimal class is algebraic. If so, at a totally ramified three with two unramified (fifth row) the class \(\theta^3/3!\) is algebraic: it is \(3\) times itself, which lies in the span of products because the quotient has order three, minus the algebraic class \(2\theta^3/3!\). The open case is then the prime two only.
+
+** Literature check
+:PROPERTIES:
+:CUSTOM_ID: literature
+:ID: org:01a239a6-1171-73d4-8e3a-b2d010762603
+:ADDED: [2026-12-02 Wed 19:05]
+:END:
+
+This is a quick check under the [[file:../literature-audit-conventions.md][literature-audit conventions]], run by a delegated search; no manuscript claim rests on it yet. No source was read end to end at full text; five were read in part from cached arXiv PDFs.
+
+(a) /The quadratic intersection form: known./
+- Bauer and Bornträger, "Nef cone volumes and discriminants of abelian surfaces", arXiv:1608.07054v1. Read depth: =partial= (the real-multiplication case and the quaternion case), cache key =arXiv:1608.07054=, SHA-256 =007ca256200be979b72d6ff304bdae5c3315cdc28dd31dcea82e3daa608e8ec0=. It gives the intersection matrices of \(NS\) for an order \(\mathbf Z+f\omega\mathbf Z\); for \(f=1\) they are \(\operatorname{Tr}(a\sigma(b))\) in a basis. It derives them from Birkenhake and Lange, /Complex Abelian Varieties/, Proposition 5.2.3 (=secondary only=, through this paper).
+- Sreekantan, "Relations among Heegner cycles on families of abelian surfaces", arXiv:math/0005158v1. =partial= (the Humbert-invariant passage and one remark), SHA-256 =01cfbbbd7470e9add071460e2d65595aa9fb70879ff2d72d08860250e57a8642=. States that \(NS\) of an abelian surface is an even lattice.
+- Bainbridge, "Euler characteristics of Teichmüller curves in genus two", arXiv:math/0611409v1. =partial= (keyword search only), SHA-256 =37e3e024a2ed7a9124315cd8c7cc484a0513a156a1904781514948cb9b3c7841=. No intersection statement on \(NS\) found.
+- Kani's refined Humbert invariant preprints: =abstract/metadata only= (search snippets).
+- Our inference: the dichotomy "products of two divisors span \(2\mathbf Z[\mathrm{pt}]\) exactly when the discriminant is even" is a one-line corollary of those matrices. It was not found stated. The correct wording is that the bilinear form is divisible by two; \(NS\) of every abelian surface is already an even lattice.
+
+(b) /The content of the permanent form: no predecessor located at this depth./
+- Grieve, "Reduced norms and the Riemann-Roch theorem for abelian varieties", arXiv:1603.06425v2. =partial= (the main theorem, and the sections on symmetric endomorphisms and the totally real case), SHA-256 =29e4b19bee5a63bbb531d696adc4e4c211132eba97b19ecde1d72a1404fe8b0a=. It has \(D^g/g!\) equal to the norm for real multiplication, attributed there to Mumford's /Abelian Varieties/ §21 (=secondary only=). No mixed intersection numbers, permanent or content.
+- Prasad, Rajkumar and Reddy, "A Survey on Fixed Divisors", arXiv:1709.08026v7. =partial= (opening of the section on forms and the passage on common index divisors), SHA-256 =24efab1337505c810721c7b9aefb2292e8305dc2075b6039588f5b833f030b59=. Nearest analogue: the common index divisor, a fixed divisor of the index form governed by splitting type. Nothing on norm forms or their polarizations. Bhargava's factorial papers, Gunji and McQuillan, Vajaitu and Chabert were not opened (=secondary only= through this survey).
+- Rajkumar, Reddy and Semwal, arXiv:1803.05780: =abstract/metadata only=.
+- Beckmann and de Gaay Fortman, arXiv:2202.05230; "Matroids and the integral Hodge conjecture for abelian varieties", arXiv:2507.15704; "A Lefschetz decomposition over Z, and applications", arXiv:2507.00844v1: =partial= (keyword search only; no occurrence of real multiplication or totally real fields).
+- Our inference: the mixed product formula is the polarization of the known norm formula; no consulted source states it or studies its greatest common divisor.
+
+Queries were run on a web search engine, the zbMATH Open API and the arXiv API with phrases combining "fixed divisor", "norm form", "permanent", "conjugates", "real multiplication", "intersection numbers", "Néron-Severi" and "integral Hodge"; the zbMATH and arXiv queries for (b) returned no relevant record, and one arXiv query for (a) errored. The verbatim query list is in the delegated agent's trace and is not reproduced here. Coverage gaps: MathSciNet NOT COVERED; OpenAlex and Google Scholar not queried; van der Geer's /Hilbert Modular Surfaces/, Hirzebruch and van der Geer, McMullen, Birkenhake and Lange, Mumford, Bhargava's originals and the Pólya-field literature were not accessed, which licenses nothing about them; forward citations were not checked. Any "to our knowledge" sentence needs a full audit first.
 
 * What a proof would need
 :PROPERTIES:
@@ -145,8 +292,8 @@ the product over the primes of \(F\) with ramification index \(e_{\mathfrak p}\)
 1. Parts 1 and 2 are complete up to routine verification of the Pfaffian normalization and of the duality identification of the Hodge lattice in \(H^4\) with \(\mathcal O_F\). Both are confirmed by the two built-in comparisons on every row.
 2. At primes unramified in \(F\) the splitting into three quadratic slots and the quadratic-slot lemma of the [[file:../C1311/report--quartic-cm-surfaces.org::#local][surface report]] give divisor generation in all degrees on all powers. This step was not re-derived here.
 3. At odd primes ramified in \(F\) the table shows no defect except the 3-part at totally ramified three. A proof needs the analogue of the surface report's residue-algebra matching bases for \(k[u]/u^4\times k[u]/u^2\) and \(k[u]/u^6\), and the exterior passage now needs division by two and by three; the latter is exactly what fails at wild three.
-4. The formula \((\mathbf Z/2)^{n^2}\) in codimension two needs a description of the missing classes in the \((2,2)\) block at a ramified two.
-5. In degree \(g\), multiplicativity over the local factors is immediate; the remaining step is that the content for a totally ramified local ring of degree \(e\) is exactly the \(p\)-part of \(e!\).
+4. The cokernel in codimension two is identified with \(\operatorname{Herm}_n(\mathcal O_K)\otimes\mathcal O_F/\mathfrak a\) by [[#hermitian][divided squares]] on the computed fields. A proof needs the same local computation for the two ramified local types at two, and the formula \(\min(t,2)\) in codimension three needs an explanation.
+5. In degree \(g\) the threshold is [[#local-content][proved]]. The exact valuation of the content for ramification index at least \(2p\) is open, and is not the \(p\)-part of \(e!\) in general.
 
 * Evidence and replay
 :PROPERTIES:
@@ -162,12 +309,13 @@ Replay from the Othello root with PARI/GP 2.17.3 (=nix shell nixpkgs#pari=). The
 #+begin_src sh
 set -euo pipefail
 base=notes/C1313/trace-ideal
+C1313_LIBRARY=1 gp -fq -s 4G notes/C1313/closeout.gp </dev/null | cmp - notes/C1313/closeout.json
 gp -fq -s 4G "$base.gp" </dev/null | cmp - "$base.json"
 C1313_FOUR_FACTOR=1 gp -fq -s 8G "$base.gp" </dev/null | cmp - "$base-four-factor.json"
 sha256sum -c "$base.sha256"
 #+end_src
 
-Setting =C1313_ONLY= to a field label restricts a run to that field. The computation is exact integer arithmetic except for two floating steps: complex conjugation is recognized among the automorphisms numerically, and the quartic contents round floating permanents at sixty digits with a guard of \(10^{-20}\). The polynomials of the composite fields come from =polcompositum= and are recorded in the certificate.
+The closeout run takes about two minutes; it loads the generator as a library, and its certificate is covered by the same manifest. Its local contents use floating permanents of the complex roots at one hundred digits with a guard of \(10^{-30}\). Setting =C1313_ONLY= to a field label restricts a run to that field. The computation is exact integer arithmetic except for two floating steps: complex conjugation is recognized among the automorphisms numerically, and the quartic contents round floating permanents at sixty digits with a guard of \(10^{-20}\). The polynomials of the composite fields come from =polcompositum= and are recorded in the certificate.
 
 What the certificates do not prove: anything about fields outside the table; the profiles \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\) in codimension three; and the identification of the Hodge group, the Pfaffian formula and the graph-class formula, which are the mathematical inputs. For \((2,1,1,1,1)\) a dense run was attempted and the host killed the process (exit status 137) after about three quarters of a minute with a 24 GB PARI stack; a sparse or modular rank computation would be needed. Native Ergodis was not on the path of this session and Sage was not used.
 
@@ -184,8 +332,10 @@ What the certificates do not prove: anything about fields outside the table; the
 | Why does three appear? | \(D^3\) is always divisible by six, and at a totally ramified prime all three embeddings coincide residually, so no mixed product removes the factor. Settled on \(A\). |
 | Is the 3-defect an obstruction to algebraicity? | No on \(A\) and \(A^2\): the point and graphs of endomorphisms fill it on every computed row. Open on more factors only because no 3-part was seen there. |
 | Does a polarization hypothesis matter? | No. The indices are local and a unimodular invariant form exists locally. This also applies to the surface theorem's sharpness clause. Settled. |
-| Why \((\mathbf Z/2)^{n^2}\) in codimension two? | Unexplained. One factor per copy of \(A\) is the divided square; the two factors per pair of copies in block \((2,2)\) need a description. Gate: proof-gap item 4. |
-| Why does the 2-rank in \((4,2)\) and \((2,2,2)\) depend on \(K/F\)? | Unexplained. It grows only on the rows \(F(i)\) with \(K/F\) wild above two. Gate: a local computation separating the relative ramification types. |
+| Why \((\mathbf Z/2)^{n^2}\) in codimension two? | Settled on the computed fields: the cokernel is \(\operatorname{Herm}_n(\mathcal O_K)\otimes\mathcal O_F/\mathfrak a\) through divided squares, \(\mathfrak a\) the ramified prime above two. With real multiplication only it is \(\operatorname{Sym}_n(\mathcal O_F)\otimes\mathcal O_F/\mathfrak a\). Gate for a proof: item 4. |
+| Why does the 2-rank in \((4,2)\) and \((2,2,2)\) depend on \(K/F\)? | Partly settled: the excess is \(\min(t,2)\) and \(3\min(t,2)\), with \(t\) the length of the relative trace quotient at \(\mathfrak a\); the norm image plays no role. The cap at two and the factor three are unexplained. |
 | Why does one factor two survive the graphs in \((3,3)\) exactly when two is totally ramified in \(F\)? | Unexplained; observed on every row of each kind. |
-| Is the degree-\(g\) rule \(e_{\mathfrak p}\ge p\) correct? | Matches every quadratic, cubic and quartic field computed. Gate: proof-gap item 5. |
+| Is the degree-\(g\) rule \(e_{\mathfrak p}\ge p\) correct? | Proved for the point class. The exact product formula over \(e_{\mathfrak p}!\) is refuted for \(e\ge2p\); the exact valuation there is open. |
+| Is complex multiplication needed? | Not on \(A\): the single-variety statements hold for real multiplication with the generic Hodge group. On powers the Hermitian entries outside \(\mathcal O_F\) and the relative-trace dependence are specific to complex multiplication. Settled at the level of computation. |
+| Is any of this known? | The quadratic intersection form is classical; no predecessor was located for the permanent-form content at quick-check depth, with the coverage gaps listed. |
 | Which algebraic classes fill the 2-defect? | On a Jacobian the minimal curve class fills block \((4)\). For the other blocks, and for non-Jacobians, open; this is where a counterexample to the integral Hodge conjecture could still sit. |

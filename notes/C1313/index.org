@@ -92,3 +92,9 @@ profiles; if a profile is too large for an exact Smith form, record the
 exact obstacle instead of a verdict. Do not close the card.
 
 Report: [[file:report--trace-ideal-threshold.org][trace-ideal threshold report]].
+
+Closeout pass (coordinator follow-up): the Hermitian description of the
+codimension-two cokernel, the real-multiplication restatement, the proved
+local threshold with the refuted exact product formula, the literature
+quick check and the conjecture in every dimension are in the report's
+closeout section, backed by =closeout.gp= and =closeout.json=.

@@ -187,12 +187,15 @@ adjugateIndex(pol) = {
       listput(cols, 2*ab-tr(a)*b-tr(b)*a+(tr(a)*tr(b)-tr(ab))*nfalgtobasis(F,1))));
   abs(matdet(mathnf(matconcat(Vec(cols)))))
 };
-only=getenv("C1313_ONLY");
-print1("{\"schema\":1,\"fields\":[");
-first=1;
-foreach(fields,f, if(!only || only==f[1], print1(if(first,"",",\n")); first=0; runField(f[1],f[2])));
-if(getenv("C1313_FOUR_FACTOR")=="1", print("]}"); quit);
-print1("],\n\"adjugate_span_index\":",vector(#fields,i,adjugateIndex(fields[i][2])));
-print1(",\n\"quartic_permanent_content\":[");
-for(i=1,#quartics, print1(if(i>1,",",""),permanentContent(quartics[i])));
-print("]}");
+\\ With C1313_LIBRARY=1 the file only defines its functions (used by closeout.gp).
+main() = {
+  my(only=getenv("C1313_ONLY"), first=1);
+  print1("{\"schema\":1,\"fields\":[");
+  foreach(fields,f, if(!only || only==f[1], print1(if(first,"",",\n")); first=0; runField(f[1],f[2])));
+  if(getenv("C1313_FOUR_FACTOR")=="1", print("]}"); quit);
+  print1("],\n\"adjugate_span_index\":",vector(#fields,i,adjugateIndex(fields[i][2])));
+  print1(",\n\"quartic_permanent_content\":[");
+  for(i=1,#quartics, print1(if(i>1,",",""),permanentContent(quartics[i])));
+  print("]}")
+};
+if(getenv("C1313_LIBRARY")!="1", main());
