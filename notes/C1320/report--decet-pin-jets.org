@@ -1,0 +1,235 @@
+#+title: Six-pin jet filtration and six independent depths in the ten-slot block
+#+date: 2026-12-03
+
+* Five tests determine all forty-two rational directions
+:PROPERTIES:
+:ID: org:01a23df9-5573-76a5-8349-e906d03cba51
+:ADDED: [2026-12-03 Thu 15:14]
+:END:
+
+Fix six distinct rational lines in six slots of the ten-slot invariant
+space. Choose a nonzero vector on each and any transverse vector.
+Testing a subset means substituting transverse vectors at exactly
+those pins and aligned vectors at the others, leaving all four free
+inputs formal. The empty test is value. Singletons are first jets,
+and a two-element subset is a mixed second jet. Choose any three
+distinct pin labels \(i,j,k\). The successive rational kernel ranks are
+\[
+ 42\xrightarrow{\varnothing}26\xrightarrow{i}15\xrightarrow{j}7
+ \xrightarrow{k}2\xrightarrow{ij}0 .
+\]
+Thus every invariant in the deepest layer is already an integral
+proper product combination on the actual test lattices. The conclusion
+about the integral lattice uses primitivity below; the displayed ranks
+alone assert a characteristic-zero statement. No projective genericity
+beyond six distinct lines is needed.
+
+* Quadratic and scalar covariants
+:PROPERTIES:
+:ID: org:01a23df9-5573-76a5-8349-e905c1ef5ab4
+:ADDED: [2026-12-03 Thu 15:14]
+:END:
+
+Over the fraction field the four free tensor factors decompose into
+one quartic, three quadratic and two scalar summands by the
+characteristic-zero tensor product rule for \(\mathrm{SL}_2\).
+The multiplicities available on the six pin factors are respectively
+5, 9 and 5, by successive differences of weight multiplicities. Thus
+the three contributions have dimensions \(5,27,10\). We use the
+splitting only for rational ranks and rational spans.
+
+The quartic covariants evaluate injectively at value by the five
+diagonal substitutions in the [[file:report--six-pin-diagonal.org][six-pin theorem]].
+The quadratic covariants give all three values: pair two free copies
+of a common variable with two distinct pins and match the other four.
+Varying the pair gives a basis of binary quadratics, for instance the
+three products on the pairs of three distinct linear factors. The
+quadratic kernel has dimension six.
+
+If value and the \(i\)-th jet vanish, then the pinned argument \(w_i\)
+may vary arbitrarily with the other five pins fixed. In the quadratic
+covariant \(q(x;w)\) set \(w_i=x\) symbolically. The resulting cubic
+covariant on the other five slots evaluates injectively at their pins:
+pair pin five with the \(j\)-th of the first four and pair the others
+with \(x\); substitution at the first four marks diagonalizes these
+four basis cubics. Thus \(q\) is divisible by \([x,w_i]\) over the
+fraction field. The quotient is a linear covariant on five slots,
+vanishing at those pins. Its multiplicity is five and its evaluation
+has rank two by elementary matchings, so the remaining dimension is
+three. Requiring also the \(j\)-th jet gives both relatively prime
+brackets \([x,w_i][x,w_j]\). What remains is precisely a scalar
+quartet on the other four pins vanishing at value, of dimension one.
+Conversely this product kills value and both first jets. A third
+distinct jet requires a third bracket in a quadratic and gives zero.
+The six-, three-, one-, and zero-dimensional kernels each occur three
+times in the ten-slot calculation.
+
+For scalar sextets choose a matching product \(M\), nonzero at the
+six distinct points. Dividing every sextet invariant by \(M\) gives
+regular functions of the six ordered points near the tuple, invariant
+under projective coordinate change. After fixing three points only
+three local coordinates remain. Conversely each cross ratio of
+three fixed marks and one of the other marks is a quotient of two
+six-slot matchings: multiply both products of two brackets by the
+bracket on the unused pair. Their nonvanishing denominators mean
+the three independent cross-ratio differentials belong to the span
+of the ratio differentials. The scalar first-jet image on the value
+kernel consequently has dimension three. Any selected three point
+directions give independent tests because the three complementary
+points can be fixed as projective frame; changing transverse vectors
+rescales those derivatives on the value kernel. Thus the scalar
+kernels have dimensions four, three, two, one.
+
+A generator of the final scalar line is
+\[
+ \sigma(w)=\det(\nu_2(u_a)\otimes w_a)_{a=1}^6 ,
+\]
+where \(u_a\) are the pins. If at least five arguments are aligned,
+those rows lie in the four-dimensional cubic Veronese space. With
+exactly two transverse arguments, expansion along the four aligned
+rows gives the four-pin Vandermonde, the transverse pair bracket
+between its two marks, and their two nonzero transverse frame
+determinants, up to sign. Thus every mixed second jet on distinct
+pins detects this line. The surviving ten-slot forms after the first
+three selected jets are the free invariant quartets times \(\sigma\).
+Normalize \(\sigma\) in the actual six test lattices. Some word
+coordinate is a unit, so an integral tensor on its line with quartet
+coefficients has integral quartet factor. This proves the integral
+claim and the filtration.
+
+* What happens if the mixed jet comes first
+:PROPERTIES:
+:ID: org:01a23df9-5573-76a5-8349-e9040e2bbdc2
+:ADDED: [2026-12-03 Thu 15:14]
+:END:
+
+If the mixed \(ij\) jet is tested before the \(k\)-th singleton, the
+last two kernel ranks instead read \(7\to5\to0\). Indeed the tests
+\(\varnothing,i,j,ij\) release slots \(i,j\) completely and keep
+four pins fixed. Their evaluation kernel is precisely the product
+of their one-dimensional scalar quartet kernel with the full
+rank-five invariant sextet on the other six slots. To see this,
+decompose the four pin factors as above: the quartic multiplicity
+one and the quadratic multiplicity three have injective evaluations.
+For the latter the three covariants pairing the fourth pin successively
+with each of the first three are separated by diagonal substitutions.
+Only the scalar multiplicity two loses one dimension. Once again
+a primitive quartet factor proves that the whole integral kernel
+consists of proper products.
+
+These tests account for different ways a kernel can persist. A class
+vanishing on every first derivative may survive a mixed derivative,
+but both residual directions then have a known sextet cycle factor.
+The obstruction to integral generation must appear before that layer.
+
+* Uniform control for four fixed lattices and six independently moving pins
+:PROPERTIES:
+:ID: org:01a23df9-5573-76a5-8349-e90367e4237d
+:ADDED: [2026-12-03 Thu 15:14]
+:END:
+
+Fix the four free test lattices and the six distinct pin directions
+with fixed rational transverse frames. In pin slot \(a\) use the
+basis \(u_a,p^{d_a}z_a\), with six independent nonnegative depths.
+The free four need not minimize any cost. The group \(H/P\) has
+exponent bounded by a computable constant depending on the fixed
+frames and free lattices. The jet proof describes which products
+give the bound without transporting the free slots to a common hub.
+It also determines the slopes of the ambient integral Hodge lattice.
+
+Relabel the six depths \(a\le b\le c\le d\le e\le f\). The weights
+of the five distinguishing tests above are
+\(0,a,b,c,a+b\). If \(c\le a+b\), their rank gains are respectively
+\(16,11,8,5,2\). If \(a+b\le c\), order the last two as \(a+b,c\);
+their rank gains are \(2,5\). The tests with tied weights may be
+taken in either consistent order. All other tests of strictly
+smaller weight than a layer already annihilate that layer. For the
+last layer this uses vanishing of every first jet on the deepest
+scalar line, or vanishing whenever all of the four fixed pins in
+the preceding section are aligned. Every other mixed test has
+weight at least \(a+b\), and those outside the pair of least weights
+have weight at least \(c\).
+
+Here are proper products spanning the rational kernels with exactly
+the vanishing needed on their individual factors.
+
+- Before imposing value, ordinary matching products span the invariant space.
+- After imposing value, the kernel is spanned by the three pair-bracket
+  times octet kernels for three pairs incident at one free slot.
+  Any two are independent over the fraction field. They have total
+  rank twenty and exhaust the triple-merge kernel inside the
+  six-pin kernel: rationally their unconstrained rank is 28, and
+  their six-pin evaluations have independent rank-four images,
+  one for each pair. Triple diagonalization on all unrestricted
+  forms has kernel of rank 28 (the two remaining free degrees have
+  quartic and quadratic parts of multiplicities five and nine).
+  A member of the third pair submodule lies in this triple-merge
+  kernel exactly when its octet coefficient vanishes upon merging
+  the other two slots. It is then a product of disjoint brackets
+  times a scalar sextet vanishing at the pins, of dimension four.
+  The three submodules therefore span \(20+10-4=26\). Each octet
+  kernel factor vanishes at value and pays for the first weight \(a\).
+- After also testing the first singleton, five test slots are free
+  and five pinned. The kernel is the tensor product of the five
+  standard covariant multiplicities on the free group with the
+  three-dimensional standard evaluation kernel on the pinned group.
+  This follows from the quintet decomposition into highest weights
+  five, three and one; the first two pin multiplicities evaluate
+  injectively and the last has rank two out of five. A free standard
+  covariant is spanned by two brackets times one free vector, by
+  rational bracket invariant theory. Pair the remaining vector
+  with the pinned standard covariant. The resulting sextet factor
+  vanishes whenever the five retained pins align, even if its
+  sixth slot is the released moving slot. It pays for weight \(b\).
+- After the second singleton the dimension-seven kernel is spanned
+  by free quartets times scalar sextets killing value and the two
+  chosen jets, and by arbitrary sextets on the free four plus the
+  released pair times the scalar quartet kernel on the four retained
+  pins. The dimensions are four and five; their intersection has
+  dimension two. Indeed, in the second product a scalar free-quartet
+  component forces the two released slots to form a bracket. Each
+  of the first scalar sextets pays at least \(\min(c,a+b)\), and
+  the second product pays at least \(c\) on its quartet factor.
+- The last surviving kernel has either the deep sextet factor paying
+  for \(a+b\), or the deep quartet factor paying for \(c\), as proved
+  above.
+
+For each of the finitely many orderings and tests, choose a rational
+basis adapted to this flag from the listed products. Normalize every
+factor to be integral at depth zero. For each basis product of weight
+\(t\), divide its indicated factor by \(p^t\). It remains integral:
+all its nonzero test words carry at least this weight. The resulting
+columns are still proper products. Select independent leading test
+rows at each layer, in coordinates on the four fixed lattices.
+With the unscaled columns their square matrix has nonzero determinant
+by triangularity of the flag. Scaling all rows to the actual depths
+and dividing each column by its weight leaves this determinant
+unchanged, since the multiset of chosen row weights equals the
+multiset of column weights. Its valuation bounds the exponent of
+the saturated lattice modulo those columns, uniformly in all six
+depths. Every choice is effective by rational linear algebra.
+
+More precisely, on the same fixed rational basis, rescaling by the
+five indicated weights gives a lattice inside \(H\) of uniformly
+bounded index. Along rays of depths this determines the growth
+rates of the elementary divisors of \(H\) relative to the fixed
+depth-zero lattice, up to ordering; two fixed ambient lattices or
+a uniformly bounded index change affect the individual exponents
+by a bounded amount. In particular a common shift of the six pins
+has sixteen slopes zero, twenty-four slopes one and two slopes
+two. These count lattice growth, not indecomposable cycles.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23df9-5572-7407-8e4a-a82c7ee41a6d
+:ADDED: [2026-12-03 Thu 15:14]
+:END:
+
+Integral proper products supply the whole final jet layer at every
+prime, for any four fixed free lattices. The rational filtration
+describes why a single first derivative can supply eleven independent
+directions while the third supplies only five. At small primes a
+nonzero rational leading minor can have positive valuation. The
+uniform bound does not assert unit index or algebraicity for all
+six-depth configurations. The remaining test is saturation of the
+value and intermediate first-jet lattices.
