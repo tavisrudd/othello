@@ -1,0 +1,88 @@
+#+title: A finite test for the residual Hodge lattice at bounded contact
+#+date: 2026-12-03
+
+* What can be truncated
+:PROPERTIES:
+:ID: org:01a23e4a-5477-77f6-86c1-91059d1557e1
+:ADDED: [2026-12-03 Thu 16:43]
+:END:
+
+Fix a prime \(p\), an even number \(2m\) of elliptic slots in one non-CM isogeny class, and a reference vertex. Write the local tests as \(x_i,p^{d_i}z_i\), where \((x_i,z_i)\) is a unimodular basis, \(d_i\ge0\), and the continued rays \(x_i\) are projectively distinct. Put \(h=\max_{i<j}v_p([x_i,x_j])\). Coincident marked vertices are allowed, since the continuations beyond them may be chosen separately. Write \(H\) for the integral multilinear invariant lattice in word coordinates, \(P\) for the sum of all products of integral invariants on complementary proper even supports, and \(V\) for the primitive full Veronese determinant line.
+
+Set \(D=C_m(m^2-m+1)h\), with \(C_m\) the Catalan number. To determine the reductions of \(H,P,V\) in the ambient word module modulo \(p^r\), for \(r\ge1\), it suffices to do the following.
+
+1. Sort the depths, retaining the slot permutation. Starting at zero, truncate each successive gap to \(D+r\), including the first gap.
+2. Retain the marked bases \((x_i,z_i)\) modulo \(p^{D+r}\).
+
+In particular \(K=2D+1\) suffices for the entire Smith group \(H/(P+V)\). At fixed \(m,p,h\) this gives a finite list even when all depths and directions vary. At ten slots proper supports are algebraic by the eight-slot theorem. The quotient measures the directions needing more than those products and the one Veronese fivefold. In particular a nonzero quotient can be filled by other fivefolds, as the [[file:report--ternary-cubic-witness.org][ternary example]] illustrates. The theorem does not truncate the full Grassmannian of association classes.
+
+* Why all depth gaps can be clipped simultaneously
+:PROPERTIES:
+:ID: org:01a23e4a-5477-77f6-86c1-91043627336c
+:ADDED: [2026-12-03 Thu 16:43]
+:END:
+
+For each even support \(B\), use the inherited slot order. Choose the [[file:../C1311/report--distinct-branch-catalan-basis.org::*A unit pivot for each plane tree][Catalan selector basis]]: one even-block partition per distinct selector \(I\). The selector takes the earliest \(s-1\) slots in each block of size \(2s\). The column is the product of the block determinants formed from the homogeneous Veronese multiplicity rows of the first tests. Divide the column in scaled word coordinates by \(p^{\sum_{i\in I}d_i}\). Call the resulting word matrix \(A_B\).
+
+A word with nonzero coefficient uses at least \(s-1\) second tests per block. Even before assigning numerical slopes, every suffix contains at least as many of its second tests as of the selector's. Indeed, selecting the first \(s-1\) in a block minimizes the number in every suffix, even among choices with more than \(s-1\) elements. Write \(e_j\) for these nonnegative suffix-count differences at the globally ordered slots, and \(\delta_j\) for the corresponding gaps. Each surviving entry of \(A_B\) is an integer polynomial in the unscaled marked bases times
+\[
+                         p^{\sum_j e_j\delta_j}.
+\]
+The homogeneous determinant identity also covers the point at infinity. Clipping the gaps at \(K\) preserves every such multiplier modulo \(p^K\), since any altered term with positive corresponding \(e_j\) already vanishes to that precision. Congruent bases give congruent polynomial values. The same reasoning works on every support while clipping only the global list of gaps.
+
+Use the selected words as rows of a square minor, ordered by cardinality then by preference for earlier slots. It is triangular. Each diagonal entry, up to a unit and sign, is a product of determinants of pairs of first tests. On a block of size \(2s\) these pairs are those within the selected \(s-1\) slots and within their complement of size \(s+1\). Transverse brackets on the selected slots are units. The exponent of the depth multiplier is zero on the diagonal. Its valuation on that block is at most \((s^2-s+1)h\). Summing over blocks and then over the selector rows bounds the determinant valuation by \(D\) on every support. The selector count equals its rational Hodge rank. Consequently every integral word vector in this rational space has coordinates \(a\in p^{-D}\mathbf Z_p^{C_{|B|/2}}\) in the columns of \(A_B\).
+
+Now compare two records with the same capped data. Write their matrices as \(A,A'\). For every allowed coefficient vector,
+\[
+                        A'a-Aa\in p^r\mathbf Z_p^{2^{|B|}}.
+\]
+In particular integrality for one implies integrality for the other. Applying the denominator bound in both directions gives equal integral word images modulo \(p^r\). Taking products in complementary word slots gives equality of the reduced proper-product spaces. The single-block Veronese column has content valuation at most \(D\) by its diagonal coefficient. Its valuation agrees in the two records, and removing that common power of \(p\) preserves congruence modulo \(p^r\).
+
+Finally, every partition with at least two blocks supplies a product of integral proper invariants, and the single block lies in \(V\). Thus \(P+V\) contains all columns of \(A\), giving \(p^D H\subseteq P+V\). The lattice \(H\) is saturated in ambient word coordinates, so its reduction has kernel exactly \(p^rH\). Taking \(r=D+1\) recovers the entire quotient. At a fixed finite-depth elliptic input, rational approximations to local multiplicity rows preserve a finite-precision primitive determinant class. Equivalently, the local algebraic span is a closed submodule of a finite free module. This justifies the use of local directions in the geometric applications.
+
+* The smaller denominator from a selector minor
+:PROPERTIES:
+:ID: org:01a23e4a-5477-77f6-86c1-91032bead95f
+:ADDED: [2026-12-03 Thu 16:43]
+:END:
+
+For a particular set of rays, \(D\) can be replaced by a much smaller denominator bound. Let \(M\) be the selector minor on one support at depth zero and \(E_B\) the largest pole order of any entry of \(M^{-1}\). Order selectors by dominance of all suffix counts. An entry can be nonzero only if its row dominates its column. Matrices with that property and nonzero diagonal are closed under inversion, by triangular elimination in any linear extension. The selector inverse at the specified depths is obtained by conjugating \(M^{-1}\) by the diagonal of selector depth multipliers. Every nonzero entry is thereby multiplied by an integral power of \(p\) with nonnegative exponent. Hence \(E_B\) bounds the coefficient denominators for all depths in that order.
+
+The same bound works at neighboring markings if the bases agree modulo \(p^{E_B+1}\). Their zero-depth minors differ by a matrix divisible by that power. Multiplying the difference by \(M^{-1}\) gives entries in \(p\mathbf Z_p\), so the inverse for the neighboring minor has denominators no worse. Its support respects the same dominance order by the structural word argument. This gives uniform control of coefficients which were zero at the reference marking. It avoids requiring a chosen Hermite basis to preserve its pattern of zeros.
+
+* A neighborhood of the two-level tenfold
+:PROPERTIES:
+:ID: org:01a23e4a-5477-77f6-86c1-9102f0b848dd
+:ADDED: [2026-12-03 Thu 16:43]
+:END:
+
+For the ten consecutive rays with two independent levels, allow the ten first tests \((1,t_i)\) to move *independently*. The following congruences suffice, prime by prime, for full local generation for every pair of depths, in either order.
+
+| Prime | Sufficient precision with \(t_i\equiv i\pmod {p^k}\) | Largest proper-support inverse denominator exponent, six deeper | Four deeper |
+|-------+-------+-------+-------|
+| 2 | 13 | 12 | 10 |
+| 3 | 7  | 6  | 5  |
+| 5 | 3  | 2  | 2  |
+| 7 | 3  | 2  | 1  |
+
+The [[file:selector-precision.gp][selector checker]] computes these denominator exponents across all even proper supports, explicitly checking the suffix inequalities on every nonzero inverse entry. Order the four shallow slots before the six deep ones, or the six shallow before the four deep ones, in each case preserving label order inside each group. For the full Veronese column the leading four selected slots and their complement give Vandermonde products on consecutive lists of lengths four and six. Their combined valuations are respectively \(10,4,1,0\) at the listed primes. Thus the precision column suffices to preserve all proper-product reductions and the primitive full Veronese reduction, uniformly in the depths. For primes at least eleven, distinct residues among the ten directions suffice by the contact-exchange theorem.
+
+The [[file:report--two-level-decet.org][two-level theorem]] and [[file:two-level-boundary-report.org][boundary checks]] used only these classes except on the ternary six-deeper interior. There the two additional cubic-pin determinants extend polynomially with the slopes by the displayed recurrence in the [[file:report--ternary-cubic-witness.org][cubic-pin certificate]]. The graph rank of the first test rows forces at least three second tests, and the first six pin test rows have rank at most five, forcing at least one second pin. Both statements hold identically as the slopes move. After dividing each determinant by \(3^{3b+g}\), every surviving word still has a nonnegative depth multiplier. In both planes the word with second tests at labels \(1,6,7\) has exactly those weights and unweighted valuation two (at \((b,g)=(3,5)\) its primitive value is nonzero modulo three and the content valuation is 16). Hence the content of the scaled column is at most two at every depth. Agreement of slopes modulo \(3^7\) preserves both primitive reductions. At the two isolated dyadic points the original lattices themselves are unchanged by the stated congruence, since every depth is at most two. For the odd-prime boundary with smaller depth zero, the four-equal-vertex theorem also applies directly. Forty-two independent reductions of integral classes span the full local lattice, since its rational rank is 42 and it is saturated. This proves the neighborhood assertion without assuming that a special zero of a pivot determinant persists generically.
+
+In particular, the independently perturbed local inputs can be assembled into global tenfolds with the integral Hodge conjecture in every degree whenever the corresponding conditions hold at the primes dividing the levels; at other primes the lattice is unmodified. This leaves open arbitrary depth patterns and configurations outside the certified residue regions. The precisions in the table are sufficient bounds.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a23e4a-5477-77f6-86c1-9101f6ca1d02
+:ADDED: [2026-12-03 Thu 16:43]
+:END:
+
+From the Othello root with PARI/GP 2.17.3, run
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/selector-precision.gp > /tmp/selector-precision.out
+cmp /tmp/selector-precision.out notes/C1320/selector-precision.out
+sha256sum -c notes/C1320/selector-precision.sha256
+#+end_src
+
+The checker uses the affine transverse vector \((0,1)\) for the numerical table. The homogeneous determinant proof supplies the general truncation statement.
