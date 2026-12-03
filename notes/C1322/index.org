@@ -107,5 +107,30 @@ Phases.
 Stop: release deliverables done, mirror committed locally, author asked for
 push and DOI.
 
+Phase 1 results (2026-12-03).
+- K1 (=K1/report--k1-independence-row.org=, =3fbc9a43b=): B at 97 = 0; A at
+  23 = 0 reconfirmed with a new enumerator and the chord evaluator; new row at
+  653 is (5,2). Minors mod 7: 4, 2, 6. Rank two fails only if both zeros are
+  wrong together. Optional fourth row at 1087 (about 2.8 times the 653 cost).
+- K2 (=K2/report--k2-cycles-against-descent.org=, =b467bd904=, =a9baea8aa=):
+  consistent. Change of basis fitted at 23 and 97 predicted the 653 row (5,2)
+  before K1 measured it; K1 measured (5,2). Two independent checks, chance
+  1/49 for a random plane. Moments of the kernel also vanish at 67033 and
+  88607.
+- K3 (=K3/report--k3-octic-hecke-value.org=, =0fe935175=): independent PARI
+  ray-class evaluation |L_K(1,psi)|^2 = 0.85933152317(2), inside the
+  enclosure, selects R = 1. Non-rigorous error estimate. Labelling of the
+  zeta_6^2 value on the primes above 11 differs from C1308 with the same
+  L-function; fix one convention in the draft.
+- K4 (=K4/report--k4-direct-intersection.org=, =ef75a607b=): partial. The
+  scale-4 calibration is confirmed by direct point counts (7 of 9 test pairs,
+  including the degree-16 disjoint-edge pair). The functional value itself
+  was not obtained directly: ten special lines on every i-graph need local
+  multiplicities. The arithmetic side of the cup-product translation is
+  covered indirectly by K2, since a convention error there would break the
+  653 prediction. Completing K4 is a v2 item.
+
+Gate: no control failed; K4 is recorded as partial. Drafting may proceed.
+
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
