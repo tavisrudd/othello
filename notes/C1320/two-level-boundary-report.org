@@ -1,0 +1,56 @@
+#+title: Two-level boundary chart weights
+#+date: 2026-12-03
+
+* Results and scope
+
+For the fixed slopes 0 through 9, the selected common-depth chart at
+(b,g)=(6,0) has rank 42 at each of 2, 3, 5 and 7. Its determinant's
+weight in b is zero, every nonzero coefficient in a selected proper
+factor has nonnegative b slope, and the sole selected full association
+is the quartic with pivot weight (4,4). The exact affine inequalities
+hold for every b>=6 at g=0. The progression theorem covers smaller
+common depths individually.
+
+For the binary two-level charts, the selected proper factors all have
+nonnegative g slopes. With either the first six or the last four slopes
+deepened, neither b=0 nor b=1 strip selects a full association, while
+the b>=2 chart selects just the quartic, at pivot weight (4,0). The
+charts cover the respective regions stated in the two binary chart
+reports; in the six-deeper case the points (0,1) and (0,2) are separate
+finite cases. The general four-equal theorem covers b=0 at odd primes.
+
+These are exact claims at the stated slopes. The coefficient scans
+omit entries that are zero at those slopes. They do not prove that such
+entries stay zero under perturbation, so they do not by themselves
+establish a uniform neighborhood theorem. Such a theorem additionally
+needs structural zero or independent uniform control for the missing
+entries. The quartic's lower weight bound is structural, but that alone
+does not settle the proper factors.
+
+* Certificate
+
+The program follows the construction in [[file:binary-decet-chart-report.org][the binary chart report]],
+now records the selected association pivot weights and the least total
+and deep slopes among nonzero entries of each selected proper factor,
+and checks the requested affine inequalities and zero determinant
+weight. Output columns are prime, reverse-depth flag, sample b and g,
+rank, determinant weight pair, region type, g lower bound, inequality
+count, minima of observed proper-factor total and deep slopes, and the
+selected full association index and pivot weight. Common-depth type 3
+uses only the quartic as a candidate; the other types use two cubic
+candidates followed by the quartic. Types 1 and 2 mean a fixed-b strip
+and the region b>=2 respectively. The trusted boundary is PARI/GP exact
+arithmetic and the tracked matching generator.
+
+From the repository root run:
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/two-level-boundary.gp > /tmp/two-level-boundary.out
+cmp /tmp/two-level-boundary.out notes/C1320/two-level-boundary.out
+sha256sum -c notes/C1320/two-level-boundary.sha256
+#+end_src
+
+The run used PARI/GP 2.17.3. A separate process replayed the calculation
+and compared its complete output byte for byte. The manifest records
+the generator, output and matching dependency, of 3,542, 531 and
+7,283 bytes respectively.
