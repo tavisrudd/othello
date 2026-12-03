@@ -1,0 +1,141 @@
+#+title: Contact-sensitive depth inequalities and a uniform annihilator on fixed rays
+#+date: 2026-12-03
+
+* A sufficient condition in every even number of slots
+:PROPERTIES:
+:ID: org:01a23dac-0096-7527-8533-fd9d46a772d9
+:ADDED: [2026-12-03 Thu 13:50]
+:END:
+
+Fix distinct rational continuations of \(n=2m\) slots at one prime,
+with primitive vectors \(x_i\) at a reference lattice. Set
+\(c_{ij}=v_p([x_i,x_j])\). Each lattice is the sum of the line
+\(O x_i\) and \(p^{d_i}\) times the reference lattice.
+For each \(i\) form \(B_i\) by adding the \(m\) largest entries in
+\((c_{ik})_{k\ne i}\) and subtracting the remaining \(m-1\). Set
+\[
+             E_{ij}=\sum_{k\ne i,j}|c_{ki}-c_{kj}|.
+\]
+Suppose an ordering of the slots satisfies
+\[
+             d_i\ge B_i,\qquad d_j-d_i\ge E_{ij}\quad(i<j).
+\]
+Then products of primitive projected abelian subvariety classes give
+an integral Hodge basis in the multilinear block. The assertion holds
+also on every even sub-support, with the inherited order. It allows
+tied depths when the two rays have equal contacts with the other
+marks. For constant pair contact \(h\) it asks only \(d_i\ge h\).
+
+The [[file:../C1311/report--octet-depth.org::#gaps][earlier depth-gap theorem]] already gives the
+arbitrary-dimensional conclusion when the minimum depth and every
+successive gap strictly exceed the total contact. The inequalities
+above retain individual contacts, allow equality, and give a
+depth-independent bound on the possible failure outside the exact
+generation region.
+
+* Two exchanges in the determinant
+:PROPERTIES:
+:ID: org:01a23dac-0096-7527-8533-fd9c98f05fc8
+:ADDED: [2026-12-03 Thu 13:50]
+:END:
+
+Use the rational Veronese determinant on an even block \(B\) of size
+\(2r\) and normalize its line on the original product by balancing.
+For testing coefficients, extend scalars unramifiedly if necessary to
+choose one common transverse vector avoiding every residue line.
+Rescale the marks by units to use affine coordinates. This preserves
+contact valuations and changes each multiplicity row by a unit.
+In these word coordinates the only nonzero transverse subsets
+have sizes \(r-1,r\). Their valuations are precisely
+\[
+ W_B(T)=\sum_{i\in T}d_i+c(T)+c(B\setminus T),\qquad
+ c(U)=\sum_{i<j\in U}c_{ij},
+\]
+by the [[file:report--decet-progression.org][two Vandermonde expansions]]. The
+determinant line was rational before scalar extension. A unit minor
+after extension proves saturation of the original rational lines.
+
+If \(|T|=r\), removing \(i\in T\) changes the cost by
+\[
+ W_B(T)-W_B(T-i)=d_i+\sum_{a\in T-i}c_{ia}
+                          -\sum_{b\in B\setminus T}c_{ib}\ge0.
+\]
+The negative contact difference has magnitude on the adverse side
+bounded by \(B_i\): maximize a sum of \(r\) contacts minus a disjoint
+sum of \(r-1\). Taking the top and bottom entries gives the maximum;
+enlarging both sets up to sizes \(m,m-1\) can only increase it.
+
+At size \(r-1\), replace a selected later \(j\) by an unselected
+earlier \(i\). The decrease in depth is \(d_j-d_i\). Each other
+slot changes its contribution by at most \(|c_{ki}-c_{kj}|\);
+the pair \(ij\) is in opposite colours both times. The cost cannot
+increase. The first \(r-1\) indices of \(B\) therefore attain the
+minimum. After primitive scaling this row has a unit. Order all rows
+by smaller cardinality first, then lexicographically preferring
+earlier selected labels. That selector is the first nonzero row of
+the reduction. This choice of row order handles all ties.
+
+For a partition into even blocks use the union of the block selectors.
+Minimal size is attained separately on every block. At that size the
+lexicographically earliest surviving word is the union of the earliest
+words, with a unit coefficient. The
+[[file:../C1311/report--distinct-branch-catalan-basis.org::*A unit pivot for each plane tree][plane-tree bijection]]
+gives exactly the rational Catalan rank in distinct selectors.
+Their columns have a unit triangular minor. The proof on a sub-support
+uses the same bounds, since the maxima above only shrink on deletion.
+
+* A bound independent of all depths
+:PROPERTIES:
+:ID: org:01a23dac-0096-7527-8533-fd9be3693d0a
+:ADDED: [2026-12-03 Thu 13:50]
+:END:
+
+Keep the rational rays and the prime fixed. For *every* vector of
+nonnegative depths, even with arbitrary repetitions or ties in their
+values, the local quotient of the Hodge lattice by the geometric
+classes has bounded exponent independently of the depths.
+
+Sort the depths increasingly and choose the least integers
+\[
+ d'_i=\max\bigl(d_i,B_i,\max_{j<i}(d'_j+E_{ji})\bigr).
+\]
+Write \(t_i=d'_i-d_i\). If \(S\) is the sum of the \(m\) largest
+\(t_i\), then \(p^S H(d)\subseteq G(d)\). In the common-transverse
+basis used above, a multilinear invariant vanishes on every word with
+more than \(m\) transverse slots: more than half its arguments are
+parallel, and every bracket matching contains a zero bracket. Hence
+\(p^S\) carries *all* integral invariants at the smaller lattices
+\(L(d')\) into the integral lattice at \(d\), by comparing their word
+values. Conversely \(H(d)\subseteq H(d')\). At \(d'\) the theorem gives
+a basis of geometric rational lines. For each basis element, its
+\(p^S\) multiple is integral at \(d\), hence a local multiple of
+the primitive geometric representative of the same line on the
+original product. A product line is realized by the direct sum of
+its multiplicity planes, or by primitive factors on disjoint supports.
+This proves the inclusion.
+
+For instance \(t_i\le\max B_j+(i-1)\max E_{jk}\) since the original
+depths are increasing. This gives a bound depending only on the
+contact matrix. The recursive bound is usually smaller. The argument
+also bounds each even sub-support, so it bounds all degrees for a
+fixed finite list of distinct global rational directions and arbitrary
+integer levels \(N_i\), with slots
+\(\mathbf Z x_i+N_i\mathbf Z^2\). Localize at each prime. Only primes
+dividing a pair determinant have any contact at all, so one integer
+depending only on the directions annihilates the integral cycle-class
+cokernel throughout the entire multilevel family. If the whole list
+has odd size, apply the statement to its finitely many even sub-supports.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23dac-0096-7527-8533-fd9af642d2a0
+:ADDED: [2026-12-03 Thu 13:50]
+:END:
+
+The exchange bounds explain which equal depths can share a Catalan
+pivot basis in the presence of branch contacts. The bounded exponent
+on a fixed set of rays leaves open whether the exponent always
+vanishes. For close competing branches one must retain several
+leading words of a block, use other continuations, or use other
+multiplicity planes. The [[file:report--decet-progression.org][ten-direction calculation]]
+certifies one such region where many leading words tie.
