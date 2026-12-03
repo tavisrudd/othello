@@ -1,0 +1,127 @@
+#+title: Smooth cubic threefolds with only even elliptic degrees and an odd-degree genus-three curve
+#+date: 2026-12-02
+
+* The cubic result
+:PROPERTIES:
+:CUSTOM_ID: theorem
+:ID: org:01a23941-f4d7-7061-aea8-2d3850607853
+:ADDED: [2026-12-02 Wed 17:15]
+:END:
+
+Let \((J,\theta)\) be the intermediate Jacobian of a smooth complex cubic threefold \(X\). Among pairwise nonisogenous elliptic subvarieties of \(J\), at most *two* can have theta degree two. This rules out the five degree-two axes in the [[file:report--even-elliptic-axes.org][Humbert–Edge example]] for a cubic. The broader existence question in [[file:report--fable-review.org::#addendum-open][Fable’s addendum]] has a positive answer on cubics as well.
+
+*Theorem.* In the five-dimensional locus of cubics with two marked distinct commuting Eckardt involutions, the following properties hold on an analytically dense set.
+
+1. \(J\) is isogenous to five pairwise nonisogenous elliptic curves. Exactly two of its five embedded elliptic axes have theta degree two. The other three have degree twice an odd integer greater than one. For any fixed bound they can all be chosen above that bound.
+2. Every map from a smooth projective curve of genus at most two to \(J\) has even theta degree. There is an integral curve of odd theta degree with normalization of genus three. Thus *three is the exact minimum genus* of an odd-degree curve.
+3. The primitive minimal class \(\gamma=\theta^4/4!\) is algebraic, all integral Hodge one-cycle classes on \(J\) are algebraic, and \(X\) is universally \(\mathrm{CH}_0\)-trivial. The 2-primary part of the integral Hodge one-cycle lattice modulo elliptic curves is \((\mathbf Z/2)^2\).
+
+The construction gives local complex surfaces of parameters, with a countable union of proper analytic subsets removed. It uses polarized isogenies of odd degree. The cubic equation displayed below illustrates the two marked involutions only. The existence proof does not single out an equation for a fibre satisfying all three assertions or a model over a specified number field.
+
+* At most two orthogonal axes have degree two
+:PROPERTIES:
+:CUSTOM_ID: bound
+:ID: org:01a23941-f4d7-7061-aea8-2d378dcc4eac
+:ADDED: [2026-12-02 Wed 17:15]
+:END:
+
+For an embedded elliptic curve \(i:E\hookrightarrow J\) of theta degree two the polarized adjoint satisfies \(i^\dagger i=[2]\). Therefore \(s=1-ii^\dagger\) is an integral self-adjoint involution, acting by minus one on the elliptic tangent and by one on its orthogonal complement. Different nonisogenous axes are orthogonal since \(i^\dagger j=0\). Such reflections preserve the cubic in the projectivized tangent space: center the theta divisor at its unique triple point. A polarized automorphism preserves this translate, and Mumford’s tangent-cone theorem identifies its projectivized cone with the original cubic. [[https://arxiv.org/pdf/math/0307015][Casalaina-Martin–Friedman, Theorem 1]]
+
+For \(k\) orthogonal axes diagonalize the reflections with coordinates \(x_1,\ldots,x_k\) and remaining coordinates \(z\). Each coordinate sign flip fixes the equation \(F\): if its eigenvalue were minus one, \(x_i\) would divide \(F\). Thus
+\[
+ F=G(z)+\sum_{i=1}^k x_i^2 L_i(z).
+\]
+At \(z=0\) all derivatives vanish if \(\sum_i x_i^2 L_i=0\). For \(k\ge3\), \(k>5-k\), so there is a nonzero relation and its coefficients have complex square roots. This gives a singular point. The bound concerns *orthogonal* axes; a cubic can carry many more degree-two curves in a single isogeny class.
+
+For \(k=2\), write \(x,y\) for the two distinguished coordinates. Smoothness forces the two linear forms \(L_1,L_2\) to be independent, by the same relation argument, and the plane cubic \(G=0\) to be smooth by evaluating the derivatives at \(x=y=0\). A smooth example is \(x^2z_1+y^2z_2+z_1^3+z_2^3+z_3^3=0\), by its five partials. Each sign change is an Eckardt involution. The corresponding invariant elliptic curve has theta degree two; the two fixed tangent lines are distinct and orthogonal. On \(H^{2,1}\) each sign change has the determinant twist from residues, so its one-dimensional fixed space corresponds to its flipped equation coordinate. The twist cancels in the symmetric square below. The two-involution normal form and the individual polarization calculation appear in [[https://arxiv.org/pdf/0804.1861][Roulleau, §3 and Theorem 26]] and [[https://arxiv.org/pdf/2002.09861][Casalaina-Martin–Zhang, Lemma 1.12]].
+
+* A product of Jacobians with the required integral marking at two
+:PROPERTIES:
+:CUSTOM_ID: marking
+:ID: org:01a23941-f4d7-7061-aea8-2d36a51cf292
+:ADDED: [2026-12-02 Wed 17:15]
+:END:
+
+Fix the unimodular symplectic lattice \(\Lambda=H_1(J,\mathbf Z)\) and the two marked elliptic planes, with primitive lattices \(U_1,U_2\) of type \((2)\). The product \(\tau\) of the two Eckardt involutions changes both \(x,y\) signs. Its fixed locus on \(X\) is the line \(z=0\) and the smooth plane cubic \(x=y=G(z)=0\). Thus \(\tau\) is of non-Eckardt type. Its negative eigenspace in homology is the sum of the two marked rational planes (the product has determinant one). The restriction of the principal polarization to its saturated lattice \(S\) has type \((2,2)\), and the positive complement \(T\) has type \((1,2,2)\), by Casalaina-Martin, Marquand and Zhang. The orthogonal direct sum \(U_1\oplus U_2\) already has type \((2,2)\). Equality of discriminants forces \(S=U_1\oplus U_2\). In particular the two marked elliptics intersect trivially. [[https://arxiv.org/pdf/2210.14397][Casalaina-Martin–Marquand–Zhang, Lemma 1.7]]
+
+There is a unique integral symplectic marking of this kind up to isomorphism preserving the ordered planes. Indeed \(\Lambda/(S\oplus T)\) projects injectively to both discriminant groups by primitivity, and unimodularity forces both projections onto. The gluing is the graph of an anti-isometry. On the two degree-two blocks of \(T\) the integral symplectic group reduces onto the full symplectic group of the binary discriminant space (elementary symplectic transvections lift). Hence isometries of \(T\) identify all the ambient gluings for the same marked \(S\).
+
+Construct a source with this marking from five freely varying elliptic curves, initially with the polarization twice the product principal polarization. Group them in blocks of sizes two and three. In the size-two block quotient by a graph identifying the full two-torsions symplectically. In the size-three block take a symplectic basis \(e_i,f_i\) on each binary plane and quotient by
+\[
+ K=\langle e_1+e_2,\ e_2+e_3,\ f_1+f_2+f_3\rangle .
+\]
+These are maximal isotropic subgroups, so the descended polarizations are principal. They meet no single axis, so all five embedded axes have degree two. Mark one axis in each block. Their direct sum is primitive because each is primitive in a separate direct factor. This gives exactly the cubic marking. Identify the resulting marked integral symplectic lattice with \(\Lambda\) by the preceding paragraph. Its five-plane period domain is a polydisk \(Z\simeq\mathfrak H_1^5\). Every point on \(Z\) is a polarized product \(B_2\times B_3\). When its five axes are pairwise nonisogenous, both blocks are indecomposable. A polarized splitting would partition their distinct elliptic isogeny types and split the gluing subgroup across the partition; the full graph and the displayed \(K\) do neither. The latter intersects a singleton in dimension zero and its complementary pair in dimension one. By the classical low-dimensional Schottky theorem the blocks are Jacobians of smooth curves of genera two and three.
+
+* Intersecting the cubic period locus with the five elliptic factors
+:PROPERTIES:
+:CUSTOM_ID: intersection
+:ID: org:01a23941-f4d7-7061-aea8-2d35a6e1be14
+:ADDED: [2026-12-02 Wed 17:15]
+:END:
+
+Work on marked local period domains. Holding the two marked planes complex gives
+\[
+ D=\mathfrak H_1^2\times\mathfrak H_3,\qquad \dim D=8 .
+\]
+Let \(Y\) be the local period image of the two-involution cubic deformations. We show that through each such period \(P\) there is a real symplectic translate of \(Z\) meeting \(Y\) transversely and inducing independent variation on every pair of elliptic factors. This last property is essential for excluding hidden isogenies.
+
+Write \(R=\mathbf C[x,y,z_1,z_2,z_3]/(\partial F)\). The codifferential of the cubic period map is multiplication \(\mathrm{Sym}^2R_1\to R_2\), dual to the variation on \(R_3\) via the Gorenstein pairing to \(R_5\). On the two-sign invariant locus the ambient cotangent space is \(\langle x^2,y^2\rangle\oplus\mathrm{Sym}^2\langle z_1,z_2,z_3\rangle\). Its kernel is precisely the three quadrics
+\[
+ (L_1)_j x^2+(L_2)_j y^2+\partial_jG,\quad 1\le j\le3 .
+\]
+The two other partials have nontrivial characters. Taking finite-group invariants is exact, and the Hessian socle has trivial character (the squared determinant for both sign changes). Invariant cubic deformations therefore have dimension five. More explicitly the invariant forms vary in a smooth open of a projective linear system, every invariant class in \(R_3\) has an invariant representative, and quotienting locally by infinitesimal coordinate changes gives the five-dimensional smooth slice. Work with a marking or finite level at points with extra automorphisms. [[https://arxiv.org/pdf/2207.13432][Colombo–Frediani–Naranjo–Pirola, cotangent sequence and §2]]
+
+In the three-dimensional complementary tangent block choose a unitary frame \(u_1,u_2,u_3\) in its dual-polynomial coordinates. The corresponding real symplectic splitting through \(P\) gives a translate of \(Z\). Restriction to its five tangent lines evaluates the three conormal quadrics in the matrix
+\[
+ M=[\,L_1,\ L_2,\ \nabla G(u_1),\ \nabla G(u_2),\ \nabla G(u_3)\,]
+\]
+up to changes of conormal basis and nonzero column scalings. Every three-column minor is generically nonzero. Indeed the smooth plane cubic has basepoint-free polar map \(\nabla G:\mathbf P^2\to\mathbf P^2\), which is finite and surjective because its pullback of \(\mathcal O(1)\) is ample. Its columns can therefore complete any selected independent fixed columns. For each minor this is a nonempty open condition on vectors, hence on invertible frames. All ten opens meet, and the unitary frames are complex Zariski dense in the space of invertible frames. The real symplectic group on the complement is transitive on polarized ordered decompositions of the corresponding real symplectic space; at \(P\), its unitary stabilizer realizes these frame choices.
+
+The tangent intersection is \(\ker M\) of dimension two. Its projection to any pair of factor coordinates is an isomorphism since the complementary three-column minor is invertible. Surjectivity of \(M\) is transversality inside \(D\).
+
+Now approximate the chosen real translate by rational elements \(g\) of
+\[
+ \mathrm{Sp}(U_{1,\mathbf Q})\times\mathrm{Sp}(U_{2,\mathbf Q})\times\mathrm{Sp}(T_{\mathbf Q})
+\]
+that preserve \(\Lambda\otimes\mathbf Z_2\). To see approximation with the local condition, take a rational Cayley chart on each symplectic group. Its real image is dense, and a sufficiently small 2-adic neighborhood of zero in its Lie algebra maps into the stabilizer of the full lattice. Rational Lie algebra coordinates approximate any chosen real chart coordinates and zero at two simultaneously. Thus both \(g\) and \(g^{-1}\) have odd denominators in the full integral marking. Nearby translates still intersect \(Y\) near \(P\): apply the holomorphic implicit function theorem to three independent factor directions, with the real translation as an additional smooth parameter. On the resulting complex surface the ten pairwise projections still have rank two on a neighborhood, taking factor coordinates back to the source polydisk by \(g^{-1}\). Each modular isogeny equation on a pair then pulls back to a proper analytic subset. Removing their countable union leaves a dense set on the surface. At those points there are exactly five elliptic subvarieties, because pairwise nonisogeny allows a given elliptic curve to map rationally into at most one of the five factors. This works in every neighborhood of \(P\), proving the stated analytic density.
+
+For the optional degree bound choose the real complementary splitting to avoid the finitely many rational candidates of bounded area near \(P\), as well as satisfying the open minor conditions. In a compact neighborhood the compatible positive metrics on \(\Lambda_\mathbf R\) are uniformly equivalent. The theta degree of an elliptic plane is the area of its primitive integral bivector in that metric. A degree bound therefore leaves finitely many primitive bivectors that can occur there. Avoiding those rational planes is open on the three frame lines and persists on approximation. This argues about the three complementary degrees only.
+
+* The odd-degree curve and why its genus cannot be lowered
+:PROPERTIES:
+:CUSTOM_ID: genus
+:ID: org:01a23941-f4d7-7061-aea8-2d34d9b7076d
+:ADDED: [2026-12-02 Wed 17:15]
+:END:
+
+At a chosen transverse point put \(B=B_2\times B_3\) for the source. Clearing denominators of \(g\) and \(g^{-1}\) by the same odd \(m\) gives isogenies \(f:B\to J\) and \(f':J\to B\) with polarization multiplier \(m^2\) and degree \(m^{10}\) each. For each of the source elliptic axes \(A_i\),
+\[
+ \deg(f|_{A_i})\,\deg(\theta|_{f(A_i)})=2m^2 .
+\]
+The first factor is odd as it divides \(\deg f\). Each target elliptic degree has 2-adic valuation exactly one. The two marked curves on \(J\) have degree two, and a third is excluded by the orthogonality bound. In particular the remaining degrees are at least six.
+
+Here is the integral calculation needed to control genus. On either source block \(B_d\), \(d=2,3\), the [[file:report--even-elliptic-axes.org::#parity][common-prime-degree lemma]] gives the integral Hodge one-cycle lattice modulo its coordinate elliptic span as \(\mathbf Z/2\). Briefly, the principal symplectic form identifies integral Hodge bivectors with integral Rosati-symmetric endomorphisms. Under this map \(\gamma_d=\theta_d^{d-1}/(d-1)!\) is \(1\), and an elliptic axis represents \(i_i i_i^\dagger=2e_i\), with \(e_i\) its rational projector. The rational Rosati-fixed subspace is \(\mathbf Q^d\) by nonisogeny, including when some axes have complex multiplication. Integral symmetric endomorphisms have integer coordinates since they restrict to scalar endomorphisms on the embedded axes. A nonconstant vector modulo the \(2e_i\) therefore yields, by subtracting multiples of the \(2e_i\), an integral self-adjoint idempotent with a nonempty proper support. Its two images would split the principal polarization. Thus the integral endomorphism vectors have constant parity, and \(\gamma_d=\frac12\sum_i[A_i]\) generates the missing coset. This identifies the whole lattice solely in cohomology.
+
+In \(B_2\) the theta degrees of both the axes and \(\gamma_2\) are two. Hence every curve class has even theta degree there. In \(B_3\) the odd-degree coset has a half-integral coefficient on *every one* of the three axes. A map from a curve of normalization genus at most two has image, up to translation, in the image of its Jacobian. This is an abelian subvariety of dimension at most two. In a multiplicity-one product of nonisogenous elliptics, any such subvariety is rationally supported on a proper subset of the axes, by semisimplicity or projection onto the simple factors. Its pushed-forward class has coefficient zero on a missing axis. Consequently its degree in \(B_3\) is even. The theta degree of a map to the product \(B\) is the sum of its two projected theta degrees. Applying \(f'\) to a curve in \(J\) multiplies the degree by the odd number \(m^2\), proving the same lower bound on \(J\).
+
+Conversely, an Abel–Jacobi curve of the smooth genus-three Jacobian \(B_3\) has theta degree three. Include it in \(B\) and compose with \(f\). Its degree against \(\theta\) as a map is \(3m^2\), so its degree onto its image and its image theta degree are both odd. The normalization of that image cannot have genus at most two by the previous paragraph. Riemann–Hurwitz for a map from genus three then forces genus three and mapping degree one. This produces an actual odd-degree curve in \(J\), possibly singular, with theta degree \(3m^2\).
+
+There are no mixed rational Hodge bivectors between \(B_2\) and \(B_3\) because they have disjoint isogeny factors. Integral Künneth thus gives two independent order-two cosets on the source. The odd isogenies in both directions identify the localized Hodge lattices at two and the sublattices generated by elliptic curves: pushforward on each primitive elliptic class multiplies by an odd degree, and \(f'f=[m^2]\) is invertible locally. This proves the claimed 2-primary quotient. It does not compute the odd-primary index on the target.
+
+Finally, the [[file:report--fable-research.org::#cycle][Fano parity formula]] supplies every even-theta-degree integral Hodge one-cycle on a smooth cubic intermediate Jacobian using divisors on its Fano surface. Adjoining the genus-three curve gives all integral Hodge one-cycles, in particular \(\gamma\). Independently the Poincaré formula on the two source Jacobians makes \(\theta_B^4/4!\) algebraic, and \(f_*(\theta_B^4/4!)=m^2\gamma\). The known algebraic class \(2\gamma\) then gives \(\gamma\) by Bézout. This second argument is Voisin’s odd-isogeny mechanism. Her cubic-specific criterion gives universal \(\mathrm{CH}_0\)-triviality over \(\mathbf C\). [[https://arxiv.org/abs/1407.7261][Voisin, Corollary 4.4 and proof of Theorem 4.5]]
+
+* Scope and mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: scope
+:ID: org:01a23941-f4d7-7061-aea8-2d33e09f713c
+:ADDED: [2026-12-02 Wed 17:15]
+:END:
+
+| Question | Result or evidence still needed |
+|----------+---------------------------------|
+| Can five pairwise nonisogenous degree-two curves occur? | No. Three orthogonal rank-one reflections force a singular point on the theta tangent cone. The upper bound two is attained. |
+| Can every elliptic curve have even degree while the minimal class is algebraic on a cubic? | Yes on the dense set above. Its first odd-degree curves have normalization genus three. Fano divisors and elliptic curves alone have even degree. |
+| What does the gluing carry beyond parity of degrees? | At two there are exactly two residual Hodge directions modulo elliptic curves. On the product model the surface minimal class has even theta degree and the threefold minimal class has odd theta degree. |
+| What did the independent internal proof review check? | The marked lattice orbit, the integral Rosati argument, the conormal calculation and the genus and minimal-class conclusions. The published polarization type of the product involution also fixes the marking uniquely. |
+| What is classical input? | The tangent cone, the single Eckardt polarization, the two-reflection cubic normal form, the cubic-period codifferential, the low-dimensional Jacobian theorem and Voisin’s odd-isogeny criterion. The proof combines them with a specified local lattice at two and a transverse rational approximation. This is not a priority audit. |
+| How effective is the proof? | It supplies no specified cubic equation with all five isogeny and cycle properties, no exact triple of the larger degrees and no arithmetic field of definition for such a fibre. Finding an explicit period-independent example is the next test. |

@@ -190,7 +190,10 @@ degree-five axis on every smooth complex fibre, hence a short Fano
 representative of the minimal class. The [[file:report--even-elliptic-axes.org][Humbert–Edge example]]
 answers Fable's separate existence question. All elliptic curves have
 degree two while the genus-five curve supplies the missing class.
-The corresponding construction on a cubic with only even axes remains open.
+The [[file:report--even-axes-on-cubics.org::#theorem][two-Eckardt cubic theorem]] gives an analytically dense set in that
+marked locus with five pairwise nonisogenous axes, all of even degree.
+Genus three is the minimum for an odd-degree curve on these fibres.
+The minimal class is algebraic. An explicit cubic equation remains open.
 For the three marked octets, [[file:report--fable-research.org::#octets][pushforward from split products]] preserves
 divisor products even for mixed isogenies. The known fourfolds supply
 glued sources. The next eight-slot question is whether these connected

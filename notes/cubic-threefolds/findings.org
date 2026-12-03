@@ -446,6 +446,14 @@ an indecomposable principally polarized variety with pairwise
 nonisogenous elliptic axes of common prime theta degree \(p\), the
 entire quotient by elliptic curves is cyclic of order \(p\).
 
+On a smooth cubic at most two pairwise nonisogenous elliptic axes have
+theta degree two. In the locus with two marked commuting Eckardt
+involutions, there is an analytically dense set where all five axes
+have even degree, all genus-two curves have even degree, and a
+genus-three curve has odd degree. The minimal class is algebraic and
+the cubic is universally \(\mathrm{CH}_0\)-trivial. The [[file:../C1311/report--even-axes-on-cubics.org::#theorem][proof]]
+uses polarized isogenies of odd degree and gives complex existence.
+
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:
 :CUSTOM_ID: basis
