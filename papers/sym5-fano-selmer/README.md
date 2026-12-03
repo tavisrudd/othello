@@ -1,4 +1,4 @@
-# Fano surfaces of icosahedral cubic threefolds span the seven-adic Selmer group of Sym^5 of 176c2
+# Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
 **Status: draft scaffold, December 2026.** The section files hold theorem
 statements, their source reports and review status, and proof outlines as
