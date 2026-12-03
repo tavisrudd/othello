@@ -1,0 +1,161 @@
+#+title: What the order-64 quotient remembers and which fourfolds fill the index-16 gap
+#+date: 2026-12-02
+
+* Two answers to Fable’s structural questions
+:PROPERTIES:
+:CUSTOM_ID: results
+:ID: org:01a2394b-6c87-72df-b4b2-0d2ab962c02d
+:ADDED: [2026-12-02 Wed 17:26]
+:END:
+
+The [[file:report--fable-review.org::#why-indices][order-64 question]] has an equivariant answer. On the non-CM six-axis cubic pencil, the integral Hodge one-cycles modulo elliptic curves form the divided square of the binary heart over its recovered field of four elements. The principal polarization singles out a nonzero class on its invariant line. The other two nonzero classes on that line carry the conference sign character on descended marked charts. Choosing one of the six axes gives them explicit integral lifts, with the edges and diagonals of a pentagon as coefficients. On an explicit smooth cubic over \(\mathbf Q\), six is the least *field degree* over which either coset has an algebraic cycle representative. The field, cubic equation and cycles are specified below.
+
+The [[file:report--fable-review.org::#why-programme][association experiment]] has an explicit answer on the depth-six affine octet. A connected abelian fourfold whose eight multiplicity rows do not lie on any twisted cubic supplies the whole cyclic quotient of order 16 by proper products. A one-parameter family gives exact orders \(1,2,4,8,16\). This determines a region where generic integer trials will miss the generator.
+
+* The six-dimensional quotient as a representation
+:PROPERTIES:
+:CUSTOM_ID: heart
+:ID: org:01a2394b-6c87-72df-b4b2-0d293eb34314
+:ADDED: [2026-12-02 Wed 17:26]
+:END:
+
+Write \(L=\mathbf Z_2^5\), \(V=L/2L\) and \(H=\ker(Q\bmod2)\subset V\) for the four-dimensional axis heart, with \(Q=6I-\mathbf1\mathbf1^t\). The six-axis marking identifies \(H\) with the natural two-dimensional space over \(k=\mathbf F_4\). A primitive scalar \(U\) satisfies \(U^2+U+1=0\) and commutes with \(A_5=\mathrm{SL}_2(k)\). The exotic gluing enlarges \(L\oplus L\) to \(M\) by adjoining halves of lifts of \(G=\{(h,Uh):h\in H\}\). An integral Hodge bivector has a symmetric coefficient matrix in the mixed elliptic slots. Write \(\mathcal Q\) for the local quotient by elliptic curves. The [[file:report--fable-research.org::#control][index calculation]] gives \(\mathcal Q\simeq(\mathbf Z/2)^6\) as a group and identifies the elliptic span with the integral symmetric matrices. The [[file:../C1310/report--fano-configuration-and-moving-class.org][six-axis reconstruction]] gives the scalar action and its behavior under a change of marking.
+
+Represent a coset by \(T/2\) with \(T\) integral and symmetric. Reduction of \(T\) modulo two embeds \(\mathcal Q\) in the swap-invariant tensors on \(V\otimes V\). In a basis lifting the gluing graph and any complement, \(M\) has half the original generators along the graph and full generators on the complement. Consequently
+\[
+ (2\textstyle\bigwedge^2M\cap\bigwedge^2(L\oplus L))\bmod2
+ =G\wedge(V\oplus V).
+\]
+Thus the residue of the mixed bivector vanishes after passage to \(\bigwedge^2((V\oplus V)/G)\). Choose one complement vector \(r\) to \(H\) in \(V\). In this quotient, the first copy of \(h\) equals the second copy of \(Uh\), while the two copies of \(r\) remain independent. The coefficients of \(r_1\wedge r_2\) and \(r_1\wedge H\) force the singleton and cross entries of \(T\) to vanish. The remaining condition says that \((U\otimes1)T\) has zero alternating projection, or equivalently is swap-invariant. Since \(T\) was already symmetric, this is
+\[
+  (U\otimes1-1\otimes U)T=0.
+\]
+The operator on the left is idempotent in characteristic two. Its kernel maps isomorphically to its cokernel, the balanced tensor product \(H\otimes_k H\). The map respects swapping the two factors. Thus the residue embedding has target \((H\otimes_kH)^{\mathrm{swap}}=\Gamma^2_k H\). This space has dimension three over \(k\). Its 64 elements exhaust the known index, proving the identification. The choice of complement has dropped out. Multiplication by a scalar on either one factor gives the \(k\)-action on the quotient.
+
+The determinant line and the diagonal coefficients give a canonical exact sequence
+\[
+ 0\longrightarrow\bigwedge^2_kH
+ \xrightarrow{\,v\wedge w\mapsto v\otimes w+w\otimes v\,}
+ \mathcal Q\longrightarrow H^{(2)}\longrightarrow0,
+\]
+where the diagonal coefficients transform by the Frobenius twist of the natural representation. In particular the determinant line is *all* of \(\mathcal Q^{A_5}\), and the quotient by these fixed vectors recovers the twisted heart. An element of order three in \(A_5\) has eigenvalues \(\omega,\omega^2\) on \(H\) over \(k\). It fixes two binary dimensions on \(\mathcal Q\), whereas on \(\bigwedge^2_{\mathbf F_2}H\) it fixes four. The ordinary symmetric coinvariants over \(k\) also give a different module: their diagonal-torus fixed line is spanned by \(xy\), and \(y\mapsto x+y\) moves it. Those coinvariants have no \(A_5\)-fixed vector.
+
+The minimal class has matrix \(Q^{-1}\). Its double reduces to \(I+\mathbf1\mathbf1^t\), a nonzero matrix; here \(Q^{-1}=(I+\mathbf1\mathbf1^t)/6\). Thus its coset \(\bar\gamma\) is a distinguished nonzero vector of the determinant line. The other two nonzero \(A_5\)-fixed cosets are canonically \(a\bar\gamma\) for the two primitive scalars \(a\in k\). On a descended marked chart preserving the polarization and exotic kernel, a change of marking acts semilinearly on \(k\) and fixes \(\bar\gamma\). The two cosets therefore transform by exactly the same character as the two primitive scalars. Under the [[file:../C1310/report--fano-configuration-and-moving-class.org::#orientation][orientation identification]], this is the exchange of the opposite conference signs, and on twisted forms it is the discriminant character of the elliptic two-torsion. This identifies cosets of geometric cycle classes. For full \(A_5\) twists, field-level representatives are constructed below.
+
+* The pentagon lifts and the exact index six
+:PROPERTIES:
+:CUSTOM_ID: pentagon
+:ID: org:01a2394d-d870-765f-b01a-50c9977f5912
+:ADDED: [2026-12-02 Wed 17:28]
+:END:
+
+Let \(\mathcal H\) be the integral Hodge one-cycle lattice and \(\mathcal P\) the span of elliptic curves on the non-CM six-axis chart. The earlier local calculation identifies the global quotient with \(\mathcal Q\), since the other primary parts vanish. Only two of the four elements of \(\mathcal Q^{A_5}\) lift to \(A_5\)-invariant classes of \(\mathcal H\): zero and \(\bar\gamma\). Indeed the action on the six axes is doubly transitive (a five-cycle in an axis stabilizer moves the other five transitively). The rational permutation quotient \(L_{\mathbf Q}=\mathbf Q^6/\mathbf Q\mathbf1\) therefore has just one invariant symmetric tensor up to scale. Its line contains \(\gamma\). The integral fixed lattice has rank one and maps to a group of exponent two, while \(\bar\gamma\ne0\). In the cohomology sequence of \(0\to\mathcal P\to\mathcal H\to\mathcal Q\to0\), the two remaining nonzero invariant cosets have the same nonzero image in \(H^1(A_5,\mathcal P)\).
+
+Mark one axis and omit it from the coordinate basis of \(L=\mathbf Z^6/\mathbf Z\mathbf1\). Its stabilizer \(D_5\) (of order ten) permutes the other five axes. Their unordered pairs have two orbits: the edges and diagonals of a pentagon. Write \(A,B\) for the two zero-diagonal \(5\times5\) adjacency matrices. A \(D_5\)-invariant symmetric binary matrix has three parameters for its diagonal and these two orbits. If its image lies in the heart, every row sum is zero. Each pentagon orbit has valency two, so the diagonal must vanish. This leaves precisely \(\langle A,B\rangle_{\mathbf F_2}\). The two-dimensional space \(\mathcal Q^{A_5}\) lies in that plane, hence equals it. The residue of \(2Q^{-1}\) is \(A+B\). There is also a direct check on the field action. If \(r\) denotes the five-cycle, then \(A=r+r^{-1}\), \(B=r^2+r^{-2}\) in this basis. On the binary heart \(A^2=B\) and \(A+B=1\). The rotation has irreducible minimal polynomial \(\Phi_5\) there, so its centralizer is \(\mathbf F_{16}\), with a unique copy of \(\mathbf F_4\). Thus \(A,B\) restrict to the two primitive scalars, in either order.
+
+It follows that \(A/2\) and \(B/2\) themselves are integral Hodge one-cycle classes. Locally at two there is an integral Hodge lift with the specified residue, and its difference from the displayed half-matrix belongs to the elliptic span \(\operatorname{Sym}_5(\mathbf Z_2)\). At odd primes the matrices are integral in the split source coordinates, whose symmetric matrices are generated by elliptic images. These give explicit \(D_5\)-invariant lifts of the two cosets. They are algebraic over \(\mathbf C\) by the [[file:report--fable-research.org::#cycle][degree-five-axis and Fano formula]]. No individual elliptic curve can represent a nonzero coset of the quotient by elliptic classes.
+
+The index of \(D_5\) is six. If either exceptional coset had an invariant integral lift for a subgroup of odd index, summing its translates over coset representatives would give an \(A_5\)-invariant integral lift of the same coset. There is no proper subgroup of even index below six, since simplicity excludes faithful actions of \(A_5\) on two or four letters. Thus *six is the exact least subgroup index*. For a twisted form on which Galois acts on the full one-cycle lattice through this \(A_5\) action, the field of one axis suffices for an invariant cohomology lift, and no smaller extension does. The following construction realizes both cosets by algebraic cycles over the axis field itself.
+
+* A cubic over the rationals with exact cycle-representative degree six
+:PROPERTIES:
+:CUSTOM_ID: rational-twist
+:ID: org:01a23955-1b89-736a-9e8e-00c02ab558b7
+:ADDED: [2026-12-02 Wed 17:36]
+:END:
+
+*Arithmetic theorem.* There is a specified smooth cubic \(X'/\mathbf Q\) for which each of the two exceptional cosets in \(\mathcal Q^{A_5}\) is Galois invariant, has no integral algebraic cycle representative over any extension of degree below six, and has such a representative over
+\[
+ K=\mathbf Q(\alpha),\qquad
+ \alpha^6-2\alpha^5+3\alpha^4-4\alpha^2+4\alpha-3=0 .
+\]
+Any degree-six extension attaining this minimum is conjugate to \(K\). The cycles here are integral linear combinations of curves on \(J(X')\). The minimum concerns representatives modulo elliptic curves. The primitive minimal class \(\gamma\) itself also has an integral cycle over \(K\); its minimum field degree is a different question.
+
+*The rational model.* Start with \(F+3G_3=0\) in the [[file:../C1307/index.org][constant six-letter pencil]]. Its [[file:../C1307/report--elliptic-factor.org][elliptic axis]] is 324c2, \(y^2=x^3-189x-999\). The ordinary Frobenius traces at 5 and 7 are \(-3,-1\); the two Frobenius fields are \(\mathbf Q(\sqrt{-11})\) and \(\mathbf Q(\sqrt{-3})\). In characteristic zero a CM field would embed in both ordinary reduction endomorphism algebras, so this is a non-CM fibre. All geometric rational endomorphisms of the original \(J\) are defined over \(\mathbf Q\): the constant \(A_5\) acts absolutely irreducibly on the five-dimensional multiplicity space and its rational group algebra spans \(M_5(\mathbf Q)=\operatorname{End}^0(J_{\overline{\mathbf Q}})\). The principal polarization gives the equivariant identification of one-cycle Hodge lattices with symmetric endomorphisms used above.
+
+The six embeddings of \(K\) are the six-axis permutation representation of its Galois closure \(M/\mathbf Q\), of group \(\mathrm{PSL}_2(5)\simeq A_5\). For \(x\in\ker\operatorname{Tr}_{K/\mathbf Q}\) let \(x_i\) be its conjugate coordinates. The rational cubic in this projective four-space is
+\[
+ \operatorname{Tr}_{K/\mathbf Q}(x^3)+3\sum_{\{i,j,k\}\in O} x_ix_jx_k=0 .
+\]
+Here \(O\) is one of the two ten-triple orbits, specified by the degree-ten factor of the triple sums in the [[file:sextic-axis-twist.json][certificate]]. The two orbits are exchanged by the normalizer of \(A_5\) in \(S_6\) (a nonsquare projective transformation exchanges the two triple orbits). Over \(M\) this is the marked \(t=3\) cubic after a permutation of coordinates. Thus its Galois action on the full geometric Hodge lattice is the specified \(A_5\) action by twisting. The certificate gives all 35 primitive coefficients in the basis \(6\alpha^i-\operatorname{Tr}(\alpha^i)\) for \(1\le i\le5\), in lexicographic order of triples \(i\le j\le k\). The sextic field is [[https://www.lmfdb.org/NumberField/6.2.5345344.1][LMFDB 6.2.5345344.1]].
+
+*Descent of the minimal class.* Over \(K\) the axis \(i:E\hookrightarrow J(X')\) is defined and has theta degree five. Its dihedral stabilizer permutes five involutions. In the six-letter action each fixes two letters and interchanges two pairs, hence has a two-dimensional negative eigenspace on the trace-zero coordinates. Its projective negative line is contained in the invariant cubic by oddness of degree. The sum of these five lines as points of the Fano surface \(S\) gives a zero-cycle of degree five over \(K\), with multiplicities allowed. The canonical zero-cycle \(c_2(T_S)\) has degree 27. Since \(11\cdot5-2\cdot27=1\), \(S\) has a \(K\)-zero-cycle of degree one. [[https://arxiv.org/pdf/0804.1861][Roulleau, §2, Fano surface invariants]] [[https://arxiv.org/pdf/2210.14397][Casalaina-Martin–Marquand–Zhang, §1.1, fixed line]]
+
+Use the Chow moving lemma on the smooth \(K\)-surface to represent this zero-cycle by \(\sum_j n_j[\ell_j]\) supported on the open of general lines used in the incidence formula. Over the residue field \(K_j\) the line is rational. The Albanese map \(a_{\ell_j}:S\to J=\operatorname{Alb}(S)\), based at \(\ell_j\), the incidence divisor \(I_{\ell_j}\), the polarized adjoint \(q=i^\dagger:J\to E\), and the origin divisor on \(E\) are all defined there. Hence
+\[
+ i_*[E]+(a_{\ell_j})_*\!\left(c_1((q a_{\ell_j})^*\mathcal O_E(0))\cap[S]\right)
+       -2(a_{\ell_j})_*I_{\ell_j}
+\]
+is an integral \(K_j\)-cycle. Its geometric class is \(\gamma\) by the [[file:report--fable-research.org::#cycle][Fano formula]]. Transfer these cycles to \(K\) with coefficients \(n_j\). Their geometric class is \(\sum_j n_j[K_j:K]\gamma=\gamma\). Write \(Z\) for the resulting integral cycle on \(J_K\).
+
+*Descent of the other two cosets.* For a generator \(r\) of the marked Sylow five subgroup, \(u=r+r^{-1}\) and \(v=r^2+r^{-2}\) are endomorphisms of \(J_K\): the axis stabilizer acts on \(r\) through inversion. Both are self-adjoint, with \(u^2=2+v\) and \(v^2=2+u\). An endomorphism \(h\) pushes the minimal bivector to the Rosati matrix \(hh^\dagger\). Thus
+\[
+                 v_*Z-2Z,\qquad u_*Z-2Z
+\]
+have Rosati matrices \(u,v\), respectively. In the coefficient basis their bivectors are \(AQ^{-1}\) and \(BQ^{-1}\). Doubling and reducing modulo two gives \(A,B\), since \(A\mathbf1=B\mathbf1=2\mathbf1\). These are algebraic representatives of the two specified cosets over \(K\). This construction only needs the descended endomorphisms; the generator \(r\) itself can require an extension of \(K\).
+
+Conversely a cycle over any finite extension \(k'/\mathbf Q\) gives an integral cohomology lift fixed by \(G'=\operatorname{Gal}(Mk'/k')\) on the lattice. Its index in \(A_5\) equals \([M\cap k':\mathbf Q]\) and divides \([k':\mathbf Q]\). The odd-index obstruction and the minimum-index theorem above exclude degrees below six. At degree six the image must be a subgroup of index six, hence an axis stabilizer: every order-ten subgroup normalizes its unique subgroup of order five. Thus \(k'=M^{G'}\) is one of the six conjugate axis fields. This proves minimality for *actual cycles*, including over extensions outside the splitting field.
+
+* A non-Veronese fourfold and its exact range of generation
+:PROPERTIES:
+:CUSTOM_ID: octet
+:ID: org:01a2394b-6c87-72df-b4b2-0d28dedd3056
+:ADDED: [2026-12-02 Wed 17:26]
+:END:
+
+Take the eight elliptic lattices with ordered local basis \((1,i),(0,64)\) for \(i=0,\ldots,7\). Let \(H_8\) be their saturated integral multilinear Hodge lattice and \(P\) the span of products on proper complementary supports. The [[file:report--octet-depth.org::#tangent][original certificate]] gives \(H_8/P=\mathbf Z/16\). Keep the first seven multiplicity rows \((1,i,i^2,i^3)\) and take last row \((1,7,49,343+t)\). At \(t=128\) the actual connected fourfold projects to a generator of \(H_8/P\). The projected class has content three and can be used as it stands.
+
+For every \(t\ne0\) these eight points lie on no twisted cubic, even after changing coordinates or rescaling individual rows. Every quadric in the ideal of a competing twisted cubic would restrict to a binary sextic vanishing at the seven unchanged marks on the standard cubic. It would vanish on the whole standard cubic. Since a twisted cubic is cut out by its quadrics, the curves would coincide. The last row violates \(X_0X_3=X_1X_2\) by \(t\).
+
+For integral \(t\) let \(s=v_2(t)\). The order in \(H_8/P\) of the primitive generator of this rational projected line is
+\[
+                  2^{\min(4,\max(0,s-3))}.
+\]
+Take \(v_2(0)=+\infty\). In particular the orders at \(s=4,5,6\) are \(2,4,8\), and every \(t\) divisible by 128 gives a primitive generator. The fixed-product [[file:report--grassmannian-normalization.org::#balancing][balancing lemma]] realizes the primitive class after row rescaling. The assertion about the *unrescaled* actual class above is certified at \(t=128\).
+
+Indeed the signed transversal determinant vector is \(b_0+t b_1\), before division by the connected-image covolume. The second vector uses last row \((0,0,0,1)\). Their binary content valuations are 24 and 17. Write \(a=b_0/2^{24}\), \(b=b_1/2^{17}\) locally. The certificates below give \([a]\) a generator and \([b]=0\) in \(H_8/P\). Both vectors are primitive at two and are independent modulo \(2H_8\): equality of their nonzero reductions would make a generator of \(\mathbf Z/16\) divisible by two. Hence the binary content of the sum has valuation \(17+\min(7,s)\), including at \(s=7\). After normalization its coset is an odd multiple of \(2^{\max(7-s,0)}[a]\). Odd factors discarded by global normalization act as units in this quotient. This proves the formula for all \(t\). The point \(t=\infty\) represents \(b_1\) and has zero coset.
+
+The argument applies to any determinant pencil linear in a single row where the local quotient is cyclic of order \(p^e\), one primitive endpoint generates, and the other primitive endpoint lies in \(P\). If their raw content valuations are \(k_0,k_1\), the primitive order for integral \(t\) is \(p^{\max(0,e-\max(0,k_0-k_1-v_p(t)))}\). A generator in this pencil occupies a specified congruence region. In the octet above that is one residue class modulo 128. Sampling a few unsuccessful rows has little diagnostic value on this family. The proof gives no density for unrestricted random four-planes and no generation theorem for all octets.
+
+* Evidence and remaining questions
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a2394b-6c87-72df-b4b2-0d279e26c971
+:ADDED: [2026-12-02 Wed 17:26]
+:END:
+
+The [[file:sextic-axis-twist.gp][rational cubic generator]] takes the third exterior power of multiplication by \(x\), projects onto one ten-triple orbit using the additive compound of multiplication by \(\alpha\), and adds the trace cubic. A direct sum over roots at the completely split prime 691 checks every coefficient independently. The five Jacobian quadrics of the resulting equation span the entire degree-six part of their ideal in that characteristic (rank 210), verifying smoothness in characteristic zero. PARI/GP also checks the sextic Galois group and the two ordinary traces. The [[file:sextic-axis-twist.sha256][cubic manifest]] covers 3,260 bytes of generator and 500 of [[file:sextic-axis-twist.json][output]]. The computations certify the arithmetic inputs and the equation. The field-degree bound and construction of cycles are proved above.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/sextic-axis-twist
+gp -fq -s 128M "$base.gp" </dev/null | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+#+end_src
+
+The [[file:octet-association-line.gp][exact generator]] recomputes the complete integer Smith indices, the two determinant contents and the actual image class using the [[file:quartet-transfer.gp][slot routines]]. Its [[file:octet-association-line.json][output]] records the covolume \(2^{24}\) at \(t=128\). Native Ergodis independently gives binary ranks \(13,14,13,14\) for proper products and for their enlargements by the original, direction and perturbed columns, respectively. The integer Smith comparison supplies the full index and the membership of the primitive direction in \(P\). The [[file:octet-association-line.sha256][manifest]] covers 1,918 bytes of generator, 217 of output, and 5,682 of shared routines. Run from the Othello root with PARI/GP 2.17.3, native Ergodis and jq.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/octet-association-line
+gp -fq -s 256M "$base.gp" </dev/null | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_ASSOCIATION_RANKS=1 gp -fq -s 256M "$base.gp" </dev/null | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    actual=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$actual" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 4
+)
+#+end_src
+
+| Mystery | Resolution or outstanding evidence |
+|---------+-----------------------------------|
+| What survives modulo elliptic curves on the six-axis chart? | The divided square, its invariant determinant line, and the heart as a Frobenius-twisted quotient. |
+| Can cycle classes detect the conference sign? | The two remaining nonzero invariant cosets are exchanged by that sign. On the rational twist the sign is already split, but neither coset admits a rational representative. Each acquires one in exact degree six. |
+| Is a fixed coset already represented by an invariant integral class? | Only zero and the minimal-class coset are for the full \(A_5\). For the other two, the least subgroup index is six, and choosing an axis gives the pentagon lifts. |
+| Are Veronese rows necessary on the hardest of the three marked octets? | No. The row ending in 471 gives an actual non-Veronese fourfold, and the formula determines the full range along this line. |
+| Does the test establish the integral association conjecture? | It settles this one pencil on an already solved fixture. A generation criterion on an arbitrary finite-depth octet is still needed. |

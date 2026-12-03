@@ -430,7 +430,14 @@ Fable's [[file:../C1311/report--fable-review.org::#correctness][review]] checked
 content from four to one on the example with depths \((2,2,4,4,5,5)\).
 The [[file:../C1311/report--fable-research.org::#results][two elliptic-cover calculations]] give the full quotient of
 integral Hodge one-cycles by images from split elliptic products.
-On the non-CM six-axis chart it is \((\mathbf Z/2)^6\). On the squarefree
+On the non-CM six-axis chart it is the [[file:../C1311/report--fable-structural-tests.org::#heart][divided square of the binary
+heart over \(\mathbf F_4\)]], of order 64. Its two conference-sign cosets
+first acquire invariant integral lifts after marking one axis. The
+[[file:../C1311/report--fable-structural-tests.org::#pentagon][pentagon’s edges and diagonals]] give the two coefficient matrices.
+On the [[file:../C1311/report--fable-structural-tests.org::#rational-twist][explicit rational twist of the 324c2 cubic]], the two cosets have
+algebraic representatives over the sextic axis field. No extension of
+degree below six supplies either class modulo elliptic curves.
+On the squarefree
 sharpness fibres it is \(\mathbf Z/12\oplus(\mathbf Z/2)^2\); the minimal
 class has order 12. A degree-three elliptic curve and two Fano divisors
 [[file:../C1311/report--fable-research.org::#cycle][represent that class explicitly]]. On the three hard octets,

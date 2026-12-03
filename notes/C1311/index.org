@@ -184,6 +184,12 @@ preprints; it rules out the proposed split-product construction.
 The [[file:report--quartic-cm-surfaces.org::#theorem][simple CM surface theorem]] gives divisor generation through codimension
 three on all powers after inverting two, integrally for odd real discriminant. Fable’s [[file:report--fable-research.org::#results][two one-cycle controls]] now give split-cover indices 64 on
 the non-CM six-axis chart and 48 on the squarefree sharpness fibres.
+The [[file:report--fable-structural-tests.org::#heart][order-64 quotient]] is the divided square of the binary heart.
+Choosing one axis gives the [[file:report--fable-structural-tests.org::#pentagon][least-index invariant lifts]] of the two
+conference-sign cosets. On an [[file:report--fable-structural-tests.org::#rational-twist][explicit rational twist of the 324c2 cubic]],
+both have algebraic representatives over the sextic axis field, and no
+extension of smaller degree suffices. A [[file:report--fable-structural-tests.org::#octet][non-Veronese fourfold]] also fills the
+index-16 octet quotient, with an exact congruence test along its pencil.
 The [[file:report--sharpness-axis-check.org][rank-ten lattice replay]] recovers the five sharpness degrees.
 On the six-axis pencil the relative Gram theorem gives an embedded
 degree-five axis on every smooth complex fibre, hence a short Fano
