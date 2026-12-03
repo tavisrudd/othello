@@ -1,0 +1,82 @@
+#+title: The codimension-four integral Hodge conjecture for elliptic products away from two and three
+#+date: 2026-12-03
+
+* Theorem
+:PROPERTIES:
+:ID: org:01a23d11-1345-76f5-b830-2cc411b39752
+:ADDED: [2026-12-03 Thu 11:00]
+:END:
+
+For every product of complex elliptic curves the cycle class map in codimension four surjects onto Hodge classes with coefficients in \(\mathbf Z[1/6]\). Equivalently, the integral cycle-class cokernel in codimension four can have primary components only at two and three. In any fixed product this cokernel is finite. In particular every degree is covered over this ring on products of up to nine elliptic curves, by the eight-slot result below and the integral Künneth reduction. In the latter statement the number of singleton slots in any block is even.
+
+At either small prime the same local generation conclusion holds whenever the eight participating lattice vertices are distinct leaves of their convex hull. It also holds under the explicit outgoing-direction test below. This gives all eight independent depth increases from each of the three [[file:report--six-depth-separation.org][marked binary octets]]: at each starting vertex the depth strictly exceeds the largest contact on its ray. Only the unbounded extent of the arms changes when any subset of depths increases. These results are proofs by hand.
+
+The local problem concerns eight lattices in a common two-dimensional rational elliptic space. Association forms are determinants with four-dimensional multiplicity rows. By [[file:../C1311/report--grassmannian-normalization.org::#balancing][balancing on the fixed product]], their rational lines give primitive integral Künneth components of abelian fourfold cycles. The [[file:report--five-pin-kernel.org][five-pin theorem]] puts the entire evaluation kernel in their local span whenever the five pinned rational lines are distinct. The proof below produces a basis for the eight evaluations on the other three slots. Globally, [[file:../../papers/elliptic-integral-hodge/sections/02-kunneth-blocks-and-class-formula.tex][the isogeny-class and Künneth reduction]] and [[file:../../papers/elliptic-integral-hodge/sections/05-all-degrees.tex][the CM case]] leave only one non-CM class with eight singleton slots. For a fixed product the cycle submodule is a sublattice of its finite-rank Hodge lattice and has full rational rank. Local surjectivity at each prime at least five therefore gives the assertion over the stated ring, even though the generating cycles can depend on the prime.
+
+* Partition the tree before choosing rational rays
+:PROPERTIES:
+:ID: org:01a23d11-1345-76f5-b830-2cc3316ab839
+:ADDED: [2026-12-03 Thu 11:00]
+:END:
+
+Fix a prime \(p\). Represent each slot lattice up to homothety by its vertex in the Bruhat–Tits tree of \(\mathrm{PGL}_2(\mathbf Q_p)\), counting occurrences. Homothety just rescales an entire multilinear block, including all primitive generators. For any root let \(d_i\) be the distance from the root and \(c_{ij}\) the length of the common initial segment of the paths to vertices \(i,j\). For each set \(S\) let \(c(S)=\sum_{i<j\in S}c_{ij}\), and define
+\[
+ W(S)=\sum_{i\in S}d_i+c(S)+c(S^c).
+\]
+For triples this is
+\[
+ W(I)=2\sum_i d_i-\tfrac12\sum_{\{i,j\}\subset I\ \mathrm{or}\ \{i,j\}\subset I^c}\operatorname{dist}(i,j).
+\]
+Consequently the minimizing triples are independent of the root. Choose one such triple \(I\). Call its slots free and call the complementary five pinned.
+
+For every four-set \(S\) there exists \(i\in S\) with \(W(S)\ge W(S\setminus\{i\})\). To prove this, color \(S\) red and its complement blue. Extend each occurrence by a separate formal branch starting at its marked vertex. This preserves the truncated contacts even for repeated and interior marks. From the root choose at each step a child with positive red count and at least as many red as blue. Such a child exists by addition, starting with four of each. The resulting red slot \(i\) has \(R_\ell\ge B_\ell\) in its cluster at each level. Thus
+\[
+ \sum_{j\notin S}c_{ij}-\sum_{j\in S\setminus\{i\}}c_{ij}
+ =\sum_{\ell=1}^{d_i}(B_\ell-R_\ell+1)\le d_i .
+\]
+This is the asserted inequality on subtracting the two costs. In particular every four-set costs at least as much as the minimizing triple. This balanced-count argument applies at every prime; the supply of rational directions enters only in the next step.
+
+* Choosing the free and pinned directions
+:PROPERTIES:
+:ID: org:01a23d11-1345-76f5-b830-2cc25839ef51
+:ADDED: [2026-12-03 Thu 11:00]
+:END:
+
+In a rooted tree a primitive rational line continuing the path to slot \(i\) represents a primitive vector \(x_i\) in the reference lattice at the root. In suitable scale the slot lattice is \(O x_i+p^{d_i}O^2\), with \(O=\mathbf Z_p\). Two such lines have bracket valuation equal to the length of their common path. These are the usual lattice charts: agreement to level \(a\) is equality of the corresponding primitive projective points modulo \(p^a\). Every prescribed finite continuation has rational representatives by density.
+
+Choose one continuation per pinned occurrence and two per free occurrence. Require that any two pins have bracket valuation exactly their truncated contact, and likewise for any two different free slots with any choices of their continuations. The two alternatives at the same free slot must split immediately at that vertex, giving bracket valuation exactly \(d_i\). Across the two groups all continuations automatically have contact at least \(c_{ij}\). Choose their tails to avoid exact equality of any two rational lines.
+
+Here is the direction test. In each group separately, at a vertex with \(k\) local occurrences and \(h\) outgoing edges toward strictly deeper occurrences in that group, reserve \(k+h\) directions for the pinned group or \(2k+h\) for the free group. Directions can be reused across the groups. It suffices to have the required count available at each marked vertex of that group. This guarantees all the bracket conditions, including those for an ancestor and a descendant.
+
+For \(p\ge5\), root at a free occurrence. For the five pins \(k+h\le5\) everywhere. For the triple \(2k+h\le6\) at the root, which has \(p+1\) directions. Away from the root at most two free occurrences remain in any descendant subtree, so \(2k+h\le4\) and there are \(p\) available directions. Thus every marked configuration passes, including repeated vertices. If the eight distinct marked vertices are all leaves, root anywhere in the interior of their hull. At each marked leaf there are at least two outward directions and no marked descendants, so both tests pass even at two.
+
+* Only two orders of a determinant need to be tested
+:PROPERTIES:
+:ID: org:01a23d11-1345-76f5-b830-2cc1ea940a9e
+:ADDED: [2026-12-03 Thu 11:00]
+:END:
+
+Take one of the eight choices of a free continuation in each of three slots, leaving the pins unchanged. Write \(y_i\) for the chosen primitive marks and use multiplicity rows \(\nu_3(y_i)\), where \(\nu_k(a,b)=(a^k,a^{k-1}b,\ldots,b^k)\). The invariant evaluated at \(w_1,\ldots,w_8\) is the determinant with rows \(\nu_3(y_i)\otimes w_i\). Divide by \(p^{W(I)}\).
+
+To verify integrality, pass to a finite unramified extension whose residue projective line has a direction outside all eight marks. Choose a single primitive transverse vector \(z\) in that direction. The extended lattice in each slot has basis \(y_i,p^{d_i}z\). The multiplicity rows and five pins still have rational coefficients. The extension only provides a basis for testing an already defined form; integral coefficients in the extension imply integral coefficients in the original lattice.
+
+Let \(S\) be the set of transverse arguments in a word. If \(|S|\le2\), at least six rows lie in the five-dimensional quartic Veronese kernel of the split monomial contraction from the [[file:report--independent-octet-depths.org][independent-depth proof]], and the determinant vanishes. If \(|S|\ge5\), at least five rows lie in the four-space \(\mathbf Q_{p^f}^4\otimes z\) (over the chosen unramified field), so it also vanishes. For three transverse slots, the kernel and quotient Vandermonde determinants give the unscaled valuation
+\[
+ \sum_{i\in S}d_i+\sum_{i<j\in S}v_p([y_i,y_j])+\sum_{i<j\in S^c}v_p([y_i,y_j]).
+\]
+For four transverse slots the same formula holds. Expand in the four-space spanned by the transverse rows and its quotient. Each side contributes a four-row cubic Vandermonde, with the complementary projection picking up the frame units \([y_j,z]\). In both cases the valuation is at least \(W(S)\), hence at least \(W(I)\). This proves integrality, including equality cases in the tree inequality.
+
+On evaluation at the five pinned arguments the determinant is exactly, up to sign,
+\[
+ \Delta_{I^c}\Delta_I\prod_{i\in I}[y_i,w_i],\qquad
+ \Delta_J=\prod_{i<j\in J}[y_i,y_j].
+\]
+Both Vandermonde factors have exactly their truncated valuations. For each free slot the two bracket forms divided by \(p^{d_i}\) form a basis of its integral dual. Indeed the determinant of the test lattice has valuation \(d_i\), and the bracket of the two marks has valuation \(d_i\); dividing both rows removes exactly \(2d_i\). The normalized eight determinants therefore evaluate to a tensor-product basis up to individual units. In particular each is primitive. Fixed-product balancing and the five-pin kernel theorem give local generation of the full multilinear block.
+
+* What is left integrally
+:PROPERTIES:
+:ID: org:01a23d11-1345-76f5-b830-2cc00716827d
+:ADDED: [2026-12-03 Thu 11:00]
+:END:
+
+An eight-slot counterexample to integral algebraicity, if one exists, must involve two or three and evade the direction test for every minimizing triple and root. Strict interior branching or repeated marks are necessary at the obstructing prime. Failure of the direction test only obstructs this specific interpolation proof. Multiple minimizing triples can be used before abandoning it. The [[file:report--independent-octet-depths.org][finite-depth reduction]] still applies on fixed rational rays. For ten or more slots the same red/blue cost argument and common transverse basis control the image after pinning; generation of the larger kernel remains open.
