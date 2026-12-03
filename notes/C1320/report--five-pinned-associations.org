@@ -1,0 +1,50 @@
+#+title: Five deep elliptic slots and the image of evaluation on three fixed slots
+#+date: 2026-12-02
+
+* Eight slots across a five-to-three depth gap
+:PROPERTIES:
+:ID: org:01a23a40-6230-7268-bfb9-a27b473b88d7
+:ADDED: [2026-12-02 Wed 21:53]
+:END:
+
+Work at any prime, with \(O=\mathbf Z_p\), \(K=\mathbf Q_p\), and a marked elliptic plane \(V\). The first five test lattices are \(Ou_i+p^{d_i}Ov_i\), where the five lines \(Ku_i\) are distinct and the frames are fixed. The other three test lattices are fixed, with duals \(A_1,A_2,A_3\). These tests describe the multilinear Hodge block of mutually isogenous non-CM elliptic curves. Write \(H\) for its integral invariant forms and \(G\subset H\) for the span of proper products and balanced primitive association classes from rational four-planes. Evaluation on the five distinguished vectors gives a homomorphism to \(T=A_1\otimes A_2\otimes A_3\).
+
+Once the minimum of the five depths is large enough, evaluation maps \(G\) onto the entire rank-eight lattice \(T\). If the shallow lattices lie in a common apartment, then \(G=H\). The thresholds depend on the fixed data, allow unequal depths and require no distinction of the five rays modulo \(p\). For arbitrary shallow lattices all remaining uncertainty lies in the rank-six evaluation kernel in the standard-representation channel. These are statements about the fixed-prime multilinear block.
+
+* Completing a matrix pencil with one prescribed value
+:PROPERTIES:
+:ID: org:01a23a40-6230-7268-bfb9-a27a1eb1fda4
+:ADDED: [2026-12-02 Wed 21:53]
+:END:
+
+Here is the part that works for any number \(r\ge1\) of shallow slots and \(r+2\) distinct deep rays. Put \(U=\prod_{i=1}^r A_i\subset\operatorname{Sym}^r V^\vee\), the image of tensor multiplication. By the [[file:../C1311/report--four-pinned-associations.org::#determinant][integral syzygy construction]], take an \(r\)-by-\((r+1)\) matrix of linear forms whose row \(i\) belongs to \(A_i\) and whose signed maximal minors form an integral basis \(P=(P_0,\ldots,P_r)\) of \(U\). Fix the signs for expansion along a new last row. Set \(u=u_{r+2}\), \(\ell_i(x)=[u_i,x]\), \(\ell(x)=[u,x]\), and \(F=\prod_{i=1}^{r+1}\ell_i\). Choose a basis of \(U\) all of whose members are nonzero at \(u\). Indeed evaluation is a nonzero rational functional, and a basis member with nonzero value may be added to every member with zero value.
+
+For each such basis member \(g=v\cdot P\), \(v\in O^{r+1}\), let \(\lambda\) be a linear form with \(\lambda(u)=1\). Set \(c=g(u)/F(u)\). The polynomial \(cF-\lambda g\) vanishes on the line of \(u\), so \((cF-\lambda g)/\ell=b\cdot P\) for a constant vector \(b\) over \(K\). Append the row
+\[
+ R(x)=\lambda(x)v+\ell(x)b.
+\]
+The resulting square pencil has determinant \(cF\) on its diagonal variable and last row \(v\) at \(u\). Its determinant has distinct rational roots. Normalizing by an invertible value and diagonalizing the other coefficient yields a factorization \(M\operatorname{diag}(\ell_i)N\) over \(K\) with constant invertible matrices. First right-multiply by \(N^{-1}\), which commutes with evaluating distinct variables in the rows and changes the determinant only by a fixed nonzero scalar. Allow each row its own variable \(w_i\) and replace the \(r+1\) column directions by independent variables \(z_j\). The resulting tensor is, up to a nonzero constant, \(\det(M_{ij}[z_j,w_i])\), an association form. The last row variable is the final deep slot. On pinning all deep slots its value on the shallow diagonal is \(g\).
+
+Integrality on all words with every deep slot pinned follows from the first \(r\) row constraints and the integral last row \(v\). Each remaining basis evaluation contains at least one transverse depth factor. A single lower bound on all depths absorbs the denominators of these finitely many evaluations for every chosen basis member. The integral form is primitive because its diagonal after pinning is primitive in \(U\). For fixed depths one may approximate the multiplicity matrix by a rational one closely enough to keep its primitive class modulo \(pH\). The [[file:../C1311/report--grassmannian-normalization.org::#balancing][row-balancing lemma]] realizes that primitive line on the original elliptic product. The residue classes span the diagonal quotient by Nakayama. In particular the argument generates the full shallow diagonal image for arbitrary \(r\), without assuming generation in lower arities.
+
+* Off-diagonal tensors on the three shallow slots
+:PROPERTIES:
+:ID: org:01a23a40-6230-7268-bfb9-a2796e7fa443
+:ADDED: [2026-12-02 Wed 21:53]
+:END:
+
+The [[file:../C1311/report--four-pinned-associations.org::*Integral generation of the shallow multiplication kernel][pair-relation lemma]] generates the kernel of \(T\to U\) by normalized shallow brackets on two slots times integral linear forms on the third. On the remaining five deep and one shallow slot the rational matching invariants evaluate onto all linear forms. Pair the shallow slot with either of two distinct deep rays and pair off the other four rays. Every constant bracket so obtained is nonzero and the two linear forms are independent. Lift an integral basis rationally. On the all-pinned words the lifts are integral by construction, and on all other words a sufficiently large minimum depth absorbs denominators. These integral sextet forms are supplied by the six-slot theorem. Multiplying by the shallow pair realizes the kernel by proper products. The pencil completion now gives the asserted surjectivity to \(T\), including over the two smallest residue fields.
+
+* What evaluation can forget
+:PROPERTIES:
+:ID: org:01a23a40-6230-7268-bfb9-a2781ccc6cd7
+:ADDED: [2026-12-02 Wed 21:53]
+:END:
+
+On making the three shallow variables equal, the rational invariants take values in the cubic symmetric power. The corresponding invariant space has dimension four, the multiplicity of \(\operatorname{Sym}^3 V\) in \(V^{\otimes5}\). Evaluation of the five rays is injective on this space. Indeed the four bracket products with deep pair \((5,i)\) and the other three rays paired with the shallow variable give the diagonal cubics
+\[
+ [u_5,u_i]\prod_{j\le4,\,j\ne i}[u_j,x],\qquad i=1,\ldots,4.
+\]
+Evaluation at \(x=u_i\) proves independence. Therefore any invariant vanishing upon pinning already has zero shallow diagonal before pinning. The shallow rational tensor cube decomposes as \(\operatorname{Sym}^3 V\oplus V^{\oplus2}\), so each such class belongs entirely to the standard-representation channel of the three-to-five cut. The evaluation kernel has rank \(14-8=6\).
+
+For a shallow common apartment the [[file:../C1311/report--association-cuts.org::#contraction][integral contraction theorem]] supplies every integral vector in this channel. In a diagonal word basis the two opposite weight lattices in the multiplicity space have simultaneous elementary divisors. Splitting along the resulting multiplicity lines gives integral contractions. A dummy binary lattice dual to the image on one side absorbs the entire contraction content. The two open sides then have four and six slots respectively, where association generation is known. This proves generation on the octet. A common apartment is used only on the evaluation kernel. For a genuinely branching triple, either generating this kernel or correcting its elements by lifts already in \(G\) would finish the same proof. Configurations without a five-slot depth gap require separate control.

@@ -53,9 +53,9 @@ write under `notes/C1318/`, `notes/C1320/`, `notes/C1313/` and
    varieties isogenous to E^g with glued lattices; first step: test the matroid
    theorem's hypotheses on the smallest glued four-dimensional lattice with all
    elliptic degrees even.
-8. **Optional companion**: integral Tate conjecture for products of elliptic
+8. **Companion card C1321**: integral Tate conjecture for products of elliptic
    curves over finite fields (ordinary via Frobenius torus as the CM case;
-   supersingular via a quaternionic analogue). Needs a card.
+   supersingular via a quaternionic analogue). See [C1321](../C1321/index.org).
 
 Other open cards from this session: C1314 (paper scaffolds; Paper B
 `papers/sym5-fano-selmer/` needs its source reports read before drafting),
@@ -68,4 +68,6 @@ C1319 (split the CM threshold note).
 - **Release preparation.** At `e90c89d59`, the local 31-page PDF passes `make check`; all four packaged supplementary outputs and the Appendix A certificate reproduced. The native replay verified 262 binary rank jobs. The read-only exporter plan selects 36 files and its audit gives zero findings. Release-day rStation screening and author approval precede any mirror. No mirror, external push or deposit was performed.
 - **Eight slots.** `notes/C1320/report--octet-last-row.org` gives the exact functional test on each last-row fibre of the second-order family and computes one explicit detecting disk of measure 1/96. It persists on an octet outside the stretched family, distinguished by the parity distribution of pair distances. Arbitrary finite-depth separation remains open.
 - **Minimal classes.** `notes/C1313/report--minimal-class-cusps.org` computes the rational Hilbert modular cusp forms and tests an explicit indecomposable glued elliptic fourfold. Nonzero rational monodromy has rank four in both families, precluding the direct rank-one matroid test. The report constructs a nonconstant genus-four hyperelliptic family with integral real multiplication by the full real cyclotomic order. The two very-general minimal-class questions are still open.
-- The finite-field Tate companion remains optional; it has no active card.
+- **Glued fourfolds.** [Proper-support curve lattice](../C1313/report--proper-curve-lattice.org) computes the integral Hodge curve lattice modulo all classes on translates of proper abelian subvarieties. It is the additive group of the field of four elements in the path example and of the field of sixteen elements in a second example. In each field the minimal class maps to one. Any cycle representing it must therefore involve a curve generating the whole fourfold.
+- **Five deep slots.** [Five-to-three evaluation](report--five-pinned-associations.org) proves that for five distinct fixed rays and sufficiently large minimum depth, projected abelian subvarieties and proper products generate the entire eight-dimensional pinned image. If the three fixed shallow lattices lie in a common apartment, they generate the full integral multilinear block at every prime. The general branching triple retains a rank-six kernel to address.
+- [C1321](../C1321/index.org) owns the finite-field integral Tate companion.
