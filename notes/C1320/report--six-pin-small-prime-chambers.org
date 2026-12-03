@@ -1,0 +1,142 @@
+#+title: Six-pin quartet products at two and three for all gaps
+#+date: 2026-12-03
+
+* Theorem
+
+Use the ten rays \(u_i=(1,i)\), \(0\le i\le9\), with the first six
+pinned. At \(p=2,3\), take the slot lattices
+\(L_i=\langle u_i,(0,p^{d_i})\rangle_{\mathbf Z_p}\), with pin
+depth \(b+g\) and free depth \(b\). Let \(K\) be the six-pin
+evaluation kernel in the integral multilinear invariant lattice and
+let \(S\) be the quartet-product subgroup from
+[[file:report--six-pin-quartet-products.org][the original test]]. For every integer \(b\ge2\) the nonzero Smith
+valuations of \(S\) in \(K\) are as follows.
+
+| Gap | Nonzero Smith valuations |
+|-----+--------------------------|
+| \(g=0\) | None |
+| \(g=1\) | \(1,1,1\) |
+| \(g\ge2\) | \(1,1,g-1,g\) |
+
+This is a computer-assisted proof for the fixed rays. Each prime uses
+three regions, one for each row. One finite set of pivot inequalities
+covers the whole unbounded region in each case.
+
+There is also an explicit two-column repair. For the pinned arguments
+\((x_i,y_i)\) form the determinant with column \(i\) equal to
+\((x_i,ix_i,i^2x_i,y_i,iy_i,i^2y_i)^{\mathsf T}\). Normalize the line
+it spans to be primitive on the pinned lattices, and tensor it with
+the saturated four-free invariant lattice. Call this subgroup \(U\).
+The determinant is invariant because a common change by
+\(\mathrm{SL}_2\) has determinant one on its six rows. At the pins
+\((1,i)\), the fourth and fifth rows duplicate rows in the first
+block, so the determinant belongs to the evaluation kernel. The
+augmented quotient \(K/(S+U)\) is zero at \(g=0\) and is
+\((\mathbf Z/p)^2\) for every \(g\ge1\), throughout the same range.
+
+* Proof by valuation inequalities
+
+Use the standard rational basis of noncrossing bracket matchings on
+four or six slots. This is the basis used and tested in the original
+report. On the basis words for these slots the coefficients have the
+form \(c_{ij}p^{w_i}\). Here \(c_{ij}\) is the matching evaluation
+on unscaled secondary vectors and \(w_i\) is the sum of the depths of
+the secondary slots in word \(i\). The quartet line is the same
+vanishing linear combination as in the original test. Its coefficients
+have the same form. The additional determinant also has this scaling
+by multilinearity.
+
+Every normalization and elimination uses matrices with entries
+\(c_{ij}p^{r_i-s_j}\), where the exponents are linear in \(b,g\).
+Suppose a pivot is chosen at row \(u\) and column \(v\). Subtraction
+of the pivot contribution in the remaining matrix preserves the
+exponents, since
+\((r_i-s_v)+(r_u-s_j)-(r_u-s_v)=r_i-s_j\).
+The checker therefore computes all updated coefficients over
+\(\mathbf Q\) with no symbolic powers or modular precision limit.
+For a nonzero entry it compares the affine valuation
+\(v_p(c_{ij})+r_i-s_j\) with the pivot's affine valuation. A pivot of
+minimum valuation divides every entry over \(\mathbf Z_p\), so
+clearing its row and column preserves Smith factors. The checker
+certifies this condition at every step, including the steps on each
+quartet line and each complementary sextet, and checks that the
+final residual coefficient matrix is zero.
+
+For each smaller factor, the selected rows of the coefficient matrix
+give an invertible square submatrix \(B\). Multiplying that matrix of
+coefficients by \(B^{-1}\) gives the identity on the chosen rows.
+In the weighted matrix this corresponds to normalizing the selected
+word evaluations to one, with column exponents the weights of those
+words. The checker separately verifies integrality of every entry in
+this normalized matrix. Any integral vector in the rational span
+then has integral coordinates, since the chosen rows recover them.
+This shows that the normalized columns give the whole saturated
+factor, and the 75 product columns are generators of \(S\).
+The determinant and free-quartet saturations add two generators of
+\(U\) by the same procedure.
+
+At each step the checker keeps the smallest constant for each pair
+of coefficients of \(b,g\) in the valuation inequalities. The
+discarded inequalities are weaker at every parameter value. The
+retained inequalities have a nonnegative value at the indicated
+corner and nonnegative slope in every unbounded coordinate.
+The corners are \((2,0),(2,1),(2,2)\), with \(b\) unbounded in all
+three and \(g\) unbounded in the third. Thus the proof covers the
+integer regions, including their boundaries. The six checks for \(S\)
+compare between 720,918 and 812,168 entries per region, which reduce
+to between 18 and 35 distinct slopes. For \(S+U\) there are between
+742,251 and 828,310 entries per region and between 18 and 36 slopes.
+
+The rational rank of the six-pin kernel is 26 by
+[[file:report--six-pin-diagonal.org][the six-pin evaluation theorem]]. This kernel is saturated in the
+ambient word lattice, since it is its intersection with a rational
+vector space. The output has 26 nonzero pivots. Hence their valuations
+give exactly the torsion quotient in \(K\). The certificate gives
+the nonzero valuations as triples \([c_0,c_b,c_g]\) representing
+\(c_0+c_b b+c_g g\), as well as the selected pivots and all retained
+inequality bounds. The pivot records use PARI's one-based indices
+for slots, rows and columns. Unit pivots have valuation zero and
+are omitted from the valuation lists.
+
+* Replay
+
+From the Othello root with PARI/GP 2.17.3, regenerate the symbolic
+certificate and compare it to the tracked result. The separate
+SymPy 1.14.0 replay specializes the lattices at
+\((b,g)=(2,0),(2,1),(2,2),(4,5)\) at both primes, computes its
+saturation by integer Hermite normal form and derives its Smith
+valuations by modular elimination at precision \(p^8\). It checks both
+quotients. This is a cross-check at eight inputs. The inequalities
+provide the proof across the full ranges.
+
+#+begin_src sh
+set -o pipefail
+(cd notes/C1320 && sha256sum -c six-pin-small-prime-chambers.sha256)
+nix shell nixpkgs#pari -c gp -fq -s 512M <<'EOF' | cmp - notes/C1320/six-pin-small-prime-chambers.json
+read("notes/C1320/six-pin-small-prime-chambers.gp");
+iferr(sp_certificate(), E, print(E); quit(1));
+EOF
+uv run --with sympy==1.14.0 python notes/C1320/six-pin-small-prime-chambers-reference.py
+#+end_src
+
+| Tracked input or output | Bytes |
+|-------------------------+-------|
+| =six-pin-small-prime-chambers.gp= | 7283 |
+| =six-pin-small-prime-chambers.json= | 21983 |
+| =six-pin-small-prime-chambers-reference.py= | 2198 |
+| =check--six-pin-quartet-products.py= | 5138 |
+
+The [[file:six-pin-small-prime-chambers.sha256][manifest]] gives the full
+SHA-256 values. Replay trusts exact rational matrix arithmetic, the
+valuation comparisons and the stated rational matching and kernel
+ranks. The ordered rays, the two-depth hypothesis and \(b\ge2\) are fixed
+in this certificate.
+
+* Mystery ledger
+
+The growth with \(g\) is confined to two factors. The determinant repair
+settles whether those growing exponents persist after adding its two
+products. The remaining elementary quotient has two generators at both
+primes. Whether the residual classes admit a uniform geometric
+description in terms of further proper products is open here. This is
+a question about the chosen generators of the kernel.
