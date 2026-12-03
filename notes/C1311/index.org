@@ -162,7 +162,7 @@ The [[file:report--association-cuts.org::#result][C1320 separation investigation
 
 The [[file:report--shallow-octet-separation.org::#theorem][radius-two octet theorem]] proves separation for every configuration in either small-prime ball. Proper products suffice throughout the dyadic ball. Eight ternary orbits need a projected abelian fourfold. The [[file:report--shallow-octet-separation.org::#powers][five-curve calculation]] allows any three multiplicities to grow in either ball.
 
-The [[file:report--endomorphism-order-pruning.org::#tripod][longest-tripod formula]] preserves all invariant evaluation ideals, proper-support lattices and primitive association lines at every prime. Shorten each slot by the decrease in longest tripod length upon deleting it. The radius-two octet theorem therefore also permits up to three arbitrarily deep singleton slots on distinct residue rays.
+The [[file:report--endomorphism-order-pruning.org::#tripod][longest-tripod formula]] preserves all invariant evaluation ideals, proper-support lattices and primitive association lines at every prime. Shorten each slot by the decrease in longest tripod length upon deleting it. The radius-two octet theorem therefore also permits up to three arbitrarily deep singleton slots on distinct residue rays. On eight fixed distinct rays, [[file:report--endomorphism-order-pruning.org::#unbounded][two fourfolds suffice uniformly]] at every prime once the minimum depth is sufficiently large and five depths stay within a fixed distance of that minimum. The other three depths are unrestricted.
 
 Determine whether these generators lift through the full word filtration
 at arbitrary finite depths, starting at two and three. Track the first
