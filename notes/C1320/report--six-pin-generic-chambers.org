@@ -1,0 +1,117 @@
+#+title: The six-pin quotient at generic primes
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23e17-ce6f-71b9-ae39-2511523e1c3c
+:ADDED: [2026-12-03 Thu 15:47]
+:END:
+
+Let \(p\ge7\), \(a\ge b\ge0\), and take the ten marked lattices
+\[
+ L_i=\langle(1,i),(0,p^{d_i})\rangle,\quad
+ (d_0,\ldots,d_9)=(a,a,a,a,a,a,b,b,b,b).
+\]
+Evaluate slots 0 through 5 at their marked vectors \((1,i)\), and let
+\(K\) be the integral invariant kernel. Let \(S\) be the sum, over
+four-subsets of those six pins, of the primitive vanishing quartet line
+times the full invariant lattice on the complementary six slots. Then
+\[
+                  K/S\cong(\mathbf Z/p^{a-b})^2.
+\]
+At \(a=b\), including \(a=b=0\), the quotient is zero.
+
+Let \(T\) be the product of the primitive six-pin Veronese determinant
+with the full invariant lattice on the remaining quartet. It lies in
+\(K\). Its two quartet-basis products repair both missing directions:
+\[
+                          K=S+T.
+\]
+The statement is an equality of local invariant lattices for the
+specified slopes and depths. It does not assert a result for other
+marked configurations or for the primes 2, 3 or 5.
+
+* Integral charts and the monomial calculation
+:PROPERTIES:
+:ID: org:01a23e17-ce6f-71b9-ae39-25108349c83a
+:ADDED: [2026-12-03 Thu 15:47]
+:END:
+
+On each even support use the noncrossing matching basis. In the basis
+\(((1,i),(0,p^{d_i}))\), a word with \(r\) transverse pin slots and
+\(s\) transverse free slots is its zero-depth matching row times
+\(p^{ra+sb}\). Thus every row has a two-component weight \((r,s)\).
+For each vanishing pin quartet and complementary sextet, select a
+minimum-weight invertible row minor at \(b/a=2/5\). Right multiplication
+by its inverse supplies a rational chart. The checker verifies, for
+every nonzero chart coefficient, that its row weight minus the relevant
+pivot-row weight has nonnegative dot product with \((a,b)\) throughout
+\(0\le b/a\le1\). At primes where that minor is a unit, the pivot rows
+are an identity matrix and the chart is therefore a saturated integral
+basis on the entire cone. The same construction handles the primitive
+six-pin line and the free quartet in \(T\).
+
+Form the 1,024-word matrix whose 75 columns are the resulting proper
+quartet-times-sextet generators. In the augmented calculation append the
+two generators of \(T\). Every entry separates into a rational constant
+and the monomial given by its row weight minus its column weight. Exact
+Schur elimination selects 26 pivots, one at a time. At each step the
+checker verifies every surviving entry has weight at least the selected
+pivot weight on the whole cone. Whenever the rational pivot coefficient
+is a unit, elementary row and column operations over \(\mathbf Z_p\)
+are therefore valid. The rational Schur complement preserves the same
+separable weights, so this reasoning applies sequentially to all 26
+pivots. The remaining matrix is exactly zero.
+
+The unaugmented pivot weights are 24 copies of \((0,0)\) and two of
+\((1,-1)\). The augmented weights are all \((0,0)\). Thus their
+nonzero Smith factors in the ambient word lattice are respectively
+\(1^{24},p^{a-b},p^{a-b}\) and \(1^{26}\). The rational six-pin
+kernel has rank 26 and is saturated in that word lattice: it is the
+kernel of an integral evaluation map. Hence these are also the Smith
+factors inside \(K\), proving the two assertions. The inequalities
+include both endpoints. At \((a,b)=(0,0)\), where the ratio is
+undefined, all weight differences evaluate to zero, so the same unit
+pivots and operations apply directly.
+
+* Prime coverage and checks
+:PROPERTIES:
+:ID: org:01a23e17-ce6f-71b9-ae39-250f03b7cd2f
+:ADDED: [2026-12-03 Thu 15:47]
+:END:
+
+The first pivot selection has exceptional primes \(2,3,5,7\). A
+second selection chooses support rows independently modulo 7 and prefers
+Schur pivots which are 7-adic units; its exceptional primes are
+\(2,3,5,11\). The same two exceptional sets occur with and without
+\(T\). Consequently every prime at least 7 is covered by one selection,
+including 7 and 11. The recorded exceptional set contains the prime
+divisors of every support-minor determinant and every rational Schur
+pivot numerator and denominator, not merely those of the final factors.
+
+The checker also independently reconstructs saturated support bases by
+integer Hermite normal form and performs numerical modular Smith
+elimination for \(p=7,11\), at depths \((a,b)=(0,0),(1,0),(1,1),(3,1)\),
+with and without \(T\). These controls check the origin, equal depths,
+and unequal depths including a nontrivial exponent two. They supplement
+the exact symbolic inequalities; they do not replace the cone proof.
+
+* Replay and scope
+:PROPERTIES:
+:ID: org:01a23e17-ce6f-71b9-ae39-250e6b9bf634
+:ADDED: [2026-12-03 Thu 15:47]
+:END:
+
+From the Othello repository root with PARI/GP 2.17.3:
+
+#+begin_src sh
+sha256sum -c notes/C1320/six-pin-generic-chambers.sha256
+nix shell nixpkgs#pari -c gp -fq -s 900000000 notes/C1320/six-pin-generic-chambers.gp > /tmp/six-pin-generic-chambers-check.json
+cmp /tmp/six-pin-generic-chambers-check.json notes/C1320/six-pin-generic-chambers.json
+#+end_src
+
+The [[file:six-pin-generic-chambers.gp][checker]] and [[file:six-pin-generic-chambers.json][canonical output]] are pinned by the
+[[file:six-pin-generic-chambers.sha256][checksum manifest]]. Their sizes are 6,415 and 1,224 bytes. The trusted boundary is PARI exact rational,
+integer and modular arithmetic, together with the matching description
+of invariant lattices and the rank-26 six-pin kernel established in the
+[[file:report--six-pin-diagonal.org][diagonal report]]. No additional geometric conclusion is used.
