@@ -39,6 +39,18 @@ Three questions, if you have time:
   your work with Engel and Schreieder could decide whether it is algebraic on
   such a Hilbert modular family?
 
+Separately, a small observation that grew out of your theorem with Engel
+and Schreieder, which I would be glad for you to use however you like, for
+example as a remark in your sequel. Specializing a real-multiplication
+family to B x B, with B a very general principally polarized fourfold and
+the golden ratio acting by the matrix (0 1; 1 1), your Theorem 1.1 gives
+very general simple abelian 4d-folds with real multiplication by
+Z[(1+sqrt5)/2] whose codimension-two integral Hodge defect is exactly
+(Z/2)^d. The case d = 1 is your Corollary 1.2, and the method is yours; the
+only addition is the choice of family and a lattice saturation count. A
+three-page write-up is here: [write-up link]. I have no plans to publish it
+separately.
+
 The draft is here: [PDF link]. AI systems assisted with the computations and
 with drafting, and my exact-computation system Ergodis served as a discovery
 and validation aid; I have checked the arguments, and the paper says so.
