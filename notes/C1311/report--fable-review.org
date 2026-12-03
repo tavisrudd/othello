@@ -1154,3 +1154,376 @@ six-axis lattice differs from a self-power are two and three.
 6. No compression found for: the separation lemma beyond the six-slot
    shortcut, the totally ramified quartic computation, the intercept of
    the two eightfold families, and the balancing lemma.
+
+* Why: structural explanations
+:PROPERTIES:
+:CUSTOM_ID: why
+:ID: org:01a23943-feae-7729-b2eb-e6dab71b7b12
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+This section proposes reasons, not proofs. Nothing in it was computed
+except where a number is checked against the reports. Each explanation
+carries a test that could refute it. Two of the targets as posed contain
+a premise the reports contradict, and I correct those first because the
+corrections are themselves the explanation.
+
+** Verdict on the candidate frame
+:PROPERTIES:
+:CUSTOM_ID: why-frame
+:ID: org:01a23943-fead-74c6-a32f-f760ca442899
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+The frame "SL₂-invariants of a configuration of lattices on the
+Bruhat–Tits tree, with standard monomials as leading words" is right in
+three places and wrong in two.
+
+Right:
+
+- Identical lattices. The saturated invariant lattice with its
+  noncrossing basis is the first fundamental theorem and standard
+  monomial theory for brackets over \(\mathbf Z\), valid at every prime.
+- A common apartment. The weights \(a_i-b_i\) are a one-parameter
+  subgroup of the torus that diagonalizes all slots, and "unit leading
+  word \(x_iy_j\)" is the statement that brackets are a SAGBI basis of
+  the Plücker algebra of \(\mathrm{Gr}(2,n)\) for a diagonal term order,
+  which holds over \(\mathbf Z\). The apartment theorem is the
+  multilinear part of the toric degeneration of \(\mathrm{Gr}(2,n)\).
+- Tree distance. The primitive pair class is the bracket scaled by
+  \(p\) to the distance between the two vertices (after normalizing
+  homotheties), so the divisor-product lattice is spanned by matchings
+  weighted by total matching length.
+
+Wrong:
+
+- /Small primes are not explained by non-semisimplicity./ The invariant
+  lattice for identical slots is saturated with a unimodular basis at
+  two and three as at every prime, so failure of Jones–Wenzl projectors
+  to be integral costs nothing there: the theorems use invariants, never
+  projectors. And non-divisor classes occur at every prime (the
+  binary-hull quartet exists for all \(p\)). See [[#why-primes][target 3]].
+- /Eight slots is not where straightening stops being unimodular./
+  That already happens at four slots, as soon as the hull has four
+  leaves. Eight slots is where a dimension count turns over. See
+  [[#why-eight][target 1]].
+
+The frame also lacks the object that carries the non-divisor classes.
+That object is the association (Gale) map of the next subsection.
+
+** 1. Why codimension two and three, and what changes at eight slots
+:PROPERTIES:
+:CUSTOM_ID: why-eight
+:ID: org:01a23943-fead-74c6-a32f-f75f45288727
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+Correction of the premise: divisor products do *not* generate in
+codimension two or three. The quotient by divisor products is
+\(p^{\min d_i}\) already on four slots. What holds through six slots is
+that every integral Hodge class is algebraic; what is open at eight is
+that same statement.
+
+Proposed reason. The class of an abelian \(m\)-fold with rows
+\(v_1,\dots,v_{2m}\in\mathbf Q^m\) is the multilinear form
+\(w\mapsto\det(v_i\otimes w_i)\). It is invariant under
+\(\mathrm{SL}_m\) on the rows and \(\mathrm{SL}_2\) on the tests, so it
+is the canonical pairing between the degree-one invariants of \(2m\)
+points in \(\mathbf P^{m-1}\) and those of \(2m\) points in
+\(\mathbf P^1\) (skew Howe duality in \(\bigwedge^{2m}(\mathbf Q^m\otimes\mathbf Q^2)\);
+classically, association of point sets). Both invariant spaces have the
+Catalan dimension \(C_m\). So the rational lines of abelian-subvariety
+classes are the image \(X_m\subset\mathbf P(H_{\mathbf Q})\) of the
+moduli of \(2m\) points in \(\mathbf P^{m-1}\) under its degree-one
+invariants. Count dimensions:
+\[
+ \dim X_m\le(m-1)^2,\qquad \dim\mathbf P(H_{\mathbf Q})=C_m-1 .
+\]
+These are \(1,1\) for \(m=2\); \(4,4\) for \(m=3\); \(9,13\) for
+\(m=4\); \(16,41\) for \(m=5\). For \(m=2\) the map is birational onto
+\(\mathbf P^1\): every rational line is a surface class, which is the
+balanced four-slot proof. For \(m=3\) it is Coble's double cover of
+\(\mathbf P^4\) by six points in the plane: dominant, containing the
+linear planes of the free-row lemma, with the Veronese configuration
+going to the tangent hyperplane of the Segre cubic as the Veronese
+report already observed. For \(m\ge4\) the image is a proper subvariety,
+and the report's "six parameters in a nine-dimensional target" is this
+count restricted to one kernel. Integral generation by primitive points
+of a proper subvariety is a genuinely different problem: its reduction
+modulo \(p\) can lie in a hyperplane or be non-reduced, and that is
+exactly what the tangent-lattice indices 16, 8, 2 show.
+
+So codimension two and three are the two cases in which abelian
+subvarieties of the product sweep out the whole Hodge space projectively.
+
+- Reinterprets: Lemma C of the compressed proof (both cases at once);
+  explains why no free-row argument can work at eight slots.
+- Test: compute the rank of the differential of
+  \(v\mapsto\det(v_i\otimes w_i)\) at a random rational \(8\times4\)
+  matrix. The frame predicts 9 after removing the \(\mathrm{GL}_4\) and
+  row-scaling directions, against a 13-dimensional target, and 4 of 4
+  for a \(6\times3\) matrix. A second test: for a rational line in the
+  six-slot space that is not in any kernel \(W\), the existence of a
+  rational threefold with that line should be governed by a square
+  condition (the branch of Coble's cover).
+- Confidence: high for the dimension count and the \(m=2,3\) statements;
+  moderate that the identification with association is exact in the
+  normalization used.
+
+** 2. Why Catalan numbers, ballot counts and unit leading words
+:PROPERTIES:
+:CUSTOM_ID: why-catalan
+:ID: org:01a23943-fead-74c6-a32f-f75ee5bb6b08
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+Three different reasons are in play and should not be merged.
+
+- /Catalan as a dimension./ \(C_m\) counts standard tableaux of shape
+  \((m,m)\): invariants of \(\mathrm{SL}_2\) in \(2m\) slots. Unit
+  leading words on an apartment are the toric degeneration above.
+- /Ballot numbers as Clebsch–Gordan./ On a tripod each arm is its own
+  apartment, \(d(n,k)\) is the multiplicity of
+  \(\operatorname{Sym}^{n-2k}\) in \(n\) slots, and the triangle
+  conditions at the branch vertex are the fusion rule for three
+  symmetric powers. The tripod basis is an integral Clebsch–Gordan
+  decomposition at one vertex. With a fourth arm the vertex space
+  \((\operatorname{Sym}^{a}\otimes\cdots)^{\mathrm{SL}_2}\) has rank
+  above one and no canonical basis; that is where unimodularity is lost.
+  For CM the group is a torus, invariants are balanced words, and
+  \(\binom{2h}{h}\) counts them directly. The leading-word proof uses
+  the order basis \(1,t\), not torus eigenvectors, which is why it
+  survives ramification: it is a unipotent filtration, not a splitting.
+- /Catalan as a filtration by order of vanishing./ For distinct
+  branches at common depth the integrality test is a weighted Taylor
+  expansion at the marked configuration \([x]\) on the moduli of \(2m\)
+  points of \(\mathbf P^1\). The elementary divisors are \(p^{hd}\) with
+  multiplicity the dimension of the order-\(h\) graded piece of the
+  sections at that point: \(1,1\); \(1,3,1\); \(1,5,7,1\). The second
+  entry is the dimension \(2m-3\) of the moduli space, the last is the
+  unique section of top vanishing order, which is the Veronese
+  determinant. The plane-tree count by height is the same sequence.
+
+- Reinterprets: the apartment, tripod and CM proofs (as instances of
+  degeneration and fusion); the distinct-branch table (as a Hilbert
+  function at a point).
+- Test: check that the height statistic on plane trees with \(m\) edges
+  equals the jet-filtration dimensions for ten slots, where the report
+  gives \(1,15,18,7,1\); the frame predicts second entry \(2m-3=7\) and
+  top entry one in the order-of-vanishing indexing.
+- Confidence: high for the first two, moderate for the third beyond
+  eight slots.
+
+** 3. Why two and three, and why separation works from five on
+:PROPERTIES:
+:CUSTOM_ID: why-primes
+:ID: org:01a23943-fead-74c6-a32f-f75d86dac5c9
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+Correction of the premise: the obstruction is not concentrated at two
+and three. What is special about small primes is the *valence* of the
+tree, \(p+1=\#\mathbf P^1(\mathbf F_p)\).
+
+- Separation is an interpolation argument. The six-slot minors are
+  quadratic in each test slot and need three residue points, available
+  at every prime. The eight-slot determinant has degree four in each
+  slot and needs five, so \(p\ge5\). Nothing else distinguishes those
+  primes.
+- A star with \(2m\) rays needs \(p+1\ge2m\). At small primes
+  configurations are forced to collide modulo \(p\); at two every hull
+  with four leaves is nested binary. Collisions are what make the
+  problem hard, and small primes force them.
+- The six-axis and sharpness numbers are powers of two and three
+  because the gluing of those particular Jacobians is at two and three
+  (polarization with Smith factors \(1,6,6,6,6\); axis degrees
+  \(4,3,12,4,4\)), not for any general reason.
+
+Where non-semisimplicity does enter the wider programme: wherever a
+projector with a factorial is applied integrally. That is the
+antisymmetrizer at two for exterior slots on a surface factor in the
+quartic report, and the symmetric-fifth projector with \(5!\) in C1308.
+It never enters for elliptic factors, whose slots have no repeated
+\(H^1\).
+
+- Test: the tilting hypothesis predicts trouble for identical lattices
+  at two and three; the apartment theorem shows none. A positive test of
+  the valence explanation: in the eight-slot separation, replace the
+  five marks per slot by marks in an unramified quadratic extension at
+  three; separation of residues should then go through, with only the
+  rationality of the resulting planes lost.
+- Confidence: high.
+
+** 4. Why \(p^s\), and what is and is not explained in \(2^{\max(0,N-2)}\)
+:PROPERTIES:
+:CUSTOM_ID: why-depth
+:ID: org:01a23943-fead-74c6-a32f-f75ccebe3f50
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+A block of size \(2r\) vanishes to order \(r-1\) at the configuration,
+so a product over \(k\) blocks vanishes to order \(m-k\). Shifting all
+depths by \(s\) multiplies the order-\(h\) coordinates by \(p^{sh}\).
+The single block has order \(m-1\) and the best decomposable class, a
+two-block product, has order \(m-2\). The difference is one, so the
+quotient grows by exactly one power of \(p\) per unit of depth. The
+slopes two and three in the octet table are the three- and four-block
+products, one further order each. The same reasoning gives
+\(p^{\min d_i}\) for distinct branches: the shallowest slot sets the
+weight of one order of vanishing.
+
+What this does not explain is the intercept: why both binary families
+give \(N-2\) and not \(N\) or \(N-3\). The intercept is a function of
+the contacts among the rays. One observation that might be a law: in
+both families the smallest pendant length of the hull is \(N-3\), and
+\(N-2\) is the distance from a deepest leaf to the hull of the others
+with its nearest sibling removed. I could not derive this.
+
+- Reinterprets: the shift argument in the depth-gap section; the slope
+  table.
+- Test: compute the intercept for a few other eight-ray sets at two and
+  at three and fit it against tree functionals (minimum pendant,
+  pendant after removing a sibling, total contact). The general
+  conjecture to test is that every elementary divisor of \(H\) modulo
+  products is piecewise linear in the edge lengths of the hull.
+- Confidence: high for the slopes, low for any formula for the
+  intercept.
+
+** 5. Why "discriminant of \(F\) odd", and why exactly \(2\mathbf Z[\mathrm{pt}]\)
+:PROPERTIES:
+:CUSTOM_ID: why-quartic
+:ID: org:01a23943-fead-74c6-a32f-f75b086f37bb
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+With a principal polarization, divisors are \(\mathcal O_F\) and the
+report's formula is
+\[
+ D_a\cdot D_b=\operatorname{Tr}(a)\operatorname{Tr}(b)-\operatorname{Tr}(ab)
+            =\operatorname{Tr}_{F/\mathbf Q}(a\,\sigma(b)),
+\]
+with \(\sigma\) the Galois conjugation. The intersection form on the
+Néron–Severi group is the trace form twisted by \(\sigma\), so the
+subgroup of \(H^4=\mathbf Z\) reached by products of two divisors is the
+trace ideal \(\operatorname{Tr}(\mathcal O_F)\). For a real quadratic
+field this is \(\mathbf Z\) when the discriminant is odd and
+\(2\mathbf Z\) when it is even. That is the whole statement, including
+"exactly".
+
+The same theme explains why real ramification is the hard case in
+higher blocks: when \(p\) ramifies in \(F\) the two real embeddings
+coincide modulo \(p\), the residue algebra becomes \(k[u]/u^4\), and
+pair classes become the divided differences
+\((u_i^4-u_j^4)/(u_i+u_j)\). This is the CM counterpart of two rays of
+the tree colliding modulo \(p\). In both settings the classes beyond
+naive products are divided differences along a collision.
+
+- Reinterprets: the obstruction paragraph of the quartic report, as one
+  line.
+- Test: for a CM abelian variety of dimension \(g\) with real
+  multiplication by \(\mathcal O_F\) and principal polarization, the
+  top products of divisors should generate the ideal of values of the
+  corresponding norm-type form; for a cubic field the prediction is a
+  defect exactly at primes where that form's content is not one.
+- Confidence: high for the surface statement.
+
+** 6. Why 64 and 48
+:PROPERTIES:
+:CUSTOM_ID: why-indices
+:ID: org:01a23943-fead-74c6-a32f-f75a3b4b217c
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+Sharpness fibres. With five distinct isogeny classes, \(H\) is the ring
+of diagonal scalars that preserve the gluing kernel, and \(P\) is
+\(\bigoplus d_i\mathbf Z\). So \(H/P\) is the stabilizer of the gluing
+datum inside \(\bigoplus\mathbf Z/d_i\), and the order of the minimal
+class is \(\operatorname{lcm}(d_i)=12\). The gluing is a graph: one
+edge at three (joining \(E_1,E_2\)) forces the diagonal, giving
+\(\mathbf Z/3\); at two the four curves are joined through one connected
+chain along full two-torsion, forcing a common parity and leaving the
+even vectors of weight not one, of dimension \(4-1\). Hence
+\(3\cdot2\cdot2^3=48\).
+
+A tempting law that is false: \(48^2=2304=\prod d_i\), which suggests
+\([H:P]=\sqrt{\prod d_i}\) by a duality. It holds for a genus-two
+Jacobian glued from two elliptic curves along \(n\)-torsion. It fails
+for the Humbert–Edge example of the even-axis report, where the five
+degrees are 2 and the quotient is \(\mathbf Z/2\), not of order
+\(\sqrt{32}\). So 48 is a property of this gluing graph and not of the
+degrees alone.
+
+Six-axis chart. Here \(64=2^{24-18}\) is a difference of two indices and
+I have no structural description of the quotient
+\((\mathbf Z/2)^6\). Two candidates of the right size are the symmetric
+square over \(\mathbf F_4\) of the two-dimensional heart and the
+exterior square over \(\mathbf F_2\) of the four-dimensional heart.
+
+- Test: write generators of \(H_2/P_2\) explicitly and compute the
+  action of the residue operator \(U\) on them; a free module of rank
+  three over \(\mathbf F_4\) selects the first candidate.
+- Confidence: high for 48 as a stabilizer count (given the gluing
+  inputs), low for any reading of 64.
+
+** 7. Why split sources never leave the divisor ring and glued sources do
+:PROPERTIES:
+:CUSTOM_ID: why-glue
+:ID: org:01a23943-fead-74c6-a32f-f7599f9bb01e
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+On a split product every integral Künneth component of a divisor is a
+divisor and integration along a curve factor keeps products of divisors
+inside the ring; every functorial operation is built from these two
+facts. The fundamental class of a connected image is not functorial
+from a split cover: it is the pushforward of the unit *divided by the
+covering degree*. That single division is the only one in the whole
+theory, and it is the lattice statement that a primitive Plücker vector
+can have transversal coordinates with a common factor. Every class
+outside the divisor ring that the reports construct has the form
+\(\frac1I f_*(\rho)\) with \(\rho\) in the divisor ring of a split
+cover and \(I\) the index of the split lattice in the glued one.
+
+- Reinterprets: the closure lemma, the covolume in the class formula
+  and the balancing lemma as three views of one division.
+- Test: for each of the three octet fourfolds, record \(I\) and verify
+  that \(I\) times the generator lies in the divisor ring while no
+  smaller multiple does; the frame predicts that the order of the
+  generator modulo the divisor ring divides \(I\).
+- Confidence: high.
+
+** Programme
+:PROPERTIES:
+:CUSTOM_ID: why-programme
+:ID: org:01a23943-feac-7671-b1c2-490434493497
+:ADDED: [2026-12-02 Wed 17:18]
+:END:
+
+The one statement that would explain targets 1, 2, 4 and 7 at once and
+settle the open case:
+
+/Integral association conjecture./ Let \(E_1,\dots,E_{2m}\) be mutually
+isogenous non-CM complex elliptic curves, \(H\) the integral Hodge
+lattice of the all-singleton block, \(P\subset H\) the span of products
+from complementary proper supports, and
+\(\alpha(v)=\bigl(w\mapsto\det(v_i\otimes w_i)\bigr)\) for a rational
+\(2m\times m\) matrix \(v\). Then \(H\) is generated by \(P\) together
+with the primitive generators of the lines \(\mathbf Q\alpha(v)\).
+Equivalently, for every prime \(p\), the reductions modulo \(p\) of
+\(P\) and of the primitive \(p\)-adic points of the cone over \(X_m\)
+span \(H/pH\).
+
+It is proved for \(m\le3\) by dominance of the association map. By the
+balancing lemma it implies the integral Hodge conjecture in all degrees
+on all products of elliptic curves. A companion statement, weaker but
+checkable on every example already computed, is that the elementary
+divisors of \(H\) relative to \(P\) and to the matching lattice are
+piecewise linear functions of the hull's edge lengths.
+
+First step: on the octet with tangent index 16, sample random rational
+\(8\times4\) matrices, balance each, and compute the index of the span
+of their classes together with \(P\). Index one after a handful of
+samples supports the conjecture for that configuration and shows that
+Veronese rows are not special; a stable index above one would be the
+first evidence against it and would point at a class needing a
+different source.
