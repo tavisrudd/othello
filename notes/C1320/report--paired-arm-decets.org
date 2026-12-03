@@ -120,3 +120,102 @@ accounts for its residue. The argument gives an upper bound and no
 nonzero obstruction. General ten-slot configurations can also lack four
 equal lattices. A separate proof check verified the star content and the
 equivariant doubling map.
+
+* Separation by residue direction
+:PROPERTIES:
+:ID: org:01a23d6f-9338-7491-8a99-616a2d7a99d8
+:ADDED: [2026-12-03 Thu 12:44]
+:END:
+
+There is a stronger result when the external slots occupy at least
+two directions at the hub and \(p\ge5\). For a ten-slot block with
+four equal hub lattices, *any* distribution of the other six among
+those directions gives \(P=H\). In particular the alternatives
+\(3+3,\ 4+2,\ 4+1+1,\ 5+1\) require no bound on contacts within
+the larger arm.
+
+Here is the general mechanism. For \(N=n+2\) external slots, attach
+coefficients \((\lambda_i)_{i=1}^N\), of sum zero, to the fully merged
+invariant. A pair matching
+\([w_i,w_j]\prod_{k\ne i,j}[x,w_k]\) corresponds to
+\(\lambda=e_i-e_j\). To check this correspondence and integrality, pass
+to a finite unramified extension with a frame whose infinity direction
+avoids all occupied directions. Scale primitive continuations by units
+to \(u_i=(1,a_i)\), write \(x=(1,t)\), \(w_i=(h_i,k_i)\), and put
+\(l_i=k_i-th_i\). The matching formula becomes
+\[
+ F_\lambda=\sum_i\lambda_i h_i\prod_{j\ne i}l_j .
+\]
+This follows from \([w_i,w_j]=h_i l_j-h_j l_i\). The rational invariant
+space is spanned by these matchings. The expression is injective in
+the charges: take \(w_i=x\) at just one slot and generic vectors
+elsewhere. In particular the charges are independent of the auxiliary
+frame when the same determinant pairing is used (a frame change can
+be chosen of determinant one). Local coefficients may lie in
+\(\mathbf Q_p\); all spans of lower-support geometric classes are
+taken over \(\mathbf Z_p\).
+
+Give the rational function field in \(t\) its Gauss valuation, the
+minimum valuation of coefficients on polynomials, extended to fractions.
+A homogeneous polynomial in \(x\) is integral exactly when the
+dehomogenization is Gauss-integral. Over the Gauss valuation ring choose
+the basis \(u_i,p^{d_i}x\) for the external slot of depth \(d_i\).
+The determinant \(t-a_i\) is a Gauss unit. At two or more transverse
+arguments the form vanishes. With \(i\) alone transverse its valuation
+is \(d_i+v_p(\lambda_i)\). At the all-primitive word the test is
+integrality of
+\[
+ \sum_i \frac{\lambda_i}{t-a_i}.
+\]
+Indeed the product of the \(t-a_i\) is a unit in the valuation ring.
+These tests are equivalent to coefficient integrality in the original
+slot bases.
+
+Partition the \(a_i\) by residue direction, writing \(A\) for a part
+and \(D_A=\prod_{i\in A}(t-a_i)\). The \(D_A\) are monic with
+pairwise unit resultants. Multiplication of the displayed sum by
+\(\prod D_A\) gives an integral polynomial. Reduction modulo each
+\(D_A\), division by the invertible complementary product in the
+quotient ring, and taking the unique representative of degree
+less than \(|A|\) show that
+\[
+ D_A\sum_{i\in A}\lambda_i/(t-a_i)
+\]
+is integral for each \(A\). Its leading coefficient in degree
+\(|A|-1\) is \(\sum_{i\in A}\lambda_i\). Subtract integral multiples
+of cross-arm pair matchings to make all these sums zero. For instance,
+transfer each sum to one chosen reference arm along a single pair.
+Integrality is preserved, and the adjusted charges restricted to each
+arm separately pass both Gauss tests. The resulting invariant for arm
+\(A\) has degree \(|A|-2\) at the hub; a singleton with zero charge
+contributes nothing. Multiplication by the ordinary brackets for the
+slots outside \(A\) restores its summand in the original invariant.
+All resulting invariants are defined over the base field by the pair
+matching formula and the base-field partition. The unramified extension
+only tested their integral coefficients.
+
+For the ten-slot claim, every part has size \(b\le5\). Its hub degree is
+at most three. At \(p\ge5\) ordinary symmetric polarization is integral
+in these degrees: the coefficient of the weight-\(j\) word is the
+corresponding polynomial coefficient divided by \(\binom{b-2}{j}\).
+The polarized invariant on \(2b-2\le8\) slots is algebraic by the octet
+theorem and its lower-degree inputs. Attach the separate outside
+brackets. This gives an integral proper-product lift of the full
+diagonal, and the preceding kernel argument finishes the proof. The
+same calculation works at three if every part has size at most four.
+At two it gives a full diagonal lift whenever each part has size one,
+two, three or five, since degree three has unit intermediate binomial
+coefficients. Recovery of the labelled decet at two still has the
+factor two from the kernel.
+
+Even in a single arm this gives a small exact description of the
+diagonal lattice. In an affine frame put \(m_r=\sum_i\lambda_i a_i^r\).
+The rational-function test is equivalent to \(m_0,\ldots,m_{N-1}\)
+being integral. Expansion at infinity gives these moments; multiplication
+by the monic \(\prod_i(t-a_i)\) changes the first \(N\) coefficients
+to the numerator coefficients by a unit triangular integral matrix,
+up to ordering and common sign. Here \(m_0=0\). For a decet the
+diagonal target thus has five charge variables, five moment tests and
+the six individual depth bounds. This identifies the target even when
+no cross-arm separation is available. It leaves the realization of its
+primitive directions by integral cycles to be proved in that case.

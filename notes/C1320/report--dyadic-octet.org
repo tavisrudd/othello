@@ -244,6 +244,10 @@ They also show that products of classes of lower codimension suffice in
 the residual shapes, while some other octets genuinely require a
 fourfold class.
 
+An independent Astra check confirmed the integral triple averaging,
+singleton restoration and the rank-twelve calculation. Its check of
+the tree reduction uses the preceding report’s repeated-resident lemma.
+
 The first open block has ten singleton slots in one non-CM class.
 Six-pin evaluation there has a larger kernel. The eight-slot argument
 does not identify its integral generators. No novelty comparison for

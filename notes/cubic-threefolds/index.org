@@ -29,8 +29,7 @@ The [[file:../C1311/report--chat-bridges-and-leads.org][C1311 research map]] con
 [[file:../C1311/report--distinct-branch-catalan-basis.org][distinct-branch integral basis]] and conformal blocks. On explicit [[file:../C1311/report--octet-shift.org::#theorem][eightfolds with comparable depths]], two projected abelian
 fourfolds are required, and both quotient orders can be arbitrarily
 large. The [[file:../C1311/report--octet-triangles.org::#theorem][sharp two-fourfold bound]] covers every sufficiently deep
-common shift on eight distinct fixed rays. The first unrestricted block
-has eight singleton slots in one non-CM isogeny class at arbitrary depth.
+common shift on eight distinct fixed rays. The [[file:../C1320/report--dyadic-octet.org][integral octet theorem]] settles codimension four on every elliptic product and all degrees through nine factors. The first unrestricted block has ten singleton slots in one non-CM isogeny class. The [[file:../C1320/report--paired-arm-decets.org][repeated-hub theorem]] covers some of these in codimension five.
 
 The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
 Its two marked residues at 349 and the local test at seven remain open.

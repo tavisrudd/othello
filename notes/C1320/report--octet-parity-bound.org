@@ -1,6 +1,9 @@
 #+title: Twice every codimension-four integral Hodge class on an elliptic product is algebraic
 #+date: 2026-12-03
 
+The remaining dyadic direction in this intermediate bound is settled in
+the [[file:report--dyadic-octet.org][integral codimension-four theorem]].
+
 * Statement
 :PROPERTIES:
 :ID: org:01a23d51-7d7e-70ca-8c9a-405071838bb6
