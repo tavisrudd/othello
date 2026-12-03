@@ -1,0 +1,115 @@
+#+title: Four proper-product repairs in the six-pin kernel
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23e10-6c95-77d4-ba01-7172af3dd868
+:ADDED: [2026-12-03 Thu 15:39]
+:END:
+
+For the dyadic example in the [[file:report--six-pin-quartet-products.org][quartet-product test]], let
+\(L_i=\langle(1,i),(0,2^{d_i})\rangle\) with
+\((d_0,\ldots,d_9)=(4,4,4,4,4,4,2,2,2,2)\). Evaluate the first six
+slots at \((1,i)\), and let \(K\) be the kernel. Let \(S\) be the sum
+of the 15 vanishing pinned-quartet lines times the full invariant
+lattices on their complementary sextets.
+
+The four explicit elements below are integral combinations of proper
+products, vanish exactly in all 16 free-slot evaluation coordinates,
+and generate
+\[
+             K/S\simeq(\mathbf Z/2)^3\oplus\mathbf Z/4.
+\]
+Their respective orders are 2, 2, 2 and 4. In particular the final
+representative identifies the direction which lifts to order four.
+
+* The representatives
+:PROPERTIES:
+:ID: org:01a23e10-6c95-77d4-ba01-717135921872
+:ADDED: [2026-12-03 Thu 15:39]
+:END:
+
+For each nonempty even slot mask \(B\), let \(D_B\) be the primitive
+Veronese association determinant, with signs and primitive
+normalization fixed by the [[file:report--decet-progression.org][progression formula]] in increasing slot
+order. A mask uses bit \(i\) for slot \(i\). Let \(H_j\) be the product
+of the \(D_B\) for the masks in row \(j\) of the following table.
+The [[file:cert--six-pin-kernel-repair.json][certificate]] lists all 42 products in the chosen basis; only
+the following 15 occur in the representatives.
+
+| j | Support masks | j | Support masks |
+|---+---------------+---+---------------|
+| 0 | 1017, 6 | 1 | 1013, 10 |
+| 2 | 1005, 18 | 4 | 993, 18, 12 |
+| 5 | 989, 34 | 7 | 977, 34, 12 |
+| 9 | 969, 34, 20 | 14 | 765, 258 |
+| 15 | 753, 258, 12 | 16 | 745, 258, 20 |
+| 17 | 729, 258, 36 | 18 | 725, 298 |
+| 27 | 669, 354 | 34 | 533, 298, 192 |
+| 41 | 63, 960 | | |
+
+With these sign conventions the representatives are
+\[
+\begin{aligned}
+ r_1={}&2H_1-6H_5+3H_{18},\\
+ r_2={}&70H_0-144H_1+60H_2-160H_5+10H_{14}+135H_{27},\\
+ r_3={}&-2688H_0+5760H_1-2560H_2-1260H_4+7680H_5
+       +30240H_7-4200H_9\\
+     &-2160H_{15}+1920H_{16}-480H_{17}+19845H_{34},\\
+ r_4={}&H_{41}.
+\end{aligned}
+\]
+The first three have order two and \(r_4\) has order four modulo \(S\).
+The fourth is already one proper product: the six-pin association
+on mask 63 times the free-quartet association on mask 960.
+
+* Exact kernel and quotient checks
+:PROPERTIES:
+:ID: org:01a23e10-6c95-77d4-ba01-7170d4f1a1ed
+:ADDED: [2026-12-03 Thu 15:39]
+:END:
+
+The checker constructs the 42 products and verifies independence modulo
+two in the 1,024 word coordinates. Since the invariant lattice is a
+saturated rank-42 sublattice, the products form its dyadic integral
+basis. The six-pin evaluation matrix has rank 16 modulo two. Choosing a
+16-column unit minor therefore gives a saturated rank-26 integral kernel.
+The checker constructs that kernel explicitly, clearing only odd
+individual denominators, and verifies the entire 16 by 26 evaluation
+matrix is exactly zero.
+
+All 75 quartet-product columns are then expressed exactly in this kernel
+basis; the checker reconstructs every full 1,024-word column, not just
+its selected minor. Their 2-adic Smith valuations are 22 zeros followed
+by \(1,1,1,2\). The four displayed kernel columns extend their reduction
+modulo two from rank 22 to rank 26. Finally, modular elimination modulo
+four checks whether twice each representative lies in the quartet-product
+span. This is equivalent to its exact order here because the Smith check
+shows \(4K\subseteq S\). The first three do and the fourth does not.
+The four elements therefore generate the displayed quotient with the
+claimed orders.
+
+* Replay and scope
+:PROPERTIES:
+:ID: org:01a23e10-6c95-77d4-ba01-716f43c8f9d1
+:ADDED: [2026-12-03 Thu 15:39]
+:END:
+
+From the Othello repository root, with SymPy 1.14.0:
+
+#+begin_src sh
+sha256sum -c notes/C1320/six-pin-kernel-repair.sha256
+uv run --with sympy==1.14.0 python notes/C1320/check--six-pin-kernel-repair.py > /tmp/six-pin-kernel-repair-check.json
+cmp /tmp/six-pin-kernel-repair-check.json notes/C1320/cert--six-pin-kernel-repair.json
+#+end_src
+
+The [[file:check--six-pin-kernel-repair.py][checker]], its imported
+[[file:check--six-pin-quartet-products.py][quartet-product routines]], and its
+[[file:cert--six-pin-kernel-repair.json][canonical result]] have 6,690, 5,138 and 1,184 bytes. The
+[[file:six-pin-kernel-repair.sha256][manifest]] records their SHA-256 hashes. The trusted boundary is
+exact SymPy integer and rational arithmetic and the determinant and
+geometric realization results of the progression calculation. The
+quartet-product test provides an independent Hermite/Smith check of the
+same quotient. This certificate concerns the displayed dyadic input;
+it makes no claim for the analogous prime-three configuration or for
+arbitrary marked lattices.
