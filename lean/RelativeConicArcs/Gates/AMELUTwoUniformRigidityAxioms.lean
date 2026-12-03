@@ -9,7 +9,8 @@ traceless/scalar splitting of Hermitian local generators, the vanishing of the
 traceless generators of a continuous product-unitary ray symmetry, the
 invariance of the defect under exact ray symmetries, and the terminal of the
 conditional decomposition interface.  The final declarations audit the
-lossless transport of that interface through an exact base intertwiner.
+lossless transport of that interface through an exact base intertwiner, the
+singular-value leakage inequalities and the encoded phase-residual estimate.
 -/
 
 open RelativeConicArcs.AMELU.Multipartite
@@ -36,3 +37,6 @@ open RelativeConicArcs.AMELU.Multipartite
 #print axioms IsRayIntertwiner.mul_symmetry
 #print axioms IsUnitaryOperator.mul
 #print axioms relative_approximate_decomposition
+#print axioms RelativeConicArcs.AMELU.singularValue_leakage_sandwich
+#print axioms RelativeConicArcs.AMELU.norm_phaseResidual_le_generator
+#print axioms RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram
