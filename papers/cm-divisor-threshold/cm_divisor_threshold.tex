@@ -22,22 +22,24 @@
 \title{Ramification and Integral Products of Divisors\\ on Abelian Varieties}
 \author{Tavis Rudd\thanks{\texttt{tavisrudd@damnsimple.com}}}
 \date{December 2026}
-\hypersetup{pdftitle={Ramification and Integral Products of Divisors on Abelian Varieties},pdfauthor={Tavis Rudd}}
+\hypersetup{pdftitle={Ramification and Integral Products of Divisors on Abelian Varieties},pdfauthor={Tavis Rudd},pdfsubject={Revision v0.3.0}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Which multiples of the point class are integral combinations of divisor products on a complex
-abelian variety with real or complex multiplication? Under the full
-Hodge-group and maximal-order hypotheses, the index is the content of the
-polarized norm of the totally real field. A prime \(p\) divides this index
-exactly when some ramification index above \(p\) is at least \(p\).
-We give local valuation bounds that agree when every ramification index
-above \(p\) is less than \(2p\). On a simple sextic CM threefold the
-codimension-two divisor index is two precisely when two ramifies in the
-real cubic field, and is one otherwise. Exact lattice computations show
-that divisor products generate in codimensions two and three on every power
-of the Jacobian of \(y^2=x^7-1\). Integral Fourier duality then gives the
-integral Hodge conjecture in every degree on its square.
+Let \(A\) be a complex abelian variety with maximal-order real or
+complex multiplication and the full Hodge group. In codimension \(k\),
+divided powers of divisors generate the integral Hodge classes.
+Ordinary divisor products have index divisible by a prime \(p\)
+exactly when \(k\ge p\) and some ramification index of the real
+field above \(p\) is at least \(p\). The proof identifies the local
+Hodge lattice with a multiplier ring of an exterior power and the
+product image with a symmetric-group transfer ideal. In top degree,
+the index is the content of the polarized field norm. We also
+determine the odd-prime support of the divisor-product index in
+codimensions two and three on powers of simple sextic CM threefolds.
+For the Jacobian of \(y^2=x^7-1\), a computer-assisted calculation
+and integral Fourier correspondences prove the integral Hodge
+conjecture in every degree on its cube.
 \end{abstract}
 
 \input{sections/threshold}
@@ -50,7 +52,7 @@ ring of integers, a prime divides a divisor-product index in some degree
 on some power exactly when a ramification index of the real field above
 that prime is at least the prime.
 \end{conjecture}
-Theorem~\ref{prop:local-content} supplies one implication already on one
+Theorem~\ref{thm:all-degree-threshold} supplies one implication already on one
 factor. Lemma~\ref{lem:unramified-real} excludes primes unramified in the
 real field in every degree. The remaining implication concerns ramified
 primes below the threshold in ramification index.

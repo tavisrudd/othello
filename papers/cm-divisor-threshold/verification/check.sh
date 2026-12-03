@@ -23,6 +23,14 @@ run() {
 python3 check_results.py
 python3 seventh_cyclotomic.py >"$tmp/seventh"
 cmp "$tmp/seventh" seventh_cyclotomic.jsonl
+python3 jacobian_cube.py >"$tmp/cube"
+cmp "$tmp/cube" jacobian_cube.json
+python3 residue_products.py >"$tmp/residue"
+cmp "$tmp/residue" residue_products.jsonl
+"${CXX:-c++}" -O2 -std=c++17 jacobian_cube_pfaffian.cpp -o "$tmp/cube-pfaffian"
+"$tmp/cube-pfaffian" >"$tmp/pfaffian"
+cmp "$tmp/pfaffian" jacobian_cube_pfaffian.txt
+run 1G content-smoke.gp content-smoke.txt CM_DIVISOR_LIBRARY=1
 run 1G conjugation-smoke.gp conjugation-smoke.txt CM_DIVISOR_LIBRARY=1
 run 900M cyclotomic-surface.gp cyclotomic-surface.json
 run 1G rm-fourfold.gp rm-fourfold.json CM_DIVISOR_LIBRARY=1

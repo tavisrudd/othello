@@ -1,18 +1,69 @@
 # Computational checks
 
-The programs compute integral Smith forms and ranks of divisor products in the exterior algebra of the regular CM module. For each sextic field the generator identifies its unique totally real cubic subfield and the unique nonidentity automorphism fixing that subfield. Both uniqueness conditions are checked. The exact field polynomials and per-profile invariant factors are in the JSON outputs.
+The verification programs for v0.3.0 compute divisor-product ranks and
+Smith factors in exterior powers of arithmetic models of CM homology.
+They also compute polarized norm contents with integer arithmetic.
 
-From the paper root, with PARI/GP 2.17.3, Python 3, Bash, `sha256sum`, and `cmp` installed:
+From the paper root, with PARI/GP 2.17.3, Python 3, Bash, a C++17 compiler,
+sha256sum, and cmp installed, run the fast and full replays.
 
 ```sh
 ./verification/check.sh --fast
 ./verification/check.sh --full
 ```
 
-The paths above assume the paper root is the working directory. On NixOS, prefix either command with `nix shell nixpkgs#pari -c`. Both modes check every file in `SHA256SUMS`; `BYTES` records the byte counts of generators and expected outputs. Fast checks exact conjugation selection on 18 fields and replays the cyclotomic-surface and real-multiplication fourfold certificates; it also validates all fourteen fields and their profiles against the stated claims, and independently computes the two singleton ranks needed for the seventh-cyclotomic Jacobian. Full additionally replays closeout, modular ranks, the main trace-ideal table, and the four-factor table. The full replay requests up to 4 GB of PARI stack. The four-factor step uses 3 GB. Outputs are compared byte for byte; replay does not rewrite them. Selection environment variables are cleared so that a restricted run cannot masquerade as a complete replay.
+The Nix shell in the paper root provides these tools. With Nix, prefix
+either command with `nix develop .#manuscript -c`. Both modes verify
+`SHA256SUMS` and compare regenerated outputs byte for byte. `BYTES`
+records the sizes of scripts and outputs. Fast mode runs the residue,
+cube and mixed-norm checks below. It also checks conjugation on 18
+fields, validates the fourteen-field tables, and replays the surface,
+fourfold and seventh-cyclotomic singleton computations. Full mode
+additionally regenerates the field-specific Smith, modular-rank and
+closeout tables. It requests up to 4 GB of PARI stack. Selection
+environment variables are cleared before the replay.
 
-These are trusted program executions, not independent proofs of the Hodge-group identifications or of the formulas relating the matrices to Hodge classes. The scripts use exact arithmetic apart from root-based permanent computations: the trace-ideal quartic-content calculation uses 60-digit precision with a `1e-20` rounding guard, and the closeout local-content calculation uses 100 digits with a `1e-30` guard; its trace-ideal calculation also rounds sums of roots. Those guards are numerical checks, not rigorous error bounds. The remaining finite calculation is limited to the fields and profiles recorded in the certificates. An independent native Ergodis calculation checked eleven binary ranks for the surface case. The integral Smith forms can be reproduced directly with the programs here.
+The programs verify finite matrix and norm calculations. The proofs in
+the paper identify the Hodge group, relate product matrices to integral
+Hodge classes, and apply the Fourier correspondences.
 
+## Odd-prime residue and Jacobian cube
+
+`residue_products.py` enumerates all products of two and three basis
+divisors in the 16 Künneth profiles for the six residue algebras described
+in the paper. The product columns are integral and split by their
+degrees on each factor and algebra component, and by total exponents
+at the real places. `residue_rank.gp` checks each block's exact rank
+and finds a nonzero minor of that size by pivoting modulo 65521. It
+reduces the matrix at every odd prime dividing the minor. In the
+96 records of `residue_products.jsonl`, the only odd rank losses are
+one in profile (6) and two in profile (3,3), both at three and both
+for the models with a totally ramified real cubic. These ranks give
+the number of cyclic factors, with exponent information supplied
+separately where stated in the paper.
+
+`jacobian_cube.py` checks the coefficients of the Eisenstein model
+against its reduction and recomputes the fourteen graded ranks modulo
+seven. They sum to 288, the independent torus weight count in profile
+(3,3,2). `jacobian_cube_pfaffian.cpp` independently uses the basis
+1, ζ, ..., ζ⁵ of the cyclotomic order. It forms 352 divisors from a
+fixed 32-bit generator seeded at 314159265 and computes the divided
+fourth powers by Pfaffians. It scans the deterministically permuted
+exterior basis and finds a 288-square minor after 294 rows, with
+determinant 2 modulo seven in the order recorded by the script.
+The seed determines only which columns and rows witness the rank.
+Both methods use exact arithmetic.
+
+## Polarized norm controls
+
+The norm content scripts compute the determinant of multiplication by
+a generic element in an integral basis. Each coefficient indexed by a
+multiplicity tuple is multiplied by the product of the multiplicity
+factorials. The gcd gives the polarized content. `content-smoke.gp`
+independently evaluates the mixed determinants using inclusion and
+exclusion on basis tuples for the quartic and quintic examples. The
+contents are 8 and 20. The complete quartic and Eisenstein data are
+in the full replay.
 
 ## Fields and ranks
 

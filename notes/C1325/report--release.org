@@ -1,0 +1,98 @@
+#+title: CM divisor threshold v0.3.0 proof and verification report
+#+date: 2026-12-03
+
+* Mathematical result
+:PROPERTIES:
+:ID: org:01a23e11-3eda-7703-808a-2895b074b342
+:ADDED: [2026-12-03 Thu 15:40]
+:END:
+
+The single-variety theorem identifies the local Hodge lattice with the
+multiplier ring of an exterior power of the real order. Divided powers
+generate in every degree. Ordinary divisor products in codimension \(k\)
+have index divisible by \(p\) exactly when \(k\ge p\) and a ramification
+index of the real field above \(p\) is at least \(p\). The top codimension
+is the determinant norm character and recovers the polarized-norm
+content. The proof of the threshold and the underlying finite algebra
+have been checked independently of the implementation.
+
+In powers of a simple sextic CM threefold, the six odd residue models
+rule out odd rank losses in codimension two. In codimension three only
+the real cubic types with a totally ramified place at three have losses,
+one in profile \((6)\) and two in \((3,3)\). The first factor has order
+three by the valuation bounds. The exact exponents in the latter profile
+remain field-specific. The release retains the integral field tables
+and their dyadic claims in the supplement.
+
+For the Jacobian of \(y^2=x^7-1\), integral Fourier correspondences reduce
+the additional middle-degree case on the cube to a profile of rank 288.
+The two exact calculations over seven give full rank. The theorem is
+computer-assisted.
+
+The [[file:report--literature-audit-v030.org][priority addendum]] supports
+the attributions and identifies their limits. The
+[[file:../../papers/cm-divisor-threshold/claim-proof-novelty-ledger.md][claim ledger]]
+contains the per-claim positions. The publication wording makes no claim
+of priority.
+
+* Exact computational checks
+:PROPERTIES:
+:ID: org:01a23e11-3eda-7703-808a-2894feb1a1a1
+:ADDED: [2026-12-03 Thu 15:40]
+:END:
+
+Run from =papers/cm-divisor-threshold= in the committed tree:
+
+#+begin_src sh
+make check
+nix develop .#manuscript -c ./verification/check.sh --full
+#+end_src
+
+The [[file:../../papers/cm-divisor-threshold/verification/README.md][verification guide]]
+gives the inputs and algorithm for each exact computation. The
+[[file:../../papers/cm-divisor-threshold/verification/SHA256SUMS][checksum manifest]]
+and [[file:../../papers/cm-divisor-threshold/verification/BYTES][byte counts]]
+identify the public scripts and outputs. Full replay uses the pinned Nix
+development shell and requests up to 4 GB of PARI stack.
+
+- The six residue models cover the two relative quadratic types over
+  each ramified cubic place or over both places of real splitting type
+  \((2,1)\). There are 96 model/profile cases. A checked integer rank
+  and an exact nonzero maximal minor bound the list of primes in each
+  block. Reduction at those odd primes gives only the four recorded
+  rank losses. The independent torus weight count agrees with the sum
+  of the exact characteristic-zero ranks.
+- The cube calculation checks the Eisenstein power basis at seven
+  and uses graded exterior products in Python. The independent
+  C++17 implementation takes 352 deterministic divisor combinations
+  in the cyclotomic basis and evaluates divided fourth powers by
+  Pfaffians. After 294 rows it finds a 288-square minor of determinant
+  two modulo seven. The [[file:../C1313/report--cm-jacobian-cube.org][prior graded PARI calculation]]
+  with alternating-entry checks also replays byte for byte.
+- Exact coefficients of the norm polynomial replace the previous
+  rounding guards. Independent mixed determinants by inclusion and
+  exclusion confirm the controls \(x^4-4x^2+2\) and \(x^5+2\),
+  of contents 8 and 20. The complete closeout output is unchanged
+  after replacing the local valuation calculations by exact arithmetic.
+
+These programs verify the arithmetic matrices and norm coefficients.
+The derivation of the lattice and its relation to algebraic cycles
+belongs to the paper proofs.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23e11-3ed9-73fe-95fb-dbde08c8e2f8
+:ADDED: [2026-12-03 Thu 15:40]
+:END:
+
+- The threshold in non-top degree comes from residue tuples with a
+  repeated point. One can place \(p\) copies of such a point in every
+  admissible degree from \(p\) through the dimension, including the
+  norm character in top degree.
+- The residue rank detects the number of cyclic factors. A uniform
+  computation of their exponents in \((3,3)\) requires more than the
+  residue-algebra result.
+- The exact coefficient formula settles the verification of the norm
+  examples. A closed local valuation formula for higher ramification
+  remains open beyond the bounds in the paper. Higher powers of the
+  Jacobian also introduce profiles outside the cube theorem.

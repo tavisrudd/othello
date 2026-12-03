@@ -1,75 +1,203 @@
-\section{The point class}\label{sec:threshold}
-On a principally polarized abelian surface with real quadratic multiplication,
-divisor intersections are values of a bilinear trace form. Its values can all
-be even, although a point on the surface has degree one. In higher dimension
-one must polarize a norm in as many variables as there are embeddings of the
-real field. The divisibility of the resulting multilinear form measures the
-failure of ordinary divisor products to generate the point class.
+\section{The divisor-product threshold}\label{sec:threshold}
+Divisors on a complex abelian variety can have a common factor in all
+their top intersection numbers, even though the point lattice has a
+generator of degree one. Under the full Hodge-group hypothesis this
+factor comes from repeated residue embeddings in the real
+multiplication algebra. The same repetitions control the index of
+divisor products below top degree.
 
 Let \(F\) be totally real of degree \(g\), with ring of integers \(\cO_F\).
-Write \(T_F(a_1,\ldots,a_g)\) for the coefficient of \(t_1\cdots t_g\)
-in \(\Nm_{F/\Q}(\sum t_i a_i)\). Equivalently it is the permanent of the
-matrix of conjugates of the \(a_i\). Write \(c(F)>0\) for the gcd of all
-its integral values. The norm itself takes the value one. Passing from the
-norm to its polarization changes this gcd.
+Assume that the complex abelian \(g\)-fold \(A\) has multiplication by
+\(\cO_F\) with Hodge group \(\operatorname{Res}_{F/\Q}\mathrm{SL}_2\)
+in its standard representation, or multiplication by \(\cO_K\) for
+a CM quadratic extension \(K/F\) with Hodge group the full norm-one
+torus. For \(1\le k\le g\) let \(H_k\) be the integral Hodge lattice
+in \(H^{2k}(A,\Z)\), and let \(P_k\) be the span of products of \(k\)
+integral divisor classes. Put \(D^{[j]}=D^j/j!\).
 
-\begin{theorem}[Ramification threshold]\label{prop:local-content}
-For each prime \(p\), with local ramification indices \(e_v\) and residue
-degrees \(f_v\) in \(F\),
+\begin{theorem}[All-degree threshold]\label{thm:all-degree-threshold}
+The products of divided powers of integral divisors of total
+codimension \(k\) span \(H_k\). The index \([H_k:P_k]\) is finite.
+For each prime \(p\),
+\[
+ p\mid[H_k:P_k]
+ \quad\Longleftrightarrow\quad k\ge p
+ \quad\text{and some }v\mid p\text{ has } e_v\ge p .
+\]
+No principal polarization is required.
+\end{theorem}
+
+The proof uses a local determinant pairing to represent a Hodge class
+by an operator on an exterior power of the real order. Symmetric tensors
+act on that exterior power. Their orbit sums give divided powers, while
+their transfers, which sum over the whole permutation group, give ordinary
+products. The stabilizer of a residual tuple measures the difference.
+
+\subsection{Hodge classes as operators}\label{sec:hodge-operators}
+
+Put \(R=\cO_F\otimes\Z_p\) and \(F_p=F\otimes\Q_p\). The homology
+lattice is free of rank two over \(R\), since it is torsion free and
+\(R\) is a product of discrete valuation rings. Choose an \(R\)-basis
+\(x,y\) and a generator \(\delta\) of the trace dual. For \(a\in F_p\)
+let
+\[
+ D_a(u,v)=\Tr_{F_p/\Q_p}(a\delta\det_R(u,v)).
+\]
+In a splitting field the homology is a sum of two-dimensional planes.
+The alternating pairing on each plane is invariant under its
+\(\mathrm{SL}_2\) or its norm-one torus. Invariants in the exterior
+algebra arise by choosing either degree zero or the determinant line
+of degree two in each plane. In particular \(D_a\) is invariant.
+The determinant takes every value in \(R\), so \(D_a\) is integral
+exactly for \(a\in R\). By Lefschetz's theorem on \((1,1)\)-classes
+these are the \(p\)-adic divisor classes.
+
+All degree-\(2k\) rational invariants lie in the component of exterior
+bidegree \((k,k)\) for \(Rx\oplus Ry\). The perfect pairing \(D_1\)
+identifies that component with \(\operatorname{End}_{\Z_p}(L_k)\),
+where \(L_k=\bigwedge^k_{\Z_p}R\). Choose the sign that orders the
+paired factors as \(x_1,y_1,\ldots,x_k,y_k\). In this convention the
+minors of the pairing matrix give
+\[
+ D_a^{[k]}\longleftrightarrow \bigwedge^k m_a ,
+ \qquad  m_a(b)=ab.
+\]
+The divided powers are integral, as for every integral alternating
+two-form. The integral Hodge lattice is the intersection with the
+rational invariant subspace. This intersection and the product image
+commute with flat base change.
+
+Let \(B=R^{\otimes k}\), let \(T=B^{S_k}\), and write \(E\) for the image
+of \(T\) acting on \(L_k\). This action is defined by componentwise
+multiplication on alternating tensors. Equivalently one can use the
+integral injection of the exterior power into the tensors by
+antisymmetrization. Symmetric operators commute with permutations
+and preserve the alternating tensors over the torsion-free base.
+After splitting \(F_p\), the tensor idempotents grouped by \(k\)
+distinct embeddings act as the projections onto the coordinate lines
+of \(L_k\). Thus \(E\otimes\Q_p\) is the rational algebra of Hodge
+operators, diagonal in those coordinates. The integral Hodge lattice
+is its multiplier ring
+\[
+ (E\otimes\Q_p)\cap\operatorname{End}_{\Z_p}(L_k).
+\]
+
+We show that this ring is \(E\). After finite unramified extension
+to a discrete valuation ring \(W\), \(R_W=R\otimes W\) is monogenic.
+Indeed, split its residue fields and take a uniformizer in each
+totally ramified factor. Shift these generators so their residues
+are distinct, enlarging the residue field if needed. Their minimal
+polynomials are pairwise comaximal over \(W\). The resulting generator
+\(z\) gives \(R_W=W[z]\).
+The exterior power of a monogenic algebra is cyclic for symmetric
+polynomials in the \(k\) tensor slots
+\cite[Main Theorem~0.6]{LaksovThorup}. In the present case this
+follows by writing the antisymmetrization of
+\(z^{i_1}\wedge\cdots\wedge z^{i_k}\) as the alternant
+\(\det(z_b^{i_a})\). In polynomial variables each such alternant
+is divisible over \(W\) by the Vandermonde determinant and the
+quotient is symmetric. Evaluation in \(R_W^{\otimes k}\) expresses
+the exterior basis element as a symmetric operator applied to
+\(1\wedge z\wedge\cdots\wedge z^{k-1}\).
+Consequently \(L_k\otimes W\) is cyclic and faithful for \(E_W\),
+hence its regular module. Every integral operator commuting with
+\(E_W\) is then multiplication by an element of \(E_W\). This applies
+to the multiplier ring since its rational algebra is commutative.
+Faithful flatness gives the equality over \(\Z_p\).
+
+\subsection{Transfer and the residual tuples}
+
+For any \(\Z_p\)-basis \(b_i\) of \(R\), the orbit sums of its tensor
+basis span \(T\). In the action of \(T\) on \(L_k\), these sums are
+the coefficients of \(\bigwedge^k m_{\sum t_i b_i}\).
+Under the pairing they are the products
+\(\prod_i D_{b_i}^{[m_i]}\) for \(\sum_i m_i=k\). They generate
+\(E\). Completing at all \(p\) and using density of integral divisors
+establishes the divided-power statement over \(\Z\).
+
+The transfer \(\operatorname{Tr}_{S_k}\colon B\to T\) sums all
+permutations. The transfer of a basis tensor multiplies its orbit
+sum by \(\prod_i m_i!\) where \(m_i\) are the multiplicities in the
+tensor. These images correspond to ordinary products. The transfer
+image is an ideal of \(T\). Thus the ordinary-product quotient has
+the description
+\begin{equation}\label{eq:tate-quotient}
+ (H_k/P_k)\otimes\Z_p
+   = E/\operatorname{Tr}_{S_k}(B)E
+   \cong \widehat H^0(S_k,B)\otimes_T E .
+\end{equation}
+Here \(\widehat H^0\) denotes invariants modulo transfer. Over
+\(\Q_p\) the transfer is surjective, so the index is finite.
+
+To test the quotient modulo \(p\), split the residue fields and
+work over the residue field of \(W\). The reduction of \(R_W\) has
+one local factor of length \(e_v\) for each of the \(f_v\) residue
+embeddings above each \(v\mid p\). Tensoring the local-factor
+decomposition gives an idempotent for each ordered tuple of such
+factors. Summing those idempotents over an orbit gives the
+idempotent for a multiset \(\mu\) of size \(k\).
+The orbit-sum basis identifies \(T/pT\) with the invariants of the
+residual tensor algebra. In each orbit component the common residue
+evaluation has nilpotent kernel and residue field equal to the
+base residue field. Its idempotent acts on the exterior power
+as the projection onto the tensor product of local exterior powers
+of degrees \(\mu_i\). This projection is nonzero exactly when
+\(\mu_i\le e_i\) at each residual point \(i\). These are all the
+residual characters of \(E_W\), since its action on the exterior
+power remains faithful after reduction by the regular-module
+description.
+
+At such a character the transfer evaluated on \(b\in B/pB\) is
+\(\prod_i\mu_i!\) times the sum of the distinct ordered residue
+evaluations of \(b\) in the orbit. The distinct evaluations are
+independent, as seen by applying them to the corresponding
+idempotents. Hence the transfer vanishes at the character exactly
+when some \(\mu_i\ge p\). This is the stabilizer-order test for
+transfer \cite[Theorem~2.1]{ShankWehlau}. The quotient modulo \(p\)
+is nonzero exactly when an admissible multiset has an entry at
+least \(p\). Such a multiset exists precisely under the two
+conditions of Theorem~\ref{thm:all-degree-threshold}, since the
+total available multiplicity is \(g\ge k\).
+
+\subsection{The point lattice and the norm}
+
+Write \(T_F(a_1,\ldots,a_g)\) for the coefficient of \(t_1\cdots t_g\)
+in \(\Nm_{F/\Q}(\sum t_i a_i)\). Equivalently it is the permanent of
+the matrix of conjugates of the \(a_i\). Let \(c(F)\) be the positive
+gcd of its values on \(\cO_F\).
+
+\begin{proposition}[Divisor intersections]\label{prop:permanent-point}
+Under the hypotheses above, products of \(g\) integral divisors
+span \(c(F)\Z[\pt]\).
+\end{proposition}
+\begin{proof}
+For \(k=g\) the symmetric-tensor action on \(L_g\) is a scalar
+character. On \(a^{\otimes g}\) it acts by \(\det m_a=\Nm(a)\).
+This is the determinant norm character
+\cite[\S3.1]{Ferrand}. The pairing identifies \(D_1^{[g]}\) with
+a generator of top cohomology. Taking the coefficient of
+\(t_1\cdots t_g\) in the divided power of \(D_{\sum t_i a_i}\)
+gives the local index ideal, hence the result at all primes.
+In this degree \eqref{eq:tate-quotient} is base change of Tate
+cohomology along the norm character.
+\end{proof}
+
+\begin{theorem}[Valuation bounds]\label{prop:local-content}
+With local ramification indices \(e_v\) and residue degrees \(f_v\),
 \[
  \sum_{v\mid p,\,e_v\ge p} f_v
  \ \leq v_p(c(F))\leq \sum_{v\mid p} f_v\,v_p(e_v!).
 \]
-In particular \(p\mid c(F)\) precisely when some \(e_v\ge p\). The bounds
-coincide whenever all \(e_v<2p\).
+The bounds coincide whenever all \(e_v<2p\).
 \end{theorem}
 
-\begin{proposition}[Divisor intersections]\label{prop:permanent-point}
-Let \(A\) be a complex abelian \(g\)-fold. Assume either that \(A\) has
-real multiplication by \(\cO_F\) with Hodge group
-\(\operatorname{Res}_{F/\Q}\mathrm{SL}_2\) in its standard representation,
-or that it has multiplication by \(\cO_K\) for a CM quadratic extension
-\(K/F\) and Hodge group the full norm-one torus.
-Products of \(g\) integral divisor classes span exactly
-\(c(F)\Z[\pt]\). The assertion does not require a principal polarization.
-\end{proposition}
-
-For a principally polarized real multiplication surface, the intersection
-matrices of Bauer and Bornträger recover the bilinear trace form
-\cite{Bauer}. Grieve expresses divisor self-intersections through reduced
-norms \cite{Grieve}. Polarization gives the mixed intersection form.
-The arithmetic question here concerns the ideal of all its values on
-independent integral arguments. Bhargava's factorial ideals for
-integer-valued polynomials \cite{Bhargava} supply a related setting for
-fixed divisibility. Our threshold follows directly from the ramification
-of the real algebra.
-
-\begin{proof}[Proof of Proposition~\ref{prop:permanent-point}]
-Work on \(H_1(A,\Z_p)\). This is free of rank two over
-\(R=\cO_F\otimes\Z_p\), a product of discrete valuation rings. Indeed
-it is torsion free on each factor and the rational homology has dimension
-two over \(F\). Fix an \(R\)-basis and a generator \(\delta\) of the trace
-dual of \(R\). For each \(a\in F\otimes\Q_p\) put
-\(D_a(x,y)=\Tr_{F_p/\Q_p}(a\delta\det_R(x,y))\), where
-\(F_p=F\otimes\Q_p\). These forms are invariant, and span the rational
-invariant alternating forms. Over a splitting field, in the real
-multiplication case each standard two-dimensional summand supplies just
-its determinant. For the full CM torus the only opposite weight pairs
-likewise occur inside the same real summand. There are \(g\) independent
-forms in either case. The values of the determinant contain all of \(R\).
-Trace duality therefore makes \(D_a\) integral precisely for \(a\in R\),
-and \(D_1\) is unimodular. Integral Hodge classes here are divisors by
-Lefschetz's theorem on classes of type \((1,1)\). Intersecting a rational
-subspace with its integral cohomology lattice commutes with flat base
-change to \(\Z_p\).
-
-Over a splitting field, \(D_a\) multiplies the alternating form on the
-\(i\)-th plane by \(a^{(i)}\). Taking Pfaffians gives
-\(D_a^g/g!=\Nm(a)D_1^g/g!\), and \(D_1^g/g!\) is a unit times the
-point class by unimodularity. Taking the coefficient of \(t_1\cdots t_g\)
-proves the asserted local equality of ideals. The integral equality
-follows at all primes.
-\end{proof}
+For a principally polarized real multiplication surface, the
+intersection matrices of Bauer and Bornträger recover the bilinear
+trace form \cite{Bauer}. Grieve expresses divisor self-intersections
+through reduced norms \cite{Grieve}. Here the ideal is generated by
+the mixed values of the polarized norm. Bhargava's factorial ideals
+for integer-valued polynomials give a related setting for fixed
+divisibility \cite{Bhargava}.
 
 \begin{proof}[Proof of Theorem~\ref{prop:local-content}]
 The values on tuples of basis vectors generate the content ideal.
@@ -92,6 +220,18 @@ on \(e\) copies of one is \(e!\) in \(W\). A generator of the content ideal thus
 valuation exactly when \(e\ge p\). For \(p\le e<2p\) this valuation is
 one. Summing valuations over the factors gives both bounds.
 \end{proof}
+
+The content can be computed without passing to the conjugates of a basis.
+For an integral basis \(b_1,\ldots,b_e\) of a local factor, expand its norm
+\[
+ \Nm\Bigl(\sum_j X_j b_j\Bigr)=\sum_{|m|=e}N_m X^m.
+\]
+On the tuple with \(m_j\) copies of \(b_j\), the mixed coefficient is
+\(N_m\prod_j m_j!\). This follows by substituting a sum of \(m_j\)
+distinct variables for each \(X_j\). Thus the content is the gcd of
+these integers, or their generated ideal over the local base. The
+verification programs compute the coefficients from the determinant
+of the integral multiplication matrix.
 
 \begin{example}[Strict upper bound]\label{rem:content-not-factorial}
 Take \(p=2\) and \(\pi^5=-2\) in a totally ramified local field.

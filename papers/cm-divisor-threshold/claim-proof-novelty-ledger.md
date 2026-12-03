@@ -4,14 +4,14 @@
 
 | ID | Manuscript statement | Proof and scope |
 |---|---|---|
-| C1 | `prop:permanent-point` | Local trace-dual determinant pairing and splitting-field Pfaffian. Full RM or nondegenerate CM, maximal order. |
-| C2 | `prop:local-content` | Polarization of the determinant of multiplication modulo the base uniformizer. Two bounds and the exact support in every degree. |
+| C1 | `prop:permanent-point` | Local trace-dual determinant pairing and the top exterior power of multiplication. Full RM or nondegenerate CM, maximal order. |
+| C2 | `prop:local-content` | Polarization of the determinant of multiplication modulo the base uniformizer. Two valuation bounds in top degree. R1 gives the support in every degree. |
 | C3 | `rem:content-not-factorial` | Explicit fifth-root permanent and power-basis lower bound give valuation exactly two. |
 | C4 | `thm:quartic-cm`, `ex:zeta5` | Local invariant tensors, two graded integral Smith matrices, odd-prime exterior projection and the unramified-real lemma. |
 | C5 | `thm:sextic-cm` | Norm, adjugate and local span on one threefold. The Jacobian assertion uses the Abel curve and a point. |
 | C6 | `lem:unramified-real` | Integral determinant and quadratic tensors with unit leading words. Applies on powers in all degrees under the stated hypotheses. |
-| C7 | `prop:sextic-powers` | Finite profile computations on fourteen specified fields. Two large profiles checked on three of them. |
-| C8 | `cor:zeta7` | CM type, independent graded matching matrices in four and six tensor slots at seven, integral alternation, C6 elsewhere, and Fourier duality for products of Jacobians. The broad C7 tables provide a second verification. |
+| C7 | `prop:sextic-powers` | Odd-prime rank losses on all sextic CM fields via six residue models. Fourteen specified integral field computations support the supplementary field-specific claims. |
+| C8 | `cor:zeta7` | CM type, independent graded matching matrices in four and six tensor slots at seven, integral alternation, C6 elsewhere, and Fourier duality for products of Jacobians. R5 handles the additional profile on the cube. |
 | O3 | `conj:cm-threshold` | Prime support on all powers in every degree is conjectural. The very general quartic real-multiplication minimal class is an open question. |
 
 The [cold referee report](../../notes/C1319/cold-referee-report.md) verifies the threshold and independently reconstructs the seventh-cyclotomic matching ranks. The revised proof of C8 includes that short route and the supplement supplies the complete C7 field data.
@@ -22,20 +22,18 @@ The [cold referee report](../../notes/C1319/cold-referee-report.md) verifies the
 
 The source comparison and access limits are in [the literature audit](../../notes/C1319/literature-audit.md). The published portfolio quotes N1. The abstract and README describe results without priority claims.
 
-### v0.3.0 candidates
+### v0.3.0 claim and priority record
 
-This ledger records the claim scope before manuscript changes. The priority
-addendum and independent checks below gate the revised text. These entries
-make no claim of priority.
+These claims use descriptive wording throughout. The [priority audit addendum](../../notes/C1325/report--literature-audit-v030.org) records the sources, read depth and access limits for each row. The [release report](../../notes/C1325/report--release.org) records the proof and computational checks.
 
 | ID | Candidate | Priority boundary and check |
 |---|---|---|
-| R1 | All-degree threshold on one maximal-order RM or nondegenerate CM abelian variety | The exterior-power algebra is standard. The application identifies the integral Hodge multiplier ring, gives divided-power generation, and computes the support of the ordinary-product index, including the top-degree norm. Independently check the integral lattice, the degree range, and the residual-character computation. |
-| R2 | Transfer description of the divisor-product quotient | The Tate group and norm character are standard constructions. The application identifies the cokernel via base change to the image on the exterior power. Independently check the base change and stabilizer evaluation. |
-| R3 | Odd-prime residue types of sextic CM divisor products | The local algebra types use standard ramification theory. The finite ranks apply to the stated residue models. Separate the prime support and the number of factors from any inference about their exponent. |
-| R4 | Exact polarized-norm content certificate | The coefficient identity follows from multinomial expansion. Exact integer matrix norms compute the existing examples. The high-ramification closed formula remains unasserted. |
-| R5 | Integral Hodge on the cube of the seventh-cyclotomic Jacobian | The Hodge group and integral Fourier correspondence are imported. The additional rank-288 block is computer-assisted and requires a second check over seven. |
-| N2 | Kahn and Engel–de Gaay Fortman–Schreieder | Kahn gives divided powers in étale Chow and asks an integral cycle-class question. Engel–de Gaay Fortman–Schreieder study integral algebraicity of minimal classes and integral Fourier implications. The fourfold question is a specified instance. Verify exact scope and citations in the priority addendum. |
+| R1 | `thm:all-degree-threshold` | Laksov–Thorup supply the cyclic exterior-power module over the factorization algebra. Here it identifies the single-variety Hodge multiplier ring, proves divided-power generation, and gives the ordinary-product prime support for \(1\le k\le g\). |
+| R2 | `eq:tate-quotient` and `prop:permanent-point` | Tate invariants modulo transfer and Ferrand’s determinant norm character give the quotient after scalar extension. The residual stabilizer test is the analogue of Shank–Wehlau’s theorem on modular invariants. |
+| R3 | `prop:sextic-powers` | Standard local algebra reduces the rank test to six residue models. The exact integer matrices give odd prime support and the number of factors. The exponent in profile (3,3) is recorded only on the field list in the supplement. |
+| R4 | Exact polarized-norm content certificate | The multinomial coefficient identity computes the existing quartic and Eisenstein examples with integer determinants. The high-ramification valuation beyond the proved bounds remains open here. |
+| R5 | `thm:zeta7-cube` | Emory–Goodson cite Shioda for rational divisor generation on every power. Beckmann–de Gaay Fortman give integral Fourier transport. The integral computation at seven has two independent constructions of the rank-288 image. |
+| N2 | Kahn and Engel–de Gaay Fortman–Schreieder | Kahn’s Question 1.11 specializes to the algebraicity question for divided cubes on the real-multiplication fourfold locus. Engel–de Gaay Fortman–Schreieder determine the integral cycle-class image for the very general principally polarized fourfold in the full moduli space. |
 
 ## Transferred proof-development record
 

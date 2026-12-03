@@ -56,15 +56,10 @@ hermitianTest(pol) = {
 
 \\ ---- local content of the permanent form on Z[pi] for an Eisenstein polynomial at p ----
 localContent(pol,p) = {
-  localprec(100);
-  my(e=poldegree(pol), r=polroots(pol), content=0);
-  my(P=matrix(e,e,i,k,r[i]^(k-1)));
-  forvec(v=vector(e,i,[1,e]),
-    my(value=0);
-    forperm(e,s,value+=prod(i=1,e,P[s[i],v[i]]));
-    require(abs(value-round(real(value)))<1e-30, "permanent is not close to an integer");
-    content=gcd(content,round(real(value))), 1);
-  my(traceIdeal=0); for(k=0,e-1, traceIdeal=gcd(traceIdeal,round(real(sum(i=1,e,r[i]^k)))));
+  my(e=poldegree(pol), powers=vector(2*e-1,k,lift(Mod(x^(k-1),pol))));
+  my(multiplication=vector(e,k,matrix(e,e,i,j,polcoef(powers[k+j-1],i-1))));
+  my(content=polarizedContent(multiplication), traceIdeal=0);
+  foreach(multiplication,M, traceIdeal=gcd(traceIdeal,trace(M)));
   [valuation(content,p), valuation(e!,p), valuation(traceIdeal,p)]
 };
 models = {[

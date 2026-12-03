@@ -2,7 +2,23 @@
   "schema": "cm-divisor-threshold-evidence-v1",
   "evidence": {
     "sextic-power-replay": {
-      "role": "The fast replay checks field/profile assertions against all tables, recomputes the surface and fourfold controls and independently certifies the seventh-cyclotomic application by graded matching ranks. Full replay regenerates the sextic tables, including divided-square and graph tests.",
+      "role": "The fast replay checks field/profile assertions against all tables, recomputes the surface and fourfold controls and independently certifies the seventh-cyclotomic application by graded matching ranks. Full replay regenerates the sextic tables, including divided-square and graph tests. Exact polarized norm checks support the arithmetic examples.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "./verification/check.sh --fast",
+        "./verification/check.sh --full"
+      ]
+    },
+    "residue-products": {
+      "role": "Computes all codimension-two and codimension-three product ranks on the six odd residue types. Exact ranks and nonzero integer minors bound the odd reduction tests.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "./verification/check.sh --fast",
+        "./verification/check.sh --full"
+      ]
+    },
+    "jacobian-cube": {
+      "role": "Checks the rank-288 block by graded exterior products from the Eisenstein basis and independently by a Pfaffian minor in the cyclotomic basis.",
       "checksum_manifest": "verification/SHA256SUMS",
       "commands": [
         "./verification/check.sh --fast",

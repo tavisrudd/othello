@@ -1,0 +1,1 @@
+prime=7 columns=352 rows_examined=294 rank=288 minor_with_sorted_columns=2

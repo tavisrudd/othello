@@ -1,17 +1,28 @@
- 4634 check_results.py
- 7533 closeout.gp
- 8483 closeout.json
-  482 conjugation-smoke.gp
-   42 conjugation-smoke.txt
- 2858 cyclotomic-surface.gp
-  234 cyclotomic-surface.json
- 3966 modular-ranks.gp
- 1092 modular-ranks.json
- 4096 rm-fourfold.gp
- 2739 rm-fourfold.json
-  214 seventh_cyclotomic.jsonl
- 2029 seventh_cyclotomic.py
- 6354 trace-ideal-four-factor.json
-13186 trace-ideal.gp
-18262 trace-ideal.json
-76204 total
+  1851 check.sh
+  4634 check_results.py
+  7374 closeout.gp
+  8483 closeout.json
+   482 conjugation-smoke.gp
+    42 conjugation-smoke.txt
+   850 content-smoke.gp
+    45 content-smoke.txt
+  2858 cyclotomic-surface.gp
+   234 cyclotomic-surface.json
+  1372 evidence.json
+   624 jacobian_cube.json
+  2341 jacobian_cube.py
+  3671 jacobian_cube_pfaffian.cpp
+    75 jacobian_cube_pfaffian.txt
+  3966 modular-ranks.gp
+  1092 modular-ranks.json
+  8528 residue_products.jsonl
+  7092 residue_products.py
+  1105 residue_rank.gp
+  4096 rm-fourfold.gp
+  2739 rm-fourfold.json
+   214 seventh_cyclotomic.jsonl
+  2029 seventh_cyclotomic.py
+  6354 trace-ideal-four-factor.json
+ 13285 trace-ideal.gp
+ 18262 trace-ideal.json
+103698 total

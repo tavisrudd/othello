@@ -229,18 +229,22 @@ fields = {[
   ["disc321-i", polcompositum(x^3-x^2-4*x+1,x^2+1)[1]],
   ["zeta7plus-nonabelian", x^6+8*x^4+19*x^2+13]
 ]};
-\\ ---- number-field side in degree four: content of the polarized norm (permanent) form ----
-\\ Floating permanents of the real embeddings at 60 digits, each required within 1e-20 of an integer.
+\\ Content of a polarized norm from the integer multiplication matrices.
+polarizedContent(multiplication) = {
+  my(g=#multiplication, t=vector(g,i,eval(Str("normvar",i))));
+  my(N=matdet(sum(i=1,g,t[i]*multiplication[i])), content=0);
+  forvec(m=vector(g,i,[0,g]),
+    if(vecsum(m)!=g,next);
+    my(coefficient=N);
+    for(i=1,g, coefficient=polcoef(coefficient,m[i],t[i]));
+    require(type(coefficient)=="t_INT","norm coefficient must be integral");
+    content=gcd(content,coefficient*prod(i=1,g,m[i]!)));
+  abs(content)
+};
 permanentContent(pol) = {
-  localprec(60);
-  my(F=nfinit(pol), g=poldegree(pol), content=0);
+  my(F=nfinit(pol), g=poldegree(pol), I=matid(g));
   require(F.r2==0, "totally real field expected");
-  my(E=matrix(g,g,i,j,subst(lift(nfbasistoalg(F,matid(g)[,j])),x,F.roots[i])));
-  forvec(v=vector(g,i,[1,g]),
-    my(value=0);
-    forperm(g,s,value+=prod(i=1,g,E[i,v[s[i]]]));
-    require(abs(value-round(value))<1e-20, "permanent is not close to an integer");
-    content=gcd(content,round(value)), 1);
+  my(content=polarizedContent(vector(g,k,matrix(g,g,i,j,nfeltmul(F,I[,k],I[,j])[i]))));
   my(guess=1);
   foreach(factor(F.disc)[,1],p, foreach(idealprimedec(F,p),P, guess*=p^(P.f*valuation(P.e!,p))));
   Str("{\"real_field\":\"",pol,"\",\"disc\":",F.disc,",\"content\":",content,",\"ramification_factorial_product\":",guess,"}")

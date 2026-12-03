@@ -4,6 +4,8 @@
 
 Tavis Rudd — December 2026.
 
+Revision **v0.3.0**.
+
 ## Read the paper
 
 [Open the paper (PDF)](cm_divisor_threshold.pdf)
@@ -12,17 +14,17 @@ A point on a complex abelian variety has degree one. The intersection of as many
 
 ## Main results
 
-1. For a maximal-order real multiplication variety with the full special linear Hodge group, or a maximal-order CM variety with full norm-one Hodge torus, the point-class index is the gcd of the mixed values of the norm of the real field. A prime `p` occurs exactly when some ramification index above it is at least `p`. The paper gives valuation bounds that agree when all those indices are less than `2p`. An explicit quintic local example shows why the upper bound can be strict.
-2. On a simple sextic CM threefold the codimension-two index is two exactly when two ramifies in the real cubic field. On powers of a simple quartic CM surface the paper proves divisor generation in codimensions two and three away from two, and integrally for odd real discriminant.
-3. On every power of the Jacobian of `y² = x⁷ − 1`, divisor products generate the integral Hodge classes of codimension two and three. Integral Fourier duality gives algebraicity in dimensions up to three as well. The two ranges cover every degree on the Jacobian and its square.
+1. For maximal-order real or complex multiplication with the full Hodge group, divided powers of divisors generate the integral Hodge lattice on one variety in every degree. In codimension `k`, the ordinary divisor-product index is divisible by `p` exactly when `k ≥ p` and some ramification index of the real field above `p` is at least `p`.
+2. In top degree the index is the content of the polarized field norm. The paper gives valuation bounds that coincide below ramification index `2p`. On powers of simple sextic CM threefolds, six residue-algebra models determine the odd-prime rank losses in codimensions two and three.
+3. On every power of the Jacobian of `y² = x⁷ − 1`, divisor products generate the integral Hodge classes of codimension two and three. A computer-assisted calculation of the remaining rank-288 block and integral Fourier duality give algebraicity in every degree on its cube.
 
 ## How the proof works
 
-The Pfaffian of a local alternating divisor form is a norm. Polarizing lets each argument vary independently. After separating residue fields, multiplication in a totally ramified degree-`e` order reduces to a triangular matrix with one repeated diagonal entry. Its polarized determinant retains a factor of `p` precisely when `e ≥ p`. In degree three the adjugate of the same norm computes the codimension-two lattice independently of the top intersection.
+The local divisor forms act on exterior powers of the real order. Their divided powers give the symmetric-tensor action, while ordinary products come from the symmetric-group transfer. A residue point contributes a prime to the index when its stabilizer order is divisible by that prime.
 
 ## Proof and evidence
 
-The ramification criterion, its bounds and the single-threefold index have proofs in the text. The quartic surface theorem uses two finite integer Smith calculations. The sextic-power computations run on fourteen specified fields, with the two largest profiles checked on three. For the Jacobian itself a separate standard-library calculation recovers the two necessary ranks, 90 and 1,860, directly from the cyclotomic power basis at seven. Full rank at every relevant ramified prime and a separate proof at unramified primes imply the Jacobian result. The exact linear algebra and the ancillary numerical comparisons are described in the [verification guide](verification/README.md).
+The all-degree threshold, its top-degree bounds and the single-threefold index have proofs in the text. The computations use exact arithmetic. The Jacobian-cube rank is checked both by graded exterior products in the Eisenstein basis and by Pfaffians in the cyclotomic basis. The [verification guide](verification/README.md) gives the replay commands and expected outputs.
 
 The algebraicity of the minimal curve class on the very general principally polarized fourfold with real multiplication by the maximal real subfield of the sixteenth cyclotomic field remains open.
 
@@ -46,7 +48,7 @@ The first command builds the manuscript, checks its references and replays the s
 
 ## Citation
 
-Tavis Rudd, *Ramification and Integral Products of Divisors on Abelian Varieties*, December 2026. DOI [10.5281/zenodo.24785809](https://doi.org/10.5281/zenodo.24785809). Cite the revision used for a computation.
+Tavis Rudd, *Ramification and Integral Products of Divisors on Abelian Varieties*, v0.3.0, December 2026. DOI [10.5281/zenodo.24785809](https://doi.org/10.5281/zenodo.24785809). Cite the revision used for a computation.
 
 ## License
 
