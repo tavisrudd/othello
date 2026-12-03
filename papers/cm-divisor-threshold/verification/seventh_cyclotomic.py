@@ -61,4 +61,3 @@ if __name__ == "__main__":
         if result["rank"] != expected:
             raise ValueError(f"Unexpected invariant rank on {size} slots")
         print(json.dumps(result))
-

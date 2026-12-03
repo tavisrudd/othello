@@ -90,4 +90,3 @@ def check_fields():
 
 if __name__ == "__main__":
     check_fields()
-
