@@ -126,3 +126,65 @@ for this problem. The general decision and transfer theorems provide
 no computed answer for these sentences here. A useful first application
 is to fix an uncovered dyadic block and a residual functional and
 certify a detecting slice or prove that all slices miss it.
+
+* A two-slot obstruction is a lattice condition on a split quadric
+:PROPERTIES:
+:ID: org:01a23dbd-f8bb-73f4-977a-7dfdf45f023e
+:ADDED: [2026-12-03 Thu 14:09]
+:END:
+
+Choose any two test slots, called nine and ten. In common rational
+coordinates evaluate both at the same nonzero rational vector \(z\).
+The kernel in the saturated ten-slot lattice is exactly the primitive
+bracket on these two slots times the saturated octet on the others.
+Indeed, rational invariance propagates vanishing at \((z,z)\), for all
+other inputs, to vanishing on every coincident pair. A bilinear form
+vanishing on that diagonal is alternating, hence a bracket times an
+eight-slot invariant. After normalizing the bracket in the two test
+lattices at least one of its coefficients is a unit, so the octet
+factor of an integral form is integral. This rank-fourteen kernel
+\(K\) is primitive and contained in proper products. Consequently all
+residual functionals still requiring separation factor through the
+rank-28 integral evaluation image. Use the actual image lattice here:
+pinning alone gives no license to saturate it.
+
+There is a corresponding exact test when the first eight multiplicity
+rows and the two-plane of the last two rows are fixed. Choose a basis
+\(u_1,u_2\) of the plane, and let \(D_{ij}\) be the ten-slot association
+with final multiplicity rows \(u_i,u_j\). Lift the residual functional
+to an integral functional \(\phi\) that vanishes identically on \(K\);
+this is possible since the kernel is primitive. Put \(\lambda=\phi D_{12}\).
+Modulo the rational kernel,
+\[
+         D_{11}=D_{22}=0,\qquad D_{21}=-D_{12}.
+\]
+Indeed the two last determinant rows are evaluated on the same
+elliptic vector at pinning. Thus \(\lambda=0\) rejects the entire
+plane. If \(\lambda\ne0\), test whether there exist three scalars
+\(a,b,c\in\mathbf Q_p\) satisfying
+\[
+ ac=b(b+1),\qquad
+ D_{12}+aD_{11}+b(D_{12}+D_{21})+cD_{22}\in\lambda H .
+\]
+This is one split quadratic equation and an affine lattice condition.
+First check the image of \(D_{12}\) in \((H/K)\otimes\mathbf Q_p\)
+against \(\lambda(H/K)\); failure rejects every basis of the plane.
+After this check, subtract a lift in \(\lambda H\) of that image.
+The remaining lattice condition uses only the fourteen kernel
+coordinates and the three displayed kernel directions.
+
+For the proof, the coefficient matrix \(X\) of two multiplicity rows
+in this basis is the outer product of their two coordinate vectors.
+Dependent rows have zero evaluation modulo \(K\). For independent
+rows rescale to \(X_{12}-X_{21}=1\), which fixes the tested scalar at
+\(\lambda\). The rank-one condition on
+\(X=\left(\begin{smallmatrix}a&b+1\\b&c\end{smallmatrix}\right)\)
+is precisely the equation above. Conversely every solution factors
+over the coefficient field into two vectors which must be independent
+by the alternating normalization. The lattice condition says that
+the tested scalar attains the content of the full determinant, so
+balancing and rational approximation give detection as in the first
+section. This test keeps the possible content in the labelled kernel.
+It applies at two without dividing the symmetric and alternating
+parts by two. Existence of a detecting outer configuration for every
+functional is still open.
