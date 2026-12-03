@@ -49,28 +49,22 @@ before syncing and checking the local mirror. Public naming is v0.3.0.
 :ADDED: [2026-12-03 Thu 10:23]
 :END:
 
-Canonical-proof review (=report--canonical-proofs.org=, =9b96306bc=, exploratory;
-citations from memory, need an audit):
-- Hodge ring of one A as the multiplier ring of Lambda^k(O_F (x) Z_p);
-  divided powers of divisors generate it in every degree. Proposed threshold
-  in every degree: p divides the index iff k >= p and some e_v >= p.
-  Proved in the report, unreviewed. Candidate main v2 theorem.
-- Residue types replace the fourteen-field survey (four local types at odd p).
-- Conceptual threshold proof: index = Hat-H^0(S_g, R^(x)g) at the norm
-  character; p divides it iff p divides the order of prod S_(e_v).
-- Content for e >= 2p as a min over monomials of v_p(m! N_m): exact integer
-  certificates replace the floating permanents; a closed form fits 139
-  models, unproved.
-- J certificate: the truncated model had full rank at every prime tried.
-Approved scope: the cube plus each canonical candidate that passes its
-independent check. Omit the unproved content formula and unrelated-prime
-Jacobian experiments.
+The v0.3.0 manuscript proves the all-degree divisor-product threshold on
+one variety and the integral Hodge conjecture on the cube of the
+seventh-cyclotomic Jacobian. The cube result is computer-assisted. Its
+rank-288 block was verified over seven by graded exterior products and
+by an independent Pfaffian minor in the cyclotomic basis.
 
-Citations from =notes/C1327/report--kahn-engel-schreieder.org= (=098794bfa=):
-cite Kahn (arXiv 2602.11135, Proposition 1.1 and Corollary 1.12) in the
-real-multiplication fourfold question: divided powers of divisors are étale
-classes, so the question is an instance of his Question 1.11; optionally
-after the y^2 = x^7 - 1 corollary. Engel-Schreieder optional; cite
-Engel-de Gaay Fortman-Schreieder (not yet cited). Draft bib entries and
-ledger row N2 are in the report. Neither paper pre-empts any result.
+The odd-prime theorem for sextic powers covers every residue type. It
+determines the number of cyclic factors in each cokernel. Exact
+exponents in the remaining profile are field-specific. Exact integer
+determinants reproduce the quartic and Eisenstein norm content tables.
 
+- [[file:report--release.org][Proof, certificates and release status]]
+- [[file:report--independent-threshold-cube.org][Independent threshold and cube checks]]
+- [[file:report--literature-audit-v030.org][Per-claim literature audit and attribution]]
+- [[file:report--canonical-proofs.org][Exploratory canonical-proof report]]
+
+The manuscript cites Kahn and Engel–de Gaay Fortman–Schreieder in the
+real-multiplication fourfold question. The version uses the existing
+concept DOI and the v0.3.0 revision name.
