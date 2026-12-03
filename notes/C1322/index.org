@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1322
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Follows the Paper A pipeline (C1314 scaffold, C1318 draft, cold read, audit, export). Folder papers/sym5-fano-selmer/ (title: Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve). Steps: (1) read the C1305/C1307/C1308 source reports the scaffold skipped (notes/C1308/report--176c2-basis-reader.org first) and fill the class-number normalization and replay commands; (2) close the verification gaps from notes/C1308/2026-12-01-fable-cold-referee-report.md (independent controls: B at 97, second nonzero minor, octic Hecke value by an independent route; move any private-checkout Ergodis evidence into a public, replayable form); (3) v1 draft per papers/style-guide.md, analytic order 'zero or two' with exact order two only as a conditional remark, mirror-field/Fricke/Heegner material excluded; (4) literature audit per notes/literature-audit-conventions.md (Fano normal functions, Abel-Jacobi on Fano surfaces, Bloch-Kato Selmer for symmetric powers, Euler systems), ledger rows before any novelty sentence; (5) cold referee read by gpt-6-astra via Codex; (6) .zenodo.json, repositories.toml and lean/trust/papers.toml registration, export per notes/export-and-mirror-conventions.md, index and portfolio-summary entries; author approval before any push or DOI.
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :ID: org:01a23a70-4d70-70de-9a02-3e20378ad832
 :ADDED: [2026-12-02 Wed 22:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-02 Wed 23:08]
+  Agent: opus-5.5-medium
+  Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :END:
 #+title: C1322 — Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
 #+date: 2026-12-02
@@ -20,7 +25,18 @@
 :ADDED: [2026-12-02 Wed 22:46]
 :END:
 
-Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
+Paper B, folder =papers/sym5-fano-selmer/= (scaffold from C1314; title "Fano
+Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric
+Fifth Power of an Elliptic Curve"). Sources: =notes/C1308/report--176c2-basis-reader.org=
+and the reports it includes (C1305, C1307, C1308); internal cold referee
+=notes/C1308/2026-12-01-fable-cold-referee-report.md= and response
+=notes/C1308/2026-12-01-referee-response.md=; lane findings =#basis=, =#analytic=.
+Paper A (=papers/elliptic-integral-hodge/=) is context only; the basis claim
+does not use its integral Künneth projectors.
+
+Held back by decision: mirror-field descent, the Fricke-seed family over
+Q(sqrt 94), Heegner-point computations. Exact analytic order two appears only
+as a conditional remark.
 
 * Scope and gate
 :PROPERTIES:
@@ -28,7 +44,15 @@ Prepare, review and export the Sym^5 176c2 Fano-cycle Selmer paper (Paper B)
 :ADDED: [2026-12-02 Wed 22:46]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Allowed paths: =papers/sym5-fano-selmer/=, =notes/C1322/=. Read only:
+=notes/C1305/= to =notes/C1308/=, =notes/cubic-threefolds/findings.org=.
+Release-phase edits (=papers/papers-index.md=, =papers/repositories.toml=,
+=lean/trust/papers.toml=, =papers/summary/=, the mirror) only in phase 6.
+
+Gate before drafting: the four referee controls below each have a committed
+report with script, certificate, replay command and SHA-256 manifest
+(=notes/research-reproducibility-conventions.md=). A control that fails is a
+finding against the theorem and stops the drafting phase.
 
 Release deliverables (required before closing):
 - Export: commit the authority (rebuilt PDF included), then
@@ -57,9 +81,31 @@ Release deliverables (required before closing):
 :ADDED: [2026-12-02 Wed 22:46]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Outcome: a released v1 of Paper B whose decisive numbers each have a second,
+independent route.
+
+Phases.
+1. Controls (referee major comments 1-4), reports under =notes/C1322/=:
+   - K1. Missing entry of B at 97, or a full row at a third prime where both
+     sources split; the determinant must not rest on the exact zero at 23.
+   - K2. Cycles against descent: graph functionals of A, B against Kummer
+     residues of the two kernel units at several primes.
+   - K3. Independent evaluation of the octic Hecke value |L_K(1,psi)|^2 to
+     nine digits by a different code path (admissible values 3.8e-8 apart).
+   - K4. One direct intersection of f_*[S] with two Frobenius graphs at a
+     small prime, without cohomology.
+   Any private-checkout Ergodis evidence moves to a public replayable form.
+2. Read the skipped source reports; fill class-number normalization and
+   replay commands into the scaffold.
+3. v1 draft per =papers/style-guide.md=; arithmetic-diagonal method as one
+   theorem with complete proof and explicit coefficient rings.
+4. Literature audit per =notes/literature-audit-conventions.md=; ledger rows
+   before any novelty sentence.
+5. Cold referee read by =gpt-6-astra= (fresh context, journal-style).
+6. Release deliverables (Scope and gate).
+
+Stop: release deliverables done, mirror committed locally, author asked for
+push and DOI.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
