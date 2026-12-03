@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1318
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1314 scaffold (papers/elliptic-integral-hodge/, commit 4134c013b) is ready. Draft v1 per papers/style-guide.md: main theorem on page 1-2, key idea and strategy before literature, structural proofs where reports already give them, otherwise certificate-backed and labelled computer-assisted (v1 fast-track; structural/Lean in v2), four evidence categories separated, computational checks section, novelty sentences only as quoted from ledger rows backed by notes/C1314/literature-audit-paper-a.md. Inputs: Codex canonical statements for C1311 claims, the literature audit, user decisions on scope (CM section, six-axis bridge, eightfold examples). Exit: clean build, make check, then cold referee read via Codex with gpt-6-astra.
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-02 Wed 19:44]
   Agent: fable-5.2-medium
   Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4/agent:aacdd3313d4e6a30b
+- Card state STARTED → DONE [2026-12-02 Wed 22:47]
+  Note: Paper A v1 drafted, cold-read (major revision answered: merge-kernel lemma proved), Section 6 re-read (minor), audited incl. rStation re-screen and full read of 193, exported to ~/src/math-papers/elliptic-integral-hodge with README, DOI badge and portfolio-summary entry; pushed by the author.
+  Agent: opus-5.5-medium
+  Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :END:
 #+title: C1318 — Write the v1 draft of the elliptic integral Hodge paper
 #+date: 2026-12-02
@@ -56,10 +60,15 @@ text; novelty sentences are quoted from ledger rows merged from the audit;
 self-review per the style guide's revision protocol, steps 1 to 3 and 8.
 Exit to a cold referee read (gpt-6-astra) run by the coordinator.
 
-* TODO Write the v1 draft of the elliptic integral Hodge paper
+* DONE Write the v1 draft of the elliptic integral Hodge paper
 :PROPERTIES:
 :ID: org:01a239be-d0c3-706b-90ef-904ce53b4685
 :ADDED: [2026-12-02 Wed 19:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-02 Wed 22:47] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :END:
 
 Outcome: a complete v1 manuscript with written proofs, the ledger merged
