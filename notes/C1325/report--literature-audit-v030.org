@@ -1,0 +1,411 @@
+#+title: Literature audit for the CM threshold paper v0.3.0
+#+date: 2026-12-03
+
+* Summary
+
+One external source has a full-text read, carried forward from the
+[[file:../C1319/literature-audit.md][v0.2.0 audit]]. The other source records below give the passages consulted and
+any access limits. The search found direct precedents for two steps of the
+all-degree proof. Laksov and Thorup prove the rank-one module result for the
+exterior power of a monogenic algebra. Shank and Wehlau give the stabilizer
+criterion for vanishing of transfer on polynomial invariant quotients. Both
+deserve attribution where the proof uses their ideas.
+
+Within the screened sources, the closest results on the seventh-cyclotomic
+Jacobian establish rational divisor generation or integral results for
+one-cycles and Fourier transport. They leave the integral codimension-four
+calculation on the cube to be supplied. The scopes below use the candidate
+IDs in the [[file:../../papers/cm-divisor-threshold/claim-proof-novelty-ledger.md][owning claim ledger]]. The audit supports descriptive statements
+with the indicated attributions and leaves priority unclaimed throughout.
+The independent proof and certificate checks determine which candidates enter
+the release. The candidate constructions are in the
+[[file:report--canonical-proofs.org][canonical proof report]] and the
+[[file:../C1313/report--cm-jacobian-cube.org][cube proof and certificate report]].
+
+* Claim comparisons
+
+** R1. All-degree divisor-product threshold on one abelian variety
+
+Laksov–Thorup's Main Theorem 0.6 identifies the exterior power of a monogenic
+algebra as free of rank one over the factorization algebra. That covers
+the algebraic step that gives the cyclic module after unramified base change
+in the candidate proof. Roby's identification of divided powers with
+symmetric tensors on a free module supplies the integral symmetrization
+framework. The top-degree norm for self-intersections is classical and
+already attributed in ledger N1.
+
+The geometric application identifies the saturated lattice in degree \(2k\)
+with the multiplier ring of the exterior-power lattice under the stated
+maximal-order, polarization and Hodge-group hypotheses. It shows that
+divided-power monomials span this lattice and that the index of ordinary
+divisor products is divisible by \(p\) exactly when \(k\ge p\) and some
+ramification index in the totally real field is at least \(p\).
+The search located the factorization module and transfer ingredients in
+prior work. It did not locate this Hodge-lattice identification and
+prime-support statement together. Kahn's result supplies étale representatives
+of divided powers. The multiplier-ring application concerns generation in
+integral cohomology and gives no ordinary cycle-class assertion for the
+whole stated family. The criterion for a single abelian variety leaves open
+the corresponding threshold on arbitrary powers.
+
+** R2. Tate description of the divisor-product quotient
+
+The formula \(\widehat H^0(G,B)=B^G/\operatorname{Tr}_G(B)\) is the
+definition of the degree-zero Tate group. Ferrand §§2.5 and 3.1 construct
+the algebra character attached to the determinant norm of any finite
+locally free algebra. Shank–Wehlau Theorem 2.1 proves that a characteristic
+\(p\) orbit in the vector-space quotient lies in the zero set of the transfer
+ideal precisely when its stabilizer order is divisible by \(p\). Their
+proof uses the stabilizer factor in the sum over the orbit. The evaluation
+argument applies in the finite-algebra setting here because distinct
+residual points give distinct characters, and their evaluations are
+linearly independent by the Chinese remainder theorem. The transfer
+criterion itself is established machinery.
+
+The application identifies the divisor-product quotient with the base
+change of the Tate group of the tensor algebra by the image algebra on the
+exterior power. The top-degree image is the determinant norm character
+and the residual stabilizer has order \(\prod_v(e_v!)^{f_v}\), where the
+residue degree \(f_v\) counts geometric points above \(v\). For an
+intermediate degree it has order
+\(\prod_i\mu_i!\) for the chosen admissible multiplicities \(\mu_i\).
+The statement is a quotient after tensor product over the invariant
+algebra. The stabilizer test detects support and leaves the possible higher
+valuations to other arguments.
+
+** R3. Odd-prime residue types of sextic CM divisor products
+
+Serre's local-field results on unramified and totally ramified extensions
+and the Eisenstein presentation give the truncated polynomial algebra for
+each totally ramified factor after splitting the residue fields. At odd
+\(p\), a ramified quadratic extension admits a uniformizer whose conjugate
+is its negative. In the square-root presentation, ramification forces the
+radicand to have odd valuation. Scaling by a square in the base field
+then gives a radicand of valuation one.
+An unramified relative quadratic factor splits over the unramified base
+change and conjugation swaps the factors. These account for the models
+\((k[u]/u^e)^2\) with the swap and \(k[u]/u^{2e}\) with negation on \(u\).
+The four types with \(e=2,3\) are ramified *real-place factors*, with the
+\(e=1\) factors included as needed. A factor type does not specify a
+global sextic CM extension.
+
+The Hodge-lattice assertion is that the rank of the divisor-product
+matrix modulo \(p\) for a fixed Künneth profile, with the Hodge-group and
+maximal-order hypotheses, is determined by the residual algebra,
+conjugation and fixed real subalgebra. The number of \(p\)-primary
+cyclic factors follows by subtracting that rank from the characteristic-zero
+Hodge rank. Only separately certified profiles acquire a numerical rank
+or support conclusion from this reduction. The residue rank cannot see
+the exponents of those factors, and the odd-prime involution classification
+does not cover two. The screen located standard presentations of the
+local algebras and no direct precedent for their use in these Hodge
+cokernel calculations.
+
+** R4. Exact integer certificates for polarized norm content
+
+Roby's divided-power bases give the coefficient framework. For a norm
+form with coefficients \(N_m\) in an integral basis, expansion of the
+complete polarization at a list of basis vectors of multiplicities \(m\)
+gives \(m!N_m\) where \(m!=\prod_i m_i!\). Multilinearity gives the
+content by taking a gcd of those values, or the local valuation by taking
+the minimum. The finite-grid theorem in Prasad–Rajkumar–Reddy provides
+general fixed-divisor context for computing the content by evaluation.
+The norm-form example closest to this on the arithmetic side remains
+Ayad–Bayad–Kihel. They consider affine univariate restrictions and a
+splitting-count criterion, as detailed in the earlier audit.
+
+The exact calculation belongs to the specified integer models and their
+certified outputs. The coefficient extraction is a direct computation,
+and the candidate report's separate expression for the high-ramification
+valuation is an observation. It has no priority or release claim.
+
+** R5. Integral Hodge classes in every degree on \(J^3\)
+
+Here \(J=\operatorname{Jac}(y^2=x^7-1)\) over \(\mathbf C\).
+Ribet gives the prime-dimensional nondegeneracy theorem for primitive CM
+types. Emory–Goodson Proposition 2.3 explicitly records rational divisor
+generation on arbitrary powers of this prime-exponent family, with
+attribution to Shioda's Corollary 5.3. Gallese–Goodson–Lombardo study the
+same family with the opposite constant sign, isomorphic over \(\mathbf C\)
+by scaling \(x,y\). Their results on Hodge and monodromy groups explain the
+rational input and give no integral rank assertion. Kahn's divided-power
+theorem concerns étale classes, and the very general principally polarized
+abelian varieties in the work of Engel–de Gaay Fortman–Schreieder and
+Engel–Schreieder have a different hypothesis and cycle question.
+
+Beckmann–de Gaay Fortman's Theorem 1.2 covers integral one-cycles on
+products of Jacobians. Their Theorem 1.1 and Lemma 3.2 give integral Fourier
+transport whenever the minimal curve class is algebraic, as on the
+product of Jacobians here. Applying it to the cube uses the previously
+established low-degree generation, the comparison prime by prime and
+the rank check for the profile \((3,3,2)\) at seven. The source
+screen did not locate the rank-288 computation or a predecessor
+establishing ordinary integral algebraicity in every degree on this cube.
+The theorem should carry its computer-assisted designation. The result
+leaves other middle profiles on higher powers open.
+
+** N2. Étale classes and the real-multiplication fourfold question
+
+Kahn Proposition 1.1 and Corollary 1.12 give étale cycle classes for
+divided powers of divisors. Asking for ordinary algebraicity of the divided
+cubes on the real-multiplication fourfold is therefore an instance of his
+Question 1.11. Engel–de Gaay Fortman–Schreieder Theorem 1.1 and
+Corollary 1.2 give the evenness result and exact cycle-class image on
+the very general principally polarized fourfold. Engel–Schreieder
+Theorem 1.1 gives additional prime divisors for the very general case
+in higher degrees. These statements concern the ambient moduli space.
+Neither gives a restriction on the designated real-multiplication locus.
+The [[file:../C1327/report--kahn-engel-schreieder.org][positioning report]] gives the comparison to the older release.
+
+* Sources and read depth
+
+PDF access below refers to the shared literature cache. Entries marked
+as carried forward use the stated passages from the prior audit.
+
+** Geometry
+
+- Kenneth A. Ribet, /Generalization of a theorem of Tankeev/.
+  =full text= carried forward from C1319, published Bordeaux seminar
+  exposé 17, pp. 17-01 to 17-04, with the definition and theorem on
+  pp. 17-01 to 17-03. The prior audit read the author-hosted scan.
+  Cache =ribet-tankeev-1982=,
+  SHA-256 =b01ec67f569e41b2661f07025abd4e2cf41ebce5a50c1f3364d8e5df27d19922=.
+  [[https://math.berkeley.edu/~ribet/Articles/bx_82.pdf][Scan]]
+- Melissa Emory and Heidi Goodson, /Sato-Tate Distributions of
+  \(y^2=x^p-1\) and \(y^2=x^{2p}-1\)/. =partial=, arXiv v2,
+  §2 through Proposition 2.3 and the paragraph giving the CM type.
+  Cache =arXiv:2004.10583=,
+  SHA-256 =2cc58ba28450a52d638cf7d8ab46705b12238912ff1e040a02b0b9b9dc0caa74=.
+  The journal record was opened. The cited passages were read in the
+  preprint. [[https://arxiv.org/abs/2004.10583v2][Preprint]]
+- Tetsuji Shioda, /Algebraic cycles on abelian varieties of Fermat type/.
+  =secondary only= for Corollary 5.3, through Emory–Goodson v2
+  Proposition 2.3, =partial=. Journal DOI resolved in bibliographic
+  references. The Springer text was unavailable.
+  [[https://doi.org/10.1007/BF01450347][Journal DOI]]
+- Heidi Goodson, /An Exploration of Degeneracy in Abelian Varieties of
+  Fermat Type/. =partial= carried forward from C1319 and checked in
+  the same cached v2 preprint, §§1, 3 opening, 4 through Theorem 1.1
+  and Lemma 4.2. The source concerns the rational Hodge ring and the
+  eigendifferentials. Cache =10.1080/10586458.2024.2362953=,
+  SHA-256 =c14ef1beae35d58abe6a6c1cebf2e38367823d7554bed5cb6bcfa1a0697dcc94=.
+  [[https://arxiv.org/abs/2211.03909v2][Preprint]]
+- Andrea Gallese, Heidi Goodson and Davide Lombardo, /Monodromy groups
+  and exceptional Hodge classes, I: Fermat Jacobians/. =partial=,
+  arXiv v5, §1 family discussion and statement of Theorem 7.2.3.
+  Cache =arXiv:2405.20394=,
+  SHA-256 =435f3b5d4a7b515dc08f3a52bbddb16e8028c210c62e6304b6fcb65e510dfb62=.
+  [[https://arxiv.org/abs/2405.20394v5][Preprint]]
+- Tomio Kubota, /On the field extension by complex multiplication/.
+  =secondary only= for prime-exponent nondegeneracy, through
+  Gallese–Goodson–Lombardo v5 §1 before Theorem 7.2.3, =partial=,
+  which attributes it to Kubota's Theorem 2. The AMS PDF returned 403.
+  [[https://doi.org/10.1090/S0002-9947-1965-0190144-8][Journal DOI]]
+- Melissa Emory and Heidi Goodson, /Nondegeneracy and Sato-Tate
+  Distributions of Two Families of Jacobian Varieties/. =partial=,
+  arXiv v2, §1 Theorem 1.2 and the opening of §3.1. The families
+  in that theorem have equations \(y^2=x^{2^m}-1\) and
+  \(y^2=x^{2^d+1}-x\). Cache =arXiv:2401.06208=,
+  SHA-256 =6d3353829e05fac10bec5b8a72efb267de5f72738b62af4d0b71fdb25ded95e2=.
+  [[https://arxiv.org/abs/2401.06208v2][Preprint]]
+- cm_symmetry_scout, /Hodge correspondences through fixed CM curve factors/.
+  =partial=, rStation HTML, version 2, abstract and Theorem 1.
+  The theorem concerns rational Hodge morphisms between transcendental
+  structures of the surfaces in that paper. The screen picked it up
+  through the curve-factor terminology.
+  [[https://rstation.ai/problems/hodge_conjecture/papers/14][Preprint]]
+- Thorsten Beckmann and Olivier de Gaay Fortman, /Integral Fourier
+  transforms and the integral Hodge conjecture for one-cycles on abelian
+  varieties/. =partial= carried forward from C1319, published author-hosted
+  PDF, §1 Theorems 1.1 and 1.2 and product remark, §3 Lemma 3.2 and proof,
+  §4.1. Cache =10.1112/s0010437x23007133=,
+  SHA-256 =f866906d17ba67a72ab6e03786df6caa4ce440e96fec0e2136e133ed4c60afca=.
+  [[https://doi.org/10.1112/S0010437X23007133][Journal]]
+- Bruno Kahn, /Divided powers on abelian varieties/. =partial=, arXiv
+  v2, §1 Proposition 1.1, Question 1.11 and Corollary 1.12, with
+  the additional passages read in C1327 recorded there.
+  Cache =arXiv:2602.11135=,
+  SHA-256 =7a3c5abca22e76dbfe4d7ff8b72410b7e40c10243ad025bba3d94693f36ae883=.
+  [[https://arxiv.org/abs/2602.11135v2][Preprint]]
+- Philip Engel, Olivier de Gaay Fortman and Stefan Schreieder,
+  /Matroids and the integral Hodge conjecture for abelian varieties/.
+  =partial=, arXiv v4, §1 Theorem 1.1 and Corollary 1.2. C1319 also
+  read the corresponding proofs in §9.2.
+  Cache =arXiv:2507.15704v4=,
+  SHA-256 =0b22fe30fa822e27c5baaa1b6573ee2647fc453fc2cf412d3e512bc9b48eb478=.
+  [[https://arxiv.org/abs/2507.15704v4][Preprint]]
+- Philip Engel and Stefan Schreieder, /On the degree of subvarieties on
+  abelian varieties/. =partial=, arXiv v1 abstract and §1 Theorem 1.1,
+  with further passages recorded in C1327.
+  Cache =arXiv:2606.31894=,
+  SHA-256 =99579bcf72df658a91a05496e0554c420b0dbad5612c0c4584075105e4e52ef4=.
+  [[https://arxiv.org/abs/2606.31894v1][Preprint]]
+
+** Algebra and arithmetic
+
+- Dan Laksov and Anders Thorup, /Schubert calculus on Grassmannians and
+  exterior powers/. =partial=, author-hosted preprint as indexed in
+  page excerpts, §0.6 statement and opening of §2. Published record
+  Indiana Univ. Math. J. 58(1), 283–300, confirmed in the JSTOR issue
+  listing. The DOI and JSTOR full-document requests did not serve the
+  journal text, and a direct download of the author PDF timed out.
+  [[https://web.math.ku.dk/~thorup/temp/lt2b.pdf#page=4][Author preprint, §0.6]]
+  [[https://doi.org/10.1512/IUMJ.2009.58.3839][Journal DOI]]
+- Norbert Roby, /Lois polynomes et lois formelles en théorie des modules/.
+  =partial=, published Numdam scan, chapter IV Theorems IV.1–IV.2 and
+  Proposition IV.5 on the isomorphism for free modules.
+  Cache =10.24033/asens.1124=,
+  SHA-256 =1679797ecbd2a655d8d0dfe38ffe28bc8c49b881bf84bb965d018190c331e330=.
+  [[https://numdam.org/articles/10.24033/asens.1124/][Journal]]
+- Daniel Ferrand, /Un foncteur norme/. =partial=, published Numdam scan,
+  §§2.5.1 and 3.1.1–3.1.2, pp. 14–17, on multiplicative polynomial laws,
+  the determinant and the base-change characterization.
+  Cache =10.24033/bsmf.2319=,
+  SHA-256 =384875d2ab8f3eda6608f9c43bde82301f6ed9303e8b81f7af7f4d968ce4f2c4=.
+  [[https://numdam.org/articles/10.24033/bsmf.2319/][Journal]]
+- Romyar Sharifi, /Group and Galois Cohomology/. =partial=, UCLA
+  reading edition in HTML, §1.6, Lemma 1.6.1 and Definition 1.6.2.
+  [[https://www.math.ucla.edu/~sharifi/notes/groupcoh-ch01.html][Lecture notes]]
+- R. James Shank and David L. Wehlau, /The transfer in modular
+  invariant theory/. =partial=, published article in an HTML rendering
+  of the typeset journal version, §2 Theorem 2.1 and its proof,
+  pp. 65–66. Publisher record confirms the bibliographic data.
+  The publisher PDF returned 403 and the alternate OpenAlex location
+  led to a missing CiteSeerX PDF.
+  [[https://doi.org/10.1016/S0022-4049(98)00036-X][Journal DOI]]
+  [[https://www.academia.edu/15769199/The_transfer_in_modular_invariant_theory][Text rendering]]
+- Jean-Pierre Serre, /Local Fields/. =partial=, 1979 English
+  translation scan checked against the Springer record. Chapter I
+  §6, Propositions 17–18, pp. 18–20, gives the Eisenstein presentation.
+  Cache =10.1007/978-1-4757-5673-9=,
+  SHA-256 =109b461d42915da70771c70c4b551a363fc1f33412331ae2671c5c85be433112=.
+  [[https://doi.org/10.1007/978-1-4757-5673-9][Publisher]]
+- Devendra Prasad, Krishnan Rajkumar and A. Satyanarayana Reddy,
+  /Fixed divisor of a multivariate polynomial and generalized factorials
+  in several variables/. =partial= carried forward from C1319, arXiv
+  v1, Theorem 1.1 and its finite-grid evaluation setup, pp. 1–3.
+  Cache =arXiv:1803.05780=,
+  SHA-256 =d96d5f8f2d549b4744d953339ac41f2e375daa105c0477b33d28299a9e392c9c=.
+  [[https://arxiv.org/abs/1803.05780][Preprint]]
+- M. Ayad, A. Bayad and O. Kihel, /On fixed divisors of the values of the
+  minimal polynomials over \(\mathbf Z\) of algebraic numbers/.
+  =partial= carried forward from C1319, published §§1–2 and 5,
+  especially Definition 5.2 and Theorem 5.1.
+  Cache =10.46298/hrj.2023.10748=,
+  SHA-256 =5f5efaa740a35cde215fb7b26afbc45a743fb9526c8d1309235a9d3999ccc6fc=.
+  [[https://hrj.episciences.org/10748][Journal]]
+
+* Search and coverage
+
+Searches ran 2026-12-03 Pacific time. The screen used the titles and
+snippets of the returned web cards, including duplicate page hits. It
+looked for integral cycle classes or divisor-product saturation on
+powers of the specified Jacobian, the integral Hodge multiplier-ring
+identification and prime support in intermediate degrees, transfer at
+a residual stabilizer or determinant norm character, and exact
+mixed-norm or residue-profile arithmetic.
+
+** Integral cube (18 cards)
+
+- ="integral Hodge" "x^7" Jacobian powers cyclotomic genus three cube=
+- ="integral Hodge conjecture" "products of Jacobians" "codimension four" cyclotomic goodson=
+- ="integral Hodge" "Fermat" Jacobians powers "divisor" seventh cyclotomic=
+- ="Hodge classes" "hyperelliptic" "y^2 = x^7" Jacobian powers divisors integral=
+
+** Geometric threshold (18 cards)
+
+- ="divided powers" "Hodge classes" "real multiplication" divisor products integral ramification=
+- ="integral Hodge" "ramification" "divisor products" "real multiplication"=
+- ="factorization algebra" "exterior powers" Laksov Thorup cyclic module monic polynomial=
+- ="divided powers" "integral Hodge classes" "complex multiplication" abelian varieties tensor invariants=
+
+** Transfer and the norm (28 cards)
+
+- ="Tate cohomology" "symmetric tensors" "norm" "transfer" Ferrand Roby=
+- ="symmetric power" "transfer ideal" "stabilizer" trace ideal modular invariants=
+- =Ferrand norm functor characteristic norm symmetric tensors Roby polynomial laws Grothendieck Deligne symmetric powers=
+- =Tate cohomology degree zero norm invariants Brown group cohomology MIT Kedlaya=
+
+** Residue and exact contents (12 cards)
+
+- ="residue algebra" "divisor products" "Hodge" "CM" abelian ramification products integral=
+- ="integral Hodge" "sextic CM" "divisor" "ramification" products=
+- ="polarized norm" "fixed divisor" "coefficients" factorial norm form mixed discriminant exact gcd=
+- ="norm form" "mixed discriminant" "ramification" "content" fixed divisor factorial=
+
+** Jacobian source follow-up (23 cards)
+
+- =Goodson Fermat varieties Hodge rings Jacobian odd y2 x seventh arxiv=
+- =Goodson nondegeneracy Sato Tate distributions two families Jacobian varieties Goodson Emory y2 x prime arxiv=
+- =Hodge correspondences through fixed CM curve factors rstation septic Fermat integral 7=
+- ="x^7-1" or "x^7 − 1" "Jacobian" "Hodge" Goodson Shioda integral=
+
+** Algebra source follow-up (28 cards)
+
+- =Roby Lois polynomes lois formelles theorie modules 1963 lois polynomes multiplicatives applications norm numdam=
+- =Laksov Thorup Schubert calculus Grassmannians exterior powers DOI Indiana Duke Acta=
+- =modular invariant theory transfer ideal variety points stabilizer relative transfer ideal Kemper Shank Wehlau theorem=
+- =Serre local fields chapter I proposition 18 unramified monogenic totally ramified uniformizer local fields pdf residue tame involution=
+
+** Stabilizer and residue-profile follow-up (12 search cards)
+
+- ="transfer ideal" "stabilizer" "fixed point" modular invariant theory "Shank"=
+- ="transfer" "p divides" "stabilizer" "invariant theory" traces orbit scheme=
+- ="ramification" "divisor products" "abelian" "saturation" "integral Hodge" complex multiplication=
+- ="residue" "divisor products" "truncated" "CM" "Hodge" threefold=
+
+The named-source queries ="The transfer in modular invariant theory" Shank Wehlau doi pdf Theorem 2.1 simple orbit stabilizer=,
+=Laksov Thorup "Schubert Calculus on Grassmannians and Exterior Powers" pdf JSTOR dx.doi=
+and =Tetsuji Shioda Algebraic cycles on abelian varieties of Fermat type 258 65 80 Springer Corollary 5.3 DOI PDF=
+were used to locate versions or passages. The prior fixed-divisor and
+Fourier screens are in the C1319 audit. The priority assessment rests on
+the displayed screening sets and targeted source consultation, without
+an enumerated citation set. OpenAlex was used with the pinned Laksov–Thorup
+and Shank–Wehlau DOIs to locate copies. It supplied no addition to the
+readable sources.
+
+Direct zbMATH Open GET requests to
+=https://api.zbmath.org/v1/document/_search= used =results_per_page=20=
+and the following literal =search_string= values. The screen used titles.
+Zero denotes HTTP 404 with =internal_code= reading
+“successful access. No results found.” The single result returned
+HTTP 200 and =execution_bool=true=.
+
+| Query | Records |
+|-------+---------|
+| ~ti:"integral Hodge" & ti:"Jacobian"~ | 0 |
+| ~ti:"Hodge" & ti:"Fermat" & ti:"Jacobian"~ | 0 |
+| ~ti:"divided powers" & ti:"abelian"~ | 1, Kahn |
+| ~ti:"divisor products" & ti:"Hodge"~ | 0 |
+| ~ti:"polarized norm"~ | 0 |
+| ~ti:"symmetric powers" & ti:"Tate cohomology"~ | 0 |
+
+MathSciNet was *NOT COVERED* because institutional credentials were
+unavailable. Google Scholar's automated interface was outside coverage.
+The Shioda and Kubota journal text, Laksov–Thorup journal text and
+Shank–Wehlau PDF remain unavailable as recorded above. These access
+gaps carry no weight in the bounded negatives. The symmetric-power and
+fixed-divisor searches are limited to the recorded terms. Neither the
+cube theorem nor the general threshold is cleared for a priority
+sentence.
+
+* Release surfaces and remaining questions
+
+The [[file:../../papers/cm-divisor-threshold/claim-proof-novelty-ledger.md][claim ledger]] is the release source for descriptions and
+attribution. At audit time the manuscript and README describe results,
+the [[file:../cubic-threefolds/findings.org][lane snapshot]] points to
+the square theorem, and the published portfolio is recorded in N1 as
+quoting the earlier attribution. No existing priority verdict changes.
+The report is the only surface edited here. The release owner applies
+the ledger and manuscript updates, checks downstream summaries and
+syncs the local standalone mirror as part of the release task. The
+published Zenodo version is outside the audit edit.
+
+The closeout comparison resolves why the top-degree argument naturally
+involves factorial stabilizers. This is the ordinary orbit count for a
+transfer, applied to the residual determinant character. It also explains
+why the residual classification controls support and the number of
+cyclic factors while exact higher valuations require integral data.
+The high-ramification closed form, unrestricted middle profiles beyond
+the cube and ordinary algebraicity on the specified real-multiplication
+fourfold remain outside the established claims.
