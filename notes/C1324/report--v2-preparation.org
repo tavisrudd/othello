@@ -1,0 +1,799 @@
+#+title: C1324 — Paper A v2 material prepared ahead of the v1.1 push
+#+date: 2026-12-03
+
+* Summary
+:PROPERTIES:
+:CUSTOM_ID: summary
+:END:
+The drafts were written against the committed Paper A at =bf1531b9b=, read from =git archive=
+rather than the working tree. v1.1 was committed during this task (=f84a0f16e=, =dc129cf61=). Every
+anchor label used below was re-checked against =dc129cf61= and is still present. The only overlap is
+B4, which v1.1 already contains (see [[#b4]]). The sentences replaced after =prob:eight-slots= and
+=prob:piecewise-linear= are unchanged in v1.1. Labels, not section numbers, locate every insertion.
+
+Ready to apply once the gate opens:
+1. B2. Source quoted at full text (rStation 136 v2, Question 5.3). New =lem:abelian-span= and
+   =prop:abelian-generation= (Section 5), and =rem:question-five-three= (Section 7, after
+   =rem:glued-sources=). Draft ledger rows A19 and N9. Draft audit addendum. N7 is unchanged and stays
+   true.
+2. B1. New =prop:four-index= (Section 6, after =prop:four-branch=) with a complete proof in the
+   paper's coordinate language, =rem:four-index-degrees=, an amended statement of
+   =thm:four-curve-powers=(3), one proof sentence, and a corrected sentence after
+   =prob:piecewise-linear=. Exact checks: 0 mismatches in 6,000 quartets, and the paper's
+   =four-type-powers.gp= reproduces its committed output.
+3. B3. =rem:alpha-expansion= (the permanent expansion, and α(v) ∈ P for integral v), with proof.
+4. B4. Withdrawn as a remark: v1.1 already proves the Gale identity and adds =rem:six-points= (double
+   cover, covering involution, a rational line that does not arise). One optional sentence remains:
+   the arising lines form a thin set. It needs Serre consulted. See [[#b4]].
+5. B6. Cheap, because it reuses the B2 lemma. =prop:mixed-local= (end of Section 6) is drafted with
+   its proof. It also covers the product of =cor:unbounded-order=.
+
+Steps that need a decision or did not hold as written:
+- B2 step "products via the translate argument" (C1318 B2, bullet 3) is *not needed*. Every product
+  that occurs is an exterior product on disjoint sets of factors. The translate argument stays only
+  where v1 already uses it (=thm:four-curve-powers=, ring statement). No step of B2 fails.
+- B2 placement. =cor:unbounded-order= is not covered by =prop:abelian-generation= itself, to avoid a
+  forward reference. It is covered by =prop:mixed-local= (B6). If B6 is not taken, add the
+  one-sentence fallback given in [[#b6]].
+- B4 thin-set sentence. The elementary half ("F_4(t) must be a rational square") is complete. The
+  thinness needs Hilbert irreducibility (Serre, not consulted). Decision needed on whether to consult
+  Serre and add it.
+- B3 placement. The card says "after =thm:six-slots=". I recommend after =ex:closure-sharp= in
+  Section 7, because the remark's consequence is the coordinate form of =lem:correspondence-closure=
+  for ψ. Decision needed; either location compiles.
+Source read depth: one source (rStation 136 v2) was read at full text for this report. No other
+source was consulted. No absence claim is made anywhere in this material.
+
+* Inputs read
+:PROPERTIES:
+:CUSTOM_ID: inputs
+:END:
+- =CLAUDE.md=, =papers/style-guide.md= (complete), =notes/literature-audit-conventions.md=,
+  =notes/research-reproducibility-conventions.md=, =notes/C1324/index.org=.
+- =notes/C1318/report--ej-tt-paper-a.org= (complete; items B1–B8).
+- =notes/C1318/report--ej-tt-source-check.org= (summary, DO and HMSV entries, checks), which
+  appeared at commit =dbff32977= during this task.
+- Paper A v1.1 at =dc129cf61=: the diff against =bf1531b9b= (label additions; the association
+  paragraph and =rem:six-points= in Section 11, read in full).
+- Paper A at =bf1531b9b=: =elliptic_integral_hodge.tex=, sections 01, 02, 03, 04, 05, 05a, 06, 07, and
+  the parts of 11 that the drafts touch. Ledger summary, novelty rows N1–N8 and row A18. Verification
+  scripts =four-type-powers.gp= and =quartet-transfer.gp=.
+- =notes/C1314/literature-audit-paper-a.md= (the Claim 1 entry, the source list, and the access record
+  for rStation 136).
+- =notes/C1311/report--quartet-surface-transfer.org= (sections "The fundamental class in four tensor
+  slots" and =local=).
+
+* B2 — Generation by abelian subvarieties
+:PROPERTIES:
+:CUSTOM_ID: b2
+:END:
+** Source record (rStation 136, Question 5.3)
+:PROPERTIES:
+:CUSTOM_ID: b2-source
+:END:
+- Source: lelong_ridge, /The integral Hodge conjecture on powers of elliptic curves and of the K3
+  surface X_3/, rStation =hodge_conjecture_136=, version 2.
+- Read depth: =full text= (the whole versioned Markdown, §§1–5 and references, re-read 2026-12-03 for
+  this report).
+- Access: the shared literature cache, file
+  =/tmp/persistent/tavis/lit-search/rstation-hodge-136-v2.md=, SHA-256
+  =1e594344ea202a50f8f5b591d4a2932606960529309425b77e1e38dd5547469c= (recomputed today). It matches the
+  hash recorded in the C1314 audit, source 3, so these are the same bytes the audit read.
+- Version: v2. The C1314 audit records it as current on the service API with standing "accepted". It
+  is not refereed by a journal.
+- Location: §5 ("Divisors do not generate on a product of four isogenous curves"), after Proposition
+  5.2 and before Question 5.4 (cache file lines 185–186). Exact text:
+  #+begin_quote
+  *Question 5.3.* Does IHC hold on every product of elliptic curves? More precisely, are the integral
+  Hodge classes generated by pushforwards of products of divisors from abelian varieties isogenous to
+  the product?
+  #+end_quote
+- The question is also announced in §1 ("Scope", cache line 36–37): "We ask whether IHC holds on every
+  product of elliptic curves (Question 5.3)."
+- The refined form is the second sentence. Paper A at =bf1531b9b= paraphrases it in the introduction
+  ("and more precisely whether the classes are generated by pushforwards of products of divisor
+  classes from abelian varieties isogenous to the product"), and in =rem:glued-sources= and N7 ("allows
+  as sources all abelian varieties isogenous to the target"). The paraphrase is faithful.
+- Context that bears on the reading (§5, Proposition 5.2): the source's own example of such a
+  pushforward is f_*(D^2) for a homomorphism f: B → A from an abelian fourfold B isogenous to E^4,
+  with D ∈ NS(B). The question does not say which maps are allowed. The answer below uses isogenies
+  onto A, which fit any reading.
+- Auditor's inference recorded in C1314 (Claim 1): the codimension-two theorem answers the first
+  sentence of Question 5.3 in codimension two and three. It "does not address the 'more precisely'
+  clause as posed … unless the manuscript's connected-image cycles are shown to be of that form."
+  =prop:abelian-generation= with =rem:glued-sources= shows exactly that.
+
+** Proposition and proof (as checked)
+:PROPERTIES:
+:CUSTOM_ID: b2-proof
+:END:
+Notation. For a product X of complex elliptic curves, Λ(X) ⊂ H^*(X,Z) is the subgroup generated by
+classes of abelian subvarieties. For a set S of factors, A_S = ∏_{i∈S} E_i. For S of 2k mutually
+isogenous factors without CM, Ab(S) ⊂ H(S) is the subgroup generated by the projections π[Y] of the
+abelian subvarieties Y ⊂ A_S of dimension k. Condition (G) for S says that H(S) is generated by the
+exterior products h_1×…×h_l with h_j ∈ Ab(S_j), over the partitions of S into nonempty sets of even
+size.
+
+Statement (=prop:abelian-generation=). Every integral Hodge class on A of codimension two or three,
+and of dimension two or three, is an integral combination of classes of abelian subvarieties of A.
+The same holds for every integral Hodge class when each non-CM isogeny class occurs at most seven
+times.
+
+Step-by-step check against the manuscript:
+1. *Stability (lemma part 1).* Y × Y′ is an abelian subvariety with class [Y]×[Y′]. Coordinate
+   permutations preserve abelian subvarieties. The unit [E_i] and the point class [{0}] lie in Λ(E_i).
+   Holds.
+2. *Divisor components as graph classes minus point pieces (lemma part 2).* This is the C1318 B2
+   bullet 2, from the last paragraph of the =thm:four-curve-powers= proof. Checked with the exact
+   coefficients. The component of [Γ_f] in H^2(E_i)⊗H^0 is deg(f)·[pt]×1, from pairing with 1×[pt],
+   which counts {x: f(x)=q}. The component in H^0⊗H^2 is 1×[pt], from pairing with [pt]×1, which
+   counts Γ_f ∩ ({x_0}×E_j). Hence π[Γ_f] = [Γ_f] − deg(f)[{0}×E_j] − [E_i×{0}]. The case f=0 gives
+   Γ_0 = E_i×{0} and π = 0. The map f ↦ π[Γ_f] is additive (it is ±f^* under the cup-product
+   identification). It is onto H({i,j}), because Hodge morphisms H^1(E_j,Z) → H^1(E_i,Z) are the f^*
+   (the classical description of NS(E_i×E_j), used without citation in v1). Holds for every pair of
+   factors, CM or not. If E_i and E_j are not isogenous, H({i,j}) = 0.
+3. *π[Y] decomposition (lemma part 3).* This is C1318 B2 bullet 1. [Y] for Y ⊂ A_B, dim Y = |B|/2, is
+   the sum of its block components. The block projectors are integral, algebraic Hodge morphisms
+   (=subsec:blocks=). The multilinear component is π[Y]. Every other block β has a_i=2 on some factor,
+   so its singleton set S_β is a proper subset of B of even size. By =subsec:blocks= its component is
+   the exterior product of some h_β ∈ H(S_β) with point classes and units. Induction on |S′|, using
+   (G) for every even subset, gives h_β ∈ Λ, hence π[Y] ∈ Λ. The induction is well founded because
+   S_β ⊊ B ⊆ S′. Holds. Note that (G) must hold for *all* even subsets, not only for S. In both uses
+   below, the family of sets considered is closed under passing to even subsets.
+4. *Products via the translate argument* (C1318 B2 bullet 3). *Not needed.* The CM matching products
+   of =lem:cm-slots=, the products in (G), the placed classes and the depth-gap products are all on
+   disjoint sets of factors, so they are exterior products (step 1). For the record, the argument is
+   correct and sharper than v1's wording. If Y_1+Y_2=A, every translate meets transversally, because
+   tangent spaces are translation-invariant, so [Y_1][Y_2] = c[(Y_1∩Y_2)^0] with c the number of
+   components of Y_1∩Y_2. Otherwise a translate by t ∉ Y_1+Y_2 is disjoint, and the product is 0.
+5. *Exterior products of abelian subvarieties* (bullet 4). This is step 1. Holds.
+6. *Cases.* For |S′| = 2, 4, 6 the group Ab(S′) is H(S′). For 2 this is step 2. For 4 it is
+   =cor:four-slots=: H is generated by primitive vectors, each ±π[Y]. For 6 it is =thm:six-slots=,
+   generation by π[Y]. For |S′| = 0, H(∅)=Z·1. Under the hypotheses of the proposition every
+   singleton set of a non-CM class has size at most six (proof of =thm:main=, parts (1) and (2)),
+   and so do its even subsets. CM classes are handled by =lem:cm-slots= with step 2. Holds.
+7. *Consequence with =rem:glued-sources=.* Y ⊂ A of dimension r. Choose r factors I onto which Y
+   maps finitely: a nonzero r×r minor of the inclusion of tangent spaces exists. Z = ∏_{j∉I} E_j is a
+   coordinate subtorus. The addition map a: Y×Z → A has kernel {(y,−y): y ∈ Y∩Z}, and Y∩Z = ker(Y →
+   E^I) is finite, so a is an isogeny (dimensions r + (n−r) = n). The class of Y×{0} is
+   pr_Z^*[0_Z] = ∏_{j∉I} pr^*[pt_j], a product of divisor classes. a maps Y×{0} isomorphically onto Y,
+   so a_*[Y×{0}] = [Y]. The cases r=0 and r=n are degenerate but valid. Holds.
+
+Answers and non-answers relative to Question 5.3:
+- Answered, positively, in the refined form: every integral Hodge class of codimension 2 or 3, and
+  of dimension 2 or 3, on every product of complex elliptic curves. All classes on products in which
+  every non-CM isogeny class occurs at most seven times (in particular on all products of at most
+  seven curves). All classes on B = ∏E_i^{n_i} of =thm:four-curve-powers= (part (1) plus
+  =rem:glued-sources=; this was already implicit in v1). With B6, all classes on products satisfying
+  the mixed local conditions, including the products of =cor:unbounded-order= and =thm:depth-gap=.
+  Generation is as a group, which is stronger than as a ring. The sources are isogenous to A, and the
+  products of divisors are products of pulled-back point classes.
+- Not answered: the first sentence of Question 5.3 in codimensions 4 to n−4 when some non-CM
+  isogeny class occurs at least eight times without the local conditions of =prop:mixed-local=
+  (=prob:eight-slots=). The refined form for those classes is not answered either. Nothing is said
+  about a single source variety for all classes (the question does not ask), about Chow groups, or
+  about fields of definition. N7 ("the question as a whole remains open") remains accurate.
+
+** LaTeX: =lem:abelian-span= and =prop:abelian-generation=
+:PROPERTIES:
+:CUSTOM_ID: b2-latex-prop
+:END:
+Target: =sections/05-all-degrees.tex=, new subsection after =rem:fourier= (end of the section).
+#+begin_src latex
+\subsection{Generation by abelian subvarieties}\label{subsec:abelian-generation}
+
+The cycles produced in the proof of Theorem~\ref{thm:main} are abelian
+subvarieties, divisors and their products.  This subsection shows that
+classes of abelian subvarieties alone generate.  The only point is the
+passage from the projection \(\pi[Y]\) back to the class \([Y]\).
+
+For a product \(X\) of complex elliptic curves let
+\(\Lambda(X)\subset H^*(X,\Z)\) be the subgroup generated by the classes of
+abelian subvarieties of \(X\), and for a set \(S\) of factors of \(A\) put
+\(A_S=\prod_{i\in S}E_i\).  If \(S\) consists of \(2k\) mutually isogenous
+curves without complex multiplication, let \(\mathrm{Ab}(S)\subset H(S)\)
+be the subgroup generated by the projections \(\pi[Y]\) of the abelian
+subvarieties \(Y\subset A_S\) of dimension \(k\).  We say that \(S\)
+satisfies \((\mathrm G)\) if \(H(S)\) is generated by the exterior
+products \(h_1\times\dots\times h_l\) with \(h_j\in\mathrm{Ab}(S_j)\), over
+the partitions of \(S\) into nonempty sets \(S_j\) of even size.
+
+\begin{lemma}[Abelian span]\label{lem:abelian-span}
+\begin{enumerate}
+\item \(\Lambda(X)\times\Lambda(X')\subset\Lambda(X\times X')\), and
+  \(\Lambda\) contains the unit and the class of a point of each factor.
+\item For two factors \(E_i,E_j\) of \(A\), every class in \(H(\{i,j\})\) is
+  \(\pi[\Gamma_f]=[\Gamma_f]-\deg(f)\,[\{0\}\times E_j]-[E_i\times\{0\}]\)
+  for the graph \(\Gamma_f\) of a homomorphism \(f\colon E_i\to E_j\); in
+  particular it lies in \(\Lambda(E_i\times E_j)\).
+\item Let \(S\) be a set of mutually isogenous factors without complex
+  multiplication such that every subset of \(S\) of even size satisfies
+  \((\mathrm G)\).  Then \(H(S)\subset\Lambda(A_S)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A product \(Y\times Y'\) of abelian subvarieties is an abelian
+subvariety with class \([Y]\times[Y']\); the unit and the point class of
+\(E_i\) are the classes of \(E_i\) and \(\{0\}\).
+
+(2) The component of \([\Gamma_f]\) in \(H^1(E_i,\Z)\otimes H^1(E_j,\Z)\)
+corresponds, under the cup product on \(E_i\), to \(\pm f^*\); it is
+additive in \(f\), and every morphism of Hodge structures
+\(H^1(E_j,\Z)\to H^1(E_i,\Z)\) is \(f^*\) for a homomorphism \(f\).  The
+components on single factors are found by pairing with \(1\times[\pt]\)
+and \([\pt]\times1\): the graph meets \(E_i\times\{q\}\) in \(\deg f\)
+points and \(\{x\}\times E_j\) in one point.
+
+(3) We show \(H(S')\subset\Lambda(A_{S'})\) for every subset \(S'\subseteq S\)
+of even size, by induction on \(|S'|\); for \(S'=\varnothing\) there is
+nothing to prove.  By \((\mathrm G)\) and part~(1) it suffices to show
+\(\pi[Y]\in\Lambda(A_B)\) for every \(B\subseteq S'\) and every abelian
+subvariety \(Y\subset A_B\) of dimension \(|B|/2\).  The class \([Y]\) is
+the sum of its block components, and \(\pi[Y]\) is the component in the
+multilinear block.  Every other block of degree \(|B|\) has a factor of
+degree two, so its set \(S_\beta\) of singleton slots is a proper subset
+of \(B\).  By Subsection~\ref{subsec:blocks} the component of \([Y]\) in
+that block is the exterior product of a class \(h_\beta\in H(S_\beta)\)
+with point classes and units, and \(h_\beta\in\Lambda(A_{S_\beta})\) by
+induction.  Part~(1) and \(\pi[Y]=[Y]-\sum_\beta(\text{other components})\)
+give \(\pi[Y]\in\Lambda(A_B)\).
+\end{proof}
+
+\begin{proposition}[Generation by abelian subvarieties]
+\label{prop:abelian-generation}
+Let \(A\) be a product of complex elliptic curves.  Every integral Hodge
+class on \(A\) of codimension two or three, and every one of dimension two
+or three, is an integral combination of classes of abelian subvarieties
+of \(A\).  If each isogeny class without complex multiplication occurs at
+most seven times among the factors, the same holds for every integral
+Hodge class on \(A\).
+\end{proposition}
+
+\begin{proof}
+By Subsection~\ref{subsec:blocks} and
+Proposition~\ref{prop:kunneth-reduction}(2), an integral Hodge class is a
+sum of exterior products, after a permutation of the factors, of classes
+in the lattices \(H(S_c)\) for the sets \(S_c\) of singleton slots of the
+isogeny classes in a block, of point classes and of units.  By
+Lemma~\ref{lem:abelian-span}(1) it suffices to show
+\(H(S_c)\subset\Lambda(A_{S_c})\).  If the class has complex
+multiplication, \(H(S_c)\) is spanned by products over perfect matchings
+of classes in the lattices \(H(\{i,j\})\) (Lemma~\ref{lem:cm-slots}).
+These products are exterior products, and Lemma~\ref{lem:abelian-span}(1)
+and~(2) apply.  If it has none, then \(|S_c|\le6\) in both cases of the
+proposition, as in the proof of Theorem~\ref{thm:main}.  For every subset
+\(S'\) of \(S_c\) of even size, \(\mathrm{Ab}(S')=H(S')\): for \(|S'|=2\)
+by Lemma~\ref{lem:abelian-span}(2), for \(|S'|=4\) by
+Corollary~\ref{cor:four-slots}, since \(H(S')\) is generated by its
+primitive vectors, and for \(|S'|=6\) by Theorem~\ref{thm:six-slots}.  So
+\((\mathrm G)\) holds for \(S'\) with the partition into one set, and
+Lemma~\ref{lem:abelian-span}(3) applies.
+\end{proof}
+
+The products of classes that occur in the proof are exterior products on
+disjoint sets of factors.  No intersection of abelian subvarieties in a
+common product is needed.
+#+end_src
+
+** LaTeX: =rem:question-five-three=
+:PROPERTIES:
+:CUSTOM_ID: b2-latex-remark
+:END:
+Target: =sections/07-correspondence-closure.tex=, directly after =rem:glued-sources=. The body is the
+N9 permissible sentence, quoted verbatim (see the draft row below). Do not change one without the
+other.
+#+begin_src latex
+\begin{remark}[Question~5.3 of \cite{RStation136}]\label{rem:question-five-three}
+Question~5.3 of \cite{RStation136} asks, more precisely, whether the
+integral Hodge classes on a product of elliptic curves are generated by
+pushforwards of products of divisors from abelian varieties isogenous to
+the product.  For the classes covered by
+Proposition~\ref{prop:abelian-generation},
+Theorem~\ref{thm:four-curve-powers}(1) and
+Proposition~\ref{prop:mixed-local}, Remark~\ref{rem:glued-sources} gives a
+positive answer: each such class is an integral combination of
+pushforwards, along isogenies onto \(A\), of products of divisor classes.
+This includes every integral Hodge class of codimension two or three, and
+of dimension two or three, on every product of complex elliptic curves.
+\end{remark}
+#+end_src
+If B6 is not taken, delete ", and Proposition~\ref{prop:mixed-local}" and "Theorem …(1) and"
+becomes "and Theorem …(1)". Update N9 in the same way.
+
+Optional one-sentence pointer in the introduction, "Further results" paragraph, after the sentence
+ending "not a product of curves." (no novelty wording):
+#+begin_src latex
+The integral Hodge classes covered by Theorem~\ref{thm:main} are integral
+combinations of classes of abelian subvarieties
+(Proposition~\ref{prop:abelian-generation}).
+#+end_src
+
+** Draft ledger rows (not applied)
+:PROPERTIES:
+:CUSTOM_ID: b2-ledger
+:END:
+Summary-table row, to be added after A18:
+#+begin_src markdown
+| A19 | `prop:abelian-generation`    | Covered classes are integral combinations of abelian-subvariety classes | proved; not yet cold-read           | no                     | Sections 5 and 8       |
+#+end_src
+
+Claim row, after "### A18 …":
+#+begin_src markdown
+### A19 `prop:abelian-generation`, `lem:abelian-span`, `rem:question-five-three`
+
+- Statement. Every integral Hodge class of codimension or dimension two or
+  three on a product A of complex elliptic curves, and every integral Hodge
+  class when each non-CM isogeny class occurs at most seven times, is an
+  integral combination of classes of abelian subvarieties of A. With
+  `rem:glued-sources`, each such class is an integral combination of
+  pushforwards along isogenies onto A of products of divisor classes.
+- Proof source. `notes/C1318/report--ej-tt-paper-a.org` item B2 (sketch);
+  complete proof and step check in `notes/C1324/report--v2-preparation.org`
+  section "B2".
+- Proof route. Induction on the number of singleton slots:
+  pi[Y] = [Y] minus block components on fewer slots; pair components are
+  graph classes minus point classes; all products are exterior products on
+  disjoint factors. Uses `cor:four-slots`, `thm:six-slots`, `lem:cm-slots`,
+  `prop:kunneth-reduction`.
+- Review. Internal step check (C1324). Cold read open.
+- Depends on computation. No.
+- Main-chain dependence. None; `thm:main` does not use it.
+- Novelty. See N9 (scope relative to Question 5.3; not a priority claim).
+#+end_src
+
+Novelty row, after N8 (N7 unchanged):
+#+begin_src markdown
+### N9 — refined form of Question 5.3 for the covered classes (A19)
+
+- Not a priority claim and not an absence claim; a scope statement relative
+  to Question 5.3 of [rStation 136], read at full text (v2, §5, cache file
+  `rstation-hodge-136-v2.md`, SHA-256
+  `1e594344ea202a50f8f5b591d4a2932606960529309425b77e1e38dd5547469c`,
+  re-read 2026-12-03 in C1324). N7 stands unchanged and remains accurate.
+- Permissible sentence: "Question 5.3 of [rStation 136] asks, more
+  precisely, whether the integral Hodge classes on a product of elliptic
+  curves are generated by pushforwards of products of divisors from abelian
+  varieties isogenous to the product. For the classes covered by
+  Proposition [abelian generation], Theorem [four curves](1) and
+  Proposition [mixed local], Remark [glued sources] gives a positive answer:
+  each such class is an integral combination of pushforwards, along
+  isogenies onto A, of products of divisor classes. This includes every
+  integral Hodge class of codimension two or three, and of dimension two or
+  three, on every product of complex elliptic curves."
+- Surfaces: `sections/07-correspondence-closure.tex`
+  (`rem:question-five-three`) quotes it. The introduction quotes N7 only.
+#+end_src
+Also update the ledger's "Surfaces carrying this text" table: add a row for =rem:question-five-three=
+(quotes N9). Its header sentence "the novelty rows N1 to N7 … are the only text the manuscript may
+quote" becomes "N1 to N9".
+
+** Draft audit addendum (for =notes/C1314/literature-audit-paper-a.md=; not applied)
+:PROPERTIES:
+:CUSTOM_ID: b2-addendum
+:END:
+#+begin_src markdown
+### Addendum (C1324, 2026-12-03): Question 5.3, refined form
+
+Source re-read: rStation 136 v2, `full text`, from the shared cache file
+`rstation-hodge-136-v2.md` (SHA-256
+`1e594344ea202a50f8f5b591d4a2932606960529309425b77e1e38dd5547469c`, the
+same bytes as source 3 above). Question 5.3 (§5, after Proposition 5.2)
+reads: "Does IHC hold on every product of elliptic curves? More precisely,
+are the integral Hodge classes generated by pushforwards of products of
+divisors from abelian varieties isogenous to the product?" The Claim 1
+inference above left the second sentence open unless the manuscript's
+connected-image cycles were shown to be of that form. Paper A v2 adds
+`prop:abelian-generation`: every class covered by `thm:main` is an integral
+combination of classes of abelian subvarieties, and by `rem:glued-sources`
+the class of an abelian subvariety Y is the pushforward, with coefficient
+one, of a product of divisor classes along the isogeny Y x Z -> A. The
+refined form therefore holds for those classes (ledger row N9). This is a
+consequence of the paper's own proofs and makes no absence claim; no new
+search was run and none is needed. The N7 scope sentence is unchanged and
+remains accurate: Question 5.3 as a whole (all codimensions) is open.
+#+end_src
+
+* B1 — Explicit D in =thm:four-curve-powers=(3)
+:PROPERTIES:
+:CUSTOM_ID: b1
+:END:
+** Statement and check of the C1311 proof
+:PROPERTIES:
+:CUSTOM_ID: b1-check
+:END:
+Claim: for lattices L_1,…,L_4 in V_p, H/P ≅ Z_p/p^ρ with ρ = min_i ρ_i and
+ρ_i = min_{j,k≠i} (d_ij+d_ik−d_jk)/2, the distance from [L_i] to the hull of the other three. Globally,
+D = ∏_p p^{ρ_p}.
+
+C1311 (=report--quartet-surface-transfer.org=, anchor =local=) proves "order p^m, m the least pendant
+length" in the two four-leaf cases (star; binary hull with inner path ℓ>0). The three-leaf case is
+cited to the three-leaf theorem. Checked:
+- The case split is correct. ρ=0 means some vertex lies in the hull of the others (at most three
+  leaves). ρ>0 means all four are leaves. Since Σ(deg−2) = −2 over the vertices of a finite tree, a
+  tree with four leaves is a star or binary. In the four-leaf cases the pendant lengths equal the ρ_i,
+  so "least pendant length" and min ρ_i agree there. min ρ_i is the form valid in all cases.
+- The C1311 star case reduces to =prop:four-branch= (already in the paper).
+- The C1311 binary case is correct but written in covector language ("deep covectors", a separate
+  upper bound and a lower bound through an image surface). I re-derived it in the coordinate language
+  of =prop:four-branch=. The normal form L_i=⟨e+a_if, p^{d_i}f⟩ (i=1,2) and L_j=⟨p^ℓb_je+f,
+  p^{ℓ+d_j}e⟩ (j=3,4) is the same as in C1311. In that basis the primitive brackets are det except
+  p^{−ℓ}det on {3,4}. With F=p^{−ℓ}[12][34], G=[13][24] and D=F/F_∅−G/G_∅, the singleton coordinates
+  are D_{1} = p^{d_1}(−1/(a_2−a_1) + p^ℓb_3/(1−a_1b_3p^ℓ)), D_{2} = p^{d_2}(1/(a_2−a_1) +
+  p^ℓb_4/(1−a_2b_4p^ℓ)), D_{3} = p^{d_3}(1/(b_3−b_4) + a_1p^ℓ/(1−a_1b_3p^ℓ)) and D_{4} =
+  p^{d_4}(−1/(b_3−b_4) + a_2p^ℓ/(1−a_2b_4p^ℓ)). Each has valuation exactly d_i because ℓ≥1. Every
+  other coordinate is divisible by p^{min d_i}. No surface is needed, because =cor:four-slots= already
+  realizes the generator. All entries were recomputed by hand. No step fails.
+- The isogeny form d_ij(p) = v_p(N_ij) holds because a generator of Hom(E_i,E_j) (infinite cyclic,
+  non-CM) has cyclic kernel, and ψ^*H^1(E_j,Z) ⊂ H^1(E_i,Z) has cyclic cokernel of order deg ψ (dual
+  to H_1). Check: for rStation's four 3-quotients N_ij=9, ρ_3=(2+2−2)/2=1, D=3. For =ex:trivalent=,
+  ρ_2=1 (all four ρ_i equal 1).
+
+Exact checks (bundle in [[#evidence]]):
+- =b1/quartet-index.gp= uses the paper's =quartet-transfer.gp= library (vendored, same SHA-256 as at
+  =bf1531b9b=). It gives Smith index = predicted D for the three named quartets (=ex:trivalent= 2; the
+  ternary star of =four-type-powers.gp=, depths 2,3,4,5 at 3, giving 9; rStation's quartet 3). It
+  also gives 0 mismatches in 4,500 one-prime random quartets at p=2,3,5 (1,052 nontrivial, 730 binary
+  four-leaf hulls with inner edge >0) and 0 mismatches in 1,500 quartets mixing 2, 3 and 5 (239
+  nontrivial). The mixed set tests the product formula over several primes. Seed 1324.
+- The paper's own =four-type-powers.gp=, run on the =bf1531b9b= snapshot, reproduces its committed
+  JSON byte-for-byte modulo whitespace. It gives defect 2 for the binary quartet and 9 for the star,
+  matching p^{min ρ}.
+- Independent replay: =replay/delta.py= (C1318's exact-rational Python implementation, SHA-256 prefix
+  =54e8636464ad5c90= as recorded in C1318). It gives 4,500 + 1,197 quartets with 0 mismatches and the
+  =ex:trivalent= index 2.
+
+** LaTeX: =prop:four-index= and =rem:four-index-degrees=
+:PROPERTIES:
+:CUSTOM_ID: b1-latex
+:END:
+Target: =sections/06-tree-criterion-and-fixed-prime-generators.tex=, directly after the proof of
+=prop:four-branch= (before =ex:trivalent=).
+#+begin_src latex
+Proposition~\ref{prop:four-branch} is the case of a star.  The general
+four-slot quotient depends only on how far each vertex lies from the
+others.
+
+\begin{proposition}[Four lattices]\label{prop:four-index}
+Let \(L_1,\dots,L_4\) be lattices in \(V_p\) and \(d_{ij}\) the distance
+between \([L_i]\) and \([L_j]\).  For each \(i\) put
+\[
+  \rho_i=\min_{\{j,k\}}\tfrac12\bigl(d_{ij}+d_{ik}-d_{jk}\bigr),
+\]
+the minimum over the two-element subsets of \(\{1,\dots,4\}\setminus\{i\}\);
+it is the distance from \([L_i]\) to the hull of the other three
+vertices.  Then
+\[
+  H(L_1,\dots,L_4)/P(L_1,\dots,L_4)\cong\Z_p/p^{\rho}\Z_p,
+  \qquad\rho=\min_i\rho_i .
+\]
+\end{proposition}
+
+\begin{proof}
+The hull of three vertices is the union of the three paths joining them,
+and \(\frac12(d_{ij}+d_{ik}-d_{jk})\) is the distance from \([L_i]\) to the
+path from \([L_j]\) to \([L_k]\); this gives the description of
+\(\rho_i\).  If \(\rho=0\), some \([L_i]\) lies in the hull of the other
+three, the hull of all four has at most three leaves, and \(P=H\) by
+Theorem~\ref{thm:three-leaf}.
+
+Suppose \(\rho>0\).  Then every \([L_i]\) is a leaf of the hull \(T\) of the
+four vertices, and \(T\) has no other leaves.  Since
+\(\sum_v(\deg v-2)=-2\) in a finite tree, \(T\) has one vertex of degree
+four or two vertices of degree three, and the other vertices have degree
+at most two.  In the first case the \(L_i\) lie on distinct edges from
+that vertex at distances \(\rho_i\), and
+Proposition~\ref{prop:four-branch} applies.
+
+In the second case number the lattices so that \([L_1],[L_2]\) are nearer
+to one branch vertex \([M]\) and \([L_3],[L_4]\) to the other, \([M']\).
+Let \(\ell\ge1\) be the distance from \([M]\) to \([M']\) and
+\(d_i=\rho_i\) the distance from \([L_i]\) to its branch vertex.  Choose a
+basis \(e,f\) of \(M\) with \(\det(e,f)=1\) such that \(M'\) is homothetic
+to \(\langle p^\ell e,f\rangle\).  The edges at \([M]\) correspond to the
+lines of \(M/pM\), the edge toward \([M']\) to the line of \(f\), and a
+vertex at distance \(d\) from \([M]\) is the class of
+\(\langle x,p^dM\rangle\), where the line of \(x\) gives the first edge of
+the path to it.  Doing the same at \([M']\) with the basis \(p^\ell e,f\),
+where the edge toward \([M]\) is the line of \(p^\ell e\), we may take
+\[
+  L_i=\langle e+a_if,\ p^{d_i}f\rangle\quad(i=1,2),\qquad
+  L_j=\langle p^\ell b_je+f,\ p^{\ell+d_j}e\rangle\quad(j=3,4),
+\]
+with \(a_1\not\equiv a_2\) and \(b_3\not\equiv b_4\) modulo \(p\).  Index
+the coordinates of a form by the set \(J\) of slots that carry the second,
+deep, generator.
+
+The brackets \(\det(w_1,w_2)\) and \(\det(w_i,w_j)\), \(i\le2<j\), take unit
+values at the shallow generators, namely \(a_2-a_1\) and
+\(1-a_ib_jp^\ell\), while \(\det(w_3,w_4)\) takes the values
+\(p^\ell(b_3-b_4)\), \(\pm p^{\ell+d_3}\), \(\pm p^{\ell+d_4}\) and \(0\).  So
+the primitive brackets are \(\det\) on every pair except \(\{3,4\}\), where
+it is \(p^{-\ell}\det\).  Put \(F=p^{-\ell}[12][34]\) and \(G=[13][24]\).  By
+the Pl\"ucker relation \([13][24]=[12][34]+[14][23]\) the lattice \(P\) is
+spanned by \(F\) and \(G\), and both have unit coordinates at
+\(J=\varnothing\).  As in the proof of
+Proposition~\ref{prop:four-branch}, with \(D=F/F_\varnothing-G/G_\varnothing\)
+we get \(H/P\cong\Z_p/p^s\), where \(s\) is the least valuation of a
+coordinate of \(D\).
+
+A deep generator contributes a factor \(p^{d_i}\) to every bracket in
+which it occurs; for \(i\ge3\) the factor is \(p^{\ell+d_i}\), which
+absorbs the \(p^{-\ell}\) in \(F\).  So the coordinates of \(D\) are
+divisible by \(p^{\min_id_i}\).  At \(J=\{1\}\),
+\[
+  D_{\{1\}}=p^{d_1}\Bigl(-\frac1{a_2-a_1}+\frac{p^\ell b_3}{1-a_1b_3p^\ell}\Bigr),
+\]
+of valuation exactly \(d_1\) because \(\ell\ge1\), and the singletons
+\(\{2\},\{3\},\{4\}\) behave in the same way.  Hence \(s=\min_id_i=\rho\).
+\end{proof}
+
+\begin{remark}[Isogeny degrees]\label{rem:four-index-degrees}
+Let \(E_1,\dots,E_4\) be mutually isogenous complex elliptic curves
+without complex multiplication.  Then \(\Hom(E_i,E_j)\) is infinite
+cyclic, and a generator has cyclic kernel, since a homomorphism whose
+kernel contains \(E_i[n]\) is divisible by \(n\).  If \(N_{ij}\) is its
+degree, the lattices \(H^1(E_i,\Z_p)\) and \(H^1(E_j,\Z_p)\) in a common
+marking have homothetic representatives with cyclic quotient of order
+\(p^{\val(N_{ij})}\), so \(d_{ij}=\val(N_{ij})\).  The order \(D\) in
+Theorem~\ref{thm:four-curve-powers}(3) is therefore
+\[
+  D=\prod_pp^{\rho_p},\qquad
+  \rho_p=\min_i\min_{\{j,k\}}\tfrac12\,\val\bigl(N_{ij}N_{ik}/N_{jk}\bigr).
+\]
+It does not depend on the length of the inner edge of the hull, nor on
+the positions of the leaves around a branch vertex.  For the four
+quotients of a curve by its subgroups of order three, \(N_{ij}=9\) and
+\(D=3\), the index found in \cite[Proposition~5.1]{RStation136}; in
+Example~\ref{ex:trivalent}, \(\rho_2=1\).
+\end{remark}
+#+end_src
+
+Theorem statement. Target: =sections/01-introduction.tex=, =thm:four-curve-powers= item (3). Replace
+"Then \(H_4/P_4\) is cyclic, of order \(D\) say." with
+#+begin_src latex
+  Then \(H_4/P_4\) is cyclic, of order
+  \(D=\prod_pp^{\rho_p}\) with
+  \(\rho_p=\min_i\min_{\{j,k\}}\frac12\val(N_{ij}N_{ik}/N_{jk})\), where
+  \(N_{ij}\) is the degree of a generator of \(\Hom(E_i,E_j)\) and the
+  inner minimum is over the two-element subsets of
+  \(\{1,\dots,4\}\setminus\{i\}\) (Remark~\ref{rem:four-index-degrees}).
+#+end_src
+=\val= is =v_p= in the preamble.
+
+Proof sentence. Target: =sections/05a-four-curve-powers.tex=, proof of =thm:four-curve-powers=, after
+"…and the same \(F,G\) serve at every prime." insert
+#+begin_src latex
+The exponent of \(p\) in \(D\) is given by
+Proposition~\ref{prop:four-index} and Remark~\ref{rem:four-index-degrees}.
+#+end_src
+Optional in the same file, after the definition of δ ("…with δ=[H_4:P_4] a power of p."):
+"By Proposition~\ref{prop:four-index}, \(\delta=p^{\min_i\rho_i}\)."
+
+Open problems. Target: =sections/11-open-problems.tex=, the sentence after =prob:piecewise-linear=.
+Replace "This holds in Proposition~\ref{prop:four-branch} and is consistent with" by
+#+begin_src latex
+For four slots it holds, with exponent \(\min_i\rho_i\), by
+Proposition~\ref{prop:four-index}; it is consistent with
+#+end_src
+(For 2m=4, Π equals the span of products of pair classes, so both quotients in the problem are H/P.)
+
+Ledger. Row A18 "Open gaps": delete "the formula for v_p(D) by shortest pendant length (quartet
+report, anchor =local=) is not reproduced". Add the summary row
+=| A20 | `prop:four-index` | Four-slot quotient is p to the least distance from a vertex to the hull of the others | proved; checked (6,000 quartets) | no | Section 7 |=.
+Its claim row should name =notes/C1324/b1/= as the cross-check bundle.
+
+* B3 — Permanent expansion of α
+:PROPERTIES:
+:CUSTOM_ID: b3
+:END:
+Proof checked. Expand each column v_i⊗w_i = Σ_j v_{ij} ε_j⊗w_i. A term survives only if each
+coordinate block ε_j⊗V receives exactly two columns. The fibres then form a matching M with a
+bijection from pairs to coordinates. Reordering columns into pairs gives a sign that is independent
+of the order of the pairs, because exchanging two adjacent 2-blocks is even. Summing over the
+bijections gives the permanent. α(v) ∈ P for integral v: L_a ⊂ H^1(E,Z), so det on L_a×L_b is an
+integer multiple of the primitive bracket. Consistency: ψ_*(1) = deg(ψ)[Y] lies in R(A) by
+=cor:kernels=(1), and its multilinear component is ±covol N(v)·π[Y] = ±α(v). The remark is
+therefore the explicit form of =lem:correspondence-closure= for ψ. Checks: =b34/alpha-identities.gp=
+(15 random cases, m=2,3,4, exact) and =replay/gale.py= (independent Python).
+
+Target (recommended): =sections/07-correspondence-closure.tex=, after =ex:closure-sharp=.
+Alternative (card): =sections/04-free-row-and-separation.tex=, after =thm:six-slots= and its following
+paragraph.
+#+begin_src latex
+\begin{remark}[An expansion of \(\alpha(v)\)]\label{rem:alpha-expansion}
+Let \(e,f\) be a basis of \(H^1(E,\Z)\) with \(\det(e,f)=1\), and take the
+determinant defining \(\alpha(v)\) in the basis
+\(\varepsilon_1\otimes e,\varepsilon_1\otimes f,\dots,
+\varepsilon_k\otimes e,\varepsilon_k\otimes f\) of \(\Z^k\otimes
+H^1(E,\Z)\).  Then
+\[
+  \alpha(v)(w_1,\dots,w_{2k})=\sum_M\operatorname{sgn}(M)\,
+  \operatorname{per}\bigl(v_{aj}v_{bj}\bigr)_{\{a,b\}\in M,\ 1\le j\le k}
+  \prod_{\{a,b\}\in M,\ a<b}\det(w_a,w_b),
+\]
+where \(M\) runs over the perfect matchings of the \(2k\) slots,
+\(\operatorname{per}\) is the permanent of the \(k\times k\) matrix with rows
+indexed by the pairs of \(M\), and \(\operatorname{sgn}(M)\) is the sign of
+the permutation \(a_1b_1\dots a_kb_k\) for any listing of the pairs with
+\(a_t<b_t\).  Indeed, the \(i\)th column is
+\(\sum_jv_{ij}\,\varepsilon_j\otimes w_i\).  Expanding the determinant in
+each column gives a sum over maps \(\phi\) from the slots to
+\(\{1,\dots,k\}\), and since \(\varepsilon_j\otimes V\) has dimension two,
+a term vanishes unless every fibre of \(\phi\) has two elements.  The
+fibres then form a perfect matching, and reordering the columns pair by
+pair gives a block-diagonal matrix; exchanging two pairs is an even
+permutation, so the sign depends only on \(M\), and the sum over the
+assignments of pairs to coordinates is the permanent.
+
+Since \(L_a\subset H^1(E,\Z)\), the form \(\det(w_a,w_b)\) is an integral
+multiple of the primitive bracket of the slots \(a,b\).  For an integral
+matrix \(v\) the form \(\alpha(v)\) therefore lies in the span of the
+products of primitive brackets over perfect matchings, the multilinear
+part of the ring generated by divisor classes.  By
+Lemma~\ref{lem:class-formula} the projection
+\(\pi[Y]=\pm\alpha(v)/\covol N(v)\) can leave that span only through the
+division by the covering degree.  This is
+Lemma~\ref{lem:correspondence-closure} for the homomorphism
+\(\psi\colon E^k\to A\), made explicit: \(\psi_*(1)=\covol N(v)\,[Y]\) has
+multilinear component \(\pm\alpha(v)\).
+\end{remark}
+#+end_src
+If placed in Section 4 instead, change the final sentence to cite =lem:correspondence-closure= as a
+forward reference ("Section~\ref{sec:correspondence-closure}").
+
+Optional sentence for Section 11 (after the paragraph following =prob:eight-slots=). It is the
+free-row consequence (C1318 B3, second bullet), proved in two lines. If the reduction modulo p of the
+integral free-row map α_i(u,·) is injective, then α_i(u,Z_p^m) is a direct summand. It therefore
+equals W⊗Z_p, and W⊗Z_p ⊂ P⊗Z_p. Not drafted as LaTeX: it belongs to the eight-slot programme
+(Codex lane), not to v2.
+
+
+* B4 — Association (Gale duality): mostly superseded by v1.1
+:PROPERTIES:
+:CUSTOM_ID: b4
+:END:
+v1.1 was committed while this report was being written (=f84a0f16e=, =dc129cf61=). It already
+contains B4. =sections/11-open-problems.tex= has a paragraph after =conj:association= with the Gale
+identity α(v′) = (−1)^m c² α(v), proved by Laplace expansion and Cauchy–Binet. It also has the new
+=rem:six-points=, which gives the Dolgachev–Ortland invariant ring, the double cover of P^4 with
+association as covering involution (cited, Ch. I Ex. 3 and Ch. III Ex. 4), α(v) = ℓ(t(v)), and an
+explicit rational line that does not arise (F_4(t) < 0 at t=(−2,−2,−2,1,1)). The source check
+=notes/C1318/report--ej-tt-source-check.org= (commit =dbff32977=) now exists. It marks the double
+cover, the covering involution and the Igusa naming VERIFIED in DO, and the attribution to Coble as
+secondary only.
+
+So the =rem:association= draft is withdrawn. It would duplicate v1.1. Its invariant
+I(v) = y_1/y_2 (DO's y_1=(123)(145)(246)(356), y_2=(124)(135)(236)(456)), and DO's y_1 ↔ y_2 under
+association is exactly I(v^⊥) = 1/I(v). The exact checks in =b34/alpha-identities.gp= stay in the
+bundle as an independent confirmation of the v1.1 identity, with the sign rule
+Δ_J(v^⊥) = c ε(J^c) Δ_{J^c}(v) checked for all J and m=2,3,4.
+
+One cheap addition remains (optional; decision needed, because it cites Serre, which has not been
+consulted). It upgrades "not every rational line arises" to "the lines that arise form a thin set":
+#+begin_src latex
+Conversely, if \(\Q\alpha(v)=\Q\ell(t)\) for a rational \(t\), then
+\(t(v)=\lambda t\) with \(\lambda\in\Q^\times\), and
+\(F_4(t)=\lambda^{-4}t_5(v)^2\) is the square of a rational number.  The
+rational points of \(\PP^4\) at which \(F_4\) is a square form a thin set
+\cite[\S3.1]{SerreTopicsGalois}, since \(F_4\) is not a square, so most
+rational lines in \(H\otimes\Q\) do not arise.
+#+end_src
+Target: the end of =rem:six-points=. Before applying: consult Serre, /Topics in Galois Theory/
+(definition of thin sets of type 2 and Hilbert's irreducibility theorem), add the bib entry from the
+consulted copy, and confirm that F_4 is not a square in Q[t_0,…,t_4]. The last point holds because
+F_4(−2,−2,−2,1,1) = −16 < 0. The "only if" direction above is elementary and complete. Ledger: no new
+row unless this sentence is added; if added, extend the v1.1 row that covers =rem:six-points=.
+* B6 — Mixed local conditions
+:PROPERTIES:
+:CUSTOM_ID: b6
+:END:
+Cost: cheap. With =lem:abelian-span= it is one proposition and one paragraph of proof, and it needs
+no computation. Checked:
+- (G) is a statement about a subgroup of H(S′), so it holds once it holds after ⊗Z_p for every p.
+- Each local condition yields H(S′)⊗Z_p spanned by exterior products of elements of Ab(B)⊗Z_p:
+  - (a), =thm:three-leaf=: matching products of primitive brackets.
+  - (b), =prop:four-type-smith=: placed classes. Each copy of G lies in H(B)⊗Z_p = Ab(B)⊗Z_p for its
+    four slots, by =cor:four-slots=.
+  - (c), =thm:depth-gap=: ∏Z_B with Z_B = ±π[Y].
+- Each condition passes to subsets. A subtree of a tree with at most three leaves has at most three
+  leaves. Fewer homothety classes is still at most four. =thm:depth-gap= concludes for every S.
+- Classes occurring at most seven times are covered by =prop:abelian-generation=.
+- The product of =cor:unbounded-order= satisfies (c) at p, and (a) elsewhere because all lattices
+  coincide. The paper's "positive when …" sentence after =prob:eight-slots= lists the cases without
+  stating the mixing.
+
+Target: =sections/06-tree-criterion-and-fixed-prime-generators.tex=, end of section (after
+=rem:why-depth=).
+#+begin_src latex
+\subsection{Mixing the local conditions}
+
+The criteria of this section and of Section~\ref{sec:four-curve-powers}
+are local, and the condition used may change from prime to prime.
+
+\begin{proposition}[Mixed local conditions]\label{prop:mixed-local}
+Let \(A\) be a product of complex elliptic curves.  Suppose that for every
+isogeny class without complex multiplication that occurs at least eight
+times among the factors, and for every prime \(p\), the slot lattices of
+the factors in that class, in a common marking, satisfy at \(p\) one of
+the following:
+\begin{enumerate}
+\item[(a)] the hull of their vertices has at most three leaves;
+\item[(b)] they lie in at most four homothety classes;
+\item[(c)] for some numbering of the factors they satisfy the hypotheses
+  of Theorem~\ref{thm:depth-gap}.
+\end{enumerate}
+Then every integral Hodge class on \(A\) is algebraic, and is an integral
+combination of classes of abelian subvarieties of \(A\).
+\end{proposition}
+
+\begin{proof}
+We use the notation of Subsection~\ref{subsec:abelian-generation}.  As in
+the proof of Proposition~\ref{prop:abelian-generation} it suffices to show
+\(H(S)\subset\Lambda(A_S)\) when \(S\) is a set of factors of one isogeny
+class without complex multiplication, and the case of a class occurring at
+most seven times is treated there.  Otherwise each of (a), (b), (c) at a
+prime \(p\) passes to every subset of the class, so by
+Lemma~\ref{lem:abelian-span}(3) it suffices to prove \((\mathrm G)\) for
+every set \(S'\) of factors of the class of even size.  Let
+\(\mathcal G(S')\subset H(S')\) be the subgroup generated by the exterior
+products in \((\mathrm G)\); a subgroup of \(H(S')\) equals \(H(S')\) as
+soon as it does after tensoring with \(\Z_p\) for every \(p\).  At a prime
+where (a) holds, \(H(S')\otimes\Z_p\) is spanned by products of primitive
+brackets (Theorem~\ref{thm:three-leaf}), which lie in
+\(\mathrm{Ab}(\{i,j\})=H(\{i,j\})\).  Where (b) holds it has a basis of
+placed classes (Proposition~\ref{prop:four-type-smith}); each copy of
+\(G\) lies in \(H(B)\otimes\Z_p\) for its four slots \(B\), and
+\(H(B)=\mathrm{Ab}(B)\) by Corollary~\ref{cor:four-slots}.  Where (c) holds
+it has a basis of products \(\prod_BZ_B\) with \(Z_B=\pm\pi[Y]\)
+(Theorem~\ref{thm:depth-gap}).  In each case
+\(\mathcal G(S')\otimes\Z_p=H(S')\otimes\Z_p\).
+\end{proof}
+
+The product of Corollary~\ref{cor:unbounded-order} satisfies (c) at the
+chosen prime and (a) at every other prime, where its slot lattices
+coincide.
+#+end_src
+Follow-up edit in =sections/11-open-problems.tex=, sentence after =prob:eight-slots=: "The answer is
+positive when …" can become "The answer is positive under the local conditions of
+Proposition~\ref{prop:mixed-local} and for the two families of
+Proposition~\ref{prop:eightfold-families}." Check the v1.1 wording first.
+
+Fallback if B6 is not taken: add after =prop:abelian-generation=: "The same argument, with
+Theorem~\ref{thm:depth-gap} at \(p\) and Proposition~\ref{prop:apartment} at the other primes,
+applies to the product of Corollary~\ref{cor:unbounded-order}." It is a forward reference. Then drop
+=prop:mixed-local= from =rem:question-five-three= and N9.
+
+Ledger (draft summary rows):
+#+begin_src markdown
+| A21 | `rem:alpha-expansion`        | Permanent expansion of alpha; alpha(v) in P for integral v              | proved; checked m=2,3,4             | no                     | Section 8              |
+| A23 | `prop:mixed-local`           | Local conditions mixed prime by prime give IHC and abelian generation   | proved; not yet cold-read           | no                     | Section 7              |
+#+end_src
+A22 is not used (B4 withdrawn). None of A20, A21 and A23 carries a novelty sentence.
+
+* Evidence bundle and replay
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:END:
+Every file below is under =notes/C1324/=. Hashes are in =notes/C1324/SHA256SUMS= (=sha256sum -c
+SHA256SUMS= from =notes/C1324=). PARI/GP 2.17.3 (=nix shell nixpkgs#pari=). Python 3.13.18. All
+arithmetic is exact. Seeds are fixed (gp =setrand(1324)=; Python =random.seed= 1, 2 and 5 inside the
+scripts).
+
+| Path                            | Role                                                              | Replay (cwd)                                                     |
+|---------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------|
+| b1/quartet-index.gp             | B1: Smith index vs ∏p^{min ρ_i}; named and random quartets        | =gp -q -s 2G quartet-index.gp </dev/null= (=b1/=)                |
+| b1/quartet-index.json           | its output: 3 named, 4,500 + 1,500 random, 0 mismatches           |                                                                  |
+| b1/lib/quartet-transfer.gp      | vendored paper library, identical to =bf1531b9b= (SHA-256 1722f4e9…) |                                                                  |
+| b1/four-type-powers.head.json   | output of the paper's =four-type-powers.gp= at =bf1531b9b=          | run in =verification/checks= of a =git archive bf1531b9b= copy   |
+| b34/alpha-identities.gp         | B3 expansion (15 cases); Gale identity and sign rule (9); m=3 I (confirms v1.1) | =gp -q -s 2G alpha-identities.gp </dev/null= (=b34/=)            |
+| b34/alpha-identities.json       | its output                                                        |                                                                  |
+| replay/delta.py, delta.out      | independent B1 replay (C1318 delta.py)                            | =python3 -I delta.py= (=replay/=)                                |
+| replay/gale.py, gale.out        | independent B3/B4 replay (C1318 gale.py)                          | =python3 -I gale.py= (=replay/=)                                 |
+| replay/jac.py, jac.out          | differential ranks 2,5,10; I(v)=1025/949, I·I(v^⊥)=1              | =python3 jac.py= (=replay/=; reads gale.py from cwd)             |
+
+What the checks certify: the identities and the index formula on the stated finite samples, exactly.
+They do not certify the general statements. Those rest on the proofs above, and the checks are
+cross-checks only (nothing in v2 depends on computation). The two gp scripts and the Python replays
+share no code. =quartet-index.gp= shares the matching-column routine with the paper's library, and
+=delta.py= is independent of it.

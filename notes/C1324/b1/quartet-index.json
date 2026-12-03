@@ -1,0 +1,2 @@
+{"named":{"trivalent_p2":2,"star_p3_depths_2_3_4_5":9,"rstation_p3":3,"rho_trivalent":[1, 1, 1, 1],"rho_star":[2, 3, 4, 5]}}
+{"one_prime":{"trials":4500,"mismatches":0,"nontrivial":1052,"four_leaf_binary_with_inner_edge":730},"mixed_primes":{"trials":1500,"mismatches":0,"nontrivial":239}}

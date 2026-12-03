@@ -1,0 +1,4 @@
+trials 4500 mismatches 0
+[((0, 0), 3608), ((1, 1), 576), ((2, 2), 259), ((3, 3), 51), ((4, 4), 6)]
+cases with internal edge>0 and 4 leaves: 1197 matching: 1197
+trivalent index 2

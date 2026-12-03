@@ -1,0 +1,4 @@
+m 2 rank of differential of alpha (affine cone dim): 2 expected min((m-1)^2+1, C_m)
+m 3 rank of differential of alpha (affine cone dim): 5 expected min((m-1)^2+1, C_m)
+m 4 rank of differential of alpha (affine cone dim): 10 expected min((m-1)^2+1, C_m)
+I(v)= 1025/949  I(v)*I(gale v)= 1
