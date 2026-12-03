@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1314
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Fable packaging advice (notes/C1311/report--fable-review-brief.org #packaging): Paper A from C1311 (+ CM section from C1313) on integral Hodge in codimension 2 and 3 on products of elliptic curves; Paper B from C1308 (+C1305-C1307) on Fano-surface cycles spanning the 7-adic Selmer group of Sym^5 of 176c2. Scaffold folders modelled on papers/blown-up-theta-lattice and papers/cubic-stabilization-irrationality.
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-02 Wed 19:16]
   Agent: fable-5.2-medium
   Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4/agent:aac8df66625fc90b3
+- Card state STARTED → DONE [2026-12-02 Wed 23:05]
+  Note: Scaffolded papers/elliptic-integral-hodge and papers/sym5-fano-selmer (builds, ledgers, verification READMEs); Paper A literature audit committed. Paper A continued in C1318 (done); Paper B continues in C1322.
+  Agent: opus-5.5-medium
+  Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :END:
 #+title: C1314 — Prepare paper folders for the elliptic-product integral Hodge paper and the Sym^5 176c2 Fano-cycle Selmer paper
 #+date: 2026-12-02
@@ -65,10 +69,15 @@ Acceptance:
    outputs are not committed.
 5. =c check= passes; the commit stages explicit paths only.
 
-* TODO Prepare paper folders for the elliptic-product integral Hodge paper and the Sym^5 176c2 Fano-cycle Selmer paper
+* DONE Prepare paper folders for the elliptic-product integral Hodge paper and the Sym^5 176c2 Fano-cycle Selmer paper
 :PROPERTIES:
 :ID: org:01a239ae-2048-758f-a1c0-aa1a5a411449
 :ADDED: [2026-12-02 Wed 19:14]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-02 Wed 23:05] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :END:
 
 Outcome: two draft scaffolds that build, each with a claim ledger and a
