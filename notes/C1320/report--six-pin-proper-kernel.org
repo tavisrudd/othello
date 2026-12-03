@@ -61,3 +61,21 @@ There is a canonical isomorphism
 Given a relation among evaluated products, lift each component in its own \(D_j\) and sum the products. Different lifts differ by \(S\), every class on the right has such lifts, and the sum is zero modulo \(S\) precisely when the lifts can be corrected to an element of \(\ker\mu\). This argument does not assume that proper products generate \(H\).
 
 In particular, if the evaluations of a known collection of proper products constitute an integral basis of \(e(P)\), one can subtract their uniquely determined interpolation from every other product. The resulting integral kernel elements, together with \(S\), exhaust \(K\cap P\). The sixteen columns in the ternary certificate implement this procedure over \(\mathbf Z_3\). It gives a test on other marked inputs in which failure of every single vanishing factor need not trigger a search for a new abelian fivefold.
+
+* How the two primes diverge through all stable depths
+:PROPERTIES:
+:ID: org:01a23e1e-8f12-77cc-a534-5499777e5cf5
+:ADDED: [2026-12-03 Thu 15:55]
+:END:
+
+Keep the same ten rays, place all free slots at depth \(b\ge2\), and place all six pins at depth \(b+g\). The following statements now hold for every positive gap \(g\). At two, individually vanishing products with a vanishing factor on at most six slots generate all of \(K\). At three, even using factors on eight slots leaves
+\[
+ K/S_8 \cong
+ \begin{cases}
+ \mathbf Z/3,& b=2,\\
+ (\mathbf Z/3)^2,& b\ge3 .
+ \end{cases}
+\]
+For \(g\ge2\), the ternary quotient \(K/S_6\) is always \((\mathbf Z/3)^2\). At gap zero, the quartet result already gives \(S_4=K\) at both primes in this range of \(b\). The statements here compute the cost of insisting that products vanish individually. Whether cancellation or a full-support association supplies any remaining kernel directions at other depths is a distinct question.
+
+[[file:six-pin-vanishing-chambers.gp][The chamber checker]] forms every proper vanishing factor and its full complementary invariant lattice from the depth-zero rational bracket matrices. A word has weight \(b\) times its total number of second vectors, plus \(g\) times its number of pinned second vectors. The supported evaluation kernel in rational matching coordinates is independent of depth because its word rows are scaled by nonzero powers. The checker transports its saturated basis, then calculates Smith pivots for the combined span using the [[file:report--six-pin-small-prime-chambers.org][weighted Schur lemma]]. In each region every pivot comparison and basis-integrality inequality is verified at the vertex and along every recession direction; all 26 Smith exponents are checked. These are unbounded statements. For the ternary octets the interior divides at \(b=g+1\); the two sides give the same elementary divisors. Replay from the repository root with =gp -fq -s 2G notes/C1320/six-pin-vanishing-chambers.gp=. The nine output lines give the prime, maximal input size of a vanishing factor, vertex, recession directions, column count and number of elementary divisors equal to the prime.
