@@ -333,3 +333,9 @@ id = "m0n_forgetful_rigidity"
 dir = "papers/m0n-forgetful-rigidity"
 main = "m0n_forgetful_rigidity.tex"
 lane = "continuation"
+
+[[paper]]
+id = "elliptic_integral_hodge"
+dir = "papers/elliptic-integral-hodge"
+main = "elliptic_integral_hodge.tex"
+lane = "cubic-threefolds"

@@ -1,0 +1,13 @@
+{
+  "schema": "elliptic-integral-hodge-evidence-v1",
+  "evidence": {
+    "octet-depth": {
+      "role": "Finite determinant, rank and Smith checks for the two eightfold families. The extension to all depths is proved in Appendix A.",
+      "checksum_manifest": "verification/octet/SHA256SUMS",
+      "commands": [
+        "cd verification/octet && sha256sum -c SHA256SUMS",
+        "cd verification/octet && bash -o pipefail -c 'gp -fq -s 256M octet-depth.gp </dev/null | cmp - octet-depth.json'"
+      ]
+    }
+  }
+}

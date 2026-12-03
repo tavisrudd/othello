@@ -25,25 +25,6 @@ make
 
 `make check` additionally fails on LaTeX warnings; the v1 draft passes it.
 
-## Where things are
+## Verification
 
-- `claim-proof-novelty-ledger.md`: one row per claim with proof source,
-  review verdict, v1 and v2 proof routes and computational supplement, and the
-  novelty rows. It is the only place a novelty statement may live; the
-  manuscript quotes it.
-- `literature-audit.md`: pointer to the accepted audit
-  `notes/C1314/literature-audit-paper-a.md` and the searches still open.
-- `verification/README.md`: the certificates the paper cites, with hashes and
-  replay commands.
-- `sections/09-cm-abelian-varieties.tex`: not part of this paper. The material
-  on abelian varieties with complex multiplication moves to a separate note;
-  the file is kept here unchanged until that note exists.
-
-## Source task cards
-
-- C1311 (`notes/C1311/`): the elliptic-product results, the internal referee
-  report `report--fable-review.org`, and the statements of record in
-  `report--fable-followup.org` (anchor `paper-a`).
-- C1314 (`notes/C1314/`): scaffold and literature audit.
-- C1318 (`notes/C1318/`): this draft.
-- Companion: `papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/`.
+The Appendix A certificate and supplementary checks have replay instructions in `verification/README.md`.

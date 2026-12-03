@@ -745,3 +745,27 @@ disposition = "active"
 [[repository.exclude_path]]
 path = "claim-proof-novelty-ledger.md"
 reason = "internal claim-development ledger; public boundaries remain in the manuscript"
+
+[[repository]]
+name = "elliptic-integral-hodge"
+source = "papers/elliptic-integral-hodge"
+paper_ids = ["elliptic_integral_hodge"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository.exclude_path]]
+path = "claim-proof-novelty-ledger.md"
+reason = "private proof and priority ledger"
+
+[[repository.exclude_path]]
+path = "literature-audit.md"
+reason = "pointer to the private literature audit"
+
+[[repository.exclude_path]]
+path = "sections/05a-four-curve-powers-fallback.tex"
+reason = "unused alternative draft of the four-curve section"
+
+[[repository.exclude_path]]
+path = "sections/09-cm-abelian-varieties.tex"
+reason = "unused draft for a separate manuscript on complex multiplication"

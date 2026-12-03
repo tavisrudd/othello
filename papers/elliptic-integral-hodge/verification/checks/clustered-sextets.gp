@@ -1,0 +1,114 @@
+\\ Run from this directory with PARI/GP.
+transfer_library_only=1;
+read("../octet/quartet-transfer.gp");
+central=satcols(matching_columns(vector(6,i,matid(2))));
+jet_masks=select(j->hammingweight(j)<=1,[0..63]);
+rank_stream=getenv("CLUSTER_RANKS")=="1";
+
+pair_frames(p,t)={
+  my(x=[[1,0],[1,p^t[1]],[1,1],[1,1+p^t[2]],[0,1],[p^t[3],1]]);
+  return(vector(6,i,if(i<=4,[1,0;x[i][2],1],[x[i][1],-1;1,0])));
+};
+weighted_slots(frames,depths,p)=vector(6,i,frames[i]*matdiagonal([1,p^depths[i]]));
+test_row(frames,mask)=vector(64,t,prod(i=1,6,frames[i][1+bittest(t-1,i-1),1+bittest(mask,i-1)]));
+jet_data(frames,p)={
+  my(jets=matrix(7,5),values=vector(64));
+  for(i=1,7,jets[i,]=test_row(frames,jet_masks[i])*central);
+  my(rows=veronese(frames,3));
+  for(mask=0,63,
+    my(m=matrix(6,6,i,j,rows[i,(j+1)\2]*frames[i][1+(j-1)%2,1+bittest(mask,i-1)]));
+    values[mask+1]=matdet(m);
+  );
+  values=values/content(values);
+  my(smith=smith_nonzero(jets));
+  require(#smith==4 && sum(i=1,7,abs(values[1+jet_masks[i]]))==0,"First jet kernel");
+  return([jets,values,valuation(smith[4],p)]);
+};
+central_words(slots,hodge)={
+  my(rows=List());
+  for(mask=1,63,if(bittest(mask,0) && hammingweight(mask)==3,
+    my(word=vector(64,t,prod(i=1,6,slots[i][1+bittest(mask,i-1),1+bittest(t-1,i-1)])));
+    listput(rows,word*hodge);
+  ));
+  return(Mat(Vec(rows)~));
+};
+hyperplane_index(forms,hodge,proper)={
+  my(normals=matrix(10,5));
+  for(i=1,10,normals[i,]=primitive(forms[i,]));
+  my(g=0);
+  for(i=2,10,for(j=1,5,for(k=j+1,5,g=gcd(g,normals[1,j]*normals[i,k]-normals[1,k]*normals[i,j]))));
+  return(gcd(g,content(normals[1,]*matinverseimage(hodge,proper))));
+};
+rank_job(label,m,expected)={
+  my(n=matsize(m)[1],support=vector(matsize(m)[2],i,select(j->m[j+1,i]%2,[0..n-1])));
+  print("{\"expected\":",expected,",\"input\":{\"label\":\"",label,"\",\"coordinate_count\":",n,",\"generators\":",support,"}}");
+};
+check_case(p,frames,shift,n,weights=[],detailed=0)={
+  my(q=shift+vector(6,i,n),slots=weighted_slots(frames,q,p),data=jet_data(frames,p));
+  my(vs=vector(64,j,valuation(data[2][j],p)),costs=vector(64,j,if(data[2][j],vs[j]+sum(i=1,6,bittest(j-1,i-1)*q[i]),+oo)));
+  my(c=vecmin(costs),k=vecmin(vector(64,i,if(costs[i]==c,vs[i],+oo))));
+  my(hodge=satcols(matching_columns(slots)),proper=proper_blocks(slots));
+  my(forms=central_words(slots,hodge),minimum=valuation(content(forms),p));
+  my(actual=vecsum(q)-minimum,passes=(c-vecmax(q)>=data[3]+k));
+  require(!passes || actual==c,"First jet prediction contradicted by saturation");
+  if(!detailed,return([p,n,data[3],c,k,passes,actual,hyperplane_index(forms,hodge,proper)]));
+  my(raw=veronese(frames,3),weighted=matdiagonal(weights)*raw);
+  my(full=matconcat([proper,image_cycle(slots,weighted)[2]]),raw_span=matconcat([proper,image_cycle(slots,raw)[2]]));
+  my(smith=smith_nonzero(proper),sid=vecprod(smith_nonzero(full)));
+  require(p==2 && passes && c==2*n+3 && actual==c && sid==1,"Cluster family witness failed");
+  if(rank_stream,
+    rank_job(Str("lower-",n),proper,sum(i=1,#smith,smith[i]%2));
+    rank_job(Str("raw-",n),raw_span,sum(i=1,5,smith_nonzero(raw_span)[i]%2));
+    rank_job(Str("weighted-",n),full,5);
+  );
+  return([n,data[3],c,k,minimum,smith,hyperplane_index(forms,hodge,proper),vecprod(smith_nonzero(raw_span)),sid]);
+};
+check_search()={
+  my(q=[2,3,4],cases=List());
+  for(t2=1,2,for(t3=1,3,
+    my(t=[1,t2,t3],r=q-t,frames=pair_frames(2,t),moves=vector(6));
+    forvec(v=[[0,3],[0,3],[0,3]],
+      my(g=[1,4*v[1];4*v[2],1+4*v[3]]);
+      my(missed=select(i->matdet(matconcat([frames[i][,1],g*frames[i][,1]]))%2^q[(i+1)\2],[1..6]));
+      if(#missed==1,moves[missed[1]]=1);
+    );
+    for(i=1,6,my(j=(i+1)\2,other=select(k->k!=j,[1..3]));
+      require(moves[i]==(r[j]>max(2,vecmax(vector(2,k,r[other[k]])))),"Stabilizer disagrees with contact formula");
+    );
+    my(test=check_case(2,frames,[0,0,1,1,2,2],2));
+    listput(cases,[t,moves,test[4],test[6],test[8]]);
+  ));
+  return(Vec(cases));
+};
+word_flags(frames)={
+  my(slots=weighted_slots(frames,[2,2,3,3,4,4],2),counts=vector(3));
+  for(mask=1,63,if(hammingweight(mask)%2==0,
+    my(ids=positions(mask,6),n=#ids,h=satcols(matching_columns(vector(n,j,slots[ids[j]]))));
+    my(ranks=if(n==2,[1],if(n==4,[1,2],[1,4,5])));
+    for(j=1,#ranks,
+      my(rows=select(i->hammingweight(i-1)>=n+1-j,[1..2^n]),m=vecextract(h,rows,[1..matsize(h)[2]]));
+      require(matrank(m)==ranks[j] && matrank(Mod(m,2))==ranks[j],"Word filtration rank mismatch");
+      if(rank_stream,rank_job(Str("flag-",mask,"-",j),m,ranks[j]));
+    );
+    counts[n/2]++;
+  ));
+  return(counts);
+};
+image_valuations(frames,n)={
+  my(slots=weighted_slots(frames,[n,n,n+1,n+1,n+2,n+2],2),rows=veronese(frames,3));
+  return(vector(2,i,valuation(image_cycle(slots,if(i==1,rows,matdiagonal([2,2,2,2,1,1])*rows))[1],2)));
+};
+main()={
+  my(f=pair_frames(2,[1,1,2]),s=[0,0,1,1,2,2],depths=[2,3,4,5,6,12]);
+  my(family=vector(#depths,i,check_case(2,f,s,depths[i],[2,2,2,2,1,1],1)));
+  my(flags=word_flags(f),indices=vector(2,i,image_valuations(f,i+1)));
+  require(flags==[15,15,1] && indices==[[6,11],[8,13]],"Starting filtration or conic index");
+  require(family[1][6]==[1,1,1,1,2] && family[2][6]==[1,1,1,1,4],"Starting proper-product indices");
+  if(rank_stream,rank_job("first-jets",jet_data(f,2)[1],4);return());
+  my(controls=List());
+  forstep(p=3,5,2,listput(controls,check_case(p,pair_frames(p,[1,1,2]),s,3)));
+  my(cluster=vector(6,i,[1,0;4*(i-1),1]),offset=[0,1,2,0,1,2]);
+  forstep(n=2,12,2,listput(controls,check_case(2,cluster,offset,n)));
+  print("{\"search_fields\":[\"contacts\",\"movable_slots\",\"conic_weight\",\"jet_test_passes\",\"hyperplanes_plus_proper_index\"],\"search_at_234\":",check_search(),",\"pair_quartet_sextet_flag_counts\":",flags,",\"raw_and_weighted_image_index_exponents\":",indices,",\"family_fields\":[\"N\",\"jet_smith_exponent\",\"optimal_weight\",\"witness_jet_valuation\",\"central_content_exponent\",\"proper_smith\",\"hyperplanes_plus_proper_index\",\"proper_plus_raw_index\",\"proper_plus_weighted_index\"],\"family\":",family,",\"control_fields\":[\"p\",\"N\",\"jet_smith_exponent\",\"conic_weight\",\"witness_jet_valuation\",\"criterion_passes\",\"optimal_weight\",\"hyperplanes_plus_proper_index\"],\"controls\":",Vec(controls),"}");
+};
+if(cluster_library_only!=1,iferr(main(),failure,print(failure);quit(1)));
