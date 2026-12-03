@@ -156,6 +156,8 @@ from 35 quartet splits. The two-generator family above attains the bound.
 
 The [[file:report--four-type-powers.org::#theorem][four-lattice-type theorem]] settles every finite depth and all powers when at most four distinct vertices occur in each non-CM isogeny class at a prime. In particular all powers of any product of four elliptic curves satisfy integral Hodge. One abelian surface accounts for all extra generators on powers of a mutually isogenous quartet; [[file:report--four-type-powers.org::#smith][the Smith formula]] gives the exact contribution of each placement. The decomposition also gives a [[file:report--four-type-powers.org::#planar][planar basis for ordinary products]] for arbitrarily many vertices. The general eight-slot question begins beyond this four-type case.
 
+The [[file:report--five-type-restitution.org::#bound][five-type reduction]] bounds the residual tensor degree independently of the multiplicities of three labels. It settles arbitrary powers of two out of five complex elliptic curves away from two. For three growing labels away from two, all-degree algebraicity reduces to the single octet with those three labels doubled. On the [[file:report--five-type-restitution.org::#result][explicit binary five-curve configuration]] all ten choices of three growing labels satisfy integral Hodge generation through codimension three, and a six-slot class attains that bound.
+
 Determine whether these generators lift through the full word filtration
 at arbitrary finite depths, starting at two and three. Track the first
 higher-word denominator that prevents a primitive leading class from
