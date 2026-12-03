@@ -81,6 +81,10 @@ record should mirror the conceptual argument a referee reads.
   (e.g. ranks mod 2 and 3, a single unit minor, never a large HNF or
   Smith-form dump), and the plan names the structural proof that would
   make the computation a supplement.
+
+Release staging (user direction 2026-12-02): a v1 draft is published first
+and may rest on the existing external computational certificates, labelled
+computer-assisted. This Lean work targets v2 and does not gate v1.
 - Plans rank targets by explanatory value first and machine cost second,
   and say for each claim why it holds, not only that it is checked.
 
