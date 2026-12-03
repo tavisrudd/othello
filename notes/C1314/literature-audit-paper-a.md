@@ -590,3 +590,244 @@ other source was consulted. Surfaces repeating the new scope sentence: the
 manuscript (`rem:question-five-three`, quoting N9) and the claim ledger (N9);
 the paper README and `papers/papers-index.md` carry no novelty or scope
 sentence and were not changed for it.
+
+## Addendum (C1324, 2026-12-03): codimension four and the nine-repetition theorem
+
+Scope: priority for the three statements planned as Paper A's new main theorem (merge plan step 2
+in `notes/C1324/index.org`), taken from `notes/C1320/review--codimension-four-fable.org` (T1, T2,
+ej item 2) and `notes/C1320/index.org`. Correctness is not judged here. All searches run
+2026-12-03. This addendum extends the 2026-12-02 audit above and does not repeat it: every source
+recorded there keeps its read depth, and the verdicts below rest on those records plus the new
+searches.
+
+- (C1) On every product of complex elliptic curves, integral Hodge classes of codimension four, and
+  of dimension four, are algebraic.
+- (C2) The integral Hodge conjecture holds in every degree on products in which no non-CM isogeny
+  class occurs more than nine times; in particular on every product of at most nine curves.
+- (C3) On E1^a × E2^b × E3^c × E4 × E5, every degree holds over `Z[1/2]`.
+
+### Opening summary
+
+- **Read depth.** No source was read at full text in this addendum. One source was read `partial`
+  (Engel–de Gaay Fortman–Schreieder v4); the rest are `abstract/metadata only` or screened sets.
+  The closest sources (Liu, rStation 136 v2) keep their `full text` records from the audit above
+  and were not reread; neither has a new version (rStation 136 is still version 2 per the service
+  list of 2026-12-03; no third Liu record was found on Zenodo).
+- **Pre-emption.** None found within the stated coverage for C1, C2 or C3.
+- **Partial anticipation.** Unchanged from claims 1 and 2 above: at most three factors
+  (Grabowski; Beckmann–de Gaay Fortman), self-powers (Liu, Theorem 1.1), products under the
+  common-endomorphism (CM) or isomorphism (non-CM) hypotheses of rStation 136 Theorem 3.1, and the
+  general question in print (rStation 136 Question 5.3). No new work narrows the gap between those
+  and C1–C3.
+- **Self-prior public statements.** The author's own Paper A v1.1 (Zenodo record 24792590, version
+  v0.3.0, created 2026-12-03) and the CM divisor note (record 24785875) surfaced in searches; they
+  are the author's work, not anticipation. The author's public summary repository (surfaced by web
+  search W9) states the earlier "at most seven" bound and will be stale once C2 is published.
+- **Gates still open.** arXiv's API and search interface returned HTTP 429 throughout; arXiv was
+  reached only through OpenAlex and DataCite metadata and one direct PDF fetch. Semantic Scholar:
+  see § Forward-citation recount. MathSciNet and Google Scholar NOT COVERED. "To our knowledge"
+  stays on every permissible sentence.
+
+### Verdicts
+
+- **C1 — codimension and dimension four on arbitrary products.** Partially anticipated by exactly
+  the special products of Liu Theorem 1.1 and rStation 136 Theorem 3.1 (all degrees there, hence
+  codimension four), and by Grabowski / Beckmann–de Gaay Fortman for at most three factors (where
+  codimension four is vacuous). The general statement was not found within the
+  stated coverage. No source located treats codimension four, or eight singleton slots in one
+  non-CM isogeny class, on products with non-isomorphic isogenous non-CM factors.
+- **C2 — every degree under at most nine repetitions.** Partially anticipated by the same special
+  products; not found within the stated coverage for four to nine arbitrary factors or for the
+  repetition hypothesis. The audit above already found nothing for four to seven factors; no
+  2025–2026 work located since changes that.
+- **C3 — five-class products over `Z[1/2]`.** Not found within the stated coverage. No located
+  source states an integral or `Z[1/2]` result for elliptic products with five or more
+  non-isomorphic factors outside rStation 136 Theorem 3.1. The only `Z[1/2]` integral-Hodge
+  statements located concern powers of abelian surfaces and a Kummer surface (rStation 169, 170;
+  `abstract/metadata only` in the audit above), an adjacent setting.
+
+Draft ledger wording: `notes/C1324/audit-codim4-ledger-draft.md` (not applied to the ledger).
+
+### Source records (new in this addendum)
+
+Cache keys refer to `/tmp/persistent/tavis/lit-search`.
+
+23. **Engel–de Gaay Fortman–Schreieder, arXiv v4.** `partial`: pattern search of the whole
+    extraction for "elliptic", "product(s) of Jacobians", "codimension two", "Grabowski",
+    "question", and the surrounding passage of the one hit in a proof (specialization of a very
+    general principally polarized abelian variety to Y × E). No statement on products of elliptic
+    curves in codimension at least two. Key `arXiv:2507.15704v4` (already cached; fetched bytes
+    matched), SHA-256 `0b22fe30fa822e27c5baaa1b6573ee2647fc453fc2cf412d3e512bc9b48eb478`.
+24. **Alexandrou, A surface with representable CH_0-group but no universal zero-cycle**,
+    arXiv:2602.13435 (OpenAlex W7129208321). `abstract/metadata only` (OpenAlex abstract).
+    Dismissed: bielliptic surfaces; a threefold where integral Hodge fails in degree 4.
+25. **Algebraic cycles on some Fano varieties, Part II: Hodge structures of level one**,
+    arXiv:2611.35061 (W7241609649). `abstract/metadata only` (OpenAlex). Dismissed: complete
+    intersections of level one.
+26. **Integral Hodge/Tate conjecture of quotients via weak approximation** (W7239811846).
+    `abstract/metadata only` (OpenAlex). Dismissed: one-cycles on quotients of rationally connected
+    varieties.
+27. **Curves on the product of two K-trivial surfaces**, arXiv:2604.11799 (W7154204583).
+    `abstract/metadata only` (OpenAlex). Dismissed: minimal genus of curves on very general
+    abelian surface products.
+28. **Zenodo records 23652971 / 23867560** ("Atiyah-Hirzebruch Integral Hodge Counterexamples and
+    Torsion Obstructions"), **22927916 / 22950311**, **19420963** ("A closed-form formula for the
+    dimension of Hodge classes on products of elliptic curves"), **21744756** ("Finite Arithmetic
+    Jets, Sharp Hodge-Rank Blindness, and Real-Rooted Rank Polynomials for Products of Elliptic
+    Curves"), **17647822**, **24770814**. `abstract/metadata only` (OpenAlex or Zenodo API
+    descriptions). Dismissed: torsion counterexamples on group quotients, non-abelian quotient
+    varieties, rational Hodge-class dimensions or rank polynomials, or unrelated frameworks.
+29. **Paper A v1.1 (record 24792590) and the CM divisor-threshold note (record 24785875).** Author's
+    own deposits, identified from Zenodo API metadata (creator, version, related GitHub tag).
+    Excluded as self.
+30. **rStation `hodge_conjecture` 207–213 and 191 v2.** `abstract/metadata only` (list API title
+    and abstract stub). Dismissed: cubic tenfolds and sixfolds, K3 sextics and octics, Coble-secant
+    Weil classes, Mumford fourfolds; none concern integral classes on elliptic products.
+31. **Ghitza–Lewis–Mansour–da Silva, Hodge-D-conjecture for a product of elliptic curves**,
+    arXiv:2108.04398. `abstract/metadata only` (web search snippet, W10). Dismissed: real regulator
+    (Hodge-D) conjecture, not algebraicity of integral classes.
+32. **arXiv:2605.02129** (integral Hodge counterexamples from Diaz's Enriques product). `abstract/
+    metadata only` (zbMATH Open title, web search snippet). Dismissed: Enriques products.
+
+### Screened sets
+
+Discriminator as in § Screened sets above, applied to titles and, where stated, abstracts.
+
+| Set                                                    | Provenance                                         | Size | Fields            | Promoted   |
+| ------------------------------------------------------ | -------------------------------------------------- | ---- | ----------------- | ---------- |
+| Works citing Beckmann–de Gaay Fortman                  | OpenAlex `cites:W4376616733`                       | 13   | title             | none new   |
+| Works citing Beckmann–de Gaay Fortman                  | Semantic Scholar citations endpoint                | 7    | title             | none new   |
+| Works citing Engel–de Gaay Fortman–Schreieder          | OpenAlex `cites:W4417438133`                       | 29   | title             | 25, 27     |
+| Works citing Totaro (from 2025-06-01)                  | OpenAlex `cites:W2963886162` (17 in all)           | 7    | title             | 24         |
+| Full-text mentions of Grabowski                        | OpenAlex `fulltext.search`                         | 14   | title             | 24, 25     |
+| Works citing Liu (either record)                       | OpenAlex `cites:W7172288801`                       | 0    | —                 | —          |
+| OpenAlex title/abstract searches since 2025, 4 queries | `api.openalex.org/works`                           | 21   | title (+abstract) | 26, 28     |
+| DataCite arXiv DOIs, 5 queries                         | `api.datacite.org/dois`, `client-id=arxiv.content` | 32   | title             | 32         |
+| Zenodo searches, 4 queries                             | `zenodo.org/api/records`                           | 64   | title (+abstract) | 28, 29     |
+| zbMATH Open, 2 queries restricted to 2025–2026         | `api.zbmath.org/v1/document/_search`               | 5    | title             | 24, 26, 32 |
+| rStation `hodge_conjecture`, newest page               | list API, first page (100 items, 20–213)           | 100  | title + stub      | 30         |
+
+The rStation screen was mechanical, as before: `(integral Hodge|\bIHC\b|saturat)` and
+`(elliptic|abelian)`, case-insensitive, over title plus list abstract; matches 136 (still v2), 148,
+169, all screened in the audit above. Every entry published after the late-evening re-screen of
+2026-12-02 (16 entries from 2026-12-02T12:00Z, including 207–213 and 191 v2) was read at title
+and stub level. The first page is ordered by latest-version publication time, so it contains every
+paper new or revised since 2026-11-08 (the oldest entry on the page). Snapshot saved as `rstation-hodge-page1-2026-12-03.json` in
+the cache directory, SHA-256 `ee79586f5f59a235bb85a2cec1ae75704858081ad855b033c14c320a87139a9d`.
+Only the `hodge_conjecture` problem list was screened.
+
+### Forward-citation recount
+
+| Seed                             | Pinned identifier                          | Crossref              | OpenAlex | Semantic Scholar       |
+| -------------------------------- | ------------------------------------------ | --------------------- | -------- | ---------------------- |
+| Beckmann–de Gaay Fortman         | DOI 10.1112/s0010437x23007133; W4376616733 | 6                     | 13       | 7                      |
+| Engel–de Gaay Fortman–Schreieder | arXiv:2507.15704; W4417438133              | HTTP 404, not indexed | 29       | HTTP 429, not obtained |
+| Totaro (proxy for Grabowski)     | DOI 10.1017/s1474748019000665; W2963886162 | not re-queried        | 17       | not re-queried         |
+| Liu, both records                | DOIs 10.5281/zenodo.22391417, .21778251    | HTTP 404, not indexed | 0        | not indexed            |
+
+Findings: the Beckmann–de Gaay Fortman counts are identical to 2026-12-02 in all three graphs and
+the seven Semantic Scholar titles are contained in the OpenAlex set. Both Liu DOIs resolve to one OpenAlex work
+(W7172288801, the earlier record's title), so OpenAlex has merged the two records; DataCite reports
+`citationCount` 0 for both DOIs. The Engel–de Gaay Fortman–Schreieder set is unchanged at 29; its
+newest members (to 2026-11-27) are rationality and Fano-variety papers. A zero from OpenAlex or
+Crossref is a successful HTTP 200 with a count field; Crossref and Semantic Scholar 404 or 429
+responses are recorded as not indexed or not obtained, never as zero.
+
+Load-bearing queries, verbatim (in addition to those listed above for 2026-12-02):
+
+```text
+https://api.openalex.org/works?filter=cites:W4417438133&per_page=100&select=id,title,doi,publication_date&sort=publication_date:desc
+https://api.openalex.org/works/https://doi.org/10.5281/zenodo.22391417?select=id,title,cited_by_count
+https://api.openalex.org/works?filter=cites:W7172288801&select=id,title,publication_date&per_page=50
+https://api.datacite.org/dois/10.5281/zenodo.22391417                           (citationCount)
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2507.15704?fields=title,citationCount
+https://rstation.ai/api/v1/problems/hodge_conjecture/papers?limit=100
+```
+
+### Search log (2026-12-03)
+
+OpenAlex (`filter=from_publication_date:2025-01-01,title_and_abstract.search:...`):
+
+| Query                                 | Total |
+| ------------------------------------- | ----- |
+| `"integral Hodge" elliptic`           | 3     |
+| `"integral Hodge conjecture" abelian` | 11    |
+| `"products of elliptic curves" Hodge` | 6     |
+| `"powers of elliptic curves" Hodge`   | 1     |
+
+DataCite, arXiv client (`query=`, all years; entries from 2025 on screened):
+
+| Query                                                                                                      | Total |
+| ---------------------------------------------------------------------------------------------------------- | ----- |
+| `descriptions.description:"integral Hodge" AND descriptions.description:elliptic`                          | 3     |
+| `descriptions.description:"integral Hodge" AND descriptions.description:abelian`                           | 16    |
+| `descriptions.description:"Hodge" AND descriptions.description:"products of elliptic curves"`              | 4     |
+| `descriptions.description:"Hodge classes" AND descriptions.description:"elliptic curves" AND ...:integral` | 0     |
+| `descriptions.description:"integral Hodge" AND descriptions.description:codimension`                       | 9     |
+
+The DataCite arXiv index is visibly incomplete for 2026 (it did not return arXiv:2602.13435, which
+OpenAlex and the web search found); it is a supplement, not a substitute for arXiv's own search.
+
+Zenodo (`q=`, 25 most recent per query):
+
+| Query                                                | Total |
+| ---------------------------------------------------- | ----- |
+| `"integral Hodge" AND elliptic`                      | 8     |
+| `"integral Hodge"`                                   | 45    |
+| `"Hodge classes" AND "elliptic curves" AND integral` | 6     |
+| `"products of elliptic curves" AND algebraic`        | 5     |
+
+For `"integral Hodge"` only the 25 most recent (back to 2026-08-03) were listed; older records
+were covered by the 2026-12-02 web passes only.
+
+zbMATH Open: `ti:"integral Hodge" & py:2025-2026` (4), `any:"integral Hodge" & any:"elliptic" &
+py:2025-2026` (1).
+
+Semantic Scholar keyword search (2025–2026): one attempt, HTTP 429; not obtained.
+
+Web discovery queries (general search tool; titles and snippets only):
+
+- W9 `integral Hodge conjecture products of elliptic curves codimension four OR "every degree" algebraic 2026` (extended mode)
+- W10 `arXiv 2026 "integral Hodge" "elliptic curves" self-product E^n divisors generate integral Hodge classes all codimensions`
+- W11 `"integral Hodge" "products of elliptic curves" codimension 4 OR "nine elliptic curves" OR "eight singleton" preprint agent`
+- W12 `aiXiv OR viXra OR "AI-generated" preprint integral Hodge conjecture elliptic curves products 2026`
+
+No result met the discriminator beyond the closest sources already recorded (Liu, rStation 136).
+W12 returned no aiXiv or viXra hit on the topic; it surfaced reports on OpenAI's rational Hodge
+release for CM abelian varieties (rational coefficients; catalog 032 was characterised in the audit
+above as rational).
+
+### Coverage statement
+
+**Searched and found nothing** (licenses the scoped negatives for C1–C3): the OpenAlex citing sets
+of Beckmann–de Gaay Fortman, Engel–de Gaay Fortman–Schreieder and Totaro; OpenAlex full-text
+mentions of Grabowski; the Liu forward set (empty in OpenAlex and DataCite); the OpenAlex,
+DataCite, Zenodo and zbMATH Open queries above; the rStation `hodge_conjecture` list through paper
+213 as of 2026-12-03.
+
+**Could not access** (licenses nothing; open gaps):
+
+- arXiv search interface and API: HTTP 429 on every attempt (nine API calls, eight of them with
+  backoff, and two search-page fetches). New arXiv listings not yet indexed by OpenAlex or DataCite (typically the
+  last days to weeks) are uncovered. Re-run the ten arXiv queries of 2026-12-02 before release.
+- MathSciNet: NOT COVERED. Google Scholar: NOT COVERED.
+- Semantic Scholar: the Engel–de Gaay Fortman–Schreieder count and the keyword search returned
+  HTTP 429 on every attempt (eight tries with backoff over about twelve minutes, 14:09–14:21
+  MST, plus one direct call); not obtained. The three-graph requirement for that seed is
+  therefore met by two graphs only (OpenAlex 29, Crossref not indexed), as on 2026-12-02.
+- Other agent-preprint venues: aiXiv and viXra reached only through web search W12, no native
+  search; rStation problems other than `hodge_conjecture` not screened.
+- Theses beyond Grabowski: no dedicated thesis search (ProQuest, DART-Europe, HAL theses) was run.
+- Forward citations of rStation 136: the service reports a `citations` field (0 on 2026-11-19 in
+  the audit above); no graph indexes it.
+
+### Closing checklist
+
+No earlier verdict is reversed. N1 and N2 remain accurate for what they state; if C1 and C2 enter
+the merged paper, N1 and N2 become narrower than the paper's theorems and the draft rows replace
+them. Surfaces carrying or about to carry this text: the claim ledger (not edited; draft rows in
+`notes/C1324/audit-codim4-ledger-draft.md`), the manuscript introduction (not edited; papers/
+untouched), the paper README (carries no novelty sentence), the public summary repository and the
+Zenodo deposit title (both state the codimension-two-and-three or at-most-seven scope; stale after
+the merge; not edited here), `papers/papers-index.md` and `papers/papers-planning.md` (not
+inspected).
