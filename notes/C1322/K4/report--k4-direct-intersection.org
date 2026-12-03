@@ -1,4 +1,4 @@
-#+title: K4: a direct-intersection control of the graph functional (partial)
+#+title: K4: a direct-intersection control of the graph functional
 #+date: 2026-12-03
 
 * Result
@@ -6,56 +6,49 @@
 :CUSTOM_ID: result
 :END:
 
-The control is *not complete*. The value of the graph functional was not
-obtained by direct intersection, so there is no comparison number, and
-neither agreement nor disagreement with the arithmetic-diagonal method can
-be reported. What was established directly, without cohomology, is listed
-below. The last ingredient still missing is the graph-against-graph zero-cycle
-\(\Gamma_i^{ab}\cdot\Gamma_i^{cd}\) defined in the method section.
+The control is *complete*, and it *agrees*. The direct intersection on the Fano
+surface gives the graph functional the value *log 5 mod 13*, which is the value the
+existing arithmetic-diagonal method predicts at the same member and prime.
 
 1. Member and prime. The control uses the member \(s=2\) (\(t=6\)) of the marked
    icosahedral pencil of C1308 at \(p=61\), with coefficients modulo
    \(\ell=13\). Its elliptic factor \(B: y^2=x^3+16x\) has \(j=1728\),
    \(B(\mathbf F_{61})\cong\mathbf Z/2\times\mathbf Z/26\) and Frobenius trace
    10. The section [[#choice][Choice of prime and member]] gives the reasons.
-2. Prediction. The existing method predicts the value of the functional at this
-   member and prime. The method consists of the twisted fixed lines of C1307, the
-   arithmetic diagonal, and the detector rows of C1308. It gives
-   *log 5 mod 13* relative to the order-13 point \(G=(3,21)\). The raw fixed-line logs
+2. Prediction. The existing method gives *log 5 mod 13* relative to the order-13
+   point \(G=(3,21)\). It consists of the twisted fixed lines of C1307, the
+   arithmetic diagonal, and the detector rows of C1308. The raw fixed-line logs
    are \((u,v,a,b,w)=(9,6,7,5,3)\), the unit-scale row is \((3,3,10,0,9)\), and
-   the cup rank is 2. The value is nonzero, so a direct value would
-   have been a nonvacuous test.
+   the cup rank is 2.
 3. Exact reduction, without cohomology. Moving the projector onto the test
    correspondence turns the functional into
    \(\tfrac{2}{120}\sum_\sigma\operatorname{sgn}\sigma\,
-   \operatorname{alb} f_{e*}(f^*D_F^{ab}\cdot f^*D_F^{cd})\). Here
-   \(D_F=\Gamma_F-B\times0-p\,(0\times B)\), and
-   \(D_F=5D_1+6D_i\) holds in \(\operatorname{Pic}(B\times B)\). The terms
-   linear in \(D_1\) cancel in the alternation. The functional therefore equals
-   \(\tfrac{2}{120}\cdot36\) times the alternating sum of the
-   \(D_i\cdot D_i\) terms.
-4. Direct zero-cycles. Seven pairs of divisor classes were solved exactly on
-   the Fano surface (see the table in [[#panel][What was computed directly]]).
-   In each, the number of verified points equals the intersection number
-   predicted by the fourfold pairing \(4I_0\) of C1307. The pairs include the
-   disjoint-edge calibration pair (16), two star maps (12), and the graphs of
-   \(\pm i\) against fibres (24 and 32). These counts confirm, by point
-   counting alone, the scale four and the form
-   \(\omega(x_i,y_j)=\delta_{ij}+1\) of the geometric pairing on classes with
-   mixed Künneth parts.
-5. Not obtained. The graph-against-graph cycles
-   \(\Gamma_i^{ab}\cdot\Gamma_i^{cd}\) (intersection number 48 each) were not
-   solved. Ten rational lines, on which four of the five star maps vanish,
-   lie on every untranslated graph. They are tangent to two of the conic
-   quadrics, at the point where the incidence chart is singular. The
-   formulation does not give their intersection multiplicities, and
-   translated graphs, which avoid these lines, exceeded the memory limit.
-   The arithmetic part of the cup-product translation is therefore *not*
-   independently tested by K4. That part consists of the twisted-Frobenius
-   fixed points and the eigenvalue-weighted mixed graph class.
+   \operatorname{alb} f_{e*}(f^*D_F^{ab}\cdot f^*D_F^{cd})\), where
+   \(\sigma=(a,b,c,d,e)\) runs over the orderings of the five labels. Here
+   \(D_F=5D_1+6D_i\) in \(\operatorname{Pic}(B\times B)\). In the alternation every
+   term with a fibre of a single star map cancels (section [[#method][Method]]).
+   The functional therefore equals
+   \[\tfrac{2\cdot36}{120}\sum_\sigma\operatorname{sgn}\sigma\,
+   \operatorname{alb}f_{e*}(\Gamma_i^{ab}\cdot\Gamma_i^{cd}),\qquad
+   \Gamma_i^{ab}=\{f_b=i\,f_a\}\subset S.\]
+4. Direct zero-cycles. The 120 orderings give 60 cycles
+   \(\Gamma_i^{ab}\cdot\Gamma_i^{cd}\), in eight orbits under the ten markings that
+   fix label 5. All eight representatives were solved exactly. Each has 48 points
+   with multiplicity, which is the intersection number of the fourfold pairing
+   \(4I_0\). Every point was verified with the C1308 evaluator, and every
+   multiplicity was justified (section [[#multiplicities][Multiplicities]]).
+5. Value. The alternating sum of the logs of \(\operatorname{alb}f_{e*}\) is
+   \(4\bmod13\). The factor \(2\cdot36/120\) is \(11\bmod13\). The direct value is
+   \(11\cdot4=44\equiv5\bmod13\), equal to the prediction.
 
-Vibe: the calibration side of the translation (geometric pairing, scale four)
-passes a direct test; the arithmetic side remains untested by a direct value.
+The agreement is a nonvacuous test. The predicted value is nonzero, and a value
+drawn at random would agree with probability \(1/13\). It tests the arithmetic side
+of the cup-product translation: the twisted-Frobenius fixed points and the
+eigenvalue-weighted mixed graph class. The previous partial version of this report
+could test only the calibration side.
+
+Vibe: clean pass; the arithmetic side of the translation now has a direct,
+cohomology-free confirmation at one member and prime.
 
 * Choice of prime and member
 :PROPERTIES:
@@ -75,9 +68,8 @@ At \(p=13\) the literal Frobenius graphs are too large. The fourfold pairing
 gives intersection number 2,912 for one \(\Gamma_F\cdot\Gamma_F\) term. A direct
 msolve run on that system was killed by the memory limit after 16 minutes. The
 smallest non-integral endomorphism there, \(F+2\), has degree 7, so its graphs
-meet with multiplicity 832. A graph-against-fibre system for \(F+2\) already
-exceeded a 6 GiB cap. These attempts are recorded here as negative engineering
-notes. They are not part of the evidence bundle.
+meet with multiplicity 832. These attempts are negative engineering notes, not
+part of the evidence bundle.
 
 The smallest admissible case where the needed graphs are cheap is a member
 whose elliptic factor has extra automorphisms. Members with \(j=1728\) come
@@ -86,9 +78,8 @@ from \(s^2=-9\pm6\sqrt3\). At \(p=61\) the member \(s=2\) qualifies, with
 the script checks this identity on random points over \(\mathbf F_{61^4}\).
 The \(i\)-graphs have degree one: \(\Gamma_i\cdot\Gamma_i=48\), against
 41,168 for the literal \(\Gamma_F\cdot\Gamma_F\) at this prime. Members with
-\(j=0\) (\(s^2=-3\), admissible at 61, 67 and 79 with \(\ell=7\)) were
-rejected, because the conic chart of the C1308 edge maps degenerates there
-(\(t^2+3t+9=0\)).
+\(j=0\) were rejected, because the conic chart of the C1308 edge maps
+degenerates there (\(t^2+3t+9=0\)).
 
 * Method
 :PROPERTIES:
@@ -100,72 +91,144 @@ rejected, because the conic chart of the C1308 edge maps degenerates there
 Put \(\pi_1=\Delta-0\times B-B\times0\). For a graph \(\Gamma_\varphi\), with
 \(P_b=\varphi(P_a)\), one has
 \((\pi_1\otimes\pi_1)_*\Gamma_\varphi=D_\varphi=\Gamma_\varphi-B\times0-\deg\varphi\,(0\times B)\).
-This is checked by intersecting with the fibres of the two projections. The
-projector is symmetric, so its transpose acts on the test correspondence. On
+The projector is symmetric, so its transpose acts on the test correspondence. On
 the output factor \(\pi_1\) does not change the Albanese sum. The inverse surface
 contributes the negative pushforward, which gives the factor 2.
 
-The divisor \(D_\varphi\) restricts trivially to both axes: the sum of the
-points of the kernel is zero for \(\varphi=1,i\) and for every odd-order kernel.
-Such normalized divisor classes are additive in \(\varphi\) (seesaw, theorem
-of the cube), so \(D_F=5D_1+6D_i\). The divisor \(D_1^{ab}\) and the divisor
-\(D_1^{ba}\) are the same, so each term linear in \(D_1\) cancels against the
-ordering with \(a\) and \(b\) swapped. For fibres the script uses
-\([O]\sim2[T]-[2T]\), with \(T=(10,1)\). The point \(T\) is chosen so that no
-cycle below passes through the special lines.
+Normalized divisor classes are additive in \(\varphi\) (seesaw, theorem of the
+cube), so \(D_F=5D_1+6D_i\). Write \(Z_k=f_k^*[O]\), so that
+\(f^*D_i^{ab}=\Gamma_i^{ab}-Z_a-Z_b\). Three cancellations hold in the
+alternating sum over \(\sigma\in S_5\):
 
-The additivity step is tested directly on fibres in the form
-\(D_i+D_{-i}=0\), that is \(\Gamma_i+\Gamma_{-i}\sim2Z_b+2Z_a\). The one
-instance that closed agrees on all five factors (table below).
+- Every term linear in \(D_1\) cancels, because \(D_1^{ab}=D_1^{ba}\) and the
+  transposition of \(a,b\) is odd.
+- Every term \(Z_x\cdot Z_y\) cancels. It does not involve one label of each pair,
+  and exchanging those two labels is odd.
+- The terms \(\Gamma_i^{ab}\cdot(Z_c+Z_d)\) and \((Z_a+Z_b)\cdot\Gamma_i^{cd}\)
+  cancel. Each is symmetric in the two labels of the other pair.
+
+What remains is \(36\sum_\sigma\operatorname{sgn}\sigma\,
+\operatorname{alb}f_{e*}(\Gamma_i^{ab}\cdot\Gamma_i^{cd})\). The cycles
+\(\Gamma_i^{ab}\cdot\Gamma_i^{cd}\) are proper intersections, so the product of
+classes is the intersection cycle with its local multiplicities. The ten markings
+fixing label 5 satisfy \(f_k(gL)=f_{g(k)}(L)\). That relation was checked by
+k4_direct.py on all 1,927 rational lines. It maps \(\Gamma_i^{ab}\) to
+\(\Gamma_i^{g(a)g(b)}\), so the 60 cycles reduce to eight representatives.
+
+The additivity step \(D_i+D_{-i}=0\) is also tested directly on fibres; see the
+section [[#panel][Fibre panel]].
 
 ** Solving a zero-cycle
 
 Lines are written in a chart \([I\mid A]\) of the Grassmannian, cut by the four
-coefficients of the cubic. Each divisor gets one equation of its own, and none of
-these equations comes from the C1308 code:
-
-- Fibre \((f_i-f_j)^*[T]\). The two conic incidences of the edge and
-  \(-T\) lie on one line. After clearing the chart denominator this says that
-  three quadratics in the line parameter are dependent, which is one
-  determinant.
-- Graph \(f_b=\varphi(f_a)\), for an automorphism \(\varphi\). The incidences
-  \(P_1',P_2'\) of edge \(b\) and \(-\varphi P_1\), \(-\varphi P_2\) from edge
-  \(a\) are the zeros of some \(g\in L(4O)\). This is a \(4\times4\)
-  determinant.
-
+coefficients of the cubic. The graph \(f_b=i\,f_a\) has one equation of its own,
+which does not come from the C1308 code. The incidences \(P_1',P_2'\) of edge
+\(b\) and \(-iP_1,-iP_2\) from edge \(a\) must be the zeros of some
+\(g\in L(4O)\); this is a \(4\times4\) determinant of degree 16 in the chart.
 Rabinowitsch variables exclude the chart's infinity and the lines that meet the
-plane \(w=q=0\). msolve 0.9.5 gives the reduced grevlex Groebner basis. The
-quotient algebra is split into local blocks by random linear forms with
-seed 1322. Each block yields a closed point and its length. The fields are
-\(\mathbf F_{61^{2d}}\).
+plane \(w=q=0\) of an edge. msolve 0.9.5 gives the reduced grevlex Groebner basis,
+in about two to four minutes and 2 GB per system. The quotient algebra (dimension
+about 800, most of it spurious) is split into local blocks by random linear forms
+with seed 1322. Normal forms are computed by Singular through libSingular, with
+the msolve basis declared a standard basis (=fastnf.py=). This replaces the
+Python reduction loop of the earlier version, which did not finish on these
+systems. It agrees with that loop matrix for matrix on a test system.
 
-Every point is re-evaluated with the C1308 incidence evaluator
-(=twist_fixed_lines.edge_coordinates=) and kept only if all conditions hold.
-Such a point must be reduced with a full-rank Jacobian, which makes it simple.
-Points the chart cannot see are added by up to six passes, each of which changes
-the marking used for every edge and the chart. The passes stop when the count
-reaches the intersection number from =degree_check.py=, and they are merged by
-the Frobenius orbit of the echelon form. Each pushforward is the sum of a closed
-point's conjugates in \(B(\mathbf F_{61})\), logged by its 13-primary part.
+Every solved point is re-evaluated with the C1308 incidence evaluator
+(=twist_fixed_lines.edge_coordinates=). It is kept only if both graph conditions
+hold there. Spurious points, rejected by this check, are listed in the certificate.
 
-The ten markings that fix label 5 are used to merge orbits. The script checks
-\(f_i(gL)=f_{g(i)}(L)\) for all of them on all 1,927 rational lines, and it
-recomputes one orbit member directly.
+** Rational lines and the solver's blind spots
 
-* What was computed directly
+Every chart guards out the lines on which an edge incidence lies at the plane
+\(w=q=0\). Two kinds of genuine points lie there in every chart:
+
+- The ten special lines, on which four star maps vanish. On the special lines with
+  nonzero star \(e\), the cycles \(\Gamma_i^{ab}\) and \(\Gamma_i^{cd}\) both pass
+  (\(f_a=\dots=f_d=O\)). On them two edges pass through the vertex line
+  \(v=w=q=0\) of their quadric cone, and two have a double incidence at \(O\).
+- Rational lines on which exactly the two star maps of one graph vanish.
+
+For this reason the script first evaluates all 1,927 rational lines with the C1308
+evaluator. It takes every rational line on both graphs and gives it its local
+multiplicity (next section). The solver then supplies the remaining points. With
+this, each of the eight representatives reaches 48 in the first solver chart.
+
+* Multiplicities
+:PROPERTIES:
+:CUSTOM_ID: multiplicities
+:END:
+
+Every point carries a justified multiplicity:
+
+- A point of solver length one is simple. The Jacobian of the full system has full
+  rank there, which the script asserts.
+- Every rational point on both graphs, and every genuine point of solver length
+  more than one, gets its multiplicity from a local computation (=localmult.py=).
+  The solver length is not used for these points.
+
+The local computation works as follows.
+
+1. The surface is smooth at the line, since the \(4\times6\) Jacobian of the cubic
+   equations has rank 4 (asserted). Two chart coordinates are local parameters
+   \(s_1,s_2\). The other four are power series in them, solved by Newton
+   iteration modulo \(\mathfrak m^N\), \(N=10\).
+2. Each edge map is evaluated as a point of \(B\) over
+   \(A=\mathbf F[[s_1,s_2]]/\mathfrak m^N\). Only symmetric functions of the two
+   conic incidences are used: trace, norm and divided differences in
+   \(A[\lambda]/(\text{quadratic})\). So ramified incidences need no square roots.
+   Incidences away from \(O\) use the affine chart. Incidences at the plane
+   \(w=q=0\) use \(z=-x/y\) and \(w=-1/y\), expressed through \(q^2=vw\) so that
+   the denominators are units. A double incidence at \(O\) uses the formal group
+   law of \(B\) through power sums. Edges through the vertex line are skipped.
+3. The star maps are propagated from \(f_5=O\) through the computable edges. Every
+   further computable edge must agree with them as a power-series identity modulo
+   \(\mathfrak m^N\). This holds on every point: 10 to 15 edges per point, all
+   cross-checked. The residues agree with the C1308 evaluator.
+4. The local equation of \(\Gamma_i^{ab}\) is \(z\circ(f_b-i f_a)\), with \(z\) a
+   uniformizer of \(B\) at \(O\). The multiplicity is
+   \(\dim_{\mathbf F}A/(u_1,u_2)\), from a local standard basis in Singular
+   (ordering =negdegrevlex=). Truncation is certified by
+   \(\dim(I+\mathfrak m^{N-1})=\dim(I+\mathfrak m^N)\). This gives
+   \(\mathfrak m^{N-1}\subset I+\mathfrak m^N\), hence \(\mathfrak m^{N-1}\subset I\)
+   by Nakayama, so the truncation is exact.
+
+Results:
+
+- The 49 rational incidences on the eight representatives include the two special
+  lines of each, with \(f_e=G\) and \(f_e=2G\). The local computation succeeded
+  at 46 of them, and every one has multiplicity 1. In particular the graphs meet
+  transversally at the special lines. Each of the 46 used 10 to 15 edges, all
+  cross-checked.
+- At the other 3 incidences (two lines, on the representatives
+  \(\{(0,3),(1,4)\}\) and \(\{(0,3),(4,1)\}\)) two star values are 2-torsion
+  points that cancel. The power-series addition does not cover that case, so the
+  script records the failure. The solver found all three as simple points
+  (Jacobian of full rank, asserted), and that is their justification.
+- At 11 rational points the solver also found the point as simple, and the local
+  computation independently gives 1.
+- No genuine point had solver length more than one after the rational scan.
+- Each representative closed in the first solver chart. The 72 to 85 spurious
+  closed points per system fail the evaluator check and are listed.
+
+The local computation was validated on systems whose counts are known. It closes
+three of the systems that k4_direct.py left open. Their length-2 tangency points
+have local multiplicity 1, which gives counts 12/12, 24/24 and 24/24. See the
+section [[#panel][Fibre panel]].
+
+* Fibre panel
 :PROPERTIES:
 :CUSTOM_ID: panel
 :END:
 
-The atoms are fibres of star maps \(f_k\), fibres of edge maps \(f_i-f_j\),
-and graphs of \(\pm i\). The logs are those of the pushforward to factors
-0–4, modulo 13.
+The systems of k4_direct.py were re-run with the rational scan and local
+multiplicities. Every pair now closes except one:
 
 | Pair                                 | Points | \(4I_0\) number | Closed | Pushforward logs |
 |--------------------------------------+--------+-----------------+--------+------------------|
 | two star fibres                      |     12 |              12 | yes    | 11 9 8 8 8       |
 | disjoint edge fibres (calibration)   |     16 |              16 | yes    | 6 0 2 3 0        |
-| edge fibres sharing a label          |     13 |              12 | no     | –                |
+| edge fibres sharing a label          |     12 |              12 | yes    | 3 5 9 0 0        |
 | edge and star fibre, disjoint        |     16 |              16 | yes    | 9 3 12 4 1       |
 | edge and star fibre, sharing a label |     12 |              12 | yes    | 9 11 8 8 8       |
 | graph of \(i\) and a star fibre      |     24 |              24 | yes    | 10 2 9 0 4       |
@@ -173,55 +236,51 @@ and graphs of \(\pm i\). The logs are those of the pushforward to factors
 | graph of \(i\), own source fibre     |      – |              12 | no     | –                |
 | graph of \(i\), disjoint edge fibre  |     32 |              32 | yes    | 9 7 12 1 9       |
 
-Additivity check \(\Gamma_i^{13}+\Gamma_{-i}^{13}\sim2Z_3+2Z_1\), cut by
-\(f_2=2T\): both sides give \((11,12,10,12,11)\). The other three instances
-use a system that did not close.
+The previously closed rows reproduce the logs of k4_direct.json. The row "edge
+fibres sharing a label" was 13/12 there. Its extra unit was a tangency point of
+solver length 2, and the point has local multiplicity 1. The open row is
+positive-dimensional in this incidence formulation. It is not used. (The cycle itself is a pair of star fibres.)
 
-The open systems, out of 22 solved, fail in three ways:
+The additivity check \(\Gamma_i^{ab}+\Gamma_{-i}^{ab}\sim2Z_b+2Z_a\) closes in all
+four instances, against one before, and agrees in all four on all five factors:
 
-- In four systems one rational point is genuine but has solver length 2, which
-  gives counts 13/12 or 25/24. These points are lines tangent to a conic quadric
-  of the fibre's edge. At such a tangency the determinant of the
-  dependent-quadratics formulation imposes second-order contact in the line
-  parameter instead of tangency on \(B\). The rational edge-map formula is
-  \(0/0\) there, so the separate transversality test was inconclusive.
-- One system, with the same target on two star fibres, found 10 of 12 after six
-  passes.
-- One system was positive-dimensional.
+| Graph \((a,b)\) | Cut     | Both sides        |
+|-----------------+---------+-------------------|
+| (0,1)           | \(f_2=T\)  | 9 10 5 6 6        |
+| (2,0)           | \(f_4=2T\) | 0 12 12 12 10     |
+| (1,3)           | \(f_2=2T\) | 11 12 10 12 11    |
+| (4,3)           | \(f_0=T\)  | 5 5 5 9 9         |
 
-* What was not obtained, and why
+This tests directly the theorem-of-the-cube step used for \(D_F=5D_1+6D_i\). Its
+inputs include the pairs of star fibres over one target, which stopped at 10/12 and
+11/12 before. They now close at 12/12 (one needs a second chart). The
+certificate lists their values only through these checks.
+
+* Graph-against-graph cycles
 :PROPERTIES:
-:CUSTOM_ID: missing
+:CUSTOM_ID: gg
 :END:
 
-The cycles \(\Gamma_i^{ab}\cdot\Gamma_i^{cd}\) carry the value of the
-functional. Ten rational lines, listed in the certificate, have four star
-maps equal to \(O\). For the nonzero map \(f_e\) the value is \(G\) or
-\((39,38)=2G\). Every untranslated graph \(\Gamma_\varphi^{ab}\) with
-\(a,b\neq e\) passes through these lines. On them two of the edges have a
-double incidence at the plane \(w=q=0\), where the incidence chart is singular.
+Orbit representatives \(\{(a,b),(c,d)\}\) of \(\Gamma_i^{ab}\cdot\Gamma_i^{cd}\), with
+\(e\) the remaining label. Logs of \(\operatorname{alb}f_{k*}\) for \(k=0,\dots,4\),
+modulo 13. "Rational" counts the rational points, including the two special lines.
 
-Three ways of handling these lines were tried, and none worked:
+| Cycle          | \(e\) | Rational | Closed-point degrees (degree: number) | Logs           |
+|----------------+-----+----------+---------------------------------------+----------------|
+| (0,1), (2,3)   |   4 |        6 | 1:6 2:1 40:1                          | 4 6 1 8 10     |
+| (0,1), (2,4)   |   3 |        8 | 1:8 2:2 4:2 6:1 7:2 8:1               | 11 10 11 9 10  |
+| (0,1), (3,2)   |   4 |        5 | 1:5 43:1                              | 9 7 5 12 3     |
+| (0,1), (3,4)   |   2 |        5 | 1:5 2:1 5:1 8:1 9:1 19:1              | 5 1 10 1 8     |
+| (0,1), (4,3)   |   2 |        8 | 1:8 2:3 4:2 6:2 7:2                   | 3 11 8 11 3    |
+| (0,3), (1,2)   |   4 |        4 | 1:4 2:3 4:5 6:1 12:1                  | 6 6 9 9 12     |
+| (0,3), (1,4)   |   2 |        3 | 1:3 2:1 3:1 4:2 5:1 8:1 9:1 10:1      | 5 12 4 1 5     |
+| (0,3), (4,1)   |   2 |       10 | 1:10 2:5 3:2 4:1 6:1 12:1             | 9 7 8 7 9      |
 
-- In the solver formulation these lines are either excluded by the guard or
-  appear non-reduced. In one graph-against-fibre case the solved length was 6,
-  but completeness requires 2.
-- An ambient local equation \(x/y\) of the edge map is \(0/0\) at the line, and
-  a local saturation in Singular did not finish.
-- Replacing one graph by its translates \(2\Gamma^{T}-\Gamma^{2T}\) is exact
-  and avoids the lines. With an auxiliary point, or with an \(L(5O)\) system, it
-  exceeded a 6 GiB cap three times (msolve segmentation fault after the hash
-  table enlargement), or turned positive-dimensional.
-
-Untranslated graph-against-graph systems produced Groebner bases of about
-10 MB. The Python normal-form step on them did not finish within 30 minutes.
-
-What would finish the control is either of two things. The first is a local
-computation of the intersection multiplicities at the ten special lines,
-using the formal group and the norm form of the two coincident incidences.
-The second is a leaner translated-graph formulation. With the first, the
-generic part of the eight graph-against-graph orbit representatives is a
-computation of hours.
+Each row sums to 48 with all multiplicities 1. The alternating sum over the 120
+orderings uses the entry at \(g(e)\) of the representative \(g\,C\). It is
+\(4\bmod13\). A scratch re-assembly from these eight rows alone, outside the bundle,
+reproduced it. It also checked that every stabilizer image of a cycle gives the same
+entry.
 
 * What is independent of the original verifiers
 :PROPERTIES:
@@ -232,70 +291,103 @@ The following are shared with the original verifiers:
 
 - the cubic model;
 - the edge forms and their marking choice;
-- the evaluation of the edge maps, which the C1308 incidence evaluator does,
-  and which this control uses only to verify the solved points;
+- the evaluation of the edge maps at closed points. The C1308 incidence evaluator
+  does this, and the control uses it only to verify solved points, to read off the
+  pushforwards, and to list the rational lines;
+- the rational-line enumerator of C1307 (=fixed_lines.rational_lines=). It is used
+  only to supply candidate rational points, each of which is then checked;
 - the local logarithm convention.
 
 The following are not shared:
 
-- No fixed lines are enumerated. Points are solved from new incidence equations.
-- The arithmetic diagonal, the detector rows and the cup-product translation
-  are used only in the prediction.
+- No twisted fixed lines are enumerated. Points are solved from new incidence
+  equations, and the multiplicities come from a new power-series evaluation of the
+  edge maps.
+- The arithmetic diagonal, the detector rows and the cup-product translation are
+  used only in the prediction.
 
-The intersection numbers used as completeness checks come from the geometric
-pairing \(4I_0\), which is cohomological. Their agreement with point counts is
-therefore itself the test of that pairing. Nothing in the computed
-pushforwards comes from cohomology.
+The completeness target, 48 points per cycle, comes from the fourfold pairing
+\(4I_0\), which is cohomological. Agreement of the point counts with it is a test of
+that pairing, not an input. Nothing in the computed pushforwards comes from
+cohomology. The overall factor \(2\cdot36/120\) comes from the exact reduction
+above. Because \(D_{-i}=-D_i\) and the product is quadratic, it does not depend on
+the choice of \(\pm\iota\).
 
 * Replay, versions, run time
 :PROPERTIES:
 :CUSTOM_ID: replay
 :END:
 
-From =notes/C1322/K4=, with the Nix SageMath 10.9 and msolve 0.9.5:
+From =notes/C1322/K4=, with Nix SageMath 10.9 (Singular through libSingular) and
+msolve 0.9.5:
 
 #+begin_src sh
 set -o pipefail
+nix shell nixpkgs#sage nixpkgs#msolve -c \
+  sage -python k4_close.py --work "$(mktemp -d)" | cmp - k4_close.json
 nix shell nixpkgs#sage nixpkgs#msolve -c \
   sage -python k4_direct.py --work "$(mktemp -d)" | cmp - k4_direct.json
 sha256sum -c SHA256SUMS
 #+end_src
 
-A fresh run takes about three minutes of wall time, with the Groebner bases from
-scratch. The output is deterministic: the replay with a new work directory
-reproduced the JSON byte for byte. The script imports, unchanged:
+A fresh run takes 33 minutes of wall time on this host, including all Groebner
+bases from scratch; the peak resident memory of the Python process is 2.5 GB, and
+each msolve run stays near 2 GB. A second run from a new empty work directory reproduced
+=k4_close.json= byte for byte. Hashes are in =SHA256SUMS=; byte counts at this
+commit: =k4_close.py= 13281, =localmult.py= 13148, =fastnf.py= 1120,
+=k4_close.json= 39653.
 
-- =notes/C1308/twist_fixed_lines.py=, =detector_rows.py= and =conjugate_pair.py=;
-- =notes/C1307/fixed_lines.py=, =frobenius-intersection.py= and
-  =elliptic-factor.py=.
+By default =k4_close.py= runs msolve inside a =systemd-run --user= scope with
+=MemoryMax=5G= and two threads. Set =K4_MEM=none= where no user systemd is
+available; the output does not depend on it. The script imports =k4_direct.py=
+unchanged. It also imports, through it, the C1308 and C1307 modules listed in the
+earlier version: =twist_fixed_lines.py=, =detector_rows.py=, =conjugate_pair.py=,
+=fixed_lines.py=, =frobenius-intersection.py= and =elliptic-factor.py=.
 
-The certificate =k4_direct.json= records three groups of data:
+The certificate =k4_close.json= records the following:
 
-- every solved system, with its passes, the counts of rejected spurious
-  points, the closed-point degrees, the pushforward logs, and the
-  non-reduced points;
-- the prediction data, with the fixed-line classes;
-- the special lines.
+- the prediction;
+- for each representative: every rational point with its local multiplicity, the
+  vanishing star maps, and the number of edges cross-checked; the solver passes
+  with the counts of rejected spurious points; the closed-point degrees; and the
+  pushforward logs;
+- all 120 orderings with their signs and values;
+- the alternating sum, the factor, the direct value, and the comparison;
+- the re-run fibre panel and the additivity checks.
 
-Trusted boundary: msolve's Groebner bases, Sage/Singular normal forms and
-finite-field arithmetic, and the C1308 evaluator. All arithmetic is exact over
-\(\mathbf F_{61^k}\).
+The earlier certificate =k4_direct.json= is unchanged and still replays.
+
+Trusted boundary: msolve's Groebner bases; Singular's normal forms and local
+standard bases; Sage finite-field and power-series arithmetic; the C1308 evaluator;
+the C1307 rational-line enumerator.
 
 * Mystery ledger
 :PROPERTIES:
 :CUSTOM_ID: mystery
 :END:
 
-- Special lines. Two rational lines per label have four vanishing star maps, and
-  their surviving values are \(G\) and \(2G\). Their tangency to two conic
-  quadrics at the chart's singular plane looks structural; it plausibly comes
-  from an orbit of the marking group. The same structure appeared at \(p=13\).
-  Open. It is the gate for completing K4. Owner: a successor K4 card for the
-  local multiplicities.
-- Tangent incidences. Genuine points that are tangent to a quadric give
-  non-reduced solver schemes. This is understood as an artifact of the
-  formulation and is settled for the purpose of this report. A correct local
-  equation there needs the norm form of the double incidence. Open for the
-  same owner.
-- The existing method's prediction at this member is \(5\bmod13\), with cup rank
-  2. Nothing here tests it. Open until the graph-against-graph cycles are done.
+- Special lines. Two rational lines per label have four vanishing star maps, with
+  surviving values \(G\) and \(2G\). On each, two edges pass through the vertex of
+  their quadric cone, and two have a double incidence at \(O\). The pattern looks
+  like the orbit of a marking-group element; it also appeared at \(p=13\). Settled
+  for K4: every graph-against-graph cycle meets them transversally (multiplicity
+  1), so their contribution is \(1\cdot G+1\cdot2G\) per cycle. Their geometric
+  origin is still open. It is an incidental observation and gates nothing.
+- Tangent incidences. Genuine points tangent to a conic quadric give
+  non-reduced solver schemes. Settled: the local computation gives multiplicity 1
+  at every such point met here.
+- Same-target star fibres. The pairs \(f_0=f_k=T\) stopped short before. Settled:
+  with the rational scan and a second chart they close at 12/12.
+- 2-torsion cancellations. At two rational lines the power-series addition meets two
+  cancelling 2-torsion star values, a case it does not cover. Open, but gates
+  nothing: the solver certifies both lines as simple points. A third local chart
+  (the \(x\)-chart near a 2-torsion point) would close it.
+- Own source fibre. The system for \(\Gamma_i^{01}\cdot f_0^*[T]\) is
+  positive-dimensional in this formulation. Open and not needed: the cycle is a
+  pair of star fibres and is not used in any reduction.
+- Spurious volume. Each graph-against-graph system has 72 to 85 spurious closed
+  points, against 48 genuine ones, mostly of high degree. They come from the
+  determinant formulation. Saturating them away would cut the cost of larger cases.
+  Open and incidental.
+- The prediction \(5\bmod13\) at this member. Settled: the direct value is
+  \(5\bmod13\).
