@@ -66,4 +66,4 @@ td_main()={
   print("{\"radius\":",R,",\"strata\":",nt,",\"finite_cases\":",checks,
         ",\"largest_cutoff\":",lim,",\"lie_tail_controls\":",independent,",\"rank\":9}")
 };
-iferr(td_main(),err,print(err);quit(1));quit;
+if(td_library_only!=1,iferr(td_main(),err,print(err);quit(1));quit);

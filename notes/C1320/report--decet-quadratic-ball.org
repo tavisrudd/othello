@@ -280,10 +280,96 @@ the saturation argument. For radius above two the reduction still
 holds; these ranks have only been certified at radius two.
 
 The [[file:decet-two-distant.json][result]] and [[file:decet-two-distant.sha256][manifest]]
-pin the 3,171-byte checker, 98-byte result and 15,330-byte imported
+pin the 3,194-byte checker, 98-byte result and 15,330-byte imported
 library. Replay with PARI/GP 2.17.3 from the Othello root.
 
 #+begin_src sh
 sha256sum -c notes/C1320/decet-two-distant.sha256
 gp -fq -s 400000000 notes/C1320/decet-two-distant.gp </dev/null | cmp - notes/C1320/decet-two-distant.json
 #+end_src
+
+* Three slots coalescing along a shared stem
+:PROPERTIES:
+:ID: org:01a23dc5-8623-7697-ba28-0cc8a15e8e27
+:ADDED: [2026-12-03 Thu 14:18]
+:END:
+
+The preceding limit argument extends to three slots. Fix the other
+three exterior frames near the hub. In the three moving slots take
+marks \((1,2^c b_i)\) with depths \(c+l_i\), where the forward
+coordinates \(b_i\) and tail lengths \(l_i\) are fixed. Then all
+nonnegative stem lengths \(c\) reduce to finitely many rank tests.
+This includes coincident moving vertices.
+
+In the standard rational octet space the kernel of setting the three
+remote vectors equal to \(e\), as a form on all five remaining slots,
+has dimension ten. To see it, first diagonalize the remote triple.
+Over the rational coefficient field the tensor cube splits into its
+symmetric cube and two copies of the standard module (with a determinant
+twist). Equivalently the diagonal kernel on three binary vectors is
+spanned by
+\[
+   [w_1,w_2]A(w_3;v) + [w_1,w_3]B(w_2;v).
+\]
+Here \(v\) denotes the five remaining slots, and \(A,B\) are sextet
+invariants. The two summands are independent by evaluating the
+coincident pairs separately. Each has dimension five. The symmetric
+cube pairs with a multiplicity-four summand in the fivefold tensor
+power. Transitivity on nonzero rational vectors implies that
+vanishing on a fixed coincident triple is equivalent to vanishing
+on every such triple. These statements concern characteristic zero.
+
+Take a rational basis starting with ten independent matching columns
+having a remote bracket. Divide those columns by \(y=2^c\). Their word
+entries remain integral polynomials in \(y\): their constant term
+before division is zero. At \(y=0\), one remote transverse word in
+slot two or three reads a nonzero scalar times \(A(e;v)\) or
+\(B(e;v)\), respectively, in the displayed decomposition. The four
+undivided complementary columns vanish on these words. Each evaluation
+on \(e\) detects an entire sextet covariant by the transitivity
+argument. On the all-aligned remote word the complementary columns
+have rank four. Thus the limiting matrix again has rational rank
+fourteen, even when some of the forward coordinates agree.
+The same inverse-denominator cutoff as for two moving slots proves
+that the limiting integral diagonal rank recurs at every sufficiently
+large finite stem length.
+
+For a fixed positive radius bound on the tails there are finitely
+many forward choices: a tail of length \(l\) is represented by
+\(0\le b<2^l\). A change of frame at the hub gives these coordinates
+for any prescribed shared stem with forward continuation. The three
+near exterior slots still range over the full bounded ball. Different
+choices of representatives can describe the same configuration; each
+individual test uses the actual integral slot frames.
+
+The [[file:decet-three-distant.gp][three-slot checker]] verifies surjectivity when the three near
+slots lie within radius two of the hub and the three moving slots
+lie in the forward subtree of radius two at the tip of any length
+stem. Its seven forward vertices include the tip, both its children
+and all four grandchildren. A shallow hub slot is already covered by
+contraction. The remaining three-element multisets of nine near and
+seven forward vertices give \(\binom{11}{3}\binom{9}{3}=13,860\)
+strata. All limiting ranks are nine. The largest cutoff is six,
+all 59,509 finite tests have rank nine, and seven independent
+Lie algebra controls pass above the relevant cutoffs.
+
+The [[file:decet-three-distant.json][result]] and [[file:decet-three-distant.sha256][manifest]]
+pin the 2,979-byte checker, 123-byte result and the inherited pair-frame and
+octet routines.
+Replay with PARI/GP 2.17.3 from the Othello root.
+
+#+begin_src sh
+sha256sum -c notes/C1320/decet-three-distant.sha256
+gp -fq -s 400000000 notes/C1320/decet-three-distant.gp </dev/null | cmp - notes/C1320/decet-three-distant.json
+#+end_src
+
+There is also a useful complementary case for these same three
+near slots. If the other three do not leave the hub in the same
+direction, one of them lies in an arm by itself. Shorten that slot
+to radius two by the rank-one map annihilating the second remote
+ray and taking values on the third. Both contacts with the singled-out
+slot are zero. Now four slots are within radius two and the proven
+two-slot theorem applies without any constraint on the last two
+depths. Thus the remaining three-distant case with three near slots
+at radius two genuinely requires a shared arm and forward shapes
+beyond the three-slot certificate.
