@@ -67,3 +67,30 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 Gate opened 2026-12-03: the author pushed Paper A v1.1 (mirror =9c0ba8a=,
 release =v0.3.0=, DOI stamped by Zenodo). Prepared material:
 =notes/C1324/report--v2-preparation.org= (=0f2b288cf=).
+
+* Merge plan (author decision 2026-12-03)
+Only drafts are public, so Paper A becomes one paper with the strongest
+available main theorem instead of a codimension-four sequel.
+
+Main theorem target: on every product of complex elliptic curves, integral
+Hodge classes of codimension or dimension at most four are algebraic, and
+every degree holds when no non-CM isogeny class repeats more than nine
+times (C1320; Fable review =notes/C1320/review--codimension-four-fable.org=,
+=9f204c547=: established, exposition gaps only). If C1320 reaches every
+degree on every product first, that becomes the main theorem instead.
+
+Steps.
+1. Codex: one linear proof of the codimension-four theorem as a report,
+   closing the review's gaps (requested 2026-12-03).
+2. Priority audit for the codimension-four and nine-repetition statements
+   (addendum to =notes/C1314/literature-audit-paper-a.md=); ledger rows.
+3. Restructure. Main paper: the algebraicity theorems with the machinery they
+   need. If length warrants, a companion paper on the local structure of the
+   quotient by divisor products: tree criterion, fixed-prime unbounded
+   orders, exact-order families (incl. the C1320 codimension-five dyadic
+   family), the pendant-law counterexamples (C1323).
+4. Fold in the v2 cold-read fixes (=notes/C1324/cold-referee-report.md=,
+   =694e52030=): Lemma 7.1(3) for even n; narrow the opening claim of
+   section 7; identifier for the Proposition A.1 certificate.
+5. Fresh =gpt-6-astra= cold read of the merged paper (and the companion);
+   then mirror sync, README and summary updates, author asked about release.
