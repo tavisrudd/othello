@@ -1,0 +1,58 @@
+\section{Computational checks}\label{sec:computational-checks}
+
+% PURPOSE.  One place for every computation.  State for each certificate
+% what it cross-checks, how large it is, and whether any statement of the
+% paper still depends on it.  File names, hashes and replay commands live
+% in verification/README.md and are not repeated in proofs.
+%
+% VERSION PLAN.
+%  v1: statements marked computer-assisted may cite the existing
+%      certificates as external verification artifacts.
+%  v2: each such statement gets the structural argument named beside it,
+%      and the computation becomes a cross-check; Lean where practical.
+%
+% Trust categories to keep apart (style guide, "Computational and formal
+% evidence"): statements proved in the text; results imported by
+% citation; certificate-checked computations; trusted executions.  There
+% is no Lean development for this paper yet.
+
+Theorem~\ref{thm:main} and the lemmas of
+Sections~\ref{sec:blocks}--\ref{sec:all-degrees} are proved in the text
+and depend on no computation.  The computations below test the
+normalization of Lemma~\ref{lem:class-formula} on examples, and support
+the statements marked computer-assisted in
+Sections~\ref{sec:tree} and~\ref{sec:cm-abelian}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.40\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Computation & What it checks & Role\\
+\midrule
+Four-slot transfer & class formula and balancing on the lattices of
+  Example~\ref{ex:trivalent} & cross-check\\
+Free-row generation, three sextets & Theorem~\ref{thm:six-slots} on
+  three products, index one after balancing & cross-check\\
+Independent Pl\"ucker replay & primitive Pl\"ucker vector against the
+  claimed kernel vector & cross-check\\
+Two octet families & Proposition~\ref{prop:eightfold-families} &
+  statement depends on it\\
+Graded Smith forms, \(k[u]/u^4\) & ranks \(36\) and \(400\) in
+  Theorem~\ref{thm:quartic-cm} & statement depends on it\\
+Sextic field table & Theorem~\ref{thm:sextic-cm} (cross-check),
+  Proposition~\ref{prop:sextic-powers}, Corollary~\ref{cor:zeta7} &
+  last two depend on it\\
+Six-axis degree-four lattice & Theorem~\ref{thm:six-axis-powers} in
+  degree four on \(J(X)\) & cross-check\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% TODO for each row when writing v1: mathematical search domain,
+% completeness argument, exact-arithmetic assumptions, acceptance
+% criterion, toolchain (PARI/GP 2.17.3; native Ergodis for binary ranks;
+% jq), what the two verifiers share, and whether the result is
+% certificate-checked, independently reproduced or trusted as an
+% execution.  The internal referee replayed the first, second, fourth
+% and seventh rows byte for byte, with the Ergodis rank leg replaced by
+% an independent elimination over F_2.

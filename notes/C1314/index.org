@@ -1,0 +1,100 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1314
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Fable packaging advice (notes/C1311/report--fable-review-brief.org #packaging): Paper A from C1311 (+ CM section from C1313) on integral Hodge in codimension 2 and 3 on products of elliptic curves; Paper B from C1308 (+C1305-C1307) on Fano-surface cycles spanning the 7-adic Selmer group of Sym^5 of 176c2. Scaffold folders modelled on papers/blown-up-theta-lattice and papers/cubic-stabilization-irrationality.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a239ae-2048-758f-a1c0-aa1d8bc317b7
+:ADDED: [2026-12-02 Wed 19:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-02 Wed 19:16]
+  Agent: fable-5.2-medium
+  Session-ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4/agent:aac8df66625fc90b3
+:END:
+#+title: C1314 — Prepare paper folders for the elliptic-product integral Hodge paper and the Sym^5 176c2 Fano-cycle Selmer paper
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a239ae-2048-758f-a1c0-aa1cef6e3923
+:ADDED: [2026-12-02 Wed 19:14]
+:END:
+
+Scaffold two manuscript folders, modelled on =papers/blown-up-theta-lattice/=
+and =papers/cubic-stabilization-irrationality/=.
+
+- Paper A, =papers/elliptic-integral-hodge/=: integral Hodge classes in
+  codimension two and three on products of elliptic curves. Sources: C1311
+  reports (read only) and the C1313 complex-multiplication report (read only).
+- Paper B, =papers/sym5-fano-selmer/=: the two Fano cycles as a seven-adic
+  Selmer basis for the symmetric fifth of 176c2. Sources: C1308 summary,
+  referee reports and response; lane findings anchors =#basis= and =#analytic=.
+
+Coordinator steer (2026-12-02): the C1313 content-threshold material stays
+in one self-contained section file of Paper A so it can be split into its own
+note; only the elliptic CM lemma with unequal conductors is in the main body.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a239ae-2048-758f-a1c0-aa1bc2ca9f19
+:ADDED: [2026-12-02 Wed 19:14]
+:END:
+
+Allowed paths: =papers/elliptic-integral-hodge/=, =papers/sym5-fano-selmer/=,
+=notes/C1314/=. Read only: =notes/C1311/=, =notes/C1313/=, =notes/C1308/=,
+=notes/cubic-threefolds/findings.org=. Not edited: =papers/papers-index.md=,
+=papers/papers-planning.md=, =papers/repositories.toml=; nothing under
+=~/src/math-papers/= or =~/src/lean/=. No Lean work.
+
+Acceptance:
+
+1. Each folder has the main =.tex=, =sections/=, =refs.bib=,
+   =claim-proof-novelty-ledger.md=, =literature-audit.md=, =README.md=,
+   =verification/README.md=, =Makefile=, =flake.nix= and =flake.lock=.
+2. Every theorem-like statement in a section file names its source report and
+   one status: proved and reviewed; proved, unreviewed; computer-assisted;
+   conditional; open. No proofs are written and no result goes beyond the reports.
+3. Bibliographic fields come from the repository or the literature cache;
+   everything else carries an =UNVERIFIED= note.
+4. One =make= build per folder is attempted and its result recorded. Build
+   outputs are not committed.
+5. =c check= passes; the commit stages explicit paths only.
+
+* TODO Prepare paper folders for the elliptic-product integral Hodge paper and the Sym^5 176c2 Fano-cycle Selmer paper
+:PROPERTIES:
+:ID: org:01a239ae-2048-758f-a1c0-aa1a5a411449
+:ADDED: [2026-12-02 Wed 19:14]
+:END:
+
+Outcome: two draft scaffolds that build, each with a claim ledger and a
+literature-audit skeleton. Stop after the first successful build and commit;
+proof writing, the formal literature audits and index registration are
+successor work.
+
+Notes.
+
+- The Fourier audit (=notes/C1311/report--fourier-priority-audit.org=,
+  =#bridge=) corrects the review brief: the C1308 basis claim does not depend
+  on C1311's integral Künneth projectors. Paper B therefore records the
+  projector on \(E^5\) with denominator \(5!\), a unit in \(\mathbf Z_7\), and
+  cites Paper A for context only.
+- C1313 refuted the product formula \(\prod(p\text{-part of }e!)^f\) for the
+  permanent-form content when \(e\ge2p\). The scaffolds state only the proved
+  form: the content divides \(e!\), \(p\) divides it exactly when some
+  \(e_{\mathfrak p}\ge p\), and it is exact when \(e<2p\).
+- Entries needed in the shared index, planning and repository files are
+  listed in the final task reply, not applied.
+- Later steers applied (2026-12-02): v1 may cite existing certificates as
+  external verification artifacts; v2 proofs of record are structural, with
+  computations as cross-checks. Each ledger row names both routes and whether
+  the claim depends on computation; each paper has a "Computational checks"
+  section; section skeletons carry short "why" remarks.
+- Build (2026-12-02): =make -C papers/elliptic-integral-hodge= and
+  =make -C papers/sym5-fano-selmer= both succeed after one fix (math mode in
+  a status marker). =make check= is not expected to pass: the status markers
+  give overfull boxes. PDFs and other build outputs are not committed.

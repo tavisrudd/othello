@@ -1,0 +1,97 @@
+\section{K\"unneth blocks and the class of an abelian subvariety}
+\label{sec:blocks}
+
+% PURPOSE.  Fix all vocabulary in one place (the internal review found it
+% scattered: slot, singleton, common marking, multiplicity plane, test
+% lattice, word, transversal), reduce the main theorem to all-singleton
+% blocks in one isogeny class, and prove the class formula with its
+% covolume denominator.  State once which of H^1 and H_1 carries the rows;
+% the argument is insensitive to the choice because the symplectic
+% identification is unimodular slot by slot, but the reader must not have
+% to reconstruct this.
+
+\subsection{Blocks, slots and the invariant lattice}
+
+% TODO: definitions.
+%  - Integral Kunneth decomposition of H^{2r}(A,Z) for A = prod E_i; in a
+%    block each factor contributes degree 0, 1 or 2.  A factor of degree
+%    one is a \emph{singleton slot}; degree 0 contributes the unit and
+%    degree 2 the point class.
+%  - For mutually isogenous non-CM factors: a \emph{common rational
+%    marking} identifies every H^1(E_i,Q) with one two-dimensional space
+%    V; L_i = H^1(E_i,Z) is a lattice in V.  The Hodge group is the
+%    diagonal SL(V).
+%  - The \emph{multilinear Hodge lattice} H of 2m singleton slots is the
+%    intersection of the rational SL_2-invariants with the tensor product
+%    of the L_i.  It is saturated.  Its rank is the Catalan number C_m
+%    (two for four slots, five for six slots, fourteen for eight).
+%  - Cup product on each factor identifies H with a lattice of integral
+%    multilinear forms on the test lattices; signs as in
+%    notes/C1311/report--free-row-generation.org, anchor "realization".
+
+\begin{proposition}[Reduction to singleton blocks]\label{prop:kunneth-reduction}
+Let \(A\) be a product of \(n\) complex elliptic curves.
+\begin{enumerate}
+\item A K\"unneth block of degree \(2r\) has at most \(2\min(r,n-r)\)
+  singleton slots.
+\item The rational Hodge group of \(A\) is the product of the Hodge groups
+  of its isogeny classes, each acting diagonally on the repeated factors
+  \cite{Imai}.
+\item The integral Hodge lattice of a block is the tensor product of the
+  integral Hodge lattices of its isogeny classes, and every nonzero block
+  has an even number of singleton slots in each isogeny class.
+\end{enumerate}
+Consequently every integral Hodge class on \(A\) is algebraic as soon as
+the classes in the all-singleton blocks of each single isogeny class are.
+\end{proposition}
+\scaffold{proved and reviewed internally, given the product theorem for
+Hodge groups, which was read only in part (anchor products)}
+{notes/C1311/report--free-row-generation.org}
+
+% TODO: proof.  Factorization of integral invariants: intersect each
+% invariant subspace with its integral tensor lattice, extend a basis of
+% the saturated intersection to an integral basis, tensor the bases.
+% Evenness: -1 lies in each Hodge group.
+
+\subsection{The class formula}
+
+A \emph{multiplicity plane} is a rational \(k\)-plane in \(\Q^{2k}\),
+given by a full-rank \(2k\times k\) rational matrix with rows
+\(v_1,\dots,v_{2k}\).  After clearing denominators the rows define a
+homomorphism \(E^k\to A=\prod_{i=1}^{2k}E_i\) for an elliptic curve \(E\)
+in the common isogeny class; let \(Y\subset A\) be its connected image.
+
+\begin{lemma}[Class formula]\label{lem:class-formula}
+Let \(E_1,\dots,E_{2k}\) be mutually isogenous complex elliptic curves
+without complex multiplication, with a common rational marking, and let
+\(Y\subset A\) be the connected image of a multiplicity plane with rows
+\(v_i\).  Fix a prime \(p\) and a basis \(L_{i,1},L_{i,2}\) of
+\(H^1(E_i,\Z_p)\), and let \(D\) be the \(2k\)-rowed matrix whose paired
+columns are \(v_i\otimes L_{i,1}\) and \(v_i\otimes L_{i,2}\).  Then the
+multilinear K\"unneth component of \([Y]\), obtained by applying the
+integral projector \(\Delta_{E_i}-E_i\times[0]-[0]\times E_i\) in every
+factor, has as its coordinates, up to the exterior signs, the
+determinants of the transversals of \(D\) (one column from each pair)
+divided by the covolume of the full column lattice of \(D\).  The
+valuation of this covolume is the least valuation of all maximal minors
+of \(D\), transversal or not.
+\end{lemma}
+\scaffold{proved and reviewed internally (step 1 of the verified chain).
+All machine checks of this normalization share one code lineage; an
+independent Pl\"ucker-vector replay is recorded in
+notes/C1311/report--fable-followup.org and was not reviewed here}
+{notes/C1311/report--grassmannian-normalization.org}
+
+% TODO: proof.  H_1(Y,Z) is primitive in H_1(A,Z), so restriction to Y is
+% surjective on integral H^1 and [Y] is the primitive Plucker vector of
+% the image lattice; the elliptic projectors cut out the transversal
+% coordinates.  Give the explicit expansion for k = 2 as the model case
+% (notes/C1311/report--quartet-surface-transfer.org, anchor "surface").
+
+\begin{remark}[Row scaling]\label{rem:row-scaling}
+Multiplying the row \(v_i\) by \(\lambda_i\in\Q^\times\) usually changes
+the subvariety \(Y\), but it multiplies every transversal determinant by
+\(\prod_i\lambda_i\).  The rational line spanned by the multilinear
+component of \([Y]\) therefore depends only on the rows up to independent
+scaling.
+\end{remark}

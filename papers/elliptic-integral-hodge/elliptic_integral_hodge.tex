@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\pt}{\mathrm{pt}}
+
+% Scaffold marker: review status and source report of a statement.
+% Remove every use before submission; the claim ledger keeps the record.
+\newcommand{\scaffold}[2]{\par\smallskip\noindent
+  {\small\textsf{[Status: #1. Source: }\nolinkurl{#2}\textsf{]}}\par\smallskip}
+
+\title{The Integral Hodge Conjecture in Codimension Two and Three\\
+  on Products of Elliptic Curves}
+\author{Tavis Rudd\thanks{\texttt{tavisrudd@damnsimple.com}}}
+\date{December 2026}
+\hypersetup{
+  pdftitle={The Integral Hodge Conjecture in Codimension Two and Three on Products of Elliptic Curves},
+  pdfauthor={Tavis Rudd},
+  pdfsubject={Integral Hodge classes on products of complex elliptic curves},
+  pdfkeywords={integral Hodge conjecture, elliptic curve, abelian variety,
+    algebraic cycle, Bruhat--Tits tree, complex multiplication}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(A\) be a product of complex elliptic curves.  We prove that every
+integral Hodge class of codimension two or three on \(A\), and every
+integral Hodge class of dimension two or three, is algebraic.  The
+integral Hodge conjecture holds on \(A\) in every degree when no isogeny
+class without complex multiplication occurs more than seven times among
+the factors.  Products of divisors do not suffice: the missing classes
+are K\"unneth projections of abelian subvarieties, and a balancing lemma
+shows that the primitive generator of the rational line of such a
+projection is again the projection of an abelian subvariety of the same
+product.  We determine when divisor products do generate locally, in
+terms of the Bruhat--Tits tree, and we construct products on which the
+middle Hodge lattice modulo products of lower-degree classes is cyclic of
+arbitrarily large order at one fixed prime.  The first open case is a
+block of eight factors in one isogeny class without complex
+multiplication.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Integral Hodge conjecture; elliptic curve;
+abelian variety; algebraic cycle; Bruhat--Tits tree; complex
+multiplication.
+
+\input{sections/01-introduction}
+\input{sections/02-kunneth-blocks-and-class-formula}
+\input{sections/03-balancing}
+\input{sections/04-free-row-and-separation}
+\input{sections/05-all-degrees}
+\input{sections/06-tree-criterion-and-fixed-prime-generators}
+\input{sections/07-correspondence-closure}
+\input{sections/08-six-axis-bridge}
+\input{sections/09-cm-abelian-varieties}
+\input{sections/10-computational-checks}
+\input{sections/11-open-problems}
+
+\section*{AI assistance disclosure}
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{refs}
+\endgroup
+
+\end{document}

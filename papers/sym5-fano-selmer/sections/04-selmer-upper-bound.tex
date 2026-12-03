@@ -1,0 +1,120 @@
+\section{The Selmer upper bound}\label{sec:upper-bound}
+
+% PURPOSE.  Prove dim H^1_f(Q, V) <= 2 without a Riemann hypothesis.
+% Roadmap for the reader: (1) local conditions; (2) the residual
+% representation embeds in an induced one, turning the bound into a
+% Kummer problem in an explicit field; (3) four unit directions and two
+% equations; (4) the class-group contribution vanishes by a class-number
+% identity and one certified L-value.  The class-number argument must be
+% written in logical order; in the notes it runs across three reports in
+% the reverse of the order in which they were written.
+%
+% Notation table needed (the referee lists collisions of A, B, K, L, T,
+% H across the reports).
+
+\subsection{Local conditions}
+
+\begin{proposition}[Local conditions]\label{prop:local-conditions}
+For \(p\ne7\), \(H^1(\Q_p,V)=0\).  At \(p=7\) the curve has good
+reduction and \(H^1_f(\Q_7,V)\) is the image of \(H^1(\Q_7,V^+)\) for
+the rank-three ordinary subspace \(V^+\) with positive Hodge--Tate
+weights.  The residual cohomology at \(2\) vanishes, and at \(11\) the
+integral local group is cyclic of order seven and unramified.
+\end{proposition}
+\scaffold{proved; checked by hand by the cold referee (weights and Tate
+duality away from seven; crystalline condition at seven via good
+reduction and the comparison theorem; saturation and the valuation of
+11 cubed minus 1 at eleven)}
+{notes/C1308/report--seven-adic-selmer-descent.org}
+
+% TODO: cite the comparison theorem used at seven (\cite{Niziol} in the
+% referee's summary; identify the exact reference).
+
+\subsection{The residual representation}
+
+\begin{proposition}[Induced module]\label{prop:induced}
+There is an exact sequence of Galois modules
+\[
+ 0\to T/7T\to\Ind\chi\to W\varepsilon^3\to0,
+\]
+where \(\chi\) is a character of the stabilizer of a line in \(E[7]\)
+and \(W\) is two-dimensional, and the image of Galois on \(E[7]\) is
+all of \(\operatorname{GL}_2(\F_7)\).
+% TODO: define chi, W and epsilon precisely from the descent report;
+% the referee notes the role of the twist E^{(-7)}.
+\end{proposition}
+\scaffold{proved; exact sequence and surjectivity checked by hand by the
+cold referee (Frobenius at 3, transvection at 11)}
+{notes/C1308/report--seven-adic-selmer-descent.org}
+
+\begin{proposition}[Four units and two equations]\label{prop:unit-kernel}
+Kummer theory identifies the relevant part of the residual Selmer group
+with a subgroup of an extension of a seven-torsion class-group component
+by a four-dimensional space of units of an explicit number field.  The
+ordinary condition at \(7\) and a global moment condition, measured at
+the prime \(65731\), are independent on the four unit directions and
+leave a kernel of rank two.
+\end{proposition}
+\scaffold{computer-assisted (explicit unit computations); architecture
+checked by the cold referee, including the unit rank and the exact
+sequence relating unit kernel and class-group component}
+{notes/C1308/report--conditional-selmer-basis.org}
+
+% TODO: state that 65731 is the place where a GLOBAL condition is
+% measured, not a local Selmer condition (referee, exposition).
+
+\subsection{The class-group contribution}
+
+\begin{proposition}[Class-number identity]\label{prop:class-number}
+Let \(\psi\) be the order-six Hecke character of the octic field
+attached to the descent.  The relative class-number formula expresses a normalized form of
+\(|L(1,\psi)|^2\) as a positive integer divided by a unit index that is
+bounded explicitly and prime to seven.  If the normalized value is the
+one singled out in Proposition~\ref{prop:hecke-value}, both faithful
+seven-class components of the class group vanish.
+% TODO: exact statement.  Data recorded in the sources, to be placed
+% correctly: unit index 290709; certified index bound 22776299; the
+% enclosure isolates the value 1/290709, a seven-adic unit (basis
+% reader); in the referee's notation R = N/[C:G'] with N a positive
+% integer, an enclosure inside (1 - 1/H, 1 + 1/H) with [C:G'] <= H
+% forces R = 1, and then v_7(N) = 0 (cold report, section C2).
+\end{proposition}
+\scaffold{proved given the computed unit index; the cold referee checked
+the class-number step, the capitulation argument at 2 and 3, the
+covolume identity and the packing bound.  The precise normalization is
+left as a comment in the source and must be taken from the two reports}
+{notes/C1308/report--relative-class-number.org}
+
+\begin{proposition}[Certified Hecke value]\label{prop:hecke-value}
+\(0.859331516345<|L(1,\psi)|^2<0.859331530000\).  The interval contains
+exactly one value admitted by Proposition~\ref{prop:class-number}.
+\end{proposition}
+\scaffold{computer-assisted: certified quadrature over a stream of about
+twenty-one million primes, with explicit tail bounds and no zero-free
+hypothesis.  The analytic set-up was checked by the cold referee; the
+decisive integral was not independently replayed, and both quadratures
+share one prime stream}
+{notes/C1308/report--unconditional-selmer-basis.org}
+
+\begin{theorem}[Upper bound]\label{thm:upper-bound}
+\(\dim_{\Q_7}H^1_f(\Q,V)\le2\), and the residual image of the integral
+Selmer lattice has dimension at most two.
+\end{theorem}
+\scaffold{computer-assisted; no Riemann hypothesis; "credible;
+architecture checked" in the cold report}
+{notes/C1308/report--unconditional-selmer-basis.org}
+
+% V1 ROUTE: Propositions prop:local-conditions to prop:hecke-value with
+% the certificates of Section sec:computational-checks.
+% V2 TARGET: an independent evaluation of L(1, psi) by a different code
+% path to nine digits (neighbouring admissible values are 3.8e-8 apart);
+% a structural proof that the two class-group components vanish would
+% retire the quadrature, and none is known.
+
+\begin{remark}[Why a single \(L\)-value removes the Riemann hypothesis]
+\label{rem:why-hecke}
+% TODO: the relative class-number formula expresses the unknown
+% seven-part as a rational number with bounded denominator; an
+% enclosure narrower than the gap between admissible rationals
+% determines it exactly.
+\end{remark}

@@ -1,0 +1,53 @@
+\section{Computational checks}\label{sec:computational-checks}
+
+% PURPOSE.  One place for every computation: what it establishes or
+% cross-checks, its size, what two verifiers share, and whether a
+% statement depends on it.  File names, hashes and replay commands are
+% in verification/README.md.
+%
+% VERSION PLAN.
+%  v1: the theorems are computer-assisted and cite the existing
+%      certificates as external verification artifacts.
+%  v2: add the three independent controls requested by the cold referee
+%      (below), so that each decisive number has a second route.
+%
+% Unlike the companion paper on products of elliptic curves, the main
+% theorem here genuinely depends on computation.  Say so in the
+% introduction and here, once.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.38\textwidth}p{0.24\textwidth}@{}}
+\toprule
+Computation & Statement & Role\\
+\midrule
+Graph rows at \(23\) and \(97\) & Proposition~\ref{prop:independence} &
+  statement depends on it\\
+Units and the two equations & Proposition~\ref{prop:unit-kernel} &
+  statement depends on it\\
+Unit index and its bound & Proposition~\ref{prop:class-number} &
+  statement depends on it\\
+Octic Hecke value & Proposition~\ref{prop:hecke-value} &
+  statement depends on it\\
+Central second derivative & Theorem~\ref{thm:analytic-order} &
+  statement depends on it\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% TODO for each row: search domain, completeness argument, exact
+% arithmetic, acceptance criterion, toolchain (Sage 10.9, PARI 2.17.3,
+% Arb; two native programs for the prime stream), expected run time,
+% and what the two verifiers share.
+%
+% Controls still wanted (cold referee; none exists yet, so none may be
+% described as done):
+%  1. the missing entry of B at 97, or a full row at a third prime;
+%  2. a direct intersection at a small prime, without cohomology;
+%  3. comparison of the graph functionals with Kummer residues of the
+%     two kernel units at several primes;
+%  4. an independent evaluation of the octic Hecke value to nine digits.
+%
+% Replays on record: the cold referee reproduced seven certificate
+% outputs byte for byte, including the central-derivative certificate,
+% and did not regenerate the octic integral.

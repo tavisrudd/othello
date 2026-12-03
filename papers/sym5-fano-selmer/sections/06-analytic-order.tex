@@ -1,0 +1,47 @@
+\section{The analytic order}\label{sec:analytic}
+
+% PURPOSE.  Prove Theorem thm:analytic-order ("zero or two") and state,
+% once and as a conditional remark only, what would give exact order
+% two.  The unconditional and conditional layers must be visibly
+% separate.
+
+% TODO: proof of Theorem thm:analytic-order.
+%  - Entireness of L(Sym^5 E, s): \cite{NewtonThorne} (as cited by the
+%    cold referee; identify the exact theorem and its hypotheses).
+%  - Functional equation with sign +1 centred at s = 3.
+%  - Contour formula for Taylor coefficients with explicit tail, mesh
+%    and truncation bounds; certified enclosure of L''(3).
+%  - An even order with nonzero second derivative is zero or two.
+
+\begin{proposition}[Companion twists]\label{prop:twists}
+The central values of the three companion quadratic twists used in
+Remark~\ref{rem:conditional-order} are nonzero.
+% TODO: name the twists (the source checks root numbers for the twists
+% by 3, -11 and -33) and give the certified bounds.
+\end{proposition}
+\scaffold{computer-assisted; bounded away from zero by the same method
+according to the cold referee}
+{notes/C1308/report--central-vanishing-base-change.org}
+
+\begin{remark}[Exact order two is conditional]\label{rem:conditional-order}
+% CONDITIONAL.  Do not promote to a theorem.  Verdict of the cold
+% referee on this claim: "Unproved.  I found no error."
+A nonzero \(29\)-adic Fano class survives over
+\(\Q(\sqrt3,\sqrt{-11})\).  Suppose that the localized cohomology
+comparison for the unitary groups of rank six and seven holds at the
+levels used, and that the reciprocity law of \cite{Peng} applies to the
+resulting integral boundary class.  Then a nonzero central value would
+contradict global reciprocity, the three twist values of
+Proposition~\ref{prop:twists} would force
+\(L(\Sym^5E,3)=0\), and the order of vanishing would be exactly two,
+equal to the Selmer rank of Theorem~\ref{thm:selmer-basis}.
+\end{remark}
+\scaffold{conditional on a named hypothesis that needs specialist
+verification; depends on an unrefereed preprint used through its proof,
+and on the endoscopic classification for inner forms of unitary groups}
+{notes/C1308/report--localized-comparison.org}
+
+% TODO: record the publication status of every automorphic input the
+% remark names (referee major comment 5).  The referee recommends a
+% separate conditional paper for this argument; this manuscript carries
+% the remark only.

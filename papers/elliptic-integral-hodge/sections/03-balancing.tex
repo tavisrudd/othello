@@ -1,0 +1,84 @@
+\section{The balancing lemma}\label{sec:balancing}
+
+% PURPOSE.  This is where the understanding is won: a rational line of
+% Hodge classes that contains the projection of ONE abelian subvariety has
+% its primitive integral generator represented by the projection of
+% ANOTHER abelian subvariety of the same fixed product, obtained by
+% rescaling rows.  Expand this proof; it is the mechanism of the paper.
+% The internal review asked for full sentences in place of the compressed
+% proof paragraph of the source report.
+
+\begin{lemma}[Balancing]\label{lem:balancing}
+Let \(A=\prod_{i=1}^{2k}E_i\) with the \(E_i\) in one isogeny class
+without complex multiplication, and let \(v_1,\dots,v_{2k}\) be the rows
+of a multiplicity plane whose multilinear projection is nonzero.  Then
+there are \(\lambda_1,\dots,\lambda_{2k}\in\Q^\times\) such that the
+multilinear K\"unneth component of the class of the connected image of
+the plane with rows \(\lambda_iv_i\) is a primitive vector of the
+multilinear Hodge lattice of \(A\).  In particular both generators of the
+intersection of that lattice with the rational line of the projection are
+classes of algebraic cycles on \(A\).
+\end{lemma}
+\scaffold{proved and reviewed internally (minimum-mean-cycle argument
+rechecked, including loops and the interaction of different primes);
+anchor balancing}
+{notes/C1311/report--grassmannian-normalization.org}
+
+The proof is local at each prime and rests on the following statement
+about matrices.
+
+\begin{lemma}[Integral principal minors]\label{lem:principal-minors}
+Let \(M\) be a square matrix over \(\Q_p\) all of whose principal minors,
+of every size, lie in \(\Z_p\).  Then there are integers \(w_i\) such
+that \(\operatorname{diag}(p^{-w_i})\,M\,\operatorname{diag}(p^{w_i})\)
+has entries in \(\Z_p\).
+\end{lemma}
+\scaffold{proved and reviewed internally}
+{notes/C1311/report--grassmannian-normalization.org}
+
+% TODO: proof of Lemma lem:principal-minors.
+%  1. Directed graph j -> i with cost v_p(M_ij) for M_ij nonzero.
+%  2. No negative cycle: take a cycle of minimum mean cost mu < 0 and,
+%     among those, of least length s; subtract mu; shortest-path
+%     potentials make reduced costs nonnegative and the cycle tight; a
+%     tight chord would close a shorter tight cycle; so on the selected
+%     vertices the cycle is the unique permutation of reduced cost zero
+%     and the principal minor has valuation s*mu < 0.  Loops are the
+%     one-by-one minors.
+%  3. Shortest paths from an added source give integers w_i with
+%     w_i <= w_j + v_p(M_ij).
+% Cite \cite{Murota} for the kinship with weight splitting in valuated
+% matroid intersection (read depth: abstract only; context, not an input).
+
+% TODO: proof of Lemma lem:balancing.
+%  1. Choose a transversal B of D of least determinant valuation among
+%     transversals.  In its coordinates the chosen columns are the
+%     identity and the partner columns form M; every principal minor of M
+%     compares another transversal with B, hence is integral.
+%  2. Apply Lemma lem:principal-minors and scale both columns of pair i by
+%     p^{w_i}; this is the row scaling of Remark rem:row-scaling.  The
+%     transversal B now generates the full column lattice, so its
+%     coordinate in Lemma lem:class-formula is a unit.
+%  3. Only finitely many primes need a change; lambda_i is the product of
+%     the local factors, which are units at the other primes.
+% State explicitly that no primitivity assertion about the full
+% fundamental class alone gives this conclusion.
+
+\begin{remark}[Why balancing is needed: one division]\label{rem:why-balancing}
+% Explanation proposed in the internal review (section "Why", item 7);
+% it reinterprets proved statements and is not itself an input.
+On a split product every functorial operation keeps products of divisors
+inside the ring they generate
+(Lemma~\ref{lem:correspondence-closure}).  The class of a connected image
+\(Y\) is not functorial from a split cover \(f\): it is \(f_*(1)\)
+divided by the covering degree.  This division is the covolume in
+Lemma~\ref{lem:class-formula}, and it is the only division in the
+argument: a primitive Pl\"ucker vector can have transversal coordinates
+with a common factor.  Lemma~\ref{lem:balancing} removes that common
+factor by changing the plane within its rational line.
+\end{remark}
+
+\begin{remark}\label{rem:any-tree}
+Lemma~\ref{lem:balancing} makes no assumption on the relative position of
+the lattices \(H^1(E_i,\Z)\) in the common marking.
+\end{remark}

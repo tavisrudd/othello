@@ -1,0 +1,72 @@
+\section{Independence at two primes}\label{sec:independence}
+
+% PURPOSE.  Lower bound.  Define a linear functional on Selmer classes
+% from a good prime, compute it for A and B at 23 and 97, and conclude
+% independence modulo seven.  The method (an arithmetic diagonal on the
+% Fano surface) is new in the source notes and its proof is spread over
+% two task folders; the referee's major comment 4 asks for ONE theorem
+% with a complete proof here, coefficient rings explicit at every step.
+
+\begin{proposition}[Graph functional]\label{prop:graph-functional}
+Let \(p\ne2,7,11\) be a prime at which the two cubics have good
+reduction and Frobenius on \(E\) has distinct eigenvalues modulo seven.
+Intersecting the reduction of a cycle on \(E^5\) with two graphs of
+Frobenius and pushing forward to the fifth factor gives a zero-cycle of
+degree zero on \(E\) over \(\F_p\), whose Kummer class is a linear
+functional of the unramified restriction at \(p\) of the global
+Abel--Jacobi class.
+\end{proposition}
+\scaffold{proved; the cold referee followed the argument and found no
+error, and asks for a self-contained write-up}
+{notes/C1308/report--rational-pair-97.org}
+
+\begin{proposition}[Arithmetic diagonal]\label{prop:arithmetic-diagonal}
+% TODO: precise statement.  Ingredients (rational-pair report, steps 1
+% to 4; calibration in notes/C1307/report--frobenius-intersection.org):
+%  - the projected diagonal of S x S lifts to arithmetic cohomology by
+%    the inverse cup matrix;
+%  - the ambiguity in H^1(F_p, H^3) is killed by an A_5-isotypic
+%    argument (60 is a unit at seven);
+%  - pullback by twisted Frobenii turns cup products into weighted sums
+%    over fixed lines, each of multiplicity one;
+%  - calibration: degree sixteen for two disjoint edge maps, pairing
+%    scale four, checked through the five transversals on a cubic
+%    surface;
+%  - H^2 of the Fano surface with F_7 coefficients is the exterior
+%    square of H^1 after good reduction.
+The graph functional of Proposition~\ref{prop:graph-functional} on a
+Fano cycle is computed by a weighted count of lines fixed by twisted
+Frobenius maps on the reduction of the cubic threefold.
+\end{proposition}
+\scaffold{proved in compressed form across two task folders; reviewed by
+the cold referee without error found; no direct-intersection control
+exists}
+{notes/C1307/report--frobenius-intersection.org}
+
+\begin{proposition}[The two rows]\label{prop:independence}
+Modulo seven, the graph functionals at \(23\) and \(97\) take the values
+\((0,1)\) and \((3,*)\) on \((A,B)\), where \(*\) was not computed.  The
+determinant is \(4\bmod7\) whatever the value of \(*\).  Hence the
+classes of \(A\) and \(B\) are independent modulo seven in the integral
+Selmer lattice.
+\end{proposition}
+\scaffold{computer-assisted.  Fragile point named by the cold referee:
+the determinant is independent of the missing entry only because the
+entry of A at 23 is an exact zero, which has no confirmation from a
+second fibre}
+{notes/C1308/report--rational-pair-97.org}
+
+% V1 ROUTE: as above, citing notes/C1308/rational_pair_97.json.
+% V2 TARGET (referee major comments 1, 2, 4): compute B at 97 or a full
+% row at a third prime so that independence does not rest on a null
+% output; add one direct intersection at a small prime; compare the
+% graph functionals with Kummer residues of the two kernel units of
+% Section sec:upper-bound across several primes.
+
+\begin{remark}[Why Frobenius graphs detect the class]\label{rem:why-graphs}
+% TODO: two or three sentences.  Cup product with two divisor classes
+% followed by proper pushforward is compatible with specialization on
+% the smooth proper model, so the functional factors through the
+% unramified local class; distinct Frobenius eigenvalues modulo seven
+% make the two graphs cut the symmetric fifth power down to a line.
+\end{remark}

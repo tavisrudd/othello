@@ -1,0 +1,156 @@
+\section{One free row: four and six singleton slots}\label{sec:free-row}
+
+% PURPOSE.  Prove algebraicity in the four-slot block (codimension two)
+% and the six-slot block (codimension three) of one non-CM isogeny class.
+% One lemma serves both: fix all rows of a multiplicity plane but one and
+% let the last row vary.  For four slots the resulting linear map covers
+% the whole Hodge space.  For six slots it covers a rank-three kernel, and
+% a separation lemma shows that finitely many such kernels generate the
+% rank-five lattice at every prime.  The tree-based case analysis of the
+% source reports is NOT used here; it reappears in Section
+% sec:tree as a computation of exact quotients.
+
+Throughout, \(E_1,\dots,E_{2m}\) are mutually isogenous complex elliptic
+curves without complex multiplication with a common rational marking, and
+\(H\) is the multilinear Hodge lattice of their \(2m\) singleton slots.
+
+\begin{lemma}[Free row]\label{lem:free-row}
+Fix rational rows \(v_1,\dots,v_{2m-1}\in\Q^m\).  For \(r\in\Q^m\) let
+\(\alpha(r)\in H\otimes\Q\) be the multilinear form
+\(w\mapsto\det(v_1\otimes w_1,\dots,v_{2m-1}\otimes w_{2m-1},r\otimes
+w_{2m})\).  Then \(\alpha\) is linear, and every primitive vector of the
+saturation \(W\subset H\) of its image is the class of an algebraic cycle
+on \(\prod E_i\).
+\begin{enumerate}
+\item For \(m=2\) and rows \((1,0),(0,1),(1,1)\), the map \(\alpha\) is an
+  isomorphism of \(\Q^2\) onto \(H\otimes\Q\): in the basis
+  \(U=[12][34]\), \(V=[13][24]\) of bracket products, the row \((s,t)\)
+  has homogeneous coordinates \((-s,s-t)\).
+\item For \(m=3\), five pairwise distinct rational directions
+  \(x_1,\dots,x_5\) and rows
+  \(v_j=(x_{j,1}^2,x_{j,1}x_{j,2},x_{j,2}^2)\), the map \(\alpha\) is an
+  isomorphism of \(\Q^3\) onto the rational span of the rank-three
+  lattice
+  \[
+   W=\{h\in H: h(x_1,\dots,x_5,w)=0\ \text{for all } w\}.
+  \]
+\end{enumerate}
+\end{lemma}
+\scaffold{the two cases are proved and reviewed internally; the unified
+statement for arbitrary fixed rows is the form proposed in the review
+(section Compression opportunities) and still has to be written out}
+{notes/C1311/report--fable-review.org}
+
+% TODO: proof.
+%  - Algebraicity: Lemma lem:class-formula identifies alpha(r), up to a
+%    rational scalar, with the multilinear component of the class of the
+%    plane with last row r; Lemma lem:balancing gives the primitive
+%    generator.  Lines with some vanishing minor are included: one nonzero
+%    transversal is enough.
+%  - (1): notes/C1311/report--grassmannian-normalization.org, anchor
+%    "four"; signs from the surface formula in
+%    notes/C1311/report--quartet-surface-transfer.org, anchor "surface".
+%  - (2): notes/C1311/report--free-row-generation.org, anchor
+%    "realization".  The rows x_j^2 (x) x_j lie in Sym^3, of dimension
+%    four, so the determinant vanishes at the marked inputs; injectivity
+%    from the balanced-word coordinates
+%    +-det(r,v_j,v_k) det(v_l,v_m,v_n); rank of W equals three because the
+%    two evaluations in the free slot are independent over Q.
+%  - State the two distinctness hypotheses separately: the five directions
+%    distinct in the common marking (realization), and projectively
+%    distinct modulo p in each slot (interpolation, next lemma).
+
+\begin{corollary}[Four slots]\label{cor:four-slots}
+Every integral Hodge class in the four-singleton block of four mutually
+isogenous complex elliptic curves without complex multiplication is
+algebraic.  Each primitive class in that block is the multilinear
+projection of one abelian surface in the product.
+\end{corollary}
+\scaffold{proved and reviewed internally; this balanced proof is to be
+the proof of record in place of the star and binary-hull analysis}
+{notes/C1311/report--grassmannian-normalization.org}
+
+\begin{lemma}[Separation with three probes per slot]\label{lem:separation}
+Let \(m=3\).  In each test lattice choose a unimodular basis \(u_j,v_j\)
+such that the eighteen directions \(u_j,v_j,u_j+v_j\) are pairwise
+distinct in the common marking.  For each choice of a free slot \(i\) and
+of one of the three directions in each of the other five slots, let
+\(W\subset H\) be the saturated lattice of forms vanishing when those
+five inputs are inserted.  Then the lattices \(W\), over all such
+choices, together span \(H\).
+\end{lemma}
+\scaffold{proved and reviewed internally; tested independently on nine
+random sextets (index one each time).  The source takes the free slot
+among the first five; the review recommends all six, which shortens the
+proof}
+{notes/C1311/report--free-row-generation.org}
+
+% TODO: proof (anchor "separation" of the source).
+%  1. Fix p and a nonzero functional l on H/pH; project evaluations to
+%     the four-dimensional quotient of (H/pH)^* by l.  Pure evaluations
+%     span it because H is saturated.
+%  2. If the two projected evaluations in the free slot were dependent on
+%     every listed fibre, the two-row minors, which are binary quadratics
+%     in each fixed input, would vanish identically: a binary quadratic is
+%     recovered from its values at (1,0), (0,1), (1,1) in every
+%     characteristic, including two.
+%  3. Vanishing minors make every coordinate ratio independent of each
+%     free variable; with all six slots free the ratios are constant,
+%     contradicting the four-dimensional span.
+%  4. A fibre with two independent projected rows has an integral kernel
+%     reducing onto the kernel of the reduced rows, which contains a
+%     vector detected by l.  Conclude at every p, then globally.
+
+\begin{theorem}[Six slots]\label{thm:six-slots}
+Every integral Hodge class in the six-singleton block of six mutually
+isogenous complex elliptic curves without complex multiplication is
+algebraic.  The rank-five lattice \(H\) is generated by finitely many
+multilinear projections of abelian threefolds in the product; the
+construction of Lemma~\ref{lem:separation} gives at most \(3645\) of
+them.
+\end{theorem}
+\scaffold{proved and reviewed internally.  The three worked sextets of
+the source are examples and normalization controls, not inputs}
+{notes/C1311/report--free-row-generation.org}
+
+% PROOF OF RECORD (structural, no certificate): Lemma lem:class-formula,
+% Lemma lem:balancing, Lemma lem:free-row, Lemma lem:separation.  Use all
+% six free slots in the separation lemma so that the projected evaluation
+% is constant in every variable and the contradiction is one line.  The
+% phrase "finite list of threefolds" can be replaced by "primitive
+% vectors of the kernels W"; the count 3645 is an artifact of the
+% three-probe interpolation and no reader needs it.
+% TODO: proof: Lemma lem:separation, Lemma lem:free-row (2) for each
+% listed kernel, and a basis of each saturated rank-three kernel.
+
+\begin{remark}[Why codimension two and three]\label{rem:why-two-three}
+% Explanation proposed in the internal review (section "Why", item 1).
+% Confidence there: high for the dimension count and the cases m = 2, 3;
+% moderate that the identification with classical association is exact
+% in this normalization.  Check before printing the Coble sentence.
+The class of an abelian \(m\)-fold with rows \(v_1,\dots,v_{2m}\) is the
+form \(w\mapsto\det(v_i\otimes w_i)\), invariant under \(\SL_m\) on the
+rows and \(\SL_2\) on the test vectors.  It pairs the degree-one
+invariants of \(2m\) points of \(\mathbf P^{m-1}\) with those of \(2m\)
+points of \(\mathbf P^1\); both spaces have dimension the Catalan number
+\(C_m\).  The rational lines of abelian-subvariety classes therefore
+form a subvariety of \(\mathbf P(H\otimes\Q)\) of dimension at most
+\((m-1)^2\), inside a projective space of dimension \(C_m-1\).  These
+numbers are \(1,1\) for \(m=2\) and \(4,4\) for \(m=3\), and \(9,13\)
+for \(m=4\).  For \(m=2\) and \(m=3\) abelian subvarieties sweep out the
+whole Hodge space projectively, which is what
+Lemma~\ref{lem:free-row} uses.  For \(m\ge4\) they lie on a proper
+subvariety, and no free-row argument can reach every class; see
+Section~\ref{sec:open-problems}.
+\end{remark}
+
+\begin{remark}[Why three probes suffice at every prime]\label{rem:why-probes}
+% Review, section "Why", item 3.
+Lemma~\ref{lem:separation} is an interpolation statement.  The six-slot
+minors are quadratic in each test slot and need three residue points,
+which \(\mathbf P^1(\F_p)\) has for every \(p\).  The corresponding
+eight-slot determinant has degree four in each slot and needs five
+points, hence \(p\ge5\) in Proposition~\ref{prop:eight-separation}.
+\end{remark}
+% TODO: one worked example with nontrivial content, taken from the table
+% of exact examples in the source (anchor "evidence").

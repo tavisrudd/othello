@@ -1,0 +1,97 @@
+\section{Introduction}\label{sec:introduction}
+
+% PURPOSE.  State the object and the main theorem on the first page, name
+% the mechanism (projected abelian subvarieties and the balancing lemma),
+% give the proof strategy as a fixed lemma chain, and place the result
+% against the closest prior work.  No priority sentence may appear here
+% until the audit in literature-audit.md is complete; novelty wording is
+% quoted from claim-proof-novelty-ledger.md only.
+
+Let \(A=E_1\times\cdots\times E_n\) be a product of complex elliptic
+curves.  An \emph{integral Hodge class} of codimension \(r\) on \(A\) is
+an element of \(H^{2r}(A,\Z)\) of type \((r,r)\); the cohomology of \(A\)
+is torsion free.  The integral Hodge conjecture for \(A\) in codimension
+\(r\) asserts that every such class is an integral combination of classes
+of algebraic subvarieties.  All statements concern the actual integral
+lattices of the given product, not a product isogenous to it.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let \(A\) be a product of complex elliptic curves.
+\begin{enumerate}
+\item Every integral Hodge class of codimension two or three on \(A\) is
+  algebraic, and so is every integral Hodge class of dimension two or
+  three.
+\item If no isogeny class of elliptic curves without complex
+  multiplication occurs more than seven times among the factors of \(A\),
+  then every integral Hodge class on \(A\) is algebraic.  Isogeny classes
+  with complex multiplication may occur with any multiplicity.
+\end{enumerate}
+In particular the integral Hodge conjecture holds in every degree on a
+product of at most seven complex elliptic curves.
+\end{theorem}
+\scaffold{proved and reviewed internally (codimension three and the
+codimension-two inputs each verified step by step in the internal referee
+pass); no external referee; consolidated proof not yet written}
+{notes/C1311/report--free-row-generation.org}
+
+% TODO: plain-language paragraph after the theorem.  Content, from
+% notes/C1311/report--fable-review.org (sections "Summary of the
+% contributions" and "Why codimension two and three"):
+%  - divisor products do NOT generate in codimension two or three; the
+%    quotient is already p^{min d_i} on four factors (Proposition
+%    prop:four-branch);
+%  - the extra classes are multilinear Kunneth projections of abelian
+%    subvarieties given by rational multiplicity planes;
+%  - Lemma lem:balancing makes the primitive generator of the rational
+%    line of such a projection algebraic on the fixed product;
+%  - in codimension two and three the abelian subvarieties sweep out the
+%    whole Hodge space projectively (Lemma lem:free-row); from eight
+%    singleton factors on they do not (Section sec:open-problems).
+
+\paragraph{Strategy.}
+% TODO: one paragraph.  The proof of Theorem thm:main is the chain
+%   Lemma lem:class-formula (class formula with covolume)
+%   Lemma lem:balancing (row balancing)
+%   Lemma lem:free-row (one free row; both codimensions)
+%   Lemma lem:separation (three probes per slot; six slots only)
+%   Proposition prop:kunneth-reduction (Kunneth blocks, Imai)
+%   Lemma lem:cm-slots (one CM isogeny class, unequal conductors)
+% No computer certificate enters this chain.  Say so once, here.
+
+\paragraph{Further results.}
+% TODO: two or three sentences pointing to Theorem thm:three-leaf (when
+% divisor products generate), Theorem thm:depth-gap (unbounded cyclic
+% quotients at one fixed prime), Lemma lem:correspondence-closure (what
+% Fourier transforms and split covers cannot produce), and Theorem
+% thm:six-axis-powers (powers of the six-axis cubics).  Section
+% sec:cm-abelian is independent of the rest and treats simple CM abelian
+% surfaces and threefolds.
+
+\paragraph{Relation to earlier work.}
+% TODO after the audit.  Facts recorded so far (read depths in
+% literature-audit.md):
+%  - divisors: Lefschetz (1,1); one-cycles on products of Jacobians and the
+%    exchange of codimension i and dimension i: \cite{BeckmannDeGaayFortman}
+%    (Theorem 1.1, Lemma 3.2(ii));
+%  - all degrees on abelian threefolds: \cite{Grabowski}; see also
+%    \cite{Totaro};
+%  - self-powers and isomorphic factors, claimed in unrefereed preprints:
+%    \cite{Liu}, \cite{RStation136} (whose Question 5.3 poses the general
+%    case and whose Propositions 5.1-5.2 treat an index-three four-curve
+%    example);
+%  - failure of the integral Hodge conjecture for one-cycles on very
+%    general principally polarized abelian varieties of dimension at least
+%    four: \cite{EngelDeGaayFortmanSchreieder};
+%  - rational closure of Lefschetz classes under homomorphisms:
+%    \cite{Milne};
+%  - what is then formally new in Theorem thm:main: codimension two and
+%    three with at least four factors, and the middle degrees on six and
+%    seven factors.
+The integral Hodge conjecture is known for divisors and, on products of
+Jacobians, for one-cycles \cite{BeckmannDeGaayFortman}; the same paper
+exchanges codimension \(i\) and dimension \(i\) on such products.  It
+holds on abelian threefolds \cite{Grabowski}; see also \cite{Totaro}.  It
+fails for one-cycles on very general principally polarized abelian
+varieties of dimension at least four
+\cite{EngelDeGaayFortmanSchreieder}.  Self-powers of one elliptic curve
+are treated in the preprints \cite{Liu,RStation136}.

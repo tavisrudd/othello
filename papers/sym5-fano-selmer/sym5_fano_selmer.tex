@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+
+% Scaffold marker: review status and source report of a statement.
+% Remove every use before submission; the claim ledger keeps the record.
+\newcommand{\scaffold}[2]{\par\smallskip\noindent
+  {\small\textsf{[Status: #1. Source: }\nolinkurl{#2}\textsf{]}}\par\smallskip}
+
+\title{Fano Surfaces of Icosahedral Cubic Threefolds Span the Seven-Adic
+  Selmer Group of \(\Sym^5\) of 176c2}
+\author{Tavis Rudd\thanks{\texttt{tavisrudd@damnsimple.com}}}
+\date{December 2026}
+\hypersetup{
+  pdftitle={Fano Surfaces of Icosahedral Cubic Threefolds Span the Seven-Adic Selmer Group of Sym5 of 176c2},
+  pdfauthor={Tavis Rudd},
+  pdfsubject={Algebraic cycles from Fano surfaces of cubic threefolds and the Bloch--Kato Selmer group of a symmetric fifth power},
+  pdfkeywords={cubic threefold, Fano surface, algebraic cycle, Abel--Jacobi
+    map, Bloch--Kato Selmer group, symmetric power, elliptic curve}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(E\) be the elliptic curve \(y^2=x^3-x^2-77x+289\) over \(\Q\), of
+conductor \(176\).  The Fano surfaces of lines on two cubic threefolds
+with icosahedral symmetry, whose intermediate Jacobians are isogenous to
+\(E^5\), give two homologically trivial cycles of codimension three on
+\(E^5\) over \(\Q\).  We prove that their classes form a basis over
+\(\Z_7\) of the integral Bloch--Kato Selmer lattice of
+\(\Sym^5T_7(E)(-2)\).  Independence is measured by intersecting the
+reductions of the cycles at two primes with graphs of Frobenius; the
+upper bound is a seven-descent that ends in a certified value of an
+\(L\)-function of a Hecke character of an octic field, and assumes no
+Riemann hypothesis.  The proof is computer-assisted.  We also show that
+the order of vanishing of \(L(\Sym^5E,s)\) at the central point is zero
+or two.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Cubic threefold; Fano surface; algebraic
+cycle; Abel--Jacobi map; Bloch--Kato Selmer group; symmetric power;
+elliptic curve.
+
+\input{sections/01-introduction}
+\input{sections/02-fano-cycles}
+\input{sections/03-independence}
+\input{sections/04-selmer-upper-bound}
+\input{sections/05-integral-basis}
+\input{sections/06-analytic-order}
+\input{sections/07-computational-checks}
+\input{sections/08-questions}
+
+\section*{AI assistance disclosure}
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{refs}
+\endgroup
+
+\end{document}

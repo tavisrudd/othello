@@ -1,0 +1,75 @@
+\section{Introduction}\label{sec:introduction}
+
+% PURPOSE.  State the curve, the two cycles and the basis theorem on the
+% first page; say in plain terms how each bound is obtained and exactly
+% where a computer enters; state the analytic result as "zero or two".
+% The equality of analytic order and Selmer rank is NOT a theorem of this
+% paper; it appears once, as a conditional remark, in Section
+% sec:analytic.
+%
+% HELD BACK from this manuscript by decision: the mirror-field descent,
+% the Fricke-seed family over Q(sqrt 94), and the Heegner-point
+% computations of the source task.  Do not cite them as results.
+%
+% No priority sentence until the audit in literature-audit.md is done.
+% The internal referee asks for positioning against the Fano-cycle and
+% symmetric-power literature before any such sentence is drafted.
+
+Let \(E\) be the elliptic curve
+\[
+ E\colon y^2=x^3-x^2-77x+289
+\]
+over \(\Q\), with Cremona label 176c2.  Write \(T_7(E)\) for its
+seven-adic Tate module and
+\[
+ T=\Sym^5T_7(E)(-2),\qquad V=T\otimes\Q_7 .
+\]
+The \emph{integral Selmer lattice} of \(T\) is the inverse image of the
+Bloch--Kato group \(H^1_f(\Q,V)\) in
+\(H^1(G_{\Q,\{2,7,11,\infty\}},T)\).
+
+\begin{theorem}[Selmer basis]\label{thm:selmer-basis}
+There are two cubic threefolds over \(\Q\), members \(z=-11\) and
+\(w=729/z\) of the icosahedral pencil of
+Section~\ref{sec:fano-cycles}, whose Fano surfaces of lines define
+homologically trivial cycles \(A\) and \(B\) of codimension three on
+\(E^5\) over \(\Q\) such that the seven-adic Abel--Jacobi classes of
+\(A\) and \(B\) form a \(\Z_7\)-basis of the integral Selmer lattice of
+\(T\).  In particular \(\dim_{\Q_7}H^1_f(\Q,V)=2\).
+\end{theorem}
+\scaffold{computer-assisted; assumes no Riemann hypothesis.  Internal
+cold referee: no mathematical error found in either bound, "probably
+correct", major revision requested; three controls still wanted (see the
+ledger).  No external referee}
+{notes/C1308/report--176c2-basis-reader.org}
+
+% TODO: plain-language paragraph.
+%  - Lower bound: reduce the cycles at 23 and 97, intersect with two
+%    graphs of Frobenius, push to the last elliptic factor; the resulting
+%    two-by-two matrix modulo seven has determinant four.
+%  - Upper bound: the residual representation sits in a representation
+%    induced from the field of a seven-torsion line; Kummer theory leaves
+%    four unit directions and two class-group components; two equations
+%    cut the units to rank two; a certified Hecke L-value shows the
+%    class-group components vanish.
+%  - Trust boundary, stated once: which steps are proved in the text and
+%    which are certificate-checked computations (Section
+%    sec:computational-checks).
+
+\begin{theorem}[Analytic order]\label{thm:analytic-order}
+The \(L\)-function \(L(\Sym^5E,s)\) is entire, its functional equation
+has sign \(+1\), and \(40.146611<L''(\Sym^5E,3)<40.146971\).  Hence its
+order of vanishing at the central point \(s=3\) is zero or two.
+\end{theorem}
+\scaffold{computer-assisted (certified numerical bound); accepted by the
+internal cold referee, who replayed the certificate byte for byte}
+{notes/C1308/2026-12-01-fable-cold-referee-report.md}
+
+% TODO: strategy paragraph and a results table (step, mathematical
+% input, exact check) following the five-row table of the basis reader.
+% TODO: related work, after the audit.  Candidates named by the referee,
+% none yet read for this paper: Buhler--Schoen--Top on Sym^3;
+% Collino--Naranjo--Pirola on the Fano cycle; Bloch--Kato results for
+% symmetric powers; \cite{Hartlieb} for the pencil; \cite{Fassina} for
+% the infinitesimal invariant at the Fermat member.
+The pencil of cubic threefolds is the one studied in \cite{Hartlieb}.

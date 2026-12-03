@@ -1,0 +1,104 @@
+\section{The Fano cycles}\label{sec:fano-cycles}
+
+% PURPOSE.  Construct, from the surface of lines on a cubic threefold of
+% the icosahedral pencil, a homologically trivial cycle on E^5 whose
+% Abel--Jacobi class lies in the symmetric fifth power; then descend the
+% two reciprocal members to cycles A, B over Q on the same E^5.  The
+% reader should finish this section knowing why the symmetric fifth
+% appears and why the coefficient prime must exceed five.
+%
+% Sources: notes/C1305/report--fifth-symmetric-power.org (projector and
+% infinitesimal invariant); notes/C1308/report--reciprocal-pair.org
+% (the two members and rational descent);
+% notes/C1308/report--rational-pair-97.org (named curve).
+% These reports were not opened when this scaffold was written; the
+% statements below are taken from the dated research summary and the
+% findings outline and must be checked against them.
+
+\subsection{From the surface of lines to a class in \texorpdfstring{\(\Sym^5\)}{Sym5}}
+
+% TODO: definitions.  The pencil of \cite{Hartlieb}; for a smooth member
+% X the intermediate Jacobian J(X) is isogenous to E_X^5; the Fano
+% surface S of lines; five incidence maps S -> E_X; the resulting map
+% f: S -> E_X^5.
+
+\begin{definition}[Fano cycle]\label{def:fano-cycle}
+% TODO: precise formula.  Outline from the research summary: take the
+% image of S in E^5 under the five incidence maps, subtract its image
+% under inversion, apply the degree-one Kunneth projector in each
+% elliptic factor, and alternate over the five factors.
+Let \(f\colon S\to E^5\) be the product of the five incidence maps.  The
+\emph{Fano cycle} of \(X\) is the image under the projector of
+Proposition~\ref{prop:sym5-projector} of \(f_*[S]-[-1]^*f_*[S]\).
+\end{definition}
+
+\begin{proposition}[The projector]\label{prop:sym5-projector}
+The degree-one projector \(\Delta_E-E\times[0]-[0]\times E\) of \(E\) is
+integral and defined over the ground field.  On the product of the five
+degree-one factors, the signed sum of the coordinate permutations of
+\(E^5\) divided by \(5!\) is a projector onto \(\Sym^5H^1(E)\); it has
+coefficients in \(\Z[1/5!]\), hence in \(\Z_7\).  The Fano cycle is
+homologically trivial, and its \(\ell\)-adic Abel--Jacobi class lies in
+\(H^1(\Q,\Sym^5V_\ell(E)(-2))\) in the covariant convention.
+\end{proposition}
+\scaffold{proved, unreviewed for this manuscript (the construction is
+from an earlier task; the cold referee checked the integrality at seven
+of the projectors and half-traces as step 1 of the basis proof)}
+{notes/C1305/report--fifth-symmetric-power.org}
+
+\begin{remark}[Why the coefficient prime exceeds five]\label{rem:why-seven}
+Degree-one cohomology is odd, so alternating the five factors selects
+the symmetric fifth power.  The projector divides by \(5!\).  Already on
+a tensor with four equal letters and one different letter the symmetric
+projector has coefficient \(1/5\), so it is not integral over \(\Z\).
+At \(p=7\) the denominator is a unit and the projection of an integral
+class is integral.  This is the first prime at which the construction
+gives classes in the lattice \(\Sym^5T_p(E)(-2)\) without further
+argument.
+\end{remark}
+\scaffold{proved; the example is from the bridge section of the targeted
+audit}
+{notes/C1311/report--fourier-priority-audit.org}
+
+\begin{remark}[Integral K\"unneth projectors over the complex numbers]
+\label{rem:paper-a}
+% One sentence and a citation, as planned.  CAUTION recorded in the
+% audit just cited: the basis theorem does NOT depend on this.  Integral
+% algebraicity of cohomological projectors on the complex intermediate
+% Jacobian neither removes the denominator 5! nor supplies descent of
+% correspondences to Q; the arithmetic argument uses the elliptic model
+% E^5 over Q and the primitivity tests of Section sec:independence.
+For the related six-axis pencil of cubic threefolds the integral
+K\"unneth projectors of the intermediate Jacobian are algebraic over
+\(\C\) \cite{EllipticIntegralHodge}; the present construction does not
+use this and works with the elliptic model \(E^5\) over \(\Q\).
+\end{remark}
+
+\subsection{The reciprocal pair on 176c2}
+
+\begin{proposition}[Two rational cycles]\label{prop:reciprocal-pair}
+For the pencil parameters \(z=-11\) and \(w=729/z\), the normalized
+half-traces of the two marked Fano cycles are defined over \(\Q\), and
+the marked elliptic isogenies carry both to cycles \(A\) and \(B\) on
+\(E^5\) for the curve \(E\) of Theorem~\ref{thm:selmer-basis}.  The
+projectors and half-traces are integral at seven.
+\end{proposition}
+\scaffold{proved, with exact checks of integrality at seven; sampled by
+the cold referee}
+{notes/C1308/report--reciprocal-pair.org}
+
+% TODO: the bad primes 2, 11 and the role of 7; good reduction of the
+% two cubics at 7, 23, 97.
+
+\begin{proposition}[Geometric independence]\label{prop:griffiths}
+The classes of \(A\) and \(B\) are independent modulo algebraic
+equivalence over \(\overline{\Q}\).
+\end{proposition}
+\scaffold{proved; the cold referee calls the Hodge-level argument
+standard and fine for a curve without complex multiplication; uses the
+torsion check at 5 and Proposition prop:independence}
+{notes/C1308/report--rational-pair-97.org}
+
+% TODO: nonvanishing of the infinitesimal invariant at the Fermat member
+% \cite{Fassina} gives a nontorsion Abel--Jacobi image on a very general
+% member; state only what the earlier task verified.

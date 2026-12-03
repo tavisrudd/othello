@@ -1,0 +1,94 @@
+\section{Powers of the six-axis cubic threefolds}\label{sec:six-axis}
+
+% PURPOSE.  Application: on the six-axis A_5-invariant pencil of cubic
+% threefolds, whose intermediate Jacobians are isogenous but not
+% isomorphic to a fifth power of an elliptic curve, the local charts of
+% the companion paper put the glued lattice into the range of the
+% apartment proposition, and Voisin's universal cycle transports the
+% conclusion from J(X)^n to X^n.
+%
+% REVIEW FLAG.  The source sections (anchors "six-axis" and
+% "cubic-powers" of notes/C1311/report--integral-hodge-matchings.org)
+% were NOT covered by the internal referee pass beyond a replay of the
+% control computation.  The Fourier audit records an excerpt-based
+% internal proof read and a check of Voisin's implication against the
+% primary source (partial read).  Treat everything in this section as
+% proved, unreviewed.  Decide with the author whether it stays here or
+% becomes a short separate note.
+
+Let \(X\) be a smooth complex member of the pencil of \(A_5\)-invariant
+cubic threefolds studied in the companion paper \emph{Integral Divisor
+Products on the Nonstandard \(A_5\)-Invariant Cubic Pencil}
+\cite{SixAxis}, and let \(J=J(X)\) be its intermediate Jacobian, a
+principally polarized abelian fivefold isogenous to \(E^5\) for an
+elliptic curve \(E\).
+
+\begin{theorem}[Powers of the intermediate Jacobian]\label{thm:six-axis-powers}
+For every smooth complex member \(X\) of the pencil and every \(n\ge1\),
+products of divisor classes generate the integral Hodge ring of
+\(J(X)^n\).  In particular every integral Hodge class on \(J(X)^n\) is
+algebraic.
+\end{theorem}
+\scaffold{proved, unreviewed; depends on the gluing packet and local
+charts of the companion paper.  The CM fibres use Lemma lem:cm-slots
+with the same charts}
+{notes/C1311/report--integral-hodge-matchings.org}
+
+% PROOF OF RECORD (structural, no certificate): local charts at two and
+% three, then Proposition prop:apartment / Lemma lem:leading-words.
+%  - Homology of J is Lambda (x) M with polarization of Smith type
+%    (1,6,6,6,6) on Lambda; the target lattice adjoins 1/p times lifts of
+%    a residue subspace.
+%  - At two, over Z_2[omega]: H^1 exponents (1,0),(1,0),(0,1),(0,1),(0,0)
+%    in a common dual basis.  At three: four slots of type (1,0) and one
+%    of type (0,0).  Elsewhere the source map is an integral isomorphism.
+%  - All configurations lie on paths in the tree, so Proposition
+%    prop:apartment applies; descent from O to Z_p.
+
+\begin{proposition}[From \(J(X)\) to \(X\)]\label{prop:cubic-transfer}
+Let \(X\) be a smooth complex cubic threefold with intermediate Jacobian
+\(J\) and theta class \(\theta\).  Assume that the minimal class
+\(\theta^4/4!\) is algebraic and that every integral Hodge class on every
+power \(J^n\) is algebraic.  Then every integral Hodge class on every
+power \(X^n\) is algebraic.
+\end{proposition}
+\scaffold{proved, unreviewed; imports Theorems 1.6 and 1.7 of the cited
+paper of Voisin, read in part}
+{notes/C1311/report--integral-hodge-matchings.org}
+
+% TODO: proof.  \cite[Theorems 1.6 and 1.7]{Voisin}: algebraicity of the
+% minimal class gives universal CH_0-triviality, hence a universal
+% codimension-two cycle Z on J x X with identity Abel--Jacobi map; Z_*
+% is an integral isomorphism H^9(J) -> H^3(X); cup product with the
+% minimal class identifies H^1(J) with H^9(J) integrally.  Even
+% cohomology of X has primitive algebraic generators 1, h, [line], [pt]
+% (use the line, not h^2 = 3[line]).  Transfer middle Kunneth tensors
+% through the inverse isomorphism.  The statement is cohomological; no
+% Chow-level projectors are claimed.
+
+\begin{corollary}[Powers of the cubic]\label{cor:six-axis-cubic-powers}
+For every smooth complex member \(X\) of the pencil and every \(n\ge1\),
+every integral Hodge class on \(X^n\) is algebraic.
+\end{corollary}
+\scaffold{proved, unreviewed; uses the minimal-class theorem of the
+companion paper}
+{notes/C1311/report--integral-hodge-matchings.org}
+
+\begin{remark}[Why this pencil is within reach]\label{rem:why-six-axis}
+The intermediate Jacobian is glued from \(E^5\) only at the primes two
+and three, and at each of them the gluing is given by one residue subspace
+of a simple shape.  In suitable local coordinates the five slots then lie on a
+path in the Bruhat--Tits tree, which is the case in which divisor
+products already generate (Theorem~\ref{thm:three-leaf}).  An isogeny
+to a product of elliptic curves does not by itself transport integral
+statements.
+\end{remark}
+
+% TODO: cite, as motivation only, Voisin's criterion relating
+% algebraicity of the minimal class and universal CH_0-triviality; the
+% review recalls (from memory) that an algebraic curve of odd theta
+% degree is how such loci are produced in the literature.  Verify before
+% writing.
+% NOT INCLUDED (unreplayable or unreviewed in the sources): the
+% split-cover indices 64 and 48, the degrees (4,3,12,4,4) on the
+% sharpness pencil, a degree-five elliptic axis on the six-axis Jacobian.
