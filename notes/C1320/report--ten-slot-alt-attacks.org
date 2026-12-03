@@ -1,0 +1,528 @@
+#+title: Ten-slot association: alternative attacks and exact stopping tests
+#+date: 2026-12-03
+
+* Decision and present boundary
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b403c072e2ee
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+The best alternatives are: (1) combine several pin families in the actual
+residual lattice, (2) replace the octet's linear kernel family by a concrete
+quadratic determinant family, and (3) turn tree enlargement and depth chambers
+into a bounded separation test on the remaining functionals. The first two
+belong in one experiment, but have different failure modes: changing pins can
+repair a deficient family, whereas a nonlinear family can supply primitive
+directions absent from all its raw coefficient products.
+
+This report proposes tests, not a solution of integral association. The
+[[file:report--six-pin-diagonal.org][six-pin theorem]] proves the baseline: rank H = 42, evaluation rank 16,
+kernel rank 26, and residual dimension at most 16 at every prime. The
+coordinator reports two further arguments in progress: odd-prime generation
+for a minimizing free pattern (2,1,1) when a singleton is its median, and a
+rank-at-least-36 bound from coprime incident primitive brackets. These are
+inputs to test, not independently accepted theorems here. The latter bound
+requires its coprimality hypothesis; this report does not assert that every
+configuration satisfies it.
+
+Write O = Z_p, F = Q_p, G = Π + A, and R = H/(G_0+pH), where
+G_0 is the presently certified supply of proper products and primitive
+association classes. H means the saturated lattice of invariant forms in the
+actual slot bases. Primitive normalization always takes place in H, before
+reduction modulo p. Rational H is already spanned by proper products, so a
+rational spanning calculation alone cannot improve G_0.
+
+| Rank | Route | Deliverable that would count as progress |
+|------+-------+------------------------------------------|
+| 1 | Several pin families | A unit maximal minor in the residual lattice, or a smaller certified annihilator |
+| 2 | Quadratic kernel family | A primitive value detecting a residual functional missed by proper products |
+| 3 | Tree reduction and chamber certification | An unbounded region proved from finitely many exact inequalities |
+| 4 | Induction in the number of slots | An integral kernel lemma with a precise local rank test |
+| 5 | A higher polar form | A verified map to association lines with controlled integral content |
+| 6 | CM specialization | An actual deformable cycle or integral projector, not special-fibre algebraicity alone |
+
+No literature priority claim is made. The constructions below were compared
+with the named local reports and Paper A; this is not a literature audit.
+
+* Several pin families must be combined before testing saturation
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b4020afa1f43
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+*Target.* For each marked input, find finitely many families F_a of rational
+association lines, allowed to use different six-pin sets, such that
+Π + sum_a span_O{primitive_H α : α in F_a} = H.
+It is enough to prove the equality modulo p. For a fixed input, an explicit
+finite set of primitive columns with rank 42 modulo p proves the equality
+by Nakayama's lemma. For a uniform theorem, the choice of columns must be
+justified for every input and prime.
+
+*Mechanism.* Choose one cost-minimizing free four-set I_0. The known
+coefficient determinants supply lifts of its rank-16 image after unramified
+extension. Put K_0 = ker(ev_0) ∩ H. Every residual class has a representative
+in K_0. For each new primitive association a, subtract a known integral
+lift of ev_0(a), obtaining k_a in K_0. Then test the columns k_a together
+with K_0 ∩ G_0. The resulting class in K_0/(K_0 ∩ G_0) is independent of
+the chosen lift. Alternatively, compute all new columns directly in H/G_0;
+this avoids choosing a splitting at all.
+
+This formulation permits a different pin set for every added family. There
+are only 210 choices of a free four-set, but infinitely many continuations.
+The continuations and their coefficient integrality must be treated by the
+existing determinant argument or by an explicit p-adic parameter test.
+A field extension does not automatically create geometric generators over
+the original field. Use the coefficient descent already proved for the
+Veronese image family; for a new family establish descent separately.
+
+Equivalently, inside the finite vector space R^*, intersect the annihilators
+of the actual primitive-value spans of all families. A zero intersection
+proves generation. Each successful new family may remove a different
+functional. Parameter dimension at most 16 forbids one family from being
+the whole projective rank-26 kernel, but does not forbid its linear span,
+or a sum of several spans, from covering the integral kernel.
+
+*First exact computation.* On a currently uncovered input, compute a basis
+of H from a minimum-valuation 42-row word minor. Compute Π from saturated
+proper-support lattices, then its Smith form. Adjoin the existing image
+classes. For every minimizing four-set first, record the rank added by its
+known kernel products and by the quadratic family below. Stop as soon as
+the residual rank is zero. If it is not, output a basis of residual
+functionals and the precise families they annihilate. Test p = 2 first,
+then 3, then one odd-prime uncovered shape; do not mistake those tests for
+a proof for all primes.
+
+*Cost.* Small linear algebra once H and proper-support bases are known:
+42 target coordinates and at most 210 pin choices. The expensive part is
+certifying the primitive-value span of a nonlinear family with unbounded
+content, not ranking a proposed list of columns.
+
+*Kill criterion.* A nonzero functional annihilating every member of a
+precisely specified collection of families kills that collection. Failure
+of a finite sample only kills that sample. Rational rank 42, separate
+saturation of each family, or coverage at different primes by matrices
+normalized in different ambient lattices is insufficient. The sum must
+be saturated at each prime in the same H. One need not use the same
+association line at every prime: local generation by rational geometric
+classes suffices for global generation, since only finitely many primes
+can divide the index of any initial full-rank integral supply.
+
+* A quadratic replacement for the octet's linear kernel family
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b40156e98953
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+*Construction.* Split the five-dimensional multiplicity space as P ⊕ P',
+with dimensions 3 and 2. Fix the four free rows in P as
+e_1, e_2, e_3, e_1+e_2+e_3. Identify six distinct pin vectors u_j in V
+with vectors in P'. Put the pin rows equal to (x_j,u_j), x_j in P, and
+let Φ(X) be their ten-row association determinant, with the elliptic
+test arguments still formal.
+
+There are eighteen scalar parameters. The determinant is homogeneous
+quadratic in them. Indeed, P ⊗ V has dimension six and P' ⊗ V has
+dimension four. Four free rows already lie in the first summand, so a
+nonzero determinant term uses exactly two pin rows from it and four from
+the second summand. On evaluating the six pin arguments at u_j, their
+P' components lie in Sym^2(V), of dimension three. The full matrix then
+has rank at most six plus three. Therefore every Φ(X) lies in K_0.
+These statements are direct determinant arguments, valid over F.
+
+For each pair of pin rows j,k and each pair of coordinate indices a,b,
+the corresponding coefficient is obtained by taking x_j=e_a, x_k=e_b
+and all other x's zero. There are 15 times 9 = 135 such coefficients.
+Each factors as a six-slot association times a four-slot association,
+and hence belongs rationally to a proper product. Its primitive
+representative is an integral proper product: the two factors have
+disjoint variables and content is multiplicative over O.
+
+Thus the prospective gain comes from Φ(X) having more content than its
+individual coefficient products. Divide the *whole value* by its content
+in H. That primitive line is an association by construction and balancing;
+it need not lie in Π. This is exactly the arithmetic effect lost by
+replacing a nonlinear family with its coefficient span.
+
+*Evidence and first exact computation.* For u_j=(1,j), j=0,...,5, the
+135 coefficient columns have rank 26 modulo 1000003. Since all columns
+are in the rational rank-26 kernel, this verifies full rational span for
+this one pin input. The inline diagnostic below reproduces the calculation;
+it is not a paper-facing integral certificate or a proof for arbitrary
+pins. No conclusion about H/Π follows from it.
+
+The consequential computation is instead this: in a marked ten-slot H
+basis, form Φ(X), then solve, for each surviving integral functional φ,
+
+  φΦ(X) ≠ 0,   v_p(Φ_i(X)) ≥ v_p(φΦ(X)) for every coordinate i.
+
+This is the exact primitive-detection criterion, specialized to eighteen
+variables of total degree two. Compare the general chart's sixteen
+variables of degree four and the eliminated chart's twelve variables of
+degree at most fifteen in the
+[[file:report--unrestricted-decet-separation.org][unrestricted separation report]]. Lower degree may be worth two additional
+variables. A rational sample may find a witness; a negative answer needs
+an exact valued-field or elimination argument.
+
+*Cost.* The initial rank test is tiny. A structured search near the zero
+locus of the 42 quadratic coordinates is moderate. Complete p-adic
+separation, especially at two, remains substantial. Exploit the fact that
+the polynomial is linear in each individual row, retaining all content
+when eliminating that row by saturated image minors.
+
+*Kill criterion.* First test whether the coefficient span has rank 26 for
+arbitrary distinct pins; a counterexample means varying the four free
+rows or the decomposition is necessary. More decisively, a residual
+functional annihilating all primitive Φ(X) for all X kills this fixed
+family, but allows a different free four-set. Neither a search at bounded
+height nor a rank-deficient raw reduction rejects the family.
+
+* A precise induction and the rank that it still has to supply
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b400f553b6e8
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+For 2m slots, m ≥ 4, let H_m have Catalan rank C_m. Assume generation on every
+proper even support, in particular on 2m-2 slots. This makes every
+primitive bracket times an element of H_{m-1} algebraic; it does not
+make every element of H_m a proper product.
+
+With m+1 pairwise distinct pins and m-1 free slots, the rational evaluation
+has rank 2^(m-1), and its kernel has rank
+
+  k_m = C_m - 2^(m-1).
+
+For a pair i,j of free slots, primitive bracket division gives a saturated
+submodule of this kernel:
+
+  B_ij = δ_ij ker(ev on the remaining 2m-2 slots),
+  rank B_ij = C_(m-1) - 2^(m-3).
+
+The remaining evaluation is onto the tensors on m-3 free slots: use the
+same determinant construction with m-1 pins, and pair the two extra pins
+by a nonzero bracket. This proves the displayed rational rank count.
+Primitivity of the bracket and Gauss's lemma give the integral kernel
+identification. Algebraicity then follows from the induction hypothesis.
+
+| m | rank H_m | evaluation rank | kernel rank | one B_ij | two independent B_ij |
+|---+----------+-----------------+-------------+----------+----------------------|
+| 4 |       14 |               8 |           6 |        3 |                    6 |
+| 5 |       42 |              16 |          26 |       10 |                   20 |
+| 6 |      132 |              32 |         100 |       34 |                   68 |
+| 7 |      429 |              64 |         365 |      116 |                  232 |
+
+Two brackets incident to the same slot have zero rational intersection:
+a polynomial divisible by both would have degree at least two in that
+slot. Their integral sum is saturated if their reductions in the actual
+slot polynomial ring are coprime. Under that condition, reduction of a
+relation and Gauss's lemma force both coefficients to vanish; the same
+multidegree obstruction applies in characteristic p. Coprimality can fail
+when the normalized brackets acquire a common linear factor at the
+incident slot. It must be checked, not inferred from rational primitivity.
+
+Even with this favorable pair, the remaining counts are
+
+  C_m - 2 C_(m-1) - 2^(m-2),
+
+namely 0, 6, 32 and 133 for m = 4,5,6,7. This explains why the
+octet argument does not become an induction merely by replacing eight
+with ten. The unexplained rank grows rapidly.
+
+*Exact induction lemma to seek.* For every marked input, choose a pin
+evaluation such that (a) certified associations surject onto its actual
+integral image, and (b) its integral kernel is generated by primitive
+bracket products and explicitly defined primitive association families.
+These two statements, plus generation on all proper supports, imply
+H_m = Π_m + A_m by subtracting an integral image lift. One may prove
+them after a finite faithfully flat extension only when the families
+descend as an O-module of known geometric classes. The rational rank
+count alone gives neither (a) nor (b).
+
+There is a consistent family to try for (b): split multiplicity space
+as (m-2)+2, fix the m-1 free rows to be a projective frame in its first
+summand, and take pin rows (x_j,u_j). Exactly m-3 pin perturbations
+contribute. The resulting family has degree m-3 in (m+1)(m-2)
+variables and lies in the pin kernel because its evaluated rank is at
+most 2m-4+3. Its sparse coefficients factor into a (2m-4)-slot
+association and a quartet. For m = 4 this is the proven linear family;
+for m = 5 it is the quadratic family above; for m = 6 it is a cubic
+family with 28 parameters and 2240 sparse coefficient columns.
+
+*First exact computation.* Determine the rational coefficient rank at
+m = 6, where the target is 100, before attempting integral content.
+Then test primitive values on the remaining rank-32 quotient after two
+coprime incident bracket submodules. Separately prove the generalized
+integral image lemma; the paper currently records only the rational
+rank identity in arbitrary degree, and the six-pin report proves the
+needed integral image statement specifically in ten slots.
+
+*Cost and kill criterion.* Rank computation is moderate; a uniform
+integral induction is a major project. A failure of full coefficient
+rank rejects this one fixed family. Full rank does not close the
+induction. A proposed all-degree argument which never supplies the
+displayed missing ranks, or averages by a factorial divisible by p,
+has not met the induction gate. The known two-vertex diagonal argument
+works when p exceeds both free multiplicities, so it is a valid
+restricted induction input, not an all-prime induction.
+
+* Tree enlargement and chambers as a finite separation engine
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b3ff02c236d8
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+*Target.* Reduce every candidate obstruction to finitely many marked
+combinatorial types and finitely many affine depth regions, with a
+certified primitive association supply spanning each region. This route
+attacks unbounded arithmetic parameters rather than parametrizing the
+whole association variety.
+
+*Mechanism.* First use the exact enlargement
+L_i -> (intersection_(j≠i) End(L_j)) L_i. The
+[[file:report--decet-envelope.org][endomorphism-order argument]] preserves both H and the geometric supply.
+Iterate while it makes a genuine change. For a fixed input, evaluations
+of the unchanged H on the original bases in all other slots give a
+rank-two lattice of functionals bounding each enlarged slot from above.
+Thus only finitely many enlargements are possible. Then minimize the four-set cost
+and use the existing repeated-vertex and median cases. Apply the
+[[file:report--depth-chambers.org][fixed-ray chamber method]] to the survivors, retaining angular residue data
+where it affects determinant units. The
+[[file:report--decet-progression.org][progression theorem]] is a successful model: finitely many small-prime
+depths plus a proved terminal regime, not an arbitrary numerical cutoff.
+
+For a fixed supply, minor valuations and normalization contents are
+piecewise affine functions of depths. On each cell it suffices to
+compare the minimum maximal-minor valuation with that of H. When the
+chosen family fails on a cell, extract its residual functional and use
+the exact unrestricted test, or the two-slot split-quadric test, to add
+a new primitive line. The latter has equation ac=b(b+1) plus an affine
+lattice condition and preserves dyadic content without division by two.
+
+*First exact computation.* Take one survivor with residual rank at most
+six when the incident-bracket hypothesis holds. Compute all exact slot
+enlargements, all minimizing four-sets, and the chamber inequalities
+for the current association supply. Choose one deficient cell, extract
+one residual functional, and test the quadratic pin family and the
+two-slot quadric on it. A witness should then be transported to its
+entire certified cell, not just recorded at one numerical depth.
+
+*Cost.* Moderate for one fixed tree and prime, potentially large for
+all rays. Fixed-ray chambers are already justified. A finite uniform
+classification of the constants as the rays vary is not established.
+
+*Kill criterion.* If arbitrarily many residue digits remain essential
+after exact enlargement, the proposed finite classification is missing
+a parameter. Pairwise distances alone need not control all signed
+minor cancellations at odd primes. A stable rank along one common
+depth shift does not control independent depths. Neither issue is
+repaired by testing a larger numerical ball.
+
+* Higher polars: what survives the eight-slot cubic analogy
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b3fee0e92b32
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+The [[file:../C1324/report--canonical-proofs.org::*Eight slots: a canonical reformulation][canonical-proofs report]] gives the octet tensor
+
+  T(w,w',w'') = det(w_i ⊗ w'_i ⊗ w''_i)_(i=1,...,8).
+
+Its three two-dimensional tensor factors give exactly eight columns.
+The symmetric trilinear extension on the invariant coordinate space is
+the cubic whose mixed second polars supply the split-quadric
+association family. Statements identifying its classical name in that
+report were explicitly unverified; no identification is needed here.
+
+*Immediate obstruction to literal transport.* Five-dimensional
+multiplicity space cannot be the tensor product of two vector spaces
+of dimensions greater than one. Ten is not a power of two, so taking
+more binary tensor factors does not produce the analogous square
+determinant. Also ten general points of P^4 are not on a rational
+normal quartic: the latter configurations have dimension 7 modulo
+PGL_5, whereas ten general ordered points have dimension 16. Thus the
+Veronese rows cannot parametrize the entire ten-slot association family.
+These obstructions reject the literal formula, not every higher form.
+
+*Precise higher-form proposal.* Search for a multilinear polar map
+Sym^(d-1)(H_F^*) -> H_F arising from a homogeneous form of degree d,
+with specified S_10 covariance, whose restriction to evaluation points
+has image in the association variety. Verify image containment by the
+determinantal association parametrization, not dimension alone. Then
+prove that primitive values detect every residual integral functional.
+A nonzero invariant or skew form by itself does none of these things.
+
+*First exact computation.* Solve the S_10 covariance equations in
+degrees three and four, using the 42-dimensional invariant module and
+transpositions as generators. These have 13244 and 148995 ambient
+monomial coefficients, respectively. If a candidate exists, compute
+the differential rank of its polar map and test its image equations
+on exact rational inputs. Only then inspect its content on the marked
+lattices. If no candidate exists in those degrees, record precisely
+that bounded exclusion; a higher degree is not excluded.
+
+*Better replacement.* The (3,2) block determinant already produces a
+quadratic map into the kernel with the right rational span in the
+tested instance. It needs no conjectural global scalar potential.
+Its primitive normal directions are a direct analogue of the octet
+jet calculation. This should precede the much larger invariant-form
+search.
+
+*Cost and kill criterion.* Representation linear algebra is substantial,
+and integral control would still be new. Absence of a candidate in the
+chosen representation or failure of image containment kills that
+candidate. A large polar image with the wrong p-adic content is also
+insufficient. A generic complex parametrization by split tensors must
+not be treated as a rational or integral parametrization without descent.
+
+* CM specialization and the variational obstruction
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b3fd8f3db908
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+*Tempting statement.* Specialize the common non-CM elliptic Hodge
+structure to one with complex multiplication, use all-degree CM
+algebraicity, then transport the resulting cycles back while keeping
+the ten rational lattices. The missing word is "transport": special
+algebraicity is not an integral relative cycle on the generic fibre.
+
+One can indeed keep the abstract rational lattices while varying the
+common complex structure. At a CM point the Hodge group drops from
+SL_2 to a torus. After splitting that torus, the ten-slot invariant
+rank grows from 42 to binomial(10,5) = 252. CM algebraicity uses the
+additional endomorphisms and the additional Hodge tensors. Even a
+particular rank-42 class staying Hodge does not force a CM cycle
+representing it to deform. A graph of a nonrational CM endomorphism
+already illustrates the obstruction: that endomorphism is not a
+generic morphism of the elliptic family.
+
+*Precise useful target.* Given a flat integral class h in the generic
+SL_2-invariant lattice, construct a cycle on a relative fibre power
+over an open base, with generic class h; or construct a specialization
+cycle and prove its relative cycle parameter space dominates the
+base with the required integral class. A different useful target is
+an explicitly algebraic integral projector from the CM cycle supply
+onto the generic lattice whose projected cycles themselves deform.
+A rational projector or an average divided by an isogeny degree does
+not meet the integral target.
+
+*First exact computation.* For a proposed CM cycle, write its
+multiplicity plane over the CM quadratic field and test whether its
+class is in the generic 42-dimensional invariant subspace. Then test
+whether the subgroup data are defined over the generic endomorphism
+ring, or exhibit an actual relative cycle construction. If the class
+passes but the subgroup fails, the remaining problem is a variational
+cycle construction, not a new local rank calculation. Do not replace
+that construction with a claim about density of CM points.
+
+*What legitimately transports.* Rational multiplicity matrices define
+association families throughout the common elliptic family. Integral
+lattice identities, exact slot enlargement, explicit restriction of
+proper products, and the determinant content/chamber calculations are
+independent of the chosen non-CM complex structure. A literal equality
+of marked local lattices transports the problem. An isometry of
+abstract trees need not retain all determinant unit data; a real tree
+degeneration must carry the integral generators as well as distances.
+Flatness of a family of modules gives a useful specialization argument
+only after the relevant integral cycle submodule has been constructed
+and proved to have the required base-change behavior.
+
+*Cost and kill criterion.* This is the highest-risk route. If every
+candidate cycle uses CM-specific subgroup data and no dominating
+relative cycle family is supplied, stop the transport argument. It may
+still inspire formulas, but it has proved nothing about the original
+non-CM integral association lattice. A failure of association itself
+would leave algebraicity by other cycle constructions open.
+
+* Mystery ledger and closeout pass
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b3fc94faa120
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+The explicit extra-value pass isolates a degree ladder hidden by the
+dimension obstruction: the octet's linear family becomes a quadratic
+decet family and a cubic twelve-slot family through the same (m-2,2)
+split. Its sparse coefficients are proper products, so its only new
+integral information lies in cancellation and normalization of whole
+values. This explains why coefficient rank tests are useful gates but
+cannot settle the conjecture.
+
+The structural closeout question is whether one should seek a universal
+parametrization or a universal *separation* statement. Separation is the
+better immediate target: one needs a primitive value outside each
+residual hyperplane, and the existing elimination test preserves exactly
+that condition. It permits different families for different functionals.
+
+Open mysteries are now explicit: whether the quadratic family detects
+the residual six directions under the coprime-bracket hypothesis;
+whether moving pin sets remove failures of one fixed family; whether
+the degree ladder has full rational kernel span at every m; and whether
+tree enlargement bounds the angular data needed for uniform separation.
+None has an integral proof in this report. No manuscript change, card
+closure, or all-degree claim is proposed.
+
+* COMMENT Reproduction of the exploratory quadratic rank test
+:PROPERTIES:
+:ID: org:01a23df3-8a24-764f-8ed4-b3fb221d2209
+:ADDED: [2026-12-03 Thu 15:08]
+:END:
+
+This self-contained diagnostic uses integer determinants reduced modulo
+1000003; it makes no assertion about integral generation. Run its Python
+source from any directory. The expected result is rank 26 on 135 columns.
+The 252 balanced words contain all possibly nonzero coordinates of these
+invariant forms in the common standard basis. For each side of a word,
+the five-by-five multiplicity determinant splits into a three-by-three
+P determinant and a two-by-two pin determinant, with the displayed sign.
+
+#+begin_src python
+import itertools
+
+prime = 1000003
+free = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1)]
+pins = [(1, j) for j in range(6)]
+words = list(itertools.combinations(range(10), 5))
+
+def det3(a, b, c):
+    return (a[0] * (b[1] * c[2] - b[2] * c[1])
+            - a[1] * (b[0] * c[2] - b[2] * c[0])
+            + a[2] * (b[0] * c[1] - b[1] * c[0]))
+
+def side(indices, perturbation):
+    first = [i for i in indices if i < 4 or i in perturbation]
+    second = [i for i in indices if i not in first]
+    if len(first) != 3:
+        return 0
+    inversions = sum(i > j for i in first for j in second)
+    rows = [free[i] if i < 4 else perturbation[i] for i in first]
+    a, b = [pins[i - 4] for i in second]
+    return (-1) ** inversions * det3(*rows) * (a[0]*b[1] - a[1]*b[0])
+
+pivots = {}
+for j, k in itertools.combinations(range(4, 10), 2):
+    for a, b in itertools.product(range(3), repeat=2):
+        perturbation = {
+            j: tuple(int(t == a) for t in range(3)),
+            k: tuple(int(t == b) for t in range(3)),
+        }
+        column = []
+        for left in words:
+            right = tuple(i for i in range(10) if i not in left)
+            sign = (-1) ** sum(i > j for i in left for j in right)
+            column.append(sign * side(left, perturbation)
+                          * side(right, perturbation) % prime)
+        for i in range(len(column)):
+            if not column[i]:
+                continue
+            if i in pivots:
+                scalar = column[i]
+                column = [(x - scalar*y) % prime
+                          for x, y in zip(column, pivots[i])]
+            else:
+                scalar = pow(column[i], -1, prime)
+                pivots[i] = [scalar*x % prime for x in column]
+                break
+assert len(pivots) == 26
+print({"columns": 135, "prime": prime, "rank": len(pivots)})
+#+end_src
