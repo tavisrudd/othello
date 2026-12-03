@@ -54,10 +54,76 @@ implies the integral Hodge conjecture in every degree on every product
 of complex elliptic curves.  It holds for \(m\le3\) by
 Corollary~\ref{cor:four-slots} and Theorem~\ref{thm:six-slots}, where
 \(\Pi\) is not needed, and in the situations listed after
-Problem~\ref{prob:eight-slots}.  The name refers to the classical
-association of point configurations: \(\alpha\) pairs \(2m\) points of
-\(\PP^{m-1}\), the rows of \(v\), with \(2m\) points of \(\PP^1\), the
-test vectors.
+Problem~\ref{prob:eight-slots}.
+
+The name refers to the classical association of point sets, also called
+the Gale transform \cite[Chapter~III]{DolgachevOrtland}.  The rows of
+two \(2m\times m\) matrices \(v\) and \(v'\) of rank \(m\) are
+associated configurations of \(2m\) points of \(\PP^{m-1}\) when
+\(v^{\mathsf T}\Lambda v'=0\) for an invertible diagonal matrix
+\(\Lambda\).  Replacing \(v'\) by \(\Lambda v'\) only scales its rows, so
+by Remark~\ref{rem:row-scaling} we may take \(\Lambda=1\): the columns of
+\(v'\) span the orthogonal complement of those of \(v\).  Associated
+configurations give the same line,
+\[
+  \alpha(v')=(-1)^mc^2\,\alpha(v)\qquad\text{for some }c\in\Q^\times.
+\]
+For an \(m\)-tuple \(x\) of vectors of \(\Q^{2m}\), Laplace expansion
+and the Cauchy--Binet formula give
+\[
+  \det(v\mid x)=\sum_I\varepsilon_I\,\Delta_I(v)\,\Delta_{I^c}(x),
+  \qquad
+  \det(v'^{\mathsf T}x)=\sum_J\Delta_J(v')\,\Delta_J(x),
+\]
+where \(I\) and \(J\) run over the \(m\)-subsets of the rows and
+\(\varepsilon_I\) is the sign of the permutation listing \(I\) and then
+\(I^c\) in increasing order.  Both are alternating multilinear forms in
+\(x\), neither is zero, and both vanish when an entry of \(x\) lies in the column
+space of \(v\).  Such forms make up a line, so they are proportional, and
+comparing the coefficients of \(\Delta_J(x)\) gives
+\(\Delta_{I^c}(v')=c\,\varepsilon_I\Delta_I(v)\) with \(c\) independent
+of \(I\).  Since \(\varepsilon_I\varepsilon_{I^c}=(-1)^{m^2}\),
+Remark~\ref{rem:balanced-words}, whose sign depends only on \(I\), gives
+the displayed identity.
+
+\begin{remark}[Six points in the plane]\label{rem:six-points}
+For \(m=3\) the line \(\Q\alpha(v)\) determines the configuration only up
+to association, and not every rational line arises.  Write \((ijk)\) for
+\(\Delta_{\{i,j,k\}}(v)\).  The products
+\[
+  t_0=(123)(456),\ t_1=(124)(356),\ t_2=(125)(346),\
+  t_3=(134)(256),\ t_4=(135)(246)
+\]
+form a basis of the \(\SL_3\)-invariants of six points of \(\PP^2\) of
+degree one in each point.  Together with
+\(t_5=(123)(145)(246)(356)-(124)(135)(236)(456)\) they generate the ring
+of invariants, subject to the single relation \(t_5^2=F_4(t_0,\dots,t_4)\),
+where
+\[
+  F_4=\bigl(t_0t_1+t_0t_4+t_1t_4-t_0^2-t_0t_2-t_0t_3-t_2t_3\bigr)^2
+      -4t_0t_1t_4\,(t_1+t_4-t_0-t_2-t_3)
+\]
+\cite[Chapter~I, Example~3]{DolgachevOrtland}.  The quotient of
+configurations is therefore a double cover of \(\PP^4\), branched along
+the quartic threefold \(F_4=0\); association is its covering involution,
+and the fixed configurations are those on a conic
+\cite[Chapter~III, Example~4]{DolgachevOrtland}.
+
+By Remark~\ref{rem:balanced-words} every coordinate of \(\alpha(v)\) is
+such an invariant, so \(\alpha(v)=\ell(t(v))\), with
+\(t(v)=(t_0(v),\dots,t_4(v))\), for a linear map
+\(\ell\colon\Q^5\to H\otimes\Q\).  The lattice \(H\) has rank \(C_3=5\),
+and the classes \(\alpha(v)\) span \(H\otimes\Q\) by
+Theorem~\ref{thm:six-slots}, so \(\ell\) is an isomorphism.  Since the
+double cover maps onto \(\PP^4\) and rational configurations are Zariski
+dense, the lines \(\Q\alpha(v)\) form a Zariski dense family, of
+dimension exactly four.  If
+\(v\) is real, then \(F_4(t(v))=t_5(v)^2\ge0\), and \(F_4\) is
+homogeneous of degree four, so a rational point \(t\) of \(\PP^4\) with
+\(F_4(t)<0\) gives a rational line \(\Q\ell(t)\) that is not of the
+form \(\Q\alpha(v)\).  An example is \(t=(-2,-2,-2,1,1)\), where
+\(F_4(t)=-16\).
+\end{remark}
 
 \begin{problem}[Elementary divisors and the tree]\label{prob:piecewise-linear}
 Fix a prime \(p\).  Are the elementary divisors of \(H\) relative to

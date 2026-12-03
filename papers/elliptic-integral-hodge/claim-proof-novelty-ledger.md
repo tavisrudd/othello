@@ -105,6 +105,36 @@ labels are.
 - **Dropped.** The scaffold's `prob:glued-sources` is replaced by
   `rem:glued-sources` and one scope sentence in the introduction.
 
+## Changes made by v1.1 (C1318, exposition only)
+
+Source record: `notes/C1318/report--ej-tt-source-check.org`; findings from
+`notes/C1318/report--ej-tt-paper-a.org` (A1, A2, A3, B8). No theorem
+statement and no novelty or scope sentence changed; N1 to N8 stand.
+
+- **O2, naming of `conj:association` (A1).** The incorrect sentence pairing
+  rows with test vectors in P^1 is replaced by the definition of association
+  (Dolgachev–Ortland, Ch. III §1) and a proof in the text that associated
+  configurations give the same line, alpha(v') = (-1)^m c^2 alpha(v)
+  (Laplace expansion plus Cauchy–Binet).
+- **New `rem:six-points` (A2).** For m = 3, alpha(v) = l(t(v)) with l a
+  rational isomorphism (proved from `rem:balanced-words` and
+  `thm:six-slots`); the quotient is the double cover t5^2 = F4 of P^4
+  (Dolgachev–Ortland, Ch. I Ex. 3 and Ch. III Ex. 4, read at full text); the
+  lines form a family of dimension exactly four, and a rational point with
+  F4 < 0, e.g. (-2,-2,-2,1,1), gives a rational line that does not arise.
+  The introduction and `rem:why-two-three` now say "exactly" for m = 2, 3;
+  m >= 4 keeps "at most" (no proof of generic finiteness).
+- **`ex:trivalent` (A3, row A9).** The sixteen word coordinates of F, G and
+  alpha(v) are printed, with the integrality condition giving H and the
+  primitive brackets giving P. The example is now proved in the text; the
+  "Trusted execution" row of the evidence table lists only the binary ranks.
+- **`lem:principal-minors` (B8, row A3).** One sentence places the potentials
+  as a max-plus subeigenvector for the maximum cycle mean, citing Butkovič's
+  book (content read in the author's January 2010 draft; published text not
+  read, so no theorem numbers). Karp and Cuninghame-Green are not cited (not
+  accessed).
+- **Skipped.** A4 (the formula for D) is v2.
+
 ## Reconciliation with the canonical table (`report--fable-followup.org#paper-a`)
 
 | Canonical row                             | Manuscript                                                                   | Discrepancy                                                                                                                                    |
@@ -304,6 +334,8 @@ in the adjacent `.sha256` manifests on 2026-12-02.
 - Novelty. Referee: "new in this setting"; kin to weight splitting in valuated
   matroid intersection (Murota, abstract read only). Not audited.
 - Open gaps. Literature check on the matrix lemma.
+- v1.1. Max-plus pointer added after the proof (Butkovič; see "Changes made
+  by v1.1"). Placement only; not a novelty statement and not an input.
 
 ### A4 `lem:free-row`
 
@@ -392,6 +424,9 @@ in the adjacent `.sha256` manifests on 2026-12-02.
 - Review. Verified at reading level (as the exact distinct-branch quotient).
 - v1 and v2 proof route. Structural.
 - Computational supplement. `notes/C1311/quartet-transfer.json`.
+- v1.1. `ex:trivalent` prints its sixteen coordinates and derives H and P in
+  the text; no longer trusted execution. Coordinates recomputed in PARI/GP
+  2.17.3 and consistent with `verification/octet/quartet-transfer.gp`.
 - Novelty. An index-three four-curve example and its algebraicity are in
   rStation 136, Propositions 5.1–5.2.
 - Open gaps. None beyond the audit.
@@ -559,6 +594,8 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   `#why-programme`; stated in the manuscript in its first form only (the
   "equivalently, modulo p" clause of the source is omitted because the
   equivalence is not proved in the reports); holds for m at most three;
-  implies all degrees.
+  implies all degrees. v1.1: the naming sentence is corrected (association
+  is a duality between configurations of 2m points of P^(m-1)); association
+  invariance of the line is proved in the text; `rem:six-points` treats m = 3.
 - O4 `prob:piecewise-linear`: same source; consistent with A9, A11, A12 and
   A18.

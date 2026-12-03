@@ -62,6 +62,8 @@ search coverage"). Those records own the verdicts; this table is a pointer.
 | Imai, Hodge groups                             | partial: proposition in §2 and p. 370 (per the quartet report)   | not cached; DOI `10.2996/kmj/1138847263`                                                                    |
 | Totaro on threefolds                           | secondary only: named by the referee from a search snippet       | not cached                                                                                                  |
 | Murota, valuated matroid intersection          | abstract/metadata only                                           | not cached; DOI `10.1137/S0895480195279994`                                                                 |
+| Dolgachev–Ortland, Astérisque 165 (v1.1)       | partial: I Ex. 3; III §1, Ex. 4; VI pp. 106–107                  | `numdam:AST_1988__165__1_0`, `626be0941d2b1fb0fa983bffd29d67228fe44d5b367073bed6f59ff7ac25fee0`             |
+| Butkovič, Max-linear Systems (v1.1)            | partial (Jan 2010 draft): §1.6.1–1.6.2                           | `bham:butkovic-max-linear-systems-draft-2010`, `eb0097f9e09ade56f9d9fea122c5917cb18c03f95b7a`…              |
 | OpenAI catalog 032 and 054 (pinned commit)     | partial: introductions and Theorem 1.1 of each                   | `catalog:openai-032-3344da59`, `catalog:openai-054-3344da59`; hashes in the Fourier audit                   |
 
 For the CM section the quick check in

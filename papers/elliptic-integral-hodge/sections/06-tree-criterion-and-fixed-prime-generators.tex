@@ -204,8 +204,19 @@ so \(H/P\) has order two.  The multiplicity matrix with rows
 Lemma~\ref{lem:class-formula} its abelian surface \(Y\), the image of
 \((x,y)\mapsto(x+y,x-y,x,y)\), has
 \(\pi[Y]=\pm(-\tfrac14F+\tfrac12G)\).  This class generates \(H/P\).
-The coordinates of \(F\), \(G\) and \(\alpha(v)\) are sixteen integers
-each and are checked by direct evaluation.
+At the sixteen words in the listed bases of \(L_1,\dots,L_4\), in
+lexicographic order with the fourth slot varying fastest, the
+coordinates are
+\begin{align*}
+  F&=(4,8,-8,0,\ 8,16,-16,0,\ -2,-4,4,0,\ 0,0,0,0),\\
+  G&=(0,0,8,32,\ 0,0,-16,0,\ -1,-4,0,0,\ 2,0,0,0),\\
+  \pm\alpha(v)&=(-4,-8,24,64,\ -8,-16,-16,0,\ 0,-4,-4,0,\ 4,0,0,0)=-F+2G,
+\end{align*}
+where the sign depends on the order of the coordinates of
+\(\Q^2\otimes V\).  A form \(aF+bG\) is integral on all sixteen words exactly when \(4a\)
+and \(2b\) are integers with \(4a\equiv2b\pmod2\), which gives \(H\).
+The primitive brackets are \([12]\), \(\frac12[34]\), \([13]\), \([24]\),
+\([14]\) and \([23]\), and \([14][23]=G-F\), which gives \(P\).
 \end{example}
 
 \subsection{Generators of unbounded order at one fixed prime}
