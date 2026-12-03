@@ -54,7 +54,7 @@ the manuscript.
 | B12 | `prop:hecke-value`, `cor:delta-zero`                                                            | Enclosure of the octic Hecke value; class-group parts vanish     | computer-assisted        | set-up checked; K3 agrees in Re and Im           | yes                    |
 | B13 | `thm:upper-bound`                                                                               | Selmer rank at most two, no Riemann hypothesis                   | computer-assisted        | credible; architecture checked                   | yes                    |
 | B14 | `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`                                     | Central order of the symmetric fifth L-function is zero or two   | computer-assisted        | local lemma by hand; certificate replayed        | yes                    |
-| B15 | `rem:conditional-order`                                                                         | Exact order two                                                  | conditional remark       | not established                                  | n/a                    |
+| B15 | `rem:conditional-order`                                                                         | Exact order two                                                  | strategy remark only     | not established                                  | n/a                    |
 | B16 | `cor:cycles-units`                                                                              | Reductions of the cycles span the unit kernel                    | proved in text (from B1) | K2: compatibility across three primes            | through B1             |
 
 ## Rows
@@ -116,7 +116,12 @@ every certificate are in `verification/README.md`.
 - Note on the companion paper. The basis claim does **not** depend on the
   integral Künneth projectors of the companion paper
   (`notes/C1311/report--fourier-priority-audit.org` `#bridge`). The manuscript
-  cites the companion in one remark (`rem:paper-a`), for context.
+  cites the companion in one remark (`rem:paper-a`), for context. Revision 3:
+  cited as the Zenodo release (concept DOI 10.5281/zenodo.24770027, v0.4.0);
+  the remark now describes the companion's actual results (integral Hodge
+  conjecture in codimension at most four for products of elliptic curves;
+  a conditional remark on powers of cubic threefolds), since v0.4.0 does not
+  state the algebraicity of integral Künneth projectors claimed before.
 - Literature. Smoothness, dimension two and geometric connectedness of the
   Fano scheme over any field: Altman–Kleiman (1.4), (1.12), (1.16)(i); over
   a discrete valuation ring: their Theorem (4.2) on the universal family,
@@ -160,6 +165,10 @@ every certificate are in `verification/README.md`.
 - Depends on computation. No.
 - Literature. Compatibility of the Abel–Jacobi class with specialization:
   Buhler–Schoen–Top, Proposition 3.1 (cited in Step 7 since the audit).
+- Revision 3 (third referee, minor). Part (2) now states the hypothesis
+  ΠY = Y, which covers the application; the proof says why only the (1,1)
+  Künneth components of the graph classes enter (Π self-transpose and
+  commuting with isogeny pullback and pushforward).
   Hochschild–Serre for continuous cohomology and the cycle class: Jannsen
   (3.4), (3.23).
 - Open gaps. None from the literature audit.
@@ -353,6 +362,16 @@ every certificate are in `verification/README.md`.
   integral form, of the LLL transform and of the enumeration input; replayed
   twice byte for byte. Class number of K attributed to
   `selmer_descent_rows` (bnfcertify) in the text, matching the README.
+- Revision 3 (third referee, major comment 2). New `lem:directed-fp` states
+  and proves the completeness invariant of the fixed-point Fincke–Pohst
+  recursion: box |y_i| ≤ L_i by Cauchy–Schwarz; |c_i − S Σ u_ij y_j| ≤
+  ½ Σ L_j ≤ δ_i; e_i ≤ S|t_i|; κ_i ≤ V S^2 d_i t_i^2; hence the pruning
+  inequality never fails on a point of the ellipsoid. `lem:packing` step 2
+  now gives the parameters as the code uses them (S = 2^16, V = 2^10,
+  δ_i = Σ_{j>i} L_j, d_i' = ⌊V d_i⌋, last nonzero coordinate positive,
+  overflow asserts), and step 3 states the test exactly (two σ^3-orbits of
+  degree-one primes above 65731). Read against `hecke_unit_separation.py`
+  and `hecke_unit_shell.c`: the code matches the lemma; no mismatch.
 - Depends on computation. Yes.
 
 ### B12 `prop:hecke-value`, `cor:delta-zero`
@@ -378,6 +397,16 @@ every certificate are in `verification/README.md`.
   `hecke_value_integral`.
 - v2 target route. No structural proof of the vanishing of the two components
   is known (`prob:class-group`).
+- Revision 3 (third referee, major comment 3). Step (iii) now defines the
+  moment table (μ_{m,j} = Σ (lcm(1..44)/k) a_k(p) (n − m)^j over bins m =
+  n with its last max(0, ⌊log2 n⌋ − 7) bits cleared, so 0 ≤ (n−m)/m <
+  1/128), proves the Taylor remainder bound (ratio ≤ 72/(22·128) for
+  j ≥ 21, first term ≤ C(71,21)/128^21, absolute mass ≤ 8 (129/128)^3
+  log ζ(3)) giving 4.745e-27, and the Rankin bound with b = 3/4 giving
+  8.13e-29, and says how the balls are formed. Read against
+  `hecke_prime_moments.cpp` and `log_values`: the code matches; the code's
+  `centre` is the left endpoint of the bin (the text no longer says
+  "centre").
 - Depends on computation. Yes.
 - Literature. Continuation, entireness and functional equation of the Hecke
   L-function: Tate, Number theoretic background, (3.5.3)–(3.5.5) (cited
@@ -499,6 +528,15 @@ every certificate are in `verification/README.md`.
 - Review. "Unproved. I found no error." Must not enter a manuscript as a
   theorem.
 - v1 and v2. A conditional remark only, appearing once.
+- Revision 3 (third referee, major comment 4). Moved to the questions section
+  as "A possible route" and shortened to a strategy: Peng Theorem A (read,
+  audit record 43) plus four named inputs (a) a nonzero class of A over F at
+  an admissible prime, not computed here; (b) Peng Hypothesis 3.2.3 for
+  ranks six and seven (Prop 3.2.4 defers the proof); (c) the reciprocity law
+  of the proof of Thm 5.1.8; (d) Lee Thm 2.0.1. The remark says the
+  implication from (a)–(d) has not been shown. Dropped: the unspecified
+  levels, the mod-29 claim, the publication-status sentence. Kept: the
+  three certified twist values of `cm_transfer`.
 - Open gaps. Specialist verification; publication status of every automorphic
   input (the remark says it was not verified); cache and hash the preprints.
 
@@ -513,8 +551,8 @@ every certificate are in `verification/README.md`.
   conditions beyond the fit. The fitted matrix absorbs any fixed invertible
   change, so K2 tests compatibility across primes and cannot detect an error
   common to all primes (universal scale, fixed half-trace or transport
-  factor); the manuscript now says this and gives 1/49 only as a heuristic
-  with its random model. The comparison map of K2 is not part of the
+  factor); the manuscript says this. The heuristic probabilities 1/49 (K2)
+  and 1/13 (K4) were removed in revision 3 (third referee, minor). The comparison map of K2 is not part of the
   manuscript.
 
 ## Novelty
@@ -523,7 +561,8 @@ Search depth for every row: `literature-audit.md` (3 December 2026): arXiv
 and zbMATH Open queries, three-graph forward citations of Buhler–Schoen–Top,
 Collino–Naranjo–Pirola and Hartlieb, web discovery queries, and the sources
 read there. MathSciNet and Google Scholar NOT COVERED, so every sentence keeps
-the search qualifier.
+the qualifier "to our knowledge" (revision 3 replaced the dated search
+qualifier with it at the third referee's request).
 
 ### N1 Fano surfaces as a source of cycles on powers of an elliptic curve
 
@@ -535,10 +574,9 @@ the search qualifier.
   function); Hartlieb (the pencil and the isogeny to E^5). None constructs
   cycles on E^5 or evaluates the Fano cycle arithmetically.
 - Verdict. Not found within the audited scope.
-- Permissible sentence (quoted in the introduction): "Within a literature
-  search recorded on 3 December 2026 that did not cover MathSciNet, we did
-  not find [...] an earlier use of Fano surfaces of cubic threefolds to
-  produce cycles on powers of an elliptic curve."
+- Permissible sentence (quoted in the introduction since revision 3): "To
+  our knowledge, [...] Fano surfaces of cubic threefolds have not previously
+  been used to produce cycles on powers of an elliptic curve."
 
 ### N2 A cycle basis of a Selmer group of rank greater than one for a symmetric power
 
@@ -555,11 +593,10 @@ the search qualifier.
 - Verdict. Not found within the audited scope. The lower-bound half is
   partially anticipated in method and in rank (two) for Sym^3 by
   Buhler–Schoen–Top.
-- Permissible sentence (quoted in the introduction): "Within a literature
-  search recorded on 3 December 2026 that did not cover MathSciNet, we did
-  not find an earlier basis of a Bloch–Kato Selmer group of rank greater
-  than one of a symmetric power of an elliptic curve given by algebraic
-  cycles [...]."
+- Permissible sentence (quoted in the introduction since revision 3): "To
+  our knowledge, no earlier basis by algebraic cycles of a Bloch–Kato Selmer
+  group of rank greater than one of a symmetric power of an elliptic curve
+  has been given [...]."
 
 ### N3 Method of the lower bound
 

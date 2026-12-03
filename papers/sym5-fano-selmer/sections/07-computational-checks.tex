@@ -3,7 +3,8 @@
 Both theorems of this paper depend on computation.  Every program,
 input and output named in this section is contained in the
 computational supplement, which accompanies this article and is
-archived with it under its DOI\supplementcite.
+archived under a persistent identifier\supplementcite; what it contains
+is listed in Section~\ref{subsec:review}.
 Its \texttt{README.md} gives, for each computation, the replay command,
 the toolchain, the run time and the statement it serves, and its
 manifest \texttt{SHA256SUMS} lists the SHA-256 hash of every file.  A
@@ -289,10 +290,7 @@ would be likely to break the prediction.  It cannot detect an error that
 is the same at every prime, such as a wrong universal scale of the
 graph functional, a wrong fixed factor in the half-traces or in the
 transport, or a change of basis of the cycles, since the fitted matrix
-absorbs any fixed invertible matrix.  As a heuristic, a random plane in
-place of the true one would pass the two conditions with probability
-\(1/49\), if the two residues at \(653\) are treated as independent and
-uniform.  The moments of the two kernel units also vanish at the split
+absorbs any fixed invertible matrix.  The moments of the two kernel units also vanish at the split
 primes \(67033\) and \(88607\), which were not used to define them.
 
 \paragraph{K3: the octic value by another program.}  K3 evaluates
@@ -352,8 +350,7 @@ alternating sum of the logarithms of the pushforwards is \(4\bmod13\),
 the factor \(2\cdot36/120\) is \(11\bmod13\), and the direct value is
 \(44\equiv5\bmod13\) relative to the point \(G=(3,21)\).  The method of
 Theorem~\ref{thm:graph-functional}, carried out at the same member,
-prime and coefficient field, predicts \(5\); a value drawn at random
-would agree with probability \(1/13\).  The same computation, applied
+prime and coefficient field, predicts \(5\).  The same computation, applied
 to pairs of fibres of edge and star maps, reproduces the intersection
 numbers of \(4I_0\) in eight of nine test pairs, including the
 \(16\) points of the pair of disjoint edge fibres of
@@ -390,12 +387,8 @@ four cores, K3 about \(40\) minutes on twenty threads, and K4 about
 an empty working directory reproduced its output byte for byte.  Every
 output that replays in minutes was replayed from the archived
 supplement and matched byte for byte; the supplement lists these
-replays.  The program for the octic value was extended to record the
-real and imaginary parts and every component of its error budget, and
-its Euler-product tail now uses Lemma~\ref{lem:prime-tail} in place of
-exact prime counts; the replay reproduced the hashes of the prime data
-and of the moment table and every field that this change does not
-affect.  The outputs for the fields, the unit rows, the ray class
+replays.  The replay of the octic value also reproduced the recorded
+hashes of the regenerated prime data and moment table.  The outputs for the fields, the unit rows, the ray class
 character, the relative regulator and the central derivative were also
 reproduced by a second reader.  The certificate of the octic value has
 not been replayed independently of its author; K3 evaluates the same
@@ -423,9 +416,10 @@ following, in this order of weight.
   (i)--(iii) are those derived there, computed with outward rounding;
   and that the moments are those of the archived prime data.
 \item \emph{The index bound.}  That the enumeration of
-  Lemma~\ref{lem:packing} is complete: the Gershgorin step, the
-  directed rounding of the Fincke--Pohst recursion in
-  \texttt{hecke\_unit\_shell.c}, the test at the four places above
+  Lemma~\ref{lem:packing} is complete: the Gershgorin step, that
+  \texttt{hecke\_unit\_separation} and \texttt{hecke\_unit\_shell.c}
+  implement the integers and inequalities of
+  Lemma~\ref{lem:directed-fp}, the test at the places above
   \(65731\), and the one-sided rounding of the volume bound.
 \item \emph{The unit rows.}  That the marking of the places of \(M\)
   above the split primes, the generator \(\sigma\) with
@@ -440,3 +434,28 @@ following, in this order of weight.
   edge value.
 \end{enumerate}
 
+\paragraph{What a computational referee receives.}  The supplement
+accompanies the article under the DOI
+\href{https://doi.org/\supplementdoi}{\texttt{\supplementdoi}}, which
+resolves to its latest archived version; every archived version also
+has its own DOI and version label, so the version reviewed can be cited
+exactly.  An archived version contains:
+\begin{enumerate}
+\item the \LaTeX\ source and the PDF of the article;
+\item the folder \texttt{verification}, with its \texttt{README.md}
+  (for each computation the replay command, toolchain, run time and the
+  statement it serves, and the program locations of the inequalities
+  of Lemma~\ref{lem:directed-fp} and of the bounds (i)--(iii) of
+  Proposition~\ref{prop:hecke-value}) and the manifest
+  \texttt{SHA256SUMS};
+\item every program of Table~\ref{tab:certificates}, namely the SageMath
+  programs, the PARI/GP scripts, the C programs
+  \texttt{hecke\_prime\_}\allowbreak\texttt{stream.c} and
+  \texttt{hecke\_unit\_}\allowbreak\texttt{shell.c}, and the C++ program
+  \texttt{hecke\_prime\_}\allowbreak\texttt{moments.cpp};
+\item every archived output, the witness files listed under
+  \emph{The archived witnesses} above, and the marked sums of K1 and K2.
+\end{enumerate}
+It does not contain the prime data and the moment table of the octic
+computation, which a replay regenerates and checks against their
+recorded SHA-256 hashes, or the working directories of K4.

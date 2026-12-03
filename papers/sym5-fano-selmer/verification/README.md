@@ -2,8 +2,9 @@
 
 Supplement to *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group
 for the Symmetric Fifth Power of an Elliptic Curve* (Tavis Rudd). It
-accompanies the article and is archived with it under the article's DOI,
-which is printed in the published article.
+accompanies the article and is archived under the DOI
+10.5281/zenodo.24802771, which resolves to the latest version; every
+archived version also has its own DOI and version label.
 
 This folder contains every program, input and compact output on which a
 computer-assisted statement of the article rests, together with the controls
@@ -104,6 +105,30 @@ Parts of some outputs serve no statement of the article:
 `hecke_value_estimate.json` also contains smoothed prime sums that assume
 Riemann hypotheses, and `selmer_descent_rows.json` contains class groups of
 the intermediate fields computed under GRH. The article uses neither.
+
+## Where the proofs meet the code
+
+Two producers carry the decisive numerical steps of the upper bound. The
+article states the inequalities they implement; this table says where.
+
+| Statement and step                                                                                                                 | Program and location                                                                                                  |
+|------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| `lem:packing` step 1: integral form G below 2^20 times the Minkowski form (rounding < 0.51, shift 25)                              | `hecke_unit_separation.py`, `lower_gram`                                                                              |
+| `lem:packing` step 2: LLL transform U, exact LDL^T of Q, box L_i                                                                   | `hecke_unit_separation.py`, `certificate` (transform) and `enumeration_data` (`diag`, `upper`, `limits`)              |
+| `lem:directed-fp`: S = 2^16, V = 2^10, s_ij = round(S u_ij), delta_i = sum of L_j for j > i, d_i' = floor(V d_i), overflow asserts | `hecke_unit_separation.py`, `enumeration_data` (`scale`, `weight`, `slopes`, `errors`, `d`)                           |
+| `lem:directed-fp`: e_i, kappa_i and the pruning inequality `eq:fp-prune`; sign symmetry                                            | `hecke_unit_shell.c`, `enumerate` (`distance`, `cost`, `remaining`; the `nonzero` flag)                               |
+| `lem:packing` step 3: test u sigma^3(u) = 1 at two degree-one primes above 65731                                                   | `hecke_unit_separation.py`, `split_evaluations`; `hecke_unit_shell.c`, `visit`                                        |
+| `lem:packing`: radius-250 comparison with `qfminim` (a check)                                                                      | `hecke_unit_separation.py`, `certificate`                                                                             |
+| `lem:packing`: volume lower bound                                                                                                  | `hecke_unit_separation.py`, `trace_body_volume`                                                                       |
+| `prop:hecke-value` (iii): Frobenius class codes of the primes                                                                      | `hecke_prime_stream.c`; audited in `hecke_value_integral.py`, `audit_stream`                                          |
+| (iii): power sums a_k(p) by Newton's identities                                                                                    | `hecke_value_integral.py`, `trace_table`                                                                              |
+| (iii): bins m, offsets n - m, exact moments with weight lcm(1..44)/k                                                               | `hecke_prime_moments.cpp` (`shift`, `centre`, `offset`); `hecke_value_integral.py`, `read_moments`                    |
+| (iii): Taylor sum, binomial recurrence, error radius E_T + E_P, exponential                                                        | `hecke_value_integral.py`, `log_values` (`first`, `tail`, `taylor`, `omitted`)                                        |
+| (iii): check against direct local factors for p <= 197                                                                             | `hecke_value_integral.py`, `check_small_product`                                                                      |
+| (i), (ii) and the quadrature                                                                                                       | `hecke_value_integral.py`, `integral` (`strip_integral`, `mesh`, `tails`); the tail (i) in `hecke_ray_character.json` |
+
+In `hecke_prime_moments.cpp` the variable `centre` is the left endpoint m of
+the bin, so the offset n - m lies in [0, m/128).
 
 ## Replay commands
 

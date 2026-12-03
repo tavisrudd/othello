@@ -1,6 +1,7 @@
 # Literature audit
 
-**Date**: 2026-12-03 (C1322 phase 4; analytic-input addendum the same day, records 34–41)
+**Date**: 2026-12-03 (C1322 phase 4; analytic-input addendum the same day, records 34–41; third-referee
+addendum the same day, records 42–44 and the updates marked "third referee")
 **Lane**: `cubic-threefolds`
 **Governing conventions**: `notes/literature-audit-conventions.md`
 **Scope**: positioning and priority for the v1 draft of "Fano Surfaces of Cubic Threefolds and a
@@ -13,8 +14,9 @@ the proofs.
 - **Read depth.** No source was read cover to cover. Every source that supports a positioning
   sentence or an imported statement was read at `partial` depth from a full-text file, at the
   sections named in § Source records; the rest are `abstract/metadata only`, `review only` or
-  `secondary only`, as marked. Full-text count: **0** read in full; **30** read at `partial` depth
-  from full text (25 in phase 4, 5 in the analytic-input addendum).
+  `secondary only`, as marked. Full-text count: **0** read in full; **32** read at `partial` depth
+  from full text (25 in phase 4, 5 in the analytic-input addendum, 2 in the third-referee addendum:
+  Bosch–Lütkebohmert–Raynaud and the Stacks project).
 - **Pre-emption.** None found for the two claims the paper could advertise: a cycle basis of a
   Bloch–Kato Selmer group of rank greater than one for a symmetric power of an elliptic curve
   (ledger N2), and Fano surfaces as a source of cycles on powers of an elliptic curve (ledger N1).
@@ -27,8 +29,10 @@ the proofs.
   (1995).
 - **Citation checks.** Two locators did not support their use and were replaced (Beauville
   "Corollary 3"; Roulleau for the class of the Fano surface, now Clemens–Griffiths 13.1). One
-  imported fact is held only at secondary depth (Collino, torsion-freeness of H_1). Two locators stay
-  UNVERIFIED because the sources could not be accessed (Bloch–Kato dimension formula; BLR §1.2). The
+  imported fact is held only at secondary depth (Collino, torsion-freeness of H_1). The BLR locator is
+  now verified (§1.2, Proposition 8). The Bloch–Kato dimension formula is cited without a locator, in
+  the form of Dainobu Proposition 5.2, because Bloch–Kato could not be accessed. The two Hartshorne
+  locators, never recorded here, were replaced by verified Stacks project tags (record 42). The
   analytic input of B14 (functional equation, entireness, boundedness in vertical strips, local
   factors at 2, 11, ∞) now has a cited chain, records 16 and 34–41; two links stay below full
   strength: Gelbart–Shahidi is held at metadata depth (boundedness for GL_6 × GL_1 is taken from
@@ -153,7 +157,11 @@ API, Crossref metadata (`api.crossref.org/works/<doi>`), or a named reference li
     `web:beauville-Pi1`, SHA-256
     `1b1d714c712fc917495fd3ceb568c53c065ccc78936a08d5b1a08f4765c6cbf4`.
 21. **Collino**, LNM 947 (1982) 209–220 (data from Beauville's reference list). `secondary only`,
-    through Beauville §3 (partial, above).
+    through Beauville §3 (partial, above). Third referee: Crossref metadata (query
+    `query.bibliographic=Collino fundamental group of the Fano surface`) confirms two chapters,
+    Part I pp. 209–218 (DOI 10.1007/BFb0093589) and Part II pp. 219–220 (DOI 10.1007/BFb0093590), in
+    *Algebraic Threefolds*, LNM; the text was not reached (publisher page). The manuscript cites the
+    result through Beauville §3, and the printed entry carries no status note.
 22. **Roulleau**, J. Number Theory 133 (2013) 2320–2323 (Crossref). `partial`, arXiv v2: abstract,
     §1, §2 paragraph stating the class of S. Key `arXiv:1203.2913`, SHA-256
     `0309810cc709acafb1efbd93730356a49e245f9438b583c71887bb7d74fa1377`. No longer cited (see
@@ -178,7 +186,13 @@ API, Crossref metadata (`api.crossref.org/works/<doi>`), or a named reference li
     reference list). Could not access (Springer chapter page returned HTML). The dimension formula is
     `secondary only`, through Dainobu Proposition 5.2, which attributes it to Nguyen Quang Do.
 29. **Bosch–Lütkebohmert–Raynaud**, *Néron Models* (Crossref, DOI 10.1007/978-3-642-51438-8).
-    Could not access. `abstract/metadata only`.
+    Third referee: `partial`, published 1990 edition, image scan of the front matter and Chapter 1
+    (`neron1.pdf`, course page of B. Cais), key `10.1007/978-3-642-51438-8`, SHA-256
+    `32baed54631829b55af3c9e883db41cbde8820fcd1e75cfaccd75584be7149b6`, fetched 2026-09-11 and present
+    in the cache although this audit first recorded it as inaccessible. Read from the page images
+    (no OCR): table of contents and §1.2, pp. 12–15 (Definition 1, Propositions 2–4, 6, 8, Criterion
+    9). Proposition 8 (p. 15): an abelian scheme over a Dedekind scheme S is a Néron model of its
+    generic fibre. Supports the use in Step 1 and Lemma `lem:smoothness`.
 30. **Dąbrowski**, *On the symmetric power of an elliptic curve* (zbMATH 936428). `review only`
     (zbMATH review): extends Coates–Schmidt to higher symmetric powers, p-adic L-functions.
     Dismissed.
@@ -254,6 +268,34 @@ was reached; numbering continues.
     the Langlands parameter at every place v) and §1 notation (rec_K, rec^T_K, WD(r_{π,ι}|G_v)^{F−ss}
     ≅ rec^T(ι^{−1}π_v) for cuspidal regular algebraic polarizable π, citing Caraiani).
 
+Third-referee addendum (records 42–44).
+
+42. **The Stacks project** (`stacks.math.columbia.edu`, web pages read 2026-12-03; not cached, HTML).
+    `partial`: Section 33.45 "Numerical intersections" (Tag 0BEL) at statement level — Lemma 33.45.1
+    (Tag 0BEM, Euler characteristic of twists is a numerical polynomial of total degree at most the
+    dimension of the support), Definition 33.45.3 (Tag 0BEP, intersection number as the coefficient of
+    n_1⋯n_d), Lemma 33.45.8 (Tag 0BEU, reduction to an effective Cartier divisor), Lemma 33.45.12
+    (Tag 0BEY, degree on a curve); Lemma 36.32.2 (Tag 0B9T: for f proper of finite presentation and F
+    of finite presentation and flat over S, s ↦ χ(X_s, F_s) is locally constant). Statements read
+    through a fetch tool's quotation of the pages, not proofs. Replaces the Hartshorne citations
+    (V, Exercise 1.1; III, Theorem 9.9), which were never consulted; the four-term formula for the
+    intersection number is the second mixed difference of a polynomial of total degree at most two
+    (auditor's elementary step, stated in the text).
+43. **Peng**, extension of record 10: Theorem A and Remarks 1.1.1–1.1.2 (§1), Proposition 3.2.4 and
+    its proof, read in the cached arXiv v1 text. Theorem A: for a modular elliptic curve over
+    F⁺ ≠ Q (when r > 1) without CM over F, L(r, Sym^{2r−1} A_F) ≠ 0 implies vanishing of the
+    Bloch–Kato Selmer group over F for all but finitely many ℓ. Proposition 3.2.4: Hypothesis 3.2.3
+    holds if N ≤ 3 or F⁺ ≠ Q; the case N ≥ 3, F⁺ ≠ Q "will be established in a sequel to [KSZ21]".
+    Used for the rewritten `rem:conditional-order`; KMSW, LTXZZ and Yang–Zhu are no longer cited there.
+44. **Rudd**, *The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic
+    Curves*, Zenodo, concept DOI 10.5281/zenodo.24770027, version v0.4.0 (author's own work; data
+    supplied by the author). `partial`: the README's main results and the closing remarks
+    `rem:cubic-bridge`, `rem:cubic-application` of the monorepo source. Cited for context only in
+    `rem:paper-a`, which now describes its main theorem and its conditional remark on cubic threefolds;
+    the earlier claim that it proves algebraicity of integral Künneth projectors of an intermediate
+    Jacobian does not match its content and was removed. BCDT (record 40): DOI
+    10.1090/S0894-0347-01-00370-8 from Crossref (title, volume 14, pages 843–939 agree).
+
 ## Citation verification
 
 Each `\cite` of the v1 draft was checked against the part of the source named above.
@@ -265,7 +307,7 @@ Each `\cite` of the v1 draft was checked against the part of the source named ab
 | H^1(S) ≅ W ⊗ U (eq. W-isotypic)                        | Prop 5.7 → proof of Prop 5.7 and Rem 5.8   | Prop 5.7 does not state it; the text's own argument proves it; Hartlieb cited for comparison only                                                                                       |
 | pencil = Hartlieb's family                             | Prop 5.7, Rem 5.8 (kept)                   | supports: M_{H1}, A_5 acting by χ5, two invariant cubics, J ~ E^5                                                                                                                       |
 | continuous cycle class; Hochschild–Serre               | none → (3.23); (3.4)                       | supports                                                                                                                                                                                |
-| Néron mapping property                                 | §1.2 (kept)                                | UNVERIFIED (source not accessible)                                                                                                                                                      |
+| Néron mapping property                                 | §1.2 → §1.2, Proposition 8                 | supports (record 29, third referee)                                                                                                                                                     |
 | class θ^3/3! of S in J                                 | Roulleau → Clemens–Griffiths Prop 13.1     | CG 13.1 is the primary statement over C; Roulleau §2 restates it in char ≠ 2 citing Beauville (LNM 947)                                                                                 |
 | H_1(S, Z) torsion-free                                 | Beauville Cor 3 → Collino via Beauville §3 | **mismatch fixed**: Beauville Cor 3 is about D/(D,G); torsion-freeness is Collino's, quoted in its proof                                                                                |
 | ∧²H^1 → H^2 has index two                              | Prop 2, Cor 3 → Prop 2 and Remark 4        | supports (Remark 4 gives 0 → ∧²H^1 → H^2 → Z/2 → 0)                                                                                                                                     |
@@ -277,7 +319,9 @@ Each `\cite` of the v1 draft was checked against the part of the source named ab
 | entire, Φ(−z) = Φ(z), bounded in strips                | Newton–Thorne → `lem:sym5-analytic` chain  | **closed with two weak links**: BCDT via NT II; Carayol (A), Cor 0.8; NT II Thm A and §1; Henniart 1.3; Cogdell L8 §3, Thm 9.1; GS metadata only; GJ↔JPSS factor identity not consulted |
 | conductor 2^12·11^5, sign +1, gamma factor             | PARI → `lem:sym5-local` with Tate          | supports: (3.2.4), (3.2.5), (3.4.4), (3.4.7), (3.4.8), (4.1.6), (4.2), (4.3), (4.4) as used                                                                                             |
 | Hecke L-function entire with functional equation (B12) | none → Tate (3.5.3)–(3.5.5)                | supports (abelian case, Hecke)                                                                                                                                                          |
-| Peng Hyp 3.2.3, Thm 5.1.8; Lee Thm 2.0.1; KMSW         | kept                                       | numbered statements exist; conditional remark only; KMSW 1.7.1 partly deferred to a sequel                                                                                              |
+| Peng Thm A, Prop 3.2.4, Hyp 3.2.3, Thm 5.1.8; Lee      | rewritten remark (third referee)           | Thm A and Prop 3.2.4 read (record 43); remark states a strategy only; KMSW, LTXZZ, Yang–Zhu dropped there                                                                               |
+| intersection number via χ; χ constant in family        | Hartshorne V Ex 1.1, III 9.9 → Stacks      | supports: Tags 0BEM, 0BEP, 0BEU, 0BEY, 0B9T (record 42); Hartshorne never consulted, removed                                                                                            |
+| companion paper (rem:paper-a)                          | repository path → Zenodo v0.4.0            | **mismatch fixed**: remark now states the companion's actual results (record 44); context only                                                                                          |
 
 ## Screened sets
 
@@ -375,8 +419,9 @@ two web queries.
 **Could not access** (licenses nothing; open gaps):
 
 - MathSciNet: NOT COVERED (institutional authentication). Google Scholar: NOT COVERED.
-- Bloch–Kato (1990), Bosch–Lütkebohmert–Raynaud, Schaefer–Stoll: publisher pages returned HTML.
-- Collino (LNM 947): not sought; secondary only.
+- Bloch–Kato (1990), Schaefer–Stoll: publisher pages returned HTML. (Bosch–Lütkebohmert–Raynaud was
+  reached through the cache in the third-referee addendum, record 29.) Collino LNM 947: Crossref
+  metadata only; text not reached.
 - Analytic-input addendum: AMS pages (Proc. Sympos. Pure Math. 33, JAMS) returned HTTP 403, so
   Tate and Goldfeld–Jacquet were read from posted copies and Gelbart–Shahidi only through Crossref
   and Cogdell. Not reachable or not sought: Harris–Taylor (book, no free copy found; held through
@@ -401,3 +446,14 @@ Verdicts N1–N3 are new (no earlier verdict existed). Surfaces:
 | `papers/papers-index.md`, `papers/papers-planning.md` | not inspected, not edited (outside the allowed paths) |
 | `notes/C1308/2026-12-01-research-summary.md`        | not inspected, not edited                               |
 | `notes/cubic-threefolds/findings.org`               | not inspected, not edited                               |
+
+Third-referee addendum. The manuscript sentence quoting N1 and N2 changed from the dated search
+qualifier to "To our knowledge, ..." (MathSciNet still NOT COVERED, so the qualifier stays).
+
+| Surface                                             | State after the third-referee revision                        |
+|-----------------------------------------------------|---------------------------------------------------------------|
+| `claim-proof-novelty-ledger.md` N1, N2              | permissible sentences updated to the new wording              |
+| manuscript introduction, Related work               | updated (quotes N1 and N2)                                    |
+| `README.md` (this paper)                            | no novelty sentence; not edited                               |
+| `papers/summary/ABSTRACTS.md` (Paper B entry)       | **stale**: quotes the old dated sentence; not an allowed path |
+| `notes/cubic-threefolds/findings.org`               | not inspected, not edited                                     |
