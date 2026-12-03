@@ -30,6 +30,39 @@ Plan Lean formalization for the Sym^5 Fano-cycle Selmer paper
 
 Define allowed paths and acceptance evidence before implementation.
 
+Lean standard (binding; same as the other cubic papers). Read completely
+before any planning, Lean edit, generator run or build:
+=lean/AGENTS.md= (via =lean/CLAUDE.md=), =papers/style-guide.md= (any Lean
+prose), =notes/formal-annotation-conventions.md= (claim map, registry,
+annotation gate), =notes/export-and-mirror-conventions.md= (companion export
+to =~/src/lean/= and mirrors). Exemplar: =papers/cubic-stabilization-m1/lean/=
+and its README.
+
+- Builds only through the guarded entry points (=lean/scripts/guarded-lean=,
+  =lean/scripts/lean-build-queue.py=); never direct =lake= or hand-composed
+  Nix/taskset; one heavy build host-wide; no build state in =/tmp=.
+- Referee-facing artifact: self-contained module headers and docstrings for
+  every scholarly-public declaration; exact objects, conventions,
+  hypotheses and conclusion; no task IDs, lanes, agents, commits, local
+  paths, status prose (TODO, pending, next) or reverse references to notes.
+- Every computationally discharged claim states its method (kernel
+  reduction, proved checker, native evaluation, imported certificate or
+  axiom), finite domain, bridging theorem and trusted base; any =sorry=,
+  axiom or native execution is disclosed in the module header and covered
+  by the axiom audit from the pinned toolchain's =#print axioms=.
+- Certificates: definitions-only base, bounded leaf modules sharded across
+  module boundaries, light aggregator; frozen checker/schema cores; tracked
+  generator and schema named; regenerate only in the owning build window.
+- External results cited with authors, title, year, stable identifier and
+  pinpoint; Hodge-theoretic or arithmetic inputs that are not formalized
+  appear as explicit hypotheses, never as silent axioms.
+- Names: stable mathematical names; strength words (complete, sharp,
+  unique, ...) only when the type proves them; no novelty or priority claims
+  in Lean.
+- Exit: import-only gate module set, exact-target =--no-build=
+  confirmation, axiom audit, and the full-closure prose review gate before
+  any claim that a module backs the paper.
+
 * TODO Plan Lean formalization for the Sym^5 Fano-cycle Selmer paper
 :PROPERTIES:
 :ID: org:01a239b1-2909-75db-947e-944688409b59
