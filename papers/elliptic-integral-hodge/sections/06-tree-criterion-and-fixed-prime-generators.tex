@@ -554,8 +554,9 @@ nonzero coordinates are \(j-i\) at \(\varnothing\), \(-p^{b_i}\) at
 has the least valuation, and there is a tie only when \(i=1\) and
 \(\val(j-1)=a\).  Normalizing the coordinate at \(\varnothing\) to one,
 \(Z^b_{\{1,j\}}\) reduces to \(e_\varnothing-u_je_{\{1\}}\), where
-\(u_j\in\F_p\) is the residue of \(p^a/(j-1)\), and every other pair
-reduces to \(e_\varnothing\).  For each partition \(\mathcal P\) of
+\(u_j\in\F_p\) is the residue of \(p^a/(j-1)\) if \(\val(j-1)=a\), and
+\(u_j=0\) if \(\val(j-1)<a\); thus the formula holds for every \(j>1\).
+A pair \(\{i,j\}\) with \(i>1\) reduces to \(e_\varnothing\).  For each partition \(\mathcal P\) of
 Step~3, \(Z^b_{\mathcal P}\) therefore reduces to \(e_{I(\mathcal P)}\)
 plus, when \(1\) lies in a pair of \(\mathcal P\), a multiple of
 \(e_{I(\mathcal P)\cup\{1\}}\), a selector word of larger size.  Ordered
@@ -582,7 +583,9 @@ equals \(p^s\) if \(a_S\) is a unit for one partition with two blocks.
 \(C=I\setminus\{1\}\).  For \(m\le j\le2m\) let \(\mathcal P_j\) consist of
 \(\{1,j\}\) and its complement, whose \(m-2\) slots of least depth form
 \(C\).  Then \(Z^b_{\mathcal P_j}\) reduces to \(e_C-u_je_I\), while
-\(Z^b_S\) reduces to \(e_I\).  If \(u_j\ne u_{j'}\), the difference
+\(Z^b_S\) reduces to \(e_I\).  A partition with \(k\) blocks has a
+selector of \(m-k\) elements, so \(I\), the selector of the single block
+\(S\), is the only selector of size \(m-1\).  If \(u_j\ne u_{j'}\), the difference
 \(Z^b_{\mathcal P_j}-Z^b_{\mathcal P_{j'}}\) reduces to a nonzero multiple
 of \(e_I\).  By the triangularity above, its coordinates in the basis
 reduce to zero except at \(S\), so \(a_S\) is a unit for

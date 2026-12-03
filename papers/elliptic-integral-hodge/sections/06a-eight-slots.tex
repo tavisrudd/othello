@@ -203,7 +203,11 @@ Let \(\cO'\) be the ring of integers of a finite unramified extension of
   \(S\) of three or four slots.  Then \(p^{-\omega}R(y)\) takes values
   in \(\cO'\) on \(\prod_iL_i\otimes\cO'\).
 \end{enumerate}
-The signs and units depend only on \(Q\), on \(S\) and on \(z\).
+The sign in~(1) depends only on \(Q\).  In~(2) the unit \(\epsilon\) is a
+sign depending only on \(S\) times the product of the units
+\(\det(y_i,z)\), \(i\in S\), if \(|S|=3\), and of the units
+\(\det(z,y_i)\), \(i\notin S\), if \(|S|=4\); it therefore depends on the
+\(y_i\) as well.
 \end{lemma}
 
 \begin{proof}
@@ -529,12 +533,13 @@ integral trilinear forms on \(\prod_{i\in I}L_i\).  Let
 Lemma~\ref{lem:veronese-values}(1) gives
 \[
   \mathrm{ev}\,\mathcal D(a,b)
-  =\epsilon\,p^{\val(\Delta_Q(y))-c(Q)}\;D(a,b)
+  =\epsilon\,p^{\val(\Delta_Q(y))-c(Q)}\;\Omega(a,b)
    \prod_{i\in I}(a_i\zeta_i-b_i\xi_i),
-  \qquad D(a,b)=p^{-c(I)}\Delta_I(y),
+  \qquad \Omega(a,b)=p^{-c(I)}\Delta_I(y),
 \]
 with \(\epsilon\) a unit.  The exponent of \(p\) is zero because the
-pins are pairwise exact.  The polynomial \(D\) has coefficients in
+pins are pairwise exact.  The scalar polynomial \(\Omega\), the
+Vandermonde factor of the free slots, has coefficients in
 \(\Z_p\) and nonzero reduction modulo \(p\).  Indeed it is the product
 over the pairs \(i<j\) in \(I\) of the polynomials
 \[
@@ -555,20 +560,21 @@ slot form a basis of \(T\).  Let \(\lambda\) be a linear form on
 \(T/pT\) that vanishes on the reductions of all coefficients.  Applying
 \(\lambda\) coefficientwise gives
 \[
-  \bar D(a,b)\cdot\lambda\Bigl(\prod_{i\in I}(a_i\zeta_i-b_i\xi_i)\Bigr)=0
+  \bar\Omega(a,b)\cdot\lambda\Bigl(\prod_{i\in I}(a_i\zeta_i-b_i\xi_i)\Bigr)=0
   \qquad\text{in }\F_p[a,b].
 \]
-Since \(\bar D\ne0\), the second factor is zero.  Its coefficients are,
+Since \(\bar\Omega\ne0\), the second factor is zero.  Its coefficients are,
 up to sign, the values of \(\lambda\) at the eight basis monomials, so
-\(\lambda=0\).  Hence the coefficients span \(T\) modulo \(p\), and so
-they span \(T\).
+\(\lambda=0\).  Hence the coefficients span \(T\) modulo \(p\).  Since
+\(T\) is a finite free \(\Z_p\)-module, Nakayama's lemma shows that the
+\(\Z_p\)-span of the coefficients is \(T\).
 
 \emph{Step 4: conclusion.}  Let \(h\in H_p\).  By Step~3 there is
 \(g\in\mathcal A_p\) with \(\mathrm{ev}(g)=\mathrm{ev}(h)\), and
 \(h-g\in\mathcal A_p\) by Lemma~\ref{lem:five-pin}(3).
 \end{proof}
 
-The free slots enter only through the polynomial \(D\), and no condition
+The free slots enter only through the polynomial \(\Omega\), and no condition
 is imposed on them.  The condition on the pins is a count of directions.
 For an optimal triple and a vertex \(v\) at which a pin lies, let
 \(k(v)\) be the number of pins at \(v\) and \(t(v)\) the number of arms
@@ -809,6 +815,37 @@ that do not contain \(x\), one in each, and two lie in the two arms of
 \(x\) that do not contain \(v\), one in each.  Then \(\Pi_2=H_2\).
 \end{lemma}
 
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(80,26)
+\put(30,13){\line(1,0){20}}
+\put(30,13){\line(-1,1){10}}
+\put(30,13){\line(-1,-1){10}}
+\put(50,13){\line(1,1){10}}
+\put(50,13){\line(1,-1){10}}
+\put(30,13){\circle*{1.6}}
+\put(50,13){\circle*{1.6}}
+\put(20,23){\circle*{1.2}}
+\put(20,3){\circle*{1.2}}
+\put(60,23){\circle*{1.2}}
+\put(60,3){\circle*{1.2}}
+\put(30,8){\makebox(0,0){\(v\)}}
+\put(50,8){\makebox(0,0){\(x\)}}
+\put(40,16){\makebox(0,0){\(D\)}}
+\put(16,23){\makebox(0,0){\(L_a\)}}
+\put(16,3){\makebox(0,0){\(L_b\)}}
+\put(64,23){\makebox(0,0){\(L_c\)}}
+\put(64,3){\makebox(0,0){\(L_d\)}}
+\end{picture}
+\caption{The double fork of Lemma~\ref{lem:double-fork}.  Two slots lie
+at each of the vertices \(v\) and \(x\), at distance \(D\ge1\); one
+slot lies in each of the two arms of \(v\) away from \(x\) and in each
+of the two arms of \(x\) away from \(v\).  The drawn segments stand for
+paths of arbitrary positive length.  The hull has four leaves.}
+\label{fig:double-fork}
+\end{figure}
+
 By Theorem~\ref{thm:three-leaf} products of divisor classes do not
 generate here, because the hull has four leaves; a product of two
 classes on four slots is needed.
@@ -912,9 +949,13 @@ value.  Let \(\iota\) be a primitive vector of its kernel.  For every
 \(\iota g'\) lies in \(\Pi_2\) and in the kernel of \(\mathrm{ev}_4\).
 The kernel of \(\mathrm{ev}_4\) on \(H_2\otimes\Q_2\) therefore has
 dimension at least two, and the image has dimension at most twelve.
-Since \(\Lambda_{12}\) is saturated of rank twelve and
-\(\Lambda_{12}\subset\mathrm{ev}_4(\Pi_2)\subset\mathrm{ev}_4(H_2)\), all
-three are equal, and the kernel of \(\mathrm{ev}_4\) on
+Since \(\Lambda_{12}\subset\mathrm{ev}_4(\Pi_2)\subset\mathrm{ev}_4(H_2)\),
+the rational span of \(\mathrm{ev}_4(H_2)\) has dimension twelve and
+equals \(\Lambda_{12}\otimes\Q_2\).  A saturated sublattice of \(T_4\)
+is the intersection of its rational span with \(T_4\), so
+\(\mathrm{ev}_4(H_2)\subset(\Lambda_{12}\otimes\Q_2)\cap T_4
+=\Lambda_{12}\).  Hence all three lattices are equal, and the kernel of
+\(\mathrm{ev}_4\) on
 \(H_2\otimes\Q_2\) is \(\iota\cdot H(L_v,L_v,L_x,L_x)\otimes\Q_2\).
 
 Let \(h\in H_2\).  Subtracting an element of \(\Pi_2\) we may assume
@@ -932,6 +973,36 @@ multiple of \(g'\) is integral.  So \(g'\in H(L_v,L_v,L_x,L_x)\) and
 For every prime \(p\) and every eight lattices in \(V_p\),
 \(\Pi_p+\mathcal A_p=H_p\).
 \end{proposition}
+
+Table~\ref{tab:small-primes} lists the branches of the proof at the
+primes two and three.  Here \(v\) is a vertex with a pin at which the
+demand is greatest, and \(s\) is the number of free slots in the arm of
+\(v\) that contains two pins.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+Demand at \(v\) & Branch & Closed by\\
+\midrule
+at most \(p+1\) & any & Lemma~\ref{lem:demand}\\
+five, \(p=2\) & hull with at most three leaves & Theorem~\ref{thm:three-leaf}\\
+five, \(p=3\) & all free slots at \(v\) & Lemma~\ref{lem:four-equal}\\
+five, \(p=3\) & a free slot not at \(v\): swap & Lemma~\ref{lem:singleton-swap}, then Lemma~\ref{lem:demand}\\
+four, \(p=2\) & a free slot in an arm with one pin: swap & Lemma~\ref{lem:singleton-swap}, then Lemma~\ref{lem:demand}\\
+four, \(p=2\) & no swap, \(s\le1\): three slots at \(v\) & Lemma~\ref{lem:triple-hub}\\
+four, \(p=2\) & no swap, \(s=2\): exchange toward a vertex \(x\) &
+  Lemma~\ref{lem:demand} if the demand at \(x\) is at most three or a
+  swap applies at \(x\); otherwise Theorem~\ref{thm:three-leaf}, or
+  Lemma~\ref{lem:double-fork} when \(k=1\) and \(h_x=2\)\\
+\bottomrule
+\end{tabular}
+\caption{The case analysis in the proof of
+Proposition~\ref{prop:octet-local} at \(p\le3\); \(k\) and \(h_x\) are
+defined in the proof.}
+\label{tab:small-primes}
+\end{table}
 
 \begin{proof}
 For \(p\ge5\) this is Corollary~\ref{cor:large-primes}.  Let
@@ -1046,7 +1117,10 @@ most three leaves, as it has when \(k\ge2\), and
 Theorem~\ref{thm:three-leaf} gives \(\Pi_2=H_2\).  In the remaining
 case \(k=1\) and \(h_x=2\): two slots are at \(v\), two at \(x\), and
 one in each of the two other arms of \(v\) and of \(x\).  This is the
-configuration of Lemma~\ref{lem:double-fork}, and \(\Pi_2=H_2\).
+double fork of Lemma~\ref{lem:double-fork}, drawn in
+Figure~\ref{fig:double-fork}: the repeated vertices \(v\) and \(x\) are
+its two hubs, and the four slots alone in their arms are its leaf
+slots.  So \(\Pi_2=H_2\).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:eight-slots}]
@@ -1068,15 +1142,21 @@ fourfold class is needed there, and for an octet with a single vertex
 \end{remark}
 
 \begin{remark}[Ten slots]\label{rem:ten-slots}
-We do not prove anything about \(2m\ge10\) slots here; the following
-heuristic explains why the method above stops at eight.  For \(2m\)
-slots one expects the forms with rows \(\nu_{m-1}(y_i)\) and \(m+1\)
-pins to behave as in Lemma~\ref{lem:veronese-values}, with an
-evaluation image of rank \(2^{m-1}\) and hence a kernel of dimension
-\(C_m-2^{m-1}\), that is \(0,1,6,26\) for \(m=2,3,4,5\).  For \(m=4\)
-the kernel is the image of one linear family of matrices, as shown
-above.  For \(m=5\) the lines \(\Q\alpha(v)\) form a family of
-dimension at most sixteen, so a kernel of dimension \(26\) could not be
-reached by one linear family in the same way.  See
+We prove no integral statement about \(2m\ge10\) slots.  The rational
+rank count extends.  For \(2m\) slots, \(m+1\) pins and rows
+\(\nu_{m-1}(y_i)\), the contraction of Step~1 of the proof of
+Theorem~\ref{thm:depth-gap} with \(r=m\) gives the identity of
+Lemma~\ref{lem:veronese-values}(1), with \(m-1\) free slots, over every
+field of characteristic zero.  The argument of
+Lemma~\ref{lem:five-pin}(1) then shows that evaluation at \(m+1\)
+pairwise non-proportional vectors maps \(H\otimes\Q\) onto the
+\((m-1)\)-linear forms, of dimension \(2^{m-1}\), with kernel of
+dimension \(C_m-2^{m-1}\), that is \(0,1,6,26\) for \(m=2,3,4,5\).  For
+\(m=4\) the kernel is the image of one linear family of matrices.  For
+\(m=5\) the lines \(\Q\alpha(v)\) form a family of dimension at most
+sixteen, so no linear space of forms \(\alpha(v)\) has dimension \(26\).
+What is unproved is integral: generation of this larger kernel by
+primitive vectors on lines \(\Q\alpha(v)\) and products on fewer slots,
+and the crowded configurations at small primes.  See
 Problem~\ref{prob:ten-slots}.
 \end{remark}

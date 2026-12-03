@@ -236,6 +236,34 @@ one linear proof; restructuring and a companion split are deferred.
   and are not in the manuscript. The five-class statement over Z[1/2]
   (review, ej item 2) is not stated.
 
+## Changes made by the second cold-referee revision (C1324, 2026-12-03)
+
+Source: `notes/C1324/cold-referee-report-2.md` (accept after minor
+revision); responses in `notes/C1324/response-to-cold-referee-2.md`. No
+theorem statement changes. Changed statements:
+
+- **A26 `lem:veronese-values`.** The closing sentence on signs and units is
+  corrected: in (2) the unit is a sign times products of `det(y_i, z)` or
+  `det(z, y_i)`, so it depends on the y_i. Part (1), used in
+  `prop:pinned-generation`, is unchanged.
+- **A19 / N9 `rem:question-five-three`.** The last sentence now reads
+  "codimension at most four, and of dimension at most four", matching
+  `prop:abelian-generation`; N9 below is updated to the same words.
+- **`rem:ten-slots`, O5 `prob:ten-slots`.** The rank count for 2m slots
+  and m + 1 pins (kernel dimension C_m - 2^(m-1), 26 for m = 5) is now
+  stated as proved, by the contraction of `thm:depth-gap` Step 1 with
+  r = m and the argument of `lem:five-pin`(1); it was labelled heuristic.
+  What stays open is integral: generation of that kernel and the crowded
+  configurations at small primes.
+- **Proof-only changes (no statement changed).** `prop:pinned-generation`
+  Step 3 adds Nakayama and renames the scalar Vandermonde factor to Omega;
+  `lem:double-fork` spells out the saturation step; `prop:exact-order` sets
+  u_j = 0 when v_p(j - 1) < a and notes that I_S is the only selector of
+  size m - 1; `prop:octet-local` gains a case table and `lem:double-fork` a
+  figure. The introduction drops the search-provenance paragraph (N10 and
+  N11 are still quoted verbatim) and adds one comparison sentence with
+  Theorem 3.1 of rStation 136.
+
 ## Reconciliation with the canonical table (`report--fable-followup.org#paper-a`)
 
 | Canonical row                             | Manuscript                                                                   | Discrepancy                                                                                                                      |
@@ -359,8 +387,10 @@ a comparison of theorem statements; no priority claim is licensed.
   Proposition [mixed local], Remark [glued sources] gives a positive answer:
   each such class is an integral combination of pushforwards, along
   isogenies onto A, of products of divisor classes. This includes every
-  integral Hodge class of codimension two or three, and of dimension two or
-  three, on every product of complex elliptic curves."
+  integral Hodge class of codimension at most four, and of dimension at
+  most four, on every product of complex elliptic curves." (Second
+  cold-referee revision: "two or three" replaced by "at most four" in both
+  places, following `prop:abelian-generation`; no other word changed.)
 - Surfaces: `sections/07-correspondence-closure.tex`
   (`rem:question-five-three`) quotes it. The introduction quotes N7 only.
 
@@ -968,8 +998,9 @@ Per row.
 
 - O1 `prob:eight-slots`: solved by A25 and removed from the manuscript.
 - O5 `prob:ten-slots`: first open block since the merge; the six-pin kernel
-  has dimension 26 and is not one linear family (`rem:ten-slots`); crowded
-  vertices at two and three are open.
+  has dimension 26 (proved in `rem:ten-slots` by the argument of
+  `lem:five-pin`(1)) and is not one linear family; its integral generation
+  and crowded vertices at two and three are open.
 - O2 since the merge: holds for m at most four (A25).
 - O2 `conj:association`: `notes/C1311/report--fable-review.org`
   `#why-programme`; stated in the manuscript in its first form only (the
