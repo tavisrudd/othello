@@ -1,0 +1,54 @@
+#+title: Six independent depth increases from three marked binary octets
+#+date: 2026-12-03
+
+* Result and range
+:PROPERTIES:
+:ID: org:01a23d0a-b45a-76ab-83ce-0d93b595dda0
+:ADDED: [2026-12-03 Thu 10:54]
+:END:
+
+Use the ordered binary rays \((0,8,13,21,26,37,38,41)\), with frames \(((1,r_i),(0,1))\). On each row below, increase any of the depths in slots \(1,2,3,4,5,8\) by any nonnegative integer independently. Proper products and primitive association classes generate the entire local fourteen-dimensional integral Hodge block for every resulting octet. The four- and six-slot results and the common lattice away from two give integral Hodge in every degree on the corresponding one-prime products.
+
+| Starting depths | Increments at a balanced point (moving slots in order) | Boundary pieces |
+|-----------------+-------------------------------------------------------+-----------------|
+| 7,9,9,5,6,9,6,10 | 4,2,1,4,2,0 | 1055 |
+| 7,9,9,6,6,9,6,10 | Included in the first row by increasing slot four | Included above |
+| 9,11,11,8,8,11,8,12 | 4,2,1,3,2,0 | 941 |
+
+The [[file:report--six-deep-theorem.org][six-ray derivative theorem]] proves eventual generation on arbitrary fixed inputs. The calculation here reaches the original depths. The quotient by proper products alone can vary.
+
+* The infinite region above the balanced point
+:PROPERTIES:
+:ID: org:01a23d0a-b45a-76ab-83ce-0d92f2f8349a
+:ADDED: [2026-12-03 Thu 10:54]
+:END:
+
+Group the integral word evaluations by the number of transverse arguments among the six moving slots. At each balanced point the old algebraic lattice supplies four independent constant evaluations modulo two. In the kernel of the constants, the sum of the six five-pin kernels and the primitive cubic Veronese association supplies nine independent first-derivative evaluations. At each individual moving slot the first-derivative evaluations of these classes have rank four. The remaining line is represented by the quadratic Veronese on the six slots times the primitive bracket on the other pair. Its constant and first-derivative evaluations vanish exactly and its second-derivative evaluation is primitive.
+
+For a common increase \(t\) of the six depths, a word of grade \(k\) acquires a factor \(2^{kt}\). Divide the columns of first and second order by \(2^t\) and \(2^{2t}\) respectively. Exact lower-order vanishing gives integral columns throughout. The first-order columns come from five-pin association lines or the Veronese line. The proper top product remains geometric after normalization because its two primitive factors vary on disjoint supports and only its six-slot factor changes. In grades zero, one and two the three diagonal blocks have total rank \(4+9+1=14\). For independent increases choose a slowest slot and first apply the common increase there. On pinning the other five slots the four constant evaluations and four first derivatives at the slowest slot form a unit minor. Further increases at the five pins preserve this minor. The [[file:report--five-pin-kernel.org][five-pin theorem]] supplies the kernel at the final depths.
+
+* The remaining boundary faces
+:PROPERTIES:
+:ID: org:01a23d0a-b45a-76ab-83ce-0d919a216d33
+:ADDED: [2026-12-03 Thu 10:54]
+:END:
+
+Split off the balanced orthant, then partition its complement by the first coordinate below its balanced threshold and the value of that coordinate. On each remaining face at most five slots are free. At a translated origin the verifier constructs the saturated word lattice from Hermite normal form. It verifies generation there by transported base classes, normalized plane lines and saturated five-pin kernels. It also checks that evaluation pinning the free slots has the same rank in characteristic two and zero. Thus its integral image is the saturated lattice in its rational span. Increasing the depths of those pins preserves the old evaluations and can only enlarge the integral image inside that same saturated target. The old classes remain geometric after transport: primitive determinant lines are balanced afresh, and factors on proper even supports are algebraic by the lower-degree results. Any difference vanishing on the pinned slots also vanishes after extending them to five distinct pins. The five-pin theorem therefore supplies the new integral kernel. When there are zero free slots the evaluation is the identity.
+
+Each translated orthant contributes a monomial times a product of \((1-X_i)\) for its fixed coordinates after multiplication of its formal series by the common denominator. The checker sums these polynomials, including the balanced orthant, and obtains exactly 1. Every coefficient of the underlying positive series counts the sets covering that depth, so this verifies exhaustive disjoint coverage.
+
+* Replay and evidence
+:PROPERTIES:
+:ID: org:01a23d0a-b45a-76ab-83ce-0d902691e425
+:ADDED: [2026-12-03 Thu 10:54]
+:END:
+
+The [[file:six-depth-separation.gp][exact computation]] reuses the [[file:octet-association.gp][octet lattice and balancing routines]]. It recomputes the balanced lattice directly from brackets and compares it with transport of the starting word lattice. Its [[file:six-depth-separation.jsonl][two certificate records]] give every face. The [[file:check-six-depth.py][coverage and native-rank checker]] verifies the formal series and replays 4010 unit-minor tests, including 645 distinct matrices, with the Ergodis binary linear kernel. The [[file:six-depth-native.json][native output]] records the dimension counts. PARI/GP constructs the lattice and selects the minors. Ergodis independently checks their ranks. The [[file:six-depth.sha256][manifest]] pins inputs and outputs.
+
+Run from the repository root with PARI/GP and Ergodis on PATH. The ERGODIS environment variable can specify a native executable.
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/six-depth-separation.gp </dev/null | cmp - notes/C1320/six-depth-separation.jsonl
+C1320_SIX_RANKS=1 gp -fq -s 1G notes/C1320/six-depth-separation.gp </dev/null | python3 notes/C1320/check-six-depth.py | cmp - notes/C1320/six-depth-native.json
+sha256sum -c notes/C1320/six-depth.sha256
+#+end_src

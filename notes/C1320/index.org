@@ -41,11 +41,13 @@ Close this card on a proof of integral association for all remaining multilinear
 :ADDED: [2026-12-02 Wed 19:47]
 :END:
 
+The [[file:report--independent-octet-depths.org][independent-depth theorem]] gives local integral generation on eight distinct fixed rays at every prime once every depth exceeds the sum of the pairwise contact valuations. Seven independently deep rays allow an arbitrary fixed eighth lattice, and the [[file:report--six-deep-theorem.org][six-ray theorem]] allows two. Together with the earlier results these reduce the entire depth family on any fixed set of eight distinct rational rays to finitely many finite-depth octets. The remaining problem is generation at those finite inputs as the marked configurations vary. The [[file:report--six-depth-separation.org][binary certificate]] covers six independent increases from the original depths of each of three marked octets.
+
 The [[file:report--five-pin-kernel.org][five-pin theorem]] gives the entire six-dimensional evaluation kernel by abelian fourfold classes, at every finite depth and prime. The [[file:report--five-pinned-associations.org][evaluation-image theorem]] then proves integral generation for five sufficiently deep fixed distinct rays and any three fixed shallow lattices. On a general octet the remaining quotient is exactly the quotient of the eight-dimensional evaluation image by the image of the known cycles.
 
 The [[file:report--seven-pin-flags.org][seven-pin reduction]] gives an alternative finite set of kernels that span the full lattice. In each kernel the association classes are parameterized by flags. The fibre ranks and first jets are explicit. The outstanding question is whether the primitive flag classes detect each residual functional at arbitrary finite depth. The [[file:report--octet-last-row.org][last-row test]] provides explicit second-order examples.
 
-The [[file:report--depth-chambers.org][pinned-word rank test]] extends three two-generator binary octets to unbounded cones with five independently variable depths. On the stated three-slot cones it preserves every proper-support lattice. For fixed rational rays the same report reduces the coverage of a fixed finite supply of geometric classes at *all* depths to finitely many affine minor comparisons. The next separation target is the six-pin evaluation kernel beyond the five-moving-slot cones.
+The [[file:report--depth-chambers.org][pinned-word rank test]] extends three two-generator binary octets to unbounded cones with five independently variable depths. On the stated three-slot cones it preserves every proper-support lattice. For fixed rational rays the same report reduces the coverage of a fixed finite supply of geometric classes at *all* depths to finitely many affine minor comparisons. The six-ray derivative calculation above bypasses the need to parameterize the full six-pin kernel.
 
 * TODO Independent octet test of the integral association conjecture
 :PROPERTIES:
