@@ -1,0 +1,188 @@
+#+title: Integral realization of the one-charge lattice at arbitrary depth
+#+date: 2026-12-03
+
+* Theorem
+:PROPERTIES:
+:ID: org:01a23d7f-90f9-700a-9843-0bfb8dd99c96
+:ADDED: [2026-12-03 Thu 13:01]
+:END:
+
+In one non-CM elliptic isogeny class, take \(n\ge1\) equal local
+rank-two test lattices and \(N=n+2\) other slots. Every rational
+invariant polynomial of degree \(n\) in the repeated variable, linear
+in each other slot, that has integral coefficients in the test lattices
+has an integral multilinear lift in the span of projected abelian
+subvariety classes and products. This holds at every prime, including
+a single occupied direction with arbitrary nested branching. It also
+holds when some of the \(N\) other slots are at the repeated vertex.
+
+For \(n=4\), let \(G\) be the span of primitive association lines and
+proper-support products. In the full labelled ten-slot lattice \(H\),
+\[
+                    2H\subseteq G .
+\]
+In particular \(H=G\) at every odd prime for any four equal local
+lattice vertices. At two the theorem settles the entire diagonal image;
+the possible remaining quotient comes from its kernel. In these
+statements equality of vertices means homothety in a common rational
+elliptic marking. The eight-slot and lower factors are algebraic by
+the [[file:report--dyadic-octet.org][codimension-four result]]. No restriction on the other six vertices
+or their distances is required. A full-support circuit can require an
+association in the proof, so the claimed target is \(G\).
+
+* A basis of normalized divided differences
+:PROPERTIES:
+:ID: org:01a23d7f-90f9-700a-9843-0bfac6ab8bc2
+:ADDED: [2026-12-03 Thu 13:01]
+:END:
+
+Use first an affine integral root frame in which each external slot has
+a rational primitive continuation \(u_i=(1,a_i)\), and lattice basis
+\(u_i,p^{d_i}(0,1)\). Choose distinct \(a_i\), possible even for equal
+vertices by choosing distinct finite continuations. Write \(x=(1,t)\),
+\(w_i=(h_i,k_i)\), \(l_i=k_i-th_i\). A sum-zero charge vector
+\(\lambda\) describes the merged invariant
+\[
+ F_\lambda=\sum_i\lambda_i h_i\prod_{j\ne i}l_j .
+\]
+The coordinate difference \(e_i-e_j\) corresponds to a bracket between
+external slots \(i,j\) and separate brackets from the remaining slots
+to the hub. Rational bracket spanning and testing with \(w_i=x\) give
+the isomorphism. By the [[file:report--paired-arm-decets.org::*Separation by residue direction][Gauss-basis calculation]] integrality is equivalent to
+\[
+  p^{d_i}\lambda_i\in O,\qquad
+  \sum_i\lambda_i a_i^r\in O\quad(0\le r<N),\qquad O=\mathbf Z_p .
+\]
+Here a diagonal charge on a subset extends by zero. The associated form
+is multiplied by the separate hub brackets for the outside slots.
+
+For a current support \(S\) of size \(b\ge2\) set
+\[
+ \beta_i^S=\left(\prod_{j\in S\setminus i}(a_i-a_j)\right)^{-1},\quad
+ c_{ij}=v_p(a_i-a_j),\quad D_i=\sum_{j\ne i,\ j\in S}c_{ij},\quad
+ M=\max(0,\max_{i\in S}(D_i-d_i)).
+\]
+Extend \(\beta^S\) by zero. It has sum zero and integral moments:
+Lagrange interpolation on \(S\) gives zero through degree \(b-2\) and
+one in degree \(b-1\); division by the monic root polynomial gives
+integral higher moments. Hence \(p^M\beta^S\) is integral. It has
+primitive charge in the diagonal lattice, as the following elimination
+also proves.
+
+For any integral charge supported on \(S\), pairing with the polynomial
+\(\prod_{j\ne i,\ j\in S}(t-a_j)\) gives
+\(\lambda_i/\beta_i^S\in O\). If \(M>0\), choose \(i\) attaining the
+maximum deficit. The depth bound gives
+\(v_p(\lambda_i/\beta_i^S)\ge D_i-d_i=M\).
+For \(M=0\) any pivot works. Subtract the resulting integral multiple
+of \(p^M\beta^S\) and delete the pivot. Repeat; sum zero kills the final
+singleton. The \(N-1\) successive normalized charges form a triangular
+basis, by independence at their deleted coordinates. In particular a
+decet has five basis directions even when all six external vertices
+are in the same branch.
+
+* Realization of each basis direction on the fixed product
+:PROPERTIES:
+:ID: org:01a23d7f-90f9-700a-9843-0bf971c93d17
+:ADDED: [2026-12-03 Thu 13:01]
+:END:
+
+For \(b=2\) the charge is the primitive external divisor up to a unit:
+its denominator has valuation \(\min(c_{12},d_1,d_2)\).
+For \(b\ge3\) put \(h=\min_{i\ne j\in S}c_{ij}\).
+
+If \(M\ge h\), choose a pair \(i,j\) of contact \(h\). Subsets with one
+of these labels removed have new deficit at most \(\max(0,M-h)\).
+The exact identity
+\[
+ \beta^{S\setminus i}-\beta^{S\setminus j}=(a_j-a_i)\beta^S
+\]
+therefore expresses the normalized charge as an integral combination
+of two normalized smaller charges. Attach the bracket for the omitted
+slot to a separate hub argument. This reduces the geometric problem
+by one slot on each side.
+
+If \(M<h\), use multiplicity space of dimension \(b-1\). Give the
+\(b\) external rows the vectors \(\nu_{b-2}(a_i)=(1,a_i,\ldots,a_i^{b-2})\)
+and the \(b-2\) hub rows the standard coordinate vectors omitting the
+constant coordinate. Tensor each multiplicity row with its own elliptic
+argument, take the square determinant, and multiply by \(p^M/\Delta_S\),
+where \(\Delta_S=\prod_{i<j}(a_j-a_i)\) in the chosen order. On the
+diagonal, write \(w_i=h_i x+l_i(0,1)\). Eliminate the \(b-2\) hub
+rows. In the remaining determinant, the only column of the \(x\) part
+has entries \(h_i\); the other \(b-1\) columns have rows
+\(l_i\nu_{b-2}(a_i)\). Its cofactor expansion gives \(F_{p^M\beta^S}\)
+up to a common sign.
+
+Integrality must hold before identifying the hub variables. Fix any
+integral hub basis word and use external arguments \(u_i\), except on
+\(T\subseteq S\), where the argument is \(p^{d_i}(0,1)\). After removing
+these \(p\)-powers, the determinant is an integer polynomial alternating
+separately in the marks in \(T\) and in \(S\setminus T\): all rows of
+each kind are given by the same polynomial row map. Both Vandermondes
+divide it over the integers. The remaining denominator has valuation
+at most the sum of cross contacts less the transverse depth sum:
+\[
+ \sum_{i\in T,j\notin T}c_{ij}-\sum_{i\in T}d_i
+ =\sum_{i\in T}(D_i-d_i)-2\sum_{i<j\in T}c_{ij}
+ \le |T|M-|T|(|T|-1)h .
+\]
+For nonempty \(T\) this is at most \(M\); for empty \(T\) the cross
+sum is zero. The scaled determinant is therefore integral on every
+word. Its primitive rational line on the original product is geometric
+by [[file:../C1311/report--grassmannian-normalization.org::#balancing][fixed-product balancing]]. Consequently the integral scaled form is in
+the local geometric lattice. No division of a cycle class is assumed.
+The two alternatives exhaust all deficits and prove the lift.
+
+* Ground-field charts and the labelled kernel
+:PROPERTIES:
+:ID: org:01a23d7f-90f9-700a-9843-0bf8d4023811
+:ADDED: [2026-12-03 Thu 13:01]
+:END:
+
+If a single rational affine integral frame does not accommodate all
+external marks, separate their charges by direction using the
+[[file:report--paired-arm-decets.org::*Separation by residue direction][unit-resultant argument]]. One may first choose rational continuations
+for all slots (including any root slots), using the resulting reduction
+directions for the partition. The Gauss tests and the resultant argument
+also work for a root slot with \(d_i=0\). The temporary unramified chart
+proves integrality of each group sum. The charges and sums themselves
+are over the original field, since the charges are defined by the
+base-field bracket matchings. Transfer these integral sums by rational
+cross-group bracket matchings. Each group now has sum zero and is
+integral on its own slots. Each group admits a base-field affine chart;
+perform the preceding determinant construction there, and attach
+ordinary brackets on all other slots. This supplies actual rational
+multiplicity rows over the original marking. Only test scalars were
+extended.
+
+For a labelled decet, subtract the lift of its full hub diagonal. The
+[[file:report--paired-arm-decets.org::*The kernel for four equal slots][equivariant doubling map]] puts twice the difference in proper products.
+This proves the factor two. For general \(n\), the corresponding
+\(n!\) assertion relative to integral proper factors follows by summing
+permutation differences, as in the same report. When higher-degree
+proper factors have unknown algebraicity, this last relative statement
+does not settle their algebraicity.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23d7f-90f8-739b-a37c-53965465edcc
+:ADDED: [2026-12-03 Thu 13:01]
+:END:
+
+- Settled: all five single-branch charge directions lift, at every
+  depth and prime. The pivot uses the largest excess of interpolation
+  denominator over slot depth. The least pair contact decides whether
+  to delete a slot or construct one abelian subvariety.
+- Settled: the normalization which works on the diagonal also works
+  on every labelled word in the determinant case. Two Vandermonde
+  factors remove the contacts internal to the transverse and aligned
+  sets.
+- Open: integral recovery of the four labelled slots at two. The
+  remaining obstruction is in the diagonal kernel. Also open is
+  exact generation with fewer than four equal vertices.
+
+A separate proof check verified the pivot, deletion identity, word
+valuation estimate, and base-field chart argument. The proof is
+symbolic and uses the previously established balancing and octet
+results.
