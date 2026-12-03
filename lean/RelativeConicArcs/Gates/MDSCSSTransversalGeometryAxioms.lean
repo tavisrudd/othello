@@ -9,7 +9,7 @@ manuscript cites: the six-arc/MDS/CSS/AME dictionary, the stabilizer
 dictionary and the character realization behind the Pauli phase correction,
 the diagonal multiplier line and nullity test, the exact fixed-party carrier
 dichotomies with their generalized Reed--Solomon and order-16464 instances,
-the coset and syndrome geometry, the admitted-pencil quotient and its
+the systematic block orbit and principal minor identities, the coset and syndrome geometry, the admitted-pencil quotient and its
 projective, local-Clifford, and local-unitary classifications, the
 Frobenius-sector divisors of the twisted pencil, the marginal-moment
 separator, the fixed-party logical phase, the four-copy separator at
@@ -59,6 +59,14 @@ open RelativeConicArcs.AMELU
 #print axioms diagonalDuality_multiplier_ratio_eq
 #print axioms GenericDiagonalDuality.diagonalMultiplierBilinForm_eq_zero
 #print axioms genericDiagonalDualityOfMultiplier
+
+-- Systematic block orbits and principal minors.
+#print axioms systematicCrossRatios_map
+#print axioms systematicCrossRatios_eq_iff
+#print axioms systematicCrossRatios_map_eq_iff
+#print axioms principalMinor_eq_map_of_entrywise_diagonal_similarity
+#print axioms principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity
+#print axioms principalMinor_offDiagonal_neg_transpose
 
 -- Exact fixed-party transversal carrier and its instances.
 #print axioms genericCSSLabel_lowerDualityShear

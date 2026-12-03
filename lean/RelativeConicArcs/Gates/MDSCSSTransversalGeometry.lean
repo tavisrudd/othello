@@ -2,6 +2,7 @@ import RelativeConicArcs.Gates.AMELUDefinitions
 import RelativeConicArcs.Gates.AMELUDictionary
 import RelativeConicArcs.Gates.AMELUStabilizerDictionary
 import RelativeConicArcs.AMELU.DiagonalIsoduality
+import RelativeConicArcs.AMELU.SystematicFrobeniusOrbit
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
 import RelativeConicArcs.Gates.AMELUPencilClassification
@@ -56,6 +57,11 @@ The closure carries, unconditionally:
   has full support, the multiplier space has dimension at most one, isoduality
   holds exactly when that dimension is one, and the witness is unique up to a
   unit scalar;
+* the fixed-chart classification of nonzero-entry systematic blocks up to
+  invertible row and column scaling and a field automorphism, together with
+  the corresponding principal-minor covariance under diagonal similarity
+  and transpose-diagonal similarity and the invariance under negative
+  transpose and exchange of the two off-diagonal blocks;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on
