@@ -1,0 +1,224 @@
+#+title: Twice every codimension-four integral Hodge class on an elliptic product is algebraic
+#+date: 2026-12-03
+
+* Statement
+:PROPERTIES:
+:ID: org:01a23d51-7d7e-70ca-8c9a-405071838bb6
+:ADDED: [2026-12-03 Thu 12:11]
+:END:
+
+Let \(A\) be any product of complex elliptic curves. The cokernel of
+\(\mathrm{CH}^4(A)\to\mathrm{Hdg}^{8}(A,\mathbf Z)\) is killed by two.
+Thus the integral Hodge conjecture holds in codimension four with
+\(\mathbf Z[1/2]\)-coefficients. The same exponent bound holds in all
+codimensions on products of at most nine curves. At two the octet is
+integrally generated whenever its eight lattice vertices are distinct,
+including vertices in the interior of their hull. A possible nonzero
+cokernel requires a repeated vertex of the more specific form described below.
+There is no example here of a nonzero cycle-class cokernel.
+
+Work locally in the eight-singleton block of one non-CM isogeny class.
+Write \(H\) for its integral multilinear invariant forms and \(G\) for the
+lattice spanned by products on proper supports and the primitive rational
+association lines. These are algebraic on the fixed product by
+[[file:../C1311/report--grassmannian-normalization.org::#balancing][row balancing and integral Künneth projection]]. The
+[[file:report--five-pin-kernel.org][five-pin kernel theorem]] puts the kernel of evaluation at five
+distinct rational lines in \(G\), at any prime and depth. The preceding
+[[file:report--octet-contact-partition.org][contact-partition theorem]] gives \(G=H\) at \(p\ge5\). Its Künneth,
+CM and isogeny-class reductions apply here as well. In a block with at
+most nine slots the number of singletons in a Hodge class is even, so
+the largest block involves eight. It suffices to prove the two
+small-prime assertions locally. Multiplication by two then kills the
+global quotient by finite generation and localization.
+
+* Coefficients of a determinant replace free-slot interpolation
+:PROPERTIES:
+:ID: org:01a23d51-7d7e-70ca-8c9a-404f208ee671
+:ADDED: [2026-12-03 Thu 12:11]
+:END:
+
+Root the tree at a rationally marked reference lattice. Write \(d_i\)
+for the distance of a slot from the root, \(c_{ij}\) for the length of
+two slots' common initial path, and \(c(S)=\sum_{i<j\in S}c_{ij}\).
+Put \(W(S)=\sum_{i\in S}d_i+c(S)+c(S^c)\). Choose a minimizing triple
+\(I\), with complement \(Q\). For triples this minimizes the negative of
+the total within-colour pairwise distance, independently of the root.
+The balanced-count inequality in the [[file:report--octet-contact-partition.org::*Partition the tree before choosing rational rays][partition proof]] gives \(W(S)\ge
+W(I)\) also for every four-set \(S\).
+
+In the five slots \(Q\) choose distinct rational primitive continuations
+\(y_j\) of their paths. For \(\Delta_J=\prod_{i<j\in J}[y_i,y_j]\), put
+\[
+ e=v_p(\Delta_Q)-c(Q).
+\]
+Then \(p^eH\subseteq G\). The free slots need no residue-field direction count.
+
+To prove this, choose rational slot bases \(x_i,p^{d_i}z_i\), with
+\(x_i,z_i\) a basis at the root. In each of the three free multiplicity
+rows put \(y_i=a_ix_i+b_ip^{d_i}z_i\) with two independent variables.
+With \(\nu_3(s,t)=(s^3,s^2t,st^2,t^3)\) consider the polynomial in these
+six variables with multilinear-form coefficients
+\[
+ {\cal D}(a,b)(w)=p^{-W(I)}
+      \det\big(\nu_3(y_i)\otimes w_i\big)_{1\le i\le8}.
+\]
+Every coefficient belongs to \(H\). Here the distinction between integral
+coefficients and integral values over the small residue field matters.
+Test on fixed integral basis words for \(w\). If a coefficient had
+negative valuation, clear the minimum valuation in that word polynomial.
+Its nonzero reduction remains nonzero on some point of the open set
+where the three \(y_i\) are primitive at the root. Take this point over a
+sufficiently large finite residue extension, lift it unramifiedly, and
+choose a common transverse \(z\) avoiding all eight residue lines. Now
+\(y_i,p^{d_i}z\) is a basis of the extended lattice in each slot.
+In these bases the unnormalized determinant vanishes except for words
+with transverse set \(S\) of size three or four. In size three the
+five aligned rows lie in the quartic Veronese five-space, and quotienting
+by it gives the quadratic Veronese on the other three. In size four,
+expand in the common transverse four-space and its quotient. The two
+Vandermondes in both cases give valuation at least
+\(\sum_{i\in S}d_i+c(S)+c(S^c)\), since each primitive continuation has
+the required truncated contacts. This is at least \(W(I)\). Hence the
+original fixed word is integral at the chosen lift, a contradiction.
+
+More is true of each coefficient. A pair of variables occurs in only one
+determinant row. Taking any specified monomial in each pair replaces
+each of the three rows by its individual rational coefficient row.
+Consequently the coefficient of \({\cal D}\) is one scaled association
+determinant. If nonzero, the local primitive generator of its line is
+geometric by balancing. Since the coefficient is already integral,
+it lies in \(G\). No division by the degree of a polarization occurs.
+
+Evaluate at the five original rational \(y_j\). The value is, up to sign,
+\[
+ p^{-W(I)}\Delta_Q\Delta_I\prod_{i\in I}[y_i,w_i].
+\]
+Over a sufficiently large finite unramified extension choose two
+continuations per free slot, splitting at its vertex, with exact
+truncated contacts between distinct free slots for all choices. Root
+directions at each depth suffice after extension. The two bracket
+functionals at slot \(i\), divided by \(p^{d_i}\), are an integral dual
+basis: their determinant on a slot basis has valuation \(2d_i\) before
+division. The eight choices therefore give \(p^e\) times a tensor-product
+basis, up to units. Each value lies in the scalar-extended span of the
+rational coefficient forms already constructed. Faithful flatness gives
+\(p^e\) times the entire trilinear word lattice in the original
+evaluation image of \(G\). Subtract a lift of the evaluation of \(p^e h\)
+for each \(h\in H\) and apply the five-pin kernel theorem. This proves
+the claim. Only ranks and integrality were tested after scalar extension.
+
+* Optimal exchanges and the prime three
+:PROPERTIES:
+:ID: org:01a23d51-7d7e-70ca-8c9a-404ec11d2f7d
+:ADDED: [2026-12-03 Thu 12:11]
+:END:
+
+At a pinned vertex \(v\), let \(k\) count resident pins and \(t\) the
+number of components of the punctured tree containing other pins. If
+\(k+t\le p+1\) at every pinned vertex, extend the \(k\) pins in distinct
+directions avoiding the \(t\) arms, choose distinct rational tails, and
+obtain \(e=0\). Formally root at one of the pinned vertices. At another
+pin the direction back towards the root is already one of the used
+directions. Unmarked vertices cause no constraint.
+
+When \(k+t=5\), every pin away from \(v\) is alone in its arm.
+Root at \(v\). Swap a free occurrence \(f\ne v\) with a pin at \(v\).
+On each edge of \([v,f]\), let \(r,b\) count free and pinned occurrences
+on the far side before the swap. The change of within-colour distance
+is \(2(r-b)\) per unit edge: the edge contribution changes from
+\(r(3-r)+b(5-b)\) to \((r-1)(4-r)+(b+1)(4-b)\).
+All other edges are unchanged. Optimality precludes a positive total.
+Thus \(f\) must lie on the path to the unique pin in its arm, with
+\(r=b=1\) all along \([v,f]\); a free mark in an empty arm is impossible.
+The same argument applies to any singleton arm even when another arm
+contains multiple pins.
+
+At three a violating pinned vertex has \(k+t=5\). If some free slot is
+away from \(v\), perform the equal-cost swap just described. The demand
+at \(v\) falls to at most four. In the receiving arm the new pin is
+interior on the same path or doubles its endpoint, giving demand at
+most three. The other endpoints are single. The new optimum has \(e=0\).
+If all free occurrences are at \(v\), the full configuration has at most
+five local types, only \(v\) repeated. The [[file:../C1311/report--five-type-restitution.org::*Why the number of tensor slots stays bounded][odd-prime five-type reduction]]
+then generates by proper supports. That argument is local in homothety
+classes: rescale equal vertices to the same lattice, use its integral
+fusion maps, and realize the primitive lower-support classes on the
+fixed product. This covers all ternary configurations.
+
+* Dyadic bound and residual configuration
+:PROPERTIES:
+:ID: org:01a23d51-7d7e-70ca-8c9a-404d981e8de2
+:ADDED: [2026-12-03 Thu 12:11]
+:END:
+
+At two choose any optimal triple. If a pinned vertex has \(k+t=5\),
+the exchange argument confines every free mark to \(v\) or to one of
+at most three paths from \(v\) to the outer pins. The full hull has at
+most three leaves, including the point and segment cases. The
+[[file:../../papers/elliptic-integral-hodge/sections/06-tree-criterion-and-fixed-prime-generators.tex][three-leaf criterion]] gives \(G=H\).
+
+Suppose instead that a pinned vertex has \(k+t=4\). Exactly one arm
+has two pins and the other arms have one each. Those two pins can
+always continue with exact mutual truncated contact: separate them at
+their common endpoint for a repeat, take the unused child for an
+ancestor, or follow their already divergent paths. With \(v\) as root,
+the following choices realize total excess exactly one.
+
+| Resident pins \(k\) | Arms \(t\) | Continuations at \(v\) |
+|---------------------+------------+-----------------------|
+| 3 | 1 | Use both empty directions. Split the two sharing a direction at the next vertex. |
+| 2 | 2 | Use the empty direction twice and split at the next vertex. |
+| 1 | 3 | Share a singleton arm for one edge and then separate from its pin. |
+
+The last choice works even when the outer pin sits at the adjacent
+vertex, where its continuation and that of the resident pin can use
+different children. All other contacts can remain exact. Thus \(2H
+\subseteq G\) at every dyadic configuration.
+
+There is also exact integral generation when some free mark lies in a
+singleton arm. Swap it with a resident pin by the equality argument.
+The demand at \(v\) falls to at most three. In the receiving arm there
+are two comparable pins; in the original two-pin arm there are only
+two pins, and any pinned vertex there has demand at most three.
+Every other arm is a single pin. Hence the new quintet has \(e=0\).
+
+Finally an arm containing \(b\) pins cannot contain more than \(b\)
+free slots. If it did, follow a child with positive free-minus-pinned
+surplus until reaching a free mark. At a vertex without a free mark
+such a child exists by addition. Swapping that mark with a pin at \(v\)
+gains strictly on every edge of its path, contrary to optimality.
+In particular the two-pin arm can hold at most two of the three free
+occurrences. If no singleton-arm exchange resolves the octet, every
+free occurrence is therefore at \(v\) or in the two-pin arm, and at least
+one repeats \(v\). This rules out *all* octets with eight distinct vertices
+as sources of a dyadic defect. These restrictions are necessary conditions
+for failure; they give no lower bound on the residual quotient.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23d51-7d7e-70ca-8c9a-404c78c46ea5
+:ADDED: [2026-12-03 Thu 12:11]
+:END:
+
+- Settled: at three, why crowding disappears. An optimal exchange or the
+  existing five-type theorem resolves every crowded quintet.
+- Settled: at two, why depth cannot amplify a defect of association.
+  The five pinned rays can be chosen with at most one extra edge of
+  contact, independently of all arm lengths.
+- Open: whether the remaining repeated-vertex configurations have even
+  one missing mod-two direction. For any such quintet the five-pin
+  kernel and \(2H\subseteq G\) identify the remaining test with the
+  image of \(H\) modulo the image of \(G\) in the trilinear evaluation
+  space modulo two (the image of \(G\) contains twice that *ambient*
+  space). One may use several quintets or vary a resident multiplicity
+  row while holding its test pin fixed. Neither operation yet proves
+  generation there.
+- Scope: ten or more singleton slots have a different pin kernel.
+  The eight-slot exponent bound alone gives no all-degree result on
+  unrestricted numbers of factors.
+
+A separate Astra proof check examined the coefficient argument, unramified
+descent, ternary exchange, dyadic demand cases and surplus-path bound.
+The claims use the previously recorded fixed-product balancing, five-pin
+kernel, five-type and three-leaf results. This report makes no priority
+claim.
