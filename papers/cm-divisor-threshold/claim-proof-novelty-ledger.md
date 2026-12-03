@@ -22,6 +22,21 @@ The [cold referee report](../../notes/C1319/cold-referee-report.md) verifies the
 
 The source comparison and access limits are in [the literature audit](../../notes/C1319/literature-audit.md). The published portfolio quotes N1. The abstract and README describe results without priority claims.
 
+### v0.3.0 candidates
+
+This ledger records the claim scope before manuscript changes. The priority
+addendum and independent checks below gate the revised text. These entries
+make no claim of priority.
+
+| ID | Candidate | Priority boundary and check |
+|---|---|---|
+| R1 | All-degree threshold on one maximal-order RM or nondegenerate CM abelian variety | The exterior-power algebra is standard. The application identifies the integral Hodge multiplier ring, gives divided-power generation, and computes the support of the ordinary-product index, including the top-degree norm. Independently check the integral lattice, the degree range, and the residual-character computation. |
+| R2 | Transfer description of the divisor-product quotient | The Tate group and norm character are standard constructions. The application identifies the cokernel via base change to the image on the exterior power. Independently check the base change and stabilizer evaluation. |
+| R3 | Odd-prime residue types of sextic CM divisor products | The local algebra types use standard ramification theory. The finite ranks apply to the stated residue models. Separate the prime support and the number of factors from any inference about their exponent. |
+| R4 | Exact polarized-norm content certificate | The coefficient identity follows from multinomial expansion. Exact integer matrix norms compute the existing examples. The high-ramification closed formula remains unasserted. |
+| R5 | Integral Hodge on the cube of the seventh-cyclotomic Jacobian | The Hodge group and integral Fourier correspondence are imported. The additional rank-288 block is computer-assisted and requires a second check over seven. |
+| N2 | Kahn and Engel–de Gaay Fortman–Schreieder | Kahn gives divided powers in étale Chow and asks an integral cycle-class question. Engel–de Gaay Fortman–Schreieder study integral algebraicity of minimal classes and integral Fourier implications. The fourfold question is a specified instance. Verify exact scope and citations in the priority addendum. |
+
 ## Transferred proof-development record
 
 The following is the historical handoff. Its review status and proposed work refer to the scaffold before the standalone draft. The current statements are recorded above.

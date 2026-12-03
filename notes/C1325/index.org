@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1325
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Codex result 2026-12-03 (ca782c88e, notes/C1313): integral Hodge holds in every degree on J^3, J=Jac(y^2=x^7-1), computer-assisted (rank-288 block, divisor products full rank mod 7 by two independent constructions; integral Fourier transport for the rest). Natural v2 of papers/cm-divisor-threshold (DOI 10.5281/zenodo.24785809), which treats J and J^2.
 :CREATED_BY: opus-5.5-medium
@@ -10,7 +10,12 @@
 :ID: org:01a23cee-5413-75c1-bad9-7dff7cdf4f65
 :ADDED: [2026-12-03 Thu 10:23]
 :END:
-#+title: C1325 — CM threshold paper v2: integral Hodge in every degree on the cube of the Jacobian of y^2=x^7-1
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-03 Thu 15:29]
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+#+title: C1325 — Prove integral Hodge on the seventh-cyclotomic Jacobian cube and prepare v0.3.0
 #+date: 2026-12-03
 #+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
 
@@ -20,7 +25,7 @@
 :ADDED: [2026-12-03 Thu 10:23]
 :END:
 
-CM threshold paper v2: integral Hodge in every degree on the cube of the Jacobian of y^2=x^7-1
+The CM threshold paper is published as v0.2.0 (concept DOI 10.5281/zenodo.24785809). The author approved the cube result and independently checked canonical proofs and certificates for v0.3.0.
 
 * Scope and gate
 :PROPERTIES:
@@ -28,29 +33,21 @@ CM threshold paper v2: integral Hodge in every degree on the cube of the Jacobia
 :ADDED: [2026-12-03 Thu 10:23]
 :END:
 
-Allowed paths: =notes/C1325/=; =papers/cm-divisor-threshold/= once the
-author has published v1 (DOI 10.5281/zenodo.24785809, done). Read only:
-=notes/C1313/=.
+Allowed edits are the owning card and the CM threshold paper, including
+the local standalone mirror through the exporter. Sources to consult include
+=notes/C1313/= and the C1327 positioning report. The author retains publication.
 
-Acceptance: an independent check of the J^3 computation (second route or
-independent replay of the rank-288 block); a priority audit addendum per
-=notes/literature-audit-conventions.md=; ledger row before any manuscript
-text; v2 manuscript with the J^3 theorem labelled computer-assisted;
-=make check=; fresh =gpt-6-astra= cold read of the changed sections; mirror
-synced locally; author asked about push and DOI version.
+Require an independent rank-288 check and the per-claim priority audit and
+ledger before novelty wording. Include only checked canonical proofs and
+certificates. Require =make check= and a zero-finding export audit before a
+fresh, PDF-only GPT-6 Astra journal-style referee report. Resolve the review
+before syncing and checking the local mirror. Public naming is v0.3.0.
 
-* TODO CM threshold paper v2: integral Hodge in every degree on the cube of the Jacobian of y^2=x^7-1
+* TODO Integral Hodge on the Jacobian cube and release verification
 :PROPERTIES:
 :ID: org:01a23cee-5413-75c1-bad9-7dfce22ed622
 :ADDED: [2026-12-03 Thu 10:23]
 :END:
-
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
 
 Canonical-proof review (=report--canonical-proofs.org=, =9b96306bc=, exploratory;
 citations from memory, need an audit):
@@ -65,8 +62,9 @@ citations from memory, need an audit):
   certificates replace the floating permanents; a closed form fits 139
   models, unproved.
 - J certificate: the truncated model had full rank at every prime tried.
-v2 scope to decide with the author: J^3 plus these, each with an independent
-check before manuscript text.
+Approved scope: the cube plus each canonical candidate that passes its
+independent check. Omit the unproved content formula and unrelated-prime
+Jacobian experiments.
 
 Citations from =notes/C1327/report--kahn-engel-schreieder.org= (=098794bfa=):
 cite Kahn (arXiv 2602.11135, Proposition 1.1 and Corollary 1.12) in the
@@ -76,5 +74,3 @@ after the y^2 = x^7 - 1 corollary. Engel-Schreieder optional; cite
 Engel-de Gaay Fortman-Schreieder (not yet cited). Draft bib entries and
 ledger row N2 are in the report. Neither paper pre-empts any result.
 
-Release naming: the CM paper is at v0.2.0 on Zenodo; this "v2" revision
-ships as release v0.3.0 (author, 2026-12-03). Say v0.3.0 in public text.
