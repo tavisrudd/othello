@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1323
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   ej/tt pass on Paper A (notes/C1318/report--ej-tt-paper-a.org, section C1, commit b3bbeeca8): H/Pi cyclic of order p^(shortest pendant arm of the tree hull) matches the octet families, the corollary configurations (8/8) and 349/350 random six-slot trials; a p=3 six-slot configuration with an interior slot breaks the naive form. Would make cor:unbounded-order exact and explain the N-2 intercept of prop:eightfold-families. Owner: Codex eight-slot work (C1320 lane).
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a23c4a-0433-748d-95c0-990202e4bccf
+:ADDED: [2026-12-03 Thu 07:23]
+:END:
+#+title: C1323 — Prove the pendant-arm law for the one-prime quotient H/Pi and find its interior-slot correction
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23c4a-0433-748d-95c0-99010fafb59e
+:ADDED: [2026-12-03 Thu 07:23]
+:END:
+
+Prove the pendant-arm law for the one-prime quotient H/Pi and find its interior-slot correction
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23c4a-0433-748d-95c0-990015878184
+:ADDED: [2026-12-03 Thu 07:23]
+:END:
+
+Allowed paths: =notes/C1323/=. Read only: =papers/elliptic-integral-hodge/=,
+=notes/C1311/=, =notes/C1318/report--ej-tt-paper-a.org=, =notes/C1320/=.
+Manuscript changes go through a later Paper A v2 card.
+
+Acceptance: a dated report with (1) a proof of the law in the depth-gap
+regime of =thm:depth-gap=, giving the exact order in =cor:unbounded-order=;
+(2) a tree functional that covers interior and co-located slots, tested
+against the p=3 counterexample of the ej/tt report and fresh random trials
+at p=2,3,5 with stated search domains; (3) the octet intercept N-2 of
+=prop:eightfold-families= derived from it. Computations follow
+=notes/research-reproducibility-conventions.md=.
+
+* TODO Prove the pendant-arm law for the one-prime quotient H/Pi and find its interior-slot correction
+:PROPERTIES:
+:ID: org:01a23c4a-0433-748d-95c0-98ff073970e2
+:ADDED: [2026-12-03 Thu 07:23]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
