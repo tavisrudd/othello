@@ -439,6 +439,13 @@ the missing classes and provide covers with glued sources. For stable
 rationality, [[file:../C1311/report--fable-research.org::#conic][none of the fifteen marked involutions]] on a smooth six-axis
 fibre gives the component-cover identification used on the sharpness pencil.
 
+A [[file:../C1311/report--even-elliptic-axes.org][genus-five Jacobian]] gives a third control. It has exactly five
+elliptic axes, all of theta degree two. The Abel–Jacobi curve supplies
+the primitive one-cycle missing from their span. More generally, for
+an indecomposable principally polarized variety with pairwise
+nonisogenous elliptic axes of common prime theta degree \(p\), the
+entire quotient by elliptic curves is cyclic of order \(p\).
+
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:
 :CUSTOM_ID: basis

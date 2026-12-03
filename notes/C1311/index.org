@@ -184,7 +184,13 @@ preprints; it rules out the proposed split-product construction.
 The [[file:report--quartic-cm-surfaces.org::#theorem][simple CM surface theorem]] gives divisor generation through codimension
 three on all powers after inverting two, integrally for odd real discriminant. Fable’s [[file:report--fable-research.org::#results][two one-cycle controls]] now give split-cover indices 64 on
 the non-CM six-axis chart and 48 on the squarefree sharpness fibres.
-An odd-degree axis and Fano divisors give explicit integral representatives.
+The [[file:report--sharpness-axis-check.org][rank-ten lattice replay]] recovers the five sharpness degrees.
+On the six-axis pencil the relative Gram theorem gives an embedded
+degree-five axis on every smooth complex fibre, hence a short Fano
+representative of the minimal class. The [[file:report--even-elliptic-axes.org][Humbert–Edge example]]
+answers Fable's separate existence question. All elliptic curves have
+degree two while the genus-five curve supplies the missing class.
+The corresponding construction on a cubic with only even axes remains open.
 For the three marked octets, [[file:report--fable-research.org::#octets][pushforward from split products]] preserves
 divisor products even for mixed isogenies. The known fourfolds supply
 glued sources. The next eight-slot question is whether these connected
