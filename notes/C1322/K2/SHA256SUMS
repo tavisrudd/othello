@@ -1,0 +1,58 @@
+# 12568 bytes  k2_descent_rows.py
+883cd3e566c1006450c4d3ba6e4938c66385e52cd8cba5d559f0bc05f314ca92  k2_descent_rows.py
+# 2672 bytes  k2_marked_sums.py
+b72893cea3848c58c21b2967495f16e20ca1f5ecd7d6112118d22f8382650303  k2_marked_sums.py
+# 5890 bytes  k2_graph_rows.py
+b5710c9a2bc6f728a9ce377d01f574d3a8e83884dc78a54980041025e4499c57  k2_graph_rows.py
+# 3892 bytes  k2_compare.py
+c59c26c3727766f0e4d4e69160a87b03367f26c718d52f18768cf4d5253194d2  k2_compare.py
+# 11779 bytes  k2_descent_rows.json
+fed1b778e5fd5c9aaa6bd751dd558863991932edde4da59e07f2550c5a0ece7b  k2_descent_rows.json
+# 2924 bytes  k2_graph_rows.json
+41ed735257e46f80c12220e46dda1c951c6d7ac4b1525cb3b99d6101b58c6642  k2_graph_rows.json
+# 1064 bytes  k2_compare.json
+fa9f8b5c7c821e7e1d9c04a3e62457bbb89ae6cc46ce8ea622b4fb792ff4d482  k2_compare.json
+# 1027 bytes  data/23-w--3.json
+c3471c331430b597bb85b8e7306e43874c50dde144bed63072d07a493aaea535  data/23-w--3.json
+# 1026 bytes  data/23-w-3.json
+c5a88ae7b213f8fffb6fee908be34e0940a7ccc68989d854af97b5b325e70712  data/23-w-3.json
+# 1016 bytes  data/23-z--9.json
+c745da14103844ccb718aa9a22cc81383e892a740c6270c196a8a8cabd1e0bb2  data/23-z--9.json
+# 1015 bytes  data/23-z-9.json
+361ea5ff8385f463ccd6105baf6d390ed6bb28ef2f06c7eb99ef8642b168e420  data/23-z-9.json
+# 1046 bytes  data/97-w--39.json
+18a0216a5b7b8af7f87de6ef35042969bcb5c371d5b2819948dd1f8764cef7c2  data/97-w--39.json
+# 1045 bytes  data/97-w-39.json
+61479e44845cc833831b7dbec249795b37571b0aa1e06522ab682bafbe7e1537  data/97-w-39.json
+# 1034 bytes  data/97-z--38.json
+efbf5f10d1f580ddb30f3f4915ea1fcb134a4324631e4d904c2152143938ae2d  data/97-z--38.json
+# 1033 bytes  data/97-z-38.json
+56aeca55695cffd3f59e4c71dd2a396ba8c661a4e74bb11172e9b8ab1481d8ce  data/97-z-38.json
+# 12074 bytes  ../../C1308/selmer_descent_rows.py
+ab43014d7126c970da7a545450c49c4a457096c3e9c511b9a8e793bee9250821  ../../C1308/selmer_descent_rows.py
+# 5627 bytes  ../../C1308/selmer_descent_fields.py
+559828f33c06ba03311c72684ac9fbdc8861f51a91828460a3d6f6fba932ffe4  ../../C1308/selmer_descent_fields.py
+# 2040 bytes  ../../C1308/selmer_descent_fields.json
+896c75dd21567e07c198df2e65632ddc6a6fa47b1752e50e94aaf52b52397ce7  ../../C1308/selmer_descent_fields.json
+# 8650 bytes  ../../C1308/selmer_unit_coordinates.json
+73a8e80a75f0e5383788dd417801d0c896466d6d04065bd2983320280c3eda92  ../../C1308/selmer_unit_coordinates.json
+# 1631 bytes  ../../C1308/selmer_unit_basis.json
+b6f8047fe009eb460d9aff8b73a6313050007c558f8aecffba7ece183a7e11c6  ../../C1308/selmer_unit_basis.json
+# 5687 bytes  ../../C1308/rational_pair_97.py
+417db5fad58d963424a1d65e01899daab690b22fa9039fbb51061cc85bba417d  ../../C1308/rational_pair_97.py
+# 4483 bytes  ../../C1308/rational_pair_97.json
+db5077876b404d861fa2da6e80c063dbd20d159957a4a2db8ede389f1bf15930  ../../C1308/rational_pair_97.json
+# 12188 bytes  ../../C1308/twist_fixed_lines.py
+13232a78110935e790ef6d0a7e7fc3b2de159e6c4d391353cfb382d445f8f330  ../../C1308/twist_fixed_lines.py
+# 4506 bytes  ../../C1308/detector_rows.py
+ada76220cc40bf504fc8a7bb3d532cf735437b6a5c12bc060bf67525a57e2383  ../../C1308/detector_rows.py
+# 6999 bytes  ../../C1308/conjugate_pair.py
+0bb62cbf49cd94a440cb74030dfad4892fba436fe3931054d3b6208e9af8f6b4  ../../C1308/conjugate_pair.py
+# 5907 bytes  ../../C1308/source_orbits.py
+61e4ff92c597392e3246d94e3a881bbf6d1e575c764e865685b527c6ffd47714  ../../C1308/source_orbits.py
+# 8255 bytes  ../../C1307/fixed_lines.py
+b85f05096c5e40bf90a3883d99e14e2006d59179d74a0cbb22395edfece77913  ../../C1307/fixed_lines.py
+# 7434 bytes  ../../C1307/elliptic-factor.py
+1385e3f281b1916f24c93cac17878481a409f9986dfbced39c2fa5e8a9badac5  ../../C1307/elliptic-factor.py
+# 6569 bytes  ../../C1307/frobenius-intersection.py
+bfab1515c3de8bd0a6705aa7fd11bafe8901082401e9124b3e456ae12fd26471  ../../C1307/frobenius-intersection.py

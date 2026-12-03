@@ -1,0 +1,269 @@
+#+title: K2 — Fano cycles against the descent kernel for Sym^5 of 176c2
+#+date: 2026-12-02
+
+* Question and verdict
+:PROPERTIES:
+:CUSTOM_ID: verdict
+:END:
+
+Let \(E\) be 176c2, \(T=\operatorname{Sym}^5T_7(E)(-2)\), and let
+\(A,B\) be the two rational Fano classes of C1308. The C1308 basis
+theorem asserts that the reductions of \(A,B\) modulo 7 span the
+two-dimensional kernel of the ordinary row and the second moment at
+65731 on the four global units of the marked degree-48 field \(M\)
+([[file:../../C1308/report--conditional-selmer-basis.org::#unit-kernel][unit kernel]]).
+This control asks referee major comment 2 directly: do the graph
+functionals of \(A,B\) and the local Kummer classes of the two kernel
+units define the same plane at several primes?
+
+*Status: prediction registered, third graph prime pending.* With the
+graph data now available (full rows at 23 and 97, the \(B\) entry at 97
+computed here) the comparison is consistent but has no spare equation:
+two primes always fit the change of basis. The descent rows at 23 and
+97 are independent (determinant 3), as the theorem requires, and the
+fitted change of basis is invertible. The descent then predicts the
+graph row at the next eligible prime: \((\lambda_{653}(A),\lambda_{653}(B))
+=(5,2)\) modulo 7, for the C1308 generator convention. That row is two
+independent checks (one if only the ratio \(5:2\) is used). Its raw
+logs are being computed by control K1. The descent side alone passes
+every internal check (#descent-checks), including vanishing moments of
+the kernel at two split primes not used to define it.
+
+* The comparison map
+:PROPERTIES:
+:CUSTOM_ID: comparison
+:END:
+
+Fix a good prime \(p\neq 2,7,11\) with \(7\,\|\,\#E(\mathbf F_p)\) and
+\(p\not\equiv1\pmod7\). Frobenius acts on \(W=E[7]\) with eigenvalues
+\(1,p\) (distinct); let \(e_1=G_p\) be the lexicographically first point
+of order seven in \(E(\mathbf F_p)\) (the graph-functional generator) and
+\(e_2\) a \(p\)-eigenvector, defined over \(\mathbf F_q\), \(q=p^f\),
+\(f=\operatorname{ord}_7(p)\). Write \(\zeta=e(e_1,e_2)\).
+
+1. /Graph side./ The graph correspondence of C1308 (graphs of the
+   \(p\)-power endomorphism \(F\) on factors (1,2) and (3,4), pushed to
+   factor 5) induces \(\Gamma_*:T/7\to W\). Its Künneth mixed part
+   pairs \(w,w'\) by \(e(Fw,w')\), so on the symmetrised tensor
+   \(e_1^3e_2^2\otimes\zeta^{-2}\) it gives
+   \(\big(e(e_1,e_2)+e(Fe_2,e_1)\big)^2\zeta^{-2}e_1=(1-p)^2e_1\), up
+   to the universal factor \(1/10\); every other monomial goes to the
+   \(e_2\)-line or to zero. This is the \((p-1)^2/10\) of the C1308
+   [[file:../../C1308/report--rational-pair-97.org::#graph-functional][graph proof]], step 4, and the C1307 =projected_graph= weights
+   \(-1,p\). The graph point \(P\) satisfies
+   \(\delta_E(P)=\Gamma_*c(\mathrm{Frob}_p)\) in
+   \(H^1(\mathbf F_p,W)=W_F\cong\langle e_1\rangle\). With
+   \(7\,\|\,\#E(\mathbf F_p)\), the unit root \(\alpha\equiv1\) has
+   \(\alpha-1=7u_p\), and a direct calculation in \(V/T\) gives
+   \(\delta_E(G_p)=u_p\,G_p\), with
+   \(u_p\equiv(\#E(\mathbf F_p)/7)/(p-1)\pmod7\). Hence
+   \[
+     \lambda_p(c)=U\cdot\frac{(p-1)^2}{u_p}\cdot c_{(2)}(\mathrm{Frob}_p),
+   \]
+   where \(c_{(2)}\) is the \(e_1^3e_2^2\zeta^{-2}\)-coordinate of the
+   Frobenius-fixed part and \(U\in\mathbf F_7^\times\) is universal
+   (the \(1/10\), the fourfold scale 4, surface minus inverse, the
+   isogeny factor 9, Kummer sign conventions), the same for every
+   \(p\) and both cycles. The point \(c_{(2)}e_1\) does not depend on
+   the scaling of \(e_1,e_2\).
+2. /Descent side./ The descent identifies \(T/7\) with degree-five
+   polynomials \(f(X,Y)\) on \(W\) twisted by \(\epsilon^3\) and embeds
+   it in the induced module \(I\) by evaluation at the eight lines
+   \((1,t),(0,1)\) in the basis \((e_1,e_2)\); any two equivariant
+   identifications differ by a universal scalar (Schur). Under
+   \(w\mapsto e(w,\cdot)\), \(e_1^3e_2^2\zeta^{-2}\mapsto X^2Y^3\), the
+   unique monomial with Frobenius eigenvalue \(p^{3-b}=1\) for \(b=3\).
+   Over \(\mathbf F_q\) the residual action is trivial, so the C1308
+   labelling of the 48 embeddings \(M\to\mathbf F_q\) by lines and
+   lifts applies verbatim, and the projected seventh-power residue
+   logs of a Kummer class \(x\) are its value at \(\mathrm{Frob}_q\) in
+   \(I\). For a class from \(T/7\) these eight values are a polynomial
+   evaluation (both moments vanish); solve for its six coefficients.
+   Since \(c(\mathrm{Frob}_q)=\sum_{k<f}F^kc(\mathrm{Frob}_p)\), the
+   Frobenius-fixed part is \(f\) times that of \(c(\mathrm{Frob}_p)\),
+   and all non-fixed coefficients must vanish. Thus
+   \[
+     \nu_p(x)=\frac{(p-1)^2}{u_p\,f}\,[X^2Y^3]\,x(\mathrm{Frob}_q)
+   \]
+   satisfies \(\lambda_p=U\nu_p\) on any class whose reduction lies in
+   \(H^1(\mathbf Q,T/7)\).
+3. /Test./ If \(A=a_1k_1+a_2k_2\) and \(B=b_1k_1+b_2k_2\) modulo 7
+   for the kernel basis \(k_1,k_2\), then
+   \((\lambda_p(A),\lambda_p(B))=U\,C\,\nu_p\) with \(C=(a;b)\)
+   independent of \(p\) and invertible. Equivalently the stacked
+   matrix with rows \((\nu_p\mid\lambda_p(A),\lambda_p(B))\) has rank
+   two. Two primes always fit \(UC\); each further prime with both
+   graph entries gives two independent checks. A scalar-free version
+   (the ratio \(\lambda_p(A):\lambda_p(B)\) only) gives one check per
+   further prime and does not use the factor \((p-1)^2/(u_pf)\).
+
+The map is precise up to the universal \(U\), which the test absorbs.
+The one input taken from C1308 rather than rederived here is that the
+C1308 graph value is the literal intersection with both graphs (the
+C1307 =projected_graph= includes the weights \(-1,p\)), not the shuffle
+coordinate alone.
+
+* Values
+:PROPERTIES:
+:CUSTOM_ID: values
+:END:
+
+Kernel basis (exponents of the four C1308 units, echelon form):
+\(k_1=(1,0,6,1)\), \(k_2=(0,1,3,0)\). It is recomputed from the
+ordinary row \((0,2,4,4)\) and the 65731 moments, which reproduce
+=selmer_unit_basis.json=.
+
+Columns: \(N_p=\#E(\mathbf F_p)\); \(u_p\); the raw coordinate
+\([X^2Y^3]\) at \(\mathrm{Frob}_q\) on \((k_1,k_2)\); the normalized
+\(\nu_p(k_1,k_2)\); the graph row \(C\nu_p\) predicted from the fit
+at 23 and 97; the graph row \((\lambda_p(A),\lambda_p(B))\) where
+computed; whether the power-basis route also ran.
+
+| \(p\) | \(p\bmod7\) | \(f\) | \(N_p\) | \(u_p\) | \([X^2Y^3]\) | \(\nu_p\) | predicted \((A,B)\) | graph \((A,B)\) | routes     |
+|-------+-------------+-------+---------+---------+--------------+-----------+---------------------+-----------------+------------|
+|    19 |           5 |     6 |      28 |       1 | (6,0)        | (2,0)     | (2,3)               | no formula      | both       |
+|    23 |           2 |     3 |      21 |       3 | (3,5)        | (5,6)     | fit                 | (0,1)           | tower only |
+|    59 |           3 |     6 |      63 |       1 | (0,4)        | (0,5)     | (4,1)               | no formula      | both       |
+|    97 |           6 |     2 |     105 |       3 | (4,5)        | (5,1)     | fit                 | (3,0)           | both       |
+|   101 |           3 |     6 |      84 |       6 | (1,0)        | (4,0)     | (4,6)               | no formula      | both       |
+|   103 |           5 |     6 |     112 |       4 | (0,0)        | (0,0)     | (0,0)               | no formula      | both       |
+|   131 |           5 |     6 |     126 |       1 | (4,6)        | (6,2)     | (2,1)               | no formula      | both       |
+|   139 |           6 |     2 |     154 |       3 | (6,6)        | (4,4)     | (3,4)               | sources inert   | both       |
+|   283 |           3 |     6 |     280 |       6 | (1,3)        | (4,5)     | (1,0)               | no formula      | both       |
+|   313 |           5 |     6 |     315 |       6 | (6,1)        | (5,2)     | (1,3)               | no formula      | both       |
+|   349 |           6 |     2 |     336 |       4 | (3,6)        | (5,3)     | (6,6)               | sources inert   | tower only |
+|   383 |           5 |     6 |     357 |       4 | (1,0)        | (3,0)     | (3,1)               | no formula      | both       |
+|   647 |           3 |     6 |     651 |       1 | (3,5)        | (2,1)     | (0,6)               | no formula      | both       |
+|   653 |           2 |     3 |     651 |       2 | (5,5)        | (2,2)     | (5,2)               | pending (K1)          | both       |
+
+The fit at 23 and 97 gives, modulo 7 and up to the universal \(U\),
+\(A\equiv k_1+5k_2\) and \(B\equiv5k_1+3k_2\); the change of basis
+has determinant \(6\neq0\), so the two planes agree if any one does.
+The descent rows at 23 and 97 have determinant \(3\neq0\), as the
+nonzero graph determinant requires. The graph entry \(B\) at 97 is new
+here: it is zero (the point at infinity on both markings of the \(w\)
+source), so the 97 row is \((3,0)\). The recomputed entries
+\(A_{23}=O\), \(B_{23}=(0,6)\) and \(A_{97}=(60,2)\) reproduce the
+published C1308 values, asserted in =k2_compare.py=.
+
+"no formula": the C1308 detector reduction
+=reduce_equations(p,7)= has no solution for \(p\equiv3,5\pmod7\)
+(it depends on \(p\) only through \(p\bmod7\); checked at 19, 59, 103); the arithmetic-diagonal method then gives no
+graph value from fixed-line sums. "sources inert": \(-11\) is not a
+square mod \(p\), so the markings above \(z\) and \(w\) do not
+split. Below 1200 the only further eligible primes are 653 and 1087.
+Primes 41 (tower denominators), 293, 619, 983 (\(49\mid N_p\)) were
+not used.
+
+* Checks that do not need graph values
+:PROPERTIES:
+:CUSTOM_ID: descent-checks
+:END:
+
+These test the descent side and its conventions; they hold at every
+prime listed.
+
+1. /Kernel classes come from \(T/7\)./ The theorem implies that the
+   two kernel units are reductions of Selmer classes, so their global
+   moment in \(H^1(\mathbf Q,W\epsilon^3)\) vanishes. Both moment
+   coordinates vanish on \(k_1,k_2\) at the split primes 67033 and
+   88607, which were not used to define the kernel (65731 was), and
+   the eight line values are a polynomial evaluation at all 13 other
+   primes. On the four units the moment at 67033 or 88607 has rank one
+   and is nonzero, so vanishing on the kernel is a real condition
+   (chance \(1/49\) per prime for a random plane). The rank-one shape
+   agrees with the C1308 prediction from \(\mathrm{Sha}(D)[7]=0\) for
+   \(D=E^{(-7)}\): every local moment factors through one global
+   functional.
+2. /Norm support./ At each non-split prime all polynomial coefficients
+   with Frobenius eigenvalue \(p^{3-b}\neq1\) vanish, as they must for
+   \(\sum_{k<f}F^k\). This checks the Frobenius-adapted labelling.
+3. /Basis rescaling./ Replacing \((e_1,e_2)\) by \((2e_1,3e_2)\)
+   multiplies \([X^2Y^3]\) by \(2^{-1}\) at every prime, so the
+   point \([X^2Y^3]e_1\) is canonical, as the comparison map needs.
+4. /Two evaluation routes./ Where \(p\) is prime to the power-basis
+   denominators, the residue logs through the absolute generator \(z\)
+   (C1308 =split_moment=) and through tower coordinates agree exactly.
+
+* What is shared with the original verifiers
+:PROPERTIES:
+:CUSTOM_ID: shared
+:END:
+
+- Shared with C1308 descent: the field tower and the 48-embedding
+  labelling (=selmer_descent_fields.marked_tower=, =Marking=, copied
+  =split_roots= logic generalized to \(\mathbf F_q\)), the unit
+  coordinates =selmer_unit_coordinates.json=, the ordinary row code
+  (=OrdinaryRow=) and the residue-log projection (=WEIGHTS=,
+  =split_moment=). New: the Frobenius-adapted basis over
+  \(\mathbf F_{p^f}\), a second evaluation route through tower
+  coordinates (needed at 23 and 349, where \(p\) divides power-basis
+  denominators), coefficient extraction, the norm-support and
+  basis-rescaling controls, and the normalization \(\nu_p\).
+- Shared with C1308 graph values: the fixed-class evaluator
+  (=twist_fixed_lines.fixed_class=, =batched_lines=, the C1307 line
+  descent), the detector reduction =detector_rows.reduce_equations=,
+  and the transport through \(9\phi\), the reciprocal isomorphism and
+  the minimal model. New: a seven-primary log table allowing a
+  non-cyclic root group. The 653 raw logs come from control K1
+  (=../K1/k1_marked_sums.py=, its own line enumerator).
+- Both sides share Sage/PARI finite-field and number-field arithmetic.
+  They share no intermediate data: the descent never sees a cycle, and
+  the graph side never sees \(M\).
+
+* Replay
+:PROPERTIES:
+:CUSTOM_ID: replay
+:END:
+
+From the repository root, SageMath 10.9 (PARI 2.17.3) via
+=nix shell nixpkgs#sage -c=:
+
+#+begin_src sh
+set -o pipefail
+sage -python notes/C1322/K2/k2_descent_rows.py | cmp - notes/C1322/K2/k2_descent_rows.json
+for s in "97 w 39" "97 w -39" "97 z 38" "97 z -38" "23 z 9" "23 z -9" "23 w 3" "23 w -3"; do
+  set -- $s; sage -python notes/C1322/K2/k2_marked_sums.py $1 $2 $3 \
+    | cmp - notes/C1322/K2/data/$1-$2-$3.json; done
+sage -python notes/C1322/K2/k2_graph_rows.py | cmp - notes/C1322/K2/k2_graph_rows.json
+sage -python notes/C1322/K2/k2_compare.py | cmp - notes/C1322/K2/k2_compare.json
+(cd notes/C1322/K2 && sha256sum -c SHA256SUMS)
+#+end_src
+
+Run time on this host (shared with control K1 jobs): the descent
+certificate 7 min 37 s (a byte-identical replay is recorded); each
+marking 20–30 s at 23 and 5.5–6.5 min at 97; assembly and comparison
+under 1 min. A replay of the marking =23 w -3= was byte-identical.
+Tool versions: SageMath 10.9, PARI/GP 2.17.3, Python 3.13 (nixpkgs).
+Checksums of every script, certificate, raw-log file and the C1308
+inputs read are in =SHA256SUMS=.
+
+What the bundle certifies: the descent values \(\nu_p\) and their
+internal checks at the listed primes; the graph entries at 23 and 97;
+the fitted change of basis and the predicted rows. It does not certify
+the universal comparison constant \(U\) (absorbed), the C1308 graph
+method itself (reused), or anything at primes not listed.
+
+* Mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: mystery
+:END:
+
+- /Vanishing at 103./ \(\nu_{103}\equiv0\) on the kernel, so the
+  theorem predicts that both graph functionals vanish at 103 (chance
+  \(1/49\) for a random plane). Not testable with the present graph
+  method (no detector formula at \(p\equiv5\)). Open; gate: a graph
+  evaluation at a prime \(p\equiv3,5\pmod7\) by a different route,
+  for instance control K4's direct intersection.
+- /\(B_{97}=0\)./ Both 97 markings of the \(w\) source give the
+  identity, so the graph matrix at 23, 97 is anti-diagonal. No
+  structural reason is known; it is consistent with the fit
+  (\(5\cdot5+3\cdot1\equiv0\)). Open, no owner.
+- /Moment rank one./ At each split prime the moment on all four units
+  has rank one. This matches the C1308 prediction
+  \(\mathrm{Sha}(E^{(-7)})[7]=0\) and is explained by it, but that
+  prediction is not proved here.
+- /Detector residue classes./ The graph formula from fixed-line sums
+  exists only for \(p\equiv2,4,6\pmod7\). This limits all graph
+  controls to 23, 97, 653, 1087 below 1200. Owner: K1/K4 (graph
+  method), not this control.
