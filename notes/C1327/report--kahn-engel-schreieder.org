@@ -1,0 +1,344 @@
+#+title: C1327 — Kahn and Engel–Schreieder read against the CM threshold paper
+#+date: 2026-12-03
+
+* Summary
+
+Two sources, both read at =partial= depth (no source read at full text; the
+sections read cover each paper's introduction and main theorems in full and
+the sections bearing on the comparison). Both were leads from the
+third-party indexed search recorded in =notes/C1327/index.org=.
+
+| Question                                   | Kahn 2602.11135v2              | Engel–Schreieder 2606.31894v1    |
+|--------------------------------------------+--------------------------------+----------------------------------|
+| (a) states or implies CM paper results     | unrelated (no pre-emption)     | unrelated (no pre-emption)       |
+| (b) common mechanism with our threshold    | unrelated                      | unrelated (shared arithmetic only) |
+| (c) cite in the CM paper                   | related, cite (one sentence)   | related, optional cite           |
+| (d) bearing on Paper A                     | related, optional cite         | unrelated                        |
+
+The CM paper's ledger row N1 makes no priority claim, so no novelty verdict
+changes. Nothing below is applied to =papers/=.
+
+* Source records
+
+** Kahn, /Divided powers on abelian varieties/, arXiv 2602.11135
+
+- Read depth: =partial=.
+- Version: v2 (PDF stamp "arXiv:2602.11135v2 [math.AG] 8 Jun 2026"; internal
+  date "June 5, 2026"). The arXiv abstract page fetched 2026-12-03 lists v1
+  and v2 (v2 Mon, 8 Jun 2026 13:58:41 UTC) and nothing later, so v2 is
+  current.
+- Access: shared literature cache, key =arXiv:2602.11135=, SHA-256
+  =7a3c5abca22e76dbfe4d7ff8b72410b7e40c10243ad025bba3d94693f36ae883=, fetched
+  2026-08-11 from =https://arxiv.org/pdf/2602.11135=, 44 pp.; read through the
+  cached =pdftotext= extraction. No re-fetch was needed.
+- Sections read: §1 complete (pp. 1–6: Proposition 1.1, Theorem 1.2,
+  Corollaries 1.3–1.4, Remark 1.5, Definition 1.6, Theorem 1.7, Corollary
+  1.8, Theorem 1.10, Question 1.11, Corollary 1.12 and closing remarks);
+  §2 Proposition 2.1, Definition 2.2, Corollary 2.4, Propositions 2.5–2.6
+  (pp. 6–7); §3 complete; §4 complete (Proposition 4.1); Theorem 7.1
+  statement; §9.1 Definition 9.1 and Lemma 9.2; §9.4; Theorem 10.11
+  statement; Appendix B complete. Pattern searches over the whole
+  extraction for "complex multiplication", "real multiplication",
+  "ramif", "CM type", "cyclotomic", "elliptic curve", "Tate cohomology",
+  "symmetric group", and the Moonen–Polishchuk reference [29].
+  Not read: §§5–8, the proofs in §§9–12, Appendix A.
+- Earlier reads of the same bytes: =notes/C1319/literature-audit.md= (partial:
+  §1 pp. 2–6 and B.6) and =notes/C1314/literature-audit-paper-a.md= item 10
+  (partial: opening of §1, §9.4).
+
+Content relied on (quotations from the extraction):
+
+- Setting: étale Chow groups CH^i_et(A) := H^{2i}_et(A, Z(i)), étale motivic
+  cohomology, A over a field k, mostly separably closed.
+- Proposition 1.1: "Let x ∈ CH^i_et(A). Then x^r is divisible by (r!)_p in
+  CH^{ir}_et(A) for any r ≥ 1", p the exponential characteristic. Proof (§3)
+  from the divided-power structure on the even part of the exterior algebra
+  H^*_cont(A, Z_l) (Proposition 2.5) and the integrality lemma (Corollary
+  2.4).
+- Theorem 1.2: a canonical divided power structure on the positive-degree
+  ideal of CH^*_et(A) modulo its 2-torsion ideal (after inverting p),
+  compatible with pullback along homomorphisms. "the prime 2 comes to haunt
+  us: one cannot refine Proposition 1.1 to obtain such divided powers, see
+  Remark 1.5".
+- Remark 1.5 cites Moonen–Polishchuk [29, Th. 3.11]: the Fourier transform
+  cannot be lifted to CH^*_et(A)[1/p] in general, "already when A is an
+  elliptic curve".
+- Theorems 1.7, 7.1, 10.11: integral (étale) Deninger–Murre projectors, unique
+  up to conjugation by 1 + x with 2x = 0; the 2-ambiguity lives in torsion of
+  étale Chow groups. §9.4: "products of elliptic curves are good", meaning
+  they admit integral DM projectors (Definition 9.1).
+- Introduction, "Algebraic and étale cohomology classes": over k ⊆ C, "The
+  subgroups of algebraic and étale classes coincide rationally and the latter
+  is pure in H^*(X)", so the rational Hodge conjecture is equivalent to its
+  integral version for étale classes. "Question 1.11. When are étale classes
+  algebraic?"
+- "the results of [12, 13] mentioned at the beginning of this introduction
+  show that, in general, algebraic classes are not stable under divided
+  powers. By contrast, ... Corollary 1.12. For abelian varieties, étale
+  classes are stable under divided powers and the Fourier transform."
+  ([12, 13] are Engel–de Gaay Fortman–Schreieder.)
+- §4, Proposition 4.1: for a genus-two Jacobian with a rational point, x^2 is
+  divisible by 2 in CH^2(A) or CH^2_et(A) iff K_C is divisible by 2 in
+  Pic(A); the failing example is over k = C(t) (not separably closed). Over a
+  separably closed field and g = 2, CH^2(A) → CH^2_et(A) is an isomorphism,
+  so "Esnault's example cannot exist in this case".
+- Appendix B.6: torsion in the cokernel of CH^{g-1}(A) ⊗ Z_l → H^{2g-2}
+  (one-cycles) is "important in view of the results of [11, 12, 13]"; Question
+  B.7 asks for the action of n_A^* on the relevant unramified cohomology.
+
+** Engel and Schreieder, /On the degree of subvarieties on abelian varieties/, arXiv 2606.31894
+
+- Read depth: =partial=.
+- Version: v1 (PDF stamp "arXiv:2606.31894v1 [math.AG] 30 Jun 2026"; internal
+  date "July 1, 2026"). The arXiv abstract page fetched 2026-12-03 lists only
+  v1 (Tue, 30 Jun 2026 16:03:50 UTC).
+- Access: shared literature cache, key =arXiv:2606.31894=, SHA-256
+  =99579bcf72df658a91a05496e0554c420b0dbad5612c0c4584075105e4e52ef4=, fetched
+  2026-12-03 from =https://arxiv.org/pdf/2606.31894v1=, 19 pp.; read through
+  the cached =pdftotext= extraction.
+- Sections read: §1 complete (pp. 1–3: Theorem 1.1, Corollaries 1.2–1.3,
+  Definition 1.4, Theorem 1.5, Corollary 1.6, Theorems 1.7–1.8); §2 through
+  Corollary 2.10 (pp. 3–6); §3 opening through Lemma 3.5 and Remark 3.4
+  (pp. 6–8); §4 complete (pp. 12–14: proofs of Theorems 1.1, 1.5, 1.7,
+  Corollaries 1.2, 1.6, 4.1, Remark 4.2). Pattern searches over the whole
+  extraction for "complex multiplication", "real multiplication", "ramif",
+  "cyclotomic", "factorial", "divided power", "symmetric group", "Moonen",
+  "Tate cohom" (no hits). Not read: the remainder of §3 (test-function
+  construction after Lemma 3.5), Appendix A beyond Lemma A.1.
+- Earlier record: =notes/C1314/literature-audit-paper-a.md= item 19
+  (=abstract/metadata only=); this read supersedes it.
+
+Content relied on:
+
+- Theorem 1.1: "Let (X, Θ) be a very general principally polarized abelian
+  variety of dimension g. Let Z ⊂ X be a closed subvariety of codimension
+  1 ≤ k < g and write [Z] = m · θ_k with m ∈ N. Then p | m for all primes
+  p ≤ (k + 1)/2", where θ_k = [Θ]^k/k!.
+- Definition of m_k(g), the minimal m with m·θ_k algebraic for very general
+  (X, Θ) ∈ A_g; m_k(g) | k!. Corollary 1.2: e^{ϑ((k+1)/2)} | m_k(g)
+  (primorial of (k+1)/2). Earlier results quoted from [EGFS25b, EGFS25c]:
+  2 | m_k(g) for g ≥ 4, 2 ≤ k ≤ g − 1; m_3(4) = m_4(5) = 2, m_5(6) = 6.
+- Proof (§4): very general means maximal Mumford–Tate group, so "the only
+  Hodge classes in H^{2k}(X, Z) are multiples of the minimal class θ_k".
+  Step 1 (g = 2p, curves) uses the matroidal family of M(K_{2p+1}) and
+  Theorem 1.8 (= [EGFS25b, Th. 8.10]); Steps 2–3 induct by specializing to
+  (Y, Θ_Y) × (E, Θ_E) with Y very general, pushing forward or restricting.
+- Mechanism of Theorem 1.5 (§§2–3): F_p-solutions on the mod-p Albanese
+  graph, discrete derivatives Δ_e, test functions; Remark 3.4 "linear
+  functions g_i will not work"; Lemma 3.5 uses the elementary symmetric
+  polynomial σ_p in 2p − 1 variables, with σ_p(z+1) − σ_p(z) = 1 over F_p
+  (binomial identities C(2p−1−j, p−j) mod p).
+- No CM, RM, special Mumford–Tate group, or product of elliptic curves is
+  treated; every statement concerns the very general point of A_g.
+
+* Question (a): does either paper state or imply the CM paper's results?
+
+CM paper results checked (papers/cm-divisor-threshold, sections
+threshold.tex, low-degree.tex, applications.tex): Proposition
+=prop:permanent-point= (divisor products span c(F)Z[pt]), Theorem
+=prop:local-content= (p | c(F) iff some e_v ≥ p; exact for e_v < 2p),
+Theorems =thm:sextic-cm=, =thm:quartic-cm=, Lemma =lem:unramified-real=,
+Proposition =prop:sextic-powers=, Corollary =cor:zeta7= (divisor products
+generate codimensions two and three on every J^n for y^2 = x^7 − 1; integral
+Hodge conjecture in every degree on J and J × J).
+
+** Kahn — verdict: unrelated (no pre-emption, no implication)
+
+- Kahn's statements live in étale Chow groups. Over C, by his Proposition 2.1
+  and the introduction's remark, the étale classes in Betti cohomology are the
+  saturation of the algebraic classes (they agree rationally and the étale
+  subgroup is pure). Ordinary algebraicity of an integral class is exactly
+  what Kahn leaves open (Question 1.11).
+- The point-class index c(F) concerns the span of /divisor products/ in top
+  degree. The point class is always algebraic, so this index is not an
+  algebraicity statement in either theory; Kahn computes no index of divisor
+  products and treats no real or complex multiplication, ramification, or
+  specific field. Not implied.
+- The threshold and its exactness for e < 2p: not stated or implied. Kahn's
+  factorials (r!)_p come from the divided-power structure of the exterior
+  algebra (Proposition 1.1), which in cohomology is the classical fact the
+  CM paper also uses (D^3/3! integral in applications.tex; "Divided powers of
+  two-forms are integral by the minor Pfaffian formulas" in thm:sextic-cm).
+- Low-degree integral Hodge results (cor:zeta7): Kahn gives only that the
+  relevant integral Hodge classes are étale (auditor's inference: on J^n the
+  CM paper's divisor generation shows the rational Hodge conjecture in
+  codimensions two and three, so étale classes equal integral Hodge classes
+  there). Ordinary algebraicity, which is what cor:zeta7 asserts, is not
+  implied. In Kahn's language cor:zeta7 answers Question 1.11 positively on
+  J^n in codimensions ≤ 3 and dimensions ≤ 3 (auditor's inference).
+- Partial overlap only at the level of a trivial consequence: Kahn's
+  Corollary 1.12 makes the divided squares and cubes in thm:sextic-cm étale
+  classes. The theorem's claim is a cohomological span statement, which
+  Kahn does not address.
+
+** Engel–Schreieder — verdict: unrelated (no pre-emption, no implication)
+
+- Every statement is for the very general principally polarized abelian
+  variety, whose Hodge classes in H^{2k} are Z·θ_k (their §4). The CM
+  paper's varieties have real or complex multiplication with strictly
+  smaller Hodge groups and larger Hodge lattices; Theorem 1.1 cannot be
+  specialized to them (divisibility of algebraic multiples on a very general
+  fiber does not pass to special fibers, where more cycles exist).
+- No statement about divisor-product indices, the point class, ramification,
+  CM Jacobians, or the integral Hodge conjecture holding anywhere.
+
+* Question (b): common mechanism with the ramification threshold?
+
+Verdict for both: unrelated. No divided-power, symmetric-group Tate
+cohomology, or Moonen–Polishchuk factor-of-two mechanism is shared.
+
+- Our threshold is arithmetic of the polarized norm form: modulo the base
+  uniformizer, Nm(a) ≡ τ(a)^e on a totally ramified degree-e factor, so its
+  full polarization is e!·∏τ(a_i); the prime p enters through v_p(e!) > 0
+  iff e ≥ p (Legendre), with v_p(e!) = 1 for p ≤ e < 2p.
+- Engel–Schreieder's p ≤ (k+1)/2 comes from the existence of degree-p test
+  functions on H^1(K_{2p+1}, F_p) (Lemma 3.5, binomial coefficients mod p)
+  feeding the matroidal degeneration criterion of [EGFS25b, Th. 8.10]; the
+  bound concerns /algebraic/ classes and sits strictly inside the divisor
+  bound m_k(g) | k!. Auditor's inference: the only shared content is the
+  elementary fact that a degree-d polynomial's d-th polarization or finite
+  difference is d! times its leading form, so factorial-type primes appear on
+  both sides. The coincidence of "2p" in our exactness range (e < 2p) and in
+  their K_{2p+1} / 2p − 1 variables is Legendre/Lucas arithmetic, not a common
+  geometric mechanism. On a very general ppav the divisor-product index of
+  θ_k is k! (Néron–Severi is ZΘ), which is the ES upper bound, not a
+  threshold of our type.
+- Kahn's factor of two (Theorem 1.2, Remark 1.5 via Moonen–Polishchuk
+  [29, Th. 3.11], Theorems 1.7 and 10.11) is 2-torsion in étale Chow groups,
+  invisible in torsion-free Betti cohomology. The CM paper's factors of two
+  (2 ramified in F; =prop:sextic-powers= part 1, =thm:quartic-cm= even real
+  discriminant) are cohomological lattice indices caused by ramification.
+  Different objects; no common mechanism. Kahn's divided powers (Proposition
+  1.1) rest on the cohomological exterior-algebra divided powers that the CM
+  paper uses as a classical input; nothing beyond that is shared.
+
+* Question (c): should the CM paper cite either?
+
+** Kahn — related, cite (recommended, one sentence)
+
+Best placement: §=sec:rm-fourfold-question= (applications.tex), after the
+sentence deriving integrality of D^3/3!, where the paper asks which divided
+cubes are algebraic. Kahn's Corollary 1.12 says these classes are always
+étale, so the question is an instance of his Question 1.11. Optional second
+placement: after Corollary =cor:zeta7=.
+
+Draft sentence (fourfold question):
+
+#+begin_example
+Kahn shows that divided powers of divisor classes on an abelian variety are
+always classes of étale cycles \cite[Proposition~1.1 and
+Corollary~1.12]{Kahn}; the question is whether these étale classes are
+algebraic, an instance of \cite[Question~1.11]{Kahn}.
+#+end_example
+
+Optional draft sentence (after cor:zeta7):
+
+#+begin_example
+Over \(\mathbf C\) the classes of étale cycles are the integral classes with an
+algebraic multiple \cite[\S1]{Kahn}; in this language the corollary shows that
+étale classes are algebraic on \(J^n\) in the stated degrees.
+#+end_example
+
+Draft bib entry (from the arXiv record only):
+
+#+begin_example
+@misc{Kahn,
+  author = {Kahn, Bruno},
+  title  = {Divided powers on abelian varieties},
+  year   = {2026},
+  eprint = {2602.11135},
+  archivePrefix = {arXiv},
+  note   = {Version 2}
+}
+#+end_example
+
+** Engel–Schreieder — related, optional cite
+
+Not needed for any proof or attribution. It is context for the fourfold
+question: for g = 4, k = 3 it gives only p = 2, already in Engel–de Gaay
+Fortman–Schreieder (m_3(4) = 2), and like that work it concerns the very
+general point of A_4, not a Hilbert modular locus (consistent with
+=notes/C1319/literature-audit.md= on EGFS v4). If the paper cites EGFS there
+(it currently does not; refs.bib has Bauer, Bhargava, Fourier, Grieve,
+Ribet), one clause can add ES. Draft:
+
+#+begin_example
+On a very general principally polarized abelian \(g\)-fold, the minimal
+algebraic multiple of \(\theta^k/k!\) is even for \(g\ge4\) and
+\(2\le k\le g-1\) \cite[Theorem~1.1]{EGFS}, and divisible by every prime
+\(p\le(k+1)/2\) \cite[Theorem~1.1]{EngelSchreieder}; these results concern
+the very general point of \(\mathcal A_g\) and do not decide the real
+multiplication locus above.
+#+end_example
+
+(The EGFS clause paraphrases ES §1 and the C1319 audit's partial read of
+EGFS v4; check the EGFS theorem number against that read before use.)
+
+Draft bib entry:
+
+#+begin_example
+@misc{EngelSchreieder,
+  author = {Engel, Philip and Schreieder, Stefan},
+  title  = {On the degree of subvarieties on abelian varieties},
+  year   = {2026},
+  eprint = {2606.31894},
+  archivePrefix = {arXiv}
+}
+#+end_example
+
+** Draft ledger text (claim-proof-novelty-ledger.md, Attribution boundary; not applied)
+
+#+begin_example
+**N2.** Kahn proves that divided powers of divisor classes on abelian
+varieties exist in étale Chow groups and that étale classes are stable under
+divided powers (arXiv 2602.11135v2, Proposition 1.1, Theorem 1.2, Corollary
+1.12), and asks when étale classes are algebraic (Question 1.11). Engel and
+Schreieder show that on a very general principally polarized abelian g-fold
+the minimal algebraic multiple of θ^k/k! is divisible by every prime
+p ≤ (k+1)/2 (arXiv 2606.31894v1, Theorem 1.1). Neither treats real or
+complex multiplication, divisor-product indices, or ramification; neither
+states or implies C1–C8. The fourfold question O3 asks about ordinary
+algebraicity of classes that Kahn's results make étale. Both read at partial
+depth in notes/C1327/report--kahn-engel-schreieder.org.
+#+end_example
+
+* Question (d): bearing on Paper A (papers/elliptic-integral-hodge)
+
+** Kahn — related, optional cite; priority verdict unchanged
+
+- §9.4 "products of elliptic curves are good" concerns integral DM projectors
+  (Definition 9.1), not cycle-class algebraicity; consistent with the Paper A
+  audit's dismissal (=notes/C1314/literature-audit-paper-a.md= item 10).
+- Auditor's inference: since the rational Hodge conjecture is known on
+  products of elliptic curves (Paper A's own cited background), étale classes
+  there are exactly the integral Hodge classes, so Paper A's main theorem says
+  étale classes are algebraic in codimension ≤ 4 and dimension ≤ 4 on such
+  products — a positive case of Kahn's Question 1.11. Optional sentence for a
+  later Paper A revision:
+
+#+begin_example
+In the terminology of Kahn \cite[\S1]{Kahn}, the theorem shows that on a
+product of elliptic curves every étale class of codimension or dimension at
+most four is algebraic.
+#+end_example
+
+** Engel–Schreieder — unrelated
+
+Very general ppav only; the specialization steps use Y × E with Y very
+general, never a product of elliptic curves. No result on elliptic products,
+no codimension-four integral Hodge statement. The C1327 codimension-four
+addendum conclusion does not change. The Paper A audit's item 19 can be
+upgraded from =abstract/metadata only= to =partial= with this record (owning
+path =notes/C1314/literature-audit-paper-a.md=; not edited here).
+
+* Coverage and limits
+
+- Both sources were reachable; both reads are =partial= with sections listed
+  above. Unread parts (Kahn §§5–8, Appendix A and the proofs of §§9–12; ES
+  rest of §3 and Appendix A) contain proofs of the stated theorems, not
+  further main results, per each paper's table of contents and §1.
+- Version currency checked on the arXiv abstract pages, 2026-12-03, by one
+  plain HTTP request each (no API).
+- Surfaces that would repeat a changed verdict: none changes. The CM ledger
+  N1, its manuscript, README and the published portfolio make no priority
+  claim; Paper A's N10 is unaffected.
