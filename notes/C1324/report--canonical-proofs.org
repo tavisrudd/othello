@@ -1,0 +1,574 @@
+#+title: C1324 — canonical-proof review of Paper A (v0.3.0)
+#+date: 2026-12-03
+
+* Summary
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-68a18b62a557
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Scope: =papers/elliptic-integral-hodge/= at v0.3.0 (main file, all of =sections/= except the unused
+fallback, =verification/README.md=), read in full. Context read: =notes/C1318/report--ej-tt-paper-a.org=,
+=notes/C1324/report--v2-preparation.org= (summary, B1, B3, B4, B6), =notes/C1323/report--exact-depth-gap-order.org=,
+=notes/C1320/handoff-to-codex.md=, and one section of =notes/C1311/report--veronese-hodge-classes.org=.
+The manuscript was not edited. Exact checks ran in the session scratchpad (exploratory, not a
+paper-facing bundle; code at the end).
+
+Errors: none found. Every proof step of =lem:class-formula=, =lem:principal-minors=, =lem:balancing=,
+=lem:free-row=, =lem:separation=, =lem:cm-slots=, =lem:straightening=, =lem:merge-kernel=,
+=prop:four-type-smith= (formula spot-checked on four multidegrees), =thm:three-leaf=,
+=prop:four-branch=, =thm:depth-gap=, =cor:unbounded-order=, =lem:correspondence-closure=,
+=prop:eight-separation= and the value F_4(−2,−2,−2,1,1) = −16 was re-derived. What follows is
+inelegance, not error.
+
+Proposals, ranked by value:
+1. *Pruning lemma* (P1). The divisor-product lattice P depends only on the tree metric and is unchanged
+   when a leaf is retracted along its pendant arm; H is not. This gives a coordinate-free proof of
+   [H:P] = p^(min ρ_i) for four slots in a few lines, with no star/binary case split. It replaces the
+   computation in =prop:four-branch=, the four singleton formulas of the drafted =prop:four-index=
+   (C1324 B1), and the mod-p argument of =thm:three-leaf= (2)⇒(3). New by-product: if all 2m slots are
+   leaves with pendant length ≥ ρ, then H/P surjects onto (Z/p^ρ)^(C_m−1). Cheap, low risk, direct
+   v2 fit.
+2. *Balancing in its natural generality* (P2). The row-scaling group is the torus of diagonal
+   quasi-isogenies of A, the class of an abelian subvariety is the primitive Plücker vector of its
+   H_1, and balancing is a statement about any abelian subvariety of any product of abelian
+   varieties and any Künneth multidegree. No marking, no multiplicity matrix, no non-CM hypothesis.
+   The same least-mean-cycle proof works, and its uniqueness step needs no potentials. Cheap to
+   moderate.
+3. *One proof for the apartment and the tripod* (P3). With =lem:straightening= moved to the local
+   setting, the noncrossing matching products in an adapted order have distinct unit leading words
+   whenever the hull has at most three leaves. =prop:apartment= becomes the one-arm case, and the
+   ballot count and the Clebsch–Gordan rank count leave the proof of =thm:three-leaf=. Cheap.
+4. *The duality picture* (P4). H⊗Q is the zero-weight space of the SL_2m-module of highest weight
+   2ω_m; test words trace M_2m ⊂ P(H^*) and abelian subvarieties trace its dual partner in P(H),
+   paired by det(v_i⊗w_i). For m=3 this explains the Veronese rows (five general points of P^2 lie on
+   one conic) and reads =lem:free-row=(2) as "hyperplanes through a line of the Segre cubic". For
+   m=4 it yields the sharpening of the eight-slot problem below. Remark-level; names need a
+   literature consult.
+5. *Four types as a Pieri filtration* (P5). =lem:merge-kernel= is exactness of the integral
+   Koszul/Pieri sequence on H and on P; =prop:four-type-smith= becomes
+   H(S)/P(S) ≅ ⊕ (Sym^h H_4 / Sym^h P_4)^(∏ d(n_c,k_c)). Exposition only; Step 3 can quote the
+   multiplicity already used in =thm:three-leaf=.
+6. *Separation* (P6). One grid lemma serves =lem:separation= and =prop:eight-separation=; Step 3 can
+   run over the function field, without algebraic closure or density.
+7. Smaller items (P7, P8): Appendix A certificate, CM normal form, depth-gap contraction.
+
+Eight-slot sharpening (section "Eight slots"): the general octet in P^3 lies on a quadric, so its
+rows are v_i = w_i⊗w_i′ and its class is T(w,w′,·), where T(w,w′,w″) = det of the eight vectors
+w_i⊗w_i′⊗w_i″ in V⊗V⊗V. T is totally symmetric, vanishes when two arguments agree, and is skew under
+S_8 (exact checks). So classes of abelian fourfolds are the second polars of one cubic form on H^*
+at pairs of points of M_8, the second-order jet family of C1320 is the normal expansion of T along
+the diagonal (formula verified), and =conj:association= for m=4 becomes a statement about one
+integral cubic on the lattice H^*.
+
+* P1. Pruning lemma: P is a function of the tree metric
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-68a0f7d082c6
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+** Target
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-689ffbd947ea
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+=sections/06-tree-criterion-and-fixed-prime-generators.tex=: =prop:four-branch=, =thm:three-leaf=
+(2)⇒(3), =prob:piecewise-linear= comment; =sections/05a-four-curve-powers.tex=: the display for B_ij
+before =lem:straightening=; v2 draft =prop:four-index= (C1324 B1).
+** Current route
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-689e00b419a7
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+=prop:four-branch= normalizes L_i = ⟨x_i, p^(d_i) z_i⟩ on a star and computes all coordinates of
+D = F/F_∅ − G/G_∅. The v2 draft adds a second normal form for the binary hull with four explicit
+singleton coordinates. =thm:three-leaf= (2)⇒(3) reduces brackets modulo p by a separate computation.
+** Canonical route
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-689d88b7aee6
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Notation of 05a: c_i = v_p(det on a basis of L_i), 2m_ij = c_i + c_j − d_ij, B_ij = p^(−m_ij) det.
+For a perfect matching M put [M] = ∏_{ab∈M} det(w_a,w_b), d(M) = Σ_{ab∈M} d_ab, c = Σ_i c_i.
+
+- Lemma A (metric form of P). P(S) = p^(−c/2) · ⟨ p^(d(M)/2) [M] : M ⟩. Immediate from the formula for
+  B_ij. Call a slot a /free leaf/ if it is alone at its vertex and ρ_i > 0, where
+  ρ_i = min_{j,k≠i} (d_ij + d_ik − d_jk)/2 is its distance to the hull of the others. Retracting a free
+  leaf one step (L_i ⊂ L_i′ of index p, toward the hull) lowers c by 1 and every d(M) by 1, because
+  every matching uses slot i once and every d_ij drops by 1. So P is unchanged, as a lattice of
+  forms. Two free leaves i ≠ j satisfy d_ij ≥ ρ_i + ρ_j when |S| ≥ 3 (the pendant arm of j lies in the
+  hull of S∖{i}), so several leaves can be retracted at once.
+- Lemma B. If L_i ⊂ L_i′ with p^ρ L_i′ ⊂ L_i, and L′ agrees with L elsewhere, then
+  p^ρ H(L) ⊂ H(L′) ⊂ H(L).
+- Lemma C (collapse modulo p^ρ). Suppose every slot is a free leaf with ρ_i ≥ ρ ≥ 1, and let L^+ be
+  the retraction of every slot by ρ. Then L_i = Z_p x_i + p^ρ L_i^+, so for h ∈ H(L^+) and
+  w_i = a_i x_i + p^ρ u_i one has h(w) ≡ a_1⋯a_2m · h(x) mod p^ρ. Some F_0 ∈ H(L^+) has h(x) a unit:
+  otherwise H(L^+) ⊂ pH(L), but P(L) = P(L^+) ⊂ H(L^+) contains vectors primitive in H(L). Hence
+  P(L) ⊂ H(L^+) ⊂ Z_p F_0 + p^ρ H(L), and H(L)/P(L) surjects onto (Z/p^ρ)^(rank H − 1).
+- Theorem (four slots). [H:P] = p^ρ with ρ = min_i ρ_i. If ρ = 0 the hull has at most three leaves
+  and =thm:three-leaf= applies. Let ρ > 0.
+  Upper bound: retract the nearest leaf i_0 by ρ. By Lemma A, P(L) = P(L′); the hull of L′ has at most
+  three leaves, so P(L′) = H(L′). By Lemma B, p^ρ H(L) ⊂ H(L′), and H(L)/H(L′) is cyclic because both
+  rank-two lattices contain a matching product that is primitive in H(L). So [H:P] ≤ p^ρ.
+  Lower bound: Lemma C with rank H = 2.
+- (2)⇒(3) of =thm:three-leaf= is Lemma C with ρ = 1 and four slots.
+- By-product (new): for 2m free leaves with pendant lengths ≥ ρ, H/P ↠ (Z/p^ρ)^(C_m−1). This matches
+  the uniform-depth sextet (Z/p^d)^3 ⊕ Z/p^(2d) recorded in =notes/C1311/report--veronese-hodge-classes.org=.
+- Also from Lemma A: with the noncrossing basis of =lem:straightening=(2),
+  v_p covol(P) = ½ Σ_{M noncrossing} d(M) − C_m c/2 is linear in the edge lengths. So
+  =prob:piecewise-linear= for P is equivalent to piecewise linearity of covol(H).
+** Removes
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-689c96903687
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+The coordinate computation of =prop:four-branch=; the star/binary split and the formulas D_{1},…,D_{4}
+of the drafted =prop:four-index=; the bracket reduction in =thm:three-leaf= (2)⇒(3).
+** Cost, risk, v2 fit
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-689b7c7aa02e
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Cheap. Risk low: exact check, four slots, index = p^(min ρ) on all trials at p = 2,3,5 (222
+nontrivial); six slots, the by-product on all all-leaf trials and on the star at p = 5 with
+ρ = 1,2 (Smith exponents [2,1,1,1] and [4,2,2,2]); retraction invariance of all matching contents on
+200 sextets. v2 fit: replaces the proof inside C1324 B1 and shortens it; statement of B1 unchanged.
+
+* P2. Balancing in natural generality
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-689abd9c8f5b
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+** Target
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6899fc656bd9
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+=sections/02-kunneth-blocks-and-class-formula.tex= =lem:class-formula=, =rem:row-scaling=;
+=sections/03-balancing.tex= =lem:principal-minors=, =lem:balancing=, =rem:why-balancing=.
+** Current route
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6898a04a11ed
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+A common marking and a 2k×k multiplicity matrix v; the matrix D of paired columns; transversals;
+partner matrix M with integral principal minors; least-mean-cycle argument with potentials.
+** Canonical route
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-68975d0ce153
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- Class formula, intrinsic. For an abelian subvariety Y of any abelian variety A,
+  [Y] ∈ H_2k(A,Z) = Λ^2k H_1(A,Z) is the primitive generator of the line Λ^2k H_1(Y,Q): the Plücker
+  vector of the saturated sublattice H_1(Y,Z). For A = ∏A_i, H_1(A) = ⊕M_i and the Künneth component
+  of multidegree d = (d_i) is the component in ⊗Λ^(d_i) M_i. =lem:class-formula= is the case
+  M_i of rank two, d = (1,…,1); "transversals" are the Plücker coordinates of that multidegree.
+- The torus. Scaling row i by an integer n is composing with [n] on the factor E_i:
+  Y′ = μ_n(Y) for the diagonal isogeny μ_n = ([n_1],…,[n_r]) of A. So the row-scaling group is the
+  torus (Q^×)^r of diagonal quasi-isogenies, acting on abelian subvarieties by
+  Y ↦ (μ_a^(−1) μ_b Y)^0, and the Künneth component of multidegree d is an eigenvector of weight λ^d.
+  The multiplicity matrix and GL_k(Q) are a chart on {abelian subvarieties of A isogenous to E^k}
+  = Gr(k, Hom(E,A)⊗Q) and play no role in the statement.
+- Balancing, general form. Let A = ∏A_i be a product of abelian varieties (or complex tori),
+  Y ⊂ A an abelian subvariety and d a multidegree with [Y]_d ≠ 0. Then some torus translate Y_λ has
+  [Y_λ]_d primitive in ⊗Λ^(d_i) H_1(A_i,Z), on the line Q[Y]_d.
+- Local lemma (valuated Rado with capacities). Let N_1,…,N_r be Z_p-lattices in subspaces of a
+  Q_p-space of dimension Σd_i, and suppose some choice of d_i vectors from each N_i is a basis. Take
+  such a choice B = ∪B_i of least determinant valuation. Then there are integers w_i with
+  Σ p^(w_i) N_i = ⊕ p^(w_i) Z_p B_i.
+  Proof. Put c(j→i) = min valuation of the coefficient on an element of B_i of a vector of N_j. If
+  there is no negative cycle, shortest-path distances give w. Otherwise take a cycle τ of least mean
+  μ < 0 with fewest vertices S, and for each j ∈ S a vector y_j ∈ N_j and b_τ(j) ∈ B_τ(j) realizing
+  c(j→τ(j)). Replacing {b_i}_{i∈S} by {y_j}_{j∈S} keeps d_i vectors in each group and multiplies the
+  determinant by det(A), A_ij = coefficient of b_i in y_j, v(A_ij) ≥ c(j→i). Every term of det(A)
+  has valuation ≥ sμ, with equality only for permutations that are single s-cycles of mean μ. If
+  σ ≠ τ is another such, pick j with i = σ(j) ≠ τ(j): the edge j→i followed by the
+  τ-path from i to j is a cycle C on at most s−1 vertices, and the remaining edges of σ ∪ τ form a
+  closed walk (σ-path i⇝j, then τ-path j⇝i). All cycles have mean ≥ μ and the total is 2sμ, so C has
+  mean μ, contradicting the choice of τ. Hence v(det A) = sμ < 0, contradicting the choice of B.
+  The paper's =lem:principal-minors= is the case of rank-two lattices and d = (1,…,1).
+- The uniqueness step above uses only the Eulerian decomposition of σ ∪ τ; the reduced costs
+  c′ = c − μ, the potentials π and "tight edges" of the present proof are not needed.
+- Conceptual place (remark only): the function t ↦ min_J (v(p_J) + ⟨wt J, t⟩) − ⟨d, t⟩ is the
+  tropical Plücker function restricted to the torus orbit; balancing says its maximum is attained
+  at an integral t at a coordinate of weight exactly d. It is semistable reduction for a torus orbit
+  on a Grassmannian, without ramification, the absence of ramification being the integrality of
+  matroid base polytopes. The Murota pointer in the paper already says the first half.
+** Removes
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-689654da2033
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+The marking, the multiplicity matrix, the hypothesis "mutually isogenous without CM" and the
+restriction to (1,…,1) from =lem:balancing=; the potentials from =lem:principal-minors=.
+** Cost, risk, v2 fit
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6895f34414ee
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Cheap for the potentials-free step and for stating =lem:class-formula= as a Plücker statement.
+Moderate for the general lemma (a block version of the proof must be written out and cold-read).
+Risk low to moderate; the sketch above is complete but unrefereed. v2 fit: optional. It gives
+=prop:abelian-generation= (C1324 B2) its natural language (torus translates of abelian
+subvarieties) and is the form needed by the finite-field companion C1321.
+
+* P3. Apartment and tripod by one argument
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6894427228c4
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+** Target
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6893e4a2d041
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+=prop:apartment=, =thm:three-leaf= (3)⇒(1); =lem:straightening= (currently in 05a).
+** Current route
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6892e5512bbf
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Two leading-word arguments. The tripod one enumerates ballot words on each arm with triangle
+conditions and compares with rank H computed by Clebsch–Gordan and ballot numbers.
+** Canonical route
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6891c3ae4ede
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+State =lem:straightening= in =subsec:local-setting= (it uses only the tree). Then:
+in an order adapted to the tree the noncrossing matching products are a basis of P; if the hull has
+at most three leaves they have pairwise distinct unit leading words, hence are a basis of H by
+=lem:leading-words=(1) and rank H = C_m.
+Proof of distinctness, with the paper's tripod letters (x_i = p^(d_i) v_c, y_i = u_c; arms in order,
+nondecreasing depth on each arm). A same-arm pair i<j has leading word x_i y_j, a cross-arm pair
+y_i y_j, both with unit coefficient (already in the paper). Given the word of a noncrossing
+matching: no cross-arm endpoint lies under a same-arm arc, so on each arm every y closes the most
+recent open x if there is one and is free otherwise; the free letters of the three arms then admit
+exactly one noncrossing matching with no same-arm pair (the 1–3 pairs are outermost, nested). So
+the word determines the matching.
+=prop:apartment= is the case of one arm with the centre at an end of the path.
+** Removes
+:PROPERTIES:
+:ID: org:01a23d2a-b136-70ff-a7c5-6890e903fdfc
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+The count Σ∏d(n_c,k_c), the Clebsch–Gordan sentence and the triangle conditions from
+=thm:three-leaf=; one of two parallel proofs. It also strengthens the statement: an explicit basis
+of H for every hull with at most three leaves, not only P = H.
+** Cost, risk, v2 fit
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc5cab9f0fe1
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Cheap; risk low (pure reorganization of arguments already in the paper). Optional in v2; pairs
+naturally with P1 since both move the bracket formula and =lem:straightening= to the local setting.
+After P1 and P3 the logical order is: bracket formula → Lemma A → straightening → leading words →
+three-leaf criterion → quartet index.
+
+* P4. The duality picture
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc5bb8d6153b
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+** Target
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc5a6ed5ddc3
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+=subsec:marking=, =rem:balanced-words=, =lem:free-row=(2), =rem:why-two-three=, =rem:six-points=,
+the paragraph after =conj:association=.
+** Canonical statements (each is a remark; none changes a proof)
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc59de10b7b4
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- By skew Howe duality for GL_2m × GL_2 on Λ^2m(Q^2m ⊗ V), the SL(V)-invariants are the irreducible
+  GL_2m-module S_(2^m)(Q^2m), highest weight 2ω_m, which is the degree-two part of the Plücker
+  coordinate ring of Gr(m,2m). The multilinear block H⊗Q is its zero-weight space, of dimension the
+  number of standard tableaux of shape (2^m), which is C_m. The map v ↦ Qα(v) is the Plücker
+  embedding, squared, followed by projection to weight zero; =rem:balanced-words= is this
+  statement in coordinates, and Gale invariance is the symmetry U′ ↦ U′^⊥ of Gr(m,2m).
+- Two dual families: test words give ev_w ∈ H^*, tracing the image M_2m of (P^1)^2m in P(H^*)
+  (Kempe's embedding); abelian subvarieties give Qα(v) ∈ P(H). The pairing is det(v_i ⊗ w_i), and it
+  vanishes exactly when the points (v_i,w_i) of P^(m−1)×P^1 lie on a hyperplane of the Segre
+  embedding.
+- m = 3. Five general points of P^2 lie on a unique conic, and the conic has a rational point, so
+  the "Veronese rows" v_j = ν_2(x_j) of =lem:free-row=(2) are the general five rows, not a special
+  choice; x is the Gale transform of the five rows. M_6 is the Segre cubic. The set
+  ℓ_{i,x} = {ev_(x,w_i)} is a line on it, and W(i,x) is the plane of hyperplanes through that line.
+  So =lem:free-row=(2) says: every rational hyperplane of P(H^*) that contains a line ℓ_{i,x} of
+  the Segre cubic is a class Qα(v). On such a plane F_4 = t_5^2 restricts to the square of a
+  quadric (t_5 is quadratic in the free row), and the conic t_5 = 0 is the image of ℓ_{i,x} under
+  the tangent-hyperplane map w ↦ G_S(x,w), which is the six-slot class of =thm:depth-gap=. The
+  identification of G_S with the tangent hyperplane of the Segre cubic is already in
+  =notes/C1311/report--veronese-hodge-classes.org= (section "Six distinct rays").
+- =lem:separation= in this language: for every point ℓ of P(H/pH)^*, some nondegenerate probe line
+  ℓ_{i,t} of the reduced map ev misses ℓ. Steps 2–3 say that otherwise the projection from ℓ would
+  be constant along every coordinate line of ∏P(L_j/pL_j), hence constant, while ev spans.
+** Removes
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc5871185024
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Nothing from the proofs. It replaces three ad hoc appearances (Veronese rows, the count (m−1)^2
+versus C_m − 1, the association identity) by one picture, and it is what makes the eight-slot
+reformulation below visible.
+** Cost, risk, v2 fit
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc5721d01874
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Cheap as remarks. Risk: the names (Kempe embedding, Segre cubic as M_6, and for m = 4 the
+Howard–Millson–Snowden–Vakil cubic and quintic) are recalled, UNVERIFIED here; consult before any
+manuscript sentence. The identities themselves are elementary. v2 fit: one remark after
+=rem:six-points=; not needed for the C1324 items.
+
+* P5. Four types as a Pieri filtration
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc567fa982f2
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+** Target
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc558d4d5951
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+=sections/05a-four-curve-powers.tex=: =lem:merge-kernel=, the induction (∗), Step 3,
+=prop:four-type-smith=.
+** Current route
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc543b9b737a
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Groupings, merge map μ, a kernel lemma with a leading-monomial independence argument, an induction
+on groupings, and a path-unwinding count.
+** Canonical route
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc538d29d6ce
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- For a lattice L of rank two the Koszul sequence
+  0 → Sym^(a−1)(L^*)⊗Λ^2 L^* → Sym^a(L^*)⊗L^* → Sym^(a+1)(L^*) → 0
+  is exact over Z_p. The merge map is its multiplication map tensored with the other groups, and
+  the first equality of =lem:merge-kernel= is its exactness on the left. Iterating gives the Pieri
+  filtration of (L^*)^(⊗n) with pieces Sym^(n−2k)(L^*)⊗det^k, each occurring d(n,k) times; the
+  ballot paths of Step 3 are the Bratteli paths, and d(n,k) is the multiplicity already quoted in
+  the proof of =thm:three-leaf=.
+- The content of (∗) is then one sentence: for H and for P the restricted sequences
+  0 → B_gz·X_(g^−) → X_g → X_(g′) → 0 (X = H or P) are exact and split compatibly by placed classes.
+  Exactness on the right for P is trivial, for H it is the lifting of placed classes; exactness in
+  the middle for P is the second equality of =lem:merge-kernel=, the only non-formal point.
+- The proposition in structural form:
+  H(S) ≅ ⊕_(k_c) (𝓑·Sym^h H_4)^(∏ d(n_c,k_c)) and P(S) ≅ ⊕_(k_c) (𝓑·Sym^h P_4)^(∏ d(n_c,k_c)),
+  compatibly; hence H(S)/P(S) ≅ ⊕ (Sym^h H_4 / Sym^h P_4)^(∏ d). The displayed Smith form is the
+  elementary-divisor reading of Sym^h⟨F,G⟩ / Sym^h⟨F,δG⟩.
+- Framing (remark, UNVERIFIED names): by Lemma A of P1, ⊕_n P is the algebra generated by
+  p^(d_ij/2)[ij], the degeneration of the Plücker algebra of Gr(2,n) attached to the tree metric
+  (the lattice configuration is a point of the tropical Grassmannian), and =lem:straightening= is
+  its straightening law; H is the saturation. The three-leaf criterion says when the degenerate
+  bracket algebra is saturated in multidegree (1,…,1).
+** Removes
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc520da77051
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+The path-unwinding paragraph of Step 3 (quote the multiplicity); the impression that the induction
+is ad hoc. No mathematical step is removed: the second equality of =lem:merge-kernel= stays.
+** Cost, risk, v2 fit
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc513c295d01
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Cheap (exposition). Risk low. v2: optional; do it only if Section 6 is reopened for B1.
+
+* P6. Separation: one grid lemma, and Step 3 over the function field
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc506ba6021d
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+** Target
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc4f61340160
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+=lem:separation= Steps 2–3, =rem:why-probes=, =prop:eight-separation=.
+** Canonical route
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc4e558c2b76
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- Grid lemma: a polynomial of degree at most d_j in the j-th variable that vanishes on a product
+  of sets S_j with |S_j| > d_j is zero (the weak combinatorial Nullstellensatz). It is used with
+  (d,|S|) = (2,3) in =lem:separation= and (4,5) in =prop:eight-separation=, and it is the whole
+  content of =rem:why-probes= and of the restriction p ≥ 5. State it once.
+- Step 3 without closure or density: Step 2 gives polynomial identities over F_p. Let K be the
+  fraction field of F_p[w,w′]. Each Φ(w^(j)) is a nonzero vector over K (Φ ≠ 0 and w^(j) has
+  independent coordinates), consecutive ones are proportional over K by Step 2, so Φ(w) ∧ Φ(w′) = 0
+  in K, hence as a polynomial, and evaluating at words bounds the span of the values by a line.
+** Removes
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc4d9c9f3867
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+The passage to an algebraic closure and the open-dense argument; one duplicated interpolation.
+** Cost, risk, v2 fit
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc4c2f1c6008
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Free to cheap; risk none. v2: optional polish.
+
+* P7. Appendix A: what can and cannot shrink
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc4b523392da
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- Principle behind criteria (1)–(2): order filtration. With frame coordinates u(w) and
+  ν_N(h) = min_w (v(h(w)) + N|w|), H at depth N is {ν_N ≥ 0}. A basis at depth N_0 whose elements
+  attain ν only on words of one length k_j, with slack, and whose leading parts are independent
+  modulo p, rescales to a basis p^(−(N−N_0)k_j) h_j at every N ≥ N_0 with the same reductions.
+  Criterion (1) is this slack condition for the forms G_B. Stating the principle once would turn
+  "it follows that for all N ≥ 3" into a lemma and explain the slope in N for every elementary
+  divisor, not only for Z_S.
+- Trimming: Π is spanned by products over two-block splits (finer partitions factor through
+  them), so in criterion (3) only the two-block minimum is used by the proof; the three- and
+  four-block minima are diagnostics.
+- No conceptual replacement of the certificate was found. P1 bounds H/P, not H/Π, and the general
+  shortest-arm law is false (C1323). The intercept N−2 stays computational.
+- Cost substantial for a new certificate, small gain; not recommended for v2.
+
+* P8. Smaller canonical restatements
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc4a0c22d483
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- =lem:cm-slots=, normal form. The paragraph proving L_i = ⟨1, p^(c_i) t⟩ is the statement that a
+  lattice in a quadratic étale Q_p-algebra is a principal ideal of its multiplier ring
+  Z_p + p^(c_i) O_K. Naming it shortens nothing essential (the paper's argument is complete and
+  short) but tells the reader that c_i is the local conductor exponent of End(E_i). Free.
+- =thm:depth-gap= Step 1. The contraction κ is the Clebsch–Gordan (Koszul) map
+  Sym^(r−1)V ⊗ V → Sym^(r−2)V ⊗ Λ^2 V with kernel the polarized Sym^r V; the same sequence with r = 3
+  is the inclusion Sym^3 V ⊂ Sym^2 V ⊗ V used in =lem:free-row=(2). One sentence would link the two.
+  Free.
+- =thm:depth-gap= Step 3. Since each Z_P reduces to one coordinate vector, H/pH is the coordinate
+  subspace spanned by the selector words, so the number of selectors is exactly C_m. I found no
+  shorter count than the plane-tree bijection (the obvious suffix condition on words is necessary
+  but not sufficient: 101000 is not a selector). Leave as is.
+- =lem:free-row=(2) with U = Sym^2 V is SL(V)-equivariant: Sym^2 V ⊗ V = Sym^3 V ⊕ V, x^2 ⊗ x ∈ Sym^3 V,
+  and W′ = ker(H → V^*) has rank C_3 − 2 = 3 = dim U. Already essentially the paper's proof.
+
+* Eight slots: a canonical reformulation
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc495a5bfc18
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+All identities here are elementary and were checked exactly; names of classical objects are
+recalled and UNVERIFIED (Howard–Millson–Snowden–Vakil, "The geometry of eight points in projective
+space"; consult before citing).
+
+1. Segre rows. Eight general points of P^3 lie on a pencil of quadrics, so on a smooth quadric
+   P^1×P^1 ⊂ P(V⊗V′). Hence the general rank-four 8×4 matrix has, up to GL_4, rows
+   v_i = w_i ⊗ w_i′. Exact check: the differential of (w,w′) ↦ Qα(w⊗w′) has rank 10, the same as for
+   general v, so Segre-type octets are dense in the nine-dimensional family of lines Qα(v). Over Q
+   the quadric may be non-split; then w′ is the conjugate of w over a quadratic field.
+2. The trilinear determinant. Put T(w,w′,w″) = det(w_i ⊗ w_i′ ⊗ w_i″)_{i=1..8}, a determinant in the
+   eight-dimensional space V⊗V⊗V. By definition α(w⊗w′) = T(w,w′,·). Checked: T is totally symmetric
+   in (w,w′,w″), T(w,w,·) = 0, and T changes sign under a transposition of slots. It is invariant
+   under three independent copies of SL_2. So T is a symmetric trilinear form on H^*, a cubic
+   C ∈ Sym^3(H⊗Q) that is S_8-skew and singular along M_8, and
+   {classes of abelian fourfolds} ⊇ { primitive vectors on the lines Q·T(ξ,η,·) : ξ,η ∈ M_8(Q) },
+   with equality up to the non-split and non-quadric cases. (Recalled: HMSV prove that the skew
+   cubic is unique, that M_8 is its singular locus, and that the gradient map contracts the secant
+   variety of M_8 onto the Gale quotient of octets in P^3, the singular locus of the dual quintic.
+   The formula for T makes these visible but I did not verify the identification.)
+   The analogous form for six slots, det of w_i w_i′ ⊗ w_i″ in Sym^2 V ⊗ V, is symmetric only in
+   its first two arguments (checked), so total symmetry is special to dim U = 4 = 2·2.
+3. Reformulated target. With τ(ξ,η) = T(ξ,η,·) : Sym^2(H^*) → H⊗Q, =conj:association= for m = 4,
+   restricted to split-quadric octets, reads:
+   H = Π + ⟨ primitive vectors on Q·τ(ev_w, ev_w′) : w, w′ ∈ V^8 ⟩.
+   Everything now lives on (P^1)^8, where the slot lattices are vertices and w_i, w_i′ are ends of
+   the tree. By C1318 B3, τ(ev_w, ev_w′) ∈ P for integral data, so a class outside P+pH arises only
+   where τ(ev_w, ev_w′) is divisible beyond its generic content, that is, p-adically near the zero
+   locus of τ on M_8×M_8. That locus is the unstable locus (no complementary pair of bases among the
+   rows w_i⊗w_i′); its largest stratum is the diagonal.
+4. The second-order family is the normal expansion along the diagonal. Verified identity, with
+   ε_a = det(w_a,δ_a):
+   T(w, w+tδ, u) = −(t²/4) Σ_{a<b} (−1)^(a+b) ε_a ε_b · det(u_a,u_b) · G_{S∖{a,b}}(w;u) + O(t³),
+   where G_B is the six-slot Veronese class of =thm:depth-gap=. So the jet class is a quadratic form
+   in ε ∈ Q^8 with values in the span of the products [ab]·G_{S∖ab} ⊂ Π⊗Q; it lies in Π rationally
+   and can leave Π only through its content. This is the "detection needs second-order jets" of
+   =notes/C1320/report--octet-last-row.org= in closed form, and it reduces the detecting-locus
+   question to the content of one explicit quadratic form in ε with coefficients in six-slot
+   classes, for which =thm:six-slots= and P1 give control.
+5. Two concrete questions this suggests for the C1320 lane (not allocated here):
+   (a) for w ∈ ∏L_i fixed, compute the lattice generated by the saturations of the jet classes
+   J(w;ε), ε ∈ Z_p^8, modulo Π; (b) the other unstable strata (five rows on a plane section
+   w′ = g·w on five slots, g ∈ PGL_2) give further normal expansions of the same kind, with
+   leading terms products of a four-slot and a lower Veronese class.
+6. Why =prop:eight-separation= does not close: W(a,b;t) is the annihilator of the span of a quadric
+   surface ev(t;·,·) ⊂ M_8, a P^9; the classes available in it form the six-dimensional family the
+   appendix describes. In the τ-language one needs pairs (ξ,η) with τ(ξ,η) vanishing on that
+   surface; P1's Lemma C suggests replacing vanishing by vanishing modulo p^ρ, which is the right
+   notion when the six pinned slots are deep (compare the five-pin and seven-pin reports of C1320).
+
+* Checks run
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc48d6aadf45
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+Session scratchpad
+=/tmp/claude-1000/-home-tavis-src-othello/7be10e92-d4c2-4682-b9a8-2dc2db2a74d4/scratchpad/canon/=
+(not durable). PARI/GP via =nix shell nixpkgs#pari --command gp -q -s 2G FILE </dev/null=.
+| Script   | What it shows                                                                    |
+|----------+----------------------------------------------------------------------------------|
+| prune.gp | four slots: index is p^(min rho); six slots: the by-product of P1; the star case |
+| cubic.gp | retraction keeps all matching contents; T symmetric, T(a,a,.)=0, slot swap sign  |
+| rank.gp  | differential rank of alpha: Segre-type octets, general octets, split sextet rows |
+| t3.gp    | six-slot analogue symmetric in two arguments only; vanishing on a probe line     |
+| jet.gp   | the second-order coefficient of T(w,w+t*delta,u) against the jet formula         |
+Core routines, for replay (lattices are 2×2 integer matrices, columns a basis, in one marking):
+#+begin_src gp
+d2(a,b)=a[1]*b[2]-a[2]*b[1];
+vv(x,p)=if(x==0,10^6,valuation(x,p));
+dist(A,B,p)={my(X=A^-1*B);vv(matdet(X),p)-2*vecmin(vector(4,k,vv(X[(k-1)\2+1,(k-1)%2+1],p)))};
+matchings(s)={my(n=#s,res=List());if(n==0,return([[]]));
+  for(i=2,n,my(rest=vecextract(s,setminus([2..n],[i])));
+    foreach(matchings(rest),M,listput(res,concat([[s[1],s[i]]],M))));Vec(res)};
+words(k)=vector(2^k,t,vector(k,j,bittest(t-1,j-1)+1));
+Vmat(Ls)={my(k=#Ls,W=words(k),M=matchings([1..k]));
+  matrix(#W,#M,r,c,my(w=vector(k,j,Ls[j][,W[r][j]]));prod(t=1,#M[c],d2(w[M[c][t][1]],w[M[c][t][2]])))};
+Hbasis(Ls)=matkerint(matker(Vmat(Ls)~)~);
+Pgens(Ls)={my(V=Vmat(Ls));matrix(#V[,1],#V,r,c,V[r,c]/content(V[,c]))};
+pend(Ls,p)={my(n=#Ls,D=matrix(n,n,i,j,dist(Ls[i],Ls[j],p)));
+  vector(n,i,my(m=10^6);for(j=1,n,for(k=j+1,n,if(j!=i&&k!=i,m=min(m,(D[i,j]+D[i,k]-D[j,k])/2))));m)};
+quotP(Ls,p)={my(H=Hbasis(Ls),X=matsolve(H~*H,H~*Pgens(Ls)));apply(x->valuation(x,p),matsnf(X,4))};
+\\ star, six slots, p=5, rho=2: quotP gives [4,2,2,2]
+kr(a,b)=concat(vector(#a,i,a[i]*b));
+T(w,w1,w2)=matdet(Mat(vector(8,i,kr(kr(w[i],w1[i]),w2[i])~)));
+sq(a,b)=[a[1]*b[1],a[1]*b[2]+a[2]*b[1],a[2]*b[2]];
+G6(w,u,idx)=matdet(Mat(vector(6,i,kr(sq(w[idx[i]],w[idx[i]]),u[idx[i]])~)));
+\\ jet: polcoef(T(w,vector(8,i,w[i]+'t*dl[i]),u),2) == -1/4 * sum over a<b of
+\\   (-1)^(a+b)*d2(w[a],dl[a])*d2(w[b],dl[b])*d2(u[a],u[b])*G6(w,u,setminus([1..8],[a,b]))
+#+end_src
+Pgens uses that a product of primitive brackets on disjoint slots is primitive, so each matching
+form divided by its content is the product of primitive brackets up to a unit.
+
+* Open points
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc47d04e7c88
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- P2's general lemma and P1's Lemmas A–C are new text; each needs a cold read before entering the
+  manuscript. P1 is the only one that changes a v2 item (the proof of =prop:four-index=).
+- The HMSV, Kempe, Segre-cubic and tropical-Grassmannian names in P4, P5 and the eight-slot section
+  are recalled, not consulted. No absence-of-prior-work claim is made anywhere in this report.
+- No genuine new mystery arose. The intercept N−2 of =prop:eightfold-families= and a tree formula
+  for H/Π remain where C1323 left them.
+
+* Recommended routing
+:PROPERTIES:
+:ID: org:01a23d2a-b135-75a4-8707-fc4665dae13e
+:ADDED: [2026-12-03 Thu 11:28]
+:END:
+- v2 (C1324): adopt P1 inside B1; adopt P3 if Section 6 is reorganized for B1; P6 polish at will.
+- v2 optional: P2 (potentials-free step now; general statement after a cold read), P5 exposition,
+  one P4 remark after a literature consult.
+- C1320 lane: the eight-slot reformulation, items 3–5.
