@@ -76,7 +76,8 @@ gp -fq -s 256M octet-depth.gp </dev/null | cmp - octet-depth.json
 
 The [verification guide](verification/README.md) gives the independent rank
 replay and the further checks of four-slot transfer, six-slot generation,
-covolume normalization and the four-curve elementary divisors.
+covolume normalization, the four-curve elementary divisors and a
+clustered six-curve family at two.
 
 To build the manuscript, run `make` from this directory; `make check` also
 fails on LaTeX warnings.

@@ -35,10 +35,12 @@ From `verification/checks/`, run the following comparisons. They test the hand p
 ```sh
 set -euo pipefail
 sha256sum -c SHA256SUMS
-for name in free-row-generation balancing-independent four-type-powers; do
+for name in free-row-generation clustered-sextets balancing-independent four-type-powers; do
   gp -fq -s 512M "$name.gp" </dev/null | cmp - "$name.json"
 done
 (cd ../octet && gp -fq -s 64M quartet-transfer.gp </dev/null | cmp - quartet-transfer.json)
 ```
 
-The free-row and four-type generators also emit six and three binary rank jobs, respectively. Use `FREE_ROW_RANKS=1` or `FOUR_TYPE_RANKS=1` and the rank comparison above.
+`clustered-sextets.gp` treats a family of six mutually isogenous curves at the prime two with fixed rays and growing depth `N`. Its quotient by products on proper supports is cyclic of order `2^(N-1)`, an instance of Corollary 7.7; no proof in the text depends on it. `free-row-generation.gp` also loads its routines.
+
+The free-row, clustered-sextet and four-type generators also emit six, sixty-seven and three binary rank jobs, respectively. Use `FREE_ROW_RANKS=1`, `CLUSTER_RANKS=1` or `FOUR_TYPE_RANKS=1` and the rank comparison above, with the final count set to the number of jobs.
