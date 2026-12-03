@@ -91,7 +91,7 @@ the fixed-party logical phase, the four-copy separator, the transport divisor,
 and the party-extension splitting consequences.
 """
 
-readme_anchor = "  ordinary nodes."
+readme_anchor = "  axiom audit."
 
 readme_bullet = """- `trust/manifests/mds_css_transversal_groups.json` records the diagonal
   isoduality boundary: the multiplier line and nullity test, the exact
