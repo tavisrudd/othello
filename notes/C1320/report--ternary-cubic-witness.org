@@ -1,0 +1,70 @@
+#+title: A cubic-pin association completes the ternary input (2,5)
+#+date: 2026-12-03
+
+* Result
+
+On the ten rays with slopes 0 through 9, assign the first six depth
+\(b+g\) and the other four depth \(b\), at the prime three. At \((b,g)=(2,5)\)
+the proper products have rank 41 modulo three. One association with
+cubic rows on the six deep slots raises this to 42. Thus proper products
+and the association generate the full local Hodge lattice at three
+for this input.
+
+| \((b,g)\) | Proper products | With the cubic-pin associations |
+|---------+-----------------+---------------------------------|
+| (2,5)   |              41 |                              42 |
+| (3,2)   |              40 |                              41 |
+| (3,5)   |              39 |                              41 |
+
+* Multiplicity plane
+
+For slopes \(t=0,\ldots,5\), take the rows \((1,t,t^2,t^3,0)\). At each
+remaining slope \(t\), choose \(s\) and use the multiplicity row
+\[
+ (s,x_1,x_2,x_3,1),\qquad x_1=ts+1,\quad x_2=tx_1+1,\quad x_3=tx_2.
+\]
+Take the four choices of \(s\) to be \((-1,-1,-1,-1)\) for the first
+input and \((0,-1,-1,-1)\) for the second. Use both planes for the third
+input. The [[file:report--decet-progression.org][association determinant construction]]
+identifies the primitive generator of each determinant line with the
+multilinear projection of an abelian subvariety class.
+
+The choice of free rows controls the low-weight words. Write each
+first test row as \((m,tm)\) in the two five-coordinate blocks.
+The quotient by the span of the six first pin rows can be expressed,
+on these graph vectors, by the five coordinates
+\[
+ (tm_0-m_1,tm_1-m_2,tm_2-m_3,m_4,tm_4).
+\]
+Each free first row maps to \((-1,-1,0,1,t)\). The first test rows
+therefore span at most seven dimensions. Every nonzero word requires
+at least three second tests in total and at least one second pin test,
+since six first pin rows span only five dimensions. The exact checker
+then retains the extra valuation contributed by the slope differences
+and divides by the content of the full determinant.
+
+* Replay
+
+From the repository root run
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/ternary-cubic-witness.gp > /tmp/ternary-cubic-witness.out
+cmp /tmp/ternary-cubic-witness.out notes/C1320/ternary-cubic-witness.out
+sha256sum -c notes/C1320/ternary-cubic-witness.sha256
+#+end_src
+
+The checker takes all 1,024 word determinants directly and normalizes
+by their integer greatest common divisor. It verifies membership in
+the rational Hodge space by reconstructing every word from 42 word
+coordinates chosen by a unit minor. In the first input the content
+has valuation 13 at three. Word 195 in one-based indexing, with second
+tests at zero-based labels 1, 6 and 7, has residue 2 after normalization.
+The checker derives the proper product columns from each split into
+blocks of sizes 2 and 8 or 4 and 6. It checks the accumulated ranks
+after including each normalized determinant. The trusted boundary is
+PARI/GP exact arithmetic and the tracked noncrossing matching generator.
+The reconstruction checks the determinant against the independent
+matching description of the word space.
+
+The checksum manifest includes the generator, its output and the
+matching dependency. Their sizes are respectively 1,971, 161 and 7,283 bytes.
