@@ -96,3 +96,18 @@ with the audit's novelty rows, and the verification README restructured.
   cubic bridge remark.
 - Discrepancies with the canonical table are listed in the ledger section
   "Reconciliation with the canonical table".
+- Round 2 (2026-12-02): the cold referee report
+  (=notes/C1318/cold-referee-report.md=) recommends major revision; its only
+  major item is the kernel equality for bracket products in the four-type
+  proposition. Minor comments addressed; style-guide protocol steps 1 to 3
+  and 8 run as a pass over all statements, the introduction and the evidence
+  table. Protocol findings fixed: missing hypotheses in the class-formula
+  lemma and in two sentences of the introduction's overview; a clash of two
+  definitions of W in the free-row lemma; a wrong pointer ("the last of
+  them") and unlisted standard imports in the evidence section; a duplicated
+  "one division" paragraph. The fallback for the four-curve theorem is
+  =papers/elliptic-integral-hodge/sections/05a-four-curve-powers-fallback.tex=
+  (compiles when swapped in; not an input).
+- Bibliography: no further fields could be completed from the consulted
+  sources of the C1314 audit; the UNVERIFIED comments in =refs.bib= stand.
+

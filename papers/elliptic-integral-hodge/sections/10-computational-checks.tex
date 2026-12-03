@@ -1,9 +1,12 @@
 \section{Evidence and computational checks}\label{sec:computational-checks}
 
-This section states, once, on what each result rests.  File names,
-digests and replay commands are in the file
-\texttt{verification/README.md} that accompanies the source.  There is
-no formal proof development for this paper.
+This section states, once, on what each result rests.  The programs,
+their certificates, the digests of both and the commands that
+regenerate and check them form a supplement archived in the repository
+of this paper.  There is no formal proof development for this paper.
+% UNVERIFIED: no public identifier for the supplement exists yet; add
+% the archival reference at release (verification/README.md lists the
+% bundles and their present locations in the source repository).
 
 \begin{center}
 \small
@@ -23,7 +26,10 @@ Imported by citation &
   the Lefschetz theorem on \((1,1)\)-classes; the product theorem for
   Hodge groups \cite{Imai}, used in
   Proposition~\ref{prop:kunneth-reduction}; the theorem of Sauer used
-  in Proposition~\ref{prop:eight-separation}; the results of
+  in Proposition~\ref{prop:eight-separation}; standard facts used
+  without reference: the noncrossing basis of the invariants of
+  \(\SL_2\), the Clebsch--Gordan rule, the ballot numbers and the number
+  of plane trees; the results of
   \cite{Voisin} and of the companion paper used in the coda.
   Remark~\ref{rem:fourier} cites \cite{BeckmannDeGaayFortman} for an
   alternative derivation and is not an input.\\
@@ -81,7 +87,7 @@ certificate byte for byte and recomputed all \(262\) ranks with an
 independent elimination over \(\F_2\).  The determinant routines are
 shared between the generator and the cross-checks listed below, so the
 normalization of Lemma~\ref{lem:class-formula} is tested independently
-only by the last of them.  Away from the prime two the eight lattices
+only by the independent Pl\"ucker computation.  Away from the prime two the eight lattices
 coincide, and no computation is involved there.
 
 \paragraph{Cross-checks of statements proved in the text.}
@@ -112,7 +118,5 @@ Ten-factor control &
 \bottomrule
 \end{tabular}
 \end{center}
-An internal review also tested Lemma~\ref{lem:separation} on nine
-further products of six curves and the count of selectors in
-Theorem~\ref{thm:depth-gap} up to twelve slots; those runs were not
-archived and are mentioned only as history.
+Each computation in this table is in the supplement with its
+certificate.

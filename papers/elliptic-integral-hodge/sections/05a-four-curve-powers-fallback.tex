@@ -1,0 +1,293 @@
+% FALLBACK for Section sec:four-curve-powers.  NOT \input by the main file.
+%
+% Use this file in place of sections/05a-four-curve-powers.tex if the
+% kernel equality ker(mu | P_g) = [u_g,u_z] P_{g^-} (cold referee report,
+% item 6) is not proved in time.  It replaces Theorem thm:four-curve-powers
+% by (i) a proposition covering what is proved in the text and the two
+% products that were computed, and (ii) a conjecture for all
+% multiplicities, with the missing equality stated as a conjecture of its
+% own.  Theorem thm:main is then the only headline theorem.
+%
+% EDITS REQUIRED ELSEWHERE WHEN SWITCHING.
+%
+% 1. elliptic_integral_hodge.tex: \input this file instead of
+%    sections/05a-four-curve-powers.  Abstract: replace
+%      "The integral Hodge conjecture holds on \(A\) in every degree when
+%       each isogeny class without complex multiplication occurs at most
+%       seven times among the factors, and on every power of a product of
+%       four elliptic curves."
+%    by
+%      "The integral Hodge conjecture holds on \(A\) in every degree when
+%       each isogeny class without complex multiplication occurs at most
+%       seven times among the factors."
+%
+% 2. sections/01-introduction.tex:
+%    a. Delete Theorem thm:four-curve-powers, the sentence "A second
+%       theorem covers arbitrarily many factors drawn from four curves."
+%       and the paragraph "The two theorems overlap ...".
+%    b. Strategy paragraph, last sentence: "The proof of
+%       Theorem~\ref{thm:main} uses no computation."
+%    c. Further results, add after the sentence on
+%       Corollary cor:unbounded-order:
+%      "For four mutually isogenous curves without complex multiplication
+%       we conjecture that one abelian surface and divisors generate the
+%       integral Hodge classes on every product of powers of the curves
+%       (Conjecture~\ref{conj:four-curve-powers}); we prove this when the
+%       curves have complex multiplication or are not mutually isogenous,
+%       and verify it by computation on two products of eight curves
+%       (Proposition~\ref{prop:four-curve-cases})."
+%       and change "One statement of the paper is computer-assisted,
+%       Proposition prop:eightfold-families in the appendix" to "Two
+%       statements of the paper are computer-assisted,
+%       Proposition~\ref{prop:four-curve-cases}(2) and
+%       Proposition~\ref{prop:eightfold-families}".
+%    d. Last paragraph (Question 5.3): replace
+%       "Theorem~\ref{thm:four-curve-powers}" by
+%       "Proposition~\ref{prop:four-curve-cases}" (ledger row N7 must be
+%       edited first; the row comes before the manuscript).
+%
+% 3. sections/10-computational-checks.tex: in the first table, drop the
+%    sentence on Theorem thm:four-curve-powers from "Proved in the text"
+%    and add Proposition~\ref{prop:four-curve-cases}(1) there; under
+%    "Certificate-checked computation" add
+%    Proposition~\ref{prop:four-curve-cases}(2); move the row "Powers of
+%    two four-curve products" of the cross-check table to a paragraph
+%    "The computation behind Proposition prop:four-curve-cases(2)"
+%    (domain: the 256 word coordinates of the eight-slot block for the
+%    two quartets; generators: the matching products, the 48 products of
+%    one placed surface class with a matching product on the other four
+%    slots, and one product of two placed surface classes; acceptance:
+%    nonzero Smith factors (1^12, D, D^2), (1^13, D), (1^14); exact integer
+%    arithmetic in PARI/GP 2.17.3; ranks modulo two recomputed by a
+%    second program for the binary quartet only; no independent replay
+%    on record).
+%
+% 4. sections/11-open-problems.tex: in the paragraph after Problem
+%    prob:eight-slots replace "when the slot lattices occupy at most four
+%    homothety classes at each prime (Remark rem:four-types-local)" by
+%    "for the two products of Proposition~\ref{prop:four-curve-cases}(2)";
+%    after Problem prob:piecewise-linear replace the reference to
+%    Proposition prop:four-type-smith by
+%    Conjecture~\ref{conj:four-type-smith}.
+%
+% 5. Ledger row A18, README and verification/README.md: restate
+%    accordingly (A18 becomes "proposition for computed multiplicities;
+%    conjecture in general"; four-type-powers becomes a v1 dependency).
+%
+% Labels defined here: sec:four-curve-powers, lem:identified-slots,
+% prop:four-curve-cases, conj:merge-kernel, conj:four-type-smith,
+% conj:four-curve-powers.  Labels that disappear: thm:four-curve-powers,
+% prop:four-type-smith, rem:four-types-local, eq:merge-kernels.
+
+\section{Powers of a product of four elliptic curves}
+\label{sec:four-curve-powers}
+
+Theorem~\ref{thm:main} bounds the number of singleton slots in one
+isogeny class.  For products of powers of four curves we expect that no
+bound is needed.  This section proves that in the cases where divisors
+suffice, verifies it by computation on two products of eight curves,
+and states the general case as a conjecture together with the one
+lattice statement that is missing from a proof.  Nothing in the proof
+of Theorem~\ref{thm:main} depends on this section.
+
+\subsection{What is proved}
+
+Fix a prime \(p\) and lattices \(L_1,\dots,L_4\) in \(V_p=V\otimes\Q_p\),
+the \emph{types}; they need not be distinct.  Let \(H_4\) be the lattice
+of \(\SL(V_p)\)-invariant forms that are integral on
+\(L_1\times\dots\times L_4\) and \(P_4\subset H_4\) the span of the three
+products of two primitive brackets (Example~\ref{ex:two-slots}).  A
+product \(F\) of two primitive brackets on disjoint slots is primitive
+in \(H_4\), so \(H_4=\langle F,G\rangle\) for some \(G\), and
+\(P_4=\langle F,\delta G\rangle\) with \(\delta=[H_4:P_4]\) a power of
+\(p\).
+
+For integers \(a_1,\dots,a_4\ge0\) let \(T_a\) be the lattice of
+polynomial functions of four vectors \(u_c\in V_p\), homogeneous of
+degree \(a_c\) in \(u_c\), whose coefficients in the coordinates of
+\(u_c\) with respect to a basis of \(L_c\) lie in \(\Z_p\).  Let
+\(H_a\subset T_a\) be the saturated sublattice of \(\SL(V_p)\)-invariant
+functions and \(P_a\subset H_a\) the span of the monomials in the six
+primitive brackets \([u_c,u_{c'}]\).
+
+\begin{lemma}[Identified slots]\label{lem:identified-slots}
+Put \(s=\frac12\sum_ca_c\).  If \(s\) is not an integer or
+\(\max_ca_c>s\), then \(H_a=0\).  Otherwise let
+\(h=\min(\min_ca_c,\ s-\max_ca_c)\).  There is a product
+\(\mathcal B\) of primitive brackets such that
+\[
+  H_a=\bigoplus_{j=0}^h\Z_p\,\mathcal BF^{h-j}G^j,\qquad
+  P_a=\bigoplus_{j=0}^h\Z_p\,\mathcal BF^{h-j}(\delta G)^j .
+\]
+In particular \(H_a/P_a\cong\bigoplus_{j=0}^h\Z_p/\delta^j\).
+\end{lemma}
+
+\begin{proof}
+The invariants of multidegree \(a\) are spanned over \(\Q_p\) by the
+monomials \(\prod[u_c,u_{c'}]^{e_{cc'}}\) with \(\sum_{c'}e_{cc'}=a_c\).
+For opposite pairs the exponents satisfy \(e_{12}-e_{34}=a_1+a_2-s\),
+and similarly for the other two pairs.  Dividing each monomial by the
+forced part \(\mathcal B\), a fixed product of primitive brackets, leaves
+a product of \(h\) of the three matching products of the four types.
+These span the two-dimensional space \(H_4\otimes\Q_p\), so the
+invariants of multidegree \(a\) are
+\(\mathcal B\cdot\Sym^h(H_4\otimes\Q_p)\), of dimension \(h+1\), in the
+admissible case and zero otherwise.  The functions \(F\) and \(G\) are
+independent modulo \(p\) as polynomials because \(H_4\) is saturated;
+their ratio is then transcendental over \(\F_p\), and \(\mathcal B\) is
+nonzero modulo \(p\).  So the functions \(\mathcal BF^{h-j}G^j\) are
+independent modulo \(p\) and form a basis of the saturated lattice
+\(H_a\).  Every monomial in primitive brackets is \(\mathcal B\) times a
+product of \(h\) elements of \(P_4=\langle F,\delta G\rangle\), which
+gives the basis of \(P_a\).
+\end{proof}
+
+Lemma~\ref{lem:identified-slots} concerns the lattices obtained by
+giving all slots of one type the same test vector.  The Hodge classes of
+a product of powers live in the lattices with separate slots, and the
+passage between the two is the open point; see
+Conjecture~\ref{conj:merge-kernel}.
+
+\begin{proposition}[Cases of the conjecture]\label{prop:four-curve-cases}
+Let \(E_1,\dots,E_4\) be complex elliptic curves, let
+\(n_1,\dots,n_4\ge0\), and put \(B=\prod_{i=1}^4E_i^{n_i}\).
+\begin{enumerate}
+\item If the four curves are not mutually isogenous, or have complex
+  multiplication, then products of divisor classes generate the integral
+  Hodge classes on \(B\), and every integral Hodge class on \(B\) is an
+  integral combination of classes of abelian subvarieties.
+\item (Computer-assisted.)  Let \(E\) be a curve without complex
+  multiplication, \(e,f\) a basis of \(H^1(E,\Z)\), and let
+  \(E_1,\dots,E_4\) be the curves isogenous to \(E\) with slot lattices
+  either
+  \[
+   \langle2e,f\rangle,\quad\langle e+f,2f\rangle,\quad
+   \langle e,4f\rangle,\quad\langle e+2f,4f\rangle
+  \]
+  or
+  \[
+   \langle e,9f\rangle,\quad\langle e+f,27f\rangle,\quad
+   \langle e+2f,81f\rangle,\quad\langle f,243e\rangle .
+  \]
+  Let \(Y\subset E_1\times\dots\times E_4\) be the abelian surface of the
+  multiplicity matrix with rows \((1,1),(1,-1),(1,0),(0,1)\) in the first
+  case and \((1,0),(1,1),(1,2),(0,1)\) in the second, and put \(D=2\),
+  respectively \(D=9\).  Let \(n_1=\dots=n_4=2\), let \(H\) be the
+  multilinear Hodge lattice of the eight factors of \(B\), and \(P\subset
+  H\) the span of products of divisor classes.  Then
+  \(H/P\cong\Z/D\oplus\Z/D^2\), and \(H\) is spanned by \(P\), by the
+  products of one class \(\pi[Y]\), placed on one copy of each curve,
+  with products of divisor classes on the other four factors, and by one
+  product of two classes \(\pi[Y]\) on complementary factors.
+  Consequently every integral Hodge class on \(B\) is algebraic.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition~\ref{prop:kunneth-reduction} it suffices to treat the
+multilinear Hodge lattices \(H(S)\) of one isogeny class.  For a class
+with complex multiplication, Lemma~\ref{lem:cm-slots} applies.  If the
+four curves are not mutually isogenous, an isogeny class without complex
+multiplication contains at most three of them, its slot lattices occupy
+at most three vertices of the tree at each prime, and products of
+divisors generate by Theorem~\ref{thm:three-leaf}.  On a product of
+elliptic curves every divisor class is an integral combination of
+classes of abelian subvarieties: the components on single factors are
+multiples of point classes, and a component in \(H^1(E_i)\otimes
+H^1(E_j)\) is the class of the graph of a homomorphism \(E_i\to E_j\)
+minus classes from the single factors.  A product of classes of abelian
+subvarieties is again such a combination, because general translates of
+two abelian subvarieties are disjoint or meet transversally in
+translates of components of the intersection of the two subgroups, and
+translation does not change cohomology classes.
+
+(2) The statements about \(H\) and \(P\) are the result of the exact
+computation described in Section~\ref{sec:computational-checks}: the
+Smith normal forms of the three lattices spanned by the listed classes,
+in the \(256\) word coordinates, have nonzero factors
+\((1^{12},D,D^2)\), \((1^{13},D)\) and \((1^{14})\), and \(H\) is the
+saturated lattice of rank fourteen.  The classes \(\pi[Y]\) are
+algebraic, so every class in \(H\) is algebraic.  The other blocks of
+\(B\) have at most six singleton slots and are covered by
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\subsection{What is conjectured}
+
+Consider a finite family \(S\) of slots, each with a test lattice
+homothetic to one of the types, with \(n_c\) slots of type \(c\); let
+\(H(S)\) and \(P(S)\) be as in Subsection~\ref{subsec:local-setting}.  A
+\emph{grouping} \(\mathfrak g\) of \(S\) is a partition of \(S\) into
+groups of slots of the same type.  Let \(T_{\mathfrak g}\) be the lattice
+of polynomial functions with one variable \(u_g\in V_p\) for each group
+\(g\), homogeneous of degree \(|g|\) in \(u_g\), with coefficients in
+\(\Z_p\) in the coordinates of a basis of the type; let
+\(H_{\mathfrak g}\subset T_{\mathfrak g}\) be the saturated sublattice of
+invariant functions, and \(P_{\mathfrak g}\) the image of \(P(S)\) under
+the substitution of \(u_g\) for the test vectors of all slots of \(g\).
+If \(\mathfrak g'\) is obtained from \(\mathfrak g\) by merging a group
+\(g\) with a singleton group \(\{z\}\) of the same type, substituting
+\(u_g\) for \(u_z\) defines the merge map
+\(\mu\colon T_{\mathfrak g}\to T_{\mathfrak g'}\).  Let \(\mathfrak g^-\) be
+the grouping of \(S\setminus\{z,z'\}\), for a slot \(z'\in g\), in which
+\(g\) is replaced by \(g\setminus\{z'\}\).  Then
+\[
+  [u_g,u_z]\,P_{\mathfrak g^-}\ \subset\ \ker(\mu|P_{\mathfrak g})
+  \ \subset\ \ker(\mu|H_{\mathfrak g})=[u_g,u_z]\,H_{\mathfrak g^-},
+\]
+the equality holding because a relation \(x(u_g)P+y(u_g)Q=0\) between
+polynomials over \(\Z_p\) forces \((P,Q)=(-y(u_g)R,\,x(u_g)R)\).
+
+\begin{conjecture}[Kernel of the merge map on bracket products]
+\label{conj:merge-kernel}
+For every grouping and every merge map as above,
+\[
+  \ker(\mu|P_{\mathfrak g})=[u_g,u_z]\,P_{\mathfrak g^-} .
+\]
+\end{conjecture}
+
+Dividing an integral invariant function by a primitive bracket keeps it
+integral, but it is not clear that it keeps it in the lattice spanned by
+products of primitive brackets; this is the content of the conjecture,
+and it includes the residue characteristic two.  With it, an induction
+from coarser to finer groupings starting from
+Lemma~\ref{lem:identified-slots} would give the following.
+
+\begin{conjecture}[At most four types]\label{conj:four-type-smith}
+With \(d(n,k)\) the ballot numbers of Section~\ref{sec:all-degrees},
+call a tuple of integers \(0\le k_c\le n_c/2\) admissible if, for
+\(a_c=n_c-2k_c\), the number \(s=\frac12\sum_ca_c\) is an integer and
+\(\max_ca_c\le s\), and put \(h=\min(\min_ca_c,\ s-\max_ca_c)\).  Then
+\[
+  H(S)/P(S)\;\cong\bigoplus_{(k_c)\ \mathrm{admissible}}\
+   \bigoplus_{j=0}^{h}\bigl(\Z_p/\delta^j\bigr)^{\prod_cd(n_c,k_c)},
+\]
+and \(H(S)\) has a basis of products, over disjoint sets of slots, of
+primitive brackets and of copies of \(G\), each copy of \(G\) occupying
+one slot of each type.
+\end{conjecture}
+
+\begin{conjecture}[Powers of a product of four curves]
+\label{conj:four-curve-powers}
+Let \(E_1,\dots,E_4\) be mutually isogenous complex elliptic curves
+without complex multiplication, \(n_1,\dots,n_4\ge0\) and
+\(B=\prod_iE_i^{n_i}\).  Let \(D\) be the order of the cyclic group
+\(H_4/P_4\) for the four curves.  Then there is one abelian surface
+\(Y\subset E_1\times\dots\times E_4\) such that the integral Hodge
+classes on \(B\) are generated, as a ring, by divisor classes and the
+pullbacks of \([Y]\) under the projections
+\(B\to E_1\times\dots\times E_4\) that select one copy of each curve.
+In particular every integral Hodge class on \(B\) is algebraic.  The
+quotient of the group of integral Hodge classes on \(B\) by the subring
+generated by divisor classes has exponent exactly \(D^{\min_in_i}\).
+\end{conjecture}
+
+Conjecture~\ref{conj:four-type-smith} at every prime implies
+Conjecture~\ref{conj:four-curve-powers}: by
+Corollary~\ref{cor:four-slots} a generator \(G\) of \(H_4\) modulo a
+product \(F\) of two primitive brackets is \(\pm\pi[Y]\) for an abelian
+surface \(Y\), the same \(F\) and \(G\) serve at every prime, and the
+other K\"unneth components of \([Y]\) are products of divisor classes.
+Proposition~\ref{prop:four-curve-cases}(2) confirms both conjectures for
+\(n_i=2\) on two examples, with the predicted quotient
+\(\Z/D\oplus\Z/D^2\).

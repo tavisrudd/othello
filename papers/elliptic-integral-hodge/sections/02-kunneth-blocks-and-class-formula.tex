@@ -145,8 +145,10 @@ The form \(\alpha(v)\) is \(\SL(V)\)-invariant, and it vanishes if \(v\)
 has rank less than \(k\).
 
 \begin{lemma}[Class formula]\label{lem:class-formula}
-Let \(v\) be a multiplicity matrix with \(\alpha(v)\ne0\), and let \(Y\)
-be its abelian subvariety.  Then \(Y\) has dimension \(k\), the group
+Let \(E_1,\dots,E_{2k}\) be mutually isogenous complex elliptic curves
+without complex multiplication, with a common marking.  Let \(v\) be a
+multiplicity matrix with \(\alpha(v)\ne0\), and let \(Y\) be its abelian
+subvariety.  Then \(Y\) has dimension \(k\), the group
 \(N(v)\) is a lattice in \(\Q^k\otimes V\), and the component of \([Y]\)
 in the multilinear Hodge lattice \(H\) is the form
 \[
@@ -199,16 +201,14 @@ matrix over \(\Z_p\) of full rank is, up to a unit, the greatest common
 divisor of its maximal minors.
 \end{proof}
 
-The formula involves one division, by the degree of \(E^k\to Y\).  It is
-the source of every class in this paper that is not a product of
-divisors (Remark~\ref{rem:why-balancing}).
-
 \begin{remark}[Row scaling]\label{rem:row-scaling}
 Multiplying the row \(v_i\) by \(\lambda_i\in\Q^\times\) usually changes
 the subvariety \(Y\), but it multiplies \(\alpha(v)\) by
 \(\prod_i\lambda_i\).  The rational line \(\Q\alpha(v)\) therefore
-depends only on the rows up to independent scaling, and
-\(\alpha(gv)=\det(g)^2\alpha(v)\) for \(g\in\GL_k(\Q)\).
+depends only on the rows up to independent scaling.  A change of
+coordinates on \(E^k\) replaces every row \(v_i\) by \(v_ig\) for one
+\(g\in\GL_k(\Q)\), that is, \(v\) by the matrix product \(vg\), and
+\(\alpha(vg)=\det(g)^2\alpha(v)\).
 \end{remark}
 
 \begin{remark}[Balanced words]\label{rem:balanced-words}

@@ -28,12 +28,12 @@ is the class of an algebraic cycle on \(\prod_jE_j\).
 \item For \(m=3\), let \(x_j=(x_{j,1},x_{j,2})\in V\), \(j\ne i\), be
   five pairwise non-proportional vectors, written in a basis of \(V\),
   and take \(v_j=(x_{j,1}^2,\,x_{j,1}x_{j,2},\,x_{j,2}^2)\).  Then
-  \(\alpha_i\) is an isomorphism of \(\Q^3\) onto the rational span of
+  \(\alpha_i\) is injective, and
   \[
    W=\{h\in H:\ h\text{ vanishes whenever } w_j=x_j \text{ for all }
        j\ne i\},
   \]
-  and this lattice has rank three.
+  a lattice of rank three.
 \end{enumerate}
 \end{lemma}
 
@@ -56,16 +56,17 @@ and \(\pm\Delta_{13}\Delta_{24}=\pm s\) at two balanced words.  So
 written in monomial coordinates.  These five vectors lie in a subspace
 of dimension four, so they are linearly dependent, and \(\alpha_6(r)\)
 vanishes when \(w_j=x_j\) for \(j\le5\), whatever \(r\) and \(w_6\)
-are.  Thus the image of \(\alpha_6\) lies in \(W\otimes\Q\).
+are.  Thus the image of \(\alpha_6\) lies in \(W'\otimes\Q\), where \(W'\)
+denotes the lattice on the right of the asserted equality.
 
-The lattice \(W\) is the kernel of the map
+The lattice \(W'\) is the kernel of the map
 \[
   H\to\Hom(V,\Q),\qquad h\mapsto\bigl(w_6\mapsto h(x_1,\dots,x_5,w_6)\bigr).
 \]
 This map is surjective after tensoring with \(\Q\).  Indeed the
 matching forms \([61][23][45]\) and \([62][13][45]\) go to nonzero
 multiples of the linear forms \(\det(w_6,x_1)\) and \(\det(w_6,x_2)\),
-which are independent.  So \(W\) has rank \(C_3-2=3\).
+which are independent.  So \(W'\) has rank \(C_3-2=3\).
 
 For injectivity, Remark~\ref{rem:balanced-words} gives among the values
 of \(\alpha_6(r)\) the products
@@ -76,8 +77,9 @@ Each determinant \(\det(v_l,v_a,v_b)\) is a Vandermonde determinant of
 three distinct points of \(\PP^1\) and is nonzero.  If
 \(\alpha_6(r)=0\), then \(r\) lies in the span of \(v_j,v_k\) for every
 pair.  The spans of \(\{v_1,v_2\}\), \(\{v_1,v_3\}\) and \(\{v_2,v_3\}\)
-meet in zero because \(v_1,v_2,v_3\) are independent.  So \(r=0\), and
-\(\alpha_6\) maps \(\Q^3\) isomorphically onto \(W\otimes\Q\).
+meet in zero because \(v_1,v_2,v_3\) are independent.  So \(r=0\).  Thus
+\(\alpha_6\) maps \(\Q^3\) isomorphically onto \(W'\otimes\Q\), and
+\(W=W'\) because both are saturated.
 \end{proof}
 
 \begin{corollary}[Four slots]\label{cor:four-slots}
@@ -101,11 +103,8 @@ Lemma~\ref{lem:balancing} needs only \(\alpha(v)\ne0\).
 
 For \(m=3\) the lattices \(W\) of Lemma~\ref{lem:free-row}(2) have rank
 three in a lattice of rank five.  The next lemma shows that a finite
-collection of them spans \(H\).  The reader may retain two points.
-First, the test vectors are taken from a basis of each slot lattice, so
-that they stay distinct modulo every prime.  Second, the argument is an
-interpolation of forms that are quadratic in each slot, and three points
-of \(\PP^1(\F_p)\) are available for every \(p\).
+collection of them spans \(H\).  The argument is an interpolation of forms that are quadratic in each
+slot, at three test vectors taken from a basis of each slot lattice.
 
 \begin{lemma}[Separation with three probes per slot]\label{lem:separation}
 Let \(m=3\).  For each slot \(j\) let \(u_j,u_j'\) be a basis of the
@@ -170,9 +169,11 @@ the others.  The tuples \(w^{(j-1)}\) and \(w^{(j)}\) differ in slot
 \(j\) only, so by Step~2 the vectors \(\Phi(w^{(j-1)})\) and
 \(\Phi(w^{(j)})\) are proportional.  If all \(\Phi(w^{(j)})\),
 \(0\le j\le6\), are nonzero, then \(\Phi(w)\) and \(\Phi(w')\) are
-proportional.  The condition that they are all nonzero defines an open
-subset of the space of pairs \((w,w')\), and it is nonempty, being a
-finite intersection of nonempty open subsets of an affine space.  So
+proportional.  For each \(j\) the map \((w,w')\mapsto w^{(j)}\) is
+surjective onto the space of six-tuples and \(\Phi\ne0\), so the
+condition \(\Phi(w^{(j)})\ne0\) defines a nonempty open subset of the
+space of pairs \((w,w')\).  A finite intersection of nonempty open
+subsets of an affine space is nonempty and dense.  So
 \(\Phi(w)\wedge\Phi(w')=0\) on a dense open set and hence everywhere.
 The values of \(\Phi\) then span at most a line, which contradicts
 \(\dim Q=4\).
@@ -222,7 +223,8 @@ points, hence \(p\ge5\) in Proposition~\ref{prop:eight-separation}.
 
 \begin{remark}[Why \(m\le3\)]\label{rem:why-two-three}
 By Remark~\ref{rem:row-scaling} the line \(\Q\alpha(v)\) depends only on
-the class of \(v\) modulo \(\GL_m\) and row scaling, that is, on a
+the class of \(v\) modulo right multiplication by \(\GL_m\) and row
+scaling, that is, on a
 configuration of \(2m\) points in \(\PP^{m-1}\).  Such configurations
 have \((m-1)^2\) parameters, and \(\PP(H\otimes\Q)\) has dimension
 \(C_m-1\).  The numbers agree for \(m=2\) and \(m=3\).  For \(m\ge4\)

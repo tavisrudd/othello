@@ -243,13 +243,26 @@ The coordinate of \(G_B\) at \(J\) is \(p^{\sum_{i\in J}d_i}g_J\), where
 \(g_J\in\Z_p\) is the value of \(G_B\) with \(z_i\) in the slots of
 \(J\).
 
-\emph{Step 1: the values \(g_J\).}  Let \(|B|=2r\).  The contraction
-\(\kappa\colon\Sym^{r-1}V\otimes V\to\Sym^{r-2}V\),
-\(\kappa(x^{r-1}\otimes w)=\det(x,w)x^{r-2}\), is in monomial
-coordinates a split surjection of lattices whose kernel, of rank
-\(r+1\), is the image of \(\Sym^rV\); the vector \(\nu_{r-1}(x)\otimes
-x\) corresponds to \(\nu_r(x)\).  The columns
-\(\nu_{r-1}(x_i)\otimes x_i\) lie in the kernel.  If \(|J|<r-1\), more
+\emph{Step 1: the values \(g_J\).}  Let \(|B|=2r\), and write vectors
+of \(\Q^r\) as \(q=(q_0,\dots,q_{r-1})\) and vectors of \(V\) as
+\((c,d)\) in the fixed basis.  Define the contraction
+\[
+  \kappa\colon\Q^r\otimes V\to\Q^{r-1},\qquad
+  \kappa\bigl(q\otimes(c,d)\bigr)_j=d\,q_j-c\,q_{j+1}
+  \quad(0\le j\le r-2),
+\]
+with target zero when \(r=1\).  It maps the standard lattice onto
+\(\Z^{r-1}\), since \(\kappa(e_j\otimes(0,1))\) is the \(j\)th unit
+vector, so its kernel is a direct summand of rank \(r+1\).  For
+\(x=(a,b)\) one computes
+\[
+  \kappa\bigl(\nu_{r-1}(x)\otimes w\bigr)=\det(x,w)\,\nu_{r-2}(x),
+\]
+so \(\nu_{r-1}(x)\otimes x\) lies in the kernel; in the basis of the
+kernel given by the coordinates of \(e_0\otimes(1,0)\) and of
+\(e_j\otimes(0,1)\), \(0\le j\le r-1\), its coordinate vector is
+\(\nu_r(x)\).  The columns \(\nu_{r-1}(x_i)\otimes x_i\) therefore lie
+in the kernel.  If \(|J|<r-1\), more
 than \(r+1\) columns lie in the kernel and \(g_J=0\).  If \(|J|=r-1\),
 the determinant factors through the kernel and the quotient:
 \[
@@ -258,7 +271,9 @@ the determinant factors through the kernel and the quotient:
       \prod_{\substack{i<j\\ i,j\in B\setminus J}}\det(x_i,x_j),
 \]
 the last two factors being the Vandermonde determinants of the vectors
-\(\nu_{r-2}(x_i)\), \(i\in J\), and \(\nu_r(x_i)\), \(i\notin J\).  In
+\(\nu_{r-2}(x_i)\), \(i\in J\), and \(\nu_r(x_i)\), \(i\notin J\); for
+\(r=1\) the set \(J\) is empty and \(g_\varnothing=\det(x_i,x_j)\) for
+\(B=\{i,j\}\).  In
 particular \(g_J\ne0\) and \(\val(g_J)\le T\).
 
 \emph{Step 2: one coordinate dominates.}  Let \(I_B\) be the set of the

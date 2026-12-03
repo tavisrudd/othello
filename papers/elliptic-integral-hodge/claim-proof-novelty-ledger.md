@@ -89,6 +89,18 @@ labels are.
   `sections/08-six-axis-bridge.tex` is deleted.
 - **A18 added** (statement supplied by the C1311 owner during drafting; see
   the row).
+- **Round 2 (cold referee report).** Minor comments addressed: right
+  multiplication in `rem:row-scaling`; the contraction of `thm:depth-gap`
+  Step 1 written in coordinates with the case r = 1; groupings, merge maps
+  and the proved kernel inclusions defined before the outline of
+  `prop:four-type-smith`; the verification material described as an archived
+  supplement; the introduction's account of earlier work made
+  self-contained (hypotheses of each prior result and the scope of the
+  search stated in the text; the novelty sentences are still rows N1 to N7
+  verbatim, and the manuscript no longer mentions the ledger); the coda
+  split into the conditional `rem:cubic-bridge` and the application
+  `rem:cubic-application`. `lem:class-formula` now states its hypotheses;
+  `lem:free-row`(2) states the equality of the two descriptions of W.
 - **CM abelian varieties** (C1 to C8, O3): moved to a separate note; see the
   last section of this file. `sections/09-cm-abelian-varieties.tex` is left
   in place and is no longer an input of the manuscript.
@@ -494,6 +506,19 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   The statement reached this draft uncommitted ("pending owner commit") and
   was committed by its owner during drafting. The canonical table marks it
   optional for v1.
+- Cold referee (`notes/C1318/cold-referee-report.md`, item 6). **Gap**: the
+  outline proves only
+  `[u,z] P_{g^-} ⊂ ker(mu | P_g) ⊂ ker(mu | H_g) = [u,z] H_{g^-}`
+  (manuscript `eq:merge-kernels`) and uses the equality
+  `ker(mu | P_g) = [u,z] P_{g^-}` without proof. The simultaneous bases and
+  the Smith factors, hence part (3) of the theorem, its exponent,
+  `rem:four-types-local` and the corresponding positive cases after
+  `prob:eight-slots`, are unproved until that lemma is supplied (owner:
+  C1311; independent review under `notes/C1320/`). Parts (2) and the
+  identified-slot step are unaffected. A fallback that restates the theorem
+  as a proposition for the proved and computed cases plus conjectures is
+  prepared in `sections/05a-four-curve-powers-fallback.tex` (not an input);
+  its header lists every edit the switch requires.
 - v1 proof route. Structural. The deduction of the theorem from the local
   proposition is written out; the local proposition is proved in outline
   (identified slots; exact sequence separating slots).
