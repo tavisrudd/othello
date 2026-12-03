@@ -60,7 +60,7 @@ Take one of the eight choices of a free continuation in each of three slots, lea
 
 To verify integrality, pass to a finite unramified extension whose residue projective line has a direction outside all eight marks. Choose a single primitive transverse vector \(z\) in that direction. The extended lattice in each slot has basis \(y_i,p^{d_i}z\). The multiplicity rows and five pins still have rational coefficients. The extension only provides a basis for testing an already defined form; integral coefficients in the extension imply integral coefficients in the original lattice.
 
-Let \(S\) be the set of transverse arguments in a word. If \(|S|\le2\), at least six rows lie in the five-dimensional quartic Veronese kernel of the split monomial contraction from the [[file:report--independent-octet-depths.org][independent-depth proof]], and the determinant vanishes. If \(|S|\ge5\), at least five rows lie in the four-space \(\mathbf Q_{p^f}^4\otimes z\) (over the chosen unramified field), so it also vanishes. For three transverse slots, the kernel and quotient Vandermonde determinants give the unscaled valuation
+Let \(S\) be the set of transverse arguments in a word. If \(|S|\le2\), at least six rows lie in the five-dimensional quartic Veronese kernel of the split monomial contraction from the [[file:report--independent-octet-depths.org][independent-depth proof]], and the determinant vanishes. If \(|S|\ge5\), at least five rows lie in the four-space \(F^4\otimes z\) over the chosen unramified field \(F\), so it also vanishes. For three transverse slots, the kernel and quotient Vandermonde determinants give the unscaled valuation
 \[
  \sum_{i\in S}d_i+\sum_{i<j\in S}v_p([y_i,y_j])+\sum_{i<j\in S^c}v_p([y_i,y_j]).
 \]
@@ -80,3 +80,5 @@ Both Vandermonde factors have exactly their truncated valuations. For each free 
 :END:
 
 An eight-slot counterexample to integral algebraicity, if one exists, must involve two or three and evade the direction test for every minimizing triple and root. Strict interior branching or repeated marks are necessary at the obstructing prime. Failure of the direction test only obstructs this specific interpolation proof. Multiple minimizing triples can be used before abandoning it. The [[file:report--independent-octet-depths.org][finite-depth reduction]] still applies on fixed rational rays. For ten or more slots the same red/blue cost argument and common transverse basis control the image after pinning; generation of the larger kernel remains open.
+
+A fresh gpt-6-astra proof read verified the two-grade determinant calculation, truncated-contact inequality, rerooting identity and direction counts at five. The global conclusion uses the separately recorded Künneth, CM and five-pin results linked above. Priority of this codimension-four coefficient statement has not been audited.
