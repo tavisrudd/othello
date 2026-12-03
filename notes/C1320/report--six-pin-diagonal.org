@@ -1,0 +1,285 @@
+#+title: Six pins and the diagonal of the four free elliptic slots
+#+date: 2026-12-03
+
+* A criterion for the ten-slot block
+:PROPERTIES:
+:ID: org:01a23de0-f865-73a2-901c-ccdf46def6fd
+:ADDED: [2026-12-03 Thu 14:48]
+:END:
+
+Work over \(O=\mathbf Z_p\) in one non-CM isogeny class. Let \(H\) be the
+integral invariant forms on ten marked rank-two test lattices and \(P\)
+the products of integral invariants on complementary proper even
+supports. The [[file:report--codimension-four-consolidated.org][eight-slot theorem]] makes every element of \(P\)
+algebraic on the fixed product. Write \(G\) for the sum of \(P\) and
+the primitive rational fivefold association lines, realized by
+[[file:../C1311/report--grassmannian-normalization.org::#balancing][balancing]].
+
+Choose four free occurrences minimizing
+\[
+ W(I)=\sum_{i\in I}d_i+c(I)+c(I^c),
+\]
+with depths and summed pair contacts measured from one root. Write
+\(D_I\) for the kernel of making all four free arguments equal, with
+the other six arguments still formal. For every marked configuration
+and every prime,
+\[
+                     H=G+D_I .
+\]
+If those four occurrences occupy at most two vertices, then \(H=G\)
+at every odd prime and \(2H\subseteq G\) at two. There is no restriction
+on the six complementary vertices or on the lengths of any branches.
+The dyadic equality \(H=G\) also follows in the quadratic-lifting
+cases below. At an odd prime this gives integral algebraicity even
+with three repeated free slots and a fourth free slot arbitrarily far
+from them, provided the four minimize the cost. For a four-set,
+\(W(I)=\tfrac52\sum_i d_i-\tfrac12\sum_{i<j\text{ of the same colour}}
+\mathrm{dist}(i,j)\), so the minimizers are independent of the root. The distance bound below applies even when every minimizing four-set has four distinct vertices.
+
+* Why the full diagonal vanishes
+:PROPERTIES:
+:ID: org:01a23de0-f864-70f1-a686-c02bd6e9c53b
+:ADDED: [2026-12-03 Thu 14:48]
+:END:
+
+Work first over any characteristic-zero extension of the marked field.
+Take any six distinct pin lines.
+Let \(K\subset H\) denote their evaluation kernel. For \(h\in K\), set
+all four free arguments equal to \(x\), keeping six external arguments
+\(w_i\) formal. This quartic is identically zero even before evaluating
+the external arguments. Indeed the space of quartic covariants on six
+binary slots has dimension five by the characteristic-zero weight
+multiplicity \(\binom61-\binom60\). Five covariants are
+\[
+ [w_6,w_j]\prod_{1\le i\le5,\ i\ne j}[w_i,x],
+ \qquad 1\le j\le5.
+\]
+After evaluating at the pins, substitute their first five vectors for
+\(x\) in turn. The evaluation matrix is diagonal and nonsingular. This
+uses distinctness over the fraction field alone.
+
+For comparison the six-pin map from the full rank-42 block has
+rational rank sixteen. The determinant evaluation in the last section
+gives every decomposable four-slot form up to scalar on a dense set.
+Thus \(K\) has rank 26. For any chosen pair of free slots, its primitive
+bracket times the octet kernel at the same six pins is a primitive
+rank-ten submodule of \(K\) contained in \(P\). The octet has rank
+fourteen, and its evaluation on the two remaining free inputs has
+rank four: pair the first input with either pin 1 or 2 and the second
+with either pin 3 or 4, then match the four unused pins. The four
+resulting tensors are a basis up to nonzero scalars. Dividing by
+the primitive pair bracket gives exactly the kernel of merging that
+pair inside \(K\), so the integral quotient has rank sixteen. This
+reduction holds at every prime with arbitrary free lattices.
+
+* Integral division on two free vertices
+:PROPERTIES:
+:ID: org:01a23de0-f864-70f1-a686-c02a6dd47574
+:ADDED: [2026-12-03 Thu 14:48]
+:END:
+
+Scale homothetic test lattices to coincide. For two slots on lattices
+\(L,M\) let \(\delta_{LM}\) be their bracket divided by the content of its
+coefficients in actual bases. When two arguments agree in the common
+rational two-space, a bihomogeneous polynomial vanishing there is
+divisible by their bracket over the fraction field: homogeneity gives
+vanishing on all proportional pairs, whose irreducible equation is
+the determinant. Gauss's lemma makes the quotient by \(\delta_{LM}\)
+integral, also with all the external coordinate variables. The quotient
+is invariant. This step applies to distinct or equal vertices.
+
+For multiplicities three and one write the arguments as
+\(x_1,x_2,x_3\in L,\ z\in M\), allowing \(M=L\). By the preceding
+section,
+\[
+ h(x,x,x,z;w)=\delta_{LM}(x,z) q(x;w).
+\]
+The integral binary quadratic \(q\) has six external slots. At any
+odd prime polarize it by
+\((q(u+v)-q(u)-q(v))/2\). The result is an integral invariant octet.
+Multiply it in slots 2 and 3 by the primitive bracket in slots 1
+and 4 and subtract. The remainder \(h_1\) vanishes when the first
+three inputs agree. Therefore
+\(h_1(x,x,y,z;w)=\delta_{LL}(x,y)r(x,z;w)\), with \(r\) integral
+and already multilinear. Subtract
+\(\delta_{LL}(x_1,x_3)r(x_2,z;w)\). What remains vanishes when
+\(x_1=x_2\), and division gives the third proper bracket product.
+This proves \(D_I\subseteq P\), including at three: the argument used only the vanishing on the full free diagonal. At two, apply these
+steps to \(2h\): polarizing \(2q\) requires no denominator. Thus
+\(2D_I\subseteq P\).
+
+For multiplicities two and two, first restrict to \((x,x,y,y)\).
+Divide the resulting bidegree \((2,2)\) polynomial by
+\(\delta_{LM}(x,y)\). Its quotient is bilinear in \(x,y\), so
+subtracting \(\delta_{LM}(x_1,y_1)q(x_2,y_2;w)\) is integral already.
+For the remainder put only \(x_1=x_2=x\). Vanishing when
+\(y_1=y_2\) gives \(\delta_{MM}(y_1,y_2)r(x;w)\), where \(r\) is
+quadratic. Polarize it and subtract the lift. The last remainder is a
+multiple of \(\delta_{LL}(x_1,x_2)\). Exactly one polarization was
+used, which proves the same assertion at odd primes and for twice
+the kernel at two.
+
+In the three-plus-one case, the entire dyadic kernel is in \(P\) if
+any of the six external lattices coincides with \(L\), by the
+[[file:report--decet-envelope.org::*How a fifth slot repairs dyadic polarization][integral labelled quadratic lift]]. The same holds if their common
+endomorphism order fails to preserve \(L\), by the
+[[file:report--decet-generator-order.org::*When the six external lattices force even polarization][even-polarization lemma]]. Each test applies to \(q\) on two hub slots
+and the six external slots; the fourth free slot \(z\) has already
+been removed by the first bracket. In the two-plus-two case the same
+tests apply to \(r\) and \(L\), and the roles of \(L,M\) may be exchanged.
+
+* The sixteen evaluation directions
+:PROPERTIES:
+:ID: org:01a23de0-f864-70f1-a686-c029d098de88
+:ADDED: [2026-12-03 Thu 14:48]
+:END:
+
+Write \(Q=I^c\). In *each of the ten slots* use
+\(y_i=a_i x_i+b_ip^{d_i}z_i\) in a rational test basis
+\(x_i,p^{d_i}z_i\). Write \(\nu_k(s,t)=(s^k,s^{k-1}t,\ldots,t^k)\).
+Give every row its own pair of independent variables. The coefficient forms of
+\[
+ p^{-W(I)}\det(\nu_4(y_i)\otimes w_i)_{i=1}^{10}
+\]
+are integral. Indeed, in bases \(y_i,p^{d_i}z\) with common transverse
+\(z\), only four and five transverse arguments can contribute. For
+four the six aligned rows lie in the rank-six degree-five Veronese summand and
+projection to the quotient gives degree-three rows times
+\([y_i,w_i]\). In monomial coordinates the quotient map subtracts
+adjacent coordinates in the two blocks, so the complementary
+lattices split over the integers. For five, expand in the subspace
+of transverse rows and its quotient. In either case the two
+Vandermondes give valuation at least \(W(S)\) on the word with
+transverse set \(S\); the extra transverse-frame factors are units.
+This calculation also applies at coincident marks by polynomial
+identity. Every five-set costs at least the minimal four-set:
+colour the five-set red, descend towards a red mark staying on edges
+where the red count is at least the blue count. At a vertex with no
+resident red such a child exists by addition. Removing the selected
+red has cost difference equal to the sum of red-minus-blue counts
+along that path. Thus all the word valuations are at least \(W(I)\).
+To test coefficients choose all ten row parameters generically over a
+large finite unramified extension with all \(y_i\) primitive and a
+common transverse direction available. A nonzero reduced polynomial
+cannot vanish throughout this open set over the algebraic closure of
+the residue field. This gives coefficient integrality in fixed bases
+by clearing the minimum valuation, exactly as in the
+[[file:report--octet-parity-bound.org::*Coefficients of a determinant replace free-slot interpolation][eight-slot argument]]. Each coefficient is a scalar times one rational
+association determinant by multilinearity in its separate rows,
+so lies in \(G\).
+
+Take a sufficiently large finite unramified extension with ring \(O'\).
+Choose six continuations with exact contacts over this ring; the larger
+residue field has room even when all six vertices coincide. Specialize
+their multiplicity rows and evaluate their six test arguments at those
+same vectors. Up to sign the resulting evaluation of a specialized determinant is
+\[
+ p^{-W(I)}\Delta_Q\Delta_I\prod_{i\in I}[y_i,w_i],\qquad
+ \Delta_J=\prod_{i<j\in J}[y_i,y_j].
+\]
+Over this same ring choose two continuations for each free
+slot, separating exactly at its vertex and having exact contacts with
+every other free slot for both choices. Each pair of bracket
+functionals divided by \(p^{d_i}\) is a basis of the slot dual.
+The pin determinant and each free determinant attain \(c(Q)\) and
+\(c(I)\), respectively, in valuation, so the sixteen evaluations form
+a basis up to units. Each of the sixteen specialized determinants is an \(O'\)-linear
+combination of the rational coefficient forms in \(G\); taking a
+monomial independently in each row was essential here. Their evaluations
+therefore generate the whole word lattice over \(O'\). Subtract a lift
+of the evaluation of any \(h\in H\otimes O'\). The remainder is in the
+kernel at the chosen six pins, hence in \(D_I\otimes O'\) by quartic
+injectivity. Indeed diagonal restriction is a rational linear map on
+the original marked lattice; clearing a denominator into a fixed
+coefficient lattice and applying flat base change identifies its
+extended kernel. Thus \((H/(G+D_I))\otimes O'=0\), proving the
+unrestricted reduction by faithful flatness. The pins themselves do
+not have to descend. The proper bracket products constructed in the
+preceding section use the original two vertices, so they give the
+claimed odd-prime equality and dyadic bound.
+
+* A computable bound for every ten-slot block
+:PROPERTIES:
+:ID: org:01a23de3-c7e7-7773-b93d-9c206d9ffb82
+:ADDED: [2026-12-03 Thu 14:51]
+:END:
+
+Allow any four-set \(I\), put \(w_0=\min_{|J|=4}W(J)\), and define its
+cost gap \(g(I)=W(I)-w_0\). Normalizing the determinant by \(p^{-w_0}\)
+still makes every coefficient integral. The sixteen evaluations above
+now give \(p^{g(I)}\) times a basis. Subtract a lift of the evaluation
+of \(p^{g(I)}h\) and descend to get
+\[
+                     p^{g(I)}H\subseteq G+D_I .
+\]
+This lets one choose a four-set that is easier to merge, even when
+its cost exceeds the optimum.
+
+Let \(b(I)\) be the least sum of distances needed to move the four
+occurrences to at most two vertices. Its value is the minimum of
+seven integers. For a partition into two pairs take the sum of their
+two distances (three choices). For a partition into a singleton and
+a triple take half the perimeter of the triple (four choices).
+Indeed a triple is minimized at its tree median, a pair at any
+vertex on its joining segment. These exhaust the two nonempty groups,
+and allowing coincident centres includes the one-centre case.
+
+For \(h\in D_I\) rescale each of its four test lattices so that it lies
+in the chosen centre lattice and contains \(p^{d}\) times it, where
+\(d\) is its distance to the centre. These rational homotheties act
+by one scalar on a multilinear block and preserve its zero diagonal.
+Then \(p^{b(I)}h\) is integral after replacement by the two centres
+and still has zero diagonal. The bracket proof applies there without
+any requirement on the optimality of this modified four-set.
+Restrict its proper products to the original test lattices. They are
+integral proper products there. It follows that
+\[
+ p^{B+\epsilon_p}H\subseteq G,\qquad
+ B=\min_{|I|=4}\bigl(g(I)+b(I)\bigr),\qquad
+ \epsilon_p=\begin{cases}1&p=2,\\0&p>2.\end{cases}
+\]
+The minimum involves 210 four-sets. The cost gap and tree distances
+are independent of the chosen root. Existing one-centre and five-equal
+bounds can also be used wherever they are smaller. This result bounds
+the exponent of the quotient by known algebraic generators. A positive
+bound provides no example of a nonalgebraic Hodge class.
+
+* What the argument preserves in higher degree
+:PROPERTIES:
+:ID: org:01a23de0-f864-70f1-a686-c028da473265
+:ADDED: [2026-12-03 Thu 14:48]
+:END:
+
+On \(2m\) slots the same diagonal test works with \(m+1\) distinct
+pins and \(m-1\) free slots. The top covariant multiplicity is
+\(\binom{m+1}{1}-1=m\). Pair the last pin with one of the first \(m\)
+and every other pin with the common variable: evaluating at each of
+the first \(m\) marks proves injectivity. Suppose the free slots
+occupy two vertices with multiplicities \(r,s>0\) and
+\(p>\max(r,s)\). Average separately over the two symmetric groups.
+Every transposition difference in equal test lattices is alternating
+in that pair and so lies in primitive bracket products. Modulo proper
+products it suffices to handle the averaged form. Its bidegree
+\((r,s)\) diagonal restriction vanishes on proportional pairs.
+Primitive bracket division gives an integral invariant of bidegree
+\((r-1,s-1)\). Polarize within each group, multiply by one cross
+bracket and average. The two block diagonals agree, hence the
+resulting symmetric tensors agree in characteristic zero. A single
+occupied vertex is even simpler: its averaged restriction is zero.
+This puts the whole pin kernel in proper invariant products under the
+stated prime bound, in arbitrary degree. Algebraicity there still
+requires algebraicity on the proper supports.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23de0-f864-70f1-a686-c027d20966e1
+:ADDED: [2026-12-03 Thu 14:48]
+:END:
+
+The quartic evaluation with six distinct pins is injective even when
+their reductions all coincide. The remaining denominator for the two
+multiplicity patterns comes from lifting a single integral quadratic
+in two identical slots. When the four free vertices occupy three or
+four distinct positions the bracket division above does not yield
+these two patterns. General ten-slot separation, including its dyadic
+quadratic-lifting problem, remains open.
