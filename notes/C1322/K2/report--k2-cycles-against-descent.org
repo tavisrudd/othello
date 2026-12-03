@@ -25,7 +25,13 @@ fitted change of basis is invertible. The descent then predicts the
 graph row at the next eligible prime: \((\lambda_{653}(A),\lambda_{653}(B))
 =(5,2)\) modulo 7, for the C1308 generator convention. That row is two
 independent checks (one if only the ratio \(5:2\) is used). Its raw
-logs are being computed by control K1. The descent side alone passes
+logs are being computed by control K1 (=../K1/data/653-*.json=, still
+running when this bundle was committed). To complete the test, rerun
+=k2_graph_rows.py= and =k2_compare.py= once those four files are
+nonempty: the 653 row is then read in the K1 format, and
+=k2_compare.json= reports =independent_checks: 2= and =consistent=.
+A mismatch at 653 is a finding against the basis theorem or against
+the normalization in #comparison; it must not be absorbed by refitting. The descent side alone passes
 every internal check (#descent-checks), including vanishing moments of
 the kernel at two split primes not used to define it.
 

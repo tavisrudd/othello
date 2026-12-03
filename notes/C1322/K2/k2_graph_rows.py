@@ -116,13 +116,18 @@ def local_row(p, minimal):
             "A": columns["A"], "B": columns["B"]}
 
 
+def complete(path):
+    """A raw-log file counts once it exists and is nonempty (K1 may still be writing)."""
+    return path.exists() and path.stat().st_size > 0
+
+
 def main():
     target = EllipticCurve(QQ, coefficients(QQ(-11))[1])
     minimal = target.global_minimal_model()
     assert minimal.cremona_label() == "176c2"
     assert target.isomorphism_to(minimal).tuple() == (24, -192, 0, 0)
     primes = [p for p in sorted(MARKINGS)
-              if all((DATA[p] / f"{p}-{src}-{sign*MARKINGS[p][src]}.json").exists()
+              if all(complete(DATA[p] / f"{p}-{src}-{sign*MARKINGS[p][src]}.json")
                      for src in ("z", "w") for sign in (1, -1))]
     rows = [local_row(p, minimal) for p in primes]
     print(json.dumps({"rows": rows}, indent=1, sort_keys=True))
