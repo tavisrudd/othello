@@ -181,13 +181,14 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
 - *Boundary:* the all-power threshold in every degree and the very general real-multiplication fourfold question remain open.
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/cm-divisor-threshold) · [DOI](https://doi.org/10.5281/zenodo.24785809).
 
-**elliptic-integral-hodge** — *The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves*
+**elliptic-integral-hodge** — *The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves*
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/elliptic-integral-hodge) · [DOI](https://doi.org/10.5281/zenodo.24770027).
-- *Scope:* every integral Hodge class of codimension two or three on every
-  product of complex elliptic curves is algebraic (dimension two and three by
-  Beckmann–de Gaay Fortman duality); every degree when each non-CM isogeny
-  class occurs at most seven times; every degree on every power of a product of
-  four elliptic curves.
+- *Scope:* every integral Hodge class of codimension at most four, and of
+  dimension at most four, on every product of complex elliptic curves is
+  algebraic; every degree when each non-CM isogeny class occurs at most nine
+  times; every degree on every power of a product of four elliptic curves. The
+  first open case is ten factors in one non-CM isogeny class, in codimension
+  five.
 - *Boundary:* eight or more factors in one non-CM isogeny class remain open.
   Novelty wording lives only in the paper's claim–proof–novelty ledger.
 
