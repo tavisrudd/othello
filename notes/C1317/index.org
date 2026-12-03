@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1317
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User direction 2026-12-02: plan the paper-local Lean companion (papers/sym5-fano-selmer/lean/, scaffolded under C1315). Inventory the claims in the paper's ledger (C1314) and classify: formalize fully / formalize certificate check only / cite / out of scope. Likely shape: verified checks of the integral certificates (Selmer basis, two-prime independence, local conditions at 7) with Galois-cohomology and Bloch-Kato inputs stated as hypotheses; the analytic-order statement stays conditional and out of scope. Identify Mathlib gaps, the trust boundary, the annotation-layer mapping per notes/formal-annotation-conventions.md, effort estimates and ordered milestones. Read lean/AGENTS.md before any Lean edit; planning only, no builds.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a239b1-2909-75db-947e-9449420a6835
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+#+title: C1317 — Plan Lean formalization for the Sym^5 Fano-cycle Selmer paper
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a239b1-2909-75db-947e-944870211a18
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+
+Plan Lean formalization for the Sym^5 Fano-cycle Selmer paper
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a239b1-2909-75db-947e-9447360d9582
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Plan Lean formalization for the Sym^5 Fano-cycle Selmer paper
+:PROPERTIES:
+:ID: org:01a239b1-2909-75db-947e-944688409b59
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
