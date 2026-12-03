@@ -1,0 +1,374 @@
+#+title: ej + tt pass on Paper A (integral Hodge classes on products of elliptic curves)
+#+date: 2026-12-03
+
+* Summary
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1dec26407c06
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Scope: the released v1 manuscript =papers/elliptic-integral-hodge/= (all sections, appendix,
+=sections/10-computational-checks.tex=, =verification/README.md=), the ledger, the C1320 hand-off, both
+C1318 referee reports, and the C1314 audit (positioning only). Read-only on the paper and on the C1311,
+C1313 and C1320 notes. Every computation below ran in the session scratchpad (exploratory,
+not a paper-facing bundle). Promoting any of them into the manuscript needs a bundle under
+=notes/research-reproducibility-conventions.md=.
+
+No mathematical error was found in the proofs of =thm:main=, =thm:four-curve-powers=,
+=thm:three-leaf=, =thm:depth-gap=, =cor:unbounded-order=, =lem:correspondence-closure= or
+=prop:eight-separation=. I re-derived each step of the balancing, separation, CM, straightening,
+merge-kernel, selector and Sauer arguments. The findings are strengthenings, one explained mystery,
+a correction to an earlier internal note, and a sharper formulation of the eight-slot target.
+
+Ranked:
+1. The pendant-arm law. In every tested case the order of the cyclic quotient H/Π at one prime p is
+   p^(least pendant-arm length of the hull). This explains the unexplained intercept N−2 of
+   =prop:eightfold-families=. It makes D in =thm:four-curve-powers=(3) explicit, and it shows that the
+   lower bound p^e of =cor:unbounded-order= is far from sharp. Details in B1, B7, C1 and M1.
+2. The class α(v) is invariant under Gale duality (association) of the matrix v. For m=3 the line map is
+   generically at least 2:1 onto P^4 (Coble). So the lines Qα(v) through rational points form a thin set,
+   and most primitive six-slot classes are *not* a single ±π[Y]. This explains why the separation
+   argument must use sums. The naming sentence of =conj:association= should be corrected (A1, B4).
+3. Every class covered by =thm:main= is an integral combination of classes of abelian subvarieties.
+   This follows from the existing proofs at no extra cost, and with =rem:glued-sources= it answers the
+   refined form of rStation 136 Question 5.3 in codimension 2 and 3. Stating it needs a revision of
+   ledger row N7 first (B2).
+4. A permanent expansion of α(v) shows that α(v) lies in the divisor-product lattice P for every
+   integral v. So a free-row lattice can escape P+pH only where the reduced free-row map drops rank
+   modulo p. This explains Codex's finding that detection needs second-order jets, and it gives a
+   sharper local formulation of the eight-slot target (B3, B5).
+
+* A. Errors and gaps, by severity
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1deb4d5269b0
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+None changes a theorem statement.
+
+** A1 (minor, exposition) Naming of =conj:association=
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1deaeba674f3
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Place: =sections/11-open-problems.tex=, sentence after =conj:association= ("The name refers to the
+classical association … pairs 2m points of P^(m−1), the rows of v, with 2m points of P^1"). The classical
+association (Gale transform) pairs 2m points of P^(m−1) with 2m points of P^(m−1). It is not a
+pairing with test vectors in P^1. The true and stronger link is B4: Qα(v^⊥)=Qα(v). Fix: replace the
+sentence with the Gale invariance statement. Cost free. v1.1.
+
+** A2 (minor) Dimension count stated as an upper bound only
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de970f01d68
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Place: introduction ("family of dimension at most (m−1)^2"), =rem:why-two-three=,
+=sections/11-open-problems.tex= ("family of dimension at most nine"). The bound is attained for m=2,3,4
+(differential rank 2, 5, 10 at a random rational v; check J below). For m=3 the reader may infer from
+"the numbers agree" that every rational line arises, as it does for m=2. It does not (B4). No false
+statement. Fix: "exactly", plus one sentence on m=3. Cost free. v1.1.
+
+** A3 (minor) Overlapping evidence categories
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de836a5bb28
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Place: the =sec:computational-checks= table. "Proved in the text" lists all of Section =sec:tree=, while
+"Trusted execution" lists the sixteen coordinates of =ex:trivalent=, and =ex:closure-sharp= depends on
+them too. Fix: print the coordinates (sixteen integers per form) in =ex:trivalent=, or carve out the two
+examples. Independent check: my quartet script gives [H:P]=2 for the printed lattices. Cost free. v1.1.
+
+** A4 (gap carried by the ledger) D is left implicit
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de76916e5b0
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Place: =thm:four-curve-powers=(3), =prop:four-type-smith=. The ledger row A18 already notes that "the
+formula for v_p(D) by shortest pendant length (quartet report, anchor =local=) is not reproduced". The
+proof exists in =notes/C1311/report--quartet-surface-transfer.org= (anchor =local=). See B1. Cheap. v1.1
+remark or v2 theorem clause.
+
+** A5 (correction to an internal note, not to the paper)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de68fe2c6e8
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+=notes/C1311/report--fable-review.org= (around line 1378) says that "in both families the smallest
+pendant length of the hull is N−3". It is N−2. The eight rays (1:t), t=0..7, at depth N split last at
+depth 2: t and t+4 agree modulo 4 and differ modulo 8. So every leaf has pendant length N−2. The gp
+check =pend= gives [1,…,1], [2,…], [3,…], [4,…] for N=3..6. In the second list the pendant length is N−2
+on {0,2,4,6} and N−1 on the other four slots. The intercept is therefore the least pendant length
+itself, and the speculative sibling-removed functional is not needed (M1). This file is Codex-owned and
+was not edited.
+
+* B. Cheap strengthenings
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de58ffd8966
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+** B1 Explicit D in =thm:four-curve-powers=(3) (cheap, v1.1 remark / v2)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de4cc9a4f0c
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Claim: [H(L_1..L_4):P(L_1..L_4)] = p^ρ, where ρ = min_i ρ_i and ρ_i = min_{j,k} (d_ij+d_ik−d_jk)/2 is the
+distance from leaf i to the hull of the other three. Hence D = ∏_p p^(ρ(p)) for the lattices
+H^1(E_i,Z_p). This contains =prop:four-branch= (the star, ρ_i=d_i), =ex:trivalent= (ρ=1), the
+"if" direction of =thm:three-leaf= at four slots (ρ=0), and the index-3 example of rStation 136. It is
+independent of the internal edge length and of the cross-ratios at the branch vertices.
+- Proof: C1311 quartet report, anchor =local= (not re-derived here).
+- Check (delta.py, exact rationals): 4,500 random quartets at p=2,3,5, with 892 nontrivial and 0
+  mismatches. A second set of 1,197 quartets with internal edge >0 and four leaves at p=2,3 also gave 0
+  mismatches.
+- Also answers =prob:piecewise-linear= for m=2: the exponent is the piecewise-linear function min_i ρ_i.
+
+** B2 Generation by abelian subvarieties in =thm:main= (free math; v2, or v1.1 after a ledger decision)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de3f05ad932
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Every integral Hodge class covered by =thm:main= (and by =cor:unbounded-order=) is an integral
+combination of classes of abelian subvarieties of A. Induction on the number of singleton slots:
+- π[Y] = [Y] minus components in blocks with fewer singleton slots.
+- Divisor components are graph classes minus point pieces, as in the last paragraph of the
+  =thm:four-curve-powers= proof.
+- Products of abelian-subvariety classes are combinations of them by the translate argument already in
+  that proof.
+- Exterior products of abelian subvarieties are abelian subvarieties.
+Consequence with =rem:glued-sources=: each [Y] is the push-forward, with coefficient one, of a product of
+divisor classes along the isogeny Y×Z→A. So the refined form of rStation 136 Question 5.3 holds in
+codimension 2 and 3, in dimension 2 and 3, under (2), and on all B of =thm:four-curve-powers=.
+- Gate: ledger N7 says its scope sentence "must not be strengthened". This needs a user decision and a
+  new ledger row before any manuscript text. The mathematics costs one paragraph.
+
+** B3 Permanent expansion of α (free; v2 remark; a lemma for Codex's eight-slot work)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de2a0d567d6
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Identity (exact, verified for m=2,3,4 with 5 random test points each):
+  α(v)(w) = Σ_M sgn(M) · perm( (v_{a,j} v_{b,j})_{ab∈M, 1≤j≤m} ) · ∏_{ab∈M} det(w_a,w_b),
+summed over all perfect matchings M of the 2m slots. Here sgn(M) is the Pfaffian sign of the word
+a_1b_1…a_mb_m. Proof: α is linear in each row (each row occupies one column). Expand each row in the
+standard basis. Each surviving assignment uses every coordinate exactly twice, and the column
+reordering sign does not depend on which pair goes to which coordinate.
+Consequences:
+- Choose the marking E above all slots (L_i ⊆ L_0=H^1(E,Z)). Then α(v) ∈ P, the Z-span of products of
+  primitive brackets, for every *integral* v. So π[Y] ∉ P forces p | covol N(v) at some p. This is the
+  coordinate form of =rem:why-balancing= and =ex:closure-sharp=.
+- Free-row corollary: if the reduced free-row map ᾱ_i(ū,·): F_p^m → H/pH is injective, then
+  W(u)=α_i(u,Q^m)∩H has reduction equal to its image, which lies in P̄. A detecting free-row lattice
+  therefore needs a rank drop of ᾱ_i(ū,·) modulo p. That is the second-order (jet) phenomenon in
+  =notes/C1320/report--octet-last-row.org=, now explained. It also tells the search where to look: the
+  rank-drop locus in (P^(m−1)(F_p))^(2m−1).
+
+** B4 Gale invariance; the m=3 line map is at least 2:1 and its rational image is thin (cheap; v2 remark; A1/A2 fixes v1.1)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de1515109cf
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+- Identity: for v of rank m and v^⊥ a 2m×m matrix whose columns span the orthogonal complement of the
+  column span of v, Δ_I(v^⊥) = ±c·Δ_{I^c}(v). So by =rem:balanced-words=, α(v^⊥) = ±c²α(v).
+  Exact check (gale.py) for m=2,3,4 on all 2^(2m) words: proportional.
+- Equivalently, α is the degree-(1,…,1) SL_m-invariant map of 2m points in P^(m−1) (the span of the
+  products Δ_IΔ_{I^c}, of dimension C_m), followed by a fixed linear isomorphism onto H⊗Q. This is
+  (GL_m,GL_2) duality: transposed two-row and two-column tableaux.
+- m=3: the map to P^4 is dominant (rank 5, check J). It is not birational: the PGL_3- and
+  row-scaling-invariant
+  I(v)=Δ123Δ145Δ246Δ356/(Δ124Δ135Δ236Δ456) satisfies I(v^⊥)=1/I(v). The check gave
+  I(v)=1025/949, so v and v^⊥ are inequivalent configurations with the same line. Classically the map is
+  exactly 2:1, the Coble double cover of P^4 branched along the Igusa quartic, with the association
+  involution as deck transformation and six points on a conic as the fixed locus. This is recalled
+  (Coble; Dolgachev–Ortland, Astérisque 165), not consulted.
+- Consequence (needs only degree ≥2): by Hilbert irreducibility the set of lines Qα(v) with v rational
+  is a thin subset of P^4(Q). Every abelian threefold in a product of six isogenous non-CM curves comes
+  from some rational v (Poincaré reducibility). So most primitive classes of H for m=3 are *not* ±π[Y]
+  for a single Y. This contrasts with =cor:four-slots=, and it is why =thm:six-slots= must generate by
+  sums (separation) and cannot simply realize each class. Worth one remark after =thm:six-slots=.
+- m=4: image dimension exactly 9 (differential rank 10), and the map factors through association of 8
+  points in P^3. The self-associated octets are the Cayley octads (recalled). This links the eight-slot
+  problem to Coble's theory of 8 points in P^3 (C2).
+- Overlap: =notes/C1311/report--veronese-hodge-classes.org= already uses the Segre cubic and Igusa
+  quartic on the P^1 side. The Gale invariance of α on the multiplicity-matrix side was not found
+  there (bounded grep).
+
+** B5 Sharper formulation of the eight-slot target (free; for Codex; v2 remark)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1de05793dd9c
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+- Single free row suffices: every line Qα(v) lies in α_{2m}(v_{−2m},Q^m), and every element of such a
+  saturated lattice is algebraic (=lem:free-row=). So =conj:association= ⇔
+  H = Π + Σ_u W(u), where W(u) = α_{2m}(u,Q^m)∩H, u runs over rational (2m−1)-tuples, and one free
+  slot is fixed.
+- Local–global: it suffices to check this at the finitely many primes where the hull has at least four
+  leaves (=thm:three-leaf= gives P=H elsewhere). At such a prime, u may be taken p-adic, because the
+  reduction of the saturation of a rank-m image is locally constant in u.
+- With B3: at p, look only at u whose reduced free-row map drops rank, and compute the first-order
+  correction there.
+This is a reformulation of C1320 target 1, not a solution.
+
+** B6 One local criterion extending =thm:main=(2) (free; v2 or a v1.1 expansion of =rem:four-types-local=)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1ddf332941d4
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Algebraicity of H(S) is local at each prime (Alg⊗Z_p=H⊗Z_p for all p implies Alg=H). The local
+sufficient conditions can therefore be mixed prime by prime: at most three leaves (=thm:three-leaf=), at
+most four vertices (=prop:four-type-smith= with =cor:four-slots=), or the depth-gap hypotheses
+(=thm:depth-gap=, which are purely local). The integral Hodge conjecture then holds in every degree for
+any number of mutually isogenous non-CM curves satisfying one of these at each prime. The paper lists the
+cases after =prob:eight-slots= but never states the mixing.
+
+** B7 Exact order in =cor:unbounded-order= (cheap to state as a conjecture; v2 to prove)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1dded1f44847
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+In the corollary's own configuration, x_i=(1,i−1) with d_i=i(T+1)+e, the exact quotient is p^(min
+pendant), not p^e. Check runcor.gp:
+| m | p | T | e | v_p of H/Π | min pendant |
+|---+---+---+---+------------+-------------|
+| 2 | 2 | 2 | 1 |          3 |           3 |
+| 2 | 2 | 2 | 2 |          4 |           4 |
+| 2 | 3 | 1 | 1 |          2 |           2 |
+| 2 | 3 | 1 | 2 |          3 |           3 |
+| 3 | 2 | 8 | 1 |          8 |           8 |
+| 3 | 2 | 8 | 2 |          9 |           9 |
+| 3 | 3 | 3 | 1 |          4 |           4 |
+| 3 | 3 | 3 | 2 |          5 |           5 |
+=rem:why-depth= correctly claims only the lower bound. The slack is T+1 minus the branching depth of the
+shallowest leaf.
+
+** B8 =lem:principal-minors= is tropical spectral theory (free; v1.1 optional)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1ddd0bf760f0
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+The least-mean-cycle and potential argument is Karp's minimum-mean-cycle theorem and the max-plus
+eigenvector construction (Cuninghame-Green; Butkovič, "Max-linear systems"). Recalled, not consulted.
+A citation next to the existing Murota pointer would place the lemma. Bibliography rules apply: cite
+only after consulting.
+
+* C. New directions
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1ddcb06cf9a3
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+** C1 The pendant-arm law for H/Π (new task; highest EV of this pass)
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1ddb47e61635
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Conjecture (sharpening =prob:piecewise-linear=): for 2m slots at a prime p, in "generic leaf" position,
+H/Π is cyclic of order p^(min_i ρ_i).
+- Evidence:
+  - m=2, where it is proved (B1).
+  - Both octet lists at every N, matching the certified 2^max(0,N−2). I recomputed list 1 at N=3,4,5
+    (2,4,8) and list 2 at N=4 (4) independently with pi.gp.
+  - The corollary configurations (8/8).
+  - 350 random six-slot configurations at p=2,3,5: 349 agree. Few are nontrivial (at least 11 with
+    exponent >0, all agreeing but one), and all 270 trials checked for cyclicity are cyclic.
+- Counterexample to the naive form, at p=3, six slots, with basis matrices (columns)
+  [1,0;9,27], [1,0;18,27], [1,0;22,81], [21,−27;1,0], [1,0;6,3], [1,0;11,9].
+  Slot 5 is interior (it lies on the path from slot 1 to slot 3), so min ρ=0, but H/Π ≅ Z/3. The
+  correct tree functional must treat slots that are not leaves. Restricting the minimum to leaves
+  fails on 71 of 150 other trials, so that is not the fix either.
+- Deliverables for a task: a proof for the depth-gap regime (it would make =cor:unbounded-order=
+  exact) and the right functional for interior or co-located slots. Owner: the lane of C1320 (Codex
+  owns the eight-slot work).
+
+** C2 Association geometry for eight slots
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1ddaf6a71360
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+X_4 ⊂ P^13 is the 9-fold image of 8 points in P^3 modulo association. The integral question is whether
+the special fiber at p of its flat closure, together with Π̄, spans H/pH. Codex's second-order jets are
+points of that special fiber. Classical input: Coble and Dolgachev–Ortland on 8 points in P^3 and Cayley
+octads, recalled. Medium EV: it may supply equations and a stratification of the rank-drop locus of B3.
+
+** C3 Which six-slot classes are a single π[Y]
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1dd93a003ed6
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+By B4 this is a square-class condition on the Coble cover: a value of the Igusa-quartic form must be a
+rational square. Hilbert irreducibility gives density zero. Low EV, curiosity. A related question: is H
+always generated by C_3=5 projected threefolds? The separation proof uses up to 6·3^5 kernels.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1dd8fb50c61f
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+| #  | Feature                                                                                            | Status after this pass                                                                                                   | Gap / owner                                                                           |
+|----+----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------|
+| M1 | Intercept N−2 in =prop:eightfold-families= ("no derivation")                                       | Settled as an observation: N−2 is the least pendant length in both lists (hand derivation plus gp); corrects C1311 "N−3" | Derivation of the law: C1                                                             |
+| M2 | Quartet index independent of internal edge and of branch cross-ratios                              | Settled: index = p^(min pendant) (proof in C1311 quartet report; 5,697 random checks)                                     | Manuscript text: A4/B1                                                                |
+| M3 | (m−1)²=C_m−1 exactly at m=2,3                                                                      | Explained: at m=3 the map is dominant but at least 2:1 (Gale/Coble), so the coincidence is not rational surjectivity      | Exact degree 2 recalled, not consulted                                                |
+| M4 | H/Π cyclic in every nontrivial observed case (six-slot runs, octets, corollary, quartets)          | Open                                                                                                                     | C1                                                                                    |
+| M5 | Interior-slot six-slot case: Z/3 with min pendant 0                                                | Open; it shows that the naive pendant law needs a correction                                                             | C1                                                                                    |
+| M6 | Criterion (3) minima −2,−4,−6 versus −2,−4,−5 (four-block minimum differs between the two lists) | Open, low priority; the two-block minimum alone fixes the order                                                          | None; can be logged on the discovery track                                            |
+| M7 | Slack between p^e and the true order in =cor:unbounded-order=                                       | Explained conjecturally: true order p^(min pendant) (8/8)                                                                | C1                                                                                    |
+
+* Checks run
+:PROPERTIES:
+:ID: org:01a23c46-026e-75c8-b673-1dd7b8e0cf95
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+Session scratchpad =/tmp/claude-1000/-home-tavis-src-othello/7be10e92-d4c2-4682-b9a8-2dc2db2a74d4/scratchpad/=
+(not durable). Python 3 uses exact fractions. PARI/GP 2.17.3 runs via
+=nix shell nixpkgs#pari --command gp -q -s 2G FILE </dev/null=.
+| Script    | sha256 prefix    | What it shows                                                                                         |
+|-----------+------------------+-------------------------------------------------------------------------------------------------------|
+| delta.py  | 54e8636464ad5c90 | quartet index = p^(min pendant): 4,500 + 1,197 trials, 0 mismatches; =ex:trivalent= index 2           |
+| gale.py   | a05fce4755b30a32 | Gale proportionality m=2,3,4; permanent expansion m=2,3,4                                             |
+| jac.py    | ba44a09cfa04420b | differential rank of α: 2, 5, 10; I(v)·I(v^⊥)=1 with I(v)=1025/949                                    |
+| pi.gp     | aa795a9d2b4db5ca | library: saturated H(S), the lattice Π(S), Smith form of H/Π, pendant lengths                         |
+| run6.gp   | 09937837db1fed6f | 80 random six-slot trials, all agree                                                                  |
+| run6b.gp  | 0f69daff1ef2d1f5 | 120 biased trials, 119 agree (the interior-slot case)                                                 |
+| run6d.gp  | 6cd1473823b68800 | 150 trials at p=2,3,5, all agree, all cyclic; octet list 1 at N=3,4,5 gives 2,4,8                     |
+| runcor.gp | 0eb91a8970bb20d9 | the B7 table                                                                                          |
+| oct2.gp   | b7fdf02193ca4c54 | pendant lengths of both octet lists N=3..6; list 2 at N=4 gives H/Π ≅ Z/4                             |
+
+Core library, for replay if the scratchpad is lost:
+#+begin_src gp
+d2(a,b)=a[1]*b[2]-a[2]*b[1];
+vv(x,p)=if(x==0,10^6,valuation(x,p));
+dist(A,B,p)={my(X=A^-1*B);vv(matdet(X),p)-2*vecmin(vector(4,k,vv(X[(k-1)\2+1,(k-1)%2+1],p)))};
+matchings(s)={my(n=#s,res=List());if(n==0,return([[]]));
+  for(i=2,n,my(rest=vecextract(s,setminus([2..n],[i])));
+    foreach(matchings(rest),M,listput(res,concat([[s[1],s[i]]],M))));Vec(res)};
+words(k)=vector(2^k,t,vector(k,j,bittest(t-1,j-1)+1));
+Hbasis(Ls,S)={my(k=#S,W=words(k),M=matchings([1..k]),V);
+  V=matrix(#W,#M,r,c,my(w=vector(k,j,Ls[S[j]][,W[r][j]]));prod(t=1,#M[c],d2(w[M[c][t][1]],w[M[c][t][2]])));
+  matkerint(matker(V~)~)};
+subidx(w,P)={my(t=0);for(j=1,#P,t+=(w[P[j]]-1)<<(j-1));t+1};
+Pimat(Ls,S)={my(k=#S,W=words(k),cols=List());
+  forsubset(k,P,my(PP=Vec(P));if(#PP%2==0&&#PP>0&&#PP<k&&PP[1]==1,
+    my(Q=setminus([1..k],PP),H1=Hbasis(Ls,vecextract(S,PP)),H2=Hbasis(Ls,vecextract(S,Q)));
+    for(a=1,#H1,for(b=1,#H2,listput(cols,vector(#W,r,H1[subidx(W[r],PP),a]*H2[subidx(W[r],Q),b])~)))));
+  Mat(Vec(cols))};
+pend(Ls,p)={my(n=#Ls,D=matrix(n,n,i,j,dist(Ls[i],Ls[j],p)));
+  vector(n,i,my(m=10^6);for(j=1,n,for(k=j+1,n,if(j!=i&&k!=i,m=min(m,(D[i,j]+D[i,k]-D[j,k])/2))));m)};
+quot(Ls,p)={my(S=[1..#Ls],H=Hbasis(Ls,S),Pm=Pimat(Ls,S),X=matsolve(H~*H,H~*Pm));
+  my(sn=matsnf(X));select(x->x!=1,sn)};
+\\ example: corollary configuration, m=3, p=2, e=1 (T=8): expect [2^8]
+\\ quot(vector(6,i,[1,0;i-1,1]*[1,0;0,2^(i*9+1)]),2)
+#+end_src
+Lattices are given by 2×2 integer basis matrices (columns) in a common marking. Π is the span of
+products of H on the two parts of each split into proper even subsets. This suffices because products
+over finer partitions factor through two-part splits.
+
+* Recommended routing
+:PROPERTIES:
+:ID: org:01a23c46-026d-718e-a707-6cd2941a99f2
+:ADDED: [2026-12-03 Thu 07:19]
+:END:
+- v1.1 (free, exposition only): A1, A2 and A3, plus a pointer to the D formula (A4) as a remark citing
+  the C1311 proof once it is written into the manuscript.
+- v2: B1 into =thm:four-curve-powers=(3); B2 after a decision on ledger N7; the remarks of B3 and B4
+  after =thm:six-slots=; B6 as a local criterion.
+- New card (Codex's eight-slot lane): C1, the pendant law with its interior-slot correction. It also
+  removes the octet "no derivation" sentence and makes =cor:unbounded-order= exact.
+- Codex target 1 (eight-slot separation): use B3 and B5. Search only the rank-drop locus of the reduced
+  free-row map, at the primes with at least four leaves.
