@@ -63,3 +63,7 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Gate opened 2026-12-03: the author pushed Paper A v1.1 (mirror =9c0ba8a=,
+release =v0.3.0=, DOI stamped by Zenodo). Prepared material:
+=notes/C1324/report--v2-preparation.org= (=0f2b288cf=).

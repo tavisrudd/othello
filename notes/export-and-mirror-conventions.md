@@ -162,6 +162,14 @@ Two refusals have no tool-side workaround and must be resolved deliberately:
   it downstream. Keep every pin that describes the paper's formal artifacts
   in the authority for this reason.
 
+### Release versions and DOIs
+
+The author publishes each mirror revision as a GitHub release, and Zenodo's
+GitHub integration stamps the DOI version from that release. Tags increment
+the minor number: `v0.2.0` for the first DOI release, `v0.3.0` for the next
+(Paper A's v1.1 revision, December 2026), and so on. The README badge uses
+the DOI the author supplies. Agents never create tags, releases or deposits.
+
 ## The portfolio summary
 
 `papers/summary/` is the authority for the public portfolio summary published at
