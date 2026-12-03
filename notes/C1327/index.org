@@ -68,3 +68,34 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+* Third-party indexed search (2026-12-03)
+:PROPERTIES:
+:ID: org:01a23dfd-4ebd-7417-870d-16af909c5dc7
+:ADDED: [2026-12-03 Thu 15:19]
+:END:
+The author ran the queries through ChatGPT web search, which also could not
+reach the arXiv API or advanced search; it searched indexed records. Treat
+as leads, not audit evidence: no read depth is recorded and the negative is
+not exhaustive. Its conclusion: no indexed arXiv manuscript claims the
+codimension at most four theorem, unrestricted heterogeneous CM products,
+the tree criterion, balanced abelian subvarieties, or the ramification
+threshold; closest overlap remains Liu (Zenodo 21778251) and rStation 136.
+
+New sources to read at depth (none yet consulted for these audits):
+- Kahn, Divided powers on abelian varieties, arXiv 2602.11135 (Feb 2026):
+  divided powers on etale Chow groups, integral Fourier, modulo 2-torsion.
+  Check against the CM threshold paper (etale versus ordinary Chow).
+- Engel-Schreieder, On the degree of subvarieties on abelian varieties,
+  arXiv 2606.31894: index divisible by the product of p <= (k+1)/2 on very
+  general ppav; compare with the CM threshold paper's prime thresholds.
+- Li, Tate for powers of abelian fourfolds and Hodge for powers of CM
+  fourfolds, arXiv 2609.27916 (rational; relevant to C1325 J^3 and C1321).
+- Hasan et al., Integral aspects of Fourier duality, arXiv 2407.06184.
+- Moonen-Polishchuk, Divided powers in Chow rings, arXiv 0904.3995.
+- Also listed: de Gaay Fortman-Schreieder 2401.06577; Totaro 1907.08670;
+  Li-Zhang 2112.15164; Kahn 1101.1730; Voisin 2212.03046; Markman
+  2502.03415; Engel-de Gaay Fortman-Schreieder 2507.15704v4 (already read).
+Suggested extension (for C1321): transfer the integral Hodge results to the
+geometric integral Tate conjecture over finitely generated fields of
+characteristic zero via the Mumford-Tate/Tate comparison; descent separate.
