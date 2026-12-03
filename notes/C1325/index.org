@@ -51,3 +51,19 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Canonical-proof review (=report--canonical-proofs.org=, =9b96306bc=, exploratory;
+citations from memory, need an audit):
+- Hodge ring of one A as the multiplier ring of Lambda^k(O_F (x) Z_p);
+  divided powers of divisors generate it in every degree. Proposed threshold
+  in every degree: p divides the index iff k >= p and some e_v >= p.
+  Proved in the report, unreviewed. Candidate main v2 theorem.
+- Residue types replace the fourteen-field survey (four local types at odd p).
+- Conceptual threshold proof: index = Hat-H^0(S_g, R^(x)g) at the norm
+  character; p divides it iff p divides the order of prod S_(e_v).
+- Content for e >= 2p as a min over monomials of v_p(m! N_m): exact integer
+  certificates replace the floating permanents; a closed form fits 139
+  models, unproved.
+- J certificate: the truncated model had full rank at every prime tried.
+v2 scope to decide with the author: J^3 plus these, each with an independent
+check before manuscript text.
