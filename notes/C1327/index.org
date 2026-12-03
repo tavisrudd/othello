@@ -1,0 +1,70 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1327
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   arXiv API rate-limited (429/503) on 2026-12-03 for both agents and the author; 17 of 20 planned queries unrun. Recorded in notes/C1314/literature-audit-paper-a.md (addendum and rerun subsection, a7c0ad60e). Paper A v0.4.0 already released with the coverage-qualified ledger sentence N10.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a23df7-9628-771c-a80e-56c7b8df2b14
+:ADDED: [2026-12-03 Thu 15:12]
+:END:
+#+title: C1327 — Close the arXiv gap in the Paper A codimension-four priority audit
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23df7-9628-771c-a80e-56c6a0d5ab3c
+:ADDED: [2026-12-03 Thu 15:12]
+:END:
+
+Close the arXiv gap in the Paper A codimension-four priority audit
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23df7-9628-771c-a80e-56c52c16a104
+:ADDED: [2026-12-03 Thu 15:12]
+:END:
+
+Allowed paths: =notes/C1327/=, =notes/C1314/literature-audit-paper-a.md=
+(append a dated subsection), =papers/elliptic-integral-hodge/claim-proof-novelty-ledger.md=
+only if a hit changes a verdict.
+
+Queries (arXiv API syntax; unrun list in the audit's rerun subsection):
+1. =abs:"integral Hodge" AND abs:"elliptic curves"=
+2. =abs:"integral Hodge" AND abs:isogenous=
+3. =abs:"integral" AND abs:"algebraic cycles" AND abs:"product of elliptic curves"=
+4. =abs:"divided powers" AND abs:"abelian varieties"=
+5. =abs:"integral Tate conjecture" AND abs:elliptic=
+6. =abs:"integral Hodge" AND abs:"codimension two" AND abs:abelian=
+7. =abs:"Lefschetz" AND abs:"integral" AND abs:"Hodge classes" AND abs:"abelian"=
+8. =abs:"integral Hodge conjecture" AND (abs:elliptic OR abs:"abelian variety" OR abs:"abelian varieties")=, 2024-2026
+9. =abs:"integral Hodge" AND abs:"product of elliptic curves"=
+10. =abs:"integral Hodge" AND (abs:codimension OR abs:"one-cycles") AND abs:abelian=
+11-16. =au:X AND abs:Hodge=, 2025-2026, for Beckmann, "de Gaay Fortman", Engel,
+    Schreieder, Grabowski, Liu (narrow Liu with =abs:elliptic=)
+
+Routes, in order: the API at about one request a minute in an off-peak
+window; arXiv OAI-PMH bulk listing of math.AG for 2025-2026 filtered
+locally; the web search by hand.
+
+Acceptance: every query recorded with date, route and hit count; every
+relevant hit read at least at abstract level with read depth per
+=notes/literature-audit-conventions.md=; a verdict on whether the
+codimension-four addendum's conclusion changes. If it does, ledger row and
+manuscript fix before the next release.
+
+* TODO Close the arXiv gap in the Paper A codimension-four priority audit
+:PROPERTIES:
+:ID: org:01a23df7-9628-771c-a80e-56c44cf2f0e7
+:ADDED: [2026-12-03 Thu 15:12]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
