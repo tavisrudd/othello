@@ -7,13 +7,13 @@
 :ADDED: [2026-12-03 Thu 16:37]
 :END:
 
-For an even support of (2m) slots, suppose (s) pins have distinct
-rational first tests ((1,t_i)) and second tests ((0,1)). Take both
+For an even support of \(2m\) slots, suppose \(s\) pins have distinct
+rational first tests \((1,t_i)\) and second tests \((0,1)\). Take both
 basis vectors freely at each unpinned slot. The rank of the evaluation
-rows with fewer than (k) second tests among the pins is the number
-of selectable words with fewer than (k) ones in their final (s)
+rows with fewer than \(k\) second tests among the pins is the number
+of selectable words with fewer than \(k\) ones in their final \(s\)
 positions. A word is selectable if it is a shuffle of words of the
-form (1^a0^{a+2}), for nonnegative (a). The empty support has the
+form \(1^a0^{a+2}\), for nonnegative \(a\). The empty support has the
 empty selectable word. Thus the rational function field rank also
 holds at every configuration of distinct rational pins. This gives
 the rank stability for the proper supports of the consecutive
@@ -22,46 +22,46 @@ ten-ray progression in [[file:two-level-decet.gp][the two-depth chart check]].
 Order nonpins first, then pins. The evaluations at the unpinned
 slots run over the full tensor product of their dual bases in each
 pin row. Changing those bases preserves rank, so for the proof give
-the unpinned slots auxiliary first tests ((1,t_i)) at new distinct
-positions and second tests ((0,1)).
+the unpinned slots auxiliary first tests \((1,t_i)\) at new distinct
+positions and second tests \((0,1)\).
 
 Use the determinant basis from the
 [[file:../C1311/report--distinct-branch-catalan-basis.org::*A unit pivot for each plane tree][plane-tree selector argument]],
 also used for [[file:report--contact-exchange.org][contact exchange]].
-For a block (B) of size (2r), its determinant (G_B) has rows
-[
-(x_i,t_i x_i,ldots,t_i^{r-1}x_i, y_i,t_i y_i,ldots,t_i^{r-1}y_i)
-quad(iin B).
-]
+For a block \(B\) of size \(2r\), its determinant \(G_B\) has rows
+\[
+(x_i,t_i x_i,\ldots,t_i^{r-1}x_i, y_i,t_i y_i,\ldots,t_i^{r-1}y_i)
+\quad(i\in B).
+\]
 It is a multilinear invariant and hence belongs to the span of
-matching products. On first tests the rows lie in an ((r+1))-dimensional
-subspace, so every surviving word selects at least (r-1) slots
-in (B). For a choice of exactly (r-1) slots the block coefficient
+matching products. On first tests the rows lie in an \((r+1)\)-dimensional
+subspace, so every surviving word selects at least \(r-1\) slots
+in \(B\). For a choice of exactly \(r-1\) slots the block coefficient
 is, up to sign, the product of two Vandermonde determinants.
-Indeed the column functions (t_i^a y_i-t_i^{a+1}x_i) for
-(0le a<r-1) vanish on the first tests and give the degree
-(0,ldots,r-2) powers on the selected slots. On the first-test rows
-the remaining columns give powers (0,ldots,r).
+Indeed the column functions \(t_i^a y_i-t_i^{a+1}x_i\) for
+\(0\le a<r-1\) vanish on the first tests and give the degree
+\(0,\ldots,r-2\) powers on the selected slots. On the first-test rows
+the remaining columns give powers \(0,\ldots,r\).
 Both sets of positions are distinct, so every such coefficient is
-nonzero. This also handles (r=1), with an empty Vandermonde factor.
+nonzero. This also handles \(r=1\), with an empty Vandermonde factor.
 
 For a partition into even blocks, multiply its block determinants
-and take the union of the earliest (r-1) slots in each block as
+and take the union of the earliest \(r-1\) slots in each block as
 its selector. In every block this choice minimizes both the number
 of selected pins and the total number of selected slots. To see the
-pin bound, a surviving word must select at least (r-1) slots in
+pin bound, a surviving word must select at least \(r-1\) slots in
 the block, and at most the number of nonpins in the block can come
-from outside the pin set. The first (r-1) slots attain the resulting
+from outside the pin set. The first \(r-1\) slots attain the resulting
 lower bound because nonpins precede pins. The same choice is earliest
 lexicographically among surviving words of minimum total size, when
 lexicographic ties prefer earlier selected slots.
 
 Therefore, with rows ordered by pin count, total count, and then
 lexicographically, the selector again gives the first nonzero row
-of each chosen partition column. There are (C_m) distinct
+of each chosen partition column. There are \(C_m\) distinct
 selectors by the plane-tree bijection, equal to the dimension of the
 matching space. The columns form a basis by their triangular minor.
-Restricting to fewer than (k) selected pins leaves a triangular
+Restricting to fewer than \(k\) selected pins leaves a triangular
 minor on the selectors that survive. Every other column vanishes
 on the restricted rows. The same basis works for any nested family
 of pin suffixes because each selector minimizes the count on each
@@ -73,16 +73,16 @@ suffix.
 :ADDED: [2026-12-03 Thu 16:37]
 :END:
 
-For a word with (u) ones let (b=m-u) and let (O(q)) count ones
-before the (q)-th zero, indexed from one. For nonempty support,
-discard words with (b<1). Otherwise start with (q_1=1) and
-iterate (q_{j+1}=O(q_j)+2j+1) for (1le j<b).
-The greedy parse succeeds exactly when (O(q_b)=u), by the
+For a word with \(u\) ones let \(b=m-u\) and let \(O(q)\) count ones
+before the \(q\)-th zero, indexed from one. For nonempty support,
+discard words with \(b<1\). Otherwise start with \(q_1=1\) and
+iterate \(q_{j+1}=O(q_j)+2j+1\) for \(1\le j<b\).
+The greedy parse succeeds exactly when \(O(q_b)=u\), by the
 plane-tree selector argument. This yields the following exceptional
 rank sequences through the first full rank. All unlisted cases
-through eight slots start at full rank for (k=1).
+through eight slots start at full rank for \(k=1\).
 
-| Slots | Pins | Ranks for successive cutoffs starting at (k=1) |
+| Slots | Pins | Ranks for successive cutoffs starting at \(k=1\) |
 |-------+------+---------------------------------------------------|
 |     4 |    4 | 1, 2                                              |
 |     6 |    4 | 4, 5                                              |
@@ -95,8 +95,8 @@ through eight slots start at full rank for (k=1).
 |     8 |    8 | 1, 6, 13, 14                                      |
 
 The independent replay builds evaluations of noncrossing matching
-products and computes their ranks modulo (1000003) at every pin
-subset of ({0,ldots,9}), with the nonpins evaluated in the ordinary
+products and computes their ranks modulo \(1000003\) at every pin
+subset of \(\{0,\ldots,9\}\), with the nonpins evaluated in the ordinary
 coordinate bases. These ranks are lower bounds over the rationals.
 They agree with the selector count at every cutoff. The argument
 above establishes the corresponding upper bounds and the extension
