@@ -37,13 +37,20 @@ Allowed paths: =notes/C1323/=. Read only: =papers/elliptic-integral-hodge/=,
 =notes/C1311/=, =notes/C1318/report--ej-tt-paper-a.org=, =notes/C1320/=.
 Manuscript changes go through a later Paper A v2 card.
 
-Acceptance: a dated report with (1) a proof of the law in the depth-gap
-regime of =thm:depth-gap=, giving the exact order in =cor:unbounded-order=;
-(2) a tree functional that covers interior and co-located slots, tested
-against the p=3 counterexample of the ej/tt report and fresh random trials
-at p=2,3,5 with stated search domains; (3) the octet intercept N-2 of
-=prop:eightfold-families= derived from it. Computations follow
-=notes/research-reproducibility-conventions.md=.
+Acceptance (revised 2026-12-03 after =report--exact-depth-gap-order.org=,
+=4ad5ed553=, which disproves the general law with a six-leaf ternary sextet,
+order 81 against the predicted 27):
+1. The exact order on Paper A's arithmetic-progression family at every prime
+   (done in that report), stated so it can make =cor:unbounded-order= exact
+   in Paper A v2 (C1324).
+2. A correct invariant for the general depth-gap quotient: either the
+   fixed-rays minor formula with a proof and a tree or metric
+   interpretation, or a precise statement of what the tree data fail to
+   determine, tested on the counterexample and on fresh random trials with
+   stated search domains.
+3. The octet intercept N-2 of =prop:eightfold-families= derived from 2, or a
+   statement of why it is not.
+Computations follow =notes/research-reproducibility-conventions.md=.
 
 * TODO Explain the quotient beyond the shortest pendant arm
 :PROPERTIES:
