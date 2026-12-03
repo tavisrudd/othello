@@ -7,6 +7,8 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 22:33] [[file:../C1230/index.org][C1230]] — Chamber count 7->6; thm:propagation(iii) restated basis-free with exact constant; 6 further gaps fixed (1a0cb0682); exact Q(sqrt5) checker + independent replay; no mirror. Note: verification files carry c1230 task-ID names (rename before any export)
+- [2026-11-27 Fri 09:54] [[file:../C1247/index.org][C1247]] — Renamed 4 verification files c1230-golden-block-audit* -> golden-block-audit*; refs, schema, sha256 updated; check+replay+sha256 pass (a2e744829)
 * COMMENT meta
 :PROPERTIES:
 :LANE: golden

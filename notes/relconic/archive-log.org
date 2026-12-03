@@ -7,6 +7,8 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 20:07] [[file:../C1231/index.org][C1231]] — C1223 audit errors re-verified and fixed; paper builds clean; Lean/annotation checks pass; mirror synced (see report.org)
+- [2026-11-26 Thu 20:07] [[file:../C1232/index.org][C1232]] — C1223 audit errors re-verified and fixed; paper builds clean; Lean/annotation checks pass; mirror synced (see report.org)
 * COMMENT meta
 :PROPERTIES:
 :LANE: relconic

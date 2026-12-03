@@ -7,6 +7,7 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 22:22] [[file:../C1236/index.org][C1236]] — main.tex authoritative; all 6 items fixed (3a77696e1); prop:binary-projective added (matches Lean); no mirror. Stale PG(d,2^k)/Q- notes in lane handoff and c551 notes left for C265
 * COMMENT meta
 :PROPERTIES:
 :LANE: nofil

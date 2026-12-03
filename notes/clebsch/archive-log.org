@@ -7,6 +7,12 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 20:07] [[file:../C1226/index.org][C1226]] — C1223 audit errors re-verified and fixed; paper builds clean; Lean/annotation checks pass; mirror synced (see report.org)
+- [2026-11-26 Thu 21:47] [[file:../C1227/index.org][C1227]] — Audit errors fixed (4c1a34f46); mirror synced 5a98727 via C1241
+- [2026-11-26 Thu 21:47] [[file:../C1228/index.org][C1228]] — Audit errors fixed (9b77a781c); Lean manifest via C1238; mirror synced aa8b1ab via C1241
+- [2026-11-26 Thu 21:47] [[file:../C1229/index.org][C1229]] — Audit errors fixed (1c16c5e83), fingerprint refreshed (499488407); mirror synced 7d3e40c via C1241
+- [2026-11-26 Thu 21:47] [[file:../C1238/index.org][C1238]] — lean-certificates migrated (af94be708); builds, axioms clean, verify_evidence PASS; lean-certificates excluded from q13 export by repositories.toml
+- [2026-11-26 Thu 21:57] [[file:../C1241/index.org][C1241]] — Export residue scrubbed (fb3971824), q13 gate name (d4b518e11); 3 mirrors synced; sparse-shadow golden-contract path-only change signed off by user 2026-11-26
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch

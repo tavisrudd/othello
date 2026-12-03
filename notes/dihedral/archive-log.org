@@ -7,6 +7,7 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 19:56] [[file:../C1235/index.org][C1235]] — All five flagged errors confirmed and fixed (35587184e); exact computation agrees; no Lean impact; no mirror
 * COMMENT meta
 :PROPERTIES:
 :LANE: dihedral

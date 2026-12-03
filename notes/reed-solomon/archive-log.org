@@ -7,6 +7,9 @@
 :END:
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
+- [2026-11-26 Thu 22:03] [[file:../C1239/index.org][C1239]] — Binary carrier closure landed (657d4f945), referee revision (428503f4c), bundle renamed (21d23364d); mirror synced c2eddb0
+- [2026-11-26 Thu 22:03] [[file:../C1243/index.org][C1243]] — Software manifest refreshed (092bf5d3b); supplement-check passes
+- [2026-11-26 Thu 22:03] [[file:../C1225/index.org][C1225]] — Verified TRUE with corrections (4ca6ca230); landed via C1239
 * COMMENT meta
 :PROPERTIES:
 :LANE: reed-solomon
