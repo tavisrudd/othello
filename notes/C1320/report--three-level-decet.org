@@ -1,0 +1,53 @@
+#+title: Integral Hodge classes on ten elliptic rays at three independent levels
+#+date: 2026-12-03
+
+* Theorem
+:PROPERTIES:
+:ID: org:01a23e58-0f31-7225-9f67-dd1c95001ca3
+:ADDED: [2026-12-03 Thu 16:58]
+:END:
+
+Take ten elliptic curves in one non-CM isogeny class, with commensurable test lattices in one rational elliptic marking. On slopes \(i=0,\ldots,9\), take
+\[
+       L_i=\langle (1,i),(0,N_j)\rangle,\qquad
+       j=1,2,3\quad\text{on }\{0,1,2\},\{3,4,5\},\{6,7,8,9\},
+\]
+respectively. For any three positive integers \(N_1,N_2,N_3\), the integral Hodge conjecture holds in every degree on the product. In the ten-slot multilinear block, products on proper supports and primitive projected abelian fivefold classes generate the integral lattice. The integers can have unrelated prime factorizations and their valuations may tie in any order. Strictly distinct levels on the first two triples extend the [[file:report--two-level-decet.org][two-level theorem]]. Arbitrary individual levels and arbitrary directions are still open.
+
+* Why seven pins enter
+:PROPERTIES:
+:ID: org:01a23e58-0f31-7225-9f67-dd1b3eea0a15
+:ADDED: [2026-12-03 Thu 16:58]
+:END:
+
+In the local problem put \(d_j=v_p(N_j)\). Sort the three labelled groups by depth and use as coordinates the minimum depth and its two successive nonnegative gaps. Each word has a weight vector consisting of its total number of transverse tests, its number off the shallowest group, and its number in the deepest group. Recall the [[file:report--two-free-parameters.org][interpolation construction]]: pinned multiplicity rows have the form \((1,t,t^2,t^3,0)\). Their aligned test rows, at \((1,t)\), have rank at most five. The free rows are \((s,ts+1,t(ts+1)+c,t(t(ts+1)+c),1)\). Modulo the aligned pin span their aligned rows lie in a two-dimensional subspace. For six or seven distinct pins here the aligned pin span is exactly the five-dimensional degree-four graph.
+
+Consequently every surviving word needs at least three transverse tests in all. Six aligned pins force at least one pin to be transverse. With a shallow group of size three, pinning its seven complementary slots forces at least two transverse tests off that group. This supplies the weight \((3,2,0)\) needed in the ternary calculation. With a shallow group of size four, the earlier six-pin construction supplies \((3,1,0)\). The quartic Veronese instead supplies words with at least four transverse tests. These lower bounds select the multiplicity planes; the unit minors check that their actual integral contents give the missing directions.
+
+* Exact coverage of the boundaries and the interiors
+:PROPERTIES:
+:ID: org:01a23e58-0f31-7225-9f67-dd1a9acf736a
+:ADDED: [2026-12-03 Thu 16:58]
+:END:
+
+There are six orders of three labelled groups. On each, let \(x\) be the minimum and two gaps. Partition each coordinate into its individual integer values below a cutoff and the ray at or above that cutoff. At two the cutoffs are \((2,4,2)\), giving 45 cells per order. At three, five and seven they are \((1,1,1)\), giving eight cells per order. The six orders include ties. The 414 labelled cells cover all triples at the four small primes; some coincide across orders on the boundary. At \(p\ge11\) the ten residues are distinct, so the [[file:report--contact-exchange.org][contact inequalities]] hold after sorting the individual slots by depth.
+
+The [[file:three-level-decet.gp][checker]] constructs a unit minor at a sample \(x_0\) from the proper products, the quartic, and the selected six- or seven-pin planes. It uses both saturated factors of every complementary proper-support split. On a fixed column in the chosen minor, the valuation of each nonzero factor coefficient is \(c+u\cdot x\), determined from the sample and the pivot word. On a cell with lower corner \(l\), this is nonnegative throughout if it is nonnegative at \(l\) and every component of \(u\) in a varying coordinate is nonnegative. Zero entries remain zero on the fixed rays. Let \(q\) be the sum of selected row weights minus the sum of selected column weights. The entire nonzero determinant scales by \(p^{q\cdot(x-x_0)}\). The checker accepts that cell only when \(q\cdot(l-x_0)=0\) and \(q\) vanishes on its varying coordinates. Thus every accepted cell has 42 integral word columns with a unit minor everywhere. The [[file:three-level-decet.out][certificate]] uses 114 sample minors to cover all the cells and fails the replay if any cell is left uncovered.
+
+The common [[file:decet-unit-chart.gp][chart routine]] computes the saturated proper-support bases by Hermite normal form and verifies each selected minor over the residue field. Primitive normalization of a fivefold determinant at the sample uses all 1,024 words. At each other depth the certified integral column lies in the local span of its primitive geometric generator by balancing. The rational space has dimension 42, so the unit minor proves local generation. The eight-slot theorem supplies algebraicity on every proper support. Applying the integral Künneth decomposition and localizing the finite-index algebraic subgroup at every prime proves the global result.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23e58-0f31-7225-9f67-dd199dd1ab7b
+:ADDED: [2026-12-03 Thu 16:58]
+:END:
+
+From the Othello root, with PARI/GP 2.17.3, run
+
+#+begin_src sh
+gp -fq -s 384M notes/C1320/three-level-decet.gp > /tmp/three-level-decet.out
+cmp /tmp/three-level-decet.out notes/C1320/three-level-decet.out
+sha256sum -c notes/C1320/three-level-decet.sha256
+#+end_src
+
+For a single labelled run, set =C1320_CHART_PRIME= to 2, 3, 5 or 7 and =C1320_CHART_ORDER= to an integer from 1 to 6 in lexicographic order. The output gives the prime, order, number of cells and the list of sample identifiers with their ranks and numbers of newly covered cells. Full coverage uses the individual affine tests, as a rank at a sample alone has no implication for the rest of its cell.
