@@ -1,0 +1,629 @@
+#+title: C1322 — canonical-proof review of Paper B (sym5-fano-selmer)
+#+date: 2026-12-03
+
+Scope: =papers/sym5-fano-selmer/sym5_fano_selmer.tex=, =sections/01..08=,
+=verification/README.md=, the two cold referee reports.  Read-only on the
+manuscript.  The question asked: where is the proof that "should" exist —
+fewer ad hoc choices, intrinsic statements in place of coordinates and case
+splits, structural arguments in place of computations, lemmas in their
+natural generality — and which computer-assisted steps can become
+conceptual, smaller, or exact.
+
+Evidence grades used below.  *Checked*: verified here by hand or by a small
+exact run.  *Sketch*: a proof outline that I believe but that has one named
+step to verify.  *Recalled*: a literature statement quoted from memory; the
+locator must be checked before use.
+
+* Summary
+
+No error was found that threatens either theorem.  Every numerical fact
+re-derived here agrees with the text (list in the last section).  The
+items that are wrong as written are local: a false "one meaning
+throughout" claim for the notation, two analytic slips already raised by
+the second referee and still in the source, and a certificate
+cross-reference.  One hypothesis of the evaluation theorem (odd group
+order) is unnecessary, and one remark attributes the reach of the method
+to the order of \(p\) modulo seven where the actual criterion is a
+different congruence.
+
+Ranking by value (detail in the numbered sections):
+
+| Rank | Proposal                                                              | Target                              | Removes                                                         | Cost        | When |
+|------+-----------------------------------------------------------------------+-------------------------------------+-----------------------------------------------------------------+-------------+------|
+| 1    | Scale four from incidence and the polarization (P1)                   | =lem:calibration=                   | a computer-assisted lemma, its witness, the non-CM member       | cheap       | v2   |
+| 2    | Detector as one polynomial identity; exact excluded locus (P2)        | =lem:detector=, =rem:prime-choice=  | the residue-by-residue scan; opens \(p\equiv3,5\) through \(F^2\) | cheap       | v1 wording, v2 lemma |
+| 3    | Intrinsic graph functional, general rigidity lemma, Schur-Weyl (P3)   | =thm:graph-functional=, Steps 4-7   | graph-class bookkeeping, sign tables; explains \(\dim\mathcal L=3\) | cheap       | v2   |
+| 4    | Drop the parity hypothesis (P4)                                       | =thm:graph-functional=(3), Step 1   | a hypothesis; admits \(p=1087\)                                 | free        | v1   |
+| 5    | Marking independence as a proposition (P5)                            | =def:cycles-AB=, =tab:raw=          | half of the fixed-line runs; an unexplained coincidence         | cheap       | v2   |
+| 6    | Upper bound: keep the \(L\)-value, restate at \(s=0\) over \(\Z[\xi]\) (P6) | =subsec:class-group=          | discriminant and \(\pi\) bookkeeping, the five local factors    | cheap       | v2   |
+| 7    | One certified-quadrature lemma for both analytic certificates (P7)    | =prop:hecke-value=, =thm:analytic-order= | duplicated error analysis; answers referee 2, comment 2    | cheap       | v1   |
+| 8    | Analytic order from \([z^2]\Phi>0\) alone (P8)                        | =thm:analytic-order=                | the \(k=1\) quadrature from the logical chain                   | free        | v1   |
+| 9    | \(X_0(3)\) and Fricke; pencil discriminant (P9)                       | =lem:models=, =lem:smoothness=      | two "computer-assisted" tags                                    | cheap       | v2   |
+| 10   | Natural generality of the residual descent (P10)                      | =prop:induced=, =prop:kummer-space= | nothing; states what is proved                                  | free        | v2   |
+| 11   | Notation and architecture (P11)                                       | notation table, all sections        | letter collisions                                               | free        | v1   |
+
+* (a) The graph functional and the arithmetic diagonal
+
+** P1. The scale four is a statement about the polarization, and has a proof without a computed witness
+
+Target: =lem:calibration= (the zero-cycle \(f_{45}^*[0]\cdot
+f_{23}^*[0]\) has degree \(16\)), used only to get \(\gamma^2=4\) in
+=lem:fano-cohomology=.
+
+Current route.  Degree of \((f_{45},f')\) is \(16\) by the genus-two
+curve \(D\) and the five transversals; then \(f'=-f_{23}\) is proved at
+the member \(s=3\) by a computed witness (two lines, a point of infinite
+order, Nagell-Lutz, \(\operatorname{End}(R_9)=\Z\)), and transported to
+all members by constancy in a connected family.  Referee 2 asked for the
+parameter scheme of that family.
+
+Canonical route (*sketch*).  \(\gamma\) is not an intersection number of
+two edge fibres; it is the exponent of the edge map with respect to the
+principal polarization.  With \(\mathcal E\) the polarization form and
+\(f^\dagger\) the adjoint of \(f=f_{45}\colon\Alb(S)\to R\),
+\(\mathcal E(f^*x,f^*y)=m\int_Rxy\) where \(f\circ f^\dagger=[m]\), and the
+text's normalization gives \(m=2\gamma\).  So the lemma to prove is
+\(f_{45}\circ f_{45}^\dagger=[\pm4]\).
+
+1. From \([S]=\theta^3/3!\) (already cited) and \(\theta|_S\equiv2C_L\)
+   for the incidence curve \(C_L\) of any line (*recalled*:
+   Clemens-Griffiths, sections 11-13; the numerics \(\theta^2\cdot
+   S=20=4\,C_L^2\) are consistent), for classes \(a,b\) of degree one
+   \[
+    \mathcal E(a,b)=\tfrac14\int_Sab\,\theta=\tfrac12\int_{C_L}ab .
+   \]
+2. Take \(L=\ell_0\).  The lines meeting \(\ell_0\) lie over the
+   discriminant quintic, which the text factors as a cubic and the conic
+   \(Q_0\); so \(C_{\ell_0}=D+D'\).  Over a point of \(Q_0\) the two
+   residual lines are \(w+uy=\pm r\lambda\) and they meet at
+   \(\lambda=0\), that is, on \(\ell_0\).  Hence \(Q_0\) is the locus of
+   planes whose three lines are concurrent, and \(d\mapsto d\cap\ell_0\)
+   is the hyperelliptic map of \(D\), with fibres \(\{d,d^\sigma\}\),
+   \(d^\sigma=(u,-r)\).
+3. By =def:edge-maps=, \(f_{45}(L)=\rho_*(C_L\cap D)\): the two points
+   \(D_1(L),D_2(L)\) are exactly the lines of \(D\) meeting \(L\).  This
+   formula extends \(f_{45}\) to all of \(S\).
+4. On \(D'\): a line \(d'\) meets \(\ell_0\) at a point \(x\), and the
+   lines of \(D\) meeting \(d'\) are the two through \(x\), a
+   hyperelliptic divisor.  So \(f_{45}|_{D'}\) is constant.
+5. On \(D\): the lines of \(D\) meeting \(d\) are supported on
+   \(\{d,d^\sigma\}\), with total multiplicity \(C\cdot D=2\).  If the
+   divisor is \(2d^\sigma\) (or \(2d\)), then \(f_{45}|_D=\mp2\rho\), of
+   degree \(8\); if it were \(d+d^\sigma\), \(f_{45}|_D\) would be
+   constant.
+6. Therefore \(2\gamma=\mathcal E(f^*x,f^*y)=\tfrac12(\deg f_{45}|_D+\deg
+   f_{45}|_{D'})\in\{4,0\}\) up to sign, and \(0\) is excluded because
+   \(\mathcal E\) is nondegenerate on \(f^*H^1(R)\) as soon as \(f_{45}\)
+   is not constant.  So \(\gamma^2=4\).
+
+A second derivation gives the same number: \(f_{45}=\rho_*\circ
+i_D^*\circ I_*\) with \(I\) the incidence correspondence, \(I_*\) is the
+polarization up to sign, and the correspondence \(I|_{D\times
+D}=2\Gamma_\sigma\) acts on \(J(D)\) by \(-2\), so
+\(f_{45}f_{45}^\dagger=\pm\rho_*(-2)\rho^*=\mp4\).  Both agree with the
+certified value \(16=4\gamma^2\).
+
+What it removes.  The second half of the proof of =lem:calibration=
+(proportionality, the witness at \(s=3\), Nagell-Lutz, the non-CM
+member, the family argument), the certificate =frobenius-intersection=
+as a proof input, and the tag "computer-assisted" on the lemma.  The
+auxiliary curve \(R'\) and the map \(f'\) disappear.  It also gives the
+explicit statement \(f_{45}|_D=\mp2\rho\), \(f_{45}|_{D'}=\) const.
+
+To verify before use.  (i) The locators and signs of \(\theta|_S\equiv
+2C_L\) and of the incidence formula (*recalled*; also in Huybrechts,
+/The Geometry of Cubic Hypersurfaces/, chapter on cubic threefolds).
+(ii) Nonconstancy of \(f_{45}\) must now come from elsewhere: one pair of
+lines with different values suffices, and the printed witness already
+contains one.  (iii) Step 5 needs only "not \(d+d^\sigma\)", which
+follows from (ii).  Cost: cheap.  Risk: low; the answer is pinned by the
+existing certificate.  v2, or v1 if the pending revision touches the
+lemma anyway; the current proof can stay as a control.
+
+** P2. The detector lemma is one polynomial identity in \(p\); the excluded primes are \(3a_p^2\equiv2p\)
+
+Target: =lem:detector=, =rem:prime-choice=, =prob:other-residues=.
+
+Current route.  For each residue of \(p\) modulo seven a linear system
+over \(\F_7\) is solved; the text records that the span condition holds
+at residues \(2,4,6\) and fails at \(3,5\), and =rem:prime-choice= ties
+residue \(4\) to residue \(2\) through the order of \(p\).
+
+Finding (*checked* by replaying =detector_rows.reduce_equations(p, ell)=
+for every nonzero residue \(\ne1\) and coefficient primes
+\(\ell\in\{7,11,13,17,19,23,29,31,37,41,43,47,53\}\); script below).
+
+| \(\ell\) | residues where \(\mathsf D\notin\) span | roots of \(3p^2+4p+3\) mod \(\ell\) | rank-two residues | roots of \(p^2+p+1\) |
+|----------+------------------------------------------+-------------------------------------+-------------------+----------------------|
+| 7        | 3, 5                                     | 3, 5                                | 2, 4              | 2, 4                 |
+| 13       | none                                     | none                                | 3, 9              | 3, 9                 |
+| 19       | none                                     | none                                | 7, 11             | 7, 11                |
+| 23       | 2, 12                                    | 2, 12                               | none              | none                 |
+| 29       | 23, 24                                   | 23, 24                              | none              | none                 |
+| 31       | none                                     | none                                | 5, 25             | 5, 25                |
+| 37       | none                                     | none                                | 10, 26            | 10, 26               |
+| 41       | 11, 15                                   | 11, 15                              | none              | none                 |
+| 43       | 25, 31                                   | 25, 31                              | 6, 36             | 6, 36                |
+| 47       | 9, 21                                    | 9, 21                               | none              | none                 |
+| 11,17,53 | none                                     | none                                | none              | none                 |
+
+So in every case tested the method fails exactly when \(3p^2+4p+3\equiv0
+\pmod\ell\), and the span drops to dimension two exactly when
+\(p^2+p+1\equiv0\).  Since the eligible curve has Frobenius eigenvalues
+\(1\) and \(p\) modulo \(\ell\), \(3p^2+4p+3\equiv3a_p^2-2p\), which is
+\(3\operatorname{tr}(F\mid\Sym^2U)+\operatorname{tr}(F\mid\bigwedge^2U)\).
+At \(\ell=7\) this polynomial is \(3(p^2-p+1)\), which is why the failure
+looks like "order six"; at \(\ell=13,19,31,37,43\) primes of order six are
+reached.  The order of \(p\) is not the criterion.
+
+Canonical route.  The forms \(m_{g,i}\) are polynomial of degree two in
+\(p\) with coefficients in \(\Z[1/30]\).  State and certify once, over
+\(\Z[1/30][p]\):
+\[
+ \sum_{g,i}\kappa_{g,i}(p)\,m_{g,i}=(3p^2+4p+3)\,\tfrac{(p-1)^2}{10}\,
+ \mathsf D\quad\text{on }\mathcal L ,
+\]
+with polynomial \(\kappa_{g,i}(p)\) (*conjectural form*: the scan shows
+only that the obstruction vanishes on this locus; the symbolic run will
+give the exact identity and may show an extra unit factor).  The lemma
+for a given \(\ell\) and \(p\) is then a specialization, the row vectors
+\(\mathbf h_p\) become two values of one vector of polynomials, and the
+hypothesis of =thm:graph-functional=(3) becomes the single congruence
+\(3a_p^2\not\equiv2p\).
+
+Extension that the identity makes visible (*checked* for solvability,
+not run).  Step 5 works verbatim for \((1,gF^k)\): the classes \(x_i\)
+stay over \(\F_p\), the fixed scheme of \(hgF^k\) is reduced and
+\(F\)-stable, and \(\tau_g\) carries \(p^k\).  For \(p\equiv3,5\pmod7\)
+one has \(p^2\equiv2,4\), where the system is solvable.  So
+=prob:other-residues= has a route inside the method: sum over lines fixed
+by \(hF^2\).  The smallest such prime with \(-11\) a square and \(E\)
+eligible is \(p=59\) (\(\#E(\F_{59})=63\), checked), at a cost of about
+\(p^4\approx1.2\cdot10^7\) lines per class, roughly thirty times the run
+at \(653\).  It would give a fourth row and a K2 prediction at a residue
+the paper currently calls unreachable.
+
+What it removes: the per-residue producer run and the prime scan in K1
+as evidence for the span condition; the restriction to \(\ell=7\) in the
+statement.  Cost: cheap (rerun the existing linear algebra over
+\(\Q(p)\)).  Risk: low.  v1: reword =rem:prime-choice= so that it does not
+suggest the order of \(p\) decides reachability.  v2: the identity and
+the \(F^k\) form.  A structural derivation of the factor \(3a_p^2-2p\) is
+open and worth a line in the questions section.
+
+Replay of the scan (Sage, from =papers/sym5-fano-selmer/verification=):
+
+#+begin_src python
+import detector_rows as d
+from sage.all import next_prime
+for ell in [7,11,13,17,19,23,29,31,37,41,43,47,53]:
+    bad, rank2 = [], []
+    for r in range(2, ell):
+        p = next_prime(100)
+        while p % ell != r: p = next_prime(p)
+        try:
+            if d.reduce_equations(int(p), ell)["cup_rank"] == 2: rank2.append(r)
+        except ValueError:
+            bad.append(r)
+    print(ell, bad, rank2)
+#+end_src
+
+** P3. State the functional intrinsically; state the rigidity lemma in general; read \(\mathcal L\) through Schur-Weyl
+
+Target: =def:graph-functional=, =thm:graph-functional=(1)-(2), Steps 4, 6,
+7, =rem:why-graphs=.
+
+(i) /The functional./  =rem:why-graphs= already says what \(\Lambda_p\)
+is: for a class \(a\in H^1(\Q,T')\), unramified at \(p\), the image in
+\(H^1(\F_p,T'/7)=(T'/7)_F\) paired with the \(F\)-invariant vector
+\(x^3y^2\) of the dual.  Take this as the definition:
+\[
+ \Lambda_p(a)=\big\langle a|_{\F_p},\ \Pi(x_1x_2x_3y_4y_5)\big\rangle,
+ \qquad H^1(\F_p,M)\times H^0(\F_p,M^\vee)\to H^1(\F_p,\kk)=\kk .
+\]
+Part (1) of the theorem is then the definition plus the specialization
+argument of Step 7; part (2) is one line (\(\phi^*x'=\alpha x\),
+\(\phi^*y'=\beta y\), \(\alpha^3\beta^2=(\deg\phi)^2\alpha\)); and Step 6
+loses the graph class, the four monomials, the shuffle signs and the
+factor \((p-1)^2/10\), which is a unit that only records the choice of
+representative.  The graphs of Frobenius become a remark: the same
+functional is the zero-cycle \(Y\cdot\Gamma^{12}\cdot\Gamma^{34}\) up to
+the unit \((p-1)^2\cdot\tfrac{3!\,2!}{5!}\).  The link to
+Buhler-Schoen-Top survives in that remark.
+
+(ii) /Rigidity./  =lem:arithmetic-diagonal= is an instance of a
+statement with no Fano surface in it.  Let a finite group \(G\) act on a
+smooth projective \(X\) of dimension \(d\) over a finite field \(k\),
+with coefficients a field in which \(|G|\) is invertible, and let \(e\)
+be a central idempotent.  If
+\(\big(H^a(\overline X)\otimes eH^b(\overline X)\big)^G(d)\) has no
+Frobenius coinvariants for \(a+b=2d-1\) (in particular if no constituent
+of \(eH^b\) is dual to a constituent of \(H^a\)), then
+\[
+ (1\times e)H^{2d}(X\times X)(d)^{G}\longrightarrow
+ H^{2d}(\overline X\times\overline X)(d)
+\]
+is injective.  Together with the Lefschetz formula with a degree-one
+class, \(\sum_{P=\varphi P}x(P)=\int_Xx\cup(1,\varphi)^*[\Delta]\) for
+\(d\varphi=0\), this is the whole of Steps 4 and 5.  Both referees
+singled this lemma out as reusable; the general form costs nothing.
+
+(iii) /The space \(\mathcal L\)./  By the Cauchy decomposition,
+\(\bigwedge^5(W\otimes U)=\bigoplus_\lambda S_\lambda W\otimes
+S_{\lambda'}U\) with \(\lambda\in\{(1^5),(2,1^3),(2^2,1)\}\), and the
+weight \(x^3y^2\) occurs once in each \(S_{\lambda'}U\).  Since
+\(S_{(2,1^3)}W\cong\operatorname{End}^0(W)\) and
+\(\bigwedge^3W\otimes\bigwedge^2W\cong\operatorname{End}(\bigwedge^2W)\)
+as \(A_5\)-modules (\(\det W\) trivial, \(W\) self-dual),
+\[
+ \mathcal L\cong\operatorname{End}_{A_5}(\textstyle\bigwedge^2W)^\vee,\qquad
+ \dim\mathcal L=3=1+0+2
+\]
+(*checked*: \(\bigwedge^2W=3\oplus3'\oplus4\); invariants \(1,0,2\) in
+the three Schur functors).  \(\mathsf D\) is evaluation at the identity,
+that is, the canonical pairing \(\bigwedge^3W\otimes\bigwedge^2W\to\det
+W\).  This replaces the definition of \(\mathsf D\) by an alternating sum
+over subsets, explains the dimension asserted in =lem:detector=, and
+names the two unknowns that the linear system eliminates: they are the
+components of the class of \(S\) in \(S_{(3,2)}U=U\otimes\det^2\), that
+is, classes in \(H^1(\F_p,H^1(\overline R)(\cdot))\) — reductions of two
+points of \(R_z\) over \(\Q(s)\).
+
+Consequence worth a task (*sketch*).  \(E\) has rank one over \(\Q\) and
+so does its twist by \(-11\) (*checked*, analytic rank), so these two
+points need not be torsion, and the recorded data confirm that the two
+auxiliary components are nonzero at \(97\) (replayed from =tab:raw=).  If
+the two points are computed once in characteristic zero, the system at
+every prime has one unknown, and the other two coordinates become two
+independent checks of the fixed-line pipeline per prime and marking,
+which no present control provides (K2 absorbs fixed normalizations).
+
+(iv) /Base point./  The verification in Step 6 that the based and
+unbased stars agree is the statement that \(\theta^2\)-type classes are
+\(\operatorname{SL}(U)\)-invariant while \(\Sym^4U\) has no invariants;
+say that instead of the index computation.
+
+Cost: cheap, text only.  Risk: none for (i), (ii), (iv).  v2; (i) could
+go into v1 as a rewording of =rem:why-graphs= without touching proofs.
+
+** P4. The parity hypothesis is unnecessary
+
+Target: =thm:graph-functional=(3) ("with \(\#R_z(\F_p)\) odd"), Step 1,
+=rem:prime-choice= ("\(1087\) fails because \(\#E(\F_{1087})\) is even").
+
+The hypothesis is used once, to kill the constant
+\(f_{ij}+f_{jk}+f_{ki}\in R[2]\).  Two independent reasons make it
+superfluous (*checked*).  First, every later use of the triangle relation
+is in cohomology with coefficients \(\kk\) or after \(\log_G\), and a
+translation by a point of order two is invisible there: \(x\) and \(y\)
+are additive and \(\log_G\) kills prime-to-seven torsion.  Second, for
+the members used the constant is a point of \(R_z(k_0)[2]\), which is
+zero in characteristic zero: \(E(\Q)\) has trivial torsion, a cubic
+irreducible over \(\Q\) stays irreducible over \(k_0\), and the isogeny
+has odd degree.  Either argument removes the hypothesis, so \(1087\) is a
+legitimate prime and K4's "the group of points is even" is no longer a
+deviation.  Free; v1.
+
+** P5. The two markings give the same class: prove it
+
+Target: =def:cycles-AB= (half-trace), last paragraph of
+=sec:fano-cycles=, the last column of =tab:raw=.
+
+Current route.  \(D_z=\tfrac12(Z_{s_0}+Z_{-s_0})\); the equality of the two
+contributions at each prime is observed in the table and used.
+
+Canonical route (*sketch*).  By =lem:marking-swap= an odd permutation
+\(\gamma\) carries \(X_s\) to \(X_{-s}\).  It carries edge maps to
+\(n\) times edge maps plus constants, \(n=\pm1\), because a map \(S\to
+R_z\) with prescribed image line in \(W\) is unique up to
+\(\operatorname{End}(R_z)=\Z\) and translation.  On the star this is an
+element of \(\GL(W_\Z)\) of determinant \(\operatorname{sgn}(\gamma)=-1\),
+which acts on \(\bigwedge^5W\otimes\Sym^5U\) by \(-n^5\); the change of
+base line does not matter (P3 (iv)).  Hence
+\(\cl(Z_{-s})=-n\,\cl(Z_s)\), and the table (five nonzero agreements)
+shows \(n=-1\) for the text's normalization \(k=18(z+3)/(s-1)\); the sign
+is a one-line symbolic check of how \(\gamma\) acts on \(D\) and on that
+scaling.  Then \(\cl(Z_{s_0})\) is itself invariant under
+\(\Gal(k_0/\Q)\) and \(D_z\) is its descent.
+
+What it removes: one of the two fixed-line runs per source and prime
+(including the fifty-minute runs at \(653\)) from the proof; the second
+marking becomes a control.  An observed coincidence becomes a statement.
+Cost: cheap.  Risk: the sign.  v2.
+
+* (b) The upper-bound descent
+
+** Verdict on avoiding the octic \(L\)-value
+
+I found no route that avoids comparing an \(L\)-value with a regulator,
+and reasons to think there is none at present.
+
+- /Smaller field./  \(\theta\) is faithful on \(\Delta\), so the
+  eigenspace does not descend to \(M_2\) or \(M_3\).  The octic field is
+  minimal: the Borel subgroup is the smallest-index subgroup of
+  \(\GL_2(\F_7)\) carrying a character whose induction contains
+  \(T/7T\).
+- /Direct class group in degree 48./  Unconditional certification of a
+  class group has the same shape as the paper's argument (regulator lower
+  bound, index bound, analytic approximation of the residue); it would be
+  larger, not smaller.
+- /Euler systems, Iwasawa theory./  \(L_K(s,\psi)\) is the Artin
+  \(L\)-function of the eight-dimensional principal series of
+  \(\GL_2(\F_7)\).  Complex conjugation has trace zero on it (*checked*:
+  \(\psi(1,-1)+\psi(-1,1)=1-1\)), so the order of vanishing at \(s=0\) is
+  four.  The four units \(u_1,\dots,u_4\) and \(\det\Omega\) are a
+  rank-four Stark regulator.  \(K\) is neither totally real nor CM, so
+  there is no elliptic-unit or cyclotomic Euler system and no main
+  conjecture; no Euler system is known for \(\Sym^5\) of \(\GL_2\); and a
+  rank-two Selmer group is outside the reach of the known rank-zero and
+  rank-one arguments in any case.
+- /Duality./  The sequence dual to =prop:induced= sandwiches
+  \(\Cl(M)[7]^{(\theta)}\) between a Selmer group of the \(-7\) twist of
+  \(E\) and a strict Selmer group of \(T/7T\) itself, so it is circular.
+- /Exactness./  \(L_K(1,\psi)\) is a regulator times a rational, not an
+  algebraic number; the certification can be exact only in its
+  conclusion, which it already is (\(N=[\mathcal C:\mathcal G']\)).
+
+So =prob:class-group= is a rank-four Stark question, and the paper's
+route is the canonical unconditional one.  What can be canonicalized is
+its presentation.
+
+** P6. Present the class-number step as the leading term at \(s=0\) over \(\Z[\xi]\)
+
+Target: =lem:integrality=, =prop:class-number=,
+=eq:regulator-constant=.
+
+1. /Work at \(s=0\)./  \(\zeta_F(s)\sim-(h_FR_F/w_F)s^{r}\).  Taking
+   leading terms in =eq:zeta-quotient= gives
+   \(|L^{(4)}(0,\psi)/4!|^2=h_{\mathrm{rel}}\cdot
+   \mathrm{Reg}_M\mathrm{Reg}_K/(\mathrm{Reg}_{M_2}\mathrm{Reg}_{M_3})\)
+   with no discriminant, no power of \(\pi\), and no
+   conductor-discriminant step; \(q_\psi\) and \((4\pi)^8\) move to the
+   functional equation, on the analytic side where they are used anyway.
+   The identity to isolate becomes
+   \(|L^{(4)}(0,\psi)/4!|^2=256\,|\det\Omega|^2\,N/[\mathcal C:\mathcal G]\).
+2. /Use the module structure./  \(\mathcal C\) is a module over
+   \(\Z[\Delta]/(\sigma^2-\sigma+1)=\Z[\xi]\) of rank four,
+   \(\mathcal G\) is the \(\Z[\xi]\)-span of \(u_1,\dots,u_4\), and
+   \(\Omega\) is its \(\Z[\xi]\)-regulator matrix; the real covolume is
+   \(|\det\Omega|^2\) by definition, with no Jacobian discussion.  The
+   \(\theta\)- and \(\theta^{-1}\)-parts are the two primes \((\xi-5)\),
+   \((\xi-3)\) above seven, and =lem:index-prime= is Nakayama at those
+   two primes.  Indices such as \([\mathcal C:\mathcal G']\) are norms of
+   ideals of \(\Z[\xi]\) (consistent with \(290709=3^4\cdot37\cdot97\),
+   *checked*).
+3. /The constant./  The local factor \(12\) on a free orbit is
+   \(|\operatorname{Res}(\Phi_6,(x^6-1)/\Phi_6)|=|(\xi^3-1)(\xi+1)|^2\)
+   (*checked*: \(4\cdot3\)), the index of
+   \(\Z[\Delta]\supset\) (faithful part) \(\oplus\) (rest).  Said this
+   way, =eq:regulator-constant= is a statement about the lattice
+   \(\Z[S_M]\) of places, and the five local determinants become one
+   resultant and one small case.
+4. /Integrality at 2 and 3./  The argument with \(H^1(H,\mathcal U)\) is
+   correct but is a standard index formula for cyclic extensions; cite it
+   (Lemmermeyer on Kuroda-type formulas, or the unit-index literature)
+   and keep only the computation of \(|1-\xi^3|^8|1-\xi^2|^4=12^4\).
+
+Removes: the conductor-discriminant paragraph, the chart conventions for
+\(f_K,f_{M_2},f_{M_3}\), part of the local-factor computation.  Cost:
+cheap; all constants are already certified, so the rewrite is checked by
+the existing certificate.  Risk: low.  v2.
+
+** Certificate size: the two heavy steps trade against each other
+
+The index bound (41 million lattice vectors) and the \(L\)-value (21
+million primes) are coupled only through "enclosure width \(<1/B\)".
+Two alternatives, for the record; neither is clearly better.
+
+- /Saturation in place of precision./  If \(\mathcal G'\) is shown
+  \(\ell\)-saturated in \(\mathcal C\) for every prime \(\ell\le B\)
+  (exact residue-symbol tests; for inert \(\ell\) only \(\ell\le\sqrt
+  B\), by the \(\Z[\xi]\)-structure), then \(\mathcal C=\mathcal G'\),
+  \(\mathcal P/P_0=N\) is an integer, and the \(L\)-value is needed to
+  one digit; the Euler product then stops near \(2\cdot10^7\) instead of
+  \(4\cdot10^8\).  The theorem gains an exact statement (generators of
+  the relative units, the value of \(N\)).  The saturation run is of the
+  same order as what it saves.
+- /Smaller shell, more digits./  A smaller packing radius (the shell of
+  radius \(250\) has \(31\) vectors) weakens \(B\) and would need a
+  narrower enclosure, which the Euler-product tail does not give cheaply.
+
+** Smaller remarks on the unit kernel
+
+- The count "four unit directions" is \(\dim\rho^{c=1}\), the order of
+  vanishing of \(L_K(s,\psi)\) at \(0\); say so in
+  =prop:kummer-space=.
+- The vanishing of the first coordinate of \(\mathrm{mom}\) on
+  \(\mathcal K_{\mathrm u}\) is attributed to a relaxed Selmer group of
+  the \(-7\) twist.  That twist has analytic rank zero (*checked*), so
+  the expectation reduces to \(\Sha[7]=0\) for a curve of conductor
+  \(8624\); if a reference covers it, the remark becomes a proof that the
+  moment is one equation.
+
+* (c) The analytic order
+
+** P7. One certified-quadrature lemma
+
+Target: =prop:hecke-value= (error budget) and the proof of
+=thm:analytic-order=; referee 2, major comment 2.
+
+Both certificates integrate (Gamma weight) \(\times\) (absolutely
+convergent series or product) over a vertical line by the trapezoidal
+rule, with three errors: series or product tail, discretization, grid
+truncation.  State once:
+
+/Lemma./  Let \(H\) be holomorphic in \(|\Re w-x_0|\le a\) with
+\(\int|H(x_0\pm a+it)|\,dt\le M_\pm\).  Then
+\(\big|\int H(x_0+it)\,dt-h\sum_jH(x_0+ijh)\big|\le(M_-+M_+)/(e^{2\pi
+a/h}-1)\).
+
+and derive both budgets from it, each with a displayed table of \(M_\pm\),
+tail and truncation.  For the Hecke value, three points make the proof
+explicit in the sense the referee asks:
+
+- The prime sum needs no prime-counting input:
+  \(\sum_{p>X}p^{-7}<\sum_{n>X}n^{-7}<X^{-6}/6\).
+- The weight on an integer line is exactly rational in \(t\):
+  \(|\Gamma(7+it)|^4|\sin\pi(7+it)|^2\) is a polynomial in \(t^2\) over
+  \(t^2\) (*checked*), so \(|\Gamma^4g_c|\) is rational; bound
+  \(1/|w-1|\le1/6\) and \(1/|w|\le1/7\) on \(\Re w=7\) instead of
+  integrating a square root, at a cost far inside the margin.
+- Apply Phragmen-Lindelof to the entire function \(\Lambda(w)g_c(w)\) and
+  divide by \(w-1\) afterwards; cite polynomial growth of \(L_K(w,\psi)\)
+  in vertical strips as the growth hypothesis.
+
+Also correct "bounded by \(\zeta(\Re w)^8\) there" to \(\Re w>1\).  Cost:
+cheap.  v1, since a revision is pending on exactly this proposition.
+
+** P8. The theorem needs only \([z^2]\Phi>0\)
+
+Target: =thm:analytic-order=, =tab:central-budget=.
+
+\(\Phi\) is even and \(G(0)\ne0\), so the order of \(L\) at \(3\) is the
+order of \(\Phi\) at \(0\), and it is zero or two as soon as
+\([z^2]\Phi\ne0\).  The enclosure \([z^2]\Phi\in[40.146790,40.146793]\)
+proves the theorem by itself; the \(k=1\) quadrature, the constant
+\(\beta^2-\beta'\) and the elimination of \(L'(3)\) are needed only to
+quote \(L''(3)\), whose interval is \(26.6\) times the uncertainty of
+\(L(3)\) and therefore much wider than the certified quantity.  State the
+theorem as: \(\Lambda\) is entire and even about \(3\), and the second
+Taylor coefficient of \(\Phi\) at \(0\) is the certified positive number;
+then \(L''(3)\) as a corollary, with the remark that
+\(L''(3)=[z^2]\Phi\) exactly if \(L(3)=0\).  Free; v1.
+
+** Exact vanishing
+
+The only route to \(L(\Sym^5E,3)=0\) other than the conditional remark is
+rationality of the central critical value against a period with a proved
+denominator bound, as =sec:questions= says.  \(s=3\) is the unique
+critical point.  Deligne's conjecture for symmetric fifth \(L\)-functions
+has been studied (*recalled*: S.-Y. Chen, for higher weight; I do not
+know that weight two is covered, and no integral statement is known to
+me).  Nothing to change.
+
+* (d) Notation and architecture
+
+** P9. Two computer-assisted tags that a sentence removes
+
+- =lem:models=.  \(j(R_z)=(z+27)(z+3)^3/z\) and
+  \(j(E_z)=(z+27)(z+243)^3/z^3\) are the two \(j\)-invariants over
+  \(X_0(3)\) with Hauptmodul \(z\), and \(z\mapsto729/z\) is the Fricke
+  involution.  So "\(R_{729/z}\) is a twist of \(E_z\)" is the modular
+  statement that Fricke exchanges source and target of the
+  \(3\)-isogeny, and only the twist class \(\delta(z)\) is computed, by
+  comparing \(c_6/c_4\).  \(u\) parametrizes the double cover on which the
+  twist is trivial.  The lemma is then hand-checkable.
+- =lem:smoothness=.  Compute once the discriminant of the pencil over
+  \(\Z\) (finitely many singular members, by the \(A_5\)-symmetry).  Then
+  smoothness of a marked member at any prime is a residue check, the
+  hypotheses of =thm:graph-functional=(3) are congruence conditions, and
+  the primes \(1087,1409,1453\) of =rem:prime-choice= come with
+  smoothness decided.
+
+Cost: cheap.  v2.
+
+** P10. Natural generality of the descent
+
+For any prime \(\ell\ge5\), any \(0\le j\le\ell-1\) and a curve with
+surjective mod-\(\ell\) representation, homogeneous functions of degree
+\(j\) on nonzero vectors give
+\(0\to\Sym^j\to\operatorname{Ind}_B\to\Sym^{\ell-1-j}\otimes\det^{\,\cdot}\to0\)
+with the moment \(f\mapsto\sum f(v)v^{\ell-1-j}\); =prop:induced= is
+\(j=\ell-2\).  =cor:kummer=, =prop:kummer-space= and =lem:ordinary= do not
+use \(\ell=7\) beyond this.  Stating the descent for general \(\ell\) and
+then specializing costs a paragraph, matches the comparison with Dainobu
+in the introduction, and shows that the only curve-specific inputs are
+the two rows and the class-group eigenspace.  The same applies on the
+cycle side: =thm:graph-functional= holds for every coefficient prime
+\(\ell\ge7\) (the supplement already runs \(\ell=11,13,37\)).  v2.
+
+** P11. Notation
+
+The notation table says "Each letter below has one meaning throughout."
+That is false for \(\mathcal P\), which is \(\PP^1(\F_5)\) in
+=subsec:pencil= and \(|L_K(1,\psi)|^2\) in the table itself.  Other
+collisions, all in the source as it stands:
+
+| Symbol                 | Meanings                                                                                          |
+|------------------------+---------------------------------------------------------------------------------------------------|
+| \(M_2\)                | the field of degree two over \(K\); the quadrature bound in =prop:hecke-value= (ii), same proposition |
+| \(\omega\)             | alternating form on \(\mathbf V\); unramified character modulo seven                              |
+| \(\theta\)             | character of \(G_K\); theta class; character of \(\Q_2(\zeta_3)^\times\) in =lem:sym5-local=      |
+| \(\chi\), \(\eta\)     | characters modulo seven; character of \(W\); quadratic characters at \(2\)                        |
+| \(\kappa\)             | involution \(q\mapsto1/q\); \(\kappa_0,\kappa_w\); the vector \(\kappa_{g,i}\)                    |
+| \(\delta\)             | twist factor; diagonal class; \(\dim\Cl(M)[7]^{(\theta)}\)                                        |
+| \(c\)                  | idempotent; \(-21/11\); weight parameter; abscissa; Galois conjugation                            |
+| \(D\)                  | genus-two curve; \(D_z,D_w\); \(\mathsf D\); \(\sqrt{q_\psi}/(2\pi)^4\); the bound \(D(c)\)       |
+| \(\ell\)               | coefficient prime; line in \(E[7]\); base line; element of \(\mathcal L\); \(\ell_R\)             |
+| \(\sigma\)             | generator of \(\Delta\); permutation; \(\sigma_{h,i}\); \(\sigma_v\); embeddings                  |
+| \(K\), \(E'\), \(\Pi\) | reused locally in =sec:analytic= for \(\Q_2(\zeta_3)\), the twist, the automorphic representation |
+| \(s,w,z,t,u,r\)        | pencil data in =sec:fano-cycles=; complex variables and units later                               |
+
+Minimal repair for v1: restrict the sentence to the symbols in the table,
+rename one \(\mathcal P\) and the two quadrature bounds, and give the
+analytic section its own local letters.
+
+** Architecture
+
+The paper is three independent modules joined by Nakayama, and reads
+best when each is "general statement, then this curve":
+
+1. cycles and the mod-\(p\) functional — general in the member, in
+   \(\ell\) and in \(F^k\) (P2, P3), then the three rows;
+2. residual descent — general in \(\ell\) (P10), then two rows on four
+   units and one eigenspace of a class group, the latter a Stark-type
+   identity at \(s=0\) (P6);
+3. analytic order — one quadrature lemma (P7), then one positive number
+   (P8).
+
+The certificate table of =sec:computational-checks= would shrink by the
+calibration row (P1), the detector row becomes a verifier of one identity
+(P2), and half of the fixed-line rows move to controls (P5).
+
+* Wrong or imprecise as written
+
+1. Notation table: "one meaning throughout" is false (P11).
+2. =sec:computational-checks=, Fixed lines: "\(H^*(\overline S)=
+   \bigwedge^*(W\otimes U)\)" is false above degree two (referee 2,
+   minor); the trace formula that follows is correct (*checked* against
+   the four counts at \(97\)).
+3. =prop:hecke-value= (ii): the bound \(\zeta(\Re w)^8\) holds for
+   \(\Re w>1\), not \(\Re w>0\); and Phragmen-Lindelof is applied to a
+   function with a pole (referee 2).  Repair in P7.
+4. =subsec:kummer= attributes the class number of \(K\) to
+   =selmer_descent_fields=; the README attributes it to
+   =selmer_descent_rows=.
+5. =thm:graph-functional=(3): the hypothesis "\(\#R_z(\F_p)\) odd" is
+   unnecessary, and =rem:prime-choice= excludes \(1087\) for that reason
+   only (P4).  Not an error; a hypothesis that the proof does not need.
+6. =rem:prime-choice=: "the residue \(4\) has the same fixed-index set as
+   the residue \(2\)" is true but is not what decides the span condition;
+   the criterion is \(3a_p^2\not\equiv2p\) (P2).  Imprecise, not false.
+
+* Facts re-derived here that agree with the text
+
+Conductor \(176\), discriminant \(-2^8 11^3\), \(j\);
+\(a_3=-1\), \(a_7=-2\), \(a_{11}=1\); orders \(21,105,651\) at
+\(23,97,653\) and \(1120\) at \(1087\); \(\det(1-\Frob_5\mid
+T)=10044/125\); conductor \(44\) of the twist by \(-1\); \(N_5\), \(Q\),
+\(D\); the parametrization \(u=7\), \(c\), \(\delta(-11)=c^2\);
+=lem:marking-swap=; the detector products and the relation in
+=tab:raw=; =tab:transport= and the three minors; the kernel vectors of
+=prop:unit-kernel=; the values \(\psi(\mathfrak q_1)\),
+\(\psi(\mathfrak q_7)\); signatures and unit ranks of
+\(K,M_2,M_3,M\); the residue bookkeeping of =prop:class-number=; the
+volume inequality and the packing inequality of =lem:packing=; the
+constants \(\beta,\beta'\) and the identity for \(L''(3)\); the
+Lefschetz counts at \(97\).
+
+* Mystery ledger
+
+- /Why \(3a_p^2-2p\)?/  Empirical on thirteen coefficient primes; no
+  derivation.  Owner: the symbolic rerun of P2.
+- /The two auxiliary components of the class of \(S\)./  Identified by
+  representation theory as point-valued; nonzero at \(97\) in the recorded
+  data; not computed globally.  Owner: a successor task under P3 (iii).
+- /The sign \(n\) in P5/ and /the multiplicity in step 5 of P1/: both
+  pinned by existing data, neither derived.
+- The zeros of =prob:zeros= remain unexplained; nothing here bears on
+  them.
