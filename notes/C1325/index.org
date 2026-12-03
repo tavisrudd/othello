@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1325
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Codex result 2026-12-03 (ca782c88e, notes/C1313): integral Hodge holds in every degree on J^3, J=Jac(y^2=x^7-1), computer-assisted (rank-288 block, divisor products full rank mod 7 by two independent constructions; integral Fourier transport for the rest). Natural v2 of papers/cm-divisor-threshold (DOI 10.5281/zenodo.24785809), which treats J and J^2.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a23cee-5413-75c1-bad9-7dff7cdf4f65
+:ADDED: [2026-12-03 Thu 10:23]
+:END:
+#+title: C1325 — CM threshold paper v2: integral Hodge in every degree on the cube of the Jacobian of y^2=x^7-1
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23cee-5413-75c1-bad9-7dfe3dbbfcbc
+:ADDED: [2026-12-03 Thu 10:23]
+:END:
+
+CM threshold paper v2: integral Hodge in every degree on the cube of the Jacobian of y^2=x^7-1
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23cee-5413-75c1-bad9-7dfda3a6043a
+:ADDED: [2026-12-03 Thu 10:23]
+:END:
+
+Allowed paths: =notes/C1325/=; =papers/cm-divisor-threshold/= once the
+author has published v1 (DOI 10.5281/zenodo.24785809, done). Read only:
+=notes/C1313/=.
+
+Acceptance: an independent check of the J^3 computation (second route or
+independent replay of the rank-288 block); a priority audit addendum per
+=notes/literature-audit-conventions.md=; ledger row before any manuscript
+text; v2 manuscript with the J^3 theorem labelled computer-assisted;
+=make check=; fresh =gpt-6-astra= cold read of the changed sections; mirror
+synced locally; author asked about push and DOI version.
+
+* TODO CM threshold paper v2: integral Hodge in every degree on the cube of the Jacobian of y^2=x^7-1
+:PROPERTIES:
+:ID: org:01a23cee-5413-75c1-bad9-7dfce22ed622
+:ADDED: [2026-12-03 Thu 10:23]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
