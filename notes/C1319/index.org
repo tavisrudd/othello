@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1319
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User decision 2026-12-02 (yc on Fable's recommendation): the C1313 content-threshold results (sections/09-cm-abelian-varieties.tex in papers/elliptic-integral-hodge/, removed from Paper A's v1) become a separate short note, working title 'Divisor Products and Integral Hodge Classes on Powers of CM Abelian Varieties: a Ramification Threshold'. Scaffold a paper folder modelled on the others, move the section and its ledger rows, include the y^2=x^7-1 Jacobian corollary and the real-multiplication fourfold question; needs its own literature audit and review before release.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a239c4-84e0-742c-8224-893b7642cb19
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+#+title: C1319 — Split the CM divisor-product threshold material into its own note
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a239c4-84e0-742c-8224-893ac77f78bc
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+Split the CM divisor-product threshold material into its own note
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a239c4-84e0-742c-8224-8939ecb93df4
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Split the CM divisor-product threshold material into its own note
+:PROPERTIES:
+:ID: org:01a239c4-84e0-742c-8224-8938807ffbd3
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
