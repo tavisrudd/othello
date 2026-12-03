@@ -12,22 +12,27 @@ to it.
 \begin{theorem}[Main theorem]\label{thm:main}
 Let \(A\) be a product of complex elliptic curves.
 \begin{enumerate}
-\item Every integral Hodge class of codimension two or three on \(A\) is
-  algebraic, and so is every integral Hodge class of dimension two or
-  three.
+\item Every integral Hodge class of codimension at most four on \(A\) is
+  algebraic, and so is every integral Hodge class of dimension at most
+  four.
 \item If each isogeny class of elliptic curves without complex
-  multiplication occurs at most seven times among the factors of \(A\),
+  multiplication occurs at most nine times among the factors of \(A\),
   then every integral Hodge class on \(A\) is algebraic.  Isogeny classes
   with complex multiplication may occur with any multiplicity.
 \end{enumerate}
 In particular the integral Hodge conjecture holds in every degree on a
-product of at most seven complex elliptic curves.
+product of at most nine complex elliptic curves.
 \end{theorem}
 
-Part~(2) asserts nothing about eight mutually isogenous factors without
-complex multiplication; that case is open in codimension four
-(Problem~\ref{prob:eight-slots}).  A second theorem covers arbitrarily
-many factors drawn from four curves.
+Part~(2) asserts nothing about ten mutually isogenous factors without
+complex multiplication; that case is open in codimension five
+(Problem~\ref{prob:ten-slots}).  The statements in codimension and
+dimension at most three, and in every degree for at most seven
+repetitions, are proved in
+Sections~\ref{sec:blocks}--\ref{sec:all-degrees}; codimension four and
+eight or nine repetitions need in addition
+Theorem~\ref{thm:eight-slots}, proved in Section~\ref{sec:eight-slots}.
+A second theorem covers arbitrarily many factors drawn from four curves.
 
 \begin{theorem}[Powers of a product of four curves]\label{thm:four-curve-powers}
 Let \(E_1,\dots,E_4\) be complex elliptic curves, let
@@ -101,22 +106,25 @@ by Remark~\ref{rem:six-points}, for \(m=3\).  They lie in the projective space o
 classes, whose dimension is \(C_m-1\) for the Catalan number
 \(C_m=\frac1{m+1}\binom{2m}{m}\).  The two numbers are \(1,1\) for
 \(m=2\) and \(4,4\) for \(m=3\); for \(m=4\) they are \(9\) and \(13\).
-This count is the reason the method reaches codimension three and
-multiplicity seven.  We use it only as motivation.  What is proved is
+This count separates \(m\le3\) from \(m=4\).  We use it only as
+motivation.  What is proved is
 that for \(m=2\) every rational Hodge line arises
 (Corollary~\ref{cor:four-slots}), and that for \(m=3\) the lines arising
 from finitely many linear families of matrices contain enough primitive
 vectors to generate the integral lattice at every prime
-(Theorem~\ref{thm:six-slots}).
+(Theorem~\ref{thm:six-slots}).  For \(m=4\) the lines lie in a proper
+subvariety, and the primitive vectors on them generate the integral
+lattice together with products of classes on fewer factors
+(Theorem~\ref{thm:eight-slots}).
 
 \paragraph{Strategy of the proof.}
 The K\"unneth decomposition and the product theorem for Hodge groups
 reduce Theorem~\ref{thm:main} to one isogeny class and to the tensor
-product of \(2m\) copies of \(H^1\), with \(m\le3\)
+product of \(2m\) copies of \(H^1\), with \(m\le4\)
 (Proposition~\ref{prop:kunneth-reduction}).  For a class with complex
 multiplication, products of divisors generate in every degree, also when
 the endomorphism rings differ (Lemma~\ref{lem:cm-slots}).  Without
-complex multiplication the proof has four steps: the class formula
+complex multiplication the proof for \(m\le3\) has four steps: the class formula
 (Lemma~\ref{lem:class-formula}); balancing
 (Lemma~\ref{lem:balancing}); a linear family of matrices obtained by
 fixing all rows but one (Lemma~\ref{lem:free-row}), which for \(m=2\)
@@ -128,7 +136,24 @@ fourth steps.  Balancing is a statement about matrices over a discrete
 valuation ring whose principal minors are integral.  Separation must
 hold at every prime, including two, and for every position of the six
 lattices; it comes down to interpolating a binary quadratic form from
-three points.  The proofs of Theorems~\ref{thm:main}
+three points.
+
+For \(m=4\) no single linear family of matrices suffices, and the proof
+is local at each prime \(p\).  Five of the eight slots are evaluated at
+fixed rational vectors.  The kernel of this evaluation is the image of
+one linear family of matrices (Lemma~\ref{lem:five-pin}).  Its image is
+reached by matrices whose rows lie on a twisted cubic: their forms are
+products of Vandermonde determinants, so their content at \(p\) is a
+function of the positions of the eight lattices in the Bruhat--Tits
+tree (Lemma~\ref{lem:veronese-values} and
+Proposition~\ref{prop:pinned-generation}).  This settles every prime
+\(p\ge5\).  At the primes two and three the five fixed vectors can
+require more directions than a vertex of the tree has.  An exchange
+argument on the tree reduces these cases to a few configurations with a
+vertex occupied several times, and there products of classes on fewer
+factors generate (Subsections~\ref{subsec:crowded}
+and~\ref{subsec:small-primes}).  The difficulty of the case \(m=4\)
+lies in the prime two.  The proofs of Theorems~\ref{thm:main}
 and~\ref{thm:four-curve-powers} use no computation.
 
 \paragraph{Further results.}
@@ -186,29 +211,30 @@ and more precisely whether the classes are generated by pushforwards of
 products of divisor classes from abelian varieties isogenous to the
 product.
 
-The statements that follow about what was previously known rest on a
-search made on 2 December 2026: queries of the arXiv and of zbMATH Open,
-the works citing \cite{BeckmannDeGaayFortman}, \cite{Totaro} and
-\cite{EngelDeGaayFortmanSchreieder} in three citation indices, and the
-list of papers of the venue of \cite{RStation136}.  MathSciNet and
-Google Scholar were not covered, and the thesis \cite{Grabowski} is not
-indexed by the citation indices used.
+The statements that follow about what was previously known rest on
+searches made on 2 and 3 December 2026: queries of the arXiv, of zbMATH
+Open, of OpenAlex, of DataCite and of Zenodo, the works citing
+\cite{BeckmannDeGaayFortman}, \cite{Totaro},
+\cite{EngelDeGaayFortmanSchreieder} and \cite{Liu2026a,Liu2026b} in
+citation indices, and the list of papers of the venue of
+\cite{RStation136}.  MathSciNet and Google Scholar were not covered, and
+the thesis \cite{Grabowski} is not indexed by the citation indices
+used.
 
-For Theorem~\ref{thm:main}(1): To our knowledge, and within a literature
-search recorded on 2 December 2026 that did not cover MathSciNet, the
-integral Hodge conjecture in codimension two and three was previously
-known on products of elliptic curves only for at most three factors
-\cite{Grabowski,BeckmannDeGaayFortman}, and, in the unrefereed preprints
-\cite{Liu2026a,Liu2026b} and \cite{RStation136}, for self-powers and for
-products whose isogenous factors share an endomorphism ring (CM) or are
-isomorphic (non-CM).  The general question is posed as Question~5.3 of
-\cite{RStation136}; the dimension-two and dimension-three statements
-follow from the codimension statements by the integral Fourier duality
-of \cite{BeckmannDeGaayFortman}.
+For Theorem~\ref{thm:main}(1): To our knowledge, and within literature
+searches recorded on 2 and 3 December 2026 that did not cover
+MathSciNet, the integral Hodge conjecture in codimension at most four
+was previously known on products of elliptic curves only for at most
+three factors \cite{Grabowski,BeckmannDeGaayFortman} and, in the
+unrefereed preprints \cite{Liu2026a,Liu2026b} and \cite{RStation136},
+for self-powers and for products whose isogenous factors share an
+endomorphism ring (CM) or are isomorphic (non-CM).  The general question
+is posed as Question~5.3 of \cite{RStation136}.
 
-For Theorem~\ref{thm:main}(2) on at most seven factors: For at most
-three factors this is known \cite{Grabowski,BeckmannDeGaayFortman}.  For
-four to seven factors we are not aware, within the same search, of an
+For Theorem~\ref{thm:main}(2): For at most three factors this is known
+\cite{Grabowski,BeckmannDeGaayFortman}.  For four to nine factors, and
+for products with more factors under the stated hypothesis on non-CM
+isogeny classes, we are not aware, within the same searches, of an
 earlier proof outside the special products treated in
 \cite{Liu2026a,Liu2026b} and \cite{RStation136}.
 

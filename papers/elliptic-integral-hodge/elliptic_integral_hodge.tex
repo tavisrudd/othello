@@ -37,12 +37,12 @@
 \newcommand{\pt}{\mathrm{pt}}
 \newcommand{\val}{v_p}
 
-\title{The Integral Hodge Conjecture in Codimensions\\
-  Two and Three for Products of Elliptic Curves}
+\title{The Integral Hodge Conjecture in Codimension\\
+  at Most Four for Products of Elliptic Curves}
 \author{Tavis Rudd\thanks{\texttt{tavisrudd@damnsimple.com}}}
 \date{December 2026}
 \hypersetup{
-  pdftitle={The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves},
+  pdftitle={The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves},
   pdfauthor={Tavis Rudd},
   pdfsubject={Integral Hodge classes on products of complex elliptic curves},
   pdfkeywords={integral Hodge conjecture, elliptic curve, abelian variety,
@@ -54,21 +54,24 @@
 
 \begin{abstract}
 Let \(A\) be a product of complex elliptic curves.  We prove that every
-integral Hodge class of codimension two or three on \(A\), and every
-integral Hodge class of dimension two or three, is algebraic.  The
+integral Hodge class of codimension at most four on \(A\), and every
+integral Hodge class of dimension at most four, is algebraic.  The
 integral Hodge conjecture holds on \(A\) in every degree when each
-isogeny class without complex multiplication occurs at most seven times
+isogeny class without complex multiplication occurs at most nine times
 among the factors, and on every power of a product of four elliptic
 curves.  Products of divisors do not suffice.  The missing classes are
 K\"unneth projections of abelian subvarieties, and a balancing lemma
 shows that the primitive generator of the rational line of such a
 projection is again the projection of an abelian subvariety of the same
-product.  We determine when products of divisors generate locally, in
-terms of the Bruhat--Tits tree, and we construct products on which the
-middle Hodge lattice modulo products of lower-degree classes is cyclic
-of arbitrarily large order at one fixed prime.  The first open case is a
-block of eight factors in one isogeny class without complex
-multiplication.
+product.  The proof in codimension four combines two families of
+abelian fourfolds, one of them attached to points of a twisted cubic,
+and reads their divisibility at each prime off the Bruhat--Tits tree.
+We determine when products of divisors generate locally, in terms of the
+tree, and we construct products on which the middle Hodge lattice
+modulo products of lower-degree classes is cyclic of arbitrarily large
+order at one fixed prime.  The first open case is a block of ten
+factors in one isogeny class without complex multiplication, in
+codimension five.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Integral Hodge conjecture; elliptic curve;
@@ -81,6 +84,7 @@ abelian variety; algebraic cycle; Bruhat--Tits tree.
 \input{sections/05-all-degrees}
 \input{sections/05a-four-curve-powers}
 \input{sections/06-tree-criterion-and-fixed-prime-generators}
+\input{sections/06a-eight-slots}
 \input{sections/07-correspondence-closure}
 \input{sections/10-computational-checks}
 \input{sections/11-open-problems}
@@ -96,8 +100,7 @@ proof exploration, literature research, exact computation, verification,
 and manuscript drafting and revision. The author's exact-computation system
 Ergodis (\url{https://github.com/tavisrudd/ergodis}) served as a discovery and
 validation aid, including independent recomputation of ranks in the finite
-checks of Section~\ref{sec:computational-checks}; no proof in the paper depends on it.
-The author checked the resulting
+checks of Section~\ref{sec:computational-checks}; no proof in the paper depends on it.The author checked the resulting
 arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content.
 
