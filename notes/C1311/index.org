@@ -164,6 +164,8 @@ The [[file:report--shallow-octet-separation.org::#theorem][radius-two octet theo
 
 The [[file:report--endomorphism-order-pruning.org::#tripod][longest-tripod formula]] preserves all invariant evaluation ideals, proper-support lattices and primitive association lines at every prime. Shorten each slot by the decrease in longest tripod length upon deleting it. The radius-two octet theorem therefore also permits up to three arbitrarily deep singleton slots on distinct residue rays. On eight fixed distinct rays, [[file:report--endomorphism-order-pruning.org::#unbounded][two fourfolds suffice uniformly]] at every prime once the minimum depth is sufficiently large and five depths stay within a fixed distance of that minimum. The other three depths are unrestricted.
 
+The [[file:report--four-pinned-associations.org::#theorem][four-deep-slot theorem]] settles the complementary limit of four fixed shallow lattices and four distinct rays with independently growing depths. One fourfold suffices, and the [[file:report--four-pinned-associations.org::#sharp][proper-product quotient]] can be cyclic of any prescribed prime-power order. Its [[file:report--four-pinned-associations.org::#determinant][row-constrained binary determinant theorem]] supplies the top association in every arity.
+
 Determine whether these generators lift through the full word filtration
 at arbitrary finite depths, starting at two and three. Track the first
 higher-word denominator that prevents a primitive leading class from
