@@ -1,0 +1,424 @@
+#+title: C1320 — initial referee review and ej/tt of the codimension-four theorem (Fable)
+#+date: 2026-12-03
+
+Reviewer: Fable sub-agent, fresh context. Inputs read in full: the five proof reports
+(=report--independent-octet-depths.org=, =report--six-deep-theorem.org=,
+=report--octet-contact-partition.org=, =report--octet-parity-bound.org=,
+=report--dyadic-octet.org=), =report--five-pin-kernel.org=, =index.org=, Paper A sections 02, 03,
+05 and the three-leaf part of 06, and =notes/C1311/report--five-type-restitution.org=. No other
+review of these reports was read. Check scripts and certificates: =review-codim4/= (replay:
+=bash run.sh= there; manifest =SHA256SUMS=).
+
+* Job 1 — referee review
+:PROPERTIES:
+:ID: org:01a23d96-552d-73bd-8442-6c3a78492dce
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+** Verdict
+:PROPERTIES:
+:ID: org:01a23d96-552d-73bd-8442-6c39fc0a9f73
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+*Established, with fixable gaps of exposition and citation.* I found no mathematical error and no
+missing case. Each local step was re-derived by hand and each rank count and the completeness of
+the case split was re-run by independent exact computation. The gaps listed under "Gaps" are
+places where the written argument is too compressed or cites a longer result than it needs; each
+has a short repair, given there. The verdict is relative to Paper A (not re-refereed here; its
+statements were used as written) and to one paragraph of the C1311 five-type note.
+
+Statement as I would record it (slightly stronger than claimed, same proof):
+
+- (T1) For a product \(A\) of \(n\) complex elliptic curves, every integral Hodge class in
+  \(H^{2k}(A,\mathbf Z)\) is algebraic whenever \(\min(k,n-k)\le4\).
+- (T2) Every integral Hodge class on \(A\) is algebraic when each isogeny class without complex
+  multiplication occurs at most nine times among the factors (any number of factors, any number
+  of CM factors). "At most nine curves" is the special case.
+- (T3) In both cases the classes are integral combinations of classes of abelian subvarieties.
+
+** The reduction from the global statement to local octets
+:PROPERTIES:
+:ID: org:01a23d96-552d-73bd-8442-6c38a5258379
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+1. Künneth blocks (Paper A =prop:kunneth-reduction=, =subsec:blocks=). The block projectors are
+   integral and algebraic, so a class is integral Hodge or algebraic exactly when each block
+   component is. A block of degree \(2k\) on \(n\) factors has \(s\) singleton slots and \(d\) point
+   slots with \(s+2d=2k\), \(s+d\le n\), hence \(s\le2\min(k,n-k)\). This slot count gives the
+   dimension-four statement with no Fourier transform: codimension \(n-4\) blocks also have at most
+   eight singleton slots.
+2. Isogeny classes. \(H(S)=\bigotimes_cH(S_c)\) over the isogeny classes, integrally, because each
+   \(H(S_c)\) is saturated; \(|S_c|\) is even. Input: the Hodge group of a product is the product
+   (Imai, as cited in Paper A).
+3. CM classes: divisor products generate in every degree, all conductors, all primes
+   (=lem:cm-slots=). So only non-CM classes matter.
+4. Non-CM class with \(|S_c|\le6\): Paper A (=cor:four-slots=, =thm:six-slots=). So codimension
+   four needs exactly one new block: \(|S_c|=8\), all eight singleton slots in one non-CM class.
+   Under (T2) a class occurring at most nine times contributes an even number, at most eight.
+5. One block. With a common marking, \(H=(L_1\otimes\dots\otimes L_8)\cap(V^{\otimes8})^{\mathrm{SL}(V)}\),
+   rank fourteen. Let \(G\subset H\) be the span of exterior products of integral Hodge classes on
+   complementary proper supports (algebraic by step 4) and of the primitive generators of the
+   rational lines \(\mathbf Q\alpha(v)\) (algebraic by =lem:class-formula= and =lem:balancing=,
+   which are stated for \(2k\) slots with \(k\) arbitrary; the generator is \(\pm\pi[Y']\) for an
+   abelian fourfold \(Y'\) and \(\pi\) an integral algebraic projector). \(G=H\) iff
+   \(G\otimes\mathbf Z_p=H\otimes\mathbf Z_p\) for every \(p\), and both sides are computed from the
+   eight vertices \([L_i\otimes\mathbf Z_p]\) of the Bruhat–Tits tree, with multiplicity.
+6. So the theorem is equivalent to the local statement *L(p): for every prime \(p\) and every
+   multiset of eight vertices of the tree, \(G_p=H_p\)*. Fourier duality is not needed anywhere.
+
+** The local proof, as a dependency chain
+:PROPERTIES:
+:ID: org:01a23d96-552d-73bd-8442-6c37001779b1
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+Notation: root anywhere, \(d_i\) depth, \(c_{ij}\) truncated contact,
+\(W(S)=\sum_Sd_i+c(S)+c(S^c)\); an optimal triple \(I\) (free slots) minimizes \(W\) over triples,
+equivalently maximizes the within-colour distance sum; \(Q=I^c\) are the pins. For a pinned vertex
+\(v\): \(k\) resident pins, \(t\) directions containing other pins, demand \(k+t\).
+
+- (a) Five-pin kernel (=report--five-pin-kernel.org=): for five distinct rational pins the
+  kernel of evaluation \(H\otimes\mathbf Q\to\) trilinear forms has dimension six and is the image
+  of a /linear/ family of determinants, so every integral kernel element is an integral multiple
+  of a primitive association class. Hence \(H/G\simeq\mathrm{ev}(H)/\mathrm{ev}(G)\).
+- (b) Tree inequality (=report--octet-contact-partition.org=): every four-set \(S\) has an element
+  \(i\) with \(W(S)\ge W(S\setminus i)\). So \(\min W\) over sizes three and four is attained on
+  triples.
+- (c) Veronese determinants. Rows \(\nu_3(y_i)\) on primitive continuations of the slot rays. In the
+  split monomial contraction the word values vanish unless three or four arguments are transverse,
+  and there they are products of two Vandermondes, of valuation at least \(W(S)\).
+- (d) Coefficient form of (c) (=report--octet-parity-bound.org=, second section): let the three
+  free rows be \(\nu_3(a_ix_i+b_ip^{d_i}z_i)\); every coefficient of
+  \(p^{-W(I)}\det\) in the \(a,b\) is integral and is a single association determinant, hence in
+  \(G\). Evaluation at the pins gives \(p^e\) times a basis of the trilinear word lattice, with
+  \(e=v(\Delta_Q)-c(Q)\) the excess contact of the chosen pin continuations. With (a):
+  \(p^eH\subset G\).
+- (e) Zero excess: if every pinned vertex has demand at most \(p+1\), exact continuations exist and
+  \(G=H\). This settles \(p\ge5\) outright (five pins).
+- (f) \(p=3\): a violating vertex has demand five; if a free slot is off \(v\), an equal-cost swap
+  gives an optimum with all demands at most four; otherwise \(v\) has multiplicity at least four.
+- (g) \(p=2\): demand five forces at most three leaves (three-leaf criterion, Paper A). Demand four:
+  a free mark in a singleton arm is swapped away; an arm with \(b\) pins holds at most \(b\) free
+  marks; what remains is a hub \(v\) with \(k+3-s\) copies, \(s\le2\) free marks in the two-pin arm.
+- (h) \(s\le1\): four hub shapes, settled by triple averaging and singleton-bracket division, with
+  \(P=H\) (products only).
+- (i) \(s=2\): a balanced exchange leaves zero excess, at most three leaves, or the double fork;
+  the double fork has \(P=H\) by a rank-twelve evaluation on the four hub slots.
+
+The two long "deep ray" reports (independent depths, six deep) are consistent but are not on the
+critical path of the final theorem: (a)–(i) do not use them. The exponent-two bound and the
+"cyclic of order at most two" section of the parity report are likewise superseded by (h), (i).
+
+** Step-by-step findings
+:PROPERTIES:
+:ID: org:01a23d96-552d-73bd-8442-6c362f5382b5
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+| Step | Hand check | Independent computation | Finding |
+|------+------------+-------------------------+---------|
+| Global reduction 1–6 | Re-derived from Paper A statements | — | Correct. (T1), (T2) follow; Fourier not needed |
+| (a) rank 8 / kernel 6 / linear family rank 6 | Channel count \(4+2+2\) and cofactor family re-derived | =fivepin=: exact ranks at clustered and random pin sets | Correct |
+| (a) integral step | Rational kernel vector = rational determinant; primitive generator in \(G\) | used inside =replay= | Correct; the approximation paragraph is only needed for non-rational pins, which the proof never uses |
+| (b) four-set inequality | Red/blue descent re-derived; formal branches handle repeated and interior marks | =split=: no violation | Correct |
+| (b) root independence of optimal triples | \(W(I)=2\sum d_i-\frac12\sum\)(within-colour distances) re-derived | — | Correct |
+| (c) kernel/quotient expansion | Kernel of \(\kappa\) is saturated with coordinates \(\nu_4\); quotient rows \([y,z]\nu_2\); four-transverse case via \(F^4\otimes z\) | =replay= tests integrality of every coefficient at \(p^{-W(I)}\) | Correct, including \(p=2,3\) (no factorials) |
+| (d) coefficient integrality and descent | Reduction-nonvanishing argument, unramified lift, faithful flatness re-derived | =replay=: all coefficients integral; coefficient and kernel determinants alone reach rank fourteen | Correct |
+| (e) zero excess | Rooting at a pinned vertex turns \(k+t\le p+1\) into the rooted count | =replay= at \(p=2,3,5,7\), no failure | Correct |
+| (f) ternary exchange | Edge gain \(2(r-b)\) re-derived; demand after swap at most four everywhere | =split 3=; =hubs 3= | Correct; see gap G2 for the citation |
+| (g) dyadic reduction | Demand-five, singleton-arm swap, surplus-path bound re-derived; at most one vertex can have demand four | =split 2= | Correct |
+| (h) hub shapes | Lifting fact (Gauss lemma on the primitive bracket), the four shapes, triple-diagonal injectivity re-derived | =hubs 2=: \(P=H\) on random arm shapes for every listed shape; also holds at \(p=5\) | Correct |
+| (i) exchange and leaf count | Re-derived: only \(x\) can violate; four leaves force \(k=1\) and the double fork | =split 2=: residual set is exactly hub shapes and double forks | Correct; see gap G3 |
+| (i) rank twelve | \(W\), \(N\), \(\dim(N\cap W)=1\), \(9+4-1\) re-derived; rational rank bound \(14-2\) | =hubs 2=: \(P=H\) for bridge lengths one to four, random leaf lengths; divisor products alone have rank twelve of fourteen, as the three-leaf criterion predicts | Correct |
+| Arbitrary branch lengths | The hub and double-fork arguments use only residue directions at the hub(s) and positivity of the bridge; depths enter through primitive brackets only | random arm shapes and lengths in =hubs= | Correct |
+| End to end | — | =exhaust=: every multiset in the radius-two ball at \(p=2\) and at \(p=3\), random multisets at larger radius at \(p=2,3,5\): either proper products generate or the replayed determinants do | No counterexample; no octet outside the case split |
+| "Every degree up to nine curves" | Parity of \(|S_c|\) | — | Correct; (T2) is the sharp form |
+
+Completeness of the case split, in one sentence: for every octet some optimal triple has zero
+excess, or (\(p=3\)) one vertex has multiplicity at least four, or (\(p=2\)) the hull has at most
+three leaves, or the octet is one of the hub shapes, or it is a double fork. The =split=
+subcommand tests exactly this disjunction and found no unclassified octet (exhaustive on the
+radius-two ball at \(p=2\); random to radius six at \(p=2\), radius three at \(p=3\)).
+
+What the computations are and are not. They are independent of the Codex generators (own
+saturation, own determinant, own tree model; numpy only). =replay= is a proof replay, not a
+search: it builds the pin continuations, the coefficient determinants and the five-pin kernel
+lattice the proof prescribes and checks rank fourteen modulo \(p\) in the saturated lattice.
+Positive control: the Paper A family \(F(0),\dots,F(7)\) at depth \(N\) gives proper-product rank
+thirteen for \(N\ge3\) and fourteen for \(N=2\), as in =prop:eightfold-families=. =scan= and
+=scan-distinct= are searches by random determinants and are weaker: a few deep dyadic octets were
+not reached by sampling, and =replay-misses= shows the prescribed determinants generate on each
+of them. The computations cover bounded regions of the tree; the theorem for all configurations
+rests on the hand proof.
+
+** Gaps (all fixable; none changes the statement)
+:PROPERTIES:
+:ID: org:01a23d96-552d-73bd-8442-6c358aabc2a9
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+- G1. *No single linear proof.* The theorem is the conjunction of sections spread over three
+  reports plus the five-pin report, and the reader must discard superseded intermediate
+  statements (direction test for free slots, exponent-two bound, cyclic quotient, rank-eleven
+  criterion). Location: whole of =report--octet-parity-bound.org= and
+  =report--dyadic-octet.org=. Repair: write the chain (a)–(i) once, in that order.
+- G2. *Ternary residual case cites more than it needs.* Location:
+  =report--octet-parity-bound.org=, "Optimal exchanges and the prime three", last sentences. It
+  cites the odd-prime five-type reduction, whose proof in C1311 is a compressed induction over
+  merges. The configuration has at least four slots at \(v\), so the universal bound in the same
+  C1311 note ("eight singleton slots with four equal lattices and four arbitrary ones:
+  \(2H_8\subseteq P\)", via \(s=2-r\phi\) with \(\pi s=2\)) gives \(P=H\) at \(p=3\) in two lines
+  and with no hypothesis on the other four slots. Repair: cite that paragraph, and include its
+  proof (kernel of \(\pi\) is the primitive line \(\mathbf Zr\)) in the consolidated text.
+  Checked numerically for the ternary shapes (=hubs 3=).
+- G3. *The \(s=2\) exchange paragraph skips two sentences.* Location:
+  =report--dyadic-octet.org=, "A balanced exchange when two red marks lie in the same arm". (i) It
+  should say that demand five at \(x\) cannot occur (the back arm holds two pins). (ii) "the
+  residual criterion requires a red resident at \(x\)" applies the singleton-arm and surplus
+  lemmas to the /new/ optimum with hub \(x\) and heavy arm the back direction; that is legitimate
+  because those lemmas hold for every optimum, but it should be stated. (iii) The enumeration
+  "four leaves require \(k=1\)…" should list the three placements of the two old heavy pins
+  (both resident, one resident, both forward). I re-derived all three; the result is as stated.
+- G4. *Rank twelve: factorization is stated for hub–hub cross pairs only.* Location:
+  =report--dyadic-octet.org=, "Four leaves joined in pairs". The count uses that every cross
+  bracket (hub–hub, hub–leaf, leaf–hub, leaf–leaf) reduces to \(\varphi_s\varphi_{s'}\) with
+  \(\varphi=f\) on a hub slot and a unit on an evaluated leaf. True (I checked the four types),
+  one sentence missing.
+- G5. *Hub lifting fact: integrality of \(c\).* Location: =report--dyadic-octet.org=, "Integral
+  operations at a repeated vertex". "Appropriate primitive choices elsewhere" should be: every
+  vector of \(L_i\) primitive in \(L\) reduces to the arm direction of slot \(i\), which differs
+  from that of \(w_j\), so each \([w_j,w_i]\) is a unit. Also say that \(P\) is stable under
+  permuting slots with equal lattices (used when the lift is averaged).
+- G6. *Statement.* "Products of at most nine elliptic curves" should be (T2), and the
+  dimension-four half of (T1) should be stated; both are free.
+- G7. *Scope of what was machine-checked versus proved* should be stated in the final text:
+  nothing in (a)–(i) depends on a computation. The reports say "proofs by hand"; I agree.
+
+Not verified in depth, because off the critical path: the generic-rank-five count in "Only one
+dyadic direction can remain", the thresholds in the two deep-ray reports, and the excess-one table.
+Dependencies taken as given: Paper A =prop:kunneth-reduction=, =lem:class-formula=,
+=lem:balancing=, =lem:cm-slots=, =cor:four-slots=, =thm:six-slots=, =thm:three-leaf=.
+
+* Job 2 — ej + tt
+:PROPERTIES:
+:ID: org:01a23d96-552d-73bd-8442-6c34318f81e8
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+** What follows cheaply
+:PROPERTIES:
+:ID: org:01a23d96-552c-7278-9afb-f50505508ae5
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+1. *(T1) and (T2) above.* Dimension at most four as well as codimension at most four; all degrees
+   whenever no non-CM isogeny class repeats more than nine times. CM factors can be mixed in
+   freely. Generation by abelian subvarieties extends through eight slots (=lem:abelian-span=(3)
+   with property (G) now known for octets).
+2. *Five curves, three arbitrary multiplicities, away from two.* Statement 2 of
+   =notes/C1311/report--five-type-restitution.org= says all-degree algebraicity over
+   \(\mathbf Z[1/2]\) of \(E_1^aE_2^bE_3^cE_4E_5\) for all \(a,b,c\) is equivalent to algebraicity
+   of the octet block on \(E_1^2E_2^2E_3^2E_4E_5\). That block is now algebraic. So the
+   \(\mathbf Z[1/2]\) statement holds for arbitrary five curves; at two the note's finite symmetric
+   test remains. (C1311 statement taken as written; not re-refereed.)
+3. *Four equal slots at odd primes.* By the universal bound of gap G2, any octet with a vertex of
+   multiplicity four has \(P=H\) at every odd prime: no fourfold class is ever needed there.
+4. *Integral Tate statement.* The local theorems are statements over \(\mathbf Z_\ell\). For a
+   product of elliptic curves over a number field, with all isogenies defined, the Tate classes
+   fixed by an open subgroup are the Hodge classes tensored with \(\mathbf Z_\ell\) (Serre's open
+   image in the non-CM case). So in codimension and dimension at most four they are
+   \(\mathbf Z_\ell\)-combinations of classes of abelian subvarieties defined over that field.
+   Needs a careful statement of the Galois input before it is paper-facing.
+5. *Abelian varieties isogenous to elliptic products.* For \(f\colon A\to B\) an isogeny from an
+   elliptic product, \(f_*f^*=\deg f\), so the defect group \(Z^{2k}(B)\) is killed by the least
+   such degree when \(\min(k,\dim-k)\le4\). This includes non-simple abelian surfaces and their
+   products. Removing the factor \(\deg f\) is a different problem: \(H^1(B,\mathbf Z)\) is a
+   lattice in \(\bigoplus V_i\) that is not a direct sum of slot lattices, and the Künneth
+   projectors are no longer integral. See route R2.
+6. *Abel–Jacobi, Griffiths, torsion.* Nothing direct: the cohomology of an abelian variety is
+   torsion-free and the theorem concerns the image of the cycle map only. In codimension two the
+   Colliot-Thélène–Voisin sequence turns \(Z^4=0\) into a statement on degree-three unramified
+   cohomology (recalled, UNVERIFIED; that is already a Paper A consequence). I see no analogous
+   clean statement in codimension four.
+
+** What the proof is, structurally
+:PROPERTIES:
+:ID: org:01a23d96-552c-7278-9afb-f5042afdd432
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+1. *The generating fourfolds are Reed–Solomon.* Rows \(\nu_3(y_i)\) mean
+   \(Y=\) image of \(E\otimes\mathrm{Sym}^3(\mathbf Z^2)\) under evaluation of binary cubics at eight
+   points \(y_i\in\mathbf P^1(\mathbf Q)\): the \([8,4]\) Reed–Solomon code with coefficients in
+   \(E\). These are exactly the multiplicity planes whose Plücker coordinates factor as
+   Vandermondes, which is why the content of the class is a tree quantity:
+   \(\min_SW(S)\). The other determinants used are polar forms of these (coefficient rows) and
+   degenerate octets with three collinear rows (the five-pin family). So the theorem reads:
+   *integral Hodge classes on an octet are generated by lower products, Reed–Solomon fourfolds and
+   their polars, and one linear family of degenerate fourfolds.* For general \(m\) the same holds
+   for the image part with \(\nu_{m-1}\) and \(m+1\) pins.
+2. *Why eight is the last easy case: a dimension count.* After pinning \(m+1\) slots the image has
+   rank \(2^{m-1}\) and the kernel \(C_m-2^{m-1}\): \(0,1,6,26\) for \(m=2,3,4,5\). The association
+   lines form a variety of dimension \((m-1)^2\) in \(\mathbf P^{C_m-1}\): \(1\) in \(\mathbf P^1\),
+   \(4\) in \(\mathbf P^4\), \(9\) in \(\mathbf P^{13}\), \(16\) in \(\mathbf P^{41}\). For
+   \(m\le3\) the association lines are dense in the whole space. For \(m=4\) the pin kernel happens to be a
+   linear \(\mathbf P^5\) /inside/ the association variety. For \(m=5\) a 26-dimensional linear
+   space cannot lie in a 16-dimensional variety, so the kernel needs a second level. That is the
+   exact blocker for ten slots, and it is structural, not technical.
+3. *The kernel is the low-weight channel.* Decompose by \(\mathrm{SL}_2\)-type across the
+   pinned/free cut. For \(m=4\) the top channel (\(\mathrm{Sym}^3\)) is injective on pins and the
+   whole kernel sits in the standard channel: (three-dimensional cofactor kernel) \(\otimes\)
+   (multiplicity two). For \(m=5\) the channels \(\mathrm{Sym}^4,\mathrm{Sym}^2,\mathbf 1\) have
+   multiplicities \((5,9,5)\) on six pins and \((1,3,2)\) on four free slots (total 42). The
+   kernel lives in the two lower channels. The \(m=4\) kernel classes come from octets whose free
+   rows span a plane; the natural conjecture is: *the pin kernel is generated by associations
+   whose free rows are degenerate (span a proper subspace of the multiplicity space)*, filtered
+   by the rank of the free rows to match the channel filtration, each graded piece again a
+   linear family. The ten-slot \(5+5\) nine-dimensional linear family in the five-pin
+   report is the first instance. This is the shape of "\(2m\) from \(2m-2\) plus a local rank
+   count".
+4. *Crowding is a comparison of \(m+1\) with \(p+1\).* The image part is uniform as soon as the
+   pins can be separated: demand at most \(p+1\), automatic for \(p\ge m\). The case analysis at
+   two and three is entirely the crowded regime, and there the answer was each time "lower
+   products suffice" (hub shapes, double fork, four equal slots). Structure versus genericity:
+   spread-out octets are interpolated by Reed–Solomon determinants, crowded ones are divided by
+   forced brackets. A uniform crowded-regime lemma would be an integral Pieri (merge-kernel)
+   statement with no averaging; the present proof uses "three is a unit" at two and "two is a
+   unit" at three, which will not survive to ten slots at both primes simultaneously (the
+   ten-slot report already stops at exponent two).
+5. *Uniform proof via the cubic \(T\)?* The \(T\) reformulation
+   (=notes/C1324/report--canonical-proofs.org=, "Eight slots") parameterizes general octets as
+   Segre rows \(w_i\otimes w_i'\). The proof here never uses general octets: it uses twisted-cubic
+   octets (all eight points on one rational normal curve) and degenerate ones. In \(T\)-language
+   the Reed–Solomon classes are \(T(\xi,\eta,\cdot)\) with \(\eta\) tied to \(\xi\) so that the
+   Segre points lie on a twisted cubic. A proof "from \(T\)" would have to show that the lattice
+   generated by the primitive vectors on second polars of \(T\) at integral points is everything;
+   the present proof shows a thin subfamily already suffices. I do not see \(T\) shortening the
+   case analysis; I do see it explaining item 2 for \(m=4\) (total symmetry is special to
+   \(4=2\cdot2\)).
+
+** What Tao would ask
+:PROPERTIES:
+:ID: org:01a23d96-552c-7278-9afb-f503a10ced4d
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+1. *Is there an obstruction theory that could ever say no?* Observation: every class in \(H\), for
+   every \(m\), is algebraic at every CM point of the modular family with the same lattice
+   configuration, by =lem:cm-slots= (the slot lattices do not change along the family and the
+   invariants stay Hodge). So no specialization-compatible invariant can obstruct algebraicity on
+   the non-CM fibres. The full A-minus statement is therefore a /variational/ integral Hodge
+   question along a modular curve: flat integral classes, Hodge everywhere, algebraic on a dense
+   countable set. A route independent of \(m\): represent the class at a CM point by a
+   semiregular subvariety and deform (Bloch). Obstacle: the individual divisor-product cycles at
+   a CM point use CM divisors whose classes do not stay Hodge; only the combination does, and a
+   combination is not a subvariety. Speculative, cheap to think about, not allocated.
+2. *Does a failure of association give a failure of the Hodge conjecture?* The card records that
+   it would not. The cusp of the same modular family may close that gap: at the cusp the limit of
+   a class is its restriction to balanced words (=rem:balanced-words=), the limit of an abelian
+   subvariety class is a Plücker square \(\Delta_I\Delta_{I^c}\), and the question becomes
+   whether the tropical limit of /any/ algebraic class is an integral combination of such
+   squares. Degeneration arguments of this kind exist for curve classes on very general
+   principally polarized abelian varieties (Engel–de Gaay Fortman–Schreieder, matroids; recalled,
+   UNVERIFIED, must be consulted before any use). If the analogue held here, "association fails
+   on some decet" would be a counterexample to the integral Hodge conjecture, and "association
+   holds" is the theorem; either way the association lattice would be the right object.
+3. *What is the right ambient statement?* For any lattice \(\Lambda\subset\mathbf Q^n\otimes V\)
+   (any abelian variety isogenous to \(E^n\)): the saturated lattice of \(\mathrm{SL}(V)\)-invariants
+   in \(\bigwedge^{2k}\Lambda\) is spanned by the primitive Plücker vectors of the sublattices
+   \(\Lambda\cap(U\otimes V)\), \(U\in\mathrm{Gr}(k,\mathbf Q^n)\). Product lattices are the present
+   case; \(E^n\) is Liu's. This is a statement about every vertex of the building of
+   \(\mathrm{GL}_{2n}(\mathbf Q_p)\) relative to \(\mathrm{GL}_n\times\mathrm{SL}_2\), and the natural
+   proof is induction along elementary modifications (index-\(p\) sublattices) starting from the
+   standard vertex. The pruning lemma of C1324 and every exchange argument here move one vertex
+   one step; that is evidence the induction is the uniform proof hiding behind the cases.
+4. *Is there a closed formula?* \(H\) is the lattice of integral invariants of \(2m\) points on
+   \(\mathbf P^1\) for a twisted integral model determined by the tree configuration (sections of
+   \(\mathcal O(1,\dots,1)\) on a product of projective lines with different lattices;
+   Mustafin-type degenerations). \(P\) is the part generated by Kempe's lowest-degree invariants.
+   The theorem says the Gale-dual determinants repair Kempe generation integrally through
+   \(m=4\). A formula for \(H/P\) as a piecewise-linear function of the tree (Paper A
+   =prob:piecewise-linear=) now has an explicit candidate ingredient, \(\min_SW(S)\) against the
+   contents of the proper products.
+5. *Explicit generators and bounds.* The proof is constructive: for a zero-excess octet, the
+   coefficient determinants together with a basis of the six-dimensional five-pin kernel lattice
+   generate \(H\) locally (=replay= certifies this with no proper product added). Globally one
+   fourfold per needed local direction per bad prime suffices. Bounds on the degrees of the
+   fourfolds follow from the balancing potentials but were not extracted.
+
+** What it forces for A-minus, and the most promising route
+:PROPERTIES:
+:ID: org:01a23d96-552c-7278-9afb-f502c968a221
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+- Forced: the first open block is ten singleton slots in one non-CM class, i.e. codimension five
+  on ten or more curves with a tenfold-repeated class. For \(p\ge5\) the image part is already
+  uniform; the open content is (i) generation of the 26-dimensional six-pin kernel, (ii) crowded
+  decets at two and three.
+- Route R1 (ladder, highest EV next): prove the kernel filtration of "structurally" item 3 for
+  \(m=5\): the six-pin kernel is generated by determinants with free rows of rank three, then
+  two. Test first by exact computation of the span of those two families against the kernel
+  lattice on a few decets at \(p\ge5\) (cheap, decisive for the conjecture's shape).
+- Route R2 (building induction): formulate and test the ambient statement of "Tao" item 3 on
+  index-\(p\) modifications of product lattices for \(m\le3\), where everything is known. If the
+  induction step has a uniform shape there, it is the A-minus proof and also covers non-product
+  abelian varieties.
+- Route R3 (variational, speculative): "Tao" items 1–2.
+- R1 will reach any fixed \(m\) with growing case analysis at primes below \(m\); only R2 or R3 can
+  give all \(m\) at once.
+
+** Paper A and novelty
+:PROPERTIES:
+:ID: org:01a23d96-552c-7278-9afb-f501a0743285
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+- The eight-slot open problem (=prob:eight-slots=), the association conjecture for \(m=4\), and the
+  computer-assisted algebraicity in =prop:eightfold-families= are superseded: algebraicity there
+  is now a by-hand corollary; the order \(2^{N-2}\) of \(H/\Pi\) remains computational.
+- Recommendation: do not rebuild Paper A around the new theorem. Keep Paper A as the method paper
+  (balancing, tree criterion, six slots) and write a sequel whose main theorem is (T1)–(T3), with
+  the chain (a)–(i) as its body and the pin count \(0,1,6,26\) as its organizing remark. In Paper
+  A v2 change the open-problems section and add a pointer. The call between "sequel" and "new
+  main theorem in v2" is the lead's; the proof length (five-pin kernel, coefficient argument,
+  dyadic cases) argues for the sequel.
+- Novelty position (=notes/C1314/literature-audit-paper-a.md=): the closest sources pose "does
+  IHC hold on every product of elliptic curves?" (rStation 136, Question 5.3) and settle
+  self-powers and special isogeny configurations. Codimension four on arbitrary products is not
+  covered by any claim audited there, but *no audit has been run for the codimension-four
+  statement*; the venue moves fast. Gate before any manuscript sentence: a literature audit per
+  =notes/literature-audit-conventions.md=, including the degeneration papers named above.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a23d96-552c-7278-9afb-f500c3d748d9
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+| Feature | Status after this pass | Gap / owner |
+|---------+------------------------+-------------|
+| Why the five-pin kernel is one linear family of determinants | Settled in shape: \(C_4-2^3=6\le9\), and the family is the stratum "three free rows in a plane", linear because exactly one pinned row enters the plane | General \(m\): R1 |
+| Why twelve directions when eleven were needed | Settled: twelve is the full rational rank \(14-2\) of four-hub evaluation; eleven was only a sufficient threshold | none |
+| Why crowding matters only at two and three | Settled: five pins against \(p+1\) directions; in general \(m+1\) against \(p+1\) | none |
+| Why the crowded dyadic cases need no fourfold | Partly: each has a hub where forced brackets divide. No single statement covers the hub shapes and the double fork | uniform integral Pieri lemma; R1(ii) |
+| Corank of proper products modulo \(p\) | Observed: in every sampled octet the proper products have rank at least twelve of fourteen modulo \(p\); rank twelve occurs (=scan-distinct= at \(p=2\)); in the radius-two ball at \(p=2\) proper products always generate | Unexplained; no proof that the corank is at most two. Candidate for the discovery track (lead's call) |
+| Averaging by three at two, halving at three | Unexplained coincidence that the two small primes are rescued by each other's units | Will not persist at ten slots; R1(ii) |
+| Does association failure imply Hodge failure | Open | "Tao" item 2, literature consult |
+| Paper-facing status of these checks | The scripts here are review evidence, committed with a manifest; they are not a paper-facing reproducibility bundle | If any count is cited in a manuscript, rebuild per =notes/research-reproducibility-conventions.md= |
+
+No further genuine mystery was found in the proof itself.
+
+* Evidence
+:PROPERTIES:
+:ID: org:01a23d96-552c-7278-9afb-f4ff7b4970d5
+:ADDED: [2026-12-03 Thu 13:26]
+:END:
+
+- =review-codim4/review_codim4.py= — all checks (tree model, saturation, proper products,
+  association determinants, case split, proof replay, five-pin ranks).
+- =review-codim4/run.sh= — exact replay commands (uv, pinned numpy).
+- =review-codim4/certificates.jsonl= — one JSON record per command.
+- =review-codim4/SHA256SUMS= — manifest. Check: =cd notes/C1320/review-codim4 && sha256sum -c SHA256SUMS=.
