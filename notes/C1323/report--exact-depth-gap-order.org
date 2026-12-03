@@ -82,3 +82,13 @@ gp -fq -s 1G notes/C1323/pendant-test.gp </dev/null | cmp - notes/C1323/pendant-
 #+end_src
 
 The [[file:pendant-test.sha256][manifest]] includes the generator, input library and certificate with their byte counts. For the two original binary octets the appendix already computes the intercept from the top coefficient. Its numerical equality with a shortest arm does not follow from a universal pendant law. The geometric reason for that equality on those two special configurations remains an open part of the card.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23ce5-90a1-7466-87ae-bd9a77336de3
+:ADDED: [2026-12-03 Thu 10:13]
+:END:
+
+- *Why can the original lower bound miss the exact exponent? Settled.* Shortening until the first leaf hits a branch makes two tail residues different. A product of two blocks then has a unit top coordinate, before reintroducing the common depth.
+- *Can the conjecture be repaired just by treating interior slots separately? Settled negatively.* In the six-leaf example the shortest leaf's unique closest partner lies among the first two slots. The extra pair coordinate misses the full-block selector even at the shortened depths.
+- *Which tree invariant predicts the replacement? Open.* The minimum of normalized rational top coefficients is exact in the depth-gap regime and the general word-minor algorithm also computes the interior example. A formula intrinsically in tree data explaining both binary octet intercepts remains to be found.

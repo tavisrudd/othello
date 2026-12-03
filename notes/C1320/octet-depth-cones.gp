@@ -18,7 +18,7 @@ octetCones(shift, delta)={
     a_balance(slots,plane,pc);
     span=mathnf(matconcat([span,a_coords(H,setup[3],pc[3])])));
   a_require(a_smith(span)==[],"base octet not generated");
-  my(passed=List(),proper=vector(255),four=List(),five=List());
+  my(passed=List(),proper=vector(255),four=List(),five=List(),six=List());
   for(s=1,254,if(hammingweight(s)%2==0,
     my(ids=a_positions(s,8));proper[s]=a_bracket_lattice(vector(#ids,j,slots[ids[j]]))));
   for(mask=1,255,if(hammingweight(mask)==3 && pinnedRank(H,mask,prime)==14,
@@ -28,11 +28,11 @@ octetCones(shift, delta)={
       if(pinnedRank(Hs,a_subword(mask,ids),prime)<matsize(Hs)[2],stable=0;break)));
     listput(passed,[a_positions(mask,8),stable])));
   for(mask=1,255,my(count=hammingweight(mask));
-    if(count==4 || count==5,
-      my(target=if(count==4,12,8),rows=select(w->!bitand(w-1,mask),[1..256]));
+    if(count>=4 && count<=6,
+      my(target=if(count==4,12,if(count==5,8,4)),rows=select(w->!bitand(w-1,mask),[1..256]));
       a_require(matrank(matrix(#rows,14,i,j,H[rows[i],j]))==target,"unexpected pin image");
       if(pinnedRank(H,mask,prime)==target,
-        if(count==4,listput(four,a_positions(mask,8)),listput(five,a_positions(mask,8))))));
-  Str("{\"depths\":",depths,",\"base_smith\":",setup[5][1],",\"triples_and_proper_stability\":",Vec(passed),",\"four_pin_image_saturated\":",Vec(four),",\"five_pin_image_saturated\":",Vec(five),"}")
+        if(count==4,listput(four,a_positions(mask,8)),if(count==5,listput(five,a_positions(mask,8)),listput(six,a_positions(mask,8)))))));
+  Str("{\"depths\":",depths,",\"base_smith\":",setup[5][1],",\"triples_and_proper_stability\":",Vec(passed),",\"four_pin_image_saturated\":",Vec(four),",\"five_pin_image_saturated\":",Vec(five),",\"six_pin_image_saturated\":",Vec(six),"}")
 };
 iferr(print("[",octetCones(6,0),",",octetCones(8,0),",",octetCones(6,-1),"]"),failure,print(failure);quit(1));

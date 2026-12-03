@@ -74,3 +74,13 @@ gp -fq -s 1G notes/C1320/octet-depth-cones.gp </dev/null | cmp - notes/C1320/oct
 A fresh gpt-6-astra mathematical read checked the pin argument, including the local rational approximation and primitivity conditions. Its tool host could not replay the certificates.
 
 The [[file:octet-depth-cones.json][certificate]] records the initial Smith factors and each passing triple with a flag for stability of every proper support. The [[file:octet-depth-cones.sha256][manifest]] pins the generator, input library and output. No search cutoff is used to extend the result to infinite depths.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23ce5-9096-7173-9e63-bcf17c8b04c6
+:ADDED: [2026-12-03 Thu 10:13]
+:END:
+
+- *Can the Hodge lattice grow while algebraicity persists? Settled on the five-slot cones.* Saturation is needed only for the pinned image once the new integral kernel has a geometric generator on each rational line.
+- *What first fails at six pins?* At each of the three bases the subset \(\{1,2,3,4,5,8\}\) already has saturated four-dimensional pinned image. The certificate checks all 28 sextuples at each base, with respectively 14, 14 and 13 passing. On that chosen six-variable cone it now suffices to cover the integral part of a fixed ten-dimensional rational kernel (modulo known products and balanced lines). The test does not certify generation of that kernel. The previously verified five-pin subspaces inside it provide the first candidate generators.
+- *What prevents a single finite calculation on all rational rays?* The chambers control arbitrary depths for fixed frames. Valuations of the fixed rational minors vary with the rays, including when residue directions collide. A uniform bound or an invariant classification of those constants is missing.
