@@ -47,7 +47,9 @@
       "contour": 7,
       "gamma_parameter": 10,
       "absolute_weight_integral": "7848090412646400/86822723",
-      "L_error_upper_in_trillionths": 3681
+      "prime_tail_sum_upper_in_units_1e_minus_58": 22446,
+      "prime_tail_sum_by_prime_counts_upper_in_units_1e_minus_58": 21441,
+      "L_error_upper_in_trillionths": 3853
     },
     {
       "absolute_conductor": 4685095001818857472,
@@ -56,7 +58,9 @@
       "contour": 7,
       "gamma_parameter": 11,
       "absolute_weight_integral": "45524312064000/392863",
-      "L_error_upper_in_trillionths": 4718
+      "prime_tail_sum_upper_in_units_1e_minus_58": 22446,
+      "prime_tail_sum_by_prime_counts_upper_in_units_1e_minus_58": 21441,
+      "L_error_upper_in_trillionths": 4939
     }
   ]
 }

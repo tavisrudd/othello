@@ -133,6 +133,7 @@ def log_values(path, step, half_nodes, cutoff=CUTOFF):
     # The absolute mass of m^-3-weighted traces is bounded by the zeta Euler product.
     taylor = 8*(QQ(129)/128)**3*R(3).zeta().log()*tail
     error = (omitted+taylor).upper()
+    parts = (omitted.upper(), R(taylor).upper())
     log_product = []
     for index, j in enumerate(js):
         w = C(3, j*step)
@@ -142,13 +143,13 @@ def log_values(path, step, half_nodes, cutoff=CUTOFF):
             coefficient *= (-w-k+1)/k
             value += coefficient*sums[index, k]
         log_product.append(value + C(R(0,error),R(0,error)))
-    return [v.exp() for v in log_product], error
+    return [v.exp() for v in log_product], error, parts
 
 
 def integral(moments, info, data, mesh_denominator):
     step = QQ(1)/mesh_denominator
     half_nodes = 50*mesh_denominator
-    products, log_error = log_values(moments, step, half_nodes)
+    products, log_error, (omitted, taylor) = log_values(moments, step, half_nodes)
     c = data["gamma_parameter"]
     D = R(data["absolute_conductor"]).sqrt()/(2*R.pi())**4
     z = C(0, 2*R.pi()/84).exp()
@@ -165,7 +166,8 @@ def integral(moments, info, data, mesh_denominator):
         indices = list(range(x,x+c))+list(range(x,c+1-x))
         weight = QQ(const)/prod(k*k for k in indices)
         return (D**(x-1)*R(x).zeta()**8*(QQ(1)/(x-1)+QQ(1)/x)*weight*x/2)
-    mesh = (strip_integral(2)+strip_integral(4))/((2*R.pi()/step).exp()-1)
+    M2, M4 = strip_integral(2), strip_integral(4)
+    mesh = (M2+M4)/((2*R.pi()/step).exp()-1)
     decay = 4*c-10
     tails = 2*D**2*const*R(3).zeta()**8/(decay*R.pi()*(half_nodes*step)**decay)
     error = R((mesh+tails+R(data["L_error_upper_in_trillionths"])/10**12).upper())
@@ -184,6 +186,10 @@ def integral(moments, info, data, mesh_denominator):
             "mesh_error_upper_in_quadrillionths": int((mesh*10**15).upper().ceil()),
             "node_tail_upper_in_quadrillionths": int((tails*10**15).upper().ceil()),
             "log_error_upper_in_units_1e_minus_27": int((R(log_error)*10**27).upper().ceil()),
+            "strip_integral_J2_upper": int(M2.upper().ceil()),
+            "strip_integral_J4_upper": int(M4.upper().ceil()),
+            "omitted_prime_powers_log_error_upper_in_units_1e_minus_30": int((R(omitted)*10**30).upper().ceil()),
+            "taylor_binning_log_error_upper_in_units_1e_minus_30": int((R(taylor)*10**30).upper().ceil()),
             "finite_real_part_in_trillionths": bounds(re,re,10**12),
             "finite_imaginary_part_in_trillionths": bounds(im,im,10**12),
             "unconditional_real_part_in_trillionths": bounds(re-error,re+error,10**12),
@@ -200,7 +206,7 @@ def check_small_product(work, stream, collector, table):
     with moments.open("w") as output:
         subprocess.run([collector,table,small],stdout=output,check=True)
     # Step 50 puts the three evaluations at heights -50, 0 and 50.
-    compressed, _ = log_values(moments, QQ(50), 1, limit)
+    compressed, _, _ = log_values(moments, QQ(50), 1, limit)
     bnf, ray, char, _ = ray_character()
     root = C(QQ(1)/2, R(3).sqrt()/2)
     direct = [C.one() for _ in compressed]

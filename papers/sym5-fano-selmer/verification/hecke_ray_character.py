@@ -1,4 +1,7 @@
-"""Recover the faithful octic character, its finite Gauss sum and a rigorous series cutoff."""
+"""Recover the faithful octic character, its finite Gauss sum and a rigorous series cutoff.
+
+The Euler-product tail uses Dusart's explicit bounds for pi(x) (arXiv:1002.0442v1,
+Theorem 6.9, (6.6)); a sum over exact prime counts is computed only as a check."""
 
 import json
 from math import prod
@@ -185,22 +188,34 @@ def prime_tail(bnf, conductor, c):
     # An independent polynomial identity checks every partial-fraction coefficient.
     assert sum(2*j*r*prod(z+k*k for k in den if k != j) for j, r in zip(den, residues)) == prod(z+k*k for k in num)
     B = 400000000
+    # Certified tail: Dusart, arXiv:1002.0442v1, Theorem 6.9 (6.6):
+    # x/(ln x - 1) <= pi(x) for x >= 5393 and pi(x) <= x/(ln x - 1.1) for x >= 60184.
+    # Stieltjes integration by parts gives
+    # sum_{p>B} p^-s = -pi(B) B^-s + s int_B^oo pi(t) t^(-s-1) dt
+    #               <= (s/((s-1)(ln B - 1.1)) - 1/(ln B - 1)) B^(1-s).
+    logB = balls(B).log()
+    total = (QQ(s)/(s-1)/(logB-QQ(11)/10) - 1/(logB-1))*balls(B)**(1-s)
+    # Check only: exact prime counts on a grid give a sharper sum.
     step = B//64
     low, count = B, int(prime_pi(B))
     at_cutoff = count
-    total = balls(0)
+    counted = balls(0)
     while low < 4*B:
         high = low + step
         new_count = int(prime_pi(high))
-        total += (new_count-count)/balls(low)**s
+        counted += (new_count-count)/balls(low)**s
         low, count = high, new_count
-    total += balls(low)**(1-s)/(s-1)
+    counted += balls(low)**(1-s)/(s-1)
+    assert counted.upper() < total.lower()
     bound = (D**(s-1)*moment*(QQ(1)/(s-1)+QQ(1)/s)
              * 8*balls(s).zeta()**8*total)
     assert bound < balls(2)/10**8
     return {"absolute_conductor": int(A), "cutoff_prime_inclusive": B,
             "number_of_rational_primes": at_cutoff, "contour": s, "gamma_parameter": c,
             "absolute_weight_integral": str(moment),
+            "prime_tail_sum_upper_in_units_1e_minus_58": int((total*10**58).upper().ceil()),
+            "prime_tail_sum_by_prime_counts_upper_in_units_1e_minus_58":
+                int((counted*10**58).upper().ceil()),
             "L_error_upper_in_trillionths": int((bound*10**12).upper().ceil())}
 
 

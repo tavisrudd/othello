@@ -290,7 +290,9 @@ generator of the kernel of the isogeny dual to \(E\to E/\ell\), one has
 \(M_2=K(\sqrt d)\), \(M_3=K(x(Q))\) and \(M=M_2M_3\).  The field \(M\)
 has degree \(48\), signature \((6,21)\) and discriminant of absolute
 value \(2^{64}\,7^{49}\,11^{36}\).  These facts are verified by the
-certificate \texttt{selmer\_descent\_fields}.  The generator \(\sigma\)
+certificate \texttt{selmer\_descent\_fields}, except the class number
+of \(K\), which \texttt{selmer\_descent\_rows} certifies with PARI's
+unconditional \texttt{bnfcertify}.  The generator \(\sigma\)
 of \(\Delta\) fixed in Section~\ref{subsec:residual} acts by
 \(\sqrt d\mapsto-\sqrt d\) and \(x(Q)\mapsto x(2Q)\); it multiplies a
 generator of \(\ell\) by a nonsquare and the complementary generator by
@@ -704,9 +706,9 @@ vanish.  Put \(\zeta=a-\xi b\) for each of the four free orbits; then
 
 \begin{proposition}[Class-number identity]\label{prop:class-number}
 Let \(q_\psi=2^{16}\,7^9\,11^6\) and
-\(\mathcal P=|L_K(1,\psi)|^2\).  Then
+\(\mathcal H=|L_K(1,\psi)|^2\).  Then
 \[
- \mathcal P=\frac{(4\pi)^8\,|\det\Omega|^2}{q_\psi}\cdot
+ \mathcal H=\frac{(4\pi)^8\,|\det\Omega|^2}{q_\psi}\cdot
  \frac{N}{[\mathcal C:\mathcal G]},
 \]
 with \(N\) the positive integer of Lemma~\ref{lem:integrality}.
@@ -723,7 +725,7 @@ unity.  The powers of \(2\) cancel, the powers of \(2\pi\) give
 \(|d_K|\cdot\mathrm N\mathfrak f\) of \(\psi\) and \(\overline\psi\),
 and each equals \(2^47^711^6\cdot2^{12}7^2=q_\psi\).  Thus
 \[
- \mathcal P=\frac{(2\pi)^8}{q_\psi}\;h_{\mathrm{rel}}\;
+ \mathcal H=\frac{(2\pi)^8}{q_\psi}\;h_{\mathrm{rel}}\;
  \frac{\mathrm{Reg}_M\,\mathrm{Reg}_K}{\mathrm{Reg}_{M_2}\,\mathrm{Reg}_{M_3}}.
 \]
 The regulator of the subgroup \(\Upsilon_{\mathrm{sub}}+\mathcal G\) is
@@ -733,7 +735,7 @@ The regulator of the subgroup \(\Upsilon_{\mathrm{sub}}+\mathcal G\) is
  {\mathrm{Reg}_{M_2}\,\mathrm{Reg}_{M_3}}=256\cdot12^4\,|\det\Omega|^2 .
 \end{equation}
 Substituting gives
-\(\mathcal P=(2\pi)^8\cdot256\cdot12^4\,h_{\mathrm{rel}}|\det\Omega|^2/
+\(\mathcal H=(2\pi)^8\cdot256\cdot12^4\,h_{\mathrm{rel}}|\det\Omega|^2/
 (q_\psi\,d_\Upsilon[\mathcal C:\mathcal G])\), which is the assertion,
 since \((2\pi)^8\cdot256=(4\pi)^8\).
 
@@ -824,17 +826,17 @@ generators of \(\mathcal G\) are independent.
 
 Put
 \[
- P_0=\frac{(4\pi)^8\,|\det\Omega|^2}{290709\,q_\psi}.
+ H_0=\frac{(4\pi)^8\,|\det\Omega|^2}{290709\,q_\psi}.
 \]
 The certificate \texttt{hecke\_unit\_separation} derives from the
 enclosure of \(|\det\Omega|^2\) in the proof of
 Proposition~\ref{prop:class-number}, with outward rounding,
 \begin{equation}\label{eq:P0}
- 0.859331523172514\le P_0\le0.859331523172515 .
+ 0.859331523172514\le H_0\le0.859331523172515 .
 \end{equation}
 By Proposition~\ref{prop:class-number},
 \begin{equation}\label{eq:R}
- \frac{\mathcal P}{P_0}=\frac{N}{[\mathcal C:\mathcal G']}.
+ \frac{\mathcal H}{H_0}=\frac{N}{[\mathcal C:\mathcal G']}.
 \end{equation}
 
 \begin{lemma}[Index bound; computer-assisted]\label{lem:packing}
@@ -909,10 +911,74 @@ Proposition~\ref{prop:class-number} the bound is
 \(22776299.1126\ldots\), whose integer part is the assertion.
 \end{proof}
 
+The enclosure of \(|L_K(1,\psi)|^2\) rests on two elementary estimates,
+which the analytic order in Section~\ref{sec:analytic} also uses.  The
+first is the error of the trapezoidal rule for a function holomorphic
+in a strip.
+
+\begin{lemma}[Trapezoidal rule]\label{lem:trapezoid}
+Let \(x_0\in\mathbf R\) and \(a,h>0\).  Let \(H\) be holomorphic on a
+neighbourhood of the strip \(|\Re w-x_0|\le a\), tending to zero
+uniformly in it as \(|\Im w|\to\infty\), and put
+\[
+ J_\pm=\frac1{2\pi}\int_{-\infty}^{\infty}|H(x_0\pm a+it)|\,dt .
+\]
+If \(J_+\) and \(J_-\) are finite, then
+\[
+ \Big|\frac1{2\pi i}\int_{\Re w=x_0}H(w)\,dw
+ -\frac h{2\pi}\sum_{j\in\Z}H(x_0+ijh)\Big|
+ \le\frac{J_++J_-}{e^{2\pi a/h}-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is \cite[Theorem~5.1]{TrefethenWeideman} for the function
+\(u\mapsto H(x_0+iu)/2\pi\), in the form given by its proof by residue
+calculus: the error is the sum of two integrals over the boundary lines
+of the strip, of \(H\) against kernels \(1\pm i\cot(\pi u/h)\), whose
+moduli are at most \(2/(e^{2\pi a/h}-1)\) on the line on which each is
+used.  Keeping the two lines apart gives \(J_++J_-\) in place of the
+bound \(2M\) of the theorem.
+\end{proof}
+
+The second estimate bounds a prime sum.  Here the sparsity of the primes
+matters: the bound \(\sum_{n>X}n^{-7}<X^{-6}/6\) over all integers is
+about eighteen times weaker than the one below at
+\(X=4\cdot10^8\), and would not give the separation of
+Corollary~\ref{cor:delta-zero}.
+
+\begin{lemma}[Prime tail]\label{lem:prime-tail}
+For \(X\ge60184\) and \(s>1\),
+\[
+ \sum_{p>X}p^{-s}\le\Big(\frac{s}{(s-1)(\log X-1.1)}
+ -\frac1{\log X-1}\Big)X^{1-s}.
+\]
+For \(X=4\cdot10^8\) and \(s=7\) the right side is less than
+\(2.2446\cdot10^{-54}\).
+\end{lemma}
+
+\begin{proof}
+Dusart proves \(\pi(x)\ge x/(\log x-1)\) for \(x\ge5393\) and
+\(\pi(x)\le x/(\log x-1.1)\) for \(x\ge60184\)
+\cite[Theorem~6.9, (6.6)]{Dusart}.  By partial summation,
+\[
+ \sum_{p>X}p^{-s}=-\pi(X)X^{-s}+s\int_X^\infty\pi(t)\,t^{-s-1}\,dt
+ \le-\frac{X^{1-s}}{\log X-1}
+   +\frac{s}{\log X-1.1}\int_X^\infty t^{-s}\,dt,
+\]
+using \(\log t\ge\log X\) in the integral.  The value at
+\(X=4\cdot10^8\) is \(0.0091936\ldots\cdot X^{-6}\).
+\end{proof}
+
+The certificate also sums \(p^{-7}\) over the exact prime counts
+\(\pi(x)\) at the points \(x=X(1+k/64)\), \(0\le k\le192\), with
+\(n^{-7}\) for \(n>4X\); this gives \(2.1441\cdot10^{-54}\), below the
+bound of the lemma, and is used only as a check.
+
 \begin{proposition}[Certified Hecke value; computer-assisted]
 \label{prop:hecke-value}
 \[
- 0.859331516345<|L_K(1,\psi)|^2<0.859331530000 .
+ 0.859331516026<|L_K(1,\psi)|^2<0.859331530319 .
 \]
 \end{proposition}
 
@@ -922,8 +988,8 @@ has norm \(200704=2^{12}7^2\), and \(\psi\) is ramified at exactly one
 real place.  The three complex places and the two real places of
 opposite parity contribute four factors, so the completed function is
 \(\Lambda(w)=D^w\Gamma(w)^4L_K(w,\psi)\) with
-\(D=\sqrt{q_\psi}/(2\pi)^4\).  It is entire, because \(\psi\) is
-primitive and nontrivial, and satisfies
+\(D=\sqrt{q_\psi}/(2\pi)^4=1388800.0626\ldots\).  It is entire, because
+\(\psi\) is primitive and nontrivial, and satisfies
 \(\Lambda(w,\psi)=\epsilon_\psi\Lambda(1-w,\overline\psi)\) with a root
 number \(\epsilon_\psi\) of absolute value one (Hecke's theorem, in
 the form of \cite[(3.5.3)--(3.5.5)]{Tate}).  The certificate
@@ -942,22 +1008,45 @@ compact sets, so
 \begin{equation}\label{eq:weight-decay}
  |\Gamma(w)^4g_c(w)|\asymp|t|^{4x-2-4c}.
 \end{equation}
-On \(\Re w=7\) the Euler product is bounded above and below, so
-\(\Lambda(w)g_c(w)/(w-1)\) is of size \(|t|^{25-4c}\) there, and by the
-functional equation also on \(\Re w=-6\); by the
-Phragm\'en--Lindel\"of principle it is \(O(|t|^{25-4c})\) uniformly on
-the strip \(-6\le\Re w\le7\).  \emph{Assume from now on \(c\ge7\).}  Then
-both vertical integrals converge absolutely and the horizontal
+On an integer line the weight is rational in \(t\): from
+\(\Gamma(c+w)=\Gamma(w)\prod_{k=0}^{c-1}(w+k)\),
+\(\Gamma(c+1-w)=\Gamma(1-w)\prod_{j=1}^{c}(j-w)\),
+\(\Gamma(w)\Gamma(1-w)=\pi/\sin\pi w\) and
+\(|\Gamma(x+it)|^2|\sin\pi(x+it)|/\pi=|t|\prod_{k=1}^{x-1}(k^2+t^2)\),
+one gets, for integers \(1\le x\le c\),
+\begin{equation}\label{eq:weight-rational}
+ |\Gamma(w)^4g_c(w)|=\big((c-1)!\,c!\big)^2\,
+ \frac{t^2\prod_{k=1}^{x-1}(k^2+t^2)^2}
+ {\prod_{k=x}^{x+c-1}(k^2+t^2)\,\prod_{j=1}^{c}\big((j-x)^2+t^2\big)} .
+\end{equation}
+
+\emph{The contour.}  The function \(\Lambda(w)g_c(w)\) is entire.  On
+\(\Re w=7\) the Euler product is bounded above and below, so
+\(|\Lambda(w)g_c(w)|\asymp|t|^{26-4c}\) there by
+\eqref{eq:weight-decay}, and by the functional equation the same holds
+on \(\Re w=-6\).  Inside the strip \(-6\le\Re w\le7\) the function has
+at most polynomial growth in \(|t|\): \(L_K(w,\psi)\) is bounded for
+\(\Re w\ge3/2\), satisfies Rademacher's convexity bound
+\(L_K(w,\psi)\ll(3+|t|)^{8}\) for \(-1/2\le\Re w\le3/2\)
+\cite[Lemma~2.3]{ThornerZaman}, and is controlled for \(\Re w\le-1/2\)
+by the functional equation and Stirling's formula.  A function of
+polynomial growth is of finite order in the strip, so the
+Phragm\'en--Lindel\"of principle applies to \(\Lambda g_c\) and gives
+\(\Lambda(w)g_c(w)=O(|t|^{26-4c})\) uniformly for \(-6\le\Re w\le7\).
+Division by \(w-1\) is harmless away from the pole, so
+\(\Lambda(w)g_c(w)/(w-1)=O(|t|^{25-4c})\) on the strip for \(|t|\ge1\).
+\emph{Assume from now on \(c\ge7\).}  Then both vertical integrals of
+\(\Lambda(w)g_c(w)/(w-1)\) converge absolutely and the horizontal
 integrals at height \(\pm T\) are \(O(T^{25-4c})\to0\).  (For
 \(c\le6\) the integral on \(\Re w=7\) diverges; the same argument on the
 line \(\Re w=x_0\) and its reflection requires \(1<x_0<c+\tfrac12\).)
-Moving the line of integration of \(\Lambda(w)g_c(w)/(w-1)\) from
-\(\Re w=7\) to \(\Re w=-6\) crosses only the pole at \(w=1\), and the
-functional equation on the reflected line gives
+Moving the line of integration from \(\Re w=7\) to \(\Re w=-6\) crosses
+only the pole at \(w=1\), with residue \(\Lambda(1)=DL_K(1,\psi)\), and
+the functional equation on the reflected line gives
 \begin{equation}\label{eq:hecke-contour}
  L_K(1,\psi)=\frac1{2\pi i}\int_{\Re w=7}D^{w-1}\Gamma(w)^4g_c(w)
  \Big(\frac{L_K(w,\psi)}{w-1}
- +\epsilon_\psi\frac{L_K(w,\overline\psi)}{w}\Big)\,dw .
+ +\epsilon_\psi\frac{L_K(w,\overline\psi)}{w}\Big)\,dw
 \end{equation}
 for every integer \(c\ge7\).  The certificate uses \(c=10\) and
 \(c=11\).
@@ -973,45 +1062,82 @@ splitting of \(p\) in \(K\) distinguishes the scalar matrix.  At \(2\)
 and \(7\) the factor is trivial, and at \(11\) it is
 \((1-T)(1-\xi^2T)\) by Convention~\ref{conv:psi}.
 
-\emph{Error budget.}  Write \(\widetilde L\) for the right side of
-\eqref{eq:hecke-contour} with both \(L\)-functions replaced by their
-Euler products over \(p\le4\cdot10^8\), and \(\widetilde L_h\) for its
-trapezoidal approximation described in (ii).  The certificate bounds
-\(|L_K(1,\psi)-\widetilde L|\), \(|\widetilde L-\widetilde L_h|\) and
-the rounding of \(\widetilde L_h\) separately.
+\emph{Error budget.}  Put \(X=4\cdot10^8\).  Write \(\widetilde L\) for
+the right side of \eqref{eq:hecke-contour} with both \(L\)-functions
+replaced by their Euler products over \(p\le X\), and \(\widetilde L_h\)
+for its trapezoidal approximation described in (ii).  The certificate
+bounds \(|L_K(1,\psi)-\widetilde L|\), \(|\widetilde L-\widetilde L_h|\)
+and the rounding of \(\widetilde L_h\) separately.  All bounds are
+computed in ball arithmetic and rounded up.
 \begin{enumerate}
-\item[(i)] \emph{Truncation of the Euler product.}  On \(\Re w=7\) the
-  omitted Dirichlet series has absolute mass at most
-  \(8\zeta(7)^8\sum_{p>4\cdot10^8}p^{-7}\), since an omitted ideal is
-  divisible by one of at most eight primes above such a \(p\).  On the
-  integer line \(\Re w=7\), \(|\Gamma(w)^4g_c(w)|\) is a constant times a
-  rational function of \(t^2\), by the functional equation of
-  \(\Gamma\), and its integral, divided by \(|w-1|\) or \(|w|\), is
-  evaluated exactly by partial fractions.  The resulting error in
-  \(L_K(1,\psi)\) is at most \(3.681\cdot10^{-9}\) for \(c=10\) and
-  \(4.718\cdot10^{-9}\) for \(c=11\), with no assumption on zeros.
-\item[(ii)] \emph{Quadrature.}  The finite products are holomorphic
-  for \(\Re w>0\) and bounded by \(\zeta(\Re w)^8\) there.  The integral
-  with the finite products is moved to \(\Re w=3\), which needs
-  \(c\ge7\) by \eqref{eq:weight-decay}, and replaced by the trapezoidal
-  sum with step \(h\) over \(|t|\le50\).  The discretization error is at
-  most \((M_2+M_4)/(e^{2\pi/h}-1)\), where \(M_2\) and \(M_4\) bound the
-  integrals of the absolute value of the integrand on \(\Re w=2\) and
-  \(\Re w=4\) \cite[Theorem~5.1 and its proof by residue
-  calculus]{TrefethenWeideman}; the certificate bounds them crudely,
-  keeping one factor of the weight.  The omitted nodes \(|t|>50\) are
-  bounded through the decay \(|t|^{-(4c-10)}\) of the integrand on
-  \(\Re w=3\).
+\item[(i)] \emph{Truncation of the Euler product.}  On \(\Re w=7\) an
+  omitted ideal of \(K\) is divisible by one of at most eight primes
+  above some \(p>X\), each of norm at least \(p\), so the omitted part of
+  the Dirichlet series has absolute value at most
+  \(8\zeta(7)^8S_X\), where \(S_X=\sum_{p>X}p^{-7}<2.2446\cdot10^{-54}\)
+  by Lemma~\ref{lem:prime-tail}; the same holds for \(\overline\psi\).
+  On \(\Re w=7\) we bound \(1/|w-1|\le1/6\) and \(1/|w|\le1/7\), so that
+  no square root \(|w-1|=(36+t^2)^{1/2}\) enters the integral.  The
+  weight is then integrated exactly: by \eqref{eq:weight-rational} with
+  \(x=7\), after cancelling the factors of the numerator against those
+  of the second product in the denominator, \(|\Gamma(w)^4g_c(w)|\) is
+  \(((c-1)!\,c!)^2\prod_{k=c-6}^{6}(k^2+t^2)\big/
+  \prod_{k=7}^{c+6}(k^2+t^2)\), whose partial-fraction expansion in
+  \(t^2\) has simple terms \(A_k/(k^2+t^2)\) and
+  \(\int dt/(k^2+t^2)=\pi/k\).  This gives
+  \[
+   W_c=\frac1{2\pi}\int_{-\infty}^{\infty}|\Gamma(7+it)^4g_c(7+it)|\,dt
+   =\begin{cases}7848090412646400/86822723,&c=10,\\
+   45524312064000/392863,&c=11,\end{cases}
+  \]
+  that is \(9.0392\cdot10^7\) and \(1.1588\cdot10^8\).  Hence
+  \[
+   |L_K(1,\psi)-\widetilde L|\le8\zeta(7)^8
+   \big(\tfrac16+\tfrac17\big)D^6\,W_c\,S_X ,
+  \]
+  with \(D^6=7.1753\cdot10^{36}\) and \(\zeta(7)^8=1.06878\ldots\);
+  this is at most \(3.853\cdot10^{-9}\) for \(c=10\) and
+  \(4.939\cdot10^{-9}\) for \(c=11\), with no assumption on zeros.
+\item[(ii)] \emph{Quadrature.}  The finite products are holomorphic for
+  \(\Re w>0\), and for \(\Re w>1\) they are bounded by
+  \(\zeta(\Re w)^8\), since each of their at most eight factors at \(p\)
+  is at most \((1-p^{-\Re w})^{-1}\).  The integral with the finite
+  products is moved to \(\Re w=3\), which needs \(c\ge7\) by
+  \eqref{eq:weight-decay}, and Lemma~\ref{lem:trapezoid} is applied
+  with \(x_0=3\), \(a=1\) and step \(h\).  On \(\Re w=x\in\{2,4\}\) the
+  integrand is at most \(D^{x-1}\zeta(x)^8(\frac1{x-1}+\frac1x)\) times
+  the weight \eqref{eq:weight-rational}; keeping the factor
+  \(1/(x^2+t^2)\), whose integral is \(\pi/x\), and bounding every other
+  factor \(1/(k^2+t^2)\) by \(1/k^2\) gives
+  \[
+   J_x\le D^{x-1}\zeta(x)^8\Big(\frac1{x-1}+\frac1x\Big)
+   \frac{((c-1)!\,c!)^2\,x}{2\prod_{k\in I_x}k^2},
+  \]
+  where \(I_x\) is the list of the \(2c+1-2x\) values of \(k\) left in
+  the denominator after cancellation, namely \(x,\dots,x+c-1\) and
+  \(x,\dots,c-x\).  Table~\ref{tab:hecke-budget} gives the values; the
+  bound \(J_4\) dominates.  The trapezoidal sum is truncated at
+  \(|t|\le50\).  On \(\Re w=3\) the weight is at most
+  \(((c-1)!\,c!)^2|t|^{-(4c-10)}\), because \(2c-5\) factors
+  \(k^2+t^2\) remain in its denominator, and
+  \(1/|w-1|,1/|w|\le1/|t|\); the omitted nodes therefore contribute at
+  most
+  \(2D^2((c-1)!\,c!)^2\zeta(3)^8/\big(\pi(4c-10)\,50^{4c-10}\big)\).
 \item[(iii)] \emph{Evaluation of the products.}  The finite products are
   evaluated in ball arithmetic of \(192\) bits from exact integer
   moments of the logarithms of the local factors over the
-  \(21{,}336{,}326\) rational primes up to \(4\cdot10^8\).  Prime
-  powers up to \(2^{44}\) are sorted into bins of relative width less
-  than \(1/128\) and expanded to \(21\) Taylor terms; the remaining
-  prime powers are bounded by
-  \(8\cdot2^{44(b-3)}\zeta(2b)/(1-2^{-b})\) with \(b=3/4\).  These two
-  errors, at most \(5\cdot10^{-27}\) on the logarithm of each product,
-  and the rounding of every operation are carried inside the balls.
+  \(21{,}336{,}326\) rational primes up to \(X\).  Prime powers up to
+  \(2^{44}\) are sorted into bins of relative width less than \(1/128\)
+  and expanded to \(21\) Taylor terms in the relative offset from the
+  bin centre; with \(|w|<51\) on the grid, the Taylor remainder is
+  bounded by the first omitted binomial coefficient times a geometric
+  series, times \((129/128)^3\cdot8\log\zeta(3)\), a bound for the absolute
+  mass of the logarithm.
+  The remaining prime powers are bounded by
+  \(8\cdot2^{44(b-3)}\zeta(2b)/(1-2^{-b})\) with \(b=3/4\).  The two
+  errors on the logarithm of each product, \(4.75\cdot10^{-27}\) and
+  \(8.2\cdot10^{-29}\), and the rounding of every operation are carried
+  inside the balls.
 \end{enumerate}
 The certificate \texttt{hecke\_value\_integral} computes a ball for
 \(\widetilde L_h\), widens \(|\widetilde L_h|\) by the sum of the
@@ -1020,8 +1146,8 @@ bounds (i) and (ii), and squares.  The sum bounds the modulus of
 parts, and the certificate widens the balls for \(\Re\widetilde L_h\)
 and \(\Im\widetilde L_h\) by the same amount.  For \(c=10\) this gives
 \begin{align*}
- \Re L_K(1,\psi)&\in[0.926538261406,\,0.926538268771],\\
- \Im L_K(1,\psi)&\in[-0.029297896088,\,-0.029297888723].
+ \Re L_K(1,\psi)&\in[0.926538261234,\,0.926538268943],\\
+ \Im L_K(1,\psi)&\in[-0.029297896260,\,-0.029297888551].
 \end{align*}
 Table~\ref{tab:hecke-budget} lists the components.  The enclosure of
 \(|L_K(1,\psi)|^2\) uses the disk of radius (i)+(ii); the rectangle of
@@ -1034,29 +1160,36 @@ the two intervals would give a slightly wider one.
 \toprule
  & \(c=10\), \(h=1/12\) & \(c=11\), \(h=1/13\)\\
 \midrule
-(i) Euler product tail & \(\le3.681\cdot10^{-9}\) & \(\le4.718\cdot10^{-9}\)\\
+\(S_X\), Lemma~\ref{lem:prime-tail} & \(\le2.2446\cdot10^{-54}\) & \(\le2.2446\cdot10^{-54}\)\\
+\(W_c\) & \(9.0392\cdot10^{7}\) & \(1.1588\cdot10^{8}\)\\
+(i) Euler product tail & \(\le3.853\cdot10^{-9}\) & \(\le4.939\cdot10^{-9}\)\\
+\(J_2\) & \(\le7.476\cdot10^{7}\) & \(\le7.755\cdot10^{7}\)\\
+\(J_4\) & \(\le6.579\cdot10^{20}\) & \(\le8.289\cdot10^{20}\)\\
 (ii) discretization & \(\le1.184\cdot10^{-12}\) & \(\le3\cdot10^{-15}\)\\
 (ii) nodes \(|t|>50\) & \(\le10^{-15}\) & \(\le10^{-15}\)\\
-(iii) Taylor, binning, rounding & inside the ball & inside the ball\\
+(iii) Taylor, binning (log) & \(\le4.75\cdot10^{-27}\) & \(\le4.75\cdot10^{-27}\)\\
+(iii) prime powers \(>2^{44}\) (log) & \(\le8.2\cdot10^{-29}\) & \(\le8.2\cdot10^{-29}\)\\
 ball, \(\Re\widetilde L_h\) & \([0.926538265088,0.926538265089]\)
   & \([0.926538265088,0.926538265089]\)\\
 ball, \(\Im\widetilde L_h\) & \([-0.029297892406,-0.029297892405]\)
   & \([-0.029297892406,-0.029297892405]\)\\
 ball, \(|\widetilde L_h|^2\) & \([0.859331523172,0.859331523173]\)
   & \([0.859331523172,0.859331523173]\)\\
-enclosure, \(\Re L_K(1,\psi)\) & \([0.926538261406,0.926538268771]\)
-  & \([0.926538260370,0.926538269807]\)\\
-enclosure, \(\Im L_K(1,\psi)\) & \([-0.029297896088,-0.029297888723]\)
-  & \([-0.029297897124,-0.029297887687]\)\\
-enclosure, \(|L_K(1,\psi)|^2\) & \([0.859331516345,0.859331530000]\)
-  & \([0.859331514425,0.859331531920]\)\\
+enclosure, \(\Re L_K(1,\psi)\) & \([0.926538261234,0.926538268943]\)
+  & \([0.926538260149,0.926538270028]\)\\
+enclosure, \(\Im L_K(1,\psi)\) & \([-0.029297896260,-0.029297888551]\)
+  & \([-0.029297897345,-0.029297887466]\)\\
+enclosure, \(|L_K(1,\psi)|^2\) & \([0.859331516026,0.859331530319]\)
+  & \([0.859331514015,0.859331532330]\)\\
 \bottomrule
 \end{tabular}
 \caption{Error budget of Proposition~\ref{prop:hecke-value}.  Errors (i)
-and (ii) bound the modulus of the error in \(L_K(1,\psi)\), rounded up,
-and so also the error in its real and imaginary parts; the balls and
-enclosures are rounded outward.  The two quadratures share the prime data but use
-different weights and meshes.}
+and (ii) bound the modulus of the error in \(L_K(1,\psi)\) and so also
+the error in its real and imaginary parts; the errors (iii) are on the
+logarithm of each finite product and are inside the balls.  All bounds
+are rounded up and all balls and enclosures outward.  The two
+quadratures share the prime data but use different weights and
+meshes.}
 \label{tab:hecke-budget}
 \end{table}
 \end{proof}
@@ -1069,12 +1202,12 @@ and \(\Cl(M)[7]^{(\theta)}=\Cl(M)[7]^{(\theta^{-1})}=0\).
 \begin{proof}
 By Proposition~\ref{prop:hecke-value} and \eqref{eq:P0},
 \[
- -7.9453\cdot10^{-9}<\frac{0.859331516345}{0.859331523172515}-1
- <\frac{\mathcal P}{P_0}-1<\frac{0.859331530000}{0.859331523172514}-1
- <7.9452\cdot10^{-9},
+ -8.3164\cdot10^{-9}<\frac{0.859331516026}{0.859331523172515}-1
+ <\frac{\mathcal H}{H_0}-1<\frac{0.859331530319}{0.859331523172514}-1
+ <8.3164\cdot10^{-9},
 \]
-so \(|\mathcal P/P_0-1|<8\cdot10^{-9}\).  By \eqref{eq:R} and
-Lemma~\ref{lem:packing}, \(\mathcal P/P_0\) is a rational number with
+so \(|\mathcal H/H_0-1|<8.4\cdot10^{-9}\).  By \eqref{eq:R} and
+Lemma~\ref{lem:packing}, \(\mathcal H/H_0\) is a rational number with
 denominator at most \(22{,}776{,}299\), so it is \(1\) or differs from
 \(1\) by at least \(1/22776299>4.3\cdot10^{-8}\).  Hence
 \(N=[\mathcal C:\mathcal G']\), which divides

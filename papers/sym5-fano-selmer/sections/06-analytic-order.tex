@@ -256,9 +256,12 @@ bounds.
 \item On \(\Re z=2\) the integral of the Dirichlet polynomial is
   replaced by the sum over the grid \(t=jh\), \(h=1/7\).  With
   \(\vartheta=\pi/6\) and
-  \(D(c)=B(c,k,\vartheta)(1+1/(c-\tfrac12))^6\), Poisson summation and
-  a shift of the nonzero frequencies to the lines \(c=1\) and \(c=3\)
-  bound the error by
+  \(D(c)=B(c,k,\vartheta)(1+1/(c-\tfrac12))^6\), the integrand of
+  \eqref{eq:taylor} with the Dirichlet polynomial in place of \(L\) is
+  at most \(D(c)e^{-3\vartheta|t|}/\pi\) on \(\Re z=c\), because
+  \(\sum_nd_6(n)n^{-1/2-c}=\zeta(c+\tfrac12)^6\le(1+1/(c-\tfrac12))^6\).
+  Lemma~\ref{lem:trapezoid}, with \(x_0=2\), \(a=1\) and
+  \(J_\pm\le2D(2\pm1)/(3\pi\vartheta)\), bounds the error by
   \(2(D(1)+D(3))/(3\pi\vartheta(e^{2\pi/h}-1))\).
 \item The grid is truncated at \(|j|\le210\); the omitted terms
   contribute at most

@@ -1,6 +1,7 @@
 """Certify an archimedean separation for relative units of the marked field."""
 
 from bisect import bisect_right
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -25,8 +26,10 @@ def lower_gram(polynomial, basis):
     im = Matrix(real, [[x.imag() for x in col] for col in columns])
     gram = 2**20*(re*re.transpose()+im*im.transpose())
     rounded = Matrix(ZZ, 48, 48, [ZZ(x.mid().round()) for x in gram.list()])
-    assert all(abs(delta) < QQ(51)/100 for delta in (gram-rounded.change_ring(real)).list())
-    return rounded-25*identity_matrix(ZZ, 48)
+    deltas = [abs(delta) for delta in (gram-rounded.change_ring(real)).list()]
+    assert all(delta < QQ(51)/100 for delta in deltas)
+    worst = max(delta.upper() for delta in deltas)
+    return rounded-25*identity_matrix(ZZ, 48), worst
 
 
 def split_evaluations(marked, basis, transform):
@@ -95,12 +98,19 @@ def certificate():
     polynomial = marked.field.defining_polynomial()
     nf = pari.nfinit(pari(polynomial))
     basis = [polynomial.parent()(list(reversed(v.Vec().python()))) for v in nf.nf_get_zk()]
-    lower = lower_gram(polynomial, basis)
+    lower, worst_rounding = lower_gram(polynomial, basis)
+    digest = lambda m: hashlib.sha256(' '.join(map(str, m.list())).encode()).hexdigest()
+    evidence = {"gram_scale": 2**20, "gershgorin_shift": 25,
+                "gram_rounding_error_max_upper_in_millionths": int((worst_rounding*10**6).ceil()),
+                "integral_form_sha256": digest(lower)}
     transform = Matrix(ZZ, pari(lower).qflllgram())
     assert abs(transform.det()) == 1
     gram = (transform.transpose()*lower*transform).change_ring(QQ)/2**20
     residues = split_evaluations(marked, basis, transform)
     data = enumeration_data(gram, residues, RADIUS_SQUARED)
+    evidence.update({"lll_transform_sha256": digest(transform),
+                     "enumeration_input_sha256": hashlib.sha256(data.encode()).hexdigest(),
+                     "volume_mesh": "1/100", "volume_radius_limit": 3, "cosh_rounding_unit": "1e-8"})
     with tempfile.TemporaryDirectory() as directory:
         executable = Path(directory)/"shell"
         subprocess.run(["cc", "-O3", "-std=c11", str(HERE/"hecke_unit_shell.c"), "-o", str(executable)], check=True)
@@ -153,7 +163,8 @@ def certificate():
             "minkowski_square_bound": RADIUS_SQUARED,
             "relaxed_vectors_including_zero": int(leaves), "residue_survivors": sorted(actual),
             "relative_log_separation": "log(7)", "remaining_index_upper_bound": int(limit),
-            "candidate_Y_radius_reciprocal": int(limit*refined["candidate_Y_denominator"])}
+            "candidate_Y_radius_reciprocal": int(limit*refined["candidate_Y_denominator"]),
+            "enumeration_evidence": evidence}
 
 
 if __name__ == "__main__":

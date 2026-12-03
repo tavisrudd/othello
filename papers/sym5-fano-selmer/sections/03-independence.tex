@@ -109,8 +109,8 @@ seven by Step~3 below.
   integral at a place \(v\) above \(p\) with residue field \(\F_p\),
   and let \(\mathcal O_v\) be the local ring of \(v\).  Suppose that the
   reduction of \(X_s\) at \(v\) is smooth, the reductions of \(D\) and
-  of \(R_z\) are nonsingular, and the reduction of \(R_z\) is eligible
-  with \(\#R_z(\F_p)\) odd.  Write \(S\) for the Fano surface of the
+  of \(R_z\) are nonsingular, and the reduction of \(R_z\) is eligible.
+  Write \(S\) for the Fano surface of the
   reduction and \(\overline Z_s\) for the reduction of \(Z_s\).  For \(h\in A_5\) and \(0\le i\le4\) put
   \begin{equation}\label{eq:fixed-sums}
    \sigma_{h,i}=\sum_{L\in S(\overline{\F}_p),\ hF(L)=L}f_{i5}(L)
@@ -173,13 +173,20 @@ action of \(A_5\) extends to \(\mathcal S\), so
 \(f_{g(i)g(j)}\circ g=f_{ij}\) and \(f_{ji}=-f_{ij}\) hold on \(S\).
 The map \(f_{ij}+f_{jk}+f_{ki}\) is constant on the generic fibre,
 hence on \(\mathcal S\), and its value on \(S\) is a point of
-\(R(\F_p)[2]\).  This group is zero because \(\#R(\F_p)\) is odd.  Thus
+\(R(\F_p)[2]\).  Thus
 \begin{equation}\label{eq:triangle}
- f_{ij}=f_{i5}-f_{j5}\qquad\text{on }S,
+ f_{ij}=f_{i5}-f_{j5}+t_{ij}\qquad\text{on }S,\qquad
+ t_{ij}\in R(\F_p)[2].
 \end{equation}
-and \(\sigma_{h,i}\) in \eqref{eq:fixed-sums} is the value at
-\(e_i-e_5\) of a homomorphism \(\sigma_h\colon W_\Z\to R(\F_p)\) with
-\(\sigma_h(e_i-e_j)=\sum_{hF(L)=L}f_{ij}(L)\).  Smooth and proper base
+The constants \(t_{ij}\) are invisible to everything that follows:
+\(\log_G\) vanishes on points of order prime to seven, and in
+cohomology a translation by \(t_{ij}\) changes the classes \(x\) and
+\(y\) of Step~3 by the constant classes \(\log_G(t_{ij})=0\) in
+\(H^1(k,\kk)\) and \(0\) in \(H^1(k,\kk(1))=0\).  In particular
+\(i\mapsto\log_G\sigma_{h,i}\) in \eqref{eq:fixed-sums} is the value at
+\(e_i-e_5\) of a homomorphism \(W_\Z\to\kk\) sending \(e_i-e_j\) to
+\(\log_G\sum_{hF(L)=L}f_{ij}(L)\).  (At the primes used below
+\(\#R(\F_p)\) is odd and \(t_{ij}=0\).)  Smooth and proper base
 change identifies \(H^*(\overline S,\Z_7)\) with the cohomology of the
 geometric generic fibre, compatibly with cup products, traces, the
 action of \(A_5\) and the maps \(f_{ij}^*\).
@@ -214,7 +221,8 @@ uniquely to \(y\in H^1(R,\kk(1))\) because
  x_i=f_{i5}^*x\in H^1(S,\kk),\qquad y_i=f_{i5}^*y\in H^1(S,\kk(1)),
  \qquad 0\le i\le4 .
 \]
-By \eqref{eq:triangle} and additivity,
+By \eqref{eq:triangle}, additivity and the vanishing of the constant
+classes of the \(t_{ij}\),
 \(g^*x_i=x_{g^{-1}(i)}-x_{g^{-1}(5)}\) with \(x_5=0\), and the same for
 \(y\).  Thus the \(x_i\) and the \(y_i\) span images of \(W_x\) and
 \(W_y\) under \(A_5\)-equivariant maps, on which \(F^*\) acts by \(1\)
@@ -276,8 +284,8 @@ both \((e_2-e_3)\otimes U\), so \(b\alpha'=a_0\alpha\) for coprime
 integers \(a_0,b\) with \(b\ne0\).
 
 \emph{The witness.}  In the coordinates of the certificate the curve
-\(D\) at \(s=3\) is \(r^2=F(1-u^2)\) with \(F(x)=x^3-9x+9\), so that
-\(\rho(u,r)=(1-u^2,r)\) lands in \(R_9\colon y^2=F(x)\).  The quotient by
+\(D\) at \(s=3\) is \(r^2=f_9(1-u^2)\) with \(f_9(x)=x^3-9x+9\), so that
+\(\rho(u,r)=(1-u^2,r)\) lands in \(R_9\colon y^2=f_9(x)\).  The quotient by
 \((u,r)\mapsto(-u,-r)\) is \(R'\colon Y^2=X^3+6X^2+3X-1\), with
 \(X=u^{-2}\), \(Y=ru^{-3}\), and \((X,Y)\mapsto(X+2,Y)\) is an
 isomorphism \(R'\to R_9\).  Let \(L_0\) be the line spanned by
@@ -296,11 +304,31 @@ Hence \(a_0=-b\), so \(\alpha'=-\alpha\), and evaluating at \(L_1\)
 gives \(c'=-c\).  Thus \(f'=-f_{23}\) exactly, and \((f_{45},f')\) is
 \((f_{45},f_{23})\) followed by \(1\times[-1]\), which fixes the divisor
 \([0]\).  Hence the degree of \(f_{45}^*[0]\cdot f_{23}^*[0]\) is \(16\)
-at \(s=3\).  The marked members with \(X_s\) smooth and \(D\), \(R_z\)
-nonsingular form a connected family in characteristic zero, over which
-the edge maps are morphisms to the abelian scheme of the curves
-\(R_z\), and the intersection number of the two divisor classes
-\(f_{45}^*[0]\) and \(f_{23}^*[0]\) is constant in such a family.
+at \(s=3\).
+
+\emph{All members.}  Let \(U\subset\mathbf A^1_\Q\) be the open
+subscheme of parameters \(s\) with \(X_s\) smooth, \(f\) separable with
+nonzero constant term (so that \(D\) is nonsingular) and
+\(z(z+27)(z-5)\ne0\); it is the complement of finitely many closed
+points and contains \(s=3\).  Over \(U\) the Fano scheme
+\(\mathcal S_U\) is smooth and projective \cite[(4.2)]{AltmanKleiman}
+and the curves \(R_z\) form an abelian scheme \(\mathcal R_U\).  As in
+Step~1 below, the N\'eron mapping property at every point of \(U\)
+\cite[\S1.2]{BLR} extends \(f_{45}\) and \(f_{23}\) from the generic
+fibre to morphisms \(\mathcal S_U\to\mathcal R_U\) that restrict on
+each fibre to the edge maps of that member.  Put
+\(\mathcal L_1=f_{45}^*\mathcal O(0)\) and
+\(\mathcal L_2=f_{23}^*\mathcal O(0)\), line bundles on
+\(\mathcal S_U\), hence flat over \(U\).  On each fibre the degree of
+\(f_{45}^*[0]\cdot f_{23}^*[0]\) is
+\(\chi(\mathcal O)-\chi(\mathcal L_1^{-1})-\chi(\mathcal L_2^{-1})
++\chi(\mathcal L_1^{-1}\otimes\mathcal L_2^{-1})\)
+\cite[V, Exercise~1.1]{Hartshorne}, and each Euler characteristic is
+constant on the integral scheme \(U\) \cite[III, Theorem~9.9]{Hartshorne}.
+So the degree is \(16\) at every point of \(U\).  A member over a
+field \(k'\) of characteristic zero is the base change of the fibre at
+the image of \(s\) in \(U\), and intersection numbers do not change
+under extension of the base field.
 \end{proof}
 
 \begin{lemma}[Cohomology of the Fano surface modulo seven]
@@ -589,7 +617,7 @@ We apply Theorem~\ref{thm:graph-functional} to the four marked members
 \(\pm s_0\), \(\pm r_0\) of Section~\ref{subsec:two-cycles} at the
 primes \(23\), \(97\) and \(653\), in which \(-11\) is a square.  The
 order of \(E(\F_p)\) is \(21\), \(105\), \(651\) respectively; each is
-odd and divisible by seven exactly once, and \(p\equiv2,6,2\) modulo
+divisible by seven exactly once, and \(p\equiv2,6,2\) modulo
 seven.
 
 \begin{lemma}[Smoothness; computer-assisted]\label{lem:smoothness}
@@ -763,8 +791,7 @@ Problem~\ref{prob:zeros}.
 
 \begin{remark}[Choice of primes]\label{rem:prime-choice}
 A prime \(p\) gives a complete row by this method when \(-11\) is a
-square modulo \(p\), the curve \(E\) is eligible at \(p\) with
-\(\#E(\F_p)\) odd, the residue of \(p\) modulo seven is one for which
+square modulo \(p\), the curve \(E\) is eligible at \(p\), the residue of \(p\) modulo seven is one for which
 \(\mathsf D\) lies in the span of the forms \(m_{g,i}\), and the four
 marked cubics are smooth.  Lemma~\ref{lem:detector} establishes the span
 condition for the residues \(2\) and \(6\).  The residue \(4\) has the
@@ -774,7 +801,8 @@ recorded in the certificate of control K1 runs the detector computation
 at every prime below \(1500\) at which \(-11\) is a square and \(E\) is
 eligible, and finds the span condition exactly at the residues \(2\),
 \(4\), \(6\).  Below \(1500\) the conditions other than smoothness hold
-exactly for \(p=23,97,653,1409,1453\); the prime \(1087\equiv2\) fails
-because \(\#E(\F_{1087})=1120\) is even.  Smoothness of the marked
+exactly for \(p=23,97,653,1087,1409,1453\); at \(1087\) the group
+\(E(\F_{1087})\) has even order \(1120\), which
+Theorem~\ref{thm:graph-functional}(3) allows.  Smoothness of the marked
 cubics has been checked only at \(23\), \(97\) and \(653\).
 \end{remark}

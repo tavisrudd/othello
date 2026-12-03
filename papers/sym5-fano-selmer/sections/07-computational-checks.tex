@@ -2,7 +2,8 @@
 
 Both theorems of this paper depend on computation.  Every program,
 input and output named in this section is contained in the
-computational supplement archived with this article\supplementcite.
+computational supplement, which accompanies this article and is
+archived with it under its DOI\supplementcite.
 Its \texttt{README.md} gives, for each computation, the replay command,
 the toolchain, the run time and the statement it serves, and its
 manifest \texttt{SHA256SUMS} lists the SHA-256 hash of every file.  A
@@ -34,7 +35,8 @@ as distributed with SageMath.
 \begin{table}[p]
 \centering
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
 \toprule
 Program & Establishes & Kind & Second route\\
 \midrule
@@ -45,7 +47,7 @@ Program & Establishes & Kind & Second route\\
 \texttt{frobenius-}\allowbreak\texttt{intersection}
  & the evaluation in Lemma~\ref{lem:calibration}
  & producer; exact
- & the witness is printed; K4 counts the \(16\) points directly\\
+ & printed witness; K4 counts the \(16\) points\\
 \texttt{detector\_rows}
  & Lemma~\ref{lem:detector}
  & producer; exact over \(\F_7\)
@@ -63,10 +65,14 @@ K1 \texttt{k1\_independence}\allowbreak\texttt{\_row}
  & Table~\ref{tab:transport}
  & verifier; exact
  & the table can be checked by hand\\
-\texttt{selmer\_descent}\allowbreak\texttt{\_fields}, \texttt{descent\_models}
- & the fields of Section~\ref{subsec:kummer}; class number of \(K\)
- & producer; exact (\texttt{bnfcertify})
+\texttt{selmer\_descent}\allowbreak\texttt{\_fields}, \texttt{descent\_models}; \texttt{selmer\_descent}\allowbreak\texttt{\_rows}
+ & the fields of Section~\ref{subsec:kummer}; the class number of \(K\)
+ & producer; exact; \texttt{bnfcertify}
  & none\\
+\texttt{residue\_}\allowbreak\texttt{markings}
+ & marked places of \(M\) above three split primes; unit residues
+ & producer of a witness; exact
+ & recomputes the unit rows\\
 \texttt{selmer\_unit}\allowbreak\texttt{\_basis}
  & Proposition~\ref{prop:unit-kernel}; the determinant in
    Lemma~\ref{lem:index-prime}
@@ -143,8 +149,15 @@ one coordinate with the linear polar condition; on all sixteen class and
 marking cubics at \(23\) and \(97\) it returns the same set as the
 first.  Completeness is then checked by counting: since the
 differential of \(hF\) vanishes, each fixed line has multiplicity one,
-and the Lefschetz formula on \(H^*(\overline S)=\bigwedge^*(W\otimes
-U)\) gives
+and the Lefschetz formula gives the count below: \(H^0\) and \(H^4\)
+contribute \(1\) and \(p^2\); \(H^1(\overline S)=W\otimes U\), where
+Frobenius has trace \(a_p\) on \(U\); by
+the result of Beauville used in the proof of
+Lemma~\ref{lem:fano-cohomology}, \(H^2(\overline S,\Q_\ell)
+=\bigwedge^2H^1(\overline S,\Q_\ell)\); and \(H^3\) is dual to
+\(H^1\) by Poincar\'e duality, contributing \(p\,a_p\chi(h)\).  (The
+cohomology is not the exterior algebra on \(H^1\) above degree two.)
+Thus
 \[
  \#\{L:hF(L)=L\}=1+p^2-(1+p)\,a_p\chi(h)
  +\tfrac12\big(a_p^2\chi(h)^2-(a_p^2-2p)\chi(h^2)\big),
@@ -196,7 +209,38 @@ produces the Frobenius data of the \(21{,}336{,}326\) primes up to
 \(4\cdot10^8\), a C++ program accumulates exact integer moments, and a
 SageMath script evaluates the quadrature and adds the error bounds of
 Table~\ref{tab:hecke-budget}.  The two quadratures share the prime data
-and differ in their weights and meshes.
+and differ in their weights and meshes.  The output records every
+entry of that table: the tail bound of Lemma~\ref{lem:prime-tail} and
+the sharper sum over exact prime counts that checks it, the exact
+rational weight integrals \(W_c\), the bounds \(J_2\), \(J_4\), the
+node tail, the two errors on the logarithms, the unrounded balls and
+the enclosures, together with the hashes of the regenerated prime data.
+
+\emph{The archived witnesses.}  The supplement contains, as files that
+can be read without running a program: the octic polynomial of \(K\),
+the polynomials \(h_\ell\), the kernel polynomial and \(d\) over
+\(K\), the absolute polynomial of \(M\) and the images of the tower
+generators in it, with the hash of the PARI integral basis in which
+units are written and the command that regenerates it; the four units of
+Proposition~\ref{prop:unit-kernel} in that basis; the eight units of
+Lemma~\ref{lem:overgroup} and the exponent vectors expressing the
+generators of \(\mathcal G\) in them; for each of the split primes
+\(65731\), \(67033\), \(88607\), the torsion basis of \(E[7]\), its
+Weil pairing, the generator of each of the eight lines, and the six
+residue-field embeddings of \(M\) above each line in the order
+\(\sigma^0,\dots,\sigma^5\); at \(65731\) the residues of the four
+units at all \(48\) places, their seventh-power residue logarithms and
+the projected line logarithms with the weights \(3^j\) of
+\(e_\theta\); the fixed-line counts, orbit lengths and raw logarithms
+behind Table~\ref{tab:raw} for every class and marking; the
+detector rows \(\mathbf h_p\), the ranks and the raw relation of
+Lemma~\ref{lem:detector}, whose linear systems regenerate in seconds; for
+Lemma~\ref{lem:packing}, the scale, the largest rounding error of the
+Gram matrix, the hashes of the integral form, of the LLL transform and
+of the enumeration input, the number of enumerated vectors, the
+survivors and the exact rational volume bound; and the root number,
+quadrature and ball outputs of Proposition~\ref{prop:hecke-value} and
+Theorem~\ref{thm:analytic-order}.
 
 \emph{Conductor and sign.}  Lemma~\ref{lem:sym5-local} is derived by
 hand from the conductor exponents at \(2\) of \(E\) and of its twist
@@ -262,7 +306,7 @@ factors derived from elliptic traces, nor Arb.  The result is
 \(0.85933152317\) with an estimated error \(2\cdot10^{-11}\); the
 estimate is empirical, from the dependence on the cutoff, the weight
 and the mesh, and is not an enclosure.  The value lies in the interval
-of Proposition~\ref{prop:hecke-value} and agrees with \(P_0\) to
+of Proposition~\ref{prop:hecke-value} and agrees with \(H_0\) to
 \(3\cdot10^{-12}\) in relative terms, while the nearest other
 admissible value is at relative distance \(4.4\cdot10^{-8}\).  Its
 complex value \(0.92653826509-0.02929789241\,i\) lies in the enclosures
@@ -330,9 +374,9 @@ cup form, so its agreement with the solved points tests that form rather
 than assuming it.  K4 therefore tests the arithmetic part of the
 evaluation, the passage from fixed lines through the arithmetic diagonal
 to the graph functional, in a setting analogous to that of the theorem:
-the coefficient prime is \(13\) and the group of points is even, so the
-hypotheses of Theorem~\ref{thm:graph-functional}(3) do not literally
-apply.  It does not test the rows of Proposition~\ref{prop:independence}
+the coefficient prime is \(13\), while
+Theorem~\ref{thm:graph-functional} is stated for seven, so it does not
+literally apply.  It does not test the rows of Proposition~\ref{prop:independence}
 themselves.
 
 \subsection{Replays}\label{subsec:certificates}
@@ -347,9 +391,52 @@ an empty working directory reproduced its output byte for byte.  Every
 output that replays in minutes was replayed from the archived
 supplement and matched byte for byte; the supplement lists these
 replays.  The program for the octic value was extended to record the
-real and imaginary parts, and its replay reproduced every earlier field
-of the output.  The outputs for the fields, the unit rows, the ray class
+real and imaginary parts and every component of its error budget, and
+its Euler-product tail now uses Lemma~\ref{lem:prime-tail} in place of
+exact prime counts; the replay reproduced the hashes of the prime data
+and of the moment table and every field that this change does not
+affect.  The outputs for the fields, the unit rows, the ray class
 character, the relative regulator and the central derivative were also
 reproduced by a second reader.  The certificate of the octic value has
 not been replayed independently of its author; K3 evaluates the same
 number by an independent, non-rigorous program.
+
+\subsection{What the controls do not settle}\label{subsec:review}
+
+The controls test consistency; none of them replaces a check of a proof
+computation.  K1 repeats the enumeration with a second enumerator and a
+second incidence evaluator but shares the fixed-class evaluator, the
+detector rows and the transport.  K2 tests compatibility across primes
+after fitting a matrix, so it is blind to any error common to all
+primes.  K3 agrees with Proposition~\ref{prop:hecke-value} to ten
+digits without an enclosure.  K4 tests the evaluation method at another
+member and coefficient prime, not the rows of
+Proposition~\ref{prop:independence}.  A byte-for-byte replay shows only
+that the archived output is what the archived program computes.
+
+A computational review of the proofs should therefore check the
+following, in this order of weight.
+\begin{enumerate}
+\item \emph{The Hecke value.}  That \texttt{hecke\_value\_integral}
+  implements \eqref{eq:hecke-contour} with the character, root number and
+  Euler factors of Proposition~\ref{prop:hecke-value}; that the bounds
+  (i)--(iii) are those derived there, computed with outward rounding;
+  and that the moments are those of the archived prime data.
+\item \emph{The index bound.}  That the enumeration of
+  Lemma~\ref{lem:packing} is complete: the Gershgorin step, the
+  directed rounding of the Fincke--Pohst recursion in
+  \texttt{hecke\_unit\_shell.c}, the test at the four places above
+  \(65731\), and the one-sided rounding of the volume bound.
+\item \emph{The unit rows.}  That the marking of the places of \(M\)
+  above the split primes, the generator \(\sigma\) with
+  \(\theta(\sigma)=5\), and the projection by \(e_\theta\) agree with
+  Sections~\ref{subsec:residual}--\ref{subsec:two-rows}; the archived
+  residues allow this to be done by hand for the rows of
+  Proposition~\ref{prop:unit-kernel}.
+\item \emph{The fixed lines.}  A geometric audit of the enumeration of
+  lines fixed by \(hF\) and of the incidence evaluation, including the
+  skipped edges and the tangent and infinite cases described above.  The
+  Lefschetz counts detect a missing or spurious line but not a wrong
+  edge value.
+\end{enumerate}
+
