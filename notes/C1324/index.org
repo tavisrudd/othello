@@ -69,6 +69,10 @@ release =v0.3.0=, DOI stamped by Zenodo). Prepared material:
 =notes/C1324/report--v2-preparation.org= (=0f2b288cf=).
 
 * Merge plan (author decision 2026-12-03)
+:PROPERTIES:
+:ID: org:01a23db6-3994-7140-9307-9e8599d0f57d
+:ADDED: [2026-12-03 Thu 14:01]
+:END:
 Only drafts are public, so Paper A becomes one paper with the strongest
 available main theorem instead of a codimension-four sequel.
 
