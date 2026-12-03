@@ -18,7 +18,7 @@ on \(\mathcal O_F\), where the superscripts are the three real embeddings. The r
 
 1. *The point class.* Products of three divisors on \(A\) span \(c(F)\,\mathbf Z[\mathrm{pt}]\), where \(c(F)\) is the content of \(T\). Its value is \(2^{\epsilon_2}3^{\epsilon_3}\): \(\epsilon_2=1\) exactly when \(2\) ramifies in \(F\) (either ramification type), and \(\epsilon_3=1\) exactly when \(3\) is totally ramified in \(F\). The prime three is new; it has no quartic counterpart. For \(\mathbf Q(\zeta_9)\) the triple products give exactly \(3\mathbf Z[\mathrm{pt}]\).
 2. *Codimension two on \(A\).* The Hodge lattice in \(H^4(A,\mathbf Z)\) is \(\mathcal O_F\), and \(D_aD_b\) is the polarization \(m(a,b)\) of the adjugate \(a^\#=N(a)/a\). Products of two divisors have index \(2\) when \(2\) ramifies in \(F\) and index \(1\) otherwise. The prime three does not appear in codimension two.
-3. *Powers.* On every computed field, the cokernel of divisor products in codimension two on \(A^n\) is \((\mathbf Z/2)^{n^2}\) when \(2\) ramifies in \(F\) and zero otherwise, for every \(n\). In codimension three the computed cokernels are \(\{2,3\}\)-groups, with a 3-part exactly when \(3\) is totally ramified in \(F\). Their 2-rank depends on the CM extension and not only on \(F\).
+3. *Powers.* On every computed field, the cokernel of divisor products in codimension two on \(A^n\) is \((\mathbf Z/2)^{n^2}\) when \(2\) ramifies in \(F\) and zero otherwise, for every \(n\). In codimension three the computed cokernels are \(\{2,3\}\)-groups, with a 3-part exactly when \(3\) is totally ramified in \(F\). Their 2-rank depends on the CM extension and not only on \(F\). The [[#closeout][closeout sections]] identify the codimension-two cokernel with a Hermitian module, complete codimension three on all powers for three fields, and deduce the integral Hodge conjecture in every degree on \(J\) and \(J\times J\) for the Jacobian \(J\) of \(y^2=x^7-1\).
 
 No polarization hypothesis is needed. All indices are products of local indices, the lattice \(H^1(A,\mathbf Z)\) is locally the regular \(\mathcal O_K\)-module, and a unimodular invariant alternating form exists locally at every prime. So each index is an invariant of \(K\), and the first two are invariants of \(F\). The same remark removes the principal-polarization hypothesis from the sharpness clause of the surface theorem.
 
@@ -227,7 +227,54 @@ Nondegeneracy is needed for divisors to generate rationally. Since ramification 
 
 Evidence. In top degree on \(A\) it is the proved threshold above. For \(g=2\) it is the surface theorem in codimensions two and three. For \(g=3\) every computed block on every field has a \(\{2,3\}\)-group as cokernel, vanishing at \(p\) unless the ramification condition holds; the fields include the odd ramified primes \(5,7,37,71,107\) of the real cubic fields, partially ramified three, and wild relative ramification over an unramified two. At primes unramified in the real field the quadratic-slot argument applies in every degree.
 
-What would refute it: a non-unit Smith factor at a prime \(p>g\) ramified in the real field, or at a prime \(p\le g\) with all ramification indices below \(p\) (for example \(p=3\) partially ramified in a cubic field in an uncomputed profile, or \(p=3\) with index two in a quartic field). The uncomputed places where this could occur are the profiles \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\) for \(g=3\), every power for \(g\ge4\), and middle degrees on \(A\) itself for \(g\ge4\), where the exterior passage divides by \(k!\) for slot degrees up to \(g\).
+What would refute it: a non-unit Smith factor at a prime \(p>g\) ramified in the real field, or at a prime \(p\le g\) with all ramification indices below \(p\) (for example \(p=3\) partially ramified in a cubic field in an uncomputed profile, or \(p=3\) with index two in a quartic field). The uncomputed places where this could occur are, for \(g=3\), fields outside the tables; every power for \(g\ge4\); and middle degrees on \(A\) itself for \(g\ge4\), where the exterior passage divides by \(k!\) for slot degrees up to \(g\).
+
+** Codimension three on every power
+:PROPERTIES:
+:CUSTOM_ID: all-powers
+:ID: org:01a239ae-70ca-71be-a246-7ec05aaeeb15
+:ADDED: [2026-12-02 Wed 19:14]
+:END:
+
+Codimension three has eleven Künneth profiles. Nine have exact Smith forms in the two main certificates. The remaining two, \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\), are too large for a dense Smith form in the memory available, and are handled by ranks modulo primes.
+
+*Lemma (primes unramified in \(F\)).* If \(p\) is unramified in \(F\), divisor products generate the integral Hodge classes of every degree on every \(A^n\) after localizing at \(p\). Proof as in the surface report: after an unramified base change the idempotents of \(\mathcal O_F\otimes\mathbf Z_p\) split each \(H^1\) into three rank-two slots, the invariant lattice is the tensor product of the three quadratic invariant lattices, and the [[file:../C1311/report--integral-hodge-matchings.org::#cm][quadratic-slot lemma]] applies to each. Gap: the lemma is imported from C1311 and was not re-derived or machine-checked here; the exact Smith forms on the nine profiles and the ranks below at the unramified primes two and three are consistent with it.
+
+*Consequence.* The cokernel in any block is supported at the primes ramified in \(F\). It is *not* proved to be a \(\{2,3\}\)-group in general: at a ramified prime \(p\ge5\) there is only computation.
+
+*Method.* Because the Hodge lattice is saturated, the cokernel is trivial at \(p\) exactly when the rank modulo \(p\) of the product matrix equals the Hodge rank, and otherwise the difference is the \(p\)-rank of the cokernel. The [[file:modular-ranks.gp][modular-rank script]] generates the product matrix row by row from closed formulas for the two profile shapes and reduces chunks of rows against a running echelon basis, modulo two, three, every prime dividing the discriminant of \(F\), and one large prime for the rational rank. The same code reproduces the exact results for \((1,1,1,1)\) and \((2,1,1)\).
+
+| Field | Primes | \((2,1,1,1,1)\): Hodge rank, ranks | \((1,1,1,1,1,1)\): Hodge rank, ranks |
+|-------+--------+-----------------------------------+-------------------------------------|
+| \(\mathbf Q(\zeta_7)\) | 2, 3, 7, 1000003 | 846; all 846 | 1860; all 1860 |
+| \(\mathbf Q(\zeta_9)\) | 2, 3, 1000003 | 846; all 846 | 1860; all 1860 |
+| \(F(\sqrt{-3})\), disc 148 | 2, 3, 37, 1000003 | 846; all 846 | 1860; all 1860 |
+
+So both profiles are free of defects on the three fields, including at a ramified two and a totally ramified three. With the lemma, codimension three is now complete on every \(A^n\) for these fields: for \(\mathbf Q(\zeta_7)\) the cokernel is zero; for \(\mathbf Q(\zeta_9)\) it is \(\mathbf Z/3\) for each factor and \((\mathbf Z/3)^2\) for each pair of factors; for the third field it is the 2-group read off from the profile table.
+
+** The Jacobian of \(y^2=x^7-1\)
+:PROPERTIES:
+:CUSTOM_ID: zeta7
+:ID: org:01a239ae-70ca-71be-a246-7ebf03384a5d
+:ADDED: [2026-12-02 Wed 19:14]
+:END:
+
+Let \(J\) be the Jacobian of the smooth projective curve \(y^2=x^7-1\), of genus three. The automorphism \((x,y)\mapsto(\zeta_7x,y)\) acts on the differentials \(dx/y,\ x\,dx/y,\ x^2dx/y\) with eigenvalues \(\zeta_7,\zeta_7^2,\zeta_7^3\). Its integral action makes \(H_1(J,\mathbf Z)\) a module over \(\mathbf Z[\zeta_7]\), the full ring of integers of \(K=\mathbf Q(\zeta_7)\). The CM type is \(\{1,2,3\}\subset(\mathbf Z/7)^\times\). Its stabilizer under multiplication in \((\mathbf Z/7)^\times\) is trivial (multiplication by \(2\) gives \(\{2,4,6\}\) and by \(4\) gives \(\{4,1,5\}\)), so the type is primitive and \(J\) is simple. In the notation of the [[#hodge-group][Hodge group section]] the sign vector relative to the subgroup of order three is \((1,1,-1)\), and the Hodge group is the full norm-one torus. The real subfield has discriminant \(49\); only seven ramifies, with ramification index three, below the threshold.
+
+*Corollary (computer-assisted).* On every power \(J^n\), products of divisors generate the integral Hodge classes in codimensions two and three.
+
+Inputs: the Hodge group identification; exact unit Smith forms for all five profiles of codimension two and nine of codimension three; and for the two large profiles the full rank modulo seven together with the lemma at the other primes (the ranks modulo two, three and a large prime are also full).
+
+*Consequence for the integral Hodge conjecture.* \(J^n\) is the Jacobian of a disjoint union, a product of Jacobians with product principal polarization. For such varieties the integral Fourier correspondence is algebraic and exchanges algebraicity in codimension \(i\) and dimension \(i\): Beckmann and de Gaay Fortman, Theorem 1.1 with the product remark and Lemma 3.2(ii), as recorded in the [[file:../C1311/report--fourier-priority-audit.org::#operations][C1311 source audit]] (read depth there: partial; here only that audit section was read). Hence the integral Hodge conjecture holds on \(J^n\) in codimensions \(0,1,2,3\) and \(3n-3,3n-2,3n-1,3n\).
+
+| \(n\) | dimension | codimensions covered | codimensions open |
+|-------+-----------+----------------------+-------------------|
+| 1 | 3 | all | none |
+| 2 | 6 | all | none |
+| 3 | 9 | 0 to 3 and 6 to 9 | 4, 5 |
+| \(n\ge3\) | \(3n\) | 0 to 3 and \(3n-3\) to \(3n\) | 4 to \(3n-4\) |
+
+So the integral Hodge conjecture holds in every degree on \(J\) and on \(J\times J\). The same statements hold for any simple threefold with multiplication by \(\mathbf Z[\zeta_7]\) as far as divisor generation goes; the passage to dimensions two and three uses that \(J\) is a Jacobian.
 
 ** A fourfold with real multiplication: the missing classes are divided powers
 :PROPERTIES:
@@ -310,14 +357,16 @@ Replay from the Othello root with PARI/GP 2.17.3 (=nix shell nixpkgs#pari=). The
 set -euo pipefail
 base=notes/C1313/trace-ideal
 C1313_LIBRARY=1 gp -fq -s 4G notes/C1313/closeout.gp </dev/null | cmp - notes/C1313/closeout.json
+C1313_LIBRARY=1 gp -fq -s 1G notes/C1313/rm-fourfold.gp </dev/null | cmp - notes/C1313/rm-fourfold.json
+C1313_LIBRARY=1 gp -fq -s 3G notes/C1313/modular-ranks.gp </dev/null | cmp - notes/C1313/modular-ranks.json
 gp -fq -s 4G "$base.gp" </dev/null | cmp - "$base.json"
 C1313_FOUR_FACTOR=1 gp -fq -s 8G "$base.gp" </dev/null | cmp - "$base-four-factor.json"
 sha256sum -c "$base.sha256"
 #+end_src
 
-The closeout run takes about two minutes; it loads the generator as a library, and its certificate is covered by the same manifest. Its local contents use floating permanents of the complex roots at one hundred digits with a guard of \(10^{-30}\). Setting =C1313_ONLY= to a field label restricts a run to that field. The computation is exact integer arithmetic except for two floating steps: complex conjugation is recognized among the automorphisms numerically, and the quartic contents round floating permanents at sixty digits with a guard of \(10^{-20}\). The polynomials of the composite fields come from =polcompositum= and are recorded in the certificate.
+The fourfold run takes a few seconds and the modular-rank run stays within a 3 GB PARI stack; both certificates are in the manifest. The closeout run takes about two minutes; it loads the generator as a library, and its certificate is covered by the same manifest. Its local contents use floating permanents of the complex roots at one hundred digits with a guard of \(10^{-30}\). Setting =C1313_ONLY= to a field label restricts a run to that field. The computation is exact integer arithmetic except for two floating steps: complex conjugation is recognized among the automorphisms numerically, and the quartic contents round floating permanents at sixty digits with a guard of \(10^{-20}\). The polynomials of the composite fields come from =polcompositum= and are recorded in the certificate.
 
-What the certificates do not prove: anything about fields outside the table; the profiles \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\) in codimension three; and the identification of the Hodge group, the Pfaffian formula and the graph-class formula, which are the mathematical inputs. For \((2,1,1,1,1)\) a dense run was attempted and the host killed the process (exit status 137) after about three quarters of a minute with a 24 GB PARI stack; a sparse or modular rank computation would be needed. Native Ergodis was not on the path of this session and Sage was not used.
+What the certificates do not prove: anything about fields outside the table; the profiles \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\) in codimension three beyond the three fields and the primes of the [[#all-powers][modular-rank table]]; and the identification of the Hodge group, the Pfaffian formula and the graph-class formula, which are the mathematical inputs. For \((2,1,1,1,1)\) a dense run was attempted and the host killed the process (exit status 137) after about three quarters of a minute with a 24 GB PARI stack; the streamed modular ranks replace it. Native Ergodis was not on the path of this session and Sage was not used.
 
 ** Mystery ledger
 :PROPERTIES:
@@ -338,4 +387,6 @@ What the certificates do not prove: anything about fields outside the table; the
 | Is the degree-\(g\) rule \(e_{\mathfrak p}\ge p\) correct? | Proved for the point class. The exact product formula over \(e_{\mathfrak p}!\) is refuted for \(e\ge2p\); the exact valuation there is open. |
 | Is complex multiplication needed? | Not on \(A\): the single-variety statements hold for real multiplication with the generic Hodge group. On powers the Hermitian entries outside \(\mathcal O_F\) and the relative-trace dependence are specific to complex multiplication. Settled at the level of computation. |
 | Is any of this known? | The quadratic intersection form is classical; no predecessor was located for the permanent-form content at quick-check depth, with the coverage gaps listed. |
+| Are the five- and six-factor profiles of codimension three free of defects? | Yes on the three fields run, at two, three and the ramified primes, by streamed ranks; with the unramified-prime lemma codimension three is complete on all powers there. For \(\mathbf Q(\zeta_7)\) this gives the Jacobian corollary. Gate: the lemma is imported, not re-derived. |
+| What are the missing classes with real multiplication in dimension four? | Exactly the divided powers \(D^k/k!\) of divisors, on every quartic field computed. Their algebraicity off the Jacobian locus at the prime two is the open question of the [[#rm-fourfold][fourfold section]]. |
 | Which algebraic classes fill the 2-defect? | On a Jacobian the minimal curve class fills block \((4)\). For the other blocks, and for non-Jacobians, open; this is where a counterexample to the integral Hodge conjecture could still sit. |

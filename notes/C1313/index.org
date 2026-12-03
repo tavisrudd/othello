@@ -98,3 +98,8 @@ codimension-two cokernel, the real-multiplication restatement, the proved
 local threshold with the refuted exact product formula, the literature
 quick check and the conjecture in every dimension are in the report's
 closeout section, backed by =closeout.gp= and =closeout.json=.
+
+Upgrades: streamed modular ranks finish codimension three on all powers for
+three fields (=modular-ranks.gp=); the Jacobian of y^2 = x^7 - 1 corollary;
+and the real-multiplication fourfold test (=rm-fourfold.gp=), whose missing
+classes are divided powers of divisors.
