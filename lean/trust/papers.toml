@@ -339,3 +339,9 @@ id = "elliptic_integral_hodge"
 dir = "papers/elliptic-integral-hodge"
 main = "elliptic_integral_hodge.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "cm_divisor_threshold"
+dir = "papers/cm-divisor-threshold"
+main = "cm_divisor_threshold.tex"
+lane = "cubic-threefolds"

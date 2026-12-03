@@ -1,0 +1,13 @@
+{
+  "schema": "cm-divisor-threshold-evidence-v1",
+  "evidence": {
+    "sextic-power-replay": {
+      "role": "Finite cyclotomic-surface, sextic CM divisor-product and real-multiplication fourfold checks on the fields and profiles recorded in the certificates. The fast mode replays only the surface and fourfold checks; the full mode replays all certificates. The accompanying README states numerical and mathematical trust boundaries.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "./verification/check.sh --fast",
+        "./verification/check.sh --full"
+      ]
+    }
+  }
+}

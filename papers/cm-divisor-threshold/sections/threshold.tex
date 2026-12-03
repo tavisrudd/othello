@@ -1,0 +1,109 @@
+\section{The point class}\label{sec:threshold}
+On a principally polarized abelian surface with real quadratic multiplication,
+divisor intersections are values of a bilinear trace form. Its values can all
+be even, although a point on the surface has degree one. In higher dimension
+one must polarize a norm in as many variables as there are embeddings of the
+real field. The divisibility of the resulting multilinear form measures the
+failure of ordinary divisor products to generate the point class.
+
+Let \(F\) be totally real of degree \(g\), with ring of integers \(\cO_F\).
+Write \(T_F(a_1,\ldots,a_g)\) for the coefficient of \(t_1\cdots t_g\)
+in \(\Nm_{F/\Q}(\sum t_i a_i)\). Equivalently it is the permanent of the
+matrix of conjugates of the \(a_i\). Write \(c(F)>0\) for the gcd of all
+its integral values. The norm itself takes the value one. Passing from the
+norm to its polarization changes this gcd.
+
+\begin{theorem}[Ramification threshold]\label{prop:local-content}
+For each prime \(p\), with local ramification indices \(e_v\) and residue
+degrees \(f_v\) in \(F\),
+\[
+ \sum_{v\mid p,\,e_v\ge p} f_v
+ \ \leq v_p(c(F))\leq \sum_{v\mid p} f_v\,v_p(e_v!).
+\]
+In particular \(p\mid c(F)\) precisely when some \(e_v\ge p\). The bounds
+coincide whenever all \(e_v<2p\).
+\end{theorem}
+
+\begin{proposition}[Divisor intersections]\label{prop:permanent-point}
+Let \(A\) be a complex abelian \(g\)-fold. Assume either that \(A\) has
+real multiplication by \(\cO_F\) with Hodge group
+\(\operatorname{Res}_{F/\Q}\mathrm{SL}_2\) in its standard representation,
+or that it has multiplication by \(\cO_K\) for a CM quadratic extension
+\(K/F\) and Hodge group the full norm-one torus.
+Products of \(g\) integral divisor classes span exactly
+\(c(F)\Z[\pt]\). The assertion does not require a principal polarization.
+\end{proposition}
+
+For a principally polarized real multiplication surface, the intersection
+matrices of Bauer and Bornträger recover the bilinear trace form
+\cite{Bauer}. Grieve expresses divisor self-intersections through reduced
+norms \cite{Grieve}. Polarization gives the mixed intersection form.
+The arithmetic question here concerns the ideal of all its values on
+independent integral arguments. Bhargava's factorial ideals for
+integer-valued polynomials \cite{Bhargava} supply a related setting for
+fixed divisibility. Our threshold follows directly from the ramification
+of the real algebra.
+
+\begin{proof}
+Work on \(H_1(A,\Z_p)\). This is free of rank two over
+\(R=\cO_F\otimes\Z_p\), a product of discrete valuation rings. Indeed
+it is torsion free on each factor and the rational homology has dimension
+two over \(F\). Fix an \(R\)-basis and a generator \(\delta\) of the trace
+dual of \(R\). For each \(a\in F\otimes\Q_p\) put
+\(D_a(x,y)=\Tr_{F_p/\Q_p}(a\delta\det_R(x,y))\), where
+\(F_p=F\otimes\Q_p\). These forms are invariant, and span the rational
+invariant alternating forms. Over a splitting field, in the real
+multiplication case each standard two-dimensional summand supplies just
+its determinant. For the full CM torus the only opposite weight pairs
+likewise occur inside the same real summand. There are \(g\) independent
+forms in either case. The values of the determinant contain all of \(R\).
+Trace duality therefore makes \(D_a\) integral precisely for \(a\in R\),
+and \(D_1\) is unimodular. Integral Hodge classes here are divisors by
+Lefschetz's theorem on classes of type \((1,1)\). Intersecting a rational
+subspace with its integral cohomology lattice commutes with flat base
+change to \(\Z_p\).
+
+Over a splitting field, \(D_a\) multiplies the alternating form on the
+\(i\)-th plane by \(a^{(i)}\). Taking Pfaffians gives
+\(D_a^g/g!=\Nm(a)D_1^g/g!\), and \(D_1^g/g!\) is a unit times the
+point class by unimodularity. Taking the coefficient of \(t_1\cdots t_g\)
+proves the asserted local equality of ideals. The integral equality
+follows at all primes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prop:local-content}]
+The values on tuples of basis vectors generate the content ideal.
+Its formation therefore commutes with any flat extension of scalars.
+Make a finite unramified extension \(W/\Z_p\) splitting the residue
+fields. A place with invariants \((e,f)\) gives \(f\) totally ramified
+degree-\(e\) rings. Contents multiply on products of rings: a tuple of
+basis vectors supported in individual factors contributes zero unless
+each factor receives its degree in arguments, and otherwise contributes
+exactly the product of its local polarizations.
+
+For one totally ramified factor \(S/W\), choose a uniformizer \(\pi\).
+Modulo \(p\), multiplication by \(a\) on \(S/pS=k[\pi]/(\pi^e)\) is
+triangular with residue \(\tau(a)\) on the diagonal. This holds for a
+generic element with polynomial coefficients. Reducing its determinant
+therefore gives the polynomial identity \(\Nm(a)=\tau(a)^e\) over \(k\).
+The mixed coefficient is \(e!\prod_i\tau(a_i)\) in \(k\), while the value
+on \(e\) copies of one is \(e!\) in \(W\). A generator of the content ideal thus divides
+\(e!\) in \(W\) and has positive
+valuation exactly when \(e\ge p\). For \(p\le e<2p\) this valuation is
+one. Summing valuations over the factors gives both bounds.
+\end{proof}
+
+\begin{example}[Strict upper bound]\label{rem:content-not-factorial}
+Take \(p=2\) and \(\pi^5=-2\) in a totally ramified local field.
+In the power basis the input exponents \((2,1,1,1,0)\) give a value of
+absolute value \(60\). Indeed summing the ratios \(\pi_i/\pi_j\) of
+distinct conjugates gives \(-5\), and the repeated exponent contributes
+\(3!\) times the product of the five conjugates. The valuation is two,
+whereas \(v_2(5!)=3\). It is also the exact content valuation.
+For any tuple of basis powers the permanent vanishes unless the total
+exponent is a multiple of five, by simultaneous rotation of the conjugates.
+Total exponent at least ten then contributes a factor of four, since the
+remaining sum is an algebraic integer in fifth roots of unity. Total
+exponent five forces a repeated exponent, contributing another factor of
+two besides \(\pi^5\). The all-constant tuple gives \(5!\).
+\end{example}

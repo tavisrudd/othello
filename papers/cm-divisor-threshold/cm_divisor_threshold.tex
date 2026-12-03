@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\evidence}[1]{}
+\title{Ramification and Integral Products of Divisors\\ on Abelian Varieties}
+\author{Tavis Rudd\thanks{\texttt{tavisrudd@damnsimple.com}}}
+\date{December 2026}
+\hypersetup{pdftitle={Ramification and Integral Products of Divisors on Abelian Varieties},pdfauthor={Tavis Rudd}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which multiples of the point class are integral combinations of divisor products on a complex
+abelian variety with real or complex multiplication? Under the full
+Hodge-group and maximal-order hypotheses, the index is the content of the
+polarized norm of the totally real field. A prime \(p\) divides this index
+exactly when some ramification index above \(p\) is at least \(p\).
+We give local valuation bounds that agree when every ramification index
+above \(p\) is less than \(2p\). On a simple sextic CM threefold the
+codimension-two divisor index is two precisely when two ramifies in the
+real cubic field, and is one otherwise. Exact lattice computations show
+that divisor products generate in codimensions two and three on every power
+of the Jacobian of \(y^2=x^7-1\). Integral Fourier duality then gives the
+integral Hodge conjecture in every degree on its square.
+\end{abstract}
+
+\input{sections/threshold}
+\input{sections/low-degree}
+\input{sections/applications}
+
+\begin{conjecture}\label{conj:cm-threshold}
+For a simple complex CM abelian variety of nondegenerate type with full
+ring of integers, a prime divides a divisor-product index in some degree
+on some power exactly when a ramification index of the real field above
+that prime is at least the prime.
+\end{conjecture}
+Theorem~\ref{prop:local-content} supplies one implication already on one
+factor. Lemma~\ref{lem:unramified-real} excludes primes unramified in the
+real field in every degree. The remaining implication concerns ramified
+primes below the threshold in ramification index.
+
+\section*{AI assistance}
+OpenAI Codex and Anthropic Claude assisted with proof exploration, computational
+checks, literature research and drafting. The accompanying programs identify the
+finite calculations used in the proofs.
+\bibliographystyle{alpha}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "title": "Ramification and Integral Products of Divisors on Abelian Varieties",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "For maximal-order real or complex multiplication with the indicated full Hodge group, the index of divisor products in the point lattice is the content of the polarized norm of the real field. A prime occurs exactly when a ramification index is at least that prime. The note also determines low-degree divisor lattices on CM examples, including powers of the Jacobian of y² = x⁷ − 1.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "abelian varieties",
+    "real multiplication",
+    "complex multiplication",
+    "ramification",
+    "integral Hodge classes"
+  ]
+}

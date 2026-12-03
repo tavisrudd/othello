@@ -1,0 +1,163 @@
+\section{Low-dimensional CM varieties}\label{sec:cm-abelian}
+Throughout this section \(A\) is simple, with multiplication by the maximal
+order of a CM field \(K\) of degree \(2\dim A\) and real subfield \(F\).
+In dimensions two and three the Hodge group is the full norm-one torus
+(the prime-dimensional CM theorem of Ribet \cite{Ribet}). Over a splitting
+field the weights on first cohomology are the pairs
+\(\pm\varepsilon_i\), where the \(\varepsilon_i\) are independent.
+The lattice in any fixed rational invariant space is its intersection with
+integral cohomology. It is saturated, and these intersections, as well as
+images of products, commute with flat extension of the local base.
+
+\begin{theorem}[A single threefold]\label{thm:sextic-cm}
+In dimension three the top intersection index is \(2^{a}3^{b}\), where
+\(a=1\) if two ramifies in \(F\) and \(a=0\) otherwise, and \(b=1\) if
+three is totally ramified in \(F\) and \(b=0\) otherwise. In codimension
+two the divisor-product index is \(2^a\). Divided squares and cubes of
+integral divisors, together with ordinary products, span the integral
+Hodge classes on \(A\). For a Jacobian the minimal curve and a point fill
+the two possible degrees of defect.
+\end{theorem}
+\begin{proof}
+The top index follows from Theorem~\ref{prop:local-content}.
+Work locally in the basis of Proposition~\ref{prop:permanent-point}.
+Contraction with a generator of top cohomology identifies degree four
+with homological bivectors. The isomorphism of homology with its dual
+given by the unimodular \(D_1\) identifies their invariant lattice with
+that of invariant two-forms, hence with \(R\). Choose the volume
+\(D_1^3/6\). Over the three embedding planes a divisor has coordinates
+\((a_1,a_2,a_3)\), and \(D_a^2/2\) has complementary coordinates
+\((a_2a_3,a_1a_3,a_1a_2)\). This is the adjugate
+\(a^\#=a^2-\Tr(a)a+s_2(a)\), where \(s_2\) is the second elementary
+symmetric function. Thus \(D_aD_b\) corresponds to
+\[
+ m(a,b)=2ab-\Tr(a)b-\Tr(b)a+\Tr(a)\Tr(b)-\Tr(ab).
+\]
+This coordinate computation uses the full integral lattice identification
+above, even when the trace pairing on \(R\) has nonunit discriminant.
+
+After unramified base change a split real algebra gives all three
+coordinate vectors by multiplying distinct idempotent divisors. For a
+linear and a ramified quadratic factor \(R=O\times S\), polarizing the
+complementary coordinates gives exactly \(\Tr_{S/O}(S)\times S\).
+The trace ideal is the unit ideal at odd primes and \(2O\) at two,
+since the two residue conjugates agree and \(\Tr(1)=2\).
+
+For a totally ramified cubic, \(m(1,1)=2\) and
+\(m(1,b)=\Tr(b)-b\). At every prime their span contains \(2R\), and
+at odd primes it is all of \(R\). At two put \(k=O/2\) and let \(\tau\)
+be the residue map from \(R/2R\) onto \(k\). The trace reduces to
+\(3\tau=\tau\). Hence \(m(a,b)\) reduces to \(\tau(a)b+\tau(b)a\).
+These elements span precisely \(\ker\tau\), as one sees by taking
+\(a=1\). Before base change the ramified cubic place has residue
+degree one. This proves the index.
+
+At each bad place \(1^\#=1\) fills the missing coordinate and
+\(D_1^3/6\) is a local generator of the top lattice. Divided powers
+of two-forms are integral by the minor Pfaffian formulas. Integral
+divisors are dense in their local completions, so these statements
+about spans descend to the global lattice. For a Jacobian one can use
+the principal theta class in place of the auxiliary unimodular form:
+its parameter is a unit at every local factor and its adjugate has a
+unit in the missing residue coordinate. The Abel curve has class
+\(\theta^2/2\), and a point generates top cohomology.
+\end{proof}
+
+\begin{lemma}[Unramified real field]\label{lem:unramified-real}
+For a full norm-one CM torus in any dimension with maximal order,
+if \(p\) is unramified in \(F\), divisors generate the integral Hodge
+classes of every degree on every power locally at \(p\).
+\end{lemma}
+\begin{proof}
+Split \(F\) by unramified extension. Its integral idempotents split each
+copy into independent rank-two quadratic norm-one representations. Degree
+two on a single such slot is its determinant line. It suffices, by exterior
+decomposition, to handle the singleton slots for each quadratic algebra.
+For \(2h\) such slots, each a copy of the maximal quadratic order with
+basis \(x=1,y=t\), let \(t^2-st+q=0\). On a pair the tensors
+\(xy-yx\) and \(yy-sxy+qxx\) (juxtaposition denotes tensor product)
+lie in the kernel of multiplication of the two copies. Over the fraction
+field that kernel pairs conjugate embeddings, so both are invariant.
+In reverse lexicographic order from the last slot with \(y>x\) their
+leading words are \(xy\) and \(yy\).
+
+Use every word for which each suffix has at least as many \(y\)'s as
+\(x\)'s. Match each \(x\) to a later \(y\) and pair the remaining \(y\)'s.
+The corresponding product has that word as leading word with unit
+coefficient. The reflection principle counts \(\binom{2h}{h}\) such
+words, the entire invariant rank by the two opposite weights. The unit
+triangular minor gives integral generation, also for ramified quadratic
+algebras and in residue characteristic two. An odd number of singleton
+slots has no invariants. Intersections on tensor products for the
+independent tori factor integrally because each saturated invariant
+lattice is a direct summand of its ambient free module. Faithful flatness
+descends the conclusion.
+\end{proof}
+
+\begin{theorem}[Quartic CM surfaces]\label{thm:quartic-cm}\evidence{sextic-power-replay}
+On powers of a simple quartic CM surface, divisors generate the integral
+Hodge classes in codimensions two and three after inverting two, and
+integrally if the real quadratic discriminant is odd. For even real
+discriminant products on the surface itself give exactly twice the
+point lattice in top degree.
+\end{theorem}
+
+\begin{proof}
+The last assertion follows from Theorem~\ref{prop:local-content}.
+It remains to handle odd primes ramified in \(F\). First consider
+\(2r\) singleton tensor slots, \(r=1,2,3\). Their invariant rank is
+\(\binom{2r}{r}^2\): changing coordinates from \((a,b)\) to
+\((a+b,a-b)\) turns the four weights into all four sign pairs.
+
+If the relative quadratic algebra is split or unramified, make a finite
+unramified base change so that there are two conjugate components. The real
+ramified quadratic order in each reduces to \(k[u]/u^2\).
+Only opposite components can pair. For one such pair the invariants are
+the kernel of \(u_1-u_2\) rationally. Its residue kernel has dimension two,
+with basis \(xy+yx,yy\) in the letters \(x=1,y=u\). The saturated
+integral kernel reduces injectively with the same dimension.
+For a balanced assignment of component signs arrange them alternately.
+Deleting adjacent \(xy\)'s in any of the suffix words in the previous
+proof preserves the alternating signs. The remaining \(y\)'s can be
+paired adjacently. Thus all edges join opposite components and give
+distinct unit leading words, numbering \(\binom{2r}{r}\), the invariant
+rank for that fixed assignment by Vandermonde's identity. Unbalanced
+assignments have rank zero.
+
+Otherwise the quartic algebra is totally ramified. Choose a relative
+uniformizer \(u\) with \(\bar u=-u\), possible in odd residue
+characteristic by the square-root description of a ramified quadratic
+extension. It generates the quartic local order and gives residue algebra
+\(k[u]/u^4\) over the base residue field. The rational pair kernel of
+\(u_1+u_2\) has dimension four, and so does its residue kernel, by the
+quotient by \(u_1+u_2\). A residue basis lifting to integral pairs is
+\[
+ T_j=\sum_{a+b=3+j,\ 0\le a,b<4}(-1)^a u^a\otimes u^b,\quad 0\le j\le3.
+\]
+Make one column for each perfect matching labelled on its edges by
+\(j=0,1,2,3\), expanding the product of these tensors on the word basis.
+Separate the integer matrices by total exponent. The supplementary
+Smith computation gives only unit nonzero entries, with successive counts
+\(3,6,8,9,6,3,1\) for four slots and \(14,40,66,85,81,59,34,15,5,1\)
+for six. Their sums are the full ranks 36 and 400. Thus reduction at
+every odd prime under consideration has the required rank.
+
+Finally, locally a unimodular invariant symplectic form identifies degree
+one on a surface factor with degree three by cup product, and its square
+divided by two generates degree four. For degree-two slots the alternating
+section of exterior projection divides by two, a unit here. Lift the
+resulting Künneth block to the singleton tensor calculation and project
+the pair products back by diagonal pullbacks. Lemma~\ref{lem:unramified-real}
+covers all remaining asserted places.
+\end{proof}
+
+\begin{example}\label{ex:zeta5}
+For the Jacobian of \(y^2=x^5-1\) the order-five automorphism has
+eigencharacters \(1,2\) on holomorphic differentials, with exponents
+taken modulo five. Their conjugates complete the four primitive fifth
+roots, giving the full cyclotomic order. Multiplication by two takes the
+two CM signs to signs independent of the original pair, so the Hodge
+torus has dimension two. Its rational centralizer is the field
+\(\Q(\zeta_5)\), proving simplicity. The real discriminant is five.
+The theorem applies integrally to every power.
+\end{example}
