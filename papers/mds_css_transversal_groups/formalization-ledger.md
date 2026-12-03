@@ -16,6 +16,16 @@ registration is in `lean/trust/papers.toml` and
 `AMELU` namespace as a whole nor the mixed aggregate gate is this paper's
 formal closure.
 
+The gate includes six unconditional `SystematicFrobeniusOrbit` fragments for
+`thm:association-css`: `systematicCrossRatios_map`,
+`systematicCrossRatios_eq_iff`, `systematicCrossRatios_map_eq_iff`,
+`principalMinor_eq_map_of_entrywise_diagonal_similarity`,
+`principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity`, and
+`principalMinor_offDiagonal_neg_transpose`. They prove normalization and
+covariance, not the complementary-Pluecker bridge, Loewy's converse, or
+the product-unitary equivalence. Their audited axioms are `propext`,
+`Classical.choice`, and `Quot.sound`.
+
 ## Status by manuscript result
 
 | Manuscript result | Formal status | Boundary |

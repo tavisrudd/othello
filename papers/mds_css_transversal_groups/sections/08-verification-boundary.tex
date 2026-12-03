@@ -38,12 +38,17 @@ certificate.  For each finite claim, it either checks a compact witness
 directly or reruns the stated exhaustive or symbolic computation and compares
 the canonical output.  The supplement identifies which route is used and
 records each finite domain, stopping condition, independent replay, and
-negative scope statement.  Repository documentation gives the exact replay
-command.
+negative scope statement.  The released supplement and its replay entry point are available with version
+0.6.0 at \url{https://doi.org/10.5281/zenodo.24599842}; from its source root,
+run \texttt{python3 supplement/verify.py --replay}.  The present revision adds
+no computational claim to that supplement.
 
 The association classification in Theorem~\ref{thm:association-css} is
-proved in the text and uses Loewy and imported rigidity; it is not covered
-by the formal statements listed below.  The Lean development formalizes the MDS--CSS dictionary, conductor dimension,
+proved in the text using Loewy and imported rigidity.  A Lean fragment checks
+systematic cross-ratio normalization under row and column scaling and field
+automorphisms, and covariance of principal minors under diagonal similarity,
+transpose, and the off-diagonal dual operation.  It does not formalize the
+Pluecker-minor bridge, Loewy's converse, or the quantum equivalence.  The Lean development formalizes the MDS--CSS dictionary, conductor dimension,
 pencil quotient, extension-field formulas, syndrome geometry, contraction and
 transport algebra, and abstract consequences of a supplied
 coordinate-permutation complement.  The finite classifications and explicit
@@ -53,8 +58,8 @@ marginal-moment results inherit one of those assumptions.  Repository
 documentation records the exact formal entry points, toolchain, and dependency
 audit.
 
-The local-unitary classification by \(z\) is restricted to odd prime fields.
-Over extension fields, Frobenius is an additional local Clifford;
+Over odd prime powers, the unlabelled pencil classification uses the
+Frobenius orbit of \(z\), as in Corollary~\ref{cor:pencil-frobenius-orbits}.
 Theorem~\ref{thm:association-css} gives the fixed-party state orbit test.  The exact group
 theorem fixes the physical coordinates and assumes a product implementation.
 It does not classify arbitrary coordinate-permutation enlargements,

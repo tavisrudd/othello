@@ -17,6 +17,22 @@ Every coordinate is multiplied by the same nonzero scalar under row operations
 and column rescalings.  The tensor is unchanged projectively by association.
 Frobenius acts coordinatewise on it.
 
+The same coordinates arise in the Hodge-theoretic determinant of
+\emph{The Integral Hodge Conjecture in Codimension at Most Four for Products
+of Elliptic Curves} \cite{RuddEllipticHodge2026}.  Put \(v_i\) equal to
+column \(i\) of \(G\), write \(w_i=(x_i,y_i)\), and order the tensor
+coordinates by the two \(w\)-components.  Laplace expansion gives
+\[
+ \begin{aligned}
+ &\det(v_1\otimes w_1,\ldots,v_{2m}\otimes w_{2m})\\
+ &\quad=\sum_{|S|=m}\epsilon(S)\Delta_S(G)\Delta_{S^c}(G)
+   \prod_{i\in S}x_i\prod_{j\notin S}y_j.
+ \end{aligned}
+\]
+Thus the projective coefficient vector of that determinant is precisely
+\(\alpha(C)\); the formula is algebraic and holds over every field.  This
+connection motivates the tensor independently of its quantum interpretation.
+
 \begin{theorem}[Association classifies marked CSS states]
 \label{thm:association-css}
 Let \(m\geq2\), \(q=p^e\), and let \(C,D\leq\F_q^{2m}\) be linear
@@ -35,9 +51,15 @@ test.  The statement concerns equal-phase linear CSS states; it neither
 allows party permutations nor classifies arbitrary phase-decorated supports.
 \end{theorem}
 
-The reconstruction rests on the no-cut principal-minor theorem of Loewy
-\cite{Loewy1986}; see also the general cut-transpose characterization of
-Chatterjee, Ghosh, Gurjar and Raj \cite[Theorem~1.1]{ChatterjeeGhoshGurjarRaj2024}.
+We use Loewy's no-cut principal-minor theorem
+\cite[Theorem~1]{Loewy1986}: over any field, if an irreducible
+\(n\)-by-\(n\) matrix with \(n\geq4\) has, for every partition with both
+parts of size at least two, a crossing block of rank at least two, then
+any matrix with the same principal minors is diagonally similar to it or
+to its transpose.  The original article's abstract states this arbitrary-field
+form.  Chatterjee, Ghosh, Gurjar and Raj also state the no-cut consequence
+and prove their general irreducible cut-transpose theorem over any field
+\cite[Section~1 and Theorem~1.1]{ChatterjeeGhoshGurjarRaj2024}.
 
 \begin{proof}
 Fix the first \(m\) coordinates as \(B\), and write \(G=[I\mid A]\).
@@ -98,7 +120,8 @@ The Cauchy determinant formula makes every square minor nonzero.  Here
 \(\det A=2\), \((A^{-1})_{11}=5\), and the normalized tensor coordinate
 for \(S=\{2,3,4\}\) is \(-A_{11}(A^{-1})_{11}=4\).  Swapping \(C\)
 for its dual leaves the entire tensor unchanged and is implemented by six
-local Fourier transforms.  The theorem says that this tensor distinguishes
+local Fourier transforms.  The tensor retains all twenty increasing triples,
+including both orientations of each complementary pair.  The theorem says that this tensor distinguishes
 this state from every other marked equal-phase linear MDS--CSS state over
 \(\F_7\) except its diagonally equivalent code and dual.
 \end{remark}
