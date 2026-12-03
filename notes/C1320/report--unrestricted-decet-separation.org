@@ -1,0 +1,128 @@
+#+title: An exact twelve-variable separation test for unrestricted ten-slot blocks
+#+date: 2026-12-03
+
+* Fixed input
+:PROPERTIES:
+:ID: org:01a23d91-1371-727c-b796-d2f0a12f2882
+:ADDED: [2026-12-03 Thu 13:20]
+:END:
+
+Fix any ten rational test lattices locally at \(p\). The rational
+invariant space has dimension 42. For a residual linear functional
+on the integral lattice, detection by a primitive rational association
+is equivalent to a finite disjunction of valuation conditions on
+polynomials in twelve scalar variables over \(\mathbf Q_p\). The
+degrees in this version are at most fifteen. There is also a
+sixteen-variable version of degree at most four. Both are exact at
+two and three and include arbitrarily high contents of the original
+determinant. This gives a decision problem for a proposed obstruction
+on the unrestricted ten-slot block, without imposing a height bound
+on the planes.
+
+Choose a rational basis of bracket invariants and evaluate on the 1024
+integral test words. For the resulting matrix \(B\) choose a set \(I\)
+of 42 rows with a nonzero determinant of smallest valuation. By
+Cramer's rule every row is an integral linear combination of the chosen
+rows. Thus the 42 evaluations identify the saturated Hodge lattice
+with \(O^{42}\). For known inputs this choice is ordinary lattice
+linear algebra. Lift a nonzero residual functional to an integral row
+\(\phi\) in these coordinates, for example with integer residue
+representatives. One needs only functionals vanishing on the proper
+products already constructed.
+
+On the open coordinate chart for the multiplicity plane, the first
+five rows are the identity and the other five form a square matrix
+with first row and first column all ones. Indeed we may change basis
+in multiplicity space and scale the individual rows, changing only
+the overall rational line. These normalizations require certain
+nonzero minors and entries, defining a nonempty Zariski open chart.
+Detection, when it happens, is open in the \(p\)-adic topology:
+the content and the tested linear combination of a nonzero word
+vector retain their valuations in a neighborhood. This neighborhood
+meets the dense chart; rational parameters approximate any detecting
+local parameters there. Thus configurations on the chart boundaries
+require no additional cases.
+
+Let \(D\in K^{42}\) be the raw determinant word vector on \(I\), with
+\(K=\mathbf Q_p\). Its entries are polynomials of total degree at most
+four in the remaining \(4\times4\) parameters: only four rows of the
+ten-row determinant are variable, each linearly. The exact test is
+\[
+          \phi D\ne0,\qquad D_i/(\phi D)\in O\quad(i\in I).
+\]
+Indeed integrality of \(\phi\) gives the opposite valuation inequality,
+so this says precisely that \(\phi D\) attains the content valuation
+of \(D\). The corresponding primitive line is realized on the original
+product by [[file:../C1311/report--grassmannian-normalization.org::#balancing][balancing]]. No residue-field evaluation of the raw determinant
+alone gives this test when all its coordinates vanish modulo \(p\).
+
+* Eliminate one whole multiplicity row
+:PROPERTIES:
+:ID: org:01a23d91-1371-727c-b796-d2ef26002160
+:ADDED: [2026-12-03 Thu 13:20]
+:END:
+
+Retain twelve parameters \(u\) in the first three variable rows and
+temporarily homogenize the last row as \(z\in K^5\). Then
+\(D=T(u)z\) with \(T\) of size \(42\) by 5 and entries of degree at
+most three in \(u\). Testing all \(z\) is equivalent to testing whether
+\(\phi\) is primitive on
+\[
+              \operatorname{im}_K(T(u))\cap O^{42}.
+\]
+The allowed chart \(z_1=1\) gives the same existence statement by
+density and scalar rescaling. Choose independent columns spanning
+the image and denote this \(42\)-by-\(r\) matrix by \(A\).
+For \(r>0\) define \(\delta\) as the minimum valuation of its nonzero
+\(r\)-row minors. Detection on the slice is equivalent to
+\[
+ \min_{|J|=r-1}
+   v_p\!\left(\det\begin{pmatrix}A_J\\\phi A\end{pmatrix}\right)
+                       =\delta ,
+\]
+with zero determinants of infinite valuation. A minimum minor \(A_U\)
+puts the image in integral graph coordinates \(A A_U^{-1}\) with
+identity rows on \(U\). Its columns are a saturated basis. A row
+\(\phi A A_U^{-1}\) has a unit entry exactly when a row-replacement
+minor at \(U\) attains \(\delta\); all the displayed minors have
+valuation at least \(\delta\) by multilinearity. This proves both
+directions. Column choices and ranks can be disjoined finitely. The
+minors have degree at most \(3r\le15\). This eliminates the last row
+even if a detecting point has positive raw content.
+
+* Uniform formulation
+:PROPERTIES:
+:ID: org:01a23d91-1371-727c-b796-d2eea30a3fe8
+:ADDED: [2026-12-03 Thu 13:20]
+:END:
+
+For fixed \(p\) the unrestricted separation assertion, quantifying over
+all ten invertible slot frames, is a first-order statement over the
+valued field. One can quantify over the frames, the unit functional,
+and the parameters in the preceding tests; maximal frame minors and
+all finite index choices are expressible by finite disjunctions and
+valuation comparisons. Within codimension five, products of association
+classes on disjoint supports are themselves association lines by taking
+a direct sum of multiplicity spaces. The lower-degree generation
+results therefore let one test all unit functionals instead of first
+testing vanishing on proper products. Failure would certify failure
+of the association construction. Other algebraic cycle constructions
+would still be possible.
+
+The classical decidability of each \(\mathbf Q_p\) gives an
+in-principle decision method for this fixed-prime sentence, or for a
+fixed input with rational coefficients. Moreover the parameter-free
+sentence for all frames has the same truth value over \(\mathbf Q_p\)
+and \(\mathbf F_p((t))\) for all sufficiently large primes by
+Ax–Kochen–Eršov transfer. The equal-characteristic statement is the
+determinantal assertion, with the same word matrices; no elliptic
+Hodge theory is being assumed in positive characteristic. The
+ultraproduct argument in §§2.5–2.6 of the cited account covers
+valued-field language. [[https://doi.org/10.2307/1970476][Ax and Kochen, Diophantine problems over local fields III]]
+[[https://webusers.imj-prg.fr/~francois.loeser/miami_16_07_2004.pdf][Cluckers and Loeser, §§2.5–2.6]]
+
+The sixteen- and twelve-variable reductions are algebraic deductions
+for this problem. The general decision and transfer theorems provide
+no computed answer for these sentences here. A useful first application
+is to fix an uncovered dyadic block and a residual functional and
+certify a detecting slice or prove that all slices miss it.
