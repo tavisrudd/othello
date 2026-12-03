@@ -113,3 +113,14 @@ multidegree, a lattice version (Theorem B), a potentials-free local lemma
 (Lemma C), and an l-adic version (Corollary D). Not yet independently
 reviewed; not in v0.4.0. Queued for the next Paper A release after an
 independent review and a check whether the statement is classical.
+
+Hold decision (author, 2026-12-03): the general balancing lemma is held
+back from releases until a later Paper A version that extends the scope to
+abelian varieties isogenous to products of elliptic curves (glued
+fourfolds, the irreducibly glued all-powers result, any codimension-five
+progress), with the lemma as the enabling tool. Working title for that
+version: "The Integral Hodge Conjecture for Completely Decomposable Abelian
+Varieties". CM targets not isogenous to elliptic products (J^3 and beyond)
+stay in the CM threshold paper and cite the lemma from Paper A. The Astra
+review of the lemma proceeds now; nothing about it appears in Paper A
+until that version.
