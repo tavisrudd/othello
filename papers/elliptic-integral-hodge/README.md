@@ -31,7 +31,11 @@ Let `A = E_1 × ⋯ × E_n` be a product of complex elliptic curves.
    When the four curves are mutually isogenous without complex multiplication,
    the quotient of the integral Hodge classes by products of divisors has
    exponent `D^m`, where `D` is the quartet's divisor index, and divisors with
-   placements of a single abelian surface generate everything.
+   placements of a single abelian surface generate everything. The index `D`
+   is computed from the degrees of the isogenies between the four curves.
+
+In all these cases the integral Hodge classes are integral combinations of
+classes of abelian subvarieties.
 
 The case of eight or more factors in one isogeny class without complex
 multiplication remains open; the paper states it as a precise problem.
@@ -76,8 +80,10 @@ gp -fq -s 256M octet-depth.gp </dev/null | cmp - octet-depth.json
 
 The [verification guide](verification/README.md) gives the independent rank
 replay and the further checks of four-slot transfer, six-slot generation,
-covolume normalization, the four-curve elementary divisors and a
-clustered six-curve family at two.
+covolume normalization, the four-curve elementary divisors, a
+clustered six-curve family at two, the four-lattice index, the exact order
+of the fixed-prime cyclic quotients and the matching expansion of the
+determinant form.
 
 To build the manuscript, run `make` from this directory; `make check` also
 fails on LaTeX warnings.
