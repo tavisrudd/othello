@@ -70,7 +70,8 @@ it vanishes because it vanishes after tensoring with \(\Q_7\) and
 
 (2) For a de Rham representation \(U\) of \(G_{\Q_7}\),
 \(\dim H^1_f(\Q_7,U)=\dim D_{\mathrm{dR}}(U)/\mathrm{Fil}^0+\dim
-H^0(\Q_7,U)\) \cite{BlochKato}.  The quotient
+H^0(\Q_7,U)\) \cite{BlochKato}, in the form stated in
+\cite[Proposition~5.2]{Dainobu}.  The quotient
 \(D_{\mathrm{dR}}/\mathrm{Fil}^0\) of \(\Q_7(j)\) twisted by an
 unramified character is nonzero exactly for \(j\ge1\).  The graded
 characters of \(V\) with \(i-2\ge1\) are those of \(V^+\), so
@@ -122,11 +123,23 @@ invariant coset has a representative \(v\in V^{I}\), and the cocycle
 
 \begin{proof}
 By Proposition~\ref{prop:local-conditions}(1) the conditions at
-\(p\ne7\) are empty, and \(H^1(\mathbf R,V)=0\).  At \(7\) the variety
-\(E^5\) has a smooth projective model over \(\Z_7\), to which the
-cycles extend by closure, and the \'etale Abel--Jacobi class of a
-homologically trivial cycle on the generic fibre of such a model lies
-in \(H^1_f\) \cite[Theorem~3.2]{Niziol}.
+\(p\ne7\) are empty, and \(H^1(\mathbf R,V)=0\).  At \(7\) we use
+\cite[Theorem~3.2]{Niziol}, whose hypotheses are: \(\mathcal X\) is a
+smooth projective scheme over a complete discrete valuation ring \(\mathcal
+V\) whose fraction field \(L\) has characteristic zero and whose residue
+field is perfect of characteristic \(p\).  Its conclusion is that the
+cycle class map on cycles of codimension \(i\) on \(\mathcal X_L\) that
+are homologically trivial, with rational coefficients, takes values in
+\(H^1_f(G_L,H^{2i-1}(\mathcal X_{\overline L},\Q_p(i)))\).  We apply it
+with \(\mathcal V=\Z_7\), \(\mathcal X\) the fifth power of the abelian
+scheme over \(\Z_7\) with generic fibre \(E\), which exists because
+\(E\) has good reduction at \(7\), and \(i=3\).  The restriction of
+\(\cl(A)\) to \(G_{\Q_7}\) is the class of \(A\) over \(\Q_7\), and
+\(A\) is homologically trivial, so this restriction lies in \(H^1_f\)
+of \(H^5(\overline{E}{}^5,\Q_7(3))\).  The correspondence \(\Pi\) is
+defined over \(\Z_7\) and \(\Pi A=A\); since \(H^1_f\) is functorial for
+maps of crystalline representations, the class lies in
+\(H^1_f(\Q_7,\Pi H^5)=H^1_f(\Q_7,V)\).  The same holds for \(B\).
 \end{proof}
 
 \begin{lemma}[Freeness and reduction]\label{lem:torsion-free}
@@ -193,7 +206,16 @@ For a \(\Z_7[\Delta]\)-module \(X\) and a character \(\vartheta\) of
 \(\Delta\) with values in \(\F_7^\times\subset\Z_7^\times\), we write
 \(X^{(\vartheta)}\) for the submodule on which \(\Delta\) acts by
 \(\vartheta\).  Since \(6\) is a unit, \(X\) is the direct sum of these
-submodules, and passing to them is exact.
+submodules, the projection to \(X^{(\vartheta)}\) is
+\begin{equation}\label{eq:e-theta}
+ e_\vartheta=\frac16\sum_{j=0}^{5}\vartheta(\sigma)^{-j}\sigma^j ,
+\end{equation}
+and passing to the submodules is exact.  We fix the generator \(\sigma\)
+of \(\Delta\) with \(\theta(\sigma)=5\); it is described on the models of
+\(M_2\) and \(M_3\) in Section~\ref{subsec:kummer}.  An element of
+\(X\) need not lie in \(X^{(\theta)}\); when we speak of the class of
+such an element in a \(\theta\)-part we always mean its image under
+\(e_\theta\).
 
 Let \(\mathcal I\) be the space of functions
 \(f\colon E[7]\smallsetminus\{0\}\to\kk\) with \(f(tv)=t^5f(v)\) for
@@ -268,7 +290,12 @@ generator of the kernel of the isogeny dual to \(E\to E/\ell\), one has
 \(M_2=K(\sqrt d)\), \(M_3=K(x(Q))\) and \(M=M_2M_3\).  The field \(M\)
 has degree \(48\), signature \((6,21)\) and discriminant of absolute
 value \(2^{64}\,7^{49}\,11^{36}\).  These facts are verified by the
-certificate \texttt{selmer\_descent\_fields}.  The signature also
+certificate \texttt{selmer\_descent\_fields}.  The generator \(\sigma\)
+of \(\Delta\) fixed in Section~\ref{subsec:residual} acts by
+\(\sqrt d\mapsto-\sqrt d\) and \(x(Q)\mapsto x(2Q)\); it multiplies a
+generator of \(\ell\) by a nonsquare and the complementary generator by
+\(\pm2\) with the Weil pairing fixed, so that
+\(\theta(\sigma)=\eta(\sigma)^{-3}\eta'(\sigma)^{-2}=-4^{-1}=5\).  The signature also
 follows from the action of complex conjugation, which has eigenvalues
 \(1\) and \(-1\) on \(E[7]\): it fixes two lines, giving the two real
 places of \(K\), and \(\theta\) takes the values \(1\) and \(-1\) on it
@@ -279,8 +306,13 @@ thus form four free orbits of \(\Delta\) and one orbit of length three.
 
 Let \(\mathcal K_0\subset\mathcal K\) be the subspace of classes all of
 whose valuations at finite places of \(M\) are divisible by seven, and
-\(\mathcal K_{\mathrm u}\subset\mathcal K_0\) the image of the units of
-\(M\).
+\(\mathcal K_{\mathrm u}=e_\theta\big(\mathcal O_M^\times/\mathcal
+O_M^{\times7}\big)\subset\mathcal K_0\) the projection of the units of
+\(M\).  For a unit \(u\) we write \([u]_\theta=e_\theta[u]\in\mathcal
+K_{\mathrm u}\).  On the relative units \(\mathcal C\) of
+Section~\ref{subsec:class-group}, where \(\sigma^2-\sigma+1=0\), the
+projector reduces modulo seven to \(e_\theta=(\sigma-3)/2=4\sigma+2\), so
+that \([u]_\theta\) is the class of \(\sigma(u)^4u^2\).
 
 \begin{proposition}[The Kummer space]\label{prop:kummer-space}
 \begin{enumerate}
@@ -363,16 +395,38 @@ restriction to \(\Q_7\) of a class of \(\Sel(T)\) comes from
 \(H^1(\Q_7,T^+)\).
 \end{proof}
 
-In terms of \(M\): the prime \(\mathfrak P\) of \(M\) above \(v_1\) has
-ramification index two and residue degree three, and for a unit \(u\)
-the class \(\mathrm{loc}_7(u)\) vanishes if and only if \(u\) is a
-seventh power in \(M_{\mathfrak P}\), that is,
-\(u^{342}\equiv1\pmod{\mathfrak P^3}\).  Indeed \(342=7^3-1\) kills the
-residue field, the logarithm identifies \(1+\mathfrak P\) with
-\(\mathfrak P\) because the ramification index is less than six, and
-\(7\mathfrak P=\mathfrak P^3\).  The linear form
-\(u\mapsto z-z^2/2\bmod\mathfrak P^3\), \(z=u^{342}-1\), represents
-\(\mathrm{loc}_7\) on \(\mathcal K_{\mathrm u}\).
+In terms of \(M\): the prime \(\mathfrak P\) of \(M\) above \(v_1\) is
+the only prime above \(v_1\), so it is stable under \(\Delta\) and
+\(M_{\mathfrak P}/K_{v_1}\) is cyclic with group \(\Delta\); it has
+ramification index two and residue degree three over \(\Q_7\).  As in
+Corollary~\ref{cor:kummer}, \(H^1(K_{v_1},\kk(\chi))\) is the
+\(\theta\)-part of \(M_{\mathfrak P}^\times/M_{\mathfrak P}^{\times7}\),
+which has dimension one, and \(\mathrm{loc}_7\) is induced by
+\(M^\times\to M_{\mathfrak P}^\times\).  Hence for a unit \(u\) the class
+\(\mathrm{loc}_7([u]_\theta)\) vanishes if and only if
+\[
+ u_\theta=\prod_{j=0}^{5}\sigma^j(u)^{3^j}
+\]
+is a seventh power in \(M_{\mathfrak P}\).  Here \(3^j=\theta(\sigma)^{-j}\)
+in \(\kk\), so \(u_\theta\) represents \(6e_\theta[u]=-[u]_\theta\); it is
+the representative used by the certificates.  For a unit \(x\) of
+\(M_{\mathfrak P}\) this means \(x^{342}\equiv1\pmod{\mathfrak P^3}\):
+\(342=7^3-1\) kills the residue field, the field contains no seventh root
+of unity, and since the absolute ramification index \(2\) is less than
+\(6\), raising to the seventh power maps \(1+\mathfrak P^i\) onto
+\(1+\mathfrak P^{i+2}\) for \(i\ge1\).  The group
+\((1+\mathfrak P)/(1+\mathfrak P^3)\otimes\kk\cong\kk^6\) receives
+\(u_\theta\), and its \(\theta\)-part is a line.  The certificate
+computes the discrete logarithm of \(u_\theta\) in
+\((\mathcal O_M/\mathfrak P^3)^\times\otimes\kk\) and writes it as
+\(r\) times the logarithm of \(z_\theta\), where \(z\) is the generator
+of the absolute model of \(M\); it checks that \(z_\theta\) is not a
+seventh power locally and that \(u_\theta^{342}\) agrees with
+\((z_\theta^{342})^r\) modulo \(\mathfrak P^3\).  The number
+\(r\in\kk\) is \(\mathrm{loc}_7([u]_\theta)\) in the identification of
+the local line with \(\kk\) by \(z_\theta\).  Another identification
+multiplies \(\mathrm{loc}_7\) by a unit and does not change its kernel,
+which is all that is used.
 
 \emph{The moment.}  Let \(q_0=65731\), a prime that splits completely
 in \(\Q(E[7])\).  For \(x\in\mathcal K_0\) the class \(\mathrm m_*(x)\)
@@ -382,11 +436,18 @@ acts trivially.  Let
 \[
  \mathrm{mom}(x)=\mathrm m_*(x)(\Frob_{q_0})\in E[7]\cong\kk^2,
 \]
-in a fixed basis of \(E[7]\) over \(\F_{q_0}\).  Explicitly,
+in a fixed basis of \(E[7]\) over \(\F_{q_0}\).  The certificates use
+the basis \(P_1=(351,29077)\), \(P_2=(513,30543)\) of \(E[7](\F_{q_0})\),
+with \(e_7(P_1,P_2)=50842\), which identifies \(\mu_7(\F_{q_0})\) with
+\(\kk\).  Explicitly,
 \(\mathrm{mom}(x)=6\sum_Lx_L\,v_L\), where \(L\) runs over the eight
-lines, \(v_L\) is a generator, and \(x_L\) is the logarithm of the
-seventh-power residue symbol of \(x\) at the corresponding place,
-projected to the \(\theta\)-part.  By Corollary~\ref{cor:kummer},
+lines, \(v_L\) is \(P_1+iP_2\) for \(0\le i\le6\) and \(P_2\) for the
+eighth line, and \(x_L\) is the logarithm of the seventh-power residue
+symbol of the representative \(x_\theta=\prod_j\sigma^j(x)^{3^j}\) at the
+place of \(M\) above \(q_0\) that the certificate attaches to the
+generator \(v_L\) and a complementary generator with the Weil pairing
+fixed.  The certificate checks this formula against the direct sum over
+the \(48\) places of \(M\) above \(q_0\).  By Corollary~\ref{cor:kummer},
 \(\mathrm{mom}\) vanishes on the image of \(H^1(\Q,T/7T)\), in
 particular on the image of \(\Sel(T)\otimes\kk\).  The prime \(q_0\)
 carries no local Selmer condition; it is the place at which the global
@@ -395,8 +456,10 @@ condition \(\mathrm m_*=0\) is measured.
 \begin{proposition}[Four units and two equations; computer-assisted]
 \label{prop:unit-kernel}
 There are four units \(u_1,\dots,u_4\) of \(M\), with norm one to
-\(M_2\) and to \(M_3\), whose images form a basis of
-\(\mathcal K_{\mathrm u}\).  In this basis
+\(M_2\) and to \(M_3\), whose projections
+\([u_1]_\theta,\dots,[u_4]_\theta\) form a basis of
+\(\mathcal K_{\mathrm u}\).  Evaluated on the representatives
+\(u_{j,\theta}\) of \(-[u_j]_\theta\),
 \[
  \mathrm{loc}_7=(0,2,4,4),\qquad
  \mathrm{mom}=\big((0,4),(0,4),(0,1),(0,4)\big).
@@ -404,18 +467,30 @@ There are four units \(u_1,\dots,u_4\) of \(M\), with norm one to
 The forms \(\mathrm{loc}_7\) and the second coordinate
 \(\mathrm{mom}_2\) are independent on \(\mathcal K_{\mathrm u}\), and
 their common kernel there has dimension two, with basis
-\(u_1u_3^6u_4\) and \(u_2u_3^3\).
+\([u_1u_3^6u_4]_\theta\) and \([u_2u_3^3]_\theta\).
 \end{proposition}
 
 \begin{proof}
-The units are given by their coordinates in an integral basis of \(M\)
-in the certificate \texttt{selmer\_unit\_basis}, which checks that they
-are integral of norm one with both relative norms one.  The matrix of
-their projected residue logarithms at four of the eight places above
-\(q_0\) has determinant \(3\) modulo seven, so their images are
-independent in the four-dimensional space \(\mathcal K_{\mathrm u}\).
-The certificate computes the two rows.  The minor of the first two
-units is \(0\cdot4-2\cdot4\equiv6\).
+The units are given by their coordinates in the integral basis of the
+absolute model of \(M\) in the supplement file
+\texttt{selmer\_unit\_coordinates.json}; the certificate
+\texttt{selmer\_unit\_basis} checks that each \(u\) is integral with
+\(\mathrm N_{M/\Q}u=1\), \(u\cdot\sigma^3u=1\) and
+\(u\cdot\sigma^2u\cdot\sigma^4u=1\), the last two being the norms to
+\(M_3\) and \(M_2\).  The logarithms \(x_L\) of
+the representatives \(u_{j,\theta}\) at the places of \(M\) attached to
+the four lines through \(P_1+iP_2\), \(0\le i\le3\), form the matrix
+\[
+ \begin{pmatrix}0&4&1&4\\4&5&5&5\\4&0&2&2\\6&0&2&5\end{pmatrix}
+\]
+(rows \(u_1,\dots,u_4\)), of determinant \(3\) modulo seven.  So the
+four projections are independent in the four-dimensional space
+\(\mathcal K_{\mathrm u}\) of Proposition~\ref{prop:kummer-space}.  The
+certificate computes the two rows as described above.  A form
+evaluated on \(-[u]_\theta\) instead of \([u]_\theta\) changes sign, which
+changes no kernel and no rank.  The minor of the first two units is
+\(0\cdot4-2\cdot4\equiv6\), and the two kernel vectors are the exponent
+vectors \((1,0,6,1)\) and \((0,1,3,0)\).
 \end{proof}
 
 The first coordinate of \(\mathrm{mom}\) vanishes on all of
@@ -523,10 +598,14 @@ The index \([\mathcal C:\mathcal G]\) is finite and prime to seven.
 \(\mathcal C\otimes\Z_7\) is the sum of its \(\theta\)- and
 \(\theta^{-1}\)-parts, each free of rank four, and these are the
 corresponding parts of \(\mathcal O_M^\times\otimes\Z_7\).  The
-projections of \(u_1,\dots,u_4\) to the \(\theta\)-part are a basis
-modulo seven by Proposition~\ref{prop:unit-kernel}; the same
-computation with the inverse character gives determinant \(4\) modulo
-seven.  By Nakayama's lemma the projections generate both parts.  The
+projections \(e_\theta u_1,\dots,e_\theta u_4\) to the \(\theta\)-part
+are a basis modulo seven by Proposition~\ref{prop:unit-kernel}.  The
+same computation with the projections \(e_{\theta^{-1}}u_j\), that is,
+with the weights \(3^{-j}\) in place of \(3^j\), gives the matrix of
+logarithms
+\(\left(\begin{smallmatrix}2&3&1&6\\2&6&2&6\\3&5&1&6\\5&5&1&4
+\end{smallmatrix}\right)\) at the same four places, of determinant \(4\)
+modulo seven (certificate \texttt{selmer\_unit\_basis}).  By Nakayama's lemma the projections generate both parts.  The
 values \(\theta(\sigma)\) and \(\theta^{-1}(\sigma)\) are distinct
 modulo seven, so the \(\Z_7\)-span of \(u_j\) and \(\sigma u_j\)
 contains both projections of \(u_j\).  Hence
@@ -545,16 +624,36 @@ is a positive integer, \(d_\Upsilon\) is divisible only by \(2\) and
 \end{lemma}
 
 \begin{proof}
-Let \(\ell\) be a prime not dividing six.  The idempotents of
-\(\Z_\ell[\Delta]\) split units and class groups.  For a subgroup
-\(\Delta'\) of \(\Delta\), extension of ideals and the norm identify
-the \(\Delta'\)-invariants of \(\Cl(M)\otimes\Z_\ell\) with the class
-group of the fixed field tensored with \(\Z_\ell\).  Inclusion and
-exclusion over the four fields leaves in the \(\ell\)-part of
-\(h_{\mathrm{rel}}\) exactly the two faithful eigenspaces of
-\(\Cl(M)\otimes\Z_\ell\), and
-\(\Upsilon_{\mathrm{sub}}+\mathcal C\) equals \(\Upsilon\) after
-tensoring with \(\Z_\ell\).  This gives the last two assertions and
+Let \(\ell\) be a prime not dividing six.  The characters of \(\Delta\)
+need not be defined over \(\Z_\ell\), so we split by the factors of
+\(x^6-1\) instead.  Over \(\Z_\ell\) the four polynomials \(x-1\),
+\(x+1\), \(x^2+x+1\), \(x^2-x+1\) are pairwise comaximal, since their
+pairwise resultants are \(1\), \(2\), \(3\) or \(4\) up to sign; hence
+\[
+ \Z_\ell[\Delta]=\Z_\ell[x]/(x^6-1)\cong
+ \Z_\ell\times\Z_\ell\times\Z_\ell[x]/(x^2+x+1)\times
+ \Z_\ell[x]/(x^2-x+1),
+\]
+with \(\sigma\mapsto x\), and every \(\Z_\ell[\Delta]\)-module is the
+direct sum of its four components.  Call the last one the
+\emph{faithful component}; it is the part on which \(\sigma\) satisfies
+\(\sigma^2-\sigma+1=0\).  For a subgroup \(\Delta'\) of \(\Delta\),
+extension of ideals and the norm identify the \(\Delta'\)-invariants of
+\(\Cl(M)\otimes\Z_\ell\) with the class group of the fixed field
+tensored with \(\Z_\ell\), because \(|\Delta'|\) is a unit.  The
+invariants of \(\Delta\), \(\langle\sigma^2\rangle\) and
+\(\langle\sigma^3\rangle\) are the components for the factors \(x-1\);
+\(x-1,x+1\); and \(x-1,x^2+x+1\).  Inclusion and exclusion over the four
+fields \(K,M_2,M_3,M\) therefore leaves in the \(\ell\)-part of
+\(h_{\mathrm{rel}}\) exactly the order of the faithful component of
+\(\Cl(M)\otimes\Z_\ell\).  In the same way \(\mathcal C\otimes\Z_\ell\)
+is the faithful component of \(\Upsilon\otimes\Z_\ell\) and
+\(\Upsilon_{\mathrm{sub}}\otimes\Z_\ell\) the sum of the other three,
+so \(\Upsilon_{\mathrm{sub}}+\mathcal C\) equals \(\Upsilon\) after
+tensoring with \(\Z_\ell\).  For \(\ell=7\), which is \(1\) modulo
+three, \(x^2-x+1=(x-5)(x-3)\) splits over \(\Z_7\), and the faithful
+component is the sum of the \(\theta\)- and \(\theta^{-1}\)-parts,
+because \(\theta(\sigma)=5\).  This gives the last two assertions and
 shows that \(N\) is integral at \(\ell\).
 
 Let \(\ell\in\{2,3\}\), let \(H=\langle t\rangle\subset\Delta\) have
@@ -628,19 +727,85 @@ and each equals \(2^47^711^6\cdot2^{12}7^2=q_\psi\).  Thus
  \frac{\mathrm{Reg}_M\,\mathrm{Reg}_K}{\mathrm{Reg}_{M_2}\,\mathrm{Reg}_{M_3}}.
 \]
 The regulator of the subgroup \(\Upsilon_{\mathrm{sub}}+\mathcal G\) is
-\(d_\Upsilon[\mathcal C:\mathcal G]\,\mathrm{Reg}_M\).  Writing it by
-complementary minors in the logarithmic charts of the four fields
-gives
-\[
+\(d_\Upsilon[\mathcal C:\mathcal G]\,\mathrm{Reg}_M\).  We show
+\begin{equation}\label{eq:regulator-constant}
  \frac{\mathrm{Reg}(\Upsilon_{\mathrm{sub}}+\mathcal G)\,\mathrm{Reg}_K}
- {\mathrm{Reg}_{M_2}\,\mathrm{Reg}_{M_3}}=256\cdot12^4\,|\det\Omega|^2 ;
-\]
-the constant \(256\cdot12^4=5308416\) is an exact rational computation
-with the weights of the archimedean places, carried out in the
-certificate \texttt{selmer\_relative\_regulator}, which also compares
-the two sides numerically to \(326\) decimal places.  Substituting,
+ {\mathrm{Reg}_{M_2}\,\mathrm{Reg}_{M_3}}=256\cdot12^4\,|\det\Omega|^2 .
+\end{equation}
+Substituting gives
 \(\mathcal P=(2\pi)^8\cdot256\cdot12^4\,h_{\mathrm{rel}}|\det\Omega|^2/
-(q_\psi\,d_\Upsilon[\mathcal C:\mathcal G])\).
+(q_\psi\,d_\Upsilon[\mathcal C:\mathcal G])\), which is the assertion,
+since \((2\pi)^8\cdot256=(4\pi)^8\).
+
+\emph{Conventions.}  For a number field \(F\) with archimedean places
+\(S_F\) let \(\ell_F(u)=(n_v\log|u|_v)_{v\in S_F}\), with \(n_v=1\) at
+a real and \(n_v=2\) at a complex place.  For a subgroup \(U\) of finite
+index in the units modulo torsion and any \(f\in\mathbf R^{S_F}\) with
+coordinate sum \(1\), the regulator of \(U\) is the covolume of
+\(\ell_F(U)\oplus\Z f\) in \(\mathbf R^{S_F}\): adding all coordinates
+to the last one turns this covolume into the usual minor.  For
+\(F\subset M\) the inclusion of units is the linear map
+\(\iota\colon\mathbf R^{S_F}\to\mathbf R^{S_M}\),
+\(\iota(x)_w=(n_w/n_v)\,x_v\) for \(w\mid v\).  Choose \(f_K\), and put
+\(f_{M_2}=\iota(f_K)/2\), \(f_{M_3}=\iota(f_K)/3\), \(f_M=\iota(f_K)/6\).
+Then \(\iota(f_{M_2})=3f_M\) and \(\iota(f_{M_3})=2f_M\), and the image of
+\((\ell_{M_2}(U_{M_2})\oplus\Z f_{M_2})\oplus(\ell_{M_3}(U_{M_3})\oplus
+\Z f_{M_3})\) in \(\mathbf R^{S_M}\) is
+\(\ell_M(\Upsilon_{\mathrm{sub}})\oplus\Z f_M\), with kernel the
+antidiagonal copy of \(\ell_K(U_K)\oplus\Z f_K\), because
+\(U_{M_2}\cap U_{M_3}=U_K\) and \(2t,3t\in\Z\) forces \(t\in\Z\).  The
+left side of \eqref{eq:regulator-constant} is therefore a ratio of
+determinants of explicit linear maps, multiplied by the covolume of
+\(\mathcal G\) in the coordinates \((a,b)\) of the four free orbits.
+All maps respect the decomposition of \(\mathbf R^{S_M}\) over the five
+archimedean places of \(K\), so the ratio is a product of five local
+factors \(c_v\).
+
+\emph{Local factors.}  Let \(v\) lie under a free orbit, and index the
+six places above it by \(v,\sigma v,\dots,\sigma^5v\).  The places of
+\(M_2\) above \(v\) correspond to \(\{0,2,4\}\) and \(\{1,3,5\}\), those
+of \(M_3\) to \(\{0,3\}\), \(\{1,4\}\), \(\{2,5\}\), and a relative unit
+contributes \(a(1,0,-1,-1,0,1)+b(0,1,1,0,-1,-1)\).  Together with the
+image of \(f\), these directions give
+\[
+ c_v=n_v^2\,\Big|\det\big(e_{135},\,e_{03},\,e_{14},\,e_{25},\,
+ (1,0,-1,-1,0,1),\,(0,1,1,0,-1,-1)\big)\Big|=12\,n_v^2 ,
+\]
+where \(e_I\) is the indicator vector of \(I\) and the factor \(n_v^2\)
+converts the unweighted coordinates \((a,b)\) into weighted ones.  The
+number \(12\) equals \(|\det(\rho^3-1)\det(\rho^2-1)|=4\cdot3\), with
+\(\rho\) the rotation by \(\xi\) on \(\mathbf R^2\), the form in which
+the certificate writes it.  Let \(v\) be the real place under the orbit of length
+three.  Above it \(M_2\) has one complex place, \(M_3\) three real
+places, and \(M\) three complex places; relative units contribute
+nothing there.  The weighted inclusion of \(M_3\) has matrix
+\(2I_3\), that of \(M_2\) the column \((1,1,1)\), and the lattice of
+\(K\) is spanned by \((2;-1,-1,-1)\) in the \(M_2\oplus M_3\) chart, so
+\(c_v=8/2=4\).  The four free orbits lie over the real place of \(K\)
+with \(n_v=1\) and the three complex places with \(n_v=2\), so the
+product is
+\[
+ 4\cdot12\cdot(4\cdot12)^3=256\cdot12^4=5308416 .
+\]
+Finally, \(\zeta=a-\xi b\) has real Jacobian \(\sqrt3/2\) in
+\((a,b)\); the lattice spanned by the \(\zeta\) and \(\xi\zeta\) of the
+four generators \(u_j\), \(\sigma u_j\) has covolume
+\(|\det\Omega|^2(\sqrt3/2)^4\) in the coordinates \(\zeta\), and these
+factors cancel, so the covolume of \(\mathcal G\) in the coordinates
+\((a,b)\) is \(|\det\Omega|^2\).
+
+\emph{What is computed.}  The certificate
+\texttt{selmer\_relative\_regulator} forms the four logarithmic charts
+with these weights and evaluates the constant once more as a single
+exact determinant of rational matrices, asserting that it equals
+\(256\cdot12^4\).  Independently, in \(4096\)-bit ball arithmetic, it
+checks that the product of this constant with \(|\det\Omega|^2\) agrees
+with the regulators computed directly from the units, to \(326\)
+decimal places.  It gives
+\[
+ |\det\Omega|^2=1882169407600798.95521339629\ldots ,
+\]
+an enclosure of width less than \(10^{-300}\).
 \end{proof}
 
 \begin{lemma}[A larger subgroup; computer-assisted]\label{lem:overgroup}
@@ -659,9 +824,14 @@ generators of \(\mathcal G\) are independent.
 
 Put
 \[
- P_0=\frac{(4\pi)^8\,|\det\Omega|^2}{290709\,q_\psi}
- =0.8593315231725147\ldots .
+ P_0=\frac{(4\pi)^8\,|\det\Omega|^2}{290709\,q_\psi}.
 \]
+The certificate \texttt{hecke\_unit\_separation} derives from the
+enclosure of \(|\det\Omega|^2\) in the proof of
+Proposition~\ref{prop:class-number}, with outward rounding,
+\begin{equation}\label{eq:P0}
+ 0.859331523172514\le P_0\le0.859331523172515 .
+\end{equation}
 By Proposition~\ref{prop:class-number},
 \begin{equation}\label{eq:R}
  \frac{\mathcal P}{P_0}=\frac{N}{[\mathcal C:\mathcal G']}.
@@ -677,24 +847,66 @@ the set of logarithm vectors for which the sum of the squared absolute
 values at the \(48\) embeddings is at most \(707\).  This sum is a sum
 of exponentials of linear forms, invariant under negation by the shape
 \((a,b,b-a,-a,-b,a-b)\) of the orbits; so \(\mathcal B\) is convex and
-symmetric.  It contains no nonzero point of \(\mathcal C\): the
-certificate enumerates the \(41{,}368{,}797\) elements of
-\(\mathcal O_M\) whose squared Minkowski norm is at most \(707\), by
-exact lattice enumeration with a rational lower bound for the Gram
-form, and only \(\pm1\) pass the necessary tests for a unit.  The
-translates of \(\tfrac12\mathcal B\) by the points of \(\mathcal C\)
-therefore have disjoint interiors, and
+symmetric.  It contains no nonzero point of \(\mathcal C\).  The
+certificate shows this in three steps.
+\begin{enumerate}
+\item \emph{A rational form below the Minkowski form.}  The Gram matrix
+  of \(x\mapsto\sum_{48}|\sigma_i(x)|^2\) on the integral basis of
+  \(\mathcal O_M\) is computed in \(2048\)-bit complex balls, scaled by
+  \(2^{20}\) and rounded entrywise to integers, with every rounding
+  error asserted to be below \(0.51\).  Subtracting \(25\) times the
+  identity gives an integral form \(G\) with \(G\le2^{20}\) times the
+  Minkowski form, by Gershgorin's theorem, since \(48\cdot0.51<25\).
+  Hence every \(x\in\mathcal O_M\) of squared Minkowski norm at most
+  \(707\) has \(G(x)\le707\cdot2^{20}\).
+\item \emph{Complete enumeration.}  After an LLL reduction of \(G\),
+  with unimodular transition matrix, an exact rational \(LDL^{\mathsf
+  T}\) decomposition (checked to reproduce \(G\)) bounds each coordinate
+  by \(|x_i|\le\lfloor(707\cdot2^{20}(G^{-1})_{ii})^{1/2}\rfloor\).  The
+  Fincke--Pohst recursion is run in fixed point with diagonal entries
+  rounded down and each centre widened by the accumulated rounding, so
+  every pruning step keeps a superset of the ellipsoid.  It visits
+  \(41{,}368{,}797\) integer vectors, counting \(0\) and both signs.
+  On the smaller radius \(250\) the same program agrees with PARI's
+  \texttt{qfminim}, which finds \(31\) vectors.
+\item \emph{The test.}  A point of \(\mathcal C\) satisfies
+  \(u\cdot\sigma^3(u)=\mathrm N_{M/M_3}u=1\); the value is \(+1\) and
+  not \(-1\), because \(\mathrm N_{M/M_3}u=|u|^2\) at the three
+  complex places of the orbit of length three, where \(\sigma^3\) is
+  complex conjugation.  The certificate tests
+  \(u\cdot\sigma^3(u)\equiv1\) modulo four primes of degree one above
+  \(65731\), which splits completely in \(M\).  The survivors are
+  reconstructed as algebraic numbers; they are exactly \(\pm1\).
+\end{enumerate}
+The translates of \(\tfrac12\mathcal B\) by the points of
+\(\mathcal C\) therefore have disjoint interiors, and
 \[
  [\mathcal C:\mathcal G']\le
  \frac{2^8\operatorname{covol}(\mathcal G')}{\operatorname{vol}(\mathcal B)},
  \qquad \operatorname{covol}(\mathcal G')=\frac{|\det\Omega|^2}{290709}.
 \]
-In each free orbit put \(r=\max(|a|,|b|,|a-b|)\); the sets \(r\le r_0\)
-are hexagons of area \(3r_0^2\), and the sum of the squared absolute
-values on the orbit is at most \(2+4\cosh2r\).  Partitioning the four
-radii in steps of \(1/100\) and keeping the cells on which the upper
-bound \(20+4\sum_kw_k\cosh2r_k\), with weights \((1,2,2,2)\), is at
-most \(707\) shows \(\operatorname{vol}(\mathcal B)>72770\).
+For the volume, in each free orbit put \(r=\max(|a|,|b|,|a-b|)\).  The
+sets \(r\le r_0\) are hexagons of area \(3r_0^2\), and the sum of the
+squared absolute values on the six places of the orbit is
+\(2(\cosh2a+\cosh2b+\cosh2(a-b))\le2+4\cosh2r\), by convexity along the
+edges of the hexagon.  The orbit of length three contributes \(6\),
+since relative units have absolute value one there, so
+\(\mathcal B\) contains the set where
+\(20+4\sum_kw_k\cosh2r_k\le707\), with weights \(w=(1,2,2,2)\) for the
+real and the three complex places of \(K\).  The certificate partitions
+the four radii into steps of \(1/100\) up to \(3\), bounds
+\(\cosh2r\) on each cell from above by its value at the outer radius,
+rounded up to a multiple of \(10^{-8}\) from a \(128\)-bit ball, and
+adds in exact integer arithmetic the volumes
+\(\prod_k3(2i_k+1)/10^4\) of the cells that satisfy the inequality.
+This gives
+\[
+ \operatorname{vol}(\mathcal B)\ge
+ \frac{145541563595939920671}{2\cdot10^{15}}=72770.7817979\ldots ,
+\]
+and with \(|\det\Omega|^2\) from the proof of
+Proposition~\ref{prop:class-number} the bound is
+\(22776299.1126\ldots\), whose integer part is the assertion.
 \end{proof}
 
 \begin{proposition}[Certified Hecke value; computer-assisted]
@@ -723,16 +935,32 @@ group of \(K\), which is \(C_6^2\times C_2^2\), and computes
  g_c(w)=\Big(\frac{\Gamma(c)\Gamma(c+1)}{\Gamma(c+w)\Gamma(c+1-w)}\Big)^2,
 \]
 an entire function, symmetric under \(w\mapsto1-w\), with \(g_c(1)=1\).
+Write \(w=x+it\).  By Stirling's formula
+\(|\Gamma(c+w)\Gamma(c+1-w)|\asymp|t|^{2c}e^{-\pi|t|}\) and
+\(|\Gamma(w)|^4\asymp|t|^{4x-2}e^{-2\pi|t|}\), uniformly for \(x\) in
+compact sets, so
+\begin{equation}\label{eq:weight-decay}
+ |\Gamma(w)^4g_c(w)|\asymp|t|^{4x-2-4c}.
+\end{equation}
+On \(\Re w=7\) the Euler product is bounded above and below, so
+\(\Lambda(w)g_c(w)/(w-1)\) is of size \(|t|^{25-4c}\) there, and by the
+functional equation also on \(\Re w=-6\); by the
+Phragm\'en--Lindel\"of principle it is \(O(|t|^{25-4c})\) uniformly on
+the strip \(-6\le\Re w\le7\).  \emph{Assume from now on \(c\ge7\).}  Then
+both vertical integrals converge absolutely and the horizontal
+integrals at height \(\pm T\) are \(O(T^{25-4c})\to0\).  (For
+\(c\le6\) the integral on \(\Re w=7\) diverges; the same argument on the
+line \(\Re w=x_0\) and its reflection requires \(1<x_0<c+\tfrac12\).)
 Moving the line of integration of \(\Lambda(w)g_c(w)/(w-1)\) from
-\(\Re w=7\) to \(\Re w=-6\) crosses only the pole at \(w=1\); the
+\(\Re w=7\) to \(\Re w=-6\) crosses only the pole at \(w=1\), and the
 functional equation on the reflected line gives
 \begin{equation}\label{eq:hecke-contour}
  L_K(1,\psi)=\frac1{2\pi i}\int_{\Re w=7}D^{w-1}\Gamma(w)^4g_c(w)
  \Big(\frac{L_K(w,\psi)}{w-1}
  +\epsilon_\psi\frac{L_K(w,\overline\psi)}{w}\Big)\,dw .
 \end{equation}
-The horizontal integrals vanish in the limit by Stirling's formula and
-the Phragm\'en--Lindel\"of principle for \(\Lambda g_c\).
+for every integer \(c\ge7\).  The certificate uses \(c=10\) and
+\(c=11\).
 
 \emph{Euler factors.}  At a prime \(p\notin\{2,7,11\}\) the factor of
 \(L_K(s,\psi)\) is determined by the conjugacy class of
@@ -745,33 +973,74 @@ splitting of \(p\) in \(K\) distinguishes the scalar matrix.  At \(2\)
 and \(7\) the factor is trivial, and at \(11\) it is
 \((1-T)(1-\xi^2T)\) by Convention~\ref{conv:psi}.
 
-\emph{Three errors.}  (i) Replace both \(L\)-functions in
-\eqref{eq:hecke-contour} by their Euler products over
-\(p\le4\cdot10^8\).  On \(\Re w=7\) the omitted Dirichlet series has
-absolute mass at most \(8\zeta(7)^8\sum_{p>4\cdot10^8}p^{-7}\), since
-an omitted ideal is divisible by one of at most eight primes above
-such a \(p\).  The absolute value of \(\Gamma(w)^4g_c(w)\) on a
-vertical line is a rational function of \(t^2\) times a constant, by
-the functional equation of \(\Gamma\), and its integral is evaluated
-exactly by partial fractions.  For \(c=10\) the resulting error in
-\(L_K(1,\psi)\) is below \(3.681\cdot10^{-9}\), with no assumption on
-zeros.  (ii) The integral with the finite products is moved to
-\(\Re w=3\) and replaced by the trapezoidal sum with step \(h=1/12\)
-over \(|t|\le50\).  The discretization error is at most
-\((M_2+M_4)/(e^{2\pi/h}-1)\), where \(M_2,M_4\) bound the integrals of
-the absolute value on \(\Re w=2,4\)
-\cite[Theorem~5.1 and its proof by residue calculus]{TrefethenWeideman}; the
-omitted tails are bounded by the decay \(|t|^{-(4c-10)}\) of the
-weight.  (iii) The finite products are evaluated in ball arithmetic of
-\(192\) bits from exact integer moments of the logarithms of the local
-factors over the \(21{,}336{,}326\) rational primes up to
-\(4\cdot10^8\), with prime powers up to \(2^{44}\) binned and expanded
-to \(21\) Taylor terms and the remaining prime powers bounded by
-\(8\cdot2^{44(b-3)}\zeta(2b)/(1-2^{-b})\) with \(b=3/4\).
-
-The certificate \texttt{hecke\_value\_integral} adds the three errors
-and obtains the stated enclosure for \(c=10\), and the enclosure
-\([0.859331514425,0.859331531920]\) for \(c=11\) and \(h=1/13\).
+\emph{Error budget.}  Write \(\widetilde L\) for the right side of
+\eqref{eq:hecke-contour} with both \(L\)-functions replaced by their
+Euler products over \(p\le4\cdot10^8\), and \(\widetilde L_h\) for its
+trapezoidal approximation described in (ii).  The certificate bounds
+\(|L_K(1,\psi)-\widetilde L|\), \(|\widetilde L-\widetilde L_h|\) and
+the rounding of \(\widetilde L_h\) separately.
+\begin{enumerate}
+\item[(i)] \emph{Truncation of the Euler product.}  On \(\Re w=7\) the
+  omitted Dirichlet series has absolute mass at most
+  \(8\zeta(7)^8\sum_{p>4\cdot10^8}p^{-7}\), since an omitted ideal is
+  divisible by one of at most eight primes above such a \(p\).  On the
+  integer line \(\Re w=7\), \(|\Gamma(w)^4g_c(w)|\) is a constant times a
+  rational function of \(t^2\), by the functional equation of
+  \(\Gamma\), and its integral, divided by \(|w-1|\) or \(|w|\), is
+  evaluated exactly by partial fractions.  The resulting error in
+  \(L_K(1,\psi)\) is at most \(3.681\cdot10^{-9}\) for \(c=10\) and
+  \(4.718\cdot10^{-9}\) for \(c=11\), with no assumption on zeros.
+\item[(ii)] \emph{Quadrature.}  The finite products are holomorphic
+  for \(\Re w>0\) and bounded by \(\zeta(\Re w)^8\) there.  The integral
+  with the finite products is moved to \(\Re w=3\), which needs
+  \(c\ge7\) by \eqref{eq:weight-decay}, and replaced by the trapezoidal
+  sum with step \(h\) over \(|t|\le50\).  The discretization error is at
+  most \((M_2+M_4)/(e^{2\pi/h}-1)\), where \(M_2\) and \(M_4\) bound the
+  integrals of the absolute value of the integrand on \(\Re w=2\) and
+  \(\Re w=4\) \cite[Theorem~5.1 and its proof by residue
+  calculus]{TrefethenWeideman}; the certificate bounds them crudely,
+  keeping one factor of the weight.  The omitted nodes \(|t|>50\) are
+  bounded through the decay \(|t|^{-(4c-10)}\) of the integrand on
+  \(\Re w=3\).
+\item[(iii)] \emph{Evaluation of the products.}  The finite products are
+  evaluated in ball arithmetic of \(192\) bits from exact integer
+  moments of the logarithms of the local factors over the
+  \(21{,}336{,}326\) rational primes up to \(4\cdot10^8\).  Prime
+  powers up to \(2^{44}\) are sorted into bins of relative width less
+  than \(1/128\) and expanded to \(21\) Taylor terms; the remaining
+  prime powers are bounded by
+  \(8\cdot2^{44(b-3)}\zeta(2b)/(1-2^{-b})\) with \(b=3/4\).  These two
+  errors, at most \(5\cdot10^{-27}\) on the logarithm of each product,
+  and the rounding of every operation are carried inside the balls.
+\end{enumerate}
+The certificate \texttt{hecke\_value\_integral} computes a ball for
+\(|\widetilde L_h|^2\), widens \(|\widetilde L_h|\) by the sum of the
+bounds (i) and (ii), and squares.  Table~\ref{tab:hecke-budget} lists the
+components; the certificate records the modulus only, not the real and
+imaginary parts of \(\widetilde L_h\).
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \(c=10\), \(h=1/12\) & \(c=11\), \(h=1/13\)\\
+\midrule
+(i) Euler product tail & \(\le3.681\cdot10^{-9}\) & \(\le4.718\cdot10^{-9}\)\\
+(ii) discretization & \(\le1.184\cdot10^{-12}\) & \(\le3\cdot10^{-15}\)\\
+(ii) nodes \(|t|>50\) & \(\le10^{-15}\) & \(\le10^{-15}\)\\
+(iii) Taylor, binning, rounding & inside the ball & inside the ball\\
+ball, \(|\widetilde L_h|^2\) & \([0.859331523172,0.859331523173]\)
+  & \([0.859331523172,0.859331523173]\)\\
+enclosure, \(|L_K(1,\psi)|^2\) & \([0.859331516345,0.859331530000]\)
+  & \([0.859331514425,0.859331531920]\)\\
+\bottomrule
+\end{tabular}
+\caption{Error budget of Proposition~\ref{prop:hecke-value}.  Errors (i)
+and (ii) are bounds for \(|L_K(1,\psi)|\), rounded up; the last two rows
+are rounded outward.  The two quadratures share the prime data but use
+different weights and meshes.}
+\label{tab:hecke-budget}
+\end{table}
 \end{proof}
 
 \begin{corollary}\label{cor:delta-zero}
@@ -780,8 +1049,13 @@ and \(\Cl(M)[7]^{(\theta)}=\Cl(M)[7]^{(\theta^{-1})}=0\).
 \end{corollary}
 
 \begin{proof}
-By Proposition~\ref{prop:hecke-value} and the value of \(P_0\),
-\(|\mathcal P/P_0-1|<8\cdot10^{-9}\).  By \eqref{eq:R} and
+By Proposition~\ref{prop:hecke-value} and \eqref{eq:P0},
+\[
+ -7.9453\cdot10^{-9}<\frac{0.859331516345}{0.859331523172515}-1
+ <\frac{\mathcal P}{P_0}-1<\frac{0.859331530000}{0.859331523172514}-1
+ <7.9452\cdot10^{-9},
+\]
+so \(|\mathcal P/P_0-1|<8\cdot10^{-9}\).  By \eqref{eq:R} and
 Lemma~\ref{lem:packing}, \(\mathcal P/P_0\) is a rational number with
 denominator at most \(22{,}776{,}299\), so it is \(1\) or differs from
 \(1\) by at least \(1/22776299>4.3\cdot10^{-8}\).  Hence

@@ -1,6 +1,6 @@
 # Claim, proof, and novelty ledger
 
-Status of this ledger: v1 draft, December 2026, in step with
+Status of this ledger: revised draft, December 2026, in step with
 `sym5_fano_selmer.tex` and its sections. It is the single home of every
 novelty statement for this paper (`notes/literature-audit-conventions.md`,
 "Novelty text has one home"). The literature audit was run on 3 December 2026
@@ -13,12 +13,15 @@ Review verdicts are those of the internal cold referee
 recommendation was major revision with the two headline claims treated
 separately), of `notes/C1308/2026-12-01-referee-response.md`, and of the four
 controls requested by that referee, `notes/C1322/K1` to `K4` (2026-12-03).
-The verdicts apply to the source reports. The manuscript text itself has had
-no cold read yet (C1322 phase 5). There has been no external referee and no
-Lean formalization.
+The verdicts apply to the source reports. The manuscript itself has had one
+cold referee read (`notes/C1322/cold-referee-report.md`, PDF at `51de1a25b`,
+major revision); the revision answering it is recorded in
+`notes/C1322/response-to-cold-referee.md`. There has been no external referee
+and no Lean formalization.
 
-Version plan. In v1 the theorems are computer-assisted and cite the committed
-certificates, with K1 to K3 as second routes and K4 partial. "Depends on
+Version plan. In v1 the theorems are computer-assisted and cite the
+certificates of the computational supplement `verification/` (copied from the
+source bundles with hashes rechecked), with K1 to K4 as second routes. "Depends on
 computation" says whether the claim would be unproved today without a
 certificate. "Proof in manuscript" is one of: proved in text; computer-assisted
 (a text proof that cites named certificates); conditional.
@@ -37,9 +40,9 @@ the manuscript.
 | B2  | `prop:edge-maps`, `prop:sym5-projector`, `def:fano-cycle`                                       | Edge maps; projector integral at 7; Fano cycle null-homologous   | proved in text           | step checked in the basis proof                  | no                     |
 | B3  | `lem:models`, `def:cycles-AB`, `prop:reciprocal-pair`                                           | Two rational cycles on one E^5 with coefficients integral at 7   | computer-assisted        | sampled                                          | identities only        |
 | B4  | `thm:graph-functional` (1), (2)                                                                 | Graph functional is a functional of the class; isogeny transport | proved in text           | no error found                                   | no                     |
-| B5  | `thm:graph-functional` (3), `lem:calibration`, `lem:fano-cohomology`, `lem:arithmetic-diagonal` | Evaluation by fixed lines; scale 4                               | computer-assisted        | no error found; K4 confirms scale 4; K2 indirect | calibration evaluation |
+| B5  | `thm:graph-functional` (3), `lem:calibration`, `lem:fano-cohomology`, `lem:arithmetic-diagonal` | Evaluation by fixed lines; scale 4                               | computer-assisted        | no error found; K4 direct value agrees (mod 13)  | calibration evaluation |
 | B6  | `lem:smoothness`, `lem:detector`, `prop:independence`, `cor:independence`                       | Rows (0,1), (3,0), (5,2) at 23, 97, 653; minors 4, 2, 6          | computer-assisted        | fragile point removed by K1                      | yes                    |
-| B7  | `prop:griffiths`                                                                                | Independence modulo algebraic equivalence                        | proved in text           | standard                                         | through B1             |
+| B7  | `prop:griffiths`                                                                                | Independence modulo algebraic equivalence                        | proved in text           | standard                                         | through B6             |
 | B8  | `prop:local-conditions`, `cor:cycles-in-selmer`, `lem:torsion-free`                             | Local conditions; cycles in the Selmer lattice; freeness         | proved in text           | checked by hand                                  | no                     |
 | B9  | `prop:image`, `prop:induced`, `cor:kummer`, `prop:kummer-space`                                 | Induced module; Kummer space of dimension 4 + delta              | proved in text           | checked by hand                                  | field data only        |
 | B10 | `lem:ordinary`, `prop:unit-kernel`, `cor:two-plus-delta`                                        | Four units, two equations, kernel of rank two                    | computer-assisted        | architecture checked; K2 consistent              | yes                    |
@@ -48,7 +51,7 @@ the manuscript.
 | B13 | `thm:upper-bound`                                                                               | Selmer rank at most two, no Riemann hypothesis                   | computer-assisted        | credible; architecture checked                   | yes                    |
 | B14 | `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`                                     | Central order of the symmetric fifth L-function is zero or two   | computer-assisted        | local lemma by hand; certificate replayed        | yes                    |
 | B15 | `rem:conditional-order`                                                                         | Exact order two                                                  | conditional remark       | not established                                  | n/a                    |
-| B16 | `cor:cycles-units`                                                                              | Reductions of the cycles span the unit kernel                    | proved in text (from B1) | tested by K2 at three primes                     | through B1             |
+| B16 | `cor:cycles-units`                                                                              | Reductions of the cycles span the unit kernel                    | proved in text (from B1) | K2: compatibility across three primes            | through B1             |
 
 ## Rows
 
@@ -75,14 +78,15 @@ every certificate are in `verification/README.md`.
   the 653 row before it was measured.
 - v1 proof route. Certificate-backed: rows B6, B10 to B13, then freeness and
   Nakayama.
-- v2 target route. Same architecture with K4 completed and a fourth row at
-  1087.
+- v2 target route. Same architecture with a fourth row at 1409 (1087 is
+  excluded: #E(F_1087) = 1120 is even).
 - Computational supplement. See B6, B10, B11, B12.
 - Novelty. Rows N1 and N2 below.
-- Open gaps. Cold read of the manuscript; the two imported statements still
-  marked UNVERIFIED in `refs.bib` (the Bloch–Kato dimension formula
-  locator, B8; the Néron mapping property locator, B5) and the
-  torsion-freeness of H_1 of the Fano surface, held at secondary depth (B5).
+- Open gaps. Renewed review after the revision; the imported statements still
+  marked UNVERIFIED in `refs.bib` (the Bloch–Kato dimension formula locator,
+  now also cited through Dainobu Proposition 5.2, B8; the Néron mapping
+  property locator, B5; Collino's torsion-freeness of H_1 of the Fano
+  surface, read only through Beauville §3, B5).
 
 ### B2 `prop:edge-maps`, `prop:sym5-projector`, `def:fano-cycle`
 
@@ -133,6 +137,9 @@ every certificate are in `verification/README.md`.
 - Depends on computation. Identities between rational functions only. The
   drafting session rechecked them independently in PARI (twist identity,
   Vélu coefficients, isomorphism [24, -192, 0, 0], the half-cubic formula).
+- Revision. The models are elliptic exactly when z(z+27)(z-5) is nonzero;
+  discriminants 2^12 3^12 z (z+27)^2 (z-5)^6 and 2^12 3^12 z^3 (z+27)^2
+  (z-5)^6 are now stated (referee minor comment).
 
 ### B4 `thm:graph-functional` parts (1) and (2)
 
@@ -166,10 +173,17 @@ every certificate are in `verification/README.md`.
 - Proof source. `notes/C1307/report--frobenius-intersection.org`
   `#geometric-pairing`; `notes/C1308/report--marking-and-detector.org`;
   `notes/C1308/report--rational-pair-97.org` `#graph-functional`.
-- Review. No error found. K4 (partial) confirms the scale 4 I_0 by point
-  counts in seven of nine test pairs, including the degree-16 pair. The
-  arithmetic part is not tested directly; K2 tests it jointly with the
-  descent.
+- Review. No error found. K4 (complete): direct intersection at the member
+  s = 2, p = 61, coefficients mod 13 gives the graph functional log 5, equal
+  to the prediction of the method; it confirms 4 I_0 by point counts in eight
+  of nine test pairs, including the degree-16 pair. K4 works in an analogous
+  setting (coefficient prime 13, even group order), so it tests the
+  mechanism, not the rows of B6.
+- Revision. The calibration witness is printed in `lem:calibration`: R′:
+  Y^2 = X^3 + 6X^2 + 3X − 1, isomorphism (X, Y) ↦ (X + 2, Y) to R_9, lines
+  L_1 = ⟨e1−e4, e3−e5⟩, L_2 = ⟨e1−e5, e2−e4⟩, values f′(L_1) = −f_23(L_1) =
+  (15, −57) = P, f′(L_2) = −f_23(L_2) = −P; hence f′ = −f_23 exactly (the
+  earlier text called the values differences and said ±).
 - Depends on computation. The calibration uses one explicit evaluation at the
   member s = 3 (`frobenius-intersection`, `calibration()`).
 - Literature. Class theta^3/3!: Clemens–Griffiths, Proposition 13.1 (full
@@ -180,7 +194,7 @@ every certificate are in `verification/README.md`.
 - Open gaps. Torsion-freeness of H_1(S, Z) is due to Collino (LNM 947), not
   consulted; it is read only as recalled in Beauville §3 (secondary depth).
   Néron mapping property, BLR §1.2: book not accessible, locator
-  UNVERIFIED. Direct value of the functional (K4) pending.
+  UNVERIFIED.
 
 ### B6 `lem:smoothness`, `lem:detector`, `prop:independence`, `cor:independence`
 
@@ -196,7 +210,12 @@ every certificate are in `verification/README.md`.
   correlated way.
 - v1 proof route. Certificate-backed: `notes/C1308/rational_pair_97.json`,
   `notes/C1308/detector_rows.json`, `notes/C1322/K1/k1_independence_row.json`.
-- v2 target route. A fourth row at 1087 for a minor without a zero.
+- v2 target route. A fourth row at 1409 for a minor without a zero (1087
+  fails the odd-order hypothesis; K1's prime scan records #E(F_1087) = 1120).
+- Revision. Transport table `tab:transport` (generators, T_1, images,
+  logarithms) added, with the verifier `verification/transport_table.py`.
+  `rem:prime-choice` now requires odd #E(F_p) and records that residue 4 is
+  found in the span by the K1 prime scan but is not covered by `lem:detector`.
 - Depends on computation. Yes.
 - Open gaps. K1 shares the fixed-class evaluator, the detector row and the
   transport with the original computation. No structural reason for the two
@@ -206,9 +225,11 @@ every certificate are in `verification/README.md`.
 
 - Statement. No nontrivial rational combination of A and B is algebraically
   equivalent to zero over the algebraic closure or over the complex numbers.
-- Proof in manuscript. Section 5, in text, from B1 and the irreducibility of
-  the Hodge structure of the symmetric fifth power for a curve without
-  complex multiplication.
+- Proof in manuscript. Section 5, in text, from the lower bound
+  (`cor:independence`), freeness (`lem:torsion-free`) and the irreducibility
+  of the Hodge structure of the symmetric fifth power for a curve without
+  complex multiplication. It no longer passes through B1, so it does not
+  depend on the upper bound or on the octic value.
 - Review. "Standard and fine for non-CM E."
 
 ### B8 `prop:local-conditions`, `cor:cycles-in-selmer`, `lem:torsion-free`
@@ -255,6 +276,13 @@ every certificate are in `verification/README.md`.
 - Review. Architecture checked, including an internal sanity check (one
   moment coordinate vanishes identically on the units). K2: the moments of
   the two kernel units also vanish at 67033 and 88607.
+- Revision (referee major comment 2). All classes are θ-projections
+  e_θ = (1/6) Σ θ(σ)^{−j} σ^j with θ(σ) = 5; the rows are evaluated on
+  u_θ = Π σ^j(u)^{3^j}, a representative of −e_θ[u], as the certificate
+  does. The loc_7 test is applied to u_θ (PARI discrete log in
+  (O/P^3)^× ⊗ F_7, ratio to z_θ), not to u; the earlier form z − z^2/2 was
+  not what the certificate computes and was removed. The line-log matrices
+  (det 3 for θ, det 4 for θ^{−1}) are printed.
 - v1 proof route. Certificate-backed: `notes/C1308/selmer_basis.sha256`.
 - Depends on computation. Yes.
 
@@ -271,6 +299,17 @@ every certificate are in `verification/README.md`.
   `notes/C1308/report--hecke-value-estimate.org`.
 - Review. Class-number step, capitulation at 2 and 3, covolume identity and
   packing bound checked by hand.
+- Revision (referee major comment 4). The constant 256·12^4 is now derived in
+  the text as a product of five local factors (4 for the length-3 orbit,
+  12 n_v^2 per free orbit); the certificate's exact determinant agrees.
+  `lem:packing` now states the Gershgorin lower form (rounding < 0.51,
+  shift 25), the conservative Fincke–Pohst relaxation (41,368,797 vectors
+  visited, a superset of the ball), the relative-norm test u·σ^3(u) ≡ 1 at
+  four primes above 65731, and vol(B) ≥ 72770.78179…; the earlier text's
+  vol(B) > 72770 did not imply the bound 22,776,299 and has been corrected.
+  P_0 is printed as the certified interval [0.859331523172514,
+  0.859331523172515]. `lem:integrality` now splits Z_ℓ[Δ] by the factors of
+  x^6 − 1 instead of by characters (referee minor comment).
 - v1 proof route. Certificate-backed: `selmer_relative_regulator`,
   `hecke_value_estimate` (unit identities), `hecke_unit_separation`.
 - Depends on computation. Yes.
@@ -297,6 +336,10 @@ every certificate are in `verification/README.md`.
 - Literature. Continuation, entireness and functional equation of the Hecke
   L-function: Tate, Number theoretic background, (3.5.3)–(3.5.5) (cited
   from C1322; partial read, `literature-audit.md` record 34).
+- Revision (referee major comment 5). The contour formula is restricted to
+  c ≥ 7 (Stirling: the integrand is of size |t|^{25−4c} on Re w = 7); the
+  certificate uses c = 10, 11. Error budget table `tab:hecke-budget` added.
+  The certificate records the modulus of the finite-product value only.
 - Open gaps. No replay of the octic certificate outside the author's
   sessions; expected run time not recorded.
 
@@ -345,6 +388,11 @@ every certificate are in `verification/README.md`.
   of the local lemma: the conductor exponents 4 and 2 at 2 of E and E'
   (Tate's algorithm in PARI).
 - Depends on computation. Yes.
+- Revision. Error budget table `tab:central-budget` added. The stated
+  interval for L''(3) is computed by the certificate from unrounded balls;
+  from the rounded JSON entries one gets only (40.146577, 40.147006), which
+  also suffices; the text says so. The hypotheses of the four external
+  results in `lem:sym5-analytic` are stated before its proof.
 - Literature. Newton–Thorne II (Publ. IHÉS 134, 2021) Theorem A gives
   cuspidality of Sym^n for every regular algebraic non-CM cuspidal π of GL_2
   over Q, including those supercuspidal at some prime (paper I excluded
@@ -363,7 +411,8 @@ every certificate are in `verification/README.md`.
 
 ### B15 `rem:conditional-order`
 
-- Statement. Exact order two, conditional on three named hypotheses: the
+- Statement. Exact order two, conditional on the mod-29 computation (now
+  listed in the remark as input (0)) and three named hypotheses: the
   localized cohomology comparison for unitary groups of rank six and seven at
   the levels used; the transfer of Peng's reciprocity law to the integral
   boundary class; Lee's theorem as used. It also uses a 29-adic class that is
@@ -386,9 +435,13 @@ every certificate are in `verification/README.md`.
 - Proof in manuscript. Immediate from B13 and B1.
 - Control. K2 (`notes/C1322/K2/report--k2-cycles-against-descent.org`): the
   change of basis fitted at 23 and 97 predicted the graph row (5,2) at 653
-  from the unit row (2,2), committed before K1 measured it. Two independent
-  checks; chance 1/49 for a random plane. The comparison map of K2 is not
-  part of the manuscript.
+  from the unit row (2,2), committed before K1 measured it. Two scalar
+  conditions beyond the fit. The fitted matrix absorbs any fixed invertible
+  change, so K2 tests compatibility across primes and cannot detect an error
+  common to all primes (universal scale, fixed half-trace or transport
+  factor); the manuscript now says this and gives 1/49 only as a heuristic
+  with its random model. The comparison map of K2 is not part of the
+  manuscript.
 
 ## Novelty
 

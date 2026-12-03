@@ -144,6 +144,25 @@ extends to an entire function, bounded in every vertical strip of
 finite width, and \(\Lambda(s)=\Lambda(6-s)\).
 \end{lemma}
 
+The proof applies four external results, with these hypotheses.  (a)
+\cite[Theorem~A]{NewtonThorne}: for a regular algebraic cuspidal
+automorphic representation \(\pi\) of \(\GL_2(\mathbf A_\Q)\) without
+complex multiplication, \(\Sym^n\pi\) exists as a cuspidal automorphic
+representation of \(\GL_{n+1}(\mathbf A_\Q)\) for every \(n\ge1\),
+including when \(\pi\) is supercuspidal at some prime, as \(\pi_E\) is at
+\(2\).  (b) \cite[Th\'eor\`eme~(A) and Corollaire~0.8]{Carayol}:
+local--global compatibility at every prime \(p\ne\ell\) for the
+\(\ell\)-adic representation attached to a cuspidal holomorphic newform
+of weight at least two.  (c) \cite[Th\'eor\`eme~1.3]{Henniart}: the
+local Langlands correspondence for \(\GL_n\) over a \(p\)-adic field
+preserves \(L\)- and \(\varepsilon\)-factors of pairs and commutes with
+contragredients.  (d) \cite[Theorem~9.1]{Cogdell}: for a cuspidal
+automorphic representation \(\Pi\) of \(\GL_n(\mathbf A)\), \(n\ge2\), and a unitary
+character \(\chi\) of \(\GL_1(\mathbf A)\), the completed
+\(L(s,\Pi\times\chi)\) is entire, bounded in vertical strips of finite
+width, and satisfies the functional equation with
+\(\varepsilon(s,\Pi\times\chi)\).
+
 \begin{proof}
 The curve \(E\) is modular \cite{BCDT}, as used in
 \cite[Corollary~B]{NewtonThorne}: there is a cuspidal automorphic
@@ -254,28 +273,61 @@ Euler's constant, and \(\beta'=(\log G)''(0)=\pi^2/2-9/4\), expanding
 \[
  L''(3)=[z^2]\,\Phi+(\beta^2-\beta')\,L(3),\qquad L(3)=\tfrac12\,\Phi(0).
 \]
-The certificate \texttt{central\_derivative} encloses \(\Phi(0)\) and
-\([z^2]\Phi\) and obtains
+Numerically \(Q=103.543319\ldots\), \(\beta=5.408343\ldots\) and
+\(\beta^2-\beta'=26.565373\ldots\).  The certificate
+\texttt{central\_derivative} evaluates the two finite sums in balls,
+widens them by the three bounds, and obtains
+Table~\ref{tab:central-budget}.  It computes \(L''(3)\) from the
+unrounded balls and records the interval
 \[
  |L(3)|<0.000008,\qquad 40.146611<L''(3)<40.146971 .
 \]
-Since \(\Phi\) is even, \(L\) vanishes to even order at \(s=3\), and
-\(L''(3)\ne0\) excludes order four or more.
+From the rounded entries of the table alone one obtains the wider
+interval \(40.146577<L''(3)<40.147006\), which suffices.  Since \(\Phi\)
+is even, \(L\) vanishes to even order at \(s=3\), and \(L''(3)\ne0\)
+excludes order four or more.
 \end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \(k=1\): \(\Phi(0)\) & \(k=3\): \([z^2]\Phi\)\\
+\midrule
+(1) coefficients \(n>320000\) & \(\le1.4\cdot10^{-5}\) & \(\le10^{-6}\)\\
+(2) discretization, \(h=1/7\) & \(\le10^{-6}\) & \(\le10^{-6}\)\\
+(3) grid \(|j|>210\) & \(\le10^{-6}\) & \(\le10^{-6}\)\\
+rounding (\(96\)-bit balls) & inside the ball & inside the ball\\
+enclosure & \(|\Phi(0)|<1.6\cdot10^{-5}\) & \([40.146790,\,40.146793]\)\\
+\bottomrule
+\end{tabular}
+\caption{Error budget of the central derivative.  The bounds (1)--(3)
+are recorded rounded up to multiples of \(10^{-6}\); the tail (1)
+dominates at \(k=1\).  The enclosure
+of \(\Phi(0)=2L(3)\) is that of \(L(3)\), rounded outward.}
+\label{tab:central-budget}
+\end{table}
 
 \begin{remark}[Exact order two is conditional]\label{rem:conditional-order}
 % CONDITIONAL.  Do not promote to a theorem.  Verdict of the internal
 % cold referee on this claim: "Unproved.  I found no error."  The
 % referee recommends a separate conditional paper for this argument.
 We do not know whether \(L(\Sym^5E,3)=0\).  The following conditional
-argument is recorded in the source notes and has not been checked by a
-specialist.  Let \(F=\Q(\sqrt3,\sqrt{-11})\) and \(F^+=\Q(\sqrt3)\).
-By Artin formalism \(L_F(\Sym^5E,s)\) is the product of \(L(s)\) and
-the \(L\)-functions of the symmetric fifth powers of the quadratic
-twists of \(E\) by \(3\), \(-11\) and \(-33\).  A graph-functional
-computation with coefficients modulo \(29\), not among the certificates
-of this paper, gives a nonzero class of the cycle \(A\) in the
-\(29\)-adic Selmer group over \(F\).  Assume the following.
+argument is not part of the proofs of this paper and has not been
+checked by a specialist.  Let \(F=\Q(\sqrt3,\sqrt{-11})\) and
+\(F^+=\Q(\sqrt3)\).  By Artin formalism \(L_F(\Sym^5E,s)\) is the
+product of \(L(s)\) and the \(L\)-functions of the symmetric fifth
+powers of the quadratic twists of \(E\) by \(3\), \(-11\) and \(-33\).
+The argument has four unproved inputs: the three assumptions below and
+the following computation, which is not among the computations of this
+paper and is not in its supplement.
+\begin{enumerate}
+\item[(0)] \emph{A class modulo \(29\).}  A graph-functional computation
+  with coefficients modulo \(29\) gives a nonzero class of the cycle
+  \(A\) in the \(29\)-adic Selmer group over \(F\).
+\end{enumerate}
+Assume (0) and the following.
 \begin{enumerate}
 \item \emph{Localized comparison.}  For the unitary groups of rank six
   and seven over \(F^+\) attached to \(F\), with signature

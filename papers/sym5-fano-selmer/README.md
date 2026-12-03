@@ -1,9 +1,8 @@
 # Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve
 
-**Status: v1 draft, December 2026.** Tavis Rudd. The manuscript has complete
-statements and proofs. It has not had its literature audit or its cold referee
-read, and it is not released. The release form of this README is written in
-the release phase of the task card.
+**Status: revised draft, December 2026.** Tavis Rudd. The manuscript has
+complete statements and proofs and has been revised after one referee report.
+It is not released.
 
 [Read the draft](sym5_fano_selmer.pdf)
 
@@ -35,9 +34,12 @@ conditional remark.
 ## Proof and evidence boundary
 
 Both theorems depend on certified computations. Section 7 of the manuscript
-lists every computation, what it establishes and what its verifiers share,
-together with four controls that reach the decisive numbers by a second route.
-The fourth control is partial. Bibliographic fields that have not been checked
+says, for every computation, whether it produces a result or verifies a
+witness, what is exact and what is a rigorous numerical bound, and which
+second route exists; it also describes four controls that reach the decisive
+numbers by a second route. The computational supplement in `verification/`
+contains every program, compact output and replay command; it will be archived
+with the article. Bibliographic fields that have not been checked
 against a source are marked `UNVERIFIED` in `refs.bib` and appear so in the
 bibliography of the draft.
 
@@ -59,17 +61,8 @@ make check    # also fails on any LaTeX warning
 - `claim-proof-novelty-ledger.md`: one row per claim with labels, proof
   status, review verdicts and controls. Novelty verdicts are its rows N1-N3
   only; this README carries none.
-- `literature-audit.md`: audit skeleton, the imports the draft cites, and the
-  searches still required.
-- `verification/README.md`: every certificate bundle with paths, hashes and
-  replay commands.
-
-## Source task cards
-
-- C1322 (`notes/C1322/`): this paper; controls K1 to K4.
-- C1308 (`notes/C1308/`): `report--176c2-basis-reader.org`,
-  `2026-12-01-fable-cold-referee-report.md`, `2026-12-01-referee-response.md`.
-- C1305 and C1307: the cycle construction and the Frobenius-graph calibration.
-- Lane outline: `notes/cubic-threefolds/findings.org`, anchors `#basis` and
-  `#analytic`.
-- Companion manuscript, cited in one remark: `papers/elliptic-integral-hodge/`.
+- `literature-audit.md`: the literature audit, the imports the draft cites,
+  and their read depth.
+- `verification/`: the computational supplement. Its `README.md` gives every
+  program with its role, replay command and run time; `SHA256SUMS` lists the
+  hash of every file.

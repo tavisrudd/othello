@@ -256,14 +256,47 @@ The map \(f'\) is odd under \(\iota\) and even under \(\kappa\).  As in
 the proof of Proposition~\ref{prop:edge-maps}, the image of \(f'^*\) on
 \(H^1\) is \((e_2-e_3)\otimes U_\ell\), the image of \(f_{23}^*\).  At
 the member \(s=3\), where \(R_9\) is the curve \(y^2=x^3-9x+9\) without
-complex multiplication, there is an explicit isomorphism
-\(R'\cong R_9\), and the evaluation of \(f'\) and \(f_{23}\) on two
-lines shows that \(f'=\pm f_{23}\) up to translation: the two
-differences of values are the points \((15,\mp57)\) and \((15,\pm57)\),
-of infinite order.  This evaluation is in the certificate
-\texttt{frobenius-intersection} of
-Section~\ref{sec:computational-checks}.  Hence the degree is \(16\) at
-\(s=3\).  The marked members with \(X_s\) smooth and \(D\), \(R_z\)
+complex multiplication, we show that \(f'=-f_{23}\) after an
+isomorphism \(R'\cong R_9\); then the degree computed above is the
+degree of \(f_{45}^*[0]\cdot f_{23}^*[0]\).
+
+\emph{The two maps are proportional.}  Fix an isomorphism of \(R'\) with
+\(R_9\), and write \(S=S_3\).  Then \(f'\) and \(f_{23}\) are maps
+\(S\to R_9\), so
+\(f'=\alpha'\circ a+c'\) and \(f_{23}=\alpha\circ a+c\) for the Albanese
+map \(a\), points \(c,c'\) and homomorphisms
+\(\alpha,\alpha'\colon\Alb(S)\to R_9\).  A homomorphism is determined
+by its pullback on \(H^1\), and by \eqref{eq:W-isotypic} and
+Proposition~\ref{prop:edge-maps}(2) the pullbacks are maps
+\(H^1(R_9)\to W\otimes U\) of Hodge structures.  Since
+\(\operatorname{End}(R_9)=\Z\), such a map has the form
+\(\xi\mapsto w\otimes\upsilon(\xi)\) for a unique \(w\in W_\Q\), and its
+image is \(w\otimes U\).  The images of \(f'^*\) and \(f_{23}^*\) are
+both \((e_2-e_3)\otimes U\), so \(b\alpha'=a_0\alpha\) for coprime
+integers \(a_0,b\) with \(b\ne0\).
+
+\emph{The witness.}  In the coordinates of the certificate the curve
+\(D\) at \(s=3\) is \(r^2=F(1-u^2)\) with \(F(x)=x^3-9x+9\), so that
+\(\rho(u,r)=(1-u^2,r)\) lands in \(R_9\colon y^2=F(x)\).  The quotient by
+\((u,r)\mapsto(-u,-r)\) is \(R'\colon Y^2=X^3+6X^2+3X-1\), with
+\(X=u^{-2}\), \(Y=ru^{-3}\), and \((X,Y)\mapsto(X+2,Y)\) is an
+isomorphism \(R'\to R_9\).  Let \(L_0\) be the line spanned by
+\(e_2-e_3\) and \(e_4-e_5\) in the six coordinates, and let
+\(L_1=g_1L_0\), \(L_2=g_2L_0\) with \(g_1=021435\) and \(g_2=031524\) in
+one-line notation; both lines are defined over \(\Q\), and
+\(L_1=\langle e_1-e_4,e_3-e_5\rangle\),
+\(L_2=\langle e_1-e_5,e_2-e_4\rangle\).  With \(P=(15,-57)=2\cdot(-3,3)\),
+the certificate \texttt{frobenius-intersection} finds
+\[
+ f'(L_1)=P,\quad f_{23}(L_1)=-P,\qquad f'(L_2)=-P,\quad f_{23}(L_2)=P .
+\]
+Taking differences, \(b\cdot2P=a_0\cdot(-2P)\), and \(x(2P)=1491/361\) is
+not integral, so \(P\) has infinite order by the Nagell--Lutz theorem.
+Hence \(a_0=-b\), so \(\alpha'=-\alpha\), and evaluating at \(L_1\)
+gives \(c'=-c\).  Thus \(f'=-f_{23}\) exactly, and \((f_{45},f')\) is
+\((f_{45},f_{23})\) followed by \(1\times[-1]\), which fixes the divisor
+\([0]\).  Hence the degree of \(f_{45}^*[0]\cdot f_{23}^*[0]\) is \(16\)
+at \(s=3\).  The marked members with \(X_s\) smooth and \(D\), \(R_z\)
 nonsingular form a connected family in characteristic zero, over which
 the edge maps are morphisms to the abelian scheme of the curves
 \(R_z\), and the intersection number of the two divisor classes
@@ -666,9 +699,43 @@ Table~\ref{tab:raw}, computed from the enumerated fixed lines.  The two
 markings agree, so the half-sum has the same value.  By
 Theorem~\ref{thm:graph-functional}(2) the point for \(A\) is
 \(9\,\kappa_0\phi_z\) of the root point and the point for \(B\) is
-\(\kappa_0\kappa_w\) of the root point.  The certificates carry out
-these transports and take logarithms with respect to \(G_p\).
+\(\kappa_0\kappa_w\) of the root point.  Table~\ref{tab:transport}
+carries out these transports.  On each root curve let \(G_R\) be the
+lexicographically first point of full order \(n=\#R(\F_p)\), and \(T_1\)
+the point of \(R(\F_p)[7]\) with \(\log_{G_R}\) equal to \(1\), that is,
+\(T_1=eG_R\) with \(e\equiv1\pmod7\) and \(e\equiv0\pmod{n/7}\).  The
+root point is \(\ell_RT_1\), with \(\ell_R\) the last column of
+Table~\ref{tab:raw}; its image is \(\ell_R\,\tau(T_1)\), where \(\tau\)
+is \(\kappa_0\phi_z\) or \(\kappa_0\kappa_w\), and
+\(\log_{G_p}\) of the image is \(9\mu\ell_R\) or \(\mu\ell_R\) with
+\(\mu=\log_{G_p}\tau(T_1)\).
 \end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rclccccc@{}}
+\toprule
+\(p\) & source & root curve mod \(p\) & \(G_R\) & \(T_1\) &
+  \(\tau(T_1)\) & \(\mu\) & \(\ell_R\mapsto\log\)\\
+\midrule
+23  & \(z\) & \(y^2=x^3+18x+13\)   & \((0,6)\)   & \((16,2)\)   & \((5,2)\)    & 4 & \(0\mapsto0\)\\
+23  & \(w\) & \(y^2=x^3+21x+12\)   & \((0,9)\)   & \((5,14)\)   & \((4,12)\)   & 2 & \(4\mapsto1\)\\
+97  & \(z\) & \(y^2=x^3+96x+69\)   & \((10,34)\) & \((54,57)\)  & \((10,15)\)  & 1 & \(5\mapsto3\)\\
+97  & \(w\) & \(y^2=x^3+84x+70\)   & \((11,26)\) & \((79,1)\)   & \((81,51)\)  & 2 & \(0\mapsto0\)\\
+653 & \(z\) & \(y^2=x^3+574x+439\) & \((1,19)\)  & \((24,72)\)  & \((42,550)\) & 6 & \(1\mapsto5\)\\
+653 & \(w\) & \(y^2=x^3+272x+386\) & \((0,87)\)  & \((417,13)\) & \((42,103)\) & 1 & \(2\mapsto2\)\\
+\bottomrule
+\end{tabular}
+\caption{Transport of the graph functional from the root curves to
+\(E\).  For the source \(z\) the map \(\tau=\kappa_0\phi_z\) has degree
+three and the value is \(9\mu\ell_R\bmod7\); for \(w\) the map
+\(\tau=\kappa_0\kappa_w\) is an isomorphism and the value is
+\(\mu\ell_R\).  Here \(\mu=\log_{G_p}\tau(T_1)\) with \(G_p\) as in
+Proposition~\ref{prop:independence}, and \(n=21,105,651\).  The images
+use the reductions of \(\phi_z\), \(\kappa_0\) and of \(c=-21/11\).}
+\label{tab:transport}
+\end{table}
 
 \begin{corollary}[Independence modulo seven]\label{cor:independence}
 The images of \(\cl(A)\) and \(\cl(B)\) in \(H^1(\Q,T)\otimes\kk\) are
@@ -696,8 +763,18 @@ Problem~\ref{prob:zeros}.
 
 \begin{remark}[Choice of primes]\label{rem:prime-choice}
 A prime \(p\) gives a complete row by this method when \(-11\) is a
-square modulo \(p\), the curve \(E\) is eligible at \(p\), the residue
-of \(p\) modulo seven is \(2\), \(4\) or \(6\), and the four marked
-cubics are smooth.  The first three conditions hold below \(1500\)
-exactly for \(p=23,97,653,1087,1409,1453\).
+square modulo \(p\), the curve \(E\) is eligible at \(p\) with
+\(\#E(\F_p)\) odd, the residue of \(p\) modulo seven is one for which
+\(\mathsf D\) lies in the span of the forms \(m_{g,i}\), and the four
+marked cubics are smooth.  Lemma~\ref{lem:detector} establishes the span
+condition for the residues \(2\) and \(6\).  The residue \(4\) has the
+same fixed-index set as the residue \(2\) (Remark~\ref{rem:why-graphs}),
+since \(2\) and \(4\) both have order three modulo seven; the prime scan
+recorded in the certificate of control K1 runs the detector computation
+at every prime below \(1500\) at which \(-11\) is a square and \(E\) is
+eligible, and finds the span condition exactly at the residues \(2\),
+\(4\), \(6\).  Below \(1500\) the conditions other than smoothness hold
+exactly for \(p=23,97,653,1409,1453\); the prime \(1087\equiv2\) fails
+because \(\#E(\F_{1087})=1120\) is even.  Smoothness of the marked
+cubics has been checked only at \(23\), \(97\) and \(653\).
 \end{remark}

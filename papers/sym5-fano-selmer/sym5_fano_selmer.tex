@@ -43,10 +43,13 @@
 \newcommand{\ZZ}{\Z_{(7)}}
 \newcommand{\kk}{\F_7}
 
-% Marked placeholder for text that waits on another task.  Each use names
-% the task.  Remove every use before submission.
-\newcommand{\pending}[1]{\par\smallskip\noindent
-  {\small\textsf{[Pending: #1]}}\par\smallskip}
+% The computational supplement is archived with this article.  When the
+% archive receives its DOI, set it here, e.g.
+% \def\supplementdoi{10.5281/zenodo.NNNNNNN}; the citation then appears
+% wherever \supplementcite is used.  Empty means no DOI is printed.
+\def\supplementdoi{}
+\newcommand{\supplementcite}{\ifx\supplementdoi\empty\else\
+  (\href{https://doi.org/\supplementdoi}{\texttt{doi:\supplementdoi}})\fi}
 
 \emergencystretch=3em
 
