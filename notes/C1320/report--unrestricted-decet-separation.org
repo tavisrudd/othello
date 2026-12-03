@@ -188,3 +188,24 @@ section. This test keeps the possible content in the labelled kernel.
 It applies at two without dividing the symmetric and alternating
 parts by two. Existence of a detecting outer configuration for every
 functional is still open.
+
+* A computable precision for the two-row quadric
+:PROPERTIES:
+:ID: org:01a23e27-356e-7501-9cb5-d74dfe6cf9aa
+:ADDED: [2026-12-03 Thu 16:04]
+:END:
+
+Keep the preceding fixed outer rows, two-plane and functional with \(\lambda\ne0\). Solve its affine linear lattice condition by Smith reduction over \(O=\mathbf Z_p\). An empty solution set rejects the plane. When the three columns \(D_{11},D_{12}+D_{21},D_{22}\) are independent over \(\mathbf Q_p\), the solution set is a bounded lattice coset \(T=x_0+L\) in three variables. Choose integers \(d\ge1,e\ge0\), directly from this lattice, with \(p^dO^3\subset L\) and \(T\subset p^{-e}O^3\). Then
+\[
+ T\cap\{ac=b(b+1)\}\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ ac-b(b+1)\equiv0\pmod {p^d}
+ \text{ on some class in } T/p^{d+e}O^3.
+\]
+The number of residue classes is at most \(p^{3(d+2e)}\); the actual index of the lattice gives a sharper enumeration count. This test has no unknown precision or nonsingularity exception at two. It is a local decision for the particular outer rows and plane.
+
+To verify it, write \(q=ac-b(b+1)\). Changing an input by \(p^{d+e}\) preserves \(q\bmod p^d\) because all three inputs have valuations at least \(-e\). At an approximate zero with \(q\in p^dO\),
+\[
+ (2b+1)^2-4ac=1-4q\in O^\times.
+\]
+It follows that at least one of \(c,-(2b+1),a\), the three partial derivatives, has valuation at most zero. Call that derivative \(h\) and vary only its coordinate by \(p^d t\). After dividing by \(p^d h\), the resulting equation is \(q/(p^dh)+t+ut^2=0\) with constant in \(O\) and \(u\in pO\). It has a unique simple root modulo \(p\), hence a root in \(O\) by Hensel's lemma. The correction stays inside the original coset. The forward implication follows by reduction. The same correction works on an unbounded affine solution set when a finite denominator bound on candidate inputs is supplied separately; independence of the three columns provides that bound automatically here. See [[https://stacks.math.columbia.edu/tag/04GM][Stacks Project, Lemma 10.153.9]] for the lifting argument.
