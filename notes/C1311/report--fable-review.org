@@ -1372,20 +1372,21 @@ products, one further order each. The same reasoning gives
 \(p^{\min d_i}\) for distinct branches: the shallowest slot sets the
 weight of one order of vanishing.
 
-What this does not explain is the intercept: why both binary families
-give \(N-2\) and not \(N\) or \(N-3\). The intercept is a function of
-the contacts among the rays. One observation that might be a law: in
-both families the smallest pendant length of the hull is \(N-3\), and
-\(N-2\) is the distance from a deepest leaf to the hull of the others
-with its nearest sibling removed. I could not derive this.
+For \(N\ge3\), both binary families have shortest pendant arm \(N-2\).
+In the first list, \(t\) and \(t+4\) for \(0\le t<4\) coincide modulo
+four and separate modulo eight. The last common vertex is at depth two.
+In the second list the four even \(F(t)\) rays have the same last split,
+and the other four rays split from their nearest neighbours at depth one.
+This identifies the tree statistic matching the certified exponent
+\(\max(0,N-2)\). A proof that pendant lengths govern the quotient on a
+wider class of trees remains open. See the
+[[file:../C1318/report--ej-tt-paper-a.org::*C1 The pendant-arm law for H/Π (new task; highest EV of this pass)][pendant-arm proposal]]
+and the [[file:../C1320/report--clustered-image-test.org][clustered octet with two invariant factors]].
 
-- Reinterprets: the shift argument in the depth-gap section; the slope
-  table.
-- Test: compute the intercept for a few other eight-ray sets at two and
-  at three and fit it against tree functionals (minimum pendant,
-  pendant after removing a sibling, total contact). The general
-  conjecture to test is that every elementary divisor of \(H\) modulo
-  products is piecewise linear in the edge lengths of the hull.
+- Reinterprets: the shift argument in the depth-gap section and the slope table.
+- Test: compare the largest elementary divisor and the other elementary
+  divisors separately against tree lengths. The general conjecture to
+  test is that their exponents are piecewise linear in the edge lengths.
 - Confidence: high for the slopes, low for any formula for the
   intercept.
 

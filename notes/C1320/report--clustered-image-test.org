@@ -17,6 +17,10 @@ Fix rays \((0,8,13,21,26,37,38,41)\). Let \(H\) be the saturated octet invariant
 
 Entries denote cyclic invariant factors. In the first and third octets the two pin sets \(\{1,3,4,5,6\}\) and \(\{1,2,3,5,7\}\) already suffice. On the middle octet adding \(\{1,2,5,7,8\}\) gives index two, and adding the other 53 kernels gives no further improvement. The ordinary cubic Veronese four-plane generates the remaining class. The particular derivative four-plane that wins the [[file:report--octet-last-row.org][second-order test]] lies in \(L\). The two computations therefore detect complementary directions. These three octets were already known to satisfy integral association; the result identifies which part is forced by the five-pin theorem and gives a concrete failure of sufficiency for the marked kernels alone.
 
+The middle octet also constrains the [[file:../C1318/report--ej-tt-paper-a.org][pendant-arm proposal and free-row test]]. Its eight marked slots are distinct leaves. Indeed the depth at which ray \(i\) last meets another ray is \(\max_{j\ne i}v_2(t_i-t_j)\); in the listed order these depths are \(3,3,3,4,2,4,2,2\). Subtracting from the eight slot depths gives pendant lengths \(6,8,8,4,6,7,6,10\). Thus \(2^{\min\rho}=16\) agrees with the /exponent/ of \(H/P\); the certified group has order 32 and needs two generators. An all-leaf hypothesis alone cannot imply the cyclic order law. Whether the shortest arm predicts the exponent on a specified class of all-leaf octets is a separate question.
+
+For a fixed integral free-row matrix, the permanent expansion puts its raw image in the divisor-product lattice. If its reduction modulo two has the same rank in \(H/2H\) as over \(\mathbf Q_2\), its nonzero Smith factors are units and local saturation adds no new direction. Thus a search for new directions can discard such fibres. On the remaining fibres the test is whether primitive normalization detects the particular surviving functional.
+
 * Certificate and independent checks
 :PROPERTIES:
 :ID: org:01a23c6f-23b6-74f1-97ae-47c3b87c4da5
