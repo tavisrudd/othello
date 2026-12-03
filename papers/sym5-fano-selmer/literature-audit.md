@@ -1,6 +1,6 @@
 # Literature audit
 
-**Status: skeleton. The formal audit has not been run.** This file follows
+**Status: skeleton, updated for the v1 draft (December 2026). The formal audit has not been run.** This file follows
 `notes/literature-audit-conventions.md`. Until it is complete, no manuscript,
 README or summary may carry a novelty, priority or "to our knowledge"
 sentence for this paper. The ledger currently holds no novelty statement.
@@ -22,24 +22,52 @@ absence of prior work in three places:
 The paper also imports results whose statements must be verified against the
 sources at theorem level, whether or not a novelty claim is made.
 
-## Sources named so far
+## Sources cited by the v1 draft
 
-None of these has a read-depth record for this paper. Depths below describe
-what the source task and its referee reports say they used.
+None of these has a read-depth record for this paper, and the drafting
+session read none of them. Depths below describe what the source tasks and
+their referee reports say they used. "Cache" is the shared literature cache
+`/tmp/persistent/tavis/lit-search`; hashes are the first sixteen hex digits of
+the SHA-256 in its manifest. Every `refs.bib` entry whose note begins
+UNVERIFIED must be completed and checked here before release.
 
-| Source                                               | Read depth                                                  | Access                                               |
-|------------------------------------------------------|-------------------------------------------------------------|------------------------------------------------------|
-| Hartlieb, special subvarieties (pencil)              | secondary only: through the six-axis companion bibliography | not checked in the cache for this skeleton           |
-| Fassina, infinitesimal invariant at the Fermat cubic | secondary only: through `notes/C1305`                       | not checked                                          |
-| Newton–Thorne, symmetric power functoriality         | secondary only: named in the cold referee report            | not checked                                          |
-| Nizioł, comparison theorem                           | secondary only: named in the cold referee report            | not checked                                          |
-| Peng, Beilinson–Bloch–Kato for polarized motives     | partial in the source task (Theorems 4.2.1, 5.1.8, §5.1)    | cache key `arXiv:2509.18615`; hash not recorded here |
-| Lee, partial Frobenius on Shimura varieties          | partial in the source task (Section 2, Theorem 2.0.1)       | personal web page; not cached                        |
-| Yang–Zhu (arXiv:2505.04329v2)                        | secondary only: named in the referee response               | not checked                                          |
-| Buhler–Schoen–Top, symmetric cube                    | secondary only: named by the cold referee, not read         | not checked                                          |
-| Collino–Naranjo–Pirola, Fano cycle                   | secondary only: named by the cold referee, not read         | not checked                                          |
+| Key in `refs.bib`       | Used for                                                  | Read depth recorded in the source tasks                    | Access                                       |
+|-------------------------|-----------------------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+| `Hartlieb`              | the pencil; H^1 of the Fano surface as W tensor a plane   | partial (Proposition 5.7, Remark 5.8)                      | cache `arXiv:2304.03214`, `3e6e55c0277b44fa` |
+| `AltmanKleiman`         | smoothness of the Fano scheme in every characteristic     | none; not named in the source notes                        | not identified                               |
+| `RoulleauTate`          | class theta^3/3! of the Fano surface                      | cited by link in `notes/C1307`                             | personal web page; not cached                |
+| `BeauvillePi1`          | H_1 torsion-free; index two of the exterior square in H^2 | cited by link (Section 3, Proposition 2, Corollary 3)      | personal web page; not cached                |
+| `BLR`                   | Néron mapping property                                    | cited by link (Section 1.2)                                | not cached                                   |
+| `Jannsen`               | continuous étale cohomology and cycle classes             | none; not named in the source notes                        | not identified                               |
+| `Niziol`                | Abel–Jacobi classes at good reduction lie in H^1_f        | cited by link (Theorem 3.2)                                | personal web page; not cached                |
+| `BlochKato`             | definition and dimension of H^1_f                         | named without data                                         | not identified                               |
+| `TrefethenWeideman`     | error of the trapezoidal rule in a strip                  | cited by link (Section 5)                                  | personal web page; not cached                |
+| `NewtonThorne`          | cuspidality of the symmetric fifth power                  | cited by DOI in `notes/C1308`; theorem number not recorded | not cached                                   |
+| `Peng`                  | conditional remark only                                   | partial (Theorems 4.2.1, 5.1.8, Section 5.1)               | cache `arXiv:2509.18615`, `795c10380efbcf92` |
+| `Lee`                   | conditional remark only                                   | partial (Section 2, Theorem 2.0.1)                         | personal web page; not cached                |
+| `YangZhu`               | conditional remark only                                   | secondary only                                             | cache `arXiv:2505.04329`, `16020a25c17633ba` |
+| `LTXZZ`                 | conditional remark only                                   | partial (Section 3.2, Proposition C.3.1)                   | cache `arXiv:1912.11942`; hash not copied    |
+| `KMSW`                  | conditional remark only                                   | cited by theorem number (1.6.1, 1.7.1)                     | not cached                                   |
+| `EllipticIntegralHodge` | one remark, for context                                   | companion manuscript of this repository                    | `papers/elliptic-integral-hodge`             |
 
-Only the conditional remark on exact order two uses Peng, Lee and Yang–Zhu.
+Named in the source notes or by the internal referee and not cited in the
+draft; each needs a read before the related-work paragraph is written:
+Collino–Naranjo–Pirola (Fano normal function); Fassina (`refs.bib` entry
+`Fassina`, cache `arXiv:2611.12276`, `08cafb8f754064e9`); Buhler–Schoen–Top
+(symmetric cube); Martin–Watkins (cache `arXiv:math/0604095`,
+`516f84e2eb35a29e`); Ellenberg–Logan–Srinivasan (arXiv:2412.02015);
+Schaefer–Stoll (descent through induced modules); González-Avilés
+(arXiv:math/0605586, capitulation and unit cohomology); Watkins (Hecke root
+numbers); Dokchitser (arXiv:math/0207280).
+
+Statements used as standard without any citation in the draft, to be sourced
+by the audit: compatibility of l-adic cycle classes with specialization on a
+smooth proper scheme over a discrete valuation ring; the analytic class-number
+formula and the conductor–discriminant formula; the classification of the
+five common transversals of two skew lines on a smooth cubic surface.
+
+Only the conditional remark on exact order two uses Peng, Lee, Yang–Zhu,
+Liu–Tian–Xiao–Zhang–Zhu and Kaletha–Mínguez–Shin–White.
 
 ## Searches still required
 
@@ -72,5 +100,6 @@ Only the conditional remark on exact order two uses Peng, Lee and Yang–Zhu.
 Surfaces that would repeat a novelty statement: the manuscript introduction,
 `claim-proof-novelty-ledger.md`, `README.md`, `papers/papers-index.md`,
 `papers/papers-planning.md`, `notes/C1308/2026-12-01-research-summary.md`,
-`notes/cubic-threefolds/findings.org`. At scaffold time the ledger and the
-manuscript carry none.
+`notes/cubic-threefolds/findings.org`. The v1 draft, its README and the ledger
+carry none; the introduction has a marked placeholder for the related-work
+paragraph.

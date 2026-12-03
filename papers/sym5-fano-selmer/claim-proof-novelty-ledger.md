@@ -1,225 +1,334 @@
 # Claim, proof, and novelty ledger
 
-Status of this ledger: draft scaffold. It is the single home of every novelty
-statement for this paper (`notes/literature-audit-conventions.md`, "Novelty
-text has one home"). **No novelty or priority statement exists for this
-paper.** The internal referee records that no priority sentence appears in
-the notes and that one needs an audit first; `literature-audit.md` lists the
-searches required.
+Status of this ledger: v1 draft, December 2026, in step with
+`sym5_fano_selmer.tex` and its sections. It is the single home of every
+novelty statement for this paper (`notes/literature-audit-conventions.md`,
+"Novelty text has one home"). **No novelty or priority statement exists for
+this paper.** The literature audit has not been run; `literature-audit.md`
+lists the searches required. The manuscript, its README and this ledger carry
+no sentence of the form "to our knowledge", "first" or "new" as a claim.
 
 Review verdicts are those of the internal cold referee
 `notes/C1308/2026-12-01-fable-cold-referee-report.md` (sections C1 to C4; its
 recommendation was major revision with the two headline claims treated
-separately) and of `notes/C1308/2026-12-01-referee-response.md`. There has
-been no external referee and no Lean formalization.
+separately), of `notes/C1308/2026-12-01-referee-response.md`, and of the four
+controls requested by that referee, `notes/C1322/K1` to `K4` (2026-12-03).
+The verdicts apply to the source reports. The manuscript text itself has had
+no cold read yet (C1322 phase 5). There has been no external referee and no
+Lean formalization.
 
-Version plan. In v1 the theorems are computer-assisted and cite the existing
-certificates as external verification artifacts. In v2 each decisive number
-has an independent second route, and wherever a structural argument is known
-it is the proof of record. "Depends on computation" says whether the claim
-would be unproved today without the certificate.
+Version plan. In v1 the theorems are computer-assisted and cite the committed
+certificates, with K1 to K3 as second routes and K4 partial. "Depends on
+computation" says whether the claim would be unproved today without a
+certificate. "Proof in manuscript" is one of: proved in text; computer-assisted
+(a text proof that cites named certificates); conditional.
 
 Scope. Held back from this manuscript: the mirror-field descent, the
 Fricke-seed family over the field of the square root of 94, and the
-Heegner-point computations.
+Heegner-point computations. The density statement for the reciprocal family
+and the very-general complex nonvanishing of the source tasks are also not in
+the manuscript.
 
 ## Summary
 
-| ID  | Label                      | Claim in brief                                                      | Review verdict                     | Depends on computation |
-|-----|----------------------------|---------------------------------------------------------------------|------------------------------------|------------------------|
-| B1  | `thm:selmer-basis`         | A and B form a basis of the integral seven-adic Selmer lattice      | no error found; probably correct   | yes                    |
-| B2  | `prop:sym5-projector`      | The Fano cycle is null-homologous with class in the symmetric fifth | step checked in the basis proof    | no                     |
-| B3  | `prop:reciprocal-pair`     | Two rational cycles on one E^5, integral at seven                   | sampled                            | partly                 |
-| B4  | `prop:graph-functional`    | Frobenius-graph functional on unramified classes                    | no error found                     | no                     |
-| B5  | `prop:arithmetic-diagonal` | Functional computed by weighted fixed-line counts                   | no error found; write-up requested | no                     |
-| B6  | `prop:independence`        | Rows (0,1) and (3,*) at 23 and 97; determinant 4 modulo 7           | credible; one fragile point        | yes                    |
-| B7  | `prop:griffiths`           | Independence modulo algebraic equivalence                           | standard                           | through B6             |
-| B8  | `prop:local-conditions`    | Local conditions at 2, 7, 11 and elsewhere                          | checked by hand                    | no                     |
-| B9  | `prop:induced`             | Residual representation inside an induced module                    | checked by hand                    | no                     |
-| B10 | `prop:unit-kernel`         | Four unit directions, two equations, kernel of rank two             | architecture checked               | yes                    |
-| B11 | `prop:class-number`        | Class-number identity and unit-index bound                          | checked by hand                    | yes                    |
-| B12 | `prop:hecke-value`         | Certified enclosure of the octic Hecke value                        | set-up checked; not replayed       | yes                    |
-| B13 | `thm:upper-bound`          | Selmer dimension at most two, no Riemann hypothesis                 | credible; architecture checked     | yes                    |
-| B14 | `thm:analytic-order`       | Central order of the symmetric fifth L-function is zero or two      | accepted; certificate replayed     | yes                    |
-| B15 | `rem:conditional-order`    | Exact order two                                                     | not established; conditional       | n/a                    |
+| ID  | Labels                                                                                          | Claim in brief                                                   | Proof in manuscript      | Review and controls                              | Depends on computation |
+|-----|-------------------------------------------------------------------------------------------------|------------------------------------------------------------------|--------------------------|--------------------------------------------------|------------------------|
+| B1  | `thm:selmer-basis`                                                                              | cl(A), cl(B) are a basis of the integral Selmer lattice          | computer-assisted        | no error found; K1, K2, K3 consistent            | yes                    |
+| B2  | `prop:edge-maps`, `prop:sym5-projector`, `def:fano-cycle`                                       | Edge maps; projector integral at 7; Fano cycle null-homologous   | proved in text           | step checked in the basis proof                  | no                     |
+| B3  | `lem:models`, `def:cycles-AB`, `prop:reciprocal-pair`                                           | Two rational cycles on one E^5 with coefficients integral at 7   | computer-assisted        | sampled                                          | identities only        |
+| B4  | `thm:graph-functional` (1), (2)                                                                 | Graph functional is a functional of the class; isogeny transport | proved in text           | no error found                                   | no                     |
+| B5  | `thm:graph-functional` (3), `lem:calibration`, `lem:fano-cohomology`, `lem:arithmetic-diagonal` | Evaluation by fixed lines; scale 4                               | computer-assisted        | no error found; K4 confirms scale 4; K2 indirect | calibration evaluation |
+| B6  | `lem:smoothness`, `lem:detector`, `prop:independence`, `cor:independence`                       | Rows (0,1), (3,0), (5,2) at 23, 97, 653; minors 4, 2, 6          | computer-assisted        | fragile point removed by K1                      | yes                    |
+| B7  | `prop:griffiths`                                                                                | Independence modulo algebraic equivalence                        | proved in text           | standard                                         | through B1             |
+| B8  | `prop:local-conditions`, `cor:cycles-in-selmer`, `lem:torsion-free`                             | Local conditions; cycles in the Selmer lattice; freeness         | proved in text           | checked by hand                                  | no                     |
+| B9  | `prop:image`, `prop:induced`, `cor:kummer`, `prop:kummer-space`                                 | Induced module; Kummer space of dimension 4 + delta              | proved in text           | checked by hand                                  | field data only        |
+| B10 | `lem:ordinary`, `prop:unit-kernel`, `cor:two-plus-delta`                                        | Four units, two equations, kernel of rank two                    | computer-assisted        | architecture checked; K2 consistent              | yes                    |
+| B11 | `lem:index-prime`, `lem:integrality`, `prop:class-number`, `lem:overgroup`, `lem:packing`       | Class-number identity; index 290709; bound 22776299              | computer-assisted        | checked by hand                                  | yes                    |
+| B12 | `prop:hecke-value`, `cor:delta-zero`                                                            | Enclosure of the octic Hecke value; class-group parts vanish     | computer-assisted        | set-up checked; K3 agrees to ten digits          | yes                    |
+| B13 | `thm:upper-bound`                                                                               | Selmer rank at most two, no Riemann hypothesis                   | computer-assisted        | credible; architecture checked                   | yes                    |
+| B14 | `thm:analytic-order`                                                                            | Central order of the symmetric fifth L-function is zero or two   | computer-assisted        | accepted; certificate replayed                   | yes                    |
+| B15 | `rem:conditional-order`                                                                         | Exact order two                                                  | conditional remark       | not established                                  | n/a                    |
+| B16 | `cor:cycles-units`                                                                              | Reductions of the cycles span the unit kernel                    | proved in text (from B1) | tested by K2 at three primes                     | through B1             |
 
 ## Rows
 
-Paths are relative to the repository root. The C1308 manifests list file names
-relative to `notes/C1308/`. SHA-256 values are those recorded in the manifests
-on 2026-12-02.
+Paths are relative to the repository root. Hashes and replay commands for
+every certificate are in `verification/README.md`.
 
 ### B1 `thm:selmer-basis`
 
 - Statement. For E: y^2 = x^3 - x^2 - 77x + 289 and T = Sym^5 T_7(E)(-2), the
-  two reciprocal Fano cycles A, B form a basis over the seven-adic integers of
-  the inverse image of the Bloch–Kato group in the cohomology unramified
-  outside 2, 7, 11 and infinity.
-- Proof source. `notes/C1308/report--176c2-basis-reader.org` (an include list
-  over the dated reports); outline in `notes/cubic-threefolds/findings.org`
-  `#basis`.
+  seven-adic étale Abel–Jacobi classes of the two Fano cycles A, B form a basis
+  over the seven-adic integers of Sel(T), the inverse image of the Bloch–Kato
+  group in the cohomology of T unramified outside 2, 7, 11 and infinity. The
+  Selmer dimension is two. Computer-assisted; no Riemann hypothesis.
+- Proof in manuscript. Section 5: `cor:cycles-in-selmer`, `lem:torsion-free`,
+  `cor:independence`, `thm:upper-bound`, Nakayama.
+- Proof source. `notes/C1308/report--176c2-basis-reader.org`; outline in
+  `notes/cubic-threefolds/findings.org` `#basis`.
 - Review. "I found no mathematical error. I regard the Selmer basis theorem
-  as probably correct and as a computer-assisted theorem." Weakest links
-  named: the exact zero at 23, the octic value not replayed by anyone
-  independent, and no cross-check between cycles and descent.
-  "Unconditional" means no Riemann hypothesis and must be accompanied by
-  "computer-assisted".
+  as probably correct and as a computer-assisted theorem." The three weakest
+  links named by the referee and their state: (a) the exact zero at 23: K1
+  measured the missing entry and a third row, so no single zero carries
+  independence; (b) the octic value: K3 agrees by a separate PARI program,
+  non-rigorous; (c) no cross-check between cycles and descent: K2 predicted
+  the 653 row before it was measured.
 - v1 proof route. Certificate-backed: rows B6, B10 to B13, then freeness and
   Nakayama.
-- v2 target route. Same architecture with the four controls of
-  `sections/07-computational-checks.tex`; the cycle-against-descent
-  comparison (B6 against B10) is the most valuable.
+- v2 target route. Same architecture with K4 completed and a fourth row at
+  1087.
 - Computational supplement. See B6, B10, B11, B12.
 - Novelty. None stated. Positioning required against Buhler–Schoen–Top
   (symmetric cube), Collino–Naranjo–Pirola (Fano cycle) and known Bloch–Kato
   results for symmetric powers, none of which has been read for this paper.
-- Open gaps. Editorial integration into one proof; unified notation;
-  independent mathematical review; the audit.
+- Open gaps. Cold read of the manuscript; the audit; verification of every
+  imported statement marked UNVERIFIED in `refs.bib`.
 
-### B2 `prop:sym5-projector`, B3 `prop:reciprocal-pair`
+### B2 `prop:edge-maps`, `prop:sym5-projector`, `def:fano-cycle`
 
-- Statement. The alternating projector with denominator 5! selects the
-  symmetric fifth power and is integral at seven; the half-traces of the
-  marked cycles at z = -11 and w = 729/z descend to the rationals on one E^5.
+- Statement. The oriented edge maps f_ij from the Fano surface to the root
+  curve are equivariant for A_5, antisymmetric, and act on H^1 through
+  (e_i - e_j) tensor a fixed isomorphism; triangles sum to a two-torsion
+  constant; the star of five maps is an isogeny on the Albanese. The
+  projector with denominator 5! selects the symmetric fifth power and is
+  integral at every prime at least 7; every projected cycle of codimension
+  three is homologically trivial with class in H^1 of the twisted symmetric
+  fifth power.
+- Proof in manuscript. Section 2, in text. The H^1 argument for the edge maps
+  replaces the multiplicity-one argument of the source by the common
+  eigenspace of the two involutions; it uses that H^1 of the Fano surface is
+  W tensor a two-dimensional space (cited from Hartlieb and the Griffiths
+  residue).
 - Proof source. `notes/C1305/report--fifth-symmetric-power.org`;
-  `notes/C1308/report--reciprocal-pair.org`. Neither was opened for this
-  scaffold; statements are from the dated summary and the findings outline.
+  `notes/C1307/report--elliptic-factor.org`; `notes/C1307/report--fano-shadow.org`.
 - Review. Integrality at seven of projectors and half-traces is step 1 of
   the basis proof, which the referee read without objection.
-- v1 and v2 proof route. Structural.
-- Note on the companion paper. The targeted audit
-  (`notes/C1311/report--fourier-priority-audit.org` `#bridge`) corrects an
-  earlier suggestion: the basis claim does **not** depend on the integral
-  Künneth projectors of the companion paper. The symmetric projector needs
-  p > 5 (coefficient 1/5 on a tensor with four equal letters), and complex
-  algebraicity of projectors supplies neither that nor descent to the
-  rationals. The manuscript cites the companion in one remark, for context.
-- Open gaps. Check the statements against the two reports.
+- Depends on computation. No, apart from the identification of the curve
+  r^2 = f(v) with the root model (an identity of invariants).
+- Note on the companion paper. The basis claim does **not** depend on the
+  integral Künneth projectors of the companion paper
+  (`notes/C1311/report--fourier-priority-audit.org` `#bridge`). The manuscript
+  cites the companion in one remark (`rem:paper-a`), for context.
+- Open gaps. The smoothness of the Fano scheme in all characteristics and
+  over a base is cited to a reference that the source notes do not name
+  (`AltmanKleiman`, UNVERIFIED).
 
-### B4 `prop:graph-functional`, B5 `prop:arithmetic-diagonal`
+### B3 `lem:models`, `def:cycles-AB`, `prop:reciprocal-pair`
 
-- Statement. Intersection with two Frobenius graphs and pushforward gives a
-  linear functional of the unramified local class; on a Fano cycle it is a
-  weighted count of lines fixed by twisted Frobenius.
+- Statement. E_{-11} is isomorphic to E over the rationals; R_{729/z} is the
+  twist of E_z by delta(z), a square at z = -11. A is half the trace of the
+  Fano cycle from the two markings above z = -11, pushed through the
+  3-isogeny; B is half the trace above w = -729/11, carried by the
+  isomorphism with scale -21/11. Both are cycles over the rationals with
+  coefficients in the localization of the integers at 7.
+- Proof in manuscript. Text, with the identities of `lem:models` cited to the
+  certificate `reciprocal_pair`.
+- Proof source. `notes/C1308/report--reciprocal-pair.org`;
+  `notes/C1308/report--rational-pair-97.org`.
+- Review. Sampled by the cold referee.
+- Depends on computation. Identities between rational functions only. The
+  drafting session rechecked them independently in PARI (twist identity,
+  Vélu coefficients, isomorphism [24, -192, 0, 0], the half-cubic formula).
+
+### B4 `thm:graph-functional` parts (1) and (2)
+
+- Statement. At a good prime p with 7 exactly dividing the order of E(F_p)
+  and p not 1 modulo 7, intersection of the reduced cycle with two graphs of
+  Frobenius and pushforward to the fifth factor is a homomorphism of the
+  global class, through its reduction modulo 7. Under an isogeny of degree
+  prime to 7 the value transforms by the square of the degree and the
+  isogeny.
+- Proof in manuscript. Section 3.2, Steps 6 and 7, in text.
 - Proof source. `notes/C1308/report--rational-pair-97.org` `#graph-functional`;
-  `notes/C1307/report--frobenius-intersection.org` `#geometric-pairing`;
-  `notes/C1308/report--marking-and-detector.org`.
-- Review. Followed by the referee, no error found. Concerns: proof spread
-  over two task folders in compressed steps; no direct-intersection control;
-  the two verifiers share the line enumerator and cup-product translation.
-- v1 proof route. Structural, as in the reports.
-- v2 target route. One theorem with a complete proof and explicit
-  coefficient rings; one direct intersection at a small prime as a
-  cross-check.
-- Computational supplement. Calibration (degree sixteen, pairing scale four)
-  from the C1307 code.
-- Open gaps. Self-contained write-up; direct control.
+  `notes/C1307/report--frobenius-intersection.org`.
+- Review. Followed by the referee, no error found.
+- Depends on computation. No.
+- Open gaps. Compatibility of the l-adic cycle class with specialization on
+  a smooth proper scheme over a discrete valuation ring is used as standard,
+  without a citation.
 
-### B6 `prop:independence`, B7 `prop:griffiths`
+### B5 `thm:graph-functional` part (3), `lem:calibration`, `lem:fano-cohomology`, `lem:arithmetic-diagonal`
 
-- Statement. Rows (0,1) and (3,*) modulo seven at 23 and 97; determinant 4.
-- Proof source. `notes/C1308/report--rational-pair-97.org`.
-- Review. Credible; one fragile point: the determinant is independent of the
-  missing entry only because the entry of A at 23 is an exact zero, with no
-  confirmation from a second fibre.
-- v1 proof route. Certificate-backed: `notes/C1308/rational_pair_97.py`
-  (`417db5fad58d963424a1d65e01899daab690b22fa9039fbb51061cc85bba417d`) with
-  `notes/C1308/rational_pair_97.json`
-  (`db5077876b404d861fa2da6e80c063dbd20d159957a4a2db8ede389f1bf15930`),
-  manifest `notes/C1308/rational_pair_97.sha256`. Size: line counts on two
-  cubics at two primes.
-- v2 target route. Compute B at 97 or a full row at a third prime; no
-  structural argument predicts the rows.
+- Statement. On a Fano cycle the graph functional equals 8 times a linear
+  form in the logarithms of the sums of elliptic images of the lines fixed by
+  hF, h in A_5. Ingredients: Néron extension of the edge maps; integrality of
+  the projector, of c = 1 - e_1 - e_W and of averaging; H^1 and H^2 of the
+  Fano surface modulo 7 with cup form 4 I_0; degree 16 of two disjoint edge
+  maps; the arithmetic diagonal identity; multiplicity one of fixed lines.
+- Proof in manuscript. One theorem with a seven-step proof in Section 3.2,
+  coefficient rings stated at each step (referee major comment 4).
+- Proof source. `notes/C1307/report--frobenius-intersection.org`
+  `#geometric-pairing`; `notes/C1308/report--marking-and-detector.org`;
+  `notes/C1308/report--rational-pair-97.org` `#graph-functional`.
+- Review. No error found. K4 (partial) confirms the scale 4 I_0 by point
+  counts in seven of nine test pairs, including the degree-16 pair. The
+  arithmetic part is not tested directly; K2 tests it jointly with the
+  descent.
+- Depends on computation. The calibration uses one explicit evaluation at the
+  member s = 3 (`frobenius-intersection`, `calibration()`).
+- Open gaps. Imported facts with UNVERIFIED bibliography: the class
+  theta^3/3! of the Fano surface, torsion-freeness of H_1 and the index two of
+  the exterior square in H^2. Direct value of the functional (K4) pending.
+
+### B6 `lem:smoothness`, `lem:detector`, `prop:independence`, `cor:independence`
+
+- Statement. Detector rows (5,5,2,0,1) for p = 2 and (0,2,2,5,3) for p = 6
+  modulo 7. Graph rows of (A, B) modulo 7: (0,1) at 23, (3,0) at 97, (5,2) at
+  653; minors 4, 2, 6. The classes are independent modulo 7.
+- Proof source. `notes/C1308/report--rational-pair-97.org`;
+  `notes/C1322/K1/report--k1-independence-row.org`.
+- Review. The referee's fragile point (determinant resting on the zero of A
+  at 23) is removed: K1 computed B at 97 (zero), recomputed A at 23 with a
+  different enumerator and the second evaluator (zero again), and added the
+  row at 653. All three minors vanish only if both zeros are wrong in one
+  correlated way.
+- v1 proof route. Certificate-backed: `notes/C1308/rational_pair_97.json`,
+  `notes/C1308/detector_rows.json`, `notes/C1322/K1/k1_independence_row.json`.
+- v2 target route. A fourth row at 1087 for a minor without a zero.
 - Depends on computation. Yes.
-- Open gaps. Remove the dependence on a null output.
+- Open gaps. K1 shares the fixed-class evaluator, the detector row and the
+  transport with the original computation. No structural reason for the two
+  zeros or for B = -A at 653 is known (`prob:zeros`).
 
-### B8 `prop:local-conditions`, B9 `prop:induced`
+### B7 `prop:griffiths`
 
-- Statement. Vanishing of local cohomology away from seven; the finite part
-  at seven; residual cohomology at 2 and 11; the exact sequence
-  0 → T/7 → Ind χ → W ε^3 → 0 and surjectivity of the mod-seven image.
-- Proof source. `notes/C1308/report--seven-adic-selmer-descent.org`;
-  `notes/C1308/report--selmer-and-central-value.org`.
+- Statement. No nontrivial rational combination of A and B is algebraically
+  equivalent to zero over the algebraic closure or over the complex numbers.
+- Proof in manuscript. Section 5, in text, from B1 and the irreducibility of
+  the Hodge structure of the symmetric fifth power for a curve without
+  complex multiplication.
+- Review. "Standard and fine for non-CM E."
+
+### B8 `prop:local-conditions`, `cor:cycles-in-selmer`, `lem:torsion-free`
+
+- Statement. H^1(Q_p, V) = 0 for p not 7; the finite part at 7 is the image
+  of the cohomology of the rank-three ordinary submodule, integrally; the
+  residual cohomology at 2 vanishes; the integral cohomology at 11 is cyclic
+  of order 7 and unramified; the cycle classes are Selmer; the Selmer lattice
+  is free and its reduction injects into H^1(Q, T/7).
+- Proof in manuscript. Section 4.1, in text.
+- Proof source. `notes/C1308/report--selmer-and-central-value.org`;
+  `notes/C1308/report--seven-adic-selmer-descent.org`.
 - Review. Checked by hand by the referee.
-- v1 and v2 proof route. Structural.
-- Computational supplement. None needed.
-- Open gaps. Precise definitions of χ and W in the manuscript.
+- Open gaps. Imported with UNVERIFIED bibliography: Nizioł's theorem on
+  Abel–Jacobi classes at good reduction; the Bloch–Kato dimension formula.
 
-### B10 `prop:unit-kernel`
+### B9 `prop:image`, `prop:induced`, `cor:kummer`, `prop:kummer-space`
 
-- Statement. The ordinary condition at seven and a global moment condition
-  measured at 65731 leave a rank-two kernel on four unit directions.
+- Statement. The image on E[7] is GL_2(F_7). Exact sequence
+  0 → T/7 → Ind χ → E[7] ε^3 → 0 with χ = η ε^3. H^1(Q, T/7) is the kernel of
+  the moment in the θ-part of M^× modulo seventh powers, θ = ε/χ. Reductions
+  of Selmer classes have valuations divisible by 7; the space of such classes
+  is an extension of the θ-part of Cl(M)[7] by four unit directions.
+- Proof in manuscript. Sections 4.2 and 4.3, in text; explicit field data from
+  the certificate `selmer_descent_fields`.
+- Proof source. `notes/C1308/report--seven-adic-selmer-descent.org`.
+- Review. Exact sequence, surjectivity, local analysis, unit rank and absence
+  of seventh roots of unity checked by hand.
+
+### B10 `lem:ordinary`, `prop:unit-kernel`, `cor:two-plus-delta`
+
+- Statement. The localization at the degree-one place above 7 and the moment
+  at 65731 vanish on reductions of Selmer classes. On four explicit units the
+  rows are (0,2,4,4) and second moment coordinates (4,4,1,4); they are
+  independent, with kernel spanned by u1 u3^6 u4 and u2 u3^3. Selmer rank at
+  most 2 + delta.
 - Proof source. `notes/C1308/report--conditional-selmer-basis.org`
   `#unit-kernel`; `notes/C1308/report--selmer-descent-unit-tests.org`.
-- Review. Architecture checked, including the unit rank and an internal
-  sanity check (one moment coordinate vanishes identically on the units).
-- v1 proof route. Certificate-backed: bundle `notes/C1308/selmer_basis.sha256`,
-  including `selmer_unit_basis.py`
-  (`ce121cb5886ec69eb888eed2c537eb2ae2fadd4679980f186fabee1eaa45cec2`) and
-  `selmer_unit_basis.json`
-  (`b6f8047fe009eb460d9aff8b73a6313050007c558f8aecffba7ece183a7e11c6`). Size:
-  unit computations in the fields of the descent (a degree-48 field in the
-  findings outline).
-- v2 target route. None structural known; cross-check against B6.
+- Review. Architecture checked, including an internal sanity check (one
+  moment coordinate vanishes identically on the units). K2: the moments of
+  the two kernel units also vanish at 67033 and 88607.
+- v1 proof route. Certificate-backed: `notes/C1308/selmer_basis.sha256`.
 - Depends on computation. Yes.
 
-### B11 `prop:class-number`, B12 `prop:hecke-value`, B13 `thm:upper-bound`
+### B11 `lem:index-prime`, `lem:integrality`, `prop:class-number`, `lem:overgroup`, `lem:packing`
 
-- Statement. The relative class-number formula with unit index 290709 and
-  certified index bound 22776299 leaves one admissible rational value in the
-  enclosure [0.859331516345, 0.859331530000] of the squared modulus of the
-  octic Hecke value at one; both faithful seven-class components vanish; the
-  Selmer dimension is at most two.
+- Statement. N = 12^4 h_rel / d is a positive integer whose 7-adic valuation
+  is the length of the two faithful 7-class components.
+  |L_K(1,ψ)|^2 = (4π)^8 |det Ω|^2 N / (q_ψ [C:G]) with q_ψ = 2^16 7^9 11^6.
+  A subgroup G' with [G':G] = 290709; [C:G'] at most 22776299.
+- Proof in manuscript. Section 4.5, in logical order (referee C2 concern 3):
+  integrality, class-number identity, larger subgroup, index bound. The
+  capitulation argument at 2 and 3 is in text.
 - Proof source. `notes/C1308/report--relative-class-number.org`;
-  `notes/C1308/report--hecke-value-estimate.org`;
-  `notes/C1308/report--unconditional-selmer-basis.org`.
-- Review. Class-number step, capitulation at 2 and 3, covolume identity,
-  packing bound and the analytic set-up checked by hand. The decisive
-  integral was **not** independently replayed; the two quadratures share the
-  prime stream, the moment table, PARI and Arb.
-- v1 proof route. Certificate-backed:
-  `notes/C1308/hecke_unit_separation.sha256` (including
-  `hecke_unit_separation.json`,
-  `fb7fcfbca50928fa982e43f29f9d6c1fac91973b1bb924524192131d823a56e7`) and
-  `notes/C1308/hecke_value_integral.sha256` (including
-  `hecke_value_integral.json`,
-  `c831175429a96f43ee0c534712a4739379edb23bcb2f5e365aa75a3a2a9d6d76`). Size:
-  two native programs and a stream of about twenty-one million primes; the
-  stream and moment table are recorded as hashes only.
-- v2 target route. Independent evaluation of the Hecke value to nine digits
-  by another code path (admissible values are 3.8e-8 apart). No structural
-  proof of the vanishing of the two components is known.
+  `notes/C1308/report--hecke-value-estimate.org`.
+- Review. Class-number step, capitulation at 2 and 3, covolume identity and
+  packing bound checked by hand.
+- v1 proof route. Certificate-backed: `selmer_relative_regulator`,
+  `hecke_value_estimate` (unit identities), `hecke_unit_separation`.
 - Depends on computation. Yes.
-- Open gaps. Independent replay; state where the large intermediates live or
-  that they are regenerate-only, with expected run time.
+
+### B12 `prop:hecke-value`, `cor:delta-zero`
+
+- Statement. 0.859331516345 < |L_K(1,ψ)|^2 < 0.859331530000. Hence
+  N = [C:G'], N is prime to 7, and both faithful 7-class components vanish.
+- Convention fixed in the manuscript (`conv:psi`). ψ = ι∘(η ε^2) with
+  ι(3) = e^{πi/3}; ψ is 1 on the prime above 11 of ramification index one and
+  ζ_6^2 on the prime of index seven. The partner ψ' = ι∘(η' ε^2) has the
+  values exchanged and the same L-function. The C1308 certificate uses ψ; the
+  K3 script selected ψ'.
+- Proof source. `notes/C1308/report--unconditional-selmer-basis.org`.
+- Review. Analytic set-up checked by hand. The two certified quadratures
+  share the prime stream, the moment table, PARI and Arb. K3: a separate PARI
+  evaluation gives 0.85933152317 with estimated error 2e-11, inside the
+  enclosure; non-rigorous.
+- v1 proof route. Certificate-backed: `hecke_ray_character`,
+  `hecke_value_integral`.
+- v2 target route. No structural proof of the vanishing of the two components
+  is known (`prob:class-group`).
+- Depends on computation. Yes.
+- Open gaps. No replay of the octic certificate outside the author's
+  sessions; expected run time not recorded.
+
+### B13 `thm:upper-bound`
+
+- Statement. The reduction of Sel(T) lies in the two-dimensional unit kernel;
+  the Selmer rank is at most two. No Riemann hypothesis.
+- Proof in manuscript. `cor:two-plus-delta` with `cor:delta-zero`.
+- Review. "Credible; architecture checked."
+- Depends on computation. Yes (B10, B11, B12).
 
 ### B14 `thm:analytic-order`
 
 - Statement. Entire, even functional equation, 40.146611 < L''(3) <
   40.146971; order zero or two.
+- Proof in manuscript. Section 6: contour formula for the Taylor coefficients
+  and three explicit error bounds in text; the enclosure from the certificate.
 - Proof source. `notes/C1308/report--selmer-and-central-value.org`; outline
   in `notes/cubic-threefolds/findings.org` `#analytic`.
 - Review. Accepted; certificate replayed byte for byte.
-- v1 proof route. Certificate-backed: `notes/C1308/central_derivative.py`
-  (`3a9e1bf2e47090a3b664e620d09d5b3c114c68e76d48d6617e1ed913e9f6bee7`) with
-  `notes/C1308/central_derivative.json`
-  (`e3249c60b76c8a819e22d175b542286eb1e5e739471f097e68a4987d8a222242`).
-- v2 target route. Same; a certified numerical bound is the natural proof.
-- Depends on computation. Yes. Imports automorphy of the symmetric fifth
-  power (Newton–Thorne, as named by the referee; not yet read).
+- v1 proof route. Certificate-backed: `central_derivative`.
+- Depends on computation. Yes.
+- Open gaps. Imports cuspidality of the symmetric fifth power from
+  Newton–Thorne (`refs.bib` entry UNVERIFIED apart from the DOI; theorem
+  number not identified). Conductor 2^12 11^5 and sign +1 are taken from
+  PARI's local computation, with no derivation in the text.
 
 ### B15 `rem:conditional-order`
 
-- Statement. Exact order two, conditional on the localized cohomology
-  comparison for unitary groups of rank six and seven at the levels used and
-  on the transfer of Peng's reciprocity law to the integral boundary class.
+- Statement. Exact order two, conditional on three named hypotheses: the
+  localized cohomology comparison for unitary groups of rank six and seven at
+  the levels used; the transfer of Peng's reciprocity law to the integral
+  boundary class; Lee's theorem as used. It also uses a 29-adic class that is
+  not among the certificates of this paper, and the three twist values of
+  `cm_transfer`.
 - Proof source. `notes/C1308/report--localized-comparison.org`;
   `notes/C1308/report--joint-frobenius-and-period.org`;
-  `notes/C1308/report--order-two-at-29.org`.
+  `notes/C1308/report--order-two-at-29.org`;
+  `notes/C1308/report--central-vanishing-base-change.org`.
 - Review. "Unproved. I found no error." Must not enter a manuscript as a
-  theorem. The response settles two specific objections (the second place
-  above 349; applicability of Lee's theorem) and leaves the localized
-  comparison at 29 open.
-- v1 and v2. A conditional remark only.
-- Open gaps. Specialist verification; publication status of every
-  automorphic input; cache and hash the preprints used.
+  theorem.
+- v1 and v2. A conditional remark only, appearing once.
+- Open gaps. Specialist verification; publication status of every automorphic
+  input (the remark says it was not verified); cache and hash the preprints.
+
+### B16 `cor:cycles-units`
+
+- Statement. Under the Kummer description the reductions modulo 7 of cl(A)
+  and cl(B) span the plane generated by u1 u3^6 u4 and u2 u3^3.
+- Proof in manuscript. Immediate from B13 and B1.
+- Control. K2 (`notes/C1322/K2/report--k2-cycles-against-descent.org`): the
+  change of basis fitted at 23 and 97 predicted the graph row (5,2) at 653
+  from the unit row (2,2), committed before K1 measured it. Two independent
+  checks; chance 1/49 for a random plane. The comparison map of K2 is not
+  part of the manuscript.
