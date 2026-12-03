@@ -177,8 +177,8 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
 
 **cm-divisor-threshold** — *Ramification and Integral Products of Divisors on Abelian Varieties*
 
-- [Manuscript and verification](cm-divisor-threshold/README.md). The point-class index of ordinary divisor products has an exact ramification criterion. The low-degree power results include a computer-assisted integral Hodge theorem on the square of the Jacobian of `y² = x⁷ − 1`.
-- *Boundary:* the all-power threshold in every degree and the very general real-multiplication fourfold question remain open.
+- [Manuscript and verification](cm-divisor-threshold/README.md). In codimension `k`, divided powers of divisors generate the integral Hodge classes, and a prime `p` divides the ordinary divisor-product index exactly when `k ≥ p` and some ramification index of the real field above `p` is at least `p`; in top degree the index is the content of the polarized field norm. A computer-assisted calculation gives the integral Hodge conjecture in every degree on the cube of the Jacobian of `y² = x⁷ − 1`.
+- *Boundary:* the threshold is proved for a single variety under maximal-order and full Hodge-group hypotheses; the threshold on all powers and the very general real-multiplication fourfold question remain open.
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/cm-divisor-threshold) · [DOI](https://doi.org/10.5281/zenodo.24785809).
 
 **elliptic-integral-hodge** — *The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves*
