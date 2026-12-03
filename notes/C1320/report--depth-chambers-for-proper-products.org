@@ -1,0 +1,67 @@
+#+title: A finite calculation of the complete proper-product quotient on fixed rays
+#+date: 2026-12-03
+
+* Result and use in the ten-slot problem
+:PROPERTIES:
+:ID: org:01a23e0c-fd04-723d-9e8d-d51bcf887ebe
+:ADDED: [2026-12-03 Thu 15:36]
+:END:
+
+Fix a prime, an even number of slots, and two rational test vectors per slot forming a basis. Multiply the second test vector in slot \(i\) by \(p^{d_i}\), where all depths vary independently over the nonnegative integers. On these rays the elementary-divisor exponents of the saturated Hodge lattice modulo *all* proper-support products are piecewise integral affine functions of the depths on an effectively computable finite polyhedral subdivision. This includes ties, repetitions and arbitrarily large depths. A finite list of rational invariant lines, chosen before specifying the prime or the depths, spans the full lattice in every proper support after primitive normalization at the input. At ten slots the octet theorem makes all these proper factors algebraic.
+
+This replaces a search for increasingly many sextet corrections with a terminating, though potentially large, calculation for fixed initial ray vectors. The restriction to fixed vectors matters: their determinants enter the formula. A deficiency of the proper products still leaves the separate question of full-support association classes. The same test includes any prescribed finite list of those classes.
+
+* A chart for every saturated support
+:PROPERTIES:
+:ID: org:01a23e0c-fd04-723d-9e8d-d51a23df3151
+:ADDED: [2026-12-03 Thu 15:36]
+:END:
+
+Write \(K=\mathbf Q_p\), \(O=\mathbf Z_p\). For an even support \(B\), evaluate a rational invariant basis, for example the noncrossing bracket matchings, on the \(2^{|B|}\) basis words at depth zero. Call the resulting full-column-rank matrix \(A_B\). Use a word \(w\) of zeros and ones, regarded as zero off \(B\). At depth \(d\) the matrix is exactly
+\[
+ M_B(d)=D_B(d)A_B,\qquad D_{ww}(d)=p^{w\cdot d}.
+\]
+The lattice of interest in evaluated word coordinates is the column space over \(K\) intersected with the ambient \(O\)-lattice. Local saturation in any homothetically equivalent marking gives the corresponding scaled coordinates.
+
+Select a nonsingular full-size row minor \(R\) of \(M_B(d)\) of least valuation. Cramer's rule gives an integral matrix
+\[
+ U_B(d)=M_B(d)M_{B,R}(d)^{-1}
+        =D_B(d) A_B A_{B,R}^{-1}D_R(d)^{-1}.
+\]
+Its rows at \(R\) are the identity. Every integral vector in its rational span has its coefficients given by those rows; hence its columns give an integral basis. Conversely, for a proposed ordered pivot set \(R=(r_1,\ldots,r_s)\), the exact condition is simply
+\[
+ v_p((A_B A_{B,R}^{-1})_{wj})+(w-r_j)\cdot d\ge0
+ \quad\text{for each nonzero entry}.
+\]
+If these inequalities hold, all maximal minors of \(U_B(d)\) are integral and the pivot minor is a unit. Consequently \(R\) is minimizing. These tests use only single-row exchanges, also on ties. For each base \(R\), the columns of \(A_{B,R}^{-1}\) give fixed rational invariant lines in matching coordinates. Their normalizations on that chart are the indicated basis. Ranging over the finitely many bases gives the asserted dictionary. One can generate them on demand.
+
+* The Smith formula
+:PROPERTIES:
+:ID: org:01a23e0c-fd04-723d-9e8d-d5196cbbff88
+:ADDED: [2026-12-03 Thu 15:36]
+:END:
+
+It suffices to take products over all bipartitions \(B\sqcup B^c\) with both parts nonempty and even: a product with more factors can be grouped. Choose support charts as above. The product columns of their integral bases span the entire proper-product lattice \(P\). The word matrix on one intersection of charts has entries
+\[
+ M_{wj}(d)=p^{(w-u_j)\cdot d} C_{wj}.
+\]
+Here \(j\) labels the partition and the two chosen basis columns. The vector \(u_j\) is the concatenation of their pivot words. The rational coefficients \(C_{wj}\) are products of the depth-zero chart entries, with the fixed exterior ordering sign if required. Changing the depths does not change these coefficients. Thus, with \(s_0=0\),
+\[
+ s_l(d)=\min_{I,J:\ |I|=|J|=l,\ \det C_{IJ}\ne0}
+ \left(v_p(\det C_{IJ})+
+ \left(\sum_{w\in I}w-\sum_{j\in J}u_j\right)\cdot d\right)
+\]
+is the valuation of the \(l\)-th determinantal divisor. The elementary-divisor exponents of \(H/P\) are \(s_l-s_{l-1}\), including zeros. Indeed \(P\) already spans \(H\) rationally for at least four slots (every matching is a product of brackets), and \(H\) is saturated in the word lattice. Smith form in that ambient lattice consequently gives the required finite quotient. A finite common refinement by the comparisons in these minima proves the claimed piecewise-affine formula. To decide if proper products suffice, a single full-size unit minor suffices; one does not have to compute all smaller Smith factors.
+
+A prescribed rational full-support line with depth-zero values \(c_w\) is appended after division by \(p^{\min_w(v_p(c_w)+w\cdot d)}\). On the region where a chosen word minimizes, this again amounts to one depth-independent column times a row and a column scaling. This extends the test to any finite library of balanced associations for which the primitive normalization is geometrically justified.
+
+* Two further consequences
+:PROPERTIES:
+:ID: org:01a23e0c-fd04-723d-9e8d-d518cbc1a324
+:ADDED: [2026-12-03 Thu 15:36]
+:END:
+
+- The family has only finitely many exceptional primes for the combinatorial calculation itself. Start with rational vectors and retain all nonzero chart coefficients and minors in the finite construction. Away from primes in their numerators or denominators, every constant valuation in these comparisons is zero; the same subdivision and the same exponents work prime by prime. This does not say that these exponents vanish.
+- At a specified depth, a short proof of full generation consists of 42 columns in the decet, their supporting pivot rows on each proper factor, and a nonzero minor on 42 words. The linear inequalities give the entire region on which those bases stay integral. The last minor has an affine valuation there, so its zero locus certifies full generation throughout that region. A poor choice of chart or witness can be replaced without discarding a previously proved region.
+
+The valuations of the maximal row minors are the usual realizable valuated matroid of a subspace. The application here uses the saturated factors on *both* sides of every proper product and Smith minors for their combined span. See [[https://doi.org/10.1137/080716219][Speyer, Tropical Linear Spaces]] for the classical Plücker framework. For a dyadic example exhibiting the need for saturated sextets see [[file:decet-six-depth-leaves.gp][the decet calculation]].
