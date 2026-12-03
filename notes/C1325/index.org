@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1325
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Codex result 2026-12-03 (ca782c88e, notes/C1313): integral Hodge holds in every degree on J^3, J=Jac(y^2=x^7-1), computer-assisted (rank-288 block, divisor products full rank mod 7 by two independent constructions; integral Fourier transport for the rest). Natural v2 of papers/cm-divisor-threshold (DOI 10.5281/zenodo.24785809), which treats J and J^2.
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 15:29]
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-12-03 Thu 16:11]
+  Note: CM divisor threshold v0.3.0 and the computer-assisted Jacobian cube theorem verified. Local mirror f81177d.
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -43,10 +47,16 @@ certificates. Require =make check= and a zero-finding export audit before a
 fresh, PDF-only GPT-6 Astra journal-style referee report. Resolve the review
 before syncing and checking the local mirror. Public naming is v0.3.0.
 
-* TODO Integral Hodge on the Jacobian cube and release verification
+* DONE Integral Hodge on the Jacobian cube and release verification
 :PROPERTIES:
 :ID: org:01a23cee-5413-75c1-bad9-7dfce22ed622
 :ADDED: [2026-12-03 Thu 10:23]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 16:11] \\
+  The referee revisions, complete replay and guarded local mirror verification passed.
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 The v0.3.0 manuscript proves the all-degree divisor-product threshold on

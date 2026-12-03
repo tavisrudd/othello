@@ -103,7 +103,33 @@ also isolates the multiplier-ring lemma, explains the reduction of the
 faithful action and the inverse Fourier correspondence, and gives the
 Künneth and column-generation details requested by the referee.
 
+* Release verification
+:PROPERTIES:
+:ID: org:01a23e1f-88a8-7356-8731-6717736c4ddd
+:ADDED: [2026-12-03 Thu 15:56]
+:END:
+
+The final authority revision =302ad953= passed =make check= and the
+export audit reported zero findings. A clean archive reproduced the
+warning-free twelve-page PDF byte for byte, with SHA-256
+=2fcafdfd230085608cd49d9eaf19e21b77d23468051d9b83c06dcb7a9cd2a2b3=.
+
+The guarded exporter synchronized the local standalone mirror.
+Its v0.3.0 commit =f81177d= passed =make check= and export verification.
+The export content SHA-256 is
+=40cfb40e268c03e7be1fb469c861847c7fe0422c483dfa2a48d25a5118428866=.
+The full replay finished successfully against that same release surface.
+It reproduced the exact four-factor, closeout, modular-rank and main
+field tables. The mirror is clean. The concept DOI is 10.5281/zenodo.24785809. The author retains
+release and deposit actions.
+
 * Mystery ledger
+
+The extra-improvement and proof audit checked the two places where the
+stronger statement could have failed. The residual multisets include
+top degree with the norm normalization. The separately selected
+cyclotomic minor certifies the cube even without its grading.
+The remaining questions concern extensions beyond these results.
 :PROPERTIES:
 :ID: org:01a23e11-3ed9-73fe-95fb-dbde08c8e2f8
 :ADDED: [2026-12-03 Thu 15:40]
