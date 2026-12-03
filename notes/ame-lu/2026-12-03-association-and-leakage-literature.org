@@ -1,0 +1,234 @@
+#+title: Literature comparison for the association invariant and the leakage corollary
+#+date: 2026-12-03
+
+* Release assessment
+
+Zero papers were read cover to cover. The source register identifies 24
+partial readings of cached editions, including three editions of the author's
+papers, and the publisher's abstract and zbMATH review of Loewy. The
+comparison is against specific statements. No publication priority is assigned.
+
+1. The balanced MDS reconstruction has a direct proof from Loewy's
+   principal-minor theorem. The degree-one Gale quotient is explicit for six
+   plane points and for eight points in projective three-space. The author's
+   released AME classifier and MDS conductor results already imply much of the
+   quantum direction. The release-sized statement is the equality of two
+   equivalence tests: proportional association tensors for marked CSS states
+   over a prime field, and Frobenius orbits of those tensors over an extension.
+2. The released AME paper already rounds a chosen logical unitary to an
+   exactly transversal Clifford. The prospective corollary takes an arbitrary
+   physical product unitary and average leakage alone, selects an exact
+   logical gate, and controls the worst encoded input. This belongs next to
+   the existing rounding corollary. The reference for a composable logical
+   error guarantee is Brenner–Dias–Koenig.
+
+* Association and fixed-party CSS equivalence
+
+For a marked half-rate linear MDS code in the chart [I | A], signed
+complementary Plücker products, normalized by the chart's base product, are
+the balanced principal minors of the block matrix with diagonal blocks zero
+and off-diagonal blocks A and its inverse. Unbalanced minors vanish. The MDS
+condition makes A and its inverse totally nonsingular. The off-diagonal block
+across any cut has full rank on the smaller side. Thus the no-cut theorem
+gives diagonal similarity up to transpose, which here means coordinate scaling
+and the choice between the code and its dual. This translation is the present
+assessment's deduction. Loewy states the matrix theorem over a field.
+Chatterjee–Ghosh–Gurjar–Raj also characterize the general irreducible case by
+cut-transposes. Any later claim about fibres with vanishing Plücker coordinates
+should account for their theorem and for which cut-transposes can arise from
+the code configuration.
+
+Dolgachev–Ortland give the six-point cover, identify its involution with
+association, and give a separate characteristic-two formula. For eight
+points, Howard–Millson–Snowden–Vakil identify the subalgebra generated in
+degree one with the Gale-invariant subalgebra in their characteristic-zero
+setting. These are direct geometric precedents for actual fibres. The audit
+did not recover a classical all-length point-configuration statement in this
+terminology. The matrix theorem already suffices for the MDS deduction.
+
+There are also quantum precedents for using principal minors: Galgano–Holweck
+identify local-Clifford-plus-permutation orbits of qubit graph states with
+orbits on the binary symmetric-principal-minor variety. Their group acts on
+the coordinates of the invariant variety. Here the comparison is equality of
+a projective tensor for labelled linear CSS–AME states, with a Galois action
+for full local unitaries over extension fields. Burchardt–Raissi analyze
+local monomial and Hadamard-type maps on minimal-support AMEs under parameter
+conditions. Ramadas–Lakshminarayan study a wider family obtained from
+orthogonal arrays, including phase variations. Ball–Dixon already extract
+a common field automorphism for equivalence of classical linear codes under
+alphabet permutations. A local Clifford can mix code and dual through additive
+blocks, so the Hamming equivalence theorem alone does not settle this case.
+
+The released AME v0.10.0, Theorem 1.4, is already a complete fixed-label
+transition-map classifier for stabilizer AMEs. MDS–CSS v0.6.0, Proposition
+3.5, characterizes nonzero additive conductors between equal-parameter MDS
+codes by diagonal equivalence after a field automorphism. Proposition B.5
+uses the four blocks of a local Clifford between pencil states. Its
+conclusion concerning every intertwiner has extra hypotheses. For the
+proposed all-length orbit test, the existence of any nonzero block suffices.
+The Frobenius qualification describes which states are equivalent. It does
+not require every implementing Clifford to be semilinear.
+
+* Average leakage and worst-case logical error
+
+Wood–Gambetta's leakage rate on the maximally mixed code input specializes to
+\(\ell=1-\|V^\dagger U V\|_F^2/q\) for an isometric encoding and a unitary.
+Cao–Lackey and Tan give exact encoder/state or gate correspondences. In the
+author's released AME v0.10.0, Theorem 6.7 bounds the collective residual of
+a product symmetry below an explicit state-vector radius. Corollary 6.10
+already bounds the normalized Hilbert–Schmidt distance from a Choi-associated
+logical unitary to an exactly realizable transversal Clifford. The preceding
+literature comparisons in C1136 mainly concerned marginal verification.
+
+For the proposed operational corollary, optimizing the reference unitary by
+polar decomposition gives \(\varepsilon^2\leq2\ell\). In the selected exact
+branch, write the physical residual as the exponential of a sum of traceless
+one-site generators. Maximal mixing of the reference and any two output
+sites makes the compression of the square of that sum a scalar. For at least
+six Choi parties this gives the code-restricted operator norm at most
+\(\pi\sqrt{2\ell}\), after a phase choice. For four parties the triangle
+inequality on three physical sites costs a factor of \(\sqrt3\). The rounding
+radius retains its dependence on the local dimension and number of parties.
+
+Liu–Zhou measure approximate covariance or implementation of specified
+logical actions. Their finite-rotation restriction assumes exact transversal
+implementation. The small-angle result in Cedillo Vayson de Pradenne et al.,
+Theorem 3, also assumes exact code preservation. Brenner–Dias–Koenig, §2.1,
+give the restricted diamond error against a specified ideal gate, including
+leakage. Applied to two isometries, it is at most twice their phase-adjusted
+operator-norm distance. Thus our proposed estimate also bounds their error
+by \(2\pi\sqrt{2\ell}\) in the six-or-more-party regime after the AME argument
+selects an exact gate. The comparison identifies which hypothesis selects
+the gate and which error is controlled. It establishes no general
+first-in-literature claim.
+
+* Source register
+
+The key in each row identifies the exact PDF in the shared literature cache.
+The quoted preprint versions, rather than an unchecked published edition,
+are the sources for theorem numbering. For the two current Zenodo releases,
+the PDF was extracted from the deposited source ZIP.
+
+| Source and version | Read depth | Cache key | Sections and use | SHA-256 of PDF |
+|---+---+---+---+---|
+| Dolgachev–Ortland, Astérisque 165, 1988 | partial | =numdam:AST_1988__165__1_0= | I, Example 3 and III, §1, Example 4, including the characteristic-two formula and the covering involution. | =626be0941d2b1fb0fa983bffd29d67228fe44d5b367073bed6f59ff7ac25fee0= |
+| Howard–Millson–Snowden–Vakil, v1 | partial | =arXiv:1103.5255= | §1.1 and Proposition 8.2, including the identification of degree-one tableaux with complementary brackets. | =f2d40f4e75e9726ec57c7ff24f8a34e488bfd191a51a6370fc84d78e36f9f227= |
+| Chatterjee–Ghosh–Gurjar–Raj, v1 | partial | =arXiv:2410.01961= | §1, definition of cuts, historical statement of the no-cut theorem and Theorem 1.1 on cut-transposes over any field. | =b8573d90ea4bd96429832dd6ec2f2a5bf1d8637626f5f7607c301ce429d6aa5c= |
+| Galgano–Holweck, v2 | partial | =arXiv:2107.02479= | Introduction and Theorem 1 on binary symmetric principal minors and graph-state orbits. | =40215b76c4fba20daec980d692766d81581800933cea3c941e5b3ece77895dab= |
+| Ball–Dixon, v1 | partial | =arXiv:2107.07912= | §1 definitions, Theorem 1 and its proof. Alphabet permutations, field automorphisms and monomial equivalence of linear codes. | =2192eba07ad4e1fc408069c5c9f22be2b9abe9f6cb48cccb1370709bdef55c38= |
+| Burchardt–Raissi, v2 | partial | =arXiv:2003.13639= | §§III–IV, Propositions 2, 5–6 and Remark 1. Local monomial and Butson-type alternatives for minimal-support AMEs in the stated range. | =7b38bd6a5bd8fb8299863e5ca3c7f64dfadd51a12f1b865edbbcbc3d4847a9e3= |
+| Rather–Ramadas–Kodiyalam–Lakshminarayan, v2 | partial | =arXiv:2212.06737= | §IV, general four-party contraction invariants and examples. | =740ee6e03fcd77f320ff03233f6b9ab0a7fba32781aa0cac40b5e88ed0465655= |
+| Ramadas–Lakshminarayan, v1 | partial | =arXiv:2411.04096= | §§3, 5–7, permutation contractions and inequivalence obtained by changing phases on orthogonal-array supports. | =a73e8c2c48c2d55f07b1e34bc75ba0d18c7115ec4e65d412605f52bf7430c647= |
+| Tan, v2 | partial | =arXiv:2601.19677= | §§3.2–3.3, Theorems 3.5–3.6 on AME and QMDS orbits and gate correspondence. | =460f398f1fe63aa347f2457e44c0fe12d1164bdc33a25ee3f44ce3805d4f48e6= |
+| Bahramgiri–Beigi, v2 | partial | =arXiv:quant-ph/0610267= | §III.A and §III.C, Theorem 5. Weighted local complementation and scaling for odd prime local dimension. | =c3f8ae13be712936fd823c96d070d0afddf48b1f18ddf879441a8c4512f0b4db= |
+| Wang–Krastanov, v1 | partial | =arXiv:2610.28737= | Abstract and §VI opening. Qubit stabilizer-to-CSS recognition. | =132b9c767d8e6c49d63d45e79a5e2818a962d7512881ec7dbd15ef07a3a5d4d9= |
+| Wood–Gambetta, v1 | partial | =arXiv:1704.03081= | §II, Eq. (2), average channel leakage on the computational subspace. | =789f605107a2e0e4203ce65fe3cbbe6934efda7d675f0e3d7a893278ac03bdfb= |
+| Cao–Lackey, v2 | partial | =arXiv:2109.08158= | §II.B.1 and Appendix B, Lemma B.1 and its corollary on exact operator pushing and dual states. | =a877e05a60c44e5c8937cc34de22dfad9d8fd10faa90634235d90e054da7e9f9= |
+| Quantum Lego Power-up, v1 | partial | =arXiv:2603.03542= | §2, Definitions 2.1 and 2.4 and Proposition 2.3 on exact Choi symmetries and transversal gates. | =e14129eaadbcb926d1e84cff7871c0d40671546f44c826201b9bb5d95aa0f2d0= |
+| Eastin–Knill, v2 | partial | =arXiv:0811.4262= | Theorem 1 and proof. Differentiation at an exact product automorphism and finiteness of the induced logical gate group. | =7b08440c2cbda17452eb4eac8b6e786379b498eec3de361331a04aaff71e3ef6= |
+| Englbrecht–Kraus, v1 | partial | =arXiv:2001.07106= | Theorem 2 and §V.A on exact qubit stabilizer symmetries and transversal applications. | =fecef9717dbf5807c3d6d7890c16c7bc2c89ac60c85003c14355929b1ffc1cac= |
+| Liu–Zhou, v4 | partial | =arXiv:2111.06355= | Eqs. (10), (20) and Corollary 5. Covariance of prescribed actions, recovery error, and exactly transversal finite rotations. | =b035939c69cfa0d874191f7465487f6339b74a154f112e7be8e5e8b274280d6b= |
+| Alexander, v2 | partial | =arXiv:2505.00427= | Approximate Eastin–Knill section, Corollary 1 and Eqs. (31)–(33), exact full-unitary covariance with approximate erasure recovery. | =fc5e816564d7e51ad6779f5cae3f4cbcad1bafb91104ce3353b01e33917d0e85= |
+| Brenner–Dias–Koenig, v4 | partial | =arXiv:2509.14658= | Abstract and §2.1, definition of composable logical gate error relative to a specified target. | =746af7c3dab1688a3e43e7f2c6f790bc6019a571c5cf3dd98178fa44f55a8b69= |
+| Wang–Zhu–Okay–Laflamme, v3 | partial | =arXiv:1910.00038= | Abstract and introduction on families of approximate codes and finite gate accuracy. | =00b11c331a2b529ae2aa539e80c0057faa1ccb0e91559737f7ba4218902cba42= |
+| Cedillo Vayson de Pradenne et al., v1 | partial | =arXiv:2607.27342= | Theorems 1 and 3, notably the exact code-preservation hypothesis of the small-angle check-weight bound. | =a0efc1f91595a10ae6f7a8984ae3b35a0ddfafeded6eb76785d48c72fd74136c= |
+| Rudd, AME rigidity v0.10.0 | partial | =10.5281/zenodo.22702205= | Released PDF, Theorems 1.4 and 6.7 and Corollary 6.10. | =e7789e3b2c847e51edcf05f8e81ea924604f4b024a3a1cacfbb7a8af6369d55c= |
+| Rudd, MDS–CSS v0.6.0 | partial | =10.5281/zenodo.24599842= | Released PDF, abstract, Propositions 3.1, 3.5 and B.5 and the six-point application. | =64c53cb29b5c1db313435572a0cb741ffa19d6d078ae55438d490214bade69f3= |
+| Rudd, MDS–CSS v0.1.0 | partial | =10.5281/zenodo.21766798= | Released source §§1, 4, 6 and 9, an earlier comparison subsequently checked against v0.6.0. | =08ddf7ec515c8c4d3f437f2315719a44b122a7f6031ba0934fc272fe8492c186= |
+
+Loewy, published article, DOI =10.1016/0024-3795(86)90015-7=.
+The read depth is =abstract/metadata only= for the publisher's original
+abstract, which states the full no-cut implication. Also consulted the
+zbMATH review by Mihail Voicu (review only), and the explicit restatement in
+§1 of the Chatterjee et al. preprint (partial). No original Loewy PDF was
+cached. Publisher PDF endpoints returned HTTP 403 and the text-mining
+endpoint returned HTTP 429. No assertion here relies on reading Loewy's proof.
+
+* Search record and boundaries
+
+Search date 2026-12-03. Web discovery used titles and snippets to select
+primary texts for comparison. The selection question was whether the
+source classifies the same marked objects or turns the same single-gate
+leakage premise into an error bound against some exact transversal gate.
+Representative verbatim discovery queries that led to the cited comparisons:
+
+#+begin_example
+"Gale" "complementary" "Plücker" products configuration invariants association
+Howard Millson Snowden Vakil eight points Gale quotient Plucker coordinates invariants 14
+Raphael Loewy 1986 principal minors and diagonal similarity PDF rank A field theorem 1 0024379586900157 full text
+"Graph states and the variety of principal minors" local Clifford orbits principal minors finite fields binary qubits arxiv
+"absolutely maximally entangled" "local unitary" equivalence minimal support MDS
+linear codes nonlinear equivalence alphabet permutations semilinear equivalence MDS finite field Kokkala equivalence between linear codes
+approximate transversal gates leakage exact stabilizer code close exact transversal product unitary rigidity
+"Approximate symmetries and quantum error correction" arxiv Liu Zhou
+"transversal gates" "distance to" Clifford approximate logical unitary
+Wood Gambetta quantification characterization leakage errors average leakage rate maximally mixed projector Eq subspace leakage arxiv
+"Composable logical gate error" input states worst case leakage approximate quantum error correction encoding arxiv
+#+end_example
+
+OpenAlex Works keyword search, first 12 results by relevance, fields title
+and DOI. Results are recorded as the total reported and the number
+retrieved. OpenAlex returned HTTP 200 and a result list for all three.
+
+| Query | Reported | Retrieved |
+|---+---+---|
+| stabilizer code approximate transversal logical gates leakage | 621 | 12 |
+| Gale duality absolutely maximally entangled states MDS codes equivalence | 0 | 0 |
+| complementary Plücker coordinates Gale quotient point configurations | 13 | 12 |
+
+zbMATH Open Document Search used =results_per_page=12=. The exact query
+=ti:"absolutely maximally entangled" & (ut:equivalence | ut:invariant*)=
+returned two records, including the orthogonal-array paper. The query
+=ti:"Gale duality" & (ut:invariant* | ut:configuration*)= returned two,
+one with a restricted title field. The query
+=(ti:"transversal gates" | ti:"transversal logical gates") & (ut:approximate | ut:leakage)=
+returned HTTP 404 / "Entry not found" and supplies no negative evidence.
+The separate title query =ti:"Principal minors and diagonal similarity of matrices"=
+returned one record (HTTP 200) with the review used above.
+
+** Two forward-citation samples
+
+Counts were fetched independently using DOI lookup on Crossref, OpenAlex and
+Semantic Scholar. The largest set for each seed was OpenAlex. We retrieved
+the complete list reported there and also screened the Semantic Scholar
+list. This is a two-seed sample of the literature.
+
+| Seed DOI | OpenAlex works ID, count, retrieved | Crossref count | Semantic Scholar paper ID, count, retrieved |
+|---+---+---+---|
+| 10.1103/PhysRevA.102.022413 | W3013896097, 26, 26 | 20 | 37655d5ce0970e88f59bebf78d85b190da60845a, 21, 21 |
+| 10.1038/s41534-023-00788-4 | W4388853973, 45, 45 | 21 | cb5062bbc74e1a76ddf92b1059c0b4c83c11ff35, 27, 27 |
+
+Exact API request templates with the identifiers above substituted literally:
+
+#+begin_example
+https://api.crossref.org/works/{doi}
+https://api.openalex.org/works/https://doi.org/{doi}?select=id,cited_by_count
+https://api.semanticscholar.org/graph/v1/paper/DOI:{doi}?fields=citationCount,title
+https://api.openalex.org/works?filter=cites:{OpenAlexID}&per_page=100&select=id,title,doi,abstract_inverted_index
+https://api.semanticscholar.org/graph/v1/paper/{SemanticScholarID}/citations?fields=title,abstract,externalIds&limit=100
+#+end_example
+
+All ten requests returned HTTP 200. Counts used
+=is-referenced-by-count=, =cited_by_count=, and =citationCount=, respectively.
+Each list was screened on title plus available abstract, case-insensitively.
+The exact regular expressions, first AME then leakage, were
+
+#+begin_example
+gale|pl[üu]cker|principal.minor|local.unitar|local.clifford|mds code|maximum.distance.separable|minimal.support|minimum.support
+transversal|logical.gate|code.?space|leakage
+#+end_example
+
+OpenAlex lacked abstracts for two records in each list. Semantic Scholar
+lacked one and two, respectively. Deduplicating matches by lower-case
+title stripped of nonword characters left 12 and 15 title strings across
+the two services for the respective seeds. Title markup can survive this
+rule as a separate string. The AME sample led back to the orthogonal-array,
+four-party and AME–QMDS sources. The leakage sample prompted inspection of
+the small-angle check-weight theorem. The recent composable-error paper came
+from the keyword search. Other titles were screened for relevance.
+
+No MathSciNet, Google Scholar, exhaustive historical search
+under other names for association, or all-seed citation closure is included.
+In particular the matrix theorem settles an implication but gives no
+bibliographic priority for the finite-field CSS formulation. This review
+does not add a priority assertion to either manuscript's ledger.
