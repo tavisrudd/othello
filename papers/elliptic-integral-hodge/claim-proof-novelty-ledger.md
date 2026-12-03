@@ -1,6 +1,6 @@
 # Claim, proof, and novelty ledger
 
-Status of this ledger: v1 draft (C1318). It is the single home of every
+Status of this ledger: v1 draft (C1318), updated for v2 (C1324). It is the single home of every
 novelty statement for this paper (`notes/literature-audit-conventions.md`,
 "Novelty text has one home"). The novelty rows N1 to N6 below are merged from
 the accepted audit `notes/C1314/literature-audit-paper-a.md` (its proposed rows
@@ -24,28 +24,33 @@ would be unproved today without the certificate.
 
 ## Summary
 
-| ID  | Label                        | Claim in brief                                                          | Review verdict                      | Depends on computation | v1 manuscript location |
-|-----|------------------------------|-------------------------------------------------------------------------|-------------------------------------|------------------------|------------------------|
-| A1  | `thm:main`                   | Codimension and dimension two, three; all degrees to seven repeats      | verified                            | no                     | Sections 1 to 5        |
-| A2  | `lem:class-formula`          | Projected class is transversal determinants over the covolume           | verified                            | no                     | Section 2              |
-| A3  | `lem:balancing`              | Row scaling makes the projected class primitive                         | verified                            | no                     | Section 3              |
-| A4  | `lem:free-row`               | One free row covers the four-slot space and a six-slot kernel           | verified (two cases)                | no                     | Section 4              |
-| A5  | `lem:separation`             | Three probes per slot generate the six-slot lattice                     | verified, tested                    | no                     | Section 4              |
-| A6  | `prop:kunneth-reduction`     | Reduction to singleton blocks of one isogeny class                      | verified given Imai                 | no                     | Section 2              |
-| A7  | `lem:cm-slots`               | One CM class: divisor products generate, unequal conductors             | verified                            | no                     | Section 5              |
-| A8  | `thm:three-leaf`             | Divisor products generate locally iff the hull has at most three leaves | verified at reading level           | no                     | Section 7              |
-| A9  | `prop:four-branch`           | Four branches: quotient of order p to the least depth                   | verified at reading level           | no                     | Section 7              |
-| A10 | `thm:depth-gap`              | Depth gaps give an algebraic basis at one prime, every dimension        | verified                            | no                     | Section 7              |
-| A11 | `cor:unbounded-order`        | Cyclic quotient of order at least p^e at a fixed prime                  | verified                            | no                     | Section 7              |
-| A12 | `prop:eightfold-families`    | Two binary octet families: quotient of order 2^max(0,N-2)               | verified as computer-assisted       | yes                    | Appendix A             |
-| A13 | `prop:eight-separation`      | Eight slots: contraction kernels separate for p at least five           | verified at reading level           | no                     | Appendix A             |
-| A14 | `lem:correspondence-closure` | Correspondences in the divisor ring preserve the divisor ring           | verified (pushforward case)         | no                     | Section 8              |
-| A15 | `cor:kernels`                | Graphs, projectors, Fourier, divided powers lie in the divisor ring     | not reviewed line by line           | no                     | Section 8              |
-| A16 | `rem:cubic-bridge`           | Six-axis pencil: powers of J(X) and of X (demoted to a closing remark)  | internal read only                  | no                     | Coda                   |
-| A18 | `thm:four-curve-powers`      | All powers of a product of four curves; exponent D^min(n_i)             | proved; Section 6 cold read       | no                     | Sections 1 and 6       |
-| O1  | `prob:eight-slots`           | Eight singleton slots in one non-CM class                               | open                                | n/a                    | Section 10             |
-| O2  | `conj:association`           | Integral association conjecture                                         | open                                | n/a                    | Section 10             |
-| O4  | `prob:piecewise-linear`      | Elementary divisors piecewise linear in the hull's edge lengths         | open                                | n/a                    | Section 10             |
+| ID  | Label                        | Claim in brief                                                          | Review verdict                     | Depends on computation | v1 manuscript location |
+|-----|------------------------------|-------------------------------------------------------------------------|------------------------------------|------------------------|------------------------|
+| A1  | `thm:main`                   | Codimension and dimension two, three; all degrees to seven repeats      | verified                           | no                     | Sections 1 to 5        |
+| A2  | `lem:class-formula`          | Projected class is transversal determinants over the covolume           | verified                           | no                     | Section 2              |
+| A3  | `lem:balancing`              | Row scaling makes the projected class primitive                         | verified                           | no                     | Section 3              |
+| A4  | `lem:free-row`               | One free row covers the four-slot space and a six-slot kernel           | verified (two cases)               | no                     | Section 4              |
+| A5  | `lem:separation`             | Three probes per slot generate the six-slot lattice                     | verified, tested                   | no                     | Section 4              |
+| A6  | `prop:kunneth-reduction`     | Reduction to singleton blocks of one isogeny class                      | verified given Imai                | no                     | Section 2              |
+| A7  | `lem:cm-slots`               | One CM class: divisor products generate, unequal conductors             | verified                           | no                     | Section 5              |
+| A8  | `thm:three-leaf`             | Divisor products generate locally iff the hull has at most three leaves | verified at reading level          | no                     | Section 7              |
+| A9  | `prop:four-branch` (v1)      | Four branches: quotient of order p to the least depth (v2: in A20)      | verified at reading level          | no                     | Section 7              |
+| A10 | `thm:depth-gap`              | Depth gaps give an algebraic basis at one prime, every dimension        | verified                           | no                     | Section 7              |
+| A11 | `cor:unbounded-order`        | Cyclic quotient of order at least p^e at a fixed prime                  | verified                           | no                     | Section 7              |
+| A12 | `prop:eightfold-families`    | Two binary octet families: quotient of order 2^max(0,N-2)               | verified as computer-assisted      | yes                    | Appendix A             |
+| A13 | `prop:eight-separation`      | Eight slots: contraction kernels separate for p at least five           | verified at reading level          | no                     | Appendix A             |
+| A14 | `lem:correspondence-closure` | Correspondences in the divisor ring preserve the divisor ring           | verified (pushforward case)        | no                     | Section 8              |
+| A15 | `cor:kernels`                | Graphs, projectors, Fourier, divided powers lie in the divisor ring     | not reviewed line by line          | no                     | Section 8              |
+| A16 | `rem:cubic-bridge`           | Six-axis pencil: powers of J(X) and of X (demoted to a closing remark)  | internal read only                 | no                     | Coda                   |
+| A18 | `thm:four-curve-powers`      | All powers of a product of four curves; exponent D^min(n_i)             | proved; Section 6 cold read        | no                     | Sections 1 and 6       |
+| A19 | `prop:abelian-generation`    | Covered classes are integral combinations of abelian-subvariety classes | proved; not yet cold-read          | no                     | Sections 5 and 8       |
+| A20 | `prop:four-index`            | Four-slot quotient is p to the least distance from a vertex to the hull | proved; checked; not yet cold-read | no                     | Sections 1, 6 and 7    |
+| A21 | `rem:alpha-expansion`        | Permanent expansion of alpha; alpha(v) in P for integral v              | proved; checked k=2,3,4            | no                     | Section 8              |
+| A23 | `prop:mixed-local`           | Local conditions mixed prime by prime give IHC and abelian generation   | proved; not yet cold-read          | no                     | Section 7              |
+| A24 | `prop:exact-order`           | Exact order p^(d_1-a) of the fixed-prime cyclic quotient                | proved; checked; not yet cold-read | no                     | Section 7              |
+| O1  | `prob:eight-slots`           | Eight singleton slots in one non-CM class                               | open                               | n/a                    | Section 10             |
+| O2  | `conj:association`           | Integral association conjecture                                         | open                               | n/a                    | Section 10             |
+| O4  | `prob:piecewise-linear`      | Elementary divisors piecewise linear in the hull's edge lengths         | open                               | n/a                    | Section 10             |
 
 Section numbers are those of the v1 build and are not stable identifiers; the
 labels are.
@@ -135,17 +140,56 @@ statement and no novelty or scope sentence changed; N1 to N8 stand.
   accessed).
 - **Skipped.** A4 (the formula for D) is v2.
 
+## Changes made by v2 (C1324)
+
+Sources: `notes/C1324/report--v2-preparation.org` (B1, B2, B3, B6),
+`notes/C1324/report--canonical-proofs.org` (proposals P1 and P3), and
+`notes/C1323/report--exact-depth-gap-order.org` (exact order). N1 to N8 are
+unchanged; N7 stands verbatim. The only new manuscript scope sentence is
+N9.
+
+- **A19 (B2).** New `subsec:abelian-generation` with `lem:abelian-span` and
+  `prop:abelian-generation`; new `rem:question-five-three` after
+  `rem:glued-sources` (quotes N9); one pointer sentence in the
+  introduction ("Further results"), with no novelty wording.
+- **A20 (B1 with P1).** `prop:four-branch` is replaced by
+  `prop:four-index` (any four lattices; the star is the special case), proved
+  by the new `lem:pruning` (P is a function of the tree metric; leaf
+  retraction; the surjection of H/P onto (Z/p^r)^(rank H - 1)) instead of the
+  coordinate computation of v1 and the two normal forms of the B1 draft.
+  New `rem:four-index-degrees`; `thm:four-curve-powers`(3) states D
+  explicitly; one proof sentence in Section 6 and a sentence on delta.
+- **A8 (P3 and P1).** `thm:three-leaf`: (3) implies (1) now shows that the
+  products over noncrossing matchings in the tripod order have distinct unit
+  leading words (no ballot count, no Clebsch–Gordan rule); (2) implies (3) is
+  `lem:pruning`(3) with r = 1. The statement is unchanged.
+- **A21 (B3).** New `rem:alpha-expansion` after `ex:closure-sharp`.
+- **A23 (B6).** New subsection with `prop:mixed-local`; the sentence after
+  `prob:eight-slots` now cites it.
+- **A24 (exact order).** New `prop:exact-order` after `rem:why-depth`; the
+  last sentences of `rem:why-depth` and the comment after
+  `prob:piecewise-linear` are updated. The general pendant-length law is
+  false (C1323, six-leaf sextet) and is not stated.
+- **Not adopted.** Canonical proposals P2 (balancing in general form; the
+  block version is not written out or cold-read) and P4 (the duality
+  picture; the classical names are not consulted) are not used, nor are P5
+  to P8. The thin-set sentence of B4 is not added (Serre not consulted).
+- **Verification.** New self-contained checks
+  `verification/checks/four-lattice-index.gp`, `exact-order.gp`,
+  `alpha-expansion.gp` with outputs and SHA-256 entries; documented in
+  `verification/README.md` and in the cross-check table of Section 9.
+
 ## Reconciliation with the canonical table (`report--fable-followup.org#paper-a`)
 
-| Canonical row                             | Manuscript                                                                   | Discrepancy                                                                                                                                    |
-|-------------------------------------------|------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| Codimensions and dimensions two and three | `thm:main`(1)                                                                | none                                                                                                                                           |
-| All degrees through seven factors         | `thm:main`(2), with unrestricted CM multiplicities and the eight-slot caveat | none                                                                                                                                           |
-| Three-leaf criterion                      | `thm:three-leaf`, stated for lattices over Z_p; `rem:unramified`             | the "locally split slots" generality over an unramified extension is a remark, used only in the coda                                           |
-| Fixed-prime cyclic quotients              | `thm:depth-gap`, `cor:unbounded-order`                                       | lower bound only; the sharper eventual exponent is not stated                                                                                  |
-| Kernels in the divisor ring               | `lem:correspondence-closure`, `cor:kernels`                                  | the reformulation by arbitrary isogenous sources appears only as `rem:glued-sources` for [Y] itself                                            |
-| Six-axis pencil                           | `rem:cubic-bridge`                                                           | a remark with hypotheses, not a theorem; the degree-five axis route to the minimal class is not mentioned                                      |
-| Four-curve all-powers theorem             | `thm:four-curve-powers`, `prop:four-type-smith`                              | included (canonical table: optional); proved in full with `lem:merge-kernel`; the formula for v_p(D) by pendant length is not stated |
+| Canonical row                             | Manuscript                                                                   | Discrepancy                                                                                                                      |
+|-------------------------------------------|------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| Codimensions and dimensions two and three | `thm:main`(1)                                                                | none                                                                                                                             |
+| All degrees through seven factors         | `thm:main`(2), with unrestricted CM multiplicities and the eight-slot caveat | none                                                                                                                             |
+| Three-leaf criterion                      | `thm:three-leaf`, stated for lattices over Z_p; `rem:unramified`             | the "locally split slots" generality over an unramified extension is a remark, used only in the coda                             |
+| Fixed-prime cyclic quotients              | `thm:depth-gap`, `cor:unbounded-order`                                       | lower bound in the corollary; v2 adds the exact order on its family (`prop:exact-order`)                                         |
+| Kernels in the divisor ring               | `lem:correspondence-closure`, `cor:kernels`                                  | the reformulation by arbitrary isogenous sources appears only as `rem:glued-sources` for [Y] itself                              |
+| Six-axis pencil                           | `rem:cubic-bridge`                                                           | a remark with hypotheses, not a theorem; the degree-five axis route to the minimal class is not mentioned                        |
+| Four-curve all-powers theorem             | `thm:four-curve-powers`, `prop:four-type-smith`                              | included (canonical table: optional); proved in full with `lem:merge-kernel`; v2 states D by isogeny degrees (`prop:four-index`) |
 
 ## Novelty rows (merged from the C1314 audit)
 
@@ -239,6 +283,26 @@ computes the divisor-quotient exponent in the non-CM isogenous case.
 Source and coverage: the Theorem 1.2 addendum in the C1314 audit. This is
 a comparison of theorem statements; no priority claim is licensed.
 
+### N9 — refined form of Question 5.3 for the covered classes (A19)
+
+- Not a priority claim and not an absence claim; a scope statement relative
+  to Question 5.3 of [rStation 136], read at full text (v2, §5, cache file
+  `rstation-hodge-136-v2.md`, SHA-256
+  `1e594344ea202a50f8f5b591d4a2932606960529309425b77e1e38dd5547469c`,
+  re-read 2026-12-03 in C1324). N7 stands unchanged and remains accurate.
+- Permissible sentence: "Question 5.3 of [rStation 136] asks, more
+  precisely, whether the integral Hodge classes on a product of elliptic
+  curves are generated by pushforwards of products of divisors from abelian
+  varieties isogenous to the product. For the classes covered by
+  Proposition [abelian generation], Theorem [four curves](1) and
+  Proposition [mixed local], Remark [glued sources] gives a positive answer:
+  each such class is an integral combination of pushforwards, along
+  isogenies onto A, of products of divisor classes. This includes every
+  integral Hodge class of codimension two or three, and of dimension two or
+  three, on every product of complex elliptic curves."
+- Surfaces: `sections/07-correspondence-closure.tex`
+  (`rem:question-five-three`) quotes it. The introduction quotes N7 only.
+
 ### Claims with no novelty row
 
 The manuscript makes no separate novelty statement about `lem:balancing`,
@@ -246,20 +310,21 @@ The manuscript makes no separate novelty statement about `lem:balancing`,
 
 ### Surfaces carrying this text
 
-| Surface                                                     | State after C1318                                              |
-|-------------------------------------------------------------|----------------------------------------------------------------|
-| `sections/01-introduction.tex` ("Relation to earlier work") | quotes N1 to N4 and N7                                         |
-| `sections/07-correspondence-closure.tex` (`rem:milne`)      | quotes N5                                                      |
-| `sections/11-open-problems.tex` (`rem:cubic-bridge`)        | quotes N6                                                      |
-| `README.md`                                                 | carries no novelty sentence; points here                       |
-| `literature-audit.md`                                       | points to the C1314 audit                                      |
-| `papers/papers-index.md`, `papers/papers-planning.md`       | not inspected, not edited (outside the allowed paths of C1318) |
-| `notes/C1311/report--fable-review.org` ("Looks new")        | not edited (Codex-owned); looser than N1 to N4                 |
+| Surface                                                              | State after C1318                                              |
+|----------------------------------------------------------------------|----------------------------------------------------------------|
+| `sections/01-introduction.tex` ("Relation to earlier work")          | quotes N1 to N4 and N7                                         |
+| `sections/07-correspondence-closure.tex` (`rem:milne`)               | quotes N5                                                      |
+| `sections/07-correspondence-closure.tex` (`rem:question-five-three`) | quotes N9 (v2)                                                 |
+| `sections/11-open-problems.tex` (`rem:cubic-bridge`)                 | quotes N6                                                      |
+| `README.md`                                                          | carries no novelty sentence; points here                       |
+| `literature-audit.md`                                                | points to the C1314 audit                                      |
+| `papers/papers-index.md`, `papers/papers-planning.md`                | not inspected, not edited (outside the allowed paths of C1318) |
+| `notes/C1311/report--fable-review.org` ("Looks new")                 | not edited (Codex-owned); looser than N1 to N4                 |
 
 ## Rows
 
 The "Novelty" entries inside the rows below record the internal referee's
-spot check made before the C1314 audit. The novelty rows N1 to N7 above
+spot check made before the C1314 audit. The novelty rows N1 to N9 above
 supersede them and are the only text the manuscript may quote.
 
 Paths are relative to the repository root. SHA-256 values are those recorded
@@ -413,7 +478,13 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   trivalent example.
 - Novelty. Referee: "looks new". Self-power case (one vertex) claimed earlier
   by Liu and rStation 136.
-- Open gaps. Audit.
+- v2 proof route (C1324). (3) implies (1): the noncrossing matching products
+  in the tripod order have pairwise distinct unit leading words, so they are
+  a basis of H (`notes/C1324/report--canonical-proofs.org`, P3, re-derived
+  and checked in C1324 against the word-reading argument in the text);
+  `prop:apartment` keeps its own proof. (2) implies (3): `lem:pruning`(3)
+  with r = 1 (P1). Statement unchanged; changed proof not yet cold-read.
+- Open gaps. Audit; cold read of the v2 proof.
 
 ### A9 `prop:four-branch`, `ex:trivalent`
 
@@ -429,6 +500,9 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   2.17.3 and consistent with `verification/octet/quartet-transfer.gp`.
 - Novelty. An index-three four-curve example and its algebraicity are in
   rStation 136, Propositions 5.1–5.2.
+- v2. `prop:four-branch` is removed; its statement is the star case of
+  `prop:four-index` (row A20), proved there by `lem:pruning`. `ex:trivalent`
+  is unchanged.
 - Open gaps. None beyond the audit.
 
 ### A10 `thm:depth-gap`, A11 `cor:unbounded-order`
@@ -448,7 +522,9 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   through twelve slots (referee scratch, not committed).
 - Novelty. Referee: "looks new; the phenomenon has no counterpart in the
   sources checked".
-- Open gaps. Exact exponent; audit.
+- v2. The exact exponent on the family of the corollary is now
+  `prop:exact-order` (row A24); `cor:unbounded-order` itself is unchanged.
+- Open gaps. Audit.
 
 ### A12 `prop:eightfold-families`
 
@@ -583,8 +659,103 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   `cor:four-slots`, `lem:cm-slots`, `thm:three-leaf` and
   `prop:kunneth-reduction`.
 - Novelty. Not audited; no sentence authorized.
-- Open gaps. Manuscript-level referee read; audit; the formula for v_p(D) by shortest
-  pendant length (quartet report, anchor `local`) is not reproduced.
+- v2. Item (3) states D explicitly from the isogeny degrees (row A20).
+- Open gaps. Manuscript-level referee read; audit.
+
+### A19 `prop:abelian-generation`, `lem:abelian-span`, `rem:question-five-three`
+
+- Statement. Every integral Hodge class of codimension or dimension two or
+  three on a product A of complex elliptic curves, and every integral Hodge
+  class when each non-CM isogeny class occurs at most seven times, is an
+  integral combination of classes of abelian subvarieties of A. With
+  `rem:glued-sources`, each such class is an integral combination of
+  pushforwards along isogenies onto A of products of divisor classes.
+- Proof source. `notes/C1318/report--ej-tt-paper-a.org` item B2 (sketch);
+  complete proof and step check in `notes/C1324/report--v2-preparation.org`
+  section "B2".
+- Proof route. Induction on the number of singleton slots:
+  pi[Y] = [Y] minus block components on fewer slots; pair components are
+  graph classes minus point classes; all products are exterior products on
+  disjoint factors. Uses `cor:four-slots`, `thm:six-slots`, `lem:cm-slots`,
+  `prop:kunneth-reduction`.
+- Review. Internal step check (C1324). Cold read open.
+- Depends on computation. No.
+- Main-chain dependence. None; `thm:main` does not use it.
+- Novelty. See N9 (scope relative to Question 5.3; not a priority claim).
+
+### A20 `prop:four-index`, `lem:pruning`, `rem:four-index-degrees`
+
+- Statement. For four lattices in V_p, H/P is cyclic of order p^rho with
+  rho the least distance from a vertex to the hull of the other three. For
+  four mutually isogenous non-CM curves, D = prod_p p^(rho_p) with
+  rho_p = min_i min_{j,k} v_p(N_ij N_ik / N_jk)/2, N_ij the degree of a
+  generator of Hom(E_i, E_j). `lem:pruning`: P is spanned by
+  p^((d(M)-c)/2)[M]; retracting a leaf toward the hull of the others keeps P;
+  if every slot is at distance at least r >= 1 from the hull of the others,
+  H/P maps onto (Z_p/p^r)^(rank H - 1).
+- Proof source. B1: `notes/C1311/report--quartet-surface-transfer.org`
+  (anchor `local`) and `notes/C1324/report--v2-preparation.org` section
+  "B1"; proof route of record: `notes/C1324/report--canonical-proofs.org`
+  section "P1" (Lemmas A to C), written out in full in the manuscript.
+- Proof route. Lower bound by `lem:pruning`(3); upper bound by retracting
+  the nearest leaf onto the hull of the others, where `thm:three-leaf`
+  gives P = H, and p^rho H inside the retracted H. No case split between
+  the star and the binary hull.
+- Review. Internal checks (C1324). Cold read open.
+- Computational supplement. `verification/checks/four-lattice-index.gp`
+  with `four-lattice-index.json` (SHA-256 in `verification/checks/SHA256SUMS`):
+  the trivalent quartet (rho = 1 at 2), the four quotients of order three
+  (rho = 1 at 3, index of rStation 136 Proposition 5.1), the ternary star
+  (rho = 2 at 3), 3,000 random quartets at 2, 3, 5 with zero mismatches,
+  and `lem:pruning`(3) on the 44 random all-leaf sextets at 5 and the
+  six-branch star at 5 (Smith factors 25,5,5,5 and 625,25,25,25). Earlier
+  cross-check bundle: `notes/C1324/b1/` and `notes/C1324/replay/delta.py`.
+- Depends on computation. No.
+- Main-chain dependence. None for `thm:main`; `thm:four-curve-powers`(3)
+  uses it for the value of D.
+- Novelty. None claimed.
+
+### A21 `rem:alpha-expansion`
+
+- Statement. alpha(v)(w) = sum over perfect matchings M of
+  sgn(M) per(v_aj v_bj) prod det(w_a, w_b); for integral v, alpha(v) lies in
+  the span of matching products of primitive brackets, and
+  psi_*(1) = covol N(v) [Y] has multilinear component +-alpha(v).
+- Proof source. `notes/C1324/report--v2-preparation.org` section "B3".
+- Computational supplement. `verification/checks/alpha-expansion.gp` (60
+  random cases, k = 2, 3, 4); earlier `notes/C1324/b34/alpha-identities.gp`.
+- Depends on computation. No. Novelty. None claimed.
+
+### A23 `prop:mixed-local`
+
+- Statement. If, for every non-CM isogeny class occurring at least eight
+  times and every prime p, the slot lattices satisfy at p one of: at most
+  three leaves; at most four homothety classes; the depth-gap hypotheses,
+  then every integral Hodge class is algebraic and an integral combination
+  of classes of abelian subvarieties.
+- Proof source. `notes/C1324/report--v2-preparation.org` section "B6".
+- Proof route. Condition (G) checked prime by prime via `thm:three-leaf`,
+  `prop:four-type-smith` with `cor:four-slots`, `thm:depth-gap`; then
+  `lem:abelian-span`(3).
+- Review. Internal step check (C1324). Cold read open.
+- Depends on computation. No. Novelty. None claimed.
+
+### A24 `prop:exact-order`
+
+- Statement. For the products of `cor:unbounded-order` (rays (1, i-1),
+  depths d_i = i(T+1)+e, e >= 0, 2m >= 4 slots), H/Pi is cyclic of order
+  exactly p^(d_1 - a) with a = floor(log_p(2m-1)).
+- Proof source. `notes/C1323/report--exact-depth-gap-order.org` sections
+  "Exact cyclic order" to "A two-block product realizes the sharp bound"
+  (fresh `gpt-6-astra` check recorded there); written out in full and
+  re-derived in C1324 (shortened-depth basis with the single tie at slot 1,
+  content comparison, two-block witness with distinct residues).
+- Computational supplement. `verification/checks/exact-order.gp`
+  (2m = 4, 6, 8; 23 cases; zero mismatches); the C1323 certificate
+  `notes/C1323/pendant-test.json` is not cited by the manuscript.
+- Scope. The general pendant-length law is false (C1323 six-leaf sextet at
+  3: order 81 against 27) and is not stated anywhere in the manuscript.
+- Depends on computation. No. Novelty. None claimed.
 
 ### O1, O2, O4
 
