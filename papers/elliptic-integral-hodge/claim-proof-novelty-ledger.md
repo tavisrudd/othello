@@ -26,7 +26,7 @@ would be unproved today without the certificate.
 
 | ID  | Label                        | Claim in brief                                                          | Review verdict                     | Depends on computation | v1 manuscript location |
 |-----|------------------------------|-------------------------------------------------------------------------|------------------------------------|------------------------|------------------------|
-| A1  | `thm:main`                   | Codimension and dimension two, three; all degrees to seven repeats      | verified                           | no                     | Sections 1 to 5        |
+| A1  | `thm:main`                   | Codimension and dimension at most four; all degrees to nine repeats     | verified (to 3); A25 for four      | no                     | Sections 1, 5 and 8    |
 | A2  | `lem:class-formula`          | Projected class is transversal determinants over the covolume           | verified                           | no                     | Section 2              |
 | A3  | `lem:balancing`              | Row scaling makes the projected class primitive                         | verified                           | no                     | Section 3              |
 | A4  | `lem:free-row`               | One free row covers the four-slot space and a six-slot kernel           | verified (two cases)               | no                     | Section 4              |
@@ -48,7 +48,17 @@ would be unproved today without the certificate.
 | A21 | `rem:alpha-expansion`        | Permanent expansion of alpha; alpha(v) in P for integral v              | proved; checked k=2,3,4            | no                     | Section 8              |
 | A23 | `prop:mixed-local`           | Local conditions mixed prime by prime give IHC and abelian generation   | proved; not yet cold-read          | no                     | Section 7              |
 | A24 | `prop:exact-order`           | Exact order p^(d_1-a) of the fixed-prime cyclic quotient                | proved; checked; not yet cold-read | no                     | Section 7              |
-| O1  | `prob:eight-slots`           | Eight singleton slots in one non-CM class                               | open                               | n/a                    | Section 10             |
+| A25 | `thm:eight-slots`            | Eight slots: H = Pi + A; codimension four                               | established; exposition gaps       | no                     | Section 8              |
+| A26 | `lem:veronese-values`        | Twisted-cubic forms: Vandermonde values, content at least min W         | established; exposition gaps       | no                     | Section 8              |
+| A27 | `lem:five-pin`               | Five-pin evaluation: rank 8, kernel 6 is one linear family              | established; exposition gaps       | no                     | Section 8              |
+| A28 | `lem:tree-inequality`        | Four-sets cost at least triples; exchange and swap lemmas               | established; exposition gaps       | no                     | Section 8              |
+| A29 | `prop:pinned-generation`     | Exact pins give A_p = H_p; demand at most p+1; all p at least 5         | established; exposition gaps       | no                     | Section 8              |
+| A30 | `lem:four-equal`             | Four equal lattices: 2H in Pi                                           | established; exposition gaps       | no                     | Section 8              |
+| A31 | `lem:triple-hub`             | Three equal lattices and two separated slots: Pi = H, p not 3           | established; exposition gaps       | no                     | Section 8              |
+| A32 | `lem:double-fork`            | Double fork at two: Pi = H by a rank-twelve evaluation                  | established; exposition gaps       | no                     | Section 8              |
+| A33 | `prop:octet-local`           | Local generation at every prime; case analysis at two and three         | established; exposition gaps       | no                     | Section 8              |
+| O1  | `prob:eight-slots` (v1, v2)  | Eight singleton slots in one non-CM class (solved: A25)                 | solved                             | n/a                    | removed                |
+| O5  | `prob:ten-slots`             | Ten singleton slots in one non-CM class; codimension five               | open                               | n/a                    | Section 11             |
 | O2  | `conj:association`           | Integral association conjecture                                         | open                               | n/a                    | Section 10             |
 | O4  | `prob:piecewise-linear`      | Elementary divisors piecewise linear in the hull's edge lengths         | open                               | n/a                    | Section 10             |
 
@@ -179,6 +189,53 @@ N9.
   `alpha-expansion.gp` with outputs and SHA-256 entries; documented in
   `verification/README.md` and in the cross-check table of Section 9.
 
+## Changes made by the codimension-four merge (C1324, 2026-12-03)
+
+Author decision and steer: `notes/C1324/index.org` ("Merge plan", "Author
+steer"). The codimension-four theorem of C1320 is written into this paper as
+one linear proof; restructuring and a companion split are deferred.
+
+- **Title.** "The Integral Hodge Conjecture in Codimension at Most Four for
+  Products of Elliptic Curves" (was "in Codimensions Two and Three").
+- **A1.** `thm:main`(1) is now codimension and dimension at most four, (2)
+  at most nine repetitions. The cases up to six singleton slots keep their
+  proof and verdict; the eight-slot case is A25.
+- **A25 to A33.** New `sections/06a-eight-slots.tex` (Section 8,
+  `sec:eight-slots`): `thm:eight-slots`, `lem:eight-local`,
+  `lem:veronese-values`, `lem:five-pin`, `lem:tree-inequality`,
+  `lem:exchange`, `prop:pinned-generation`, `lem:demand`,
+  `cor:large-primes`, `lem:singleton-swap`, `lem:four-equal`,
+  `lem:triple-hub`, `lem:double-fork`, `prop:octet-local`,
+  `rem:eight-fourfolds`, `rem:ten-slots`.
+- **A19.** `prop:abelian-generation` extended to codimension and dimension
+  at most four and to nine repetitions: property (G) for eight slots is
+  `thm:eight-slots`. N9 is quoted unchanged in `rem:question-five-three`.
+- **A23.** `prop:mixed-local` now concerns classes occurring at least ten
+  times.
+- **A12.** `prop:eightfold-families`: algebraicity is now a case of
+  `thm:main`(2); the quotient by lower products remains computer-assisted.
+- **O1, O2, O5.** `prob:eight-slots` is solved and removed;
+  `conj:association` holds for m at most 4; new `prob:ten-slots`.
+- **Cold-read fixes** (`notes/C1324/cold-referee-report.md`):
+  `lem:pruning`(3) is stated for even n (odd n: both lattices are zero);
+  the opening of Section 7 no longer says that every class there is
+  algebraic; Section 10 names the certificate of Proposition A.1
+  (`verification/octet/octet-depth.json`) and the all-versions DOI
+  10.5281/zenodo.24770027.
+- **Verification.** New `verification/eight-slots/` (program, replay script,
+  certificate, SHA-256 manifest), a renamed copy of the independent review
+  checks `notes/C1320/review-codim4/`; documented in
+  `verification/README.md` and in Section 10. Cross-checks only.
+- **Novelty.** N10 to N12 added from
+  `notes/C1324/audit-codim4-ledger-draft.md`; N1 and N2 are superseded. The
+  introduction quotes N10 and N11 in place of N1 and N2; N12 has no
+  manuscript surface because its claim is not stated in the paper.
+- **Not carried over from C1320.** The deep-ray theorems (independent
+  depths, six deep slots), the exponent-two bound, the cyclic-quotient
+  bound and the rank-eleven criterion are superseded intermediate results
+  and are not in the manuscript. The five-class statement over Z[1/2]
+  (review, ej item 2) is not stated.
+
 ## Reconciliation with the canonical table (`report--fable-followup.org#paper-a`)
 
 | Canonical row                             | Manuscript                                                                   | Discrepancy                                                                                                                      |
@@ -206,6 +263,8 @@ that the sentence can be quoted in a manuscript. No other word is changed.
 
 ### N1 (audit row A1) — `thm:main`(1)
 
+- Superseded by N10 since the codimension-four merge; no longer quoted in
+  the manuscript.
 - Verdict: partially anticipated; the general statement not found within
   audited scope.
 - Permissible sentence: "To our knowledge, and within a literature search
@@ -221,6 +280,8 @@ that the sentence can be quoted in a manuscript. No other word is changed.
 
 ### N2 (audit row A2) — `thm:main`(2), at most seven factors
 
+- Superseded by N11 since the codimension-four merge; no longer quoted in
+  the manuscript.
 - Verdict: partially anticipated.
 - Permissible sentence: "For at most three factors this is known [Grabowski;
   Beckmann–de Gaay Fortman]. For four to seven factors we are not aware,
@@ -303,6 +364,81 @@ a comparison of theorem statements; no priority claim is licensed.
 - Surfaces: `sections/07-correspondence-closure.tex`
   (`rem:question-five-three`) quotes it. The introduction quotes N7 only.
 
+### N10 to N12 — codimension four and the nine-repetition theorem
+
+Copied verbatim from `notes/C1324/audit-codim4-ledger-draft.md` (rows
+drafted there as provisional N10 to N12; verdicts from
+`notes/C1314/literature-audit-paper-a.md`, "Addendum (C1324, 2026-12-03):
+codimension four and the nine-repetition theorem", commit `4b7784993`).
+
+**Search depth for all three rows**: the C1314 audit of 2026-12-02 (two full texts, partial reads of
+the refereed neighbours, three-graph forward closure on Beckmann–de Gaay Fortman, proxy closure on
+Grabowski, arXiv and zbMATH Open queries, rStation list screen) plus the C1324 addendum of
+2026-12-03 (three-graph recount on Beckmann–de Gaay Fortman, OpenAlex recount and screen of the
+Engel–de Gaay Fortman–Schreieder and Totaro citing sets, Liu forward closure, OpenAlex, DataCite,
+Zenodo and zbMATH Open queries restricted to 2025–2026, partial read of Engel–de Gaay
+Fortman–Schreieder v4, rStation `hodge_conjecture` re-screen through paper 213). The arXiv search
+interface and API refused automated access (HTTP 429) on 2026-12-03 and were replaced by OpenAlex
+and DataCite. MathSciNet and Google Scholar NOT COVERED.
+
+#### N10 (draft) — codimension and dimension four on arbitrary elliptic products
+
+- Claim: on every product of complex elliptic curves, every integral Hodge class of codimension at
+  most four, and of dimension at most four, is algebraic.
+- Evidence: `notes/C1320/report--dyadic-octet.org` and the reports it depends on; review
+  `notes/C1320/review--codimension-four-fable.org` (commit `9f204c547`); Codex linear proof (merge
+  plan step 1, pending).
+- Verdict: partially anticipated (special products, and the general question in print); the general
+  statement not found within the stated coverage.
+- Permissible sentence: "To our knowledge, and within literature searches recorded on 2 and 3
+  December 2026 that did not cover MathSciNet, the integral Hodge conjecture in codimension at most
+  four was previously known on products of elliptic curves only for at most three factors
+  [Grabowski; Beckmann–de Gaay Fortman] and, in the unrefereed preprints [Liu] and [rStation 136],
+  for self-powers and for products whose isogenous factors share an endomorphism ring (CM) or are
+  isomorphic (non-CM); for codimension two and three on arbitrary products see also [Paper A
+  v1.1]. The general question is posed as Question 5.3 of [rStation 136]."
+- Wording notes: drop the "[Paper A v1.1]" clause if the merged paper replaces v1.1 under the same
+  concept DOI rather than citing it. Do not attribute the dimension-four half to Fourier duality
+  unless the merged proof uses it: the C1320 review derives it from the slot count directly.
+
+#### N11 (draft) — every degree under the nine-repetition hypothesis
+
+- Claim: the integral Hodge conjecture holds in every degree on every product of complex elliptic
+  curves in which no non-CM isogeny class occurs more than nine times; in particular on every
+  product of at most nine elliptic curves.
+- Evidence: as N10 (C1320 review, (T2)).
+- Verdict: partially anticipated; not found within the stated coverage beyond the cases below.
+- Permissible sentence: "For at most three factors this is known [Grabowski; Beckmann–de Gaay
+  Fortman]. For four to nine factors, and for products with more factors under the stated
+  hypothesis on non-CM isogeny classes, we are not aware, within the same searches, of an earlier
+  proof outside the special products treated in [Liu] and [rStation 136]."
+
+#### N12 (draft) — five-class products over Z[1/2]
+
+- Claim: on products E1^a × E2^b × E3^c × E4 × E5 of complex elliptic curves, every integral Hodge
+  class becomes algebraic after inverting 2, in every degree.
+- Evidence: `notes/C1311/report--five-type-restitution.org` (statement 2: the `Z[1/2]` statement is
+  equivalent to algebraicity of the octet block on E1^2 E2^2 E3^2 E4 E5), reviewed in
+  `notes/C1320/report--four-five-type-review.org`; the octet block is supplied by the
+  codimension-four theorem (`notes/C1320/review--codimension-four-fable.org`, ej item 2, which takes
+  the C1311 statement as written).
+- Verdict: not found within the stated coverage. No located source states an integral or
+  `Z[1/2]` result for products of elliptic curves with five or more distinct isogeny or
+  isomorphism types outside the hypotheses of [rStation 136, Theorem 3.1] and [Liu].
+- Permissible sentence: "We did not find a statement of this kind, with integral or `Z[1/2]`
+  coefficients, in the sources searched; for four curves with arbitrary multiplicities see Theorem
+  [four curves], and for products under common-endomorphism or isomorphism hypotheses [rStation
+  136, Theorem 3.1]."
+- Wording note: the closest `Z[1/2]` statements located are on powers of abelian surfaces and a
+  Kummer surface (rStation 169 and 170, abstract/metadata only in C1314); do not cite them as
+  anticipation.
+
+Use in the manuscript: the introduction quotes N10 without the "[Paper A
+v1.1]" clause, as its wording note directs (the merged paper replaces v1.1
+under the same concept DOI), and N11 verbatim. The dimension-four half is
+derived from the slot count, not from Fourier duality. N12 is not quoted:
+the paper does not state its claim.
+
 ### Claims with no novelty row
 
 The manuscript makes no separate novelty statement about `lem:balancing`,
@@ -312,7 +448,7 @@ The manuscript makes no separate novelty statement about `lem:balancing`,
 
 | Surface                                                              | State after C1318                                              |
 |----------------------------------------------------------------------|----------------------------------------------------------------|
-| `sections/01-introduction.tex` ("Relation to earlier work")          | quotes N1 to N4 and N7                                         |
+| `sections/01-introduction.tex` ("Relation to earlier work")          | quotes N10, N11, N3, N4 and N7 (since the merge)               |
 | `sections/07-correspondence-closure.tex` (`rem:milne`)               | quotes N5                                                      |
 | `sections/07-correspondence-closure.tex` (`rem:question-five-three`) | quotes N9 (v2)                                                 |
 | `sections/11-open-problems.tex` (`rem:cubic-bridge`)                 | quotes N6                                                      |
@@ -757,10 +893,84 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   3: order 81 against 27) and is not stated anywhere in the manuscript.
 - Depends on computation. No. Novelty. None claimed.
 
-### O1, O2, O4
+### A25 to A33: the eight-slot theorem (Section 8)
 
-- O1 `prob:eight-slots`: first open block; primes two and three open for
-  separation.
+Common to all nine rows.
+
+- Review. Independent Fable review
+  `notes/C1320/review--codimension-four-fable.org` (commit `9f204c547`):
+  "Established, with fixable gaps of exposition and citation"; no
+  mathematical error and no missing case found; each local step re-derived
+  by hand, each rank count and the completeness of the case split re-run by
+  independent exact computation. The verdict is relative to this paper's
+  earlier statements and concerns the C1320 reports, not the manuscript
+  text. The manuscript section is a new consolidated write-up that closes
+  the review's gaps G1 to G7; it has not yet had a cold read. Two
+  manuscript arguments differ from the reviewed reports and are covered by
+  the review only in their conclusions: the spanning step of
+  `prop:pinned-generation` (a reduction argument in place of an unramified
+  choice of continuations and faithful flatness), and the use of
+  `lem:triple-hub` for all hub shapes by two successive separated slots (in
+  place of the shape-by-shape manipulations of the dyadic report).
+- Depends on computation. No. `verification/eight-slots/` holds cross-checks
+  on bounded regions of the tree (see `verification/README.md`).
+- Novelty. N10 and N11 only.
+- Open gaps. Cold read of Section 8 by a fresh reader; external referee.
+  The Codex linear-proof report
+  (`notes/C1320/report--codimension-four-linear-proof.org`) did not exist
+  when the section was written and was not used as a cross-check.
+
+Per row.
+
+- **A25 `thm:eight-slots`, `lem:eight-local`.** Statement: H = Pi + A for
+  eight mutually isogenous non-CM curves; every class algebraic. Proof
+  source: `notes/C1320/report--dyadic-octet.org` with
+  `report--octet-parity-bound.org`, `report--octet-contact-partition.org`
+  and `report--five-pin-kernel.org`; review steps 1 to 6 (global reduction).
+- **A26 `lem:veronese-values`.** Proof source:
+  `notes/C1320/report--independent-octet-depths.org` (contraction, kernel
+  coordinates) and `report--octet-contact-partition.org` ("Only two orders
+  of a determinant need to be tested"); review step (c). Reuses Step 1 of
+  the proof of `thm:depth-gap`.
+- **A27 `lem:five-pin`.** Proof source:
+  `notes/C1320/report--five-pin-kernel.org`; review step (a). The manuscript
+  proves surjectivity of evaluation from `lem:veronese-values`(1) instead of
+  the channel count 4+2+2, and uses rational pins only (no approximation
+  argument).
+- **A28 `lem:tree-inequality`, `lem:exchange`, `lem:singleton-swap`.** Proof
+  source: `report--octet-contact-partition.org` ("Partition the tree before
+  choosing rational rays") and `report--octet-parity-bound.org` ("Optimal
+  exchanges and the prime three", "Dyadic bound and residual
+  configuration"); review steps (b), (f), (g).
+- **A29 `prop:pinned-generation`, `lem:demand`, `cor:large-primes`.** Proof
+  source: `report--octet-parity-bound.org` ("Coefficients of a determinant
+  replace free-slot interpolation"); review steps (d), (e). Only the
+  zero-excess case is stated.
+- **A30 `lem:four-equal`.** Proof source:
+  `notes/C1311/report--five-type-restitution.org` (paragraph "A different
+  dyadic bound holds universally"); review gap G2, closed by including the
+  proof.
+- **A31 `lem:triple-hub`.** Proof source: `report--dyadic-octet.org`
+  ("Integral operations at a repeated vertex", "The cases with at most one
+  free mark away from the hub"); review step (h) and gap G5 (integrality of
+  c, stability of Pi under permuting equal slots), closed.
+- **A32 `lem:double-fork`.** Proof source: `report--dyadic-octet.org` ("Four
+  leaves joined in pairs at two repeated vertices"); review step (i) and gap
+  G4 (factorization of every bracket between the two sides), closed. The
+  decisive count 9 + 4 - 1 = 12 is written out in the text.
+- **A33 `prop:octet-local`.** Proof source: `report--octet-parity-bound.org`
+  and `report--dyadic-octet.org` ("A balanced exchange when two red marks
+  lie in the same arm"); review steps (e) to (i) and gap G3 (demand five at
+  x cannot occur; the lemmas apply to the new optimum; the three placements
+  of the two old pins), closed.
+
+### O1, O2, O4, O5
+
+- O1 `prob:eight-slots`: solved by A25 and removed from the manuscript.
+- O5 `prob:ten-slots`: first open block since the merge; the six-pin kernel
+  has dimension 26 and is not one linear family (`rem:ten-slots`); crowded
+  vertices at two and three are open.
+- O2 since the merge: holds for m at most four (A25).
 - O2 `conj:association`: `notes/C1311/report--fable-review.org`
   `#why-programme`; stated in the manuscript in its first form only (the
   "equivalently, modulo p" clause of the source is omitted because the
