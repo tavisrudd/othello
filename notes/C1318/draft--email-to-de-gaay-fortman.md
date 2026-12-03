@@ -40,7 +40,8 @@ Three questions, if you have time:
   such a Hilbert modular family?
 
 The draft is here: [PDF link]. AI systems assisted with the computations and
-with drafting; I have checked the arguments, and the paper says so.
+with drafting, and my exact-computation system Ergodis served as a discovery
+and validation aid; I have checked the arguments, and the paper says so.
 
 With thanks and best wishes,
 Tavis Rudd
