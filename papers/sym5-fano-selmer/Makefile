@@ -14,10 +14,10 @@ all: lint manuscript
 check: lint manuscript warnings
 
 lint:
-	$(PYTHON) ../scripts/lint_tex_spacing.py $(SOURCE) sections/*.tex
+	$(PYTHON) verification/lint_tex_spacing.py $(SOURCE) sections/*.tex
 
 manuscript: $(SOURCE) sections/*.tex refs.bib
-	$(PYTHON) ../scripts/lint_tex_spacing.py $(SOURCE) sections/*.tex
+	$(PYTHON) verification/lint_tex_spacing.py $(SOURCE) sections/*.tex
 	$(LATEXMK) $(LATEXMK_FLAGS) $(SOURCE)
 
 warnings: manuscript
