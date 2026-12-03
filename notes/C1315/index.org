@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1315
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User direction 2026-12-02: Lean work lives in paper subfolders as for the other cubic papers (model: papers/cubic-stabilization-m1/lean/ — flake.nix, lakefile.toml, lake-manifest.json, lean-toolchain, README.md, TavisRuddFiniteGeom/, verification/; plus formal-annotations.tex per notes/formal-annotation-conventions.md). Follows C1314 folder scaffolding. Read lean/AGENTS.md (via lean/CLAUDE.md) completely before any Lean edit or build; use only the guarded entry points. First targets: the finite lattice lemmas (class formula with covolume, balancing, free-row, separation) for Paper A; the integral certificate checks for Paper B; and the local content lemma (T = e! prod mod p, content divides e!) if the CM note is split out.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a239b0-dcfa-71ef-84bc-3e2fe7137cd4
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+#+title: C1315 — Scaffold paper-local Lean companions for the elliptic integral Hodge and Sym^5 Fano-Selmer papers
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a239b0-dcfa-71ef-84bc-3e2e375eb3e1
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+
+Scaffold paper-local Lean companions for the elliptic integral Hodge and Sym^5 Fano-Selmer papers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a239b0-dcfa-71ef-84bc-3e2d5b95c278
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Scaffold paper-local Lean companions for the elliptic integral Hodge and Sym^5 Fano-Selmer papers
+:PROPERTIES:
+:ID: org:01a239b0-dcfa-71ef-84bc-3e2c8bb1d253
+:ADDED: [2026-12-02 Wed 19:17]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
