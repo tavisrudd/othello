@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1321
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   A-path companion (notes/C1320/handoff-to-codex.md item 8): every Z_l-Tate class (l != p) on every product of elliptic curves over a finite field, over the algebraic closure, is a Z_l-combination of cycle classes. Ordinary: Frobenius torus in the CM role (C1311 elliptic CM lemma made l-adic); supersingular: quaternionic analogue. First step: l-adic CM lemma with Frobenius orders, one supersingular product by hand, literature check.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a23a04-707c-778b-968c-81ff97b1d7cd
+:ADDED: [2026-12-02 Wed 20:48]
+:END:
+#+title: C1321 — Integral Tate conjecture for products of elliptic curves over finite fields
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23a04-707c-778b-968c-81fedfbd54c2
+:ADDED: [2026-12-02 Wed 20:48]
+:END:
+
+Integral Tate conjecture for products of elliptic curves over finite fields
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23a04-707c-778b-968c-81fd5e07a817
+:ADDED: [2026-12-02 Wed 20:48]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Integral Tate conjecture for products of elliptic curves over finite fields
+:PROPERTIES:
+:ID: org:01a23a04-707c-778b-968c-81fc74473478
+:ADDED: [2026-12-02 Wed 20:48]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
