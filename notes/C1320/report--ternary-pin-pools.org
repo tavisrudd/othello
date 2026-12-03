@@ -1,0 +1,35 @@
+#+title: Saturated pin kernels for three ternary ten-slot inputs
+#+date: 2026-12-03
+
+* Result
+
+For the three inputs below, six explicitly selected six-pin kernels, each saturated in the actual local Hodge lattice, span the entire 41-dimensional kernel of total evaluation after reduction modulo three. This is a capacity result for saturated rational spaces. It does not show that primitive association classes generate those spaces or settle integral association.
+
+Use slopes 0 through 9, with the first six slots at depth b+g and the other four at depth b. Let P be the sum of all proper-support product lattices and K_Q the saturated kernel of evaluation at the pins Q. Indices in Q are zero-based. Put A={0,1,2,3,4,5} and B={0,1,2,3,6,7}.
+
+| (b,g) | rank P | rank(P+K_A) | rank(P+K_A+K_B) |
+|-------+--------+-------------+-----------------|
+| (2,5) |     41 |          42 |              42 |
+| (3,2) |     40 |          41 |              42 |
+| (3,5) |     39 |          41 |              42 |
+
+Thus one kernel suffices for the first upper bound; the displayed pair suffices for the other two. The checker does not assert that two kernels are globally minimal over all 210 possible choices. The first five observed pin sets replace the final element of A successively by 5, 6, 7, 8, 9; the sixth is B. Their cumulative pure-kernel ranks are 26, 33, 37, 39, 40, 41 in each input. Every pin kernel lies in the total-evaluation kernel. That evaluation is primitive in the ambient lattice, and P already has unit total-evaluation ideal, so the pure-kernel rank 41 proves equality with the total-evaluation kernel. It also proves that the union over all 210 pin sets has the same rank.
+
+* Exact check and scope
+
+From the repository root, run:
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/ternary-pin-pools.gp > /tmp/ternary-pin-pools.out
+cmp /tmp/ternary-pin-pools.out notes/C1320/ternary-pin-pools.out
+#+end_src
+
+The checker constructs the full matching lattice, selects 42 word rows with a unit minor modulo three, and computes the saturated 2+8 and 4+6 product lattices. It imposes each pin evaluation over the rationals before saturating and reducing. It checks kernel dimensions, vanishing under total evaluation, primitivity of that functional, the unit evaluation ideal of P, and the displayed ranks. The rank-41 upper bound follows from the common total-evaluation functional; the six displayed sets attain it, without needing to enumerate all remaining sets. The output lists b, g, the P rank, the six cumulative pure-kernel ranks, the six cumulative ranks with P, and the rank of P+K_A+K_B.
+
+The trusted boundary is PARI/GP exact integer and rational linear algebra, including Hermite normal form and finite-field rank, and the tracked matching generator. The invariant checks above provide cross-checks; no independently implemented replay of this compact bundle is included.
+
+| Artifact | Bytes | SHA-256 |
+|----------+-------+---------|
+| =ternary-pin-pools.gp= | 1797 | aaff4a77bc706d57adee95ea615891942f8eb20c55887503abd54aa010006b2c |
+| =ternary-pin-pools.out= | 201 | 076ebe8930092598881e0c973fae313e92f8f882dff8cf6af422479a150580c6 |
+| =six-pin-small-prime-chambers.gp= | 7283 | 675238a4f3b61fe4d4c02ca44076a6a3b7bdcc4a2e61ecbef0a2ad1e1a7c7be1 |
