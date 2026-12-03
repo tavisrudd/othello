@@ -1,0 +1,41 @@
+#+title: An exact second-order detecting locus and a second tree shape
+#+date: 2026-12-02
+
+* The missing functional detects one projective disk
+:PROPERTIES:
+:CUSTOM_ID: result
+:ID: org:01a23a37-0040-7498-9ccc-d310bbb60c31
+:ADDED: [2026-12-02 Wed 21:43]
+:END:
+
+For the binary stretched octet at shifts 6 and 8, fix \(u=(3,1,1)\), replace the first Veronese row by \(D(x_1,u)\), and vary the third row as \(a\nu_3(x_3)+bD(x_3,u)\). Keep the other six Veronese rows. In the notation of the [[file:report--octet-association-test.org][independent octet test]], the nonzero residual functional killing the Veronese class detects this plane exactly when \(a\) is a unit and \(b/a\equiv56\bmod64\), on primitive representatives. Its projective Haar probability in this pencil is \(1/96\). In particular the previously constructed \((a,b)=(-1,8)\) lies in the disk. This is an exact conditional law for one fibre of the full parameter space.
+
+Keeping the rays and taking depths \((7,9,9,5,6,9,6,10)\) gives the same disk on an octet with quotient \((\mathbf Z/2)^2\). The Veronese and the indicated second-order plane generate. Its marked tree is outside the entire binary stretched family, even up to relabelling and change of root. Fifteen unordered pairs of these vertices are at odd distance (three depths of one parity, five of the other). For an even stretching base of odd two-adic valuation there are sixteen such pairs, and for even valuation all depths are even. An odd base has no dyadic modification. This certificate varies the tree while keeping the rational rays fixed.
+
+* Why a small residue disk occurs
+:PROPERTIES:
+:CUSTOM_ID: pencil
+:ID: org:01a23a37-0040-7498-9ccc-d30fb99fc159
+:ADDED: [2026-12-02 Wed 21:43]
+:END:
+
+On fixing the common \(u\) and seven rows, the map from the last pair of coefficients to the raw association tensor is linear, before division by its content. This describes the detecting locus fibre by fibre for every choice of these parameters. In the rank-two case take Smith coordinates on its image in the saturated span in \(H\). Up to a common scalar the map is \((x,y)\mapsto(x,p^hy)\) for an integral basis change on the source and target. For \(h>0\) all primitive pairs with \(v(x)<h\) have the first residual line. The remaining pairs have unit \(y\) and yield the \(p\) other lines, with \(x/(p^hy)\bmod p\) distinguishing them. Their measures under projective Haar measure are each \(p^{-h}/(p+1)\); the first line has the remaining mass. For \(h=0\) all \(p+1\) lines have the same mass. Restrict the target functional to the saturated span to decide which lines it detects. For rank one all nonzero images give a single line, and for rank zero there is no class.
+
+In particular \(p^{h+1}\) precision always determines detection on primitive pairs in the rank-two case. A primitive input has output content of valuation at most \(h\) after removing the common factor. Congruence at precision \(h+1\) therefore preserves its normalized residue. The certificate finds \(h=6\) in all three octets, tests the 192 disjoint projective classes modulo 128 and finds exactly \([1:56]\) and \([1:120]\). The other seven rows and \(u\) are held fixed. The frequency from a random sample varying all rows measures a different distribution.
+
+* Replay and open question
+:PROPERTIES:
+:CUSTOM_ID: replay
+:ID: org:01a23a37-0040-7498-9ccc-d30ea7f9fa24
+:ADDED: [2026-12-02 Wed 21:43]
+:END:
+
+From the Othello root with PARI/GP 2.17.3:
+
+#+begin_src sh
+set -euo pipefail
+sha256sum -c notes/C1320/octet-last-row.sha256
+gp -fq -s 1G notes/C1320/octet-last-row.gp </dev/null | cmp - notes/C1320/octet-last-row.json
+#+end_src
+
+The [[file:octet-last-row.gp][generator]] compares the two independent C1311 and C1320 calculations of the proper quotient and the Smith factors after each plane, and checks actual row balancing. The residue disk uses C1320's coordinate map; the Smith argument supplies its precision bound. The [[file:octet-last-row.json][outputs]] and both input libraries are pinned by the [[file:octet-last-row.sha256][manifest]]. General eight-slot separation still requires showing that some choice of the seven rows and \(u\), or another family, detects each nonzero quotient functional.
