@@ -1,0 +1,94 @@
+#+title: Four-pin products in the ten-slot evaluation kernel
+#+date: 2026-12-03
+
+* The proposed equality and two tests
+
+Let \(H\) be the integral lattice of multilinear \(\mathrm{SL}_2\)
+invariant forms on ten marked rank-two lattices. Number the slots from
+zero. Evaluate the first six arguments at \(u_i=(1,i)\), leaving the
+last four free, and call the kernel \(K\). The six-pin theorem in
+=report--six-pin-diagonal.org= gives rational rank 26 for \(K\).
+For each four-subset \(Q\) of the pins let \(r_Q\) be the primitive
+four-slot invariant on \(Q\) vanishing at those pins. The proposed
+subgroup is
+\[
+   S=\sum_Q r_Q\otimes H(Q^c),
+\]
+where each complementary six-slot lattice contains every integral
+invariant on its six arguments.
+
+1. On ten standard lattices, \(S=K\). The replay certifies that a
+   maximal minor is nonzero and that the column rank is 26 at each
+   prime dividing that minor. The 26 nonzero integral Smith factors
+   are therefore units. This reproduces the six-pin example in the
+   portfolio review.
+2. Over \(\mathbf Z_p\) set \(L_i=\langle(1,i),(0,p^{d_i})\rangle\),
+   with depths \(4,4,4,4,4,4,2,2,2,2\). For each of \(p=2,3\) the
+   75 columns have rank 22 modulo \(p\), and
+   \[
+     K/S \simeq (\mathbf Z/p)^3\oplus\mathbf Z/p^2.
+   \]
+   These are two local computations, each with its own slot lattices.
+
+In the dyadic example the four free slots are the unique cost-minimizing
+four-set. The integral change of slope \(i\mapsto9-i\) identifies it
+with the \(u=v=4\) case of =report--decet-two-depth-leaves.org=.
+That theorem also gives generation of the full ten-slot Hodge lattice
+by proper products on this very example. Thus the four missing
+directions modulo two can be supplied using the larger collection of
+products and integral linear combinations. A failure of this proposed
+kernel formula carries no implication of nonalgebraicity.
+
+* Integral bases and verification
+
+The checker evaluates the two (respectively five) noncrossing bracket
+matchings on every basis word of a four-slot (respectively six-slot)
+tensor. For a quartet, let \(a,b\) be the two evaluations at its
+prescribed pins. The combination with coefficients \((b,-a)\) vanishes.
+Dividing its vector of word values by their gcd gives the primitive
+generator. For a sextet let \(M\) be its word-by-matching matrix. The
+rational matching basis spans all rational invariants. The columns of
+the Hermite normal form \(D\) of \(M^\mathsf T\) span the lattice of
+tests on a coefficient vector. Thus \(M D^{-\mathsf T}\) is an
+integral basis of the entire saturated sextet lattice. This step
+includes primitive combinations of matchings.
+
+Tensor each quartet line with each of the five basis columns on its
+complement and evaluate in the 1,024 ten-slot words. The integral
+evaluation kernel is saturated in this word lattice because it is the
+intersection with a rational linear subspace. The column rank is 26
+over the rationals by the standard-lattice test and invertibility of
+the changes of rational slot bases. The nonzero Smith factors of this
+matrix therefore measure exactly the proposed subgroup in \(K\).
+The checker eliminates unit pivots modulo \(p^8\), dividing the
+residual matrix by \(p\) until it has recovered all 26 valuations.
+
+An independent construction used repeated modular dependencies and
+division by \(p\) to saturate the fifteen sextets separately. It
+obtained rank 22 at both primes. For the standard case it found a
+26-minor of determinant 27 and rank 26 modulo 3. A further check took
+the integer row Hermite form of the 1,024-by-75 matrix and the integer
+Smith form of its 26 nonzero rows with FLINT. The positive valuations
+were \(1,1,1,2\) at each prime. The certificate covers the three stated
+inputs. No range of depths, slopes or primes was extrapolated.
+
+From the repository root, replay with SymPy 1.14.0 and compare the
+canonical output byte for byte.
+
+#+begin_src sh
+uv run --with sympy==1.14.0 python notes/C1320/check--six-pin-quartet-products.py | cmp - notes/C1320/cert--six-pin-quartet-products.json
+#+end_src
+
+| File | Bytes | SHA-256 |
+|------+-------+---------|
+| =check--six-pin-quartet-products.py= | 5138 | =615dcf465fc01bc842d5b5016fe3b2a0fede7aba4c98a9dbcac1e2154ba3e7ce= |
+| =cert--six-pin-quartet-products.json= | 1202 | =942386f1df164eb2e73857f7ad22c0a21efe736abdf4b313265682b560bbd7a3= |
+
+* Mystery ledger
+
+The standard saturation and the heterogeneous failure are settled on
+these inputs. The dyadic result supplies a test for any proposed repair
+under C1320. Exhibit representatives of the four residual directions in
+the kernel using the larger proper-product supply, and explain which
+one lifts to order four. The matching list of positive valuations at
+two and three has no general explanation from these tests.
