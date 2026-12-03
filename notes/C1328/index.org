@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1328
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author requested the AME leakage upgrade, Lean assessment and cold review after the 2026-12-03 literature comparison.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 16:02]
   Note: Revise the AME paper and test the companion.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 16:26]
+  Note: Referee recommends release. Paper 1a00787 and Lean df2e511 reproduced and checked. See 2026-12-03-upgrade.org.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -36,10 +40,16 @@ Bound worst-case encoded gate error from the average leakage of a physical produ
 
 =papers/ame_lu/=, its owned Lean companion and =notes/C1328/=. Include a reproducible PDF, the operational corollary with the small-leakage hypothesis and the four-party constant, a precise formal-coverage statement, and a fresh journal-style referee report.
 
-* TODO Bound worst-case encoded gate error from the average leakage of a physical product unitary
+* DONE Bound worst-case encoded gate error from the average leakage of a physical product unitary
 :PROPERTIES:
 :ID: org:01a23e24-4a15-704d-b4db-e44e5ed8789c
 :ADDED: [2026-12-03 Thu 16:01]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 16:26] \\
+  Corollary 6.11, the scoped Lean terminals and both referee dispositions are verified in the dated report.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Compare the released Theorem 6.7 and Corollary 6.10 with the operational estimate and verify the two uniformity regimes. Use the existing paper and export gates. The comparison of the relevant literature is in

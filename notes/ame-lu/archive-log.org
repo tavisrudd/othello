@@ -9,6 +9,7 @@
 =c set <ID> done --note ...= appends one short dated completion entry here.
 - [2026-11-26 Thu 22:03] [[file:../C1224/index.org][C1224]] — Verified TRUE with corrections (02ddafd6c); proposal ready; landing + open proofs in C1240
 - [2026-11-27 Fri 00:06] [[file:../C1240/index.org][C1240]] — GU_2 (general GL/Sp/GU_{2d}) proved; Hermitian<->D_tau proved; lit audit (Adriaensen-Ball partial anticipation credited); landed bdf52c826 + referee revision 419d07a91; mirror c855fb2. Lean coverage for new labels pending
+- [2026-12-03 Thu 16:26] [[file:../C1328/index.org][C1328]] — Referee recommends release. Paper 1a00787 and Lean df2e511 reproduced and checked. See 2026-12-03-upgrade.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
