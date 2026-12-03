@@ -1,0 +1,57 @@
+#+title: Binary two-depth decet chart
+#+date: 2026-12-03
+
+* Result
+
+For the ten slopes zero through nine, give the first six depth b+g and
+last four depth b at 2. Proper-support products and the three association
+lines below generate the entire rank-42 local lattice for all b,g >= 0.
+For g=0 this follows from the existing progression theorem. The calculation
+here proves the remaining cases: b >= 2 and g >= 1; b = 1 and g >= 1;
+b = 0 and g >= 3; and the individual points (0,1) and (0,2).
+It applies only to these fixed rays and depths.
+
+The three association matrices are the quartic Veronese rows
+(1,t,t^2,t^3,t^4), and the two cubic-pin matrices with rows
+(1,t,t^2,t^3,0) for t=0,...,5 and, for t=6,...,9,
+(s,ts+1,t(ts+1)+1,t(t(ts+1)+1),1). The choices of s are
+(-1,-1,-1,-1) and (0,-1,-1,-1). Each determinant is divided by its
+content before reduction modulo two.
+
+* Certificate method
+
+The program constructs the noncrossing matching lattice on each even
+subset, the saturated lattice at the sample depth, and all products for
+splits of size 2+8 and 4+6. A unit minor modulo two proves rank 42 at
+each sample. To extend a sample, it retains each normalized column as
+an exact rational word vector. Each word coordinate changes by a power
+of two whose exponent is the difference of its word weight and the
+pivot word weight. The program checks all resulting affine valuation
+inequalities for each participating factor and association. These
+inequalities make every scaled column integral on the claimed region.
+It also checks that the sum of selected row weights minus column weights
+is constant there. The chosen minor therefore remains a two-adic unit.
+
+The output records sample b,g, rank, the two weight coefficients,
+region type (0 = point, 1 = fixed b, 2 = b >= 2), lower bound for g,
+number of distinct affine inequalities and number of failures. Each
+region assertion checks all coefficients and its lower corner, so it
+covers every integral point of the stated unbounded region. The trusted
+boundary is PARI/GP exact arithmetic and the tracked matching generator.
+The computation does not address other ray configurations or primes.
+
+* Replay
+
+From the repository root:
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/binary-decet-chart.gp > /tmp/binary-decet-chart.out
+cmp /tmp/binary-decet-chart.out notes/C1320/binary-decet-chart.out
+sha256sum -c notes/C1320/binary-decet-chart.sha256
+#+end_src
+
+PARI/GP version 2.17.3 was used. The manifest records the script,
+output, and matching generator, of 2,441, 166, and 7,283 bytes respectively;
+the existing progression theorem supplies
+the g=0 boundary. A separate process replayed the calculation and compared
+its complete output byte for byte.
