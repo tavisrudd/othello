@@ -26,6 +26,8 @@ at every prime. The depth bounds from the previous work still compute
 which particular classes attain optimal weight, but the construction
 here eliminates all exceptional sextets for algebraicity.
 
+The proof in four lemmas applies to both codimensions. (A) The connected image gives the transversal determinants divided by the full column covolume. (B) Balancing makes the projected line primitive. (C) With \(2m-1\) multiplicity rows fixed, the last row varies linearly, so every rational line in its image has a rational preimage and its primitive generator is algebraic by (A) and (B). Injectivity is unnecessary in this statement. For four slots the fixed rows \((1,0),(0,1),(1,1)\) give the entire block. For six slots the five Veronese rows give the evaluation kernel below. (D) These six-slot kernels generate integrally by separation. In the symmetric version of (D), use each of the six possible free slots. Failure would make every projected coordinate ratio independent of all six variables, hence constant, contradicting the four-dimensional span. The proof below also gives the smaller five-slot list. Integral Künneth decomposition and the separate CM argument finish the theorem. The numerical certificates illustrate the construction; the four lemmas have hand proofs. [[file:report--fable-review.org::#compress-main][Fable's consolidation]]
+
 * The integral realization of a kernel
 :PROPERTIES:
 :CUSTOM_ID: realization

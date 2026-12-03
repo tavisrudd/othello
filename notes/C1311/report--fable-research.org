@@ -103,6 +103,19 @@ At two the graph \(\{(h,Uh):h\in H_2\}\) attached to the four-dimensional heart 
 
 At three the kernel is \(H_3\otimes\ell\), with \(\dim H_3=4\) and \(\ell\) an elliptic torsion line. Choose an integral basis lifting the heart to a rank-four summand locally. Primitive directions in this summand acquire a factor of three in their homology index. Their elliptic images supply \(ww^t/3\). Basis vectors and pair sums give all ten symmetric coefficients on this summand divided by three. One may choose these lifts rationally (equivalently, lift a basis modulo three to integer vectors with determinant a three-adic unit). Together with the original classes this gains \(3^{10}\), which is exactly the available index \(3^{24-14}\). Away from six the original lattice already suffices. This proves the first row of the table.
 
+* The exact denominator of the algebraic middle projector
+:PROPERTIES:
+:CUSTOM_ID: projector
+:ID: org:01a239b2-e25b-757d-a0e2-78f429f787e7
+:ADDED: [2026-12-02 Wed 19:19]
+:END:
+
+On a complex non-CM six-axis Fano surface \(S\), let \(U=H^2(S,\mathbf Z)/{\rm torsion}\), \(N=\operatorname{NS}(S)/{\rm torsion}\) inside \(U\), and \(T=N^\perp\). The orthogonal projector onto \(N_{\mathbf Q}\) has exact denominator 24 on \(U\). The algebraic summand is an actual direct sum of fifteen Lefschetz motives in Chow motives over \(\mathbf Z[1/6]\).
+
+Indeed Poincaré duality makes \(U\) unimodular, and integral Lefschetz \((1,1)\) makes \(N\) primitive. The Hodge index theorem makes the pairing on \(N\) nondegenerate. Restriction \(U\to N^\vee\) is onto since an integral functional on the primitive direct summand extends to \(U\). Its kernel is \(T\), and on \(N\) its matrix is the intersection matrix \(G\). Thus the rational orthogonal projector sends \(U\) onto \(N^\vee\) in \(N_{\mathbf Q}\), and \(U/(N\oplus T)=N^\vee/N\). By the [[file:../C1310/report--fano-configuration-and-moving-class.org::#discriminant][known Smith form]] the binary gluing is \((\mathbf Z/2)^2\oplus(\mathbf Z/4)^4\oplus(\mathbf Z/8)^4\), and the ternary gluing is \((\mathbf Z/3)^4\). In the two dual discriminant groups the gluing is the graph of an anti-isometry for the discriminant bilinear forms, since \(U\) is integral and unimodular. Their exponent is 24.
+
+Choose actual divisors \(D_i\) representing the integral basis of \(N\). The correspondence \(\sum_{ij}(G^{-1})_{ij}D_i\times D_j\) has coefficients in \(\tfrac1{24}\mathbf Z\). Its Chow square equals itself by the intersection degrees \(G_{ij}\); the cycles \(D_i\) and their dual combinations factor it through fifteen copies of the Lefschetz motive. Its Betti action forbids an integral lift of this particular projector at two or three. This computes the algebraic summand on \(S\); the full rational Albanese comparison with \(h^2(J)\) includes the transcendental part. [[https://arxiv.org/abs/1602.06403][Diaz, The motive of the Fano surface of lines]]
+
 * Which covers can recover the missing classes on the three octets?
 :PROPERTIES:
 :CUSTOM_ID: octets

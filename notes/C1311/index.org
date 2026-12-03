@@ -208,6 +208,8 @@ glued sources. The next eight-slot question is whether these connected
 subvarieties span at arbitrary finite depths. The [[file:report--fable-research.org::#conic][six-axis centre calculation]]
 excludes the marked residual-root construction on every smooth fibre.
 
+Fable's [[file:report--association-and-depth.org::#ledger][seven structural questions]] now have a common index. The association map attains rank \((m-1)^2\) in every size. A rational six-slot line with discriminant \(-3\) requires a sum of projected threefolds over rational multiplicity planes. For fixed rays the local Smith exponents have finitely many affine depth regions, including at two and three. On the two rational twists [[file:report--fable-structural-tests.org::#twice-minimal][twice the minimal class descends]], while rational sums of elliptic translates reach exactly six times the minimal line.
+
 * TODO Lift the cubic-character divisor class to a Brauer class
 :PROPERTIES:
 :ID: org:01a235c0-6a8d-71d0-a0e2-0cee75801577
@@ -223,10 +225,15 @@ in \(\operatorname{Pic}^0\) and seek a function with the required principal
 norm divisor. With an unramified nonconstant class, test local solubility
 of the surface of lines at every place and evaluate the Brauer–Manin sum.
 
-* TODO Determine the integral obstruction to the algebraic motive projector
+* DONE Determine the integral obstruction to the algebraic motive projector
 :PROPERTIES:
 :ID: org:01a235c0-6a8d-71d0-a0e2-0cedd3c41353
 :ADDED: [2026-12-02 Wed 00:55]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-02 Wed 19:19] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Use the inverse intersection form to construct the rational projector.
@@ -234,6 +241,8 @@ Test that its denominator on full integral cohomology is the discriminant
 exponent 24 using primitivity and unimodularity. Compare with the rational
 middle-motive Albanese isomorphism; seek integral Chow projectors away from
 six and identify the extensions at two and three.
+
+The [[file:report--fable-research.org::#projector][divisor projector calculation]] gives exact denominator 24 on full middle cohomology modulo torsion, the two local gluing groups, and the Chow idempotent over \(\mathbf Z[1/6]\) on the non-CM locus.
 
 * TODO Test divisor intersections in the Albanese kernel
 :PROPERTIES:

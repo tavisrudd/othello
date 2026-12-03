@@ -440,6 +440,8 @@ degree below six supplies either class modulo elliptic curves. On a
 [[file:../C1311/report--fable-structural-tests.org::#degree-twelve][second rational cubic]], the opposite conference signs are exchanged.
 The minimum degree there is twelve. The quadratic sign field fixes the
 cosets, and the sextic axis field supplies the pentagon marking.
+On both rational cubics [[file:../C1311/report--fable-structural-tests.org::#twice-minimal][twice the minimal class descends to the ground field]], and the classes of rational sums of elliptic translates span exactly \(6\mathbf Z\gamma\). The primitive class over \(\mathbf Q\) remains open. The [[file:../C1311/report--association-and-depth.org::#ledger][answers to Fable's structural questions]] include the dimension of the association image, a six-slot rational line with no rational plane, and the finite depth law for fixed rays.
+
 On the squarefree
 sharpness fibres it is \(\mathbf Z/12\oplus(\mathbf Z/2)^2\); the minimal
 class has order 12. A degree-three elliptic curve and two Fano divisors

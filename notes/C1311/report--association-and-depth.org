@@ -1,0 +1,90 @@
+#+title: What the association map and the local depth filtration explain
+#+date: 2026-12-02
+
+* The rank change from six slots to eight
+:PROPERTIES:
+:CUSTOM_ID: association
+:ID: org:01a239b2-e245-7782-baca-7f8382cdd761
+:ADDED: [2026-12-02 Wed 19:19]
+:END:
+
+For \(2m\) mutually isogenous non-CM elliptic slots, the map from rational multiplicity planes to projective multilinear Hodge classes has generic differential rank exactly \((m-1)^2\) in characteristic zero. In particular the ranks are four and nine for six and eight slots. The ambient dimensions are four and thirteen. This answers the differential test in [[file:report--fable-review.org::#why-eight][Fable's first structural question]] at a rational point in every dimension.
+
+Write the multiplicity plane in the chart \([I_m\mid A]\). The transversal coordinates of its projected class are signed complementary Plücker products. They include \(\det A\) and, with fixed choices of sign, every \(a_{ij}\operatorname{cof}_{ij}(A)\). On \(\det A\ne0\) their ratios are the logarithmic derivatives of the determinant with respect to the entries. Row and column scaling of \(A\) preserves its projective image. On the dense open of nonzero entries this torus has orbit dimension \(2m-1\), giving the upper bound.
+
+For the lower bound put \(A=I-X\), with zero diagonal in \(X\) and every off-diagonal entry positive and initially \(1/(2m)\). Vary the off-diagonal entries in logarithmic real coordinates. The convergent expansion \(\log\det(I-X)=-\sum_{k\ge1}\operatorname{tr}(X^k)/k\) can be differentiated twice near this point. The negative Hessian on an edge vector \(h\) is a sum over closed directed walks of the positive weight of the walk times \((\sum_{ij\ {\rm traversed}}h_{ij})^2/k\), counting repeated edges. It vanishes precisely for zero sum on every closed walk. Fixing a base vertex and summing along paths then gives \(h_{ij}=u_j-u_i\). These vertex potentials have dimension \(m-1\). The gradient is a list of the cofactor ratios above. Its rank is therefore \(m(m-1)-(m-1)=(m-1)^2\). All entries of the test matrix are rational. Passing through real coordinates proves the algebraic rank assertion at that rational point. Dominance at six slots concerns the algebraic closure. Integral generation uses the [[file:report--free-row-generation.org::#separation][separate kernel and separation argument]].
+
+* A rational six-slot Hodge line with no rational multiplicity plane
+:PROPERTIES:
+:CUSTOM_ID: square
+:ID: org:01a239b2-e245-7782-baca-7f82c7fd141d
+:ADDED: [2026-12-02 Wed 19:19]
+:END:
+
+For \(m=3\) write \(E_1,E_2,E_3\) and \(O_1,O_2,O_3\) for the unsigned even and odd permutation monomials of \(A\). Each pair of opposite parities shares exactly one position. The nine signed cofactor coordinates are thus the nine differences \(E_i-O_j\). These span a five-dimensional space of linear forms on the six formal monomials (the edge differences of a connected bipartite graph). The six distinct monomials are linearly independent as polynomials in the entries of \(A\). The Hodge space also has dimension five. Thus these coordinates identify the projective Hodge target with the projectivization of six coordinates modulo simultaneous translation.
+
+Given rational representatives \(e_i,o_j\) of the difference data, a preimage must satisfy
+\[
+        \prod_{i=1}^3(t+e_i)-\prod_{j=1}^3(t+o_j)=0 .
+\]
+Indeed the products of the three even and the three odd monomials are equal. Common projective rescaling is absorbed into \(t\). The quadratic coefficient \(\sum e_i-\sum o_i\) is the coordinate \(\det A\). On its nonvanishing chart the equation is quadratic, and its discriminant is a square precisely when it has a rational root. If the six translated entries at a root are nonzero, there is a rational plane. To see sufficiency, normalize the first row and column of \(A\) to ones. Its monomials have the form \((ad,b,c;bc,d,a)\) up to ordering. For prescribed entries \((u,v,w;z,s,r)\) with \(uvw=zsr\), rescale all by \(u/(sr)\) and read off \(a,b,c,d\). This gives the generic square test with all normalizations specified.
+
+Take \(e_i=0\) and \(o_j=1\) for every \(i,j\). The differences define a rational Hodge line. Its equation is \(-3t^2-3t-1=0\), of discriminant \(-3\). The complementary Plücker product on the two distinguished triples is nonzero, so any putative preimage would be in the chart used above. The line acquires a plane over \(\mathbf Q(\sqrt{-3})\) and has none over \(\mathbf Q\). Even on an elliptic self-product this distinguishes representation by a single projected connected abelian threefold from integral algebraicity by sums of cycles. Here the field of the plane refers to its coefficient-space Grassmannian, independently of a field of definition for the elliptic curves.
+
+* The first jet and the direction of the Catalan table
+:PROPERTIES:
+:CUSTOM_ID: jets
+:ID: org:01a239b2-e245-7782-baca-7f81b5cfe73c
+:ADDED: [2026-12-02 Wed 19:19]
+:END:
+
+At \(2m\ge4\) pairwise distinct marks on a projective line, the degree-one matching sections have first-jet graded dimensions \(1,2m-3\) in any characteristic. Each section is invariant in the same line bundle. Choose a nonvanishing matching as a local trivialization. Ratios of matchings contain every cross-ratio, by using identical pairs on the complement of a quadruple. After fixing three marks the \(2m-3\) remaining marks are independent cross-ratio coordinates. Their differentials span the cotangent space, and the constant section value gives the extra one. Thus the first-jet map is surjective.
+
+For distinct branches at equal depth, the integral basis already identifies order \(h\) with height \(b=m-h\). Each normalized basis product before scaling has leading Taylor degree \(\sum_{B}(|B|/2-1)=m-b\), for \(b\) blocks; the distinct leading words give independence at that order. Thus at ten slots the order table is \(1,7,18,15,1\) for \(h=0,\ldots,4\). The entry seven counts the moduli directions. [[file:report--distinct-branch-catalan-basis.org][Integral basis, height enumeration and Smith factors]]
+
+* A finite depth law for fixed rays
+:PROPERTIES:
+:CUSTOM_ID: depth
+:ID: org:01a239b2-e245-7782-baca-7f80322b084c
+:ADDED: [2026-12-02 Wed 19:19]
+:END:
+
+Fix a prime \(p\) and an integral frame \((u_i,v_i)\) of a base rank-two lattice in each slot of a common rational two-space. At depth \(d_i\ge0\) use the test lattice \(\langle u_i,p^{d_i}v_i\rangle\). Allow coincident residue directions and arbitrary contacts between the chosen rays. For every even support of at least four slots, all the local Smith exponents of the saturated Hodge lattice modulo proper products, or modulo matching products alone, are piecewise integral-affine functions of the independent depths. For rational frames a finite determinantal procedure gives the chambers. This fixed-ray theorem addresses the depth question at two and three as well as at larger primes. It leaves open whether the constants depend only on the abstract labelled metric tree.
+
+For a support \(S\), evaluate a rational basis of matching invariants at all binary words \(w\) in the fixed frames, giving a full-column-rank matrix \(V_S\). Multilinearity gives exactly \(M_S(d)=\operatorname{diag}(p^{w\cdot d})V_S\). In each actual elliptic test basis the cup-product pairing is unimodular. Its expression in a common rational marking changes evaluations by a scalar per slot, so the column space intersected with the integral word lattice gives the actual saturated local Hodge lattice. The product on disjoint supports is the tensor of evaluations, up to a constant exterior-order sign.
+
+Among nonsingular full row minors choose a row set \(I\) minimizing the valuation, breaking ties in fixed order. Cramer's rule makes \(B_S=M_S(M_S[I])^{-1}\) integral over \(\mathbf Z_p\). Its pivot rows are the identity, so its columns form a basis of the saturated local lattice. The choice minimizes \(v_p\det V_S[I]+\sum_{w\in I}w\cdot d\); finitely many affine inequalities determine it. On each resulting region an entry at word \(w\) in the column with pivot \(u\) is exactly \(p^{(w-u)\cdot d}(V_S V_S[I]^{-1})_{w,u}\).
+
+Multiply these bases on every pair of proper complementary even supports. Each column has label \(v\) obtained by concatenating the two pivot words in original slot order. On the full support take the pivot rows of its saturated basis as coordinates. Every entry in this product matrix is a fixed constant times \(p^{(w-v)\cdot d}\). The same holds for products of the primitive pair bases over matchings. In each minor all determinant terms have the same depth exponent, leaving one fixed determinant times that power of \(p\). The valuation of the \(j\)-th determinantal divisor is the minimum over the nonzero \(j\)-minors. The rational rank is full because pair brackets generate rationally. Refine the regions by the affine comparisons for each minimum. Consecutive differences of these minima are the Smith exponents. Zero minors are discarded throughout. The argument also tests any fixed finite list of rational association columns: subtract each column's minimum coordinate valuation to make it primitive, refining by the comparisons that determine this valuation. Row balancing realizes these primitive lines geometrically.
+
+This makes it possible to certify a proposed finite list over an unbounded range of depths for specified rational rays. The number of determinants can be large. No complete chamber enumeration for arbitrary octets is claimed.
+
+* What remains of the seven questions
+:PROPERTIES:
+:CUSTOM_ID: ledger
+:ID: org:01a239b2-e245-7782-baca-7f7f4eebd9ad
+:ADDED: [2026-12-02 Wed 19:19]
+:END:
+
+| Fable's test | Outcome |
+|--------------+---------|
+| 1. Association | Exact generic rank in every size and an explicit nonsquare six-slot line, proved above. At eight slots the span of integral points of the smaller image remains the issue. |
+| 2. Catalan | The first jet counts independent cross-ratios. The existing integral basis supplies the complete ten-slot table. |
+| 3. Small primes | Five marks suffice over an extension with at least five projective directions. A successful tuple there need not yield a rational multiplicity plane over the original field. See the binary obstruction below. |
+| 4. Depth | Piecewise affine at every prime with fixed rays. An intrinsic formula in abstract edge lengths, in particular for the binary intercept, remains open. |
+| 5. Real multiplication | [[file:../C1313/report--trace-ideal-threshold.org][C1313]] already proves the top product content in dimension three and investigates the higher-dimensional criterion. Its result gives exactly a factor two for ramification at two and a factor three for total ramification at three. |
+| 6. The indices 64 and 48 | The [[file:report--fable-structural-tests.org::#heart][divided square of the binary heart]] explains 64. The [[file:report--fable-research.org][gluing calculation]] explains 48. |
+| 7. Connected versus split sources | Every split covering degree of a connected cycle annihilates its class modulo divisors by integral pushforward. Precomposing a cover with an isogeny changes that degree, so equality with the order requires information about the chosen cover. |
+
+* Why the five-mark argument needs more than dimension at two
+:PROPERTIES:
+:CUSTOM_ID: binary
+:ID: org:01a239b2-e245-7782-baca-7f7e51b14ae4
+:ADDED: [2026-12-02 Wed 19:19]
+:END:
+
+There is a saturated rank-fourteen lattice of eight binary tensors and a hyperplane in its reduction at two for which no choice of six rational residue marks gives rank four on the two remaining slots of the hyperplane. This answers a question about the separation proof. It supplies no counterexample for an actual Hodge lattice.
+
+Label the three projective tests on a binary two-space by the elements of \(\mathbf F_3\), using the labels solely for indexing. On four slots impose the nine pure evaluations indexed by \((a,b,a+b,a+2b)\) for \(a,b\in\mathbf F_3\). Their common kernel \(K\) has dimension at least seven. Every pair of coordinate projections takes every pair of labels. Consequently after fixing two marks the contracted image of \(K\) has dimension at most three: one of the nine rows supplies a nonzero annihilating pure evaluation on the other two slots. Let \(c\) be the nonzero pure tensor whose four factors all annihilate mark zero. The four linear forms in the labels have the four distinct kernel lines of \(\mathbf F_3^2\), so one vanishes in every row and \(c\in K\).
+
+On two disjoint four-slot groups, \(K\otimes c+c\otimes K\) has dimension at least thirteen. If both free slots lie in the same group, its contracted image lies in the corresponding contraction of \(K\). If they lie in different groups it lies in \(W\otimes c_j+c_i\otimes W\) for the binary two-space \(W\), also of dimension at most three. Take any thirteen-plane in this sum and extend it to a fourteen-plane in the full eight-tensor space. A basis can be lifted as part of a unimodular integral basis, by elementary binary row operations. This gives the asserted saturated lattice and hyperplane. The test predicts where to use the special equations of the actual Hodge lattice or higher precision.
