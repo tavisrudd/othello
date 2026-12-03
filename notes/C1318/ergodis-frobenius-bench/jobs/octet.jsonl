@@ -1,0 +1,262 @@
+{"expected":1,"input":{"label":"affine-support-3","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-5","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-6","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-9","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-10","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-12","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-15","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":1,"input":{"label":"affine-support-17","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-18","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-20","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-23","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":1,"input":{"label":"affine-support-24","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-27","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":2,"input":{"label":"affine-support-29","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":2,"input":{"label":"affine-support-30","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":1,"input":{"label":"affine-support-33","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-34","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-36","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-39","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":1,"input":{"label":"affine-support-40","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-43","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-45","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-46","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":1,"input":{"label":"affine-support-48","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-51","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-53","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-54","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":2,"input":{"label":"affine-support-57","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-58","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":2,"input":{"label":"affine-support-60","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"affine-support-63","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 32], [1, 2, 4, 8], [3, 18, 33, 48]]}}
+{"expected":1,"input":{"label":"affine-support-65","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-66","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-68","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-71","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":1,"input":{"label":"affine-support-72","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-75","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-77","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-78","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":1,"input":{"label":"affine-support-80","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-83","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-85","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-86","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-89","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-90","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-92","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":5,"input":{"label":"affine-support-95","coordinate_count":64,"generators":[[0], [4, 32], [2, 8, 16, 32], [1, 2, 4, 8], [5, 20, 33, 48]]}}
+{"expected":1,"input":{"label":"affine-support-96","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-99","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"affine-support-101","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-102","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-105","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-106","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-108","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":5,"input":{"label":"affine-support-111","coordinate_count":64,"generators":[[0], [4, 32], [2, 16], [1, 2, 4, 8], [6, 20, 34, 48]]}}
+{"expected":2,"input":{"label":"affine-support-113","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"affine-support-114","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-116","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":5,"input":{"label":"affine-support-119","coordinate_count":64,"generators":[[0], [4, 32], [2, 16], [1, 8], [3, 5, 6, 10, 12, 17, 20, 24, 33, 34, 40, 48]]}}
+{"expected":2,"input":{"label":"affine-support-120","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"affine-support-123","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 16], [1, 8], [3, 10, 17, 24]]}}
+{"expected":5,"input":{"label":"affine-support-125","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 32], [1, 8], [3, 10, 33, 40]]}}
+{"expected":5,"input":{"label":"affine-support-126","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 32], [1, 2, 4, 8], [3, 18, 33, 48]]}}
+{"expected":1,"input":{"label":"affine-support-129","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-130","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"affine-support-132","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-135","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":1,"input":{"label":"affine-support-136","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-139","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-141","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-142","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":1,"input":{"label":"affine-support-144","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-147","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-149","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-150","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-153","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-154","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-156","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":5,"input":{"label":"affine-support-159","coordinate_count":64,"generators":[[0], [8, 32], [2, 4, 16, 32], [1, 2, 4, 8], [9, 24, 33, 48]]}}
+{"expected":1,"input":{"label":"affine-support-160","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-163","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"affine-support-165","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-166","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-169","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-170","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-172","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":5,"input":{"label":"affine-support-175","coordinate_count":64,"generators":[[0], [8, 32], [2, 8, 16, 32], [1, 2, 4, 8], [10, 24, 34, 48]]}}
+{"expected":2,"input":{"label":"affine-support-177","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"affine-support-178","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":2,"input":{"label":"affine-support-180","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"affine-support-183","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 16], [1, 8], [3, 10, 17, 24]]}}
+{"expected":2,"input":{"label":"affine-support-184","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":5,"input":{"label":"affine-support-187","coordinate_count":64,"generators":[[0], [4, 32], [2, 16], [1, 8], [3, 5, 6, 10, 12, 17, 20, 24, 33, 34, 40, 48]]}}
+{"expected":5,"input":{"label":"affine-support-189","coordinate_count":64,"generators":[[0], [4, 32], [2, 8, 16, 32], [1, 8], [5, 12, 33, 40]]}}
+{"expected":5,"input":{"label":"affine-support-190","coordinate_count":64,"generators":[[0], [4, 32], [2, 8, 16, 32], [1, 2, 4, 8], [5, 20, 33, 48]]}}
+{"expected":1,"input":{"label":"affine-support-192","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"affine-support-195","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-197","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"affine-support-198","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"affine-support-201","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-202","coordinate_count":16,"generators":[[0], [2, 8]]}}
+{"expected":2,"input":{"label":"affine-support-204","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"affine-support-207","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [8, 32], [1, 2, 4, 8], [12, 24, 36, 48]]}}
+{"expected":2,"input":{"label":"affine-support-209","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"affine-support-210","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-212","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":5,"input":{"label":"affine-support-215","coordinate_count":64,"generators":[[0], [4, 16], [2, 8, 16, 32], [1, 8], [5, 12, 17, 24]]}}
+{"expected":2,"input":{"label":"affine-support-216","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":5,"input":{"label":"affine-support-219","coordinate_count":64,"generators":[[0], [4, 32], [2, 8, 16, 32], [1, 8], [5, 12, 33, 40]]}}
+{"expected":5,"input":{"label":"affine-support-221","coordinate_count":64,"generators":[[0], [4, 32], [2, 16], [1, 8], [3, 5, 6, 10, 12, 17, 20, 24, 33, 34, 40, 48]]}}
+{"expected":5,"input":{"label":"affine-support-222","coordinate_count":64,"generators":[[0], [4, 32], [2, 16], [1, 2, 4, 8], [6, 20, 34, 48]]}}
+{"expected":2,"input":{"label":"affine-support-225","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"affine-support-226","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"affine-support-228","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":5,"input":{"label":"affine-support-231","coordinate_count":64,"generators":[[0], [4, 16], [2, 8], [1, 2, 4, 32], [6, 12, 18, 24]]}}
+{"expected":2,"input":{"label":"affine-support-232","coordinate_count":16,"generators":[[0], [1, 8]]}}
+{"expected":5,"input":{"label":"affine-support-235","coordinate_count":64,"generators":[[0], [4, 32], [2, 8], [1, 2, 4, 16], [6, 12, 34, 40]]}}
+{"expected":5,"input":{"label":"affine-support-237","coordinate_count":64,"generators":[[0], [4, 32], [2, 16], [1, 2, 4, 8], [6, 20, 34, 48]]}}
+{"expected":5,"input":{"label":"affine-support-238","coordinate_count":64,"generators":[[0], [4, 32], [2, 16], [1, 8], [3, 5, 6, 10, 12, 17, 20, 24, 33, 34, 40, 48]]}}
+{"expected":2,"input":{"label":"affine-support-240","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"affine-support-243","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 8], [1, 2, 4, 8], [3, 6, 9, 12]]}}
+{"expected":5,"input":{"label":"affine-support-245","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 16], [1, 4], [3, 6, 17, 20]]}}
+{"expected":5,"input":{"label":"affine-support-246","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 16], [1, 8], [3, 10, 17, 24]]}}
+{"expected":5,"input":{"label":"affine-support-249","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 32], [1, 4], [3, 6, 33, 36]]}}
+{"expected":5,"input":{"label":"affine-support-250","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 32], [1, 8], [3, 10, 33, 40]]}}
+{"expected":5,"input":{"label":"affine-support-252","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 32], [1, 2, 4, 8], [3, 18, 33, 48]]}}
+{"expected":14,"input":{"label":"affine-stable-basis","coordinate_count":256,"generators":[[0], [16, 32, 64, 128], [8, 128], [4, 8, 16, 32], [12, 72, 132, 192], [2, 32], [10, 40, 130, 160], [6, 36, 66, 96], [1, 2, 4, 8], [17, 18, 20, 24, 33, 34, 36, 40, 65, 66, 68, 72, 129, 130, 132, 136], [9, 24, 129, 144], [5, 20, 65, 80], [3, 18, 33, 48], [7, 11, 13, 14, 22, 26, 28, 37, 41, 44, 52, 56, 67, 73, 74, 82, 88, 97, 104, 112, 131, 133, 134, 146, 148, 161, 164, 176, 193, 194, 208, 224]]}}
+{"expected":13,"input":{"label":"affine-proper-basis","coordinate_count":256,"generators":[[0], [16, 32, 64, 128], [8, 128], [4, 8, 16, 32], [12, 72, 132, 192], [2, 32], [10, 40, 130, 160], [6, 36, 66, 96], [1, 2, 4, 8], [17, 18, 20, 24, 33, 34, 36, 40, 65, 66, 68, 72, 129, 130, 132, 136], [9, 24, 129, 144], [5, 20, 65, 80], [3, 18, 33, 48]]}}
+{"expected":1,"input":{"label":"three-branches-support-3","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-5","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-6","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-9","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-10","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-12","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-15","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":1,"input":{"label":"three-branches-support-17","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-18","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-20","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-23","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-24","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-27","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-29","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-30","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-33","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-34","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-36","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-39","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-40","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-43","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-45","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-46","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-48","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-51","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-53","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-54","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-57","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-58","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-60","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"three-branches-support-63","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 8], [1, 2, 4, 8], [3, 6, 9, 12]]}}
+{"expected":1,"input":{"label":"three-branches-support-65","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-66","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-68","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-71","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-72","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-75","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-77","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-78","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-80","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-83","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-85","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-86","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-89","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-90","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-92","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":5,"input":{"label":"three-branches-support-95","coordinate_count":64,"generators":[[0], [4, 8], [2, 8], [1, 2, 4, 8], [3, 6, 9, 12]]}}
+{"expected":1,"input":{"label":"three-branches-support-96","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-99","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-101","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-102","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-105","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-106","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-108","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":5,"input":{"label":"three-branches-support-111","coordinate_count":64,"generators":[[0], [4, 8], [2, 8], [1, 2, 4, 8], [3, 6, 9, 12]]}}
+{"expected":2,"input":{"label":"three-branches-support-113","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-114","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-116","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":5,"input":{"label":"three-branches-support-119","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 4], [9, 12, 17, 20]]}}
+{"expected":2,"input":{"label":"three-branches-support-120","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":5,"input":{"label":"three-branches-support-123","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 2, 8, 16], [10, 12, 18, 20]]}}
+{"expected":5,"input":{"label":"three-branches-support-125","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 2], [9, 10, 17, 18]]}}
+{"expected":5,"input":{"label":"three-branches-support-126","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 4], [9, 12, 17, 20]]}}
+{"expected":1,"input":{"label":"three-branches-support-129","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-130","coordinate_count":4,"generators":[[0]]}}
+{"expected":1,"input":{"label":"three-branches-support-132","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-135","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-136","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-139","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-141","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-142","coordinate_count":16,"generators":[[0], [1, 4]]}}
+{"expected":1,"input":{"label":"three-branches-support-144","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-147","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-149","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-150","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-153","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-154","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-156","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":5,"input":{"label":"three-branches-support-159","coordinate_count":64,"generators":[[0], [4, 8], [2, 8], [1, 2, 4, 8], [3, 6, 9, 12]]}}
+{"expected":1,"input":{"label":"three-branches-support-160","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-163","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-165","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-166","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-169","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-170","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-172","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":5,"input":{"label":"three-branches-support-175","coordinate_count":64,"generators":[[0], [4, 8], [2, 8], [1, 2, 4, 8], [3, 6, 9, 12]]}}
+{"expected":2,"input":{"label":"three-branches-support-177","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-178","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":2,"input":{"label":"three-branches-support-180","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":5,"input":{"label":"three-branches-support-183","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 4], [9, 12, 17, 20]]}}
+{"expected":2,"input":{"label":"three-branches-support-184","coordinate_count":16,"generators":[[0], [2, 4]]}}
+{"expected":5,"input":{"label":"three-branches-support-187","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 2, 8, 16], [10, 12, 18, 20]]}}
+{"expected":5,"input":{"label":"three-branches-support-189","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 2], [9, 10, 17, 18]]}}
+{"expected":5,"input":{"label":"three-branches-support-190","coordinate_count":64,"generators":[[0], [8, 16], [2, 4], [1, 4], [9, 12, 17, 20]]}}
+{"expected":1,"input":{"label":"three-branches-support-192","coordinate_count":4,"generators":[[0]]}}
+{"expected":2,"input":{"label":"three-branches-support-195","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-197","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-198","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-201","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-202","coordinate_count":16,"generators":[[0], [1, 2]]}}
+{"expected":2,"input":{"label":"three-branches-support-204","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"three-branches-support-207","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [2, 8], [1, 2, 4, 8], [3, 6, 9, 12]]}}
+{"expected":2,"input":{"label":"three-branches-support-209","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-210","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-212","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":5,"input":{"label":"three-branches-support-215","coordinate_count":64,"generators":[[0], [16, 32], [2, 4, 16, 32], [1, 4], [17, 20, 33, 36]]}}
+{"expected":2,"input":{"label":"three-branches-support-216","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":5,"input":{"label":"three-branches-support-219","coordinate_count":64,"generators":[[0], [16, 32], [2, 4], [1, 2], [18, 20, 34, 36]]}}
+{"expected":5,"input":{"label":"three-branches-support-221","coordinate_count":64,"generators":[[0], [16, 32], [2, 4, 16, 32], [1, 2], [17, 18, 33, 34]]}}
+{"expected":5,"input":{"label":"three-branches-support-222","coordinate_count":64,"generators":[[0], [16, 32], [2, 4, 16, 32], [1, 4], [17, 20, 33, 36]]}}
+{"expected":2,"input":{"label":"three-branches-support-225","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-226","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":2,"input":{"label":"three-branches-support-228","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":5,"input":{"label":"three-branches-support-231","coordinate_count":64,"generators":[[0], [16, 32], [2, 4, 16, 32], [1, 4], [17, 20, 33, 36]]}}
+{"expected":2,"input":{"label":"three-branches-support-232","coordinate_count":16,"generators":[[0], [4, 8]]}}
+{"expected":5,"input":{"label":"three-branches-support-235","coordinate_count":64,"generators":[[0], [16, 32], [2, 4], [1, 2], [18, 20, 34, 36]]}}
+{"expected":5,"input":{"label":"three-branches-support-237","coordinate_count":64,"generators":[[0], [16, 32], [2, 4, 16, 32], [1, 2], [17, 18, 33, 34]]}}
+{"expected":5,"input":{"label":"three-branches-support-238","coordinate_count":64,"generators":[[0], [16, 32], [2, 4, 16, 32], [1, 4], [17, 20, 33, 36]]}}
+{"expected":2,"input":{"label":"three-branches-support-240","coordinate_count":16,"generators":[[0], [1, 2, 4, 8]]}}
+{"expected":5,"input":{"label":"three-branches-support-243","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [16, 32], [1, 2, 4, 8], [5, 6, 9, 10, 17, 18, 20, 24, 33, 34, 36, 40]]}}
+{"expected":5,"input":{"label":"three-branches-support-245","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [16, 32], [1, 2], [5, 6, 9, 10, 17, 18, 33, 34]]}}
+{"expected":5,"input":{"label":"three-branches-support-246","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [16, 32], [1, 2, 4, 8], [5, 6, 9, 10, 17, 18, 20, 24, 33, 34, 36, 40]]}}
+{"expected":5,"input":{"label":"three-branches-support-249","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [16, 32], [1, 2, 4, 8], [5, 6, 9, 10, 17, 18, 20, 24, 33, 34, 36, 40]]}}
+{"expected":5,"input":{"label":"three-branches-support-250","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [16, 32], [1, 2], [5, 6, 9, 10, 17, 18, 33, 34]]}}
+{"expected":5,"input":{"label":"three-branches-support-252","coordinate_count":64,"generators":[[0], [4, 8, 16, 32], [16, 32], [1, 2, 4, 8], [5, 6, 9, 10, 17, 18, 20, 24, 33, 34, 36, 40]]}}
+{"expected":14,"input":{"label":"three-branches-stable-basis","coordinate_count":256,"generators":[[0], [16, 32, 64, 128], [64, 128], [4, 8, 16, 32], [20, 24, 36, 40, 68, 72, 80, 96, 132, 136, 144, 160], [2, 8], [18, 24, 34, 40, 66, 72, 130, 136], [1, 2, 4, 8], [17, 18, 20, 24, 33, 34, 36, 40, 65, 66, 68, 72, 129, 130, 132, 136], [66, 72, 130, 136], [65, 68, 129, 132], [5, 6, 9, 10, 20, 24, 36, 40, 65, 66, 80, 96, 129, 130, 144, 160], [3, 6, 9, 12], [19, 22, 25, 28, 35, 38, 41, 44, 67, 70, 73, 76, 131, 134, 137, 140]]}}
+{"expected":13,"input":{"label":"three-branches-proper-basis","coordinate_count":256,"generators":[[0], [16, 32, 64, 128], [64, 128], [4, 8, 16, 32], [20, 24, 36, 40, 68, 72, 80, 96, 132, 136, 144, 160], [2, 8], [18, 24, 34, 40, 66, 72, 130, 136], [1, 2, 4, 8], [17, 18, 20, 24, 33, 34, 36, 40, 65, 66, 68, 72, 129, 130, 132, 136], [66, 72, 130, 136], [65, 68, 129, 132], [5, 6, 9, 10, 20, 24, 36, 40, 65, 66, 80, 96, 129, 130, 144, 160], [3, 6, 9, 12]]}}
+{"expected":13,"input":{"label":"proper-depth-6-6","coordinate_count":256,"generators":[[119, 123, 125, 126, 183, 187, 189, 190, 215, 219, 221, 222, 231, 235, 237, 238], [127, 191, 223, 239], [63, 123, 183, 243], [95, 125, 215, 245], [111, 126, 231, 246], [111, 126, 127, 231, 246, 247], [], [159, 189, 219, 249], [175, 190, 235, 250], [63, 123, 175, 183, 190, 191, 235, 243, 250, 251], [207, 222, 237, 252], [159, 189, 219, 223, 249, 253], [111, 126, 127, 191, 223, 231, 246, 254], [63, 123, 159, 175, 183, 189, 190, 219, 235, 243, 249, 250, 255]]}}
+{"expected":14,"input":{"label":"fourfold-depth-6-6","coordinate_count":256,"generators":[[119, 123, 125, 126, 183, 187, 189, 190, 215, 219, 221, 222, 231, 235, 237, 238], [127, 191, 223, 239], [63, 123, 183, 243], [95, 125, 215, 245], [111, 126, 231, 246], [111, 126, 127, 231, 246, 247], [], [159, 189, 219, 249], [175, 190, 235, 250], [63, 123, 175, 183, 190, 191, 235, 243, 250, 251], [207, 222, 237, 252], [159, 189, 219, 223, 249, 253], [111, 126, 127, 191, 223, 231, 246, 254], [63, 123, 159, 175, 183, 189, 190, 219, 235, 243, 249, 250, 255], [31, 47, 61, 62, 79, 91, 94, 107, 109, 121, 122, 124, 143, 151, 158, 167, 173, 181, 182, 188, 199, 203, 211, 214, 218, 227, 229, 233, 241, 242, 244, 248]]}}
+{"expected":13,"input":{"label":"proper-depth-5-5","coordinate_count":256,"generators":[[119, 123, 125, 126, 183, 187, 189, 190, 215, 219, 221, 222, 231, 235, 237, 238], [127, 191, 223, 239], [95, 111, 119, 123, 159, 175, 183, 187, 215, 219, 231, 235], [119, 125, 183, 189, 215, 221, 231, 237], [95, 111, 119, 123, 159, 175, 183, 187, 215, 222, 231, 238], [95, 111, 119, 123, 159, 175, 183, 187, 215, 219, 223, 231, 235, 239], [], [95, 111, 123, 125, 159, 175, 187, 189, 215, 219, 231, 235], [215, 221, 231, 237, 245, 246, 249, 250], [215, 221, 231, 237, 247, 251], [95, 111, 123, 125, 159, 175, 187, 189, 215, 222, 231, 238, 243, 246, 249, 252], [95, 111, 123, 125, 159, 175, 187, 189, 215, 219, 223, 231, 235, 239, 247, 253], [119, 125, 183, 189, 215, 221, 231, 237, 247, 254], [95, 111, 123, 125, 127, 159, 175, 187, 189, 191, 219, 221, 223, 235, 237, 239, 255]]}}
+{"expected":14,"input":{"label":"fourfold-depth-5-5","coordinate_count":256,"generators":[[119, 123, 125, 126, 183, 187, 189, 190, 215, 219, 221, 222, 231, 235, 237, 238], [127, 191, 223, 239], [95, 111, 119, 123, 159, 175, 183, 187, 215, 219, 231, 235], [119, 125, 183, 189, 215, 221, 231, 237], [95, 111, 119, 123, 159, 175, 183, 187, 215, 222, 231, 238], [95, 111, 119, 123, 159, 175, 183, 187, 215, 219, 223, 231, 235, 239], [], [95, 111, 123, 125, 159, 175, 187, 189, 215, 219, 231, 235], [215, 221, 231, 237, 245, 246, 249, 250], [215, 221, 231, 237, 247, 251], [95, 111, 123, 125, 159, 175, 187, 189, 215, 222, 231, 238, 243, 246, 249, 252], [95, 111, 123, 125, 159, 175, 187, 189, 215, 219, 223, 231, 235, 239, 247, 253], [119, 125, 183, 189, 215, 221, 231, 237, 247, 254], [95, 111, 123, 125, 127, 159, 175, 187, 189, 191, 219, 221, 223, 235, 237, 239, 255], [115, 118, 121, 124, 179, 182, 185, 188, 211, 214, 217, 220, 227, 230, 233, 236]]}}
+{"expected":13,"input":{"label":"proper-depth-3-10","coordinate_count":256,"generators":[[238], [239], [235], [237], [237, 238, 246], [235, 239, 247], [235], [237, 249], [235, 237, 250], [237, 249, 251], [237, 238, 252], [235, 237, 239, 253], [235, 237, 238, 239, 249, 254], [237, 255]]}}
+{"expected":14,"input":{"label":"fourfold-depth-3-10","coordinate_count":256,"generators":[[238], [239], [235], [237], [237, 238, 246], [235, 239, 247], [235], [237, 249], [235, 237, 250], [237, 249, 251], [237, 238, 252], [235, 237, 239, 253], [235, 237, 238, 239, 249, 254], [237, 255], [236]]}}

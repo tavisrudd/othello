@@ -1,0 +1,131 @@
+#+TITLE: Ergodis on the Paper A binary rank jobs, compared with Luke's Frobenius report
+#+DATE: 2026-12-03
+
+* Result
+
+All 338 binary jobs regenerate from our own PARI/GP generators (262 octet-depth,
+3 four-type-powers, 67 clustered-sextets, 6 free-row-generation), matching
+Luke's count. Ergodis (native CLI =binary-linear-distance=, one process per job,
+core 0) returns the F2 rank and the exact minimum distance of every job. All 338
+ranks equal the generator's PARI value and an independent Python elimination;
+all 338 minimum distances equal exhaustive enumeration of the span, and every
+Ergodis witness lies in the span with the stated weight. The largest minimum
+distance is 12 (free-row ternary fixtures), which matches Luke's reported
+maximum and suggests the same code convention.
+
+Single-core times (seconds). Ergodis computes rank and minimum distance in one
+invocation, so the wall column covers both tasks; "in-process" is the engine's
+own timer after JSON parsing (rank: basis compilation; distance: compilation
+plus search).
+
+| Family    | Jobs | Frobenius rank .xcnf | Frobenius rank .cnf | Frobenius d_min .xcnf | Ergodis wall (rank + d_min) | Ergodis rank in-process | Ergodis d_min in-process |
+|-----------+------+----------------------+---------------------+-----------------------+-----------------------------+-------------------------+--------------------------|
+| octet     |  262 |                0.452 |               0.394 |                 0.449 |                      0.1305 |                0.000809 |                 0.001140 |
+| four-type |    3 |                0.034 |               0.010 |                 0.020 |                      0.0017 |                0.000154 |                 0.000188 |
+| sextets   |   67 |                0.218 |               0.186 |                 0.144 |                      0.0332 |                0.000197 |                 0.000257 |
+| free-row  |    6 |                0.013 |               0.012 |                 0.073 |                      0.0030 |                0.000028 |                 0.000034 |
+| total     |  338 |                0.716 |               0.603 |                 0.686 |                      0.1685 |                0.001187 |                 0.001620 |
+
+The process start-up floor (=ergodis --version=) is 0.41 ms, so 338 launches
+account for about 0.139 s of the 0.169 s wall total; a plain shell loop over the
+338 inputs took 0.17 s in each of three runs. A second full run reproduced
+=results.json= byte for byte and the totals to within 2 percent.
+
+* What the paper certifies, and what d_min is
+
+Each job is a list of generator supports (the odd entries of the columns of an
+integer matrix); =coordinate_count= is the row count. The code is the F2 span of
+those generators, which is Im(G) when G has the generators as columns.
+
+| Family    | Jobs | Paper-side quantity                                                                                                                            |
+|-----------+------+------------------------------------------------------------------------------------------------------------------------------------------------|
+| octet     |  262 | 256 jobs: F2 rank of stable partition columns equals the Catalan number (an F2 claim). 6 jobs: integral Smith factors all 1 (saturation over Z). |
+| four-type |    3 | Integral Smith factors of the doubled binary quartet; the F2 rank counts the odd factors (2-part only). The ternary case emits no jobs.          |
+| sextets   |   67 | Word-filtration ranks equal over Q and F2 (48 jobs); odd Smith factor counts and a Z-saturation index of 1 for the six-depth family (19 jobs).   |
+| free-row  |    6 | Z-saturation of the free-row cycles and proper-block indices; the F2 rank checks only the 2-part, also for the p = 3 fixture.                    |
+
+So F2 rank is the certified quantity only for the octet stable-block jobs and the
+sextet flag jobs; elsewhere it is an independent check of the 2-adic part of an
+integral Smith or saturation certificate. The minimum distance is Luke's added
+metric and is not a claim of the paper. Our README documents the 262 octet jobs
+and the 3 + 6 check jobs; the 67 sextet jobs come from =CLUSTER_RANKS=1= in
+=checks/clustered-sextets.gp=, which the README replay does not mention and which
+has no committed default-mode output (its provenance is in
+=notes/C1311/report--clustered-sextets.org=; the C1311 copy of the script differs
+from the papers copy; its recorded replay also counts 67 jobs).
+
+* Comparability
+
+- Luke's timing boundaries are unknown: process start, input parsing, CNF/XCNF
+  encoding, proof logging or proof checking may or may not be included, and his
+  CPU is unknown. Our wall column includes process start and JSON parsing; the
+  in-process columns exclude both.
+- Certificates differ. Frobenius certifies rank by an UNSAT independence query
+  plus a SAT span-closure query, and d_min by SAT at d and UNSAT at d - 1.
+  Ergodis emits no rank certificate, and its distance lower bound comes from
+  exhaustive Gray-code enumeration of all 2^rank - 1 words with no checkable
+  proof; only the upper bound has a witness (the support). Our assurance is the
+  independent Python replay in =bench.py=.
+- Generation is not comparable either: Luke's Python port took 1.39 s; our PARI
+  generators took 6.95 s in total (octet 5.16, four-type 0.28, sextets 0.22,
+  free-row 1.28), but they also run all of the paper's determinant, Smith and
+  saturation checks.
+- Ergodis-Evolve is not applicable here. Evolve has no binary-linear-code family
+  (=hadamard evolve= offers banked-semantics, raw-features, blind-holdout and
+  theorem-gap), and fixed small instances leave no search for a checked
+  restriction to shrink. This is a finding, not a missing run.
+
+* Interpretation
+
+Every job has rank at most 14 and at most 256 coordinates, so Gaussian
+elimination over F2 on packed words takes a few microseconds per job, and
+enumerating at most 16383 nonzero codewords is similarly cheap. That is why the
+in-process engine time is about 600 times below Luke's totals (rank 0.0012 s
+against 0.60-0.72 s; distance 0.0016 s against 0.69 s). Per-process start-up
+dominates our wall time, which is still about 4 times below his totals. The SAT
+route pays for encoding and search on problems that linear algebra solves
+directly; its advantage, an independently checkable UNSAT proof, is real and
+Ergodis does not match it. These jobs do not exercise the regime where SAT or
+Brouwer-Zimmermann matter (rank above roughly 40, where exhaustive enumeration
+fails).
+
+A fair head-to-head needs from Luke: his exact job files (matrices plus .xcnf
+and .cnf) so the 338 matrices can be compared with ours by hash (each
+=input_sha256= in =results.json= is the SHA-256 of our compact JSON input); his
+timing boundaries (process start, parse, encoding, proof emission and checking,
+one process per job or one batch); his CPU and pinning; and repeated-run medians.
+On our side, a batch entry point or a library harness would remove the 0.41 ms
+per-job process cost.
+
+* Files and replay
+
+- =gen-jobs.sh= regenerates the jobs and byte-compares the default-mode outputs
+  of =octet-depth.gp=, =four-type-powers.gp= and =free-row-generation.gp= with
+  their committed JSON.
+- =bench.py= runs Ergodis five times per job (medians) and performs all
+  cross-checks, including the four-type ranks against the odd Smith factors in
+  =checks/four-type-powers.json=.
+- =jobs/*.jsonl= are the regenerated jobs; =results.json= is canonical (ranks,
+  distances, witnesses, input hashes); =timings.json= is one measurement run.
+- =SHA256SUMS= covers the scripts, jobs and both JSON outputs.
+
+From the Othello root:
+
+#+begin_src sh
+set -euo pipefail
+D=notes/C1318/ergodis-frobenius-bench
+(cd $D && sha256sum -c SHA256SUMS)
+mkdir -p /tmp/c1318/jobs
+nix shell nixpkgs#pari nixpkgs#bc --command bash $D/gen-jobs.sh /tmp/c1318/jobs
+for f in octet four-type sextets free-row; do cmp /tmp/c1318/jobs/$f.jsonl $D/jobs/$f.jsonl; done
+(cd ~/src/ergodis && nix develop path:./nix -c cargo build --locked --release --bin ergodis)
+nix shell nixpkgs#python3 --command taskset -c 0 python3 $D/bench.py /tmp/c1318/jobs \
+  /tmp/c1318/inputs ~/.cache/ergodis/target/ergodis/release/ergodis \
+  /tmp/c1318/results.json /tmp/c1318/timings.json 5
+cmp /tmp/c1318/results.json $D/results.json
+#+end_src
+
+Versions: Ergodis core commit d20cf851 (clean tree), release build with rustc
+1.95.0; ergodis-private 15262d46 (Evolve inspection only); PARI/GP 2.17.3
+(nixpkgs); Python 3.13.18. Host: AMD Ryzen AI 9 HX 370, core 0 (a Zen 5
+performance core), load average 2.3-3.8 from other processes during the runs.
