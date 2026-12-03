@@ -1,0 +1,122 @@
+#+title: Removing a pair in one branch and a codimension-five consequence
+#+date: 2026-12-03
+
+* Ten-slot result
+:PROPERTIES:
+:ID: org:01a23d6c-1220-7513-aa91-5baf51ebadbd
+:ADDED: [2026-12-03 Thu 12:40]
+:END:
+
+Fix a prime \(p\) and one non-CM elliptic isogeny class. Suppose four of
+ten local test lattices represent the same tree vertex \(v\). Suppose
+the other six slots lie off \(v\), with at most two occurrences in each
+arm at \(v\), except that one arm may have three. Depths and further
+branching along an arm are arbitrary. Let \(P\) be the local lattice of
+proper-support products and \(H\) the integral invariant lattice. Then
+\(2H\subseteq P\). In particular \(P=H\) at every odd prime. All its
+proper factors are integral algebraic classes by the [[file:report--dyadic-octet.org][octet theorem]].
+
+This is a local test. On a fixed product it can be combined with other
+local criteria prime by prime. For example one can realize the prescribed
+lattices at a chosen odd prime and take equal lattices everywhere else,
+by choosing global rank-two lattices in one rational elliptic Hodge
+structure. The odd-prime result and common-apartment generation
+elsewhere then give integral algebraicity in every degree on that
+ten-factor product: the ten-singleton block occurs only in codimension
+five and the other blocks have at most eight singleton slots.
+
+* The cost of identifying a singleton with the hub
+:PROPERTIES:
+:ID: org:01a23d6c-1220-7513-aa91-5bae363a3faa
+:ADDED: [2026-12-03 Thu 12:40]
+:END:
+
+Scale each external lattice inside the root lattice \(L\), primitive
+there. Suppose an invariant polynomial \(F(x;w)\) of degree \(n\)
+in the hub variable and degree one in \(n+2\) external slots has
+integral coefficients in these bases. On identifying \(x=w_j\) the
+rational matching expansion gives
+\[
+ F(w_j;w)=c\prod_{i\ne j}[w_j,w_i].
+\]
+Let \(c_{ji}\) be the valuation of the content of the bilateral bracket
+in the two actual lattices. It is zero in different arms and equals
+their truncated tree contact in the same arm. This follows either by
+taking the four entries on a pair of lattice bases or by maximizing the
+separation of two primitive continuations. By the polynomial Gauss lemma
+the valuation of the content on the right is
+\(v_p(c)+\sum_{i\ne j}c_{ji}\), even though the factors share a variable.
+The left side is integral because the \(j\)-th lattice lies in \(L\).
+
+If \(j\)'s arm contains at most one other slot \(i\), match \(w_j\)
+with that slot and pair all remaining singletons with separate hub
+copies. With no partner in the arm choose any other slot. Dividing
+the first bracket by its content realizes the entire allowed denominator
+of \(c\). Thus an integral placed matching has the required star after
+multiplication by an integral scalar and choice of sign. Subtract it
+and divide the difference by \([x,w_j]\). This bracket is primitive
+because \(x\) ranges over the root lattice. The quotient is integral,
+of degree \(n-1\) with \(n+1\) external slots.
+
+Induct until the hub degree is one. One can leave a single triple arm
+to the end: exactly three slots are then needed for the final quartet.
+If there is no triple, remove any eligible slot at each step. The final
+quartet is an integral invariant, hence algebraic. Reinstating the removed
+brackets in separate hub slots proves that every such merged polynomial
+has an integral multilinear lift by products. For \(n\ge2\) these are
+proper-support products. This argument works in any residue characteristic.
+It concerns a polynomial on a fully identified group of slots; recovering
+the original labelled tensor is a separate step.
+
+* The kernel for four equal slots
+:PROPERTIES:
+:ID: org:01a23d6c-1220-7513-aa91-5bad07764516
+:ADDED: [2026-12-03 Thu 12:40]
+:END:
+
+For the ten-slot statement take \(n=4\). Subtract a lift of the full
+diagonal just constructed. The difference lies in \(K\otimes W\), with
+\(K=\ker(M^{\otimes4}\to\operatorname{Sym}^4 M)\), \(M=L^\vee\),
+and \(W\) the tensor of the six external dual lattices. The stable
+subspace is taken in characteristic zero and intersected with the
+integral tensors. There is an integral equivariant lifting of twice
+\(K\), as in the [[file:../C1311/report--five-type-restitution.org::*What changes at two][four-repeat kernel calculation]].
+
+Indeed take \(D\) to be the sum over adjacent pairs \(12,23,34\) of a
+copy of \(\wedge^2M\) in those positions and ordinary tensor factors
+in the other two. The alternating insertions \(q:D\to K\) are jointly
+surjective: adjacent differences generate all relations on words with
+the same symmetric monomial. The ranks are 12 and 11. The kernel is a
+primitive copy \(r:(\det M)^2\to D\) of the relation between the two
+insertions of the double bracket on \(12,34\). It is primitive because
+it has a unit coefficient in basis words. Let \(a:D\to(\det M)^2\)
+wedge the other two factors on the first summand and vanish on the
+others. Choose the sign of \(r\) so that \(ar=2\). Then \(2-ra\) kills
+\(r\), hence descends to an integral equivariant map \(s:K\to D\)
+with \(qs=2\). Tensor with \(W\) and apply to the invariant difference.
+This expresses twice the difference as a sum of primitive brackets
+times integral octet invariants. It proves the claimed bound without
+requiring exactness of the integral invariants functor.
+
+* General consequence and remaining question
+:PROPERTIES:
+:ID: org:01a23d6c-1220-7513-aa91-5bac6f934b35
+:ADDED: [2026-12-03 Thu 12:40]
+:END:
+
+For \(n\) equal hub slots and \(n+2\) external slots satisfying the
+same arm condition, \(n!H\) lies in the proper-product lattice when
+\(n\ge2\). After the diagonal lift, the full permutation sum of the
+difference vanishes by rational polarization. Each difference under a
+transposition of hub slots is a primitive bracket times an integral
+invariant on fewer slots. Telescoping along transpositions gives the
+factorial bound. For higher degrees where algebraicity on the smaller
+supports is open, this is a statement about integral invariants.
+
+At two the ten-slot question here reduces to whether every invariant
+in the diagonal kernel needed for the proof lifts under \(q\) on
+integral invariants, or whether an independent fivefold association
+accounts for its residue. The argument gives an upper bound and no
+nonzero obstruction. General ten-slot configurations can also lack four
+equal lattices. A separate proof check verified the star content and the
+equivariant doubling map.
