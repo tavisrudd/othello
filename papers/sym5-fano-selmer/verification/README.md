@@ -2,7 +2,7 @@
 
 **Status: v1 draft, December 2026.** The generators and certificates live in
 the source repository under `notes/C1305/`, `notes/C1307/`, `notes/C1308/` and
-`notes/C1322/K1` to `K4`. Nothing is copied into this directory. Before a
+`notes/C1322/K1` to `K4` and `notes/C1322/analytic`. Nothing is copied into this directory. Before a
 public release each bundle is copied here with its manifest, following
 `notes/research-reproducibility-conventions.md` and
 `notes/export-and-mirror-conventions.md`.
@@ -35,6 +35,7 @@ with `libpari` and 128-bit integers, a C++17 compiler with GMP, msolve 0.9.5
 | Index bound                    | `notes/C1308/hecke_unit_separation.sha256`       | `36bfc2d9097e8958f382e2072aac6814d023cfc38ed4aa79fd20c27be0491fb7` |
 | Octic Hecke value              | `notes/C1308/hecke_value_integral.sha256`        | `2319304d11595bed8842437a09da707e5869fb51a790e3cd1a8e7314344573e5` |
 | Central second derivative      | `notes/C1308/central_derivative.sha256`          | `ce5ca98124e0dd9860e1c5790406779e7649665f83f4a9a79c4967b9bb5107de` |
+| Local factors of Sym^5 E       | `notes/C1322/analytic/SHA256SUMS`                | `eb6820fb688b2f60cec1313e611a25f771525aa1d2f21acf70edc446c4db0fab` |
 | Twist values (remark only)     | `notes/C1308/cm_transfer.sha256`                 | `a86d0835cd504dd3ca43cd74b5614020d66fcf6bdafb52e1915eeab18ab42a54` |
 | Control K1                     | `notes/C1322/K1/SHA256SUMS`                      | `f86f2c58dfa4e8255e0f11d64f7fc8b34ca093e10f40b010fa1eae63628b5237` |
 | Control K2                     | `notes/C1322/K2/SHA256SUMS`                      | `ddc2d0b5742bdc3bb2c2dd0793ff5ac63b97d9dccf41dc0404ef3538390dee68` |
@@ -262,6 +263,18 @@ Folder `notes/C1308`.
 set -o pipefail
 sage -python central_derivative.py | cmp - central_derivative.json
 sha256sum -c central_derivative.sha256
+```
+
+## Analytic order: local factors at 2, 11 and infinity (`lem:sym5-local`)
+
+Folder `notes/C1322/analytic`; see its `README.md`. These scripts check the hand derivation of the
+conductor 2^12 11^5 and sign +1; they are not certificates. PARI/GP 2.17.3, deterministic, each
+under two minutes (the scan needs about 2 GB of PARI stack).
+
+```sh
+nix shell nixpkgs#pari --command gp -q sym5_local_data.gp < /dev/null 2>/dev/null | diff - sym5_local_data.out
+nix shell nixpkgs#pari --command gp -q sym5_feq_scan.gp  < /dev/null 2>/dev/null | diff - sym5_feq_scan.out
+sha256sum -c SHA256SUMS
 ```
 
 ## Conditional remark only: twist values (`rem:conditional-order`)

@@ -46,7 +46,7 @@ the manuscript.
 | B11 | `lem:index-prime`, `lem:integrality`, `prop:class-number`, `lem:overgroup`, `lem:packing`       | Class-number identity; index 290709; bound 22776299              | computer-assisted        | checked by hand                                  | yes                    |
 | B12 | `prop:hecke-value`, `cor:delta-zero`                                                            | Enclosure of the octic Hecke value; class-group parts vanish     | computer-assisted        | set-up checked; K3 agrees to ten digits          | yes                    |
 | B13 | `thm:upper-bound`                                                                               | Selmer rank at most two, no Riemann hypothesis                   | computer-assisted        | credible; architecture checked                   | yes                    |
-| B14 | `thm:analytic-order`                                                                            | Central order of the symmetric fifth L-function is zero or two   | computer-assisted        | accepted; certificate replayed                   | yes                    |
+| B14 | `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`                                     | Central order of the symmetric fifth L-function is zero or two   | computer-assisted        | local lemma by hand; certificate replayed        | yes                    |
 | B15 | `rem:conditional-order`                                                                         | Exact order two                                                  | conditional remark       | not established                                  | n/a                    |
 | B16 | `cor:cycles-units`                                                                              | Reductions of the cycles span the unit kernel                    | proved in text (from B1) | tested by K2 at three primes                     | through B1             |
 
@@ -294,6 +294,9 @@ every certificate are in `verification/README.md`.
 - v2 target route. No structural proof of the vanishing of the two components
   is known (`prob:class-group`).
 - Depends on computation. Yes.
+- Literature. Continuation, entireness and functional equation of the Hecke
+  L-function: Tate, Number theoretic background, (3.5.3)–(3.5.5) (cited
+  from C1322; partial read, `literature-audit.md` record 34).
 - Open gaps. No replay of the octic certificate outside the author's
   sessions; expected run time not recorded.
 
@@ -304,29 +307,59 @@ every certificate are in `verification/README.md`.
 - Proof in manuscript. `cor:two-plus-delta` with `cor:delta-zero`.
 - Review. "Credible; architecture checked."
 - Depends on computation. Yes (B10, B11, B12).
+- Analytic inputs. Through B12 only: the Hecke functional equation, now
+  cited (Tate (3.5.3)–(3.5.5)). It does not use B14.
 
-### B14 `thm:analytic-order`
+### B14 `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`
 
 - Statement. Entire, even functional equation, 40.146611 < L''(3) <
-  40.146971; order zero or two.
-- Proof in manuscript. Section 6: contour formula for the Taylor coefficients
-  and three explicit error bounds in text; the enclosure from the certificate.
+  40.146971; order zero or two. `lem:sym5-local`: Euler factors 1 at 2 and
+  (1 − 11^{−s})^{−1} at 11, conductor 2^12·11^5, sign +1, gamma factor
+  Γ_C(s)Γ_C(s−1)Γ_C(s−2). `lem:sym5-analytic`: the completed function is
+  entire, bounded in vertical strips, Λ(s) = Λ(6 − s).
+- Proof in manuscript. Section 6. `lem:sym5-local` by hand from Tate's
+  local constants: at 11, Sym^5 of the special representation (one Jordan
+  block), a = 5, w = −1; at 2, σ_2 = χ ⊗ σ' with χ the character of Q_2(i)
+  and σ' the tame representation of the twist E' (conductor 44), σ' =
+  Ind θ from Q_2(ζ_3) with θ of order six, so Sym^5 σ_2 ≅ σ_2 ⊕ σ_2 ⊕ χν ⊕
+  χν^{−1}, a = 12, w = w(σ_2)^2·χ(−1) = −1; at ∞, w = i^6 i^4 i^2 = +1.
+  `lem:sym5-analytic` by the chain: modularity (BCDT, as used in
+  Newton–Thorne II Cor. B) and Carayol Théorème (A), Corollaire 0.8 for
+  local–global compatibility of π_E at every p; Newton–Thorne II Theorem A
+  with the defining property of Sym^n π (§1); Henniart 2002 Théorème 1.3 (L
+  and ε of pairs, contragredients) at finite places; Cogdell, Lecture 8 §3
+  (archimedean factors via the parameter) and Theorem 9.1 (entire, bounded,
+  functional equation for GL_6 × GL_1). Then contour formula and three
+  explicit error bounds; the enclosure from the certificate.
 - Proof source. `notes/C1308/report--selmer-and-central-value.org`; outline
-  in `notes/cubic-threefolds/findings.org` `#analytic`.
-- Review. Accepted; certificate replayed byte for byte.
-- v1 proof route. Certificate-backed: `central_derivative`.
+  in `notes/cubic-threefolds/findings.org` `#analytic`; local derivation and
+  checks in `notes/C1322/analytic/` (C1322).
+- Review. Accepted; certificate replayed byte for byte. Local lemma checked
+  two ways (`notes/C1322/analytic/`): coefficients from point counts and the
+  hand-derived bad factors equal `lfunsympow`'s to 20000; `lfuncheckfeq`
+  defect 2^−58 at 2^12·11^5, sign +1, and ≥ 2^−4 for the other sign and for
+  2^a·11^5 (10 ≤ a ≤ 13), 2^11·11^4, 2^12·11^4. Control: the twist
+  decomposition predicts the exponents at 2 of Sym^n, n ≤ 8, and the signs
+  for odd n ≤ 9; all agree with `lfunsympow`.
+- v1 proof route. Certificate-backed: `central_derivative`. Computed inputs
+  of the local lemma: the conductor exponents 4 and 2 at 2 of E and E'
+  (Tate's algorithm in PARI).
 - Depends on computation. Yes.
-- Literature. The DOI is Newton–Thorne II (Publ. IHÉS 134, 2021). Its
-  Theorem A gives cuspidality of Sym^n for every regular algebraic non-CM
-  cuspidal representation of GL_2 over Q, including those supercuspidal at
-  some prime (paper I excluded these; E has conductor exponent 4 at 2), and
-  Corollary B gives entire continuation of the completed Sym^n L-function of
-  a non-CM elliptic curve. Now cited as Theorem A and Corollary B.
-- Open gaps. The functional equation and boundedness in vertical strips are
-  standard consequences of cuspidality on GL_6 together with the local
-  compatibility in Theorem A, but no source for them is cited. Conductor
-  2^12 11^5 and sign +1 are taken from PARI's local computation, with no
-  derivation in the text.
+- Literature. Newton–Thorne II (Publ. IHÉS 134, 2021) Theorem A gives
+  cuspidality of Sym^n for every regular algebraic non-CM cuspidal π of GL_2
+  over Q, including those supercuspidal at some prime (paper I excluded
+  these; σ_2 is supercuspidal, induced from Q_2(ζ_3)). Read depths in
+  `literature-audit.md` records 16 and 34–41.
+- Open gaps. (1) Boundedness in vertical strips for GL_6 × GL_1 is taken
+  from Cogdell Theorem 9.1, whose text attributes it in this range to
+  Gelbart–Shahidi; Gelbart–Shahidi is held at abstract/metadata depth. The
+  Godement–Jacquet route (Goldfeld–Jacquet Theorem 9.1, read) gives
+  boundedness for the standard L-function, but the identification of the
+  Godement–Jacquet local factors with the JPSS factors for Π_p × 1 was not
+  checked in a consulted source. (2) BCDT is cited through Newton–Thorne
+  II's use of it (not consulted). (3) The conductor exponents of E and E'
+  at 2 are computed, not derived by hand (Ogg's formula gives the same
+  values from Kodaira types I0*, IV* and v_2(Δ) = 8, not cited).
 
 ### B15 `rem:conditional-order`
 

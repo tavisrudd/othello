@@ -143,6 +143,23 @@ table are regenerated at each replay and enter the certificate through
 their hashes.  The two quadratures, with weights \(c=10\) and \(c=11\),
 share these intermediates.
 
+\emph{Conductor and sign.}  Lemma~\ref{lem:sym5-local} is derived by
+hand from the conductor exponents at \(2\) of \(E\) and of its twist
+by \(\Q(i)\), which Tate's algorithm gives.  Two computations check
+it.  The coefficients of \(L(\Sym^5E,s)\) built from the traces
+\(a_p\) at good primes and the Euler factors of the lemma at \(2\) and
+\(11\) agree with those of PARI's \texttt{lfunsympow} up to \(20000\).
+With these coefficients, the numerical test of the functional equation
+\texttt{lfuncheckfeq} returns a defect of \(2^{-58}\) for conductor
+\(2^{12}\cdot11^5\) and sign \(+1\), and at least \(2^{-4}\) for the
+other sign and for the conductors \(2^a\cdot11^5\), \(10\le a\le13\),
+and \(2^{11}\cdot11^4\), \(2^{12}\cdot11^4\); this test does not use
+PARI's local conductor or root-number routines.  As a control of the
+method, the same twist decomposition predicts the conductor exponents
+at \(2\) of \(\Sym^nE\) for \(n\le8\), and the signs for odd \(n\le9\);
+all agree with \texttt{lfunsympow}.  The scripts are in
+\texttt{notes/C1322/analytic}.
+
 \subsection{Four controls}\label{subsec:controls}
 
 The internal review of the source notes asked for four controls.  Each

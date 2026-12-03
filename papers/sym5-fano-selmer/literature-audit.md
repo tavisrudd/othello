@@ -1,6 +1,6 @@
 # Literature audit
 
-**Date**: 2026-12-03 (C1322 phase 4)
+**Date**: 2026-12-03 (C1322 phase 4; analytic-input addendum the same day, records 34–41)
 **Lane**: `cubic-threefolds`
 **Governing conventions**: `notes/literature-audit-conventions.md`
 **Scope**: positioning and priority for the v1 draft of "Fano Surfaces of Cubic Threefolds and a
@@ -13,8 +13,8 @@ the proofs.
 - **Read depth.** No source was read cover to cover. Every source that supports a positioning
   sentence or an imported statement was read at `partial` depth from a full-text file, at the
   sections named in § Source records; the rest are `abstract/metadata only`, `review only` or
-  `secondary only`, as marked. Full-text count: **0** read in full; **25** read at `partial` depth
-  from full text.
+  `secondary only`, as marked. Full-text count: **0** read in full; **30** read at `partial` depth
+  from full text (25 in phase 4, 5 in the analytic-input addendum).
 - **Pre-emption.** None found for the two claims the paper could advertise: a cycle basis of a
   Bloch–Kato Selmer group of rank greater than one for a symmetric power of an elliptic curve
   (ledger N2), and Fano surfaces as a source of cycles on powers of an elliptic curve (ledger N1).
@@ -29,7 +29,11 @@ the proofs.
   "Corollary 3"; Roulleau for the class of the Fano surface, now Clemens–Griffiths 13.1). One
   imported fact is held only at secondary depth (Collino, torsion-freeness of H_1). Two locators stay
   UNVERIFIED because the sources could not be accessed (Bloch–Kato dimension formula; BLR §1.2). The
-  functional equation of L(Sym^5 E, s) is used without a cited source (B14). Details in § Citation
+  analytic input of B14 (functional equation, entireness, boundedness in vertical strips, local
+  factors at 2, 11, ∞) now has a cited chain, records 16 and 34–41; two links stay below full
+  strength: Gelbart–Shahidi is held at metadata depth (boundedness for GL_6 × GL_1 is taken from
+  Cogdell's Theorem 9.1, which attributes it to them), and the identity of Godement–Jacquet and
+  JPSS local factors for Π × 1 was not checked in a consulted source. Details in § Citation
   verification.
 - **Gates still open.** MathSciNet and Google Scholar NOT COVERED; every priority sentence keeps the
   search qualifier.
@@ -188,28 +192,92 @@ API, Crossref metadata (`api.crossref.org/works/<doi>`), or a named reference li
 33. **van Geemen–Yamauchi**, arXiv:1506.05346. `secondary only`, through Hartlieb's footnote to
     Remark 5.8. Not cited.
 
+Analytic-input addendum (ledger B14, B12). Each record names the sections read and how the text
+was reached; numbering continues.
+
+34. **Tate**, *Number theoretic background*, Proc. Sympos. Pure Math. 33 part 2 (1979) 3–26 (the
+    scan's first page). `partial`: §3.1–3.5 (scan pages 11–14: (3.1.1)–(3.1.3), (3.2.1)–(3.2.6.3),
+    (3.3), (3.4.1)–(3.4.8), (3.5.1)–(3.5.5)) and §4.1–4.4 (pages 18–22: (4.1.1)–(4.1.7), (4.2),
+    (4.2.1), (4.3), (4.4)). Image scan posted on a course page (UCSD, `Tate_Weil.pdf`); key
+    `web:tate-corvallis-ntb`, SHA-256
+    `a79bd2822b480cde931069ed3f4ada23067a800883dbb4cae2739a3372601f41`. Read from a local
+    tesseract OCR; the load-bearing passages (3.2.1), (3.2.4), (3.2.5), (3.2.6.1), (3.4.2)–(3.4.8),
+    (4.1.4)–(4.1.6), (4.2) were checked against the page images. Used: (3.2.4) ε(x^{-N}ω_s) = i^N
+    over R and (3.2.5) ε(z^{-N}ω_s) = i^N over C for the standard ψ; (3.4.4) ε(V, ψ_a) =
+    det V(a)‖a‖^{−dim V} ε(V, ψ); (3.4.7) ε(V, ψ, dx) ε(V*ω_1, ψ(−x), dx') = 1; (3.4.8)
+    inductivity in degree 0; (4.1.6) a(V) = a(ρ) + dim V^I − dim V_N^I, ε(V) = ε(ρ) det(−Φ | V^I/
+    V_N^I); (4.2) Frobenius conjugation raises tame inertia to the power ‖w‖; (4.3) potential good
+    reduction ⟺ N = 0; (4.4) W_C acts on H^{p,q} by z^{−p} z̄^{−q}; (3.5.3)–(3.5.5) Hecke's
+    functional equation and entireness (used for B12).
+35. **Goldfeld–Jacquet**, *Automorphic representations and L-functions for GL(n)*, in *The Genesis
+    of the Langlands Program* (Cambridge University Press, 2021) 215–274, DOI
+    10.1017/9781108591218.019 (Crossref). `partial`: contents, §2.2 (Theorem 2.1, local zeta
+    integrals), §3 Theorem 3.5 and the paragraph after it, §9 Theorem 9.1 with the first paragraph
+    of its proof. Authors' posted version (Columbia, `LanglandsBookChapter.pdf`), not compared with
+    the published chapter; key `web:goldfeld-jacquet-glN`, SHA-256
+    `e01fa45bea33d5fa23e62bf163c611e106cfb7acb9b0f79a05db9a84e42508bf`. Theorem 9.1: for π in the
+    cuspidal spectrum, L(s, π) = ∏_v L(s, π_v) "can be analytically continued as an entire function
+    of s bounded at infinity in vertical strips" and satisfies L(1 − s, π̃) = ε(s, π) L(s, π).
+36. **Henniart**, *Une caractérisation de la correspondance de Langlands locale pour GL(n)*, Bull.
+    Soc. Math. France 130 (2002) 587–602 (first page; DOI 10.24033/bsmf.2431 from Crossref).
+    `partial`: résumé, abstract, §1.1–1.4 (Théorème 1.3). Numdam; key `10.24033/bsmf.2431`, SHA-256
+    `40c0ed7c7bfb05f1415fd66642d0b1984052f0af7cb5f3061b328216e2d24306`. Théorème 1.3 (proved by
+    Harris–Taylor and Henniart, as §1.1 states): maps π_n^0 with π^0(σ^∨) = π^0(σ)^∨ and ε(s,
+    π^0(σ) × π^0(σ'), ψ) = ε(s, σ ⊗ σ', ψ); the abstract states L and ε of pairs for the extension
+    to all Weil–Deligne representations. The pair factors are those of JPSS or Shahidi (§1.2).
+37. **Carayol**, *Sur les représentations l-adiques associées aux formes modulaires de Hilbert*, Ann.
+    Sci. ÉNS (4) 19 (1986) 409–468 (Numdam cover page). `partial`: §0.5–0.8 (Théorème (A),
+    Corollaire 0.8). Numdam; key `numdam:ASENS_1986_4_19_3_409_0`, SHA-256
+    `d4a5fb6b1cd76f944f8948e06df1c7ad5656ae5ee14b9189178ee1e8f2b0dab8`. Théorème (A): the λ-adic
+    system restricted to W_p is σ(π_p) for every finite p and λ of residue characteristic ≠ p (in
+    the Hecke normalization of §0.5); Corollaire 0.8 applies it to E_f for a rational weight-two
+    newform.
+38. **Cogdell**, *Lectures on L-functions, Converse Theorems, and Functoriality for GL_n* (posted
+    lecture notes; no publication data in the file). `partial`: Lecture 6 (local functional
+    equation, conductor f(π), Theorem 6.3 statement), Lecture 8 §§2–4 (archimedean factors defined
+    through the Langlands parameter: L(s, π × π') = L(s, τ ⊗ τ'), ε likewise; Theorem 8.2 and the
+    remarks after it), Lecture 9 (Definition 9.1, the boundedness discussion, Theorem 9.1, Theorem
+    9.3 statement), reference list of Lecture 9. OSU page `fields-www.pdf`; key
+    `web:cogdell-fields-lectures`, SHA-256
+    `2c5ec050a6db216dcd2104b7fe266ddc03e4db7c7d300239e60d6ee9c40618a7`. Theorem 9.1: for unitary
+    cuspidal π on GL_n and π' on GL_m with m < n, L(s, π × π') (product over all places) is entire,
+    bounded in vertical strips of finite width, and L(s, π × π') = ε(s, π × π') L(1 − s, π̃ × π̃').
+    The text says that for m < n − 1 boundedness rests on Gelbart–Shahidi.
+39. **Gelbart–Shahidi**, *Boundedness of automorphic L-functions in vertical strips*, J. Amer. Math.
+    Soc. 14 (2001) 79–107 (volume, pages and year from Cogdell's reference list; issue and DOI
+    10.1090/S0894-0347-00-00351-9 from Crossref). `abstract/metadata only`: Crossref abstract
+    (boundedness for the L-functions in constant terms of Eisenstein series, under an assumption on
+    normalized intertwining operators). The AMS page returned HTTP 403. Cited for attribution only.
+40. **Breuil–Conrad–Diamond–Taylor**, J. Amer. Math. Soc. 14 (2001) 843–939. `secondary only`,
+    through Newton–Thorne II (record 16): the sentence before Corollary B and its reference list.
+41. **Newton–Thorne II**, extension of record 16: §1 first paragraph (Sym^n π characterized by
+    the Langlands parameter at every place v) and §1 notation (rec_K, rec^T_K, WD(r_{π,ι}|G_v)^{F−ss}
+    ≅ rec^T(ι^{−1}π_v) for cuspidal regular algebraic polarizable π, citing Caraiani).
+
 ## Citation verification
 
 Each `\cite` of the v1 draft was checked against the part of the source named above.
 
-| Manuscript use                                          | Locator before → after                     | Finding                                                                                                     |
-|---------------------------------------------------------|--------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| Fano scheme smooth, dim 2, geom. connected (§2.1)       | none → (1.4), (1.12), (1.16)(i)             | supports, over any field                                                                                    |
-| Fano scheme smooth projective over O_v (Step 1)         | none → (4.2)                                | supports by base change of the universal family Z/H (auditor's inference)                                   |
-| H^1(S) ≅ W ⊗ U (eq. W-isotypic)                         | Prop 5.7 → proof of Prop 5.7 and Rem 5.8    | Prop 5.7 does not state it; the text's own argument proves it; Hartlieb cited for comparison only          |
-| pencil = Hartlieb's family                              | Prop 5.7, Rem 5.8 (kept)                    | supports: M_{H1}, A_5 acting by χ5, two invariant cubics, J ~ E^5                                           |
-| continuous cycle class; Hochschild–Serre                | none → (3.23); (3.4)                        | supports                                                                                                    |
-| Néron mapping property                                  | §1.2 (kept)                                 | UNVERIFIED (source not accessible)                                                                          |
-| class θ^3/3! of S in J                                  | Roulleau → Clemens–Griffiths Prop 13.1      | CG 13.1 is the primary statement over C; Roulleau §2 restates it in char ≠ 2 citing Beauville (LNM 947)     |
-| H_1(S, Z) torsion-free                                  | Beauville Cor 3 → Collino via Beauville §3  | **mismatch fixed**: Beauville Cor 3 is about D/(D,G); torsion-freeness is Collino's, quoted in its proof   |
-| ∧²H^1 → H^2 has index two                               | Prop 2, Cor 3 → Prop 2 and Remark 4         | supports (Remark 4 gives 0 → ∧²H^1 → H^2 → Z/2 → 0)                                                         |
-| specialization of AJ classes (Step 7)                   | none → BST Prop 3.1                         | supports for torsion-free H^{2r−1}, ℓ ≠ p; closes ledger B4 gap                                             |
-| H^1_f dimension formula (Prop local-conditions (2))     | none (kept)                                 | UNVERIFIED locator; formula confirmed at secondary depth (Dainobu Prop 5.2)                                 |
-| AJ classes at good reduction lie in H^1_f               | Thm 3.2 (kept)                              | supports                                                                                                    |
-| trapezoidal error with (M_2 + M_4)                      | none → Thm 5.1 and its proof                | Thm 5.1 states 2M with M a bound on all lines of the strip; the split bound is read off the residue proof  |
-| cuspidality of Sym^5                                    | none → Thm A and Cor B                      | supports; the DOI is paper II, needed because paper I excludes supercuspidal local factors                  |
-| entire, Φ(−z) = Φ(z), bounded in strips                 | Newton–Thorne                               | **gap**: Cor B gives continuation only; functional equation and strip bounds need GL_6 theory, uncited     |
-| Peng Hyp 3.2.3, Thm 5.1.8; Lee Thm 2.0.1; KMSW          | kept                                        | numbered statements exist; conditional remark only; KMSW 1.7.1 partly deferred to a sequel                  |
+| Manuscript use                                         | Locator before → after                     | Finding                                                                                                                                                                                 |
+|--------------------------------------------------------|--------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Fano scheme smooth, dim 2, geom. connected (§2.1)      | none → (1.4), (1.12), (1.16)(i)            | supports, over any field                                                                                                                                                                |
+| Fano scheme smooth projective over O_v (Step 1)        | none → (4.2)                               | supports by base change of the universal family Z/H (auditor's inference)                                                                                                               |
+| H^1(S) ≅ W ⊗ U (eq. W-isotypic)                        | Prop 5.7 → proof of Prop 5.7 and Rem 5.8   | Prop 5.7 does not state it; the text's own argument proves it; Hartlieb cited for comparison only                                                                                       |
+| pencil = Hartlieb's family                             | Prop 5.7, Rem 5.8 (kept)                   | supports: M_{H1}, A_5 acting by χ5, two invariant cubics, J ~ E^5                                                                                                                       |
+| continuous cycle class; Hochschild–Serre               | none → (3.23); (3.4)                       | supports                                                                                                                                                                                |
+| Néron mapping property                                 | §1.2 (kept)                                | UNVERIFIED (source not accessible)                                                                                                                                                      |
+| class θ^3/3! of S in J                                 | Roulleau → Clemens–Griffiths Prop 13.1     | CG 13.1 is the primary statement over C; Roulleau §2 restates it in char ≠ 2 citing Beauville (LNM 947)                                                                                 |
+| H_1(S, Z) torsion-free                                 | Beauville Cor 3 → Collino via Beauville §3 | **mismatch fixed**: Beauville Cor 3 is about D/(D,G); torsion-freeness is Collino's, quoted in its proof                                                                                |
+| ∧²H^1 → H^2 has index two                              | Prop 2, Cor 3 → Prop 2 and Remark 4        | supports (Remark 4 gives 0 → ∧²H^1 → H^2 → Z/2 → 0)                                                                                                                                     |
+| specialization of AJ classes (Step 7)                  | none → BST Prop 3.1                        | supports for torsion-free H^{2r−1}, ℓ ≠ p; closes ledger B4 gap                                                                                                                         |
+| H^1_f dimension formula (Prop local-conditions (2))    | none (kept)                                | UNVERIFIED locator; formula confirmed at secondary depth (Dainobu Prop 5.2)                                                                                                             |
+| AJ classes at good reduction lie in H^1_f              | Thm 3.2 (kept)                             | supports                                                                                                                                                                                |
+| trapezoidal error with (M_2 + M_4)                     | none → Thm 5.1 and its proof               | Thm 5.1 states 2M with M a bound on all lines of the strip; the split bound is read off the residue proof                                                                               |
+| cuspidality of Sym^5                                   | none → Thm A and Cor B                     | supports; the DOI is paper II, needed because paper I excludes supercuspidal local factors                                                                                              |
+| entire, Φ(−z) = Φ(z), bounded in strips                | Newton–Thorne → `lem:sym5-analytic` chain  | **closed with two weak links**: BCDT via NT II; Carayol (A), Cor 0.8; NT II Thm A and §1; Henniart 1.3; Cogdell L8 §3, Thm 9.1; GS metadata only; GJ↔JPSS factor identity not consulted |
+| conductor 2^12·11^5, sign +1, gamma factor             | PARI → `lem:sym5-local` with Tate          | supports: (3.2.4), (3.2.5), (3.4.4), (3.4.7), (3.4.8), (4.1.6), (4.2), (4.3), (4.4) as used                                                                                             |
+| Hecke L-function entire with functional equation (B12) | none → Tate (3.5.3)–(3.5.5)                | supports (abelian case, Hecke)                                                                                                                                                          |
+| Peng Hyp 3.2.3, Thm 5.1.8; Lee Thm 2.0.1; KMSW         | kept                                       | numbered statements exist; conditional remark only; KMSW 1.7.1 partly deferred to a sequel                                                                                              |
 
 ## Screened sets
 
@@ -309,6 +377,12 @@ two web queries.
 - MathSciNet: NOT COVERED (institutional authentication). Google Scholar: NOT COVERED.
 - Bloch–Kato (1990), Bosch–Lütkebohmert–Raynaud, Schaefer–Stoll: publisher pages returned HTML.
 - Collino (LNM 947): not sought; secondary only.
+- Analytic-input addendum: AMS pages (Proc. Sympos. Pure Math. 33, JAMS) returned HTTP 403, so
+  Tate and Goldfeld–Jacquet were read from posted copies and Gelbart–Shahidi only through Crossref
+  and Cogdell. Not reachable or not sought: Harris–Taylor (book, no free copy found; held through
+  Henniart §1.1), Godement–Jacquet LNM 260, JPSS (Amer. J. Math. 1983; the identity of their
+  factors for Π × 1 with Godement–Jacquet's is the open link in B14), Rohrlich's Weil–Deligne
+  survey (not needed; the local computations use Tate only).
 - Not searched: agent-preprint venues (rStation and similar), Zenodo, theses. The Paper A audit
   (`notes/C1314/literature-audit-paper-a.md`) found its closest sources there; a release-day screen
   of those venues for "symmetric power" Selmer or cycle results is recommended.
