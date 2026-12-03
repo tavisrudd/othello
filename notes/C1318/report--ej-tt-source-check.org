@@ -1,0 +1,184 @@
+#+title: Source check for the ej + tt pass on Paper A (v1.1 exposition fixes)
+#+date: 2026-12-03
+
+* Summary
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e3294f554f9
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+Checks the facts that =report--ej-tt-paper-a.org= (items A1, A2, B4, B8, C2 and Mystery-ledger row
+M3) recalled from memory, before the v1.1 edits to =papers/elliptic-integral-hodge/=. This is not a
+novelty audit: no deliverable here depends on the absence of prior work. The read-depth field is
+recorded for every source anyway, per =notes/literature-audit-conventions.md=.
+
+Sources named: 9. Read at full text, or at the full text of the passages relied on: 5 (Dolgachev–Ortland,
+Howard–Millson–Snowden–Vakil, Eisenbud–Popescu, Cheltsov–Kuznetsov–Shramov, Butkovič draft). Of these,
+Butkovič is a pre-publication draft, not the published book. Metadata only: 2 (Karp, the published
+Butkovič book). Not accessed: 2 (Cuninghame-Green; Coble's own papers).
+
+Verdicts:
+| Fact                                                                                    | Verdict                                       | Where                                           |
+|-----------------------------------------------------------------------------------------+-----------------------------------------------+-------------------------------------------------|
+| (a) six points of P^2: quotient is a double cover of P^4 branched along a quartic        | VERIFIED                                      | DO Ch. I Ex. 3, pp. 17–19                       |
+| (a) association is the covering involution; fixed locus = six points on a conic          | VERIFIED                                      | DO Ch. III Ex. 4, p. 37; HMSV §2.3               |
+| (a) the branch quartic is the Igusa quartic                                             | VERIFIED as naming                            | DO Remark 3, pp. 19–20; HMSV §2.3; CKS §1        |
+| (a) attribution to Coble                                                                | secondary only                                | CKS §2, p. 7                                    |
+| (a) the line map of the paper is this map (α = ℓ∘t, ℓ a rational isomorphism)            | auditor's own; proved in the manuscript        | =rem:six-points=; exact check below             |
+| (b) generic self-associated 8 points in P^3 are Cayley octads                           | VERIFIED                                      | DO Ch. VI, pp. 106–107; EP Prop. 9.6            |
+| (c) Gale transform = association; definition                                            | VERIFIED                                      | EP Introduction pp. 1–2; DO Ch. III §1, p. 33   |
+| (d) Karp's minimum-cycle-mean theorem                                                   | UNVERIFIED at the source (secondary only)     | Butkovič draft, Thm 1.6.9                       |
+| (d) max-plus eigenvalue = maximum cycle mean; existence of subeigenvectors               | VERIFIED in the draft only                    | Butkovič draft, Thm 1.6.18, Lemma 1.6.28, Thm 1.6.29 |
+| (d) Cuninghame-Green, Minimax Algebra                                                   | UNVERIFIED (not accessed)                     | —                                               |
+
+Consequence for the manuscript: A1, A2 and B8 entered v1.1 (Dolgachev–Ortland and the Butkovič book
+are cited; Karp and Cuninghame-Green are not). The claim "the m=3 map is at least 2:1" of B4 is now
+VERIFIED as "exactly 2:1 onto P^4" (DO). The C2 statement about Cayley octads is VERIFIED in its
+generic (birational) form.
+
+* Sources and read depth
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e31437cc3f8
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+** Dolgachev–Ortland, "Point sets in projective spaces and theta functions", Astérisque 165 (1988)
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e3038929a23
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Access: Numdam full PDF, =https://www.numdam.org/item/AST_1988__165__1_0.pdf=, 215 PDF pages.
+  Cache key =numdam:AST_1988__165__1_0=, SHA-256
+  =626be0941d2b1fb0fa983bffd29d67228fe44d5b367073bed6f59ff7ac25fee0=. Bibliographic fields from the
+  Numdam BibTeX export (series Astérisque, number 165, 1988, Société mathématique de France; MR 1007155,
+  Zbl 0685.14029). The text layer is an OCR scan; formulas relied on were checked numerically (below).
+- Read depth: partial (full text of the passages listed). Page numbers are the printed ones.
+- Ch. I, Example 3 (n=2, m=6), pp. 17–19. Degree-one standard monomials
+  t0=(123)(456), t1=(124)(356), t2=(125)(346), t3=(134)(256), t4=(135)(246); degree-two
+  y1=(123)(145)(246)(356), y2=(124)(135)(236)(456). "t5 = y1−y2 … t5^2 = (y1+y2)^2−4y1y2 = F4(t0,…,t4)",
+  with F4 = (−t2t3+t1t4+t0t1+t0t4−t0t2−t0t3−t0^2)^2 − 4t0t1t4(−t0+t1−t2−t3+t4), and
+  "R ≅ k[T0,…,T5]/(T5^2−F4(T0,…,T4))". "The inclusion k[t0,…,t4] ⊂ R realizes P^6_2 as a separable
+  double cover of P^4 branched along a hypersurface V4 of degree 4 [char ≠ 2]." "Thus y1−y2 vanishes on
+  the sets of six points that lie on a curve of degree 2."
+- Ch. I, Remark 3, pp. 19–20: after a change of variables, V4 is Igusa's quartic, "isomorphic to the
+  Baily–Satake compactification of the moduli space of abelian surfaces with level 2 structure"
+  (citing Igusa); V3 (Segre cubic) and V4 are dual hypersurfaces.
+- Ch. III §1, pp. 32–33: definition of association: y is associated to x if X·Λ·Y^T = 0 for an
+  invertible diagonal Λ; equivalently 0 → K^(m−n−1) → K^m → K^(n+1) → 0 is exact.
+- Ch. III, Example 4 (n=2, m=6), p. 37: under association t_i ↦ t_i and y1 ↦ y2. "Thus the association
+  involution is the cover involution of the projection P^6_2 → P^4. In particular, its locus of fixed
+  points is the divisor parametrizing point sets lying on a curve of degree 2."
+- Ch. III, Lemma 1, p. 37 (with proof, p. 38): for associated x, y with XY^T=0, the complementary maximal
+  minors are proportional, with an explicit sign rule. Not cited in the manuscript; the manuscript gives
+  its own proof (Laplace plus Cauchy–Binet).
+- Ch. VI (Cremona action), pp. 106–107: "A point set x ∈ P^8_3 is called a Cayley octad if it is the
+  base-set of … a net of quadrics in P^3 … The projection … defines a birational map … onto the variety
+  of the orbits of self-associated point sets."
+
+** Howard–Millson–Snowden–Vakil, "A description of the outer automorphism of S6, and the invariants of six points in projective space" (arXiv:0710.5916)
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e2f2e13e2e0
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Access: arXiv PDF, cache key =arXiv:0710.5916= (already cached; refetched bytes identical), SHA-256
+  =d2da258cd8513a9b782a8270baa82acc51bc8d552e18db104967c2a08bffebfc=. arXiv version; the published
+  JCTA version was not read. Read depth: partial (§2.2–§2.3).
+- §2.3: "This quotient is a double cover of P^4 branched over the Igusa quartic I4. The Gale transform
+  sends six points in P2 to six points in P2, and exchanges the sheets. The branch locus … corresponds
+  to when the six points lie on a conic", with a pointer to [DO, p. 17, Example 3]. §2.2: "Via the Gale
+  transform (also known as the 'association map')".
+- Not cited in the manuscript (DO, read directly, carries the citation).
+
+** Cheltsov–Kuznetsov–Shramov, "Coble fourfold, S6-invariant quartic threefolds, and Wiman–Edge sextics" (arXiv:1712.08906)
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e2e443131a4
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Access: cache key =arXiv:1712.08906= (cached before this task). Read depth: partial (introduction,
+  p. 2; §2 opening, p. 7).
+- "The double cover of P4 branched over the Igusa quartic is called the Coble fourfold." §2: "studied by
+  Coble in [Cob15, Cob16, Cob17]. He showed that Y is a compactification of the moduli space of ordered
+  sets of 6 points in the projective plane … Dolgachev and Ortland proved in [DO88] that Y can be obtained
+  as the GIT-quotient (P2)^6//SL3." This is the only support for the attribution to Coble: secondary only.
+  Coble's papers were not accessed.
+
+** Eisenbud–Popescu, "The projective geometry of the Gale transform" (arXiv:math/9807127)
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e2db6dc4a36
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Access: cache key =arXiv:math/9807127=, SHA-256
+  =136727dd6bf2cc4d2d08042a994b9f0a4c87c095297b205a0c5ccb473c7e6934=. arXiv version; the journal version
+  was not read. Read depth: partial (Introduction, pp. 1–2; Proposition 9.6).
+- Introduction: for γ = r+s+2 points of P^r with coordinate matrix (I_(r+1); A), "the Gale transform of Γ
+  is the set of points Γ′ whose homogeneous coordinates in P^s are the rows of (A^T; I_(s+1))"; example
+  b): "a complete intersection of a conic and a cubic is its own Gale transform (a 'self-associated
+  set')". History section names Coble and Dolgachev–Ortland.
+- Proposition 9.6: "A finite Gorenstein scheme Γ ⊂ P3 [is] self-associated if and only if either a) Γ
+  is a complete intersection of type (2,2,2) … or b) Γ is cut out by the Pfaffians of a 5×5 skew
+  symmetric matrix" of stated degrees. So "self-associated octet = Cayley octad" is exact only in
+  case a); the generic statement is DO's birational one.
+- Not cited in the manuscript.
+
+** Karp, "A characterization of the minimum cycle mean in a digraph"
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e2cc0d917ea
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Access: ScienceDirect page and Elsevier API both refused (HTTP 403 / invalid-view error). Metadata
+  only, from Crossref for DOI =10.1016/0012-365X(78)90011-0=: Discrete Mathematics 23(3), 309–311, 1978.
+- Read depth: abstract/metadata only. Statement seen only as Theorem 1.6.9 of the Butkovič draft
+  (secondary only). UNVERIFIED; not cited. The manuscript's lemma does not use Karp's formula, only the
+  definition of the least cycle mean.
+
+** Butkovič, "Max-linear Systems: Theory and Algorithms" (Springer Monographs in Mathematics, 2010)
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e2bcb2d2bf9
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Published book: metadata only, from Crossref for DOI =10.1007/978-1-84996-299-5= (author Peter
+  Butkovič, Springer London, 2010, series Springer Monographs in Mathematics). Not read.
+- Author's pre-publication draft: full PDF from the author's page
+  =https://web.mat.bham.ac.uk/P.Butkovic/My%20papers/The%20book%2034.pdf= (PDF creation date
+  2010-01-19, 301 pages). Cache key =bham:butkovic-max-linear-systems-draft-2010=, SHA-256
+  =eb0097f9e09ade56f9d9fea122c5917cb18c03f95b7acf5a06930443546bd8ea=. Read depth: partial (§1.6.1,
+  §1.6.2: Theorem 1.6.9 (Karp), Theorem 1.6.18, Lemma 1.6.28, Theorem 1.6.29).
+- Theorem 1.6.18(a): A⊗x ≤ λ⊗x has a finite solution iff λ ≥ λ(A) (the maximum cycle mean). Theorem
+  1.6.29: λ(A) = inf{λ : A⊗x ≤ λ⊗x, x finite}, attained. These are the facts the manuscript's pointer
+  uses. Version caveat: numbering in the published book was not checked, so the manuscript cites the
+  book without theorem numbers.
+
+** Cuninghame-Green, "Minimax Algebra" (1979)
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e2ad7d0c763
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Not accessed (Springer lecture-notes volume, no open copy found in one search). UNVERIFIED; not cited.
+
+* Computational check of the transcriptions (exploratory, scratchpad)
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e296fa12a44
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+=assoc_check.py= and =sign_check.py= in the session scratchpad (exact rationals, SymPy via nix), not a
+paper-facing bundle: the manuscript statements they test are proved in the text.
+- DO's relation t5^2 = F4(t0,…,t4) and y1·y2 = t0t1t4(−t0+t1−t2−t3+t4): 20 random integer 6×3
+  matrices, all hold. So the OCR reading of F4 is correct.
+- Association v ↦ v′ (columns of v′ spanning the orthogonal complement): t(v′) = r·t(v) and
+  y1(v′) = r^2·y2(v), y2(v′) = r^2·y1(v) (3 trials), confirming DO Example 4 in the paper's coordinates.
+- α(v) = ℓ(t(v)) with ℓ of rank 5 (12 random samples, exact solve and fit).
+- Gale identity α(v′) = (−1)^m c^2 α(v) for m = 2, 3, 4 (3 trials each), and the complementary-minor
+  rule Δ_(I^c)(v′) = c·ε(I,I^c)·Δ_I(v) with c constant, m = 2, 3, 4.
+- F4(−2,−2,−2,1,1) = −16.
+- =ex:trivalent= coordinates: =triv.gp= and =triv2.gp= (PARI/GP 2.17.3) give the sixteen word
+  coordinates of F, G and α(v) printed in v1.1, α(v) = −F+2G, covol N(v) = 4. The committed
+  cross-check =verification/octet/quartet-transfer.gp= replays byte for byte (index 4 image, graph
+  coefficients (−16, 32) ∝ (−1, 2), quotient order 2).
+
+* Coverage statement
+:PROPERTIES:
+:ID: org:01a23c55-cd53-7208-b8cb-7e28b6f4a57b
+:ADDED: [2026-12-03 Thu 07:36]
+:END:
+- Unreachable and carried as gaps: Karp (ScienceDirect 403), Cuninghame-Green (no open copy), the
+  published Butkovič text, Coble's papers. MathSciNet: NOT COVERED (not needed; no absence claim).
+- Searched and found: DO full text on Numdam (this closes the "recalled, not consulted" note on B4 and
+  Mystery-ledger row M3 of the ej/tt report).
