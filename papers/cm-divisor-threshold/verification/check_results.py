@@ -44,6 +44,16 @@ def check_fields():
     extra = {row["label"]: row for row in read("trace-ideal-four-factor.json")["fields"]}
     labels = {row["label"] for row in fields}
     require(len(labels) == len(fields) == 14 and labels == set(extra), "fourteen-field domain")
+    # The field table documents the inputs independently of the result files.
+    field_table = {}
+    for line in Path("README.md").read_text().splitlines():
+        if line.startswith("| ") and " | `" in line:
+            label, polynomial, discriminant, _ = (part.strip() for part in line.strip("|").split("|"))
+            field_table[label] = (polynomial.strip("`"), int(discriminant))
+    require(labels == set(field_table), "published field labels")
+    for row in fields + list(extra.values()):
+        require((row["sextic"], row["real_disc"]) == field_table[row["label"]],
+                f"{row['label']}: published defining polynomial or real discriminant")
     exact_profiles = set(partitions(4)) | {s for s in partitions(6) if len(s) <= 4}
     deficient = set()
     for field in fields:

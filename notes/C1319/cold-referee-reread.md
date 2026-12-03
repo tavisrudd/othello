@@ -1,0 +1,21 @@
+I recommend **publication after minor revision**. The paper makes a worthwhile contribution to integral Hodge theory: it identifies the divisor-product index of the point class with polarized-norm content, proves a clean ramification threshold, and obtains concrete results for low-dimensional CM varieties and the seventh-cyclotomic Jacobian. I found no mathematical gap that blocks release. My independent replay of the longer computations was partial, as detailed below.
+
+The strongest conceptual contribution is Theorem 1.1 together with Proposition 1.2, especially the removal of a principal-polarization assumption. The Jacobian-square application is a substantial geometric consequence. The fourteen-field computation provides useful finite evidence; its scope should remain clearly distinguished from Conjecture 3.3 and from a general theorem about all sextic CM fields.
+
+The theoretical arguments are convincing. The local trace-dual construction, multiplication of content ideals, and ramification calculation support the point-class theorem. The codimension-two calculation correctly uses the saturated integral lattice rather than assuming an integral splitting into embedding coordinates. Lemma 2.2 supplies the essential control at primes unramified in the real field, including primes where the relative quadratic extension ramifies.
+
+My principal comments concern computational scope and the presentation of the independent Jacobian certificate:
+
+1. **Proposition 3.1 has a sufficiently specified, reproducible domain and algorithm.** The supplement supplies defining polynomials, maximal-order calculations, conjugation selection, saturated divisor kernels, product enumeration, target-rank checks, and Smith factors. The local rank-one argument explains why the regular-module computation applies across ideal classes. Using ambient Smith factors is justified by saturation and the verified rational rank. The domain comprises five codimension-two and nine codimension-three profiles for all fourteen fields; the two remaining codimension-three profiles are tested only for the three stated fields. The manuscript respects this limitation.
+
+2. **The supplied evidence is substantial, but table validation must be distinguished from regeneration.** Checksums and the checker’s 196 field/profile assertions passed. Independent PARI checks confirmed the field identifications and ramification data. The complete main-table and closeout computations reproduced their supplied outputs; both additional four-factor profiles were also regenerated for \(\mathbf Q(\zeta_7)\). The surface and fourfold controls passed. I did not complete regeneration of the remaining four-factor cases or the full modular table: one larger attempt was terminated by SIGKILL, and the modular replay was stopped. These are limitations of this review, not discrepancies in the results. The disclosed floating-point permanent controls do not underpin Proposition 3.1.
+
+3. **The seventh-cyclotomic shortcut independently suffices for the Jacobian.** Its separate checker reproduces ranks \(90\) and \(1860\), from \(108\) and \(3240\) columns. At seven these equal the full invariant tensor ranks; antisymmetrization is integral because the relevant factorials through \(6!\) are units. This covers all required exterior/Künneth profiles, while Lemma 2.2 handles every other prime. The argument therefore does not depend on the fourteen-field Smith tables. The Fourier-duality conclusion follows using the cited theorem and the algebraic minimal curve class on the product.
+
+For clarity on page 7, explicitly justify lifting the displayed residue tensors: if \(S\) is the local order, then
+\[
+(S\otimes_{\mathbf Z_7}S)/(u_1+u_2)\cong S
+\]
+is free, so the kernel commutes with reduction. The displayed \(T_j\) are residue tensors admitting integral invariant lifts; they need not themselves be characteristic-zero kernel elements as written.
+
+Minor revisions should bind field labels to their defining polynomials in the fast checker, clarify “point class” on \(A^2\) as pullbacks from its factors, and correct the malformed Bornträger reference. The exposition is otherwise compact and effective. These are modest improvements to a submission whose mathematical conclusions and computational boundaries are adequately supported by the supplied materials.

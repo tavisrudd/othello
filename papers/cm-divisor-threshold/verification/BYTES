@@ -1,4 +1,4 @@
- 3964 check_results.py
+ 4634 check_results.py
  7533 closeout.gp
  8483 closeout.json
   482 conjugation-smoke.gp
@@ -12,6 +12,6 @@
   214 seventh_cyclotomic.jsonl
  2029 seventh_cyclotomic.py
  6354 trace-ideal-four-factor.json
-10414 trace-ideal.gp
+10892 trace-ideal.gp
 18262 trace-ideal.json
-72762 total
+73910 total

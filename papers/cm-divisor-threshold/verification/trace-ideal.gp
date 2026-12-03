@@ -110,6 +110,15 @@ graphForms(W) = {
     listput(answer,Vec(form))));
   Vec(answer)
 };
+\\ Hermite reduction preserves the integral row lattice. Each batch replaces
+\\ the accumulated generators by a basis before the next rows are included.
+\\ Transposition and these basis changes preserve all nonzero Smith factors.
+rowLatticeSmith(M) = {
+  my(n=matsize(M)[1], cols=matsize(M)[2], H=matrix(cols,0));
+  forstep(i=1,n,128,
+    H=mathnf(matconcat([H, vecextract(M,[i..min(i+127,n)], [1..cols])~])));
+  select(v->v!=0,matsnf(H))
+};
 profileSmith(lattices,profile,extra=[]) = {
   my(n=#profile, k=vecsum(profile)/2, L=divisorList(lattices,n));
   columns=List();
@@ -118,7 +127,7 @@ profileSmith(lattices,profile,extra=[]) = {
   foreach(columns,form, foreach(form,term, if(!mapisdefined(rows,term[1]), count++; mapput(rows,term[1],count))));
   my(M=matrix(count,#columns));
   for(c=1,#columns, foreach(columns[c],term, M[mapget(rows,term[1]),c]=term[2]));
-  my(smith=select(v->v!=0,matsnf(M)), expected=hodgeRank(profile), enlarged=[]);
+  my(smith=if(n==4 && k==3,rowLatticeSmith(M),select(v->v!=0,matsnf(M))), expected=hodgeRank(profile), enlarged=[]);
   require(#smith==expected, "divisor products must attain the rational Hodge rank");
   if(#extra,
     my(E=matrix(count,#extra,r,c,0));

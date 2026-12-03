@@ -61,7 +61,7 @@ hold.
   The \(3\)-primary part occurs exactly when \(3\) is totally ramified
   in \(F\). It is \(\Z/3\Z\) in profile \((6)\), \((\Z/3\Z)^2\)
   in profile \((3,3)\), and zero in the other seven profiles. On
-  \(A\) and \(A^2\), the point class and graphs of endomorphisms
+  \(A\) the point class suffices. On \(A^2\) its two pullbacks and the graphs of endomorphisms
   generate the \(3\)-primary quotient after localization at \(3\).
 \item The two profiles \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\)
   have zero quotient for \(K=\Q(\zeta_7)\), \(\Q(\zeta_9)\),
@@ -153,9 +153,11 @@ Lemma~\ref{lem:unramified-real} handles every prime except seven.
 At seven put \(u=\zeta_7-\zeta_7^{-1}\). From the cyclotomic equation,
 \(u^6+7u^4+14u^2+7=0\). This is Eisenstein, and conjugation sends
 \(u\) to \(-u\). The power basis therefore reduces to
-\(1,u,\ldots,u^5\) in \(\F_7[u]/u^6\). As in the quartic case the
-kernel of \(u_1+u_2\) has dimension six on both fibres. Its lifted
-residue basis consists of the six tensors
+\(1,u,\ldots,u^5\) in \(\F_7[u]/u^6\). Write \(S=\Z_7[u]\). The cokernel of multiplication by \(u_1+u_2\)
+on \(S\otimes_{\Z_7} S\) is \(S\), by substitution \(u_2=-u_1\) in
+the even defining polynomial. This cokernel is free over \(\Z_7\),
+so the kernel commutes with reduction. Its six residue basis tensors
+therefore admit integral invariant lifts:
 \[
  T_j=\sum_{a+b=5+j,\ 0\leq a,b\leq5}(-1)^a u^a\otimes u^b,
  \qquad 0\le j\le5.

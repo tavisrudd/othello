@@ -30,6 +30,6 @@ if [[ $mode == --full ]]; then
   run 4G closeout.gp closeout.json CM_DIVISOR_LIBRARY=1
   run 3G modular-ranks.gp modular-ranks.json CM_DIVISOR_LIBRARY=1
   run 4G trace-ideal.gp trace-ideal.json
-  run 8G trace-ideal.gp trace-ideal-four-factor.json CM_DIVISOR_FOUR_FACTOR=1
+  run 3G trace-ideal.gp trace-ideal-four-factor.json CM_DIVISOR_FOUR_FACTOR=1
 fi
 echo "Verification passed ($mode)."
