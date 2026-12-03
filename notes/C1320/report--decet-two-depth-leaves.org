@@ -1,0 +1,105 @@
+#+title: Four distinct optimal free leaves at two independent depths
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23dfc-784d-77ed-b99c-cac82e2fc8c6
+:ADDED: [2026-12-03 Thu 15:18]
+:END:
+
+Take the ten marked dyadic lattices
+\[
+ L_i=\langle(1,i),(0,2^{d_i})\rangle,\qquad
+ (d_0,\ldots,d_9)=(2,2,2,2,u,u,u,v,v,v).
+\]
+For every pair of nonnegative integers u,v,
+products of primitive association classes on complementary proper
+supports generate the full ten-slot integral invariant lattice. The
+calculation needs only one Veronese association line on each nonempty
+proper even support.
+
+For u,v ≥ 3, the first four slots are the unique minimizing free set
+in the [[file:report--six-pin-diagonal.org][six-pin criterion]]. Their vertices are four distinct leaves at
+depth two. The test covers both independent depths throughout this
+unbounded range, extending the [[file:report--decet-four-leaves.org][one-parameter family]].
+
+For the global integer lattices with the same bases, the tenfold
+satisfies the integral Hodge conjecture in every degree. The local
+lattices coincide at every odd prime since their indices are powers of
+two. The dyadic result handles the ten-singleton block, and the
+[[file:report--codimension-four-consolidated.org][codimension-four theorem and duality]] handle the other blocks and
+degrees.
+
+* Bounded rank calculation
+:PROPERTIES:
+:ID: org:01a23dfc-784d-77ed-b99c-cac70d12ba7b
+:ADDED: [2026-12-03 Thu 15:18]
+:END:
+
+For each of the 511 nonempty even supports, take the Veronese determinant
+from the [[file:report--decet-progression.org][progression calculation]]. The two possible orders of the
+moving depths are handled separately. Let s be the smaller depth and g
+the difference between the larger and smaller depths. On a nonzero word
+the determinant valuation is h + Bs + Tg. Here B counts the transverse
+moving slots, T counts those among them in the deeper group, and h is the
+Vandermonde valuation plus twice the number of transverse fixed slots.
+In particular h ≥ 0.
+
+On a support of size 2r, the nonzero words have r−1 or r transverse
+slots. Taking the first r−1 in fixed, shallow, deep order minimizes
+both B and T at once. The checker confirms that the two minima are
+attained jointly for each support. Let H be the largest, over all
+supports, of the smallest h on such joint minimizers. The calculation
+gives H = 18 in both orders.
+
+At s ≥ H+1, a word with B above its minimum is strictly more
+expensive than a joint minimizer of intercept at most H. Increasing
+s then adds a common amount to the costs of the remaining words.
+The same argument for T applies at g ≥ H+1. Thus replacing s and g
+individually by min(s,H+1) and min(g,H+1) preserves the exact set of
+least-valuation words in every support. Their residues after primitive
+normalization are all one at two. The 20 by 20 grid for each order therefore
+covers every residue pattern at arbitrary depth.
+
+The checker enumerates all 6,556 partitions into nonempty even supports,
+processing the proper partitions first. In each order the grid gives
+17 distinct signatures of support residues. In every signature it finds
+42 independent proper-product residues by binary elimination and
+rechecks the selected columns with PARI's modular matrix rank, constructing
+the entries independently from the support residues. The checker also
+compares every Vandermonde coefficient with its direct integer
+determinant. The invariant lattice is saturated in the ambient coefficient
+lattice and has rank 42. Hence these residues span its reduction, and the
+integral proper products generate it over the dyadic integers.
+
+For optimality the checker evaluates the cost of all 210 four-sets at
+u = v = 3. The minimum is 18 and only {0,1,2,3} attains it.
+At all larger u,v the pair contacts stay fixed, since every difference
+of the slopes 0 through 9 has dyadic valuation at most three and the
+first four depths stay at two. Raising either moving depth adds its
+increase times the number of slots from that group in a given free set.
+The first four slots therefore remain the unique minimizer.
+
+* Replay and scope
+:PROPERTIES:
+:ID: org:01a23dfc-784d-77ed-b99c-cac6bf40751e
+:ADDED: [2026-12-03 Thu 15:18]
+:END:
+
+Run from the Othello repository root with PARI/GP 2.17.3.
+
+#+begin_src sh
+sha256sum -c notes/C1320/decet-two-depth-leaves.sha256
+nix shell nixpkgs#pari -c gp -fq -s 256000000 notes/C1320/decet-two-depth-leaves.gp > /tmp/decet-two-depth-leaves-check.json
+cmp /tmp/decet-two-depth-leaves-check.json notes/C1320/decet-two-depth-leaves.json
+#+end_src
+
+The [[file:decet-two-depth-leaves.sha256][checksum manifest]] pins the [[file:decet-two-depth-leaves.gp][checker]], its
+[[file:decet-progression.gp][determinant routines]], and the [[file:decet-two-depth-leaves.json][result]],
+which contain 3,747, 2,399 and 280 bytes respectively. The trusted
+boundary is PARI exact integer arithmetic and modular rank, together
+with the geometric realization of primitive association lines from the
+progression calculation. The certificate concerns the specified ten
+slopes and two groups of moving depths.
+
+A separate coordinator replay matched the committed JSON byte for byte.

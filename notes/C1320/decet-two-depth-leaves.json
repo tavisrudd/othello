@@ -1,0 +1,1 @@
+{"partitions":6556,"blocks":511,"unique_optimal_four_set_at_3_3":15,"optimal_cost":18,"order_fields":["intercept_bound","distinct_signatures","tile_dimensions","min_proper_rank","max_proper_rank"],"shallow_4_6":[18, 17, [20, 20], 42, 42],"shallow_7_9":[18, 17, [20, 20], 42, 42]}
