@@ -46,6 +46,7 @@
     "RelativeConicArcs.AMELU.SubsystemConjugation",
     "RelativeConicArcs.AMELU.SubsystemWeylBasis",
     "RelativeConicArcs.AMELU.SyndromeGeometry",
+    "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.UnitaryConjugation",
     "RelativeConicArcs.AMELU.WeylBasis",
@@ -1363,6 +1364,9 @@
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial.eq_1": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial_factor": "RelativeConicArcs.AMELU.TransportDivisor",
+    "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.prod_character_eq_character_dot_of_eq_zero_off": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature_surjective": "RelativeConicArcs.AMELU.ProjectiveClifford",
@@ -1508,6 +1512,11 @@
     "RelativeConicArcs.AMELU.supportedLabel_apply_not_mem": "RelativeConicArcs.AMELU.SyndromeGeometry",
     "RelativeConicArcs.AMELU.supportedLabel_injective": "RelativeConicArcs.AMELU.SyndromeGeometry",
     "RelativeConicArcs.AMELU.supportedLabel_restrict": "RelativeConicArcs.AMELU.SyndromeGeometry",
+    "RelativeConicArcs.AMELU.systematicCrossRatios": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.systematicCrossRatios_map": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.systematicCrossRatios_map_eq_iff": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.tensorWeylAction": "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState": "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState_eq_translated": "RelativeConicArcs.AMELU.SyndromeGeometry",
@@ -3079,6 +3088,9 @@
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial.eq_1",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial_factor",
+    "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity",
+    "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity",
+    "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose",
     "RelativeConicArcs.AMELU.prod_character_eq_character_dot_of_eq_zero_off",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature_surjective",
@@ -3224,6 +3236,11 @@
     "RelativeConicArcs.AMELU.supportedLabel_apply_not_mem",
     "RelativeConicArcs.AMELU.supportedLabel_injective",
     "RelativeConicArcs.AMELU.supportedLabel_restrict",
+    "RelativeConicArcs.AMELU.systematicCrossRatios",
+    "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1",
+    "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff",
+    "RelativeConicArcs.AMELU.systematicCrossRatios_map",
+    "RelativeConicArcs.AMELU.systematicCrossRatios_map_eq_iff",
     "RelativeConicArcs.AMELU.tensorWeylAction",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState_eq_translated",
@@ -12906,6 +12923,12 @@
       "RelativeConicArcs.AMELU.transportA",
       "RelativeConicArcs.AMELU.transportB"
     ],
+    "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity": [
+      "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity"
+    ],
+    "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose": [
+      "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity"
+    ],
     "RelativeConicArcs.AMELU.prod_character_eq_character_dot_of_eq_zero_off": [
       "RelativeConicArcs.AMELU.BasisLabel",
       "RelativeConicArcs.AMELU.Party",
@@ -14101,6 +14124,20 @@
       "RelativeConicArcs.AMELU.BasisLabel",
       "RelativeConicArcs.AMELU.Party",
       "RelativeConicArcs.AMELU.supportedLabel"
+    ],
+    "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1": [
+      "RelativeConicArcs.AMELU.systematicCrossRatios"
+    ],
+    "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff": [
+      "RelativeConicArcs.AMELU.systematicCrossRatios"
+    ],
+    "RelativeConicArcs.AMELU.systematicCrossRatios_map": [
+      "RelativeConicArcs.AMELU.systematicCrossRatios"
+    ],
+    "RelativeConicArcs.AMELU.systematicCrossRatios_map_eq_iff": [
+      "RelativeConicArcs.AMELU.systematicCrossRatios",
+      "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff",
+      "RelativeConicArcs.AMELU.systematicCrossRatios_map"
     ],
     "RelativeConicArcs.AMELU.tensorWeylAction": [
       "RelativeConicArcs.AMELU.BasisLabel",
