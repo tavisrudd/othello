@@ -1,0 +1,53 @@
+#+title: Independent codimension-two parity obstructions on simple abelian varieties
+#+date: 2026-12-03
+
+* Exact defect in a real-quadratic family
+:PROPERTIES:
+:ID: org:01a23c6e-8e6e-766f-802b-602a809df3f0
+:ADDED: [2026-12-03 Thu 08:03]
+:END:
+
+Let \(B\) be a very general principally polarized complex abelian fourfold with polarization \(\theta_B\). Give \(B^2\) the product polarization and let \(\phi=(1+\sqrt5)/2\) act by the symmetric matrix
+\[
+ M=\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+In the connected fine-level PEL component containing this point, the very general member \(X\) is a simple abelian eightfold with real multiplication by \(\mathbf Z[\phi]\). Its exact degree-four defect is
+\[
+ Z^4(X):=\operatorname{Hdg}^{4}(X,\mathbf Z)/\operatorname{cl}\operatorname{CH}^2(X)
+       \simeq(\mathbf Z/2)^2.
+\]
+Here PEL means that the polarization, integral action and level are part of the moduli problem. The proof uses one external obstruction: if \(m\theta_B^2/2\) is algebraic, \(m\) is even. This is [[https://arxiv.org/abs/2507.15704][Engel, de Gaay Fortman and Schreieder, Theorem 1.1]]. Their theorem concerns very general ppav's. The calculation below transports that obstruction to a specific special subvariety and computes its two independent parities. Priority of this application has not been audited.
+
+The rational symplectic space has dimension eight over the real quadratic field. The full polarized period domain for the indicated action is the product of two genus-four Siegel upper half-spaces. Its complex dimension is twenty. At a very general point the derived Hodge group is \(\operatorname{Res}_{F/\mathbf Q}\operatorname{Sp}_8\): invariant Hodge tensors there are exactly the tensors fixed throughout the domain, by excluding countably many proper tensor loci. The Hodge circles generate the two symplectic groups independently. Indeed varying the compatible complex structure in one summand while fixing the other gives, by products with inverse circles, a noncentral connected normal subgroup in that symplectic factor. The centralizer on rational first homology is \(F\), whence simplicity. In degree four, over a splitting field, the only invariants are the divided squares of the two symplectic forms and their product. This follows also from the one-dimensional invariant spaces in exterior degrees zero, two and four of each standard representation and zero in odd degrees.
+
+Write \(U=\theta\) and \(V=D_M\) for the integral divisor class given by the symmetric endomorphism under the principal polarization. Both are flat integral classes and have divisor representatives on each fibre. A relative choice of representing line bundle is unnecessary. Set \(\alpha=U^2/2,\ \beta=V^2/2\); divided squares of integral alternating forms have integral exterior coefficients. At \(B^2\), for each symplectic basis pair of \(B\), the coefficient matrices of \(U,V\) on its two copies are \(I,M\). Use two distinct basis pairs, and for each select one entry in each copy-index matrix. For the choices \((11,11),(11,12),(12,12)\), the coefficient rows on \((\alpha,UV,\beta)\) form the identity up to the orientations of the three test words. For example on the second word only \(I_{11}M_{12}\) survives. This unit minor makes the rank-three span primitive in the constant marked cohomology lattice. The generic rational rank then gives the entire integral Hodge lattice.
+
+If \(a\alpha+bUV+c\beta\) is algebraic at a very general point, its specialization at this \(B^2\) is algebraic. For each fixed triple, signed cycles are parametrized using pairs of relative Chow spaces of effective cycles, proper for fixed degrees in a projective family. Their countably many irreducible components have closed images. On each connected component equality of the cycle class with the given flat section is locally constant. Avoiding all proper images ensures that a component realizing the class dominates the base and has a point over \(B^2\). One may equivalently specialize a flat family of cycles along a curve after base change. Fine level, or a further cover carrying a relative projective embedding, suffices.
+
+Pull back by the two factor inclusions, using the compatibility of algebraic cycle classes with pullback between smooth varieties. Both restrictions of \(U\) equal \(\theta_B\), while those of \(V\) are \(0,\theta_B\). Thus \(a\) and \(a+2b+c\) must be even. Every such combination is represented by integral divisor products \(U^2,UV,V^2\), giving the asserted equality. No assumption on the effectiveness of a cycle enters either implication.
+
+* Unbounded binary rank
+:PROPERTIES:
+:ID: org:01a23c6e-8e6e-766f-802b-602935fd79af
+:ADDED: [2026-12-03 Thu 08:03]
+:END:
+
+For every \(d\ge1\) there is a \(10d\)-dimensional real-multiplication PEL component whose very general member is simple of dimension \(4d\) and satisfies
+\[
+ Z^4(X)[2^\infty]\simeq(\mathbf Z/2)^d .
+\]
+Choose multiplication by a degree-\(d\) element of \(\mathbf F_{2^d}\) in an orthonormal basis for \(\operatorname{Tr}(xy)\). This nondegenerate symmetric pairing is nonalternating since \(\operatorname{Tr}(x^2)=\operatorname{Tr}(x)^2\) and trace is onto. Such a basis exists: split unit lines until the complement is alternating, and absorb each alternating plane using \(\langle1\rangle\perp H\simeq I_3\). Lift the resulting symmetric matrix to a symmetric integral \(A\). Its characteristic polynomial is irreducible modulo two and separable there. Thus \(F=\mathbf Q[A]\) is totally real of degree \(d\), and the order \(\mathbf Z[A]\) is maximal and unramified at two. Act on \(B^d\) by this order. The same independent period-domain argument gives the \(d\) genus-four factors and the field centralizer on a very general fibre.
+
+For a symmetric \(T\) in the residue field algebra, \(\operatorname{diag}(T^2)=T\mathbf1\) over \(\mathbf F_2\). Multiplication of the nonzero all-ones vector by field elements gives a vector-space isomorphism. Frobenius is bijective, so \(T\mapsto\operatorname{diag}(T)\) is also an isomorphism. Lift a diagonal basis to \(d\) polynomials in \(A\). On the \(i\)-th copy of \(B\), the divided square of the corresponding divisor restricts to \(T_{ii}^2\theta_B^2/2\). Specialization and the \(d\) restrictions therefore detect \(d\) independent elements of order two.
+
+For the opposite bound extend \(\mathbf Z_2\) faithfully flatly to a finite unramified splitting DVR \(W\). The integral self-adjoint idempotents split first cohomology into \(d\) orthogonal perfect rank-eight symplectic lattices. In each summand the symplectic form \(\eta_i\) and its divided square \(\eta_i^2/2\) are primitive by a symplectic basis. Different multidegrees are independent. Intersecting the rational degree-four invariant subspace with the integral lattice thus gives basis \(\eta_i^2/2,\eta_i\eta_j\ (i<j)\), with one diagonal term for each \(i\). This saturated intersection commutes with the flat base change. Polynomials in \(A\) give divisors spanning all \(\eta_i\) over \(W\), since the split order equals \(W^d\). Their ordinary products therefore leave a quotient \((W/2)^d\). Together with the restriction lower bound this gives exactly the asserted two-primary group. Outside two we assert the full quotient only in the explicit quadratic example above.
+
+* Consequence and review
+:PROPERTIES:
+:ID: org:01a23c6e-8e6e-766f-802b-60280d48dee4
+:ADDED: [2026-12-03 Thu 08:03]
+:END:
+
+The finite-coefficient exact sequence of [[https://arxiv.org/abs/1005.2778][Colliot-Thélène and Voisin, Theorem 3.7]] identifies the cokernel of \(H^3_{\rm nr}(X,\mathbf Z(2))/2\to H^3_{\rm nr}(X,\mu_2^{\otimes2})\) with \(Z^4(X)[2]\), hence computes it as \((\mathbf Z/2)^d\). An explicit set of unramified symbols lifting this basis would give an arithmetic description of the obstruction. This calculation concerns degree-three unramified cohomology; a nonzero Brauer class alone would not detect these codimension-two cycles.
+
+A fresh gpt-6-astra referee accepted the quadratic calculation with clarifications and separately checked the generalization for every \(d\), including even \(d\). The component, flat-class specialization, faithful-flat upper bound and diagonal/Frobenius step above incorporate its comments. External source depth, version and cached hashes are recorded in the [[file:report--2026-12-03-a-target-alternatives.org][alternatives report]].
