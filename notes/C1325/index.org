@@ -78,3 +78,7 @@ determinants reproduce the quartic and Eisenstein norm content tables.
 The manuscript cites Kahn and Engel–de Gaay Fortman–Schreieder in the
 real-multiplication fourfold question. The version uses the existing
 concept DOI and the v0.3.0 revision name.
+
+The release PDF and supplement are at =302ad953= in the authority and
+=f81177d= in the clean standalone mirror. The full mirror replay passed
+and reproduced all released field tables.

@@ -89,8 +89,10 @@ belongs to the paper proofs.
 :END:
 
 The [[file:cold-referee-report.md][PDF-only journal referee]] recommended
-publication after revision, subject to a checkable supplement. The referee
-independently reproduced the quartic unit Smith factors, the two seventh-
+publication after revision, subject to a checkable supplement. The reviewed
+PDF was the eleven-page draft at =9ca8f996=, with SHA-256
+=afe2c4c5506d7209dce22f2cf96a79d612a3c82668792d072d252f20aa69c8c8=.
+The referee independently reproduced the quartic unit Smith factors, the two seventh-
 cyclotomic singleton ranks, and all fourteen ranks in the cube calculation.
 
 The revised manuscript labels each computational theorem and corollary.
