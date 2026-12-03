@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1318
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1314 scaffold (papers/elliptic-integral-hodge/, commit 4134c013b) is ready. Draft v1 per papers/style-guide.md: main theorem on page 1-2, key idea and strategy before literature, structural proofs where reports already give them, otherwise certificate-backed and labelled computer-assisted (v1 fast-track; structural/Lean in v2), four evidence categories separated, computational checks section, novelty sentences only as quoted from ledger rows backed by notes/C1314/literature-audit-paper-a.md. Inputs: Codex canonical statements for C1311 claims, the literature audit, user decisions on scope (CM section, six-axis bridge, eightfold examples). Exit: clean build, make check, then cold referee read via Codex with gpt-6-astra.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a239be-d0c3-706b-90ef-904ff389b4d3
+:ADDED: [2026-12-02 Wed 19:32]
+:END:
+#+title: C1318 — Write the v1 draft of the elliptic integral Hodge paper
+#+date: 2026-12-02
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a239be-d0c3-706b-90ef-904e0decc077
+:ADDED: [2026-12-02 Wed 19:32]
+:END:
+
+Write the v1 draft of the elliptic integral Hodge paper
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a239be-d0c3-706b-90ef-904d45ae2f3a
+:ADDED: [2026-12-02 Wed 19:32]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Write the v1 draft of the elliptic integral Hodge paper
+:PROPERTIES:
+:ID: org:01a239be-d0c3-706b-90ef-904ce53b4685
+:ADDED: [2026-12-02 Wed 19:32]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
