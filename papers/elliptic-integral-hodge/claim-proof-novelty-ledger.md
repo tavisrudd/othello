@@ -42,7 +42,7 @@ would be unproved today without the certificate.
 | A14 | `lem:correspondence-closure` | Correspondences in the divisor ring preserve the divisor ring           | verified (pushforward case)         | no                     | Section 8              |
 | A15 | `cor:kernels`                | Graphs, projectors, Fourier, divided powers lie in the divisor ring     | not reviewed line by line           | no                     | Section 8              |
 | A16 | `rem:cubic-bridge`           | Six-axis pencil: powers of J(X) and of X (demoted to a closing remark)  | internal read only                  | no                     | Coda                   |
-| A18 | `thm:four-curve-powers`      | All powers of a product of four curves; exponent D^min(n_i)             | unreviewed (owner commit 0b7f2cf8e) | no                     | Sections 1 and 6       |
+| A18 | `thm:four-curve-powers`      | All powers of a product of four curves; exponent D^min(n_i)             | proved; reviewed at report level   | no                     | Sections 1 and 6       |
 | O1  | `prob:eight-slots`           | Eight singleton slots in one non-CM class                               | open                                | n/a                    | Section 10             |
 | O2  | `conj:association`           | Integral association conjecture                                         | open                                | n/a                    | Section 10             |
 | O4  | `prob:piecewise-linear`      | Elementary divisors piecewise linear in the hull's edge lengths         | open                                | n/a                    | Section 10             |
@@ -117,7 +117,7 @@ labels are.
 | Fixed-prime cyclic quotients              | `thm:depth-gap`, `cor:unbounded-order`                                       | lower bound only; the sharper eventual exponent is not stated                                                                                  |
 | Kernels in the divisor ring               | `lem:correspondence-closure`, `cor:kernels`                                  | the reformulation by arbitrary isogenous sources appears only as `rem:glued-sources` for [Y] itself                                            |
 | Six-axis pencil                           | `rem:cubic-bridge`                                                           | a remark with hypotheses, not a theorem; the degree-five axis route to the minimal class is not mentioned                                      |
-| Four-curve all-powers theorem             | `thm:four-curve-powers`, `prop:four-type-smith`                              | included (canonical table: optional); the proof of the local proposition is an outline; the formula for v_p(D) by pendant length is not stated |
+| Four-curve all-powers theorem             | `thm:four-curve-powers`, `prop:four-type-smith`                              | included (canonical table: optional); proved in full with `lem:merge-kernel`; the formula for v_p(D) by pendant length is not stated |
 
 ## Novelty rows (merged from the C1314 audit)
 
@@ -501,38 +501,46 @@ in the adjacent `.sha256` manifests on 2026-12-02.
   prod d(n_c, k_c) over admissible tuples.
 - Proof source. `notes/C1311/report--four-type-powers.org` (commit
   0b7f2cf8e).
-- Review. **Unreviewed** at manuscript level. The source records an internal
-  cold read of the local proof; the geometric and literature review is open.
-  The statement reached this draft uncommitted ("pending owner commit") and
-  was committed by its owner during drafting. The canonical table marks it
-  optional for v1.
-- Cold referee (`notes/C1318/cold-referee-report.md`, item 6). **Gap**: the
-  outline proves only
-  `[u,z] P_{g^-} ⊂ ker(mu | P_g) ⊂ ker(mu | H_g) = [u,z] H_{g^-}`
-  (manuscript `eq:merge-kernels`) and uses the equality
-  `ker(mu | P_g) = [u,z] P_{g^-}` without proof. The simultaneous bases and
-  the Smith factors, hence part (3) of the theorem, its exponent,
-  `rem:four-types-local` and the corresponding positive cases after
-  `prob:eight-slots`, are unproved until that lemma is supplied (owner:
-  C1311; independent review under `notes/C1320/`). Parts (2) and the
-  identified-slot step are unaffected. A fallback that restates the theorem
-  as a proposition for the proved and computed cases plus conjectures is
-  prepared in `sections/05a-four-curve-powers-fallback.tex` (not an input);
-  its header lists every edit the switch requires.
-- v1 proof route. Structural. The deduction of the theorem from the local
-  proposition is written out; the local proposition is proved in outline
-  (identified slots; exact sequence separating slots).
-- v2 target route. Full proof of the local proposition, including the planar
-  basis of matching products that the outline does not reproduce.
+- Proof source. Also `notes/C1311/report--four-type-powers.org` at commit
+  b42d88f19 (normalized exchange formula, tree-adapted noncrossing basis,
+  merge bijection, simultaneous-basis induction) and the independent review
+  `notes/C1320/report--four-five-type-review.org`, sections "The kernel
+  equality on bracket products" and "The passage from symmetric variables
+  back to labelled slots".
+- Review. **Proved; independently reviewed at report level** (C1320 verdict:
+  verified, at every prime, with exhaustive small-case checks at p = 2, 3).
+  The cold referee's item 6 (`notes/C1318/cold-referee-report.md`), the
+  missing equality `ker(mu | P_g) = [u,z] P_{g^-}`, is closed by
+  `lem:merge-kernel`. The manuscript-level referee read of the rewritten
+  section and the literature audit are open.
+- v1 proof route. Structural and complete in the manuscript:
+  `lem:straightening` (Plücker exchange between primitive brackets with
+  coefficients p^e, e >= 0, from the four-point condition for an order
+  adapted to the tree; noncrossing matching products are a basis of P);
+  `lem:merge-kernel` (kernel of the merge map on H by polynomial
+  divisibility, on P by the basis of noncrossing matchings with no pair
+  inside a group, on which the merge is a coordinate projection);
+  `prop:four-type-smith` in three steps (one group per type by the
+  cross-ratio pencil; induction separating one slot, carrying simultaneous
+  bases of H_g and P_g with the exponent delta^j; ballot-path count); then
+  the deduction of `thm:four-curve-powers`.
+- v2 target route. Same.
+- Fallback. `sections/05a-four-curve-powers-fallback.tex` (proposition for
+  proved and computed cases plus conjectures) is kept, not an input, and is
+  no longer needed.
 - Computational supplement. `notes/C1311/four-type-powers.gp` with
   `notes/C1311/four-type-powers.json` (cross-check on a duplicated binary
   quartet and a duplicated ternary star).
+  Further cross-checks, not cited by the manuscript: the C1320 bundle
+  `notes/C1320/merge-kernel-equality.gp` (kernel equality on small cases at
+  p = 2, 3) and its independent Smith calculations for several
+  multiplicities.
 - Depends on computation. No.
 - Main-chain dependence. None: `thm:main` does not use it. It uses
   `cor:four-slots`, `lem:cm-slots`, `thm:three-leaf` and
   `prop:kunneth-reduction`.
 - Novelty. Not audited; no sentence authorized.
-- Open gaps. Independent review; audit; the formula for v_p(D) by shortest
+- Open gaps. Manuscript-level referee read; audit; the formula for v_p(D) by shortest
   pendant length (quartet report, anchor `local`) is not reproduced.
 
 ### O1, O2, O4

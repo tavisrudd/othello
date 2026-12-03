@@ -1,12 +1,14 @@
 \section{Powers of a product of four elliptic curves}
 \label{sec:four-curve-powers}
 
-% REVIEW STATUS (v1).  This section follows
-% notes/C1311/report--four-type-powers.org (commit 0b7f2cf8e).  The
-% source records an internal cold read of the local proof only; the
-% manuscript-level geometric and literature review is open, and the
-% internal referee pass that covered Sections 2-5 predates this result.
-% Nothing in the proof of Theorem thm:main depends on this section.
+% REVIEW STATUS.  This section follows
+% notes/C1311/report--four-type-powers.org (commit b42d88f19) and the
+% independent review notes/C1320/report--four-five-type-review.org
+% (sections "The kernel equality on bracket products" and "The passage
+% from symmetric variables back to labelled slots"), which verified the
+% local statements at report level.  The manuscript-level referee read
+% of this section and its literature review are open.  Nothing in the
+% proof of Theorem thm:main depends on this section.
 
 Theorem~\ref{thm:main} bounds the number of singleton slots in one
 isogeny class.  This section removes that bound when the slot lattices
@@ -49,90 +51,299 @@ Moreover \(H(S)\) has a basis of placed classes, and the basis vectors
 with \(j\) copies of \(G\) account for the summands \(\Z_p/\delta^j\).
 \end{proposition}
 
-The proof passes through lattices in which some slots of the same type
-are identified.  A \emph{grouping} \(\mathfrak g\) of \(S\) is a
-partition of \(S\) into groups of slots of the same type.  Fix a basis
-\(x_c,y_c\) of each type \(L_c\).  Let \(T_{\mathfrak g}\) be the lattice
-of polynomial functions with one variable \(u_g\in V_p\) for each group
-\(g\), homogeneous of degree \(|g|\) in \(u_g\), whose coefficients in
-the coordinates of \(u_g\) with respect to \(x_c,y_c\) lie in \(\Z_p\);
-it does not depend on the bases.  For the grouping into singletons this
-is the lattice of integral multilinear forms.  Let
-\(H_{\mathfrak g}\subset T_{\mathfrak g}\) be the saturated sublattice of
-\(\SL(V_p)\)-invariant functions.  Substituting the variable \(u_g\) for
-the test vectors of all slots of \(g\) maps integral multilinear forms
-to \(T_{\mathfrak g}\); let \(P_{\mathfrak g}\) be the image of \(P(S)\).
-If \(\mathfrak g'\) is obtained from \(\mathfrak g\) by merging a group
-\(g\) of size \(s\) with a singleton group \(\{z\}\) of the same type,
-substituting \(u_g\) for \(u_z\) defines the \emph{merge map}
-\[
-  \mu\colon T_{\mathfrak g}\to T_{\mathfrak g'},\qquad
-  \mu(H_{\mathfrak g})\subset H_{\mathfrak g'},\quad
-  \mu(P_{\mathfrak g})=P_{\mathfrak g'} .
-\]
-Let \(\mathfrak g^-\) denote the grouping of \(S\setminus\{z,z'\}\), for a
-slot \(z'\in g\), in which \(g\) is replaced by \(g\setminus\{z'\}\).
-Multiplication by the primitive bracket \([u_g,u_z]\) maps
-\(T_{\mathfrak g^-}\) into \(T_{\mathfrak g}\), and
-\begin{equation}\label{eq:merge-kernels}
-  [u_g,u_z]\,P_{\mathfrak g^-}\ \subset\ \ker(\mu|P_{\mathfrak g})
-  \ \subset\ \ker(\mu|H_{\mathfrak g})=[u_g,u_z]\,H_{\mathfrak g^-} .
-\end{equation}
-The equality on the right holds because
-\(\ker\mu=[u_g,u_z]\,T_{\mathfrak g^-}\).  Indeed, write a function in
-\(T_{\mathfrak g}\) as \(x(u_z)P+y(u_z)Q\), where \(x(\cdot),y(\cdot)\) are
-the coordinates of a vector; the relation \(x(u_g)P+y(u_g)Q=0\) between
-polynomials over \(\Z_p\) forces \((P,Q)=(-y(u_g)R,\,x(u_g)R)\).
+The proof occupies the next two subsections.  Scaling the test
+lattice of a slot multiplies \(H(S)\) and \(P(S)\) by the same scalar, so
+we assume that every test lattice equals its type.  The proof passes
+through lattices in which some slots of the same type are identified,
+and its one delicate point is the behaviour of \(P\) under such an
+identification (Lemma~\ref{lem:merge-kernel}).  The reader may retain
+Lemma~\ref{lem:merge-kernel} and the bases of Step~1 below, and skip the
+straightening argument on a first reading.
 
-\begin{proof}[Outline of proof]
-\emph{Step 1: identical slots identified.}  Multiplying test vectors of
-the same type turns a multilinear form into a form of multidegree
-\((a_c)\) on \(V_p^4\), that is, an element of the polynomial lattice
-\(\bigotimes_c\Sym^{a_c}\) dual to the types.  The invariants of this
-multidegree are spanned by the monomials \(\prod[cc']^{e_{cc'}}\) in the
-six brackets with \(\sum_{c'}e_{cc'}=a_c\).  For opposite pairs the
-exponents satisfy \(e_{12}-e_{34}=a_1+a_2-s\), and similarly for the
-other two.  Dividing each monomial by the forced part \(\mathcal B\), a
-fixed product of primitive brackets, leaves a product of \(h\) of the
-three matching products of the four types.  These span the
-two-dimensional space \(H_4\otimes\Q_p\), so the invariants of
-multidegree \((a_c)\) are \(\mathcal B\cdot\Sym^h(H_4\otimes\Q_p)\),
-of dimension \(h+1\), when the tuple is admissible, and zero otherwise.
-The classes \(\mathcal BF^{h-j}G^j\), \(0\le j\le h\), form a basis of
-the saturated lattice: \(F\) and \(G\) are independent modulo \(p\) as
-polynomials because \(H_4\) is saturated, their ratio is then
-transcendental over \(\F_p\), and \(\mathcal B\) is nonzero modulo
-\(p\).  The products of primitive brackets span the lattice with basis
-\(\mathcal BF^{h-j}(\delta G)^j\).
+\subsection{Straightening and the merge map}
 
-\emph{Step 2: separating the slots.}  Step~1 describes
-\(H_{\mathfrak g}\) and \(P_{\mathfrak g}\) for the grouping with one
-group for each type.  One passes to finer groupings by induction on the
-number of slots and, for a fixed number, from coarser groupings to
-finer ones, along the merge maps \(\mu\) defined above.  The induction
-uses the sequences
+The next two lemmas hold for slots of any number of types.  We use the
+tree of Subsection~\ref{subsec:local-setting}; \(d_{ij}\) denotes the
+distance between the vertices \([L_i]\) and \([L_j]\).  Fix a volume
+form \(\det\) on \(V_p\), let \(c_i\) be the valuation of its value on a
+basis of \(L_i\), and let \(m_{ij}\) be the least valuation of
+\(\det(w,w')\) for \(w\in L_i\), \(w'\in L_j\).  The primitive bracket of
+the slots \(i,j\) is, up to a unit, the form
 \[
-  0\to[u_g,u_z]\,X_{\mathfrak g^-}\to X_{\mathfrak g}
-   \xrightarrow{\ \mu\ }X_{\mathfrak g'}\to0
-  \qquad(X=H\text{ and }X=P),
+  B_{ij}=p^{-m_{ij}}\det(w_i,w_j),\qquad 2m_{ij}=c_i+c_j-d_{ij} .
 \]
-whose terms are related by~\eqref{eq:merge-kernels}.
-% GAP (cold referee report, item 6): exactness in the middle for X = P,
-% that is, ker(mu | P_g) = [u_g,u_z] P_{g^-}, is used here and is not
-% proved in this outline; only the inclusions of eq:merge-kernels are.
-% The owner of the source report is supplying the lemma.
-Exactness on the right is proved by lifting bases: a basis vector of
-\(H_{\mathfrak g'}\) is the image of a placed class with the same number
-\(j\) of copies of \(G\), with the identifications of \(\mathfrak g\),
-and its \(\delta^j\)-fold multiple is the image of a product of
-primitive brackets.  Together with a basis of the kernel this gives a
-basis of \(H_{\mathfrak g}\) by placed classes whose multiples by
-\(\delta^j\) form a basis of \(P_{\mathfrak g}\).  Separating the \(n_c\)
-slots of type \(c\) one at a time traces a path from \(0\) to \(a_c\) with
-steps \(\pm1\) that stays nonnegative: a step \(+1\) for a basis vector
-lifted from \(X_{\mathfrak g'}\) and a step \(-1\) for one in the kernel.
-There are \(d(n_c,k_c)\) such paths.
+For the second formula take a basis \(e_1,e_2\) of \(L_i\) with
+\(L_j=\langle p^te_1,p^ue_2\rangle\), \(t\le u\): then \(m_{ij}=c_i+t\),
+\(c_j=c_i+t+u\) and \(d_{ij}=u-t\).
+
+Embed the hull of the vertices \([L_i]\), \(i\in S\), in the plane, and
+attach to each occupied vertex one new edge of length zero for each slot
+at that vertex, the new edges at one vertex being adjacent.  The slots
+are now the leaves of a plane tree.  We call the cyclic order in which
+they occur around it, cut at any point, an order \emph{adapted to the
+tree}.  The slots at one vertex are consecutive, and they may be put in
+any order among themselves.  Removing an edge of the plane tree
+separates the leaves into two sets, each consecutive in the cyclic
+order.
+
+\begin{lemma}[Integral straightening]\label{lem:straightening}
+Let the slots of \(S\) be ordered in a way adapted to the tree.
+\begin{enumerate}
+\item For slots \(a<b<c<d\),
+  \[
+    B_{ac}B_{bd}=p^{\epsilon}B_{ab}B_{cd}+p^{\epsilon'}B_{ad}B_{bc},
+  \]
+  where \(2\epsilon=d_{ac}+d_{bd}-d_{ab}-d_{cd}\) and
+  \(2\epsilon'=d_{ac}+d_{bd}-d_{ad}-d_{bc}\) are nonnegative even
+  integers.
+\item The products of primitive brackets over the noncrossing perfect
+  matchings of \(S\) form a basis of \(P(S)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The identity is the Pl\"ucker relation
+\[
+  \det(w_a,w_c)\det(w_b,w_d)=\det(w_a,w_b)\det(w_c,w_d)
+   +\det(w_a,w_d)\det(w_b,w_c)
+\]
+divided by \(p^{m_{ac}+m_{bd}}\); the numbers \(c_i\) cancel from the
+exponents.  The distance \(d_{ij}\) is
+the total length of the edges that separate the leaves \(i\) and \(j\).
+An edge separates \(\{a,b,c,d\}\) into two sets that are consecutive in
+the cyclic order.  If it separates one of the four from the other
+three, or none, it contributes equally to the three sums
+\(d_{ac}+d_{bd}\), \(d_{ab}+d_{cd}\) and \(d_{ad}+d_{bc}\).  Otherwise it
+separates \(\{a,b\}\) from \(\{c,d\}\) or \(\{b,c\}\) from \(\{d,a\}\);
+it then contributes twice its length to \(d_{ac}+d_{bd}\), twice its
+length to one of the other two sums, and nothing to the third.  Hence
+\(2\epsilon\) and \(2\epsilon'\) are sums of twice the lengths of
+certain edges.
+
+(2) By (1) a product of primitive brackets over a matching in which the
+pairs \(\{a,c\}\) and \(\{b,d\}\) cross is an integral combination of the
+products over the two matchings obtained by replacing these pairs with
+\(\{a,b\},\{c,d\}\) or with \(\{a,d\},\{b,c\}\).  Each replacement lowers
+the number of crossing pairs: the chosen crossing disappears, and any
+other pair of the matching crosses at most as many of the two new pairs
+as of the two old ones, as one sees from the position of its endpoints
+among the four arcs cut out by \(a,b,c,d\).  Repeating this, every
+matching product is an integral combination of the noncrossing ones.
+These are linearly independent, being nonzero multiples of the
+noncrossing basis of Subsection~\ref{subsec:marking}.
 \end{proof}
+
+No division occurs in Lemma~\ref{lem:straightening}, so the prime two
+plays no special role.  For two slots \(u,z\) with the same lattice
+\(L\) and partners \(a,b\), part~(1) reads
+\(B_{ua}B_{zb}-B_{ub}B_{za}=p^{\epsilon}B_{uz}B_{ab}\) with
+\(2\epsilon=d_{La}+d_{Lb}-d_{ab}\); the exponent is the number of edges
+shared by the paths from \([L]\) to the two partners.
+
+A \emph{grouping} \(\mathfrak g\) of \(S\) is a partition of \(S\) into
+groups of slots of the same type.  Fix a basis \(x_c,y_c\) of each type
+\(L_c\).  Let \(T_{\mathfrak g}\) be the lattice of polynomial functions
+with one variable \(u_g\in V_p\) for each group \(g\), homogeneous of
+degree \(|g|\) in \(u_g\), whose coefficients in the coordinates of
+\(u_g\) with respect to \(x_c,y_c\) lie in \(\Z_p\).  For the grouping
+into singletons this is the lattice of integral multilinear forms.  Let
+\(H_{\mathfrak g}\subset T_{\mathfrak g}\) be the saturated sublattice of
+\(\SL(V_p)\)-invariant functions.  Substituting \(u_g\) for the test
+vectors of all slots of \(g\) maps integral multilinear forms to
+\(T_{\mathfrak g}\); let \(P_{\mathfrak g}\) be the image of \(P(S)\).
+The image of a product of primitive brackets over a matching is the
+product of the primitive brackets \(B_{gg'}\) of the group variables,
+which vanishes when some pair of the matching lies in one group.
+
+If \(\mathfrak g'\) is obtained from \(\mathfrak g\) by merging a group
+\(g\) with a singleton group \(\{z\}\) of the same type, substituting
+\(u_g\) for \(u_z\) defines the \emph{merge map}
+\(\mu\colon T_{\mathfrak g}\to T_{\mathfrak g'}\).  It maps
+\(H_{\mathfrak g}\) into \(H_{\mathfrak g'}\) and \(P_{\mathfrak g}\) onto
+\(P_{\mathfrak g'}\).  Let \(\mathfrak g^-\) denote the grouping of
+\(S\setminus\{z,z'\}\), for a slot \(z'\in g\), in which \(g\) is replaced
+by \(g\setminus\{z'\}\).  Multiplication by the primitive bracket
+\(B_{gz}=[u_g,u_z]\) maps \(T_{\mathfrak g^-}\) into \(T_{\mathfrak g}\).
+
+\begin{lemma}[Kernel of the merge map]\label{lem:merge-kernel}
+With this notation,
+\[
+  \ker(\mu|H_{\mathfrak g})=[u_g,u_z]\,H_{\mathfrak g^-}
+  \qquad\text{and}\qquad
+  \ker(\mu|P_{\mathfrak g})=[u_g,u_z]\,P_{\mathfrak g^-} .
+\]
+\end{lemma}
+
+The first equality is a statement about divisibility of polynomials.
+The second is not: dividing a function in \(P_{\mathfrak g}\) by a
+primitive bracket gives an integral function, but one must show that it
+is again a combination of products of primitive brackets.  The proof
+exhibits bases on which \(\mu\) is a coordinate projection.
+
+\begin{proof}
+\emph{The kernel on \(T_{\mathfrak g}\) and on \(H_{\mathfrak g}\).}  Let
+\(x(\cdot),y(\cdot)\) be the coordinates of a vector in the basis of the
+type of \(g\), so that \([u_g,u_z]=x(u_g)y(u_z)-y(u_g)x(u_z)\) up to a
+unit.  Write a function in \(T_{\mathfrak g}\) as \(x(u_z)A+y(u_z)C\)
+with \(A,C\) not involving \(u_z\).  It lies in \(\ker\mu\) if and only
+if \(x(u_g)A+y(u_g)C=0\), which for polynomials over \(\Z_p\) forces
+\((A,C)=(y(u_g)R,\,-x(u_g)R)\); the function is then \(-[u_g,u_z]R\) with
+\(R\in T_{\mathfrak g^-}\).  So
+\(\ker\mu=[u_g,u_z]\,T_{\mathfrak g^-}\).  If the function is invariant,
+so is \(R\), which gives the first equality.
+
+\emph{A basis of \(P_{\mathfrak g}\).}  Order the slots in a way adapted
+to the tree such that every group is a set of consecutive slots and
+\(z\) follows immediately after the last slot of \(g\).  This is
+possible because slots of one type are at one vertex.  Let
+\(N_{\mathfrak g}\) be the set of noncrossing perfect matchings of \(S\)
+with no pair inside a group.  By Lemma~\ref{lem:straightening}(2) the
+images of the noncrossing matching products span \(P_{\mathfrak g}\),
+and those of the matchings outside \(N_{\mathfrak g}\) are zero.  We
+claim that the images of the matchings in \(N_{\mathfrak g}\) are
+linearly independent, hence a basis of \(P_{\mathfrak g}\).  Write
+\(u_g=X_ge+Y_gf\) in one basis of \(V_p\), and order monomials by
+comparing the exponents of \(Y_g\) beginning with the last group.  For
+groups \(g<g'\) the leading monomial of \(B_{gg'}\) is \(X_gY_{g'}\).
+The leading monomial of the image of a matching therefore records, for
+each group, the number of its slots that are right endpoints of pairs.
+In a matching of \(N_{\mathfrak g}\) the right endpoints in a group
+precede its left endpoints: a left endpoint \(i\) followed in the same
+group by a right endpoint \(j\) of a pair \(\{k,j\}\) would be paired
+with a slot between \(i\) and \(j\), hence in the group, or with a slot
+beyond \(j\), and then its pair would cross \(\{k,j\}\).  So the
+leading monomial determines which slots are right endpoints, and a
+noncrossing matching is determined by that set.  Distinct matchings of
+\(N_{\mathfrak g}\) have distinct leading monomials.
+
+\emph{The merge on these bases.}  Split \(N_{\mathfrak g}\) according to
+whether \(z\) is paired with a slot of \(g\).  If it is not, the
+matching has no pair inside \(g\cup\{z\}\) and belongs to
+\(N_{\mathfrak g'}\), and every matching of \(N_{\mathfrak g'}\) arises
+so; \(\mu\) maps the image of the matching in \(P_{\mathfrak g}\) to its
+image in \(P_{\mathfrak g'}\).  If \(z\) is paired with a slot of \(g\),
+that slot is the last slot \(z'\) of \(g\), since a slot of \(g\) between
+the two would be paired inside \(g\).  Deleting the pair \(\{z',z\}\)
+gives a matching in \(N_{\mathfrak g^-}\); conversely, adding a pair of
+adjacent slots to a matching in \(N_{\mathfrak g^-}\) creates no crossing
+and no pair inside a group other than the new one.  The image of such a
+matching in \(P_{\mathfrak g}\) is \([u_g,u_z]\) times the image of the
+shortened matching in \(P_{\mathfrak g^-}\), and \(\mu\) kills it.
+
+Thus \(\mu\) maps one part of the basis of \(P_{\mathfrak g}\)
+bijectively onto the basis of \(P_{\mathfrak g'}\) and kills the other
+part, which is \([u_g,u_z]\) times the basis of \(P_{\mathfrak g^-}\).
+The second equality follows.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:four-type-smith}}
+
+Call a grouping \emph{admissible for the induction} if each type has at
+most one group with more than one slot.  For every family \(S\) of
+slots of at most four types and every such grouping \(\mathfrak g\) we
+prove the following.
+\begin{quote}
+\((\ast)\) \(H_{\mathfrak g}\) has a basis \((b_\iota)\) of images of
+placed classes, the class of \(b_\iota\) having \(j_\iota\) copies of
+\(G\), such that \((\delta^{j_\iota}b_\iota)\) is a basis of
+\(P_{\mathfrak g}\).
+\end{quote}
+For the grouping into singletons this gives a basis of \(H(S)\) by
+placed classes and an isomorphism
+\[
+  H(S)/P(S)\cong\bigoplus_\iota\Z_p/\delta^{j_\iota} .
+\]
+Note that the image of \(\delta^j\) times a placed class with \(j\)
+copies of \(G\) always lies in \(P_{\mathfrak g}\), because
+\(\delta G\in P_4\) is a combination of products of primitive brackets
+on its own four slots.
+
+\begin{proof}[Proof of \((\ast)\) and of Proposition~\ref{prop:four-type-smith}]
+\emph{Step 1: one group for each type.}  Let \(a_c\) be the number of
+slots of type \(c\), so that \(T_{\mathfrak g}\) consists of functions
+of multidegree \((a_c)\) in four vectors.  The invariants of this
+multidegree are spanned over \(\Q_p\) by the monomials
+\(\prod B_{cc'}^{e_{cc'}}\) in the six brackets with
+\(\sum_{c'}e_{cc'}=a_c\).  Put \(s=\frac12\sum_ca_c\).  For opposite
+pairs the exponents satisfy \(e_{12}-e_{34}=a_1+a_2-s\), and similarly
+for the other two.  Dividing each monomial by the forced part
+\(\mathcal B\), a fixed product of primitive brackets, leaves a product
+of \(h=\min(\min_ca_c,\ s-\max_ca_c)\) of the three matching products of
+the four types.  These span the two-dimensional space
+\(H_4\otimes\Q_p\), so the invariants of multidegree \((a_c)\) are
+\(\mathcal B\cdot\Sym^h(H_4\otimes\Q_p)\), of dimension \(h+1\), when
+\(s\) is an integer and \(\max_ca_c\le s\), and zero otherwise.  The
+functions \(\mathcal BF^{h-j}G^j\), \(0\le j\le h\), form a basis of the
+saturated lattice \(H_{\mathfrak g}\): \(F\) and \(G\) are independent
+modulo \(p\) as polynomials because \(H_4\) is saturated, their ratio is
+then transcendental over \(\F_p\), and \(\mathcal B\) is nonzero modulo
+\(p\).  Every monomial in the primitive brackets is \(\mathcal B\) times
+a product of \(h\) elements of \(P_4=\langle F,\delta G\rangle\), so
+\(P_{\mathfrak g}\) has the basis \(\mathcal BF^{h-j}(\delta G)^j\).
+Finally \(\mathcal BF^{h-j}G^j\) is the image of a placed class with
+\(j\) copies of \(G\): its factors use exactly \(a_c\) slots of type
+\(c\), and they can be put on disjoint slots.  This proves \((\ast)\)
+for the grouping with one group for each type, with one basis vector for
+each \(j\le h\).
+
+\emph{Step 2: separating one slot.}  We prove \((\ast)\) by induction on
+the number of slots and, for a fixed number, on the number of groups.
+Let \(\mathfrak g\) be admissible for the induction and not covered by
+Step~1.  Then some type has at least two groups, so there are a group
+\(g\) and a singleton group \(\{z\}\) of that type such that the merged
+grouping \(\mathfrak g'\) is again admissible; the grouping
+\(\mathfrak g^-\) is admissible as well.  By induction \((\ast)\) holds
+for \(\mathfrak g'\), with a basis \((b'_\iota)\) and placed classes
+\(\gamma_\iota\), and for \(\mathfrak g^-\), with a basis \((b^-_\kappa)\)
+and placed classes \(\gamma^-_\kappa\).  Let \(b_\iota\in H_{\mathfrak g}\)
+be the image of the same placed class \(\gamma_\iota\), so that
+\(\mu(b_\iota)=b'_\iota\).  The function \([u_g,u_z]\,b^-_\kappa\) is the
+image of the placed class obtained from \(\gamma^-_\kappa\) by adding the
+primitive bracket of the slots \(z',z\); it has the same number of
+copies of \(G\).
+
+We claim that the \(b_\iota\) and the \([u_g,u_z]b^-_\kappa\) together
+satisfy \((\ast)\) for \(\mathfrak g\).  They are independent, as one
+sees by applying \(\mu\) and then dividing the remaining relation by
+\([u_g,u_z]\).  Let \(f\in H_{\mathfrak g}\).  Then
+\(\mu(f)=\sum_\iota r_\iota b'_\iota\) with \(r_\iota\in\Z_p\), and
+\(f-\sum_\iota r_\iota b_\iota\) lies in
+\(\ker(\mu|H_{\mathfrak g})=[u_g,u_z]H_{\mathfrak g^-}\) by
+Lemma~\ref{lem:merge-kernel}; so it is a combination of the
+\([u_g,u_z]b^-_\kappa\).  Let \(f\in P_{\mathfrak g}\).  Then
+\(\mu(f)\in P_{\mathfrak g'}\) is a combination
+\(\sum_\iota r_\iota\delta^{j_\iota}b'_\iota\), the function
+\(f-\sum_\iota r_\iota\delta^{j_\iota}b_\iota\) lies in
+\(\ker(\mu|P_{\mathfrak g})=[u_g,u_z]P_{\mathfrak g^-}\) by the second
+equality of Lemma~\ref{lem:merge-kernel}, and so it is a combination of
+the \(\delta^{j_\kappa}[u_g,u_z]b^-_\kappa\).  Since these multiples lie
+in \(P_{\mathfrak g}\), the claim follows.
+
+\emph{Step 3: counting.}  Step~2 writes the basis for \(\mathfrak g\)
+as the union of the basis for \(\mathfrak g'\) and of the basis for
+\(\mathfrak g^-\).  Unwind this for the grouping into singletons, one
+type \(c\) at a time, and record the size \(\sigma\) of the group \(g\)
+of that type that is being enlarged; initially \(\sigma=1\), one slot
+having been chosen as \(g\).  Passing to \(\mathfrak g'\) replaces
+\(\sigma\) by \(\sigma+1\) and passing to \(\mathfrak g^-\) replaces it by
+\(\sigma-1\); each uses up one further slot of the type.  When
+\(\sigma=0\) and slots of the type remain, one of them becomes the new
+group and \(\sigma=1\).  When no singleton of the type remains, \(\sigma\)
+is the degree \(a_c\) of Step~1.  So the successive values of
+\(\sigma\), preceded by \(0\), form a path with \(n_c\) steps \(\pm1\)
+from \(0\) to \(a_c=n_c-2k_c\) that stays nonnegative, where \(k_c\) is
+the number of steps \(-1\).  Each basis vector of \(H(S)\) produced by
+Step~2 thus corresponds to one such path for every type together with
+a basis vector \(\mathcal BF^{h-j}G^j\) of Step~1 in multidegree
+\((a_c)\), and it has \(j\) copies of \(G\).  The number of paths is the
+ballot number \(d(n_c,k_c)\), and the choices for different types are
+independent.  This gives the summands \(\Z_p/\delta^j\), \(0\le j\le h\),
+with multiplicity \(\prod_cd(n_c,k_c)\) for each admissible tuple
+\((k_c)\), which is the formula of
+Proposition~\ref{prop:four-type-smith}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:four-curve-powers}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:four-curve-powers}]
 By Proposition~\ref{prop:kunneth-reduction} it suffices to treat the

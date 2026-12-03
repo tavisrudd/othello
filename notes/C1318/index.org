@@ -110,4 +110,10 @@ with the audit's novelty rows, and the verification README restructured.
   (compiles when swapped in; not an input).
 - Bibliography: no further fields could be completed from the consulted
   sources of the C1314 audit; the UNVERIFIED comments in =refs.bib= stand.
+- Round 3 (2026-12-02): the kernel lemma landed (C1311 commit b42d88f19;
+  independent review in =notes/C1320/report--four-five-type-review.org=). The
+  manuscript now carries =lem:straightening= and =lem:merge-kernel= with
+  proofs in its own notation and a complete three-step proof of
+  =prop:four-type-smith=; Theorem 1.2 stays a theorem. The fallback file is
+  kept and not an input.
 
