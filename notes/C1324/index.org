@@ -1,0 +1,65 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1324
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   ej/tt pass on Paper A (notes/C1318/report--ej-tt-paper-a.org, B1-B6, commit b3bbeeca8). User decision 2026-12-03: add B2 (every class covered by thm:main is an integral combination of abelian-subvariety classes; refined rStation 136 Question 5.3 in codimension 2 and 3) as a new proposition in v2 with a new ledger row, keeping the N7 sentence; start manuscript edits as soon as the author has pushed v1.1.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a23c4c-e1e7-73f9-959f-2763f393f6d7
+:ADDED: [2026-12-03 Thu 07:26]
+:END:
+#+title: C1324 — Paper A v2: generation by abelian subvarieties and the ej/tt strengthenings
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23c4c-e1e7-73f9-959f-27629c884ff3
+:ADDED: [2026-12-03 Thu 07:26]
+:END:
+
+Paper A v2: generation by abelian subvarieties and the ej/tt strengthenings
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23c4c-e1e7-73f9-959f-27613c6dadbf
+:ADDED: [2026-12-03 Thu 07:26]
+:END:
+
+Allowed paths: =notes/C1324/= now; =papers/elliptic-integral-hodge/= only
+after the author has pushed v1.1 (gate below). Read only: =notes/C1311/=,
+=notes/C1318/=, =notes/C1314/literature-audit-paper-a.md= (addendum allowed
+once the gate opens).
+
+Gate for manuscript edits: v1.1 pushed by the author; until then prepare
+everything under =notes/C1324/=.
+
+Items (from the ej/tt report):
+- B2 (main): proposition "generation by abelian subvarieties" with a
+  complete proof; exact wording of rStation 136 Question 5.3 read and
+  quoted; audit addendum; new ledger row; the N7 sentence unchanged.
+- B1: explicit D in =thm:four-curve-powers=(3) via the shortest pendant
+  length (proof in =notes/C1311/report--quartet-surface-transfer.org=, =local=).
+- B3: permanent expansion of alpha, as a remark after =thm:six-slots=.
+- B4: Gale invariance and the m=3 double cover, as a remark (facts only as
+  verified in =notes/C1318/report--ej-tt-source-check.org=).
+- B6: one local criterion extending =thm:main=(2), if cheap.
+
+Acceptance: =make check= passes; cold read of the changed sections by
+=gpt-6-astra= (fresh, journal-style); ledger rows for every new claim;
+mirror synced locally; author asked about push and DOI version.
+
+* TODO Paper A v2: generation by abelian subvarieties and the ej/tt strengthenings
+:PROPERTIES:
+:ID: org:01a23c4c-e1e7-73f9-959f-2760ddc05210
+:ADDED: [2026-12-03 Thu 07:26]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
