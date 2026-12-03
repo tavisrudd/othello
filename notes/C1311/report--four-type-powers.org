@@ -1,0 +1,138 @@
+#+title: Integral Hodge rings on powers of products of four elliptic curves
+#+date: 2026-12-02
+
+* One abelian surface suffices on every power
+:PROPERTIES:
+:CUSTOM_ID: theorem
+:ID: org:01a239c4-6166-755c-a3d3-8431b37b16a3
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+Let \(A=E_1\times E_2\times E_3\times E_4\) be a product of complex elliptic curves. On every \(A^n\), in every codimension, the integral Hodge conjecture holds. All the Hodge classes are integral linear combinations of fundamental classes of abelian subvarieties. If the four curves are mutually isogenous and non-CM, there is a *single* connected abelian surface \(Y\subset A\) such that ordinary divisors and pullbacks of \([Y]\) along choices of one copy of each factor generate every integral Hodge ring. One can use the same surface for arbitrary separate multiplicities of the four curves.
+
+There is an exact measure of what the surface contributes. On \(A\) let \(H_4\) be the integral Hodge lattice in the four-singleton Künneth block, and \(P_4\) its subgroup of ordinary divisor products. In the mutually isogenous non-CM case put \(D=[H_4:P_4]\). The quotient is cyclic. At a prime \(p\), \(v_p(D)\) is zero for a hull with at most three leaves, and otherwise is the shortest pendant length of the four marked elliptic lattices. These quartet facts and the realization of every primitive quartet line by a projected surface are proved in the [[file:report--quartet-surface-transfer.org::#local][four-leaf calculation]] and the [[file:report--grassmannian-normalization.org::#four][balanced surface theorem]].
+
+For \(A^n\), the exponent of the additive quotient of all integral Hodge classes by the divisor subring is exactly \(D^n\). For \(\prod E_i^{n_i}\) it is \(D^{\min_i n_i}\), allowing zero multiplicities and giving exponent one for the trivial group. If the four input curves fall into several geometric isogeny classes or form a CM class, divisors alone suffice on all powers. These assertions concern actual products over \(\mathbf C\).
+
+* The elementary divisors in each multilinear block
+:PROPERTIES:
+:CUSTOM_ID: smith
+:ID: org:01a239c4-6166-755c-a3d3-84308929f60a
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+More generally work at a prime \(p\) with \(O=\mathbf Z_p\), \(K=\mathbf Q_p\), \(V=K^2\). Suppose all the labelled cohomology lattices in one non-CM isogeny class occupy at most four homothety classes. Multiplying individual slots by scalars identifies such lattices with copies of four fixed lattices \(L_c\); all brackets and cycle spaces undergo that same identification. Four names may represent fewer distinct vertices. Write \(\delta=p^{v_p(D)}\) for the local quartet index, or 1 if there are fewer types. For \(n_c\) singleton slots of type \(c\), put
+\[
+ b(n,k)=\binom nk-\binom n{k-1},\qquad a_c=n_c-2k_c,\qquad
+ 0\le k_c\le\lfloor n_c/2\rfloor ,
+\]
+where \(\binom n{-1}=0\). Keep a tuple \(a\) if \(s=\sum_c a_c/2\) is an integer and \(\max a_c\le s\). Set \(h=\min(\min_c a_c,s-\max_c a_c)\). In the saturated lattice of diagonal \(\mathrm{SL}_2\)-invariants modulo ordinary matching products, this tuple contributes
+\[
+        1,\delta,\ldots,\delta^h
+        \quad\text{each with multiplicity }\prod_{c=1}^4 b(n_c,k_c).
+\]
+The entries are Smith factors, with units retained for rank counts. Summing the lists and sorting gives the full answer. At all primes the lists use the same exponents for the four global labels; they therefore assemble to the integral Smith factors with \(D\) in place of \(\delta\).
+
+For an octet with two copies of each type the full lattice has rank fourteen, and the nonunit factors are \(D,D^2\) when \(D>1\). The unique \(j=2\) direction comes from the product of two disjoint copies of the surface class. For example the four distinct cyclic order-three quotients of the same non-CM \(E\) have \(D=3\); the doubled block has factors \(3,9\), and all their powers satisfy the theorem. The original quartet appears in [[https://rstation.ai/problems/hodge_conjecture/papers/136][rStation 136, §5]].
+
+* A planar basis for ordinary products on any number of lattice types
+:PROPERTIES:
+:CUSTOM_ID: planar
+:ID: org:01a239c4-6166-755c-a3d3-842fff2af208
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+Fix one determinant tensor in \(V\otimes V\) and write \([ij]\) for it on slots \(i,j\). Put \(c_i=v_p(\det L_i)\) relative to one central basis. The primitive integral bracket is \(p^{w_{ij}}[ij]\), up to a unit, where
+\[
+             2w_{ij}=c_i+c_j+\operatorname{dist}([L_i],[L_j]).
+\]
+Indeed take a basis of \(L_i\) in which the exponents for \(L_j\) are \(t\le u\); the normalization exponent is \(c_i+u\), and the distance is \(u-t\). Work throughout with tensor entries, so a primitive bracket multiplies the rational bracket by the indicated power.
+
+Embed the finite lattice tree in the plane. Attach a zero-length leaf for each named interior point and separate repeated slots into consecutive zero-length leaves. The boundary order has the property that for \(a,b,c,d\) in circular order the crossing sum \(d_{ac}+d_{bd}\) is maximal among the three opposite-pair sums. Each tree edge cuts a circular interval, and its contribution to the crossing sum is at least its contribution to either uncrossing. Thus the Plücker relation rewrites *primitive* crossing brackets as an integral combination of the two primitive uncrossings. Smoothing the crossing and straightening the two arcs reduces the total number of crossings: the local smoothing removes one and straight chords can only remove further intersections. Iteration terminates.
+
+Consecutive copies of the same lattice can now be identified as polynomial variables, giving a symmetric power in that block. Diagrams with an internal arc become zero. The remaining noncrossing diagrams are independent over \(K\): in common rational coordinates each bracket has highest monomial \(x_i y_j\) for \(i<j\) when the latest differing block is compared first with \(y>x\). The leading counts are the numbers of closing endpoints at each block. Inside a block without an internal arc all closings precede openings. The closing counts therefore recover the diagram by stack matching. This proof also gives maximality of the displayed monomial after identification: a reversed arc reaching the latest affected block decreases its \(y\)-count, and no internal arc exists there. Thus these weighted diagrams are an \(O\)-basis of the ordinary-product lattice, before or after any such identifications. The rational spanning fact is the usual bracket theorem for binary vectors. The unweighted noncrossing basis and the relation of tree metrics to the tropical Grassmannian are classical. [[https://math.stanford.edu/~vakil/files/hmsv030708.pdf][Howard–Millson–Snowden–Vakil, §2, particularly Proposition 2.6]] [[https://arxiv.org/abs/math/0304218][Speyer–Sturmfels, The Tropical Grassmannian]]
+
+This part applies to arbitrarily many local types. In particular the matching lattice in the common rational noncrossing basis is diagonal, with exponents \(W_M=\sum_{ij\in M}w_{ij}\). For an integral Hodge class with expansion \(z=\sum_M z_M[M]\) in *unscaled* diagrams, its exact order modulo the ordinary divisor products is
+\[
+        p^{\max(0,\max_{M:z_M\ne0}(W_M-v_p(z_M)))} .
+\]
+The zero class has order one. This gives an order test on arbitrary trees without computing Smith form or knowing the whole saturated Hodge lattice. Proper products involving higher-codimension classes give a different quotient.
+
+* Four binary variables have one cross-ratio
+:PROPERTIES:
+:CUSTOM_ID: four
+:ID: org:01a239c4-6166-755c-a3d3-842e5dea1c2e
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+First identify all copies of each of the four types. The ambient lattice in multidegree \(a\) is \(\bigotimes_c\operatorname{Sym}^{a_c}L_c\), identified with multihomogeneous polynomials in four blocks of binary letters. Integral invariants mean the intersection with the characteristic-zero invariant subspace. No assumption about reductivity of a special fibre is involved.
+
+In a bracket monomial with \(e_{ij}\) edges between \(i,j\), opposite edges satisfy \(e_{ij}-e_{kl}=a_i+a_j-s\). Remove the forced positive part on each edge, using the *primitive* pair bracket. The remaining monomials have equal multiplicities on each pair of opposite edges, and give degree \(h\) products of the three primitive quartet matchings. Indeed, after sorting \(a_1\ge a_2\ge a_3\ge a_4\), the remaining degree at vertex 1 is \(a_4-(a_1+a_4-s)_+=\min(a_4,s-a_1)\), and all four remaining degrees agree. Rationally the three matching products span a pencil, the two-dimensional space \(H_4\otimes K\). The forced product \(B\) therefore leaves exactly \(\operatorname{Sym}^h(H_4\otimes K)\). This also proves the admissibility criterion above, including \(a=0\).
+
+Choose any primitive quartet matching \(F\). Products of primitive brackets in disjoint variables are primitive in the ambient polynomial ring. Complete \(F\) to an \(O\)-basis \(F,G\) of \(H_4\). The one-dimensional quotient by \(OF\) gives \(P_4=OF+O\delta G\). Since \(H_4\) is saturated, its two basis vectors remain independent as polynomials modulo \(p\). Their ratio is nonconstant in a purely transcendental field over \(\mathbf F_p\), hence transcendental over \(\mathbf F_p\). Thus \(\bar F^{h-j}\bar G^j\), \(0\le j\le h\), are independent. Each forced bracket is primitive and their product remains nonzero over the residue field, even when factors share variables. It follows that \(BF^{h-j}G^j\) gives a saturated basis, realizing the full rational rank. For ordinary products the corresponding basis is \(BF^{h-j}(\delta G)^j\), since every residual quartet matching can be placed independently. This proves the two-lattice formula after identification of all copies.
+
+* Returning to separate slots without dividing by factorials
+:PROPERTIES:
+:CUSTOM_ID: fusion
+:ID: org:01a239c4-6166-755c-a3d3-842d6ffdce87
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+Here is a general way to lift a result on symmetric powers back to tensor slots. It uses actual polynomials and their integral lifts. Exactness of an invariants functor in residue characteristic would be insufficient.
+
+In a run of equal lattices merge a block of \(s\ge1\) copies with the next singleton by identifying their variables, the multiplication \(\operatorname{Sym}^s L\otimes L\to\operatorname{Sym}^{s+1}L\). On the ambient integral polynomial lattices its kernel is the primitive bracket in the two variables times \(\operatorname{Sym}^{s-1}L\). In a basis \(x,y\), a pair \(P,Q\) with \(xP+yQ=0\) has the form \((-yR,xR)\) over \(O[x,y]\), also with the other polynomial variables present. Rationally the bracket is invariant, so division identifies the kernel on the saturated Hodge lattice with the saturated Hodge lattice in the lower weight. The planar basis proves the same kernel statement on the ordinary-product lattice. The diagrams killed by the merge have exactly one arc from the block to the singleton. Deletion bijects them with the diagrams in weight \(s-1\). Conversely, add the last opening in the block and close it at the singleton. Surviving diagrams map bijectively to the merged diagrams by their closing counts. This proves exactness for ordinary products integrally.
+
+For the full lattice, construct the lifts explicitly. A placed polynomial means a product of primitive pair brackets and copies of \(G\) on disjoint original slots, evaluated after the indicated identifications. In the fully identified basis just constructed, each vector is one such polynomial with \(j\) copies of \(G\); its \(\delta^j\)-multiple lies in ordinary products. Induct first on total slot number, and for fixed number move from more identifications to fewer. At a merge, lift each basis vector of the merged block by using its original placement before identifying that block with the singleton. Keep the basis vector's \(j\). Include the primitive bracket times every basis vector in the lower-weight kernel, realized by assigning the two removed slot copies to that bracket. This gives a placed polynomial again. The images are a basis downstairs, and the kernel vectors are a basis of the entire kernel. Hence these vectors form an integral basis upstairs and prove surjectivity on the saturated invariants. For their \(\delta^j\)-multiples the same argument gives a basis of ordinary products: subtract the weighted lifts of their images, then use the ordinary-product kernel equality. This compatible lifting is essential; an extension of Smith groups need not split on its own.
+
+Processing \(n\) copies of one type gives paths from 0 to \(a=n-2k\) by positive or negative unit steps, never below zero. Multiplication raises the symmetric weight, and removal of a bracket lowers it. At zero only the upward step exists. By reflecting paths at their first visit to \(-1\), the number ending at \(a\) is \(b(n,k)\). The choices for four types are independent. This proves both the Smith formula and generation by placed quartet classes. The same lifting argument works for more types whenever a saturated basis in each fully identified multidegree and compatible placed lifts with their ordinary-product multiples are supplied. For four types the cross-ratio pencil supplies them explicitly.
+
+* Returning to actual complex elliptic products
+:PROPERTIES:
+:CUSTOM_ID: cycles
+:ID: org:01a239c4-6166-755c-a3d3-842c5b33bf12
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+In the mutually isogenous non-CM case take \(F\) to be a fixed product of the two global primitive pair classes. It is primitive over \(\mathbf Z\); complete it to a global basis \(F,G\) of the rank-two quartet lattice. Then \(P_4=\mathbf Z F+\mathbf Z DG\) and the same \(F,G\) work at every prime. The [[file:report--grassmannian-normalization.org::#four][quartet realization]] gives \(G\), up to sign, as the integral four-singleton projection of \([Y]\) for a connected abelian surface in this *fixed product*. It uses row balancing before taking that projection. All other Künneth components of \([Y]\) have at most two singleton slots; each is a divisor product including the appropriate point factors. Thus the unprojected \([Y]\) generates equally well. Integral Künneth projectors on curves and reordering the actual labelled factors realize every placement in the theorem.
+
+For multiple non-CM isogeny classes the Hodge group and the saturated integral tensor invariants factor, as in the [[file:report--free-row-generation.org::#products][isogeny-class reduction using Imai]]. Each non-CM class among four mixed curves occupies at most three vertices, for which the [[file:report--integral-hodge-matchings.org::#tree][three-leaf criterion]] gives divisor generation. The [[file:report--integral-hodge-matchings.org::#cm][CM elliptic-slot theorem]] handles CM powers and unequal orders. A double cohomology slot contributes the integral point of its elliptic factor.
+
+On any product of elliptic curves divisors are integral combinations of abelian-subvariety classes in cohomology: the single-factor terms are points, and the mixed \(H^1\otimes H^1\) terms come from graphs of homomorphisms between the two curves after subtracting single-factor classes, by the integral correspondence between such classes and homomorphisms of their Jacobians. Pullbacks under coordinate projections preserve this description for the surface as well. Products of these subgroup classes remain sums of subgroup classes. General translates either do not meet or meet transversely in translates of their connected intersection components; translation preserves cohomology and the components have multiplicity one over \(\mathbf C\). This proves the assertion about representatives by signed sums of abelian subvarieties.
+
+For the exponent, each \(G\) uses one slot of every type, so \(j\le\min n_i\) in any Künneth block. Take \(\min n_i\) singleton copies of each curve, with the unit in the remaining slots; the tuple with all \(k_i=0\) has \(h=\min n_i\) and attains that bound. The largest Smith factor is exactly the claimed power of \(D\).
+
+There is also a local-to-global consequence with arbitrarily many globally different elliptic curves. If in each non-CM isogeny class at every prime the actual labelled lattices occupy at most four local homothety classes, the integral Hodge rings of all powers are generated by divisors and pullbacks of classes from four-factor subproducts. Choose a generating set for each *actual* four-factor integral Hodge lattice and place its geometric representatives. Locally these span the entire quartet lattice even when the four type representatives change with the prime. Homotheties preserve both primitive lattices and disjoint products up to units. Equality at every prime gives equality integrally. This argument chooses no global surface simultaneously representing different quartet supports.
+
+* Checks and remaining questions
+:PROPERTIES:
+:CUSTOM_ID: checks
+:ID: org:01a239c4-6166-755c-a3d3-842b8b6aaf90
+:ADDED: [2026-12-02 Wed 19:38]
+:END:
+
+The proof is independent of a calculation. The [[file:four-type-powers.gp][direct exterior-tensor check]] places the two explicit quartet surfaces on a duplicated binary quartet and a duplicated ternary star, using the [[file:quartet-transfer.gp][actual connected-image normalization]]. The [[file:four-type-powers.json][exact Smith data]] give successive nonunit factors \(2,4\), then \(2\), then none as zero, one and two copies of the binary surface are allowed; for the ternary case the corresponding results are \(9,81\), then \(9\), then none. In the last stage a single product of two disjoint surface classes suffices. For the binary case native Ergodis independently reduces the raw generator supports and obtains ranks 12, 13 and 14; the determinant and input-column generation are shared. PARI/GP 2.17.3 computes the full Smith groups, including the ternary factors. The [[file:four-type-powers.sha256][manifest]] covers the 1,960-byte checker, its 327-byte output and the 5,682-byte shared routines. Run from the Othello root.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1311/four-type-powers
+gp -fq -s 512M "$base.gp" </dev/null | cmp - "$base.json"
+sha256sum -c "$base.sha256"
+C1311_FOUR_TYPE_RANKS=1 gp -fq -s 512M "$base.gp" </dev/null | (
+  count=0
+  while IFS= read -r job; do
+    expected=$(jq -er .expected <<< "$job")
+    rank=$(jq -c .input <<< "$job" | ergodis binary-linear-distance --input /dev/stdin | jq -er .rank)
+    test "$rank" = "$expected"
+    count=$((count+1))
+  done
+  test "$count" = 3
+)
+#+end_src
+
+| Mystery | Resolution or remaining gate |
+|---------+-----------------------------|
+| Can the order of the divisor defect grow without requiring higher-degree generators? | Yes. One fixed surface suffices for every power while the exponent is exactly \(D^n\). |
+| Which part of the tree controls ordinary matchings in higher arity? | A circular order compatible with the tree gives a diagonal basis relative to the central lattice and an exact class-order test. |
+| Why do four types suffice? | After identifying variables, the quartet has one cross-ratio. A saturated pencil has independent residual powers. Primitive determinant kernels restore all labelled slots with their integral multiplicities. |
+| What is the first obstruction beyond four types? | Five types already admit a [[file:report--grassmannian-normalization.org::*A repeated slot still needs a threefold][six-slot class outside all lower products]]. The collapsed five-variable spaces require control of polynomials in two moduli parameters and their integral lifts. A reduction of the number of leaves alone does not identify different lattices on one arm. |
+| Is the eight-slot theorem complete? | This proof covers any finite depths with at most four occupied vertices per prime, and thus \(P=H\) for the quotient by all proper Hodge products in these octets. Arbitrary configurations with five to eight types still require an argument, apart from the previously settled families. |
