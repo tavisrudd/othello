@@ -98,3 +98,8 @@ Steps.
    section 7; identifier for the Proposition A.1 certificate.
 5. Fresh =gpt-6-astra= cold read of the merged paper (and the companion);
    then mirror sync, README and summary updates, author asked about release.
+
+Author steer (2026-12-03): priority first. Put the codimension-four theorem
+into Paper A now with a complete proof, enough to stamp priority with a
+draft release; restructuring and a companion split may follow later. Step 3
+moves after the release. Novelty wording still waits for the audit addendum.
