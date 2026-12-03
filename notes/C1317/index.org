@@ -63,6 +63,23 @@ and its README.
   confirmation, axiom audit, and the full-closure prose review gate before
   any claim that a module backs the paper.
 
+Design principle (user direction 2026-12-02): formalize human-readable,
+structural, explanatory proofs, not large certificates. The Lean proof of
+record should mirror the conceptual argument a referee reads.
+- Prefer the compressed structural routes in the Fable review
+  (=notes/C1311/report--fable-review.org=, sections "Compression
+  opportunities" and "Why: structural explanations"): the four-lemma main
+  theorem (class formula, balancing, one free-row lemma, separation), the
+  one-line separation argument, a single correspondence-closure lemma, one
+  shared unit-leading-word / ballot lemma, the Catalan count by injection,
+  and the local content lemma (norm form = e! times a product mod p).
+- A certificate is admissible only where no structural proof is known;
+  it must be small and explained (e.g. ranks mod 2 and 3, a single unit
+  minor), never a large HNF or Smith-form dump. Each one is listed in the
+  plan with the structural proof that would retire it.
+- Plans rank targets by explanatory value first and machine cost second,
+  and say for each claim why it holds, not only that it is checked.
+
 * TODO Plan Lean formalization for the Sym^5 Fano-cycle Selmer paper
 :PROPERTIES:
 :ID: org:01a239b1-2909-75db-947e-944688409b59
