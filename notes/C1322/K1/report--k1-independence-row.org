@@ -1,0 +1,203 @@
+#+title: C1322 K1 — the missing entry of B at 97 and a third row at 653
+#+date: 2026-12-02
+
+* Result
+
+The lower bound of the Selmer basis theorem for 176c2 uses the mod-7
+Frobenius-graph matrix of the two rational Fano cycles \(A\) (pencil at
+\(z=-11\), through the degree-three Vélu map) and \(B\) (reciprocal pencil
+at \(w=729/z\), through the isomorphism with scale \(3u/z\), \(u=7\)).
+Logs are on the minimal model \(y^2=x^3-x^2-77x+289\) against the
+lexicographically first affine point of order seven, exactly as in
+=notes/C1308/rational_pair_97.py=.
+
+| Prime | \(p \bmod 7\) | \(A\)         | \(B\)         | Logs \((A,B)\) | Status                          |
+|-------+---------------+---------------+---------------+----------------+---------------------------------|
+|    23 |             2 | \(O\)         | \((0,6)\)     | \((0,1)\)      | both entries recomputed (K1)    |
+|    97 |             6 | \((60,2)\)    | \(O\)         | \((3,0)\)      | \(B\) entry new (K1)            |
+|   653 |             2 | \((262,644)\) | \((262,9)\)   | \((5,2)\)      | new row (K1)                    |
+
+1. The missing entry is \(*=0\): both markings \(r=\pm39\) of the reciprocal
+   source at 97 have projected root-graph log 0 modulo 7 (raw
+   coordinates \((0,0,5,1,2)\) and \((0,0,6,2,2)\) against the detector row
+   \((0,2,2,5,3)\)), so \(B\) reduces to \(O\) at 97.
+2. The 23/97 determinant is therefore \(\det((0,1),(3,0))=-3=4\bmod 7\),
+   as published. It now survives an error in either zero: the determinant
+   is \(a\cdot *-3\cdot1\), which equals \(-3\) if \(a=0\) (the published
+   \(A\)-entry at 23) or if \(*=0\) (the new \(B\)-entry at 97). The two zeros
+   come from different sources, primes and markings. What the 23/97 minor
+   still needs is the two nonzero entries \(B_{23}=1\) and \(A_{97}=3\).
+3. The \(A\)-entry at 23 was recomputed with a different line enumerator
+   than the original \(z=81\) (minus-nineteen) computation, and every star
+   coordinate was rechecked by the second incidence evaluator (chords
+   over every geometric line), which had not been run at 23 before; see
+   "What is shared". It is zero again,
+   with the same raw coordinates \((3,4,5,4,4)\) and \((1,4,3,2,4)\) that
+   the cold referee quotes.
+4. The new row at 653 is \((5,2)\), both entries nonzero: root-graph logs
+   1 for \(A\) (both markings \(s=\pm51\)) and 2 for \(B\) (both markings
+   \(r=\pm231\)), mapped to \((262,644)\) and \((262,9)=-(262,644)\) on the
+   minimal model, against the generator \((42,103)\). The three minors
+   are
+   | Rows      | Determinant mod 7 |
+   |-----------+-------------------|
+   | 23, 97    | 4                 |
+   | 23, 653   | 2                 |
+   | 97, 653   | 6                 |
+   The 97/653 minor \(3\cdot2-*\cdot5\) does not use \(A_{23}\) at all, and
+   the 23/653 minor \(a\cdot2-1\cdot5\) does not use \(*\). Writing
+   \(a=A_{23}\), \(b=B_{97}\) for the two measured zeros, all three minors
+   vanish only for \(a=6\), \(b=4\) simultaneously (then every row is a
+   multiple of \((6,1)\)). So rank two modulo 7 now survives an error in
+   either zero alone; it fails only if both independently recomputed zeros
+   are wrong in that one correlated way.
+
+No tested pair of rows has determinant 0 modulo 7; the theorem is not
+contradicted. The certificate's =rank_mod_7= is 2.
+
+* Why * was not computed, and the choice of the third prime
+
+Nothing blocked it. The C1308 report states the entry is immaterial to the
+determinant once \(A_{23}=0\), and computing it is the same
+\(\approx 4\)-minute run as the \(A\)-entry, with the reciprocal marking
+\(r=\pm39\) (\(r^2=66=729/(-11)\bmod 97\)) in place of \(s=\pm38\).
+
+A complete further row needs a prime \(p\) at which (i) \(-11\) is a
+square, so both markings of both sources split (\(729\) is a square);
+(ii) \(7\) divides \(\#E(\mathbf F_p)\) exactly once; (iii)
+\(p\not\equiv1\bmod7\), so the elliptic Frobenius eigenvalues \(1,p\) are
+distinct; (iv) the C1308 detector row recovers the graph functional from
+the fixed-line measurements (=detector_rows.reduce_equations=); and (v)
+the marked cubics are smooth. The certificate's =prime_scan= field lists
+every prime \(5\le p<1500\), \(p\ne11\), passing (i)–(iii). Condition (iv)
+holds exactly for the listed primes with \(p\equiv2,4,6\bmod7\) and fails
+for \(p\equiv3,5\) (the 59 obstruction of =reciprocal_pair.json= is one
+case of this). Hence the eligible primes below 1500 are
+23, 97, 653, 1087, 1409, 1453, and 653 is the cheapest third prime;
+condition (v) was checked for all four markings at 653. Search domain and
+stop condition: primes below 1500, stopping at the first eligible prime
+after 97.
+
+At 653 the C1308 line enumerator is infeasible as written: it tests all
+pairs of points of two affine charts (\(O(p^4)\), about \(1.8\cdot10^{11}\)
+pairs per class) and materializes \(p^3\) chart points (about 11 GB).
+=k1_lines.py= enumerates the same lines in \(O(p^3)\): for each point
+\(a\) of the first chart and each \(b_2\), the linear condition
+\(T(a,a,b)=0\) eliminates one coordinate of \(b\), the quadratic condition
+\(T(a,b,b)=0\) is solved by a square-root table, and \(C(b)=0\) is tested;
+degenerate cases fall back to the direct test. It returns the same set of
+reduced echelon bases as =batched_lines= on all 16 class/marking cubics at
+23 and 97 (=--cross-check= in the replay below), and at every prime the
+fixed-line count is asserted against the Lefschetz formula inside
+=fixed_class=.
+
+A second obstacle at 653 is in the C1308 evaluator itself: it picks each
+Frobenius orbit's key by =min()= over the remaining set, which is quadratic
+in the number of lines (hours per class at 653). =k1_fixed_class.py= is a
+verbatim copy of =twist_fixed_lines.fixed_class= (the source lines are
+pinned by hash) with that one loop header replaced by a single sort; it
+visits the same keys in the same order, and its outputs at 23 and 97 are
+byte-identical to those of the original function.
+
+* Method
+
+Per marking, =k1_marked_sums.py= runs the C1308 evaluator
+=twist_fixed_lines.fixed_class= (through the copy above) on the root
+model (divisor 1) for the four nontrivial conjugacy classes, one process
+per class (=--workers=; the output does not depend on it). That evaluator asserts the
+fixed-locus count, sums both conic incidences orbit by orbit in a
+quadratic splitting field, checks Frobenius compatibility of every orbit
+and compares one transverse edge against the relative chord. With
+=--chords= it also recomputes all five star coordinates with the C1308
+second-verifier chord formula (=rational_pair_chords.edge_value=),
+summed over every geometric fixed line in the line's own field of
+definition, and asserts equality.
+
+=k1_independence_row.py= then, per prime: checks eligibility; derives the
+detector row; checks the reduction pattern and raw relations; forms the
+seven-primary root point; transports \(A\) by \(9\phi\) and \(B\) by
+\((x,y)\mapsto(x/c^2,y/c^3)\), \(c=3u/z\), after asserting
+\(B_w=C_z^{(c^2)}\) coefficientwise; asserts the two markings of each
+source agree; takes the half-trace; maps to the minimal model by
+\((X,Y)\mapsto((X+192)/24^2,Y/24^3)\); and takes the log. It asserts
+agreement with the three entries published in
+=notes/C1308/rational_pair_97.json= and computes every \(2\times2\) minor.
+
+* What is shared with the original verifier and what is independent
+
+Shared (trusted boundary): the C1307 fixed-line descent
+(=descended_basis=, =cubic_coefficients=, class representatives), the
+C1308 fixed-class evaluator and chord formula, the C1307/C1308 detector
+row (cup matrix and graph projection), the transport conventions (Vélu
+kernel, factor 9, scale \(3u/z\), minimal-model isomorphism) and the
+arithmetic-diagonal argument that makes the graph a functional on the
+global class. A systematic error in the detector row or in the graph
+argument would affect all rows alike; this control does not test them.
+
+Independent of the original \(A_{23}\) computation: the line enumerator
+(=k1_lines=, not =fixed_lines.rational_lines=) and a second incidence
+evaluation (chords over all geometric lines instead of conic incidences
+over Frobenius orbits). The elliptic model differs (root model, divisor 1,
+instead of the divisor-12 short model) but is not an independent choice:
+the scaling \((x,y)\mapsto(144x,1728y)\) carries the old generator
+\((0,2)\) to the new one \((0,6)\), and the full raw logs modulo 21 agree
+entry for entry, a consistency check on the transport. The \(B_{97}\)
+entry and the 653 row are new measurements; at 653 the enumerator is
+=k1_lines= and one marking per source is chord-checked.
+
+* What remains
+
+1. A fourth eligible row (next prime 1087, then 1409, 1453) would give a
+   minor with no zero entry at all and remove the correlated two-zero
+   failure mode. Cost scales as \(p^2\) per line count; 1087 is about
+   \(2.8	imes\) the 653 run.
+2. The detector row, the graph argument and the transport conventions are
+   shared with C1308 (see above); this control does not test them.
+
+* Replay
+
+From =notes/C1322/K1= (SageMath 10.9 from =nixpkgs#sage=, Python 3.13.17,
+NumPy 2.4.4):
+
+#+begin_src sh
+set -o pipefail
+S="nix shell nixpkgs#sage -c sage -python"
+for a in "23 z 9" "23 z -9" "23 w 3" "23 w -3"; do set -- $a
+  $S k1_marked_sums.py $1 $2 $3 --enumerator k1 --chords --cross-check \
+    | cmp - data/$1-$2-$3.json; done
+for a in "97 z 38" "97 z -38" "97 w 39" "97 w -39"; do set -- $a
+  $S k1_marked_sums.py $1 $2 $3 --enumerator batched --chords --cross-check \
+    | cmp - data/$1-$2-$3.json; done
+for a in "653 z 51 --chords" "653 z -51" "653 w 231 --chords" "653 w -231"; do set -- $a
+  $S k1_marked_sums.py $1 $2 $3 --enumerator k1 $4 | cmp - data/$1-$2-$3.json; done
+$S k1_independence_row.py | cmp - k1_independence_row.json
+sha256sum -c SHA256SUMS
+#+end_src
+
+Run times on this host: 23: about 15 s per marking; 97: about 4 min per
+marking with chords and enumerator cross-check; 653: 47–54 min wall per
+marking with four class workers (8000–9000 s CPU), resident memory below
+0.5 GB; assembly and prime scan: about 10 s. The 653 data were produced by
+=k1_marked_sums.py= before the =--cross-check= flag was added; the flag
+defaults off and leaves the output unchanged (the 23 and 97 outputs were
+regenerated byte-identically with the final script).
+=SHA256SUMS= pins the K1 scripts, the per-marking data, the certificate
+and every imported C1307/C1308 module and input by relative path.
+
+* Mystery ledger
+
+1. Both zeros sit on the diagonal pattern: \(A\) vanishes at 23
+   (\(p\equiv2\)) and \(B\) vanishes at 97 (\(p\equiv6\)). At 653 (\(p\equiv2\), like 23) neither
+   vanishes, so the zeros are not forced by \(p\bmod7\). At 653 the two
+   points are negatives of each other, \(B=-A\).
+   Open: why each prime kills a different cycle at 23 and 97, and whether
+   \(B=-A\) at 653 reflects the deck involution \(u\mapsto-u\) (which fixes
+   \(A\) and negates \(B\)). Owner: the C1322 draft's discussion of the lower bound; no
+   computation is queued.
+2. The detector row exists exactly for \(p\equiv2,4,6\bmod7\) in the scan.
+   This is a property of the cup-measurement matrix, not of the curve,
+   and agrees with the eigenvalue argument in =notes/C1308/report--reciprocal-pair.org=
+   (59 obstruction). Settled as a selection rule; no proof is recorded here.
+3. The divisor-1 raw logs at 23 equal the divisor-12 ones exactly. Settled
+   by the closeout check: the two lexicographic generators correspond under
+   the model scaling (see "What is shared").
