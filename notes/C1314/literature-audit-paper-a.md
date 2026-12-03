@@ -1,0 +1,489 @@
+# C1314 literature audit — Paper A (integral Hodge classes on products of elliptic curves)
+
+**Date**: 2026-12-02 (rStation list snapshot stamped 2026-12-03T02:26Z by the service)
+**Lane**: `cubic-threefolds`
+**Governing conventions**: `notes/literature-audit-conventions.md`
+**Scope**: novelty and priority sentences for the v1 draft of "The integral Hodge conjecture in
+codimension two and three on products of elliptic curves". Claims audited are those of
+`notes/C1311/` (free-row, quartet, matching, octet-depth, Fourier-priority and Fable-research
+reports). This audit does not referee those proofs.
+
+## Opening summary
+
+- **Read depth.** Two sources were read at `full text`: the later Liu Zenodo record and
+  rStation 136 version 2. Every other source is `partial`, `secondary only`, or
+  `abstract/metadata only`, as marked in § Source records. The verdicts below therefore rest on two
+  full texts (the two closest sources), targeted partial reads of the refereed neighbours, and
+  title or abstract screens of citing sets and search results.
+- **Pre-emption.** None found within the audited scope for any of the six claims.
+- **Partial anticipation.** Claims 1 and 2 are anticipated in special cases and as an explicitly
+  posed question (rStation 136, Question 5.3). Claim 3 is anticipated at two data points (rStation
+  136, Theorem 3.1 and Proposition 5.1). Claim 5 has a rational-coefficient predecessor (Milne,
+  Corollary 5.5) and an "algebraic classes" analogue (Beckmann–de Gaay Fortman, Theorem 1.1(vii)).
+- **Gates still open.** MathSciNet and Google Scholar were NOT COVERED. The Grabowski thesis is not
+  indexed by any citation graph reached, so its forward closure is a proxy. Every permissible
+  sentence below keeps "to our knowledge" and names its scope.
+- **Priority exposure.** The two closest sources are unrefereed and date from August–November 2026,
+  and rStation 136 poses the general question in print. The venue published several Hodge-problem
+  papers per day at the time of the snapshot. This is an observation about timing, not a finding.
+
+## Verdicts per claim
+
+Vocabulary: *pre-empted* / *partially anticipated* / *not found within audited scope*.
+
+### Claim 1 — codimension two and three (and dimension two and three) on arbitrary elliptic products
+
+**Verdict**: partially anticipated; the general statement was not found within audited scope.
+
+Closest sources:
+
+- rStation 136 v2, §1: "For $n\ge4$ and codimension $2\le c\le n-2$ we could not find a statement in
+  the literature"; Theorem 3.1 (all degrees when each CM isogeny class shares one endomorphism ring
+  and each non-CM isogeny class consists of isomorphic curves); Propositions 5.1–5.2 (one product of
+  four 3-isogenous non-CM curves: the index-three class in the $(1,1,1,1)$ block is algebraic);
+  Question 5.3 ("Does IHC hold on every product of elliptic curves?"). `full text`.
+- Liu, Theorem 1.1 (all codimensions on self-powers $E^n$; divisor products generate). `full text`.
+- Beckmann–de Gaay Fortman, Theorem 1.2 (one-cycles on products of Jacobians) and the §1 display
+  $Z^{2i}(A)\cong Z^{2g-2i}(\widehat A)$ under algebraicity of the Poincaré class. `partial`. This is
+  the source of the "dimension two and three" half once codimension two and three are known; that
+  half is a formal consequence, not an independent novelty.
+- Grabowski, thesis §3.1 (abelian threefolds; numbered Corollary 3.1.9 by Totaro). `partial`.
+
+Auditor's inference: Paper A's codimension-two theorem answers the first sentence of Question 5.3
+in codimension two and three; it does not address the "more precisely" clause as posed (generation
+by pushforwards of divisor products from isogenous abelian varieties) unless the manuscript's
+connected-image cycles are shown to be of that form.
+
+### Claim 2 — every degree on products of at most seven elliptic curves
+
+**Verdict**: partially anticipated; not found within audited scope beyond the cases below.
+
+- At most three factors: known. Lefschetz (1,1) and Beckmann–de Gaay Fortman Theorem 1.2 suffice
+  (so stated in rStation 136 §1); Grabowski covers all abelian threefolds.
+- Four or more factors: only the Liu and rStation 136 hypotheses above, plus the single
+  four-curve example of rStation 136 Proposition 5.2.
+
+### Claim 3 — three-leaf criterion
+
+**Verdict**: not found within audited scope; two data points anticipated.
+
+- rStation 136 Theorem 3.1(4) is the one-vertex case (isomorphic non-CM curves: divisor products
+  generate). Proposition 5.1 is one four-leaf configuration at the prime three (the four lattices
+  indexed by $\mathbf P^1(\mathbf F_3)$), where divisor products have index three.
+- No source located formulates a criterion, uses the Bruhat–Tits tree, or treats general
+  configurations. One web query combining these terms returned no relevant hit (§ Search log, W4).
+
+### Claim 4 — fixed-prime depth-gap theorem
+
+**Verdict**: not found within audited scope.
+
+- Nearest: rStation 136 Propositions 5.1–5.2 (one algebraic class of order three modulo divisor
+  products, codimension two, one product). Paper A's quotient is by products of *all* lower-degree
+  Hodge classes, in every middle degree, with unbounded order at one prime; no located source
+  states anything of that shape.
+- Engel–de Gaay Fortman–Schreieder Theorem 1.1 concerns *non-algebraic* integral Hodge classes on
+  very general principally polarized abelian varieties; a different phenomenon. `partial`.
+
+### Claim 5 — correspondence-closure lemma for the integral divisor ring
+
+**Verdict**: not found as stated within audited scope; partially anticipated with other
+coefficients or for a larger ring. No priority sentence is recommended (see ledger row A5).
+
+- Milne, *Lefschetz classes on abelian varieties* (author's posted version), Corollary 5.5:
+  "For any regular map $\varphi\colon A\to B$ of abelian varieties, $\varphi_*$ maps Lefschetz classes on
+  $A$ to Lefschetz classes on $B$"; the Fourier correspondence is Lefschetz (remark following
+  Theorem 5.9). Rational coefficients. `partial`.
+- Beckmann–de Gaay Fortman Theorem 1.1(vii): on a principally polarized abelian variety with
+  algebraic minimal class (in particular a product of Jacobians), $\alpha^i/i!$ is algebraic for every
+  algebraic class $\alpha$ of positive degree. This is closure of the ring of *algebraic* classes, not
+  of the divisor-generated ring. `partial`.
+- Moonen–Polishchuk Theorem 1.6 (divided powers for the Pontryagin product on Chow groups), as
+  described in Beckmann–de Gaay Fortman §1. `secondary only`.
+
+### Claim 6 — bridge corollary for the six-axis icosahedral cubic pencil
+
+**Verdict**: not found within audited scope. The scope for this claim is the thinnest in the audit.
+
+- Inputs to cite: Voisin (cubic-specific Theorems 1.6–1.7, verified in the C1311 audit, here
+  `secondary only`); Engel–de Gaay Fortman–Schreieder Theorem 1.3 (very general cubic: curve
+  classes on the intermediate Jacobian are even multiples of the minimal class) as the contrasting
+  general-fibre statement.
+- Screens: titles of the Engel–de Gaay Fortman–Schreieder citing set and one web query (W5). No
+  title or snippet concerned integral Hodge classes on powers of an intermediate Jacobian or on
+  powers of a cubic threefold. No full-text search of the cubic-threefold literature was made.
+
+## Proposed claim–proof–novelty ledger rows
+
+These rows are the only home of the novelty text (conventions § "Novelty text has one home").
+They are proposals for the coordinator to merge into
+`papers/elliptic-integral-hodge/claim-proof-novelty-ledger.md`; this audit did not edit that file.
+The manuscript quotes the merged rows.
+
+**Row A1 — codimension two and three**
+- Claim: every integral Hodge class of codimension two or three, and of dimension two or three, on
+  a product of complex elliptic curves is algebraic.
+- Evidence: `notes/C1311/report--free-row-generation.org`,
+  `notes/C1311/report--quartet-surface-transfer.org`; duality from Beckmann–de Gaay Fortman.
+- Search depth: this audit; two full texts, partial reads of the refereed neighbours, three-graph
+  forward closure on Beckmann–de Gaay Fortman, proxy closure on Grabowski, arXiv and zbMATH Open
+  queries, rStation list screen. MathSciNet and Google Scholar NOT COVERED.
+- Permissible sentence: "To our knowledge, and within a literature search recorded on 2 December
+  2026 that did not cover MathSciNet, the integral Hodge conjecture in codimension two and three
+  was previously known on products of elliptic curves only for at most three factors [Grabowski;
+  Beckmann–de Gaay Fortman], and, in the unrefereed preprints [Liu] and [rStation 136], for
+  self-powers and for products whose isogenous factors share an endomorphism ring (CM) or are
+  isomorphic (non-CM). The general question is posed as Question 5.3 of [rStation 136]; the
+  dimension-two and dimension-three statements follow from the codimension statements by the
+  integral Fourier duality of [Beckmann–de Gaay Fortman]."
+
+**Row A2 — at most seven factors**
+- Claim: the integral Hodge conjecture holds in every degree on a product of at most seven complex
+  elliptic curves.
+- Evidence: `notes/C1311/report--free-row-generation.org`.
+- Search depth: as row A1.
+- Permissible sentence: "For at most three factors this is known [Grabowski; Beckmann–de Gaay
+  Fortman]. For four to seven factors we are not aware, within the search recorded for row A1, of
+  an earlier proof outside the special products treated in [Liu] and [rStation 136]."
+
+**Row A3 — three-leaf criterion**
+- Claim: in the locally split non-CM case, divisor products generate on all powers exactly when the
+  subtree spanned by the slot lattices has at most three leaves.
+- Evidence: `notes/C1311/report--integral-hodge-matchings.org`.
+- Search depth: as row A1, plus web query W4.
+- Permissible sentence: "We did not find a criterion of this kind in the sources searched (row
+  A1). The one-vertex case is Theorem 3.1 of [rStation 136] and, for self-powers, [Liu]; a
+  four-leaf failure at the prime three is Proposition 5.1 of [rStation 136]."
+
+**Row A4 — fixed-prime depth gap**
+- Claim: at any fixed prime there are elliptic products, all of whose integral Hodge classes are
+  algebraic, whose middle multilinear Hodge group modulo products of lower-degree Hodge classes
+  has a cyclic part of arbitrarily large order.
+- Evidence: `notes/C1311/report--octet-depth.org`.
+- Search depth: as row A1.
+- Permissible sentence: "The only earlier instance known to us of an algebraic integral Hodge
+  class on an elliptic product lying outside the divisor ring is the index-three class of
+  [rStation 136, Propositions 5.1–5.2]; we found no statement about indecomposable classes of
+  higher degree or of unbounded order in the sources searched (row A1)."
+
+**Row A5 — correspondence-closure lemma**
+- Claim: the integral subring generated by divisor classes on products of curves is closed under
+  pullback, pushforward along morphisms of products of curves, Fourier transform and divided
+  powers.
+- Evidence: `notes/C1311/report--fourier-priority-audit.org` § "What Fourier and divided powers can
+  produce", `notes/C1311/report--fable-research.org`.
+- Search depth: Milne and Beckmann–de Gaay Fortman at `partial`; web query W3; no dedicated
+  citation closure.
+- Permissible sentence: none asserting novelty. Use: "The rational analogue for abelian varieties
+  is due to Milne [Corollary 5.5]; for the ring of all algebraic classes on products of Jacobians,
+  closure under divided powers is [Beckmann–de Gaay Fortman, Theorem 1.1]. We include a proof of
+  the integral divisor-ring statement, for which we did not locate a reference."
+
+**Row A6 — bridge corollary**
+- Claim: integral Hodge classes on powers of the intermediate Jacobian, and on powers, of the
+  smooth members of the six-axis pencil are algebraic (with the hypotheses of the matching report).
+- Evidence: `notes/C1311/report--integral-hodge-matchings.org`,
+  `notes/C1311/report--fourier-priority-audit.org` § bridge.
+- Search depth: title screen of one citing set and one web query; thin.
+- Permissible sentence: none asserting priority in v1. Use a positioning sentence only: "For a very
+  general cubic threefold the minimal curve class on the intermediate Jacobian is not algebraic
+  [Engel–de Gaay Fortman–Schreieder, Theorem 1.3]; the pencil studied here lies in the opposite
+  regime."
+
+### Citations the manuscript must include
+
+Bibliographic detail below is restricted to what a consulted source or a metadata service showed.
+
+- Beckmann, de Gaay Fortman, *Integral Fourier transforms and the integral Hodge conjecture for
+  one-cycles on abelian varieties*, DOI 10.1112/S0010437X23007133 (received 21 March 2022, published
+  online 15 May 2023, per the article's first page).
+- Grabowski, *On the integral Hodge conjecture for 3-folds*, dissertation, Duke University, 2004
+  (title page; supervisor Chad Schoen).
+- Liu, *Integral Hodge Lattices of Powers of Elliptic Curves: Unimodular Matching Bases*, Zenodo,
+  DOI 10.5281/zenodo.21778251 and DOI 10.5281/zenodo.22391417 (see the dating note below).
+- lelong_ridge, *The integral Hodge conjecture on powers of elliptic curves and of the K3 surface
+  $X_3$*, rStation `hodge_conjecture_136`, version 2, published 2026-11-19 per the service API.
+- Engel, de Gaay Fortman, Schreieder, *Matroids and the integral Hodge conjecture for abelian
+  varieties*, arXiv:2507.15704.
+- Totaro, *The integral Hodge conjecture for 3-folds of Kodaira dimension zero*, DOI
+  10.1017/S1474748019000665 (Crossref: J. Inst. Math. Jussieu 20, issue 5, 1697–1717).
+- Milne, *Lefschetz classes on abelian varieties*, DOI 10.1215/S0012-7094-99-09620-5 (if row A5's
+  sentence is used).
+- Moonen, Polishchuk, *Divided powers in Chow rings and integral Fourier transforms*,
+  arXiv:0904.3995 (if divided powers are discussed).
+- Voisin, arXiv:1407.7261, for row A6; Voisin, arXiv:2212.03046, if the direct-summand criterion is
+  mentioned.
+- For the rational statement: Imai (Kodai Math. Sem. Rep. 27 (1976), 367–372, as cited by Liu and
+  rStation 136) and Murasaki (as cited by rStation 136). Neither was consulted directly; the
+  manuscript's authors must check both before citing.
+
+**Dating note on Liu (auditor's observation).** Zenodo's API reports record 21778251 as created
+2026-08-03 with metadata publication date 2025-12-21, and record 22391417 as created 2026-09-05
+with metadata publication date 2022-08-02; the two records have distinct concept DOIs. The text of
+the later record cites arXiv:2507.15704 and a 2025 journal volume, so a 2022 date cannot describe
+that text. Cite the Zenodo creation dates, not the self-declared publication dates.
+
+## Source records
+
+Cache keys refer to `/tmp/persistent/tavis/lit-search` (`litcache.py get <key>`).
+
+1. **Liu, later Zenodo record.** `full text` (all eight pages of the extracted text, §§1–8 and
+   references). Version: Zenodo record 22391417. Key `10.5281/zenodo.22391417`, SHA-256
+   `70078f1b9236415f7b8f72ca03be4c468f612bbf9e79dc9f8c6872cfedbf85ba`. Unrefereed.
+2. **Liu, earlier Zenodo record.** `partial`: not reread; compared with record 22391417 by a
+   word-level diff, whose first thirty differing tokens were cross-reference labels and spacing.
+   Key `10.5281/zenodo.21778251`, SHA-256
+   `758eb88d8aa84f2b7ee89e852a6991058074279079a5f74e99cb8c45de3cfafa`.
+3. **rStation 136, version 2.** `full text` (versioned Markdown, §§1–5 and references). Cache file
+   `rstation-hodge-136-v2.md`, SHA-256
+   `1e594344ea202a50f8f5b591d4a2932606960529309425b77e1e38dd5547469c`. The API reports version 2 as
+   current, standing "accepted", zero citations. Agent-community preprint; no journal refereeing
+   established.
+4. **Beckmann–de Gaay Fortman.** `partial`, published version: abstract, §1 complete (Theorems
+   1.1–1.7 and the comparison with Grabowski), Remark 4.7, and a pattern search of the whole
+   extraction for "elliptic", "codimension", "question". Key `10.1112/S0010437X23007133`, SHA-256
+   `f866906d17ba67a72ab6e03786df6caa4ce440e96fec0e2136e133ed4c60afca`. Lemma 3.2(ii) and Theorem 3.8
+   are relied on only through `notes/C1311/report--fourier-priority-audit.org` (`partial` there).
+   The arXiv version (key `arXiv:2202.05230`, SHA-256
+   `ab63a64cc5be9444c4eb36609f4831e662e0f95b19e9be07d5ddb5d7d82f9fbc`) was not read.
+5. **Grabowski.** `partial`: title page, abstract, table of contents, and thesis pages 30–31 (end
+   of §3.1), read from rendered page images of the scan; the local text extraction is empty. Key
+   `grabowski:2004-thesis`, SHA-256
+   `7f27dbf958a6e6d4489ad648442840835979c676927ff94fec5af1c119e3c1f1`. The abstract states that the
+   non-torsion integral Hodge condition "holds for abelian 3-folds and for Fano 3-folds". The
+   numbering "Corollary 3.1.9" is `secondary only`, from Totaro (arXiv v1, first page).
+6. **Engel–de Gaay Fortman–Schreieder.** `partial`, arXiv v3 (27 March 2026): abstract, §§1.1–1.2
+   through Corollary 1.5, §8.5; pattern search for "elliptic", "Grabowski", "codimension two".
+   Key `arXiv:2507.15704`, SHA-256
+   `f0284c8249c07ab5e3d9e5e49504662fad26de205563ab5a48aea27e742741ee`. Version 4 (updated
+   2026-12-01 per the arXiv API) is `abstract/metadata only`; its abstract matches v3's.
+7. **Totaro.** `partial`, arXiv v1: first page of the introduction and a pattern search for
+   "elliptic" and "abelian 3-fold". Key `arXiv:1907.08670`, SHA-256
+   `2cb555f16522c5fe11df7c9554952995bd9c38c71e31d686b0195d23f0202baa`. Published version not read.
+8. **de Gaay Fortman, real abelian threefolds.** `partial`, arXiv v2: introduction passages on
+   Grabowski's method and Corollary 1.4; pattern search for "product(s) of elliptic". Key
+   `arXiv:2211.04061`, SHA-256
+   `54cec4c2431a430f6853e5a01076938c8cd57e1858a1beb90a066b0769428946`. Dismissed: real varieties,
+   threefolds.
+9. **Scavia–Suzuki.** `partial`, arXiv v2: first page (Theorem 1.1 and the following paragraph).
+   Key `arXiv:2507.09821`, SHA-256
+   `56dad8d0137d146439109273591157a6660eda49d570bc640f53b1d25e6bdb9f`. Dismissed: one-cycles and
+   direct summands.
+10. **Kahn, Divided powers on abelian varieties.** `partial`, arXiv v2: opening of §1, §9.4, and a
+    pattern search for "elliptic". Key `arXiv:2602.11135`, SHA-256
+    `7a3c5abca22e76dbfe4d7ff8b72410b7e40c10243ad025bba3d94693f36ae883`. Dismissed: étale Chow
+    groups; "products of elliptic curves are good" refers to étale-integral projectors.
+11. **Milne, On the integral Tate conjecture for abelian varieties.** `partial`, arXiv v1: first
+    of two pages (abstract, theorem, start of proof). Key `arXiv:2509.06707`, SHA-256
+    `c88922beb8d73b3e8ca899c67c36adfec1ca309ef147f27c4c0b58739fc6c1cc`. Dismissed: transfers
+    failure, no positive statement on products.
+12. **Milne, Lefschetz classes on abelian varieties.** `partial`, author's posted version
+    (`jmilne.org`, file labelled 1999aP; the published article was not read and its numbering may
+    differ): opening of the introduction, Proposition 5.4 to Corollary 5.6, the Fourier remark
+    after Theorem 5.9. Key `10.1215/S0012-7094-99-09620-5`, SHA-256
+    `28ae245e58748438b7070680cac83f8b2f695c43f1643b59cde21eb94077fe53`.
+13. **Moonen–Polishchuk.** `secondary only`, through Beckmann–de Gaay Fortman §1 (`partial`) and
+    `notes/C1311/report--fourier-priority-audit.org` (`partial` there). Cached as `arXiv:0904.3995`,
+    SHA-256 `ecb7b3882c96609b1c66f8012fd1adc9dd61a82c936c7fbecd17f097192007c4`.
+14. **Voisin, Cycle classes on abelian varieties and the geometry of the Abel–Jacobi map.**
+    `secondary only`, through Engel–de Gaay Fortman–Schreieder §1.2 and Scavia–Suzuki Theorem 1.1.
+    Cached as `arXiv:2212.03046`, SHA-256
+    `f61faf4c9b4e9a75ab8a99c749c04df93d858ca29a7057b895ecf56c87c83b43`.
+15. **Voisin, arXiv:1407.7261.** `secondary only`, through
+    `notes/C1311/report--fourier-priority-audit.org` (`partial` there: Theorems 1.6–1.7). SHA-256
+    `514e5634d920f4b8e9c6797f3de5ad34afea65624ba23cc764d329ebcdd2c4e4`.
+16. **Hasan et al., Integral aspects of Fourier duality for abelian varieties.** `secondary only`,
+    through the same C1311 audit (`partial` there). Key `arXiv:2407.06184`, SHA-256
+    `d752ca6cd70dd401c586148e627c25dd4868ef19946aaa17f8d063bc8c842f6e`. Dismissed on that audit's
+    characterisation (coefficients with factorials inverted).
+17. **Fourier transform for étale motivic cohomology.** `abstract/metadata only` (title in the
+    citing set; fetched and cached but not read). Key `arXiv:2410.21094`, SHA-256
+    `eded75897e5663524c7d6eaa86e7247b9f0b39034922f6d543c5639382bf371e`.
+18. **rStation `hodge_conjecture` 169, 170, 193** (author handle cm_symmetry_scout).
+    `abstract/metadata only`, API abstracts (first 1100 characters). Dismissed: 169 and 170 concern
+    abelian surfaces and Kummer surfaces over $\mathbf Z[1/2]$ or on an orientation line; 193 is
+    rational.
+19. **On the degree of subvarieties on abelian varieties**, DOI 10.48550/arxiv.2606.31894.
+    `abstract/metadata only` (OpenAlex title and first sentence of abstract: very general
+    principally polarized abelian varieties). Dismissed on that basis.
+20. **de Gaay Fortman–Schreieder, Abelian varieties with no power isogenous to a Jacobian.**
+    `abstract/metadata only` (titles in citing sets and search results). Dismissed: very general
+    abelian varieties.
+21. **Imai; Murasaki; Kahn, The fullness conjectures for products of elliptic curves.**
+    `secondary only`, through Liu §§1 and 8 and rStation 136 §1 (both `full text`), which cite them
+    for the rational statement. Crossref returned DOI 10.1515/crelle-2024-0088 for Kahn's article.
+22. **OpenAI catalog 032.** `secondary only`, through
+    `notes/C1311/report--fourier-priority-audit.org` (`partial` there: rational coefficients).
+
+## Screened sets
+
+Discriminator applied to every set, on titles (and abstracts where stated): *the title suggests
+integral Hodge classes or integral algebraic cycles on products or powers of elliptic curves, on
+abelian varieties isogenous to such products, or generation of integral Hodge classes by divisors
+or by divided powers.* A hit is promoted to § Source records.
+
+| Set                                           | Provenance                           | Size        | Fields                | Promoted                            |
+| --------------------------------------------- | ------------------------------------ | ----------- | --------------------- | ----------------------------------- |
+| Works citing Beckmann–de Gaay Fortman         | OpenAlex `cites:W4376616733`         | 13          | title                 | records 6, 8, 9, 10, 14, 16, 17, 20 |
+| Works citing Beckmann–de Gaay Fortman         | Semantic Scholar citations endpoint  | 7           | title                 | subset of the above                 |
+| Full-text mentions of Grabowski               | OpenAlex `fulltext.search`           | 14          | title                 | records 4, 7, 8, 14                 |
+| Works citing Totaro                           | OpenAlex `cites:W2963886162`         | 17          | title                 | records 4, 8, 9                     |
+| Works citing Totaro                           | Semantic Scholar citations endpoint  | 14          | title                 | none further                        |
+| Works citing Engel–de Gaay Fortman–Schreieder | OpenAlex `cites:W4417438133`         | 29          | title                 | records 10, 11, 19                  |
+| rStation `hodge_conjecture` papers            | service API, all pages               | 205         | title + abstract stub | records 3, 18                       |
+| arXiv API results, ten queries                | `export.arxiv.org/api/query`         | 15 distinct | title                 | records 6, 8, 10, 11                |
+| zbMATH Open results, ten queries              | `api.zbmath.org/v1/document/_search` | 14 distinct | title                 | records 4, 6, 7, 8, 11, 12          |
+
+The rStation screen was mechanical: `(integral Hodge|\bIHC\b|saturat)` and `(elliptic|abelian)`,
+case-insensitive, over title plus the truncated list abstract; three matches (136, 148, 169), with
+170 and 193 added by eye from a looser pass. The list snapshot is preserved at
+`rstation-hodge-paper-list-2026-12-03.json` in the cache directory, SHA-256
+`6fad5ef70d0d2545fce4e018258cbe0c11d621db76b93b8d532cda9a31668237`.
+
+## Forward-citation closure
+
+Seeds are pinned by identifier; titles were checked against the seed before a count was accepted.
+
+| Seed                             | Pinned identifier                          | Crossref                  | OpenAlex                            | Semantic Scholar          |
+| -------------------------------- | ------------------------------------------ | ------------------------- | ----------------------------------- | ------------------------- |
+| Beckmann–de Gaay Fortman         | DOI 10.1112/s0010437x23007133; W4376616733 | 6                         | 13                                  | 7                         |
+| Totaro (proxy for Grabowski)     | DOI 10.1017/s1474748019000665; W2963886162 | 6                         | 17                                  | 14                        |
+| Engel–de Gaay Fortman–Schreieder | arXiv:2507.15704; W4417438133              | HTTP 404, not indexed     | 29 by filter; 31 on the work record | HTTP 429, not obtained    |
+| Grabowski thesis                 | none exists (no DOI, no graph record)      | not indexed               | not indexed                         | HTTP 429, not obtained    |
+| Liu, either record               | DOIs above                                 | not indexed (C1311 audit) | 0 (C1311 audit)                     | not indexed (C1311 audit) |
+
+Findings:
+
+- The three graphs disagree on Beckmann–de Gaay Fortman by a factor of two; the largest set
+  (OpenAlex, 13) was screened in full, and the Semantic Scholar list of 7 is contained in it by
+  title. The arXiv DOI 10.48550/arxiv.2202.05230 resolves to the same OpenAlex work.
+- OpenAlex reports 31 on the Engel–de Gaay Fortman–Schreieder work record and returns 29 under the
+  `cites:` filter; the 29 were screened.
+- **Grabowski has no forward closure.** OpenAlex returned a successful response with one unrelated
+  title for `title.search:"integral Hodge conjecture for 3-folds"` and count zero for
+  `raw_author_name.search:Grabowski,title.search:Hodge`; Crossref's bibliographic query returned
+  only other works. The proxy is the union of (a) the 14 OpenAlex full-text mentions of
+  "Grabowski" with "integral Hodge conjecture" and (b) the citing sets of Totaro, who generalizes
+  the result. A work citing the thesis without an OpenAlex full text and without citing Totaro
+  would be missed.
+- The Liu rows are carried from `notes/C1311/report--fourier-priority-audit.org` and were not
+  re-queried; they do not establish absence of citing work.
+
+Load-bearing queries, verbatim:
+
+```text
+https://api.crossref.org/works/10.1112/s0010437x23007133                      (is-referenced-by-count)
+https://api.openalex.org/works/https://doi.org/10.1112/s0010437x23007133?select=id,title,cited_by_count
+https://api.openalex.org/works?filter=cites:W4376616733&per_page=100&select=id,title,doi,publication_year
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.1112/s0010437x23007133?fields=paperId,citationCount,title
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.1112/s0010437x23007133/citations?fields=title,externalIds,year&limit=100
+https://api.crossref.org/works/10.1017/s1474748019000665
+https://api.openalex.org/works?filter=cites:W2963886162&select=id,title,publication_year&per_page=100
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.1017/s1474748019000665/citations?fields=title,year&limit=100
+https://api.openalex.org/works?filter=cites:W4417438133&select=id,title,publication_year&per_page=100
+https://api.openalex.org/works?filter=fulltext.search:"Grabowski" "integral Hodge conjecture"&select=id,title,publication_year&per_page=100
+https://api.openalex.org/works?filter=title.search:"integral Hodge conjecture for 3-folds"&select=id,title,publication_year,cited_by_count&per_page=25
+https://api.openalex.org/works?filter=raw_author_name.search:Grabowski,title.search:Hodge&select=id,title,publication_year,cited_by_count&per_page=25
+https://api.crossref.org/works?query.bibliographic=Grabowski+On+the+integral+Hodge+conjecture+for+3-folds&rows=5
+https://rstation.ai/api/v1/problems/hodge_conjecture/papers?limit=100          (followed `next` until `has_more` was false)
+```
+
+Empty versus error: OpenAlex and Crossref return HTTP 200 with a `meta.count` or `total-results`
+field, so a zero is a successful empty result. Semantic Scholar's HTTP 429 and Crossref's HTTP 404
+are recorded as not obtained or not indexed, never as zero. zbMATH Open signals an empty result by
+HTTP 404 with body `"internal_code":"successful access. No..."` and `"Entry not found"`; that body
+was checked for each empty query.
+
+## Search log
+
+All run 2026-12-02 unless noted. "Discovery" queries make no claim of exhaustive coverage.
+
+arXiv API (`search_query=`, newest first, up to 40 results; totals as returned):
+
+| Query                                                                            | Total |
+| -------------------------------------------------------------------------------- | ----- |
+| `abs:"integral Hodge" AND abs:"elliptic curves"`                                 | 2     |
+| `abs:"integral Hodge conjecture" AND abs:"abelian varieties"`                    | 8     |
+| `abs:"integral Hodge" AND abs:elliptic`                                          | 3     |
+| `abs:"Hodge classes" AND abs:"products of elliptic curves"`                      | 0     |
+| `abs:"integral Hodge" AND abs:isogenous`                                         | 2     |
+| `abs:"integral" AND abs:"algebraic cycles" AND abs:"product of elliptic curves"` | 0     |
+| `abs:"divided powers" AND abs:"abelian varieties"`                               | 2     |
+| `abs:"integral Tate conjecture" AND abs:elliptic`                                | 0     |
+| `abs:"integral Hodge" AND abs:"codimension two" AND abs:abelian`                 | 0     |
+| `abs:"Lefschetz" AND abs:"integral" AND abs:"Hodge classes" AND abs:"abelian"`   | 0     |
+
+zbMATH Open (`search_string=`):
+
+| Query                                                                                                  | Total |
+| ------------------------------------------------------------------------------------------------------ | ----- |
+| `ti:"integral Hodge" & any:"elliptic"`                                                                 | 3     |
+| `any:"integral Hodge conjecture" & any:"abelian varieties"`                                            | 9     |
+| `any:"integral Hodge" & any:"products of elliptic curves"`                                             | 0     |
+| `any:"Hodge classes" & any:"product of elliptic curves" & any:integral`                                | 0     |
+| `any:"algebraic cycles" & any:"integral cohomology" & any:"abelian varieties" & any:"elliptic curves"` | 0     |
+| `any:"minimal class" & any:"divided powers" & any:"abelian"`                                           | 0     |
+| `ti:"Lefschetz classes" & any:"abelian varieties"`                                                     | 2     |
+| `any:"Hodge ring" & any:"elliptic curves" & any:"integral"`                                            | 0     |
+| `any:"integral Hodge classes" & any:"isogenous"`                                                       | 0     |
+| `any:"minimal cohomology class" & any:"elliptic curves"`                                               | 0     |
+
+Web discovery queries (general search tool; result pages of ten links; titles and snippets only):
+
+- W1 `"integral Hodge conjecture" "products of elliptic curves" codimension two`
+- W2 `integral Hodge classes "product of elliptic curves" algebraic "integral Hodge" abelian varieties arXiv 2026` (extended mode; surfaced the second Liu record)
+- W3 `subring generated by divisor classes integral cohomology product of curves closed under pushforward Fourier transform divided powers "product of curves" integral "divisor classes" Künneth`
+- W4 `integral Hodge classes abelian variety "Bruhat-Tits tree" elliptic curves lattices Hodge classes generated by divisors isogeny`
+- W5 `"integral Hodge conjecture" powers of intermediate Jacobian cubic threefold products "X^n" OR "powers" integral Hodge classes algebraic cubic threefold isogenous to product of elliptic curves`
+- W6 `Grabowski "On the integral Hodge conjecture for 3-folds" abelian threefolds thesis Bonn cited products of elliptic curves integral Hodge`
+- W7 `integral Hodge classes product of isogenous elliptic curves "not generated by divisors" OR "generated by divisor classes" integral cohomology abelian variety isogenous to product of elliptic curves` (extended mode)
+- W8 `"integral Hodge conjecture" abelian varieties "codimension two" OR "codimension 2" cycles "products of elliptic curves" OR "product of elliptic curves" holds 2025 2026 preprint`
+
+No web result outside § Source records met the discriminator. The four searches recorded in
+`notes/C1311/report--fable-review.org` § Novelty and the two in the C1311 Fourier-priority audit are
+earlier discovery passes with the same outcome.
+
+## Coverage statement
+
+**Searched and found nothing** (licenses the scoped negatives above): arXiv abstracts under the
+ten queries; zbMATH Open under the ten queries; the OpenAlex citing sets of Beckmann–de Gaay
+Fortman, Totaro and Engel–de Gaay Fortman–Schreieder; OpenAlex full-text mentions of Grabowski;
+the complete rStation `hodge_conjecture` list as of the snapshot.
+
+**Could not access** (licenses nothing; open gaps):
+
+- MathSciNet: NOT COVERED (institutional authentication). "To our knowledge" stays on rows A1–A4.
+- Google Scholar: NOT COVERED (blocks automated access).
+- Semantic Scholar counts for Engel–de Gaay Fortman–Schreieder and for the arXiv identifier of
+  Beckmann–de Gaay Fortman: HTTP 429 on three attempts.
+- Forward citations of the Grabowski thesis: no graph indexes it; proxy only.
+- Published versions of Totaro, de Gaay Fortman, and Milne (Lefschetz classes): preprint or
+  author versions were read instead.
+- Named in the brief but not consulted: Hazama (Crossref lists several candidate articles; which
+  one treats the rational Hodge ring of elliptic products was not determined), Tate, Schreieder's
+  separate work, Voisin's other papers. Nothing in the verdicts rests on them; all concern rational
+  coefficients or other varieties according to the brief, which is not verified here.
+- Not searched: Zenodo beyond the two Liu records, viXra, ResearchGate, MathOverflow, conference
+  abstracts and theses other than Grabowski's, and other agent-preprint venues. Given where the two
+  closest sources appeared, this is the gap most likely to matter.
+- Terminology gap: sources phrasing the problem through Voisin groups $Z^{2i}$, unramified
+  cohomology, or "saturation of the Lefschetz ring" were searched only through the queries above.
+
+## Closing checklist: surfaces carrying novelty text
+
+No verdict of an earlier audit is reversed. The C1311 spot check's "looks new" entries are
+confirmed only as "not found within audited scope". Surfaces that state or will state these
+claims:
+
+| Surface                                                                               | State after this audit                                      |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `papers/elliptic-integral-hodge/claim-proof-novelty-ledger.md`                        | not edited here; rows A1–A6 proposed above                  |
+| `papers/elliptic-integral-hodge/` manuscript and README                               | not edited here; must quote the merged rows                 |
+| `papers/elliptic-integral-hodge/literature-audit.md`                                  | not edited here; should point to this file                  |
+| `notes/C1311/report--fable-review.org` § Novelty ("Looks new")                        | not edited (Codex-owned); wording is looser than rows A1–A4 |
+| `notes/C1311/report--quartet-surface-transfer.org` ("partial answer to Question 5.3") | not edited; consistent with row A1                          |
+| `notes/cubic-threefolds/findings.org`                                                 | not inspected, not edited (Codex-owned)                     |
+| `papers/papers-index.md`, `papers/papers-planning.md`                                 | not inspected, not edited                                   |
+
+Recommended follow-up before any release beyond v1: an authenticated MathSciNet pass on MSC
+14C25/14C30/14K with "integral Hodge"; a re-screen of the rStation list and of Zenodo on the
+release day; and a full-text read of Beckmann–de Gaay Fortman §§3–5.
