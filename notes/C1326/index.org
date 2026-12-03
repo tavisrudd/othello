@@ -54,3 +54,16 @@ condition in this task body.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Gate results (2026-12-03).
+- Review (=review--specialization-argument.md=, =29d9bb7a2=): correct; minor
+  fixes only (standard citation for the generic Mumford-Tate group, pin the
+  EdGFS version, repair the LaTeX of section 3 of the C1313 report). Lattice
+  saturation recomputed for d=2,3,4: defect exactly (Z/2)^d.
+- Audit (=literature-audit.md=, =6e2caf141=): d=1 is EdGFS Corollary 1.2 and
+  the product-specialization method is theirs; d >= 2 (simple
+  real-multiplication members, more than one independent Z/2) not found
+  within the stated coverage. MathSciNet and Google Scholar not covered;
+  their announced odd-prime sequel is not yet public.
+- Gate passes, scoped to d >= 2 with d=1 and the method credited to EdGFS.
+  Next: author decision on standalone note versus part of a larger paper.
