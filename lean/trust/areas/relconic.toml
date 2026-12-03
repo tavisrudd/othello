@@ -826,9 +826,7 @@ coverage_rule = "closure"
 # The MDS--CSS transversal-group manuscript exits through one import-only semantic gate and its
 # axiom audit.  Unlike the mixed AME--LU aggregate above, this closure carries only the material
 # that manuscript cites, so its terminals are declared individually and each one records the axiom
-# set the pinned toolchain actually prints.  The three exhaustive native graph counts expose
-# declaration-local evaluation axioms, and the two marginal-moment terminals proved from the star
-# count inherit that axiom.
+# set the pinned toolchain actually prints.
 
 [[gate]]
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometry"
@@ -843,6 +841,12 @@ terminals = [
   "RelativeConicArcs.AMELU.equalPhaseState_hasMinimalComputationalSupport",
   "RelativeConicArcs.AMELU.pauliSymplecticToDual_injective",
   "RelativeConicArcs.AMELU.exists_pauliLabel_pairing_eq_dual",
+  "RelativeConicArcs.AMELU.systematicCrossRatios_map",
+  "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff",
+  "RelativeConicArcs.AMELU.systematicCrossRatios_map_eq_iff",
+  "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity",
+  "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity",
+  "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose",
   "RelativeConicArcs.AMELU.diagonalMultiplier_ne_zero_at",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_self_eq_span_one",
@@ -933,6 +937,36 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometryAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicCrossRatios_map"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicCrossRatios_map_eq_iff"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.isMDSCode634_arcKernel"

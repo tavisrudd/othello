@@ -21,15 +21,9 @@ interfaces.  Their assumptions are ordinary structure arguments, not axioms,
 so they do not appear in the printed dependencies; the gate header states
 which inputs those structures carry.
 
-The three six-party graph cardinalities `card_marginalTriples`,
-`card_marginalStars`, and `card_perfectMatchings` are discharged by exhaustive
-native evaluation and therefore expose declaration-local implementation axioms
-of the pinned toolchain in addition to the standard three.
-`rankFourMultiplicity_eq_sixty_add_concurrency` and
-`not_locallyUnitaryEquivalent_of_ten_vs_atMostSix_concurrences` are proved from
-the star count and inherit its evaluation axiom.  Every other listed
-declaration is checked by kernel reduction and depends on no more than
-propositional extensionality, choice, and quotient soundness.
+The triple, star, and perfect-matching counts use kernel-checked proofs.
+Every listed declaration depends on no more than propositional extensionality,
+choice, and quotient soundness.
 -/
 
 open RelativeConicArcs.AMELU
@@ -115,7 +109,7 @@ open RelativeConicArcs.AMELU
 #print axioms map_pencilZ
 #print axioms admitted_nonGRS_map_iff
 
--- Marginal-moment separator; the three cardinalities use native evaluation.
+-- Marginal-moment separator and cardinalities.
 #print axioms card_marginalTriples
 #print axioms card_marginalStars
 #print axioms card_perfectMatchings

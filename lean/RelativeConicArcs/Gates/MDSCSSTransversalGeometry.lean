@@ -95,14 +95,9 @@ such field into an axiom or into a theorem of the closure:
 
 ## Computational method and trust boundary
 
-Three finite six-party graph cardinalities in the marginal-moment material —
-the triple, star, and perfect-matching counts — are discharged by exhaustive
-native evaluation, which exposes declaration-local implementation axioms of the
-pinned toolchain.  The rank-four multiplicity identity and the marginal-moment
-separator are proved from the star count and therefore inherit its evaluation
-axiom.  Every other terminal listed above is checked by kernel reduction and
-depends on no more than propositional extensionality, choice, and quotient
-soundness.  The axiom audit module accompanying this gate prints the exact
+The six-party triple, star, and perfect-matching counts use kernel-checked
+proofs. Every terminal listed above depends on no more than propositional
+extensionality, choice, and quotient soundness.  The axiom audit module accompanying this gate prints the exact
 dependencies of every terminal this manuscript cites.  Certificate data
 for the finite separators, transport orbits, and party-splitting complements
 lives in the manuscript's evidence package rather than in Lean: the interfaces
