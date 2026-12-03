@@ -1,8 +1,10 @@
 {
   "closure": [
     "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
+    "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
     "RelativeConicArcs.AMELU.ProductUnitaryExponential",
+    "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
     "RelativeConicArcs.AMELU.SiteOperators",
     "RelativeConicArcs.AMELU.TwoUniformDiscreteness",
     "RelativeConicArcs.AMELU.TwoUniformIsometry",
@@ -14,6 +16,7 @@
     "RelativeConicArcs.AMELU.Multipartite.AgreesOffSite": "RelativeConicArcs.AMELU.SiteOperators",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.casesOn": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
+    "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.coefficient": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.ctorIdx": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.exists_nearby_symmetry": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.frobeniusSq_le": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
@@ -31,6 +34,8 @@
     "RelativeConicArcs.AMELU.Multipartite.IsProductOperator": "RelativeConicArcs.AMELU.ProductUnitaryExponential",
     "RelativeConicArcs.AMELU.Multipartite.IsProductOperator.conjTranspose": "RelativeConicArcs.AMELU.ProductUnitaryExponential",
     "RelativeConicArcs.AMELU.Multipartite.IsProductOperator.mul": "RelativeConicArcs.AMELU.ProductUnitaryExponential",
+    "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner": "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
+    "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner.mul_symmetry": "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform": "RelativeConicArcs.AMELU.TwoUniformIsometry",
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform.casesOn": "RelativeConicArcs.AMELU.TwoUniformIsometry",
@@ -41,6 +46,7 @@
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform.recOn": "RelativeConicArcs.AMELU.TwoUniformIsometry",
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform.single": "RelativeConicArcs.AMELU.TwoUniformIsometry",
     "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
+    "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator.mul": "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.Label": "RelativeConicArcs.AMELU.SiteOperators",
     "RelativeConicArcs.AMELU.Multipartite.LocalOperator": "RelativeConicArcs.AMELU.SiteOperators",
     "RelativeConicArcs.AMELU.Multipartite.SystemOperator": "RelativeConicArcs.AMELU.SiteOperators",
@@ -64,6 +70,8 @@
     "RelativeConicArcs.AMELU.Multipartite.expectation_sum": "RelativeConicArcs.AMELU.TwoUniformIsometry",
     "RelativeConicArcs.AMELU.Multipartite.expectation_zero": "RelativeConicArcs.AMELU.TwoUniformIsometry",
     "RelativeConicArcs.AMELU.Multipartite.frobeniusSq": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
+    "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq": "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
+    "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq_intertwiner_mul": "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.isHermitian_tracelessPart": "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.isProductOperator_one": "RelativeConicArcs.AMELU.ProductUnitaryExponential",
     "RelativeConicArcs.AMELU.Multipartite.localGeneratorSum": "RelativeConicArcs.AMELU.TwoUniformIsometry",
@@ -74,7 +82,9 @@
     "RelativeConicArcs.AMELU.Multipartite.localGeneratorSum_smul": "RelativeConicArcs.AMELU.TwoUniformProductSymmetry",
     "RelativeConicArcs.AMELU.Multipartite.localGenerator_eq_zero_of_ray_invariant": "RelativeConicArcs.AMELU.TwoUniformDiscreteness",
     "RelativeConicArcs.AMELU.Multipartite.noncommProd_siteOperator": "RelativeConicArcs.AMELU.ProductUnitaryExponential",
+    "RelativeConicArcs.AMELU.Multipartite.rayIntertwiner_eigenvalue": "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.raySymmetry_eigenvalue": "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
+    "RelativeConicArcs.AMELU.Multipartite.relative_approximate_decomposition": "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.single_of_pair": "RelativeConicArcs.AMELU.TwoUniformIsometry",
     "RelativeConicArcs.AMELU.Multipartite.siteAlgHom": "RelativeConicArcs.AMELU.SiteOperators",
     "RelativeConicArcs.AMELU.Multipartite.siteAlgHom_apply": "RelativeConicArcs.AMELU.SiteOperators",
@@ -113,7 +123,11 @@
     "RelativeConicArcs.AMELU.Multipartite.trace_tracelessPart": "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart": "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart.eq_1": "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
-    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant": "RelativeConicArcs.AMELU.TwoUniformProductSymmetry"
+    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant": "RelativeConicArcs.AMELU.TwoUniformProductSymmetry",
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
+    "RelativeConicArcs.AMELU.singularValue_leakage_sandwich": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
+    "RelativeConicArcs.AMELU.spectralMultiplier": "RelativeConicArcs.AMELU.EncodedPhaseResidual"
   },
   "exporter_sha256": "ce3851267ab4afcd5e15271d36219efdee0ccecf0bf01a003352b73d1df07baa",
   "lean_toolchain": "leanprover/lean4:v4.32.0-rc1",
@@ -125,6 +139,7 @@
     "RelativeConicArcs.AMELU.Multipartite.AgreesOffSite",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.casesOn",
+    "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.coefficient",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.ctorIdx",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.exists_nearby_symmetry",
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.frobeniusSq_le",
@@ -142,6 +157,8 @@
     "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
     "RelativeConicArcs.AMELU.Multipartite.IsProductOperator.conjTranspose",
     "RelativeConicArcs.AMELU.Multipartite.IsProductOperator.mul",
+    "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner",
+    "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner.mul_symmetry",
     "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform",
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform.casesOn",
@@ -152,6 +169,7 @@
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform.recOn",
     "RelativeConicArcs.AMELU.Multipartite.IsTwoUniform.single",
     "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
+    "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator.mul",
     "RelativeConicArcs.AMELU.Multipartite.Label",
     "RelativeConicArcs.AMELU.Multipartite.LocalOperator",
     "RelativeConicArcs.AMELU.Multipartite.SystemOperator",
@@ -175,6 +193,8 @@
     "RelativeConicArcs.AMELU.Multipartite.expectation_sum",
     "RelativeConicArcs.AMELU.Multipartite.expectation_zero",
     "RelativeConicArcs.AMELU.Multipartite.frobeniusSq",
+    "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq",
+    "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq_intertwiner_mul",
     "RelativeConicArcs.AMELU.Multipartite.isHermitian_tracelessPart",
     "RelativeConicArcs.AMELU.Multipartite.isProductOperator_one",
     "RelativeConicArcs.AMELU.Multipartite.localGeneratorSum",
@@ -185,7 +205,9 @@
     "RelativeConicArcs.AMELU.Multipartite.localGeneratorSum_smul",
     "RelativeConicArcs.AMELU.Multipartite.localGenerator_eq_zero_of_ray_invariant",
     "RelativeConicArcs.AMELU.Multipartite.noncommProd_siteOperator",
+    "RelativeConicArcs.AMELU.Multipartite.rayIntertwiner_eigenvalue",
     "RelativeConicArcs.AMELU.Multipartite.raySymmetry_eigenvalue",
+    "RelativeConicArcs.AMELU.Multipartite.relative_approximate_decomposition",
     "RelativeConicArcs.AMELU.Multipartite.single_of_pair",
     "RelativeConicArcs.AMELU.Multipartite.siteAlgHom",
     "RelativeConicArcs.AMELU.Multipartite.siteAlgHom_apply",
@@ -224,7 +246,11 @@
     "RelativeConicArcs.AMELU.Multipartite.trace_tracelessPart",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart.eq_1",
-    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant"
+    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant",
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram",
+    "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
+    "RelativeConicArcs.AMELU.spectralMultiplier"
   ],
   "schema_version": 1,
   "terminal_axioms": {},
@@ -240,6 +266,7 @@
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.rec",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -249,6 +276,10 @@
       "RelativeConicArcs.AMELU.Multipartite.frobeniusSq",
       "RelativeConicArcs.AMELU.Multipartite.tensorOperator"
     ],
+    "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.coefficient": [
+      "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
+      "RelativeConicArcs.AMELU.Multipartite.Label"
+    ],
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.ctorIdx": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.Label"
@@ -256,6 +287,7 @@
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.exists_nearby_symmetry": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.threshold",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -266,6 +298,7 @@
     ],
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.frobeniusSq_le": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
+      "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.coefficient",
       "RelativeConicArcs.AMELU.Multipartite.Label",
       "RelativeConicArcs.AMELU.Multipartite.LocalOperator",
       "RelativeConicArcs.AMELU.Multipartite.defectSq",
@@ -274,6 +307,7 @@
     ],
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -287,6 +321,7 @@
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk.noConfusion",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -300,6 +335,7 @@
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk.inj",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -313,6 +349,7 @@
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.noConfusion",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -325,6 +362,7 @@
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk.sizeOf_spec": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -338,6 +376,7 @@
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.casesOn",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.noConfusionType",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -350,6 +389,7 @@
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.noConfusionType": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.casesOn",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -362,6 +402,7 @@
     "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.rec": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -375,6 +416,7 @@
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.mk",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.rec",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -413,6 +455,16 @@
       "RelativeConicArcs.AMELU.Multipartite.SystemOperator",
       "RelativeConicArcs.AMELU.Multipartite.tensorOperator",
       "RelativeConicArcs.AMELU.Multipartite.tensorOperator_mul"
+    ],
+    "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner": [
+      "RelativeConicArcs.AMELU.Multipartite.Label",
+      "RelativeConicArcs.AMELU.Multipartite.SystemOperator"
+    ],
+    "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner.mul_symmetry": [
+      "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner",
+      "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
+      "RelativeConicArcs.AMELU.Multipartite.Label",
+      "RelativeConicArcs.AMELU.Multipartite.SystemOperator"
     ],
     "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry": [
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -486,6 +538,11 @@
       "RelativeConicArcs.AMELU.Multipartite.Label",
       "RelativeConicArcs.AMELU.Multipartite.SystemOperator"
     ],
+    "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator.mul": [
+      "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
+      "RelativeConicArcs.AMELU.Multipartite.Label",
+      "RelativeConicArcs.AMELU.Multipartite.SystemOperator"
+    ],
     "RelativeConicArcs.AMELU.Multipartite.SystemOperator": [
       "RelativeConicArcs.AMELU.Multipartite.Label"
     ],
@@ -499,9 +556,11 @@
     ],
     "RelativeConicArcs.AMELU.Multipartite.approximate_decomposition": [
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
+      "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.coefficient",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.exists_nearby_symmetry",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.frobeniusSq_le",
       "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.threshold",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
       "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -632,6 +691,25 @@
     "RelativeConicArcs.AMELU.Multipartite.frobeniusSq": [
       "RelativeConicArcs.AMELU.Multipartite.LocalOperator"
     ],
+    "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq": [
+      "RelativeConicArcs.AMELU.Multipartite.Label",
+      "RelativeConicArcs.AMELU.Multipartite.SystemOperator",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner"
+    ],
+    "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq_intertwiner_mul": [
+      "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner",
+      "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
+      "RelativeConicArcs.AMELU.Multipartite.Label",
+      "RelativeConicArcs.AMELU.Multipartite.SystemOperator",
+      "RelativeConicArcs.AMELU.Multipartite.defectSq",
+      "RelativeConicArcs.AMELU.Multipartite.expectation",
+      "RelativeConicArcs.AMELU.Multipartite.expectation_eq_stateInner",
+      "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq",
+      "RelativeConicArcs.AMELU.Multipartite.rayIntertwiner_eigenvalue",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner_mulVec_left",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner_smul_left"
+    ],
     "RelativeConicArcs.AMELU.Multipartite.isHermitian_tracelessPart": [
       "RelativeConicArcs.AMELU.Multipartite.LocalOperator",
       "RelativeConicArcs.AMELU.Multipartite.tracelessPart"
@@ -721,6 +799,15 @@
       "RelativeConicArcs.AMELU.Multipartite.tensorOperator_mul",
       "RelativeConicArcs.AMELU.Multipartite.tensorOperator_one"
     ],
+    "RelativeConicArcs.AMELU.Multipartite.rayIntertwiner_eigenvalue": [
+      "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
+      "RelativeConicArcs.AMELU.Multipartite.Label",
+      "RelativeConicArcs.AMELU.Multipartite.SystemOperator",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner_mulVec_left",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner_smul_left",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner_smul_right"
+    ],
     "RelativeConicArcs.AMELU.Multipartite.raySymmetry_eigenvalue": [
       "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -729,6 +816,30 @@
       "RelativeConicArcs.AMELU.Multipartite.stateInner_mulVec_left",
       "RelativeConicArcs.AMELU.Multipartite.stateInner_smul_left",
       "RelativeConicArcs.AMELU.Multipartite.stateInner_smul_right"
+    ],
+    "RelativeConicArcs.AMELU.Multipartite.relative_approximate_decomposition": [
+      "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs",
+      "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.coefficient",
+      "RelativeConicArcs.AMELU.Multipartite.ApproximateDecompositionInputs.threshold",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator",
+      "RelativeConicArcs.AMELU.Multipartite.IsProductOperator.mul",
+      "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner",
+      "RelativeConicArcs.AMELU.Multipartite.IsRayIntertwiner.mul_symmetry",
+      "RelativeConicArcs.AMELU.Multipartite.IsRaySymmetry",
+      "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator",
+      "RelativeConicArcs.AMELU.Multipartite.IsUnitaryOperator.mul",
+      "RelativeConicArcs.AMELU.Multipartite.Label",
+      "RelativeConicArcs.AMELU.Multipartite.LocalOperator",
+      "RelativeConicArcs.AMELU.Multipartite.SystemOperator",
+      "RelativeConicArcs.AMELU.Multipartite.approximate_decomposition",
+      "RelativeConicArcs.AMELU.Multipartite.defectSq",
+      "RelativeConicArcs.AMELU.Multipartite.frobeniusSq",
+      "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq",
+      "RelativeConicArcs.AMELU.Multipartite.intertwinerDefectSq_intertwiner_mul",
+      "RelativeConicArcs.AMELU.Multipartite.stateInner",
+      "RelativeConicArcs.AMELU.Multipartite.tensorOperator",
+      "RelativeConicArcs.AMELU.Multipartite.tensorOperator_conjTranspose",
+      "RelativeConicArcs.AMELU.Multipartite.tensorOperator_mul"
     ],
     "RelativeConicArcs.AMELU.Multipartite.single_of_pair": [
       "RelativeConicArcs.AMELU.Multipartite.Label",
@@ -1002,6 +1113,13 @@
       "RelativeConicArcs.AMELU.Multipartite.tensorOperator_exp",
       "RelativeConicArcs.AMELU.Multipartite.trace_tracelessPart",
       "RelativeConicArcs.AMELU.Multipartite.tracelessPart"
+    ],
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator": [
+      "RelativeConicArcs.AMELU.spectralMultiplier"
+    ],
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram": [
+      "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
+      "RelativeConicArcs.AMELU.spectralMultiplier"
     ]
   },
   "uses_included": true

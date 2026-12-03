@@ -1,6 +1,7 @@
 {
   "closure": [
     "RelativeConicArcs.AMELU.ApproximateSymmetryDecomposition",
+    "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
     "RelativeConicArcs.AMELU.ProductUnitaryExponential",
     "RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition",
@@ -121,7 +122,11 @@
     "RelativeConicArcs.AMELU.Multipartite.trace_tracelessPart": "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart": "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart.eq_1": "RelativeConicArcs.AMELU.LocalGeneratorDecomposition",
-    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant": "RelativeConicArcs.AMELU.TwoUniformProductSymmetry"
+    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant": "RelativeConicArcs.AMELU.TwoUniformProductSymmetry",
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
+    "RelativeConicArcs.AMELU.singularValue_leakage_sandwich": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
+    "RelativeConicArcs.AMELU.spectralMultiplier": "RelativeConicArcs.AMELU.EncodedPhaseResidual"
   },
   "exporter_sha256": "ce3851267ab4afcd5e15271d36219efdee0ccecf0bf01a003352b73d1df07baa",
   "lean_toolchain": "leanprover/lean4:v4.32.0-rc1",
@@ -240,7 +245,11 @@
     "RelativeConicArcs.AMELU.Multipartite.trace_tracelessPart",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart",
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart.eq_1",
-    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant"
+    "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant",
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram",
+    "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
+    "RelativeConicArcs.AMELU.spectralMultiplier"
   ],
   "schema_version": 1,
   "terminal_axioms": {
@@ -350,6 +359,21 @@
       "propext"
     ],
     "RelativeConicArcs.AMELU.Multipartite.tracelessPart_eq_zero_of_productUnitary_ray_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.singularValue_leakage_sandwich": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1214,6 +1238,13 @@
       "RelativeConicArcs.AMELU.Multipartite.tensorOperator_exp",
       "RelativeConicArcs.AMELU.Multipartite.trace_tracelessPart",
       "RelativeConicArcs.AMELU.Multipartite.tracelessPart"
+    ],
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator": [
+      "RelativeConicArcs.AMELU.spectralMultiplier"
+    ],
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram": [
+      "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
+      "RelativeConicArcs.AMELU.spectralMultiplier"
     ]
   },
   "uses_included": true

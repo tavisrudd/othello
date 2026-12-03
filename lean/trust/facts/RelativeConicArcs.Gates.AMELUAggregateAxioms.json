@@ -10,6 +10,7 @@
     "RelativeConicArcs.AMELU.DiagonalTensor",
     "RelativeConicArcs.AMELU.DiagonalTensorEquiv",
     "RelativeConicArcs.AMELU.Dictionary",
+    "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.ExtensionFieldPencil",
     "RelativeConicArcs.AMELU.FourCopyContraction",
@@ -1420,6 +1421,7 @@
     "RelativeConicArcs.AMELU.nonGRSPencil": "RelativeConicArcs.AMELU.PencilClassification",
     "RelativeConicArcs.AMELU.nonGRSPencil.eq_1": "RelativeConicArcs.AMELU.ExtensionFieldPencil",
     "RelativeConicArcs.AMELU.normSq_eq_one_of_isUnitaryMatrix_smul_one": "RelativeConicArcs.AMELU.ProductUnitarySymmetryTopology",
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.normalizeContractionPattern": "RelativeConicArcs.AMELU.FourCopyContraction",
     "RelativeConicArcs.AMELU.normalizeContractionPattern.eq_1": "RelativeConicArcs.AMELU.FourCopyContraction",
     "RelativeConicArcs.AMELU.normalizeContractionPattern_zero": "RelativeConicArcs.AMELU.FourCopyContraction",
@@ -1433,6 +1435,7 @@
     "RelativeConicArcs.AMELU.oneLegQuantumMDSParameters": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.oneLegQuantumMDSParameters.eq_1": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.oneLegQuantumMDSParameters_singletonEquality": "RelativeConicArcs.AMELU.EncoderTransversal",
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.orderedFourArray": "RelativeConicArcs.AMELU.OrderedFourConjugation",
     "RelativeConicArcs.AMELU.orderedFourArray.eq_1": "RelativeConicArcs.AMELU.FourMarginalIntertwining",
     "RelativeConicArcs.AMELU.orderedFourArray_subsystemUnitaryConjugation": "RelativeConicArcs.AMELU.OrderedFourConjugation",
@@ -1590,8 +1593,10 @@
     "RelativeConicArcs.AMELU.signedTransportFactor_eq": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.signedTransportFactor_eq_two_mul_axial_of_charSeven": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.signedTransportFactor_sub_two_mul_axial": "RelativeConicArcs.AMELU.TransportDivisor",
+    "RelativeConicArcs.AMELU.singularValue_leakage_sandwich": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.smallLinearIndependent_of_isSixArc": "RelativeConicArcs.AMELU.Dictionary",
     "RelativeConicArcs.AMELU.span_eq_top_of_isSixArc": "RelativeConicArcs.AMELU.Dictionary",
+    "RelativeConicArcs.AMELU.spectralMultiplier": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.splitTorusBlock": "RelativeConicArcs.AMELU.LogicalPhase",
     "RelativeConicArcs.AMELU.splitTorusBlock.eq_1": "RelativeConicArcs.AMELU.LogicalPhase",
     "RelativeConicArcs.AMELU.splitTorusBlock_isSpecialLinear": "RelativeConicArcs.AMELU.LogicalPhase",
@@ -3287,6 +3292,7 @@
     "RelativeConicArcs.AMELU.nonGRSPencil",
     "RelativeConicArcs.AMELU.nonGRSPencil.eq_1",
     "RelativeConicArcs.AMELU.normSq_eq_one_of_isUnitaryMatrix_smul_one",
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
     "RelativeConicArcs.AMELU.normalizeContractionPattern",
     "RelativeConicArcs.AMELU.normalizeContractionPattern.eq_1",
     "RelativeConicArcs.AMELU.normalizeContractionPattern_zero",
@@ -3300,6 +3306,7 @@
     "RelativeConicArcs.AMELU.oneLegQuantumMDSParameters",
     "RelativeConicArcs.AMELU.oneLegQuantumMDSParameters.eq_1",
     "RelativeConicArcs.AMELU.oneLegQuantumMDSParameters_singletonEquality",
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram",
     "RelativeConicArcs.AMELU.orderedFourArray",
     "RelativeConicArcs.AMELU.orderedFourArray.eq_1",
     "RelativeConicArcs.AMELU.orderedFourArray_subsystemUnitaryConjugation",
@@ -3457,8 +3464,10 @@
     "RelativeConicArcs.AMELU.signedTransportFactor_eq",
     "RelativeConicArcs.AMELU.signedTransportFactor_eq_two_mul_axial_of_charSeven",
     "RelativeConicArcs.AMELU.signedTransportFactor_sub_two_mul_axial",
+    "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
     "RelativeConicArcs.AMELU.smallLinearIndependent_of_isSixArc",
     "RelativeConicArcs.AMELU.span_eq_top_of_isSixArc",
+    "RelativeConicArcs.AMELU.spectralMultiplier",
     "RelativeConicArcs.AMELU.splitTorusBlock",
     "RelativeConicArcs.AMELU.splitTorusBlock.eq_1",
     "RelativeConicArcs.AMELU.splitTorusBlock_isSpecialLinear",
@@ -13700,6 +13709,9 @@
       "RelativeConicArcs.AMELU.IsUnitaryMatrix",
       "RelativeConicArcs.AMELU.LocalMatrix"
     ],
+    "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator": [
+      "RelativeConicArcs.AMELU.spectralMultiplier"
+    ],
     "RelativeConicArcs.AMELU.normalizeContractionPattern": [
       "RelativeConicArcs.AMELU.ContractionPattern",
       "RelativeConicArcs.AMELU.Party",
@@ -13787,6 +13799,10 @@
       "RelativeConicArcs.AMELU.OneLogicalQuditCodeParameters.logicalDimension",
       "RelativeConicArcs.AMELU.OneLogicalQuditCodeParameters.physicalLength",
       "RelativeConicArcs.AMELU.oneLegQuantumMDSParameters"
+    ],
+    "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram": [
+      "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
+      "RelativeConicArcs.AMELU.spectralMultiplier"
     ],
     "RelativeConicArcs.AMELU.orderedFourArray": [
       "RelativeConicArcs.AMELU.FourArray",
