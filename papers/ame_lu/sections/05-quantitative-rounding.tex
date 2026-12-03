@@ -681,6 +681,95 @@ does not improve (6.3).  Controlling the character discrepancy is the
 same remaining branch-selection problem isolated by the collective
 estimate above.
 
+Average leakage can also serve as the only input to rounding.  For a unitary
+on an encoded subspace, the leakage rate of Wood--Gambetta
+\cite[Eq.~(2)]{WoodGambetta2018} is the probability of leaving the code when
+the input is maximally mixed on the code.  The following bound uses this
+average to control the error on every encoded input.
+
+\begin{corollary}[Worst-case Clifford rounding from average leakage]
+\label{cor:average-leakage-rounding}
+Let \(V:\mathbb C^q\to(\mathbb C^q)^{\otimes(2m-1)}\) be an isometry
+whose normalized Choi state is a stabilizer \(\AME(2m,q)\), with
+\(q=p^e\) and \(m\geq2\).  For any product unitary \(T\) on the
+physical parties, put \(A=V^\dagger T V\) and define
+\[
+ \ell=1-\frac{\lVert A\rVert_F^2}{q},\qquad
+ \varepsilon=\sqrt{2\left(1-\frac{\lVert A\rVert_*}{q}\right)},
+\]
+where \(\lVert\cdot\rVert_*\) is the sum of the singular values.
+Then \(\ell\leq\varepsilon^2\leq2\ell\).
+If \(\varepsilon<R^{\mathrm{clean}}_{2m,q}\), there is a logical Clifford
+\(G\) with an exact transversal implementation by local Cliffords and
+\[
+ \min_{|z|=1}\lVert TV-zVG\rVert_{\mathrm{op}}
+ \leq
+ \begin{cases}
+  \pi\varepsilon, & m\geq3,\\
+  \sqrt3\,\pi\varepsilon, & m=2.
+ \end{cases}
+\]
+In particular, \(2\ell<(R^{\mathrm{clean}}_{2m,q})^2\) suffices for the
+same estimate with \(\sqrt{2\ell}\) in place of \(\varepsilon\).
+\end{corollary}
+
+\begin{proof}
+Choose a unitary polar factor \(Q\) of \(A\), extending the partial
+isometry on its kernel if necessary.  Expanding the squared
+Hilbert--Schmidt distance gives
+\[
+ \min_{L\in U(q)}q^{-1}\lVert TV-VL\rVert_F^2
+ =2-2q^{-1}\max_{L\in U(q)}\operatorname{Re}\operatorname{Tr}(L^\dagger A)
+ =\varepsilon^2,
+\]
+attained by \(L=Q\).  Each singular value \(s\) of the contraction
+\(A\) lies in \([0,1]\), so \(1-s^2\leq2(1-s)\leq2(1-s^2)\).
+For the normalized Choi state \(\psi\), vectorization gives
+\(\lVert(\overline Q\otimes T)\psi-\psi\rVert=\varepsilon\).
+Minimizing over the state-vector phase gives the same defect, since
+\(\operatorname{Tr}(Q^\dagger A)\) is real and nonnegative.
+
+Apply Theorem~\ref{thm:cleaning-global-rounding} to
+\(\overline Q\otimes T\).  The exact symmetry has the form \(g_0\otimes K\),
+with physical product Clifford \(K\), and the Choi correspondence gives
+\(KV=VG\) for a logical Clifford \(G\) after a phase choice.  There is
+therefore a phase \(z\) for which \(T=zKe^{iH}\), where
+\(H=\sum_{j=1}^{2m-1}h_j\) is the sum of the physical one-site generators,
+each extended by identities.  The bound
+\(\sum_{j=1}^{2m-1}\lVert h_j\rVert_F^2\leq\pi^2q\varepsilon^2\)
+follows by dropping the reference generator.  Since
+\(|e^{it}-1|\leq |t|\) for real \(t\), functional calculus gives
+\[
+ \lVert TV-zVG\rVert_{\mathrm{op}}^2
+ =\lVert (e^{iH}-I)V\rVert_{\mathrm{op}}^2
+ \leq\lVert V^\dagger H^2V\rVert_{\mathrm{op}}.
+\]
+
+Maximal mixing on the reference and a physical set \(S\) implies
+\(V^\dagger B V=q^{-|S|}\operatorname{Tr}(B)I\) for every operator
+\(B\) on \(S\), extended by identities, by taking the reference blocks
+of the Choi marginal.  For \(m\geq3\), this applies to every pair of
+physical sites.  Tracelessness kills the mixed terms
+\(V^\dagger h_jh_kV\) for \(j\ne k\), so
+\[
+ V^\dagger H^2V=q^{-1}\sum_j\lVert h_j\rVert_F^2\,I .
+\]
+For \(m=2\) the one-site identity still gives
+\(\lVert h_j V\rVert_{\mathrm{op}}=q^{-1/2}\lVert h_j\rVert_F\).
+The triangle inequality for \(HV\) and Cauchy--Schwarz over the three
+physical sites give the factor \(\sqrt3\).
+\end{proof}
+
+Corollary~\ref{cor:logical-clifford-rounding} controls a logical unitary in
+normalized Hilbert--Schmidt norm once a reference factor is given.
+Corollary~\ref{cor:average-leakage-rounding} starts with the physical product
+alone and bounds the error of its implementation, including leakage.
+For the composable logical gate error of Brenner--Dias--Koenig
+\cite[\S2.1]{BrennerDiasKoenig2026}, the same bounds with a factor of two
+follow by expanding the difference of the channels induced by the two
+isometries \(TV\) and \(zVG\) into two terms and applying the trace-norm
+product inequality, also with an arbitrary ancillary identity.
+
 Uniformly over prime powers \(q=p^e\) and existing tensors,
 \[
  R^{\mathrm{clean}}_{n,q}

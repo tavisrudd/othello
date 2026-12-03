@@ -11,9 +11,9 @@
         "sha256": "a240f0c0f8426c27f4f5f31f3887a464fa0c5af3a5784ed5c332934ef69e9d53"
       },
       {
-        "bytes": 353969,
+        "bytes": 360896,
         "path": "ame-lu.pdf",
-        "sha256": "e7789e3b2c847e51edcf05f8e81ea924604f4b024a3a1cacfbb7a8af6369d55c"
+        "sha256": "ce0245d64fdbbd2d7d8b0cb426eb52d480302fa44dde07b1bd8c20f1ea9e613c"
       },
       {
         "bytes": 2650,
@@ -36,14 +36,14 @@
         "sha256": "187e03eb0106383ebcd2aebcd0c728bb0a265591ca1ceffda277c90302044723"
       },
       {
-        "bytes": 5169,
+        "bytes": 5393,
         "path": "main.tex",
-        "sha256": "ae2f868410ad7f9f59fffeded17558d67c490025c761c7f9fa6e5db32281d85b"
+        "sha256": "103e451b0db8ece9a83c60127b80ba3eb87d0f5eb9495669f805fa2e6a1919ed"
       },
       {
-        "bytes": 31265,
+        "bytes": 31933,
         "path": "refs.bib",
-        "sha256": "13d886607d571b259a03a9ecec58cc5689080a3710b32186ec1799fa69231dd9"
+        "sha256": "41d0036708fd4ca686ef6451681f9de35d1ceabe5fe80b332ea67462f5b773c7"
       },
       {
         "bytes": 9029,
@@ -81,9 +81,9 @@
         "sha256": "b0f4bc5e3b4f8a8890a7e84959c5969c51e8f3836c4da816e1851715784132f1"
       },
       {
-        "bytes": 34245,
+        "bytes": 38363,
         "path": "sections/05-quantitative-rounding.tex",
-        "sha256": "27555dd62d7b9b1ef55cd87c04cbe896a328982b2e40d5ec4728aa970e2145b8"
+        "sha256": "f3c8a487efb2da0475f73a505c0669672e5bf2e24dbc8df819b3d32e47bb6343"
       },
       {
         "bytes": 3526,
@@ -146,7 +146,7 @@
         "sha256": "463b2b3e9e674f69c5449ade4f0d3fc99a42c1a39ba9760fbb71ad7a78c881ce"
       }
     ],
-    "tree_sha256": "ba6d222764f5685e95b11a4722efe2e20735ab87a8fcf7b2f8a1055f4dafe72f"
+    "tree_sha256": "baecf5e3eb33a132e4a5ba778f6a9504e65f3e2a499969c64fff2a5364fe183a"
   },
   "formal_companion": {
     "artifacts": [
@@ -556,9 +556,9 @@
         "sha256": "1d518c7cdaea9c60a08ab7652ae592a92f44f37d49ee3c596e88ff4d6b2b4b0e"
       },
       {
-        "bytes": 1851,
+        "bytes": 1961,
         "path": "lean/lakefile.toml",
-        "sha256": "bb82e9532d57213e6c64275828258dc747b1be257d9fb1a84319e6bdcc52a3b6"
+        "sha256": "4f86c3ecb868d356b37f46bebea84f23bf963bbcb072f7a6476a9abfb1c3eb19"
       },
       {
         "bytes": 29,
@@ -566,6 +566,6 @@
         "sha256": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed"
       }
     ],
-    "tree_sha256": "8edfd61de5701e231d09f897f668bdeac82889d49dd787087e3847f4b9434434"
+    "tree_sha256": "c7b3245debff3da0c2bb346d6710e8ff3133d5e29361bbbfb45496bbe3368438"
   }
 }
