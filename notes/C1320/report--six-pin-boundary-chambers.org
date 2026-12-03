@@ -1,0 +1,96 @@
+#+title: Prime five and the small-depth six-pin boundaries
+#+date: 2026-12-03
+
+* Complete classification for the fixed rays
+:PROPERTIES:
+:ID: org:01a23e1c-cdc2-7173-b50f-bceea76fa476
+:ADDED: [2026-12-03 Thu 15:53]
+:END:
+
+Take the ten marked \(p\)-adic lattices on rays \((1,i)\),
+\(i=0,\ldots,9\), with the first six pinned at depth \(b+g\) and
+the last four free at depth \(b\), where \(b,g\ge0\). Let \(K\) be
+the six-pin evaluation kernel, \(S\) the pinned-quartet product
+subgroup, and \(U\) the primitive pinned-six determinant times the
+full invariant lattice on the four free slots. These are the groups
+in the [[file:report--six-pin-small-prime-chambers.org][small-prime chamber report]].
+
+The new calculations settle prime 5 for every \(b\), and the previously
+open boundaries \(b=0,1\) at primes 2 and 3. Together with the
+[[file:report--six-pin-generic-chambers.org][generic-prime theorem]] and the small-prime theorem for \(b\ge2\),
+they classify both quotients for every prime and all \(b,g\ge0\).
+The table lists nonzero Smith valuations; an entry \(0\) is omitted.
+A valuation \(e\) denotes a cyclic factor \(\mathbf Z/p^e\).
+All omitted \(g=0\) cases are trivial for both quotients.
+
+| Prime and free depth | Gap | \(K/S\) valuations | \(K/(S+U)\) valuations |
+|----------------------+-----+---------------------+---------------------------|
+| \(p\ge7\), any \(b\) | \(g\ge1\) | \(g,g\) | None |
+| \(p=5\), any \(b\) | \(g\ge1\) | \(g-1,g-1\) | None |
+| \(p=2\), \(b=0\) | \(1\le g\le2\) | None | None |
+| \(p=2\), \(b=0\) | \(g\ge3\) | \(1,1,1,g-2,g-2\) | \(1,1,1\) |
+| \(p=2\), \(b=1\) | \(g\ge1\) | \(g-1,g-1\) | None |
+| \(p=3\), \(b=0\) | \(g\ge1\) | \(g-1,g-1\) | None |
+| \(p=3\), \(b=1\) | \(g\ge1\) | \(1,g,g\) | \(1\) |
+| \(p=2,3\), \(b\ge2\) | \(g=1\) | \(1,1,1\) | \(1,1\) |
+| \(p=2,3\), \(b\ge2\) | \(g\ge2\) | \(1,1,g-1,g\) | \(1,1\) |
+
+This is a classification of the specified local lattice quotients.
+It does not extend the result to other marked rays or identify the
+remaining small-prime augmented classes as nonalgebraic.
+
+* Certificate and boundary coverage
+:PROPERTIES:
+:ID: org:01a23e1c-cdc2-7173-b50f-bcedb84f333f
+:ADDED: [2026-12-03 Thu 15:53]
+:END:
+
+The [[file:six-pin-boundary-chambers.gp][checker]] uses the exact weighted Schur library of the
+[[file:report--six-pin-small-prime-chambers.org][small-prime chamber report]]. It selects rational matching-coordinate
+charts, certifies that each is saturated throughout its region, and
+performs 26 sequential Schur pivots. The retained inequalities check
+integrality and minimality at each step, not just at the selected
+sample point. The 24 cases cover each region both before and after
+adjoining \(U\):
+
+- For \(p=5\), the two regions are \(b\ge0,g=0\) and
+  \(b\ge0,g\ge1\).
+- For \(p=2,b=0\), the regions are \(g=0,1,2\) separately and
+  \(g\ge3\). For \(p=2,b=1\), they are \(g=0\) and \(g\ge1\).
+- For \(p=3,b=0\) and \(b=1\), respectively, they are \(g=0\) and
+  \(g\ge1\).
+
+The checker substitutes each fixed coordinate into its affine pivot
+valuations, retains every nontrivial affine factor and verifies the
+expected list. It fails if any chart or pivot inequality fails. The
+remaining coefficient matrix is exactly zero after 26 pivots. Since
+\(K\) has rational rank 26 and is saturated in the ambient word
+lattice, these factors are precisely the quotient invariants. At
+\(g=1\), a displayed \(g-1\) factor is zero and contributes no
+cyclic summand.
+
+* Replay and verification
+:PROPERTIES:
+:ID: org:01a23e1c-cdc1-75af-bcdc-84732128b950
+:ADDED: [2026-12-03 Thu 15:53]
+:END:
+
+From the Othello repository root with PARI/GP 2.17.3 and SymPy 1.14.0:
+
+#+begin_src sh
+sha256sum -c notes/C1320/six-pin-boundary-chambers.sha256
+nix shell nixpkgs#pari -c gp -fq -s 768M notes/C1320/six-pin-boundary-chambers.gp > /tmp/six-pin-boundary-check.json
+cmp /tmp/six-pin-boundary-check.json notes/C1320/six-pin-boundary-chambers.json
+uv run --with sympy==1.14.0 python notes/C1320/six-pin-boundary-chambers-reference.py
+#+end_src
+
+The [[file:six-pin-boundary-chambers.sha256][manifest]] pins the checker, its output, the independent reference
+checker and their imported exact routines. In manifest order their sizes
+are 1,514, 44,551, 1,705, 7,283, 2,198 and 5,138 bytes. The independent SymPy
+calculation constructs saturated factors using integer Hermite normal
+form and applies modular Smith elimination at 13 selected inputs,
+including prime 5 at \(b=0\) and 1 and small-prime boundary points.
+Each input is checked before and after adjoining \(U\). The symbolic
+inequalities establish the infinite regions. The trusted boundary is
+exact rational and modular arithmetic and the matching and kernel-rank
+inputs described in the linked chamber reports.
