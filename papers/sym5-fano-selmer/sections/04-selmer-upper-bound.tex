@@ -1014,13 +1014,22 @@ the rounding of \(\widetilde L_h\) separately.
   and the rounding of every operation are carried inside the balls.
 \end{enumerate}
 The certificate \texttt{hecke\_value\_integral} computes a ball for
-\(|\widetilde L_h|^2\), widens \(|\widetilde L_h|\) by the sum of the
-bounds (i) and (ii), and squares.  Table~\ref{tab:hecke-budget} lists the
-components; the certificate records the modulus only, not the real and
-imaginary parts of \(\widetilde L_h\).
+\(\widetilde L_h\), widens \(|\widetilde L_h|\) by the sum of the
+bounds (i) and (ii), and squares.  The sum bounds the modulus of
+\(L_K(1,\psi)-\widetilde L_h\), hence also its real and imaginary
+parts, and the certificate widens the balls for \(\Re\widetilde L_h\)
+and \(\Im\widetilde L_h\) by the same amount.  For \(c=10\) this gives
+\begin{align*}
+ \Re L_K(1,\psi)&\in[0.926538261406,\,0.926538268771],\\
+ \Im L_K(1,\psi)&\in[-0.029297896088,\,-0.029297888723].
+\end{align*}
+Table~\ref{tab:hecke-budget} lists the components.  The enclosure of
+\(|L_K(1,\psi)|^2\) uses the disk of radius (i)+(ii); the rectangle of
+the two intervals would give a slightly wider one.
 \begin{table}[ht]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
  & \(c=10\), \(h=1/12\) & \(c=11\), \(h=1/13\)\\
@@ -1029,15 +1038,24 @@ imaginary parts of \(\widetilde L_h\).
 (ii) discretization & \(\le1.184\cdot10^{-12}\) & \(\le3\cdot10^{-15}\)\\
 (ii) nodes \(|t|>50\) & \(\le10^{-15}\) & \(\le10^{-15}\)\\
 (iii) Taylor, binning, rounding & inside the ball & inside the ball\\
+ball, \(\Re\widetilde L_h\) & \([0.926538265088,0.926538265089]\)
+  & \([0.926538265088,0.926538265089]\)\\
+ball, \(\Im\widetilde L_h\) & \([-0.029297892406,-0.029297892405]\)
+  & \([-0.029297892406,-0.029297892405]\)\\
 ball, \(|\widetilde L_h|^2\) & \([0.859331523172,0.859331523173]\)
   & \([0.859331523172,0.859331523173]\)\\
+enclosure, \(\Re L_K(1,\psi)\) & \([0.926538261406,0.926538268771]\)
+  & \([0.926538260370,0.926538269807]\)\\
+enclosure, \(\Im L_K(1,\psi)\) & \([-0.029297896088,-0.029297888723]\)
+  & \([-0.029297897124,-0.029297887687]\)\\
 enclosure, \(|L_K(1,\psi)|^2\) & \([0.859331516345,0.859331530000]\)
   & \([0.859331514425,0.859331531920]\)\\
 \bottomrule
 \end{tabular}
 \caption{Error budget of Proposition~\ref{prop:hecke-value}.  Errors (i)
-and (ii) are bounds for \(|L_K(1,\psi)|\), rounded up; the last two rows
-are rounded outward.  The two quadratures share the prime data but use
+and (ii) bound the modulus of the error in \(L_K(1,\psi)\), rounded up,
+and so also the error in its real and imaginary parts; the balls and
+enclosures are rounded outward.  The two quadratures share the prime data but use
 different weights and meshes.}
 \label{tab:hecke-budget}
 \end{table}

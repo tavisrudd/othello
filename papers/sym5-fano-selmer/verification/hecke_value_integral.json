@@ -13,7 +13,23 @@
       ],
       "mesh_error_upper_in_quadrillionths": 1184,
       "node_tail_upper_in_quadrillionths": 1,
-      "log_error_upper_in_units_1e_minus_27": 5
+      "log_error_upper_in_units_1e_minus_27": 5,
+      "finite_real_part_in_trillionths": [
+        926538265088,
+        926538265089
+      ],
+      "finite_imaginary_part_in_trillionths": [
+        -29297892406,
+        -29297892405
+      ],
+      "unconditional_real_part_in_trillionths": [
+        926538261406,
+        926538268771
+      ],
+      "unconditional_imaginary_part_in_trillionths": [
+        -29297896088,
+        -29297888723
+      ]
     },
     {
       "gamma_parameter": 11,
@@ -28,7 +44,23 @@
       ],
       "mesh_error_upper_in_quadrillionths": 3,
       "node_tail_upper_in_quadrillionths": 1,
-      "log_error_upper_in_units_1e_minus_27": 5
+      "log_error_upper_in_units_1e_minus_27": 5,
+      "finite_real_part_in_trillionths": [
+        926538265088,
+        926538265089
+      ],
+      "finite_imaginary_part_in_trillionths": [
+        -29297892406,
+        -29297892405
+      ],
+      "unconditional_real_part_in_trillionths": [
+        926538260370,
+        926538269807
+      ],
+      "unconditional_imaginary_part_in_trillionths": [
+        -29297897124,
+        -29297887687
+      ]
     }
   ],
   "isolated_normalized_rational": 1,

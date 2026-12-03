@@ -170,9 +170,19 @@ Agreed; the certificates already project, the text did not say so.
 - Table `tab:hecke-budget`: Euler tail (3.681e-9, 4.718e-9), discretization
   (1.184e-12, 3e-15), node tail (≤ 1e-15), Taylor/binning/rounding inside the
   balls (≤ 5e-27 on each log), finite ball and final enclosure for c = 10 and
-  11. The certificate records only the modulus of the finite-product value,
-  not its real and imaginary parts; the text says so (not fixable without a
-  rerun of the octic computation, which was out of scope).
+  11. The certificate now also records the real and imaginary parts of the
+  finite-product value with their enclosures: the error sum (i)+(ii) bounds
+  the modulus of the error, hence each part, and widens each ball. For c = 10,
+  Re L_K(1,psi) in [0.926538261406, 0.926538268771] and Im L_K(1,psi) in
+  [-0.029297896088, -0.029297888723] (c = 11 slightly wider); both rows are
+  in the table. The rerun (about two minutes with twenty jobs, 0.4 GB)
+  reproduced every earlier output field exactly; the |L|^2 enclosure is
+  still taken from the disk, which is sharper than the rectangle of the two
+  intervals (that would give [0.859331516133, 0.859331530212]). K3's value
+  0.92653826509 - 0.02929789241 i lies in both enclosures, within 1e-11 of
+  the ball in each part, with the same sign of Im, so both programs use psi
+  and not its conjugate. Section 7, the supplement README (replay command,
+  run time, provenance of the four new fields) and SHA256SUMS updated.
 - Text of the budget corrected: the exact partial-fraction integral is on the
   integer line Re w = 7 only; M_2, M_4 are crude bounds keeping one weight
   factor; bin width < 1/128 stated.

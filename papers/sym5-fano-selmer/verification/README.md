@@ -68,7 +68,7 @@ Statement labels are those of the LaTeX source of the article.
 | `hecke_value_estimate.py`                | `lem:overgroup`; Euler factors               | verifier of eight units; exact        | 35 s         |
 | `hecke_unit_separation.py`               | `lem:packing`; `eq:P0`                       | producer; exact enumeration, directed rounding | 143 s |
 | `hecke_ray_character.py`                 | character and root number (`prop:hecke-value`) | producer; exact                    | 24 s         |
-| `hecke_value_integral.py`                | `prop:hecke-value`                           | producer; rigorous bound              | not recorded |
+| `hecke_value_integral.py`                | `prop:hecke-value`                           | producer; rigorous bound              | 2 min        |
 | `central_derivative.py`                  | `thm:analytic-order`                         | producer; rigorous bound              | 11 s         |
 | `sym5_local_data.gp`, `sym5_feq_scan.gp` | checks of `lem:sym5-local`                   | numerical checks, not certificates    | see below    |
 | `cm_transfer.py`                         | `rem:conditional-order` only                 | producer; rigorous bound              | 35 s         |
@@ -111,14 +111,20 @@ cc -O3 -std=c11 hecke_prime_stream.c -lpari -o "$TMPDIR/hecke-prime-stream"
 c++ -O3 -std=c++17 hecke_prime_moments.cpp -lgmpxx -lgmp -o "$TMPDIR/hecke-prime-moments"
 sage -python hecke_ray_character.py | cmp - hecke_ray_character.json
 sage -python hecke_value_integral.py --stream "$TMPDIR/hecke-prime-stream" \
-  --collector "$TMPDIR/hecke-prime-moments" --jobs 8 | cmp - hecke_value_integral.json
+  --collector "$TMPDIR/hecke-prime-moments" --jobs 20 | cmp - hecke_value_integral.json
 ```
 
 The prime stream (21,336,326 rational primes up to 4·10^8) and the moment
 table are regenerated intermediates; they are not archived, and their SHA-256
 hashes are recorded in `hecke_value_integral.json` (`prime_stream_sha256`,
-`moment_table_sha256`). The run time of this computation was not recorded. It
-has been replayed only in the sessions in which it was produced; control K3
+`moment_table_sha256`). With twenty jobs the replay takes about two minutes
+of wall time and 0.4 GB of memory, most of it in the prime stream. For each
+quadrature the output gives a ball for the finite-product value and enclosures
+of the real part, the imaginary part and the squared modulus of
+L_K(1, psi). The real and imaginary enclosures widen the ball of each part by
+the bound on the modulus of the error (Euler product tail, discretization,
+omitted nodes), which bounds each part; the squared modulus is enclosed from
+the disk, which is sharper than the square of the two intervals. Control K3
 evaluates the same number by another program.
 
 ### Control K1: the matrix of rows
@@ -208,10 +214,12 @@ byte-identical replays: the fields, the unit rows, the ray class character,
 the relative regulator and the central derivative were reproduced by an
 internal reviewer outside the sessions that produced them; a second run of K4
 from an empty working directory, and a replay of the K2 descent rows, were
-byte-identical. Not replayed from this folder, because each takes more than half an hour:
-the octic value, the markings at 653 of K1, K3 and K4. After the change of
-import paths, the modules of K4 and of the octic value were loaded from this
-folder without error.
+byte-identical. The octic value was replayed from this folder on 3 December
+2026 with the extended program described under Provenance; every field of the
+earlier output was reproduced exactly. Not replayed from this folder, because
+each takes more than half an hour: the markings at 653 of K1, K3 and K4. After
+the change of import paths, the modules of K4 were loaded from this folder
+without error.
 
 ## Provenance
 
@@ -223,6 +231,10 @@ marked sums of K1 and K2 are in `marked-sums-k1/` and `marked-sums-k2/`),
 and comments that named the original folders were reworded. One output
 changed: in `k3_octic_hecke_value.gp` and `k3_octic_hecke_value.json` the
 schema label was renamed to `k3-octic-v1`; the rest of the K3 output is the
-recorded run. `transport_table.py` and `descent_models.py` were written for
+recorded run. `hecke_value_integral.py` was later extended to record, for each
+quadrature, the real and imaginary parts of the finite-product value and their
+enclosures (four new fields at the end of each entry of `quadratures`); the
+fields of the earlier output are unchanged, and the only other byte change is
+the comma that now follows `log_error_upper_in_units_1e_minus_27`. `transport_table.py` and `descent_models.py` were written for
 this supplement; their outputs restate data of the other programs in a form
 that matches the article.

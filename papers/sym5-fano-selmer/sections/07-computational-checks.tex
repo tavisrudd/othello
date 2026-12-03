@@ -264,7 +264,13 @@ estimate is empirical, from the dependence on the cutoff, the weight
 and the mesh, and is not an enclosure.  The value lies in the interval
 of Proposition~\ref{prop:hecke-value} and agrees with \(P_0\) to
 \(3\cdot10^{-12}\) in relative terms, while the nearest other
-admissible value is at relative distance \(4.4\cdot10^{-8}\).  In the
+admissible value is at relative distance \(4.4\cdot10^{-8}\).  Its
+complex value \(0.92653826509-0.02929789241\,i\) lies in the enclosures
+of \(\Re L_K(1,\psi)\) and \(\Im L_K(1,\psi)\) of
+Proposition~\ref{prop:hecke-value} and differs from the certified
+ball by less than \(10^{-11}\) in each part; the sign of the imaginary
+part confirms that the two programs use the same character and not
+complex conjugate ones.  In the
 labelling of Convention~\ref{conv:psi}, the character selected in the
 K3 script has the value \(\xi^2\) at \(\mathfrak q_1\); it is
 \(\psi'\), and the certified computation uses \(\psi\).  The two have
@@ -331,16 +337,18 @@ themselves.
 
 \subsection{Replays}\label{subsec:certificates}
 
-All outputs of Table~\ref{tab:certificates} except the octic value,
-the row at \(653\) and the controls K3 and K4 replay in minutes; the
-supplement records the run times.  The computation at \(653\) takes
-about \(50\) minutes per marking on four cores, K3 about \(40\) minutes
-on twenty threads, and K4 about \(33\) minutes, including all Gr\"obner
-bases; a second run of K4 from an empty working directory reproduced its
-output byte for byte.  The run time of the octic value is not recorded.
-Every output that replays in minutes was replayed from the archived
+All outputs of Table~\ref{tab:certificates} except the row at \(653\)
+and the controls K3 and K4 replay in minutes, the octic value in about
+two minutes with twenty jobs; the supplement records the run times.
+The computation at \(653\) takes about \(50\) minutes per marking on
+four cores, K3 about \(40\) minutes on twenty threads, and K4 about
+\(33\) minutes, including all Gr\"obner bases; a second run of K4 from
+an empty working directory reproduced its output byte for byte.  Every
+output that replays in minutes was replayed from the archived
 supplement and matched byte for byte; the supplement lists these
-replays.  The outputs for the fields, the unit rows, the ray class
+replays.  The program for the octic value was extended to record the
+real and imaginary parts, and its replay reproduced every earlier field
+of the output.  The outputs for the fields, the unit rows, the ray class
 character, the relative regulator and the central derivative were also
 reproduced by a second reader.  The certificate of the octic value has
 not been replayed independently of its author; K3 evaluates the same

@@ -47,7 +47,7 @@ the manuscript.
 | B9  | `prop:image`, `prop:induced`, `cor:kummer`, `prop:kummer-space`                                 | Induced module; Kummer space of dimension 4 + delta              | proved in text           | checked by hand                                  | field data only        |
 | B10 | `lem:ordinary`, `prop:unit-kernel`, `cor:two-plus-delta`                                        | Four units, two equations, kernel of rank two                    | computer-assisted        | architecture checked; K2 consistent              | yes                    |
 | B11 | `lem:index-prime`, `lem:integrality`, `prop:class-number`, `lem:overgroup`, `lem:packing`       | Class-number identity; index 290709; bound 22776299              | computer-assisted        | checked by hand                                  | yes                    |
-| B12 | `prop:hecke-value`, `cor:delta-zero`                                                            | Enclosure of the octic Hecke value; class-group parts vanish     | computer-assisted        | set-up checked; K3 agrees to ten digits          | yes                    |
+| B12 | `prop:hecke-value`, `cor:delta-zero`                                                            | Enclosure of the octic Hecke value; class-group parts vanish     | computer-assisted        | set-up checked; K3 agrees in Re and Im           | yes                    |
 | B13 | `thm:upper-bound`                                                                               | Selmer rank at most two, no Riemann hypothesis                   | computer-assisted        | credible; architecture checked                   | yes                    |
 | B14 | `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`                                     | Central order of the symmetric fifth L-function is zero or two   | computer-assisted        | local lemma by hand; certificate replayed        | yes                    |
 | B15 | `rem:conditional-order`                                                                         | Exact order two                                                  | conditional remark       | not established                                  | n/a                    |
@@ -316,7 +316,9 @@ every certificate are in `verification/README.md`.
 
 ### B12 `prop:hecke-value`, `cor:delta-zero`
 
-- Statement. 0.859331516345 < |L_K(1,ψ)|^2 < 0.859331530000. Hence
+- Statement. 0.859331516345 < |L_K(1,ψ)|^2 < 0.859331530000; also
+  Re L_K(1,ψ) ∈ [0.926538261406, 0.926538268771] and
+  Im L_K(1,ψ) ∈ [−0.029297896088, −0.029297888723] (c = 10). Hence
   N = [C:G'], N is prime to 7, and both faithful 7-class components vanish.
 - Convention fixed in the manuscript (`conv:psi`). ψ = ι∘(η ε^2) with
   ι(3) = e^{πi/3}; ψ is 1 on the prime above 11 of ramification index one and
@@ -327,7 +329,10 @@ every certificate are in `verification/README.md`.
 - Review. Analytic set-up checked by hand. The two certified quadratures
   share the prime stream, the moment table, PARI and Arb. K3: a separate PARI
   evaluation gives 0.85933152317 with estimated error 2e-11, inside the
-  enclosure; non-rigorous.
+  enclosure; non-rigorous. Its complex value 0.92653826509 − 0.02929789241 i
+  lies in the Re and Im enclosures and is within 1e-11 of the certified
+  finite-product ball in each part; the same sign of Im confirms that K3 and
+  the certificate use the same character, not complex conjugates.
 - v1 proof route. Certificate-backed: `hecke_ray_character`,
   `hecke_value_integral`.
 - v2 target route. No structural proof of the vanishing of the two components
@@ -339,9 +344,11 @@ every certificate are in `verification/README.md`.
 - Revision (referee major comment 5). The contour formula is restricted to
   c ≥ 7 (Stirling: the integrand is of size |t|^{25−4c} on Re w = 7); the
   certificate uses c = 10, 11. Error budget table `tab:hecke-budget` added.
-  The certificate records the modulus of the finite-product value only.
-- Open gaps. No replay of the octic certificate outside the author's
-  sessions; expected run time not recorded.
+  The certificate now also records Re and Im of the finite-product value and
+  their enclosures, widened by the modulus bound (i)+(ii), which bounds each
+  part; earlier output fields unchanged on replay.
+- Open gaps. No replay of the octic certificate independent of its author.
+  Replay from the supplement: about two minutes with twenty jobs.
 
 ### B13 `thm:upper-bound`
 

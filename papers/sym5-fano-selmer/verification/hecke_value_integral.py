@@ -1,4 +1,5 @@
-"""Enclose the squared octic Hecke value using exact Frobenius moments and Arb quadrature."""
+"""Enclose the octic Hecke value, its real and imaginary parts and its squared modulus,
+using exact Frobenius moments and Arb quadrature."""
 
 import argparse
 import hashlib
@@ -174,12 +175,19 @@ def integral(moments, info, data, mesh_denominator):
     lower, upper = (modulus-error)**2, (modulus+error)**2
     def bounds(x,y,scale):
         return [int((x*scale).lower().floor()),int((y*scale).upper().ceil())]
+    # The error bounds the modulus of a complex difference, hence each of its
+    # real and imaginary parts; the ball already holds the rounding.
+    re, im = value.real(), value.imag()
     return {"gamma_parameter": c, "mesh_denominator": mesh_denominator,
             "finite_squared_in_trillionths": bounds(modulus**2,modulus**2,10**12),
             "unconditional_squared_in_trillionths": bounds(lower,upper,10**12),
             "mesh_error_upper_in_quadrillionths": int((mesh*10**15).upper().ceil()),
             "node_tail_upper_in_quadrillionths": int((tails*10**15).upper().ceil()),
-            "log_error_upper_in_units_1e_minus_27": int((R(log_error)*10**27).upper().ceil())}
+            "log_error_upper_in_units_1e_minus_27": int((R(log_error)*10**27).upper().ceil()),
+            "finite_real_part_in_trillionths": bounds(re,re,10**12),
+            "finite_imaginary_part_in_trillionths": bounds(im,im,10**12),
+            "unconditional_real_part_in_trillionths": bounds(re-error,re+error,10**12),
+            "unconditional_imaginary_part_in_trillionths": bounds(im-error,im+error,10**12)}
 
 
 def check_small_product(work, stream, collector, table):
