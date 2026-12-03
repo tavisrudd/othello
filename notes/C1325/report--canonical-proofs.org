@@ -1,0 +1,220 @@
+#+title: Canonical-proof review of "Ramification and Integral Products of Divisors on Abelian Varieties"
+#+date: 2026-12-03
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0e976e31b0
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+Scope: =papers/cm-divisor-threshold/= (main file, =sections/=, =verification/README.md=), read against [[file:../C1313/report--trace-ideal-threshold.org][the C1313 threshold report]], [[file:../C1313/report--cm-jacobian-cube.org][the cube report]] and [[file:index.org][the v2 card]]. The manuscript was not edited. Every statement below marked *proved here* has a complete argument in this note; *checked* means a small exact computation listed in [[*Exact checks run for this review][the checks section]]; *conjecture* and *observed* mean what they say. Citations to Roby, Ferrand, Laksov–Thorup, Scheja–Storch and SGA 4 XVII are from memory and need a literature-audit pass before any manuscript use.
+
+No mathematical error was found in a stated theorem, proposition, lemma, corollary or example. Soft spots are listed in [[*Errors and soft spots][the next section]].
+
+One organizing idea covers almost all of the paper. Write \(R=\mathcal O_F\otimes\mathbf Z_p\) and \(\mathrm{TS}^k(R)=(R^{\otimes k})^{S_k}=\Gamma^k(R)\). Divided powers of divisors are the ring \(\Gamma(NS)\); ordinary products are the image of \(\operatorname{Sym}^k\to\Gamma^k\), which is the transfer ideal \(\operatorname{Tr}_{S_k}(R^{\otimes k})\subset\mathrm{TS}^k(R)\). Every index in Sections 1 and 2 is a Tate cohomology group \(\hat H^0(S_k,R^{\otimes k})\) localized at a character of \(\mathrm{TS}^k(R)\), that is at a point of \(\operatorname{Sym}^k(\operatorname{Spec}R)\), and \(p\) divides it exactly when the stabilizer of the residual point has order divisible by \(p\). The threshold \(e_v\ge p\) is the statement that the cycle \(\operatorname{Spec}(\mathcal O_F/p)=\sum e_v[v]\) has a point of multiplicity at least \(p\).
+
+Ranking by value:
+
+| Rank | Proposal                                                                              | Status                              | Main effect                                                                  |
+|------+---------------------------------------------------------------------------------------+-------------------------------------+------------------------------------------------------------------------------|
+|    1 | Hodge ring of one \(A\) as a multiplier ring; divided powers generate in every degree | proved here, checked                | new theorem in every dimension and degree; removes coordinates in Sections 1–2 |
+|    2 | Residue-type reduction of the field survey                                            | lemma proved here, one profile checked | survey becomes a theorem for all sextic CM fields at odd primes               |
+|    3 | Tensor invariants as an arrangement of matching anti-diagonals; duality formula       | formula proved here, ranks checked  | prime- and field-independent certificate; target for a shelling proof        |
+|    4 | Threshold via the symmetric power of \(\operatorname{Spec}R\)                         | proved here                         | three-line proof, natural generality (orders, every degree)                  |
+|    5 | Correct description of the content for \(e\ge 2p\)                                    | formula proved; closed form observed | exact integer certificate; link to \(ef-xf'\) and the different              |
+|    6 | Divided-power generation on powers                                                    | conjecture with a test              | unifies divided squares, graphs and the point                                |
+|    7 | Intrinsic Néron–Severi module, weaker hypothesis                                      | proved here                         | removes \(\delta\), the basis, and the \(\mathcal O_K\) hypothesis in Section 1 |
+|    8 | Unramified lemma as commutative algebra                                               | restatement                         | formalizer-facing; no new mathematics                                        |
+
+* Errors and soft spots
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0d164f1dd6
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+1. *No error found.* Checked by hand: the bounds and both proofs in Section 1; the \(\pi^5=-2\) example (value \(\pm60\), exact valuation two); the adjugate formula \(m(a,b)\), both local cases and the index \(2^a\) in the single-threefold theorem; the ballot count and leading-word argument in the unramified lemma; the rank counts 36, 400, 90, 1860 and both lists of graded ranks; the column counts 108 and 3240; the primitivity of the CM type \(\{1,2,3\}\); the degree bookkeeping in the Jacobian corollary. Checked by PARI: every row of the field table (discriminant, ramification at two and three), the minimal polynomial \(u^6+7u^4+14u^2+7\), and the nonabelian Galois group of the field \(L\).
+2. *Non-rigorous numerics in the replay.* =verification/README.md= states that the quartic-content and local-content steps use floating permanents with rounding guards that are "not rigorous error bounds". No theorem depends on them, but they are avoidable: the content is \(\gcd_m m!\,N_m\) over the integer coefficients \(N_m\) of the norm form (Proposal 5). That computation reproduces every value in the C1313 Eisenstein table exactly.
+3. *The conjecture is stated with the real field's ramification index, and the survey never separated it from the CM field's.* No surveyed field has \(e_v(F)<3\le e_w(K)\) at three (ramification index two in \(F\) with \(K/F\) ramified at that place). The mechanism that produces the 3-defect in profile \((3,3)\) (cubes of mixed divisors, Proposal 6) sees letters of \(K\), so this was the sharpest untested case. *Checked here*: in the residue model of that type the profile \((3,3)\) has full rank 32 modulo three. The conjecture survives; the paper should say that this type was tested, or v2 should add one such field to the table.
+4. *Presentation gaps, not errors.* (a) The example with \(\pi^5=-2\) is local; one clause that a totally real field with this completion exists (Krasner and weak approximation) ties it to the theorem. (b) "Divisor-product index \(2^a\) in codimension two" is proved through a case analysis whose output is an ideal of \(\mathcal O_F\); the paper never says the image is an ideal, which is the structural reason the cases are short. (c) In the Jacobian corollary the lifts \(T_j\) are produced by a freeness argument; the integral generator is explicit (the twisted Bézoutian, Proposal 3).
+
+* Proposal 1: the Hodge ring of a single \(A\) is a multiplier ring, and divided powers of divisors generate it
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0ce8e56d13
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =sections/threshold.tex= =prop:permanent-point= and its proof; =sections/low-degree.tex= =thm:sextic-cm=; =sections/applications.tex= =sec:rm-fourfold-question=; =verification/rm-fourfold.gp=.
+- *Current route.* Pfaffians over a splitting field for the top degree. For \(g=3\), contraction and duality to identify \(H^4\) with \(R\), the adjugate \(a^\#\) in embedding coordinates, then two local case analyses. The fourfold table is computed.
+- *Canonical route.* Hypotheses as in =prop:permanent-point=; \(H=H_1(A,\mathbf Z_p)=Rx\oplus Ry\).
+  1. \(D_1\) pairs \(Rx\) with \(Ry\) perfectly, so the Künneth summand \(\Lambda^k(Rx)^\vee\otimes\Lambda^k(Ry)^\vee\) of \(H^{2k}\) is \(\operatorname{End}_{\mathbf Z_p}(\Lambda^k_{\mathbf Z_p}R)\). Under it \(D_a\) is multiplication \(m_a\), the divided power \(D_a^{[k]}=D_a^k/k!\) is \(\pm\Lambda^k(m_a)\), and cup product is the shuffle product. The top degree is \(\Lambda^g(m_a)=N(a)\): no Pfaffian, no splitting field.
+  2. The rational Hodge classes of degree \(2k\) are the span \(F^{(k)}\) of products of the \(D_a\), a commutative étale algebra of rank \(\binom gk\) (the diagonal algebra on the \(k\)-subsets of embeddings). Hence \(\mathrm{Hdg}^{2k}=F^{(k)}\cap\operatorname{End}(\Lambda^kR)\) is the *multiplier ring* of the lattice \(\Lambda^kR\).
+  3. \(\mathrm{TS}^k(R)\) acts on \(\Lambda^kR\); let \(E_k\) be its image. It is the span of all divided-power monomials \(D_{a_1}^{[k_1]}\cdots D_{a_r}^{[k_r]}\). Products of \(k\) divisors span the image \(\mathfrak a_k\) of the transfer ideal, an ideal of \(E_k\).
+  4. *Theorem (proved here).* \(E_k=\mathrm{Hdg}^{2k}\) for every \(g\) and \(k\). Proof: after a faithfully flat unramified extension \(W\) with large residue field, \(R_W=W[x]/f\) with \(f=\prod_j f_j(x-c_j)\), the \(f_j\) Eisenstein and the \(c_j\) distinct modulo \(p\). The map \(h_1\wedge\dots\wedge h_k\mapsto\det(h_i(x_j))\) identifies \(\Lambda^kW[x]\) with \(\Delta\cdot W[x_1,\dots,x_k]^{S_k}\), free of rank one over \(\mathrm{TS}^k(W[x])\). So \(\Lambda^kR_W\) is a cyclic, hence free rank-one, \(E_k\)-module, and any endomorphism commuting with \(E_k\) lies in \(E_k\). Saturation descends. (This is the Laksov–Thorup description of exterior powers of \(A[x]/f\) over the factorization algebra; the Hodge ring of \(A\) is locally that algebra.)
+  5. *Theorem (proved here).* \(\mathrm{Hdg}^{2k}/(\text{products})=E_k/\mathfrak a_k=\hat H^0(S_k,R^{\otimes k})\otimes_{\mathrm{TS}^k(R)}E_k\). The closed points of \(E_k\) over \(\bar{\mathbf F}_p\) are the sub-multisets \(\mu\le\sum e_v[v]\) of size \(k\) (each \(v\) counted with its \(f_v\) conjugates). At \(\mu\) the functional \(x\mapsto\chi_\mu(\operatorname{Tr}x)\) equals \(\prod\mu_v!\) times a sum of distinct characters of \(\bar R^{\otimes k}\), so it vanishes exactly when \(p\mid\prod\mu_v!\). Therefore *\(p\) divides the divisor-product index in degree \(2k\) on \(A\) if and only if \(k\ge p\) and some \(e_v\ge p\)*, and its \(p\)-valuation is at least the number of \(\mu\) with some \(\mu_v\ge p\).
+  6. Corollaries. \(k=g\): \(E_g=\mathbf Z_p\) and the character is the norm; this is =prop:permanent-point= and the threshold. \(k=g-1\): \(E_{g-1}=R\) through \(a\mapsto a^\#\) (action on \(\Lambda^{g-1}R\cong R^\vee\otimes\det\)), the image of products of \(g-1\) divisors is the ideal of mixed adjugates, and \(c(F)=\operatorname{Tr}_{R/\mathbf Z_p}(\mathfrak a_{g-1})\). A prime \(v\) contains \(\mathfrak a_{g-1}\) exactly when \(e_v\ge p+1\), or another place above \(p\) (or a conjugate of \(v\), when \(f_v\ge2\)) has index at least \(p\). For \(g=3\), adding \(2\in\mathfrak a_2\) and \(m(1,b)=\operatorname{Tr}(b)-b\in\mathfrak a_2\) gives the index \(2^a\) of =thm:sextic-cm= in three lines, including the fact that for \(2=\mathfrak q\mathfrak p^2\) the image is the unramified prime \(\mathfrak q\).
+- *Removes.* The splitting-field Pfaffian; the contraction-and-duality paragraph and the embedding coordinates of =thm:sextic-cm=; most of both case analyses; =rm-fourfold.gp= as evidence (its table becomes a corollary). "Divided squares and cubes span" becomes a statement for all \(g\).
+- *Adds.* For real multiplication in any dimension the missing classes are exactly divided-power monomials in divisors. The question in =sec:rm-fourfold-question= is then sharp by theorem, not by table: the classes \(D^{[k]}\) are all that can fail to be algebraic.
+- *Checked.* A compound-matrix script reproduces the fourfold indices \(4,16,8\) for \(x^4-4x^2+2\), the cubic indices for discriminants 148, 81 and 568, and for \(\mathbf Z[x]/(x^5+2)\) the indices \(2^2,2^6,2^6,2^2\cdot5\) in \(k=2,\dots,5\) (five enters only at \(k=5\), two from \(k=2\) on); the divided-power span is saturated in every case.
+- *Cost.* About one page replacing about one and a half; one new theorem statement. *Risk.* Low for steps 1–5; signs in step 1 need care; the exact index for \(k<g\) beyond the support statement is not claimed.
+- *v2 fit.* High. On \(J\) itself every profile is covered without computation, and the single-slot blocks of every profile on \(J^3\) are described by step 2.
+
+* Proposal 2: replace the field survey by residue types
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0be48866e3
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =sections/applications.tex= =prop:sextic-powers= ("for the fourteen sextic CM fields") and =tab:fields=; =verification/trace-ideal.gp=, =modular-ranks.gp=.
+- *Current route.* Exact Smith forms field by field; the statement is about the listed fields only.
+- *Canonical route.*
+  1. *Lemma (proved here).* For every Künneth profile, the \(p\)-rank of the cokernel of divisor products depends only on the residue datum \((\mathcal O_K/p,\ \text{conjugation},\ \mathcal O_F/p)\). Proof: the Hodge lattice is saturated, so the \(p\)-rank is the Hodge rank minus the rank modulo \(p\) of the product matrix. Mixed divisors on two factors are \(\operatorname{Hom}(\mathcal O,\mathbf Z_p)\) composed with \(x\otimes y\mapsto x\bar y\), the dual of a surjection onto a free module, so their reduction is the same construction on \(\mathcal O/p\). Pure divisors are the functionals killing \(\mathcal O_F\), with reduction the functionals killing \(\mathcal O_F/p\). The Hodge rank is a weight count.
+  2. For odd \(p\), after an unramified base change the datum at a place \(v\) is determined by \(e_v\) and whether \(K/F\) is ramified at \(v\): either \((k[u]/u^{e})^2\) with the swap, or \(k[u]/u^{2e}\) with \(u\mapsto-u\). A cubic \(F\) has four ramified types at an odd prime.
+  3. So the 3-ranks for all sextic CM fields with three totally ramified in \(F\) are the 3-ranks of two models, both already represented in the survey (\(\mathbf Q(\zeta_9)\) and \(F(i)\) of discriminant 81). For \(p\ge5\) the integer Smith form of the truncated model over \(\mathbf Z\) certifies all primes at once, as the cube report already does for its rank-288 block.
+- *Checked.* A residue-model script for profile \((3,3)\) on \(A^2\) (Hodge rank 32) gives rank 32 for the unramified type and for both \(e=2\) types at \(p=3,5,7\); rank 30 for both \(e=3\) types at \(p=3\) and 32 at \(p=5,7\). This reproduces the survey's \((\mathbf Z/3)^2\) and its absence elsewhere from five models, and settles the untested type of soft spot 3.
+- *Removes.* The dependence of parts (1) and (2) of =prop:sextic-powers= on a field list at odd primes. With truncated-model certificates over \(\mathbf Z\) for the four types the statement becomes: for *every* simple sextic CM threefold with maximal order, the odd part of \(Q^2(A^n)\) and of the computed part of \(Q^3(A^n)\) is as in the proposition. Exponents (that the 3-part is elementary) still need one extra argument or the existing Smith forms.
+- *Explains.* At two the datum includes the involution on \(\mathcal O_K/2\), which is not determined by \(F\). This is why the 2-rank in profiles \((4,2)\) and \((2,2,2)\) depends on the relative trace, and why the dependence saturates: only the class of the involution modulo two is visible.
+- *Cost.* A generator for truncated models (the graded structure splits every matrix by total exponent) and a proof paragraph for the lemma. Medium. *Risk.* Low for the lemma at odd primes; the list of types at two is longer and is not worked out here.
+- *v2 fit.* High. The \(J^3\) theorem becomes a local theorem for every sextic CM field totally ramified at an odd prime with \(K/F\) ramified there, which the cube report's ledger already anticipates.
+
+* Proposal 3: tensor invariants are functions on a union of matching anti-diagonals
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0ae34b519d
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =sections/low-degree.tex= =lem:unramified-real=, =thm:quartic-cm= (both residue cases and the Smith computation); =sections/applications.tex= =cor:zeta7= (the lifts \(T_j\), the rank table); =verification/seventh_cyclotomic.py=.
+- *Current route.* A uniformizer, residue kernels and a lifting argument for the pair lattice; leading words for \(e=1\); machine ranks for \(k[u]/u^4\) and \(k[u]/u^6\).
+- *Canonical route.* Let \(\mathcal O=\mathcal O_K\otimes W\), \(B=\mathcal O^{\otimes m}\), and for a perfect matching \(M\) of the \(m\) singleton slots let \(I_M\subset B\) be generated by \(a_i-\bar a_j\) for the edges \((i,j)\); \(B/I_M=\mathcal O^{\otimes m/2}\) is the coordinate ring of the matching anti-diagonal \(\Gamma_M\subset(\operatorname{Spec}\mathcal O)^m\).
+  1. The invariant tensors are the functionals supported on the balanced words, \((B/\bigcap_MI_M)^\vee\); the products of pair forms along \(M\) are exactly \((B/I_M)^\vee\). No uniformizer or generator of the different is chosen: the pair lattice is \(\operatorname{Hom}(\mathcal O,W)\cong\mathfrak d_K^{-1}\).
+  2. *Formula (proved here).* Let \(C=\operatorname{coker}\bigl(B/\bigcap_MI_M\to\bigoplus_MB/I_M\bigr)\). Dualizing, the cokernel of pair products in the invariant tensor lattice is \(\operatorname{Ext}^1_W(C,W)\), the dual of the torsion of \(C\). Divisor products generate the singleton block exactly when the union of the \(\Gamma_M\) glues without torsion, equivalently when forming the union commutes with reduction modulo \(p\).
+  3. For monogenic \(\mathcal O=W[u]/f\), the annihilator of \(u_1-\bar u_2\) in \(\mathcal O\otimes\mathcal O\) is principal, generated by the Bézoutian \((f(u_1)-f(\bar u_2))/(u_1-\bar u_2)\) (Scheja–Storch). The \(T_j\) of the paper are its multiples by \(u^j\) modulo \(p\); the integral lift is explicit.
+  4. Modulo \(p\) the ring is Gorenstein, so the span of matching products is \(\operatorname{Ann}(\bigcap_M\bar I_M)\), of dimension the length of the union of the \(\bar\Gamma_M\) in the fat point \((\operatorname{Spec}k[u]/u^n)^m\).
+- *Checked.* With the modulus and the degree made parameters of =seventh_cyclotomic.py=, the truncated model \(k[u]/u^n\), \(u\mapsto-u\), has full matching rank at every prime tried:
+
+  | \(n\) | slots | invariant rank | primes with full rank       |
+  |-------+-------+----------------+-----------------------------|
+  | 2     | 4, 6  | 6, 20          | 2, 3, 5, 7, 11              |
+  | 4     | 4, 6  | 36, 400        | 2, 3, 5, 7, 11              |
+  | 4     | 8     | 4900           | 2, 3, 5                     |
+  | 6     | 4     | 90             | 2, 3, 5, 7, 11              |
+  | 6     | 6     | 1860           | 2, 3, 5, 7, 11, 13, 1000003 |
+  | 8     | 4     | 168            | 2, 3, 5, 7, 11              |
+  | 8     | 6     | 5120           | 2, 3, 5, 7                  |
+  | 10    | 4     | 270            | 2, 3, 5, 7, 11              |
+  | 12    | 4     | 396            | 2, 3, 5, 7, 11, 13          |
+
+  So the certificate behind =cor:zeta7= is not special to seven or to \(\mathbf Q(\zeta_7)\). *Conjecture:* the union of matching anti-diagonals in \((\operatorname{Spec}\mathbf Z[u]/u^n)^m\) is flat over \(\mathbf Z\); equivalently singleton-tensor generation holds at every odd prime for this type in every dimension, and the ramification threshold lives entirely in the passage from tensors to exterior powers, where it is the transfer obstruction of Proposals 1 and 4.
+- *Proof target.* A shelling of the matchings: the ballot words of =lem:unramified-real= are exactly a shelling order for \(n=2\) with unitriangular leading terms. A standard-monomial basis of \(B/\bigcap I_M\) in the letters \(u^0,\dots,u^{n-1}\) would replace both Smith computations and the rank table by one lemma valid in all characteristics.
+- *Removes now.* The lifting arguments ("the cokernel is free, so the kernel commutes with reduction"), the choice of marking in the cube report, and the restriction of the rank table to one prime. *Removes if the shelling is found.* All singleton certificates.
+- *Cost.* Low for items 1–3 (wording plus one displayed generator); the shelling is research. *Risk.* The conjecture is supported only by the table above.
+- *v2 fit.* High: the rank-288 block is the first non-singleton instance; items 1–3 remove its marking and density arguments.
+
+* Proposal 4: the threshold through the symmetric power of \(\operatorname{Spec}R\)
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae09daa2d37f
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =sections/threshold.tex= =prop:local-content= (statement and proof).
+- *Current route.* Base change to totally ramified factors, triangular matrices modulo \(p\), a generic element, \(N\equiv\tau^e\).
+- *Canonical route (proved here).* The norm is a multiplicative polynomial law, that is a ring homomorphism \(\nu:\mathrm{TS}^g(R)\to\mathbf Z_p\) (Roby; this is the section of \(\operatorname{Sym}^g(\operatorname{Spec}R)\) given by the fundamental cycle, and \(\otimes_\nu\) is Ferrand's norm functor). The polarization is \(T(a_1,\dots,a_g)=\nu(\operatorname{Tr}_{S_g}(a_1\otimes\dots\otimes a_g))\), the mixed discriminant of the multiplication operators up to \(g!\). Hence
+  \[ \mathbf Z_p/c(F)=\hat H^0(S_g,R^{\otimes g})\otimes_{\mathrm{TS}^g(R),\nu}\mathbf Z_p . \]
+  Modulo \(p\), over \(\bar{\mathbf F}_p\), the norm of an Artinian local algebra of length \(e\) is \(\tau^e\), so \(\bar\nu\) is the restriction of the algebra map \(\tau_\varphi=\bigotimes_i\tau_{\varphi(i)}\) for a map \(\varphi\) from the tensor slots to the residual points with fibres of size \(e_v\). Then \(\bar\nu(\operatorname{Tr}x)=\prod e_v!\cdot\sum_{\varphi'}\tau_{\varphi'}(x)\), a unit multiple of a sum of distinct characters unless \(p\mid\prod e_v!\). This is the threshold. The upper bound is \(\nu(\operatorname{Tr}1)=\prod e_v!\) on the factors; the lower bound and exactness for \(e<2p\) follow as in the paper.
+- *Natural generality.* For any order, or any finite flat \(\mathbf Z_p\)-algebra: \(p\mid c\) exactly when the \(R_{\mathfrak m}\)-module \(R_{\mathfrak m}/pR_{\mathfrak m}\) has length at least \(p\) for some maximal ideal \(\mathfrak m\) (for a maximal order this length is \(e_v\)). The same proof in degree \(k\) is step 5 of Proposal 1.
+- *Removes.* The generic-element sentence and the explicit base change from the proof of the equivalence; it keeps them only for multiplicativity. *Cost.* Half a page. *Risk.* Low; readers unfamiliar with \(\Gamma^g\) need one sentence of definition.
+- *v2 fit.* Neutral; it is the shared language for Proposals 1 and 6.
+
+* Proposal 5: the content when \(e\ge2p\)
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae085679adc0
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =sections/threshold.tex= =rem:content-not-factorial=; the "bounds coincide" clause; =verification/closeout.gp= and the quartic-content step of =trace-ideal.gp=.
+- *Current route.* An upper bound \(e!\), one hand example, floating permanents for tables.
+- *Correct description (proved here).* Let \(S/W\) be totally ramified of degree \(e\).
+  1. *Intrinsic.* \(c(S)\) is the content of the norm form after mapping \(\operatorname{Sym}^e(S^\vee)\to\Gamma^e(S^\vee)\): in any basis, \(v_p(c)=\min_m\,[v_p(m!)+v_p(N_m)]\) over the coefficients \(N_m\) of the norm form, \(m!=\prod m_k!\). On the basis \(1,\pi,\dots,\pi^{e-1}\) the terms are augmented monomial symmetric functions of the conjugates of \(\pi\), integer polynomials in the Eisenstein coefficients. The content is not a function of \(e\) and \(p\).
+  2. *Exact bounds.* With \(f=x^e+c_{e-1}x^{e-1}+\dots+c_0\): \(c\) divides \((e-n)!\,n!\,c_{e-n}\) for every \(n\) (the value \(T(1^{e-n},\pi^{n})\)); \(c\) divides \((e-1)!\operatorname{Tr}(S)\) with \(\operatorname{Tr}(S)=p^{\lfloor d/e\rfloor}\), \(d\) the different exponent; and \(v_p(c)\ge\min_m[v_p(m!)+\lceil\sum_kkm_k/e\rceil]\). For a hook exponent of size \(n\) with \(\ell\) parts the value is \((e-\ell)!(\ell-1)!\,(\pm n\,c_{e-n}+O(p^2))\).
+  3. *Observed closed form.* With \(\beta_n=\max_{0\le i<n}v_p\binom{e-1}i\),
+     \[ v_p(c)=\min\Bigl\{v_p(e!),\ v_p((e-1)!)+\min_{1\le n\le e}\bigl[v_p(n\,c_{e-n})-\beta_n\bigr]\Bigr\}. \]
+     It holds on all models of the C1313 table, on \(x^e+p\) for \(p=2\), \(e=4,\dots,8\) and \(p=3\), \(e=6,7,8\), and on a batch of random Eisenstein polynomials (\(p=2\), \(e\le7\); \(p=3\), \(e\le7\)), with no exception. The numbers \(n\,c_{e-n}\) are the coefficients of \(ef-xf'\), the same data that compute the different \(f'(\pi)\): the content at \(e\ge2p\) sees the ramification filtration, not only \(e\). For \(x^e+p\) the formula reads \(v_p(e!)-\max(0,\beta_e-1)\); for \(e=4\), \(p=2\) it is \(1+v_2(\operatorname{Tr}S)\), the pattern noted in C1313.
+- *Status.* Items 1–2 are proofs. Item 3 is an observation: the upper bound is proved whenever the minimizing \(n\) has \(v_p(n\,c_{e-n})=1\) or \(\ell=n\); the matching lower bound is open, and the random sample is dominated by polynomials with \(v_p(c_{e-1})=1\). Independence of the choice of uniformizer is not proved either.
+- *Removes.* The floating permanents and their guards (replace by item 1, exact integers). *Adds.* A precise conjecture in place of "the exact valuation is open". *Cost.* Low for the certificate; the closed form is a short research item. *Risk.* The closed form may fail at larger \(e\).
+- *v2 fit.* Low; independent of the cube.
+
+* Proposal 6: divided-power generation on powers
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0750da66ae
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =conj:cm-threshold=; parts (1) and (2) of =prop:sextic-powers=.
+- *Observation (proved here).* The class of the graph of \(\alpha\) is the pullback of the point by \((x,y)\mapsto y-\alpha x\), and the point is a local unit times \(D_1^{[3]}\). Pullback commutes with divided powers, so the graph class is \((f^*D_1)^{[3]}\): "graphs fill the 3-defect" and "divided squares fill the 2-defect in codimension two" are the same statement, that divided-power monomials in divisors fill the defect.
+- *Conjecture.* For a full norm-one torus and maximal order, the divided-power algebra on \(NS(A^n)\) surjects onto the integral Hodge classes in every degree. Proposal 1 proves it for \(n=1\). On powers of a Jacobian with \(\mathcal O_K\)-action whose relative norms span \(\mathcal O_F\), every divided-power monomial in divisors is algebraic (divisors are combinations of \(f^*\theta\), and \((D+D')^{[k]}\) expands), so the conjecture would give the integral Hodge conjecture on every power.
+- *Test in the existing pipeline.* Append the columns \(D^{[2]}D'\) and \(D^{[3]}\) to profiles \((4,2)\), \((2,2,2)\) and \((3,3)\). The surviving factor two in \((3,3)\) when two is totally ramified, and the relative-trace excess, are the cases that could refute it.
+- *Cost.* A small generator change. *Risk.* May fail at two. *v2 fit.* Medium: it is the natural all-powers statement behind the \(J^3\) theorem.
+
+* Proposal 7: intrinsic Néron–Severi module
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae06746a7cd0
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =prop:permanent-point= (hypotheses and first paragraph of the proof).
+- *Canonical route (proved here).* \(NS(A)\otimes\mathbf Z_p=\operatorname{Hom}_{\mathbf Z_p}(\Lambda^2_RH_1,\mathbf Z_p)\), an invertible \(R\)-module; globally \(NS(A)=\operatorname{Hom}_{\mathbf Z}(\Lambda^2_{\mathcal O_F}H_1(A,\mathbf Z),\mathbf Z)\), of Steinitz class \([\mathfrak d^{-1}][\det H_1]^{-1}\). The top self-intersection is a norm form on this invertible module, so its content is local and independent of the class. Only \(\mathcal O_F\subset\operatorname{End}(A)\) is used: \(H_1\) is then locally free of rank two over \(R\). The CM hypothesis can read "multiplication by an order of \(K\) containing \(\mathcal O_F\)".
+- *Removes.* The choice of \(R\)-basis and of \(\delta\); the remark about principal polarizations becomes automatic. *Cost.* A few lines. *Risk.* Low. *v2 fit.* Neutral.
+
+* Proposal 8: the unramified lemma as commutative algebra
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0573a64779
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- *Target.* =lem:unramified-real=.
+- *Route.* State it for any free quadratic algebra \(Q\) over a domain, étale over the fraction field: in \(Q^{\otimes2h}\) the ideal of balanced functions is the sum over matchings of the products of the pair ideals \(\ker(Q\otimes Q\to Q)\), with the ballot words as a basis. The Hodge-theoretic lemma is then two lines (idempotents, product of tori). When \(K/F\) is unramified at the place, a further unramified base change makes \(Q\) split and the statement is the trivial first fundamental theorem for \(\mathbf G_m\) on \(V\oplus V^\vee\); the ballot argument is needed only for ramified \(Q\). The existing proof is already the canonical one; this is a restatement for formalization and for reuse in Proposal 3.
+- *Cost.* Negligible. *Risk.* None. *v2 fit.* Used at every prime other than seven.
+
+* Answers to the three questions
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0424d24971
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+1. *Is there a conceptual proof of the threshold?* Yes: Proposal 4. The index is \(\hat H^0(S_g,R^{\otimes g})\) at the norm character, and \(p\) divides it exactly when the residual stabilizer \(\prod S_{e_v}\) has order divisible by \(p\). The same argument gives the threshold in every degree on \(A\) (Proposal 1, step 5), which the paper does not state.
+2. *Exactness for \(e<2p\)?* Yes, by the same route: the transfer of \(1\) gives \(\prod e_v!\), of valuation one per conjugate factor when \(p\le e_v<2p\), and the support computation gives at least one.
+3. *The content for \(e\ge2p\)?* It is the content of the norm form in divided-power coordinates, \(\min_m[v_p(m!)+v_p(N_m)]\), bounded above by \((e-1)!\operatorname{Tr}(S)\) and by the weighted Eisenstein coefficients; it depends on the coefficients of \(ef-xf'\). The closed form of Proposal 5 fits every model computed and is open.
+
+Computer-assisted steps: the fourfold table becomes a corollary (Proposal 1); the field survey reduces to residue types at odd primes (Proposal 2); the Jacobian certificate is prime- and field-independent and has an explicit integral generator (Proposal 3), with a shelling proof as the remaining target; the floating permanents become exact integers (Proposal 5).
+
+* Exact checks run for this review
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae0392bd885d
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+All runs used PARI/GP from =nix shell nixpkgs#pari= or the Python standard library, in the session scratchpad =/tmp/claude-1000/-home-tavis-src-othello/7be10e92-d4c2-4682-b9a8-2dc2db2a74d4/scratchpad/=, which is not durable. They are exploratory: none is a paper-facing certificate, and any that is adopted must be regenerated under =notes/research-reproducibility-conventions.md=. No floating point was used.
+
+1. =content.gp=, =pure.gp=, =rand.gp=: norm form as the determinant of \(\sum_ks_kC_f^k\) with \(C_f\) the companion matrix; minimum over monomials of \(v_p(m!\,N_m)\); comparison with the closed form of Proposal 5.
+   #+begin_src gp
+   walk(P,i,e,fa,p,S)={my(b=oo,r,c); if(i>e,return(if(P==0,oo,valuation(P*fa,p))));
+     for(j=0,poldegree(P,S[i]),c=polcoef(P,j,S[i]);
+       if(c!=0,r=walk(c,i+1,e,fa*j!,p,S);if(r<b,b=r)));b};
+   cont(f,p)={my(e=poldegree(f),S=vector(e,k,eval(Str("s",k-1))));
+     walk(matdet(sum(k=0,e-1,S[k+1]*matcompanion(f)^k)),1,e,1,p,S)};
+   #+end_src
+2. =gamma.gp=: for monic \(f\), the \(k\)-th compound matrix of \(\sum_it_iC_f^i\); the lattice of its coefficient matrices (divided-power span) and of the same matrices weighted by \(m!\) (product span); Smith form of the first in the full matrix lattice and index of the second in the first. Results are in Proposal 1.
+3. =trunc.py=: =verification/seventh_cyclotomic.py= with the modulus and the truncation degree as parameters and the expected rank computed from the weight count. Results are in Proposal 3.
+4. =p33.py=: residue datum as a product of blocks (split pair; \(k[u]/u^n\) with \(u\mapsto-u\); two copies of \(k[u]/u^e\) swapped); mixed forms \(\lambda(x\bar y)\) for all functionals \(\lambda\), pure forms from the anti-invariant functionals; all products \(D_{11}D_{12}D_{22}\) and \(D_{12}^3\) in \(\Lambda^6\) of the twelve-dimensional space; rank modulo \(p\). Results are in Proposal 2.
+5. =tab.gp=: discriminants and ramification of the cubic fields of =tab:fields=, the minimal polynomial of \(\zeta_7-\zeta_7^{-1}\), the Galois group of \(L\).
+
+* Open after this review
+:PROPERTIES:
+:ID: org:01a23d2e-e237-74a9-b8e0-ae02f197cc15
+:ADDED: [2026-12-03 Thu 11:33]
+:END:
+
+- The closed form for the content (Proposal 5, item 3): prove or find a counterexample at larger \(e\).
+- The shelling of matching anti-diagonals for \(k[u]/u^n\) (Proposal 3): would remove every singleton certificate.
+- Divided-power generation on powers at two (Proposal 6): one generator run decides the computed profiles.
+- The exact index in degree \(2k\) on \(A\) for \(1<k<g-1\): only its support and a lower bound are proved here.
+- Residue types at two (Proposal 2): the classification of involutions on \(\mathcal O_K/2\) over \(\mathcal O_F/2\) is not worked out.
