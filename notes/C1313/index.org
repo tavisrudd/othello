@@ -103,3 +103,5 @@ Upgrades: streamed modular ranks finish codimension three on all powers for
 three fields (=modular-ranks.gp=); the Jacobian of y^2 = x^7 - 1 corollary;
 and the real-multiplication fourfold test (=rm-fourfold.gp=), whose missing
 classes are divided powers of divisors.
+
+The [[file:report--field-gluing-all-powers.org][irreducible prime-power gluing theorem]] proves the integral Hodge conjecture in all degrees on every power of these indecomposable fourfolds. The [[file:report--mixed-adjugates.org][mixed adjugate calculation]] gives an explicit minimal class in the field-of-sixteen example. The nonsemisimple path case needs a Jacobian map with odd-degree self-pairing. On the very general real cyclotomic fourfold the minimal class has exact order two modulo divisor products; its algebraicity remains open.

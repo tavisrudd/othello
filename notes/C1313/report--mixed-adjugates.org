@@ -1,0 +1,80 @@
+#+title: Minimal curve classes from mixed adjugates on glued and real-multiplication fourfolds
+#+date: 2026-12-03
+
+* The field-of-sixteen fourfold has an algebraic minimal class
+:PROPERTIES:
+:ID: org:01a23c56-5ab8-73ab-b1f8-954dde88b57f
+:ADDED: [2026-12-03 Thu 07:37]
+:END:
+
+Use the [[file:report--proper-curve-lattice.org][two glued fourfolds and their homology marking]]. Thus \(X=E^4/K_A\) has a principal polarization \(\theta\) pulling back to twice the product polarization, and \(E\) is non-CM. Write \(b(T)=\tfrac12\sum T_{ij}e_i\wedge f_j\). The minimal class is Poincaré dual to \(b(I)\). Integral curve Hodge classes are \(b(T)\) with \(T\) integral symmetric and \(\bar T\) commuting with \(\bar A\). Bars denote reduction at two. In the second example \(A\) is path adjacency plus \(\mathrm{diag}(1,0,1,0)\) and its binary characteristic polynomial is the irreducible \(t^4+t+1\). The quotient by classes supported on proper translates is the additive group of \(k=\mathbf F_{16}\), with \(b(T)\) mapping to \(\bar T\in k\).
+
+In this example *every integral Hodge curve class is algebraic*, including \(\theta^3/3!\). Three ordinary divisors already detect a generator under the endomorphism action. The construction applies to every non-CM elliptic parameter in this family.
+
+For an integral symmetric matrix \(B\) commuting with \(A\) modulo two, the endomorphism \(B\) preserves the graph kernel on \(E^4[2]\) and descends. Its Rosati adjoint is the transpose as can be checked on the isogeny. Let \(D_B\) be the corresponding integral divisor under the principal polarization identification of the Néron–Severi group with symmetric endomorphisms. The following polynomial identity fixes the normalization:
+\[
+ {\rm PD}(D_B^3/3!)=b(\operatorname{adj} B).
+\]
+Indeed diagonalize a real symmetric \(B\) by an orthogonal change of multiplicity basis. In symplectic coordinates the complement of the \(i\)-th plane receives the product of the three eigenvalues on the other planes. The common factor is fixed by \(B=I\), or by capping on the quotient lattice of index sixteen over the product lattice. Conjugating back gives the formula, also for singular \(B\) by polynomiality. Taking the coefficient of \(stu\) in the identity at \(sB+tC+uD\) gives the class of the ordinary product \(D_BD_CD_D\) with no factorial.
+
+Take \(B=I,C=A,D=A^2\), and write \(T\) for this mixed adjugate. Over a splitting field at two, \(\bar A\) has four distinct eigenvalues. Each eigen-coordinate of \(\bar T\) is the permanent of the three rows \((1,\lambda,\lambda^2)\) at the other three eigenvalues. In characteristic two this is their Vandermonde determinant, which is nonzero. Thus \(\bar T\in k^\times\). In fact the full Vandermonde of all four roots is fixed by Frobenius (signs disappear), so equals one. Dividing by the differences at the omitted root divides by the derivative of \(t^4+t+1\), also one. Thus the ordinary product itself has residue one. Its difference from \(b(I)\) is an even symmetric matrix in this normalization. Every such difference is an integral combination of elliptic line classes \(b(2vv^t)\), using coordinate vectors and their pairwise sums. This gives a signed algebraic cycle for the minimal class. More generally all nonzero elements of \(k\) are squares. Pushing the triple product by suitable polynomial endomorphisms and adding elliptic line classes gives the whole integral Hodge curve lattice.
+
+* All powers in curve degree for semisimple binary gluing
+:PROPERTIES:
+:ID: org:01a23c56-5ab8-73ab-b1f8-954c8e1f274a
+:ADDED: [2026-12-03 Thu 07:37]
+:END:
+
+In fact ordinary divisor products generate the integral Hodge curve classes of every power of the field-of-sixteen example. The following local criterion explains this stronger conclusion. Let an abelian variety be isogenous to a power of a non-CM elliptic curve, and write its rational first cohomology in a common elliptic marking. Suppose at a prime \(p\) that, after finite unramified scalar extension \(W/\mathbf Z_p\), the first cohomology lattice is a direct sum of rank-two lattices on multiplicity lines. Then ordinary divisor products generate its integral curve Hodge classes locally at \(p\). This property is preserved by powers.
+
+Indeed, the exterior algebra decomposes integrally over \(W\) by degree in each slot. In degree \(2g-2\), one slot can be empty and all others have exterior degree two, or two slots can have degree one and all others degree two. Each full slot contributes its primitive determinant, an integral invariant of degree two. In the second case the two singletons together contribute their primitive pair invariant, again in degree two. The rational Hodge group acts as the standard special linear group in the elliptic plane and trivially on the multiplicities; these degree patterns therefore exhaust the invariant lattice, including all integrality conditions inside each pattern. Intersecting the rational invariant subspace with a free lattice commutes with this flat extension, as follows by taking a kernel into the rational quotient. Thus all the degree-two factors are in the scalar extension of the integral divisor-class lattice by Lefschetz \((1,1)\). The cokernel of integral divisor multiplication vanishes after tensoring with \(W\), hence before extension by faithful flatness. This argument in curve degree needs no common apartment and no descent of individual lines.
+
+For a graph on \(E^g[2]\) defined by a symmetric matrix semisimple over the binary algebraic closure, take a finite unramified extension splitting its residual eigenspaces. Lift an eigenbasis in the multiplicity space to a basis over \(W\). In that basis the graph matrix is diagonal modulo two. The homology lattice is generated by the vertical vectors \(f_i\) and \((e_i+\sum_j A_{ji} f_j)/2\). Even off-diagonal entries are absorbed by the vertical lattice. Hence homology, and dually cohomology, split along the lifted multiplicity lines. Away from two the original isogeny gives a product lattice. The irreducible quartic example meets the semisimplicity hypothesis. Its explicit triple product above supplies a representative on the original fourfold as well.
+
+Neither glued example with its displayed polarization is a smooth Jacobian. The four independent coordinate sign changes descend and fix the polarization and origin. By strong Torelli a nonhyperelliptic genus-four Jacobian would give a faithful subgroup of curve automorphisms of order eight and exponent two after quotienting the signs by global negation. In the hyperelliptic case all the signs lift, so a subgroup of order eight again acts faithfully. For such a group on a smooth complex curve the point stabilizers are cyclic of order one or two. Riemann–Hurwitz would make \(2g-2\) a multiple of four; here it is six. Thus the explicit signed-cycle result has content even for a principal polarization outside the Jacobian locus.
+
+* The path case has precisely two possibilities
+:PROPERTIES:
+:ID: org:01a23c56-5ab8-73ab-b1f8-954b4784b9e2
+:ADDED: [2026-12-03 Thu 07:37]
+:END:
+
+For path adjacency without the diagonal modification, the binary centralizer is \(R=\mathbf F_2[t]/(t^2+t+1)^2\); the proper-support quotient is its residue field \(k=\mathbf F_4\). Every integral endomorphism of \(X\) is an integral matrix commuting with \(A\) modulo two. Indeed a rational multiplicity matrix preserving \(H_1(X,\mathbf Z)\) preserves its intersection with the rational \(f\)-space, namely the original \(\mathbf Z^4\); the graph condition gives the congruence. Therefore every divisor reduces to an element of \(R\).
+
+For a multiplication matrix \(B\) in this regular representation the image of its adjugate in \(k\) is \(x\bar x^{\,2}\), where \(x\) is its residue and \(\bar x\) denotes its conjugate over \(\mathbf F_2\) in this formula. Indeed the determinant on the length-two algebra is \((x\bar x)^2\); division by the residue \(x\) gives the formula on the generic invertible element. This is a polynomial identity after arbitrary scalar extension, since it holds generically. Conjugation extends linearly over the scalar base. Its squared linear factor has no mixed term in characteristic two. Thus every mixed triple of divisors has zero residue. This proves complete failure of this construction for the path.
+
+Any nonzero algebraic curve residue would generate the entire field by the same square action, since every scalar lifts to a polynomial in \(A\). Consequently the Hodge curve lattice modulo algebraic classes is either zero or the additive group of \(\mathbf F_4\). In particular it suffices to find one curve on \(X\) whose normalization induces a map \(f:J(C)\to X\) with \(ff^\dagger\) of odd degree. Indeed pushforward of the Jacobian's principal bivector gives the bivector of \(ff^\dagger\) on \(X\); this follows from the homology formula for a polarized adjoint and the Abel curve's class. In the above marking the endomorphism is \(T\), invertible modulo two precisely when its residue in \(k\) is nonzero. Conversely, any algebraic cycle of nonzero residue has an irreducible component of nonzero residue. Pushforward of a curve through an even-degree isogeny to \(X\) always has zero residue, since its bivector modulo two is supported on a proper subspace of \(H_1(X,\mathbf F_2)\), whereas \(T\) a unit makes the principal bivector nondegenerate modulo two.
+
+There is a further obstruction on the path fourfold even when two different cycle products are allowed. Start with all divisor classes, the fundamental class, points, and all algebraic classes supported on translates of proper abelian subvarieties. Close their homology classes under integral addition, intersection and Pontryagin multiplication on \(X\). Its degree-two homology subgroup is exactly the proper-support group \(S\).
+
+Indeed, let the allowed surfaces be generated by proper-supported surfaces, intersections of two divisors, and Pontryagin products of two classes of \(S\). Allow all divisor classes and all top and bottom classes. Dimension counting leaves only one new check for closure: intersecting an allowed surface with a divisor. Proper support is preserved in the first case; the triple adjugate treats the second. For the third, the intersection with \(D_B\) of the Pontryagin product of \(b(T)\) and \(b(U)\) is
+\[
+ b\big(\operatorname{tr}(BT)U+\operatorname{tr}(BU)T-TBU-UBT\big).
+\]
+Pontryagin multiplication is exterior multiplication in torus homology. The formula is contraction of the exterior product of the two bivectors by the alternating form corresponding to \(D_B\). On decomposable terms the two internal contractions give the traces and the two cross contractions give the displayed matrix products, with the normalization fixed by \(\langle D_B,b(T)\rangle=\operatorname{tr}(BT)\). In the binary centralizer the residues of \(T,U\) lie in its radical ideal, so the resulting matrix still has zero field residue. Indeed their products in that ideal vanish because the radical has square zero. This proves closure and identifies the curve subgroup, since the input included all proper-supported curves. The result leaves open algebraic cycles outside this ring.
+
+* Exact order modulo divisor products on the real cyclotomic fourfold
+:PROPERTIES:
+:ID: org:01a23c56-5ab8-73ab-b1f8-954ac3118248
+:ADDED: [2026-12-03 Thu 07:37]
+:END:
+
+Let \(a=2\cos(\pi/8)\) and let \(O=\mathbf Z[a]\) act self-adjointly on a principal fourfold in the specified Hilbert modular family. With \(\gamma=\theta^3/6\) one has
+\[
+ 2\gamma=D_1D_a^2+D_1^2D_{a^2}-D_1^3 .
+\]
+In the four real embedding planes write the eigenvalues as \(a_i\). They have sum zero and squared sum eight. In the component omitting \(i\), \(D_1D_a^2\) has coefficient \(2a_i^2-8\), \(D_1^2D_{a^2}\) has coefficient \(16-2a_i^2\), and \(D_1^3\) has coefficient six, all relative to the coefficient of \(\gamma\). This proves the integral cohomology identity by torsion-freeness.
+
+At a very general point \(\operatorname{End}^0(X)=F\) by the commutant of the full real-multiplication Hodge group. Indeed the commutant in each of the four complex standard planes consists of scalars, the planes are pairwise nonisomorphic, and rational descent identifies their scalar algebra with \(F\). The integral ring is maximal: \(\mathbf Z[\zeta_{16}]=O[\zeta_{16}]\) is free over \(O\) with basis \(1,\zeta_{16}\), by its quadratic relation; its conjugation-fixed subring is exactly \(O\). This identifies all divisors with elements of \(O\). In principal coordinates the endomorphism associated to \({\rm PD}(D_b^3/6)\) is the multiplicative adjugate \(N(b)/b\), by the same embedding calculation. Over two, \(O/2=\mathbf F_2[a]/a^4\). Multiplication by a generic element \(b\) has characteristic polynomial \((z-b_0)^4=z^4+b_0^4\), where \(b_0\) is its constant term. The adjugate is therefore \(b^3\) modulo two, also with polynomial parameters. Its full tripolarization vanishes because the algebra is commutative of characteristic two. Every triple divisor product consequently has even associated endomorphism, whereas \(\gamma\) corresponds to the identity. The minimal class has exact order two modulo ordinary divisor products. Its order modulo all algebraic curves remains one or two.
+
+In fact the [[file:report--minimal-class-cusps.org::#hyperelliptic][smooth hyperelliptic examples]] guarantee a locus of dimension exactly three with algebraic minimal class in their Hilbert modular component. Take the component containing the Jacobian of \(y^2=(x+2)(D_8(x)+t)\) with the self-adjoint action constructed by the double-cover correspondence in the cited report, for any smooth parameter. Work at a smooth level cover near this point and remove the closed decomposable locus. The genus-four Schottky divisor cuts out the smooth Jacobians in this open set. Its local equation pulls back to a section vanishing at the indicated point. Bainbridge and Möller, [[https://arxiv.org/abs/1107.3832][Theorem 1.1]], exclude identical vanishing on a quartic Hilbert modular component. The principal ideal theorem therefore gives pure codimension one. All points of this zero set in the chosen open are Jacobians. This argument leaves the very general point undecided. The Schottky input and a partial prior-art comparison on the very general locus are recorded in the [[file:../C1319/literature-audit.md][CM/RM literature audit]].
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23c56-5ab8-73ab-b1f8-954919fbf540
+:ADDED: [2026-12-03 Thu 07:37]
+:END:
+
+The field and path examples differ because the mixed adjugate detects four distinct embedding directions and vanishes in the residue of the nonreduced algebra. On the path example a single odd-degree polarization pairing from a generating Jacobian would suffice. On the real-multiplication component the open gate is an odd multiple of the minimal class at the very general point or an obstruction to every such multiple. The positive sublocus and the algebraic double do not decide that question.
+
+The [[file:cold-referee--mixed-adjugates-and-pins.md][combined cold report]] requested a standalone treatment and literature positioning for journal submission. The local splitting proof and the component hypotheses are explicit above; the new every-power family has its [[file:report--field-gluing-all-powers.org][own proof]]. The [[file:cold-referee--path-curve-ring.md][focused cold report]] independently checks the two-product obstruction. No novelty verdict is implicit.
