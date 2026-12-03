@@ -1,3 +1,4 @@
+ 3965 check_results.py
  7533 closeout.gp
  8483 closeout.json
   482 conjugation-smoke.gp
@@ -8,7 +9,9 @@
  1092 modular-ranks.json
  4096 rm-fourfold.gp
  2739 rm-fourfold.json
+  214 seventh_cyclotomic.jsonl
+ 2030 seventh_cyclotomic.py
+ 6354 trace-ideal-four-factor.json
 10414 trace-ideal.gp
 18262 trace-ideal.json
- 6354 trace-ideal-four-factor.json
-66555 total
+72764 total

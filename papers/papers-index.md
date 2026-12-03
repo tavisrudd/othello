@@ -175,14 +175,13 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
   every smooth cubic threefold; the independent one-stabilization theorem
   supplies the lower bound for the cubic threefold members.
 
-**Active unnumbered candidate — elliptic-integral-hodge** —
-*The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves*
-- *Status:* 31-page v1 draft with a clean local standalone export at
-  `~/src/math-papers/elliptic-integral-hodge` (not pushed; no DOI yet). A cold
-  referee read found the main theorem convincing; its one gap, the merge-kernel
-  equality behind the four-curve theorem, is proved in the text, and a focused
-  re-read of that section recommended minor revision. Release awaits the
-  release-day rStation re-screen and the author's push.
+**cm-divisor-threshold** — *Ramification and Integral Products of Divisors on Abelian Varieties*
+
+- [Manuscript and verification](cm-divisor-threshold/README.md). The point-class index of ordinary divisor products has an exact ramification criterion. The low-degree power results include a computer-assisted integral Hodge theorem on the square of the Jacobian of `y² = x⁷ − 1`.
+- *Boundary:* the all-power threshold in every degree and the very general real-multiplication fourfold question remain open.
+
+**elliptic-integral-hodge** — *The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves*
+- *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/elliptic-integral-hodge) · [DOI](https://doi.org/10.5281/zenodo.24770027).
 - *Scope:* every integral Hodge class of codimension two or three on every
   product of complex elliptic curves is algebraic (dimension two and three by
   Beckmann–de Gaay Fortman duality); every degree when each non-CM isogeny

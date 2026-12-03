@@ -490,8 +490,7 @@ A cold referee read found the main theorem convincing; its one gap, the
 merge-kernel equality, is now proved in the text. Novelty sentences are
 quoted only from the [[file:../../papers/elliptic-integral-hodge/claim-proof-novelty-ledger.md][claim ledger]], backed by the [[file:../C1314/literature-audit-paper-a.md][literature audit]].
 The [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.tex][Selmer-basis scaffold]] states the 176c2 basis with the analytic order
-as zero or two. The CM threshold results are reserved for a separate note
-([[file:../C1319/index.org][C1319]]); Lean companions follow in a second version ([[file:../C1315/index.org][C1315]]).
+as zero or two. The [[file:../../papers/cm-divisor-threshold/cm_divisor_threshold.pdf][ramification note]] determines the prime support of top divisor products and proves the integral Hodge conjecture in every degree on the square of the Jacobian of \(y^2=x^7-1\). Lean companions are tracked separately ([[file:../C1315/index.org][C1315]]).
 
 * Two Fano cycles form an integral Selmer basis on 176c2
 :PROPERTIES:

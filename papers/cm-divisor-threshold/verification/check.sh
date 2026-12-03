@@ -20,6 +20,9 @@ run() {
   if [[ -s "$tmp/err" ]]; then cat "$tmp/err" >&2; return 1; fi
   cmp "$tmp/out" "$expected"
 }
+python3 check_results.py
+python3 seventh_cyclotomic.py >"$tmp/seventh"
+cmp "$tmp/seventh" seventh_cyclotomic.jsonl
 run 1G conjugation-smoke.gp conjugation-smoke.txt CM_DIVISOR_LIBRARY=1
 run 900M cyclotomic-surface.gp cyclotomic-surface.json
 run 1G rm-fourfold.gp rm-fourfold.json CM_DIVISOR_LIBRARY=1

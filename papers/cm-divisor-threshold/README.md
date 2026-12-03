@@ -20,7 +20,7 @@ The Pfaffian of a local alternating divisor form is a norm. Polarizing lets each
 
 ## Proof and evidence
 
-The ramification criterion, its bounds and the single-threefold index have proofs in the text. The quartic surface theorem uses two finite integer Smith calculations. The sextic-power computations run on fourteen specified fields, with the two largest profiles checked on three. Full rank at every relevant ramified prime and a separate proof at unramified primes imply the Jacobian result. The exact linear algebra and the ancillary numerical comparisons are described in the [verification guide](verification/README.md).
+The ramification criterion, its bounds and the single-threefold index have proofs in the text. The quartic surface theorem uses two finite integer Smith calculations. The sextic-power computations run on fourteen specified fields, with the two largest profiles checked on three. For the Jacobian itself a separate standard-library calculation recovers the two necessary ranks, 90 and 1,860, directly from the cyclotomic power basis at seven. Full rank at every relevant ramified prime and a separate proof at unramified primes imply the Jacobian result. The exact linear algebra and the ancillary numerical comparisons are described in the [verification guide](verification/README.md).
 
 The algebraicity of the minimal curve class on the very general principally polarized fourfold with real multiplication by the maximal real subfield of the sixteenth cyclotomic field remains open.
 

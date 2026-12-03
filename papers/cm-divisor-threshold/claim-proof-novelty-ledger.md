@@ -11,8 +11,10 @@
 | C5 | `thm:sextic-cm` | Norm, adjugate and local span on one threefold. The Jacobian assertion uses the Abel curve and a point. |
 | C6 | `lem:unramified-real` | Integral determinant and quadratic tensors with unit leading words. Applies on powers in all degrees under the stated hypotheses. |
 | C7 | `prop:sextic-powers` | Finite profile computations on fourteen specified fields. Two large profiles checked on three of them. |
-| C8 | `cor:zeta7` | CM type, case of C7, C6 at unramified primes, integral Fourier correspondence for powers of a Jacobian. |
+| C8 | `cor:zeta7` | CM type, independent graded matching matrices in four and six tensor slots at seven, integral alternation, C6 elsewhere, and Fourier duality for products of Jacobians. The broad C7 tables provide a second verification. |
 | O3 | `conj:cm-threshold` | Prime support on all powers in every degree is conjectural. The very general quartic real-multiplication minimal class is an open question. |
+
+The [cold referee report](../../notes/C1319/cold-referee-report.md) verifies the threshold and independently reconstructs the seventh-cyclotomic matching ranks. The revised proof of C8 includes that short route and the supplement supplies the complete C7 field data.
 
 ## Attribution boundary
 
