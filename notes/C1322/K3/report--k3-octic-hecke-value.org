@@ -1,0 +1,152 @@
+#+title: C1322 control K3: independent evaluation of the octic Hecke value
+#+date: 2026-12-03
+
+* Result
+
+For the order-six Hecke character \(\psi\) of the octic line field \(K\)
+of 176c2 at 7, an evaluation by a separate code path gives
+\[
+  |L_K(1,\psi)|^2 = 0.85933152317 \pm 2\cdot10^{-11}
+\]
+(non-rigorous error estimate, see below), with
+\(L_K(1,\psi)=0.92653826509 - 0.02929789241\,i\) for the chosen
+character. This lies inside the certified enclosure
+\([0.859331516345, 0.859331530000]\) of notes/C1308 and agrees with the
+candidate \(P_0=0.8593315231725147\) to \(3\cdot10^{-12}\) relative.
+The normalized rational \(R=P/P_0\) satisfies \(|R-1|<3\cdot10^{-11}\),
+while every other admissible value lies at relative distance at least
+\(1/22776299=4.39\cdot10^{-8}\). The control therefore selects \(R=1\),
+that is \(W=1/290709\), in agreement with the theorem. Ten significant
+digits are trusted; the margin to the nearest competing rational is more
+than a thousand times the estimated error.
+
+* Definitions, rebuilt from the mathematical description
+
+- Curve: \(E=[0,-1,0,-77,289]\); the script checks conductor 176. These
+  a-invariants are the only datum copied from notes/C1308.
+- Field: \(K\) is the field of definition of a 7-isogeny kernel, i.e. the
+  fibre of \(X_0(7)\to X(1)\),
+  \((t^2+13t+49)(t^2+5t+1)^3 = j(E)\,t\). Its polredabs model is
+  \(t^8-2t^7-14t^6+14t^5+7t^4-98t^3-196t^2-14t-77\). The script checks
+  signature \((2,3)\) and \(|d_K|=2^4 7^7 11^6\), as recorded. Class number 1.
+- Character: \(\psi=a\det^2\) on the line stabilizer, with
+  \(\iota:\mathbb F_7^\times\to\mu_6\), \(3\mapsto\zeta_6\). In the ray class
+  group of modulus \(2^6 7^2\infty_1\infty_2\), all characters of order
+  dividing six are tested against the induced Euler factors predicted from
+  the Frobenius class in \(\mathrm{GL}_2(\mathbb F_7)\) (trace \(a_p\),
+  determinant \(p\), scalar versus Jordan by complete splitting) at all good
+  \(p\le1500\). Exactly two characters match. They are \(a\det^2\) and its
+  principal-series partner \(d\det^2\), whose induced representations are
+  isomorphic, so they have the same L-function. The script checks that their
+  Euler factors are equal at every prime \(p\le3000\), ramified primes
+  included.
+- Conductor: \(\mathfrak f=\mathfrak p_2^2\mathfrak p_2'^4\mathfrak p_7\mathfrak p_7'\)
+  times the first real place, \(N\mathfrak f=200704\), and the ray group is
+  \(C_6^2\times C_2^2\). Both match the record. PARI's =lfuncreate([bnr,chi])=
+  gives analytic conductor \(4685095001818857472=2^{16}7^9 11^6\), also as
+  recorded.
+- At 11 the chosen character takes the value 1 on the prime with \(e=7\) and
+  \(\zeta_6^2\) on the prime with \(e=1\). The C1308 text attaches
+  \(\zeta_6^2\) to the prime with \(e=7\), so its choice is presumably the partner
+  \(d\det^2\) (in another ordering of real places) or a different labelling. This
+  does not affect \(|L(1)|^2\), because both partners give the same
+  Euler factor \((1-T)(1-\zeta_6^2T)\) at 11 and the same L-function.
+- Root number: PARI =bnrrootnumber= gives
+  \(\epsilon=-0.895953219663+0.444148430342\,i\). It agrees with the recorded
+  \(7\epsilon\in\mathbb Q(\zeta_{84})\) to \(4\cdot10^{-37}\).
+
+* Method
+
+PARI's =lfun= is infeasible here: =lfuncost= asks for
+\(1.4\cdot10^{12}\) Dirichlet coefficients, which is about the square root
+of the conductor times the cost of a \(\Gamma(s)^4\) factor. The script
+therefore uses the smoothed contour identity
+\[
+ L(1,\psi)=\frac1{2\pi i}\int_{(2)} D^{w-1}\Gamma(w)^4 g_c(w)
+ \Big(\frac{L_B(w,\psi)}{w-1}+\epsilon\frac{L_B(w,\bar\psi)}{w}\Big)dw,
+ \quad g_c(w)=\Big(\frac{\Gamma(c)\Gamma(c+1)}{\Gamma(c+w)\Gamma(c+1-w)}\Big)^2,
+\]
+with \(D=\sqrt{A}/(2\pi)^4=1388800.0626\). It was derived afresh from
+\(\Lambda(w)=\epsilon\bar\Lambda(1-w)\). Here \(L_B\) is the Euler product
+over prime ideals of norm \(\le B\). Each \(\psi(\mathfrak P)\) comes from
+=bnrisprincipal= on =idealprimedec= output, and \(\log L_B\) is summed
+directly at every node at 38 digits. The trapezoid rule is applied on
+\(\Re w=2\) with mesh \(1/8\) and \(|t|\le40\) (641 nodes). Both kernels
+\(c=6,8\) are used, and the cutoff checkpoints run from \(10^7\) to
+\(2\cdot10^8\) (\(1.1\cdot10^7\) prime ideals at the top).
+
+* Values and error estimate
+
+The table gives \(|L(1)|^2\) at mesh 1/8.
+
+| Cutoff \(B\) | \(c=6\)           | \(c=8\)           |
+|--------------+-------------------+-------------------|
+| 1e7          | 0.859331612885202 | 0.859331714489341 |
+| 2.5e7        | 0.859331524536731 | 0.859331532012664 |
+| 5e7          | 0.859331523002330 | 0.859331523150850 |
+| 1e8          | 0.859331523158296 | 0.859331523193386 |
+| 2e8          | 0.859331523169949 | 0.859331523174339 |
+
+The error is estimated from three sources:
+- Cutoff: from \(10^8\) to \(2\cdot10^8\) the values move by
+  \(1.2\cdot10^{-11}\) (\(c=6\)) and \(1.9\cdot10^{-11}\) (\(c=8\)). The
+  movements decrease rapidly with \(B\).
+- Kernel: the two kernels differ by \(4.4\cdot10^{-12}\) at \(2\cdot10^8\).
+  Kernel independence also tests the root number and the functional
+  equation, in the spirit of =lfuncheckfeq=, because a wrong \(\epsilon\) or
+  \(D\) makes the result depend on \(c\).
+- Mesh: halving the nodes changes \(c=8\) by \(2.7\cdot10^{-11}\) and
+  \(c=6\) by \(1.7\cdot10^{-8}\). Since the trapezoid error decays
+  exponentially in \(1/h\), the error at mesh 1/8 is negligible.
+
+The stated \(\pm2\cdot10^{-11}\) covers all three sources. It is an
+empirical estimate, not an enclosure.
+
+* What is shared with the original
+
+Shared:
+- PARI as the number-field engine; the original also compared its root
+  number with PARI.
+- The a-invariants of the curve.
+- The family of smoothing weights \(g_c\), with different \(c\), line and
+  mesh.
+- The recorded \(P_0\) and index bound, used only to interpret \(R\).
+
+Not shared:
+- the prime stream (hecke_prime_stream.c);
+- the moment table (hecke_prime_moments.cpp);
+- the Euler factors from elliptic traces;
+- Arb;
+- the Gauss-sum root-number code;
+- the Taylor-binning quadrature.
+
+Elliptic traces \(a_p\), \(p\le1500\), are used only to identify which
+ray-class character is \(\psi\). They never enter the L-value. The value
+does not depend on GRH.
+
+* Replay
+
+From the repository root (PARI/GP 2.17.3):
+: nix shell nixpkgs#pari --command gp -q --default parisizemax=8G --default nbthreads=20 notes/C1322/K3/k3_octic_hecke_value.gp </dev/null > /tmp/k3.json
+: cmp /tmp/k3.json notes/C1322/K3/k3_octic_hecke_value.json
+: (cd notes/C1322/K3 && sha256sum -c SHA256SUMS)
+The run took 39m48s wall on 20 threads of a 24-core host that was
+carrying about 19 load from other jobs. The output is deterministic: blocks are
+summed in a fixed order and contain no timestamps. =K3_BMAX= sets a smaller
+cutoff for a quick check; for example, =K3_BMAX=4000000= already gives
+\(R-1\approx-2\cdot10^{-7}\).
+
+* Mystery ledger
+
+- The record attaches \(\zeta_6^2\) to the \(e=7\) prime above 11, while the
+  character chosen here attaches it to the \(e=1\) prime. This is explained
+  by the partner symmetry and has no effect on the value. Pinning down the
+  C1308 labelling would require that report's defining polynomial and
+  real-place order, which were not read.
+- At \(B=10^7\) the error is about \(10^{-7}\); it reaches the \(10^{-11}\)
+  scale only for \(B\gtrsim10^8\approx70D\). This matches the expected decay
+  of the smoothed cutoff function at \(B/D\) with square-root cancellation
+  over prime ideals. No unexplained feature remains.
+- The closing identity \(D^2|L(1)|^2=256|\det Z|^2/290709\) is not
+  rechecked here, because \(\det Z\) needs the degree-48 unit data, which is
+  outside this control.
