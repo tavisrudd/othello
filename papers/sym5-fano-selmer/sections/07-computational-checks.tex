@@ -1,53 +1,291 @@
 \section{Computational checks}\label{sec:computational-checks}
 
-% PURPOSE.  One place for every computation: what it establishes or
-% cross-checks, its size, what two verifiers share, and whether a
-% statement depends on it.  File names, hashes and replay commands are
-% in verification/README.md.
-%
-% VERSION PLAN.
-%  v1: the theorems are computer-assisted and cite the existing
-%      certificates as external verification artifacts.
-%  v2: add the three independent controls requested by the cold referee
-%      (below), so that each decisive number has a second route.
-%
-% Unlike the companion paper on products of elliptic curves, the main
-% theorem here genuinely depends on computation.  Say so in the
-% introduction and here, once.
+Both theorems of this paper depend on computation.  This section lists
+every computation, says what it establishes and how large it is, what
+its verifiers share, and whether a statement depends on it
+(Table~\ref{tab:certificates}); it then describes four controls that
+reach the decisive numbers by a second route, and gives the certificate
+files with their hashes and replay commands.  All computations are
+exact, in finite fields, number fields or the integers, or use ball
+arithmetic with rigorous error bounds; the one exception is the control
+K3, which is stated as such.
 
-\begin{center}
-\small
-\begin{tabular}{@{}p{0.30\textwidth}p{0.38\textwidth}p{0.24\textwidth}@{}}
+The tools are SageMath~10.9 \cite{Sage}, PARI/GP~2.17.3 \cite{PARI},
+the ball arithmetic of Arb as distributed with SageMath, GMP, and for
+the control K4 the Gr\"obner basis program msolve~0.9.5.  Each
+certificate is a JSON file produced by a script; a replay regenerates
+the file and compares it byte for byte.  All paths are relative to the
+source repository of this paper.
+
+\begin{table}[p]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}l@{}}
 \toprule
-Computation & Statement & Role\\
+Certificate & Establishes & Size and tools & Shared by its verifiers & Dep.\\
 \midrule
-Graph rows at \(23\) and \(97\) & Proposition~\ref{prop:independence} &
-  statement depends on it\\
-Units and the two equations & Proposition~\ref{prop:unit-kernel} &
-  statement depends on it\\
-Unit index and its bound & Proposition~\ref{prop:class-number} &
-  statement depends on it\\
-Octic Hecke value & Proposition~\ref{prop:hecke-value} &
-  statement depends on it\\
-Central second derivative & Theorem~\ref{thm:analytic-order} &
-  statement depends on it\\
+\texttt{reciprocal\_pair}
+ & Lemma~\ref{lem:models}; smoothness at split primes
+ & identities over \(\Q(u)\); three fibres
+ & single verifier & yes\\
+\texttt{frobenius-}\allowbreak\texttt{intersection}
+ & evaluation in Lemma~\ref{lem:calibration}; the method at
+   \(p=29\) modulo \(11\) on the member \(s=3\)
+ & \(1527\) rational lines; \(300\) equations
+ & cubic model and line enumerator & yes\\
+\texttt{detector\_rows}
+ & Lemma~\ref{lem:detector}
+ & \(300\) equations over \(\F_7\) in three unknowns
+ & equations of the previous row & yes\\
+\texttt{rational\_pair\_97}
+ & Lemma~\ref{lem:smoothness} and the entries of \(A,B\) at \(23\) and
+   of \(A\) at \(97\) in Proposition~\ref{prop:independence}
+ & at \(97\): \(10483\), \(9410\), \(9410\), \(8676\) fixed lines per
+   class and marking
+ & line enumerator and descended basis; incidence evaluations differ & yes\\
+K1 \texttt{k1\_independence}\allowbreak\texttt{\_row}
+ & the entry of \(B\) at \(97\) and the row at \(653\) in
+   Proposition~\ref{prop:independence}
+ & at \(653\): about \(50\) minutes per marking on four cores
+ & evaluator, detector row and transport, with the previous row & yes\\
+\texttt{selmer\_descent}\allowbreak\texttt{\_fields}
+ & the fields \(K\), \(M\) of Section~\ref{subsec:kummer}
+ & degree \(48\)
+ & Sage and PARI field arithmetic & yes\\
+\texttt{selmer\_unit}\allowbreak\texttt{\_basis}
+ & Proposition~\ref{prop:unit-kernel}
+ & four units, \(48\) coordinates each
+ & Sage and PARI field arithmetic & yes\\
+\texttt{selmer\_relative}\allowbreak\texttt{\_regulator}
+ & the constant in Proposition~\ref{prop:class-number};
+   \(|\det\Omega|^2\)
+ & \(4096\)-bit balls
+ & field and root enclosures & yes\\
+\texttt{hecke\_value}\allowbreak\texttt{\_estimate}
+ & Lemma~\ref{lem:overgroup}; Euler factors against prime
+   decomposition
+ & eight units; good primes below \(180\)
+ & Sage and PARI field arithmetic & yes\\
+\texttt{hecke\_unit}\allowbreak\texttt{\_separation}
+ & Lemma~\ref{lem:packing}
+ & \(41{,}368{,}797\) lattice vectors
+ & one enumeration; a PARI enumeration agrees on a smaller shell & yes\\
+\texttt{hecke\_ray}\allowbreak\texttt{\_character}
+ & the character and root number in
+   Proposition~\ref{prop:hecke-value}
+ & Gauss sum of \(82{,}944\) terms
+ & PARI; the root number is computed twice & yes\\
+\texttt{hecke\_value}\allowbreak\texttt{\_integral}
+ & Proposition~\ref{prop:hecke-value}
+ & \(21{,}336{,}326\) primes; two native programs; \(192\)-bit balls
+ & prime stream, moment table, PARI, Arb; weights and meshes differ & yes\\
+\texttt{central}\allowbreak\texttt{\_derivative}
+ & Theorem~\ref{thm:analytic-order}
+ & \(320000\) coefficients; \(96\)-bit balls
+ & PARI coefficients; point counts at thirteen primes & yes\\
+\texttt{cm\_transfer}
+ & twist values in Remark~\ref{rem:conditional-order}
+ & up to \(1400000\) coefficients
+ & method of the previous row & no\\
+\midrule
+K2 \texttt{k2\_compare}
+ & consistency of Corollary~\ref{cor:cycles-units} at \(23\), \(97\),
+   \(653\)
+ & residue symbols over \(\F_{p^f}\) at fourteen primes
+ & field tower and unit coordinates of the descent; graph rows of K1
+ & no\\
+K3 \texttt{k3\_octic}\allowbreak\texttt{\_hecke\_value}
+ & \(|L_K(1,\psi)|^2\) to ten digits, not rigorous
+ & \(1.1\cdot10^7\) prime ideals; PARI only; \(40\) minutes
+ & PARI; the form of the weights
+ & no\\
+K4 \texttt{k4\_direct}
+ & scale four by point counts; partial
+ & member \(s=2\) at \(p=61\); msolve
+ & cubic model; edge-map evaluator
+ & no\\
 \bottomrule
 \end{tabular}
-\end{center}
+\caption{The computations.  The last column says whether a statement of
+the paper depends on the row.  The row \texttt{cm\_transfer} serves only
+the conditional remark, and K2 to K4 are controls.  Unless stated
+otherwise the tools are SageMath with PARI; the octic value also uses a
+C program linked with PARI and a C++ program with GMP.}
+\label{tab:certificates}
+\end{table}
 
-% TODO for each row: search domain, completeness argument, exact
-% arithmetic, acceptance criterion, toolchain (Sage 10.9, PARI 2.17.3,
-% Arb; two native programs for the prime stream), expected run time,
-% and what the two verifiers share.
-%
-% Controls still wanted (cold referee; none exists yet, so none may be
-% described as done):
-%  1. the missing entry of B at 97, or a full row at a third prime;
-%  2. a direct intersection at a small prime, without cohomology;
-%  3. comparison of the graph functionals with Kummer residues of the
-%     two kernel units at several primes;
-%  4. an independent evaluation of the octic Hecke value to nine digits.
-%
-% Replays on record: the cold referee reproduced seven certificate
-% outputs byte for byte, including the central-derivative certificate,
-% and did not regenerate the octic integral.
+\subsection{What each computation decides}
+
+\emph{Fixed lines.}  For a marked cubic over \(\F_p\) and
+\(h\in A_5\), the lines fixed by \(hF\) are the \(\F_p\)-rational lines
+of the twisted form of the cubic in which the coordinates are permuted
+by \(h\) under Frobenius.  The verifier enumerates the lines of this
+form through the reduced echelon bases of planes in the affine cone,
+which is complete by construction, and it accepts a class only if the
+number of lines equals the number given by the Lefschetz formula on
+\(H^1\), \(H^2=\bigwedge^2H^1\) and \(H^3\).  The elliptic images are
+summed orbit by orbit in a quadratic extension.  A second evaluator
+adds the images over every geometric line in its own field of
+definition, with the chord through the two incidence points computed
+directly.  The two share the enumerator and the descended basis.
+
+\emph{The descent.}  The certificates rebuild \(K\) and \(M\) from the
+curve, mark the embeddings at the split primes \(65731\), \(67033\),
+\(88607\) by torsion points with a fixed Weil pairing, and compute
+seventh-power residue symbols.  The unit rows are checked for
+invariance under a change of the torsion basis.
+
+\emph{The octic value.}  This is the long computation: a C program
+produces the Frobenius data for the \(21{,}336{,}326\) primes up to
+\(4\cdot10^8\), a C++ program accumulates exact integer moments, and a
+Sage script evaluates the quadrature.  The prime stream and the moment
+table are regenerated at each replay and enter the certificate through
+their hashes.  The two quadratures, with weights \(c=10\) and \(c=11\),
+share these intermediates.
+
+\subsection{Four controls}\label{subsec:controls}
+
+The internal review of the source notes asked for four controls.  Each
+has a report, a script, a certificate and a manifest in the source
+repository.  None of them is used in a proof, except that K1 supplies
+two of the three rows of Proposition~\ref{prop:independence}.
+
+\paragraph{K1: the matrix of rows.}  The first form of the lower bound
+used the rows at \(23\) and \(97\) with the entry of \(B\) at \(97\)
+left uncomputed, so that independence rested on the zero entry of
+\(A\) at \(23\).  K1 computes the missing entry, which is zero,
+recomputes the entry of \(A\) at \(23\) with a different line
+enumerator and with the second incidence evaluator, and adds the row
+\((5,2)\) at \(653\).  The three minors are \(4\), \(2\), \(6\).  K1
+shares with the original computation the evaluator of fixed classes,
+the detector row and the transport to \(E\); it does not test them.
+
+\paragraph{K2: cycles against descent.}  K2 tests
+Corollary~\ref{cor:cycles-units}.  For a prime \(p\) at which \(E\) is
+eligible, the coordinate of Remark~\ref{rem:why-graphs} of a unit
+class is computed from seventh-power residue symbols over
+\(\F_{p^f}\), where \(f\) is the order of \(p\) modulo seven, with no
+reference to cycles.  If the reductions of \(\cl(A)\), \(\cl(B)\) are
+combinations of the two units of
+Proposition~\ref{prop:unit-kernel}, the graph row at \(p\) is a fixed
+\(2\times2\) matrix applied to the unit row at \(p\), up to one
+universal scalar.  The matrix was fitted at \(23\) and \(97\).  It
+predicted the row \((5,2)\) at \(653\) from the unit row \((2,2)\), and
+the prediction was committed to the repository before K1 measured that
+row; K1 measured \((5,2)\).  This is two independent checks, which a
+random plane would pass with probability \(1/49\).  The moments of the
+two units also vanish at the split primes \(67033\) and \(88607\),
+which were not used to define them.  The test joins the cycle side and
+the descent side; in particular it involves the arithmetic part of
+Theorem~\ref{thm:graph-functional}, the scale, the half-traces and the
+transport, together with the conventions of the descent.
+
+\paragraph{K3: the octic value by another program.}  K3 evaluates
+\(|L_K(1,\psi)|^2\) in PARI alone, from the ray class character and
+the prime ideals of \(K\) of norm up to \(2\cdot10^8\), with the
+contour formula \eqref{eq:hecke-contour} on the line \(\Re w=2\) and
+the weights \(c=6\) and \(c=8\).  It shares with the certified
+computation neither the prime stream, nor the moment table, nor the
+Euler factors derived from elliptic traces, nor Arb.  The result is
+\(0.85933152317\) with an estimated error \(2\cdot10^{-11}\); the
+estimate is empirical, from the dependence on the cutoff, the weight
+and the mesh, and is not an enclosure.  The value lies in the interval
+of Proposition~\ref{prop:hecke-value} and agrees with \(P_0\) to
+\(3\cdot10^{-12}\) in relative terms, while the nearest other
+admissible value is at relative distance \(4.4\cdot10^{-8}\).  In the
+labelling of Convention~\ref{conv:psi}, the character selected in the
+K3 script has the value \(\xi^2\) at \(\mathfrak q_1\); it is
+\(\psi'\), and the certified computation uses \(\psi\).  The two have
+the same \(L\)-function.
+
+% BEGIN K4 --- replace this paragraph when notes/C1322/K4 is complete.
+\paragraph{K4: direct intersection (partial).}
+\pending{K4 is being completed; this paragraph describes the committed
+report \texttt{notes/C1322/K4/report--k4-direct-intersection.org}}
+K4 aims to compute a value of the graph functional by solving the
+intersection directly, without cohomology, on the member \(s=2\) of the
+pencil at \(p=61\) with coefficients modulo \(13\); there the elliptic
+curve has \(j=1728\), the Frobenius is \(5+6i\), and the graphs of the
+automorphism \(i\) can replace the graphs of Frobenius.  Two things
+have been done.  First, the scale four of
+Lemma~\ref{lem:fano-cohomology} is confirmed by counting points: in
+seven of nine test pairs of divisors on the Fano surface, including
+the pair of disjoint edge maps of Lemma~\ref{lem:calibration} with
+\(16\) points, the number of solutions equals the number predicted by
+\(4I_0\); the two other systems did not close.  Second, the method of
+Theorem~\ref{thm:graph-functional} predicts the value \(5\) modulo
+\(13\) for this member.  The direct value has not been obtained: ten
+special lines lie on every graph and their intersection multiplicities
+have not been determined.  K4 therefore confirms the calibration and
+does not yet test the arithmetic part of the theorem, which is tested
+indirectly by K2.
+% END K4
+
+\subsection{Certificates and replay}\label{subsec:certificates}
+
+Each bundle has a manifest of SHA-256 hashes covering its scripts,
+inputs and outputs.  The hashes of the manifests are:
+{\scriptsize
+\begin{verbatim}
+notes/C1308/reciprocal.sha256
+  8456d4b5a0d4a3466104d459b1b53c4418a4269f8db3ec8b7c53f92db97ffcfc
+notes/C1307/frobenius-intersection.sha256
+  88f7a6d3f0b0caa12d35a81498e02c1c954ea4637a9e91ef093ae26e19e3607e
+notes/C1308/structural.sha256            (detector_rows)
+  2ed4a8b865f7fc3c39c400b10b1425a8782cc1446fa40196cbd284ee283e6871
+notes/C1308/rational_pair_97.sha256
+  8ed793126c9ec2aff4e7cb72841491760bc8980af726a1fc0339d91dbeb1733d
+notes/C1308/selmer_descent.sha256        (selmer_descent_fields)
+  5cd85ba32c430f6803e55c484e81f57c9be1eefa6d57a713e1187daa26e7b29a
+notes/C1308/selmer_basis.sha256          (selmer_unit_basis)
+  cc1126adb1a5f2bdbb36842573767efb1a1845b8e9a5f6f9c33e2d40a733e496
+notes/C1308/selmer_relative_regulator.sha256
+  ccf20c499d653bb4b138374cff4e464db2fe12219f35d44eaa21ce1e7c657692
+notes/C1308/hecke_value_estimate.sha256
+  be86f7a2e6bd063042e5c447e2fdb46bd43d439e1372a519f76530336c7a067f
+notes/C1308/hecke_unit_separation.sha256
+  36bfc2d9097e8958f382e2072aac6814d023cfc38ed4aa79fd20c27be0491fb7
+notes/C1308/hecke_value_integral.sha256  (also hecke_ray_character)
+  2319304d11595bed8842437a09da707e5869fb51a790e3cd1a8e7314344573e5
+notes/C1308/central_derivative.sha256
+  ce5ca98124e0dd9860e1c5790406779e7649665f83f4a9a79c4967b9bb5107de
+notes/C1308/cm_transfer.sha256
+  a86d0835cd504dd3ca43cd74b5614020d66fcf6bdafb52e1915eeab18ab42a54
+notes/C1322/K1/SHA256SUMS
+  f86f2c58dfa4e8255e0f11d64f7fc8b34ca093e10f40b010fa1eae63628b5237
+notes/C1322/K2/SHA256SUMS
+  ddc2d0b5742bdc3bb2c2dd0793ff5ac63b97d9dccf41dc0404ef3538390dee68
+notes/C1322/K3/SHA256SUMS
+  9e7e9236db13f964afc8801290cac388dd1585ef977b2ed67c00ecd2c511a0c3
+\end{verbatim}
+}
+\noindent
+A certificate \texttt{name} in \texttt{notes/C1308} or
+\texttt{notes/C1307} is replayed from that directory by
+{\scriptsize
+\begin{verbatim}
+sage -python name.py | cmp - name.json && sha256sum -c name.sha256
+\end{verbatim}
+}
+\noindent
+with the manifest named above when it differs from
+\texttt{name.sha256}.  The octic value needs two native programs:
+{\scriptsize
+\begin{verbatim}
+cc -O3 -std=c11 hecke_prime_stream.c -lpari -o /tmp/hecke-prime-stream
+c++ -O3 -std=c++17 hecke_prime_moments.cpp -lgmpxx -lgmp -o /tmp/hecke-prime-moments
+sage -python hecke_ray_character.py | cmp - hecke_ray_character.json
+sage -python hecke_value_integral.py --stream /tmp/hecke-prime-stream \
+  --collector /tmp/hecke-prime-moments --jobs 8 | cmp - hecke_value_integral.json
+sha256sum -c hecke_value_integral.sha256
+\end{verbatim}
+}
+\noindent
+The replay commands of the controls K1, K2 and K3, which run several
+scripts, are in \texttt{verification/README.md} with the hashes of the
+individual scripts and certificates.
+
+The internal review reproduced five certificates byte for byte: those
+of the fields, the unit rows, the ray class character, the relative
+regulator and the central derivative.  The certificate of the octic
+value has been replayed only in the author's sessions.

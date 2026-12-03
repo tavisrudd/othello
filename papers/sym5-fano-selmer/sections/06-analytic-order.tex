@@ -1,47 +1,125 @@
 \section{The analytic order}\label{sec:analytic}
 
-% PURPOSE.  Prove Theorem thm:analytic-order ("zero or two") and state,
-% once and as a conditional remark only, what would give exact order
-% two.  The unconditional and conditional layers must be visibly
-% separate.
+We prove Theorem~\ref{thm:analytic-order}.  The statement that the
+order is exactly two is not proved here; it appears once, in
+Remark~\ref{rem:conditional-order}, with its hypotheses.
 
-% TODO: proof of Theorem thm:analytic-order.
-%  - Entireness of L(Sym^5 E, s): \cite{NewtonThorne} (as cited by the
-%    cold referee; identify the exact theorem and its hypotheses).
-%  - Functional equation with sign +1 centred at s = 3.
-%  - Contour formula for Taylor coefficients with explicit tail, mesh
-%    and truncation bounds; certified enclosure of L''(3).
-%  - An even order with nonzero second derivative is zero or two.
+Let \(L(s)=L(\Sym^5E,s)\) be the \(L\)-function of the symmetric fifth
+power of \(H^1(E)\), in the arithmetic normalization, with Dirichlet
+coefficients \(a_n\).  Its conductor is \(N_5=2^{12}\cdot11^5=659664896\)
+and the sign of its functional equation is \(+1\); both are computed
+from the local representations at \(2\) and \(11\) by PARI.  The Hodge
+types \((5,0)\), \((4,1)\), \((3,2)\) give the completed function
+\[
+ \Phi(z)=G(z)\,L(3+z),\qquad
+ G(z)=Q^z\,\Gamma(1+z)\Gamma(2+z)\Gamma(3+z),\qquad
+ Q=\frac{\sqrt{N_5}}{(2\pi)^3}.
+\]
 
-\begin{proposition}[Companion twists]\label{prop:twists}
-The central values of the three companion quadratic twists used in
-Remark~\ref{rem:conditional-order} are nonzero.
-% TODO: name the twists (the source checks root numbers for the twists
-% by 3, -11 and -33) and give the certified bounds.
-\end{proposition}
-\scaffold{computer-assisted; bounded away from zero by the same method
-according to the cold referee}
-{notes/C1308/report--central-vanishing-base-change.org}
+\begin{proof}[Proof of Theorem~\ref{thm:analytic-order}]
+\emph{Analytic continuation.}  The curve \(E\) has no complex
+multiplication, so the symmetric fifth power of the associated
+automorphic representation is cuspidal \cite{NewtonThorne}.
+Consequently \(\Phi\) is entire, satisfies \(\Phi(-z)=\Phi(z)\), and is
+bounded in vertical strips after multiplication by any power of \(z\).
+
+\emph{Taylor coefficients.}  For odd \(k\ge1\), the residue theorem on
+the strip \(|\Re z|\le2\) and the evenness of \(\Phi\) give
+\begin{equation}\label{eq:taylor}
+ [z^{k-1}]\,\Phi=\frac1\pi\int_{-\infty}^{\infty}
+ \frac{\Phi(2+it)}{(2+it)^k}\,dt ,
+\end{equation}
+since the integrals over the lines \(\Re z=2\) and \(\Re z=-2\) are
+opposite.  On \(\Re z=2\) the Dirichlet series converges absolutely.
+We use \eqref{eq:taylor} for \(k=1\) and \(k=3\).
+
+\emph{Error bounds.}  The local roots satisfy the Weil bound, at bad
+primes on the inertia invariants, so \(|a_n|\le d_6(n)\,n^{5/2}\) with
+\(d_6\) the sixfold divisor function.  For \(c>0\) and
+\(0<\vartheta<\pi/2\), rotating the integrals defining the Gamma
+factors gives
+\[
+ \Big|\frac{G(c+it)}{(c+it)^k}\Big|\le
+ B(c,k,\vartheta)\,e^{-3\vartheta|t|},\qquad
+ B(c,k,\vartheta)=\frac{Q^c\,\Gamma(c+1)\Gamma(c+2)\Gamma(c+3)}
+ {c^k(\cos\vartheta)^{3c+6}} .
+\]
+The enclosure uses the first \(m=320000\) coefficients and three
+bounds.
+\begin{enumerate}
+\item For the omitted terms the line is moved to \(c=14\), where the
+  tail of the Dirichlet series is at most \(m^{1-c}\zeta(3/2)^6\le
+  m^{1-c}3^6\); with \(\vartheta=\pi/20\) the error is at most
+  \(2B(c,k,\vartheta)\,m^{1-c}3^6/(3\pi\vartheta)\).
+\item On \(\Re z=2\) the integral of the Dirichlet polynomial is
+  replaced by the sum over the grid \(t=jh\), \(h=1/7\).  With
+  \(\vartheta=\pi/6\) and
+  \(D(c)=B(c,k,\vartheta)(1+1/(c-\tfrac12))^6\), Poisson summation and
+  a shift of the nonzero frequencies to the lines \(c=1\) and \(c=3\)
+  bound the error by
+  \(2(D(1)+D(3))/(3\pi\vartheta(e^{2\pi/h}-1))\).
+\item The grid is truncated at \(|j|\le210\); the omitted terms
+  contribute at most
+  \(2hD(2)e^{-3\vartheta h\cdot211}/(\pi(1-e^{-3\vartheta h}))\).
+\end{enumerate}
+The finite sum is evaluated in ball arithmetic of \(96\) bits.
+
+\emph{Conclusion.}  Here \(G(0)=2\), and \(\Phi'(0)=0\) by evenness.
+With \(\beta=(\log G)'(0)=\log Q+\tfrac52-3\gamma\), where \(\gamma\) is
+Euler's constant, and \(\beta'=(\log G)''(0)=\pi^2/2-9/4\), expanding
+\(\Phi=G\cdot L(3+z)\) and eliminating \(L'(3)\) gives
+\[
+ L''(3)=[z^2]\,\Phi+(\beta^2-\beta')\,L(3),\qquad L(3)=\tfrac12\,\Phi(0).
+\]
+The certificate \texttt{central\_derivative} encloses \(\Phi(0)\) and
+\([z^2]\Phi\) and obtains
+\[
+ |L(3)|<0.000008,\qquad 40.146611<L''(3)<40.146971 .
+\]
+Since \(\Phi\) is even, \(L\) vanishes to even order at \(s=3\), and
+\(L''(3)\ne0\) excludes order four or more.
+\end{proof}
 
 \begin{remark}[Exact order two is conditional]\label{rem:conditional-order}
-% CONDITIONAL.  Do not promote to a theorem.  Verdict of the cold
-% referee on this claim: "Unproved.  I found no error."
-A nonzero \(29\)-adic Fano class survives over
-\(\Q(\sqrt3,\sqrt{-11})\).  Suppose that the localized cohomology
-comparison for the unitary groups of rank six and seven holds at the
-levels used, and that the reciprocity law of \cite{Peng} applies to the
-resulting integral boundary class.  Then a nonzero central value would
-contradict global reciprocity, the three twist values of
-Proposition~\ref{prop:twists} would force
-\(L(\Sym^5E,3)=0\), and the order of vanishing would be exactly two,
-equal to the Selmer rank of Theorem~\ref{thm:selmer-basis}.
+% CONDITIONAL.  Do not promote to a theorem.  Verdict of the internal
+% cold referee on this claim: "Unproved.  I found no error."  The
+% referee recommends a separate conditional paper for this argument.
+We do not know whether \(L(\Sym^5E,3)=0\).  The following conditional
+argument is recorded in the source notes and has not been checked by a
+specialist.  Let \(F=\Q(\sqrt3,\sqrt{-11})\) and \(F^+=\Q(\sqrt3)\).
+By Artin formalism \(L_F(\Sym^5E,s)\) is the product of \(L(s)\) and
+the \(L\)-functions of the symmetric fifth powers of the quadratic
+twists of \(E\) by \(3\), \(-11\) and \(-33\).  A graph-functional
+computation with coefficients modulo \(29\), not among the certificates
+of this paper, gives a nonzero class of the cycle \(A\) in the
+\(29\)-adic Selmer group over \(F\).  Assume the following.
+\begin{enumerate}
+\item \emph{Localized comparison.}  For the unitary groups of rank six
+  and seven over \(F^+\) attached to \(F\), with signature
+  \((N-1,1)\) at one real place and \((N,0)\) at the other, and at the
+  levels used, the Galois representation on each Hecke multiplicity
+  space of the middle cohomology of the Shimura variety, localized at
+  the residual system of \(\Sym^5E\) modulo \(29\), is the one
+  predicted in \cite[Hypothesis~3.2.3]{Peng}.  That hypothesis is
+  deferred to a sequel in \cite{Peng} for these ranks; its proposed
+  proof uses the endoscopic classification for inner forms of unitary
+  groups \cite{KMSW} and \cite{LTXZZ}, \cite{YangZhu}.
+\item \emph{Reciprocity.}  The reciprocity law in the proof of
+  \cite[Theorem~5.1.8]{Peng} applies to the resulting integral
+  boundary class.
+\item \emph{Partial Frobenius.}  The theorem of
+  \cite[Section~2, Theorem~2.0.1]{Lee} applies to the Shimura datum,
+  level and normalization used in (1).
+\end{enumerate}
+Then \(L_F(\Sym^5E,3)=0\).  The certificate \texttt{cm\_transfer}
+bounds the three twisted central values away from zero,
+\[
+ 0.945<L_3<0.947,\qquad 5.389<L_{-11}<5.392,\qquad 0.383<L_{-33}<0.386,
+\]
+so that \(L(\Sym^5E,3)=0\), and by Theorem~\ref{thm:analytic-order} the
+order of vanishing would be exactly two, equal to the dimension in
+Theorem~\ref{thm:selmer-basis}.  The works \cite{Peng}, \cite{Lee},
+\cite{YangZhu}, \cite{KMSW} and \cite{LTXZZ} are cited in the preprint
+versions named in the bibliography; we have not verified their
+publication status, and \cite{Peng} is used through its proof.
 \end{remark}
-\scaffold{conditional on a named hypothesis that needs specialist
-verification; depends on an unrefereed preprint used through its proof,
-and on the endoscopic classification for inner forms of unitary groups}
-{notes/C1308/report--localized-comparison.org}
-
-% TODO: record the publication status of every automorphic input the
-% remark names (referee major comment 5).  The referee recommends a
-% separate conditional paper for this argument; this manuscript carries
-% the remark only.

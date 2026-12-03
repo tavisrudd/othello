@@ -17,6 +17,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{problem}[theorem]{Problem}
+\newtheorem{convention}[theorem]{Convention}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -24,14 +25,30 @@
 \newcommand{\Q}{\mathbf Q}
 \newcommand{\C}{\mathbf C}
 \newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\Ind}{\operatorname{Ind}}
 \newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ZZ}{\Z_{(7)}}
+\newcommand{\kk}{\F_7}
 
-% Scaffold marker: review status and source report of a statement.
-% Remove every use before submission; the claim ledger keeps the record.
-\newcommand{\scaffold}[2]{\par\smallskip\noindent
-  {\small\textsf{[Status: #1. Source: }\nolinkurl{#2}\textsf{]}}\par\smallskip}
+% Marked placeholder for text that waits on another task.  Each use names
+% the task.  Remove every use before submission.
+\newcommand{\pending}[1]{\par\smallskip\noindent
+  {\small\textsf{[Pending: #1]}}\par\smallskip}
+
+\emergencystretch=3em
 
 \title{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the
   Symmetric Fifth Power of an Elliptic Curve}
@@ -56,12 +73,13 @@ with icosahedral symmetry, whose intermediate Jacobians are isogenous to
 \(E^5\) over \(\Q\).  We prove that their classes form a basis over
 \(\Z_7\) of the integral Bloch--Kato Selmer lattice of
 \(\Sym^5T_7(E)(-2)\).  Independence is measured by intersecting the
-reductions of the cycles at two primes with graphs of Frobenius; the
-upper bound is a seven-descent that ends in a certified value of an
-\(L\)-function of a Hecke character of an octic field, and assumes no
-Riemann hypothesis.  The proof is computer-assisted.  We also show that
-the order of vanishing of \(L(\Sym^5E,s)\) at the central point is zero
-or two.
+reductions of the cycles at three primes with graphs of Frobenius, and
+the intersection is computed from the lines fixed by twisted Frobenius
+maps.  The upper bound is a seven-descent in a field of degree \(48\)
+that ends in a certified value of the \(L\)-function of a Hecke
+character of an octic field.  The proof is computer-assisted and assumes
+no Riemann hypothesis.  We also show that the order of vanishing of
+\(L(\Sym^5E,s)\) at the central point is zero or two.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Cubic threefold; Fano surface; algebraic
@@ -88,6 +106,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 \begingroup
 \small
+\raggedright
 \bibliographystyle{alpha}
 \bibliography{refs}
 \endgroup
