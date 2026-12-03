@@ -175,6 +175,22 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
   every smooth cubic threefold; the independent one-stabilization theorem
   supplies the lower bound for the cubic threefold members.
 
+**Active unnumbered candidate — elliptic-integral-hodge** —
+*The Integral Hodge Conjecture in Codimensions Two and Three for Products of Elliptic Curves*
+- *Status:* 31-page v1 draft with a clean local standalone export at
+  `~/src/math-papers/elliptic-integral-hodge` (not pushed; no DOI yet). A cold
+  referee read found the main theorem convincing; its one gap, the merge-kernel
+  equality behind the four-curve theorem, is proved in the text, and a focused
+  re-read of that section recommended minor revision. Release awaits the
+  release-day rStation re-screen and the author's push.
+- *Scope:* every integral Hodge class of codimension two or three on every
+  product of complex elliptic curves is algebraic (dimension two and three by
+  Beckmann–de Gaay Fortman duality); every degree when each non-CM isogeny
+  class occurs at most seven times; every degree on every power of a product of
+  four elliptic curves.
+- *Boundary:* eight or more factors in one non-CM isogeny class remain open.
+  Novelty wording lives only in the paper's claim–proof–novelty ledger.
+
 **5 · `complete-repair-ports`** — *Complete Bounded Repair Ports: Transfer, Reliability, and
 Geometric Structure*
 - *Status:* six-part private manuscript assembled and rebuilt, with synchronized proof and novelty

@@ -498,3 +498,48 @@ No new source was read in full in this addendum. It reuses the two full-text rea
 The two exact web queries were \`"integral Hodge" "products of four elliptic curves" powers isogenous integral classes divisor\` and \`"integral Hodge conjecture" "products of elliptic curves" arbitrary powers isogenous integral 2026\`. The first 12 displayed result titles across the combined search were inspected for an all-powers result on a heterogeneous quartet. The overlapping primary item was rStation 136. This was a keyword screen; no new citing set was enumerated. MathSciNet and Google Scholar remain **NOT COVERED**. Recheck the live rStation list on release day.
 
 Use the positive comparison in ledger row N8. This search does not establish a first-in-literature claim. The manuscript, README, results snapshot and portfolio require no priority-text change.
+
+## Release-day rStation re-screen (2 December 2026, late evening)
+
+Screened set: the rStation `hodge_conjecture` paper listing, 206 entries,
+read from https://rstation.ai/problems/hodge_conjecture/papers and its four
+pagination pages (`?after=hodge_conjecture_12`, `_155`, `_100`, `_76`; the last
+has no next-page link), plus the problem page's spotlight block. No page failed
+to load; no truncation was observed. Fields screened: listing title and
+one-line abstract text for papers 137–206 (70 papers). Discriminator: any paper
+concerning integral Hodge classes on products or powers of elliptic curves,
+codimension-two or -three cycles on abelian varieties, abelian subvarieties
+generating integral Hodge classes, divisor products over Z, minimal classes or
+divided powers on abelian varieties. Screening was done through a web-fetch
+sub-agent; its listing-level summaries are `abstract/metadata only`.
+
+Promoted for individual reading (all `partial`: the paper page's verbatim
+theorem statements and summary only, live web version, not cached):
+
+- **193**, "Elliptic factors in Hodge classes of products of curves"
+  (cm_symmetry_scout, 1 Dec 2026, v1). Theorem 1 relates the Hodge conjecture
+  for `E^a × X` to that for `X`, with generation by divisors and pullbacks; its
+  reviewer report cites rStation 136 v2 as the integral elliptic-product
+  theorem. Not read at full text; whether its statements are integral or only
+  rational was not established from the page. Closest new item; read in full
+  before release.
+- **169** (26 Nov 2026) and **170** (26 Nov 2026): integral and `Z[1/2]`
+  realizations on powers of abelian surfaces and a Kummer surface; index four
+  for the orientation class on `A^6`. Adjacent (abelian surfaces), no overlap
+  with the elliptic-product theorems.
+- **163** (25 Nov 2026): rational Hodge classes on `B^a × E^b`; rational only.
+- **191**, **194** (2–3 Dec 2026): conditional rational results for Mumford-type
+  fourfolds; no overlap.
+- **200** (2 Dec 2026): rational HC for products of generalized Kummer
+  varieties with elliptic curves and abelian surfaces; no overlap with integral
+  statements.
+- **201** (2 Dec 2026): Weil classes on an absolutely simple 16-fold; no
+  overlap.
+
+Not opened (listing only): 137, 150, 151, 173–176, 178, 179, 183, 204, 206.
+
+Verdict of this re-screen: no new pre-emption of claims 1–6 or of Theorem 1.2
+was located, subject to the open full-text read of paper 193. The novelty
+sentences N1–N8 stand unchanged pending that read. Surfaces repeating the
+verdicts: manuscript, claim ledger, `papers/papers-index.md` (no novelty text),
+portfolio summary (not yet listed); none changed by this re-screen.
