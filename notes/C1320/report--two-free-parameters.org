@@ -53,3 +53,21 @@ After dividing by \(p^{\sum_{j\in I}d_j}\), all word coefficients are thus integ
 This bounds the content of the whole column uniformly in the two integral parameters and all sorted depths. For precision \(p^a\), retaining \(a+c\) digits of slopes and parameters and clipping successive gaps at \(a+c\) suffices to recover the primitive word line to that precision, provided the neighboring input has the same bound (one may use the displayed uniform bound on both). In fact the scaled columns agree to the larger precision by the suffix argument, and removal of their common content loses at most \(c\) digits. This covers all integral values of the two parameters, including at two and three. Rational parameter representatives give geometric association classes on the finite-depth product by balancing.
 
 In particular one can adjoin the entire family to the finite residual test, using the larger of its required precision and that for the proper supports and Veronese. The search is over two scalar residue classes per ordered choice. By multilinearity the unnormalized tensor is affine in each of them. The finite test includes the possible content changes at their common zero loci. Coverage of all ten-slot functionals by these families remains open.
+
+* More pins prescribe how many transverse tests must be deep
+:PROPERTIES:
+:ID: org:01a23e53-b211-74ea-9f67-5125523a1a7b
+:ADDED: [2026-12-03 Thu 16:53]
+:END:
+
+The same construction works with \(m+e\) pins for any \(1\le e\le m-2\). There are now \(m-e\) free slots. Choose recurrence constants \(c_1,\ldots,c_{m-2}\) with \(c_1=\cdots=c_{e-1}=0\), \(c_e=1\); later constants can be arbitrary integers. A nonzero word needs at least \(m-2\) transverse tests in total and at least \(e\) transverse pins. For the earliest \(e\) pins \(J\) and earliest \(m-2-e\) free labels \(F\), set \(s_j=0\) on \(F\). The two remaining free parameters can vary independently. After dividing by the depth multiplier for \(J\cup F\), the coefficient at that word is exactly
+\[
+             \pm\Delta(P\setminus J)\,\Delta(J)\,\Delta(F)\,(t_r-t_l).
+\]
+Here \(l,r\) are the two remaining free labels, and an empty or singleton Vandermonde is one.
+
+There are again \(m\) aligned pin rows left and two aligned free rows. The same integral quotient computes their determinants. In the remaining square minor the \(e\) transverse pins restrict on the first \(e\) columns to an ordinary Vandermonde matrix. The selected transverse free rows vanish on those columns, and their remaining columns evaluate monic polynomials of consecutive degrees starting at zero. This proves the formula. When all free slots precede the pins in depth order, this word minimizes every suffix count: among the pins one must select at least \(e\), and one must select at least \(m-2\) labels in all. The earliest sets \(J,F\) attain the simultaneous lower bounds. The resulting content exponent is bounded by
+\[
+  \left(\binom m2+\binom e2+\binom{m-2-e}{2}+1\right)h .
+\]
+The finite parameter and gap test therefore applies for every such pin count. At ten slots, six pins force one deep transverse test and seven pins force two. This is a choice of multiplicity rows that can be made after reading the surviving word functional.
