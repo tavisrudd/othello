@@ -45,6 +45,8 @@ The [[file:report--five-pin-kernel.org][five-pin theorem]] gives the entire six-
 
 The [[file:report--seven-pin-flags.org][seven-pin reduction]] gives an alternative finite set of kernels that span the full lattice. In each kernel the association classes are parameterized by flags. The fibre ranks and first jets are explicit. The outstanding question is whether the primitive flag classes detect each residual functional at arbitrary finite depth. The [[file:report--octet-last-row.org][last-row test]] provides explicit second-order examples.
 
+The [[file:report--depth-chambers.org][pinned-word rank test]] extends three two-generator binary octets to unbounded cones with five independently variable depths. On the stated three-slot cones it preserves every proper-support lattice. For fixed rational rays the same report reduces the coverage of a fixed finite supply of geometric classes at *all* depths to finitely many affine minor comparisons. The next separation target is the six-pin evaluation kernel beyond the five-moving-slot cones.
+
 * TODO Independent octet test of the integral association conjecture
 :PROPERTIES:
 :ID: org:01a239fa-a5ec-74e1-aae3-3b882c33833f

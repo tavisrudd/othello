@@ -1,0 +1,76 @@
+#+title: Separation on unbounded octet depth cones and a finite test for fixed rays
+#+date: 2026-12-03
+
+* Three independently variable arms on two-generator octets
+:PROPERTIES:
+:ID: org:01a23cdf-234e-70e7-b767-28ede07b9ed2
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Algebraicity also persists in the five independently variable slots \(\{2,3,5,6,8\}\) or \(\{2,3,6,7,8\}\) at each of the three base depths below. This stronger conclusion uses the geometric evaluation kernel. The exact Smith groups in the table are proved on the specified three-slot cones.
+
+On the rational rays \(x_i=(1,t_i)\), \(t=(0,8,13,21,26,37,38,41)\), with transverse vectors \((0,1)\), each row below gives two unbounded three-parameter sets of binary depths. Starting at that row, add *arbitrary independent nonnegative integers* to slots \(\{2,3,8\}\) or to slots \(\{2,6,8\}\). At every resulting depth the two known balanced associations together with proper products span the exact integral block. Even the quotient by proper products stays constant in the common rational marking.
+
+| Starting depths | \(H/\Pi\) throughout either cone |
+|-----------------+----------------------------------|
+| 7,9,9,6,6,9,6,10 | \(\mathbf Z/2\oplus\mathbf Z/4\) |
+| 9,11,11,8,8,11,8,12 | \(\mathbf Z/2\oplus\mathbf Z/16\) |
+| 7,9,9,5,6,9,6,10 | \((\mathbf Z/2)^2\) |
+
+All other primes have the common lattice. The full integral Hodge conjecture on each of these products follows from this block and the six-slot theorem on proper supports. The two full-support lines are the Veronese and the second-order plane in the [[file:report--octet-last-row.org][last-row test]]. Their projections are made primitive by balancing. The tests below compare lattices of rational forms, so normalization on each new product has the same local content on those lines.
+
+* Exact test for increasing a set of depths
+:PROPERTIES:
+:ID: org:01a23cdf-234e-70e7-b767-28ece49a4e42
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Let \(H(d)\) be the lattice of rational invariant forms integral on the word tests at depths \(d\). Increasing depths embeds \(H(d)\) in \(H(d')\). Write a basis matrix of \(H(d)\) in its integral word coordinates. For a set \(U\) retain just the rows whose transverse set misses \(U\). The following are equivalent.
+
+1. These rows have full column rank modulo \(p\).
+2. Increasing *every* depth in \(U\) by one preserves the lattice.
+3. All nonnegative depth increases supported in \(U\) preserve the lattice.
+
+Indeed, in case 1 the retained rows contain a unit minor, giving integral coordinates for every rational form which passes just those tests. If rank drops, take a primitive combination of the old basis annihilated by those rows modulo \(p\). Dividing by \(p\) gives a new integral form after all selected depths increase once. This argument applies on every even support. If all proper and full supports pass, the proper product lattice and the quotient both remain constant. Even the full-support test alone transports spanning by a previously verified set of algebraic classes: pull back along the factorwise isogenies induced by inclusion of the test lattices, or normalize the fixed association lines and use inclusion on proper supports.
+
+There is a structural reason to test triples. Over \(\mathbf Q_p\), pinning up to three distinct projective directions gives an injective evaluation on the invariant space. After extending to the algebraic closure, \(\mathrm{PGL}_2\) has an open orbit on ordered triples; multilinearity recovers the scaling of the lifts. Thus with other depths fixed the retained rows have full rational rank. In a fixed integral rational-coordinate basis choose any nonsingular retained minor of valuation \(v\). If the remaining raw word entries are integral in that basis, pin depths at least \(v\) already force equality with the limiting lattice, by Cramer's rule. This gives a finite cap for those three depths, even when the starting mod-\(p\) test fails. For four distinct pins there is a nonzero multilinear invariant vanishing at the specified quadruple: take the linear combination of the two bracket products fixing its cross-ratio, multiplied by brackets on the remaining slots. Thus no rank-full pin test with four slots is possible. This explains precisely where this stabilization argument ends.
+
+* Passing from three to five freely variable depths
+:PROPERTIES:
+:ID: org:01a23ce0-e284-76d2-86e9-20362bf4d9f5
+:ADDED: [2026-12-03 Thu 10:08]
+:END:
+
+Pin a subset \(U\) and write \(E_U\) for the retained evaluations. A unit minor of size \(\dim_{\mathbf Q_p}\operatorname{im}E_U\) is enough if the *kernel* is already algebraically generated at the new depths. Indeed, the integral image at the starting depths is then the saturated intersection of the rational image with the fixed retained word lattice. Every new integral class has the same retained values as an old integral class. Subtract that lift and apply the kernel theorem. At these bases the old proper classes lie in the new proper-product lattice, and any old balanced association is an integral multiple, locally, of the primitive generator of the same rational line at the new depths. Balancing realizes that new generator. Thus the old lifts have algebraic representatives on each new octet.
+
+For four distinct pins the pinned projective orbit is dense in the irreducible hypersurface fixing their cross-ratio. Explicitly, for three distinct inputs the cross-ratio equation is linear and determines the fourth; no collision diagonal of the first three is a component since the prescribed cross-ratio is nondegenerate. In the multiaffine polynomial model a form vanishing on this orbit is divisible by its bracket equation, of degree one in each of the four pinned variables. The quotient is an invariant on the other four. Integrally, normalize the bracket equation to have a unit word coefficient on the first four test lattices. Evaluation at that unit word proves that the complementary form is integral. Thus the kernel is proper, of rank two. For five distinct pins use the [[file:report--five-pin-kernel.org][six-dimensional association kernel theorem]] at arbitrary depths. Rational approximation inside the rationally defined kernel gives an integral local basis of rational directions, which suffices for the balancing argument.
+
+The generator checked all 70 quartets and all 56 pentads at each base. Exactly four quartets have a rank-12 unit minor; the certificate lists their slot sets. On pentads the rank-eight image is saturated for precisely \(\{2,3,5,6,8\}\) and \(\{2,3,6,7,8\}\). On those cones no lower bound on the five increases or bound on their relative sizes is needed. On six moving slots the corresponding integral kernel-separation theorem is still missing.
+
+* All depths with a fixed finite supply of geometric classes
+:PROPERTIES:
+:ID: org:01a23cdf-234e-70e7-b767-28eb64c5dfa0
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+Fix rational frames, the prime, and a rational basis on each invariant support. For word \(w\), let \(a_w\) be its unweighted evaluation row and \(l_w(d)\) the sum of the transverse depths. The dual test lattice is generated by the rows \(p^{l_w(d)}a_w\). Among its full-rank square row minors choose one of smallest valuation. Its rows form a lattice basis by row replacement and Cramer's rule. Each possible choice is valid on an explicit rational polyhedron cut out by affine inequalities with constants \(v_p(\det a_B)\); omit zero minors. The dual basis of \(H(d)\) has vectors \(p^{-l_w(d)}h_{B,w}\), where \(h_{B,w}\) is independent of depth on the cell.
+
+Do this simultaneously on every even support. The matrix for proper products has a fixed rational coefficient matrix up to diagonal row and column scalings by affine powers of \(p\): the target row contributes \(+l_w(d)\), and the two source vectors contribute their negative weights. Thus every nonzero minor has affine valuation on each cell, including ties. Minimize among the minors of each size. Successive differences give the Smith exponents of \(H(d)/\Pi(d)\), piecewise affine on a *finite* refinement for all depths. The same proof includes additional fixed association lines, normalized by content, or entire saturated rational subspaces for which every rational direction has an established algebraic realization (e.g. the [[file:report--five-pin-kernel.org][five-pin kernel]]). For such a subspace apply the row-basis argument inside it before adjoining its basis columns. The vanishing locus of the largest Smith exponent then certifies separation by this specified supply on all its integer points. Explicit rational frames give computable constants. The number of minors can grow rapidly. Varying the rays changes those constants; completeness of any such finite supply for arbitrary rays and depths is still open.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a23cdf-234e-70e7-b767-28ea79b73c26
+:ADDED: [2026-12-03 Thu 10:06]
+:END:
+
+The [[file:octet-depth-cones.gp][generator]] tests all 56 triples at each base. Exactly the two listed triples pass on the full block, and both pass on all proper even supports. It recomputes the starting span, the balancing of both planes and the full lattice by both Lie equations and saturated matchings. The support tests use saturated matchings. PARI/GP 2.17.3, deterministic, from the Othello root:
+
+#+begin_src sh
+set -eo pipefail
+sha256sum -c notes/C1320/octet-depth-cones.sha256
+gp -fq -s 1G notes/C1320/octet-depth-cones.gp </dev/null | cmp - notes/C1320/octet-depth-cones.json
+#+end_src
+
+A fresh gpt-6-astra mathematical read checked the pin argument, including the local rational approximation and primitivity conditions. Its tool host could not replay the certificates.
+
+The [[file:octet-depth-cones.json][certificate]] records the initial Smith factors and each passing triple with a flag for stability of every proper support. The [[file:octet-depth-cones.sha256][manifest]] pins the generator, input library and output. No search cutoff is used to extend the result to infinite depths.
