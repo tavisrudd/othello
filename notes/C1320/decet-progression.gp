@@ -61,4 +61,4 @@ ap_main()={
     listput(log,[p,cut,ranks]));
   print("{\"partitions\":",#parts,",\"distinct_blocks\":",#used,",\"prime_cutoff_ranks\":",Vec(log),"}")
 };
-iferr(ap_main(),err,print(err);quit(1));quit;
+if(ap_library_only!=1,iferr(ap_main(),err,print(err);quit(1));quit);
