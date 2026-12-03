@@ -33,7 +33,7 @@ Push Paper A to A-minus: settle all degrees on all products of elliptic curves v
 :ADDED: [2026-12-02 Wed 19:47]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Close this card on a proof of integral association for all remaining multilinear blocks, or a counterexample to the stated conjecture. A negative answer for association alone would leave algebraicity by other cycles open.
 
 * TODO Push Paper A to A-minus: settle all degrees on all products of elliptic curves via the integral association conjecture
 :PROPERTIES:
@@ -41,11 +41,9 @@ Define allowed paths and acceptance evidence before implementation.
 :ADDED: [2026-12-02 Wed 19:47]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+The [[file:report--five-pin-kernel.org][five-pin theorem]] gives the entire six-dimensional evaluation kernel by abelian fourfold classes, at every finite depth and prime. The [[file:report--five-pinned-associations.org][evaluation-image theorem]] then proves integral generation for five sufficiently deep fixed distinct rays and any three fixed shallow lattices. On a general octet the remaining quotient is exactly the quotient of the eight-dimensional evaluation image by the image of the known cycles.
 
-The [[file:report--five-pinned-associations.org][five-to-three evaluation theorem]] proves integral generation for five sufficiently deep distinct rays and a fixed shallow apartment triple. For an arbitrary shallow triple it generates the entire evaluation image and isolates a rank-six kernel. The [[file:report--octet-last-row.org][second-order plane test]] detects classes on explicit finite-depth octets.
+The [[file:report--seven-pin-flags.org][seven-pin reduction]] gives an alternative finite set of kernels that span the full lattice. In each kernel the association classes are parameterized by flags. The fibre ranks and first jets are explicit. The outstanding question is whether the primitive flag classes detect each residual functional at arbitrary finite depth. The [[file:report--octet-last-row.org][last-row test]] provides explicit second-order examples.
 
 * TODO Independent octet test of the integral association conjecture
 :PROPERTIES:

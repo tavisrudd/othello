@@ -1,0 +1,80 @@
+#+title: The kernel of five-slot evaluation is a linear family of fourfold classes
+#+date: 2026-12-03
+
+* Five pins at arbitrary depths
+:PROPERTIES:
+:ID: org:01a23c5f-41ff-72d1-b203-54a0439a1b49
+:ADDED: [2026-12-03 Thu 07:46]
+:END:
+
+Let \(K=\mathbf Q_p\), let \(V\) have dimension two, and mark five distinct lines \(K u_1,\dots,K u_5\) in five slots of the eight-slot invariant space \(I=(V^{\vee\otimes8})^{SL(V)}\). Evaluate these five arguments at \(u_i\), leaving a trilinear form in the other three. Every nonzero vector of the six-dimensional rational kernel is an association determinant up to scalar. This statement allows any prime and any test lattices. For rational pins and rational vectors the plane is rational.
+
+Consequently the integral kernel is contained in the local span of balanced fourfold classes. Combined with the [[file:report--five-pinned-associations.org][five-to-three image theorem]], this proves generation of the entire local multilinear block whenever five fixed distinct rays are sufficiently deep relative to three fixed shallow lattices, including a branching triple. The five depths may be unequal. The older result required a common apartment for the shallow triple to handle the kernel.
+
+* The space of relations among five cofactors
+:PROPERTIES:
+:ID: org:01a23c5f-41ff-72d1-b203-549f7bf56c5b
+:ADDED: [2026-12-03 Thu 07:46]
+:END:
+
+Choose an auxiliary two-space \(Q\) identified with \(V\), and put \(d_i=u_i\) in \(Q\). Form the five rows \(d_i\otimes w_i\) in \(Q\otimes V\). Write \(\Delta_i\) for the signed four-row minor deleting row \(i\). Define the \(V\)-valued covariant
+\[
+ A_z(w)=\sum_{i=1}^5 z_i\Delta_i(w)w_i,\qquad z\in K^5.
+\]
+Cofactor expansion gives \(\sum_i\Delta_i d_i\otimes w_i=0\). Thus the two-dimensional space \(z_i=l(d_i)\), \(l\in Q^\vee\), lies in the coefficient kernel. These are all its relations. Fix any triple \(J\), take \(w_i=f\) on \(J\) and \(w_i=e\) on its complement, for a basis \(e,f\). Only deleted rows in \(J\) contribute. Up to common sign and a nonzero factor \(\det(d_i,d_j)\) on the complementary pair, the resulting coefficient of \(f\) is the signed three-row determinant of \((d_k,z_k)_{k\in J}\). Vanishing for all triples says that adjoining the column \(z\) to the two coordinate columns of the \(d_i\) does not raise their rank. The family \(A_z\) therefore has dimension three. At the pins all its minors vanish, since \(u_i\otimes u_i\) span a space of dimension at most three.
+
+* One determinant realizes the two independent covariants
+:PROPERTIES:
+:ID: org:01a23c5f-41ff-72d1-b203-549ec20d58b8
+:ADDED: [2026-12-03 Thu 07:46]
+:END:
+
+Take a second two-space \(P\) with basis \(p_1,p_2\). In the four-dimensional multiplicity space \(P\oplus Q\) take the three shallow rows \(p_1,p_2,p_1+p_2\), and the five deep rows
+\[
+ x_i p_1+y_i p_2+d_i\qquad (1\le i\le5).
+\]
+The association is the determinant of the eight rows obtained by tensoring each multiplicity row with its own variable in \(V\). The three shallow rows occupy three places in \(P\otimes V\); exactly one deep row contributes to that space and the remaining four fill \(Q\otimes V\). Expansion thus gives a sum linear in all ten coefficients \(x_i,y_i\). Up to fixed signs, its two terms are the pairings of \(A_x,A_y\) against the two shallow covariants
+\[
+ [s_2,s_3]s_1,\qquad [s_1,s_3]s_2 ,
+\]
+where \([u,v]=\det(u,v)\) in an ordered basis of \(V\). With the two \(P\)-coordinates in that order, expansion gives \([s_2,s_3][s_1,A_x]-[s_1,s_3][s_2,A_y]\) up to one common sign. To separate the first term take \(s_3=s_1\) and vary the independent \(s_1,s_2\). Interchanging them separates the second. Thus the association map on these parameters has rank \(3+3=6\). Every value vanishes on pinning. The invariant rank is fourteen. The cubic part of evaluation has rank four: pair pin five with any one of the first four and pair the other three with a common shallow variable. The four resulting cubics are independent by evaluation at the first four pins. Each of the two standard summands of the shallow tensor cube gives rank two: pair one shallow variable with a pin and pair the other four pins among themselves. Two distinct choices give independent linear forms. Thus the evaluation rank is \(4+2+2=8\) and its kernel has dimension six. A nonzero determinant forces its eight multiplicity rows to span the required four-space. Since the parameterization is linear, each kernel vector comes from one plane.
+
+* Integral consequence and the finite-depth question
+:PROPERTIES:
+:ID: org:01a23c5f-41ff-72d1-b203-549df4fc27c0
+:ADDED: [2026-12-03 Thu 07:46]
+:END:
+
+The balancing input applies on a fixed product of mutually isogenous non-CM elliptic curves with a common rational marking. Any rational full-rank eight-by-four row matrix with nonzero multilinear projection can be rescaled independently on its rows to realize the primitive integral generator of its rational projected line, up to sign. Localization realizes a primitive local generator up to a unit. Let \(H\) be the saturated integral multilinear block and \(G\) the \(\mathbf Z_p\)-span of balanced rational associations and proper products. The evaluation kernel in \(H\) is the intersection with the rational kernel and is saturated. Approximate a primitive vector's local row data by rational data closely enough to preserve its content and its normalized residue in \(H/pH\). The [[file:../C1311/report--grassmannian-normalization.org::#balancing][balancing lemma]] realizes each rational direction. More precisely one can approximate to every precision. The approximants may leave the kernel. The finitely generated submodule \(G\) of \(H\) is closed, so the entire integral kernel belongs to \(G\), even for pins defined only over \(K\). For rational data a rational kernel line can be balanced directly.
+
+Here are the normalization and the required precision in coordinates. In integral bases of the slot test lattices, record all word evaluations in \(\mathbf Z_p^{2^8}\) after a common scalar rescaling. The minimum valuation \(c\) of these evaluations is the content because \(H\) is saturated. For any desired precision \(j\ge1\), approximate the row data so the word evaluations agree modulo \(p^{c+j}\). This is possible by continuity of the determinant in the fixed local bases. A word attaining the minimum preserves the content. Dividing by \(p^c\) then gives the desired vector modulo \(p^jH\), up to a unit on the balanced rational line. Explicitly, for target \(h\) choose a unit coordinate \(h_q\); for a sufficiently close balanced global generator \(g\), its \(q\)-th coordinate is a unit and \(h_qg/g_q\) is the required local normalization.
+
+For clarity, the cited balancing result holds in every even number of slots. Choose a minimum-valuation nonzero transversal in the integral test-column matrix of a rational multiplicity plane. In its coordinates the chosen columns are the identity and the partners form a matrix \(M\) with integral principal minors. The edge costs \(v_p(M_{ij})\) on \(j\to i\) have no negative cycle: a shortest minimum-mean cycle of negative mean would, after potential reduction by that mean, be the unique minimum-weight permutation on its vertex set. A zero-weight chord would give a shorter minimizing cycle. Its principal determinant would have negative valuation. Integral shortest-path potentials therefore rescale the pairs so that all partners are integral in the rescaled transversal basis. That transversal now generates the full image lattice, giving a unit normalized word of the connected image on the fixed product. Indeed, for the map \(f:E^k\to B\subset A\) onto that connected image, \(H_1(B,\mathbf Z)\) is saturated in \(H_1(A,\mathbf Z)\) because the quotient abelian variety has free integral homology. Restriction on \(H^1\) is thus surjective. The full column lattice equals \(f^*H^1(B,\mathbf Z_p)\), whose covolume corrects the source determinant by the degree of the isogeny to \(B\). Rational row rescalings realize the finitely many local corrections simultaneously. The linked proof gives the image-covolume formula and the integral elliptic projectors. The same argument uses \(2^{10}\) words on ten slots.
+
+For any finite-depth octet and any five such pins, evaluation now gives an exact identification
+\[
+ H/G \ \simeq\ {\rm ev}(H)/{\rm ev}(G).
+\]
+The remaining target is an explicit sublattice of the eight-dimensional space of shallow trilinear forms. Pinning five vectors from arbitrary input lattices need not give a surjection onto the full shallow tensor lattice. The sufficient-depth theorem supplies that surjection for \(G\) only in its stated regime.
+
+* Two groups of five on ten slots
+:PROPERTIES:
+:ID: org:01a23c5f-41ff-72d1-b203-549cf8487ded
+:ADDED: [2026-12-03 Thu 07:46]
+:END:
+
+There is a related arbitrary-depth conclusion on ten slots. Fix five distinct pins on each side of a \(5+5\) partition (coincidences across the two sides are allowed). The simultaneous kernel of the two evaluations, each leaving all five slots of the other side free, has dimension nine. Every nonzero rational vector in it is again a single association direction, now of a five-plane. The same approximation and balancing argument puts the whole integral simultaneous kernel in the span of projected abelian fivefold classes.
+
+To see exactly what pinning kills, decompose the tensor power on five letters over \(K\). The multiplicities of \(\operatorname{Sym}^5 V,\operatorname{Sym}^3 V,V\) are \(1,4,5\), respectively, by successive tensoring with the standard representation. Evaluating on the pins is injective on the multiplicity of the fifth symmetric power because the product of five nonzero linear forms is nonzero. In the cubic channel the four brackets pairing the fifth pin with \(i=1,\ldots,4\), multiplied by the other three linear forms, give independent cubics by evaluation at \(u_i\). In the standard channel evaluation has rank two: pair the unpaired slot with a free test variable and contract the four other pins in pairs; two distinct unpaired pins give independent vectors. The cofactor family above is therefore exactly its three-dimensional kernel. In an invariant cut, the contractions between corresponding irreducible representations constitute independent summands. The simultaneous kernel is the tensor product of the two three-dimensional cofactor kernels in the standard channel.
+
+To realize the entire tensor product in one determinant, take the right five pins \(v_j\), and put \(q_j=\nu_2(v_j)\) on the conic of squares in a three-space \(P\), using coordinates \((s^2,st,t^2)\). For \(b\in P\), append \(b\otimes z\) to the five rows \(q_j\otimes w_j\) in \(P\otimes V\). The resulting determinant, linear in \(z\), determines a standard covariant on the right. It vanishes on the right pins: \(q_j\otimes v_j\) factor through cubic monomials, so five such rows have rank at most four. The map from \(P\) to the right cofactor kernel is injective. Put \(w_j=e\) on a triple and \(w_j=f\) on the complementary pair, with \(z=f\). The determinant is, up to sign, the determinant of the triple of conic points times the determinant of the other two conic points with \(b\). Every triple is independent. The pair spans have zero common intersection, as is already seen from the three pairs in any fixed triple. These covariants thus give an isomorphism onto the right kernel.
+
+Use \(P\oplus Q\), with \(Q\) the earlier auxiliary two-space. Keep those five right multiplicity rows in \(P\), and take left rows \(b_i+d_i\) with \(b_i\) freely variable in \(P\). Exactly one left row must supply the remaining place in \(P\otimes V\). Expanding in it gives each left cofactor covariant independently in each of the three right basis directions. This realizes all nine dimensions. The full ten-slot invariant space has dimension 42; no generation claim for the quotient by this nine-dimensional subspace follows from this construction alone.
+
+* Remaining finite-depth problem
+:PROPERTIES:
+:ID: org:01a23c5f-41ff-72d1-b203-549bbcebe6af
+:ADDED: [2026-12-03 Thu 07:46]
+:END:
+
+The six kernel dimensions come from two independently variable three-dimensional cofactor spaces. The integral local kernel lies in the \(\mathbf Z_p\)-span of projected algebraic cycles even when the shallow slots branch. This local statement permits arbitrary \(p\)-adic coefficients. The open issue in an arbitrary octet is integral lifting in the evaluation image. The cofactor construction uses three shallow rows spanning a two-space; a larger shallow side requires its own realization argument.
