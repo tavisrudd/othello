@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1319
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   User decision 2026-12-02 (yc on Fable's recommendation): the C1313 content-threshold results (sections/09-cm-abelian-varieties.tex in papers/elliptic-integral-hodge/, removed from Paper A's v1) become a separate short note, working title 'Divisor Products and Integral Hodge Classes on Powers of CM Abelian Varieties: a Ramification Threshold'. Scaffold a paper folder modelled on the others, move the section and its ledger rows, include the y^2=x^7-1 Jacobian corollary and the real-multiplication fourfold question; needs its own literature audit and review before release.
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-02 Wed 22:48]
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-12-03 Thu 00:14]
+  Note: Exported and verified the standalone CM and RM paper and portfolio entries. The full computation reproduced all reference outputs.
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
@@ -69,12 +73,19 @@ Release deliverables (required before closing):
   =~/src/math-papers/math-papers-summary= and commit there with a public
   message. Add the paper to =papers/papers-index.md=.
 
-* TODO Split the CM divisor-product threshold material into its own note
+* DONE Split the CM divisor-product threshold material into its own note
 :PROPERTIES:
 :ID: org:01a239c4-84e0-742c-8224-8938807ffbd3
 :ADDED: [2026-12-02 Wed 19:38]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 00:14] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
 The [[file:../../papers/cm-divisor-threshold/cm_divisor_threshold.pdf][standalone paper]] moves C1–C8 and O3 into its own [[file:../../papers/cm-divisor-threshold/claim-proof-novelty-ledger.md][claim ledger]]. The [[file:literature-audit.md][literature audit]] records 26 sources and their read depths. The [[file:cold-referee-report.md][first cold report]] requested a self-contained field list and better evidence for the finite claims. The revised PDF gives the list, a graph calculation, and a separate cyclotomic proof using two ranks over the field of seven elements. The [[file:../../papers/cm-divisor-threshold/verification/README.md][supplement]] gives the profiles and exact replay commands.
 
-The [[file:../../papers/summary/ABSTRACTS.md][portfolio abstract]] quotes the ledger's priority boundary. The local paper and summary repositories carry ordinary forward commits. The publication decision belongs to the author.
+The [[file:cold-referee-reread.md][second cold report]] recommends publication after minor revision. It reproduced the two cyclotomic ranks and the main Smith table. The final revision explains why the residue tensors lift, identifies the two point-class pullbacks, and checks both exact tables against the defining polynomials listed in the supplement. For the two four-factor profiles, a full-rank minor bounds the index. Ranks modulo each candidate prime and its square determine the Smith factors with a smaller memory requirement.
+
+The [[file:../../papers/summary/ABSTRACTS.md][portfolio abstract]] quotes the ledger's priority boundary. The full replay regenerated the checked-in outputs byte for byte, including all 196 exact field/profile pairs and the six additional large-profile checks. The export audit returned zero findings. The standalone paper at =~/src/math-papers/cm-divisor-threshold= (commit =c109629=) passed =make check= and manifest verification. The two portfolio files match the summary mirror at =865d271=. The author controls the public push and DOI deposit.

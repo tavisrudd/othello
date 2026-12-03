@@ -14,6 +14,7 @@
 - [2026-11-30 Mon 08:46] [[file:../C1307/index.org][C1307]] — The Frobenius intersection at 29 certifies a nonzero rational symmetric-fifth Griffiths class on 324c2. See the order-eleven certificate.
 - [2026-12-02 Wed 22:47] [[file:../C1318/index.org][C1318]] — Paper A v1 drafted, cold-read (major revision answered: merge-kernel lemma proved), Section 6 re-read (minor), audited incl. rStation re-screen and full read of 193, exported to ~/src/math-papers/elliptic-integral-hodge with README, DOI badge and portfolio-summary entry; pushed by the author.
 - [2026-12-02 Wed 23:05] [[file:../C1314/index.org][C1314]] — Scaffolded papers/elliptic-integral-hodge and papers/sym5-fano-selmer (builds, ledgers, verification READMEs); Paper A literature audit committed. Paper A continued in C1318 (done); Paper B continues in C1322.
+- [2026-12-03 Thu 00:14] [[file:../C1319/index.org][C1319]] — Exported and verified the standalone CM and RM paper and portfolio entries. The full computation reproduced all reference outputs.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
