@@ -167,8 +167,11 @@ Two refusals have no tool-side workaround and must be resolved deliberately:
 The author publishes each mirror revision as a GitHub release, and Zenodo's
 GitHub integration stamps the DOI version from that release. Tags increment
 the minor number: `v0.2.0` for the first DOI release, `v0.3.0` for the next
-(Paper A's v1.1 revision, December 2026), and so on. The README badge uses
-the DOI the author supplies. Agents never create tags, releases or deposits.
+(Paper A's v1.1 revision, December 2026), and so on. README badges, citation
+lines, the papers index and the portfolio summary always use the
+all-versions (concept) DOI, which resolves to the latest release; never a
+version DOI. Check with `curl -sL https://zenodo.org/api/records/<id>` and
+compare `conceptdoi`. Agents never create tags, releases or deposits.
 
 ## The portfolio summary
 
