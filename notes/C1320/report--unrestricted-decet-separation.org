@@ -209,3 +209,21 @@ To verify it, write \(q=ac-b(b+1)\). Changing an input by \(p^{d+e}\) preserves 
  (2b+1)^2-4ac=1-4q\in O^\times.
 \]
 It follows that at least one of \(c,-(2b+1),a\), the three partial derivatives, has valuation at most zero. Call that derivative \(h\) and vary only its coordinate by \(p^d t\). After dividing by \(p^d h\), the resulting equation is \(q/(p^dh)+t+ut^2=0\) with constant in \(O\) and \(u\in pO\). It has a unique simple root modulo \(p\), hence a root in \(O\) by Hensel's lemma. The correction stays inside the original coset. The forward implication follows by reduction. The same correction works on an unbounded affine solution set when a finite denominator bound on candidate inputs is supplied separately; independence of the three columns provides that bound automatically here. See [[https://stacks.math.columbia.edu/tag/04GM][Stacks Project, Lemma 10.153.9]] for the lifting argument.
+
+* When a two-row pencil realizes its entire saturated span
+:PROPERTIES:
+:ID: org:01a23e4c-773a-7371-9074-e525027aec2c
+:ADDED: [2026-12-03 Thu 16:45]
+:END:
+
+Fix eight multiplicity rows in a five-space over \(F=\mathbf Q_p\), and restrict the last two rows to a fixed two-plane \(U\). Let \(D_{ij}\) be the four determinant tensors as above. Suppose some nonzero \(u\in U\) gives \(D_{uu}=0\) as a full word tensor. Then the local geometric span contains the entire saturation
+\[
+              H\cap\operatorname{span}_F\{D_{ij}:1\le i,j\le2\}.
+\]
+In particular a functional is detected on this pencil exactly when its restriction to this saturated linear space is nonzero modulo \(p\). There is no remaining quadratic congruence on this class of pencils, including at two.
+
+Choose a basis \(u,v\) of \(U\). Using rows \(a u+b v,c u+d v\) gives coordinates \((ad,bc,bd)\) on the three tensors \((D_{uv},D_{vu},D_{vv})\). Every triple \((x,y,z)\) with \(z\ne0\) occurs by taking \((a,b,c,d)=(x, z,y/z,1)\). This set is dense in \(F^3\), so its linear image is dense in the stated span even if the three tensors are dependent. To realize the residue of an integral primitive vector, approximate it inside its coset modulo \(pH\); all sufficiently close vectors are integral and primitive in the same word coordinates. Rationally approximating multiplicity rows preserves the residue, and balancing supplies the primitive geometric generator up to a unit. Nakayama's lemma on the saturated subspace, or choosing a lifted basis, gives the assertion. This argument also works with \(2m-2\) fixed rows in an \(m\)-space.
+
+The hypothesis has a finite test on the outer rows. Unless the whole pencil is zero, each fixed subset \(S\) satisfies \(|S|\le2r(S)\), where \(r(S)\) is the dimension of its span. On repeating \(u\), the two last rows contribute \(u\otimes F^2\) for independent elliptic tests. After quotienting by this space, the other eight rows project into \(F^5/Fu\). The resulting determinant is nonzero for some tests precisely when those eight projected rows can be partitioned into two bases: expansion in the pure elliptic word basis has coefficients equal, up to sign, to the products of the two complementary minors. By the matroid partition theorem this fails exactly when some subset has size greater than twice its projected rank. Projecting lowers \(r(S)\) by one precisely when \(u\in\operatorname{span}(S)\). Thus the allowed lines \(Fu\) are the lines of \(U\) lying in a span of fixed rows with \(|S|=2r(S)-1\) or \(2r(S)\). See [[https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p67_A1b.pdf][Edmonds, Theorem 1]].
+
+A pencil through any nonzero fixed row qualifies by taking its singleton. The criterion also permits intersections with larger spans that contain none of the individual fixed rows on the chosen line. This gives exact geometric linear spaces to test against residual functionals on arbitrary marked ten-slot inputs. Coverage by their union is open.
