@@ -1,0 +1,152 @@
+#+title: Ten distinct elliptic lattice directions at every common level
+#+date: 2026-12-03
+
+* Every positive integer level
+:PROPERTIES:
+:ID: org:01a23daa-3ad3-75d1-b9e8-597e2e94722a
+:ADDED: [2026-12-03 Thu 13:48]
+:END:
+
+Fix a non-CM complex elliptic curve and a rational marking of its
+two-dimensional homology. Take the ten commensurable test lattices
+\[
+        L_i=\langle(1,i),(0,N)\rangle,\qquad i=0,\ldots,9.
+\]
+For every integer \(N\ge1\) all integral Hodge classes on the
+corresponding product of ten isogenous elliptic curves are algebraic.
+The only new block has ten singleton slots. Its 42-dimensional Hodge
+lattice is generated locally by products of projected abelian
+subvarieties. Indeed it is generated modulo lower-degree products by
+at most one fivefold, the Vandermonde plane on all ten indices.
+This gives local separation even when the ten dyadic or ternary vertices
+are all distinct and several directions agree at earlier vertices.
+For example, at two the ten lattices are distinct once \(v_2(N)\ge4\).
+
+For this assertion about one fivefold *globally*, fix the rational
+full-support Vandermonde line. Its primitive integral generator is
+geometric by the [[file:../C1311/report--grassmannian-normalization.org][balancing theorem]].
+The preceding local cyclic generation by this same line at each prime
+gives global cyclic generation. The calculation gives an upper bound
+of one on the number of extra generators. It does not determine their
+order modulo all lower-degree products.
+
+* The local residue calculation
+:PROPERTIES:
+:ID: org:01a23daa-3ad3-75d1-b9e8-597d6328ebb1
+:ADDED: [2026-12-03 Thu 13:48]
+:END:
+
+Let the ten affine rational marks be \(a_i\) with \(a_i\in\mathbf Z_p\),
+write \(z=(0,1)\), and give each slot basis \((1,a_i),p^{d_i}z\).
+On an even block \(B\) of size \(2r\), form the determinant of rows
+\(\nu_{r-1}(a_i)\otimes w_i\), where the monomial vector starts with
+one. This rational line has a primitive geometric representative on the
+fixed product by balancing. Write \(T\subseteq B\) for the positions
+tested on the transverse basis vector. Put
+\(\Delta_U=\prod_{i<j\in U}(a_j-a_i)\). The entry is zero unless
+\(|T|=r-1\) or \(r\). In both sizes its value is
+\[
+   \epsilon(B,T)\,p^{\sum_{i\in T}d_i}\Delta_T\Delta_{B\setminus T}.
+\]
+The sign comes from putting the complementary rows first. For
+\(|T|=r-1\) also multiply by \((-1)^{r-1}\). To check, group the
+determinant columns by the two elliptic coordinates. Subtract the next
+power column of the first group from each of the first \(r-1\) columns
+of the second group. These differences vanish on aligned rows. The two
+sizes follow by expansion, leaving two ordinary Vandermondes. With
+fewer transverse rows there are too many aligned rows in a space of
+dimension \(r+1\); with more, the transverse rows occupy a space of
+dimension \(r\).
+
+Consequently the primitive reduction is supported on the minimizing
+subsets of those two sizes for the cost
+\[
+       w_B(T)=\sum_{i\in T}d_i+c(T)+c(B\setminus T),\qquad
+       c(U)=v_p(\Delta_U).
+\]
+Its surviving coefficients are the signed products of the leading units
+of the two Vandermondes. Products on disjoint blocks multiply word by
+word. If the resulting columns have rank equal to the rational Catalan
+rank in the ambient word lattice, they span the entire integral Hodge
+lattice by saturation. This is a sufficient test in arbitrary depth
+and codimension. At two, in the stated rational affine chart, every
+surviving coefficient equals one. Thus for this supply of geometric
+classes its complete residual rank is determined by the labelled pair
+contacts and depths.
+
+For uniform depth \(d\), let \(a,b\) be the minima of
+\(c(T)+c(B\setminus T)\) in sizes \(r-1,r\), respectively. For
+\(d\ge1+a-b\) only the first size attains the minimum, and its
+normalized residue vector is constant. Taking the maximum cutoff over
+a fixed pool of blocks makes one terminal rank calculation sufficient
+for all greater depths.
+
+* Verification and perturbations
+:PROPERTIES:
+:ID: org:01a23daa-3ad3-75d1-b9e8-597c2ba509f7
+:ADDED: [2026-12-03 Thu 13:48]
+:END:
+
+For marks \(0,\ldots,9\) the [[file:decet-progression-witnesses.json][174 witness partitions]] use 166 different
+blocks. The [[file:decet-progression.gp][exact checker]] independently compares every block entry on
+every subword with the defining integer determinant, divides by its
+exact local content, and ranks the resulting columns in the 1,024
+ambient word coordinates. Every rank from depth zero to the cutoff
+inclusive is 42.
+
+| Prime | Terminal depth |
+|-------+----------------|
+|     2 |              4 |
+|     3 |              3 |
+|     5 |              2 |
+|     7 |              2 |
+
+At all larger primes the ten residues are distinct. The
+[[file:../C1311/report--distinct-branch-catalan-basis.org][distinct-branch basis]] gives generation and uses the same
+full-support line modulo proper products. The [[file:report--dyadic-octet.org][octet theorem]] covers
+all blocks with fewer singleton slots. These two inputs and the
+integral Künneth and local-to-global reductions give the theorem.
+
+The small-prime computation persists when the ten marks have the same
+pairwise difference valuations and leading units as the ten integers.
+For example the slotwise congruence \(a_i\equiv i\pmod{p^{1+\lfloor
+\log_p9\rfloor}}\) suffices for every depth simultaneously. For an
+arbitrary fixed level, this permits local perturbations independently
+at its different prime divisors; at primes greater than seven it
+suffices to retain distinct residues. The determinant identity proves
+this neighborhood assertion without a continuity assumption on the
+unknown saturated Hodge lattice.
+
+* Replay and scope
+:PROPERTIES:
+:ID: org:01a23daa-3ad3-75d1-b9e8-597b4500d7aa
+:ADDED: [2026-12-03 Thu 13:48]
+:END:
+
+Use PARI/GP 2.17.3 from the Othello root. The [[file:decet-progression.json][rank certificate]]
+records every tested rank. Each witness block is encoded by its mask on
+the ten ordered slots, with the least significant bit for slot zero.
+The [[file:decet-progression.sha256][manifest]] pins the checker, witnesses and result. Their respective file sizes are 2,376, 2,189 and 163 bytes. The
+witnesses were selected using exact row Hermite forms in a rational
+matching basis. Replay uses only the supplied partitions, direct
+determinants, and modular ranks. No completeness assumption on the
+candidate search enters the proof.
+
+#+begin_src sh
+sha256sum -c notes/C1320/decet-progression.sha256
+gp -fq -s 256000000 notes/C1320/decet-progression.gp </dev/null | cmp - notes/C1320/decet-progression.json
+#+end_src
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23daa-3ad2-75d0-9575-c595e8bddba6
+:ADDED: [2026-12-03 Thu 13:48]
+:END:
+
+The finite cutoff comes from the two possible transverse cardinalities
+on a single block. The cyclic upper bound comes from the single
+partition having no proper block. Whether the general ten-slot
+association conjecture follows from this particular supply of block
+determinants is open. A deficient residual rank of this supply would
+test the supply alone. General multiplicity planes and different
+continuations of the lattice marks remain available.
