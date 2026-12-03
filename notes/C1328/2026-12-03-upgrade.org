@@ -1,0 +1,45 @@
+#+title: C1328 — Average leakage and worst-case encoded error
+#+date: 2026-12-03
+
+* Result
+Corollary 6.11 of the AME paper treats a one-logical-qudit encoder whose Choi
+state is a stabilizer AME state on n=2m parties, m≥2. For a physical product
+unitary T with average leakage ℓ on the maximally mixed encoded input,
+ℓ < min(1/(64q), 1/(128π²n)) suffices for an exactly transversal logical
+Clifford G such that the worst-case error of TV against VG, up to one overall
+phase, is at most π√(2ℓ) for m≥3 and π√(6ℓ) for m=2. This selects a
+logical gate without prescribing a target. The polar defect gives a sharper
+test when the compression's singular values are available.
+
+* Evidence and referee disposition
+The argument and exact small-defect condition are in Corollary 6.11,
+pp. 32–33. The manuscript commits are 0aed4a27b and 879d583d7.
+The adjacent file 2026-12-03-cold-referee.org records an independent PDF
+review and the referee's final recommendation to release the revised paper.
+The abstract now gives the threshold along with the error coefficient. The
+verification section identifies the software bundle and separates its tests
+from this proof. The related-work evidence and searched scope are in
+notes/ame-lu/2026-12-03-association-and-leakage-literature.org.
+
+* Formal boundary
+In AMELU.EncodedPhaseResidual the new results bound the sums for contraction
+singular values, control diagonal phase displacement by the generator on
+each vector, and bound the operator norm on encoded inputs given a scalar
+Gram identity. The Choi polar optimizer, the AME marginal computation that
+supplies that identity, the four-party estimate and the selection of the
+exact transversal Clifford are proved in the manuscript. An end-to-end
+kernel proof of Corollary 6.11 would need those steps joined. The authority
+build of the three terminals and their axiom gate at 5e913b43d passed,
+including the exact-target no-build check. All three print only propext,
+Classical.choice and Quot.sound.
+
+* Mystery ledger
+The closeout asked whether passing from an input average to the worst input
+costs a factor √q. For six or more Choi parties the maximally mixed marginal
+on the reference and two physical sites kills all mixed summands of the
+compressed square; the remaining scalar is exactly the sum of the local
+second moments. For four Choi parties only the single-site compression is
+guaranteed, and the three-site triangle estimate supplies √3. Sharpness of
+that coefficient or the sufficient threshold would require an extremal or
+lower-bound argument. Neither is asserted. The release test asks for the
+sufficient estimate, for which there is no remaining mathematical gap.

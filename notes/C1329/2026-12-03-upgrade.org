@@ -1,0 +1,47 @@
+#+title: C1329 — Association and local equivalence of CSS–AME states
+#+date: 2026-12-03
+
+* Result
+Theorem 4.1 of the MDS–CSS paper classifies fixed-party local-unitary
+equivalence of equal-phase CSS states formed from linear [2m,m,m+1] MDS
+codes, m≥2. Their projective signed complementary Plücker products agree
+up to one common Frobenius power exactly when the states are equivalent.
+Over prime fields the projective vector itself is complete. The two
+classical ambiguities are diagonal code equivalence and duality after that
+Frobenius action. Section 4 identifies the full vector with the coefficients
+of the elliptic paper's determinant. It includes a six-point example.
+
+* Evidence and reviewer response
+The manuscript commits are 38f504584 and 272069577. The internal proof
+checks the all-minors identity, the absence of a rank-one cut on the MDS
+locus, and the additive-conductor converse. Loewy's reconstruction is an
+imported arbitrary-field matrix result. The published abstract and the
+modern restatement are identified in the literature register, which also
+records the unavailable original full text. The quantum consequence and its
+field scope are distinguished from that linear-algebra input.
+The adjacent file 2026-12-03-cold-referee.org records the independent
+journal review. The revision uses squared products in the unordered pencil
+calculation, supplies a coherent odd-characteristic Weil lift, and gives a
+stable entry point to the finite computations. The referee re-read the
+revised PDF and recommended acceptance. Final edits 5bc83822c and 5893aa3c7
+clarify signed products and distinguish the classification of state orbits
+from the description of individual intertwiners.
+
+* Formal boundary
+Commit f1fe2de6c checks six lemmas for normalized systematic blocks:
+cross-ratio covariance and its two orbit criteria, two principal-minor
+covariances for diagonal and transpose-diagonal similarity, and signed dual
+block exchange. Their gate and axiom audit pass. The determinant-to-minors
+identification, its no-cut converse, and the equivalence of quantum states
+are manuscript proofs. The classification as a whole has no Lean terminal.
+
+* Mystery ledger
+The closeout asked what happens when the marking is forgotten in the
+regular six-point pencil. The ten squared complementary products have two
+multiplicities, six and four, identifying their ratio z. If the two values
+coalesce the single multiplicity ten identifies z=1. This resolves the
+orientation ambiguity under permutations. The marked theorem supplies
+necessity up to Frobenius, and the pencil projectivities and common
+Frobenius action supply sufficiency. This argument classifies equivalence
+of states on the stated regular odd-field locus. Classifying all individual
+intertwiners, or treating degenerate parameters, requires separate work.
