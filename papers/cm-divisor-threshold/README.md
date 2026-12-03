@@ -1,5 +1,7 @@
 # Ramification and Integral Products of Divisors on Abelian Varieties
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24785809-blue.svg)](https://doi.org/10.5281/zenodo.24785809)
+
 Tavis Rudd — December 2026.
 
 ## Read the paper
@@ -44,7 +46,7 @@ The first command builds the manuscript, checks its references and replays the s
 
 ## Citation
 
-Tavis Rudd, *Ramification and Integral Products of Divisors on Abelian Varieties*, December 2026. Cite the revision used for a computation.
+Tavis Rudd, *Ramification and Integral Products of Divisors on Abelian Varieties*, December 2026. DOI [10.5281/zenodo.24785809](https://doi.org/10.5281/zenodo.24785809). Cite the revision used for a computation.
 
 ## License
 
