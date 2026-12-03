@@ -45,6 +45,21 @@ tc_check(b,g,expected) = {
   my(result=[matrank(P),matrank(matconcat([P,U])),matrank(matconcat([P,K])),matrank(matconcat([P,U,K]))]);
   if(result!=expected,error("unexpected ranks at ",[b,g],": ",result));
   print([b,g,result]);
+  \\ All formal offsets at the six original pins. The coefficient rows at
+  \\ nonempty pin words detect whether an element evaluates constantly.
+  my(normalized=Mod(H,3)*vecextract(Mod(H,3),R,[1..42])^(-1));
+  my(test=vector(16,i,64*(i-1)+1),other=setminus([1..1024],test));
+  my(base=vecextract(normalized,test,[1..42]),jet=vecextract(normalized,other,[1..42]));
+  my(indices=Vec(matindexrank(P)[2]),proper=vecextract(P,[1..42],indices));
+  my(fixed=matker(jet),fixedP=matker(jet*proper),image=base*proper*fixedP);
+  if(matrank(base*fixed)!=16 || matrank(image)!=if(b==2,16,15),error("constant evaluation ranks"));
+  my(residual=matker(image~));
+  if(#residual,
+    my(phi=residual[,1]~);
+    if(phi*base*proper!=0,error("value functional fails to kill the proper products"));
+    for(w=1,63,if(phi*vecextract(normalized,apply(i->i+w,test),[1..42])!=0,
+      error("value functional varies on a pin continuation"))));
+  print(["constant evaluations",b,g,16,matrank(image),#residual]);
 };
 iferr(tc_check(2,5,[41,41,42,42]);tc_check(3,2,[40,41,41,42]);tc_check(3,5,[39,40,41,42]),err,print(err);quit(1));
 quit;
