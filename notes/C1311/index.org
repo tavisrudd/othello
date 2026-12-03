@@ -188,7 +188,9 @@ The [[file:report--fable-structural-tests.org::#heart][order-64 quotient]] is th
 Choosing one axis gives the [[file:report--fable-structural-tests.org::#pentagon][least-index invariant lifts]] of the two
 conference-sign cosets. On an [[file:report--fable-structural-tests.org::#rational-twist][explicit rational twist of the 324c2 cubic]],
 both have algebraic representatives over the sextic axis field, and no
-extension of smaller degree suffices. A [[file:report--fable-structural-tests.org::#octet][non-Veronese fourfold]] also fills the
+extension of smaller degree suffices. The [[file:report--fable-structural-tests.org::#degree-twelve][nonsplit-sign cubic]]
+has exact degree twelve, the sextic axis field together with the
+quadratic sign field. A [[file:report--fable-structural-tests.org::#octet][non-Veronese fourfold]] also fills the
 index-16 octet quotient, with an exact congruence test along its pencil.
 The [[file:report--sharpness-axis-check.org][rank-ten lattice replay]] recovers the five sharpness degrees.
 On the six-axis pencil the relative Gram theorem gives an embedded

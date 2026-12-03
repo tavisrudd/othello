@@ -8,7 +8,7 @@
 :ADDED: [2026-12-02 Wed 17:26]
 :END:
 
-The [[file:report--fable-review.org::#why-indices][order-64 question]] has an equivariant answer. On the non-CM six-axis cubic pencil, the integral Hodge one-cycles modulo elliptic curves form the divided square of the binary heart over its recovered field of four elements. The principal polarization singles out a nonzero class on its invariant line. The other two nonzero classes on that line carry the conference sign character on descended marked charts. Choosing one of the six axes gives them explicit integral lifts, with the edges and diagonals of a pentagon as coefficients. On an explicit smooth cubic over \(\mathbf Q\), six is the least *field degree* over which either coset has an algebraic cycle representative. The field, cubic equation and cycles are specified below.
+The [[file:report--fable-review.org::#why-indices][order-64 question]] has an equivariant answer. On the non-CM six-axis cubic pencil, the integral Hodge one-cycles modulo elliptic curves form the divided square of the binary heart over its recovered field of four elements. The principal polarization singles out a nonzero class on its invariant line. The other two nonzero classes on that line carry the conference sign character on descended marked charts. Choosing one of the six axes gives them explicit integral lifts, with the edges and diagonals of a pentagon as coefficients. On an explicit smooth cubic over \(\mathbf Q\), six is the least *field degree* over which either coset has an algebraic cycle representative. A second rational cubic has nonsplit conference signs. Its minimum is twelve. Both equations, fields and cycle constructions are specified below.
 
 The [[file:report--fable-review.org::#why-programme][association experiment]] has an explicit answer on the depth-six affine octet. A connected abelian fourfold whose eight multiplicity rows do not lie on any twisted cubic supplies the whole cyclic quotient of order 16 by proper products. A one-parameter family gives exact orders \(1,2,4,8,16\). This determines a region where generic integer trials will miss the generator.
 
@@ -79,7 +79,7 @@ The six embeddings of \(K\) are the six-axis permutation representation of its G
 \]
 Here \(O\) is one of the two ten-triple orbits, specified by the degree-ten factor of the triple sums in the [[file:sextic-axis-twist.json][certificate]]. The two orbits are exchanged by the normalizer of \(A_5\) in \(S_6\) (a nonsquare projective transformation exchanges the two triple orbits). Over \(M\) this is the marked \(t=3\) cubic after a permutation of coordinates. Thus its Galois action on the full geometric Hodge lattice is the specified \(A_5\) action by twisting. The certificate gives all 35 primitive coefficients in the basis \(6\alpha^i-\operatorname{Tr}(\alpha^i)\) for \(1\le i\le5\), in lexicographic order of triples \(i\le j\le k\). The sextic field is [[https://www.lmfdb.org/NumberField/6.2.5345344.1][LMFDB 6.2.5345344.1]].
 
-*Descent of the minimal class.* Over \(K\) the axis \(i:E\hookrightarrow J(X')\) is defined and has theta degree five. Its dihedral stabilizer permutes five involutions. In the six-letter action each fixes two letters and interchanges two pairs, hence has a two-dimensional negative eigenspace on the trace-zero coordinates. Its projective negative line is contained in the invariant cubic by oddness of degree. The sum of these five lines as points of the Fano surface \(S\) gives a zero-cycle of degree five over \(K\), with multiplicities allowed. The canonical zero-cycle \(c_2(T_S)\) has degree 27. Since \(11\cdot5-2\cdot27=1\), \(S\) has a \(K\)-zero-cycle of degree one. [[https://arxiv.org/pdf/0804.1861][Roulleau, §2, Fano surface invariants]] [[https://arxiv.org/pdf/2210.14397][Casalaina-Martin–Marquand–Zhang, §1.1, fixed line]]
+*Descent of the minimal class.* Over \(K\) the axis \(i:E\hookrightarrow J(X')\) is defined and has theta degree five. Its dihedral stabilizer permutes five involutions. In the six-letter action each fixes two letters and interchanges two pairs, hence has a two-dimensional negative eigenspace on the trace-zero coordinates. Its projective negative line is contained in the invariant cubic by oddness of degree. The sum of these five lines as points of the Fano surface \(S\) gives a zero-cycle of degree five over \(K\), with multiplicities allowed. The canonical zero-cycle \(c_2(T_S)\) has degree 27. Since \(11\cdot5-2\cdot27=1\), \(S\) has a \(K\)-zero-cycle of degree one. [[https://arxiv.org/pdf/0804.1861][Roulleau, Fano surface invariants]] [[https://arxiv.org/pdf/2210.14397][Casalaina-Martin–Marquand–Zhang, §1.1, fixed line]]
 
 Use the Chow moving lemma on the smooth \(K\)-surface to represent this zero-cycle by \(\sum_j n_j[\ell_j]\) supported on the open of general lines used in the incidence formula. Over the residue field \(K_j\) the line is rational. The Albanese map \(a_{\ell_j}:S\to J=\operatorname{Alb}(S)\), based at \(\ell_j\), the incidence divisor \(I_{\ell_j}\), the polarized adjoint \(q=i^\dagger:J\to E\), and the origin divisor on \(E\) are all defined there. Hence
 \[
@@ -95,6 +95,31 @@ is an integral \(K_j\)-cycle. Its geometric class is \(\gamma\) by the [[file:re
 have Rosati matrices \(u,v\), respectively. In the coefficient basis their bivectors are \(AQ^{-1}\) and \(BQ^{-1}\). Doubling and reducing modulo two gives \(A,B\), since \(A\mathbf1=B\mathbf1=2\mathbf1\). These are algebraic representatives of the two specified cosets over \(K\). This construction only needs the descended endomorphisms; the generator \(r\) itself can require an extension of \(K\).
 
 Conversely a cycle over any finite extension \(k'/\mathbf Q\) gives an integral cohomology lift fixed by \(G'=\operatorname{Gal}(Mk'/k')\) on the lattice. Its index in \(A_5\) equals \([M\cap k':\mathbf Q]\) and divides \([k':\mathbf Q]\). The odd-index obstruction and the minimum-index theorem above exclude degrees below six. At degree six the image must be a subgroup of index six, hence an axis stabilizer: every order-ten subgroup normalizes its unique subgroup of order five. Thus \(k'=M^{G'}\) is one of the six conjugate axis fields. This proves minimality for *actual cycles*, including over extensions outside the splitting field.
+
+* A second rational cubic where the conference sign doubles the degree
+:PROPERTIES:
+:CUSTOM_ID: degree-twelve
+:ID: org:01a23958-844c-7500-aabf-1c624f2252cc
+:ADDED: [2026-12-02 Wed 17:40]
+:END:
+
+*Theorem.* There is a second specified smooth cubic over \(\mathbf Q\) for which the two exceptional cosets are exchanged over \(\mathbf Q\). For either coset the least degree of a field with an algebraic cycle representative is *twelve*. The necessary and sufficient field at that degree, up to conjugacy, is the compositum of the quadratic sign field and the sextic field of one axis. Either field separately misses a different requirement.
+
+Take \(K=\mathbf Q(\beta)\) with
+\[
+  \beta^6-\beta^5-10\beta^4+30\beta^3-31\beta^2+7\beta+9=0.
+\]
+Its normal closure \(M\) acts as \(\mathrm{PGL}_2(5)\simeq S_5\) on the six embeddings. Its alternating subgroup fixes \(F=\mathbf Q(s)\), \(s^2=2869=19\cdot151\). This sextic and its exceptional permutation action were used by Khare, La Rosa and Wiese in a projective Galois lifting calculation. [[https://orbilu.uni.lu/bitstream/10993/51645/1/OnSerreJordan-7.pdf][Khare–La Rosa–Wiese, degree-six model in §3.1]]
+
+For \(x\in\ker\operatorname{Tr}_{K/\mathbf Q}\), put \(R=\sum_i x_i^3\) on its six conjugate coordinates and let \(G\) be one of the two alternating-group orbit sums of triple products. The [[file:sextic-axis-twist-nonsplit.json][equation certificate]] specifies the choice relative to \(s\). Every odd permutation interchanges the two ten-triple orbits. Their sum is \(e_3(x)=R/3\), since \(\sum_i x_i=0\). The equation
+\[
+                       R+(6G-R)/s=0
+\]
+therefore has rational coefficients. In split coordinates it is the marked cubic \(R+tG=0\) at \(t=6/(s-1)\). The earlier elliptic formula gives \(j=(d+27)(d+243)^3/d^3\) for \(d=s^2\). Its rational valuation, with \(v_{19}(19)=1\), is \(-3\), so the elliptic factor is non-CM. The independent Jacobian test below proves smoothness. Over \(F\) this is a full \(A_5\) twist of the split marked pencil at \(t\), and the constant \(A_5\) on the untwisted member makes its endomorphisms rational over \(F\) by the same group-algebra argument.
+
+Over \(\mathbf Q\) the two fixed-line cosets \(a\bar\gamma\) are exchanged by the odd coset of \(S_5\). An extension with an individual representative must contain \(F\), even to fix its coset. Over \(F\) both cosets are fixed, and the preceding theorem requires a further extension of degree at least six for an integral lift. Conversely the axis stabilizer in \(S_5\) has order twenty and its intersection with \(A_5\) is \(D_5\). Thus \(FK=M^{D_5}\) has degree twelve over \(\mathbf Q\), and the Fano cycle and endomorphism construction over \(FK\) provides representatives. Equality in the lower bound forces a conjugate of this same compositum.
+
+The sextic field \(K\) already defines the elliptic axis and the unordered pentagon pair. Its order-twenty stabilizer preserves the five reflections in its dihedral subgroup (the intersection with \(A_5\)). Their non-Eckardt lines again give a zero-cycle of degree five. Together with \(c_2(T_S)\) this constructs a minimal-class cycle \(Z\) over \(K\). Over \(FK\) the cycles \(v_*Z-2Z,\ u_*Z-2Z\) are then exchanged by the nontrivial automorphism over \(K\). This realizes the conference sign as the action on a pair of actual cycles. Here the representatives may be chosen conjugate as cycles, and their distinct cosets prove they cannot coincide.
 
 * A non-Veronese fourfold and its exact range of generation
 :PROPERTIES:
@@ -124,12 +149,13 @@ The argument applies to any determinant pencil linear in a single row where the 
 :ADDED: [2026-12-02 Wed 17:26]
 :END:
 
-The [[file:sextic-axis-twist.gp][rational cubic generator]] takes the third exterior power of multiplication by \(x\), projects onto one ten-triple orbit using the additive compound of multiplication by \(\alpha\), and adds the trace cubic. A direct sum over roots at the completely split prime 691 checks every coefficient independently. The five Jacobian quadrics of the resulting equation span the entire degree-six part of their ideal in that characteristic (rank 210), verifying smoothness in characteristic zero. PARI/GP also checks the sextic Galois group and the two ordinary traces. The [[file:sextic-axis-twist.sha256][cubic manifest]] covers 3,260 bytes of generator and 500 of [[file:sextic-axis-twist.json][output]]. The computations certify the arithmetic inputs and the equation. The field-degree bound and construction of cycles are proved above.
+The [[file:sextic-axis-twist.gp][rational cubic generator]] takes the third exterior power of multiplication by \(x\), projects onto one ten-triple orbit using the additive compound of multiplication by \(\alpha\), and adds the trace cubic. A direct sum over roots at the completely split prime 691 checks every coefficient independently. The five Jacobian quadrics of the resulting equation span the entire degree-six part of their ideal in that characteristic (rank 210), verifying smoothness in characteristic zero. PARI/GP also checks the sextic Galois group and the two ordinary traces. In nonsplit-sign mode the two projectors are formed over the quadratic field, and their difference divided by \(s\) is rational. Independent direct evaluation and the rank-210 smoothness test both pass at the completely split prime 1973. The [[file:sextic-axis-twist.sha256][cubic manifest]] covers 4,454 bytes of generator, 500 of [[file:sextic-axis-twist.json][split-sign output]] and 711 of [[file:sextic-axis-twist-nonsplit.json][nonsplit-sign output]]. The computations certify the arithmetic inputs and the equation. The field-degree bound and construction of cycles are proved above.
 
 #+begin_src sh
 set -euo pipefail
 base=notes/C1311/sextic-axis-twist
 gp -fq -s 128M "$base.gp" </dev/null | cmp - "$base.json"
+C1311_NONSPLIT_SIGN=1 gp -fq -s 128M "$base.gp" </dev/null | cmp - "$base-nonsplit.json"
 sha256sum -c "$base.sha256"
 #+end_src
 
@@ -155,7 +181,7 @@ C1311_ASSOCIATION_RANKS=1 gp -fq -s 256M "$base.gp" </dev/null | (
 | Mystery | Resolution or outstanding evidence |
 |---------+-----------------------------------|
 | What survives modulo elliptic curves on the six-axis chart? | The divided square, its invariant determinant line, and the heart as a Frobenius-twisted quotient. |
-| Can cycle classes detect the conference sign? | The two remaining nonzero invariant cosets are exchanged by that sign. On the rational twist the sign is already split, but neither coset admits a rational representative. Each acquires one in exact degree six. |
+| Can cycle classes detect the conference sign? | The two remaining nonzero invariant cosets are exchanged by that sign. On the rational twist the sign is already split, but neither coset admits a rational representative. Each acquires one in exact degree six. On the nonsplit twist the conference sign contributes the quadratic step and the exact degree is twelve. |
 | Is a fixed coset already represented by an invariant integral class? | Only zero and the minimal-class coset are for the full \(A_5\). For the other two, the least subgroup index is six, and choosing an axis gives the pentagon lifts. |
 | Are Veronese rows necessary on the hardest of the three marked octets? | No. The row ending in 471 gives an actual non-Veronese fourfold, and the formula determines the full range along this line. |
 | Does the test establish the integral association conjecture? | It settles this one pencil on an already solved fixture. A generation criterion on an arbitrary finite-depth octet is still needed. |

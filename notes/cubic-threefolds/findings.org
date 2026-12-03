@@ -436,7 +436,10 @@ first acquire invariant integral lifts after marking one axis. The
 [[file:../C1311/report--fable-structural-tests.org::#pentagon][pentagon’s edges and diagonals]] give the two coefficient matrices.
 On the [[file:../C1311/report--fable-structural-tests.org::#rational-twist][explicit rational twist of the 324c2 cubic]], the two cosets have
 algebraic representatives over the sextic axis field. No extension of
-degree below six supplies either class modulo elliptic curves.
+degree below six supplies either class modulo elliptic curves. On a
+[[file:../C1311/report--fable-structural-tests.org::#degree-twelve][second rational cubic]], the opposite conference signs are exchanged.
+The minimum degree there is twelve. The quadratic sign field fixes the
+cosets, and the sextic axis field supplies the pentagon marking.
 On the squarefree
 sharpness fibres it is \(\mathbf Z/12\oplus(\mathbf Z/2)^2\); the minimal
 class has order 12. A degree-three elliptic curve and two Fano divisors
