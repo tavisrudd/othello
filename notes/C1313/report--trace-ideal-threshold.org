@@ -1,0 +1,191 @@
+#+title: The permanent-form threshold for divisor products on powers of a sextic CM abelian threefold
+#+date: 2026-12-02
+
+* Statement and verdict
+:PROPERTIES:
+:CUSTOM_ID: statement
+:ID: org:01a23960-d37d-7129-91d1-2c4967ca02b3
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+Let \(K\) be a sextic CM field with totally real cubic subfield \(F\), and let \(A\) be a simple complex abelian threefold with an action of the full ring of integers \(\mathcal O_K\). The question was whether the quartic threshold of the [[file:../C1311/report--quartic-cm-surfaces.org::#theorem][C1311 surface theorem]], explained in the [[file:../C1311/report--fable-review.org][C1311 review]] by the trace ideal of the real quadratic field, has a cubic counterpart.
+
+Verdict: the prediction is *confirmed in a refined form*. The governing invariant is not a bilinear trace ideal. It is the content of the cubic permanent form
+\[
+T(a,b,c)=\sum_{\pi\in S_3}a^{(\pi 1)}b^{(\pi 2)}c^{(\pi 3)},\qquad T(a,a,a)=6N_{F/\mathbf Q}(a),
+\]
+on \(\mathcal O_F\), where the superscripts are the three real embeddings. The refinement has three parts.
+
+1. *The point class.* Products of three divisors on \(A\) span \(c(F)\,\mathbf Z[\mathrm{pt}]\), where \(c(F)\) is the content of \(T\). Its value is \(2^{\epsilon_2}3^{\epsilon_3}\): \(\epsilon_2=1\) exactly when \(2\) ramifies in \(F\) (either ramification type), and \(\epsilon_3=1\) exactly when \(3\) is totally ramified in \(F\). The prime three is new; it has no quartic counterpart. For \(\mathbf Q(\zeta_9)\) the triple products give exactly \(3\mathbf Z[\mathrm{pt}]\).
+2. *Codimension two on \(A\).* The Hodge lattice in \(H^4(A,\mathbf Z)\) is \(\mathcal O_F\), and \(D_aD_b\) is the polarization \(m(a,b)\) of the adjugate \(a^\#=N(a)/a\). Products of two divisors have index \(2\) when \(2\) ramifies in \(F\) and index \(1\) otherwise. The prime three does not appear in codimension two.
+3. *Powers.* On every computed field, the cokernel of divisor products in codimension two on \(A^n\) is \((\mathbf Z/2)^{n^2}\) when \(2\) ramifies in \(F\) and zero otherwise, for every \(n\). In codimension three the computed cokernels are \(\{2,3\}\)-groups, with a 3-part exactly when \(3\) is totally ramified in \(F\). Their 2-rank depends on the CM extension and not only on \(F\).
+
+No polarization hypothesis is needed. All indices are products of local indices, the lattice \(H^1(A,\mathbf Z)\) is locally the regular \(\mathcal O_K\)-module, and a unimodular invariant alternating form exists locally at every prime. So each index is an invariant of \(K\), and the first two are invariants of \(F\). The same remark removes the principal-polarization hypothesis from the sharpness clause of the surface theorem.
+
+Parts 1 and 2 are derived below and machine-checked on every field in the table. Part 3 is a computation on those fields; it is a theorem only at primes unramified in \(F\), by the local argument of the surface report. This is a research note with a computer-assisted table. No Lean or external referee verification has been performed, and no theorem from the OpenAI catalog is an input.
+
+* The Hodge group
+:PROPERTIES:
+:CUSTOM_ID: hodge-group
+:ID: org:01a23960-d37d-7129-91d1-2c48742b8768
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+The Hodge group lies in the norm-one torus \(U_K=\ker(N_{K/F})\), of rank three, whose rational cocharacter space has one coordinate for each conjugate pair of embeddings. The CM type gives a sign vector \(s\in\{\pm1\}^3\) there, and the cocharacter space of the Hodge group is the rational span of the Galois orbit of \(s\).
+
+The Galois group of the normal closure acts transitively on the three real embeddings, so it contains an element whose action on the three pairs is a three-cycle. A suitable power \(g\) has order three. It acts freely on the six embeddings, and complex conjugation, which has no fixed embedding, exchanges its two orbits. Measure signs relative to one orbit. If \(s=\pm(1,1,1)\) the span is a line: the Hodge group is a circle whose commutant has dimension eighteen, so \(A\) is isogenous to the cube of a CM elliptic curve and is not simple. Otherwise \(s\) is \(\pm(1,1,-1)\) up to a cyclic shift, and its three shifts under \(g\) are independent. Hence a simple \(A\) has Hodge group the whole of \(U_K\), whether \(K\) is cyclic, abelian or has no imaginary quadratic subfield. This agrees with the classical nondegeneracy of simple CM abelian varieties of prime dimension (Ribet and Tankeev; cited from memory, not re-fetched, and not used as an input).
+
+Hodge classes on \(A^n\) are therefore the invariants of \(U_K\) acting diagonally, equivalently the common kernel of the derivations given by the purely imaginary elements of \(K\). The weights are \(\pm e_1,\pm e_2,\pm e_3\). The rank of the Hodge lattice in a Künneth block is the number of ways to choose the prescribed number of weights in each factor with total zero. Since the invariant lattice is the saturated kernel of integral matrices, it commutes with flat base change, and each index below is the product of its local indices.
+
+* Derivation on a single threefold
+:PROPERTIES:
+:CUSTOM_ID: derivation
+:ID: org:01a23960-d37d-7129-91d1-2c47f891174f
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+Write \(U=H^1(A,\mathbf Z)\), locally the regular module. Invariant alternating forms are \(E_\xi(x,y)=\operatorname{Tr}_{K/\mathbf Q}(\xi x\bar y)\) with \(\bar\xi=-\xi\) in the inverse different. Locally the inverse different has a purely imaginary generator \(\xi_0\): the real inverse different has a real generator, and the relative inverse different is generated by \(1/(\pi-\bar\pi)\) at a ramified prime of \(K/F\), whose valuation has the parity of every imaginary element, and by an imaginary unit otherwise. So locally \(E_{\xi_0}\) is unimodular and the invariant degree-two classes are \(D_a=E_{a\xi_0}\), \(a\in\mathcal O_F\).
+
+The Pfaffian is multiplicative, \(\operatorname{Pf}(E_{a\xi_0})=N_{F/\mathbf Q}(a)\operatorname{Pf}(E_{\xi_0})\), and \(D^3/6\) is the Pfaffian times the point class. Hence \(D_a^3=6N(a)[\mathrm{pt}]\) up to one local unit, and polarization gives \(D_aD_bD_c=T(a,b,c)[\mathrm{pt}]\). Poincaré duality followed by the unimodular form identifies the Hodge lattice in \(H^4\) with the one in \(H^2\), that is with \(\mathcal O_F\); under it the pairing with divisors is the trace form and \(D_aD_b\) is the element \(m(a,b)\) with \(\operatorname{Tr}(c\,m(a,b))=T(a,b,c)\). Explicitly
+\[
+m(a,b)=2ab-\operatorname{Tr}(a)b-\operatorname{Tr}(b)a+\operatorname{Tr}(a)\operatorname{Tr}(b)-\operatorname{Tr}(ab),
+\qquad a^\#=a^2-\operatorname{Tr}(a)a+e_2(a).
+\]
+
+The local values follow by hand.
+
+- *Unramified in \(F\).* After an unramified base change the order is a product of three copies of the base, and \(T(e_1,e_2,e_3)=1\), \(m(e_i,e_j)=e_k\).
+- *One ramified quadratic factor \(R\).* \(T(e_1,r,s)=\operatorname{Tr}_R(r\sigma s)\) and all other mixed values vanish, so the content is the trace ideal of \(R\): a unit for odd \(p\), and exactly \(2\) at \(p=2\). The image of \(m\) is \(\operatorname{Tr}(R)\times R\). This is the quartic mechanism embedded in the cubic field.
+- *Totally ramified.* The trace is congruent modulo \(p\) to three times the residue map \(\tau\), a ring homomorphism, so \(T\equiv6\,\tau(a)\tau(b)\tau(c)\) for \(p\ne3\), while for \(p=3\) every trace is divisible by three. With \(T(1,1,1)=6\) the content is exactly the \(p\)-part of \(6\). Modulo two, \(m(a,b)\equiv\tau(a)b+\tau(b)a\), whose span is the maximal ideal; for odd \(p\) the values \(m(1,1)=2\) and \(m(1,a)=\operatorname{Tr}(a)-a\) already span.
+
+The adjugates \(a^\#\) span all of \(\mathcal O_F\), and \(D_1^3/6\) is the point. So on \(A\) itself the whole defect is a divided-power defect: the classes \(D^2/2\) and \(D^3/6\) are integral and fill it. When \(A\) is a Jacobian with theta class \(D_1\), the minimal class \(D_1^2/2\) is the curve, which is not in the span of products when \(2\) ramifies in \(F\); with the divisor products it generates. The integral Hodge conjecture then holds on \(A\) although divisor generation fails, as on surfaces.
+
+* Method
+:PROPERTIES:
+:CUSTOM_ID: method
+:ID: org:01a23960-d37d-7129-91d1-2c46043c7b7a
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+The [[file:trace-ideal.gp][PARI/GP generator]] works with the regular module of \(\mathcal O_K\). It finds complex conjugation among the field automorphisms, takes a basis of the purely imaginary integers, and computes the saturated integral kernel of their derivations on \(U\otimes U\). This gives the divisor lattice on one factor (rank three) and the mixed divisor lattice on a pair of factors (rank six). By integral Künneth the Hodge lattice, the divisor lattice and the span of divisor products are all graded by the Künneth profile, the list of positive exterior degrees on the factors. For each profile the generator forms every product of homogeneous divisor basis elements landing in the block, by an exterior product on bit masks, and takes the exact integer Smith form. Because the Hodge lattice is saturated, the non-unit Smith factors are the invariant factors of the cokernel of divisor products inside the integral Hodge classes.
+
+Codimension two has the five profiles \((4),(3,1),(2,2),(2,1,1),(1,1,1,1)\); these determine the answer on every \(A^n\). The main certificate also covers every codimension-three profile on at most three factors. A second certificate covers \((3,1,1,1)\) and \((2,2,1,1)\).
+
+Checks built into the generator, all of which abort the run on failure:
+
+- the rank of every product matrix equals the weight count of the previous section, so divisor products generate rationally;
+- the Smith index in profile \((4)\) equals the index of the span of \(m(a,b)\) in \(\mathcal O_F\), and the Smith factor in profile \((6)\) equals the content of \(T\); both are computed independently in the real cubic field from exact traces;
+- the graph classes below lie in the rational span of the divisor products.
+
+The number-field side is an independent derivation of the two single-threefold indices; there is no second implementation of the exterior-algebra code for the other profiles.
+
+* Results
+:PROPERTIES:
+:CUSTOM_ID: results
+:ID: org:01a23960-d37d-7129-91d1-2c4576cdb1a1
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+Each row is one sextic CM field; the sextic polynomials are in the certificate. "Ram." lists the ramification indices of the primes of \(F\) above two and above three. Each entry under a profile lists the non-unit Smith factors, and a dash means all factors are one. Profiles \((3,1)\), \((2,1,1)\), \((1,1,1,1)\) and \((3,1,1,1)\) have only unit factors on every field and are omitted.
+
+| \(K\) | disc \(F\) | Ram. 2 | Ram. 3 | \((4)\) | \((2,2)\) | \((6)\) | \((5,1)\) | \((4,2)\) | \((3,3)\) | \((4,1,1)\) | \((3,2,1)\) | \((2,2,2)\) | \((2,2,1,1)\) |
+|-------+------------+--------+--------+---------+-----------+---------+-----------+-----------+-----------+-------------+-------------+-------------+---------------|
+| \(\mathbf Q(\zeta_7)\) | 49 | 1 | 1 | - | - | - | - | - | - | - | - | - | - |
+| \(F(\sqrt{-3-\eta})\), \(\eta=\zeta_7+\zeta_7^{-1}\) | 49 | 1 | 1 | - | - | - | - | - | - | - | - | - | - |
+| \(F(i)\) | 321 | 1 | 1,2 | - | - | - | - | - | - | - | - | - | - |
+| \(\mathbf Q(\zeta_9)\) | 81 | 1 | 3 | - | - | 3 | - | - | \(3^2\) | - | - | - | - |
+| \(F(i)\) | 81 | 1 | 3 | - | - | 3 | - | - | \(3^2\) | - | - | - | - |
+| \(F(i)\) | 621 | 1,1 | 3 | - | - | 3 | - | - | \(3^2\) | - | - | - | - |
+| \(F(i)\) | 148 | 3 | 1 | 2 | \(2^2\) | 2 | \(2^2\) | \(2^5\) | \(2^4\) | \(2^2\) | \(2^4\) | \(2^{12}\) | \(2^4\) |
+| \(F(\sqrt{-3})\) | 148 | 3 | 1 | 2 | \(2^2\) | 2 | \(2^2\) | \(2^3\) | \(2^4\) | \(2^2\) | \(2^4\) | \(2^6\) | \(2^4\) |
+| \(F(\sqrt{-7})\) | 148 | 3 | 1 | 2 | \(2^2\) | 2 | \(2^2\) | \(2^3\) | \(2^4\) | \(2^2\) | \(2^4\) | \(2^6\) | \(2^4\) |
+| \(F(\sqrt{-3})\) | 1300 | 3 | 1 | 2 | \(2^2\) | 2 | \(2^2\) | \(2^3\) | \(2^4\) | \(2^2\) | \(2^4\) | \(2^6\) | \(2^4\) |
+| \(F(i)\) | 568 | 1,2 | 1 | 2 | \(2^2\) | 2 | \(2^2\) | \(2^4\) | \(2^4\) | \(2^2\) | \(2^4\) | \(2^9\) | \(2^4\) |
+| \(F(\sqrt{-7})\) | 568 | 1,2 | 1 | 2 | \(2^2\) | 2 | \(2^2\) | \(2^3\) | \(2^4\) | \(2^2\) | \(2^4\) | \(2^6\) | \(2^4\) |
+| \(F(\sqrt{-7})\) | 756 | 3 | 3 | 2 | \(2^2\) | 6 | \(2^2\) | \(2^3\) | \(2^2\,6^2\) | \(2^2\) | \(2^4\) | \(2^6\) | \(2^4\) |
+| \(F(\sqrt{-7})\) | 1944 | 1,2 | 3 | 2 | \(2^2\) | 6 | \(2^2\) | \(2^3\) | \(2^2\,6^2\) | \(2^2\) | \(2^4\) | \(2^6\) | \(2^4\) |
+
+Here \(2^k\) means \(k\) factors equal to two and \(2^2\,6^2\) means factors \(2,2,6,6\). The table shows the following.
+
+- The predicted indices in profiles \((4)\) and \((6)\) hold on every row, including both ramification types at two, three totally and partially ramified, and the odd totally ramified primes five and seven, which contribute nothing.
+- In codimension two the only non-unit blocks are \((4)\) and \((2,2)\), with one and two factors of two. On \(A^n\) this gives the cokernel \((\mathbf Z/2)^{n+2\binom n2}=(\mathbf Z/2)^{n^2}\) when \(2\) ramifies in \(F\) and exact divisor generation otherwise. It depends only on \(F\).
+- The prime three enters only in codimension three, and only in profiles \((6)\) and \((3,3)\).
+- The profiles with exactly one slot of degree two or three and all other slots of degree one, and the all-singleton profile \((1,1,1,1)\), are free of defects in every computed case, in line with the singleton-block result of the surface report.
+- In profiles \((4,2)\) and \((2,2,2)\) the 2-rank grows on the rows \(F(i)\) with \(2\) ramified in \(F\), where \(K/F\) is wildly ramified above two. This is the one place where the cokernel is not a function of \(F\).
+
+** Graphs of endomorphisms fill the defect at three
+:PROPERTIES:
+:CUSTOM_ID: graphs
+:ID: org:01a23960-d37d-7129-91d1-2c44a1c408d3
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+The middle component of the class of the graph of \(\alpha\in\mathcal O_K\) in \(A\times A\) is a cubic function of \(\alpha\). Adjoining these algebraic classes to the divisor products in profile \((3,3)\) removes every factor of three: the enlarged Smith form has no non-unit factor on the rows with \(2\) unramified or partially ramified in \(F\), and a single factor two on every row with \(2\) totally ramified in \(F\). Together with the point class, the whole 3-part of the codimension-three cokernel on \(A\) and \(A^2\) consists of algebraic classes. The threshold at three is a statement about divisor products and gives no candidate against the integral Hodge conjecture.
+
+** The same invariant in degree four
+:PROPERTIES:
+:CUSTOM_ID: quartic-fields
+:ID: org:01a23960-d37d-7129-91d1-2c430df67d6b
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+For a totally real field of degree \(g\) the corresponding invariant is the content of the polarization of \(g!\,N\). The certificate records it for a list of totally real quartic fields. In every case it equals
+\[
+\prod_{\mathfrak p}\bigl(p\text{-part of }e_{\mathfrak p}!\bigr)^{f_{\mathfrak p}},
+\]
+the product over the primes of \(F\) with ramification index \(e_{\mathfrak p}\) and residue degree \(f_{\mathfrak p}\). The same formula gives the trace ideal for real quadratic fields and \(c(F)\) for cubic fields. So the expected rule in every dimension is: divisor products miss the point class at \(p\) exactly when some prime of \(F\) above \(p\) has ramification index at least \(p\).
+
+* What a proof would need
+:PROPERTIES:
+:CUSTOM_ID: proof-gaps
+:ID: org:01a23960-d37d-7129-91d1-2c426a6a02c7
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+1. Parts 1 and 2 are complete up to routine verification of the Pfaffian normalization and of the duality identification of the Hodge lattice in \(H^4\) with \(\mathcal O_F\). Both are confirmed by the two built-in comparisons on every row.
+2. At primes unramified in \(F\) the splitting into three quadratic slots and the quadratic-slot lemma of the [[file:../C1311/report--quartic-cm-surfaces.org::#local][surface report]] give divisor generation in all degrees on all powers. This step was not re-derived here.
+3. At odd primes ramified in \(F\) the table shows no defect except the 3-part at totally ramified three. A proof needs the analogue of the surface report's residue-algebra matching bases for \(k[u]/u^4\times k[u]/u^2\) and \(k[u]/u^6\), and the exterior passage now needs division by two and by three; the latter is exactly what fails at wild three.
+4. The formula \((\mathbf Z/2)^{n^2}\) in codimension two needs a description of the missing classes in the \((2,2)\) block at a ramified two.
+5. In degree \(g\), multiplicativity over the local factors is immediate; the remaining step is that the content for a totally ramified local ring of degree \(e\) is exactly the \(p\)-part of \(e!\).
+
+* Evidence and replay
+:PROPERTIES:
+:CUSTOM_ID: evidence
+:ID: org:01a23960-d37d-7129-91d1-2c41900bd6d1
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+The [[file:trace-ideal.json][main certificate]] holds, for each field, the sextic and cubic polynomials, the real discriminant, the ramification at two and three, the number of imaginary quadratic subfields, the predicted and number-field indices, and for each profile the number of products, the rank and the non-unit Smith factors. It also holds the index of the span of adjugates and the quartic contents. The [[file:trace-ideal-four-factor.json][four-factor certificate]] holds the two four-factor profiles. The [[file:trace-ideal.sha256][checksum manifest]] covers the generator and both certificates.
+
+Replay from the Othello root with PARI/GP 2.17.3 (=nix shell nixpkgs#pari=). The main run takes about two minutes and the four-factor run about a quarter of an hour.
+
+#+begin_src sh
+set -euo pipefail
+base=notes/C1313/trace-ideal
+gp -fq -s 4G "$base.gp" </dev/null | cmp - "$base.json"
+C1313_FOUR_FACTOR=1 gp -fq -s 8G "$base.gp" </dev/null | cmp - "$base-four-factor.json"
+sha256sum -c "$base.sha256"
+#+end_src
+
+Setting =C1313_ONLY= to a field label restricts a run to that field. The computation is exact integer arithmetic except for two floating steps: complex conjugation is recognized among the automorphisms numerically, and the quartic contents round floating permanents at sixty digits with a guard of \(10^{-20}\). The polynomials of the composite fields come from =polcompositum= and are recorded in the certificate.
+
+What the certificates do not prove: anything about fields outside the table; the profiles \((2,1,1,1,1)\) and \((1,1,1,1,1,1)\) in codimension three; and the identification of the Hodge group, the Pfaffian formula and the graph-class formula, which are the mathematical inputs. For \((2,1,1,1,1)\) a dense run was attempted and the host killed the process (exit status 137) after about three quarters of a minute with a 24 GB PARI stack; a sparse or modular rank computation would be needed. Native Ergodis was not on the path of this session and Sage was not used.
+
+** Mystery ledger
+:PROPERTIES:
+:CUSTOM_ID: mysteries
+:ID: org:01a23960-d37d-7129-91d1-2c401c8b7db9
+:ADDED: [2026-12-02 Wed 17:49]
+:END:
+
+| Question | Result or remaining gate |
+|----------+--------------------------|
+| Is the cubic invariant a bilinear trace ideal? | No. It is the content of the permanent form \(T\); the image in codimension two is the span of \(m(a,b)\), and its trace is the content. Settled. |
+| Why does three appear? | \(D^3\) is always divisible by six, and at a totally ramified prime all three embeddings coincide residually, so no mixed product removes the factor. Settled on \(A\). |
+| Is the 3-defect an obstruction to algebraicity? | No on \(A\) and \(A^2\): the point and graphs of endomorphisms fill it on every computed row. Open on more factors only because no 3-part was seen there. |
+| Does a polarization hypothesis matter? | No. The indices are local and a unimodular invariant form exists locally. This also applies to the surface theorem's sharpness clause. Settled. |
+| Why \((\mathbf Z/2)^{n^2}\) in codimension two? | Unexplained. One factor per copy of \(A\) is the divided square; the two factors per pair of copies in block \((2,2)\) need a description. Gate: proof-gap item 4. |
+| Why does the 2-rank in \((4,2)\) and \((2,2,2)\) depend on \(K/F\)? | Unexplained. It grows only on the rows \(F(i)\) with \(K/F\) wild above two. Gate: a local computation separating the relative ramification types. |
+| Why does one factor two survive the graphs in \((3,3)\) exactly when two is totally ramified in \(F\)? | Unexplained; observed on every row of each kind. |
+| Is the degree-\(g\) rule \(e_{\mathfrak p}\ge p\) correct? | Matches every quadratic, cubic and quartic field computed. Gate: proof-gap item 5. |
+| Which algebraic classes fill the 2-defect? | On a Jacobian the minimal curve class fills block \((4)\). For the other blocks, and for non-Jacobians, open; this is where a counterexample to the integral Hodge conjecture could still sit. |
