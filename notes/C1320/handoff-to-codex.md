@@ -61,3 +61,11 @@ Other open cards from this session: C1314 (paper scaffolds; Paper B
 `papers/sym5-fano-selmer/` needs its source reports read before drafting),
 C1315–C1317 (Lean, v2; standard and structural-proof principle in the cards),
 C1319 (split the CM threshold note).
+
+## Codex uptake, 2 December 2026
+
+- **Paper A.** The focused fresh Astra report is in `notes/C1318/cold-referee-report-section6.md`. It recommended minor revision. Its mathematical input was text transcribed from the typeset PDF because the reviewer could not open the file directly. The terminal saturation argument, endpoint convention and split injection for the sharp exponent are explicit in the revised Section 6. Both headline statements are unchanged. Theorem 1.2 has an audit addendum and comparison row N8; MathSciNet remains outside coverage. The six requested bibliography records were checked.
+- **Release preparation.** At `e90c89d59`, the local 31-page PDF passes `make check`; all four packaged supplementary outputs and the Appendix A certificate reproduced. The native replay verified 262 binary rank jobs. The read-only exporter plan selects 36 files and its audit gives zero findings. Release-day rStation screening and author approval precede any mirror. No mirror, external push or deposit was performed.
+- **Eight slots.** `notes/C1320/report--octet-last-row.org` gives the exact functional test on each last-row fibre of the second-order family and computes one explicit detecting disk of measure 1/96. It persists on an octet outside the stretched family, distinguished by the parity distribution of pair distances. Arbitrary finite-depth separation remains open.
+- **Minimal classes.** `notes/C1313/report--minimal-class-cusps.org` computes the rational Hilbert modular cusp forms and tests an explicit indecomposable glued elliptic fourfold. Nonzero rational monodromy has rank four in both families, precluding the direct rank-one matroid test. The report constructs a nonconstant genus-four hyperelliptic family with integral real multiplication by the full real cyclotomic order. The two very-general minimal-class questions are still open.
+- The finite-field Tate companion remains optional; it has no active card.
