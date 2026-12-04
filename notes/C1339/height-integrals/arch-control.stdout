@@ -1,0 +1,7 @@
+graph dependent column indices = [2, 3, 4, 5], abs det = 1732.71908968086317
+real basis period = 3.054069720935874910
+period ratio real = 0.500000000000000000, imaginary = 0.131733450952141295
+lambda(Q) = -0.317151106446090331
+lambda(2Q) = -0.368577464988857362
+Poincare Green value lambda(2Q)-2lambda(Q) = 0.265724747903323300
+128/192 truncation difference < 1e-40; product/Fourier difference < 1e-40

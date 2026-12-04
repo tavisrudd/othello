@@ -1,0 +1,18 @@
+{
+  "seed": 1339,
+  "draws_per_embedding": 128,
+  "largest_base_norm": 66.52927608256333,
+  "max_graph_residual": 4.089496843360121e-16,
+  "max_curve_residual": 1.2697992813700559e-11,
+  "min_sheet_separation": 0.1361924668348223,
+  "max_differential_residual": 8.78317770546856e-08,
+  "max_conjugation_residual": 0,
+  "max_continuation_disagreement": 2.0409316313500412e-14,
+  "mixture_draws": 256,
+  "max_identity_density_error": 2.220446049250313e-16,
+  "max_frame_curve_error": 5.254092674977107e-11,
+  "max_frame_derivative_error": 6.467770031420072e-11,
+  "max_frame_density_error": 1.7053025658242404e-13,
+  "mixture_single_frame_mass": 0.8815936115617748,
+  "mixture_single_frame_mass_standard_error": 0.10742347391063649
+}

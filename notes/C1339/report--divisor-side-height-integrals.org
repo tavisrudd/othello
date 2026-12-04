@@ -1,0 +1,149 @@
+#+title: Integrating the Fano height on the source surfaces
+#+date: 2026-12-04
+
+* What the divisor determines
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d4a6727cfaf3
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Numerically checked] The first full-divisor estimate for B,B at infinity in the algebraic anchor normalization is −126 with empirical standard error 106. It resolves no sign. The matching unsigned area is 4248 ± 96 against 4320 exactly. The decision is no-go for ten digits by direct sampling.
+
+[Proved, given the Stage 3a reduction] All three entries admit a divisor-side calculation using four-dimensional sources. The only additive ambiguity in a local mean is a constant. It can be removed simultaneously at every place using a single algebraic zero-cycle. At the complex place the resulting integral has an explicit Green kernel on the product of five elliptic curves and a numerical sampler. The dominant cost in the probe is integrating the signed current, including its multiplicities; elliptic uniformization is inexpensive.
+
+Write X=E^5, with probability measure μ on each elliptic factor and μ^5 the ambient product. For each pair of indices write D=T+[-1]^*T=div(f) as in [[file:report--ceresa-height-route.org][Stage 3a]]. D is the sum of the pushforwards of the four trace components of S_i × S_j under signed, permuted addition, and their total inverses. Give each pushforward its projector sign. Integrating over the source automatically counts the generic degree, also when the difference map has degree six. A component of image dimension less than four contributes zero. Write N=3840. In this notation the raw entry is −1/(2N) times the weighted sum of the local means of log|f|.
+
+[Proved] Choose an effective rational zero-cycle Z on X, disjoint from D, of degree n. Replace every local mean M_v by
+\[
+ M^Z_v=M_v- n^{-1}\sum_{a\in Z(\bar K_v)}\log|f(a)|_v.
+\]
+The product of the values f(a), counted with multiplicity, is a nonzero rational number. Its adelic sum vanishes by the product formula. Equivalently use the single rational function f^n/Norm_Z(f) and divide its means by n. This prescription defines the *same* local normalization across all places and requires no evaluation of f to implement the geometric formulas below.
+
+* An explicit zero-cycle and proper flags
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d4a5d06a6124
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Proved] In coordinate j take both points over every solution of (x−b_j)^q_j=2, with b=(-4,−1,2,5,8) and q=(100003,100019,100043,100049,100057), and take the Cartesian product as Z. This large cycle is only sampled. Its conjugates are given by roots of unity and square roots. For any trace component and signed permutation the degree over four fixed coordinates, counted on the source, belongs to the following list.
+
+| Source pair | Four-coordinate degrees |
+|-------------+-------------------------|
+| B,B | 480, 864, 992 |
+| A,B | 4320, 7776, 8928 |
+| A,A | 38880, 69984, 80352 |
+
+[Proved] Use the four-class integration rule in Paper B §3, as in Stage 3b. With G=I+11ᵗ on the selected four coordinates and S the diagonal matrix of four signs, the coefficient required is [u²v²] det(u c_i G+v c_j SGS), for c_z=6,c_w=2. Permutations leave G fixed. The rank-two determinant lemma gives det(uG+vSGS)=5(u+v)^4+(16−(Σ ε)^2)uv(u+v)^2. This gives the table and also bounds the degree of each reduced image divisor along the remaining elliptic factor. Native Ergodis checks the sixteen signed Gram ranks at 23, and integer exterior products check each coefficient. [[file:height-integrals/degrees.py][Exact replay]]
+
+[Proved] At every stage of a coordinate flag, over the field of the preceding anchor coordinates and the two markings, the next x has degree q_j. Indeed X^q_j−2 is Eisenstein over Q, and the already adjoined coordinates have degree with prime factors among 2 and the preceding q's. The same argument works in any order. If a slice is an effective divisor, the values of the next coordinate for which it contains the entire remaining product are bounded in number by its degree on that coordinate: intersect with a general parallel elliptic curve in the slice. Its degree is unchanged by the previous specializations, by algebraic equivalence of the translates, and is bounded by the table. Since q_j exceeds this bound, the next anchor cannot be exceptional. The induction applies separately to every image, including coincident ones. The ramification values of the elliptic x-map have degree at most three and are also avoided. This proves proper intersection down to the disjoint last point.
+
+* Five elliptic Green integrals for one mean
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d4a4842dc668
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Proved at infinity] Let g_v(z,a) be the elliptic Green function of the polarized origin translated to a, with mean zero and ddᶜg_v=μ_v−δ_a, using ddᶜlog|f|=[div f]. Fix one anchor vector a and order the coordinates. Set Y to one of the fourfold sources, with map F to X and coefficient m_Y in D. Let Y_r be the slice on which F_j=a_j for j<r, interpreted as proper intersection cycles and pushed forward when needed. Then the mean minus log|f(a)| is
+\[
+ \sum_Y m_Y\sum_{r=1}^5
+  \int_{Y_r} g_v(F_r,a_r)\,\bigwedge_{j>r}F_j^*\mu_v .
+\]
+One may first slice the image and use the projection formula; excess vertical components on a chosen source chart must be treated by intersection theory. The last integral is an evaluation on a zero-cycle with multiplicities. Average over Z and multiply by −1/(2N).
+
+For the proof, telescope the product measures from μ^5 to δ_a, replacing one coordinate at a time. In the rth difference the previous coordinates are anchored, and the later coordinates carry Haar measure. On the remaining elliptic fibre, integration by parts identifies the difference with the sum of g_v over zeros minus poles of the restriction of f. Fibre multiplicities give the displayed pushforward formula. Integrability of logarithms and proper intersection justify the slicing; contracted components vanish under the pullback of the measures on the later coordinates. This also shows why an integral over a single unsigned fourfold misses both lower-dimensional terms and the normalization at the anchor.
+
+[Imported, finite-place interpretation] Over a nonarchimedean field the corresponding identity is the local-height induction formula, applied to the coordinate metrized bundles and their sections and then averaged. Interpret products as Chambert–Loir measures and use the proper pushforward formula. In the good and Tate ambient models one can equivalently telescope the Gauss evaluations, treating each remaining coordinate as a curve over the completed residue field of the other generic/skeletal coordinates. Product Gauss norms give the correct lift of the product skeleton. This does not justify substituting an arbitrary product coupling of Berkovich points. On a model, pullbacks and vertical intersections must be retained. [[https://arxiv.org/html/1512.06574v2][Gubler–Hertel, Theorem 1.4.3 and the projection formula]]
+
+* One ambient Green kernel for the complex computation
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d4a318b02419
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Proved] Use z on C/(Z+τZ), β=Im τ, and the Euclidean metric |dz|² on each factor. The ambient volume is β⁵. Let K_t be the heat kernel relative to probability Haar measure and put G(x)=∫₀^∞(K_t(x)−1) dt, the mean-zero kernel for −Δ. Write dA for induced Euclidean 8-volume on a divisor. Tracing Poincaré–Lelong gives Δ log|f|=2π times its signed Euclidean surface measure, relative to Euclidean volume. The coefficient follows already from Δ log|z|=2πδ₀ on one complex line. Convolving and evaluating at the anchor yields
+\[
+ M_\infty^Z={2\pi\over\beta^5}\,
+   {1\over n}\sum_{a\in Z}\sum_Y m_Y
+      \int_Y G(a-F(y))\,dA_F(y).
+\]
+This single integral incorporates the four flag corrections. The area density in holomorphic graph coordinates u is det(J*J) times Lebesgue measure, J=dF/du. Cauchy–Binet evaluates it as a sum of five squared minors. Compactness and disjointness of Z keep the singularity off the integration current. They supply no practical numerical lower bound on that distance. The inverse-kernel sign can also be checked by taking one elliptic factor and comparing to the preceding Jensen identity.
+
+* Where finite contributions can occur
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d4a2cfa38629
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Proved] At a good prime p take the abelian model of X. If the vertical order of f on its unique special fibre is k, the ambient mean is −k log p. For each geometric anchor a, pass to a local field of definition with ramification index e_a. The valuation of f(a) is e_a k plus the local intersection of the anchor section with the signed horizontal closure of D, computed after base change, with a uniformizer of value one. Subtracting its logarithm therefore cancels k. This gives the equation-free test
+\[
+ M_p^Z={\log p\over n}\sum_{a\in Z(\bar{\mathbf Q}_p)}
+       {i_p(\bar a,\bar D_{\rm hor})\over e_a}.
+\]
+Here every geometric anchor occurs once and its intersection is over its field of definition. This follows by restricting the principal Cartier divisor to the section; the formula is unchanged after extending that field. The signed sum itself decides nonvanishing. The potential exceptional primes are the finite image in Spec Z of the intersections of the horizontal anchor and divisor closures, outside bad reduction. The support is finite by properness and generic disjointness. An elimination or local intersection on the source must take the closure of the generic image, or account for its vertical excess. The defining equations of the cubic in a chosen affine chart by themselves cannot decide this test.
+
+| Place | Divisor-side computation in the chosen normalization |
+|-------+---------------------------------------------------|
+| 2 | [Imported/proved] Pass to a common extension of good reduction and apply the same horizontal intersection formula with the ramification divisor in the denominator. The special fibre of a naive Weierstrass model need not give the canonical valuation. |
+| 11 | [Imported] Split Tate curve, v(q)=3. Each one-dimensional Jensen kernel is the canonical Tate Green function. In the multiplicative fundamental annulus its quadratic term is −(log|q|) B₂(v(u)/v(q))/2, with the logarithmic unit-distance term when the retractions coincide. The toric mean is normalized Haar on the five circles. The residue/intersection terms when an anchor meets a zero or pole in the same residue disc must be included. |
+| Other p | [Proved] Good reduction for the ambient variety. A prime contributes exactly when the signed, ramification-weighted sum above is nonzero. No list of the individual primes for this Z has been evaluated. |
+
+The transported base points have chart denominators at 2,3,5,7 and the marking field ramifies at 11. These are inputs to choosing a source model. At a good prime translation extends on the abelian scheme, and a denominator arising from a chart cannot by itself create a contribution. Other good primes where an anchor specializes into a horizontal divisor may contribute even if the source is smooth. For the unanchored formula, rescaling f can introduce any prime. The choice of Z removes precisely this freedom. [[file:height-integrals/finite.org][Model, source and normalization checks]]  [[https://swc-math.github.io/aws/2024/2024SilvermanNotes.pdf#page=40][Silverman, canonical local functions and the Tate product]]
+
+* Parametrization and estimator
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d4a10604f1e2
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Proved parametrization; numerically checked implementation] A line skew to the base line is a graph x=Aa+Bb, y=Ca+Db, w=Ua+Vb in the marked cubic. The map to [A:B:1] has 16 sheets generically. Once x is fixed, the four graph conditions express a binary cubic as a sum of a binary pencil of quadratics in y,w. Diagonalize its two coefficient matrices by simultaneous congruence. In the basis of the two resulting diagonal linear forms, the equations are
+\[
+ u_0^2=p_0,\quad 2u_0u_1+v_0^2=p_1,\quad
+ u_1^2+2v_0v_1=p_2,\quad v_1^2=p_3.
+\]
+Two square-root choices at each endpoint and one quartic give all sixteen roots. The solver checks residuals and separation and can fall back to continuation. This cover gives an integration chart on a dense open; it does not assert rationality of the Fano surface. Evaluate the five based star maps, apply the marked isomorphism onto 176c2 and use the invariant differential dx/(2yΩ). Implicit differentiation of the four graph equations gives the complex tangent of each branch. The based translations enter the points; translations preserve the differential.
+
+[Proved sampling law] Pick uniformly one of the sixty icosahedral frames. In that frame sample Fubini–Study probability on the base P², then a sheet uniformly. In affine coordinates the base density is 2/(π²(1+|A|²+|B|²)^3). In the sampled chart the full mixture density is the average of all sixty pulled-back Fubini–Study densities divided by 16. Multiply the induced Euclidean volume on the pair by the reciprocal of the two mixture densities. Using only the density of the frame that was drawn can give large importance weights near its branch divisor. The code returns the five based maps in the original frame. It reports a chart failure on the original random draw instead of silently resampling. Algebraic exceptional loci have probability zero, but this does not dispense with numerical conditioning tests.
+
+[Proved expectation; numerical evaluation] For B,B draw two independent surfaces/lines from their two-marking traces with equal probabilities and an independent anchor uniformly from Z. Use the signed-permutation average on the second star. For each sampled permutation sum all 32 signs, and average the two evaluations at z and −z for the inverse divisor. If W denotes Euclidean volume divided by the two proposal densities, the estimator of the normalized local height is
+\[
+ -{8\pi\over\beta^5}\,
+ \mathbb E\left[\chi(g) W\,
+ {G(a-z)+G(a+z)\over2}\right].
+\]
+The factor four comes from the two unhalved positive traces; the two inverse images cancel the denominator two; the group expectation absorbs N. No measured L-value enters. An independent unsigned check is E[W]/β⁴=4320. Indeed Euclidean four-volume divided by β⁴ is the sum of the degrees of five coordinate projections; in one projection the mean of (Σ ε)^2 over four signs is four. This checks the source density, sheet factor and volume normalization independently of G.
+
+[Imported/numerically checked] The period lattice in normalized coordinates is generated by 1 and τ=0.5+0.131733450952141295i with Ω=3.054069720935874910; the fivefold period matrix in this basis is τI₅. The absolute scale Ω multiplies both basis periods. At short times the kernel replay sums direct Gaussian images and integrates the closest image's singularity analytically. At long times it uses the dual lattice. The controls check the elliptic logarithm against PARI, the Ewald computation against a direct quadrature, and the source Jacobian against finite differences. The earlier one-factor theta evaluation 0.265724747903323300 at two marked lines is a pointwise control. The estimator above integrates the *whole* signed divisor and supplies the diagonal measurement. [[file:height-integrals/arch-control.md][Elliptic pointwise control]]  [[file:height-integrals/README.md][Full replay]]
+
+* First diagonal measurement and decision
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d4a0d36c8644
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Numerically checked; errors nonrigorous] In the specified anchor normalization, the two independent 2,048-pair batches gave the following local contributions. Units are the raw Stage 1 pairing, after the projector and inverse-divisor factor. The 64 group elements per pair share the source and anchor, so count each pair as one observation.
+
+| Batch | B,B at infinity | Empirical standard error | Unsigned area / β⁴ | Empirical standard error |
+|-------+-----------------+--------------------------+--------------------+--------------------------|
+| 133903 | −130.94 | 79.38 | 4242.67 | 131.19 |
+| 133904 | −120.98 | 196.34 | 4253.92 | 141.35 |
+| Pooled, rounded | −126 | 106 | 4248 | 96 |
+
+The exact unsigned value 4320 falls within one pooled empirical standard error. The signed quarters range from −456 to +194. In the second batch the largest individual observation has absolute value about 336,000. The estimated sign is unresolved. Close points to the signed image matter because the ten-real-dimensional Green function grows as distance to the power −8. Importance weights can amplify these points. No finite-sample confidence guarantee, variance bound or global bound on numerical quadrature error has been proved. The measurement is of one archimedean entry; its value changes under a change of adelic normalization. [[file:height-integrals/diagonal.stdout][First independent sample]]  [[file:height-integrals/diagonal-holdout.stdout][Second sample]]
+
+[Conditional cost; no-go] At the measured scale, an empirical standard deviation of about 6,800 per independent pair gives roughly 5 × 10²⁷ pairs for *absolute* standard error 10⁻¹⁰ on B,B alone, if ordinary square-root convergence persists. At 28.5 seconds per 2,048 pairs this is about 2 × 10¹⁸ single-core years. Three entries at this same cost would take about 6 × 10¹⁸ core-years, before finite-place work. This is an order-of-magnitude scenario; there are no variance measurements for A,A or A,B. Even a ten-significant-digit target at absolute scale 100, using a 10⁻⁸ absolute error instead, lowers the count only by 10⁴. Near-singular tails make either projection optimistic if the observed dispersion understates the population value. The unsigned test checks mass; it cannot establish a signed accuracy target.
+
+*No-go for a ten-digit regulator with this estimator.* A practical next test is to separate long and short heat times. For a fixed dual frequency, expand each fourth minor of the concatenated source Jacobians along the first two columns. It is a sum of products of one second minor from each surface. Squaring gives products of single-surface Fourier moments of the form ∫exp(−2πik·F) m_I conjugate(m_J). This factors the long-time term into reusable moments, with the second frequency transported by the signed permutation. The short-time term still needs targeted integration near the anchor, and finite-prime intersections need an independent calculation. A measured variance reduction for the short-time residual at fixed computational cost would be the decisive next experiment.
+
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a241e3-9ae8-7376-843f-d49fbcdca1c8
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+| Question | Status | What decides it |
+|----------+--------+-----------------|
+| Can the mixed and diagonal means be defined and integrated with only the source maps? | Proved reduction | The algebraic anchor norm and Green formulas absorb the scalar and keep every degree and sign. |
+| Does a source parametrization recover the ambient divisor mass? | Numerically checked against an exact identity | Both unsigned estimates agree with the exact mass within their empirical standard errors. The coefficient rule gives the exact target. |
+| Is the B,B archimedean sign known in this normalization? | Open | Estimates have heavy tails; neither sign nor a nonzero value follows. |
+| Which good primes contribute in this normalization? | Exact criterion; list open | Compute horizontal anchor intersections, including signed cancellation. |
+| Do the finite and archimedean terms give a nonzero determinant? | Open | All three complete adelic sums are required. Analytic leading coefficients have not supplied input to the estimate. |

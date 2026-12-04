@@ -1,0 +1,148 @@
+#+title: Stage 3c: finite places and normalization audit
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a241e3-9af5-768c-aa84-9251988d4432
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Proved] There is no intrinsic finite support attached to the separate local
+means until the single rational function and its scalar are fixed. The
+current records do not determine that function's scalar, the vertical orders
+of its divisor, or the reduction of all marked maps. Thus neither {2,11} nor
+{2,3,5,7,11} is a proved support list. In particular bad reduction of a
+parametrizing surface or a denominator in an affine formula does not by itself
+produce a nonzero contribution to the ambient mean. Conversely an arbitrary
+rational scalar can introduce any additional prime.
+
+[Proved] For any fixed f in Q(E^5)^* with the prescribed signed divisor,
+all but finitely many finite-place means vanish. At every p != 2,11 the
+minimal elliptic model has good reduction; its fifth power has irreducible
+smooth special fibre and the canonical probability measure is the Dirac mass
+at its generic point. If ord_p denotes the valuation of f there, then
+
+  M_p(f) = -ord_p(f) log p.                                      (1)
+
+The sign uses |p|_p = p^(-1). This is a checkable exact formula, not an
+assertion that ord_p(f) is known. Given any rational expression f = a/b in
+integral coordinate rings localized to an affine open meeting that generic
+point, compute ord_p(f) as the difference of the minimum coefficient
+valuations after reduction modulo the integral Weierstrass relations. A
+finite set of denominators and contents from such a representation bounds
+support, once one checks that both reductions are nonzero in the special
+fibre coordinate ring. This algorithm requires the *same* representative
+at every place; it has not been executed for the implicit determinant.
+
+[Proved] Scaling f by c in Q^* changes M_p by -v_p(c) log p and the real
+mean by log |c|. The product formula cancels the change globally. Hence one
+may choose a rational scalar that kills all good-prime orders in (1), after
+those finitely many orders have been determined; a scalar supported on the good primes changes the real term and preserves the 2- and 11-terms. It does not prove that the canonical
+local intersection of each individual geometric component vanishes.
+
+* Divisor-side bookkeeping
+:PROPERTIES:
+:ID: org:01a241e3-9af5-768c-aa84-9250ea1d23e4
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+[Conditional on the standard local-height induction hypotheses] Write the
+Stage 3a principal divisor as div(f) = sum_a n_a D_a, each D_a an effective
+geometric image with pushforward multiplicity, over a common number field K.
+Choose rational sections s_a with div(s_a) = D_a and canonical metrics on
+the corresponding line bundles, including a rigidification. The isomorphism
+of their tensor product to O induced by f has a norm rho_v, constant on
+E^5 at each place when the canonical metrics and rigidifications are
+compatible. With these conventions,
+
+  M_v(f) = sum_a n_a integral_X log ||s_a||_v d mu_v - log rho_v.  (2)
+
+The constant is defined by ||tensor s_a^n_a|| = rho_v |f|_v, so its
+sign is fixed. Altering an individual section or rigidification alters rho_v
+and the corresponding integral together. One must retain this correction;
+a bare sum of canonical Green functions cannot recover the scalar of f.
+The induction formula replaces each integral by the local intersection of
+D_a with five copies of the metrized product polarization, with the ambient
+section terms and the normalization 5! tracked. Pullback to the source is
+via projection formula: for g_a:S_i x S_j -> D_a of generic degree e_a,
+intersection on D_a equals 1/e_a times the intersection on the fourfold.
+For a pushforward g_*[S_i x S_j] the factor e_a in the cycle cancels this
+division. This is a local arithmetic intersection on the *whole* source,
+including vertical and boundary terms, not simply integration of an ambient
+Green function against its four-dimensional canonical measure. Sections
+must be in proper position, or intersections defined by an allowed moving or
+pseudo-divisor construction. The signs, trace and half factors are those of
+Stage 3a, not newly chosen here.
+
+[Imported] Gubler–Hertel, Theorem 1.4.3 and introduction, give local height
+induction for suitable metrized pseudo-divisors. Gubler, Corollary 7.3,
+describes the ambient canonical measure. These are local statements; the
+existence of convenient integral extensions and the actual correction
+constants in (2) remain to be checked for each marked map.
+
+* Place-by-place audit
+:PROPERTIES:
+:ID: org:01a241e3-9af5-768c-aa84-924fbbf007ec
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+- 11: [Imported] E is split Tate with v_11(q)=3. The ambient measure is
+  normalized Haar measure on (R/3Z)^5, lifted to its skeleton. For fixed f,
+  M_11 is the average of log |f| at the skeleton points. A computable answer
+  needs a single normalized rational function or compatible theta sections,
+  their Tate expansions, coefficients and cancellation controls. A model
+  intersection requires the vertical correction from a suitable semistable
+  model; reduction to a graph or surface tropical image alone is insufficient.
+- 2: [Imported] E has potentially good reduction. Over a finite extension L
+  with ramification e and good reduction, the ambient measure is a single
+  point and M_2 = -(ord_special(f)/e) log 2, with the valuation normalized
+  by ord_L(uniformizer)=1. The extension and vertical order are not computed.
+  This formula remains valid when the special fibre of a chosen naive model
+  is reducible: use the good abelian model instead.
+- p != 2,11: [Proved] use (1). Bad source reduction is an exceptional
+  candidate only for the *source-side calculation*: if the horizontal maps,
+  sections and source models extend well and all vertical intersections
+  vanish, no extra source correction appears. A bad source model may need a
+  correction that cancels with other terms even when (1) is zero.
+- [Proved] The mixed based sum differs from the raw sum by the rational
+  tuple ((8,11),(8,11),(21/4,11/8),(21/4,11/8),O). These are rational
+  points, hence extend to sections of the abelian scheme at every good
+  prime, including 3, 5 and 7. The x and y denominators at 2 reflect the
+  chosen affine chart, not a proof of an additional bad prime. Translation
+  preserves the ambient Haar probability measure, but translating only one
+  component changes its relative position and cannot be discarded from a
+  signed divisor. On a common translating coordinate change the integral is
+  invariant provided all sections and scalar are transported together.
+- [Proved] Individual transported base coordinates displayed in Stage 3b
+  have denominators supported at 2,3,5,7, but this is only a chart-level
+  candidate list, not a complete set of bad source or map primes. Properness
+  of the good target extends each individual K-rational point over the local
+  valuation ring, even if its affine x or y has a pole. The field
+  Q(sqrt(-11)) itself ramifies at 11; the w marking 27/s also has an
+  11-adic denominator. Neither observation determines the integral model
+  of the source or gives its full bad-prime set.
+
+[Checkable sufficient condition] At a good p, if a specified global f is
+represented as a/b on an affine open of the smooth integral target model,
+with a and b integral and each having nonzero image in the generic special
+fibre, then ord_p(f)=0. For a divisor-side proof one may instead give an
+integral trivialization of tensor O(D_a)^n_a whose norm equals the chosen
+canonical trivialization by a p-adic unit. Both checks require actual input;
+no prime-by-prime certificate has yet been supplied.
+
+* Sources and limits
+:PROPERTIES:
+:ID: org:01a241e3-9af5-768c-aa84-924ee262e97a
+:ADDED: [2026-12-04 Fri 09:29]
+:END:
+
+Read Stage 3a =report--ceresa-height-route.org=, Stage 3b
+=report--mixed-fano-sum-divisor.org= and =mixed-sum/base.md=, and Paper B
+=sections/02-fano-cycles.tex= for the curve and transports. Primary sources:
+Gubler–Hertel, [[https://arxiv.org/pdf/1512.06574v2][Local heights of toric varieties over non-archimedean fields]],
+Theorem 1.4.3 and introduction; Gubler,
+[[https://gubler.app.uni-regensburg.de/Publikationen/archivmeasure_v3.pdf][Non-archimedean canonical measures on abelian varieties]],
+Corollary 7.3 and introduction. The model and reduction assertions about E,
+Tate q and the marked maps are imported from the two Stage reports and Paper B,
+not independently recomputed here. No numerical local contribution or full
+support set has been established.

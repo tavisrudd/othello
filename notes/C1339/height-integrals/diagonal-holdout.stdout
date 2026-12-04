@@ -1,0 +1,7 @@
+seed=133904 surface pairs=2048 signed permutations/pair=64
+diagonal, area controls and standard errors (per independent surface pair)
+BB_arch mean=-120.9779 se=196.3381 median=-0.7493837 max_abs=336254.1
+quarters -106.5054 -456.1687 194.4013 -115.6388
+area mean=4253.92 se=141.3462 median=2175.17 max_abs=100113.3
+quarters 3943.962 4402.974 4426.979 4241.767
+exact unsigned area/Beta^4 = 4320

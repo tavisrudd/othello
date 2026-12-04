@@ -287,10 +287,15 @@ inside `nix develop ~/src/ergodis/nix`. It fails under rustup's rustc 1.95.0
 name that shell in mixed-sum/README.md and in every native-Ergodis replay
 note of this card.
 
-* TODO Stage 3c: evaluate the height integrals without expanding the equation
+* DONE Stage 3c: evaluate the height integrals without expanding the equation
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 09:35]
 :ID: org:01a241d7-a453-73b2-88f3-987108eddcf4
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 09:30] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 The determinant equation of D cannot be expanded (more than 10^25 rows). Use
@@ -310,3 +315,7 @@ estimate stated as nonrigorous if it is;
 Budget about three hours. Report heavy before any run over about 15
 minutes or 4 GiB. Ergodis first for exact pieces. Gate: report plus
 bundle, with a go/no-go for the full regulator.
+
+[2026-12-04] [[file:report--divisor-side-height-integrals.org][Divisor-side height integral and feasibility decision]] and [[file:height-integrals/README.md][replay]]. [Proved reduction] An explicit rational zero-cycle fixes the same scalar convention at all places. Each mean can then be evaluated on the marked surface products; at good primes the remaining term is a signed intersection of horizontal closures. [Numerically checked] Two independent batches give the full B,B archimedean contribution as −126 with empirical standard error 106. The unsigned mass check gives 4248 ± 96 against 4320 exactly. The estimate resolves no sign, and no finite local term or regulator has been computed. [Conditional decision] No-go for ten digits by direct sampling. The report identifies a factorization of the long-time kernel and the short-distance variance that still needs control.
+
+Stage 3b replay feedback: [[file-rev:e31ffa62c:~/src/othello/notes/C1339/mixed-sum/README.md][pinned-shell instructions]] now appear in every native Ergodis replay note. The mixed-sum replay passed inside the named Nix shell.
