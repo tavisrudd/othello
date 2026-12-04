@@ -1,0 +1,137 @@
+#+title: The projected normal function on the reciprocal Fano family
+#+date: 2026-12-04
+
+* Exact outcome
+
+On the varying locus of the marked pencil, the projected first-order
+Griffiths invariant of each Fano cycle is zero. Its domain is zero.
+The full filtered infinitesimal invariant of each cycle is nonzero as a
+section by C1333, but the Collino–Naranjo–Pirola formula does not evaluate
+that section. The weight-seven transformation is local and has extra
+sign monodromy at ordinary interior points of the modular curve.
+These facts rule out the proposed calculation using two scalar forms
+with nebentypus on Γ₀(3), and the proposed pointwise curvature
+formula would still need replacement if the full invariants were known.
+
+* First-order and full invariants
+
+Work on a disk where the elliptic period coordinate τ has nonzero
+derivative. For flat sections a,b of H¹ put e=a+τb,
+E_i=e^(5−i)b^i, and V=Sym⁵ H¹(3). The filtration has F⁰ spanned by
+E₀,E₁,E₂ and F⁻¹ by E₀,…,E₃. In the Collino–Naranjo–Pirola
+formula, the test space is the kernel of the cup-product map from
+T_bB⊗H^{3,2} to H^{2,3} (§5.5, equation (13)). On V this is the
+kernel of the rank-one map whose period-coordinate matrix is [3],
+since ∇E₂=3E₃ dτ. The computation of the projected first-order
+invariant is therefore exact for both A and B. The polarized dual
+description is the zero cokernel of the same Higgs map.
+
+Their Theorem 5.8 evaluates tensors constructed in Lemma 5.7 using
+a rank-two ambient cubic deformation. Its three-dimensional kernel
+on H^{1,0} supplies three forms for the adjoint. Along this pencil
+the first cohomology of the intermediate Jacobian is isogenous to
+five copies of the varying elliptic first cohomology. The pencil
+tangent is an isomorphism from H^{1,0} to H^{0,1} under its Higgs
+map, of rank five. The ambient adjoint calculation consequently
+cannot be specialized by inserting that tangent. The cycle
+projection is flat along the pencil, and the restricted functional
+on projected kernel classes has the zero domain just calculated.
+
+The [[file:../../C1333/report--differential-and-fibre.org][C1333 differential report]]
+gives the full local obstruction by dividing Ω¹⊗F⁻¹ by ∇F⁰
+as sheaves of complex vector spaces. If ∇v=Σ h_i E_i dτ,
+the canonical representative is I e⁵ dτ, with
+
+  I = h₀ − h₁′/5 + h₂″/20 − h₃‴/60.
+
+C1333 proves the two canonical representatives are independent over
+the constants, using exact topological independence from the certified
+family. That proof gives neither function explicitly. First-order
+graded information cannot supply h₀ or the higher derivatives of the
+other coefficients. Evaluating I needs a relative de Rham lift or
+an inhomogeneous Picard–Fuchs right-hand side for the actual cycles.
+
+* Weight and sign monodromy
+
+Changing the marked period by τ↦(aτ+b)/(cτ+d) contributes a factor
+(cτ+d)⁻¹ to the equivariant normalized Hodge frame and a factor
+(cτ+d)⁻² to dτ. Thus the coefficient of e⁵dτ transforms with
+weight seven and the extra characters of the actual local systems.
+
+The [[file:../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B models]]
+write the target E_z as the quadratic twist by z−5 of the curve
+obtained by removing the factors (z−5)² and (z−5)³ from its two
+Weierstrass coefficients. Its untwisted discriminant is a nonzero
+constant times z³(z+27)². Around z=5 the untwisted local system is
+smooth and the twist acts by −1 on H¹ and on Sym⁵ H¹. This point is
+ordinary on the modular curve, since its j-value is
+32·248³/125, neither 0 nor 1728, and it is finite. A descends to
+the z-line and its nonzero canonical coefficient, in an untwisted
+period frame, changes sign around that point. A Dirichlet
+nebentypus on Γ₀(3) is trivial on this small loop.
+
+The reciprocal cycle B is formed on R_{729/z}. Its twist relative
+to E_z is δ=9(5z−729)/(z²(z−5)), so its twist relative to the
+same untwisted target has square class 5z−729. Transport to E_z
+takes place over u²=(5z−729)/(z−5). This agrees with the involution
+u↦−u acting by −1 on B and by +1 on A. The corresponding sign for
+B is at z=729/5, again an ordinary interior point by the j-formula.
+Thus A and B have separate interior signs in untwisted frames while
+their transported sections live together on the u-cover.
+
+* The derivative used in curvature
+
+Let v denote a canonical local holomorphic lift. Let P⁻ be
+projection onto the conjugate of F⁰ along F⁰, and let σ be the
+unique real lift in V_R of the image of v in V_C/F⁰. In the real
+flat trivialization,
+
+  σ = conjugate(v) + P⁻(v−conjugate(v)),
+  ∇′σ = (∂P⁻)(v−conjugate(v)).
+
+The second identity uses ∂conjugate(v)=0 and P⁻∇v=0.
+The form ∇′σ has values in F⁻¹∩conjugate(F⁰)=V^{-1,0}.
+For an explicit formula in the period frame, set
+U_k=e^(5−k)conjugate(e)^k and write
+v−conjugate(v)=Σ d_k U_k. The projection selects k≥3.
+Because ∂U_k=(5−k)(U_k−U_{k+1})dτ/(τ−conjugate(τ)),
+only the k=2 term crosses the projection. This gives
+
+  ∇′σ = 3d₂ U₃ dτ/(τ−conjugate(τ)).
+
+The real derivative dσ in a flat trivialization is the derivative
+of the section of the underlying real torus bundle. In Hain's §6
+the pairing biextension has curvature given by the flat pairing
+of these real derivatives, with curvature 2ω_S for the diagonal
+pullback along the morphism induced by S. Evaluating the density
+therefore needs v−conjugate(v), obtained from integrating I e⁵ dτ
+with the correct constants and real lattice monodromy. Fiberwise
+ordinary real Deligne vanishing means that a real lift exists
+uniquely after fixing the complex representative. Its local real
+derivative can be nonzero.
+
+A local example distinguishes these inputs. Take v to be a
+non-real flat constant with v−conjugate(v) having a nonzero U₂
+coefficient at a point. Its full filtered invariant there and on
+the disk is identically zero, while ∇′σ at that point is nonzero.
+For the two global Fano normal functions C1333 rules out a nonzero
+flat addition with trivial topological class, but the local
+example precludes a pointwise curvature identity using I alone.
+
+* Inputs and remaining gate
+
+This is a direct exact calculation using the existing C1333
+filtration and the rational Weierstrass models. It requires no new
+solver or numerical input. For the primary sources, read
+[[https://doi.org/10.1016/j.matpur.2012.01.006][Collino–Naranjo–Pirola]]
+§5.3–5.5 through Theorem 5.8, including equation (13), using
+the literature-cache PDF with SHA-256
+=f54c8aa55ee4ef83200b05333295fd1692465cf672755278c82922aa57698452=.
+Read [[https://arxiv.org/pdf/1102.4031][Hain]] §6 through Theorem 6.2
+for the pairing biextension and the diagonal curvature convention.
+
+A revised family route would require a relative period calculation
+for the projected cycles, an arithmetic identification of the resulting
+biextension metric with the chosen local height, and an independent
+metric anchor. Neither the invariant's first-order vanishing nor its
+weight supplies a value for the height constant.
