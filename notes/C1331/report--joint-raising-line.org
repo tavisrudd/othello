@@ -147,6 +147,7 @@ has not recertified those analytic inputs or the motivic graph
 comparison that supplies z. It is a working implication and does
 not change the status of the released paper.
 
+The [[file:review--order-two-chain.org][separate cold review]] records the status of the whole implication.
 The two input manifests selmer_29.sha256 and cm_transfer.sha256
 verified from C1308. As an independent arithmetic cross-check,
 the minimal curve has 87 points over the field of 71 elements.
@@ -157,7 +158,13 @@ on the three companion twists are (0.945,0.947), (5.389,5.392)
 and (0.383,0.386), respectively for 3, -11 and -33. These checks
 cover the files, the terminal arithmetic and the strict separation
 from zero; the underlying graph enumeration and analytic tail
-computations were not independently run again here.
+computations were not independently run again here. A separate native
+PARI evaluation at 75-bit precision on the three quadratic twists gave
+0.946281612253986765, 5.390638793906963132, and 0.384232933181015422.
+PARI also reproduced all three recorded symmetric-fifth conductors and
+positive signs. This directly checks the transcription of the analytic
+inputs; PARI also supplies Euler coefficients to the interval code,
+so it is not an independent local-factor or rigorous tail certificate.
 
 A fresh adversarial read of the period construction, equivariant
 prime choice, all five tests and local pairing found no remaining
