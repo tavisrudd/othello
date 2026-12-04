@@ -1,0 +1,52 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1330
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Author selected the complementary-minor formalization after C1329.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:ID: org:01a23e71-8e19-74db-a77b-ab3b93f7a940
+:ADDED: [2026-12-03 Thu 17:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-03 Thu 17:26]
+  Note: Prove the normalized signed complementary determinant identity and check its formal companion.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:END:
+#+title: C1330 — Identify signed association coordinates with principal minors in Lean
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23e71-8e19-74db-a77b-ab3a10ead17f
+:ADDED: [2026-12-03 Thu 17:25]
+:END:
+
+Identify signed association coordinates with principal minors in Lean
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23e71-8e19-74db-a77b-ab3972aad81a
+:ADDED: [2026-12-03 Thu 17:25]
+:END:
+
+The determinant proof lives in the AMELU matrix modules and the MDS–CSS
+gate. Update the paper's verification boundary, its existing trust registry
+and public companions. Check the scalar normalization, shuffle sign,
+arbitrary balanced subsets, and exact gate and axiom dependencies.
+
+* TODO Identify signed association coordinates with principal minors in Lean
+:PROPERTIES:
+:ID: org:01a23e71-8e19-74db-a77b-ab38663a03b3
+:ADDED: [2026-12-03 Thu 17:25]
+:END:
+
+Starting from the systematic generator [I | A], identify the product of the
+two genuine complementary determinants, with shuffle sign and base
+normalization, with the indicated principal minor of the off-diagonal block
+matrix. Use the checked determinant API and describe any remaining part of
+the reconstruction argument precisely.
