@@ -1,0 +1,389 @@
+#+title: Integral boundary at 29: exact quotient criterion and uniform precision budget
+#+date: 2026-12-03
+
+* Decision
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8ea0d539333
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+The integral argument can be reduced to a precise local scalar-action
+criterion and a fixed-lattice comparison. Under those hypotheses there
+is no precision obstruction: the loss is independent of both the moving
+auxiliary prime and the reduction exponent. This report proves those
+algebraic implications and gives an explicit sufficient precision budget.
+It does not establish the actual cohomological scalar-action hypothesis
+on every congruent constituent; that remains the separate comparison
+problem. Consequently exact central vanishing on 176c2 remains conditional.
+
+The new conclusions relative to C1308 are:
+
+- The singular-boundary/Hecke-quotient interchange is proved below for
+  arbitrary Hecke ideals, including reduction modulo every power of 29.
+  It needs scalar Frobenius on the full generalized residual-one block,
+  not a list of eigenvalues or a semisimplification.
+- A fixed lattice map with kernel and cokernel killed by lambda^a gives
+  a canonical lambda^(2a)-quasi-inverse. This controls every subsequent
+  cohomology and coefficient quotient without invoking exactness of
+  cohomology. An injective lattice map improves 2a to a.
+- Peng's actual Proposition 3.7.8(3) already states nonvanishing after
+  the Hecke quotient. One must either verify its hypotheses and use it,
+  or replace the geometric hypotheses as well as the local quotient
+  step. Proving the quotient lemma alone does not prove reciprocity.
+- Removing one moving prime from a Hecke algebra on a fixed finite
+  module is harmless outside a fixed finite support. Changing the
+  lattice or coefficient field separately for each prime is not.
+
+External sources read completely: zero. Peng and Liu--Tian--Xiao--Zhang--Zhu
+were read partially at the passages recorded below. No novelty verdict
+or computational claim is made.
+
+* What the primary proof actually uses
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e9927125fc
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+Fix the coefficient ring O at a place lambda above 29, a uniformizer
+varpi, and A_m=O/(varpi^m). All exponents in this report are varpi-adic;
+a valuation measured in powers of 29 must first be multiplied by the
+ramification index of O/Z_29.
+
+Peng, Theorem 3.9.2, fixes the definite period and odd indefinite level
+before m or the moving inert prime p. It defines:
+
+- m_per: the valuation of the nonzero definite period, measured by
+  evaluations on its integral eigenfunctions;
+- m_lat: an exponent killing kernel and cokernel of one fixed odd
+  middle-cohomology quotient map to copies of R_1^c;
+- m_Sigma and r_(R_0): the fixed bad-place and reducibility losses;
+- m_dif: the valuation of the different of the fixed coefficient field.
+
+The proof then chooses p depending on m. Equation (3.6) gives a free
+rank-one invariant tensor summand, entirely in the trivial odd factor.
+Condition (PI6), on printed page 29, identifies the fixed odd quotient
+with the quotient obtained after omitting the Hecke operators at p.
+The later reference to “(PI8)” when constructing Upsilon_1 is a numbering
+slip: the displayed needed condition is (PI6). The claim used is explicit
+and not an additional unknown eighth condition.
+
+The geometric chain is as follows.
+
+| Primary passage | Content needed, before any informal replacement |
+|-----------------+------------------------------------------------|
+| Lemma 3.7.6(1--5) | Free localized strata, the three weight-spectral-sequence terms, exclusion of trivial subquotients except the correct term, weak semisimplicity, and compact-support comparison. |
+| Proposition 3.7.7 | An integral singular-cohomology/cokernel isomorphism identifying the actual boundary of the Abel--Jacobi class with the specialization cycle. |
+| Proposition 3.7.8(1) | The potential map induces an isomorphism after the two Hecke ideals. |
+| Proposition 3.7.8(2) | The correcting Hecke operator is invertible; the specialized cycle becomes the definite period element. |
+| Proposition 3.7.8(3), then (3.7), (3.10) | The boundary in the coefficient quotient has exponent at least m-m_per. |
+| Proposition 3.6.3(6) | The even quotient at the moving level is exactly copies of R_0^(m), with no unspecified moving lattice index. |
+| Lemma 3.4.7 and (PI6) | The moving odd group is transported to the fixed level, where m_lat was defined. |
+| End of Theorem 3.9.2 | Projection to the trivial odd summand, local finite conditions away from p, and the global pairing contradiction. |
+
+Peng imports the proof of Liu et al., Corollary 7.2.9, for the exponent
+equality. That corollary explicitly places the Hecke quotient inside
+singular cohomology, compares nearby cycles by Lemma 5.11.2 and diagram
+(5.23), and uses Theorem 7.2.8. It is not merely a statement about the
+unquotiented group. Their Proposition 7.2.7 invokes the “very nice
+coefficient ring” conditions (N1--N3) of Liu's arithmetic level-raising
+paper. Thus substituting a localized cohomology theorem requires checking
+all three conditions through Peng's Lemma 3.7.6; a Frobenius argument on
+one generic-fibre lattice cannot replace that geometric chain.
+
+* Exact integral quotient lemma
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e8a05d714c
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+Let M be a finite free O-lattice with continuous action of G_(F_w),
+where the residue characteristic of w differs from 29 and the residue
+field has size q. Let a commutative O-Hecke algebra H act compatibly.
+Choose arithmetic Frobenius Phi. Assume:
+
+  On the full generalized summand of M(-1)[1/varpi] whose residual
+  Frobenius eigenvalue is 1, Phi acts as the identity.
+
+This means the operator itself is the identity, including every
+multiplicity, not just that its only eigenvalue is 1. Then, for every
+ideal J of H, the natural map is an isomorphism:
+
+  H^1_sing(F_w,M)/J -> H^1_sing(F_w,M/JM).
+
+In particular J may include varpi^m, and the assertion is uniform in m.
+There is no denominator and no precision loss in this assertion.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e7317005ed
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+Factor the characteristic polynomial of Phi on M(-1) into its
+residual-one factor and its relatively prime complement by Hensel
+factorization. Bezout gives a projector e polynomial in Phi, defined
+over O and commuting with H. The hypothesis and torsion-freeness give
+Phi=1 on eM(-1). On (1-e)M(-1), Phi-1 has a polynomial inverse over O.
+The inverse also follows directly by evaluating the complementary
+characteristic polynomial at 1, which is a unit.
+
+Let I' be the kernel of the pro-29 tame quotient of inertia. Its image
+on M is finite of order prime to 29: a pro-prime-to-29 subgroup of
+GL(M) injects into a finite quotient after intersecting a sufficiently
+small pro-29 congruence subgroup. Averaging over this finite image is
+exact and commutes with J. It remains exact on M/JM, including when
+that module has torsion. If t generates the remaining tame Z_29(1),
+then
+
+  H^1(I_w,M)=(M^(I')/(t-1)M^(I'))(-1)
+
+with the indicated Frobenius action on the coinvariants. Concretely,
+the action of Frobenius on a cocycle evaluated at t introduces q^-1;
+on coinvariants the corresponding norm sum is multiplication by q^-1.
+This justifies the twist even when inertia acts nontrivially.
+
+Both I'-invariants and the tame relations are stable under Phi. Hence
+all the polynomial projectors and inverses descend to the coinvariants.
+The e-part has trivial Frobenius; Phi-1 is invertible on the complement.
+Taking Frobenius invariants therefore means applying e and commutes
+with J. Inflation--restriction, using cohomological dimension one for
+the residue-field Galois group, identifies this invariant module with
+the singular quotient. This proves the natural isomorphism, including
+compatibility with the specific boundary element.
+
+This is the concrete projector form of weak semisimplicity. Liu et al.,
+Definition 2.1.2 and Lemma 2.1.4, provide the related general language:
+invariants equal coinvariants and this property passes to subquotients.
+
+** Why the exact hypothesis matters
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e6d3a26134
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+Take an unramified rank-one lattice with Phi on M(-1) acting by
+1+varpi^d, d>0. Its integral singular group is zero. Modulo varpi^m,
+its singular group is the kernel of varpi^d on A_m and has length
+min(d,m). Thus the quotient map is not an isomorphism. Allowing d to
+grow with the moving prime removes any uniform error bound. Likewise
+a nonzero Jordan block with eigenvalue 1 does not satisfy the scalar
+hypothesis. These are symbolic examples, not numerical experiments.
+
+At the moving inert prime, C1308 proposes q=p^2. Liu et al.,
+Proposition C.2.5, really does force the even Satake pair {p,p^-1}
+for the specified representations on the nonsplit inner form with
+its indicated compact invariants. This is an exact complex parameter
+statement. The odd unramified unitary parameter has an exact central
+entry +1. If the residual-one pairing is unique, the correctly
+normalized tensor pair is (p^2,1), and twisting by -1 makes its
+Frobenius eigenvalue exactly 1. This checks the proposed scalar's value.
+It does not independently prove absence of Jordan blocks or identify
+which actual cohomological constituents occur. Those are the remaining
+characteristic-zero comparison inputs. Nor does Proposition C.2.5
+apply to arbitrary parahoric invariants without checking its precise
+inner form and compact subgroup.
+
+* Fixed-lattice precision lemma
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e554caea82
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+Let f:A->B be an O-linear Galois-equivariant map, with B finite free,
+and suppose ker f and coker f are killed by varpi^a. There is a
+canonical equivariant O-linear map g:B->A such that
+
+  gf=varpi^(2a) id_A,       fg=varpi^(2a) id_B.
+
+For b in B choose x in A with f(x)=varpi^a b and set g(b)=varpi^a x.
+The definition is independent of x because varpi^a kills ker f.
+It is linear and equivariant for the same reason. The two identities
+follow immediately. The construction in fact only needs that the
+cokernel is killed as stated; freeness of B is the situation used here.
+
+Every additive functor preserves the two identities. In particular they
+survive tensoring with A_m, tensoring with the even factor, localization,
+continuous cohomology, taking its singular quotient, and projection to
+Galois-stable direct summands. The induced map on singular cohomology
+has kernel killed by varpi^(2a). For an element of exponent at least
+m-b its image has exponent at least m-b-2a.
+
+If f is injective and its cokernel is killed by varpi^a, one instead
+uses g(b)=the unique x with f(x)=varpi^a b; then both composites equal
+varpi^a and the loss is at most a. Thus Peng's sharper m_lat estimate
+is valid under this stronger lattice property, or under a separate
+proof of the corresponding bound on singular cohomology. Kernel and
+cokernel bounds alone should not be passed through cohomology by an
+unstated exactness assertion. The conservative 2a estimate suffices
+for the contradiction and avoids deciding whether a sharper bound is
+available for the particular quotient.
+
+The critical point is uniformity, not a computed numerical value of a.
+The odd level, eigencharacter, coefficient ring and map f are fixed
+before the sequence of primes and exponents. Accordingly a is fixed.
+A choice of rational identifications separately at each moving level
+would not provide this conclusion. Peng avoids that problem through
+Lemma 3.4.7 and the fixed-level condition (PI6), while the even factor
+uses the integral isomorphism of Proposition 3.6.3(6).
+
+* A sufficient contradiction with a complete loss budget
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e4a4d56229
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+Here is a conditional substitute that isolates exactly the integral
+work still needed. Keep Peng's rank-six/rank-seven pair at 29, the fixed
+coefficient ring, and a nonzero definite period. Suppose arbitrarily
+large m admit a moving inert prime satisfying the following statements:
+
+1. The actual geometric reciprocity construction and the quotient
+   lemma above give a boundary x_(p,m) of exponent at least m-m_per
+   in the singular cohomology of the Hecke quotient. More generally
+   allow a fixed extra geometric loss b, replacing this by m-m_per-b.
+2. The even coefficient comparison is integral and exact. The odd
+   comparison is transported from one fixed map f with kernel and
+   cokernel killed by varpi^a.
+3. The projection to the trivial odd summand loses nothing locally:
+   the complementary tensor factor has zero singular cohomology and
+   the chosen factor has a free rank-one singular module over A_m.
+   This is the full-precision content of Peng (3.6), with duality;
+   residual simplicity without the full-precision statement is not enough.
+4. The nonzero Selmer class has unramified localization of exponent
+   at least m-c at the same prime. Its localizations at the fixed bad
+   places are zero. The derived class has the finite local conditions
+   of (3.9) away from that prime.
+5. The local pairing on the chosen two cyclic modules is perfect.
+   All other local pairings vanish after multiplication by
+   varpi^d, where d is fixed (Peng uses the different at 29).
+
+Then the moving local pairing has exponent at least
+
+  m-m_per-b-2a-c.
+
+Indeed the fixed comparison loses at most 2a. Among any number of
+copies of A_m, an element's exponent is the maximum of its coordinate
+exponents; taking one coordinate costs no factor depending on the
+number of copies. In a perfect pairing A_m x A_m -> A_m, elements
+of exponents at least m-u and m-v pair to an element of exponent at
+least m-u-v. This proves the bound. If
+
+  m > m_per+b+2a+c+d,
+
+global reciprocity gives a contradiction. For injective f, replace
+2a by a. In Peng's original notation one may take
+c=m_Sigma+r_(R_0), d=m_dif, b=0 once his geometric hypotheses are
+verified. In C1308's named-class construction c is the fixed affine
+cocycle-detection loss instead. Neither choice needs to be numerically
+computed to prove existence of a sufficiently large m.
+
+This statement allows a bounded geometric error b instead of an exact
+quotient theorem, but does not supply b for an arbitrary replacement
+of Peng's geometric comparison. An error growing with p or m does not
+meet the statement.
+
+* Moving-prime control and unresolved geometric inputs
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e331e00f71
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+The fixed odd module H is finite over O. The Hecke algebra acting on
+H together with its fixed eigencharacter has image in End_O(H) x O,
+a finite O-module. Its O-subalgebra image is therefore generated by
+finitely many Hecke operators: choose an O-basis of the image and
+express each basis element using finitely many generators. Excluding
+the finite set of primes supporting those expressions leaves the
+image algebra unchanged when the moving prime is omitted. Including
+the eigencharacter in the target is essential: preserving the action
+alone does not automatically preserve the eigenideal. This proves
+the fixed-support mechanism behind (PI6), uniformly modulo every
+varpi^m. Chebotarev may avoid that fixed finite set.
+
+The following gates remain, rather than being silently absorbed into
+“O(1)”:
+
+- Identify actual Galois representations at every contributing rank-six
+  and rank-seven congruent constituent, with the correct twists and
+  no unaccounted extensions. This supplies the scalar-action criterion.
+- Verify the free-strata and spectral-sequence conclusions of Lemma
+  3.7.6 for that localized replacement, including weak semisimplicity
+  of the indicated strata and the exclusion of unwanted trivial
+  subquotients. These feed the potential-map reciprocity theorem.
+- Verify applicability of Proposition 3.6.3(6) and Lemma 3.4.7 for
+  those localizations. They ensure the even side is exact and the
+  only lattice comparison is the fixed odd one.
+- Verify the local finite conditions for the projected class, including
+  the coefficient prime, as at the end of Theorem 3.9.2. This uses
+  the purity and regulator inputs, not the singular-boundary lemma.
+
+Conditional on these checks, the present integral analysis adds no
+unbounded denominator obstruction. It does not certify that the checks
+hold on 176c2. The next decisive output is a verification of those
+four gates on the actual localized objects, rather than another
+finite-prime search or a higher-precision central-value interval.
+
+* Sources and exact reading boundary
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e2ed3e981a
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+- Peng, /On the Beilinson--Bloch--Kato conjecture for polarized motives/,
+  arXiv:2509.18615v1, read depth: partial. Read Lemma 3.4.7 and proof;
+  Proposition 3.6.3 and proof; Lemma 3.7.6, Propositions 3.7.7--8 and
+  proofs; Theorem 3.9.2 and its complete proof, particularly printed
+  pages 28--31. Access: cached PDF text and the corresponding arXiv
+  HTML at https://arxiv.org/html/2509.18615v1. Cache key
+  =arXiv:2509.18615=, SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- Liu--Tian--Xiao--Zhang--Zhu, /On the Beilinson--Bloch--Kato conjecture
+  for Rankin--Selberg motives/, cached arXiv preprint, read depth:
+  partial. Read Definitions 2.1.1--2 and Lemmas 2.1.3--4 (statement
+  and initial proof); Proposition 7.2.7 and proof; Theorem 7.2.8
+  statement and selected proof passages; Corollary 7.2.9 and complete
+  proof; Proposition B.4.3 and proof; Proposition C.2.5 and proof.
+  Access: cached PDF text, https://arxiv.org/pdf/1912.11942.
+  Cache key =arXiv:1912.11942=, SHA-256
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+  This is the cached 179-page arXiv version; the published version
+  was not compared. The complete geometric proof of Theorem 7.2.8
+  and its earlier chapters were not independently audited here.
+- Liu's arithmetic level-raising input [Liu19], read depth: secondary
+  only through Liu et al., Proposition 7.2.7, specifically the listed
+  uses of Definition 2.15 and Theorems 2.16, 2.18. Not independently
+  fetched or verified in this audit.
+- Liu--Tian--Xiao [LTX24], read depth: secondary only through Peng's
+  Propositions 3.6.3 and 3.7.8, which use Lemma 4.2.4. Not independently
+  fetched or verified here.
+- Nekovar--Niziol [NN16] and Nekovar [Nek00], read depth: secondary
+  only through the final paragraph of Peng's Theorem 3.9.2, referring
+  to Theorem 5.9 and Theorem 3.1(ii), respectively. These regulator
+  inputs remain imported, not newly proved or fully audited here.
+- Internal reports =notes/C1308/report--localized-comparison.org= and
+  =notes/C1308/report--joint-frobenius-and-period.org=: read depth,
+  full text. They supply the proposed local scalar identification and
+  the named-class abundance route. Their calculations and the latter
+  route's monodromy proof were not independently replayed or audited
+  in this integral subtask. The C1331 feasibility report was read in
+  full. The C1308 December 1 response was consulted at partial depth
+  only for its current boundary/comparison qualification.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23e9e-b561-73d0-990f-f8e183132ff0
+:ADDED: [2026-12-03 Thu 18:15]
+:END:
+
+The ej+tt pass settles the apparent need for numerical denominator
+bounds in this route: a fixed finite exponent suffices, and taking
+arbitrarily large m outruns it. It also settles why a varying number
+of multiplicity copies creates no additional loss. A factor-of-two
+allowance on the fixed lattice exponent is harmless and gives a
+self-contained functorial argument.
+
+The genuine remaining uncertainty is geometric: whether the actual
+localized cohomology satisfies the scalar, free-strata, comparison,
+and finite-local-condition gates above. No unexplained numerical
+feature is promoted to evidence of vanishing. There is no new
+computational experiment in this report.
