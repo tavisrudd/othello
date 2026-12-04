@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1337
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Author selected the common-Frobenius successor to C1336.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:ID: org:01a23f11-3775-75f4-9e65-76b27c1bc396
+:ADDED: [2026-12-03 Thu 20:20]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-03 Thu 20:21]
+  Note: Transport the row code and every signed tensor coordinate by the same automorphism; derive the prime-field Galois and bounded Frobenius criteria.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:END:
+#+title: C1337 — Classify common Frobenius orbits of marked association tensors and systematic codes in Lean
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23f11-3775-75f4-9e65-76b132cafc44
+:ADDED: [2026-12-03 Thu 20:20]
+:END:
+
+Classify common Frobenius orbits of marked association tensors and systematic codes in Lean
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23f11-3775-75f4-9e65-76b028d00f83
+:ADDED: [2026-12-03 Thu 20:20]
+:END:
+
+Own the field-twist, signed-coordinate and Frobenius-orbit leaves under AMELU,
+the MDS gate and trust records, manuscript evidence and both local exports.
+
+* TODO Classify common Frobenius orbits of marked association tensors and systematic codes in Lean
+:PROPERTIES:
+:ID: org:01a23f11-3775-75f4-9e65-76afcceb9525
+:ADDED: [2026-12-03 Thu 20:20]
+:END:
+
+Prove covariance of the signed determinant vector, coordinatewise transport
+of the actual marked row code, and the classical equivalence for each common
+automorphism. Specialize to the prime-field Galois group with bounded powers
+of Frobenius. Record the exact remaining quantum boundary, obtain an independent
+review, and verify both local release artifacts.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
