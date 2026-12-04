@@ -11,7 +11,8 @@ the diagonal multiplier line and nullity test, the exact fixed-party carrier
 dichotomies with their generalized Reed--Solomon and order-16464 instances,
 the systematic block orbit, signed association coordinates, principal-minor
 identities, crossing ranks, the marked equivalence deductions from matrix
-similarity and reconstruction, the fixed-field marked-equivalence criterion,
+similarity and reconstruction, the marked-equivalence criterion over a fixed
+field and under a common Frobenius power,
 the coset and syndrome geometry, the admitted-pencil quotient and its
 projective, local-Clifford, and local-unitary classifications, the
 Frobenius-sector divisors of the twisted pencil, the marginal-moment
@@ -112,6 +113,24 @@ open RelativeConicArcs.AMELU
 #print axioms systematicAssociation_proportional_of_markedEquivalent
 #print axioms systematicAssociation_proportional_of_markedDualEquivalent
 #print axioms systematicAssociation_proportional_iff_markedEquivalent_or_dual
+
+-- Field twists and common Frobenius powers for the marked association criterion.
+#print axioms systematicAssociationCoordinate_map
+#print axioms mem_fieldTwistCode_iff
+#print axioms fieldTwistCode_systematicRowCode
+#print axioms isMDSCode2m_fieldTwistCode
+#print axioms isMDSCode2m_systematicRowCode_map
+#print axioms primeFieldFrobeniusPower_apply
+#print axioms primeFieldFrobeniusPower_bijective
+#print axioms systematicAssociation_twist_proportional_iff_normalized
+#print axioms systematicAssociation_proportional_of_markedTwistEquivalentOrDual
+#print axioms systematicAssociation_proportional_iff_markedTwistEquivalentOrDual
+#print axioms systematicAssociation_galoisOrbit_iff_markedTwistEquivalentOrDual
+#print axioms systematicAssociation_frobeniusPower_iff_markedTwistEquivalentOrDual
+#print axioms systematicAssociation_normalizedFrobenius_iff_markedTwistEquivalentOrDual
+#print axioms systematicAssociation_boundedFrobenius_iff_markedGaloisEquivalentOrDual
+#print axioms systematicAssociation_primeFieldOrbit_iff_proportional
+#print axioms fieldTwistCode_dualCode
 
 -- Exact fixed-party transversal carrier and its instances.
 #print axioms genericCSSLabel_lowerDualityShear

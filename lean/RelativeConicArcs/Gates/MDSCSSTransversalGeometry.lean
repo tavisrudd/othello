@@ -9,6 +9,8 @@ import RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates
 import RelativeConicArcs.AMELU.SystematicAssociationCutRank
 import RelativeConicArcs.AMELU.MarkedSystematicCodeEquivalence
 import RelativeConicArcs.AMELU.MarkedAssociationClassification
+import RelativeConicArcs.AMELU.MarkedAssociationFrobeniusOrbit
+import RelativeConicArcs.AMELU.FieldTwistDualCode
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
 import RelativeConicArcs.Gates.AMELUPencilClassification
@@ -91,6 +93,11 @@ The closure carries, unconditionally:
   of the second to the Euclidean dual of the first. The two implications
   hold in any half-length over the ground field, and the witness in the
   dual case forces invertibility of the first systematic block;
+* field automorphism covariance of signed systematic association
+  coordinates and systematic row codes. Coordinatewise field twists commute
+  with Euclidean duality and preserve the MDS parameters. Over a finite
+  field the powers of Frobenius indexed by the extension degree enumerate
+  the automorphisms over its prime field;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on
@@ -123,7 +130,10 @@ conclusions from those arguments:
   equivalence up to duality for systematic row codes over a fixed field.
   The first code is MDS with half-length at least two, and the implication
   from proportionality uses no-cut principal-minor reconstruction as an
-  explicit premise; and
+  explicit premise. The criterion transports by any one prescribed field
+  automorphism applied to the entire association vector and the entire
+  source code. Over a finite field, its normalized form tests one bounded
+  Frobenius exponent for all coordinates; and
 * the transport determinant, rank, and orbit-geometry bridges.
 
 ## Computational method and trust boundary

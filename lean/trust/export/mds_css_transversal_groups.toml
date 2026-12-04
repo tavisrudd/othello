@@ -67,7 +67,18 @@ first block. Neither implication from code equivalence uses MDS parameters,
 a half-length bound, or principal-minor reconstruction. Together with the
 conditional forward implication, they give a fixed-field equivalence for a
 first systematic MDS code of half-length at least two, with arbitrary
-second systematic block. Passing from classical code equivalence to quantum-state
+second systematic block. Applying one field automorphism to a systematic
+block transports both its signed association coordinates and its row code
+coordinatewise. The marked criterion then compares code equivalence up to
+Euclidean duality with proportionality of the signed coordinates after
+applying that same field automorphism. Coordinatewise field twists preserve
+the MDS parameters and commute with Euclidean duality. In a finite field of characteristic `p` and degree
+`e` over its prime field, the automorphisms are exactly the powers
+`x ↦ x^(p^j)` for `0 ≤ j < e`. The finite-field criterion tests equality
+of normalized coordinates after one of these powers, with a single
+exponent for the entire vector. Over the prime field the only power in
+this range is the identity. Passing from classical code
+equivalence to quantum-state
 equivalence uses the manuscript's separate argument. The closure also proves the coset and syndrome geometry of
 translated equal-phase states, the algebraic pencil quotient and its four-branch
 reduction, the Frobenius-sector divisors of the twisted pencil with their
@@ -115,7 +126,7 @@ with their generalized Reed--Solomon and order-16464 instances, the encoder
 conversions and equal-phase rigidity imported from the companion paper, the
 systematic block orbits, the signed association coordinates, principal-minor
 identities, crossing-rank formulas, and both directions of the
-fixed-field marked-equivalence criterion, the coset and syndrome
+fixed-field marked-equivalence criterion and its Frobenius transport, the coset and syndrome
 geometry, the admitted-pencil quotient and its
 classifications, the Frobenius-sector divisors, the marginal-moment separator,
 the fixed-party logical phase, the four-copy separator, the transport divisor,

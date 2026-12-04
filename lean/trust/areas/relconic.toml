@@ -890,6 +890,22 @@ terminals = [
   "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedEquivalent",
   "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedDualEquivalent",
   "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_markedEquivalent_or_dual",
+  "RelativeConicArcs.AMELU.systematicAssociationCoordinate_map",
+  "RelativeConicArcs.AMELU.mem_fieldTwistCode_iff",
+  "RelativeConicArcs.AMELU.fieldTwistCode_systematicRowCode",
+  "RelativeConicArcs.AMELU.isMDSCode2m_fieldTwistCode",
+  "RelativeConicArcs.AMELU.isMDSCode2m_systematicRowCode_map",
+  "RelativeConicArcs.AMELU.primeFieldFrobeniusPower_apply",
+  "RelativeConicArcs.AMELU.primeFieldFrobeniusPower_bijective",
+  "RelativeConicArcs.AMELU.systematicAssociation_twist_proportional_iff_normalized",
+  "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedTwistEquivalentOrDual",
+  "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_markedTwistEquivalentOrDual",
+  "RelativeConicArcs.AMELU.systematicAssociation_galoisOrbit_iff_markedTwistEquivalentOrDual",
+  "RelativeConicArcs.AMELU.systematicAssociation_frobeniusPower_iff_markedTwistEquivalentOrDual",
+  "RelativeConicArcs.AMELU.systematicAssociation_normalizedFrobenius_iff_markedTwistEquivalentOrDual",
+  "RelativeConicArcs.AMELU.systematicAssociation_boundedFrobenius_iff_markedGaloisEquivalentOrDual",
+  "RelativeConicArcs.AMELU.systematicAssociation_primeFieldOrbit_iff_proportional",
+  "RelativeConicArcs.AMELU.fieldTwistCode_dualCode",
   "RelativeConicArcs.AMELU.diagonalMultiplier_ne_zero_at",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_self_eq_span_one",
@@ -980,6 +996,86 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometryAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.fieldTwistCode_dualCode"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociationCoordinate_map"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.mem_fieldTwistCode_iff"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.fieldTwistCode_systematicRowCode"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.isMDSCode2m_fieldTwistCode"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.isMDSCode2m_systematicRowCode_map"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.primeFieldFrobeniusPower_apply"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.primeFieldFrobeniusPower_bijective"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_twist_proportional_iff_normalized"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedTwistEquivalentOrDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_markedTwistEquivalentOrDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_galoisOrbit_iff_markedTwistEquivalentOrDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_frobeniusPower_iff_markedTwistEquivalentOrDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_normalizedFrobenius_iff_markedTwistEquivalentOrDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_boundedFrobenius_iff_markedGaloisEquivalentOrDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_primeFieldOrbit_iff_proportional"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.exists_row_column_scaling_of_markedDiagonallyEquivalent"
