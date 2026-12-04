@@ -16,17 +16,18 @@ three_level_check(p, order) = {
     listput(lower,Vec(v)~);
     listput(varies,vector(3,k,v[k]==cuts[k]))
   );
-  my(open_faces=vector(#lower,k,1), records=List());
+  my(open_faces=vector(#lower,k,1), records=List(), precision=1);
   forstep(j=#lower,1,-1,if(open_faces[j],
     my(sample=vector(3,k,if(varies[j][k],[6,12,24][k],lower[j][k]))~);
     my(result=chart_minor(p,weights,sample,specs),covered=0);
     for(k=1,#lower,if(open_faces[k] && chart_face(result,sample,lower[k],varies[k]),
-      open_faces[k]=0; covered++
+      my(digits=chart_slope_precision(result,lower[k],varies[k]));
+      if(digits, precision=max(precision,digits); open_faces[k]=0; covered++)
     ));
     listput(records,[j,result[1],covered])
   ));
   if(vecsum(open_faces),error("uncovered depth face",p,order,open_faces));
-  print([p,Vec(order),#lower,Vec(records)])
+  print([p,Vec(order),#lower,precision,Vec(records)])
 };
 
 three_level_run() = {

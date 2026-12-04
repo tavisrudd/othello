@@ -51,13 +51,19 @@ chart_minor(p, weights, sample_point, specs) = {
       listput(info,[A[3][A[2][i]]+B[3][B[2][j]],left[i],right[j]])
     ))
   ));
-  my(proper_count = #columns);
+  my(proper_count = #columns,guards=List());
   foreach(specs, spec,
     my(C = chart_association(spec));
     for(i = 1, #C, C[i] *= chart_prime^(W[i]*sample));
+    my(content_val=valuation(content(C),p));
     C /= content(C);
     my(row = 1); while(C[row]%chart_prime==0, row++);
     listput(columns,vecextract(C,R));
+    \\ The graph rank bounds hold identically as the ten slopes vary.
+    my(required=if(#spec[2],3,4), pin_min=if(#spec[2],#spec[1]-5,0));
+    my(floor_w=vector(#sample,k,max(0,max(required-sum(i=1,10,1-weights[i][k]),
+                       pin_min-sum(i=1,#spec[1],1-weights[spec[1][i]][k])))));
+    listput(guards,[W[row],floor_w,content_val-W[row]*sample]);
     listput(info,[W[row],chart_bounds(Mat(C),[row],W,1)])
   );
   my(M = Mod(matconcat(Vec(columns)),chart_prime), J = Vec(matindexrank(M)[2]));
@@ -75,7 +81,7 @@ chart_minor(p, weights, sample_point, specs) = {
       inequalities++
     ))
   );
-  [#J,Vec(associations),inequalities,net,Mat(bounds)]
+  [#J,Vec(associations),inequalities,net,Mat(bounds),apply(j->guards[j],Vec(associations))]
 };
 
 chart_face(result, sample, lower, varies) = {
@@ -89,6 +95,17 @@ chart_face(result, sample, lower, varies) = {
     for(k=1,#varies,if(varies[k] && slope[k]<0,return(0)))
   );
   1
+};
+
+chart_slope_precision(result, lower, varies) = {
+  my(precision=1);
+  foreach(result[6],g,
+    \\ The third field is the unscaled valuation of the pivot coefficient.
+    my(loss=g[3]);
+    for(k=1,#varies, if(varies[k] && g[1][k]>g[2][k],return(0));
+      if(!varies[k],loss+=max(0,g[1][k]-g[2][k])*lower[k]));
+    precision=max(precision,1+loss));
+  precision
 };
 
 chart_cover(p,weights,sample,specs,corner) = {

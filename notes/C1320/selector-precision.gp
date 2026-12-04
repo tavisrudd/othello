@@ -38,15 +38,22 @@ sel_precision(T) = {
   my(den = denominator(inv));
   apply(p->valuation(den,p),[2,3,5,7])
 };
-sel_run(reverse) = {
+sel_profile(order) = {
   local(block_cache = Map());
-  my(order = if(reverse,[0..9],concat([6..9],[0..5])));
   my(proper = [0,0,0,0], total);
   forstep(k=2,10,2,forsubset([10,k],q,
     my(e = sel_precision(vecextract(order,Vec(q))));
     if(k==10,total=e,for(i=1,4,proper[i]=max(proper[i],e[i])))
   ));
-  print([if(reverse,4,6),proper,total])
+  [proper,total]
 };
-iferr(sel_run(0);sel_run(1),err,print(err);quit(1));
+sel_run() = {
+  print(concat([6],sel_profile(concat([6..9],[0..5]))));
+  print(concat([4],sel_profile([0..9])));
+  my(groups=[[0..2],[3..5],[6..9]]);
+  for(i=1,6,my(sequence=Vec(numtoperm(3,i-1)));
+    print(concat([sequence],sel_profile(concat(apply(j->groups[j],sequence)))))
+  )
+};
+iferr(sel_run(),err,print(err);quit(1));
 quit;

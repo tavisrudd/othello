@@ -36,6 +36,39 @@ The [[file:three-level-decet.gp][checker]] constructs a unit minor at a sample \
 
 The common [[file:decet-unit-chart.gp][chart routine]] computes the saturated proper-support bases by Hermite normal form and verifies each selected minor over the residue field. Primitive normalization of a fivefold determinant at the sample uses all 1,024 words. At each other depth the certified integral column lies in the local span of its primitive geometric generator by balancing. The rational space has dimension 42, so the unit minor proves local generation. The eight-slot theorem supplies algebraicity on every proper support. Applying the integral Künneth decomposition and localizing the finite-index algebraic subgroup at every prime proves the global result.
 
+* Independent variation of all ten directions
+:PROPERTIES:
+:ID: org:01a23e5a-e872-76bd-a073-928a2725c704
+:ADDED: [2026-12-03 Thu 17:01]
+:END:
+
+The same local conclusion holds for every independent choice of the ten slopes \(t_i\equiv i\pmod{p^k}\), with a common precision for every depth triple. The following bounds are sufficient.
+
+| \(p\) | Digits for proper products | Digits for the selected fivefolds | Sufficient \(k\) |
+|---+----------------------------+-----------------------------------+------------------|
+| 2 | 16 | 13 | 16 |
+| 3 | 7 | 5 | 7 |
+| 5 | 5 | 2 | 5 |
+| 7 | 3 | 3 | 3 |
+
+For the first numerical column, the [[file:selector-precision.gp][selector inverse computation]] takes the largest denominator exponent over all proper supports and all six orders, then adds one. By the [[file:report--finite-contact-separation.org][finite-contact proof]], the ambient reductions of their integral word lattices, and hence of their products, agree throughout each depth order at this precision.
+
+For the full fivefolds, take an accepted cell and one of its chosen determinant columns. Let \(h\) be the weight of its pivot word and \(v\) the valuation of that word before applying the depth multipliers. The column at \(x\) has coefficients, up to a common fixed unit,
+\[
+          p^{-v+(W(w)-h)\cdot x}\,c_w(t)
+\]
+for integer polynomials \(c_w\). Each coordinate of \(W\) counts transverse slots in a suffix \(S\) of the ordered groups. For a quartic column its universal lower bound is \(f_S=\max(0,4-|S^c|)\). For a cubic column with pin set \(P\), the graph-rank bounds give
+\[
+ f_S=\max\{0,3-|S^c|,\ |P|-5-|P\cap S^c|\}.
+\]
+These bounds apply whenever the word polynomial is nonzero at any distinct tuple of slopes, including when its reference value vanishes. The certificate verifies \(h_S\le f_S\) in each unbounded coordinate of the cell. In a fixed coordinate with value \(l_S\), a perturbation may lose at most \(l_S\max(0,h_S-f_S)\) digits. Thus
+\[
+     1+v+\sum_{S\ \mathrm{fixed}} l_S\max(0,h_S-f_S)
+\]
+digits, or one if this is smaller, preserve the chosen column modulo \(p\) on the entire cell. This also proves its integrality after the perturbation. The second numerical column is the maximum required across selected full associations and all accepted cells. Combining the two bounds preserves 42 independent reductions of geometric classes. At \(p\ge11\), pairwise distinct residues of the new slopes suffice as before.
+
+For a global tenfold, impose the appropriate local conditions at primes dividing at least one level. At other primes the slots are unmodified. This yields all-degree integral Hodge algebraicity on the independently perturbed products as well.
+
 * Replay
 :PROPERTIES:
 :ID: org:01a23e58-0f31-7225-9f67-dd199dd1ab7b
@@ -50,4 +83,4 @@ cmp /tmp/three-level-decet.out notes/C1320/three-level-decet.out
 sha256sum -c notes/C1320/three-level-decet.sha256
 #+end_src
 
-For a single labelled run, set =C1320_CHART_PRIME= to 2, 3, 5 or 7 and =C1320_CHART_ORDER= to an integer from 1 to 6 in lexicographic order. The output gives the prime, order, number of cells and the list of sample identifiers with their ranks and numbers of newly covered cells. Full coverage uses the individual affine tests, as a rank at a sample alone has no implication for the rest of its cell.
+For a single labelled run, set =C1320_CHART_PRIME= to 2, 3, 5 or 7 and =C1320_CHART_ORDER= to an integer from 1 to 6 in lexicographic order. The output gives the prime, order, number of cells, required fivefold precision and the list of sample identifiers with their ranks and numbers of newly covered cells. Full coverage uses the individual affine tests, as a rank at a sample alone has no implication for the rest of its cell.
