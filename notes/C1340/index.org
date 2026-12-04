@@ -57,3 +57,14 @@ revise the paper until the supervisor accepts the triage.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Mirror verification, 2026-12-04. The guarded export from =6aaa8c2a6=
+reported zero findings and zero changed paths. The clean mirror was
+already at =c443cc2=, a descendant of =6ced09e=. Its verified release
+content digest is
+=21373478af55ca43b622e6b1fbced55df54e68e828c5e160eb1a0a5334d2acbf=.
+All 109 supplement manifest entries verified. A forced pinned =make
+check= from the mirror passed with fresh output directed to a disposable
+build directory. The rebuilt PDF differed only in its trailer identifiers.
+The tracked PDF is byte-identical to the authoritative release. No new
+mirror commit or push was necessary.
