@@ -881,3 +881,21 @@ The referee independently checked every pole degree, the four distinct
 nontrivial base points and the Weyl stabilizer calculation. The exceptional
 base coordinate and geometric identification of the edge maps remain cited
 inputs. The 26-page PDF and version 2 archive rebuilt byte for byte.
+
+* TODO Independent SMT-LIB2 certification of the wall enumeration
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 17:05]
+:ID: org:01a2437d-7dcb-7519-aebe-c1e4e2bdbce3
+:END:
+
+Tavis 2026-12-04: Ergodis now accepts SMT-LIB2 (CDCL(T); QF_UFIDL and
+QF_UFLIA with exact-rational simplex, branch-and-bound and independent
+Farkas certificates; see ergodis-private C1602, C1605). The heights note's
+Theorem 1.1 rests on the crossing enumeration b + Dy = 6k + tv + eps h,
+y in [0,1]^4, |t| <= 2, which is linear. Encode each source box's
+crossing problem in SMT-LIB2 (QF_LIA or QF_LRA with the integer shifts),
+solve with Ergodis, and check that its models and Farkas-certified UNSAT
+cores reproduce the 11,520-row wall tables independently of the existing
+counters. This answers the referees' request for independent inspection
+of the enumeration. Queue after C1341 Stage B; allowed paths
+notes/C1339/ and papers/sym5-fano-heights/verification/.
