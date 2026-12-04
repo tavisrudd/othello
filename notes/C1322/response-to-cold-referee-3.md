@@ -146,3 +146,33 @@ L(Sym⁵E,3) = 0 ⇔ L_F(Sym⁵E,3) = 0. The pointers in Sections 1 and 6 were u
 `make -C papers/sym5-fano-selmer check` passes with no warnings; the PDF has 49 pages.
 `verification/SHA256SUMS` was refreshed for the changed README; the coordinator's
 `lint_tex_spacing.py` entry is kept, and `sha256sum -c` is clean.
+
+## Audit fixes
+
+Presentation fixes from the internal computational audit (notes/C1322/computational-audit.md,
+discrepancies 1 to 7). No number used in a proof changed.
+
+1. Producer of `tab:raw` (discrepancy 1). Section 7.1 and the K1 row of `tab:certificates` now
+   attribute `tab:raw` to the K1 outputs (`marked-sums-k1/`). The text and the README state that
+   `twist_fixed_lines.json` records the w-markings at 23 with the opposite sign (logarithms against
+   (0,3) on a rescaled model, a point mapping to −G_R), and that its own transport gives the same
+   entry of B at 23. The archived file was not regenerated.
+2. Sign of ρ (discrepancy 2). Section 2 now gives ρ(u,r) = (k²(αu²+β/3), k³αr) for
+   f = αv³+βv²+γv+δ and says the other sign negates every log of `tab:raw` and changes no minor.
+3. Section 7.1 (discrepancies 3 and 4). The Lefschetz assertion is stated for the four classes
+   h_2, h_5, h_5′, h_3 (identity not enumerated). The chord check is described as the archive
+   asserts it: agreement wherever it runs, at least one check per class, with recorded counts
+   equal to the number of orbits in every output at 23 and 97 (the test primes 29 and 31 of
+   `twist_fixed_lines.json` have fewer). The K1 chord description now says it recomputes the
+   coordinates carrying the five raw logarithms, not all five star coordinates.
+4. Detector row (discrepancy 5). `lem:detector` says h_p for p ≡ 2 is determined only modulo
+   (1,3,3,3,0) and every choice gives the same h_p·r.
+5. σ³ (note 6). `hecke_unit_separation.py` now asserts that its σ³ polynomial sends the generator
+   of M to a root of the defining polynomial and permutes the 48 roots mod 65731 as a
+   fixed-point-free involution. Rerun (2.5 min) byte-identical to the archived JSON; manifest
+   hashes of the program and README updated; `lem:packing` step 3 and the README Provenance say so.
+6. qfminim wording (note 7). "31 vectors counting 0 and both signs".
+
+No audit item marked "not independently checked" is contradicted by the manuscript, which already
+claims only replays and the stated second routes for those items; no text change was needed there.
+`make -C papers/sym5-fano-selmer check` passes.

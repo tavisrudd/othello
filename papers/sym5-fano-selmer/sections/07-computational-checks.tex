@@ -59,7 +59,7 @@ Program & Establishes & Kind & Second route\\
  & producer; exact, with a Lefschetz count
  & K1: second enumerator and second incidence evaluator at \(23\)\\
 K1 \texttt{k1\_independence}\allowbreak\texttt{\_row}
- & entry of \(B\) at \(97\); row at \(653\)
+ & entry of \(B\) at \(97\); row at \(653\); Table~\ref{tab:raw}
  & producer; exact, with a Lefschetz count
  & K2 predicted the row at \(653\)\\
 \texttt{transport\_table}
@@ -164,7 +164,10 @@ Thus
  +\tfrac12\big(a_p^2\chi(h)^2-(a_p^2-2p)\chi(h^2)\big),
 \]
 with \(a_p=p+1-\#R(\F_p)\) and \(\chi\) the character of \(W\).  The
-program asserts this equality for every class; at \(p=97\) the four
+programs enumerate the four classes \(h_2,h_5,h_5',h_3\) of
+Lemma~\ref{lem:detector}, whose sums carry the raw logarithms, and
+assert this equality for each of them; the identity class is not
+enumerated.  At \(p=97\) the four
 counts are \(10483\), \(9410\), \(9410\), \(8676\), and at \(653\) they
 are \(427695\), \(426410\), \(426410\), \(427728\).  A missing or a
 spurious line would change the count.
@@ -177,16 +180,30 @@ through the relation \eqref{eq:triangle}, the program asserts that the
 defined edges connect all six labels, and every further defined edge is
 checked against the assembled star.  A line tangent to the conic
 \(Q_0\) has its double incidence counted twice, and an incidence at
-infinity or on the line \(w=0\) is treated in its own chart.  One
-transverse edge of every orbit is recomputed by the chord through the
-two incidence points, and in K1 all five star coordinates are recomputed
-in this way over every geometric line at \(23\) and \(97\), and for one
-marking of each source at \(653\).  The two evaluators share the
-enumerator and the descended basis.  The outputs record, for each class
-and marking, the number of lines, their Frobenius orbit lengths, and the
-five discrete logarithms of the sums \(\sigma_{h,i}\) with respect to
-the stated generator of \(R(\F_p)\); Table~\ref{tab:raw} is read off
-from these.
+infinity or on the line \(w=0\) is treated in its own chart.  For each
+orbit, the first edge in a fixed order on which the chord recipe is
+defined is recomputed by the chord through the two incidence points.
+The program asserts agreement wherever this check runs, and only that
+it runs at least once per class; it records the number of checks, which
+in every output at \(23\) and \(97\) equals the number of orbits.  In
+K1 the coordinates that carry the five raw logarithms are recomputed in
+this way, summed over all fixed lines, at \(23\) and \(97\)
+and for one marking of each source at \(653\).  The two evaluators
+share the enumerator and the descended basis.  The outputs record, for
+each class and marking, the number of lines, their Frobenius orbit
+lengths, and the five discrete logarithms of the sums \(\sigma_{h,i}\)
+with respect to the stated generator of \(R(\F_p)\).
+
+Table~\ref{tab:raw} is read off from the outputs of K1, which cover all
+twelve markings with the generator \(G_R\) defined in the proof of
+Proposition~\ref{prop:independence}.  The first computation agrees with
+them on the markings of \(z\) at \(23\) and \(97\).  For the markings
+of \(w\) at \(23\), \texttt{twist\_fixed\_lines} works on a rescaled
+model of the root curve and takes logarithms with respect to a point
+whose image in \(R(\F_{23})\) is \(-G_R\); its raw logarithms and its
+last-column value are therefore the negatives of those in
+Table~\ref{tab:raw}.  Its own transport accounts for this sign, and it
+obtains the same entry \(\Lambda_{23}(\cl B)\).
 
 \emph{The descent.}  The certificates build \(K\) from its octic
 polynomial, \(M_3=K(b)\) from the kernel polynomial of the dual isogeny,

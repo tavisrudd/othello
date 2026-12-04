@@ -945,14 +945,19 @@ certificate shows this in three steps.
   \(Q(y)\le707\).  As a check of the program, not of the lemma, on the
   radius \(250\) the same program, with every visited vector listed
   and filtered by the exact value of \(Q\), returns the set found by
-  PARI's \texttt{qfminim}, \(31\) vectors.
+  PARI's \texttt{qfminim}, \(31\) vectors counting \(0\) and both
+  signs.
 \item \emph{The test.}  A point of \(\mathcal C\) satisfies
   \(u\cdot\sigma^3(u)=\mathrm N_{M/M_3}u=1\); the value is \(+1\) and
   not \(-1\), because \(\mathrm N_{M/M_3}u=|u|^2\) at the three
   complex places of the orbit of length three, where \(\sigma^3\) is
   complex conjugation.  The prime \(65731\) splits completely in \(M\),
   and the defining polynomial of \(M\) has \(48\) distinct roots
-  modulo \(65731\).  The certificate chooses two primes
+  modulo \(65731\).  The certificate asserts that its polynomial
+  expression for \(\sigma^3\) maps the generator of \(M\) to a root of
+  the defining polynomial, so that it is an automorphism of \(M\), and
+  that it permutes the \(48\) roots modulo \(65731\) as an involution
+  without fixed points.  It chooses two primes
   \(\mathfrak P_1,\mathfrak P_2\) of degree one above \(65731\) with
   \(\sigma^3\mathfrak P_k\ne\mathfrak P_k\), reduces every visited
   vector at \(\mathfrak P_k\) and \(\sigma^3\mathfrak P_k\), and

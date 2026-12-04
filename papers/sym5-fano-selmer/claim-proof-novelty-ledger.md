@@ -113,6 +113,10 @@ every certificate are in `verification/README.md`.
   the basis proof, which the referee read without objection.
 - Depends on computation. No, apart from the identification of the curve
   r^2 = f(v) with the root model (an identity of invariants).
+- Audit fix (C1322 internal computational audit). The sign of ρ is now fixed
+  in the text: ρ(u,r) = (k^2(αu^2+β/3), k^3 α r) for f = αv^3+βv^2+γv+δ, the
+  choice that reproduces the archive's signs; the other sign negates every
+  log of `tab:raw` and changes no rank or minor.
 - Note on the companion paper. The basis claim does **not** depend on the
   integral Künneth projectors of the companion paper
   (`notes/C1311/report--fourier-priority-audit.org` `#bridge`). The manuscript
@@ -253,6 +257,15 @@ every certificate are in `verification/README.md`.
   `rem:prime-choice` records that residue 4 is found in the span by the K1
   prime scan but is not covered by `lem:detector`. Revision 2: the odd-order
   condition is dropped and 1087 is listed with 23, 97, 653, 1409, 1453.
+- Audit fixes (C1322 internal computational audit). `lem:detector` now says
+  the row for p ≡ 2 is determined only modulo the raw relation (1,3,3,3,0);
+  all choices give the same h_p·r. Section 7 attributes `tab:raw` to the K1
+  outputs and documents that `twist_fixed_lines.json` records the w-markings
+  at 23 with the opposite sign (logs against a point mapping to −G_R; its
+  own transport gives the same entry of B); the Lefschetz assertion is stated
+  for the four classes h_2, h_5, h_5′, h_3 (identity not enumerated); the
+  chord check is described as asserted (agreement where it runs, at least one
+  per class; counts equal the orbits at 23 and 97). No number changed.
 - Depends on computation. Yes.
 - Open gaps. K1 shares the fixed-class evaluator, the detector row and the
   transport with the original computation. No structural reason for the two
@@ -372,6 +385,12 @@ every certificate are in `verification/README.md`.
   overflow asserts), and step 3 states the test exactly (two σ^3-orbits of
   degree-one primes above 65731). Read against `hecke_unit_separation.py`
   and `hecke_unit_shell.c`: the code matches the lemma; no mismatch.
+- Audit fixes (C1322 internal computational audit). `hecke_unit_separation.py`
+  now asserts that its σ^3 polynomial maps the generator of M to a root of
+  the defining polynomial and permutes the 48 roots mod 65731 as a
+  fixed-point-free involution; rerun byte-identical, manifest updated.
+  `lem:packing` step 3 says so, and the qfminim comparison reads "31 vectors
+  counting 0 and both signs". No number changed.
 - Depends on computation. Yes.
 
 ### B12 `prop:hecke-value`, `cor:delta-zero`
