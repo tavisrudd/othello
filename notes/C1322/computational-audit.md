@@ -1,7 +1,6 @@
 # C1322: internal computational audit of the Paper B archive
 
-Date: 2026-12-03. Status: INTERIM. Everything below is final except the packing-lemma
-enumeration rerun, which is still running (see "In progress").
+Date: 2026-12-03. Status: final.
 
 Scope: this is the computational-referee role that the third cold referee asked for
 (notes/C1322/cold-referee-report-3.md, comment 1). It works through the checklist in subsection 7.4
@@ -103,7 +102,7 @@ Folder: packing/.
 | LLL transform, LDL^T, coordinate bounds | reading l.50–59, 106–108, 138, 45 | review | det ±1 checked and applied consistently; LDL^T exact and asserted; isqrt bound correct |
 | Directed rounding of the Fincke–Pohst recursion | line-by-line reading of hecke_unit_shell.c l.28–49 and the fixed-point setup l.60–70 | review | every rounding is in the safe direction: d′ = ⌊V d_i⌋, centres widened by the accumulated error, distance = max(0, \|Sk + c\| − err), int128 cost, pruning "cost > remaining"; overflow asserts adequate; sign reduction valid |
 | Test u·σ³u ≡ 1 at 65731 | reading l.18, l.133–141 | review | exact int64 test; survivors reconstructed and asserted to be exactly ±1 (see note 6 on σ³) |
-| Complete enumeration | fresh PARI forqfvec over a freshly LLL-reduced G at radius 707·2²⁰, filter u·τ(u) ≡ 1 at two τ-pairs above each of 67033 and 88607 (not the archive prime), τ from nfgaloisconj, survivors checked exactly | yes (PARI Fincke–Pohst is floating point internally) | 32,660,259 vectors including 0 and both signs; qfminim independently gives 32,660,258 nonzero vectors; the only survivor is u = 1. The archive's 41,368,797 is a superset, as its relaxation requires. See "In progress" for provenance. |
+| Complete enumeration | fresh PARI forqfvec over a freshly LLL-reduced G at radius 707·2²⁰, filter u·τ(u) ≡ 1 at two τ-pairs above each of 67033 and 88607 (not the archive prime), τ from nfgaloisconj, survivors checked exactly | yes (PARI Fincke–Pohst is floating point internally) | 32,660,259 vectors including 0 and both signs; qfminim independently gives 32,660,258 nonzero vectors; the only survivor is u = 1. The archive's 41,368,797 is a superset, as its relaxation requires. See "Packing enumeration record". |
 | vol(𝓑) ≥ 145541563595939920671/(2·10¹⁵) | fresh Python, Decimal at 80 digits, different summation order | yes | exact match; the radius cap 3 is inactive (largest index 290 of 300) |
 | Hexagon area 3r₀², inequality 2(cosh2a+cosh2b+cosh2(a−b)) ≤ 2+4cosh2r, constant 20 | shoelace, convexity argument checked by hand, grid | yes | confirmed |
 | Index bound 22776299 | 2⁸·covol/vol with \|det Ω\|²/290709 | yes | 22776299.1126…; the packing step is valid in dimension 8 |
@@ -196,28 +195,26 @@ and the a_n from lfunsympow are shared with the archive.
    fixed-point enumeration. The archive's directed-rounding enumerator was audited by reading
    only.
 
-## In progress
+## Packing enumeration record
 
-The fresh full enumeration rerun, packing/enum.gp (PID 1497869), has been running for about 2.5 h
-of CPU. The mathematical result is already recorded in packing/enum.firstrun.log (about 15 minutes,
-with the counts and survivor quoted above). That first run used an earlier copy of enum.gp whose
-prime guard raised a spurious GP error ("user error: prime 67033 … skipping file"); the remaining
-output was nevertheless printed in full. The rerun uses the corrected guard (the lcm of the
-coefficient denominators of the basis) and is otherwise identical.
+packing/enum.gp is the final script. It keeps the lcm-of-denominators prime guard, calls quit(1)
+if the guard fails, and prints DONE at the end. Replay:
+`cd packing && gp -q -s 2G enum.gp < /dev/null` (11 min 27 s).
 
-What it will settle: only that the committed enum.gp reproduces enum.firstrun.log with a clean log.
-It cannot change the mathematical conclusion.
+Its log, packing/enum.log, records the following. The test primes 67033 and 88607 split completely
+in M and do not divide the denominators of the basis. forqfvec finds 16,330,129 ± pairs, i.e.
+32,660,259 vectors including 0 and both signs. The only survivor is u = 1, with u·τ(u) = 1 exactly.
+qfminim finds 32,660,258 nonzero vectors. The run ends with DONE.
 
-Remaining time: the auditor cannot estimate it. Its output is buffered, so nothing is visible until
-it exits. It has already run about ten times longer than the first run without explanation, so it
-should be treated as suspect. If it has not finished, the record stays as it is now: the fresh
-enumeration evidence is enum.firstrun.log, with the guard caveat above. This report will be
-updated when the rerun finishes.
+These counts and the survivor are identical to an earlier run, which is not kept. That earlier run
+used a faulty guard: it took the content of the whole basis vector, the polynomial 1, so the guard
+"% p == 0" fired for every prime. A later clean rerun hung in factor() of a 414-digit lcm in a print
+line and never reached forqfvec; the coordinator stopped it (notes/C1322/report--packing-enum-inspection.md).
 
-## Overall verdict (interim)
+## Overall verdict
 
-Every computer-assisted premise checked so far is confirmed by independent recomputation. The
+Every computer-assisted premise checked is confirmed by independent recomputation. The
 discrepancies are all presentation or specification gaps: a sign in an intermediate archive file,
 the unpinned sign of ρ, an overstated assertion, a weak assertion, and the non-uniqueness of h_2.
-None changes a number used in a proof. The packing enumeration (the only proof step whose
-completeness has not yet been reproduced from scratch) is pending.
+None changes a number used in a proof. The fresh packing enumeration reproduces the key step of
+Lemma lem:packing: no nontrivial relative unit lies in 𝓑.

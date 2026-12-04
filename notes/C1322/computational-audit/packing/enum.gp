@@ -10,8 +10,9 @@ G = readvec("Gvec.txt")[1]; U = qflllgram(G); if(abs(matdet(U))!=1, error("U"));
 B = 707*2^20;
 \\ residue rows: two primes (not 65731) splitting completely, two tau-pairs each
 P = [67033, 88607];  \\ test primes (not the archive prime 65731), checked to split completely
-foreach(P, p, if(#polrootsmod(pol,p)!=48 || lcm(apply(z->denominator(content(z)), zk))%p==0, error("prime ", p)));
-print("primes ", P, "  lcm of zk denominators = ", factor(lcm(apply(z->denominator(content(z)), zk))));
+dz = lcm(apply(z->denominator(content(z)), zk));
+foreach(P, p, if(#polrootsmod(pol,p)!=48 || dz%p==0, print("guard failed at prime ", p); quit(1)));
+print("primes ", P, " split completely and do not divide the lcm of the zk denominators");
 Ev = []; Pr = [];
 {
 for(t=1,2, my(p=P[t], r=polrootsmod(pol,p), used=List(), cnt=0);
@@ -29,3 +30,5 @@ print("forqfvec pairs (one per +-v) = ", cnt, " => vectors incl 0 and both signs
 print("survivors ", #surv);
 foreach(Vec(surv), v, my(y=U*v, u=Mod(zk*y, pol), tu=Mod(subst(lift(u),x,tau),pol)); print("  u=", lift(u), "  u*tau(u)==1: ", u*tu==1, "  G=", qfeval(Gl,v)));
 t0=getabstime(); c = qfminim(Gl, B, 0); print("qfminim count (both signs, excl 0) = ", c[1], "  ms ", getabstime()-t0);
+print("DONE");
+quit(0);

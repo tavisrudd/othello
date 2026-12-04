@@ -1,0 +1,7 @@
+primes [67033, 88607] split completely and do not divide the lcm of the zk denominators
+residue matrix [8, 48]
+forqfvec pairs (one per +-v) = 16330129 => vectors incl 0 and both signs = 32660259   ms 446152
+survivors 1
+  u=1  u*tau(u)==1: 1  G=50331623
+qfminim count (both signs, excl 0) = 32660258  ms 234832
+DONE
