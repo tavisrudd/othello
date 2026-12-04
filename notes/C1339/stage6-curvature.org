@@ -1,5 +1,7 @@
 #+title: Stage 6: curvature and the family-height boundary
 
+For the application to the relative Fano cycles, including the signed current and the CM anchor, see the [[file:report--family-height-probe.org][family probe]]. This source note gives the conventions used there.
+
 * Finding and scope
 
 The source theorems give an exact curvature equation for a *chosen biextension section*, but do not yet identify that section, its polarization, or its metric with the normalized projected Fano height used in the regulator. In particular, Gu's arithmetic height function is not a real-valued function on the complex base. The earlier route memo's scalar equation with density Re(F_A conjugate(F_B)) y^7 and its single-constant assertion are therefore unproved. The equation below fixes the differential and polarization conventions and exposes precisely the comparison still required.
@@ -13,7 +15,7 @@ For a normal irreducible quasi-projective S over Q, an abelian scheme with symme
   D(V) = (-1)^d/(2d+1)! sum_ij a_i a_j <Q_L^(2d+1)>_(V_i x_S V_j)/S,
   Q_L = m^* L - p_1^* L - p_2^* L,
 
-with canonical adelic metric. Its height at s in S(Q-bar) is the global fibre height, normalized by the degree of the field of definition. For d = 2 the coefficient is +1/120. The mixed line or height is (D(V+W)-D(V)-D(W))/2; one must also carry through the normalization of Ce, the projector, and the complementary Fourier transform. These hypotheses have not been checked for the projected Fano pair on a common family. In particular, an equality of the three regulator entries with this mixed height does not follow from Corollary 1.6 alone.
+with canonical adelic metric. Its height at s in S(Q-bar) is the global fibre height, normalized by the degree of the field of definition. For d = 2 the coefficient is +1/120. The mixed line or height is (D(V+W)-D(V)-D(W))/2; one must also carry through the normalization of Ce, the projector, and the complementary Fourier transform. The family probe checks these hypotheses on the common smooth open. In particular, an equality of the three regulator entries with this mixed height does not follow from Corollary 1.6 alone.
 
 * Normalized local equation
 
@@ -44,7 +46,7 @@ Hain, [[https://arxiv.org/pdf/1102.4031v4][Normal functions and the geometry of 
   c_A = 2 nu_A^* omega_S,
   c_AB = (nu_(A+B)^* omega_S - nu_A^* omega_S - nu_B^* omega_S).
 
-This formula fixes the factor 2 relative to Hain's omega_S; it does not identify omega_S with an unnormalized modular form. On a curve the pullback is determined by the horizontal infinitesimal invariant, with the Hodge metric and the actual polarization. Pearlstein–Peters, [[https://pure.tue.nl/ws/portalfiles/portal/72250221/Nov1_2014.pdf][Differential geometry of the mixed Hodge metric]], Theorems 8.1–8.2, give the Lie-bracket curvature formula and identify its diagonal derivative with the Hodge norm of the (-1,0) infinitesimal invariant. Their Chern-form sign convention is stated as seminegative in Theorem 8.2; the introduction of section 8 also says semipositive. Hence one must convert their metric and Chern conventions explicitly before importing a sign into the cycle height. The sign above is fixed by the displayed definition of c_1, and self-dual positivity refers to the correctly oriented polarized biextension, not an arbitrary Fourier or regulator pairing.
+This formula fixes the factor 2 relative to Hain's omega_S; it does not identify omega_S with an unnormalized modular form. On a curve the pullback pairs the Betti derivatives of the real lifts using the actual polarization. Pearlstein–Peters, [[https://pure.tue.nl/ws/portalfiles/portal/72250221/Nov1_2014.pdf][Differential geometry of the mixed Hodge metric]], Theorems 8.1–8.2, give the Lie-bracket curvature formula and identify its diagonal derivative with the Hodge norm of the (-1,0) infinitesimal invariant. Their Chern-form sign convention is stated as seminegative in Theorem 8.2; the introduction of section 8 also says semipositive. Hence one must convert their metric and Chern conventions explicitly before importing a sign into the cycle height. The sign above is fixed by the displayed definition of c_1, and self-dual positivity refers to the correctly oriented polarized biextension, not an arbitrary Fourier or regulator pairing.
 
 A scalar formula in a coordinate tau requires a specified trivialization of Sym^5 H, the polarization on the actual projected rational summand, and the comparison of its invariant with the Hodge-metric tangent vector. Until these are supplied, neither y^7 nor its coefficient, character, or the sign of the regulator entry is established by these sources. In particular, the Griffiths infinitesimal invariant in Collino–Naranjo–Pirola is not automatically the Hodge-metric tangent vector after restriction and projection.
 

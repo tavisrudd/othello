@@ -1,0 +1,93 @@
+#+title: The reciprocal Fano family on X₀(3): a curvature equation and a mixed height anchor
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2430a-7f59-764c-a451-60ca281e2130
+:ADDED: [2026-12-04 Fri 14:51]
+:END:
+
+[Proved] The proposed scalar modular Poisson solver fails two independent tests. Each nonzero weight-seven Fano differential changes sign around an ordinary interior point of the modular curve. Even on the cover that removes this sign, its pointwise squared norm does not give biextension curvature. The restricted pointwise graded Griffiths test has zero test space wherever the elliptic period is a local coordinate.
+
+[Proved] The family nevertheless supplies an exact archimedean normalization. At the smooth self-reciprocal fibre z=27 the mixed entry is zero in a norm-one frame compatible with the function used at 176c2. The global diagonal entries there satisfy h(AA)=243 h(BB). The target 176c2 has z=−11. Its archimedean entries and regulator remain unevaluated.
+
+[Proved reduction] One polynomial of degree at most five bounds the holomorphic differential data for the two Fano classes. A signed relative intersection supplies the curvature of the actual logarithmic mean in the height formula. Neither expression has yet been evaluated as a density along the base. The second expression permits a test of any future period-based density without choosing an isomorphism of abstract height lines.
+
+* The family and the invariant one can compute
+:PROPERTIES:
+:ID: org:01a2430a-7f59-764c-a451-60c9d240d3de
+:ADDED: [2026-12-04 Fri 14:51]
+:END:
+
+[Imported] Work over the smooth open of the rational u-line, where z=(5u²−729)/(u²−5) and w=729/z. The target is the fifth power of the elliptic quotient E_z. Trace the two Fano markings s and −s, s²=z, and transport the reciprocal trace using c=3u/z. Use the /full/ trace V_i and Π V_i as in Stage 5, including when comparing to a half-trace statement about differentials. Multiplying both cycles by two multiplies their differentials by two and their heights by four. The conditions of vanishing, the degree bound and the diagonal ratio below are independent of this convention. The supports are proper, pure of relative dimension two after discarding dimension-dropping images, and flat after shrinking by generic flatness. One may instead push forward the smooth proper marked sources and retain mapping degrees. Both named smooth fibres have the given cycle specializations by proper pushforward from those sources. [[file:../C1333/report--family-scope.org][Common family and spreading]], [[file:../C1333/report--self-reciprocal-fibre.org][smooth CM model]], [[file:report--heights-consolidated.org][full-trace normalization]].
+
+[Proved using imported period and topological calculations] At a varying point the tangent on H¹ of the elliptic power has rank five, since a nonzero elliptic tangent acts on each of five multiplicity slots. The rank-two tangent directions in Collino–Naranjo–Pirola, §5.5, equation (13) and Theorem 5.8 therefore do not give evaluations on this pencil. On the projected variation Sym⁵ H¹(3), the middle Higgs map takes E₂ to 3E₃ dτ and has zero kernel and cokernel. The resulting pointwise graded test vanishes identically. In a flat elliptic frame a,b put e=a+τb and E_j=e^(5−j)b^j. For ∇v=Σ h_j E_j dτ of a horizontal lift (j=0,…,3), elimination of the last three components by a change in F⁰ gives the canonical derivative
+\[
+    \nabla v_{\rm can}= I e^5 d\tau,\qquad
+    60I=60h_0-12h_1'+3h_2''-h_3''' .
+\]
+Here primes denote τ-derivatives. The successive coefficients cancel the gauge terms because E_j′=(5−j)E_{j+1}. C1333 proves that the two scalar functions are linearly independent over the constants, by their Betti topological invariants. This does not supply a normalized period value. [[file:stage6-invariant/report--projected-normal-function.org][Restriction and real lift]], [[file:../C1333/report--differential-and-fibre.org][canonical lift and independence]].
+
+[Proved reduction] In the Hauptmodul z=(η(τ)/η(3τ))¹², e⁵dτ gives weight seven. The square of the ordinate of a marked three-isogeny kernel point, modulo a rational square, is D_A=(z−5)(z+27). The reciprocal transport gives D_B=(5z−729)(z+27). Thus A changes sign around z=5 and B around z=729/5 in a standard elliptic frame. Either loop is trivial in the unpunctured modular orbifold. This excludes the proposed ordinary character χ₋₃ for either nonzero differential alone.
+
+Write F=Θ_{A₂}(τ)η(τ)⁶η(3τ)⁶. In the specified period frame,
+\[
+ I_A=F\sqrt{D_A}\,\frac{P(z)}{(z-5)^4(z+27)^2},\qquad \deg P\le5.
+\]
+For the proof, the period G=Q(v,e⁵) differentiates six times to a fixed nonzero multiple of I. At a quadratic ramification point τ−τ₀=r², a sign-equivariant lift has G odd and G,G′,G″ holomorphic on the cover. Thus G=O(r⁵), I=O(r⁻⁷). At z=−27 the coarse base has z+27 of order six in r. The cusp extension has I vanishing in either cusp coordinate. Dividing by F√D_A and counting these orders gives the displayed bound. Fricke transport determines the other differential with the chosen sign. The [[file:stage6-modular.org][period calculation]] gives the cusp argument, valence calculation and the isogeny scale. Six exact evaluations at ordinary points with distinct z and a common period normalization would suffice for interpolation. The coefficients of P are unknown.
+
+* The normalized curvature of the actual archimedean entry
+:PROPERTIES:
+:ID: org:01a2430a-7f59-764c-a451-60c8b5abcf58
+:ADDED: [2026-12-04 Fri 14:51]
+:END:
+
+[Proved on a smooth base open] For π:X=E_z⁵→S let ω=c₁ of the rigidified product polarization with its canonical metric, α=ω⁵/5!. This is a closed form on the total space and has mass one on each fibre. Use the signed permutation group G, character χ and N=3840 of Stage 5. Set T=m_*(V_i×_S Σ_g χ(g)g_*V_j) and D=T+ι*T with ι global inversion on X. The generic divisor T is algebraically equivalent to zero by the odd projector on cohomology. Inversion cancels that bundle, so the rational divisor D is principal on the generic fibre over ℚ(u) (descent, or base change for its one-dimensional space of sections). Choose a rational function f with horizontal divisor D. Its additional vertical divisor on the smooth open has the form Σ m_t X_t since good fibres are integral. Fix dᶜ=i(∂̄−∂)/(2π), so ddᶜ log|t|=δ₀. In the corresponding frame define
+\[
+ h^\infty_{ij}=-\frac1{2N}\pi_*(\log|f|\,\alpha).
+\]
+Use π_ij for the projection of the product of the two surface sources to S and m_g(P,Q)=P+gQ. Then, as currents,
+\[
+ dd^c h^\infty_{ij}=
+ -\frac{1}{N\,5!}\sum_{g\in G}\chi(g)
+ (\pi_{ij})_*\!\left((m_g^*\omega)^5\cap[V_i\times_S V_j]\right)
+ -\frac1{2N}\sum_t m_t\delta_t.                         \tag{1}
+\]
+Indeed proper pushforward commutes with ddᶜ and the logarithmic singularities are locally integrable. Poincaré–Lelong gives the horizontal and vertical divisors. The projection formula gives the term for T, and ι*ω=ω doubles it for D. A vertical fibre integrates to one. This also proves the correct response to a change f↦b(u)f. With ddᶜh=ρ dx∧dy the Euclidean Laplacian is Δh=2πρ, including divisor masses distributionally.
+
+[Imported and compared] Gu, Corollary 1.6, applies to the normal open S, abelian scheme and flat cycles above. For surfaces the Fourier height line uses the fifth Deligne pairing with coefficient +1/5!. In its archimedean curvature the biextension form is Q_g=m_g*ω−pr₁*ω−pr₂*ω. In the signed sum, every surviving degree-five monomial contains one odd biextension factor from each elliptic coordinate, since all five sign changes are tested separately. Thus replacing (m_g*ω)⁵ by Q_g⁵ leaves exactly the same sum on the total space. Equation (1) gives the negative of this projected Fourier curvature, with the single projector denominator N, in the frame for the Stage 5 pairing. A fibre height over a number field still involves every place. [[https://arxiv.org/html/2609.33223v2][Gu, Theorem 1.3, Corollary 1.6 and §5]].
+
+[Proved obstruction] Hain's diagonal biextension curvature is 2ν*ω_S, with mixed curvature obtained by half-polarization. Its tangent uses the real lift σ. Put P⁻ equal to the projection onto conjugate F⁰ along F⁰ and write v−conjugate(v)=Σ d_k e^(5−k) conjugate(e)^k. Then σ=conjugate(v)+P⁻(v−conjugate(v)) and ∇′σ=3d₂ e² conjugate(e)³ dτ/(τ−conjugate(τ)). Only the k=2 term crosses the projection. For the local flat lift v=i a⁵ at τ=i, I vanishes throughout the disk, whereas the real derivative coefficient is 15/16. Knowing I at a point cannot give the curvature by taking its squared norm. Globally the real period constants, the polarization scale and a comparison with the specific section in (1) are needed to use Hain's formula as an evaluator. [[https://arxiv.org/abs/1102.4031v4][Hain, §6]], [[file:stage6-curvature.org][curvature conventions and boundary sources]].
+
+* An exact mixed anchor at z=27
+:PROPERTIES:
+:ID: org:01a2430a-7f59-764c-a451-60c7461a97ee
+:ADDED: [2026-12-04 Fri 14:51]
+:END:
+
+[Proved] At z=w=27, u₀=3√−3, c=u₀/9, both markings trace the same root cycle. Complex conjugation fixes A and sends B to −B. The field-degree-normalized global height is Galois invariant and bilinear, so h(A,B)=0. Let γ be the CM endomorphism with A=(γ^×5)_*B, deg γ=3, γ²=[−3], from the [[file:../C1333/report--self-reciprocal-fibre.org][named-fibre comparison]]. The kernel of γ consists of O,P,−P, so γ*O(O)≅O(3O), using the pullback here. Symmetric rigidification identifies the canonical metrics. The fifth biextension power thus scales by 3⁵ in the projection formula. Hence h(A,A)=243 h(B,B) globally. This leaves one absolute diagonal value at the CM fibre. The global relation alone does not give either local diagonal value in the target frame. The other Fricke fixed value z=−27 has singular elliptic models.
+
+[Proved in a specified rational frame] One can arrange h_AB^∞(u₀)=0 while preserving the chosen mixed function at u=7. Let σ act on coefficients by u↦−u. It fixes the first trace and inverts the second trace as an actual pushforward. Since χ(ι)=−1, σD_AB=−D_AB. For any generic f with this divisor, f σf=c(z) is constant along the fibres. In the completed regular local ring at the origin use the five elliptic parameters −x_i/y_i over ℚ(z). Take initial forms of the numerator and denominator of f. Their degrees agree because the order is additive and σ preserves it. Evaluate their quotient on a rational tangent vector avoiding both zero sets. The resulting a∈ℚ(u)× satisfies a σa=c by multiplicativity of the leading coefficient in this direction. Thus g=f/a satisfies σg=g⁻¹.
+
+At the closed prime u²+27, the good geometrically integral fibre is σ-stable. The vertical valuation of g is its own negative, hence zero, and its restriction g₀ is a nonzero rational function with conjugate g₀⁻¹. Integrating log|g₀| over the conjugation-invariant probability Haar measure gives precisely zero. This proof works with rational divisors and rational functions on the full-trace model.
+
+At u=7 and −7 the vertical valuations are opposite. Multiplication by a power of (u−7)/(−u−7) cancels both without changing the norm-one identity. Specialization now gives the Stage 5 horizontal divisor at u=7: the proper pushforward of the fibre sources commutes with the refined fibre pullback. The specialized g and the normalized Stage 5 function therefore differ by a rational constant. Every required a∈ℚ× is the value at 7 of b(u)/b(−u): choose the affine b with b(7)=a, b(−7)=1. Multiplying by this last ratio matches the target frame and retains the exact CM zero. This is an existence and normalization argument; it does not evaluate the large rational function at 176c2.
+
+[Conditional reconstruction] For a Green potential U_ij with the source of (1) and the same divisor and boundary singularities on a connected compactification, h^∞_ij−U_ij is constant. For the mixed frame this constant is −U_AB(u₀), or zero if the particular solution is anchored there. For a diagonal it is h^∞_ii(t₀)−U_ii(t₀) at a regular point; its numerical value is unknown. At a unipotent boundary a chosen biextension section has expansion −μ log|t|+h_lim+o(1). Each required coefficient, the local parameter after any finite cover, and the comparison of frames must be specified before uniqueness applies. On the punctured curve other harmonic terms can remain. [[https://math.umd.edu/~pbrosnan/Papers/j3v2.pdf][Brosnan–Pearlstein, equations (4), (41) and Theorems 24, 76]].
+
+* Exact checks and mystery ledger
+:PROPERTIES:
+:ID: org:01a2430a-7f59-764c-a451-60c67969ab29
+:ADDED: [2026-12-04 Fri 14:51]
+:END:
+
+The [[file:stage6-family/README.md][native Ergodis replay]] checks the three projected ranks and a six-node interpolation control over 𝔽₇. A rational checker tests the flat-lift counterexample, CM parameters and multiplier. The period, divisor and current arguments above are characteristic zero. No Fano periods, height densities or integrals were estimated in the replay.
+
+| Question | Finding | Decisive remaining input |
+|----------+---------+-------------------------|
+| Can level and weight fix the source? | Interior signs exclude an ordinary scalar form; the filtered differential has six undetermined coefficients at most. | One normalized Fano period calculation giving six independent linear constraints. |
+| What converts the differential to a height? | The real lift contributes data lost by the pointwise filtered derivative. Equation (1) independently fixes the geometric source and scale. | Recover the real lift and compare the resulting current and frame with (1), or evaluate (1) directly. |
+| Can one symmetry fix an absolute constant? | Anti-invariance fixes the mixed archimedean anchor exactly at z=27 in a compatible frame. | Determine the full boundary terms for transport to z=−11. An absolute diagonal anchor remains open. |
+| Does this yield a leading-term test? | No regulator value at 176c2 follows. | Two diagonal normalizations and the three transported archimedean values, or an independent determinant calculation. |
+
+The common sign law gives both an obstruction and an anchor: it prevents descent of B to the untwisted coefficient system, but on the conjugation-stable CM fibre it pairs every logarithm in the mixed mean with its negative. The first economical period experiment would extract six coefficients of the sixth derivative of the projected Fano period in one fixed frame. Even full success there would leave the real lift and boundary comparison as separate tests.

@@ -623,10 +623,15 @@ Do not edit Paper B. Paper placement is decided after the cold read.
 
 [2026-12-04] [[file:report--heights-consolidated.org][Consolidated heights report]], [[file:stage5-replay-index.org][replay index]], [[file:review--cold-heights-consolidated.org][cold referee report]] and [[file:triage--cold-heights-consolidated.org][triage]]. All 41 manifests passed (378 entries). The referee recommends major revision of the standalone exposition. The five accepted major comments concern the theorem dependencies, the dyadic scalar, geometric coverage of the 11-adic certificate, diagonal height adjunction, and real-component/index conventions. The regulator remains open.
 
-* TODO Stage 6: family-route probe on X_0(3) (after Stage 5)
+* DONE Stage 6: family-route probe on X_0(3) (after Stage 5)
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 14:40]
 :ID: org:01a242f5-ce2e-707e-add1-7eb896f114df
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 14:51] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04, to follow Stage 5. Bounded theory probe (about
@@ -638,6 +643,8 @@ that invariant along the pencil, exactly where possible (Ergodis first),
 and test whether it is a modular form of the predicted weight and
 character for Γ_0(3). Deliver a go/no-go with the curvature normalization
 and the anchor constant stated. See literature-arch-tools.org route 2.
+
+[2026-12-04] The [[file:report--family-height-probe.org][family probe]] rules out the proposed scalar modular density, gives the signed relative curvature in the Stage 5 normalization and proves an exact mixed archimedean anchor at z=27. At that fibre the global diagonal ratio is 243 whenever the denominator is nonzero. The absolute diagonal value and the regulator at 176c2 remain open. [[file:stage6-family/README.md][Native checks and replay]].
 
 ** Supervisor review of Stage 5, 2026-12-04
 :PROPERTIES:
