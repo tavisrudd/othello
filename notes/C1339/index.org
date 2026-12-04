@@ -351,3 +351,11 @@ Gate: each item proved or certified with a replay bundle that names the
 Nix shell; the report states what single archimedean quantity per entry
 remains. No archimedean integration in this stage. Budget about three
 hours; report heavy before any run over about 15 minutes or 4 GiB.
+Addendum (Tavis, 2026-12-04): where current Ergodis cannot express an
+item, the preferred answer is a custom Ergodis kernel, not another tool.
+Write a kernel spec at notes/C1339/ergodis-kernel--<name>.org (exact
+problem family, input and output format, certificate and independent
+checker, how the solver reconstructs witnesses, expected size at this
+instance, and where it would live: ergodis core versus ergodis-private
+adapter). Then report state=question. Do not edit ~/src/ergodis or
+~/src/ergodis-private; implementation is routed separately after review.
