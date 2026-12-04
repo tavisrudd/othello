@@ -1,0 +1,366 @@
+#+title: C1331 — Fixed Hecke quotients and extraction of an even singular class at 29
+#+date: 2026-12-03
+
+The omitted-prime comparison on the two definite modules in Peng's
+period argument holds integrally and simultaneously at all the chosen
+auxiliary primes outside one finite set. This covers both parts of the
+version-specific lemma flagged in the [[file:report--strata-potential-addendum.org][strata audit]]. On the moving even
+module, a different argument gives an exact criterion for extracting a
+singular class without any loss of 29-adic precision. Neither argument
+constructs the geometric potential map.
+
+* The two applications really are on fixed modules
+:PROPERTIES:
+:ID: org:01a23eae-f336-7284-b3e8-e1f00dbf3c07
+:ADDED: [2026-12-03 Thu 18:33]
+:END:
+
+Write O for the integers of a strong coefficient field completed at a
+place over 29, and write t for a uniformizer. Peng fixes the definite
+spaces and all three compact levels in the first paragraph of the proof
+of Theorem 3.9.2, using Lemma 3.9.1. They precede the choices of m and
+the moving prime p. In the paragraph after (PI6) the author specifies
+the same definite septuple in Setup 3.7.2, with empty initial raising set
+and fixed omitted set S equal to the union of the two bad sets.
+Consequently both modules
+\[
+ D_i=O[\mathrm{Sh}(V^\circ_{n_i},K^\circ_{n_i})],\qquad i=0,1,
+\]
+are fixed finite free O-modules. Changing the local model at p changes
+the source of the potential map. Its definite target consists of these
+fixed modules. Read the *displayed* two comparisons in LTX24 v1,
+Lemma 4.2.4: both sides use these definite modules, with different
+Hecke algebras acting on them.
+
+For each i use the image B of the abstract Hecke algebra away from S in
+\(\operatorname{End}_O(D_i)\times O\), the second map being the actual
+period eigencharacter. This is a finite O-module. Choose finitely many
+Hecke expressions whose images span it over O, and exclude the rational
+primes under every place in their supports. Omitting all places over any
+other rational prime p still gives exactly B. On both sides the image of
+the eigenideal is exactly the kernel of the character coordinate of B.
+Thus the two quotients agree before reduction, modulo t, and modulo
+every power of t. One finite exclusion works for both ranks and every m.
+All finite exclusions may be imposed on the Chebotarev choices. This is
+specific to the primes needed for the contradiction and makes no claim
+about a previously specified exceptional prime.
+
+For the separate fixed odd cohomology quotient in (PI6) use the same
+argument with its own module and include its support in the exclusion.
+There is no extra fixed-prime omission on the odd side: by Peng's
+Definition 3.1.1 both bad sets contain every place over 2, 3, 11, the
+rational ramification set of F. These places exhaust the even bad set,
+since E=176c2 has good reduction away from 2 and 11. This verifies
+the use of the union rather than the odd bad set in this comparison.
+The comparison from a moving odd module back to the fixed one uses
+the integral intertwiner below. No finite-support argument
+is being applied to an infinite sequence of different source modules.
+
+* Uniform torsion concentration at 29
+:PROPERTIES:
+:ID: org:01a23eb2-bec7-7106-ac46-07ca76337740
+:ADDED: [2026-12-03 Thu 18:37]
+:END:
+
+Here the level quantifier in Peng's Definition 3.2.5 can be verified.
+Fix any of its standard indefinite spaces, finite enlarged omission set
+and permitted levels. At a rational prime split completely in F
+outside this set, the local group is a product of two copies of GL_N,
+and the level is hyperspecial in each. The Shimura datum is of abelian
+type (its adjoint datum is the unitary PEL adjoint datum). The variety
+is proper because the group is definite at the other infinite place.
+Its complex dimension is N-1. The Coxeter number of each simple
+factor is N, strictly below 29.
+
+For N=6, direct counting on the supplied model gives 21 points over
+the field of 23 elements. The two roots of the elliptic Frobenius
+polynomial modulo 29 are 15 and 17. Their ratio is 6; its powers
+with exponents from -5 to 5, omitting 0, give exactly
+{4,5,6,7,9,13,16,20,22,25} modulo 29. In particular none equals
+23. The curve descends to the rational numbers, so this test works
+in both split factors. Chebotarev applied to the finite joint field
+retains the data away from any prescribed finite omission set.
+
+For N=7, use the joint wild-inertia element from the
+[[file:report--two-place-globalization.org][two-place construction]]. On each of the two factors the six
+nontrivial 349th roots are distinct modulo 29; the last eigenvalue
+is one. The cyclotomic character on this element is one. In the
+finite joint normal closure the element fixes F, so its rational
+Frobenius class gives completely split testing primes q with
+q=1 modulo 29. At both factors no off-diagonal eigenvalue ratio
+equals q. Conjugation or a simultaneous scalar twist does not
+affect this test (inversion here preserves the inequality).
+There are infinitely many such q. It is legitimate to choose q
+after the finite omitted set and levels have been specified.
+
+This is exactly the genericity test in Yang–Zhu, Example 1.3. By
+their Theorem 1.5 and Conjecture 1.4 as proved there, ordinary
+and compactly supported mod-29 cohomology have complementary
+degree bounds; properness gives concentration in degree N-1.
+Localizing further at the full away-from-set ideal preserves this
+vanishing: the local spherical algebra at q is still present and
+its residue character is the one just tested. Scalar extension
+to an algebraic closure of the residue field detects vanishing.
+This proves Peng's Definition 3.2.5 with its full quantifiers.
+The coefficient sequence for multiplication by t now gives
+torsion-free middle integral cohomology on these localized generic
+fibres (in particular the preceding mod-t degree vanishes).
+This deals with the generic-fibre concentration used in the
+strata argument, and is not an application of Yang–Zhu to a
+singular special fibre.
+
+* Odd transport at the moving place is integral
+:PROPERTIES:
+:ID: org:01a23eb2-bec6-7284-979d-8d37c41dba01
+:ADDED: [2026-12-03 Thu 18:37]
+:END:
+
+For the special and hyperspecial odd-rank levels of Peng's Lemma
+3.4.7, use the two integral Hecke correspondences a (hyperspecial
+to special) and b (special to hyperspecial) in Liu et al.,
+Definition 5.8.1 and Lemma 8.1.7. They commute with the Galois
+action and all Hecke operators away from the moving place.
+On the localized hyperspecial cohomology the composite ba has
+unit determinant. Indeed, on each characteristic-zero spherical
+constituent its intertwiner scalar is given by Proposition B.4.3(1).
+Up to a power of the residue norm q it is a product of
+(alpha_i+alpha_i^{-1}+q+q^{-1}).
+Every factor is a unit: it factors as
+((alpha_i+q)(alpha_i+q^{-1})/alpha_i),
+and intertwining genericity (PI5) excludes the root -q and, by
+inversion, -1/q modulo t. Here q is a unit in O. The congruence on
+every constituent follows by comparing its global semisimplified
+residual Frobenius polynomial at this unramified hyperspecial place.
+The scalar formula holds after a coefficient extension, which
+detects the valuation of the determinant over O.
+
+The two cohomology lattices are free over O by the preceding
+concentration (for the special level include the moving prime in the
+omission set). The rational invariant-vector argument of Lemma 8.1.7
+identifies their ranks. In detail, a constituent with either maximal
+special level belongs locally to an unramified principal series.
+Intertwining genericity and B.4.3(1) select the same spherical
+constituent at both special vertices, with a one-dimensional
+invariant line at each. The residual Frobenius comparison needs
+equality of semisimplifications, which holds for the odd system,
+and uses local-global compatibility for the Frobenius-semisimplified
+parameter as in that lemma. Thus a is split injective over O, with
+left inverse ((ba)^{-1}b). Its complement has rank zero and is
+torsion free, hence vanishes. This supplies the integral level
+transport, equivariantly for the omitted-prime Hecke algebra and
+after every eigenquotient. Merely comparing ranks in characteristic
+zero would not have given that conclusion.
+
+* Even multiplicities need only be detectable
+:PROPERTIES:
+:ID: org:01a23eae-f336-7284-b3e8-e1efdf485ee6
+:ADDED: [2026-12-03 Thu 18:33]
+:END:
+
+Here is a weaker target than the freeness of every multiplicity in
+Peng's Proposition 3.6.3(6), sufficient for the final coordinate
+extraction in Theorem 3.9.2. The following is an algebra lemma, with
+explicit hypotheses each time it is applied to a moving level.
+
+Let T be a finite reduced local O-algebra, torsion free over O, and H
+a finite O-free T-module with commuting T-linear Galois action. Suppose
+there is a representation r into GL_d(T), absolutely irreducible
+modulo the maximal ideal. At every field factor of T[1/t], assume the
+actual representation on the corresponding component of H[1/t] is
+a sum of copies of the corresponding r, after extending scalars.
+Twist and conjugate r so that its orientation is that of H. Then
+\[
+               H\simeq T^d\otimes_T U,\qquad U=e_{11}H,
+\]
+with trivial Galois action on the multiplicity coordinate. Indeed,
+the T-linear span of r(G) is a subalgebra. Absolute irreducibility
+and Burnside give the full matrix algebra after reduction, and Nakayama
+gives it over T. Every relation among its matrices acts trivially on
+the generic fibre of H by the assumed isotypy, hence on H by O-freeness.
+This defines a unital matrix-algebra action. The matrix units give
+the displayed isomorphism, integrally and after arbitrary scalar
+extension. No assertion of T-freeness of U is required.
+
+Let A=O/(t^m) and fix a level-raising character T to A. Suppose the
+characteristic polynomials of r after specialization match those of
+the prescribed rank-six module R over A on a dense set of Frobenii.
+This identifies the two A-representations: by continuity and density
+their traces agree on the group, hence on its group algebra. Each
+image algebra is full by the preceding residual irreducibility argument.
+The kernel of each matrix representation of A[G] is the annihilator
+of the bilinear form (x,y) mapped to tr(r(xy)), by the perfect trace
+pairing on matrices. The common kernel therefore identifies the two
+matrix algebras, taking corresponding group elements to one another.
+Every A-algebra automorphism of a full matrix algebra is inner here:
+the images of its diagonal units split A^d into isomorphic free
+rank-one summands, and its other matrix units identify their bases.
+
+At the selected raising place assume R is unramified and Frobenius on
+R(-1) fixes one A-line pointwise with Frobenius minus one invertible
+on a complement. This is the specified *dual* even orientation: in
+Peng's notation R is the conjugate of the original class coefficient
+and R(-1) is its dual. The [[file:../C1308/report--joint-frobenius-and-period.org][prime-selection argument]] specifies a
+finite prime-to-29 operator with a simple fixed root there. Dualizing
+preserves this property. Tame inertia identifies singular cohomology
+of R tensor U_A with the fixed line tensored with U_A. For any element
+of this module there is an A-linear map U_A to A preserving its exact
+order. Indeed U_A is a sum of O/(t^j), with j at most m. A coordinate
+of maximal order followed by multiplication by t^(m-j) embeds that
+coordinate in A. Tensoring this map with R supplies a global
+Galois-equivariant coefficient map to R. This proves lossless
+coordinate extraction even for a nonfree multiplicity module.
+
+For instance take T=O[X]/(X(X-t^s)) and U=T plus O on the branch
+X=t^s, with s positive. Base change at X=0 modulo t^m gives
+U_A = A plus O/(t^min(s,m)). It has a shorter coordinate for m>s.
+The argument detects the exact order on that coordinate, too.
+
+This lemma has three limits in the application. One still needs the
+even T-valued lift on the actual level-raising Hecke algebra and a
+trace-compatible specialization to A. The comparison on the generic
+fibre must give actual isotypy. Finally, preserving the order of a
+singular localization is only the extraction step. At places away
+from p, Peng obtains his finite local conditions by first projecting
+the Abel–Jacobi class to a free even lattice in characteristic zero,
+then reducing. Replacing the last projection does not by itself
+prove the purity or the finite-condition assertion for that lattice.
+
+* The even multiplicity comparison and finite local conditions
+:PROPERTIES:
+:ID: org:01a23ec3-71e9-7115-9cad-4c8eba4ed84c
+:ADDED: [2026-12-03 Thu 18:55]
+:END:
+
+Here is the dependency check for Peng's Proposition 3.6.3. The
+deformation theorem (Liu et al., arXiv:2108.06998v1, Theorem 3.6.3)
+requires D0–D4. The base field F is unramified at 29, the
+six successive weights have width five and 29 is at least 14. The
+residual symmetric fifth is absolutely irreducible even over F(mu_29),
+and the fixed bad-place rigidity check is in the
+[[file:../C1308/report--order-two-at-29.org][admissibility calculation]]. At the added inert place (PI4) gives
+the unique residual raising pair in the prescribed normalization;
+the unramified even input supplies the other inertia condition.
+The uniform concentration proved above is D4, including subordinate
+levels. In this application the CM type induced from the imaginary
+quadratic subfield has that subfield as its reflex field. For the
+chosen primes, split in the real quadratic field and inert in the
+imaginary quadratic field, its local reflex completion is the
+unramified quadratic extension, as required by (PI3).
+
+The multiplicity argument avoids a circular nonvanishing claim. Use
+Liu et al., arXiv:1912.11942v3, §6.4. On the fixed unramified side
+the nonzero definite eigenspace is supplied by the period. Passing
+to the congruence ring imposes one element of the maximal ideal
+(the level-raising congruence), so the unramified free module still
+has nonzero quotient. The inertia-filtration surjection of Proposition
+6.3.1(4) then gives nonzero raised cohomology. Torsion freeness gives
+a characteristic-zero constituent. This justifies applying the
+deformation theorem on the raised side. Proposition 6.4.1 compares
+the two free ranks: its characteristic-zero count uses the actual
+rank-six comparison, Appendix D.2.3 and the equality of the types at
+the fixed minimal places in Lemma 6.4.2. The local subgroup at the
+raising place is the special maximal on the nonsplit even group.
+Peng's Theorem 3.6.2 allows the hyperspecial compact in the even group
+away from these places. These applications retain the period level
+requirements of his Lemma 3.9.1. Thus the rank equality in this
+argument gives the two integral isomorphisms in Proposition 6.4.1;
+it is stronger than equality of ranks after inverting 29. Peng uses
+them in Proposition 3.6.3(4–6). The fixed definite quotient comparison
+above supplies the additional omitted-prime step there.
+
+There is a shorter check on the regulator after projecting the fixed
+odd lattice (with a fixed denominator) to its character summand. Write
+H_0 for the free even cohomology lattice before reduction, oriented
+as in Peng. At a place above 29 the projected rational Abel–Jacobi
+extension is de Rham: apply Nekovář–Nizioł's potentially semistable
+regulator theorem to the cycle on the smooth generic fibre and
+then push out on coefficients. In its notation r=6, i=11, so
+2r-i-1=0 and the source is the homologically trivial K_0 regulator.
+Only this rational assertion is needed. If the cycle is homologically
+trivial after localization, first apply the characteristic-zero Hecke
+projector cutting out that localization on the cohomology in the
+two degrees concerned. It is a finite linear combination of
+algebraic Hecke correspondences over the coefficient field and kills
+the geometric cycle class. The rational regulator of the projected
+cycle has the required localized image.
+
+The even constituents at this prime are crystalline of weight -1:
+they have hyperspecial level, the even packet comparison and local
+compatibility apply, and Peng's Lemma 2.1.3 gives purity. Equivalently
+one can use good reduction of the even Shimura variety. On H_0 dual
+twisted by one the same purity excludes a crystalline Frobenius fixed
+vector. The Bloch–Kato local dimension formulas now give H_g=H_f for
+the rational even module. Taking the inverse image of H_f defines
+its integral finite condition. Reduction lies in the torsion
+Fontaine–Laffaille finite condition by Liu et al., Lemma 2.4.3(2);
+the weight interval contains zero and has width at most 27.
+Functorial pushout in that category preserves this condition.
+At other good places distinct from the raising place the even
+constituents are unramified of weight -1. Rational local H^1 vanishes
+by the local Euler characteristic and duality. Integral restriction
+to inertia vanishes there because, for an unramified free lattice,
+its first inertia cohomology is torsion free. This argument does not
+assert integral H^1 vanishes. At fixed bad places the named Selmer
+class is first multiplied by the fixed bad-place annihilator. At the
+raising place one uses the singular boundary, not this finite-condition
+argument.
+
+* What remains for central vanishing
+:PROPERTIES:
+:ID: org:01a23eae-f336-7284-b3e8-e1ee17ebffc6
+:ADDED: [2026-12-03 Thu 18:33]
+:END:
+
+The [[file:report--two-place-globalization.org][two-place globalization]] supplies the two local conditions at 349
+in the same global odd system, relative to Peng's local and global
+theta inputs. The [[file:report--localized-cohomology-29.org][rational comparison]] treats the congruent
+characteristic-zero constituents. The [[file:report--integral-boundary-29.org][boundary audit]] controls
+projection and fixed precision loss. The torsion-concentration hypothesis and the integral odd
+level transport are supplied above. The
+[[file:report--spherical-auxiliary-at-29.org][spherical refinement]] allows the printed prime-of-coefficients
+restriction in Setup 3.4.1 even on the odd side. With these inputs and
+the required period levels in Lemma 3.9.1, the potential-map identity
+of Propositions 3.7.7–8 is at the actual coefficient quotient and gives
+boundary exponent at least m minus the fixed period exponent. The odd
+projection introduces a further fixed lattice loss. This establishes
+the localized comparison route to the boundary estimate relative to
+the geometric results cited here. No moving denominator was assumed
+bounded simply because two rational representations were isomorphic.
+
+The global contradiction also needs a *single fixed nonzero definite
+period with every required even compact level* and raising primes
+detecting the named Fano class in that system. The construction checks
+spherical vectors at the two prescribed places above 349. For the
+full period one must use Lemma 3.9.1 or independently ensure that its
+local level prescription holds at every additional place at which
+globalization ramifies. The spherical cyclic-vector argument at 349
+only applies once the even distinguished member is spherical there.
+It does not by itself prove sphericity at the other places. The
+remaining end-to-end audit of this period and its joint use with the
+named-class construction is distinct from the cohomology comparison.
+This report does not certify the exact central value.
+
+* Sources and read depth
+:PROPERTIES:
+:ID: org:01a23eae-f336-7284-b3e8-e1ed12ebf788
+:ADDED: [2026-12-03 Thu 18:33]
+:END:
+
+- [[https://arxiv.org/abs/2509.18615v1][Peng, v1]], partial primary read, Definitions 3.1.1 and 3.1.9,
+  Setups 3.7.1–2, proofs of Propositions 3.5.2, 3.6.3, 3.7.8,
+  Definition 3.2.5, Lemma 3.4.7 and Theorem 3.9.2, especially (PI6) and (3.6)–(3.10).
+- [[https://arxiv.org/abs/2406.00624v1][Liu, Tian and Xiao, v1]], partial primary read, both displayed
+  quotient statements and proof of Lemma 4.2.4. See the strata
+  addendum for the later version and the scope of the citation.
+- [[https://arxiv.org/abs/2505.04329v2][Yang and Zhu, v2]], partial primary read, Example 1.3,
+  Conjecture 1.4 and Theorem 1.5 (Theorem 4.61).
+- [[https://arxiv.org/abs/2108.06998v1][Liu et al., Deformation of rigid conjugate self-dual Galois representations]],
+  partial primary read, Theorem 3.6.3 and D0–D4; this is the preprint
+  numbering for the patching input of Peng, Theorem 3.6.2.
+- [[https://msp.org/ant/2016/10-8/ant-v10-n8-p04-p.pdf][Nekovář–Nizioł, published version]], partial primary read, map immediately
+  before Theorem 5.9, its commutative diagram, and Remark 5.10.
+- [[https://arxiv.org/abs/1912.11942v3][Liu et al., v3]], partial primary read, Definition 2.4.2 and
+  Lemma 2.4.3 on finite conditions; Lemma 8.1.7 and Proposition
+  B.4.3(1) on the integral Hecke correspondences; §6.4 on integral
+  rank comparison. Appendix D.2.3 is used via Proposition 6.4.1. The new
+  matrix and fixed-image statements above have self-contained proofs.

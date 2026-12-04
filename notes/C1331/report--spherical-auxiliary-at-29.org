@@ -1,0 +1,126 @@
+#+title: C1331 — A spherical auxiliary representation at the coefficient prime
+#+date: 2026-12-03
+
+Peng's Setup 3.4.1 puts every auxiliary bad prime outside the coefficient
+prime, also when applied in odd rank. In Definition 3.8.1, (L2) only
+requires this for even rank. The [[file:report--two-place-globalization.org][two-place globalization]] using
+Proposition 5.1.5 as stated does not specify the odd representation at
+29. For 176c2 we can arrange spherical level there in the proof of
+globalization. This permits the use of the stronger printed setup
+without changing any of the three auxiliary local prescriptions.
+
+* A splitting character and spherical vectors
+:PROPERTIES:
+:ID: org:01a23ec0-0f95-70a4-ad30-749284ab98e0
+:ADDED: [2026-12-03 Thu 18:51]
+:END:
+
+The rational prime 29 is inert in each of the two quadratic fields
+of discriminants 12 and -11. The two unramified quadratic extensions
+of the local field are the same, so F is split over the sole place v
+of the real field above 29. The local group of the skew-Hermitian
+space is GL(6). The even input has good reduction there. Split local
+base change identifies the first local automorphic representation
+with the unramified representation of parameter dual to the even
+one. Thus it has a nonzero vector fixed by GL(6) of the local
+integers.
+
+The auxiliary unitary splitting character can also be unramified at
+29. For an explicit choice put k equal to the imaginary quadratic
+field of discriminant -11. Its class number is one: Minkowski's
+bound is less than 3 and the prime 2 is inert. On ideals prime to
+the different, with generator a, take the unitary ideal character
+\[
+   (a)\longmapsto
+   \left(\frac{a\bmod\sqrt{-11}}{11}\right)\frac{a}{|a|}.
+\]
+Here the parenthesis is the Legendre symbol in the residue field of
+order 11. Changing generator by -1 preserves the product. Together
+with its inverse archimedean type this defines a Hecke character.
+It is conjugate self-dual and restricts to the quadratic character
+of k on the rational ideles, as is seen on rational primes away
+from 11. Choose it or its inverse so that its local archimedean
+character is the one in Peng §5.1. Pull it back by the norm from F
+to k, using the complex identifications induced by k at both real
+places. This gives the required restriction to the real subfield
+and remains unramified at v. Choose the standard global additive
+character obtained by trace; it has conductor the local integers at v.
+In the split oscillator representation one can take the indicator
+of the integral lattice in the local polarization. GL(6) of the local
+integers preserves that lattice, its determinant has unit norm, and
+the splitting character is trivial on units. Thus this vector is
+hyperspecial-fixed. A change of local polarization transports the vector.
+
+* Keeping a nonzero global product while prescribing the level
+:PROPERTIES:
+:ID: org:01a23ec0-0f95-70a4-ad30-74916ad61e39
+:ADDED: [2026-12-03 Thu 18:51]
+:END:
+
+Use the construction in the proof of Peng, Proposition 5.1.5. Let S
+consist of the original auxiliary places, both archimedean places and
+v. At the original places take a nonzero tensor in the types constructed
+in that proof. At finite places a compact type projection only requires
+a finite sum on smooth vectors. At infinity use the prescribed lowest
+type in the algebraic compact-finite tensor product. Tensor with the
+two spherical vectors at v. Call the resulting nonzero local tensor u.
+We show that the image of u in the space of functions obtained by
+multiplying an automorphic form by a theta function is nonzero for some
+choices of data outside S. This is the point at which just averaging
+an already constructed period would be insufficient.
+
+First, evaluation at the group identity, varying the automorphic
+vector outside S, separates vectors of the local automorphic tensor
+factor at S. Indeed, vanishing for every outside vector implies that
+the resulting automorphic forms vanish at all points with S-coordinate
+the identity, by right translation outside S. Their left rational
+translates are dense in the adelic group by weak approximation at S.
+For the unitary group weak approximation also follows from its rational
+Cayley chart. Continuity then forces the forms to be identically zero,
+contrary to a nonzero tensor in the chosen automorphic realization.
+
+Second, evaluation of the theta sum at the identity, varying the
+Schwartz function outside S, separates local Schwartz functions at S.
+Given a nonzero such function, weak approximation in the underlying
+vector space gives a rational point x where its value is nonzero.
+Off S impose the translated integral lattice through x. At one
+additional finite place shrink the congruence neighborhood to x.
+The rational points satisfying all these conditions and the fixed
+finite S-supports lie in one fixed fractional-ideal lattice in the
+archimedean vector space, since all finite denominators are bounded.
+The archimedean Schwartz bound is summable on that lattice. Every
+point except x eventually disappears, and dominated convergence
+makes the theta sums tend to the prescribed nonzero value at x.
+
+On a finite-dimensional span, separating functionals span the dual.
+Apply the two assertions to the finite coordinate spans of u. The two
+outside choices vary independently, so some pair of evaluations has
+nonzero tensor pairing with u. The resulting finite linear combination
+of products is nonzero at the identity, has the original local types,
+and is already fixed at v. Take the cuspidal spectral component as in
+Proposition 5.1.5; the supercuspidal type at an original auxiliary
+place enforces cuspidality. Commutation of spectral projection with
+right translation preserves the hyperspecial invariance. Nonzero
+pairing for a sum also gives nonzero pairing for some choice of the
+input forms. The auxiliary representation of GL(6) at v is spherical.
+At the split place its conjugate base change, twist by the unramified
+splitting character, and direct sum with the trivial character are
+all unramified. This is the required assertion for the odd system.
+
+The proof uses the concrete lowest types and local theta inputs of
+Peng's construction. It imposes a spherical condition and does not
+prescribe an arbitrary unramified Satake character.
+
+* Reading boundary
+:PROPERTIES:
+:ID: org:01a23ec0-0f95-70a4-ad30-7490217cb4ca
+:ADDED: [2026-12-03 Thu 18:51]
+:END:
+
+[[https://arxiv.org/abs/2509.18615v1][Peng, v1]] was read at partial depth for Setup 3.4.1,
+Definition 3.8.1, the character convention in §5.1, Proposition 5.1.5
+and its proof, and the construction of both theta lifts in the proof
+of Theorem 5.1.8. The separation of the two evaluations above is an
+additional argument. The local compact types and theta correspondence
+at the original three places are those of the linked globalization
+report. No arithmetic computation at the moving prime enters here.

@@ -63,4 +63,8 @@ decisive computation or argument for each route; recommend one route.
 
 Compare the period-denominator, Selmer-vanishing and Peng routes after checking criticality at 3.
 
-The scoping report proves that 3 is the unique critical integer and identifies the Shalika-period input. Neither the effective period-denominator separation nor the localized cohomology and uniform integral boundary comparison at 29 is established. The next proof target is the latter comparison. [[file:report--central-vanishing-feasibility.org][Feasibility report]] (9bc71fd29).
+The [[file:report--central-vanishing-feasibility.org][scoping report]] identifies 3 as the unique critical integer. The [[file:report--localized-cohomology-29.org][rank-six and rank-seven comparison]] covers the congruent characteristic-zero constituents. The [[file:report--two-place-globalization.org][two-place construction]] supplies the auxiliary residual data, and the [[file:report--spherical-auxiliary-at-29.org][spherical refinement]] meets the coefficient-prime level requirement in Peng's Setup 3.4.1.
+
+The [[file:report--fixed-hecke-images-and-even-extraction.org][integral comparison and local conditions]] prove torsion concentration at every allowed level, integral odd transport, and the omitted-prime Hecke comparison on the fixed definite modules. This repairs the specific source mismatch in the [[file:report--strata-potential-addendum.org][strata audit]]. The [[file:report--integral-boundary-29.org][boundary calculation]] bounds the precision lost at the fixed odd lattice uniformly as the raising prime and modulus vary.
+
+The remaining end-to-end check concerns a fixed period at all prescribed levels and its joint use with the prime detecting the named Fano class. Exact central vanishing has not been certified on this card.

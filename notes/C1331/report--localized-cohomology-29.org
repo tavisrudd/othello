@@ -275,7 +275,14 @@ to the character on the identity component: otherwise its invariant
 weight line would give an invariant line in the irreducible six-block,
 contrary to dimension and regularity. For the disconnected components,
 translate the weight hull by the character weight and use the preceding
-exposed-vertex argument for the six-block. Finally the pro-seven scalar
+exposed-vertex argument for the six-block. Write l for the character of the cohomological line. To compare
+l(h) and chi(h), test spectral containment at ht with t in the
+connected maximal torus. On the line l(t)=chi(t), and its torus
+weight occurs nowhere in the six-block by Hodge–Tate regularity.
+The element h is scalar on that block. For generic t its six
+eigenvalues at ht therefore cannot equal l(h)chi(t). Spectral
+containment forces l(h)=chi(h), without assuming a residual
+identification of the cohomological line. Now the pro-seven scalar
 separates the possible finite character discrepancy on the one-dimensional
 space: a nontrivial discrepancy at any g, tested on seven elements gh^j,
 would force seven distinct eigenvalues in the six-dimensional block.
