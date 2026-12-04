@@ -1,0 +1,81 @@
+#+title: C1336 — Marked association classification over the ground field
+#+date: 2026-12-03
+
+* Result
+Write p(A) for the vector of signed complementary determinant products of
+[I | A] and C(A) for its row space, in the common coordinate labelling e.
+For any field and any square systematic comparison block B, if C(A) is
+[2m,m,m+1] MDS and m ≥ 2, the following are equivalent, conditional on
+Loewy's no-cut principal-minor theorem:
+
+1. There is one c ≠ 0 such that pσ(A)=c pσ(B) for every ordering σ.
+2. C(B) is a coordinatewise nonzero scaling of C(A) or of the Euclidean dual C(A)⊥.
+
+Only 1 ⇒ 2 takes Loewy's theorem as an argument. The two separate terminals
+for 2 ⇒ 1 hold over every field at every size, for arbitrary A and B.
+An all-zero raw tensor is allowed in these separate scaling implications.
+On the MDS locus its base coordinate is nonzero and defines a projective
+point. Coordinates stay marked and the field action in this theorem is
+the identity.
+
+* Proof and Lean declarations
+All names below are in the namespace =RelativeConicArcs.AMELU=.
+- In =SystematicRowScalingConverse=,
+  =exists_row_column_scaling_of_markedDiagonallyEquivalent= evaluates the
+  coordinate scaling on systematic basis words. It yields B=LAR with
+  L the inverse left-half scale and R the right-half scale.
+- In =SystematicAssociationScaling=,
+  =systematicAssociationCoordinate_row_column_scaling= proves
+  pσ(B)=(det L)(det R)pσ(A). Left multiplication of [I | A] contributes
+  det(L) twice; the complementary columns supply det(L)⁻¹ det(R).
+- In =SystematicDualAssociation=, =det_ne_zero_of_markedDualCode_equivalent=
+  excludes a singular A whenever a marked scaling takes the dual onto a
+  code with the same systematic half. For any nonzero v with Av=0,
+  (0,v) is a dual word. Its image would be a nonzero graph word with first
+  block zero. =systematicAssociationCoordinate_galeDual_scaling= computes
+  pσ(−A⁻ᵀ)=((-1)^m/det(A)^2)pσ(A) using invariance of the normalized
+  coordinates and the base-coordinate ratio.
+- In =MarkedAssociationClassification=, the two reverse implications are
+  =systematicAssociation_proportional_of_markedEquivalent= and
+  =systematicAssociation_proportional_of_markedDualEquivalent=. The scalar
+  is inverted when writing pσ(A) as a multiple of pσ(B).
+  =systematicAssociation_proportional_iff_markedEquivalent_or_dual=
+  joins these with =systematicRowCode_equivalent_or_dual_of_proportional=
+  from =MarkedSystematicCodeEquivalence=.
+
+* Independent review
+A fresh source referee recommended acceptance. The review checked the
+factor and its orientation in each branch, characteristic two, singular
+blocks, preservation of labels, and the distinction between a zero raw
+vector and a projective point. We incorporated the suggestion to state the
+full scope of the code-to-tensor direction in the verification appendix.
+
+* Mystery ledger
+The ej + tt closeout separates the assumptions of the two implications.
+No reconstruction principle or distance hypothesis is used to show
+invariance in either code-to-tensor branch. The seemingly necessary
+determinant assumption in the dual branch follows from its support
+obstruction on the common systematic half. The direct scaling identity
+even allows zero right-hand column factors as a raw polynomial identity.
+Projective equivalence of marked codes still uses invertible multipliers.
+
+The two determinant factors have different origins. Complementarity uses
+each column once in the scaling formula. The square in the Gale factor
+is the ratio of inverse-transpose and original base determinants.
+For a nonzero MDS base the common factor in p(A)=c p(B) is forced already
+by that coordinate. No scalar or singular-block ambiguity remains under
+the respective hypotheses.
+
+The next unverified classical step is a single field automorphism applied
+to all the coordinates. One can transport both the signed determinant
+products and the actual row code under the same automorphism, then take
+its orbit using this biconditional. The quantum LU implication remains
+the separate conductor and imported rigidity argument.
+
+* Source validation
+The row/column converse is 02bdb28cb, determinant scaling e1fcef87d,
+dual support and Gale scaling 657934510, and the combined biconditional
+542f66e7d. The sequential build checked all four modules and their exact
+target traces. The revised manuscript is at 01483d832. The compiled
+40-page PDF has SHA-256
+dccd7bfef30e7ed9736148276aa8dc6bcbc4203249716f0e1b0ee172e601b851.
