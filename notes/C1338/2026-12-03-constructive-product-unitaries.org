@@ -1,0 +1,101 @@
+#+title: C1338 — Exact local unitaries for marked code equivalence
+#+date: 2026-12-03
+
+* Result
+Let C have dimension m in K^(2m), for any finite field K. If an
+invertible coordinatewise scaling carries one common field automorphism's
+image of C or its Euclidean dual onto D, a product of explicit single-site
+unitaries takes the equal-phase vector of C exactly to that of D. The
+coordinate labels stay fixed. This proves item 3 implies item 1 of the
+paper's association theorem. The proof applies to half-dimensional linear
+codes with arbitrary minimum distance.
+
+For any nontrivial complex additive character χ of K, the same
+single-site matrix F(y,x)=χ(yx)/√q on each of the 2m sites implements
+duality. Its output amplitude at y is q^(-3m/2) times the sum of
+χ(x·y) over C. Twisting and scaling are forward basis permutations;
+amplitudes transform by the inverse permutations. In the dual branch
+the construction applies Fourier, the common automorphism, then scaling.
+
+On a common systematic chart the C1337 Galois-orbit criterion therefore
+supplies a fixed-party product unitary under the MDS hypothesis, m ≥ 2
+and the explicit no-cut reconstruction input. Constructing a unitary from
+the code transformation itself uses neither MDS nor reconstruction.
+The implication from a given local unitary back to a marked transformation
+still uses rigidity and the additive-conductor argument in the manuscript.
+
+* Lean entry points
+The authoritative modules are under =lean/RelativeConicArcs/AMELU/=.
+All the declarations below use the namespace =RelativeConicArcs.AMELU=.
+
+- In =FiniteFieldFourierMatrix=, =finiteFieldFourierMatrix_isUnitary= proves
+  column orthonormality. The module also supplies a nontrivial character
+  over every finite field.
+- =CodeFourierCharacterSum= identifies the Fourier support of a submodule
+  with its Euclidean dual. =EqualPhaseFourierDuality= packages the normalized
+  identity as =genericLocalAction_fourier_equalPhaseState_dual=.
+- =EqualPhasePermutationAction= realizes field automorphisms and invertible
+  coordinate multipliers as exact actions on the amplitudes.
+- =MarkedCodeStateLocalEquivalence= proves
+  =fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual= and
+  =fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit=.
+  =FixedPartyUnitaryTransport.locallyUnitaryEquivalent= sends the fixed-party
+  witness to the existing general equivalence relation with the identity
+  party permutation and phase one.
+
+* Independent read
+A fresh Astra referee read checked row/column orientation, the tensor and
+state normalizations, the extension-field character kernel, composition
+order, hypotheses and the boundary with the unformalized reverse implication.
+The recommendation was acceptance with one optional clarification. The
+paper now gives the surjectivity argument for character cancellation and
+its PDF was rebuilt at =f6a7d45d1= after the main update =569d2efd6=.
+
+* Mystery ledger
+The ej + tt pass asked whether the choice of character, the half-rate
+assumption or the phase could hide another hypothesis in the construction.
+
+- Over an extension field a nontrivial additive character can have a
+  kernel. For y outside C⊥ the K-linear functional x ↦ x·y on C is
+  onto K; its pullback of χ is therefore nontrivial and sums to zero.
+  This settles the Euclidean-dual question, including characteristic two.
+  Every allowed χ produces exactly the same target vector.
+- The factor q^(-m) from the 2m local kernels cancels #C = q^m on the
+  dual. The remaining amplitude is the specified positive q^(-m/2).
+  There is no stabilizer-phase correction. Half dimension permits the
+  same state normalization for both supports. MDS plays no role in this
+  step.
+- No unresolved witness choice affects the forward implication. In the
+  reverse direction the missing formal step is to use a nonzero
+  Frobenius sector of an additive Clifford block to extract an invertible
+  coordinate multiplier between the appropriate twisted code and target
+  (or dual). This is a separate Lean target. The observations above were
+  sought as part of C1338 and belong on this card.
+
+* Verification and release
+The character sum (=422b177ad=), single-site Fourier matrix (=d38717e72=),
+permutation actions (=0ec9daf3b=), tensor Fourier identity (=5dee41cba=)
+and assembled fixed-party theorem (=a48e0c2e9=) built in the guarded
+authority checkout. The MDS semantic and axiom gates at =8624095a3=
+passed, and all 159 sets matched the registered axiom inventory at
+=0f17065d6=. The four additions use only =propext=, =Classical.choice=
+and =Quot.sound=.
+
+The paper and formal release at =aefed959f= verified 24 public artifacts
+and 103 formal artifacts. All nine evidence bundles replayed and the
+paper-facts checker returned zero errors and its existing warning for
+the generated bibliography. The PDF has SHA-256
+=290ce8cdee92b15aef0e0ffd983ca6dcee6178a17a8a077871dda7939017b6da=.
+
+Two strict exports to the standalone finitegeom repository reproduced
+the same bytes. The local forward commit =af763be= built all five new
+modules and the MDS gate, passed exact MDS and AME trace checks, and
+reproduced every one of the 159 source axiom sets. The affected trust
+surface had zero findings; the broad scan also reported 81 pre-existing
+findings outside this change.
+
+The standalone paper export at local commit =a2989f9= verified all 56
+exported files, rebuilt the 40-page PDF byte-for-byte and independently
+replayed all nine evidence bundles. The release manifests match. The
+paper mirror verified the public profile; the 103 formal artifacts were
+checked in the authority checkout. Both standalone commits remain local.

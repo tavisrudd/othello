@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1338
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author selected the constructive quantum implication after C1337.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 20:45]
   Note: Prove exact equal-phase state transport for local permutations and the finite-field Fourier transform, and compose the marked cases.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 21:08]
+  Note: Five guarded Lean modules, all 159 audited declarations, both local exports and both nine-bundle replays verified. Report in notes/C1338.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -37,10 +41,16 @@ Construct local unitaries for marked semilinear code equivalence and Fourier dua
 Own the AMELU local permutation, Fourier, character-sum and state-action leaves,
 MDS gate and trust facts, paper coverage and both local exports.
 
-* TODO Construct local unitaries for marked semilinear code equivalence and Fourier duality in Lean
+* DONE Construct local unitaries for marked semilinear code equivalence and Fourier duality in Lean
 :PROPERTIES:
 :ID: org:01a23f27-45a5-72d1-9969-73fab71a40d0
 :ADDED: [2026-12-03 Thu 20:44]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 21:08] \\
+  Exact fixed-party transport and tensor Fourier duality checked. Both standalone builds and the fresh referee read passed.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Use the existing amplitude, Euclidean dual and unitary predicates. Supply
@@ -48,5 +58,6 @@ nontrivial characters and unitary matrices over every finite field, prove the
 normalized Fourier dual-state identity, and compose with marked twist/scaling
 without permuting parties. Verify the gates, cold-read and replay both local exports.
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+[[file:2026-12-03-constructive-product-unitaries.org][Proof, verification and release report]].
+The assembled theorem is at =a48e0c2e9= and its standalone finitegeom
+export is at =af763be=.
