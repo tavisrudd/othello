@@ -9,7 +9,8 @@ manuscript cites: the six-arc/MDS/CSS/AME dictionary, the stabilizer
 dictionary and the character realization behind the Pauli phase correction,
 the diagonal multiplier line and nullity test, the exact fixed-party carrier
 dichotomies with their generalized Reed--Solomon and order-16464 instances,
-the systematic block orbit and principal minor identities, the coset and syndrome geometry, the admitted-pencil quotient and its
+the systematic block orbit, signed association coordinates, principal-minor
+identities, the coset and syndrome geometry, the admitted-pencil quotient and its
 projective, local-Clifford, and local-unitary classifications, the
 Frobenius-sector divisors of the twisted pencil, the marginal-moment
 separator, the fixed-party logical phase, the four-copy separator at
@@ -61,6 +62,19 @@ open RelativeConicArcs.AMELU
 #print axioms principalMinor_eq_map_of_entrywise_diagonal_similarity
 #print axioms principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity
 #print axioms principalMinor_offDiagonal_neg_transpose
+
+-- Signed complementary minors and principal minors in a systematic chart.
+#print axioms systematicAssociationCoordinate_one
+#print axioms systematicAssociationCoordinate_eq_det_mul_principalMinor
+#print axioms normalizedSystematicAssociationCoordinate_eq_principalMinor
+#print axioms normalizedSystematicAssociation_eq_iff_principalMinors_eq
+#print axioms det_principalColumnSelection
+#print axioms det_splitColumnMatrix
+#print axioms exists_associationExchangeIndices_eq_of_balanced
+#print axioms offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced
+#print axioms normalizedSystematicAssociationCoordinate_galeDual
+#print axioms associationExchangeIndices_balanced
+#print axioms exists_associationExchangeIndices_eq_iff_balanced
 
 -- Exact fixed-party transversal carrier and its instances.
 #print axioms genericCSSLabel_lowerDualityShear

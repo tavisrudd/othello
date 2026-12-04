@@ -3,6 +3,8 @@ import RelativeConicArcs.Gates.AMELUDictionary
 import RelativeConicArcs.Gates.AMELUStabilizerDictionary
 import RelativeConicArcs.AMELU.DiagonalIsoduality
 import RelativeConicArcs.AMELU.SystematicFrobeniusOrbit
+import RelativeConicArcs.AMELU.AssociationPrincipalMinor
+import RelativeConicArcs.AMELU.BalancedExchangeCardinality
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
 import RelativeConicArcs.Gates.AMELUPencilClassification
@@ -62,6 +64,12 @@ The closure carries, unconditionally:
   the corresponding principal-minor covariance under diagonal similarity
   and transpose-diagonal similarity and the invariance under negative
   transpose and exchange of the two off-diagonal blocks;
+* the identification of normalized signed complementary minors of a systematic
+  generator matrix with the principal minors of the off-diagonal matrix built
+  from its invertible systematic block and inverse, including realization of
+  precisely the balanced index subsets and vanishing on all unbalanced
+  subsets. The normalized coordinates are invariant under the systematic
+  Gale dual operation;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on

@@ -39,9 +39,14 @@ cross-ratios classify the block up to row and column scaling and commute with a
 field automorphism. Every principal minor transforms by the same field
 automorphism under diagonal similarity or transpose-diagonal similarity.
 Exchanging and taking the negative transpose of the off-diagonal blocks
-preserves all principal minors. The identification of principal minors with
-signed complementary Plücker products and their converse classification are
-proved in the manuscript. The closure also proves the coset and syndrome geometry of translated
+preserves all principal minors. For an invertible systematic block over a
+field, the normalized signed complementary Plücker products are principal
+minors of the matrix with off-diagonal blocks given by the systematic block
+and its inverse. Equality of the normalized products is equivalent to equality
+of all principal minors, including the vanishing minors with unequal block
+sizes. The normalized products are invariant under passage to the
+systematic Gale dual. The manuscript uses this bridge and Loewy's theorem to
+classify the marked states. The closure also proves the coset and syndrome geometry of translated
 equal-phase states, the algebraic pencil quotient and its four-branch
 reduction, the Frobenius-sector divisors of the twisted pencil with their
 disjointness and field-automorphism equivariance, the marginal-moment algebra,
@@ -84,7 +89,8 @@ dictionary, the stabilizer dictionary and character realization, the diagonal
 multiplier line and nullity test, the exact fixed-party carrier dichotomies
 with their generalized Reed--Solomon and order-16464 instances, the encoder
 conversions and equal-phase rigidity imported from the companion paper, the
-systematic block orbits, the principal-minor identities, the coset and syndrome
+systematic block orbits, the signed association coordinates and principal-minor
+identities, the coset and syndrome
 geometry, the admitted-pencil quotient and its
 classifications, the Frobenius-sector divisors, the marginal-moment separator,
 the fixed-party logical phase, the four-copy separator, the transport divisor,

@@ -850,6 +850,17 @@ terminals = [
   "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity",
   "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity",
   "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose",
+  "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one",
+  "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor",
+  "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor",
+  "RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq",
+  "RelativeConicArcs.AMELU.det_principalColumnSelection",
+  "RelativeConicArcs.AMELU.det_splitColumnMatrix",
+  "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_of_balanced",
+  "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced",
+  "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual",
+  "RelativeConicArcs.AMELU.associationExchangeIndices_balanced",
+  "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced",
   "RelativeConicArcs.AMELU.diagonalMultiplier_ne_zero_at",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_self_eq_span_one",
@@ -940,6 +951,61 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometryAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.associationExchangeIndices_balanced"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.det_principalColumnSelection"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.det_splitColumnMatrix"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_of_balanced"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.systematicCrossRatios_map"
