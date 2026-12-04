@@ -596,3 +596,17 @@ qualifier to "To our knowledge, ..." (MathSciNet still NOT COVERED, so the quali
 | `README.md` (this paper)                            | no novelty sentence; not edited                               |
 | `papers/summary/ABSTRACTS.md` (Paper B entry)       | **stale**: quotes the old dated sentence; not an allowed path |
 | `notes/cubic-threefolds/findings.org`               | not inspected, not edited                                     |
+
+
+## December 4 revision. Discrete local conditions and the normalized leading coefficient
+
+This is a source check for B21 and the fixed coefficient prime in B18–B19. No new priority search or novelty assertion enters the revision. Full-text reads added in this round: zero. The following were consulted in part in the published editions, from the cached PDFs.
+
+| Source | Passages and use | DOI and SHA-256 |
+|---|---|---|
+| Bloch and Kato, *L-functions and Tamagawa numbers of motives* | Theorem 4.1(iii), §§5.5–5.15 and pp. 382–383. Integral exponential and the positive-rank, weight −1 formula with the height pairing. | `10.1007/978-0-8176-4574-8_9`, `ec89c6436c7e16580791eddd562c8c04a12442d8a8484f8ac75c5ea8dc04f5e5` |
+| Dummigan and Watkins, *Critical values of symmetric power L-functions* | §§2–4, pp. 133–142. Image condition for the discrete quotient, period and local measures. On p. 140 the displayed definition immediately before Lemma 3.4 gives order one on three interchanged monomial pairs. The reversal concerns the symmetric fifth at this twist. The authors' central-value formula assumes analytic rank zero. | `10.4310/PAMQ.2009.v5.n1.a4`, `21b3629bafcf1b9814a94126ef563254c7dc9bf3bb07de106f792c07927f490c` |
+| Künnemann, *Height pairings for algebraic cycles on abelian varieties* | §§1.2–1.4 and Corollary 1.7. Height and its normalization under finite extension. | `10.1016/S0012-9593(01)01068-0`, `0b03cc6d1896d4f530978c16e0577b31ac6be3e94e33827713fd63e6436c2f55` |
+| Burns and Flach, *Tamagawa numbers for motives with (non-commutative) coefficients* | §§3.2, 3.4 and 4.3. Height trivialization and the integral determinant-line formulation of the conjecture. | `10.4171/dm/113`, `d9caa72585d3ae77f34fd1798289345ca2d7a0f4284933c1c0945cb0f0994e5b` |
+
+Peng (arXiv:2509.18615v1, partial, cached PDF and author’s arXiv HTML, SHA-256 `795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664`), Lemma 2.3.4, Definitions 3.2.5, 3.6.1 and 5.1.6, Hypothesis 3.2.3, Proposition 3.2.4, Lemma 5.1.7 and Theorem 5.1.8. The cofinite statement and the theorem at an admissible place have distinct quantifiers. Paper B supplies its own inert witness at 13 and its own localized packet and integral arguments. The residual scalar alternative in (Λ4-1) concerns the image modulo 29. The square convention for the inert witness is that of Liu–Tian–Xiao–Zhang–Zhu, *On the Beilinson–Bloch–Kato conjecture for Rankin–Selberg motives*, Notation 2.6.2 (partial, see record 52 for archived source details).

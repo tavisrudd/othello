@@ -5,7 +5,20 @@ Write \(F^+=\mathbf Q(\sqrt3)\), \(F=F^+(\sqrt{-11})\), and let
 \(c\) denote CM conjugation. Assume that \(L(\Sym^5E/F,3)\ne0\).
 We use the unitary normalization of \cite[(3.1)]{Peng}, so that
 this is central nonvanishing for the rank-six cuspidal base change
-\(\Pi_0\) at \(1/2\). The signatures of the Shimura data used below
+\(\Pi_0\) at \(1/2\). In this normalization
+\(\rho_{\Pi_0,29}(3)=\Sym^5 V_{29}(E)(-2)|_{G_F}\), up to
+isomorphism, and \(\mathbf Q\) is a strong coefficient field
+\cite[proof of Corollary~5.1.9]{Peng}. Peng's Theorem~B
+\cite[Theorem~5.1.8]{Peng} is formulated at each admissible coefficient
+place. Its cofinite admissibility lemma gives no test for membership at
+29. Table~\ref{tab:peng-admissibility} gives the tests at this prime.
+Peng's proof also uses Hypothesis~3.2.3 in ranks six and seven.
+The proof of his Proposition~3.2.4 refers this case to a sequel to
+Kisin--Shin--Zhu. Here we establish the packet comparison on the two
+localizations used in the argument and check the integral specialization
+separately.
+
+The signatures of the Shimura data used below
 are \((N-1,1)\) at the distinguished real place and \((N,0)\) at
 the other, with trivial algebraic coefficients. The auxiliary period
 is on totally definite groups of the same ranks.
@@ -98,17 +111,19 @@ nonzero local Fourier--Jacobi functional. Keep the prescribed
 type at \(p_*\). At both real places the lowest types are
 \(\det_1^4\det_2^{-3}\) for the contragredient auxiliary lift and
 \(\det_1^3\det_2^{-3}\) for \(\sigma_0\), as in Peng's proof.
-Proposition~5.1.5 of \cite{Peng} globalizes the types at all three
-finite places together. Its global theta lift has base change
-\((\mathrm{BC}(\bar\sigma_1)\otimes\mu^{-1})\boxplus1\)
-and a nonzero period with \(\pi_0\), by
-\cite[Lemma~5.1.4]{Peng}. Here \(\bar\sigma_1\) and the splitting
-character \(\mu\) use Peng's theta convention. At each \(q_i\) the
-splitting twist cancels and gives the prescribed parameter. The
-six-dimensional global block is cuspidal since its local component
-at \(q_1\) is supercuspidal.
 
-We give the spherical refinement of this globalization at 29.
+\begin{lemma}[Spherical globalization at \(29\)]\label{lem:spherical-globalization-29}
+With the even system and prescribed types at \(p_*,q_1,q_2\) and the
+real places just constructed, the argument of
+\cite[Proposition~5.1.5]{Peng} gives a
+cuspidal \(\sigma_1\) with nonzero Fourier--Jacobi period and a
+hyperspecial-fixed vector at the place of \(F^+\) over \(29\).
+Its theta lift \(\pi_1\) has nonzero period with \(\pi_0\) and
+base change \((\mathrm{BC}(\bar\sigma_1)\otimes\mu^{-1})\boxplus 1\),
+unramified at both places of \(F\) over \(29\).
+\end{lemma}
+
+\begin{proof}
 The two quadratic fields are both inert at 29, so \(F/F^+\) is split
 at the place \(v\) over 29. The even representation there is
 spherical. An unramified local splitting character is available:
@@ -154,10 +169,17 @@ lattice, so the sums tend to the nonzero value at the chosen point.
 On the finite coordinate spans of the local tensor these two families
 of functionals span the dual spaces. A pair thus detects the tensor,
 and the global product is already hyperspecial-fixed at \(v\).
-Cuspidal projection in Peng's argument preserves this invariance,
-and the original supercuspidal type forces cuspidality of the
-resulting constituent. Its split local base change, splitting twist
-and sum with the trivial character are all unramified at 29.
+Cuspidal projection in Peng's argument preserves this invariance.
+The original supercuspidal type forces cuspidality of the resulting
+constituent. The global seesaw identity \cite[Lemma~5.1.4]{Peng} gives
+the nonzero period of its theta lift with \(\pi_0\). Here
+\(\bar\sigma_1\) and \(\mu\) use Peng's theta convention. At each
+\(q_i\) the splitting twist cancels and gives the prescribed
+parameter. The six-dimensional global block is cuspidal since its
+local component at \(q_1\) is supercuspidal. Its split local base
+change, splitting twist and sum with the trivial character are all
+unramified at 29.
+\end{proof}
 
 Choose fixed neat levels supporting a definite period vector
 \(f\) with \(P(f)\ne0\). At places bad only for the odd member, a
@@ -176,12 +198,15 @@ period vector and a sufficiently large coefficient ring of integers
 and the precision.
 
 \begin{theorem}[Actual packet comparison]\label{thm:actual-packet-comparison}
-Let \(G=\operatorname{Res}_{F^+/\mathbf Q}U(V_N)\) be any of the
-standard indefinite inner forms of signature as above. Take any
-allowed neat level \(K\), and localize at the residual spherical
-eigencharacter of the designated rank-\(N\) system away from a finite
-set containing its bad places, the coefficient prime and the places
-of nonhyperspecial level. For every contributing automorphic
+Let \(N\in\{6,7\}\), let \(G=\operatorname{Res}_{F^+/\mathbf Q}U(V_N)\) be
+a standard indefinite inner form of signature as above, and let
+\(\Sigma\) be any finite set of places of \(F^+\) containing the
+ramified places of the datum and the designated rank-\(N\) system,
+and the places over \(29\). Take a neat level of the form
+\(K=K_\Sigma\prod_{v\notin\Sigma}U(\Lambda_v)(\mathcal O_{F^+,v})\),
+where \(\Lambda_v\) is a self-dual lattice at \(v\). Localize at the
+designated residual spherical eigencharacter away from \(\Sigma\).
+For every contributing automorphic
 representation \(\pi\) write \(D_\pi=\rho_{\mathrm{BC}(\pi),29}\)
 in Peng's normalization. If the base change is cuspidal, its tower
 middle-cohomology multiplicity space is \(D_\pi^c\). Otherwise
@@ -427,3 +452,52 @@ multiplication by \(\varpi\) and finite generation give integral
 vanishing in all other degrees and torsion-freeness in degree
 \(N-1\), hence freeness over \(\mathcal O\).
 \end{proof}
+
+The place \(29\) of the strong coefficient field \(\mathbf Q\)
+is admissible for \(\Pi_0\) in the sense of
+\cite[Definition~5.1.6]{Peng}. The tests below use
+\(F_{\mathrm{rflx}}=F\) and \(F_{\mathrm{rflx},+}=F^+\), since
+\(F/\mathbf Q\) is Galois.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.76\linewidth}@{}}
+\toprule
+Condition & Witness at \(29\) \\
+\midrule
+\((\Lambda1)\) & \(29\ge 4\cdot3+2\). \\
+\((\Lambda2)\) & The omitted places \(\Sigma^{\Pi_0}_+\) lie over \(2,3,11\). \\
+\((\Lambda3)\) & The residual symmetric fifth is absolutely irreducible.
+The fifth symmetric power of the Weil pairing, with twist \((-2)\),
+gives the perfect lattice pairing into \(\Z_{29}(1)\). \\
+\((\Lambda4\text{-}1)\) & The elliptic image over \(F\) contains \(-I\) on
+\(E[29]\), which acts by \(-1\) on the residual twisted fifth power. \\
+\((\Lambda4\text{-}2)\) & The inert Frobenius class at \(13\) has cyclotomic
+residue \(13\). Its square has simple root \(1\) and omits \(-13\) on
+the twisted fifth power. \\
+\((\Lambda5)\) & The even representation is rigid for
+\((\Sigma^{\Pi_0}_+,\varnothing)\) by Lemma~\ref{lem:even-rigidity-29}.
+The residual symmetric fifth remains absolutely irreducible over
+\(F(\mu_{29})\). \\
+\((\Lambda6)\) & The split Frobenius test at \(23\) in the proof of
+Theorem~\ref{thm:actual-packet-comparison} gives cohomological
+genericity for every standard indefinite form and level in the
+definition, with any finite enlargement of the omitted set. \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-prime witnesses for admissibility of the even system.}
+\label{tab:peng-admissibility}
+\end{table}
+
+For the scalar condition, the two elementary unipotents in the proof
+of Theorem~\ref{thm:actual-packet-comparison} generate
+\(\SL_2(\F_{29})\), which is perfect and survives the abelian base
+changes to \(F\) and \(F(\mu_{29})\). The pairing is perfect since
+\(5!\) is a unit. For \((\Lambda4\text{-}2)\), the Frobenius
+at \(13\) lies over a split place of \(F^+/\mathbf Q\) inert in
+\(F/F^+\). Its polarized residual image has order prime to \(29\):
+its square acts on the rank-six lattice with the six distinct roots
+\(24,7,25,23,20,1\), and the scalar component has prime-to-\(29\)
+order. The squared image is the operator \(h_\gamma\) of
+\cite[Notation~2.6.2]{LTXZZ}. These roots and \(13^2\ne1\) modulo
+\(29\) verify all four conditions of \cite[Lemma~2.3.4]{Peng}.

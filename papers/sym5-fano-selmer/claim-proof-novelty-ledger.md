@@ -750,6 +750,16 @@ replaces that remark with the proof recorded in B17–B20.
   recorded in B14. The seven-adic rank comparison uses B1 after
   the analytic proof, with no comparison of Selmer ranks at 7 and 29.
 
+**December 4 revision to B18–B20.** The fixed-prime argument now gives spherical globalization separately (`lem:spherical-globalization-29`) and states the levels in the actual packet comparison. Peng's Theorem 5.1.8 quantifies over each admissible place. Table `tab:peng-admissibility` checks Definition 5.1.6 for this even representation, using the inert Frobenius class of 13 for the simple residual fixed line. The restricted packet comparison and the integral diagonal-cycle reciprocity remain part of the manuscript's proof. Lemma `lem:singular-specialization` derives base change for the singular group by keeping the full tame coinvariant quotient, including its torsion. Table `tab:singular-lattices` identifies the lattices and the Hecke action. The central-derivative producer supplies the bound in `lem:central-derivative`.
+
+**Computational review of B11–B12.** The supplement's `producer-audit.md` traces the conductor, named Frobenius value, Gauss sum, Euler factors, bin moments and complex enclosure, and the one-sided pruning inequalities for the unit enumeration. The direct finite control `moment-check.py` checks the C++ collector on 11 records, including two primes contributing to one bin. It compares 51 rows of 42 integer coefficients. This complements the previous full byte-for-byte replays. The full computation still depends on the stated numerical estimates and trusted producer implementations.
+
+### B21 `thm:sha-seven` and the seven-primary leading coefficient
+
+- **Claim.** For `D=V/T`, use the image of rational finite local cohomology at every place. The discrete Bloch–Kato Shafarevich–Tate quotient vanishes at seven. The archimedean component factor is 1 in the stated integral Betti lattice. The conjectural rational factor of the uncompleted leading coefficient is a seven-adic unit in the two named cycle bases.
+- **Proof.** The connecting map away from seven and the saturated ordinary quotient at seven place every class of order seven in the two-dimensional kernel already certified in B9–B13. The rational Selmer image is divisible of corank two, so the discrete quotient has no elements of order seven. Three integral swaps compute the real component quotient. At eleven the entire order-seven group is unramified. The integral self-duality at seven, the two primitive comparison bases, good crystalline reduction at seven and the local factors account for its predicted valuation.
+- **Imports and scope.** Bloch–Kato, §5, and Dummigan–Watkins, §§2–4, specify the conditions and factors. The rationality and unit assertion assumes the motivic comparison and nondegeneracy in the positive-rank leading-term conjecture. The discrete quotient and component factor are unconditional consequences in the conventions stated. The argument inherits the computational inputs of B1–B13. The height determinant remains unknown. No priority claim.
+
 ## Novelty
 
 Search depth for every row: `literature-audit.md` (3 December 2026): arXiv
