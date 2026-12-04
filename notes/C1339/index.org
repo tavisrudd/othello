@@ -275,3 +275,38 @@ and 2. The [[file:mixed-sum/README.md][replay bundle]] checks the actual
 chart inputs, a marked pair at 23 and the extraction controls. The
 direct determinant has more than 10^25 rows. Its full-size expansion
 and a practical coefficient evaluator remain unavailable.
+
+** Supervisor review of Stage 3b, 2026-12-04
+:PROPERTIES:
+:ID: org:01a241d7-a453-73b2-88f3-9872afe56ec8
+:ADDED: [2026-12-04 Fri 09:16]
+:END:
+Gate met (97eda7c86). Supervisor replay of mixed-sum/replay.sh passes
+inside `nix develop ~/src/ergodis/nix`. It fails under rustup's rustc 1.95.0
+(E0514: the cached Ergodis rlib was built by the Nix rustc). Feedback 1:
+name that shell in mixed-sum/README.md and in every native-Ergodis replay
+note of this card.
+
+* TODO Stage 3c: evaluate the height integrals without expanding the equation
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 09:35]
+:ID: org:01a241d7-a453-73b2-88f3-987108eddcf4
+:END:
+
+The determinant equation of D cannot be expanded (more than 10^25 rows). Use
+instead the fact that D is birational to the product of the two marked
+Fano surfaces. Probe, with proofs and a first number:
+(1) write each adelic log-mean of Stage 3a as divisor-side data: Poincaré–
+Lelong / canonical Green functions of the theta polarization integrated
+over the parametrizing surface products (S_z x S_w for the mixed entry,
+S x S for the diagonal entries), plus the correction terms, so that no
+equation for D is needed;
+(2) list which finite places contribute and how (11 via tropical/Tate
+uniformization; 2; places of bad reduction of the surfaces or maps);
+(3) a first low-precision archimedean estimate of one diagonal entry, with
+the period matrix of E and an explicit parametrization of S, plus an error
+estimate stated as nonrigorous if it is;
+(4) a cost estimate for all three entries to about 10 digits.
+Budget about three hours. Report heavy before any run over about 15
+minutes or 4 GiB. Ergodis first for exact pieces. Gate: report plus
+bundle, with a go/no-go for the full regulator.
