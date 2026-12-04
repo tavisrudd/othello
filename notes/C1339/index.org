@@ -319,3 +319,35 @@ bundle, with a go/no-go for the full regulator.
 [2026-12-04] [[file:report--divisor-side-height-integrals.org][Divisor-side height integral and feasibility decision]] and [[file:height-integrals/README.md][replay]]. [Proved reduction] An explicit rational zero-cycle fixes the same scalar convention at all places. Each mean can then be evaluated on the marked surface products; at good primes the remaining term is a signed intersection of horizontal closures. [Numerically checked] Two independent batches give the full B,B archimedean contribution as −126 with empirical standard error 106. The unsigned mass check gives 4248 ± 96 against 4320 exactly. The estimate resolves no sign, and no finite local term or regulator has been computed. [Conditional decision] No-go for ten digits by direct sampling. The report identifies a factorization of the long-time kernel and the short-distance variance that still needs control.
 
 Stage 3b replay feedback: [[file-rev:e31ffa62c:~/src/othello/notes/C1339/mixed-sum/README.md][pinned-shell instructions]] now appear in every native Ergodis replay note. The mixed-sum replay passed inside the named Nix shell.
+
+* TODO Stage 4a: exact structural reductions in Ergodis
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 10:25]
+:ID: org:01a24201-5e96-778f-8e33-31216c0bff68
+:END:
+
+Tavis 2026-12-04: no brute-force integration yet; find structure, and do
+it in Ergodis (strong preference). Source: [[file:structure-leads.org][structure-leads.org]]
+(supervisor research agent; its lead 3, the mod-7 vanishing of B, is
+already refuted by the Stage 2 residual rank-two localization; do not
+pursue it). All three items exact, native Ergodis first; any step done
+with another tool needs a stated reason in the report.
+1. Marking collapse: prove the sign c = +1 in Z_{-s0} = c Z_{s0} for both
+   cycles. Over several good primes F_p, compute the edge-map images of a
+   line and of its image under q -> 2q and compare by exact finite-field
+   linear algebra. Then restate each entry with one marking component.
+2. Finite places: with f normalized to be a unit at every good prime,
+   compute the exact rational coefficients of log 11 (tropical / Tate
+   skeleton, integer linear algebra) and of log 2 (regular model; say
+   precisely which part needs a non-Ergodis tool) for all three entries.
+   Also prove that 3 and 7 contribute nothing in that normalization.
+3. Theta constant: compute d+ = degree of the sum map F x F -> J (and
+   so k = 6/d+) by exact fibre counts over finite fields, as Stage 3b did
+   for the mixed and difference maps. Then write the intermediate-Jacobian
+   formula for the diagonal entries, with its Néron–Tate correction terms
+   (E and its -11 twist have rank one) and the term that vanishes only under
+   Bloch–Beilinson.
+Gate: each item proved or certified with a replay bundle that names the
+Nix shell; the report states what single archimedean quantity per entry
+remains. No archimedean integration in this stage. Budget about three
+hours; report heavy before any run over about 15 minutes or 4 GiB.
