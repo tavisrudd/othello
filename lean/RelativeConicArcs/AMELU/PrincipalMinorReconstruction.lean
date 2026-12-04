@@ -42,14 +42,15 @@ def NoCutPrincipalMinorReconstruction (ι K : Type*) [Fintype ι] [DecidableEq �
       (Y.submatrix (Subtype.val : T → ι) Subtype.val).det) →
     IsMarkedDiagonalSimilarity X Y ∨ IsMarkedDiagonalSimilarity X.transpose Y
 
-/-- In the no-cut reconstruction principle, an invertible comparison block
-suffices. Only the first systematic row code must have the MDS parameters.
+/-- In the no-cut reconstruction principle, only the first systematic row
+code must have the MDS parameters. The base coordinate forces the
+comparison block to be invertible.
 Proportional signed complementary coordinates then give diagonal similarity
 of the associated matrices up to transposition, in the original labels. -/
 theorem systematicAssociation_similar_or_transpose_of_reconstruction {m : ℕ} [DecidableEq K]
     (hrec : NoCutPrincipalMinorReconstruction (Fin m ⊕ Fin m) K) (hm : 2 ≤ m)
     (A B : Matrix (Fin m) (Fin m) K) (e : Fin m ⊕ Fin m ≃ GenericParty m)
-    (hC : IsMDSCode2m (systematicRowCode A e)) (hB : B.det ≠ 0)
+    (hC : IsMDSCode2m (systematicRowCode A e))
     (hα : ∃ c : K, c ≠ 0 ∧ ∀ σ : Equiv.Perm (Fin m ⊕ Fin m),
       systematicAssociationCoordinate A σ = c * systematicAssociationCoordinate B σ) :
     IsMarkedDiagonalSimilarity (Matrix.fromBlocks 0 A A⁻¹ 0) (Matrix.fromBlocks 0 B B⁻¹ 0) ∨
@@ -58,6 +59,10 @@ theorem systematicAssociation_similar_or_transpose_of_reconstruction {m : ℕ} [
   have hM : HasNonzeroMaximalMinors (systematicGeneratorMatrix A) :=
     systematicGenerator_minor_ne_zero_of_isMDSCode2m A e hC
   have hA : A.det ≠ 0 := hM Function.Embedding.inr
+  have hB : B.det ≠ 0 := by
+    obtain ⟨c, _, hc⟩ := hα
+    intro hz
+    exact hA (by simpa only [systematicAssociationCoordinate_one, hz, mul_zero] using hc 1)
   apply hrec
   · simp only [Fintype.card_sum, Fintype.card_fin]
     omega
