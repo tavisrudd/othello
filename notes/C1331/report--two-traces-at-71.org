@@ -1,0 +1,164 @@
+#+title: The graph at 71 from two twisted traces
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23eee-e344-732c-984b-34a8dcd8b842
+:ADDED: [2026-12-03 Thu 19:42]
+:END:
+
+At the two markings of branch A above 71, the graph logarithm of the
+projected surface minus its inverse is
+\[
+             -8(s_{u,2}+s_{v,0})=8\pmod {29}.
+\]
+Here the slots are numbered from zero, \(u=(2\,3)(4\,5)\) and
+\(v=(0\,1\,2)(3\,5\,4)\) in image-array convention
+\(v=[1,2,0,5,3,4]\). Equivalently the second cycle of \(v\) is
+\(3\mapsto5\mapsto4\mapsto3\).
+The \(s_{h,i}\) are the discrete logs of the sums of the marked elliptic
+points on the fixed lines of \(hF\). This proof uses only the two
+measured numbers 81 and 63 for each marking. The other three measured
+numbers are unnecessary. The reason is the congruence
+\(5q^2+6q+5=0\pmod {29}\) for \(q=71\).
+
+The [[file:graph-two-traces-71.gp][exact polynomial certificate]] uses the primitive
+exterior pairing and two conjugacy averages. It neither imports the
+original measurement matrix nor solves for an unknown cup form.
+It also checks the isogeny transport, the minimal point (20,32) and its
+order 29. The input orbit sums are independently recorded for
+[[file:../C1308/selmer_29_incidence_29.json][marking 29]] and [[file:../C1308/selmer_29_incidence_42.json][marking 42]]. The proof shares the Fano
+surface cohomology and its geometric scale four with Section 3 of
+Paper B. It does not enumerate lines anew or claim a direct graph
+intersection. External sources read in full for this report: zero.
+
+* A two-sided projector fixes the arithmetic lift
+:PROPERTIES:
+:ID: org:01a23eee-e344-732c-984b-34a7b59b09ee
+:ADDED: [2026-12-03 Thu 19:42]
+:END:
+
+Work with residue coefficients. Write \(c=1-e_1-e_W\) for the central
+idempotent of the six-letter group \(A_5\), with \(W\) its augmentation
+representation. Its inverse-transpose involution fixes \(c\). As
+correspondences, the diagonal with \(c\) on one side already has \(c\)
+on both sides: moving a group graph across the diagonal transposes it,
+and \(c^2=c\). On the geometric Fano complex \(cR\Gamma(\bar S)\)
+only degree two survives. This uses the marked cohomology calculation
+in Paper B: degrees zero and four are trivial and degrees one and
+three are sums of \(W\). Consequently the tensor square of this
+complex has cohomology only in degree four. Degree-four arithmetic
+classes on this direct summand are determined by their restrictions
+to the geometric fibre, even before taking diagonal group invariants.
+
+In particular the coevaluation of the cup form on the summand is the
+unique arithmetic lift of that geometric coevaluation. The marked cup
+map on exterior squares is equivariant also on arithmetic classes:
+the triangle constants are killed by two and the local elliptic
+group has odd order. Moving \(c\) between the two legs of its invariant
+inverse tensor therefore puts the marked expression itself on the
+two-sided summand. This proves equality there. It bypasses the
+one-sided calculation of the Hochschild--Serre ambiguity in the
+original proof. Intersecting with the graph of \(hF\) evaluates this
+identity on its fixed scheme. Each multiplicity is one since the
+differential of Frobenius is zero. Cup with the additive Lang class
+on slot \(i\) and trace give the fixed-point log sum.
+
+* The primitive exterior square replaces the inverse cup matrix
+:PROPERTIES:
+:ID: org:01a23eee-e344-732c-984b-34a6925eb66c
+:ADDED: [2026-12-03 Thu 19:42]
+:END:
+
+Use the ordered star basis \(x_0,\dots,x_4,y_0,\dots,y_4\), with
+\(G=I+J\) the five-dimensional Gram matrix (\(J\) is all ones) and
+\(K=G^{-1}=I-J/6\). Up to the geometric scale four the pairing on
+exterior squares is the outer product of symplectic contraction with
+itself minus the exterior square of the symplectic form. The outer
+product factors through the trivial representation and disappears
+after applying \(c\). Thus on this summand the inverse form is
+minus the exterior square of the inverse symplectic matrix. This
+gives an explicit tensor before any invariant bases are chosen.
+
+Let \(A_h\) represent the inverse permutation of \(h\) on the star
+basis and set \(M_h=qKA_h^t+A_hK\). The resulting four-form for \(h\),
+including the minus sign in the primitive inverse, is one half the
+wedge square of \(\sum_{ij}(M_h)_{ij}x_i\wedge y_j\). In the order
+\(x_i x_j y_k y_l\) its coefficients are minus the two-row,
+two-column minors of \(M_h\). This follows by interchanging the
+two middle factors in the wedge product. For a measured pair
+\((g,w)\), weight these forms by \(c_{g^{-1}h}\), sum over \(h\), and
+wedge on the left with \(x_w\). Applying the actual arithmetic
+fivefold trace to this tensor yields four times the projected raw
+log for \((g,w)\), by the two-sided coevaluation just proved.
+
+There are two exact identities in the certificate. First, on *any*
+conjugation-equivariant assignment of a marked linear functional to
+each group element, the sum of the two selected raw evaluations is
+unchanged by convolution with \(c\). This follows by averaging the
+difference over conjugation on the group and the ordinary star action
+on the slot vector. All 300 rational coefficients vanish.
+
+Second, let \(T(q)\) be the sum of the two resulting five-tensors
+and \(D\) the signed shuffle tensor with three x and two y slots.
+Reynolds averaging (denoted by a bar) gives the polynomial identity
+\[
+  60\overline{T(q)}=-6(q-1)^2D+(5q^2+6q+5)B.
+\]
+The certificate expands the two exterior powers under the 60
+permutations and verifies that all 100 entries of \(B\) are constant
+integers in \(\{0,\pm1,\pm2\}\). Thus the displayed formula proves
+the required equality on every invariant fivefold trace, without
+fitting the measured logs. At 71 the correction vanishes since
+\(5(71)^2+6(71)+5=29\cdot884\). The surviving coefficient is
+\(-(q-1)^2/10\). The twice-contracted Frobenius graph on the normalized
+symmetric fifth has unsigned scalar \((q-1)^2/10\), independently
+computed by [[file:report--independent-graph-29.org][the Chow and Kummer comparison]]. Subtracting the inverse
+surface doubles the evaluation. Together these facts give the formula
+at the start. The transport multiplies by nine and applies the
+degree-three isogeny; the two outputs (39,38) agree, so their
+half-trace has the same image in the quotient chart.
+
+* A separable correspondence for a direct intersection
+:PROPERTIES:
+:ID: org:01a23eee-e344-732c-984b-34a5c6b68af0
+:ADDED: [2026-12-03 Thu 19:42]
+:END:
+
+On the common raw curve \(R:y^2=x^3+5x+21\) over the field of 71
+elements let \(a:R\to C\) be the degree-three quotient with kernel
+polynomial \(x+33\), and let \(b:R\to C\) be the degree-five quotient
+with kernel polynomial \(x^2+37x+11\), followed by
+\((x,y)\mapsto(30^2x,30^3y)\). Here \(C:y^2=x^3+16x+33\).
+Then \(\widehat b a=F+[8]\).
+
+For an explicit proof, the certificate compares \([5]a\) and
+\(b(F+[8])\) at an order-1653 point of \(R(\mathbf F_{71^2})\).
+They agree. Both maps have degree 75, since the trace of \(F\)
+is -15 and \(\deg(F+[8])=71-120+64=15\). The degree
+parallelogram law bounds the degree of their difference by 300.
+A nonzero such difference cannot kill 1653 distinct geometric points.
+Thus the two maps agree as morphisms. Composing with \(\widehat b\)
+and cancelling 5 proves the identity.
+
+After removing the single-factor parts by the elliptic projectors, the
+equation \(a(P)=b(Q)\) gives the normalized Poincaré correspondence of
+\(\widehat b a\). The summand from \([8]\) is eight times the symmetric
+identity correspondence, which is killed by alternating its two
+slots. This replacement is valid in each disjoint pair of slots.
+It gives a separable alternative for a literal signed intersection
+on the Fano surface. The projected one-factor corrections and closed
+point multiplicities must still be included for such a computation.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23eee-e344-732c-984b-34a4e956d304
+:ADDED: [2026-12-03 Thu 19:42]
+:END:
+
+The two-trace cancellation has an exact polynomial explanation. The
+unramified mod-29 class of the given rational cycle follows through
+the independently checked identity using the two recorded orbit sums.
+A direct intersection avoiding fixed-point data altogether is a
+stronger independent test and remains open at 71. For the analytic
+order the separate integral potential-map application remains essential.
