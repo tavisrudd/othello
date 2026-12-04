@@ -1,0 +1,34 @@
+marking 3.3166247903554j c root (-1.104576092503136-1.760553521734774j) cubic residual 2.4884851026246757e-14
+orbit size 10
+V4 lines 3
+orbit 0 good [1, 2, 3] failed [(0, 'ArithmeticError'), (4, 'ArithmeticError')]
+orbit 1 good [2, 4] failed [(0, 'ArithmeticError'), (1, 'ArithmeticError'), (3, 'ArithmeticError')]
+orbit 2 good [0, 1, 3, 4] failed [(2, 'ArithmeticError')]
+orbit 3 good [3, 4] failed [(0, 'ArithmeticError'), (1, 'ArithmeticError'), (2, 'ArithmeticError')]
+orbit 4 good [0, 2] failed [(1, 'ArithmeticError'), (3, 'ArithmeticError'), (4, 'ArithmeticError')]
+orbit 5 good [0, 1, 2, 4] failed [(3, 'ArithmeticError')]
+orbit 6 good [0, 3] failed [(1, 'ArithmeticError'), (2, 'ArithmeticError'), (4, 'ArithmeticError')]
+orbit 7 good [1, 4] failed [(0, 'ArithmeticError'), (2, 'ArithmeticError'), (3, 'ArithmeticError')]
+orbit 8 good [0, 4] failed [(1, 'ArithmeticError'), (2, 'ArithmeticError'), (3, 'ArithmeticError')]
+orbit 9 good [1, 2, 3, 4] failed [(0, 'ArithmeticError')]
+v4 0 good [0, 1, 2, 3] failed [(4, 'ArithmeticError')]
+v4 1 good [0, 1, 2, 3] failed [(4, 'ArithmeticError')]
+v4 2 good [0, 1, 2, 3] failed [(4, 'ArithmeticError')]
+orbit 0 edges [(1, 5), (2, 5), (3, 1), (4, 2), (0, 3)] checked 12 edge_error 1.6653345369377348e-16 theta 8.958345831606447e-15 next 0.043686439954112706
+orbit 1 edges [(2, 5), (3, 2), (4, 5), (0, 4), (1, 3)] checked 12 edge_error 0.0 theta 1.5155497798046952e-14 next 0.019283911276049583
+orbit 2 edges [(1, 5), (3, 5), (4, 1), (0, 3), (2, 4)] checked 12 edge_error 1.6653345369377348e-16 theta 9.336812270508688e-15 next 0.07226555179597309
+orbit 3 edges [(3, 5), (4, 5), (1, 4), (2, 3), (0, 1)] checked 12 edge_error 0.0 theta 3.3661002731378914e-15 next 0.06517818650832372
+orbit 4 edges [(0, 5), (2, 5), (4, 0), (1, 2), (3, 4)] checked 12 edge_error 0.0 theta 5.36891058638988e-15 next 0.009837609159133025
+orbit 5 edges [(0, 5), (1, 5), (2, 1), (3, 0), (4, 2)] checked 12 edge_error 1.6653345369377348e-16 theta 1.821377042022605e-15 next 0.02266565193382287
+orbit 6 edges [(0, 5), (2, 0), (3, 5), (4, 3), (1, 2)] checked 12 edge_error 0.0 theta 1.2490779991450093e-14 next 0.039336655676128894
+orbit 7 edges [(1, 5), (4, 5), (0, 1), (2, 4), (3, 0)] checked 12 edge_error 0.0 theta 5.660028153192993e-15 next 0.021043234821586286
+orbit 8 edges [(0, 5), (1, 0), (2, 1), (3, 2), (4, 5)] checked 12 edge_error 0.0 theta 6.34019004441116e-15 next 0.02388429624767763
+orbit 9 edges [(2, 5), (3, 5), (0, 2), (1, 3), (4, 0)] checked 12 edge_error 1.6653345369377348e-16 theta 1.4907870802448935e-14 next 0.031385387626050296
+v4 0 edges [(0, 5), (1, 5), (2, 5), (3, 5), (4, 0)] checked 24 edge_error 1.022719422480673e-15 theta 1.5328517645723045e-14 next 0.056481412130962805
+v4 1 edges [(0, 5), (1, 5), (2, 5), (3, 5), (4, 0)] checked 24 edge_error 1.0534748545269837e-15 theta 1.0103639518324897e-14 next 0.06500901748042005
+v4 2 edges [(0, 5), (1, 5), (2, 5), (3, 5), (4, 0)] checked 24 edge_error 1.0534748545269837e-15 theta 7.01445299431731e-15 next 0.06284495588763611
+reference lift of eta-ref reduced [ 0.26572388  0.36075051 -0.19156424  0.02045313  0.3538039 ] [ 0.07136376  0.2847577  -0.22731249  0.44418088 -0.14282518]
+eta relative fitted center x [-3.33333333e-01 -3.33333333e-01 -5.93525229e-13 -3.33333333e-01
+ -1.52855506e-12] y [-2.06702266e-12 -3.33333333e-01 -3.33333333e-01 -3.33333333e-01
+ -3.33333333e-01]
+three-torsion error 1.5012213694376442e-11
