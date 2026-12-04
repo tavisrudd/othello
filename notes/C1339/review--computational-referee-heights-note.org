@@ -1,0 +1,185 @@
+#+title: Computational referee report: Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
+#+date: 2026-12-04
+
+* Summary and contribution
+
+The paper isolates the finite part of a two-by-two Beilinson–Bloch height matrix for two specified Fano cycles on the fifth power of the elliptic curve 176c2. Its main numerical result is a finite contribution of (496/45) log 11 in the second diagonal entry and zero in the other two entries, including zero dyadic contributions. The archimedean entries remain unknown. Further results describe projective theta-section recovery on the source Jacobians, a self-reciprocal normalization test, and a conditional bounded recognition procedure for a future regulator calculation.
+
+I have replayed the complete supplied computational pipeline, including the full three-table generator, the separate scalar control on all 62 reciprocal orbits, the marked-plane and component calculations, the native theta line sampling and minor witnesses, the full residual theta descent on both sheets, the portable arithmetic checks, and a clean PDF build. Every completed comparison passed. The regenerated PDF and archive agree byte for byte with the submission. Additional independently written checks confirm the cubic-coordinate identity, square incidences and intermediate corners, all pole degrees, the nontrivial based translations, and the Weyl-group subdegrees used in the sum-divisor argument.
+
+My recommendation is revision before acceptance, with minor revisions on the computational side. I found no numerical discrepancy requiring a change to the finite coefficient. The principal revisions concern the exact scope of the word “independent,” the distinction between replayable and merely retained evidence, and the documentation of the geometric input boundary. This recommendation does not treat successful arithmetic replay as a proof of the imported geometry or of the analytic arguments in the paper.
+
+* Significance and scope
+
+The finite correction is a concrete arithmetic result in a difficult higher-dimensional height calculation. The submission is useful precisely because it separates an exact finite calculation from an unresolved real regulator. It does not establish the target height matrix numerically, a nonzero regulator interval, or a leading-term equality. The paper generally observes these distinctions, especially in its discussion of projective section scales, elliptic point corrections, and conditional recognition.
+
+The main result is narrower than the abstract's opening Selmer-basis sentence might suggest: that basis and its arithmetic properties are imported from the companion. The new computational contribution is the finite local calculation and its relation to the stated normalization. Its journal significance therefore depends on the mathematical validity of the geometric and height-comparison arguments, not on the size of the enumeration alone. Subject to that assessment, the exact computation and unusually extensive replay package justify publication as a focused contribution rather than as a completed regulator calculation.
+
+* Correctness assessment
+
+** Theorem 1.1 and the complete enumeration
+
+The full generator actually recomputed all three tables. It reconstructed the marked components and 45 reciprocal squares, performed 1,350 ZZ, 230,400 ZW and 691,200 WW distinct box evaluations after deduplication, and emitted all 3,840 labelled signed permutations for each pair. Its output agreed byte for byte with the retained 11,520-row table. The 31 supports per row account for 357,120 support values.
+
+The signed WW support-size sums were
+
+| Support size | Signed sum |
+|--------------+------------|
+| 1 | 6,356,992 |
+| 2 | 14,319,616 |
+| 3 | 13,910,016 |
+| 4 | 6,455,296 |
+| 5 | 1,392,640 |
+
+Their weighted sum is 329,121,792. Both other signed sums vanish. The conversion in the manuscript agrees with the executable arithmetic:
+
+- Dividing by 4 times 243 gives the one-pair valuation mean 1,015,808/3 in v_11 units.
+- The full trace and abscissa norm contribute the factor -1/4, giving the rational logarithmic coefficient -253,952/3.
+- Multiplication by -1/7680 gives the finite height coefficient 496/45.
+
+These factors have distinct meanings: doubled anchor values, ramification units, three-division averaging, the four marking pairs, the 32-sheet quotient, divisor symmetrization and the signed projector. They are not fitted to the final fraction. The sign of a zero-wall crossing and the positive pole contribution agree between the manuscript and the implementation. The worked crossing reproduces +128 in U_3, while the separate three-division example gives -216. The positive final finite correction is consistent with the negative local logarithmic mean and the negative prefactor in the global height formula.
+
+The independent scalar implementation uses individual 5-by-5 Bareiss determinants, original square orientations, individual deck sheets, and reversed displacement-coordinate order. It reproduced all 31 WW anchors on 62 orbit representatives covering all 3,840 signed permutations. This is a meaningful check of the optimized crossing calculation, including boundary admission. It is not a wholly independent proof of the final height: it shares the marked atlas, imports orbit organization from full_check.py, and reads its pole degrees from the retained table. I separately removed the last dependence for this review by computing all degrees from Gram matrices and a Cauchy–Binet determinant coefficient; all 11,520 rows agree. This independent degree check is supplied for preservation.
+
+** Geometric data, translations and corners
+
+The 21 entries in segre_offsets.rs contain selected line witnesses, component-incidence masks, and expected offsets. These are not simply printed as answers. The native code verifies the residue cubic equations, finds an invertible Grassmannian Jacobian minor, Hensel-lifts the line, evaluates the transported rational edge formulas, subtracts the stored base points, checks the target elliptic equation, and recovers the tangent residues determining each offset. All 15 plane witnesses and all six further component witnesses passed. The node-pair routine and square converter then produce 45 squares with both intermediate corners, not merely a list of opposite plane offsets.
+
+The selected plane with offset 42000 passed the explicit Jacobian, first jet, valuation and leading-residue tests in the paper. The remaining component offsets were also recomputed, rather than inferred from that single example. In the ramified arithmetic implementation the order is measured in u with u^2=s; hence code order four is paper valuation v_s=2. The assignment of tangent ratio +1 to offset two and -1 to offset four is the declared Tate orientation. There is no unexplained factor-of-two discrepancy here.
+
+I additionally performed the following independent checks:
+
+1. Constructed PSL_2(F_5) directly from determinant-one matrices, formed the orbit of the stated triple in the stated six-label order, and compared polynomial coefficients. The implementation's cubic is exactly (p_3+t g_3)/2 after the paper's five-coordinate substitution.
+2. Enumerated projective F_11 points for the two special cubics. This found respectively ten and six rational nodes, rank-four homogeneous Hessians at each node, a line on the cubic for every node pair, and no three collinear nodes. This finite-field search alone does not exclude additional geometric nodes over extension fields; the paper's elimination argument supplies that stronger assertion.
+3. Independently generated the 15 matchings and computed containment and meeting incidences from their linear plane equations. All 45 node pairs, the two opposite planes, both intermediate components and signed indicator differences agree with the recorded squares.
+4. Used exact arithmetic in Q(s), s^2=-11, to recover the first four raw base coordinates directly from the rational edge formula at ell_0. Transport by the stated normalized Vélu map or reciprocal scaling gives all four distinct hard-coded base points in hensel_ramified.rs. They are also points on the stated target elliptic curve. The fifth coordinate is the exceptional projection chart and uses the paper's raw-origin convention; this check does not independently extend that map at its exceptional chart.
+
+The raw edge formula, its geometric identification with the residual-line construction, the fifth-coordinate origin convention, the root-star polarization calibration, and the minimal class of the Fano surface remain geometric inputs. The tests above establish algebraic consistency and reconstruction from actual line witnesses once those formulas are accepted. They do not replace the cited derivation of the maps or prove the fixed-radius/chart-coverage argument. The manuscript now contains a substantive coverage and multiplicity argument; the fact that both counters use the same atlas must remain explicit when describing its computer assistance.
+
+** Theta recovery and the source formulas
+
+Native replay regenerated the retained generic/reference line samples and all printed rank/minor witnesses. The full Python descent rebuilt both row matrices from the sampled lines, torsion calculations and normalized multipliers and matched the retained bytes. The selected-sheet acceptance trace also matched. Independently implemented portable row reduction confirms rank 14 on the selected line sums, rank 15 with the ambient rows, and rank 15 on the other sheet. Both printed residue cofactor vectors have the claimed annihilation and detection properties.
+
+This supports the residual linear algebra in the paper. A characteristic-zero kernel is not inferred solely from rank dropping modulo 31: the proof additionally uses the existence of the invariant defining section, a unit minor and the specified algebraic lifts. That is the appropriate logical boundary. The computation gives neither an absolute complex scale nor a certified comparison with the fitted complex coefficients, and the manuscript correctly leaves those tasks open.
+
+The sum-divisor proof also states the subdegrees 1,5,10,10,20,20,20,30,40,60 for the stabilizer of an unordered skew pair of cubic-surface lines. I did not find a generator for that calculation among the supplied programs. I reconstructed it independently from the 27 classes on the blow-up of P^2 at six points and the six simple Picard reflections. The group has order 51,840, acts transitively on the 216 unordered skew pairs, and has pair stabilizer of order 240 with exactly those subdegrees. Thus the stated obstruction to a block of size three checks out. The independent script is included with this report.
+
+** Other arithmetic and the limits of the package
+
+The portable pipeline reproduced the local inertia and torsion certificates, both characteristic-23 smoothness certificates, the AGM period enclosure, the scaled coefficient enclosure from the imported derivative interval, and the recognition boundary/overlap/negative/nested-tier controls. The local certificate programs were also compared directly with their retained outputs.
+
+The derivative interval is an input, not an independently recomputed analytic L-value in this packet. The dyadic cancellation is supplied principally by the mathematical argument in the text. data/dyadic.txt is a retained one-line summary; its original generator is not shipped. Similarly, some historical family controls and the numerical integration pilots are described or summarized but cannot be reconstructed from the self-contained packet. The paper correctly says that the three real means, point corrections, metric scale and target regulator interval remain unavailable. Nothing in the successful recognition tests supplies such an interval or proves the conditional leading-term model.
+
+* Exposition and organization
+
+The main theorem is placed early, and the guide to the formulas helps distinguish the signed group, Gram matrix and similarly named coordinates. The worked plane, crossing and three-division examples are valuable bridges between the proof and the code. The explicit full-trace normalization and the refusal to identify residual theta coefficients with absolute complex coefficients are strengths.
+
+The supplement is less cleanly organized than the manuscript. Its current executable guide coexists with a large historical replay index and commands that point outside the packet. A new reader can easily confuse a hashed historical result with a currently executable check. The statement graph is useful navigation, but check.py verifies that records and digests agree; it does not check that every command in evidence.json is available or prove the dependencies recorded there.
+
+* Major comments
+
+1. Preserve an explicit distinction between geometric proof and arithmetic replay. The finite coefficient is now very well checked on the stated atlas. The chart exhaustion, multiplicities, slope calibration and geometric meaning of the marked maps are still the hypotheses under which that replay computes the asserted cycles. A concise geometry-to-code ledger should identify, for every input, whether it is derived in the paper, imported from a named result, regenerated from a line, or retained only as an expected answer. In particular, document the base-point formulas and the exceptional fifth coordinate next to the wall evaluator. My exact base check removes a potential arithmetic concern but does not make the cited geometric identification independent.
+
+2. Describe the scalar control's independence precisely. It independently recomputes the zero-wall crossings and anchors conditional on supplied pole degrees and the common atlas; it does not independently derive all inputs to the height. Add a separate pole-degree check, for example the short Gram/Cauchy–Binet route supplied here, or state this dependence in the main claim-to-input table. Also supply a replay for the small Weyl-group computation used in the sum-divisor proof. Both omissions are readily repairable; the independent reconstructions in this review agree with the claimed values.
+
+3. Separate live supplement evidence from unavailable historical recipes. The dyadic/family entries in evidence.json name generators outside the archive, while check.py only verifies their metadata and hashes. The historical replay index contains further unavailable experiments. Label these explicitly as retained summaries, and avoid presenting the aggregate checker as a replay of those computations. For numerical pilot values retained in the paper, either provide the relevant raw data and minimal reconstruction recipe or mark them as unreplayed contextual observations. This request concerns reproducibility and the strength of empirical claims, not the validity of the textual dyadic proof.
+
+* Minor comments
+
+- The referee guide is sufficient to obtain a compiler-compatible library, but the absolute rlib must be the one in debug/deps so that its parent also contains dependency artifacts. I initially used the matching top-level debug/libergodis.rlib and got E0463; selecting its same-inode debug/deps path resolved the problem. An explicit Cargo JSON artifact-selection example would prevent this mistake in a shared cache.
+- Replace historical private-cache names in control.sh with a documented scratch-root variable. The present name is harmless for arithmetic but is unnecessary in a standalone publication supplement.
+- The exact theta sample and column indices are clearly documented. Keep this precision when revising the guide and preserve the accepted-sample trace comparison.
+- It would help to state the scalar control's coverage as “62 WW orbit representatives, each with 31 supports”; it is not a separate scalar regeneration of ZZ and ZW. Those two tables are regenerated by --full, and their cancellations are also explained geometrically.
+- Keep the source-height and recognition sections visibly subordinate to the finite theorem. Their unresolved scales and hypotheses are substantive limitations, not merely implementation work.
+
+* Editorial recommendation
+
+I recommend minor revision from the computational-referee perspective. All central supplied numerical calculations were reproduced successfully, including the expensive paths, and the additional independent checks found no inconsistency. The final finite coefficient is not supported merely by hashes or by a re-sum of author-supplied totals: it survives actual regeneration and a substantially different crossing implementation.
+
+Acceptance of the complete mathematical paper should still require the usual specialist assessment of the fixed-radius/coverage proof, the absolute height-comparison arguments, the diagonal admissibility argument, and the cited marked-map and gluing results. These are precisely identified mathematical dependencies, not failures of numerical replay. The requested computational revisions should make those boundaries easier for readers to assess and preserve the successful independent checks.
+
+* Reproduction record
+
+** Submission and permitted dependency
+
+Only the submitted PDF, version-2 archive and sidecar checksum were treated as the submission. No research checkout, card, other submission or earlier review was consulted. Historical material inside the archive was treated as documentation, not as evidence of an earlier successful run. The public library was built from the supplied extracted release at pin 144e0ea541ff0f092865586a0f91de892c11a929. A local git archive of that exact public pin was compared against all 1,181 files of the supplied dependency; all bytes agreed. No network Git operation was used.
+
+The archive SHA-256 is:
+
+: 2bd24e611246d480982f0d274f995d36529d8705044ea5c6426dd1d20f49ec3f
+
+The submitted and cleanly rebuilt PDF SHA-256 is:
+
+: 5060d9440efbc481f8b3b4784bd81a99b7341e89b7890c46bc70ed787cacab2e
+
+The outer checksum, complete internal manifest and verification/SHA256SUMS passed. The archive generator reproduced the 67-file payload archive byte for byte. A final manifest check confirmed that the submitted payload files remained unchanged.
+
+** Commands and outcomes
+
+The following records executable reproduction steps; source inspection used ordinary file reads and searches. Paths R, P, E and L abbreviate the review directory, extracted packet, public dependency and compiler-compatible dependency artifact respectively:
+
+#+begin_src sh
+R=/tmp/heights-computational-review.jH3b9kpt
+P=$R/sym5-fano-heights-computation-v2
+E=/tmp/tmp.V4bkM9Xs38
+L=/home/tavis/.cache/ergodis/target/ergodis/debug/deps/libergodis-a409ba5a8506241d.rlib
+#+end_src
+
+| Command, with working directory where needed | Outcome |
+|---------------------------------------------------+---------|
+| In R: sha256sum -c sym5-fano-heights-computation-v2.tar.gz.sha256 | Passed |
+| In R: tar -tzf, then tar -xzf the submitted archive | Inspected and extracted |
+| In P: sha256sum --strict -c MANIFEST.sha256 | Passed initially and after replay |
+| In P: python3 verification/check.py | Passed all portable checks |
+| nix develop path:$E/nix -c cargo build --manifest-path $E/Cargo.toml --locked --lib --no-default-features -p ergodis --target-dir ~/.cache/ergodis/target/ergodis --message-format=json | Passed; artifact located from build output and same-inode deps path |
+| git -C ~/src/ergodis-public archive 144e0ea541ff0f092865586a0f91de892c11a929; Python tar member byte comparison against E | All 1,181 files matched |
+| In P: pinned-shell wall/replay.sh --full | Passed; all three generated tables identical |
+| In P: pinned-shell wall/control.sh --all | Passed; all 62 WW representatives |
+| In P: pinned-shell wall/plane-witness.sh | Passed |
+| In P: pinned-shell wall/replay.sh --offsets | Passed |
+| In P: pinned-shell wall/control.sh --sample | Passed; worked row's 31 supports |
+| In P: pinned-shell theta/replay.sh --line-inputs | Passed; line samples and minors identical |
+| In P: bash verification/theta/replay.sh | Passed; both residual matrices and selected acceptance trace identical |
+| In P: rustc of stage4-marking/marking.rs, execute, cmp with data/marking.txt | Passed at 23, 47 and 53 |
+| In P: rustc of wall/hensel_ramified.rs, execute default mode | Passed the additional ramified witness/rank controls |
+| In P: python3 verification/local/inertia.py piped to diff -u verification/local/inertia.txt - | No differences |
+| In P: python3 verification/local/torsion.py piped to diff -u verification/local/torsion.json - | No differences |
+| In P: make check, starting without a built PDF | Passed, no warnings selected by the Makefile |
+| sha256sum of submitted and rebuilt PDFs | Identical |
+| In P: python3 verification/referee/make-archive.py; cmp generated archive with submitted archive | Identical |
+| Independent checks listed below | All passed |
+
+“Pinned-shell” commands mean the following exact wrapper, with the appropriate script and mode substituted:
+
+#+begin_src sh
+nix develop path:$E/nix -c env ERGODIS_RLIB="$L" \
+  TMPDIR="$R/tmp" HEIGHT_WORKERS=12 \
+  bash verification/wall/replay.sh --full
+#+end_src
+
+The full and all-controls runs were sequential. Before each, =pgrep -x lake= found no lake process; this exact-name process check cannot match its own shell command. Both scripts used their supplied =choom -n 1000= invocation, with at most 12 workers. The sample control used one worker. Native stand-alone compilations used =rustc --edition=2024 -O -L dependency=$(dirname "$L") --extern ergodis="$L"= in the same pinned shell. No altered native algorithm was substituted for a submitted replay.
+
+The full generator took 13.56 seconds wall time and 26.75 seconds user CPU, with reported maximum resident set size 281,508 KiB. The scalar all-control took 55.48 seconds wall time and 588.63 seconds user CPU, with reported maximum resident set size 251,280 KiB. The native theta input replay took 3.29 seconds, and full descent took 176.04 seconds, with reported maximum resident set size 71,852 KiB. These are /usr/bin/time -v observations, not performance claims or aggregate memory guarantees for arbitrary hosts. No run approached the agreed heavy-job threshold.
+
+There were two setup mistakes, neither concealed as a mathematical failure: the first attempts to redirect integrity-check logs used a not-yet-created parent log directory, so those commands did not execute until the directory was created; the first native link used the top-level rlib and failed E0463. Both were corrected before recording passing results. The failed link log is retained. No computational comparison failed after setup was corrected.
+
+** Independent checks to preserve
+
+Four standard-library Python scripts are in =independent-checks/= beside this report. The first two accept =--packet PATH= and default to the current working directory; the latter two are self-contained. From the extracted packet root, run:
+
+#+begin_src sh
+python3 /path/to/independent-checks/degrees.py
+python3 /path/to/independent-checks/geometry.py
+python3 /path/to/independent-checks/base-transports.py
+python3 /path/to/independent-checks/weyl-pairs.py
+#+end_src
+
+=degrees.py= expands the t^2 u^2 coefficient of the determinant of the appropriate four-coordinate Gram-matrix pencil. Its scales are 36 and 12, obtained from the stated node-direction families. Division by 81 produces all coordinate pole degrees. It imports no wall solver or table degree to perform this calculation.
+
+=geometry.py= independently constructs the cubic from the labelled PSL_2(F_5) orbit, searches rational nodes, checks Hessians and secants, and checks plane/intermediate-component incidences. It reads the expected component offsets as data; their recomputation is performed by the submitted native Hensel evaluator. The script explicitly states the algebraic-closure limitation of its node search.
+
+=base-transports.py= uses pairs of rational numbers for Q(s), evaluates the packet's rational edge formula at ell_0 in the first four coordinate charts, and applies the two stated transports. It checks all distinct nontrivial translation constants. Its use of the edge formula is independent arithmetic, not an independent construction of the geometric quotient map.
+
+=weyl-pairs.py= builds the 27 line classes and simple reflections without using any packet program or table, enumerates the Weyl action and confirms the stated pair-stabilizer subdegrees.
+
+A small =replay-receipt.txt= records hashes and successful outcomes. Detailed stdout/stderr, including timings, is retained under =logs/= in the review directory. Missing historical generators and unresolved mathematical/archimedean inputs are limitations of the reproduction scope stated above, not silently counted as passed computations.

@@ -1,0 +1,76 @@
+#+title: Computational referee triage for the Fano heights note
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a24352-6b7f-74b5-97cf-8553b6b1f941
+:ADDED: [2026-12-04 Fri 16:10]
+:END:
+
+*Minor revision on the computational side.* The fresh referee used the
+PDF and version 2 referee packet at =8241032f7=. All three regenerated
+wall tables match byte for byte, covering 11,520 labelled rows and
+357,120 support values. The 15 plane translations and the six other
+component witnesses were recomputed from lifted lines in the specified
+marking. The weighted sum gives =(496/45) log 11= in the second diagonal.
+Both theta sheets were regenerated. The audit gives no reason to change
+the finite coefficient.
+
+The [[file:review--computational-referee-heights-note.org][verbatim report]] records the archive and PDF hashes, every executed
+command, the imported inputs and the scope of each independent check.
+The [[file:replay-receipt.txt][receipt]] and [[file:independent-checks/][four referee programs]] accompany it.
+The fifth raw coordinate at the exceptional base line still uses the
+cited origin convention. The review verifies the computation with the
+stated edge maps and atlas. The mathematical identification of those
+maps, the proof of coverage and the height comparison remain specialist
+proof inputs. This is a computational recommendation for the submission.
+
+* Disposition of the three major comments
+:PROPERTIES:
+:ID: org:01a24352-6b7f-74b5-97cf-855275b3de4d
+:ADDED: [2026-12-04 Fri 16:10]
+:END:
+
+| Request | Disposition and concrete change |
+|---------+---------------------------------|
+| Identify the source of translations and other geometric data | Accept. Add a geometry-to-code table. For each marked map, based value, cell direction, offset and corner, distinguish its cited or proved definition from the arithmetic that regenerates it and the stored value used for comparison. Document the four checked raw coordinates and the exceptional fifth coordinate beside the evaluator. |
+| Specify what the independent counter covers | Accept. The scalar implementation recomputes zero-wall crossings and all 31 anchors on 62 WW representatives. It uses the common atlas, the orbit partition and the supplied pole degrees. The referee's Gram determinant calculation independently recovers those pole degrees for every labelled row in all three tables. Preserve that test and the independent 27-line Weyl calculation as candidate additions to the publication supplement. |
+| Separate executable evidence from historical summaries | Accept. Mark each registry entry by whether the standalone packet can regenerate it. The textual dyadic proof is distinct from its retained numerical summary. Identify the missing historical dyadic, family and pilot generators. For any pilot figure retained, provide the data and reconstruction or label it an unreplayed observation. The derivative interval is imported. |
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a24352-6b7f-74b5-97cf-855118a1c88d
+:ADDED: [2026-12-04 Fri 16:10]
+:END:
+
+- Accept a Cargo artifact-selection example which points to the hashed
+  rlib under =debug/deps=. Its parent supplies the transitive dependencies.
+- Accept a documented configurable scratch directory for the scalar
+  driver in place of its historical default.
+- Retain the explicit theta sample and column indices and the check on
+  the selected sheet's acceptance trace.
+- Accept the suggested coverage wording. The full generator recomputes
+  ZZ, ZW and WW. The separate scalar counter checks the WW orbit
+  representatives.
+- Preserve the status of the elliptic corrections, the scale of the
+  fitted complex section and the three archimedean means. The audit
+  supplies no regulator interval or leading-term equality.
+
+* Independent evidence and remaining boundary
+:PROPERTIES:
+:ID: org:01a24352-6b7f-74b5-97cf-855038261b37
+:ADDED: [2026-12-04 Fri 16:10]
+:END:
+
+| Referee program | Arithmetic established | Input boundary |
+|-----------------+------------------------+----------------|
+| [[file:independent-checks/geometry.py][geometry.py]] | Labelled cubic coefficient identity, rational nodes, secants, and all 45 node-pair incidences with intermediate corners | The native evaluator separately regenerates the offsets. Exhaustion of geometric nodes uses the paper's proof. |
+| [[file:independent-checks/base-transports.py][base-transports.py]] | The two transports give the four distinct nontrivial stored base points by exact arithmetic over the quadratic field | Uses the supplied rational edge formulas and the cited value in the exceptional chart. |
+| [[file:independent-checks/degrees.py][degrees.py]] | The Gram determinant gives all five coordinate pole degrees for each of 11,520 rows | Uses the calibrated direction families; independent of the crossing solver's computed degrees. |
+| [[file:independent-checks/weyl-pairs.py][weyl-pairs.py]] | Order 51,840, 216 skew pairs, stabilizer order 240 and the ten stated subdegrees | Uses the cubic-surface Picard lattice. Geometric monodromy is cited separately. |
+
+The PDF and the regenerated archive were both byte-identical to the
+submission. The full commands for these four additional checks, run from
+the extracted packet, are in the final section of the report. The packet
+contains the vertical convergence lemma used by Proposition 3.2. The
+referee's remit and recommendation concern the computation.

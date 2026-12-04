@@ -872,3 +872,12 @@ Lemma 2.1.2 gives convergence against that fixed test, and refined
 Cartier restriction gives the identity with the model intersection.
 The version 2 referee archive and manuscript pass =make check=;
 building the extracted archive reproduces the PDF byte for byte.
+
+[2026-12-04] The [[file:review--computational-referee-heights-note.org][fresh computational referee]]
+recommends *minor computational revision*; see the [[file:triage--computational-referee-heights-note.org][triage]] and
+[[file:replay-receipt.txt][replay receipt]]. All 21 marked component witnesses, all 45 reciprocal
+squares, all 11,520 signed rows and both theta sheets were regenerated.
+The referee independently checked every pole degree, the four distinct
+nontrivial base points and the Weyl stabilizer calculation. The exceptional
+base coordinate and geometric identification of the edge maps remain cited
+inputs. The 26-page PDF and version 2 archive rebuilt byte for byte.

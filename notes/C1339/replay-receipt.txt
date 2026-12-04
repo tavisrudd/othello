@@ -1,0 +1,31 @@
+Independent computational review replay receipt
+Date: 2026-12-04
+Recommendation: minor revision on the computational side.
+
+All comparisons listed below passed:
+ - Outer SHA-256 and complete archive manifest
+ - Public dependency: all 1181 release files match public git archive at the packet pin
+ - Full three-table native replay, 11520 rows / 357120 supports, byte-for-byte table match
+ - Separate scalar --all control: 62 WW representatives x 31 supports
+ - Native plane witness, all offsets, sample control and marking certificate
+ - Native ramified default witnesses
+ - Theta native line inputs and minor certificates
+ - Full theta residual descent, both sheets, and selected acceptance trace
+ - Portable statement/hash checks, table aggregation, ranks, CM, periods and recognition
+ - Direct inertia and torsion certificate comparisons
+ - Clean make check; PDF identical
+ - Deterministic archive regeneration; archive identical
+ - Independent Gram pole degrees on all rows
+ - Independent defining cubic identity, rational node and 45 four-corner incidence checks
+ - Exact nontrivial raw base-point evaluation and transports
+ - Independent Weyl-group skew-pair subdegrees
+
+Limits: imported geometric map identification, exceptional fifth raw coordinate, chart coverage, height theorems and characteristic-zero lifting argument remain mathematical inputs; no target regulator or complex scale was computed. Historical dyadic/family generators and empirical pilot inputs are not shipped.
+
+SHA-256:
+2bd24e611246d480982f0d274f995d36529d8705044ea5c6426dd1d20f49ec3f  sym5-fano-heights-computation-v2.tar.gz
+5060d9440efbc481f8b3b4784bd81a99b7341e89b7890c46bc70ed787cacab2e  sym5_fano_heights.pdf
+0b66f78fa91dac7cf4fb18db6ca5bfbac4a8327150a3fbd69d2b5902234cf7c7  independent-checks/base-transports.py
+1989c5cf649799cbd22ae795140319dde83493d62f2293cc6293eb3b77c4e506  independent-checks/degrees.py
+a73bb5cb09903b693dc8cd48424b0554faaa94f5153940a7383e7e41fbd7664f  independent-checks/geometry.py
+2c1345b3633a1fd1e3e2c03f714a7591d52f4e6db831eb33cce78a87219d611f  independent-checks/weyl-pairs.py
