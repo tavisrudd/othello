@@ -1,7 +1,7 @@
 #+title: Valuations of projected Fano image equations on the 11-adic cube
 #+date: 2026-12-04
 
-* What is missing
+* Geometric input to the weight calculation
 :PROPERTIES:
 :ID: org:01a24223-1010-74db-9929-c94d954ed477
 :ADDED: [2026-12-04 Fri 10:38]
@@ -31,10 +31,41 @@ The checker verifies the graph/image determinant identity, degrees, saturation a
 
 The Stage 3c degrees give a check on scale. For the mixed term the maximum four-coordinate elliptic degree is 8928, and four prescribed \(x\)-coordinates lift to 16 elliptic tuples. Thus one projected mixed component counted on its source has degree at most 142848 in a selected \(W_a\). The corresponding per-component upper bounds for \(zz,ww\) are 1285632 and 15872. The unsymmetrized character sum has four marking pairs and 3840 group elements per entry. These are degree bounds and counts of terms before cancellation; neither yields a measured sparse presentation size. Reconstructing only exposed faces could avoid expanding most coefficients. No suitable full-rank presentation for a Fano term at 11 has yet been certified.
 
-* Decision requested
+* Original choice of pilot
 :PROPERTIES:
 :ID: org:01a24223-100f-71e6-be1b-25e9de012d48
 :ADDED: [2026-12-04 Fri 10:38]
 :END:
 
 Attempting a compressed fibre-algebra or resultant presentation for the first mixed weight is a new kernel-development step. The alternative is to obtain the two weighted tropical Fano cycles on their degenerations and push their products forward on the real torus. The latter needs affine offsets, lattice multiplicities and the full two-dimensional cells. The dyadic specialization proof uses wild inertia inversion; at 11 the split torus has inertia acting trivially on its skeleton, so that proof supplies no signed cancellation there. The proposed first experiment tests the determinant route without committing to the full grid or any large elimination.
+
+* Pre-implementation Fermi estimate for the pilot
+:PROPERTIES:
+:ID: org:01a24226-4dc2-704c-ad8d-ea48ab6fa236
+:ADDED: [2026-12-04 Fri 10:42]
+:END:
+
+[Estimate, 2026-12-04] At the per-coordinate degree bound d=142848, a supplied univariate coefficient slice has d+1=142849 rows. One pass at an assumed 20–100 ns per packed valuation/exponent row costs 2.9–14.3 ms. At 32 bytes per row the coefficient payload is 4.36 MiB. A second streaming pass to verify an attaining exponent doubles the work. This estimate excludes recovering coefficients and represents one slice, not the five-variable Fano polynomial. The full five-variable box has (d+1)^5 potential coefficients. A dense d-by-d determinant would require 19.0 GiB even at one byte per entry, with roughly d³/3 or 9.7e14 field updates. At an optimistic 1 ns per update this exceeds eleven days. Neither dense run will be launched. A sparse certificate with m terms costs O(m) per weight after it is constructed; the number of lower faces, cancellation depth and cost to produce the geometric certificate must be measured or explicitly left unknown. The pilot will attempt a sparse determinant or geometric valuation witness first, with at most 4 GiB and fifteen minutes per unapproved run. Success means an interior positive rational weight for the original image relative to the zero vertex, with a separate verification of its source.
+
+
+* Measured pilot
+:PROPERTIES:
+:ID: org:01a2424b-6a28-70b4-9cb8-4b2af013e376
+:ADDED: [2026-12-04 Fri 11:22]
+:END:
+[Proved by exact computation, 2026-12-04] At the equal weight 1/1,000,000 in all five abscissae, the positive-marking identity mixed component has relative valuation 162/625 and its simultaneous conjugate norm has relative valuation 324/625. The special-fibre multiplicity 259,200 comes from 172,800 stable intersections at the zero vertex and the total pole degree 691,200. A separate exact enumerator reproduces the local count. The [[file:stage4-weights/pilot.md][pilot proof]] works with the proper cycle through its nodal degeneration. The [[file:stage4-weights/README.md][replay]] also exercises polynomial determinants on the elliptic cancellation control. [[file:stage4-weights/three-division.md][Three-division]] reduces the finite mean of each effective term to 31 nonzero anchor values. The [[file:stage4-weights/cost.md][measured extrapolation]] prices the remaining sums. None of the three signed means was evaluated in this pilot.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2424e-c18e-7659-9ca8-61ab318622d9
+:ADDED: [2026-12-04 Fri 11:26]
+:END:
+
+| Question | Evidence at this gate | Status |
+|----------+-----------------------+--------|
+| Does cancellation change the valuation of a supplied two-sheet determinant? | Elliptic norm, rank-one initial matrix and independent signed expansion | Settled in the control: the weight rises from the assignment bound 1 to 3/2. |
+| What local datum determines the first mixed slope? | Annular slope jump for the proper pushforward; two native intersection counts | Settled: 172,800 zeros specialize to the origin against pole degree 691,200. |
+| How many actual query weights suffice for a whole folded mean? | Tripling sends each even-offset box to a full origin hyperplane | Settled: 31 nonzero anchors and an explicit maximal-minor sum per representative. |
+| What are the three normalized signed coefficients of log 11? | The pilot priced the anchor work and stopped after the requested single weight | Open. No full signed mean or height entry was computed. |
+
+The direct generic determinant loses the affine leading coefficient upon monic normalization. Using the actual local divisor restores this information. The most useful simplification is that degree calibration and the length-six period determine the two surface slope scales. Tripling then makes the complete mean independent of a global subdivision into Newton cells.

@@ -1,0 +1,25 @@
+[package]
+name = "signed-image-weights"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "signed-image-weights"
+path = "solve.rs"
+
+[[bin]]
+name = "fano-period-count"
+path = "intersect.rs"
+
+[[bin]]
+name = "fano-anchor-cost"
+path = "anchor_cost.rs"
+
+[features]
+wide-control = []
+checked-control = []
+
+[profile.release]
+debug = 1
+panic = "abort"

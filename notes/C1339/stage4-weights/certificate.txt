@@ -1,0 +1,119 @@
+assignment_scaled_and_initial_rank=Some((2, 1))
+weight_scaled=3 denominator=2 exponent=3 coefficient=-1
+valid
+assignment_scaled_and_initial_rank=Some((4, 2))
+weight_scaled=4 denominator=4 exponent=0,0 coefficient=11
+valid
+assignment_scaled_and_initial_rank=Some((2, 1))
+zero
+valid
+altered elliptic certificate rejected
+rows=1024 iterations=3 checksum=12 allocations=0
+minor length=1024 iterations=3 checksum=3 allocations=0
+mixed identity elliptic_degree=4320 projected_degree_per_axis=69120
+z_degrees pair_plus=288 pair_minus=144 w_last_pair=12
+pilot denominator=1000000 numerators=1,1,1,1,1
+hensel_order_lower=2 multidegree_order_upper=345599
+W1 s-order=2 leading-F11=8
+W2 s-order=2 leading-F11=8
+W3 s-order=2 leading-F11=8
+W4 s-order=-2 leading-F11=8
+W5 s-order=2 leading-F11=8
+base-orbit counts by number of zero components: [0, 48, 0, 0, 0, 12]
+marking=w residue=[0, 1, 1, 0, 0, 0] direction=[8, 6, 3, 5, 1, 0] rank=2
+blow-up Jacobian=[[1, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 0], [4, 0, 0, 0, 5, 0], [0, 0, 0, 8, 0, 0]]
+W orders=[4, 2, 4, 2, 4], leading residues=[7, 8, 7, 7, 8]
+marking=z residue=[8, 3, 8, 3, 3, 0] direction=[10, 1, 4, 2, 1, 0] rank=3
+blow-up Jacobian=[[1, 0, 0, 7, 9, 3], [0, 1, 0, 5, 0, 8], [0, 0, 1, 8, 2, 5], [4, 4, 2, 2, 0, 0]]
+W orders=[6, 6, 6, 6, 6], leading residues=[1, 7, 7, 9, 9]
+marking=z residue=[8, 3, 8, 3, 3, 0] direction=[7, 2, 10, 4, 1, 0] rank=3
+blow-up Jacobian=[[1, 0, 0, 7, 9, 3], [0, 1, 0, 5, 0, 8], [0, 0, 1, 8, 2, 5], [10, 10, 7, 7, 0, 0]]
+W orders=[6, 6, 6, 6, 6], leading residues=[9, 7, 9, 7, 1]
+marking=z residue=[8, 3, 8, 3, 3, 0] direction=[9, 10, 10, 9, 3, 0] rank=3
+blow-up Jacobian=[[1, 0, 0, 7, 9, 3], [0, 1, 0, 5, 0, 8], [0, 0, 1, 8, 2, 5], [10, 10, 8, 8, 0, 0]]
+W orders=[6, 6, 6, 6, 6], leading residues=[7, 1, 9, 9, 7]
+constant and linear coefficient constraint rank=6
+component [0, 5393] offsets [2, 2, 4, 4, 0]
+component [0, 6282] offsets [2, 0, 2, 0, 2]
+component [0, 8865] offsets [4, 4, 2, 2, 0]
+component [0, 10324] offsets [4, 0, 0, 4, 4]
+component [0, 17164] offsets [0, 2, 0, 2, 2]
+component [0, 17506] offsets [0, 4, 4, 0, 4]
+component [1, 0] offsets [0, 0, 0, 0, 0]
+component [2, 0] offsets [4, 2, 0, 0, 0]
+component [4, 0] offsets [2, 4, 0, 0, 0]
+component [8, 0] offsets [4, 4, 4, 4, 2]
+component [16, 0] offsets [0, 4, 2, 4, 2]
+component [32, 0] offsets [2, 4, 0, 4, 2]
+component [64, 0] offsets [2, 2, 2, 2, 4]
+component [128, 0] offsets [0, 2, 2, 4, 4]
+component [256, 0] offsets [4, 2, 2, 0, 4]
+component [512, 0] offsets [2, 0, 4, 2, 4]
+component [1024, 0] offsets [4, 0, 4, 2, 2]
+component [2048, 0] offsets [0, 0, 4, 2, 0]
+component [4096, 0] offsets [2, 4, 0, 2, 4]
+component [8192, 0] offsets [4, 2, 4, 0, 2]
+component [16384, 0] offsets [0, 0, 2, 4, 0]
+node-pair 7 11 components 2048 16384 5393 8865
+node-pair 7 13 components 1024 8192 6282 17164
+node-pair 11 13 components 512 4096 10324 17506
+node-pair 7 14 components 128 256 17506 10324
+node-pair 11 14 components 16 32 17164 6282
+node-pair 13 14 components 2 4 8865 5393
+node-pair 7 19 components 256 8192 6282 17506
+node-pair 11 19 components 32 4096 10324 17164
+node-pair 13 19 components 4096 8192 17164 17506
+node-pair 14 19 components 32 256 10324 6282
+node-pair 7 21 components 128 16384 5393 10324
+node-pair 11 21 components 4096 16384 8865 10324
+node-pair 13 21 components 4 4096 17506 8865
+node-pair 14 21 components 4 128 17506 5393
+node-pair 19 21 components 64 4096 17164 8865
+node-pair 7 22 components 1024 2048 8865 17164
+node-pair 11 22 components 32 2048 5393 17164
+node-pair 13 22 components 4 1024 6282 8865
+node-pair 14 22 components 4 32 6282 5393
+node-pair 19 22 components 8 32 10324 5393
+node-pair 21 22 components 1 4 17506 6282
+node-pair 7 25 components 8192 16384 5393 6282
+node-pair 11 25 components 16 16384 8865 6282
+node-pair 13 25 components 2 8192 17164 5393
+node-pair 14 25 components 2 16 17164 8865
+node-pair 19 25 components 8 8192 17506 5393
+node-pair 21 25 components 1 16384 10324 6282
+node-pair 22 25 components 1 8 10324 17506
+node-pair 7 26 components 256 2048 8865 17506
+node-pair 11 26 components 512 2048 5393 17506
+node-pair 13 26 components 2 512 10324 5393
+node-pair 14 26 components 2 256 10324 8865
+node-pair 19 26 components 64 256 6282 8865
+node-pair 21 26 components 1 64 17164 6282
+node-pair 22 26 components 1 2048 17164 17506
+node-pair 25 26 components 1 2 17164 10324
+node-pair 7 28 components 128 1024 17164 10324
+node-pair 11 28 components 16 512 17506 6282
+node-pair 13 28 components 512 1024 6282 10324
+node-pair 14 28 components 16 128 17506 17164
+node-pair 19 28 components 8 64 8865 5393
+node-pair 21 28 components 64 128 5393 17164
+node-pair 22 28 components 8 1024 8865 10324
+node-pair 25 28 components 8 16 8865 17506
+node-pair 26 28 components 64 512 5393 6282
+stable_origin=172800 z_weight=36 allocations=0
+index=4 intersections=392
+index=8 intersections=272
+index=12 intersections=72
+index=16 intersections=12
+full_period=691200 z_weight=36 allocations=0
+index=4 intersections=936
+index=8 intersections=1312
+index=12 intersections=296
+index=16 intersections=88
+gcd_grid transverse_systems=14640 grid_tests=234240 I0=172800 twice_m=518400 m=259200
+type=zz calls=4960 candidates=213180 hits=1831
+type=zw calls=4960 candidates=79104 hits=355
+type=ww calls=4960 candidates=21923 hits=75
+calls=14880 translation_candidates=314207 hits=2261 checksum=6998144
+one_marking_relative_weight=162/625 simultaneous_conjugate_norm_relative_weight=324/625
+valid
+weight_scaled=142848 denominator=1000000 exponent=142848 coefficient=1

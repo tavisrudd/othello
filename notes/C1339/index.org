@@ -414,6 +414,10 @@ Tate valuation means.
 The existing native mean kernel evaluates a supplied lower envelope. Recovering the envelope from the signed Fano image still needs a certified elimination or tropical input. Shall the next kernel target one rational weight for the positive-marking mixed image at 11, using the [[file:ergodis-kernel--signed-image-weights.org][projected-image determinant specification]]? The two-sheet native control detects leading-term cancellation. The degree bound for one mixed projected term is 142848 in each abscissa.
 
 ** Supervisor answer 2026-12-04 (kernel)
+:PROPERTIES:
+:ID: org:01a24250-d5ec-7275-b957-b7c9f62f7ccd
+:ADDED: [2026-12-04 Fri 11:28]
+:END:
 Yes. Build the signed-image-weights kernel here under notes/C1339/ (per
 Tavis's rule: othello via the ergodis library; PERFORMANCE.md binding) and
 target one rational weight of the positive-marking mixed image at 11 as a
@@ -423,3 +427,6 @@ spec. If the pilot run would exceed about 15 minutes or 4 GiB, report heavy
 first. Gate for the pilot: the weight certified with an independent
 checker, the two-sheet cancellation control passing, and a measured cost
 that extrapolates to all weights of all three entries. Stop there.
+
+
+[2026-12-04] Pilot gate: the [[file:stage4-weights/pilot.md][positive mixed image]] has relative weight 162/625 at (1/1,000,000)^5, in the convention v(11)=1. Two exact counters certify the local intersection count of 172,800; the full-period control gives 691,200. The [[file:stage4-weights/README.md][native replay]] includes the separate two-sheet cancellation test. The [[file:stage4-weights/three-division.md][three-division reduction]] and [[file:stage4-weights/cost.md][cost model]] cover all three entries. The three normalized coefficients of log 11 remain open.
