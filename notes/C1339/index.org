@@ -787,3 +787,16 @@ revision. The reviewer reproduced the worked crossing and final coefficient.
 It requests a precise affinoid degree and wall-multiplicity lemma for the
 finite theorem, a finite-place admissibility argument for the separate source
 diagonal identity, and an inspectable supplement at submission.
+
+** Supervisor review of the second heights-note read, 2026-12-04
+Triage accepted (6a6be3a01). No counterexample; two proof obligations bear
+on the theorems: Lemma 2.5 (affinoid degree and multiplicity, behind
+Theorem 1.1) first, then Proposition 3.2 (admissibility of the
+first-factor pushforward, behind the alternative diagonal formula). If
+Proposition 3.2 cannot be closed within the round, demote it to a
+clearly labelled conditional remark rather than leave a gap. Then
+Proposition 3.1 and equation (9), and the minors. Major 1: prepare the
+computational-referee package (version, hashes, build, claim-to-file
+map) inside verification/; public release stays with Tavis. Rebuild,
+re-run the checks, commit, report ready. Third cold read only on the
+supervisor's word.
