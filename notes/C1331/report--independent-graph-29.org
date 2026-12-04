@@ -2,41 +2,49 @@
 #+date: 2026-12-03
 
 * Result
+:PROPERTIES:
+:ID: org:01a23ee4-ebf4-76a4-9a13-e62b4c84d480
+:ADDED: [2026-12-03 Thu 19:31]
+:END:
 
 For the first rational Fano half-trace on 176c2, the graph functional
 at 71 is an isomorphism from the one-dimensional unramified mod-29
-local cohomology to (E(mathbf F_{71})[29]). This follows directly from
+local cohomology to \(E(\mathbf F_{71})[29]\). This follows directly from
 the algebraic graph correspondence and its action on the coefficient
-representation. The proof uses the geometric correspondence and Kummer map. It checks the comparison and its normalization, including the factor
-nine for the degree-three isogeny. The reported value ((20,32)) remains
+representation. The Kummer map identifies the result and checks the
+normalization, including the factor
+nine for the degree-three isogeny. The reported value \((20,32)\) remains
 dependent on the fixed-line evaluation. The second incidence calculation
 checks the contributing fixed-line logs within that method.
 
 * Specialization through a correspondence
+:PROPERTIES:
+:ID: org:01a23ee4-ebf4-76a4-9a13-e62a754a11db
+:ADDED: [2026-12-03 Thu 19:31]
+:END:
 
-Put (R=E_{mathbf F_{71}}), (k=mathbf F_{71}) and
-(U=T_{29}(R)/29). Use (H^1(overline R,mathbf F_{29}(1))=U) via the
-principal polarization. Let (C:mathrm{CH}^3(R^5)	omathrm{CH}^1(R))
+Put \(R=E_{\mathbf F_{71}}\), \(k=\mathbf F_{71}\) and
+\(U=T_{29}(R)/29\). Use \(H^1(\overline R,\mathbf F_{29}(1))=U\) via the
+principal polarization. Let \(C:\mathrm{CH}^3(R^5)\to\mathrm{CH}^1(R)\)
 be the correspondence
-[
- C(Y)=mathrm{pr}_{5*}
-      igl(YcdotGamma_F^{12}cdotGamma_F^{34}igr).
-]
+\[
+ C(Y)=\mathrm{pr}_{5*}
+      \bigl(Y\cdot\Gamma_F^{12}\cdot\Gamma_F^{34}\bigr).
+\]
 The Chow intersection product also defines this operation in the presence of
-excess intersection. A projected (Y) is geometrically homologically trivial, and
-(C(Y)) has degree zero because the cycle class and (C) commute.
-For a degree-zero divisor on (R), its étale Abel--Jacobi class is the
-Kummer class of its sum in (R(k)), by the Kummer exact sequence for
-(mathrm{Pic}(overline R)). Cycle-class functoriality and naturality of
+excess intersection. A projected \(Y\) is geometrically homologically trivial, and
+\(C(Y)\) has degree zero because the cycle class and \(C\) commute.
+For a degree-zero divisor on \(R\), its étale Abel--Jacobi class is the
+Kummer class of its sum in \(R(k)\), by the Kummer exact sequence for
+\(\mathrm{Pic}(\overline R)\). Cycle-class functoriality and naturality of
 the Hochschild--Serre edge isomorphism show that
-[
-   kappa_{29}(operatorname{alb} C(Y))=C_*,mathrm{AJ}_{29}(Y)
-   quad	ext{in }H^1(k,U).
-]
-Here (C_*) on the right is the map induced by the correspondence on
-geometric cohomology. Degree-zero marked cycles extend with their
-projector to the smooth proper model of (E^5). More precisely, take the
-closure of a cycle representative and apply the extended projector.
+\[
+   \kappa_{29}(\operatorname{alb} C(Y))=C_*\,\mathrm{AJ}_{29}(Y)
+   \quad\text{in }H^1(k,U).
+\]
+Here \(C_*\) on the right is the map induced by the correspondence on
+geometric cohomology. Take the closure of a cycle representative in the
+smooth proper model of \(E^5\) and apply the extended projector.
 Compatibility of the cycle class with restriction and specialization and
 smooth proper base change identify its specialized class with the
 unramified local restriction of its global class. This applies to a
@@ -46,54 +54,57 @@ the class of the given rational cycle, with no choice of Chow
 representative or local lift affecting the result.
 
 * Normalization on the local line
+:PROPERTIES:
+:ID: org:01a23ee4-ebf4-76a4-9a13-e6291af80397
+:ADDED: [2026-12-03 Thu 19:31]
+:END:
 
-For each pair of factors the geometric map underlying (C) is the
-contraction (b(u,v)=int_{overline R}ucup F^*v), by pullback along
-((1,F):overline R	ooverline R^2) followed by trace. There are two
-contractions and the last factor passes through. If (e,f) is an
-eigenbasis of (U) for arithmetic Frobenius of eigenvalues (1,q),
-where (q=71mod29=13), choose the Tate pairing orientation
-(langle e,f
-angle=1) with the corresponding twist understood.
-Pullback by the Frobenius isogeny on (H^1(1)) is dual-isogeny action on
-(U), so it acts as (q) on (e) and as (1) on (f).
-Consequently (b(e,f)=1), (b(f,e)=-q), and the equal-input
+For each pair of factors the geometric map underlying \(C\) is the
+contraction \(b(u,v)=\int_{\overline R}u\cup F^*v\), by pullback along
+\((1,F):\overline R\to\overline R^2\) followed by trace. There are two
+contractions and the last factor passes through. If \(e,f\) is an
+eigenbasis of \(U\) for arithmetic Frobenius of eigenvalues \(1,q\),
+where \(q=71\bmod29=13\), choose the Tate pairing orientation
+\(\langle e,f\rangle=1\) with the corresponding twist understood.
+Pullback by the Frobenius isogeny on \(H^1(1)\) is dual-isogeny action on
+\(U\), so it acts as \(q\) on \(e\) and as \(1\) on \(f\).
+Consequently \(b(e,f)=1\), \(b(f,e)=-q\), and the equal-input
 contractions are zero. This calculation uses the graph as a morphism
-and gives the oriented sign without writing an arithmetic graph class.
+to determine the oriented sign.
 
-In (operatorname{Sym}^5 U(-2)), the eigenvalues are (q^{i-2})
-for (0le ile5), where (i) counts the (f) factors. The powers
-(q,q^2,q^3) are (13,24,22mod29), all distinct from 1.
-Thus (i=2) is the unique coinvariant. Represent its monomial by the
-average of the ten tensors with two (f)'s. The four terms with
-one (f) in each contracted pair survive, and their sum before dividing
-by ten is ((1-q)^2 e), with the two twists removed by the traces.
-The scalar on this normalized basis is ((1-q)^2/10=26mod29).
+In \(\operatorname{Sym}^5 U(-2)\), the eigenvalues are \(q^{i-2}\)
+for \(0\le i\le5\), where \(i\) counts the \(f\) factors. The powers
+\(q,q^2,q^3\) are \(13,24,22\bmod29\), all distinct from 1.
+Thus \(i=2\) is the unique coinvariant. Represent its monomial by the
+average of the ten tensors with two \(f\)'s. The four terms with
+one \(f\) in each contracted pair survive, and their sum before dividing
+by ten is \((1-q)^2 e\), with the two twists removed by the traces.
+The scalar on this normalized basis is \((1-q)^2/10=26\bmod29\).
 The identification of the target Kummer line with the rational points
-is injective on (R(k)[29]) since the group has order (87).
+is injective on \(R(k)[29]\) since the group has order \(87\).
 This proves the claimed detection of the whole unramified line.
-The calculation also distinguishes two possible incorrect conventions:
-using the symmetric part of each graph would force the projected test
-to vanish, and using only the degree-three pushforward on the last
-factor would omit the determinant factor from the two contractions.
 
-For an isogeny (phi:R_0	o R) over (k), the graph contraction
-satisfies (b_R(phi u,phi v)=deg(phi)b_{R_0}(u,v)).
-Indeed (phi) commutes with Frobenius and its Tate pairing has
-similitude (deg(phi)). Applying this to both pairs yields
-((degphi)^2phi) on the output. In particular the scalar is nine
+For an isogeny \(\phi:R_0\to R\) over \(k\), the graph contraction
+satisfies \(b_R(\phi u,\phi v)=\deg(\phi)b_{R_0}(u,v)\).
+Indeed \(\phi\) commutes with Frobenius and its Tate pairing has
+similitude \(\deg(\phi)\). Applying this to both pairs yields
+\((\deg\phi)^2\phi\) on the output. In particular the scalar is nine
 before applying the degree-three isogeny to the elliptic-curve point.
 The two calculations agree with the coefficient and transport in
 Steps 6 and 7 of the manuscript, now using the geometric correspondence
 and the Kummer class of a divisor.
 
 * What remains for an independent value
+:PROPERTIES:
+:ID: org:01a23ee4-ebf4-76a4-9a13-e6286c8de60b
+:ADDED: [2026-12-03 Thu 19:31]
+:END:
 
 The [[file:../C1308/selmer_29.json][order-29 certificate]] reports the rank-three cup
-system, normalized log row ((0,28,0,0,28)), and contributing raw logs
-(81,63) on both markings. Its scaled exponent is
-(-8(81+63)=8mod29). Transport gives ((39,38)) in the quotient
-chart on each marking and ((20,32)) after the half-sum and change
+system, normalized log row \((0,28,0,0,28)\), and contributing raw logs
+\(81,63\) on both markings. Its scaled exponent is
+\(-8(81+63)=8\bmod29\). Transport gives \((39,38)\) in the quotient
+chart on each marking and \((20,32)\) after the half-sum and change
 to the minimal equation. This is consistent with the local comparison.
 In the [[file:../C1308/report--order-two-at-29.org][order-29 report]], the incidence
 verification recovers those logs by another evaluation of the same
@@ -101,10 +112,10 @@ twisted fixed loci. The shared cup identity is exactly the step bypassed
 by a direct graph intersection.
 
 [[file:../C1322/K4/report--k4-direct-intersection.org][K4]] genuinely bypasses
-that identity at (p=61), (ell=13), on the member (s=2).
-There Frobenius is (5+6i) on (y^2=x^3+16x); the degree-one
-(i)-graphs give eight representative intersections of degree 48
-and graph log (5mod13). For either marking at 71 a direct value requires the
+that identity at \(p=61\), \(\ell=13\), on the member \(s=2\).
+There Frobenius is \(5+6i\) on \(y^2=x^3+16x\); the degree-one
+\(i\)-graphs give eight representative intersections of degree 48
+and graph log \(5\bmod13\). For either marking at 71 a direct value requires the
 signed Albanese pushforwards of the graph intersection cycles at 71,
 including their residue-field traces and local multiplicities. This
 check supplies the specialization, transport and coefficient-line
