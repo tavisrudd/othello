@@ -1,0 +1,113 @@
+#+title: Congruences between proper products in seven-pin fivefolds
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23e84-6a51-75fa-b990-f67d34721b3c
+:ADDED: [2026-12-03 Thu 17:46]
+:END:
+
+On the [[file:report--mixed-pin-witness.org][interleaved ternary decet]], both
+seven-pin placements that supply two new Hodge directions arise from
+congruences of depth three between proper products. The relevant
+quotients at either placement are
+\[
+ S/(X_0+Y_0)\cong(\mathbf Z/27)^3,\qquad
+ S/(X_0+Y_0+Z_0)\cong(\mathbf Z/27)^2.
+\]
+Here \(S\) is the eight-dimensional saturated seven-pin determinant
+lattice over \(\mathbf Z_3\). Its two four-column contributions are
+\(X,Y\), with \(X_0=\operatorname{Sat}(X)\),
+\(Y_0=\operatorname{Sat}(Y)\), and
+\(Z_0=\operatorname{Sat}(X+Y)\), where \(X+Y\) denotes the sum of
+corresponding columns. Both winning placements have pins
+\(\{1,2,3,5,6,7,10\}\) or \(\{2,3,4,5,6,7,10\}\).
+
+The exact sweep of all 120 placements confirms that all three
+sublattices map to zero modulo proper products after reduction. The table
+uses positive Smith exponents at three and groups the placements by
+the rank \(S\) adds after including proper products and the quartic.
+
+| Added rank | Placements | Exponents without and with \(Z_0\) |
+|------------+------------+-------------------------------------|
+|          0 |        104 | 22 pairs, including \((3,3,3)\) and \((3,3)\) at eight placements |
+|          1 |         14 | \((2,3,3)\) and \((2,3)\) at five; \((3,3,3)\) and \((2,3)\) at five; \((7,8,8)\) and \((6,7,8)\) at four |
+|          2 |          2 | \((3,3,3)\) and \((3,3)\) at both |
+
+Thus the Smith pair measures divisibility and occurs at placements
+with different residual images. For a winner the natural map from
+\(S/(X_0+Y_0+Z_0)\) to the residual Hodge quotient induces an isomorphism
+after reduction modulo three. The order of a detecting class in either
+Smith quotient is exactly 27. An element killed by nine in either
+quotient lies in three times that quotient and maps to zero residually.
+
+* Products and their divided differences
+:PROPERTIES:
+:ID: org:01a23e84-6a51-75fa-b990-f67cba4029ac
+:ADDED: [2026-12-03 Thu 17:46]
+:END:
+
+Put the seven fixed cubic rows in a four-space \(W\), and gauge the
+three free rows to \((a,1),(b,1),(0,1)\) in \(W\oplus\mathbf Q\).
+The [[file:report--three-free-row-linearization.org][linear determinant family]]
+has word tensor \(Xa+Yb\). The word tensor \(Xa\) has two identical
+multiplicity rows in the last two free slots, each supported on the
+quotient line. Expanding in their two columns factors out the bracket
+on those slots, leaving a complementary octet determinant.
+The same argument for \(Yb\) factors the bracket on the first and last
+free slots. Setting \(b=a\) and subtracting \(a\) times the quotient
+coordinate from the \(W\)-component is a determinant-one shear.
+It sends the first two free rows to \((0,1)\) and the last to
+\((-a,1)\). The diagonal contribution therefore factors the bracket
+on the first two free slots. A primitive local bracket has a unit word,
+so saturating each product space preserves its proper support
+factorization.
+
+Let \(p=3\), let \(T=S/(X_0+Y_0)\), and view the images of
+\(X_0,Y_0\) in \(S/p^n S\). Their intersection is naturally
+isomorphic to \(T[p^n]\) by
+\[
+       x\equiv y\pmod{p^n S}
+       \quad\longmapsto\quad
+       (x-y)/p^n\pmod{X_0+Y_0},
+       \qquad x\in X_0,\ y\in Y_0.
+\]
+Indeed, saturation means changing a lift changes the displayed quotient
+by an element of \(X_0+Y_0\). Given a class \([s]\) killed by \(p^n\),
+decompose \(p^n s=x-y\) to obtain a preimage. If the divided difference
+is in \(X_0+Y_0\), write it as \(x'-y'\). Then
+\(x-p^n x'=y-p^n y'\) belongs to \(X_0\cap Y_0=0\), proving
+injectivity. The rational direct sum follows from the eight independent
+columns of \([X,Y]\). Since \(S\) is saturated, the congruence can
+equally be tested in the full Hodge lattice. Thus each primitive division
+in this family admits an interpretation as a divided difference of
+proper products. The computed Smith exponents give the exact depths
+required for the corresponding quotient classes.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a23e84-6a50-71eb-8074-80d2705e8ec2
+:ADDED: [2026-12-03 Thu 17:46]
+:END:
+
+From the repository root, with PARI/GP 2.17.3, run
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/seven-pin-gluing.gp > /tmp/c1320-seven-pin-gluing.out
+cmp /tmp/c1320-seven-pin-gluing.out notes/C1320/seven-pin-gluing.out
+sha256sum -c notes/C1320/seven-pin-gluing.sha256
+#+end_src
+
+The checker uses slopes \((0,1,2,3,4,5,12,7,8,9)\) and depths
+\((8,9,10,8,9,10,3,3,3,3)\). It derives all raw columns from
+determinants in 42 word coordinates with a unit minor, using the
+shared matching and proper-product routines. It saturates the blocks
+using Hermite normal form, expresses their bases exactly in \(S\),
+and compares Smith orders with Hermite indices. For both winners it
+also solves directly for congruence lifts of two independent detecting
+basis columns. The denominators have valuation three, and multiplying
+by 27 gives exact decompositions into the two product lattices over
+\(\mathbf Z_3\). The certificate includes the full Smith histogram. The checksum manifest
+covers the checker (3,478 bytes), the certificate (1,081 bytes), the
+shared word routines (1,301 bytes), and the matching generator
+(7,283 bytes).
