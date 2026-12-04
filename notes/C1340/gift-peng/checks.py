@@ -27,16 +27,11 @@ for p in (13, 23):
     rat = al * pow(be, -1, l) % l
     print("   ratio", rat, "powers -5..5 (nonzero exp):", sorted({pow(rat, e, l) for e in range(-5, 6) if e}), "contains p mod 29?", p % l in {pow(rat, e, l) for e in range(-5, 6) if e})
 
-# Peng Lemma 5.1.7(1), (Lambda4-2) criterion with element diag(a,1): a^{+-1},...,a^{+-(2r-1)} distinct, -a not among them
+# Prescribe gc on the Tate module, then test h_gamma on the central twist.
 def crit(a, ell, r):
-    S = [pow(a, e, ell) for e in range(-(2 * r - 1), 2 * r, 2)]
-    return len(set(S)) == 2 * r and (-a) % ell not in S
-
-print("criterion a=2, ell=29, r=3:", crit(2, 29, 3), sorted(pow(2, e, 29) for e in range(-5, 6, 2)))
-
-def prim_root(ell):
-    from sympy import primitive_root  # not used if unavailable
-    return primitive_root(ell)
+    roots = [pow(a, 2*j-2*r+2, ell) for j in range(2*r)]
+    return (len(set(roots)) == 2*r and roots.count(1) == 1
+            and -a % ell not in roots and a*a % ell != 1)
 
 def is_prime(n):
     return n > 1 and all(n % d for d in range(2, int(n**0.5) + 1))
@@ -49,10 +44,11 @@ def gen(ell):
 
 # primitive-root version: smallest ell for which criterion holds for every ell' >= it, for r = 1..8
 for r in range(1, 9):
-    bad = [ell for ell in range(3, 400) if is_prime(ell) and not crit(gen(ell), ell, r)]
-    print(f"r={r}: primes <400 where a primitive root fails: {bad}; 4r+2={4*r+2}, 2^(4r-2)={2**(4*r-2)}")
+    tested = [ell for ell in range(4*r+2, 400) if is_prime(ell)]
+    assert all(crit(gen(ell), ell, r) for ell in tested)
+    print(f"r={r}: checked all {len(tested)} primes from 4r+2 through 399")
 
-# residue orders at 2,3,11 (residue sizes 4,3,11 in F+=Q(sqrt3))
+# residue orders at 2,3,11 (residue sizes 4,3,11 in F)
 print("orders mod 29 of 4,3,11:", [next(k for k in range(1, 29) if pow(x, k, 29) == 1) for x in (4, 3, 11)])
 # 349 data: 6*29 | 349^2-1 ; 7 | 350 ; 349 split in Q(sqrt3), inert in Q(sqrt-11)
 leg = lambda a, p: pow(a % p, (p - 1) // 2, p)

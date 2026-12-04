@@ -13,260 +13,139 @@
 \newcommand{\Gal}{\operatorname{Gal}}
 \newcommand{\lab}[1]{\textup{[\textsf{#1}]}}
 
-\title[Theorem B at a fixed prime]{Theorem B of arXiv:2509.18615 at a fixed prime,\\
-and a biquadratic form of the twist descent}
+\title{An Inert Element for Odd Symmetric Powers}
+\author{Tavis Rudd}
 \date{December 2026}
-
 \begin{document}
 \maketitle
 
-\noindent\emph{For Hao Peng.} This note concerns
-\cite{Peng} = H.~Peng, \emph{On the Beilinson--Bloch--Kato conjecture for polarized
-motives}, arXiv:2509.18615v1. All section and statement numbers of \cite{Peng}
-below refer to that version. ``Paper~B'' is a manuscript proving that
-\(\operatorname{ord}_{s=3}L(\Sym^5E,s)=2=\dim H^1_f(\Q,\Sym^5V_7E(-2))\) for
-\(E=176c2\); its numbers are those of its current draft. Each statement carries one label:
-\lab{proved} (argued in full here), \lab{imported} (a cited result, with the source),
-\lab{computer-assisted} (a certified computation of Paper~B, not redone here),
-\lab{conditional} (depends on Hypothesis~3.2.3 of \cite{Peng}).
+\noindent\emph{For Hao Peng.}
+In the elliptic-curve case of \cite[Lemma~5.1.7(1)]{Peng}, the
+operator tested at an inert element is the action of its square.
+Prescribing the elliptic image of the element in the inert coset
+gives a witness as soon as \(\ell\ge4r+2\) and the residual image
+over the reflexive closure is full. For the symmetric fifth of
+\(176\mathrm{c}2\) at \(29\), Frobenius at \(13\) gives an explicit
+example. All references to \cite{Peng} use v1.
 
-\medskip
-\noindent\textbf{Summary.}
-(1) Theorem~B (= Theorem~5.1.8) of \cite{Peng} is a statement at each admissible
-place; the phrase ``all but finitely many'' enters only through Lemma~5.1.7. For
-\(\Pi_0=\mathrm{BC}(\Sym^5E)\) over \(F=\Q(\sqrt3,\sqrt{-11})\) every condition
-(\(\Lambda1\))--(\(\Lambda6\)) of Definition~5.1.6 holds at \(\lambda=29\), with an
-explicit witness for each (Proposition~\ref{prop:admissible}). So Theorem~B applies
-at~\(29\), and the only further input is Hypothesis~3.2.3 for \(N=6,7\) over
-\(F^+=\Q(\sqrt3)\).
-(2) In the proof of Lemma~5.1.7(1), the bound \(\ell>2^{4r-2}\) used for
-(\(\Lambda4\)-2) can be replaced by \(\ell\ge4r+2\), the bound already imposed by
-(\(\Lambda1\)) (Proposition~\ref{prop:linear-bound}).
-(3) The descent from Theorem~A to Conjecture~E over \(\Q\) can be run through a
-biquadratic field. This removes the restrictions \(F^+\ne\Q\) and
-\(r[F:\Q]\) even, at the cost of three twisted central values instead of one. For a
-single curve these are finite certified computations
-(Proposition~\ref{prop:descent}). Paper~B uses this descent for \(r=3\) in the
-positive-rank direction.
+\section{The square in the inert coset}
+Write \(c\) for complex conjugation, \(g\in G_{F_{\rm rflx}}\),
+and \(\gamma=gc\). In \cite[Lemma~2.3.4]{Peng} the linear
+operator \(h_\gamma\) comes from \(\gamma^2\)
+\cite[Notation~2.6.2]{LTXZZ}. In the displayed basis of
+\cite[proof of Lemma~5.1.7(1)]{Peng}, \(c\) interchanges the two
+basis vectors of \(H^1_{\acute et}(A_{\bar F},\F_\ell)\).
+The prescribed image of \(g\) scales one vector by 2 and fixes the
+other. Hence \(\gamma^2\) acts as \(2I\) on \(H^1\).
+Since \(\det H^1=\varepsilon^{-1}\), the cyclotomic value is
+\(\xi=\varepsilon(\gamma)=-1/2\), and on
+\(\Sym^{2r-1}H^1(r)\) the square acts by
+\(2^{2r-1}(1/4)^r=1/2=-\xi\). This gives neither the required
+fixed line nor the exclusion of \(-\xi\). Making that prescription
+on the Tate module instead gives \(\xi=-2\) and scalar \(2\);
+the obstruction is the same.
 
-\section{Setting}
-Let \(E\colon y^2=x^3-x^2-77x+289\) (176c2, non-CM, split multiplicative at \(11\)
-with \(v_{11}(j)=-3\), potentially good at \(2\)). Put \(F^+=\Q(\sqrt3)\),
-\(F=F^+(\sqrt{-11})\), \(A=E_{F^+}\), \(r=3\). By the proof of Corollary~5.1.9 of
-\cite{Peng} (Newton--Thorne, Arthur--Clozel), \(\Sym^5A_F\) gives a cuspidal relevant
-\(\Pi_0\) of \(\mathrm{GL}_6(\mathbf A_F)\), with strong coefficient field \(\Q\) and
-\(\rho_{\Pi_0,\ell}(3)\simeq V_\ell:=\Sym^5V_\ell(E)(-2)|_{G_F}\). Since \(F\) is Galois
-over \(\Q\), \(F_{\mathrm{rflx}}=F\) and \(F_{\mathrm{rflx},+}=F^+\)
-(Definition~3.3.2). The places of \(F^+\) over \(2,3,11\) are those of
-\(\Sigma^{\mathrm{bad}}_+\), and \(\Sigma^{\Pi_0}_+\) consists of them.
-
-Imported from Paper~B:
-\begin{itemize}
-\item \lab{computer-assisted} Thm.~6.4: the Fano cycle \(A\) has a class
-\(z\in H^1_f(\Q,\Sym^5T_{29}E(-2))\) whose image in \(H^1_f(F,V_{29})\) is nonzero.
-It is detected at \(71\) by the Kummer class of \((20,32)\in E(\F_{71})\), a point of order \(29\).
-\item \lab{computer-assisted} Thm.~1.1 and Thm.~1.2: two Fano cycles give a
-\(\Z_7\)-basis of the integral Selmer lattice at \(7\), and
-\(L(\Sym^5E,s)\) has a zero of exact order two at \(s=3\).
-\end{itemize}
-
-\section{Admissibility of \(\lambda=29\)}
-
-\begin{proposition}\label{prop:admissible}
-The place \(\lambda=29\) of \(\Q\) is admissible with respect to \(\Pi_0\) in the sense
-of Definition~5.1.6 of \cite{Peng}. The labels for each condition are given in the
-table.
-\end{proposition}
-
-\begin{center}\small
-\begin{tabular}{@{}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
-\toprule
-Cond. & Witness at \(\ell=29\) & Status\\
-\midrule
-(\(\Lambda1\)) & \(29\ge 4r+2=14\). & \lab{proved}\\
-(\(\Lambda2\)) & \(\Sigma^{\Pi_0}_+\) lies over \(\{2,3,11\}\). & \lab{proved}\\
-(\(\Lambda3\)) & \(\bar\rho_{E,29}(G_F)=\mathrm{GL}_2(\F_{29})\); \(\Sym^5\) is absolutely irreducible since \(5<29\). & \lab{proved}, see (a)\\
-(\(\Lambda4\)-1) & (a): the \(29\)-adic image of \(G_F\) is \(\mathrm{GL}_2(\Z_{29})\); \(u\cdot I\) acts on \(\Sym^5(-2)\) by \(u^5\cdot u^{-4}=u\). & \lab{proved}, see (a)\\
-(\(\Lambda4\)-2) & Peng's element \(\operatorname{diag}(2,1)\) works: \(\{2^{\pm1},2^{\pm3},2^{\pm5}\}=\{2,15,8,11,3,10\}\subset\F_{29}\) is six distinct elements, \(-2=27\) is not among them, and \(2^2-1\ne0\). & \lab{proved}, see (b)\\
-(\(\Lambda5\)) & Rigidity: the residue sizes \(4,3,11\) at the places over \(2,3,11\) have orders \(14,28,28\) in \(\F_{29}^\times\), together with the local analysis at \(2,3,11\) in Paper~B \S6.6; \(\bar\rho|_{G_{F(\mu_{29})}}\supseteq\mathrm{SL}_2(\F_{29})\). & first part \lab{imported: Paper~B \S6.6}; second \lab{proved}\\
-(\(\Lambda6\)) & \(23\) splits completely in \(F\), \(a_{23}=3\), the roots mod \(29\) are \(15,17\) with ratio \(6\), and \(6^k\ne 23\) for \(0<|k|\le5\); Chebotarev and Yang--Zhu Thm.~1.5. & \lab{proved} modulo \lab{imported: Yang--Zhu}\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{proof}
-(a) At \(11\) the Tate parameter has valuation \(3\), prime to \(29\), so inertia gives a
-transvection in \(\bar\rho_{E,29}\). At \(5\), \(a_5=-3\) and \(a_5^2-20=-11\) is a
-nonsquare mod \(29\), so Frobenius is irreducible and moves the fixed line. Hence the
-image contains \(\mathrm{SL}_2(\F_{29})\). That subgroup is perfect, so it survives
-restriction to the abelian extensions \(F\) and \(F(\mu_{29})\). The determinant is
-the cyclotomic character and \(F\cap\Q(\mu_{29^\infty})=\Q\), since \(F\) is unramified at
-\(29\). So \(\bar\rho(G_F)=\mathrm{GL}_2(\F_{29})\). By Serre's lemma (\(\ell\ge5\)) the
-\(29\)-adic image contains \(\mathrm{SL}_2(\Z_{29})\), and with the determinant it is all
-of \(\mathrm{GL}_2(\Z_{29})\).
-(b) The proof of Lemma~5.1.7(1) in \cite{Peng} reduces (\(\Lambda4\)-2) to two facts.
-The image of \(G_{F_{\mathrm{rflx}}}=G_F\) must contain \(\operatorname{diag}(2,1)\),
-which holds by (a). The displayed set must have the stated shape, which is the
-computation in the table; \(2\) is a primitive root mod \(29\).
-For (\(\Lambda6\)): \(\left(\frac{3}{23}\right)=\left(\frac{-11}{23}\right)=1\). The
-twisted symmetric-fifth Satake ratios at a place above \(23\) are \((15/17)^k\),
-\(0<|k|\le5\), namely \(\{4,5,6,7,9,13,16,20,22,25\}\), and this set does not contain
-\(23\). Chebotarev in \(F(E[29],\mu_{29})\) gives infinitely many degree-one places of
-\(F\) with the same residual data, outside any finite set. This is the input of
-[YZ25, Thm.~1.5] in Peng's proof of Lemma~3.8.2.
-\end{proof}
-
-\begin{remark}[What a fixed prime needs]
-Lemma~5.1.7(1) obtains each condition asymptotically from four sources: Serre's open
-image (with Lombardo's effective form), the bound \(\ell>2^{4r-2}\), [LTX\(^+\)24,
-Cor.~4.2] for rigidity, and a Chebotarev argument for genericity. At a fixed
-\(\ell\), each source is replaced by a finite witness. The open image becomes a
-transvection together with an irreducible Frobenius. The bound becomes one
-primitive-root computation. Rigidity becomes the order conditions on residue sizes and
-the local analysis at the finitely many bad places; this is the only step that needs
-more than a single Frobenius. Genericity becomes one completely split prime with the
-ratio condition.
-\end{remark}
-
-\begin{proposition}[A linear bound for (\(\Lambda4\)-2)] \lab{proved}\label{prop:linear-bound}
-Let \(r\ge1\), let \(\ell\ge4r+2\) be prime, and let \(a\) generate \(\F_\ell^\times\).
-Then \(a^{\pm1},a^{\pm3},\dots,a^{\pm(2r-1)}\) are \(2r\) distinct elements of \(\F_\ell\),
-and \(-a\) is not among them. Consequently, in the proof of Lemma~5.1.7(1) the
-hypothesis \(\ell>2^{4r-2}\) may be replaced by \(\ell\ge4r+2\) (which is
-(\(\Lambda1\))). Use \(g\) with \(\rho_{A,\ell}(g)=\operatorname{diag}(a,1)\); such
-\(g\) exists whenever \(\bar\rho_{A,\ell}(G_{F_{\mathrm{rflx}}})=\mathrm{GL}_2(\F_\ell)\),
-and \(P(a)=a^2-1\ne0\) holds because \(\ell>3\).
+\begin{proposition}\label{prop:linear-bound}
+Suppose the residual action on \(A[\ell]\) of \(G_{F_{\rm rflx}}\)
+is \(\mathrm{GL}_2(\F_\ell)\), and \(\ell\ge4r+2\) is prime.
+There is an inert element satisfying the four tests of
+\cite[Lemma~2.3.4]{Peng} for the even system
+\(\Sym^{2r-1} A[\ell](1-r)\) in condition \((\Lambda4\text{-}2)\).
 \end{proposition}
 
 \begin{proof}
-The exponents are the odd integers \(e\) with \(|e|\le2r-1\). Two of them differ by an
-even number of size at most \(4r-2<\ell-1\), so they are distinct mod \(\ell-1\).
-Next, \(-a=a^{1+(\ell-1)/2}\). The equation \(1+(\ell-1)/2\equiv e\pmod{\ell-1}\) with
-\(|e|\le2r-1\) forces either \(e=(\ell+1)/2\), which gives \(\ell\le4r-3\), or
-\(e=1-(\ell-1)/2\), which gives \(\ell\le4r+1\).
+Choose a generator \(a\) of \(\F_\ell^\times\). Prescribe
+\(\bar\rho(gc)=\operatorname{diag}(a,1)\) on \(A[\ell]\):
+surjectivity supplies \(g\) with image
+\(\operatorname{diag}(a,1)\bar\rho(c)^{-1}\).
+Now \(\xi=a\). On the central twist the eigenvalues of \(h_\gamma\)
+are \(a^{2j-2r+2}\) for \(0\le j\le 2r-1\). Their exponents span
+an interval of length \(4r-2<\ell-1\), with zero occurring once.
+Equality with \(-a\) would give
+\(2j-2r+1\equiv(\ell-1)/2\bmod{\ell-1}\), impossible since the
+left side has absolute value at most \(2r-1<(\ell-1)/2\).
+The residual polarized element has order prime to \(\ell\):
+its square has prime-to-\(\ell\) order and \(\ell\) is odd. Finally
+\(a^2-1\ne0\). These are the inert-element tests; the other
+admissibility conditions retain their own hypotheses.
 \end{proof}
 
-\noindent A direct check for \(r\le8\) and \(\ell<400\) confirms that the primes where a
-primitive root fails are exactly the primes \(\ell\le4r+1\). For \(r=3\) the
-previous bound was \(1024\).
+\section{A witness at 29}
+Take \(E:y^2=x^3-x^2-77x+289\), \(F^+=\Q(\sqrt3)\),
+\(F=F^+(\sqrt{-11})\) and \(r=3\). The rational prime 13 splits
+in \(F^+\) and is inert in \(\Q(\sqrt{-11})\). Since \(a_{13}=-4\),
+its arithmetic Frobenius on \(E[29]\) has roots \(5,20\).
+On \(\Sym^5 E[29](-2)\) the roots are
+\(13,23,5,20,22,1\). Their squares are
+\(24,7,25,23,20,1\). Thus the fixed space is a line, \(-13=16\)
+is absent, the order is prime to 29 and \(13^2\ne1\bmod 29\).
 
-\begin{corollary}[Theorem~B at \(29\)] \lab{conditional}\label{cor:B-at-29}
-Assume Hypothesis~3.2.3 of \cite{Peng} for \(N\in\{6,7\}\) over \(F^+=\Q(\sqrt3)\).
-Then Theorem~5.1.8 of \cite{Peng}, applied at \(\lambda=29\) to the class \(z\) of
-Paper~B Thm.~6.4, gives \(L(\Sym^5E_F,3)=0\).
-\end{corollary}
+For context, here are the other inputs to Definition~5.1.6.
+The reflexive closure is \(F\), \(29\ge14\), and the omitted
+places lie over \(2,3,11\). Tate inertia at 11 supplies a
+transvection, since \(v_{11}(j)=-3\). Frobenius at 5 has
+irreducible characteristic polynomial modulo 29 and moves its
+fixed line. The resulting two root groups generate
+\(\mathrm{SL}_2(\F_{29})\), which survives the abelian restrictions
+to \(F\) and \(F(\mu_{29})\); the determinant over \(F\) is full
+since \(F\) is unramified at 29. The fifth symmetric power is
+absolutely irreducible there, its Weil pairing is perfect, and
+\(-I\) acts by a nontrivial scalar. For rigidity we use the
+local analyses in \cite[\emph{Rigidity of the even system at 29}]{Fano};
+the residue sizes \(4,3,11\) over the bad primes in \(F\) have
+orders \(14,28,28\) modulo 29. For cohomological genericity, 23
+splits completely, and its elliptic roots \(15,17\) have ratio 6.
+The powers with \(0<|k|\le5\) omit 23. Chebotarev gives this test
+away from any fixed finite set. The middle-degree concentration
+uses the split generic vanishing theorem as in
+\cite[\emph{Actual packet comparison}]{Fano}.
 
-\begin{remark}[Where the remaining input sits]
-Proposition~3.2.4 of \cite{Peng} states Hypothesis~3.2.3 for \(F^+\ne\Q\) and
-\(N\ge3\) as forthcoming in a sequel to [KSZ21], given the endoscopic classification
-[CZ24]. Theorems~A--C of \cite{Peng} rest on it as well. Paper~B does not invoke the
-hypothesis. Its Thm.~6.5 (``actual packet comparison'') proves the instance localized
-at the residual class it uses, in both shapes (1) and (2) of Hypothesis~3.2.3. The
-proof uses Lee's partial Frobenii, the multiplicity formula of KMSW, Chen--Zou,
-Patrikis--Taylor and Varma, plus a supercuspidal type at the two places over \(349\)
-twisted by an order-\(7\) character. The pro-\(7\) inertia element separates the
-character constituent. The prime \(349\) also meets the condition
-\(2r\ell\mid\|q\|^2-1\) that your proof of Theorem~5.1.8 imposes on \(q\)
-(\(174\mid349^2-1\)). Paper~B §§6.5--6.6 can therefore be read as Theorem~5.1.8 at
-\(\lambda=29\), with Hypothesis~3.2.3 replaced by its Thm.~6.5. A coefficient-prime-uniform
-version of that argument might shorten the dependence of Theorems~A--C on the
-sequel. That is a question, not a claim; we have not rechecked Paper~B Thm.~6.5 line by
-line.
-\end{remark}
+Theorem~5.1.8 of \cite{Peng} applies at each admissible place.
+Its proof uses Hypothesis~3.2.3 in ranks six and seven.
+Proposition~3.2.4 refers to a sequel to Kisin--Shin--Zhu over
+this base. Our manuscript treats the two localized packet systems
+and their integral reciprocity comparison separately.
 
-\section{A biquadratic twist descent}
-
-\begin{lemma}[Root numbers of twists] \lab{proved; standard}\label{lem:rootnumber}
-Let \(F\) be totally real, \(A/F\) an elliptic curve, \(V=\Sym^{2r-1}\) of its
-Weil--Deligne system with trivial determinant, conductor \(\mathfrak N\), and let
-\(\chi\) be a quadratic Hecke character of conductor prime to \(\mathfrak N\). Then
+\section{Companion twists and a rank-two example}
+\begin{lemma}\label{lem:rootnumber}
+Let \(V\) be the unitarily normalized odd symmetric power of
+degree \(2r-1\) of an elliptic curve over a totally real field, with
+conductor \(\mathfrak N\). For a quadratic Hecke character \(\chi\)
+of conductor coprime to \(\mathfrak N\),
 \[
-w(V\otimes\chi)=w(V)\,\chi(\mathfrak N)\prod_{v\mid\infty}\chi_v(-1)^{r}.
+ w(V\otimes\chi)/w(V)
+ =\chi(\mathfrak N)\prod_{v\mid\infty}\chi_v(-1)^r .
 \]
 \end{lemma}
-
 \begin{proof}
-The archimedean parameters satisfy
-\(\operatorname{Ind}_{\mathbf C^\times}^{W_{\mathbf R}}(\mu)\otimes\mathrm{sgn}\simeq
-\operatorname{Ind}(\mu)\), so they do not change. At \(v\mid\mathfrak N\), \(\chi_v\)
-is unramified, and its contribution is \(\chi_v(\varpi_v)^{a(V_v)}\). At \(v\) where
-\(\chi\) ramifies, \(V_v\) is unramified with trivial determinant, so its
-contribution is \(\varepsilon(\chi_v)^{2r}=\chi_v(-1)^r\). The product formula converts
-\(\prod_{v\mid\mathrm{cond}\,\chi}\chi_v(-1)\) into
-\(\prod_{v\mid\infty}\chi_v(-1)\). For \(r=1\) and \(F=\Q\) this is the classical
-\(w(A^D)=w(A)\chi_D(-N)\).
+The real induced parameters are unchanged by the sign twist.
+At the conductor of \(V\), unramified twisting contributes
+\(\chi(\mathfrak N)\). At a ramified place of \(\chi\), the
+unramified parameter has determinant one and contributes the
+quadratic epsilon factor to the power \(2r\), hence
+\(\chi_v(-1)^r\). Global reciprocity on \(-1\) gives the formula.
 \end{proof}
 
-\noindent For \(D\) totally negative the sign changes by
-\(\chi_D(\mathfrak N)(-1)^{r[F:\Q]}\). This is presumably the source of the condition
-``\(r[F:\Q]\) even'' before (NV\(_r\)) in \S1.2 of \cite{Peng}, when
-\(\chi_D\) is locally trivial at \(\mathfrak N\).
+Let \(F=\Q(\sqrt a,\sqrt{-b})\) be biquadratic with \(a,b>0\).
+Write \(L_\delta=L(\Sym^{2r-1}E^{(\delta)},r)\).
+Artin formalism gives \(L(\Sym^{2r-1}E_F,r)=
+L_1 L_a L_{-b} L_{-ab}\). Restriction on rational Bloch--Kato
+Selmer groups is injective, since corestriction composed with it
+is multiplication by four. Under the hypotheses of Theorem~B
+over \(\Q(\sqrt a)\), a nonzero class over \(\Q\) at an admissible
+place and three nonzero companion values therefore force \(L_1=0\).
+If all four values are nonzero, the same theorem gives zero Selmer
+group at every admissible place. The totally real base has degree
+two.
 
-\begin{proposition}[Biquadratic descent] \lab{proved, given Corollary~5.1.9 of \cite{Peng}; hence \textsf{conditional}}\label{prop:descent}
-Let \(A/\Q\) be non-CM, \(r\ge1\), \(a>1\) and \(b>0\) squarefree,
-\(F^+=\Q(\sqrt a)\) and \(F=F^+(\sqrt{-b})\). Write
-\(L_\delta=L(\Sym^{2r-1}A^{(\delta)},r)\). Then
-\(L(\Sym^{2r-1}A_F,r)=L_1L_aL_{-b}L_{-ab}\), and:
-\begin{enumerate}
-\item If \(L_1L_aL_{-b}L_{-ab}\ne0\), then
-\(H^1_f(\Q,\Sym^{2r-1}H^1(A_{\bar\Q},\Q_\ell)(r))=0\) for all \(\ell\) outside the
-effective finite set of Lemma~5.1.7(1) for \(A_{F^+}\), and in fact for every
-\(\ell\) admissible for \(\mathrm{BC}_F(\Sym^{2r-1}A)\).
-\item If \(L_aL_{-b}L_{-ab}\ne0\) and
-\(H^1_f(\Q,\Sym^{2r-1}H^1(A_{\bar\Q},\Q_\ell)(r))\ne0\) for one admissible
-\(\ell\), then \(L_1=0\).
-\end{enumerate}
-The base field of Theorem~A is \(F^+\ne\Q\), and \(r[F^+:\Q]=2r\) is even.
-\end{proposition}
-
-\begin{proof}
-Factorization: Artin formalism for
-\(\operatorname{Ind}_{G_F}^{G_\Q}1=\bigoplus_\delta\chi_\delta\), together with
-\(\Sym^{2r-1}(V\otimes\chi)=\Sym^{2r-1}V\otimes\chi\) for quadratic \(\chi\). Each
-factor is entire by Newton--Thorne. Restriction
-\(H^1_f(\Q,W)\to H^1_f(F,W)\) is injective for \(\Q_\ell\)-coefficients, because
-corestriction composed with it is multiplication by \(4\), and it preserves the local
-conditions. Now apply Theorem~B (Corollary~5.1.9 with Lemma~5.1.7) to
-\(A_{F^+}\) for (1), and its contrapositive for (2).
-\end{proof}
-
-\begin{remark}[The example] \lab{computer-assisted}
-In Paper~B, \(A=176c2\), \(r=3\), \(a=3\), \(b=11\). The class of
-Thm.~6.4 is nonzero at \(\ell=29\), and certified enclosures
-(Paper~B \S6.7) give \(L_3\in(0.945,0.947)\), \(L_{-11}\in(5.389,5.392)\) and
-\(L_{-33}\in(0.383,0.386)\), each with sign \(+1\). Paper~B uses part (2) with
-Thm.~6.5 in place of Hypothesis~3.2.3. Lemma~\ref{lem:rootnumber} does not apply
-directly here, because \(11\mid N\) and \(2\) divides the discriminant of
-\(\Q(\sqrt3)\). Sharing the prime \(11\) with the conductor is how the imaginary
-twist keeps sign \(+1\) for odd \(r\). For odd \(r\), \(\delta\) prime to
-\(\mathfrak N\), and \(F=\Q\), the lemma shows that sign \(+1\) for all three twists
-requires \(\chi_a(N_V)=1\) and \(\chi_{-b}(N_V)=-1\), and these two conditions are
-compatible.
-\end{remark}
-
-\begin{remark}[Scope]
-The device is per-curve. It does not prove (NV\(_r\)). It turns ``Conjecture~E for
-one given \(A/\Q\) and \(r\)'' into Theorem~A plus three certified central values,
-which is feasible in practice (Paper~B: conductors up to \(2\cdot10^{10}\), at most
-\(1.4\cdot10^6\) Dirichlet coefficients). It applies verbatim to the symmetric cube
-(\(r=2\)). Over \(\Q\) that case is already covered by Wang and Sweeting (your
-Remark~1.2.1(3)), so the new range is \(r\ge3\). The same statement holds over a
-totally real base \(F_0\), with \(a\) totally positive and \(-b\) totally negative. I
-have not computed a rank-zero instance with \(r=3\); that would be the natural first
-unconditional-modulo-Hypothesis-3.2.3 case of Conjecture~E with \(r=3\).
-\end{remark}
-
-\section{A rank-two test case, and small corrections}
-
-\begin{remark}[Rank two] \lab{computer-assisted}
-For \(V=\Sym^5V_7E(-2)\), \(E=176c2\), both \(\operatorname{ord}_{s=3}L=2\) and
-\(\dim H^1_f(\Q,V)=2\) are proved (Paper~B Thms.~1.1, 1.2). Explicit codimension-three
-Fano cycles span the integral Selmer lattice at \(7\), and one of them is nonzero at
-\(29\) over \(F\). This gives a concrete test of any rank-two extension of the
-level-raising method. Such an extension should produce, at admissible \(\ell\), a
-Selmer module of rank exactly two over \(\Q\) that is spanned by these cycle classes.
-The height comparison is Paper~B Problem~8.1.
-\end{remark}
+For \(176\mathrm{c}2\), the three companion values for
+\(3,-11,-33\) are certified nonzero in \cite{Fano}; the coprime
+conductor hypothesis of Lemma~\ref{lem:rootnumber} does not
+hold for these twists. The manuscript constructs a Fano class
+nonzero at 29 and gives two Fano classes spanning the integral
+Selmer lattice at seven. The central order and the rational
+seven-adic Selmer dimension are both two. This provides a test
+case for a rank-two refinement; its height determinant is open.
 
 \noindent\textbf{Small corrections to v1} (read from the text extraction):
 (i) Theorem~5.1.8, the last line of its proof, and Corollary~5.1.10 write the twist as
@@ -280,10 +159,15 @@ and ``(\(\Lambda5\)-2)'' where (\(\Lambda5\)) has no numbered parts.
 (iv) In Definition~5.1.6 (\(\Lambda3\)) the representation is written \(\rho_{\Pi_0,\lambda}\)
 although the definition concerns \(\Pi\).
 
+
 \begin{thebibliography}{9}
-\bibitem{Peng} H.~Peng, \emph{On the Beilinson--Bloch--Kato conjecture for polarized
-motives}, arXiv:2509.18615v1 (2025). Cited: Thms.~A, B (=5.1.8), C, D (=3.9.2);
-Defs.~3.3.2, 3.8.1, 5.1.6; Setup~3.7.2; Hyp.~3.2.3; Prop.~3.2.4;
-Lemmas~3.8.2, 3.8.3, 5.1.7; Cor.~5.1.9; Remark~1.2.1 and (NV\(_r\)).
+\bibitem{Peng} H.~Peng, \emph{On the Beilinson--Bloch--Kato conjecture for
+polarized motives}, arXiv:2509.18615v1.
+\bibitem{LTXZZ} Y.~Liu, Y.~Tian, L.~Xiao, W.~Zhang and X.~Zhu,
+\emph{On the Beilinson--Bloch--Kato conjecture for Rankin--Selberg motives},
+arXiv:1912.11942v3.
+\bibitem{Fano} T.~Rudd, \emph{Fano Surfaces of Cubic Threefolds and a
+Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve},
+manuscript, December 2026.
 \end{thebibliography}
 \end{document}

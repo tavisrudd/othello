@@ -1,4 +1,6 @@
-# Gift note for H. Peng: working notes
+# Working notes on the first Peng draft
+
+Historical draft record. The second revision replaces the inert-element calculation below. Use [the corrected note](gift-note.pdf), [the admissibility audit](../report--peng-at-29.org), and the current checks.py for the square test.
 
 Deliverable: `gift-note.tex` (compiles to `build/gift-note.pdf`, 4 pages). Arithmetic checks: `checks.py` (run with `python3 -I checks.py`).
 

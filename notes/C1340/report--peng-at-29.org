@@ -27,11 +27,12 @@ In the proof of Lemma 5.1.7(1), Peng chooses a basis where complex
 conjugation \(c\) interchanges the two elliptic coordinates, then takes
 \(g\) with elliptic image \(\operatorname{diag}(2,1)\) and tests \(gc\).
 By Liu–Tian–Xiao–Zhang–Zhu, Notation 2.6.2, \(h_\gamma\) in the inert
-coset is the linear action of the square. In the specified basis
-\((gc)^2\) acts on the elliptic module by \(2I\), and therefore on
-\(\operatorname{Sym}^5(-2)\) by \(2I\). There is no fixed line. The
-cyclotomic value of \(gc\) is \(-2\), so the same spectrum also contains
-the forbidden eigenvalue \(-\xi=2\).
+coset is the linear action of the square. In Peng's basis on elliptic \(H^1\), the square acts by \(2I\).
+Here \(\det H^1=\varepsilon^{-1}\), so \(\xi(gc)=-1/2\) and the
+square on \(\operatorname{Sym}^{2r-1}H^1(r)\) acts by \(1/2=-\xi\).
+If the diagonal prescription is made on the Tate module instead, the
+cyclotomic value is \(-2\) and the scalar on the central twist is 2.
+Both conventions violate the simple fixed-line and forbidden-root tests.
 
 At 13, the elliptic roots modulo 29 are \(5,20\). The rational prime
 splits in \(\mathbf Q(\sqrt3)\) and is inert in \(\mathbf Q(\sqrt{-11})\).
