@@ -116,7 +116,7 @@ any decision waiting on Tavis.
   express, with the reason recorded. Paper B mirror sync approved once
   (2026-12-04); later syncs need a new go-ahead.
 - 2026-12-04: when current Ergodis cannot express a computation, the
-  preferred answer is a custom Ergodis kernel. The worker writes a spec in
-  the card and reports `question`. Implementation in ergodis or
-  ergodis-private is routed through that repository's own C cards, after
-  review by Tavis.
+  preferred answer is a custom Ergodis kernel, built in ergodis-private or
+  in othello using ergodis as a library, never in ergodis core. Default is
+  in othello under the card, with spec, checker and certificate. A reusable
+  kernel goes to ergodis-private through that repository's own C cards.

@@ -356,6 +356,11 @@ item, the preferred answer is a custom Ergodis kernel, not another tool.
 Write a kernel spec at notes/C1339/ergodis-kernel--<name>.org (exact
 problem family, input and output format, certificate and independent
 checker, how the solver reconstructs witnesses, expected size at this
-instance, and where it would live: ergodis core versus ergodis-private
-adapter). Then report state=question. Do not edit ~/src/ergodis or
-~/src/ergodis-private; implementation is routed separately after review.
+instance). Tavis, 2026-12-04: custom kernels are built either in
+ergodis-private or here in othello using ergodis as a library, never in
+ergodis core. Default: implement it here, under notes/C1339/ (a small
+crate or rustc unit linking the ergodis library, with the Nix shell
+named in its replay), with spec, checker and certificate alongside; no
+wait needed. Use ergodis-private only if the kernel is reusable beyond
+this card; then report state=question first. ~/src/ergodis stays
+read-only.
