@@ -763,6 +763,10 @@
     },
     {
       "environment": "equation",
+      "label": "eq:association-fourier-dual"
+    },
+    {
+      "environment": "equation",
       "label": "eq:association-frobenius-witness"
     },
     {
@@ -1116,6 +1120,7 @@
     "thm:association-css",
     "eq:association-principal-minor",
     "eq:association-cut-rank",
+    "eq:association-fourier-dual",
     "eq:association-dual-code",
     "eq:association-scaling",
     "eq:association-frobenius-witness",
@@ -1149,10 +1154,10 @@
   "paper": "mds_css_transversal_groups",
   "pdfs": [
     {
-      "bytes": 319558,
+      "bytes": 320758,
       "pages": 40,
       "path": "papers/mds_css_transversal_groups/mds-css-transversal-groups.pdf",
-      "sha256": "50326f84308076254afebc11eb2fb93eeeb543d3b7371779c8a71f01541f9761"
+      "sha256": "290ce8cdee92b15aef0e0ffd983ca6dcee6178a17a8a077871dda7939017b6da"
     }
   ],
   "schema_version": 1,
@@ -1187,7 +1192,7 @@
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/03-association.tex",
-      "sha256": "1e199c7d337cec901734e23bcab64831330e60e22ea0f67e6d7c570bb9cb52b2"
+      "sha256": "ac502ea05ba657e9128cb2601155c2fdf6be56fef44b849647c1c4581947cfeb"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/05-logical-clifford-phase.tex",
@@ -1231,7 +1236,7 @@
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/08-verification-boundary.tex",
-      "sha256": "0b524de29954c9518dcbcfa9a5facb4009f30223d98a4e0f4bdb552e55192032"
+      "sha256": "09d0659e73ca9836f089688d2130a24dd6990dc7a5c71de0f01ee5c103c3c3e7"
     }
   ],
   "title": "Exact Transversal Logical Groups of Quantum MDS--CSS Codes",
