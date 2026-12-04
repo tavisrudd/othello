@@ -1,0 +1,27 @@
+node_ab rank=2
+smooth_ab_plus_c2 rank=3
+z_fibre_0_8_1 rank=2
+w_fibre_0_8_1 rank=2
+z fibre split=true; w fibre split=false over F23
+z basis [[1, 0, 1, 0, 0], [0, 1, 0, 1, 0], [21, 22, 0, 0, 1], [6, 17, 0, 0, 0], [13, 5, 0, 0, 0]] D 5*a**5 - 7*a**4*b + 6*a**4*c + a**3*b**2 + 8*a**3*b*c + a**3*c**2 - 3*a**2*b**3 - 9*a**2*b**2*c + 2*a**2*b*c**2 - 5*a**2*c**3 + 11*a*b**4 - 3*a*b**3*c + 9*a*b**2*c**2 + 9*a*b*c**3 + 9*a*c**4 + 9*b**5 - b**3*c**2 + 10*b**2*c**3 - 2*b*c**4 - 3*c**5
+degenerate_fibre_at_0_8_1 [8, 0, 19, 0, 10, 17, 19, 17, 1]
+line_intersection_not_on_quintic 20
+line a degree 5 squarefree True infinity_nonzero True factorization [(Poly(b - 8, b, modulus=23), 1), (Poly(b**2 - 10*b + 5, b, modulus=23), 1), (Poly(b**2 - 5*b - 9, b, modulus=23), 1)]
+line b degree 5 squarefree True infinity_nonzero True factorization [(Poly(a**5 - 8*a**4 - 9*a**3 - a**2 + 11*a + 4, a, modulus=23), 1)]
+smooth_conic_transverse_patch a True
+smooth_conic_transverse_patch b True
+smooth_conic_transverse_patch c True
+patch a smooth True
+patch b smooth True
+patch c smooth True
+w basis [[1, 0, 1, 0, 0], [0, 1, 0, 1, 0], [4, 11, 0, 0, 1], [1, 18, 0, 0, 0], [8, 17, 0, 0, 0]] D 2*a**5 + 7*a**4*b - 8*a**4*c - 11*a**3*b**2 - 11*a**3*b*c + 7*a**3*c**2 - 4*a**2*b**3 + 6*a**2*b**2*c + 8*a**2*b*c**2 - 3*a**2*c**3 + 7*a*b**4 - 7*a*b**3*c + 2*a*b**2*c**2 - 11*a*b*c**3 - a*c**4 + 10*b**5 - 7*b**4*c - b**3*c**2 + 8*b**2*c**3 - 3*b*c**4 - 7*c**5
+degenerate_fibre_at_0_8_1 [17, 12, 20, 12, 4, 10, 20, 10, 4]
+line_intersection_not_on_quintic 16
+line a degree 5 squarefree True infinity_nonzero True factorization [(Poly(b - 8, b, modulus=23), 1), (Poly(b - 1, b, modulus=23), 1), (Poly(b**3 + 6*b**2 - 7*b - 9, b, modulus=23), 1)]
+line b degree 5 squarefree True infinity_nonzero True factorization [(Poly(a**2 - 6*a + 4, a, modulus=23), 1), (Poly(a**3 + 2*a**2 + 2, a, modulus=23), 1)]
+smooth_conic_transverse_patch a True
+smooth_conic_transverse_patch b True
+smooth_conic_transverse_patch c True
+patch a smooth True
+patch b smooth True
+patch c smooth True
