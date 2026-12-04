@@ -48,6 +48,21 @@ use the family's exact anchors as hard tests before trusting any number.
 :ADDED: [2026-12-04 Fri 14:59]
 :END:
 
+Stage A decision (2026-12-04): stop before numerical continuation. The
+mixed mean vanishes on the full real arc in its norm-one frame. At z=27
+the local diagonal ratio requires a CM norm scalar of absolute value one.
+A cusp-supported scalar preserves the 176c2 frame and changes the CM
+test. Its value in the transported diagonal frames has not been verified.
+
+The sixth-order operator and normalized smooth curvature are explicit
+in terms of the Fano source. Two unevaluated geometric branch coefficients
+specify its Hodge class, and one type-II loop fixes the integration
+constant that enters curvature. The projected limiting Fano extension
+at z=5 or z=−27 is the first geometric calculation that can supply one
+of those coefficients. No target height or regulator was computed.
+[[file-rev:cc6da8315:~/src/othello/notes/C1341/report--stage-a.org][Stage A proof, anchor tests and mystery ledger]].
+[[file-rev:cc6da8315:~/src/othello/notes/C1341/replay.sh][Exact controls, replayed in the Ergodis Nix shell]].
+
 Stage A (first gate; budget about three hours):
 1. Normal function by ODE. From the Stage 6 formula for the projected
    normal function (nabla v_can = I e^5 dtau with the explicit I), write
