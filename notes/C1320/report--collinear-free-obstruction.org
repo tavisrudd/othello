@@ -1,0 +1,163 @@
+#+title: The two outer brackets control the collinear four-slot obstruction
+#+date: 2026-12-03
+
+* Local separation bound
+:PROPERTIES:
+:ID: org:01a23eed-125a-765a-9d94-7683f45f73df
+:ADDED: [2026-12-03 Thu 19:40]
+:END:
+
+Let (H) be the integral ten-slot lattice at (p), and (G) the
+span of proper products and balanced fivefolds. Choose a four-set
+(I) whose free vertices lie on one geodesic. Write them in
+geodesic order (1,2,3,4), allowing repetitions. Put (a=operatorname{dist}(1,2)),
+(b=operatorname{dist}(2,3)), (c=operatorname{dist}(3,4)).
+With (g(I)) the [[file:report--six-pin-diagonal.org][four-set cost gap]],
+[
+ p^{g(I)+min(a,c)+v_p(2)}Hsubseteq G.
+]
+The six exterior vertices are arbitrary. For a minimizing set of four
+distinct collinear vertices this strictly improves the two-centre
+bound, which for this four-set uses (min(a+b,a+c,b+c)) in place of
+(min(a,c)). The same proof gives an exact finite test on the six
+exterior slots for when the three adjacent bracket products already
+generate the diagonal kernel at (p).
+
+* Three adjacent brackets span the free diagonal kernel
+:PROPERTIES:
+:ID: org:01a23eed-125a-765a-9d94-768245aba8ae
+:ADDED: [2026-12-03 Thu 19:40]
+:END:
+
+Use (O=mathbf Z_p), (K=mathbf Q_p), and common geodesic
+coordinates with test lattices (langle e,p^{d_i}fangle) and
+(d_1le d_2le d_3le d_4). Homotheties of the individual test
+lattices give isomorphic multilinear blocks and preserve the
+rational diagonal condition. In the resulting test coordinates the
+primitive adjacent brackets are
+[
+ delta_{i,i+1}=p^{d_{i+1}-d_i}X_iY_{i+1}-Y_iX_{i+1}.
+]
+In lexicographic order with (Y_i) before (X_i) at the earliest
+differing slot, their leading coefficients are units. The multilinear
+words divisible by some adjacent (Y_iX_{i+1}) are the eleven other
+than (X_1cdots X_kY_{k+1}cdots Y_4), for (0le kle4).
+For each of the eleven words take an adjacent bracket times the
+complementary word with that leading term. The resulting eleven
+columns have a triangular unit minor. They vanish on the rational
+diagonal, which has image rank five, as seen by evaluating all free
+variables in the common unscaled binary basis. Thus these products
+span the saturated free diagonal kernel. Tensoring with the six
+exterior word modules preserves this assertion.
+
+Over (K) the three four-dimensional spaces given by multiplying
+the adjacent brackets by bilinear forms have an eleven-dimensional
+sum. Their only relation is the common product of the two disjoint
+outer brackets. With exterior coefficients the same statement holds
+by tensoring. In particular the middle component of any diagonal
+kernel tensor is unique and integral. If the original tensor is
+invariant, applying any element of (mathrm{SL}_2(K)) gives another
+decomposition over (K). Uniqueness makes the middle coefficient
+invariant, so the middle bracket times its octet factor is a proper
+product.
+
+* The cost of obtaining invariant outer factors
+:PROPERTIES:
+:ID: org:01a23eed-125a-765a-9d94-7681e1ca4a08
+:ADDED: [2026-12-03 Thu 19:40]
+:END:
+
+After subtracting the middle product, write (F=delta_{12}A+delta_{34}B)
+with (A,B) integral in the two remaining free slots and six exterior
+slots. Let (lambda_{34}) be the invariant linear functional on
+pair forms in slots 3 and 4 with value one on (delta_{34}). In the
+pair test coordinates it is
+[
+ lambda_{34}(J)=	frac12igl(p^{-c}J_{X_3Y_4}-J_{Y_3X_4}igr).
+]
+Indeed this is alternation in the common rational frame, expressed
+as the coefficient of the normalized bracket. Applying
+(1-delta_{34}lambda_{34}) in the second pair to (F) gives
+(delta_{12}(A-delta_{34}lambda_{34}(A))). Equivariance gives an
+invariant octet coefficient, and subtracting this component from
+(F) gives the invariant coefficient of (delta_{34}).
+Both coefficients are integral after multiplication by
+(p^{c+v_p(2)}), using the original integral (A,B). Applying the
+projection in the first pair gives the bound with (a) instead.
+Consequently the three adjacent brackets times integral invariant
+octets contain (p^{min(a,c)+v_p(2)}D_I), where (D_I) is the
+four-input diagonal kernel in (H). The six-pin theorem gives
+(p^{g(I)}Hsubseteq G+D_I), proving the bound.
+
+* An exact obstruction group using two octet calculations
+:PROPERTIES:
+:ID: org:01a23eed-125a-765a-9d94-768096707037
+:ADDED: [2026-12-03 Thu 19:40]
+:END:
+
+Write (E) for the rational six-slot exterior tensor space,
+(E_O) for its integral word lattice, and (E^{mathrm{inv}}) for
+its rational invariant subspace. For either outer pair (J), let
+(R_J) be the following subgroup of (E/(E_O+E^{mathrm{inv}})).
+A class ([z]) belongs to (R_J) if there is a rational invariant
+octet tensor (T) on (J) and the six exterior slots such that
+(T-delta_J z) is integral. The class is well defined because
+an integral change to (z) changes only the integral difference,
+and an invariant change can be absorbed by (T). Applying
+(lambda_J) to (T-delta_J z) shows that (R_J) is killed by
+(p^{operatorname{dist}(J)+v_p(2)}). In particular (R_J) is finite.
+
+The quotient of (D_I) by the three adjacent bracket times octet
+modules is isomorphic to
+[
+                              R_{12}cap R_{34}.
+]
+Indeed, remove the unique middle component. There is an invariant
+rational decomposition (F=delta_{12}A+delta_{34}B), obtained
+by rational alternation as above. Compare it with an integral
+decomposition before imposing invariance. Their difference has
+the form ((delta_{34}z,-delta_{12}z)) because the disjoint
+product is the only relation. Thus ([z]) belongs to both groups.
+Changing the rational invariant decomposition alters (z) by an
+exterior invariant tensor. Changing the integral decomposition
+alters (z) by an integral exterior tensor, because the two outer
+brackets are primitive. The class is zero exactly when the two
+decompositions can be made to agree by these changes. Conversely,
+given a class in both groups, choose the same representative (z)
+for the second-pair condition and (-z) for the first. The resulting
+invariant octets yield an integral sum since the two contributions
+of (delta_{12}delta_{34}z) cancel. This realizes the class in the
+quotient.
+
+Each group can be calculated in the exterior quotient
+(E/E^{mathrm{inv}}) modulo the image of (E_O). On pair (J),
+choose a word coordinate where (delta_J) has unit coefficient,
+and use its rescaled evaluation (	au_J), so
+(	au_J(delta_J)=1). Solve the linear integrality constraints
+[
+ (1-delta_J	au_J)T	ext{ integral},
+ qquad T	ext{ a rational invariant octet}.
+]
+Take the image of (	au_J(T)) in the exterior quotient. This is
+exactly (R_J), since (T-delta_J z) integral implies
+(	au_J(T)-zin E_O) and the converse uses
+(z=	au_J(T)). If (r=operatorname{dist}(J)+v_p(2)) and
+(Lambda) is the image of (E_O) in (E/E^{mathrm{inv}}), the image
+lies in (p^{-r}Lambda/Lambda). Smith reduction on the two
+octet spaces and finite module intersection therefore give a
+certificate involving six exterior slots. Vanishing for a
+minimizing (I) proves full separation. A nonzero intersection
+measures the defect of these three adjacent products, so other
+proper products or fivefolds may still repair it.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23eed-125a-765a-9d94-767f2a17e865
+:ADDED: [2026-12-03 Thu 19:40]
+:END:
+
+The middle adjacent bracket always lifts with an integral invariant
+factor. The two outer factors can fail to lift separately only
+through the displayed intersection. Its possible vanishing for all
+minimizing collinear four-sets remains open. For noncollinear
+free marks the adjacent leading-word argument here does not apply.
