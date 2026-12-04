@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1336
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author selected the fixed-field converse to C1335.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 19:25]
   Note: Recover the row and column scales, compute the signed association multiplier and check both directions over the ground field.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 19:44]
+  Note: Verified 139 finitegeom terminal axiom sets and nine standalone manuscript evidence replays. Local finitegeom cb33597 and paper c5f23e2.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -37,10 +41,16 @@ Prove marked code equivalence up to duality is equivalent to proportional associ
 Own the AMELU systematic association and code-scaling converse leaves, MDS gate and
 trust records, paper evidence and corresponding local paper and finitegeom exports.
 
-* TODO Prove marked code equivalence up to duality is equivalent to proportional association tensors in Lean
+* DONE Prove marked code equivalence up to duality is equivalent to proportional association tensors in Lean
 :PROPERTIES:
 :ID: org:01a23ede-2b00-7738-b19d-236dac051139
 :ADDED: [2026-12-03 Thu 19:24]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 19:44] \\
+  Both reverse branches and conditional ground-field biconditional verified. Independent referee recommended acceptance.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Derive one common nonzero multiplier for all complementary coordinates from

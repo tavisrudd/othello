@@ -79,3 +79,20 @@ dual support and Gale scaling 657934510, and the combined biconditional
 target traces. The revised manuscript is at 01483d832. The compiled
 40-page PDF has SHA-256
 dccd7bfef30e7ed9736148276aa8dc6bcbc4203249716f0e1b0ee172e601b851.
+
+The gate and registry are in 362aa458e and both generated fact records
+in 0b8e3a4d4. All seven added theorems depend only on propext,
+Classical.choice and Quot.sound. The local finitegeom package at cb33597
+rebuilt all four modules, passed the MDS and AME trace checks, and matched
+all 139 source axiom sets. Two strict export materializations agreed
+byte-for-byte. The area audit found no issues in the affected modules
+and retained 81 pre-existing findings elsewhere.
+
+Paper evidence and the release manifest are in ebed83d8d. The source
+release verifier checked 24 paper artifacts and 92 formal artifacts; the
+paper-facts check returned zero errors and the familiar generated-BibTeX
+warning. All nine evidence bundles replayed in the source manuscript.
+
+The standalone manuscript at local commit c5f23e2 passed its release
+check, including all nine independent evidence replays. The PDF and
+release manifest match the source bytes. Both downstream commits are local.
