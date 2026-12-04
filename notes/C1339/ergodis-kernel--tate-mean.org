@@ -1,0 +1,29 @@
+#+title: Exact finite-place means from Tate initial forms
+
+* Input and output
+:PROPERTIES:
+:ID: org:01a24217-d4ce-71e4-ba37-67a7cd7e7b7e
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+For a split Tate product with valuation period 3, supply each theta section's lower envelope on the fundamental cube in valuation coordinates. Each affine row consists of a valuation followed by up to five integer exponents. Fourier terms with equal exponents must first be combined. A rational function uses two envelopes in the same trivialization. Their difference gives the valuation, and its negative gives the logarithmic mean in units of log 11. An additive scalar in either list matters. [[file:stage4-tate/README.md][Format, replay, bounds and controls]]
+
+* Witness construction and verification
+:PROPERTIES:
+:ID: org:01a24217-d4ce-71e4-ba37-67a680bd0077
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+Intersect each row's dominance half-spaces with the cube. The native checker uses Ergodis to test the active normals and exact integer determinants to recover the rational vertices. It finds a common vertex denominator D. On meshes of size 1/(kD), the sums of the homogenized values are a polynomial of degree at most r+1, where r is the input dimension. Its leading finite difference gives the Haar mean. The certificate contains D, the mesh sums and the reduced rational answer. An independent control uses a direct affine integral over the two arms of the circle. A five-variable hinge control uses the positive-part formula for the volume under a linear form.
+
+* Expected work
+:PROPERTIES:
+:ID: org:01a24217-d4ce-71e4-ba37-67a5018d1baa
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+With n affine rows and r varying coordinates there are at most n times binomial(n−1+2r,r) candidate active sets. The largest mesh uses (3D(r+2)+1)^r points. The finite differences replace an unbounded convergence test by r+2 exact sums. The one-coordinate Tate control has two rows and two linear cells. The number of surviving Fourier exponents for the actual three height functions is unknown. A pole bound of d in each variable gives at most (2d)^5 rows per section by reducing Fourier indices modulo d. Stage 3b's single unsigned mixed chart already has a direct determinant of dimension above 10^25. A small certificate for the genuine numerator and denominator would change the feasibility assessment. No size for that certificate has been measured.
+
+* Boundaries
+:PROPERTIES:
+:ID: org:01a24217-d4ce-71e4-ba37-67a4fe41a69a
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+The read-only native library supplies finite-field linear algebra. The card-owned Rust solver reconstructs the rational cells and the exact sums. A candidate beyond the admitted arithmetic or enumeration bounds receives a refusal. Proving that a proposed finite Fourier list is complete for a given function is a separate input obligation. Without it the checker proves the mean of the supplied envelope only. No complex period or integration enters.

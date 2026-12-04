@@ -373,3 +373,13 @@ hoisted, plain hot records, exactness first, retained-control A/B for
 performance claims, shared target dirs under ~/.cache/ergodis/target/,
 heavy runs under choom -n 1000 with at most 12 workers. Load its
 performance-playbook.md only when the task routes there.
+
+[2026-12-04] [[file:report--stage4a-structural-reductions.org][One marking per cycle, the degree-two sum map, and the finite normalization]] gives the proofs and native Ergodis replays. The two markings agree in rational Chow for each source. The ordered sum has degree two, and its reduced image has class \(3\Theta\). All three entries have zero contribution at 3 and 7 in the requested normalization. The absolute coefficients at 2 and 11 still depend on rational scalars. Their fractional parts remain open.
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a24217-d49e-715a-8c2f-a7772f7cf2df
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+Multiplying each rational function by \(2^a11^b\) preserves every good-prime unit condition and shifts its two bad-place coefficients independently by integers. Shall we use dyadic Gauss valuation in \([0,1)\) and valuation zero at the zero vertex of the Tate skeleton at 11? These conditions fix the rational function up to sign. The remaining computations would be a signed multiplicity modulo three and a mean of relative Tate valuations for each entry.

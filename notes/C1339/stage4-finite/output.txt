@@ -1,0 +1,4 @@
+p=2 affine_points=2 singular=[(1, 0)] infinity_smooth=true
+p=3 affine_points=4 singular=[] infinity_smooth=true
+p=7 affine_points=9 singular=[] infinity_smooth=true
+p=11 affine_points=10 singular=[(8, 0)] infinity_smooth=true

@@ -1,0 +1,91 @@
+#+title: Finite-place normalization and special-fibre control
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a24217-d4b6-74d2-ac4f-46f786055b01
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+[Proved, conditional on the Stage 3a divisor construction] For each of the
+three rational functions with the signed divisor there, one may normalize the
+function to have vertical order zero at every prime of good reduction. Its
+ambient mean is then zero at 3 and 7, as at every other good prime. This
+normalization exists by rational rescaling and the finite support of the
+vertical orders; the present work does not construct the scalar.
+
+[Proved] After this normalization write the two remaining means as
+M_2 = c_2 log 2 and M_11 = c_11 log 11. A further rational rescaling that
+preserves good-prime unit orders is c = ±2^a 11^b with a,b integers. It sends
+(c_2,c_11) to (c_2-a,c_11-b), and the real mean changes by
+a log 2 + b log 11. Thus each class in R/Z is invariant, and one can make
+both means literally zero precisely when both coefficients are integers.
+Their simultaneous vanishing modulo Z has the same criterion and cannot be
+forced by such a rescaling. Vanishing modulo Q is a separate property:
+precisely both coefficients must be rational, and rescaling cannot change it.
+The explicit good-reduction model below proves dyadic rationality. For the three inversion-symmetric functions the dyadic denominators divide three. The [[file:../report--stage4a-structural-reductions.org][proof]] and [[file:../stage4-tate/README.md][Tate computation]] also give rationality at 11.
+No coefficient is evaluated, and no integrality claim for the actual three
+pairs follows.
+
+[Proved] The Stage 3c anchor normalization is different: its good-prime mean
+is a signed anchor intersection and can be nonzero. Its local terms cannot be
+substituted for the unit-normalized terms without determining the rational
+norm of f at that anchor. Both normalizations leave the global sum unchanged.
+The coefficient of a mean becomes a height coefficient only after the common
+factor -1/(2N), N = 3840, from Stage 3a is applied.
+
+* Native finite control
+:PROPERTIES:
+:ID: org:01a24217-d4b6-74d2-ac4f-46f63b3972eb
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+[Computer-verified] The given minimal equation is
+=y^2 = x^3 - x^2 - 77x + 289=. The native Ergodis driver enumerates every
+rational point in the affine special fibres at p = 2, 3, 7, 11 and checks the
+rank of the homogeneous Jacobian, including the unique point at infinity.
+The exact output is in =output.txt=: the affine singular points are (1,0)
+at 2 and (8,0) at 11; there are no singular rational points at 3 or 7, and
+infinity is smooth at every tested prime. This finite check is not a proof
+of geometric smoothness over an algebraic closure; the good-reduction claim
+is imported from the Stage 3c report. The singular naive fibre at 2 is not
+a good-reduction model and does not determine its vertical order.
+
+* Missing data and scope
+:PROPERTIES:
+:ID: org:01a24217-d4b6-74d2-ac4f-46f513826ea9
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+The determinant-circuit description of the mixed image has not produced the
+full signed rational function or its content at 2, 3, 7 and 11. At 2, the change of variables in the [[file:../ergodis-kernel--dyadic-gauss.org][dyadic specification]] supplies an explicit good-reduction model. A
+bounded exact valuation prototype is now available; the sparse coefficients
+of each specified normalized function are still needed. The replay independently checks the substitution coefficients and
+discriminant. Adjoining roots of the displayed polynomials constructs the extension.
+At 11 the valuation of the same function at the product Tate skeleton, with
+cancellations and a certified finite polyhedral decomposition, is needed;
+the tropical image of a single component does not determine the signed
+function or its scalar. The Tate period has valuation 3 as imported from
+Stage 3c, but no 11-adic coefficient is computed. The two native valuation kernels address the evaluation step once the numerator and denominator are available.
+
+The remaining archimedean quantity for each entry is the Haar mean of the
+corresponding good-prime-unit-normalized function, scaled by -1/(2N).
+No integration is performed here. The exact finite-place coefficients and a
+constructive unit normalization remain open.
+
+* Replay and limits
+:PROPERTIES:
+:ID: org:01a24217-d4b6-74d2-ac4f-46f4bc424441
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+From =/home/tavis/src/othello= use
+=nix develop /home/tavis/src/ergodis/nix -c bash notes/C1339/stage4-finite/replay.sh=.
+The script checks byte-identical output and SHA-256 hashes; =dyadic-replay.sh= checks the dyadic bundle and its separate manifest. It uses the
+Ergodis library cached at the path also specified by the Stage 3b replay;
+the pinned shell supplies a matching compiler. The driver uses direct point
+enumeration and Ergodis finite-field row reduction; there is no separate
+independent implementation. The input equation and the good-reduction/Tate
+facts are imported from =../mixed-sum/base.md= and
+=../height-integrals/finite.org=. This is a partial result, not the Stage 4a
+gate or a paper-ready coefficient certificate.

@@ -1,0 +1,9 @@
+Tate control c4=3712 c6=-227456 rational_center=631/116
+circle dimension=1 rows=2 D=2 sums=[9, 36, 81] mean=3/4 mesh_allocations=0
+circle times 11 dimension=1 rows=2 D=2 sums=[23, 88, 195] mean=7/4 mesh_allocations=0
+three consecutive cells dimension=1 rows=3 D=2 sums=[10, 40, 90] mean=5/6 mesh_allocations=0
+mixed hinge dimension=2 rows=2 D=1 sums=[38, 238, 735, 1664] mean=5/2 mesh_allocations=0
+mixed hinge dimension=2 rows=2 D=1 sums=[-27, -160, -484, -1084] mean=-85/54 mesh_allocations=0
+mixed hinge dimension=5 rows=2 D=1 sums=[3044, 100380, 896997, 4443140, 15689880, 44468835, 107996042] mean=719/240 mesh_allocations=0
+residual singular normal dimension=1 rows=2 D=11 sums=[363, 1441, 3234] mean=65/66 mesh_allocations=0
+four invalid or out-of-budget inputs refused

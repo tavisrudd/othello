@@ -1,0 +1,111 @@
+#+title: Dyadic Gauss valuation kernel specification and prototype
+#+date: 2026-12-04
+
+* Contract and status
+:PROPERTIES:
+:ID: org:01a24217-d4c2-70d0-87ca-4303ccd22093
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+[Proved, conditional on the displayed change of model] The card-owned Ergodis-backed Rust
+prototype in =stage4-finite/dyadic.rs= computes the exact dyadic Gauss
+valuation of a quotient of two nonzero bounded sparse functions on E^5.
+It reconstructs a minimal basis term as a witness; the independent checker
+uses unbounded integers and a different quadratic basis. The four specified
+controls and 120 deterministic generated input pairs pass. The prototype calls the existing Ergodis finite-field matrix API to verify
+the noncancellation certificate; it is card-owned and not yet integrated
+into an Ergodis crate or command. It does not evaluate any of the three height
+functions, whose sparse coefficients are unavailable.
+
+Input E is =y²=x³−x²−77x+289=. In an extension let u³=4, h²=19,
+π=h−1, x=3+u²X, y=2h+4Y. The model is
+=Y²+hY=X³+(8/u²)X²−(56/u⁴)X=, with discriminant =−11³=.
+Since v₂(u)=2/3, both extra X-coefficients have positive valuation;
+h reduces to 1 and the smooth special fibre is =Y²+Y=X³=. The substitution and discriminant are independently checked by coefficient
+identities in the replay; the field is obtained by adjoining u and h in an algebraic closure of Q₂. Their valuations v₂(u)=2/3 and v₂(h−1)=1/2 force ramification index six, also an upper bound by the field degree. The corresponding integer Gauss valuation divided by six gives
+the canonical mean coefficient with the opposite sign.
+
+* Input and output
+:PROPERTIES:
+:ID: org:01a24217-d4c2-70d0-87ca-430267245baf
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+A numerator or denominator is a sum over distinct α in [0,32]^5 of
+(x−3)^α times a multilinear polynomial in the five variables y_i−2.
+Each row is =N α₁ α₂ α₃ α₄ α₅ c₀ ... c₃₁= for a numerator, or =D ...=
+for a denominator. Bit i in a mask selects y_(i+1)−2. The coefficients are
+signed integers of absolute value at most 10^18. Each side has at most 64
+rows, with α strictly lexicographically increasing. Input is at most 200,000
+bytes, with exactly 38 whitespace-separated fields on each nonempty line.
+Every missing field, excess field, out-of-range value, duplicate α, zero
+numerator or denominator, or checked arithmetic overflow returns an error and
+no answer. Rational scalar factors can be supplied separately as an external
+valuation adjustment; they are not accepted in this input format.
+
+Output gives numerator and denominator valuations in sixths, a zero-based
+row index and mask for each attaining the minimum, and their difference in
+sixths. A smallest lexicographic =(valuation,row,mask)= is chosen on ties.
+This witness identifies the minimum but does not independently certify it:
+the verifier recomputes all transformed coefficients. Zero functions are
+refused rather than assigned an infinite valuation.
+
+* Exact rule and noncancellation
+:PROPERTIES:
+:ID: org:01a24217-d4c2-70d0-87ca-43012f002da8
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+Let δ=2π and put π²=18−2π. For each α and output mask J, the coefficient of
+X^α Y_J after substitution is
+=u^(2|α|) 4^|J| Σ_(I⊇J) c_I δ^(|I|−|J|)=. The two-adic valuation of
+A+Bπ is =min(v₂(A),v₂(B)+1/2)=, treating zero as infinity: the two finite
+values have distinct parity when measured in half-units. Thus each coefficient
+is computed exactly with checked signed 128-bit arithmetic. After subtracting
+the minimum valuation, a nonzero leading term survives: the distinct
+X^α Y_J form a basis of the reduction ring over F₂[X₁,...,X₅], because the
+five Weierstrass equations are monic quadratic in their respective Y_i.
+This justifies the minimum across all rows and masks, including ties.
+
+The prototype performs at most 64 × 32 × 32 simple checked coefficient
+operations on each side. It constructs a GF(2) matrix of surviving minimum
+terms, separately for each distinct X monomial, and Ergodis checks their row
+independence. The checker also rejects an incorrect claimed value or mask.
+This rank check and input parsing allocate outside the evaluator. A good and
+two corrupted witnesses are exercised in every replay.
+
+A single-threaded isolated baseline uses one dense 32-coefficient row, 50,000
+and 100,000 evaluations, rustc 1.95.0, =-O=, and the pinned shell. Two-point
+differencing gives approximately 43,029 user-mode instructions per
+evaluation; the measured elapsed rates are 2.17 and 2.36 microseconds per
+evaluation, without a comparative performance claim. Allocation instrumentation
+found zero allocations during 1,000,000 evaluator calls. An instructions
+profile of that loop attributes 99.73% of samples to =solve= and 0.27% to
+=main=; disassembly of =solve= contains no call or indirect jump. This is
+an initial bounded-workload baseline, not evidence for other inputs or for
+the separate certificate checker. No predecessor exists for an A/B. Promotion
+into a crate must preserve the evaluator boundary and repeat the applicable
+integration and performance gates.
+
+* Evidence and independent replay
+:PROPERTIES:
+:ID: org:01a24217-d4c2-70d0-87ca-43009ac8f449
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+From =/home/tavis/src/othello= run
+=nix develop /home/tavis/src/ergodis/nix -c bash notes/C1339/stage4-finite/dyadic-replay.sh=.
+The manifest =stage4-finite/dyadic.sha256= pins source, checker, replay and
+output. The Python oracle computes δ powers in the distinct basis =1,h=
+using h²=19 and arbitrary precision, then converts to =1,π= for valuations.
+It checks four controls with expected v₂ values 4/3, 3/2, 2 and 3 for
+=x₁−3=, =y₁−2=, =y₁−y₂= and =y₁y₂−4= respectively; it also checks 120
+seeded generated quotient pairs, including witness tie order, one accepted
+and two rejected witnesses, and four malformed or zero-input refusals. The reduction to this basis uses the smooth model proved above. Availability of its coefficients is a separate input for each height function.
+
+The general monic-quotient Gauss valuation over a certified finite local
+extension is a candidate domain-neutral core kernel; model construction,
+the special E^5 formula, extraction of signed divisor functions and local
+normalization belong in a private adapter. Before integration, the domain
+and certificates need review, and a general implementation would require a
+finite-extension input and independent verification of reduction data.

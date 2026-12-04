@@ -1,0 +1,24 @@
+p=23 source=z s=9 t=(18, 4) gradient_ranks=(210, 210)
+line=[[1, 1, 4, 19, 12, 9], [9, 14, 9, 16, 15, 6]] gamma_line=[[1, 1, 9, 12, 4, 19], [9, 14, 6, 15, 9, 16]]
+raw=[Some([12, 18]), Some([1, 3]), Some([13, 11]), Some([20, 22]), Some([15, 1])] gamma_raw=[Some([16, 21]), Some([8, 18]), Some([20, 22]), Some([11, 1]), Some([8, 5])]
+based=[Some([20, 1]), Some([3, 18]), Some([20, 1]), Some([13, 12]), Some([15, 1])] gamma_based=[Some([8, 5]), Some([16, 2]), Some([13, 12]), Some([20, 22]), Some([8, 5])]
+p=23 source=w s=3 t=(3, 10) gradient_ranks=(210, 210)
+line=[[6, 19, 4, 19, 21, 0], [16, 7, 19, 6, 0, 21]] gamma_line=[[6, 19, 0, 21, 4, 19], [16, 7, 21, 0, 19, 6]]
+raw=[Some([6, 20]), Some([5, 14]), Some([18, 14]), Some([18, 9]), Some([0, 9])] gamma_raw=[Some([5, 9]), Some([0, 14]), Some([18, 9]), Some([6, 3]), Some([18, 14])]
+based=[Some([22, 6]), Some([10, 16]), Some([2, 4]), Some([21, 10]), Some([0, 9])] gamma_based=[Some([6, 3]), Some([5, 9]), Some([21, 10]), Some([6, 20]), Some([18, 14])]
+p=47 source=z s=6 t=(20, 26) gradient_ranks=(210, 210)
+line=[[1, 1, 20, 27, 37, 8], [3, 44, 27, 22, 9, 36]] gamma_line=[[1, 1, 8, 37, 20, 27], [3, 44, 36, 9, 27, 22]]
+raw=[Some([30, 26]), Some([41, 3]), Some([26, 3]), Some([3, 29]), Some([25, 20])] gamma_raw=[Some([1, 0]), Some([11, 0]), Some([3, 29]), Some([26, 3]), Some([25, 20])]
+based=[Some([42, 22]), Some([24, 1]), Some([33, 40]), Some([7, 25]), Some([25, 20])] gamma_based=[Some([45, 22]), Some([32, 16]), Some([7, 25]), Some([33, 40]), Some([25, 20])]
+p=47 source=w s=28 t=(42, 16) gradient_ranks=(210, 210)
+line=[[1, 1, 3, 44, 41, 4], [2, 45, 15, 34, 42, 3]] gamma_line=[[1, 1, 4, 41, 3, 44], [2, 45, 3, 42, 15, 34]]
+raw=[Some([41, 7]), Some([30, 37]), Some([6, 11]), Some([27, 39]), Some([36, 27])] gamma_raw=[Some([32, 11]), Some([26, 14]), Some([27, 39]), Some([43, 0]), Some([38, 40])]
+based=[Some([39, 1]), None, Some([34, 39]), Some([25, 22]), Some([36, 27])] gamma_based=[Some([8, 34]), Some([25, 22]), Some([25, 22]), Some([14, 23]), Some([38, 40])]
+p=53 source=z s=25 t=(40, 12) gradient_ranks=(210, 210)
+line=[[1, 1, 6, 47, 44, 7], [14, 39, 32, 23, 36, 15]] gamma_line=[[1, 1, 7, 44, 6, 47], [14, 39, 15, 36, 32, 23]]
+raw=[Some([41, 27]), Some([17, 10]), Some([12, 31]), Some([52, 28]), Some([43, 26])] gamma_raw=[Some([38, 42]), Some([48, 46]), Some([52, 28]), Some([47, 2]), Some([35, 9])]
+based=[Some([39, 32]), Some([10, 22]), Some([46, 33]), Some([21, 36]), Some([43, 26])] gamma_based=[Some([4, 47]), Some([6, 19]), Some([21, 36]), Some([46, 20]), Some([35, 9])]
+p=53 source=w s=35 t=(22, 44) gradient_ranks=(210, 210)
+line=[[1, 1, 22, 31, 16, 35], [7, 46, 28, 27, 22, 29]] gamma_line=[[1, 1, 35, 16, 22, 31], [7, 46, 29, 22, 28, 27]]
+raw=[Some([40, 32]), Some([19, 44]), Some([10, 39]), Some([40, 21]), Some([41, 29])] gamma_raw=[Some([32, 17]), Some([43, 0]), Some([40, 21]), Some([34, 50]), Some([7, 45])]
+based=[Some([43, 0]), Some([32, 17]), Some([20, 27]), Some([16, 49]), Some([41, 29])] gamma_based=[Some([5, 39]), Some([51, 49]), Some([16, 49]), Some([50, 38]), Some([7, 45])]

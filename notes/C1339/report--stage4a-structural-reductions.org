@@ -1,0 +1,117 @@
+#+title: Stage 4a. One marking per cycle, the degree-two sum divisor, and the finite normalization
+#+date: 2026-12-04
+
+* Results
+:PROPERTIES:
+:ID: org:01a24216-0465-7378-9f7e-e29964c2a48d
+:ADDED: [2026-12-04 Fri 10:24]
+:END:
+
+| Entry | Marked inputs needed over K | Ambient function on the elliptic fivefold | Bad-place means |
+|-------+-----------------------------+------------------------------------------+-----------------|
+| h(A,A) | one z surface, twice | f_zz from the signed sum and its inverse | rational multiples of log 2 and log 11 |
+| h(A,B) | one z and one w surface | f_zw from the signed sum and its inverse | same |
+| h(B,B) | one w surface, twice | f_ww from the signed sum and its inverse | same |
+
+[Proved] The marking collapse holds in rational Chow. The map from the ordered square of either Fano surface to its sum divisor in the intermediate Jacobian has degree two and its image has class \(3\Theta\). On the intermediate Jacobian the diagonal pairing reduces to a theta-function ratio and Néron–Tate corrections. The potentially troublesome primitive symmetric-cube term has zero /height/ by algebraic equivalence and adjunction. Its vanishing as a rational Chow class remains open.
+
+[Proved normalization obstruction] The three original rational functions of Stage 3a can all be made units at the good places, including 3 and 7. For each such function, \(2f\) and \(11f\) also meet exactly that specification and have the identical signed divisor. They change the requested coefficients independently. Thus the specification does not determine six rational numbers. Neither the fractional parts of those six numbers nor a regulator value have been computed here. The explicit good model, Tate control and native valuation kernels below give more precise finite targets.
+
+* The marking sign and the three pairings
+:PROPERTIES:
+:ID: org:01a24216-0465-7378-9f7e-e2984b2b3968
+:ADDED: [2026-12-04 Fri 10:24]
+:END:
+
+[Proved] Use the symbols of Paper B §2, \(K=\mathbf Q(\sqrt{-11})\), \(s=\sqrt{-11}\) or \(27/\sqrt{-11}\), and the star \(F_s\) based at \(\ell_0\). For a permutation of the six labels let \(M_g\) permute the six coordinates modulo the diagonal, writing the sixth coordinate as zero. For \(\gamma(q)=2q\) there is an equality of actual based maps
+\[
+ F_{-s}\gamma=-M_\gamma F_s .
+\]
+The edge maps give isogenies and intertwine the \(A_5\)-actions. Double transitivity makes their rational multiplicity centralizer scalar, and the absence of CM makes that scalar rational. Conjugating twice shows its square is one. The explicit raw-star base point has two equal coordinates \(B_s=B_{-s}\) with nonzero ordinate, and the relevant coordinate of \(M_\gamma\) at that base point is \(-B_s\). This fixes the negative sign before any use of Selmer independence. The full proof accounts for the affine part through the two-torsion triangle identities. On the Chow summand selected by \(\Pi\) a change of the five multiplicity coordinates acts by its determinant. Since \(\gamma\) is a four-cycle, \(\det(-M_\gamma)=+1\). Thus \(Z_{-s}=Z_s\) for each source. [[file:stage4-marking/report.org][Proof on based maps and Chow correspondences]]
+
+[Checked exactly] The five edge maps on a line and its conjugate distinguish the signs for both sources at 23, 47 and 53. The certificate records the individual tuples, the lines, smoothness ranks, and the comparisons both before and after subtracting the base star. [[file:stage4-marking/README.md][Marking replay]]
+
+[Proved] Let \(U_i\) be the geometric pushforward of /one/ positively marked surface to \(E^5_K\), including the stated elliptic transport. Then \(C_i=2\Pi\operatorname{Ce}(U_i)\), with \(C_z=A\) and \(C_w=B\). Use the signed divisor of Stage 3a with the undoubled inputs \(U_i,U_j\), and call the new function \(g_{ij}\). Each entry becomes
+\[
+ h(C_i,C_j)=-\frac{2}{3840}\sum_v
+       \frac{[K_v:\mathbf Q_{v|\mathbf Q}]}{[K:\mathbf Q]}
+       \int\log|g_{ij}|_v\,d\mu_v .
+\]
+Thus the one remaining archimedean quantity per entry in this presentation is the Haar mean of \(\log|g_{ij}|\) on the complex elliptic fivefold for one complex place of \(K\). Finite coefficients discussed below refer to the original rational \(f_{ij}\) unless specified otherwise. For that presentation the archimedean quantity is the Haar mean of \(\log|f_{ij}|\), and the common multiplier is \(-1/(2\cdot3840)\). Changing the cycle representatives preserves the normalized global sum; it supplies no identity between individual local summands. [[file:report--ceresa-height-route.org][Stage 3a, equations (1)–(3)]]
+
+* What the finite calculation determines
+:PROPERTIES:
+:ID: org:01a24216-0465-7378-9f7e-e2970c221052
+:ADDED: [2026-12-04 Fri 10:24]
+:END:
+
+[Proved] Write \(M_p(f)=c_p(f)\log p\). The good special fibre is irreducible and its Gauss point carries the whole probability measure. Thus \(c_p=-\operatorname{ord}_{\rm sp}(f)\in\mathbf Z\) for \(p\ne2,11\). Only finitely many orders are nonzero. Multiplication by the corresponding product of rational prime powers makes them all zero. This proves simultaneous vanishing at 3 and 7 for all three entries even though some source surfaces have bad reduction there. In the resulting normalization the full remaining rational scalar group is \(\{\pm 2^a11^b:a,b\in\mathbf Z\}\). It takes the two coefficients to \((c_2-a,c_{11}-b)\), with the compensating change at infinity. In particular the Stage 3c anchor, which fixes a scalar using a horizontal zero-cycle, is a different normalization. [[file:stage4-finite/report.org][Finite-place control]]
+
+** At 2, the intrinsic coefficient lies in thirds
+:PROPERTIES:
+:ID: org:01a24216-0465-7378-9f7e-e296f43ae6c7
+:ADDED: [2026-12-04 Fri 10:24]
+:END:
+
+[Proved] Take \(h^2=19,\ u^3=4\). In the coordinates \(x=3+u^2X,\ y=2h+4Y\), substitution gives
+\[
+ Y^2+hY=X^3+(8/u^2)X^2-(56/u^4)X.
+\]
+The discriminant is \(-11^3\), and reduction gives \(Y^2+Y=X^3\). Since \(v_2(u)=2/3\) and \(v_2(h-1)=1/2\), the ramification index is six by the degree bound. Thus the general rational Gauss valuation is in \(\tfrac16\mathbf Z\). The exhibited regular model also gives an evaluation procedure: expand the numerator and denominator in the integral basis of monomials multilinear in the \(Y_i\); the least coefficient valuation on each side survives reduction. The Ergodis-backed bounded implementation checks the noncancellation witness, including ties. [[file:ergodis-kernel--dyadic-gauss.org][Exact dyadic valuation, input format and native replay]]
+
+[Proved for the actual three functions] Their divisors are \(T+[-1]^*T\). Hence \(f\circ[-1]/f\) is constant. In the regular local ring at zero the orders of a local numerator and denominator differ by the multiplicity of this divisor, which is even. Inversion acts by \(-1\) on every tangent direction, so the ratio of their initial forms under inversion acquires sign \(+1\). Consequently \(f\circ[-1]=f\). It descends through the simultaneous quadratic twist on all five factors. In coordinates \(x=3+u^2X,\ y=h(2+4Y')\), the twist has the good equation
+\[
+ 19(Y'^2+Y')= X^3+(8/u^2)X^2-(56/u^4)X
+\]
+over \(\mathbf Q_2(u)\). The quadratic conjugation on the isomorphism with the original curve acts by simultaneous inversion, so the pulled-back function belongs to this cubic field's function field. Good reduction gives \(c_2(f)\in\tfrac13\mathbf Z\). The control \(x-3\) has valuation \(4/3\); even an inversion-symmetric rational function can have nonzero fractional part.
+
+[Proved reduction to a finite local question] Over the unramified extension containing a primitive cube root \(\zeta\), put \(\pi=2/u\). For \(k=3v(f)\), reduce \(\pi^{-k}f\) to a nonzero rational function \(\bar f\) on the smooth special fibre of the twisted model. The tame generator taking \(u\) to \(\zeta u\) acts on the special fibre by \((X,Y')\mapsto(\zeta X,Y')\) and on \(\bar f\) by \(\zeta^k\). Each of its three fixed points on one elliptic factor has tangent weight one for this action. At any of the \(3^5=243\) fixed tuples on the product, the difference of the lowest numerator and denominator degrees is therefore \(k\bmod3\). This difference is the multiplicity of the specialized horizontal signed divisor there: the constant \(\pi^{-k}\) removed its only vertical component. Thus a single such multiplicity determines the dyadic fractional part; a fixed tuple outside the signed support would prove integrality. The specializations of the signed divisors at these tuples remain to be found. For the control \(x-3\), \(\pi^{-4}(x-3)=X\), recovering the residue one modulo three.
+
+** At 11, the intrinsic input is a piecewise affine function
+:PROPERTIES:
+:ID: org:01a24216-0465-7378-9f7e-e295f24fcca5
+:ADDED: [2026-12-04 Fri 10:24]
+:END:
+
+[Imported and proved] The split Tate period has valuation three. Restriction of a rational function to the skeleton gives a piecewise integral-affine valuation on the cube \([0,3]^5\), with the opposite faces identified. Rationality of the vertices and of the mean follows directly by taking a quotient of convergent Laurent series over \(\mathbf Q_{11}\) on the closed polyannulus and comparing their dominant terms. The valuation at its zero vertex is integral. One natural extra scalar convention therefore sets that vertex value to zero, so only changes in valuation across the skeleton need to be reconstructed. [[file:stage4-tate/README.md][Proof, independent Tate example and replay]] [[https://arxiv.org/pdf/1705.08212v2#page=18][Foster–Rabinoff–Shokrieh–Soto, Theorem 4.10 and Definition 5.1]]
+
+[Checked exactly] For the actual coordinate function \(x-631/116\), the two Tate branches give the minimum of \(t\) and \(3-t\); its mean valuation is \(3/4\). The native solver also recovers \(719/240\) for a five-variable test by reconstructing the integral vertices after dilation and taking six finite differences of integer mesh sums. A separate positive-part calculation checks that test. These are control functions. Neither number is a coefficient of \(f_{zz},f_{zw}\) or \(f_{ww}\). The signed initial terms on the Tate chart are the missing input, including cancellations among equal exponents. The same method applies separately to numerator and denominator. [[file:ergodis-kernel--tate-mean.org][Tate mean input, certificate and cost]]
+
+[Proved corollary] All three rational functions have bad coefficients in \(\mathbf Q\). If algebraic rescaling is allowed, \(f^\circ=2^{c_2(f)}11^{c_{11}(f)}f\) has zero local means at *every* finite place after good-prime normalization. Choose positive real roots and take the degree-normalized height over their common field. All other embeddings change their absolute values by no factor. Equivalently, clear the two exponent denominators and use the resulting power of the rational function, dividing the height by that power. This defines one scalar-independent real log-mean per entry and explains what would suffice to compare with the leading coefficient. Constructing that real representative requires the two local valuations. Writing its finite coefficients as zero neither evaluates the original functions nor supplies the regulator.
+
+* The theta divisor calculation and the two diagonal heights
+:PROPERTIES:
+:ID: org:01a24216-0465-7378-9f7e-e294b70b2cfe
+:ADDED: [2026-12-04 Fri 10:24]
+:END:
+
+[Proved] The difference morphism pushes forward to \(6\Theta\); the sum has the same cohomology class. The principal class is primitive and swapping a generic ordered skew pair acts freely, so \(d_+=2\) or \(6\). A general tangent hyperplane contains all the preimage lines and cuts a smooth cubic surface. In its 216 unordered skew pairs, equality of the sums is a \(W(E_6)\)-invariant equivalence relation. The stabilizer of one pair has orbit sizes \(1,5,10,10,20,20,20,30,40,60\). No union of its orbits containing the anchor has size three. Thus \(d_+=2\), \([F+F]=3\theta\) and the Gauss degree is 216. The proof includes a second argument with reflections in the Picard lattice. [[file:stage4-theta/README.md][Proof and orbit certificate]]
+
+[Checked exactly] At each of 23, 47 and 53, and on each of the two sources, an exhaustive search among the rational lines of one smooth hyperplane section gives exactly two ordered representations of the chosen sum. They exchange the two skew lines. The differential has rank four at both. The certificate accounts for every pair inside the selected hyperplane: nine pairs in five sections, 25 in the sixth. These finite-field calculations check the mechanism; the monodromy argument supplies the generic degree. [[file:stage4-sum-fibres/README.md][Lines, images and tangent witnesses]]
+
+[Proved from the stated height and motivic functoriality] For one marking let \(u:J\to E^5\) be the transported star isogeny, \(p=u^*\Pi u_*/\deg u\), \(W=(F-[-1]_*F)/2\), and \(x=W_{(1)}\). The principal theta bundle \(L\) on \(J\) gives a function with divisor \(2(F+F)+2[-1]^*(F+F)-12\Theta\). Let \(M\) be its adelic log-mean, \(T=\operatorname{alb}(L^2W)\), and let \(P_a\), \(G_{ab}\) be the projected elliptic points and their rational pairing matrix defined in the theta report. With its convention for the bilinear Néron–Tate pairing each Paper B diagonal equals
+\[
+ 4\deg(u)\left(-\frac{M}{4}+\frac{\widehat h_L(T)}{12}
+                  +\sum_{a,b}G_{ab}\langle P_a,P_b\rangle_E\right).
+\]
+The two rank-one groups for \(E\) and its \(-11\) twist account for the elliptic point factors over \(K\). Their ranks do not specify the points. In this alternative formula the remaining ambient complex integral is a single Haar mean on \(J(\mathbf C)\) for the theta ratio. Evaluating it also requires consistent finite terms and the indicated points. [[file:stage4-theta/README.md][Normalizations, admissible lifts, signs and correction terms]]
+
+[Why the primitive correction drops out] The linear icosahedral action takes the based Fano surface to translates of itself. Subtracting the group average therefore gives an algebraically trivial class, a property preserved by the rational Chow projectors. In degree five, the multiplicity space for the symmetric-cube type is \(\det W_5\otimes\mathfrak{sl}(W_5)\); it has no invariant vectors. The whole projected primitive symmetric-cube class \(r\) is consequently algebraically trivial. Its Abel–Jacobi image vanishes by translation invariance of the primitive normal function and the same group action. Write \(r\) as a sum of correspondences from degree-zero divisors on curves after a finite extension. Their transposes take \(r\) to divisors with zero rational Abel–Jacobi image, hence zero in the rational Picard groups. Height adjunction gives \(h(r,r)=0\). Bloch–Beilinson injectivity would also imply \(r=0\) in rational Chow. The diagonal identity requires only the self-height conclusion. The full calculation checks the separate lower Lefschetz height and the dimension-one sign in Gu's formula. [[https://arxiv.org/pdf/1109.1456v3#page=14][Collino–Naranjo–Pirola, Propositions 5.2 and 5.4]] [[https://arxiv.org/html/2609.33223v2#S5.Thmteo3][Gu, Proposition 5.3]]
+
+* Closeout and decision
+:PROPERTIES:
+:ID: org:01a24216-0465-7378-9f7e-e2939518001a
+:ADDED: [2026-12-04 Fri 10:24]
+:END:
+
+| Mystery | Disposition | Next decisive input |
+|---------+-------------+---------------------|
+| Does exchanging the markings change the projected class? | Solved. The raw map and its multiplicity determinant have separate signs, giving \(+1\) on both cycles. | One marking per argument suffices. |
+| Could unordered sum fibres have three elements? | Excluded by the stabilizer, with six finite-field controls. | Use the divisor of class \(3\theta\). |
+| Does the diagonal formula require Bloch–Beilinson injectivity? | Its height correction vanishes by curve adjunction. | Rational Chow vanishing remains open. |
+| Can the good-unit convention select the six bad-place coefficients? | Disproved for the actual functions by independent scalar shifts. | Fix the two local scalar conventions or ask for the intrinsic coefficients modulo integers. |
+| Can those intrinsic fractions already be evaluated? | At 2 they are thirds, at 11 they are rational. | A signed specialized multiplicity at one tame fixed tuple, and the slope changes of the signed divisor on the Tate skeleton. |
+
+[Recommended refinement] Keep the original rational-divisor presentation. Require \(0\le v_2(f_{\rm Gauss})<1\), and valuation zero at the zero vertex of the 11-skeleton. Together with good-prime unit orders this specifies a unique function up to sign over \(\mathbf Q\). The three dyadic calculations then need only residues modulo three, and the three Tate means need only relative slopes. The direct determinant for even the unsigned mixed component has more than \(10^{25}\) rows in Stage 3b. Neither the small finite-field tests nor the valuation-kernel controls substitute for its missing local initial forms. The numerical gate for item 2 stays open.
+
+[Tool boundary] Finite-field transport, line enumeration, Gauss-fibre ranks, dyadic certificates and the Tate mesh were run using native Ergodis or bounded Rust adapters linked to it. Python in the two valuation replays supplies independent exact-arithmetic oracles. Nix and shell launch the pinned compiler and verify hashes. The local models, the generic degree argument and height identities are mathematical proofs. No analytic simulation is part of this stage.

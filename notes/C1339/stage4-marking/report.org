@@ -1,0 +1,169 @@
+#+title: One marking suffices for each cycle and height entry
+#+date: 2026-12-04
+
+[Proved] Over \(K=\mathbf Q(\sqrt{-11})\), the two markings define the
+same projected cycle in rational Chow for each source. The based stars
+differ by the negative of the edge-coordinate permutation matrix.
+Its determinant is \(+1\). Each height pairing therefore uses one marked
+surface per input. The [[file:README.md][native replay]] distinguishes
+both candidate signs on actual edge-map values at 23, 47 and 53.
+
+* Transport and its sign
+:PROPERTIES:
+:ID: org:01a24217-d4aa-72d0-8b3f-c08bc24c3a98
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+Use \(s=\sqrt{-11}\) or \(s=27/\sqrt{-11}\), let \(R=R_{s^2}\), and
+write \(f_s=(f_{05},\ldots,f_{45})\), \(d_s=f_s(\ell_0)\) and
+\(F_s=f_s-d_s\). By Paper B's marking-swap lemma, the permutation
+\(\gamma:q\mapsto2q\) takes \(S_s\) to \(S_{-s}\). It fixes the base
+line because it commutes with \(q\mapsto-q\), and it normalizes \(A_5\).
+For a tuple \(v\in R^5\), append \(v_5=0\) and set
+\[
+ (M_g v)_i=v_{g^{-1}i}-v_{g^{-1}5}\qquad(0\le i<5).
+\]
+These integer matrices form a representation on the six coordinates
+modulo the diagonal, so \(\det(M_g)=\operatorname{sgn}(g)\).
+
+The two-torsion triangle constants of Paper B's edge-maps proposition
+are zero over \(K\). The two-division cubic \(x^3-x^2-77x+289\) of the
+minimal curve is irreducible over \(\mathbf Q\) by the rational root
+test and has no root in the quadratic field. The isogeny of degree
+three on the \(z\)-side and the isomorphism on the \(w\)-side identify
+the two-torsion. Thus \(f_s(gL)=M_gf_s(L)\) for \(g\in A_5\), by
+edge equivariance and \(f_{ij}=f_{i5}-f_{j5}\). The corresponding
+relation for the based map is affine on the surface and equivariant
+on its induced Albanese homomorphism.
+
+Compare the homomorphisms induced by \(F_{-s}\circ\gamma\) and \(F_s\)
+on the Albanese, using the latter as an isogeny onto \(R^5\). Their
+ratio in the isogeny category is an invertible matrix \(U\) with
+rational entries. Indeed \(R\) is isogenous to \(E\), whose nonintegral
+rational \(j=-199794688/1331\) rules out complex multiplication.
+The induced group action gives \(UM_g=M_{\gamma g\gamma^{-1}}U\).
+The centralizer of the five-dimensional augmentation module is
+\(\mathbf Q\). The action on six labels is doubly transitive, so
+the commuting matrices on the permutation module are spanned by
+the identity and the all-ones matrix. Hence \(U=\alpha M_\gamma\)
+for \(\alpha\in\mathbf Q^\times\). The nontrivial element of
+\(\operatorname{Gal}(K/\mathbf Q)\) interchanges the markings
+and fixes \(\gamma\) and \(\alpha M_\gamma\). Since \(\gamma^2\in A_5\),
+composing the two transported Albanese maps gives
+\((\alpha M_\gamma)^2=M_{\gamma^2}\), so \(\alpha^2=1\).
+Consequently \(F_{-s}\circ\gamma=\alpha M_\gamma F_s\) as actual
+based morphisms, by torsion-freeness of the group of homomorphisms
+of abelian varieties and the common value zero at \(\ell_0\).
+
+The raw-map difference \(f_{-s}\circ\gamma-\alpha M_\gamma f_s\)
+is constant and equivariant for \(M_{\gamma g\gamma^{-1}}\). Its
+ordered coordinate differences \(v_i-v_j\) are all equal to the
+same \(u\), by double transitivity. The relation
+\((v_i-v_j)+(v_j-v_k)=v_i-v_k\) forces \(u=0\).
+Thus \(d_{-s}=\alpha M_\gamma d_s\). The
+[[file:../mixed-sum/base.md][exact base calculation]] gives
+\(d_s=(A_s,A_s,B_s,B_s,0)\), with \(B_{-s}=B_s\) and
+\(y(B_s)=108((s^2)^2+22s^2-7)\ne0\) at both sources.
+In the ordered labels \((\infty,0,1,4,2,3)\), the \(i=2\) coordinate
+of \(M_\gamma d_s\) is \(v_5-v_3=-B_s\). Thus
+\(B_s=-\alpha B_s\), forcing \(\alpha=-1\).
+
+[[file:../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B, marking swap, edge maps, projector and cycles]]
+
+* Action on rational Chow
+:PROPERTIES:
+:ID: org:01a24217-d4aa-72d0-8b3f-c08a2cbcc123
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+Use the canonical Chow–Künneth decomposition for \(R^5\). Its \(h^5\)
+is the categorical symmetric fifth power of \(h^1(R^5)=H\otimes V\),
+where \(H=h^1(R)\) and \(V=\mathbf Q^5\) is the ordinary label space.
+Symmetric and alternating powers here use the symmetry of rational
+Chow motives. The Künneth-compatible isomorphism is functorial for
+pullback by abelian variety homomorphisms. This is the Deninger–Murre
+and Künnemann decomposition, as stated in
+[[https://swc-math.github.io/aws/2024/2024MoonenNotes.pdf#page=64][Moonen, Theorems 13.1 and 13.3]].
+
+Inside the categorical symmetric power, the antisymmetrizers on
+the five \(V\) slots and the five \(H\) slots commute with the
+diagonal symmetric projector. On its image either antisymmetrizer
+has the same effect as their product, giving the Chow summand
+\[
+ \bigwedge\nolimits^5_{\rm cat}H\otimes\bigwedge\nolimits^5 V.
+\]
+Every tensor in the exterior label power uses each of the five
+labels once. The label weight \((1,1,1,1,1)\) is exactly the
+product Chow–Künneth summand \(H^{\otimes5}\) selected by
+\(\pi_1^{\otimes5}\). On this weight, antisymmetrizing the labels
+is the signed factor-permutation average in Paper B. Hence the
+projector just described, extended by zero on other Chow degrees,
+is exactly \(\Pi\). Its label antisymmetrizer commutes with every
+matrix homomorphism, whose action on the exterior label power is
+its determinant. This gives commutation and the scalar formula as
+Chow correspondences. For an invertible integral matrix \(M\),
+pushforward is pullback by \(M^{-1}\), with scalar
+\(\det(M^{-1})=\det M\).
+
+The permutation \(\gamma\) is a four-cycle with two fixed points,
+so \(\det(-M_\gamma)=(-1)^5\operatorname{sgn}(\gamma)=1\).
+The identity of based maps gives
+\(F_{-s,*}[S_{-s}]=(-M_\gamma)_*F_{s,*}[S_s]\)
+as cycle representatives. The matrix commutes with inversion.
+Applying the correspondence to the two inversion differences gives
+\(Z_{-s}=Z_s\) in \(\mathrm{CH}^3(R^5_K)_{\mathbf Q}\).
+The based formulas remove translations before passing to Chow.
+
+* The three height entries using one marking each
+:PROPERTIES:
+:ID: org:01a24217-d4aa-72d0-8b3f-c08991ae496b
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+Write \(X=E^5\), \(s_z=\sqrt{-11}\), \(s_w=27/s_z\), and let
+\(Y_i=(\eta_i^{\times5}\circ F_{s_i})_*[S_{s_i}]\) on \(X_K\).
+The transports \(\eta_i\) are the maps of Stage 3a, and the
+pushforward includes the generic degree. The restrictions of \(A,B\)
+are \(2\Pi\operatorname{Ce}(Y_z)\) and \(2\Pi\operatorname{Ce}(Y_w)\).
+Each projected cycle is fixed by the marking-field involution in
+rational Chow. Restriction and transfer identify its invariant
+group with the rational Chow group over \(\mathbf Q\). The
+normalized Stage 1 pairing includes the field-degree denominator.
+
+Take \(G=\{\pm1\}^5\rtimes S_5\), \(N=|G|=3840\), and
+\(\chi(\epsilon,\sigma)=(\prod_a\epsilon_a)\operatorname{sgn}(\sigma)\).
+For \(ij=zz,zw,ww\), put
+\[
+ T'_{ij}=m_*\left(Y_i\times\sum_{g\in G}\chi(g)g_*Y_j\right),
+ \qquad \operatorname{div}(f'_{ij})=T'_{ij}+[-1]^*T'_{ij}.
+\]
+Stage 3a's principality argument applies over \(K\). With its
+ambient probability measures and normalized local weights, the
+three entries are
+\[
+ h(C_i,C_j)=-\frac{2}{N}\sum_v
+  \frac{[K_v:\mathbf Q_{v|\mathbf Q}]}{[K:\mathbf Q]}
+  \int\log|f'_{ij}|_v\,d\mu_v,\qquad(C_z,C_w)=(A,B).
+\]
+Equivalently, replace the original trace cycles by \(2Y_i\) and
+keep the coefficient \(-1/(2N)\) with the divisor from those doubled
+representatives. The same replacement applies in the anchored
+expression of Stage 3c. The functions use the new cycle
+representatives over \(K\). The global pairing identity leaves the
+separate local means of the old and new representatives to be
+compared under their respective scalar conventions.
+
+[[file:../report--ceresa-height-route.org][Stage 3a normalization]]
+[[file:../report--divisor-side-height-integrals.org][Stage 3c anchored means]]
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a24217-d4aa-72d0-8b3f-c088eed7ac8a
+:ADDED: [2026-12-04 Fri 10:26]
+:END:
+
+The exact base point fixes the edge sign in characteristic zero,
+and the exterior label power fixes its effect on the projector.
+The finite replay distinguishes the candidate signs directly.
+Comparing the local normalizations and evaluating the local means
+belong to the height computation.
