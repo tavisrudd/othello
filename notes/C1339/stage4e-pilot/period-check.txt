@@ -1,0 +1,9 @@
+exact z axis = w root: -199794688/1331
+exact z root = w axis: 8192/11
+endpoint j values bracket exact z axis: true
+axis modulus enclosure: 0.5000000000000000000000000000000000000000 + [0.13173345095214129 +/- 6.11e-18]j
+3tau j= [744.72727272727 +/- 3.56e-12] contains target= True
+(tau+0)/3 j= [-7571.69041348360 +/- 6.69e-12] + [-6904.32811160709 +/- 6.73e-12]j contains target= False
+(tau+1)/3 j= [-3.43279645251098e+15 +/- 7.76] contains target= False
+(tau+2)/3 j= [-7571.69041348360 +/- 6.69e-12] + [6904.32811160709 +/- 6.73e-12]j contains target= False
+dual kernel z axis: a/3; dual kernel w axis: b/3
