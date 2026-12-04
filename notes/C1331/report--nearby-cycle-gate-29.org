@@ -1,0 +1,280 @@
+#+title: C1331 — Nearby cycles and the actual singular coefficient quotient at 29
+#+date: 2026-12-03
+
+* Result and dependency boundary
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a212426f6b3
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+The remaining nearby-cycle gate closes relative to the geometric strata
+results of Liu–Tian–Xiao–Zhang–Zhu (LTXZZ), and the actual-representation,
+concentration and level-comparison inputs in the linked C1331 reports.
+The argument below checks the localized hypotheses; it does not apply a
+reciprocity theorem whose odd residual irreducibility hypothesis fails.
+It also proves the passage to the actual singular coefficient quotient,
+which does not follow merely from a functional on a potential cokernel.
+
+The crucial extra point is integral. The residual-one part of the
+actual degree-eleven cohomology, twisted by minus one, has a filtration
+with exactly one nonzero graded piece. That piece is fixed by Frobenius,
+so the whole part is fixed. There is no extension between two surviving
+pieces in which a Jordan block could hide. The construction is uniform
+in the raising prime and coefficient modulus and introduces no loss.
+
+This is a verification of one gate, not a new independent proof of the
+actual-representation comparison, torsion concentration, global period,
+named Fano class, or analytic certificate. Those inputs remain imported.
+
+* Actual objects and imported hypotheses
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a2032ac49e1
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+Fix the coefficient discrete valuation ring O at 29 and a selected
+raising prime p. Write k=F_(p^2), and let Q be the product blow-up in
+LTXZZ §5.11, evaluated at Peng's Setup 3.7.2 levels. All modules below
+are localized at the pair (m0,m1) of away-from-p Hecke maximal ideals.
+Set
+
+  M = H^11_T(Q,RΨO(6))_(m0,m1),
+  B = odd E2^(0,6),
+  A_i = even E2^(i,5-i), for i=-1,0,1.
+
+These are the localized geometric modules, not just the two fixed
+definite function spaces. Nearby-cycle comparison identifies M with
+actual generic-fibre cohomology at these levels. The coefficient ideal
+J below is arbitrary in the commuting Hecke algebra; in particular it
+can contain both eigenideals and the modulus varpi^m.
+
+| Input | Status and precise use |
+|-------+-----------------------|
+| Standard spaces, neat levels, spherical coefficient-prime level and degree normalization | Imported from the rank comparison, spherical refinement and fixed-level reports. Dimensions are five and six, so the product degree is eleven and cycle codimension is six. |
+| Actual characteristic-zero comparison for every congruent packet at these levels | Imported from [[file:report--localized-cohomology-29.org][the rank-six and rank-seven report]]. It supplies actual representations, including rank-six versus character constituents in rank seven. Equality of semisimplifications alone would not suffice globally. |
+| Integral concentration for all permitted levels and omitted sets | Imported from [[file:report--fixed-hecke-images-and-even-extraction.org][the integral comparison report]]. This gives free middle generic-fibre lattices and supplies Peng's cohomological genericity hypothesis. |
+| Even rigidity, cyclotomic residual irreducibility and integral raising comparison | Imported from that report and its C1308 rigidity input. The numerical bound 29 >= 14 is checked. |
+| Raising and tensor exclusions, odd Tate genericity and intertwining genericity | Imported from [[file:report--joint-raising-line.org][the joint-prime report]]. These are needed at every chosen p, not only at the original period packet. |
+| Free circle/dagger strata and their Tate Frobenius | Imported geometric statements LTXZZ Lemma 5.6.2, checked at p != 29 and p+1 a unit. Their hypotheses do not require odd residual irreducibility. |
+| Odd special-to-hyperspecial transport | Imported integral intertwiner proof in the integral comparison report. It permits the spherical Satake argument below on the actual odd middle group. |
+| Fixed definite Hecke images after omission of p | Imported finite-support proof in the same report, outside its fixed exceptional set. It replaces the inapplicable odd irreducibility hypothesis in the cited LTX24 v1 lemma. |
+| Product blow-up, incidence maps and base-change compatibility | Imported LTXZZ Lemmas 5.11.2–3, diagram (5.23), and the spectral-sequence construction. No reconstruction of their local charts is claimed. |
+
+* The odd residual-one part is exactly fixed
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a1ffc0c768f
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+Let Φ be arithmetic Frobenius over k. In the normalization H^6(3),
+an unramified rank-seven unitary Satake parameter consists of inverse
+pairs and a central +1. Tate genericity makes +1 a simple residual
+root, with the other six roots different from one. This statement is
+unchanged by conjugation/inversion, so the actual comparison's D^c
+orientation causes no ambiguity here.
+
+Work first over a splitting coefficient field at one fixed level.
+Each cuspidal seven-dimensional actual multiplicity space has precisely
+one root reducing to one, and that root is exactly +1. Its generalized
+one block is one-dimensional and hence fixed; this does not require a
+semisimplicity assertion for the other Frobenius roots. In an
+almost-cuspidal packet the six-dimensional block has no residual-one
+root, while the character block has the unique root +1. The packet
+comparison identifies which actual space occurs, even if one packet
+member has no invariants at the chosen level. Taking every constituent
+and every multiplicity therefore makes the entire rational
+residual-one block of B fixed.
+
+Hensel factorization over O separates X-1 modulo varpi from the other
+residual factors. Its Bezout projector e_B is integral. As B is free,
+Φ=1 on e_B B follows from the rational equality. On (1-e_B)B, Φ-1
+has an integral polynomial inverse. Thus B is weakly semisimple:
+its invariants map isomorphically to its coinvariants. No integral
+packet splitting or uniform packet lattice denominator was used.
+This is the explicit local content of Peng Proposition 3.5.2(3).
+
+* The three localized nearby-cycle hypotheses
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a1e7981cf19
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+Liu, [[https://arxiv.org/html/1511.08268v2#S2.SS3][Definition 2.15]], requires degeneration (N1), exclusion of
+trivial subquotients outside the specified column (N2), and weak
+semisimplicity for every subquotient of
+ker μ^(1,11) plus coker μ^(-1,11)(-1) (N3).
+
+** N1: integral degeneration
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a1d029bf1e6
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+Free factor strata give the integral Künneth decomposition, with no
+Tor terms. Peng Lemma 3.7.6(2), obtained from the factor calculations
+with the imported actual comparison and concentration, gives only
+
+  E2^(-1,12)=A_(-1) tensor B,
+  E2^(0,11)=A_0 tensor B,
+  E2^(1,10)=A_1 tensor B.
+
+Each term is free, and every other E2 term is zero. Every higher
+differential changes total degree by one; its source or target
+therefore vanishes. This proves integral E2 degeneration. It also
+gives a Frobenius-stable filtration on the free actual module M with
+these graded pieces. A rational degeneration assertion alone would
+not give this conclusion.
+
+** N2: exclusion is modulo the coefficient prime
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a1cc58666c2
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+LTXZZ Lemma 7.2.5(3) lists the residual generalized Frobenius roots
+of the first two terms after twist (-1). For the first term they are
+contained in p^(-2) times the odd Satake roots; for the middle term
+they are p^(-1) times the nonraising even roots multiplied by odd
+roots, including the odd central root. The raising and tensor
+exclusions rule out one in both lists. These are the same exclusions
+in Peng Lemma 3.7.6(3); they concern all localized constituents because
+the residual Hecke system is fixed.
+
+Consequently Φ-1 is integrally invertible on these two terms, and on
+every subquotient. This excludes even torsion trivial subquotients.
+Merely excluding the rational eigenvalue one would not prove N2.
+
+** N3: every required subquotient, not only a fixed eigenspace
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a1b2290a418
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+The proof of LTXZZ Lemma 7.2.5(4) reduces all twisted even-degree
+product strata to Tate factors and the middle odd bullet factor.
+The former are fixed. The latter is a direct sum of B and its dagger
+contribution, so it is weakly semisimple by the preceding odd-block
+argument. The projective-bundle summands from the product blow-up
+retain these twists. Thus all the needed even-degree strata are
+weakly semisimple.
+
+The kernels and cokernels of μ in N3 are subquotients of these strata
+modules. LTXZZ Lemma 2.1.4(2), including its exact-sequence proof,
+shows weak semisimplicity passes to every subquotient. This verifies
+N3 on the actual localization, including torsion subquotients. It is
+exactly the reduction used in Proposition 7.2.7, with its odd-block
+input now supplied for the six-plus-one residual system.
+
+Liu Theorems 2.16 and 2.18 then give the cokernel identification and
+send the specialization cycle to its actual Abel–Jacobi boundary.
+For the nonproper equivariant model, LTXZZ Proposition 7.2.7 footnote
+29 uses compact-support comparison; Peng Lemma 3.7.6(5) supplies this
+from the same free strata and blow-up geometry. It is not omitted by
+appealing only to properness of the generic Shimura variety.
+
+* Exact scalar action on the actual cohomology
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a1ab9767da0
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+Let e be the Hensel residual-one projector for Φ on M(-1). The
+filtration above and N2 give
+
+  e M(-1) = e E2^(1,10)(-1)
+
+canonically through the unique nonzero filtered piece. This equality
+means an isomorphism of modules with Frobenius and Hecke action; it
+does not assert a splitting of all of M or of its inertia filtration.
+
+Check the remaining twist on the first page of LTXZZ Lemma 5.9.3:
+
+  even E1^(1,4)(-1) = H^4_T(M6^dagger,O(2)).
+
+Frobenius is exactly one here by Lemma 5.6.2(3). Therefore it is one
+on its quotient A_1(-1). In particular the even factor is genuinely
+Tate; it is not inferred from a congruence of generic Satake roots.
+We have
+
+  E2^(1,10)(-1) = A_1(-1) tensor B.
+
+Its residual-one part is A_1(-1) tensor e_B B, on which Φ=1.
+Consequently Φ=1 on eM(-1), including all multiplicities. This
+checks precisely the scalar-action hypothesis left open in
+[[file:report--integral-boundary-29.org][the integral boundary report]]. The twist (-1) cancels the extra
+O(1) in the even first-page entry; replacing it by the untwisted
+entry would give the wrong conclusion.
+
+* Passage to the singular coefficient quotient
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a19bd681faf
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+Apply the integral quotient lemma of the boundary report to the
+actual free module M. Briefly, remove prime-to-29 inertia by exact
+averaging and form pro-29 tame coinvariants. Both operations commute
+with J. The induced Φ-action on inertia cohomology is the action on
+these coinvariants twisted by (-1). Polynomial projectors descend to
+this quotient, even though e need not commute with inertia on M.
+On the e-part Φ-1 is zero; on its complement it has an integral
+polynomial inverse. Taking residue-field invariants is consequently
+exact here and commutes with J. Hence the natural map is
+
+  H^1_sing(Q_(p^2),M)/J = H^1_sing(Q_(p^2),M/JM).
+
+This is an integral natural isomorphism for every J, with zero
+precision loss. The assertion is not the generally false claim that
+singular cohomology commutes with arbitrary coefficient quotients.
+It holds because the full generalized residual-one block is fixed.
+
+Combining this isomorphism with the nearby-cycle identification above
+puts the period functional of [[file:report--independent-potential-29.org][the potential-map audit]] on the actual
+singular coefficient quotient. Its value on the boundary is uP(f),
+where u=(p+1)phi_even(I_even)phi_odd(T_odd) is a unit. If
+v_varpi(P(f))=a and m>a, the boundary has exponent at least m-a.
+This lower bound needs no cokernel-surjectivity or odd packet
+cardinality argument. The earlier U versus U^(-1) normalization
+mismatch does not change this valuation statement.
+
+* Failed imports, remaining limits and mystery ledger
+:PROPERTIES:
+:ID: org:01a23f02-4b01-754d-b436-9a187c9c1be7
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+The literal use of LTX24 v1 Lemma 4.2.4 on a residually irreducible
+rank-seven system fails: the actual odd residual system is reducible.
+The fixed-support Hecke-image replacement is needed and has been
+identified above. Likewise, importing the full irreducible-odd
+LTXZZ reciprocity theorem verbatim is not justified. Its geometric
+construction and the checked local hypotheses are what are used.
+
+No additional failed hypothesis is found in this localized
+nearby-cycle/quotient step, relative to the imported inputs listed
+above. Neither this report nor its argument independently validates
+all prior claims in those inputs. In particular the global actual
+comparison and the uniform concentration proof remain substantial
+upstream mathematics, not consequences of the period functional.
+
+The bounded ej+tt pass settles the apparent hidden-extension issue:
+a single surviving filtered piece after e makes it impossible. It
+also removes a needless local generic-even semisimplicity demand:
+the exact Tate action is read directly on the dagger stratum. No
+genuine unresolved mystery remains inside this local gate under the
+stated imports. The exact normalization U versus U^(-1) remains an
+identified source discrepancy; only the unit-valued period equation
+is used here.
+
+* Source and verification boundary
+:PROPERTIES:
+:ID: org:01a23f02-4b00-7194-8f48-f9285e9853ec
+:ADDED: [2026-12-03 Thu 20:04]
+:END:
+Primary reads were partial: Liu arXiv:1511.08268v2, Definition 2.15
+and Theorems 2.16, 2.18, through the linked arXiv HTML (the shared
+cache lookup returned absent); LTXZZ arXiv:1912.11942v3, Lemmas
+2.1.4–5, 5.6.2, 5.9.3, 7.2.5, Proposition 7.2.7 with footnote 29,
+and the relevant proofs in Theorem 6.2.3, Theorem 7.2.8 and Corollary
+7.2.9; Peng arXiv:2509.18615v1, Propositions 3.5.2 and 3.6.3,
+Setup 3.7.2, Lemma 3.7.6 and Proposition 3.7.7. The two latter
+sources were read from cached PDF text. Their SHA-256 identities are
+
+#+begin_example
+LTXZZ: 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86
+Peng: 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
+#+end_example
+
+Internal reports were read for the precise imported assertions and
+boundaries above. No numerical computation, certificate replay,
+complete source proof audit, or manuscript edit was performed.
