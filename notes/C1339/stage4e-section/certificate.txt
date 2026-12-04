@@ -1,0 +1,10 @@
+z p=31 s=12 c=7 orbit=10 stabilizer=6
+projected shift: planes=20 first u=1 r=10 q(T)=[Some([0, 17]), Some([0, 17]), Some([6, 27]), Some([6, 27]), None]
+product lift of shift: [None, None, None, Some([0, 14]), Some([24, 18])]
+skew pair: indices=(0,2) q(sum)=[Some([13, 4]), Some([19, 2]), Some([24, 25]), Some([6, 4]), Some([0, 14])] product lift=[Some([29, 17]), Some([18, 2]), Some([29, 17]), Some([1, 10]), Some([5, 13])]
+affine product restriction: rows=8 columns=11 rank=5
+w p=31 s=10 c=13 orbit=10 stabilizer=6
+projected shift: planes=21 first u=0 r=11 q(T)=[Some([16, 21]), Some([16, 21]), Some([9, 10]), Some([9, 10]), None]
+product lift of shift: [None, None, None, Some([26, 11]), Some([15, 20])]
+skew pair: indices=(0,2) q(sum)=[Some([9, 21]), Some([12, 11]), Some([26, 20]), Some([9, 21]), Some([17, 23])] product lift=[Some([19, 26]), Some([26, 11]), Some([19, 26]), Some([21, 16]), Some([7, 14])]
+affine product restriction: rows=8 columns=11 rank=5
