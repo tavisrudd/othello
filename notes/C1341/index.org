@@ -95,3 +95,32 @@ about 15 minutes or 4 GiB.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+* TODO Stage B: evaluate the two branch coefficients and the frame scalar
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 16:55]
+:ID: org:01a24374-5149-77e3-a372-a23feb4723f2
+:END:
+
+Supervisor review of Stage A (cc6da8315, 92daa7b7b): accepted. The
+mixed arc test passes exactly; the CM diagonal test is indeterminate up to
+a frame scalar of absolute value 1; the forcing polynomial P (degree <= 5)
+is fixed by two unevaluated branch coefficients.
+1. Branch coefficients, exactly. Compute the infinitesimal invariant of
+   the Fano normal function (Griffiths; Collino–Naranjo–Pirola) on the
+   actual pencil through Jacobian-ring algebra of the cubic over Q(u),
+   or equivalently the derivative of the Fano lift at enough fibres to
+   determine P. Do it exactly: Ergodis first, mod several primes with
+   CRT and rational reconstruction (a denominator bound where available;
+   otherwise agreement at extra primes, labelled as such). Cross-check
+   against the C1333 scalar independence and the degree bound.
+2. Frame scalar. Fix it by an independent anchor: a member where the
+   Fano cycle is symmetric up to translation (so Ce = 0, and the height is
+   0), or a degeneration limit (type-II fibre, limiting mixed Hodge
+   structure), or another exact constraint. Then rerun test (b),
+   h(AA) = 243 h(BB) at z = 27.
+3. If (b) passes, go to Stage A item 4 (Green solution, the three entries
+   at z = -11 with errors, and the recognition comparator if six digits
+   are reached). If (b) fails, stop.
+Budget about three hours; report heavy before any run over about 15
+minutes or 4 GiB.
