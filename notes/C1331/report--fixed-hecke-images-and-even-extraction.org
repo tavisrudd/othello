@@ -327,18 +327,18 @@ the localized comparison route to the boundary estimate relative to
 the geometric results cited here. No moving denominator was assumed
 bounded simply because two rational representations were isomorphic.
 
-The global contradiction also needs a *single fixed nonzero definite
-period with every required even compact level* and raising primes
-detecting the named Fano class in that system. The construction checks
-spherical vectors at the two prescribed places above 349. For the
-full period one must use Lemma 3.9.1 or independently ensure that its
-local level prescription holds at every additional place at which
-globalization ramifies. The spherical cyclic-vector argument at 349
-only applies once the even distinguished member is spherical there.
-It does not by itself prove sphericity at the other places. The
-remaining end-to-end audit of this period and its joint use with the
-named-class construction is distinct from the cohomology comparison.
-This report does not certify the exact central value.
+The [[file:report--spherical-auxiliary-at-29.org::*The even level can be prepared before the odd auxiliary is chosen][fixed-level refinement]] supplies a definite period with the prescribed
+even compact subgroups before the moving primes are chosen. The
+remaining join for the analytic theorem is C1308's affine Chebotarev
+argument for the named rational Fano class with this exact auxiliary
+system. In particular its Frobenius line must both detect the class with
+uniform loss and satisfy all five moving level-raising conditions, with
+the dual orientation used above. The asserted implication is that the
+singular and unramified lines have pairing order growing with m, whereas
+all other places contribute bounded order. This report audits the
+cohomological and boundary sides of that implication. It has not
+independently replayed the named-class or three companion-twist
+certificates, and does not certify the exact central value.
 
 * Sources and read depth
 :PROPERTIES:

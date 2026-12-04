@@ -111,6 +111,77 @@ The proof uses the concrete lowest types and local theta inputs of
 Peng's construction. It imposes a spherical condition and does not
 prescribe an arbitrary unramified Satake character.
 
+* The even level can be prepared before the odd auxiliary is chosen
+:PROPERTIES:
+:ID: org:01a23ec7-7d1d-76a1-88c4-4034eac0803f
+:ADDED: [2026-12-03 Thu 18:59]
+:END:
+
+There is a finite repair for the other level issue in Lemma 3.9.1.
+Start with Peng's original even global pair and keep its
+archimedean components. At both places above 349 the even member
+is spherical by the singleton packet calculation. Choose the
+avoiding prime p* in the Frobenius class of 13 in F(E[29]), of
+rational degree one on the real field and larger than 4. Its elliptic
+trace is -4 modulo 29. In particular it is nonzero; Hasse then
+shows ordinary reduction since the absolute trace is strictly less
+than p*. The two elliptic roots have different p*-adic valuations.
+Exactly as at 349 the normalized symmetric fifth consists of three
+distinct non-self-dual inverse pairs, so the required even member
+there is spherical. The avoiding conditions still use Peng's chosen
+local odd parameter at this prime.
+
+Only finitely many other good places for the even base change can
+fail to have even hyperspecial vectors on the desired self-dual
+model: some integral model and spherical vectors already exist
+almost everywhere. At each offending nonsplit place choose the
+spherical member on the self-dual quasi-split even group. Use the
+equal-rank local theta correspondence and contragredience to
+prescribe its partner on the skew-Hermitian space, as in Peng's
+original construction. The local parameter of that partner is still
+the dual even base-change parameter. At a split place ordinary
+GL(6) local Langlands already fixes the representation. Keep the
+original skew-Hermitian representation at every unmodified place.
+
+These prescriptions may change the product of the local Hermitian
+invariants. One place above 11 absorbs either required sign:
+the real field splits at 11, the CM quadratic extension is ramified,
+and the elliptic curve has multiplicative reduction. Thus the
+six-dimensional local parameter on the CM side is a character
+times the irreducible six-dimensional special Weil–Deligne
+parameter. Its simple discrete packet has a member on either
+even pure inner form (the two characters of the component group
+give the two inner-form signs). This correction is at an allowed
+even bad prime. Local/global classification of Hermitian spaces
+now gives a coherent global space. For the unchanged simple
+global parameter the component group modulo the center is trivial,
+so the tempered pure-inner multiplicity formula imposes no
+additional product of packet labels. Globalize these finitely
+modified components on the skew-Hermitian side. The nonzero central
+value assumption gives the nonzero cuspidal equal-rank global theta
+lift exactly as in the proof of Peng's Theorem 5.1.8; its definite
+infinity type is unchanged. By the local factorization of that lift
+and equal-rank theta uniqueness, its even component is the one
+prescribed at each repaired place and the original one elsewhere.
+
+In particular this even representation has the desired hyperspecial
+vectors at every even good place, before knowing where the odd
+auxiliary will ramify. Run the three-place construction and the
+spherical-at-29 refinement with it. At a place bad only for the
+odd parameter, the even spherical vector is cyclic; a nonzero
+invariant pairing is nonzero on it for some odd vector. The argument
+works successively at the finitely many such places, since diagonal
+translates can be moved to the odd factor. Where both parameters
+are unramified the usual spherical test uses both vectors: the
+unramified local GGP integral for the compatible hyperspecial
+pair is nonzero (its normalized value is one), and uniqueness
+of the distinguished tempered pair identifies its local functional.
+See also the fixed period statement in Peng, Lemma 3.9.1.
+The levels for a nonzero period can therefore be fixed before m and
+the moving raising prime are chosen. The construction permits the
+finite Hermitian space and the odd auxiliary to change from the
+original preliminary construction.
+
 * Reading boundary
 :PROPERTIES:
 :ID: org:01a23ec0-0f95-70a4-ad30-7490217cb4ca
@@ -123,4 +194,11 @@ and its proof, and the construction of both theta lifts in the proof
 of Theorem 5.1.8. The separation of the two evaluations above is an
 additional argument. The local compact types and theta correspondence
 at the original three places are those of the linked globalization
-report. No arithmetic computation at the moving prime enters here.
+report. The even-level refinement also uses Peng's Theorems 4.2.1, 4.3.2–3
+and the paragraph globalizing the simple parameter in Theorem 5.1.8
+(partial primary read). The pure-inner packet input is KMSW,
+Theorems 1.6.1 and 1.7.1 in the generic case, as audited in the
+two-place report. The unramified local GGP integral is used at
+secondary depth in [[https://ems.press/content/book-chapter-files/33177][Beuzart-Plessis, Relative trace formulae and the
+Gan–Gross–Prasad conjectures]], discussion of the normalized unramified
+period. No arithmetic computation at the moving prime enters here.
