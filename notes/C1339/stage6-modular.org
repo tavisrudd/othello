@@ -1,0 +1,252 @@
+#+title: Stage 6 modular parameter, quadratic signs and the Fano differential
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a24305-107a-7644-a87e-a99f4202133c
+:ADDED: [2026-12-04 Fri 14:45]
+:END:
+
+The weight-seven transformation is proved. The proposed description by
+ordinary level-three forms of character \(\chi_{-3}\) fails for both
+nonzero Fano differentials. The elliptic pencil carries a ramified
+quadratic twist, and transporting the reciprocal cycle introduces a
+second quadratic sign. The correct description reduces the full
+holomorphic normal-function differential to a polynomial of degree at
+most five for one cycle. Fricke transport then determines the other
+differential. The coefficients are unevaluated. This differential
+calculation supplies neither a biextension curvature identification nor
+a height anchor.
+
+* The modular parameter and three distinct double covers
+:PROPERTIES:
+:ID: org:01a24305-107a-7644-a87e-a99eb467ef8a
+:ADDED: [2026-12-04 Fri 14:45]
+:END:
+
+Use the notation of [[file:../C1307/report--elliptic-factor.org][the elliptic factor calculation]] and
+[[file:../C1308/report--reciprocal-pair.org][the reciprocal family]]. Write \(R_z\) for the root elliptic curve,
+\(C_z\) for its degree-three quotient, \(d=z-5\), and \(w=729/z\).
+The quoted models have
+\[
+ j(C_z)=\frac{(z+27)(z+243)^3}{z^3},qquad
+ j(R_z)=\frac{(z+27)(z+3)^3}{z}.
+\]
+Maier's Table 7 gives the two functions on \(X_0(3)\), with the
+Hauptmodul \(z=(\eta(\tau)/\eta(3\tau))^{12}\). The cusp of width one
+is \(z=\infty\) and the cusp of width three is \(z=0\).
+The involution \(\tau\mapsto-1/(3\tau)\) exchanges the functions and sends
+\(z\mapsto729/z\). The simple zero of \(j(C_z)\) at \(z=-27\)
+is the order-three elliptic point. The triple zero at \(z=-243\)
+is an ordinary point of \(X_0(3)\).
+
+The sign of the order-three generator can be determined exactly.
+The short model of \(R_z\) has coefficients
+\[
+ -27d^2(z+3)(z+27),qquad
+ 54d^3(z+27)(z^2+18z-27).
+\]
+The distinguished cyclic subgroup has its two nonzero points at
+\(x=3d(z+27)\). In the equation for the ordinate, removing the factor
+\(27d^3(z+27)\) leaves
+\[
+ (z+27)^2-3(z+3)(z+27)+2(z^2+18z-27)=432.
+\]
+Thus the ordinate is \(\pm108d\sqrt{D}\), where \(D=(z-5)(z+27)\).
+For the dual subgroup on \(C_z\), the Weil pairing identifies its
+generator character with the inverse character times the mod-three
+cyclotomic character. The geometric sign is therefore the same.
+Over \(\mathbf C\) and away from the elliptic point, the universal
+curve with a chosen point of order three has no automorphism fixing
+that point. It follows by comparing the two choices of the generator
+that \(H^1(C_z)\) is the classical \(\Gamma_1(3)\) local system twisted
+by the sign of \(\sqrt D\). Equivalently on \(\Gamma_0(3)\) the
+standard odd-weight character is \(\chi_{-3}(d_\gamma)\), with the
+additional sign of \(\sqrt D\) on the punctured base.
+
+The Fano marking is instead \(s^2=z\). The root cycles on the unmarked
+base are the half traces of the marked cycles. Conjugation on that cover
+adds no character to the traced cycles. The reciprocal cover is a third
+cover, given by \(u^2=(5z-729)/(z-5)\). Its deck involution fixes \(A\)
+and sends \(B\) to \(-B\) after identifying both targets with \(C_z\).
+Consequently the geometric square classes for the two scalar
+differentials are
+\[
+ D_A=(z-5)(z+27),qquad
+ D_B=(5z-729)(z+27).
+\]
+The classes have simple interior branching at \(5\) and \(729/5\),
+respectively, and both branch at \(-27\) on the coarse curve. Both
+are unramified at both cusps. In particular the extra signs cannot be
+characters of the unpunctured modular group. A loop about the ordinary
+point \(5\) or \(729/5\) detects the sign and maps to the identity in
+the unpunctured orbifold fundamental group.
+
+* Weight seven and the two differential invariants
+:PROPERTIES:
+:ID: org:01a24305-107a-7644-a87e-a99db86ef772
+:ADDED: [2026-12-04 Fri 14:45]
+:END:
+
+Use the [[file:../C1333/report--differential-and-fibre.org][C1333 canonical lift]] in the period coordinate \(\tau\).
+In the flat elliptic frame \(a,b\), put \(e=a+\tau b\), \(f=b\),
+and \(E_i=e^{5-i}f^i\). For a horizontal local lift \(v\), write
+\(\nabla v=\sum_{i=0}^3h_i E_i\,d\tau\). The unique adjustment by
+\(F^0\) which leaves only the \(E_0\) component gives
+\[
+ \nabla v_{\rm can}=I E_0\,d\tau,qquad
+ I=h_0-\frac{h_1'}5+\frac{h_2''}{20}-\frac{h_3'''}{60}.
+\]
+In the standard period normalization \(e\) has the weight-one
+Hodge-line transition, while \(d(\gamma\tau)=(c_\gamma\tau+d_\gamma)^{-2}d\tau\). Invariance of the form \(I e^5 d\tau\), with the extra sign on
+the transported class, gives scalar weight \(5+2=7\) and the product
+of \(\chi_{-3}\) with the applicable square-root sign.
+The Tate twist is geometrically constant. The nonvanishing of both
+differentials follows from the independent Betti classes in C1333 and
+its criterion that \(I=0\) implies local flat lifts. Hence checking
+the sign gives an exact rejection of an ordinary level-three form for
+each cycle.
+
+Collino, Naranjo and Pirola §5.1 define their Griffiths invariant in
+the cokernel of the lowest graded Higgs map. On the varying pencil
+after projecting to the symmetric fifth power this map is
+\(E_2\mapsto 3 E_3\,d\tau\), an isomorphism. Thus the restricted lowest
+graded invariant is zero there. Their full-moduli formula supplies no
+value of the higher expression \(I\) by restriction of that cokernel.
+The distinction holds regardless of whether one evaluates the full
+moduli formula by hand or with a Jacobian-ring computation.
+
+An equivalent scalar equation makes the input for a full calculation
+explicit. Fix the alternating flat polarization \(Q\) and let
+\(G=Q(v,E_0)\). The pairing with \(E_0\) kills \(F^0\), so different
+lattice lifts change \(G\) by a polynomial of degree at most five.
+The identities \(Q(E_i,E_j)=0\) for \(i+j<5\) and horizontality give
+\(G'=Q(v,E_0')\) and \(G''=Q(v,E_0'')\). For the canonical lift the same
+argument extends through derivative five, and derivative six gives
+\[
+ G^{(6)}=5!\,Q(E_0,f^5)\,I.
+\]
+All derivative identities use the period coordinate and a fixed Tate
+normalization. The elliptic periods alone give the homogeneous
+equation. The Fano lift is needed to obtain its inhomogeneous term.
+
+* Boundary conditions and a finite coefficient problem
+:PROPERTIES:
+:ID: org:01a24305-107a-7644-a87e-a99ca920c05f
+:ADDED: [2026-12-04 Fri 14:45]
+:END:
+
+At a cusp the marking trace and reciprocal transport give admissible
+normal functions. The two geometric twist signs are unramified and
+the standard elliptic monodromy is unipotent. Admissibility gives a
+relative monodromy filtration of the extension. For a lift of the
+constant quotient in relative filtration degree zero, its monodromy
+logarithm lies in degree \(-2\) of the weight-minus-one variation.
+This is contained in the image of the logarithm on the variation, as
+is seen on each Jordan block with filtration centered at \(-1\).
+The rational extension thus splits topologically on the punctured
+disk. In the resulting Deligne frame \(E_i\), an admissible
+holomorphic lift has coefficients holomorphic in the local cusp
+parameter \(q_c\). Its derivative coefficient \(h_0\) has zero
+constant term because the connection lowers the Hodge monomial index
+toward \(E_5\), and all positive \(\tau\)-derivatives of holomorphic
+coefficients also have zero constant term since
+\(d/d\tau=(2\pi i/\mathrm{width})q_c\,d/dq_c\).
+Thus \(I=O(q_c)\) at each cusp in the corresponding cusp frame.
+
+At an ordinary branch point, take a double cover with parameter \(r\)
+such that \(\tau-\tau_0=r^2\). After this cover the elliptic variation
+is smooth. Admissibility gives a holomorphic lift after a rational
+topological splitting, by the monodromy argument above with zero
+logarithm on the variation. Average over \(r\mapsto-r\) to take
+the sign component, so \(G\) is odd in \(r\). This choice may change
+the polynomial from the flat lift and does not change \(I\).
+The formulas for \(G'\) and \(G''\) show that both are holomorphic in
+\(r\). They rule out the \(r\) and \(r^3\) terms of \(G\), so
+\(G=O(r^5)\) and \(I=O(r^{-7})\). At \(z=-27\) the untwisted
+elliptic point has order three. Using the sixfold cover of the
+coarse disk gives \(z+27\asymp r^6\) and \(\tau-\tau_0=r^2\).
+The involution \(r\mapsto-r\) is the residual quadratic sign and
+the same bound holds. At other ordinary interior points the elliptic
+variation is locally smooth and the holomorphic lift argument
+applies even if the pencil presentation omits that point.
+
+Let \(\Theta(\tau)=\sum_{m,n\in\mathbf Z}q^{m^2+mn+n^2}\), the weight-one
+theta series of character \(\chi_{-3}\). Then
+\(\mathcal F=\Theta(\tau)\eta(\tau)^6\eta(3\tau)^6\) has weight seven
+and that character. The weight-six eta product has order one at
+each cusp and is nonzero in the upper half-plane. The weight-one
+valence formula on the index-four group forces the theta series
+to have one simple zero in the upper-half-plane parameter at the
+order-three point, accounting for all \(1/3\) of its degree.
+Thus \(\mathcal F\) has only the two cusp zeros and that elliptic
+zero. The quotient \(I_A/(\mathcal F\sqrt{D_A})\) is a single-valued
+meromorphic function of \(z\). At \(5\) its pullback is \(O(r^{-8})\),
+so it has pole order at most four in \(z\). At \(-27\) the denominator
+has order five in \(r\), giving quotient order at least \(-12\) in
+\(r\) and pole order at most two in \(z\). The quotient is regular
+at zero and vanishes at infinity because \(\sqrt{D_A}\) has a simple
+pole there. Consequently
+\[
+ I_A(\tau)=\mathcal F(\tau)\sqrt{(z-5)(z+27)}
+     \frac{P(z)}{(z-5)^4(z+27)^2},qquad \deg P\le5.
+\]
+The \(B\) expression has the same bound with \(5\) replaced by
+\(729/5\), absorbing the constant square root into its numerator.
+These are upper bounds on poles. No nonzero leading coefficient at
+a branch point is inferred.
+
+* Reciprocal transport and the remaining computation
+:PROPERTIES:
+:ID: org:01a24305-1079-76c3-8fed-08bd64affc78
+:ADDED: [2026-12-04 Fri 14:45]
+:END:
+
+Let \(\phi_w:R_w\to C_w\) be the degree-three isogeny and
+\(\iota_{w\to z}:R_w\to C_z\) the chosen reciprocal twist
+isomorphism. Set \(\Psi_z=\iota_{w\to z}\circ\phi_w^\vee\).
+Then \(\Psi_{z,*}^{\times5}A(w)=3^5B(z)\) after projection, since
+\(\phi_w^\vee\phi_w=[3]\) and \([3]_*\) on \(H^1\) is multiplication
+by three. This identity applies to the projected normal functions.
+The functoriality of the canonical lift gives the same identity on
+their line-valued differentials. Locally match the reciprocal
+periods \(\tau'=-1/(3\tau)\) and the isogeny to
+\(x\mapsto3\tau x\) between the uniformizing tori. On \(H^1\)
+the pushforward of the holomorphic differential is \(1/\tau\)
+times the target differential. Including \(d\tau'/d\tau\) gives
+\[
+ I_B(\tau)=3^{-6}\tau^{-7}I_A(-1/(3\tau)).
+\]
+Changing the local identification of the reciprocal twist introduces
+its prescribed sign. In particular a mixed bilinear pairing is odd
+under the reciprocal deck transformation, while each diagonal
+pairing is invariant.
+
+A full calculation must determine the coefficients of \(P\) from
+the Fano extension, for example by giving enough coefficients of
+\(G^{(6)}\) in one normalized frame. No arithmetic engine or symbolic
+computer algebra is required for the identities and bounds here.
+The finite coefficient problem does not identify the weight-seven
+differential with the pointwise derivative entering the biextension
+metric. Even a solution for \(P\) would require that separate
+identification or the appropriate real splitting, together with the
+height normalization and boundary data.
+
+* Sources checked
+:PROPERTIES:
+:ID: org:01a24305-1079-76c3-8fed-08bc8ef5d5b8
+:ADDED: [2026-12-04 Fri 14:45]
+:END:
+
+- Robert S. Maier, [[https://arxiv.org/abs/math/0611041][On Rationally Parametrized Modular Equations]],
+  Fricke action and Table 7, cached PDF SHA-256
+  =ca51653bb995355b0191fb0acc04a72f742e08ca67873f7e84a036bacf81ead5=.
+- Alberto Collino, Juan Carlos Naranjo and Gian Pietro Pirola,
+  [[https://doi.org/10.1016/j.matpur.2012.01.006][The Fano normal function]],
+  abstract, introductory statements and §5.1–5.2, cached PDF SHA-256
+  =f54c8aa55ee4ef83200b05333295fd1692465cf672755278c82922aa57698452=.
+- [[https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6F85FF8E6AD9EAB4DDD4B55D93A2657B/S2050508621000032a.pdf#page=35][Holomorphic anomaly equation for `local P²`]],
+  weight-one theta series and its level-three character.
+- [[file:../C1333/report--family-scope.org][The family comparison]],
+  [[file:../C1333/report--differential-and-fibre.org][canonical differential]],
+  and the root and reciprocal model reports linked above.
