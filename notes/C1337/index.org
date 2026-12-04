@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1337
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author selected the common-Frobenius successor to C1336.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 20:21]
   Note: Transport the row code and every signed tensor coordinate by the same automorphism; derive the prime-field Galois and bounded Frobenius criteria.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 20:39]
+  Note: Cold referee accepted. Local finitegeom 1e74fc4 verified all 155 terminal axiom sets. Standalone paper fd04c8b replayed all nine bundles and matched the source PDF.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -37,10 +41,16 @@ Classify common Frobenius orbits of marked association tensors and systematic co
 Own the field-twist, signed-coordinate and Frobenius-orbit leaves under AMELU,
 the MDS gate and trust records, manuscript evidence and both local exports.
 
-* TODO Classify common Frobenius orbits of marked association tensors and systematic codes in Lean
+* DONE Classify common Frobenius orbits of marked association tensors and systematic codes in Lean
 :PROPERTIES:
 :ID: org:01a23f11-3775-75f4-9e65-76afcceb9525
 :ADDED: [2026-12-03 Thu 20:20]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 20:39] \\
+  Classical orbit equivalence checked with one fixed Frobenius witness, bounded normalized test, and prime-field reduction.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Prove covariance of the signed determinant vector, coordinatewise transport

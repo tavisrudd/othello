@@ -82,3 +82,27 @@ equivalence of the equal-phase states: local basis permutations realize
 the field action and scalings, and the local additive Fourier transforms
 realize the Euclidean dual. The LU-to-code direction uses the conductor
 and imported rigidity.
+
+* Validation and release
+Signed-coordinate covariance is in 6c8863a33; the field-twist code in
+7a263a53f and 8323e4eab; MDS preservation in 4b3377e5f; dual transport
+in d80949dde; bounded Frobenius powers in a80f301ea; and the assembled
+orbit and normalization theorems in 68e33462d. The source gate and
+axiom audit at a2632dfd2 passed. Both facts at 26cd88231 match all
+155 registered declaration axiom sets. The sixteen added declarations
+use only the standard Lean axioms.
+
+The manuscript is at f4bae055c, its evidence and formal release manifest
+at 14b8799c3. The paper-facts checker returned zero errors and the
+existing untracked generated-BibTeX warning. The source release check
+verified 24 public artifacts and 98 formal artifacts. All nine evidence
+bundles replayed. The 40-page PDF has SHA-256
+50326f84308076254afebc11eb2fb93eeeb543d3b7371779c8a71f01541f9761.
+
+Two strict finitegeom materializations agreed byte-for-byte. Local commit
+1e74fc4 rebuilt all six new modules, passed both MDS and AME exact trace
+checks, and reproduced all 155 source axiom sets. The broader area audit
+found zero issues in the affected modules and 81 pre-existing findings
+elsewhere. The standalone paper at local commit fd04c8b rebuilt the
+source PDF byte-for-byte and replayed all nine evidence bundles. All
+verification and release actions for this change were local.
