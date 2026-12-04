@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1332
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Author research brief 2026-12-03 extending Paper B (papers/sym5-fano-selmer, v0.1.0, DOI 10.5281/zenodo.24802771); brief text recorded in the card.
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :ID: org:01a23e7c-30ea-742e-8ffa-d1a55ec91a73
 :ADDED: [2026-12-03 Thu 17:37]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-03 Thu 17:54]
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 #+title: C1332 — General descent theorem for Sym^(l-2) T_l(E)(-(l-3)/2)
 #+date: 2026-12-03
@@ -43,15 +48,10 @@ First deliverable: a precise statement with hypotheses, a proof outline
 marking each step as reused from Paper B or new, and a test on one more case
 (another curve at l = 7, or l = 5 or 11) chosen as the smallest decisive check.
 
-* TODO General descent theorem for Sym^(l-2) T_l(E)(-(l-3)/2)
+* TODO Identify the local hypotheses for line-field descent
 :PROPERTIES:
 :ID: org:01a23e7c-30ea-742e-8ffa-d1a232ef7d70
 :ADDED: [2026-12-03 Thu 17:37]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Derive the uniform residual sequence and test the local descent on an additional curve or coefficient prime.
