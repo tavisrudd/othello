@@ -1,0 +1,8 @@
+{
+  "prime": 23,
+  "coordinate_labels": ["infinity", "0", "1", "4", "2", "3"],
+  "base_edges": [[2, 3], [4, 5]],
+  "star_center": 5,
+  "projection_labels": [0, 1, 2, 3],
+  "projection_scales": {"z": 6, "w": 2}
+}

@@ -1,0 +1,117 @@
+{
+  "mixed": {
+    "input": "chart-circuit.json",
+    "sha256": "daae53d76c4e3acdf826fd89acd656e6d5df8f72b3342bf99d972f29eed1e59a",
+    "pure_powers": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6725,
+      6725,
+      6725,
+      6725,
+      135180
+    ],
+    "standard_monomials": 18120139108167168000000000,
+    "max_degree_in_inverse_deformation": 5386718713797719368704000000000,
+    "finite_characteristic_degree": 4320,
+    "geometric_map_degree": 1,
+    "reduced_weierstrass_x_degree": 4320,
+    "source_variables_in_separator": [
+      "z_A",
+      "z_B",
+      "z_C",
+      "z_D",
+      "z_E",
+      "z_F",
+      "w_A",
+      "w_B",
+      "w_C",
+      "w_D",
+      "w_E",
+      "w_F",
+      "U"
+    ],
+    "output_gates_in_separator": [
+      2306,
+      2308
+    ],
+    "recipe": [
+      "In graded order reduce u_i^d_i to -w F_i; choose first eligible i.",
+      "Take det(T I - mult(sum b_i u_i + c x_lift + d y_lift)).",
+      "Take the highest nonzero coefficient in w; divide by its leading coefficient in T.",
+      "Only now set all b_i=0, c=1, d=lambda.",
+      "Take the unique monic geometric_map_degree-th root in T.",
+      "Over the affine base invert coefficient denominators and the x-discriminant.",
+      "At lambda=0 set P=P(T,0), Z=-partial_lambda P(T,lambda)|0.",
+      "On P'(x5)*(y5*P'(x5)+Z(x5)) != 0 the reduced equation is P(x5)=0."
+    ]
+  },
+  "control": {
+    "input": "chart-control.json",
+    "sha256": "97c04be65ae31738cd3ea41e441fdb0cbd44ac4dfef8c0fea909ebf2a9b2a615",
+    "pure_powers": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1641,
+      1641,
+      1641,
+      1641,
+      34924
+    ],
+    "standard_monomials": 16597330204527346581504,
+    "max_degree_in_inverse_deformation": 1268533947532025099224350720,
+    "finite_characteristic_degree": 38880,
+    "geometric_map_degree": 6,
+    "reduced_weierstrass_x_degree": 6480,
+    "source_variables_in_separator": [
+      "z_A",
+      "z_B",
+      "z_C",
+      "z_D",
+      "z_E",
+      "z_F",
+      "z2_A",
+      "z2_B",
+      "z2_C",
+      "z2_D",
+      "z2_E",
+      "z2_F",
+      "U"
+    ],
+    "output_gates_in_separator": [
+      2300,
+      2302
+    ],
+    "recipe": [
+      "In graded order reduce u_i^d_i to -w F_i; choose first eligible i.",
+      "Take det(T I - mult(sum b_i u_i + c x_lift + d y_lift)).",
+      "Take the highest nonzero coefficient in w; divide by its leading coefficient in T.",
+      "Only now set all b_i=0, c=1, d=lambda.",
+      "Take the unique monic geometric_map_degree-th root in T.",
+      "Over the affine base invert coefficient denominators and the x-discriminant.",
+      "At lambda=0 set P=P(T,0), Z=-partial_lambda P(T,lambda)|0.",
+      "On P'(x5)*(y5*P'(x5)+Z(x5)) != 0 the reduced equation is P(x5)=0."
+    ]
+  },
+  "boundary": {
+    "shear": 19200,
+    "singular_degree_bound": 2149908480,
+    "boundary_degree_lower_bound": 11058969720
+  },
+  "two_point_check": {
+    "highest_inverse_deformation_power": 4,
+    "finite_polynomial": "(T - 3*lambda - 1)*(T - 2*lambda - 2)"
+  }
+}

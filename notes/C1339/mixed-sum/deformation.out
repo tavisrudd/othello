@@ -1,0 +1,5 @@
+mod23_ranks=[5, 6, 3]
+deformed_length=6 t_valuation=-4 escaping_length=4
+leading_coefficient=alpha*beta^2*(alpha+beta)*T*(T-alpha)
+monic_finite=T*(T-alpha) late_projected=T^2
+early_t_valuation=-3 early_monic_projected=T^3

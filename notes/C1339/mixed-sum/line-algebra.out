@@ -1,0 +1,3 @@
+prime=23 hyperplane=x=0
+s=9 t=18 dimensions=[10, 20, 35, 56] ranks=[4, 16, 34, 56] hilbert=[1, 4, 6, 4, 1] length=16 det_ly_lw=19 discriminant_p=18 p_at_ly_zero=6 p_at_lw_zero=17
+s=3 t=3 dimensions=[10, 20, 35, 56] ranks=[4, 16, 34, 56] hilbert=[1, 4, 6, 4, 1] length=16 det_ly_lw=4 discriminant_p=6 p_at_ly_zero=10 p_at_lw_zero=13

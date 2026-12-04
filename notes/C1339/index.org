@@ -238,10 +238,15 @@ The first test is one mixed sum image with its generic degree, calibrated
 against the degree-six Fano difference map.
 [[file:report--ceresa-height-route.org][Height formula, local evaluations and feasibility verdict]]
 
-* TODO Stage 3b: mixed Fano sum divisor and its function (first gate)
+* DONE Stage 3b: mixed Fano sum divisor and its function (first gate)
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 08:50]
 :ID: org:01a241b7-fa9f-73ce-9afe-40aa8aa335ea
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 09:14] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Supervisor accepted the Stage 3a go verdict (50a3667c9) for planning; its
@@ -258,3 +263,15 @@ replay bundle. Stop there; do not assemble the signed ratio or start the
 global integrals. Ergodis first for exact finite-field rank and
 elimination checks; report heavy before any elimination over about 15
 minutes or 4 GiB. Budget about three hours or two failed approaches.
+
+[Proved from the cited inputs, 2026-12-04] The mixed sum has generic
+degree one and Gauss degree 729. The same-surface difference has degree
+six after transport. A determinant-one tangent minor and the common
+monodromy calculation distinguish these from the first-four projection
+degrees, 4,320 and 38,880. The [[file:report--mixed-fano-sum-divisor.org][Stage 3b report]]
+specifies an affine equation in determinant form and a sheared chart
+with four prime zero or pole components of multiplicities 1, 1, 8,640
+and 2. The [[file:mixed-sum/README.md][replay bundle]] checks the actual
+chart inputs, a marked pair at 23 and the extraction controls. The
+direct determinant has more than 10^25 rows. Its full-size expansion
+and a practical coefficient evaluator remain unavailable.

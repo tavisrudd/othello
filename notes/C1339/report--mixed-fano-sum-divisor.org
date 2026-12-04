@@ -1,0 +1,381 @@
+#+title: Stage 3b. The mixed Fano sum divisor and its degree-six control
+#+date: 2026-12-04
+
+* Result and computational scope
+:PROPERTIES:
+:ID: org:01a241d4-fbba-7367-ab41-2b25e8d754de
+:ADDED: [2026-12-04 Fri 09:13]
+:END:
+
+[Proved] Over \(k=\mathbf Q(\sqrt{-11})\) the unsigned, based sum of the
+two positively marked Fano surfaces is birational onto a divisor \(D\)
+of \(E^5\). Its Gauss map has degree 729. On the same marked surface,
+subtraction has generic degree six after transport to \(E^5\).
+The first four elliptic coordinates have generic fibre lengths 4,320
+for the mixed sum and 38,880 for the difference. The reduced difference
+divisor has 6,480 points over the same generic base.
+
+[Proved, equation in determinant form] Formula (3) below is an affine
+equation for \(D\) over \(k\). Its coefficients are specified by a
+finite determinant and coefficient extractions in named input polynomials.
+Formula (4) lists the two horizontal zero components and the poles on
+a second chart for which the vertical pole has geometrically irreducible
+support and known multiplicity. The same determinant prescription on the
+control produces the sixth power of its reduced equation before branch
+selection.
+
+[Checked exactly / computational limit] The bundle reconstructs both
+input circuits, checks the mixed circuit on actual lines at 23, and replays
+the rank, Weyl-group and degree certificates. The determinant defining the
+mixed equation has a direct monomial basis of more than \(10^{25}\)
+elements. We have specified its entries and proved the extraction, but
+have not expanded its 4,321 output coefficients or run that elimination.
+It is an exact representation and a reference for smaller eliminations.
+It is impractical for evaluating a height. [[file:mixed-sum/README.md][Replay and trusted inputs]]
+
+* Rank four at an explicit smooth pair
+:PROPERTIES:
+:ID: org:01a241d4-fbba-7367-ab41-2b240fb50795
+:ADDED: [2026-12-04 Fri 09:13]
+:END:
+
+[Imported] Use Paper B §2 with labels \((\infty,0,1,4,2,3)\) numbered
+0 through 5. Write \(s^2=-11\), positive markings \(s,27/s\), and use the
+five based stars followed respectively by the degree-three elliptic
+isogeny and the elliptic isomorphism to 176c2. Both cubics and their Fano
+surfaces are smooth. Clemens–Griffiths' tangent bundle theorem identifies
+the projective Albanese tangent at a line with that line in the cubic.
+In the common elliptic tangent coordinates the linear marking is
+\(v\mapsto(v_i-v_5)_{0\leq i<5}\) up to one nonzero scalar on each
+source. This uses the edge equivariance and absolute irreducibility of the
+five-dimensional representation. Translations do not affect the derivative.
+[[file:mixed-sum/tangent.md][Marking, tangent theorem and source links]]
+
+[Proved] Take the base line on the first cubic and its translate under
+\(q\mapsto q+1\) on the second. Their bases are
+\((e_2-e_3,e_4-e_5)\) and \((e_4-e_1,e_5-e_3)\). The top four rows of
+the normalized differential of addition have determinant one. Thus even
+the first four coordinate functions give a dominant, generically étale
+map to \(E^4\). The full image is a closed geometrically irreducible
+divisor by properness. The same witness works for the difference, with
+the last two tangent columns negated. [[file:mixed-sum/tangent-output.json][Exact matrices and exterior products]]
+
+* Why the mixed and repeated fibres have different degrees
+:PROPERTIES:
+:ID: org:01a241d4-fbba-7367-ab41-2b23d7b018cc
+:ADDED: [2026-12-04 Fri 09:13]
+:END:
+
+[Imported] On the open of smooth hyperplane sections of a fixed smooth
+cubic threefold, the cover of 27 lines has geometric monodromy \(W(E_6)\).
+The projective conormal space of its Fano surface consists of pairs
+\((\ell,H)\) with \(\ell\subset H\). These statements hold for the
+individual cubics in question. [[https://arxiv.org/pdf/1501.00226v2#page=7][Krämer, Theorem 9(2) and proof]]
+
+[Proved] In the common tangent space the two cubic equations are
+\(p_3+t_i g_3\) under the same projective identification. Their parameters
+differ since \(s\ne27/s\), and Paper B checks independence of the two
+forms. Biduality therefore distinguishes their irreducible discriminant
+hypersurfaces in the dual projective space. Off their union, the joint
+line monodromy is \(W(E_6)\times W(E_6)\). Indeed shrinking the open
+preserves surjectivity to either factor. A meridian at a general smooth
+point of either discriminant acts trivially on the other cover, which
+extends étale there. The conjugates of these meridians generate each
+individual monodromy, because projective four-space is simply connected
+and a null-homotopy of a loop can be chosen transverse to the smooth
+discriminant locus and disjoint from its singular locus. The joint group
+therefore contains each full factor separately.
+
+[Proved] Over a general common hyperplane the product cover is transitive
+on the 729 ordered pairs. Its generic pairs are skew. For example, take six
+mutually skew lines of the first smooth cubic surface. A line on the second
+surface outside the first cubic meets at most three of those six, and a
+line lying on the first surface has sixteen skew neighbours. Skewness is
+open on the irreducible product cover. At a skew pair the span is the unique
+tangent hyperplane of the sum when the image point is smooth. Conversely
+a general source pair is skew and its span is this hyperplane. Thus the
+generic source pairs above a general smooth image point are among the
+lifts of its one Gauss hyperplane.
+
+Equality of two sums on the geometric generic line fibre is a joint
+monodromy-invariant relation. If a collision changes just one line,
+the 27-line action in that factor is primitive, so all lines on the
+generic section have the same image under that star. Two general skew
+lines of that cubic span a general hyperplane; this would force the star
+to be constant. If both lines change, fix the first line of the first
+pair and move the first line of the second pair while fixing the entire
+second factor. This is possible because a line stabilizer has remaining
+orbits of sizes ten and sixteen. Comparing the two resulting equalities
+gives the already excluded collision in a single factor. Hence all
+729 generic sums are distinct. This proves both the birational degree and
+the Gauss degree.
+
+[Proved, same procedure] For the difference of one surface with itself the
+monodromy is diagonal. There are 432 ordered skew pairs in the generic
+hyperplane. In the cubic surface Picard lattice their differences run
+through 72 roots, each six times. Equal roots have equal Abel–Jacobi image
+by rational equivalence on the section. The replay computes the invariant
+equivalence relation generated by identifying a fixed root with each other
+root. Its only possible nontrivial blocks are opposite pairs or the whole
+set. Either would identify every root with its negative. The generic
+difference would then take values in finite two-torsion, contrary to the
+rank-four differential. This argument survives the isogeny to \(E^5\).
+As an independent geometric check, the original difference divisor is
+the principal theta divisor. Its translation stabilizer is trivial, so
+the isogeny has generic degree one on theta. [[file:mixed-sum/control.md][Root calculation, stabilizer proof and replay]]
+
+* Degree of the implicit equation
+:PROPERTIES:
+:ID: org:01a241d4-fbba-7367-ab41-2b22d58e8914
+:ADDED: [2026-12-04 Fri 09:13]
+:END:
+
+[Proved from Paper B's calibration] Let \(H\) denote the product principal
+polarization and \(G=I_5+\mathbf1\mathbf1^t\). The pairing of the five
+pullbacks of a symplectic elliptic basis is given by \(2G\) on a root
+curve star. This follows from the degree-sixteen disjoint-edge intersection,
+the minimal class \([S]=\theta^3/3!\) on the intermediate Jacobian and the
+positive Rosati form. The elliptic transports give respectively \(c_zG\)
+and \(c_wG\), where \(c_z=6,c_w=2\).
+[[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][Paper B, calibration and cup product]]
+
+For an integral four-row projection \(L:E^5\to E^4\), the degree of
+the map from the two surfaces to \(E^4\) is
+\[
+ [u^2v^2]\det\big((u c_z+v c_w)LGL^t\big).
+\]
+Indeed the point class on \(E^4\) is the product of four symplectic
+pairs. Expanding after addition, the integral on either surface pairs
+four one-forms by the two-by-two determinants of their pairings
+(the minimal-class formula). The double Laplace expansion gives exactly
+the displayed bidegree. A difference has the same coefficient.
+For the first four rows of the identity \(\det(LGL^t)=5\).
+This gives 4,320 in the mixed case and 38,880 for the transported
+first-surface difference. The exact replay also expands the exterior products.
+[[file:mixed-sum/tangent.md][Independent degree checks]]
+
+For a primitive direction \(v\in\mathbf Z^5\), take \(L\) as the first
+four rows of a unimodular projection with kernel \(v\). Cauchy–Binet gives
+\(\det(LGL^t)=v^t\operatorname{adj}(G)v\). In the product principal
+polarization write divisor classes on \(E^5\) as symmetric integral
+matrices (the elliptic curve is non-CM since its rational \(j\)-invariant
+is nonintegral). The degree on the elliptic subgroup of direction \(v\)
+recovers this quadratic form. Dividing by the geometric map degree yields
+\[
+ B_D=864(6I_5-\mathbf1\mathbf1^t),\qquad
+ B_{D_{\rm diff}}=1296(6I_5-\mathbf1\mathbf1^t).                   \tag{1}
+\]
+In particular reflection in the fifth coordinate changes both divisor
+classes. Over the generic first four coordinates, the fifth-coordinate
+\(x\)-values of the *reduced* image points are distinct: a generic
+collision between opposite points would make the two reflected divisors
+identical. The fifth coordinate is dominant, excluding generic two-torsion.
+
+* The affine equation over the marking field
+:PROPERTIES:
+:ID: org:01a241d4-fbba-7367-ab41-2b21da785f3d
+:ADDED: [2026-12-04 Fri 09:13]
+:END:
+
+[Proved] Put \(F=k(E^4)\), with generic points \((X_i,Y_i)\) for
+\(0\le i<4\) on \(y^2=x^3-x^2-77x+289\). The finite arithmetic
+circuits [[file:mixed-sum/chart-circuit.json][mixed sum]] and
+[[file:mixed-sum/chart-control.json][difference]] specify thirteen
+polynomials \(F_i(U)\) in thirteen source coordinates over \(F\), and
+two polynomials \(a(U),b(U)\) giving the fifth point on their zero set.
+The eight source equations set the four coefficients of each cubic restricted
+to its graph line to zero. Four equations fix the elliptic abscissas. The
+last equation inverts the common open-chart factors, including the numerators
+of \(y_i+Y_i\), which select the prescribed ordinates.
+The mixed raw sum must be translated by subtracting
+\(((8,11),(8,11),(21/4,11/8),(21/4,11/8),O)\). The control base
+translations cancel. [[file:mixed-sum/base.md][Exact based-star computation]]
+[[file:mixed-sum/chart.md][Gates, denominators and dense-open proof]]
+
+The chart is dense on each pair space, and the complement has dimension
+at most three, so its image misses the generic point of \(E^4\). The
+thirteen equations give the entire generic source fibre, with no discarded
+points at poles and no wrong elliptic signs. It is finite étale in
+characteristic zero by generic smoothness. Write \(n=4320\) and
+\(e=1\) for the mixed case, \(n=6480\) and \(e=6\) for the control:
+there are \(en\) source solutions.
+
+Here is an equation whose entries require no unknown multiplication
+matrices for this fibre. The construction is given explicitly to distinguish
+an implicit polynomial in determinant form from an instruction to eliminate
+the input ideal. The data, exponent box and extraction bounds are in
+[[file:mixed-sum/equation.json][the equation specification]].
+
+1. Set \(d_i=1+\) the recorded total degree upper bound of \(F_i\);
+   introduce an indeterminate \(w\). Use the basis of all \(U^\alpha\)
+   with \(0\le\alpha_i<d_i\). In every multiplication column replace
+   \(U_i^{d_i}\) by \(-w F_i\), taking the first eligible index.
+   The substitutions strictly decrease total degree. Over \(F(w)\) the
+   leading monomials are relatively prime, hence the rules are a Gröbner
+   basis. They specify every matrix entry by finite arithmetic.
+2. Take \(J(T)=\det(TI-M_S)\), where \(M_S\) multiplies by
+   \(S=\sum b_i U_i+c\,a(U)+d\,b(U)\). Here the thirteen \(b_i\) and
+   the two output weights \(c,d\) are independent indeterminates.
+   Take the *highest nonzero coefficient in* \(w\), then divide by
+   its leading coefficient in \(T\). If \(N=\prod d_i\) and
+   \(q=\sum(d_i-1)+\max(1,\deg a,\deg b)\) using recorded bounds,
+   it suffices to consider powers up to \(Nq\): each matrix column
+   starts in degree at most \(q\) and each reduction adds only one
+   power of \(w\).
+3. Only after this monic normalization set the source weights to zero and
+   \((c,d)=(1,\lambda)\). Take the unique monic \(e\)-th root in \(T\).
+   Equivalently extract it recursively from the leading coefficients in
+   characteristic zero. Call the result \(P(T,\lambda)\). In particular
+   the equation for the control uses the same operations on its own circuit.
+
+To prove the prescription, set \(t=1/w\). The deformed equations are
+\(F_i+tU_i^{d_i}=0\). Every finite special point has exactly one bounded
+lift because its Jacobian is invertible. Conversely every bounded solution
+specializes to one of these points. Work in an algebraic closure of the
+Laurent field, first extending constants algebraically. On every escaping
+branch at least one source coordinate has a pole. The independent weights
+prevent cancellation of its maximal pole in \(S\), even if an output
+shares that pole. Its factor \(T-S\) contributes a scalar independent of
+\(T\) to the leading coefficient. Bounded branches contribute their
+ordinary finite factors. Multiplicities are counted by the determinant
+of multiplication. Monic normalization removes precisely the escaping
+scalars. Thus, for the reduced image fibre,
+\[
+ P(T,\lambda)=\prod_Q(T-x(Q)-\lambda y(Q)).                           \tag{2}
+\]
+The exponent before taking the root is the generic map degree proved
+above. Early projection of the separator can retain escaping branches;
+the independent exact replay exhibits this failure.
+[[file:mixed-sum/deformation.md][Normal-form and specialization control]]
+
+Put \(p(T)=P(T,0)\), \(z(T)=-\partial_\lambda P(T,0)\). On the base
+open where the coefficients are regular, \(p\) is separable and its
+roots avoid elliptic two-torsion, take finite fifth coordinates \((x,y)\)
+and invert \(p'(x)(yp'(x)+z(x))\). An affine equation there is
+\[
+                         \boxed{p(x)=0.}                               \tag{3}
+\]
+Indeed (2) gives \(z(x_Q)=y_Q p'(x_Q)\). At a root the inverted
+factor removes the reflected point and retains the desired one simply.
+The base open can be chosen principal by clearing the finitely many
+coefficient denominators and inverting the discriminant of \(p\) and
+its resultant with \(T^3-T^2-77T+289\). All these operations use the
+polynomial specified in steps 1–3. Monicity and the two branch
+identities extend the generic reduced divisor over this open: before
+the final localization its two finite étale graphs are given by
+\(y=\pm z(x)/p'(x)\). Their closures have no vertical zero components.
+
+* Boundary and multiplicities
+:PROPERTIES:
+:ID: org:01a241d4-fbb9-7349-8a40-8e12abbbe0e8
+:ADDED: [2026-12-04 Fri 09:13]
+:END:
+
+[Proved] On the original chart, if \(\pi:X=E^5\to E^4\) is projection,
+\(j\) inserts the elliptic origin in the fifth coordinate, and
+\(\epsilon\) negates that coordinate, the divisor of (3) as a rational
+function on \(X\) is
+\[
+ D+\epsilon D-2n\,j(E^4)-2\pi^*(j^*D).
+\]
+The horizontal part follows from (2) and the double pole of the
+Weierstrass abscissa. All other possible components are vertical over
+base divisors. To determine their coefficients, restrict to the origin
+section after canceling the order \(2n\) with an elliptic parameter at
+zero. The leading coefficient is one by monicity and
+\(x=t_E^{-2}+O(1)\). Both horizontal zero divisors restrict to \(j^*D\);
+the normal bundle of the origin section is trivial. Equivalently apply
+\(\operatorname{div}(x(P)-x(Q))=\Delta+\Gamma_{[-1]}-2(O\times E)-2(E\times O)\)
+and take the norm. On the original section the formula specifies the
+boundary cycle with its intersection multiplicities.
+
+One can choose a chart on the *same variety over the same field* on
+which the vertical pole has a single prime component of known multiplicity.
+Number the points here as \((Q_1,Q_2,Q_3,Q_4,R)\) and shear the fifth
+coordinate to \(R'=R-[m]Q_1\), \(m=19200\). Let \(j_m\) insert
+\([m]Q_1\) and \(\epsilon_m\) reflect \(R'\). To obtain the sheared
+polynomial from (2), work in \(F[T]/p\), put \(R=(T,z(T)/p'(T))\),
+perform the elliptic subtraction and take the characteristic polynomial
+of \(x(R')+\lambda y(R')\) there. This is a specified norm of size
+4,320; multiplication by \(T\) is the companion matrix of \(p\).
+Formula (3) applies with these coordinates and this polynomial \(p_m\).
+Reflection still changes (1), as seen on an untouched cross entry
+involving the fifth and second directions. With
+\(\Gamma_m=\{(Q_1,\ldots,Q_4):j_m(Q_1,\ldots,Q_4)\in D\}_{\rm red}\),
+the complete divisor is
+\[
+ \operatorname{div}\,p_m(x(R'))=
+ D+\epsilon_mD-8640\,j_m(E^4)-2\pi^*\Gamma_m .                       \tag{4}
+\]
+All four terms have geometrically irreducible support.
+
+Here are the two points needed to justify the last coefficient.
+
+- *Connected source boundary.* The last edge on the \(w\)-side has
+  connected Albanese kernel. Its Rosati norm is four. The final isogeny
+  of its optimal elliptic quotient is defined over \(k\) and its degree
+  divides four. Degree two would give a rational point of order two in
+  the kernel of its dual on \(E\); the two-division cubic is irreducible
+  over \(k\). Degree four would leave a quotient of Rosati norm one,
+  splitting the principally polarized intermediate Jacobian as a product,
+  impossible since its theta divisor is irreducible. The entire \(w\)
+  star has period image of index \(\det(2G)=192\), since the determinant
+  of its Rosati Gram is its isogeny degree. The tilted edge therefore
+  contains \(192H_1(E,\mathbf Z)\) in its period image and is surjective
+  modulo 192 by the optimal last edge and \(192\mid m\). It too has
+  connected Albanese kernel. The Stein base of the tilted surface map
+  has genus one. Indeed two independent holomorphic differentials from
+  a higher-genus curve would wedge to zero on the surface; the Albanese
+  minimal-class formula makes restriction injective on holomorphic
+  two-forms, by positivity of the integral of their norm against
+  \(\theta^3\). Thus the generic fibre of the \(w\) surface map is
+  geometrically integral. The other tilted map is nonconstant. Base change
+  of the \(w\) map by the negative of the \(z\) map gives the source
+  boundary. It has integral generic fibre over the first surface, and
+  flatness of a surface fibration over a smooth curve excludes vertical
+  components after base change. It is generically reduced. Properness
+  now gives a single reduced support \(\Gamma_m\) for the restriction
+  of \(D\). This is a divisor in \(E^4\) by (1).
+
+- *Multiplicity.* Write \(j_m^*D=b\Gamma_m\). An unchanged off-diagonal
+  entry of the pulled-back matrix (1) gives \(b\mid864\). Give \(X\)
+  the product polarization \(H\). Since \(j_m^*H\) differs from the
+  product polarization of \(E^4\) by a nef class, the \(H\)-degree
+  of \(j_m(\Gamma_m)\) is at least
+  \(6(5m^2-2m+20)=11{,}058{,}969{,}720\), by the trace of the
+  restricted matrix divided by \(b\). Any three-dimensional irreducible
+  component of the singular locus of \(D\) has degree at most
+  \(D^2H^3=12\cdot240\cdot864^2=2{,}149{,}908{,}480\). To see this,
+  differentiate the defining section along an invariant vector field
+  transverse at one smooth point. Restricted to \(D\) this defines a
+  nonzero section of \(\mathcal O(D)|_D\) vanishing on the singular
+  locus. Its zero divisor has the stated degree; the second elementary
+  symmetric function of the eigenvalues of \(6I-\mathbf1\mathbf1^t\)
+  is 240. The generic boundary point therefore lies in the smooth locus
+  of \(D\). Pull back its local divisor equation to the generic point
+  of the source boundary: the pulled-back fifth-coordinate parameter
+  has order one, whereas the order is a positive multiple of \(b\).
+  Hence \(b=1\). This excludes a possible residue-field or multiplicity
+  error from assuming a birational map is an isomorphism along a
+  nonnormal divisor. Formula (4) now follows from the monic calculation.
+  This shear and the irreducible-boundary assertion concern the mixed
+  divisor. The control degree-six calculation does not use them.
+
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a241d4-fbb9-7349-8a40-8e11e6476a1b
+:ADDED: [2026-12-04 Fri 09:13]
+:END:
+
+| Question | Status | Explanation or remaining input |
+|----------+--------+--------------------------------|
+| Why does degree six disappear for the mixed sum? | Proved | Independent line monodromies separate every mixed pair. Diagonal monodromy preserves six equal root differences on one section. |
+| Can an unbased or abscissa-only input give the wrong component? | Proved and checked | The bases give a nonzero rational translation. The branch selector removes the reflected divisor with multiplicity one. |
+| Is the vertical pole a single prime? | Proved on the specified sheared chart | A connected edge and the degree bound exclude splitting and multiplicity. The original unsheared formula retains the cycle \(j^*D\). |
+| Can the recovered equation be evaluated at useful precision today? | Open | The direct deformation matrix is too large. A sparse generic-fibre multiplication representation, or a separate way to evaluate its norm, is still needed. |
+
+[Proved, explanatory check] The tangent hyperplane is observable at a
+general sum. Independent monodromy then recovers the two summands before
+any elimination. This separates the small geometric degree from the cost
+of representing even one coordinate projection. The bundle contains no
+signed ratio and no global integral.

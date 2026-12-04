@@ -1,0 +1,105 @@
+{
+  "normalized_tangent": [
+    [
+      0,
+      1,
+      0,
+      -1
+    ],
+    [
+      0,
+      1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      0,
+      -1
+    ],
+    [
+      -1,
+      1,
+      0,
+      -2
+    ],
+    [
+      0,
+      2,
+      1,
+      -1
+    ]
+  ],
+  "normalized_tangent_rank_mod_23": 4,
+  "projected_tangent_rank_mod_23": 4,
+  "projected_tangent_determinant": 1,
+  "projection_gram": [
+    [
+      2,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      2
+    ]
+  ],
+  "projection_gram_rank_mod_23": 4,
+  "projection_gram_determinant": 5,
+  "projections": {
+    "mixed_z_w": {
+      "allocation_ranks_mod_23": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "exterior_contributions": [
+        720,
+        720,
+        720,
+        720,
+        720,
+        720
+      ],
+      "coefficient_u2_v2": 4320
+    },
+    "control_z_z": {
+      "allocation_ranks_mod_23": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "exterior_contributions": [
+        6480,
+        6480,
+        6480,
+        6480,
+        6480,
+        6480
+      ],
+      "coefficient_u2_v2": 38880
+    }
+  }
+}
