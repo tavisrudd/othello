@@ -1190,3 +1190,39 @@ survived hostile review.  Next effective upgrade: symbolic straight-line maps,
 uniform chart/degree/field bounds, exact composite checking, and specialization
 to both explicit cubic families.  Full `W(D5)` subgroup classification remains
 a successor project.
+
+## State at 2026-12-03 evening (Claude session restart)
+
+Released (all pushed; concept DOIs):
+- Paper A, `papers/elliptic-integral-hodge`, v0.4.0, 10.5281/zenodo.24770027:
+  integral Hodge in codimension and dimension at most four on every elliptic
+  product; every degree up to nine repetitions.
+- CM threshold paper, `papers/cm-divisor-threshold`, v0.3.0,
+  10.5281/zenodo.24785809: threshold in every degree; J^3 theorem.
+- Paper B, `papers/sym5-fano-selmer`, v0.2.0, 10.5281/zenodo.24802771.
+
+Open work (cards are the source of truth):
+- C1324 Paper A: general balancing lemma (agy report
+  `notes/C1324/report--balancing-general.org`, Astra review 947e5bc2b: major
+  revision, Cor D needs a Tate twist) is held back for a later version titled
+  "The Integral Hodge Conjecture for Completely Decomposable Abelian
+  Varieties", with the glued-fourfold results and any codimension-five
+  progress. Optional Kahn citation.
+- C1320 (Codex): ten-slot / codimension-five separation; unbounded ternary
+  families done; unrestricted case open.
+- C1331 (Codex): exact central vanishing for Paper B; the order-two chain
+  survives review conditionally; two weak links being checked independently.
+- C1332 (Codex): general Sym^(l-2) descent; l=5 test incomplete.
+- C1333 (Codex): parametric Fano families; Griffiths rank two infinitely
+  often already in C1308 notes; regulator at a named fibre open.
+- C1326: Hilbert-Siegel (Z/2)^d note gifted to Engel-de Gaay
+  Fortman-Schreieder; write-up in `notes/C1326/gift/`; draft email
+  `notes/C1318/draft--email-to-de-gaay-fortman.md` (unsent; links to fill).
+- C1327: arXiv gap of the codimension-four audit (API rate-limited); Kahn and
+  Engel-Schreieder read (no pre-emption).
+- C1323 pendant-arm law (general form false); C1321 integral Tate (not started).
+
+Conventions settled this session: release tags vX.Y.0 by Zenodo's GitHub
+integration; badges and citations always use the concept DOI (see
+`notes/export-and-mirror-conventions.md`). Codex runs in tmux `othello:1`;
+`agy` (Gemini 4 Neon) is available as a further agent (`othello:agy`).

@@ -16,6 +16,7 @@
 - [2026-12-02 Wed 23:05] [[file:../C1314/index.org][C1314]] — Scaffolded papers/elliptic-integral-hodge and papers/sym5-fano-selmer (builds, ledgers, verification READMEs); Paper A literature audit committed. Paper A continued in C1318 (done); Paper B continues in C1322.
 - [2026-12-03 Thu 00:14] [[file:../C1319/index.org][C1319]] — Exported and verified the standalone CM and RM paper and portfolio entries. The full computation reproduced all reference outputs.
 - [2026-12-03 Thu 16:11] [[file:../C1325/index.org][C1325]] — CM divisor threshold v0.3.0 and the computer-assisted Jacobian cube theorem verified. Local mirror f81177d.
+- [2026-12-03 Thu 19:44] [[file:../C1322/index.org][C1322]] — Paper B released as v0.1.0 and v0.2.0 (concept DOI 10.5281/zenodo.24802771); controls K1-K4, three cold reads answered, internal computational audit final; successors C1331-C1333.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
