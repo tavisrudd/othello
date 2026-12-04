@@ -68,12 +68,27 @@ path names. A second run matched the portable archive byte for byte.
 
 The ordinary single-output checks, octic Hecke integral, two local-factor
 checks, K1 rows at 23 and 97, K1 independence row and all of K2 reproduced.
-The fresh pass stopped at the K4 preflight with 3969924 KiB of host
-memory available. The preflight required 5656576 KiB for the documented
-combined Python and msolve estimate of 4500 MiB and a 1024 MiB reserve.
-Neither K4 program, K3, nor any of the four complete K1 markings at 653
-launched in this pass. Earlier runs are listed in the supplement README
-under “Replays on record.”
+The resumed serial pass reproduced both K4 certificates, the independent
+octic K3 control and all four complete K1 certificates at 653 byte for byte.
+K4 used fresh working directories for both programs. K3 used the full
+archived cutoff with four PARI threads. At 653 the [[file:k1-native/README.md][native replay]]
+used two class workers and the quadratic-algebra incidence evaluator.
+The positive markings also ran the second chord sum over the enumerated
+lines. The comparison covered the full JSON including signs and orbit lengths.
+
+Before each of these seven jobs the available memory was =MemAvailable=
+plus the ZFS ARC size above =c_min=. The threshold included 1 GiB of
+headroom. The last column uses that combined figure sampled each second.
+
+| Replay | Seconds | Available at start (GiB) | Required with reserve (GiB) | Lowest sampled available (GiB) |
+|--------+---------+--------------------------+-----------------------------+--------------------------------|
+| =k4_close= | 2485.2 | 9.44 | 5.39 | 3.84 |
+| =k4_direct= | 194.1 | 9.74 | 5.39 | 9.39 |
+| =k3= | 4044.4 | 9.92 | 4.00 | 8.87 |
+| =653-z-51= | 1874.0 | 9.07 | 4.00 | 6.93 |
+| =653-z--51= | 1686.9 | 9.14 | 4.00 | 8.31 |
+| =653-w-231= | 1837.9 | 8.89 | 4.00 | 7.90 |
+| =653-w--231= | 1672.8 | 8.52 | 4.00 | 8.01 |
 
 The native programs were built with GCC 15.3.0 and GMP 6.3.0 in the Nix
 shell. The Hecke integral used four jobs and the K1 rows used two workers.

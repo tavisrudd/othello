@@ -314,10 +314,11 @@ The replay for the current manuscript reproduced the single-output programs,
 the octic Hecke integral, both local-factor checks, the two-trace evaluation
 and the 29-adic arithmetic. The chord and smoothness checks passed. The
 K1 markings at 23 and 97, the K1 independence row and all of K2 also
-reproduced byte for byte. The current serial pass stopped before K4
-because the host had less memory available than the documented replay
-requirement plus the monitoring reserve. It did not launch K3 or the
-four complete K1 marking replays at 653.
+reproduced byte for byte. The resumed serial pass reproduced both K4 outputs from fresh working
+directories and the independent K3 output at its full cutoff. It also
+reproduced all four complete K1 marking files at 653 byte for byte using
+a native line enumerator and the quadratic-algebra incidence evaluator.
+The positive markings included the second chord sum.
 
 On 3 December 2026 every program listed under the single-output replay
 command (`transport_table` and `descent_models` twice), K1 at 23 and 97 and

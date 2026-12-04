@@ -84,11 +84,10 @@ The [[file:k1-native/README.md][native K1 comparison]] certified all 427,695 lin
 class at the positive z-marking at 653 in 56.7 seconds. At 97 the full
 sum took 40.2 seconds against 55.1 for the archived K1 algorithm.
 
-The memory check stopped the queue before K4 launched. Available memory
-was 3,969,924 KiB; the documented Python and msolve peaks plus the
-reserve require 5,656,576 KiB. Both K4 programs, K3, and the four full
-K1 elliptic sums at 653 still need a fresh replay. The supervisor can
-resume from K4 when enough memory is available.
+The resumed queue completed in order. Both K4 outputs, the full K3
+control, and all four K1 elliptic sums at 653 matched the archives
+byte for byte. Each job met the ARC-aware memory threshold including
+the 1 GiB reserve. The replay record gives the per-job measurements.
 The [[file:review--cold-referee-order-two.org][independent referee report on the assembled proof]] records the recommendation,
 certificate replays and scope of verification.
 
