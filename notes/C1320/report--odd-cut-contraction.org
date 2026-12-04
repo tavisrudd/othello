@@ -1,0 +1,73 @@
+#+title: Only two local lattices cross an odd cut in the pinned association test
+#+date: 2026-12-03
+
+* What is needed to test one residual functional
+:PROPERTIES:
+:ID: org:01a23e8a-8ba3-737a-9856-1421383126fb
+:ADDED: [2026-12-03 Thu 17:53]
+:END:
+
+Split \(2m\) marked slots into \(2h-1\) pins and \(2s+1\) free slots, where \(m=h+s\). Fix the pin multiplicity rows in an \(h\)-plane and the free-row projections in the complementary \(s\)-plane. The two sides can be processed independently. The left side supplies a lattice on at most \(2h\) generators, the right side one on at most \(2(s+1)\). Pairing those generators gives the exact integral row lattice of the association family. Thus at most \(4h(s+1)\) pairings determine the content of every candidate and which residual functionals it detects. The local Hodge lattices, depths and prime can be arbitrary. This statement concerns the specified family of multiplicity rows.
+
+At ten slots this bound is 32 for a seven-pin split and 36 for a five-pin split. On the interleaved ternary input the smaller computations agree with all 1,024 full determinants per coefficient column over \(\mathbf Z\), including on a family that detects neither missing direction.
+
+* Two determinants on the sides of the cut
+:PROPERTIES:
+:ID: org:01a23e8a-8ba3-737a-9856-14201856eaa6
+:ADDED: [2026-12-03 Thu 17:53]
+:END:
+
+Work over \(K=\mathbf Q_p\), with local ring \(O\), common test plane \(V\) of dimension two, and multiplicity space \(W\oplus Q\) of dimensions \(h,s\). Order the pins first. Let their rows be \(v_i\in W\); write the free rows as \(x_j+q_j\). Choose \(s\) of the \(q_j\) forming a basis of \(Q\). Use a shear to make the corresponding \(x_j\) zero, as in the [[file:report--three-free-row-linearization.org][odd-cut linearization lemma]]. Denote the remaining \(s+1\) free labels by \(D\). If the \(q_j\) do not span \(Q\), all determinants are zero.
+
+For one test word \(w_A\) on the pins let \(\ell(w_A)\) be the linear form on \(W\otimes V\) given by
+\[
+ \ell(w_A)(u\otimes z)=\det\big((v_i\otimes w_i)_{i\in A},u\otimes z\big).
+\]
+For one test word \(w_B\) on the free slots form a tuple \(b(w_B)\in V^D\) with components
+\[
+ b_j(w_B)=(-1)^{j-1} w_j
+     \det\big((q_k\otimes w_k)_{k\in B,\ k\ne j}\big).
+\]
+Here \(j\) in the exponent is its position in the ordered free list. A single overall sign depends on row and column conventions. The free parameters form a tuple \(x\in W^D\); on the combined word the determinant is, up to that one sign,
+\[
+                 \sum_{j\in D} \ell(w_A)(x_j\otimes b_j(w_B)).
+\]
+Expand by the columns of \(W\otimes V\). Every nonzero term uses all \(2h-1\) pins and precisely one free row on the left. The remaining \(2s\) free rows occupy \(Q\otimes V\). Expanding the single left free row supplies exactly the displayed formula. In particular, the whole word matrix of this fibre is linear in \(x\).
+
+* Integral contraction and separation
+:PROPERTIES:
+:ID: org:01a23e8a-8ba3-737a-9856-141f88b2c267
+:ADDED: [2026-12-03 Thu 17:53]
+:END:
+
+Take the \(O\)-span of the \(\ell(w_A)\) over left words and the \(O\)-span of the \(b(w_B)\) over right words. Call them \(L\) and \(N\). In the dual of \(W^D\), let \(D_0\) be the span of their pairings by the displayed formula. Bilinearity gives equality with the row lattice of the original full determinant matrix. Passing to bases of \(L,N\) preserves the row lattice exactly, even when either inclusion in its ambient module has torsion cokernel. Saturating either side before pairing can change the answer. The two sides communicate through evaluation on the two coordinates of \(V\).
+
+For a rational coefficient tuple \(x\), the content ideal of its full word tensor is \(D_0(x)\). The parameter tuples with integral word tensors form \(D_0^\vee\), taken in the rational parameter space modulo the kernel. Given a residual Hodge functional \(\phi\), lift it to an integral linear combination of coordinate word evaluations (a unit-minor Hodge chart suffices). Let \(d_\phi\in D_0\) be the same combination of paired rows. Then the fixed family detects \(\phi\) exactly when
+\[
+                            d_\phi\notin pD_0 .
+\]
+Indeed \(D_0\) is a free lattice in its rational span. An element outside \(pD_0\) pairs to a unit with some element of its dual, and that unit forces its word tensor to be primitive. Conversely a unit functional value rules out membership in \(pD_0\). Rational approximation and balancing realize the detected primitive reduction by an algebraic association line. Different integral lifts of \(\phi\) give the same test. This gives an exact local separation calculation at the cut with full integral normalization.
+
+* Exact comparison and scope for induction
+:PROPERTIES:
+:ID: org:01a23e8a-8ba3-737a-9856-141e32393fdd
+:ADDED: [2026-12-03 Thu 17:53]
+:END:
+
+The [[file:odd-cut-contraction.gp][checker]] forms the two side lattices by Hermite normal form and compares the contracted lattice with that from direct determinants for every word and every free coefficient. The following are full lattice equalities over the integers on the mixed ternary input. Residual ranks are taken after the known proper products and quartic.
+
+| Pins, one-based | Quotient test | Side ranks | Pairings | Residual rank |
+|-----------------+---------------+------------+----------+---------------|
+| 1,2,3,5,6,7,10  | \(q_i=1\)       | 8 and 4    |       32 |             2 |
+| 1,4,7,8,9       | \(q_i=(1,t_i)\)   | 6 and 6    |       36 |             2 |
+| 1,4,7,8,9       | \(q_i=(1,t_i^2)\) | 6 and 6    |       36 |             0 |
+
+Taking \(h=1\) applies to every nonzero association: fix any one nonzero row as \(W\) and project the other rows to \(Q=M/W\). The coefficients then multiply a bracket involving that pin and a complementary association determinant on \(2m-2\) slots. Thus unrestricted detection is equivalent to finding some quotient row configuration for which the paired functional escapes \(pD_0\). This is an induction *test*. Showing that an appropriate quotient configuration always exists remains the open step. Larger pin sets trade generality for smaller side lattices.
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/odd-cut-contraction.gp > /tmp/c1320-odd-cut-contraction.out
+cmp /tmp/c1320-odd-cut-contraction.out notes/C1320/odd-cut-contraction.out
+sha256sum -c notes/C1320/odd-cut-contraction.sha256
+#+end_src
+
+The checker is 2,328 bytes and the [[file:odd-cut-contraction.out][three-case receipt]] is 109 bytes. The manifest includes the shared word routines. The complete pin-placement sweeps and explicit integer multiplicity rows appear in the [[file:report--three-free-row-linearization.org][seven-pin]] and [[file:report--five-pin-quotient-fibres.org][five-pin]] reports.
