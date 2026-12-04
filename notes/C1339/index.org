@@ -133,3 +133,18 @@ experiment is the mixed finite-height contribution at 11.
 - [[file:normalization.org][Integral periods, local factors and proof for the discrete Selmer group]]
 - [[file:verification/README.md][PARI/GP derivative and period replay]]
 - [[file:literature-audit.org][Prior comparisons and limits of the literature search]]
+
+** Supervisor review 2026-12-04
+:PROPERTIES:
+:ID: org:01a24190-0000-7000-8000-c1339review01
+:ADDED: [2026-12-04 Fri 08:05]
+:END:
+
+Stage 1 gate met (c0aad9dd1, cfcaaec09). Supervisor replay of
+=verification/replay.sh --check= under nixpkgs PARI passed: SHA256SUMS OK,
+stdout byte-identical (2m27s). Two proof claims need a cold read before any
+paper use: (1) Sha^BK_7 = 0 via the discrete-Selmer propagation; (2) the
+reading that Dummigan–Watkins Lemma 3.4 as printed reverses the c_infty
+cases (affects the 2-part only). Stage 2 route is held for Tavis, together
+with an outside reviewer's suggestion of an automorphic element of the
+determinant line wedge^2 H^1_f.
