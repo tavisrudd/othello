@@ -1,0 +1,110 @@
+#+title: C1339 Stage 4d. A numerical square-recognition test for the leading term of 176c2
+
+* Precision and recommendation
+:PROPERTIES:
+:ID: org:01a24288-f1a6-7685-85a5-7f9bc8f9e2eb
+:ADDED: [2026-12-04 Fri 12:30]
+:END:
+
+[Conditional design] Aim first for *six relative decimal digits in the regulator*. One measurement at that precision covers both reduced heights 10 and 100. The height-1000 test needs seven digits. Under the uniform log-mantissa null specified below, the probability of a chance hit anywhere in the three planned tests is below \(8.72\,10^{-4}\). Allowing \(10^{-4}\) for simultaneous measurement failure keeps the total below \(10^{-3}\).
+
+| Height of reduced \(x\) | Distinct targets per octave | Relative radius of \(R\) | Chance-hit upper bound at this height | Illustrative total absolute radius of each \(I_{ij}\) |
+|-------------------------+-----------------------------+--------------------------+--------------------------------------+------------------------------------------------------|
+| 10 | 13 | \(10^{-6}\) | 0.000151 | 0.0022 |
+| 100 | 29 | \(10^{-6}\) | 0.000337 | 0.0022 |
+| 1000 | 491 | \(10^{-7}\) | 0.000570 | 0.00022 |
+
+[Current evidence] The analytic numerator already has adequate precision for all three tests:
+\[
+  11.7780045106 < \kappa=\frac{L''(\operatorname{Sym}^5E,3)}{2\Omega}
+                      < 11.7780053908 .
+\]
+The missing observation is \(R\). Stage 3c sampled only \(BB\) in a different anchor normalization, with empirical standard error 106 on a central estimate of \(-126\). There is no measured three-entry determinant, so there is no observed \(q=\kappa/R\), hit or miss. The computed target list already makes predictions: in \(1\le R<2\), for example, one height-10 center predicts \(R\simeq1.075207440714\) from \(q=14580/1331\), another \(R\simeq1.935373393285\) from \(q=8100/1331\). The [[file:stage4d-recognition/controls.txt][table of all 13 predictions]] uses the Stage 1 numerical midpoint; each prediction inherits the relative uncertainty in \(\kappa\). Other octaves follow by multiplication by two.
+
+[Recommendation] Use \(H=100\) as the first numerical target and also report whether the match occurs by \(H=10\). Reserve the tighter \(H=1000\) comparison as the second predetermined look. In the uncompressed cost model below, one additional regulator digit requires 100 times as many samples. A cheaper method of obtaining the three real means would change that decision. This stage contains a comparator and synthetic controls; it implements no heights evaluator.
+
+* Arithmetic tested and treatment of the unknown dyadic volume
+:PROPERTIES:
+:ID: org:01a24288-f1a6-7685-85a5-7f9aa0bbfe57
+:ADDED: [2026-12-04 Fri 12:30]
+:END:
+
+[Imported] Write \(q=(810/1331)\,2^{k_2+j_2}5^{j_5}s/I^2\), where \(0\le j_2,j_5\le2\), \(7\nmid Is\), \(4\mid I\), and \(s\) is square away from 2 and 5. Thus the scaled \(x=1331q/(810\,2^{k_2+j_2}5^{j_5})\) is \(d(a/b)^2\), \(d\in\{1,2,5,10\}\). Requiring \(x\) itself to be a square would impose an additional assumption on the 2- and 5-parts of \(\Sha\). The finite dyadic torsion calculation fixes a factor 2 in \(c_{2,2}\); \(k_2\) needs the integral exponential lattice in the Néron tangent basis. The finite matrices contain no such period comparison. [[file:report--leading-term-precision.org][Stage 4c, arithmetic bounds]]
+
+[Definition] The primary height \(H\) bounds both numerator \(n\) and denominator \(m\) of the *reduced* \(x=n/m\). Require \(7\nmid nm\) and all prime valuations outside \(2,5\) even. These conditions respect the trace factor: take \(I=4m,\ s=16nm\) to see that each candidate meets the stated restrictions. An unreduced height on \(s\) or on \(I\) would test a different model.
+
+[Proved] Allow *all* \(k_2\in\mathbf Z\). Compare the fractional part of \(\log_2(1331q/810)\) with the fractional parts of \(\log_2(5^{j_5}n/m)\). This folds all dyadic shifts and all three \(j_2\)'s into one circle. A matching center yields a witness \((x,j_5,k_2+j_2)\), usually nonunique. A later independent calculation of \(k_2\) can check those shifts. There is no fitted cutoff on \(k_2\).
+
+To count the centers, remove powers of two and write the remaining value uniquely as \(5^t(u/v)^2\) with \(u,v\) coprime to each other and to 70. Before multiplying by \(5^{j_5}\), the allowed exponents are \(-h(v),\ldots,h(u)\), where \(u^2,v^2\le H\) and \(h(u)=\lfloor\log_5(H/u^2)\rfloor\). Removing powers of two can only decrease the reduced height. Conversely every exponent in this interval is attained with dyadic exponent zero. Including \(j_5=0,1,2\) gives \(3+h(u)+h(v)\) distinct centers per pair. Distinct odd rationals cannot have quotient a nontrivial power of two. This proves the count and explains why discarding \(j_5=2\) by parity would lose candidates at bounded height.
+
+[Checked exactly] Native Ergodis counts these pairs by intersecting coprimality bitsets with the denominator buckets for \(h(v)\). Independently, the comparator enumerates all \(29,147,1591\) admissible reduced \(x\)'s at the three heights, applies all three powers of five, and deduplicates the resulting fractions modulo powers of two by integer arithmetic. Both routes yield \(13,29,491\). [[file:stage4d-recognition/counts.txt][Exact counts]]
+
+* Chance-hit model and interpretation of a miss
+:PROPERTIES:
+:ID: org:01a24288-f1a6-7685-85a5-7f99ecb39de6
+:ADDED: [2026-12-04 Fri 12:30]
+:END:
+
+[Model assumption] Under a chance explanation the *true* logarithmic mantissa is uniform on an octave, equivalently Haar measure on \(\mathbf R/(\log 2)\mathbf Z\). This is a reference distribution for accidental agreement. It assigns no probabilities to Bloch–Kato or to the arithmetic nuisance parameters. If the null density is bounded by \(C\) times the uniform density, multiply the geometric chance bound by \(C\). Without a distributional assumption there is no universal chance-hit rate.
+
+[Prespecified rule] Put \(\epsilon=10^{-d}\) for the table's \(d=6,6,7\). A center \(c\) has band \([c/(1+4\epsilon),c(1+4\epsilon)]\). Compute the interval for \(q\) as \([\kappa_-/R_+,\kappa_+/R_-]\). Report HIT only when the entire interval is in one band and meets no other band. Report MISS when it meets none. A partially covered interval is inconclusive, and intersecting multiple bands is ambiguous. Record the exact rational center, one admissible witness and the distance. Substitution of an exploratory point for an enclosure gives an exploratory comparison only.
+
+[Proved under the null] Each band covers at most \(2\log(1+4\epsilon)/\log2\) of the circle. The \(H=10\) bands are already in the \(H=100\) bands at the same radius. The first 29 centers retain the larger radius in the combined test, and the other \(491-29\) get the smaller one. This gives a familywise upper bound
+\[
+ \frac{8(29\,10^{-6}+462\,10^{-7})}{\log2}<0.000872.
+\]
+The independent checker clips at the octave boundary, merges exact rational endpoints and brackets the measure of the union between 0.000859426 and 0.000871885. It uses \((b-a)/b\le\log(b/a)\le(b-a)/a\). At each height one fewer digit exceeds the \(10^{-3}\) threshold even for the isolated tier under this band rule. The digits depend on the recognition and uncertainty budgets. The bound for a reported HIT is at most 0.000971885 if all the measurement intervals cover with probability at least 0.9999. No independence from the coverage event is needed. [[file:stage4d-recognition/budget.txt][Coverage and cost certificate]]
+
+[Interpretation] An isolated, independently reproduced hit supports a particular low-height arithmetic completion. It does not determine \(k_2,s,I\) separately. A resolved miss rejects the bounded-height small-square model at that precision and coverage. Larger heights remain consistent with the leading-term conjecture. Extra normalization choices, separate choices of cycles, or additional post-hoc searches require a new look-elsewhere allowance.
+
+[Alternative convention] If the intended height is on the reduced *square root* \(a/b\) in \(x=d(a/b)^2\), with \(a,b\le H\), the counts are \(32,4944,507016\). For \(u,v\le H\) put \(h(u)=\lfloor\log_5(H/u)\rfloor\). The exponents of five become \(2r+j_5+v_5(d)\) for \(-h(v)\le r\le h(u)\), giving \(4+2h(u)+2h(v)\) centers per pair. An independently enumerated check agrees. A separate three-tier plan with \(d=7,9,10\) keeps the combined geometric chance below 0.000683, using the same \(4\epsilon\) band rule. This is a sensitivity calculation; the primary test above uses reduced \(x\) throughout. If running both plans, recalibrate their joint coverage before observing \(R\). The last two root-height tiers would also require a sharper certified \(\kappa\).
+
+* The analytic input and tolerances on the three means
+:PROPERTIES:
+:ID: org:01a24288-f1a6-7685-85a5-7f98507302ab
+:ADDED: [2026-12-04 Fri 12:30]
+:END:
+
+[Imported and checked] Paper B §6 proves \(L(3)=0\), then explicitly obtains \(20.073395<L''(3)/2<20.0733965\). This sharpens the pre-vanishing enclosure used for budget comparisons in Stage 4c. We supply an independent interval for \(\Omega\). For \(f(x)=x^3-x^2-77x+289\) let \(r\) be its sole real root, \(A=\sqrt{f'(r)}\) and \(k^2=(1-(3r-1)/(2A))/2\), \(k'^2=1-k^2\). The real oval gives the primitive real period \(\int_r^\infty dx/\sqrt{f(x)}\); the fixed oval of conjugation composed with negation gives the primitive anti-real magnitude \(\int_{-\infty}^r dx/\sqrt{-f(x)}\). In both cases the two sheets account for the 2 in \(dx/(2y)\). Each parametrizes a connected real elliptic circle once (the cubic and its negative have one real root). Substituting \(x=r\pm A v^2\), then \(v=\tan\theta\), gives \(2K(k)/\sqrt A\) and \(2K(k')/\sqrt A\), respectively. The AGM identity evaluates them as \(\pi/(\sqrt A\,{\rm AGM}(1,k'))\) and \(\pi/(\sqrt A\,{\rm AGM}(1,k))\). [[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][Paper B, proof of the analytic order theorem]] · [[https://dlmf.nist.gov/19.8#i][NIST DLMF §19.8(i)]]
+
+[Certified, importing Paper B's bracket] Integer bisection of the cubic, outward-rounded square roots, geometric/arithmetic mean brackets and the alternating arctangent bounds for Machin's formula give
+\(\Omega=u_+^6|u_-|^3/(2\pi)^3=1.70431204894623520425791280888065\ldots\).
+The resulting \(\kappa\) interval has relative radius below \(3.74\,10^{-8}\). It agrees with the independent [[file:verification/README.md][Stage 1 PARI calculation]]. Ergodis handles the finite recognition quotient. Exact integer interval arithmetic supplies the real AGM and reciprocals, for which the available native finite-search kernels have no interval operation. [[file:stage4d-recognition/period.txt][Full outward enclosures]]
+
+[Proved error budget] Let \(\hat R=|ac-b^2|\) at the measured centers, where \(a=-I_{zz}/7680,\ b=-I_{zw}/7680,\ c=-I_{ww}/7680+(496/45)\log11\). Define \(S=|a|+2|b|+|c|\). A common absolute error \(e\) on the three matrix entries gives determinant error at most \(Se+2e^2\). To enclose \(R\) within a factor \(1+\epsilon\) of \(\hat R>0\), use
+\[
+ v=\frac{\epsilon}{1+\epsilon}\hat R,\qquad
+ e\le\frac{2v}{S+\sqrt{S^2+8v}}.
+\]
+Thus use absolute radii \(7680e\) on each raw mean, deducting the log-11 error in the \(ww\) entry. For a nonzero raw mean its relative radius is the absolute budget divided by its magnitude. Close cancellation in \(ac-b^2\) tightens all three budgets. Use measured interval arithmetic when available. In the table only, \(\hat R=1.178,\ S=4\) are illustrative conditioning inputs. They permit the rounded-down raw budget \(2200\epsilon\); neither is an estimate of the actual matrix.
+
+* Cost of the two planned looks
+:PROPERTIES:
+:ID: org:01a24288-f1a6-7685-85a5-7f9791c1bfa2
+:ADDED: [2026-12-04 Fri 12:30]
+:END:
+
+[Conditional cost] A formula (4) sample shares one base point among all three integrals. The [[file:stage4c-cost.md][Stage 4c uncompressed traversal]] allows 19,322,634,240 inverse source intersections before cancellation. At the assumed 10 microseconds per completed solution and elliptic Green evaluation, the proxy costs 54 core-hours per shared point. Solver setup, normalized leading coefficients and certification add unknown costs. Materializing all the intersections at 16 bytes each takes 309 GB. Streaming changes this to the solver workspace, whose size is unknown.
+
+Use half the raw integral radius for sampling and half for deterministic fibre, Green, scalar and rounding errors. Suppose the single-point contribution to each /raw integral/, including the \(1/16\) in (4), has standard deviation 1. The actual variances and costs have not been measured. The first cost column uses a Gaussian five-standard-error margin. The second uses only an assumed variance upper bound \(V_i\le1\) and independent base points.
+
+| Heights covered | Raw sampling radius | Gaussian shared points | Gaussian core-years | Finite-variance shared points | Finite-variance core-years |
+|-----------------+---------------------+------------------------+---------------------+-------------------------------+----------------------------|
+| 10 and 100 together | 0.0011 | \(2.07\,10^7\) | \(1.27\,10^5\) | \(2.18\,10^8\) | \(1.34\,10^6\) |
+| 1000 | 0.00011 | \(2.07\,10^9\) | \(1.27\,10^7\) | \(2.18\,10^{10}\) | \(1.34\,10^8\) |
+
+At sampling radius \(t\), the second design takes the median of 33 independent block means, each using \(\lceil 8\max V_i/t^2\rceil\) points. Chebyshev bounds a block's error probability by \(1/8\); the chance that at least 17 blocks fail for an entry is at most \(2^{33}(1/8)^{17}=2^{-18}\). Across three entries and two scheduled looks the total is below \(10^{-4}\), even when the entries share points. This guarantee depends on a justified variance bound and deterministic error budget. Formula (4)'s finite \(L^q\) norms give no numerical value for either. Quasi-Monte Carlo, cancellation-aware evaluation or an analytic identity could change the cost; no rate or speedup is assumed. The root-height alternative uses sampling radii \(1100\,10^{-d}\) in the same reference scenario, with work proportional to \(10^{2d}\).
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a24288-f1a5-73cb-a715-4e4ce792b30c
+:ADDED: [2026-12-04 Fri 12:30]
+:END:
+
+[Replayed] From the Othello root use =nix develop ~/src/ergodis/nix -c bash notes/C1339/stage4d-recognition/replay.sh=. This checks the hashes, exact native counts, all numerical budgets, interval periods and comparator controls. To test an independently supplied pair of positive regulator bounds, use =python3 notes/C1339/stage4d-recognition/recognize.py --kappa 11.7780045106 11.7780053908 --reg LOW HIGH --height 100=, replacing the two placeholders by the measured bounds. =--q LOW HIGH= accepts a direct enclosure. Decimal and rational endpoints are read exactly.
+
+| Question | Result |
+|----------+--------|
+| Does searching over an unknown integer volume invalidate the chance calibration? | [Settled] Powers of two fold into a single octave. Every power of five is included before deduplication. |
+| Which uncertainty now limits the observation? | [Settled for the primary tiers] The analytic enclosure passes. The three real means, their covariance and the variance bounds remain open. |
+| What would change the computational decision? | [Conditional] A substantially smaller inverse-fibre representation or per-point variance. The sharper analytic numerator alone saves no samples once the regulator dominates the error. |

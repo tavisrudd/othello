@@ -1,0 +1,9 @@
+H=10 distinct=13 root_distinct=32 digits=6 prob_lower_ppb=148570 prob_upper_ppb=150725 preceding_digit_lower_ppb=1485625
+  raw_total=0.0022 raw_sampling=0.0011 N_gaussian=20661158 N_median=218181843 core_years_gaussian=1.273e+05 core_years_median=1.344e+06
+H=100 distinct=29 root_distinct=4944 digits=6 prob_lower_ppb=331426 prob_upper_ppb=336233 preceding_digit_lower_ppb=3314086
+  raw_total=0.0022 raw_sampling=0.0011 N_gaussian=20661158 N_median=218181843 core_years_gaussian=1.273e+05 core_years_median=1.344e+06
+H=1000 distinct=491 root_distinct=507016 digits=7 prob_lower_ppb=561142 prob_upper_ppb=569276 preceding_digit_lower_ppb=5611394
+  raw_total=0.00022 raw_sampling=0.00011 N_gaussian=2066115703 N_median=21818181825 core_years_gaussian=1.273e+07 core_years_median=1.344e+08
+all_primary_prob_ppb=[859426,871885]
+all_primary_plus_coverage_failure_upper_ppb=971885
+alternative_root_plan_union_upper_ppb=682268

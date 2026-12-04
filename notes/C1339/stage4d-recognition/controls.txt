@@ -1,0 +1,47 @@
+H=10 reduced_x=29 distinct_octave_centers=13 digits=6
+H=100 reduced_x=147 distinct_octave_centers=29 digits=6
+H=1000 reduced_x=1591 distinct_octave_centers=491 digits=7
+Control nonzero enclosure
+HIT q=[5625/5324, 9000009/8518400] intersecting_bands=1
+representative_q=5625/5324 band=[351562500/332751331, 2250009/2129600]
+q_distance_to_interval=0 q_midpoint_over_center=2000001/2000000
+witness x=5/9 j5=2 k2+j2=-3
+Witnesses need not be unique.
+Control negative control
+MISS q=[1800009/1703680, 1800009/1703680] intersecting_bands=0
+representative_q=5625/5324 band=[351562500/332751331, 2250009/2129600]
+q_distance_to_interval=9/1703680 q_midpoint_over_center=200001/200000
+witness x=5/9 j5=2 k2+j2=-3
+Witnesses need not be unique.
+Control closed boundary
+HIT q=[2250009/2129600, 2250009/2129600] intersecting_bands=1
+representative_q=5625/5324 band=[351562500/332751331, 2250009/2129600]
+q_distance_to_interval=9/2129600 q_midpoint_over_center=250001/250000
+witness x=5/9 j5=2 k2+j2=-3
+Witnesses need not be unique.
+Control crosses boundary
+INCONCLUSIVE q=[9000009/8518400, 1800009/1703680] intersecting_bands=1
+representative_q=5625/5324 band=[351562500/332751331, 2250009/2129600]
+q_distance_to_interval=9/8518400 q_midpoint_over_center=1000003/1000000
+witness x=5/9 j5=2 k2+j2=-3
+Witnesses need not be unique.
+Control multiple centers
+AMBIGUOUS q=[1, 2] intersecting_bands=13
+representative_q=2025/1331 band=[506250000/332751331, 20250081/13310000]
+q_distance_to_interval=0 q_midpoint_over_center=1331/1350
+witness x=1 j5=1 k2+j2=-1
+Witnesses need not be unique.
+H=10 forecast for R in [1, 2), using the rounded Stage 1 kappa.
+q=14580/1331 R~1.075207440714
+q=14400/1331 R~1.088647533723
+q=12960/1331 R~1.209608370803
+q=50625/5324 R~1.238638971702
+q=11664/1331 R~1.344009300892
+q=11520/1331 R~1.360809417153
+q=91125/10648 R~1.376265524113
+q=11250/1331 R~1.393468843165
+q=10368/1331 R~1.512010463504
+q=10125/1331 R~1.548298714628
+q=18225/2662 R~1.720331905142
+q=9000/1331 R~1.741836053956
+q=8100/1331 R~1.935373393285

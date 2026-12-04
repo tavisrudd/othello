@@ -525,10 +525,15 @@ plus a recommendation. Budget about two hours.
 
 [2026-12-04] [[file:report--leading-term-precision.org][Candidate square classes, precision and cost of the regulator test]]. Both global torsion orders are 2. The named classes descend integrally after halving at 2, giving \(4\mid I\) under the rank-two comparison. The predicted \(q\) satisfies \(v_7(q)=0\) and \(11q\) is a square times \(1,2,5\) or \(10\). The remaining indices and Shafarevich–Tate orders allow a dense outer set, so no finite precision is decisive. The report gives a denominator-dependent precision rule, per-entry tolerances and an explicitly costed fibre-sampling scenario. A global denominator bound has priority over an evaluator.
 
-* TODO Stage 4d: BSD-style recognition test and its precision
+* DONE Stage 4d: BSD-style recognition test and its precision
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 12:25]
 :ID: org:01a24280-4ea1-70e1-8706-7e39f41beda4
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 12:30] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. Stage 4c accepted (49ec5d88f) as a proof-level
@@ -548,3 +553,5 @@ allowed square class, with 7 not dividing I*s and 4 dividing I.
 Gate: report plus recommendation. Do not build the evaluator yet.
 The global saturation bound stays queued after the numerical test.
 Budget about one and a half hours.
+
+[2026-12-04] [[file:report--bsd-recognition.org][BSD-style recognition targets, precision and cost]]. For reduced heights 10, 100 and 1000 there are 13, 29 and 491 candidate centers per octave after all dyadic shifts and five-primary choices. Six relative regulator digits cover the first two heights together; seven cover the third. The uniform log-mantissa chance bound across all three tests is 0.000872, or below 0.000972 including the planned measurement-failure allowance. Paper B and the interval AGM give the analytic numerator to sufficient precision. The [[file:stage4d-recognition/recognize.py][interval comparator]] awaits a regulator measurement. The report gives per-entry tolerances, conditional fibre costs and the predicted height-10 regulator centers.
