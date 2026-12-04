@@ -1,0 +1,12 @@
+LIB "elim.lib"; LIB "sing.lib";
+ring r=(0,t),(a,b,x,y,w),dp; minpoly=t2-3t-9;
+poly P=t*(a^3+a^2*b-2*a*b^2-b^3)-3*a*b*(a+b);
+poly F=P+(3*a-t*b)*x^2+(t*a+(t+3)*b)*y^2+2*t*x*y*w+(-(t+3)*a-3*b)*w^2;
+ideal J=jacob(F); ideal S=sat(J,maxideal(1));
+S=std(S); "dim (proj+1):"; dim(S); "degree of sing locus (with mult):"; mult(S);
+ideal Sr=radical(S); Sr=std(Sr); "reduced degree:"; mult(Sr);
+ring r2=(0,t),(a,b,x,y,w),dp; minpoly=7t2+3t+9;
+poly P=t*(a^3+a^2*b-2*a*b^2-b^3)-3*a*b*(a+b);
+poly F=P+(3*a-t*b)*x^2+(t*a+(t+3)*b)*y^2+2*t*x*y*w+(-(t+3)*a-3*b)*w^2;
+ideal J=jacob(F); ideal S=sat(J,maxideal(1)); S=std(S); "z=-27: dim"; dim(S); mult(S); ideal Sr=std(radical(S)); mult(Sr);
+quit;

@@ -1,0 +1,10 @@
+LIB "elim.lib";
+ring r=0,(a,b,x,y,w,t),dp;
+poly P=t*(a^3+a^2*b-2*a*b^2-b^3)-3*a*b*(a+b);
+poly F=P+(3*a-t*b)*x^2+(t*a+(t+3)*b)*y^2+2*t*x*y*w+(-(t+3)*a-3*b)*w^2;
+ideal J=jacob(F);
+ideal irr=a,b,x,y,w;
+ideal S=sat(J,irr);
+ideal E=eliminate(S,a*b*x*y*w);
+print(factorize(E[1]));
+quit;

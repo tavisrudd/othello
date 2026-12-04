@@ -1,0 +1,14 @@
+LIB "elim.lib"; LIB "primdec.lib";
+ring r=(0,t),(a,b,x,y,w),dp; minpoly=t2-3t-9;
+poly P=t*(a^3+a^2*b-2*a*b^2-b^3)-3*a*b*(a+b);
+poly F=P+(3*a-t*b)*x^2+(t*a+(t+3)*b)*y^2+2*t*x*y*w+(-(t+3)*a-3*b)*w^2;
+ideal S=sat(jacob(F),maxideal(1)); ideal Sr=radical(S);
+list L=minAssGTZ(Sr); "components:"; size(L);
+ideal C=std(L[1]); "deg"; mult(C); "hilbpoly"; hilbPoly(C);
+"Hessian rank at a point check skipped";
+ring r0=0,(a,b,x,y,w,t),dp;
+poly P=t*(a^3+a^2*b-2*a*b^2-b^3)-3*a*b*(a+b);
+poly F=P+(3*a-t*b)*x^2+(t*a+(t+3)*b)*y^2+2*t*x*y*w+(-(t+3)*a-3*b)*w^2;
+ideal S=sat(jacob(F)+ideal(t+6),maxideal(1)+ideal(t+6)); S=std(S); "z=0 member: dim, mult"; dim(S); mult(S); mult(std(radical(S)));
+ideal S2=sat(jacob(F)+ideal(t),ideal(a,b,x,y,w)); S2=std(S2); "z=inf member:"; dim(S2); mult(S2); mult(std(radical(S2)));
+quit;
