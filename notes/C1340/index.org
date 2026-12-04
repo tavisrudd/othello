@@ -99,3 +99,21 @@ major comment 4: publish the normalization consequences in Paper B.
    literature audit) updated. No mirror sync without a new go-ahead.
 
 Gate: commit, c check, report ready.
+
+** Supervisor addition 2026-12-04: Peng admissibility at 29
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 08:55]
+:ID: org:01a241a4-f723-7394-aee5-2f83dc63ac33
+:END:
+
+Tavis chose Hao Peng (arXiv:2509.18615) as the specialist to approach.
+A supervisor sub-agent drafted a note for him, gift-peng/gift-note.tex
+(draft, unsent, not yet cold-read). Its claim bears on major comment 1: Peng's
+Theorem B (5.1.8) holds at every admissible prime (Definition 5.1.6,
+conditions Lambda1–Lambda6); "all but finitely many" enters only through
+Lemma 5.1.7. 29 is admissible for Sym^5 176c2 over Q(sqrt 3, sqrt -11);
+the remaining input is Peng's Hypothesis 3.2.3 (ranks 6, 7 over Q(sqrt 3)),
+conditional on a Kisin–Shin–Zhu sequel, which Paper B's Theorem 6.5
+replaces in the localized case. In the revision, verify this independently
+against Peng's text, then answer major 1 with the admissibility table
+if it holds. Report any error you find in the note.
