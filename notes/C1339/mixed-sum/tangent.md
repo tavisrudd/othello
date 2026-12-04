@@ -1,5 +1,7 @@
 # The mixed addition has a rank-four differential
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 **Proved from the imported results below.** Set $K=\mathbb Q(s)$ with
 $s^2=-11$, and take the marked cubics $X_s$ and $X_{27/s}$.
 In the label order $(\infty,0,1,4,2,3)$, let $e_i$ denote the coordinate

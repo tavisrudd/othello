@@ -1,5 +1,7 @@
 # A diagonal-deformation control with an escaping projected value
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 The exact replay retains multiplicity two at the projected value zero. Projecting before extracting the lowest deformation coefficient gives multiplicity three, because one escaping source point also projects to zero.
 
 Take the affine ideal $(u(u-1),v)$ over the rational numbers, with output $x=v$. Its two points $(0,0)$ and $(1,0)$ both project to zero. Use the diagonal deformation

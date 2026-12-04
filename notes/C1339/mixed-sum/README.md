@@ -1,5 +1,7 @@
 # Mixed Fano divisor and degree-six difference control
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 The [report](../report--mixed-fano-sum-divisor.org) gives an equation over the marking field, the proof that the mixed map is birational, and the prime components on the sheared chart. The equation is in determinant form. The two input arithmetic circuits and the fully specified operations on them are sufficient to define it without an oracle for the generic fibre.
 
 | Object | What the replay checks |

@@ -1,5 +1,7 @@
 # Same-surface difference control
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 **Proved from the cited geometric inputs.** The generic difference fiber consists of the six ordered skew pairs representing a single root on a smooth hyperplane section. The degree is six on the intermediate Jacobian and on the image of its theta divisor in the elliptic fivefold. The replay derives the multiplicity from the same Gauss-fiber procedure used to study the mixed image.
 
 ## From the Gauss map to six ordered pairs

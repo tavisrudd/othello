@@ -1,5 +1,7 @@
 # A finite point on the mixed chart
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 At the prime 23 with $s=9$ and $27/s=3$, the following graph lines give a solution of all 13 circuit equations. The chart factor product is nonzero, and all 68 individual factor values are recorded in [the certificate](witness.json).
 
 | Marking | Graph coefficients $(A,B,C,D,E,F)$ |

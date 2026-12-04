@@ -1,5 +1,7 @@
 # Inertia at 11 for the symmetric-fifth lattice
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 **Proved by exact integer calculation, conditional on the displayed Tate-curve conventions.** For E: y² = x³ - x² - 77x + 289, and the literal integral lattice T = Sym⁵ T_l(E)(-2), the l-primary order of the Frobenius-fixed torsion in H¹(I_11,T) is 4, 81, 5, 1 for l = 2, 3, 5, 7 respectively. These are the off-diagonal local Tamagawa indices in the normalization of Dummigan–Watkins, §4. The same four orders hold for the full Tate-dual lattice T* = Hom(T,Z_l)(1). This does not compute the diagonal term at l = 11, any local term at 2, or a global leading coefficient.
 
 The raw saturation quotient has order 29160 = 2³·3⁶·5. It is not the Frobenius-fixed quotient, which has order 1620 = 2²·3⁴·5. In particular the 3-primary raw order 729 is reduced to 81. These products describe the prime-to-11 part; multiplying matrices by a power of 11 in the dual computation is permitted only away from 11.

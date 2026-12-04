@@ -1,5 +1,7 @@
 # The 16-line quotient on the hyperplane x = 0
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 Native Ergodis verifies, for both marked cubics modulo 23, that the four graph-line equations have a 16-dimensional affine coordinate algebra on the named hyperplane $x=0$. The corresponding hyperplane sections are smooth. Their graph-line algebras are finite étale and give a nonempty finite étale locus in the family of hyperplanes through the base line.
 
 Use the coordinates and the marked parameter $s=(t+6)/t$ of [Paper B, Edge maps](../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex). At the prime with $s\equiv9$, the two markings $s$ and $27/s$ have residues 9 and 3, respectively. The corresponding values of $t$ are 18 and 3. For the hyperplane $x=0$ the cubic equation becomes

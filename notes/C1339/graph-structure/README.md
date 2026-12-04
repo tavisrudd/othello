@@ -1,5 +1,7 @@
 # Paper B graph functionals over the field with seven elements
 
+Enter the pinned shell with `nix develop ~/src/ergodis/nix` before running the commands below. Its Rust compiler matches the cached Ergodis library. A rustup compiler with the same version number can reject that library with E0514.
+
 Paper B certifies three geometric rows on the cycles A and B of 176c2. The
 relations within the rows are independent of the chosen generator of the
 seven-torsion line. The table fixes Paper B's lexicographically first point
