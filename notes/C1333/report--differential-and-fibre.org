@@ -1,0 +1,241 @@
+#+title: Reciprocal family: differential normal form and the regulator at u=7
+#+date: 2026-12-03
+
+* Outcomes and remaining gate
+:PROPERTIES:
+:ID: org:01a23eeb-e60e-71a3-9526-003ba37505ce
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+The existing family theorem gives two independent arithmetic extension
+classes, two independent geometric topological invariants, very-general
+complex Abel–Jacobi independence, and infinitely many pairwise
+non-isogenous arithmetic Griffiths-rank-two fibres. This report adds a
+local differential normal form and proves that its two scalar functions
+have generically independent first jets. It does not evaluate those
+functions for the Fano cycles.
+
+At the named fibre u=7, E is 176c2. Its two seven-adic Abel–Jacobi classes
+are independent by the existing two-prime certificate. Its two projected
+ordinary real Deligne regulator classes are both exactly zero, for a
+Hodge-theoretic reason valid at every fibre. Neither conclusion evaluates
+the complex Abel–Jacobi classes or the Beilinson–Bloch height matrix.
+These are different maps, not competing values of the same regulator.
+
+The unresolved named-fibre target is complex Abel–Jacobi independence
+modulo torsion at u=7, or a normalized height determinant. No such
+certificate is claimed. The card remains open.
+
+* A differential normal form on the varying locus
+:PROPERTIES:
+:ID: org:01a23eeb-e60e-71a3-9526-003ab96d05c8
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+Write V=Sym^5 H^1(E)(3), a weight-minus-one variation with Hodge types
+(2,-3),(1,-2),(0,-1),(-1,0),(-2,1),(-3,2). Work on a simply connected
+analytic disk where the elliptic period map has nonzero derivative.
+Choose flat sections a,b of H^1 and the local period coordinate t such
+that the Hodge line is spanned by e=a+t b; put f=b. Fix the Tate-twist
+normalization throughout. Thus
+
+  ∇e=f dt,  ∇f=0,  E_i=e^(5-i) f^i,  ∇E_i=(5-i) E_(i+1) dt.
+
+These are ordinary symmetric monomials, without binomial factors.
+The filtration has F^0=span(E_0,E_1,E_2), F^-1=span(E_0,...,E_3),
+and F^2=span(E_0). For a horizontal normal function ν choose a
+holomorphic lift v. Write
+
+  ∇v=(h_0 E_0+h_1 E_1+h_2 E_2+h_3 E_3) dt.
+
+Changing the lift by a section a_0 E_0+a_1 E_1+a_2 E_2 of F^0 changes
+these four coefficients by
+
+  (a_0', 5a_0+a_1', 4a_1+a_2', 3a_2).
+
+Consequently the scalar differential expression
+
+  I(ν)=h_0−h_1'/5+h_2''/20−h_3'''/60
+
+is invariant under that change and under addition of a flat lattice
+section. Primes mean differentiation in the chosen period coordinate,
+not the rational parameter u. The cancellation follows directly from
+1−5/5=0, −1/5+4/20=0, and 1/20−3/60=0.
+
+More precisely there is a unique F^0 adjustment putting ∇v in F^2:
+first take a_2=−h_3/3, then a_1=−(h_2+a_2')/4, and finally
+a_0=−(h_1+a_1')/5. The adjusted derivative is I(ν) E_0 dt.
+Uniqueness follows by setting the bottom three coefficients of a
+possible difference to zero, successively forcing a_2,a_1,a_0=0.
+This also proves that the differential form I(ν) E_0 dt is intrinsic
+on the varying locus: another period frame produces the same unique
+adjusted lift modulo the flat lattice. It is a section of F^2 V⊗Ω^1.
+
+In particular I=0 if and only if ν admits a flat local lift. This is
+an explicit representative of the full local obstruction in
+(Ω^1⊗F^-1)/∇F^0, interpreted as a quotient of sheaves of complex
+vector spaces. The differential ∇ is not O-linear. A pointwise
+four-by-three dimension count is not a replacement for this quotient.
+
+The lowest graded obstruction alone vanishes on this locus: the
+Higgs map Gr_F^0→Gr_F^-1⊗Ω^1 sends E_2 to 3 E_3 dt and is an
+isomorphism of line bundles. Thus a nonzero computed h_3 is not by
+itself a lift-independent infinitesimal invariant. The third derivatives
+in I are exactly what retains the information after eliminating this
+and the other two removable coefficients.
+
+* The family pair has independent scalar invariants and first jets
+:PROPERTIES:
+:ID: org:01a23eeb-e60e-71a3-9526-0039186f76b6
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+Use the independent rational Betti topological invariants established
+in [[file:report--family-scope.org][the family report]]. They imply that I(A),I(B) are linearly
+independent over C on any connected varying disk. Here is the additional
+argument, including its globalization step.
+
+Choose local holomorphic lifts of both normal functions on a simply
+connected cover of the varying locus, clearing fixed denominators once.
+Their overlaps differ by a flat integral section and an F^0 section.
+The unique adjustments above eliminate the latter: the canonical lifts
+therefore differ by the same flat section. Suppose a constant complex
+linear combination of I(A),I(B) vanishes on a disk. Analytic continuation
+makes it vanish everywhere on the connected varying locus. The same
+combination of canonical lifts is then flat on each chart. Their
+transition cocycle is a coboundary in the complex local system, so the
+corresponding combination of topological invariants vanishes in H^1(V_C).
+Rational independent classes remain independent after scalar extension
+to C. Removing the finite set of zeros of the period derivative does
+not kill a degree-one local-system class: restriction in degree one is
+injective, by localization on a smooth curve. The proposed combination
+is therefore zero.
+
+It follows that the analytic Wronskian
+
+  W=I(A) I(B)'−I(B) I(A)'
+
+is not identically zero. Otherwise the ratio would be constant on the
+nonempty open where I(A) is nonzero, and then everywhere by analytic
+continuation. Off a discrete analytic set, the two columns
+(I(A),I(A)') and (I(B),I(B)') have rank two. Common changes of local
+frame and coordinate multiply W by a nonzero factor, so its nonvanishing
+is independent of those choices. We assert discreteness here, not
+algebraicity or finiteness of the Wronskian zero set.
+
+This is a qualitative family theorem, not a computed two-column matrix
+at u=7. It sharpens the former differential gate: obtain one actual
+h-vector for each Fano cycle, in this normalized frame, and evaluate
+the displayed operator. No new finite-field graph enumeration is needed
+to prove the generic jet-rank statement.
+
+* Named fibre and the three different regulator questions
+:PROPERTIES:
+:ID: org:01a23eeb-e60e-71a3-9526-0038282ab8a2
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+At u=7, z=-11, w=-729/11 and c=-21/11. The minimal target is
+
+  E: y²=x³−x²−77x+289.
+
+The fully read [[file:../C1308/report--rational-pair-97.org][two-prime report]] supplies graph rows (0,1) at 23 and
+(3,*) at 97, with independently normalized order-seven generators.
+Their determinant is 4 modulo seven, irrespective of the starred
+entry. Frobenius at 5 has det(1−F|Sym^5 T_7(E)(−2))=10044/125,
+a seven-adic unit. Thus integral H^1 has no seven-primary torsion and
+the two classes are independent over Q_7. The associated two geometric
+Griffiths classes are independent by the level-five argument in that
+report. This is an inherited named-fibre certificate, not a new
+independent enumeration of its Fano lines. The compact family verifier
+only rechecks the determinant and rational identities.
+
+For ordinary real Deligne cohomology the same projector gives instead
+
+  P H_D^6(E^5,R(3)) = V_C/(F^0 V_C+V_R) = 0.
+
+Indeed the projector kills H^6, leaving only the displayed cokernel
+in the Deligne exact sequence. Because V has odd weight, it has no
+Hodge type (p,p), and its nonnegative and negative first Hodge indices
+are exchanged by conjugation. Hence F^0∩V_R=0 and, by real dimensions,
+F^0+V_R=V_C. Both projected real regulator values at u=7 are therefore
+exactly zero. This argument does not assert vanishing of a real
+component or real locus of a complex intermediate Jacobian; its
+coefficient group is specifically R(3) in ordinary Deligne cohomology.
+
+The integral intermediate Jacobian retains the lattice instead:
+
+  J(V)=V_C/(F^0 V_C+V_Z).
+
+After clearing projector denominators this is the target of the complex
+Abel–Jacobi map. Replacing V_Z by V_Q gives its quotient by torsion.
+The preceding real-vector-space argument cannot replace that lattice
+by V_R without destroying the question. Nonzero seven-adic classes do
+not certify a nonzero point of J(V) at this same arithmetic fibre.
+
+Finally the Beilinson–Bloch height is a secondary arithmetic pairing
+of complementary homologically trivial cycles. A determinant for A,B
+requires the actual height construction, admissibility hypotheses,
+local contributions and period conventions. It is not the determinant
+of two ordinary real Deligne classes. No height value is computed here.
+
+A named CM fibre does not automatically help: extra automorphisms force
+vanishing only after proving how they act on the particular cycles and
+on the projected Jacobian. That action has not been supplied for this
+pair, so no CM zero of the complex Abel–Jacobi map is inferred.
+
+* Inputs, verification and trust boundary
+:PROPERTIES:
+:ID: org:01a23eeb-e60e-71a3-9526-00371e122499
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+All new displayed differential identities have the direct triangular
+proof above; they do not rely on numerical integration or computer
+algebra. The file =differential_check.py= verifies the coefficient
+cancellations as exact formal differential-operator identities, records
+the six Hodge types and the real-dimension count, and checks the named
+arithmetic determinant and Frobenius unit. It uses only Python's standard
+library. It neither evaluates Fano periods nor reproves the geometric
+input to the old graph rows. Replay from the repository root:
+
+#+begin_src sh
+python3 notes/C1333/differential_check.py | cmp - notes/C1333/differential_check.json
+sha256sum -c notes/C1333/differential_check.sha256
+python3 notes/C1333/family_bridge_check.py | cmp - notes/C1333/family_bridge_check.json
+sha256sum -c notes/C1333/family_bridge_check.sha256
+#+end_src
+
+The manifest includes byte counts and hashes. The direct triangular
+elimination is an independent human-checkable verification of the
+formal coefficient cancellation. No SageMath calculation was needed.
+
+Read in full: the existing C1333 family report, the C1305 fifth-symmetric
+power report, and the C1308 rational-pair-97 report. Read partially:
+Paper B's cycle section through the edge-map construction, its
+introduction's named equation, and its Questions section in full.
+The new normal form is a direct deduction, not a quotation or a claim
+of novelty. An external search checked terminology against the
+[[https://www.math.wustl.edu/~matkerr/NF1.pdf][Kerr normal-functions notes]], search excerpt on flat liftings and
+infinitesimal invariants only; that source was not read in full and is
+not a load-bearing input to the proof.
+
+* Mystery ledger and ej+tt closeout
+:PROPERTIES:
+:ID: org:01a23eeb-e60e-71a3-9526-0036d8213209
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+The bounded closeout settles two apparent puzzles. A one-dimensional
+base does allow rank two in the first jets of two scalar normal-function
+invariants; it does not allow rank two for their scalar values alone.
+And independent arithmetic classes can coexist with zero ordinary real
+Deligne regulators because those maps have different targets.
+
+What remains is concrete rather than a new existential gap: compute
+normalized Fano h-vectors and a period/lattice representative at a named
+fibre, or independently compute a normalized height matrix. The family
+Wronskian proof neither identifies a good algebraic fibre for complex
+Abel–Jacobi independence nor bounds possible rational relations there.
+A finite-precision nonzero period enclosure by itself cannot exclude
+all rational lattice relations without additional exact control.

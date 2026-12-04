@@ -65,3 +65,5 @@ results, missing lemmas, and the smallest decisive check.
 Separate the generic arithmetic, normal-function and Griffiths-group specialization assertions.
 
 The scoping report locates the existing progression of Griffiths-rank-two fibres and deduces independence of the two complex normal functions from geometric monodromy and the certified arithmetic fibre. Explicit infinitesimal invariants and the regulator at an individual complex fibre remain open. [[file:report--family-scope.org][Feasibility report]] (39e9812a5).
+
+The [[file:report--differential-and-fibre.org][differential and named-fibre report]] gives a normalized third-order operator for the full local infinitesimal invariant and proves generic independence of the two first jets. At u=7 the seven-adic pair is independent; both projected ordinary real Deligne regulators vanish. The complex Abel–Jacobi values and the height matrix at that named fibre remain uncomputed.
