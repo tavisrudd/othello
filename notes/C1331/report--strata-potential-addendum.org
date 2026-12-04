@@ -129,6 +129,63 @@ with Hochschild--Serre to recover the original level. It does not
 require the index to be prime to 29. Thus this is not an additional
 index-denominator obstruction once the concentration hypothesis holds.
 
+* Semisimple parameters do not control quotient thickness
+:PROPERTIES:
+:ID: org:01a23ead-271f-7616-b10f-d1e5212e1af4
+:ADDED: [2026-12-03 Thu 18:31]
+:END:
+
+A further check isolates the exact limit of the Chebotarev repair.
+Suppose every contributing characteristic-zero constituent, including
+those at a varying level, has an unramified Galois parameter at the
+omitted prime. Equality of its residual characteristic polynomials
+away from a finite set identifies its semisimple residual parameter
+by density and Brauer--Nesbitt. This argument does not require residual
+irreducibility. It determines the missing-prime residual eigenvalues
+and hence the compatible residual maximal ideals. It does not, by
+itself, identify the quotient of the integral Hecke module by the
+extended away-prime eigenideal.
+
+In the proof of LTX24 v1 Lemma 4.2.4(1), the claim that the desired
+module quotient isomorphism “amounts to” equality of the residue fields
+T'/m' and T/m therefore needs more than semisimple reconstruction.
+One must also control the extension of m' to the full algebra/module.
+The distinction already exists modulo varpi, before higher powers.
+
+Here is a symbolic algebra test respecting characteristic-zero
+semisimplicity. Set
+
+  T=O[x]/(x(x-varpi)),    T'=O[varpi x] contained in T,    M=T,
+
+and use the eigencharacter x maps to 0. Both algebras are finite free,
+and T'[1/varpi]=T[1/varpi] is a product of two fields. Their indicated
+residue fields are both k. Writing y=varpi x, the ideal in T' is
+m'=(varpi,y), while m=(varpi,x) in T. Yet
+
+  M/m'M=k[x]/(x^2) -> M/mM=k
+
+is not an isomorphism. This is an elementary algebraic example, not
+a claimed automorphic counterexample to the cited lemma. It proves
+that residue-field equality and characteristic-zero semisimplicity
+alone do not justify that inference. A universal integral Galois
+parameter or an additional Hecke-image argument could supply the
+missing control; none is constructed here for the reducible rank-seven
+system.
+
+For every varying level, semisimple Chebotarev can still supply the
+support statement under the stated Galois-parameter hypothesis. It
+supplies no uniform statement on nilpotent thickness, nor equality
+modulo varpi^m. The fixed-support argument is stronger because it
+identifies the actual acting O-algebras and their eigenideals on one
+fixed module. It must be applied separately to each fixed module
+needed by the proof; it is not automatically uniform over varying
+modules or over an enlarged, independently chosen omission set.
+In the present potential calculation the definite modules are fixed
+in advance, so that stronger route is available in principle. The
+moving indefinite cohomology should continue to use the explicit
+transport/exact-comparison theorems rather than this residue-field
+shortcut.
+
 * Reading ledger and remaining action
 :PROPERTIES:
 :ID: org:01a23eac-33a9-7312-8788-bce5a64dd6ae
