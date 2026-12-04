@@ -73,6 +73,8 @@ reciprocity comparison, and the three nonzero companion twist values.
 It records which geometric theorems and certificates the working proof
 uses, where the fixed levels must be made transferable, and why the
 local pairing at the single raised place contradicts global reciprocity.
+The [[file:review--cold-referee-order-two.org][independent referee report on the assembled proof]] records the recommendation,
+certificate replays and scope of verification.
 
 The [[file:report--central-vanishing-feasibility.org][route comparison]] explains why the critical integer is 3.
 The [[file:review--order-two-chain.org][whole-chain review]] and [[file:review--independent-weak-link-checks.org][weak-link review]] identify the two

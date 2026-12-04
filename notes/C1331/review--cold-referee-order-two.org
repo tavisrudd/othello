@@ -1,0 +1,350 @@
+#+title: Referee report on the assembled order-two proof for Sym^5(176c2)
+#+date: 2026-12-03
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a23f4b-5fcf-7433-a240-564b85cf7be6
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+Major revision before journal acceptance. The proposed result is substantial,
+and the proof has a coherent mathematical architecture. I found no fatal
+algebraic error or failed numerical check in the portions examined. In
+particular, I independently executed the two requested certificates and
+reproduced the recorded local detection exactly. My recommendation concerns
+the conversion of a distributed research proof into a precise, independently
+assessable paper, together with a clearly delimited verification of its
+substantial imported geometry. It is not a finding that the claimed order is
+false, or that one must conduct another numerical search to establish it.
+
+The argument should be presented as a theorem with a linear proof and explicit
+intermediate propositions. As supplied, the reader must reconcile current
+claims with linked notes that still describe the same gates as unresolved.
+That is a material obstacle in a proof which replaces parts of a published
+argument for a reducible odd residual representation. I would welcome a
+revised submission; I do not recommend rejection of the mathematical project.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a23f4b-5fcf-7433-a240-564a593ad35c
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+For E: y^2 = x^3 - x^2 - 77x + 289, the manuscript claims
+ord_(s=3) L(Sym^5 E,s) = 2 in arithmetic normalization. Its decisive ingredient
+is exact central vanishing, not the small numerical central value. A rational
+Fano cycle gives a nonzero 29-adic Selmer class. Assuming central nonvanishing
+after base change to F = Q(sqrt(3),sqrt(-11)), an auxiliary unitary period,
+level raising, and a global reciprocity pairing contradict that class. Three
+nonzero companion twist values return the vanishing to Q. The positive root
+number and a nonzero second derivative then give exact order two.
+
+The useful additional contributions include the two-trace identity at 71,
+the disconnected spectral-reconstruction lemma, the use of an order-seven
+inertia projector on a fixed odd lattice, and a careful separation of
+integral nearby-cycle comparison from rational packet identification. These
+are mathematical assertions with independent interest, and deserve named
+statements in the eventual paper.
+
+The seven-adic Selmer dimension is a separate imported theorem. It is not
+needed to prove the analytic order and should remain a corollary-level
+comparison. There is no valid shortcut from two seven-adic classes alone to
+the asserted analytic order, and the supplied proof correctly avoids one.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a23f4b-5fcf-7433-a240-564944285f8e
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+An exact positive-order result for this non-CM symmetric fifth, supported by
+explicit cycles, would be an interesting example of the predicted connection
+between motivic cohomology and special values. The result is much stronger
+than an apparent double zero. I have not carried out a literature survey
+sufficient to claim priority or uniqueness among known examples.
+
+The work establishes neither a 29-adic Selmer upper bound nor a regulator
+formula. The coefficient approximately 20.0733956 is an analytic Taylor
+coefficient; calling it a verified regulator or a full Bloch–Kato leading-term
+formula would exceed the proof. The current assembly makes this distinction.
+
+* Correctness assessment
+:PROPERTIES:
+:ID: org:01a23f4b-5fcf-7433-a240-5648c3bf0aef
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+** The explicit class and the finite calculation
+:PROPERTIES:
+:ID: org:01a23f4b-5fce-730a-a83f-455041109a94
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+The fresh recount gives counts 6027 and 4116 and logs 81 and 63 for each of
+the markings 29 and 42. Its complete JSON output is byte-identical to the
+recorded file. The GP calculation verifies the conjugation identity, all
+100 polynomial coordinates of the oriented contraction, graph-to-trace
+ratio 28 modulo 29, graph logarithm 8, and final point (20,32) of order 29.
+Since #E(F_71)=87 has 29-adic valuation one, that point survives in the
+Kummer quotient. A separate fresh invocation of the supplied Jacobian-ideal
+smoothness check passes on both reduced cubics.
+
+I read the K1 enumerator and its fixed-class wrapper. The reduced-echelon
+charts cover all lines; the main-chart linear elimination includes the
+linear, quadratic, identically zero, and degenerate fallback cases. At this
+small prime the integer array calculations have ample range. The wrapper
+checks orbit lengths, Frobenius compatibility, total counts, and transverse
+chord evaluations. This is a meaningful replay, although it does not replace
+an independent derivation of every shared incidence formula.
+
+The two-trace proof supplies a valid way to avoid solving for an unknown cup
+form from the measured data. I checked its use of the two-sided central
+projector and the polynomial identity against the executable calculation.
+The supplemental Fano sections explain the geometric scale four through the
+degree-16 calibration, the polarization, and the index-two exterior-square
+comparison. The same denominators are units at 29. The based versus unbased
+star correction is also addressed there: its four distinct indices force
+the relevant geometric cup expression to vanish. This detail should be
+cited in the 29-adic statement rather than silently inherited from a
+seven-adic theorem.
+
+The order-1653 point test for the isogeny identity is legitimate with the
+stated degree argument. Agreement on its cyclic subgroup gives more than
+300 kernel points, whereas a nonzero difference of the two degree-75 maps
+has degree at most 300. It is not merely a heuristic equality at one point.
+
+The determinant test at 5, followed by restriction and corestriction, is the
+right way to ensure that a detected integral class survives rationally and
+over F. I accepted the recorded determinant and bad-place rigidity inputs;
+I did not execute their separate admissibility program.
+
+** Representation and integral comparison
+:PROPERTIES:
+:ID: org:01a23f4b-5fce-730a-a83f-454f188473ff
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+The disconnected reconstruction theorem is persuasive under its stated
+hypotheses. Equality of the regular Hodge–Tate multiset recovers multiplicities
+on the connected torus; the exposed highest-weight argument addresses other
+components; the relative scalar of order seven eliminates the remaining
+finite-character ambiguity. The counterexample supplied without that scalar
+hypothesis explains why this last step is necessary. The theorem itself does
+not supply the Hodge, packet, or scalar-inertia inputs, and the application
+must keep those obligations visible.
+
+The fixed Hecke-image argument is stronger than equality of residue fields:
+including the eigencharacter in a finite O-module gives an actual finite
+set of generators. This can justify omission of the moving prime on each
+fixed module. It does not apply uniformly to arbitrary moving modules. The
+assembly respects that distinction by using odd transport and the even
+integral comparison separately.
+
+The odd projection argument also handles unequal multiplicities correctly.
+The average (1/7) sum_(j=0)^6 h^j is integral and projects to the trivial
+isotypic summand on the torsion-free quotient. Its global equivariance follows
+from its rational action, not from an unjustified centrality assertion for h.
+The lift multiplied by a fixed torsion annihilator gives a functorial bounded
+loss after reduction and cohomology.
+
+The filtered-product argument is a useful strengthening of the cited source
+proof. Degeneration alone would not identify integral graded pieces.
+Repeating incidence over the residue field, proving freeness, and using
+saturation plus the rational weight filtration addresses that issue. With its
+factor inputs granted, one surviving residual-one graded piece does force
+scalar Frobenius on the relevant block; it leaves no place for an extension
+between two such pieces. The subsequent singular-quotient lemma then applies
+to arbitrary eigenideals and modulus. Eigenvalues or semisimplifications alone
+would not suffice, as the report correctly emphasizes.
+
+The moving-even report puts nonvanishing before application of the raised
+R=T theorem, and uses finite length of the congruence ring in its final rank
+comparison. This is the right logical order. I compared its D0–D4 formulation
+with the primary theorem statement, including the quantifier over all
+subordinate levels. I did not re-prove patching or all local rigidity claims.
+
+** Reciprocity and analysis
+:PROPERTIES:
+:ID: org:01a23f4b-5fce-730a-a83f-454e493f7d79
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+The affine prime-selection argument fixes the period system before varying
+the modulus and preserves a nonzero cocycle projection on the same raising
+line. Its use of the prime-to-29 component and the factor two on squaring is
+consistent with the displayed residual spectra. The final contradiction has
+the correct uniformity: the four losses a,b,c,d are fixed, and the moving
+pairing has exponent at least m-a-b-c. Coefficient-valued reciprocity is
+necessary; one fixed scalar trace need not preserve this exponent.
+
+The assembly uses only the valuation of the period identity. Thus the
+identified U versus U^(-1) discrepancy in the source formula is harmless
+provided the chosen operator is a unit, as the argument requires. The second
+place above the same rational raising prime is correctly included among the
+unraised good places.
+
+Given central vanishing over F, the final analytic deduction is sound.
+Artin factorization, nonzero companion factors, the positive sign, and a
+nonzero second derivative imply exactly order two. The sharper coefficient
+bound is obtained only after setting the independently proved central value
+to zero. I read the contour-error explanation and the two analytic programs;
+I did not rerun their long coefficient sums or independently validate PARI's
+ramified Euler-factor construction.
+
+* Major comments for revision
+:PROPERTIES:
+:ID: org:01a23f4b-5fce-730a-a83f-454d6cfedd02
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+1. Replace the mutable network of reports by a linear theorem chain. State
+   separately the 29-adic class theorem, the actual packet comparison, the
+   integral comparison/reciprocity proposition, and the analytic deduction.
+   For each, distinguish external theorems from new lemmas and list exact
+   hypotheses. Linked reports saying that central vanishing remains
+   conditional should be labelled as superseded arguments or rewritten to
+   state their present logical role. This is especially important for the
+   integral-boundary and strata addendum texts.
+
+2. Isolate the reducible-odd extension as a precise proposition. The real
+   burden is not a new invocation of Peng's rank-zero theorem: it is the
+   supplied replacements for actual packet comparison, integral transport,
+   coefficient quotients, and period detection. Give one commutative diagram
+   from the geometric Abel–Jacobi class through the nearby-cycle cokernel to
+   H^1_s(F_w,M/JM), then through the fixed odd projection and even coordinate
+   map to the Tate dual of the named class. Specify the level, coefficient
+   ring, twists, eigenideal, and source of every arrow. This would make the
+   claimed verification of all hypotheses assessable without reconstructing
+   it across many notes. I am requesting an explicit assembly of arguments
+   already proposed, not asserting that this diagram cannot commute.
+
+3. State the local finite-condition result for the projected class as its
+   own lemma. The rational regulator, passage to the integral inverse image,
+   Fontaine–Laffaille reduction, and functorial coefficient projection are
+   distinct operations. The fixed-Hecke report gives the intended argument;
+   its precise hypotheses should accompany the maps used in the final
+   contradiction, including at the other place over the raising rational
+   prime. Identify d and its independence of the moving level without
+   requiring its numerical value.
+
+4. Publish a minimal reproducibility package for the order-two theorem.
+   State the 29-adic version of the graph theorem explicitly, including the
+   scale-four calibration, smoothness, and based-star correction. Pin the GP
+   file itself as well as the recount and its dependencies. The analytic
+   appendix should separate ball-arithmetic error control from the trusted
+   local-factor/conductor input. A hash check establishes file identity,
+   not the correctness of an analytic theorem or an implementation.
+
+* Minor comments and exposition
+:PROPERTIES:
+:ID: org:01a23f4b-5fce-730a-a83f-454c3985f1f6
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+- Use distinct notation for the coefficient field, the common Galois kernel,
+  and compact levels. Several linked arguments use K for different objects.
+- State whether Frobenius is arithmetic or geometric at each comparison;
+  keep the norm p on F^+ distinct from p^2 on F. The existing calculations
+  can support a short normalization table.
+- The two-trace polynomial certificate is clearer than a full measurement
+  matrix for this application and should be the main local calculation.
+- Keep the seven-adic basis assertion outside the proof of analytic order.
+- Replace task identifiers and audit language by theorem and lemma references
+  in the journal version. Record exact versions of preprints whose numbering
+  or hypotheses differ between versions.
+- A direct graph intersection at 71 would provide useful extra independence,
+  but I do not regard its absence as a logical defect in the two-trace proof.
+
+* Direct verification record
+:PROPERTIES:
+:ID: org:01a23f4b-5fce-730a-a83f-454b94b1e094
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+The original checkout was used only for executable certificates, their
+sources/data/manifests, and this report. Mathematical prose was read from the
+blinded packet, including the two supplied Fano sections. I did not consult
+original reviews, logs, Git history, or original-checkout mathematical notes.
+No proof file was edited and no commit was made.
+
+PARI/GP was version 2.17.3; SageMath was 10.9. The following commands exited
+successfully. Paths in this block are execution details for this review.
+
+#+begin_src sh
+# Working directory /tmp:
+nix shell nixpkgs#pari -c gp -fq /home/tavis/src/othello/notes/C1331/graph-two-traces-71.gp
+nix shell nixpkgs#sage -c sage -python /home/tavis/src/othello/notes/C1331/recount-two-traces-71.py > /tmp/c1331-cold-recount.json
+
+# Working directory /home/tavis/src/othello:
+cmp /tmp/c1331-cold-recount.json notes/C1331/recount-two-traces-71.json
+sha256sum -c notes/C1331/recount-two-traces-71.sha256
+
+# Working directory /home/tavis/src/othello/notes/C1308:
+sha256sum -c cm_transfer.sha256 -c central_derivative.sha256 -c selmer_29.sha256
+sha256sum -c rational_pair_97.sha256
+sha256sum -c twist_fixed_lines.sha256
+#+end_src
+
+Every listed manifest entry passed. The additional smoothness replay was:
+
+#+begin_src sh
+nix shell nixpkgs#sage -c sage -python -c 'import runpy; from sage.all import GF; p=runpy.run_path("/home/tavis/src/othello/papers/sym5-fano-selmer/verification/elliptic-factor.py"); C,_=p["cubic_identity"](); [p["check_smooth"](C, GF(71), GF(71)(6)/(GF(71)(s)-1)) for s in (29,42)]; print("Both cubics smooth at 71")'
+#+end_src
+
+The exact printed result was “Both cubics smooth at 71”. The fresh recount
+also reproduces the dependency hashes in the tracked JSON. It remains a
+replay of the supplied geometry and software, not an independent
+implementation of the entire cycle calculation.
+
+* Imported results and reading boundary
+:PROPERTIES:
+:ID: org:01a23f4b-5fce-730a-a83f-454a5c54ee75
+:ADDED: [2026-12-03 Thu 21:23]
+:END:
+
+No external paper was read completely for this review. Direct partial primary
+reading, from the supplied literature cache, covered:
+
+- [[https://arxiv.org/abs/2509.18615v1][Peng]]: the statement and relevant coefficient/projection/local-condition
+  portions of Theorem 3.9.2, and Propositions 3.7.7–3.7.8.
+- [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu]]: the incidence and comparison portion of the
+  proof of Lemma 7.2.5, Definition D.2.1, Lemma D.2.2, and the statement
+  of Proposition D.2.3. The local charts and complete reciprocity proof
+  were not independently checked.
+- [[https://arxiv.org/abs/2108.06998v1][Liu et al., deformation paper]]: Theorem 3.6.3 and Remark 3.6.4,
+  particularly D0–D4 and nonvanishing. The patching proof was not read.
+- [[https://arxiv.org/abs/2505.04329v2][Yang–Zhu]]: Example 1.3, Conjecture 1.4, and Theorem 1.5. These
+  support the genericity and dimension-range application; the proof of
+  the theorem is imported.
+
+The following external inputs were accepted at the level of the precise
+statements and applications given in the blinded reports, without a fresh
+primary proof audit: Lee's partial Frobenius relation; KMSW and Chen–Zou
+packet/spectrum results; Atobe's real labels; Patrikis–Taylor's companion
+irreducibility and Varma's ramified compatibility; the local and global theta,
+GGP, compact-induction and globalization inputs used by Peng; Liu's potential
+map theorems; the remaining LTXZZ strata, local intertwiner, deformation and
+incidence theorems; the Nizioł and Nekovář–Nizioł regulator inputs and
+Fontaine–Laffaille finite-condition comparison; symmetric-power functoriality,
+solvable base change, functional equations and local L-factor normalization.
+The classical Fano/Albanese, index-two cup-product, Néron-model and cycle-class
+functoriality inputs were likewise accepted through the supplied Fano proof.
+These are imports, not results established by the numerical replay.
+
+The calibration witness program, original five-log selmer_29 calculation,
+admissibility_29, selmer_37, the other seven-adic line calculations, and the
+analytic central_derivative and cm_transfer sums were not rerun. Their
+relevant manifests passed as described above; I inspected the analytic
+programs and the original selmer_29 wrapper/dependency to locate its
+smoothness and determinant checks. The calibration mathematics was read,
+but its computer witness was accepted from the supplied certificate. I did
+not independently review or replay the separate seven-adic Selmer upper-bound
+and basis theorem, which is unnecessary for the analytic-order implication.
+
+Thus my positive assessment is strongest for the explicit local detection,
+the self-contained algebraic comparison lemmas, and the final reciprocity
+and analytic implications. The comprehensive validity of all substantial
+imported automorphic and geometric applications is not independently
+certified by this report. The revised paper should make that dependence
+transparent while presenting its new arguments as proofs rather than as a
+sequence of status reports.
