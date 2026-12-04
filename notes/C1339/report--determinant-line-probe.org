@@ -16,6 +16,8 @@ Here and below \(A,B\) denote the seven-adic Abel–Jacobi images when used in a
 
 [Imported, specialized below] There is a bounded cyclotomic \(7\)-adic \(L\)-function for this precise rational motive, with a nonzero ordinary interpolation factor at the trivial character. [Conditional] Burns–Venjakob give an explicit leading-term formula with both the real and the \(p\)-adic height determinants, subject to zeta and epsilon isomorphisms and nondegeneracy. Identifying their determinant-line element with the automorphic measure in the same period normalization remains an additional input. None of the tested cycle formulas yields the desired scalar from the two Fano cycles. All external sources were read in part (full-text read count zero). The [[*Primary-source ledger][reading ledger]] gives the exact passages.
 
+[Proved, from Paper B and the finite checks linked below] Fix an eligible division-field Frobenius class modulo 49. Each given homogeneous relation between the two residual graph values still occurs with relative density 1/7. The same analysis of local inputs completes the Tamagawa factor at eleven, 1620/1331 in the Stage 1 normalization. At seven the ordinary interpolation multiplier is 18 modulo 49. The original eight-line descent cannot supply the next digit of the local minor by lifting its evaluation map. The [[*Structure search on the certified primes and the first lift to 49][structure search]] gives the proofs and three replays.
+
 * The ordinary refinement and its interpolation factor
 :PROPERTIES:
 :ID: org:01a2419a-e513-70c0-86b8-e1a49090a4e6
@@ -128,6 +130,96 @@ The zeta and local epsilon isomorphisms of their Conjectures 4.1 and 6.1 are inp
 | Does ordinarity remove an artificial zero? | [Proved] All six interpolation factors at seven are units. | Determine the cyclotomic order independently of the complex order. |
 | Could a different prime or a second parameter make a Stark or GGP theorem apply? | [Proved] The highest-weight obstruction is independent of the coefficient prime. A first derivative cannot extract a double zero. | A higher-rank reciprocity law with two geometric directions and a proved comparison of periods. |
 | What is the smallest missing global input? | [Conditional] The cyclotomic height may be degenerate despite independent local logs. | Compute its first Bockstein. If degenerate, higher Bocksteins replace the simple determinant. |
+
+* Structure search on the certified primes and the first lift to 49
+:PROPERTIES:
+:ID: org:01a241a7-0f8d-7711-bf4c-047b311c09c4
+:ADDED: [2026-12-04 Fri 08:23]
+:END:
+
+** Measured graph rows and the involution
+:PROPERTIES:
+:ID: org:01a241a7-0f8d-7711-bf4c-047afceae6b7
+:ADDED: [2026-12-04 Fri 08:23]
+:END:
+
+[Imported] In the lexicographic generators of Paper B §3, the complete geometric rows on the named cycles, together with the held-out descent prediction, are as follows. No additional prime was scanned. The [[file:graph-structure/README.md][native replay]] also includes the two markings at each source before transport.
+
+| \(p\) | \((\log\Lambda_p(A),\log\Lambda_p(B))\) | \(p\bmod7\) | \(a_p\) | Frobenius orbits on the eight residual lines | Provenance |
+|-------+--------------------------------------------+-------------+---------+-----------------------------------------------+------------|
+| 23 | \((0,1)\) | 2 | 3 | \(1,1,3,3\) | geometric |
+| 97 | \((3,0)\) | 6 | −7 | \(1,1,2,2,2\) | geometric |
+| 653 | \((5,2)\) | 2 | 3 | \(1,1,3,3\) | geometric; independent of the K2 fit at 23 and 97 |
+| 103 | \((0,0)\) | 5 | −8 | \(1,1,6\) | K2 predicts both zeros; no geometric measurement |
+
+[Proved] All four primes split in the quadratic marking field. In the fixed generators at 23 and 653 the change in the measured pair is \((5,1)\). Thus \(A+2B\) is the only projective linear combination with equal displayed logarithm at the two primes. An independent change of generator at each prime can change that equality. Even allowing those changes, the two projective rows are different. Elliptic trace, mod-seven Frobenius conjugacy and this splitting data cannot recover the row.
+
+[Proved by finite search] Native Ergodis gives rank two for the three-prime matrix with six feature columns (residue, reduced trace, splitting indicator, order, two conjugacy indicators). Appending both logs raises the rank to three. Up to nonzero scalar and relations internal to the features, the sole mixed identity in these orientations has left side \(A+2B\), taking values 2 and 3 on the two observed Frobenius types. On the twelve root-curve rows before transport, adding the root log to the five raw coordinates leaves rank five. On these rows the root log is \(2r_3+5r_4+3r_5\). The six differences of opposite square-root markings occupy one line per residue and are killed by the corresponding detector. Evolve's two-coordinate description of that invariance passed all 98 held-out perturbations at 653 after training on 196 perturbations at 23 and 97. This tests the specified finite perturbations; the number of independent geometric primes remains three.
+
+[Proved] At 653 the two root-curve logs are \((1,2)\); their transport multipliers \((5,1)\) give \((5,2)\) on \(E\). In the fitted K2 unit coordinates the anti-diagonal condition is equality of the two unit evaluations. The parameter involution \(u\mapsto-u\) carries the cycle pair to \((A,-B)\); it sends the observed anti-diagonal to the diagonal. This is a change of the chosen cycle pair, distinct from exchanging the two square-root markings in a half-trace. The involution permutes the possible projective directions and picks neither of these two.
+
+** Relative density with the division-field Frobenius held fixed
+:PROPERTIES:
+:ID: org:01a241a7-0f8d-7711-bf4c-0479e7b475d6
+:ADDED: [2026-12-04 Fri 08:23]
+:END:
+
+[Proved, using Paper B] Write \(T=\operatorname{Sym}^5 T_7(E)(-2)\), \(W=T/7T\), and \(L_n=\mathbf Q(E[7^n],\sqrt{-11})\). Fix \(n\ge2\) and any conjugacy class in \(\operatorname{Gal}(L_n/\mathbf Q)\) imposing Paper B's eligibility conditions: \(p\not\equiv1\bmod7\) and \(v_7(\#E(\mathbf F_p))=1\). The conjugacy class of any one of the three measured primes qualifies. Here the functional is the cohomological graph map of Paper B's graph-functional theorem (1), which exists for every eligible good prime. The shorter finite detector used to measure a row has an additional span condition. Conditional on this class, for any fixed \((s,t)\ne(0,0)\) in \(\mathbf F_7^2\),
+\[
+ \begin{aligned}
+ \mathrm{dens}\{s\Lambda_p(A)+t\Lambda_p(B)=0\}&=1/7,\\
+ \mathrm{dens}\{\Lambda_p(A)=\Lambda_p(B)=0\}&=1/49.
+ \end{aligned}
+\]
+Each specified nonzero projective direction therefore has relative density \(6/49\). These events are independent of the choice of a discrete-log generator at \(p\). This rules out explanations forcing either zero or the cancellation from these division-field and quadratic splitting data, even when the 49-division Frobenius is prescribed. It does not assert equidistribution subject to an exact integer trace or to the Frobenius of the Selmer-class extension itself.
+
+1. [Imported / proved] Paper B §§3–4 give independent classes \(\bar A,\bar B\in H^1(\mathbf Q,W)\) and full residual elliptic image \(\mathrm{GL}_2(\mathbf F_7)\). The module \(W\) is absolutely simple: over any extension of \(\mathbf F_7\), the diagonal matrices \(\mathrm{diag}(a,1)\) separate the six monomial weights. The two elementary unipotents connect all six, since degree five is less than seven and the binomial coefficients in the expansion of a fifth power are units. The determinant twist does not affect simplicity.
+2. [Proved] Write \(G_n=\operatorname{Gal}(L_n/\mathbf Q)\). A lift of residual \(-I\) in its elliptic component has the form \(-I+7D\); its \(7^{n-1}\)-st power is \(-I\bmod7^n\). The quadratic component commutes with everything. Thus \(G_n\) contains a central element acting by \(-1\) on \(W\). For any cocycle \(z\) on \(G_n\), equality of the cocycle identities for \(hg=gh\) with \(h\) this element shows that \((h-1)z(g)=(g-1)z(h)\). Since \(h-1=-2\) on \(W\), \(H^1(G_n,W)=0\). Inflation–restriction now gives independence after restriction to \(G_{L_n}\).
+3. [Proved] On that subgroup the restricted pair is a homomorphism to \(W^2\). Its image is a \(G_n\)-submodule. A proper submodule of the semisimple module \(W^2\) is killed by a nonzero equivariant map \(W^2\to W\); every such map is a scalar linear combination of the two projections. This would contradict independence. Thus the image is all \(W^2\). In fact the two integral cocycles restricted to \(G_{L_n}\) have joint image all of \((T/7^nT)^2\) at level \(7^n\): the action there is trivial, so their image is a submodule, and its reduction is the full \(W^2\) just proved. Apply Nakayama. At \(n=2\) this gives a genuine statement about both classes modulo 49, without using any induced-module lift.
+4. [Proved] Over each fixed group element above the prescribed linear data, the two residual translation coordinates range over \(W^2\) with equal multiplicities. An unramified cocycle value at Frobenius is read modulo \((g-1)W\). Paper B §3, “Which functional is measured”, shows that graph contraction reads a nonzero multiple of the monomial with two factors from the \(p\)-eigenline and three from the 1-eigenline. Its coefficient contains \((p-1)^2/10\), a unit. The determinant twist identifies that monomial line with the 1-eigenline of \(E[7]\); other fixed monomials may exist. Hence every pair in the square of that one-dimensional line has equally many preimages. The zero and projective relations above define unions of conjugacy classes, since conjugation changes cocycle representatives by a coboundary and transports both coordinates by the same isomorphism. Eligibility is constant on the linear class by \(\#E(\mathbf F_p)=\det(1-\mathrm{Frob}_p)\) modulo 49. The finite Galois Chebotarev theorem gives the stated relative densities after finitely many bad primes are discarded. Paper B §6 uses a related affine translation for a single class at a different coefficient prime. Here both translations are retained and counted.
+
+** The full local factor at eleven
+:PROPERTIES:
+:ID: org:01a241a7-0f8d-7711-bf4c-04782dfa39a1
+:ADDED: [2026-12-04 Fri 08:23]
+:END:
+
+[Proved, computer-assisted] For the lattice and volume of [[file:normalization.org][Stage 1]], the off-diagonal factors \(c_{11,\ell}\) at \(\ell=2,3,5,7\) are respectively \(4,81,5,1\). The full Tate-dual lattice gives the same four orders. For all other \(\ell\ne11\) the order is one. Together with the imported diagonal valuation \(v_{11}(c_{11,11})=-3\), this gives \(c_{11}=1620/1331\) in this normalization. The local contribution to the height of two representatives remains a separate arithmetic intersection.
+
+[Proved] Let \(I=I_{11}\), \(D=V/T\), \(D_0=V^I/T^I\), \(C=H^1(I,T)_{\rm tors}\), here with coefficient prime \(\ell\ne11\). The invariants sequence gives \(0\to D_0\to D^I\to C\to0\). Frobenius acts on the divisible line \(D_0\) by \(11^3\), so \(F-1\) is surjective on it. Taking Frobenius invariants yields
+\[
+ c_{11,\ell}=\#(D^I)^F/\#D_0^F=\#C^F.
+\]
+This is the off-diagonal quotient in Stage 1; off-diagonal rational finite cohomology is zero. In the Tate basis, inertia sends \(y\mapsto y+3x\). On cocycles evaluated at a tame generator \(F\) acts on coinvariants as \(F_{\rm coeff}/11\), since \(F^{-1}\tau F=\tau^{1/11}\). Omitting this divisor computes a different fixed group. The raw index of the inertia image in its saturation is \(29160=3^5\cdot5!\). Taking Frobenius-fixed points changes its primary orders \((8,729,5)\) to \((4,81,5)\). The computation includes the unit in the Tate parameter and uses the inverse-transpose action with twist on the dual. Native prime-field ranks on successive digits give the indices. A separate stacked-equation calculation imposes inertia and coefficient Frobenius directly on invariant cosets. These two methods check the twist independently. [[file:inertia-at-11/README.md][Matrices, native ranks, Evolve control and replay]]
+
+** What the first digit lift can detect
+:PROPERTIES:
+:ID: org:01a241a7-0f8d-7711-bf4c-047703a88876
+:ADDED: [2026-12-04 Fri 08:23]
+:END:
+
+[Proved, computer-assisted] For the ordinary scalar in the interpolation formula, the two dual Frobenius triples pair the factors into a square. Modulo 49 the outer pair is 1. The remaining factors give
+\[
+ \alpha=26,\qquad
+ \big((1-7\alpha^{-3})(1-\alpha^{-1})\big)^2=18\pmod {49}.
+\]
+The actual residual local minor from rows 13 and 19 is 1 modulo seven. Permitting all lifts of its four entries gives precisely \(1,8,15,22,29,36,43\bmod49\); there is no singled-out digit at this level of input. The measured graph targets at the eligible primes themselves have exponent seven.
+
+[Proved] The eight residual lines cannot simply be reused at level 49. Choose coordinates so an inertia transvection congruent to the identity modulo seven acts on forms by \(Y\mapsto Y+7tX\) and leaves \(X\) fixed. Inertia at eleven supplies \(t\ne0\bmod7\) after taking a suitable power. This element fixes each residual line. Choose one of those lines transverse to its fixed axis. For a lift \(L\) of the evaluation at \((1,0)\), write \(u=L(X^5)\equiv1,\ v=L(X^4Y)\equiv0\bmod7\). Evaluation and its translate on these two monomials have minor \(7tu^2=7t\bmod49\). Thus the lifted evaluations cannot span one character line. This excludes lifting the marked eight-line evaluation map equivariantly, even allowing a new scalar character. Larger line sets, other representations and global cochain computations remain possible. Native Ergodis checked all 343 triples of \((t,u,v)\). Evolve recovered the vanishing criterion \(t=0\) on 245 training and 98 held-out triples. The [[file:determinant-mod49/README.md][mod-49 replay]] checks both determinants and the ordinary multiplier. None computes the Bockstein of the Fano classes.
+
+** Computation boundary and mystery ledger
+:PROPERTIES:
+:ID: org:01a241a7-0f8c-7527-94d0-71a750cf142e
+:ADDED: [2026-12-04 Fri 08:23]
+:END:
+
+- [Imported / numerically checked] The existing Stage 1 PARI bundle computed the complex derivative, analytic conductor checks and real elliptic periods. Native Ergodis' finite-field ranks, relational arithmetic and Evolve's finite predicate search have no implemented evaluation of that complex analytic continuation or archimedean periods. Its original GP runs preceded the tool-order addendum.
+- [Proved, computer-assisted] The preceding local-log bundle uses GP's maximal integral basis, ideal prime decomposition, ray residue-unit presentations and exact discrete logarithms for the degree-48 field. Its original GP run also preceded this addendum. The finite projections and minor tests are suitable for Ergodis; recovering the marked finite local unit groups from the global polynomial requires the number-field routines. No new prime scan or high-precision analytic run enters this section.
+- [Proved / diagnostic] For the addendum, finite-field rank and relation searches, the local Smith lengths and finite-ring lifts use native Ergodis. Evolve is tested only on specified finite families, followed by exact checks. An exploratory Smith calculation preceded the working native inertia adapter. The acceptance replay runs native digit ranks first, Evolve second and independent integer-minor verification last. GP's optional Smith normal form provides an independent algorithm for the integral presentation. Sage is unnecessary here.
+- [Proved] The density calculation settles whether a *prescribed* row type is forced by the stated division-field and marking-field data. The individual unit evaluations explaining which lift of Frobenius occurs at 23, 97 or 653 are still arithmetic data. At 103 two vanishing descent evaluations supply the joint-zero prediction. An independent geometric evaluation at that prime is still missing.
+- [Conditional] A nonzero local log wedge at seven and a known unit interpolation factor are compatible with a degenerate global height. The missing computation is still the global cyclotomic Bockstein, including its local conditions and normalization.
+
+[Imported] Additional sources, partial reads: J. S. Milne, /Abelian Varieties/, v2.0, IV, §3, Theorem 3.3 (finite Chebotarev), [[https://www.jmilne.org/math/CourseNotes/AV.pdf][author PDF]], cache =author:Milne-AV-2008=, SHA-256 =f5ca4e63e5092a4b102daad1470e4cbed5fe8f82115e3a28c8881e3f67f6aaef=. Dummigan–Watkins, published §4, pp. 140–142, Proposition 4.2 and equations (3),(4), cache =10.4310/PAMQ.2009.v5.n1.a4=, SHA-256 =21b3629bafcf1b9814a94126ef563254c7dc9bf3bb07de106f792c07927f490c=. The checks on the graph contraction, the induced-module map and full residual image use Paper B §§3–4. No claim of priority is made for the density corollary.
 
 * Primary-source ledger
 :PROPERTIES:

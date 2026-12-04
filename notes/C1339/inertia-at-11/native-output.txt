@@ -1,0 +1,50 @@
+ordinary b=0 p=2 raw_ranks=[3, 1, 1] fixed_ranks=[3, 2] raw=8 fixed=4
+ordinary b=0 p=3 raw_ranks=[0, 4, 1] fixed_ranks=[2, 2, 1] raw=729 fixed=81
+ordinary b=0 p=5 raw_ranks=[4, 1] fixed_ranks=[4, 1] raw=5 fixed=5
+ordinary b=0 p=7 raw_ranks=[5] fixed_ranks=[5] raw=1 fixed=1
+dual b=0 p=2 raw_ranks=[3, 1, 1] fixed_ranks=[3, 2] raw=8 fixed=4
+dual b=0 p=3 raw_ranks=[0, 4, 1] fixed_ranks=[2, 2, 1] raw=729 fixed=81
+dual b=0 p=5 raw_ranks=[4, 1] fixed_ranks=[4, 1] raw=5 fixed=5
+dual b=0 p=7 raw_ranks=[5] fixed_ranks=[5] raw=1 fixed=1
+ordinary b=1 p=2 raw_ranks=[3, 1, 1] fixed_ranks=[3, 2] raw=8 fixed=4
+ordinary b=1 p=3 raw_ranks=[0, 4, 1] fixed_ranks=[2, 2, 1] raw=729 fixed=81
+ordinary b=1 p=5 raw_ranks=[4, 1] fixed_ranks=[4, 1] raw=5 fixed=5
+ordinary b=1 p=7 raw_ranks=[5] fixed_ranks=[5] raw=1 fixed=1
+dual b=1 p=2 raw_ranks=[3, 1, 1] fixed_ranks=[3, 2] raw=8 fixed=4
+dual b=1 p=3 raw_ranks=[0, 4, 1] fixed_ranks=[2, 2, 1] raw=729 fixed=81
+dual b=1 p=5 raw_ranks=[4, 1] fixed_ranks=[4, 1] raw=5 fixed=5
+dual b=1 p=7 raw_ranks=[5] fixed_ranks=[5] raw=1 fixed=1
+stacked simultaneous-invariance cross-check
+ordinary b=0 p=2 stacked_ranks=[3, 3] total=8 line=2 quotient=4
+ordinary b=0 p=3 stacked_ranks=[3, 2, 1] total=81 line=1 quotient=81
+ordinary b=0 p=5 stacked_ranks=[4, 2] total=25 line=5 quotient=5
+ordinary b=0 p=7 stacked_ranks=[5, 1] total=7 line=7 quotient=1
+dual b=0 p=2 stacked_ranks=[3, 3] total=8 line=2 quotient=4
+dual b=0 p=3 stacked_ranks=[3, 2, 1] total=81 line=1 quotient=81
+dual b=0 p=5 stacked_ranks=[4, 2] total=25 line=5 quotient=5
+dual b=0 p=7 stacked_ranks=[5, 1] total=7 line=7 quotient=1
+ordinary b=1 p=2 stacked_ranks=[3, 3] total=8 line=2 quotient=4
+ordinary b=1 p=3 stacked_ranks=[3, 2, 1] total=81 line=1 quotient=81
+ordinary b=1 p=5 stacked_ranks=[4, 2] total=25 line=5 quotient=5
+ordinary b=1 p=7 stacked_ranks=[5, 1] total=7 line=7 quotient=1
+dual b=1 p=2 stacked_ranks=[3, 3] total=8 line=2 quotient=4
+dual b=1 p=3 stacked_ranks=[3, 2, 1] total=81 line=1 quotient=81
+dual b=1 p=5 stacked_ranks=[4, 2] total=25 line=5 quotient=5
+dual b=1 p=7 stacked_ranks=[5, 1] total=7 line=7 quotient=1
+Dummigan-Watkins reduced equations (3) and (4)
+ordinary b=0 p=2 ranks=[3, 2] index=4
+ordinary b=0 p=3 ranks=[2, 2, 1] index=81
+ordinary b=0 p=5 ranks=[4, 1] index=5
+ordinary b=0 p=7 ranks=[5] index=1
+dual b=0 p=2 ranks=[3, 2] index=4
+dual b=0 p=3 ranks=[2, 2, 1] index=81
+dual b=0 p=5 ranks=[4, 1] index=5
+dual b=0 p=7 ranks=[5] index=1
+ordinary b=1 p=2 ranks=[3, 2] index=4
+ordinary b=1 p=3 ranks=[2, 2, 1] index=81
+ordinary b=1 p=5 ranks=[4, 1] index=5
+ordinary b=1 p=7 ranks=[5] index=1
+dual b=1 p=2 ranks=[3, 2] index=4
+dual b=1 p=3 ranks=[2, 2, 1] index=81
+dual b=1 p=5 ranks=[4, 1] index=5
+dual b=1 p=7 ranks=[5] index=1

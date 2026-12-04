@@ -1,0 +1,103 @@
+{
+  "checked": true,
+  "compatible_local_minor_residues": [
+    1,
+    8,
+    15,
+    22,
+    29,
+    36,
+    43
+  ],
+  "determinants_by_t": [
+    [
+      0
+    ],
+    [
+      7
+    ],
+    [
+      14
+    ],
+    [
+      21
+    ],
+    [
+      28
+    ],
+    [
+      35
+    ],
+    [
+      42
+    ]
+  ],
+  "evolve": {
+    "cegar_counterexamples": 0,
+    "cegar_rounds": 0,
+    "corpus": "lift",
+    "holdout_perfect": 1,
+    "holdout_rows": 98,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "transvection",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "proposer": "generic-cegar-constant-conjunction",
+    "selected_invariant_fields": 1,
+    "training_perfect": 78,
+    "training_rows": 245,
+    "training_tested": 949,
+    "tree_depth": 1,
+    "tree_nodes": 3
+  },
+  "lift_count": 343,
+  "local_residual_rows": [
+    3,
+    1,
+    6,
+    0
+  ],
+  "ordinary": {
+    "alpha": [
+      [
+        26
+      ]
+    ],
+    "boundary": [
+      [
+        33
+      ]
+    ],
+    "inner": [
+      [
+        8
+      ]
+    ],
+    "inverse": [
+      [
+        17
+      ]
+    ],
+    "multiplier": [
+      [
+        18
+      ]
+    ]
+  },
+  "source_sha256": "dcd728fe36c8b648de0d68e5e45112df3250394088c9927abf0c85fc8335f8ce"
+}

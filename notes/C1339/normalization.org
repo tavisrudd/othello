@@ -235,8 +235,10 @@ The following evaluations use the preceding integral bases.
   triangular with five successive nonzero pivots proportional to
   \(1,2,3,4,5\), all units. Its image is saturated, so every invariant
   inertia coset lifts to an inertia-invariant vector and the
-  off-diagonal index is one. Only the coefficients 2, 3, 5 at the
-  place 11 require another inertia calculation.
+  off-diagonal index is one. [Proved, Stage 2 addendum] At the remaining
+  coefficients 2, 3 and 5 the indices are 4, 81 and 5. Thus in this
+  volume the local factor at 11 is 1620/1331. The
+  [[file:inertia-at-11/README.md][inertia computation]] also checks the full Tate-dual lattice.
 - [Imported] At 7, good crystalline reduction and \(7>5+1\) give
   \(c_{7,7}=1\) by Dummigan–Watkins §4, p. 140, using
   Bloch–Kato Theorem 4.1(iii), pp. 362–363. For other coefficient

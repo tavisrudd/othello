@@ -1,0 +1,59 @@
+{
+  "schema": "ergodis-private-blind-raw-feature-holdout-v1",
+  "corpora": [
+    {
+      "corpus": "inertia",
+      "training_rows": 40,
+      "holdout_rows": 40,
+      "tree_nodes": 3,
+      "tree_depth": 1,
+      "proposer": "generic-cegar-sparse-exception-dnf",
+      "selected_invariant_fields": 2,
+      "cegar_rounds": 0,
+      "cegar_counterexamples": 0,
+      "training_tested": 914,
+      "training_perfect": 79,
+      "holdout_perfect": 1,
+      "proposed_plan": {
+        "name": "generic-sparse-exception-dnf",
+        "output": "predicate",
+        "program": [
+          {
+            "name": "prime",
+            "op": "field"
+          },
+          {
+            "op": "const",
+            "value": 2
+          },
+          {
+            "op": "eq"
+          },
+          {
+            "op": "not"
+          },
+          {
+            "name": "prime",
+            "op": "field"
+          },
+          {
+            "op": "const",
+            "value": 3
+          },
+          {
+            "op": "eq"
+          },
+          {
+            "op": "not"
+          },
+          {
+            "op": "and"
+          }
+        ],
+        "role": "diagnostic",
+        "schema": "ergodis-attack-plan-v0"
+      }
+    }
+  ],
+  "provenance": "the harness discovers opaque train/holdout pairs and imports no theorem registry, semantic fields, rule graph, predicate, required mask, feature pairing, or theorem-specific seed"
+}
