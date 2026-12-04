@@ -156,10 +156,15 @@ Do not edit the paper or the note until the supervisor accepts the triage.
 
 [2026-12-04] [[file:review--cold-read-2.org][Second cold referee report]] and [[file:triage--cold-read-2.org][disposition of the five major and six minor comments]]. Recommendation: major revision with specialist verification of globalization, packet reconstruction and integral level comparison. The Frobenius at 13 and the Stage 3a height reductions pass this read. The unsent Peng note retains the incorrect coset argument. Further edits await the supervisor.
 
-* TODO Second revision round and corrected Peng note
+* DONE Second revision round and corrected Peng note
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 09:45]
 :ID: org:01a241db-b800-73c7-9940-32d0d0be0afd
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 09:38] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Supervisor accepted triage--cold-read-2.org (d4067bec3); Tavis approved
@@ -174,3 +179,5 @@ revisions and chose Peng as specialist earlier on 2026-12-04.
    separation step, packet reconstruction lemma, integral level comparison
    with bidegree diagram; presentation only). Build, manifests, ledgers.
 Gate: both committed, c check, report ready. No mirror sync, no contact.
+
+[2026-12-04] [[file:gift-peng/gift-note.pdf][Corrected note to Peng]] (83bb16a9c), [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.pdf][revised Paper B]] and [[file:response--second-revision.org][responses to the five major and six minor comments]]. The 69-page paper separates the two globalization evaluations, proves spectral reconstruction in Lemma 6.6, and displays the integral level maps and spectral-sequence bidegrees in Proposition 6.10. The builds, elementary checks and 112 supplement hashes passed. External specialist verification remains open.

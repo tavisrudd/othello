@@ -610,3 +610,17 @@ This is a source check for B21 and the fixed coefficient prime in B18–B19. No 
 | Burns and Flach, *Tamagawa numbers for motives with (non-commutative) coefficients* | §§3.2, 3.4 and 4.3. Height trivialization and the integral determinant-line formulation of the conjecture. | `10.4171/dm/113`, `d9caa72585d3ae77f34fd1798289345ca2d7a0f4284933c1c0945cb0f0994e5b` |
 
 Peng (arXiv:2509.18615v1, partial, cached PDF and author’s arXiv HTML, SHA-256 `795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664`), Lemma 2.3.4, Definitions 3.2.5, 3.6.1 and 5.1.6, Hypothesis 3.2.3, Proposition 3.2.4, Lemma 5.1.7 and Theorem 5.1.8. The cofinite statement and the theorem at an admissible place have distinct quantifiers. Paper B supplies its own inert witness at 13 and its own localized packet and integral arguments. The residual scalar alternative in (Λ4-1) concerns the image modulo 29. The square convention for the inert witness is that of Liu–Tian–Xiao–Zhang–Zhu, *On the Beilinson–Bloch–Kato conjecture for Rankin–Selberg motives*, Notation 2.6.2 (partial, see record 52 for archived source details).
+
+**Second presentation revision (December 2026, targeted source reads).**
+Peng, v1, Proposition 5.1.5 and the archimedean choices in the proof of
+Theorem 5.1.8 prescribe finite compact-induction and real lowest-weight
+data. The extra condition at the split prime 29 is hyperspecial invariance.
+LTXZZ, v3, §6.4, Proposition 6.4.1 and Lemma 6.4.2 supply the integral
+comparison and its characteristic-zero rank count; Lemmas 7.2.5 and
+8.1.7 identify the product bidegrees and the two odd levels. Source
+versions and PDF hashes are in the existing records. Dospinescu,
+Paškūnas and Schraen, §5, equations (35)–(36) and the paragraphs between
+them, identify the common cocharacter at a fixed embedding for a
+group-valued Hodge–Tate representation. The manuscript inverts their
+grading to give the cyclotomic character weight −1. This is a partial
+read of the published text. [Infinitesimal characters in arithmetic families](https://doi.org/10.1007/s00029-025-01045-6).

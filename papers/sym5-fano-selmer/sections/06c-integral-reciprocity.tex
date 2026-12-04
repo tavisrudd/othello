@@ -228,32 +228,53 @@ spectrum above. Theorem~\ref{thm:actual-packet-comparison} supplies
 concentration at every subordinate level, including with larger
 omission sets. These are conditions D0--D4 of the deformation theorem.
 
-The fixed even definite module is nonzero by the period and is
-free of positive rank over the unramified deformation ring.
-In \cite[\S6.4 and Proposition B.3.5(2)]{LTXZZ} its raising
-quotient is the quotient by \(s-p^{-6}\), where \(s\) is the
-distinguished Frobenius root. This is a nonzero congruence ring.
-The inertia filtration piece surjects onto the definite quotient
-and injects into the raised singular cohomology
-\cite[Proposition 6.3.1(4) and Lemma 5.9.3(6)]{LTXZZ}.
-Thus the raised module is nonzero before applying the deformation
-theorem on that side. The actual generic comparison and residual
+Denote the unramified and raised deformation rings by \(R_{\rm unr}\)
+and \(R_{\rm ram}\). Their common congruence quotient is
+\(R_{\rm cong}=R_{\rm unr}/(s-p^{-6})=R_{\rm ram}/(x)\), where \(s\)
+is the distinguished Frobenius root and \(x\) the tame ramification
+parameter \cite[\S6.4 and Proposition B.3.5(2)]{LTXZZ}.
+The fixed definite module \(D\) is nonzero by the period and free
+over \(R_{\rm unr}\); the raising congruence puts \(s-p^{-6}\)
+in the maximal ideal. Write \(H\) for the localized raised middle cohomology
+\(H^5_T(M_6,R\Psi\mathcal O(3))\) at the special maximal level.
+The maps of \cite[Proposition 6.3.1(4) and Lemma 5.9.3(6)]{LTXZZ}
+are
+\[
+ D\otimes_{R_{\rm unr}}R_{\rm cong}
+ \;\longleftarrow\;
+ F_{-1}H^1(I_w,H)
+ \;\longrightarrow\;
+ H_s^1(F_w,H).
+\]
+On the left, the definite Hecke quotient by
+\((p+1)R_{6,p}^\circ-I_{6,p}^\circ\) is the restriction to
+\(R_{\rm cong}\) \cite[\S6.4]{LTXZZ}. The left map is surjective
+and the right map injective. Since the
+left module is nonzero, so is the raised module. This establishes
+nonvanishing before applying the deformation theorem on that side. The actual generic comparison and residual
 absolute irreducibility give a rank-six universal matrix action
 on the raised free module. In detail the universal Galois matrices
 span the full matrix algebra modulo the maximal ideal, hence
 integrally by Nakayama. Relations act by zero on each rational
 Hecke constituent and then on the free integral cohomology. The
 multiplicity module is a summand of a free module over the local
-deformation ring, hence free. The multiplicity ranks on the two
-sides agree by \cite[Proposition 6.4.1 and Lemma 6.4.2]{LTXZZ},
-using transfer at the fixed minimal levels and the special
-invariants at \(\mathfrak p\). The congruence ring has finite
-\(\mathcal O\)-length: the equation on \(s\) imposes the normalized
-pair \(p,p^{-1}\), excluded by spherical temperedness at every
-characteristic-zero point of the unramified ring. Both outer
-modules of the filtration comparison are free of the same rank
-over this ring by the tame calculation of \cite[\S6.4]{LTXZZ}.
-Length equality makes both maps isomorphisms. In particular, the
+deformation ring, hence free. The left outer module is free over \(R_{\rm cong}\) of rank
+\(d_{\rm unr}=\operatorname{rank}_{R_{\rm unr}}D>0\).
+On the raised side let \(\mathcal H\) be the free multiplicity
+module of rank \(d_{\rm ram}\). For the universal rank-six action
+in the cohomological twist, the tame singular quotient is
+\(R_{\rm ram}/(x)\) \cite[\S6.4]{LTXZZ}. The right outer module is
+therefore \(\mathcal H\otimes_{R_{\rm ram}}R_{\rm cong}\).
+The characteristic-zero count in \cite[Proposition~6.4.1 and
+Lemma~6.4.2]{LTXZZ} identifies \(d_{\rm unr}=d_{\rm ram}\):
+it compares the definite eigenspace with one sixth of the raised
+middle-degree eigenspace, using transfer at the fixed minimal
+levels of \cite[Proposition D.2.3]{LTXZZ} and the special
+invariants at \(\mathfrak p\). Finally \(R_{\rm cong}\) has finite
+\(\mathcal O\)-length, since the normalized pair \(p,p^{-1}\)
+is excluded by spherical temperedness in characteristic zero.
+Thus the outer modules have equal finite length, and both arrows
+are isomorphisms. In particular, the
 raised even middle cohomology after specialization at the fixed
 eigencharacter modulo \(\varpi^m\) has the form
 \(R_{0,m}^c\otimes_{A_m} U_m\) with a finite multiplicity module
@@ -261,10 +282,16 @@ eigencharacter modulo \(\varpi^m\) has the form
 \(R_{0,m}^c\simeq T_m^D\) in the cohomological convention
 \cite[proof of Theorem 3.9.2]{Peng}.
 
-On the odd side, the integral Hecke correspondences between the
-hyperspecial and special middle cohomologies commute with Galois
-and Hecke away from \(p\). At the hyperspecial level their composite
-has unit determinant. The intertwiner formula
+On the odd side, write \(H^\circ_1\) and \(H^\bullet_1\) for
+the localized degree-six middle cohomology at the hyperspecial and
+non-hyperspecial special maximal levels, respectively. The integral
+Hecke correspondences
+\[
+ H^\circ_1\xrightarrow{\ a\ }H^\bullet_1
+ \xrightarrow{\ b\ }H^\circ_1
+\]
+commute with Galois and Hecke away from \(p\). At the hyperspecial
+level their composite \(ba\) has unit determinant. The intertwiner formula
 \cite[Proposition B.4.3(1) and Lemma 8.1.7]{LTXZZ} expresses its
 scalar up to a power of \(p\) by a product of factors
 \((\alpha+p)(\alpha+p^{-1})/\alpha\), where \(\alpha\) ranges over
@@ -354,21 +381,43 @@ outer columns \(-1,1\) of the second page vanish in odd rows.
 The second differential between them changes row parity, and
 higher differentials go outside the column range.
 
-Both second pages consequently abut to cohomology concentrated
-in total degree eleven. Torsion in an integral second-page term
-of total degree eleven would contribute by the coefficient
-sequence in total degree ten on the reduced second page. Hence
-the integral terms are free and the filtration is saturated.
+The integral and residual second pages therefore degenerate before
+any comparison between them. Generic cohomology concentration,
+together with the abutment comparison in \cite[Lemma 5.11.2]{LTXZZ},
+leaves exactly the following possible bidegrees on either page:
+\[
+\begin{array}{c|ccc}
+ & i=-1 & i=0 & i=1\\ \hline
+ i+j=11 & (-1,12) & (0,11) & (1,10)
+\end{array}
+\]
+All terms outside total degree eleven vanish; the outer columns also
+vanish in odd rows. In each row the integral first-page complex is
+termwise free, so its coefficient sequence gives
+\[
+ 0\longrightarrow E_2^{i,j}/\varpi
+ \longrightarrow E_{2,\mathrm{res}}^{i,j}
+ \longrightarrow E_2^{i+1,j}[\varpi]\longrightarrow 0.
+\]
+Torsion in an integral second-page term of total degree eleven would
+therefore contribute to the residual page in total degree ten.
+Hence the integral terms are free and the filtration is saturated.
 The tensor of the factor pages also gives a saturated filtration.
 Over the fraction field the rows recover the weight filtration
 from their distinct Frobenius weights at fixed total degree,
 using purity from the ordinary and compact-support comparison
 on the strata. The product map is an isomorphism on abutments
 by \cite[Lemma 5.11.2]{LTXZZ}; it identifies the rational weight
-filtrations and hence the integral ones by saturation. The three
-terms in bidegrees \((-1,12),(0,11),(1,10)\) are accordingly
-\(A_{-1}\otimes B, A_0\otimes B, A_1\otimes B\), with \(B\) the
-odd middle module in twist \(3\).
+filtrations and hence the integral ones by saturation. Writing \(A_i\) for the even terms in bidegrees \((-1,6)\),
+\((0,5)\), and \((1,4)\), respectively, and \(B\) for the odd
+middle term in bidegree \((0,6)\), both with twist \(3\), the
+three product terms are accordingly
+\[
+\begin{array}{c|ccc}
+(i,j) & (-1,12) & (0,11) & (1,10)\\ \hline
+E_2^{i,j} & A_{-1}\otimes B & A_0\otimes B & A_1\otimes B .
+\end{array}
+\]
 
 After twist \((-1)\), the first term has residual roots among
 \(p^{-2}\) times the odd parameters, and the middle term among

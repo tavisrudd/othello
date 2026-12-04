@@ -819,3 +819,19 @@ qualifier with it at the third referee's request).
 - Permissible sentence. None asserting priority. Use the positioning in the
   introduction ("Our lower bound follows the same route, with the graphs of
   Frobenius as the correspondences").
+
+**Second presentation revision, B18–B20 (December 2026).** The proof of
+`lem:spherical-globalization-29` identifies the two finite coordinate
+spans, the independent evaluations outside the prescribed places, the lowest vector at
+infinity and the supercuspidal factor that kills all constant terms.
+`lem:spectral-reconstruction` isolates the characteristic-zero argument
+used in B18. The common Hodge–Tate cocharacter fixes the multiplicities
+on the identity component. In the two-block case the order-seven element
+distinguishes the remaining line on the other components. The two tower
+summands then specialize to their own invariant spaces at finite level.
+In `prop:integral-reciprocity` both outer modules are identified over
+the same finite-length congruence ring. The common rank uses the fixed
+minimal-place transfer in LTXZZ. The product bidegrees and the residue
+coefficient sequence now precede the saturation deduction. Proofs in
+prose and the cited automorphic, deformation and nearby-cycle theorems
+supply these steps. The computational certificates concern other inputs.

@@ -1,0 +1,34 @@
+#+title: Second revision of the fixed-prime proof and the note to Peng
+#+date: 2026-12-04
+
+* What changed
+:PROPERTIES:
+:ID: org:01a241eb-e17f-7649-8ee8-0d753de7b949
+:ADDED: [2026-12-04 Fri 09:38]
+:END:
+
+The [[file:gift-peng/gift-note.pdf][corrected note]] opens with the square of the inert coset element in Peng's convention. It proves the fixed-line, forbidden-root, order and cyclotomic assertions for the corrected primitive-root construction. Frobenius at 13 gives the example at 29. The note retains the companion-twist root-number formula, biquadratic descent, rank-two example and v1 typo list. Manuscript results are cited by title or theorem name.
+
+| Second-read comment | Disposition in this revision |
+|---------------------+------------------------------|
+| Major 1 and minor 1 | Gift commit 83bb16a9c gives the repair, names both conventions and separates the four inert-element tests from the rest of admissibility. The manuscript's table uses Frobenius at 13. |
+| Major 2 | In Lemma 6.5 two finite coordinate spaces and two independent evaluations produce a nonzero sum of automorphic–theta products. The lowering algebra at infinity and compact induction at the inert places explain which representations survive. The supercuspidal factor forces the constant terms to vanish before projection. |
+| Major 3 and minor 2 | Lemma 6.6 isolates spectral reconstruction on all components. A regular cocharacter identifies the connected restrictions. An order-seven element singles out the residual character in the two-block case. Theorem 6.7 applies this to the sum of the two tower spaces before taking each finite part's own invariants. |
+| Major 4 and minor 3 | Proposition 6.10 displays both even arrows, the common congruence ring and multiplicity rank, and the odd-level correspondences. The two weight spectral sequences and the row coefficient sequence show where degeneration and integral saturation enter. The singular-specialization table retains the distinction between the original filtered module and the tame quotient. |
+| Major 5 and minor 6 | Section 6.8 of the manuscript treats the discrete Selmer quotient as computer-assisted and the leading term as conjectural. The real factor is calculated for the displayed Betti quotient in the specified twist. |
+| Minors 4 and 5 | The separate height reduction uses the full trace pushforwards with their generic degrees and half-traces. Principality specifies a rational function up to scalar; it supplies no expanded equation or regulator. These points remain outside the manuscript's order-two proof. |
+
+* Verification and outstanding review
+:PROPERTIES:
+:ID: org:01a241eb-e17f-7649-8ee8-0d7497975523
+:ADDED: [2026-12-04 Fri 09:38]
+:END:
+
+The corrected note compiled and its elementary replay passed. Paper B compiled to 69 pages with =make check=; the reference and layout warning check passed. All 112 files in the unchanged supplement verified against its SHA-256 manifest. No long numerical sums were rerun in this presentation round. The claim and literature ledgers identify the source of the Hodge–Tate cocharacter, the fixed-level rank equality and the two applications of spectral reconstruction.
+
+| Open question | Status |
+|---------------+--------|
+| Have the specialist imports received outside review? | Open. The revision exposes the hypotheses and maps for that review. |
+| Does the archimedean factor or Selmer calculation determine a leading coefficient? | Open. The height determinant and motivic leading-term comparison remain separate. |
+
+[[file:review--cold-read-2.org][Verbatim referee report]] · [[file:triage--cold-read-2.org][Accepted triage]]
