@@ -1,6 +1,8 @@
 #+title: C1331 — Nearby cycles and the actual singular coefficient quotient at 29
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the order-two proof and dependency ledger]] for the status of the global comparison and uniform concentration inputs.
+
 * Result and dependency boundary
 :PROPERTIES:
 :ID: org:01a23f02-4b01-754d-b436-9a212426f6b3

@@ -1,6 +1,8 @@
 #+title: C1331 — The same moving prime detects the rational class and the integral boundary
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the assembled proof]] for the status of the geometric hypotheses used to turn the paired lines into central vanishing (Theorems A–B and Proposition C).
+
 This verifies the prime-selection implication needed to join the
 [[file:report--fixed-hecke-images-and-even-extraction.org][localized boundary audit]] to the [[file:../C1308/report--joint-frobenius-and-period.org][named-class argument]].
 Its arithmetic input is a nonzero rational cohomology class for

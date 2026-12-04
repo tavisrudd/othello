@@ -1,6 +1,8 @@
 #+title: C1331 — The extra place above 349 in Peng's globalization
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the assembled proof]] for the status of the subsequent integral boundary and reciprocity argument (Proposition C).
+
 * Conclusion
 :PROPERTIES:
 :ID: org:01a23eab-b454-76a8-b961-00bd3757d2e4

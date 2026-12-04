@@ -1,6 +1,8 @@
 #+title: C1331 — Fixed Hecke quotients and extraction of an even singular class at 29
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the assembled proof]] for the status of the moving even comparison and the full reciprocity implication (Proposition C).
+
 The omitted-prime comparison on the two definite modules in Peng's
 period argument holds integrally and simultaneously at all the chosen
 auxiliary primes outside one finite set. This covers both parts of the

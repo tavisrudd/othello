@@ -1,6 +1,8 @@
 #+title: C1331 — Exact central vanishing: criticality, periods and the Selmer converse
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the order-two proof and dependency ledger]] for the status of central vanishing and its remaining gates.
+
 * Decision and present theorem
 :PROPERTIES:
 :ID: org:01a23e8f-1c24-74ce-885f-051fd81f6113

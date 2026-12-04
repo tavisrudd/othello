@@ -1,6 +1,8 @@
 #+title: C1331 — Independent period test of the potential map at 29
 #+date: 2026-12-03
 
+Superseded by [[file:report--nearby-cycle-gate-29.org][the nearby-cycle comparison]] and [[file:report--order-two-proof-and-dependencies.org][the order-two ledger]] for the status of the localized integral comparison gate.
+
 * Result and limits
 :PROPERTIES:
 :ID: org:01a23ede-bf1d-70ce-b5db-bbc695d5ba94

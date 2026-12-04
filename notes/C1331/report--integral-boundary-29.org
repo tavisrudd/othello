@@ -1,6 +1,8 @@
 #+title: Integral boundary at 29: exact quotient criterion and uniform precision budget
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the order-two proof and dependency ledger]] for the status of the actual geometric and integral comparison gates.
+
 * Decision
 :PROPERTIES:
 :ID: org:01a23e9e-b561-73d0-990f-f8ea0d539333

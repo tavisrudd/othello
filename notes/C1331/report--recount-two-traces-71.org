@@ -1,6 +1,8 @@
 #+title: Independent line enumeration for the two graph traces at 71
 #+date: 2026-12-03
 
+Superseded by [[file:report--nearby-cycle-gate-29.org][the nearby-cycle comparison]] and [[file:report--order-two-proof-and-dependencies.org][the order-two ledger]] for the status of the integral potential-map gate. The direct graph intersection remains a separate stronger check.
+
 * Result
 :PROPERTIES:
 :ID: org:01a23efc-b8f6-7389-846f-d859c12195e1

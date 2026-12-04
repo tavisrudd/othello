@@ -1,6 +1,8 @@
 #+title: C1331 — Rational localized unitary cohomology at 29
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the order-two proof and dependency ledger]] for the status of the integral and global compatibility gates.
+
 * Result and boundary of the audit
 :PROPERTIES:
 :ID: org:01a23e9f-ef08-75da-91da-7efa100ed844

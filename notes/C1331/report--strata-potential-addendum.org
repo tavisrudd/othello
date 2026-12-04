@@ -1,6 +1,8 @@
 #+title: Addendum: strata freeness and the precise potential-map citation at 29
 #+date: 2026-12-03
 
+Superseded by [[file:report--order-two-proof-and-dependencies.org][the order-two proof and dependency ledger]] for the status of the uniform cohomology comparison gate.
+
 * New finding
 :PROPERTIES:
 :ID: org:01a23eac-33a9-7312-8788-bce8a25775b8
