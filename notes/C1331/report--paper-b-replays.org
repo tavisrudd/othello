@@ -136,7 +136,7 @@ The [[file:k1-native/README.md][Ergodis and native enumeration trial]] matched
 all 48 archived class counts and certified the 427695 lines in the first
 class at the source z and marking s=51 over the field of size 653. The
 certification took 56.7 seconds and covered line membership and
-completeness. The four full marked sums at 653 remain outstanding.
+completeness. The resumed queue evaluates the full marked sums separately.
 
 * Archived byte counts
 :PROPERTIES:

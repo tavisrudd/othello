@@ -44,4 +44,4 @@ For the full marked sum at 23 the trace calculation matched the original square-
 | Native C enumerator with original elliptic evaluator | 47.1 | 598,400 |
 | Native C enumerator, line reuse and quadratic-algebra evaluator | 40.2 | 600,260 |
 
-Against the K1 baseline, the fastest run used 27% less wall time. The numerical comparison is for this marking at 97. The measured result at 653 concerns line-set certification only.
+Against the K1 baseline, the fastest run used 27% less wall time. The numerical comparison is for this marking at 97. On 4 December the full (653, z, 51) replay, including the second chord sum, reproduced the archived JSON byte for byte in 1,874 seconds. The other markings and the memory measurements are tracked in the [serial replay record](../report--paper-b-replays.org).
