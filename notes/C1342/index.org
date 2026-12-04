@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1342
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1339 Stage 4c: the candidate set for q is dense without a saturation bound (Tavis 2026-12-04: queued)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
+:ID: org:01a24311-981f-757d-8ad0-ccc0ab02692f
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+#+title: C1342 — Global saturation bound for the Fano cycles A,B of 176c2: bound the index I and Sha away from 7 to pin down the Bloch-Kato rational factor
+#+date: 2026-12-04
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24311-981f-757d-8ad0-ccbfb37c25c9
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+
+Global saturation bound for the Fano cycles A,B of 176c2: bound the index I and Sha away from 7 to pin down the Bloch-Kato rational factor
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24311-981f-757d-8ad0-ccbe3927721d
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+
+Allowed paths: notes/C1342/ only. Gate and budget to be set before dispatch; read-only inputs are notes/C1339/ and Paper B.
+
+* TODO Global saturation bound for the Fano cycles A,B of 176c2: bound the index I and Sha away from 7 to pin down the Bloch-Kato rational factor
+:PROPERTIES:
+:ID: org:01a24311-981f-757d-8ad0-ccbd9f9aa142
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

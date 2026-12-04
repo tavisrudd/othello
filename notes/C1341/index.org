@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1341
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1339 Stage 6/6b: the only remaining structural route to the archimedean means (Tavis 2026-12-04: pause, keep as open research card)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
+:ID: org:01a24311-97ea-7726-a3fd-d8469200f457
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+#+title: C1341 — Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
+#+date: 2026-12-04
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24311-97ea-7726-a3fd-d845ece99458
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+
+Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24311-97ea-7726-a3fd-d8447b8d1f73
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+
+Allowed paths: notes/C1341/ only. Gate and budget to be set before dispatch; read-only inputs are notes/C1339/ and Paper B.
+
+* TODO Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
+:PROPERTIES:
+:ID: org:01a24311-97ea-7726-a3fd-d84391ca2fe1
+:ADDED: [2026-12-04 Fri 14:59]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

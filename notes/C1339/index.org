@@ -698,3 +698,27 @@ a go/no-go for using banana technology for the archimedean entries. Budget
 about two hours.
 
 [2026-12-04] [[file:report--banana-sunrise-probe.org][Sunrise correspondence and monodromy test]]. A degree-three modular map and explicit twist transport the elliptic periods. Conifold monodromy excludes a six-loop banana identification even on a finite cover. The mixed height anchor lifts to t=−3 and extends to a real zero arc; the Fano source and absolute heights at 176c2 remain open. [[file:stage6b-sunrise/README.md][Exact arithmetic and native replay]].
+
+* TODO Stage 7: the heights follow-up note
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 15:10]
+:ID: org:01a24311-c092-7235-a5b4-a70e41cc09c9
+:END:
+
+Tavis approved 2026-12-04. Pause the archimedean attack. Open research is
+split off: C1341 (curvature source from the relative Fano chain) and C1342
+(global saturation bound). Write a short standalone manuscript at
+papers/sym5-fano-heights/ (Tavis's scope expansion for this card; Paper B
+stays read-only). Read papers/style-guide.md completely first, and follow
+the annotation, reproducibility and literature-audit conventions the
+guide routes to. Content: the exact results (the 7-part statement as
+imported from Paper B; Gu reduction; marking collapse; finite places
+2 -> 0 and 11 -> (0, 0, 496/45) log 11; zero Picard classes; certified 3Θ
+sections and the Jacobian diagonal formula); the family anchors (z = 27 CM:
+mixed entry 0, AA = 243 BB; the real zero arc); the BSD-style recognition test,
+ready to run; the no-go results with their numbers, stated as limits of
+methods and not as floors; and the missing archimedean input posed as
+an open problem. A verification bundle reuses the C1339 replay index. Build
+the PDF, write the claim/proof/novelty ledger and literature audit, then run
+a fresh gpt-6-astra cold referee read (full journal-style report), save it
+verbatim, write the triage, and stop. No mirror, no DOI, no contact.
