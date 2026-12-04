@@ -1,0 +1,84 @@
+#+title: C1337 — One Frobenius witness for marked association tensors and codes
+#+date: 2026-12-03
+
+* Result
+Work in the same systematic chart and with the same coordinate labelling
+on both codes. Let the source C(A) have parameters [2m,m,m+1], m ≥ 2.
+For any single field automorphism τ, the comparison signed vector p(B)
+is proportional to τ(p(A)) if and only if a coordinatewise nonzero
+scaling takes τC(A) or (τC(A))⊥ onto C(B). The reconstruction implication
+uses Loewy's no-cut principal-minor theorem as an explicit hypothesis.
+The converse applies to arbitrary square blocks over a field.
+
+For a finite field K of degree e over F_p, each exponent 0 ≤ j < e
+passes the following two tests together:
+
+- for every ordering σ, pσ(B)/det B = (pσ(A)/det A)^(p^j);
+- a marked scaling from the coordinatewise p^j twist of C(A), optionally
+  dualized, maps onto C(B).
+
+Taking the existential quantifier gives precisely the full prime-field
+Galois orbit comparison. The prime field itself reduces to ordinary
+proportionality. The quantum equivalence in item 1 uses the manuscript's
+conductor and imported rigidity arguments.
+
+* Source modules
+The Lean declarations listed below are in =RelativeConicArcs.AMELU=.
+- =SystematicAssociationFieldMap.systematicAssociationCoordinate_map=
+  (module and declaration) proves covariance of the raw signed
+  complementary determinants for any commutative-ring homomorphism.
+- =SystematicCodeFieldTwist= defines =fieldTwistCode= as the image of
+  an actual submodule under an entrywise automorphism; membership is
+  tested by pulling a word back by the inverse. The graph criterion gives
+  =fieldTwistCode_systematicRowCode=. In =FieldTwistDualCode=,
+  =fieldTwistCode_dualCode= transports the ordinary coordinate dot product.
+- =SystematicFieldTwistMDS= proves =isMDSCode2m_fieldTwistCode= using
+  bijective coordinate projections, and =isMDSCode2m_systematicRowCode_map=
+  specializes to a systematic block.
+- =PrimeFieldFrobeniusPowers= uses the Mathlib theorem
+  =FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow=.
+  =primeFieldFrobeniusPower_bijective= and =primeFieldFrobeniusPower_apply=
+  identify the bounded exponents with all prime-field automorphisms and
+  give their literal action on field elements.
+- In =MarkedAssociationFrobeniusOrbit=, the fixed-witness terminals are
+  =systematicAssociation_proportional_of_markedTwistEquivalentOrDual= and
+  =systematicAssociation_proportional_iff_markedTwistEquivalentOrDual=.
+  The finite-field terminals include
+  =systematicAssociation_galoisOrbit_iff_markedTwistEquivalentOrDual=,
+  =systematicAssociation_normalizedFrobenius_iff_markedTwistEquivalentOrDual=,
+  =systematicAssociation_boundedFrobenius_iff_markedGaloisEquivalentOrDual=
+  and =systematicAssociation_primeFieldOrbit_iff_proportional=.
+
+* Independent review
+A fresh source referee recommended acceptance. The review checked the
+orientation of the semilinear image, transport of the Euclidean dual and
+MDS projections, the single witness across signs and coordinates, and the
+normalization even at a zero comparison base. We made the common
+systematic chart explicit in the verification appendix and used A′ for
+the comparison block so D denotes the comparison code.
+
+* Mystery ledger
+The ej + tt closeout distinguishes uniqueness of an automorphism's bounded
+exponent from uniqueness of an orbit witness for a pair of tensors.
+The former is proved by =primeFieldFrobeniusPower_bijective=. The latter
+can fail when a tensor has a nontrivial stabilizer. In fact the new
+fixed-exponent biconditional identifies the entire set of successful
+exponents on the tensor and code sides, including such ties.
+
+The nuisance scalar for a fixed automorphism is determined by the base
+coordinate c = det B / τ(det A). The normalized terminal removes that
+search. If the comparison base vanishes, its normalized base coordinate
+is zero in Lean's totalized division, while the source base is one.
+The test therefore rejects a zero comparison base without a separate
+hypothesis. In the manuscript the two MDS bases are both nonzero.
+There is no unaccounted witness or scalar ambiguity.
+
+The terminals operate on actual subspaces presented in a common systematic
+chart. A bundled passage from an arbitrary MDS subspace to its chart
+would make this choice internal to Lean. The paper's quantum condition
+has a different boundary. A next substantial target is the constructive
+direction from marked semilinear code equivalence to product-unitary
+equivalence of the equal-phase states: local basis permutations realize
+the field action and scalings, and the local additive Fourier transforms
+realize the Euclidean dual. The LU-to-code direction uses the conductor
+and imported rigidity.
