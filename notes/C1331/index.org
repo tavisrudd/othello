@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1331
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author research brief 2026-12-03 extending Paper B (papers/sym5-fano-selmer, v0.1.0, DOI 10.5281/zenodo.24802771); brief text recorded in the card.
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-03 Thu 17:54]
   Agent: gpt-6.2-astra-high
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+- Card state STARTED → DONE [2026-12-04 Fri 07:54]
+  Note: Linear order-two proof in Paper B (4e18acdd2..cf031f0f7), all controls replayed byte for byte; supervisor review passed. Cold read moves to C1340; mirror sync assigned 2026-12-04.
+  Agent: opus-5.5-medium
+  Session-ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
 :END:
 #+title: C1331 — Paper B: exact central vanishing of L(Sym^5 E, s) at s=3 for 176c2
 #+date: 2026-12-03

@@ -17,6 +17,7 @@
 - [2026-12-03 Thu 00:14] [[file:../C1319/index.org][C1319]] — Exported and verified the standalone CM and RM paper and portfolio entries. The full computation reproduced all reference outputs.
 - [2026-12-03 Thu 16:11] [[file:../C1325/index.org][C1325]] — CM divisor threshold v0.3.0 and the computer-assisted Jacobian cube theorem verified. Local mirror f81177d.
 - [2026-12-03 Thu 19:44] [[file:../C1322/index.org][C1322]] — Paper B released as v0.1.0 and v0.2.0 (concept DOI 10.5281/zenodo.24802771); controls K1-K4, three cold reads answered, internal computational audit final; successors C1331-C1333.
+- [2026-12-04 Fri 07:54] [[file:../C1331/index.org][C1331]] — Linear order-two proof in Paper B (4e18acdd2..cf031f0f7), all controls replayed byte for byte; supervisor review passed. Cold read moves to C1340; mirror sync assigned 2026-12-04.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
