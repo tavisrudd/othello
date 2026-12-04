@@ -3,7 +3,10 @@
     "FiniteGeom.Code",
     "ProjectiveCap.PlaneTransitivity",
     "ProjectiveCap.Projective",
+    "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
     "RelativeConicArcs.AMELU.AutomorphismExactSequence",
+    "RelativeConicArcs.AMELU.BalancedColumnShuffle",
+    "RelativeConicArcs.AMELU.BalancedExchangeCardinality",
     "RelativeConicArcs.AMELU.CSS",
     "RelativeConicArcs.AMELU.Definitions",
     "RelativeConicArcs.AMELU.DiagonalIsoduality",
@@ -32,15 +35,18 @@
     "RelativeConicArcs.AMELU.MarginalMoment",
     "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.NonabelianExtensionInvariant",
+    "RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor",
     "RelativeConicArcs.AMELU.OrderedFourConjugation",
     "RelativeConicArcs.AMELU.PartialTraceCovariance",
     "RelativeConicArcs.AMELU.PartyExtensionSplitting",
     "RelativeConicArcs.AMELU.PartyPermutation",
     "RelativeConicArcs.AMELU.PencilClassification",
+    "RelativeConicArcs.AMELU.PrincipalMinorColumnSelection",
     "RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup",
     "RelativeConicArcs.AMELU.ProductUnitarySymmetry",
     "RelativeConicArcs.AMELU.ProductUnitarySymmetryTopology",
     "RelativeConicArcs.AMELU.ProjectiveClifford",
+    "RelativeConicArcs.AMELU.SignedComplementaryMinors",
     "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.StateMarginalCovariance",
     "RelativeConicArcs.AMELU.SubsystemConjugation",
@@ -701,6 +707,9 @@
     "RelativeConicArcs.AMELU.assembleLabel_localShift_mem_iff": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.assembledState": "RelativeConicArcs.AMELU.StateMarginalCovariance",
     "RelativeConicArcs.AMELU.assembledState_localAction": "RelativeConicArcs.AMELU.StateMarginalCovariance",
+    "RelativeConicArcs.AMELU.associationExchangeIndices": "RelativeConicArcs.AMELU.BalancedColumnShuffle",
+    "RelativeConicArcs.AMELU.associationExchangeIndices.eq_1": "RelativeConicArcs.AMELU.BalancedColumnShuffle",
+    "RelativeConicArcs.AMELU.associationExchangeIndices_balanced": "RelativeConicArcs.AMELU.BalancedExchangeCardinality",
     "RelativeConicArcs.AMELU.axialCyclePolynomial": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.axialCyclePolynomial.eq_1": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.axialCyclePolynomial_factor": "RelativeConicArcs.AMELU.TransportDivisor",
@@ -807,6 +816,9 @@
     "RelativeConicArcs.AMELU.cssLabelSpace_isPauliLagrangian": "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.cssSupportedLabelSpace": "RelativeConicArcs.AMELU.CSS",
     "RelativeConicArcs.AMELU.cssSupportedLabelSpace_eq_shortening_plane": "RelativeConicArcs.AMELU.MDSShortening",
+    "RelativeConicArcs.AMELU.det_eq_zero_of_unbalanced_offDiagonal": "RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor",
+    "RelativeConicArcs.AMELU.det_principalColumnSelection": "RelativeConicArcs.AMELU.PrincipalMinorColumnSelection",
+    "RelativeConicArcs.AMELU.det_splitColumnMatrix": "RelativeConicArcs.AMELU.SignedComplementaryMinors",
     "RelativeConicArcs.AMELU.det_unitaryConjugation": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.det_weylMatrix_ne_zero": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.diagonalDualityMultiplierSpace": "RelativeConicArcs.AMELU.DiagonalIsoduality",
@@ -865,6 +877,8 @@
     "RelativeConicArcs.AMELU.exactSignatureToIntrinsicCliffordAdjoint_surjective": "RelativeConicArcs.AMELU.AutomorphismExactSequence",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_supported_on_three": "RelativeConicArcs.AMELU.SyndromeGeometry",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_weight_three_on_support": "RelativeConicArcs.AMELU.SyndromeGeometry",
+    "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced": "RelativeConicArcs.AMELU.BalancedExchangeCardinality",
+    "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_of_balanced": "RelativeConicArcs.AMELU.BalancedColumnShuffle",
     "RelativeConicArcs.AMELU.exists_genericRetainedSet": "RelativeConicArcs.AMELU.GenericLURigidity",
     "RelativeConicArcs.AMELU.exists_lowerDuality_parameter": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.exists_orderedFourSet_first": "RelativeConicArcs.AMELU.LURigidity",
@@ -1285,9 +1299,17 @@
     "RelativeConicArcs.AMELU.normalizeContractionPattern": "RelativeConicArcs.AMELU.FourCopyContraction",
     "RelativeConicArcs.AMELU.normalizeContractionPattern.eq_1": "RelativeConicArcs.AMELU.FourCopyContraction",
     "RelativeConicArcs.AMELU.normalizeContractionPattern_zero": "RelativeConicArcs.AMELU.FourCopyContraction",
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
     "RelativeConicArcs.AMELU.not_isDiagonallyIsodual_iff_finrank_eq_zero": "RelativeConicArcs.AMELU.DiagonalIsoduality",
     "RelativeConicArcs.AMELU.not_locallyUnitaryEquivalent_of_ten_vs_atMostSix_concurrences": "RelativeConicArcs.AMELU.MarginalMoment",
     "RelativeConicArcs.AMELU.offDiagonalBlock_fixedPartyProjectiveTransversal_eq_affineSpecialLinear": "RelativeConicArcs.AMELU.DiagonalIsoduality",
+    "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced": "RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor",
+    "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced.match_1_1": "RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor",
+    "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced.match_1_3": "RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor",
+    "RelativeConicArcs.AMELU.offDiagonal_principalMinor_eq_zero_of_unbalanced": "RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor",
+    "RelativeConicArcs.AMELU.offDiagonal_principalMinor_eq_zero_of_unbalanced.match_1_1": "RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor",
     "RelativeConicArcs.AMELU.oneLegFactorFamily": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.oneLegFactorFamily.eq_1": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.oneLegFactorFamily_input": "RelativeConicArcs.AMELU.EncoderTransversal",
@@ -1364,6 +1386,9 @@
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial.eq_1": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial_factor": "RelativeConicArcs.AMELU.TransportDivisor",
+    "RelativeConicArcs.AMELU.principalColumnSelection": "RelativeConicArcs.AMELU.PrincipalMinorColumnSelection",
+    "RelativeConicArcs.AMELU.principalColumnSelection.congr_simp": "RelativeConicArcs.AMELU.PrincipalMinorColumnSelection",
+    "RelativeConicArcs.AMELU.principalColumnSelection.eq_1": "RelativeConicArcs.AMELU.PrincipalMinorColumnSelection",
     "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
@@ -1457,6 +1482,11 @@
     "RelativeConicArcs.AMELU.signedTransportFactor_sub_two_mul_axial": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.smallLinearIndependent_of_isSixArc": "RelativeConicArcs.AMELU.Dictionary",
     "RelativeConicArcs.AMELU.span_eq_top_of_isSixArc": "RelativeConicArcs.AMELU.Dictionary",
+    "RelativeConicArcs.AMELU.splitColumnMatrix": "RelativeConicArcs.AMELU.SignedComplementaryMinors",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_1": "RelativeConicArcs.AMELU.SignedComplementaryMinors",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_2": "RelativeConicArcs.AMELU.SignedComplementaryMinors",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_3": "RelativeConicArcs.AMELU.SignedComplementaryMinors",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.match_1": "RelativeConicArcs.AMELU.SignedComplementaryMinors",
     "RelativeConicArcs.AMELU.splitTorusBlock": "RelativeConicArcs.AMELU.LogicalPhase",
     "RelativeConicArcs.AMELU.splitTorusBlock.eq_1": "RelativeConicArcs.AMELU.LogicalPhase",
     "RelativeConicArcs.AMELU.splitTorusBlock_isSpecialLinear": "RelativeConicArcs.AMELU.LogicalPhase",
@@ -1512,11 +1542,19 @@
     "RelativeConicArcs.AMELU.supportedLabel_apply_not_mem": "RelativeConicArcs.AMELU.SyndromeGeometry",
     "RelativeConicArcs.AMELU.supportedLabel_injective": "RelativeConicArcs.AMELU.SyndromeGeometry",
     "RelativeConicArcs.AMELU.supportedLabel_restrict": "RelativeConicArcs.AMELU.SyndromeGeometry",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate.congr_simp": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate.eq_1": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
     "RelativeConicArcs.AMELU.systematicCrossRatios": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.systematicCrossRatios_map": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.systematicCrossRatios_map_eq_iff": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix.congr_simp": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix.eq_1": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
     "RelativeConicArcs.AMELU.tensorWeylAction": "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState": "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState_eq_translated": "RelativeConicArcs.AMELU.SyndromeGeometry",
@@ -2425,6 +2463,9 @@
     "RelativeConicArcs.AMELU.assembleLabel_localShift_mem_iff",
     "RelativeConicArcs.AMELU.assembledState",
     "RelativeConicArcs.AMELU.assembledState_localAction",
+    "RelativeConicArcs.AMELU.associationExchangeIndices",
+    "RelativeConicArcs.AMELU.associationExchangeIndices.eq_1",
+    "RelativeConicArcs.AMELU.associationExchangeIndices_balanced",
     "RelativeConicArcs.AMELU.axialCyclePolynomial",
     "RelativeConicArcs.AMELU.axialCyclePolynomial.eq_1",
     "RelativeConicArcs.AMELU.axialCyclePolynomial_factor",
@@ -2531,6 +2572,9 @@
     "RelativeConicArcs.AMELU.cssLabelSpace_isPauliLagrangian",
     "RelativeConicArcs.AMELU.cssSupportedLabelSpace",
     "RelativeConicArcs.AMELU.cssSupportedLabelSpace_eq_shortening_plane",
+    "RelativeConicArcs.AMELU.det_eq_zero_of_unbalanced_offDiagonal",
+    "RelativeConicArcs.AMELU.det_principalColumnSelection",
+    "RelativeConicArcs.AMELU.det_splitColumnMatrix",
     "RelativeConicArcs.AMELU.det_unitaryConjugation",
     "RelativeConicArcs.AMELU.det_weylMatrix_ne_zero",
     "RelativeConicArcs.AMELU.diagonalDualityMultiplierSpace",
@@ -2589,6 +2633,8 @@
     "RelativeConicArcs.AMELU.exactSignatureToIntrinsicCliffordAdjoint_surjective",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_supported_on_three",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_weight_three_on_support",
+    "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced",
+    "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_of_balanced",
     "RelativeConicArcs.AMELU.exists_genericRetainedSet",
     "RelativeConicArcs.AMELU.exists_lowerDuality_parameter",
     "RelativeConicArcs.AMELU.exists_orderedFourSet_first",
@@ -3009,9 +3055,17 @@
     "RelativeConicArcs.AMELU.normalizeContractionPattern",
     "RelativeConicArcs.AMELU.normalizeContractionPattern.eq_1",
     "RelativeConicArcs.AMELU.normalizeContractionPattern_zero",
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor",
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual",
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq",
     "RelativeConicArcs.AMELU.not_isDiagonallyIsodual_iff_finrank_eq_zero",
     "RelativeConicArcs.AMELU.not_locallyUnitaryEquivalent_of_ten_vs_atMostSix_concurrences",
     "RelativeConicArcs.AMELU.offDiagonalBlock_fixedPartyProjectiveTransversal_eq_affineSpecialLinear",
+    "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced",
+    "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced.match_1_1",
+    "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced.match_1_3",
+    "RelativeConicArcs.AMELU.offDiagonal_principalMinor_eq_zero_of_unbalanced",
+    "RelativeConicArcs.AMELU.offDiagonal_principalMinor_eq_zero_of_unbalanced.match_1_1",
     "RelativeConicArcs.AMELU.oneLegFactorFamily",
     "RelativeConicArcs.AMELU.oneLegFactorFamily.eq_1",
     "RelativeConicArcs.AMELU.oneLegFactorFamily_input",
@@ -3088,6 +3142,9 @@
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial.eq_1",
     "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial_factor",
+    "RelativeConicArcs.AMELU.principalColumnSelection",
+    "RelativeConicArcs.AMELU.principalColumnSelection.congr_simp",
+    "RelativeConicArcs.AMELU.principalColumnSelection.eq_1",
     "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity",
     "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity",
     "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose",
@@ -3181,6 +3238,11 @@
     "RelativeConicArcs.AMELU.signedTransportFactor_sub_two_mul_axial",
     "RelativeConicArcs.AMELU.smallLinearIndependent_of_isSixArc",
     "RelativeConicArcs.AMELU.span_eq_top_of_isSixArc",
+    "RelativeConicArcs.AMELU.splitColumnMatrix",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_1",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_2",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_3",
+    "RelativeConicArcs.AMELU.splitColumnMatrix.match_1",
     "RelativeConicArcs.AMELU.splitTorusBlock",
     "RelativeConicArcs.AMELU.splitTorusBlock.eq_1",
     "RelativeConicArcs.AMELU.splitTorusBlock_isSpecialLinear",
@@ -3236,11 +3298,19 @@
     "RelativeConicArcs.AMELU.supportedLabel_apply_not_mem",
     "RelativeConicArcs.AMELU.supportedLabel_injective",
     "RelativeConicArcs.AMELU.supportedLabel_restrict",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate.congr_simp",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate.eq_1",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor",
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one",
     "RelativeConicArcs.AMELU.systematicCrossRatios",
     "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1",
     "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff",
     "RelativeConicArcs.AMELU.systematicCrossRatios_map",
     "RelativeConicArcs.AMELU.systematicCrossRatios_map_eq_iff",
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix",
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix.congr_simp",
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix.eq_1",
     "RelativeConicArcs.AMELU.tensorWeylAction",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState",
     "RelativeConicArcs.AMELU.tensorWeylAction_X_equalPhaseState_eq_translated",
@@ -7474,6 +7544,13 @@
       "RelativeConicArcs.AMELU.subsystemTensorMatrix",
       "RelativeConicArcs.AMELU.sum_assembleLabel"
     ],
+    "RelativeConicArcs.AMELU.associationExchangeIndices.eq_1": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices"
+    ],
+    "RelativeConicArcs.AMELU.associationExchangeIndices_balanced": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices",
+      "RelativeConicArcs.AMELU.associationExchangeIndices.eq_1"
+    ],
     "RelativeConicArcs.AMELU.axialCyclePolynomial.eq_1": [
       "RelativeConicArcs.AMELU.axialCyclePolynomial"
     ],
@@ -8278,6 +8355,13 @@
       "RelativeConicArcs.AMELU.isMDSCode634_dualCode",
       "RelativeConicArcs.AMELU.mem_cssSupportedLabelSpace"
     ],
+    "RelativeConicArcs.AMELU.det_principalColumnSelection": [
+      "RelativeConicArcs.AMELU.principalColumnSelection"
+    ],
+    "RelativeConicArcs.AMELU.det_splitColumnMatrix": [
+      "RelativeConicArcs.AMELU.splitColumnMatrix",
+      "RelativeConicArcs.AMELU.splitColumnMatrix.match_1"
+    ],
     "RelativeConicArcs.AMELU.det_unitaryConjugation": [
       "RelativeConicArcs.AMELU.IsUnitaryMatrix",
       "RelativeConicArcs.AMELU.LocalMatrix",
@@ -8749,6 +8833,14 @@
       "RelativeConicArcs.AMELU.SixArcMDSKernel.points",
       "RelativeConicArcs.AMELU.arcSyndrome",
       "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_supported_on_three"
+    ],
+    "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices",
+      "RelativeConicArcs.AMELU.associationExchangeIndices_balanced",
+      "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_of_balanced"
+    ],
+    "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_of_balanced": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices"
     ],
     "RelativeConicArcs.AMELU.exists_genericRetainedSet": [
       "RelativeConicArcs.AMELU.GenericParty"
@@ -12490,6 +12582,25 @@
       "RelativeConicArcs.AMELU.Party",
       "RelativeConicArcs.AMELU.normalizeContractionPattern"
     ],
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one"
+    ],
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices",
+      "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor",
+      "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate"
+    ],
+    "RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices",
+      "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_of_balanced",
+      "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor",
+      "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate"
+    ],
     "RelativeConicArcs.AMELU.not_isDiagonallyIsodual_iff_finrank_eq_zero": [
       "RelativeConicArcs.AMELU.GenericBasisLabel",
       "RelativeConicArcs.AMELU.GenericParty",
@@ -12526,6 +12637,15 @@
       "RelativeConicArcs.AMELU.affineSpecialLinearSet",
       "RelativeConicArcs.AMELU.affineSplitTorusSet",
       "RelativeConicArcs.AMELU.diagonallyIsodual_fixedPartyProjectiveTransversal_dichotomy"
+    ],
+    "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced": [
+      "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced.match_1_1",
+      "RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced.match_1_3",
+      "RelativeConicArcs.AMELU.offDiagonal_principalMinor_eq_zero_of_unbalanced"
+    ],
+    "RelativeConicArcs.AMELU.offDiagonal_principalMinor_eq_zero_of_unbalanced": [
+      "RelativeConicArcs.AMELU.det_eq_zero_of_unbalanced_offDiagonal",
+      "RelativeConicArcs.AMELU.offDiagonal_principalMinor_eq_zero_of_unbalanced.match_1_1"
     ],
     "RelativeConicArcs.AMELU.oneLegFactorFamily": [
       "RelativeConicArcs.AMELU.GenericParty",
@@ -12922,6 +13042,12 @@
       "RelativeConicArcs.AMELU.positiveSignedCyclePolynomial",
       "RelativeConicArcs.AMELU.transportA",
       "RelativeConicArcs.AMELU.transportB"
+    ],
+    "RelativeConicArcs.AMELU.principalColumnSelection.congr_simp": [
+      "RelativeConicArcs.AMELU.principalColumnSelection"
+    ],
+    "RelativeConicArcs.AMELU.principalColumnSelection.eq_1": [
+      "RelativeConicArcs.AMELU.principalColumnSelection"
     ],
     "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity": [
       "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_diagonal_similarity"
@@ -13757,6 +13883,21 @@
       "RelativeConicArcs.AMELU.PlaneCoordinate",
       "RelativeConicArcs.AMELU.tripleLinearIndependent_of_isSixArc"
     ],
+    "RelativeConicArcs.AMELU.splitColumnMatrix": [
+      "RelativeConicArcs.AMELU.splitColumnMatrix.match_1"
+    ],
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_1": [
+      "RelativeConicArcs.AMELU.splitColumnMatrix",
+      "RelativeConicArcs.AMELU.splitColumnMatrix.match_1"
+    ],
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_2": [
+      "RelativeConicArcs.AMELU.splitColumnMatrix",
+      "RelativeConicArcs.AMELU.splitColumnMatrix.match_1"
+    ],
+    "RelativeConicArcs.AMELU.splitColumnMatrix.eq_3": [
+      "RelativeConicArcs.AMELU.splitColumnMatrix",
+      "RelativeConicArcs.AMELU.splitColumnMatrix.match_1"
+    ],
     "RelativeConicArcs.AMELU.splitTorusBlock": [
       "RelativeConicArcs.AMELU.LogicalBlock"
     ],
@@ -14125,6 +14266,31 @@
       "RelativeConicArcs.AMELU.Party",
       "RelativeConicArcs.AMELU.supportedLabel"
     ],
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate": [
+      "RelativeConicArcs.AMELU.systematicGeneratorMatrix"
+    ],
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate.congr_simp": [
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate"
+    ],
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate.eq_1": [
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
+      "RelativeConicArcs.AMELU.systematicGeneratorMatrix"
+    ],
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor": [
+      "RelativeConicArcs.AMELU.associationExchangeIndices",
+      "RelativeConicArcs.AMELU.associationExchangeIndices.eq_1",
+      "RelativeConicArcs.AMELU.det_principalColumnSelection",
+      "RelativeConicArcs.AMELU.det_splitColumnMatrix",
+      "RelativeConicArcs.AMELU.principalColumnSelection",
+      "RelativeConicArcs.AMELU.splitColumnMatrix",
+      "RelativeConicArcs.AMELU.splitColumnMatrix.match_1",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
+      "RelativeConicArcs.AMELU.systematicGeneratorMatrix"
+    ],
+    "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one": [
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
+      "RelativeConicArcs.AMELU.systematicGeneratorMatrix"
+    ],
     "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1": [
       "RelativeConicArcs.AMELU.systematicCrossRatios"
     ],
@@ -14138,6 +14304,12 @@
       "RelativeConicArcs.AMELU.systematicCrossRatios",
       "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff",
       "RelativeConicArcs.AMELU.systematicCrossRatios_map"
+    ],
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix.congr_simp": [
+      "RelativeConicArcs.AMELU.systematicGeneratorMatrix"
+    ],
+    "RelativeConicArcs.AMELU.systematicGeneratorMatrix.eq_1": [
+      "RelativeConicArcs.AMELU.systematicGeneratorMatrix"
     ],
     "RelativeConicArcs.AMELU.tensorWeylAction": [
       "RelativeConicArcs.AMELU.BasisLabel",
