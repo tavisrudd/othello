@@ -1,0 +1,277 @@
+#+title: The two Fano heights as logarithmic integrals on the elliptic fivefold
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a241b7-54e0-77e5-8e31-a17b3cb9fcbf
+:ADDED: [2026-12-04 Fri 08:41]
+:END:
+
+[Proved from the cited inputs] *Go for Gu's formula, including the mixed height.*
+For the product principal polarization on \(X=E^5\), Gu's Fourier height is
+the negative of the Stage 1 Beilinson–Bloch pairing on the projected Fano
+cycles. Each of the three entries reduces to an adelic mean of the logarithm
+of one rational function on \(X\). Its divisor is specified below over
+\(\mathbf Q\), including all multiplicities. This replaces the local
+intersection of two surfaces by integration against the known measure on
+the ambient abelian variety.
+
+[Conditional, computational feasibility] *Go for construction of the mixed
+function; no-go for a certified numerical regulator from the present data.*
+The first unknown is an equation, with multiplicities, for a specific sum
+image of the two different marked surfaces. The same-surface difference
+gives a degree-six control. No new height value, sign of an individual
+height, nondegeneracy, or verification of the leading term follows yet.
+
+* The two cycles on the same polarized variety
+:PROPERTIES:
+:ID: org:01a241b7-54e0-77e5-8e31-a17ae80d2f32
+:ADDED: [2026-12-04 Fri 08:41]
+:END:
+
+[Imported] Paper B §2, Definitions “Fano cycle of a marked member” and
+“The cycles A and B”, uses the five edge maps based at the line
+\(\ell_0\). Let \(a_z=\sqrt{-11}\), \(a_w=27/a_z\), and let \(S_t\)
+be the Fano surface with marking \(t\). Write
+\[
+ f_{i,t}=\eta_i^{\times5}\circ f_t^\flat:S_t\longrightarrow X,
+ \qquad \eta_z=\kappa_0\phi_z,\quad \eta_w=\kappa_0\kappa_w .
+\]
+The first elliptic map has degree three. The second is an isomorphism.
+Use the actual geometric pushforwards. The integral effective cycles
+\[
+ V_i=(f_{i,a_i})_*[S_{a_i}]+(f_{i,-a_i})_*[S_{-a_i}]
+\]
+are traces and descend to \(\mathbf Q\). These sums include the generic
+degrees of the parametrizations, even when images coincide.
+[Proved] Put \(C_z=A,C_w=B\). Since the maps commute with inversion
+and the identical coordinate maps commute with the projector, Paper B gives
+\[
+ C_i=\Pi\operatorname{Ce}(V_i),\qquad
+ \operatorname{Ce}(V)=(V-[-1]_*V)/2.
+\]
+Paper B's one-half on the trace of the *differences* is precisely the
+one-half in this display. The notation \(D_i\) in Paper B already contains
+the projector and precedes the transport to \(E^5\). In particular no
+additional factor for trace or isogeny multiplies the heights below.
+[[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B, §2]]
+
+* Fourier normalization in rational Chow groups
+:PROPERTIES:
+:ID: org:01a241b7-54e0-77e5-8e31-a17960301563
+:ADDED: [2026-12-04 Fri 08:41]
+:END:
+
+[Imported] Rigidify \(L_E=\mathcal O_E(0)\) at zero. Take
+\(L=\boxtimes_{a=1}^5 L_E\) with its canonical metric and
+\(\bar Q=m^*\bar L-p_1^*\bar L-p_2^*\bar L\) on \(X^2\).
+Write \(h\) for the Stage 1 arithmetic-degree pairing normalized by
+\([K:\mathbf Q]\) over a common field of definition. For a surface \(V\),
+Gu's Theorem 1.3 gives the Fourier self-height of \(\operatorname{Ce}(V)\)
+as \(\widehat{\deg}(\bar Q^5\mid V\times V)/(5![K:\mathbf Q])\).
+The theorem allows formal cycles and is quadratic. Its polarization uses
+the ordinary symmetric bilinear convention, one-half of the cross difference.
+[[https://arxiv.org/html/2609.33223v2#S1.Thmteo3][Gu, Theorem 1.3]]
+[[file:normalization.org][Stage 1 height convention]]
+
+[Proved] On an elliptic curve the theorem of the square gives
+\(\pi_1=(\Delta-\Gamma_{[-1]})/2\) in rational Chow: the sum of the
+diagonal and antidiagonal is linearly equivalent to twice the sum of the two
+axes. The elliptic Poincaré divisor for the addition convention is
+\(-\pi_1\) as a correspondence. Its biadditivity gives
+\([n]^*\pi_1=n\pi_1\) (composition with pullback on its image).
+Consequently \([n]^*C_i=n^5 C_i\), which in codimension three is Beauville
+grade one. Moreover \(C_i=\Pi V_i\) in rational Chow since total inversion
+acts by \((-1)^5\) on the projected part. Write \(j_a\) for inclusion
+at zero in coordinate \(a\). The pullback \(j_a^*\) kills the factor
+\(1-[-1]_a^*\). Multiplication by \(c_1(L)\) is the sum of the five
+operators \(j_{a,*}j_a^*\), hence \(c_1(L)C_i=0\). This proves
+primitivity for the chosen polarization on cycles themselves.
+
+[Proved] Here \(g=5,q=3,d=2\), so \(g+1-2q=0\). On the primitive
+grade-one summand Gu's Proposition 5.3 gives Fourier height equal to
+Lefschetz height with coefficient \(h^0(L)/0!=1\). The latter is
+\((-1)^3 h\). Both conventions already use the same extension degree.
+Thus the polarized Fourier height is \(-h(C_i,C_j)\). Equivalently the
+codimension-three Fourier kernel \(Q^5/5!\), applied after
+\(\pi_1^{\otimes5}\), leaves the product of the five elliptic kernels.
+Each is \(-\pi_1\), giving an independent sign check. The two-by-two
+determinant is unchanged by the common sign.
+[[https://arxiv.org/html/2609.33223v2#S5.Thmteo3][Gu, Remark 1.5 and Proposition 5.3]]
+
+* A principal divisor for each entry
+:PROPERTIES:
+:ID: org:01a241b7-54e0-77e5-8e31-a178e2ca5b39
+:ADDED: [2026-12-04 Fri 08:41]
+:END:
+
+[Proved] Let \(G=\{\pm1\}^5\rtimes S_5\) act by coordinate
+inversions and permutations, \(N=2^5 5!\), and
+\(\chi(\epsilon,\sigma)=(\prod\epsilon_a)\operatorname{sgn}\sigma\).
+Use the actual signed cycle \(W_j=\sum_{g\in G}\chi(g)g_* V_j\). Then
+\(W_j/N\) represents \(\Pi V_j\). The average is self-adjoint: inversion
+in the group preserves \(\chi\). The canonical biextension is invariant
+under simultaneous application of \(g\) to both arguments. Polarizing Gu's
+formula and moving one projector to the other side therefore gives
+\[
+ h(C_i,C_j)=-\frac{\widehat{\deg}(\bar Q^5\mid V_i\times W_j)}
+                         {5!N[K:\mathbf Q]} .                         \tag{1}
+\]
+This is the Stage 1 adjunction applied to the actual half-traces.
+
+[Proved] Define the elliptic Poincaré bundles \(\bar P_{ab}\) using
+coordinates \(x_a,y_b\). For a fixed permutation, applying a coordinate
+sign vector on the second factor pulls \(m^*\bar L\) back to
+\(p_1^*\bar L+p_2^*\bar L+\sum_a\epsilon_a\bar P_{a,\sigma(a)}\).
+The rigidified biextension identities are isometries for the canonical
+metrics. In the fifth power, averaging with weight \(\prod\epsilon_a\)
+keeps exactly those monomials odd in every coordinate. There must be one
+factor of each of the five indicated Poincaré bundles. Its coefficient is
+\(5!\). The same monomial survives for \(\bar Q^5\). The remaining
+permutation average gives \(\det(\bar P_{ab})\), interpreted as an
+alternating sum of products of arithmetic divisors. In (1) we may thus
+replace \(\bar Q^5\) by \((m^*\bar L)^5\). Alternatively the entire
+right side is the negative of the determinant intersection on
+\(V_i\times V_j\) divided by \(5![K:\mathbf Q]\).
+
+[Proved] Define the integral signed divisor \(T_{ij}=m_*(V_i\times W_j)\)
+on \(X\). Proper pushforward discards components with smaller-dimensional
+image and weights four-dimensional images by their generic degrees.
+Since \(W_j\) is homologically trivial, \(c_1(T_{ij})=0\) rationally.
+Integral \(H^2(X(\mathbf C),\mathbf Z)\) is torsion-free, so
+\(\mathcal O(T_{ij})\in\operatorname{Pic}^0(X)\). Inversion sends this
+line bundle to its inverse. Consequently there exists
+\[
+ f_{ij}\in\mathbf Q(X)^\times,\qquad
+ \operatorname{div}(f_{ij})=T_{ij}+[-1]^*T_{ij}.                       \tag{2}
+\]
+The divisor is rational and geometric principality descends by Hilbert 90.
+The function is unique up to a rational scalar. This construction uses a
+specified *cycle representative* in the pushforward: replacing it by a
+linearly equivalent divisor in an arithmetic intersection can change that
+intersection.
+
+[Proved] Set \(\mu_v=c_1(\bar L)_v^5/5!\), a probability measure on
+\(X_v^{\rm an}\) (on \(X(\mathbf C)\) at infinity). With absolute
+values extending the usual ones on \(\mathbf Q\), let
+\(n_v=[K_v:\mathbf Q_{v|\mathbf Q}]/[K:\mathbf Q]\). Then
+\[
+ \boxed{\displaystyle
+ h(C_i,C_j)=-\frac1{2N}\sum_v n_v\int\log|f_{ij}|_v\,d\mu_v .}    \tag{3}
+\]
+Indeed (1) and the projection formula give the normalized arithmetic
+intersection of \(\bar L^5\) with \(-T_{ij}/(5!N)\). Its value is the
+same on the inverse image under inversion. For the trivial metrized line with
+rational section \(f\), arithmetic height induction reads
+\(0=\widehat{\deg}(\bar L^5\mid\operatorname{div}f)/[K:\mathbf Q]
+-\sum_v n_v\int\log|f|_v\,c_1(\bar L)^5_v\).
+This proves (3), including the sign. The product formula removes the
+choice of scalar. One can take \(K=\mathbf Q\) throughout (2)–(3), or
+use the marking field to compute the trace. If \(M_{ij}\) denotes the
+sum in (3), the regulator on the stated basis is
+\( |M_{zz}M_{ww}-M_{zw}^2|/(2N)^2\).
+Its identification with the motivic regulator in the leading-term
+conjecture retains the hypotheses of [[file:normalization.org][Stage 1]].
+[[https://arxiv.org/pdf/1512.06574v2#page=15][Gubler–Hertel, Theorem 1.4.3, (1.11), and §3.1]]
+
+* Local computation and its first test
+:PROPERTIES:
+:ID: org:01a241b7-54e0-77e5-8e31-a177f795279c
+:ADDED: [2026-12-04 Fri 08:41]
+:END:
+
+[Imported] The full ambient canonical probability measure at a finite
+place is Haar measure on the Berkovich skeleton, including the one-point
+case of good reduction. This is where passing from a surface intersection
+to (2) helps. The local means depend on the scalar used for \(f\).
+[[https://gubler.app.uni-regensburg.de/Publikationen/archivmeasure_v3.pdf#page=42][Gubler, Corollary 7.3]]
+
+| Place | Evaluation once a single global function (2) is specified | Remaining input |
+|-------+------------------------------------------------------------+-----------------|
+| Real | [Imported] Haar mean of \(\log\lvert f\rvert\) on the compact complex torus \((\mathbf C/\Lambda_E)^5\). | [Conditional] Periods and theta coordinates give the metric. Certified integration must treat logarithmic singularities at zeros and poles. |
+| 11 | [Imported] Split Tate reduction with \(v_{11}(q)=3\). Haar mean on the product of five circles of length three in valuation coordinates. | [Conditional] Evaluate \(\log\lvert f\rvert\) at Gauss norms of Tate expansions and integrate on the resulting polyhedra. Certify normalization, cancellations and truncations. |
+| 2 | [Imported] Potentially good reduction. After a good-reduction extension of ramification index \(e\), the mean is \(-\operatorname{ord}_{\rm sp}(f)\log 2/e\). | [Conditional] Good integral model and vertical order of the function at its irreducible special fibre. |
+| Other finite primes | [Proved from the model measure] At good reduction the mean over \(\mathbf Q_p\) is \(-\operatorname{ord}_{\rm sp}(f)\log p\). Only finitely many such orders can be nonzero. | [Conditional] A global equation gives the exceptional primes. One rational rescaling makes all good-prime orders zero, moving their contribution to the real mean. |
+
+[Imported] A direct alternative is to evaluate the five Poincaré bundles
+on each of the four products of marked Fano surfaces by projection. For
+the non-archimedean local calculation, Burgos Gil–Gubler–Künnemann,
+Theorem 8.2.3, requires proper intersection of five Cartier divisors on
+the fourfold and a joint tropicalization of their Green functions. The
+weighted image of a Fano surface on the Tate skeleton alone does not supply
+these data. Equation (3) instead uses the ambient measure, at the cost of
+constructing the function.
+[[https://arxiv.org/abs/2512.07431v1][Burgos Gil–Gubler–Künnemann, Proposition 8.2.2 and Theorem 8.2.3]]
+
+[Proved, geometric control] For a *single* marked surface \(S\), let
+\(u:\operatorname{Alb}(S)\to X\) denote the star isogeny
+including transport. The
+corresponding difference map on \(S\times S\) pushes its fundamental
+cycle to \(6u_*[\Theta]\). Indeed the base translations cancel and the
+classical Fano difference map to the intermediate Jacobian has degree six
+onto its distinguished theta divisor. This checks a summand with a known
+multiplicity. The pushforward by \(u\) still carries its own generic
+degree. [[file:../../papers/blown-up-theta-lattice/sections/04-glue.tex][Fano difference map and classical references]]
+[[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B, edge-map proposition and calibration]]
+
+[Conditional, recommended experiment] Use the component with markings
+\((a_z,a_w)\) in the mixed entry. For the unsigned addition map of the
+two transported based stars, exhibit one smooth pair at which the combined
+tangent matrix has rank four. Recover the image divisor on an affine chart,
+certify its generic degree and boundary components, and reproduce the
+degree-six difference control with the same procedure. Only then assemble
+signed images and their inverses, cancel equal components with multiplicity,
+and construct a ratio with divisor (2). An equation on a chart without the
+boundary and generic degrees does not determine that ratio. If the initial
+rank test fails, distinguish a generically deficient map from an unlucky
+test pair before discarding the component. A verified mixed function and
+its Tate norm on one cell are sensible gates before commissioning the
+three global integrals.
+
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a241b7-54e0-77e5-8e31-a1761d687c1d
+:ADDED: [2026-12-04 Fri 08:41]
+:END:
+
+| Question | Status | Evidence or decisive next input |
+|----------+--------+---------------------------------|
+| Do the actual projected half-traces admit the mixed formula? | Proved | Their two unhalved trace representatives share one target and one product polarization. Polarization gives (1). |
+| Does the Fourier convention introduce a factorial or sign in the regulator? | Proved | Primitive grade one gives the common minus sign. The signed projector, inversion symmetrization, and probability normalization give (3). |
+| Which geometric data would enable a local height? | Proved reduction, construction open | A rational function with the specified symmetrized pushforward divisor suffices for each entry. |
+| Is the height regulator nonzero or numerically known? | Open | Compute all three global means independently of the analytic leading coefficient, with rigorous errors if making a numerical comparison. |
+
+[Proved, explanatory check] The exponent five, the number of independent
+elliptic signs and the number of factors in the arithmetic intersection
+coincide. This forces a determinant. Pushing along addition lands in
+codimension one, where inversion on the dual abelian variety converts the
+remaining algebraically trivial divisor into a principal one. These two
+dimension counts explain why a rational-function computation is available
+in this example. All coefficients above follow by identities in Chow groups
+and multilinearity of adelic intersections. No finite search or numerical
+height calculation entered the argument.
+
+* Reading ledger
+:PROPERTIES:
+:ID: org:01a241b7-54e0-77e5-8e31-a175f8194ae8
+:ADDED: [2026-12-04 Fri 08:41]
+:END:
+
+- [Imported, read in full] K. Gu, /The Beilinson–Bloch heights of
+  generalized Ceresa cycles/, v2, 2 October 2026, §§1–5, especially
+  Theorem 1.3 and Propositions 5.2–5.3. Versioned PDF SHA-256
+  =e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73=.
+  [[https://arxiv.org/pdf/2609.33223v2][Versioned paper]]
+- [Imported, targeted read] J. I. Burgos Gil, W. Gubler and K. Künnemann,
+  /A tropical formula for non-archimedean local heights/, v1, introduction
+  and §8.2, especially Proposition 8.2.2(ii) and Theorem 8.2.3. PDF SHA-256
+  =5033155a5cdf53d8178b97366425db31bcb3dbab8a85aeff6bd2cdb4d431b018=.
+  [[https://arxiv.org/pdf/2512.07431v1][Versioned paper]]
+- [Imported, targeted read] W. Gubler, /Non-archimedean canonical measures
+  on abelian varieties/, Corollary 7.3 in the author's preprint,
+  full-dimensional ambient measure including its total mass.
+  [[https://gubler.app.uni-regensburg.de/Publikationen/archivmeasure_v3.pdf#page=42][Statement and proof]]
+- [Imported from the existing papers] Paper B §2 for based maps and
+  half-traces, §6 for local reduction, and the Fano difference-map result
+  of Clemens–Griffiths, §13, as used in the theta paper §4. The Stage 1
+  ledger specifies the arithmetic-degree and motivic duality conventions.

@@ -195,10 +195,15 @@ retains the mixed local height at eleven for the real comparison.
 
 [Proved, Stage 2 addendum] Even after fixing an eligible 49-division Frobenius class, each specified homogeneous relation between the two graph values has relative density 1/7. The [[file:graph-structure/README.md][certified rows]] at 23 and 653 already differ projectively despite equal elliptic traces. The [[file:inertia-at-11/README.md][inertia ranks]] give the complete factor at eleven, 1620/1331 in the chosen volume. The [[file:determinant-mod49/README.md][first lift modulo 49]] fixes the ordinary multiplier at 18 and rules out an equivariant lift of the same eight evaluation lines. The global cyclotomic height determinant remains open.
 
-* TODO Stage 3a: Gu generalized-Ceresa height formula feasibility
+* DONE Stage 3a: Gu generalized-Ceresa height formula feasibility
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 08:40]
 :ID: org:01a241a0-d24c-70d3-86c1-ad540cd391bd
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 08:41] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Source: supervisor tools search, [[file:literature-tools.org][literature-tools.org]] §1c
@@ -223,3 +228,12 @@ via theta/Riemann form, 11-adic via tropical (Burgos Gil–Gubler–Künnemann
 arXiv:2512.07431), other places. Ergodis first for any exact finite
 computation. Budget about two hours. Deliverable
 notes/C1339/report--ceresa-height-route.org with a go/no-go verdict.
+
+[Proved from Gu v2] The two self-heights and the mixed height are
+adelic logarithmic means of rational functions on the common elliptic
+fivefold. The signed pushforward specifies each principal divisor and
+the probability-measure convention fixes its coefficient. [Conditional]
+A numerical regulator requires the functions and certified local integrals.
+The first test is one mixed sum image with its generic degree, calibrated
+against the degree-six Fano difference map.
+[[file:report--ceresa-height-route.org][Height formula, local evaluations and feasibility verdict]]
