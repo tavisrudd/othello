@@ -121,3 +121,5 @@ any decision waiting on Tavis.
   in othello under the card, with spec, checker and certificate. A reusable
   kernel goes to ergodis-private, on a dedicated branch (never main),
   through that repository's own C cards.
+- 2026-12-04: any worker designing or writing an Ergodis kernel first reads
+  ~/src/ergodis-dev/PERFORMANCE.md completely and follows it.
