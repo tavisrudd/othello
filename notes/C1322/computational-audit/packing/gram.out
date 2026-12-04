@@ -1,0 +1,7 @@
+deg 48 sig [6, 21] pol unchanged 1
+nroots 48
+max rounding delta 0.498100216
+G symmetric 1
+max row sum |E| 13.447935  (< 25: 1)
+min eigenvalue of 2^20 T2 - G (float) 21.355528
+entries 2304 sha256 of space-joined row-major G: 1eaf23714955b1f215954c564edddca3de30903fe2f5a8cda4d20b2238603a0b

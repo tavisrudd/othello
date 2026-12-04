@@ -1,0 +1,4 @@
+Aut orders [1, 2, 6, 3, 6, 3]
+roots mod p: 48
+orbits are sets of 6 distinct roots: 1   tau(sigma^k v)=sigma^(k+3) v for all lines: 1
+order-6 automorphisms realizing place-shift k->k+1 on all lines: [0, 1]

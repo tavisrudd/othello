@@ -1,0 +1,13 @@
+A5 order 60; h2,h5,h5',h3 in A5: [1, 1, 1, 1] orders [2, 5, 5, 3] fixed pts [2, 1, 1, 0]
+h5' == h5^2: 1  h5' == h5^-1: 0
+conj classes: h5 ~ h5' in A5? 0
+|orbit O| = 10 ([[0, 1, 2], [0, 1, 3], [0, 2, 4]],...)
+iota = [0, 1, 3, 2, 5, 4] kappa = [1, 0, 2, 3, 5, 4] in A5: [1, 1]
+1/2(p3+t g3) identity: 1
+trif(U,U,U) == p3+t g3: 1
+p3,g3 at (1,1,-2) on {0,1,2}: [-6, -2]; g3 at (1,1,-2) on triple [0, 1, 4] outside O: 0
+g3 A5-invariant: 1
+L_w(a(v),b(v)) = 1: 1  L_y = v: 1
+residual conic = (w+uy)^2 - lambda^2 f(u^2): 1
+model of r^2=f(v) via X=alpha v+beta/3, Y=alpha r: k^4 A'/A_R = 1   k^6 B'/B_R = 1  (so rho(u,r) = (k^2 X, k^3 Y))
+leading coeff alpha of f(v) = [s - 1, s, s^2 - 5] / [s^2 + 3; 3]

@@ -1,0 +1,19 @@
+group order 60 all even True orders of h2,h5,h5',h3: [2, 5, 5, 3]
+I_0 nondegenerate mod 7: True
+dim L = 3
+D on basis of L: [3, 3, 5]
+shapes invariant under centralizers: True
+p = 2 mod 7: dim span m = 2, target in span: True, h_p = [4, 2, 6, 4, 1], ambiguity (rref) = [[1, 3, 3, 3, 0]]
+p = 6 mod 7: dim span m = 3, target in span: True, h_p = [0, 2, 2, 5, 3], ambiguity (rref) = []
+23 (3, 4, 5, 4, 4) relation 0 8 h.r (recomputed h) 0 (paper h) 0 table 0
+23 (1, 4, 3, 2, 4) relation 0 8 h.r (recomputed h) 0 (paper h) 0 table 0
+23 (3, 3, 5, 5, 6) relation 0 8 h.r (recomputed h) 4 (paper h) 4 table 4
+23 (0, 3, 2, 2, 6) relation 0 8 h.r (recomputed h) 4 (paper h) 4 table 4
+97 (0, 0, 5, 4, 1) relation None 8 h.r (recomputed h) 5 (paper h) 5 table 5
+97 (0, 0, 3, 2, 1) relation None 8 h.r (recomputed h) 5 (paper h) 5 table 5
+97 (0, 0, 5, 1, 2) relation None 8 h.r (recomputed h) 0 (paper h) 0 table 0
+97 (0, 0, 6, 2, 2) relation None 8 h.r (recomputed h) 0 (paper h) 0 table 0
+653 (6, 0, 0, 5, 6) relation 0 8 h.r (recomputed h) 1 (paper h) 1 table 1
+653 (1, 0, 2, 0, 6) relation 0 8 h.r (recomputed h) 1 (paper h) 1 table 1
+653 (6, 0, 1, 4, 5) relation 0 8 h.r (recomputed h) 2 (paper h) 2 table 2
+653 (1, 0, 3, 6, 5) relation 0 8 h.r (recomputed h) 2 (paper h) 2 table 2

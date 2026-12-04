@@ -1,0 +1,15 @@
+K signature [2, 3] disc [2, 4; 7, 7; 11, 6] h 1
+K bnfcertify 1
+degrees of factors of psi_7 over K: [3, 21]
+archive h_l is a monic cubic factor of psi_7 over K: 1
+d recomputed as resultant equals archive d: 1
+Kpol(a)=0: 1
+c^2 = d(a): 1
+dual kernel(b)=0: 1
+a+3b+7c generates M (minpoly degree): 48
+cubic factors of psi_7(E/l) over K: 1
+archive M3 cyclic cubic over K (poly degree): 24
+isomorphic to K(x) for a cubic factor of psi_7(E/l): [1]
+M degree 48 signature [6, 21] disc [2, 64; 7, 49; 11, 36]
+archive basis sha256 15cceba9fe6fd001e69c54d9215583569f272b425e44ce505853a3f27fbdc3fd
+15cceba9fe6fd001e69c54d9215583569f272b425e44ce505853a3f27fbdc3fd  zk.txt

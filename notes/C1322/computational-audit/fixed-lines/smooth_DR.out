@@ -1,0 +1,12 @@
+p=23 s=9: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=23 s=-9: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=23 s=3: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=23 s=-3: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=97 s=38: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=97 s=-38: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=97 s=39: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=97 s=-39: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=653 s=51: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=653 s=-51: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=653 s=231: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0
+p=653 s=-231: f(v) separable=1 f(0)!=0: 1 deg f=3  z(z+27)(z-5)!=0: 1  s=+-1? 0

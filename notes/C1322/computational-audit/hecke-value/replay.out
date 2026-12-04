@@ -1,0 +1,14 @@
+# Archive replay (archive hecke_prime_stream.c and hecke_prime_moments.cpp, 80 shards, 8 jobs);
+# trace table rebuilt from this audit's orbit table by replay_compare.py traces
+# archive JSON: prime_stream_sha256 8d050c149263e58b3dfb6e44182a3172384cb6ac23b7ead138bd2a3790c32d38
+#               moment_table_sha256 de9e10c9741fd5ef719bebbc4a7e3280de62bcc5e7679195bc6d8be0861b61b9
+real	1m57.879s
+user	15m6.112s
+sys	0m0.715s
+real	0m4.230s
+user	0m4.024s
+sys	0m0.141s
+de9e10c9741fd5ef719bebbc4a7e3280de62bcc5e7679195bc6d8be0861b61b9  moments.txt
+prime_stream_sha256 8d050c149263e58b3dfb6e44182a3172384cb6ac23b7ead138bd2a3790c32d38
+primes: audit 21336326 archive 21336326
+code mismatches: 0 first: []

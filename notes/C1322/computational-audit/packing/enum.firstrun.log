@@ -1,0 +1,10 @@
+  ***   at top-level: ...inator(content(zk))%p==0,error("prime ",p)))
+  ***                                             ^-------------------
+  ***   user error: prime 67033
+... skipping file '/home/tavis/src/othello/notes/C1322/computational-audit/packing/enum.gp'
+primes [67033, 88607]
+residue matrix [8, 48]
+forqfvec pairs (one per +-v) = 16330129 => vectors incl 0 and both signs = 32660259   ms 594398
+survivors 1
+  u=1  u*tau(u)==1: 1  G=50331623
+qfminim count (both signs, excl 0) = 32660258  ms 251594

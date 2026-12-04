@@ -1,0 +1,34 @@
+automorphisms: [fixes a, c-sign, fixes b] = [[1, 1, 1], [1, -1, 1], [1, -1, 0], [1, 1, 0], [1, -1, 0], [1, 1, 0]]
+q0: P1,P2 on E, orders, e7(P1,P2): [1, 1, 7, 7] Mod(50842, 65731)
+q0: 48 places attached in ms 13; distinct (line,gen): 48
+automorphism 3: fixes every line; v -> t v with t in [5]
+automorphism 5: fixes every line; v -> t v with t in [3]
+sigma^6 = id: 1
+u1: integral 1 N_M/Q = 1  u*s^3u = 1  u*s^2u*s^4u = 1
+u2: integral 1 N_M/Q = 1  u*s^3u = 1  u*s^2u*s^4u = 1
+u3: integral 1 N_M/Q = 1  u*s^3u = 1  u*s^2u*s^4u = 1
+u4: integral 1 N_M/Q = 1  u*s^3u = 1  u*s^2u*s^4u = 1
+theta line logs (lines 0..7): [0, 4, 1, 4, 1, 5, 6, 4; 4, 5, 5, 5, 2, 6, 1, 6; 4, 0, 2, 2, 2, 6, 5, 5; 6, 0, 2, 5, 3, 6, 6, 4]
+  lines 0..3 det mod 7: 3
+theta^-1 line logs: [2, 3, 1, 6, 6, 3, 4, 0; 2, 6, 2, 6, 2, 5, 4, 1; 3, 5, 1, 6, 0, 4, 6, 2; 5, 5, 1, 4, 5, 2, 0, 0]
+  lines 0..3 det mod 7: 4
+mom = 6 sum_L x_L v_L: [[0, 4], [0, 4], [0, 1], [0, 4]]
+direct 48-place moment equals formula: 1
+f(tv) = t^5 f(v) at all 48 places for all four units: 1
+q=67033: sigma acts by v->3v; mom(u_j) = [[4, 1], [4, 1], [1, 2], [4, 1]]; mom(u1 u3^6 u4) = [0, 0], mom(u2 u3^3) = [0, 0]
+q=88607: sigma acts by v->3v; mom(u_j) = [[6, 3], [6, 3], [5, 6], [6, 3]]; mom(u1 u3^6 u4) = [0, 0], mom(u2 u3^3) = [0, 0]
+primes of K above 7 [e,f]: [[1, 1], [7, 1]]
+primes of M above 7 [e,f]: [[21, 2], [2, 3]]
+candidate 1: stable under sigma 1; K-primes below [e,f]: [[1, 1]]
+(O/P^3)^* cyc = [2394, 7, 7, 7, 7, 7]
+z_theta log (mod 7) = [3, 2, 0, 5, 5, 4]  nonzero: 1
+loc_7 (r with u_theta = r z_theta) = [0, 2, 4, 4]
+theta-projections of x+t (t<=20, P-units) all multiples of z_theta: 1
+eight units: integral, norm 1, relative (u s^3u = 1, u s^2u s^4u = 1): 1
+product identities prod_k v_k^OLD[i,k] = (u1, s u1, u2, s u2, ...)[i] exactly: 1
+det of exponent matrix: -290709 = [3, 4; 37, 1; 97, 1]
+orbit lengths of sigma on the 27 archimedean places: [6, 6, 6, 6, 3]
+|det Omega|^2 = covolume of G in (a,b): 1882169407600798.955213396290617594312844
+shape (a,b,b-a,-a,-b,a-b) on free orbits, max deviation: 2.89 e-489
+orbit of length three: max |log| = 1.06 e-546
+eight overgroup units independent: regulator-type det = 1882169407600798.955213396290617594312844; relative difference from G: 2.05 e-491

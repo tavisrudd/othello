@@ -1,0 +1,23 @@
+p=23 s=9 t=18 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:10
+p=23 s=-9 t=4 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:15
+p=23 s=3 t=3 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:20
+p=23 s=-3 t=10 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:25
+p=97 s=38 t=29 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:30
+p=97 s=-38 t=67 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:35
+p=97 s=39 t=41 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:40
+p=97 s=-39 t=92 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:45
+p=653 s=51 t=627 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:50
+p=653 s=-51 t=25 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:55
+p=653 s=231 t=477 dim of singular cone (0 = smooth): 0
+// ** redefining d (ideal J = F, jacob(F); int d = dim(std(J));) smoothness.sing:60
+p=653 s=-231 t=197 dim of singular cone (0 = smooth): 0

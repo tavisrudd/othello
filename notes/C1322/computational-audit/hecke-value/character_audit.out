@@ -1,0 +1,20 @@
+K: signature [2, 3], disc [2, 4; 7, 7; 11, 6], class number 1
+modulus (16*49, both real places): ray group cyc [1176, 1176, 28, 28, 2, 2, 2, 2, 2]
+exponent-6 characters matching the rule at the 37 primes < 40 (not 2,7,11): 2
+candidate 1: order 6, conductor norm 200704, infinite part [1, 0], values at primes above 11 (e, f, exponent k of xi^k): [[7, 1, 2], [1, 1, 0]]
+candidate 2: order 6, conductor norm 200704, infinite part [0, 1], values at primes above 11 (e, f, exponent k of xi^k): [[7, 1, 0], [1, 1, 2]]
+selected psi per conv:psi; the other candidate is psi'
+conductor: finite norm 200704 = [2, 12; 7, 2], infinite part [1, 0]
+ray class group of the conductor (with its infinite part): cyc [6, 6, 2, 2]; chi = [0, 1, 0, 0], order 6
+prime above 11: e=7 f=1  psi = xi^2
+prime above 11: e=1 f=1  psi = xi^0
+primes above 2 [e, f, v_P(f)]: [[3, 2, 4], [1, 2, 2]]
+primes above 7 [e, f, v_P(f)]: [[1, 1, 1], [7, 1, 1]]
+analytic conductor |d_K| N f = [2, 16; 7, 9; 11, 6]  equals 2^16 7^9 11^6: 1
+bnrrootnumber = -0.895953219663104777747250207704565141601725359198863847970479 + 0.444148430342060668918079670489253233380119284440140623627154*I
+archive root number (from hecke_ray_character.json) = -0.895953219663104777747250207704565141601725359198863847970479 + 0.444148430342060668918079670489253233380119284440140623627154*I
+|difference| = 6.946577750735548603 E-75;  |diff with conj| = 0.888296860684121337836159340978506466760238568880281247254308
+algdep(archive W, 12) = 7*x^12 + 13*x^6 + 7
+Euler factors compared at 1226 primes in [3,10^4] minus 7, 11: mismatches 0; repeated-eigenvalue classes 184 of which scalar 5
+p=11 factor via character: Mod((T^2 - T)*y + (-T^2 + 1), y^2 - y + 1)  rule: Mod((T^2 - T)*y + (-T^2 + 1), y^2 - y + 1)
+conjugate character: mismatches in first 200 sample primes: 147

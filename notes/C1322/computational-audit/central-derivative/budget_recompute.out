@@ -1,0 +1,12 @@
+N5 = 659664896  (claimed 659664896) 1
+k=1: (1) tail 1.342051 e-5  (2) discretization 1.336879 e-8  (3) grid 2.300424 e-13  | ceil-millionths [14,1,1]
+k=3: (1) tail 6.847198 e-8  (2) discretization 1.485516 e-9  (3) grid 5.751061 e-14  | ceil-millionths [1,1,1]
+zeta(3/2)=2.61237534868548834334856756792407163057080065240006340757333  zeta bounds ok: [1, 1, 1]
+check beta via psi: 1  beta' via psi': 1
+Q=103.543318992 beta=5.408343071 beta^2-beta'=26.565372578
+L''(3) from rounded table: (40.1465775, 40.1470055)  claimed (40.146577, 40.147006)
+conductor E = 176
+lfunsympow data: k=6 N=659664896 eps=1  Vga=[-2, -1, -1, 0, 0, 1]
+a_2=0 a_4=0 a_11=1 a_121=1
+L(3)   = 2.46274158190087399558413680021 E-33
+L''(3) = 40.1467912342855568080223668427

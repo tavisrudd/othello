@@ -1,0 +1,27 @@
+D = 1388800.062632075023   D^6 = 7.175272 e36   zeta(7)^8 = 1.06877905
+eq:weight-rational vs direct Gamma: max relative deviation 6.345 e-115 over c in {7,8,10,11}, 1<=x<=min(c,7), 5 heights
+W_10 = 7848090412646400/86822723   archive 7848090412646400/86822723: 1
+W_11 = 45524312064000/392863   archive 45524312064000/392863: 1
+numerical quadrature: W_10 9.039212479717320 e7 (exact 9.039212479717320 e7), W_11 1.158783394313030 e8 (exact 1.158783394313030 e8)
+S_X bound = 2.24452337 e-54  (< 2.2446e-54: 1);  coefficient of X^-6 = 0.00919357
+ratio of the all-integer bound X^-6/6 to the prime bound: 18.129
+pi(4e8) = 21336326;  Dusart lower 21268704.7, upper 21382398.7
+(i): c=10 3.852699 e-9 (table <= 3.853e-9), c=11 4.938974 e-9 (table <= 4.939e-9)
+c=10: #I_2=17 #I_4=13 (2c+1-2x: 17 13)
+  J2 bound 7.475127 e7, J4 bound 6.578901 e20
+  exact weight integral vs bound: x=2 1.905510 e-1 <= 6.694215 e-1 ; x=4 5.651122 e1 <= 2.235947 e2
+  discretization 1.183371 e-12, node tail 3.321930 e-16
+  max over heights of weight(3+it)/(((c-1)!c!)^2 |t|^-(4c-10)) = 0.9807 (must be <= 1)
+c=11: #I_2=19 #I_4=15 (2c+1-2x: 19 15)
+  J2 bound 7.754547 e7, J4 bound 8.288702 e20
+  exact weight integral vs bound: x=2 1.955831 e-1 <= 6.944444 e-1 ; x=4 6.833831 e1 <= 2.817051 e2
+  discretization 2.784206 e-15, node tail 5.674639 e-19
+  max over heights of weight(3+it)/(((c-1)!c!)^2 |t|^-(4c-10)) = 0.9750 (must be <= 1)
+(iii) Taylor 4.744730 e-27 (table 4.75e-27), omitted prime powers 8.133474 e-29 (table 8.2e-29)
+max |w| on grid = |3+50i| = 50.089919 < 51
+worst-case instance: |(1+1/128)^-w - Taylor_20| = 1.168 e-28  vs first*ratio-series 3.148 e-27
+cor:delta-zero: lower -8.316365 e-9, upper 8.316332 e-9 (claim |.|<8.3164e-9: 1 1)
+1/22776299 = 4.390529 e-8  (> 4.3e-8: 1);  margin ratio 5.28
+c=11 enclosure: -1.065656 e-8  1.065652 e-8
+c=10: error radius 3.854185 e-9; (|L|-e)^2 = 0.859331516027, (|L|+e)^2 = 0.859331530318
+c=11: error radius 4.939004 e-9; (|L|-e)^2 = 0.859331514016, (|L|+e)^2 = 0.859331532329
