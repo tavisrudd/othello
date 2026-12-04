@@ -10,7 +10,7 @@ dictionary and the character realization behind the Pauli phase correction,
 the diagonal multiplier line and nullity test, the exact fixed-party carrier
 dichotomies with their generalized Reed--Solomon and order-16464 instances,
 the systematic block orbit, signed association coordinates, principal-minor
-identities, the coset and syndrome geometry, the admitted-pencil quotient and its
+identities and crossing ranks, the coset and syndrome geometry, the admitted-pencil quotient and its
 projective, local-Clifford, and local-unitary classifications, the
 Frobenius-sector divisors of the twisted pencil, the marginal-moment
 separator, the fixed-party logical phase, the four-copy separator at
@@ -77,6 +77,19 @@ open RelativeConicArcs.AMELU
 #print axioms exists_associationExchangeIndices_eq_iff_balanced
 #print axioms signedComplementaryMinorProduct_eq_of_sameColumns
 #print axioms systematicAssociation_proportional_iff_principalMinors_eq
+
+-- Systematic MDS minors and crossing ranks.
+#print axioms systematicGenerator_inv_minor
+#print axioms systematicGenerator_minor_ne_zero_of_isMDSCode2m
+#print axioms systematicMDS_inverse
+#print axioms systematicAssociation_restriction_rank
+#print axioms systematicAssociation_cutRank
+#print axioms systematicAssociation_cutRank_of_isMDSCode2m
+#print axioms systematicAssociation_no_rankOne_cut
+#print axioms systematicAssociation_exists_ne_zero_across_cut
+#print axioms totallyNonsingular_of_systematicMDS
+#print axioms rank_submatrix_eq_min_of_totallyNonsingular
+#print axioms rank_offDiagonal_restriction
 
 -- Exact fixed-party transversal carrier and its instances.
 #print axioms genericCSSLabel_lowerDualityShear

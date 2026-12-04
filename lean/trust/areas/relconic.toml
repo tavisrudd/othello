@@ -863,6 +863,17 @@ terminals = [
   "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced",
   "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns",
   "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq",
+  "RelativeConicArcs.AMELU.systematicGenerator_inv_minor",
+  "RelativeConicArcs.AMELU.systematicGenerator_minor_ne_zero_of_isMDSCode2m",
+  "RelativeConicArcs.AMELU.systematicMDS_inverse",
+  "RelativeConicArcs.AMELU.systematicAssociation_restriction_rank",
+  "RelativeConicArcs.AMELU.systematicAssociation_cutRank",
+  "RelativeConicArcs.AMELU.systematicAssociation_cutRank_of_isMDSCode2m",
+  "RelativeConicArcs.AMELU.systematicAssociation_no_rankOne_cut",
+  "RelativeConicArcs.AMELU.systematicAssociation_exists_ne_zero_across_cut",
+  "RelativeConicArcs.AMELU.totallyNonsingular_of_systematicMDS",
+  "RelativeConicArcs.AMELU.rank_submatrix_eq_min_of_totallyNonsingular",
+  "RelativeConicArcs.AMELU.rank_offDiagonal_restriction",
   "RelativeConicArcs.AMELU.diagonalMultiplier_ne_zero_at",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_self_eq_span_one",
@@ -953,6 +964,61 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometryAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicGenerator_inv_minor"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicGenerator_minor_ne_zero_of_isMDSCode2m"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicMDS_inverse"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_restriction_rank"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_cutRank"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_cutRank_of_isMDSCode2m"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_no_rankOne_cut"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_exists_ne_zero_across_cut"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.totallyNonsingular_of_systematicMDS"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.rank_submatrix_eq_min_of_totallyNonsingular"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.rank_offDiagonal_restriction"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns"

@@ -46,8 +46,11 @@ and its inverse. The signed products depend only on the chosen column subset.
 Proportionality of the products by one common nonzero scalar is equivalent to
 equality of all principal minors, including the vanishing minors with unequal
 block sizes. The normalized products are invariant under passage to the
-systematic Gale dual. The manuscript uses this bridge and Loewy's theorem to
-classify the marked states. The closure also proves the coset and syndrome geometry of translated
+systematic Gale dual. For a systematic maximum-distance-separable code the
+rank of each crossing submatrix is the smaller of the two side sizes. Thus
+there is a nonzero entry across each nontrivial cut, and every cut with both
+sides of size at least two has crossing rank at least two. The manuscript uses
+these hypotheses and Loewy's theorem to classify the marked states. The closure also proves the coset and syndrome geometry of translated
 equal-phase states, the algebraic pencil quotient and its four-branch
 reduction, the Frobenius-sector divisors of the twisted pencil with their
 disjointness and field-automorphism equivariance, the marginal-moment algebra,
@@ -90,8 +93,8 @@ dictionary, the stabilizer dictionary and character realization, the diagonal
 multiplier line and nullity test, the exact fixed-party carrier dichotomies
 with their generalized Reed--Solomon and order-16464 instances, the encoder
 conversions and equal-phase rigidity imported from the companion paper, the
-systematic block orbits, the signed association coordinates and principal-minor
-identities, the coset and syndrome
+systematic block orbits, the signed association coordinates, principal-minor
+identities and crossing-rank formulas, the coset and syndrome
 geometry, the admitted-pencil quotient and its
 classifications, the Frobenius-sector divisors, the marginal-moment separator,
 the fixed-party logical phase, the four-copy separator, the transport divisor,

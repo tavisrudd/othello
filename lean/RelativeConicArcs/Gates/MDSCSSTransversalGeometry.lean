@@ -6,6 +6,7 @@ import RelativeConicArcs.AMELU.SystematicFrobeniusOrbit
 import RelativeConicArcs.AMELU.AssociationPrincipalMinor
 import RelativeConicArcs.AMELU.BalancedExchangeCardinality
 import RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates
+import RelativeConicArcs.AMELU.SystematicAssociationCutRank
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
 import RelativeConicArcs.Gates.AMELUPencilClassification
@@ -73,6 +74,10 @@ The closure carries, unconditionally:
   Their equivalence under one common nonzero scalar is exactly equality of
   all principal minors. The normalized coordinates are invariant under the
   systematic Gale dual operation;
+* the crossing-rank formula for the systematic association matrix of an
+  exact MDS code. Every crossing block has rank equal to the smaller side
+  of the cut, so nontrivial cuts have a nonzero entry across them and cuts
+  with both sides of size at least two have rank at least two;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on
