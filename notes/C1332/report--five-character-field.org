@@ -81,6 +81,36 @@ from the repository root. Its tracked output is =certification-bound.txt=;
 integrity and sizes. The formula and control flow provide the independent
 source check; there is no independent class-group certification.
 
+* Exact five-saturation of the explicit unit subgroup
+The analytic route has one fewer unresolved input: thirteen explicit units
+now generate a subgroup whose index in the full unit group is prime to five.
+The independent verifier reads =saturation-units.txt= and the defining
+polynomial, without reading a =bnf= structure or any class-group result.
+It checks integrality and norm +/-1, then computes fifth-power residue
+symbols at degree-one primes over 61, 211, 281, 491 and 521. Thirteen
+independent rows give a square matrix of rank thirteen over F_5.
+
+Each residue symbol is a homomorphism from global units modulo fifth
+powers to F_5: it raises a residue to (q-1)/5 and takes its discrete
+logarithm in the subgroup of order five. Thus rank thirteen proves
+independence in the full unit group modulo fifth powers. The unit rank
+is 4+10-1=13; the real embedding excludes fifth roots of unity. Consequently
+the exhibited units have finite index prime to five, without assuming
+that PARI's proposed basis is fundamental. This does not certify the
+class group or a regulator enclosure.
+
+Replay from the repository root:
+=nix shell nixpkgs#pari -c gp -fq notes/C1332/verify-unit-saturation.gp=.
+The expected output is =unit-saturation-summary.txt=. The provenance-only
+=export-saturation-units.gp= exports the proposed units from the earlier
+conditional computation; the verifier checks the explicit exported inputs
+independently of that computation. The trust boundary is exact PARI
+number-field and finite-field arithmetic, not independent software.
+=unit-saturation.sha256= and =unit-saturation-bytes.txt= record the complete
+input, verifier and output bundle. This settles the five-saturation part
+of the mystery ledger; rigorous residue/regulator reconstruction remains
+open.
+
 * Explicit character field
 :PROPERTIES:
 :ID: org:01a23eeb-9da1-7752-a6b4-66be7c272831

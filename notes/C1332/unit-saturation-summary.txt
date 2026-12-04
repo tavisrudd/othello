@@ -1,0 +1,14 @@
+rank=1 rational-prime=61 prime-index=1
+rank=2 rational-prime=61 prime-index=2
+rank=3 rational-prime=61 prime-index=3
+rank=4 rational-prime=61 prime-index=4
+rank=5 rational-prime=211 prime-index=1
+rank=6 rational-prime=211 prime-index=2
+rank=7 rational-prime=211 prime-index=3
+rank=8 rational-prime=211 prime-index=4
+rank=9 rational-prime=281 prime-index=1
+rank=10 rational-prime=281 prime-index=2
+rank=11 rational-prime=281 prime-index=3
+rank=12 rational-prime=491 prime-index=1
+rank=13 rational-prime=521 prime-index=1
+unit-subgroup-index-prime-to-five=1

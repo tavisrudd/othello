@@ -1,0 +1,6 @@
+  265 notes/C1332/character-polynomial.txt
+  232 notes/C1332/export-saturation-units.gp
+20287 notes/C1332/saturation-units.txt
+  883 notes/C1332/verify-unit-saturation.gp
+  556 notes/C1332/unit-saturation-summary.txt
+22223 total
