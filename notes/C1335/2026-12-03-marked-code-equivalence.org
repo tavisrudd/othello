@@ -1,0 +1,65 @@
+#+title: C1335 — Marked row codes after principal-minor reconstruction
+#+date: 2026-12-03
+
+* Mathematical result
+Use the same bijection e to label both systematic halves in every code.
+Write C(A) for the row space of [I | A] and M(A) for the block matrix
+with off-diagonal entries A and A⁻¹. The Euclidean dual uses the ordinary
+coordinate dot product over the ground field.
+
+If M(B)=d M(A) d⁻¹ for an invertible diagonal matrix d, the upper-right
+blocks give B=LAR with L=d_left and R=(d_right)⁻¹. The coordinate map
+(x,y) ↦ (xL⁻¹,yR) takes C(A) onto C(B). If M(B)=d M(A)ᵀ d⁻¹, the upper
+right block is A⁻ᵀ. Orthogonality to every graph vector (u,uA) is exactly
+xᵀ+Ayᵀ=0, so the dual row space in that same order is C(−A⁻ᵀ). The row
+scaling −L absorbs the sign. This applies in characteristic two as well.
+
+* Lean declarations
+All the following declarations have namespace =RelativeConicArcs.AMELU=.
+- In =SystematicGaleRowCode=, =mem_systematicRowCode_iff=
+  characterizes the graph with the existing row-space definition.
+  =systematicRowCode_neg_inv_transpose_eq_dualCode= identifies it with the
+  existing coordinate-dot-product dual =FiniteGeom.dualCode=.
+- =SystematicRowScaling= proves =systematicRowCode_map_diagonalScale= on
+  the actual mapped submodule. =systematicRowScaling_ne_zero= and
+  =diagonalScaleGenericLabel_bijective= give invertibility when both
+  halves have nonzero entries.
+- =PrincipalMinorReconstruction= states =NoCutPrincipalMinorReconstruction=
+  for arbitrary matrices on one finite index set. The theorem
+  =systematicAssociation_similar_or_transpose_of_reconstruction= verifies
+  all its premises from the earlier generators, cut ranks and association
+  coordinates. The external theorem is an ordinary explicit parameter.
+- =MarkedSystematicCodeEquivalence= proves
+  =systematicRowCode_equivalent_of_diagonalSimilarity= and
+  =systematicDualCode_equivalent_of_transposeDiagonalSimilarity=.
+  =systematicRowCode_equivalent_or_dual_of_proportional= composes both
+  branches with principal-minor reconstruction over the ground field.
+
+* Cold review
+A fresh source referee recommended acceptance and confirmed the conjugation
+orientation, fixed labels, global projective scalar, actual Euclidean dual,
+validity in characteristic two, and the explicit status of the reconstruction
+theorem. We adopted the notation suggestion by naming the comparison
+block D in the manuscript. The referee separately verified removal of the
+comparison determinant hypothesis.
+
+* Mystery ledger
+The ej + tt closeout exposed a redundant input. At the identity ordering
+the association coordinate is det A, so proportionality gives det A =
+c det B. Invertibility of A follows from its MDS parameters, hence det B
+is nonzero. The composed terminal now assumes MDS only on the first row
+code and accepts any comparison block of the same size. It derives the
+needed invertibility internally. The comparison field may have any
+characteristic.
+
+The second inverse is forced by the two roles of a row scaling: B=LAR
+but the new systematic coefficients must be uL⁻¹. The transpose sign
+comes independently from the dual equation and can always be absorbed
+in one half. No marking or sign ambiguity remains in the two branches.
+
+The composed terminal is the implication from proportional tensors to a
+marked orbit, conditional on the universal matrix theorem. A separate
+converse would start with a coordinate-scaling witness between row codes
+and recover equality of the projective tensors. These together would
+give the fixed-field biconditional. Formalizing common Frobenius orbits
+and the quantum-state classification are distinct subsequent steps.
