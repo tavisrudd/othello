@@ -244,6 +244,8 @@ orbit of e. The trivial character is a subquotient, contradicting
 irreducibility at the second prime. Hence every cuspidal rank-seven
 lift is irreducible at 29 as well.
 
+The [[file:report--disconnected-reconstruction.org][disconnected reconstruction theorem]] supplies the full coset and stabilizer argument, including a counterexample without the scalar inertia test. The [[file:report--congruent-packet-inputs.org][packet input calculation]] supplies the finite swap, real signs and the companion-prime inertia transfer.
+
 For completeness, spectral containment must recover multiplicities and
 disconnected monodromy; equality of eigenvalue sets alone is insufficient.
 Take the joint reductive Zariski closure of the semisimplifications of

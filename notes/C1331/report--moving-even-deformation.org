@@ -1,0 +1,178 @@
+#+title: C1331 — Deformation and multiplicity at the moving even level
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23f1f-dd0a-76e2-93d3-3d5860cd6149
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+The rank-six deformation argument at the moving level follows from
+LTXZZ Theorem 3.6.3 and the order of implications in LTXZZ §6.4. It
+uses the actual rank-six cohomology comparison, the uniform torsion
+concentration, and the fixed nonzero even definite vector. The
+raised module is shown to be nonzero before applying the raised
+deformation theorem. Two discrepancies in Peng Theorem 3.6.2(2) are
+corrected by following the earlier proof.
+
+* The two deformation problems
+:PROPERTIES:
+:ID: org:01a23f1f-dd0a-76e2-93d3-3d57e696a8da
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+Use the rank-six standard pair with trivial algebraic coefficient
+system, so that the interval of Theorem 3.6.3 has width five by
+Notation 2.3.1. Its Galois normalization on G_F is
+ρ = Sym^5 V_29(E)(−5) = T(−3), where T = Sym^5 V_29(E)(−2)
+in the joint-prime report. The cohomology uses the conjugate
+orientation in LTXZZ §6.4. Keep the sets of local deformation
+conditions separate from the set of omitted Hecke operators.
+
+- D0 and D1. The prime 29 is odd and exceeds both seven and fourteen.
+  The field F = Q(√3,√−11) ramifies only at 2, 3 and 11. Both 3 and
+  −11 are nonsquares modulo 29. The real field has one unramified
+  quadratic completion at 29 and the CM extension splits over it.
+  Each F_w at 29 is therefore the unramified quadratic extension of
+  Q_29. The elliptic curve has good reduction, and its crystalline
+  symmetric fifth has six successive weights. A fixed unramified
+  extension of the coefficient field can contain the embeddings of
+  F_w as in Assumption 3.2.1 and Definition 3.2.4. This extension
+  concerns the coefficient field. D0 concerns the ramification of F.
+- D2. The C1308 image argument uses the residual transvection at 11
+  and the irreducible Frobenius polynomial at 5 to generate
+  SL₂(F_29) inside the elliptic residual image. Restricting to
+  G_(F(μ_29)) preserves that subgroup by taking commutators, since
+  F(μ_29)/Q is abelian. The symmetric fifth of the standard module
+  is absolutely irreducible on SL₂(F_29), by the restricted highest
+  weight classification with weight five. The determinant twists
+  are trivial on SL₂. Adequacy is then the implication of D1 and D2
+  stated in Remark 3.6.4, using Thorne Theorem A.9.
+- D3. For the fixed minimal set use the places over 2, 3 and 11.
+  This contains the field's entire Σ_bad, and the C1308
+  [[file:../C1308/report--order-two-at-29.org][local rigidity calculation]]
+  supplies Definition 3.6.1(1) at these places. Keep the even level
+  hyperspecial at places bad only for the odd member. The
+  unramified problem has empty raising set. In the ramified
+  problem add the chosen degree-one place over p to that set,
+  where p ≡ 13 modulo 29 and the place is inert in F/F⁺. The even
+  residual representation is unramified there and
+  29 ∤ p(p²−1). The squared arithmetic Frobenius spectrum of T
+  is {1, 7, 20, 23, 24, 25}. Passing to ρ multiplies by p^(−6).
+  Since p² ≡ 24, this gives exactly one occurrence of each member
+  of the pair {p^(−6), p^(−4)} in Definition 3.6.1(2).
+  The other place over the rational prime p keeps its unramified
+  condition. The Fontaine–Laffaille and outside-set conditions
+  follow from good reduction and the unramified CM extension.
+- D4. The uniform concentration in the
+  [[file:report--fixed-hecke-images-and-even-extraction.org][integral comparison]]
+  applies to every subordinate level obtained by shrinking at any
+  enlarged finite set and localizing at the contracted away-from-set
+  ideal. This is the quantifier in Theorem 3.6.3. The omitted set
+  contains the places over 29, the fixed bad places, and the places
+  over the moving p, without adding the other places to the
+  ramified deformation conditions.
+
+In applying the v1 theorem, take a special maximal compact on
+the nonsplit even group at the raising place. Outside the fixed
+minimal and raising sets, take self-dual lattice stabilizers as
+in the setup preceding Theorem 3.6.3. The level choice in the
+[[file:report--spherical-auxiliary-at-29.org][even spherical refinement]]
+supplies the necessary vectors on those models. At fixed minimal
+places take transferable subgroups before fixing the definite
+period and its valuation, as in the integral comparison.
+Neatness can be obtained by shrinking at a fixed minimal place.
+
+* Raised nonvanishing precedes multiplicity comparison
+:PROPERTIES:
+:ID: org:01a23f1f-dd0a-76e2-93d3-3d56832dfa4c
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+The unramified definite localized module is nonzero from the fixed
+period. Theorem 3.6.3 applies on that side and makes it free of
+positive rank over R_unr. In LTXZZ §6.4 the congruence ring is
+R_cong = R_unr/(s−p^(−6)), where the element being imposed is in the
+maximal ideal. It follows that the definite quotient is free of
+the same positive rank over a nonzero local ring. The identity of
+this quotient with the one imposed by the geometric level-raising
+operator is LTXZZ Proposition B.3.5(2), as used in §6.4.
+
+Proposition 6.3.1(4) maps the filtration piece of inertia cohomology
+onto this nonzero quotient. Lemma 5.9.3(6) injects the same piece
+into singular cohomology of the raised middle module. These two
+facts already imply the raised middle module and its localized
+Hecke image are nonzero. The imported integral concentration gives
+torsion freeness there, so there is a characteristic-zero
+constituent. This is the nonvanishing input for Theorem 3.6.3
+on the raised side. Neither equality of multiplicities nor
+Proposition 6.4.1 enters this deduction.
+
+The second assertion of Peng Theorem 3.6.2 prints the definite
+function space where the raised nearby cohomology belongs. Its
+nonvanishing citation to LTXZZ Proposition 3.6.1 also does not give
+the §6.4 argument. The earlier primary proof gives the raised
+module and the two geometric maps just described.
+
+* Multiplicity and exact specialization
+:PROPERTIES:
+:ID: org:01a23f1f-dd0a-76e2-93d3-3d553b6fe46d
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+The raised R=T theorem gives freeness of the raised middle
+cohomology over R_ram. By the actual generic-fibre comparison, its
+characteristic-zero Hecke components have the universal
+rank-six representations with multiplicity in the conjugate
+orientation. Residual absolute irreducibility implies that the
+matrices of the universal representation span the full matrix
+algebra over R_ram. Generic isotypy makes every relation among
+them act trivially on middle cohomology after inverting 29, and
+torsion freeness gives the same relation integrally. The
+multiplicity module is then a summand of the finite free
+R_ram-module and is free because R_ram is local.
+
+LTXZZ Proposition 6.4.1 compares the two positive ranks using
+characteristic-zero points on the two sides. At fixed minimal
+places Lemma 6.4.2 identifies the compact types with their normalized
+intertwining operators. Proposition D.2.3 applies at the chosen
+transferable levels. The unraised place contributes the spherical
+factor, and the raised place contributes the special factor in
+Proposition D.2.3, which is one for the constituent with invariants
+at the chosen nonsplit special maximal level. The archimedean
+cohomological factor on the raised side is six. This gives the same
+multiplicity rank on the two sides.
+
+After this count, the filtration piece surjects onto the definite
+quotient and injects into the raised singular cohomology. The two
+outer modules are free of the same rank over R_cong, by the tame
+calculation in §6.4. The length comparison uses that R_cong is
+finite O-torsion. Indeed, the equation s = p^(−6) would impose the
+pair p and p^(−1) on the normalized spherical Satake roots at any
+characteristic-zero point of R_unr, contrary to temperedness
+(LTXZZ Proposition 3.2.4(1)). Since R_unr is finite over O, its
+quotient R_cong has finite O-length. The two outer modules thus
+have the same finite length, forcing both maps to be isomorphisms.
+This supplies the even comparison used in Peng Proposition
+3.6.3(4–6), with the fixed omitted-prime comparison supplied
+separately.
+
+* Source and verification boundary
+:PROPERTIES:
+:ID: org:01a23f1f-dd0a-76e2-93d3-3d54d5ad378e
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+The primary reads were partial. This checks the application relative
+to the stated generic-fibre comparison, fixed local rigidity,
+spherical level construction, and uniform concentration. It does
+not independently prove those upstream results.
+
+- [[https://arxiv.org/pdf/2108.06998v1][LTXZZ deformation paper]], Assumption 3.2.1,
+  Definitions 3.2.4–5, 3.5.1 and 3.6.1, Proposition 3.5.2,
+  Theorem 3.6.3 and Remark 3.6.4. Cached PDF SHA-256
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
+- [[https://arxiv.org/pdf/1912.11942v3][LTXZZ reciprocity paper]], Lemma 5.9.3(6),
+  Proposition 6.3.1(4), §6.4 and Proposition D.2.3.
+- [[https://arxiv.org/html/2509.18615v1][Peng]], Theorem 3.6.2 and
+  Proposition 3.6.3.

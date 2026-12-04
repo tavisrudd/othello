@@ -20,6 +20,10 @@ group in this example. The vanishing argument itself uses one class at
 29. It requires neither an upper bound at 29 nor an implication between
 ranks at different coefficient primes.
 
+The [[file:review--assembled-order-two.org::*Revised recommendation and source boundary][follow-up referee reading]] found no outstanding mathematical objection
+in the revised rank-six and rank-seven comparisons. It accepted the
+previously certified arithmetic inputs at the depth recorded below.
+
 The exact zero comes from global reciprocity. The role of the analytic
 certificates is to identify which factor vanishes and to bound its order.
 This is a research proof assembled for specialist review. The released
@@ -117,6 +121,25 @@ Paper B and its computational supplement are separate records.
    on the fixed definite modules uses finite Hecke supports with the
    period character included.
 
+   For the rational assertion, Lee's Frobenius polynomial gives
+   spectral containment on degree-one split primes. The real packet
+   labels supply the regular Hodge–Tate multiset, on the sum of the
+   two complementary tower members in the six-plus-one case.
+   The [[file:report--congruent-packet-inputs.org][packet and companion calculations]] specify the inputs.
+   The [[file:report--disconnected-reconstruction.org][disconnected reconstruction theorem]] recovers the actual
+   representations. In the character case inertia at 349 supplies
+   a scalar of order seven on a six-dimensional space, eliminating
+   the possible finite-character discrepancy on the other component.
+
+   For the even integral assertion, the unraised definite congruence
+   module is nonzero. The inertia-filtration map supplies raised
+   cohomology before patching is applied there. The common congruence
+   ring has finite length because a characteristic-zero unramified
+   tempered packet cannot have the level-raising pair. The rank
+   count thus gives an integral isomorphism. The
+   [[file:report--moving-even-deformation.org][moving-level proof]] checks the deformation and multiplicity steps.
+   The [[file:report--filtered-product-comparison.org][integral filtration comparison]] identifies the three product
+   graded lattices using incidence over both coefficient rings.
    On this localization the three surviving terms of the weight spectral
    sequence all have total degree eleven. After twisting by \((-1)\),
    only the term of bidegree \((1,10)\) contributes to the generalized
@@ -133,18 +156,21 @@ Paper B and its computational supplement are separate records.
    singular quotient with value \(uP(f)\), where \(u\) is a unit.
    Its boundary class has exponent at least \(m-a\).
 
-5. Let \(b\) bound the exponents of the kernel and cokernel of the
-   fixed odd lattice comparison. Composing with an integral
-   quasi-inverse gives the scalar \(\varpi^{2b}\), so passage through
-   the induced map costs at most \(2b\). At \(w\) the complementary
-   odd tensor summand has zero singular quotient. On the even side
-   the integral multiplicity comparison permits extraction of a
-   global coordinate attaining the local exponent. We obtain a global
-   dual class whose singular localization has exponent at least
-   \(m-a-2b\). The two cyclic local lines are perfectly paired direct
-   summands. Over \(\mathcal O/\varpi^m\) the valuations of their
-   coordinates add, so the local pairing has exponent at least
-   \(m-a-2b-c\).
+5. Choose \(b\) so that \(\varpi^b\) kills the torsion of the
+   fixed integral odd Hecke quotient. Passing to its torsion-free quotient loses at most
+   \(b\) in exponent by an equivariant lift multiplied by \(\varpi^b\).
+   On that lattice the order-seven inertia average at 349 is the
+   integral projector to all copies of the trivial character. At the
+   moving place the complementary odd tensor has zero singular
+   quotient by the residual eigenvalue exclusion. Thus one trivial
+   odd coordinate and one even multiplicity coordinate give a global
+   dual class of singular exponent at least \(m-a-b\). This
+   [[file:report--odd-integral-projection.org][integral projection]] works with unequal packet multiplicities.
+   Here the two local lines are unramified cohomology of the named
+   class's coefficient modulo \(\varpi^m\) and singular cohomology
+   of its Tate dual. A prime-to-29 averaging idempotent splits off
+   the perfectly paired coordinates. Adding their valuations
+   gives exponent at least \(m-a-b-c\).
 
 6. Apply global reciprocity with coefficients in \(\mathcal O/\varpi^m\).
    At fixed bad places the multiplier already kills the localization
@@ -154,7 +180,7 @@ Paper B and its computational supplement are separate records.
    was raised only at \(\mathfrak p\). At places over 29 the finite
    conditions and the different give a fixed bound \(d\) for the
    exponent of the contribution. The sum away from \(w\) is therefore
-   killed by \(\varpi^d\). Choosing \(m>a+2b+c+d\) contradicts the
+   killed by \(\varpi^d\). Choosing \(m>a+b+c+d\) contradicts the
    sum of the local invariants being zero. This proves central
    vanishing over \(F\) given the listed inputs. The coefficient-valued
    pairing matters here. One fixed trace to \(\mathbb Q_{29}/\mathbb Z_{29}\)
@@ -177,7 +203,25 @@ Consequently \(L_1(3)=0\). The completed functional equation has sign
 has even multiplicity. The independent bound
 \(40.146611<L_1''(3)<40.146971\) excludes multiplicity four or higher.
 This proves the asserted order. No assumed central zero enters that
-derivative bound.
+derivative bound. Once the zero is established, the term proportional
+to the central value in the derivative formula vanishes. The same
+[[file:../C1308/central_derivative.json][contour certificate]] then gives the sharper bound for the first
+nonzero Taylor coefficient in arithmetic normalization,
+\[
+     20.073395 < L_1''(3)/2! < 20.0733965 .
+\]
+This number is the analytic input for a future regulator comparison.
+
+There is a primary reference for a finite-place normalization queried
+in Paper B's analytic audit. For a local generic representation
+of Whittaker type, Jacquet–Piatetski-Shapiro–Shalika §5.2 identifies
+the fractional ideals of the rank-one Rankin–Selberg integral and the
+matrix-coefficient integral with its standard shift. Their generators
+with constant-term-one denominator therefore agree, at ramified
+places as well. This identifies the standard finite local L-factor
+with the factor for the pair with the trivial character, as used for
+the symmetric fifth. Partial primary read, §§5.1–5.2, pp. 420–421
+of [[https://www.math.columbia.edu/~hj/Rankin%20Selberg%20convolutions.pdf][Rankin–Selberg convolutions]].
 
 * Dependency and reading ledger
 :PROPERTIES:
@@ -226,5 +270,7 @@ boundaries. The individual proof reports identify the remaining imports.
   two-trace proof already gives a nonzero value. For a specialist
   read, the substantive issue is the compatibility of the actual
   localized comparisons, integral deformation argument and geometric
-  reciprocity with the reducible odd representation. The report places
-  those inputs together so they can be reviewed as one implication.
+  reciprocity with the reducible odd representation. The follow-up referee addressed this implication in the revised
+  reports and identified no surviving mathematical objection within
+  its reading boundary. The [[file:report--priority-of-integral-basis.org][predecessor survey]] gives the literature
+  comparison independently of that verdict.

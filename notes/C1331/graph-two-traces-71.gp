@@ -7,6 +7,21 @@ check(b,s) = if(!b,error(s));
 central(g) = (g==unitperm) - (1+5*(sum(i=1,6,g[i]==i)-1))/60;
 exterior(a,idx) = matrix(#idx,#idx,i,j,matdet(vecextract(a,idx[i],idx[j])));
 wedges(n) = { my(out=List()); forvec(v=vector(n,i,[1,5]),listput(out,v),2); Vec(out) };
+inversion_sign(w) = (-1)^sum(i=1,#w,sum(j=i+1,#w,w[i]>w[j]));
+\\ Each oriented pair has coefficients -1 for x,y and q for y,x.
+\\ Reversing both pair signs leaves the doubled contraction unchanged.
+oriented_graph(q,triples,pairs) = {
+  my(result=matrix(#triples,#pairs));
+  for(k=0,5!-1,
+    my(perm=numtoperm(5,k),orientation=inversion_sign(perm));
+    for(first=0,1,for(second=0,1,
+      my(word=[perm[1]+5*first,perm[2]+5*(1-first),
+               perm[3]+5*second,perm[4]+5*(1-second),perm[5]]);
+      my(xs=vecsort(select(x->x<=5,word)),ys=vecsort(select(x->x>5,word)));
+      my(row=setsearch(triples,xs),col=setsearch(pairs,vector(2,j,ys[j]-5)));
+      result[row,col]+=orientation*inversion_sign(word)*if(first,q,-1)*if(second,q,-1))));
+  result/5!;
+}
 verify_graph() = {
 my(modulus=29,q='z); unitperm=[1,2,3,4,5,6];
 axes=[5,0,1,4,2,3]; groupList=List();
@@ -49,12 +64,20 @@ my(entries=concat(Vec(extra)));
 check(vector(#entries,i,entries[i]==subst(entries[i],q,0))==vector(#entries,i,1),"constant correction");
 check(Set(vector(#entries,i,subst(entries[i],q,0)))==[-2,-1,0,1,2],"integral correction");
 check(subst(5*q^2+6*q+5,q,Mod(71,modulus))==0,"vanishing of correction");
+my(graph=oriented_graph(q,triples,pairs));
+check(graph==(q-1)^2*shuffle/10,"direct oriented contraction in every coordinate");
+my(residue=Mod(71,modulus),measured=subst(tensorAverage/60,q,residue));
+my(graphAt71=subst(graph,q,residue),pivot=select(j->shuffle[1,j]!=0,[1..#pairs])[1]);
+my(ratio=graphAt71[1,pivot]/measured[1,pivot]);
+check(graphAt71==ratio*measured,"oriented graph versus trace tensor");
+my(cupScale=4,inverseDifference=2,graphLog=lift(ratio*cupScale*inverseDifference*(81+63)));
 print("raw conjugation identity: 300 rational entries zero");
-print("all 100 polynomial coordinates pass; signed scalar at 71: ",lift(-Mod(70,29)^2/10));
-print("graph log from the two recorded orbit sums: ",lift(-8*Mod(81+63,29)));
+print("oriented contraction: 100 polynomial coordinates pass; graph/trace at 71: ",lift(ratio));
+print("graph log from the two recorded orbit sums: ",graphLog);
+return(graphLog);
 }
 
-verify_isogenies() = {
+verify_isogenies(graphLog) = {
   my(u=ffgen(Mod(1,71)*('t^2+'t+1),'u),root=ellinit([5,21],u));
   my(a=ellisogeny(root,(1+0*u)*x+33),b=ellisogeny(root,(1+0*u)*x^2+37*x+11));
   my(target=ellinit(a[1],u),P=[u+4,60*u+12]);
@@ -64,11 +87,11 @@ verify_isogenies() = {
   check(a[1][4..5]==[16,33] && b[1][4..5]==[36,67],"quotient models");
   check(left==[30^2*right[1],30^3*right[2]],"equality of the degree-75 maps");
   my(B=ellinit([5,21],71),transport=ellisogeny(B,Mod(1,71)*x-13));
-  my(out=ellmul(ellinit(transport[1],71),ellisogenyapply(transport[2],ellmul(B,[1,13],30*8)),9));
+  my(out=ellmul(ellinit(transport[1],71),ellisogenyapply(transport[2],ellmul(B,[1,13],30*graphLog)),9));
   my(minimal=[(out[1]+192)/24^2,out[2]/24^3]);
   check(lift(out)==[39,38] && lift(minimal)==[20,32],"rational half-trace");
   check(ellorder(ellinit([0,-1,0,-77,289],71),minimal)==29,"minimal point order");
   print("split graph: degree-75 maps agree on an order-1653 point");
   print("minimal half-trace: ",lift(minimal),", order 29");
 }
-iferr(verify_graph();verify_isogenies(),err,print(err);quit(1));
+iferr(verify_isogenies(verify_graph()),err,print(err);quit(1));

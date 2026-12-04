@@ -1,0 +1,264 @@
+#+title: Reconstruction from spectral containment with disconnected monodromy
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-591d8b4daae5
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+The disconnected reconstruction used in the rank-six/rank-seven
+comparison is valid under the precise hypotheses below. In the
+six-plus-one case the scalar inertia element is essential to the
+argument: a finite character can otherwise be hidden among eigenvalues
+on disconnected components. The proof does not require the character
+weight to lie in the convex hull of the six-dimensional block.
+
+This is a representation-theoretic result. Its application still needs
+spectral containment, the stated Hodge–Tate weights, and the actual
+scalar inertia operator for the Galois representations in question.
+It does not establish an integral lattice comparison.
+
+* Precise hypotheses and theorem
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-591c5e3ad999
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+Let k be an algebraically closed field of characteristic zero, H a
+possibly disconnected reductive algebraic group over k, and T a maximal
+torus of H^0. All representations are finite-dimensional rational
+representations. Write W ≼ D when, for every h in H(k), every eigenvalue
+of W(h) is an eigenvalue of D(h), without requiring multiplicities.
+
+Assume spectral containment W ≼ D on all of H, and assume W and D
+are semisimple. Suppose they have the same T-weight multiset and
+every T-weight of D has multiplicity one. The last two assumptions
+can instead be obtained from the following more directly applicable
+conditions: W ≼ D, a cocharacter ν of T whose pairings with the weights
+of D are all distinct, and equality of the ν-weight multisets of W and D.
+
+The conclusions are:
+
+1. If D is irreducible, then W is isomorphic to D.
+2. Suppose D=R⊕χ, where R is irreducible of dimension r>1 and χ
+   is a character. Suppose there is h in H(k) and ζ in k^× such that
+   R(h)=χ(h)ζ I_r and the multiplicative order of ζ exceeds r.
+   Then W is isomorphic to R⊕χ.
+3. In case 2, if W is supplied as W_1⊕W_r with dimensions 1 and r,
+   then W_1 is isomorphic to χ and W_r is isomorphic to R.
+   The individual spaces need not initially be known semisimple:
+   applying the hypotheses to their semisimplifications gives these
+   conclusions for the actual spaces as well.
+
+For the last sentence, the algebraic group may be taken to be the joint
+reductive Zariski closure of the semisimplified representations. One must
+verify that the asserted cocharacter and scalar element exist in that
+joint representation; they are not automatic for arbitrary representations.
+
+* Recovering the full torus character
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-591bdccdc6ad
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+Spectral containment on T implies that each weight β of W is a weight
+of D. Indeed the identity
+
+  product over α in the weights of D of (β(t)−α(t)) = 0
+
+holds for every t in T. The coordinate ring of T is an integral domain,
+so one factor vanishes identically. Distinct pairings with ν and equality
+of the ν-weight multisets now force each weight of D to occur in W
+exactly once. Thus the alternative hypotheses give the full T-character
+asserted in the theorem.
+
+Semisimple representations of the connected reductive group H^0 are
+determined by their T-characters. Consequently
+
+  W|H^0 ≅ D|H^0.
+
+The multiplicity-one weight hypothesis also implies that this
+restriction is multiplicity free as a sum of irreducible H^0-modules.
+Repeated irreducible summands would repeat their weights. The weights
+inside each summand themselves have multiplicity one.
+
+* Coset eigenvalues and an exposed highest weight
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-591a63ade6ca
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+We record the step that prevents a disconnected component from changing
+the scalar on a highest-weight line.
+
+Let R be an irreducible H-representation with multiplicity-one
+T-weights. Fix a Borel subgroup B of H^0 containing T. The component
+group permutes transitively the irreducible summands of R|H^0: the sum
+of any orbit would otherwise be a proper H-subrepresentation. Their
+highest weights are therefore permuted transitively by representatives
+normalizing B and T.
+
+The group N_H(T)/T is finite. Choose a positive-definite inner product
+on X^*(T)⊗R invariant under its action. All the above highest weights
+have the same norm. Every weight of an irreducible H^0-summand lies in
+the convex hull of the Weyl orbit of its highest weight. Thus every
+weight β of R has norm at most that of any chosen highest weight λ.
+It follows from the Cauchy–Schwarz inequality that
+
+  (λ,β) < (λ,λ) for every β≠λ among the weights of R.
+
+If λ=0, all the weights are zero and multiplicity one makes R
+one-dimensional; the corresponding assertion about averages is immediate.
+In all cases, an average of weights of R can equal λ only when every
+weight in that average is λ. This is the exact exposure property needed.
+
+Now take g normalizing B and T and stabilizing the selected irreducible
+H^0-summand. It fixes its highest weight λ. Since the weight spaces
+are lines, R(g) permutes them, with a nonzero scalar on each arrow.
+For a cycle C of weights of length s, the corresponding block of R(gt)
+has characteristic polynomial
+
+  X^s − c_C product over β in C of β(t),
+
+where c_C is a nonzero scalar independent of t. If a proposed
+highest-line eigenvalue aλ(t) occurs in this block for every t,
+then comparison of characters gives
+
+  sλ = sum over β in C of β.
+
+The exposure property forces C to be the singleton {λ}. The scalar a
+must therefore be the scalar of R(g) on the highest-weight line.
+
+The phrase “for every t” is justified even when the matching block could
+initially depend on t: substitute aλ(t) into the product of all block
+characteristic polynomials. Its vanishing is an identity in the integral
+domain k[T], so at least one block factor vanishes identically.
+
+* Proof in the irreducible case
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-5919d812fcd0
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+Identify W|H^0 with D|H^0. Let S be one irreducible summand and H_S its
+stabilizer in H. Every element x of H_S, after multiplication by an
+element of H^0, can be made to normalize B and T. This follows because
+all Borel–torus pairs of H^0 are conjugate under H^0. The adjustment
+preserves S, since H^0 preserves each of its irreducible summands.
+
+For such an adjusted g, the operators on S supplied by W(g) and D(g)
+intertwine the same twisted H^0-action. Their ratio is scalar by
+Schur's lemma. Let a and b be their scalars on the highest-weight line.
+The eigenvalue aλ(t) of W(gt) must occur in D(gt) for every t.
+The preceding cycle argument gives a=b. Thus the two actions agree on S
+for every adjusted g, and hence for every element of H_S.
+
+Finally, the H^0-summands form one transitive H-orbit. A representation
+with this multiplicity-free restriction is determined by the action of
+H_S on S: choose coset representatives for H/H_S and transport S along
+them. This construction gives an isomorphism between W and D on every
+summand, compatible with the H-action. It also shows that W is
+irreducible. This proves conclusion 1.
+
+* Proof with a character summand
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-5918bde939fa
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+Write D=R⊕χ as in conclusion 2. The restriction of χ to T is distinct
+from every weight of R, by multiplicity one for D. Hence χ|H^0 is
+not a constituent of R|H^0. The χ|H^0-isotypic part of W is a single
+line, and it is H-stable: its character is invariant under H, and
+conjugation cannot move it into the distinct constituents of R|H^0.
+Call the resulting H-character μ. The remaining isotypic components
+form an H-stable space W_R with
+
+  μ|H^0=χ|H^0,    W_R|H^0≅R|H^0.
+
+Apply the highest-weight argument to W_R and R. Spectral containment
+now allows a proposed eigenvalue aλ(t) to occur either in R(gt) or on
+the χ-line. The latter possibility cannot hold identically in t:
+its torus character would assert λ=χ|T, contrary to the disjoint
+weight sets. The cycles in R(gt) stay entirely inside R; they cannot
+mix R weights with the character weight. Exposure inside the R-weight
+set is therefore sufficient, even if χ|T lies outside its convex hull.
+The same stabilizer argument gives W_R≅R.
+
+It remains to identify μ. First apply spectral containment to ht, with
+h the element in the theorem. Its action on R is scalar, so its
+R-eigenvalues are χ(h)ζβ(t), for the weights β of R. The eigenvalue
+of μ is μ(h)χ(t). As χ|T differs from every β, the identity in k[T]
+forces μ(h)=χ(h).
+
+Twist both representations by χ^{-1}. We may now suppose χ=1,
+R(h)=ζ I_r, μ|H^0=1 and μ(h)=1. Fix g in H(k). If μ(g)≠1,
+spectral containment at gh^j forces μ(g) to be an eigenvalue of
+ζ^j R(g), for every j. Hence the r+1 distinct numbers
+
+  μ(g), ζ^{-1}μ(g), …, ζ^{-r}μ(g)
+
+would all be eigenvalues of the r-dimensional matrix R(g). This is
+impossible because the order of ζ exceeds r. Thus μ(g)=1 for every g,
+which proves conclusion 2. No commutation assertion in H is required:
+R(gh^j)=R(g)R(h)^j and μ(gh^j)=μ(g)μ(h)^j suffice.
+
+For conclusion 3, a one-dimensional H-subrepresentation of R cannot
+exist because r>1 and R is irreducible. Since the semisimplification
+of W_1⊕W_r is R⊕χ, the one-dimensional W_1 must be χ and the
+semisimplification of W_r must be R. A representation with irreducible
+semisimplification is already irreducible: any proper nonzero invariant
+subspace would supply at least two Jordan–Hölder constituents. Thus
+W_r itself is R. This proves the assertion for the actual complementary
+spaces, without assuming semisimplicity of the original cohomology.
+
+* Why the scalar hypothesis cannot simply be omitted
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-5917ea8bbd25
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+Here is an elementary example explaining the last step. Let
+H=G_m⋊{1,s}, with sts^{-1}=t^{-1}. Let R be its irreducible
+standard two-dimensional representation, given by
+
+  R(t)=diag(t,t^{-1}),    R(s)=[[0,1],[1,0]].
+
+Let χ be trivial and let μ be the nontrivial character of H/H^0.
+Then D=R⊕χ and W=R⊕μ have the same distinct T-weights 1,−1,0,
+and W≼D. On H^0 they agree. On every element of the other component,
+R has eigenvalues 1 and −1, so the value −1 of μ is already present.
+Nevertheless W is not isomorphic to D.
+
+There is no h acting on R as a scalar of relative order greater than
+r=2. On the torus, scalar action forces t=t^{-1}, giving order at
+most two; on the other component the off-diagonal matrix cannot be
+scalar. Thus this example violates exactly the extra hypothesis used
+above, rather than contradicting the theorem. It also shows why merely
+varying t on a disconnected coset cannot always identify the character:
+the average of the two R weights is the character weight zero.
+
+* Application boundary for ranks six and seven
+:PROPERTIES:
+:ID: org:01a23f1f-ab29-703c-91e4-59161f413741
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+The proposed rank-six application uses conclusion 1. For the
+almost-cuspidal rank-seven case, use r=6 and the prescribed inertia
+element with primitive seventh-root scalar on R relative to χ.
+The two complementary cohomological multiplicity spaces have dimensions
+six and one; conclusion 3 identifies both actual representations once
+their combined Hodge–Tate multiset and spectral containment are proved.
+
+For a cuspidal rank-seven parameter, irreducibility at 29 is a separate
+input, established in the proposed application by the compatible-system
+and scalar-inertia argument. Once that input is available, conclusion 1
+applies. The theorem here does not supply that irreducibility input.
+
+This settles the disconnected reconstruction issue at the level of
+semisimple representations and the stated complementary actual spaces.
+It supplies neither the geometric Frobenius polynomial relation nor the
+packet multiplicity calculation, and it makes no claim about integral
+lattices, nearby cycles, or uniform denominators.

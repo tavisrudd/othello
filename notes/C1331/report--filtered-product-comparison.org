@@ -1,0 +1,169 @@
+#+title: C1331 — Integral comparison of the product weight filtrations
+#+date: 2026-12-03
+
+* Result and inputs
+:PROPERTIES:
+:ID: org:01a23f1c-1cab-74c9-85f2-19d866b802a4
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+The three product terms used in the nearby-cycle gate follow from the
+incidence proof of LTXZZ Lemma 7.2.5(2), applied with both integral and
+residue-field coefficients, followed by a saturated filtration argument.
+The comparison depends on the factor strata freeness, odd dagger
+vanishing, even factor calculation, and generic cohomology concentration
+at the actual levels. These inputs are those of the
+[[file:report--nearby-cycle-gate-29.org][nearby-cycle report]] and its linked reports. The residue field here is
+O/(varpi), at 29. The strata are over the separate field F_(p²).
+
+* Degeneration from incidence
+:PROPERTIES:
+:ID: org:01a23f1c-1cab-74c9-85f2-19d799838f1c
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+Use the first page (5.27) of LTXZZ. By Lemma 5.11.3(1–2), there are
+four components, the four product edges and the diagonal edge Q†,†,
+and two triple strata. Write D for the product of the two dagger
+strata. Both triple strata map isomorphically to D. The diagonal edge
+is a projective line bundle over D, and the inclusions of the two
+triples are sections. All the strata groups are free over O by the
+factor calculation, Künneth, and Lemma 5.11.3(3–5). Reduction of the
+first page is therefore the first page with residue-field coefficients,
+with the same incidence maps. The compact-support comparison used
+below follows for the strata from Peng Lemma 3.7.6(5) and its factor
+inputs. It survives reduction by freeness and the coefficient exact
+sequence.
+
+The proof of LTXZZ Lemma 7.2.5(2) projects d₁ out of column −2 to the
+diagonal edge and Q†,◦. On Q†,◦ only the triple meeting Q•,◦ occurs.
+The map from that triple to this edge on cohomology is the Gysin map
+for the odd dagger into the odd circle, tensored with the even dagger.
+The restriction from the odd circle to its dagger is surjective by
+Lemma 5.6.2(1) in the degrees of the dagger. The possible odd middle
+exception vanishes on both sides after localization, by Peng Lemma
+3.5.1 and the odd circle parity. Duality gives the injectivity of the
+Gysin map with either coefficient ring. On the remaining triple, the
+projection to the diagonal edge is section Gysin, split by integration
+along the projective line. The signs of the incidence maps are units.
+This proves injectivity out of column −2, and the dual calculation
+gives surjectivity into column 2.
+
+In odd rows the triple and diagonal-edge contributions vanish. The
+unique potentially nonzero product edge is Q•,†, since only the even
+bullet can contribute odd cohomology. Its incidence with Q•,◦
+contains the same Gysin and restriction isomorphisms on the odd
+circle and dagger in the relevant degrees. The component Q•,◦ is
+unchanged by the blow-up. Thus the outgoing map from column −1 is
+injective, and the incoming map to column 1 is surjective, in every
+odd row. This gives the two first-page assertions used by LTXZZ with
+either coefficient ring.
+
+The only columns left on the second page are −1, 0 and 1, and both
+outer columns vanish in odd rows. A second differential between
+the outer columns changes row parity. All later differentials go
+outside the column range. This proves degeneration over O and over
+O/(varpi), without using the comparison of second pages.
+
+* Saturation and identification of the second page
+:PROPERTIES:
+:ID: org:01a23f1c-1cab-74c9-85f2-19d6075c1676
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+The generic map σ is an isomorphism by LTXZZ Lemma 5.11.2. Generic
+Künneth and the imported free middle cohomology in both factors give
+concentration in total degree eleven both integrally and after
+reduction. By the degeneration just proved, the product second page
+with either coefficient ring has the same concentration. For a fixed
+row q, the first-page complex is termwise free over O, so there is
+an exact sequence
+#+begin_example
+0 → E₂^(i,q)/varpi → E₂,mod^(i,q) → E₂^(i+1,q)[varpi] → 0.
+#+end_example
+For a term of total degree eleven, its torsion would contribute on
+the leftward column of the reduced page in total degree ten. Thus the
+integral second page is free and its abutment filtration consists of
+saturated submodules.
+
+The proof of LTXZZ Lemma 7.2.5(2) constructs the map of first-page
+complexes σ₁ from the tensor of the factor pages and its induced
+map σ₂. It passes from the abutment isomorphism to σ₂ after proving
+degeneration. An isomorphism on the underlying abutments needs a
+filtration argument even when both sequences degenerate. For example,
+the identity on O preserves the inclusions varpi O ⊂ O and O ⊂ O,
+viewed as filtrations on its source and target, while the induced
+map on the associated graded is not an isomorphism.
+
+Over the fraction field the localized cohomology of each smooth
+stratum is pure. Smoothness gives the lower weight bound for ordinary
+cohomology, and the upper bound for compactly supported cohomology.
+The compact-support comparison identifies the two. The Tate twists
+in the first page make the row weights distinct across rows. At a
+fixed total degree, these rows therefore recover the rational weight
+filtration from the generalized Frobenius eigenspaces. This gives the
+rational graded isomorphism on σ. On the tensor side the second page
+is the tensor of the free factor second pages, by Künneth for the row
+complexes, and gives a saturated filtration as well. Since σ is an
+integral isomorphism on abutments and the rational filtration pieces
+agree, the integral filtration pieces agree by saturation. This
+proves the required integral σ₂ isomorphism. The three terms are
+A_(-1) ⊗ B, A_0 ⊗ B, and A_1 ⊗ B in columns −1, 0 and 1.
+
+* Local consequences
+:PROPERTIES:
+:ID: org:01a23f1c-1cab-74c9-85f2-19d59adaa23c
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+The residual eigenvalue exclusions in LTXZZ Lemma 7.2.5(3) now apply
+using the actual odd factor and the imported even factor calculation.
+They exclude residual one in columns −1 and 0 after twisting by
+minus one, which excludes trivial subquotients over O. The conventions
+are arithmetic Frobenius over F_(p²), acting on O(−1) by p^(−2).
+The surviving even term A_1(−1) is a quotient of the exact Tate
+stratum H^4(M6†, O(2)) by LTXZZ Lemmas 5.9.3(1) and 5.6.2(3).
+Hence on M(−1) the residual-one projector has a unique potentially
+nonzero graded term, A_1(−1) ⊗ e_B B. This alone gives exact scalar
+action. It is also possible to obtain scalar action using generic
+Künneth and the even factor filtration directly.
+
+The odd actual rational comparison gives scalar-one action on its
+residual-one block. The Bezout projector separates it integrally and
+makes Φ−1 invertible on the complementary block by a polynomial
+inverse. The same decomposition and inverse descend to any
+Frobenius-stable subquotient, including those with torsion. The odd
+bullet splits into this middle nearby cohomology and its Tate dagger
+contribution, as in the proof of LTXZZ Lemma 7.2.5(4). The even strata
+are Tate in the twists used there, including the middle even bullet
+degrees by Proposition 6.3.1(1–2) and the freeness in Theorem 6.3.5(1).
+The product and blow-up formulas
+preserve the indicated twists. The source proof of Proposition 7.2.7
+thus verifies Liu's N3 by passage to subquotients of these even-degree
+strata. The same integral projector argument on the tame inertia
+coinvariants of M(−1) gives the coefficient-quotient comparison of
+the nearby-cycle report. Prime-to-29 inertia averaging and pro-29 tame
+coinvariants both commute with coefficient quotients. The residual-one
+projector descends because those coinvariants carry the induced
+Frobenius action. The complementary summand has no invariants even
+after quotienting, since the polynomial inverse of Φ−1 descends too.
+
+* Sources and boundary
+:PROPERTIES:
+:ID: org:01a23f1c-1caa-75e5-88fa-89ec806341fd
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+This verifies the comparison step relative to the named factor
+inputs, including the vanishing of localized odd dagger cohomology.
+It does not prove the global actual comparison or the integral
+generic concentration. The source reads were partial.
+
+- LTXZZ, [[https://arxiv.org/pdf/1912.11942v3][arXiv:1912.11942v3]], Lemmas 2.1.4, 5.6.2, 5.9.3, 5.11.2–3,
+  6.2.1–2, 7.2.5, Theorem 6.3.5, Proposition 7.2.7 and footnote 29.
+  Cached PDF SHA-256
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- Peng, [[https://arxiv.org/html/2509.18615v1][arXiv:2509.18615v1]], Lemmas 3.5.1 and 3.7.6 and Proposition
+  3.5.2. Cached PDF SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- Liu, [[https://arxiv.org/html/1511.08268v2#S2.SS3][arXiv:1511.08268v2]], Definition 2.15 and Theorems 2.16 and 2.18.

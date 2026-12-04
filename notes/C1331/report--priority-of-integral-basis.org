@@ -1,0 +1,156 @@
+#+title: C1331 — Scoped predecessor search for geometric integral Selmer bases
+#+date: 2026-12-03
+
+* Result and limits
+:PROPERTIES:
+:ID: org:01a23f23-d254-7790-9f73-cbc1834e8b7e
+:ADDED: [2026-12-03 Thu 20:40]
+:END:
+
+This is a factual predecessor survey, not a priority verdict or a
+publication-ready novelty claim. It identifies symmetric-cube cycle and
+Selmer-class constructions, a general Fano-cycle result, and arithmetic
+results for symmetric powers. Their stated results do not themselves
+supply the particular combination under consideration: an explicit
+elliptic curve, an odd prime, a complete integral geometric basis for
+its positive-rank fifth-symmetric-power Bloch–Kato Selmer lattice, and
+matching exact analytic order and rational Selmer rank. This comparison
+is limited to the passages listed below and does not establish absence
+of such a result elsewhere.
+
+None of the eight named external papers was read in full for this
+survey. The local C1331 result is treated here as the current assembled
+working proof, not independently checked in this literature task. The
+integral basis, the exact analytic order, the coefficient prime, and
+the interpretation of the lattice must all be verified in its actual
+proof before any comparative sentence is used.
+
+* Concrete predecessors
+:PROPERTIES:
+:ID: org:01a23f23-d254-7790-9f73-cbc091d67753
+:ADDED: [2026-12-03 Thu 20:40]
+:END:
+
+- Buhler–Schoen–Top, [[https://doi.org/10.1515/CRLL.1997.492.93][Cycles, L-functions and triple products of elliptic
+  curves]], 1997. *Partial*: published scan, introduction and Section 7,
+  accessed through the University of Groningen PDF and its online
+  transcription. Their explicit family of genus-three cycles and
+  symmetric-cube L-series makes this an important direct precursor to
+  geometric positive-rank questions. Section 7 describes empirical
+  orders and numerical leading terms; its authors make functional
+  equation assumptions in the relevant calculation. The introduction
+  discusses nontorsion Chow cycles and evidence at higher order. These
+  passages do not assert a fifth-power integral Selmer basis with exact
+  analytic order. The cached scan under DOI key
+  =10.1515/CRLL.1997.492.93= has SHA-256
+  =7c507e928c427a9466d4923845c676cddec08de19f10f408ed6f7dc303cd21d8=;
+  the printed abstract on page 93 was checked on the page image.
+  It reports 76 cases and a lower bound of two on the Griffiths rank in
+  eleven of them. Section 7 was consulted in transcription. Its
+  detailed numerical tables were not verified from page images.
+- Collino–Naranjo–Pirola, [[https://arxiv.org/abs/1109.1456][The Fano normal function]], 2012.
+  *Partial*: arXiv v3, abstract and introduction, cached under DOI
+  =10.1016/j.matpur.2012.01.006=, SHA-256
+  =f54c8aa55ee4ef83200b05333295fd1692465cf672755278c82922aa57698452=.
+  They define the Fano cycle and prove nontorsion of its primitive
+  normal function, with consequences for a general complex cubic
+  threefold. This supplies the geometric cycle and a family-level
+  nontriviality theorem; it is not a specified-prime integral Selmer
+  basis calculation in the passages read. The published version was
+  not independently compared with the cached preprint.
+- Dainobu, [[https://arxiv.org/abs/2204.07759][Ideal class groups of number fields and Bloch–Kato's
+  Tate–Shafarevich groups for symmetric powers of elliptic curves]],
+  2022. *Partial*: arXiv v1, abstract and introduction, cache key
+  =arXiv:2204.07759=, SHA-256
+  =0b5285a8c202ff1b6ded426da0354503eaa7394c2cc1fc37bfd4cc76128d269c=.
+  For odd p and symmetric powers of the elliptic p-adic Tate module,
+  the paper derives conditions relating the relevant Bloch–Kato
+  Tate–Shafarevich group to quotients of the class group of the p-division
+  field. This is arithmetic for higher symmetric powers, including
+  powers in the stated range; the cited passages do not construct the
+  requested geometric lattice basis. A published version exists under
+  DOI =10.3836/tjm/1502179361=; only its opening was additionally read,
+  so the preprint rather than an unexamined version is characterized.
+- Hartlieb, [[https://arxiv.org/abs/2304.03214][Special subvarieties in the locus of intermediate Jacobians
+  of cubic threefolds]], published 2025. *Partial*: arXiv v2, abstract
+  and introduction, cache key =arXiv:2304.03214=, SHA-256
+  =3e6e55c0277b44fadbcbea8cd9f1d4501d307caaab6d6fd5314af36c0b49ab01=;
+  the [[https://doi.org/10.1007/s00209-025-03745-3][published abstract]] was also checked. The paper studies
+  special families of intermediate Jacobians using cubic automorphisms.
+  It is relevant to the geometry of the ambient families, rather than a
+  claimed Selmer basis in the passages read. The card names only author
+  and year; this is the identifiable 2025 match, not a claim that no
+  other Hartlieb paper was intended.
+- Peng, [[https://arxiv.org/abs/2509.18615][On the Beilinson–Bloch–Kato conjecture for polarized motives]],
+  2025. *Partial*: arXiv v1, introduction Theorem A and Theorem 5.1.8,
+  cache key =arXiv:2509.18615=, SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+  Theorem A relates nonvanishing of central values for odd symmetric
+  powers after CM base change to Selmer vanishing for all but finitely
+  many coefficient primes, under its field and non-CM hypotheses.
+  Theorem 5.1.8 supplies the more refined admissible-place theorem.
+  These are general vanishing implications, not by themselves an
+  explicit positive-rank integral geometric basis for one fifth power.
+- Wang, [[https://arxiv.org/abs/2004.14916][Arithmetic level raising on triple product of Shimura curves
+  and Gross–Kudla–Schoen diagonal cycles II]], 2026 version.
+  *Partial*: arXiv v4, abstract and introductory statement, cache key
+  =arXiv:2004.14916=, SHA-256
+  =4a861ef76ca87e279a26fec564452a810a7f0c3b8e0d9eaec9ffc3308c473317=.
+  The abstract describes diagonal cycles, level raising, a bipartite
+  Euler system and evidence for the rank-one symmetric-cube Bloch–Kato
+  conjecture. The passages checked do not claim a full fifth-power
+  integral basis. This is an additional close predecessor, not a
+  statement about an earlier version of the preprint.
+- Mundy, [[https://arxiv.org/abs/2202.03585][Eisenstein series for G2 and the symmetric cube Bloch–Kato
+  conjecture]], 2022. *Partial*: arXiv v2, abstract and introduction,
+  cache key =arXiv:2202.03585=, SHA-256
+  =798858acdd56312f351b8f7a3eab56c360a499ae5122c99a6a947f623a452d2c=.
+  Subject to the stated hypotheses and conditional input, a nonzero
+  symmetric-cube Selmer class is constructed. This is a positive-rank
+  class construction and does not by itself furnish a complete geometric
+  integral basis or an explicit fifth-power equality of orders and rank.
+
+- Martin–Watkins, [[https://arxiv.org/abs/math/0604095v2][Symmetric powers of elliptic curve L-functions]], §5
+  results and Table 6 (partial, cached v2, SHA-256
+  =516f84e2eb35a29e2ece61922986a17ee50894f24e9763af0df230df98391c87=).
+  They already tabulated 569 apparent order-two fifth powers among
+  46,105 non-CM isogeny classes tested. The adjacent text describes
+  their precision check. Table 6 is an aggregate and supplies neither
+  an identification of 176c in this bin nor a proof of exact vanishing.
+  The [[file:../../papers/sym5-fano-selmer/literature-audit.md][Paper B audit]], record 13, also checked the individually named
+  higher-order cases in Table 7.
+
+* Search record and unresolved coverage
+:PROPERTIES:
+:ID: org:01a23f23-d254-7790-9f73-cbbf2dd61c35
+:ADDED: [2026-12-03 Thu 20:40]
+:END:
+
+On 2026-12-03, web search used these queries, among author-specific
+variants: =Buhler Schoen Top 1997 cycles elliptic curves symmetric cube
+Bloch Kato Selmer integral=; =Collino Naranjo Pirola symmetric power
+elliptic Selmer cycle cubic threefold=; =Dainobu 2022 symmetric cube
+Bloch Kato Selmer elliptic cycle=; =Hartlieb symmetric fifth elliptic
+Fano surface 2025 Selmer=; =symmetric fifth elliptic curve Bloch Kato
+Selmer explicit algebraic cycles rank 2=; and =arithmetic level raising
+symmetric cube diagonal cycles Selmer=. Search-result titles and
+abstracts were used to select the individually recorded papers, not to
+screen a defined exhaustive set. The cache was queried before fetching
+primary PDFs; the Buhler–Schoen–Top and Wang PDFs were newly cached.
+
+The earlier [[file:../../papers/sym5-fano-selmer/literature-audit.md][Paper B search ledger]] records arXiv and zbMATH queries and
+citation-graph screening of Buhler–Schoen–Top, Collino–Naranjo–Pirola
+and Hartlieb for its geometric-basis question. The exact analytic-order
+comparison here has narrower claim wording and its own limits.
+
+For the additional search in this report, MathSciNet was not accessed; zbMATH Open and Google Scholar were not
+systematically screened; no independent OpenAlex, Crossref and Semantic
+Scholar forward-citation enumeration was attempted. Consequently this
+report makes no claim that a citing set was exhausted, no absence claim,
+and no claim of being first. In particular, an unlocated paper and an
+inaccessible paper are not interchangeable outcomes. The published
+versions of the preprints, beyond the specific passages above, and a
+systematic search for computations of saturated integral lattices remain
+open. A future priority audit should pin candidate seeds by DOI or arXiv
+ID, enumerate all three citation graphs, screen the largest set with a
+recorded discriminator, and read plausible direct matches in full.

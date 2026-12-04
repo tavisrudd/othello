@@ -1,0 +1,366 @@
+#+title: Cold referee report on the assembled order-two argument
+#+date: 2026-12-03
+
+* Summary and editorial recommendation
+:PROPERTIES:
+:ID: org:01a23f1c-720c-70f4-bcb6-95b4a2a55493
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+The report proposes an exact analytic order of two for the symmetric
+fifth of 176c2. Its important arithmetic idea is to use one nonzero
+29-adic cycle class, a conditional automorphic period, and a moving
+level-raising prime to contradict central nonvanishing. Three nonzero
+quadratic-twist values then isolate the rational factor, and a nonzero
+second derivative determines its order. The seven-adic Selmer basis is
+used only for the final comparison of dimensions.
+
+I recommend major revision before treating this assembly as a
+journal-ready unconditional theorem. This is a recommendation about the
+proof's verification and presentation, not a finding that the asserted
+order is false. In this bounded cold read I did not establish a decisive
+failed hypothesis that survives the report's proposed repairs. In
+particular, the rank-seven residual reducibility cannot by itself be
+used to reject the argument. The new rational comparison and its
+compatibility with the integral geometric maps remain the substantial
+mathematical content requiring specialist certification.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a23f1c-720c-70f4-bcb6-95b39609589a
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+If established, the conclusion goes beyond a numerical observation of a
+small central value: it proves an exact zero and its multiplicity for a
+specific higher symmetric power. The separation between the 29-adic
+vanishing proof and the seven-adic dimension calculation is appropriate.
+There is no need to compare Selmer ranks across coefficient primes.
+The proof also does not claim an upper bound for the 29-adic Selmer group.
+
+This is an assembly of a substantial new comparison argument with
+imported automorphic, geometric and numerical results. It should not be
+presented as merely checking arithmetic hypotheses of an already
+available rank-zero theorem. The rational reconstruction in the linked
+cohomology report and its integral application carry essential work.
+
+* Correctness: what the read establishes
+:PROPERTIES:
+:ID: org:01a23f1c-720c-70f4-bcb6-95b20216d93c
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+The final analytic implication is sound, conditional on the inputs as
+stated. If the central value over the biquadratic field vanishes, Artin
+factorization and the three strict nonzero twist intervals give the
+rational central zero. Sign +1 gives even order because the completed
+archimedean factor is nonzero at the centre. A strictly nonzero second
+derivative then gives order exactly two. This inference does not require
+an upper bound on a Selmer group.
+
+The coefficient-valued reciprocity contradiction also has the right
+logical form: an unbounded exponent at one place cannot be cancelled
+by a sum whose exponent has a fixed bound. Keeping the period valuation,
+lattice loss and fixed-place bound independent of the moving modulus is
+essential. A single scalar trace would not substitute for the indicated
+coefficient-valued pairing.
+
+The fixed-module Hecke repair is a genuine algebra argument. A finite
+acting O-algebra has finitely many generators supported at finitely many
+places. Outside that finite set, omitting a prime leaves the acting
+algebra unchanged. Including the period character in the acting algebra
+correctly tracks the eigenideal, not merely its residual support. This
+argument is confined to the fixed modules and does not assert an
+integral comparison uniformly over all moving cohomology modules.
+
+The matrix-algebra extraction argument is also credible with its stated
+hypotheses. Absolute residual irreducibility gives the full matrix
+algebra, rational isotypy and O-freeness extend its action to the actual
+lattice, and a coordinate of a finite O-module can be mapped to O/(t^m)
+without losing the order of a selected element. This does not itself
+prove the hypotheses on the actual Hecke-valued Galois representation or
+finite local conditions; the report correctly separates those points.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a23f1c-720c-70f4-bcb6-95b1221279a3
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+1. The comparison replacing Peng's Hypothesis 3.2.3 needs a theorem-level
+   treatment in the assembled proof. The linked rational report moves
+   from a Frobenius polynomial relation to actual Galois representations,
+   including a disconnected-monodromy reconstruction and a comparison of
+   two complementary almost-cuspidal packet members. Those are essential
+   new arguments, not immediate consequences of Lee's polynomial
+   relation. State a precise representation-theoretic lemma, prove the
+   disconnected case with all its hypotheses, and identify the
+   Hodge–Tate multisets and packet multiplicities that satisfy it.
+   Spectral containment alone would not suffice. The linked report does
+   attempt to supply the additional arguments; this read has not produced
+   a counterexample to them or independently certified them in full.
+
+2. Distinguish the known failed literal import from a surviving gap.
+   The strata addendum identifies absolute irreducibility of the full
+   odd residual representation as a failed hypothesis of LTX24 v1,
+   Lemma 4.2.4. The odd system is six plus one. However, the new fixed
+   Hecke-image argument supplies the needed conclusion for the actual
+   fixed definite modules outside a finite set. Citing that old failure
+   alone would therefore not refute the current assembly. Conversely,
+   the repair must not be used to cover an infinite family of moving
+   indefinite modules; those require the separate transport and even
+   deformation arguments already named in the report.
+
+3. The reducible odd system must be tracked through the exact geometric
+   maps, not just through isomorphism classes. For each use in steps 4–5,
+   specify which localized module is involved, which comparison is
+   integral, which has bounded denominators, and which coefficient
+   quotient it respects. In particular, the assertion that only one
+   filtered piece survives on the generalized Frobenius-one block must
+   be stated for the actual integral localization before passage to the
+   eigenideal. Rational eigenvalues and concentration in degree do not
+   alone establish the quotient isomorphism displayed in step 4.
+   The assembly cites a proposed proof; this read did not audit that
+   complete nearby-cycle calculation and therefore does not certify it.
+
+4. State the current result with an explicit conditional theorem until
+   those new comparisons have received the required mathematical check.
+   The unconditional analytic statement does not follow from the
+   numerical intervals alone. What is already a transparent deduction
+   is: the specified nonzero class, conditional period and compatible
+   integral reciprocity inputs imply the central zero over F, and the
+   analytic certificates then imply exact order two over Q.
+
+* Tests for a decisive failed hypothesis
+:PROPERTIES:
+:ID: org:01a23f1c-720c-70f4-bcb6-95b0bda879bc
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+Two tempting objections do not survive inspection.
+
+- The odd testing primes satisfy q=1 modulo 29. This does not violate
+  Yang–Zhu's GL_n genericity criterion. Example 1.3 explicitly tests
+  ratios only for distinct indices. Seven distinct eigenvalues at
+  cyclotomic value one therefore pass that test. Theorem 1.5 supplies
+  the abelian-type concentration result with the stated Coxeter bound.
+- The six-dimensional block of the odd auxiliary is not the original
+  elliptic symmetric fifth. Its prescribed local irreducibility at 349
+  is therefore not contradicted by the lack of a supercuspidal local
+  symmetric-fifth component.
+
+Patrikis–Taylor Theorem D really gives a positive-density set of
+irreducible coefficient-prime realizations for a polarizable regular
+algebraic cuspidal representation. It is not an assertion of
+irreducibility at 29. The linked proof recognizes this distinction and
+uses a separate inertia argument to return to 29. That additional
+argument, including transfer of the prescribed finite inertia spectrum,
+must remain visible in a definitive proof.
+
+No decisive false hypothesis was proved in this read. The legitimate
+conclusion is a conditional implication with substantial proposed
+comparison proofs, not a disproof of the analytic-order claim and not
+an independent verification of an unconditional theorem.
+
+* Exposition and minor comments
+:PROPERTIES:
+:ID: org:01a23f1c-720c-70f4-bcb6-95af6a06d987
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+The six-step organization is effective, and the separation of exact
+vanishing from analytic isolation is particularly useful. The dependency
+table is more informative than a list of citations alone.
+
+- Define the unramified and singular local lines and the dual coefficient
+  orientation once before the exponent comparison.
+- Distinguish scalar Frobenius on an integral block from semisimple
+  Frobenius with a single eigenvalue. This distinction is central to
+  the claimed base-change isomorphism for singular cohomology.
+- Give theorem numbers and versions beside the exact comparison claims,
+  especially where the available source is replaced rather than applied.
+- Retain the statement that the derivative enclosure did not assume a
+  zero central term. It prevents an otherwise plausible circular reading.
+- Remove retrospective audit language from a future manuscript and put
+  the new comparison lemmas in the main proof or a mathematical appendix.
+
+* Reading boundary
+:PROPERTIES:
+:ID: org:01a23f1c-720b-72c5-adab-5d1247a12c9c
+:ADDED: [2026-12-03 Thu 20:32]
+:END:
+
+This was a fresh read of the assembled report and its mathematical proof
+references. Earlier referee reports were not read. Internal sources read
+were the rational localized-cohomology report, the fixed Hecke/extraction
+report, the strata-potential addendum, the two-place globalization report,
+and the 29-adic arithmetic/admissibility report. The nearby-cycle proof,
+cycle enumerations, numerical contour calculation and seven-adic descent
+were not independently replayed.
+
+Primary source reads were partial and targeted:
+
+- Yang–Zhu, arXiv:2505.04329v2, Example 1.3, Conjecture 1.4 and Theorem
+  1.5, from the shared cached text. PDF SHA-256:
+  =16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea=.
+- Patrikis–Taylor, arXiv:1307.1640, Theorem D and its immediate context,
+  from the shared cached text. PDF SHA-256:
+  =518b7b1c5dd353eceb645066d9749f25aa638536537ea776d94876501ead1f0a=.
+
+No external source was read in full. No novelty or priority verdict is
+made. The recommendation is deliberately limited by this reading boundary.
+
+* Informed follow-up verdict — 2026-12-03
+:PROPERTIES:
+:ID: org:01a23f22-c1cf-7350-878f-8fbe29ef5dac
+:ADDED: [2026-12-03 Thu 20:39]
+:END:
+
+This is a second, informed assessment, not another cold read. Since the
+report above I have proved the reconstruction lemma in
+[[file:report--disconnected-reconstruction.org][the disconnected reconstruction report]], and read the current
+[[file:report--congruent-packet-inputs.org][congruent-packet inputs]], [[file:report--filtered-product-comparison.org][filtered product comparison]],
+[[file:report--moving-even-deformation.org][moving even deformation]], [[file:report--odd-integral-projection.org][odd integral projection]], and
+[[file:report--nearby-cycle-gate-29.org][nearby-cycle gate]] reports. The conclusions below supersede the
+corresponding unresolved requests in the first assessment. Authorship of
+the reconstruction proof means that this follow-up is not an independent
+referee verification of that new lemma.
+
+** Revised mathematical assessment
+:PROPERTIES:
+:ID: org:01a23f22-c1cf-7350-878f-8fbd4ac93d84
+:ADDED: [2026-12-03 Thu 20:39]
+:END:
+
+I have no concrete surviving mathematical objection in the comparison
+steps examined here. The earlier requests for explicit arguments have
+now received actual arguments; they are no longer grounds for describing
+these steps as unproved hypotheses. In particular, the first report's
+request to retain an additional conditional theorem solely pending
+specialist certification was too strong. An incomplete referee audit is
+a limit on the referee's endorsement, not an extra mathematical
+assumption in a proof.
+
+This does not convert this bounded review into an independent validation
+of every imported theorem, numerical certificate or cycle construction.
+It does change the verdict on the disputed chain: the updated reports
+supply a working proof relative to their named established inputs, and
+this read identifies no remaining conjectural comparison hypothesis or
+failed application within the checked interfaces. The remaining
+recommendation is to consolidate the proof and its normalizations for
+publication, rather than to claim a mathematical gap on the basis of
+my former reading boundary.
+
+** Resolution of the major comments
+:PROPERTIES:
+:ID: org:01a23f22-c1cf-7350-878f-8fbc1e3620de
+:ADDED: [2026-12-03 Thu 20:39]
+:END:
+
+1. The disconnected reconstruction has a precise proof. Highest weights
+   are exposed within the irreducible block under a finite invariant
+   norm. On a disconnected coset, the characteristic polynomial of a
+   weight cycle depends on the sum of its weights. A cycle can imitate
+   the highest-weight eigencharacter only if every weight in the cycle
+   is that highest weight. In the six-plus-one case cycles cannot mix
+   the two summands, so the character being outside the six-block's
+   convex hull is harmless. The seventh-root scalar inertia element
+   then eliminates the remaining finite character ambiguity. Both
+   complementary actual cohomology spaces are identified because their
+   semisimplifications are individually irreducible. The explicit
+   counterexample without the scalar hypothesis explains precisely why
+   that hypothesis is needed.
+
+2. The packet-input report supplies the specific one-versus-six label
+   count and its Hodge types. Its local swap uses surjectivity of the
+   bounded nonarchimedean packet labelling on the fixed relevant inner
+   form, not merely the size of an abstract component group. The
+   Hodge calculation is for the standard datum and trivial coefficients;
+   the global spectrum and convention identification are separately
+   supplied in the earlier rational report. I found no conflict among
+   these statements. The report correctly does not infer a fixed-level
+   equality of the two invariant dimensions.
+
+3. The companion argument now names the needed ramified local–global
+   theorem. I checked [[https://doi.org/10.1017/fms.2024.7][Varma, Theorem 1]] directly: it compares the
+   semisimplified Weil–Deligne parameters at all places away from the
+   coefficient characteristic. This suffices for the finite pro-seven
+   inertia spectrum. No assertion that every congruent cusp is
+   square-integrable at 349 is needed for that use. The coefficient
+   characteristics are chosen away from seven, so the monodromy
+   correction contributes nothing on this pro-seven subgroup.
+
+4. The filtered product report supplies the missing strictness argument.
+   Its integral and residue-field incidence calculations give
+   degeneration independently of the desired second-page comparison.
+   Concentration in total degree eleven, together with the row-complex
+   coefficient exact sequence, then makes the second-page terms free.
+   Purity gives rational agreement of the filtrations, and saturated
+   lattices plus the integral abutment isomorphism give integral
+   agreement. This avoids the false general inference that an
+   isomorphism of abutments alone identifies associated graded modules.
+   The subsequent residual-one block has only one surviving piece;
+   exact scalar action on that piece therefore excludes a hidden Jordan
+   extension. The complementary polynomial inverse descends through
+   the specified coefficient quotients.
+
+5. The even deformation report establishes raised nonvanishing before
+   invoking the raised R=T theorem or equal multiplicities. Its order
+   of implications agrees with the primary §6.4 argument. The
+   congruence quotient of the nonzero definite free module is nonzero;
+   the two geometric maps force nonzero raised cohomology; concentration
+   gives a characteristic-zero contributor. Only then are the raised
+   deformation theorem and multiplicity comparison used. The final
+   finite-length argument is valid because the congruence ring is
+   O-torsion: a characteristic-zero congruence point would violate
+   temperedness at the unraised place.
+
+6. The odd projection is now particularly transparent. It allows unequal
+   multiplicities. On the torsion-free quotient the average of the
+   seven powers of the prescribed inertia element is an integral
+   projector onto the trivial summand. The inverse-up-to-scalar map
+   from the torsion-free quotient back to the fixed Hecke quotient
+   bounds every loss by one fixed torsion exponent. The complementary
+   tensor has invertible Frobenius minus one by the residual exclusions,
+   so projection preserves the singular exponent apart from that bound.
+   The coefficient maps exist globally before reduction, as required
+   for the finite local conditions. No uniform index of moving odd
+   lattices or equality of finite-level multiplicities is being assumed.
+
+The known full-odd irreducibility mismatch remains a warning against
+applying the older theorem verbatim, not a surviving defect in these
+replacements. The fixed-support Hecke argument and the actual transport
+are used on their respective fixed and moving modules.
+
+** Revised recommendation and source boundary
+:PROPERTIES:
+:ID: org:01a23f22-c1ce-743e-8ae7-bcbdc686e9e4
+:ADDED: [2026-12-03 Thu 20:39]
+:END:
+
+The previous major-revision recommendation is superseded for the
+specific mathematical objections above. I recommend consolidation and
+expository revision of this proof package; I do not identify an
+additional mathematical gate in the checked rank-six/rank-seven
+comparison. A journal submission should make the reconstruction lemma,
+packet inputs, integral filtration argument and bounded odd projection
+part of one traceable proof rather than relying on a history of audits.
+My endorsement remains limited to the steps actually examined, not a
+claim to have replayed the entire arithmetic and analytic computation.
+
+Additional primary reads were targeted and partial:
+
+- LTXZZ, arXiv:1912.11942v3, the incidence and second-page comparison
+  proof of Lemma 7.2.5(2), and §6.4 through the statement of Proposition
+  6.4.1, directly from the shared cached text. These confirm the source
+  maps and the order of the nonvanishing and multiplicity arguments.
+  PDF SHA-256:
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- Varma, the published version linked above, Introduction and Theorem 1,
+  directly from the publisher's HTML. Only semisimplified compatibility
+  is used here; the complete proof was not audited.
+
+The packet-label and root-count arguments were read in the updated
+proof report, with its cited KMSW and Atobe inputs accepted at their
+stated scope. No claim of a new full primary-source audit of those
+results is made. No numerical certificate was rerun during this follow-up.

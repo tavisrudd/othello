@@ -25,7 +25,12 @@ numbers are unnecessary. The reason is the congruence
 The [[file:graph-two-traces-71.gp][exact polynomial certificate]] uses the primitive
 exterior pairing and two conjugacy averages. It neither imports the
 original measurement matrix nor solves for an unknown cup form.
-It also checks the isogeny transport, the minimal point (20,32) and its
+It now antisymmetrizes the oriented two-pair graph explicitly over all
+120 slot permutations. Comparison in all 100 coordinates gives the
+ratio −1 to the measured tensor at 71. The geometric cup scale four
+and the factor two from inversion then give the multiplier −8. The
+computed log passes directly to the isogeny transport, which checks
+the minimal point (20,32) and its
 order 29. The input orbit sums are independently recorded for
 [[file:../C1308/selmer_29_incidence_29.json][marking 29]] and [[file:../C1308/selmer_29_incidence_42.json][marking 42]]. The proof shares the Fano
 surface cohomology and its geometric scale four with Section 3 of

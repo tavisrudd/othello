@@ -1,0 +1,247 @@
+#+title: C1331 — Inputs to reconstruction for congruent packets
+#+date: 2026-12-03
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a23f1e-6c70-7227-a35c-41bf23ad4e1c
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+The transfer of the order-seven inertia spectrum to an irreducible
+Patrikis–Taylor companion is valid using local–global compatibility
+only up to semisimplification; it does not require the congruent cuspidal
+representation to be square-integrable at 349. The local packet swap and the one-versus-six real packet count follow
+from the generic tempered packet labelling and the real discrete-series
+sign formula, under the explicit hypotheses below. The Hodge degrees
+are obtained by counting the noncompact roots; finite-level Hecke
+projectors extract the multiplicity spaces. Peng’s infinity type and Galois normalization give the same full
+Hodge–Tate multiset; conjugation is determined separately by the
+rank-one determinant-twist calculation.
+This note checks these interfaces, not the group-theoretic reconstruction
+or the integral reciprocity theorem.
+
+* Hodge and multiplicity input, term by term
+:PROPERTIES:
+:ID: org:01a23f1e-6c70-7227-a35c-41bed7063304
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+Fix a standard unitary Shimura datum with signature (N-1,1) at one
+real place, compact at all others, trivial algebraic coefficients,
+and complex conjugation convention as in Peng. The Shimura variety is
+proper when the Hermitian space is globally anisotropic. Properness
+makes ordinary and intersection cohomology agree, but is not a substitute
+for the automorphic multiplicity formula.
+
+For the regular trivial-coefficient infinitesimal character, the real
+packet has N cohomological discrete-series labels, indexed by the
+coordinate assigned to the negative line. Each contributes one line
+of relative Lie algebra cohomology in middle degree, and the N labels
+have Hodge types (j,N-1-j), j=0,...,N-1, each once. The compact real
+places contribute the single compatible finite-dimensional member.
+The p-adic Hodge–Tate cocharacter must be taken on the Galois
+multiplicity space, after fixing the embedding F into the coefficient
+field and the convention for Tate twists; its weights are consequently
+0,...,N-1, up to the common sign/conjugation convention. The crucial
+fact for reconstruction is distinctness together with the correct
+matching to the normalized Galois representation, not an unlabelled
+Hodge polygon. Nontrivial coefficients, more than one noncompact
+place, nonregular infinitesimal character, or a nonstandard datum need
+a new calculation; the displayed consecutive weights cannot simply be
+reused.
+
+Matsushima's formula and the generic pure-inner global multiplicity
+formula are used on each fixed finite representation, not on a sum
+of Hecke eigensystems. For a simple generic parameter the global
+component group modulo the center is trivial: all N real labels occur
+once, subject to existence of the fixed finite packet member. Thus the
+multiplicity space has the full N weights. For a generic parameter with
+two distinct simple blocks of dimensions six and one, its component
+group modulo center has order two. At the noncompact place the global
+character separates the unique coordinate belonging to the line from
+the other six. The local parameter at the prescribed inert place must
+itself have two distinct irreducible blocks; fixing the pure inner form
+then leaves the two characters with fixed central product. If both local
+members exist on that form, exchanging them changes the global sign and
+interchanges the singleton and six-label sets. All other finite
+components remain fixed. This gives two tower multiplicity spaces of
+dimensions one and six and complementary weights. Their invariant
+spaces at a chosen finite level may have unrelated dimensions or vanish.
+
+** The finite packet swap is surjective
+:PROPERTIES:
+:ID: org:01a23f1f-94a2-72b8-a4c6-2055c3a186c2
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+At q suppose the tempered parameter is the sum of nonisomorphic
+conjugate self-dual irreducible parameters of dimensions six and one,
+both of the sign appropriate to U(7). Its component group is
+(Z/2)^2, with generators e_R and e_chi and diagonal central element
+e_R e_chi. For the fixed extended pure inner twist, its Kottwitz
+character fixes the value of a packet label on that diagonal. There
+are exactly two characters with the prescribed value; multiplying by
+the character that is -1 on both generators exchanges them. KMSW
+Theorem 1.6.1(5) gives a *bijection* with all such labels at a
+nonarchimedean place, provided the parameter is bounded, and its
+Theorem 1.6.1(1) includes the relevance condition. This proves the
+swap on the fixed form when relevance holds, not merely the cardinality
+of an abstract component group. The two labels have opposite restriction
+to either global block generator. In this application the locally
+irreducible six-block, together with a unitary cuspidal constituent,
+makes its local representation supercuspidal and tempered; the unitary
+character is tempered as well. This last deduction requires the
+normalized parameter and its local compatibility, not just the shape of
+the global residual semisimplification. In the application relevance
+on this fixed form is witnessed by the original local component of
+the contributing automorphic representation. Its two different
+self-dual summands occur with multiplicity one. Hence the form of the
+tempered parameter restricts nondegenerately to each, with the
+required parity. Peng Proposition 2.1.1(1) supplies temperedness for
+every relevant contributor. A different parameter with an
+additional dual-paired non-self-dual summand has a different component
+group and needs a fresh calculation.
+
+** Real signs and Hodge types
+:PROPERTIES:
+:ID: org:01a23f1f-94a2-72b8-a4c6-2054f98983a1
+:ADDED: [2026-12-03 Thu 20:36]
+:END:
+
+For ordered real parameter weights a_1>...>a_N, let e_i label the
+corresponding summand. Atobe, Theorem A.4, gives, with one fixed
+Whittaker normalization, eta(e_i)=(-1)^(i-1) for a positive coordinate
+and eta(e_i)=(-1)^i for a negative coordinate; the other Whittaker
+choice multiplies all these signs by a fixed character. Thus the
+negative line at index j changes precisely eta(e_j) from the all-positive
+baseline. If the global character block is index k, its restriction
+is eta(e_k), so the j=k label has one sign and all six other labels
+have the opposite sign. The global diagonal relation imposes no
+additional distinction among those six. A fixed overall normalization
+or epsilon character may exchange which sign is called positive; it
+cannot alter the one-versus-six count. The q swap changes the global
+sign and therefore complements these real labels by the generic global
+multiplicity formula. This verifies the sign calculation, conditional
+on the global parameter and relevant fixed finite components.
+
+For the cohomological discrete series with negative index j, there are
+j-1 noncompact roots on one side of the positive system and N-j on the
+other. Relative Lie algebra cohomology has one line, in bidegree
+(j-1,N-j), or the reverse if the complex structure is conjugated.
+Hence the N labels give each bidegree (a,N-1-a) once. The singleton
+and its six-label complement partition, rather than each duplicate,
+this complete list. The normalization check is explicit. Peng Definition 1.1.3 gives
+infinity characters arg^(1-N+2j), 0 <= j < N, with arg(z)=z/|z|.
+Proposition 2.1.1(2),(3) uses the same |det|_C^((1-N)/2)
+normalization on the cuspidal and character constituents. Thus the
+jth normalized character has exponents (j+1-N,-j) on (z,bar z).
+With HT(cyclotomic)=-1 the two conjugate embeddings give weights
+N-1-j and j, respectively. Both full multisets are {0,...,N-1}.
+The same result follows for the cuspidal case from Newton–Thorne's
+formula HT_tau={lambda_tau,i+N-i}, with trivial coefficient weight.
+For the almost-cuspidal case, apply the infinity-type calculation to
+both constituents with Peng's common rank-N normalization. In
+particular, for trivial automorphic chi, Peng Remark 2.1.2 gives
+rho_chi=epsilon^((1-N)/2), of Hodge–Tate weight (N-1)/2 before
+the subsequent middle Tate twist. One must not silently call that
+untwisted Galois character trivial.
+
+The direct-sum reconstruction uses the combined multiset of the two
+cohomological multiplicity spaces, so it does not require assigning a
+specific weight to the singleton real label. Equality of the two
+conjugate weight multisets also cannot decide whether the Galois module
+is D or D^c. That orientation is instead supplied by the rank-one
+determinant-twist and Shimura reciprocity argument in
+=report--localized-cohomology-29.org=; its correctness is a separate
+input, not a consequence of the Hodge calculation.
+
+At a neat fixed level, Matsushima gives a direct sum over automorphic
+representations with multiplicity, and the complex structures above
+give the Hodge decomposition. The finite Hecke algebra acts by
+algebraic correspondences and is semisimple on the finite-dimensional
+characteristic-zero cohomology. A matrix idempotent in its image
+extracts a chosen copy of the irreducible finite-level module
+pi_f^K, giving the corresponding multiplicity Hodge structure. This
+argument is repeated at each K; it neither equates the invariant
+dimensions of the swapped packet members nor gives a uniform integral
+projector. The global spectrum, relevance and genericity of every
+congruent contributor remain the separate applications of Peng,
+Lemma 3.4.6, and the relevant spectrum theorem.
+
+* The inertia transfer at a ramified place
+:PROPERTIES:
+:ID: org:01a23f1e-6c70-7227-a35c-41bd4aabdba9
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+Let the 29-adic semisimplified residual representation of a congruent
+rank-seven cuspidal base change have the same residual characteristic
+polynomials outside a finite set as the designated six-plus-one system.
+Chebotarev and Brauer–Nesbitt identify the global semisimplifications,
+including their restrictions to inertia at q over 349. Select a pro-seven
+element h whose residual eigenvalues are (zeta,...,zeta,1), with zeta
+of exact order seven. A stable lattice exists. The image of the pro-seven
+subgroup is finite and reduction is injective on it: the congruence
+kernel is pro-29. Therefore the characteristic-zero h spectrum has the
+same multiplicities and an order-seven ratio. This conclusion does not
+require local or global semisimplicity of the original lattice.
+
+For the same regular algebraic polarized cuspidal automorphic
+representation, Patrikis–Taylor Theorem D gives a positive-density set
+of rational coefficient primes with irreducible realizations. Choose
+one different from 7, 29 and 349. The ordinary compatible-system
+identification is only at unramified places, so it alone does *not*
+transfer the h spectrum. Use local–global compatibility at q for both
+coefficient primes, with the same chosen local Weil group, LLC
+normalization and coefficient embeddings. Varma's theorem provides the
+semisimplified Weil–Deligne comparison at every q away from the
+coefficient prime, including ramified q. Semisimplification preserves
+the characteristic polynomial of h. The monodromy correction is
+trivial on pro-seven inertia when the coefficient characteristic is not
+seven, and the standard unramified normalization is trivial on inertia.
+Thus both realizations have the same order-seven inertia spectrum, up
+to the corresponding coefficient-field identification.
+
+This comparison requires the relevant Galois systems to be the same
+systems to which the quoted local–global theorem applies. A theorem
+known only at unramified places is insufficient; equality of residual
+systems is not itself a comparison between different coefficient
+characteristics. Square-integrability or supercuspidality of the
+*original prescribed* six-block supplies the chosen local residual
+irreducibility and Peng's construction. It need not be inherited as a
+local automorphic property by each congruent rank-seven cusp for this
+transfer. Conversely, an application requiring full Weil–Deligne
+monodromy or a square-integrable congruent local component needs a
+separate argument; semisimplified compatibility does not supply either.
+The rank-one weak constituent used in the companion argument must be
+de Rham and unramified almost everywhere so that its algebraic Hecke
+character has compatible realizations; its normalizations must match
+those of the rank-seven system.
+
+* Sources and verification boundary
+:PROPERTIES:
+:ID: org:01a23f1e-6c70-7227-a35c-41bce3468853
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+- Peng, [[https://arxiv.org/abs/2509.18615][arXiv:2509.18615v1]], Sections 3.1, 3.2, 3.4 and 3.9,
+  and C1331 =report--localized-cohomology-29.org=. Partial reading;
+  cached PDF SHA-256 =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- Newton–Thorne, [[https://www.numdam.org/item/10.1007/s10240-021-00127-3.pdf][Symmetric power functoriality for holomorphic
+  modular forms]], printed pages 7–8, partial online reading: the
+  cyclotomic sign convention and the regular algebraic Hodge–Tate
+  weight formula.
+- Patrikis–Taylor, [[https://arxiv.org/abs/1307.1640][arXiv:1307.1640]], Theorem D. Partial reading;
+  cached PDF SHA-256 =518b7b1c5dd353eceb645066d9749f25aa638536537ea776d94876501ead1f0a=.
+- Varma, [[https://doi.org/10.1017/fms.2024.7][Local–global compatibility for regular algebraic cuspidal
+  automorphic representations when ell differs from p]], abstract and
+  theorem statement, partial online reading. This source establishes
+  semisimplified compatibility, not the full monodromy assertion.
+- Kaletha–Mínguez–Shin–White, [[https://arxiv.org/abs/1409.3731][arXiv:1409.3731v3]], Theorems 1.6.1 and
+  1.7.1, partial reading via the cited C1331 report; cached PDF SHA-256
+  =a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc=.
+  The local bijection and its central-character restriction were
+  checked directly in the cached theorem statement.
+- Atobe, [[https://arxiv.org/abs/1610.07794][arXiv:1610.07794]], Theorem A.4, partial reading of
+  the accessible author PDF. Its explicit discrete-series labelling
+  gives the real sign formula above.

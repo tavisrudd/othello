@@ -231,6 +231,8 @@ prove the purity or the finite-condition assertion for that lattice.
 :ADDED: [2026-12-03 Thu 18:55]
 :END:
 
+The [[file:report--moving-even-deformation.org][moving-level proof]] checks the deformation hypotheses and the finite-length argument in the even comparison. On the odd side the [[file:report--odd-integral-projection.org][inertia projection]] gives a loss bounded by torsion in the fixed Hecke quotient.
+
 Here is the dependency check for Peng's Proposition 3.6.3. The
 deformation theorem (Liu et al., arXiv:2108.06998v1, Theorem 3.6.3)
 requires D0–D4. The base field F is unramified at 29, the

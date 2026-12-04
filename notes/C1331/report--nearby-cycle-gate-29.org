@@ -105,6 +105,7 @@ ker μ^(1,11) plus coker μ^(-1,11)(-1) (N3).
 :ID: org:01a23f02-4b01-754d-b436-9a1d029bf1e6
 :ADDED: [2026-12-03 Thu 20:04]
 :END:
+The [[file:report--filtered-product-comparison.org][filtered comparison]] gives the incidence proof over both coefficient rings and identifies the saturated filtration lattices.
 Free factor strata give the integral Künneth decomposition, with no
 Tor terms. Peng Lemma 3.7.6(2), obtained from the factor calculations
 with the imported actual comparison and concentration, gives only

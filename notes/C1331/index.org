@@ -55,10 +55,15 @@ First deliverable: a feasibility report naming the exact theorem to prove,
 reusable results (with sources read), the missing lemmas, and the smallest
 decisive computation or argument for each route; recommend one route.
 
-* TODO Determine an exact central-value test for 176c2
+* DONE Determine an exact central-value test for 176c2
 :PROPERTIES:
 :ID: org:01a23e7c-30b3-7313-bb3a-c10ef7c084af
 :ADDED: [2026-12-03 Thu 17:37]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 20:43] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 The [[file:report--order-two-proof-and-dependencies.org][order-two proof and dependency ledger]] is the current entry point.
@@ -71,5 +76,14 @@ local pairing at the single raised place contradicts global reciprocity.
 
 The [[file:report--central-vanishing-feasibility.org][route comparison]] explains why the critical integer is 3.
 The [[file:review--order-two-chain.org][whole-chain review]] and [[file:review--independent-weak-link-checks.org][weak-link review]] identify the two
-geometric interfaces. The [[file:report--recount-two-traces-71.org][two-trace recount]] and [[file:report--nearby-cycle-gate-29.org][actual nearby-cycle quotient]] give their current status. A specialist review can now follow
-the comparison through to its global consequence in one document.
+geometric interfaces. The [[file:report--recount-two-traces-71.org][two-trace recount]] and [[file:report--nearby-cycle-gate-29.org][actual nearby-cycle quotient]] give their current status. The [[file:review--assembled-order-two.org][cold referee report]]
+requested full proofs at the rational and integral comparisons.
+The [[file:report--disconnected-reconstruction.org][disconnected reconstruction]], [[file:report--congruent-packet-inputs.org][packet inputs]],
+[[file:report--moving-even-deformation.org][even deformation]], [[file:report--filtered-product-comparison.org][integral filtration]], and
+[[file:report--odd-integral-projection.org][odd lattice projection]] give the arguments at those steps.
+
+The [[file:review--assembled-order-two.org::*Revised recommendation and source boundary][follow-up verdict]] found no remaining mathematical objection in
+the comparison steps it checked and recommends expository consolidation.
+The [[file:report--priority-of-integral-basis.org][scoped predecessor survey]] records both the earlier rank-two
+Griffiths lower bounds for symmetric cubes and the numerical order-two
+counts for symmetric fifths. It makes no first-result claim.

@@ -1,0 +1,129 @@
+#+title: C1331 — Integral projection to the trivial odd summand at 29
+#+date: 2026-12-03
+
+* Statement
+:PROPERTIES:
+:ID: org:01a23f1e-7012-7713-9a38-63fe257e787a
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+At the fixed hyperspecial odd level let \(U\) be the integral middle
+cohomology quotient by the odd Hecke eigenideal, with the twist of
+Peng's proof of Theorem 3.9.2. Let \(K=\operatorname{Frac}(\mathcal O)\),
+\(L=U/U_{\rm tors}\), and let \(b\) be the least integer with
+\(\varpi^b U_{\rm tors}=0\). All three depend only on the fixed data.
+The rational packet comparison and strong multiplicity one on the base
+change identify
+\[
+       L_K \simeq (R^\flat_K)^{s}\oplus K^{t}.
+\]
+Here \(R^\flat_K\) denotes the six-dimensional odd summand in the
+conjugate, weight-zero orientation. The two multiplicities are sums
+of finite-level invariant dimensions and may be different. A splitting
+coefficient extension, if needed, is made on these fixed data.
+
+The [[file:../C1308/report--inertia-and-shimura-cohomology.org::*What the projection at finite level needs][earlier finite-level projection argument]] already allowed these unequal
+multiplicities by comparing rational lattices. The inertia projector
+below removes the lattice index from its exponent bound.
+
+For each selected moving place and modulus, push the geometric
+boundary first to the torsion-free odd quotient and then to its
+trivial summand. This loses at most \(b\) in \(\varpi\)-exponent.
+Extraction of one trivial coordinate loses nothing further.
+In particular this argument applies if either multiplicity is zero.
+When the lower bound exceeds \(b\), existence of the boundary forces
+\(t>0\).
+
+* Projection and comparison at the moving level
+:PROPERTIES:
+:ID: org:01a23f1e-7012-7713-9a38-63fdc21a973f
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+1. Choose the pro-seven inertia element \(h\) above 349 specified in the
+   [[file:../C1308/report--inertia-and-shimura-cohomology.org][local parameter construction]]. On \(L_K\) the operator of \(h\)
+   is 1 on each trivial constituent and a primitive seventh root
+   on each six-dimensional constituent. Conjugation may invert that
+   root. The polynomial
+   \[
+                  e=\tfrac17\sum_{j=0}^6 h^j
+   \]
+   acts integrally on \(L\), since 7 is a 29-adic unit. On \(L_K\)
+   it is the projector to the trivial isotypic summand and so
+   commutes with every element of \(G_F\). Both this equality and
+   \(e^2=e\) descend to \(L\) by torsion freeness. Thus \(eL\) is
+   a direct summand, a free trivial lattice of rank \(t\). The
+   proof uses centrality of the resulting operator on \(L\), without
+   requiring \(h\) to be central in the global image.
+
+2. For the quotient \(f:U\to L\), set \(g(y)=\varpi^b\widetilde y\)
+   for any lift \(\widetilde y\in U\). This map is well-defined,
+   linear and Galois-equivariant. Both composites are multiplication
+   by \(\varpi^b\). Tensoring, reducing modulo \(\varpi^m\), and
+   taking singular cohomology preserve both identities. Thus the
+   kernel after any of these operations is killed by \(\varpi^b\).
+   No torsion bound for a sequence of different odd levels is used.
+   The [[file:report--fixed-hecke-images-and-even-extraction.org][fixed Hecke-image and intertwiner proof]] identifies the odd
+   quotient at the moving special level with the fixed \(U\),
+   after omission of the moving prime outside the finite excluded
+   support. The odd quotient can be formed before tensoring since
+   the two Hecke algebras act on separate factors.
+
+3. Put \(A=\mathcal O/\varpi^m\) and let \(R_{0,m}^{c}\) denote the
+   dual even coefficient in the reciprocity construction. It is
+   unramified at \(w\), the single place of \(F\) over the raised
+   \(F^+\)-place. The fixed odd lattice is unramified there as
+   well. For an unramified finite module \(D\) the singular quotient
+   is \(D(-1)^{\mathrm{Frob}_w=1}\), by inflation–restriction,
+   residue-field cohomological dimension one and tame inertia.
+   On \(R_{0,m}^{c}(-1)\) all residual eigenvalues are in
+   \(\mathbb F_{29}^{\times}\). Those on \((1-e)L\) lie outside
+   \(\mathbb F_{29}\), by the [[file:report--joint-raising-line.org][joint prime choice]].
+   No product is 1. Consequently \(\mathrm{Frob}_w-1\) is invertible
+   on the complementary tensor at every precision and after tensoring
+   with any even multiplicity module. Its singular quotient vanishes.
+
+4. The period boundary has exponent at least \(m-a\). Steps 2–3
+   give exponent at least \(m-a-b\) after projection to \(eL\).
+   For \(m>a+b\) some coordinate in the free trivial lattice
+   attains that exponent. If the even multiplicity module is
+   nonfree, apply the separate coordinate-extraction lemma in the
+   [[file:report--fixed-hecke-images-and-even-extraction.org][even comparison]] on that coordinate. These are global
+   Galois-equivariant coefficient maps. In particular the map
+   \(H_1\to U\to L\to eL\to\mathcal O\) exists before reduction,
+   so the finite-condition argument via the rational regulator,
+   integral inverse image and Fontaine–Laffaille reduction applies
+   as in the proof of (3.9). At other good places unramified
+   cohomology is functorial under these projections.
+
+* What the exponent measures
+:PROPERTIES:
+:ID: org:01a23f1e-7012-7713-9a38-63fcdc30cf93
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+The loss at this step comes entirely from torsion of one integral
+Hecke quotient. Rational isotypy alone would allow different lattices
+and unbounded indices if the level varied. Here the level is fixed
+and inertia gives an actual integral projection. Together with the
+named class of exponent at least \(m-c\) on the paired unramified
+line, the moving local pairing has exponent at least \(m-a-b-c\).
+The contradiction follows for \(m>a+b+c+d\), where \(d\) bounds the
+fixed-place contributions. There is no need to compute \(s,t\) or
+the value of \(b\).
+
+* Sources and verification boundary
+:PROPERTIES:
+:ID: org:01a23f1e-7012-7713-9a38-63fb1754ced3
+:ADDED: [2026-12-03 Thu 20:34]
+:END:
+
+The exact fixed-level comparison and the actual rational packet decomposition
+are hypotheses of this projection lemma. The application uses the
+[[file:report--localized-cohomology-29.org][rational comparison]] and the [[file:report--nearby-cycle-gate-29.org][geometric period bound]] separately.
+The argument above replaces the equal-multiplicity comparison displayed
+after the definition of the period valuation in the proof of
+[[https://arxiv.org/abs/2509.18615v1][Peng, Theorem 3.9.2]]. Inspected the fixed odd eigenquotient, (3.6),
+(3.9), (3.10), and the two coefficient projections in that proof.
+The geometric period formula and the even Hecke comparison remain
+substantive inputs.
