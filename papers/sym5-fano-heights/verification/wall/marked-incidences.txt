@@ -1,0 +1,66 @@
+component [0, 5393] offsets [2, 2, 4, 4, 0]
+component [0, 6282] offsets [2, 0, 2, 0, 2]
+component [0, 8865] offsets [4, 4, 2, 2, 0]
+component [0, 10324] offsets [4, 0, 0, 4, 4]
+component [0, 17164] offsets [0, 2, 0, 2, 2]
+component [0, 17506] offsets [0, 4, 4, 0, 4]
+component [1, 0] offsets [0, 0, 0, 0, 0]
+component [2, 0] offsets [4, 2, 0, 0, 0]
+component [4, 0] offsets [2, 4, 0, 0, 0]
+component [8, 0] offsets [4, 4, 4, 4, 2]
+component [16, 0] offsets [0, 4, 2, 4, 2]
+component [32, 0] offsets [2, 4, 0, 4, 2]
+component [64, 0] offsets [2, 2, 2, 2, 4]
+component [128, 0] offsets [0, 2, 2, 4, 4]
+component [256, 0] offsets [4, 2, 2, 0, 4]
+component [512, 0] offsets [2, 0, 4, 2, 4]
+component [1024, 0] offsets [4, 0, 4, 2, 2]
+component [2048, 0] offsets [0, 0, 4, 2, 0]
+component [4096, 0] offsets [2, 4, 0, 2, 4]
+component [8192, 0] offsets [4, 2, 4, 0, 2]
+component [16384, 0] offsets [0, 0, 2, 4, 0]
+node-pair 7 11 components 2048 16384 5393 8865
+node-pair 7 13 components 1024 8192 6282 17164
+node-pair 11 13 components 512 4096 10324 17506
+node-pair 7 14 components 128 256 17506 10324
+node-pair 11 14 components 16 32 17164 6282
+node-pair 13 14 components 2 4 8865 5393
+node-pair 7 19 components 256 8192 6282 17506
+node-pair 11 19 components 32 4096 10324 17164
+node-pair 13 19 components 4096 8192 17164 17506
+node-pair 14 19 components 32 256 10324 6282
+node-pair 7 21 components 128 16384 5393 10324
+node-pair 11 21 components 4096 16384 8865 10324
+node-pair 13 21 components 4 4096 17506 8865
+node-pair 14 21 components 4 128 17506 5393
+node-pair 19 21 components 64 4096 17164 8865
+node-pair 7 22 components 1024 2048 8865 17164
+node-pair 11 22 components 32 2048 5393 17164
+node-pair 13 22 components 4 1024 6282 8865
+node-pair 14 22 components 4 32 6282 5393
+node-pair 19 22 components 8 32 10324 5393
+node-pair 21 22 components 1 4 17506 6282
+node-pair 7 25 components 8192 16384 5393 6282
+node-pair 11 25 components 16 16384 8865 6282
+node-pair 13 25 components 2 8192 17164 5393
+node-pair 14 25 components 2 16 17164 8865
+node-pair 19 25 components 8 8192 17506 5393
+node-pair 21 25 components 1 16384 10324 6282
+node-pair 22 25 components 1 8 10324 17506
+node-pair 7 26 components 256 2048 8865 17506
+node-pair 11 26 components 512 2048 5393 17506
+node-pair 13 26 components 2 512 10324 5393
+node-pair 14 26 components 2 256 10324 8865
+node-pair 19 26 components 64 256 6282 8865
+node-pair 21 26 components 1 64 17164 6282
+node-pair 22 26 components 1 2048 17164 17506
+node-pair 25 26 components 1 2 17164 10324
+node-pair 7 28 components 128 1024 17164 10324
+node-pair 11 28 components 16 512 17506 6282
+node-pair 13 28 components 512 1024 6282 10324
+node-pair 14 28 components 16 128 17506 17164
+node-pair 19 28 components 8 64 8865 5393
+node-pair 21 28 components 64 128 5393 17164
+node-pair 22 28 components 8 1024 8865 10324
+node-pair 25 28 components 8 16 8865 17506
+node-pair 26 28 components 64 512 5393 6282
