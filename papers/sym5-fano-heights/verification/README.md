@@ -15,6 +15,28 @@ python3 verification/test-regulator.py LOW HIGH --height 1000
 
 Substitute positive rational or decimal endpoints. The height-1000 command preserves the original width for the 29 earlier centers and uses the narrower width only at the 462 new centers. `HIT` identifies a unique band containing the interval. `MISS` excludes this bounded list only; partial overlap and multiple intersections are reported separately. The regulator has no measured interval yet.
 
+## Geometric inputs shipped with the note
+
+At release the standalone repository **sym5-fano-heights** will be the public home of the manuscript and this supplement. In the research checkout the commands below run from `papers/sym5-fano-heights/`. In the standalone repository they run from its root. The geometric inputs and replay generators are pinned in source revision `30ecfdff0`. The accompanying SHA-256 manifest identifies their bytes independently of the publication location.
+
+```sh
+(cd verification && sha256sum --strict -c SHA256SUMS)
+python3 verification/crossing-example.py
+nix develop ~/src/ergodis/nix -c bash verification/wall/plane-witness.sh
+nix develop ~/src/ergodis/nix -c bash verification/wall/replay.sh --offsets
+nix develop ~/src/ergodis/nix -c bash verification/wall/control.sh --sample
+nix develop ~/src/ergodis/nix -c bash verification/theta/replay.sh --line-inputs
+bash verification/theta/replay.sh
+```
+
+These commands cover three boundaries between geometry and the tabulated arithmetic.
+
+- The first native wall witness computes the residue Grassmannian Jacobian, Hensel jet and five elliptic reductions for the plane of offset 42000. The offsets replay generates the component incidences and 45 squares from the marked lines. The portable crossing replay locates that plane in square 31, solves the interior intersection and obtains +128 in the third support sum. The single-row native control computes the other crossings and all 31 anchor values in the same row using scalar determinants. The portable example also calculates the separate three-division correction −216.
+- For all 62 reciprocal orbit representatives on the same squares, use `nix develop ~/src/ergodis/nix -c bash verification/wall/control.sh --all`. The independent scalar solver checks every support on each representative. For regeneration of the entire retained table use `nix develop ~/src/ergodis/nix -c bash verification/wall/replay.sh --full`. These longer commands use `choom` and take `HEIGHT_WORKERS=1` by default (maximum twelve). Agreement between two counters tests the intersections on the supplied charts. The proof in the manuscript establishes coverage and multiplicity of the charts.
+- The native theta command regenerates the sampled Grassmannian lines, the minor positions, and the two residual cofactor vectors. The final command uses `uv`, SymPy 1.14.0 and python-flint 0.9.0 to reconstruct both row matrices from the lines, including the good-reduction embedding, torsion coordinates and descent multipliers specified by `theta/descent.py`. It compares the selected sheet’s accepted sample IDs. These calculations specify the algebraic kernel projectively via the lifting argument. The comparison with the complex fits and their unmeasured absolute scales remains separate.
+
+The Rust sources use the Ergodis matrix library. In the Nix compiler shell set `ERGODIS_RLIB` to the absolute path of a compiled Ergodis rlib built with that compiler if the default build path is unavailable. The first two commands and `python3 verification/check.py` require no Rust build or earlier checkout. Full native replay needs a compatible Ergodis checkout and build; `verification/README.md` and the source registries describe the historical evidence below.
+
 ## Geometry and full regeneration
 
 The [replay index](replay-index.org) describes the original independent runs, deferred generators, platforms, tool versions, seeds and controls. Its original in the research checkout is [notes/C1339/stage5-replay-index.org](../../../notes/C1339/stage5-replay-index.org), at commit `d8245ee19`. The [family proof](../../../notes/C1339/report--family-height-probe.org) and [real-arc check](../../../notes/C1339/report--banana-sunrise-probe.org) extend that index through `599129d11`. These links and the following commands assume the Othello checkout. The portable inputs in this directory suffice to rerun the arithmetic listed above independently of that checkout.

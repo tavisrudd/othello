@@ -37,14 +37,19 @@ the Picard reflections on the 27 lines. The block of that pair
 contains its singleton orbit and cannot have size three. Thus \(d=2\)
 and all 216 sums over a general tangent hyperplane are distinct.
 
-For marking \(s\), take the line spanned by
-\((2,-1,-1,-c,2c,-c)\) and \((0,1,-1,-c,0,c)\) in label order
-\((\infty,0,1,4,3,2)\), where
+For a pencil parameter \(a\), take the line with spanning rows
 \[
- (s-1)c^3-6c^2+6c+(s+1)=0 .
+ (2,-1,-1,-c,2c,-c),\qquad (0,1,-1,-c,0,c)
 \]
-Use the simple roots with \((s,c)=(12,7),(10,13)\) modulo 31 at \(z,w\)
-respectively. This orbit has stabilizer \(S_3\); its degree-ten cycle
+in label order \((\infty,0,1,4,3,2)\). This swaps the last two positions of
+Section~\ref{sec:finite}. In that section's order, the two rows are
+\((2,-1,-1,-c,-c,2c)\) and \((0,1,-1,-c,c,0)\), with the same
+marked parameter \(a\), and
+\[
+ (a-1)c^3-6c^2+6c+(a+1)=0 .
+\]
+Use the simple roots with \((a,c)=(12,7),(10,13)\) modulo 31 at \(z,w\),
+respectively, with \(a=s,27/s\). This orbit has stabilizer \(S_3\); its degree-ten cycle
 minus \(3H^2\) has degree one as a cycle of lines. For this equivariant
 reference, the numerically trivial difference bundle
 \(\mathcal O_J(D)\otimes L^{-3}\) is \(A_5\)-fixed. A transitive \(A_4\)
@@ -60,34 +65,102 @@ by \(\mathbf F_3^6/\langle\mathbf 1\rangle\). Symmetric normalization
 of the Weyl lifts gives the permutation action up to a scalar
 character, which is trivial on \(A_5\). Burnside's formula gives
 \((243+15\cdot27+20\cdot9+24\cdot3)/60=15\) orbit sums.
-For evaluation, use the elliptic product cover of polarization degrees
-\((4,4,4,8,8)\). Descend its product sections via the dyadic kernel
-with normalized Miller multipliers, then average their ratios to
-the principal theta cubed over \(A_5\). The exact computation finds
-14 independent rows on genuine skew line sums over \(\mathbf F_{31}\),
-and adjoining an ambient row gives rank 15 in the chosen columns.
-The minor uses the first 14 accepted sum rows and the zero-based product
-columns \((0,1,3,4,5,6,8,10,11,16,18,20,36,38,40)\).
-On the other marked sheet the sum rows already have rank 15. A nonzero
-kernel there would specialize to a nonzero residue vector after scaling
-its coordinates to be primitive. The cubic tangent jets of the two principal thetas separately
-distinguish these two candidates.
+Use the cover \(\pi:R^4\times E'\to J\) in the theta gluing
+described in the verification supplement, with \(R\) the root
+elliptic curve and \(E'\) its degree-three quotient. Its pullback
+polarization has degrees \(d_i=(4,4,4,8,8)\) on the five factors.
+The directions in the six-label quotient are
+\[
+ e_0-e_1,\quad e_2-e_3,\quad e_4-e_5,\quad
+ (1,1,-1,-1,0,0),\quad (1,1,1,1,0,0).
+\]
+In the gluing order \((\infty,0,1,2,3,4)\) the last coordinate is
+the omitted one. To convert a based star, append zero, reorder
+the six entries by \((0,1,2,4,5,3)\) in zero-based positions,
+and subtract the new last entry from all others. Let \(W_{\mathrm{col}}\)
+be the matrix of the five directions in these quotient coordinates.
+For the star \(q:J\to R^5\) in gluing order and the degree-three
+isogeny \(\phi:R\to E'\), the composite is
+\[
+ q\pi=2W_{\mathrm{col}}
+ \operatorname{diag}(\mathrm{id}_R,\mathrm{id}_R,\mathrm{id}_R,
+                     \mathrm{id}_R,\phi^\vee).
+\]
+This identifies the residue product point of a centered sum.
 
-Lift each line by fixing the two free Grassmann coordinates at
-their least residues and using the first invertible four-variable
-Jacobian minor to lift the remaining coordinates. Lift the
-product-cover points on the prescribed branches of the prime-to-31
-cover and the torsion basis and normalized splitting over the
-unramified local extension of degree 12. These choices specify
-algebraic rows, and the nonzero residue minors give nonzero
-characteristic-zero minors. The ambient test certifies a basis
-and \(D\) supplies a nonzero kernel vector for the lifted sum rows.
-Thus the kernel is exactly the line of signed maximal minors.
-The finite theta coordinate change supplies the 243 coordinates
-in the adapted frame. The rank computation and the lifted matrix
-specify projective coefficients. The base-line embedding uses
-the corresponding translate, by \(2\operatorname{AJ}(\ell_0-\eta)\)
-from the base-line sum to the centered sum.
+The dyadic graph has two candidates in the marked torsion basis.
+The first uses the matrix \(B\) below and the second (sheet~2)
+uses \(B^2\), both over \(\mathbf F_2\). For either matrix
+\(B'\), the dyadic graph generators in the two marked period
+directions are the columns of \(\binom{H/2}{HB'/2}\), where the
+\(5\)-by-\(4\) matrix \(H\) has all entries one with one added
+to each diagonal entry.
+\[
+ B=\begin{pmatrix}1&1&1&0\\0&0&1&1\\1&0&1&1\\1&1&0&0\end{pmatrix}.
+\]
+Use the residue field \(\mathbf F_{31^{12}}\) defined by
+\(X^{12}+4X^7+14X^6+28X^5+2X^4+9X^3+25X^2+12X+3\) and the
+ordered torsion basis selected by the theta replay. Normalize
+the Miller lift of a kernel translation \(k\), initially given
+by multipliers with divisors \(d_i[-k_i]-d_i[0]\), to obtain the
+Frobenius-invariant splitting over the dyadic kernel. The splitting
+is unique since the dual isogeny kernel has no rational point of
+even order over \(\mathbf F_{31}\). The kernel sum with these
+multipliers descends the principal sections. Cubing the multipliers
+gives descent at level three. For the principal frame
+\(\vartheta\), use the first nonzero descent in the monomial list
+\(1,(x_i)_i,(y_i)_i\), as tested at the recorded reference point
+or its double.
+
+Write \(m_j\) for the product monomials in the block order
+\[
+ 1,\quad x_i,\quad y_i,\quad x_i^2,\quad x_iy_i,\quad
+ x_ax_b,\quad x_i^3,\quad x_i^2y_i,\quad y_ay_b,\quad x_ay_b .
+\]
+Use increasing factor indices, with \(a>b\) in the equal-type pairs
+and \(a\ne b\) in the last block, with pairs ordered lexicographically.
+Let \(D_3(m_j)\) denote the level-three descent and set
+\begin{equation}
+\label{eq:theta-evaluation}
+ S_j=\sum_{\gamma\in A_5}\gamma^*D_3(m_j),\qquad
+ \mathcal M_{ij}=(S_j/\vartheta^3)(P_i).
+\end{equation}
+Here \(P_i\) is the centered Abel sum of the recorded skew pair after
+the recorded label action. The residue row order is that of the first
+twenty generic split-chart candidates, dropping an orbit if a
+denominator in \eqref{eq:theta-evaluation} vanishes. The matrix uses
+the first fourteen retained rows and the zero-based columns
+\((0,1,3,4,5,6,8,10,11,16,18,20,36,38,40)\).
+The theta instructions in \texttt{verification/README.md} locate the
+pair records, acceptance trace and rank witnesses. The first
+fourteen columns give a nonzero minor on the chosen rows. The first
+ambient row with all fifteen columns gives rank fifteen. On the
+other marked sheet the line-sum rows already have rank fifteen,
+which rules out a section there: a nonzero kernel vector over the
+local field can be scaled to an integral vector with nonzero
+reduction. The cubic tangent jets distinguish the two principal
+thetas independently.
+
+For the characteristic-zero matrix, complete \(K(c)\) at the chosen
+place over 31 and use its unramified degree-twelve extension with
+the specified residue field. For each recorded line, use its first
+Grassmann chart with a nonzero pivot minor and choose the first
+invertible Jacobian minor of the four cubic restriction equations.
+Fix the two remaining coordinates at their least-residue integers
+and take the unique lift in the chosen residue class. Form the
+centered sums on these lifted lines and take the lifts under the
+prime-to-31 product cover with the prescribed reductions. Lift the
+torsion basis and dyadic splitting with their recorded reductions.
+The Hensel choices solve algebraic equations with isolated roots,
+so the entries in \eqref{eq:theta-evaluation} are algebraic numbers
+in the specified local field. The ambient minor certifies a
+characteristic-zero basis and the fourteen-row minor gives rank
+fourteen. The section of \(D\) supplies a nonzero kernel vector.
+Its coefficient in column position \(j\), numbered from one, is
+proportional to \((-1)^{j-1}\det\mathcal M_{\widehat j}\), where
+the subscript deletes that column. The sum centered at \(\eta\)
+is the translate of the base-line sum by
+\(2\operatorname{AJ}(\ell_0-\eta)\).
 \end{proof}
 
 \begin{proposition}[Source diagonal formula]
@@ -106,11 +179,11 @@ definition \(k\). With the absolute Beilinson--Bloch pairing,
 \label{eq:source-diagonal-height}
  h(C_i,C_i)=4\deg(u)\left(-\frac M4+
  \frac{\widehat h_L(T)}{12}+
- \sum_{a,b}G_{ab}\langle P_a,P_b\rangle_E\right),
+ \sum_{a,b}\mathcal G_{ab}\langle P_a,P_b\rangle_E\right),
  \qquad T=\operatorname{alb}(L^2W),
 \end{equation}
 where \(C_z=A, C_w=B\). Here \(P_a\) are the elliptic projections
-of the primitive part of \(x\), with adjoint matrix \(G\), and
+of the primitive part of \(x\), with adjoint matrix \(\mathcal G\), and
 \(\langle P,Q\rangle_E=\widehat h_E(P+Q)-\widehat h_E(P)-\widehat h_E(Q)\).
 For the equivariant reference of Proposition~\ref{prop:sum-section},
 \(T=0\) in \(J\otimes\Q\), and the elliptic form uses at most two point
@@ -149,30 +222,66 @@ Lefschetz decomposition, Gu's formula gives
 The Poincar\'e height of the degree-zero zero-cycle gives
 \(-24b_2=2\widehat h_L(T)\).
 
-For the other terms, if a cycle is a sum of images of degree-zero
-divisors on curves and its partner has zero Abel--Jacobi image
-rationally, the transposes on those curves give zero in their rational
-Picard groups. Height adjunction then gives zero pairing.
-The incidence-curve calculation makes \(L^2x_1\) algebraically
-trivial and kills the primitive Abel--Jacobi image of \(x_1\)
-\cite[Proposition~5.4 and its proof]{CollinoNaranjoPirola}.
-Adjunction gives \(b_1=h(x_1,L^2x_1)=0\).
+An algebraically trivial cycle \(\alpha\) is a sum of
+\(\Gamma_*d\) with \(d\) a degree-zero divisor on a smooth projective
+curve and \(\Gamma\) a correspondence. If a partner \(\beta\) has
+zero rational Abel--Jacobi image, functoriality gives zero
+Abel--Jacobi image for each divisor \(\Gamma^t_*\beta\). Abel's
+theorem gives \(\Gamma^t_*\beta=0\) in the rational Picard group of
+the curve, and height adjunction gives \(h(\alpha,\beta)=0\).
+
+Let \(I\subset F\) be the incidence curve of lines meeting a general
+line and write \(I^-= [-1]_*I\), \(F^-=[-1]_*F\).
+The decomposition used in \cite[Proposition~5.4]{CollinoNaranjoPirola}
+is
+\begin{equation}
+\label{eq:incidence-decomposition}
+ 2LW=(L\cdot F-2I)+2(I-I^-)+(2I^--L\cdot F^-).
+\end{equation}
+The first and last differences are homologically trivial as divisors
+on the respective surfaces, hence algebraically trivial. The middle
+difference is algebraically trivial because \(I^-\) is a translate
+of \(I\). Projecting \(LW\) to Beauville grade one and to
+\(L^2\) times the primitive degree-three motive gives \(L^2x_1\),
+which is therefore algebraically trivial.
+
+For the Abel--Jacobi calculation, the first and last differences in
+\eqref{eq:incidence-decomposition} come from \(\Pic^0(J)\), since
+restriction identifies \(\Pic^0(J)\) with the Picard variety of
+\(F\). By the projection formula their images have Lefschetz type
+\(L^3H^1(J)\), using \([F]=[L]^3/3!\).
+The translate difference in the middle has zero component in
+\(L^2H^3_{\mathrm{prim}}(J)\) by
+\cite[Proposition~5.2]{CollinoNaranjoPirola}, since
+\(2[I]=[L]\cdot[F]=[L]^4/3!\).
+The resulting primitive vanishing for \(L^2x_1\) gives
+\(\operatorname{AJ}(x_1)=0\) rationally by hard Lefschetz.
+Height adjunction now gives \(b_1=h(L^2x_1,x_1)=0\).
+
 Write \(x_0=px+e+r\) in the orthogonal symmetric-fifth,
 elliptic, and symmetric-cube isotypes. The multiplicity of the
-symmetric-cube type is \(\det(V)\otimes\mathfrak{sl}(V)\), where \(V\)
-is the irreducible five-dimensional \(A_5\)-representation.
-It has no invariant vectors. Linear group averaging kills that
-summand, and each group action takes the based surface to a translate.
-Thus \(r\) is algebraically trivial. Its primitive Abel--Jacobi image
-is translation invariant, and the same group average kills it.
-Curve adjunction gives \(h(r,r)=0\). These are height vanishings
-by adjunction; no Chow-group vanishing conjecture enters.
+symmetric-cube type is \(\det(V)\otimes\mathfrak{sl}(V)\), where
+\(V\) is the irreducible five-dimensional \(A_5\)-representation.
+Its determinant character is trivial, and irreducibility makes
+the commuting endomorphisms scalar, so the multiplicity has no
+invariants. The rational group average therefore acts as zero on
+the symmetric-cube motive. For a based surface, each group action
+takes \(F\) to a translate, so the difference between \(W\) and its
+group average is algebraically trivial. The grade, primitive and
+isotypic projectors commute with the average. The symmetric-cube
+projection of that difference is \(r\), which is thus algebraically
+trivial. The primitive degree-five Abel--Jacobi class is invariant
+under changing the base translation
+\cite[Propositions~5.2 and~5.4]{CollinoNaranjoPirola}, so its
+symmetric-cube component is fixed by the group. The average acts
+as zero on that component and gives \(\operatorname{AJ}(r)=0\)
+rationally. Hence \(h(r,r)=0\) by the same curve adjunction.
 
 Choose insertions \(\psi_a\) and splitting projections \(\phi_a\)
 for the elliptic summands, with \(\phi_a\psi_b=\delta_{ab}\).
-Then \(P_a=\phi_a(x_0)\) and \(G_{ab}=\psi_a^t\psi_b\) is rational
+Then \(P_a=\phi_a(x_0)\) and \(\mathcal G_{ab}=\psi_a^t\psi_b\) is rational
 because \(E\) has no complex multiplication. With the elliptic sign,
-\(h(e,e)=-\sum G_{ab}\langle P_a,P_b\rangle_E\).
+\(h(e,e)=-\sum \mathcal G_{ab}\langle P_a,P_b\rangle_E\).
 The marking collapse gives \(C_i=2u_*px\), so isogeny adjunction
 gives the factor \(4\deg(u)\).
 
@@ -189,16 +298,18 @@ multiplicity is
 \end{proof}
 
 The two elliptic point coordinates have yet to be evaluated on either
-source. Exact algebraic recovery of the projective section leaves a
-comparison of representatives for local integration. In the complex
-fit a generic Fano difference has a unique lift among the 192
-candidates in \(\Theta\), since \(\Theta\cap(\Theta+k)\) is proper for
+source. The algebraic kernel in \eqref{eq:theta-evaluation} specifies a
+projective section. The complex input used for the integration pilots
+is a separate fit in a complex theta basis, obtained from line sums
+after selecting lifts by the principal theta divisor. A generic Fano
+difference has a unique lift among the 192 candidates in \(\Theta\), since \(\Theta\cap(\Theta+k)\) is proper for
 each nonzero kernel point \(k\). Held-out line sums gave normalized
 residuals below \(7\cdot10^{-12}\) for both fits. The complex reference
 shift is numerically identified as nonzero three-torsion at \(z\)
-and zero at \(w\) at the chosen embeddings. These checks give neither
-a complex coefficient enclosure nor a compatible adelic normalization.
-The finite means on \(E^5\) belong to the rational-trace functions there.
+and zero at \(w\) at the chosen embeddings. A certified comparison of the fitted coefficients with the
+algebraic kernel, and a common algebraic scale for use at all places,
+remain open. The finite means in Section~\ref{sec:finite} apply to
+the rational-trace functions in \eqref{eq:normalized-trace-function}.
 
 On an elliptic product cover of \(J\), probability Haar pushes forward
 to probability Haar. On a generic original elliptic axis the two
@@ -211,25 +322,3 @@ roots, multiplicities and scale are known. This leaves eight real
 dimensions. All five denominator roots were enclosed on one test
 slice. The full-ratio pilots used approximate roots and fitted
 coefficients. Section~\ref{sec:comparison} gives the measured precision and its cost under the tested sampling model.
-
-The label-corrected Fricke isogeny \(J_z\to J_w\) has degree 243 and
-polarization multiplier three. A kernel translation preserving the
-surface fixes its tangent planes, which distinguish its lines by the
-tangent bundle theorem. Thus the restriction to \(F_z\) is generically
-one-to-one. The polarization pullback then makes its image class nine
-times the minimal class. The odd label correction acts by \(s\mapsto-s\),
-so the two tangent cubics in the target remain distinct. Their dual
-discriminants differ, and the independent line monodromy gives
-\(27^2=729\) distinct mixed sums in a generic Gauss fibre. The mixed
-pair map is birational onto this divisor. Its class is
-\(9\cdot6[\Theta]=54[\Theta]\), giving a separate mixed divisor and
-leaving the mixed height to be evaluated. There is also a
-local obstruction to a particular diagonal identification. For the
-normalized rational-trace functions on \(E^5\), an identity
-\(f_{ww}=c\,\phi^*(f_{zz}^{,n})\) with integer \(n\) and Haar-preserving
-pushforward on the Tate skeleton at 11 would force
-\(v_{11}(c)=253952/3\), because their log-mean coefficients there
-are \(0\) and \(-253952/3\). This value belongs neither to \(\Z\) nor
-to \(\tfrac12\Z\), the valuation groups for scalars in \(\Q_{11}\)
-and in the coefficient field at 11, respectively. The obstruction
-concerns these local representatives under the stated pullback.

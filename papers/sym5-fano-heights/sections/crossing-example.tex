@@ -1,0 +1,32 @@
+% Worked example for the transverse-crossing calculation in finite.tex.
+The marked plane with offset \(42000\) supplies a concrete crossing.
+Take the reciprocal--reciprocal pair and square 31 of the witnessed
+incidence list: its first corner is that plane, component \([2,0]\).
+Take square 26 for the second source and let \(g\) have permutation
+\((4,2,0,1,3)\) in zero-based coordinates and sign mask 28, so
+\(\chi(g)=-1\).  With \(S=\{1,2,3\}\), \(v=(1,1,1,0,0)\), and
+with the sum of the origins reduced modulo six, the box has
+\[
+ b=(0,0,2,2,2),\qquad
+ A=\begin{pmatrix}
+ 0&-2&2&-2\\ -2&0&0&0\\ 0&-2&-2&2\\
+ -2&-2&0&2\\ -2&0&-2&0
+ \end{pmatrix}.
+\]
+On the identity inversion sheet and lattice translate \(k=0\),
+\(b+Ay=6k+tv\) has the interior solution
+\[
+ y=(1/3,5/6,2/3,1/6),\qquad t=-2/3.
+\]
+The signed maximal minors of \(A\) give lattice index \(I_A=32\)
+and primitive normal \(n=(0,-2,-1,1,1)\); also
+\(\det[A,-v]=96\).  The zero wall has signed multiplicity \(-32\),
+so its contribution to the doubled anchor is
+\[
+ -I_A|n\cdot v|(2-|t|)=-32\cdot3\cdot\tfrac43=-128.
+\]
+Multiplication by \(\chi(g)=-1\) makes this single crossing contribute
+\(+128\) to \(U_3\), and \(+1024\) to \(\sum_k2^kU_k\).  It is one
+term of the zero-wall subtraction. The corresponding full table entry
+is \(2F_g(2v)=116736\), after all sheets, boxes, translates, and pole
+walls are included.

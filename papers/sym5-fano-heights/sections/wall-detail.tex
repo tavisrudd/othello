@@ -1,0 +1,175 @@
+\subsection{Local equations and marked wall examples}\label{sec:wall-detail}
+
+\paragraph{Simultaneous smoothing at a secant.}
+Let \(R\) be the completed strict unramified valuation ring, with
+uniformizer \(s\) and residue field \(k\). Choose lifts of the two
+nodes \(P,Q\) and a common three-dimensional complement to their
+span. In the Grassmann chart write the spanning vectors as
+\(P+X,Q+Y\). The coefficients of the two mixed monomials in the
+restricted cubic have linear parts proportional to
+\(H_P(Q,X)\) and \(H_Q(P,Y)\) over \(k\). Each linear form is
+nonzero because the Hessian on the corresponding projective tangent
+space is nondegenerate and the secant direction is nonzero and
+isotropic. The implicit function theorem eliminates one coordinate
+from each of \(X,Y\).
+
+Use \(x,y\) for the two free coordinates at the respective endpoints
+and \(F_P,F_Q\) for the endpoint equations after elimination. Over
+\(k\), setting \(x=0\) allows the first endpoint to stay exactly
+at \(P\). The mixed equation with two occurrences of \(P\)
+vanishes identically, and the other mixed equation has a unique
+solution for the eliminated coordinate at \(Q\). By uniqueness
+this is the simultaneous solution at \(x=0\). The endpoint cubic
+at \(P\) has zero linear part, so \(\bar F_P\in(x)^2\) over
+\(k[[y]]\). The other endpoint gives \(\bar F_Q\in(y)^2\) over
+\(k[[x]]\). At the closed point the two binary Hessians are
+nondegenerate, since each is the form on the orthogonal complement
+of the secant direction modulo that direction.
+
+Perform both changes of variables in the special fibre first.
+The formal Morse lemma over \(k[[y]]\) changes only \(x\) and
+gives \(\bar F_P=uv\). The two new \(x\)-coordinates vanish
+along \(x=0\). Since the first change fixes \(y\), the second
+equation is still in \((y)^2\). Apply the lemma over \(k[[u,v]]\)
+to change only \(y\) and get \(\bar F_Q=hk\). Each application
+can be obtained by writing the equation as its variables times a
+symmetric matrix of power series times their transpose, then
+diagonalizing that matrix by unit pivots and taking square roots of
+units. The residue field splits the resulting binary forms, and
+two is a unit.
+
+Lift the resulting coordinate automorphism to \(R\) with zero
+constant terms. The two equations then have the form
+\[
+ F_P=uv+sA(u,v,h,k),\qquad F_Q=hk+sB(u,v,h,k).
+\]
+Both \(A\) and \(B\) are units. At the origin of the free coordinates
+the eliminated coordinates are in \((s)\), so moving the lifted
+endpoints by them changes the original endpoint values by elements
+of \((s^2)\). Thus the residues of \(A(0),B(0)\) are the respective
+transverse smoothing coefficients. The simultaneous substitution
+\[
+ u'=-u/A,\quad v'=v,\qquad h'=-h/B,\quad k'=k
+\]
+has invertible linear part and rewrites the two equations, up to
+units, as \(u'v'-s\) and \(h'k'-s\). This final substitution allows
+both units to depend on all four variables.
+
+\paragraph{Lines with zero or one node.}
+The three normal partial derivatives along any special line are
+binary quadratics. Their common zeros are precisely the cubic
+nodes on the line, since the two tangential partials vanish
+identically. If the line avoids the nodes, choose one nonzero
+quadratic from the span and then another avoiding its finite set
+of roots. This is possible over the infinite residue field by
+base point freeness. The two coprime quadratics times the two
+linear monomials give four independent cubics, so the restriction
+Jacobian has rank four. This includes lines for which the normal
+partials span only a two-dimensional space.
+
+If \(P\) is the only node, at \(\mu=0\) on the line, divide the
+normal partials by \(\mu\). They span the binary linear forms.
+A common zero away from \(P\) would give a second node. A common
+zero at \(P\) would make the Hessian pairing with the secant
+direction zero on the whole projective tangent space. The two
+linear coefficients in the normal partials thus give independent
+linear forms on the normal complement. The mixed coefficient
+at \(P\) eliminates one coordinate of \(X\), and the other two
+equations eliminate two coordinates of \(Y\). To see the latter,
+once \(X\) is fixed the variations in \(Y\) enter as \(\mu\)
+times the normal partials, spanning the two remaining cubic
+coefficients. At \(s=0\) the first endpoint stays at \(P\) when
+the free \(X\)-coordinates vanish. As at a secant, the remaining
+equation is in \((x)^2\) in the special fibre, has nondegenerate
+binary Hessian there, and its smoothing coefficient is a unit.
+The one-equation version of the same substitutions gives
+\(R[[u,v,r]]/(uv-s)\).
+
+These three cases exhaust closed points of the special Fano scheme
+because no line contains three nodes. The two-node loci are finite.
+The one-node loci lie on the finite collection of projective
+curves of lines through the nodes, and the smooth locus has
+finitely many connected components. The specialization tubes
+cover the generic fibre by properness. A chart with zero or one
+annulus has tropical image of dimension at most zero or one,
+respectively, since the fixed-radius unit reductions have no
+nonconstant monomials in the disc variables. Consequently a
+product in which at least one factor comes from such a stratum
+has image of dimension at most three.
+
+\paragraph{A marked plane.}
+In the reciprocal cubic take the matching
+\((0,1),(2,4),(3,5)\), the matching with index one
+in Lemma~\ref{lem:marked-squares}. In the five pencil coordinates
+used there, the residue line has rows
+\((0,1,0,10,1)\) and \((0,0,1,7,4)\), with pivot columns
+\(1,2\) counted from zero. In six coordinates the rows become
+\((0,0,0,2,0,9)\) and \((1,10,7,4,4,7)\) modulo 11,
+so both rows satisfy the plane equations. Order the six Grassmann
+parameters by the two entries in each nonpivot column. In the
+half-cubic equations ordered by the four successive powers of the
+second line variable, the residue Jacobian is
+\[
+ \begin{pmatrix}
+ 5&0&5&0&5&0\\
+ 9&5&9&5&9&5\\
+ 10&9&0&9&0&9\\
+ 0&10&0&0&0&0
+ \end{pmatrix}.
+\]
+The determinant of the first four columns is \(3\) modulo 11.
+Fix the last two parameters at \(1,4\). With
+\(t=6s/(27-s)\), the residue of the four equations divided by
+\(s\) at the initial line is \( (0,5,1,10)\). The first Hensel
+step gives
+\[
+ (3s,10s,10+8s,7,1,4)\pmod{s^2}.
+\]
+Continuing the lift and evaluating the five transported points
+after subtracting their raw base values gives the following
+leading data. The bar in each residue row is taken after dividing
+by the indicated power of \(s\).
+\[
+\begin{array}{c|rrrrr}
+j&0&1&2&3&4\\
+v_s(W_j)&2&2&0&0&0\\
+\overline{W_j/s^{v_s(W_j)}}&10&2&7&2&7\\
+v_s(116y_j)&2&2&0&0&0\\
+\overline{116y_j/s^{v_s(116y_j)}}&1&2&8&3&8
+\end{array}
+\]
+The first two tangent ratios are \(-1,+1\) in \(\mathbf F_{11}\).
+The other three points reduce off the node, giving the marked
+offset \((4,2,0,0,0)\). These residues are finite arithmetic
+inputs from the lifted line evaluated by the based edge maps.
+The smooth locus of the plane component is irreducible, so its
+component value is constant by the N\'eron mapping property.
+
+At a secant contained in two matching planes, each plane gives
+one smooth branch of the reduced Fano scheme. In the Grassmann
+tangent space its tangent plane consists of endpoint variations
+in the one-dimensional quotient of the plane by the secant.
+The two matching planes give distinct quotient lines. Their
+tangent planes consequently meet in zero, which in the chart
+\(uv=hk=0\) places them at opposite corners. This establishes
+the corner incidence used to solve for the two signs from the
+measured plane offsets.
+
+\paragraph{A contribution after three-division.}
+Take the identity mixed term with the first-cubic directions
+\(6e_0,6e_1\). On the reciprocal side take the triples
+\(U=\{0,1,2\}\) and \(V=\{0,1,3\}\). The opposite planes
+have indices \(11\) and \(14\), with offsets
+\((0,0,4,2,0)\) and \((0,0,2,4,0)\), so the columns
+starting at plane \(11\) are \(-2\mathbf 1_U,2\mathbf 1_V\).
+The four-column matrix \(A\) obtained by adding the two squares
+has zero row \(4\) and its minor in rows \(0,1,2,3\) has
+absolute determinant \(6^2\cdot2^2=144\). The primitive
+normal is \(e_4\). The original sheet carries weight \(144\).
+After three-division its offset vanishes modulo six, and its
+integer wrapping matrix is \(A/2\), of index \(9\). Each
+inverse branch divides the jump by three. Thus the transferred
+zero weight is \(9\cdot144/3=432\) and this sheet contributes
+\(-216\) to the correction in
+\eqref{eq:three-division-mean}, before summing the other boxes,
+the other coordinate-inversion translates, and the pole terms.

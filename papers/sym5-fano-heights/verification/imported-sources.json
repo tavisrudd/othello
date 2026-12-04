@@ -1,7 +1,7 @@
 {
   "Rudd": {
     "citation": "Rudd",
-    "pinpoint": "Sections 2 and 3 and the seven-primary leading-term section",
+    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section",
     "used": "Marked edge maps, specialization and basis of the integral seven-adic lattice",
     "conventions": [
       {
@@ -13,13 +13,23 @@
   },
   "Gu": {
     "citation": "Gu",
-    "pinpoint": "Theorem 1.3 and Proposition 5.3",
+    "pinpoint": "Theorem 1.3, Remark 1.5 and Proposition 5.3 of arXiv:2609.33223v2",
     "used": "Fourier height as a fifth biextension intersection, and primitive comparison",
     "conventions": [
       {
         "aspect": "pairing",
         "requirement": "absolute Fourier height of the half-difference",
         "matched": "Apply to two-dimensional cycles by polarization and retain the codimension-three sign."
+      },
+      {
+        "aspect": "primitive multiplier",
+        "requirement": "g+2−2q=1 and L annihilates the projected cycles",
+        "matched": "Each origin restriction kills the corresponding odd projector; h⁰(L)/(g+1−2q)! = 1."
+      },
+      {
+        "aspect": "absolute sign and trace scale",
+        "requirement": "surface sign +1 in Theorem 1.3 and codimension sign −1 in the Lefschetz comparison",
+        "matched": "Adjunction leaves one projector denominator; symmetrizing the principal divisor divides by two. Comparing both globally doubled inputs multiplies their height by four."
       }
     ]
   },

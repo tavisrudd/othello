@@ -1,19 +1,50 @@
 \section{The rational trace and the finite places}\label{sec:finite}
 
-Let \(K=\Q(s)\) with \(s^2=-11\), and \(z=-11\),
-\(w=729/z\). We use Rudd's pencil, label order
-\((\infty,0,1,4,2,3)\), and base line \(\ell_0\) \cite[\S 2]{Rudd}.
-For a marking \(a\in\{s,-s,27/s,-27/s\}\), let \(S_a\) be
-the Fano surface of lines on the marked cubic. Its star is the five
-edge maps \((f_{05},f_{15},f_{25},f_{35},f_{45})\) of
-\cite[\S 2]{Rudd}, based by subtracting their value at \(\ell_0\).
-Transport each factor by Rudd's \(\kappa_0\phi_z\) on the first model
-and \(\kappa_0\kappa_w\) on the second. The first transport has degree
-three and the second is an isomorphism. Write \(Y_z,Y_w\) for the proper
-pushforwards of the fundamental cycles for \(s,27/s\) and put
-\(V_i=Y_i+\sigma_*Y_i\), where \(\sigma\) denotes conjugation of the
-coefficients over \(\Q\). Every pushforward below retains its cycle
-multiplicities.
+Let \(K=\Q(s)\), \(s^2=z=-11\), and \(w=729/z\). Number
+\(\PP^1(\F_5)\) from zero in the order \((\infty,0,1,4,2,3)\).
+In the hyperplane \(\sum x_i=0\) set
+\[
+ p_3=\sum_i x_i^3,\qquad g_3=\sum_{\tau\in\mathcal O}\prod_{i\in\tau}x_i ,
+\]
+where \(\mathcal O\) is the orbit of the triple
+\(\{\infty,0,1\}\) under \(\operatorname{PSL}_2(\F_5)\) on the six labels.
+The cubic at marking \(a\) has equation \(p_3+t g_3=0\), \(t=6/(a-1)\);
+write \(S_a\) for its surface of lines. The projectivized minus
+eigenspace of the label involution \(q\mapsto-q\) is the line \(\ell_0\)
+on every cubic. The following are the geometric inputs from~\cite{Rudd}.
+
+\begin{itemize}
+\item \emph{The marked map} (Definition 2.3 and Proposition 2.4).
+Project a general line from \(\ell_0\). Its image meets the conic
+component of the discriminant in two points. At each, choose the residual
+line through the intersection with the original line. Map both residual
+lines via the elliptic quotient of the genus-two double cover of the
+conic, and add the images on the root curve \(R_{a^2}\). This is
+\(f_{45}\); precomposition with \(g^{-1}\) gives \(f_{i5}\) when
+\(g(4)=i,\ g(5)=5\) in \(A_5\). In coordinates for this projection the
+elliptic quotient and its ordinate sign are fixed by the display for
+\(\rho\) immediately before that definition.
+Use \(F_a=(f_{i5}-f_{i5}(\ell_0))_{0\le i<5}\).
+\item \emph{Transport} (Lemma 2.2 and Definition 2.10).
+For \(a=\pm s\) apply the normalized V\'elu isogeny \(\phi_z\) of
+degree three, whose two nonzero kernel points have
+\(x=3(z-5)(z+27)\). For \(a=\pm27/s\) use instead
+\(\kappa_w(x,y)=(x/c^2,y/c^3)\), \(c=-21/11\).
+Both paths end on \(E_z\); apply
+\(\kappa_0(x,y)=((x+192)/24^2,y/24^3)\) to reach \(E\).
+Write \(Y_z,Y_w\) for the pushforwards of the fundamental cycles at
+\(s,27/s\) in these coordinates, and \(V_i=Y_i+\sigma_*Y_i\) for
+their full traces, where \(\sigma\) is conjugation on \(K\).
+All cycle pushforwards retain their multiplicities.
+\item \emph{Scale and projector} (Lemma 3.3, the proof of Theorem 3.2,
+and Proposition 2.6). The disjoint-edge intersection
+\(\deg(f_{45}^*[0]\,f_{23}^*[0])=16\) fixes the positive Rosati
+form on the root star to \(2(I+\mathbf1\mathbf1^{\mathsf T})\).
+Transport multiplies this form by three in the first case and by one
+in the second. These are the two area calibrations used below.
+The integral elliptic odd correspondence agrees rationally with
+\((1-[-1]_*)/2\), giving the signed averaging convention below.
+\end{itemize}
 
 Let \(G=\{\pm1\}^5\rtimes S_5\) act by coordinate inversions and
 permutations. Put \(N=3840\), \(\chi(g)=\operatorname{sgn}(p)\prod_a\epsilon_a\)
@@ -53,30 +84,50 @@ The product odd projector makes \([n]^*\) act by \(n^5\) on
 \(C_i\), so it has Beauville grade one. Intersecting with \(L\)
 is the sum of restriction to the coordinate origins followed by
 pushforward. Each restriction kills its odd projector in rational
-Chow, proving primitivity. Gu's Theorem 1.3 and Proposition 5.3
-identify the Fourier self-height for a surface with the absolute
-intersection of
-\[
- \overline Q=m^*\overline L-\operatorname{pr}_1^*\overline L
-                    -\operatorname{pr}_2^*\overline L
-\]
-to the fifth power on its self-product, divided by \(5!\)
-\cite{Gu}. The primitive Fourier-to-Lefschetz multiplier is one
-in dimension five and codimension three for this principal
-polarization. The Lefschetz height in Gu's convention includes
-\((-1)^3\); passing to the pairing in \eqref{eq:absolute-height-sum}
-therefore gives a minus sign. Polarization of the self-height uses
-the half difference of the self-heights of \(V+V',V,V'\).
+Chow. Thus the cycles are primitive: in Gu's notation
+\(g=5,\ q=3,\ g+2-2q=1\) and \(L C_i=0\).
 
-Move the self-transpose projector to the second argument. In the
-signed summation of \((m^*\overline L)^5\), the five coordinate
-inversions force one copy of each elliptic addition biextension.
-The permutation sum alternates these five distinct terms. Thus the
-intersection on the projected input is the absolute intersection
-of \(\overline L^5\) with \(T_{ij}\), divided by \(5!N\), with the
-minus sign above. Inversion preserves \(\overline L\), so replacing
-\(T_{ij}\) by \(D_{ij}\) doubles the intersection. Principal-divisor
-height induction with the canonical metric gives
+For the sign and degree factors, let \(h_{\mathcal F}(U,V)\)
+denote the bilinear polarization of Gu's Fourier self-height.
+For two surface cycles \(S,S'\), Theorem 1.3 of~\cite{Gu} at \(d=2\) gives
+\[
+ h_{\mathcal F}(\mathrm{Ce}(S),\mathrm{Ce}(S'))
+ =\frac{1}{5![k:\Q]}\,
+ \widehat{\deg}\bigl(\overline Q^{\,5}\mid S\times S'\bigr),
+ \qquad
+ \overline Q=m^*\overline L-p_1^*\overline L-p_2^*\overline L .
+\]
+The surface sign is \((-1)^2=1\). Polarizing at \(S+S'\) gives two
+equal cross terms because the biextension is symmetric, cancelling
+the factor \(1/2\) in polarization. On the primitive summand,
+Gu's Proposition 5.3 and Remark 1.5 give
+\[
+ h_{\mathcal F}= \frac{h^0(L)}{(g+1-2q)!}\,h_{\rm Lef}=h_{\rm Lef},
+ \qquad h_{\rm Lef}(U,V)=(-1)^3 h(U,V).
+\]
+Here \(h^0(L)=1\), the Lefschetz power is zero, and \(h\) is the
+ordinary pairing divided by \([k:\Q]\).
+
+Every signed permutation preserves \(\overline L\), hence the pairing.
+Taking the adjoint of its action inverts the permutation and signs.
+Since \(\chi(g^{-1})=\chi(g)\) and \(\Pi^2=\Pi\), the two projectors
+in the bilinear Fourier height reduce to one, acting on the second
+surface, with denominator \(N\). In the expansion of
+\((m^*\overline L)^5\) for the signed sum, each inversion in the
+second argument selects the terms odd in its own elliptic
+biextension. The total degree is five, so all five occur once and no
+pullback from an individual argument survives. The same product
+survives in \(\overline Q^5\), with the same multinomial coefficient.
+The remaining permutation sum has character \(\operatorname{sgn}\).
+The projection formula for addition now gives the chain
+\[
+ h(C_i,C_j)=
+ -\frac{\widehat{\deg}(\overline L^{\,5}\mid T_{ij})}{N\,5![k:\Q]}
+ =-\frac{\widehat{\deg}(\overline L^{\,5}\mid D_{ij})}{2N\,5![k:\Q]} .
+\]
+The last equality uses invariance of the metric under inversion.
+Principal-divisor height induction for \(D_{ij}=\operatorname{div} f_{ij}\)
+expresses its arithmetic degree in terms of the integrals in
 \eqref{eq:absolute-height-sum}. The measures have mass one since
 \(L\) is principal. They are probability Haar at the complex
 place, the point mass at the good Gauss point in potential good
@@ -152,9 +203,17 @@ projector restricts on that weight to the signed permutation
 average after the five elliptic odd projectors. Thus
 \(-M_\gamma\) acts on the selected Chow summand by its determinant
 \(+1\), since \(\gamma\) is a four-cycle. This proves the equality.
-With one marking in each input the analogue of
-\eqref{eq:absolute-height-sum} for its own principal function
-has coefficient \(-1/1920\). This compares the global pairings.
+For clarity, let \(f^{(1)}_{ij}\) be a principal function obtained
+by using \(Y_i,Y_j\) instead of \(V_i,V_j\) over \(K\), and let
+\(M(f)\) denote the weighted sum of all its local means.
+Bilinearity and the preceding equality of projected cycles give
+\[
+ h(C_i,C_j)=-M(f_{ij})/7680
+ =4h(\Pi Y_i,\Pi Y_j)=-M(f^{(1)}_{ij})/1920 .
+\]
+Each frame allows its own scalar, whose global contribution is zero
+by the product formula. Comparing a single place also requires
+comparing the frames there.
 \end{proof}
 
 \subsection{The scalar and the dyadic place}
@@ -185,7 +244,13 @@ valuation at the dyadic good Gauss point, with \(v_2(2)=1\).
 \begin{proof}
 Over the unramified quadratic extension of \(\Q_2\) adjoin
 \(u^3=4\), \(h^2=19\). The substitution \(x=3+u^2X'\),
-\(y=2h+4Y'\) gives good reduction \(Y'^2+Y'=X'^3\).
+\(y=2h+4Y'\) gives the integral equation
+\[
+ Y'^2+hY'=X'^3+(8/u^2)X'^2-(56/u^4)X'.
+\]
+Here \(u^6=16\), \(h\) reduces to one, and the last two coefficients
+have positive valuation. Its special fibre is the smooth curve
+\(Y'^2+Y'=X'^3\).
 The residue-trivial involution \(h\mapsto-h\) reduces to
 inversion \((X',Y')\mapsto(X',Y'+1)\). The rational cycles
 \(V_j\) therefore specialize invariantly under inversion.
@@ -234,7 +299,7 @@ The abscissa valuation is \(L_2/3\) since \(Z_j=u^2X'_j\) and
 the reduced \(X'_j\) are algebraically independent. All 32
 inversions fix the Gauss point. The required function is
 \begin{equation}\label{eq:normalized-trace-function}
- f_{ij}=2^{-e_2}n/q,qquad
+ f_{ij}=2^{-e_2}n/q,\qquad
  e_2=\frac{L_2(B_2)-32L_2(q)}{96}\in\Z .
 \end{equation}
 It has valuation in \([0,1)\) at the dyadic Gauss point,
@@ -301,38 +366,15 @@ one coefficient vanishes. Thus neither cubic has three collinear
 nodes. Each secant is a line on the cubic since restriction of the
 cubic to it has two double roots.
 
-Let \(R\) be the completed strictly unramified valuation ring and
-\(\varpi=s\). The four equations in a Grassmann chart are the
-coefficients of the cubic restricted to the line. At a two-node
-secant use endpoints \(P+X,Q+Y\), with three coordinates for each
-variation. The mixed coefficients eliminate one coordinate at
-each end. The nonzero linear form at \(P\) is the Hessian pairing
-with the secant direction. That direction is isotropic, so the
-Hessian on its orthogonal quotient is binary and nondegenerate.
-Modulo \(\varpi\), setting the two free \(X\)-coordinates to
-zero preserves the endpoint \(P\): with that endpoint fixed,
-its mixed coefficient vanishes and the other mixed coefficient
-solves for the eliminated \(Y\)-coordinate. The remaining endpoint
-equations therefore belong to \((\varpi)+(X)^2\) and
-\((\varpi)+(Y)^2\), respectively. The parametric Morse lemma first
-in \(X\) and then in \(Y\) splits their binary quadratics. The
-critical shifts are divisible by \(\varpi\), so their critical
-values remain \(\varpi\) times units by transverse smoothing.
-Absorbing the units gives
+For the completed unramified base \(R\) with uniformizer \(s\), the local
+models at a line through two, one or zero nodes, respectively, are
 \[
- R[[u,v,h,k]]/(uv-\varpi,hk-\varpi).
+ R[[u,v,h,k]]/(uv-s,hk-s),\qquad
+ R[[u,v,r]]/(uv-s),\qquad R[[r_1,r_2]] .
 \]
-For a one-node line the normal gradient quadratics are the
-endpoint factor times linear forms spanning the binary linear
-forms. Otherwise a common zero gives either a second node or a
-zero Hessian pairing along the secant at the first node.
-Three coefficient equations eliminate three coordinates and
-leave the binary Hessian above, giving
-\(R[[u,v,r]]/(uv-\varpi)\).
-For a line through no nodes, the quadratics have no common
-zero and their span contains two coprime quadratics. Multiplying
-these by the two linear monomials spans the coefficient space,
-and the chart is \(R[[r_1,r_2]]\).
+Section~\ref{sec:wall-detail} derives these models from the four
+coefficients of the cubic on the universal line, keeping the two
+endpoint equations coupled during the lift to \(R\).
 
 The tubes of these charts retract to a unit square, a unit
 interval and a point, respectively. Each target Tate coordinate
@@ -369,11 +411,11 @@ Its only stable line is generated by the triple indicator
 modulo the diagonal. This gives the stated physical
 directions up to a common length on each source. To
 calibrate the length, project to two target factors.
-Put \(G=I+\mathbf1\mathbf1^{\mathsf T}\) and let \(G_2\) be
+Put \(G_0=I+\mathbf1\mathbf1^{\mathsf T}\) and let \(G_2\) be
 a two-coordinate principal submatrix. Rudd calibrates the
-star polarization form as \(2G\) on the elliptic edge model
+star polarization form as \(2G_0\) on the elliptic edge model
 by the degree-sixteen intersection for disjoint edges
-\cite[\S 3]{Rudd}. The degree-three isogeny on the first
+\cite[Lemma 3.3 and proof of Theorem 3.2]{Rudd}. The degree-three isogeny on the first
 source multiplies this by three and the reciprocal transport
 preserves it. Write \(c_z=6,c_w=2\) for the resulting scales.
 The minimal surface class \(\Theta^3/3!\) on the cubic
@@ -398,7 +440,7 @@ series gives the same free rank for the perturbed map.
 Integrating the degree over the two circles gives
 \(36\deg=\sum_{i<j}\det(d_i,d_j)^2\), also counting
 overlaps and wraps. The sums of outer products of the
-primitive vectors are \(G\) and \(3G\). By Cauchy--Binet
+primitive vectors are \(G_0\) and \(3G_0\). By Cauchy--Binet
 the corresponding two-coordinate sums of squared minors
 are \(3\) and \(27\). The fourth powers of the lengths
 are therefore \(36\cdot108/3=6^4\) and
@@ -419,8 +461,9 @@ different partitions exactly two matchings cross both:
 choose signs so the two triples differ by exchanging two
 labels, pair those labels, and match the two other pairs
 in either of two ways. The two planes intersect along the
-secant. Their Fano components meet only at that point,
-so they are opposite corners of its local square.
+secant. The tangent spaces to their Fano components have zero intersection
+there, making them opposite corners in the product chart, as shown
+in Section~\ref{sec:wall-detail}.
 The following are the marked plane offsets. Order the
 matchings recursively by pairing the least unused label
 with the other unused labels in increasing order:
@@ -432,7 +475,8 @@ with the other unused labels in increasing order:
 \text{offset}&42204&20424&40422&00420&24024&42402&00240&
 \end{array}
 \]
-Each entry lists five residues modulo six. These are
+Each entry lists five residues modulo six. The calculation for
+matching one is given in Section~\ref{sec:wall-detail}. These are
 finite arithmetic inputs checked by choosing a smooth
 line in each plane component, using an invertible
 four-equation Grassmann Jacobian minor to lift it, then
@@ -540,6 +584,8 @@ gives the accounting identity
 \]
 \end{proof}
 
+\input{sections/wall-detail}
+
 \begin{proposition}\label{prop:eleven-mean}
 \coverage{absent}\uses{lem:marked-squares,lem:three-division-mean}\evidence{walls}
 For the rational functions in \eqref{eq:normalized-trace-function},
@@ -554,7 +600,7 @@ of the segment \(-2\le t\le2\) in direction \(v\).
 A transverse crossing solves
 \[
  b+Ay=6k+tv+\epsilon h,\qquad
- k\in\Z^5,\quad 0\le y_j\le1,quad |t|\le2 .
+ k\in\Z^5,\quad 0\le y_j\le1,\quad |t|\le2 .
 \]
 The coordinate bounds on \(b+Ay-tv\) give a finite
 range for \(k\). Solve by determinants, testing the
@@ -573,6 +619,8 @@ Write
 \[
  U_k=\sum_{g,\,|S|=k}\chi(g)\,2F_g(2\mathbf1_S).
 \]
+\input{sections/crossing-example}
+
 At each fixed sign mask, the unsigned sums of squared indices
 and squared minors depend only on the collection of slope
 pairs, which is preserved by permuting the second source

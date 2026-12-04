@@ -10,7 +10,7 @@
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\R}{\mathbf R}
 \newcommand{\C}{\mathbf C}\newcommand{\PP}{\mathbf P}\newcommand{\F}{\mathbf F}
-\newcommand{\Acal}{\mathcal A}\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Acal}{\mathfrak D}\newcommand{\CH}{\operatorname{CH}}
 \newcommand{\Pic}{\operatorname{Pic}}\newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\ShaBK}{\operatorname{Sha}^{\mathrm{BK}}}
 \input{formal-annotations}
@@ -102,6 +102,19 @@ give a tropical formula for non-archimedean local heights in the toric
 setting~\cite{BGK}. Here the local calculation uses the images of a
 specified pair of Fano surfaces and the scalar convention on their
 sum divisors.
+
+\paragraph{Guide to the formulas.}
+The finite theorem uses the signed operator \(\mathfrak D=N\Pi\),
+the good dyadic model and the marked walls in the next section.
+The source formulas, family anchor and bounded recognition test are
+independent consequences or tests for the unresolved real entries.
+In the finite calculation \(G\) is the signed permutation group,
+\(G_0\) the star Gram matrix on the elliptic
+edge directions, and \(W=116x-631\) a nodal coordinate at 11.
+In Section~\ref{sec:jacobian}, \(W\) denotes an odd surface cycle.
+The dyadic uniformizing parameter with \(u^3=4\) is local to the
+proof at 2; the family parameter in Section~\ref{sec:anchor} satisfies
+a different equation.
 
 \input{sections/finite}
 \input{sections/jacobian}

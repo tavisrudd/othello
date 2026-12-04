@@ -17,14 +17,20 @@
     "role": "Independent summation of the signed wall records; the geometric atlas is an input.",
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
-      "python3 verification/replay.py"
+      "python3 verification/replay.py",
+      "python3 verification/crossing-example.py",
+      "nix develop ~/src/ergodis/nix -c bash verification/wall/plane-witness.sh",
+      "nix develop ~/src/ergodis/nix -c bash verification/wall/replay.sh --offsets",
+      "nix develop ~/src/ergodis/nix -c bash verification/wall/control.sh --all"
     ]
   },
   "theta": {
     "role": "Independent ranks of the two retained theta row matrices on both sheets; the cited construction supplies the evaluation points.",
     "checksum_manifest": "verification/SHA256SUMS",
     "commands": [
-      "python3 verification/replay.py"
+      "python3 verification/replay.py",
+      "nix develop ~/src/ergodis/nix -c bash verification/theta/replay.sh --line-inputs",
+      "bash verification/theta/replay.sh"
     ]
   },
   "cm": {

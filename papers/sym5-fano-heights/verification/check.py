@@ -59,7 +59,8 @@ def main():
             assert all(v in keys for v in meta.get(key, [])), (label, key)
     assert graph(records) == (HERE / "dependency-graph.dot").read_text()
     print(f"Verified {len(records)} pinned statements, import and evidence records, and file hashes", flush=True)
-    subprocess.run([sys.executable, HERE / "replay.py"], check=True)
+    for script in ("replay.py", "crossing-example.py"):
+        subprocess.run([sys.executable, HERE / script], check=True)
 
 
 if __name__ == "__main__":
