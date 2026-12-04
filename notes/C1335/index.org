@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1335
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Author selected the post-Loewy successor to C1334.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:ID: org:01a23ebf-a2d0-704b-bbdd-d30434b1bcc7
+:ADDED: [2026-12-03 Thu 18:51]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-03 Thu 18:52]
+  Note: Recover row and column scalings, identify the actual orthogonal code in the transpose case, and check the reconstruction interface.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:END:
+#+title: C1335 — Derive marked code equivalence up to Gale duality from diagonal similarity in Lean
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23ebf-a2d0-704b-bbdd-d3036bbbec7a
+:ADDED: [2026-12-03 Thu 18:51]
+:END:
+
+Derive marked code equivalence up to Gale duality from diagonal similarity in Lean
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23ebf-a2d0-704b-bbdd-d302a9f41fc8
+:ADDED: [2026-12-03 Thu 18:51]
+:END:
+
+Own the systematic code and similarity leaves under AMELU, the MDS gate,
+its trust records, the paper coverage records and the two local exports.
+
+* TODO Derive marked code equivalence up to Gale duality from diagonal similarity in Lean
+:PROPERTIES:
+:ID: org:01a23ebf-a2d0-704b-bbdd-d30154ec1323
+:ADDED: [2026-12-03 Thu 18:51]
+:END:
+
+Starting from diagonal similarity to the association matrix or its transpose,
+prove marked diagonal equivalence to the systematic row code or its actual
+orthogonal dual over a field. Connect the pre- and post-reconstruction
+steps with an explicit principal-minor theorem input. Verify both Lean
+gates and both local release artifacts, and obtain an independent read.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
