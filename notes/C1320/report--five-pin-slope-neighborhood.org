@@ -1,0 +1,113 @@
+#+title: Independent slope neighborhoods of the two mixed ternary depth strips
+#+date: 2026-12-03
+
+* Uniform congruences
+:PROPERTIES:
+:ID: org:01a23ead-8db2-7043-a4b3-f1825bb71a90
+:ADDED: [2026-12-03 Thu 18:31]
+:END:
+
+Let \(t^0=(0,1,2,3,4,5,12,7,8,9)\). At the prime three, independently
+replace each slope \(t_i^0\) by a slope \(t_i\equiv t_i^0\pmod{3^K}\).
+For the perturbed tests \((1,t_i),3^{d_i}(0,1)\), full generation of
+the ten-slot Hodge lattice holds at all depths
+\[
+(d_1,\ldots,d_{10})=
+(b+g,b+g+h,b+g+2h,\ b+g,b+g+h,b+g+2h,\ b,b,b,b)
+\]
+with \(b\ge3\), \(g\ge5\) and \(h\in\{0,1\}\). The following precisions
+suffice uniformly in both unbounded depths.
+
+| Strip | Maximum proper-support inverse pole order | Sufficient digits \(K\) |
+|-------+-------------------------------------------+-------------------------|
+| \(h=0\) |                                         6 |                       7 |
+| \(h=1\) |                                        10 |                      11 |
+
+Thus one neighborhood modulo \(3^{11}\) covers both strips. Proper
+products and proper products plus the quartic retain ranks 39 and 40
+modulo three. This strengthens the
+[[file:report--five-pin-depth-chamber.org][fixed-slope chamber theorem]]
+using six cubic pins for the two extra directions. It does not assert
+persistence of any particular five-pin lift or the single-coordinate
+obstruction when the slopes vary.
+
+* Stable fivefolds
+:PROPERTIES:
+:ID: org:01a23ead-8db2-7043-a4b3-f18149b0ecce
+:ADDED: [2026-12-03 Thu 18:31]
+:END:
+
+Put cubic Veronese pins on the six deep labels, with multiplicity rows
+\((1,t,t^2,t^3,0)\). At each of the four shallow labels use
+\((s,a,c,tc,1)\) with \(a=ts\) and \(c=ta+1\). In label order, the two
+parameter vectors are
+\[
+\begin{array}{c|cc}
+h&\text{first fivefold}&\text{second fivefold}\\ \hline
+0&(-1,-1,-1,-1)&(-1,-1,-1,0)\\
+1&(-1,0,0,-1)&(-1,0,0,0).
+\end{array}
+\]
+At the reference slopes the exact affine-chart minor proves generation
+on the whole strip using these two cubics and the ordinary quartic.
+
+The six first pin tests span at most a five-space, since their graph
+coordinates are polynomials in the slope of degree at most four.
+Quotienting by that five-space sends each shallow first test to
+\((0,-1,0,1,t)\) in the coordinates
+\((tm_0-m_1,tm_1-m_2,tm_2-m_3,m_4,tm_4)\).
+The first tests together therefore span at most seven dimensions.
+Every nonzero word uses at least three transverse tests in total and
+at least one among the deep pins. Both constraints hold identically
+as the slopes vary independently. After dividing the cubic columns
+by \(3^{3b+g}\), all depth weights are nonnegative. Word 194, with
+transverse labels \(1,7,8\), achieves the minimum depth weight and
+has valuation \(2+h\) in both rescaled reference columns. This
+bounds their content uniformly in \(b,g\).
+
+In the quartic, the first tests span at most six dimensions, forcing
+at least four transverse tests. Divide its column by \(3^{4b}\).
+Word 961, with all four shallow slots transverse, achieves that
+minimum and has valuation four. The rescaled words of all three
+columns are integral polynomials in the slopes times nonnegative
+powers of three. Five congruence digits therefore preserve their
+normalized reductions. For the lower products, the
+[[file:report--finite-contact-separation.org::*The smaller denominator from a selector minor][selector inverse bound]]
+suffices at one digit more than the largest inverse pole order for
+the fixed depth order. That bound also preserves every proper product
+word image. The checker computes the two maxima over all even supports
+of size at most eight. Both orders start with labels \(7,8,9,10\).
+They then use \(1,2,3,4,5,6\) at \(h=0\) and \(1,4,2,5,3,6\) at \(h=1\).
+Combining these bounds preserves rank 42 in
+the ambient word module. For local directions the same primitive
+reductions are realized by rational multiplicity rows through
+approximation and balancing.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a23ead-8db1-74b2-bbb9-d15bf83f83da
+:ADDED: [2026-12-03 Thu 18:31]
+:END:
+
+From the repository root, run the following with PARI/GP 2.17.3.
+The first two inputs reuse the chart and selector definitions while
+omitting their original drivers.
+
+#+begin_src sh
+nix shell nixpkgs#pari -c bash -c '
+  gp -fq -s 1G \
+    <(sed "/^iferr(fc_run()/,\$d" notes/C1320/five-pin-depth-chamber.gp) \
+    <(sed "/^sel_run()/,\$d" notes/C1320/selector-precision.gp) \
+    notes/C1320/five-pin-slope-neighborhood.gp
+' > /tmp/c1320-five-pin-slope-neighborhood.out
+cmp /tmp/c1320-five-pin-slope-neighborhood.out notes/C1320/five-pin-slope-neighborhood.out
+sha256sum -c notes/C1320/five-pin-slope-neighborhood.sha256
+#+end_src
+
+The certificate records the proper-support maxima, a support attaining
+each maximum, the six content pivots, and both rank-42 affine minors.
+The content guards use the defining integer determinants. The
+proper-support maxima use independent triangular selector matrices,
+including a check of the inverse support order. These tests rely on
+exact PARI/GP arithmetic, with no slope or depth sampling in the
+neighborhood proof. The checksum manifest covers the checker (2,233\nbytes), its certificate (482 bytes), and all imported definitions.
