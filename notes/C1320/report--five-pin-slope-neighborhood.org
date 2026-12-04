@@ -112,6 +112,73 @@ reference slopes by the fixed-slope chamber theorem. The same rank in
 the perturbed ambient word module gives full local generation because
 the Hodge lattice is saturated of rank 42.
 
+* Recognizing the certified region from the ten finite vertices
+:PROPERTIES:
+:ID: org:01a23ed1-5368-7350-893f-a3235381442d
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+One Smith factor tests membership even when the ten input lattices
+are presented in a different common basis and their infinite rays
+have not been chosen. Fix the reference vertex, slot labels and depths
+of this theorem. Put K=11 (or K=7 on the h=0 strip).
+Take homogeneous reference vectors x_i=(1,t_i) and represent the
+input vertices by primitive columns y_i known only up to a unit
+modulo 3^d_i. Check first that the first three input columns have
+distinct projective reductions, as do the first three reference
+columns. Set m_i=min(K,d_i) and D=max_i m_i. Form a 10 by 4 matrix C.
+Its i-th row is 3^(D-m_i) times the four coefficients of the linear
+form on 2 by 2 matrices A
+\[
+                          A\longmapsto [A x_i,y_i],
+\]
+where the bracket is the two by two determinant. Then the finite
+configuration belongs to a common projective transform of the proved
+region if and only if the largest of the four Smith exponents of C
+over the ternary integers is at least D. Count a missing pivot as
+infinite. This is sufficient for rank 42; failing the test makes
+no assertion about rank.
+
+Indeed, the ten determinant conditions are equivalent to C times
+the entries of A vanishing modulo 3^D. The Smith form shows that
+there is a solution with some unit entry exactly under the stated
+condition. Such a solution is invertible: a rank-one reduction has
+only one kernel line and sends the other two anchor lines to the
+same image, incompatible with their distinct targets. Therefore
+A x_i and y_i agree as projective directions modulo 3^m_i.
+If d_i is at most K, leave the reference ray fixed. If d_i exceeds
+K, continue it along A inverse applied to y_i. These independent
+choices meet the proven K-digit condition and give the ten original
+finite vertices after applying A. The converse follows by truncation.
+The criterion does not depend on the choice of primitive representatives.
+
+Changing the common integral basis preserves the statement about
+algebraic generation. On the rational elliptic tensor factor the
+SL(2)-invariant space in ten slots transforms through det(A)^5.
+The simultaneous basis change carries the ten tested lattices and
+their saturated intersection to those in the new coordinates.
+A multiplicity plane in the slot space cuts out the same rational
+subspace tensored with the full two-dimensional elliptic space.
+Its integral intersection and top exterior power transform accordingly.
+Thus this argument changes coordinates for both the lattice and its
+geometric generators; it does not require an elliptic-curve endomorphism
+realizing A. A matrix modulo any required finite precision may also
+be lifted to a rational matrix with unit ternary determinant.
+
+As a control, take b=12, g=5, h=1, set u_i=t_i except for
+u_10=t_10+3^j, and put y_i=(u_i,1+u_i). The first target is at
+infinity. For j=11 the four integer Smith factors are
+1,1,1,354294; for j=10 they are 1,1,1,118098. Their largest
+ternary exponents are 11 and 10 respectively. The first input
+is recognized and the second is outside this particular certified
+neighborhood. These exact values can be reproduced in PARI/GP:
+
+#+begin_src gp
+t=[0,1,2,3,4,5,12,7,8,9];
+C(j)={my(u=t);u[10]+=3^j;matrix(10,4,i,k,[1+u[i],t[i]*(1+u[i]),-u[i],-u[i]*t[i]][k])};
+print(matsnf(C(11)~)); print(matsnf(C(10)~));
+#+end_src
+
 * Exact replay
 :PROPERTIES:
 :ID: org:01a23ead-8db1-74b2-bbb9-d15bf83f83da
