@@ -1,0 +1,13 @@
+  2602 check.rs
+   776 replay.sh
+   443 certificate.txt
+  2166 README.md
+ 18984 ../report--picard-classes-and-real-means.org
+ 14855 ../stage4-marking/marking.rs
+ 13889 ../stage4-normalization/README.md
+  1131 ../stage4-weights/full-results.txt
+ 14816 ../stage4-theta/README.md
+ 16375 ../report--ceresa-height-route.org
+ 13846 ../../../papers/sym5-fano-selmer/sections/01-introduction.tex
+ 18541 ../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex
+118424 total

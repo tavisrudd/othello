@@ -454,10 +454,15 @@ stop and report what archimedean quantity per entry remains.
 
 [2026-12-04] [[file:stage4-weights/full-report.md][Certified finite height matrix and replay]]. The local means of the three normalized rational trace functions have log 11 coefficients 0, 0 and -253952/3. The corresponding height coefficients are 0, 0 and 496/45. The full table covers 357,120 anchors. An independent scalar computation recovers all 31 reciprocal anchors on each of 62 symmetry classes. One real probability-Haar mean of the corresponding rational function remains per entry.
 
-* TODO Stage 4b: Pic^0 classes of the height divisors and the archimedean means
+* DONE Stage 4b: Pic^0 classes of the height divisors and the archimedean means
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 11:55]
 :ID: org:01a2425f-392d-74c5-831d-a809f3f218ef
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 11:56] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. The finite parts are exact (c8925d933). What
@@ -481,3 +486,5 @@ formula for I_ij or a precise statement of the remaining integral, with
 its regularity. No brute-force integration. Custom kernels follow the
 standing rules (othello via the ergodis library, PERFORMANCE.md). Budget
 about two hours; report heavy before any run over about 15 minutes or 4 GiB.
+
+[2026-12-04] [[file:report--picard-classes-and-real-means.org][Integral Picard vanishing and the real elliptic Green remainder]]. All three unsymmetrized \(T_{ij}\) are principal over \(\mathbf Q\). The native Ergodis checks at 23, 31 and 59 certify the torsion lift independently of the integral projector identity. A fixed point value, the Picard point and even all finite means leave the real mean undetermined. For \(BB\), the denominator three at 11 also excludes a rational-function translation factorization over \(\mathbf Q\) or the marking field. Formula (4) leaves one \(L^q\) integral over four elliptic factors for each entry, continuous away from the locus of whole fibres. The three real values remain open.

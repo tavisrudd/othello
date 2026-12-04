@@ -1,0 +1,3 @@
+p=23 sqrt_minus_11=9 smooth_ranks=[210, 210, 210, 210] hom_rank=12/12 affine=20 E_order=21 affine_two_torsion=0 two_primary_candidates_per_entry=1
+p=31 sqrt_minus_11=12 smooth_ranks=[210, 210, 210, 210] hom_rank=12/12 affine=36 E_order=37 affine_two_torsion=0 two_primary_candidates_per_entry=1
+p=59 sqrt_minus_11=15 smooth_ranks=[210, 210, 210, 210] hom_rank=12/12 affine=62 E_order=63 affine_two_torsion=0 two_primary_candidates_per_entry=1

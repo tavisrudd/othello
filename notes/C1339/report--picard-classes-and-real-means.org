@@ -1,0 +1,142 @@
+#+title: Stage 4b. The three Picard classes and the elliptic local-height remainder
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a2426a-7c62-776d-9411-54408cc6f2ef
+:ADDED: [2026-12-04 Fri 11:56]
+:END:
+
+[Proved] For the original rational trace surfaces on \(X=E^5\), \(E=176\mathrm c2\), the three points under the product principal polarization are
+\[
+ \xi_{zz}=\xi_{zw}=\xi_{ww}=(O,O,O,O,O)\in E^5(\mathbf Q).
+\]
+Each has order one. Thus the unsymmetrized signed divisors \(T_{ij}\) themselves admit rational functions over \(\mathbf Q\). This is a statement about their linear equivalence classes. Their normalized rational sections have different local means, already at 11.
+
+[Proved reduction; values open] One elliptic integration can be performed exactly for every entry. Formula (4) below leaves one explicitly specified integral over \(E(\mathbf C)^4\), whose integrand belongs to every finite \(L^q\). Its inputs are the moving intersection points of the actual signed divisor. The origin in the Picard variety supplies none of those points. A family on this same fivefold has identical Picard class, absolute value at one fixed algebraic point and all normalized finite means, but unbounded archimedean means. No archimedean integration was run. [[file:stage4-picard/README.md][Finite certificate and native replay]]
+
+* The integral class
+:PROPERTIES:
+:ID: org:01a2426a-7c62-776d-9411-543fd70af37a
+:ADDED: [2026-12-04 Fri 11:56]
+:END:
+
+Let \(U\) be an integral surface cycle on \(X\). Convolution \(C_U(Y)=m_*(U\times Y)\) is an integral algebraic correspondence from codimension three to divisors. For example, push \(U\times X\) into source–target space by \((u,y)\mapsto(y,u+y)\). It acts from \(H^5(X)(2)\) to \(H^1(X)\). Our left inputs \(V_i\) are the /effective rational traces/. Let \(R=\sum_g\chi(g)g_*\) for the 3840 signed permutations of the five factors, so the integral divisor under discussion is \(C_{V_i}R V_j\). [[file:report--ceresa-height-route.org][Definition of the actual signed cycles]]
+
+[Proved] Put \(\pi_1=\Delta-E\times O-O\times E\) as an integral Chow correspondence on \(E\), \(P=\pi_1^{\otimes5}\), and \(A=\sum_{\sigma\in S_5}\mathrm{sgn}(\sigma)\sigma_*\). On \(E^2\) the divisor of \(x(P_1)-x(P_2)\) is the sum of the diagonal and the inversion graph minus twice each origin axis. This follows from the degree-two abscissa map and its double pole at \(O\). Thus \(\Delta-\Gamma_{[-1]}=2\pi_1\) in integral Chow. The two origin projectors are orthogonal idempotents, so \(\pi_1\) and \(P\) are integral idempotents as well. Taking the five exterior products in the sign sum gives
+\[
+       R=32\,A P,\qquad Z=P_*V_j,\qquad P_*Z=Z.                    \tag{1}
+\]
+Since \(P\) has cohomological image only in degree five, \(Z\) has zero integral class in \(H^6(X,\mathbf Z)\). No division of a cycle or Abel–Jacobi point enters (1).
+
+[Imported and applied] On \(H^5(X,\mathbf Q)\) the image of \(AP\) is \(\operatorname{Sym}^5 H^1(E,\mathbf Q)\). Each interchange of two degree-one factors supplies the Koszul sign, so the alternating group operator becomes the ordinary tensor symmetrizer. The nonintegral \(j(E)=-199794688/1331\) excludes CM. The Hodge group is \(\mathrm{SL}_2\), under which \(H^1(X)\) is five copies of the standard two-dimensional representation. There is no equivariant map from its irreducible fifth symmetric power to any copy of the standard representation. The Tate twist is trivial on this group. Consequently the Hodge map of \(C_{V_i}AP\) in these degrees is zero. [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B, projector proposition]] · [[https://www.math.ru.nl/personal/bmoonen/Lecturenotes/CEBnotesMT.pdf][Moonen, Notes on Mumford–Tate Groups, Example 2.6]]
+
+[Proved] The Abel–Jacobi map on integrally homologically trivial cycles is functorial for integral algebraic correspondences. A zero linear map on complex cohomology induces the zero homomorphism on the quotients by the Hodge filtration and integral periods, including on their torsion. Apply this to \(Z\) and \(C_{V_i}AP\). The target in codimension one is the ordinary Picard torus. Equation (1) gives
+\[
+ \xi_{ij}=32\,(C_{V_i}AP)_*\operatorname{AJ}(Z)=0.               \tag{2}
+\]
+Since the divisor is rational and its line bundle is geometrically trivial, a nowhere-vanishing section descends: formation of global sections commutes with field extension, and any nonzero rational section of this one-dimensional space trivializes the bundle. In particular there is \(h_{ij}\in\mathbf Q(X)^\times\) with \(\operatorname{div}h_{ij}=T_{ij}\). [[https://link.springer.com/article/10.1007/s00209-021-02833-4][Achter–Casalaina-Martin–Vial, introduction, classical integral Abel–Jacobi map and its correspondence functoriality]]
+
+* Reduction and Mordell–Weil lift
+:PROPERTIES:
+:ID: org:01a2426a-7c62-776d-9411-543e56d4aaec
+:ADDED: [2026-12-04 Fri 11:56]
+:END:
+
+[Independent torsion check] One can bypass the integral projector identity. The cycle \(V_j-[-1]_*V_j\) is integrally homologically trivial, since total inversion is \(+1\) on \(H^6\). Applying \(C_{V_i}R\) to it gives exactly \(2T_{ij}\), since \(\chi(-I)=-1\). The same Hodge map and functoriality prove \(2\xi_{ij}=0\). This bound reduces the finite-field location to a two-torsion computation, with no need to slice the large fourfold images.
+
+[Checked exactly] The native replay verifies the smoothness of all four marked cubics at both split markings and counts the points of the stated minimal Weierstrass model. For each prime it also checks over \(\mathbf F_p\) that the integral 24-by-12 matrix for the two Lie-generator intertwiner equations has full column rank. A full-rank minor modulo one prime proves full rank in characteristic zero. This is an independent linear-algebra check on the representation step.
+
+| \(p\) | one root of \(-11\) | four gradient ranks | \(\#E(\mathbf F_p)\) | reduced \(\xi_{zz},\xi_{zw},\xi_{ww}\) |
+|---+---+---+---+---|
+| 23 | 9  | 210 each | 21 | each \(O^5\) |
+| 31 | 12 | 210 each | 37 | each \(O^5\) |
+| 59 | 15 | 210 each | 63 | each \(O^5\) |
+
+All three orders are odd. Each reduced class has order dividing two and hence is the origin; these locations follow from the torsion bound plus exact finite counts. Good reduction at 23 injects prime-to-23 torsion over \(\mathbf Q\) and over \(K=\mathbf Q(\sqrt{-11})\) at either split place. In fact the relatively prime orders at 23 and 31 exclude /all/ torsion over \(K\): torsion of residue characteristic 23 is tested at 31 and conversely. The two rank-one Mordell–Weil directions from \(E\) and its quadratic twist therefore both have coefficient zero. Finite reductions of unrestricted nontorsion points by themselves would not justify this lift. [[file:stage4-picard/certificate.txt][Counts and ranks]]
+
+* From the Picard class to an elliptic Green remainder
+:PROPERTIES:
+:ID: org:01a2426a-7c62-776d-9411-543d612036ba
+:ADDED: [2026-12-04 Fri 11:56]
+:END:
+
+[Proved] Write \(\iota=[-1]\). As actual functions \(f_{ij}=c_{ij}h_{ij}(h_{ij}\circ\iota)\), for \(c_{ij}\in\mathbf Q^\times\), so Haar invariance gives \(I_{ij}=\log|c_{ij}|+2\int\log|h_{ij}|\). The last mean still depends on the rational section. The following formula eliminates one elliptic variable and fixes the scalar directly from the rational trace divisor.
+
+Let \(p:X\to(\mathbf P^1)^5\) have coordinates \(Z_a=x_a-3\). On the affine chart take coprime primitive positive-leading polynomials \(P,Q\) for the effective positive and negative parts of \(p_*T_{ij}\), including pushforward multiplicities. Use 1 for an empty part. Every source image contributing to this divisor dominates each coordinate, so there is no component at coordinate infinity. Moreover \(p_*T_{ij}\) is principal, for instance by norming \(h_{ij}\). Thus \(P,Q\) have equal degree in each variable. Define
+\[
+ L(H)=\min_\alpha\bigl(3v_2(H_\alpha)+4|\alpha|\bigr),\qquad
+ \delta=(L(P)-L(Q))/3 .
+\]
+The norm over the 32 abscissa sheets has divisor \(2p_*T_{ij}\), so \(\operatorname{Nm}(f_{ij})=c(P/Q)^2\) in the quotient field. At every odd prime both primitive polynomials have valuation zero at the good Gauss point or, at 11, the zero vertex. Their five reduced coordinates are algebraically independent there. At the dyadic Gauss point each polynomial has valuation \(L/3\). All 32 sheets preserve these normalizing points; the original \(f_{ij}\) has valuation zero at each. Therefore \(|c|=2^{-2\delta}\), with \(\delta\in\mathbf Z\) since \(2\delta\in\mathbf Z\) and \(3\delta\in\mathbf Z\). In fact \(c>0\): the normalized \(f_{ij}\) is even under total inversion, so its 32 conjugates pair into identical real factors on the open product of real abscissae with real lifts, away from zeros and poles. Averaging at infinity yields
+\[
+ 16 I_{ij}=-\delta\log 2+\int_X\log|(P/Q)(Z)|\,d\mu^5 .          \tag{3}
+\]
+Here and below \(X\) in a real integral denotes \(E(\mathbf C)^5\) and \(\mu\) is probability Haar measure on \(E(\mathbf C)\). All scalars are for the Stage 4a rational normalization. The numerator and denominator here use \(x-3\) at every place. [[file:stage4-normalization/README.md][Gauss models, sign and scalar conventions]]
+
+Let \(\lambda\) be the even mean-zero elliptic Green function with \(dd^c\lambda=\mu-\delta_O\). In the parameter \(t=-x/y\), write \(\rho=\lim_{t\to0}(\lambda(t)+\log|t|)\). For \(r\in\mathbf C\) choose either \(R\) with \(x(R)-3=r\). Then
+\[
+   \int_E\log|x(U)-3-r|\,d\mu(U)=2\lambda(R)-2\rho .
+\]
+Indeed the log plus \(\lambda(U-R)+\lambda(U+R)-2\lambda(U)\) has zero divisor current, hence is constant. Its value at \(U\to O\) gives the formula since \(x=t^{-2}+O(1)\). A ramification point occurs twice in this identity.
+
+For almost every \(z=(Z_1,\ldots,Z_4)\), write \(P(z,u),Q(z,u)\) as one-variable polynomials of the same generic degree, with leading coefficients \(a_P(z),a_Q(z)\). Sum over their roots with multiplicities and use either elliptic lift \(R_r\). The Robin constants cancel. For /each/ of \(zz,zw,ww\) the remaining term is exactly
+\[
+\boxed{\displaystyle
+ I_{ij}=\frac1{16}\left[-\delta\log2+
+ \int_{E(\mathbf C)^4}\!
+ \left\{\log\left|\frac{a_P(z)}{a_Q(z)}\right|
+       +2\sum_{P(z,r)=0}\lambda(R_r)
+       -2\sum_{Q(z,r)=0}\lambda(R_r)\right\}d\mu^4\right].}       \tag{4}
+\]
+This involves just the quotient divisor and the standard elliptic local height. Its fibres still range over four complex variables. The required divisor polynomials have not been expanded. The one-marking, one-permutation projected degrees can already reach the bounds 1,285,632, 142,848 and 15,872 respectively before assembly and cancellation. Global Mordell–Weil generators supply no values for these moving fibres. [[file:ergodis-kernel--signed-image-weights.org][Degree bounds]] · [[file:report--divisor-side-height-integrals.org][Alternative evaluation on the fourfold sources and at a proper algebraic anchor]]
+
+[Regularity] The bracket in (4) is the conditional Haar average of \(\log|(P/Q)(Z)|\). A log absolute value of a nonzero meromorphic function on a compact smooth complex variety is locally in every finite \(L^q\): locally take a difference of logs of holomorphic functions and use log resolution, or Weierstrass preparation. Compactness and Jensen's inequality for conditional expectations give the same \(L^q\) assertion for the bracket, \(1\le q<\infty\). Away from the pole locus, the leading-coefficient zeros and the branch/discriminant loci of the distinct roots and their lifts, it is real analytic, using the squarefree factors with their fixed multiplicities. The formula requires only an almost-everywhere representative at exceptional fibres. Individual root terms need not extend smoothly through them.
+
+[Sharper control of singularities] Homogenize in all five quotient coordinates. In a local trivialization on the four-coordinate base, let \(b_P,b_Q\) denote the coefficient vectors of the last homogeneous binary form of common degree \(d\). For a nonzero coefficient vector \(b\), its elliptic log-mean minus \(\log\|b\|_2\) is a bounded continuous function on \(\mathbf P^d(\mathbf C)\). To prove this, first take a unit linear factor \(a u+b_0\). As \(a\to0\), its mean tends to \(\log|b_0|\), by the preceding Green identity and \(2\lambda(R_r)-2\rho=\log|r|+o(1)\) as \(r\to\infty\). At finite roots the Green function is continuous. For degree \(d\), multiply unit linear factors: means add, and the norm of their product's coefficient vector is continuous, positive, and bounded away from zero on the compact product of unit spheres. The resulting symmetric function descends through the projective factorization of binary forms.
+
+Consequently the bracket in (4) differs from \(\log(\|b_P\|_2/\|b_Q\|_2)\) by a bounded function, continuous wherever both vectors are nonzero. The common base trivialization cancels. Root collisions, elliptic branch points and individual roots escaping to infinity preserve continuity of the full fibre mean there. A simultaneous zero of all coefficients of \(P\), or of \(Q\), describes a whole elliptic fibre contained in the corresponding divisor. These exceptional loci have complex codimension at least two. Otherwise a base divisor would pull back to a component of \(P\) or \(Q\). Every surviving component is an image of an irreducible pair of marked surfaces and dominates the four retained coordinates: its four-coordinate degree is positive by the mixed intersection calculation for every relative sign and either marking. The empty divisor has coefficient vector 1. This gives the possible singular locus and a logarithmic bound even without a large implicit equation. [[file:report--divisor-side-height-integrals.org][Four-coordinate degrees]]
+
+* An obstruction from the actual reciprocal height
+:PROPERTIES:
+:ID: org:01a2426a-7c62-776d-9411-543c371d2e5d
+:ADDED: [2026-12-04 Fri 11:56]
+:END:
+
+[Proved] Suppose, over a number field \(F\), that the actual normalized function has a factorization
+\[
+ f=c\prod_\nu\bigl((u_\nu\circ t_{a_\nu})/u_\nu\bigr)^{m_\nu},
+ \qquad c\in F^\times,\quad u_\nu\in F(X)^\times,\quad
+ a_\nu\in X(F),\quad m_\nu\in\mathbf Z .
+\]
+The probability measure on the Tate skeleton at each place above 11 is invariant under the induced translations. Each function quotient has zero log-mean there. Hence the coefficient of \(\log 11\) must be \(-v_{11}(c)\in e^{-1}\mathbf Z\), where \(e\) is the local ramification index. The certified coefficient for \(f_{ww}\) is \(-253952/3\) in lowest terms. Such a factorization is impossible over \(\mathbf Q\), over \(K\) (where \(e=2\)), or over any field with a place above 11 whose ramification index is prime to three. This obstruction concerns translates of /rational functions/. A theta-section ratio with its own nontrivial metric or line-bundle identifications requires additional local terms. On the individual intermediate Jacobian the reduced irreducible divisor \(F+F\) already has class \(3\Theta\): it cannot itself be a translate of a principal theta divisor. [[file:stage4-weights/full-report.md][Exact finite means]] · [[file:stage4-theta/README.md][Degree and class of the reduced sum]]
+
+For \(zz,zw\), such a rational-function factorization over \(\mathbf Q\) would instead force \(c=\pm1\), since the normalized local means vanish at every finite place. Translation invariance at infinity would then give \(I_{ij}=0\). A zero Picard point proves none of these factorizations.
+
+* Why the one-point inference fails
+:PROPERTIES:
+:ID: org:01a2426a-7c62-776d-9411-543b45882a3c
+:ADDED: [2026-12-04 Fri 11:56]
+:END:
+
+[Proved obstruction on this fivefold] Set \(m(P)=\sum_{j=1}^5P_j\), \(r_n(x)=1+(x-3)(x-n)\) and \(h_n=(r_n/r_0)(x(m(P)))\), with \(n>0\) divisible by 11. The functions \(f_n=h_n^2\) have the required divisor shape with \(T_n=\operatorname{div}h_n\) and \(\iota^*T_n=T_n\). Their components over fixed points of \(m\) dominate every four-coordinate projection. At any one fixed tuple with \(x(m(P))=3\), all have absolute value one.
+
+All their finite means vanish in the prescribed normalization, up to the immaterial sign. At an odd good Gauss point numerator and denominator are primitive and reduce to nonzero functions. At the good dyadic Gauss point \(x-3\) has positive valuation and both quadratics reduce to 1. On the interior of the split Tate circle at 11 the abscissa reduces to the nodal value 8, and \(r_n(8)\equiv r_0(8)\equiv8\bmod11\). At the zero vertex the two reductions are nonzero. The addition map carries product Haar measure to Haar measure, sends the skeletal origin to the origin, and sends the good product Gauss point to the good Gauss point. These facts verify the finite assertions also on the pullback.
+
+One root of \(r_n\) tends to 3 and the other is \(n+O(1)\). Applying the one-variable formula above, the bounded root contributes a finite limit and the large root contributes \(\log n+o(1)\). Thus \(\int\log|f_n|=2\log n+O(1)\). The Picard point, scalar convention, finite means and one absolute point value are identical throughout. An explicit factorization of the /actual divisors/ into translates with known shifts and metrics would be additional geometric input.
+
+* Compatibility and mystery ledger
+:PROPERTIES:
+:ID: org:01a2426a-7c62-776d-9411-543aaabb175b
+:ADDED: [2026-12-04 Fri 11:56]
+:END:
+
+| Question | Outcome or remaining input |
+|----------+-----------------------------|
+| Is there a finite torsion ambiguity? | Settled integrally by (1)–(2) and separately by prime-to-23 specialization after the exponent-two bound. |
+| What explains the Stage 4a zeros? | Inversion pairs the tropical contributions involving the first surface. The Picard class is also zero for \(ww\), whose finite height contribution is instead \((496/45)\log 11\). Thus the finite answer detects the divisor representative. |
+| Are the L4 point corrections zero? | No such deduction follows. The diagonal formula on the individual intermediate Jacobian uses \(\operatorname{alb}(L^2W)\) and projected elliptic points of lower Lefschetz constituents. The present convolution to \(\operatorname{Pic}^0(E^5)\) factors through the symmetric fifth. These are different maps. [[file:stage4-theta/README.md][L4 diagonal identity]] |
+| What survives in every odd power? | The same integral argument works on \(E^{2m+1}\), \(m\ge1\), for convolution of an \(m\)-cycle with the full unnormalized sign-and-permutation sum of another \(m\)-cycle, for non-CM \(E\). Replace \(32\) by \(2^{2m+1}\) and use \(\operatorname{Hom}_{\mathrm{SL}_2}(\operatorname{Sym}^{2m+1},\mathrm{Std})=0\). |
+| Which part of the regulator remains? | The three real values in (4). Neither an exact evaluation nor a factorization into known translates has been obtained for the Fano inputs. |
+
+The heights in Stage 4a's order are \(-I_{zz}/7680\), \(-I_{zw}/7680\), and \(-I_{ww}/7680+(496/45)\log11\). No assumption on the leading-term conjecture enters this reduction.
