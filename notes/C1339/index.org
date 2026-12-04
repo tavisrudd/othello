@@ -847,3 +847,16 @@ and full enumeration, a standalone mixed admissibility lemma spelling out
 vertical convergence for Proposition 3.2, and clearer status of the four
 source-Jacobian inputs. The referee also identifies an ambient versus
 primitive representation correction which preserves the vanishing argument.
+
+** Supervisor review of the third heights-note read, 2026-12-04
+Triage accepted (1a1c2c23d): Lemma 2.5 is accepted, with no counterexample.
+Remaining: (a) Proposition 3.2: isolate the vertical convergence input as
+a stated lemma, with proof or precise citation; (b) Theorem 1.1: an
+independent computational audit of the marked atlas, translations and
+enumeration, which a PDF-only reader cannot do. Do (a), rebuild and
+commit. Then run (b) as a fresh gpt-6-astra *computational* referee given
+only the verification/referee packet (v1 or rebuilt v2) and the PDF: it
+replays, audits the source of the marked translations and enumeration
+against the PDF's statements, and writes a full report. Save it verbatim
+as review--computational-referee-heights-note.org, write the triage,
+report ready, and stop.
