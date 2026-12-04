@@ -129,3 +129,22 @@ conditional on a Kisin–Shin–Zhu sequel, which Paper B's Theorem 6.5
 replaces in the localized case. In the revision, verify this independently
 against Peng's text, then answer major 1 with the admissibility table
 if it holds. Report any error you find in the note.
+
+* TODO Cold read of the revision, the Peng note and the Stage 3a reductions
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 09:20]
+:ID: org:01a241cd-df2e-77e0-a4b1-d600d2fe09af
+:END:
+
+Tavis approved 2026-12-04. One fresh gpt-6-astra sub-agent, no drafting
+conversation, no earlier reviews or responses, given: (a) Paper B at the
+current HEAD, focused on the revised §§6b, 6c and the new 6d; (b)
+gift-peng/gift-note.tex together with report--peng-at-29.org and Peng's
+arXiv:2509.18615 text, to check the claimed flaw in Peng's Lemma 5.1.7(1)
+(the diag(2,1)c element), the repair with diag(a,1) prescribed for gc, and
+admissibility of 29 via the inert Frobenius at 13; (c)
+../C1339/report--ceresa-height-route.org, the "proved" reductions only
+(Gu's Fourier height equals minus the Stage 1 pairing; the mixed entry by
+polarization; the principal-divisor reduction). Full journal-style report,
+saved verbatim as review--cold-read-2.org, then a triage table.
+Do not edit the paper or the note until the supervisor accepts the triage.
