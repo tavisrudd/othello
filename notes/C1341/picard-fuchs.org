@@ -1,0 +1,279 @@
+#+title: Picard–Fuchs equation and monodromy on the reciprocal u-line
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a24372-d74b-72ac-a9d8-dc1708ff7b14
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+The elliptic Gauss–Manin system and its scalar fifth symmetric power
+are explicit over the rational u-line. Four singular fibres are
+multiplicative and two have order-six monodromy. Two further points
+are apparent singularities of the scalar equation, arising from
+ramification of the period map at smooth elliptic fibres.
+
+The Fano inhomogeneity reduces to a single polynomial of degree at
+most five with undetermined coefficients. Stage 6 gives the filtered
+differential operator on a lift and a bound on that polynomial. Its
+inputs include neither a relative Fano de Rham lift nor an evaluated
+Fano period. Consequently the actual inhomogeneous continuation has
+no specified source or real integration data. The homogeneous
+calculation does not evaluate either hard height test.
+
+* Elliptic system in an algebraic frame
+:PROPERTIES:
+:ID: org:01a24372-d74b-72ac-a9d8-dc164c8d812a
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+Use the target quotient curve of [[file:../C1307/report--elliptic-factor.org][C1307]] and set
+\[
+ T=u^2-5,\quad L=5u^2-729,\quad M=L+27T,\quad N=L+243T,
+ \quad z=L/T,\quad d=z-5=-704/T.
+\]
+Use capital letters \(X,Y\) for the original short model over the
+z-line. The coordinate change \(x=T^2X,\ y=T^3Y\) gives
+\[
+ y^2=x^3+A x+B,\qquad
+ A=-27\cdot704^2 MN,\qquad
+ B=54(-704)^3 M(L^2-486LT-19683T^2).
+\]
+Write \(H=4A^3+27B^2\). The discriminant of the short model is
+\(-16H\), and
+\[
+ H=1728\cdot 4(-27\cdot704^2)^3\, T L^3 M^2.
+\]
+In the relative de Rham basis \(\omega=dx/y,\ \eta=x\,dx/y\),
+prime denotes \(d/du\), and the connection is
+\[
+ \nabla_{\partial_u}\binom{\omega}{\eta}
+  =\begin{pmatrix}a&b\\Ab/3&-a\end{pmatrix}
+   \binom{\omega}{\eta},
+ \qquad a=-\frac{H'}{12H},\qquad
+ b=\frac{3(3BA'-2AB')}{2H}=\frac{u}{18TLM}.
+\]
+For example, put \(F=x^3+Ax+B\). Reduce
+\(-x^j(A'x+B')/2\) for \(j=0,1\) using
+\[
+  (c+ex)F+R_x F-RF_x/2,\qquad
+ R=\frac{jA'-4eA}{3}+2cx-2ex^2.
+\]
+The last two terms integrate to zero after multiplication by
+\(dx/y^3\), since they give \(d_x(R/y)\). Matching the coefficients
+of \(x\) and 1 gives the two rows of the matrix. This also verifies the
+Tate-twisted system because the geometric Tate twist is constant.
+
+A period \(p\) of \(\omega\) therefore solves
+\[
+ p''-\frac{b'}b p'
+ -\left(a'+a^2+\frac{Ab^2}{3}-a\frac{b'}b\right)p=0.
+\]
+In the fifth symmetric power let \(W_i=\omega^{5-i}\eta^i\), with
+ordinary symmetric monomials. The connection matrix \(C\) has entries
+\(C_{i,i-1}=iAb/3,\ C_{i,i}=(5-2i)a,\ C_{i,i+1}=(5-i)b\), omitting
+indices outside 0 through 5. This supplies an exact scalar operator
+without expanding its rational coefficients. Let
+\(r_0=(1,0,0,0,0,0)\), \(r_{j+1}=r_j'+r_j C\), and solve
+\(r_6=\sum_{j=0}^5 c_j r_j\) in triangular order. The coefficient of
+\(W_j\) in \(r_j\) is \(5!b^j/(5-j)!\), so this determines all six
+rational functions uniquely. The monic operator is
+\[
+ \mathcal L_5=\partial_u^6-\sum_{j=0}^5 c_j\partial_u^j.
+\]
+Locally take elliptic periods \(p_0,p_1\) with \(p_0\ne0\) and
+\(\tau=p_1/p_0\). The six products \(p_0^{5-k}p_1^k\) are a basis
+of solutions and give the equivalent formula
+\[
+ \mathcal L_5=p_0^5(\tau')^6\partial_\tau^6\circ p_0^{-5}.
+\]
+
+* Local solutions and monodromy
+:PROPERTIES:
+:ID: org:01a24372-d74b-72ac-a9d8-dc1510048ebd
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+The table gives exponents for periods of the displayed global
+differential \(\omega\) and its fifth power. A matrix or Jordan block
+in the last columns specifies a local conjugacy class. For a positive
+loop at a multiplicative fibre, \(T_n\) denotes the usual cusp
+transvection with entry \(n\) in a compatible symplectic basis.
+
+| u | Fibre | Elliptic exponents | Fifth-power exponents | Elliptic monodromy | Fifth-power monodromy |
+|---+-------+--------------------+----------------------+---------------------+-----------------------|
+| ±√5 | I₁ | 0, 0 | 0 repeated six times | T₁ | One unipotent block of size six |
+| ±27/√5 | I₃ | 0, 0 | 0 repeated six times | T₃ | One unipotent block of size six |
+| ±√27 | II | −1/6, 1/6 | −5/6, −1/2, −1/6, 1/6, 1/2, 5/6 | Semisimple with eigenvalues exp(±2πi/6) | Semisimple with eigenvalues exp(±2πi/6) and −1, each twice |
+| 0 | Smooth | 0, 2 | 0, 2, 4, 6, 8, 10 | Identity | Identity |
+| ∞ | Smooth | 1, 3 | 5, 7, 9, 11, 13, 15 | Identity | Identity |
+
+At the zeros of \(T\) and \(L\), the short coefficients are units
+and the discriminant has order one and three respectively. The
+period of the nodal vanishing cycle has a nonzero finite limit in
+this differential, and the second elliptic solution contains its
+logarithm. On the fifth power the solutions have logarithmic degrees
+0 through 5, since the cusp acts by translation on polynomials of
+degree at most five. In a flat basis with \(a_0\mapsto a_0+n b_0\)
+and \(b_0\mapsto b_0\), the exact fifth-power action sends
+\(a_0^{5-i}b_0^i\) to
+\(\sum_{k=0}^{5-i}\binom{5-i}{k}n^k a_0^{5-i-k}b_0^{i+k}\).
+This retains the cusp width before passage to complex Jordan form.
+
+At a zero of \(M\), \(A,B\) have order one and the discriminant
+has order two. With \(u-u_*=r^6\), substitute \(x=r^2 x_1\) and
+\(y=r^3 y_1\) to get a smooth special fibre and \(\omega=r^{-1}dx_1/y_1\).
+The resulting cubic has nonzero constant coefficient and its linear
+coefficient turns on at order two in \(r\). The period ratio first
+varies at order two: \(j\) has a simple zero in \(u-u_*\), and
+the period-to-j map has order three at the corresponding elliptic
+point. Thus, after a constant basis change, the leading powers of
+the two periods are \(r^{-1}\) and \(r\). Smoothness on the
+sixfold cover also rules out logarithms in the fifth power.
+
+At zero the family is smooth and the period ratio has a quadratic
+critical point, as also follows from \(p_0^2\tau'\) being a nonzero
+constant times \(b\). At infinity write \(s=1/u\).
+The local minimal coordinates \(x_\infty=s^2x,\ y_\infty=s^3y\)
+give good reduction because \(s^{12}H\) is a unit. In this frame
+the period ratio first varies at order two in \(s\), since
+\(b=O(s^5)\) with nonzero leading coefficient and \(p_0\) has order
+one in the global frame. The displayed exponents at infinity account
+for \(\omega=s\,dx_\infty/y_\infty\); in the local minimal frame
+they are 0,2 and 0,2,4,6,8,10. The formulas for \(H,b\) exclude
+other poles of the finite scalar system. These are statements about
+the underlying period system. The period transvections provide no
+biextension logarithm coefficients for a chosen height section.
+
+The admissible normal-function extensions have locally split rational
+Betti monodromy at these points. At a type II fibre the fifth power
+has no eigenvalue one, so its monodromy minus identity is invertible.
+At a unipotent cusp, the relative monodromy filtration puts the
+logarithm of a lift of the constant quotient in degree at most minus
+two of the pure part. On the pure Jordan block, whose filtration is
+centered at minus one, that subspace lies in the image of the pure
+logarithm. Changing the rational lift makes its monodromy trivial.
+The same argument with zero pure logarithm applies to deleted good
+fibres. This is local splitting of the rational extension. It does
+not provide compatible global lifts, an integral splitting, or any
+biextension boundary coefficient.
+
+* The inhomogeneous term and its missing coefficient data
+:PROPERTIES:
+:ID: org:01a24372-d74b-72ac-a9d8-dc14c8eb6b7a
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+Use the full-trace cycles and their projected normal functions as
+in the [[file:../C1339/report--family-height-probe.org][Stage 6 family probe]].
+For a lift \(v_i\), use the canonical lift modulo the flat lattice
+of [[file:../C1333/report--differential-and-fibre.org][C1333]].
+In its flat elliptic frame use \(e=a_0+\tau b_0\) and
+\(\omega=p_0e\). The exact differential expression is
+\[
+ \nabla v_{i,\mathrm{can}}=I_i e^5 d\tau,\qquad
+ I_i=h_{i,0}-\frac{\partial_\tau h_{i,1}}5
+      +\frac{\partial_\tau^2 h_{i,2}}{20}
+      -\frac{\partial_\tau^3 h_{i,3}}{60}.
+\]
+The \(h_{i,j}\) here are coefficients of the derivative of a Fano
+lift. Define the scalar normal-function pairing
+\(\nu_i=Q(v_i,\omega^5)\), with the fixed alternating polarization
+\(Q\). It is independent of the \(F^0\) change of lift and defined
+modulo homogeneous periods. By differentiating six times in \(\tau\),
+\[
+ \mathcal L_5\nu_i=
+ 5!\,Q(e^5,b_0^5)\,p_0^5(\tau')^6 I_i.
+\]
+Equivalently put \(\nabla v_{i,\mathrm{can}}=S_i\omega^5 du\).
+Polarization pairs \(W_0\) only with \(W_5\); differentiating the
+pairing in \(u\) therefore gives the algebraic equation
+\[
+  \mathcal L_5\nu_i=5!\,Q(W_0,W_5)b^5 S_i.
+\]
+Indeed the first five derivatives pair the lift with the respective
+derivatives of \(W_0\). At derivative six the additional term
+comes from the \(W_5\) coefficient \(5!b^5\) in
+\(\nabla_{\partial_u}^5 W_0\). The pairing \(Q(W_0,W_5)\) is
+constant by the trace-zero connection. Its value follows the chosen
+polarization and Tate convention.
+
+The [[file:../C1339/stage6-modular.org][Stage 6 modular bound]] yields
+\[
+ S_A(u)=\frac{u}{M}\,P_*(u^2),\qquad \deg P_*\le 5.
+\]
+Here the coefficients of \(P_*\) include the common modular-to-algebraic
+frame scale. To see the conversion, the cusp form factor
+\(\eta_{\mathrm{mod}}(\tau)^6\eta_{\mathrm{mod}}(3\tau)^6/p_0^6\)
+is a constant times \(\sqrt{H/z}\), by the modular discriminant
+identity and the given Hauptmodul. The ratio of the weight-one theta
+series to \(p_0\) is a constant times \(\sqrt M\).
+Indeed its square-root character on the u-line is that of \(\sqrt M\);
+it is a unit in both cusp frames and has order \(1/2\) at a zero of
+\(M\) from the theta zero and the elliptic period exponent.
+At infinity it has a simple pole in the global frame, and it has
+no further divisor. Thus
+\(\Theta\eta_{\mathrm{mod}}(\tau)^6\eta_{\mathrm{mod}}(3\tau)^6
+\sqrt{(z-5)(z+27)}/p_0^7\) is a constant times \(LM^2\).
+Multiplying the Stage 6 expression by \(\tau'/p_0^5\) gives
+\(S_A\), using \(p_0^2\tau'\propto b\) and
+\(T^5P(L/T)\in\mathbf C[u^2]\) of degree at most five in \(u^2\).
+
+The reciprocal transport can also be written in this frame. Put
+\(v=27/u\) so \(z(v)=729/z(u)\), and take \(c=3u/z(u)\)
+as the reciprocal twist coordinate. For the normalized Vélu
+isogeny of the short models, the dual pulls the root differential
+back to three times the quotient differential. The twist
+isomorphism pulls the original z-target differential back to
+\(c\) times the original reciprocal root differential. The
+composite \(\Psi\) from the reciprocal quotient to the target
+therefore pushes the original reciprocal quotient differential
+to \(1/c\) times the original target quotient differential.
+Since \(T(v)=-L/u^2\), in the polynomial gauges this says
+\(\Psi_*\omega(v)=T/(cT(v))\,\omega(u)=-(u/3)\omega(u)\).
+Use \(\Psi_*^{\times 5}A(v)=3^5 B(u)\) on the projected
+variation and \(dv/du=-27/u^2\). It follows that
+\[
+ S_B(u)=\frac{u^3}{3^7}S_A(27/u)
+       =-\frac{u^4}{3^7 M} P_*(729/u^2).
+\]
+The sign here uses the chosen reciprocal twist isomorphism. These
+formulas exhibit the even scalar source for A and odd scalar
+source for B on the actual u-line, as required under \(u\mapsto-u\).
+
+The polynomial coefficients are still missing. The [[file:../C1339/report--banana-sunrise-probe.org][sunrise comparison]]
+transports the pure periods, and its inhomogeneity belongs to its
+own cycle. The projected pointwise Griffiths test vanishes
+identically and gives no evaluation of the higher filtered
+expression. Six independent normalized constraints from the
+relative Fano extension would determine \(P_*\); a single
+normalized period expansion with six independent coefficients
+would suffice. In an ordinary disc with \(z'\) and the frame
+factors nonzero, its coefficients through degree five are
+independent by the change of parameter to \(z\). The mixed height zero arc and the CM diagonal
+relation constrain height data. They do not supply those
+holomorphic coefficients or the real lift needed for the
+biextension metric.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a24372-d74b-72ac-a9d8-dc13b86b4998
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+From the repository root:
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1341/replay.sh
+#+end_src
+
+The existing native Ergodis replays cover the modular rank and
+interpolation controls and the rank distinction for monodromy.
+The Python standard-library checker uses 20 distinct integer nodes
+for the displayed polynomial identities, after clearing
+denominators with degree at most 19. The node set avoids the
+nonzero roots of \(H\). It verifies the discriminant, the
+simplified off-diagonal coefficient and both de Rham reductions.
+The checker and output are 2157 and 147 bytes respectively.
+The rational reduction and local fibre analysis give independent
+checks of the operator and exponents. No numerical period
+continuation or archimedean height integration enters this result.

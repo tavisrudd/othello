@@ -1,0 +1,135 @@
+#+title: The two anchor tests in their certified frames
+#+date: 2026-12-04
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a24372-d728-761c-9fbb-40fc729e5914
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+Neither requested numerical test is currently evaluable: the actual Fano
+invariants, real lifts, scalar curvature density, boundary terms and diagonal
+frame comparison are not known. The proposed pointwise scalar density has
+already failed an independent exact test: it cannot recover biextension
+curvature from the filtered infinitesimal invariant alone. This is a failure
+of that proposed formula, not a numerical failure at either anchor.
+
+At z = 27 the factor 243 is certified for *global* heights. It cannot be
+deduced for local frames from the target alone. The precise local criterion is the absolute value of the CM norm scalar in the main report. The mixed zero is certified locally on a
+smooth real arc in a particular norm-one frame. On that arc its smooth
+curvature density must vanish. A computed nonzero density there would
+contradict that frame's actual curvature, but would not be contradicted by
+vanishing on an arc alone, without the norm-one symmetry.
+
+* Diagonal: the global identity does not fix the local frame
+:PROPERTIES:
+:ID: org:01a24372-d728-761c-9fbb-40fbeba724e5
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+At u₀ = 3√−3 and z = 27 the CM isogeny scales the global diagonal
+pairing by 3⁵ = 243. The [[file:../../papers/sym5-fano-heights/sections/anchor.tex][anchor proof]] uses the projection formula and
+canonical metrized polarizations; it does not identify the diagonal rational
+functions or their local scalar normalizations. Stage 4b's target quantities
+are Haar means of individually normalized rational functions, with finite
+contributions included in the global height. Thus a global relation gives
+
+  h∞(A,A) − 243 h∞(B,B) = −Σ_{v finite} (h_v(A,A) − 243 h_v(B,B)),
+
+with the same field and local-degree weights on both sides. A comparison of the isogeny-induced local frames suffices to test the local equality. Computing the finite-place difference gives another test.
+
+There is a concrete scalar freedom, even while retaining the target frame.
+If f_AA is a family function in the Stage 6 convention, replace it by
+b(z) f_AA, where
+
+  b(z) = −z/11,   b(−11) = 1,   b(27) = −27/11.
+
+This leaves the horizontal divisor and the target specialization unchanged;
+it is regular and nonzero at both named fibres and invariant under the deck
+involution. In the convention h∞ = −mean(log|f|)/(2N), N = 3840, it shifts
+the CM local entry by −log(27/11)/(2N), while the global height is unchanged
+by the product formula. Its zero and pole occur at the cusps z = 0 and z = ∞ and contribute
+vertical divisor terms there. The CM isogeny norm identity can fix this
+additional freedom once its local frame comparison is imposed; see the main
+report for that comparison. Therefore a globally valid ratio and a fixed target function
+alone cannot force the ratio for local means at CM. This example does not
+claim that the modified frame has the same boundary divisor data; fixing
+those data could remove the freedom. The exact missing data must be specified
+and checked rather than assumed.
+
+* Mixed: the symmetry strengthens the zero-arc test
+:PROPERTIES:
+:ID: org:01a24372-d728-761c-9fbb-40fa4913a668
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+On the smooth arc 5 < z < 729/5, u is purely imaginary. In the constructed
+frame g σg = 1, where σ(u) = −u. Reality of the family and Haar measure give
+h∞(conjugate u) = h∞(u), while deck anti-invariance gives
+h∞(−u) = −h∞(u). Combining them yields
+
+  h∞(−conjugate u) = −h∞(u).
+
+Writing u = x + iy, the reflection is x ↦ −x, so on a smooth part of the arc
+h∞(0,y) = 0 and Δh∞(0,y) = 0. Indeed all pure y derivatives vanish there,
+and oddness in x makes ∂²h∞/∂x² vanish there. With the stated convention
+Δh∞ = 2πρ for ddᶜh∞ = ρ dx∧dy, the smooth density ρ must vanish on the
+arc. A harmonic correction cannot change Δh∞. If an exact proposed source
+is nonzero at a regular arc point after transporting it to this same frame,
+it fails; singular divisor masses are a separate issue and cannot be used
+as a smooth correction at that point.
+
+Vanishing on a curve alone is weaker: h(x,y) = x² vanishes on x = 0 while
+Δh = 2. The decisive extra fact is the anti-invariance under reflection,
+not the Dirichlet values alone. The proposed expression involving
+Re(F_A conjugate(F_B)) y⁷ is not an evaluated source for the Fano pair.
+The explicit local flat-lift example in the [[file:../C1339/stage6-invariant/report--projected-normal-function.org][Stage 6 invariant report]] has
+I = 0 but nonzero real-lift derivative, so a pointwise formula based only on
+I cannot provide the true curvature. The actual functions I_A and I_B are
+unknown; their parity and real-lift data have not been evaluated in the
+proposed formula. Consequently a numerical nonvanishing claim on the arc is
+not established. The test is underdetermined, while the general pointwise
+formula is independently refuted.
+
+* Smoothness of the marked cubic fibres on the arc
+:PROPERTIES:
+:ID: org:01a24372-d728-761c-9fbb-40f9c5b9434f
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+The reduced singular-parameter polynomial for the six-point pencil
+p₃ + bT₁ is b(b+6)(b²−3b−9)(7b²+3b+9); the remaining point b = ∞ is
+smooth. This is the explicit Jacobian elimination in the
+[[file:../../papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/03-divisor-products.tex][six-axis pencil lemma]], which states that the computer algebra executions
+are not certificate-checked and identifies its replay and cross-checks.
+In the present notation b = 6/(s−1), z = s². Direct substitution gives
+
+  b + 6 = 6s/(s−1),
+  b² − 3b − 9 = 9(5 − s²)/(s−1)²,
+  7b² + 3b + 9 = 9(s² + 27)/(s−1)².
+
+The root b = 0 is the point s = ∞; b = ∞ is s = 1 and is smooth.
+Thus the finite singular z-values are 0, 5 and −27. Both markings ±s
+have the same smoothness by the marking-swap isomorphism. For the reciprocal
+trace, replace z by w = 729/z. If 5 < z < 729/5 then also
+5 < w < 729/5, so neither marked cubic is singular anywhere on the open
+arc. The root and target elliptic curves are also smooth there, by their
+discriminants. Nevertheless the norm-one function and relative cycle
+construction are stated on a possibly smaller smooth open after spreading,
+flatness and removal of vertical divisors; cubic smoothness alone does not
+prove those auxiliary exclusions absent. The arc test therefore retains that
+qualification.
+
+* Evidence and remaining gate
+:PROPERTIES:
+:ID: org:01a24372-d728-761c-9fbb-40f8c811c2f9
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+The [[file:../C1339/report--family-height-probe.org][family probe]] supplies the signed relative-intersection current,
+the norm-one frame and its target compatibility; [[file:../C1339/stage6-curvature.org][curvature conventions]]
+state the section and divisor dependence. [[file:../C1339/index.org::*DONE Stage 4b: Pic^0 classes of the height divisors and the archimedean means][Stage 4b]] identifies the actual
+Haar means and leaves them undetermined. The [[file:../C1339/report--banana-sunrise-probe.org][Stage 6b comparison]] does not
+supply the Fano source or an absolute diagonal value. These are exact local
+arguments; no numerical sampling, new computational certificate, or target
+height is asserted.

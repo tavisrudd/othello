@@ -1,0 +1,154 @@
+#+title: Parabolic Hodge constraint on the Fano source polynomial
+#+date: 2026-12-04
+
+Let \(V=\operatorname{Sym}^5 H^1(E)\) without the Tate twist, and
+\(K=H^1(\mathbf P^1_u,j_*V)\) for the inclusion of the smooth locus.
+The middle Hodge component of this weight-six structure has dimension
+four, with dimension two for each sign of \(u\mapsto-u\).
+The six complex source coefficients for either sign parametrize
+\(F^3K_\pm\). Betti reality restricts them to a real plane.
+The actual Fano Betti class in that plane remains unidentified.
+
+* The middle Hodge component
+:PROPERTIES:
+:ID: org:01a24372-d73f-709b-9772-8d2ebf4e39e2
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+Use the filtered \(L^2\) de Rham comparison for polarizable variations
+on curves and its Hodge-graded Higgs complex. The unipotent local
+formula is \(W_0+tE\) in degree zero and
+\((W_{-2}+tE)\,dt/t\) in degree one, with the logarithm weight
+filtration centered at zero. See the [[https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/DvS-Publikationen/Hodge%20classes%20associated%20to%201-parameter%20families%20of%20calabi-yau%203-folds.pdf#page=4][formula of del Angel, Müller-Stach, van Straten and Zuo]].
+At a finite-order point one takes invariants of the regular
+filtered complex after a finite cover of the disc. This computes
+the intermediate extension downstairs since invariants under the
+finite group are exact and the local flat cohomology is the
+invariant part of the smooth cover.
+
+In the notation of the [[file:picard-fuchs.org][algebraic period equation]],
+the middle graded block is the map from the line of \(W_2\) to
+that of \(W_3\,du\), given on the punctured curve by \(3b\).
+It is injective as a map of line sheaves. Hence its degree-one
+hypercohomology consists of the sections of its cokernel.
+
+| Point | Local middle map |
+|-------+------------------|
+| Multiplicative cusp | The weights of the two graded pieces relative to five are +1 and −1. Their allowed generators are \(tW_2\) and \(W_3\,dt\). The simple pole of \(b\) makes the map a unit. |
+| Type II | On \(t=r^6\), the sections \(W_2,W_3\) are \(r^{-1}\widetilde W_2,r\widetilde W_3\) in smooth graded frames. Descent of regular sections allows \(tW_2\) and \(W_3\,dt/t\). The simple pole of \(b\) yields a simple zero between these generators. |
+| Smooth branch point | In a local minimal frame the period map has ramification index two, so the middle Higgs map has a simple zero. |
+
+Thus the cokernel has length one at each type II point and at both
+smooth branch points. The type II points are exchanged by the deck
+involution and contribute one of each sign. At zero the polynomial
+frame is even and \(du\) is odd, so the cokernel is odd. At infinity
+\(s=1/u\) and the minimal frame is \(s^{-1}\omega,s\eta\), which is
+odd in both components. Its fifth power is odd, and \(ds\) is odd,
+so the cokernel there is even.
+
+Each sign's intersection cohomology has dimension ten. On the z-line
+its rank-six local system has two cusps with a one-dimensional fixed
+space each, the type II point with no fixed vectors, and one ordinary
+point with scalar monodromy minus identity. The plus sign has this last
+point at \(z=5\) and the minus sign at \(z=729/5\). The Euler
+characteristic of the intermediate extension is therefore
+\(6(2-4)+2=-10\). Global invariants and coinvariants vanish, already
+from the scalar minus identity. Hodge symmetry now gives
+\(\dim F^3 K_\pm=(10+2)/2=6\).
+
+* From polynomial coefficients to the filtered cohomology
+:PROPERTIES:
+:ID: org:01a24372-d73f-709b-9772-8d2df4c2ccef
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+For either parity use the source \(\alpha=S\omega^5du\) from the
+period equation. At the multiplicative cusps \(S\) is regular
+and \(\omega\) belongs to the unipotent Deligne frame. The source
+is an allowed ordinary one-form there. It has a holomorphic local
+primitive in that frame, obtained by solving in positive orders
+with matrices \(n\operatorname{Id}+\operatorname{Res}\nabla\)
+invertible for \(n>0\).
+
+At a type II point pass to \(t=r^6\), and at a smooth branch point
+use its local base parameter \(r\). In a smooth flat frame the
+only possible pole of the source is of order at most six, with
+even Laurent powers in its one-form coefficient. At type II this
+follows from the regularized Weierstrass coefficients, which are
+even in \(r\), and the factor \(\omega=r^{-1}\widetilde\omega\).
+At a smooth branch point the polar case is the odd deck component
+at zero or the even deck component at infinity with the odd
+minimal fifth-power frame. Write \(e=e_*+O(r^2)f\) for the local
+period line. The term in \(e_*^{5-k}f^k\) of the source has order
+at least \(2k-6\). Hence its flat primitive has polar powers at
+worst \(r^{-5+2k}\), only for \(k\le2\); there is no residue.
+Rewriting the polar primitive in the moving frame still gives
+only \(k\le2\) modulo regular sections, because each increase of
+\(k\) contributes another \(r^2\). Thus it is the principal part
+of a meromorphic \(F^3V\) section. In the finite-order case the
+subtraction can be averaged to descend. Subtracting the derivative
+of that section gives a regular local one-form. These regular
+representatives and their \(F^3\) differences give a filtered
+Čech–de Rham cocycle in \(F^3K\).
+
+This map from the six coefficients to \(F^3K_\pm\) is injective.
+If the parabolic class vanishes, a global primitive exists on the
+punctured curve. Its image modulo \(F^3V\) extends holomorphically:
+the local corrections above lie in \(F^3V\), and the residual
+primitive is regular in the corresponding frames. The graded lines
+of this quotient are those of \(W_3,W_4,W_5\) with respective
+degrees \(-1,-3,-5\). In fact the polynomial sections have orders
+\(5-2i\) at infinity in the minimal frame. There are no shifts at
+type II, since their smooth-cover orders are \(2i-5=1,3,5\).
+The unipotent Deligne frame at the cusps is unchanged. The quotient
+therefore has no global section. A global primitive lying in
+\(F^3V\) whose derivative is in the highest Hodge line vanishes
+successively in its three graded coefficients by the nonzero
+Higgs maps on the varying open. Its source is zero. With the
+dimension above, the coefficient map is an isomorphism onto
+\(F^3 K_\pm\).
+
+The projection from \(F^3K_+\) to \(F^3K_+/F^4K_+\)
+can be read from the most singular coefficient at a branch point.
+Choose the smooth-cover coordinate so that \(\tau-\tau_*=r^2\).
+If the source starts at \(k r^{-6}e^5dr\), write
+\(E_j=e^{5-j}f^j\) in the period frame. Adding a derivative of a
+section of \(F^3V\) to the source cancels the three successive
+leading poles with respective terms
+\[
+ \frac{k}{5}r^{-5}E_0,\qquad
+ \frac{2k}{3}r^{-3}E_1,\qquad
+ \frac{16k}{3}r^{-1}E_2.
+\]
+In fact \(\nabla E_j=2r(5-j)E_{j+1}dr\). Thus the first
+coefficient cancels \(kr^{-6}\), the second cancels
+\(2kr^{-4}\), and the third cancels \(16kr^{-2}/3\).
+The remaining \(E_3\,dr\) coefficient at zero is \(32k\).
+Terms of the source above order minus six cannot change this
+coefficient, and any regular correction changes it by an element
+of the Higgs image. At type II the generator \(W_3\,dt/t\) has
+regular nonzero coefficient in the cover frame, so the same
+calculation computes the descended cokernel. For the plus sign
+the two nonzero component functionals on the polynomial space are
+therefore, up to fixed nonzero frame constants,
+\[
+        [X^5]P_*(X)\quad\hbox{and}\quad P_*(27).
+\]
+The first is the infinity component and the second is the
+even component at the type II pair. The source is regular at zero
+and contributes zero there. These functionals give the middle
+Hodge quotient. Recovering the actual Fano class still requires
+the period comparison.
+
+Betti conjugation here is conjugation of coefficients in the
+rational local system over the identity of the base. It exchanges
+\(F^3\) with \(\overline F^3\), so the real classes in \(F^3K_\pm\)
+form the real part of \(H^{3,3}_\pm\). The Tate twist changes the
+labels to \(F^0\) and \(H^{0,0}\) with the prescribed real
+structure. This condition on the two real dimensions requires the
+period comparison to express it in the polynomial basis. In
+particular it is independent of simply conjugating polynomial
+coefficients in the algebraic frame. The reciprocal isogeny
+carries the plus source to the minus source, and transports the
+reality condition. To determine the actual Fano source one still
+needs its class or normalized relative period data.

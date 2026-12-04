@@ -1,0 +1,110 @@
+#+title: C1341 Stage A — Two branch coefficients control the Fano curvature on the reciprocal line
+#+date: 2026-12-04
+
+* Decision at the height gate
+:PROPERTIES:
+:ID: org:01a24372-d515-73ae-8f94-72b35800ab51
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+The family equation has one forcing polynomial for both Fano cycles. Its Hodge class is determined by two branch coefficients. One type-II monodromy then fixes the entire part of the integration constant that enters the smooth height curvature. Neither branch coefficient has yet been evaluated on the Fano surfaces.
+
+The mixed height and its smooth Laplacian vanish on the regular zero arc in the norm-one frame. The diagonal check at the CM fibre requires a further scalar with absolute value one. A cusp-supported frame change preserves the target at 176c2 and changes that absolute value. Thus the assertion that the current target normalization alone implies the proposed local diagonal test fails. There is no independent numerical pass of the two tests. Continuation to the target, construction of its three Green potentials and the regulator comparison stop here.
+
+* The source on the base
+:PROPERTIES:
+:ID: org:01a24372-d515-73ae-8f94-72b2eff128de
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+[Proved, using the C1339 modular bound.] Use the quotient elliptic curve on the u-line, full marking traces and the polynomial differential ω in the [[file:picard-fuchs.org][Picard–Fuchs calculation]]. Set T=u²−5, L=5u²−729, M=L+27T and z=L/T. In the associated symmetric-fifth frame the two canonical lifts obey
+
+\[
+ \nabla v_i=S_i(u)\,\omega^5 du,\qquad
+ S_A=\frac{u}{M}P(u^2),\qquad
+ S_B=\frac{u^3}{3^7}S_A(27/u),\qquad \deg P\le5.
+\]
+
+For the scalar ν=Q(v,ω⁵) the monic sixth-order symmetric-power operator of the explicitly given rank-two system has right side \(5! Q(\omega^5,\eta^5)b^5 S_i\), where \(b=u/(18TLM)\). The period report gives the rational operator recursively, with the exponents and monodromy in the same frame. The two I₁ fibres have width one, the two I₃ fibres have width three and the two type-II fibres have monodromy of order six. The two apparent points at zero and infinity have trivial pure monodromy. A type-II point has u²=27 and z=−27. The smooth height anchor instead has u²=−27 and z=27.
+
+[Imported input and its limit.] The Stage 6 expression for the filtered invariant differentiates coefficients of a Fano lift. Its polynomial degree bound and the power of the period conversion factor fix a six-dimensional space of right sides. The normalization of P includes the modular-to-algebraic frame constant. No coefficient of the actual polynomial was evaluated by that expression. [[file:../C1339/stage6-modular.org][Stage 6 modular bound]].
+
+* Two geometric measurements suffice to specify the source
+:PROPERTIES:
+:ID: org:01a24372-d515-73ae-8f94-72b143c586ad
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+[Derived over the complex numbers, using filtered parabolic de Rham comparison.] For the deck-even class let
+\[
+    a=[X^5]P(X),\qquad b_*=P(27).
+\]
+The middle Hodge quotient of the parabolic cohomology on the u-line sees precisely these two functionals, up to fixed nonzero local frame factors. It is supported at infinity and the even part of the type-II pair. In the odd part the reciprocal isogeny moves the infinity contribution to zero. The proof works on the full variation, including the cusp conditions. [[file:parabolic.org][Filtered complex and branch calculation]].
+
+In a smooth local cover with τ−τ₀=r² the coefficient of \(r^{-6} e^5 dr\) is k. Removing the three polar terms of a filtered primitive leaves \(32k\,e^2 f^3 dr\) in the middle quotient. The Laurent coefficients of smaller pole order drop out. This gives two concrete quantities to extract from the relative Fano class. Equivalently they are the middle graded components of the extension in the two local germs, even at a singular cubic after passing to the specified finite cover.
+
+The real Betti class of an algebraic cycle has untwisted type (3,3). In either deck sign the map from this Hodge component to its associated graded component is an isomorphism. The four-dimensional kernel of the two coefficient functionals consists of classes in F⁴. Its intersection with the type-(3,3) subspace is zero. Hence two normalized branch measurements determine the Fano source uniquely *given the Betti–de Rham comparison*. They are not free prescribed real coefficients of an otherwise real polynomial. Their recovery from a geometric degeneration, and the numerical realization of the comparison in this polynomial basis, are outstanding. The known nonzero family class implies at least one of the two measurements is nonzero. [[file:../C1333/report--family-scope.org][Nonvanishing of the family classes]].
+
+* A type-II loop fixes the curvature integration constant
+:PROPERTIES:
+:ID: org:01a24372-d515-73ae-8f94-72b04527ea6d
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+[Proved.] Use a real Betti flat frame on a simply connected cut of the smooth locus, with Tate twist included. Given an actual normalized source, integrate it once to a preliminary holomorphic vector lift v. Around a type-II loop γ write
+\[
+             v(\gamma t)=D v(t)+c_\gamma .
+\]
+Here D is the monodromy in this convention and the discrepancy is constant by equivariance of the source. Canonical lifts of the geometric normal function differ after monodromy by a real lattice period, up to the fixed rational projector denominator. This uses the uniqueness of the canonical filtered lift on the varying open. For \(v+k\) the discrepancy is \(c_\gamma+(1-D)k\). Requiring it to be real gives
+\[
+ \operatorname{Im} k
+   =-\tfrac12(1+D+D^2)\operatorname{Im} c_\gamma .
+\]
+Indeed the cube of elliptic type-II monodromy is −1. Its fifth symmetric power D still has \(D^3=-1\), giving \((1-D)(1+D+D^2)=2\). The inverse works with either loop orientation, using the corresponding D and discrepancy. The imaginary part is taken with respect to the Betti real structure. For a trial source, check the resulting reality condition on the other generators as well. For the actual geometric source existence is built into its monodromy.
+
+Adding a remaining real flat constant to the holomorphic lift translates its real Abel–Jacobi lift by that same flat constant. Its derivative therefore stays fixed. Thus once the source and the homogeneous period frame are known, the smooth curvature requires no separate normal-function integration constant. The calculation fixes neither a holomorphic biextension frame nor its logarithmic height constant.
+
+* Normalized curvature and the two tests
+:PROPERTIES:
+:ID: org:01a24372-d515-73ae-8f94-72af5fe624b1
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+[Proved on the common regular open.] In the height convention \(d d^c\log|t|=\delta_0\), N=3840, let σ be the real Betti lift and pair using the product of the five integral elliptic symplectic forms. The direct relative Fano current gives
+\[
+ dd^c h^\infty_{ij}
+   =-Q(d\sigma_i\wedge d\sigma_j)
+      -\frac1{2N}\sum_t m_{ij,t}\delta_t.
+\]
+Here the last terms come from the vertical divisor of the chosen rational function at smooth fibres. Boundary coefficients at the omitted fibres are additional data. The proof pairs the five signed slot cross forms with the derivatives obtained by sweeping the two Fano chains. It fixes the sign and normalization relative to Hain's diagonal curvature. A local non-real flat lift already refutes the pointwise formula using only the squared norm of the filtered invariant. [[file:curvature.org][Pairing, swept chains and normalization]].
+
+[Mixed test.] The involutions give \(h(-\bar u)=-h(u)\) in the norm-one frame. Thus both the height and its Laplacian vanish along the smooth imaginary u-axis, parametrizing the stated real z-interval. With respect to positive area the smooth signed density is odd under reflection, and the logarithmic masses of reflected points are opposite. For instance the spherical logarithmic kernels of a reflected pair agree at every fixed point, so the two contributions cancel exactly. This is independent of their strengths. On the open arc both marked cubics are smooth by the cited pencil discriminant. In fact the mean of the specialized norm-one function exists throughout this open arc. Its order along any elliptic-power fibre there is unchanged under conjugation and negated by the deck involution. They take that fibre to the same fibre, so its order is zero. Its restriction to the integral fibre is a nonzero rational function, with integrable logarithm, paired with its inverse under conjugation. This proves zero even across an omission made just to spread the cycles. Identifying that function with a separately specialized cycle frame at such an omission still requires specialization compatibility. The replay checks 96 exact paired-kernel identities; these are controls for the Poisson symmetry, not samples of an independently reconstructed Fano source. [[file:anchor-tests.org][Arc and frame tests]].
+
+[Diagonal test.] At the CM point let \(a_0=\gamma^{\times5}\) for the paper's degree-three isogeny. The identity of the full marking traces gives \(D_{AA}=(a_0)_*D_{BB}\). On the fibre take functions of those divisors. Then
+\[
+ f_{AA}=c\,\mathrm{Nm}_{a_0}(f_{BB}),\qquad
+ h^\infty_{AA}-243h^\infty_{BB}=-\log|c|/7680 .
+\]
+The covering degree 243 multiplies the logarithmic Haar mean under the norm. One can recover c at a single regular point by dividing \(f_{AA}(x)\) by the product of \(f_{BB}(y)\) over \(a_0 y=x\), away from all zeros and poles. Only the absolute value matters for this test.
+
+There exists a family frame in which the ratio holds exactly and both frames agree with their specifications at the target. At the two good closed points choose functions with nonzero restrictions, clearing vertical orders first. Multiply the AA family function by a scalar with value \(c^{-1}\) at \(u^2=-27\) and value 1 at \(u=7\). Such a rational scalar exists by polynomial interpolation in the comaximal ideals \((u^2+27),(u-7)\) over ℚ when the frames are defined over the residue fields. This operation records new vertical divisor data. A ratio imposed in that frame gives a boundary convention; it does not verify a putative numerical transport. Conversely the rational function −z/11 is 1 at the target, has divisor supported at cusps and absolute value 27/11 at CM. Multiplying the AA frame by it changes the diagonal test. The absolute global height ratio in the paper survives either operation by the product formula. [[file:../../papers/sym5-fano-heights/sections/anchor.tex][Self-reciprocal fibre proposition]].
+
+* Closeout and replay
+:PROPERTIES:
+:ID: org:01a24372-d515-73ae-8f94-72ae0eb43f23
+:ADDED: [2026-12-04 Fri 16:45]
+:END:
+
+| Question | Status | Decisive input |
+|----------+--------+----------------|
+| Which Fano source enters the six-dimensional period system? | Reduced to the two normalized branch coefficients of one Hodge class, both unevaluated. | Compute a projected limiting Fano extension at z=5 or −27. A nonzero branch jet would fix a first geometric coordinate. |
+| Do missing real period constants independently obstruct curvature? | The type-II loop fixes the part affecting the derivative. | Continue the normalized vector source and check the other monodromy discrepancies. |
+| Can the two tests select the Fano height by themselves? | A common integer rescaling of both cycles preserves both tests and rescales all smooth curvatures by its square. The target frame also admits the displayed cusp scalar freedom. | Fix the Fano source from its geometry, obtain all boundary coefficients and compute c in the transported frames. |
+| What absolute information would a passed pair of tests give? | The mixed zero fixes an additive constant after the boundary data are fixed. A diagonal ratio leaves one additive diagonal constant free. | An independent normalized diagonal value or limiting metric. |
+
+From the Othello root run:
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1341/replay.sh
+#+end_src
+
+The replay verifies both checksum manifests, the inherited native Ergodis controls, the rational Gauss–Manin reductions, the type-II inverse and the new branch and reflection controls. Native Ergodis handles finite-field ranks. The existing driver accepts finite-field matrices; the characteristic-zero polynomial identities and rational chordal distances use exact integer and fraction arithmetic. No height, regulator or leading coefficient was evaluated in this stage.

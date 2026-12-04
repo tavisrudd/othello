@@ -1,0 +1,5 @@
+Type-II monodromy: T^3 = -Id over Z; rank(Id-T) mod 7 = 6
+Midpoint coefficient map and kernel controls, ranks mod 7: 2, 4
+Ramified-chart middle Higgs coefficient for unit polar input: 32
+Cusp-supported scalar -z/11: target 1, CM -27/11
+Reflection controls on lifted zero arc: 32 nodes x 3 paired sources, all exact
