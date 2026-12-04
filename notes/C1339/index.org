@@ -524,3 +524,27 @@ Gate: a report with the candidate set, the required digits, and the cost,
 plus a recommendation. Budget about two hours.
 
 [2026-12-04] [[file:report--leading-term-precision.org][Candidate square classes, precision and cost of the regulator test]]. Both global torsion orders are 2. The named classes descend integrally after halving at 2, giving \(4\mid I\) under the rank-two comparison. The predicted \(q\) satisfies \(v_7(q)=0\) and \(11q\) is a square times \(1,2,5\) or \(10\). The remaining indices and Shafarevich–Tate orders allow a dense outer set, so no finite precision is decisive. The report gives a denominator-dependent precision rule, per-entry tolerances and an explicitly costed fibre-sampling scenario. A global denominator bound has priority over an evaluator.
+
+* TODO Stage 4d: BSD-style recognition test and its precision
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 12:25]
+:ID: org:01a24280-4ea1-70e1-8706-7e39f41beda4
+:END:
+
+Tavis approved 2026-12-04. Stage 4c accepted (49ec5d88f) as a proof-level
+statement: no finite precision separates the dense candidate set. For
+*evidence*, use the BSD numerics model: compute q numerically, form
+x = q * 1331 / (810 * 2^(k2+j2) * 5^j5) for each allowed (j2, j5), and
+test whether x is near a rational square s/I^2 of small height, in an
+allowed square class, with 7 not dividing I*s and 4 dividing I.
+1. State the test precisely, including how k2 enters if it is not yet
+   computed (compute it if cheap, Ergodis first).
+2. For height bounds H = 10, 100, 1000 on numerator and denominator,
+   give the digits of Reg (and so of each I_ij through the height matrix)
+   at which a chance hit has probability below 10^-3, and what a miss
+   would mean.
+3. Update the formula (4) fibre-sampling cost estimate to those
+   precisions, with error control stated.
+Gate: report plus recommendation. Do not build the evaluator yet.
+The global saturation bound stays queued after the numerical test.
+Budget about one and a half hours.
