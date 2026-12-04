@@ -1,0 +1,199 @@
+#+title: C1331 — The extra place above 349 in Peng's globalization
+#+date: 2026-12-03
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a23eab-b454-76a8-b961-00bd3757d2e4
+:ADDED: [2026-12-03 Thu 18:29]
+:END:
+
+The two-place modification is permitted by Peng's stated local and global
+results. Under the central-nonvanishing assumption used for contradiction,
+one can retain the auxiliary avoiding place p* and prescribe the odd
+parameter at both places q1 and q2 over 349. There is no new global
+Hermitian-space compatibility condition at q2: the even local packets
+for both the original parameter and its dual are singletons on the
+required quasi-split forms. The odd Hermitian space is their prescribed
+orthogonal extension by the norm-one line.
+
+A local Hom space alone would not suffice. Proposition 5.1.5 also requires
+compact induction at every prescribed finite place and specified lowest
+types at infinity. The same local theta construction used by Peng at q1
+supplies the compactly induced representation at q2; the archimedean
+representations are unchanged. Thus this modification does not introduce
+an unproved globalization conjecture. This conclusion imports Peng's
+local theta, supercuspidality and globalization results as stated; it is
+not an independent proof of those results.
+
+This addendum does not settle the later integral reciprocity step. The
+rational cohomology comparison is treated separately in
+=report--localized-cohomology-29.org=. Two primary sources were read at
+=partial= depth and none in full; the source boundary is recorded below.
+
+* Fix the global spaces before adding q2
+:PROPERTIES:
+:ID: org:01a23eab-b454-76a8-b961-00bcb0cce118
+:ADDED: [2026-12-03 Thu 18:29]
+:END:
+
+Use \(F^+=\mathbb Q(\sqrt3)\), \(F=F^+(\sqrt{-11})\), r = 3 and
+coefficient prime 29. The two F+-places over 349 are split over the
+rationals and inert in F. They have identical local field pairs
+\(\mathbb Q_{349^2}/\mathbb Q_{349}\). The existing exact curve
+calculation gives \(a_{349}=14\). Hence the good elliptic parameter is
+ordinary: its roots alpha and beta have 349-adic valuations zero and one.
+The normalized symmetric-fifth base change has characters with values
+\((\alpha/\beta)^{5-2i}\), for 0 <= i <= 5, on local Frobenius.
+These are three distinct inverse pairs, with no self-dual member.
+They are tempered because the normalized elliptic roots have complex
+absolute value one. Their distinctness follows from their unequal
+349-adic valuations, independently of any numerical complex approximation.
+
+For such an even unitary parameter the centralizer is a product of three
+connected general linear tori. Its component group is trivial. The local
+packet across pure inner forms therefore has one representation, on the
+quasi-split form. It is spherical. The same holds for the dual parameter.
+Consequently an already globalized even representation with either
+base change is forced to have precisely this local group and component
+at q2. No choice of a different q2 inner form remains available or needed.
+
+First run Peng's original construction with p* and q1: it supplies the
+skew-Hermitian W6, the automorphic sigma0 with base change Pi0-dual,
+and, under central nonvanishing, the totally definite Hermitian V6
+and pi0 with base change Pi0. The signatures of W6 are (3,3) at both
+real places. Set V7 = V6 perpendicular <1> at this stage.
+
+Now repeat the local construction at q2. The local GGP theorem,
+Peng 4.2.1(1), selects a pair on
+\(V'_6, V'_6\perp L_{(-1)^6}=V'_6\perp\langle1\rangle\).
+Its even representation has base change Pi0,q2. The singleton packet
+therefore identifies V'6 and its even representation with the already
+fixed V6,q2 and pi0,q2. In particular its odd group is the localization
+of the already fixed V7; a separately chosen odd discriminant is not
+being inserted into a global Hermitian space.
+
+Local theta descent similarly produces a skew-Hermitian W'6 and an even
+representation with base change Pi0,q2-dual. Its singleton packet
+identifies these with W6,q2 and sigma0,q2. This second identification is
+necessary: matching only the Hermitian GGP side would not put the
+Fourier–Jacobi Hom space on the fixed global group U(W6).
+
+* What Proposition 5.1.5 actually needs
+:PROPERTIES:
+:ID: org:01a23eab-b454-76a8-b961-00bb48ed934d
+:ADDED: [2026-12-03 Thu 18:29]
+:END:
+
+At q2 choose the same conjugate-orthogonal six-dimensional supercuspidal
+parameter as at q1, through conjugate local identifications. It is the
+finite-inertia construction in C1308, twisted by the order-seven
+character of the local norm-one residue quotient. It is tempered and
+residually absolutely irreducible at 29. Adjoin the trivial character
+for the odd rank-seven parameter.
+
+Peng's proof of Theorem 5.1.8, in its paragraph for v in {p,q}, uses:
+
+1. Theorem 4.2.1 to obtain the distinguished local GGP pair.
+2. The supercuspidality result cited there to make the odd packet member
+   supercuspidal.
+3. Theorem 4.3.3(3) to descend it to a unique skew-Hermitian rank-six
+   theta lift, with the prescribed six-dimensional parameter up to
+   the fixed theta splitting character.
+4. The compact-induction results cited in that same paragraph, together
+   with the local seesaw and Proposition 4.3.1, to obtain tau_q2 with
+   both the compact-induction property and
+   \(\operatorname{Hom}_{U(W_{6,q2})}
+   (\sigma_{0,q2}\otimes\omega_{q2}\otimes\tau_{q2},\mathbb C)
+   \ne0\).
+
+Those statements apply to q2 just as to q1. In particular no new
+supercuspidality criterion is being inferred from Hom nonvanishing.
+The original place p* keeps its avoiding good parameter from Lemma A.1.3.
+That parameter need not be supercuspidal on GL(6); Peng's original
+local construction already treats this case. The extra place does not
+replace or weaken any of its avoidance inequalities.
+
+Take Sigma to be the two infinite places together with p*, q1 and q2.
+Proposition 5.1.5 explicitly allows an arbitrary finite set Sigma
+containing a finite place. Its archimedean conditions remain exactly
+those checked in Peng's proof: the contragredient odd theta lift has
+lowest type det_1^4 det_2^(-3), and sigma0 has det_1^3 det_2^(-3),
+with multiplicity one. Each finite tau is compactly induced and has
+the required nonzero Hom on U(W6). Thus the proposition gives a single
+cuspidal sigma1 with all three prescribed finite local components and
+a nonzero Fourier–Jacobi period.
+
+Lemma 5.1.4 then gives a nonzero GGP period after the global theta lift
+to the fixed definite V7. The theta lifting results used by Peng give
+the same odd base change
+\[
+ \Pi_1=(\mathrm{BC}(\bar\sigma_1)\otimes\mu^{-1})\boxplus1.
+\]
+At each qi the splitting character cancels, leaving exactly the chosen
+six-block plus the trivial line. Its six-dimensional global constituent
+is cuspidal: its supercuspidal local component at q1 cannot occur in a
+proper global isobaric sum. No everywhere-tempered global theorem is
+needed for this argument. Temperedness is used locally at the GGP
+places and holds for the parameters just specified.
+
+* The two conjugate residual tests are compatible
+:PROPERTIES:
+:ID: org:01a23eab-b454-76a8-b961-00ba040975de
+:ADDED: [2026-12-03 Thu 18:29]
+:END:
+
+The two prescriptions must be made using conjugate identifications of
+the completions, rather than merely asserting that the groups are
+abstractly isomorphic. With that choice, inertia in one rational
+349-decomposition group tests both conjugate residual representations.
+On pro-seven inertia the six-block is scalar with primitive order-seven
+value and the added line is trivial. The original inducing finite-image
+representation has order prime to seven, so it contributes nothing on
+this pro-seven subgroup. Inversion by CM conjugation preserves the
+required primitive-order scalar ratio.
+
+For the separate wild-inertia test, the six eigencharacters on the first
+ramification quotient have exponents
+\(a\omega^j\), 0 <= j < 6, with a nonzero and omega of order six
+in the residue field of size 349. They are pairwise distinct and
+nonzero; the added line has exponent zero. The conjugate identification
+can be fixed in the local prescription itself, so the same nonzero
+trace direction works in both factors. Reduction at 29 preserves their
+orders because 349 is prime to 29. The cyclotomic character is trivial
+on this inertia. Thus there is one joint residual inertia pattern with
+seven distinct eigenvalues on each factor and cyclotomic value one.
+Chebotarev in the finite joint normal closure can transfer this pattern
+to split rational testing primes. This argument uses a joint finite
+representation; two separate applications of Chebotarev would not suffice.
+
+The =ej= + =tt= pass therefore settles the extra-place compatibility:
+the even singleton packets provide the missing fixed-group argument,
+and the explicit finite-set quantifier in Proposition 5.1.5 permits
+simultaneous prescription. The unresolved task is the ensuing integral
+boundary and reciprocity application, not a third-place globalization.
+
+* Source boundary
+:PROPERTIES:
+:ID: org:01a23eab-b454-76a8-b961-00b9279bc18d
+:ADDED: [2026-12-03 Thu 18:29]
+:END:
+
+- Peng, arXiv:2509.18615v1, depth =partial=: Theorem 4.2.1,
+  Proposition 4.3.1, Theorem 4.3.3, Definition 5.1.3, Lemma 5.1.4,
+  Proposition 5.1.5 including proof, proof of Theorem 5.1.8 through
+  construction of Pi1, and Lemmas A.1.1/A.1.3 with Definition A.1.2.
+  Cache SHA-256:
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- KMSW, arXiv:1409.3731v3, depth =partial=: local packet framework
+  and the generic/pure-inner scope around Theorem 1.7.1, as recorded
+  in the preceding cohomology audit. The connected-centralizer
+  specialization here is an application of that framework, not a
+  new classification theorem. Cache SHA-256:
+  =a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc=.
+- Internal input: C1308's two-place and inertia reports, depth =partial=
+  for the relevant local/global construction. The point count and
+  finite-inertia construction are imported, not newly computed here.
+  The compact-induction and supercuspidality references inside Peng
+  were not independently fetched; their application is imported from
+  the exact local-construction paragraph, not claimed as a full-text
+  audit of those underlying sources.
