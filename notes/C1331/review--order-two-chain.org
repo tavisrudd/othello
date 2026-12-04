@@ -1,0 +1,205 @@
+#+title: Independent review of the proposed order-two chain for 176c2
+#+date: 2026-12-03
+
+* Verdict and contribution
+:PROPERTIES:
+:ID: org:01a23ed1-42a6-71f9-9791-84c5cdfe1a18
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+The assembled implication survives this read: accepting the specified
+geometric comparison and reciprocity results and the C1308 certificates,
+it gives ord_{s=3} L(Sym^5 176c2,s)=2. I found no counterexample or
+identified failed hypothesis in the new joins. This is not an independent
+certification of every geometric input. In particular, it would overstate
+this review to say that the complete proof has now been independently
+verified from the construction of the Fano cycle through the potential map.
+
+The substantive contribution is a localized replacement for the deferred
+cohomology comparison, together with a uniform integral argument at 29.
+Neither a small central-value interval nor the seven-adic Selmer basis
+alone proves central vanishing. The proposed chain uses one nonzero
+rational 29-adic class, a rank-zero contradiction over a CM field, and
+three nonzero companion factors. It does not prove a leading-coefficient
+formula or the full Bloch–Kato conjecture.
+
+* Correctness: the weakest implications
+:PROPERTIES:
+:ID: org:01a23ed1-42a6-71f9-9791-84c4f4aa232a
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+** Nonzero integral specialization really can certify a rational class
+:PROPERTIES:
+:ID: org:01a23ed1-42a6-71f9-9791-84c37fa794df
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+The required direction is
+
+  nonzero graph evaluation of the reduction of z
+  => z is nonzero in H^1(Q,T)
+  => z is nonzero in H^1(Q,V).
+
+The first implication requires the geometric identification of the
+computed functional with specialization of the actual projected cycle.
+The second uses (V/T)^G=0, established in the report at 29 by the unit
+Frobenius determinant at 5. It is not a general implication from a
+nonzero torsion class to a nonzero rational class. Restriction to F
+then remains injective because corestriction composed with restriction
+is multiplication by four. The finite local conditions are a separate
+regulator input.
+
+There is no contradiction with H^1(Q_71,V)=0. The local integral class
+can be torsion and have nonzero reduction, although its rational local
+image is zero. No inverse specialization map, or rational local
+nonvanishing, is needed. Conversely, rational global nonvanishing does
+not imply detection by this particular finite-fibre functional. The
+proof uses only the valid forward implication.
+
+C1308's rational-pair report supplies more than a point-order assertion:
+it specifies the projector, half-trace, extension of the edge maps,
+arithmetic diagonal correction, and compatibility of pushforward and
+specialization. Those are the essential input to the calculation at 71.
+The numerical point (20,32) and its order cannot substitute for this
+identity. I checked the logical use of that identity; I did not independently
+rederive its arithmetic diagonal or replay the line enumeration.
+
+** Actual cohomology, rather than a list of eigenvalues
+:PROPERTIES:
+:ID: org:01a23ed1-42a6-71f9-9791-84c2ba1e0edc
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+Lee's Section 2 setup and Theorem 2.0.1 do cover the asserted split-prime
+relation without the strong-irreducibility hypothesis of his separate
+semisimplicity theorem. Properness removes the ordinary/intersection
+cohomology distinction. The compact real factor has zero cocharacter.
+The report correctly keeps the conjugate-place orientation and repeats
+the argument for each level rather than assuming one common testing prime.
+
+The reconstruction argument still does real work. Spectral containment
+alone would not determine multiplicities or extensions. Here the regular
+Hodge–Tate multiset determines torus multiplicities; the disconnected
+component argument must identify the finite-character discrepancies; and
+irreducibility of each resulting summand removes possible extensions
+inside its multiplicity space. The order-seven scalar is especially
+important for identifying the odd character line. I found no explicit
+counterexample satisfying all these extra hypotheses. This argument
+should be presented as a separate lemma in a publishable proof, not
+compressed into an appeal to Chebotarev.
+
+KMSW's introductory limitation is not an automatic obstruction: it
+expressly includes global generic parameters on Hermitian-space unitary
+groups. The reduction of every congruent parameter to that case, and
+the archimedean packet count, remain essential. The report states them;
+I have not independently reconstructed the complete packet classification.
+
+** The moving integral boundary is not supplied by rational isotypy
+:PROPERTIES:
+:ID: org:01a23ed1-42a6-71f9-9791-84c1c07eba9f
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+The fixed-image argument is valid on a fixed finite module when the
+period eigencharacter is included in the image algebra. A finite set of
+Hecke generators then gives one finite excluded set. This repairs the
+identified LTX24-v1 mismatch for the two fixed definite targets. It would
+not prove a uniform statement for varying source modules.
+
+The latter require the separate odd integral intertwiner and even
+multiplicity/deformation argument. The fixed-lattice quasi-inverse with
+loss 2a is valid after every additive functor. Coordinate extraction
+from a finite O/(t^m)-module preserves the maximal order, even when the
+multiplicity module is not free. These algebraic statements do not
+construct an Abel–Jacobi boundary.
+
+I checked Peng's actual Setup 3.7.2, Assumptions 3.7.3–5, and statements
+and adjacent proof passages of 3.7.6–8. Proposition 3.7.8(3) really puts
+the coefficient quotient inside singular cohomology and gives exponent
+equality there. Thus the assembled argument is not merely moving a
+quotient through a left-exact functor. The version-specific replacement,
+localized actual-representation comparison and concentration hypotheses
+must enter the geometric proof before that proposition is reused.
+The current reports explain these substitutions, but the underlying
+nearby-cycle and potential-map proof is accepted by reference here.
+
+* Global choices and final analytic implication
+:PROPERTIES:
+:ID: org:01a23ed1-42a6-71f9-9791-84c0e70be8e6
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+The global construction fixes the even space and period before the
+modulus and moving prime. The extra place above 349 has a singleton
+even packet; the spherical refinement also accounts for 29 and repairs
+the even good-place levels. The coherence correction is made on the
+skew-Hermitian side, followed by the global theta lift. A nonzero local
+Hom alone would not suffice, but the report explicitly retains compact
+induction, archimedean types and the global product construction. I found
+no new incompatibility; the local and global theta theorems are imported.
+
+The joint affine Chebotarev argument uses the same prime for cocycle
+detection and all five raising conditions. The fixed line has unsquared
+sign +1, which prevents cancellation when squaring the cocycle. Passing
+to the dual preserves the paired direct summands. All losses are fixed
+before m. These facts give an unbounded local pairing order and the
+reciprocity contradiction, assuming the geometric boundary input.
+
+Finally, Artin formalism gives L_F=L_1 L_3 L_{-11} L_{-33}.
+The three strict positive companion intervals exclude every other source
+of a central zero. Sign +1 for the completed original function gives
+even central order, and the certified nonzero second derivative bounds
+that order by two. Hence central vanishing implies exactly two. I read
+the contour-error argument and its conversion to L''; the stored numerical
+certificates and conductor computations are accepted, not replayed.
+
+* Exposition and editorial recommendation
+:PROPERTIES:
+:ID: org:01a23ed1-42a6-71f9-9791-84bf55f565bb
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+The current reports distinguish hypotheses from calculations better than
+a single assertion that Peng applies would. However, older report endings
+retain gates that later reports claim to close. Publication requires one
+ordered theorem with a dependency table distinguishing newly proved
+localized lemmas from imported geometric theorems and computer certificates.
+This is a major presentation requirement for an extraordinary claim.
+
+Recommendation: retain the working-proof status and proceed to a
+self-contained assembly for specialist review. This read provides no
+mathematical reason to reject the chain, but does not justify advertising
+an independently certified unconditional theorem. Lack of an independent
+reproof of an imported theorem is not itself a mathematical gap. The
+remaining review priority is the actual graph specialization identity and
+the localized substitutions through the potential-map proof, not another
+central-value computation.
+
+* Reading boundary and closeout
+:PROPERTIES:
+:ID: org:01a23ed1-42a5-776f-bf27-17058bfdb0c8
+:ADDED: [2026-12-03 Thu 19:10]
+:END:
+
+Read all eight linked C1331 reports and its card. Read C1308's reports on
+the class at 29, rational pair at 97, and CM transfer; read the local
+conditions and analytic-certification sections of its Selmer/central-value
+report. No manuscript, source, certificate or task-state changes were made.
+
+Primary sources checked partially: Peng arXiv:2509.18615v1, Section 3.7
+passages listed above (cache SHA-256
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664;
+https://arxiv.org/html/2509.18615v1); Lee's cached author-page semi.pdf,
+Section 2 setup and Theorem 2.0.1; KMSW arXiv:1409.3731, introductory
+scope paragraph. Other external inputs were read through the internal
+reports and are accepted by reference, not independently audited here.
+No external source was read completely.
+
+The ej+tt pass settles the apparent conflict between nonzero finite-fibre
+detection and vanishing rational local cohomology. It also isolates why
+fixed-target Hecke generation cannot be repurposed for moving lattices.
+The remaining uncertainty is the depth of independent verification of
+the two geometric interfaces just identified; no numerical mystery or
+actual counterexample was found. One combined tool response was truncated;
+the affected reports were subsequently read individually.
