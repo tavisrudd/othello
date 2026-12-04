@@ -1,0 +1,345 @@
+#+title: C1331 — Rational localized unitary cohomology at 29
+#+date: 2026-12-03
+
+* Result and boundary of the audit
+:PROPERTIES:
+:ID: org:01a23e9f-ef08-75da-91da-7efa100ed844
+:ADDED: [2026-12-03 Thu 18:16]
+:END:
+
+The rational cohomology comparison can be reduced to a precise local
+residual specification, without assuming Peng's deferred general
+Hypothesis 3.2.3. Under that specification, the argument below identifies
+actual Galois representations for every contributing characteristic-zero
+constituent, not just the original eigenpacket. Lee's theorem applies to
+the required group and levels. Its separate strong-irreducibility
+hypothesis is not a hypothesis of the Eichler–Shimura relation used here.
+
+This is a conditional comparison theorem. It assumes existence of the
+odd auxiliary automorphic system with the local residual properties
+specified below. It does not prove its simultaneous global construction,
+torsion concentration, or the uniform integral boundary comparison in
+Peng's reciprocity argument. Those are distinct gates for central
+vanishing. No conclusion about integral cohomology follows merely from
+the rational comparison proved here.
+
+The added value over C1308 is the explicit quantifier over all levels and
+congruent constituents, the separation of Lee's two different theorems,
+and a check that the relevant multiplicity formula lies within the
+proved generic pure-inner case of KMSW. Chen–Zou's full-spectrum input
+also has the requisite rank bound here. There is no identified failed
+hypothesis in these applications. Six external primary sources were
+read at =partial= depth, none in full; the ledger records the passages.
+
+* Exact comparison statement
+:PROPERTIES:
+:ID: org:01a23e9f-ef08-75da-91da-7ef9b1a03f2a
+:ADDED: [2026-12-03 Thu 18:16]
+:END:
+
+Let \(F^+=\mathbb Q(\sqrt3)\), \(F=F^+(\sqrt{-11})\), and
+\(\ell=29\). Fix an embedding of F into the complex numbers and the
+coefficient identification used by Peng. For \(N=6,7\), let V be any
+standard indefinite Hermitian F-space occurring in the construction:
+its signatures are \((N-1,1)\) at the distinguished real place and
+\((N,0)\) at the other. Write
+\[
+ G_V=\operatorname{Res}_{F^+/\mathbb Q}U(V),\qquad
+ W_V(\pi_f)=\operatorname{Hom}_{G_V(\mathbb A_f)}
+ \left(\iota\pi_f,\varinjlim_K
+ H^{N-1}_{\rm et}(\operatorname{Sh}_K(V)_{\bar F},
+ \overline{\mathbb Q}_{29})\right).
+\]
+The limit is over neat compact open levels. The Shimura datum is
+\(h(z)=(\operatorname{diag}(1,\ldots,1,\bar z/z),1)\), with the
+second entry the entire compact real factor. Put
+\(D_\pi=\rho_{\mathrm{BC}(\pi),29}\) in Peng's equation (3.1).
+
+Assume the following residual specifications.
+
+1. The even system is the given absolutely irreducible rank-six
+   symmetric-fifth system modulo 29.
+2. The odd system has semisimplification \(\bar R\oplus\bar\chi\),
+   with \(\bar R\) absolutely irreducible of dimension six. At one
+   fixed inert auxiliary place q over 349, its six-dimensional block
+   remains locally absolutely irreducible. There is an element h in
+   pro-seven inertia at q with residual spectrum
+   \((\bar a\bar\zeta,\ldots,\bar a\bar\zeta,\bar a)\),
+   where \(\bar\zeta\) has order seven and the last eigenvalue is
+   the residual character. The construction proposed in C1308 has
+   \(\bar a=1\).
+
+For each N, take *every* standard pair \((V,\pi)\) whose spherical
+Hecke eigenvalues are congruent to the designated system outside a
+finite set containing the fixed ramification, the coefficient place,
+and the moving level prime. Congruence is in Peng, Definition 3.4.4.
+The finite excluded set may depend on the level. Then:
+
+- If \(\mathrm{BC}(\pi)\) is cuspidal,
+  \(W_V(\pi_f)\simeq D_\pi^c\).
+- If it is almost cuspidal, N is seven and
+  \(D_\pi=R_\pi\oplus\chi_\pi\), with R irreducible of dimension
+  six. The two finite parts obtained by exchanging the appropriate
+  packet member at q have multiplicity spaces \(R_\pi^c\) and
+  \(\chi_\pi^c\), one each.
+
+These are isomorphisms of actual representations over
+\(\overline{\mathbb Q}_{29}\), not just identities of Euler factors.
+At a finite level K the corresponding contribution is
+\(\pi_f^K\otimes W_V(\pi_f)\). In the almost-cuspidal case the
+invariant dimensions of the two packet members can differ or vanish.
+The theorem asserts no equality of those dimensions and no integral
+isomorphism with a denominator independent of K.
+
+* Geometry, levels and the Frobenius relation
+:PROPERTIES:
+:ID: org:01a23e9f-ef08-75da-91da-7ef8d3e837f4
+:ADDED: [2026-12-03 Thu 18:16]
+:END:
+
+Definiteness at the second real place excludes a nonzero global isotropic
+vector. The unitary groups have F+-rank zero; the Shimura varieties are
+proper. For every neat K, ordinary and intersection cohomology coincide.
+This remains true for every nearby inner form in the level-raising
+construction because its archimedean signatures have not changed.
+
+The common-rational-similitude unitary datum has Hodge lifts
+\(\operatorname{diag}(z,\ldots,z,\bar z)\) and \(zI\), with common
+multiplier \(z\bar z\). Its adjoint datum is that of \(G_V\), and
+its derived group is the same restriction of scalars of SU(V).
+This supplies the abelian-type condition for Lee, Section 2.
+
+Fix any one K and one eigenpacket at that level. Choose a rational prime
+p > 2, p != 29, outside the level and ramification, split completely
+in F. Then \(G_{V,\mathbb Q_p}\simeq\mathrm{GL}_N\times
+\mathrm{GL}_N\), Kp is product hyperspecial, and the local reflex
+field is \(\mathbb Q_p\). Trivial coefficients meet Lee's condition
+on \(Z(\mathbb Q)\cap K\). Lee, Theorem 2.0.1, gives two commuting
+partial geometric Frobenii, commuting with the Hecke actions; their
+product is geometric Frobenius. Each satisfies its Hecke polynomial.
+The compact factor has zero cocharacter, so its polynomial is X-1 and
+its operator is the identity. The distinguished polynomial has degree N,
+with the factor \(p^{(N-1)/2}\) in Lee's equation (2.11.3).
+
+The conjugate-place convention must be retained. The datum above uses
+\(\bar z/z\), and the representation on its cohomology is \(D^c\),
+not D in Peng's notation. This agrees with the independently proved
+rank-one case in Liu–Tian–Xiao–Zhang–Zhu, Proposition 3.2.11.
+One can check the orientation without assuming the higher-rank comparison:
+finite-order determinant characters act by multiplication by character
+functions on the tower. Reciprocity on the rank-one canonical model
+says this twists Galois action by the conjugate base-change character.
+The opposite Satake orientation would twist by its inverse. At a fixed
+split prime these characters have values of arbitrarily large finite
+order. If both orientations were valid, one eigenvalue and all its
+multiples by powers of that squared character value would lie among
+N roots; a value of order greater than N contradicts this.
+
+The unbounded-order assertion uses the norm-one torus, not a conjecture
+about automorphic periods. Its local uniformizer has opposite nonzero
+valuations at the two CM places. Global norm-one units form a finite
+group. If a fixed power died in every finite ray quotient, the possible
+global witnesses would have fixed valuations and differ by one of those
+finitely many units. Shrinking the level at another place excludes all
+those witnesses. Thus no uniform exponent kills the local uniformizer
+in every finite quotient, and finite characters detect unbounded orders.
+
+Consequently every eigenvalue of geometric Frobenius on W occurs on
+\(D^c\). All degree-one places of the Galois field F can be used:
+their rational primes split completely. Higher-degree places have
+Dirichlet density zero in F, so the usable Frobenii are dense in
+\(G_F\) by Chebotarev, after removing any finite set. Spectral
+containment is closed: if d = dim W, it is equivalent to divisibility
+of \(\det(X-W(g))\) into \(\det(X-D^c(g))^d\). Hence
+\(W\preceq D^c\) on every element of \(G_F\).
+
+This proof is repeated for each finite level. It needs neither one
+fixed testing prime for all levels nor a uniform exceptional set. This
+is the precise reason arbitrary deeper levels do not obstruct the
+*rational* comparison. No strong-irreducibility assumption was used:
+Lee's Theorem 1.0.1 is a different semisimplicity theorem and is not
+being invoked.
+
+* Every congruent parameter and the packet dimensions
+:PROPERTIES:
+:ID: org:01a23e9f-ef08-75da-91da-7ef79375066f
+:ADDED: [2026-12-03 Thu 18:16]
+:END:
+
+Peng, Lemma 3.4.6, applies with the specified residual constituents.
+It makes every congruent base change relevant: cuspidal in rank six,
+and cuspidal or a six-dimensional cusp plus a character in rank seven.
+The exclusion of other Arthur blocks can also be seen from the residual
+sizes: an SL2-block of length greater than one contributes several
+proper smaller compatible constituents and cannot contain the required
+irreducible residual block of dimension six inside a total dimension
+six or seven.
+
+This use does not assume Hypothesis 3.2.3. The existence/classification
+input is Peng, Proposition 3.2.2 and the spectrum theorem of Chen–Zou.
+Their rank-at-most-one framework covers these groups because their
+F+-rank is zero. Once relevance is known the parameters are generic.
+The required groups are pure inner forms of the quasi-split unitary
+group, since they arise from Hermitian spaces. KMSW explicitly proves
+its global multiplicity formula for generic parameters on pure inner
+twists, despite marking its broader Theorem 1.7.1 with a caveat.
+Chen–Zou, Theorem 2.6, gives the same multiplicity-one conclusion for
+the generic part.
+
+For a cuspidal global parameter the component group modulo the center
+is trivial. Fixing the finite part therefore permits every one of the
+N discrete-series members at the noncompact real place, each once;
+the other real place has the trivial coefficient-compatible member.
+Their relative Lie algebra cohomology contributes one line in each
+bidegree \((j,N-1-j)\). Comparison with de Rham cohomology gives the
+regular Hodge–Tate multiset of D on W, with dimension N. This argument
+can be made at any level with nonzero invariants, extracting the
+multiplicity space by the semisimple finite Hecke action.
+
+For the almost-cuspidal rank-seven parameter the global component group
+modulo the center has order two. The character constituent singles out
+one of the seven real parameter coordinates. The two possible global
+signs select respectively that one negative-coordinate label and its
+six complements. At q the local six-block is irreducible and the
+parameter is six plus one. Fixing the pure inner form fixes the product
+of its two component signs. Exchanging the two packet members reverses
+the remaining sign. It selects the complementary archimedean labels
+without changing the other finite components. The two multiplicity
+spaces therefore have dimensions one and six, and their combined
+Hodge–Tate multiset is the regular multiset of \(R\oplus\chi\).
+The exchange is a statement in the full tower. It does not guarantee
+that both members have invariants at a given level.
+
+* Irreducibility at 29 and reconstruction of actual representations
+:PROPERTIES:
+:ID: org:01a23e9f-ef08-75da-91da-7ef6e539664d
+:ADDED: [2026-12-03 Thu 18:16]
+:END:
+
+Residual irreducibility immediately gives irreducibility of every
+rank-six lift. For rank seven, a reducible semisimple lift would have
+constituent dimensions six and one. A character constituent is de Rham
+and unramified almost everywhere, so it has a compatible algebraic
+Hecke-character realization. If the automorphic base change is cuspidal,
+Patrikis–Taylor, Theorem D, supplies an irreducible realization at a
+second coefficient prime, chosen away from 7 and 349. Equality of
+unramified compatible polynomials makes the character a weak
+ eigencharacter of that realization at every group element.
+
+The prescribed pro-seven element excludes such a weak character.
+After division by the character, its operator is
+\(\operatorname{diag}(\zeta I_6,1)\). This spectrum persists in
+characteristic zero: the kernel of reduction is pro-29 and has no
+nontrivial pro-seven subgroup. Local-global compatibility transports
+the same finite inertia spectrum to the other coefficient prime.
+For any g, the polynomial
+\[
+ f_g(t)=\det(1-D(g)\operatorname{diag}(tI_6,1))
+\]
+has degree at most six and vanishes at all seven powers of zeta, because
+the character is a weak eigencharacter. It is identically zero. Its
+constant term says \(e^*D(g)e=1\), where e is the last basis vector.
+Thus \(e^*\) is an invariant nonzero functional on the span of the
+orbit of e. The trivial character is a subquotient, contradicting
+irreducibility at the second prime. Hence every cuspidal rank-seven
+lift is irreducible at 29 as well.
+
+For completeness, spectral containment must recover multiplicities and
+disconnected monodromy; equality of eigenvalue sets alone is insufficient.
+Take the joint reductive Zariski closure of the semisimplifications of
+W and D. On a maximal torus of its identity component, spectral
+containment makes each weight of W a weight of D. The Hodge–Tate
+cocharacter separates all weights of D because its Hodge–Tate weights
+are distinct. Equality of Hodge–Tate multisets therefore gives equality
+of torus weights *with multiplicities*, and isomorphism on the identity
+component.
+
+If D is irreducible, its restriction to the identity component is
+multiplicity free, and the components permute its irreducible summands
+transitively. A candidate with the same restriction is irreducible too.
+On the stabilizer of one summand its action can differ only by a finite
+character. Choose a component representative preserving a Borel and
+torus. On the highest-weight line the two actions are
+\(a\lambda(t)\) and \(b\lambda(t)\). Spectral containment for all t
+forces a weight orbit whose average is lambda. The highest weights,
+under the full torus normalizer, have equal norm for an invariant
+positive-definite form; all other weights lie in their convex hull.
+Thus lambda is an exposed vertex. The orbit must be the single weight
+lambda, so a = b. The stabilizer actions coincide; induction gives
+isomorphism on the full disconnected group. An irreducible
+semisimplification is already an irreducible actual representation.
+
+In the six-plus-one case apply the same argument to the direct sum of
+the two complementary W spaces. The one-dimensional space restricts
+to the character on the identity component: otherwise its invariant
+weight line would give an invariant line in the irreducible six-block,
+contrary to dimension and regularity. For the disconnected components,
+translate the weight hull by the character weight and use the preceding
+exposed-vertex argument for the six-block. Finally the pro-seven scalar
+separates the possible finite character discrepancy on the one-dimensional
+space: a nontrivial discrepancy at any g, tested on seven elements gh^j,
+would force seven distinct eigenvalues in the six-dimensional block.
+Thus the line is the specified character as well. This proves both
+actual-representation assertions in the comparison statement.
+
+* What is still required for analytic vanishing
+:PROPERTIES:
+:ID: org:01a23e9f-ef08-75da-91da-7ef5d585e027
+:ADDED: [2026-12-03 Thu 18:16]
+:END:
+
+The rational comparison is not the final reciprocity theorem. The parent
+argument must still verify the following, separately.
+
+1. The chosen auxiliary global representation has the local residual
+   specification used here and the simultaneous genericity conditions at
+   both real-field factors. This report treats that specification as an
+   input; it does not construct the global period.
+2. Every use of Hypothesis 3.2.3 in Peng at the chosen localization
+   involves exactly the standard pairs covered here. The rational
+   statement allows arbitrary neat levels and excluded finite sets,
+   but the specific functorial maps still need identification.
+3. The singular boundary, Hecke quotient and fixed odd-factor projection
+   commute with the required integral operations with bounded loss.
+   Finite-level rational decompositions alone do not bound denominators
+   uniformly in a moving level or a growing modulus.
+
+The =ej= + =tt= pass removes one unnecessary obstacle: proving Lee's
+strong-irreducibility hypothesis for every congruent odd lift is not
+needed. Its geometric polynomial relation and the separate reconstruction
+argument do the work. The genuine remaining mystery is integral and
+global compatibility, not whether a proper unitary group of these
+signatures is covered by Lee's geometric theorem.
+
+* Source ledger and reading limits
+:PROPERTIES:
+:ID: org:01a23e9f-ef08-75da-91da-7ef42f37c71e
+:ADDED: [2026-12-03 Thu 18:16]
+:END:
+
+All six sources below have depth =partial=. They were read from cached
+PDF text extractions. No computational certificate or integral cohomology
+calculation was run. Internal C1308 comparison and inertia reports were
+read in full; the joint-period report was consulted for its statement
+and dependency boundary. Existing reports were tested against the
+primary passages rather than treated as independent confirmations.
+
+| Source/version | Passages read | Cache key |
+|----------------+---------------+-----------|
+| Peng, arXiv v1 | Sections 3.2 and 3.4, especially Definitions 3.2.1 and 3.4.4, Proposition 3.2.2, Hypothesis 3.2.3, Proposition 3.2.4, Assumptions 3.4.2–3 and Lemma 3.4.6 with proof. | arXiv:2509.18615 |
+| Lee, author-page semi.pdf, cached 2026-12-03 | Introduction Theorems 1.0.1 and 1.0.4; Section 2 setup and Theorem 2.0.1; Section 2.11 through equation (2.11.3). | web:siyinglee-semi |
+| Liu–Tian–Xiao–Zhang–Zhu, cached arXiv preprint | Section 3.2 datum, Hypothesis 3.2.10 and Proposition 3.2.11, including rank-one normalization and deferred higher-rank proof. | arXiv:1912.11942 |
+| KMSW, arXiv v3 | Introduction's scope caveat, Theorem 1.7.1, preceding global character definition, following caveat and Remark 1.7.2. | arXiv:1409.3731 |
+| Chen–Zou, arXiv v3, 21 October 2024 | Introduction scope, Theorem 2.6 and Remark 2.7, Corollary 7.6; no audit of the trace-formula proof. | arXiv:2103.07956 |
+| Patrikis–Taylor, cached arXiv preprint | Introduction and Theorem D: positive-density irreducible companions for polarizable regular algebraic cuspidal representations. | arXiv:1307.1640 |
+
+SHA-256 identities in the same order:
+
+#+begin_example
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
+5f5a02dd1b512f32639a5b88e576f303e696db0ff15988d2ccfd95fe04956d7a
+84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86
+a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc
+e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5
+518b7b1c5dd353eceb645066d9749f25aa638536537ea776d94876501ead1f0a
+#+end_example
