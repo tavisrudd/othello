@@ -1,0 +1,124 @@
+#+title: Five conic pins complete the interleaved ternary decet
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23e80-368e-710a-a157-a99eb2abda9c
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+One five-pin fibre supplies both residual Hodge directions on the
+[[file:report--mixed-pin-witness.org][interleaved ternary decet]]. Its five
+pinned multiplicity rows lie on a conic in a three-dimensional subspace.
+Prescribing the images of the other five rows in the two-dimensional
+quotient leaves a linear determinant family. Saturating that linear image
+and reducing gives the exact span of actual primitive association classes
+from the fibre.
+
+Keep the affine slopes and depths
+\[
+ t=(0,1,2,3,4,5,12,7,8,9),\qquad d=(8,9,10,8,9,10,3,3,3,3)
+\]
+at the prime three. Proper products have residual rank 39, and adding the
+quartic Veronese brings it to 40 in the 42-dimensional Hodge lattice. For
+each of the 252 choices of five labelled pins, the checker computes the
+rational dimension of the fibre and the rank it adds to this rank-40
+span. Both quotient prescriptions tested give rational dimension nine
+in every placement. Their residual ranks differ.
+
+| Free-row quotient projection | Rank 0 | Rank 1 | Rank 2 |
+|------------------------------+--------+--------+--------|
+| \((1,t_i)\)                   |    220 |     28 |      4 |
+| \((1,t_i^2)\)                 |    252 |      0 |      0 |
+
+For \((1,t_i)\), the four complete placements have either core
+\(\{1,4,8,9\}\) or \(\{2,3,5,6\}\), with slot 7 or 10 as the fifth
+pin. Pinning slots 1, 4, 7, 8 and 9 gives an explicit pair of
+primitive association classes. Their determinants have content valuations
+20 and 17 at three, and their reductions raise the rank successively
+from 40 to 41 and 42. The [[file:five-pin-quotient-fibres.out][certificate]]
+gives their free-row coordinates and all nonzero primitive word residues.
+The [[file:../C1311/report--grassmannian-normalization.org][balancing theorem]]
+realizes the two primitive lines by projected abelian fivefolds.
+
+* Why saturation computes the full fibre
+:PROPERTIES:
+:ID: org:01a23e80-368e-710a-a157-a99d007c1373
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Split multiplicity space as \(W\oplus U\), with dimensions three and two.
+At each pin set the multiplicity row to \((1,t_i,t_i^2,0,0)\). At each free
+slot choose an arbitrary \(w_i\in W\) with the prescribed projection
+\(q_i\in U\). In every word determinant the pinned rows lie in
+\(W\otimes V\), where \(V\) is the binary test space. This block has dimension
+six, and the quotient block \(U\otimes V\) has dimension four. In the
+Laplace expansion exactly one free row contributes its \(W\)-component.
+Consequently the whole tensor is a homogeneous linear function of the five
+\(w_i\).
+
+For any linear map \(A:U\to W\), the transformation
+\((w,q)\mapsto(w+Aq,q)\) has determinant one and fixes the pins.
+Its action on multiplicity space preserves every word determinant.
+The last two free projections are independent for each prescription
+because the slopes are distinct and nonnegative. There is therefore a
+unique shear making both associated \(W\)-components zero. The first
+three free slots retain nine scalar parameters. Their coordinate vectors
+give the nine columns of the determinant map.
+
+A nonzero vector in the rational image is itself the determinant for a
+rational parameter vector. Its primitive line is consequently geometric.
+In the selected word coordinates, Hermite normal form computes a basis
+of the intersection of the rational image with the integer coordinate
+lattice. Localizing this basis at three computes the required saturation. Normalizing an individual
+nonzero vector by its content gives a primitive vector of that lattice.
+The basis obtained by saturation is reached by explicit parameter
+choices, so the resulting residual ranks are both attained and upper
+bounds. The same argument for the linear map over the 3-adic field
+gives the same ranks over the local lattice.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a23e80-368e-710a-a157-a99c67159aa2
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+From the repository root, with PARI/GP 2.17.3, run
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/five-pin-quotient-fibres.gp > /tmp/c1320-five-pin-quotient-fibres.out
+cmp /tmp/c1320-five-pin-quotient-fibres.out notes/C1320/five-pin-quotient-fibres.out
+sha256sum -c notes/C1320/five-pin-quotient-fibres.sha256
+#+end_src
+
+The shared word routines construct the saturated local matching bases
+and proper products over all 2+8 and 4+6 splits. The checker uses 42
+word coordinates with a unit minor to identify the local lattice with
+its coordinate lattice. It keeps the change-of-basis matrix of the
+saturation to recover rational parameters. Clearing their denominators
+scales the image by the same factor, by homogeneity. Each witness is
+then checked using all 1,024 words in each of two ways. One computes the
+full determinant directly. The other sums signed products of the six-row
+and four-row determinants from the splitting above. The checker verifies
+equality and reconstructs the complete word vector from the independent
+matching basis before reducing the actual primitive vector. Word indices
+are one plus the bitmask of the transverse slots, with the first slot
+the low bit. In the certificate, the 15 parameters list five consecutive
+triples of \(W\)-coordinates in increasing free-slot order. The last two
+triples are zero in the shear gauge. The checksum manifest covers the
+checker (4,455 bytes), its certificate (895 bytes), the shared word
+routines (1,301 bytes), and the matching generator (7,283 bytes). The
+trusted arithmetic is exact PARI/GP linear algebra.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23e80-368e-710a-a157-a99b81641c77
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+The linearization explains why saturation yields actual witnesses with
+fixed quotient projections. It does not yet explain why squaring the
+slopes in the projection removes every residual direction on this
+configuration. The two tested projection prescriptions are specific to
+this marked input. Generation at arbitrary local configurations remains
+open.
