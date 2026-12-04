@@ -1,0 +1,5 @@
+Ergodis ranks mod 7: Sym^5(T)-1 = 5, conifold T-1 = 1
+j-map, both short coefficients and twist square class: exact rational identities
+176c2 at 5: group order = 9 ; target cover cubic mod 5 values = 1 2 1 4 2
+target marked field: cubic root plus sqrt(3); CM t=-3, twist class -11
+CM sunrise short model: y^2 = x^3 - 15x + 22

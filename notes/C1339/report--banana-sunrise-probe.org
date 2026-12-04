@@ -1,0 +1,71 @@
+#+title: Which sunrise periods transfer to the Fano height problem?
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2430f-c368-75c2-acc9-746aa16226c7
+:ADDED: [2026-12-04 Fri 14:57]
+:END:
+
+[Proved] No-go for evaluating the archimedean height entries from a known banana amplitude. There is an explicit map from the sunrise modular curve to the Fano elliptic parameter. After a quadratic twist it transports the elliptic periods and their fifth symmetric power. The six-loop banana has different monodromy. The lower-loop amplitudes have their own cycle-specific differential equations. The self-reciprocal Fano height anchor lifts to a smooth sunrise fibre with rational parameter −3; it supplies a check on a future height calculation.
+
+* Which symmetric power occurs?
+:PROPERTIES:
+:ID: org:01a2430f-c368-75c2-acc9-746903b2c9df
+:ADDED: [2026-12-04 Fri 14:57]
+:END:
+
+[Imported] In two space-time dimensions the equal-mass two-loop sunrise has rank-two elliptic periods. In the Bloch–Vanhove coordinate t, let d=t(t−1)(t−9). Its periods solve L₂ y=(d y′)′+(t−3)y=0. In their normalization the sunrise amplitude solves L₂ J=−6. Bloch–Kerr–Vanhove identify the three-loop homogeneous K3 system with a symmetric square after the modular parametrization. Their amplitude comes from a higher Chow class in motivic cohomology H³_M(K3,ℚ(3)), with a specified toric symbol and regulator. Both the differential equation and its integration data use that class. [[https://arxiv.org/pdf/1309.5865#page=12][Bloch–Vanhove, §§4–5, equations (4.13) and (5.1)]], [[https://arxiv.org/pdf/1406.2664][Bloch–Kerr–Vanhove, §§2.3, 3.2, 4.3 and 5.1]].
+
+[Imported] A different symmetric power occurs at every loop order: the Bessel series is raised to the (ℓ+1)st power /before/ two Borel transformations. These transformations change the differential operator. From four loops the banana operators already have nonconstant higher invariants; the six-loop operator uses two. [[https://arxiv.org/pdf/2008.10574][Bönisch–Fischbach–Klemm–Nega–Safari, (2.10) and §3.1]], [[https://arxiv.org/pdf/2212.08908][Pögel–Wang–Weinzierl, §§3.2 and 7]].
+
+[Proved from local monodromy] The six-loop homogeneous period system has a conifold at inverse momentum s=1/49. It has exactly one logarithmic solution there. Its monodromy is T=1+N with N²=0 and rank N=1. This description concerns the six maximal-cut periods themselves. By contrast, a nontrivial unipotent in a rank-two elliptic system acts on Sym⁵ as translation on polynomials of degree at most five. Its fixed space consists of the constants, so rank(T−1)=5. A semisimple matrix stays semisimple on Sym⁵. Finite ramification replaces the conifold matrix by 1+eN in characteristic zero; on the elliptic side one may likewise take a power killing the semisimple part. Neither a finite cover nor a scalar twist can reconcile these ranks. The same test works at every even loop order ℓ≥4, with elliptic rank ℓ−1 for T−1. It gives no such conclusion after finite cover for the order-two reflections at odd loop order. [[https://arxiv.org/pdf/2108.05310][Bönisch–Duhr–Fischbach–Klemm–Nega, §2.3 after (2.43), and §3.2 on conifold monodromy]].
+
+* The exact modular correspondence and its fields
+:PROPERTIES:
+:ID: org:01a2430f-c368-75c2-acc9-74689144f90d
+:ADDED: [2026-12-04 Fri 14:57]
+:END:
+
+[Proved] In the Stage 6 target convention E_z has j=(z+27)(z+243)³/z³. The sunrise model is y²=x(x²+a x+t), with a=(t²−6t−3)/4. The degree-three forgetful map from X₁(6) to X₀(3) is
+\[
+ z=729(t-1)/[t^2(t-9)] .
+\]
+Indeed substitution gives the sunrise j-function in (4.7). It sends the width-one cusp t=9 to z=∞, preserves the elliptic curve and its distinguished three-line on coarse moduli, and forgets its two-line (three choices). The reciprocal coordinate is 729/z. To compare the actual Weierstrass families, put δ=−2916(t−3)(z−5)/[t²(t−9)]. Translation of x to eliminate x² gives short coefficients a₄,a₆ for sunrise; the target has coefficients δ²a₄,δ³a₆. Equivalently δ(t−3)²=−108(z−5)(z+27). This exhibits the sign that survives a coarse modular comparison. [[file:../C1307/report--elliptic-factor.org][Target model]], [[https://arxiv.org/pdf/1309.5865][Bloch–Vanhove, (4.5)–(4.7), Lemma 4.11 and (4.17)]].
+
+| Fano fibre | Sunrise parameter and model comparison |
+|------------+-----------------------------------------|
+| z=−11, 176c2 | 11t³−99t²+729t−729=0 is irreducible modulo 5. A root defines a cubic parameter field. There δ has square class 3. Adjoining √3 gives an isomorphism of the elliptic models. |
+| z=27, self-reciprocal | The parameter polynomial is (t+3)(t²−12t+9). At the rational point t=−3 the sunrise short model is y²=x³−15x+22, with j=54000. The target is its −11 twist, since δ=−11·18². |
+
+[Proved] No elliptic curve ℚ-isogenous to 176c2 occurs as a smooth rational sunrise fibre. Such a fibre has rational six-torsion. The minimal equation y²=x³−x²−77x+289 has nine points over 𝔽₅ including infinity. Every ℚ-isogenous curve has good reduction and the same point count at five, so none has rational two-torsion. Quadratic twists preserve the Galois module of two-torsion, giving the same exclusion even up to twist of each curve. This local proof covers the whole isogeny class without an isogeny table.
+
+* Transferable method and boundary data
+:PROPERTIES:
+:ID: org:01a2430f-c368-75c2-acc9-74679feb8112
+:ADDED: [2026-12-04 Fri 14:57]
+:END:
+
+[Proved reduction] Over the common cover with the twist trivialized, take two elliptic periods y₀,y₁ of L₂ and τ=y₁/y₀. The six functions y₀^(5−k)y₁^k, 0≤k≤5, give the homogeneous period basis in the sunrise differential frame. For a projected Fano lift let G be its pairing with e⁵ in the normalized period frame of Stage 6 and let I be its canonical derivative coefficient. With q₀=Q(e⁵,b⁵) for the fixed alternating polarization, Stage 6 gives G⁽⁶⁾=5! q₀ I in τ. On a simply connected disk this yields the concrete Eichler-type quadrature
+\[
+ G(\tau)=P_5(\tau)+q_0\int_{\tau_*}^{\tau}(\tau-v)^5 I(v)\,dv .
+\]
+The polynomial P₅ accounts for the six local integration constants. It is distinct from the degree-at-most-five polynomial in z parametrizing the unknown *source* I_A; Fricke then determines I_B. A period or relative-chain calculation on the marked Fano surfaces is needed to determine that source. Pulling back along z(t) does not remove the twist signs at the ordinary values 5 and 729/5: the coarse cover there is unramified. The Fano invariant takes values in Sym⁵ H¹(3), of weight −1. A correspondence of the pure elliptic variations supplies no equality of mixed extensions. Finally the derivative of the real lift and its metric enter the height; even a determination of I alone does not give its curvature pointwise. [[file:report--family-height-probe.org][Stage 6 differential, real-lift counterexample and normalized curvature (1)]].
+
+[Proved] At t=−3 the sunrise operator is ordinary: d(−3)≠0. In the compatible norm-one frame the archimedean /mixed height/ there is zero. This fixes the additive constant once its Poisson source and complete boundary data are known. It supplies none of the six holomorphic initial values as a direct equality. In particular it asserts neither G(τ*)=0 nor vanishing of either Fano class. The diagonal height relation at z=27 is global and leaves an absolute value undetermined.
+
+[Proved local strengthening] On a sufficiently small real interval around t=−3 the real parameter z(t) remains strictly between 5 and 729/5, so u²=(5z−729)/(z−5)<0. Conjugation therefore sends u to −u throughout that interval. Away from exceptional fibres the same norm-one frame satisfies conjugate(g)=1/g after identifying the two markings on the real elliptic target. Haar invariance shows that the mixed height vanishes on the entire interval. This supplies a check on an implementation. Values on a real arc alone do not uniquely continue a real Poisson solution without global boundary conditions, and the target u=7 lies off the fixed locus.
+
+* Mystery ledger and replay
+:PROPERTIES:
+:ID: org:01a2430f-c368-75c2-acc9-7466048ad630
+:ADDED: [2026-12-04 Fri 14:57]
+:END:
+
+| Question | Disposition |
+|----------+-------------|
+| Why do rank and symmetric-power terminology coincide? | The rank-six conifold and the rank-six elliptic fifth power have different Jordan blocks. The all-loop symmetric-power construction acts earlier on a Bessel series. |
+| Which datum survives the modular change of variables? | The elliptic homogeneous solutions transfer explicitly over the twist field. The missing datum is the inhomogeneous Fano extension, already a finite coefficient problem in Stage 6. |
+| Which measurement could justify reopening the height route? | Derive the normalized source from the relative Fano chain, identify its real lift, and test the resulting mixed potential on the smooth zero arc. No banana special value or diagonal normalization has been imported. |
+
+[[file:stage6b-sunrise/README.md][Exact replay]] uses native Ergodis for the two rank controls, then rational arithmetic for the curve identities and both specializations. The characteristic-zero monodromy proof uses the published homogeneous threshold behaviour. Literature links above identify the sections actually consulted; this is a feasibility decision for these constructions, with no claim about all possible Feynman representations of a Fano height.

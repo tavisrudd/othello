@@ -671,10 +671,15 @@ open. Placement decision (Tavis, 2026-12-04): the consolidated heights work
 becomes a short standalone follow-up note, not part of Paper B; drafting
 waits until the archimedean route is settled or abandoned.
 
-* TODO Stage 6b: banana/sunrise check for the family route
+* DONE Stage 6b: banana/sunrise check for the family route
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 15:00]
 :ID: org:01a2430b-835c-74c7-8bda-47914a984b16
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 14:57] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. Hypothesis (supervisor recollection, unverified):
@@ -691,3 +696,5 @@ function of Stage 6, or its curvature, along our pencil? (4) can the
 z = 27 anchor serve as their boundary condition? Gate: a short report with
 a go/no-go for using banana technology for the archimedean entries. Budget
 about two hours.
+
+[2026-12-04] [[file:report--banana-sunrise-probe.org][Sunrise correspondence and monodromy test]]. A degree-three modular map and explicit twist transport the elliptic periods. Conifold monodromy excludes a six-loop banana identification even on a finite cover. The mixed height anchor lifts to t=−3 and extends to a real zero arc; the Fano source and absolute heights at 176c2 remain open. [[file:stage6b-sunrise/README.md][Exact arithmetic and native replay]].
