@@ -1,0 +1,185 @@
+#+title: A complete finite algorithm for one projective row pencil
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23e7f-bd49-7674-810f-fe807f4f058c
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Let \(A,B\) be equally sized integer matrices with \(m\) rows. For a
+prime \(p\), write \(U_{[X:Y]}\) for the column space of \(XA+YB\) over
+\(\mathbf Q_p\). The [[file:projective-row-pencil.gp][row-pencil algorithm]]
+computes the span in \(\mathbf F_p^m\) of the reductions of
+\[
+ U_{[X:Y]}\cap\mathbf Z_p^m,\qquad [X:Y]\in\mathbf P^1(\mathbf Q_p).
+\]
+It includes close approaches to exceptional parameters and the fibers
+at rank drops. It suffices to take finitely many explicitly constructed
+ordinary parameters with rational coordinates. A calculation on one
+pencil leaves the other multiplicity rows fixed except for linear
+choices represented by its columns.
+
+In the ternary ten-slot example with slopes \(0,\ldots,9\), six depths
+equal to eight and four equal to three, proper products have rank 39
+and a quartic Veronese adds one. For five of the six pairs of shallow
+slots, even the pencil with two choices for the second row supplies
+both missing dimensions. The remaining pair, slopes seven and eight,
+raises the rank to 41, even with the full five-dimensional choice of
+second row and all projective values of the first row in its specified
+line.
+
+* The gcd-free Plücker coordinates
+:PROPERTIES:
+:ID: org:01a23e7f-bd49-7674-810f-fe7fe0861aa3
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+If the pencil has generic rank \(r>0\), choose \(r\) columns
+independent over \(\mathbf Q(t)\). Their \(r\)-minors on the chart
+\([1:t]\) are polynomials of degree at most \(r\). Divide out their
+polynomial gcd, then clear denominators and common integer content,
+giving an integer vector \(F(t)\) with no common root. Set \(d\) to
+its largest degree and homogenize to degree \(d\). The resulting
+coordinates have no common zero at infinity either, since some
+coefficient of degree \(d\) is nonzero. They define a morphism to the
+Grassmannian, by the Plücker relations on the generic fiber and
+polynomial continuation. On the ordinary fibers this is the column
+space, including parameters at which only the chosen \(r\) columns
+become dependent.
+
+A primitive integral representative of the Plücker line at an
+ordinary parameter reduces to the Plücker line of its saturated
+integral plane. To see this, take an integral basis of the plane's
+intersection with the ambient integral lattice. Saturation makes
+that basis a direct summand, so its exterior product is primitive.
+Every primitive representative of the Plücker line differs by a
+unit. At an exceptional parameter where the pencil itself drops
+rank, take an integral vector in the smaller column space and write
+it as the image of a fixed \(\mathbf Q_p\)-coefficient vector. Applying
+the same coefficient vector at nearby ordinary parameters gives
+integral approximations with the same reduction. Thus the algorithm
+can restrict its samples to full-rank fibers. On a prescribed residue
+disc it tests \(r+1\) distinct rational lifts, enough to avoid the
+roots of a nonzero minor of degree at most \(r\).
+
+* Discs and interpolation
+:PROPERTIES:
+:ID: org:01a23e7f-bd49-7674-810f-fe7e270493a2
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Use the disjoint charts \([1:t]\), \(t\in\mathbf Z_p\), and \([t:1]\),
+\(t\in p\mathbf Z_p\). The second chart has vector
+\(t^d F(1/t)\), interpreted polynomially at zero. On a disc, substitute
+its center and scale, divide out the common power of \(p\) in all
+coefficients, and reduce to a vector polynomial \(\bar F\). In a
+residue class where \(\bar F\) is nonzero, every ordinary lift has
+the same reduced plane. Recurse at every common root of \(\bar F\)
+in the residue field. At infinity, evaluate its leading coefficient
+vector separately if nonzero modulo \(p\), or enter the reverse
+disc \(t\in p\mathbf Z_p\) if that vector vanishes.
+
+If \(\bar F\) has degree \(e\), use at most \(e+1\) distinct residue
+values for the ordinary classes. When \(p>e\), all evaluations are
+in the linear span of evaluations at \(0,\ldots,e\) by polynomial
+interpolation. A common-root value contributes the zero vector to
+that interpolation, and its disc is processed separately. When
+\(p\le e\), use the whole residue field. Taking all contractions of
+the sampled Plücker vectors by \((r-1)\)-forms produces their plane
+span. Contraction is linear in the Plücker vector, so the same plane
+span includes the ordinary fibers omitted by interpolation.
+
+* Termination and the degree budget
+:PROPERTIES:
+:ID: org:01a23e7f-bd49-7674-810f-fe7d979b9f0a
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+If \(a\) is a common root of multiplicity \(b\) in the normalized
+residue vector, then some coordinate has a Taylor coefficient at
+order \(b\) that is a unit. In the substitution \(a+pt\) that
+coefficient has valuation \(b\). Coefficients at orders above \(b\)
+have valuation at least their order. After removing the common power
+of \(p\), the child's reduction therefore has degree at most \(b\).
+The finite common root multiplicities sum to at most the degree of
+the residue vector. At the first split the possible reverse disc
+has multiplicity \(d-\deg \bar F\), so the sum of the degree bounds
+at each depth is at most \(d\), including both charts.
+
+For either gcd-free affine vector \(G\), extended polynomial gcd
+gives a Bézout identity \(\sum_i H_i G_i=1\) over \(\mathbf Q[t]\).
+Clearing coefficient denominators gives an identity with integral
+polynomial coefficients and nonzero integer right-hand side \(C\).
+If a depth-\(k\) disc is still visited, the common power of \(p\)
+dividing the unnormalized substituted coefficients has exponent at
+least \(k\). Each recursion followed a common root and therefore
+adds at least one to this exponent. Evaluation of the integral
+Bézout identity at the disc center bounds the exponent by
+\(v_p(C)\). This supplies a computable bound for the recursion depth
+on each chart. The checker computes both bounds and fails if either
+is exceeded.
+
+* Exact checks
+:PROPERTIES:
+:ID: org:01a23e7f-bd49-7674-810f-fe7ce3e48cb5
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+The diagonal pencil with entries \(X,Y\) in two coordinate directions
+has rank one at both endpoints and generic rank two. Its reduced span
+has rank two at both tested primes, and the certificate checks that
+all selected samples have generic rank.
+
+The pencil
+\[
+ \begin{pmatrix}
+ X&0\\0&Y\\p^hY&0\\0&p^hX
+ \end{pmatrix}
+\]
+has saturated endpoint reductions spanned by the first and fourth
+coordinate vectors and by the second and third, respectively. This
+direct calculation predicts rank four for the sum. The checker
+verifies the endpoint ranks and recovers rank four at \(p=2,3\) and
+\(h=1,7\). Its greatest visited depth is \(h\) in each case.
+
+For the ternary example, the six deep slots use multiplicity rows
+\(a(t)=(1,t,t^2,t^3,0)\). On the shallow group the fixed rows are
+\(b(t)=(0,1,t+1,t(t+1),1)\). For each pair of shallow slopes the
+first row ranges on the projective span of \(a(t),b(t)\). The second
+ranges in either its corresponding two-dimensional span or all five
+row coordinates. The checker computes their word determinants,
+projects to integral coordinates selected by a unit minor of the
+saturated invariant lattice, and uses the standard proper-support
+chart to supply the base products. The coefficient matrices on this
+projection encode the linear row choices. The rational rows sampled
+by the algorithm yield primitive projected geometric classes by
+balancing. Integral linear combinations of those classes supply
+the indicated reductions.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23e7f-bd49-7674-810f-fe7bf5fb8aa5
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Use PARI/GP 2.17.3 from the Othello root.
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/projective-row-pencil-cases.gp > /tmp/projective-row-pencil.out
+cmp /tmp/projective-row-pencil.out notes/C1320/projective-row-pencil.out
+sha256sum -c notes/C1320/projective-row-pencil.sha256
+#+end_src
+
+After the synthetic cases and base row, each certificate row lists
+the pair of slopes, whether the second row uses all five coordinates,
+generic rank, gcd-free Plücker degree, reduced pencil span rank,
+rank after adjoining the base, visited disc depths, and the Bézout
+depth bounds in the two charts. The endpoint plane descriptions
+supply a direct check independent of the disc algorithm. The
+ten-slot checks use exact PARI determinants, ranks, polynomial
+arithmetic and Hermite normal forms.
+
+The solver, replay driver and certificate are 3,186, 2,596 and 804
+bytes, respectively. The shared chart scripts listed at the end of
+the manifest are 4,728 and 7,283 bytes in that order.
