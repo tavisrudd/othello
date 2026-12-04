@@ -849,6 +849,10 @@ source-Jacobian inputs. The referee also identifies an ambient versus
 primitive representation correction which preserves the vanishing argument.
 
 ** Supervisor review of the third heights-note read, 2026-12-04
+:PROPERTIES:
+:ID: org:01a24346-a307-77da-ba4a-08446e56a43d
+:ADDED: [2026-12-04 Fri 15:57]
+:END:
 Triage accepted (1a1c2c23d): Lemma 2.5 is accepted, with no counterexample.
 Remaining: (a) Proposition 3.2: isolate the vertical convergence input as
 a stated lemma, with proof or precise citation; (b) Theorem 1.1: an
@@ -860,3 +864,11 @@ replays, audits the source of the marked translations and enumeration
 against the PDF's statements, and writes a full report. Save it verbatim
 as review--computational-referee-heights-note.org, write the triage,
 report ready, and stop.
+
+[2026-12-04] Proposition 3.2 now invokes Lemma 3.3, which identifies
+the numerical restriction on a smooth vertical component by testing
+against the arithmetic pushforward of each complementary cycle. Zhang's
+Lemma 2.1.2 gives convergence against that fixed test, and refined
+Cartier restriction gives the identity with the model intersection.
+The version 2 referee archive and manuscript pass =make check=;
+building the extracted archive reproduces the PDF byte for byte.

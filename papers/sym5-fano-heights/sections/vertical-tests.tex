@@ -1,0 +1,58 @@
+\begin{lemma}[Convergence on a vertical component]\label{lem:vertical-tests}
+\coverage{absent}\imports{Zhang,Fulton,GilletSoule}
+Let \(Y\) be a regular flat projective arithmetic model over the integers
+of a number field, and \(i:E\hookrightarrow Y\) a smooth component of
+a strictly semistable fibre at \(v\). Let \(\bar N_1,\ldots,\bar N_m\)
+be integrable adelic line bundles on the generic fibre with smooth
+archimedean metrics. Take simultaneous model approximations in the
+sense of \cite[\S2.1, Lemma~2.1.2]{Zhang} on projective modifications
+\(\pi_j:Y_j\to Y\), with the same generic fibre. Write \(P_j\)
+for the product of their normalized first Chern classes. Let
+\(E_j=\pi_j^*E\) be the whole pullback Cartier divisor and
+\(q_j:E_j\to E\) its projection. For \(r=\dim E-m\ge0\),
+\[
+ \beta_j=(q_j)_*\bigl(P_j|_{E_j}\cap[E_j]\bigr)
+ \ \longrightarrow\ i^!\zeta(\widehat\xi)\quad\text{in }N_r(E)_{\mathbf R}.
+\]
+Here \(\widehat\xi\) represents the mixed arithmetic Chern functional
+of the \(\bar N_i\) on \(Y\), \(\zeta\) forgets the Green current,
+and \(i^!\) denotes refined Cartier restriction. The numerical limit
+depends only on the metrized bundles.
+\end{lemma}
+
+\begin{proof}
+Fix \(b\in\CH^r(E)_{\mathbf Q}\). The arithmetic cycle
+\(\widehat b=(i_*b,0)\) has codimension \(r+1\) on \(Y\). Since
+\(Y\) is regular it defines a cohomological arithmetic test class
+\cite[\S2.1, pp.~15--16]{Zhang}. For any arithmetic class
+\(\widehat c\) of dimension \(r+1\), the supported product and arithmetic degree
+\cite[\S\S4.1--4.3]{GilletSoule} give
+\[
+ \widehat{\deg}(\widehat b\cdot\widehat c)
+   =\log \#\kappa(v)\;\deg_E\!\left(b\cdot i^!\zeta(\widehat c)\right).
+\]
+Indeed, the complex support of \(\widehat b\) is empty and its Green
+current is zero. The finite intersection is the degree of the product
+on \(E\) with the refined restriction, weighted by the logarithm of
+the residue cardinality. Apply this identity to the proper pushforward
+\(\widehat c_j\) of the arithmetic model product. Compatibility of
+refined Cartier intersection with proper pushforward
+\cite[\S6.2]{Fulton} gives \(i^!\zeta(\widehat c_j)=\beta_j\):
+Chern classes commute with refined restriction and the pullback
+of the fundamental cycle is \([E_j]\), including multiplicities.
+Equivalently, testing on \(E_j\) pulls back the operational class
+of \(b\) on the smooth variety \(E\); this requires no flatness of
+\(q_j\).
+
+Zhang's Lemma~2.1.2 and the model projection formula at the start of
+its proof (p.~18) give
+\(\widehat{\deg}(\widehat b\cdot\widehat c_j)\to
+\widehat{\deg}(\widehat b\cdot\widehat\xi)\)
+for this fixed cohomological test. The lemma treats mixed products;
+differences of semipositive approximations follow by multilinearity.
+Thus every numerical pairing with \(b\) converges to the pairing with
+\(i^!\zeta(\widehat\xi)\). A finite set of such pairings spans the
+dual of the finite-dimensional numerical cycle space. This gives the
+asserted convergence and the same limit for every representative
+of the functional.
+\end{proof}

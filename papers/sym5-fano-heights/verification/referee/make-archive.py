@@ -8,10 +8,10 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parent.parent.parent
 VERIFY = PAPER / "verification"
-NAME = "sym5-fano-heights-computation-v1.tar.gz"
+NAME = "sym5-fano-heights-computation-v2.tar.gz"
 OUTPUT = VERIFY / "referee" / NAME
 DIGEST = VERIFY / "referee" / (NAME + ".sha256")
-PREFIX = "sym5-fano-heights-computation-v1"
+PREFIX = "sym5-fano-heights-computation-v2"
 
 
 def main():
@@ -21,7 +21,8 @@ def main():
     paths.extend((PAPER / "sections").glob("*.tex"))
     paths.extend(p for p in VERIFY.rglob("*") if p.is_file()
                  and "__pycache__" not in p.parts
-                 and p != OUTPUT and p != DIGEST
+                 and not (p.parent == OUTPUT.parent and
+                          (p.name.endswith(".tar.gz") or p.name.endswith(".tar.gz.sha256")))
                  and not p.name.endswith(".pyc"))
     entries = {p.relative_to(PAPER).as_posix(): p.read_bytes() for p in paths}
     if "MANIFEST.sha256" in entries:

@@ -65,7 +65,7 @@
   "Fulton": {
     "citation": "Fulton",
     "pinpoint": "Intersection Theory, §§6.2 and 20.3",
-    "used": "Specialization of cycles and functoriality of proper pushforward; refined Gysin compatibility with proper pushforward for the altered fibre.",
+    "used": "Specialization of cycles and functoriality of proper pushforward; refined Gysin compatibility with proper pushforward for the altered fibre. Applied over the full scheme-theoretic pullback of a special-fibre component.",
     "conventions": [
       {
         "aspect": "base",
@@ -172,7 +172,7 @@
   },
   "Zhang": {
     "citation": "Zhang",
-    "pinpoint": "Lemma 2.1.2",
+    "pinpoint": "§2.1, pp. 15–16 (cohomological tests on a regular model) and Lemma 2.1.2 with the model projection formula in its proof, pp. 18–19",
     "used": "Mixed adelic Chern products on an arithmetic model",
     "conventions": [
       {
@@ -203,6 +203,18 @@
         "aspect": "base",
         "requirement": "locally finite type models over a G-ring",
         "matched": "The completed discrete valuation ring is excellent. At each special point the paired formal equations give the required isomorphism of completed local rings."
+      }
+    ]
+  },
+  "GilletSoule": {
+    "citation": "GilletSoule",
+    "pinpoint": "§§4.1–4.3, supported intersection product and arithmetic degree",
+    "used": "Intersection against a finite-place cycle with zero Green current",
+    "conventions": [
+      {
+        "aspect": "vertical test",
+        "requirement": "regular ambient arithmetic scheme and proper finite support for the resulting zero-cycle",
+        "matched": "The test is supported on a projective fibre component. The finite degree is weighted by the logarithm of the residue cardinality."
       }
     ]
   }

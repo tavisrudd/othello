@@ -183,7 +183,7 @@ is the translate of the base-line sum by
 
 \begin{proposition}[Source diagonal formula]
 \label{prop:source-diagonal-height}
-\coverage{absent}\uses{prop:sum-section,lem:based-markings}\imports{Gu,Kunnemann,GublerHertel,CollinoNaranjoPirola,Fulton,deJong,FL,Zhang,YuanZhang}\evidence{theta}
+\coverage{absent}\uses{prop:sum-section,lem:based-markings,lem:vertical-tests}\imports{Gu,Kunnemann,GublerHertel,CollinoNaranjoPirola,Fulton,deJong,FL,Zhang,YuanZhang}\evidence{theta}
 Let \(u:J\to E^5\) be the transported star isogeny, of degree
 \(46656\) at \(z\) and \(192\) at \(w\), and write
 \(W=(F-[-1]_*F)/2\), \(x=W_{(1)}\) for its Beauville grade-one
@@ -208,7 +208,9 @@ For the equivariant reference of Proposition~\ref{prop:sum-section},
 coordinates on each source.
 \end{proposition}
 
-\begin{proof}
+\input{sections/vertical-tests}
+
+\begin{proof}[Proof of Proposition~\ref{prop:source-diagonal-height}]
 The class of \(S\) lies in \(\Pic^0(J)\), so adding its inverse pullback
 gives a principal divisor. At the equivariant reference, for the recovered
 section \(s_D\) and the principal section \(\vartheta\) we can take

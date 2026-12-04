@@ -14,6 +14,10 @@ digraph dependencies {
   "lem:marked-squares" -> "Stacks" [label="imports"];
   "lem:marked-squares" -> "walls" [label="evidence"];
   "lem:three-division-mean";
+  "lem:vertical-tests";
+  "lem:vertical-tests" -> "Zhang" [label="imports"];
+  "lem:vertical-tests" -> "Fulton" [label="imports"];
+  "lem:vertical-tests" -> "GilletSoule" [label="imports"];
   "prob:archimedean";
   "prop:cm-anchor";
   "prop:cm-anchor" -> "Rudd" [label="imports"];
@@ -32,6 +36,7 @@ digraph dependencies {
   "prop:source-diagonal-height";
   "prop:source-diagonal-height" -> "prop:sum-section" [label="uses"];
   "prop:source-diagonal-height" -> "lem:based-markings" [label="uses"];
+  "prop:source-diagonal-height" -> "lem:vertical-tests" [label="uses"];
   "prop:source-diagonal-height" -> "Gu" [label="imports"];
   "prop:source-diagonal-height" -> "Kunnemann" [label="imports"];
   "prop:source-diagonal-height" -> "GublerHertel" [label="imports"];

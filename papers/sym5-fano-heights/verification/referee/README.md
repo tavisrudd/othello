@@ -1,4 +1,4 @@
-# Computational referee packet, version 1
+# Computational referee packet, version 2
 
 This packet contains the verification directory and the manuscript source and Nix build files needed to build the PDF and run
 `verification/check.py`. It does not contain the PDF or the public
@@ -11,9 +11,9 @@ From the directory containing the archive, check the external digest, extract,
 and verify every included file against the internal manifest:
 
 ```sh
-sha256sum --strict -c sym5-fano-heights-computation-v1.tar.gz.sha256
-tar xzf sym5-fano-heights-computation-v1.tar.gz
-cd sym5-fano-heights-computation-v1
+sha256sum --strict -c sym5-fano-heights-computation-v2.tar.gz.sha256
+tar xzf sym5-fano-heights-computation-v2.tar.gz
+cd sym5-fano-heights-computation-v2
 sha256sum --strict -c MANIFEST.sha256
 python3 verification/check.py
 ```

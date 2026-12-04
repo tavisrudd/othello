@@ -62,4 +62,4 @@ The first command verifies stored bytes. The full weight run is a separate compu
 
 ## Statement coverage
 
-The [claim map](claim-map.json) pins all twelve theorem-like statements in the manuscript, including its open problem. Each records absent formal coverage. The [dependency graph](dependency-graph.dot) lists the authored statement-level dependencies, imports, and arithmetic bundles. The dependency checker covers statements, not all steps inside their proofs. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies the arithmetic checks and their inputs.
+The [claim map](claim-map.json) pins all thirteen theorem-like statements in the manuscript, including its open problem. Each records absent formal coverage. The [dependency graph](dependency-graph.dot) lists the authored statement-level dependencies, imports, and arithmetic bundles. The dependency checker covers statements, not all steps inside their proofs. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies the arithmetic checks and their inputs.
