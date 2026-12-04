@@ -1,0 +1,311 @@
+#+title: Reciprocal Fano families: existing arithmetic theorem and the geometric bridge
+#+date: 2026-12-03
+
+* Finding and scope
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7ea22421cc5
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+The common family and infinitely many pairwise geometrically non-isogenous
+rational elliptic curves with two rationally defined independent Griffiths
+classes are already in C1308. The missing exposition is the passage from its
+arithmetic family classes to independent complex normal functions. The
+zero-fixed-part argument below supplies that passage; no new finite-field
+line enumeration or complex regulator value is required.
+
+This is a scoping report and a mathematical deduction from the existing
+certified fibre. It does not independently replay the large certificates.
+Four internal mathematical reports were read in full; the paper and two
+external primary sources were read partially, with exact depths below.
+No external paper was read in full. No novelty claim is made.
+
+* Exact family statement
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e9f83e449b
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+Let
+\[
+ z=(5u^2-729)/(u^2-5),\quad w=729/z,\quad c=3u/z,
+\]
+and let E_u=C_z, the quotient Weierstrass model of C1308 (called E_z in
+Paper B). There is a nonempty open U of the affine u-line over Q, containing
+u=7, with a smooth elliptic scheme E/U and relative rational codimension-three
+cycles A,B on E^5/U. Coefficients may be taken in Z_(7). They are
+homologically trivial on every geometric fibre and lie in the symmetric-fifth
+projector. Here are separate conclusions, with different quantifiers.
+
+1. The classes of A and B in H^1(U, V_7), and consequently in
+   H^1(Q(u), V_7), are Q_7-independent, where
+   V_7=Sym^5 T_7(E)(-2) tensor Q_7. This is generic arithmetic
+   Abel–Jacobi independence. We do not define a new function-field
+   Bloch–Kato Selmer group or assert an upper bound of two for it.
+2. Their geometric restrictions in H^1(U_Qbar,V_7) are independent.
+   Their rational Betti topological invariants in H^1(U(C),V_B) are
+   independent, where V_B=Sym^5 R^1 pi_*Q(3), of weight -1.
+   These statements remain true after a dominant finite base change and
+   restriction to a nonempty open, by trace and localization in degree one.
+3. The associated admissible normal functions are independent over Q
+   modulo torsion. Outside a countable union of finite subsets of U(C),
+   their values are Q-independent modulo torsion in the projected complex
+   intermediate Jacobian. After also removing CM fibres, the two cycles
+   are independent in Griff^3(E_u^5_C) tensor Q. This is a very-general
+   assertion, not a claim for every algebraic parameter or for u=7.
+4. Already proved in C1308: every integer u congruent to 7 modulo
+   11155 gives two cycles defined over Q with independent classes in
+   Griff^3(E_u^5_Qbar) tensor Q, and also over C. These fibres contain
+   infinitely many geometric isogeny classes, so an infinite pairwise
+   non-isogenous subsequence can be chosen. More generally the number
+   of failing positive integers u<=H is O(sqrt(H) log H), including
+   excluded fibres; the constant depends on the finite arithmetic cover.
+   This density counts u, not elliptic isomorphism classes or all rational j.
+
+Assertions 1 and 4 reuse the C1308 argument. Assertions 2 and 3 are the
+bridge proved here from that input. No implication from the value of a
+single arithmetic Abel–Jacobi class to its complex Abel–Jacobi value at
+that same algebraic fibre is used.
+
+* Rational marking and correspondences
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e88288054f
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+Over Q(z), adjoin s with s^2=z. Over Q(u), the reciprocal marking is
+r=27/s, so r^2=w; both markings require only the common quadratic
+extension Q(u,s), not two unrelated quadratic extensions. Over the smooth
+open the actual relative cycles descend as half the finite pushforward
+from this marking cover. Thus D_z=(Z_s+Z_-s)/2 and D_w=(Z_r+Z_-r)/2
+are defined over the unmarked base. This uses an actual trace, not merely
+a claimed descent of a geometric equivalence class.
+
+The root R_z is 3-isogenous over Q(z) to C_z. The reciprocal root
+R_w is the twist of C_z by delta=9(5z-729)/(z^2(z-5)); on the
+u-cover delta=c^2. Transport D_z by the fifth power of the isogeny
+and D_w by (x,y)->(x/c^2,y/c^3). All maps and cycles therefore exist
+on the same positive-dimensional rational base. Spread and shrink the
+open to make all supports flat and all morphisms extend. The smooth
+models and charts above u=7 in C1308 ensure that this point is retained.
+
+On any elliptic fibre the rational correspondence is
+\[
+ P=\frac1{120}\sum_{\sigma\in S_5}\mathrm{sgn}(\sigma)\sigma
+   \circ(\Delta-[0]\times E-E\times[0])^{\otimes5}.
+\]
+The Koszul sign on degree-one cohomology makes this ordinary Sym^5.
+Only geometric degree five survives, and P H^6=0. The geometric
+local systems are correctly identified by
+H^1_et(E,Z_7)=T_7(E)(-1), so P R^5 pi_*Z_7(3)=Sym^5 T_7(E)(-2).
+There is no integral claim at 2, 3 or 5.
+
+The involution u->-u fixes the target and A, and changes B to -B.
+The distinct involution u->27/u exchanges z and w. The first gives
+opposite characters on family classes; it is not a Galois involution
+acting inside a rational specialized fibre. Opposite characters alone
+would not prove independence without proving both classes nonzero.
+
+* Proof of the geometric bridge
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e7a3e70764
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+** Arithmetic independence spreads from the certified fibre
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e678d40bc9
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+Projected Leray has just the row R^5. It gives classes a,b in
+H^1(U,V_7) compatible with specialization. At u=7 the mod-seven graph
+rows (0,1) and (3,0) have determinant 4. The Frobenius test at 5
+eliminates integral torsion, so the two specialized rational classes
+are Q_7-independent. A relation between a and b specializes to one
+there and is therefore zero. Degree-one inflation from the unramified
+fundamental group into the generic-field Galois group is injective.
+This proves assertion 1 without reusing the earlier mod-eleven argument.
+
+** Nonconstant moduli give full connected monodromy
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e5292db931
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+The invariant is j(u)=(z+27)(z+243)^3/z^3. It is nonconstant; the
+checker records distinct exact values at u=7 and u=4. Here is a direct
+monodromy argument, rather than an assumption that non-CM at one point
+suffices. Over C make a finite cover ordering the three nonzero
+2-torsion branch roots and adjoining the square root of their difference.
+The elliptic family then becomes a pullback of y^2=x(x-1)(x-lambda).
+The parameter lambda is nonconstant since j is. Compactify the curves;
+a nonconstant map between them is finite and surjective. Remove its
+branch values and their inverse images. The induced fundamental group
+has finite-index image in that of the thrice-punctured lambda-line.
+
+The two Legendre vanishing-cycle transvections have opposite fixed lines
+and, in a symplectic basis, are upper and lower unipotents with nonzero
+entries (the usual entries are 2 and -2). Their powers lie in every
+finite-index subgroup. Their Zariski closures generate SL_2. Hence the
+connected geometric monodromy of the original family is SL_2 as well.
+This argument is unchanged by further finite covers or punctures.
+The auxiliary quadratic twist is killed on the cover; the Tate twist is
+constant on the geometric fundamental group. Neither changes the result.
+
+Sym^5 of the standard SL_2 representation has no fixed vectors. One
+can see this without classification: upper-unipotent invariants are
+one pure fifth-power line and lower-unipotent invariants the other,
+with zero intersection. The exact checker obtains ranks 5,5,6 for
+the two differences from identity and their stacked matrix. Thus
+H^0(U_Qbar,V_7)=0.
+
+** Constants cannot account for an arithmetic extension
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e4066b2fdf
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+The first terms of Hochschild–Serre are
+\[
+ 0\to H^1(G_Q,H^0(U_Qbar,V_7))\to H^1(U,V_7)
+   \to H^1(U_Qbar,V_7)^{G_Q}.
+\]
+The left term is zero. Therefore restriction is injective and preserves
+our two independent rational classes. This is the exact missing
+implication; omitting the fixed-part hypothesis would be invalid for a
+general family. It also explains why this bridge is unavailable on one
+isolated arithmetic fibre.
+
+** Comparison and very-general values
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e3ff86719c
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+Charles, Proposition 15 and the following Remark 1, identify the
+geometric restriction of the Leray cycle class with the Betti
+normal-function invariant after scalar extension. The construction is
+functorial, so it respects the rational projector, finite trace and
+isogeny pushforward. After clearing fixed denominators, our relative
+cycles produce integral admissible normal functions. The hypothesis is
+met because E^5/U is smooth projective and the spread cycles are flat
+and fibrewise homologically trivial. Taking the projected rational
+summand preserves admissibility. Comparison now gives assertion 2.
+
+For every nonzero integer pair (m,n) and positive integer N, the
+normal function N(m nu_A+n nu_B) has nonzero rational topological
+invariant and cannot vanish identically. Brosnan–Pearlstein,
+Corollary 1.3, makes its zero set algebraic; on our curve it is finite.
+The union over these countably many triples is countable. Outside it,
+no nonzero rational combination of the two values is torsion.
+For a non-CM elliptic curve the irreducible Sym^5 H^1 has Hodge level
+five. A correspondence from a curve parametrizing algebraic equivalence
+has source H^1(C)(-2), of level one, so cannot map nontrivially to
+this summand. The surviving Abel–Jacobi classes therefore survive
+algebraic equivalence. This last step is the existing C1305 argument.
+
+* What is already proved, and what is still missing
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e2da173d2f
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+| Source | Reusable result | Limit |
+|--------+-----------------+-------|
+| C1305 fifth-symmetric-power report | One projected normal function, nonzero Fermat derivative, very-general rank one | Not an explicit reciprocal-pair differential calculation |
+| C1305 Hecke report | Working infinite-rank and bounded-degree deductions using many isogeny branches | C1306 referee card remains TODO; unnecessary for the present pair |
+| C1307 card | Rational source, root/quotient descent, named rank-one certificate | One source, not a pair |
+| C1308 reciprocal and rational-pair reports | Common u-family; arithmetic independence; progression and density-one rank two; infinitely many isogeny classes | No computed complex regulator at u=7 |
+| Paper B, main theorem and cycle section | Integral Selmer basis at 176c2 and explicit rational construction | Its stated main theorem is a named-fibre theorem, not a family Selmer equality |
+
+The genuinely unfinished differential deliverable is an explicit formula
+for the two normal functions' infinitesimal invariants, with the Hodge
+quotient and coordinate normalization specified. Independent global
+extension classes do not by themselves constitute a computed rank-two
+matrix of pointwise infinitesimal invariants. A two-column derivative
+matrix on a one-dimensional base needs its target identified before
+any rank claim. A named complex Abel–Jacobi certificate at u=7 is also
+not supplied by this bridge. There is no remaining family-existence or
+infinite-Griffiths-rank-two gap to fill by another finite-field enumeration.
+
+* Small check, replay and trust boundary
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e1bfc6ef82
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+The decisive mathematical check is H^0(U_Qbar,V_7)=0. The executable
+=family_bridge_check.py=
+verifies the corresponding Sym^5 linear algebra over Q, two distinct
+j-values, the seed minor, and the reciprocal identities at the 32 exact
+rational parameters u=1,...,32. The last finite test is a cross-check,
+not a proof of the rational-function identity; the identity follows
+by substitution in the displayed models in Paper B.
+
+Replay from the repository root:
+#+begin_src sh
+python3 notes/C1333/family_bridge_check.py | cmp - notes/C1333/family_bridge_check.json
+sha256sum -c notes/C1333/family_bridge_check.sha256
+#+end_src
+
+The script uses only Python 3 standard-library integer and Fraction
+arithmetic, with no randomness or external inputs. Script and JSON sizes
+are 1946 and 432 bytes. The manifest records their SHA-256 hashes.
+The independent check of the rank calculation is the pure-power-line
+argument above. This small bundle does not replay Fano line enumeration,
+prove admissibility computationally, or evaluate an Abel–Jacobi integral.
+
+* Sources actually read
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7e02a7d813b
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+Internal sources were read from the working tree on 2026-12-03.
+- Full text: =notes/C1305/report--fifth-symmetric-power.org= and
+  =report--hecke-and-specialization.org=; =notes/C1308/report--reciprocal-pair.org=
+  and =report--rational-pair-97.org=. These are the four complete
+  mathematical reports counted above.
+- Full text: cards =notes/C1306/index.org=, =notes/C1307/index.org= and
+  =notes/C1308/index.org=. These establish status, not independent reviews.
+- Partial: =notes/C1308/report--marking-and-detector.org=, the subsection
+  on the two signs through the projected determinant and translation argument.
+- Partial: Paper B working source =papers/sym5-fano-selmer/=, wrapper,
+  introduction through the main theorems, cycle construction section and
+  Questions section. The independence section's displayed certificate rows
+  were inspected, but a combined output was truncated, so this report
+  does not claim a complete read of that proof or its raw certificates.
+- Partial primary: François Charles, published IMRN 2009 PDF,
+  [[https://www.math.ens.psl.eu/~charles/rnp184v1.pdf][On the Zero Locus of Normal Functions and the Etale Abel–Jacobi Map]],
+  introduction and §3.3, especially Propositions 13 and 15 and Remark 1.
+  Access: web PDF text and existing cache lookup, key =10.1093/imrn/rnp184=,
+  SHA-256 =4001c07c5206bfd19527fc8c28f600d4d83c51de236ac3da62778ec35d20a2ff=.
+- Partial primary: Brosnan–Pearlstein,
+  [[https://arxiv.org/html/0910.0628v3][On the algebraicity of the zero locus of an admissible normal function]],
+  arXiv version 3, 9 December 2012, introduction through Theorem 1.2
+  and Corollary 1.3; accessed as web HTML, not a cached PDF. The exact
+  theorem used is algebraicity of the zero locus, with admissibility as
+  a hypothesis. No claim of reading the full proof is made.
+- Secondary only: the quantitative Hilbert-irreducibility theorem and
+  other external inputs to C1305/C1308 are used only through the full
+  internal reports above. Their original papers were not reread here.
+
+* Mystery ledger and bounded closeout
+:PROPERTIES:
+:ID: org:01a23e90-7d35-76ab-add3-a7df04949fd1
+:ADDED: [2026-12-03 Thu 17:59]
+:END:
+
+The ej+tt pass settled the main apparent gap: nonconstant elliptic
+moduli eliminate the fixed part, so the certified arithmetic family
+pair forces a geometric pair. It also separates two different involutions
+and prevents a false fibrewise Galois argument. This is a cheap upgrade
+inside the requested family scope.
+
+The remaining mysteries are the explicit differential invariants and
+complex regulator values at named algebraic fibres. Their acceptance gate
+requires a normalized filtered connection or period computation, not another
+proof that the arithmetic graph matrix has rank two. Paper B's separate
+questions about local zeros and heights were inspected but are not adopted
+as new work here. No successor card is allocated by this report.
