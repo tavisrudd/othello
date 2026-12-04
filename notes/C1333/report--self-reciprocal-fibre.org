@@ -1,0 +1,227 @@
+#+title: A smooth self-reciprocal fibre reduces the complex regulator pair to one class
+#+date: 2026-12-03
+
+* Named-fibre result
+:PROPERTIES:
+:ID: org:01a23eef-d23c-7462-86b9-79149ae10438
+:ADDED: [2026-12-03 Thu 19:43]
+:END:
+
+At z=27 the reciprocal pair comes from the same Fano cycle. Both marked
+cubics are smooth, as certified below. On the target elliptic curve of
+j-invariant 54000, there is an explicit degree-three complex multiplication
+endomorphism α with α²=[−3]. Let S=(α^×5)_* on the projected intermediate
+Jacobian. The two complex Abel–Jacobi values satisfy the exact identities
+
+  AJ(A)=S AJ(B),   S²=−243.
+
+Consequently either both values are torsion, or they are independent over
+Q modulo torsion. This is an exact conditional named-fibre regulator
+formula, not a nonvanishing certificate. It reduces the pair question at
+this CM fibre to one non-torsion test. It does not replace the non-CM
+Griffiths-group argument: the level-five summand is reducible at CM.
+
+The other self-reciprocal value z=−27 is excluded: both displayed elliptic
+models have discriminant zero. In particular it cannot be substituted
+into the smooth-family Abel–Jacobi theorem.
+
+* Parameter, marking, twist and signs
+:PROPERTIES:
+:ID: org:01a23eef-d23c-7462-86b9-7913c6b10790
+:ADDED: [2026-12-03 Thu 19:43]
+:END:
+
+The reciprocal relation w=729/z has fixed points z=±27. For the
+smooth point z=27 the u-cover and chosen twist scale give
+
+  u²=(5z−729)/(z−5)=−27,   c=3u/z=u/9,   c²=−1/3.
+
+Thus choose u=3√−3 and c=√−3/3. The common marking has
+s²=27; because r=27/s=s, the two half-traces are literally the same
+cycle D_27 on R_27^5. Changing s to −s only exchanges its two terms.
+The marking field is Q(√3), the twist-isomorphism field is Q(√−3),
+and a common field for every marked map is Q(√3,√−3). Confusing
+these two quadratic fields would give the wrong sign comparison.
+
+Let φ:R_27→E_27 be the normalized three-isogeny and
+κ:R_27→E_27 the isomorphism (x,y)↦(x/c²,y/c³). Then
+
+  A=(φ^×5)_*D_27,   B=(κ^×5)_*D_27,
+  α=φ∘κ^−1,        A=(α^×5)_*B.
+
+The model formulas give
+
+  j(R_27)=j(E_27)=54000.
+
+With ω=dx/y one has φ*ω=ω and κ*ω=cω. Hence α*ω=c^−1ω,
+and (α²)*ω=c^−2ω=−3ω. A complex elliptic homomorphism is determined
+by its differential at the origin, so α²=[−3]. This proves the CM
+endomorphism assertion directly, without relying on a table of CM
+j-invariants. On the fifth projected cohomology, the pushforward by
+[−3] on each of the five H^1 factors multiplies by −3. Therefore
+S²=(−3)^5=−243 on the projected rational intermediate Jacobian.
+All statements modulo torsion allow the fixed projector denominators.
+
+Changing u to −u changes κ to [−1]∘κ and α to −α. It changes
+B to −B and S to −S, leaving A=SB unchanged. The separate involution
+u↦27/u sends this fibre's chosen u to −u, since u²=−27; it does
+not fix this point of the u-cover. Thus the fixed point in the z-line
+does not force A=B or A=−B. This is precisely where an unsupported
+self-reciprocity vanishing argument would fail.
+
+At z=−27 the factor (z+27)² in the discriminants vanishes. Although
+the cover equation gives u²=27 and formal j-formulas have a limiting
+value, there is no smooth elliptic fibre of these models there. A limit
+normal function or singular-fibre analysis would be a separate problem.
+
+* Exact reduction of rational independence
+:PROPERTIES:
+:ID: org:01a23eef-d23c-7462-86b9-79120c3d83d4
+:ADDED: [2026-12-03 Thu 19:43]
+:END:
+
+Work in J(V) modulo torsion, a Q-vector space. If
+m AJ(A)+n AJ(B)=0 for rational m,n, then
+(mS+n)AJ(B)=0. Multiplying by n−mS gives
+
+  (n²+243m²) AJ(B)=0.
+
+For a nonzero rational pair (m,n) the scalar is strictly positive.
+Therefore AJ(B)=0 in this quotient. Conversely, if AJ(B) is torsion,
+so is AJ(A). This proves the dichotomy above. It holds for the full
+projected intermediate Jacobian, without choosing a complex eigenline
+of S. Over C the eigenvalues of S are ±9√−3; their existence does
+not make the two points rationally dependent modulo a lattice.
+
+No exact value or non-torsion test for AJ(B) is currently supplied.
+The arithmetic two-prime certificate at u=7 cannot be moved to this
+CM fibre by continuity. The qualitative family Wronskian also does not
+single out this algebraic point. The explicit data needed next are a
+period representative of the half-trace D_27 or an exact symmetry
+annihilating it; extra endomorphisms alone supply neither.
+
+* Smoothness certificate over the algebraic closure
+:PROPERTIES:
+:ID: org:01a23eef-d23c-7462-86b9-79115e6f40c0
+:ADDED: [2026-12-03 Thu 19:43]
+:END:
+
+The check uses the original six-letter cubic, not merely the elliptic
+model's nonzero discriminant. In characteristic 23 both markings
+s=±√27 reduce to 2 and 21. Their pencil parameters t=6/(s−1) are
+6 and 21. Construct the orbit of {∞,0,1} under PSL_2(F_5), form
+p_3+t g_3, and eliminate the coordinate labelled ∞ using Σx_i=0.
+For each of the resulting five-variable cubics, multiply all five
+partial derivatives by every monomial of degree four. Their span is
+the full 210-dimensional space of degree-six monomials; the 350 by
+210 coefficient matrix has rank 210 over F_23 in both cases.
+
+It follows that the homogeneous Jacobian ideal contains every monomial
+of degree six. A common projective zero over any extension field would
+make all sixth powers of the five coordinates zero, impossible for a
+projective point. Since 3 is invertible modulo 23, Euler's identity
+also puts the cubic in its gradient ideal. Thus each cubic is smooth
+over the algebraic closure of F_23. Properness of the projective
+singular locus then implies smoothness in characteristic zero for the
+corresponding algebraic marking. The two reductions can also be related
+by the marking-swap isomorphism, providing a check on the duplicated
+rank result.
+
+The script constructs the 60 permutations and ten orbit triples from
+SL_2(F_5), uses exact modular row elimination, and checks the rational
+parameter identities with Fraction arithmetic. It needs only Python's
+standard library; no SageMath or nonlinear search is used. The
+certificate records the orbit, matrix sizes, ranks and parameters. It also
+checks the two exact short Weierstrass coefficient pairs, their twist
+relation and both j-invariants directly.
+Replay from the repository root:
+
+#+begin_src sh
+python3 notes/C1333/self_reciprocal_check.py | cmp - notes/C1333/self_reciprocal_check.json
+sha256sum -c notes/C1333/self_reciprocal_check.sha256
+#+end_src
+
+The manifest records byte counts and hashes of the generator and output.
+The rank is independently checked in the script by column-oriented
+elimination after the row-oriented calculation. Both implementations
+share the cubic construction; the orbit size, marking symmetry and
+elliptic identities provide separate structural checks. No Fano period
+or cycle nonvanishing is computed by this certificate. An independent
+replay on 3 December 2026 reproduced the output and verified its hashes;
+the model conventions were checked against Paper B, Section 2, through
+the normalized isogeny and twist formulas.
+
+* A concrete complex evaluation gate
+:PROPERTIES:
+:ID: org:01a23ef8-6840-73ab-94e1-e71e2970ae79
+:ADDED: [2026-12-03 Thu 19:53]
+:END:
+
+An evaluation would clear the denominators of the projected half-trace
+and construct a real five-chain Γ in R_27^5 with boundary equal to that
+integral cycle. Integrating the three projected F^3 degree-five forms
+over Γ gives an Abel–Jacobi functional modulo the integral period
+lattice. The elliptic periods and their fifth tensor products determine
+the ambient periods, but do not determine the chain integrals. Computing
+only elliptic periods therefore cannot fill this gap.
+
+The current replay has explicit cubic equations and elliptic models;
+it has no triangulated cycle, bounding chain, chain integrals, or
+certified comparison with the integral projected lattice. Producing
+those is the smallest concrete numerical evaluation project identified
+here. Even a rigorous finite-precision enclosure generally excludes only
+specified rational lattice relations. Non-torsion requires an exact
+argument or an independent bound on possible torsion orders; nonzero
+floating-point coordinates alone do not decide the dichotomy. The CM
+identity reduces the number of unknown classes to one, not this exact
+arithmetic requirement.
+
+* Audit of canonical lifts and local flat constants
+:PROPERTIES:
+:ID: org:01a23eef-d23c-7462-86b9-7910e392d192
+:ADDED: [2026-12-03 Thu 19:43]
+:END:
+
+The [[file:report--differential-and-fibre.org][differential report]] uses more than the claim that a nonzero global
+normal function must have a nonzero derivative. A locally flat normal
+function could in principle carry transition constants. Here the full
+argument explicitly follows those constants.
+
+On an overlap, any two initial lifts differ by a flat integral section
+and an F^0 section. After the canonical adjustment, their derivatives
+both lie in F^2⊗Ω^1. The difference of their F^0 parts has derivative
+in that line. In the period frame, the E_3, E_2 and E_1 coefficients
+successively force a_2,a_1,a_0 to vanish. Thus the adjusted lifts differ
+by exactly the original flat integral section, with no hidden F^0
+ambiguity. If a complex linear combination of their canonical
+derivatives vanishes, the corresponding local adjusted lifts themselves
+are flat. They form a zero-cochain in V_C whose coboundary is exactly
+the combined integral transition cocycle. That topological class is
+therefore zero after extension to C. This does not require the local
+flat constants to vanish or glue to one global flat section.
+
+The two rational topological classes are independent, so this situation
+cannot occur for a nonzero constant complex linear combination. The
+proof excludes dependence of the scalar invariants as analytic functions;
+it does not exclude torsion or dependence of their values at a specified
+algebraic parameter. The self-reciprocal dichotomy remains a separate
+named-fibre statement.
+
+* Mystery ledger and bounded closeout
+:PROPERTIES:
+:ID: org:01a23eef-d23c-7462-86b9-790fa2862bfb
+:ADDED: [2026-12-03 Thu 19:43]
+:END:
+
+The ej+tt pass settles the apparent sign puzzle: the smooth fixed point
+of z↦729/z is not a fixed point of u↦27/u. The CM operator has an
+imaginary quadratic minimal polynomial, so the common source does not
+force a rational relation. Instead it upgrades any one non-torsion
+certificate at this fibre to rank two in the projected complex Jacobian.
+
+The remaining mystery is whether this common-source half-trace is
+non-torsion. Neither the smoothness calculation, the CM correspondence,
+nor the generic normal-function theorem settles that question. The
+exact gate is a complex Abel–Jacobi non-torsion proof for D_27 after
+transport by κ. No new task is allocated and no full C1333 closure is
+claimed.
