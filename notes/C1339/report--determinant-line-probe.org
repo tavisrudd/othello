@@ -1,6 +1,8 @@
 #+title: The determinant line for the symmetric fifth of 176c2 at seven
 #+date: 2026-12-04
 
+Stage 5 status — The determinant-line and graph results remain current. The later finite height computation uses a different local invariant. [[file:report--heights-consolidated.org][Consolidated result and replay index]].
+
 * What can be compared
 :PROPERTIES:
 :ID: org:01a2419a-e513-70c0-86b8-e1a586f9f492

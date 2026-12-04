@@ -1,6 +1,8 @@
 #+title: Stage 4a. One marking per cycle, the degree-two sum divisor, and the finite normalization
 #+date: 2026-12-04
 
+Stage 5 status — The final finite-place table is current. Paragraphs that still leave the 11-adic coefficient open record the earlier scalar-normalization problem. [[file:report--heights-consolidated.org][Consolidated result and replay index]].
+
 * Results
 :PROPERTIES:
 :ID: org:01a24216-0465-7378-9f7e-e29964c2a48d

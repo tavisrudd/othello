@@ -1,5 +1,7 @@
 #+title: C1339 Stage 4c. Which regulator precision would test the symmetric-fifth leading term?
 
+Stage 5 status — For the implemented bounded-height test use the later, sharper post-vanishing analytic enclosure. The denominator-bound criterion remains current. [[file:report--heights-consolidated.org][Consolidated result and replay index]].
+
 * Decision
 :PROPERTIES:
 :ID: org:01a24278-b06f-7090-a831-70ea157e1672

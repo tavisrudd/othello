@@ -1,6 +1,8 @@
 #+title: The leading term for the symmetric fifth power of 176c2
 #+date: 2026-12-04
 
+Stage 5 status — The original ranking and open local targets predate the completed finite height matrix and the measured quadrature costs. [[file:report--heights-consolidated.org][Consolidated result and replay index]].
+
 * What can already be compared
 :PROPERTIES:
 :ID: org:01a24183-2af0-7046-b5a4-09488b5fb85b

@@ -1,5 +1,7 @@
 #+title: C1339 — Normalization of the symmetric fifth leading term
 
+Stage 5 status — The period and seven-primary derivation remain current. The completed c₁₁ calculation and global torsion orders are in the consolidation. [[file:report--heights-consolidated.org][Consolidated result and replay index]].
+
 * Prediction and current status
 :PROPERTIES:
 :ID: org:01a24183-2ae4-7344-8282-978e8d49b64b
