@@ -49,9 +49,19 @@ block sizes. The normalized products are invariant under passage to the
 systematic Gale dual. For a systematic maximum-distance-separable code the
 rank of each crossing submatrix is the smaller of the two side sizes. Thus
 there is a nonzero entry across each nontrivial cut, and every cut with both
-sides of size at least two has crossing rank at least two. The manuscript uses
-these hypotheses and Loewy's theorem to classify the marked states. The closure also proves the coset and syndrome geometry of translated
-equal-phase states, the algebraic pencil quotient and its four-branch
+sides of size at least two has crossing rank at least two. For an invertible
+systematic block the code with the negative inverse transpose as its systematic
+block equals the orthogonal dual. Diagonal similarity of association matrices
+implies fixed-coordinate diagonal equivalence of their systematic codes.
+Diagonal similarity after transposition gives equivalence to the orthogonal
+dual. Assuming the principal-minor reconstruction statement of Loewy's theorem
+as an explicit premise, the closure derives this dichotomy from a common
+nonzero proportionality scalar for the signed coordinates of two systematic
+generators. It assumes MDS parameters for the first code, and the nonzero
+base coordinate forces invertibility of the comparison block. Passing from
+classical code equivalence to quantum-state equivalence uses the manuscript's
+separate argument. The closure also proves the coset and syndrome geometry of
+translated equal-phase states, the algebraic pencil quotient and its four-branch
 reduction, the Frobenius-sector divisors of the twisted pencil with their
 disjointness and field-automorphism equivariance, the marginal-moment algebra,
 the split-torus Weyl block relations, the cycle-polynomial factorizations of
@@ -63,10 +73,12 @@ fixed-party affine special-linear or split-torus carrier and its isodual and
 nullity dichotomies, the projective and local-Clifford classification of the
 admitted non-generalized-Reed--Solomon pencil and its local-unitary
 consequence, the fixed-party logical-phase kernel, the marginal and four-copy
-separators, and the transport determinant, rank, and orbit-geometry bridges.
-Each derives its conclusion from a structure whose fields state geometric
-propagation, orbit-recognition, or finite-certificate facts that the closure
-does not prove.
+separators, the principal-minor reconstruction implication from Loewy's theorem,
+and the transport determinant, rank, and orbit-geometry bridges.
+These interfaces state their additional inputs as ordinary theorem arguments,
+either directly or in a structure. The closure proves the deductions from
+those geometric, reconstruction, orbit-recognition, or finite-certificate
+inputs.
 
 This formal artifact does not prove the arbitrary-additive stabilizer rigidity
 theorem, the transversal Clifford no-go, the Pauli phase-correction lemma, or
@@ -94,7 +106,8 @@ multiplier line and nullity test, the exact fixed-party carrier dichotomies
 with their generalized Reed--Solomon and order-16464 instances, the encoder
 conversions and equal-phase rigidity imported from the companion paper, the
 systematic block orbits, the signed association coordinates, principal-minor
-identities and crossing-rank formulas, the coset and syndrome
+identities, crossing-rank formulas, and deductions from principal-minor
+reconstruction, the coset and syndrome
 geometry, the admitted-pencil quotient and its
 classifications, the Frobenius-sector divisors, the marginal-moment separator,
 the fixed-party logical phase, the four-copy separator, the transport divisor,

@@ -7,6 +7,7 @@ import RelativeConicArcs.AMELU.AssociationPrincipalMinor
 import RelativeConicArcs.AMELU.BalancedExchangeCardinality
 import RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates
 import RelativeConicArcs.AMELU.SystematicAssociationCutRank
+import RelativeConicArcs.AMELU.MarkedSystematicCodeEquivalence
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
 import RelativeConicArcs.Gates.AMELUPencilClassification
@@ -78,6 +79,12 @@ The closure carries, unconditionally:
   exact MDS code. Every crossing block has rank equal to the smaller side
   of the cut, so nontrivial cuts have a nonzero entry across them and cuts
   with both sides of size at least two have rank at least two;
+* the identification of the Euclidean dual of an invertible systematic
+  row code with the row code presented by the negative inverse transpose
+  of its systematic block. Marked diagonal similarity of association
+  matrices implies marked diagonal equivalence of the underlying codes.
+  Similarity after transposing the first association matrix instead gives
+  marked diagonal equivalence to its Euclidean dual;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on
@@ -94,11 +101,10 @@ The closure carries, unconditionally:
   normalized factor set, the change-of-section law, the equivalence between
   trivializability and splitting, and the order of the split middle group.
 
-The following terminals are *hypothesis-explicit interfaces*.  Each takes a
-structure whose fields state geometric, propagation, orbit-recognition, or
-finite-certificate inputs that are not proved in this closure, and derives its
-conclusion from those fields.  Importing this gate therefore does not turn any
-such field into an axiom or into a theorem of the closure:
+The following terminals are *hypothesis-explicit interfaces*.  Their
+ordinary arguments state geometric, propagation, reconstruction,
+orbit-recognition, or finite-certificate inputs. Lean proves the listed
+conclusions from those arguments:
 
 * the exact fixed-party affine special-linear or split-torus carrier and its
   diagonal-isodual and nullity dichotomies, including the generalized
@@ -107,6 +113,9 @@ such field into an axiom or into a theorem of the closure:
   non-GRS pencil and its local-unitary consequence;
 * the marginal-moment separator, the fixed-party logical-phase kernel, and the
   four-copy separator at `q = 13`; and
+* the deduction of marked equivalence or equivalence to the dual from
+  proportional signed coordinates, given the no-cut principal-minor
+  reconstruction statement as an explicit premise; and
 * the transport determinant, rank, and orbit-geometry bridges.
 
 ## Computational method and trust boundary
