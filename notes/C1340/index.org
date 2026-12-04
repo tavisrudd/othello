@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1340
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: approved cold gpt-6-astra read of Paper B after C1331
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-04 Fri 07:54]
+  Agent: opus-5.5-medium
+  Session-ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
+- Card state STARTED → DONE [2026-12-04 Fri 09:38]
+  Note: Two cold reads triaged; Paper B revised twice (f573cda5d, e788783c8): leading-term section 06d, fixed-prime arguments exposed; Peng note corrected (83bb16a9c) around the confirmed gap in his Lemma 5.1.7(1). Specialist contact and mirror sync are Tavis's decisions.
   Agent: opus-5.5-medium
   Session-ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
 :END:
