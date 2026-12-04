@@ -488,3 +488,32 @@ standing rules (othello via the ergodis library, PERFORMANCE.md). Budget
 about two hours; report heavy before any run over about 15 minutes or 4 GiB.
 
 [2026-12-04] [[file:report--picard-classes-and-real-means.org][Integral Picard vanishing and the real elliptic Green remainder]]. All three unsymmetrized \(T_{ij}\) are principal over \(\mathbf Q\). The native Ergodis checks at 23, 31 and 59 certify the torsion lift independently of the integral projector identity. A fixed point value, the Picard point and even all finite means leave the real mean undetermined. For \(BB\), the denominator three at 11 also excludes a rational-function translation factorization over \(\mathbf Q\) or the marking field. Formula (4) leaves one \(L^q\) integral over four elliptic factors for each entry, continuous away from the locus of whole fibres. The three real values remain open.
+
+* TODO Stage 4c: precision needed for a decisive leading-term test
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 12:10]
+:ID: org:01a2426e-41ad-738d-97f3-c1ce3029261c
+:END:
+
+Tavis approved 2026-12-04. Stage 4b accepted (94d371e27): formula (4)
+leaves one eight-real-dimensional, L^q-regular integral per entry.
+Before any evaluation, decide how precise it must be.
+1. Candidate set: bound the predicted rational factor
+   L''(3)/(2 Omega Reg) from what is proved (c_infty = 1,
+   c_11 = 1620/1331, 7-unit) and what is computable: the 2-part of c_2,
+   the cycle indices I, I^vee at 2, 3, 5, and the global torsion orders.
+   Ergodis first for the finite local index computations; custom kernels
+   follow the standing rules. For Sha away from 7, state what is known or
+   bounded (e.g. squares, the primes allowed by the residual images),
+   and keep it as an explicit unknown otherwise.
+2. Precision: with the height matrix written as
+   (-I_zz/7680, -I_zw/7680; -I_zw/7680, -I_ww/7680 + (496/45) log 11),
+   give the relative precision of Reg (and of each I_ij) that separates
+   the candidate rationals with margin, and say what a negative result
+   would refute.
+3. Cost: a Fermi estimate (work units x unit cost, memory) for evaluating
+   formula (4) to that precision by fibre sampling from the surface
+   parametrization (quasi-Monte Carlo or tensor quadrature, error control
+   stated). Do not build the evaluator.
+Gate: a report with the candidate set, the required digits, and the cost,
+plus a recommendation. Budget about two hours.
