@@ -105,5 +105,9 @@ any decision waiting on Tavis.
 
 - 2026-12-03: worker `codex-1` is tmux window `othello:1`. Do not send work
   to `othello:3`.
+- 2026-12-03: C1331 scope expands to write `papers/sym5-fano-selmer/`
+  (Paper B) for the linear order-two proof, after the notes consolidation is
+  reviewed. Worker reads `papers/style-guide.md` first; mirror sync under
+  `~/src/math-papers/` still needs its own go-ahead.
 - 2026-12-03: Tavis manages the Codex budget; a low weekly figure in the
   footer is not a reason to hold work unless Tavis says so.
