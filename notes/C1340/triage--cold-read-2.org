@@ -1,0 +1,37 @@
+#+title: Second cold read of Paper B, the Peng note and the height reduction
+#+date: 2026-12-04
+
+* Decision for the supervisor
+:PROPERTIES:
+:ID: org:01a241db-5b72-727d-bbff-6fb6a1d2e5e7
+:ADDED: [2026-12-04 Fri 09:20]
+:END:
+
+The referee recommends major revision and a focused specialist check. The concrete mathematical error is in the unsent Peng note. Paper B already uses the valid Frobenius at 13. Three arguments in the manuscript need more transparent verification before the referee would recommend acceptance. The reader accepts the discrete seven-primary quotient on the existing computational inputs and the Stage 3a height reduction in the raw degree-normalized convention. This review did not replay the computational certificates.
+
+| Major | Decision | Evidence and disposition |
+|-------+----------+--------------------------|
+| 1. Peng's inert coset | Accept | In the gift table, proof (b) and linear-bound proposition, specifying the diagonal image of g leaves (gc)^2 scalar in the swapped basis. In a revision prescribe the diagonal image of gc. Give the witness at 13 for this fibre. Peng specifies the basis on étale H¹, giving 1/2 and −1/2 for the scalar and cyclotomic character. The corresponding Tate-module values are 2 and −2. Correct both the gift and the literal-source gloss in the separate admissibility audit. Check rendered theorem numbers against the current paper. Hold the gift. |
+| 2. Auxiliary globalization | Accept | Section 6b already has a named spherical globalization lemma. What is still needed is the finite-dimensional separation step inside its proof: identify both test spaces, the evaluation maps and why imposing the remaining types preserves a nonzero projected product. An outside specialist can then check the invocation of Peng's globalization. |
+| 3. Actual packet comparison | Accept | Extract the reconstruction argument in the actual packet theorem. State the constituent multiplicities, weights, spectral containment and disconnected-component argument. Identify both applications and show precisely where the order-seven test rules out a component character. The referee found no counterexample under the listed hypotheses. |
+| 4. Integral level comparison | Accept | In the integral reciprocity proposition specify the two maps at the minimal and raised levels, their source rings, ranks and the rank theorem used at these levels. Draw the integral and residual bidegrees, including the vanishings giving concentration in total degree eleven, before deducing saturation. Have a specialist check the cited comparisons and stratum maps. |
+| 5. Leading term | Accept, retain | Section 6d proves the discrete quotient vanishes using the propagated local conditions. The rational leading-term formula still requires the motivic comparison, height nondegeneracy and the leading-term conjecture. Stage 3a gives the minus sign, mixed polarization and −1/(2N) mean formula. It supplies no independent regulator value. |
+
+| Minor | Decision | Disposition |
+|-------+----------+-------------|
+| 1. Admissibility | Accept | Label the four inert-element checks within their single admissibility requirement. Keep the separate evidence for the other conditions in the table. |
+| 2. Swapped packets | Accept, retain | Keep the distinction between both tower constituents and invariants at the chosen finite level when extracting the reconstruction lemma. |
+| 3. Integral filtration | Accept, retain | Preserve the filtration on M(−1) before tame coinvariants and distinguish it from its potentially torsion quotient in the singular-lattices table. |
+| 4. Trace degrees | Accept, retain | In the height reduction the positive traces are pushforward cycles with generic multiplicities. The half belongs to the inversion difference. |
+| 5. Principal divisor | Accept | State at first use that the divisor determines a rational function up to scalar. The existence proof supplies neither coefficients of that function nor a numerical integral. |
+| 6. Real factor | Accept, retain | Tie the value one to the symmetric fifth, its specified twist and the displayed Dummigan–Watkins quotient. Keep the integral swapped-pair calculation. |
+
+* Decision reserved for Tavis
+:PROPERTIES:
+:ID: org:01a241db-5b72-727d-bbff-6fb5dcceba10
+:ADDED: [2026-12-04 Fri 09:20]
+:END:
+
+Needs Tavis: authorization for a revision and choice of specialist. The principal open verification questions concern globalization, the fixed-level automorphic packet imports, and integral level comparison. The referee obtained an explicit contradiction in the gift's old coset argument only. The corrected note and any correspondence remain for a later round.
+
+[[file:review--cold-read-2.org][Verbatim referee report and primary-source reading boundary]]

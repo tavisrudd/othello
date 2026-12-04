@@ -130,10 +130,15 @@ replaces in the localized case. In the revision, verify this independently
 against Peng's text, then answer major 1 with the admissibility table
 if it holds. Report any error you find in the note.
 
-* TODO Cold read of the revision, the Peng note and the Stage 3a reductions
+* DONE Cold read of the revision, the Peng note and the Stage 3a reductions
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 09:20]
 :ID: org:01a241cd-df2e-77e0-a4b1-d600d2fe09af
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 09:20] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. One fresh gpt-6-astra sub-agent, no drafting
@@ -148,3 +153,5 @@ admissibility of 29 via the inert Frobenius at 13; (c)
 polarization; the principal-divisor reduction). Full journal-style report,
 saved verbatim as review--cold-read-2.org, then a triage table.
 Do not edit the paper or the note until the supervisor accepts the triage.
+
+[2026-12-04] [[file:review--cold-read-2.org][Second cold referee report]] and [[file:triage--cold-read-2.org][disposition of the five major and six minor comments]]. Recommendation: major revision with specialist verification of globalization, packet reconstruction and integral level comparison. The Frobenius at 13 and the Stage 3a height reductions pass this read. The unsent Peng note retains the incorrect coset argument. Further edits await the supervisor.
