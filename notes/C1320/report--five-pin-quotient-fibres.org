@@ -41,6 +41,58 @@ gives their free-row coordinates and all nonzero primitive word residues.
 The [[file:../C1311/report--grassmannian-normalization.org][balancing theorem]]
 realizes the two primitive lines by projected abelian fivefolds.
 
+* Independent neighborhoods of quotient directions
+:PROPERTIES:
+:ID: org:01a23e89-faaa-739c-ba16-27ce5e24ee60
+:ADDED: [2026-12-03 Thu 17:52]
+:END:
+
+Keep the marked test lattices and pins fixed. For each free slot use the
+projective chart \(q_i=(1,u_i)\). A precision of \(N\) digits means
+\(u_i\equiv t_i^r\pmod{3^N}\) independently at every free slot, with
+\(r=1\) or \(2\) as below. Equivalently one can normalize any integral
+quotient vector whose first coordinate is a unit before testing its
+second coordinate. Each placement in either table retains its entire
+residual image throughout the indicated neighborhood.
+
+| Center          | Largest raw Smith exponent | Gauge digits | Raw digits | Refined digits |
+|-----------------+----------------------------+--------------+------------+----------------|
+| \(u_i=t_i\)     |                         24 |            3 |         25 |             19 |
+| \(u_i=t_i^2\)   |                         19 |            4 |         20 |             15 |
+
+The four completing placements for \(u_i=t_i\) already retain their
+rank-two images at 16 digits. At the square center, all 252 images remain
+zero at 15 digits. These bounds are sufficient for the whole product of
+the indicated residue neighborhoods. For rational quotient directions
+there, the saturated images again give actual geometric association
+lines for the fixed product.
+
+To see the precision bound, write \(A\) for the raw nine-column matrix
+in the unit word chart at the center. Let \(T\) be the rational
+change of basis such that \(AT\) is a saturated basis. The maximum
+valuation of the denominators of \(T\) is the largest positive Smith
+exponent of the raw matrix at three. If every quotient coordinate
+changes by a multiple of \(3^N\), then the raw change \(A'-A\)
+is divisible by \(3^N\), by polynomiality. Taking \(N\) strictly
+larger than the Smith exponent makes \(A'T\equiv AT\pmod 3\).
+A unit nine-row minor of \(AT\) stays a unit in \(A'T\), and the
+perturbed fibre has at most nine dimensions. Hence \(A'T\) is already
+a saturated basis, with the same reduction.
+
+For the sharper estimate, each column fixes the unique free slot that
+contributes to the six-column \(W\)-block. The corresponding
+\(W\)-minor is independent of the quotient coordinates. Let \(f_j\)
+be the minimum, over the chart words with nonzero \(W\)-minor in
+column \(j\), of the word depth plus the valuation of that minor
+before depth scaling. The entire change in column \(j\) is divisible
+by \(3^{N+f_j}\) by the Laplace decomposition. If \(e_j\) is the
+valuation of the denominator of row \(j\) of \(T\), the same
+unit-minor argument applies for \(N>\max_j(e_j-f_j)\). In both
+estimates we also take \(N\) strictly larger than the valuation of
+the determinant of the last two free quotient rows so they remain
+independent. Setting those two \(W\)-coordinates to zero introduces
+no denominators into the raw nine columns.
+
 * Why saturation computes the full fibre
 :PROPERTIES:
 :ID: org:01a23e80-368e-710a-a157-a99d007c1373
@@ -106,7 +158,7 @@ are one plus the bitmask of the transverse slots, with the first slot
 the low bit. In the certificate, the 15 parameters list five consecutive
 triples of \(W\)-coordinates in increasing free-slot order. The last two
 triples are zero in the shear gauge. The checksum manifest covers the
-checker (4,455 bytes), its certificate (895 bytes), the shared word
+checker (6,344 bytes), its certificate (1,129 bytes), the shared word
 routines (1,301 bytes), and the matching generator (7,283 bytes). The
 trusted arithmetic is exact PARI/GP linear algebra.
 

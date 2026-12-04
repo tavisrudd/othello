@@ -26,7 +26,7 @@ fp_fibre(pins, slopes, depths, projection, words, residual) = {
   my(change = (mathnf(A~)~)^(-1), H = A*change);
   if(matrank(Mod(H,3)) != #J,error("coefficient span failed to saturate"));
   my(K = Vec(matindexrank(residual*Mod(H,3))[2]));
-  [#J,#K,J,vecextract(change,[1..#J],K)]
+  [#J,#K,J,vecextract(change,[1..#J],K),change]
 };
 
 \\ Expand on the six W columns. Moving them before the four quotient
@@ -42,6 +42,39 @@ fp_split_words(M, pins, slopes, depths) = {
       (-1)^(vecsum(W)-21)*matdet(left)*matdet(right)
     )
   )~
+};
+
+\\ Each column fixes the only free row contributing to W. Its W-minor
+\\ is unchanged by every quotient perturbation. Include the full depth
+\\ weight of each tested word before taking a minimum over the chart.
+fp_fixed_factors(pins, slopes, depths, words) = {
+  my(free = setminus([1..10],pins));
+  vector(9,j,
+    my(active = free[1+(j-1)\3], component = 1+(j-1)%3);
+    my(W = setunion(pins,[active]));
+    my(M = vector(6,k,my(t=slopes[W[k]]);
+      if(W[k]==active,vector(3,h,h==component),[1,t,t^2])));
+    my(gain = +oo);
+    foreach(words,word,
+      my(tests = vector(6,k,if(bittest(word-1,W[k]-1),[0,1],[1,slopes[W[k]]])));
+      my(det = matdet(matrix(6,6,k,l,M[k][1+(l-1)%3]*tests[k][1+(l>3)])));
+      if(det,
+        my(weight = sum(i=1,10,depths[i]*bittest(word-1,i-1)));
+        gain = min(gain,weight+valuation(det,3))
+      )
+    );
+    if(gain==+oo,error("zero fixed factor in a full rank fibre"));
+    gain
+  )
+};
+
+fp_precision(pins, slopes, depths, projection, words, change) = {
+  my(free = setminus([1..10],pins));
+  my(gauge = valuation(matdet(Mat([projection[free[4]]~,projection[free[5]]~])),3));
+  my(fixed = fp_fixed_factors(pins,slopes,depths,words));
+  my(loss = vector(9,j,valuation(denominator(change[j,]),3)));
+  my(raw = vecmax(loss), reduced = max(gauge,vecmax(loss-fixed)));
+  [raw,gauge+1,1+max(gauge,raw),reduced+1]
 };
 
 fp_verify(pins, slopes, depths, projection, words, reconstructed, base, fibre) = {
@@ -81,15 +114,23 @@ fp_run() = {
   for(power = 1, 2,
     my(projection = apply(t->[1,t^power],slopes));
     my(histogram = vector(3), best = -1, winner = [], record = [], complete = List());
+    my(precision = vector(4), needed = vector(3));
     forsubset([10,5], subset,
       my(pins = Vec(subset), fibre = fp_fibre(pins,slopes,depths,projection,words,residual));
       if(fibre[1]!=9,error("unexpected rational fibre rank",power,pins));
+      my(bound = fp_precision(pins,slopes,depths,projection,words,fibre[5]));
+      for(i=1,#bound,precision[i]=max(precision[i],bound[i]));
+      needed[fibre[2]+1] = max(needed[fibre[2]+1],bound[4]);
       histogram[fibre[2]+1]++;
       if(fibre[2]==2,listput(complete,pins));
       if(fibre[2]>best,best=fibre[2];winner=pins;record=fibre)
     );
     if(histogram != if(power==1,[220,28,4],[252,0,0]),error("unexpected rank distribution"));
     print(["quotient power",power,"residual rank counts",histogram,"complete pin sets",Vec(complete)]);
+    if(precision != if(power==1,[24,3,25,19],[19,4,20,15]) ||
+      needed != if(power==1,[19,19,16],[15,0,0]),error("unexpected precision bound"));
+    print(["Smith exponent, gauge digits, raw digits, refined digits",precision,
+      "refined digits by rank",needed]);
     if(best, print(["winner",winner,"ranks",record[1..2],
       "witnesses",fp_verify(winner,slopes,depths,projection,words,reconstructed,base,record)]))
   )
