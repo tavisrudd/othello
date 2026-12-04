@@ -280,8 +280,23 @@ The remaining 40 are the five \(x_i^3\), the five \(x_i^2y_i\),
 the ten \(y_a y_b\) ordered by \(a>b\), and the twenty \(x_a y_b\)
 in lexicographic order with \(a\ne b\). These are all sections of
 the known split level-three product. The invariant section space
-has dimension 15 under the paired-Lagrangian calculation in the
-Stage 4e report.
+has dimension 15. At three the
+six-axis lattice is the direct sum of the two elliptic period
+directions, with the three-primary heart enlargement on the first.
+Modulo three these directions give two complementary
+\(A_5\)-stable Lagrangians for the theta commutator pairing. On the
+unextended direction the module is the six-label permutation
+module modulo its constant line. The fixed dimensions for elements
+of orders two, three and five are respectively three, two and one.
+For order three this follows from the two length-three cycles,
+whose Jordan blocks become blocks of lengths three and two after
+quotienting by the constant line. The symmetric Heisenberg
+normalization removes possible character shifts in the action
+on Weyl lifts. Indeed the shift is a cubic character and
+commutation with inversion makes it equal to its inverse.
+The residual scalar on the Schrödinger permutation representation
+is a character of \(A_5\), hence trivial. The invariant dimension
+is therefore \((243+15\cdot27+20\cdot9+24\cdot3)/60=15\).
 
 A rank-15 matrix that includes ambient rows certifies a
 characteristic-zero basis. A rank-14 restriction on actual sums
