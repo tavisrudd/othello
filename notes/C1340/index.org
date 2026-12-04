@@ -74,3 +74,28 @@ fixed-prime unitary comparison. It confirms the two normalization
 arguments in their stated conventions. The [[file:triage--cold-referee.org][triage table]] records the
 four major and seven minor comments and the decision on where to publish
 the normalization consequences. The revision awaits supervisor review.
+
+* TODO Revision round
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 08:20]
+:ID: org:01a2419b-d0b0-72d8-b3c7-a37b312f8e8b
+:END:
+
+Supervisor accepted the triage (0e0eaa9cb) 2026-12-04. Tavis decided
+major comment 4: publish the normalization consequences in Paper B.
+
+1. Majors 1–3 and minors 1–7 as triaged.
+2. New short section (or subsection after §5/§6): the seven-primary
+   leading-term statement. Theorem: Sha^BK_7 = 0 with the image-defined
+   discrete local conditions stated explicitly, with the residual
+   propagation proof (not "the cycles form a basis"); the real factor
+   c_infty = 1 from the quotient definition, with the Dummigan–Watkins
+   Lemma 3.4 remark restricted to Sym^5 and the twist actually checked;
+   c_{11,7} = 1; consequence: if the Bloch–Kato leading-term conjecture
+   holds, its rational factor is a 7-unit. Source: notes/C1339/
+   normalization.org. Keep the C1339 Stage 2 local-wedge result out
+   unless the supervisor says otherwise.
+3. Paper builds, verification manifests pass, ledgers (claim/proof/novelty,
+   literature audit) updated. No mirror sync without a new go-ahead.
+
+Gate: commit, c check, report ready.
