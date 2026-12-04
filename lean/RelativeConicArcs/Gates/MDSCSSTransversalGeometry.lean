@@ -5,6 +5,7 @@ import RelativeConicArcs.AMELU.DiagonalIsoduality
 import RelativeConicArcs.AMELU.SystematicFrobeniusOrbit
 import RelativeConicArcs.AMELU.AssociationPrincipalMinor
 import RelativeConicArcs.AMELU.BalancedExchangeCardinality
+import RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
 import RelativeConicArcs.Gates.AMELUPencilClassification
@@ -68,8 +69,10 @@ The closure carries, unconditionally:
   generator matrix with the principal minors of the off-diagonal matrix built
   from its invertible systematic block and inverse, including realization of
   precisely the balanced index subsets and vanishing on all unbalanced
-  subsets. The normalized coordinates are invariant under the systematic
-  Gale dual operation;
+  subsets. The signed coordinates depend only on the selected column set.
+  Their equivalence under one common nonzero scalar is exactly equality of
+  all principal minors. The normalized coordinates are invariant under the
+  systematic Gale dual operation;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on

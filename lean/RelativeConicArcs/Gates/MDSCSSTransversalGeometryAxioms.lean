@@ -75,6 +75,8 @@ open RelativeConicArcs.AMELU
 #print axioms normalizedSystematicAssociationCoordinate_galeDual
 #print axioms associationExchangeIndices_balanced
 #print axioms exists_associationExchangeIndices_eq_iff_balanced
+#print axioms signedComplementaryMinorProduct_eq_of_sameColumns
+#print axioms systematicAssociation_proportional_iff_principalMinors_eq
 
 -- Exact fixed-party transversal carrier and its instances.
 #print axioms genericCSSLabel_lowerDualityShear

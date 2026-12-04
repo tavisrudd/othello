@@ -861,6 +861,8 @@ terminals = [
   "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual",
   "RelativeConicArcs.AMELU.associationExchangeIndices_balanced",
   "RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced",
+  "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns",
+  "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq",
   "RelativeConicArcs.AMELU.diagonalMultiplier_ne_zero_at",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_self_eq_span_one",
@@ -951,6 +953,16 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometryAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual"
