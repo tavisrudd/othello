@@ -1,0 +1,152 @@
+#+title: The determinant line for the symmetric fifth of 176c2 at seven
+#+date: 2026-12-04
+
+* What can be compared
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e1a586f9f492
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Proved, using Paper B and the finite calculation below] Localization at seven embeds the integral rank-two Selmer lattice as a direct summand of the rank-three finite local lattice. In particular
+\[
+  \log_{\rm BK}(\mathrm{loc}_7 A)\wedge\log_{\rm BK}(\mathrm{loc}_7 B)
+  \ne 0\quad\text{in }\bigwedge^2(D_{\rm dR}(V)/\mathrm{Fil}^0).
+\]
+Here and below \(A,B\) denote the seven-adic Abel–Jacobi images when used in a cohomology group. This supplies the local independence required by a two-logarithm formula. It does not compute a height pairing.
+
+[Imported, specialized below] There is a bounded cyclotomic \(7\)-adic \(L\)-function for this precise rational motive, with a nonzero ordinary interpolation factor at the trivial character. [Conditional] Burns–Venjakob give an explicit leading-term formula with both the real and the \(p\)-adic height determinants, subject to zeta and epsilon isomorphisms and nondegeneracy. Identifying their determinant-line element with the automorphic measure in the same period normalization remains an additional input. None of the tested cycle formulas yields the desired scalar from the two Fano cycles. All external sources were read in part (full-text read count zero). The [[*Primary-source ledger][reading ledger]] gives the exact passages.
+
+* The ordinary refinement and its interpolation factor
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e1a49090a4e6
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Imported] Take \(H=h^1(E)\), \(M=\operatorname{Sym}^5 H(3)\), \(V=M_7\simeq \operatorname{Sym}^5 T_7(E)(-2)\otimes\mathbf Q_7\). The automorphic unitary center \(1/2\) corresponds to the motivic \(s=3\) before the Tate twist. The six Hodge pairs after twisting are \((i-3,2-i)\), \(0\le i\le5\), each once. Thus the de Rham tangent quotient has dimension three. Paper B §§4,6 give local signs \((-1,-1,+1)\) at \(2,11,\infty\), global sign \(+1\), conductor \(2^{12}11^5\), Euler factors \(1,(1-11^{-s})^{-1}\) at the two bad places, and exact complex order two. The first place is potentially good with nontrivial wild inertia. The second is split multiplicative. At seven the reduction is good ordinary, \(a_7=-2\).
+
+[Proved] Let \(\alpha,\beta\) be the two roots of \(x^2+2x+7\), with \(\alpha\equiv5\bmod7\), \(\beta=7/\alpha\). Put \(\lambda_i=7^i\alpha^{5-2i}\). The eigenvalues on \(D_{\rm cris}(V)\) are \(\lambda_i/7^3\). Only \(i=3\) could give eigenvalue one, and gives \(\alpha^{-1}\). Only \(i=2\) could give \(7^{-1}\), and gives \(\alpha/7\). Neither equality holds. The crystalline exponential identifies \(t_V=D_{\rm dR}(V)/\mathrm{Fil}^0\) with \(H^1_f(\mathbf Q_7,V)\) by the crystalline fundamental exact sequence. This also fixes which logarithm appears in the exterior product.
+
+[Imported and proved in this specialization] Apply Barrera Salazar–Dimitrov–Williams (BDW), Definition 1.1 and Theorem A. The non-CM odd symmetric power is a regular algebraic cuspidal representation admitting a global Shalika model (BDW §1.2, last paragraph). Its archimedean infinitesimal character is \(\rho\) for \(\mathrm{GL}_6\), so the coefficient highest weight is zero and the sole critical interpolation integer is \(j=0\). At seven the spherical unitary Satake characters take values \(\lambda_i/7^{5/2}\), paired for \(i\) and \(5-i\). Use \(i=0,1,2\) as the last three characters in BDW Proposition 2.7. Their parahoric eigenvalue is
+\[
+  7^{9/2}\prod_{i=0}^2 (\lambda_i/7^{5/2})
+       =7^{-3}\lambda_0\lambda_1\lambda_2=\alpha^9.
+\]
+This triple uniquely minimizes the sum of three distinct slopes from \(0,1,2,3,4,5\). Its eigenvalue is simple and the three characters select one from each dual pair. Proposition 2.7 gives a Shalika refinement. The normalized slope is zero by the coefficient weight and satisfies the strict bound \(0<1\) of Definition 3.15 and Theorem 3.16. Theorem 6.23 now supplies the measure with its Betti–Shalika periods and test vectors, including at the two ramified primes. Its interpolation and boundedness characterize its cyclotomic restriction after those choices.
+
+[Proved] BDW interpolate the value with the Euler factor at seven removed. Expressed against the primitive finite \(L\)-function, their unramified multiplier at \(j=0,\chi=1\) is
+\[
+  \prod_{i=0}^2(1-7^2/\lambda_i)
+  \prod_{i=3}^5(1-\lambda_i/7^3).
+\]
+Indeed the first three denominator factors in their local ratio cancel the corresponding factors removed from the primitive value. The two boundary terms are \(1-\alpha^{-1}\), and each other factor is \(1\bmod 7\). All six are units. Interpolation therefore gives a zero at the trivial character coming from the complex central value; the ordinary Euler multiplier introduces no exceptional zero. No exact cyclotomic order or \(7\)-adic height nondegeneracy follows from this interpolation at one point.
+
+* Detecting the exterior product on the given Selmer lattice
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e1a308fada04
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Imported] Under the residual Shapiro and Kummer map, Paper B §5, “Cycles and units”, identifies the plane of the two cycle classes with the plane of the two projected units
+\[
+ U=[u_1u_3^6u_4]_\theta,\qquad W=[u_2u_3^3]_\theta
+\]
+of the degree-48 field. The result identifies spans. The change of basis from \(U,W\) to \(A,B\) is invertible modulo seven and need not be known. Restriction to completions commutes with Shapiro's component maps and restriction in Kummer theory. Hence any two independent local unit images give a lower bound of two on residual localization in \(H^1(\mathbf Q_7,T/7T)\).
+
+[Proved by exact finite calculation] At the two primes of the degree-48 field over seven, the respective ramification and residue degrees are \((2,3)\) and \((21,2)\). The images of \(U,W\) vanish at the first and have rank two at the second. For a completion of ramification index \(e\), take \(k=\lfloor e/6\rfloor+1\). The convergent local logarithm identifies \(1+\mathfrak P^k\) with \(\mathfrak P^k\), so its seventh powers are \(1+\mathfrak P^{k+e}\). Unit logarithms modulo seventh powers can thus be computed exactly in the finite group \((\mathcal O/\mathfrak P^{k+e})^\times/7\). Here the moduli have exponents 3 and 25. These finite-group logarithms are discrete coordinates and do not calculate any individual Bloch–Kato logarithm. In the displayed log coordinates of six times the projectors, rows 13 and 19 are \((3,1),(6,0)\), of determinant \(-6\equiv1\bmod7\). The [[file:local-log-probe/README.md][replay]] pins the input units, automorphism orientation and rank witness.
+
+[Proved] All the characters on the ordinary associated graded of \(T/7T\) are nontrivial. They are \(\bar\varepsilon^{\,i-2}\bar\omega^{\,5-2i}\); only \(i=2\) is trivial on inertia, and its Frobenius value is \(5\). Thus \(H^0(\mathbf Q_7,V/T)=0\) by passage to seven-torsion, and \(H^1(\mathbf Q_7,T)\) is torsion-free. Reduction injects \(H^1(\mathbf Q_7,T)/7\) into residual cohomology. The two integral localizations consequently extend to a basis of their ambient free module. The finite local lattice is the inverse image of a rational subspace, hence saturated, and has rank three by Paper B §4. This proves the direct-summand assertion and, by the crystalline exponential, nonvanishing of the rational log wedge. It also gives zero strict Selmer kernel for imposing zero localization at seven on this rational or integral Selmer group. Primitivity here refers to the cohomological lattice; an integral de Rham comparison would be needed to give valuations in a chosen differential basis.
+
+* Which determinant formulas transfer?
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e1a2f7f872dd
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+** Elliptic Stark and Garrett triple products
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e1a10096025b
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Imported] Darmon–Lauder–Rotger (DLR) formulate an identity, up to coefficient-field scalars and test vectors, between a \(p\)-adic iterated integral at weights \((2,1,1)\) and a determinant of two-by-two elliptic logarithms divided by a Stark-unit logarithm. It evaluates a \(p\)-adic function outside the relevant classical interpolation range. Its general rank-two assertion is conjectural. Theorem 3.3 treats the split situation for weight-one theta series of the same imaginary quadratic field, with \(p\) split, \(p\nmid2N\), squarefree common level, the Heegner hypothesis and Hypotheses C and C′. If either factor has analytic rank greater than one the iterated integrals vanish. Otherwise suitable test vectors give \(\lambda\log_E(P_1)\log_E(P_2)/\log_p(u_{g_\alpha})\), with \(\lambda\) a nonzero coefficient-field scalar. Already the conductor 176 of 176c2 fails squarefreeness when it is used as the weight-two factor. Gatti–Guitart's higher-weight versions use Abel–Jacobi evaluations on specified de Rham tensors, including two different test rows. Their Conjectures 2.9 and 4.3 are rank-two determinant statements; Proposition 4.4 is a factorization in a CM case, and Theorem 4.14 uses additional motivic hypotheses. The split-case argument requires the two factor cycles and their eigenspaces.
+
+[Proved] There is an obstruction even before testing levels. On the connected algebraic monodromy of the non-CM elliptic curve the target has \(\mathrm{SL}_2\) highest weight five. In the joint connected reductive monodromy group of \(H\) and three semisimple two-dimensional factors, a simple factor of the derived Lie algebra mapping onto this \(\mathfrak{sl}_2\) maps isomorphically to it. On that factor every two-dimensional representation is trivial or standard, so a tensor of three of them has highest weight at most three. A determinant twist, Artin twist after finite restriction, or change of coefficient prime does not resolve this obstruction. Joint reductivity follows by using the faithful semisimple direct sum in characteristic zero. This argument rules out isolating the desired non-CM constituent by a projector in these triple products. Coincidence of some Hodge weights or root numbers cannot construct such a projector.
+
+[Imported] Bertolini–Seveso–Venerucci (BSV) obtain an exceptional-zero identity with two Tate-period directions in the extended rank-two, ordinary rank-zero case. Their rank-two prediction in that framework uses an additional weight derivative. The imaginary-dihedral extended rank-four result does involve two actual point directions, together with two Tate-period directions, and requires multiplicative reduction at \(p>3\). Their more general diagonal-class reciprocity laws apply several regulators to one class. [Proved] Good ordinary reduction here and the unit multiplier computed above exclude this multiplicative mechanism at seven. Using eleven would change the local mechanism while leaving the highest-weight obstruction intact. The transferable idea is to specify two independent linear forms on \(t_V\) and orient their minor. A distinguished pair has yet to be constructed for the two Fano classes.
+
+** Arithmetic Gan–Gross–Prasad and theta lifting
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e1a0721025bd
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Imported] Disegni–Zhang, Conjecture 1.3.4 under Theorem D's hypotheses, express a single height of two test-vector evaluations of the distinguished cycle as \(\tfrac14 e_p^{-1}\,\partial L_p\,\alpha_{\rm loc}\). The derivative belongs to the cotangent space at the trivial character. Their adjacent ranks are \(n,n+1\) over a CM extension \(F/F_0\) unramified at all finite places; \(F_0\ne\mathbf Q\), all dyadic places and places above \(p\) split, the representations are ordinary and unramified above \(p\), and \(p>2n\) for \(n>1\). At split finite places at least one factor is unramified. At inert places Theorem D lists alternatives on the two representations and local signs, one using Conjecture 3.6.10; see also Hypothesis 11.1.2 for cohomology.
+
+[Proved] The natural pair is \(\mathrm{Sym}^2H,\mathrm{Sym}^3H\). The inequality \(7>6\) and archimedean weights fit. Its tensor, however, has three constituents:
+\[
+ \mathrm{Sym}^5H\ \oplus\ (\mathrm{Sym}^3H)(-1)\ \oplus\ H(-2).
+\]
+Over the original field both factors are ramified at eleven by multiplicative monodromy. At two the tame pair \(\xi,\xi^{-1}\) of order three remains nontrivial on the symmetric square, and the wild quadratic twist survives on the cube (Paper B §6). Thus keeping these local representations at split bad places fails the split-place hypothesis. Changing the base, the signs, the test vectors and possibly the tame inertia would all need verification. Even with nonvanishing of both complementary factors, a first-derivative identity for a product with a double zero supplies no second derivative. A first-order family formula in several character directions still gives a single cotangent vector.
+
+[Imported] Li–Liu II, Example 1.10, is a closer match on the representation: it allows the actual CM base change of an odd symmetric power on \(U(2r)\). Take \(r=3\). The required archimedean weights are those of \(M\). Their example requires good reduction at nonsplit places, so the unchanged bad primes must split. Assumption 1.3 and the parity \(r[F_0:\mathbf Q]+|S_\pi|\) enter the sign-minus theorem. Theorem 1.5 and the arithmetic inner-product formula, with modularity of the special-cycle series for the height identification (Hypothesis 4.11), concern a first central derivative and a theta-lift pairing. They supply no two-dimensional projector onto the rational Fano classes. Changing field gives another \(L\)-function.
+
+[Imported] Disegni–Liu's \(p\)-adic arithmetic inner-product formula, Theorem 1.8 and Corollary 1.12, explicitly treats these higher symmetric powers. In the symmetric-power corollary \(n=6<7\) and ordinary good reduction fit; the totally real base must have degree greater than one with \(3[F_0:\mathbf Q]\) odd, and the CM splitting requirements include the bad and dyadic places, with the separate local conditions at \(p\) and ramified places. It yields a nonzero Selmer direction from a nonzero *first* cyclotomic derivative for the base change. Remark 1.11 records a cohomological hypothesis. This is a close precedent for the motive and local filtration, with different analytic order, base field and output.
+
+** A cyclotomic Selmer complex
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e19fccd50713
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Imported] Burns–Venjakob Theorem 6.7, equation (38), is the closest match in rank and in the type of comparison. Up to the displayed sign, gamma and truncated Euler factors it reads
+\[
+ L_{p,\mathrm{det}}^*
+  =\frac{L_{\mathrm{trunc}}^*}{\Omega_\infty R_\infty}
+       \,\Omega_p R_p\cdot(\text{explicit local factors}),
+ \qquad r=\dim H^1_f(\mathbf Q,V).
+\]
+The zeta and local epsilon isomorphisms of their Conjectures 4.1 and 6.1 are inputs. Their \(R_p\) is a determinant of the cyclotomic height on the primal and dual spaces, their \(R_\infty\) a real regulator. One must keep the truncations, determinant bases and the chosen cyclotomic generator to compare with [[file:normalization.org][the Stage 1 scalar]].
+
+[Proved / conditional] Their ordinary condition (DP) is supplied by \(\mathrm{Fil}^3T\). Their (A1) at the bad places follows from the nonzero twisted Euler polynomials at 1 and self-duality. (B1) and (C1) follow at seven from the eigenvalues above, including on the ordinary quotients of the primal and dual. Rational Galois invariants vanish; for the motivic version (D1) retain the motivic comparison in their §6.3. Condition (F) is nondegeneracy of the global cyclotomic height and is open here. The finite-place computations do not supply the zeta and epsilon isomorphisms, compatible automorphic periods, or a main conjecture identifying the BDW measure with the appropriate characteristic element. Even equality of characteristic ideals fixes a generator only up to an Iwasawa unit. Those distinctions matter for an exact leading coefficient.
+
+[Proved] One can see the obstruction to deriving a determinant by taking two derivatives of a scalar. Over \(K[[X]]\), suppose a generically acyclic two-term perfect complex has a square presentation, with special-fibre kernel and cokernel of dimension two. Eliminate a unit minor of corank two by row and column operations. Its remaining block is \(XB+O(X^2)\), where \(B\) is the Bockstein from kernel to cokernel in the chosen bases. The coefficient of \(X^2\) is the determinant of that minor times \(\det B\); exact order two is equivalent to \(\det B\ne0\). Under the Selmer comparison and duality, \(B\) represents the cyclotomic height (Burns–Venjakob §6, (32)–(33)). Sano's Theorem 2.13 gives a determinant descent formalism even when higher Bocksteins are needed. These are algebraic implications; the analytic characteristic element must still be identified.
+
+[Proved / conditional] Over \(K[[X,Y]]\) the initial quadratic is instead a unit times \(\det(XB_X+YB_Y)\), an element of the symmetric square of the cotangent space. Turning it into a value on \(\mathrm{AJ}(A)\wedge\mathrm{AJ}(B)\) requires comparison with the two Bocksteins, the dual determinant line, and compatible periods. A Hessian alone does not provide these maps. BDW Theorem C additionally uses the weight and tame-level hypotheses of Theorem B′: the strict regularity of the coefficient weight fails for \(\lambda=0\), and Hypothesis 8.6 at the two bad places has not been established here. Existence of the fixed-weight measure supplies no such two-variable identity.
+
+* Recommendation and mystery ledger
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e19edd20f440
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Conditional, proposed] For the \(p\)-adic route, the next informative computation is a cyclotomic Bockstein, not another localization at a good auxiliary prime. Normalize \(\gamma\) in the cyclotomic \(\mathbf Z_7\)-extension and set \(X=\gamma-1\). Lift each of the two global classes as a cochain through the cyclotomic deformation modulo \(X^2\), using the ordinary submodule at seven and unramified conditions away from seven. The boundary divided by \(X\) and paired by global duality with the two dual classes gives two columns of the height matrix in compatible bases. Start at finite \(7\)-power precision, with known lift and error control. First require a chain-level representative and compatible local lifts at each bad place. Stop if these cannot be produced. A nonzero determinant modulo a controlled lattice proves nondegeneracy; a zero at one finite precision does not prove degeneracy. Even a successful determinant would leave the main conjecture and period comparison. For the *real* leading coefficient the recommended fallback remains the mixed admissible local height at eleven, as specified in the [[file:report--leading-term-routes.org][Stage 1 route memo]].
+
+| Question | Outcome | What would resolve the remainder |
+|----------+---------+----------------------------------|
+| Can the two global classes become proportional locally? | [Proved, computer-assisted] Their integral localizations span a primitive plane at seven. | Individual de Rham coordinates require a filtered comparison and a marked change of basis. |
+| Do the two local logs already form a scalar regulator? | [Proved] Their exterior product is a nonzero vector in a three-dimensional exterior square. | Two specified functionals give a minor; global duality and the cyclotomic Bockstein give a different, height determinant. |
+| Does ordinarity remove an artificial zero? | [Proved] All six interpolation factors at seven are units. | Determine the cyclotomic order independently of the complex order. |
+| Could a different prime or a second parameter make a Stark or GGP theorem apply? | [Proved] The highest-weight obstruction is independent of the coefficient prime. A first derivative cannot extract a double zero. | A higher-rank reciprocity law with two geometric directions and a proved comparison of periods. |
+| What is the smallest missing global input? | [Conditional] The cyclotomic height may be degenerate despite independent local logs. | Compute its first Bockstein. If degenerate, higher Bocksteins replace the simple determinant. |
+
+* Primary-source ledger
+:PROPERTIES:
+:ID: org:01a2419a-e513-70c0-86b8-e19df56ce208
+:ADDED: [2026-12-04 Fri 08:09]
+:END:
+
+[Imported] Targeted feasibility audit of the named constructions, their higher-weight relatives and determinant descent. No claim of bibliographic priority or exhaustive absence. Cache keys below use the shared literature cache. Online-only entries were read on the publisher site. The internal inputs are Paper B §§4–6, its marked unit coordinates and [[file:normalization.org][the normalization ledger]], with the Bloch–Kato exponential source given there.
+
+| Source and version | Read depth and passages used | Cache key or online access; SHA-256 for cached bytes |
+|--------------------+------------------------------+-----------------------------------------------------|
+| Barrera Salazar–Dimitrov–Williams, finite-slope Shalika families, v6 | partial, Definition 1.1, Theorems A–C, Proposition 2.7, §2.8, Definition 3.15 and Theorems 3.16, 6.23 | [[https://arxiv.org/abs/2103.10907v6][arXiv:2103.10907]], 029d2338e197cd777806b2aff0cde172d82e1cf0893a14d6174643893d4bf69a |
+| Darmon–Lauder–Rotger, iterated integrals and Stark points, published | partial, hypotheses A–C′, equations (4), (5), (10), §§3.1–3.2 and Theorem 3.3 | [[https://doi.org/10.1017/fmp.2015.7][10.1017/fmp.2015.7]], 9e8aea083e8f52d2f240bcf83bc18fce0dd0312537f1a4724d2e506f6aa455d0 |
+| Gatti–Guitart, higher-weight analogue, published | partial, §§2.1–2.3, Conjectures 2.9, 4.3, Proposition 4.4, Theorem 4.14 | [[https://doi.org/10.5565/PUBLMAT6422009][10.5565/pubmat6422009]], 275116004f4b4c42ec5d8ff66b8e477ea1677d12dc045453585ff6df5f33e94a |
+| BSV, exceptional zeros, published | partial, §1, Assumption 1.1, Theorem 2.1 and Conjecture 2.3 | [[https://doi.org/10.1007/s40316-021-00166-6][10.1007/s40316-021-00166-6]], 1c37ba199c16540b93f521948002ebb40405e876acbdc6ce36146491b7a962df |
+| BSV, Heegner points and exceptional zeros, author manuscript | partial, §1, Assumptions 1.1–1.2 and main theorem | [[https://doi.org/10.1007/s00032-021-00332-z][10.1007/s00032-021-00332-z]], d9d53f57d08a246439de74687fb3b35ab741e325c3d86e81514a30de0e90474c |
+| BSV, reciprocity laws for balanced diagonal classes, published in Astérisque 434 | partial, §§1–1.2, Theorems A–B | [[https://doi.org/10.24033/ast.1176][10.24033/ast.1176]], 4448480753b6229960ee63a31df59438bb3a491567fc1f961dfdcbdafd90a225 |
+| Disegni–Zhang, GGP cycles, preprint | partial, §§1.1–1.3, especially §1.3.7 and Theorem D, Hypothesis 11.1.2 | [[https://arxiv.org/abs/2410.08401][arXiv:2410.08401]], 393a0105f9cac43294cf58fe7a3b0c9332afd5686b83921357dc53a2e3c9eb7f |
+| Li–Liu, Chow groups and derivatives II, published | partial, §1.1, Assumption 1.3, Theorem 1.5, Example 1.10, Hypothesis 4.11 | [[https://doi.org/10.1017/fmp.2022.2][Publisher HTML]] |
+| Disegni–Liu, p-adic arithmetic inner product, published | partial, §§1.2–1.4, Theorem 1.8, Remark 1.11 and Corollary 1.12 | [[https://doi.org/10.1007/s00222-024-01243-7][Publisher HTML]] |
+| Burns–Venjakob, leading terms of zeta isomorphisms, preprint v2 | partial, §§6.1–6.3, (32)–(38), Proposition 6.6 and Theorem 6.7 | [[https://arxiv.org/abs/math/0511672][arXiv:math/0511672]], 4b33fb11251340c88a8f8a590d9f9296a413aadf4fae98968ea7191a14c857bc |
+| Sano, derived Bockstein regulators, preprint v1 | partial, §2.1 hypotheses, §2.2, Theorem 2.13, Conjecture 5.5 and Theorem 5.9 | [[https://arxiv.org/abs/2308.08875v1][arXiv:2308.08875]], 9c56b69b3c91b33cad012a964cdf80d81fd26b67fe0ddd90b5ff7d175df019ee |

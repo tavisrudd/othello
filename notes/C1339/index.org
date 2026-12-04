@@ -175,3 +175,15 @@ logarithms of the localized classes of A, B), and a verdict. Literature
 audit entries per the conventions. Budget about three hours. If every
 candidate fails, say so; the fallback is the mixed local height at 11.
 Gate: report committed, c check, mark DONE, report ready.
+
+Stage 2 result, 2026-12-04. [Proved, computer-assisted] The two Fano
+classes generate a primitive plane in the rank-three finite local
+cohomology at seven. Their Bloch–Kato logarithms have nonzero exterior
+product. The [[file:local-log-probe/README.md][finite unit-group replay]] checks a minor of determinant
+one modulo seven and verifies the same integral basis as Paper B.
+[Imported] The ordinary Shalika construction supplies a fixed-weight
+cyclotomic measure. [Proved] Its interpolation factor at the trivial
+character is a unit. [Conditional] The global height and leading-term
+comparison remain open. The [[file:report--determinant-line-probe.org][determinant-line report]] identifies the
+cyclotomic Bockstein as the next test for a seven-adic regulator and
+retains the mixed local height at eleven for the real comparison.
