@@ -45,6 +45,7 @@
     "RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup",
     "RelativeConicArcs.AMELU.ProductUnitarySymmetry",
     "RelativeConicArcs.AMELU.ProductUnitarySymmetryTopology",
+    "RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates",
     "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.SignedComplementaryMinors",
     "RelativeConicArcs.AMELU.StabilizerDictionary",
@@ -1475,6 +1476,7 @@
     "RelativeConicArcs.AMELU.shorteningLocalLabelEquiv.congr_simp": "RelativeConicArcs.AMELU.FourMarginalDiagonal",
     "RelativeConicArcs.AMELU.shorteningLocalLabelEquiv_apply": "RelativeConicArcs.AMELU.FourMarginalDiagonal",
     "RelativeConicArcs.AMELU.shorteningLocalLabel_bijective": "RelativeConicArcs.AMELU.MDSShortening",
+    "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns": "RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates",
     "RelativeConicArcs.AMELU.signedTransportFactor": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.signedTransportFactor.eq_1": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.signedTransportFactor_eq": "RelativeConicArcs.AMELU.TransportDivisor",
@@ -1547,6 +1549,7 @@
     "RelativeConicArcs.AMELU.systematicAssociationCoordinate.eq_1": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
     "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
     "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one": "RelativeConicArcs.AMELU.AssociationPrincipalMinor",
+    "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq": "RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates",
     "RelativeConicArcs.AMELU.systematicCrossRatios": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
@@ -3231,6 +3234,7 @@
     "RelativeConicArcs.AMELU.shorteningLocalLabelEquiv.congr_simp",
     "RelativeConicArcs.AMELU.shorteningLocalLabelEquiv_apply",
     "RelativeConicArcs.AMELU.shorteningLocalLabel_bijective",
+    "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns",
     "RelativeConicArcs.AMELU.signedTransportFactor",
     "RelativeConicArcs.AMELU.signedTransportFactor.eq_1",
     "RelativeConicArcs.AMELU.signedTransportFactor_eq",
@@ -3303,6 +3307,7 @@
     "RelativeConicArcs.AMELU.systematicAssociationCoordinate.eq_1",
     "RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor",
     "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one",
+    "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq",
     "RelativeConicArcs.AMELU.systematicCrossRatios",
     "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1",
     "RelativeConicArcs.AMELU.systematicCrossRatios_eq_iff",
@@ -13855,6 +13860,11 @@
       "RelativeConicArcs.AMELU.fourShorteningGenerator",
       "RelativeConicArcs.AMELU.isMDSCode634_dualCode"
     ],
+    "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns": [
+      "RelativeConicArcs.AMELU.det_splitColumnMatrix",
+      "RelativeConicArcs.AMELU.splitColumnMatrix",
+      "RelativeConicArcs.AMELU.splitColumnMatrix.match_1"
+    ],
     "RelativeConicArcs.AMELU.signedTransportFactor.eq_1": [
       "RelativeConicArcs.AMELU.signedTransportFactor"
     ],
@@ -14290,6 +14300,11 @@
     "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one": [
       "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
       "RelativeConicArcs.AMELU.systematicGeneratorMatrix"
+    ],
+    "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq": [
+      "RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate_one"
     ],
     "RelativeConicArcs.AMELU.systematicCrossRatios.eq_1": [
       "RelativeConicArcs.AMELU.systematicCrossRatios"
