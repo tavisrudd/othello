@@ -1,0 +1,32 @@
+#+title: Triage of the Paper B cold referee report
+#+date: 2026-12-04
+
+* Recommendation and disposition
+:PROPERTIES:
+:ID: org:01a24198-a5f7-753b-aede-e8e7d886f50b
+:ADDED: [2026-12-04 Fri 08:07]
+:END:
+
+The [[file:review--cold-referee.org][referee]] recommends revision and specialist assessment before acceptance. The referee found no counterexample to either main theorem, checked the two normalization arguments, replayed the graph identity at 71 and verified all 109 archived hashes. Verification of the packet and integral potential-map comparisons and independent scrutiny of two numerical producers are the substantive remaining requests. The table distinguishes revisions within the author's control from the choice to seek external review or release additional results. This is triage of the submission at =6aaa8c2a=. Paper B is unchanged.
+
+| Comment | Disposition | Evidence and proposed response |
+|---------+-------------+--------------------------------|
+| Major 1. Fixed-prime theorem structure | Accept | In §6 separate spherical globalization, recovery of the actual packet representations, and integral specialization. Give each its assumptions and source, including the dependence on the fixed coefficient prime 29. Peng's result with finitely many primes excluded gives no membership test for 29. Seek the requested specialist assessment after the statements can be checked individually. |
+| Major 2. Integral specialization | Accept | Tabulate the lattices, filtration maps and Hecke actions on the two sides of the diagram in Proposition 6.6. Trace the residual-one summand through tame coinvariants. Identify the freeness and saturation input at each quotient and state which bounds are uniform in the moving level and exponent. The referee reports a verification gap in their read, without identifying a false equality. |
+| Major 3. Computational audit | Accept | Provide the [[file:../C1322/replay--octic-hecke-value.md][independent Hecke-enclosure replay]] and [[file:../C1331/report--paper-b-replays.org][serial producer and control replay record]]. The referee inspected enumeration pruning, and the archived replays test reproducibility. A separate source audit should trace the labelled character and root number into the enclosure and prove the enumeration's moment accumulation agrees with the mathematical input. Recounting fixed lines at 653 would not answer either question. |
+| Major 4. Public location of the normalization consequences | Needs Tavis | The separate normalization note proves the discrete seven-primary assertion and computes the real factor. Decide whether to publish those proofs with Paper B or retain them for the leading-term work. If included, specify the image-defined discrete conditions and restrict the comment on Dummigan–Watkins to the symmetric fifth and twist actually checked. |
+| Minor 1. Central-derivative certificate | Accept | Map the producer to the derivative enclosure only. The exact vanishing uses the separate 29-adic proof. |
+| Minor 2. Teichmüller convention | Accept | State the multiplicative lifting convention immediately before its first use. |
+| Minor 3. Rank and neat level | Accept | In Theorem 6.5 write \(N\in\{6,7\}\), and give the condition on subordinate levels and enlarged omission sets used for D4. Coordinate with Major 1. |
+| Minor 4. Version-specific identifier | Accept | Pair the concept DOI with the specific release identifier once assigned. For the reviewed material use the pinned source revision and the existing supplement manifest. Publication and DOI actions belong to the author. |
+| Minor 5. Uncompleted Taylor coefficient | Accept | Retain \(L^*=L''(3)/2!\) and the separation from conductor and archimedean completion already in the normalization note. |
+| Minor 6. Local factor at 11 | Accept | Where local cohomology and heights are discussed together, state that the unramified subgroup has order seven too, so \(c_{11,7}=1\). |
+| Minor 7. Real fixed-coset quotient | Accept | If the normalization result is published, give the involution calculation. Three exchanged pairs have zero \(H^1\); a split eigenbasis contributes three copies of \(\mathbf Z/2\). In the submitted convention \(c_\infty=1\) for 176c2. |
+
+* Decision before a revision
+:PROPERTIES:
+:ID: org:01a24198-a5f6-7098-b1ed-4310d04c2063
+:ADDED: [2026-12-04 Fri 08:07]
+:END:
+
+Tavis decides where to publish the two normalization statements and whom to approach for specialist review. The two checks are affirmative in the submitted conventions. The equality \(\Sha^{\rm BK}_7=0\) uses the propagation into the residual unit kernel. The real-factor correction compares the printed lemma on p. 140 to its defining quotient; the referee also checked the page image. Neither result evaluates the global height regulator.

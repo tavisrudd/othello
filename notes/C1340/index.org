@@ -68,3 +68,9 @@ check= from the mirror passed with fresh output directed to a disposable
 build directory. The rebuilt PDF differed only in its trailer identifiers.
 The tracked PDF is byte-identical to the authoritative release. No new
 mirror commit or push was necessary.
+
+The [[file:review--cold-referee.org][cold report]] recommends revision and specialist verification of the
+fixed-prime unitary comparison. It confirms the two normalization
+arguments in their stated conventions. The [[file:triage--cold-referee.org][triage table]] records the
+four major and seven minor comments and the decision on where to publish
+the normalization consequences. The revision awaits supervisor review.
