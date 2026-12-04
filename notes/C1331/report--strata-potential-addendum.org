@@ -1,0 +1,175 @@
+#+title: Addendum: strata freeness and the precise potential-map citation at 29
+#+date: 2026-12-03
+
+* New finding
+:PROPERTIES:
+:ID: org:01a23eac-33a9-7312-8788-bce8a25775b8
+:ADDED: [2026-12-03 Thu 18:30]
+:END:
+
+The first unsupported literal import in the odd potential-map argument
+is now identifiable. Peng's citation to [LTX24, Lemma 4.2.4] refers to
+arXiv:2406.00624v1. Its Assumption 4.1.1 requires both full residual
+representations to be absolutely irreducible. The rank-seven residual
+system in the proposed application is a six-dimensional representation
+plus the trivial line. Therefore that lemma does not apply verbatim to
+the odd factor. This is a hypothesis mismatch, not a counterexample to
+Peng's extension or to the proposed central-vanishing argument.
+
+The missing conclusion needed at this step is modest: omitting the
+moving prime must preserve the relevant residual Hecke quotient on the
+fixed definite modules. A fixed-support Hecke-image argument, applied
+to both definite modules together with their eigencharacters, can supply
+it for all selected primes outside a fixed finite set. This addendum
+does not re-prove that separate extraction argument. Once it is supplied,
+no new obstruction to potential-map surjectivity is exposed here; the
+actual Galois comparison and the listed geometric hypotheses remain.
+
+External sources read in full: zero. This is a targeted partial-source
+audit, with no numerical computation or novelty claim.
+
+* What freeness does and does not require
+:PROPERTIES:
+:ID: org:01a23eac-33a9-7312-8788-bce71da3cbd1
+:ADDED: [2026-12-03 Thu 18:30]
+:END:
+
+For ranks N=6 and N=7 at coefficient prime 29, the relevant generic
+middle degrees are 5 and 6 and the product middle degree is 11.
+The size condition 29 >= 2(6+1)=14 is satisfied. At the moving prime,
+the existing condition 29 not dividing p(p^2-1) supplies both
+p-coprimality and invertibility of p+1.
+
+Liu et al., Lemma 5.6.2(2), states that the circle and dagger stratum
+cohomology modules are free for every p-coprime coefficient ring.
+Its proof uses the explicit fibre geometry, Theorem 5.3.4 and
+Lemma A.1.4(3). It does not require residual irreducibility and introduces
+no additional exceptional coefficient prime at 29. Part (1) uses p+1
+invertible for the restriction isomorphism, and part (3) gives the
+stated trivial Frobenius action in even rank. These are legitimate
+inputs for both ranks in Peng's Lemma 3.7.6(1).
+
+The bullet strata are different. Peng invokes his Proposition 3.5.2(1)
+for odd rank and Proposition 3.6.3(1) for even rank. These depend on
+cohomological genericity and Hypothesis 3.2.3; the even result also
+requires rigidity and irreducibility after cyclotomic restriction.
+Cohomological genericity is not a statement only about the original
+level. Definition 3.2.5 quantifies over every standard indefinite
+Hermitian space and each permitted level, after enlarging the omitted
+Hecke set. Consequently checking generic concentration for a single
+characteristic-zero packet would not establish the stated hypothesis.
+The proposed two-place torsion genericity input and the actual
+cohomology comparison must supply this uniform statement.
+
+When those inputs are granted, the freeness asserted in Lemma
+3.7.6(1) follows from the three stratum results and Kunneth: the Tor
+terms vanish. The product blow-up geometry of Liu et al., Lemma
+5.11.3, then supplies the strata and incidence maps. The proof of
+Lemma 7.2.5, which Peng reuses, shows how the three surviving
+weight-spectral-sequence terms and the weak-semisimplicity conditions
+follow. The only potentially nontrivial even-degree Frobenius block
+at this stage is the middle bullet block in odd rank. Its weak
+semisimplicity is precisely Peng Proposition 3.5.2(3), not an
+unconditional fact about every special fibre.
+
+Thus there is no independent “29-torsion in circle/dagger strata”
+gate. The earliest unmet geometric input remains the uniform localized
+comparison/genericity for the bullet strata, before the potential-map
+identification can be asserted.
+
+* Exact location of the potential-map mismatch
+:PROPERTIES:
+:ID: org:01a23eac-33a9-7312-8788-bce6127efa90
+:ADDED: [2026-12-03 Thu 18:30]
+:END:
+
+Peng Proposition 3.5.2 first proves odd potential-map surjectivity by
+reusing Liu et al., Theorem 6.2.3, together with [LTX24, Lemma 4.2.4].
+The older proof reduces surjectivity to invertibility modulo the
+localized maximal ideal of a displayed incidence/intertwiner matrix.
+Its final step invokes the residual Satake exclusions (P4, P5) and
+Appendix B's explicit Hecke-operator formulas. Those operators include
+the moving prime, whereas the localization initially omits it. The
+Hecke-quotient comparison is what justifies importing their prescribed
+residual eigenvalues.
+
+In LTX24 v1, Lemma 4.2.4(1) is exactly the mod-lambda comparison
+between the fixed definite module with and without the prime in the
+omitted Hecke set. Part (2) is the higher-precision even comparison,
+with additional rigidity and nontriviality hypotheses. The statement
+assumes Assumptions 4.1.1, 4.1.3 and Hypothesis 2.2.5; Assumption
+4.1.1 requires the full residual representations for alpha=0,1 to
+be absolutely irreducible. Its proof uses Chebotarev to compare residue
+fields of localized Hecke images. It does not state an almost-cuspidal
+version. Peng's odd system violates precisely the alpha=1 part of
+that irreducibility hypothesis.
+
+This affects the cited support for the surjectivity step and the
+invertible operator in Proposition 3.7.8(2). It need not invalidate
+those conclusions: replacing the cited part (1) by equality of the
+fixed Hecke images outside a finite support is sufficient at the
+chosen primes. One must apply that replacement to the definite
+modules used by the potential map, not only to the fixed odd
+indefinite cohomology module used in the final lattice comparison.
+The character-zero rank count identifying the potential-map quotient
+still requires Peng Proposition 3.5.2(4), including the exceptional
+odd packet label in Lemma 3.5.3.
+
+The latest unversioned arXiv download identifies itself as v3 and has
+no Lemma 4.2.4 at this location. Its Section 4.2 explicitly imposes an
+omitted-prime condition (PI6) instead. Citing the exact v1 is therefore
+necessary to audit the sentence Peng actually uses; the current file
+cannot silently stand in for that lemma.
+
+A second omitted hypothesis has explicit primary support: Peng's
+removal of the “transferable” compact subgroup restriction cites the
+2025 survey, Remark 8.2. That remark passes to a normal finite-index
+transferable subgroup and uses localized cohomological concentration
+with Hochschild--Serre to recover the original level. It does not
+require the index to be prime to 29. Thus this is not an additional
+index-denominator obstruction once the concentration hypothesis holds.
+
+* Reading ledger and remaining action
+:PROPERTIES:
+:ID: org:01a23eac-33a9-7312-8788-bce5a64dd6ae
+:ADDED: [2026-12-03 Thu 18:30]
+:END:
+
+Additional readings beyond the integral-boundary report:
+
+- Peng, arXiv:2509.18615v1, partial: Definition 3.2.5; Proposition
+  3.5.2 proof; Setup 3.7.2 and footnotes 5--6; Assumptions 3.7.3--5.
+  Cached PDF identity is recorded in the preceding report.
+- Liu et al., arXiv:1912.11942 cached preprint, partial: Lemma 5.6.2
+  and proof, Theorem 6.2.3 statement and its surjectivity proof,
+  Lemma 5.11.3 statement, Lemma 7.2.5 statement and relevant proof
+  passages. The explicit fibre geometry and Appendix A were used
+  through the cited lemma, not independently re-proved. Cached PDF
+  identity is recorded in the preceding report.
+- Liu--Tian--Xiao, arXiv:2406.00624v1, partial: Assumptions 4.1.1 and
+  4.1.3, Lemma 4.2.4 and complete proof, printed pages 61--62.
+  Access: https://arxiv.org/pdf/2406.00624v1, cache key
+  =arXiv:2406.00624v1=, SHA-256
+  =710a292b8aa5fa316ac9c0cc83a0f279f8e447f450e0fe6966301857e57cb05e=.
+- Same work, downloaded unversioned file internally marked v3,
+  partial: Section 4.2 setup, Definition 4.2.1 and Theorem 4.2.3.
+  Access: https://arxiv.org/pdf/2406.00624, cache key
+  =arXiv:2406.00624=, SHA-256
+  =64c0bd5b18e5a11ca46b5ce21be7661d0976c9e594af5a2b6118af548d984973=.
+- Liu et al., /Survey on bounding Selmer groups for Rankin--Selberg
+  motives/, arXiv:2509.16881v1, partial: Remark 8.2 and its complete
+  argument, printed page 22. Access: https://arxiv.org/pdf/2509.16881,
+  cache key =arXiv:2509.16881=, SHA-256
+  =56412df42fee5e82db9ebae5d907a8bcb071bce584ed72b94774e7c8726c215a=.
+- C1308 =report--inertia-and-shimura-cohomology.org=, partial:
+  “Simultaneous genericity for torsion cohomology”, for the exact scope
+  of its proposed rank-seven genericity verification. This addendum
+  does not independently audit the cited Yang--Zhu theorem.
+
+The bounded ej+tt pass locates a concrete repair rather than an
+additional calculation: state the omitted-prime Hecke comparison for
+the almost-cuspidal definite factor and then reuse the incidence
+matrix argument. After that repair, the open gate is the actual
+uniform cohomology comparison, not a new torsion estimate for the
+explicit strata. No further independent geometric defect was proved
+in the passages audited here.
