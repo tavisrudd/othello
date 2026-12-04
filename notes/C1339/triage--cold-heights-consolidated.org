@@ -1,0 +1,44 @@
+#+title: Disposition of the cold read of the consolidated C1339 height report
+#+date: 2026-12-04
+
+* Decision at the review gate
+:PROPERTIES:
+:ID: org:01a242fe-3473-773c-973f-85a0f8b0cd6e
+:ADDED: [2026-12-04 Fri 14:38]
+:END:
+
+The fresh gpt-6-astra referee recommends *major revision* of the standalone account. It checked the conversions leading to 496/45, the determinant expansion, the rational prefactor and the chance-hit arithmetic. It accepted the external theorems and the geometric and computational inputs for purposes of reading the report. It did not independently verify those inputs. The real regulator remains unmeasured. All five major requests are accepted. Placement and any revision are for the supervisor and author to decide.
+
+The [[file:report--heights-consolidated.org][reviewed report]] is the file at Othello revision =d927fc4dc=, SHA-256 =a82042f55b73d570823dd6e4313bd9677d17badfaf256f0cd056255523611ff5=. The [[file:review--cold-heights-consolidated.org][verbatim referee report]] was written from this file alone. Separately, the [[file:stage5-replay-index.org][replay index]] documents which inputs and outputs were checked by hash, which calculations were regenerated, and which generators were deferred. The report submitted to the referee remains the reviewed version.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a242fe-3473-773c-973f-859fb6627bc3
+:ADDED: [2026-12-04 Fri 14:38]
+:END:
+
+| Item | Disposition | Evidence, proposed change and acceptance test |
+|------+-------------+---------------------------------------------|
+| 1. Boundary of the matrix theorem | Accept | State one proposition for the rational trace cycles, absolute height and normalized f. Give three explicit inputs: Gu with its primitive sign, the geometric wall and multiplicity theorem, and exact evaluation on that input. List the analytic pilots separately. A reader should be able to recover the matrix while treating each imported input independently. |
+| 2. Rational normalization and dyadic descent | Accept | Supply the odd-place Weierstrass-basis argument and an integral-valuation lemma. Use the simultaneous 19-twist, π=2/u, u³=4, absolute v₂(2)=1, and extension of the function with its vertical order removed. Explain exactly why its remaining reduction is a nonzero constant. Define the local order at the origin as the difference of the initial degrees of a local numerator and denominator in the regular local ring. Check the sign on their initial homogeneous forms. See [[file:stage4-normalization/README.md][the models and scalar prescription]]. |
+| 3. Three-division and completeness at 11 | Accept | Display the unsigned three-division identity with its period-six coordinates, 31 support vertices, signed multidegree and squared-index corrections. Show how the two-node, one-node and smooth-line charts account for all two-dimensional source cells and how the initial monomial map gives the multiplicity. Distinguish the 62-orbit arithmetic recheck from the separate geometric completeness argument. [[file:stage4-weights/three-division.md][Identity]] · [[file:stage4-weights/fano-squares.md][source charts]] · [[file:stage4-weights/full-report.md][finite check]]. |
+| 4. Adjunction and the diagonal | Accept | State the two-part pairing lemma: one partner is a sum of correspondence images of degree-zero curve divisors, the transpose on the other has zero rational Abel–Jacobi image on those curves. For b₁ specify the incident-curve and primitive partners, for the symmetric-cube part prove algebraic triviality by the group average as well as Abel–Jacobi vanishing, and for the reference change use the level-five to level-one Hodge obstruction. Define adjoint splittings and the matrix G explicitly. Check each term using [[file:stage4-theta/README.md][the primitive expansion and coordinates]]. |
+| 5. Real component and global index | Accept | Display the fixed-coset quotient of the divisible Betti lattice by the image of rational fixed vectors. On each swapped pair every fixed coset is a diagonal rational lift; compare to the printed lemma using its own quotient. Reserve I for the integral *primal* index under the rank comparison. The dual covolume can be fractional at 5. The dyadic descent of both primal classes gives 4 dividing I, and the denominator bound uses that integral I. [[file:normalization.org][Real quotient]] · [[file:report--leading-term-precision.org][Primal and dual lattices]]. |
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a242fe-3473-773c-973f-859e049f1752
+:ADDED: [2026-12-04 Fri 14:38]
+:END:
+
+| Item | Disposition | Handling in a revision |
+|------+-------------+------------------------|
+| 1. Reused symbols | Accept | Separate regulator index, Haar means, polarization bundles and projectors throughout. |
+| 2. Project-specific terms | Accept | Identify the paper and external sources bibliographically; move stage names and the ej/tt designation to the provenance section for a standalone version. |
+| 3. Exact theta coefficients | Accept | Specify the chosen lifts and submatrix next to the section theorem. Distinguish algebraic signed cofactors, finite reductions, and unbounded-error complex fits. [[file:stage4e-section/section-minors.txt][Recorded rank witnesses]]. |
+| 4. Scheduled looks | Accept | Show that the 29 centers retain their original wide bands and only 491−29=462 additional centers receive the narrow bands. Subsequent unplanned searches require a new allowance. |
+| 5. Six-digit budgets | Accept | Put the bound S e+2e² and the illustrative conditioning assumptions beside the cost table. Identify six digits as the relative regulator radius at the first scheduled look. |
+| 6. Validation hierarchy | Accept | Identify tests of sign, scale and quadrature separately from validation of actual target sections and real means. |
+| 7. Local obstruction | Accept | State the proposed pullback/power/rational-scalar identity for the actual normalized functions at 11. Valuations of scalars lie in (1/e)ℤ. Keep the conclusion scoped to that identity. |
+
+No comment requires a new regulator calculation for the consolidation. The degree of proof detail needed for an eventual publication and whether to undertake a further referee round remain author decisions.

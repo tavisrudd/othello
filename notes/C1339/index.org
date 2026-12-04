@@ -590,10 +590,15 @@ about 15 minutes or 4 GiB. Custom kernels follow the standing rules.
 
 [2026-12-04] [[file:report--level-three-diagonals.org][Level-three sections, diagonal reduction and height pilot]]. Both Fano sum sections were recovered exactly up to scalar, with restriction rank 14 on 15 invariant coordinates. Elliptic Jensen reduction lowered the measured variances from 72.8 and 64.0 to 2.02 and 1.87. Four random shifts at 128 points still gave nominal half-widths 0.068 and 0.084 against illustrative six-digit allowances of 6.14·10⁻¹² and 1.49·10⁻⁹. A six-digit run is unsupported. The Fricke comparison leaves the mixed height independent.
 
-* TODO Stage 5: consolidate the heights results
+* DONE Stage 5: consolidate the heights results
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 14:40]
 :ID: org:01a242f5-ce2e-707e-add1-7eb994513e2f
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 14:38] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. Stage 4e accepted (4b435dce8). Six-digit
@@ -615,6 +620,8 @@ consolidated report alone (full journal-style report), save it verbatim
 with a triage table, and stop.
 Gate: report, replay index passing, cold read and triage committed.
 Do not edit Paper B. Paper placement is decided after the cold read.
+
+[2026-12-04] [[file:report--heights-consolidated.org][Consolidated heights report]], [[file:stage5-replay-index.org][replay index]], [[file:review--cold-heights-consolidated.org][cold referee report]] and [[file:triage--cold-heights-consolidated.org][triage]]. All 41 manifests passed (378 entries). The referee recommends major revision of the standalone exposition. The five accepted major comments concern the theorem dependencies, the dyadic scalar, geometric coverage of the 11-adic certificate, diagonal height adjunction, and real-component/index conventions. The regulator remains open.
 
 * TODO Stage 6: family-route probe on X_0(3) (after Stage 5)
 :PROPERTIES:

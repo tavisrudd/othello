@@ -1,0 +1,124 @@
+#+title: Independent referee report on The leading coefficient and the Fano height matrix for the symmetric fifth of 176c2
+#+date: 2026-12-04
+
+* Basis and scope of review
+
+I have read only the submitted consolidated report. I have not opened its links, consulted earlier reports, checked external theorems, inspected code or certificates, or repeated computations. This review evaluates the submission as a research report consolidating structural reductions, arithmetic constraints and computational feasibility, not as a claimed evaluation of the real regulator or a proof of the leading-term conjecture.
+
+I distinguish an error visible in the submission from an argument that the submission only sketches, and from a result explicitly imported or supported by an unexamined computation. In particular, absence of a certificate from this reading is not evidence that the certificate is wrong. My recommendation concerns the consolidated account and the information a reader needs to assess its claims.
+
+* Summary and contribution
+
+The report concerns the symmetric fifth of the elliptic curve 176c2 and two projected Fano cycles. Its principal conclusion is a reduction of their real height matrix to three normalized archimedean logarithmic means, together with the explicit finite correction
+
+\[
+ H=-\frac{1}{7680}\begin{pmatrix}I_1&I_2\\I_2&I_3\end{pmatrix}
+       +\log(11)\begin{pmatrix}0&0\\0&496/45\end{pmatrix}.
+\]
+
+It also supplies a second description of each diagonal through a level-three theta section on its source intermediate Jacobian and elliptic height corrections. The report explains why neither description currently yields a measured determinant: the mixed entry remains necessary, the elliptic corrections are not evaluated, and numerical diagonal sections still need compatible scales and certified evaluation.
+
+The arithmetic component constrains a conjectural leading-term factor, including its 7-adic valuation, while carefully separating a local logarithmic wedge from a height determinant. The computational component describes unsuccessful or insufficient numerical approaches, supplies conditional cost estimates and formulates a bounded rational-recognition experiment. Its refusal to identify a finite-precision match with a proof is appropriate.
+
+* Significance and scope
+
+If the geometric and computational inputs hold as stated, the complete finite matrix and the exact projective diagonal constructions are substantial progress. Reducing the finite contribution to one explicit entry is a useful outcome even without a regulator value. Establishing the scalar conventions, identifying unavailable corrections, and explaining the limitations of recognition are also worthwhile research-report contributions.
+
+The significance should not be inflated into evidence for the numerical leading-term identity. No three-entry regulator is measured, the unrestricted arithmetic candidate set remains dense, and the proposed computational budgets depend on unmeasured quantities. The report generally observes these limits unusually well. A research report can reasonably stop here; I do not require it to solve the remaining integration problem as a condition of publication.
+
+* Correctness assessment
+
+I found no demonstrable contradiction in the main displayed height matrix or its immediate arithmetic consequences. In particular:
+
+- The stated finite log-mean gives the claimed correction: (253952/3)/7680 = 496/45.
+- The weighted finite total divided by 4 times 243 is 1015808/3, and multiplying by minus one quarter gives minus 253952/3.
+- Expanding the determinant yields the closeout formula with correction minus 7680 d r₁ and retains the mixed square.
+- The prefactor 810/1331 follows from the displayed local factor, dyadic factor and two torsion orders. The square-class restriction on 11q follows from the stated parity assertions under the conditional arithmetic comparison.
+- The entrywise determinant error estimate S e + 2e² is valid, and applying the absolute value does not enlarge that error.
+- The quoted combined chance-hit expression is below 0.000872; its probabilistic interpretation is explicitly conditional.
+
+These checks establish internal consistency, not the geometric height formula or the finite computation.
+
+For purposes of assessing the subsequent deductions, I accept without independent verification the imported analytic order, Selmer basis and period convention from Paper B; the cited height, Fourier, Fano-surface and monodromy results; the asserted local integral comparisons; and the finite-field, tropical and theta computations. Some applications of these inputs need more explanation in the consolidated account, as detailed below. I neither certify their hypotheses nor claim that any of them is false.
+
+Several arguments are useful sketches rather than proofs that can be checked from the submission alone. These include the dyadic scalar normalization, the passage from tropical source charts to the full finite local integral, and parts of the primitive decomposition used in the diagonal formula. The labels should make this distinction clearer. A linked computational replay is valuable but does not by itself discharge the mathematical identification between the program's input and the asserted geometric object; the report correctly acknowledges this at its end.
+
+* Major comments
+
+** 1. State the main reduction as a theorem with an explicit dependency boundary
+
+The opening is clear about the answer, but its label combines proof and computer-assisted inputs without identifying which assertions are hypotheses of the consolidated argument. A compact theorem should state the cycles, the height convention, the normalization of the three functions, and the exact finite-geometric inputs on which the formula depends. A short dependency table could distinguish external theorems, mathematical arguments given here, exact computations supplied elsewhere and numerical experiments.
+
+This does not require reproducing all linked reports. It would allow a reader to see precisely what accepting the main matrix entails. At present the result is assembled across several long paragraphs whose labels use “Proved” at different levels of completeness. The key revision is an audit boundary, not an enlarged claim.
+
+** 2. Make the rational scalar normalization a checkable mathematical statement
+
+The scalar convention is central because the three real means acquire meaning only after the finite normalization is fixed. The report first prescribes zero valuations at odd good Gauss points and the identity vertex at 11, then gives a primitive numerator and denominator formula with a dyadic exponent e. It should explain why this construction meets all the prescribed odd-place conditions and why e is an integer, so that the displayed rescaling is rational. It should also identify the field and valuation normalization in the argument that k = 3v₂(f) is integral and divisible by three.
+
+The dyadic argument asserts specialization cancellation, evenness and descent to a twist in quick succession. Please state the precise lemma connecting these assertions: what model carries the function, why its normalized reduction is a nonzero constant, and how the inertia action forces the claimed divisibility. The phrase “even multiplicity at zero” also needs a precise local meaning for a divisor on a fivefold.
+
+I have not shown that the normalization is inconsistent. The issue is that the scalar-sensitive step governing the headline real means is not established in enough detail here to check independently. A short lemma with explicit hypotheses and a proof outline would be more useful than additional numerical precision.
+
+** 3. Expose the mathematical interface of the finite certificate
+
+The finite computation is the most concrete new numerical conclusion, and the arithmetic conversions in its table are consistent. The account nevertheless leaves the reader dependent on an external bundle for the passage from weighted source squares to an exact Haar integral. Please state the three-division integration identity itself, its applicable class of piecewise-linear functions, and why all wall pieces and multiplicities of these particular pushforwards fall within that class. Explain briefly why the support samples and correction terms suffice.
+
+The report should also separate two validation layers: independent counting on fixed geometric input, and verification that the geometric input is complete and represents the intended cycles. The 62-representative check shares the wall input, as the text properly says; it is therefore not an independent verification of that geometric layer. A concise account of the completeness check would strengthen the exact finite matrix considerably. The large arrays need not be printed.
+
+** 4. Clarify the vanishing arguments behind the diagonal corrections
+
+The diagonal formula is potentially important, but the paragraph proving its corrections crosses several distinct equivalence relations: Chow classes, algebraic equivalence, Abel–Jacobi images and height pairings. The report commendably declines to claim rational Chow vanishing. It should make equally explicit why the weaker conclusions suffice in each use of curve-correspondence adjunction.
+
+In particular, give a short lemma stating the assumptions under which an algebraically trivial cycle with zero rational Abel–Jacobi image has the relevant pairing zero, and specify the correspondences to which it applies. Then distinguish its use for b₁, the symmetric-cube remainder and a change of reference. Explain why the required curve-correspondence factorization exists in each case. The representation-theoretic absence of invariants alone should not be left to carry a conclusion about a Chow representative.
+
+This is a request to complete the logical bridge in the present exposition, not an assertion that these vanishing statements fail. The displayed formula also deserves an explicit definition of the rational splitting and the normalization of G, sufficient to specify the unevaluated elliptic correction independently of a choice of coordinates.
+
+** 5. Make two arithmetic normalization issues explicit
+
+First, the assertion c∞ = 1 contradicts the value attributed to a printed lemma. Since this changes a leading-term normalization, include the actual quotient being computed and the elementary fixed-lift argument, rather than only the summary that conjugation acts by three swaps. State whether the proposed discrepancy concerns the lemma's statement, its applicability, or a mismatch between conventions. I have not checked the printed source and make no determination between them.
+
+Second, the text allows rational covolumes I and Iᵛ, but later uses 4 dividing I, writes I as a product of local indices, and derives a denominator bound from I ≤ B. Specify which I is an integer index under the conditional rank comparison and which quantity is permitted to be rational. The denominator claim is transparent once the primal index is known to be an integer; a bound on a general rational covolume would not alone supply it. This is a consequential ambiguity, not a demonstrated failure of the intended arithmetic argument.
+
+* Minor comments
+
+** 1. Improve notation separation
+
+The letters I, P, Q, T, U and N serve several unrelated roles. Most can be resolved locally, but the proximity of I₁,I₂,I₃ to the global index I and of the correspondence P to the polarization expression P is unnecessarily demanding. Reserve distinct notation for the three means, the index and the main projectors.
+
+** 2. Replace stage-specific language in the mathematical narrative
+
+“Stage 4a convention,” “Stage 4c,” “ej and tt,” and “Paper B” are meaningful within the project but not independently descriptive. Keep stage identifiers in the provenance table if useful; use mathematical descriptions in the main argument and give full bibliographic identification of external sources. “Explanatory closeout” could become “Consequences and remaining questions.”
+
+** 3. Distinguish exact projective recovery from explicit numerical coefficients
+
+The theta discussion appears to give an exact algebraic cofactor specification and reductions modulo 31, not certified complex values of all coefficients. Say this directly near the phrase “exact level-three theta numerator.” Identify the selected 14 by 15 evaluation submatrix and the field or lifting specification needed to interpret its cofactors, at least by a precise definition. No expanded list of 243 coefficients is needed in the main text.
+
+** 4. Explain the two scheduled recognition looks
+
+The bound uses 29 centers at the first radius and 462 new centers at the second. State explicitly that the second schedule adds the 491 minus 29 new centers, with previously tested centers already covered by the wider first bands. Clarify whether any later refinement changes the schedule or its coverage accounting. This would make the stated chance-hit bound easier to audit.
+
+** 5. Present the determinant conditioning before raw precision budgets
+
+The report already says the raw budgets are illustrative. Moving the condition-number dependence immediately before the cost table would make it harder for readers to mistake the quoted six-digit costs for measured requirements. Define precisely what “six-digit” means here: relative accuracy of R, a recognition band, or accuracy of an individual mean.
+
+** 6. Preserve the distinction between normalization tests and target validation
+
+The elliptic x-function enclosure and separable theta check are useful controls. They support implementation and convention checks, not certification of the fitted full sections or the target means. The existing caveats are sound; a short sentence placing these tests in that hierarchy would improve the table's interpretation.
+
+** 7. Clarify local assertions used to exclude global identities
+
+The obstruction based on 253952/3 is stated with a restricted conclusion, which is good. Write the precise proposed identity and explain in one sentence why its scalar valuation would have to lie in the indicated integral or half-integral group. Readers should not infer from this obstruction that all relations between the diagonal heights have been excluded.
+
+* Exposition and organization
+
+The opening “What is determined” and the final table of remaining questions are effective. The separation of imported, conditional and numerical statements is valuable, as is the warning that the three experimental representations cannot be combined without matching their conventions. The explicit discussion of dense arithmetic candidates and the limited meaning of a bounded miss is particularly strong.
+
+The principal weakness is density. Long paragraphs contain several substantive propositions with different prerequisites. A reader can track the overall outcome but cannot readily determine which short argument proves which assertion. The normalization and finite matrix should form the main spine; the determinant-line and residual-density discussion could be a secondary section, and the diagonal reduction could be organized into a theorem and a small number of lemmas. The replay and supersession table is useful provenance but should remain separate from the mathematical case for the current conclusions.
+
+* Editorial recommendation
+
+I recommend major revision, with encouragement to resubmit as a research report.
+
+This recommendation does not rest on a demonstrated false main formula, and it does not require a numerical regulator or a proof of the leading-term conjecture. The report has a worthwhile and appropriately limited outcome, and its numerical caveats are responsible. The revisions are substantial because the scalar normalization, finite-certificate interface and vanishing arguments control the main claimed exact reductions, yet their presentation is too compressed to assess from this submission alone.
+
+A revised report should make those interfaces explicit, resolve the index terminology and display the real-component quotient calculation. It can continue to cite lengthy proofs and computational bundles. If those clarifications support the statements as intended, the result would be a useful, credible account of what has been reduced exactly and what remains genuinely unevaluated.
