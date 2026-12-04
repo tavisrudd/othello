@@ -1,13 +1,20 @@
 # The actual level-three linear system for both Fano sum divisors
 
-An explicit degree-one reference cycle makes each Fano sum divisor
-\(A_5\)-invariant. For this reference the actual line bundle is
-\(\mathcal O(3\Theta)\) on both sources. Its invariant section space has
-dimension at most 21. A diagonal elliptic product cover gives algebraic
-coordinates for evaluating it, and the native replay lifts actual skew
-line sums and the reference shift to that cover over \(\mathbf F_{31}\).
-It computes restriction ranks before theta descent. The descended theta
-evaluations and the section coefficients remain open.
+Each actual centered Fano sum divisor has an exact section in
+\(\mathcal O(3\Theta)\) given by signed cofactors of an explicit
+algebraic evaluation matrix. The correct dyadic gluing sheet
+is sheet 2 for both sources. Over \(\mathbf F_{31}\) the
+restriction ranks are 14, and adjoining ambient rows gives
+rank 15. The other sheet gives rank 15 already on the
+line-pair sums and is excluded. The coefficient vectors in the
+certificate are reductions of the exact cofactor formulas.
+The archimedean means still require a compatible absolute
+normalization of the theta ratios.
+
+An explicit degree-one reference makes the sum divisors
+invariant. A diagonal elliptic product cover supplies algebraic
+coordinates and genuine lifts of the reference shift and skew
+sums in characteristic 31.
 
 ## An equivariant reference cycle
 
@@ -160,7 +167,7 @@ a rational character would lie in the dual isogeny kernel on
 \(J^\vee(\mathbf F_{31})\), which has odd order. From any splitting
 over the appropriate finite extension one can solve the Frobenius
 coboundary equation on the 4096-element character group to obtain
-the unique correct splitting. This construction was not executed.
+the unique correct splitting. The exact executable construction is described below.
 
 ## Actual product lifts and native restrictions
 
@@ -209,11 +216,8 @@ reference orbit the restriction of the eleven actual product sections
 \(1,x_i,y_i\) has rank five over \(\mathbf F_{31}\). These columns
 belong to the pullback linear system before theta descent. Their
 rank supplies neither a certificate for the descended section nor
-an upper bound for unrestricted samples. The remaining work is to
-compute the actual descended basis and obtain an exact kernel from
-more broadly sampled pairs. Recovering characteristic-zero
-coefficients requires exact field arithmetic or independently
-certified reconstruction after this rank check.
+an upper bound for unrestricted samples. The section recovery below uses actual theta descent and a
+broader sample of line pairs.
 
 ## Replay
 
@@ -230,3 +234,114 @@ the regenerated output byte for byte with the tracked certificate.
 The native checker uses exact arithmetic, no SageMath or floating
 point. The group and polynomial arguments provide independent
 checks of the reference orbit and the predicted lift equations.
+
+## Theta descent and algebraic section coefficients
+
+The executable descent works over the displayed field of degree twelve
+over \(\mathbf F_{31}\). The initial torsion basis is selected from a
+fixed ordered list of points by multiplication into \(E[8]\), with
+independence checked on 2-torsion. For both candidate gluing sheets,
+the kernel has elementary factors \(8,8,4,4,2,2\), and the checker
+verifies its Frobenius and labeled \(A_5\) actions and that its
+generators map to zero under \(q\pi_A\). The two label orders must be
+converted explicitly. In Paper B coordinates, the last label is 3;
+the theta graph instead uses last label 4. The evaluator reorders
+the star as \((0,1,2,4,5,3)\) and subtracts the new last component.
+
+On the product with principal pullback degrees \(d_i\), the raw lift
+of a kernel element \(k\) translates by \(k\) and multiplies by the
+product of Miller functions with divisors \(d_i[-k_i]-d_i[0]\).
+The code checks the commuting generators, normalizes their orders,
+and corrects their character using the invertible Frobenius
+coboundary. This gives the unique Frobenius-invariant splitting.
+Cubing the multipliers gives level-three descent. Projection of
+the product monomials onto the descended subspace is the sum over
+4096 translations with these factors. The field-trace shortcut
+agrees with the full sum at the test point of each source and sheet.
+For each field-rational evaluation the terms on a Frobenius orbit
+sum to its field trace divided by the field degree over that orbit's
+subfield.
+
+Let \(\vartheta\) be a nonzero projected principal section. Because
+\(A_5\) has no nontrivial characters it supplies an invariant
+trivialization by \(\vartheta^3\) on its nonzero locus. In this
+trivialization, the invariant sections used for restriction rows are
+obtained by averaging the ratios of the descended level-three
+sections to \(\vartheta^3\) over the group. The theta-zero samples
+are skipped. Distinct group orbits are deduplicated using their
+least star representatives. The recorded ambient rows use explicit
+multiples of one root-curve point in the star coordinates and have
+no asserted incidence with \(D_c\).
+
+The product columns have zero-based indices. The first 31 are
+\(1\), the five \(x_i\), the five \(y_i\), the five \(x_i^2\),
+the five \(x_i y_i\), and the ten \(x_a x_b\) ordered by \(a>b\).
+The remaining 40 are the five \(x_i^3\), the five \(x_i^2y_i\),
+the ten \(y_a y_b\) ordered by \(a>b\), and the twenty \(x_a y_b\)
+in lexicographic order with \(a\ne b\). These are all sections of
+the known split level-three product. The invariant section space
+has dimension 15 under the paired-Lagrangian calculation in the
+Stage 4e report.
+
+A rank-15 matrix that includes ambient rows certifies a
+characteristic-zero basis. A rank-14 restriction on actual sums
+then certifies the equation by the following construction. Lift the
+reduced lines using the first Grassmann chart with an invertible
+pivot, solving the four cubic restriction equations by Hensel
+lifting the four pivot variables and setting the two free
+coordinates to their least-residue integers. The charts can use the
+first invertible \(4\) by \(4\) Jacobian minor in their variable
+order. The integral Néron-model point on \(A\) is the unique
+Hensel lift under \(q\pi_A\) with the indicated reduction.
+Lift the torsion basis with its recorded reductions and lift the
+normalized Miller splitting, using the same character normalization
+over the unramified local extension. These operations specify
+algebraic points and arithmetic without approximating a real
+period. The minor in good reduction proves the corresponding lifted
+minor is nonzero. For fourteen such rows, define \(c_j\) as the
+signed maximal minor after deleting column \(j\) in the chosen
+15-column basis. The section \(\sum_j c_j S_j\) is the unique
+one-dimensional restriction kernel, by the known existence of
+the centered Fano sum divisor in this bundle. Its projective
+coefficients are specified exactly by these algebraic determinants.
+A finite-field coefficient vector alone does not give that formula
+unless the algebraic row lifts and the ambient basis are specified.
+
+[Checked exactly] The accepted sheet-2 samples are the first twenty
+candidate orbits in the deterministic generic split-chart sweep,
+with the theta-zero orbits skipped. Seventeen z orbits and twenty
+w orbits remain. The first fourteen accepted rows on each source
+give the cofactor formula, with columns
+\[
+ (0,1,3,4,5,6,8,10,11,16,18,20,36,38,40).
+\]
+Ergodis verifies those ambient columns are independent and that the
+cofactor vector vanishes on all retained divisor rows. The vectors
+modulo 31 with last coefficient normalized to one are
+\[
+\begin{split}
+ z&:\ (4,27,30,23,27,23,10,7,10,7,11,14,5,3,1),\\
+ w&:\ (28,14,13,27,24,12,13,15,21,0,23,21,26,17,1).
+\end{split}
+\]
+The other sheet's exclusion uses reference-orbit and split-conic
+cross pairs, with rank 15 on the 19 retained z rows and 18
+retained w rows. A hypothetical nonzero section on that sheet
+would specialize to a nonzero kernel after scaling its integral
+coordinates to be primitive. This contradicts rank 15. The
+actual sheet's cofactor section uses the specified algebraic
+lifts in characteristic zero.
+
+For the full certificate from Othello root run
+
+~~~sh
+nix develop ~/src/ergodis/nix -c bash notes/C1339/stage4e-section/replay.sh --descent-check
+~~~
+
+The replay runs both native samplers, the Frobenius descent and
+Reynolds evaluations, and the native rank and kernel checks.
+The non-native orchestration uses Python with pinned SymPy and
+python-flint. The section-samples.txt trace names the retained
+sample indices, and the two sample artifacts carry the reduced
+Grassmannian rows, group permutations and star representatives.
+Matrix rows and all rank inputs are retained.

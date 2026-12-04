@@ -75,7 +75,108 @@ fn rank(rows: impl IntoIterator<Item = [i64; 6]>) -> usize {
         .rows()
 }
 
+fn native_rank(rows: &[Vec<u8>], columns: &[usize]) -> usize {
+    if rows.is_empty() || columns.is_empty() {
+        return 0;
+    }
+    let data = rows
+        .iter()
+        .flat_map(|row| columns.iter().map(|&column| row[column]))
+        .collect::<Vec<_>>();
+    Matrix::new::<P>(rows.len(), columns.len(), data)
+        .unwrap()
+        .canonical_row_basis::<P>()
+        .unwrap()
+        .rows()
+}
+
+fn certify_rows(file: &str) {
+    let input = std::fs::read_to_string(file).unwrap();
+    let mut lines = input.lines();
+    let mut actual = None;
+    while let Some(header) = lines.next() {
+        let parts = header.split_whitespace().collect::<Vec<_>>();
+        let rows = parts[2].parse::<usize>().unwrap();
+        let columns = parts[3].parse::<usize>().unwrap();
+        let samples = (0..rows)
+            .map(|_| {
+                let row = lines
+                    .next()
+                    .unwrap()
+                    .split_whitespace()
+                    .map(|entry| entry.parse::<u8>().unwrap())
+                    .collect::<Vec<_>>();
+                assert_eq!(row.len(), columns);
+                row
+            })
+            .collect::<Vec<_>>();
+        let indices = (0..columns).collect::<Vec<_>>();
+        let mut row_indices = Vec::new();
+        let mut basis_rows = Vec::new();
+        for (i, row) in samples.iter().enumerate() {
+            basis_rows.push(row.clone());
+            if native_rank(&basis_rows, &indices) == basis_rows.len() {
+                row_indices.push(i);
+            } else {
+                basis_rows.pop();
+            }
+        }
+        let mut column_indices = Vec::new();
+        for j in 0..columns {
+            column_indices.push(j);
+            if native_rank(&basis_rows, &column_indices) != column_indices.len() {
+                column_indices.pop();
+            }
+        }
+        assert_eq!(column_indices.len(), row_indices.len());
+        println!(
+            "{} sheet={} rows={rows} columns={columns} rank={}",
+            parts[0],
+            parts[1],
+            row_indices.len()
+        );
+        println!("minor rows={row_indices:?} columns={column_indices:?}");
+        if parts[0].ends_with("-ambient") {
+            let (actual_rows, previous_rank, actual_indices): (Vec<Vec<u8>>, usize, Vec<usize>) =
+                actual.take().unwrap();
+            if previous_rank == 14 && column_indices.len() == 15 {
+                let data = actual_indices
+                    .iter()
+                    .flat_map(|&i| {
+                        let row = &actual_rows[i];
+                        column_indices.iter().map(move |&j| row[j])
+                    })
+                    .collect::<Vec<_>>();
+                let kernel = Matrix::new::<P>(14, 15, data)
+                    .unwrap()
+                    .null_space::<P>()
+                    .unwrap();
+                assert_eq!(kernel.rows(), 1);
+                let coefficients = kernel.as_slice();
+                for row in &actual_rows {
+                    let dot = column_indices
+                        .iter()
+                        .zip(coefficients)
+                        .map(|(&j, &value)| u32::from(row[j]) * u32::from(value))
+                        .sum::<u32>();
+                    assert_eq!(dot % u32::from(P), 0);
+                }
+                println!(
+                    "section minor rows={actual_indices:?} basis={column_indices:?} coefficients={coefficients:?}"
+                );
+            }
+        } else {
+            actual = Some((samples, row_indices.len(), row_indices));
+        }
+    }
+}
+
 fn main() {
+    let args = std::env::args().collect::<Vec<_>>();
+    if args.get(1).is_some_and(|flag| flag == "--rank") {
+        certify_rows(&args[2]);
+        return;
+    }
     let group = group();
     assert_eq!(group.len(), 60);
     let triples: BTreeSet<_> = group
@@ -132,6 +233,7 @@ fn main() {
 mod incidence {
     #![allow(dead_code)]
     include!("../stage4-marking/marking.rs");
+    use std::collections::BTreeMap;
 
     type Star = [Point; 5];
 
@@ -287,17 +389,58 @@ mod incidence {
             [x_image, y_image]
         })
     }
-    pub fn projected_shift(
-        s: i64,
-        orbit: &[super::Line],
+    fn permutations_for_edges(
         group: &std::collections::BTreeSet<super::Permutation>,
-    ) {
+    ) -> [[[usize; 6]; 6]; 6] {
         let mut permutations = [[[0; 6]; 6]; 6];
         for g in group {
             let mark_to_ours = [0, 1, 2, 3, 5, 4];
             let permutation = mark_to_ours.map(|k| mark_to_ours[g[k]]);
             permutations[permutation[4]][permutation[5]] = permutation;
         }
+        permutations
+    }
+
+    fn generic_lines(marking: &Marking, permutations: &[[[usize; 6]; 6]; 6]) -> Vec<(Line, Star)> {
+        let chart_points = |a: i64, b: i64, x: i64| {
+            (0..31)
+                .flat_map(|y| (0..31).map(move |w| [a, b, x, y, w]))
+                .filter(|&row| Field::<31>::cubic(marking.t, row) == 0)
+                .collect::<Vec<_>>()
+        };
+        let mut lines = Vec::new();
+        for seed in 0..64 {
+            let left = chart_points(1, 0, (13 * seed + 7 + seed / 31) % 31);
+            let right = chart_points(0, 1, (17 * seed + 5) % 31);
+            'chart: for &p in &left {
+                for &q in &right {
+                    if [1, 2].iter().any(|&n| {
+                        Field::<31>::cubic(marking.t, std::array::from_fn(|j| p[j] + n * q[j])) != 0
+                    }) {
+                        continue;
+                    }
+                    let line = [p, q].map(Field::<31>::to_coordinates);
+                    if lines.iter().any(|(other, _)| *other == line) {
+                        continue;
+                    }
+                    if let Some(star) = covered_star(marking, line, permutations) {
+                        Field::<31>::line_on_cubic(marking, line);
+                        lines.push((line, star));
+                        break 'chart;
+                    }
+                }
+            }
+        }
+        assert!(lines.len() >= 20);
+        lines
+    }
+
+    pub fn projected_shift(
+        s: i64,
+        orbit: &[super::Line],
+        group: &std::collections::BTreeSet<super::Permutation>,
+    ) {
+        let permutations = permutations_for_edges(group);
         let marking = Field::<31>::marking(s);
         Field::<31>::smooth(&marking);
         let orbit_stars: Option<Vec<_>> = orbit
@@ -308,6 +451,7 @@ mod incidence {
         let t = marking.t;
         let mut reference = None;
         let mut planes = 0;
+        let mut residual_lines = Vec::new();
         for u in 0..31 {
             let v = u * u;
             let m = t * t + 3 * t + 9;
@@ -318,9 +462,10 @@ mod incidence {
             let Some(r) = (1..31).find(|&r| Field::<31>::reduce(r * r - conic) == 0) else {
                 continue;
             };
-            let stars: Option<Vec<_>> = [r, -r]
-                .map(|r| {
-                    let line = [[a, b, x, 0, r], [0, 0, 0, 1, -u]].map(Field::<31>::to_coordinates);
+            let lines = [r, -r]
+                .map(|r| [[a, b, x, 0, r], [0, 0, 0, 1, -u]].map(Field::<31>::to_coordinates));
+            let stars: Option<Vec<_>> = lines
+                .map(|line| {
                     Field::<31>::line_on_cubic(&marking, line);
                     covered_star(&marking, line, &permutations)
                 })
@@ -347,6 +492,7 @@ mod incidence {
             } else {
                 reference = Some((u, r, shift));
             }
+            residual_lines.extend(lines.into_iter().zip(stars));
             planes += 1;
         }
         assert!(planes > 1);
@@ -391,5 +537,64 @@ mod incidence {
             .unwrap()
             .rows();
         println!("affine product restriction: rows={rows} columns=11 rank={rank}");
+        if std::env::args().any(|value| value == "--samples" || value == "--generic") {
+            let mut pairs = BTreeMap::new();
+            let permutations = group
+                .iter()
+                .map(|g| {
+                    let swap = [0, 1, 2, 3, 5, 4];
+                    let positions = swap.map(|k| swap[g[k]]);
+                    std::array::from_fn(|i| positions.iter().position(|&j| i == j).unwrap())
+                })
+                .collect::<Vec<[usize; 6]>>();
+            let generic = std::env::args().any(|value| value == "--generic");
+            let mut candidate_pairs = Vec::new();
+            if generic {
+                let chosen = generic_lines(&marking, &permutations_for_edges(group));
+                for (i, &left) in chosen.iter().enumerate() {
+                    for &right in chosen.iter().skip(i + 1) {
+                        candidate_pairs.push((left, right));
+                    }
+                }
+            } else {
+                for (left, left_star) in orbit.iter().zip(&orbit_stars) {
+                    for &right in &residual_lines {
+                        candidate_pairs.push(((left.map(marking_order), *left_star), right));
+                    }
+                }
+            }
+            for ((left, left_star), (right, right_star)) in candidate_pairs {
+                if super::rank(left.into_iter().chain(right)) != 4 {
+                    continue;
+                }
+                let center: [Point; 6] = std::array::from_fn(|i| {
+                    if i == 5 {
+                        return None;
+                    }
+                    let sum = Field::<31>::add(&marking, left_star[i], right_star[i]);
+                    Field::<31>::add(&marking, sum, shift[i])
+                });
+                let (canonical, permutation) = permutations
+                    .iter()
+                    .map(|permutation| {
+                        let base = Field::<31>::neg(center[permutation[5]]);
+                        let point = std::array::from_fn::<_, 5, _>(|i| {
+                            Field::<31>::add(&marking, center[permutation[i]], base)
+                        });
+                        (point, *permutation)
+                    })
+                    .min()
+                    .unwrap();
+                pairs.entry(canonical).or_insert((left, right, permutation));
+            }
+            println!("sample orbits: {}", pairs.len());
+            for (index, (sample, (left, right, permutation))) in pairs.into_iter().enumerate() {
+                println!(
+                    "sample {s} {:?}",
+                    sample.map(|entry| entry.unwrap_or([-1, -1]))
+                );
+                println!("lift {s} {index} {left:?} {right:?} {permutation:?}");
+            }
+        }
     }
 }
