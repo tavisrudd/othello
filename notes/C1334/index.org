@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1334
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author selected the cut-rank successor to C1330.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 18:12]
   Note: Derive the exact rank of the actual crossing matrix from the MDS generator condition and verify the source and public companion.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 18:39]
+  Note: All 123 gate axiom sets and nine paper evidence bundles replayed. Fresh referee recommended acceptance. Local finitegeom 8b2f1c5 and standalone paper 4bbccf0.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -38,10 +42,16 @@ Own the AMELU systematic-matrix and cut-rank modules, MDS–CSS gate,
 paper verification records and the corresponding local exports. Check
 the rank of the actual rectangular crossing submatrix for every cut.
 
-* TODO Prove the systematic MDS cut-rank formula and Loewy no-cut hypothesis in Lean
+* DONE Prove the systematic MDS cut-rank formula and Loewy no-cut hypothesis in Lean
 :PROPERTIES:
 :ID: org:01a23e9b-e64d-7263-a7d6-4e7f87263dfb
 :ADDED: [2026-12-03 Thu 18:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 18:39] \\
+  Exact cut rank, directed irreducibility and both Loewy crossing ranks checked from the code-distance definition; source and local exports verified.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Start from the systematic MDS generator condition on [I | A]. Deduce the

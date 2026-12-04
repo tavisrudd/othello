@@ -85,3 +85,12 @@ all nine evidence-bundle replays and formal release verification passed
 reported zero errors and its existing generated-BibTeX-file warning.
 The manuscript PDF has SHA-256
 b6cb4195b70c9e5cd65b6fbc08ac06e3792828a497763e7038660f7f31a727ae.
+
+Two strict export materializations agreed byte-for-byte. The local
+finitegeom commit 8b2f1c5 rebuilt the four proof modules and the MDS
+gate, passed the MDS and AME trace checks, and reproduced all 123 source
+axiom sets. The standalone paper at local commit 4bbccf0 passed its
+release check, including an independent replay of all nine bundles,
+and reproduced the source PDF byte-for-byte. Its release manifest binds
+the same formal artifacts that were checked in the source tree.
+No external publication step was taken.
