@@ -1,0 +1,45 @@
+{
+  "arithmetic": {
+    "bad_prime": 37,
+    "c4": 48,
+    "c6": -216,
+    "counts": {
+      "3": {
+        "points": 7,
+        "trace": -3
+      },
+      "5": {
+        "points": 8,
+        "trace": -2
+      }
+    },
+    "discriminant": 37,
+    "invariant_frobenius": -1369,
+    "split_multiplicative": false,
+    "v5_frobenius_minus_one": 1
+  },
+  "curve": [
+    0,
+    0,
+    1,
+    -1,
+    0
+  ],
+  "ell": 5,
+  "ordinary": {
+    "formal_character_field_ramification": 2,
+    "formal_character_field_residue_degree": 2,
+    "formal_chi_inertia_exponent": 3,
+    "formal_theta_inertia_exponent": 2,
+    "plus_dimension": 2,
+    "unit_root_mod5": 3,
+    "unit_root_order": 4
+  },
+  "representation": {
+    "all_equivariance_checks": true,
+    "evaluation_rank": 4,
+    "group_elements_checked": 480,
+    "moment_rank": 2
+  },
+  "schema": 1
+}

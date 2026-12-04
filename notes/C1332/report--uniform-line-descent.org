@@ -1,0 +1,362 @@
+#+title: Uniform residual line descent and a local test at five
+#+date: 2026-12-03
+
+* Result and boundary
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68b66b8d5eca
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+The first deliverable is met by a uniform exact residual sequence, an
+explicit conditional arithmetic descent statement, and a second arithmetic
+case at five. For E: y^2+y=x^3-x, the local integral group at 37 is Z/5,
+whereas the residual local cohomology has dimension two. Thus replacing the
+integral local condition by unrestricted residual cohomology loses a real
+condition even in the smallest new example.
+
+The degree-24 character field and its class group have not been computed.
+There is no numerical global Selmer-rank claim for this example. The result
+below is a descent framework with exact cohomological local conditions and
+proved sufficient hypotheses for an ordinary-unit implementation. It is not
+an implementation of every additive or supersingular local case.
+
+Sources read completely: zero. Two sources were read partially at the exact
+passages listed below. No novelty or priority verdict is made. “New” below
+means supplied in this task rather than imported verbatim from Paper B.
+
+* Uniform statement
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68b521ae140c
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+Let ell be an odd prime, k=F_ell, U=E[ell], eps=det U, n=ell-2,
+r=(ell-3)/2 and s=r+1=(ell-1)/2. Put
+
+  T=Sym^n T_ell(E)(-r), V=T tensor Q_ell, W=T/ell T,
+  Q=U tensor eps^s.
+
+Assume the residual image is GL_2(k). Fix a line L in U; K is its
+stabilizer field. Let eta be the character on L and eta'=eps/eta.
+Set chi=eta eps^s and theta=eps/chi=eta^-1 eps^-r.
+Let M/K be the cyclic extension cut out by theta and Delta=Gal(M/K).
+Then [K:Q]=(ell+1), [M:K]=(ell-1), [M:Q]=ell^2-1.
+Here Q inside field-degree brackets denotes the rational numbers; the
+module Q in cohomology is the two-dimensional quotient defined above.
+
+Define I as functions f:U minus {0} -> k with f(tv)=t^n f(v),
+and action (g f)(v)=eps(g)^s f(g^-1 v). There is an exact sequence
+
+  0 -> W --ev--> I=Ind_(G_K)^(G_Q) k(chi)
+    --m--> Q -> 0,          m(f)=sum_(v != 0) f(v) v.
+
+Consequently there is an injection j with exactly the indicated image:
+
+  j:H^1(Q,W) -> A=(M^times/M^times ell)^(theta),
+  image(j)=ker(m_*:H^1(Q,I)->H^1(Q,Q)).
+
+The notation X^(theta) means the image of the idempotent
+(ell-1)^-1 sum_(delta in Delta) theta(delta)^-1 delta. In particular the
+Kummer eigenspace is theta, not theta^-1. No assumption that M contains
+ell-th roots of unity is needed; in fact it does not under these hypotheses.
+
+** Exact residual Selmer structure
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68b404e70801
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+Define Sel(T) as the inverse image of Bloch--Kato H^1_f(Q,V) in H^1(Q,T).
+For every finite p let L_p be the image in H^1(Q_p,W) of the inverse
+image of H^1_f(Q_p,V) in H^1(Q_p,T). Define
+
+  R_L(W)={a in H^1(Q,W): loc_p(a) in L_p for every p}.
+
+Then Sel(T)/ell injects into R_L(W). It need not equal R_L(W): residual
+classes satisfying every local condition can fail to lift globally to T.
+The global obstruction to lifting lies in H^2(Q,T)[ell].
+
+For p != ell, H^1(Q_p,V)=0, so the exact local condition is
+
+  L_p=ker(beta_p:H^1(Q_p,W)->H^2(Q_p,T)[ell]),
+
+where beta_p is the connecting map for multiplication by ell on T.
+This formula covers additive reduction and ell-divisible Tate valuations;
+it must not silently be replaced by “unramified”. At good primes L_p is
+exactly H^1_ur(Q_p,W). At real places the cohomology vanishes since ell is odd.
+At ell the preceding inverse-image definition remains exact without an
+ordinary hypothesis; an ordinary computational replacement is proved below.
+
+An exact Kummer formulation is j(R_L(W))={x in ker m_*:
+loc_p(j^-1 x) in L_p for every p}. This retains the global inverse j^-1.
+Local maps H^1(Q_p,W)->H^1(Q_p,I) need not be injective: their kernels
+are images of H^0(Q_p,Q). Therefore membership in the image of a local
+Kummer condition alone is not in general an exact local test. The single
+ordinary row described below is only a necessary condition.
+
+** A finite unit-and-class bound with checkable hypotheses
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68b38590cdc5
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+Assume additionally:
+
+1. E has good ordinary reduction at ell and a_ell is not 1 modulo ell.
+2. Every bad p != ell is multiplicative with ell not dividing
+   v_p(Delta_min), or has H^0(Q_p,W)=0.
+3. theta is nontrivial on every decomposition group of M/K above ell.
+
+For condition 3 a sufficient, stronger test is that the order of a_ell in
+k^times is even. This produces -I in the local residual image at ell,
+which fixes every line and has theta(-I)=-1. These are sufficient
+hypotheses, not necessary conditions for descent.
+
+Let A_0 consist of theta-classes whose finite valuations are all divisible
+by ell. Then Sel(T)/ell and R_L(W) inject into A_0, and
+
+  0 -> (O_M^times/O_M^times ell)^(theta) -> A_0
+    -> Cl(M)[ell]^(theta) -> 0.
+
+The unit term has dimension (ell+1)/2. In particular
+
+  rank_Zell Sel(T) <= dim R_L(W)
+    <= (ell+1)/2 + dim Cl(M)[ell]^(theta).
+
+One may intersect A_0 with the moment kernel and all exact local conditions
+for a sharper bound. Given any rigorously computed necessary linear map
+D:A_0 -> B, vanishing on j(R_L(W)), and its restriction D_u to the unit
+term, a useful weaker estimate is
+
+  rank Sel(T) <= (ell+1)/2 - rank D_u + dim Cl(M)[ell]^(theta).
+
+Without assumptions 2 and 3, replace A_0 by A_S, allowing arbitrary
+valuations at places above bad primes and ell. The exact sequence uses
+O_(M,S)^times and Cl(O_(M,S))[ell]. The theta-parts of the S-prime
+permutation modules record precisely the additional possible valuation
+terms; they cannot be deleted from an upper bound without proof.
+
+* Proof and provenance of each step
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68b22c08a732
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+1. [Reused uniformly] The Weil pairing gives
+   W=Sym^n(U^dual) tensor eps^s. Evaluation is injective because a degree-n
+   binary form cannot vanish on ell+1 distinct lines. A line-supported
+   function has moment (ell-1) f(v)v; hence m is onto. Every moment of a
+   degree-n form is a sum of degree ell-1 monomials in two coordinates and
+   is zero: at least one variable has exponent below ell-1, and the
+   exponent-zero sum is ell=0. Dimensions ell-1, ell+1, 2 prove exactness.
+   This is precisely the proof of Paper B, Proposition “Induced module”
+   (label prop:induced), which already remarks on the general exponent.
+
+2. [Reused uniformly] H^0(Q,Q)=0 by -I. The long exact sequence, Shapiro,
+   prime-to-ell restriction, and k(chi)=mu_ell tensor theta^-1 give j
+   and its image. See Paper B, Corollary “Kummer description”
+   (cor:kummer). Surjectivity of theta follows from its diagonal
+   exponents -(r+1),-r, whose gcd is one. On ker theta, the diagonal
+   element (t^-r,t^(r+1)) has determinant t; thus eps is surjective there
+   and M contains no primitive ell-th root of unity.
+
+3. [Reused uniformly; exact residual formulation added] Over a finite
+   local extension E has good or split multiplicative reduction. In the
+   good case all eigenvalues on V have complex absolute value q^(1/2).
+   In the multiplicative case the inertia-invariant line has eigenvalue
+   q^s. Neither permits fixed vectors. V is self-dual with Tate twist
+   one, so local duality and Euler characteristic imply H^1(Q_p,V)=0
+   for p != ell. This repeats Paper B, prop:local-conditions(1).
+   The Bockstein formula and the warning about local noninjectivity are
+   explicit diagram-chase additions here. Global freeness and saturation
+   follow as in Paper B, lem:torsion-free, since H^0(Q,W)=0.
+
+4. [Ordinary proof reused with parameters] Let omega be the unramified
+   unit-root character and Fil^i T count factors in the formal line.
+   Its i-th graded character is eps^(i-r) omega^(n-2i).
+   Put T^+=Fil^s T. The only possibly unramified graded character of
+   T/T^+ is at i=r, where it is omega. Hence a_ell != 1 gives
+   H^0(Q_ell,(T/T^+)/ell)=0. The same argument on (T^+)^dual(1)
+   has only the i=s unramified character, again omega. The de Rham
+   dimension formula gives H^1_f(Q_ell,V)=image H^1(Q_ell,V^+),
+   of dimension s; H^2(Q_ell,T^+)=0. Saturation and reduction now give
+
+     L_ell=image(H^1(Q_ell,T^+/ell)->H^1(Q_ell,W)).
+
+   See Paper B, prop:local-conditions(2), and Dainobu Proposition 5.2
+   for the dimension formula. The formula extends the explicit proof;
+   Dainobu's untwisted global theorem is not asserted to prove this result.
+   Evaluation on the formal line kills Fil^1 W, hence kills T^+/ell.
+   Consequently localization to its degree-one place of K vanishes.
+   Its target character is chi=eps^(s+1) omega^-1 and its H^1 has
+   dimension one (neither chi nor chi^-1 eps is trivial). This is the
+   uniform version of Paper B, lem:ordinary.
+
+5. [Multiplicative extension includes nonsplit sign] If p != ell is
+   multiplicative, put nu=+1 in the split case and -1 otherwise. Since
+   n is odd the invariant Frobenius eigenvalue is nu p^s. When
+   ell does not divide v_p(Delta_min), the inertia operator on T has
+   saturated image: n! is an ell-adic unit and the residual Jordan
+   block has size n+1. Thus
+
+     H^1(Q_p,T)=Z_ell/(nu p^s-1),
+     L_p=H^1_ur(Q_p,W).
+
+   The first equality denotes an isomorphism of abstract modules.
+   It follows from H^0(Q_p,V/T) and inertia-invariant representatives,
+   exactly as Paper B, prop:local-conditions(4), with the added
+   unramified quadratic sign for nonsplit reduction. If H^0(Q_p,W)=0,
+   residual self-duality instead gives H^1(Q_p,W)=0. These alternatives
+   prove assumption 2 suffices to force zero Kummer valuations away
+   from ell; assumption 3 kills the valuation permutation module at ell.
+
+6. [Reused uniformly] The ideal map (x)=a^ell yields the unit/class
+   sequence and theta-projection is exact. Complex conjugation fixes two
+   lines, so K has signature (2,(ell-1)/2). On those lines theta(c) is
+   (-1)^r and (-1)^(r+1). Exactly one real place therefore supplies a
+   free Delta-orbit of archimedean places; each complex place supplies
+   another. The unit theta multiplicity is (ell+1)/2. There is no
+   ell-primary root-of-unity contribution by step 2. This generalizes
+   Paper B, prop:kummer-space(2). No uniform replacement for its
+   degree-48 class-number computation has been proved.
+
+* Decisive test: E: y^2+y=x^3-x at ell=5
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68b16cfa89c6
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+The exact certificate uses coefficients [0,0,1,-1,0]. It gives
+c4=48, c6=-216, Delta=37, #E(F_3)=7 and #E(F_5)=8.
+Thus a_3=-3 and a_5=-2. The Frobenius discriminant at three is
+-3=2 modulo five, a nonsquare. The residual representation is irreducible.
+The minimal discriminant valuation at 37 is one, so inertia supplies a
+transvection. An irreducible subgroup containing a transvection contains
+SL_2(F_5): two conjugates with distinct axes generate its two elementary
+root subgroups (the field is prime). Cyclotomic determinant is surjective;
+the image is GL_2(F_5).
+
+At five, omega(Frob)=3 has order four. The plus module has dimension two,
+and the quotient characters eps^-1 omega^3 and omega have no invariants.
+All ordinary hypotheses hold. The local residual image contains -I:
+take a power of Frobenius with omega=-1 and adjust eps to 1 by inertia;
+an upper triangular matrix with diagonal (-1,-1) has fifth power -I.
+This proves condition 3 for every line, without computing division fields.
+
+At 37, -c6=216 is a nonsquare modulo 37, so reduction is nonsplit
+multiplicative. The invariant eigenvalue on Sym^3 T_5(E)(-1) is
+-37^2=-1369, and v_5(-1369-1)=1. Therefore
+
+  H^1(Q_37,T)=Z/5,  dim L_37=1,
+  dim H^1(Q_37,W)=2.
+
+The last equality follows because W^I is one-dimensional with Frobenius
+1 modulo five, and local duality plus Euler characteristic doubles its
+invariant dimension. This is a genuine arithmetic local test of the
+integral condition, not only a representation identity.
+
+For the formal-line place at five, theta=eps^-2 omega. Its character
+field has ramification index two and residue degree two, hence degree
+four locally. The necessary ordinary row tests whether the projected
+Kummer class is a fifth power in that field. For a unit u the test is
+u^24=1 modulo P^3: residue units have order 24 and, since e=2<4,
+the logarithm identifies fifth powering on principal units with
+multiplication by five, shifting the filtration by two. No global unit
+has yet been supplied to this test.
+
+The checker also verifies the evaluation and moment ranks 4 and 2 and
+equivariance for all 480 elements of GL_2(F_5), using six line coordinates
+and all 24 nonzero vectors. Thus this case checks both the twists in the
+sequence and the ordinary and nonsplit-multiplicative arithmetic inputs.
+The resulting uncut global bound is 3+dim Cl(M)[5]^(theta), with [M:Q]=24.
+It is not legitimate to subtract one merely because a necessary ordinary
+row has one-dimensional target: its rank on global units is still unknown.
+
+* Reproduction and trust boundary
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68b0eaebcd26
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+Working directory: /home/tavis/src/othello. Commands:
+
+#+begin_src sh
+python3 notes/C1332/check_descent.py
+python3 notes/C1332/check_descent.py --check
+sha256sum -c notes/C1332/descent.sha256
+#+end_src
+
+Python 3.14.8, standard library only; no randomness and no dependencies.
+The checker enumerates exactly GL_2(F_5), two finite point sets at 3 and 5,
+and the stated invariant arithmetic; it does not compute Selmer groups.
+Point counts are independently cross-checked by direct enumeration and a
+quadratic-character sum. Rank checks use modular Gaussian elimination;
+the representation theorem has the independent symbolic proof above.
+The translation from discriminant data to local Galois cohomology rests
+on the Tate-curve and duality arguments, not on a machine-certified
+number-field calculation. A second software implementation was not run.
+The manifest records hashes and byte counts for generator and certificate.
+
+* Sources and precise read depth
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68afaa411353
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+- Paper B, =papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex=,
+  repository revision =32a98569=, read depth: partial, subsections “Local
+  conditions and the Selmer lattice”, “The residual representation”,
+  “The fields and the Kummer space” (proposition and proof), and the
+  ordinary-condition lemma and local power test in “Two necessary
+  conditions on the units”. Exact labels are cited in the proof above.
+  Access: tracked source, not a separately fetched PDF. The source is the
+  primary proof being generalized; its class-number proof was not read
+  for this deliverable. The integral-basis proof in section 05 was not
+  needed to assert a new basis, and no such assertion is made.
+- Naoto Dainobu, /Ideal class groups of number fields and Bloch-Kato's
+  Tate-Shafarevich groups for symmetric powers of elliptic curves/,
+  arXiv:2204.07759v1, read depth: partial, introduction and Theorem 1.1,
+  Proposition 5.2 with its dimension formula, and the ordinary
+  representation (7)--(8) and hypotheses of Proposition 5.4, printed
+  pages 1--3 and 11--13. Access: cached PDF text extraction, cache key
+  =arXiv:2204.07759=, SHA-256
+  =0b5285a8c202ff1b6ded426da0354503eaa7394c2cc1fc37bfd4cc76128d269c=.
+  Version metadata independently checked at
+  https://arxiv.org/abs/2204.07759. The Bloch--Kato dimension formula is
+  used through Proposition 5.2; the original Bloch--Kato source was not
+  read (secondary only through this partial reading). No comparison
+  with an unconsulted published version is intended.
+
+* Mystery ledger and next calculation
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68aebc47667a
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+The ej+tt closeout pass settled two avoidable ambiguities: the unit
+multiplicity is uniformly (ell+1)/2 by archimedean orbits, and the
+nonsplit sign gives a nonzero integral local condition at 37 rather
+than local vanishing. The degree-one ordinary row need not be independent
+on global units; that is the remaining substantive evidence gap.
+
+The decisive next calculation is to construct the degree-six line field
+and cyclic degree-four theta extension for this curve, certify the
+5-primary theta class contribution, and evaluate the ordinary row on a
+certified theta-unit basis. A rank computation then gives a numerical
+Selmer upper bound; the moment condition can improve it. Subfields can
+organize this computation, but no claim that proper subfields alone
+recover the faithful order-four character component has been proved.
+In fact units pulled back from proper intermediate fields have zero
+faithful theta projection. A relative-unit or character-class calculation
+is unavoidable unless a separate identity replaces it.
+
+* COMMENT Working-process exception
+:PROPERTIES:
+:ID: org:01a23e8f-5600-7145-94a1-68ad0ece298a
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+One initial manuscript command exceeded the source-output bound by
+concatenating an unexpectedly long section with bibliography. Its output
+was not used as evidence of reading omitted passages; subsequent reads
+were restricted to the precise ranges recorded above.
