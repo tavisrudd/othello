@@ -1,0 +1,52 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1334
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Author selected the cut-rank successor to C1330.
+:CREATED_BY: gpt-6.2-astra-xhigh
+:SESSION_ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:ID: org:01a23e9b-e64d-7263-a7d6-4e827050cf5c
+:ADDED: [2026-12-03 Thu 18:12]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-03 Thu 18:12]
+  Note: Derive the exact rank of the actual crossing matrix from the MDS generator condition and verify the source and public companion.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+:END:
+#+title: C1334 — Prove the systematic MDS cut-rank formula and Loewy no-cut hypothesis in Lean
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23e9b-e64d-7263-a7d6-4e81f25d6822
+:ADDED: [2026-12-03 Thu 18:12]
+:END:
+
+Prove the systematic MDS cut-rank formula and Loewy no-cut hypothesis in Lean
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23e9b-e64d-7263-a7d6-4e80d1bc33c9
+:ADDED: [2026-12-03 Thu 18:12]
+:END:
+
+Own the AMELU systematic-matrix and cut-rank modules, MDS–CSS gate,
+paper verification records and the corresponding local exports. Check
+the rank of the actual rectangular crossing submatrix for every cut.
+
+* TODO Prove the systematic MDS cut-rank formula and Loewy no-cut hypothesis in Lean
+:PROPERTIES:
+:ID: org:01a23e9b-e64d-7263-a7d6-4e7f87263dfb
+:ADDED: [2026-12-03 Thu 18:12]
+:END:
+
+Start from the systematic MDS generator condition on [I | A]. Deduce the
+condition on the inverse block, prove the exact cut-rank formula and
+verify the nontrivial-cut and irreducibility conditions needed for the
+imported principal-minor theorem. Connect the generator condition with
+the existing code-distance definition and check both source and public
+Lean gates.
