@@ -1,0 +1,93 @@
+#+title: Independent line enumeration for the two graph traces at 71
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23efc-b8f6-7389-846f-d859c12195e1
+:ADDED: [2026-12-03 Thu 19:57]
+:END:
+
+The fresh recount reproduces the two sums (81,63) for each marking.
+The independent K1 line enumeration yields the same fixed-line counts,
+orbit counts and chord-check counts as the original batched enumeration.
+Both markings use the generator (1,13) of the common root group.
+
+| Marking | Permutation | Edge | Fixed lines | Orbit lengths and counts | Chord checks | Log |
+|---------+-------------+------+-------------+--------------------------+--------------+-----|
+| 29 | (2 3)(4 5) | 2 | 6027 | 1:123, 2:2952 | 3071 | 81 |
+| 29 | (0 1 2)(3 5 4) | 0 | 4116 | 1:3, 3:1371 | 1374 | 63 |
+| 42 | (2 3)(4 5) | 2 | 6027 | 1:123, 2:2952 | 3071 | 81 |
+| 42 | (0 1 2)(3 5 4) | 0 | 4116 | 1:3, 3:1371 | 1374 | 63 |
+
+Thus 81+63=-1 modulo 29 is confirmed by a second line enumerator.
+The [[file:report--two-traces-at-71.org][two-trace identity]] gives a nonzero graph value from these sums.
+This closes the missing recount identified in item 1 of the graph-link
+section of the [[file:review--independent-weak-link-checks.org][weak-link review]]. It does not replace the geometric
+comparison behind that identity or settle the integral potential-map gate.
+
+* Scope and verification boundary
+:PROPERTIES:
+:ID: org:01a23efb-5bcc-7422-8df8-819920563643
+:ADDED: [2026-12-03 Thu 19:56]
+:END:
+
+This check replaces the C1308 batched line enumeration by the newer K1
+quadratic-elimination enumerator, for exactly the two contributing
+conjugacy classes and both markings s=29,42 over F_71. The target sums
+are 81 and 63 in the cyclic root group of order 87, with its generator
+chosen as the lexicographically least affine point of order 87.
+
+The line enumeration is independent of =batched_lines=. The remaining
+geometry is shared: descent to the twisted cubic, conic-incidence edge
+maps, Frobenius orbits, and the transverse polynomial-chord check. The
+wrapper uses =k1_fixed_class=, whose change from the old evaluator is
+only its sorted orbit traversal. Thus this is an independent enumerator
+recount, not an independent construction of the edge maps or a literal
+intersection with the graph correspondence.
+
+For every class the evaluator checks the expected fixed-locus count,
+Frobenius compatibility of all five marked coordinates, one transverse
+chord per eligible orbit, rationality of the total, and closure of each
+orbit. The wrapper additionally checks the weighted orbit count and
+compares all formerly recorded fields with the two C1308 certificates.
+It reports all five coordinates internally but retains just the two
+coordinates used by the two-trace identity.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23efb-5bcc-7422-8df8-81985aaa477e
+:ADDED: [2026-12-03 Thu 19:56]
+:END:
+
+From the repository root:
+
+#+begin_src sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nix shell nixpkgs#sage -c sage -python notes/C1331/recount-two-traces-71.py | cmp - notes/C1331/recount-two-traces-71.json
+sha256sum -c notes/C1331/recount-two-traces-71.sha256
+#+end_src
+
+The JSON records SHA-256 hashes of the imported verifier sources and
+pencil generator. The checksum manifest records their byte counts as
+well as the wrapper and output. The Python dependencies are the SageMath
+10.9 and NumPy 2.4.4 packages from the Nix Sage environment. No random inputs or
+numerical approximations enter the computation.
+
+The native =ergodis-tools= interface and =hadamard evolve= interface
+were inspected first. Neither exposes a Fano-line or elliptic-incidence
+operation for this calculation. The existing Sage verifier supplies the
+required finite extension fields and elliptic maps without adding a
+new native implementation.
+
+* Mystery ledger and bounded closeout
+:PROPERTIES:
+:ID: org:01a23efc-b8f6-7389-846f-d85885e43c1b
+:ADDED: [2026-12-03 Thu 19:57]
+:END:
+
+The ej+tt check finds no discrepancy between the two enumerators at either
+marking. Equality of the two marked totals is now reproduced, rather than
+being inferred from the marking comparison alone. No new unexplained
+numerical feature appears in this bounded recount. The remaining stronger
+check is a direct graph intersection avoiding shared edge-map geometry;
+the actual localized integral potential-map comparison remains a separate
+gate for the central-vanishing argument.
