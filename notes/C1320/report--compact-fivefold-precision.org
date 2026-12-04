@@ -1,4 +1,5 @@
 #+title: Compact fixed-input search for fivefold association classes
+#+date: 2026-12-03
 
 * Result and scope
 :PROPERTIES:
@@ -11,7 +12,7 @@ For a fixed prime and fixed local lattices on 2m slots, the reductions of all no
  B=\left\lfloor\frac{1}{2}\sum_{i=1}^{2m}d_i\right\rfloor.
 \]
 
-Every association class has a representative whose unnormalized word tensor has content at most B and whose multiplicity matrix has a finite normal form. Its scalar entries need only B+1 p-adic digits to determine the primitive reduction. For m ≥ 2, a compact form has (m−1)² scalars. One entire multiplicity row and one further scalar can instead be treated exactly, leaving (m−1)(m−2)−1 finite scalars. For fivefolds this is 11 finite scalars, followed by an exact projective pencil and unrestricted-row calculation.
+Every association class has a representative whose unnormalized word tensor has content at most B and whose multiplicity matrix has a finite normal form. Its scalar entries need only B+1 p-adic digits to determine the primitive reduction. For m ≥ 2, a compact form has (m−1)² scalars. One entire multiplicity row can instead be treated exactly, leaving (m−1)(m−2) finite scalars. When m ≥ 3, one further scalar can be treated exactly, leaving (m−1)(m−2)−1 finite scalars. For m=2, the unrestricted row already leaves no finite scalars. For fivefolds this is 11 finite scalars, followed by an exact projective pencil and unrestricted-row calculation.
 
 This is a fixed-input finiteness and reduction theorem, not a practical complexity estimate. In particular B depends on the supplied depths; this argument does not clip unbounded depth gaps. The two exact variables need their own saturation calculation: the B bound applies to the normalized representatives used for coverage, not to every matrix admitted by the relaxed calculation.
 
@@ -50,9 +51,18 @@ After inserting the depths this coordinate has valuation Σ_{i∈I}d_i. Swapping
 \[
  c\leq\min\left(\sum_{i\in I}d_i,\sum_{j\in J}d_j\right)\leq B.
 \]
-Changing the transverse test from z_i to z uses an integral unimodular change fixing x_i, including after the depth scaling, so it preserves the tensor content. The unramified extension does not change the valuation of any original coordinate. Thus the bound descends to the original ring. For a particular reduction of U, minimizing the displayed smaller sum over all partitions into two mod-p bases can improve B.
+Changing the transverse test from z_i to z uses an integral unimodular change fixing x_i, including after the depth scaling, so it preserves the tensor content. The unramified extension does not change the valuation of any original coordinate. Thus the bound descends to the original ring. The basis that avoids a slot of greatest depth also permits the uniform replacement B := min(floor((Σ_i d_i)/2), Σ_i d_i − max_i d_i). In particular, when only one slot has positive depth, B=0. For a particular reduction of U, minimizing the displayed smaller sum over all partitions into two mod-p bases can improve the bound further.
 
 If two normalized matrices agree modulo p^{B+1}, their actual word tensors do too. A tensor with content c ≤ B has the same content as its neighbor, and dividing by p^c gives the same primitive reduction modulo p. Therefore B+1 digits of each remaining scalar suffice for coverage.
+
+* A fixed-input bound from Smith exponents
+:PROPERTIES:
+:ID: org:01a23e7f-58ff-76f1-a26b-bfcadebf3836
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+The preceding bound uses only the depths. The actual directions can give a smaller bound before any association search. Let H₀ be the saturated integral lattice in the central word module spanned rationally by the invariant tensors, and choose an integral basis of H₀. Apply the fixed local test changes in all slots to this basis. This gives an integral matrix A from H₀ into the actual word module. Its columns are independent over Q_p because each local test change is invertible over Q_p. Let E be the largest p-primary Smith exponent of A.
+
+The balanced central tensor is primitive in the ambient central word module, hence also has a primitive coordinate vector in the chosen basis of H₀. Smith normal form then shows that its image has content at most E: an invertible change of domain basis preserves primitive vectors, and an invertible change of codomain basis preserves content. Thus the precision bound can use the minimum of E and either depth bound above. The matrix A and E are computed once from the fixed local input, without enumerating multiplicity matrices. This is a sufficient bound for association tensors, not a claim that the largest Smith exponent is attained by one.
 
 * Compact normal form
 :PROPERTIES:
@@ -63,7 +73,7 @@ Permute the second set of rows so U has a unit diagonal: its determinant is a un
 
 For this full-support matrix set a_ij=v_p(U_ij), and choose a root, labeled m. Let w_i be the shortest directed-path distance from i to m, with w_m=0. All weights are nonnegative. Select a shortest-path arborescence toward m, resolving ties by shortest hop count. Conjugating by D=diag(p^{w_i}) as D^{-1}UD sends the valuation of entry (i,j) to a_ij+w_j−w_i, which is nonnegative and is zero on the chosen tree. The conjugation is realized by row scalings of the two bases and a common change of multiplicity coordinates; it preserves the primitive line, unit diagonal, and determinant. Finally conjugate by a diagonal matrix of units, chosen recursively along the tree, to make every tree entry one.
 
-The diagonal and the m−1 tree entries are fixed, leaving (m−1)² integral scalars. Enumerate the finite slot partitions and tree choices. With root m, its row contains m−1 free scalars, while the other m−1 rows contain m−2 each. Keeping the root row unrestricted leaves (m−1)(m−2) scalar residues. Keeping one further scalar unrestricted leaves (m−1)(m−2)−1. For m=5 these are 12 and 11, respectively. Approximation of a detecting normalized matrix to B+1 digits preserves its unit determinant and primitive reduction, proving coverage.
+The diagonal and the m−1 tree entries are fixed, leaving (m−1)² integral scalars. Enumerate the finite slot partitions and tree choices. With root m, its row contains m−1 free scalars, while the other m−1 rows contain m−2 each. Keeping the root row unrestricted leaves (m−1)(m−2) scalar residues. For m ≥ 3, keeping one further scalar unrestricted leaves (m−1)(m−2)−1. For m=2, the root row already exhausts the free scalars. For m=5 the two counts are 12 and 11, respectively. Approximation of a detecting normalized matrix to B+1 digits preserves its unit determinant and primitive reduction, proving coverage.
 
 * Exact pencil and row calculation
 :PROPERTIES:
