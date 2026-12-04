@@ -1,10 +1,10 @@
 # Computational supplement
 
 Supplement to *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group
-for the Symmetric Fifth Power of an Elliptic Curve* (Tavis Rudd). It
-accompanies the article and is archived under the DOI
-10.5281/zenodo.24802771, which resolves to the latest version; every
-archived version also has its own DOI and version label.
+for the Symmetric Fifth Power of an Elliptic Curve* (Tavis Rudd). This
+folder accompanies the current manuscript. The DOI 10.5281/zenodo.24802771
+resolves to the latest released version. Each released version has its
+own DOI and version label.
 
 This folder contains every program, input and compact output on which a
 computer-assisted statement of the article rests, together with the controls
@@ -73,7 +73,9 @@ Statement labels are those of the LaTeX source of the article.
 | `hecke_value_integral.py`                | `prop:hecke-value`                           | producer; rigorous bound              | 2 min        |
 | `central_derivative.py`                  | `thm:analytic-order`                         | producer; rigorous bound              | 11 s         |
 | `sym5_local_data.gp`, `sym5_feq_scan.gp` | checks of `lem:sym5-local`                   | numerical checks, not certificates    | see below    |
-| `cm_transfer.py`                         | `rem:conditional-order` only                 | producer; rigorous bound              | 35 s         |
+| `cm_transfer.py`                         | nonvanishing of the three companion twists   | producer; rigorous bound              | 39 s         |
+| `graph-two-traces-71.gp`, `recount-two-traces-71.py` | two-trace evaluation at 71            | exact identity and independent line enumeration | under 1 min |
+| `admissibility_29.py`                    | local arithmetic for the 29-adic argument    | verifier; exact                       | 1 s          |
 | `k2_*.py`                                | control K2                                   | control                               | see K2       |
 | `k3_octic_hecke_value.gp`                | control K3                                   | control; not rigorous                 | about 40 min |
 | `k4_direct.py`, `k4_close.py`            | control K4                                   | control; exact                        | about 33 min |
@@ -165,15 +167,49 @@ The single-output programs replay with the command under Conventions:
 sage -python rational_pair_chords.py
 ```
 
+### Two-trace evaluation at 71 and arithmetic at 29
+
+```sh
+set -euo pipefail
+gp -fq graph-two-traces-71.gp < /dev/null | cmp - graph-two-traces-71.out
+sage -python admissibility_29.py | cmp - admissibility_29.json
+sage -python - <<'PY'
+from runpy import run_path
+from sage.all import GF
+
+pencil = run_path("elliptic-factor.py")
+cubic, _ = pencil["cubic_identity"]()
+field = GF(71)
+for marking in (29, 42):
+    pencil["check_smooth"](cubic, field, field(6) / (field(marking) - 1))
+PY
+sage -python recount-two-traces-71.py | cmp - recount-two-traces-71.json
+sage -python selmer_29_incidence.py 29 | cmp - selmer_29_incidence_29.json
+sage -python selmer_29_incidence.py 42 | cmp - selmer_29_incidence_42.json
+sage -python selmer_29.py | cmp - selmer_29.json
+```
+
+The GP script checks the group identity, every coordinate of the oriented
+graph contraction and the elliptic transport. It gives graph log 8 and the
+point (20, 32) of order 29 on the minimal curve. The two markings give 6027
+and 4116 fixed lines and sums with logs 81 and 63 in the order used by the
+identity. The Python recount uses the K1 line enumerator and checks its
+results against the two incidence records, which the following commands
+regenerate with the batched enumerator. Both enumerators use the same marked
+edge maps. The direct chord sum gives a second evaluation of the
+half-trace. It uses the shared primary-projection routine in `selmer_37.py`.
+The checks use exact arithmetic in SageMath and PARI/GP.
+
 ### Octic Hecke value
 
 ```sh
 set -o pipefail
-cc -O3 -std=c11 hecke_prime_stream.c -lpari -o "$TMPDIR/hecke-prime-stream"
-c++ -O3 -std=c++17 hecke_prime_moments.cpp -lgmpxx -lgmp -o "$TMPDIR/hecke-prime-moments"
+work=$(mktemp -d)
+cc -O3 -std=c11 hecke_prime_stream.c -lpari -o "$work/hecke-prime-stream"
+c++ -O3 -std=c++17 hecke_prime_moments.cpp -lgmpxx -lgmp -o "$work/hecke-prime-moments"
 sage -python hecke_ray_character.py | cmp - hecke_ray_character.json
-sage -python hecke_value_integral.py --stream "$TMPDIR/hecke-prime-stream" \
-  --collector "$TMPDIR/hecke-prime-moments" --jobs 20 | cmp - hecke_value_integral.json
+sage -python hecke_value_integral.py --stream "$work/hecke-prime-stream" \
+  --collector "$work/hecke-prime-moments" --jobs 20 | cmp - hecke_value_integral.json
 ```
 
 The prime stream (21,336,326 rational primes up to 4·10^8) and the moment
@@ -232,6 +268,7 @@ at 97 about 1.5 minutes, the last two programs a few seconds.
 ### Control K3: the octic value by another program
 
 ```sh
+set -o pipefail
 gp -q --default parisizemax=8G --default nbthreads=20 k3_octic_hecke_value.gp \
   < /dev/null | cmp - k3_octic_hecke_value.json
 ```
@@ -262,6 +299,7 @@ standard bases, and SageMath's finite-field and power-series arithmetic.
 ### Checks of the local factors
 
 ```sh
+set -o pipefail
 gp -q sym5_local_data.gp < /dev/null 2>/dev/null | diff - sym5_local_data.out
 gp -q sym5_feq_scan.gp  < /dev/null 2>/dev/null | diff - sym5_feq_scan.out
 ```
@@ -333,3 +371,9 @@ to a root of the defining polynomial (so it is an automorphism of M) and that
 it permutes the 48 roots modulo 65731 as a fixed-point-free involution. The
 program was rerun from this folder on 3 December 2026 (about 2.5 minutes); its
 output is byte-identical to the archived `hecke_unit_separation.json`.
+
+The 29-adic supplement includes the graph identity, the two incidence
+enumerations and the finite arithmetic checks from the source bundles.
+The portable recount reads its inputs beside the script and records
+source hashes by filename. Its output also records the hash of the
+portable recount itself.

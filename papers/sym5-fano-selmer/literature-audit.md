@@ -1,7 +1,8 @@
 # Literature audit
 
 **Date**: 2026-12-03 (C1322 phase 4; analytic-input addendum the same day, records 34–41; third-referee
-addendum the same day, records 42–44 and the updates marked "third referee")
+addendum the same day, records 42–44 and the updates marked "third referee"; order-two
+proof addendum, records 45–56)
 **Lane**: `cubic-threefolds`
 **Governing conventions**: `notes/literature-audit-conventions.md`
 **Scope**: positioning and priority for the v1 draft of "Fano Surfaces of Cubic Threefolds and a
@@ -10,6 +11,16 @@ Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve" (commi
 the proofs.
 
 ## Opening summary
+
+The order-two addendum records inherited theorem-level reads for the
+current proof, with no additional priority verdict. No external source was
+read cover to cover in those inherited reads. The old conditional strategy
+and earlier access limits below record the state of the dated draft.
+The strongest relevant reading for the current proof is listed in records
+45–56. In particular, JPSS §§5.1–5.2 supplies the local factor comparison,
+and the primary Yang–Zhu read applies to generic-fibre concentration.
+
+The dated v1 audit and third-referee revision recorded the following.
 
 - **Read depth.** No source was read cover to cover. Every source that supports a positioning
   sentence or an imported statement was read at `partial` depth from a full-text file, at the
@@ -296,9 +307,136 @@ Third-referee addendum (records 42–44).
     Jacobian does not match its content and was removed. BCDT (record 40): DOI
     10.1090/S0894-0347-01-00370-8 from Crossref (title, volume 14, pages 843–939 agree).
 
+### Order-two proof addendum (C1331)
+
+This addendum records the passages actually consulted in the predecessor
+reports. It does not infer full-text coverage from the cache. The claim
+ledger records the proofs supplied in the manuscript and separates them
+from the imported results. The predecessor survey
+`notes/C1331/report--priority-of-integral-basis.org` records its eight
+partial reads and their individual access details. It makes no priority
+verdict for the exact order-two theorem.
+
+45. **Peng, v1** (extends records 10 and 43), `partial`, cached PDF text
+    and arXiv HTML. Read Proposition 2.1.1 and the normalization in
+    §3.1, §3.2 and §3.4, including Definition 3.4.4 and Lemma 3.4.6;
+    Definitions 3.1.1 and 3.2.5 and Setup 3.4.1; Propositions 3.5.2,
+    3.6.3 and Setups 3.7.1–2, Lemma 3.7.6 and Propositions 3.7.7–8;
+    Lemma 3.9.1 and Theorem 3.9.2, especially (3.6)–(3.10).
+    For the globalization, read Theorems 4.2.1 and 4.3.2–3,
+    Proposition 4.3.1, Lemma 5.1.4, Proposition 5.1.5 and the
+    construction in Theorem 5.1.8, and Appendix A.1 through
+    Lemma A.1.3. The local types, theta lift and period are imported;
+    the application checks the additional place, spherical refinement,
+    residual contributors and comparison for the fixed residual
+    systems. The manuscript uses these passages with its own proofs
+    for those systems. Key `arXiv:2509.18615`, SHA-256
+    `795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664`.
+    See the two-place, spherical-level, localized-cohomology and
+    integral-boundary reports in `notes/C1331/`.
+46. **Lee**, extension of record 25, `partial`, undated author-page
+    text. The localized-cohomology report read the introduction
+    (Theorems 1.0.1 and 1.0.4), Theorem 2.0.1 and §2.11 through
+    (2.11.3). The manuscript uses the Eichler–Shimura relation, with
+    the compact-factor partial Frobenius equal to the identity. The
+    stronger semisimplicity theorem has different hypotheses.
+    Key `web:siyinglee-semi`, SHA-256
+    `5f5a02dd1b512f32639a5b88e576f303e696db0ff15988d2ccfd95fe04956d7a`.
+47. **Kaletha–Mínguez–Shin–White**, extension of record 26, `partial`,
+    cached arXiv v3. Theorem 1.6.1(1), (5), the global character
+    definition, Theorem 1.7.1 and its caveat, and Remark 1.7.2.
+    The nonarchimedean packet bijection is used for a bounded
+    relevant parameter on a fixed pure inner form. The global
+    multiplicity calculation uses generic parameters and pure inner
+    twists, within the scope stated in the preprint. Key
+    `arXiv:1409.3731`, SHA-256
+    `a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc`.
+48. **Chen–Zou**, `partial`, cached arXiv v3 (21 October 2024).
+    Introduction, Theorem 2.6 and Remark 2.7, and Corollary 7.6,
+    for the spectrum theorem in relative rank zero. The C1331
+    localized-cohomology read did not audit the trace-formula proof.
+    Key `arXiv:2103.07956`, SHA-256
+    `e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5`.
+49. **Atobe**, `partial`, accessible author PDF, arXiv:1610.07794,
+    Theorem A.4 for the real discrete-series sign formula. The one
+    versus six count and its combination with the finite packet
+    swap are the manuscript's argument; see the C1331 congruent-packet
+    report.
+50. **Patrikis–Taylor**, `partial`, cached arXiv preprint,
+    introduction and Theorem D, for a positive-density set of
+    irreducible companion realizations. Key `arXiv:1307.1640`,
+    SHA-256
+    `518b7b1c5dd353eceb645066d9749f25aa638536537ea776d94876501ead1f0a`.
+    **Varma**, `partial`, published online version at
+    [DOI 10.1017/fms.2024.7](https://doi.org/10.1017/fms.2024.7),
+    abstract and Theorem 1. The Weil–Deligne comparison up to
+    semisimplification is used at the prescribed ramified place,
+    away from the coefficient prime. This suffices for the finite
+    inertia spectrum. See the C1331 congruent-packet report.
+51. **Yang–Zhu**, extends record 27, `partial`, arXiv v2. The
+    fixed-Hecke and even-extraction report consulted Example 1.3,
+    Conjecture 1.4 and Theorem 1.5 (Theorem 4.61). The genericity
+    criterion at a split place gives concentration on the proper
+    generic fibre. Key `arXiv:2505.04329`, SHA-256
+    `16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea`.
+52. **Liu–Tian–Xiao–Zhang–Zhu, reciprocity paper**, `partial`,
+    cached arXiv:1912.11942v3 PDF text, with theorem locators in that
+    version. Consulted §3.2 and Proposition 3.2.11 for the rank-one
+    orientation; Definitions 2.1.1–2 and 2.4.2 and Lemmas 2.1.3–5,
+    2.2.3, 2.2.7 and 2.4.3 for the local conventions; Lemmas 5.6.2,
+    5.9.3, 5.11.2–3 and 7.2.5, Theorem 5.11.5 and Construction 5.11.7
+    for the strata, product model and potential functional; §6.4,
+    Proposition 6.4.1 and Lemma 6.4.2 for the rank comparison;
+    Proposition 7.2.7 with footnote 29, Theorem 7.2.8 and Corollary
+    7.2.9 for specialization and evaluation; Lemma 8.1.7,
+    Propositions B.4.3 and D.2.3, Definition D.2.1 and Lemma D.2.2
+    for integral transport and transfer. The C1331 reports on the
+    integral boundary, nearby cycles, product filtration, potential
+    functional and moving even comparison record the selected proofs
+    consulted. The complete geometric proof of Theorem 7.2.8 and the
+    full patching proof were not audited. Key `arXiv:1912.11942`,
+    SHA-256
+    `84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86`.
+53. **Liu–Tian–Xiao–Zhang–Zhu, deformation paper**, `partial`,
+    cached arXiv:2108.06998v1 PDF text. Assumption 3.2.1, Definitions
+    3.2.4–5, 3.5.1, 3.6.1, Proposition 3.5.2, Theorem 3.6.3,
+    Remark 3.6.4, and the inequalities in the proof of Proposition
+    4.1.1 (rigidity). The moving-even report checks the actual
+    fixed and varying levels against D0–D4. Key `arXiv:2108.06998`,
+    SHA-256
+    `fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a`.
+54. **Liu**, `partial`, arXiv:1511.08268v2 HTML, Definition 2.15
+    and Theorems 2.16 and 2.18 (arithmetic potential map and
+    specialization). Primary reading in the C1331 nearby-cycle and
+    filtered-product reports supersedes the secondary reading through
+    LTXZZ Proposition 7.2.7 in the earlier integral-boundary report.
+    The shared cache lookup returned absent. The manuscript verifies
+    the three local conditions on its actual localized product.
+55. **Nekovář–Nizioł**, `partial`, published PDF from Algebra &
+    Number Theory, the regulator map and diagram immediately before
+    Theorem 5.9 and Remark 5.10. The C1331 fixed-Hecke report cites
+    this for the de Rham rational Abel–Jacobi extension. Integral
+    Fontaine–Laffaille reduction and coefficient pushout use LTXZZ
+    as in record 52. For **Bloch–Kato**, record 28 remains the access
+    record for the earlier dimension formula. The C1331 proof uses
+    Corollary 3.8.4 for the difference between the de Rham and
+    finite conditions, with the dual crystalline fixed space zero. The C1331 reports give the formula and its application
+    without recording a primary read of the original chapter.
+56. **Jacquet–Piatetski-Shapiro–Shalika**, `partial`, §§5.1–5.2,
+    printed pp. 420–421 of the
+    [author-hosted scan](https://www.math.columbia.edu/~hj/Rankin%20Selberg%20convolutions.pdf).
+    Inherited from the primary read recorded in
+    `notes/C1331/report--order-two-proof-and-dependencies.org` at
+    `c0766d8ca`. The two passages identify the rank-one
+    Rankin–Selberg and matrix-coefficient fractional ideals with
+    the standard shift, including at ramified places. The manuscript
+    uses this identity with Goldfeld–Jacquet Theorem 9.1 (record 35)
+    for boundedness in strips.
+
 ## Citation verification
 
-Each `\cite` of the v1 draft was checked against the part of the source named above.
+The table records citation checks on the v1 draft and its third-referee
+revision. The order-two proof uses the updated checks in records 45–56.
 
 | Manuscript use                                         | Locator before → after                     | Finding                                                                                                                                                                                 |
 |--------------------------------------------------------|--------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -416,7 +554,7 @@ discriminator.
 queries above; the forward-citation sets of Buhler–Schoen–Top, Collino–Naranjo–Pirola and Hartlieb;
 two web queries.
 
-**Could not access** (licenses nothing; open gaps):
+**Access limits recorded in the earlier audit** (see record 56 for the later JPSS read):
 
 - MathSciNet: NOT COVERED (institutional authentication). Google Scholar: NOT COVERED.
 - Bloch–Kato (1990), Schaefer–Stoll: publisher pages returned HTML. (Bosch–Lütkebohmert–Raynaud was
@@ -426,8 +564,9 @@ two web queries.
   Tate and Goldfeld–Jacquet were read from posted copies and Gelbart–Shahidi only through Crossref
   and Cogdell. Not reachable or not sought: Harris–Taylor (book, no free copy found; held through
   Henniart §1.1), Godement–Jacquet LNM 260, JPSS (Amer. J. Math. 1983; the identity of their
-  factors for Π × 1 with Godement–Jacquet's is the open link in B14), Rohrlich's Weil–Deligne
-  survey (not needed; the local computations use Tate only).
+  factors for Π × 1 with Godement–Jacquet's was then the open link in B14),
+  Rohrlich's Weil–Deligne survey (the local computations use Tate only).
+  Record 56 supplies the later primary read of the relevant JPSS passages.
 - Not searched: agent-preprint venues (rStation and similar), Zenodo, theses. The Paper A audit
   (`notes/C1314/literature-audit-paper-a.md`) found its closest sources there; a release-day screen
   of those venues for "symmetric power" Selmer or cycle results is recommended.

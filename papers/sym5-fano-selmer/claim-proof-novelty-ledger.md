@@ -21,7 +21,13 @@ revision); the revisions answering them are recorded in
 `notes/C1322/response-to-cold-referee-2.md`. The canonical-proof review
 `notes/C1322/report--canonical-proofs.org` is the source of the v2 targets
 marked "(canonical review)". There has been no external referee
-and no Lean formalization.
+and no Lean formalization. The order-two proof was reviewed separately in
+`notes/C1331/review--assembled-order-two.org` (including its follow-up)
+and `notes/C1331/review--cold-referee-order-two.org`. These reviewed the
+assembled research proof before manuscript integration. The latter
+recommended major revision for exposition and verification of imported
+geometry. It independently replayed the detection at 71 and checked
+the algebraic interfaces described below.
 
 Version plan. In v1 the theorems are computer-assisted and cite the
 certificates of the computational supplement `verification/` (copied from the
@@ -53,9 +59,13 @@ the manuscript.
 | B11 | `lem:index-prime`, `lem:integrality`, `prop:class-number`, `lem:overgroup`, `lem:packing`       | Class-number identity; index 290709; bound 22776299              | computer-assisted        | checked by hand                                  | yes                    |
 | B12 | `prop:hecke-value`, `cor:delta-zero`                                                            | Enclosure of the octic Hecke value; class-group parts vanish     | computer-assisted        | set-up checked; K3 agrees in Re and Im           | yes                    |
 | B13 | `thm:upper-bound`                                                                               | Selmer rank at most two, no Riemann hypothesis                   | computer-assisted        | credible; architecture checked                   | yes                    |
-| B14 | `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`                                     | Central order of the symmetric fifth L-function is zero or two   | computer-assisted        | local lemma by hand; certificate replayed        | yes                    |
-| B15 | `rem:conditional-order`                                                                         | Exact order two                                                  | strategy remark only     | not established                                  | n/a                    |
+| B14 | `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`                                     | Exact central order two and equality with the seven-adic rank  | computer-assisted        | C1331 assembled proof reviewed                   | yes                    |
+| B15 | `rem:conditional-order` (historical)                                                            | Earlier order-two strategy                                      | superseded by B14, B17–B20 | record of earlier review                       | n/a                    |
 | B16 | `cor:cycles-units`                                                                              | Reductions of the cycles span the unit kernel                    | proved in text (from B1) | K2: compatibility across three primes            | through B1             |
+| B17 | `thm:fano-class-29` | Cycle A has a nonzero rational 29-adic Selmer class over F | computer-assisted | graph and recount independently replayed | yes |
+| B18 | `thm:actual-packet-comparison` | Fixed auxiliary period under central nonvanishing, actual packets and integral concentration | proved in text using imported results | comparison and its inputs reviewed in C1331 | small local inputs |
+| B19 | `prop:integral-reciprocity`, `lem:projected-finite` | Integral projection and coefficient-valued reciprocity force vanishing over F | proved in text using imported results | interfaces reviewed in C1331 | through B17 and B18 and local admissibility |
+| B20 | `subsec:rational-factor`, `lem:central-derivative` | Twist isolation and exact multiplicity two over Q | computer-assisted | analytic programs read by C1331 referee | yes |
 
 ## Rows
 
@@ -474,7 +484,8 @@ every certificate are in `verification/README.md`.
 ### B14 `thm:analytic-order`, `lem:sym5-local`, `lem:sym5-analytic`
 
 - Statement. Entire, even functional equation, 40.146611 < L''(3) <
-  40.146971; order zero or two. `lem:sym5-local`: Euler factors 1 at 2 and
+  40.146971; exact order two and equality with the seven-adic Selmer
+  dimension. `lem:sym5-local`: Euler factors 1 at 2 and
   (1 − 11^{−s})^{−1} at 11, conductor 2^12·11^5, sign +1, gamma factor
   Γ_C(s)Γ_C(s−1)Γ_C(s−2). `lem:sym5-analytic`: the completed function is
   entire, bounded in vertical strips, Λ(s) = Λ(6 − s).
@@ -491,7 +502,10 @@ every certificate are in `verification/README.md`.
   and ε of pairs, contragredients) at finite places; Cogdell, Lecture 8 §3
   (archimedean factors via the parameter) and Theorem 9.1 (entire, bounded,
   functional equation for GL_6 × GL_1). Then contour formula and three
-  explicit error bounds; the enclosure from the certificate.
+  explicit error bounds; the enclosure from the certificate. The derivative
+  enclosure alone gives order zero or two. The final proof uses B17–B20
+  to obtain exact vanishing and positive even order two. The dimension
+  comparison then uses B1 independently.
 - Proof source. `notes/C1308/report--selmer-and-central-value.org`; outline
   in `notes/cubic-threefolds/findings.org` `#analytic`; local derivation and
   checks in `notes/C1322/analytic/` (C1322).
@@ -520,7 +534,7 @@ every certificate are in `verification/README.md`.
   application of `lem:trapezoid` (x_0 = 2, a = 1, J_± ≤ 2D(2±1)/(3πϑ));
   the numbers are unchanged. The canonical review's P8 (the theorem needs only
   [z^2]Φ > 0) is a v2 restatement, not adopted.
-- Open gaps. (1) Boundedness in vertical strips for GL_6 × GL_1 is taken
+- Before the order-two revision. (1) Boundedness in vertical strips for GL_6 × GL_1 is taken
   from Cogdell Theorem 9.1, whose text attributes it in this range to
   Gelbart–Shahidi; Gelbart–Shahidi is held at abstract/metadata depth. The
   Godement–Jacquet route (Goldfeld–Jacquet Theorem 9.1, read) gives
@@ -530,8 +544,16 @@ every certificate are in `verification/README.md`.
   II's use of it (not consulted). (3) The conductor exponents of E and E'
   at 2 are computed, not derived by hand (Ogg's formula gives the same
   values from Kodaira types I0*, IV* and v_2(Δ) = 8, not cited).
+- Current boundedness input. JPSS §§5.1–5.2 identifies the rank-one
+  Rankin–Selberg and matrix-coefficient fractional ideals with the
+  standard shift. The boundedness route then uses Goldfeld–Jacquet
+  Theorem 9.1. Bibliographic depth and the remaining primary-source
+  boundaries are in the order-two addendum to `literature-audit.md`.
 
-### B15 `rem:conditional-order`
+### B15 Historical record of `rem:conditional-order`
+
+Revisions 1–3 used the conditional remark below. The order-two revision
+replaces that remark with the proof recorded in B17–B20.
 
 - Statement. Exact order two, conditional on the mod-29 computation (now
   listed in the remark as input (0)) and three named hypotheses: the
@@ -573,6 +595,160 @@ every certificate are in `verification/README.md`.
   factor); the manuscript says this. The heuristic probabilities 1/49 (K2)
   and 1/13 (K4) were removed in revision 3 (third referee, minor). The comparison map of K2 is not part of the
   manuscript.
+
+### B17 `thm:fano-class-29` (A)
+
+- Statement. The rational half-trace of cycle A gives an integral finite
+  class at 29. Its mod-29 graph functional at 71 is the Kummer class of
+  `(20,32)`, and the class survives rationally over the biquadratic field F.
+- Dependencies. B2–B5 supply the projector, marked cycles and graph
+  construction. Jannsen (3.4) identifies the degree-five edge map.
+  Clemens–Griffiths Proposition 13.1 and Beauville §3 Proposition 2
+  and Remark 4 enter the geometric cup and its index-two comparison.
+  Apply the good-reduction regulator used in B8 at 29. Local Tate
+  duality and the Frobenius and inertia weights handle other primes.
+- Proof in manuscript. Functoriality identifies the graph with the
+  elliptic Kummer class after specialization. Two oriented contractions
+  give the unit 26 on the sole coinvariant. The degree-16 calibration
+  gives cup scale four; the based-star correction vanishes. The
+  two-sided central projector gives the arithmetic lift used in the
+  signed two-trace identity. Its two logs are 81 and 63 at both
+  markings; transport yields the point above. The determinant at 5
+  excludes global 29-primary invariants in the rational-to-integral
+  quotient, and restriction followed by corestriction multiplies by four.
+- Evidence. `verification/graph-two-traces-71.gp`,
+  `verification/recount-two-traces-71.py` and their compact outputs,
+  with the two marked incidence inputs and enumerator dependencies
+  pinned by `verification/SHA256SUMS`. Provenance and source replay
+  are in `notes/C1331/recount-two-traces-71.sha256`,
+  `report--independent-graph-29.org`, `report--two-traces-at-71.org`
+  and `report--recount-two-traces-71.org` in the same directory.
+  `verification/admissibility_29.json` records the residual determinant
+  and other local tests from `notes/C1308/`.
+- Review. The cold referee replayed the GP identities and fresh line
+  recount, checked both smoothness tests and examined the calibration
+  and degree argument for the isogeny identity. The recount shares
+  the marked incidence formulas with the original calculation. The
+  referee took the separate determinant and rigidity inputs from their
+  recorded checks.
+
+### B18 `thm:actual-packet-comparison` (B)
+
+- Statement. Under central nonvanishing over F, fix the period and levels
+  before the raising prime and the modulus. At each allowed neat level
+  and after every finite enlargement of the omitted set, the localized
+  generic-fibre cohomology is free in middle degree and vanishes
+  elsewhere. Cuspidal base changes have actual multiplicity space
+  `D_π^c`. The two tower members for a six-plus-one parameter give the
+  six-block and the line, with separate invariant spaces at each level.
+- Globalization. Peng Theorems 4.2.1 and 4.3.3, Proposition 4.3.1,
+  Lemma 5.1.4, Proposition 5.1.5 and the construction of Theorem 5.1.8
+  provide the local types and period. The proof checks that both places
+  over 349 use the same fixed global groups, enforces avoidance at the
+  place in the class of 13, repairs coherence at 11 and preserves
+  spherical vectors at 29. Peng Lemma 3.9.1 and LTXZZ Appendix D.2
+  fix the definite period vector and transferable levels.
+- Rational comparison. Peng Proposition 2.1.1 and Lemma 3.4.6 with
+  Chen–Zou Theorem 2.6 and Corollary 7.6 give relevant generic
+  contributors. Lee Theorem 2.0.1 gives spectral containment and the
+  rank-one comparison of LTXZZ Proposition 3.2.11 fixes the
+  conjugate orientation via determinant twists. KMSW Theorems
+  1.6.1(5) and 1.7.1 (generic pure inner case) and Atobe Theorem A.4 give
+  the swap and the complementary Hodge–Tate weights. Patrikis–Taylor
+  Theorem D and Varma Theorem 1 give the irreducible companion and
+  transfer the inertia spectrum. The manuscript proves reconstruction
+  on the disconnected group, with the seventh-root inertia scalar
+  excluding a hidden character after the connected weights and
+  stabilizers have been recovered.
+- Integral concentration. Yang–Zhu Example 1.3 and Theorem 1.5 apply
+  to the proper generic fibre. The simultaneous split-place tests
+  use the class of 23 for rank six and joint wild inertia at 349
+  for rank seven. Chebotarev chooses the testing prime beyond the
+  omitted set. Properness gives mod-29 concentration and the
+  coefficient sequence gives integral freeness.
+- Proof sources. The C1331 reports on two-place globalization,
+  the spherical auxiliary at 29, localized cohomology, congruent
+  packet inputs, disconnected reconstruction and fixed Hecke images.
+  The cold referee examined the reconstruction, levels and arithmetic
+  interfaces. The imported packet classification is audited only to
+  the depth recorded in `literature-audit.md`.
+
+### B19 `prop:integral-reciprocity`, `lem:projected-finite` (C)
+
+- Statement. Under the temporary nonvanishing assumption, A and B
+  construct a global Tate-dual class modulo each sufficiently large
+  power of the fixed uniformizer. At the selected prime its pairing
+  with the multiplied Fano class has exponent at least `m-a-b-c`.
+  The sum elsewhere has exponent at most the different exponent
+  `d`. Coefficient-valued global reciprocity contradicts these
+  bounds for `m>a+b+c+d`.
+- Moving prime and Hecke transport. The joint Frobenius argument in
+  `notes/C1308/report--joint-frobenius-and-period.org` detects the
+  named class on the raising line. Even nonvanishing from the definite
+  quotient precedes patching: LTXZZ Deformation Theorem 3.6.3 and
+  Remark 3.6.4 with D0–D4, then LTXZZ §6.4, Proposition 6.4.1 and
+  Lemma 6.4.2, give the comparison over a finite-length congruence
+  ring. LTXZZ Proposition B.4.3(1) and Lemma 8.1.7 give odd level
+  transport. In the fixed modules the finite-image generator proof
+  includes the period character before removing the moving prime.
+- Integral diagram. Peng Setup 3.7.2 and Propositions 3.7.7–8 set
+  the levels and compare the specialized diagonal via Liu Definition
+  2.15 and Theorems 2.16, 2.18 and LTXZZ Proposition 7.2.7.
+  LTXZZ Lemmas 5.6.2, 5.9.3, 5.11.2–3 and 7.2.5 give the factor
+  description. The new saturated filtration leaves just one
+  residual-one graded piece, with scalar Frobenius on the entire
+  block. This proves that the singular quotient commutes with the
+  Hecke and coefficient ideal. LTXZZ Theorem 5.11.5(3),
+  Construction 5.11.7 and Theorem 7.2.8 give the evaluation of the
+  period functional up to a unit, which suffices for the exponent.
+- Projection. Strip the torsion of the single fixed odd eigenquotient
+  with bounded loss, average the order-seven inertia element
+  integrally on its free lattice, and choose an even coordinate
+  losslessly on the simple local line. Peng's polarization
+  identifies the extracted coefficient with the Tate dual of the
+  named class. These maps precede the local pairing.
+- Finite conditions. Nekovář–Nizioł, the diagram before Theorem 5.9
+  and Remark 5.10, give the rational de Rham extension after integral
+  odd projection. Crystallinity and the local dimension formula give
+  the rational finite condition. Bloch–Kato Corollary 3.8.4 supplies that identity. LTXZZ
+  Definition 2.4.2 and Lemma 2.4.3(2) give Fontaine–Laffaille reduction and functoriality under the
+  finite even quotient. Away from 29 use unramifiedness at good
+  places, including the other place over the raising prime, and the
+  fixed multiplication at bad places. LTXZZ Lemmas 2.2.3, 2.2.7 and
+  2.4.3 and Peng Theorem 3.9.2 give the local pairings and global sum.
+- Proof sources. C1331 reports on moving even deformation, fixed
+  Hecke images and even extraction, the filtered product, the
+  nearby-cycle gate, the integral boundary, the potential functional
+  and the odd integral projection. The cold referee checked the
+  fixed-image argument, projection, saturated filtration and uniform
+  loss calculation against the supplied factor statements. The
+  comparison uses the imported geometry and patching results at the
+  stated scope; referee review did not reproduce those proofs.
+
+### B20 `subsec:rational-factor`, `lem:central-derivative` (D)
+
+- Statement. C gives central vanishing over F. Artin formalism,
+  including the ramified factors, expresses this as the product of
+  the rational factor and the three quadratic twists. Their certified
+  central intervals are `(0.945,0.947)`, `(5.389,5.392)` and
+  `(0.383,0.386)`. The rational factor vanishes, its positive
+  functional-equation sign makes the order even, and the derivative enclosure excludes
+  order four or higher. The sharper Taylor coefficient interval
+  follows after substituting the established zero.
+- Evidence. `verification/cm_transfer.py` and
+  `verification/central_derivative.py` with their JSON outputs and
+  the supplement manifest. Source bundles and replay are in
+  `notes/C1308/report--central-vanishing-base-change.org` and
+  `report--selmer-and-central-value.org`. PARI 2.17.3 supplies
+  conductors, local factors and Dirichlet coefficients; the explicit
+  contour bounds certify the analytic tails and discretization,
+  with ball arithmetic for the retained finite sums.
+- Review. The C1331 cold referee read the contour argument and both
+  programs, and checked the exact implication from the intervals.
+  That review did not rerun the long sums or independently derive
+  the ramified PARI factors. The earlier derivative replay is
+  recorded in B14. The seven-adic rank comparison uses B1 after
+  the analytic proof, with no comparison of Selmer ranks at 7 and 29.
 
 ## Novelty
 
