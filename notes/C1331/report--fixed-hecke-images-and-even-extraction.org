@@ -329,7 +329,7 @@ bounded simply because two rational representations were isomorphic.
 
 The [[file:report--spherical-auxiliary-at-29.org::*The even level can be prepared before the odd auxiliary is chosen][fixed-level refinement]] supplies a definite period with the prescribed
 even compact subgroups before the moving primes are chosen. The
-remaining join for the analytic theorem is C1308's affine Chebotarev
+[[file:report--joint-raising-line.org][join for the analytic theorem]] specializes C1308's affine Chebotarev
 argument for the named rational Fano class with this exact auxiliary
 system. In particular its Frobenius line must both detect the class with
 uniform loss and satisfy all five moving level-raising conditions, with

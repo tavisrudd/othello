@@ -1,0 +1,178 @@
+#+title: C1331 — The same moving prime detects the rational class and the integral boundary
+#+date: 2026-12-03
+
+This verifies the prime-selection implication needed to join the
+[[file:report--fixed-hecke-images-and-even-extraction.org][localized boundary audit]] to the [[file:../C1308/report--joint-frobenius-and-period.org][named-class argument]].
+Its arithmetic input is a nonzero rational cohomology class for
+T=Sym^5 T_29(E)(-2) on the rational numbers, with the stated finite
+local conditions. In particular, existence of this class is a
+separate geometric input. The avoidance set can be enlarged before
+globalization so that the rank-six and auxiliary eigenvalues cannot
+accidentally meet after either taking duals or changing the chosen
+Frobenius place.
+
+* Choice before fixing the global auxiliary
+:PROPERTIES:
+:ID: org:01a23eca-39d2-7751-8cfb-04726107e80e
+:ADDED: [2026-12-03 Thu 19:02]
+:END:
+
+Select the avoiding place p* with the class of 13 in the division
+field modulo 29 together with F, as in C1308. On the unsquared
+rational T the six residual eigenvalues, obtained from elliptic roots
+5 and 20, are 13,23,5,20,22,1. The squares are 24,7,25,23,20,1.
+The cyclotomic residue at p* is 13. Thus the square has just one
+fixed line, its unsquared sign is +1 and the square has no eigenvalue
+-13. Since 13 squared is not 1 modulo 29, the unwanted self-inverse
+coincidences are excluded.
+
+Use Peng's Lemma A.1.3 with the entire prime field of 29 elements
+as the finite forbidden subset of its algebraic closure. The lemma
+allows every finite subset because 29 is coprime to 2p*r with r=3.
+Its six auxiliary eigenvalues on the chosen squared Frobenius avoid
+the prime field; this persists under inversion and multiplication by
+a nonzero prime-field scalar. The further ratio exclusion in that
+lemma is retained. This stronger choice still meets Peng's original
+avoidance condition because the six normalized even parameters and
+the residue norm all lie in the prime field. Use this input in the
+[[file:report--two-place-globalization.org][three-place globalization]] with the [[file:report--spherical-auxiliary-at-29.org][period-level refinements]].
+All choices thus far precede the modulus and moving prime.
+
+* Keeping the auxiliary data while varying an affine cocycle
+:PROPERTIES:
+:ID: org:01a23eca-39d2-7751-8cfb-04717e53ec0a
+:ADDED: [2026-12-03 Thu 19:02]
+:END:
+
+Here is the argument with the fixed period system. Use the compact
+image of G_(F+) on all the joint 29-adic data, including the two
+polarized systems, the full rational T, the cyclotomic character and
+the quadratic quotient. In the procyclic closure of the chosen local
+Frobenius take its prime-to-29 component gamma. This has finite order:
+the congruence kernel in the compact linear image is pro-29. The
+other component only contributes unipotent residual eigenvalues and
+does not change the semisimple spectra. On T the fixed residual
+eigenvalue of the square lifts to exactly +1 before squaring, by
+prime-to-29 order. All the unit, simple-root and avoidance tests
+therefore hold at every precision needed.
+
+Let K be the common kernel inside G_F. For the rational class z
+the image z(K) spans T tensored with Q_29. To justify this assertion
+take the joint linear algebraic monodromy group on G_F. Its identity
+component is reductive because the joint representation, the direct
+sum of semisimple representations in characteristic zero, is faithful
+and semisimple. The Lie algebra of the compact image is an ideal in
+the Lie algebra of the algebraic group: its stabilizer is Zariski
+closed and contains the dense image. It is reductive. On T the Lie
+action is absolutely irreducible by the elliptic open image. Its
+determinant is the cube of the cyclotomic character, with open image.
+A central Lie element acts by a nonzero scalar since the derived
+algebra has zero trace. Exponentiating a sufficiently small multiple
+gives an element central in an open subgroup acting on T by a scalar
+different from one. The central cocycle identity kills the rational
+first cohomology of that subgroup on T, hence of the whole compact
+image by restriction and corestriction. Inflation–restriction now
+shows z is nonzero on K, and its span is invariant under G_F. The
+original class stays nonzero over F by restriction and corestriction.
+
+Lift gamma to g in G_(F+). The operator on T is defined over the
+rationals' Galois group, so z(g) makes sense. Let P average the
+finite cyclic action of g squared on T. On its image g acts by +1.
+For k in K the projected cocycle on (kg) squared is
+2P(z(k)+z(g)). Choose k=1 if this is already nonzero, and otherwise
+use spanning to make it nonzero. After any fixed scaling used to
+annihilate the local classes at the fixed bad places, its valuation
+b is finite and independent of the modulus.
+
+For each m take Chebotarev for the finite joint linear and affine
+representations modulo the required powers; after extending
+coefficients, use compatible exponents for 29 and the uniformizer.
+One may take degree-one primes of F+ outside every fixed exclusion.
+The rational prime splits in F+ and is inert in the imaginary
+quadratic field; the squared Frobenius is that over F. The class in
+the unramified quotient is detected with loss at most b in 29-adic
+units. Changing a representative by conjugation or a coboundary does
+not change its order in the Frobenius coinvariants.
+
+* The five tests and the dual line
+:PROPERTIES:
+:ID: org:01a23eca-39d2-7751-8cfb-047063e65294
+:ADDED: [2026-12-03 Thu 19:02]
+:END:
+
+- (PI1) Exclude all rational primes under the prescribed fixed set,
+  including the finite Hecke supports. (PI2) The residue of the
+  rational prime is 13 and 29 does not divide 13(13 squared minus 1).
+- (PI3) The CM type induced by the imaginary quadratic field contains
+  the distinguished embedding; its reflex field has unramified
+  quadratic completion at this prime.
+- (PI4) The even normalized Satake multiset is inverse-stable.
+  On squaring, the arithmetic T-eigenvalues are the residue norm p
+  times the inverses of those parameters. This follows from the
+  norm p squared on F and the twist by three of the cohomological
+  realization. Thus the exact fixed eigenvalue gives the root p
+  modulo the given power; its residual multiplicity is one. The
+  normalized odd multiset has its distinguished 1 and six entries
+  outside the prime field after reduction. So the odd Tate root
+  is simple, and only that distinguished 1 can combine with the
+  even multiset to give p in the tensor. This root again persists
+  at the full modulus.
+- (PI5) The even residual multiset omits -1 since the arithmetic
+  squared spectrum omits -13. The odd multiset omits -13, since the
+  only prime-field member is 1.
+
+On the even singular side the coefficient twist makes the line the
+fixed line of T dual. The integral averaging idempotent on T and its
+dual split off paired direct summands with perfect pairing. Thus the
+Tate pairing on the selected unramified and singular directions has
+no growing elementary divisor. A fixed period loss and fixed odd
+lattice loss still allow arbitrarily large pairing order. This
+contradicts the global sum with bounded contributions elsewhere,
+under the geometric hypotheses giving the boundary class. This
+argument never requires all Selmer classes to satisfy a uniform
+prime-detection assertion.
+
+* Scope of the analytic implication
+:PROPERTIES:
+:ID: org:01a23eca-39d2-7751-8cfb-046fc7cc1e4a
+:ADDED: [2026-12-03 Thu 19:02]
+:END:
+
+Taken with the new local comparisons and the earlier arithmetic
+inputs, the argument gives a working proof of central vanishing over
+F by contradiction. For a conclusion over Q one also needs the
+three nonzero companion twist values; for exact order two one needs
+the functional equation and nonzero second derivative. This note
+has not recertified those analytic inputs or the motivic graph
+comparison that supplies z. It is a working implication and does
+not change the status of the released paper.
+
+The two input manifests selmer_29.sha256 and cm_transfer.sha256
+verified from C1308. As an independent arithmetic cross-check,
+the minimal curve has 87 points over the field of 71 elements.
+Both stored log vectors give exponent 8 in the mod-29 graph
+functional and both markings map to P=(20,32). Exact addition
+gives 28P=(20,39)=-P and 29P=0. The stored strict center intervals
+on the three companion twists are (0.945,0.947), (5.389,5.392)
+and (0.383,0.386), respectively for 3, -11 and -33. These checks
+cover the files, the terminal arithmetic and the strict separation
+from zero; the underlying graph enumeration and analytic tail
+computations were not independently run again here.
+
+A fresh adversarial read of the period construction, equivariant
+prime choice, all five tests and local pairing found no remaining
+loss or inner-form incompatibility, conditional on the geometric
+boundary result and the upstream cycle. In the Hermitian-space
+repair global coherence is imposed on the skew-Hermitian space;
+the Hermitian partner is then supplied by the global theta lift.
+An end-to-end cold read that also tests the geometric reciprocity
+input and the construction of the 29-adic cycle has broader scope
+than that check.
+
+Primary source consulted at partial depth:
+[[https://arxiv.org/abs/2509.18615v1][Peng]], Definition A.1.2, Lemma A.1.3, Setup 3.7.2, equations
+(3.6)–(3.10) and the proof of Theorem 5.1.8. The affine construction
+itself is due to the linked C1308 report; the enlarged avoidance
+set and the check on both dual lines specify how to use it with the
+revised globalization. The [[file:../C1308/report--order-two-at-29.org][29-adic cycle calculation]]
+and [[file:../C1308/report--central-vanishing-base-change.org][companion twists]] are upstream inputs.
