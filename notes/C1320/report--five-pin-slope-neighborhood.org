@@ -1,4 +1,4 @@
-#+title: Independent slope neighborhoods of the two mixed ternary depth strips
+#+title: Independent slope neighborhoods of the mixed ternary depth chamber
 #+date: 2026-12-03
 
 * Uniform congruences
@@ -15,23 +15,23 @@ the ten-slot Hodge lattice holds at all depths
 (d_1,\ldots,d_{10})=
 (b+g,b+g+h,b+g+2h,\ b+g,b+g+h,b+g+2h,\ b,b,b,b)
 \]
-with \(b\ge3\), \(g\ge5\) and \(h\in\{0,1\}\). The following precisions
-suffice uniformly in both unbounded depths.
+with integers \(b\ge3\), \(g\ge5\), and \(h\ge0\). The following
+precisions suffice throughout the chamber.
 
 | Strip | Maximum proper-support inverse pole order | Sufficient digits \(K\) |
 |-------+-------------------------------------------+-------------------------|
 | \(h=0\) |                                         6 |                       7 |
 | \(h=1\) |                                        10 |                      11 |
+| \(h\ge2\) |                                     10 |                      11 |
 
-Thus one neighborhood modulo \(3^{11}\) covers both strips. Proper
-products and proper products plus the quartic retain ranks 39 and 40
-modulo three. This strengthens the
-[[file:report--five-pin-depth-chamber.org][fixed-slope chamber theorem]]
-using six cubic pins for the two extra directions. It does not assert
-persistence of any particular five-pin lift or the single-coordinate
-obstruction when the slopes vary.
+One neighborhood modulo \(3^{11}\) covers the full
+[[file:report--five-pin-depth-chamber.org][depth chamber]]. At \(h=0,1\),
+proper products and proper products plus the quartic retain ranks 39
+and 40 modulo three, respectively. Two six-pin cubics complete the rank
+in each of those strips. At \(h\ge2\), the proper products and the
+quartic already generate.
 
-* Stable fivefolds
+* Stable fivefolds on the two low strips
 :PROPERTIES:
 :ID: org:01a23ead-8db2-7043-a4b3-f18149b0ecce
 :ADDED: [2026-12-03 Thu 18:31]
@@ -83,6 +83,35 @@ the ambient word module. For local directions the same primitive
 reductions are realized by rational multiplicity rows through
 approximation and balancing.
 
+* Uniform generation at higher gaps
+:PROPERTIES:
+:ID: org:01a23ecc-7578-76b7-aa13-a8bb3a15efc5
+:ADDED: [2026-12-03 Thu 19:05]
+:END:
+
+For every \(h\ge2\), the same slot order \(7,8,9,10,1,4,2,5,3,6\)
+sorts the depths as at \(h=1\). The inverse bound of ten comes from
+the selector minor at depth zero in that order. At every sorted depth
+tuple, its inverse entries gain nonnegative depth exponents by suffix
+dominance. The finite-contact perturbation argument therefore preserves
+each proper-support saturated word image modulo three at precision
+\(3^{11}\), hence also the proper-product image in the ten-slot word
+module.
+
+For the quartic, the rank bound on the first tests again forces at least
+four transverse tests. After division by \(3^{4b}\), each nonzero word
+is an integral polynomial in the slopes times a nonnegative power of
+three. The all-shallow transverse word has depth exponent zero. Its
+unweighted coefficient is, up to sign, the product of the Vandermonde
+determinants on the four shallow slopes and on the six deep slopes.
+At the reference slopes their valuations are one and three. Thus the
+rescaled column has content valuation at most four, and agreement
+modulo \(3^5\) preserves its primitive reduction uniformly in \(h\).
+The proper-product image and this line have joint rank 42 at the
+reference slopes by the fixed-slope chamber theorem. The same rank in
+the perturbed ambient word module gives full local generation because
+the Hodge lattice is saturated of rank 42.
+
 * Exact replay
 :PROPERTIES:
 :ID: org:01a23ead-8db1-74b2-bbb9-d15bf83f83da
@@ -110,4 +139,7 @@ The content guards use the defining integer determinants. The
 proper-support maxima use independent triangular selector matrices,
 including a check of the inverse support order. These tests rely on
 exact PARI/GP arithmetic, with no slope or depth sampling in the
-neighborhood proof. The checksum manifest covers the checker (2,233\nbytes), its certificate (482 bytes), and all imported definitions.
+neighborhood proof. The high-strip extension uses the same selector
+pole bound and quartic content pivot. The checksum manifest covers the
+checker (2,233 bytes), its certificate (482 bytes), and all imported
+definitions.
