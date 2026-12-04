@@ -2,6 +2,7 @@
 
 Let \(K=\Q(s)\), \(s^2=z=-11\), and \(w=729/z\). Number
 \(\PP^1(\F_5)\) from zero in the order \((\infty,0,1,4,2,3)\).
+Write \(\mathbf1=(1,1,1,1,1)^{\mathsf T}\).
 In the hyperplane \(\sum x_i=0\) set
 \[
  p_3=\sum_i x_i^3,\qquad g_3=\sum_{\tau\in\mathcal O}\prod_{i\in\tau}x_i ,
@@ -21,9 +22,7 @@ line through the intersection with the original line. Map both residual
 lines via the elliptic quotient of the genus-two double cover of the
 conic, and add the images on the root curve \(R_{a^2}\). This is
 \(f_{45}\); precomposition with \(g^{-1}\) gives \(f_{i5}\) when
-\(g(4)=i,\ g(5)=5\) in \(A_5\). In coordinates for this projection the
-elliptic quotient and its ordinate sign are fixed by the display for
-\(\rho\) immediately before that definition.
+\(g(4)=i,\ g(5)=5\) in \(A_5\).
 Use \(F_a=(f_{i5}-f_{i5}(\ell_0))_{0\le i<5}\).
 \item \emph{Transport} (Lemma 2.2 and Definition 2.10).
 For \(a=\pm s\) apply the normalized V\'elu isogeny \(\phi_z\) of
@@ -132,7 +131,7 @@ expresses its arithmetic degree in terms of the integrals in
 \(L\) is principal. They are probability Haar at the complex
 place, the point mass at the good Gauss point in potential good
 reduction, and probability Haar on the canonical skeleton in
-totally split multiplicative reduction \cite[\S 3 and Theorem 6.12]{Gubler}.
+totally split multiplicative reduction \cite[\S 3 and Corollary 7.3]{Gubler}.
 \end{proof}
 
 \begin{lemma}\label{lem:integral-picard}
@@ -187,11 +186,19 @@ relation and using \(\gamma^2\in A_5\) yields \(\alpha^2=1\).
 The difference between the corresponding raw stars is a fixed
 translation. Its ordered coordinate differences are all equal by
 double transitivity, so the triangle relation makes them zero.
-The raw value at \(\ell_0\) has the form \((U_a,U_a,W_a,W_a,0)\),
-where \(W_{-a}=W_a\) and its ordinate in the edge model is
-\(108((a^2)^2+22a^2-7)\ne0\). The third coordinate of the
-\(M_\gamma\)-transform of this value is \(-W_a\), which fixes
-\(\alpha=-1\).
+Use the ordinate \(k^3\alpha_\rho r\) of the quotient \(\rho\)
+in~\cite{Rudd}, where \(k=18(a^2+3)/(a-1)\) and \(\alpha_\rho\)
+is the leading coefficient of the incidence cubic in \(u^2\).
+The raw star at \(\ell_0\) is \((U_a,U_a,W_a,W_a,0)\), where
+\(W_{-a}=W_a\) and the ordinate of \(W_a\) is
+\(108((a^2)^2+22a^2-7)\ne0\). In the stated label order
+\(\gamma=(2\,4\,3\,5)\). The raw value after the action is
+\[
+ M_\gamma(U_a,U_a,W_a,W_a,0)
+  =(U_a-W_a,U_a-W_a,-W_a,0,0).
+\]
+At coordinate \(2\) of the raw star, \(W_{-a}=\alpha(-W_a)\).
+Since \(W_a\) has nonzero ordinate, this gives \(\alpha=-1\).
 
 The functorial Chow--Künneth decomposition identifies the
 selected summand of \(h^5(E^5)\) with the categorical alternating
@@ -237,7 +244,7 @@ at those Gauss points.
 
 \begin{lemma}\label{lem:dyadic-valuation}
 \coverage{absent}\imports{Fulton}\evidence{dyadic}
-Every rational function of divisor \(D_{ij}\) has integral
+Every \(f\in\Q(X)^\times\) of divisor \(D_{ij}\) has integral
 valuation at the dyadic good Gauss point, with \(v_2(2)=1\).
 \end{lemma}
 
@@ -291,7 +298,10 @@ function, and acts on this nonzero constant by
 unity. Consequently \(3\mid k\).
 \end{proof}
 
-For an explicit scalar prescription put
+\paragraph{Scalar normalization.}
+There is a rational function of divisor \(D_{ij}\) with valuation zero
+at the odd good Gauss points and at the identity vertex at \(11\), and
+valuation in \([0,1)\) at the dyadic good Gauss point. To construct it, put
 \(B_2=\operatorname{Nm}_a(n)\) and, for
 \(b=\sum_\alpha b_\alpha Z^\alpha\), define
 \(L_2(b)=\min_{b_\alpha\ne0}(3v_2(b_\alpha)+4|\alpha|)\).
@@ -302,10 +312,13 @@ inversions fix the Gauss point. The required function is
  f_{ij}=2^{-e_2}n/q,\qquad
  e_2=\frac{L_2(B_2)-32L_2(q)}{96}\in\Z .
 \end{equation}
-It has valuation in \([0,1)\) at the dyadic Gauss point,
-necessarily zero. Its odd Gauss normalizations are preserved.
-Thus the local integrals in \eqref{eq:absolute-height-sum}
-vanish at every finite place except possibly 11.
+The norm gives \(v_2(n/q)=e_2\), and
+Lemma~\ref{lem:dyadic-valuation} makes this an integer. The scaling
+sets the dyadic valuation to zero and preserves the odd valuations.
+Any two functions with these normalizations differ by a rational constant
+of valuation zero at every prime, hence by a sign. The local integrals
+in \eqref{eq:absolute-height-sum} vanish at every finite place except
+possibly \(11\).
 A rational rescaling shifts the local log-means by the
 scalar's local logarithms, whose sum is zero.
 
@@ -319,8 +332,10 @@ come from lines joining pairs of nodes. The node directions
 and degrees determine their slopes, and marked line
 evaluations determine the remaining translations.
 
+\input{sections/affinoid-degree}
+
 \begin{lemma}\label{lem:marked-squares}
-\coverage{absent}\imports{Gubler,BLR,Rudd}\evidence{walls}
+\coverage{absent}\imports{Gubler,BLR,Rudd,Stacks}\evidence{walls}
 The first marked surface contributes fifteen unit parameter
 squares, based at zero, with column vectors \(6v_i,6v_j\)
 for all unordered pairs from
@@ -376,17 +391,6 @@ Section~\ref{sec:wall-detail} derives these models from the four
 coefficients of the cubic on the universal line, keeping the two
 endpoint equations coupled during the lift to \(R\).
 
-The tubes of these charts retract to a unit square, a unit
-interval and a point, respectively. Each target Tate coordinate
-lifts on the contractible tube, up to a period. At fixed rational
-radii the reduction of its invertible analytic coordinate is a
-unit in the Laurent polynomial ring in the annular variables
-with polynomial disc variables. Such a unit is a single
-Laurent monomial, independent of the disc variables. Its
-exponent cannot change at a radius in the interior, since at
-a change the reduction would cease to be a unit. This gives
-affine maps on the cells with integral slopes, in agreement
-with the unit description of \cite[Proposition A.2(e)]{Gubler}.
 On overlapping charts the annular character can differ only
 by reversal of its branches. Along a one-node stratum the
 fixed-radius reductions are torus torsors, so the character is
@@ -398,10 +402,7 @@ at the other-node secants: in the cubic Hessian at a second
 node one splits off the hyperbolic plane furnished by the
 quadric coordinate and the projection direction. At such
 a crossing the opposite parallel edges of the square have
-the same slope up to sign. This gives one slope line per
-node. Properness of the Fano scheme accounts for all
-source tubes. The lower strata have images of dimension
-at most one.
+the same slope up to sign. This gives one slope line per node.
 
 On the augmentation representation \(M\), the order-five
 subgroup fixing a first-cubic node has fixed line
@@ -427,16 +428,10 @@ calibration and the minimal-class formula are imported here.
 
 For each square with two projected slopes \(d_i,d_j\),
 the area of its image before reduction modulo the periods is
-\(|\det(d_i,d_j)|\). For a generic point in that image each
-fixed-radius torus contributes degree \(|\det(d_i,d_j)|\)
-by the monomial reduction. This assertion includes
-inseparability. Indeed on rescaling to unit radii the
-substitution is monomial times \(1+\epsilon\) with
-\(\|\epsilon\|<1\). Laurent monomials representing the
-quotient by the exponent lattice give a basis for the
-unperturbed substitution, and the perturbation of this
-basis map has norm less than one. A convergent geometric
-series gives the same free rank for the perturbed map.
+\(|\det(d_i,d_j)|\). The
+\hyperref[lem:affinoid-degree]{fixed-radius degree lemma}
+gives the same absolute determinant as the local degree over
+a generic point in that image.
 Integrating the degree over the two circles gives
 \(36\deg=\sum_{i<j}\det(d_i,d_j)^2\), also counting
 overlaps and wraps. The sums of outer products of the
@@ -523,22 +518,18 @@ pull-push identity. Its pole walls are \(t_j=0\) with weights
 \(2d_{g,j}\), from the double pole of \(x_j\).
 The full-rank zero walls have parametrizations \(b+Ay\)
 for \(y\in[0,1]^4\), from the sums of two squares, including
-the 32 translates. All other source cells map to dimension
-at most three by Lemma~\ref{lem:marked-squares}. If \(I_A\)
-is the gcd of the maximal minors of \(A\), the fixed-radius
-torus image has multiplicity \(I_A\): it is the index of
-the columns in their saturated lattice. For instance,
-projection onto four target coordinates has analytic
-degree the corresponding absolute minor by the Laurent
-basis argument, and its degree on the saturated image
-torus is the corresponding component of the primitive
-normal. The slope jump in any transverse direction is
-this multiplicity times its pairing with that normal,
-with a negative sign for zeros. Equivalently, restricting
-to a transverse annulus computes the number of roots of
-the initial binomial system, with the negative sign from
-the annular Newton polygon. This counts coincident boxes
-and inseparable degrees with multiplicity.
+the 32 translates. The
+\hyperref[lem:affinoid-degree]{fixed-radius degree lemma}
+gives each such sheet weight \(I_A\), the gcd of the maximal
+minors of \(A\). For its primitive integral normal \(n_A\),
+the zero sheet contributes slope jump \(-I_A|n_A\cdot v|\)
+in a transverse direction \(v\). The contributions add
+for coincident sheets.
+
+The target coordinates are labelled \(0,\ldots,4\).
+For a support \(S\subseteq\{1,\ldots,5\}\) specified by positions
+starting at one, the coordinate of \(\mathbf1_S\) with label \(j\)
+is one exactly when \(j+1\in S\).
 
 \begin{lemma}\label{lem:three-division-mean}
 \coverage{absent}
@@ -558,9 +549,9 @@ to form a periodic function \(H\). The inverse images
 of zero have coordinates \(0,2,4\), and coordinate evenness
 identifies 2 with 4. Hence the support sum in
 \eqref{eq:three-division-mean} is \(H(0)\).
-Under \([3]\) each even offset becomes zero, and on
-a unit square the map with columns \(A/2\) winds
-\(I_A/16\) times about the saturated normal wall.
+Under \([3]\) each even offset becomes zero. In periods of length
+six the resulting map from the unit box has integer matrix \(A/2\),
+so it winds \(I_A/16\) times about the saturated normal wall.
 Each inverse-branch jump is divided by three. Thus a box
 contributes weight \(I_A^2/48\) to the full zero wall and
 a pole wall contributes \(3^4(2d_{g,j})/3=54d_{g,j}\).
@@ -573,8 +564,12 @@ is \(1/2\). For primitive normal \(n_A\) subtract
 \(54d_{g,j}\rho(t_j)\). The resulting sum has precisely
 the distributional Hessian wall terms of \(H\). Their
 difference has constant Hessian, which vanishes by
-periodicity, and hence is constant. Each primitive
-normal pushes Haar measure to Haar on the circle.
+periodicity, and hence is constant. A primitive normal extends
+to an integral character basis, so it gives a split surjection
+on the period lattices and a compact group map
+\(\mathcal T\to\R/6\Z\) with connected kernel.
+The pushforward of probability Haar is translation invariant
+by surjectivity and thus is probability Haar on the circle.
 Taking the difference of means and values at zero
 gives \eqref{eq:three-division-mean}. The same comparison
 gives the accounting identity
@@ -619,6 +614,8 @@ Write
 \[
  U_k=\sum_{g,\,|S|=k}\chi(g)\,2F_g(2\mathbf1_S).
 \]
+In the worked crossing, the support \(\{1,2,3\}\) selects
+the coordinates labelled \(0,1,2\).
 \input{sections/crossing-example}
 
 At each fixed sign mask, the unsigned sums of squared indices

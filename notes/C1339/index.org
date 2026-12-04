@@ -789,6 +789,10 @@ finite theorem, a finite-place admissibility argument for the separate source
 diagonal identity, and an inspectable supplement at submission.
 
 ** Supervisor review of the second heights-note read, 2026-12-04
+:PROPERTIES:
+:ID: org:01a2433a-70ae-7213-8ae6-13ab7cff8379
+:ADDED: [2026-12-04 Fri 15:43]
+:END:
 Triage accepted (6a6be3a01). No counterexample; two proof obligations bear
 on the theorems: Lemma 2.5 (affinoid degree and multiplicity, behind
 Theorem 1.1) first, then Proposition 3.2 (admissibility of the
@@ -800,3 +804,36 @@ computational-referee package (version, hashes, build, claim-to-file
 map) inside verification/; public release stays with Tavis. Rebuild,
 re-run the checks, commit, report ready. Third cold read only on the
 supervisor's word.
+
+[2026-12-04] Second revision of the [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][heights note]].
+For Lemma 2.5 the fixed-radius torus map is finite free after a square
+projection. In a primitive normal coordinate its norm determinant reduces
+to a binomial raised to the saturated lattice index. This gives the wall
+multiplicity with scheme-theoretic lengths, including in residue
+characteristic 11. Theorem 1.1 therefore retains the coefficient
+=(496/45) log 11= in the second diagonal.
+
+Proposition 3.2 is retained. On the altered special fibre the numerical
+norm of the mixed product is bounded by a constant times =n^(4-2a-k)=.
+The exponent is negative for every term needed. Zero curvature and
+numerical triviality identify the arithmetic intersection with the
+absolute height, and the balanced coefficients are =2, -2, 1/2=.
+Proposition 3.1 gives the finite field-of-definition construction for the
+characteristic-zero cofactor line. Equation (9) names the primal Selmer
+lattices and separates the local finite computations from its global
+assumptions. The three archimedean means and the dyadic exponential
+volume remain unknown.
+
+The [[file:../../papers/sym5-fano-heights/verification/referee/README.md][version 1 computational referee packet]] contains the checksums,
+pinned public build instructions and claim-to-file map. Two packings
+were byte-identical. In an empty directory its internal manifest
+verified and =make check= rebuilt the same 26-page PDF byte for byte.
+The portable checks summed all 11,520 stored wall rows and regenerated
+the inertia and torsion controls. The theta descent rebuilt both
+residue evaluation sheets.
+Against the pinned public Ergodis library, the marked-plane Hensel
+witness, offset reconstruction and native theta input replay passed.
+The independent scalar solver recomputed all 31 supports on the 62
+reciprocal orbits, covering all 3,840 signed permutations. The two
+counters share the chart data justified by Lemma 2.5. The full
+three-table generator was not run again in this revision.

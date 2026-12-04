@@ -11,6 +11,7 @@ digraph dependencies {
   "lem:marked-squares" -> "Gubler" [label="imports"];
   "lem:marked-squares" -> "BLR" [label="imports"];
   "lem:marked-squares" -> "Rudd" [label="imports"];
+  "lem:marked-squares" -> "Stacks" [label="imports"];
   "lem:marked-squares" -> "walls" [label="evidence"];
   "lem:three-division-mean";
   "prob:archimedean";
@@ -32,12 +33,19 @@ digraph dependencies {
   "prop:source-diagonal-height" -> "prop:sum-section" [label="uses"];
   "prop:source-diagonal-height" -> "lem:based-markings" [label="uses"];
   "prop:source-diagonal-height" -> "Gu" [label="imports"];
+  "prop:source-diagonal-height" -> "Kunnemann" [label="imports"];
   "prop:source-diagonal-height" -> "GublerHertel" [label="imports"];
   "prop:source-diagonal-height" -> "CollinoNaranjoPirola" [label="imports"];
+  "prop:source-diagonal-height" -> "Fulton" [label="imports"];
+  "prop:source-diagonal-height" -> "deJong" [label="imports"];
+  "prop:source-diagonal-height" -> "FL" [label="imports"];
+  "prop:source-diagonal-height" -> "Zhang" [label="imports"];
+  "prop:source-diagonal-height" -> "YuanZhang" [label="imports"];
   "prop:source-diagonal-height" -> "theta" [label="evidence"];
   "prop:sum-section";
   "prop:sum-section" -> "CG" [label="imports"];
   "prop:sum-section" -> "Kramer" [label="imports"];
+  "prop:sum-section" -> "SixAxis" [label="imports"];
   "prop:sum-section" -> "theta" [label="evidence"];
   "thm:finite-matrix";
   "thm:finite-matrix" -> "prop:gu-reduction" [label="uses"];

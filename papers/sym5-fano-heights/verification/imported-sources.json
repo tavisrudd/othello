@@ -13,7 +13,7 @@
   },
   "Gu": {
     "citation": "Gu",
-    "pinpoint": "Theorem 1.3, Remark 1.5 and Proposition 5.3 of arXiv:2609.33223v2",
+    "pinpoint": "arXiv:2609.33223v2, Theorem 1.3, Remark 1.5, §2.1, Lemmas 3.1 and 5.1, Proposition 3.4, Theorem 3.5, §§4–5 and Propositions 5.2–5.3",
     "used": "Fourier height as a fifth biextension intersection, and primitive comparison",
     "conventions": [
       {
@@ -30,12 +30,17 @@
         "aspect": "absolute sign and trace scale",
         "requirement": "surface sign +1 in Theorem 1.3 and codimension sign −1 in the Lefschetz comparison",
         "matched": "Adjunction leaves one projector denominator; symmetrizing the principal divisor divides by two. Comparing both globally doubled inputs multiplies their height by four."
+      },
+      {
+        "aspect": "mixed first-factor degree",
+        "requirement": "prove finite numerical vanishing and zero curvature for the mixed pushforward",
+        "matched": "The paper adapts the nef estimate in Theorem 3.5 with the two polarization factors. Its bound is C times n^(4−2a−k), tending to zero at each finite place."
       }
     ]
   },
   "Kunnemann": {
     "citation": "Kunnemann",
-    "pinpoint": "Section 1",
+    "pinpoint": "§1, Theorems 1.6 and 5.6, and §5.8",
     "used": "Absolute arithmetic intersection pairing",
     "conventions": [
       {
@@ -47,7 +52,7 @@
   },
   "Gubler": {
     "citation": "Gubler",
-    "pinpoint": "Section 3, Theorem 6.12 and Proposition A.2(e)",
+    "pinpoint": "§3, Corollary 7.3 (canonical measure), Proposition A.2(e) (unit slopes)",
     "used": "Canonical probability measure and slopes of units on a totally degenerate chart",
     "conventions": [
       {
@@ -59,8 +64,8 @@
   },
   "Fulton": {
     "citation": "Fulton",
-    "pinpoint": "Intersection Theory, §20.3",
-    "used": "Specialization of cycles and functoriality of proper pushforward",
+    "pinpoint": "Intersection Theory, §§6.2 and 20.3",
+    "used": "Specialization of cycles and functoriality of proper pushforward; refined Gysin compatibility with proper pushforward for the altered fibre.",
     "conventions": [
       {
         "aspect": "base",
@@ -119,13 +124,85 @@
   },
   "CollinoNaranjoPirola": {
     "citation": "CollinoNaranjoPirola",
-    "pinpoint": "Proposition 5.4 and its proof",
+    "pinpoint": "Propositions 5.2 and 5.4",
     "used": "Incidence calculation for the Abel curve correction",
     "conventions": [
       {
         "aspect": "reference",
         "requirement": "Albanese embedding with a chosen reference",
-        "matched": "The based marking and the resulting elliptic point corrections are both retained."
+        "matched": "The classes of the surface and incidence curve are multiples of theta cubed and theta to the fourth. Translating both preserves these classes and changes the inversion translate of the incidence curve by minus twice the translation."
+      }
+    ]
+  },
+  "SixAxis": {
+    "citation": "SixAxis",
+    "pinpoint": "Lemmas 2.1, 2.3 and Proposition 2.4",
+    "used": "Exhaustion of the two marked exotic dyadic gluing candidates",
+    "conventions": [
+      {
+        "aspect": "component",
+        "requirement": "nonstandard cubic component and six-axis marking",
+        "matched": "Both sources specialize the marked six-axis construction. The binary graphs are the two primitive scalar choices."
+      }
+    ]
+  },
+  "deJong": {
+    "citation": "deJong",
+    "pinpoint": "Theorem 8.2",
+    "used": "Strictly semistable alteration at a finite place",
+    "conventions": [
+      {
+        "aspect": "local base change",
+        "requirement": "allow an alteration and a finite extension",
+        "matched": "Push the mixed class down and divide by the generic degree."
+      }
+    ]
+  },
+  "FL": {
+    "citation": "FL",
+    "pinpoint": "Corollary 3.16",
+    "used": "Degree norm on the cone of pseudoeffective numerical cycles",
+    "conventions": [
+      {
+        "aspect": "test polarization",
+        "requirement": "ample class on a projective variety",
+        "matched": "Restrict the relatively ample bundle to a smooth component of the altered fibre."
+      }
+    ]
+  },
+  "Zhang": {
+    "citation": "Zhang",
+    "pinpoint": "Lemma 2.1.2",
+    "used": "Mixed adelic Chern products on an arithmetic model",
+    "conventions": [
+      {
+        "aspect": "metrics",
+        "requirement": "integrable adelic metrics with smooth archimedean restriction",
+        "matched": "The canonical bundles and their tensor combinations have the required metrics."
+      }
+    ]
+  },
+  "YuanZhang": {
+    "citation": "YuanZhang",
+    "pinpoint": "Theorems 6.1.1–6.1.3",
+    "used": "Canonical nef metric and functoriality",
+    "conventions": [
+      {
+        "aspect": "rigidification",
+        "requirement": "symmetric ample bundle on the abelian variety",
+        "matched": "Pull back its canonical metric by the sum and difference homomorphisms."
+      }
+    ]
+  },
+  "Stacks": {
+    "citation": "Stacks",
+    "pinpoint": "Tag 0CAV, Lemma 37.39.2",
+    "used": "Étale-local comparison from complete local models",
+    "conventions": [
+      {
+        "aspect": "base",
+        "requirement": "locally finite type models over a G-ring",
+        "matched": "The completed discrete valuation ring is excellent. At each special point the paired formal equations give the required isomorphism of completed local rings."
       }
     ]
   }

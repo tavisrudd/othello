@@ -59,6 +59,10 @@ def main():
             assert all(v in keys for v in meta.get(key, [])), (label, key)
     assert graph(records) == (HERE / "dependency-graph.dot").read_text()
     print(f"Verified {len(records)} pinned statements, import and evidence records, and file hashes", flush=True)
+    for program, certificate in (("inertia.py", "inertia.txt"), ("torsion.py", "torsion.json")):
+        output = subprocess.check_output([sys.executable, HERE / "local" / program])
+        assert output == (HERE / "local" / certificate).read_bytes(), certificate
+    print("Verified the local inertia and torsion certificates", flush=True)
     for script in ("replay.py", "crossing-example.py"):
         subprocess.run([sys.executable, HERE / script], check=True)
 

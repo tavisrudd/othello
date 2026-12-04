@@ -1,0 +1,152 @@
+On the product put \(P=\bar L_1+\bar L_2\) and \(Q=m^*\bar L-P\),
+where \(m\) is addition. Addition and subtraction give the difference
+\((P+Q)^5-(P-Q)^5=2Q^5+20P^2Q^3+10P^4Q\). The powers of \(Q\) are
+odd, so inversion on either factor lets us replace \(F\times F\) by
+\(W\times W\). In a term \(\bar L_1^a\bar L_2^b Q^k\) we may take
+\(a\ge b\) by symmetry. Then \(a+b+k=5\) and \(2a+k=5+a-b>4\).
+
+Over a finite extension \(K\) of the field of definition, choose a
+projective regular model \(\mathcal J\) with strictly semistable
+reduction \cite[Theorem~5.6 and \S5.8]{Kunnemann}. The absolute height
+is unchanged by this extension. For \(Z=F\) or \([-1]_*F\), let
+\(\mathcal Z\) be its flat closure. On
+\(\mathcal Z\times_{\mathcal O_K}\mathcal J\), use the arithmetic
+Chern class construction \cite[Lemma~3.1]{Gu} and push to
+\(\mathcal J\) along the second projection. Extend linearly in \(W\)
+to define
+\[
+ \widehat U_{a,b,k}=\frac{1}{k!}(p_2)_*
+ \bigl(c_1(\bar L_1)^a c_1(\bar L_2)^b c_1(Q)^k
+       [\mathcal W\times\mathcal J]\bigr).
+\]
+Here \(\mathcal W\) is the signed half-difference of the two closures.
+At infinity the forms of \(\bar L_1\) and \(Q\) have first-factor
+degrees two and one, respectively \cite[Proposition~3.4]{Gu}. Their
+product restricts to zero on the real four-dimensional first factor
+\(Z(\mathbf C)\). Thus the pushed class has zero curvature.
+
+For a finite place, extend the nef estimate of \cite[Theorem~3.5]{Gu}
+to the mixed product. A projective alteration of
+\(\mathcal Z\times\mathcal J\) over a finite field extension gives a
+regular model \(Y\) with strictly semistable fibres over the chosen
+place \cite[Theorem~8.2]{deJong}. Write \(H\) for a relatively ample
+line bundle on \(Y\), \(E\) for a component of such a fibre, and
+\(r=7-a-b-k=2\).
+Use on the space \(N_r(E)_{\mathbf R}\) of numerical classes of
+\(r\)-cycles the norm that equals \(\deg(H|_E^r\cdot\alpha)\) on
+pseudoeffective classes \cite[Corollary~3.16]{FL}. To apply the
+corollary over the algebraic closure of the residue field, identify
+numerical classes over the residue field with their base changes.
+Indeed, each geometric test cycle descends to a finite residue-field
+extension, where the degree pairing is tested by its proper
+pushforward. If \(E\) splits geometrically, sum the norms on its
+geometric components. For each integer \(n\ge1\), the two bundles
+\[
+ B_n^\pm=n\bar L_1+n^{-1}\bar L_2\pm Q
+          =n^{-1}\bigl((x,y)\mapsto [n]x\pm y\bigr)^*\bar L
+\]
+are nef. The displayed isomorphism follows from the theorem of the cube
+and uniqueness of the canonical metric, which makes the symmetric
+ample bundle \(\bar L\) nef \cite[Theorems~6.1.1--6.1.3]{YuanZhang}. Choose
+nef model approximations \(B_{n,j}^\pm, L_{1,j}, L_{2,j}\) on common
+projective refinements \(\pi_j:Y_j\to Y\). Put
+\(Q_{n,j}=(B_{n,j}^+-B_{n,j}^-)/2\),
+\(M_{n,j}=(B_{n,j}^++B_{n,j}^-)/2\), and \(E_j=\pi_j^*E\).
+The pushed mixed products of these nef model factors with \([E_j]\)
+are pseudoeffective on \(E\). Expanding \(Q_{n,j}^k\) and dropping
+the signs therefore gives, with Chern classes implicit,
+\begin{align*}
+ \bigl\| (\pi_j|_{E_j})_*
+       (L_{1,j}^aL_{2,j}^b Q_{n,j}^k[E_j])\bigr\|
+ &\le \deg(L_{1,j}^aL_{2,j}^b M_{n,j}^k\,\pi_j^*H^r[E_j])\\
+ &\le \deg_{Y_\eta}(L_1^a L_2^b(nL_1+n^{-1}L_2)^k H^r).
+\end{align*}
+The last inequality replaces \(E_j\) by the whole fibre and then
+uses constancy of the intersection degree in a flat family. On the
+generic fibre \(L_1\) comes from the surface \(Z\), so the only
+surviving terms have the first-factor exponent \(a+t\le2\).
+Their powers \(n^{2t-k}\) are bounded by \(n^{4-2a-k}\).
+All generic intersection coefficients are nonnegative and independent
+of \(j\) and \(n\), giving a bound \(C n^{4-2a-k}\).
+
+For fixed \(n\), the mixed model products converge to the arithmetic
+Chern class product \cite[Lemma~2.1.2 and its proof]{Zhang}. To see
+convergence on \(E\),
+test against a complementary cycle on the smooth component \(E\)
+and use its vertical pushforward to \(Y\) as the arithmetic test
+cycle. The projection formula identifies this test with the numerical
+pairing on \(E\), times the logarithm of the residue-field size.
+The product convergence applies to the list with repeated entries
+\(\bar L_1,\bar L_2,Q\). Equivalently, multilinear polarization
+expresses this mixed product as a finite linear combination of powers
+of sums of the bundles, with the same identity for their model
+approximations. The limit is independent of \(n\). Since \(4-2a-k<0\),
+letting \(n\to\infty\) gives zero in \(N_r(E)_{\mathbf R}\).
+For a component \(D_v\) of the target fibre, the pullback Cartier
+divisor is a sum of components \(E\) with multiplicities. Restriction
+to \(D_v\) commutes with proper pushforward by the refined projection
+formula \cite[\S6.2]{Fulton}, and numerical triviality is preserved
+under proper pushforward to the smooth component \(D_v\). Dividing by
+the generic degree over the original model proves numerical triviality
+on \(D_v\).
+Together with zero curvature this proves admissibility
+\cite[\S2.1]{Gu}.
+
+To compare with the height pairing, first take a lift of \(W\) whose
+cycle is \(\mathcal W\) and equip it with a Green current. The arithmetic
+projection formula pairs this lift with \(\widehat U_{a,b,k}\) by
+integrating the indicated product on \(W\times W\), divided by \(k!\).
+In fact the second projection on \(\mathcal Z\times\mathcal J\) is
+flat and pulls the cycle of the lift back to the product closure.
+Its Green term in the projected pairing is paired with
+\(\omega(\widehat U_{a,b,k})=0\). One may compute the remaining
+intersection with model metrics and pass to the adelic limit. This
+is the projection calculation of \cite[\S4]{Gu}, with the two extra
+Chern class factors carried through it. Replace the lift of \(W\)
+by an admissible lift for the Beilinson--Bloch pairing. Localization
+expresses the difference as a vertical cycle and a Green-current
+term. Their intersections with \(\widehat U_{a,b,k}\) vanish by the
+finite-place numerical condition and the zero-curvature condition,
+respectively. Admissibility of \(\widehat U_{a,b,k}\) thus suffices
+to identify the monomial with \(k!\) times the pairing, using the
+same factor \([K:\mathbf Q]^{-1}\) on both sides. The existence of
+an admissible lift of \(W\) follows from K\"unnemann's theorem
+\cite[Theorem~1.6]{Kunnemann}, since inversion acts trivially on
+the degree-six cohomology class of \(F\).
+
+The generic fibre of \(\widehat U_{a,b,k}\) is \(L^b\) times the
+Fourier component of \(L^aW\) in codimension \(3-b\). It comes
+from Beauville grade \(s=k-2(2-a)=1+a-b\). If \(a>2\), the generic
+class already vanishes. Otherwise height adjunction for multiplication
+by an integer forces the partner grade to be \(2-s=1+b-a\)
+\cite[Proposition~5.2]{Gu}. Since \(k\) is odd, \(a+b\) is even,
+and an unequal split forces a negative odd partner grade in
+\(\mathrm{CH}^3(J)_{\mathbf Q}\). Fourier inversion sends grade
+\(-1\) there to grade \(-1\) among divisors, which vanishes, and
+the grades \(\le-3\) are outside the possible range. Hence every
+unequal split contributes zero.
+
+For the balanced terms, let \(H_{\mathcal F}\) denote Gu's
+Fourier height in absolute normalization. Lefschetz adjunction moves
+\(L^a\) to the second partner, and both grades are one, so the
+pairing is \((-1)^{2-a}H_{\mathcal F}(L^a x)\). Multiplying the
+monomial coefficient by \(k!/5!\) and this sign gives
+\[
+\begin{array}{c|r|r|r|r}
+ (a,b,k)&\text{monomial coefficient}& k! / 5! & (-1)^{2-a}
+    &\text{Fourier coefficient}\\ \hline
+ (0,0,5)&2 &1    & 1 &2\\
+ (1,1,3)&40&1/20 &-1 &-2\\
+ (2,2,1)&60&1/120& 1 &1/2
+\end{array}
+\]
+For the primitive Lefschetz decomposition \(x=x_0+Lx_1+L^2x_2\),
+put \(b_j=h(L^j x_j,L^j x_j)\) for \(j=1,2\). The Fourier comparison
+\cite[Proposition~5.3]{Gu} gives the following identities for \(q=3,4,5\),
+using \(h^0(L)=1\) and the inverse Lefschetz maps for \(q=4,5\).
+\begin{align*}
+ H_{\mathcal F}(x)&=-h(x_0,x_0)+b_1-b_2,\\
+ H_{\mathcal F}(Lx)&=2b_1-6b_2,\\
+ H_{\mathcal F}(L^2x)&=-24b_2.
+\end{align*}
+Thus \(M/2=-2h(x_0,x_0)-2b_1-2b_2\).

@@ -9,3 +9,5 @@ Two Fano surfaces give cycles on the fifth power of 176c2. In the specified rati
 Run `make check` here to build the manuscript and check the portable arithmetic certificates (Python 3.11+, GNU Make and Nix; a preinstalled TeX environment with XeLaTeX, BibTeX and latexmk can instead use `make check TEXSHELL=`). The full geometric generators and their original execution environments are indexed in the verification guide.
 
 At release, the standalone repository **sym5-fano-heights** will be the public home of the paper and its `verification/` supplement. The geometric inputs and replay generators are pinned at source revision `30ecfdff0`. The in-tree commands, run from the paper directory, include `python3 verification/check.py` for the portable checks and `python3 verification/crossing-example.py` for the worked wall intersection. The [replay guide](verification/README.md) gives the native marked-plane, full wall and theta replays.
+
+The [computational referee packet](verification/referee/README.md) includes the versioned archive, its SHA-256 digest, a pinned public dependency and a claim-to-file map.

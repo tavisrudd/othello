@@ -1,0 +1,186 @@
+\paragraph{Fixed-radius degree lemma.}
+\phantomsection\label{lem:affinoid-degree}
+Let \(\mathbb K\) be a complete algebraically closed non-archimedean field
+with residue field \(k\). Fix source and target radii in
+\(|\mathbb K^\times|\), and rescale the coordinates to unit radii. Suppose a
+map from a \(d\)-dimensional affinoid torus to an \(r\)-dimensional
+one has coordinate pullbacks
+\[
+ z_i\longmapsto c_i x^{a_i}(1+\epsilon_i),\qquad
+ |c_i|=1,\qquad
+ \delta:=\max_i\|\epsilon_i\|<1,
+\]
+where the norm is the Gauss norm and the \(a_i\) are the rows of
+\(A\in\mathbb Z^{r\times d}\). For any projection to \(d\) target
+coordinates with nonsingular row submatrix \(M\), the composite
+is finite flat of degree \(|\det M|\). If \(r=d+1\) and \(A\)
+has rank \(d\), let \(n\) be a primitive integral normal and put
+\[
+ L=\ker(n\colon\mathbb Z^{d+1}\longrightarrow\mathbb Z),
+ \qquad I=[L:A\mathbb Z^d].
+\]
+The residue map has degree \(I\) onto the translated torus
+\(z^n=\prod_i\bar c_i^{n_i}\). The analytic pushforward divisor
+on the target affinoid has initial equation
+\((z^n-\prod_i\bar c_i^{n_i})^I\), up to a scalar and a Laurent
+monomial. These degrees count scheme-theoretic lengths.
+
+\begin{proof}
+For the projection, write
+\(B=\mathbb K\langle y_1^{\pm1},\dots,y_d^{\pm1}\rangle\) and
+\(S=\mathbb K\langle x_1^{\pm1},\dots,x_d^{\pm1}\rangle\).
+These are the Laurent series algebras with coefficients tending to
+zero. Write \(y^m\mapsto c^m x^{M^{\mathsf T}m}\) for the monomial
+substitution \(\varphi_0\), and let \(\varphi\) be the perturbed
+substitution. Choose representatives \(E\) for
+\(\mathbb Z^d/M^{\mathsf T}\mathbb Z^d\). The map
+\[
+ T_0\colon B^E\longrightarrow S,\qquad
+ (b_e)\longmapsto\sum_{e\in E}x^e\varphi_0(b_e)
+\]
+is an isometric isomorphism for the maximum norm on \(B^E\).
+Indeed each Laurent exponent appears in exactly one coset and
+all coefficient factors \(c^m\) have norm one. If
+\(u=1+\epsilon\) and \(\|\epsilon\|\le\delta\), then
+\(\|u^{\pm1}\|=1\) and \(\|u^{-1}-1\|\le\delta\).
+Telescoping gives
+\[
+ \left\|\prod_i(1+\epsilon_i)^{m_i}-1\right\|\le\delta
+ \qquad (m\in\mathbb Z^d).
+\]
+This bound is uniform in the positive and negative Laurent
+exponents. It applies term by term to convergent Laurent series,
+so the map \(T\) defined using \(\varphi\) satisfies
+\(\|T_0^{-1}(T-T_0)\|\le\delta<1\). The geometric series for the
+inverse shows that \(T\) is an isomorphism, and the strict inequality
+makes it an isometry. Since \(T\) is \(B\)-linear for \(\varphi\),
+\(S\) is free of rank \(|\det M|\). Reduction gives the same
+Laurent basis over \(k[y_1^{\pm1},\dots,y_d^{\pm1}]\), so the
+residue binomial equations obtained by fixing the \(y_i\) also have
+length \(|\det M|\), including when their generic fibre is
+inseparable.
+
+For codimension one, a unimodular change of target characters
+takes \(z^n\) as the last coordinate \(t\) and identifies \(L\)
+with the first \(d\) coordinate directions. The square exponent
+matrix for the other coordinates has absolute determinant \(I\).
+The same estimate for integer powers gives \(t\mapsto g\) with
+\(\|g-c\|\le\delta\) for \(c=\prod_i c_i^{n_i}\). Thus the residue
+map onto \(t=\bar c\) has generic degree \(I\). If one uses the
+original projection omitting coordinate \(j\) with \(n_j\ne0\),
+the projection of this residue torus has degree \(|n_j|\),
+as the omitted coordinate satisfies a binomial of that degree.
+Equivalently, the projected lattice \(L\) has index \(|n_j|\):
+its image is the kernel of the surjection to
+\(\mathbb Z/|n_j|\mathbb Z\) given by
+\((\ell_i)_{i\ne j}\mapsto\sum_{i\ne j}n_i\ell_i\). The absolute minor
+for this projection is consequently \(I|n_j|\), and the gcd
+of all maximal minors is \(I\).
+
+Let \(G\) be multiplication by \(g\) in the free \(B\)-basis above.
+The isometry gives \(\|G-c\,\mathrm{Id}\|\le\delta\) and
+\(\|G^{\pm1}\|\le1\). Over \(C=B\langle t^{\pm1}\rangle\),
+the finite module \(S\) is the cokernel of \(t\,\mathrm{Id}-G\)
+on \(C^I\). Indeed evaluation of a Laurent series at \(G\) defines
+the surjection to \(S=B^I\). The differences \(t^m\mathrm{Id}-G^m\)
+are divisible by \(t\,\mathrm{Id}-G\) with quotient of norm at most
+one for all integers \(m\), so the same division applies to
+convergent Laurent series. At every height-one prime of the regular
+algebra \(C\), the length of the localized cokernel is the
+valuation of the determinant over the corresponding discrete
+valuation ring. These lengths are the coefficients of the
+pushforward cycle, with the generic degrees of its sheets. Hence
+\[
+ P(t)=\det(t\,\mathrm{Id}-G),\qquad
+ \overline P(t)=(t-\bar c)^I
+\]
+gives the claimed initial equation. On a slice with the first
+\(d\) coordinates fixed at unit values, this determinant counts
+\(I\) roots with multiplicity, all in \(|t|=1\) and reducing to
+\(\bar c\). The analytic slice thus measures the multiplicity
+in the ambient target even when the reduction has a multiple
+root or several source sheets have the same image.
+\end{proof}
+
+\paragraph{Application to the formal tubes.}
+Use the completed local models in Section~\ref{sec:wall-detail}
+over the fraction field of \(R\), and take \(\mathbb K\) to be its
+completed algebraic closure. In a two-node tube the annular valuations
+satisfy \(0<v_s(u),v_s(h)<1\), since \(uv=hk=s\) and all
+four coordinates reduce to zero. Fixing both rational valuations
+and eliminating \(v,k\) gives the source torus of the lemma.
+In the one-node and smooth tubes there are one and zero annular
+coordinates, respectively, together with open disc coordinates.
+For unit reductions one can exhaust the open discs by closed discs
+of radii less than one. The reduction of an invertible function
+on each fixed-radius affinoid is a unit after Gauss normalization,
+since the Gauss norm is multiplicative. The only units in the
+resulting Laurent polynomial ring with polynomial disc variables
+are scalar times Laurent monomials.
+
+The local models also give étale charts of the same form by
+Artin approximation over the excellent discrete valuation ring
+\(R\)~\cite[Lemma~37.39.2]{Stacks}. A residue-preserving étale neighbourhood
+identifies the lifted closed-point tube with the original tube.
+By quasi-compactness, finitely many pluristable building blocks
+from these charts cover the special fibre étale locally. On each
+block the retraction onto its contractible polytope lets the map
+to the split Tate target lift through the analytic torus covering.
+The valuations of the lifted units are affine on that polytope
+by \cite[Proposition A.2(e)]{Gubler}.
+This gives finitely many image segments and points for the
+one-node and smooth strata. For the two-node tubes it gives
+affine maps on open squares. The exponent of a normalized
+coordinate at any fixed interior radius is the slope of its
+valuation there, by the Laurent expansion on an annular
+neighbourhood. Thus the exponent matrix in the lemma is the
+matrix of tropical slopes. For a product of two surfaces the
+image of a tube with fewer than four annular coordinates has
+dimension at most three.
+
+For projection to two coordinates on a single surface, choose
+a rational target valuation away from the images of the lower
+strata, square boundaries and rank-deficient squares. For the
+product map into the five-dimensional target, choose a rational
+point in the relative interior of a full-rank wall, avoiding
+the lower strata, box boundaries, rank-deficient boxes and wall
+intersections with distinct tangent spaces. Each solution in an
+open square or box of the affine valuation equation modulo the
+target periods gives one fixed-radius source torus. Properness
+specializes every classical point of the source to a closed
+point of the special fibre, so the finitely many disjoint tori
+account for every classical point in the preimage. Their union
+is closed by compactness and equals the preimage because
+classical points are dense in a strict analytic domain.
+
+In the projection case, the fixed-radius target meets the
+algebraic open locus of the generic degree. Indeed, around any
+classical point it contains a small analytic polydisc. In
+\'{e}tale coordinates the algebraic and analytic local rings at
+its centre have the same completion, so a nonzero local algebraic
+equation cannot vanish on the polydisc. The sum of the local
+ranks is therefore the algebraic generic degree. In the wall
+case the pushforward multiplicities add by the localized length
+calculation, including for coincident images.
+
+For the wall calculation, restrict the local meromorphic equation
+of the cycle to the target affinoid. Dividing it by the product
+of the determinants for zero sheets and multiplying by the
+corresponding pole equations leaves a unit there, by normality.
+Its normalized reduction is a scalar times a Laurent monomial.
+On a slightly larger polyannulus the original equation can be
+written as a quotient of analytic Laurent series. Only finitely
+many Laurent terms can attain the Gauss minimum near the fixed
+radii, and the exponents attaining it at those radii are read
+from the normalized reduction. Weighted Gauss valuations add
+on products, so the directional changes from the initial factors
+add even when the factors have common zeros. Equivalently one
+can take transverse slices by fixing the first \(d\) coordinates
+in the character basis with last coordinate \(z^n\). Choosing
+their residues in a dense open set preserves the extremal terms
+of the specialized numerator and denominator. A binomial power
+\((z^n-\bar c)^I\) contributes
+\(I\min(0,n\cdot h)\) to the local change of valuation, up to
+an affine term, for a small displacement \(h\).
+Its slope jump along a transverse direction \(v\) is
+\(-I|n\cdot v|\). Pole contributions have the opposite sign.

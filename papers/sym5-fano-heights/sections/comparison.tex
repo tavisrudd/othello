@@ -16,14 +16,28 @@ cubic and uses arithmetic--geometric means for the complete elliptic
 integrals and their complements.
 
 \paragraph{Arithmetic model.}
-Assuming the rational motivic comparisons, finiteness, height
-nondegeneracy and the Bloch--Kato leading-term formula, \(q=\kappa/R\)
-is rational and a seven-adic unit~\cite[\S6]{Rudd}.
-We specify the further local and lattice data used in a numerical
-test. For \(T_\ell=\Sym^5 T_\ell(E)(-2)\), let \(I\) be the product of
-the indices of the two cycle classes in the primal free lattices,
-and let \(s\) be the product of the orders of the discrete
-Tate--Shafarevich groups. In the Néron tangent volume convention the
+Use the following global hypotheses. The primal motivic space has rank
+two with rational basis \(A,B\), and its regulator identifies its
+\(\Q_\ell\)-realization with rational finite Selmer cohomology for
+each \(\ell\). Assume the dual comparison under rational self-duality,
+nondegeneracy of the absolute height pairing, finiteness of the
+discrete Bloch--Kato groups and the determinant-line leading-term
+formula in the indicated Betti and Néron bases.
+Write \(T_\ell=\Sym^5 T_\ell(E)(-2)\) and put
+\[
+ S_\ell=H^1_f(\Q,T_\ell)/\mathrm{tors},\qquad
+ I_\ell=[S_\ell:\Z_\ell\operatorname{cl}_\ell(A)+
+                      \Z_\ell\operatorname{cl}_\ell(B)],\qquad
+ I=\prod_\ell I_\ell .
+\]
+The comparison uses the fixed rational normalization of both cycles.
+Assume the two cycle classes lie in these primal lattices and give
+bases at almost all primes, and that the discrete groups are trivial
+at almost all primes. Thus \(I\) and
+\(s=\prod_\ell|\ShaBK_\ell|\) are finite. The integral comparison at
+seven gives \(I_7=1\) and \(\ShaBK_7=0\)~\cite{Rudd}. Under the
+global assumptions \(q=\kappa/R\) is rational and a seven-adic unit.
+In the Néron tangent volume convention the
 model used by the test is
 \begin{equation}\label{eq:candidate}
  q=\frac{810}{1331}\,2^{k_2+j_2}5^{j_5}\frac{s}{I^2},
@@ -44,8 +58,12 @@ torsion groups has order 2. The good diagonal factors at 3 and 5 use
 ordinary integral comparison in the Néron basis. The primal/dual
 lattice inclusion on quintic monomials has diagonal entries
 \(1,5,10,10,5,1\); only 2 and 5 affect the comparison.
-These local computations and the integral index conditions are itemized
-with their supporting proofs and certificates in the supplement. Under
+The finite fixed-group orders and the diagonal inclusion are exact
+lattice computations. The ordinary factor calculation at 3 and 5 also
+uses integral comparison on the ordinary graded lines. The dyadic
+exponential volume and the global indices away from seven remain
+unknown. The supplement identifies the local calculations and the
+inputs to the conditional formula separately. Under
 the stated comparisons the odd-primary orders in \(s\) away from 5
 are squares by duality. Equation~\eqref{eq:candidate} therefore requires
 \(11q\in\{1,2,5,10\}(\Q^\times)^2\). The global saturation index \(I\)
@@ -81,7 +99,10 @@ radius \(\epsilon=10^{-6}\). A second look adds the 462 remaining
 centers through 1000 with \(\epsilon=10^{-7}\), preserving the earlier
 bands. A hit requires the whole observed interval inside a unique band
 \([c/(1+4\epsilon),c(1+4\epsilon)]\); a miss requires disjointness
-from every band. Under the explicit null of a uniform logarithmic mantissa,
+from every band. The comparator calls these outcomes \texttt{HIT} and
+\texttt{MISS}. Partial overlap with a single band gives
+\texttt{INCONCLUSIVE}, and intersection with several bands gives
+\texttt{AMBIGUOUS}. Under the explicit null of a uniform logarithmic mantissa,
 the union of the bands occupies at most
 \(8(29\cdot10^{-6}+462\cdot10^{-7})/\log 2<0.000872\) of an octave.
 This is a bound on accidental coverage under that model. A miss concerns
@@ -109,8 +130,12 @@ inverse intersections per shared point before cancellations. Assuming
 and \(|a|+2|b|+|c|=4\), the six-digit sampling design at five Gaussian
 standard errors would cost about \(127\,000\) core-years.
 \item On the source Jacobians an elliptic Jensen integral removes two real
-dimensions. Four shifts of 128 lattice points gave nominal half-widths
-0.06804 and 0.08371 for the two fitted source means. Changing the fibre
+dimensions. At 128 lattice points per random shift, four shifts gave nominal
+two-sided 95\% half-widths of 0.06804 at \(z\) and 0.08371 at \(w\).
+Each uses the sample standard deviation of its four shift means divided
+by two and multiplied by the 97.5th percentile of Student's \(t_3\).
+The same shifts were reused at successive resolutions. The intervals
+describe shift variation conditional on the fitted integrands. Changing the fibre
 anchor shifted the estimates by \(1.09\cdot10^{-7}\) and
 \(5.21\cdot10^{-7}\). Under the same illustrative conditioning, the
 corresponding error budgets for those source means are
@@ -123,7 +148,10 @@ variance models and rates here give no lower bound for a different method.
 \paragraph{Computational supplement.}
 The supplement is the paper's own \texttt{verification/} directory.
 Its public home at release will be the standalone repository
-\texttt{sym5-fano-heights}. The geometric inputs, generators and
+\texttt{sym5-fano-heights}. The referee archive, checksum, build instructions and claim-to-file
+map are in the referee packet (\path{verification/referee/}). Its table distinguishes
+the geometric inputs shared by the counters from the independent
+intersection checks. The geometric inputs, generators and
 certificates used here are pinned at revision \texttt{30ecfdff0}
 of the source checkout. From the paper directory (the standalone
 repository root at release), run
@@ -138,7 +166,7 @@ command follows matching one to an interior wall intersection and
 also verifies the three-division example. To regenerate the marked
 inputs and recount the worked row, enter the compiler shell once:
 \begin{verbatim}
-nix develop ~/src/ergodis/nix
+nix develop "path:$ERGODIS_SOURCE/nix"
 bash verification/wall/plane-witness.sh
 bash verification/wall/replay.sh --offsets
 bash verification/wall/control.sh --sample
