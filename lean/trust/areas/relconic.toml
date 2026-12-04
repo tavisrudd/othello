@@ -906,6 +906,10 @@ terminals = [
   "RelativeConicArcs.AMELU.systematicAssociation_boundedFrobenius_iff_markedGaloisEquivalentOrDual",
   "RelativeConicArcs.AMELU.systematicAssociation_primeFieldOrbit_iff_proportional",
   "RelativeConicArcs.AMELU.fieldTwistCode_dualCode",
+  "RelativeConicArcs.AMELU.finiteFieldFourierMatrix_isUnitary",
+  "RelativeConicArcs.AMELU.genericLocalAction_fourier_equalPhaseState_dual",
+  "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual",
+  "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit",
   "RelativeConicArcs.AMELU.diagonalMultiplier_ne_zero_at",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_self_eq_span_one",
@@ -996,6 +1000,26 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometryAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.finiteFieldFourierMatrix_isUnitary"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.genericLocalAction_fourier_equalPhaseState_dual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.fieldTwistCode_dualCode"

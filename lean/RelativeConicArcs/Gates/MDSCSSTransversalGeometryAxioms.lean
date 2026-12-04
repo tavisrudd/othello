@@ -12,7 +12,8 @@ dichotomies with their generalized Reed--Solomon and order-16464 instances,
 the systematic block orbit, signed association coordinates, principal-minor
 identities, crossing ranks, the marked equivalence deductions from matrix
 similarity and reconstruction, the marked-equivalence criterion over a fixed
-field and under a common Frobenius power,
+field and under a common Frobenius power, exact Fourier duality and
+constructive fixed-party product-unitary transport,
 the coset and syndrome geometry, the admitted-pencil quotient and its
 projective, local-Clifford, and local-unitary classifications, the
 Frobenius-sector divisors of the twisted pencil, the marginal-moment
@@ -131,6 +132,12 @@ open RelativeConicArcs.AMELU
 #print axioms systematicAssociation_boundedFrobenius_iff_markedGaloisEquivalentOrDual
 #print axioms systematicAssociation_primeFieldOrbit_iff_proportional
 #print axioms fieldTwistCode_dualCode
+
+-- Fourier duality and fixed-party product unitary transport.
+#print axioms finiteFieldFourierMatrix_isUnitary
+#print axioms genericLocalAction_fourier_equalPhaseState_dual
+#print axioms fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual
+#print axioms fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit
 
 -- Exact fixed-party transversal carrier and its instances.
 #print axioms genericCSSLabel_lowerDualityShear

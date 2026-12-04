@@ -10,6 +10,7 @@ import RelativeConicArcs.AMELU.SystematicAssociationCutRank
 import RelativeConicArcs.AMELU.MarkedSystematicCodeEquivalence
 import RelativeConicArcs.AMELU.MarkedAssociationClassification
 import RelativeConicArcs.AMELU.MarkedAssociationFrobeniusOrbit
+import RelativeConicArcs.AMELU.MarkedCodeStateLocalEquivalence
 import RelativeConicArcs.AMELU.FieldTwistDualCode
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
@@ -98,6 +99,11 @@ The closure carries, unconditionally:
   with Euclidean duality and preserve the MDS parameters. Over a finite
   field the powers of Frobenius indexed by the extension degree enumerate
   the automorphisms over its prime field;
+* unitarity of the single-site finite-field Fourier matrix and its product
+  action on half-dimensional equal-phase code states, with exact equality
+  to the Euclidean-dual state. Marked equivalence by a field twist and
+  coordinate rescalings, with optional Euclidean duality, yields an exact
+  fixed-party product-unitary transport;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on
@@ -133,7 +139,9 @@ conclusions from those arguments:
   explicit premise. The criterion transports by any one prescribed field
   automorphism applied to the entire association vector and the entire
   source code. Over a finite field, its normalized form tests one bounded
-  Frobenius exponent for all coordinates; and
+  Frobenius exponent for all coordinates. Given no-cut reconstruction,
+  membership in one common association orbit yields an exact fixed-party
+  product-unitary transport of the marked equal-phase states; and
 * the transport determinant, rank, and orbit-geometry bridges.
 
 ## Computational method and trust boundary
