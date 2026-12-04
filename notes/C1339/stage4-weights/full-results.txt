@@ -1,0 +1,12 @@
+ZZ signed_v11_projected=0 rational_log11_coefficient=0 height_log11=0
+ZZ rows=3840 tau_orbits=568 signed_anchor_sums=[0, 0, 0, 0, 0] signed_weighted_twice_v_s=0 signed_sum_degrees=0 signed_I2=0 signed_v_s_anchor_mean=0 signed_v_s_wall_mean=0 signed_v_s_mean=0 W_double_cosets=0
+ZW signed_v11_projected=0 rational_log11_coefficient=0 height_log11=0
+ZW rows=3840 tau_orbits=976 signed_anchor_sums=[0, 0, 0, 0, 0] signed_weighted_twice_v_s=0 signed_sum_degrees=0 signed_I2=0 signed_v_s_anchor_mean=0 signed_v_s_wall_mean=0 signed_v_s_mean=0 W_double_cosets=0
+WW signed_v11_projected=1015808/3 rational_log11_coefficient=-253952/3 height_log11=496/45
+WW rows=3840 tau_orbits=568 signed_anchor_sums=[6356992, 14319616, 13910016, 6455296, 1392640] signed_weighted_twice_v_s=329121792 signed_sum_degrees=0 signed_I2=0 signed_v_s_anchor_mean=2031616/3 signed_v_s_wall_mean=0 signed_v_s_mean=2031616/3 W_double_cosets=62
+ZZ 01234 0 support=1 twice_v_s=0
+ZW 01234 0 support=1 twice_v_s=147456
+WW 01234 0 support=1 twice_v_s=12288
+WW 01234 0 support=3 twice_v_s=36864
+WW 01324 0 support=5 twice_v_s=30720
+WW 10234 1 support=9 twice_v_s=28672

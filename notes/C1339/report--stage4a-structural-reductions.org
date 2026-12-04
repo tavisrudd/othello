@@ -7,13 +7,13 @@
 :ADDED: [2026-12-04 Fri 10:24]
 :END:
 
-[2026-12-04, adopted normalization] [[file:stage4-normalization/README.md][Exact signed representatives, dyadic vanishing and folded norms at 11]] supersedes the earlier finite-place status below. The three actual dyadic log-mean coefficients are zero by cycle specialization. At 11 the approved zero vertex fixes the additive constant. Each remaining coefficient is a rational Newton-envelope mean on affine five-space. The three numbers are open. The bundle fixes the global scalar and sign by a finite polynomial prescription and gives the exact conversion to the Stage 3c anchor. [[file:ergodis-kernel--signed-image-weights.org][Specification for recovering the missing Newton faces]]
+[2026-12-04, final finite-place result] The [[file:stage4-weights/full-report.md][complete 11-adic calculation and independent replay]] gives the following coefficients in the [[file:stage4-normalization/README.md][approved normalization of the rational trace functions]]. Away from 11 all finite contributions vanish. One real Haar mean of the same rational function remains per entry.
 
-| Entry | Marked inputs needed over K | Ambient function on the elliptic fivefold | Bad-place means |
-|-------+-----------------------------+------------------------------------------+-----------------|
-| h(A,A) | one z surface, twice | f_zz from the signed sum and its inverse | zero at 2; rational multiple of log 11 |
-| h(A,B) | one z and one w surface | f_zw from the signed sum and its inverse | same |
-| h(B,B) | one w surface, twice | f_ww from the signed sum and its inverse | same |
+| Pair | Coefficient of log 11 in the local log-mean | Coefficient of log 11 in the height |
+|------+--------------------------------------------+------------------------------------|
+| A,A  | 0                                          | 0                                  |
+| A,B  | 0                                          | 0                                  |
+| B,B  | -253952/3                                  | 496/45                             |
 
 [Proved] The marking collapse holds in rational Chow. The map from the ordered square of either Fano surface to its sum divisor in the intermediate Jacobian has degree two and its image has class \(3\Theta\). On the intermediate Jacobian the diagonal pairing reduces to a theta-function ratio and Néron–Tate corrections. The potentially troublesome primitive symmetric-cube term has zero /height/ by algebraic equivalence and adjunction. Its vanishing as a rational Chow class remains open.
 

@@ -320,10 +320,15 @@ bundle, with a go/no-go for the full regulator.
 
 Stage 3b replay feedback: [[file-rev:e31ffa62c:~/src/othello/notes/C1339/mixed-sum/README.md][pinned-shell instructions]] now appear in every native Ergodis replay note. The mixed-sum replay passed inside the named Nix shell.
 
-* TODO Stage 4a: exact structural reductions in Ergodis
+* DONE Stage 4a: exact structural reductions in Ergodis
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 10:25]
 :ID: org:01a24201-5e96-778f-8e33-31216c0bff68
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 11:41] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis 2026-12-04: no brute-force integration yet; find structure, and do
@@ -432,6 +437,10 @@ that extrapolates to all weights of all three entries. Stop there.
 [2026-12-04] Pilot gate: the [[file:stage4-weights/pilot.md][positive mixed image]] has relative weight 162/625 at (1/1,000,000)^5, in the convention v(11)=1. Two exact counters certify the local intersection count of 172,800; the full-period control gives 691,200. The [[file:stage4-weights/README.md][native replay]] includes the separate two-sheet cancellation test. The [[file:stage4-weights/three-division.md][three-division reduction]] and [[file:stage4-weights/cost.md][cost model]] cover all three entries. The three normalized coefficients of log 11 remain open.
 
 ** Supervisor review of the pilot, 2026-12-04
+:PROPERTIES:
+:ID: org:01a2425c-34fa-761a-a5d4-6dedefef31ca
+:ADDED: [2026-12-04 Fri 11:41]
+:END:
 Pilot gate met (c634b3ec8): weight 162/625 independently certified,
 two-sheet and full-period controls pass, PERFORMANCE.md profile and
 retained-control rounds recorded in stage4-weights/cost.md. Approved: the
@@ -442,3 +451,5 @@ is running on the host (a foreign `lake build` was running at 11:31;
 check with `pgrep -f 'lake build'`). Gate: the exact log 11 coefficient
 of each entry in the agreed normalization, certified, with replay. Then
 stop and report what archimedean quantity per entry remains.
+
+[2026-12-04] [[file:stage4-weights/full-report.md][Certified finite height matrix and replay]]. The local means of the three normalized rational trace functions have log 11 coefficients 0, 0 and -253952/3. The corresponding height coefficients are 0, 0 and 496/45. The full table covers 357,120 anchors. An independent scalar computation recovers all 31 reciprocal anchors on each of 62 symmetry classes. One real probability-Haar mean of the corresponding rational function remains per entry.
