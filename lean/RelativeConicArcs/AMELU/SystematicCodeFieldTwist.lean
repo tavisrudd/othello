@@ -18,7 +18,7 @@ def fieldTwistCode (τ : K ≃+* K) (C : Submodule K (GenericBasisLabel m K)) :
   carrier := {x | (fun p => τ.symm (x p)) ∈ C}
   zero_mem' := by
     change (fun p => τ.symm ((0 : GenericBasisLabel m K) p)) ∈ C
-    convert C.zero_mem using 1 <;> ext p <;> simp
+    convert C.zero_mem using 1; ext p; simp
   add_mem' := by
     intro x y hx hy
     change (fun p => τ.symm ((x + y) p)) ∈ C
@@ -27,7 +27,7 @@ def fieldTwistCode (τ : K ≃+* K) (C : Submodule K (GenericBasisLabel m K)) :
     intro a x hx
     change (fun p => τ.symm ((a • x) p)) ∈ C
     have h := C.smul_mem (τ.symm a) hx
-    convert h using 1 <;> ext p <;> simp
+    convert h using 1; ext p; simp
 
 /-- Membership in a twisted code is membership of the inverse-twisted word
 in the original code. -/
