@@ -1,0 +1,12 @@
+points 29 training_pairs 348 heldout_pairs 87
+train_smallest_singular_values [7.48758039e-02 6.97244520e-02 6.70033278e-02 5.68792356e-02
+ 7.19406415e-09]
+gap 7906412.06068739 train_residual 3.856423177105624e-10
+heldout_rms 1.3913488702553195e-09 heldout_max 3.382500488684021e-09
+fit_elapsed_seconds 23.807089366950095
+relative_basis_truncation_check 2.0690170763008348e-08
+sampling_points 256 mean_ratio_arbitrary_scale -1.1603504830443119 ratio_variance 64.00812213416562
+numerator_variance 7.896068539157197 denominator_variance 44.45057120985169 covariance 5.830741192578368
+microseconds_per_point 61093.002133929986
+haar_log_truncation_max 2.9004239365804096e-07
+seed 1339 radius 6 check_radius 7
