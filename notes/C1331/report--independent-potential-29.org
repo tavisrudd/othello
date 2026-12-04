@@ -1,0 +1,206 @@
+#+title: C1331 — Independent period test of the potential map at 29
+#+date: 2026-12-03
+
+* Result and limits
+:PROPERTIES:
+:ID: org:01a23ede-bf1d-70ce-b5db-bbc695d5ba94
+:ADDED: [2026-12-03 Thu 19:25]
+:END:
+The dual period test exposes a normalization discrepancy in Peng's
+Proposition 3.7.8(2): with the map defined by the cited geometric
+construction, the boundary pairs as U times the diagonal period,
+whereas Peng writes the inverse operator U^{-1}. Here
+U=(p+1)I_even tensor T_odd. This does not obstruct the exponent
+estimate: U is a unit under the stated raising-prime conditions.
+It does prevent quoting the displayed identity as an independently
+checked exact normalization.
+
+There is also a useful simplification. A single integral period
+functional on the potential-map cokernel proves the required lower
+bound. Surjectivity and the cardinality comparison proving the full
+cokernel isomorphism are unnecessary for that bound. This avoids using
+the odd rank-seven packet count a second time at this step.
+
+The test finds no degree, Tate-twist or odd-factor irreducibility
+obstruction in the geometric intersection identity itself. It does
+not independently prove the integral nearby-cycle comparison or
+its compatibility with the coefficient quotient. Those remain the
+precise upstream obligations for applying the lower bound to the
+actual singular localization. This audit is a consistency check and
+a narrower sufficient argument, not a new proof of all reciprocity.
+
+* Independent intersection and adjointness test
+:PROPERTIES:
+:ID: org:01a23ede-bf1d-70ce-b5db-bbc58bb42360
+:ADDED: [2026-12-03 Thu 19:25]
+:END:
+Put D=D_even tensor D_odd for the fixed definite function modules.
+Use the trace pairing of Liu et al., Theorem 7.2.8(3); write delta
+for the pushforward of the diagonal characteristic function and P(f)
+for its pairing with a period eigenfunction f. Pullback and pushforward
+are adjoint for that pairing, with the levels and trace normalizations
+of the source. No replacement by an arbitrary unweighted pairing at
+another level is justified.
+
+Construction 5.11.7 defines nabla as four incidence terms with
+coefficients 1, (p+1)^2, (p+1), (p+1)^3. The diagonal strict transform
+misses the circle/bullet component. Its two surviving terms are thus
+
+  (p+1)(T_even^{circle,bullet} tensor I_odd) Inc_{bullet,dagger}^*
+  + (p+1)^3(T_even^{circle,bullet} tensor T_odd^{circle,bullet})
+    Inc_{bullet,bullet}^*.
+
+Moving these correspondences across the trace pairing gives precisely
+(p+1) times the left side of Theorem 5.11.5(3). That geometric
+intersection formula evaluates it as
+
+  <nabla(cl(Q_sp)), f> = (p+1) P((I_even tensor T_odd) f)
+                         = u P(f),
+  u=(p+1) phi_even(I_even) phi_odd(T_odd).
+
+This calculation precedes the global residual-irreducibility
+assumptions in Section 7.2. Theorem 5.11.5 is stated for functions
+on the definite sets, not just cuspidal or irreducible residual
+systems. Consequently a six-dimensional residual summand plus a
+trivial line on the odd side does not invalidate this identity.
+The fixed Hecke-image argument in
+[[file:report--fixed-hecke-images-and-even-extraction.org][the fixed-module report]] supplies the eigencharacter at the omitted
+prime, which is needed to replace the operators by u.
+
+This is also the formula printed in Theorem 7.2.8(3), proved on
+printed page 126, and in the exponent calculation of Corollary 7.2.9
+on page 127. Peng imports Construction 5.11.7 without a rescaling
+on page 25, but defines T-circle to be U^{-1} on page 26 and writes
+nabla(boundary)=T-circle delta. With the imported normalization, the
+intersection computation gives U delta when tested on the eigenfunction.
+No U-squared rescaling of nabla is specified in that passage. A global
+sign convention for the boundary cannot turn U into U^{-1}.
+
+The safe application uses the checked scalar period equation, or just
+its valuation. The fixed-module report and the joint-prime report
+supply invertibility of the two Hecke factors and p+1 at 29. Both u
+and u^{-1} therefore preserve the exponent. This discrepancy creates
+no extra moving-prime denominator.
+
+* The lower bound needs only a functional
+:PROPERTIES:
+:ID: org:01a23ede-bf1d-70ce-b5db-bbc47157da82
+:ADDED: [2026-12-03 Thu 19:25]
+:END:
+Let A=O/(varpi^m). On the localized potential-map cokernel define
+
+  ell_f([c])=<nabla(c),f> in A.
+
+For this to be well-defined one needs ell_f(Delta b)=0. The proof of
+Liu et al., Theorem 7.2.8(1), gives a more explicit check than a
+reference to Peng's final proposition: the only nonzero contribution
+is in the even eigenideal, because (p+1)R_even-I_even belongs to
+that ideal by the raising congruence. The other incidence terms
+vanish by Lemma 5.9.2(3), and the last exceptional term follows
+from the restriction/Gysin relation. This argument uses the free
+strata/Kunneth decompositions, the even raising calculation, and
+the geometric incidence identities. It does not use the subsequent
+odd cardinality calculation in Theorem 7.2.8(2).
+
+The period eigenfunction kills this even ideal and the prescribed
+odd eigenideal. The functional thus descends after both quotients.
+If the nearby-cycle boundary identification sends x to [cl(Q_sp)],
+then ell_f(x)=u P(f) modulo varpi^m. Normalize the fixed integral
+period function so that v_varpi(P(f))=a is finite. For m>a this
+value has additive exponent m-a. An O-linear map cannot increase
+the exponent of an element, so x has exponent at least m-a.
+
+This gives the inequality needed for the contradiction without
+proving that nabla is injective, surjective, or an isomorphism.
+It neither constructs the comparison from the cokernel to singular
+cohomology nor licenses commuting an arbitrary Hecke quotient with
+singular cohomology. The exact quotient criterion in
+[[file:report--integral-boundary-29.org][the integral boundary report]] and its verification on actual
+cohomology are still needed. In particular the functional cannot
+repair a nonsemisimple Frobenius-one block by itself.
+
+* Degrees, weights and the semistable sign check
+:PROPERTIES:
+:ID: org:01a23ede-bf1d-70ce-b5db-bbc3c3284c74
+:ADDED: [2026-12-03 Thu 19:25]
+:END:
+For ranks six and seven the two generic dimensions are five and
+six. The product has dimension eleven; the graph has dimension
+five and codimension six. Its Abel–Jacobi coefficient is therefore
+H^11(6), and its specialization cycle belongs in H^12(6).
+The potential map at r=6 is C_6 to C^6. Its defining composite
+restricts classes in H^10(5) to the double strata and then applies
+Gysin to reach H^12(6). These degrees agree with Construction
+5.11.7 and formula (5.28); confusing the graph's dimension with
+its codimension would give the wrong group.
+
+The cohomological twists distribute as H^5(3) tensor H^6(3).
+The pure generic weights are respectively -1 and zero, and their
+sum is -1, the weight of H^11(6). The trivial odd summand has
+weight zero and is compatible with this bookkeeping. This is not
+a proof of purity or splitting on every congruent constituent.
+
+Lemma 5.11.3 gives four components, five double strata, two triple
+strata, and no higher intersections after the product blow-up.
+The exceptional double stratum is a projective-line bundle, not
+a fifth irreducible component. Thus treating this degeneration
+as a two-component nodal curve would discard required terms.
+The displayed restriction and Gysin maps use the same alternating
+incidence signs. Reversing an edge orientation changes both signs
+and leaves their composite unchanged. This tests orientation
+consistency but is not a reconstruction of all local charts.
+The intersection test above uses the full four-term nabla and
+retains the exceptional-incidence corrections.
+
+* Exact remaining boundary and mystery ledger
+:PROPERTIES:
+:ID: org:01a23ede-bf1d-70ce-b5db-bbc20c6fa841
+:ADDED: [2026-12-03 Thu 19:25]
+:END:
+The bounded ej+tt pass settles two questions. The U versus U^{-1}
+normalization discrepancy is real in the compared printed formulas
+but harmless to the exponent. The full isomorphism of definite
+quotient and potential-map cokernel is stronger than the final
+argument needs; one period functional suffices.
+
+The remaining gate is sharply located: verify the integral
+nearby-cycle/cokernel identification and coefficient-quotient
+compatibility for the actual localized rank-six/rank-seven
+cohomology. The reducible odd parameter affects those cohomological
+inputs, not the geometric period evaluation. The existing C1331
+reports claim the needed concentration, weak semisimplicity and
+transport; this pass has not independently re-established their
+entire chain. No new counterexample to that chain is asserted.
+
+A fully independent geometric proof would need the relevant
+very-nice-coefficient conditions in Liu's underlying potential-map
+theorem, with the actual Hecke localization, or an explicit direct
+construction of the same functional on the singular group. Repeating
+Peng 3.7.8 alone would not fill that evidence gap. No claim of an
+unconditional exact central value follows from this report alone.
+
+* Reading ledger
+:PROPERTIES:
+:ID: org:01a23ede-bf1d-70ce-b5db-bbc182ad8922
+:ADDED: [2026-12-03 Thu 19:25]
+:END:
+Primary sources read partially, not in full:
+
+- [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu, v3]]: Lemmas 5.11.2–3; Theorem
+  5.11.5 statement and opening proof; Construction 5.11.7 and
+  Remark 5.11.8; Proposition 7.2.7 and proof; Theorem 7.2.8 and
+  its proof, particularly the annihilation and final intersection
+  steps; Corollary 7.2.9 and proof. The underlying local incidence
+  identities and Liu19 are imported, not independently re-proved.
+  Cache key =arXiv:1912.11942=, SHA-256
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- [[https://arxiv.org/abs/2509.18615v1][Peng, v1]]: Assumptions 3.7.3–5 and the setup of the blow-up;
+  Propositions 3.7.7–8 and proofs. Fresh layout extraction of PDF
+  page 26 checked the inverse wording, and PDF page 127 of Liu
+  et al. checked the direct multiplier. Cache key =arXiv:2509.18615=,
+  SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+
+Internal reports read: the strata-potential addendum, fixed Hecke
+images and even extraction, integral boundary, and joint raising
+line. This audit contains no numerical experiment or novelty claim.
