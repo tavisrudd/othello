@@ -115,3 +115,8 @@ any decision waiting on Tavis.
   then Ergodis-Evolve, then PARI/GP or Sage only for what Ergodis cannot
   express, with the reason recorded. Paper B mirror sync approved once
   (2026-12-04); later syncs need a new go-ahead.
+- 2026-12-04: when current Ergodis cannot express a computation, the
+  preferred answer is a custom Ergodis kernel. The worker writes a spec in
+  the card and reports `question`. Implementation in ergodis or
+  ergodis-private is routed through that repository's own C cards, after
+  review by Tavis.
