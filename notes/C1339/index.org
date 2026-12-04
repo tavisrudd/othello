@@ -640,8 +640,14 @@ character for Γ_0(3). Deliver a go/no-go with the curvature normalization
 and the anchor constant stated. See literature-arch-tools.org route 2.
 
 ** Supervisor review of Stage 5, 2026-12-04
+:PROPERTIES:
+:ID: org:01a24300-135c-7414-b648-9cb0c847d12d
+:ADDED: [2026-12-04 Fri 14:40]
+:END:
 Triage accepted (6c1860858). The referee found no false formula; the
 majors ask for proof detail and boundaries. Next, in order:
 (1) revise report--heights-consolidated.org for majors 1–5 and minors 1–7
 as triaged, re-run the replay index, commit, and report ready; no new
 cold read unless the supervisor asks; (2) then start Stage 6.
+
+[2026-12-04] The revised [[file:report--heights-consolidated.org][height-matrix theorem]] includes the dyadic normalization lemma, three-division identity and chart coverage, the curve-adjunction applications, Betti quotient and integral primal index. Numerical controls and conditional cost assumptions are identified separately. The historical [[file:triage--cold-heights-consolidated.org][triage]] identifies the exact snapshot read by the referee.
