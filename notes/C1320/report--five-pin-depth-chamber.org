@@ -1,0 +1,124 @@
+#+title: Uniform fivefold generation in an interleaved ternary depth chamber
+#+date: 2026-12-03
+
+* Result
+:PROPERTIES:
+:ID: org:01a23ea1-b78c-7798-a8cc-1194bfa227a0
+:ADDED: [2026-12-03 Thu 18:18]
+:END:
+
+At the prime three, take the ten labelled affine slopes
+\((0,1,2,3,4,5,12,7,8,9)\). In slot \(i\), test on the lattice with basis
+\((1,t_i),3^{d_i}(0,1)\). Give the ten slots depths
+\[
+ (b+g,b+g+h,b+g+2h,\ b+g,b+g+h,b+g+2h,\ b,b,b,b).
+\]
+For every integer \(b\ge3\), \(g\ge5\), and \(h\ge0\), projected abelian
+subvariety classes generate the full local ten-slot Hodge lattice.
+This includes all independent increases in \(b\) and \(g\) from the
+[[file:report--mixed-pin-witness.org][mixed ternary input]] at \(h=1\).
+
+For each of \(h=0\) and \(h=1\), proper products have rank 39 modulo
+three, and adding the quartic Veronese fivefold brings the rank to 40.
+Two fivefolds in the same fixed
+[[file:report--five-pin-moving-quotient.org][joint quotient fibre]]
+complete the rank to 42 throughout each of these two depth strips.
+The conic pins are labels \(\{1,4,7,8,9\}\), and the ordered free
+quotient directions are
+\[
+ (1,1),\ (1,4),\ (1,16),\ (1,31),\ (1,-59).
+\]
+A fixed pair of rational lift tuples on each strip works for every
+\(b,g\) in that strip. For all \(h\ge2\), the proper products and
+the quartic suffice.
+
+* Transport of a unit minor in the depth variables
+:PROPERTIES:
+:ID: org:01a23ea1-b78c-7798-a8cc-11939bf8191e
+:ADDED: [2026-12-03 Thu 18:18]
+:END:
+
+For a word \(I\) specifying the transverse tests, its weight is the
+linear form \(w_I=\sum_{i\in I}d_i\) in \((b,g,h)\). Changing the depths
+from a sample \(s\) to a point \(x\) multiplies this word by
+\(3^{w_I(x-s)}\). In a saturated factor basis choose word rows with
+a unit minor and normalize to the identity on those rows. Transport
+each column by the word factors and divide by the factor for its
+pivot row. This keeps the pivot identity. A proper product has pivot
+weight equal to the sum of its two factor pivot weights. For the
+fivefold columns, divide by a word factor at a primitive unit word
+at the sample. Their rational determinant lines are fixed on each
+strip.
+
+Each nonzero entry then has valuation
+\(c+(w_I-v)(x)\) for a known integer \(c\) and column pivot weight \(v\).
+Checking its value at the corner and the signs of its slopes proves
+integrality on the entire region. For the sample's selected rank-42
+minor, the sum of row weights minus the sum of column pivot weights
+vanishes on \(x-s\). Its determinant therefore stays a unit. The
+checker uses four certificates.
+
+| Region, always \(b\ge3, g\ge5\) | Sample \((b,g,h)\) | Extra fivefolds | Affine inequalities retained |
+|--------------------------------+--------------------+-----------------+------------------------------|
+| \(h=0\)                        | \((3,30,0)\)       | quartic and two from joint fibre | 118 |
+| \(h=1\)                        | \((3,30,1)\)       | quartic and two from joint fibre | 108 |
+| \(h=2\)                        | \((3,30,2)\)       | quartic | 107 |
+| \(h\ge3\)                      | \((10,15,10)\)     | quartic | 105 |
+
+The lift tuples in the first two rows come from a word-pivot basis of
+the nine-column determinant image at the indicated sample. The
+quotient vectors are written as \((7-t_i,14t_i-8)\), whose normalized
+second coordinates give the displayed tuple. The last two free lift
+rows are set to zero in the shear gauge. The determinant is linear
+in the other nine lift entries. Thus inverting a nine-word minor
+produces actual lift tuples. Clearing denominators rescales their
+determinants, preserving their lines. The
+[[file:../C1311/report--grassmannian-normalization.org][balancing theorem]]
+supplies the corresponding projected classes.
+
+* Exact lower-product ranks in the two low strips
+:PROPERTIES:
+:ID: org:01a23ea1-b78c-7798-a8cc-1192475f6118
+:ADDED: [2026-12-03 Thu 18:18]
+:END:
+
+For \(h=0,1\), the replay separately verifies all bases in the proper
+product calculation, including every split of sizes \(2+8\) and
+\(4+6\), and the full Hodge basis and quartic. This checks 2,188
+chart columns in each strip. The 2,730 proper product columns are
+obtained by multiplying the factor basis vectors. A column entry can
+only acquire nonnegative valuation as \(b\) and \(g\) increase.
+On each face given by \(b=3\) or \(b\ge4\), and \(g=5\) or \(g\ge6\),
+the reduction of each entry is constant. An entry with positive slope
+in an increasing coordinate is already divisible by three at the
+face minimum after a one-step increase. An entry with zero slope is
+unchanged. The four face matrices in each strip all have proper rank
+39 and rank 40 with the quartic. Hence the two joint-fibre directions
+remain necessary relative to this baseline.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a23ea1-b78c-7798-a8cc-1191e23793d7
+:ADDED: [2026-12-03 Thu 18:18]
+:END:
+
+From the repository root, with PARI/GP 2.17.3, run
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/five-pin-depth-chamber.gp > /tmp/c1320-five-pin-depth-chamber.out
+cmp /tmp/c1320-five-pin-depth-chamber.out notes/C1320/five-pin-depth-chamber.out
+sha256sum -c notes/C1320/five-pin-depth-chamber.sha256
+#+end_src
+
+The replay uses the exact shared affine chart and matching routines
+with the stated slopes. It checks a modular determinant at each sample,
+the affine chart inequalities, and the net depth exponent. The
+independent baseline pass constructs and reduces the four complete
+proper product matrices on each low strip. The checksum manifest covers
+the checker (4,512 bytes), its certificate (1,105 bytes), the affine chart
+routines (4,728 bytes), the shared word routines (1,301 bytes), and the
+matching generator (7,283 bytes). The theorem concerns the
+stated slope tuple and depth pattern at three. The earlier
+one-coordinate obstruction is proved at the original fixed input.
+Its extension to the variable depths is open, as is general local
+generation for unrestricted ten-slot markings.
