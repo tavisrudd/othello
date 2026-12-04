@@ -1,0 +1,309 @@
+#+TITLE: Tools and methods for the Beilinson–Bloch–Kato leading term of Sym^5 h^1(176c2)(3)
+#+DATE: 2026-12-04
+#+STARTUP: showall
+
+* Scope and evidence key
+Tools/methods survey (not novelty). Target: 2x2 BB height matrix <A_i,B_j> of two
+codim-3 null-homologous cycles on E^5 (E = 176c2), or a p-adic/automorphic substitute in
+the determinant line AJ(A)∧AJ(B), vs L''(Sym^5E,3)/2.
+
+Evidence tags used below:
+- [CACHE-READ]  :: opening pages / abstract read from the local lit cache text this session.
+- [WEB-ABS]     :: abstract or arXiv/HTML page summary fetched this session (via WebFetch summary, not full read).
+- [WEB-SNIPPET] :: only search-engine snippets seen this session.
+- [BACKGROUND]  :: not consulted this session; from prior knowledge. Citation details to verify before use.
+Nothing below was read in full. All "transfer" paragraphs are inference.
+
+Cheap local facts checked this session (PARI 2.17.3 via nix):
+- ellglobalred conductor = 176; a_7(E) = -2 (so p = 7 is ordinary for E, hence Sym^5 is
+  Panchishkin-ordinary at 7); a_11(E) = +1 (split multiplicative at 11, as stated).
+- PARI has lfunsympow(E,m) (doc string only checked; bad-prime handling at the additive
+  prime 2 NOT checked — run lfuncheckfeq on lfunsympow(E,5) before trusting it).
+
+* 1. Archimedean / global BB heights of null-homologous cycles (numerical)
+
+** 1a. Bloch–de Jong–Sertöz, limit-MHS method  [WEB-ABS, HTML summary]
+- S. Bloch, R. de Jong, E. C. Sertöz, "Computing heights via limits of Hodge structures",
+  arXiv:2208.00017 (2022, v2 2023). Companion: "Heights on curves and limits of Hodge
+  structures", arXiv:2206.01220. General congruence: A. Beilinson, "Height pairing and
+  nearby cycles", arXiv:2301.02630.
+- Computes: BB height of a cycle Z on the special fibre of a nodal degeneration as the
+  height of a limit mixed Hodge structure (Hain biextension formula), modulo the Q-span of
+  log p for "potentially bad" primes (bad primes of the naive model, node discriminant,
+  primes in the norm of the deformation vector).
+- Worked examples: nodal quartic curve (ht(Z) ≈ 20.0034923922768, matched Magma canonical
+  height); *nodal cubic threefold*: Z = Λ1 − Λ2 (two rulings of the exceptional quadric),
+  codim 2 on the blown-up threefold, ht reduced to a Néron–Tate height on the genus-4
+  curve of lines through the node; ht(L_χ) ≈ 1.5338985286, archimedean Néron pairing
+  verified to 195 digits up to log 2 − log 5 − log 11.
+- Code: pipeline = PeriodSuite (Magma) + Griffiths–Dwork + Sage ore_algebra numerical
+  analytic continuation + rounding monodromy; no dedicated repo found.
+- Transfer: closest existing numerical pipeline involving cubic threefolds. Obstacle: it
+  handles H^{2k-1} of a degenerating *odd-dim hypersurface* (cycle in middle codim);
+  our class lives in H^5 of a 5-dimensional abelian variety, not H^3 of the cubic. One
+  would need either (i) a degeneration of the cubic threefold family whose induced
+  degeneration of F ⊂ JX carries A, or (ii) only the archimedean ingredient (period
+  matrices of the cubic → period lattice of JX ~ E^5). Rational log p ambiguity kills
+  direct comparison with 11.778 unless the bad primes are controlled.
+
+** 1b. Periods software  [WEB-ABS/WEB-SNIPPET]
+- E. C. Sertöz, "Computing periods of hypersurfaces", Math. Comp. 88 (2019), arXiv:1803.08068.
+  Code: https://github.com/emresertoz/PeriodSuite (Magma ≥2.23 + Sage ≥9). Notes cubic
+  threefolds run especially well.
+- P. Lairez, E. Pichon-Pharabod, P. Vanhove, "Effective homology and periods of complex
+  projective hypersurfaces", arXiv:2306.05263. Code: Sage package lefschetz-family (PyPI),
+  gives effective integral homology + periods (successor of Lairez numperiods).
+- P. Lairez, E. C. Sertöz, "A numerical transcendental method in algebraic geometry",
+  arXiv:1811.10634.
+- Transfer: computes the period matrix of H^3 of each cubic threefold to hundreds of digits,
+  hence the complex torus JX and its isogeny to E^5 numerically; this is the *input* for
+  any archimedean computation (complex AJ of A, Green currents with theta-function metrics).
+  It does not compute AJ of a codim-3 cycle by itself.
+
+** 1c. Heights of generalized Ceresa cycles on abelian varieties  [WEB-ABS, HTML summary]
+- K. Gu, "The Beilinson–Bloch heights of generalized Ceresa cycles", arXiv:2609.33223 (2026).
+- Statement: for V of pure dim d on abelian A/K, Ce(V) = ½(V − [−1]^*V),
+  h_{BB,F}(Ce(V)) = (−1)^d / ((2d+1)! [K:Q]) · Q̄^{2d+1} · [V×V],
+  Q = m^*L − p1^*L − p2^*L with canonical adelic metric (L symmetric ample). Unconditional
+  (uses Künnemann's admissible extensions after semistable base change). "Fourier type"
+  height = <Ce(V), F_L Ce(V)>_BB; Prop 5.3 relates it to the Lefschetz-type height by an
+  explicit constant for primitive classes; only Beauville component V_1 contributes.
+- No numerics, no explicit local decomposition in the paper.
+- Transfer (inference, high value): if A, B are (images under E^5 ~ JX of) cycles of the
+  form F − [−1]^*F (F = Fano surface, d = 2), then <A,A>, <B,B>, and by polarization
+  <A,B> (via Ce(F_1 + F_2) style sums, if the two cubics' Fano surfaces can be placed in the
+  same E^5) become arithmetic intersection numbers Q̄^5·[V×V] on A×A with *canonical* metrics.
+  Canonical metrics on Q (Poincaré-type) are explicit: archimedean via theta functions /
+  Riemann form on the period lattice from 1b; at 11 via the Tate-curve tropicalization
+  (see 2b); at good primes, intersection on the Néron model. Main obstacle: still a
+  5-fold arithmetic self-intersection on a 10-dim abelian variety; need to verify that the
+  Fourier/Lefschetz constant converts to the plain BB pairing on the Sym^5 isotypic part
+  and that only V_1 (the Sym^5-relevant piece?) survives.
+- Related: K. Künnemann, "Height pairings for algebraic cycles on abelian varieties",
+  Ann. Sci. ENS 34 (2001) 503–523, DOI 10.1016/S0012-9593(01)01068-0 [CACHE-READ abstract]:
+  unconditional BB pairing on abelian varieties (Fourier/Beauville decomposition).
+
+** 1d. Ceresa / Gross–Schoen height computations (curves)  [WEB-SNIPPET unless noted]
+- S.-W. Zhang, "Gross–Schoen cycles and dualising sheaves", Invent. Math. 179 (2010),
+  arXiv:0812.0371: height of GS cycle = ω̂^2 minus explicit local φ-invariants (graph/
+  archimedean). Template for "height = adelic self-intersection + computable local terms".
+- R. Wang, Leiden PhD thesis (2022), explicit height of a Gross–Schoen cycle of a plane
+  curve over Q with Sage+Magma; numerical sections reusable. (Leiden repository item 3480450.)
+- R. de Jong (2018), archimedean contribution to GS heights via Zhang's φ, λ invariants.
+- J. Laga, A. Shnidman, "Ceresa cycles of bielliptic Picard curves", arXiv:2312.12965:
+  BB height of Ceresa = Néron–Tate height of an explicit point on an elliptic curve.
+  Transfer: if A or B arises from a correspondence factoring through a curve, a reduction
+  to Néron–Tate heights may exist (as in Bloch–de Jong–Sertöz Thm 5.1). Worth checking
+  whether the Fano-surface cycle on JX reduces, via the conic-bundle/curve of lines through
+  a point, to a curve-level height.
+- Gao, Zhang, "Heights of Ceresa and Gross–Schoen cycles", arXiv:2407.01304 (theory).
+- J. Ellenberg, A. Logan, P. Srinivasan, "Certifying nontriviality of Ceresa classes of
+  curves", arXiv:2412.02015 [CACHE-READ abstract]: Frobenius-based certificate of non-torsion
+  ℓ-adic Ceresa class. Already superseded by the 7-adic AJ basis in hand.
+- A. Shnidman, N. Sweeting, "Griffiths non-vanishing in families of triple products of
+  curves", arXiv:2612.00332 [CACHE-READ abstract], tropical Ceresa class: relevant for 2b.
+- Buhler–Schoen–Top, "Cycles, L-functions and triple products of elliptic curves",
+  J. reine angew. Math. 492 (1997) 93–133: 1-cycles on E^3, L(Sym^3)·L(E)^2 order of
+  vanishing evidence; [WEB-SNIPPET] says little numerical evidence when order > 1. Useful
+  only as a precedent; no heights computed numerically as far as snippets show.
+
+** 1e. Hodge-theoretic height theory for higher cycles
+- J. I. Burgos Gil, S. Goswami, G. Pearlstein, "Height pairing on higher cycles and mixed
+  Hodge structures", PLMS (2022), DOI 10.1112/plms.12443 [CACHE-READ abstract]: archimedean
+  height as an invariant of a biextension MHS. Theory only.
+- Hain, "Biextensions and heights associated to curves of odd genus", Duke 1990 [BACKGROUND]:
+  the biextension-height formula used by Bloch–de Jong–Sertöz.
+- Bloch, "Height pairings for algebraic cycles", JPAA 34 (1984); Beilinson, "Height pairing
+  between algebraic cycles" (1987); Gillet–Soulé arithmetic intersection [BACKGROUND].
+
+* 2. Non-archimedean local heights
+
+** 2a. Tropical / δ-form formula  [WEB-SNIPPET]
+- J. I. Burgos Gil, W. Gubler, K. Künnemann, "A tropical formula for non-archimedean local
+  heights", arXiv:2512.07431 (2025): local heights via the star product on a tropical toric
+  variety (δ-forms, Lagerberg currents).
+- W. Gubler, K. Künnemann, "A tropical approach to non-archimedean Arakelov geometry",
+  arXiv:1406.7637.
+- Transfer: at p = 11, E^5 is a product of Tate curves, totally degenerate; its Berkovich
+  skeleton is the real torus R^5/Λ with Λ = (log|q_E|)·Z^5 (up to isogeny), and canonical
+  metrics on symmetric line bundles are tropical quadratic forms. Local height at 11 of
+  Gu's Q̄^5·[V×V] would reduce to a tropical intersection computation on the skeleton once
+  the tropicalizations of A, B (images of the Fano surfaces) are known. Obstacle: need the
+  cubic threefolds' reduction at 11 and the tropicalization of F; if the cubics have good
+  reduction at 11 while JX ~ E^5 is totally degenerate there, the isogeny cannot be defined
+  over Z_11 integrally in a naive way — check.
+- Nakayama, "Asymptotics of local height pairing", arXiv:2512.22551 [WEB-SNIPPET]: local
+  pairing = intersection of closures on a model in the good-reduction case.
+
+** 2b. Good primes
+- Intersection numbers of closures on smooth models (Néron model of E^5). Contribution
+  is log p times an integer; for a global comparison these are the "rational log p"
+  ambiguity terms of 1a.
+
+* 3. p-adic Abel–Jacobi maps and p-adic heights
+
+** 3a. Nekovář p-adic heights  [CACHE-READ abstract]
+- J. Nekovář, "On p-adic height pairings", Séminaire de Théorie des Nombres Paris 1990–91,
+  Progr. Math. 108 (1993), DOI 10.1007/978-1-4757-4271-8_8: p-adic height on Selmer groups
+  of p-adic Galois reps, conditional on purity at bad places (here at 2 and 11).
+- Nekovář, "Selmer complexes", Astérisque 310 (2006) [BACKGROUND]: derived/Selmer-complex
+  height; p-adic BSD-type leading terms.
+- Transfer: directly defines <AJ(A),AJ(B)>_7 on the 7-adic Selmer lattice already in hand
+  (7 ordinary). Main obstacle: explicit computation needs local splittings at 7 (ordinary
+  filtration, Panchishkin subspace of Sym^5 V_7) plus the local component at 2 (additive)
+  and 11 (Steinberg, where a p-adic height can pick up an L-invariant-type term).
+
+** 3b. Besser finite-polynomial / syntomic AJ  [WEB-SNIPPET]
+- A. Besser, "A generalization of Coleman's p-adic integration theory", Invent. Math. 142
+  (2000); "Syntomic regulators and p-adic integration I/II", Israel J. Math. 120 (2000)
+  [BACKGROUND].
+- A. Besser, D. Loeffler, S. L. Zerbes, "Finite polynomial cohomology for general
+  varieties", Ann. Math. Québec 40 (2016), arXiv:1405.7527: p-adic AJ/regulators without
+  good-reduction hypotheses; designed for curves and products of curves (so E^5).
+- Huang, Wu, "Finite polynomial cohomology with coefficients", arXiv:2209.10289.
+- Transfer: p-adic AJ of A at p = 7 = Coleman-type integral of de Rham classes in
+  F^3 H^5_dR(E^5)^{Sym^5} over A; E^5 has good ordinary reduction at 7 so the classical
+  crystalline setting applies. Main obstacle: no software for codim-3 cycles on 5-folds;
+  would need Kedlaya-type Frobenius on H^1_dR(E) (available: Magma/Sage
+  hyperelliptic Frobenius) tensored up to Sym^5, plus an explicit primitive on A.
+
+** 3c. Darmon–Rotger diagonal cycles and their numerics  [WEB-SNIPPET + CACHE-READ]
+- Darmon, Rotger, "Diagonal cycles and Euler systems I: a p-adic Gross–Zagier formula",
+  Ann. Sci. ENS 47 (2014) [BACKGROUND]: p-adic AJ of GKS cycles = Garrett–Rankin triple
+  p-adic L-value outside interpolation.
+- Darmon, Daub, Lichtenstein, Rotger, "Algorithms for Chow–Heegner points via iterated
+  integrals", Math. Comp. 84 (2015) 2505–2547 (appendix W. Stein): complex-analytic
+  algorithm, all rank-1 curves N < 100. Draft "Effective computation of iterated integrals
+  and Chow–Heegner points on triple products" (wstein.org).
+- A. Lauder, "Efficient computation of Rankin p-adic L-functions", arXiv:1310.4421; Lauder,
+  "Computations with classical and p-adic modular forms", LMS JCM 14 (2011) 214–231
+  (overconvergent ordinary projection, polynomial in p, N, precision). Vonk's Magma code
+  (p = 2, 3 extension): https://pub.math.leidenuniv.nl/~vonkjb/code/tadic/tadic.html.
+- Darmon, Lauder, Rotger, "Stark points and p-adic iterated integrals attached to modular
+  forms of weight one", Forum Math. Pi 3 (2015), DOI 10.1017/fmp.2015.7 [CACHE-READ abstract]:
+  p-adic iterated integrals as p-adic avatars of a double zero at centre; numerics via Lauder.
+- F. Gatti, X. Guitart, "On the elliptic Stark conjecture in higher weight", Publ. Mat. 64
+  (2020) 577–619, DOI 10.5565/PUBLMAT6422009 [CACHE-READ abstract].
+- Symmetric triple product p-adic L / extension of Lauder to nearly overconvergent and
+  non-zero slope: arXiv:2211.14111 [WEB-SNIPPET].
+- Transfer: these tools are for GL2×GL2×GL2. Sym^5 does not occur in a GL2 triple product
+  of forms attached to E (f⊗f⊗f gives Sym^3 ⊕ 2·Sym^1). So they apply only as templates;
+  see 4c for a group where Sym^5 does occur.
+
+** 3d. Bertolini–Darmon–Prasanna generalized Heegner cycles  [BACKGROUND]
+- BDP, "Generalized Heegner cycles and p-adic Rankin L-series", Duke 162 (2013); p-adic AJ
+  of GHCs on Kuga–Sato × CM-power via Coleman integration; numerics in BDP "Chow–Heegner
+  points on CM elliptic curves". Transfer: only for CM/anticyclotomic settings; E is non-CM.
+
+* 4. Rank-two / determinant-line formulas
+
+** 4a. Elliptic Stark / generalized Kato classes (rank 2)  [WEB-SNIPPET]
+- Darmon, Rotger, "Elliptic curves of rank two and generalised Kato classes", Res. Math.
+  Sci. 3 (2016), DOI 10.1186/s40687-016-0073-x: p-adic L-value off centre = 2x2 regulator
+  of p-adic logs of global points (Mordell–Weil rank 2).
+- F. Castellà, M.-L. Hsieh, "On the non-vanishing of generalized Kato classes for elliptic
+  curves of rank 2", Forum Math. Sigma (2022), arXiv:1809.09066: leading term of an
+  anticyclotomic p-adic L via derived p-adic height and enhanced regulator.
+- Castellà, arXiv:2204.09608 (CM rank 2), arXiv:2312.01481 (via Howard derived heights).
+- T. Sano, "Derived Bockstein regulators and anticyclotomic p-adic BSD", arXiv:2308.08875
+  [CACHE-READ abstract]: general descent formalism with Nekovář-style derived regulators.
+- Bertolini, Darmon, "Derived heights and generalized Mazur–Tate regulators", Duke 76 (1994);
+  "Derived p-adic heights", AJM 117 (1995) [BACKGROUND].
+- Transfer: the "rank-two determinant" philosophy is exactly the target (det of a 2x2
+  matrix of p-adic AJ/log values vs a p-adic L-value). Sano's descent formalism is the
+  most portable piece: it is stated for general Selmer complexes, so it could in principle
+  give "L_p leading term = det(derived height/regulator)" for Sym^5 V_7 if a 7-adic L-function
+  and an Euler-system-type class existed. Obstacle: no Euler system for Sym^5 is known.
+
+** 4b. Bertolini–Seveso–Venerucci  [WEB-SNIPPET]
+- "Reciprocity laws for balanced diagonal classes", Astérisque 434 (2022) 77–174;
+  "Balanced diagonal classes and rational points on elliptic curves", Astérisque 434,
+  175–201 (multiplicative reduction at p!). Same GL2-triple caveat.
+
+** 4c. Groups where Sym^5 occurs in an L-function with cycles  [inference + WEB-ABS]
+- GSp4×GL2×GL2: Loeffler, Zerbes, "P-adic L-functions and diagonal cycles for GSp(4)×GL(2)
+  ×GL(2)", arXiv:2011.15064 (largely conjectural framework). With Π = Ramakrishnan–Shahidi
+  Sym^3 lift of f to GSp4 and σ1 = σ2 = f:
+  spin(Sym^3 f) ⊗ f ⊗ f = Sym^3⊗(Sym^2 ⊕ 1) = Sym^5 ⊕ Sym^3 ⊕ Sym^1 ⊕ Sym^3 (degree 16).
+  So L(Sym^5 E, s) is a factor of a GSp4×GL2×GL2 L-function; diagonal cycles there are
+  candidates related to A, B. Obstacle: the other factors (Sym^3, Sym^1) change the total
+  vanishing order and the interpolation range; framework conjectural.
+- U(3)×U(4) arithmetic GGP: Sym^2 ⊗ Sym^3 = Sym^5 ⊕ Sym^3 ⊕ Sym^1. Li–Liu ("Chow groups
+  and L-derivatives of automorphic motives for unitary groups", Ann. of Math. 194 (2021),
+  arXiv:2006.06139; II arXiv:2101.09485) and Disegni–Liu ("A p-adic arithmetic inner product
+  formula", arXiv:2204.09239) are *first-derivative* formulas; since L(Sym^5) alone already
+  has order 2 at the centre, they cannot give L'' directly. Recorded as a negative.
+  (A "Disegni–Zhang GGP cycles and p-adic L" paper was asked about; search did not find it.)
+
+* 5. L-side computation
+
+- PARI/GP lfunsympow(E,m), lfun, lfunorderzero, lfuncheckfeq (Dokchitser-type algorithm,
+  Belabas–Cohen implementation). Checking the functional equation numerically is the
+  standard sanity check on bad Euler factors (here 2: additive; 11: Steinberg, Sym^5 local
+  factor (1 − 11^{?}T)^{-1}).
+- Magma LSeries with symmetric powers (Watkins) [BACKGROUND].
+- P. Martin, M. Watkins, "Symmetric powers of elliptic curve L-functions", ANTS VII (2006),
+  arXiv:math/0604095 [CACHE-READ abstract]: functional-equation checks, central vanishing
+  frequencies, Bloch–Kato quotients for Sym^n; includes bad-prime local data recipes.
+- Rigorous enclosures: no Sym^n-specific rigorous code located this session. Options:
+  Arb/FLINT-based evaluation with explicit tail bounds (Booker's rigorous L-function
+  methods; Farmer–Koutsoliotas–Lemurell) [BACKGROUND]. For the order-2 claim, rigor needs
+  L(3) = 0 proved (root number + L'(3)=0 forced by sign? sign is +1 for even order; so
+  L(3) = 0 must itself be certified, e.g. via an algebraicity/critical-value argument —
+  s = 3 is critical for Sym^5 h^1, so L(3)/Ω is rational and can be certified 0 by bounding).
+- p-adic L-functions: Sym^5 f is on GL6 (Newton–Thorne, arXiv:1912.11261, 2009.07180
+  [cached]) and is symplectic, hence has a Shalika model. GL(2n) Shalika p-adic L-functions:
+  Dimitrov–Januszewski–Raghuram (Compositio, ordinary), Barrera Salazar–Dimitrov–Williams
+  "On p-adic L-functions for GL(2n) in finite slope Shalika families" arXiv:2103.10907;
+  Rockwood plus/minus; Dimitrov–Jorza parahoric arXiv:2508.08176. Since s = 3 is the
+  unique critical point and 7 is ordinary, these constructions should (inference) give a
+  7-adic L-function for Sym^5 E interpolating L(Sym^5 E ⊗ χ, 3). Obstacle: not computable
+  in practice (no GL6 modular-symbol software); theory-only.
+- Loeffler–Zerbes, "On the Bloch–Kato conjecture for the symmetric cube", arXiv:2005.04786
+  [CACHE-READ abstract]: Euler-system route for Sym^3 rank 0; no Sym^5 analogue.
+
+* 6. Tamagawa / local factors for symmetric powers
+
+- N. Dummigan, M. Watkins, "Critical values of symmetric power L-functions", PAMQ 5 (2009)
+  127–161, DOI 10.4310/PAMQ.2009.v5.n1.a4 [CACHE-READ abstract]: canonical Deligne period
+  for Sym^n, numerical L/Ω factorizations compared with Tamagawa bounds. Directly gives the
+  period normalization needed for "L''(3)/(2Ω)".
+- N. Dummigan, "Tamagawa factors for certain semi-stable representations", Bull. LMS (2005)
+  [WEB-SNIPPET]: extends Bloch–Kato local Tamagawa computation to semistable case; applies
+  to symmetric powers of E with multiplicative reduction -> the p = 11 factor here.
+- Dummigan, "Symmetric square L-functions and Shafarevich–Tate groups", Exp. Math. 10 (2001);
+  Exp. Math. 11 (2002) pp. 457–464 [WEB-SNIPPET].
+- Dummigan, Stein, Watkins, "Constructing elements in Shafarevich–Tate groups of modular
+  motives" (2003) [BACKGROUND].
+- Fontaine, Perrin-Riou, "Autour des conjectures de Bloch et Kato" (Motives, PSPM 55, 1994)
+  [BACKGROUND]: local factors, Tamagawa measures.
+- Martin–Watkins (above) for Bloch–Kato quotients numerics.
+- Obstacle: p = 2 is additive with conductor 2^4; local Tamagawa of Sym^5 at 2 needs the
+  inertia action (potentially good reduction over a ramified extension) — no packaged
+  tool located.
+
+* Ranking (top 5 for this problem)
+1. Gu, arXiv:2609.33223 (+ Künnemann 2001) — height of F − [−1]^*F as Q̄^5·[V×V] with
+   canonical metrics. First concrete use: check whether A and B are generalized Ceresa
+   cycles Ce(F) of the two Fano surfaces (pushed to E^5); if yes, rewrite <A,A>, <B,B>,
+   <A,B> as explicit adelic intersection numbers and identify the Fourier→BB constant.
+2. Bloch–de Jong–Sertöz arXiv:2208.00017 + PeriodSuite / lefschetz-family — only working
+   numerical BB-height pipeline touching cubic threefolds. First concrete use: compute
+   period matrices of both cubic threefolds to ~200 digits and confirm the numerical
+   isogeny JX ~ E^5; this is the input for every archimedean term.
+3. Nekovář p-adic heights + Besser–Loeffler–Zerbes FP cohomology at p = 7 (ordinary).
+   First concrete use: compute the 7-adic AJ images of A, B in D_cris(Sym^5 V_7)/Fil^3 via
+   Kedlaya Frobenius on H^1_dR(E) tensored to Sym^5, then the 2x2 7-adic height det.
+4. Burgos–Gubler–Künnemann arXiv:2512.07431 (tropical local heights) — the 11-adic local
+   term on the product of Tate curves. First concrete use: tropicalize F ⊂ E^5 at 11 and
+   evaluate the 11-local part of Q̄^5·[V×V] on the skeleton R^5/Λ.
+5. Dummigan–Watkins PAMQ 2009 + Dummigan Bull. LMS 2005 + PARI lfunsympow — L-side
+   normalization (Deligne period, Tamagawa at 11, check of local factor at 2). First
+   concrete use: run lfuncheckfeq(lfunsympow(E,5)) and recompute L''(3)/(2Ω) with the
+   Dummigan–Watkins canonical period to fix the rational normalization to compare against.
+
+Not recommended (recorded negatives): GL2-triple-product tools (Darmon–Rotger, DLR,
+BSV, Castellà–Hsieh) do not see Sym^5 of a single non-CM curve; arithmetic GGP / Li–Liu /
+Disegni–Liu are first-derivative formulas and cannot reach an order-2 zero of L(Sym^5).
+GSp4×GL2×GL2 (Loeffler–Zerbes 2011.15064) is the only located framework where Sym^5
+occurs inside a diagonal-cycle L-function; it is conjectural.

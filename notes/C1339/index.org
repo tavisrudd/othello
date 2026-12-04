@@ -192,3 +192,32 @@ character is a unit. [Conditional] The global height and leading-term
 comparison remain open. The [[file:report--determinant-line-probe.org][determinant-line report]] identifies the
 cyclotomic Bockstein as the next test for a seven-adic regulator and
 retains the mixed local height at eleven for the real comparison.
+
+* TODO Stage 3a: Gu generalized-Ceresa height formula feasibility
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 08:40]
+:ID: org:01a241a0-d24c-70d3-86c1-ad540cd391bd
+:END:
+
+Source: supervisor tools search, [[file:literature-tools.org][literature-tools.org]] §1c
+(sub-agent read the abstract and HTML summary only). K. Gu, "The
+Beilinson–Bloch heights of generalized Ceresa cycles", arXiv:2609.33223,
+claims unconditionally, for V of pure dimension d on an abelian variety,
+h_{BB,F}(Ce(V)) = (-1)^d/((2d+1)![K:Q]) * Qbar^{2d+1}.[V x V],
+Ce(V) = (V - [-1]^*V)/2, Q = m^*L - p1^*L - p2^*L with canonical adelic
+metrics, and only the Beauville component V_1 contributes. Paper B's A, B
+are images of Fano surfaces minus their inversion images, projected to
+Sym^5: candidate generalized Ceresa cycles with d = 2.
+
+Read Gu in full (lit cache first). Decide, with proofs or exact failure
+points: (1) are A, B (before or after the Sym^5 projector) of the form
+Ce(V) up to the projector, and how does h(Pi D_i, Pi D_j) = h(D_i, Pi D_j)
+from Stage 1 interact with the formula; (2) does polarization give the
+mixed entry <A,B> (both cycles on one E^5, via the isogeny for A);
+(3) the exact constant converting Gu's Fourier-type height to the
+Beilinson–Bloch pairing in the Stage 1 normalization (Gu Prop 5.3);
+(4) is Qbar^5.[V x V] on E^10 computable in practice: archimedean part
+via theta/Riemann form, 11-adic via tropical (Burgos Gil–Gubler–Künnemann
+arXiv:2512.07431), other places. Ergodis first for any exact finite
+computation. Budget about two hours. Deliverable
+notes/C1339/report--ceresa-height-route.org with a go/no-go verdict.
