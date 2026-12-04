@@ -658,3 +658,36 @@ as triaged, re-run the replay index, commit, and report ready; no new
 cold read unless the supervisor asks; (2) then start Stage 6.
 
 [2026-12-04] The revised [[file:report--heights-consolidated.org][height-matrix theorem]] includes the dyadic normalization lemma, three-division identity and chart coverage, the curve-adjunction applications, Betti quotient and integral primal index. Numerical controls and conditional cost assumptions are identified separately. The historical [[file:triage--cold-heights-consolidated.org][triage]] identifies the exact snapshot read by the referee.
+
+** Supervisor review of Stage 6, 2026-12-04
+:PROPERTIES:
+:ID: org:01a2430b-835c-74c7-8bda-479259200b9b
+:ADDED: [2026-12-04 Fri 14:52]
+:END:
+Accepted (9d86a3a5e): the scalar modular Poisson route is refuted on two
+independent tests. Exact anchor at the self-reciprocal fibre z = 27: the
+mixed entry is zero and h(AA) = 243 h(BB) there. The 176c2 regulator stays
+open. Placement decision (Tavis, 2026-12-04): the consolidated heights work
+becomes a short standalone follow-up note, not part of Paper B; drafting
+waits until the archimedean route is settled or abandoned.
+
+* TODO Stage 6b: banana/sunrise check for the family route
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 15:00]
+:ID: org:01a2430b-835c-74c7-8bda-47914a984b16
+:END:
+
+Tavis approved 2026-12-04. Hypothesis (supervisor recollection, unverified):
+equal-mass banana integrals have Picard–Fuchs operators that are symmetric
+powers of the sunrise elliptic family (Sym^(l-1) for l loops), and their
+inhomogeneous terms are higher normal functions (Bloch–Kerr–Vanhove,
+arXiv:1406.2664; Bönisch–Fischbach–Klemm–Nega–Safari and related banana
+papers). Check: (1) is this correct, with sources read (lit cache first);
+(2) is 176c2, or a curve isogenous to it, a member of the sunrise family over
+X_1(6), or related to our X_0(3) pencil by a modular correspondence; (3) do the
+banana methods (inhomogeneous Picard–Fuchs solutions, modular
+parametrization, Eichler-type integrals) compute the projected Fano normal
+function of Stage 6, or its curvature, along our pencil? (4) can the
+z = 27 anchor serve as their boundary condition? Gate: a short report with
+a go/no-go for using banana technology for the archimedean entries. Budget
+about two hours.
