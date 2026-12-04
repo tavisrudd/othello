@@ -1,13 +1,37 @@
 {
   "bibliography": [
     {
+      "key": "AdriaensenBall2023",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
       "key": "Albert2026",
       "kind": "bibitem",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
     },
     {
+      "key": "BallDixon2021",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
+      "key": "ChatterjeeGhoshGurjarRaj2024",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
       "key": "CollinsSniady2006",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
+      "key": "CouvreurMarquezCorbellaPellikaan2017",
       "kind": "bibitem",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
@@ -31,7 +55,25 @@
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
     },
     {
+      "key": "DolgachevOrtland1988",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
+      "key": "EastinKnill2009",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
       "key": "Faber2023",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
+      "key": "GalganoHolweck2024",
       "kind": "bibitem",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
@@ -55,6 +97,12 @@
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
     },
     {
+      "key": "HowardMillsonSnowdenVakil2012",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
       "key": "HuffmanPless2003",
       "kind": "bibitem",
       "self_authored": false,
@@ -62,6 +110,18 @@
     },
     {
       "key": "KetkarKlappeneckerKumarSarvepalli2006",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
+      "key": "Loewy1986",
+      "kind": "bibitem",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+    },
+    {
+      "key": "MirandolaZemor2015",
       "kind": "bibitem",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
@@ -79,18 +139,32 @@
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
     },
     {
+      "key": "RuddAMERounding2026",
+      "kind": "bibitem",
+      "self_authored": true,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl",
+      "text": "Tavis Rudd. \\newblock Robust local-unitary rigidity of stabilizer ame states, 2026. \\newblock Revised manuscript, December 2026, Corollary 6.11."
+    },
+    {
       "key": "RuddAMEStabilizerRigidity2026",
       "kind": "bibitem",
       "self_authored": true,
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl",
-      "text": "Tavis Ru{\\relax dd}. \\newblock Local-unitary rigidity and quantitative rounding for stabilizer {AME} states. \\newblock \\url{https://doi.org/10.5281/zenodo.21681856}, 2026. \\newblock Companion preprint; sources at \\url{https://github.com/tavisrudd/ame-lu}."
+      "text": "Tavis Ru{\\relax dd}. \\newblock Robust local-unitary rigidity of stabilizer {AME} states. \\newblock \\url{https://doi.org/10.5281/zenodo.21681856}, 2026. \\newblock Companion preprint; sources at \\url{https://github.com/tavisrudd/ame-lu}."
     },
     {
       "key": "RuddClebsch2026",
       "kind": "bibitem",
       "self_authored": true,
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl",
-      "text": "Tavis Ru{\\relax dd}. \\newblock Reconstructing the {Clebsch} code and its golden orientation from its deep-hole syndrome locus. \\newblock Preprint, \\url{https://github.com/tavisrudd/clebsch-rigidity}, 2026."
+      "text": "Tavis Ru{\\relax dd}. \\newblock Reconstructing the {Clebsch} code from its deep-hole syndrome locus. \\newblock Preprint, \\url{https://github.com/tavisrudd/clebsch-rigidity}, 2026."
+    },
+    {
+      "key": "RuddEllipticHodge2026",
+      "kind": "bibitem",
+      "self_authored": true,
+      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl",
+      "text": "Tavis Rudd. \\newblock The integral hodge conjecture in codimension at most four for products of elliptic curves. \\newblock \\url{https://doi.org/10.5281/zenodo.24770027}, 2026."
     },
     {
       "key": "SayginelEtAl2025",
@@ -105,16 +179,17 @@
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
     },
     {
-      "key": "TanFiveQubit2026",
+      "key": "TansuwannontTakadaFujii2025",
       "kind": "bibitem",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
     },
     {
-      "key": "TansuwannontTakadaFujii2025",
-      "kind": "bibitem",
+      "key": "AdriaensenBall2023",
+      "kind": "bibtex",
       "self_authored": false,
-      "source": "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "On Additive {MDS} Codes with Linear Projections"
     },
     {
       "key": "AharonovBenOr2008",
@@ -143,6 +218,13 @@
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/refs.bib",
       "title": "Perturbation Bounds for (Nearly) Orthogonally Decomposable Tensors"
+    },
+    {
+      "key": "BallDixon2021",
+      "kind": "bibtex",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "The equivalence of linear codes implies semi-linear equivalence"
     },
     {
       "key": "BallLavrauw2019",
@@ -208,6 +290,13 @@
       "title": "Local Unitary Equivalence of Generic Multi-qubits Based on the {CP} Decomposition"
     },
     {
+      "key": "ChatterjeeGhoshGurjarRaj2024",
+      "kind": "bibtex",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "Characterizing and Testing Principal Minor Equivalence of Matrices"
+    },
+    {
       "key": "Coble1922",
       "kind": "bibtex",
       "self_authored": false,
@@ -220,6 +309,13 @@
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/refs.bib",
       "title": "Integration with Respect to the {Haar} Measure on Unitary, Orthogonal and Symplectic Group"
+    },
+    {
+      "key": "CouvreurMarquezCorbellaPellikaan2017",
+      "kind": "bibtex",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "Cryptanalysis of {McEliece} Cryptosystem Based on Algebraic Geometry Codes and Their Subcodes"
     },
     {
       "key": "DasuBurton2025",
@@ -269,6 +365,13 @@
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/refs.bib",
       "title": "Finite \\(p\\)-Irregular Subgroups of \\(\\operatorname{PGL}_2(k)\\)"
+    },
+    {
+      "key": "GalganoHolweck2024",
+      "kind": "bibtex",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "Graph states and the variety of principal minors"
     },
     {
       "key": "Gerardin1976",
@@ -341,6 +444,13 @@
       "title": "A Description of the Outer Automorphism of {{$S_6$}}, and the Invariants of Six Points in Projective Space"
     },
     {
+      "key": "HowardMillsonSnowdenVakil2012",
+      "kind": "bibtex",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "The geometry of eight points in projective space: representation theory, Lie theory and dualities"
+    },
+    {
       "key": "HuberGrassl2020",
       "kind": "bibtex",
       "self_authored": false,
@@ -397,11 +507,25 @@
       "title": "Three-way Arrays: Rank and Uniqueness of Trilinear Decompositions, with Application to Arithmetic Complexity and Statistics"
     },
     {
+      "key": "Loewy1986",
+      "kind": "bibtex",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "Principal minors and diagonal similarity of matrices"
+    },
+    {
       "key": "LyonsWalckBlanda2008",
       "kind": "bibtex",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/refs.bib",
       "title": "Classification of Nonproduct States with Maximum Stabilizer Dimension"
+    },
+    {
+      "key": "MirandolaZemor2015",
+      "kind": "bibtex",
+      "self_authored": false,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "Critical Pairs for the Product {Singleton} Bound"
     },
     {
       "key": "Pahari2026",
@@ -467,18 +591,32 @@
       "title": "Construction and Local Equivalence of Dual-Unitary Operators: From Dynamical Maps to Quantum Combinatorial Designs"
     },
     {
+      "key": "RuddAMERounding2026",
+      "kind": "bibtex",
+      "self_authored": true,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "Robust Local-Unitary Rigidity of Stabilizer AME States"
+    },
+    {
       "key": "RuddAMEStabilizerRigidity2026",
       "kind": "bibtex",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/refs.bib",
-      "title": "Local-Unitary Rigidity and Quantitative Rounding for Stabilizer {AME} States"
+      "title": "Robust Local-Unitary Rigidity of Stabilizer {AME} States"
     },
     {
       "key": "RuddClebsch2026",
       "kind": "bibtex",
       "self_authored": false,
       "source": "papers/mds_css_transversal_groups/refs.bib",
-      "title": "Reconstructing the {Clebsch} Code and Its Golden Orientation from Its Deep-Hole Syndrome Locus"
+      "title": "Reconstructing the {Clebsch} Code from Its Deep-Hole Syndrome Locus"
+    },
+    {
+      "key": "RuddEllipticHodge2026",
+      "kind": "bibtex",
+      "self_authored": true,
+      "source": "papers/mds_css_transversal_groups/refs.bib",
+      "title": "The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves"
     },
     {
       "key": "SayginelEtAl2025",
@@ -588,20 +726,28 @@
   ],
   "dir": "papers/mds_css_transversal_groups",
   "environment_counts": {
-    "corollary": 3,
-    "lemma": 4,
-    "proposition": 5,
-    "remark": 1,
-    "theorem": 7
+    "corollary": 5,
+    "lemma": 7,
+    "proposition": 14,
+    "remark": 5,
+    "theorem": 11
   },
   "labels": [
     {
       "environment": "corollary",
-      "label": "cor:computed-party-splitting"
+      "label": "cor:lu-lc-pencil"
     },
     {
       "environment": "corollary",
-      "label": "cor:lu-lc-pencil"
+      "label": "cor:pencil-frobenius-orbits"
+    },
+    {
+      "environment": "corollary",
+      "label": "cor:prime-power-transversal-group"
+    },
+    {
+      "environment": "corollary",
+      "label": "cor:transport-characteristics"
     },
     {
       "environment": "corollary",
@@ -609,11 +755,63 @@
     },
     {
       "environment": "equation",
+      "label": "eq:association-principal-minor"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:block-preservation"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:complementary-bracket-multiset"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:conductor-schur-dual"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:css-endomorphism-algebra"
+    },
+    {
+      "environment": "equation",
       "label": "eq:css-reduced-state"
     },
     {
       "environment": "equation",
+      "label": "eq:diagonal-duality-witness"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:dual-conductor-schur-square"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:duality-shears"
+    },
+    {
+      "environment": "equation",
       "label": "eq:equal-phase-css-state"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:frobenius-diagonal-sector"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:frobenius-gale-sector"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:frobenius-sector-disjointness"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:galois-sector-decomposition"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:holonomy-invariant-multiset"
     },
     {
       "environment": "equation",
@@ -625,11 +823,43 @@
     },
     {
       "environment": "equation",
+      "label": "eq:minimum-support-holonomy"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:pencil-y-orbit"
+    },
+    {
+      "environment": "equation",
       "label": "eq:permutation-contraction"
     },
     {
       "environment": "equation",
+      "label": "eq:projective-clifford-sequence"
+    },
+    {
+      "environment": "equation",
       "label": "eq:q13-values"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:reduced-stabilizer-state"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:regular-pencil-locus"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:site-propagation"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:six-point-linear-logical-group"
+    },
+    {
+      "environment": "equation",
+      "label": "eq:stabilizer-projector"
     },
     {
       "environment": "equation",
@@ -669,11 +899,27 @@
     },
     {
       "environment": "lemma",
+      "label": "lem:cross-ratio-field"
+    },
+    {
+      "environment": "lemma",
+      "label": "lem:holonomy-orbit-formula"
+    },
+    {
+      "environment": "lemma",
       "label": "lem:pauli-phase-correction"
     },
     {
       "environment": "lemma",
       "label": "lem:six-arc-self-association"
+    },
+    {
+      "environment": "lemma",
+      "label": "lem:transport-double-cosets"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:additive-conductor"
     },
     {
       "environment": "proposition",
@@ -688,8 +934,48 @@
       "label": "prop:frobenius-sector-divisors"
     },
     {
+      "environment": "proposition",
+      "label": "prop:mds-css-ame-dictionary"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:pencil-hermitian-gale"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:pencil-holonomy-recovery"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:pencil-projective-recovery"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:pencil-semilinear-intertwiners"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:site-dependent-realization"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:two-endomorphism-algebras"
+    },
+    {
+      "environment": "proposition",
+      "label": "prop:uniform-local-frames"
+    },
+    {
+      "environment": "remark",
+      "label": "rem:association-example"
+    },
+    {
       "environment": "remark",
       "label": "rem:clebsch-x-syndrome-boundary"
+    },
+    {
+      "environment": "",
+      "label": "sec:association"
     },
     {
       "environment": "",
@@ -701,7 +987,15 @@
     },
     {
       "environment": "",
+      "label": "sec:holonomy-certificate"
+    },
+    {
+      "environment": "",
       "label": "sec:invariants"
+    },
+    {
+      "environment": "",
+      "label": "sec:lift-refinements"
     },
     {
       "environment": "",
@@ -717,7 +1011,15 @@
     },
     {
       "environment": "",
+      "label": "sec:pencil-calculations"
+    },
+    {
+      "environment": "",
       "label": "sec:scalar-certificates"
+    },
+    {
+      "environment": "",
+      "label": "sec:six-point-example"
     },
     {
       "environment": "",
@@ -726,6 +1028,26 @@
     {
       "environment": "",
       "label": "sec:verification"
+    },
+    {
+      "environment": "",
+      "label": "subsec:additive-labels"
+    },
+    {
+      "environment": "",
+      "label": "supplementary-party-splitting-examples"
+    },
+    {
+      "environment": "table",
+      "label": "tab:verification-status"
+    },
+    {
+      "environment": "theorem",
+      "label": "thm:additive-label-groups"
+    },
+    {
+      "environment": "theorem",
+      "label": "thm:association-css"
     },
     {
       "environment": "theorem",
@@ -738,6 +1060,10 @@
     {
       "environment": "proposition",
       "label": "thm:fixed-copy-boundary"
+    },
+    {
+      "environment": "theorem",
+      "label": "thm:h3-party-extension"
     },
     {
       "environment": "theorem",
@@ -757,6 +1083,10 @@
     },
     {
       "environment": "theorem",
+      "label": "thm:minimum-support-transitions"
+    },
+    {
+      "environment": "theorem",
       "label": "thm:q13-lu"
     },
     {
@@ -767,6 +1097,8 @@
   "main": "papers/mds_css_transversal_groups/main.tex",
   "manifest_labels": [
     "thm:dictionary",
+    "thm:association-css",
+    "eq:association-principal-minor",
     "prop:diagonal-multiplier-line",
     "thm:diagonal-isodual-transversal-group",
     "thm:lu-lc-rigidity",
@@ -784,31 +1116,38 @@
     "thm:q13-lu",
     "thm:fixed-copy-boundary",
     "thm:transport-divisor",
-    "cor:computed-party-splitting",
-    "lem:conic-matchings"
+    "thm:h3-party-extension",
+    "supplementary-party-splitting-examples",
+    "lem:conic-matchings",
+    "lem:cross-ratio-field",
+    "prop:additive-conductor",
+    "thm:additive-label-groups",
+    "cor:prime-power-transversal-group",
+    "prop:pencil-hermitian-gale",
+    "prop:pencil-semilinear-intertwiners"
   ],
   "paper": "mds_css_transversal_groups",
   "pdfs": [
     {
-      "bytes": 210987,
-      "pages": 23,
+      "bytes": 314307,
+      "pages": 39,
       "path": "papers/mds_css_transversal_groups/mds-css-transversal-groups.pdf",
-      "sha256": "4906d7a17f9a5266eae51cb7af106795b41536ee32420103ec61dc02e1d1f4c3"
+      "sha256": "7ec7a67452f7536563d33934b091196a7920cc71a65eb52df314c5b12dfce975"
     }
   ],
   "schema_version": 1,
   "sources": [
     {
       "path": "papers/mds_css_transversal_groups/main.tex",
-      "sha256": "dfd8e10b0a67a4e9bd4bcfa39b7794368c7e656e24b028e9bc8ac4cdb6f41c1e"
+      "sha256": "b03005e7ccb6036ce8bc6af96fdbe089cf4303cb60f013ccbfe09da12521be39"
     },
     {
       "path": "papers/mds_css_transversal_groups/figures/03-symmetry-groups.tex",
-      "sha256": "6c06fe0094c53218d86ad8009624c33eae9f2aaccd5a6faa4574c0e200a83bd0"
+      "sha256": "f5d4bed4dbbcf93c97a395c96c215ec01025eac031ca2afd1ae6aa93ce186270"
     },
     {
       "path": "papers/mds_css_transversal_groups/figures/06-pencil-quotient.tex",
-      "sha256": "ead89342e9106fd15a0cb3678e13ad1af24578d6eda78caaffe5647a567c871a"
+      "sha256": "4f8bf116dad0cbf33e4fcb0825cdd09c603542aea3200fac8759c9ea381fb523"
     },
     {
       "path": "papers/mds_css_transversal_groups/frontmatter/index-terms.tex",
@@ -816,51 +1155,67 @@
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/01-introduction.tex",
-      "sha256": "c429f67a39bcee1bda4abcebc3005745e9503281b1afa5ff848d6525ebc4f4e3"
+      "sha256": "6bc451d6f8d620aad440b4d0a75df602948f8631a94915d0fd0e7bfe22d28f02"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/02-geometry-ame-dictionary.tex",
-      "sha256": "5904ec62cf3e56e71bfbc00e0b66c467e2610c34449a0709f11cd4e90e8d5d0f"
+      "sha256": "134e64980c72dc9101cc00798d3d8148d1475dcffe4881de51405e3f2af679f9"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/03-diagonal-isoduality.tex",
-      "sha256": "3e348398c4715ebf3cea85babf394c625b04adf9eeb2adbca87433180ffec011"
+      "sha256": "fb044d93b9996fed1ebb2e2fbbd6b31975e201395feea7788f01af74b74bfd3b"
     },
     {
-      "path": "papers/mds_css_transversal_groups/sections/04-pencil-classification.tex",
-      "sha256": "808e86a9bb41691e95b4b0ed7350513b0cb8dd4f95bcaf1df22cde8418200d5d"
+      "path": "papers/mds_css_transversal_groups/sections/03-association.tex",
+      "sha256": "f3c4cbc572af016e952b59d6454240a6365e31c81f2968f18c759aaacc77ba4e"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/05-logical-clifford-phase.tex",
-      "sha256": "d15a1b2420a778d76d9f579e81d70f4feb32eb71b8c50e4549898139cc529c51"
+      "sha256": "b04dc852fc2a0d858142f3f9c9d08a8ecaca513d8e20f0348c0058311a95b22a"
+    },
+    {
+      "path": "papers/mds_css_transversal_groups/sections/04-pencil-classification.tex",
+      "sha256": "d98b2d075750a71a627e747b907f042fe3b5c87cb7d59ae2229c92d97bbe8533"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/06-lu-invariants.tex",
-      "sha256": "9e638aa4b2ff7aca0e9366054356aa237b6d38f9e408e13b204cfcf048953f50"
-    },
-    {
-      "path": "papers/mds_css_transversal_groups/sections/08-verification-boundary.tex",
-      "sha256": "bbfbac06eadb13ddfecfc6ee5434049a22fcbb63007880c0b5d27fcc3fe1088d"
+      "sha256": "6f1b295cf81e9623c989f2cebdb3eb8a777ee0f2ea4c710748dfa5165a6dd678"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/07-conclusion.tex",
-      "sha256": "76918e3f8d03c557c23f10e3066d54343fc208e9e66edfc2d1bd4670624fecca"
+      "sha256": "a8cc274d6d628d32287175561e6f36e2e6796bfbde008d42008b0127d4d4e6a0"
+    },
+    {
+      "path": "papers/mds_css_transversal_groups/sections/11-lift-refinements.tex",
+      "sha256": "c3f8520f7da7b509e0241e67cf7a4f71b6671b3df28c40e5e026bd48a3a59e5f"
+    },
+    {
+      "path": "papers/mds_css_transversal_groups/sections/13-pencil-calculations.tex",
+      "sha256": "bcf603247b8d41aeb43442879cd75760917c77dcdfac0b30c7773e695b4a4120"
+    },
+    {
+      "path": "papers/mds_css_transversal_groups/sections/12-six-point-syndrome-example.tex",
+      "sha256": "94e73d404623d5f590b760673cd29c7898d8449db0d1b6111f6e99c7d657ffc1"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/10-scalar-certificates.tex",
-      "sha256": "58abf5d92a1e3eae920ebad4e66a938852a51ef003e26ed6b797357b4622eb1a"
+      "sha256": "e3a22d25cb651b59794ccec391f11a9d86a5818890af0703647193fc2839fbfc"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/07-transport-sheaf.tex",
-      "sha256": "273f370f80635ce0628851931982d0cbda697bdb26ca8dd8eadfe4aa5add7b0d"
+      "sha256": "937218c855ae5dd511e7f1f398b80b25494e12a4faa334b6149e0f5521c993b1"
     },
     {
       "path": "papers/mds_css_transversal_groups/sections/09-party-extensions.tex",
-      "sha256": "b6c3b05dd5e4e707dbf009eaf573b6a1f9bf255a6643a58c82cfb731595ac9d1"
+      "sha256": "16f8faa639ea13909815571332eb22e98f7b2ac282236676554d97dab31f436a"
+    },
+    {
+      "path": "papers/mds_css_transversal_groups/sections/08-verification-boundary.tex",
+      "sha256": "0058dfa595f0bb453255d1945c631bb81f7d7c07062643e4610cae789567f8bd"
     }
   ],
-  "title": "Diagonal Isoduality and Transversal Clifford Groups of MDS--CSS Codes",
-  "title_normalized": "diagonal isoduality and transversal clifford groups of mds-css codes",
+  "title": "Exact Transversal Logical Groups of Quantum MDS--CSS Codes",
+  "title_normalized": "exact transversal logical groups of quantum mds-css codes",
   "untracked_bibliography": [
     "papers/mds_css_transversal_groups/mds-css-transversal-groups.bbl"
   ]

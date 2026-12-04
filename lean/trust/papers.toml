@@ -121,6 +121,7 @@ lane = "ame-lu"
 adopted_labels = [
   "prop:diagonal-multiplier-line",
   "thm:diagonal-isodual-transversal-group",
+  "thm:association-css",
   "lem:six-arc-self-association",
   "thm:lc-pencil",
   "cor:lu-lc-pencil",
@@ -139,6 +140,10 @@ lean_terminals = [
   "RelativeConicArcs.AMELU.exists_pauliLabel_pairing_eq_dual",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalDualityMultiplierSpace_finrank_eq_zero_or_one",
+  "RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor",
+  "RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq",
+  "RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns",
+  "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq",
   "RelativeConicArcs.AMELU.isDiagonallyIsodual_iff_finrank_eq_one",
   "RelativeConicArcs.AMELU.diagonalDuality_existsUnique_unit_smul_eq",
   "RelativeConicArcs.AMELU.fixedPartyProjectiveTransversal_eq_affineSpecialLinear_or_splitTorus",
