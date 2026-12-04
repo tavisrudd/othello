@@ -883,6 +883,13 @@ terminals = [
   "RelativeConicArcs.AMELU.systematicRowCode_equivalent_of_diagonalSimilarity",
   "RelativeConicArcs.AMELU.systematicDualCode_equivalent_of_transposeDiagonalSimilarity",
   "RelativeConicArcs.AMELU.systematicRowCode_equivalent_or_dual_of_proportional",
+  "RelativeConicArcs.AMELU.exists_row_column_scaling_of_markedDiagonallyEquivalent",
+  "RelativeConicArcs.AMELU.systematicAssociationCoordinate_row_column_scaling",
+  "RelativeConicArcs.AMELU.det_ne_zero_of_markedDualCode_equivalent",
+  "RelativeConicArcs.AMELU.systematicAssociationCoordinate_galeDual_scaling",
+  "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedEquivalent",
+  "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedDualEquivalent",
+  "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_markedEquivalent_or_dual",
   "RelativeConicArcs.AMELU.diagonalMultiplier_ne_zero_at",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_finrank_le_one",
   "RelativeConicArcs.AMELU.diagonalMultiplierSpace_self_eq_span_one",
@@ -973,6 +980,41 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.MDSCSSTransversalGeometryAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.exists_row_column_scaling_of_markedDiagonallyEquivalent"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociationCoordinate_row_column_scaling"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.det_ne_zero_of_markedDualCode_equivalent"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociationCoordinate_galeDual_scaling"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedEquivalent"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_proportional_of_markedDualEquivalent"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_markedEquivalent_or_dual"
+gates = ["RelativeConicArcs.Gates.MDSCSSTransversalGeometry"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.mem_systematicRowCode_iff"

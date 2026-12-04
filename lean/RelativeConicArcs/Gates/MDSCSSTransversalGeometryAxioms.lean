@@ -11,7 +11,8 @@ the diagonal multiplier line and nullity test, the exact fixed-party carrier
 dichotomies with their generalized Reed--Solomon and order-16464 instances,
 the systematic block orbit, signed association coordinates, principal-minor
 identities, crossing ranks, the marked equivalence deductions from matrix
-similarity and reconstruction, the coset and syndrome geometry, the admitted-pencil quotient and its
+similarity and reconstruction, the fixed-field marked-equivalence criterion,
+the coset and syndrome geometry, the admitted-pencil quotient and its
 projective, local-Clifford, and local-unitary classifications, the
 Frobenius-sector divisors of the twisted pencil, the marginal-moment
 separator, the fixed-party logical phase, the four-copy separator at
@@ -102,6 +103,15 @@ open RelativeConicArcs.AMELU
 #print axioms systematicRowCode_equivalent_of_diagonalSimilarity
 #print axioms systematicDualCode_equivalent_of_transposeDiagonalSimilarity
 #print axioms systematicRowCode_equivalent_or_dual_of_proportional
+
+-- Scaling of association coordinates and fixed-field marked equivalence.
+#print axioms exists_row_column_scaling_of_markedDiagonallyEquivalent
+#print axioms systematicAssociationCoordinate_row_column_scaling
+#print axioms det_ne_zero_of_markedDualCode_equivalent
+#print axioms systematicAssociationCoordinate_galeDual_scaling
+#print axioms systematicAssociation_proportional_of_markedEquivalent
+#print axioms systematicAssociation_proportional_of_markedDualEquivalent
+#print axioms systematicAssociation_proportional_iff_markedEquivalent_or_dual
 
 -- Exact fixed-party transversal carrier and its instances.
 #print axioms genericCSSLabel_lowerDualityShear

@@ -8,6 +8,7 @@ import RelativeConicArcs.AMELU.BalancedExchangeCardinality
 import RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates
 import RelativeConicArcs.AMELU.SystematicAssociationCutRank
 import RelativeConicArcs.AMELU.MarkedSystematicCodeEquivalence
+import RelativeConicArcs.AMELU.MarkedAssociationClassification
 import RelativeConicArcs.AMELU.EncoderTransversal
 import RelativeConicArcs.AMELU.SyndromeGeometry
 import RelativeConicArcs.Gates.AMELUPencilClassification
@@ -85,6 +86,11 @@ The closure carries, unconditionally:
   matrices implies marked diagonal equivalence of the underlying codes.
   Similarity after transposing the first association matrix instead gives
   marked diagonal equivalence to its Euclidean dual;
+* proportionality of the signed association coordinates under marked
+  diagonal equivalence of two systematic row codes or under equivalence
+  of the second to the Euclidean dual of the first. The two implications
+  hold in any half-length over the ground field, and the witness in the
+  dual case forces invertibility of the first systematic block;
 * the coset and syndrome geometry of translated equal-phase states: distinct
   cosets give orthogonal states, `Z`-type labels read the translation character,
   and every syndrome has exactly one minimum-weight representative supported on
@@ -112,10 +118,12 @@ conclusions from those arguments:
 * the projective, monomial, and local-Clifford classification of the admitted
   non-GRS pencil and its local-unitary consequence;
 * the marginal-moment separator, the fixed-party logical-phase kernel, and the
-  four-copy separator at `q = 13`; and
-* the deduction of marked equivalence or equivalence to the dual from
-  proportional signed coordinates, given the no-cut principal-minor
-  reconstruction statement as an explicit premise; and
+  four-copy separator at `q = 13`;
+* the equivalence between proportional signed coordinates and marked
+  equivalence up to duality for systematic row codes over a fixed field.
+  The first code is MDS with half-length at least two, and the implication
+  from proportionality uses no-cut principal-minor reconstruction as an
+  explicit premise; and
 * the transport determinant, rank, and orbit-geometry bridges.
 
 ## Computational method and trust boundary

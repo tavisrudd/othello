@@ -58,9 +58,17 @@ dual. Assuming the principal-minor reconstruction statement of Loewy's theorem
 as an explicit premise, the closure derives this dichotomy from a common
 nonzero proportionality scalar for the signed coordinates of two systematic
 generators. It assumes MDS parameters for the first code, and the nonzero
-base coordinate forces invertibility of the comparison block. Passing from
-classical code equivalence to quantum-state equivalence uses the manuscript's
-separate argument. The closure also proves the coset and syndrome geometry of
+base coordinate forces invertibility of the comparison block. Conversely,
+marked diagonal equivalence of the row codes makes all signed association
+coordinates proportional by a common nonzero scalar, even for singular
+systematic blocks. Equivalence to the Euclidean dual gives the same
+proportionality, with the equivalence itself forcing invertibility of the
+first block. Neither implication from code equivalence uses MDS parameters,
+a half-length bound, or principal-minor reconstruction. Together with the
+conditional forward implication, they give a fixed-field equivalence for a
+first systematic MDS code of half-length at least two, with arbitrary
+second systematic block. Passing from classical code equivalence to quantum-state
+equivalence uses the manuscript's separate argument. The closure also proves the coset and syndrome geometry of
 translated equal-phase states, the algebraic pencil quotient and its four-branch
 reduction, the Frobenius-sector divisors of the twisted pencil with their
 disjointness and field-automorphism equivariance, the marginal-moment algebra,
@@ -106,8 +114,8 @@ multiplier line and nullity test, the exact fixed-party carrier dichotomies
 with their generalized Reed--Solomon and order-16464 instances, the encoder
 conversions and equal-phase rigidity imported from the companion paper, the
 systematic block orbits, the signed association coordinates, principal-minor
-identities, crossing-rank formulas, and deductions from principal-minor
-reconstruction, the coset and syndrome
+identities, crossing-rank formulas, and both directions of the
+fixed-field marked-equivalence criterion, the coset and syndrome
 geometry, the admitted-pencil quotient and its
 classifications, the Frobenius-sector divisors, the marginal-moment separator,
 the fixed-party logical phase, the four-copy separator, the transport divisor,
