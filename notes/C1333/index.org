@@ -1,0 +1,65 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1333
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Author research brief 2026-12-03 extending Paper B (papers/sym5-fano-selmer, v0.1.0, DOI 10.5281/zenodo.24802771); brief text recorded in the card.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
+:ID: org:01a23e7c-311c-722a-91d4-b02732479dfc
+:ADDED: [2026-12-03 Thu 17:37]
+:END:
+#+title: C1333 — Parametric families of independent Fano higher cycles via z -> 729/z
+#+date: 2026-12-03
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a23e7c-311c-722a-91d4-b02681a9e363
+:ADDED: [2026-12-03 Thu 17:37]
+:END:
+
+Parametric families of independent Fano higher cycles via z -> 729/z
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a23e7c-311c-722a-91d4-b0257c13106e
+:ADDED: [2026-12-03 Thu 17:37]
+:END:
+
+Allowed paths: =notes/C1333/=. Read only: =papers/sym5-fano-selmer/=,
+=notes/C1305/= to =notes/C1308/=, =notes/C1322/=, =papers/elliptic-integral-hodge/=.
+
+Goal (brief item 3): decide whether the two reciprocal cycle constructions
+(z and 729/z) extend over a common positive-dimensional parameter space after
+base change; study their normal functions and infinitesimal invariants; prove
+generic independence (possibly via the finite-field graph functionals); and
+determine whether specialization gives infinitely many pairwise non-isogenous
+E with rank Griff^3(E^5) >= 2. Keep independence modulo algebraic
+equivalence, rational Abel-Jacobi independence and arithmetic Selmer
+independence separate. A family theorem outranks isolated examples.
+
+Lower priority, recorded here (brief items 4 and 5): the integral
+correspondence algebra on H^5(E^5) at 2, 3, 5 where the 1/5! projector fails
+(saturated lattice of the Sym^5 summand, the integral splitting obstruction,
+integral correspondences detecting Abel-Jacobi classes, other coefficient
+primes); and whether the other cubic-threefold families give independent
+geometric realizations of the same motive or new Selmer classes. Integral
+Hodge algebraicity does not make a rational projector integral.
+
+First deliverable: a scoping report with the exact family theorem, reusable
+results, missing lemmas, and the smallest decisive check.
+
+* TODO Parametric families of independent Fano higher cycles via z -> 729/z
+:PROPERTIES:
+:ID: org:01a23e7c-311c-722a-91d4-b024bdcc11d9
+:ADDED: [2026-12-03 Thu 17:37]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
