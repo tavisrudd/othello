@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1341
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1339 Stage 6/6b: the only remaining structural route to the archimedean means (Tavis 2026-12-04: pause, keep as open research card)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
 :ID: org:01a24311-97ea-7726-a3fd-d8469200f457
 :ADDED: [2026-12-04 Fri 14:59]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-04 Fri 16:31]
+  Agent: opus-5.5-medium
+  Session-ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
 :END:
 #+title: C1341 — Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
 #+date: 2026-12-04
@@ -28,7 +33,14 @@ Derive the normalized curvature source for the Fano height family on X_0(3) from
 :ADDED: [2026-12-04 Fri 14:59]
 :END:
 
-Allowed paths: notes/C1341/ only. Gate and budget to be set before dispatch; read-only inputs are notes/C1339/ and Paper B.
+Allowed paths: notes/C1341/ only. Read-only inputs: notes/C1339/ (Stages 4b,
+6, 6b reports, structure and tools literature maps), notes/C1333/, Paper B,
+papers/sym5-fano-heights/.
+
+Strategy (Tavis 2026-12-04, "back to that gap"): replace the
+eight-dimensional archimedean means by a one-dimensional problem on the
+base u-line of the reciprocal Fano family (genus 0, covering X_0(3)), and
+use the family's exact anchors as hard tests before trusting any number.
 
 * TODO Derive the normalized curvature source for the Fano height family on X_0(3) from the relative Fano chain, and solve from the z=27 CM anchor and the real zero arc to the 176c2 archimedean heights
 :PROPERTIES:
@@ -36,9 +48,35 @@ Allowed paths: notes/C1341/ only. Gate and budget to be set before dispatch; rea
 :ADDED: [2026-12-04 Fri 14:59]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Stage A (first gate; budget about three hours):
+1. Normal function by ODE. From the Stage 6 formula for the projected
+   normal function (nabla v_can = I e^5 dtau with the explicit I), write
+   the inhomogeneous Picard–Fuchs system L nu = g on the u-line, with
+   L the Sym^5 operator of the elliptic family, and g exact. Compute local
+   exponents and monodromy at every singular fibre exactly (Ergodis first
+   for the finite or exact parts). Solve numerically to at least 30 digits
+   (ore_algebra / Arb rigorous continuation, or PARI) at z = -11, z = 27
+   and along the real arc 5 < z < 729/5.
+2. Curvature. State and prove the exact curvature identity for the
+   archimedean local height of the pair family (Hain biextension metric;
+   the Stage 6 signed relative intersection form), in the C1339
+   normalization, including where the Stage 6 scalar density failed.
+3. Hard tests before any value. (a) The mixed local height must vanish on
+   the whole real zero arc: check that the Poisson data (curvature plus
+   harmonic part with the monodromy log coefficients) are consistent with
+   identically zero there, numerically at many points. (b) h(AA) =
+   243 h(BB) at z = 27. If either fails, stop and report: the normalization
+   is wrong.
+4. Only if both pass: the Green-function solution on P^1(u) with the log
+   coefficients at the singular fibres and the anchor constant(s); give
+   the three archimedean entries at z = -11 with error estimates, and
+   whatever extra anchor the diagonals need (e.g. a member where the Fano
+   cycle is symmetric, so Ce = 0, or a degeneration limit from limiting
+   mixed Hodge structure). Run the C1339 BSD recognition comparator if
+   six digits are reached.
+Gate: report plus bundle; tests (a) and (b) are the go/no-go. Custom
+kernels follow the standing rules. Report heavy before any run over
+about 15 minutes or 4 GiB.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
