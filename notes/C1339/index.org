@@ -148,3 +148,30 @@ reading that Dummigan–Watkins Lemma 3.4 as printed reverses the c_infty
 cases (affects the 2-part only). Stage 2 route is held for Tavis, together
 with an outside reviewer's suggestion of an automorphic element of the
 determinant line wedge^2 H^1_f.
+
+* TODO Stage 2: determinant-line feasibility probe
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 08:20]
+:ID: org:01a2418c-f16d-71e5-b059-37c974832ab3
+:END:
+
+Tavis approved 2026-12-04. Question: does any known or adaptable p-adic or
+automorphic construction give a rank-two (order-two) formula whose value
+is a 2x2 determinant of the Selmer classes, applicable to Sym^5 of 176c2
+at p = 7 (or another p)? Supervisor's lead to test, not a known fact:
+Darmon–Lauder–Rotger elliptic Stark (p-adic iterated integrals = 2x2
+determinant of p-adic logs where the classical L vanishes to order two)
+and its higher-weight / Garrett–Rankin / Bertolini–Seveso–Venerucci
+relatives; also Disegni–Zhang and Li–Liu arithmetic GGP formulas and
+whether a two-variable family gives a determinant-line element for
+AJ(A) wedge AJ(B). Also: is 7 ordinary for E, and what the exceptional
+zero situation is.
+
+Deliverable =notes/C1339/report--determinant-line-probe.org=: for each
+candidate, the exact statement, its hypotheses checked against this motive
+(Hodge types, weights, local factors at 2 and 11, sign, ordinarity), the
+point of failure or the first computable experiment (e.g. 7-adic
+logarithms of the localized classes of A, B), and a verdict. Literature
+audit entries per the conventions. Budget about three hours. If every
+candidate fails, say so; the fallback is the mixed local height at 11.
+Gate: report committed, c check, mark DONE, report ready.
