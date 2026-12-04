@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1330
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author selected the complementary-minor formalization after C1329.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 17:26]
   Note: Prove the normalized signed complementary determinant identity and check its formal companion.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 17:57]
+  Note: Independent review accepted; see 2026-12-03-association-principal-minor.org. Local finitegeom 98f148e; standalone manuscript 17846cd.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -39,10 +43,16 @@ gate. Update the paper's verification boundary, its existing trust registry
 and public companions. Check the scalar normalization, shuffle sign,
 arbitrary balanced subsets, and exact gate and axiom dependencies.
 
-* TODO Identify signed association coordinates with principal minors in Lean
+* DONE Identify signed association coordinates with principal minors in Lean
 :PROPERTIES:
 :ID: org:01a23e71-8e19-74db-a77b-ab38663a03b3
 :ADDED: [2026-12-03 Thu 17:25]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 17:57] \\
+  Equation (4.1), the balanced domain, order independence, proportionality criterion and marked dual identity passed source and exported Lean gates.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Starting from the systematic generator [I | A], identify the product of the

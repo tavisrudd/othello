@@ -61,6 +61,31 @@ and verification paragraph and reported no remaining material mismatch.
 This was a source-level mathematical review independent of the build and
 axiom audit.
 
+* Verification
+The serialized source builds, the MDS–CSS semantic gate and its axiom
+audit, and the final exact-target trace check passed. The two gate facts
+are committed at bacf3dd82. The gate contains 112 audited declarations,
+13 added by this task. Each new declaration uses only propext,
+Classical.choice and Quot.sound. The source manifest at baf4d8bf0
+verified 24 manuscript artifacts and 80 formal companion artifacts.
+The paper facts check reported zero errors. Its warning concerns the
+generated, untracked BibTeX output. The source comparison also corrected
+two companion titles, an existing example label, and the obsolete
+description of five kernel-checked graph and marginal results.
+
+The finitegeom export reproduced byte-for-byte in two materializations.
+Local finitegeom commit 98f148e contains the seven new modules. The MDS
+and existing AME public trace checks passed and all 112 published-package
+axiom sets matched the authority facts. The separate broader relconic
+audit reported zero findings in the affected modules. The manuscript
+source replayed all nine established evidence bundles.
+The standalone paper at local commit 17846cd also replayed all nine bundles
+and reproduced the 39-page PDF at SHA-256
+7ec7a67452f7536563d33934b091196a7920cc71a65eb52df314c5b12dfce975.
+The export verifier matched all 56 tracked files. The manuscript-only
+checkout carries the formal hashes; the actual Lean source was checked in
+the source repository and the standalone finitegeom build.
+
 * Mystery ledger
 The closeout asked whether Jacobi's complementary-minor identity, the MDS
 condition, or an odd-characteristic sign convention was necessary for this

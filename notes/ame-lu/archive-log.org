@@ -11,6 +11,7 @@
 - [2026-11-27 Fri 00:06] [[file:../C1240/index.org][C1240]] — GU_2 (general GL/Sp/GU_{2d}) proved; Hermitian<->D_tau proved; lit audit (Adriaensen-Ball partial anticipation credited); landed bdf52c826 + referee revision 419d07a91; mirror c855fb2. Lean coverage for new labels pending
 - [2026-12-03 Thu 16:26] [[file:../C1328/index.org][C1328]] — Referee recommends release. Paper 1a00787 and Lean df2e511 reproduced and checked. See 2026-12-03-upgrade.org.
 - [2026-12-03 Thu 16:32] [[file:../C1329/index.org][C1329]] — Referee recommends acceptance. Paper 1e38a62 and Lean 7dad946 checked. See 2026-12-03-upgrade.org.
+- [2026-12-03 Thu 17:57] [[file:../C1330/index.org][C1330]] — Independent review accepted; see 2026-12-03-association-principal-minor.org. Local finitegeom 98f148e; standalone manuscript 17846cd.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
