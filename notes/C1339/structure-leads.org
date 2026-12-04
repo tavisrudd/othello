@@ -1,0 +1,272 @@
+#+title: Structural leads for the 2x2 Beilinson–Bloch height matrix of A, B (Sym^5 of 176c2)
+#+date: 2026-12-04
+
+Scope: find structure that predicts or bypasses the brute-force archimedean
+integral of C1339. Nothing in the repo was edited. Scratch computations live
+next to this file (sing*.sing, schur.py, r.gp, c.gp).
+
+Status tags: [Proved here] = argument given below, checkable; [Computed] =
+machine computation in this directory; [Imported, read] = text actually read;
+[From memory, unread] = citation not opened in this pass; [Heuristic].
+
+* Ranking (best first, by value toward the height matrix)
+
+| Rank | Lead | Status | Cheapest test | Payoff |
+|------+------+--------+---------------+--------|
+| 1 | L1 Galois conjugation of markings is the geometric map q↦2q; Z_{-s0}=Z_{s0} in CH⊗Q | Proved here modulo one sign, which Paper B's data already fixes | Evaluate edge maps at ℓ and γℓ (minutes) | Kills H3 (no twist block); halves/quarters components |
+| 2 | L2 Place structure: normalized entries = M_∞ + (exact rational)·log 2 + (exact rational)·log 11; cubic bad primes 3, 7 cannot enter | Proved (from C1339 eq. (3) + Gubler) + computed bad-reduction list | None needed; finite parts computable exactly | Whole difficulty is one archimedean number per entry |
+| 3 | L3 B's cubic is 7-adically next to the chordal cubic (u=7); predicts loc_7 cl(B) ≡ 0 mod 7 | Computed geometry + heuristic | Restriction at 7 of the mod-7 class of B | Sharp, cheap, new; explains A/B asymmetry at 7 |
+| 4 | L4 J(X)-route with the principal polarization (one A_5-invariant sum divisor F+F of class kΘ) | Partial; corrections identified | Find d_+ (degree of the sum map) numerically | Cross-check of diagonals with log-singular (not dist^-8) integrands; not a full bypass |
+| 5 | L5 Base = X_0(3), w = Fricke image; singular members = two cusps, elliptic point, chordal point | Computed + standard | none | Refutes the CM/higher-Green mechanism of H4; only asymptotics remain |
+| 6 | L6 Bost–Autissier (H1) | Mostly refuted | — | Only the u_*Θ_J terms are theta-type |
+| 7 | L7 p-adic (H5) | Weak | Bockstein pairing mod 7 | Tests Schneider nondegeneracy, not the complex regulator |
+| 8 | L8 Points / Heegner / u↦−u | Refuted | — | No constraint |
+
+* L1. Galois conjugation of the markings is geometric, and the twisted part vanishes
+** Statement
+[Proved here] Let γ ∈ PGL_2(F_5)∖PSL_2(F_5) be q↦2q (det 2, a non-square mod 5).
+It commutes with ι: q↦−q, so it preserves the base line ℓ_0 (the (−1)-eigenspace
+of ι). By Paper B Lemma marking-swap, γ: X_s ⥲ X_{−s} over Q. Conjugating the
+stabilizers of the edges shows that f^{(−s)}_{ij}∘γ = α·f^{(s)}_{γ^{-1}i,γ^{-1}j} +
+(2-torsion), with α ∈ End(R_z) = Z: the pullback on H^1 lands in the line
+(e_{γ^{-1}i} − e_{γ^{-1}j})⊗U by Paper B Prop. edge-maps(2). Hence
+γ_* transports the based star of X_{s0} to α·M∘(star of X_{−s0}), with M ∈ GL_5(Z) the
+W-matrix of γ. Its determinant is the sign of γ on six points, a 4-cycle, so −1.
+At Chow-motive level h^1(R)^{⊗5}⊗... decomposes by Schur functors (Künnemann,
+Deninger–Murre, Kimura). On Π-part = Sym^5 h^1(R) ⊗ Λ^5(Z^5) an element of
+M_5(End R) acts by its determinant. Torsion translations act trivially on CH_Q.
+Therefore
+  Z_{−s0} = c·Z_{s0}  in CH^3(R_z^5 ⊗ K)_Q,  c = −α^5.
+Complex conjugation σ also sends Z_{s0} to Z_{−s0} (Paper B §2.4). So σ²=1 gives
+c² = 1 unless Z_{s0} = 0. If c = −1 then A = 0, contradicting Paper B's
+independence theorem. Hence c = +1, α = −1, and
+  A = (push of) Z_{s0} (one marking), B = Z_{r0} (one marking), each Gal(K/Q)-invariant in CH_Q.
+** Consequences
+- H3 is settled negatively. The χ_{−11}-component of A and of B is zero in
+  rational Chow, unconditionally. This is not a conjectural statement read off
+  from L(Sym^5E⊗χ_{−11},3) ≈ 5.39 ≠ 0; that L-value is consistent with it. The
+  height matrix over K = Q(√−11) is [K:Q] times the matrix over Q. It has no
+  twist block and gives no twist relation.
+- Paper B line 412–414 already records equal graph-functional values for the
+  ± markings at every prime used. This is direct evidence for c = +1.
+- Computational saving: one marking component instead of the trace. The
+  diagonal entries then need one source surface pair instead of two, and the
+  mixed entry needs one pair instead of four.
+- The normal function ν(s) satisfies ν(−s)=ν(s) on the whole s-line. It
+  descends to the z-line, which is the moduli line of the cubics (L5).
+** Cheapest test
+With the C1339 sampler (height-integrals/), take a random line ℓ on X_{s0}.
+Map it by γ = coordinate permutation of P^1(F_5) by q↦2q, with labels
+(∞,0,1,4,2,3) → (∞,0,2,3,4,1). Then compare f^{♭(−s0)}(γℓ) with
+−M·f^{♭(s0)}(ℓ) modulo 2-torsion. Cost: minutes. If α=+1 occurred, A would
+be 0; that would contradict Paper B, so a failure means a bookkeeping error in
+the transport.
+
+* L2. Which places can contribute (H2 sharpened)
+** Singular members of the pencil [Computed: sing2.sing, sing3.sing, sing4.sing, s5.sing]
+Eliminating the Jacobian ideal of p_3 + t g_3 on H gives the discriminant
+t(t+6)(t²−3t−9)(7t²+3t+9). In z = s², s = (t+6)/t, this is exactly
+z(z+27)(z−5)·∞. These are the same values as the discriminant of R_z, E_z.
+
+| z | Singular member | Type (computed) | Modular meaning (L5) |
+|---+-----------------+-----------------+----------------------|
+| ∞ (t=0) | Segre cubic | 10 nodes | cusp |
+| 0 (t=−6) | — | 6 nodes | cusp |
+| −27 | — | 5 points of Tjurina number 2 (A_2) | elliptic point, Fricke-fixed |
+| 5 | chordal cubic | singular along an irreducible rational quartic curve (Hilbert polynomial 4n+1) | not modular: twist point d=z−5 |
+
+** Bad reduction of the two cubics
+- A: z = −11. The factors give z ≡ 0 at 11, and z+27 = 16, z−5 = −16 at 2.
+  The model has denominators 6/(s−1), N(s0−1) = 12, at 2 and 3, and p_3
+  degenerates in characteristic 3. Bad primes: 2, 3, 11.
+- B: w = −729/11. The factors give w+27 = −2^4·3^3/11 and
+  *w − 5 = −2^4·7^2/11 = −u²(z−5)/z with u = 7*. Bad primes: 2, 3, 7, 11. At 7,
+  X_w reduces to the chordal cubic (see L3).
+** Statement
+[Proved, using C1339 report--ceresa-height-route eq. (3) and Gubler Cor. 7.3]
+The ambient X = E^5 has bad reduction only at 2 and 11. At a good prime the
+canonical measure is a point. Its mean is −ord_sp(f)·log p, which one rational
+rescaling of f removes. Therefore, with f_{ij} normalized to be a unit along every
+good special fibre,
+  h_ij = −(1/2N)·[ M_∞(f_ij) + a_ij·log 2 + b_ij·log 11 ],
+  a_ij ∈ Q (vertical order after a good-reduction extension, divided by e),
+  b_ij ∈ Q (Haar mean of a piecewise-polynomial tropicalization on the Tate skeleton, v(q)=3).
+The bad primes 3 and 7 of the cubics and the Fano surfaces cannot contribute in
+this normalization. They matter only for constructing f.
+** Verdict on the Zhang-type hypothesis
+No Zhang-type formula, with a global self-intersection minus local φ-invariants,
+is known for Ceresa cycles of Fano surfaces or for minimal-class surfaces.
+Collino–Naranjo–Pirola treat the Fano normal function only Hodge-theoretically.
+The statement above is the provable remnant. It is weaker than a Zhang-type
+formula because M_∞ is still an unknown transcendental number, and it cannot be
+fit by integer relations against L''(3).
+** Test
+No test is needed. Once a normalized f exists, a_ij and b_ij are exact finite
+computations.
+
+* L3. B sits 7-adically next to the chordal cubic, where the Fano cycle dies
+** Facts
+- [Computed] The z=5 member is singular along a rational quartic curve, so it is
+  the chordal cubic (secant variety of a rational normal quartic).
+- [Imported, read] Collino–Naranjo–Pirola, "The Fano normal function",
+  J. Math. Pures Appl. 98 (2012), arXiv:1109.1456, Remark 5.19. Cubic threefolds
+  degenerate at the chordal cubic to hyperelliptic genus-5 Jacobians (Collino).
+  Fano surfaces flat-limit to W_2 of the hyperelliptic curve, and "the limit of
+  the primitive normal function is zero on H_5". Cache key
+  10.1016/j.matpur.2012.01.006, sha256 f54c8aa55ee4…98452. Also read: Thm 1.1,
+  that ν = ν^1+ν^3+ν^5 with ν^3 = 0 and ν^5 non-torsion for general V.
+  For our A_5-pencil the limit curve should be y² = icosahedral form f_12 =
+  xy(x^10+11x^5y^5−y^10) [Heuristic, unchecked].
+- [Computed] On Paper B's u-line, w − 5 = −u²(z−5)/z, so w → 5 as u → 0. The
+  involution u↦−u flips B (Paper B §8). So the B-normal function ν_B(u) is odd
+  in u and vanishes at u = 0. Paper B uses u = 7.
+** Prediction [Heuristic]
+Over Z_7 the family has finite monodromy at the chordal point, and E^5 is good at 7.
+If the 7-adic Abel–Jacobi map of the Fano family is rigid-analytic in u on the
+residue disc u ≡ 0 with integral first coefficient, then
+  loc_7 cl(B) ∈ 7·H^1_f(Q_7, T)   (and loc_7 cl(A) is unconstrained: −11 is not near a singular value mod 7).
+Equivalently, the mod-7 class of B splits at 7.
+** Cheapest test
+Restrict Paper B's mod-7 class cl(B) mod 7 to G_{Q_7}, using the field cut out
+by the class (Paper B §4 machinery). The prediction is a zero restriction.
+Positive: a genuine structural reason for an A/B asymmetry at the Selmer prime.
+It feeds L7: the local term at 7 of the 7-adic height of B would be divisible by
+49. Negative: the analytic-family heuristic fails, through a non-integral
+first coefficient or vertical components.
+** Caution for Paper B (foreign, not edited)
+X_w has singular reduction at 7. Any Paper B step that silently assumes a smooth
+model of the Fano surface S_w at 7 would need the E^5 model instead. Cycles on
+E^5 are crystalline at 7 regardless, by Nekovář–Nizioł.
+
+* L4. Intermediate-Jacobian route with the principal polarization (H1/H6)
+** Representation theory [Computed: schur.py]
+H^1(J(X)) = W⊗U. The A_5-invariants of Λ^5(W⊗U) = ⊕ S_λW⊗S_{λ'}U have
+multiplicities: λ=(1^5): 1, giving Sym^5U = our motive; λ=(2,2,1): 2, giving
+S_{(3,2)}U = U⊗det², i.e. h^1(R)(−2)-type; λ=(2,1,1,1): 0. Hodge classes:
+NS(J)^{A_5} = QΘ, with dim (S_{(2,2,2)}W)^{A_5} = 3 in H^6. The Sym^5U-part is
+automatically Θ-primitive, because L raises U-type (μ') to (μ'+(1,1)) and can
+never reach (5). Every divisor product kills it. So on J(X), unlike on E^5, *no
+S_5-projector is needed* to make the Fourier/Gu height see Sym^5. With g=5 and
+q=3, Gu's Prop. 5.3 coefficient is again 1, as in C1339.
+** The single divisor
+F+F := image of F×F under addition. Pontryagin: m_*[F×F] = [F]*[−F] = 6Θ in
+cohomology (Clemens–Griffiths degree 6). The sum map is swap-invariant, so its
+degree d_+ is even and F+F ≡ kΘ with k = 6/d_+ ∈ {1, 3}. Here k=1 would force
+F+F = Θ + c, which is implausible. By Collino–Naranjo–Pirola, F is not
+symmetric, and in Mumford's Prym model D_L + D_{L'} lies in the odd component P^−.
+F+F is A_5-invariant up to translation. If k = 3 its equation lies in the
+A_5-invariant part of a translate of H^0(J,3Θ), of dimension ≈ 243/60. So it
+is found by numerical interpolation from a few dozen sampled points ℓ+ℓ'.
+** What does not reduce
+(m^*L)^5[F×W], with W = F − [−1]F, equals 2·Q^5 + 20·P²Q³ + 10·P⁴Q on F×F,
+where P = p_1^*L + p_2^*L. The scalings x↦ax+by cannot separate these terms:
+all three have bidegree (5,5). The extra terms are heights of the curve-type
+Ceresa cycle of C = Θ·F and Néron–Tate pairings of Albanese points. Motivically
+they are the LP^3 and h^1-type pieces.
+- [Computed: r.gp] E = 176c2 has analytic rank 1, and its −11 twist (conductor
+  1936) has analytic rank 1. So the h^1(R)(−2)-type and ν^1 corrections are
+  Néron–Tate heights of points in E(Q)⊕E^{(−11)}(Q) and are *not* automatically zero.
+  They are exactly computable: Albanese of D_1·D_2·Ce(F) for divisors D_i pulled
+  back along edge maps, then PARI ellheight.
+- The Sym^3-type (LP^3) correction has zero Abel–Jacobi image (CNP, ν^3 = 0).
+  It is zero in CH only under Bloch–Beilinson injectivity [Conditional].
+** Assessment
+This is not a full bypass. It is an *independent cross-check of the diagonal
+entries*. The archimedean inputs become Haar means of log-norms of explicit theta
+functions, which have only log singularities and finite variance, in place of the
+dist^{-8} Green current. The cost is a handful of Néron–Tate corrections and one
+conditional term.
+** Cheapest test
+Find d_+: sample ℓ, ℓ' on X_{s0}, compute the AJ point, and fit the
+A_5-invariant level-3 theta functions (cost minutes to hours). If the fit fails at
+level 3, then d_+ = 6 and F+F is a theta translate, which would be a surprising
+classical fact worth logging.
+
+* L5. The base is X_0(3); w is the Fricke image (H4)
+** Statement
+[Computed/standard] j(E_z) = (z+27)(z+243)^3/z^3 and j(R_z) = (z+27)(z+3)^3/z
+are the Γ_0(3) formulas for j(τ), j(3τ) in the Hauptmodul t = (η(τ)/η(3τ))^12.
+This was checked from memory against Maier, J. Ramanujan Math. Soc. 2009, which
+was not opened. Degree 4 = index of Γ_0(3). Poles at 0 and ∞ have widths 3 and 1.
+Algebraically, j(E_{729/z}) = j(R_z), so w = 729/z is the Fricke involution
+W_3. So φ_z: R_z → E_z is the universal 3-isogeny, twisted by d = z−5. A and B
+are the same construction at the Fricke-conjugate moduli points z and W_3 z.
+The cubic family is singular exactly at the two cusps, at the elliptic point
+−27 (Fricke-fixed), and at the non-modular chordal point 5 (L2 table).
+** Verdict
+- The CM / higher-Green-function mechanism is refuted for this example.
+  z = −11 is not a CM point because E is non-CM, j = −199794688/1331. So the
+  algebraicity theorems for higher Green functions at CM points (Gross–Zagier
+  conjecture; Li, Bruinier–Ehlen–Yang, Mellit, Zhou) do not apply.
+- What survives [From memory, unread]: Brosnan–Pearlstein ("Jumps in the
+  archimedean height", Duke 2019), Hain (biextension line bundle), and
+  Bloch–de Jong–Sertöz (limits of heights). These give the log|z−z_k| coefficients
+  of the archimedean height of the family at the 4 singular values. Global
+  heights along Q-points of the base are a Weil height for the Lear-extended
+  biextension bundle, up to O(1). These are asymptotic statements; none fixes the
+  value at z = −11.
+- At the chordal point the coefficient is forced by CNP Rem. 5.19 (limit = 0).
+  This is the archimedean shadow of L3.
+** Incidental
+The field of definition of both markings is the fibre product of the s-line
+(branched at the cusps) and the u-line (branched at 5 and 729/5). It has genus 1,
+namely y² = z(z−5)(5z−729), conductor 330 [Computed: c.gp]. Nothing found linking
+it to 176.
+
+* L6. Bost/Autissier theta heights (H1)
+[From memory, unread: Bost, Duke 82 (1996) 21–70; Autissier, Compositio 142
+(2006) 1451–1458] These works express ĥ_Θ(Θ) for a principally polarized abelian
+variety through the Faltings height plus Σ_σ ∫ log‖θ‖ dHaar.
+- On E^5 the product theta factorizes, but no product-theta divisor occurs in
+  D_ij. In the diagonal, the theta-type pieces are V + gV with gV = −V + c: they
+  are u_*(6Θ_J), whose theta function is the A_4/A_5-lattice theta series, which
+  does not factorize. They are the g ∈ −Stab(V) terms, with Stab(V) ⊇ D_5
+  (point-stabilizer of PSL_2(F_5) on six points, acting by permutation matrices
+  on the star). That is a few dozen of the 2·3840 signed terms.
+- Left over: the other V + gV, roughly |D_5\G/D_5| ≈ 40 G-inequivalent
+  components. No formula is known for them. The G-invariance of L̂ at least
+  collapses the 3840 heights to these double-coset classes.
+- For principal divisors the Faltings-height terms cancel, so h_F(E) never
+  enters the final answer, only through individual components.
+
+* L7. 7-adic counterpart (H5)
+- Perrin-Riou's 7-adic BSD for M would need a 7-adic L-function of Sym^5 E.
+  To my knowledge none is constructed: Sym^5 is automorphic on GL_6 by
+  Newton–Thorne, but no p-adic interpolation is proved [From memory]. The rational
+  factor is already a 7-unit, so p-adic BSD would only relate v_7(Reg_7) to v_7
+  of an unavailable leading term.
+- Finite test available. The cyclotomic 7-adic height mod 7 equals a Bockstein
+  pairing on Sel(T/7) through the degree-7 layer of Q(ζ_49) [From memory:
+  Nekovář, Selmer complexes, §11; Rubin]. Nondegeneracy of that mod-7 pairing on
+  (cl A, cl B) tests Schneider-type nondegeneracy. Combined with L3, the
+  prediction is that the B-row local term at 7 vanishes to higher order. This does
+  not test the complex regulator.
+
+* L8. Refuted or empty
+- Néron–Tate reduction of the Sym^5 part: Hom(Sym^5 h^1(E), h^1(E)(k)) = 0 for
+  non-CM E (Schur–Weyl), so no correspondence to points exists. Heegner/GZ:
+  Sym^5 E is not the Kuga–Sato motive of a weight-7 form. No Gross–Zagier or
+  arithmetic-GGP formula is known for L'(Sym^5 E) or L''(Sym^5 E).
+- u↦−u: it only replaces κ_w by [−1]∘κ_w, so B ↦ (−1)^5 B = −B. This is a
+  change of basis sign. det is invariant, ⟨A,B⟩ flips, and nothing vanishes. The
+  relation Λ_653(B) = −Λ_653(A) is itself sign-convention-dependent, so this
+  symmetry cannot explain it. The intrinsic content is |Λ_653(A)| = |Λ_653(B)|.
+- Positivity [Conjectural: Hodge-index / arithmetic standard conjecture]: the
+  BB Gram matrix is positive definite. In the C1339 convention (Fourier height =
+  −h) all three Fourier entries' signs are fixed. This is only a sign check on
+  future numerics.
+
+* Mystery ledger
+| Item | Status | Gap |
+|------+--------+-----|
+| Sign α=−1 in the γ-transport | Forced by σ²=1 + A≠0 | Direct numeric confirmation (L1 test) |
+| loc_7 cl(B) ≡ 0 mod 7? | Predicted | Restriction at 7 of mod-7 class |
+| d_+ of the sum map F×F→J | Open (2 or 6) | Numerical interpolation |
+| Zeros Λ_23(A)=0, Λ_97(B)=0 | Unexplained | −11 mod 23 and w mod 97 hit no singular value; not chordal-type |
+| Why 11 occurs in f_12 and as the marking prime | Coincidence? | Unexamined |
+
+* Replay
+- nix shell nixpkgs#singular --command Singular -q sing2.sing   (discriminant)
+- … sing3.sing, sing4.sing, s5.sing   (singularity types at z=5, −27, 0, ∞)
+- uv run --with sympy python3 schur.py   (A_5-invariants in Schur functors)
+- nix shell nixpkgs#pari --command gp -q r.gp   (ranks; the d=3,−33 twists errored on elltwist input, not needed)
