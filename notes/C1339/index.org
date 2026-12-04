@@ -365,3 +365,11 @@ wait needed. Use ergodis-private only if the kernel is reusable beyond
 this card, on a dedicated branch there (never its main), after
 reporting state=question first. ~/src/ergodis stays
 read-only.
+Kernel rules (Tavis, 2026-12-04): before designing or writing any custom
+Ergodis kernel (here or in ergodis-private), read
+~/src/ergodis-dev/PERFORMANCE.md completely and follow it: allocation-free
+and call-free hot loops with their regressions, run-constant decisions
+hoisted, plain hot records, exactness first, retained-control A/B for
+performance claims, shared target dirs under ~/.cache/ergodis/target/,
+heavy runs under choom -n 1000 with at most 12 workers. Load its
+performance-playbook.md only when the task routes there.
