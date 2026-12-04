@@ -237,3 +237,24 @@ A numerical regulator requires the functions and certified local integrals.
 The first test is one mixed sum image with its generic degree, calibrated
 against the degree-six Fano difference map.
 [[file:report--ceresa-height-route.org][Height formula, local evaluations and feasibility verdict]]
+
+* TODO Stage 3b: mixed Fano sum divisor and its function (first gate)
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 08:50]
+:ID: org:01a241b7-fa9f-73ce-9afe-40aa8aa335ea
+:END:
+
+Supervisor accepted the Stage 3a go verdict (50a3667c9) for planning; its
+"proved" reductions (Gu Fourier height = minus the Stage 1 pairing,
+polarization for the mixed entry) still owe a cold read before any paper
+use. Work the recommended experiment of
+report--ceresa-height-route.org, "Local computation and its first test":
+(1) for the component with markings (a_z, a_w), exhibit a smooth pair at
+which the combined tangent matrix of the unsigned addition map has rank
+four; (2) recover the image divisor on an affine chart, certify its
+generic degree and boundary components; (3) reproduce the degree-six
+difference control by the same procedure. Gate: (1)-(3) certified, with a
+replay bundle. Stop there; do not assemble the signed ratio or start the
+global integrals. Ergodis first for exact finite-field rank and
+elimination checks; report heavy before any elimination over about 15
+minutes or 4 GiB. Budget about three hours or two failed approaches.
