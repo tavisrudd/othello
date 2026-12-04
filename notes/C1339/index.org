@@ -699,10 +699,15 @@ about two hours.
 
 [2026-12-04] [[file:report--banana-sunrise-probe.org][Sunrise correspondence and monodromy test]]. A degree-three modular map and explicit twist transport the elliptic periods. Conifold monodromy excludes a six-loop banana identification even on a finite cover. The mixed height anchor lifts to t=−3 and extends to a real zero arc; the Fano source and absolute heights at 176c2 remain open. [[file:stage6b-sunrise/README.md][Exact arithmetic and native replay]].
 
-* TODO Stage 7: the heights follow-up note
+* DONE Stage 7: the heights follow-up note
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 15:10]
 :ID: org:01a24311-c092-7235-a5b4-a70e41cc09c9
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 15:12] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. Pause the archimedean attack. Open research is
@@ -722,3 +727,15 @@ an open problem. A verification bundle reuses the C1339 replay index. Build
 the PDF, write the claim/proof/novelty ledger and literature audit, then run
 a fresh gpt-6-astra cold referee read (full journal-style report), save it
 verbatim, write the triage, and stop. No mirror, no DOI, no contact.
+
+[2026-12-04] [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][Sixteen-page heights note]],
+[[file:../../papers/sym5-fano-heights/claim-proof-novelty-ledger.md][claim ledger]],
+[[file:../../papers/sym5-fano-heights/literature-audit.md][literature audit]]
+and [[file:../../papers/sym5-fano-heights/verification/README.md][replay bundle]] in =49046d7b4=.
+The clean build reproduces the reviewed PDF byte for byte. The portable
+replay checks the finite sums, theta rows, CM smoothness, period interval
+and recognition controls. The source replay index verifies 388 hashes.
+The [[file:review--cold-referee-heights-note.org][cold referee]] recommends major
+revision, particularly the passage from marked geometry to the wall input
+and the normalization of the absolute pairing. The [[file:triage--cold-heights-note.org][triage]]
+records all six major and seven minor comments. The real regulator remains open.

@@ -1,0 +1,73 @@
+#+title: Heights follow-up note — cold referee triage
+#+date: 2026-12-04
+
+* Decision and scope
+:PROPERTIES:
+:ID: org:01a2431d-91d6-72dd-8bb1-79a14917de13
+:ADDED: [2026-12-04 Fri 15:12]
+:END:
+
+*Major revision.* The PDF-only referee independently recovered the coefficient
+496/45 from the five reported aggregate counts and verified the bounded
+candidate counts and chance-coverage arithmetic. The referee did not verify
+that the geometric atlas gives the signed divisor of the height formula.
+That comparison and its absolute normalization are the central issues for
+another round. The review reports no counterexample.
+
+[[file:review--cold-referee-heights-note.org][Verbatim report]] · [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][Reviewed PDF]] · [[file:../../papers/sym5-fano-heights/verification/README.md][Verification map]].
+The reviewed submission is commit =49046d7b4=. A clean build from that commit
+reproduced PDF SHA-256 =dbdfc9c54932d535770a0e721ddea27247cfcee84c42865858d7a74796f78f47=.
+This triage records dispositions for a possible revision. The reviewed PDF
+is the delivered manuscript.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a2431d-91d6-72dd-8bb1-79a0a587248f
+:ADDED: [2026-12-04 Fri 15:12]
+:END:
+
+| Referee item | Disposition | Reason and acceptance test for a revision |
+|---------------+-------------+-----------------------------------------|
+| 1. Identify the computational supplement | Accept. Publication location needs Tavis. | The paper directory contains portable arithmetic checks, but a reader with only the PDF cannot identify the exact bundle, and full geometric regeneration still uses research-checkout inputs. Identify the version and replay path inside the PDF. Bind the geometry inputs, generators, independent arithmetic and assumptions separately. A referee must be able to reproduce a marked offset and follow it into a certified row. Any external archival step requires author approval. |
+| 2. Specify imported geometry | Accept | Give the defining pencil and a table matching each base line, edge map, transport, and polarization input to an equation or proposition of the companion. Carry one labelled line through the table to its coordinate convention. |
+| 3. Justify the absolute sign and multiplier | Accept, central proof obligation | Spell out Gu's specialized identity, including the primitive multiplier, the absolute arithmetic degree, transfer of the signed projector and the factor of two for symmetrization. Compare full and single marking globally. A ratio of globally equal heights need not compare the chosen local functions. |
+| 4. Prove the geometric wall input | Accept, highest priority | Separate the simultaneous node smoothing, coverage of contributing strata, and image multiplicities. Check the coupled parameters in the two endpoint equations. Work one marked offset, a transverse wall crossing and a three-division correction through to the integer contribution. Shared atlas assumptions survive both integer enumerations. |
+| 5. Specify theta recovery and source adjunction | Accept | Identify the exact lifted evaluation matrix, its field and the marks choosing the sheet, then state the separate complex fitting input. Spell out the incidence-curve adjunction and the algebraic and Abel–Jacobi vanishings used to eliminate the symmetric cube. The point corrections remain unevaluated. |
+| 6. Prove or omit the mixed-divisor excursion | Accept. Recommend omission from this note. | The independent-monodromy assertion underlying 729 mixed sums and the class 54Θ has no complete proof in the PDF. The finite theorem and CM normalization use neither number. Retention would require a separate cited independence proof and the deduction about the degree. |
+
+* Minor and organizational comments
+:PROPERTIES:
+:ID: org:01a2431d-91d6-72dd-8bb1-799fe745b540
+:ADDED: [2026-12-04 Fri 15:12]
+:END:
+
+| Item | Disposition | Reason or check |
+|------+-------------+-----------------|
+| 1. Literal TeX spacing words | Accept | Both are present in finite.tex, in the definition of the normalized function and the segment-crossing constraints. Check the rendered displays after correction. |
+| 2. Reused symbols | Accept | Distinguish the signed projector numerator from the cycle A in print and track the local roles of u, G and W. |
+| 3. Function indexed by n | Accept | Define its divisor and frame or remove the obstruction paragraph that uses it. |
+| 4. Six-axis ordering | Accept | Write the permutation between the two label lists and its effect on the marked coordinate convention. |
+| 5. Good dyadic model | Accept | Give the integral transformed Weierstrass equation before reducing its coefficients. |
+| 6. Candidate list | Accept | The list enumerates necessary arithmetic conditions with a height cutoff; realizability of its entries has not been proved. |
+| 7. Chance-hit interpretation | Accept and retain existing qualification | The bound is for a specified log-uniform null and candidate schedule. |
+| Dependency paragraph and pilot length | Accept | Identify the parts used for the finite theorem at the beginning. The source theta, CM and recognition results can then be read separately. Compress illustrative performance figures where the error model is already specified. |
+
+* Explanatory closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a2431d-91d5-7415-a8fe-27bcc601d3fc
+:ADDED: [2026-12-04 Fri 15:12]
+:END:
+
+The reason a single coefficient survives in the proposed finite formula is
+that the based cells of the first marking admit an inversion cancellation.
+For the reciprocal cells the marked translations affect the signed crossing
+numbers. Checking more integer sums on an identical atlas cannot resolve the
+geometric question of whether that atlas is complete. A single geometric
+witness followed all the way into a crossing count, together with a proof of
+coverage and multiplicities, tests the relevant interface.
+
+| Question | Current evidence | Residual uncertainty |
+|----------+------------------+----------------------|
+| Where does the finite number come from? | Both the compact replay and the reviewer’s final arithmetic yield 496/45; Stage 7 checked all 11,520 retained permutation rows. | Geometric input, trace normalization and transfer to the absolute height require the fuller proof requested above. |
+| Do the two theta lines give the target determinant? | The residues of the two section lines and their matrix ranks replay; the self-reciprocal fibre gives a mixed normalization check. | The absolute metric scales, elliptic corrections and target complex means have no measured enclosure. |
+| Can the arithmetic comparison be run? | A comparator takes a positive determinant interval and returns a bounded-candidate result. Synthetic controls and the AGM period enclosure replay. | The target interval and a global bound on saturation remain unavailable. A bounded search cannot certify the conjectural leading coefficient. |
