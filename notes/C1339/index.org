@@ -362,5 +362,6 @@ ergodis core. Default: implement it here, under notes/C1339/ (a small
 crate or rustc unit linking the ergodis library, with the Nix shell
 named in its replay), with spec, checker and certificate alongside; no
 wait needed. Use ergodis-private only if the kernel is reusable beyond
-this card; then report state=question first. ~/src/ergodis stays
+this card, on a dedicated branch there (never its main), after
+reporting state=question first. ~/src/ergodis stays
 read-only.

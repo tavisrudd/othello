@@ -119,4 +119,5 @@ any decision waiting on Tavis.
   preferred answer is a custom Ergodis kernel, built in ergodis-private or
   in othello using ergodis as a library, never in ergodis core. Default is
   in othello under the card, with spec, checker and certificate. A reusable
-  kernel goes to ergodis-private through that repository's own C cards.
+  kernel goes to ergodis-private, on a dedicated branch (never main),
+  through that repository's own C cards.
