@@ -1,0 +1,51 @@
+{
+  "dyadic": {
+    "role": "Dyadic finite arithmetic and integral-coordinate controls; specialization and tame descent are proved in the text.",
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "nix develop ../ergodis/nix -c bash notes/C1339/stage4-finite/dyadic-replay.sh"
+    ]
+  },
+  "marking": {
+    "role": "Finite sign and determinant controls on the based markings.",
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "nix develop ../ergodis/nix -c bash notes/C1339/stage4-marking/replay.sh --check"
+    ]
+  },
+  "walls": {
+    "role": "Independent summation of the signed wall records; the geometric atlas is an input.",
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "python3 verification/replay.py"
+    ]
+  },
+  "theta": {
+    "role": "Independent ranks of the two retained theta row matrices on both sheets; the cited construction supplies the evaluation points.",
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "python3 verification/replay.py"
+    ]
+  },
+  "cm": {
+    "role": "Both smoothness checks for the self-reciprocal cubic over the characteristic-23 residue fields.",
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "python3 verification/replay.py"
+    ]
+  },
+  "family": {
+    "role": "Reciprocal parameter and fibre scaling controls; conjugation and cycle specialization are mathematical inputs.",
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "nix develop ../ergodis/nix -c bash notes/C1339/stage6-family/replay.sh"
+    ]
+  },
+  "recognition": {
+    "role": "Preassigned test sizes, certified imported period interval, and independent interval comparator controls.",
+    "checksum_manifest": "verification/SHA256SUMS",
+    "commands": [
+      "python3 verification/replay.py"
+    ]
+  }
+}

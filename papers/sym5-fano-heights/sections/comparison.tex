@@ -1,0 +1,144 @@
+\section{Testing the leading coefficient}\label{sec:comparison}
+
+Take the periods \(u_+,u_-\) of the Néron differential on primitive
+integral real and anti-real Betti generators. In the period convention
+of Dummigan--Watkins~\cite[Proposition 3.3]{DW}, set
+\[
+ \Omega=|u_+|^6|u_-|^3/(2\pi)^3,\quad
+ \kappa=L''(3)/(2\Omega),\qquad R=|\det H|.
+\]
+The anti-real generator has period twice the imaginary part, in absolute
+value, of the second period of a tilted basis. The companion's bound
+\(20.073395<L''(3)/2<20.0733965\) and interval arithmetic for the
+elliptic periods give \(11.7780045106<\kappa<11.7780053908\).
+The period calculation brackets the single real root of the Weierstrass
+cubic and uses arithmetic--geometric means for the complete elliptic
+integrals and their complements.
+
+\paragraph{Arithmetic model.}
+Assuming the rational motivic comparisons, finiteness, height
+nondegeneracy and the Bloch--Kato leading-term formula, \(q=\kappa/R\)
+is rational and a seven-adic unit~\cite[\S6]{Rudd}.
+We specify the further local and lattice data used in a numerical
+test. For \(T_\ell=\Sym^5 T_\ell(E)(-2)\), let \(I\) be the product of
+the indices of the two cycle classes in the primal free lattices,
+and let \(s\) be the product of the orders of the discrete
+Tate--Shafarevich groups. In the Néron tangent volume convention the
+model used by the test is
+\begin{equation}\label{eq:candidate}
+ q=\frac{810}{1331}\,2^{k_2+j_2}5^{j_5}\frac{s}{I^2},
+ \qquad 0\leq j_2,j_5\leq2,\quad 4\mid I,\quad 7\nmid Is .
+\end{equation}
+Here \(2^{k_2}\) is the as yet undetermined dyadic exponential volume.
+The exponents \(j_\ell\) compare the primal lattice with the image of
+its actual Tate dual under rational self-duality. The corresponding
+dual covolume is \(I/(2^{j_2}5^{j_5})\), which may be fractional.
+
+For clarity, the arithmetic inputs underlying this bounded search are
+as follows. On the split Tate curve at 11 inertia translates \(y\) by
+\(3x\); on the torsion inertia coinvariants of the quintic monomials the
+Frobenius-fixed tame cocycle groups at \(2,3,5\) have orders \(4,81,5\).
+The volume at 11 gives \(11^{-3}\), so \(c_{11}=1620/1331\).
+The dyadic torsion contribution is 2 and each of the two global invariant
+torsion groups has order 2. The good diagonal factors at 3 and 5 use
+ordinary integral comparison in the Néron basis. The primal/dual
+lattice inclusion on quintic monomials has diagonal entries
+\(1,5,10,10,5,1\); only 2 and 5 affect the comparison.
+These local computations and the integral index conditions are itemized
+with their supporting proofs and certificates in the supplement. Under
+the stated comparisons the odd-primary orders in \(s\) away from 5
+are squares by duality. Equation~\eqref{eq:candidate} therefore requires
+\(11q\in\{1,2,5,10\}(\Q^\times)^2\). The global saturation index \(I\)
+has no available upper bound. This leaves arbitrarily close candidates.
+
+\paragraph{A prespecified numerical comparison.}
+For bounds \(0<R_-\leq R\leq R_+\), compare the interval
+\([\kappa_-/R_+,\kappa_+/R_-]\) with a finite list modulo multiplication
+by powers of two. Limit the positive reduced fraction \(x=s/I^2=n/m\)
+to \(\max(n,m)\leq H_0\). Retain the fractions prime to seven in both
+terms with even valuations away from 2 and 5. Use as centers
+\((810/1331)5^j n/m\), \(0\le j\le2\), and their dyadic multiples.
+The unknown dyadic exponent has been allowed in full. Deduplication
+in \([1,2)\) gives the following exact counts:
+\[
+\begin{array}{c|rrr}
+ H_0&10&100&1000\\\hline
+ \text{reduced fractions}&29&147&1591\\
+ \text{distinct centers per octave}&13&29&491
+\end{array}
+\]
+Enumerating coprime numerator/denominator pairs gives one check. For
+another, remove powers of 2 and express each center before multiplication
+by \(810/1331\) as \(5^t(u/v)^2\) with \(u,v\) coprime to each other
+and to 70. Each such pair with \(u^2,v^2\le H_0\) gives
+\(3+\lfloor\log_5(H_0/u^2)\rfloor+\lfloor\log_5(H_0/v^2)\rfloor\)
+centers. Summing gives the same three counts.
+
+Take the 29 centers through height 100 first, with relative target
+radius \(\epsilon=10^{-6}\). A second look adds the 462 remaining
+centers through 1000 with \(\epsilon=10^{-7}\), preserving the earlier
+bands. A hit requires the whole observed interval inside a unique band
+\([c/(1+4\epsilon),c(1+4\epsilon)]\); a miss requires disjointness
+from every band. Under the explicit null of a uniform logarithmic mantissa,
+the union of the bands occupies at most
+\(8(29\cdot10^{-6}+462\cdot10^{-7})/\log 2<0.000872\) of an octave.
+This is a bound on accidental coverage under that model. A miss concerns
+only the specified height cutoff. A certified or statistically qualified
+interval for \(R\) is required before the comparison can be run on data.
+
+\paragraph{Precision at the target.}
+Write \(a,b,c\) for the entries of \(H\) in the order \(AA,AB,BB\).
+Entry errors at most \(e\) change the determinant by at most
+\((|a|+2|b|+|c|)e+2e^2\), using the measured centers on the right.
+No empirical conditioning estimate is available for the target.
+Three pilots help distinguish the practical limits of the representations.
+
+\begin{itemize}
+\item A signed Green integral on pairs of surfaces, using a zero-cycle
+anchor, gave a central estimate of \(-126\) for the archimedean \(BB\)
+term with empirical standard error 106 in two batches of 2048 pairs.
+The largest observed magnitude was about \(336\,000\).
+Independent square-root sampling at the observed dispersion would cost
+about \(2\cdot10^{18}\) core-years for absolute error \(10^{-10}\) on
+that term alone. A change of rational anchor changes a local mean.
+\item Direct traversal on the abscissa quotient allows \(19\,322\,634\,240\)
+inverse intersections per shared point before cancellations. Assuming
+\(10\,\mu{\rm s}\) per solution, standard deviation one, \(R=1.178\)
+and \(|a|+2|b|+|c|=4\), the six-digit sampling design at five Gaussian
+standard errors would cost about \(127\,000\) core-years.
+\item On the source Jacobians an elliptic Jensen integral removes two real
+dimensions. Four shifts of 128 lattice points gave nominal half-widths
+0.06804 and 0.08371 for the two fitted source means. Changing the fibre
+anchor shifted the estimates by \(1.09\cdot10^{-7}\) and
+\(5.21\cdot10^{-7}\). Under the same illustrative conditioning, the
+corresponding error budgets for those source means are
+\(6.14\cdot10^{-12}\) and \(1.49\cdot10^{-9}\).
+Even a \(1/n\) half-width extrapolation for the measured implementation
+gives about \(61\,000\) and \(316\) core-years, respectively. The fits,
+variance models and rates here give no lower bound for a different method.
+\end{itemize}
+
+\paragraph{Verification.}
+The supplement identifies the finite wall input, the complete signed
+enumeration, independent checks on the reciprocal diagonal, the lifts
+and minors for the theta sections, and the exact interval comparator.
+Its replay index distinguishes regenerated certificates, stored
+numerical fits and model-dependent cost extrapolations. No formal proof
+assistant is used. As a sign check on a future height computation, putting
+\(d=(496/45)\log 11\) in~\eqref{eq:matrix} gives
+\[
+ 7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA}.
+\]
+
+\begin{problem}[Archimedean regulator]\label{prob:archimedean}
+\coverage{absent}
+Determine the three logarithmic means in~\eqref{eq:matrix} in the
+specified rational normalization, or enclose their determinant directly
+with a certified error. Does the resulting quotient \(\kappa/R\) satisfy
+the bounded-height test above?
+\end{problem}
+The mixed zero arc of Proposition~\ref{prop:cm-anchor} supplies a
+normalization check for an evaluation along the family. The diagonal
+section lines determine algebraic inputs, while the arithmetic scale,
+elliptic point corrections and mixed entry still enter a global
+leading-term calculation.

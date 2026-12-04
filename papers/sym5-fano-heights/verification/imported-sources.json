@@ -1,0 +1,122 @@
+{
+  "Rudd": {
+    "citation": "Rudd",
+    "pinpoint": "Sections 2 and 3 and the seven-primary leading-term section",
+    "used": "Marked edge maps, specialization and basis of the integral seven-adic lattice",
+    "conventions": [
+      {
+        "aspect": "cycle normalization",
+        "requirement": "both traced markings",
+        "matched": "The notation V is the full based trace before projection."
+      }
+    ]
+  },
+  "Gu": {
+    "citation": "Gu",
+    "pinpoint": "Theorem 1.3 and Proposition 5.3",
+    "used": "Fourier height as a fifth biextension intersection, and primitive comparison",
+    "conventions": [
+      {
+        "aspect": "pairing",
+        "requirement": "absolute Fourier height of the half-difference",
+        "matched": "Apply to two-dimensional cycles by polarization and retain the codimension-three sign."
+      }
+    ]
+  },
+  "Kunnemann": {
+    "citation": "Kunnemann",
+    "pinpoint": "Section 1",
+    "used": "Absolute arithmetic intersection pairing",
+    "conventions": [
+      {
+        "aspect": "normalization",
+        "requirement": "divide arithmetic degree by the defining field degree",
+        "matched": "All base extensions use degree-weighted local contributions."
+      }
+    ]
+  },
+  "Gubler": {
+    "citation": "Gubler",
+    "pinpoint": "Section 3, Theorem 6.12 and Proposition A.2(e)",
+    "used": "Canonical probability measure and slopes of units on a totally degenerate chart",
+    "conventions": [
+      {
+        "aspect": "reduction",
+        "requirement": "split multiplicative reduction over a splitting field",
+        "matched": "Use the unramified splitting base and normalized Haar measure; the 11-adic period is six in doubled units."
+      }
+    ]
+  },
+  "Fulton": {
+    "citation": "Fulton",
+    "pinpoint": "Intersection Theory, §20.3",
+    "used": "Specialization of cycles and functoriality of proper pushforward",
+    "conventions": [
+      {
+        "aspect": "base",
+        "requirement": "a good model over the valuation ring after extension",
+        "matched": "The dyadic argument extends the addition morphism on the good abelian model."
+      }
+    ]
+  },
+  "BLR": {
+    "citation": "BLR",
+    "pinpoint": "Néron Models, Chapter 9 (Jacobians and component groups)",
+    "used": "Specialization of the marked elliptic point to the fibre component",
+    "conventions": [
+      {
+        "aspect": "origin",
+        "requirement": "identity component of the smooth locus",
+        "matched": "The reciprocal edge fixes the identity vertex and records the component displacement."
+      }
+    ]
+  },
+  "CG": {
+    "citation": "CG",
+    "pinpoint": "Section 13",
+    "used": "Image and degree of the ordered difference on the Fano surface",
+    "conventions": [
+      {
+        "aspect": "variety",
+        "requirement": "smooth complex cubic threefold with its intermediate Jacobian",
+        "matched": "Both reciprocal sources are smooth; translating the Abel embedding leaves differences invariant."
+      }
+    ]
+  },
+  "Kramer": {
+    "citation": "Kramer",
+    "pinpoint": "Theorem 9(2)",
+    "used": "Weyl monodromy on the ordinary smooth hyperplane sections",
+    "conventions": [
+      {
+        "aspect": "cover",
+        "requirement": "27 lines on a smooth cubic surface",
+        "matched": "The generic hyperplane section and its unordered skew line pairs are used."
+      }
+    ]
+  },
+  "GublerHertel": {
+    "citation": "GublerHertel",
+    "pinpoint": "Theorem 1.4.3",
+    "used": "Local-height induction",
+    "conventions": [
+      {
+        "aspect": "metrics",
+        "requirement": "compatible sections and canonically metrized factors",
+        "matched": "Ratios of rational sections have zero net scalar in the absolute sum by the product formula."
+      }
+    ]
+  },
+  "CollinoNaranjoPirola": {
+    "citation": "CollinoNaranjoPirola",
+    "pinpoint": "Proposition 5.4 and its proof",
+    "used": "Incidence calculation for the Abel curve correction",
+    "conventions": [
+      {
+        "aspect": "reference",
+        "requirement": "Albanese embedding with a chosen reference",
+        "matched": "The based marking and the resulting elliptic point corrections are both retained."
+      }
+    ]
+  }
+}

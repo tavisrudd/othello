@@ -1,0 +1,10 @@
+SOURCE := sym5_fano_heights
+TEXSHELL ?= nix develop "path:$(CURDIR)\#manuscript" -c
+.PHONY: all manuscript check
+all: manuscript
+manuscript: $(SOURCE).pdf
+$(SOURCE).pdf: $(SOURCE).tex formal-annotations.tex $(wildcard sections/*.tex) refs.bib
+	SOURCE_DATE_EPOCH=1796342400 FORCE_SOURCE_DATE=1 $(TEXSHELL) latexmk -xelatex -halt-on-error -interaction=nonstopmode $(SOURCE).tex
+check: manuscript
+	python3 verification/check.py
+	@if test -f $(SOURCE).log && grep -E 'Overfull|undefined references|Citation .* undefined|multiply defined|LaTeX Warning' $(SOURCE).log; then exit 1; fi

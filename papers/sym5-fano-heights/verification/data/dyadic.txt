@@ -1,0 +1,1 @@
+controls=4 randomized_pairs=120 refusal_cases=4 all_passed

@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}\newcommand{\PP}{\mathbf P}\newcommand{\F}{\mathbf F}
+\newcommand{\Acal}{\mathcal A}\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Pic}{\operatorname{Pic}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ShaBK}{\operatorname{Sha}^{\mathrm{BK}}}
+\input{formal-annotations}
+\emergencystretch=2em
+\title{Finite Height Contributions of Two Fano Cycles\\ on the Fifth Power of an Elliptic Curve}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two cycles obtained from Fano surfaces of cubic threefolds give an integral
+seven-adic Selmer basis for the symmetric fifth power of the elliptic curve
+\(176\mathrm{c}2\). We express their real Beilinson--Bloch height matrix as
+three archimedean logarithmic means and an explicit finite correction.
+In the specified rational normalization, the entire finite contribution
+is \((496/45)\log 11\) in the second diagonal entry. The computation uses
+Gu's height formula, cancellation on a good dyadic model and intersection
+multiplicities on the Tate skeleton at eleven. On the source intermediate
+Jacobians the two diagonal entries also admit formulas in terms of
+level-three theta sections and elliptic point heights.
+A smooth self-reciprocal fibre fixes the mixed archimedean mean at zero in
+a compatible family normalization. The three means at \(176\mathrm{c}2\)
+remain to be determined.
+\end{abstract}
+
+\section{The finite height matrix}\label{sec:introduction}
+Let \(E/\Q\) be \(y^2=x^3-x^2-77x+289\), and put \(X=E^5\).
+The cycles \(A,B\in\CH^3(X)_{\rm hom}\otimes\Q\) of \emph{Fano Surfaces
+of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth
+Power of an Elliptic Curve}~\cite{Rudd} come from two Fano surfaces,
+each mapped to \(X\) using five elliptic quotients. Their absolute arithmetic
+intersection pairing \(h\) includes all places. We use Künnemann's
+pairing with its arithmetic degree divided by the degree of the field of
+definition~\cite[\S1]{Kunnemann}. The product polarization on \(X\)
+is the exterior tensor product of \(\mathcal O_E([0])\), rigidified at zero
+and canonically metrized.
+
+Here is the normalization needed to give a local contribution a numerical
+meaning. Denote the full traces of the two transported surfaces by \(V_i\),
+for \(i=A,B\). Let \(G\) be the signed permutation group on the five
+coordinates, \(\chi\) its determinant character, \(N=|G|=3840\) and
+\(\Acal=\sum_{g\in G}\chi(g)g_*\). With \(m\) addition and
+\(\iota=[-1]\), put
+\begin{equation}\label{eq:sum-divisor}
+ T_{ij}=m_*(V_i\times\Acal V_j),\qquad D_{ij}=T_{ij}+\iota^*T_{ij}.
+\end{equation}
+Choose a rational function \(f_{ij}\) of divisor \(D_{ij}\), with valuation
+zero at the odd good Gauss points and at the identity vertex of the Tate
+skeleton at 11, and valuation in \([0,1)\) at the potentially good dyadic
+Gauss point. Section~\ref{sec:finite} constructs this normalization;
+the remaining sign does not affect \(\log|f_{ij}|\).
+
+\begin{theorem}[Finite height matrix, computer-assisted]\label{thm:finite-matrix}
+\coverage{absent}\imports{Gu,Kunnemann,Rudd}\evidence{dyadic,walls}
+\uses{prop:gu-reduction,lem:dyadic-valuation,prop:eleven-mean}
+Let \(H=(h(i,j))_{i,j=A,B}\). For the functions in \eqref{eq:sum-divisor},
+write \(r_{ij}=\int_{X(\C)}\log|f_{ij}|\,d\mu\), with \(\mu\) probability
+Haar measure. Then
+\begin{equation}\label{eq:matrix}
+ H=-\frac1{7680}
+ \begin{pmatrix}r_{AA}&r_{AB}\\ r_{AB}&r_{BB}\end{pmatrix}
+ +\log(11)\begin{pmatrix}0&0\\0&496/45\end{pmatrix}.
+\end{equation}
+The contribution at 2 is zero in all three entries.
+\end{theorem}
+
+The signed sum translates Gu's intersection on a product of two surfaces
+into a logarithm on a single abelian variety~\cite[Theorem 1.3]{Gu}.
+Inversion pairs the first surface's tropical cells at 11, cancelling every
+term involving \(A\). For the second surface, the positions of the cells survive
+this cancellation. Their signed intersection numbers account for the sole
+nonzero finite term. Multiplying a function by a rational scalar transfers
+a constant between its local means; the product formula keeps \(H\) fixed.
+
+For the primitive, uncompleted \(L(s)=L(\Sym^5 E,s)\), the central order
+is two, \(A,B\) form a basis of the integral Selmer lattice at seven and
+\(\ShaBK_7=0\) for the discrete image local conditions~\cite{Rudd}.
+The last assertion uses propagation of those conditions to residual cohomology.
+In the same convention conjugation exchanges three pairs of integral quintic
+Betti monomials, giving \(c_\infty=1\). These results supply the
+seven-primary side of the predicted leading-coefficient comparison. The
+real determinant in that comparison involves \eqref{eq:matrix}.
+
+Two related constructions put the choice of local input in perspective.
+Bloch, de Jong and Sertöz use limiting periods of nodal hypersurfaces to
+study heights, including a ruling-difference cycle on a cubic
+threefold~\cite{BlochDeJongSertoz}. Burgos Gil, Gubler and Künnemann
+give a tropical formula for non-archimedean local heights in the toric
+setting~\cite{BGK}. Here the local calculation uses the images of a
+specified pair of Fano surfaces and the scalar convention on their
+sum divisors.
+
+\input{sections/finite}
+\input{sections/jacobian}
+\input{sections/anchor}
+\input{sections/comparison}
+\paragraph{Acknowledgment.} AI assistants were used in the derivations, computation
+and preparation of this note. Ergodis was used for exact finite computations.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

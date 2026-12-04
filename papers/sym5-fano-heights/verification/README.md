@@ -1,0 +1,39 @@
+# Verifying the finite matrix and using the recognition test
+
+From the paper directory run `make check` or `python3 verification/check.py`. The portable part requires Python 3.11 or later with its standard library. It verifies file hashes, theorem statements and their evidence links, then performs the following independent arithmetic checks in a few seconds.
+
+- Read all 11,520 labelled rows (three pairs times 3,840 signed permutations) of the compressed wall table. Recompute the permutation characters, check that each signed permutation occurs exactly once for each pair, and sum all 357,120 support contributions. The results before normalization are 0, 0 and 329121792. Division by \(4\cdot243\cdot4\cdot7680\) gives the last height coefficient \(496/45\). This checks aggregation from recorded rows. It assumes the geometric cells, weights and row generation.
+- Row-reduce the retained theta evaluation matrices at 31 independently of the native generator. On both cubics the selected sheet gives rank 14 on actual line sums and 15 with the ambient rows. The other sheet gives rank 15 on the line sums. Both displayed normalized residue vectors annihilate all line-sum rows and are detected by an ambient row. The lifted cofactor formula uses the geometric existence of the invariant section in characteristic zero. Neither matrix ranks nor the projective coefficient specification fix a real metric scale.
+- Regenerate the two smoothness tests at 23 on the CM fibre; compare their canonical JSON output to the retained certificate.
+- Regenerate the interval arithmetic for the Néron periods and scaled coefficient from the companion paper’s derivative interval.
+- Run the exact recognition comparator against synthetic positive, negative, boundary and ambiguous intervals, including the prespecified two-tier schedule. To supply a measured interval for the absolute determinant, run:
+
+```sh
+python3 verification/test-regulator.py LOW HIGH --height 100
+python3 verification/test-regulator.py LOW HIGH --height 1000
+```
+
+Substitute positive rational or decimal endpoints. The height-1000 command preserves the original width for the 29 earlier centers and uses the narrower width only at the 462 new centers. `HIT` identifies a unique band containing the interval. `MISS` excludes this bounded list only; partial overlap and multiple intersections are reported separately. The regulator has no measured interval yet.
+
+## Geometry and full regeneration
+
+The [replay index](replay-index.org) describes the original independent runs, deferred generators, platforms, tool versions, seeds and controls. Its original in the research checkout is [notes/C1339/stage5-replay-index.org](../../../notes/C1339/stage5-replay-index.org), at commit `d8245ee19`. The [family proof](../../../notes/C1339/report--family-height-probe.org) and [real-arc check](../../../notes/C1339/report--banana-sunrise-probe.org) extend that index through `599129d11`. These links and the following commands assume the Othello checkout. The portable inputs in this directory suffice to rerun the arithmetic listed above independently of that checkout.
+
+From the Othello root:
+
+```sh
+python3 notes/C1339/stage5-replay/check.py
+nix develop ../ergodis/nix -c bash notes/C1339/stage4-marking/replay.sh --check
+nix develop ../ergodis/nix -c bash notes/C1339/stage4-finite/dyadic-replay.sh
+nix develop ../ergodis/nix -c bash notes/C1339/stage4-weights/full-replay.sh --check
+nix develop ../ergodis/nix -c bash notes/C1339/stage4e-section/replay.sh --check
+nix develop ../ergodis/nix -c bash notes/C1339/stage4d-recognition/replay.sh
+```
+
+The first command verifies stored bytes. The full weight run is a separate computation of about 1.7 core-hours on the reference host. Follow the [theta recovery instructions](../../../notes/C1339/stage4e-section/README.md) for the chart, descent and lifting stages, including the evaluation row sampling modes. The stored-rank check reads those rows. The generators need a compatible native library and its Nix compiler. The 62-orbit check recomputes the second diagonal with another integer implementation on the same geometric inputs. Both methods rely on the chart coverage, slope and multiplicity arguments in the manuscript.
+
+[Arithmetic factor proofs and inputs](../../../notes/C1339/report--leading-term-precision.org) · [period and target interval](../../../notes/C1339/report--bsd-recognition.org) · [atlas of numerical controls](../../../notes/C1339/report--level-three-diagonals.org). Costs and fitted complex values are empirical or conditional. No numerical run here measures a target entry or provides a leading-term equality. No Lean proof is asserted.
+
+## Statement coverage
+
+The [claim map](claim-map.json) pins all twelve theorem-like statements in the manuscript, including its open problem. Each records absent formal coverage. The [dependency graph](dependency-graph.dot) lists the authored statement-level dependencies, imports, and arithmetic bundles. The dependency checker covers statements, not all steps inside their proofs. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies the arithmetic checks and their inputs.

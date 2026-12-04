@@ -1,0 +1,235 @@
+\section{The diagonal heights on the source Jacobians}
+\label{sec:jacobian}
+
+For either source, write \(J\) for the intermediate Jacobian and \(F\)
+for the Abel image of its surface of lines. Let \(L=\mathcal O_J(\Theta)\),
+where \(\Theta=F-F\) is the distinguished symmetric theta divisor, and let
+\(D=F+F\) have its reduced structure. The principal polarization makes
+it possible to recover the equation of \(D\) in a 15-dimensional
+invariant linear system and to extract the projected diagonal height
+from its signed divisor height.
+
+\begin{proposition}[The sum divisor and its section]
+\label{prop:sum-section}
+\coverage{absent}\imports{CG,Kramer}\evidence{theta}
+For each of the marked sources \(z,w\), the ordered sum has generic degree
+two and \(D\) has Gauss degree 216. In the Abel embedding with reference
+\(\eta=\sum_{\ell\in\mathcal O}\ell-3H^2\), where \(\mathcal O\) is the
+ten-line orbit specified below and \(H\) is the cubic hyperplane class,
+\(\mathcal O_J(D)\simeq L^{\otimes 3}\). On the actual marked gluing
+(sheet 2 at each source), the defining line in
+\(H^0(J,L^{\otimes3})^{A_5}\) is given over characteristic zero by
+the signed maximal minors of a \(14\)-by-\(15\) algebraic evaluation matrix.
+\end{proposition}
+
+\begin{proof}
+The tangent bundle theorem identifies the tangent hyperplane of a
+generic sum with the span of its two skew lines. The ordered
+difference has degree six onto \(\Theta\) \cite[\S13]{CG}. Since
+inversion preserves the cohomology class of \(F\), the ordered sum
+degree \(d\) satisfies \(d[D]=6[\Theta]\). Principality and the free
+swap of the generic ordered pair give \(d\in\{2,6\}\).
+The 216 unordered skew pairs in a general hyperplane section form a
+transitive \(W(E_6)\)-cover \cite[Theorem~9(2)]{Kramer}.
+Equality of sums gives a block system on this cover. The stabilizer of
+one pair has orbits of sizes \(1,5,10,10,20,20,20,30,40,60\), computed by
+the Picard reflections on the 27 lines. The block of that pair
+contains its singleton orbit and cannot have size three. Thus \(d=2\)
+and all 216 sums over a general tangent hyperplane are distinct.
+
+For marking \(s\), take the line spanned by
+\((2,-1,-1,-c,2c,-c)\) and \((0,1,-1,-c,0,c)\) in label order
+\((\infty,0,1,4,3,2)\), where
+\[
+ (s-1)c^3-6c^2+6c+(s+1)=0 .
+\]
+Use the simple roots with \((s,c)=(12,7),(10,13)\) modulo 31 at \(z,w\)
+respectively. This orbit has stabilizer \(S_3\); its degree-ten cycle
+minus \(3H^2\) has degree one as a cycle of lines. For this equivariant
+reference, the numerically trivial difference bundle
+\(\mathcal O_J(D)\otimes L^{-3}\) is \(A_5\)-fixed. A transitive \(A_4\)
+norm kills it by 12. If \(N\) is the norm of a five-cycle fixing a label
+and \(b\) moves that label, then \(NbN=-N\) on the augmentation
+representation. This kills the fixed bundle by 30, so its order
+divides six. The dual Jacobian has order \(37^5\) over the chosen
+residue field \(\mathbf F_{31}\). Injectivity of prime-to-31 torsion
+specialization gives \(\mathcal O_J(D)\simeq L^{\otimes3}\).
+
+The marked ternary Lagrangians give a symmetric theta frame indexed
+by \(\mathbf F_3^6/\langle\mathbf 1\rangle\). Symmetric normalization
+of the Weyl lifts gives the permutation action up to a scalar
+character, which is trivial on \(A_5\). Burnside's formula gives
+\((243+15\cdot27+20\cdot9+24\cdot3)/60=15\) orbit sums.
+For evaluation, use the elliptic product cover of polarization degrees
+\((4,4,4,8,8)\). Descend its product sections via the dyadic kernel
+with normalized Miller multipliers, then average their ratios to
+the principal theta cubed over \(A_5\). The exact computation finds
+14 independent rows on genuine skew line sums over \(\mathbf F_{31}\),
+and adjoining an ambient row gives rank 15 in the chosen columns.
+The minor uses the first 14 accepted sum rows and the zero-based product
+columns \((0,1,3,4,5,6,8,10,11,16,18,20,36,38,40)\).
+On the other marked sheet the sum rows already have rank 15. A nonzero
+kernel there would specialize to a nonzero residue vector after scaling
+its coordinates to be primitive. The cubic tangent jets of the two principal thetas separately
+distinguish these two candidates.
+
+Lift each line by fixing the two free Grassmann coordinates at
+their least residues and using the first invertible four-variable
+Jacobian minor to lift the remaining coordinates. Lift the
+product-cover points on the prescribed branches of the prime-to-31
+cover and the torsion basis and normalized splitting over the
+unramified local extension of degree 12. These choices specify
+algebraic rows, and the nonzero residue minors give nonzero
+characteristic-zero minors. The ambient test certifies a basis
+and \(D\) supplies a nonzero kernel vector for the lifted sum rows.
+Thus the kernel is exactly the line of signed maximal minors.
+The finite theta coordinate change supplies the 243 coordinates
+in the adapted frame. The rank computation and the lifted matrix
+specify projective coefficients. The base-line embedding uses
+the corresponding translate, by \(2\operatorname{AJ}(\ell_0-\eta)\)
+from the base-line sum to the centered sum.
+\end{proof}
+
+\begin{proposition}[Source diagonal formula]
+\label{prop:source-diagonal-height}
+\coverage{absent}\uses{prop:sum-section,lem:based-markings}\imports{Gu,GublerHertel,CollinoNaranjoPirola}\evidence{theta}
+Let \(u:J\to E^5\) be the transported star isogeny, of degree
+\(46656\) at \(z\) and \(192\) at \(w\), and write
+\(W=(F-[-1]_*F)/2\), \(x=W_{(1)}\) for its Beauville grade-one
+part, and \(p=u^*\Pi u_*/\deg u\) for the symmetric-fifth projector.
+Let \(S=2D-6\Theta\) and \(\operatorname{div}(g)=S+[-1]^*S\).
+Write \(M\) for the sum of local Haar means of \(\log|g|_v\), with
+probability Haar measures for the canonical principal polarization
+and place weights \([k_v:\Q_{v|\Q}]/[k:\Q]\) for a common field of
+definition \(k\). With the absolute Beilinson--Bloch pairing,
+\begin{equation}
+\label{eq:source-diagonal-height}
+ h(C_i,C_i)=4\deg(u)\left(-\frac M4+
+ \frac{\widehat h_L(T)}{12}+
+ \sum_{a,b}G_{ab}\langle P_a,P_b\rangle_E\right),
+ \qquad T=\operatorname{alb}(L^2W),
+\end{equation}
+where \(C_z=A, C_w=B\). Here \(P_a\) are the elliptic projections
+of the primitive part of \(x\), with adjoint matrix \(G\), and
+\(\langle P,Q\rangle_E=\widehat h_E(P+Q)-\widehat h_E(P)-\widehat h_E(Q)\).
+For the equivariant reference of Proposition~\ref{prop:sum-section},
+\(T=0\) in \(J\otimes\Q\), and the elliptic form uses at most two point
+coordinates on each source.
+\end{proposition}
+
+\begin{proof}
+The class of \(S\) lies in \(\Pic^0(J)\), so adding its inverse pullback
+gives a principal divisor. At the equivariant reference, for the recovered
+section \(s_D\) and the principal section \(\vartheta\) we can take
+\(g=(s_D/\vartheta^3)^2[-1]^*(s_D/\vartheta^3)^2\).
+The product formula makes \(M\) independent of the single algebraic
+scale used at all places.
+
+Height induction identifies \(M/2\) with
+\(\widehat{\deg}(\bar L^5\mid S)/(5![k:\Q])\)
+\cite[Theorem~1.4.3]{GublerHertel}. On the product, set
+\(P=\bar L_1+\bar L_2\) and \(Q=m^*\bar L-P\), with \(m\) addition.
+The signed pushforward gives \((P+Q)^5-(P-Q)^5=
+2Q^5+20P^2Q^3+10P^4Q\). For a term \(\bar L_1^a\bar L_2^bQ^k\),
+take \(a\ge b\). The first-factor pushforward is admissible. At
+infinity its degree \(2a+k>4\) exceeds the real surface dimension.
+At a finite place the nef-model estimate with \(n\bar L_1+n^{-1}\bar L_2\pm Q\)
+bounds the numerical norm by terms of order \(n^{2j-k}\) with
+\(j\le2-a\), all tending to zero. The induced height pairs Beauville
+grades summing to two. An uneven split has partner grade \(1+b-a<0\),
+which vanishes here by Fourier inversion. The balanced terms give
+Fourier self-heights of \(x,Lx,L^2x\) with coefficients
+\(2,-2,1/2\). For \(x=x_0+Lx_1+L^2x_2\) the primitive
+Lefschetz decomposition, Gu's formula gives
+\[
+ M/2=-2h(x_0,x_0)-2b_1-2b_2,\qquad
+ b_1=h(Lx_1,Lx_1),\quad b_2=h(L^2x_2,L^2x_2)
+\]
+\cite[Theorem~1.3 and Proposition~5.3]{Gu}.
+The Poincar\'e height of the degree-zero zero-cycle gives
+\(-24b_2=2\widehat h_L(T)\).
+
+For the other terms, if a cycle is a sum of images of degree-zero
+divisors on curves and its partner has zero Abel--Jacobi image
+rationally, the transposes on those curves give zero in their rational
+Picard groups. Height adjunction then gives zero pairing.
+The incidence-curve calculation makes \(L^2x_1\) algebraically
+trivial and kills the primitive Abel--Jacobi image of \(x_1\)
+\cite[Proposition~5.4 and its proof]{CollinoNaranjoPirola}.
+Adjunction gives \(b_1=h(x_1,L^2x_1)=0\).
+Write \(x_0=px+e+r\) in the orthogonal symmetric-fifth,
+elliptic, and symmetric-cube isotypes. The multiplicity of the
+symmetric-cube type is \(\det(V)\otimes\mathfrak{sl}(V)\), where \(V\)
+is the irreducible five-dimensional \(A_5\)-representation.
+It has no invariant vectors. Linear group averaging kills that
+summand, and each group action takes the based surface to a translate.
+Thus \(r\) is algebraically trivial. Its primitive Abel--Jacobi image
+is translation invariant, and the same group average kills it.
+Curve adjunction gives \(h(r,r)=0\). These are height vanishings
+by adjunction; no Chow-group vanishing conjecture enters.
+
+Choose insertions \(\psi_a\) and splitting projections \(\phi_a\)
+for the elliptic summands, with \(\phi_a\psi_b=\delta_{ab}\).
+Then \(P_a=\phi_a(x_0)\) and \(G_{ab}=\psi_a^t\psi_b\) is rational
+because \(E\) has no complex multiplication. With the elliptic sign,
+\(h(e,e)=-\sum G_{ab}\langle P_a,P_b\rangle_E\).
+The marking collapse gives \(C_i=2u_*px\), so isogeny adjunction
+gives the factor \(4\deg(u)\).
+
+Changing the reference changes the projected cycle by an algebraically
+trivial class. For its pairing with a symmetric-fifth partner, each
+transpose to a curve kills the Abel--Jacobi image, since the Hodge
+levels are five and one. Curve adjunction therefore preserves the
+projected pairing. At the equivariant reference \(T\) is fixed by
+\(A_5\), whose augmentation action on the tangent space has no
+invariants. The dimension of the invariant primitive elliptic
+multiplicity is
+\(\dim\operatorname{End}_{A_5}(\Lambda^2 V)-
+\dim\operatorname{End}_{A_5}(V)=3-1=2\).
+\end{proof}
+
+The two elliptic point coordinates have yet to be evaluated on either
+source. Exact algebraic recovery of the projective section leaves a
+comparison of representatives for local integration. In the complex
+fit a generic Fano difference has a unique lift among the 192
+candidates in \(\Theta\), since \(\Theta\cap(\Theta+k)\) is proper for
+each nonzero kernel point \(k\). Held-out line sums gave normalized
+residuals below \(7\cdot10^{-12}\) for both fits. The complex reference
+shift is numerically identified as nonzero three-torsion at \(z\)
+and zero at \(w\) at the chosen embeddings. These checks give neither
+a complex coefficient enclosure nor a compatible adelic normalization.
+The finite means on \(E^5\) belong to the rational-trace functions there.
+
+On an elliptic product cover of \(J\), probability Haar pushes forward
+to probability Haar. On a generic original elliptic axis the two
+numerator sections have degree 15 each, and the principal denominator
+has degree five. For the restriction of \(g\) with divisor \(\sum m_P[P]\),
+the function \(\log|g(v)|+\sum m_P\lambda(v-P)\) is constant, where
+\(\lambda\) is the mean-zero elliptic N\'eron function with logarithmic
+pole. An anchor off the divisor gives the fibre mean exactly when the
+roots, multiplicities and scale are known. This leaves eight real
+dimensions. All five denominator roots were enclosed on one test
+slice. The full-ratio pilots used approximate roots and fitted
+coefficients. Section~\ref{sec:comparison} gives the measured precision and its cost under the tested sampling model.
+
+The label-corrected Fricke isogeny \(J_z\to J_w\) has degree 243 and
+polarization multiplier three. A kernel translation preserving the
+surface fixes its tangent planes, which distinguish its lines by the
+tangent bundle theorem. Thus the restriction to \(F_z\) is generically
+one-to-one. The polarization pullback then makes its image class nine
+times the minimal class. The odd label correction acts by \(s\mapsto-s\),
+so the two tangent cubics in the target remain distinct. Their dual
+discriminants differ, and the independent line monodromy gives
+\(27^2=729\) distinct mixed sums in a generic Gauss fibre. The mixed
+pair map is birational onto this divisor. Its class is
+\(9\cdot6[\Theta]=54[\Theta]\), giving a separate mixed divisor and
+leaving the mixed height to be evaluated. There is also a
+local obstruction to a particular diagonal identification. For the
+normalized rational-trace functions on \(E^5\), an identity
+\(f_{ww}=c\,\phi^*(f_{zz}^{,n})\) with integer \(n\) and Haar-preserving
+pushforward on the Tate skeleton at 11 would force
+\(v_{11}(c)=253952/3\), because their log-mean coefficients there
+are \(0\) and \(-253952/3\). This value belongs neither to \(\Z\) nor
+to \(\tfrac12\Z\), the valuation groups for scalars in \(\Q_{11}\)
+and in the coefficient field at 11, respectively. The obstruction
+concerns these local representatives under the stated pullback.

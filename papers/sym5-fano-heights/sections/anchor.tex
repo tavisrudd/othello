@@ -1,0 +1,80 @@
+\section{A zero of the mixed height}\label{sec:anchor}
+
+The reciprocal construction also supplies a test for the archimedean
+normalization. Write \(R_z\) for the elliptic root curve and \(E_z\) for
+its three-isogeny quotient, and use the parameters
+\[
+ w=729/z,\qquad u^2=(5z-729)/(z-5),\qquad c=3u/z .
+\]
+Work over the smooth open where the marked surfaces and edge maps extend.
+Take the full traces over \(s^2=z\) and \((27/s)^2=w\).
+The target of the first trace is \(E_z^5\) by the three-isogeny
+\(\phi_z:R_z\to E_z\). The reciprocal trace goes to the same target by
+the twist isomorphism \(\kappa:R_w\to E_z\) with coordinate scale \(c\)
+as in~\cite[\S2]{Rudd}. The deck involution \(\sigma:u\mapsto-u\)
+fixes the first map and composes the second with inversion. Write
+\(A_u,B_u\) for the projected cycles.
+
+\begin{proposition}[Self-reciprocal fibre]\label{prop:cm-anchor}
+\coverage{absent}\evidence{cm,family}
+\imports{Rudd,Gu}
+At \(z=27,\ u=3\sqrt{-3}\), the global absolute heights satisfy
+\[
+ h(A_u,B_u)=0,\qquad h(A_u,A_u)=243\,h(B_u,B_u).
+\]
+A rational family function for the mixed divisor can be chosen to
+specialize to \(f_{AB}\) of Theorem~\ref{thm:finite-matrix} at \(u=7\).
+Its complex Haar log-mean at the self-reciprocal fibre is zero.
+The same mean vanishes along a real interval of \(z\) about 27.
+\end{proposition}
+
+\begin{proof}
+Here \(w=z,\ c=u/9,\ c^2=-1/3\). The two markings have the same trace
+since \(27/s=s\). Smoothness of the two marked cubics can be tested at
+23: the two values of \(s\) reduce to \(2,-2\). After eliminating the
+sum of the six coordinates, the five partial derivatives multiplied by
+degree-four monomials span the 210 sextic monomials in five variables
+in each case. Thus the projective singular locus is empty over the residue
+field's algebraic closure and, by properness, in characteristic zero.
+The matrices can be regenerated from the defining cubic~\cite[\S2]{Rudd}.
+
+Conjugation fixes \(A_u\) and negates \(B_u\), giving the mixed identity
+by invariance of absolute height. For \(\gamma=\phi_{27}\kappa^{-1}\) we
+have \(A_u=(\gamma^{\times5})_*B_u\). Its action on the elliptic
+differential is \(c^{-1}\), so \(\gamma^2=[-3]\). Its kernel consists
+of \(0,P,-P\). Hence \(\gamma^*\mathcal O([0])\simeq\mathcal O(3[0])\);
+the rigidified canonical metrics satisfy the same identity. In the
+fifth-power biextension intersection of Gu the projection formula
+therefore gives the multiplier \(3^5\).
+
+For the local assertion, take a generic \(f\) for \(D_{AB}\) on the
+smooth family over \(\Q(u)\). The traces are proper cycle pushforwards;
+after generic flatness and shrinking, specialization commutes with their
+exterior products and addition. At the two named smooth fibres one can
+use the proper marked surface sources to take the fibre pullback.
+The horizontal divisor is anti-invariant under \(\sigma\), as
+\(\chi(\iota)=-1\). Thus \(f\,\sigma f\) is a scalar in \(\Q(z)^\times\).
+At the origin the numerator and denominator of \(f\) have the same
+initial degree: the order is additive and unchanged by \(\sigma\).
+In the elliptic parameters \(-x_i/y_i\), take the ratio \(a\) of their
+initial forms on a rational vector avoiding their zeros. This vector
+is fixed by \(\sigma\), so \(a\,\sigma a=f\,\sigma f\). Now
+\(g=f/a\) satisfies \(\sigma g=g^{-1}\).
+
+At the closed prime \(u^2+27\) the good fibre is geometrically integral
+and \(\sigma\)-stable; its vertical valuation of \(g\) is zero. Its
+specialization goes to its inverse under complex conjugation. Conjugation
+preserves Haar probability, so the integral of \(\log|g|\) equals its
+negative. For nearby real \(5<z<729/5\), \(u\) is purely imaginary
+and the same argument applies on the smooth open. At \(u=\pm7\) the
+vertical valuations are opposite. Multiplication by a power of
+\((u-7)/(-u-7)\) cancels them. At \(7\) the resulting function and
+\(f_{AB}\) have the same divisor and differ by a rational constant.
+Multiplication by \(b(u)/b(-u)\) realizes any necessary rational factor,
+by prescribing nonzero values at \(7,-7\) to an affine \(b\).
+Both adjustments preserve the norm-one identity and the zero mean.
+\end{proof}
+
+The absolute diagonal value on the CM fibre is undetermined. The target
+\(u=7,\ z=-11\) lies outside the zero arc. Values of a real potential
+on an arc alone do not determine it at that target.

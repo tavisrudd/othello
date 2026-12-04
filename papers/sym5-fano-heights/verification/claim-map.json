@@ -1,0 +1,122 @@
+{
+  "thm:finite-matrix": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Height matrix of A,B on E^5",
+    "hypotheses": "Specified scalar normalization, both marked surface traces and imported height pairing",
+    "conclusion": "The exact finite matrix has only one nonzero entry, (496/45)log(11).",
+    "cautions": "Three real means remain.",
+    "statement_sha256": "320f1aff920e1913214ef676fa49c48c5a1446e113b21b3dae67db18ed2dc1a5",
+    "terminal_sha256": null
+  },
+  "prop:gu-reduction": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Polarized height of two projected traces",
+    "hypotheses": "Primitive odd quintic cycles, probability Haar and absolute local degrees",
+    "conclusion": "Height is the weighted sum of the logarithmic means divided by -7680.",
+    "cautions": "Principal functions may be rescaled before the normalization is fixed.",
+    "statement_sha256": "8dac3cf971e0de5556cb8e8d76a6e0d0dbb7f835731924f85d5fccc5476a84d4",
+    "terminal_sha256": null
+  },
+  "lem:integral-picard": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Trace divisor T",
+    "hypotheses": "Non-CM elliptic factor and integral odd correspondence",
+    "conclusion": "The divisor has trivial integral Picard class.",
+    "cautions": "The trivialization has a scalar freedom.",
+    "statement_sha256": "0e3c8679026d0d573b397036c5099498eab93d4ec550f99112cebcaab0e4556a",
+    "terminal_sha256": null
+  },
+  "lem:based-markings": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Two marked surfaces in each trace",
+    "hypotheses": "Fixed based edges and signed projection",
+    "conclusion": "The trace gives twice the projected single surface in rational Chow.",
+    "cautions": "Unprojected surfaces can differ.",
+    "statement_sha256": "dd956a5329746426e9868f871fe51c1facf706d43e47f07a8d7687dba55b08ee",
+    "terminal_sha256": null
+  },
+  "lem:dyadic-valuation": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Function of the doubled trace divisor",
+    "hypotheses": "Good dyadic model after extension; rational function over the ground field",
+    "conclusion": "The valuation at the Gauss point is integral.",
+    "cautions": "The result refers to v(2)=1.",
+    "statement_sha256": "869343e603b0968ed3b6e156a06afa673b86dc01a9e60e8b52bd99e0c48dd599",
+    "terminal_sha256": null
+  },
+  "lem:marked-squares": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Two marked tropical Fano images",
+    "hypotheses": "Two specific reductions, matching-plane translations and period-six units",
+    "conclusion": "Fifteen and forty-five marked square parameters give the two images.",
+    "cautions": "Weights and multiplicities belong to the pushforward cycles.",
+    "statement_sha256": "9cb9ee189b1b57ed2116ebb8345614c5952671182ecb50f6dbb9c646fdd1ec5a",
+    "terminal_sha256": null
+  },
+  "lem:three-division-mean": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Probability mean on the period-six skeleton",
+    "hypotheses": "The translated box sum with all 32 inversion translates",
+    "conclusion": "Three-division expresses the mean in terms of its support samples and slope correction.",
+    "cautions": "The sample weights and anchor are prescribed.",
+    "statement_sha256": "afb98b902a1e5a31e57a396102b56f0cf1898f0c4db815ddb3124d6eb5ed4434",
+    "terminal_sha256": null
+  },
+  "prop:eleven-mean": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Three finite logarithmic means",
+    "hypotheses": "Normalized rational functions and the entire signed wall table",
+    "conclusion": "The reciprocal diagonal is -(253952/3)log(11); the other two are zero.",
+    "cautions": "The height coefficient includes an additional -1/7680.",
+    "statement_sha256": "424bd9c7bc034a531fe30a8c4c2302ed3cf714db9ee2f02abaa054f45d21f152",
+    "terminal_sha256": null
+  },
+  "prop:sum-section": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The sum divisor on each marked source Jacobian",
+    "hypotheses": "Specified translated Abel embedding, glue and theta chart",
+    "conclusion": "The sum map has degree two and the section line is specified in 3Theta.",
+    "cautions": "Projective reconstruction leaves a metric scalar.",
+    "statement_sha256": "d8eee98c5e45eef941574a4aca6b1d6170f13e0fef99ad06e03c87cbd89d6b36",
+    "terminal_sha256": null
+  },
+  "prop:source-diagonal-height": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Projected heights on the two intermediate Jacobians",
+    "hypotheses": "Marked degrees, canonical metrics, based Abel map and correspondence corrections",
+    "conclusion": "The source formula determines each diagonal from a divisor height and elliptic point terms.",
+    "cautions": "The formula is not a numerical evaluation of the corrections.",
+    "statement_sha256": "961f7ed4e18e830ac8e63211c258e65a32d1018d9cd0d4eaf669c2c466f13163",
+    "terminal_sha256": null
+  },
+  "prop:cm-anchor": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Reciprocal family at z=27 and its real locus",
+    "hypotheses": "Marked traces, smooth fibres and compatible norm-one family function",
+    "conclusion": "At the anchor AB=0 and AA=243 BB; the mixed logarithmic mean vanishes on a real arc.",
+    "cautions": "The target z=-11 is outside the arc.",
+    "statement_sha256": "db72aa4c19ef8ee11bd33a6a98bb8f490cc1d5ce28ee188f1733b16886f4976a",
+    "terminal_sha256": null
+  },
+  "prob:archimedean": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Real regulator and the bounded arithmetic test",
+    "hypotheses": "Target curves, rational normalization and a qualified determinant enclosure",
+    "conclusion": "Asks for the three means or their determinant.",
+    "cautions": "This problem is open.",
+    "statement_sha256": "68d4fee641bf7c6fa1eacc91be668d83747e83cc12253bf593f34e362bd5d92d",
+    "terminal_sha256": null
+  }
+}
