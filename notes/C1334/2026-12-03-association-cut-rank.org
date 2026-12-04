@@ -1,0 +1,87 @@
+#+title: C1334 — Cut ranks of the systematic MDS association matrix
+#+date: 2026-12-03
+
+* Statement and proof
+Write G = [I | A] and M = [0 A; A⁻¹ 0]. Over any field, if the
+systematic row code of G has dimension m and minimum distance m+1 on
+2m labelled coordinates, then for every set T of these coordinates,
+
+  rank M[T,Tᶜ] = min(|T|, |Tᶜ|).
+
+The code input permits any bijection from the two systematic halves to
+the code coordinates. Projection onto any m coordinates is injective.
+A singular selected minor would yield a nonzero coefficient vector whose
+row combination vanishes on those coordinates; the identity columns
+recover the coefficients, giving a contradiction. Selecting the right
+half proves that A is invertible. Exchanging the two halves and multiplying
+by A⁻¹ gives [I | A⁻¹], whose maximal minors are again nonzero.
+
+Every square minor of A extends to a maximal generator minor using
+complementary identity columns. This also applies to A⁻¹. A rectangular
+restriction therefore has full possible rank, witnessed by any square of
+the smaller size. After permuting the restricted columns, M[T,U] splits
+into two rectangular diagonal blocks. Its rank is
+
+  min(|T_left|, |U_right|) + min(|T_right|, |U_left|).
+
+Putting U = Tᶜ proves the stated formula. For every proper nonempty T,
+the crossing block has a nonzero entry directed from T to Tᶜ. If both
+sides have at least two coordinates, both directions have rank at least
+two. With m ≥ 2, these are the irreducibility, rank and ambient-size
+conditions in the paper's application of Loewy's principal-minor theorem.
+
+* Lean entry points
+All names are in RelativeConicArcs.AMELU.
+
+- SystematicGeneratorMinors: =systematicGenerator_minor_ne_zero_of_isMDSCode2m=
+  starts at the existing distance predicate. =systematicGenerator_inv_minor=
+  is the ordered minor identity after swapping halves.
+- SystematicMDSRank: =totallyNonsingular_of_systematicMDS= and
+  =rank_submatrix_eq_min_of_totallyNonsingular= prove rectangular full rank.
+- OffDiagonalCutRank: =rank_offDiagonal_restriction= splits the actual
+  restricted matrix, for independent row and column sets.
+- SystematicAssociationCutRank: =systematicAssociation_restriction_rank=,
+  =systematicAssociation_cutRank= and =systematicAssociation_cutRank_of_isMDSCode2m=
+  give the general restriction, cut and code-distance forms.
+  =systematicAssociation_exists_ne_zero_across_cut= and
+  =systematicAssociation_no_rankOne_cut= give the two Loewy hypotheses.
+
+* Independent review
+A fresh gpt-6-astra source referee recommended acceptance with no revisions.
+The review checked the literal code-distance assumption, determinant
+transfer to the inverse, both crossing orientations, empty and singleton
+cuts, and the size restriction for Loewy's theorem. The review assessed
+source correspondence. The build and export checks are recorded separately.
+
+* Mystery ledger
+The ej + tt closeout asks why only total cut size survives, when a general
+restriction sees four separate counts. If a = |T_left| and b = |T_right|,
+both rectangles are row-limited precisely when a+b ≤ m. Otherwise both
+are column-limited. The stronger arbitrary-restriction theorem makes this
+cancellation explicit. In particular every m-versus-m crossing has rank m
+regardless of how the cut splits the two halves. The rank-one threshold
+is sharp: exactly the cuts with smaller side one have crossing rank one.
+There is no unexplained rank case under the stated hypotheses.
+
+The gate verifies the hypotheses of Loewy's theorem. Its conclusion and
+the paper's quantum converse still use the cited and manuscript arguments.
+A bounded successor can take diagonal similarity (possibly after
+transposition) as input and derive marked diagonal equivalence of the
+systematic row codes up to duality. The intact external uniqueness theorem
+would then be the only cited step between the two formal matrix statements.
+
+* Validation
+The source cut-rank module is b369a0741. The MDS semantic gate and axiom
+gate are in b36956851, and both extracted fact files are in 305ebccee.
+All 123 terminal axiom sets agree with the registry. The eleven added
+terminals use only propext, Classical.choice and Quot.sound.
+The strict area-export audit found zero issues in the changed formal
+surface. Its 81 existing findings elsewhere are outside this task.
+
+The 39-page manuscript is in b6351a26c. The registered claim, paper
+facts and release manifest are in 3b15cd918. The source paper check,
+all nine evidence-bundle replays and formal release verification passed
+(24 paper artifacts and 84 formal artifacts). The annotation checker
+reported zero errors and its existing generated-BibTeX-file warning.
+The manuscript PDF has SHA-256
+b6cb4195b70c9e5cd65b6fbc08ac06e3792828a497763e7038660f7f31a727ae.
