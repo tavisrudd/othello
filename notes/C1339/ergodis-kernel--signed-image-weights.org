@@ -1,0 +1,40 @@
+#+title: Valuations of projected Fano image equations on the 11-adic cube
+#+date: 2026-12-04
+
+* What is missing
+:PROPERTIES:
+:ID: org:01a24223-1010-74db-9929-c94d954ed477
+:ADDED: [2026-12-04 Fri 10:38]
+:END:
+
+For each pair of original trace cycles the [[file:stage4-normalization/README.md][folded norm formula]] uses the lower Newton faces of the affine equation of the cycle pushed to the five coordinates \(W_a=116x_a-631\). The signed sum of their means suffices. This is a different input problem from integrating supplied affine rows. The existing native Tate kernel handles the latter. The Stage 3b chart gives one exact generic elimination prescription, with more than \(10^{25}\) monomials for one unsigned mixed component. It does not give the three signed polynomials or a feasible matrix for this computation.
+
+* Input and witness
+:PROPERTIES:
+:ID: org:01a24223-1010-74db-9929-c94c18df20e7
+:ADDED: [2026-12-04 Fri 10:38]
+:END:
+
+A job specifies (i) the labels \(zz,zw,ww\), the trace markings and a signed-permutation term, (ii) the original proper graph of the two based star maps composed with addition and \(W\), (iii) the generic degree with which its image contributes, or a finite-module certificate computing that degree, and (iv) rational vertices of a trial cell of \([0,3/2]^5\). Collect conjugate images with multiplicities over the rationals, or work over a specified local field and take the full norm orbit. All valuations use \(v(11)=1\). For a lower-dimensional image the proper four-cycle pushforward is zero.
+
+A prospective native implementation would take a *certified* presentation of the projected cycle polynomial as a quotient/product of polynomial determinants, including scalar and all extraneous factors. A saturated graph elimination with a multiplicity audit or a proven resultant identity is needed to validate such a presentation. Knowing the zero set on an open chart does not establish it. For each determinant and sample weight \(s\), solve the weighted assignment problem on the entries' monomial valuations. Row and column potentials give a lower bound on the determinant valuation. At a rational weight clear weight denominators by ramified base extension, scale the matrix by the potentials, and reduce over the rational function field of five independent residual torus variables. A nonsingular residual matrix certifies attainment. One specialization with nonzero determinant over a proven residue extension suffices to certify nonsingularity. Singularity at one sample point gives no equality at the generic point. For actual symbolic rank loss, pivot on a unit minor, record the exact Schur complement over the fraction field, and compute the remaining valuation with numerator and denominator tracked. Return unresolved on size exhaustion. The rank and assignment checks are native Ergodis operations or candidate card-local adapters.
+
+Emit a cell certificate with a common attaining exponent and valuation and supporting lower bounds at every vertex, including the zero vertex. For a polynomial, the minimum of affine weights is concave. If the specified exponent attains at every vertex of a cell, it attains throughout. A value-only certificate must also establish the presence of that exponent with the stated nonzero coefficient, or establish the entire cell identity by another argument. Verify cancellation symbolically before declaring an exponent absent. Verify a finite cell complex covers the cube exactly. Output a signed list of rational-orbit factors with their certified piecewise valuations; subtract their zero-vertex values and pass them to the exact mean kernel or integrate the certified cells directly. A bounded input refusing a large case supplies no coefficient.
+
+* Independent checks and first experiment
+:PROPERTIES:
+:ID: org:01a24223-1010-74db-9929-c94b401deaf1
+:ADDED: [2026-12-04 Fri 10:38]
+:END:
+
+The checker verifies the graph/image determinant identity, degrees, saturation and scalar separately from finite-field minors and cell coverage. It verifies each nonzero minor witness at a residual torus point, each Schur complement by polynomial identities, and each affine claim on the claimed rational cell. Test first on one elliptic factor with the actual curve and the function \(116y-W\). The naive two-by-two multiplication determinant has cancelling initial terms on part of the interval. The closed-form norm has coefficient valuations \((3,3,1,0)\); its Newton break is at \(s=1\) and the original function has mean valuation 1. The [[file:stage4-normalization/certificate.txt][native certificate]] checks the polynomial and exact envelope. Then attempt one ordinary, nonboundary rational weight for the positive-marking mixed source, with its conjugate and input degree included. A proof for an isolated weight still needs a certified covering to give a mean.
+
+The Stage 3c degrees give a check on scale. For the mixed term the maximum four-coordinate elliptic degree is 8928, and four prescribed \(x\)-coordinates lift to 16 elliptic tuples. Thus one projected mixed component counted on its source has degree at most 142848 in a selected \(W_a\). The corresponding per-component upper bounds for \(zz,ww\) are 1285632 and 15872. The unsymmetrized character sum has four marking pairs and 3840 group elements per entry. These are degree bounds and counts of terms before cancellation; neither yields a measured sparse presentation size. Reconstructing only exposed faces could avoid expanding most coefficients. No suitable full-rank presentation for a Fano term at 11 has yet been certified.
+
+* Decision requested
+:PROPERTIES:
+:ID: org:01a24223-100f-71e6-be1b-25e9de012d48
+:ADDED: [2026-12-04 Fri 10:38]
+:END:
+
+Attempting a compressed fibre-algebra or resultant presentation for the first mixed weight is a new kernel-development step. The alternative is to obtain the two weighted tropical Fano cycles on their degenerations and push their products forward on the real torus. The latter needs affine offsets, lattice multiplicities and the full two-dimensional cells. The dyadic specialization proof uses wild inertia inversion; at 11 the split torus has inertia acting trivially on its skeleton, so that proof supplies no signed cancellation there. The proposed first experiment tests the determinant route without committing to the full grid or any large elimination.

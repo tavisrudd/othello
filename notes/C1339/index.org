@@ -385,6 +385,10 @@ performance-playbook.md only when the task routes there.
 Multiplying each rational function by \(2^a11^b\) preserves every good-prime unit condition and shifts its two bad-place coefficients independently by integers. Shall we use dyadic Gauss valuation in \([0,1)\) and valuation zero at the zero vertex of the Tate skeleton at 11? These conditions fix the rational function up to sign. The remaining computations would be a signed multiplicity modulo three and a mean of relative Tate valuations for each entry.
 
 ** Supervisor answer 2026-12-04
+:PROPERTIES:
+:ID: org:01a24225-3f25-72cc-9ddd-30582a50390e
+:ADDED: [2026-12-04 Fri 10:41]
+:END:
 Yes, adopt it: dyadic Gauss valuation in [0,1) and valuation zero at the
 zero vertex of the Tate skeleton at 11, sign fixed by any stated rule. It
 is a convention. By the product formula, the scalar 2^a 11^b moves
@@ -398,3 +402,13 @@ normalization-dependent; (3) if cheap, also give the relation to the
 Stage 3c anchor-cycle normalization M^Z_v, which is scalar-invariant at
 each place. Continue with the signed multiplicity mod 3 and the relative
 Tate valuation means.
+
+[2026-12-04] [[file:stage4-normalization/README.md][Signed functions in the approved normalization and their folded Tate means]]. All three dyadic coefficients vanish. Wild quadratic inertia specializes each rational trace to an inversion-invariant surface cycle, so the 1920 opposite-sign pairs cancel with multiplicities. The bundle specifies the global rational scalar, fixes the numerator sign, and relates each local mean to the Stage 3c anchor norm. At 11 a norm to five elliptic abscissae gives a finite Newton-envelope calculation. The 3840 terms group into at most 976 evaluations for the mixed entry and 568 for either diagonal. The three actual lower envelopes and their coefficients remain open.
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a24225-3f25-72cc-9ddd-305723852726
+:ADDED: [2026-12-04 Fri 10:41]
+:END:
+
+The existing native mean kernel evaluates a supplied lower envelope. Recovering the envelope from the signed Fano image still needs a certified elimination or tropical input. Shall the next kernel target one rational weight for the positive-marking mixed image at 11, using the [[file:ergodis-kernel--signed-image-weights.org][projected-image determinant specification]]? The two-sheet native control detects leading-term cancellation. The degree bound for one mixed projected term is 142848 in each abscissa.

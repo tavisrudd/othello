@@ -1,0 +1,11 @@
+residual_ranks wild_minus_identity=1 zeta_minus_identity=2 tame_weight_constraint=1
+signed_pairs_per_permutation=16 permutations=120 opposite_weight_pairs=1920
+dyadic_AA_norm_degree=243 source_denominator=3
+Tate summand orbits mixed=976 diagonal=568 burnside_counts=[3840, 64, 312, 8]
+nodal_tangent rank=1 for all 10 nonzero F11 units
+nodal_control_coefficients=[-2365187, -11979, -1661, -1]
+nodal_control_valuations=[3, 3, 1, 0]
+dimension=1 rows=4 D=1 sums=[15, 54, 117] mean=4/1 mesh_allocations=0
+numerator_v6=18 row=0 mask=0
+denominator_v6=0 row=0 mask=0
+quotient_v6=18
