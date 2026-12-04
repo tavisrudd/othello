@@ -8,14 +8,18 @@
     "RelativeConicArcs.AMELU.BalancedColumnShuffle",
     "RelativeConicArcs.AMELU.BalancedExchangeCardinality",
     "RelativeConicArcs.AMELU.CSS",
+    "RelativeConicArcs.AMELU.CodeFourierCharacterSum",
     "RelativeConicArcs.AMELU.Definitions",
     "RelativeConicArcs.AMELU.DiagonalIsoduality",
     "RelativeConicArcs.AMELU.DiagonalTensor",
     "RelativeConicArcs.AMELU.DiagonalTensorEquiv",
     "RelativeConicArcs.AMELU.Dictionary",
     "RelativeConicArcs.AMELU.EncoderTransversal",
+    "RelativeConicArcs.AMELU.EqualPhaseFourierDuality",
+    "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
     "RelativeConicArcs.AMELU.ExtensionFieldPencil",
     "RelativeConicArcs.AMELU.FieldTwistDualCode",
+    "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
     "RelativeConicArcs.AMELU.FourCopyContraction",
     "RelativeConicArcs.AMELU.FourMarginalDiagonal",
     "RelativeConicArcs.AMELU.FourMarginalIntertwining",
@@ -37,6 +41,7 @@
     "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.MarkedAssociationClassification",
     "RelativeConicArcs.AMELU.MarkedAssociationFrobeniusOrbit",
+    "RelativeConicArcs.AMELU.MarkedCodeStateLocalEquivalence",
     "RelativeConicArcs.AMELU.MarkedSystematicCodeEquivalence",
     "RelativeConicArcs.AMELU.NonabelianExtensionInvariant",
     "RelativeConicArcs.AMELU.OffDiagonalCutRank",
@@ -94,6 +99,7 @@
     "RelativeConicArcs.SyndromeGeometry"
   ],
   "declaration_module": {
+    "AddChar.FiniteField.primitiveChar_to_Complex.congr_simp": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
     "Circle.eq_1": "RelativeConicArcs.AMELU.ProductUnitarySymmetryTopology",
     "FiniteGeom.IsMDS": "FiniteGeom.Code",
     "FiniteGeom.IsMDS.eq_1": "RelativeConicArcs.AMELU.Definitions",
@@ -311,6 +317,9 @@
     "RelativeConicArcs.AMELU.FixedPartyProjectiveTransversalInputs.rec": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.FixedPartyProjectiveTransversalInputs.recOn": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.FixedPartyProjectiveTransversalInputs.transversal_iff_linear_mem": "RelativeConicArcs.AMELU.EncoderTransversal",
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport": "RelativeConicArcs.AMELU.MarkedCodeStateLocalEquivalence",
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport.locallyUnitaryEquivalent": "RelativeConicArcs.AMELU.MarkedCodeStateLocalEquivalence",
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport.trans": "RelativeConicArcs.AMELU.MarkedCodeStateLocalEquivalence",
     "RelativeConicArcs.AMELU.FourArray": "RelativeConicArcs.AMELU.DiagonalTensorEquiv",
     "RelativeConicArcs.AMELU.FourCopySeparatorInputs": "RelativeConicArcs.AMELU.FourCopyContraction",
     "RelativeConicArcs.AMELU.FourCopySeparatorInputs.casesOn": "RelativeConicArcs.AMELU.FourCopyContraction",
@@ -767,6 +776,9 @@
     "RelativeConicArcs.AMELU.codeDotCharacter.eq_1": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.codeDotCharacter_eq_zero_iff": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.codeFiberEquivKer": "RelativeConicArcs.AMELU.Dictionary",
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_eq_indicator": "RelativeConicArcs.AMELU.CodeFourierCharacterSum",
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_mem_dualCode": "RelativeConicArcs.AMELU.CodeFourierCharacterSum",
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_not_mem_dualCode": "RelativeConicArcs.AMELU.CodeFourierCharacterSum",
     "RelativeConicArcs.AMELU.codeProjection": "RelativeConicArcs.AMELU.Dictionary",
     "RelativeConicArcs.AMELU.codeProjection.eq_1": "RelativeConicArcs.AMELU.Dictionary",
     "RelativeConicArcs.AMELU.codeProjection_bijective_of_card_three": "RelativeConicArcs.AMELU.Dictionary",
@@ -923,6 +935,14 @@
     "RelativeConicArcs.AMELU.fieldTwistCode_systematicRowCode": "RelativeConicArcs.AMELU.SystematicCodeFieldTwist",
     "RelativeConicArcs.AMELU.finFourFunctionEquiv": "RelativeConicArcs.AMELU.OrderedFourConjugation",
     "RelativeConicArcs.AMELU.finFourFunctionEquiv.eq_1": "RelativeConicArcs.AMELU.OrderedFourConjugation",
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter.eq_1": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter_ne_one": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix.eq_1": "RelativeConicArcs.AMELU.EqualPhaseFourierDuality",
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix_isUnitary": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
+    "RelativeConicArcs.AMELU.finiteFieldFourierNormalization": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
+    "RelativeConicArcs.AMELU.finiteFieldFourierNormalization_mul_self": "RelativeConicArcs.AMELU.FiniteFieldFourierMatrix",
     "RelativeConicArcs.AMELU.finiteProductTensorMatrix": "RelativeConicArcs.AMELU.GenericSubsystemWeyl",
     "RelativeConicArcs.AMELU.finiteProductTensorMatrix.eq_1": "RelativeConicArcs.AMELU.GenericSubsystemWeyl",
     "RelativeConicArcs.AMELU.finiteProductTensorMatrix_conjTranspose": "RelativeConicArcs.AMELU.GenericSubsystemWeyl",
@@ -958,6 +978,8 @@
     "RelativeConicArcs.AMELU.firstParty_isClifford_of_fourMarginalIntertwining": "RelativeConicArcs.AMELU.MarginalAxisRigidity",
     "RelativeConicArcs.AMELU.fixedPartyKernel_eq_specialLinear_or_splitTorus": "RelativeConicArcs.AMELU.LogicalPhase",
     "RelativeConicArcs.AMELU.fixedPartyProjectiveTransversal_eq_affineSpecialLinear_or_splitTorus": "RelativeConicArcs.AMELU.EncoderTransversal",
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual": "RelativeConicArcs.AMELU.MarkedCodeStateLocalEquivalence",
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit": "RelativeConicArcs.AMELU.MarkedCodeStateLocalEquivalence",
     "RelativeConicArcs.AMELU.fourMarginalIntertwining_of_localAction_eq": "RelativeConicArcs.AMELU.FourMarginalIntertwining",
     "RelativeConicArcs.AMELU.fourPartySet": "RelativeConicArcs.AMELU.MarginalMoment",
     "RelativeConicArcs.AMELU.fourShorteningGenerator": "RelativeConicArcs.AMELU.MDSShortening",
@@ -1016,6 +1038,11 @@
     "RelativeConicArcs.AMELU.genericIdentityAutomorphism.eq_1": "RelativeConicArcs.AMELU.ProductUnitarySymmetryTopology",
     "RelativeConicArcs.AMELU.genericLocalAction": "RelativeConicArcs.AMELU.GenericDefinitions",
     "RelativeConicArcs.AMELU.genericLocalAction.eq_1": "RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup",
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_diagonalScale": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_fieldTwist": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_of_support": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.genericLocalAction_fourier_equalPhaseState_dual": "RelativeConicArcs.AMELU.EqualPhaseFourierDuality",
+    "RelativeConicArcs.AMELU.genericLocalAction_localPermutationMatrix": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
     "RelativeConicArcs.AMELU.genericLocalAction_mul": "RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup",
     "RelativeConicArcs.AMELU.genericLocalAction_one": "RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup",
     "RelativeConicArcs.AMELU.genericLocalAction_smul": "RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup",
@@ -1249,6 +1276,10 @@
     "RelativeConicArcs.AMELU.localMatrixUnit": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.localMatrixUnit.congr_simp": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.localMatrixUnit.eq_1": "RelativeConicArcs.AMELU.ProjectiveClifford",
+    "RelativeConicArcs.AMELU.localPermutationMatrix": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.localPermutationMatrix.congr_simp": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.localPermutationMatrix.eq_1": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.localPermutationMatrix_isUnitary": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
     "RelativeConicArcs.AMELU.locallyCliffordEquivalent_implies_locallyUnitaryEquivalent": "RelativeConicArcs.AMELU.Definitions",
     "RelativeConicArcs.AMELU.locallyUnitaryEquivalent_admitted_nonGRS_pencil_iff_pencilZ_eq": "RelativeConicArcs.AMELU.LUPencilClassification",
     "RelativeConicArcs.AMELU.locallyUnitaryEquivalent_admitted_nonGRS_pencil_iff_pencilZ_eq_from_generic": "RelativeConicArcs.AMELU.GenericLURigidity",
@@ -1330,6 +1361,9 @@
     "RelativeConicArcs.AMELU.negativeSignedCyclePolynomial_factor": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.nonGRSPencil": "RelativeConicArcs.AMELU.PencilClassification",
     "RelativeConicArcs.AMELU.nonGRSPencil.eq_1": "RelativeConicArcs.AMELU.ExtensionFieldPencil",
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation.congr_simp": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation.eq_1": "RelativeConicArcs.AMELU.EqualPhasePermutationAction",
     "RelativeConicArcs.AMELU.normSq_eq_one_of_isUnitaryMatrix_smul_one": "RelativeConicArcs.AMELU.ProductUnitarySymmetryTopology",
     "RelativeConicArcs.AMELU.normalizeContractionPattern": "RelativeConicArcs.AMELU.FourCopyContraction",
     "RelativeConicArcs.AMELU.normalizeContractionPattern.eq_1": "RelativeConicArcs.AMELU.FourCopyContraction",
@@ -1432,6 +1466,7 @@
     "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose": "RelativeConicArcs.AMELU.SystematicFrobeniusOrbit",
     "RelativeConicArcs.AMELU.prod_character_eq_character_dot_of_eq_zero_off": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
+    "RelativeConicArcs.AMELU.prod_finiteFieldFourierMatrix_eq_character": "RelativeConicArcs.AMELU.EqualPhaseFourierDuality",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature_surjective": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.projectiveCliffordSignatureRepresentative": "RelativeConicArcs.AMELU.ProjectiveClifford",
@@ -1909,6 +1944,7 @@
   "opaque": [],
   "project_axioms": [],
   "project_declarations": [
+    "AddChar.FiniteField.primitiveChar_to_Complex.congr_simp",
     "Circle.eq_1",
     "FiniteGeom.IsMDS",
     "FiniteGeom.IsMDS.eq_1",
@@ -2126,6 +2162,9 @@
     "RelativeConicArcs.AMELU.FixedPartyProjectiveTransversalInputs.rec",
     "RelativeConicArcs.AMELU.FixedPartyProjectiveTransversalInputs.recOn",
     "RelativeConicArcs.AMELU.FixedPartyProjectiveTransversalInputs.transversal_iff_linear_mem",
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport",
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport.locallyUnitaryEquivalent",
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport.trans",
     "RelativeConicArcs.AMELU.FourArray",
     "RelativeConicArcs.AMELU.FourCopySeparatorInputs",
     "RelativeConicArcs.AMELU.FourCopySeparatorInputs.casesOn",
@@ -2582,6 +2621,9 @@
     "RelativeConicArcs.AMELU.codeDotCharacter.eq_1",
     "RelativeConicArcs.AMELU.codeDotCharacter_eq_zero_iff",
     "RelativeConicArcs.AMELU.codeFiberEquivKer",
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_eq_indicator",
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_mem_dualCode",
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_not_mem_dualCode",
     "RelativeConicArcs.AMELU.codeProjection",
     "RelativeConicArcs.AMELU.codeProjection.eq_1",
     "RelativeConicArcs.AMELU.codeProjection_bijective_of_card_three",
@@ -2738,6 +2780,14 @@
     "RelativeConicArcs.AMELU.fieldTwistCode_systematicRowCode",
     "RelativeConicArcs.AMELU.finFourFunctionEquiv",
     "RelativeConicArcs.AMELU.finFourFunctionEquiv.eq_1",
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter",
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter.eq_1",
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter_ne_one",
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix",
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix.eq_1",
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix_isUnitary",
+    "RelativeConicArcs.AMELU.finiteFieldFourierNormalization",
+    "RelativeConicArcs.AMELU.finiteFieldFourierNormalization_mul_self",
     "RelativeConicArcs.AMELU.finiteProductTensorMatrix",
     "RelativeConicArcs.AMELU.finiteProductTensorMatrix.eq_1",
     "RelativeConicArcs.AMELU.finiteProductTensorMatrix_conjTranspose",
@@ -2773,6 +2823,8 @@
     "RelativeConicArcs.AMELU.firstParty_isClifford_of_fourMarginalIntertwining",
     "RelativeConicArcs.AMELU.fixedPartyKernel_eq_specialLinear_or_splitTorus",
     "RelativeConicArcs.AMELU.fixedPartyProjectiveTransversal_eq_affineSpecialLinear_or_splitTorus",
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual",
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit",
     "RelativeConicArcs.AMELU.fourMarginalIntertwining_of_localAction_eq",
     "RelativeConicArcs.AMELU.fourPartySet",
     "RelativeConicArcs.AMELU.fourShorteningGenerator",
@@ -2831,6 +2883,11 @@
     "RelativeConicArcs.AMELU.genericIdentityAutomorphism.eq_1",
     "RelativeConicArcs.AMELU.genericLocalAction",
     "RelativeConicArcs.AMELU.genericLocalAction.eq_1",
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_diagonalScale",
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_fieldTwist",
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_of_support",
+    "RelativeConicArcs.AMELU.genericLocalAction_fourier_equalPhaseState_dual",
+    "RelativeConicArcs.AMELU.genericLocalAction_localPermutationMatrix",
     "RelativeConicArcs.AMELU.genericLocalAction_mul",
     "RelativeConicArcs.AMELU.genericLocalAction_one",
     "RelativeConicArcs.AMELU.genericLocalAction_smul",
@@ -3064,6 +3121,10 @@
     "RelativeConicArcs.AMELU.localMatrixUnit",
     "RelativeConicArcs.AMELU.localMatrixUnit.congr_simp",
     "RelativeConicArcs.AMELU.localMatrixUnit.eq_1",
+    "RelativeConicArcs.AMELU.localPermutationMatrix",
+    "RelativeConicArcs.AMELU.localPermutationMatrix.congr_simp",
+    "RelativeConicArcs.AMELU.localPermutationMatrix.eq_1",
+    "RelativeConicArcs.AMELU.localPermutationMatrix_isUnitary",
     "RelativeConicArcs.AMELU.locallyCliffordEquivalent_implies_locallyUnitaryEquivalent",
     "RelativeConicArcs.AMELU.locallyUnitaryEquivalent_admitted_nonGRS_pencil_iff_pencilZ_eq",
     "RelativeConicArcs.AMELU.locallyUnitaryEquivalent_admitted_nonGRS_pencil_iff_pencilZ_eq_from_generic",
@@ -3145,6 +3206,9 @@
     "RelativeConicArcs.AMELU.negativeSignedCyclePolynomial_factor",
     "RelativeConicArcs.AMELU.nonGRSPencil",
     "RelativeConicArcs.AMELU.nonGRSPencil.eq_1",
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation",
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation.congr_simp",
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation.eq_1",
     "RelativeConicArcs.AMELU.normSq_eq_one_of_isUnitaryMatrix_smul_one",
     "RelativeConicArcs.AMELU.normalizeContractionPattern",
     "RelativeConicArcs.AMELU.normalizeContractionPattern.eq_1",
@@ -3247,6 +3311,7 @@
     "RelativeConicArcs.AMELU.principalMinor_eq_map_of_entrywise_transpose_diagonal_similarity",
     "RelativeConicArcs.AMELU.principalMinor_offDiagonal_neg_transpose",
     "RelativeConicArcs.AMELU.prod_character_eq_character_dot_of_eq_zero_off",
+    "RelativeConicArcs.AMELU.prod_finiteFieldFourierMatrix_eq_character",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature",
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature_surjective",
     "RelativeConicArcs.AMELU.projectiveCliffordSignatureRepresentative",
@@ -3944,12 +4009,27 @@
       "Quot.sound",
       "propext"
     ],
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix_isUnitary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "RelativeConicArcs.AMELU.fixedPartyKernel_eq_specialLinear_or_splitTorus": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "RelativeConicArcs.AMELU.fixedPartyProjectiveTransversal_eq_affineSpecialLinear_or_splitTorus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3965,6 +4045,11 @@
       "propext"
     ],
     "RelativeConicArcs.AMELU.genericDiagonalDualityOfMultiplier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.genericLocalAction_fourier_equalPhaseState_dual": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -5673,6 +5758,34 @@
       "RelativeConicArcs.AMELU.LogicalBlock",
       "RelativeConicArcs.AMELU.ProjectiveLogicalAction",
       "RelativeConicArcs.AMELU.ProjectiveLogicalAction.linear"
+    ],
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport": [
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.IsUnitaryMatrix",
+      "RelativeConicArcs.AMELU.LocalMatrix",
+      "RelativeConicArcs.AMELU.genericLocalAction"
+    ],
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport.locallyUnitaryEquivalent": [
+      "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericLocallyUnitaryEquivalent",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.IsUnitaryMatrix",
+      "RelativeConicArcs.AMELU.LocalMatrix",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.genericPermuteState"
+    ],
+    "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport.trans": [
+      "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.IsUnitaryMatrix",
+      "RelativeConicArcs.AMELU.IsUnitaryMatrix.mul",
+      "RelativeConicArcs.AMELU.LocalMatrix",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.genericLocalAction_mul"
     ],
     "RelativeConicArcs.AMELU.FourCopySeparatorInputs.casesOn": [
       "RelativeConicArcs.AMELU.FourCopySeparatorInputs",
@@ -8692,6 +8805,18 @@
       "RelativeConicArcs.AMELU.Party",
       "RelativeConicArcs.AMELU.codeProjection"
     ],
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_eq_indicator": [
+      "FiniteGeom.dualCode",
+      "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_mem_dualCode",
+      "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_not_mem_dualCode"
+    ],
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_mem_dualCode": [
+      "FiniteGeom.dualCode",
+      "FiniteGeom.mem_dualCode"
+    ],
+    "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_not_mem_dualCode": [
+      "FiniteGeom.dualCode"
+    ],
     "RelativeConicArcs.AMELU.codeProjection": [
       "RelativeConicArcs.AMELU.BasisLabel",
       "RelativeConicArcs.AMELU.Party"
@@ -9894,6 +10019,29 @@
     "RelativeConicArcs.AMELU.finFourFunctionEquiv.eq_1": [
       "RelativeConicArcs.AMELU.finFourFunctionEquiv"
     ],
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter.eq_1": [
+      "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter"
+    ],
+    "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter_ne_one": [
+      "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter"
+    ],
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix": [
+      "RelativeConicArcs.AMELU.LocalMatrix",
+      "RelativeConicArcs.AMELU.finiteFieldFourierNormalization"
+    ],
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix.eq_1": [
+      "RelativeConicArcs.AMELU.finiteFieldFourierMatrix",
+      "RelativeConicArcs.AMELU.finiteFieldFourierNormalization"
+    ],
+    "RelativeConicArcs.AMELU.finiteFieldFourierMatrix_isUnitary": [
+      "RelativeConicArcs.AMELU.IsUnitaryMatrix",
+      "RelativeConicArcs.AMELU.finiteFieldFourierMatrix",
+      "RelativeConicArcs.AMELU.finiteFieldFourierNormalization",
+      "RelativeConicArcs.AMELU.finiteFieldFourierNormalization_mul_self"
+    ],
+    "RelativeConicArcs.AMELU.finiteFieldFourierNormalization_mul_self": [
+      "RelativeConicArcs.AMELU.finiteFieldFourierNormalization"
+    ],
     "RelativeConicArcs.AMELU.finiteProductTensorMatrix": [
       "RelativeConicArcs.AMELU.FiniteProductMatrix",
       "RelativeConicArcs.AMELU.LocalMatrix"
@@ -10182,6 +10330,41 @@
       "RelativeConicArcs.AMELU.affineSpecialLinearSet",
       "RelativeConicArcs.AMELU.affineSplitTorusSet",
       "RelativeConicArcs.AMELU.fixedPartyKernel_eq_specialLinear_or_splitTorus"
+    ],
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual": [
+      "FiniteGeom.dualCode",
+      "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport",
+      "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport.trans",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.IsUnitaryMatrix",
+      "RelativeConicArcs.AMELU.LocalMatrix",
+      "RelativeConicArcs.AMELU.MarkedDiagonallyEquivalent",
+      "RelativeConicArcs.AMELU.MarkedTwistEquivalentOrDual",
+      "RelativeConicArcs.AMELU.fieldTwistCode",
+      "RelativeConicArcs.AMELU.fieldTwistCode_dualCode",
+      "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter",
+      "RelativeConicArcs.AMELU.finiteFieldAdditiveCharacter_ne_one",
+      "RelativeConicArcs.AMELU.finiteFieldFourierMatrix",
+      "RelativeConicArcs.AMELU.finiteFieldFourierMatrix_isUnitary",
+      "RelativeConicArcs.AMELU.genericEqualPhaseState",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.genericLocalAction_fourier_equalPhaseState_dual"
+    ],
+    "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_systematicAssociation_galoisOrbit": [
+      "FiniteGeom.minDist",
+      "RelativeConicArcs.AMELU.FixedPartyUnitaryTransport",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.IsMDSCode2m",
+      "RelativeConicArcs.AMELU.MarkedTwistEquivalentOrDual",
+      "RelativeConicArcs.AMELU.NoCutPrincipalMinorReconstruction",
+      "RelativeConicArcs.AMELU.fixedPartyUnitaryTransport_of_markedTwistEquivalentOrDual",
+      "RelativeConicArcs.AMELU.genericEqualPhaseState",
+      "RelativeConicArcs.AMELU.systematicAssociationCoordinate",
+      "RelativeConicArcs.AMELU.systematicAssociation_galoisOrbit_iff_markedTwistEquivalentOrDual",
+      "RelativeConicArcs.AMELU.systematicRowCode"
     ],
     "RelativeConicArcs.AMELU.fourMarginalIntertwining_of_localAction_eq": [
       "RelativeConicArcs.AMELU.BasisLabel",
@@ -10709,6 +10892,58 @@
       "RelativeConicArcs.AMELU.GenericState",
       "RelativeConicArcs.AMELU.LocalMatrix",
       "RelativeConicArcs.AMELU.genericLocalAction"
+    ],
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_diagonalScale": [
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.diagonalScaleLinearMap",
+      "RelativeConicArcs.AMELU.genericEqualPhaseState",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_of_support",
+      "RelativeConicArcs.AMELU.localPermutationMatrix",
+      "RelativeConicArcs.AMELU.nonzeroMulPermutation"
+    ],
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_fieldTwist": [
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.fieldTwistCode",
+      "RelativeConicArcs.AMELU.genericEqualPhaseState",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_of_support",
+      "RelativeConicArcs.AMELU.localPermutationMatrix",
+      "RelativeConicArcs.AMELU.mem_fieldTwistCode_iff"
+    ],
+    "RelativeConicArcs.AMELU.genericLocalAction_equalPhaseState_of_support": [
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.genericCodeStateNormalization",
+      "RelativeConicArcs.AMELU.genericEqualPhaseState",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.genericLocalAction_localPermutationMatrix",
+      "RelativeConicArcs.AMELU.localPermutationMatrix"
+    ],
+    "RelativeConicArcs.AMELU.genericLocalAction_fourier_equalPhaseState_dual": [
+      "FiniteGeom.dualCode",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_mem_dualCode",
+      "RelativeConicArcs.AMELU.codeFourierCharacterSum_of_not_mem_dualCode",
+      "RelativeConicArcs.AMELU.finiteFieldFourierMatrix",
+      "RelativeConicArcs.AMELU.genericCodeStateNormalization",
+      "RelativeConicArcs.AMELU.genericEqualPhaseState",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.prod_finiteFieldFourierMatrix_eq_character"
+    ],
+    "RelativeConicArcs.AMELU.genericLocalAction_localPermutationMatrix": [
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.genericLocalAction",
+      "RelativeConicArcs.AMELU.localPermutationMatrix"
     ],
     "RelativeConicArcs.AMELU.genericLocalAction_mul": [
       "RelativeConicArcs.AMELU.GenericBasisLabel",
@@ -12998,6 +13233,19 @@
     "RelativeConicArcs.AMELU.localMatrixUnit.eq_1": [
       "RelativeConicArcs.AMELU.localMatrixUnit"
     ],
+    "RelativeConicArcs.AMELU.localPermutationMatrix": [
+      "RelativeConicArcs.AMELU.LocalMatrix"
+    ],
+    "RelativeConicArcs.AMELU.localPermutationMatrix.congr_simp": [
+      "RelativeConicArcs.AMELU.localPermutationMatrix"
+    ],
+    "RelativeConicArcs.AMELU.localPermutationMatrix.eq_1": [
+      "RelativeConicArcs.AMELU.localPermutationMatrix"
+    ],
+    "RelativeConicArcs.AMELU.localPermutationMatrix_isUnitary": [
+      "RelativeConicArcs.AMELU.IsUnitaryMatrix",
+      "RelativeConicArcs.AMELU.localPermutationMatrix"
+    ],
     "RelativeConicArcs.AMELU.locallyCliffordEquivalent_implies_locallyUnitaryEquivalent": [
       "RelativeConicArcs.AMELU.BasisLabel",
       "RelativeConicArcs.AMELU.IsCliffordMatrix",
@@ -13562,6 +13810,12 @@
       "RelativeConicArcs.AMELU.PlaneCoordinate",
       "RelativeConicArcs.AMELU.nonGRSPencil"
     ],
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation.congr_simp": [
+      "RelativeConicArcs.AMELU.nonzeroMulPermutation"
+    ],
+    "RelativeConicArcs.AMELU.nonzeroMulPermutation.eq_1": [
+      "RelativeConicArcs.AMELU.nonzeroMulPermutation"
+    ],
     "RelativeConicArcs.AMELU.normSq_eq_one_of_isUnitaryMatrix_smul_one": [
       "RelativeConicArcs.AMELU.IsUnitaryMatrix",
       "RelativeConicArcs.AMELU.LocalMatrix"
@@ -14070,6 +14324,13 @@
       "RelativeConicArcs.AMELU.WeylConvention",
       "RelativeConicArcs.AMELU.WeylConvention.character",
       "RelativeConicArcs.AMELU.assembleLabel"
+    ],
+    "RelativeConicArcs.AMELU.prod_finiteFieldFourierMatrix_eq_character": [
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.finiteFieldFourierMatrix",
+      "RelativeConicArcs.AMELU.finiteFieldFourierNormalization",
+      "RelativeConicArcs.AMELU.finiteFieldFourierNormalization_mul_self"
     ],
     "RelativeConicArcs.AMELU.projectiveCliffordClassOfSignature": [
       "RelativeConicArcs.AMELU.CliffordMatrix",
