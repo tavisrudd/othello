@@ -1,0 +1,137 @@
+#+TITLE: Referee report: Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
+#+AUTHOR: Independent referee
+#+DATE: 2026-12-04
+
+* Recommendation and scope of review
+
+I recommend major revision before a decision on publication. The paper contains a potentially valuable explicit arithmetic intersection calculation, and I found the displayed numerical examples and the final normalization arithmetic consistent. My recommendation is not based on a demonstrated counterexample to Theorem 1.1. It reflects the need to make the computational evidence available for refereeing and to expand several substantial proof bridges, especially in Proposition 3.2. A revised paper with an archived, reviewable verification package and clearer separation of its independent results would merit serious further consideration.
+
+This report concerns the complete 21-page PDF supplied as the sole submission, entitled /Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve/, by Tavis Rudd, dated December 2026. Its SHA-256 is =7fa1a364ebffceefead3e529069c535a20e906dbaa7a6a882f3e1b3ce6848373=. I read the entire PDF, including the computational instructions and bibliography. I did not consult the companion paper, the cited literature, repository files, source code, or the advertised supplement. I performed small independent exact calculations using only data printed in the PDF. Accordingly, statements below about cited results describe their role in the submitted argument; they do not certify those references or their applicability beyond what can be assessed from the submission.
+
+* Summary and contribution
+
+The paper studies two homologically trivial codimension-three cycles on the fifth power of the elliptic curve
+
+  E: y^2 = x^3 - x^2 - 77x + 289.
+
+The cycles are transported, traced, and projected images of Fano surfaces from a companion construction. The main theorem expresses their absolute Beilinson–Bloch height matrix as minus 1/7680 times three complex Haar logarithmic means, together with a finite correction supported solely in the second diagonal entry. In the specified rational normalization, that correction is (496/45) log 11; the contribution at 2 is zero.
+
+The substantive new finite calculation has three parts. First, the signed permutation projector and Gu's height formula reduce the pairing to the height of a principal sum divisor. Second, a potentially good dyadic model permits a rational scalar normalization with zero local mean. Third, the marked tropical images of the two Fano surfaces at 11 are described by squares, and an exact wall-crossing enumeration computes their contribution. The paper supplies local deformation arguments explaining why the listed squares exhaust the two-dimensional tropical contribution, as well as worked examples for a marked plane and a transverse crossing.
+
+The remaining sections develop auxiliary approaches to the unresolved archimedean problem. Section 3 constructs a level-three theta section for each source sum divisor and gives a source-Jacobian diagonal formula with elliptic point corrections. Section 4 supplies a self-reciprocal fibre and a real arc on which a suitably normalized mixed logarithmic mean vanishes. Section 5 formulates a conditional, bounded rational-recognition experiment and reports numerical integration pilots. It expressly leaves the three target means and the regulator undetermined.
+
+* Significance and scope
+
+An explicit finite-place contribution to a higher-codimension height pairing on an abelian fivefold is a worthwhile result. The particularly interesting feature is the combination of geometric multiplicities, marked tropical positions, and an exact signed count. The explanation that the first surface's inversion symmetry cancels both entries involving it, whereas the reciprocal surface retains a nonzero term, gives mathematical structure to what could otherwise appear to be an opaque computation.
+
+The contribution should nevertheless be described at its actual scope. The finite matrix is relative to a specified rational frame; its entries are not separately invariant under arbitrary rational rescaling. The paper handles this issue explicitly and appropriately. The result does not determine a real height matrix, establish its nondegeneracy, compute a regulator, or verify a leading-term conjecture. The seven-adic basis and Selmer statements belong to the companion paper. The theta construction gives algebraic section lines, but the relevant point corrections and the comparison with the fitted complex sections remain open. These distinctions are mostly stated clearly and should be retained prominently.
+
+For a specialist arithmetic-geometry or computational-algebraic-geometry journal, the finite theorem could justify publication if its proof and computation withstand full review. The evidence supplied here is insufficient to assess priority relative to the cited papers or to claim a broader conjectural verification. The recognition experiment is useful methodological context, but it is secondary to the finite theorem.
+
+* Correctness assessment
+
+** Independently checked from the submission
+
+I checked the following points by direct algebra or exact arithmetic. These checks are deliberately narrower than a verification of the full computer-assisted proof.
+
+1. The elliptic model has discriminant -340736 and j-invariant -199794688/1331. Thus the assertion that its rational j-invariant is nonintegral is consistent. Counting the displayed curve over F_31 gives 37 points. This is consistent with the order 37^5 used for the isogenous source Jacobian on page 13; 37^5 is coprime to six. I did not reconstruct the source isogeny or its integral model.
+
+2. Substitution x = 3 + u^2 X', y = 2h + 4Y', with u^3 = 4 and h^2 = 19, gives the equation in Lemma 2.4, page 5. In particular, the expansion of the original cubic at x = 3 has coefficients 76, -56, 8, 1. The two indicated nonleading coefficients have positive dyadic valuation, and Y'^2 + Y' = X'^3 is smooth in characteristic two. This checks the displayed model, not the full descent and specialization argument.
+
+3. For the primitive direction sets in Lemma 2.5, the sums of squared minors in a fixed two-coordinate projection are 3 and 27. Conditional on the imported degrees 108 and 12 and the asserted local-degree formula, the scale calculation gives lengths 6 and 2, as claimed on page 7.
+
+4. The first four columns of the displayed Grassmann Jacobian on page 10 have determinant 3 modulo 11. Multiplying that minor by the proposed first Hensel correction cancels the displayed residual vector modulo 11. This checks the first step only; it does not check the subsequent marked point evaluations.
+
+5. For the explicit crossing on page 12, substitution of y = (1/3, 5/6, 2/3, 1/6) gives b + Ay = (-2/3, -2/3, -2/3, 0, 0). The signed maximal minors are (0, -64, -32, 32, 32), hence the index is 32 and the primitive normal is the printed vector. The transverse determinant is 96. The tent weight gives -128 before the character and +128 after it, as stated.
+
+6. The five printed U_k values give the weighted sum 329121792. Dividing by 4 times 243 gives 1015808/3. Applying the printed trace and norm factor -1/4 gives -(253952/3) log 11, and applying -1/7680 gives (496/45) log 11. Thus the final coefficient follows correctly from the aggregate table and the stated geometric normalization factors.
+
+7. The two specified roots (a,c) modulo 31 in Proposition 3.1 satisfy the printed cubic and are simple. The Burnside count is 15. These checks do not verify the residue theta matrices or their rank witnesses.
+
+8. Direct enumeration from the definitions in Section 5 reproduces the reduced-fraction counts 29, 147, 1591 and the octave-center counts 13, 29, 491. The stated coverage bound evaluates to approximately 0.00086793, which is below 0.000872. The determinant perturbation bound and the final determinant identity on page 20 are algebraically correct.
+
+The normalization arguments are generally careful. In particular, the paper distinguishes one-marking calculations from rational traces, valuation units from logarithms, abscissa pull-push multiplicity from the signed group average, and projective section data from an absolute arithmetic scale. These distinctions materially improve confidence in the calculation.
+
+** Inputs not independently verified
+
+I have accepted as cited or computational inputs, rather than independently established facts: the marked elliptic maps and their ordinate conventions; the cycle construction and Selmer assertions in [13]; the polarization degrees used to calibrate the squares; the precise height identities imported from Gu; the general Fano and normal-function results used in Section 3; the marked offsets other than their internal consistency in the worked example; the full signed wall tables and orbit checks; the theta gluing, evaluation records, and rank certificates; the smoothness matrix ranks at 23; the period enclosure and L-value enclosure; and the local arithmetic data underlying equation (9).
+
+The exact arithmetic checks above therefore do not certify Theorem 1.1 independently of those inputs. Nor do they certify Proposition 3.2 or the numerical pilots. I found no contradiction in the printed examples, but this is not a substitute for review of the full verification package and the cited geometric identifications.
+
+* Major comments
+
+** 1. Make the computational submission available and identify its logical boundary
+
+The principal acceptance obstacle is the status of the supplement on pages 19–20. The sole supplied object is the PDF. The paper describes a =verification/= directory and a future public repository, but the actual input files, complete tables, pair records, rank witnesses, and executable checker are not part of the material available in this review. A source revision identifier and commands referring to a future repository do not supply those objects to a referee. The command using =~/src/ergodis/nix= also depends on a local checkout whose acquisition and precise dependency relationship are not explained in the PDF.
+
+Please supply an immutable, versioned verification archive with the submission. It should state which tests merely replay recorded outputs, which recompute arithmetic from the printed geometric input, and which regenerate that input from the marked maps. The distinction already made on page 20—that both wall counters use the same marked squares—is valuable and should appear in a short dependency summary near Theorem 1.1.
+
+The PDF should also identify the exact certificate supporting each essential finite assertion: the fifteen offsets, the intervening-corner checks, the full signed sum, and the independent orbit recount. For Proposition 3.1, identify the actual fourteen pairs and the nonzero minors in a persistent part of that archive. I am not asking that thousands of rows be printed in the article. I am asking that the computer-assisted theorem have a stable, complete object that an editor can commission a referee to verify. The release promised in the manuscript should precede acceptance.
+
+** 2. Expand the new arithmetic-intersection argument in Proposition 3.2
+
+The proof on pages 15–16 compresses several substantial statements into a single paragraph. In particular, the sentence asserting that the first-factor pushforward is admissible, the finite-place estimate using n L_1 + n^{-1} L_2 ± Q, and the passage to the balanced coefficients 2, -2, 1/2 require a fuller argument.
+
+The dimension count at infinity explains a curvature vanishing. It does not, by itself, identify all arithmetic or nonarchimedean contributions. Please define the “numerical norm” being bounded, state the precise pushforward/admissibility result used, and explain how the nef-model estimate proves the required vanishing at finite places. A short lemma covering these terms would be preferable to the current compressed paragraph. A small table listing the balanced terms and their coefficients would make the derivation of (7) auditable.
+
+The subsequent algebraic-triviality and Abel–Jacobi arguments are more informative, but the statement that translation does not change the relevant primitive Abel–Jacobi component should be quoted with its precise hypotheses from [5]. Explain explicitly how these hypotheses apply to both marked sources and the chosen reference. These are proof-completeness requests for a new formula, not a claim that the formula has been disproved.
+
+** 3. Clarify the geometric-to-analytic step in the wall multiplicities
+
+Pages 6–10 make a serious effort to justify chart coverage and multiplicity, which is a strength of the paper. The remaining step that deserves a more formal statement is the passage from a local analytic Tate coordinate to a monomial reduction and then to a finite map of the claimed rank. On page 7 the argument invokes a basis of Laurent monomials and a norm-less-than-one perturbation, including inseparable degrees. On page 8 the corresponding saturated-lattice index becomes the wall weight.
+
+Please formulate the precise local lemma, including the choice of affinoid domains after fixing rational radii, the relevant finite module, and why the unit perturbation preserves its rank. Distinguish the index of the columns in the saturated image lattice from the degree of a coordinate projection. This will make clear exactly which assertions are proved here and which follow from [9]. Since squared indices eventually enter Lemma 2.6, this step is central to the main theorem, even though the displayed worked example is correct.
+
+A concise statement of how the smooth, one-node, and two-node tubes cover the required analytic domain would also help connect the formal local models to the global wall count. The existing properness argument is plausible; its relation to the analytic domains used in the degree calculation should be explicit.
+
+** 4. State the scope of the theta construction more precisely
+
+Proposition 3.1, pages 13–15, establishes a characteristic-zero section line through an algebraic lifting prescription and finite-field rank witnesses. Much of the actual prescription is delegated to records in the supplement. The proposition should say explicitly over which algebraic field the line is being specified, what finite extension contains the selected lifts, and which parts are canonical only after the recorded choices.
+
+The passage from the two candidate dyadic gluings to “the actual marked gluing” would benefit from a short explanation that these are exhaustive candidates for the geometric situation at hand. The wrong-sheet rank obstruction is persuasive only after that exhaustiveness and the integral section frame have been justified. Please state where those facts are established.
+
+The final discussion on page 16 correctly warns that the fitted complex sections have not been certified against this algebraic line and that a common arithmetic scale is missing. Keep that warning close to any claim that the section construction gives usable numerical diagonal heights. Formula (7) also still requires the elliptic point coordinates and their adjoint pairing matrix; giving a concrete recipe for those remaining inputs would clarify what the construction enables.
+
+** 5. Separate the conditional arithmetic model from necessary mathematical constraints
+
+Equation (9) on page 18 introduces several local and lattice claims whose proofs are assigned to the supplement. These are not needed for Theorem 1.1. Please label them as an explicit package of hypotheses or separately certified propositions, and state precisely what I denotes: the index of the rank-two cycle lattice, its primewise product, or a product of individual indices. This matters because the square I^2 is essential to the recognition model.
+
+The text is appropriately cautious that an accepted numerical band is only a bounded recognition event, that a miss does not reject the unrestricted conjecture, and that the uniform logarithmic mantissa is an assumed null model. Preserve these qualifications. Neither the coverage estimate nor the exact enumeration is evidence for the leading-term formula until an independently controlled interval for the actual regulator exists. The current manuscript does not have such an interval.
+
+* Exposition and organization
+
+The opening theorem is effective, and the paper is unusually explicit about what remains unresolved. Section 2 has a coherent mathematical progression, and the worked local examples substantially improve its readability. The distinction between the rational trace frame and source-Jacobian frames is particularly important and is handled more carefully than in many numerical height discussions.
+
+The density rises sharply in Section 3. Proposition 3.1 mixes geometry of the sum divisor, group actions on line bundles, finite-field theta descent, software-selected records, and a characteristic-zero lifting argument. Splitting it into a geometric statement and a certified section-construction statement would improve both exposition and reviewability. Likewise, Proposition 3.2 deserves a separate lemma for the arithmetic-intersection cancellation.
+
+The paper currently carries three different objectives: an exact finite theorem, an alternative source representation for future integration, and a conditional numerical-recognition design. These can coexist, but the introduction should state their logical independence in a compact dependency diagram or paragraph. The exact theorem should remain the organizing contribution. The integration-cost discussion can be shortened or moved to supplementary experimental documentation without diminishing that theorem.
+
+* Minor comments and clarifications
+
+1. Pages 1 and 5–6: collect the scalar normalization conditions and their uniqueness up to sign in one short proposition. The present material is sufficient to understand the intent, but readers must assemble existence, integrality at 2, and uniqueness from several locations.
+
+2. Page 4, Lemma 2.3: the determination of the sign alpha = -1 from the raw star value is terse. A displayed application of M_gamma to that value, together with a reminder of the ordinate convention imported from [13], would make the factor-two trace identity easier to check.
+
+3. Pages 7–8: define the vector denoted by bold 1 when G_0 = I + 11^T first appears, and specify the coordinate indexing consistently. The distinction between support sets numbered 1 through 5 and printed coordinates numbered 0 through 4 is manageable but easy to miss in the page 12 example.
+
+4. Page 9, Lemma 2.6: state explicitly that the primitive normal map pushes normalized Haar measure on the five-torus to normalized Haar measure on the period-six circle. This is used correctly, but the primitivity condition is doing real work.
+
+5. Page 13: the torsion argument uses the point count 37^5, not the decimal integer 375. The typeset exponent is correct. Adding the elementary conclusion gcd(6,37^5) = 1 would make this short argument especially easy to follow.
+
+6. Page 14: “The first ambient row with all fifteen columns gives rank fifteen” should say that adjoining that row to the fourteen line-sum rows gives a 15-by-15 matrix of rank fifteen. A single row cannot itself have rank fifteen.
+
+7. Page 15: in the assertion that an uneven split has 1 + b - a < 0, mention that a + b is even in the terms under consideration. The parity condition excludes the otherwise possible case a = b + 1.
+
+8. Page 17: the diagonal multiplier 3^5 is consistent with the printed pullback-polarization identity. It would help to distinguish this multiplier from the degree of the fivefold isogeny, which happens also to equal 3^5 here but enters through a different description.
+
+9. Pages 18–19: define an inconclusive outcome for the recognition procedure when the observed interval meets a band but is not contained in a unique band. The definitions of hit and miss otherwise leave that case implicit.
+
+10. Page 19: retain the explicit status of the reported half-widths as nominal and of the extrapolated costs as conditional on tested sampling models. State the confidence convention attached to each half-width if these experiments remain in the article.
+
+11. Pages 20–21: check bibliographic consistency, capitalization, publication status, and persistent availability of the two recent preprints and the companion paper. I did not verify those external records during this PDF-only review.
+
+* Editorial conclusion
+
+The manuscript has a credible and potentially publishable central contribution: an explicit, normalized finite contribution to a genuinely higher-dimensional cycle-height pairing. Its worked arithmetic examples check out, and its discussion of unresolved archimedean work is appropriately restrained. I would not recommend rejection merely because the regulator remains open; that is outside the stated main theorem.
+
+I cannot recommend acceptance of the present sole-PDF submission. The advertised computational evidence must be supplied and reviewed, and the essential local-degree and source-height arguments should be made sufficiently explicit to assess without reconstructing missing intermediate lemmas. Subject to those revisions and successful verification, the finite theorem would be a meaningful addition to the literature. The revised paper should receive a further mathematical and computational review rather than being treated as ready for acceptance after editorial corrections alone.

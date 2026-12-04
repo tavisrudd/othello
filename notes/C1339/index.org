@@ -780,3 +780,10 @@ not rerun in this revision. An isolated source build passed =make check=
 and reproduced all 21 pages byte for byte. The geometric chart coverage
 is a proof input shared by the counters. The target real regulator remains
 open. This revision awaits the supervisor's review.
+
+[2026-12-04] [[file:review--cold-referee-heights-note-2.org][Second fresh PDF-only referee report]]
+and [[file:triage--cold-heights-note-2.org][triage]]. Recommendation: major
+revision. The reviewer reproduced the worked crossing and final coefficient.
+It requests a precise affinoid degree and wall-multiplicity lemma for the
+finite theorem, a finite-place admissibility argument for the separate source
+diagonal identity, and an inspectable supplement at submission.

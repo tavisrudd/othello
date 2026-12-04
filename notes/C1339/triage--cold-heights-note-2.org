@@ -1,0 +1,72 @@
+#+title: Second cold referee read of the heights note — triage
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2432e-ad0f-758d-802b-b40a59e49fce
+:ADDED: [2026-12-04 Fri 15:31]
+:END:
+
+*Major revision.* The fresh referee read only the 21-page [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][PDF]],
+manuscript =af52990a6=, SHA-256 =7fa1a364ebffceefead3e529069c535a20e906dbaa7a6a882f3e1b3ce6848373=.
+It independently obtained +128 for the worked crossing and (496/45) log 11
+from the five printed totals. It also checked the dyadic substitution, a
+marked Jacobian minor, and all three recognition counts. The [[file:review--cold-referee-heights-note-2.org][verbatim report]]
+identifies a proof obligation within the finite theorem and a separate
+one within the source-Jacobian formula. It gives no counterexample to
+either. The archimedean regulator remains open.
+
+* Major comments and acceptance tests
+:PROPERTIES:
+:ID: org:01a2432e-ad0f-758d-802b-b40966d44d79
+:ADDED: [2026-12-04 Fri 15:31]
+:END:
+
+| Item | Disposition | What would answer the comment |
+|------+-------------+-------------------------------|
+| 1. Supply a reviewable archive | Accept for submission. Public release stays with Tavis. | The pinned [[file:../../papers/sym5-fano-heights/verification/README.md][bundle]] existed at the time of review; the PDF-only remit excluded it. Give a computational referee the exact version, hashes, dependency acquisition/build instructions and a map from claims to files. Label the Hensel regeneration of offsets, the two counters on those shared squares, and the lifted theta inputs and residual minor checks separately. The second cold read supplies no independent bundle replay. |
+| 2. Proposition 3.2, arithmetic intersection | Accept. This affects the alternative diagonal formula. | State the admissibility criterion for the first-factor pushforward and the finite-place norm being estimated. Show the nef bound and its limiting implication at each place. Derive the three balanced coefficients in one table and state the translation hypotheses in the cited primitive Abel–Jacobi result for each based source. Dimension counting at infinity covers only the archimedean curvature step. |
+| 3. Lemma 2.5, analytic degree and multiplicity | Accept. This bears directly on Theorem 1.1. | Give a local lemma on fixed-radius affinoids. Identify the target and source algebras, the module basis for the monomial map and the bound that makes its perturbation invertible. Distinguish the index in the saturated wall lattice from the degree of a coordinate projection, including residue-characteristic inseparability. Explain how the formal tubes cover the domain to which these local degrees apply. The worked crossing already tests the arithmetic downstream of this lemma. |
+| 4. Proposition 3.1, theta line over characteristic zero | Accept | Specify a field of definition or a finite field construction for the selected lifts, their choices, and the integral frame. Cite or prove the exhaustiveness of the two dyadic gluing candidates before excluding one by its residual rank. State how the adjoint matrix and point corrections would enter an evaluation; distinguish the algebraic construction from the uncalibrated complex fit. |
+| 5. Equation (9), arithmetic assumptions and index | Accept | Write the primal index as a product over primes of local indices of the span of the pair in the corresponding rank-two free lattice. Specify the common rational comparison and finiteness hypotheses under which that description applies. Separate the local inputs with certificates from the conditional leading-term formula. Preserve the cutoff and null-model qualifications. |
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a2432e-ad0f-758d-802b-b408a12f03e2
+:ADDED: [2026-12-04 Fri 15:31]
+:END:
+
+| Item | Disposition |
+|------+-------------|
+| 1. Scalar convention | Accept consolidation. Assemble existence, dyadic integrality, and uniqueness up to rational sign in one place. |
+| 2. Raw star sign | Accept. Display the relevant transformed coordinate together with the imported ordinate convention. |
+| 3. Coordinates and supports | Accept. Define the length-five all-ones vector at its first use and translate explicitly between the two index origins in the example. |
+| 4. Haar pushforward | Accept the requested justification. A primitive normal gives a split surjection on period lattices and connected kernel. Surjectivity of the compact group map already implies probability Haar pushes to probability Haar. |
+| 5. Prime-to-six count | Accept adding the gcd. The referee verified the typeset order is 37^5 and counted 37 elliptic points. There is no arithmetic correction here. |
+| 6. Fifteenth evaluation row | Accept. State that the augmented matrix has rank fifteen after adjoining the ambient row to the fourteen independent line-sum rows. |
+| 7. Uneven split | Accept. Give the parity restriction on a+b in the referenced expansion before taking the inequality. |
+| 8. CM multiplier | Accept. Distinguish pullback of the polarization in the height calculation from the degree of the product isogeny. |
+| 9. Recognition outcomes | Accept. State the partial-overlap and multiple-band outcomes and use the same names as the comparator. |
+| 10. Sampling intervals | Accept. Associate each nominal half-width with its shift/batch and confidence convention, retaining the empirical assumptions behind the cost estimates. |
+| 11. References | Accept as a submission check. Verify preprint versions, titles, publication status and persistent identifiers at that time. |
+
+* Organization and remaining questions
+:PROPERTIES:
+:ID: org:01a2432e-ad0f-758d-802b-b40707bfa557
+:ADDED: [2026-12-04 Fri 15:31]
+:END:
+
+The introduction already gives the dependency paragraph requested by the
+referee. Accept sharpening it to distinguish the proof of Theorem 1.1 from
+the source diagonal identity and the recognition experiment, and to point
+to the shared atlas input near the theorem. Separating the geometric and
+certified parts of Proposition 3.1, and isolating the arithmetic-intersection
+step of Proposition 3.2, would expose their inputs. Retaining or shortening
+the pilot cost discussion is an editorial choice.
+
+| Question | What this review establishes | What remains |
+|----------+------------------------------+--------------|
+| Does the worked wall give the printed integer? | The solution, minors and positive signed contribution check. The printed aggregate yields the stated finite coefficient. | The finite theorem also uses the affinoid degree and saturation comparison; reviewing its proof and auditing the delivered records are distinct tasks. |
+| Are the source diagonals determined numerically? | The referee reproduced the simple residue roots and invariant-dimension count. | The field and gluing description, arithmetic-intersection argument, complex scale and elliptic corrections have distinct roles. No target interval has been obtained. |
+
+The dispositions are for supervisor review. The reviewed submission remains at =af52990a6=.
