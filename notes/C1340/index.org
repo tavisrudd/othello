@@ -185,3 +185,5 @@ revisions and chose Peng as specialist earlier on 2026-12-04.
 Gate: both committed, c check, report ready. No mirror sync, no contact.
 
 [2026-12-04] [[file:gift-peng/gift-note.pdf][Corrected note to Peng]] (83bb16a9c), [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.pdf][revised Paper B]] and [[file:response--second-revision.org][responses to the five major and six minor comments]]. The 69-page paper separates the two globalization evaluations, proves spectral reconstruction in Lemma 6.6, and displays the integral level maps and spectral-sequence bidegrees in Proposition 6.10. The builds, elementary checks and 112 supplement hashes passed. External specialist verification remains open.
+
+[2026-12-04] Paper B mirror commit =7987b1a= includes both revisions. The export manifest, the fresh manuscript build and 112 supplement hashes passed. The reciprocal-pair, central-derivative and native moment checks reproduced their archived outputs byte for byte.
