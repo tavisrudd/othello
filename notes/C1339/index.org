@@ -430,3 +430,15 @@ that extrapolates to all weights of all three entries. Stop there.
 
 
 [2026-12-04] Pilot gate: the [[file:stage4-weights/pilot.md][positive mixed image]] has relative weight 162/625 at (1/1,000,000)^5, in the convention v(11)=1. Two exact counters certify the local intersection count of 172,800; the full-period control gives 691,200. The [[file:stage4-weights/README.md][native replay]] includes the separate two-sheet cancellation test. The [[file:stage4-weights/three-division.md][three-division reduction]] and [[file:stage4-weights/cost.md][cost model]] cover all three entries. The three normalized coefficients of log 11 remain open.
+
+** Supervisor review of the pilot, 2026-12-04
+Pilot gate met (c634b3ec8): weight 162/625 independently certified,
+two-sheet and full-period controls pass, PERFORMANCE.md profile and
+retained-control rounds recorded in stage4-weights/cost.md. Approved: the
+full run of all anchor weights at 11 for the three entries (one marking
+pair after the marking collapse, about 1.7 core-hours estimated), under
+choom -n 1000 with at most 12 workers. Start it only when no Lean build
+is running on the host (a foreign `lake build` was running at 11:31;
+check with `pgrep -f 'lake build'`). Gate: the exact log 11 coefficient
+of each entry in the agreed normalization, certified, with replay. Then
+stop and report what archimedean quantity per entry remains.
