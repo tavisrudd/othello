@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Finset.Sum
 
 /-!
 # Unbalanced minors of off-diagonal matrices
@@ -58,5 +59,47 @@ theorem offDiagonal_principalMinor_eq_zero_of_unbalanced
   · intro ⟨i, hi⟩ ⟨j, hj⟩ h
     cases i <;> cases j <;> simp_all [Matrix.submatrix]
   · simpa using hcard
+
+/-- A principal minor of an off-diagonal block matrix vanishes when the
+selected left and right indices have unequal cardinalities. -/
+theorem offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (A B : Matrix ι ι R) (T : Finset (ι ⊕ ι))
+    (hcard : T.toLeft.card ≠ T.toRight.card) :
+    ((Matrix.fromBlocks (0 : Matrix ι ι R) A B 0).submatrix
+      (Subtype.val : T → ι ⊕ ι) Subtype.val).det = 0 := by
+  classical
+  let leftMap : T.toLeft → {x : T // x.1.isLeft} :=
+    fun x => ⟨⟨Sum.inl x.1, Finset.mem_toLeft.mp x.2⟩, by simp⟩
+  have leftBij : Function.Bijective leftMap := by
+    constructor
+    · intro a b h
+      apply Subtype.ext
+      exact Sum.inl.inj (congrArg (fun x => x.1.1) h)
+    · intro ⟨⟨x, hx⟩, h⟩
+      cases x with
+      | inl i => exact ⟨⟨i, by simpa using hx⟩, by ext; rfl⟩
+      | inr i => simp at h
+  let rightMap : T.toRight → {x : T // x.1.isRight} :=
+    fun x => ⟨⟨Sum.inr x.1, Finset.mem_toRight.mp x.2⟩, by simp⟩
+  have rightBij : Function.Bijective rightMap := by
+    constructor
+    · intro a b h
+      apply Subtype.ext
+      exact Sum.inr.inj (congrArg (fun x => x.1.1) h)
+    · intro ⟨⟨x, hx⟩, h⟩
+      cases x with
+      | inl i => simp at h
+      | inr i => exact ⟨⟨i, by simpa using hx⟩, by ext; rfl⟩
+  have leftCard : T.toLeft.card = Fintype.card {x : T // x.1.isLeft} := by
+    exact (Fintype.card_coe _).symm.trans (Fintype.card_congr (Equiv.ofBijective leftMap leftBij))
+  have rightCard : T.toRight.card = Fintype.card {x : T // x.1.isRight} := by
+    exact (Fintype.card_coe _).symm.trans (Fintype.card_congr (Equiv.ofBijective rightMap rightBij))
+  apply offDiagonal_principalMinor_eq_zero_of_unbalanced
+  · intro i j
+    rfl
+  · intro i j
+    rfl
+  · simpa [leftCard, rightCard] using hcard
 
 end RelativeConicArcs.AMELU
