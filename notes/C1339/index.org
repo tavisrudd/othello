@@ -60,10 +60,15 @@ statement, and every claim must be labelled proved / imported / conditional
 bundle (script, output, replay command, SHA-256). Long or heavy runs
 (over ~15 min or over ~4 GiB) report =heavy= first.
 
-* TODO Stage 1: exact conjecture, normalization ledger, route memo, and L''(Sym^5 E,3)
+* DONE Stage 1: exact conjecture, normalization ledger, route memo, and L''(Sym^5 E,3)
 :PROPERTIES:
 :ID: org:01a24176-bad6-76f2-bfc8-917fb65b5f8e
 :ADDED: [2026-12-04 Fri 07:30]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 07:46] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Deliverable: =notes/C1339/report--leading-term-routes.org= plus a
