@@ -741,6 +741,10 @@ and the normalization of the absolute pairing. The [[file:triage--cold-heights-n
 records all six major and seven minor comments. The real regulator remains open.
 
 ** Supervisor review of Stage 7, 2026-12-04
+:PROPERTIES:
+:ID: org:01a24328-38b1-76ee-b780-47222df12be0
+:ADDED: [2026-12-04 Fri 15:23]
+:END:
 Triage accepted (46909dbee). Revision round now: majors 2–5 and all minors
 as triaged; major 6 by omission (drop the mixed-divisor excursion, 729
 sums and 54Θ, from this note). Major 4 (wall geometry) has the highest
@@ -754,3 +758,25 @@ Decision (Tavis, 2026-12-04): the heights note gets its own standalone
 mirror repository, ~/src/math-papers/sym5-fano-heights, created only at
 release (needs a separate go-ahead and export-conventions read). Name that
 repository as the public home of the supplement in the README and the PDF.
+
+[2026-12-04] [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][Revised heights note]]
+(=af52990a6=), with [[file:../../papers/sym5-fano-heights/verification/README.md][supplement and replay commands]]
+(pinned geometric bundle =30ecfdff0=). The note now straightens both node
+equations simultaneously, accounts for zero- and one-node strata, and
+traces the reciprocal marked plane of offset 42000 to a crossing of
+index 32. This crossing contributes +128 to the third support sum,
+or +1024 with its weight. A separate mixed box gives the three-division
+correction −216. The ordinary/Fourier sign, two trace scales, theta descent
+and incidence-curve adjunction are expanded. The mixed-divisor excursion
+is omitted. The PDF and README identify the standalone repository
+=sym5-fano-heights= as the public home at release.
+
+The offsets replay regenerated all 45 reciprocal squares. The independent
+scalar counter reproduced all 31 supports on 62 reciprocal orbit
+representatives, covering 3,840 signed permutations. Both theta matrices,
+the sampled lines and the minors were regenerated. The portable check
+summed all three stored tables; the full original table generator was
+not rerun in this revision. An isolated source build passed =make check=
+and reproduced all 21 pages byte for byte. The geometric chart coverage
+is a proof input shared by the counters. The target real regulator remains
+open. This revision awaits the supervisor's review.
