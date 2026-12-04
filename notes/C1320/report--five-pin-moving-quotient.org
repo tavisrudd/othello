@@ -1,0 +1,62 @@
+#+title: Two quotient directions are necessary and sufficient for a ternary five-pin repair
+#+date: 2026-12-03
+
+* Exact obstruction at fixed pins
+:PROPERTIES:
+:ID: org:01a23e94-f850-7753-9566-e970de67c958
+:ADDED: [2026-12-03 Thu 18:04]
+:END:
+
+In the [[file:report--five-pin-quotient-fibres.org][five-pin calculation]] fix pins \(1,4,7,8,9\), with one-based labels. The five free slopes are \(t=(1,2,4,5,9)\). Start their quotient directions at \((1,t_i^2)\). The proper products and quartic have rank 40 in a rank-42 ternary Hodge lattice. Moving any one of the five quotient directions arbitrarily in \(\mathbf P^1(\mathbf Q_3)\), and simultaneously allowing arbitrary lifts of *all* five rows, supplies zero further directions. Changing just the last two quotient coordinates from 25 and 81 to 31 and −59 supplies both.
+
+This is an obstruction for the stated pinned family at the specified starting configuration. In particular a search using one-coordinate variations from that point cannot take a first rank-improving step. It is compatible with the [[file:report--three-free-row-linearization.org][seven-pin constructions]] on the same Hodge input.
+
+* Projective pencils
+:PROPERTIES:
+:ID: org:01a23e94-f850-7753-9566-e96fbf1e4916
+:ADDED: [2026-12-03 Thu 18:04]
+:END:
+
+Use the ten slopes \((0,1,2,3,4,5,12,7,8,9)\), depths \((8,9,10,8,9,10,3,3,3,3)\), and the conic rows \((1,t_i,t_i^2,0,0)\) at the five pins. For each moving quotient label \(j\), put \(q_j=(1,u)\) and choose the last two fixed free rows in label order as the shear gauge. Their two projections are independent. As in the [[file:report--odd-cut-contraction.org][odd-cut lemma]], the determinant is linear in nine lift coefficients. The resulting matrix is \(A+uB\): the moving row occurs only once in each determinant. Columns using its lift are constant in \(u\).
+
+The [[file:report--projective-row-pencil.org][complete projective algorithm]] computes the reductions of all primitive lines, including those obtained by approaching a rank drop. In particular the literal fibre \(q_j=(0,1)\) is covered. For a nonzero tensor at that point keep its lifts fixed, perturb its projection to \((\epsilon,1)\) and preserve the primitive reduction by continuity. Scaling the row gives an affine-chart representative with allowed lifts. This argument also applies if the moving direction meets another direction.
+
+Each of the five pencils has generic rational rank 9 and gcd-free Plücker degree 6. Each *rational linear span of all coefficient columns* has dimension 15, whose saturation sees both residual dimensions. The primitive specialization planes instead see zero on every pencil. A witness must belong to an individual association line before its primitive normalization. This example distinguishes that requirement from saturation of the span of a pencil.
+
+For a positive control apply the projectivity \(x\mapsto(14x-8)/(7-x)\) to the earlier successful linear quotient tuple. The first three images are \(1,4,16\) and the last two are \(31,-59\). Quotient basis changes and independent row scalings preserve the family of lines. As a separate verification, direct saturations of the four matrices obtained by applying neither, either or both changes give additional ranks \(0,0,0,2\).
+
+* All five quotient directions reduce to two bounded coordinates
+:PROPERTIES:
+:ID: org:01a23e94-f850-7753-9566-e96ee28574be
+:ADDED: [2026-12-03 Thu 18:04]
+:END:
+
+For a fixed prime, ten local test lattices and five fixed rational pins in general linear position in a three-space, the search over *all* five quotient projections admits finitely many charts with just two projective coordinates. One of the two can be kept as an exact pencil. A sufficient precision for the other is \(K=e_{\max}-e_{\min}+1\), where the exponents are those of the ten-slot test matrix on central integral invariants in the [[file:report--assignment-precision.org][Smith precision theorem]]. This holds at two and three. For the mixed input \(K=22\). There can still be many scalar residues to check; the pencil computation above addresses specified slices.
+
+Here are the integral steps behind the precision assertion.
+
+1. Normalize five distinct points of \(\mathbf P^1(\mathbf Q_p)\) to primitive pairs so that at most two reduce to any residue direction. In the finite subtree joining their branches, move towards a branch containing at least three points as long as one exists. No edge can be traversed backwards, and the process stops before the five ends have separated. Choose that vertex as the standard lattice. Three distinguishable residue directions can be sent to \(0,1,\infty\) by an integral projectivity with unit determinant up to a unit scalar. The other two have ordinary integral affine or reciprocal coordinates. Any nonzero output at degenerate quotient data is already seen at distinct rational directions, by continuity with all lifts allowed.
+
+2. For such a residue tuple, partition the labels into a pair \(G\) with distinct directions and a triple \(D\) with pairwise distinct directions. If two residue directions each occur twice, take \(G\) from the two pairs. With a single repeated direction include one of its occurrences in \(G\); with five distinct directions any pair works. Set the lifts on \(G\) to zero. For the right-side cofactor lattice on the [[file:report--odd-cut-contraction.org][odd cut]], take the central word putting \(G\cup\{j\}\) on \(e\) and its complement on \(f\), for each \(j\in D\). Only component \(j\) remains, and its coefficient is the product of the two complementary unit pair minors. Interchanging \(e,f\) supplies the other coordinate. Thus the central right-side word lattice is all of \(O^6\).
+
+3. Apply the same normalization to the five points of the two-dimensional Gale dual of the pinned \(3\)-by-\(5\) matrix. Its two-row matrix \(q\) has unit rank two. Write the pin rows as the columns of a three-row integral basis matrix of \(\ker q\). Over the field this changes the original pins only by common coordinate change and independent scalings, which preserve the family. Complementary maximal minors agree up to one common unit and signs for these integral kernel bases. Thus the three pin vectors at \(D\) form a basis, and replacing the two other members of \(D\) by \(G\) also gives a basis for each \(j\in D\). Put \(D\setminus\{j\}\) on \(e\) and \(G\cup\{j\}\) on \(f\). The left cofactor at an added \(x\otimes e\) tests the \(j\)-th coordinate of \(x\) up to a unit and vanishes on \(x\otimes f\). Swapping the test axes gives the other coordinate. The left-side central lattice is consequently full too. Its pair/triple partition uses its own five pins.
+
+4. Contracting the two full central lattices spans the nine coordinate functionals. A primitive integral tuple of the nine lift parameters therefore has primitive central tensor. Any nonzero tuple can be scaled to such a tuple. Moving either of the two normalized projective coordinates by \(p^K\) changes that integral central tensor by \(p^K\) times an integral invariant. Applying the actual tests adds divisibility \(e_{\min}\), while the original tested content is at most \(e_{\max}\). Its primitive residual class is preserved. This works simultaneously for every primitive lift tuple and retains the same residue partition and unit gauges. The input pins are held fixed. Cover the remaining finite scalar coordinate by congruence classes and let the other variable run through each affine chart as the exact pencil above. Enlarging a particular pencil to all parameters still gives genuine associations. This yields an exhaustive fixed-input test for these pins without an unknown lift or cross-ratio precision.
+
+* Reproduction and mystery ledger
+:PROPERTIES:
+:ID: org:01a23e94-f850-7753-9566-e96d3e8ffcf6
+:ADDED: [2026-12-03 Thu 18:04]
+:END:
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/five-pin-moving-quotient.gp > /tmp/c1320-moving-quotient.out
+cmp /tmp/c1320-moving-quotient.out notes/C1320/five-pin-moving-quotient.out
+gp -fq notes/C1320/five-pin-stable-chart.gp > /tmp/c1320-stable-chart.out
+cmp /tmp/c1320-stable-chart.out notes/C1320/five-pin-stable-chart.out
+sha256sum -c notes/C1320/five-pin-moving-quotient.sha256
+#+end_src
+
+Run from the Othello root with PARI/GP 2.17.3. The moving-quotient checker (1,932 bytes; output 358 bytes) uses exact projective-disc recursion, integral saturation and word determinants. The separate stable-chart checker (1,416 bytes; output 46 bytes) verifies the cofactor unit determinants directly for every pair of residue coordinates with the three fixed at \(0,1,\infty\) at \(2,3,5,7\), retaining all stable configurations. The rational projectivity and independent direct joint saturation cross-check the positive result. The negative calculation reuses the projective solver; it has no second independent implementation here.
+
+The two-direction obstruction is settled for this placement and starting tuple. The same two parameters suffice for an arbitrary quotient search on any general-position five-pin placement. It remains open whether some five-pin configuration always detects each surviving functional on an arbitrary ten-slot input. The new precision bound gives a finite test on one input but leaves the unrestricted depth problem open.
