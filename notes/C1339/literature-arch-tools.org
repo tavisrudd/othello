@@ -1,0 +1,211 @@
+#+TITLE: Tools and theory for the three archimedean Haar means I_ij (Sym^5 176c2 regulator)
+#+DATE: 2026-12-04
+#+STARTUP: showall
+
+* Scope and reading ledger
+Goal: evaluate or bypass I_ij = \int_{E(C)^5} log|f_ij| d\mu (Haar), div f_ij = T_ij + [-1]^*T_ij,
+T_ij = m_*(V_i x W_j), to 6 regulator digits.
+
+Reading status (F = read in full, P = read in part, A = abstract/metadata/search snippet only,
+K = from prior knowledge, citation not re-verified this session):
+| Source                                                        | Status | Cache key / where               |
+|---------------------------------------------------------------+--------+---------------------------------|
+| Gu, BB heights of generalized Ceresa cycles, arXiv:2609.33223 | P      | arXiv:2609.33223 (intro, 1.2-1.7) |
+| Bloch-de Jong-Sertoz, arXiv:2208.00017                        | P      | arXiv:2208.00017 (added today; §1, §3, §5.2) sha256 6e9383aa... |
+| Bloch-de Jong-Sertoz, arXiv:2206.01220                        | A      | arXiv:2206.01220 (added today) sha256 19ef69ac... |
+| Collino-Naranjo-Pirola, The Fano normal function, JMPA 2012   | A      | 10.1016/j.matpur.2012.01.006    |
+| Keast-Kerr, Normal functions over loc. symm. varieties, SIGMA 2018 | A+grep | arXiv:1503.08355            |
+| Kunnemann, Height pairings ... abelian varieties, ASENS 2001  | grep   | 10.1016/S0012-9593(01)01068-0 (finite-place models, not archimedean numerics) |
+| Brosnan-Pearlstein, Jumps in the archimedean height, Duke 168 (2019) | A | web snippet                 |
+| Burgos-Holmes-de Jong, Positivity of height jump divisor, arXiv:1701.00370 | A | web snippet           |
+| de Jong-Shokrieh, Jumps in the height of the Ceresa cycle, arXiv:2104.10060 | A | web snippet          |
+| Gao-Zhang, BB heights of Ceresa/Gross-Schoen in families, arXiv:2407.01304 | A | web snippet           |
+| de Jong, NT heights of cycles on Jacobians, JAG 27 (2018), arXiv:1610.01932 | A | web snippet          |
+| de Jong-Shokrieh, Faltings height and NT height of theta divisor, Compositio 158 (2022) | A | web snippet |
+| Elkies-Kieffer, Fast evaluation of Riemann theta in any dimension, arXiv:2505.22382; FLINT acb_theta | A | web |
+| Laporte-Walcher, Monodromy of an inhomogeneous PF eq., SIGMA 8 (2012) 056, arXiv:1206.1787 | A | web   |
+| Bloch-Kerr-Vanhove, Feynman integral via higher normal functions, Compositio 151 (2015), arXiv:1406.2664 | A | web |
+| del Angel-Muller-Stach, DEs assoc. to families of cycles, arXiv:math/0305288 | A | web             |
+| Wang, Leiden thesis 2022 (numerical Gross-Schoen height, genus 3 plane quartic) | A | web snippet   |
+| All other items below                                         | K      | --                              |
+
+Nothing was read in full this session.
+
+* Key structural facts (derived here; check before relying)
+1. Gu Thm 1.3: h_BB,F(Ce(V)) = (-1)^d / ((2d+1)! [K:Q]) * Q^{2d+1}·[VxV], Q = m^*L - p1^*L - p2^*L
+   with canonical adelic metric.  Gu Cor 1.6: for a flat family V -> S, s |-> h_BB(Ce(V_s)) is the
+   height function of an integrable adelic Q-line bundle on S (bilinear version for sum
+   V = Σ a_i V_i).  *This is the hook for a base-curve (2-dimensional) replacement of I_ij.*
+2. Sanity identity: for a rational function f on (A, L-hat canonical), the principal arithmetic divisor
+   gives Σ_v n_v \int log|f|_v c1(L_v)^g = h_{L-hat}(div f) (up to normalization and sign
+   convention).  With div f = T + [-1]^*T and L symmetric, the global sum equals
+   2 h_{L-hat}(T)/deg.  This is a global cross-check on any archimedean number, not a shortcut.
+3. Isogeny invariance: for a surjective homomorphism φ: A -> B, φ_*μ_A = μ_B, so
+   \int_A log|φ^*f| dμ_A = \int_B log|f| dμ_B.  Means computed on J(X_z) transfer exactly to
+   R_z^5 ~ E^5 through the isogeny; no Jacobian factor.
+4. Isogeny/Fricke symmetry: canonical local pairings obey ⟨φ^*a, φ^*b⟩ = deg φ · ⟨a,b⟩.  Hence the
+   BB entry at (z) equals a scaled AA entry at w = 729/z.  A single function I_AA(z) on X_0(3)
+   gives both diagonal entries; only I_AA(z) and I_AB(z) are independent.
+5. The Haar mean is the zero Fourier mode.  Any Green-function, Fourier, or ∂∂̄ method fixes
+   log|f| only up to an additive constant; one pointwise or arithmetic anchor is always needed.
+   The finite-place normalization of f (already exact) fixes which constant is required.
+
+* Item 1. Families and normal functions
+** (a) Fano normal function, infinitesimal invariant
+- Collino, Naranjo, Pirola, "The Fano normal function", J. Math. Pures Appl. 98 (2012) 346-366,
+  arXiv:1109.1456, DOI 10.1016/j.matpur.2012.01.006.  [A]
+  Gives: the normal function AJ(F - F^-) over the moduli of cubic threefolds; its infinitesimal
+  invariant is a section of a natural bundle on a threefold Ξ(V) in G(1,4) vanishing exactly on the
+  curve of double lines; the primitive part is non-torsion.
+  Use here: algebraic formula for δν (Griffiths infinitesimal invariant) of the Fano cycle along the
+  pencil, i.e. the explicit derivative data the base-curve route needs.  Cost: algebra in the
+  Jacobian ring of the cubic.  Obstacle: their invariant lives on the full moduli; must restrict to
+  the pencil and project to the Sym^5 h^1 isotypic part of H^5(R_z^5).
+- Collino, "The Abel-Jacobi isomorphism for the cubic threefold" (Clemens-Griffiths/Collino
+  setting) [K, not verified]: the AJ map of lines identifies Alb(F) with J(X).  Use: provides the
+  embedding F -> J(X) needed to identify V_i, W_j from the pencil.
+** (b) Normal functions over modular curves as Eichler integrals
+- Theory [K]: for a VHS Sym^k H^1 of the universal (or modular) elliptic family over a modular
+  curve, the infinitesimal invariant of a normal function is a meromorphic modular form of weight
+  k+2; the normal function is its Eichler integral (Zucker 1976 for Kuga-Sato; higher-cycle
+  version: Doran-Kerr arXiv:0809.4669; Bloch-Kerr-Vanhove arXiv:1406.2664 Cor. 4.3.3 obtain an
+  inhomogeneous Picard-Fuchs equation whose right side is algebraic).
+- Here: H^5(R_z^5) contains Sym^5 H^1(R_z); the Sym^5 component of AJ(A_z) is a normal function of
+  the weight-7 Kuga-Sato VHS over X_0(3) [with character χ_{-3} forced by odd weight on Γ_0(3);
+  consistent, not verified].  So δν_A = a meromorphic weight-7 form F_A(τ) (poles at singular
+  fibres only), computable from (a) or from an inhomogeneous PF equation.
+- Inhomogeneous PF tooling: Laporte-Walcher SIGMA 8 (2012) 056, arXiv:1206.1787 (monodromy and
+  limiting value at a degeneration); Morrison-Walcher arXiv:0709.4028; Li-Lian-Yau arXiv:0910.4215
+  (relative periods for AJ); del Angel-Muller-Stach arXiv:math/0305288.  [A/K]
+- Important limit: AJ classes alone do not give a height.  They give the curvature only (next).
+** (c) Archimedean height as a metric on the base; ∂∂̄-equation; degeneration
+- Hain, "Biextensions and heights associated to curves of odd genus", Duke 61 (1990) 859-898 [K]:
+  archimedean local BB pairing = height of the biextension mixed Hodge structure.
+- Hain, "Normal functions and the geometry of moduli spaces of curves", Handbook of Moduli I
+  (2013), arXiv:1102.4031 [K]: the biextension line bundle B over S with its metric; curvature of
+  B pulled back by (ν_A, ν_B) is the Hodge pairing of the infinitesimal invariants (theorem number
+  not checked).
+- Hain-Reed (biextension bundle), Brosnan-Pearlstein "Jumps in the archimedean height", Duke 168
+  (2019) 1737-1842 [A]: the biextension bundle extends over any smooth partial compactification;
+  log-singularities and height jumps at the boundary are governed by limiting MHS.
+  Burgos Gil-Holmes-de Jong arXiv:1701.00370; de Jong-Shokrieh arXiv:2104.10060; Gao-Zhang
+  arXiv:2407.01304 [A]: same circle of ideas, Ceresa family specifically.
+- Resulting route ("base-curve route"):
+  h_AB(z) := ⟨A_z, B_z⟩_∞ solves dd^c h = Re(F_A \bar F_B) y^7 dμ (normalization to be fixed)
+  away from singular fibres and from z where |A_z| ∩ |B_z| ≠ ∅, with prescribed log/height-jump
+  singularities there.  X_0(3) has genus 0, so h = (Green potential of explicit density)
+  + Σ m_k log|z - z_k| + const.  One real constant remains (fact 5).
+  Anchors: (i) a z_0 where the Fano-type cycle is torsion in Chow (special-automorphism cubics;
+  Fricke fixed points z = ±27 where A and B coincide up to isogeny) so the global height is known
+  and finite places give the archimedean value; (ii) a cusp / nodal member via (d).
+  Cost: a 2-real-dimensional integral of a smooth modular density + a few Eichler integrals; 6
+  digits is cheap.  Obstacles: the curvature normalization, the exact singularity data (needs
+  Brosnan-Pearlstein and the singular fibres of the pencil), the anchor, and checking that Gu's
+  I_ij coincide with canonical local pairings (they should, via Gu Cor 1.6, but verify the bridge).
+** (d) Bloch-de Jong-Sertoz: heights from limiting MHS, cubic threefold example
+- S. Bloch, R. de Jong, E. C. Sertoz, "Computing heights via limits of Hodge structures",
+  Exp. Math. 33(4) (2024) 547-558, arXiv:2208.00017.  [P]
+  Setting: X_0 a nodal odd-dim hypersurface, Y its blow-up, Z = Λ1 - Λ2 the difference of rulings
+  of the exceptional quadric.  Conj. 1.1 (Bloch; Beilinson announced a proof): ht(Z) - ht(L_χ) ∈
+  Q·log|Q^×| where L_χ is the limit MHS of a smoothing (a biextension, Hain height).
+  Thm 5.1: for a nodal cubic threefold with a regular model, ht(Z) = NT height of g1 - g2 (two
+  trigonal pencils) on the genus-4 sextic curve of lines through the node.
+  Algorithm (§3): period matrix P(t0) at a regular point by PeriodSuite (Sertoz, "Computing periods
+  of hypersurfaces", Math. Comp. 88 (2019), arXiv:1803.08068; Magma), Griffiths-Dwork for
+  derivatives, Picard-Fuchs operators D_i, numerical analytic continuation to t = 0 with
+  ore_algebra (Sage, Mezzarobba), read off the LMHS period matrix, Hain height from Def. 2.3 block
+  form.  Ex. 5.2: ht(L_χ) to 195 rigorous digits in ~2 h on a laptop; NT side ~200 digits in 6 min.
+  Software: PeriodSuite (public, github emresertoz/periodsuite) + ore_algebra; no packaged
+  "height" program.  Companion curve paper arXiv:2206.01220 gives the explicit error term in dim 1.
+  Use here: (1) the tooling to compute normal functions/periods of the pencil along X_0(3);
+  (2) a possible anchor at a cusp where the cubic becomes nodal; (3) the precedent for item 5.
+  Obstacles: our cycles are Fano-surface cycles on smooth members, not Λ1 - Λ2 on a nodal member;
+  the error term in Q·log|Q^×| is explicit only in dim 1; the anchor link to A_z is unproved.
+
+* Item 2. Green functions / Gross-Zagier kernels
+- S.-W. Zhang, "Heights of Heegner cycles and derivatives of L-series", Invent. Math. 130 (1997)
+  99-152 [K]: archimedean pairing of Heegner cycles in Kuga-Sato fibres over distinct points
+  x, y equals the higher Green function G_{k/2}(x,y); Hecke-transported versions via T_m.
+- Gross-Zagier / Gross-Kohnen-Zagier higher Green functions; Mellit (thesis 2008, arXiv:0804.3184,
+  [K]), Viazovska arXiv:1110.4654 [K], Y. Li, Invent. Math. 2023 (arXiv:2106.15104) [K],
+  Bruinier-Ehlen-Yang, Invent. Math. 2021 [K], Y. Zhou (Kontsevich-Zagier integrals for automorphic
+  Green functions, Ramanujan J.) [K].  Algebraicity statements are at CM points only.
+- Applicability verdict: low.  Zhang's identity needs cycles with nonzero fibre cohomology class in
+  Sym^{k-2} (from CM).  Sym^5 h^1 of non-CM E is odd weight and has no Hodge classes; our A, B are
+  null-homologous in the fibre.  No statement for non-CM isogenous fibre points was found.
+- Fast evaluation if ever needed: G_s(z,z') = Σ_γ Q_{s-1}(cosh d(z,γz')) (Legendre Q), or Fourier
+  expansions in Whittaker functions; standard, seconds for 30 digits [K].
+
+* Item 3. Numerics on tori and abelian varieties
+- Riemann theta: Elkies-Kieffer, arXiv:2505.22382, FLINT ≥ 3.1 acb_theta (any g, quasi-linear in
+  precision, ball arithmetic, derivatives) [A] -- best current tool; Agostini-Chua, "Computing theta
+  functions with Julia", J. Softw. Alg. Geom. 11 (2021), arXiv:1906.06507 [K]; Frauendiener-Jaber-
+  Klein arXiv:1701.07486 [K]; Deconinck-Heil-Bobenko-van Hoeij-Schmies, Math. Comp. 73 (2004) [K];
+  abelfunctions (Swierczewski-Deconinck) [K].  For E^5 with product polarization theta factors into
+  genus-1 thetas; for the level-3 section on J(X) (243 coefficients) use acb_theta with
+  characteristics or the product structure after isogeny (fact 3).
+- Jensen on one elliptic factor (exact): for fixed x' ∈ E^4, s(·,x') is a section on E with zeros
+  a_k(x'); \int_E log||s|| dμ_E = log||s(p,x')|| - Σ_k λ_E(p - a_k(x')) with λ_E the Haar-normalized
+  Néron function (theta + quadratic term).  10 -> 8 real dims; the reduced integrand is continuous.
+- QMC: randomized rank-1 lattice rules with random shifts give unbiased estimates and empirical
+  error bars (Dick-Kuo-Sloan, Acta Numerica 22 (2013) [K]; LatticeBuilder, L'Ecuyer-Munger,
+  ACM TOMS 42 (2016) [K]; QMCPy [K]).  For continuous periodic integrands with mild singularities
+  expect ~N^{-1} or better; 6 digits ≈ 10^6-10^8 evaluations.  With theta evaluation at ~10 μs,
+  this is hours on one node.  The 10^5 core-year figure comes from per-point fibre intersection;
+  an explicit section removes that cost.
+- Fourier / Ewald: current δ_D for D = m_*(V x W) has δ̂_D(ξ) = Σ_k \hat{V}_k(ξ) \hat{W}_k(ξ)
+  (factorizes per form component).  For ξ ≠ 0 the Green current coefficient is ĝ(ξ) ∝ tr δ̂_D(ξ)/|ξ|^2.
+  Plausible decay (stationary phase, not checked): |\hat V(ξ)| ~ |ξ|^{-2}, so ĝ ~ |ξ|^{-6}; the
+  pointwise series over Z^10 diverges, so use (i) Ewald/heat-kernel split with a local Gaussian
+  average of log|f| near an anchor point, or (ii) average over a sub-torus E^3 x {x'} (Fourier
+  support on Z^4, converges) with the sub-torus mean done by Jensen + low-dimensional QMC.
+  Gives log|f| - mean only; needs one anchor value of log|f| (fact 5).  Linton, "Lattice sums for
+  the Helmholtz equation", SIAM Rev. 52 (2010) [K] for Ewald practice.
+- Mahler measure of theta functions: no established literature found; multivariate Mahler measure
+  results (Boyd, Rodriguez-Villegas, Deninger JAMS 10 (1997)) concern polynomials on (S^1)^n and
+  have no theta analogue usable here.
+
+* Item 4. Normalized heights of divisors; ∫ log||s|| for theta sections
+- Bost, "Intrinsic heights of stable varieties and abelian varieties", Duke 82 (1996) 21-70 [K];
+  Autissier, "Hauteur de Faltings et hauteur de Néron-Tate du diviseur thêta", Compositio 142
+  (2006) 1451-1458 [K]: h_F(A) = 2g h_NT(Θ) - κ_0 g + (2/[K:Q]) Σ_σ I(A_σ, L_σ),
+  I = -\int log||θ|| dμ + (1/2) log h^0.  de Jong-Shokrieh, Compositio 158 (2022) [A]; de Jong,
+  JAG 27 (2018), arXiv:1610.01932 [A]; Wilms, Invent. Math. 209 (2017) [K].
+- Philippon (Math. Ann. 289 (1991)), S.-W. Zhang "Small points and adelic metrics" JAG 4 (1995),
+  Chambert-Loir measures [K]: the framework behind fact 2.
+- Use here: closed forms only for sections that are products of theta translates or pullbacks
+  along homomorphisms (fact 3).  A generic element of |3Θ| or a T_ij-section has none.  Value:
+  exact validation targets for a numerical pipeline (run the QMC code on ||θ|| on E^5, where
+  \int log||θ|| is known in closed form via η(τ), before running on f_ij).
+
+* Item 5. Precedents for numerical BB heights in codimension ≥ 2
+- Bloch-de Jong-Sertoz 2208.00017 §5: height of Λ1 - Λ2 (codim 2) on a resolved nodal cubic
+  threefold to ~195-200 digits, via Thm 5.1 (reduction to NT height on a genus-4 curve) and LMHS
+  periods.  Only precedent found at ≥ 6 digits, and it avoids archimedean integrals entirely.
+- Gross-Schoen / Ceresa heights (codim 2 on C^3 or Jac): Wang, Leiden thesis 2022, numerical
+  ⟨Δ,Δ⟩ for one plane quartic over Q via Zhang's φ-invariant (SageMath/Magma) [A]; genus-3 results
+  arXiv:1711.02990 [A].  Archimedean input is reduced to curve invariants (φ), i.e. lower
+  dimension, not a direct high-dimensional integral.
+- Curves (codim 1, for tooling): van Bommel-Holmes-Müller, Math. Comp. 89 (2020) 395-410,
+  arXiv:1809.06791 [K]: Arakelov Green functions through theta; Sage RiemannSurface (Bruin-
+  Sijsling-Zotine) and Molin-Neurohr for AJ maps [K].
+- Pattern: every successful computation replaced the archimedean integral by a lower-dimensional
+  invariant (curve height, LMHS periods, φ-invariant).  None integrated over a 4- or 5-fold.
+
+* Ranked top five (expected payoff for 6 digits of I_AA, I_AB, I_BB)
+1. Theta section + one-variable Jensen + randomized lattice QMC (item 3, with facts 3, 5).
+   Highest near-term payoff once the parallel 243-coefficient section is explicit.  Validate on
+   ||θ|| of E^5 (closed form, item 4).  Error bars from random shifts.  Risk: smoothness of the
+   reduced integrand near coincident zeros; the bridge from F+F on J(X) to f_ij on E^5.
+2. Base-curve route via Gu Cor 1.6 + Hain biextension curvature + Brosnan-Pearlstein (item 1c),
+   with δν from Collino-Naranjo-Pirola or an inhomogeneous PF equation (items 1a, 1b).  Replaces an
+   8-dim integral by a 2-dim modular integral + one constant.  Fact 4 gives both diagonal entries
+   from one function.  Risk: theory not assembled anywhere; anchor constant.
+3. PeriodSuite + ore_algebra pipeline of Bloch-de Jong-Sertoz (item 1d) as the engine for route 2
+   (normal functions along the pencil to high precision) and as a cusp anchor candidate.
+4. Fourier/Ewald with factorized surface transforms + one anchor (item 3).  Useful if a pointwise
+   value of log|f_ij| is cheap but full sections are not; convergence rates unverified.
+5. Global cross-check via fact 2 and Bost-Autissier closed forms (item 4).  Does not compute I_ij,
+   but catches normalization errors at the 6-digit level.
+Not recommended: Gross-Zagier / Zhang higher Green functions (item 2); no non-CM statement exists
+and the cycle type does not match.
