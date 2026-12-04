@@ -1,0 +1,318 @@
+#+title: C1331 — Exact central vanishing: criticality, periods and the Selmer converse
+#+date: 2026-12-03
+
+* Decision and present theorem
+:PROPERTIES:
+:ID: org:01a23e8f-1c24-74ce-885f-051fd81f6113
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+The next useful step is a narrow audit of the localized rank-six/rank-seven
+cohomology comparison at coefficient prime 29. Exact central vanishing is
+not established by this report. The existing unconditional conclusion
+remains analytic order zero or two and seven-adic Selmer dimension two.
+
+There are two useful refinements of the route map:
+
+1. The integer 3 is the unique Deligne-critical integer for the symmetric
+   fifth of this weight-two form. The period route is not obstructed by
+   noncriticality. Grobner–Raghuram's Shalika-period algebraicity theorem,
+   combined with Newton–Thorne, applies even at weight two. What it does
+   not provide is the effective normalization and denominator needed to
+   turn the existing enclosure into an exact zero. Chen's stronger
+   motivic-period identification has an inapplicable weight hypothesis.
+2. A rank-zero theorem is sufficient: its contrapositive, restriction of
+   a nonzero Selmer class to a CM field, and nonvanishing of the other
+   twist factors give exactly the desired conclusion. C1308 already
+   supplies arithmetic work at 29 for this route. The remaining issue is
+   the actual applicability of Peng's proof, especially the cohomology
+   input whose proof his preprint refers to a sequel. Repeating the
+   finite-prime search does not address that issue.
+
+Six external primary sources were consulted, all at =partial= depth;
+none was read in full. The source ledger below identifies the exact
+passages and bytes. This is a feasibility and dependency report, not a
+priority audit or a new certification of C1308's calculations.
+
+The target theorem is
+\[
+ E:y^2=x^3-x^2-77x+289,
+ \qquad L(\operatorname{Sym}^5E,3)=0.
+\]
+Paper B's functional equation and certified positive second derivative
+would then give order exactly two. Its integral seven-adic basis would
+identify this order with the rational Selmer dimension. Neither the
+leading-coefficient formula nor the full Bloch–Kato conjecture follows.
+
+* Criticality and the exact separation test
+:PROPERTIES:
+:ID: org:01a23e8f-1c24-74ce-885f-051e12aa0a46
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+Put \(M=\operatorname{Sym}^5H^1(E)\), of weight five. Its Hodge types
+are \((5,0),(4,1),(3,2),(2,3),(1,4),(0,5)\). Paper B, Section 6,
+therefore has
+\[
+ L_\infty(M,s)=\Gamma_\mathbb C(s)
+ \Gamma_\mathbb C(s-1)\Gamma_\mathbb C(s-2).
+\]
+At an integer \(m\), regularity of this factor requires \(m\ge3\).
+Since \(M^\vee\simeq M(5)\), the dual factor at \(1-m\) is the
+same product evaluated at \(6-m\), regular precisely when \(m\le3\).
+Both are regular exactly for \(m=3\). This agrees with the interval
+\(2\kappa-1\le m\le3\kappa-3\) in Chen, Section 1.1, at
+\(\kappa=2\). The unitary center is \(1/2\); the arithmetic center is 3.
+The sign is +1, so it does not itself force a zero.
+
+The reusable certified bound in Paper B is
+\[
+ |L(M,3)|<8\cdot10^{-6},\qquad
+ 40.146611<L''(M,3)<40.146971.
+\]
+If a *specified* positive real period \(P\) and a positive integer
+\(D\) satisfy \(D L(M,3)/P\in\mathbb Z\), then a certified lower
+bound \(P_->0\) with \(P_-/D>8\cdot10^{-6}\) proves exact vanishing.
+Equivalently the currently available enclosure suffices if
+\(D/P_-<125000\). This is a conditional separation test, not a bound
+on the actual denominator. Algebraicity alone, or an unspecified period
+up to rational scaling, supplies no separation from zero. Over a larger
+coefficient field an integral algebraic number can have a tiny selected
+embedding; bounds at the other embeddings or a rationality reduction
+would also be needed.
+
+** What the period literature actually supplies
+:PROPERTIES:
+:ID: org:01a23e8f-1c24-74ce-885f-051d4e5a7f22
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+Grobner–Raghuram, Proposition 8.1.4, allows elliptic weight at least two.
+For the fifth power its parameter is \(r=2\). It asks that the fifth
+power be cuspidal automorphic and that the eighth, fourth and zeroth
+powers be isobaric sums of unitary cuspidal representations. Here the
+first two nontrivial even powers and the fifth power are cuspidal by
+Newton–Thorne, Theorem A; the zeroth power is the trivial character.
+The form is non-CM because its \(j\)-invariant is nonintegral. The
+nebentypus is trivial. Thus their Shalika-model construction applies,
+with the algebraic twists and normalizations used in that proposition.
+Their Theorem 7.1.2 supplies algebraicity after division by a finite
+Betti–Shalika period and a nonzero archimedean period. This is an
+available automorphic-period theorem, not a numerical period algorithm.
+
+Their Theorem 6.7.1 expresses the central value through an exact
+cohomological pairing. Consequently an exact zero computation of that
+pairing could avoid a denominator estimate altogether. The missing
+objects are the normalized rational/integral eigenclass and the
+appropriate cycle and local test vectors for this GL(6) representation.
+No such computation is supplied by Paper B. An ordinary elliptic
+winding symbol computes a different L-value.
+
+Chen, Theorem 1.2, proves the Deligne-period formula only for
+\(\kappa\ge6\). That hypothesis fails, so one cannot replace the
+Shalika period by elliptic periods using that theorem here. Nor would
+such a rationality formula alone give an integral denominator bound.
+
+The smallest decisive output for this route is either an exact zero
+of the GL(6) cohomological pairing with checked local normalizations,
+or a proved pair \((P,D)\) satisfying the displayed inequality. Until
+one is available, increasing precision is not an exact-vanishing proof.
+The denominator bound used in the octic Hecke calculation in Paper B
+belongs to a different L-function and a different class-number formula;
+it cannot be transferred to this value.
+
+* The Selmer contrapositive and its alternatives
+:PROPERTIES:
+:ID: org:01a23e8f-1c24-74ce-885f-051ca3fb5d35
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+For \(V_\ell=\operatorname{Sym}^5T_\ell(E)\otimes\mathbb Q_\ell(-2)\),
+the cohomological convention is
+\(\operatorname{Sym}^5H^1_{\rm et}(E,\mathbb Q_\ell)(3)\).
+The twists must be matched before invoking any Selmer theorem.
+The required implication is simply
+\[
+ L_F(M,3)\ne0\ \Longrightarrow\ H^1_f(F,V_\ell)=0.
+\]
+If this holds at a prime with a nonzero class, its contrapositive gives
+\(L_F(M,3)=0\). No positive-rank equality theorem is necessary.
+
+Use \(F=\mathbb Q(\sqrt3,\sqrt{-11})\). Restriction preserves finite
+local conditions and is injective over \(\mathbb Q_\ell\): corestriction
+composed with restriction is multiplication by four. C1308's report at
+29 supplies a nonzero rational Fano class before restriction. Artin
+formalism gives
+\[
+ L_F(M,s)=L_1(s)L_3(s)L_{-11}(s)L_{-33}(s),
+\]
+and the three existing strict central intervals are respectively
+\((0.945,0.947),(5.389,5.392),(0.383,0.386)\). Thus vanishing over F
+would imply vanishing of the original factor, rather than merely of an
+unidentified companion. These are imported certificates, not rerun here.
+
+The qualifier “all but finitely many coefficient primes” cannot be
+combined with nonvanishing at 7, 29 or 37 without further work: all
+three might belong to that finite set. A geometric cycle nonzero at
+one prime is not, by itself, a proved nonzero rational étale
+Abel–Jacobi class at all other primes. The alternatives are explicit
+admissibility at one prime or a proved supply of nonzero classes outside
+the exceptional set. The former has already been investigated at 29.
+
+Two nearby theorems do not remove the remaining gate:
+
+- Liu–Tian–Xiao–Zhang–Zhu, Theorem 1.1.1, requires two elliptic curves
+  that remain nonisogenous over F. Applying it to two symmetric powers
+  of the same curve fails that explicit hypothesis. Their Remark 1.1.2
+  says the associated residual conditions then fail for every prime.
+  Moreover the obvious adjacent-rank tensor product
+  \(\operatorname{Sym}^3H^1(E)\otimes\operatorname{Sym}^2H^1(E)\)
+  contains the elliptic factor as well as the symmetric fifth and cube.
+  The elliptic central value here already vanishes, so the nonvanishing
+  antecedent would fail independently of the desired fifth-power zero.
+- Corato-Zanarella, Theorem 1.1.4, requires F/F+ to be everywhere
+  unramified, a split supercuspidal place, unramifiedness at all nonsplit
+  finite places, the specified small-prime splitting, and trivial
+  infinitesimal character. Our extension ramifies above 11 and the
+  representation there is Steinberg, so the unramifiedness requirements
+  already fail. The infinity condition holds. There is no suitable
+  supercuspidal place for this curve: good places are unramified, 11 has
+  nonzero monodromy, and the rank-six parameter at 2 decomposes as
+  Paper B's Lemma on local factors explicitly shows. Restricting these
+  parameters to a local extension does not make them irreducible with
+  zero monodromy. A change of CM field does not repair that obstruction.
+
+These exclusions concern the named theorems, not all possible converse
+results. No exhaustive absence-of-literature claim is made.
+
+* Peng at 29: hypotheses and the remaining proof obligation
+:PROPERTIES:
+:ID: org:01a23e8f-1c24-74ce-885f-051ba2aaa874
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+Peng's Theorem A has the correct logical direction and symmetric degree.
+Its real base must differ from \(\mathbb Q\) for degree five; our
+\(F^+=\mathbb Q(\sqrt3)\) satisfies this. Modular base change and the
+non-CM condition are available. The concrete theorem is Theorem 5.1.8,
+with admissibility defined in Definition 5.1.6. The following arithmetic
+checks are those of C1308's =report--order-two-at-29.org=, compared here
+with the actual definition. Their computations were not replayed here.
+
+| Condition | Existing verification or gap |
+|-----------+------------------------------|
+| Relevant rank-six representation | Cuspidal symmetric fifth, solvable base change, conjugate self-duality and regular trivial-coefficient infinity type; rational compatible system. |
+| Λ1: coefficient size | 29 >= 4r+2 = 14. The paper's basis prime 7 fails. |
+| Λ2: good coefficient place | 29 avoids 2, 3 and 11, the bad and field-ramified primes. |
+| Λ3: residual absolute irreducibility | The C1308 argument uses a transvection at 11 and irreducibility at 5 to obtain SL(2,F29), then irreducibility of its fifth symmetric power. |
+| Λ4-1: scalar/image condition | Minus identity acts as minus identity on the odd symmetric power. |
+| Λ4-2: inert element | The report's place over 13 gives the squared twisted eigenvalues {1,7,20,23,24,25}; the fixed line is simple and -13 is absent. |
+| Λ5: rigidity and cyclotomic restriction | Residue sizes 4, 3 and 11 have orders 14, 28 and 28 modulo 29; the report checks local reduction and Fontaine–Laffaille conditions, and retains SL(2) after cyclotomic restriction. |
+| Λ6: cohomological genericity | The split place 23 has a residual Satake-ratio exclusion; the report invokes generic concentration for the proper unitary varieties. This is concentration in degree, not identification of the Galois representation there. |
+| Nonzero Selmer class | The graph calculation at 71 gives the point (20,32) of order 29. A Frobenius determinant excludes global torsion invariants; restriction to F is injective. |
+| Hypothesis 3.2.3 in ranks six and seven | NOT independently established here. Peng's Proposition 3.2.4 refers its higher-rank proof over a nonrational real base to a sequel. |
+| Explicit reciprocity at the needed levels | NOT independently established here for the proposed localized replacement. Must carry the integral boundary to the correct Hecke quotient with bounded loss and identify the odd character summand. |
+
+The primary preprint is unusually explicit about the cohomology issue:
+Hypothesis 3.2.3 identifies the actual middle-cohomology multiplicity
+space with a specified Galois representation, including a choice of
+summand in the almost-cuspidal odd-rank case. Its Proposition 3.2.4
+asserts the result, but its proof says the relevant higher-rank case
+will be established in a sequel. A published endoscopic classification
+alone is not a proof of this cohomology comparison. Nor is generic
+vanishing outside middle degree such a comparison.
+
+C1308 has a proposed localized replacement, not merely a missing idea.
+Its =report--localized-comparison.org= isolates the exact statement,
+and =report--joint-frobenius-and-period.org= supplies the proposed
+integral application. The December 1 response and Paper B's current
+Section 8 both retain the unresolved applicability gate. This report
+does not upgrade that proposal to a theorem. In particular, the scope
+of Lee's relation, the packet reconstruction and the integral boundary
+argument must be audited together across *every* contributing congruent
+constituent and every required level. Checking a single characteristic-
+zero eigenpacket is insufficient.
+
+The smallest decisive argument is therefore the following restricted
+lemma plus its use: identify the actual Galois multiplicity spaces in
+ranks six and seven for the prescribed residual systems at 29; prove
+that the singular boundary survives the required Hecke quotients with
+loss bounded independently of the moving prime and precision; then
+verify these statements supply each use in Peng's Sections 3.4–3.9.
+The dependency table already in C1308 lists those uses. If that audit
+passes, the nonzero class and the three nonzero twists finish the
+contradiction without any new central-value precision. If it fails,
+record the specific failed lemma before undertaking more computation.
+
+* Closeout: extra value and mystery ledger
+:PROPERTIES:
+:ID: org:01a23e8f-1c24-74ce-885f-051ade34b211
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+The explicit =ej= + =tt= pass separates the attractive numerical symptom
+from the arithmetic mechanism. It settles criticality and exposes an
+already available abstract period theorem at weight two. It also shows
+that searching for a full positive-rank Bloch–Kato theorem is stronger
+than necessary: a valid rank-zero implication at 29 would suffice.
+
+- Settled: the center is a genuine critical value, not a gamma-factor
+  obstruction; it is the only critical integer.
+- Settled: Chen's weight restriction does not exclude all automorphic
+  algebraicity routes. It excludes that motivic-period theorem.
+- Settled: the CM product cannot hide a zero in another factor, because
+  all three companion factors have strict positive bounds.
+- Open: an effective integral Shalika-period normalization or exact
+  vanishing pairing; no denominator or numerical lower period bound
+  has been supplied for this representation.
+- Open, highest value: the localized Galois comparison and uniform
+  integral reciprocity step at 29. These are mathematical proof gates,
+  not additional digits or a different coefficient-prime search.
+- Not undertaken: priority claims about explicit symmetric-power Selmer
+  bases. The card permits that work only after exact vanishing is proved.
+
+* Sources and reading boundary
+:PROPERTIES:
+:ID: org:01a23e8f-1c24-74ce-885f-0519ed18533f
+:ADDED: [2026-12-03 Thu 17:58]
+:END:
+
+External sources below have read depth =partial= throughout. Access was
+by the named cached PDF's text extraction. Statements were read, together
+with the specified proof passages; complete proofs of the imported
+major theorems were not audited. The arXiv files of Chen and
+Grobner–Raghuram were fetched only after cache misses and were ingested.
+No claim here relies on a search-result snippet. Searches on 2026-12-03
+used “symmetric fifth weight two central critical value Chen Deligne
+period algebraicity” and “Bloch Kato symmetric powers elliptic curves
+rank zero Peng 2026 cohomology Kisin Shin Zhu sequel”; these were
+locators, not an exhaustive novelty search.
+
+| Source/version | Passages read and use | Cache key |
+|----------------+-----------------------+-----------|
+| Chen, arXiv preprint fetched 2026-12-03 | Section 1.1, critical interval, Conjecture 1.1 and Theorems 1.2–1.3: weight restriction and period distinction. | arXiv:2112.12978 |
+| Grobner–Raghuram, arXiv preprint fetched 2026-12-03 | Theorem 6.7.1, Theorem 7.1.2 statement and initial proof, Section 8.1.4 including proof: exact pairing, algebraicity and symmetric-power hypotheses. | arXiv:1106.4249 |
+| Newton–Thorne II, arXiv v2 | Introduction, Theorem A and Corollary B: all required symmetric powers are cuspidal. | arXiv:2009.07180 |
+| Peng, arXiv v1 | Theorems A–C; Hypothesis 3.2.3 and Proposition 3.2.4 proof; Definition 5.1.6, Lemma 5.1.7 proof, Theorem 5.1.8 and initial proof: actual conditions and deferred input. | arXiv:2509.18615 |
+| Liu–Tian–Xiao–Zhang–Zhu, cached arXiv preprint | Theorem 1.1.1 and Remark 1.1.2: nonisogeny exclusion. | arXiv:1912.11942 |
+| Corato-Zanarella, cached arXiv preprint | Theorem 1.1.4 and Remark 1.1.5: alternate criterion and local exclusions. | arXiv:2602.09831 |
+
+SHA-256 identities, in the same order:
+
+#+begin_example
+891a2396f021434278cb1dccafd9432b3115dace76b882fde15093ba3c42e326
+de146d4ca9da36efb7c930a7313b3c39eee5976e3eadb8d80292f17a80ae558d
+0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
+84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86
+3311b2290eb5b040cc9fcfd0168861722e50b493ae8b387addd3565743eec962
+#+end_example
+
+Internal sources, read depth =partial= for Paper B (Sections 1, 6 and 8;
+selected Section 4 context), and =full text= for the C1308 reports on
+central-value feasibility, CM transfer and the class at 29. The localized
+comparison, joint-period report and C1322 referee response were consulted
+at =partial= depth. None of their numerical bundles was rerun. Their
+claims are explicitly imported above. One initial combined read exceeded
+the repository output cap and was truncated; subsequent reads used
+bounded passages, and no claim relies on the truncated portion.
