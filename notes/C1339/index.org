@@ -149,10 +149,15 @@ cases (affects the 2-part only). Stage 2 route is held for Tavis, together
 with an outside reviewer's suggestion of an automorphic element of the
 determinant line wedge^2 H^1_f.
 
-* TODO Stage 2: determinant-line feasibility probe
+* DONE Stage 2: determinant-line feasibility probe
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 08:20]
 :ID: org:01a2418c-f16d-71e5-b059-37c974832ab3
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 08:10] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. Question: does any known or adaptable p-adic or
