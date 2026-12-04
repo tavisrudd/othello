@@ -113,6 +113,13 @@ only the applicable routing entry in
 entry. Do not preload unrelated persona material, and do not load any of it for status, routing,
 literature comparison, or ordinary read-only review.
 
+## Supervised Codex workers: load on demand
+
+A Codex worker supervised by a Claude Code session follows `notes/supervisor/PROTOCOL.md`, which
+overrides this guide's card-closing permissions and reports through the mailbox it names; the
+supervisor follows `notes/supervisor/RUNBOOK.md` (Claude: the `supervise` skill). Read them only
+when supervising or supervised.
+
 ## Paper prose: load on demand
 
 Before any task that works directly on a manuscript under `papers/`, read

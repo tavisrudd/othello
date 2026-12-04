@@ -1,0 +1,109 @@
+# Supervisor runbook (othello)
+
+How the Claude Code supervisor runs Codex workers on othello cards. Workers
+follow `PROTOCOL.md` in this directory; this file is the supervisor's side.
+Adapted from `~/src/peregrine/scripts/supervisor/`; othello work is mostly
+notes, proofs and certificates committed on `main`, so there are no worker
+worktrees or branches to land.
+
+## Files
+
+- Tracked, in `notes/supervisor/`: `PROTOCOL.md` (the worker contract),
+  `RUNBOOK.md` (this file), `send.sh` and `status.sh`.
+- Runtime, untracked, in `~/.cache/othello/supervisor/`:
+  - `mailbox.log`: one line per worker report (format in `PROTOCOL.md`).
+  - `panes.txt`: `codex-1=%ID codex-2=%ID ...` on one line.
+  - `msg-*.txt`, `assign-*.txt`: messages written before sending.
+  - `handoff.md`: the in-flight picture for the next supervisor session
+    (workers, cards, open decisions); rewrite it before a session ends.
+
+## Setup (once per worker)
+
+1. `mkdir -p ~/.cache/othello/supervisor` and create an empty `mailbox.log`.
+2. Record the worker's tmux pane ID (`tmux display -p -t othello:N
+   '#{pane_id}'`) in `panes.txt`.
+3. Brief a worker already running Codex with a message that names
+   `~/src/othello/notes/supervisor/PROTOCOL.md` to read in full first and
+   gives its worker name. Launching or restarting a Codex pane needs Tavis's
+   OK.
+
+## Assigning
+
+1. Choose from the selected lane's `c --lane <lane> next` and Tavis's
+   direction. `c set <ID> started` if it is not started, and commit the card
+   change.
+2. Write the assignment to `assign-<worker>.txt` and send it with
+   `notes/supervisor/send.sh PANE FILE`. It names the worker, the protocol,
+   the card and lane, the allowed paths, the exact tasks to work (and those
+   not to start), the gate, any cold-read or replay requirement, and a
+   reminder that reports go through the mailbox.
+3. `send.sh` pastes the file, presses Enter when Codex is idle or Tab to
+   queue when it is busy, and fails if the text is still in the input box.
+
+## Monitoring
+
+- Watch the mailbox with the Monitor tool:
+  `tail -n0 -F ~/.cache/othello/supervisor/mailbox.log 2>/dev/null | grep --line-buffered -E 'worker='`
+  at the maximum timeout; re-arm on every expiry. After each re-arm,
+  `tail -3` the mailbox and handle any unanswered line written in the gap.
+- `status.sh` gives one line per worker: pane, BUSY or IDLE, the Codex
+  context and weekly budget, and the last mailbox line. `-v` adds recent
+  activity. Capture a pane only to answer a specific question.
+- A message pasted into a busy pane waits until its turn ends; for an
+  urgent stop send `tmux send-keys -t PANE Escape` first.
+- A worker near full context or out of weekly budget: tell Tavis before
+  assigning more; Tavis decides about budget.
+
+## Handling reports
+
+- `ready`: review (below), then close the task or send one numbered
+  feedback round.
+- `question`: read the question in the card. Answer it when it is within
+  the card's scope and recorded decisions; otherwise bring it to Tavis with
+  a recommendation.
+- `blocked`: read the card's note, fix the environment or bring it to Tavis.
+- `budget-spent`: accept the finite result; decide whether the card closes,
+  goes WAITING, or gets a narrower successor (`c --lane <lane> new`).
+- `heavy`: check that no other heavy build or computation runs on the host
+  (Lean builds are host-wide), then give the go-ahead for exactly the named
+  run.
+
+## Reviewing
+
+- Read the worker's report and the evidence it cites, not only its summary:
+  replay certificates that run in seconds, check SHA-256 manifests, and
+  check claims of verification against what was actually read or run.
+- Check scope: changed paths inside the card's allowed paths
+  (`git show --stat`), no foreign files staged, `c check` passes.
+- For a proof or math claim, separate what was proved, what is imported,
+  and what was only checked by consistency. Ask for a fresh `gpt-6-astra`
+  cold referee read (no audit history) before treating a substantial result
+  as reviewed. A referee re-reading its own report after the author's
+  replies is not a cold read.
+- Send defects back as one numbered feedback round in the pane or as a
+  `** Review feedback <date>` heading under the task.
+
+## Closing
+
+1. `c todo` for finished task headings the worker did not mark, then
+   `c set <ID> done --note <result and commits>` at a verified gate.
+2. Review the worker's incidental observations for the lane's discovery
+   track.
+3. `c check`, then commit the card and lane files with explicit pathspecs.
+4. Report to Tavis with the vibe check and the next `go C<id>` line, per
+   `AGENTS.md`.
+
+## End of session
+
+Record any new procedure or decision below and commit it. Rewrite
+`~/.cache/othello/supervisor/handoff.md` with each pane's worker name,
+model, effort, context and budget, its card and state, unanswered mailbox
+lines, the rules that bite on cards in flight, the next card per worker, and
+any decision waiting on Tavis.
+
+## Decisions from Tavis
+
+- 2026-12-03: worker `codex-1` is tmux window `othello:1`. Do not send work
+  to `othello:3`.
+- 2026-12-03: Tavis manages the Codex budget; a low weekly figure in the
+  footer is not a reason to hold work unless Tavis says so.
