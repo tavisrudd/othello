@@ -1,0 +1,2 @@
+factorized_basis_relative_error 1.205505947677297e-15
+common_period_shift_max_error 2.463088671424424e-15
