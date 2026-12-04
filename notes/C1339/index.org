@@ -1,0 +1,116 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1339
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-04: pursue Paper B Problem prob:heights (sec 08) after C1331 order-two proof
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
+:ID: org:01a24176-bad6-76f2-bfc8-91821c7123df
+:ADDED: [2026-12-04 Fri 07:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-04 Fri 07:30]
+  Agent: opus-5.5-medium
+  Session-ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
+:END:
+#+title: C1339 — Paper B heights: Beilinson-Bloch height determinant of A,B vs L''(Sym^5 E,3)/2 and the Bloch-Kato leading-term check for 176c2
+#+date: 2026-12-04
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a24176-bad6-76f2-bfc8-9181c5cb9326
+:ADDED: [2026-12-04 Fri 07:30]
+:END:
+
+Tavis, 2026-12-04: pursue the open problem of Paper B
+(=papers/sym5-fano-selmer/=, Problem =prob:heights= in
+=sections/08-questions.tex=): complete the normalized leading-coefficient
+comparison, and give a more complete verification of the
+Beilinson–Bloch–Kato conjecture for M = Sym^5 h^1(E)(3), E = 176c2.
+
+Established by C1331 (Paper B as of cf031f0f7): the 7-adic Abel–Jacobi
+classes of the Fano cycles A, B in CH^3(E^5)_hom form a Z_7-basis of the
+integral Selmer lattice Sel(T), T = Sym^5 T_7(E)(-2); dim H^1_f(Q,V) = 2;
+the analytic order of L(Sym^5 E, s) at s = 3 is exactly two;
+H^1(Q_11,T) has order seven. So the rank part of the conjecture holds at
+p = 7 (Bloch–Kato Selmer side); the leading term is open.
+
+Prior lane notes that touch heights: C1333 report--differential-and-fibre.org
+(real Deligne regulator classes vanish; the height matrix is a different
+map), C1308 2026-12-01-research-summary.md item 2.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a24176-bad6-76f2-bfc8-91807227f9ee
+:ADDED: [2026-12-04 Fri 07:30]
+:END:
+
+Allowed paths: =notes/C1339/= only. Paper B, C1331, C1308, C1322 and C1333
+are read-only. Paper edits come later, by separate supervisor word.
+
+Work Stage 1 only. Stage 2 is chosen by the supervisor (with Tavis) from
+the Stage 1 route memo; do not start it.
+
+Rules that bite: numerical agreement is evidence, never proof of an exact
+statement, and every claim must be labelled proved / imported / conditional
+/ numerically checked. Every computational number goes in one committed
+bundle (script, output, replay command, SHA-256). Long or heavy runs
+(over ~15 min or over ~4 GiB) report =heavy= first.
+
+* TODO Stage 1: exact conjecture, normalization ledger, route memo, and L''(Sym^5 E,3)
+:PROPERTIES:
+:ID: org:01a24176-bad6-76f2-bfc8-917fb65b5f8e
+:ADDED: [2026-12-04 Fri 07:30]
+:END:
+
+Deliverable: =notes/C1339/report--leading-term-routes.org= plus a
+verification bundle under =notes/C1339/verification/=.
+
+1. *Exact statement.* Write the Bloch–Kato / Beilinson–Bloch leading-term
+   prediction for L(Sym^5 E, s) at s = 3 in the order-two case, in one
+   chosen normalization, with every factor named and sourced (page or
+   theorem number, cached via the literature cache): Deligne period (and
+   how it relates to the periods of E), the archimedean Gamma factor
+   convention of the L-function used, Tamagawa factors c_p at 2, 11 and 7
+   (or Fontaine–Perrin-Riou local terms), torsion H^0 terms, Sha, and the
+   height regulator det <A_i,B_j>. State which normalization of the
+   Beilinson–Bloch height (archimedean + non-archimedean local heights)
+   makes the prediction read "L''(Sym^5E,3)/2 = Omega * Reg * (rational)".
+2. *Computable pieces.* For each factor, say whether it is already known
+   from Paper B, computable now (and how), or out of reach. In particular
+   the 7-part: what Paper B's integral Selmer basis and H^1(Q_11,T) already
+   give toward the 7-adic valuation of the predicted rational factor.
+3. *Route memo.* Rank at least three distinct routes to a nontrivial
+   leading-term comparison, for example: (a) archimedean heights of A, B
+   via explicit Green currents / Abel–Jacobi integrals on E^5 with local
+   non-archimedean heights at 2, 11 from regular models or vanishing
+   arguments; (b) 7-adic heights (Nekovář) on the Selmer basis against a
+   7-adic L-function or a Perrin-Riou style p-adic statement; (c) a
+   Gross–Zagier / Gross–Kohnen–Zagier style formula for Sym^5 (Kuga–Sato
+   Heegner cycles, Zhang, Yuan–Zhang–Zhang, Xue, Bertolini–Darmon–Prasanna
+   relatives) that would compute the heights of a different basis and a
+   comparison of A, B with it; (d) anything better you find. For each:
+   what it would prove versus only check, the main obstacle, cost
+   estimate, and the first concrete experiment. Recommend one.
+4. *Cheap computation.* Compute L''(Sym^5 E, 3) (and L'(.,3) as a
+   consistency check of order two, plus the functional-equation check) to
+   at least 30 digits with PARI/GP, in the normalization of item 1, with
+   the bundle and replay command. Also compute the Deligne period in the
+   same normalization if item 1 makes it explicit from the periods of E,
+   and report the ratio L''/(2 Omega) numerically.
+5. Literature audit per =notes/literature-audit-conventions.md= for the
+   question "has anyone computed or verified a Beilinson–Bloch leading
+   term for a symmetric power of an elliptic curve at a central zero of
+   order two (or any order >= 1)?", since that decides novelty of the
+   whole card.
+6. =ej=+=tt= closeout and mystery ledger at the end of the report.
+
+Gate: report and bundle committed; replay command passes; every factor of
+item 1 is sourced; route memo has a single recommendation with its first
+experiment specified; =c check= passes. Then report =ready= and stop.
+
+Budget: about three hours of work or two failed approaches on items 1–3.
+If item 4 needs a heavy run, report =heavy=.
