@@ -111,3 +111,7 @@ any decision waiting on Tavis.
   `~/src/math-papers/` still needs its own go-ahead.
 - 2026-12-03: Tavis manages the Codex budget; a low weekly figure in the
   footer is not a reason to hold work unless Tavis says so.
+- 2026-12-04: for C1339 computations, Ergodis comes first: native Ergodis,
+  then Ergodis-Evolve, then PARI/GP or Sage only for what Ergodis cannot
+  express, with the reason recorded. Paper B mirror sync approved once
+  (2026-12-04); later syncs need a new go-ahead.
