@@ -750,3 +750,7 @@ state the supplement inside the PDF as the paper's own verification/
 directory with exact replay commands and pinned revision; where it
 finally lives publicly is Tavis's decision (pending). Rebuild, re-run
 checks, commit, report ready. No new cold read until the supervisor asks.
+Decision (Tavis, 2026-12-04): the heights note gets its own standalone
+mirror repository, ~/src/math-papers/sym5-fano-heights, created only at
+release (needs a separate go-ahead and export-conventions read). Name that
+repository as the public home of the supplement in the README and the PDF.
