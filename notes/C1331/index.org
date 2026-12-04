@@ -62,3 +62,5 @@ decisive computation or argument for each route; recommend one route.
 :END:
 
 Compare the period-denominator, Selmer-vanishing and Peng routes after checking criticality at 3.
+
+The scoping report proves that 3 is the unique critical integer and identifies the Shalika-period input. Neither the effective period-denominator separation nor the localized cohomology and uniform integral boundary comparison at 29 is established. The next proof target is the latter comparison. [[file:report--central-vanishing-feasibility.org][Feasibility report]] (9bc71fd29).
