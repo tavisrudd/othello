@@ -105,9 +105,9 @@ the 3-adic field. The checker saturates this span before projecting its
 reduction to the residual quotient. These tests use PARI/GP exact
 integer, rational and finite-field arithmetic and the tracked matching
 generator. The full-word reconstruction cross-checks the two descriptions
-of the ambient space. The checksum manifest covers the checker (5,866
-bytes), its certificate (2,417 bytes) and the matching generator (7,283
-bytes).
+of the ambient space. The checksum manifest covers the checker (4,609
+bytes), its certificate (2,417 bytes), the shared word routines (1,301
+bytes) and the matching generator (7,283 bytes).
 
 * Mystery ledger
 :PROPERTIES:

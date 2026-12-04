@@ -1,0 +1,74 @@
+#+title: Three free multiplicity rows give an entire linear space of association classes
+#+date: 2026-12-03
+
+* What changes in the ten-slot test
+:PROPERTIES:
+:ID: org:01a23e7f-fb98-71f1-860a-01a5344d9300
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Fix seven multiplicity rows in a four-dimensional hyperplane. The primitive association lines obtained by moving the other three rows fill the projectivization of an explicit linear space of dimension at most eight. Its integral contribution is the saturation of eight columns. This replaces a search over three projective four-spaces by one lattice computation. The statement is local at every prime and applies to arbitrary depths and contacts.
+
+On the mixed ternary input, two of the 120 seven-pin choices each complete the rank-42 Hodge lattice by themselves. The [[file:report--mixed-pin-witness.org][earlier recurrence sample]] found two complementary directions on different pin sets. The new classification allows arbitrary multiplicity rows off the pins. It determines both what a pin set detects and what it misses.
+
+* The linearization lemma
+:PROPERTIES:
+:ID: org:01a23e7f-fb98-71f1-860a-01a40e4444de
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Let \(K=\mathbf Q_p\), let \(V\) have dimension two and let \(W\) be a hyperplane in a multiplicity space \(M=K^m\). For \(2m\) rows \(v_i\in M\), the word tensor is the multilinear form on \(V^{2m}\) with value
+\[
+ T(v)(w_1,\ldots,w_{2m})=\det(v_i\otimes w_i)_{i=1}^{2m}.
+\]
+Fix \(2m-3\) of the \(v_i\) in \(W\). Choose \(q\) complementary to \(W\), and label the other three slots \(a,b,c\). Define \(\Phi:W\oplus W\to H_K\) by
+\[
+ \Phi(x,y)=T(x,q,q)+T(q,y,q),
+\]
+displaying just the three free entries in their original labelled positions. Every nonzero line in \(\operatorname{im}\Phi\) occurs. These are all the primitive lines obtainable with the prescribed pins.
+
+Indeed, a nonzero determinant term needs exactly \(2m-2\) rows in \(W\otimes V\) and two in \(Kq\otimes V\). The pins already account for \(2m-3\) of the first kind. Given arbitrary free rows \(x_i+c_i q\), the tensor is linear in the three \(x_i\), with coefficients \(c_jc_k\) from the other two rows. For any \(z\in W\), the shear \(q\mapsto q+z\) fixes the pins and has determinant one on \(M\otimes V\). Applying it to the zero tensor with free rows \(q,q,q\) shows
+\[
+ T(q,q,z)=-T(z,q,q)-T(q,z,q).
+\]
+Consequently every free triple, even with some \(c_i=0\), has tensor in \(\operatorname{im}\Phi\). Conversely \(\Phi(x,y)\) is exactly \(T(q+x,q+y,q)\). This equality before taking valuations allows arbitrary cancellation among the eight columns when \(m=5\).
+
+Let \(H\) be the saturated local Hodge lattice in the chosen word coordinates. Every primitive vector of \(H\cap\operatorname{im}\Phi\) lies on one of these association lines. Over rational pin and test data the linear system has rational coefficients. Rational row approximations to a nonzero local determinant preserve its primitive reduction, since a change of order strictly greater than its content preserves the primitive word modulo \(p\). The association-line balancing theorem then supplies algebraic integral components. Thus reducing the saturated linear space computes exactly the span of geometric residues for this family.
+
+* More general quotients
+:PROPERTIES:
+:ID: org:01a23e7f-fb98-71f1-860a-01a3fb2cddc0
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Fix \(2h-1\) pins in an \(h\)-plane \(W\subset M\), where \(1\le h<m\). Put \(s=m-h\). For the other \(2s+1\) rows fix their projections \(q_i\in Q=M/W\), using a splitting \(M=W\oplus Q\). If the \(q_i\) fail to span \(Q\), the determinant vanishes. Otherwise choose any \(s\) of them forming a basis. A shear from \(Q\) to \(W\) kills the \(W\)-coordinates of those \(s\) rows. The determinant uses exactly one further \(W\)-row. It is therefore a homogeneous linear map in the remaining \((s+1)h\) scalar entries, all of which are free. Its entire saturated image again consists of geometric lines. This includes five conic pins with prescribed five quotient directions (\(h=3,s=2\), nine columns) and the seven-pin lemma (\(s=1\)). In the latter case independent row scalings remove all nonzero scalar quotient parameters. In larger quotient dimension the positions of the quotient points remain input.
+
+* Exact classification at three
+:PROPERTIES:
+:ID: org:01a23e7f-fb98-71f1-860a-01a21e8709e7
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+Take slopes \((0,1,2,3,4,5,12,7,8,9)\) in that order, depths \((8,9,10,8,9,10,3,3,3,3)\), and pinned row \((1,t,t^2,t^3,0)\) at slope \(t\). All 120 pin sets give rational dimension eight. The ranks below are measured modulo three after adding the proper products (rank 39) and the primitive quartic Veronese tensor (combined rank 40).
+
+| Added dimensions | Pin sets | Final rank |
+|------------------+----------+------------|
+|                0 |      104 |         40 |
+|                1 |       14 |         41 |
+|                2 |        2 |         42 |
+
+The two rank-42 pin sets are \(\{1,2,3,5,6,7,10\}\) and \(\{2,3,4,5,6,7,10\}\), using one-based slot labels. On each, two integer free-row choices have content exponents 20 and 17 and independent primitive residues. The checker reconstructs all 1,024 determinant words separately for each witness and records its eight integer parameters. Among pin sets containing the first six slots, adding slot 7, 8, 9 or 10 gives respectively 1, 0, 0 or 1 new dimension. These four numbers are now exact over all three free rows.
+
+* Reproduction and remaining question
+:PROPERTIES:
+:ID: org:01a23e7f-fb98-71f1-860a-01a1c4f415ae
+:ADDED: [2026-12-03 Thu 17:41]
+:END:
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/seven-pin-linear.gp > /tmp/c1320-seven-pin-linear.out
+cmp /tmp/c1320-seven-pin-linear.out notes/C1320/seven-pin-linear.out
+sha256sum -c notes/C1320/seven-pin-linear.sha256
+#+end_src
+
+The [[file:seven-pin-linear.gp][checker]] (2,287 bytes) obtains the eight columns from determinant evaluations, saturates by Hermite normal form and projects onto the dual of the rank-40 base. Its [[file:seven-pin-linear.out][certificate]] (532 bytes) contains explicit free rows. The manifest also covers the shared ternary word routines and matching generator. A unit minor in the full matching basis certifies the 42-word coordinate chart. The unrestricted ten-slot problem requires either a spanning theorem across pin sets and configurations, or a different source of primitive lines for the configurations such a theorem misses.
