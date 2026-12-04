@@ -1,0 +1,130 @@
+#+title: All degrees on ten consecutive elliptic rays with four ordered levels
+#+date: 2026-12-03
+
+* Theorem
+:PROPERTIES:
+:ID: org:01a23e85-6470-70e2-9e57-416a41c45311
+:ADDED: [2026-12-03 Thu 17:47]
+:END:
+
+Take ten elliptic curves in one non-CM isogeny class with commensurable
+test lattices in a common rational marking. For \(i=0,\ldots,9\), let
+\[
+ L_i=\langle(1,i),(0,N_j)\rangle,\qquad N_j\in\mathbf Z_{>0},
+\]
+where \(j=1,2,3,4\) on the four consecutive groups of sizes \(3,3,2,2\).
+Suppose
+\[
+ v_p(N_1)\le v_p(N_2)\le v_p(N_3)\le v_p(N_4)
+ \qquad (p=2,3,5,7).
+\]
+Then the integral Hodge conjecture holds in every degree on the
+product. In the ten-slot block, products on proper supports and
+primitive projected abelian fivefold classes generate the integral
+lattice. The condition allows zero depths and all ties. It holds,
+in particular, when \(N_1\mid N_2\mid N_3\mid N_4\). The orders at
+primes \(p\ge11\) can be arbitrary.
+
+The [[file:report--four-level-dyadic-boundary.org][dyadic theorem]]
+settles this order at two. The new odd-prime charts settle it at
+three, five and seven. At every larger prime the reference directions
+have distinct residues, so the
+[[file:report--contact-exchange.org][contact-exchange theorem]]
+applies in every depth order. The octet theorem supplies cycles on
+every proper support. The integral Künneth decomposition and
+localization at each prime give the global conclusion.
+
+* The odd-prime charts
+:PROPERTIES:
+:ID: org:01a23e85-6470-70e2-9e57-41699daef0dc
+:ADDED: [2026-12-03 Thu 17:47]
+:END:
+
+Write \(x\) for the minimum depth and the three successive gaps.
+Partition each coordinate into integer singleton cells below its
+cutoff and the ray starting at the cutoff. To obtain a sample from
+a cell, keep its singleton entries and move each ray entry two past
+its cutoff. The checker constructs a rank-42 unit minor from
+saturated proper products and the seven associations used in the
+[[file:report--four-level-decet.org][original four-level charts]].
+It tests the selected minor on every open cell. The valuation of
+each contributing factor must be nonnegative at the lower corner
+and have nonnegative slopes along the rays. The determinant weight
+must give zero change from the sample to the lower corner and zero
+change along the rays. Together these checks certify generation
+throughout each accepted cell.
+
+| Prime | Cutoffs    | Cells | Minors | Sufficient fivefold precision |
+|-------+------------+-------+--------+--------------------------------|
+|     3 | (2,3,3,3)  |   192 |      7 |                              5 |
+|     5 | (1,2,2,2)  |    54 |      2 |                              2 |
+|     7 | (1,2,2,2)  |    54 |      1 |                              1 |
+
+The first two ternary minors select both the quartic and the
+seven-pin plane with offsets \((1,-1)\). Three proper-product
+minors cover the entire ternary boundary at minimum depth zero.
+At five the only selected full association is the quartic. One
+minor using the quartic covers the entire orthant at seven.
+
+* Independent changes to the ten slopes
+:PROPERTIES:
+:ID: org:01a23e85-6470-70e2-9e57-41688529081a
+:ADDED: [2026-12-03 Thu 17:47]
+:END:
+
+At each modified small prime, the conclusion also holds with each
+slope \(t_i\equiv i\pmod{p^k}\) independently, using the following
+precisions.
+
+| Prime | Proper-product digits | Fivefold digits | Sufficient \(k\) |
+|-------+-----------------------+-----------------+------------------|
+|     2 |                    11 |              11 |               11 |
+|     3 |                     6 |               5 |                6 |
+|     5 |                     3 |               2 |                3 |
+|     7 |                     2 |               1 |                2 |
+
+For the proper products, the natural slot order \(0,\ldots,9\)
+is compatible with the assigned depth order. The
+[[file:selector-precision.out][selector inverse certificate]] on
+that slot order gives maximum denominator exponents \(10,5,2,1\).
+The same zero-depth inverse bound works for any depths in the order,
+by the [[file:report--finite-contact-separation.org][suffix dominance argument]].
+One further digit preserves the ambient reductions of the integral
+proper-support word lattices. The dyadic and odd-prime checkers
+give the stated fivefold bounds by the graph-rank guards for the
+normalized association columns. Combining the two bounds preserves
+42 independent reductions in the entire chamber. At a modified
+prime \(p\ge11\), pairwise distinct residues suffice.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a23e85-6470-70e2-9e57-416725ec5c42
+:ADDED: [2026-12-03 Thu 17:47]
+:END:
+
+Use PARI/GP 2.17.3 from the Othello root.
+
+#+begin_src sh
+gp -fq -s 1G notes/C1320/four-level-odd-boundary.gp > /tmp/four-level-odd-boundary.out
+cmp /tmp/four-level-odd-boundary.out notes/C1320/four-level-odd-boundary.out
+sha256sum -c notes/C1320/four-level-odd-boundary.sha256
+#+end_src
+
+Each certificate row gives the prime, currently visited cell's
+lower corner, sample, rank, number of newly covered cells,
+remaining count, largest required fivefold precision seen so far,
+and selected full association indices. The run fails on any open
+cell. The trusted arithmetic consists of PARI's exact determinants,
+Hermite normal forms and valuations. The dyadic and selector bounds
+can be replayed separately from their corresponding reports.
+
+The checker and certificate are 1,524 and 515 bytes. The shared
+scripts in the same checksum manifest are 4,728 and 7,283 bytes
+in manifest order. A separate run using samples three past each
+cutoff gave the same certificate fields apart from the samples.
+It uses the same exact arithmetic and chart code.
+
+#+begin_src sh
+sed 's/cuts\[k\]+2/cuts[k]+3/' notes/C1320/four-level-odd-boundary.gp |
+  gp -fq -s 1G > /tmp/four-level-odd-alternate.out
+#+end_src
