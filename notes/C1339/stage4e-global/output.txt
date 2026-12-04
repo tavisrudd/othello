@@ -1,0 +1,5 @@
+Jensen mean at anchor: [2.100765963024384 +/- 1.22e-16]
+Jensen mean at anchor: [2.100765963024384 +/- 1.22e-16]
+height at doubling 10: [2.100765964200497 +/- 4.54e-16]
+absolute tail bound: [6.994437872e-6 +/- 3.57e-16]
+Bezout common integer, arch bounds: 85184 9552 3594242358

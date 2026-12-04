@@ -556,10 +556,15 @@ Budget about one and a half hours.
 
 [2026-12-04] [[file:report--bsd-recognition.org][BSD-style recognition targets, precision and cost]]. For reduced heights 10, 100 and 1000 there are 13, 29 and 491 candidate centers per octave after all dyadic shifts and five-primary choices. Six relative regulator digits cover the first two heights together; seven cover the third. The uniform log-mantissa chance bound across all three tests is 0.000872, or below 0.000972 including the planned measurement-failure allowance. Paper B and the interval AGM give the analytic numerator to sufficient precision. The [[file:stage4d-recognition/recognize.py][interval comparator]] awaits a regulator measurement. The report gives per-entry tolerances, conditional fibre costs and the predicted height-10 regulator centers.
 
-* TODO Stage 4e: level-3 theta route on J(X) for the diagonal heights
+* DONE Stage 4e: level-3 theta route on J(X) for the diagonal heights
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 12:50]
 :ID: org:01a242ca-d019-736d-b368-058d4f3f7721
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 14:27] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. Stage 4d accepted (768ba150d): 6 regulator
@@ -582,3 +587,5 @@ core-years. Change coordinates instead of computing harder.
 Gate: report with certified section, proved reduction, pilot numbers and
 cost; go/no-go. Budget about three hours; report heavy before any run over
 about 15 minutes or 4 GiB. Custom kernels follow the standing rules.
+
+[2026-12-04] [[file:report--level-three-diagonals.org][Level-three sections, diagonal reduction and height pilot]]. Both Fano sum sections were recovered exactly up to scalar, with restriction rank 14 on 15 invariant coordinates. Elliptic Jensen reduction lowered the measured variances from 72.8 and 64.0 to 2.02 and 1.87. Four random shifts at 128 points still gave nominal half-widths 0.068 and 0.084 against illustrative six-digit allowances of 6.14·10⁻¹² and 1.49·10⁻⁹. A six-digit run is unsupported. The Fricke comparison leaves the mixed height independent.
