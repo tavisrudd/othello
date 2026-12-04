@@ -837,3 +837,13 @@ The independent scalar solver recomputed all 31 supports on the 62
 reciprocal orbits, covering all 3,840 signed permutations. The two
 counters share the chart data justified by Lemma 2.5. The full
 three-table generator was not run again in this revision.
+
+[2026-12-04] [[file:review--cold-referee-heights-note-3.org][Third fresh PDF-only referee report]]
+and [[file:triage--cold-heights-note-3.org][triage]] for revision =b6f674064=.
+Recommendation: major revision. The referee accepts the fixed-radius
+multiplicity argument and checks the finite coefficient from the printed
+totals. It requests a separate computational audit of the marked atlas
+and full enumeration, a standalone mixed admissibility lemma spelling out
+vertical convergence for Proposition 3.2, and clearer status of the four
+source-Jacobian inputs. The referee also identifies an ambient versus
+primitive representation correction which preserves the vanishing argument.

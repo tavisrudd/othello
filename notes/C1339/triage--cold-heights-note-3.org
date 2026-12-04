@@ -1,0 +1,95 @@
+#+title: Third cold referee read of the heights note — triage
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a24343-8a39-726d-84b1-d5c58295fe9f
+:ADDED: [2026-12-04 Fri 15:53]
+:END:
+
+*Major revision.* The referee accepts the fixed-radius degree and multiplicity
+argument behind Lemma 2.5, subject to the cited chart and tropicalization
+results. They independently recover the slope lengths six and two, the
+worked crossing, and the passage from the five printed totals to
+=(496/45) log 11=. They found no counterexample to either highlighted
+result. Two questions govern acceptance: independent inspection of the
+marked translations and enumeration for Theorem 1.1, and the precise
+vertical convergence input for Proposition 3.2. Only the first bears on
+the finite height matrix.
+The reviewer received a fresh context and only the 26-page PDF from
+=b6f674064=, SHA-256
+=3e23c6350828a699338071a61f199bb8fcf31576ebb17133bd01bffb5216394b=.
+The [[file:review--cold-referee-heights-note-3.org][referee report]] is preserved verbatim.
+The version 1 [[file:../../papers/sym5-fano-heights/verification/referee/README.md][computational referee packet]] and its earlier recorded replays
+are distinct from anything verified in this PDF-only review.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a24343-8a39-726d-84b1-d5c4e81d15ce
+:ADDED: [2026-12-04 Fri 15:53]
+:END:
+
+1. *Accept for computational refereeing; submission is Tavis's decision.*
+   The version 1 packet already supplies code, reference data, a
+   claim-to-file map and SHA-256
+   =a533aba3107c29c454b5508cf0f7da912cc1a540d0289e694337b1dab184514b=.
+   The audit has two independent questions. Do the Hensel lifts give the
+   fifteen plane offsets and the six intervening corner witnesses on the
+   actual markings? Do those inputs give the printed totals? For the
+   former, inspect the marked map and the branch convention, run
+   =wall/plane-witness.sh= and =wall/replay.sh --offsets=, and reconcile
+   the resulting incidences with all 45 squares. For the latter, run the
+   full table generator, check each signed row against its stored value
+   and compare the reciprocal orbit representatives with the scalar
+   counter. The author's previous 62-orbit replay checks all 31 support
+   values on these representatives, using the same chart input. The referee
+   directly checked neither the full enumeration nor the other marked
+   translations. Sending a referee the archive and obtaining that audit
+   remains an editorial step.
+2. *Accept the requested lemma and pinpoint check.* The referee finds the
+   nef bound and the negative exponent valid, and verifies the formal
+   coefficients of (7). State separately that the mixed adelic product
+   restricts to a numerical class on each special-fibre component. Specify
+   the compatible model approximations, test against an arbitrary
+   complementary vertical cycle, and identify the resulting limit with the
+   restriction of the arithmetic class, independently of the auxiliary
+   integer. Check exactly where Zhang, Lemma 2.1.2 and its proof, give this
+   identification; distinguish it from refined Gysin compatibility when
+   pushing the result down the alteration. Convergence of global
+   intersection numbers alone would leave this step open. The referee
+   accepted the references on citation and did not verify their reach.
+   This is an explicit dependency to check before editorial sign-off.
+3. *Accept.* Open Section 3 with the four outputs and their status. The
+   unit minors and lift give a projective algebraic section line. Its
+   scale across places, the comparison with the fitted complex theta
+   section and the elliptic correction terms still enter a numerical
+   diagonal height. Section 3 currently gives these distinctions after the
+   proofs. Move them where a reader chooses which calculation to follow.
+
+* Minor and organizational comments
+:PROPERTIES:
+:ID: org:01a24343-8a39-726d-84b1-d5c3f0634b38
+:ADDED: [2026-12-04 Fri 15:53]
+:END:
+
+| Item | Disposition |
+|------+-------------|
+| Ambient and primitive multiplicity, p. 20 | Accept the correction. The displayed multiplicity describes the ambient degree-five exterior power. The primitive summand inherits the absence of invariants by semisimplicity over the rationals. The vanishing used in (7) survives. |
+| Numbering before Lemma 2.5 | Accept separate citable labels for the fixed-radius degree result and its chart-to-global-degree application. Retain the distinction between a coordinate minor and the index in the saturated wall. |
+| Normalization table | Accept. Tabulate single marking versus full trace, the conversion of valuations, the 32 abscissa sheets and the signed-projector factor 2N with the formula where each enters. |
+| Scope of computer assistance in Theorem 1.1 | Accept. Mark the arithmetic determination of the translations as well as the final enumeration at the theorem. |
+| Unit minors in Proposition 3.1 | Accept. Identify the residue ranks as finite inputs up front, then explain which characteristic-zero conclusion uses them. |
+| Bibliographic location of [16] | Partly accept. The submitted bibliography already hyperlinks a pinned version of the six-axis companion. Make the location visible in print and point directly to the companion and its principal gluing proposition. |
+| Use of “exact” | Accept as an editorial constraint. Keep the fitted complex coefficients, sampling intervals and cost estimates qualified. |
+| Pilot costs | Optional editorial decision. An appendix could retain the precision assumptions and reproducible context while shortening the main argument. |
+
+* Scope of the verdict
+:PROPERTIES:
+:ID: org:01a24343-8a38-74c0-8f99-31dd17cd6acc
+:ADDED: [2026-12-04 Fri 15:53]
+:END:
+
+The referee checked the integer coefficient conditional on the input totals
+and the source diagonal formula conditional on the specified intersection
+and normal-function inputs. The three archimedean means and the real
+regulator remain open. This review and its triage make no manuscript change.
