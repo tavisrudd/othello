@@ -1,0 +1,49 @@
+#+title: Paper B revision after the December 4 cold read
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a241af-dddd-70f3-bf84-06ae66d6db8e
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+The [[file-rev:f573cda5d:~/src/othello/papers/sym5-fano-selmer/sym5_fano_selmer.pdf][revised manuscript]] proves the vanishing of the discrete seven-primary Bloch–Kato quotient in Theorem 6.11. The real component factor equals one in the specified Betti lattice. Equation (25) is the conditional leading-term consequence. The substantive correction to the unsent note for Hao Peng is in the [[file:report--peng-at-29.org][source audit]]. The fixed-prime unitary argument remains the part for which the referee requested specialist review.
+
+* Response to the major comments
+:PROPERTIES:
+:ID: org:01a241af-dddd-70f3-bf84-06ade0a541d5
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+| Comment | Change and evidence |
+|---------+---------------------|
+| 1. Fixed-prime arguments | The spherical-globalization lemma, actual-packet theorem for ranks six and seven, and integral reciprocity proposition now state distinct claims. The admissibility table tests each condition of Peng's Definition 5.1.6. Theorem 5.1.8 quantifies over individual admissible places; Lemma 5.1.7 is cofinite. Frobenius at 13 verifies the inert condition with a simple squared fixed line and no eigenvalue equal to −13. The universal cohomological Hypothesis 3.2.3 is distinguished from the localized comparison proved here. |
+| 2. Integral specialization | The singular-specialization lemma identifies the residual-one direct summand after passing through prime-to-29 inertia invariants and tame coinvariants, retaining the cokernel torsion. The lattice table identifies the filtration, cokernel, Hecke actions and quotient. A separate table assigns the four valuation losses and records which are fixed as the raising prime and exponent vary. |
+| 3. Decisive producers | [[file:../../papers/sym5-fano-selmer/verification/producer-audit.md][Source-to-formula audit]] checks the labelled ray character, phase, exact bin moments, enclosure, and directed unit-shell pruning. An independent direct sum matched all 51 rows (2,142 integer entries) from the native collector on a bounded stream. Prior [[file:../C1322/replay--octic-hecke-value.md][octic replays]] and [[file:../C1331/report--paper-b-replays.org][control and recount replays]] establish reproducibility. The full enumeration and quadratures retain the implementation and library dependencies specified in §7. |
+| 4. Publish normalization | Tavis chose to include the results. The new §6.8 defines the local images in discrete cohomology and propagates their residual antecedents into the two-dimensional unit kernel. Divisibility of the rational Selmer image then proves the vanishing. The real component and predicted valuation are derived in the named integral and height conventions. |
+
+* Response to the minor comments
+:PROPERTIES:
+:ID: org:01a241af-dddd-70f3-bf84-06ac412a35a9
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+| Comment | Change |
+|---------+--------|
+| 1. Central derivative | The supplement table maps the producer to the derivative lemma. The proof of central vanishing is separate. |
+| 2. Teichmüller lifts | Section 4 defines the multiplicative lift before the integral character eigenspaces. |
+| 3. Ranks and levels | The actual-packet theorem specifies both ranks, neat levels, spherical factors and allowed enlargements of the omitted set. |
+| 4. Immutable identifier | The Git revision above identifies the article and its supplement. Section 7 prints the full SHA-256 of the accompanying manifest alongside the concept DOI. A DOI for this version requires a deposit by the author. |
+| 5. Leading coefficient | The uncompleted Euler product gives the coefficient of the quadratic term as the second derivative divided by 2!. |
+| 6. Local factor at eleven | The local group and its unramified subgroup both have order seven. Their quotient contributes one. |
+| 7. Real quotient | Three interchanged pairs of integral monomials give a trivial fixed-coset quotient. For a split eigenbasis the three negative directions contribute order eight. The discrepancy with the printed lemma is qualified by the symmetric power and twist. |
+
+* Verification and remaining questions
+:PROPERTIES:
+:ID: org:01a241af-dddd-70f3-bf84-06abb347d9fa
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+The forced =make check= passed in the pinned manuscript shell. The rendered PDF has 68 pages and all references resolved. The file digest is =26a8908793e06968556afdff9415a72bd419ee13fbc96af6c6da14ca8df396a0=. All 112 entries in the supplement manifest verified. Its digest is =8348af02b3d532f61b4fbf84b14228b65eb32aab10f0f205c988d9630f7e4f2f=. The independent bounded collector check was rerun from the supplement using the documented GMP include and library paths and its stdout matched =moment-check.json= byte for byte. The revision leaves the original finite producers and their archived numerical outputs byte-identical.
+
+The local conditions explain why the discrete quotient vanishes. The comparison of both integral lattices accounts for the predicted unit at seven. Neither computation evaluates the real height determinant. The corrected coset construction accounts for the fixed-line condition in the gift draft; the specialist assessment of the global packet and integral reciprocity proof is an external review step.

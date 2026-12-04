@@ -1,0 +1,126 @@
+#+title: Peng's admissibility conditions at 29
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a241af-dde9-7141-a55f-efbfc7727e3d
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+The place 29 satisfies Definition 5.1.6 for the rank-six symmetric-fifth
+base change to \(F=\mathbf Q(\sqrt3,\sqrt{-11})\). The draft note to Peng
+needs a correction to its witness for \((\Lambda4\text{-}2)\). The inert
+Frobenius at 13 from the manuscript gives a witness. Peng's Theorem B
+applies at each admissible place. Its proof uses Hypothesis 3.2.3 for
+ranks six and seven, which the proof of Proposition 3.2.4 refers to a
+sequel to Kisin–Shin–Zhu for the present base field. The manuscript
+proves the packet identifications on its residual localizations and
+supplies its own integral reciprocity argument.
+
+* The error in the diagonal example
+:PROPERTIES:
+:ID: org:01a241af-dde9-7141-a55f-efbe13c4a327
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+In the proof of Lemma 5.1.7(1), Peng chooses a basis where complex
+conjugation \(c\) interchanges the two elliptic coordinates, then takes
+\(g\) with elliptic image \(\operatorname{diag}(2,1)\) and tests \(gc\).
+By Liu–Tian–Xiao–Zhang–Zhu, Notation 2.6.2, \(h_\gamma\) in the inert
+coset is the linear action of the square. In the specified basis
+\((gc)^2\) acts on the elliptic module by \(2I\), and therefore on
+\(\operatorname{Sym}^5(-2)\) by \(2I\). There is no fixed line. The
+cyclotomic value of \(gc\) is \(-2\), so the same spectrum also contains
+the forbidden eigenvalue \(-\xi=2\).
+
+At 13, the elliptic roots modulo 29 are \(5,20\). The rational prime
+splits in \(\mathbf Q(\sqrt3)\) and is inert in \(\mathbf Q(\sqrt{-11})\).
+On the twisted symmetric fifth the six roots before squaring are
+\(13,23,5,20,22,1\), and after squaring they are \(24,7,25,23,20,1\).
+The squared action has prime-to-29 order and a simple fixed line, and
+it omits \(-13=16\). The cyclotomic value is \(13\) and \(13^2-1\) is a
+unit at 29. This checks the four clauses of Peng's Lemma 2.3.4.
+
+The general primitive-root argument can also be repaired. When the
+elliptic residual image of \(G_{F_{\mathrm{rflx}}}\) is full, prescribe
+the image of \(gc\), with \(g\in G_{F_{\mathrm{rflx}}}\), to be
+\(\operatorname{diag}(a,1)\) for a primitive root \(a\). The cyclotomic
+value is then \(a\). On the twist by \(1-r\) of the symmetric power
+of degree \(2r-1\), the squared roots are \(a^{2j-2r+2}\) for
+\(0\le j\le 2r-1\). For \(\ell\ge4r+2\) these roots are distinct and
+include 1 exactly once. A root could equal \(-a\) only if an exponent
+in \([-(2r-1),2r-1]\) were congruent to \((\ell-1)/2\) modulo
+\(\ell-1\). The interval excludes that congruence. Since \(a^2\ne1\),
+this proves the linear bound with the corrected choice of coset element.
+
+* Other source checks
+:PROPERTIES:
+:ID: org:01a241af-dde9-7141-a55f-efbda58fb626
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+- Corollary 5.1.9 gives strong coefficient field \(\mathbf Q\) and
+  identifies Peng's untwisted representation with the fifth symmetric
+  power of elliptic \(H^1\). The Weil pairing identifies elliptic \(H^1\)
+  with \(V_{29}(E)(-1)\). The central twist is \(r=3\), as in Theorem B,
+  giving \(\operatorname{Sym}^5 V_{29}(E)(-2)\). The occurrences of \(n\)
+  in Theorem 5.1.8 and its concluding equalities are inconsistent with
+  the displayed \(r\) in that proof and with Theorem B.
+- The discriminants of the quadratic subfields show that the rational
+  primes ramified in \(F\) are 2, 3 and 11. By Definition 3.1.1 all
+  places of \(F^+\) over these primes are omitted, and good reduction
+  outside them adds no places. Since \(F\) is Galois over \(\mathbf Q\),
+  \(G_F\) fixes every embedding of \(F\) and every CM type. Thus its
+  reflexive closure is \(F\).
+- The Tate transvection at 11 and the irreducible elliptic Frobenius at
+  5 generate two independent unipotent directions in the residual
+  image. The resulting \(\operatorname{SL}_2(\mathbf F_{29})\) survives
+  the abelian restrictions to \(F\) and \(F(\mu_{29})\), and the fifth
+  symmetric power is absolutely irreducible on it. For
+  \((\Lambda4\text{-}1)\), the source specifies a nontrivial scalar on
+  the residual lattice. The element \(-I\) suffices.
+- Rigidity means Definition 3.6.1, including regular Fontaine–Laffaille
+  crystallinity, minimal ramification and unramifiedness elsewhere.
+  The norm inputs \(4,3,11\) are residue cardinalities at places of
+  \(F\). The cardinality at the place of \(F^+\) over 2 is 2. Their
+  respective orders \(14,28,28\) rule out the small-power obstructions
+  in the proof of Proposition 4.1.1 of the deformation paper. The local
+  reduction and ratio checks in the manuscript supply the other
+  hypotheses of that proof.
+- At 23 both quadratic characters are trivial, and the elliptic trace
+  is 3. The two residual roots are \(15,17\), with ratio 6, whose
+  nonzero powers through absolute exponent five omit 23. Chebotarev
+  gives completely split testing primes outside each prescribed finite
+  omission set. The general linear test in Example 1.3 of Yang–Zhu
+  applies to both local factors, and the Coxeter bound in their Theorem
+  1.5 is satisfied. Every standard indefinite form here is proper owing
+  to the definite real factor. The ordinary and compactly supported
+  degree bounds therefore give the middle-degree vanishing specified
+  in Peng's Definition 3.2.5 at every level in that definition.
+- The auxiliary prime 349 meets Peng's condition since
+  \(349^2-1=174\cdot700\). Its two places in \(F^+\) are inert in \(F\).
+  The manuscript uses the extra pro-seven scalar for its own packet
+  argument.
+- The four-factor biquadratic identity and the restriction–corestriction
+  argument give the claimed descent, conditional on the stated unitary
+  input. In the rank-zero implication the nonvanishing assumption
+  includes the untwisted value. For the contrapositive the three twists
+  must be nonzero and the nonzero Selmer class must be at an admissible
+  prime.
+
+* Sources
+:PROPERTIES:
+:ID: org:01a241af-dde9-7141-a55f-efbc5f5adc82
+:ADDED: [2026-12-04 Fri 08:32]
+:END:
+
+Partial reads in the cached versions below. Full-text reads for this audit: zero. The passages checked are Peng, Lemma 2.3.4, Definitions 3.2.5, 3.3.2, 3.6.1 and 5.1.6, Hypothesis 3.2.3, Proposition 3.2.4 and §5.1; the LTXZZ reciprocity paper, Notation 2.6.2; their deformation paper, proof of Proposition 4.1.1; and Yang–Zhu, Example 1.3 and Theorem 1.5. The witness at 13 and the correction to the coset argument are deductions in this audit.
+
+- [[https://arxiv.org/pdf/2509.18615v1][Peng, arXiv:2509.18615v1]], PDF SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- [[https://arxiv.org/pdf/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu, arXiv:1912.11942v3]], PDF SHA-256
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- [[https://arxiv.org/pdf/2108.06998v1][Liu–Tian–Xiao–Zhang–Zhu, arXiv:2108.06998v1]], PDF SHA-256
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
+- [[https://arxiv.org/pdf/2505.04329v2][Yang–Zhu, arXiv:2505.04329v2]], PDF SHA-256
+  =16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea=.

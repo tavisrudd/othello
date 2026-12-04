@@ -46,10 +46,15 @@ exposition and organization, major and minor comments, reasoned
 recommendation), saved verbatim as =notes/C1340/review--cold-referee.org=,
 plus a triage table (accept / reject with reason / needs Tavis).
 
-* TODO Paper B cold referee read of the order-two revision (cf031f0f7) and one revision round
+* DONE Paper B cold referee read of the order-two revision (cf031f0f7) and one revision round
 :PROPERTIES:
 :ID: org:01a2418c-a935-76bb-95a9-69bb8d5bf0da
 :ADDED: [2026-12-04 Fri 07:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 08:33] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Run the cold read, write the triage, report =ready= and stop. Do not
@@ -73,12 +78,17 @@ The [[file:review--cold-referee.org][cold report]] recommends revision and speci
 fixed-prime unitary comparison. It confirms the two normalization
 arguments in their stated conventions. The [[file:triage--cold-referee.org][triage table]] records the
 four major and seven minor comments and the decision on where to publish
-the normalization consequences. The revision awaits supervisor review.
+the normalization consequences. The supervisor accepted the triage on December 4. The response below records the revision.
 
-* TODO Revision round
+* DONE Revision round
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 08:20]
 :ID: org:01a2419b-d0b0-72d8-b3c7-a37b312f8e8b
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 08:33] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Supervisor accepted the triage (0e0eaa9cb) 2026-12-04. Tavis decided
@@ -99,6 +109,8 @@ major comment 4: publish the normalization consequences in Paper B.
    literature audit) updated. No mirror sync without a new go-ahead.
 
 Gate: commit, c check, report ready.
+
+Revision result, 2026-12-04. [[file:response--revision.org][Response to the four major and seven minor comments]]. [[file-rev:f573cda5d:~/src/othello/papers/sym5-fano-selmer/sym5_fano_selmer.pdf][Revised 68-page paper]]. The proof gives the discrete seven-primary quotient, the real component factor and the conditional unit statement. The [[file:report--peng-at-29.org][admissibility audit]] corrects the diagonal witness in the unsent note. The manuscript uses the class at 13. All 112 verification entries passed, as did the new exact native-collector control and the forced manuscript build. Specialist review and deposit of a release-specific DOI remain with the author.
 
 ** Supervisor addition 2026-12-04: Peng admissibility at 29
 :PROPERTIES:
