@@ -739,3 +739,14 @@ The [[file:review--cold-referee-heights-note.org][cold referee]] recommends majo
 revision, particularly the passage from marked geometry to the wall input
 and the normalization of the absolute pairing. The [[file:triage--cold-heights-note.org][triage]]
 records all six major and seven minor comments. The real regulator remains open.
+
+** Supervisor review of Stage 7, 2026-12-04
+Triage accepted (46909dbee). Revision round now: majors 2–5 and all minors
+as triaged; major 6 by omission (drop the mixed-divisor excursion, 729
+sums and 54Θ, from this note). Major 4 (wall geometry) has the highest
+priority: one marked offset, one transverse wall crossing and one
+three-division correction worked through to the integer. For major 1,
+state the supplement inside the PDF as the paper's own verification/
+directory with exact replay commands and pinned revision; where it
+finally lives publicly is Tavis's decision (pending). Rebuild, re-run
+checks, commit, report ready. No new cold read until the supervisor asks.
