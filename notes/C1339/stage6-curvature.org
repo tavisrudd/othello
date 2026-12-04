@@ -1,0 +1,69 @@
+#+title: Stage 6: curvature and the family-height boundary
+
+* Finding and scope
+
+The source theorems give an exact curvature equation for a *chosen biextension section*, but do not yet identify that section, its polarization, or its metric with the normalized projected Fano height used in the regulator. In particular, Gu's arithmetic height function is not a real-valued function on the complex base. The earlier route memo's scalar equation with density Re(F_A conjugate(F_B)) y^7 and its single-constant assertion are therefore unproved. The equation below fixes the differential and polarization conventions and exposes precisely the comparison still required.
+
+* The arithmetic family statement
+
+Imported: Gu, [[https://arxiv.org/pdf/2609.33223v2][The Beilinson–Bloch heights of generalized Ceresa cycles]], Theorem 1.3 and Corollary 1.6, uses Ce(V) = (V - [-1]_*V)/2 and the *Fourier-type* height h_BB,F(Ce(V)) = (-1)^d <Ce(V), F_L Ce(V)>_BB/[K:Q]. The complementary-codimension component of the Fourier transform is intended. It is not automatically the Lefschetz-type or the paper's projected height. Gu's Remark 1.5 gives a comparison with Lefschetz height only under its stated Beauville-degree and primitivity conditions, with factor h^0(L)/(g+1-2q)!.
+
+For a normal irreducible quasi-projective S over Q, an abelian scheme with symmetric relatively ample rigidified L, and a flat relative cycle V = sum a_i V_i of pure dimension d, Gu gives the adelic Q-line
+
+  D(V) = (-1)^d/(2d+1)! sum_ij a_i a_j <Q_L^(2d+1)>_(V_i x_S V_j)/S,
+  Q_L = m^* L - p_1^* L - p_2^* L,
+
+with canonical adelic metric. Its height at s in S(Q-bar) is the global fibre height, normalized by the degree of the field of definition. For d = 2 the coefficient is +1/120. The mixed line or height is (D(V+W)-D(V)-D(W))/2; one must also carry through the normalization of Ce, the projector, and the complementary Fourier transform. These hypotheses have not been checked for the projected Fano pair on a common family. In particular, an equality of the three regulator entries with this mixed height does not follow from Corollary 1.6 alone.
+
+* Normalized local equation
+
+Fix d^c = (i/2pi)(barpartial - partial), so dd^c = (i/pi) partial barpartial and dd^c log|t| = delta_0. Let L_AB be a metrized biextension line associated to normal functions nu_A and the polarization-dual of nu_B; choose a local nonzero holomorphic section e_AB and put
+
+  h_AB = -log ||e_AB||,       c_AB = c_1(L_AB, ||.||).
+
+Here c_1 uses the squared Hermitian norm: c_1 = -(i/2pi) partial barpartial log ||e_AB||^2. Direct differentiation gives the exact equation
+
+  dd^c h_AB = c_AB;       Delta h_AB = 2pi rho_AB
+  when c_AB = rho_AB dx wedge dy, t = x+iy, Delta = partial_x^2 + partial_y^2.
+
+There is no unstated factor of 2 in these equations. A replacement e_AB -> f e_AB changes h_AB by -log|f| and leaves the equation unchanged where f is holomorphic and nonzero. With a meromorphic section on a compact curve, the current identity is
+
+  dd^c(-log ||e_AB||) = c_AB - delta_div(e_AB).
+
+The signed divisor includes multiplicities and may be rational for a Q-line. It is not legitimate to drop it when solving the global Poisson problem.
+
+For the diagonal write c_A = c_1(L(nu_A, nu_A^vee)). Biextension bilinearity and symmetry give, for the same choice of polarization and rational tensor powers,
+
+  c_AB = (c_(A+B) - c_A - c_B)/2,
+  h_AB = (h_(A+B) - h_A - h_B)/2
+
+only when the chosen sections are compatible under those biextension identifications; otherwise the second equality has a locally harmonic correction. The mixed density is the *real polarization* of the diagonal density, not a positive norm in general. The factor 1/2 is the polarization identity, independent of any later identification with the cycles.
+
+Hain, [[https://arxiv.org/pdf/1102.4031v4][Normal functions and the geometry of moduli spaces of curves]], section 6, states that the diagonal biextension curvature is 2 omega_S, where omega_S is his translation-invariant form attached to the polarization S. Thus, in precisely Hain's curvature and metric convention,
+
+  c_A = 2 nu_A^* omega_S,
+  c_AB = (nu_(A+B)^* omega_S - nu_A^* omega_S - nu_B^* omega_S).
+
+This formula fixes the factor 2 relative to Hain's omega_S; it does not identify omega_S with an unnormalized modular form. On a curve the pullback is determined by the horizontal infinitesimal invariant, with the Hodge metric and the actual polarization. Pearlstein–Peters, [[https://pure.tue.nl/ws/portalfiles/portal/72250221/Nov1_2014.pdf][Differential geometry of the mixed Hodge metric]], Theorems 8.1–8.2, give the Lie-bracket curvature formula and identify its diagonal derivative with the Hodge norm of the (-1,0) infinitesimal invariant. Their Chern-form sign convention is stated as seminegative in Theorem 8.2; the introduction of section 8 also says semipositive. Hence one must convert their metric and Chern conventions explicitly before importing a sign into the cycle height. The sign above is fixed by the displayed definition of c_1, and self-dual positivity refers to the correctly oriented polarized biextension, not an arbitrary Fourier or regulator pairing.
+
+A scalar formula in a coordinate tau requires a specified trivialization of Sym^5 H, the polarization on the actual projected rational summand, and the comparison of its invariant with the Hodge-metric tangent vector. Until these are supplied, neither y^7 nor its coefficient, character, or the sign of the regulator entry is established by these sources. In particular, the Griffiths infinitesimal invariant in Collino–Naranjo–Pirola is not automatically the Hodge-metric tangent vector after restriction and projection.
+
+* Boundary and anchor
+
+Imported: Brosnan–Pearlstein, [[https://math.umd.edu/~pbrosnan/Papers/j3v2.pdf][Jumps in the archimedean height]], equations (4), (41), Theorems 24 and 76: for an admissible biextension variation on a punctured disk with unipotent monodromy and a chosen biextension section, h = -log||e|| obeys
+
+  h(t) = -mu log|t| + h_lim + o(1),
+  h_lim = ht(N, F_infinity, W).
+
+Here mu is the asymptotic coefficient attached to that variation, and the regularized height extends continuously. Quasi-unipotent monodromy requires a finite base change and corresponding ramification factors. This theorem supplies neither mu nor h_lim for the Fano family; the coefficient depends on the extension/section. At a collision of cycle representatives one also needs the divisor of the relevant section. A height jump in a higher-dimensional compactification is not automatically a new singular point or an extra independent jump on this base curve.
+
+If the curvature current and the full divisor/boundary terms are known, two globally defined solutions on a connected compact Riemann surface differ by a real constant. On an open curve, even one point value does not rule out nonconstant harmonic functions unless their boundary behavior is fixed; and changing a local frame gives a harmonic change. The anchor must therefore specify the section, local coordinate and metric, and give one actual normalized archimedean value, or the regularized limiting value in the chosen frame. A known *global* fibre height is insufficient without all finite-place terms and the arithmetic normalization. A Fricke fixed point does not by itself imply torsion or zero height. A nodal limiting mixed Hodge structure is not automatically the Fano-cycle anchor.
+
+* Remaining comparison gates
+
+1. Construct the family and the projected normal functions and duality on a common smooth base, with cycle representatives or biextension sections; verify the required flatness and admissibility.
+2. Compute the exact comparison between Gu's Fourier height, the projected Fano pairing, and the archimedean biextension metric, including the projector, the factor 1/2 in Ce and all signs and polarization scales.
+3. Compute the restricted projected infinitesimal invariants and the induced Hodge metric. Prove any modular weight and character in the actual local system before using a scalar modular density.
+4. Compute monodromy, boundary coefficients, divisor terms and a normalized anchor, including finite places if a global fibre height is used.
+
+These gates are independent of the formal curvature identity. No numerical density, boundary coefficient, or regulator anchor is claimed here.
