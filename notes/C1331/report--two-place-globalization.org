@@ -184,9 +184,8 @@ boundary and reciprocity application, not a third-place globalization.
   construction of Pi1, and Lemmas A.1.1/A.1.3 with Definition A.1.2.
   Cache SHA-256:
   =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
-- KMSW, arXiv:1409.3731v3, depth =partial=: local packet framework
-  and the generic/pure-inner scope around Theorem 1.7.1, as recorded
-  in the preceding cohomology audit. The connected-centralizer
+- KMSW, arXiv:1409.3731v3, depth =partial=: Theorem 1.6.1, especially the nonarchimedean packet bijection in
+  part (5), and the generic/pure-inner scope around Theorem 1.7.1. The connected-centralizer
   specialization here is an application of that framework, not a
   new classification theorem. Cache SHA-256:
   =a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc=.
