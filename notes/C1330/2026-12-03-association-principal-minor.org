@@ -1,0 +1,75 @@
+#+title: C1330 — Signed complementary determinants and principal minors
+#+date: 2026-12-03
+
+* Statement
+Fix a finite index type and an invertible square matrix A over a field.
+Let G = [I | A]. A permutation σ of the two copies of the index type lists
+two complementary families S and Sᶜ. Their column orders enter both the
+sign of σ and the two genuine maximal minors of G. Divide their signed
+product by the identity-permutation coordinate det A. The result is the
+principal minor of M = [[0,A],[A⁻¹,0]] on the destinations T that change
+halves. Taking the increasing orders for S and Sᶜ gives exactly
+the manuscript's eq:association-principal-minor. In its notation
+T = I ⊔ J and S = Iᶜ ⊔ J. No nonvanishing of proper minors is required.
+
+* Argument and checked declarations
+In the identity matrix replace the columns in T by those of M. Expansion
+along the untouched columns gives the principal minor on T. Multiplication
+on the left by diag(I,A) sends each column of G to the upper rows if it
+belongs to S and to the lower rows otherwise. Reordering the columns by σ
+then gives a block diagonal matrix. The two determinant evaluations account
+for the shuffle sign and the factor det A.
+
+The following declarations belong to =RelativeConicArcs.AMELU=. The matrix
+identity and normalized terminals are in module
+=RelativeConicArcs.AMELU.AssociationPrincipalMinor= at de0676edf.
+
+- =RelativeConicArcs.AMELU.systematicAssociationCoordinate_eq_det_mul_principalMinor=
+  proves the undivided identity over a commutative ring assuming A B = I.
+- =RelativeConicArcs.AMELU.systematicAssociationCoordinate_one= identifies
+  the base coordinate and
+  =RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_eq_principalMinor=
+  proves the field identity with the actual inverse and actual determinants.
+- =RelativeConicArcs.AMELU.normalizedSystematicAssociation_eq_iff_principalMinors_eq=
+  identifies equality of all normalized coordinates with equality of all
+  principal minors of the two associated matrices.
+- =RelativeConicArcs.AMELU.normalizedSystematicAssociationCoordinate_galeDual=
+  combines this identity with the signed transpose covariance to prove
+  that every normalized coordinate is unchanged under A ↦ −(A⁻¹)ᵀ.
+- Module =RelativeConicArcs.AMELU.BalancedExchangeCardinality= proves
+  =RelativeConicArcs.AMELU.exists_associationExchangeIndices_eq_iff_balanced=.
+  Module =RelativeConicArcs.AMELU.OffDiagonalUnbalancedMinor= proves
+  =RelativeConicArcs.AMELU.offDiagonal_fromBlocks_principalMinor_eq_zero_of_unbalanced=.
+  Thus the equivalence accounts for every principal minor, including the
+  empty minor and the unbalanced zero minors.
+- Module =RelativeConicArcs.AMELU.ProjectiveAssociationCoordinates= proves
+  =RelativeConicArcs.AMELU.signedComplementaryMinorProduct_eq_of_sameColumns=
+  for every rectangular G over a commutative ring. It proves
+  =RelativeConicArcs.AMELU.systematicAssociation_proportional_iff_principalMinors_eq=
+  over a field. Here proportional means that a single nonzero scalar
+  multiplies every coordinate, with the scalar forced by the base coordinate.
+  These two declarations are committed at ba4754615.
+
+* Independent review
+A fresh source-level review compared the equation with the Lean statements,
+including characteristic two, the empty and full minors, the shuffle sign,
+marked duality and the hypothesis on A. The reader recommended acceptance
+and identified one expository gap: passing from permutations to subsets and
+from ratios to projective equality was implicit. The two final terminals
+above make both passages explicit. The reader examined the revised statements
+and verification paragraph and reported no remaining material mismatch.
+This was a source-level mathematical review independent of the build and
+axiom audit.
+
+* Mystery ledger
+The closeout asked whether Jacobi's complementary-minor identity, the MDS
+condition, or an odd-characteristic sign convention was necessary for this
+step. The column routing proves the undivided identity over a commutative
+ring from a right inverse. It accounts for the single shuffle sign and for
+the division by the base coordinate over a field. Reordering either marked
+list preserves the exchange set and hence its normalized coordinate.
+The formal Gale-dual identity checks this sign convention independently
+against the earlier principal-minor covariance result. No mystery remains
+in the coordinate identification. Reconstruction still requires the MDS
+cut-rank argument, Loewy's theorem, and the passage from codes to quantum
+state equivalence. Those implications are outside this criterion.
