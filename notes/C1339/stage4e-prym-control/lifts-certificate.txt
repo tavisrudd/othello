@@ -1,0 +1,11 @@
+z base F23 quintic points 33 split 9 nonsplit 24 lines_all_five_split 0
+w base F23 quintic points 27 split 6 nonsplit 21 lines_all_five_split 1
+line (1, 13, 10) points [(1, 3, 19), (1, 9, 2), (1, 15, 8), (1, 19, 12), (0, 1, 1)]
+point (1, 3, 19) minor 0 1 discriminant 12 square_root 9
+point (1, 9, 2) minor 0 1 discriminant 18 square_root 8
+point (1, 15, 8) minor 0 1 discriminant 13 square_root 6
+point (1, 19, 12) minor 0 1 discriminant 1 square_root 1
+point (0, 1, 1) minor 0 1 discriminant 4 square_root 2
+line crossing discriminant value 19
+factor a**2 - 6*a + 4 degree 2 discriminant 3 - a square_root 6*a + 3
+factor a**3 + 2*a**2 + 2 degree 3 discriminant a**2 - 7*a + 7 square_root 3*a**2 - 3*a + 2

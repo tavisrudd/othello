@@ -50,4 +50,5 @@ def probe(name,t,h,rows):
   g=s.groebner(ideal,*args,modulus=p)
   assert list(g)==[1]
   print('patch',var,'smooth',list(g)==[1],flush=True)
-for case in [('z',18,[18,0,12,18],[[1,0,21,6],[0,1,22,17]]),('w',3,[22,2,22,20],[[1,0,4,1],[0,1,11,18]])]:probe(*case)
+if __name__ == '__main__':
+ for case in [('z',18,[18,0,12,18],[[1,0,21,6],[0,1,22,17]]),('w',3,[22,2,22,20],[[1,0,4,1],[0,1,11,18]])]:probe(*case)

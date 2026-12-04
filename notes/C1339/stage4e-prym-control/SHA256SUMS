@@ -1,4 +1,8 @@
-b31bd04bcde177287e4addd676b8f31b7d9ec0ec1011bd4bb6d50bf468124b35  notes/C1339/stage4e-prym-control/probe.py
+14cd37f21baba9f89b224b76c9ad7fe6a2b8d6a5eca4cbe163d2a6cac55425a2  notes/C1339/stage4e-prym-control/probe.py
 f6ec561af04e36e1383f8aee17a38d6d53b181997a0341acb291cddf0c10c504  notes/C1339/stage4e-prym-control/ranks.rs
 07eee66baa4a7e0f13a9711a2db437f778019901aebe6aa46bdf0ee8abd5d685  notes/C1339/stage4e-prym-control/replay.sh
 18efc3cb60bd5e08a64692f8e023e6ecc70670c4f348ff580ce28a7cdc5dba4c  notes/C1339/stage4e-prym-control/certificate.txt
+3cce9ecf6281eb71f09ca2e769fbf17df35d8609c58f647f026c6398216ddf2c  notes/C1339/stage4e-prym-control/lift-search.py
+a8363ad1d23a0e5065a6455591097416f51c03835a6b1f97656602f50d07a354  notes/C1339/stage4e-prym-control/closed-lifts.py
+29521fd646e21392c62da774e1329c75c4abf16c133e77bf6562c20825aac491  notes/C1339/stage4e-prym-control/replay-lifts.sh
+17d5e675879ed5866904d999fb4f3f2cb1d9549771176750d8a31dda075be847  notes/C1339/stage4e-prym-control/lifts-certificate.txt
