@@ -155,3 +155,22 @@ saved verbatim as review--cold-read-2.org, then a triage table.
 Do not edit the paper or the note until the supervisor accepts the triage.
 
 [2026-12-04] [[file:review--cold-read-2.org][Second cold referee report]] and [[file:triage--cold-read-2.org][disposition of the five major and six minor comments]]. Recommendation: major revision with specialist verification of globalization, packet reconstruction and integral level comparison. The Frobenius at 13 and the Stage 3a height reductions pass this read. The unsent Peng note retains the incorrect coset argument. Further edits await the supervisor.
+
+* TODO Second revision round and corrected Peng note
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 09:45]
+:ID: org:01a241db-b800-73c7-9940-32d0d0be0afd
+:END:
+
+Supervisor accepted triage--cold-read-2.org (d4067bec3); Tavis approved
+revisions and chose Peng as specialist earlier on 2026-12-04.
+1. Rewrite gift-peng/gift-note.tex around the confirmed gap in Peng's
+   proof of Lemma 5.1.7(1) and its repair (prescribe the image of gc),
+   with the Tate-module versus H^1 convention stated, the witness at 13
+   for 29, and the corrected linear bound. Remove every use of the old
+   diagonal choice. Keep the companion-twist lemma and the rank-two remark;
+   the typo list stays. Tone: a colleague's note, precise, short.
+2. Paper B: majors 2–4 and minors 1–6 of the second triage (globalization
+   separation step, packet reconstruction lemma, integral level comparison
+   with bidegree diagram; presentation only). Build, manifests, ledgers.
+Gate: both committed, c check, report ready. No mirror sync, no contact.
