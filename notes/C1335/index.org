@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1335
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author selected the post-Loewy successor to C1334.
 :CREATED_BY: gpt-6.2-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-03 Thu 18:52]
   Note: Recover row and column scalings, identify the actual orthogonal code in the transpose case, and check the reconstruction interface.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
+- Card state STARTED → DONE [2026-12-03 Thu 19:09]
+  Note: Completed marked code/orthogonal-dual equivalence. Local finitegeom 3c38e8c and paper 031d7a9 independently verified; see dated task report.
   Agent: gpt-6.2-astra-xhigh
   Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
@@ -37,10 +41,16 @@ Derive marked code equivalence up to Gale duality from diagonal similarity in Le
 Own the systematic code and similarity leaves under AMELU, the MDS gate,
 its trust records, the paper coverage records and the two local exports.
 
-* TODO Derive marked code equivalence up to Gale duality from diagonal similarity in Lean
+* DONE Derive marked code equivalence up to Gale duality from diagonal similarity in Lean
 :PROPERTIES:
 :ID: org:01a23ebf-a2d0-704b-bbdd-d30154ec1323
 :ADDED: [2026-12-03 Thu 18:51]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-03 Thu 19:09] \\
+  Both similarity branches and their Loewy-conditional composition checked; cold referee recommended acceptance.
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a23dff-cb55-7eb2-8182-845930a3b4bb
 :END:
 
 Starting from diagonal similarity to the association matrix or its transpose,

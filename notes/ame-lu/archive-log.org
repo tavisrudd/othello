@@ -13,6 +13,7 @@
 - [2026-12-03 Thu 16:32] [[file:../C1329/index.org][C1329]] — Referee recommends acceptance. Paper 1e38a62 and Lean 7dad946 checked. See 2026-12-03-upgrade.org.
 - [2026-12-03 Thu 17:57] [[file:../C1330/index.org][C1330]] — Independent review accepted; see 2026-12-03-association-principal-minor.org. Local finitegeom 98f148e; standalone manuscript 17846cd.
 - [2026-12-03 Thu 18:39] [[file:../C1334/index.org][C1334]] — All 123 gate axiom sets and nine paper evidence bundles replayed. Fresh referee recommended acceptance. Local finitegeom 8b2f1c5 and standalone paper 4bbccf0.
+- [2026-12-03 Thu 19:09] [[file:../C1335/index.org][C1335]] — Completed marked code/orthogonal-dual equivalence. Local finitegeom 3c38e8c and paper 031d7a9 independently verified; see dated task report.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

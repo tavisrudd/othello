@@ -63,3 +63,27 @@ converse would start with a coordinate-scaling witness between row codes
 and recover equality of the projective tensors. These together would
 give the fixed-field biconditional. Formalizing common Frobenius orbits
 and the quantum-state classification are distinct subsequent steps.
+
+* Verification and provenance
+The systematic graph and dual are in 5b2591912, the code scaling in
+a46d0fd93, the final universal reconstruction specialization in 274418ff5,
+and the two branch theorems and their composition in 95998ea88. The MDS
+semantic gate and exact axiom audit passed in f9befc096. The extracted
+facts at a00f56255 reproduce all 132 terminal axiom sets; the nine new
+terminals use only propext, Classical.choice and Quot.sound.
+
+The revised manuscript is in 685cee3ce, with paper facts and release
+manifest in 1d11b31ba. The annotation check returned zero errors and
+the existing warning about the generated BibTeX file. The formal release
+check verified 24 public and 88 formal artifacts. All nine established
+evidence bundles independently replayed in the source tree. The 39-page
+PDF has SHA-256
+dbff3e68bcd8cdd0c75fe2aa9ae928f228e613925bf0787e906498137b5908d1.
+
+The strict finitegeom export reproduced bytes in two materializations and
+the local package at 3c38e8c rebuilt all four new modules, verified MDS
+and AME traces, and matched the 132 source axiom sets. The area audit
+reported zero findings in the affected surface and 81 existing findings
+elsewhere. The standalone paper at local commit 031d7a9 replayed all nine
+bundles, matched the export manifest, and reproduced the source PDF.
+Both downstream commits remain local.
