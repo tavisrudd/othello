@@ -1,0 +1,123 @@
+#+title: Two seven-pin fivefolds complete an interleaved ternary decet
+#+date: 2026-12-03
+
+* Local certificate
+:PROPERTIES:
+:ID: org:01a23e77-cfb3-71af-a29a-6c18872cdd85
+:ADDED: [2026-12-03 Thu 17:32]
+:END:
+
+At the prime three, give ten labelled slots test bases
+\((1,t_i),3^{d_i}(0,1)\), with
+\[
+ t=(0,1,2,3,4,5,12,7,8,9),\qquad
+ d=(8,9,10,8,9,10,3,3,3,3).
+\]
+The four depths interleave on the deep marks. The contact between labels 4
+and 7 has valuation two, compared with one at the corresponding consecutive
+marks 3 and 6. Labels start at one.
+
+The full lower-support product lattice \(P\) has rank 39 after reduction
+in the 42-dimensional Hodge lattice modulo three. The ordinary quartic
+Veronese fivefold brings the rank to 40. Two cubic associations with
+different pin sets supply the remaining two dimensions. Use the following
+multiplicity rows for a pin set \(Q\).
+\[
+ m_i=
+ \begin{cases}
+ (1,t_i,t_i^2,t_i^3,0),&i\in Q,\\
+ (s_i,a_i,b_i,t_i b_i,1),&i\notin Q,
+ \end{cases}
+ \qquad a_i=t_i s_i+c_1,\quad b_i=t_i a_i+c_2.
+\]
+For each of \(Q=\{1,\ldots,7\}\) and \(Q=\{1,\ldots,6,10\}\), take
+all three free parameters equal to \(-1\) and \((c_1,c_2)=(1,1)\).
+Each determinant has 3-adic content valuation 17. Its primitive reduction
+raises the rank of \(P\) plus the quartic from 40 to 41. Together they
+raise it to 42. The quartic has content valuation 16 and its only surviving
+one-based word is 961, with coefficient 1.
+
+The [[file:../C1311/report--grassmannian-normalization.org][balancing theorem]]
+identifies these actual primitive determinant lines with projected abelian
+fivefold classes. Thus proper products and the three indicated fivefolds
+generate the integral lattice at three.
+
+* How the pin choice affects the residual span
+:PROPERTIES:
+:ID: org:01a23e77-cfb3-71af-a29a-6c17f894d058
+:ADDED: [2026-12-03 Thu 17:32]
+:END:
+
+Keep the deepest six slots pinned and allow a seventh pin at any shallow
+slot. For each of these four choices, the rational span of the full recurrence
+family above has dimension five. Intersect that span with the full Hodge
+lattice over the 3-adic integers, then reduce modulo three and pass to the
+quotient by \(P\) and the quartic. The respective dimensions are 1, 0, 0, 1
+for seventh pins 7, 8, 9, 10. This bounds each entire recurrence family,
+including all choices of its five parameters over the 3-adic field. The
+two actual primitive witnesses show that the two rank-one images are
+distinct. Mixing pin placements therefore gives a strict gain within
+these four seven-pin choices.
+
+The six-deep-pin family can itself supply both directions if the seventh
+pin is released. With offsets \((0,1)\) and four free parameters
+\((-1,0,0,-1)\), then \((-1,0,0,0)\), it gives a separate rank-42
+certificate. Over all 120 seven-pin sets, exactly the two displayed
+sets give residual rank one in the finite grid, and the other 118 give
+rank zero. The grid uses offsets \((1,1),(1,0),(1,-1),(0,1)\)
+with free parameters in \(\{-1,0\}\). The same grid gives no gain for
+any of the 24 single exchanges of a deep pin with a shallow pin. Of the
+six placements obtained by deleting one deep pin, the two deleting label
+1 or 4 give rank one in this grid. The evidence distinguishes pin choices at fixed
+depths. It leaves the unrestricted ten-slot separation problem open.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a23e77-cfb3-71af-a29a-6c16fa43b955
+:ADDED: [2026-12-03 Thu 17:32]
+:END:
+
+From the repository root, with PARI/GP 2.17.3, run
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq -s 1G notes/C1320/mixed-pin-witness.gp > /tmp/c1320-mixed-pin-witness.out
+cmp /tmp/c1320-mixed-pin-witness.out notes/C1320/mixed-pin-witness.out
+sha256sum -c notes/C1320/mixed-pin-witness.sha256
+#+end_src
+
+The checker saturates the noncrossing matching lattices by Hermite normal
+form and uses every split of sizes 2+8 and 4+6 for the proper products.
+The matching basis supplies 42 word rows with a unit minor. On the five
+displayed determinants the checker computes all 1,024 words, divides
+by their exact integer content, reconstructs all words from those 42
+rows as an independent membership check, and records every nonzero
+primitive residue. Words are indexed by one plus the bitmask of the
+transverse slots, with the first slot the low bit.
+
+For the finite grids it is enough to compute the 42 word rows because
+their reconstruction map is 3-integral. The same coordinate projection
+identifies the local Hodge lattice with the full 42-dimensional coordinate
+lattice for the saturation test. A seven-pin determinant is affine in
+each of the three free parameters and has degree at most three in each
+offset. Rational interpolation on \(\{-1,0\}^3\times\{0,1,2,3\}^2\)
+therefore spans every coefficient over the rationals, hence also over
+the 3-adic field. The checker saturates this span before projecting its
+reduction to the residual quotient. These tests use PARI/GP exact
+integer, rational and finite-field arithmetic and the tracked matching
+generator. The full-word reconstruction cross-checks the two descriptions
+of the ambient space. The checksum manifest covers the checker (5,866
+bytes), its certificate (2,417 bytes) and the matching generator (7,283
+bytes).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23e77-cfb2-743a-9b22-85f78d0f1187
+:ADDED: [2026-12-03 Thu 17:32]
+:END:
+
+The saturated seven-pin spans explain the finite-grid ranks of all four
+placements containing the deep six. The calculation does not give a
+tree criterion predicting which shallow pin carries which residual line.
+The two surviving positions have distinct images even though both
+shallow slopes are zero modulo three. A criterion would need finer input
+than this residue alone.
