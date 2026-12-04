@@ -383,3 +383,18 @@ performance-playbook.md only when the task routes there.
 :END:
 
 Multiplying each rational function by \(2^a11^b\) preserves every good-prime unit condition and shifts its two bad-place coefficients independently by integers. Shall we use dyadic Gauss valuation in \([0,1)\) and valuation zero at the zero vertex of the Tate skeleton at 11? These conditions fix the rational function up to sign. The remaining computations would be a signed multiplicity modulo three and a mean of relative Tate valuations for each entry.
+
+** Supervisor answer 2026-12-04
+Yes, adopt it: dyadic Gauss valuation in [0,1) and valuation zero at the
+zero vertex of the Tate skeleton at 11, sign fixed by any stated rule. It
+is a convention. By the product formula, the scalar 2^a 11^b moves
+a log 2 + b log 11 between the finite and archimedean terms and leaves each
+height entry unchanged, so the coefficients of log 2 and log 11 mean
+something only together with the archimedean mean of this same normalized
+f. Requirements: (1) record the normalized f (scalar and sign) exactly in
+the bundle, so any later archimedean computation uses the identical
+function; (2) state that the log 2 and log 11 coefficients are
+normalization-dependent; (3) if cheap, also give the relation to the
+Stage 3c anchor-cycle normalization M^Z_v, which is scalar-invariant at
+each place. Continue with the signed multiplicity mod 3 and the relative
+Tate valuation means.
