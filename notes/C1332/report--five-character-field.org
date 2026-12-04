@@ -22,11 +22,64 @@ The local-unit assertion is unconditional: the accompanying verifier uses
 only exact number-field arithmetic and explicit fifth-power identities,
 without trusting that PARI's proposed fundamental units are saturated.
 The class-group certification is the remaining unconditional gate.
-=bnfcertify(b,1)= was started but has not yet returned success. Its output
-must not be inferred from the conditional class number. A completed return
+=bnfcertify(b,1)= was stopped without certification after its exhaustive
+prime bound was found infeasible; see the feasibility section below. Its
+output must not be inferred from the conditional class number. A completed return
 of 1 would suffice: the actual class group would be a quotient of C2 x C2,
 so its 5-primary subgroup would vanish even without certifying its exact
 2-primary structure.
+
+* Certification feasibility and remaining routes
+PARI 2.17.3's =bnfcertify0= calls =zimmertbound= and then
+=bnftestprimes= before considering the flag. In degree greater than 20,
+=zimmertbound= actually uses the Minkowski bound. Here it is
+
+  ceil(24!/24^24 (4/pi)^10 sqrt(5^25 37^16)) = 9,987,939,479,900.
+
+The =bnftestprimes= loop visits every rational prime through that bound
+and calls =idealprimedec_limit_norm=, even when automorphisms later reduce
+the ideal tests. The prime-number-theorem estimate B/log(B) is about
+334 billion visits; it is an asymptotic estimate, not an exact count or a
+rigorous runtime bound. Even an assumed million visits per second gives
+about 3.86 days before accounting for ideal work. This throughput is an illustrative
+assumption, not a measured implementation rate.
+The original process was stopped after this audit. No certification result
+was produced, and the existing GRH boundary remains unchanged. The flag
+1 omits the later unit/relation certification; it does not avoid this loop.
+
+A five-primary unit-saturation test alone would not settle the question:
+it can exclude missing fifth roots of the exhibited units, but does not
+show that the collected prime ideals generate the full class group.
+Likewise, certifying the degree-six fixed field or the degree-twelve
+intermediate field alone cannot kill the faithful order-four character
+component. The norm to the degree-twelve field acts by 1+sigma^2, which
+is zero on that component over F_5. These are useful checks, not substitute
+class certificates. A viable independent route must certify the relative
+five-primary class component itself, or supply an unconditional smaller
+prime-generation bound. An analytic alternative combines a rigorous
+Dedekind-zeta residue enclosure with the regulator R_0 of explicit units
+and a proof that their index I in the full unit group is prime to five.
+The class-number formula then gives hR/R_0=h/I; identifying its rational
+value and proving its five-adic valuation zero would suffice. Numerical
+residue agreement alone does not identify that rational value: the method
+also needs a denominator bound and a sufficiently narrow rigorous interval.
+Neither this analytic certificate nor the smaller generation bound has been
+established here. The infeasibility diagnosis concerns the stock PARI
+exhaustive loop, not every unconditional method.
+Stronger ordinary or bad-prime rows could cut the unit contribution,
+but without also controlling the class component they do not remove the
+unconditional class-group term.
+
+Source audit: PARI 2.17.3 release archive,
+https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.17.3.tar.gz,
+=src/basemath/buch3.c= (=zimmertbound= and =bnfcertify0=), and
+=src/basemath/buch2.c= (=bnftestprimes=). Only these relevant functions
+were read. The arithmetic replay is
+=nix shell nixpkgs#pari -c gp -fq notes/C1332/certification-bound.gp=,
+from the repository root. Its tracked output is =certification-bound.txt=;
+=certification-bound.sha256= and =certification-bound-bytes.txt= record
+integrity and sizes. The formula and control flow provide the independent
+source check; there is no independent class-group certification.
 
 * Explicit character field
 :PROPERTIES:
@@ -112,7 +165,7 @@ nix shell nixpkgs#pari -c gp -fq notes/C1332/construct-field.gp
 nix shell nixpkgs#pari -c gp -fq notes/C1332/class-field.gp
 nix shell nixpkgs#pari -c gp -fq notes/C1332/local-units.gp
 nix shell nixpkgs#pari -c gp -fq notes/C1332/verify-witnesses.gp
-# Separate potentially long unconditional class certification:
+# Infeasible exhaustive certification; retained for reference, do not run routinely:
 nix shell nixpkgs#pari -c gp -fq notes/C1332/certify-class.gp
 sha256sum -c notes/C1332/five-field.sha256
 #+end_src
