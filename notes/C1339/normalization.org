@@ -1,0 +1,336 @@
+#+title: C1339 — Normalization of the symmetric fifth leading term
+
+* Prediction and current status
+:PROPERTIES:
+:ID: org:01a24183-2ae4-7344-8282-978e8d49b64b
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Proved] The Euler-product leading term is \(L^*=L''(\operatorname{Sym}^5 E,3)/2\).
+[Imported] Use the positive Dummigan–Watkins period
+\(\Omega=|u_+^6u_-^3/(2\pi i)^3|\), where \(u_\pm\) are the periods of a
+Néron differential on primitive integral conjugation eigencycles. The
+rank-two conjecture [conditional] in the bases below is \(|L^*|=\Omega Rq\), with
+\(R\) the absolute determinant of the Beilinson–Bloch height matrix and
+\(q\in\mathbf Q_{>0}\) determined by integral determinant lines.
+[Proved] Paper B's residual calculation also gives vanishing of the seven-primary
+Shafarevich–Tate group by the argument below. [Conditional] The conjecture therefore
+predicts \(v_7(q)=0\). The height determinant and the arithmetic of \(q\)
+at the other primes have yet to be computed here.
+
+* Analytic convention and period
+:PROPERTIES:
+:ID: org:01a24183-2ae4-7344-8282-978d918f16c0
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Imported] Set \(M=\operatorname{Sym}^5 h^1(E)(3)\), so
+\(L(M,s)=L(\operatorname{Sym}^5 E,s+3)\). Dummigan–Watkins §1,
+pp. 127–128, define the uncompleted function by
+\(\prod_p P_p(p^{-s})^{-1}\), with \(P_p(X)=\det(1-XF_p^{-1})\)
+on inertia invariants of the cohomological realization and \(F_p\)
+arithmetic Frobenius. Their completion multiplies it by
+\(N_5^{s/2}\prod_{j=0}^2 (2\pi)^{-(s-j)}\Gamma(s-j)\).
+Using \(\Gamma_{\mathbf C}(z)=2(2\pi)^{-z}\Gamma(z)\) instead
+multiplies the completion by the common constant 8. Neither the
+conductor nor the gamma factors multiply \(L^*\).
+
+[Imported; proved here in this specialization] In Dummigan–Watkins §2
+use \(H_1(E(\mathbf C),\mathbf Z)\) and the de Rham basis dual to
+\((\omega,\eta)\), with \(\omega\) Néron and \(\eta\) the
+second-kind differential in that source. Put
+\(u_\pm=\int_{e_\pm}\omega\), \(f_\pm=\int_{e_\pm}\eta\), and
+\(\delta=u_+f_--u_-f_+\). Paper B §1 gives discriminant
+\(-2^8\cdot 11^3\), so \(E(\mathbf R)\) is connected and
+\(|\delta|=2|2\pi i|\). The primitive real period is the positive
+generator of the real period lattice, and the primitive imaginary
+period is twice the imaginary part of a nonreal generator whose real
+part is half the real generator. Equivalently use \(e_+=v+w\),
+\(e_-=v-w\) for a conjugate integral homology basis \(v,w\).
+
+In the lattice \(\operatorname{Sym}^5 H_1(E(\mathbf C),\mathbf Z)(-2)\)
+the real fixed basis before twisting is
+\(v^5+w^5,v^4w+vw^4,v^3w^2+v^2w^3\). Use
+\((\omega^*)^5,(\omega^*)^4\eta^*,(\omega^*)^3(\eta^*)^2\)
+in the de Rham quotient of the homological realization, with the
+de Rham Tate generator for the twist. In the eigenmonomial basis
+\(e_+^5,e_+^3e_-^2,e_+e_-^4\) the comparison determinant before twisting
+is \(\pm8u_+^6u_-^3\delta^3\). Indeed, let \(A=u_++f_+t\),
+\(B=u_-+f_-t\), \(r=(B/A)^2\). Multiplication by \(A^5\)
+acts triangularly modulo \(t^3\) and contributes \(u_+^{15}\).
+The coefficient determinant for \(1,r,r^2\) modulo \(t^3\) is
+\(r'(0)^3\), with \(r'(0)=2u_-\delta/u_+^3\).
+The eigenmonomial lattice has index \(2^6\) in the real fixed lattice
+by Lemma 3.2(2)(a). The Tate twist \((-2)\) multiplies this
+three-dimensional determinant by \((2\pi i)^{-6}\).
+Proposition 3.3(2), p. 139, gives the resulting period in the summary.
+
+[Proved] Use the quotient defining \(c_\infty\) directly
+above Dummigan–Watkins Lemma 3.4, p. 140. Here the twist is even, and
+\(\operatorname{Sym}^5\) of the conjugate basis gives three integral
+pairs interchanged by conjugation. In each pair the fixed cosets in
+\((\mathbf Q/\mathbf Z)^2\) are exactly the image of the rational
+diagonal, so the quotient has order one. The same calculation for
+a split eigenbasis, which occurs when the discriminant is positive,
+leaves one order-two class from each of the three anti-invariant summands for the positive fixed-coset quotient. The published
+Lemma 3.4 reverses these cases relative to its displayed definition
+and the bases in Lemma 3.2. For this curve \(c_\infty=1\) by the
+definition, independently of the period calculation.
+
+* Height and the full determinant statement
+:PROPERTIES:
+:ID: org:01a24183-2ae4-7344-8282-978cfeabbc78
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Imported] On \(X=E^5\) use the
+Beilinson–Bloch pairing on \(\operatorname{CH}^3(X)_{\rm hom}
+\otimes\mathbf Q\) with the arithmetic degree of Gillet–Soulé
+§4.3.8(iii),(v), pp. 151–152. Work on a projective regular model
+after finite extension if necessary. Lift each class by a rational
+cycle perpendicular to vertical cycles and a Green current of
+curvature zero, intersect the arithmetic classes, push to the
+arithmetic base, and divide by the extension degree. Künnemann
+§§1.2–1.4 and Corollary 1.7, pp. 505–507, establish existence and
+independence for abelian varieties, with compatibility under
+correspondences. At a finite prime the corrected intersection has
+weight \(\log p\) over \(\mathbf Q\). For disjoint generic
+representatives the real contribution in the Gillet–Soulé current
+convention is \(\tfrac12\int_{X(\mathbf C)}g_Z\delta_W\), with
+\(dd^c g_Z+\delta_Z=0\) and principal Green function
+\(-\log|f|^2\). The \(1/2\) comes from the arithmetic degree.
+The finite and real contributions can depend on representatives,
+although their sum is invariant.
+
+[Conditional] Use the motive projector of Paper B and identify
+\(M'=M^\vee(1)\) with \(M\) by cup product and trace on \(E^5\).
+Use \(A_1=A,A_2=B\) for \(M\) and their images under this
+identification for \(M'\). Then \(R=|\det(\langle
+A_i,A_j\rangle_{\rm BB})|\), with the full height above. The
+motivic rank and comparison, and height nondegeneracy, are
+hypotheses in this conjectural comparison. The absolute value
+removes orientation dependence. A rescaled polarization requires
+the corresponding change in the dual basis.
+
+[Conditional; imported conjecture] Burns–Flach Conjecture 1,
+(16)–(17), p. 519, and Conjecture 4, pp. 535–536, give the
+positive-rank formulation. Let \(U,U'\) be the two rational
+motivic finite \(H^1\) groups and \(t=D_{\rm dR}(M)/F^0\). The
+rational \(H^0\) groups vanish in weight \(-1\). In their
+convention (29), p. 526, the rational line is
+\[
+ \Xi=(\det U)^{-1}\otimes\det(U'^*)\otimes
+        (\det M_B^+)^{-1}\otimes\det t .
+\]
+The comparison \(M_B^+\otimes\mathbf R\to t\otimes\mathbf R\)
+is an isomorphism at this critical twist. Equation (17) reduces on
+the motivic summands to the height isomorphism
+\(U_\mathbf R\to U_\mathbf R'^*\). For the element \(\xi\)
+from the specified bases the real trivialization satisfies
+\(|\vartheta_\infty(\xi)|=(\Omega R)^{-1}\).
+The arithmetic statement is that
+\(\vartheta_\infty^{-1}(1/L^*)\) generates the integral determinant
+line, up to sign. The integral structure is given by the compactly
+supported integral complex and the finite comparisons
+\(\vartheta_\ell\) in Burns–Flach §3.4, using (19), (22)–(24),
+and (26)–(29). Equivalently, if the \(\ell\)-adic integral line is
+\(\ell^{a_\ell}\mathbf Z_\ell\xi\), then \(v_\ell(q)=-a_\ell\).
+This specifies the terms at every prime, including 2.
+
+* Finite factors and integral duality
+:PROPERTIES:
+:ID: org:01a24183-2ae4-7344-8282-978bb6330104
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Imported] For each coefficient prime \(\ell\), take
+\(T_\ell=\operatorname{Sym}^5 T_\ell(E)(-2)\),
+\(D_\ell=V_\ell/T_\ell\), and use the actual integral dual
+\(T'_\ell=T_\ell^\vee(1)\) with \(D'_\ell=V'_\ell/T'_\ell\).
+The torsion factors are \(H^0(\mathbf Q,D_\ell)\) and
+\(H^0(\mathbf Q,D'_\ell)\), in the denominator. In the numerator use
+the order of
+\(\Sha_\ell=H^1_f(\mathbf Q,D_\ell)/
+\operatorname{im}H^1_f(\mathbf Q,V_\ell)\),
+with local conditions on \(D_\ell\) defined by image from \(V_\ell\).
+See Bloch–Kato §5.11–5.15 and Dummigan–Watkins §2, pp. 133–135.
+At positive rank the two cycle comparison determinants also enter.
+For cycle sublattices of indices \(I_\ell,I'_\ell\) the regulator in
+the integral bases is \(R/(I_\ell I'_\ell)\). This comparison uses
+rational determinant indices when one lattice is not contained in
+the other.
+
+For \(p\ne\ell\) the local term is
+\(c_{p,\ell}=\# H^1_f(\mathbf Q_p,T_\ell)/
+\# H^1_{\rm ur}(\mathbf Q_p,T_\ell)\).
+The denominator is the mass from \(P_p(p^{-3})\). The rational
+finite cohomology here vanishes, so the numerator is
+\(\#H^0(\mathbf Q_p,D_\ell)\), and the unramified subgroup is
+the Frobenius-fixed part of \(V_\ell^{I_p}/T_\ell^{I_p}\).
+For \(p=\ell\), give the lattice spanned by the de Rham quotient
+basis volume one and transport the Haar measure \(\mu_p\) by the
+Bloch–Kato exponential. The exponential is an isomorphism onto
+rational finite cohomology here. Then
+\[
+ c_{p,p}=|P_p(p^{-3})|_p\,
+ \#H^0(\mathbf Q_p,D_p)\,
+ \mu_p(\operatorname{im}(H^1_f(\mathbf Q_p,T_p)
+                    \to H^1_f(\mathbf Q_p,V_p))).
+\]
+The off-diagonal ratios are positive integers. In the diagonal formula the normalized absolute value is \(|p|_p=p^{-1}\), so the inverse rational Euler mass contributes \(|P_p(p^{-3})|_p\). The torsion count assigns equal mass to each component over the
+image lattice. These are the local and Euler convergence factors
+of Bloch–Kato Theorem 4.1 and §5.5–5.9, especially (5.9.1).
+Dummigan–Watkins §2 records their product at rank zero. The
+positive-rank statement can also be read directly from Bloch–Kato,
+end of §5, pp. 382–383, case (i) of pure weight −1. Their first
+expression for the Tamagawa number is the product measure in
+(5.9.1) times the discriminant of the pairing on the two integral
+groups, divided by the order of primal torsion. Their conjectural
+second expression is dual torsion divided by the order of Sha.
+Equating them and solving for the positive leading coefficient gives
+the primal and dual torsion factors in the denominator of the
+scalar formula in the route report. Identifying their motivic image
+with finite realization cohomology is one of its hypotheses.
+
+[Proved] Symmetrizing by \(1/5!\) identifies
+the symmetric quotient and invariants integrally away from 2, 3
+and 5. In a symplectic basis of \(T_\ell(E)\) the symmetrized
+pairing matches the \(i\)-th and \((5-i)\)-th monomials by
+\(\pm\binom5i^{-1}\) after Tate twist and choice of generator.
+There are \(i!(5-i)!\) permutations giving the complementary
+pairing. This is the cup product under the symmetrized Künneth
+embedding, up to the sign from reordering factors. The lattice
+and its polarized dual therefore agree at 7. In fact the possible
+binomial denominators in this rank-two realization are just 1, 5,
+and 10, so the pairing also identifies the lattices at 3. This
+does not remove the denominator 3 from the displayed algebraic
+correspondence on cycles. At 2 and 5 use the actual dual lattice.
+Squaring a torsion order at those primes or treating the cycles as
+integral at small primes would require a separate comparison.
+
+The following evaluations use the preceding integral bases.
+
+- [Proved, using Paper B] At 2, Paper B §4, Proposition “Local conditions” (3), gives
+  \(H^1(\mathbf Q_2,T_7/7)=0\), so \(c_{2,7}=1\). Its wild
+  inertia argument extends to every odd coefficient prime. Wild
+  inertia acts through a nontrivial finite 2-group since reduction
+  is potentially good and the Swan conductor is nonzero. The image
+  has determinant one and contains an involution, which acts as
+  \(-1\) in this rank-two determinant-one representation in
+  characteristic zero. Thus \(D_\ell^{I_2}=0\) and \(c_{2,\ell}=1\)
+  for odd \(\ell\). The diagonal \(c_{2,2}\) requires the exponential
+  and integral lattice at the potentially good prime.
+- [Imported; proved quotient at 7] At 11, split multiplicative reduction has \(v_{11}(\Delta_E)=3\).
+  Dummigan–Watkins Proposition 4.2, p. 140, gives
+  \(v_{11}(c_{11,11})=v_{11}(3)-3=-3\). For \(\ell\ne11\)
+  Dummigan–Watkins §4, pp. 141–142, give inertia and Frobenius
+  equations with the Tate parameter. For \(\ell=7\), Paper B §4,
+  Proposition “Local conditions” (4), shows that the entire group
+  \(H^1(\mathbf Q_{11},T_7)\) has order seven and is unramified.
+  Both groups in the quotient have order seven, so \(c_{11,7}=1\).
+  [Proved] The saturation argument in that proof works for every
+  coefficient prime \(\ell>5\) different from 11. The Tate
+  transvection has unit parameter since \(v_{11}(\Delta_E)=3\);
+  on the quintic monomials its difference from the identity is
+  triangular with five successive nonzero pivots proportional to
+  \(1,2,3,4,5\), all units. Its image is saturated, so every invariant
+  inertia coset lifts to an inertia-invariant vector and the
+  off-diagonal index is one. Only the coefficients 2, 3, 5 at the
+  place 11 require another inertia calculation.
+- [Imported] At 7, good crystalline reduction and \(7>5+1\) give
+  \(c_{7,7}=1\) by Dummigan–Watkins §4, p. 140, using
+  Bloch–Kato Theorem 4.1(iii), pp. 362–363. For other coefficient
+  primes the terms at 7 are one by good reduction. The same
+  good-reduction argument gives \(c_{p,7}=1\) at the remaining
+  good primes. The good-prime diagonal rule just cited applies
+  for \(p>6\).
+
+* The seven-primary Shafarevich–Tate group
+:PROPERTIES:
+:ID: org:01a24183-2ae4-7344-8282-978ad33a123f
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Proved from Paper B §4] Write \(T=T_7\), \(D=V_7/T\), and
+\(D^+=V^+/T^+\) for the ordinary subrepresentation from its
+Proposition “Local conditions” (2). Paper B's residual image
+contains \(-1\), so \(H^0(\mathbf Q,D)=0\) and likewise for the
+dual. The multiplication-by-seven sequence on \(D\) identifies
+\(H^1(\mathbf Q,T/7)\) with \(H^1(\mathbf Q,D)[7]\).
+Consider the inverse image of \(H^1_f(\mathbf Q,D)[7]\).
+
+- At \(p\ne7\), \(H^1_f(\mathbf Q_p,V_7)=0\) by Paper B
+  Proposition “Local conditions” (1). A residual lift lies in
+  the connecting image of \(D(\mathbf Q_p)/7D(\mathbf Q_p)\).
+  This is the reduction of the torsion of \(H^1(\mathbf Q_p,T)\).
+  Indeed if \(d\in D\) is fixed and \(v\in V_7\) lifts it, the
+  integral boundary is \(\sigma v-v\). The divisible-module boundary
+  is \((\sigma v-v)/7\bmod T\), which is the corresponding class
+  under \(T/7\simeq D[7]\). The residual class is unramified at
+  \(p\ne2,7\) by Paper B Proposition “Local conditions” (1),(4).
+  It is trivial at 2 by part (3).
+- At 7 the class in \(H^1(\mathbf Q_7,D)\) comes from
+  \(H^1(\mathbf Q_7,D^+)\) because the rational finite local
+  condition comes from \(H^1(\mathbf Q_7,V^+)\). The three
+  residual graded characters of \(D/D^+\) are nontrivial, as in
+  the proof of Paper B Proposition “Local conditions” (2).
+  Hence \(H^0(\mathbf Q_7,D/D^+)=0\), so
+  \(H^1(\mathbf Q_7,(D/D^+)[7])\to H^1(\mathbf Q_7,D/D^+)\)
+  is injective. Exactness and saturation of \(T^+\) now show
+  that the residual restriction comes from
+  \(H^1(\mathbf Q_7,T^+/7)\).
+
+These are the conditions used in Paper B Proposition “The Kummer
+space” (1) and Lemma “Ordinary condition”. The global moment
+condition vanishes on the whole image of \(H^1(\mathbf Q,T/7)\)
+by the argument preceding Proposition “Four units and two
+equations”. The residual embedding and Shapiro map are injective
+by Paper B's Corollary with label =cor:kummer=, and the class-group
+contribution vanishes by its Corollary =cor:delta-zero=. Thus
+\(\dim_{\mathbf F_7}H^1_f(\mathbf Q,D)[7]\le2\).
+
+The image of \(H^1_f(\mathbf Q,V_7)\) is
+\((\mathbf Q_7/\mathbf Z_7)^2\) because its kernel is the
+rank-two integral Selmer lattice. This divisible subgroup supplies
+both order-seven directions. Taking order-seven elements in the
+defining sequence for \(\Sha_7\) is exact on the right by divisibility.
+Hence \(\Sha_7[7]=0\) and \(\Sha_7=0\). Both cycle comparison
+indices are units at 7 by Paper B's basis result and the perfect
+pairing above. Conditional on the conjectural motivic height
+comparison, this gives \(v_7(q)=0\).
+
+* Source ledger
+:PROPERTIES:
+:ID: org:01a24183-2ae4-7344-8282-9789af1819e9
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+The external sources below were read in part from the indicated
+published PDFs in the shared literature cache. Full-text read count
+is zero. Paper B was read in repository source, especially §§1,4
+and the cycle basis theorem, with =cf031f0f= identified by the card.
+
+- Burns and Flach, /Tamagawa Numbers for Motives with
+  (Non-Commutative) Coefficients/, partial, §§3.2, 3.4 and 4.3,
+  pp. 519–521, 526–529, 535–536. Cache =10.4171/dm/113=,
+  SHA-256 =d9caa72585d3ae77f34fd1798289345ca2d7a0f4284933c1c0945cb0f0994e5b=.
+- Bloch and Kato, /L-Functions and Tamagawa Numbers of Motives/,
+  partial, Theorem 4.1 and §§5.5–5.15, pp. 362–363 and
+  371–377, and the weight −1 specialization, pp. 382–383 (p. 382 also checked against the page image). Cache =10.1007/978-0-8176-4574-8_9=,
+  SHA-256 =ec89c6436c7e16580791eddd562c8c04a12442d8a8484f8ac75c5ea8dc04f5e5=.
+- Dummigan and Watkins, /Critical Values of Symmetric Power
+  L-functions/, partial, §§1–4, pp. 127–142.
+  Cache =10.4310/PAMQ.2009.v5.n1.a4=,
+  SHA-256 =21b3629bafcf1b9814a94126ef563254c7dc9bf3bb07de106f792c07927f490c=.
+- Gillet and Soulé, /Arithmetic Intersection Theory/, partial,
+  §§3.4 and 4.3.8, pp. 131 and 151–152. Cache =10.1007/BF02699132=,
+  SHA-256 =fa663fadd299576dcaaa5ba54efd10cf6a7f52ae02ff53d787956816b92f169f=.
+- Künnemann, /Height Pairings for Algebraic Cycles on Abelian
+  Varieties/, partial, §§1.2–1.7, pp. 505–507.
+  Cache =10.1016/S0012-9593(01)01068-0=,
+  SHA-256 =0b03cc6d1896d4f530978c16e0577b31ac6be3e94e33827713fd63e6436c2f55=.
+- Burgos Gil et al., /Height Pairing on Higher Cycles and Mixed
+  Hodge Structures/, partial, pp. 62–67 on the classical local
+  decomposition and its dependence on representatives.
+  Cache =10.1112/plms.12443=,
+  SHA-256 =53fb819f45a9513e494a0c2c73acc46e99436304f35545a3befadb9741a07a2c=.

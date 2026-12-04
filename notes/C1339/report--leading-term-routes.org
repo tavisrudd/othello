@@ -1,0 +1,116 @@
+#+title: The leading term for the symmetric fifth power of 176c2
+#+date: 2026-12-04
+
+* What can already be compared
+:PROPERTIES:
+:ID: org:01a24183-2af0-7046-b5a4-09488b5fb85b
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Imported] For \(E:y^2=x^3-x^2-77x+289\) over \(\mathbf Q\), Paper B proves that the finite Euler product \(L(s)=L(\operatorname{Sym}^5E,s)\) has a double zero at 3. Its cycles \(A,B\) give an integral basis of the seven-adic finite Selmer group. These are the two inputs from the paper. [[file:../../papers/sym5-fano-selmer/sections/01-introduction.tex][Paper B, main theorems]]
+
+[Numerically checked] In the integral Betti period convention specified below, the number to explain geometrically is
+\[
+              L''(3)/(2\Omega)=11.77800487273092113792998774925.
+\]
+[Proved] The arithmetic factor predicted at seven is a unit. The residual upper bound in Paper B applies to the seven-torsion of the *discrete* Selmer group as well. This gives \(\Sha^{\rm BK}_7=0\). The order-seven local cohomology at 11 contributes exponent zero to its Tamagawa factor at seven. [[file:normalization.org][Proofs and normalization ledger]]
+
+[Conditional] The equality still needs a height determinant obtained independently from the two Fano cycles. I recommend starting with the mixed entry at 11. The curve is split multiplicative there, the two cycles have explicit edge maps, and a calculation at that place would test whether their closures and vertical corrections can actually be computed. It would be the first input to the real regulator from the arithmetic geometry of these cycles.
+
+* The prediction in one convention
+:PROPERTIES:
+:ID: org:01a24183-2af0-7046-b5a4-0947d537f742
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Imported] Use \(M=\operatorname{Sym}^5h^1(E)(3)\), of weight \(-1\). The variable for \(L(M,t)\) is \(t=s-3\). Use the finite \(L\)-function with *all* finite Euler factors. The completion is \(N^{s/2}\Gamma_{\mathbf C}(s)\Gamma_{\mathbf C}(s-1)\Gamma_{\mathbf C}(s-2)L(s)\), with \(\Gamma_{\mathbf C}(s)=2(2\pi)^{-s}\Gamma(s)\), \(N=2^{12}11^5\), and symmetry \(s\leftrightarrow6-s\) with sign \(+1\). The local factors at 2 and 11 are \(1\) and \((1-11^{-s})^{-1}\). [Proved] Taylor expansion gives \(L^*(M,0)=L''(3)/2!\). Using the completed derivative would introduce the value of the entire completion factor at 3. [[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][Paper B, local factors and analytic order]]
+
+[Imported] Take the symmetric power of the integral homology lattice, its primitive Betti eigensublattice, and the Dummigan–Watkins de Rham basis from the Néron differential. If \(c^+\) and \(c^-\) are its integrals around primitive real and anti-real cycles, take the positive representative
+\[
+                 \Omega=|c^+|^6 |c^-|^3/(2\pi)^3 .
+\]
+The tilted period lattice makes \(|c^-|\) twice the absolute imaginary part of the second period generator. [Proved] The real component-group factor for the quotient defined on p. 140 of Dummigan–Watkins is \(c_\infty=1\) for this curve. Complex conjugation exchanges two integral generators and therefore acts by three swaps on the six quintic monomials. Each fixed coset of a swap has a fixed rational lift. Lemma 3.4 as printed gives 8 for this sign of the discriminant. The calculation uses their displayed quotient and leaves their period in Proposition 3.3(2) unchanged. [[file:normalization.org][Integral bases, source locators and real quotient]]
+
+[Imported] Let \(h\) be the absolute Beilinson–Bloch height over \(\mathbf Q\) in Künnemann's arithmetic-intersection convention, taking classes of codimension three in the abelian fivefold \(E^5\) in both slots. It exists for these cycles. It includes Green-current terms at infinity and intersections of admissible extensions at the finite places, with \(\log\#k(v)\) at a finite place. When computed after semistable base change to \(K\), divide the sum over \(K\) by \([K:\mathbf Q]\). Put \(R_{AB}=|\det(h(C_i,C_j))|\), \((C_1,C_2)=(A,B)\), using the product polarization and the self-transpose projector. [Conditional] Nondegeneracy on the relevant rational motivic space and its comparison with the Selmer realizations are part of the leading-term prediction. [[file:normalization.org][Künnemann §§1.3–1.7 and Burns–Flach §3.2]]
+
+[Conditional] With the primal and Tate-dual integral structures specified in the ledger, the positive scalar form of the determinant-line conjecture is
+\[
+ \frac{|L''(3)|}{2\,\Omega R_{AB}}
+ =
+ \frac{c_\infty\,\prod_{v<\infty}c_v\;\prod_\ell\#\Sha^{\rm BK}_\ell}
+ {t\,t^\vee\, I\, I^\vee}.
+\]
+Here \(t,t^\vee\) are the orders of the global invariant torsion modules for the lattice and its true Tate dual. The \(c_v\) include the coefficient-prime determinant defined by the finite exponential and the chosen de Rham volume. \(I,I^\vee\) are absolute determinant indices of the named cycle bases relative to the two primitive comparison lattices (rational covolumes when denominators occur). Indeed the height determinant in primitive bases is \(R_{AB}/(I I^\vee)\). This display assumes finite arithmetic factors and that the named cycles and their duals span under motivic comparison. Retaining two lattices keeps track of the rational Poincaré self-duality at primes dividing \(5!\). The seven-primary computations below concern its perfect integral range. The rank-zero scalar formula of Dummigan–Watkins supplies conventions for periods and local terms. Bloch–Kato, end of §5, pp. 382–383, give the positive-rank height-discriminant formula for pure weight −1. Its determinant-line form is Burns–Flach, §3.2, Conjecture 1 and §4.3, Conjecture 4. [[file:normalization.org][Factor definitions and source ledger]]
+
+* Which factors can be obtained independently?
+:PROPERTIES:
+:ID: org:01a24183-2af0-7046-b5a4-0946673d430b
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+| Factor | Status and present value | What would determine the missing information |
+|--------+--------------------------+-----------------------------------------------|
+| Analytic order and leading coefficient | [Imported] Exact order two and the bound \(40.146611<L''(3)<40.146971\). [Numerically checked] High-precision values below. | A substantially narrower rigorous enclosure would require a separate error analysis. |
+| Real period, completion and \(c_\infty\) | [Imported] Explicit period and gamma factors. [Proved] Real quotient has one element. | [Numerically checked] Period evaluated in the replay. |
+| \(c_2\) | [Proved] All odd parts of \(c_2\) are 1, including the seven-part. [Conditional] The two-primary diagonal remains unevaluated here. | Integral de Rham comparison at 2. |
+| \(c_{11}\) | [Proved] \(v_7(c_{11})=0\). [Imported] \(v_{11}(c_{11})=-3\) in this de Rham volume (DW Prop. 4.2). | Only coefficients 2, 3, 5 remain at 11 after the tame transvection calculation. A local measure can have a denominator. |
+| \(c_7\) and other good primes | [Imported] \(c_7=1\). The diagonal good-prime factor is 1 for \(v>6\), and the off-diagonal factors at good places are 1. | Do the small good diagonal cases \(v=3,5\) with their integral lattices. DW's Guess 4.1 is not used as a theorem. |
+| Global invariant torsion | [Proved] Both seven-parts trivial. | Compute invariants of the two actual Galois lattices prime by prime; a fixed-vector-free Frobenius bounds candidate primes. |
+| Finite Selmer quotient | [Proved] \(\Sha^{\rm BK}_7=0\) for the propagated local conditions. | The cohomological argument at seven supplies no orders at other primes. |
+| Cycle covolumes | [Imported] \(I_7=1\) on the realized lattice. [Proved] Perfect self-duality gives \(I^\vee_7=1\) under the same realized comparison. | Trace and projector denominators at 2, 3, 5 require a separate integral calculation. Motivic rank and integral comparison outside the realized lattice are conjectural. |
+| \(R_{AB}\) | [Imported] A global real height on these cycles exists. [Conditional] Its nonzero numerical value and the rational comparison are open. | Compute the three pairings by an independent height construction, or identify another basis with a height formula and determine the change of basis. |
+
+[Proved] In particular, if the leading-term comparison holds, then its rational number \(|L''(3)|/(2\Omega R_{AB})\) has seven-adic valuation zero. A real quotient without a proven rational structure has no seven-adic valuation to test. [Proved] The assertion about \(\Sha^{\rm BK}_7\) uses the local restrictions on residual classes and the class-group certificate, beyond the existence of a primitive pair in \(\mathrm{Sel}(T)\). [[file:normalization.org][Residual local conditions and divisibility argument]]
+
+* Numerical reference point
+:PROPERTIES:
+:ID: org:01a24183-2af0-7046-b5a4-0945bb29633a
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Numerically checked] PARI/GP 2.17.3 on the minimal model, using one implementation at 128 and 176 bits, gives the following values. The analytic-order theorem is imported separately. The estimated residuals depend on working precision.
+
+| Quantity | Value |
+|----------+-------|
+| \(L''(3)\) | 40.146791234285556808022366842666 |
+| \(L''(3)/2!\) | 20.073395617142778404011183421333 |
+| \(\Omega\) | 1.704312048946235204257912808881 |
+| \(L''(3)/(2\Omega)\) | 11.77800487273092113792998774925 |
+| Central residuals at 176 bits | \(\lvert L(3)\rvert<10^{-43},\ \lvert L'(3)\rvert<10^{-43}\) |
+| Theta functional-equation test | at \(11/10\), defect exponent \(-98\) at 128 bits |
+
+[Numerically checked] From the Othello root run =bash notes/C1339/verification/replay.sh --check=. The bundle records both sets of outputs, the primitive periods, parameter checks, checksum manifest and resource limits. It estimates the analytic side only. Fitting a rational to its decimal expansion cannot supply the missing regulator. [[file:verification/README.md][Reproduction details]]
+
+* Ranked routes and first experiments
+:PROPERTIES:
+:ID: org:01a24183-2af0-7046-b5a4-0944217b977d
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+1. *Height of the two given cycles by arithmetic intersection.* [Imported] Künnemann's Corollary 1.7 applies to \(E^5\). [Proved] Let \(D_i\) be the unprojected homologically trivial half-trace for \(i=A,B\), retaining the difference with inversion and all the original maps to \(E^5\). It is homologically trivial since inversion acts as \(+1\) on degree six. Functoriality of the height for correspondences and \(\Pi^t=\Pi=\Pi^2\) give \(h(\Pi D_i,\Pi D_j)=h(D_i,\Pi D_j)\). The signed permutation sum is needed on one side only. This identity concerns the global height; arbitrary choices of local representatives need not satisfy it term by term. [Conditional, recommended first experiment] On a common semistable model at 11, take the two based stars at \(z=-11,-729/11\) with their maps to the split Tate curve. Specialize their odd differences and their conjugates on each stratum. For the mixed entry, write the matrix for intersection with vertical cycles and solve for one admissible lift modulo its radical. Return the proper-intersection multiplicities, the vertical correction and the resulting coefficient of \(\log 11\) in a specified moving convention; check invariance of the full construction under change of lift and record any compensating rational-function terms. Start with a single component on which both closures meet. Stop if the edge maps cannot be extended or vertical equations cannot be constructed explicitly. Allow several days for the component calculation and weeks for all strata. Completing this experiment would determine a local term in that convention. A global determinant also needs the other finite places of intersection and the archimedean Green integrals; independent enclosures would give numerical evidence, and an identity requires a separate proof. [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Based stars and cycle definitions]]
+2. *Arithmetic prediction before height integration.* [Conditional, proposed] Compute the dual and ordinary lattices at small coefficient primes, starting with the 2-, 3- and 5-primary inertia indices at the split multiplicative place. Use the quintic action of the integral Tate transvection and Frobenius, and verify its seven-component gives 1. A second control is the diagonal value \(11^{-3}\) up to an 11-adic unit in the prescribed de Rham volume. Cost: days for off-diagonal terms, potentially much longer for small diagonal terms and global Sha. Deliver a proven valuation table and isolate the unknown global indices. Stop a local branch when its answer depends on an unspecified dual lattice or unavailable integral comparison. Local computations constrain possible real regulators but cannot determine one on their own.
+3. *Ordinary seven-adic heights.* [Imported] The natural finite local subspace is \(H^1(\mathbf Q_7,V^+)\) of dimension three. Nekovář's construction takes a logarithm and de Rham splitting. [Conditional, proposed] Fix the cyclotomic logarithm and the ordinary splitting, then try to recover the two localized Abel–Jacobi classes modulo \(7^2\) as actual filtered extensions. Input is a pair of cocycles or syntomic representatives; the mod-seven graph values at auxiliary primes are insufficient. A first experiment returns the local extension and checks independence from changes of cocycle. The author-hosted Nekovář text was read in part (introduction, p. 1), cache =10.1007/978-1-4757-4271-8_8=, SHA-256 =21e3019a83f3036ba4a0989681c9f315588c1659bd15b6958a8e740c7534d25c=. Cost: days to assess the input, weeks or longer to compute a pairing. To test a seven-adic leading-term formula one would also need a cyclotomic symmetric-fifth \(p\)-adic \(L\)-function with periods, interpolation factors, and exceptional zeros controlled. Such a formula compares a different regulator; it would not by itself recover the complex leading term. [[https://webusers.imj-prg.fr/~jan.nekovar/pu/height.pdf][Nekovář, On p-adic height pairings, introduction, partial]]
+4. *Transport a height formula from a Shimura variety.* [Imported] Known Heegner-cycle derivative formulas involve specific Rankin–Selberg motives and first derivatives. [Conditional, proposed] Start with the adjacent-rank pair given by the symmetric square and symmetric cube. [Proved] Clebsch–Gordan gives the constituents \(\operatorname{Sym}^5 H,\ \operatorname{Sym}^3 H\otimes\det H,\ H\otimes(\det H)^2\) for \(H=h^1(E)\) in characteristic zero, by contracting zero, one or two copies of the alternating form. Even when both smaller factors are nonzero, the tensor-product function still vanishes to order two, so a formula only for its first derivative cannot extract the regulator. [Conditional, proposed] First compare Hodge types, degrees, local Euler factors at 2 and 11 and signs for one explicit proposed correspondence. Require an identity isolating the order-two factor, all other displayed factors nonzero to the required order, two independent height directions and a change-of-basis determinant. Reject a route at the first incompatible local factor. Budget days for the factor and representation test; no cost bound for constructing such a correspondence. Passing that test would produce a candidate only. An exact transported height formula with all comparisons could prove the desired identity. [[file:literature-audit.org][Related primary results and their hypotheses]]
+
+* Literature verdict
+:PROPERTIES:
+:ID: org:01a24183-2af0-7046-b5a4-09435008bf59
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+[Imported] Buhler–Schoen–Top already compared two independent cycle directions with numerical higher vanishing for symmetric cubes. If the first symmetric power counts, Miller’s Theorem 1.2 already gives full leading-term verifications in rank one. Exact first-derivative height formulas also exist for certain higher-weight Rankin–Selberg motives. [Conditional] The scoped audit has not established an earlier determination of this rank-two higher symmetric-power height determinant or a priority claim. It records citation-service coverage, partial reads and the separate CM and triple-product questions. [[file:literature-audit.org][Audit and primary-source record]]
+
+* Extra juice, think twice, and mystery ledger
+:PROPERTIES:
+:ID: org:01a24183-2af0-7046-b5a4-09427e5a82a0
+:ADDED: [2026-12-04 Fri 07:44]
+:END:
+
+| Question | Status after the closeout | Decisive input |
+|----------+---------------------------+----------------|
+| Can the residual computation see a concealed seven-torsion obstruction? | [Proved] The propagated discrete classes obey the same two rows. The divisible geometric image exhausts the discrete Selmer group. | [[file:normalization.org][Discrete Selmer proof]] |
+| Does the local group of order seven multiply the predicted leading coefficient by seven? | [Proved] The entire group at 11 is unramified, so its Tamagawa quotient is trivial. | Paper B, proposition on local conditions, part (4). |
+| Where can a spurious factor eight arise? | [Proved] Primitive imaginary period versus imaginary part of a generator changes its cube by eight. The real invariant-coset quotient is separately trivial. | Three conjugate pairs of integral Betti monomials; DW Proposition 3.3. |
+| Does vanishing of the real Deligne class force a zero height? | [Proved] That target measures the ordinary real regulator of a single codimension-three cycle, whereas the global height is a pairing on two homologically trivial cycles with finite-place contributions. Vanishing of the former gives no value for the latter. | [[file:../C1333/report--differential-and-fibre.org][C1333, real regulator vs. height]] |
+| What explains the real number near 11.778? | [Conditional] Its factorization into a regulator and a rational number is open. Independent arithmetic intersections or an applicable height formula are missing. | Mixed height at 11 is the proposed first experiment. |
+| Is an all-prime comparison or a priority claim now justified? | [Conditional] The small-prime lattices, other Sha components and motivic comparison remain unresolved. Literature coverage for CM decompositions is incomplete. | Factor table and scoped audit above. |

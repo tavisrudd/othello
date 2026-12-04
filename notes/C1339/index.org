@@ -114,3 +114,17 @@ experiment specified; =c check= passes. Then report =ready= and stop.
 
 Budget: about three hours of work or two failed approaches on items 1–3.
 If item 4 needs a heavy run, report =heavy=.
+
+Stage 1 result, 2026-12-04. [Proved from Paper B] The propagated
+torsion Selmer conditions give vanishing of the seven-primary
+Bloch–Kato Sha group. At 11 the order-seven group is all unramified,
+so its seven-primary Tamagawa quotient is trivial. [Numerically
+checked] The period-normalized leading coefficient is
+11.77800487273092113792998774925. [Conditional] An independent
+real height determinant is still needed. The recommended first
+experiment is the mixed finite-height contribution at 11.
+
+- [[file:report--leading-term-routes.org][Leading-term comparison, ranked routes and mystery ledger]]
+- [[file:normalization.org][Integral periods, local factors and proof for the discrete Selmer group]]
+- [[file:verification/README.md][PARI/GP derivative and period replay]]
+- [[file:literature-audit.org][Prior comparisons and limits of the literature search]]
