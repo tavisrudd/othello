@@ -258,8 +258,16 @@ a characteristic-zero constituent. This justifies applying the
 deformation theorem on the raised side. Proposition 6.4.1 compares
 the two free ranks: its characteristic-zero count uses the actual
 rank-six comparison, Appendix D.2.3 and the equality of the types at
-the fixed minimal places in Lemma 6.4.2. The local subgroup at the
-raising place is the special maximal on the nonsplit even group.
+the fixed minimal places in Lemma 6.4.2. At each fixed minimal place Proposition D.2.3 requires a transferable
+compact subgroup. Choose it before fixing the period valuation. At a
+split place every compact open is transferable. At a nonsplit minimal
+place shrink inside the stabilizer of the chosen vector by Lemma
+D.2.2(3), shrinking the common subgroup to preserve inclusion. The
+old vectors still realize a nonzero period at the refined levels.
+The start of the proof of LTXZZ Theorem 8.2.2 makes this same choice.
+Even hyperspecial levels at places bad only for the odd representation
+are retained. The local subgroup at the raising place is the special
+maximal on the nonsplit even group.
 Peng's Theorem 3.6.2 allows the hyperspecial compact in the even group
 away from these places. These applications retain the period level
 requirements of his Lemma 3.9.1. Thus the rank equality in this

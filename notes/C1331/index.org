@@ -61,14 +61,15 @@ decisive computation or argument for each route; recommend one route.
 :ADDED: [2026-12-03 Thu 17:37]
 :END:
 
-Compare the period-denominator, Selmer-vanishing and Peng routes after checking criticality at 3.
+The [[file:report--order-two-proof-and-dependencies.org][order-two proof and dependency ledger]] is the current entry point.
+It assembles the argument for exact analytic order two for 176c2 using
+one rational Fano class at 29, the localized rank-six/rank-seven
+reciprocity comparison, and the three nonzero companion twist values.
+It records which geometric theorems and certificates the working proof
+uses, where the fixed levels must be made transferable, and why the
+local pairing at the single raised place contradicts global reciprocity.
 
-The [[file:report--central-vanishing-feasibility.org][scoping report]] identifies 3 as the unique critical integer. The [[file:report--localized-cohomology-29.org][rank-six and rank-seven comparison]] covers the congruent characteristic-zero constituents. The [[file:report--two-place-globalization.org][two-place construction]] supplies the auxiliary residual data, and the [[file:report--spherical-auxiliary-at-29.org][spherical refinement]] meets the coefficient-prime level requirement in Peng's Setup 3.4.1.
-
-The [[file:report--fixed-hecke-images-and-even-extraction.org][integral comparison and local conditions]] prove torsion concentration at every allowed level, integral odd transport, and the omitted-prime Hecke comparison on the fixed definite modules. This repairs the specific source mismatch in the [[file:report--strata-potential-addendum.org][strata audit]]. The [[file:report--integral-boundary-29.org][boundary calculation]] bounds the precision lost at the fixed odd lattice uniformly as the raising prime and modulus vary.
-
-The [[file:report--joint-raising-line.org][joint raising-prime argument]] uses one fixed period, satisfies all five level-raising conditions and detects the named rational Fano class. Its unramified line pairs perfectly with the singular line on the dual side. Together these reports give a working proof of exact analytic order two for 176c2, conditional on the cited geometric reciprocity input and the established C1308 arithmetic and analytic certificates. A fresh adversarial read checked the final implication, and a [[file:review--order-two-chain.org][separate review of the whole chain]] found no failed hypothesis. Its two priorities for specialist verification are the graph-specialization identity that produces the 29-adic class and the substitutions in the nearby-cycles potential map. That review accepted parts of both geometric arguments by reference.
-
-Follow-up checks narrowed both links without closing either: [[file:report--independent-graph-29.org][the Chow and Kummer comparison]], [[file:report--two-traces-at-71.org][the two-trace identity]] and [[file:report--independent-potential-29.org][the period test of the potential map]]. The [[file:review--independent-weak-link-checks.org][review of those checks]] replays the certificate. It finds that the chain needs only the nonvanishing of the graph value, which no longer depends on a fitted cup matrix, and that the one remaining geometric gate is the integral nearby-cycle comparison on the actual localized cohomology.
-
-The [[file:report--nearby-cycle-gate-29.org][nearby-cycle and coefficient-quotient check]] verifies the localized N1–N3 hypotheses and the exact scalar action on the actual residual-one cohomology block, relative to the imported comparison and concentration results. It thereby puts the period functional on the actual singular coefficient quotient with no new precision loss. This closes that specific local gate; it is not an independent verification of the upstream arithmetic or analytic certificates.
+The [[file:report--central-vanishing-feasibility.org][route comparison]] explains why the critical integer is 3.
+The [[file:review--order-two-chain.org][whole-chain review]] and [[file:review--independent-weak-link-checks.org][weak-link review]] identify the two
+geometric interfaces. The [[file:report--recount-two-traces-71.org][two-trace recount]] and [[file:report--nearby-cycle-gate-29.org][actual nearby-cycle quotient]] give their current status. A specialist review can now follow
+the comparison through to its global consequence in one document.

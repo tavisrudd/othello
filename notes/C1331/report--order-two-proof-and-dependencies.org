@@ -1,0 +1,230 @@
+#+title: C1331 — The order-two argument for the symmetric fifth of 176c2
+#+date: 2026-12-03
+
+* Statement and status
+:PROPERTIES:
+:ID: org:01a23f17-0277-7405-9923-cead628e26e5
+:ADDED: [2026-12-03 Thu 20:26]
+:END:
+
+Let \(E/\mathbb Q\) be \(y^2=x^3-x^2-77x+289\), labelled 176c2, and
+use the arithmetic normalization of its symmetric-fifth \(L\)-function.
+The C1331 working proof gives
+\[
+             \operatorname{ord}_{s=3} L(\operatorname{Sym}^5 E,s)=2
+\]
+on the geometric comparisons and certified arithmetic inputs in the
+ledger below. Combined with the [[file:../C1308/report--unconditional-selmer-basis.org][seven-adic Selmer basis theorem]], this identifies
+the analytic order with the dimension of the rational seven-adic Selmer
+group in this example. The vanishing argument itself uses one class at
+29. It requires neither an upper bound at 29 nor an implication between
+ranks at different coefficient primes.
+
+The exact zero comes from global reciprocity. The role of the analytic
+certificates is to identify which factor vanishes and to bound its order.
+This is a research proof assembled for specialist review. The released
+Paper B and its computational supplement are separate records.
+
+* One class and one fixed period
+:PROPERTIES:
+:ID: org:01a23f17-0276-7194-b631-39b1c9d366c2
+:ADDED: [2026-12-03 Thu 20:26]
+:END:
+
+1. Set \(T=\operatorname{Sym}^5T_{29}(E)(-2)\) and \(V=T[1/29]\).
+   The first rational Fano half-trace has an integral Abel–Jacobi class
+   \(z\in H^1_f(\mathbb Q,T)\). At the good prime 71, two contractions
+   with the Frobenius graph followed by the elliptic Albanese map carry
+   its specialization to a point of order 29. On the unique unramified
+   coinvariant the contraction has nonzero scalar \((71-1)^2/10\bmod29\).
+   A separate signed tensor identity expresses the measured value in terms
+   of two orbit sums, 81 and 63, at each marking. Their sum is \(-1\bmod29\).
+   After transport the two markings give the same point \((20,32)\)
+   on the minimal equation. The group has order 87, so this point also
+   survives reduction modulo 29 in the Kummer quotient.
+   The determinant of \(1-\mathrm{Frob}_5\) on \(T\) is a 29-adic unit.
+   Thus \((V/T)^{G_{\mathbb Q}}=0\) and the nonzero integral class maps
+   injectively to rational cohomology. Restriction to
+   \(F=\mathbb Q(\sqrt3,\sqrt{-11})\) preserves it by corestriction.
+
+2. Suppose that the symmetric-fifth central value over \(F\) is nonzero.
+   Its automorphic normalization has centre \(1/2\). Over
+   \(F^+=\mathbb Q(\sqrt3)\), the even rank-six representation is the
+   prescribed base change. The theta and globalization arguments give an
+   odd rank-seven auxiliary, with a character summand and a rank-six
+   summand, and a definite automorphic period \(P(f)\ne0\). Prescribe
+   both places over 349, the auxiliary avoidance place, and spherical
+   level at 29. The coherence adjustment at 11 is made on the
+   skew-Hermitian space before taking the global theta lift.
+
+   At each fixed minimal place choose the even compact subgroup to be
+   transferable in the sense of LTXZZ Definition D.2.1. Any compact open
+   works at split places. At a nonsplit minimal place take a sufficiently
+   small subgroup of the stabilizer of the period vector, by Lemma
+   D.2.2(3), and shrink the common level to retain its required inclusion.
+   Pullback retains the invariant vectors. Haar integration gives the
+   same nonzero period, or a nonzero index multiple with counting
+   normalization. Rescale to integral coefficients and measure the
+   valuation only after these choices. At places bad only for the odd
+   system keep the even hyperspecial subgroup. This supplies the local
+   hypothesis of Proposition D.2.3 used in §6.4. LTXZZ make this
+   refinement themselves at the beginning of the proof of Theorem 8.2.2.
+   Fix the coefficient ring \(\mathcal O\), uniformizer \(\varpi\), levels,
+   vectors and \(a=v_\varpi(P(f))\) before varying any modulus or prime.
+
+* Two classes at the same raising place
+:PROPERTIES:
+:ID: org:01a23f17-0276-7194-b631-39b04ea216eb
+:ADDED: [2026-12-03 Thu 20:26]
+:END:
+
+3. For each large \(m\), the joint linear and affine Chebotarev argument
+   supplies a degree-one place \(\mathfrak p\) of \(F^+\), inert in \(F\),
+   over a rational \(p\equiv13\bmod29\). It passes all five of Peng's
+   raising tests for the fixed period system. The prime-to-29 Frobenius
+   component acts as \(+1\) on the distinguished line even before
+   squaring. Translating it by an element in the kernel of the joint
+   linear representation changes the cocycle on its square by twice
+   the projected translation. The restriction of \(z\) spans \(V\) on
+   that kernel. One can therefore choose a nonzero projection once,
+   then realize it to the required precision for each \(m\).
+
+   One multiplier kills the localizations of \(z\) at the finitely
+   many fixed bad places away from 29. Indeed the rational finite
+   condition there is unramified, with quotient
+   \(V^{I}/(\mathrm{Frob}-1)V^{I}\). Pass to an extension of good
+   or split multiplicative reduction. In the good case all arithmetic
+   Frobenius eigenvalues on \(V\) have absolute value \(q^{1/2}\),
+   with \(q\) the residue cardinality. In the multiplicative case
+   the nontrivial unipotent inertia fixes just the fifth power of
+   the Tate line, which becomes \(\mathbb Q_{29}(3)\) after twisting.
+   Frobenius on it is \(q^3\). In both cases the quotient vanishes.
+   Restriction followed by corestriction gives vanishing over the
+   original local field with rational coefficients. Each integral
+   localization is therefore torsion. Use their common annihilator
+   before measuring the nonzero projected cocycle. Its valuation
+   \(c\) is constant in uniformizer units, giving unramified exponent
+   at least \(m-c\) at the moving place. Here exponent means the
+   least \(r\) for which \(\varpi^r\) kills the element.
+
+4. At the same levels use the actual localized middle cohomology
+   \(M=H^{11}_{T}(Q,R\Psi\mathcal O(6))_{(\mathfrak m_0,\mathfrak m_1)}\)
+   of the product blow-up, with the support notation of LTXZZ. The
+   rational packet comparison, integral middle-degree concentration,
+   odd special-to-hyperspecial transport and even deformation comparison
+   are the representation-theoretic inputs. In particular the odd
+   residual representation is reducible. Omission of the moving prime
+   on the fixed definite modules uses finite Hecke supports with the
+   period character included.
+
+   On this localization the three surviving terms of the weight spectral
+   sequence all have total degree eleven. After twisting by \((-1)\),
+   only the term of bidegree \((1,10)\) contributes to the generalized
+   Frobenius-one block. Its even factor is a quotient of the Tate
+   cohomology of the dagger stratum, and the residual-one part of its
+   odd factor is fixed integrally. There is only one filtered piece
+   left on this block. Hence Frobenius acts there as the identity,
+   including on multiplicities. Taking tame inertia coinvariants and
+   then Frobenius invariants now commutes with the coefficient ideal
+   \(J\) of eigenconditions and modulus. In particular the natural map
+   \(H^1_s(F_w,M)/J\longrightarrow H^1_s(F_w,M/JM)\) is an isomorphism
+   at the unique \(w\mid\mathfrak p\). The nearby-cycle boundary and the
+   adjoint incidence calculation give a period functional on this
+   singular quotient with value \(uP(f)\), where \(u\) is a unit.
+   Its boundary class has exponent at least \(m-a\).
+
+5. Let \(b\) bound the exponents of the kernel and cokernel of the
+   fixed odd lattice comparison. Composing with an integral
+   quasi-inverse gives the scalar \(\varpi^{2b}\), so passage through
+   the induced map costs at most \(2b\). At \(w\) the complementary
+   odd tensor summand has zero singular quotient. On the even side
+   the integral multiplicity comparison permits extraction of a
+   global coordinate attaining the local exponent. We obtain a global
+   dual class whose singular localization has exponent at least
+   \(m-a-2b\). The two cyclic local lines are perfectly paired direct
+   summands. Over \(\mathcal O/\varpi^m\) the valuations of their
+   coordinates add, so the local pairing has exponent at least
+   \(m-a-2b-c\).
+
+6. Apply global reciprocity with coefficients in \(\mathcal O/\varpi^m\).
+   At fixed bad places the multiplier already kills the localization
+   of \(z\). At the other good places away from 29 both classes are
+   unramified. This includes the place over the *other* place of
+   \(F^+\) above the same rational \(p\), by Peng (3.9). The level
+   was raised only at \(\mathfrak p\). At places over 29 the finite
+   conditions and the different give a fixed bound \(d\) for the
+   exponent of the contribution. The sum away from \(w\) is therefore
+   killed by \(\varpi^d\). Choosing \(m>a+2b+c+d\) contradicts the
+   sum of the local invariants being zero. This proves central
+   vanishing over \(F\) given the listed inputs. The coefficient-valued
+   pairing matters here. One fixed trace to \(\mathbb Q_{29}/\mathbb Z_{29}\)
+   can kill a trace-zero unit divided by an arbitrarily high power of 29.
+
+* Return to the rational curve
+:PROPERTIES:
+:ID: org:01a23f17-0276-7194-b631-39af8044ce76
+:ADDED: [2026-12-03 Thu 20:26]
+:END:
+
+Write \(L_\delta(s)=L(\operatorname{Sym}^5E^{(\delta)},s)\). Artin
+formalism for the biquadratic extension gives
+\(L_F(s)=L_1(s)L_3(s)L_{-11}(s)L_{-33}(s)\), since a quadratic twist
+passes through an odd symmetric power. All factors are holomorphic at 3.
+The certified intervals at 3 for the last three factors, in order, are
+\((0.945,0.947)\), \((5.389,5.392)\), and \((0.383,0.386)\).
+Consequently \(L_1(3)=0\). The completed functional equation has sign
+\(+1\) and nonvanishing archimedean factor at the centre, so this zero
+has even multiplicity. The independent bound
+\(40.146611<L_1''(3)<40.146971\) excludes multiplicity four or higher.
+This proves the asserted order. No assumed central zero enters that
+derivative bound.
+
+* Dependency and reading ledger
+:PROPERTIES:
+:ID: org:01a23f17-0276-7194-b631-39ae4785bb47
+:ADDED: [2026-12-03 Thu 20:26]
+:END:
+
+| Input | What is checked for this example | Proof or certificate of record |
+|-------+----------------------------------+--------------------------------|
+| Integral Fano class | Geometric specialization, directed contraction, two-trace identity and independent line recount. Both enumerations share the geometric edge maps. | [[file:../C1308/report--order-two-at-29.org][Integral class and admissibility]], [[file:report--independent-graph-29.org][Chow–Kummer comparison]], [[file:report--two-traces-at-71.org][tensor identity]], [[file:report--recount-two-traces-71.org][recount]] |
+| Conditional period | Local prescriptions and global coherence for this fixed auxiliary. The theta, packet and period theorems are imported. | [[file:report--two-place-globalization.org][Two places above 349]], [[file:report--spherical-auxiliary-at-29.org][spherical levels]], step 2 above |
+| Actual ranks and lattices | Rational comparison of congruent constituents, integral concentration at allowed levels, odd transport and even extraction. The proof uses Lee, Yang–Zhu and deformation theory. | [[file:report--localized-cohomology-29.org][Actual cohomology]], [[file:report--fixed-hecke-images-and-even-extraction.org][integral comparison]], [[file:report--strata-potential-addendum.org][scope of the fixed Hecke replacement]] |
+| Uniform detection | A single affine prime choice detects the named class and satisfies PI1–PI5 at full precision. | [[file:report--joint-raising-line.org][Joint prime and dual line]] |
+| Geometric reciprocity | Localized N1–N3, scalar Frobenius and exact quotient after the Hecke conditions. The source blow-up, incidence and potential-map theorems are imported. | [[file:report--nearby-cycle-gate-29.org][Actual singular quotient]], [[file:report--independent-potential-29.org][period functional]], [[file:report--integral-boundary-29.org][lattice loss and local conditions]] |
+| Analytic isolation | Three strict twist intervals, original sign and second derivative. Hash manifests rechecked. | [[file:../C1308/report--central-vanishing-base-change.org][Twists and transfer]], [[file:../C1308/report--selmer-and-central-value.org][derivative]] |
+| Seven-adic rank | The separate integral basis theorem is used only for rank equality after the analytic proof. | [[file:../C1308/report--unconditional-selmer-basis.org][Basis and hypotheses]] |
+
+The primary reads for this assembly were targeted. For the fixed subgroup
+choice see Definition D.2.1, Lemma D.2.2, Proposition D.2.3 and the opening
+of the proof of Theorem 8.2.2 in [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu, v3]].
+For the global sum and the quantifier on places see Definition 3.3.3,
+Theorem 3.9.2 and (3.6)–(3.10) in [[https://arxiv.org/abs/2509.18615v1][Peng, v1]].
+Independent readers also checked the scopes of Yang–Zhu Theorem 1.5,
+Lee Theorem 2.0.1, the level intertwiner and the analytic transfer.
+The [[file:review--order-two-chain.org][earlier chain review]] and [[file:review--independent-weak-link-checks.org][weak-link review]] record their own reading
+boundaries. The individual proof reports identify the remaining imports.
+
+* Mystery ledger and verification boundary
+:PROPERTIES:
+:ID: org:01a23f17-0276-7194-b631-39ad1e9fd4d3
+:ADDED: [2026-12-03 Thu 20:26]
+:END:
+
+- Settled in this assembly. Shrinking fixed even bad levels preserves
+  the period and supplies transferability. The selected inert place has
+  one extension to \(F\), and a second place over the same rational
+  prime falls under the good-place argument. Coefficient-valued
+  reciprocity preserves the order comparison.
+- Replayed here. The native [[file:graph-two-traces-71.gp][PARI calculation]] verified the signed tensor
+  identity and elliptic transport to \((20,32)\) of order 29. The
+  manifests for the recount, 29-adic certificate, twist intervals and
+  derivative all verified. The expensive enumeration, contour sums and
+  seven-adic descent were accepted from their reports.
+- Further independent test. A direct graph intersection at 71 would
+  bypass the incidence maps shared by the two enumerators. The
+  two-trace proof already gives a nonzero value. For a specialist
+  read, the substantive issue is the compatibility of the actual
+  localized comparisons, integral deformation argument and geometric
+  reciprocity with the reducible odd representation. The report places
+  those inputs together so they can be reviewed as one implication.
