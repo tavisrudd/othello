@@ -589,3 +589,45 @@ cost; go/no-go. Budget about three hours; report heavy before any run over
 about 15 minutes or 4 GiB. Custom kernels follow the standing rules.
 
 [2026-12-04] [[file:report--level-three-diagonals.org][Level-three sections, diagonal reduction and height pilot]]. Both Fano sum sections were recovered exactly up to scalar, with restriction rank 14 on 15 invariant coordinates. Elliptic Jensen reduction lowered the measured variances from 72.8 and 64.0 to 2.02 and 1.87. Four random shifts at 128 points still gave nominal half-widths 0.068 and 0.084 against illustrative six-digit allowances of 6.14·10⁻¹² and 1.49·10⁻⁹. A six-digit run is unsupported. The Fricke comparison leaves the mixed height independent.
+
+* TODO Stage 5: consolidate the heights results
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 14:40]
+:ID: org:01a242f5-ce2e-707e-add1-7eb994513e2f
+:END:
+
+Tavis approved 2026-12-04. Stage 4e accepted (4b435dce8). Six-digit
+quadrature is out of reach, so consolidate what is proved into one
+self-contained, checkable report:
+=notes/C1339/report--heights-consolidated.org=. It covers the
+normalization ledger and the 7-part theorem (Sha^BK_7 = 0,
+c_infty = 1, c_11 = 1620/1331, 7-unit); the Gu reduction with sign and
+mixed polarization; the marking collapse; the exact finite contributions
+(2 gives zero, 11 gives (0, 0, 496/45) log 11, other primes zero); the
+zero Picard classes; the certified 3Θ sections and the J(X) diagonal
+formula; the BSD-style recognition test, ready to run; and the
+infeasibility results (Monte Carlo, fibre sampling, quadrature) with their
+numbers. Label every claim proved / computer-assisted / imported /
+conditional / numerical. Mark superseded stage reports, give one replay
+index for all bundles with their Nix shells, and run the ej+tt closeout
+with a mystery ledger. Then run a fresh gpt-6-astra cold read of the
+consolidated report alone (full journal-style report), save it verbatim
+with a triage table, and stop.
+Gate: report, replay index passing, cold read and triage committed.
+Do not edit Paper B. Paper placement is decided after the cold read.
+
+* TODO Stage 6: family-route probe on X_0(3) (after Stage 5)
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 14:40]
+:ID: org:01a242f5-ce2e-707e-add1-7eb896f114df
+:END:
+
+Tavis approved 2026-12-04, to follow Stage 5. Bounded theory probe (about
+three hours): Gu Cor. 1.6 (fibre height as a height function on the base),
+Hain biextension curvature and Brosnan–Pearlstein boundary behaviour give
+a Poisson equation on X_0(3), with source term the infinitesimal invariant
+of the Fano normal function (Collino–Naranjo–Pirola). First test: compute
+that invariant along the pencil, exactly where possible (Ergodis first),
+and test whether it is a modular form of the predicted weight and
+character for Γ_0(3). Deliver a go/no-go with the curvature normalization
+and the anchor constant stated. See literature-arch-tools.org route 2.
