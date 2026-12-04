@@ -1,0 +1,6 @@
+Orbit sums in the symmetric quotient: 1 5 10 10 5 1
+p=2: dimension of quotient modulo p = 2
+p=3: dimension of quotient modulo p = 0
+p=5: dimension of quotient modulo p = 4
+Marked field fixed dimension = 2; rational fixed dimension = 1
+H^1(C2, marked-field torsion) dimension = 0

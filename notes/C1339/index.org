@@ -489,10 +489,15 @@ about two hours; report heavy before any run over about 15 minutes or 4 GiB.
 
 [2026-12-04] [[file:report--picard-classes-and-real-means.org][Integral Picard vanishing and the real elliptic Green remainder]]. All three unsymmetrized \(T_{ij}\) are principal over \(\mathbf Q\). The native Ergodis checks at 23, 31 and 59 certify the torsion lift independently of the integral projector identity. A fixed point value, the Picard point and even all finite means leave the real mean undetermined. For \(BB\), the denominator three at 11 also excludes a rational-function translation factorization over \(\mathbf Q\) or the marking field. Formula (4) leaves one \(L^q\) integral over four elliptic factors for each entry, continuous away from the locus of whole fibres. The three real values remain open.
 
-* TODO Stage 4c: precision needed for a decisive leading-term test
+* DONE Stage 4c: precision needed for a decisive leading-term test
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 12:10]
 :ID: org:01a2426e-41ad-738d-97f3-c1ce3029261c
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 12:12] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Tavis approved 2026-12-04. Stage 4b accepted (94d371e27): formula (4)
@@ -517,3 +522,5 @@ Before any evaluation, decide how precise it must be.
    stated). Do not build the evaluator.
 Gate: a report with the candidate set, the required digits, and the cost,
 plus a recommendation. Budget about two hours.
+
+[2026-12-04] [[file:report--leading-term-precision.org][Candidate square classes, precision and cost of the regulator test]]. Both global torsion orders are 2. The named classes descend integrally after halving at 2, giving \(4\mid I\) under the rank-two comparison. The predicted \(q\) satisfies \(v_7(q)=0\) and \(11q\) is a square times \(1,2,5\) or \(10\). The remaining indices and Shafarevich–Tate orders allow a dense outer set, so no finite precision is decisive. The report gives a denominator-dependent precision rule, per-entry tolerances and an explicitly costed fibre-sampling scenario. A global denominator bound has priority over an evaluator.

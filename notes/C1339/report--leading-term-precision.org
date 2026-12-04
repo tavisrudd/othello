@@ -1,0 +1,122 @@
+#+title: C1339 Stage 4c. Which regulator precision would test the symmetric-fifth leading term?
+
+* Decision
+:PROPERTIES:
+:ID: org:01a24278-b06f-7090-a831-70ea157e1672
+:ADDED: [2026-12-04 Fri 12:12]
+:END:
+
+[Proved about the available bounds] There is no finite regulator precision that separates the rational candidates left by the arithmetic. Their outer bound is dense on every positive real interval. The seven-adic basis and the finite height contributions are exact. They do not bound the denominator of the normalized leading coefficient. Compute a global saturation bound before investing in fibre sampling.
+
+[Conditional on the normalized Bloch–Kato formula] For \(E=176c2\), set \(\kappa=L''(\operatorname{Sym}^5E,3)/(2\Omega)\), \(R=|\det h(A,B)|>0\) in the named basis, and \(q=\kappa/R\). In the [[file:normalization.org][fixed Néron volume and cup polarization]], the candidate has the form
+\[
+ \boxed{q=\frac{810}{1331}\,2^{k_2}\,2^{j_2}5^{j_5}\,
+                  \frac{s}{I^2}},\qquad
+ 0\le j_2,j_5\le2,\quad 4\mid I,\quad 7\nmid Is.
+\]
+Here \(I=\prod_\ell I_\ell\) is the index of the two named classes in the primal free Selmer lattices, \(s=\prod_\ell|\Sha^{\rm BK}_\ell|\), and \(2^{k_2}\) is the integral exponential volume at 2. The global rank-two motivic comparisons, nondegeneracy of the height, finiteness of these products, and the leading-term formula are hypotheses. A necessary arithmetic test is
+\[
+ v_7(q)=0,\qquad
+ 11q\ \in\ \{1,2,5,10\}\,(\mathbf Q_{>0}^{\times})^2.
+\]
+In particular \(v_{11}(q)\) is odd and \(v_3(q)\) is even. Either can be negative. These are tests on an independently determined /exact rational/ candidate.
+
+* What fixes the arithmetic factor
+:PROPERTIES:
+:ID: org:01a24278-b06f-7090-a831-70e9c0899ec2
+:ADDED: [2026-12-04 Fri 12:12]
+:END:
+
+| Input | Value or constraint | Basis |
+|-------+---------------------+-------|
+| \(c_\infty,c_{11}\) | \(1,\ 1620/1331\) | [Imported/proved earlier] Conjugate real basis. At 11 the fixed orders are \(4,81,5\), multiplied by \(11^{-3}\). [[file:inertia-at-11/README.md][Native Ergodis and integer minors]] |
+| Global torsion, primal and actual Tate dual | \(2,\ 2\) | [Proved] Frobenius at 3 and 19 gives numerator gcd four. The full action on \(E[4]\) fixes exactly two elements on each lattice. [[file:stage4c-torsion/README.md][Proof and finite replay]] |
+| \(c_{2,2}\) | \(2^{1+k_2}\) | [Proved reduction] Dyadic local torsion has order two, the Euler polynomial is 1 and the rational exponential is an isomorphism. The lattice in its domain remains unknown. |
+| \(c_{3,3},c_{5,5}\) | \(1,\ 1\) | [Deduced from integral ordinary comparison and Berger] The three positive ordinary grades have exponents 1, 2, 3. Their rank-one gamma factors are units at both primes. The Euler mass cancels the integral exponential volume. [[file:stage4c-local/README.md][Local proof, including the Néron basis]] |
+| Other local factors | \(1\) outside the displayed prime factors | [Imported] Good reduction away from the coefficient prime, Bloch–Kato at good \(p=\ell>6\), and the wild scalar at 2 for odd coefficients. See Dummigan–Watkins §4 and the local proof. |
+| Cycle indices | \(v_2(I)\ge2,\ I_7=I'_7=1,\ I'_\ell=I_\ell/\ell^{j_\ell}\) | [Proved under rank-two comparison where used] \(j_3=0\) and every \(j_\ell\) outside \(2,5\) vanishes. Absolute indices at 2, 3, 5 and their global support remain undetermined. |
+| \(\Sha^{\rm BK}\) | \(s_7=1\). At odd \(\ell\ne5\), \(s_\ell\) is square if finite. | [Imported/deduced] Paper B's discrete Selmer theorem at seven. At the remaining odd self-dual primes the finite local conditions are dual under local Tate duality. Flach's skew pairing on the quotient by divisibles is then nondegenerate and alternating. Under finiteness the image of rational finite cohomology is the divisible part. No upper bound on \(s\) results. |
+
+[Proved reduction] With \(T=\operatorname{Sym}^5T_2(E)(-2)\), let \(X\) have columns a basis of the inverse exponential image of \(H^1_f(\mathbf Q_2,T)/{\rm tors}\) in the three Néron tangent coordinates. Then \(k_2=-v_2(\det X)\). Local torsion determines the factor 2 multiplying this volume. Its action on \(E[4]\) supplies no comparison matrix \(X\). The zero dyadic contribution to the normalized /height/ from Stage 4a involves a different lattice and measure. This budget yields no interval for \(k_2\).
+
+** Why the named cycles are integral and even at two
+:PROPERTIES:
+:ID: org:01a24278-b06f-7090-a831-70e8654dabcb
+:ADDED: [2026-12-04 Fri 12:12]
+:END:
+
+[Proved] Put \(P=\pi_1^{\otimes5}\), the integral elliptic Künneth projector, and let \(u\) be the integral tensor-to-symmetric-quotient map on geometric \(H^5(3)\) after applying \(P\). For either positively marked integral surface \(Y\) over \(K=\mathbf Q(\sqrt{-11})\), include all elliptic transports in \(Y\). The integral cycle \(P_*Y\) has zero geometric cohomology class. The projected Hochschild–Serre sequence has a single geometric row, so \(x_+=u_*{\rm AJ}(P_*Y)\) is integral in \(H^1(K,T_\ell)\) at every prime. Rationally the symmetrizing average becomes the identity after \(u\), and inversion acts by \(-1\). Thus \(u_*{\rm AJ}(P_*Y)\) represents half the rational class of the marked difference with its negative. The rational class of the named cycle \(A\) or \(B\) over \(\mathbf Q\) is \({\rm cor}_{K/\mathbf Q}x_+\). This accounts for both the \(1/5!\) projector and the half-trace in Paper B §2. The primal determinant indices are therefore integers whenever the rational classes form a finite Selmer basis.
+
+[Proved] The [[file:stage4-marking/report.org][marking comparison]] gives \(\sigma x_+=x_+\) rationally for the nontrivial element \(\sigma\) of \(\operatorname{Gal}(K/\mathbf Q)\). In fact the based map changes by \(-M_\gamma\) of determinant \(+1\). To descend one marking integrally at 2, it suffices to kill the obstruction in \(H^1(\langle\sigma\rangle,H^1(K,T_2)_{\rm tors})\). Purity at a good prime gives \(V_2^{G_K}=0\), hence \(H^1(K,T_2)_{\rm tors}=H^0(K,V_2/T_2)\). The quadratic field \(K\) is the discriminant field of the two-division cubic. Its residual image is \(C_3\), and its image modulo 4 contains the entire reduction kernel, since the global image is full and the quadratic character factors through reduction modulo 2. In particular a lift of \(-I\bmod4\) kills all possible fixed points of order four or higher. The \(C_3\)-fixed subspace of \(T_2/2\) has dimension two. Its \(\sigma\)-fixed line has dimension one. On this two-dimensional module \(\ker(1+\sigma)=\mathrm{im}(\sigma-1)\), so the obstruction group is zero.
+
+Consequently the class modulo torsion lifts to a \(\sigma\)-invariant integral class. Restriction \(H^1(\mathbf Q,T_2)\to H^1(K,T_2)^{\langle\sigma\rangle}\) is an isomorphism by inflation–restriction and \(T_2^{G_K}=0\). Corestriction composed with restriction is multiplication by two. Thus both named rational classes belong to twice the image of integral cohomology. The integral finite condition is the inverse image of the rational finite condition, so the same assertion holds in the free finite lattice whenever the rational classes are finite. In rank two this proves \(4\mid I\).
+
+** Comparing the two indices
+:PROPERTIES:
+:ID: org:01a24278-b06f-7090-a831-70e760974945
+:ADDED: [2026-12-04 Fri 12:12]
+:END:
+
+[Proved] In the symmetric quotient a distinct-word orbit sum maps to \(\binom5i\) times the \(i\)-th monomial. The induced rational cup pairing has anti-diagonal entries \(\pm1/\binom5i\). In the primal rational space the actual Tate dual is therefore the monomial sublattice with diagonal \(1,5,10,10,5,1\). The defects have residue dimensions 2, 0, 4 at 2, 3, 5 respectively, each of exponent at most the coefficient prime. Denote by \(S,S'\) the images of the two integral global finite groups in the common rational space. Functoriality gives \(\ell S\subseteq S'\subseteq S\) at 2 and 5, and equality elsewhere. In rank two \(J=[S:S']=2^{j_2}5^{j_5}\), with each exponent at most two. Comparing to the same two rational cycles gives \(II'=I^2/J\), also when the dual determinant index is fractional. At two both classes are actually in \(2S\subseteq S'\). The exact \(j_\ell\) requires the image of the /global/ finite lattice in \(S/S'\). The ranks of the six-dimensional coefficient-lattice quotients alone cannot give it.
+
+[Conditional arithmetic bounds] Write \(a_\ell=v_\ell(I)\). The bounds on the pairs \((v_\ell(I),v_\ell(I'))\) are \((a_2,a_2-j_2)\) with \(a_2\ge2\), \((a_3,a_3)\) with \(a_3\ge0\), and \((a_5,a_5-j_5)\) with \(a_5\ge0\). In particular the dual exponent is nonnegative at 2 and at least \(-2\) at 5. In the predicted formula these give
+\[
+ \begin{split}
+ v_2(q)&=1+k_2+j_2+v_2(s)-2a_2,\\
+ v_3(q)&=4+v_3(s)-2a_3,\\
+ v_5(q)&=1+j_5+v_5(s)-2a_5,\\
+ v_{11}(q)&=-3+v_{11}(s)-2a_{11}.
+ \end{split}
+\]
+For example, even knowing the primal index exactly at 3 leaves the independent even exponent \(v_3(s)\).
+
+[Replayed] From the Othello root run =nix develop ~/src/ergodis/nix -c bash notes/C1339/stage4c-index/replay.sh=. The existing native Ergodis matrix kernel checks the coefficient defects at 2, 3, 5, the dyadic descent obstruction and the global mod-four fixed groups by successive binary ranks. Python constructs the integer matrices, handles rational Frobenius determinants and independently enumerates the finite control. The [[file:stage4c-index/certificate.txt][rank certificate]] is checked together with both manifests. The proof of integral descent supplies the geometric input absent from the matrices.
+
+* Candidate spacing and a precision rule
+:PROPERTIES:
+:ID: org:01a24278-b06f-7090-a831-70e6a3333c92
+:ADDED: [2026-12-04 Fri 12:12]
+:END:
+
+[Proved about the constraints] The prefactor follows from \((1620/1331)\cdot2/4\). At odd primes away from 5 the residual numerator from \(\Sha\) has even valuation; the factor \(3^4\) in the numerator and the equality of lattices at 3 give the sharper square-class restriction in the summary. Even fixing every small-prime unknown at an admissible value leaves a dense outer set. For example the constraints permit multiplying \(s_{13}\) by \(13^{2u}\) and \(I_{17}\) by \(17^v\). This multiplies \(q\) by \((13^u/17^v)^2\). The fractional parts of \(u\log13/\log17\) are dense, and \(u,v\) can be taken nonnegative and arbitrarily large. These are completions of our arithmetic bounds; their realization on this fixed motive is unknown. A large residual image alone gives no support bound for either global quotient. Restriction to a division field still admits equivariant cohomology classes over that field.
+
+[Conditional precision rule] Suppose independent arithmetic bounds give a reduced denominator at most \(D\), and a positive measured range with \(q,\hat q\le Q\). Two distinct candidates differ by at least \(1/D^2\). It suffices to produce a certified interval of radius \(<1/(4D^2)\) around the measured \(\hat q\). With \(\kappa,R\) bounded by their respective central estimates times \(1\pm\epsilon\), take
+\[
+ \epsilon=\min(1/4,\,1/(16QD^2)).
+\]
+Then \(|q-\hat q|\le2Q\epsilon/(1-\epsilon)<1/(4D^2)\). Direct division of the positive input intervals also works. If an explicit candidate list is available, its actual minimum separation replaces this conservative spacing. A sufficient denominator bound is \(D=1331\,2^h B^2\) given \(I\le B\) and \(k_2\ge-h\), \(h\ge0\); this route needs no upper bound on \(s\). Conversely a global numerator bound would also give a finite list in a positive compact interval. Neither arithmetic bound is currently available.
+
+[Proved error propagation] Write \(a=-I_{zz}/7680,\ b=-I_{zw}/7680,\ c=-I_{ww}/7680+(496/45)\log11\). For absolute error radii \(e_a,e_b,e_c\) in the entries, the radius in \(R=|ac-b^2|\) is at most
+\[
+ |c|e_a+2|b|e_b+|a|e_c+e_a e_c+e_b^2
+\]
+using the central entries. For a common entry radius \(e\), set \(S=|a|+2|b|+|c|\), \(v=\epsilon\hat R\), and take \(e\le 2v/(S+\sqrt{S^2+8v})\). The raw radii for the three integrals may then be \(7680e\) each, reserving \((496/45)e_{\log11}\) from the \(c\)-entry budget. Relative radii at nonzero raw means are these absolute budgets divided by the absolute central means. An entry compatible with zero has an absolute target. Cancellation in either \(ac-b^2\) or the \(ww\) height prevents assigning the same relative precision to each entry.
+
+[Illustration only] At \(Q=20\), a hypothetical denominator cap of 100 calls for relative radius \(3.125\,10^{-7}\) on both \(\kappa\) and \(R\); a cap of 10,000 calls for \(3.125\,10^{-11}\). With illustrative centers \(\hat q=10,\ \hat R\simeq1.178,\ S=4\), raw integral radii \(7.0\,10^{-4}\) and \(7.0\,10^{-8}\), respectively, suffice with negligible certified log error. These are conditional budgets of roughly seven and eleven relative digits. Stage 1 numerically found \(\kappa=11.77800487273092113792998774925\). Paper B's theorem brackets \(L''(3)\) between 40.146611 and 40.146971, of relative half-width about \(4.5\,10^{-6}\). A test using either illustrative budget also needs a matching certified enclosure of \(\kappa\), including the period. [[file:report--leading-term-routes.org][Certified and numerical analytic inputs]]
+
+* Fibre-sampling cost and decision rule
+:PROPERTIES:
+:ID: org:01a24278-b06f-7090-a831-70e5cf972be5
+:ADDED: [2026-12-04 Fri 12:12]
+:END:
+
+[Conditional estimate] The direct traversal of the signed source parametrizations has an upper-count proxy of 19,322,634,240 inverse intersections for one common four-coordinate base point and all three entries. At an assumed 10 microseconds per inverse solution and Green evaluation that traversal costs about 54 core-hours per sample. Materializing 16 bytes per solution at the upper count uses 309 GB; streaming leaves the inverse solver's workspace unknown. These are scenario costs. Multiplicities and symmetries could reduce them; difficult inverse solves and recovering the normalized leading-coefficient ratio could increase them. The measured 14 ms per surface pair in Stage 3c was for the forward map. Formula (4) needs both the root sums and the leading-coefficient ratio. [[file:stage4c-cost.md][Derivation by entry, memory and comparison to the earlier measurement]]
+
+[Conditional statistical cost] If the per-point contribution to one raw integral has standard deviation \(\sigma\), a nominal two-standard-error radius \(t\) takes roughly \(4\sigma^2/t^2\) independent points. At the first illustrative budget, \(\sigma=1,\ t=7.0\,10^{-4}\) would require about 8.2 million points or 50,000 core-years in that traversal. Changing the target to \(7.0\,10^{-8}\) multiplies the work by \(10^8\). The variance, inverse workload and speed are all unmeasured. For a probability guarantee at simultaneous failure probability \(\alpha\), one sufficient bound is \(N\ge3\max_i(V_i/t_i^2)/\alpha\) with /proved/ variance bounds \(V_i\) and separate deterministic error budgets. Membership in every finite \(L^q\) gives existence of the variances, without their magnitudes or a deterministic quasi-Monte Carlo rate. A computer-assisted exclusion would require rigorous enclosures of the means, including control of singular fibres, scalar recovery, and arithmetic/period errors.
+
+[Decision] Prioritize an effective denominator bound for the specified cycle basis. Saturation at a fixed prime can be attacked by bounding the divisibility of the two-class exterior product under independent integral localizations; the known two-direction detection works at 7. To turn local bounds into \(B\), one also needs an argument controlling all remaining primes. Compute the dyadic integral exponential determinant in parallel when such global control is in reach. A rigorous interval missing a /proved exhaustive/ candidate list would contradict the conjunction of the normalized leading-term prediction and its stated comparison hypotheses. An interval missing a guessed list rejects only that restricted model. With the present dense bounds, even a rigorously evaluated finite interval cannot give that negative test.
+
+* Mystery ledger and structural closeout
+:PROPERTIES:
+:ID: org:01a24278-b06e-7593-a391-d13a2f5c98a7
+:ADDED: [2026-12-04 Fri 12:12]
+:END:
+
+| Question | Status | Decisive missing input |
+|----------+--------+------------------------|
+| Why do projector denominators give so little information on \(I\)? | [Settled] The tensor quotient supplies an integral primal realization, and quadratic descent gives a further factor of four in its determinant. | An upper bound needs divisibility tests on the global classes themselves. |
+| What remains at 2? | [Reduced] Both local torsion orders are 2, and \(c_{2,2}=2\mu_2\). | Integral exponential comparison on the three-dimensional tangent quotient in the Néron volume. |
+| Could a 30-digit agreement decide the test? | [Settled for these bounds] Four permitted square classes and one unit condition leave real candidates dense. | A bound on rational height, one-sided numerator/denominator control in a compact window, or an exact arithmetic candidate. |
+| What controls the evaluation cost? | [Open] Fibre inversion, scalar recovery, variance and determinant conditioning. | Measure these only after establishing arithmetic separation for the intended test. |
+
+Reading ledger: Dummigan–Watkins §§2, 4, 6.1, Bloch–Kato §5 and Burns–Flach in the [[file:normalization.org][Stage 1 source ledger]]. For the local deductions see the linked partial reads of [[https://perso.ens-lyon.fr/laurent.berger/autrestextes/tamagawa.pdf][Berger, Theorem 0.2 and Proposition II.3]] and [[https://arxiv.org/abs/1704.06190][Yelton, Theorem 1(a)]]. For the global square restriction use Flach, /A generalisation of the Cassels–Tate pairing/, Theorems 1–2, as applied in Dummigan–Watkins §6.1 and in [[https://webusers.imj-prg.fr/~jan.nekovar/pu/tame.pdf][Nekovář's finite Selmer comparison]]; the original Flach proof is imported.
