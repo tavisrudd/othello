@@ -1,0 +1,21 @@
+{
+  "classes": [
+    {
+      "class_index": 0,
+      "count": 427695,
+      "permutation": [
+        0,
+        1,
+        3,
+        2,
+        5,
+        4
+      ],
+      "sha256_sorted_rref_be_u16": "a32d27cd0632eff34baf3cf30b98f0dd245ce604a4db0326b7e26add90a407d3"
+    }
+  ],
+  "p": 653,
+  "s": 51,
+  "source": "z",
+  "trace": 3
+}

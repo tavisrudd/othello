@@ -1,0 +1,626 @@
+[
+  {
+    "classes": [
+      {
+        "count": 555,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 588,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 23,
+    "s": 9,
+    "source": "z",
+    "trace": 3
+  },
+  {
+    "classes": [
+      {
+        "count": 555,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 588,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 23,
+    "s": -9,
+    "source": "z",
+    "trace": 3
+  },
+  {
+    "classes": [
+      {
+        "count": 555,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 588,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 23,
+    "s": 3,
+    "source": "w",
+    "trace": 3
+  },
+  {
+    "classes": [
+      {
+        "count": 555,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 530,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 588,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 23,
+    "s": -3,
+    "source": "w",
+    "trace": 3
+  },
+  {
+    "classes": [
+      {
+        "count": 10483,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 8676,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 97,
+    "s": 38,
+    "source": "z",
+    "trace": -7
+  },
+  {
+    "classes": [
+      {
+        "count": 10483,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 8676,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 97,
+    "s": -38,
+    "source": "z",
+    "trace": -7
+  },
+  {
+    "classes": [
+      {
+        "count": 10483,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 8676,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 97,
+    "s": 39,
+    "source": "w",
+    "trace": -7
+  },
+  {
+    "classes": [
+      {
+        "count": 10483,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 9410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 8676,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 97,
+    "s": -39,
+    "source": "w",
+    "trace": -7
+  },
+  {
+    "classes": [
+      {
+        "count": 427695,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 427728,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 653,
+    "s": 51,
+    "source": "z",
+    "trace": 3
+  },
+  {
+    "classes": [
+      {
+        "count": 427695,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 427728,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 653,
+    "s": -51,
+    "source": "z",
+    "trace": 3
+  },
+  {
+    "classes": [
+      {
+        "count": 427695,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 427728,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 653,
+    "s": 231,
+    "source": "w",
+    "trace": 3
+  },
+  {
+    "classes": [
+      {
+        "count": 427695,
+        "permutation": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "count": 426410,
+        "permutation": [
+          0,
+          4,
+          5,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "count": 427728,
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ]
+      }
+    ],
+    "p": 653,
+    "s": -231,
+    "source": "w",
+    "trace": 3
+  }
+]

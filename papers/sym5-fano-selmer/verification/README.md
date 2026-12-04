@@ -310,6 +310,15 @@ stack. These scripts check the hand derivation of the conductor
 
 ## Replays on record
 
+The replay for the current manuscript reproduced the single-output programs,
+the octic Hecke integral, both local-factor checks, the two-trace evaluation
+and the 29-adic arithmetic. The chord and smoothness checks passed. The
+K1 markings at 23 and 97, the K1 independence row and all of K2 also
+reproduced byte for byte. The current serial pass stopped before K4
+because the host had less memory available than the documented replay
+requirement plus the monitoring reserve. It did not launch K3 or the
+four complete K1 marking replays at 653.
+
 On 3 December 2026 every program listed under the single-output replay
 command (`transport_table` and `descent_models` twice), K1 at 23 and 97 and
 `k1_independence_row.py`, all of K2, and the two checks of the local factors
@@ -321,8 +330,8 @@ internal reviewer outside the sessions that produced them; a second run of K4
 from an empty working directory, and a replay of the K2 descent rows, were
 byte-identical. The octic value was replayed from this folder on 3 December
 2026 with the extended program described under Provenance; every field of the
-earlier output was reproduced exactly. Not replayed from this folder, because
-each takes more than half an hour: the markings at 653 of K1, K3 and K4. After
+earlier output was reproduced exactly. That replay omitted the markings at
+653 of K1, K3 and K4, which each take more than half an hour. After
 the change of import paths, the modules of K4 were loaded from this folder
 without error.
 

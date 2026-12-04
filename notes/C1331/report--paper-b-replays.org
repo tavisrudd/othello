@@ -1,0 +1,164 @@
+#+title: Computational replays for the symmetric fifth of 176c2
+#+date: 2026-12-03
+
+* Current result
+:PROPERTIES:
+:ID: org:01a23f7c-fd79-7219-8245-33df9e4eb65c
+:ADDED: [2026-12-03 Thu 22:18]
+:END:
+
+Both analytic certificate files reproduced byte for byte from the
+[[file:../../papers/sym5-fano-selmer/verification/README.md][portable supplement]].
+The central values of the twists by 3, -11 and -33 lie in (0.945, 0.947),
+(5.389, 5.392) and (0.383, 0.386), respectively. The second derivative
+of the untwisted symmetric fifth at 3 lies in (40.146611, 40.146971).
+The exact vanishing argument uses the geometric and arithmetic comparisons in the
+[[file:report--order-two-proof-and-dependencies.org][proof and dependency ledger]].
+
+The new bundle reproduces the finite-field admissibility checks modulo 29
+and the arithmetic behind the graph evaluation at 71. The PARI/GP
+identity checks 300 rational entries and 100 polynomial coordinates.
+The ratio modulo 29 is 28, the resulting graph log is 8, and the output on
+the minimal elliptic curve is (20,32) of order 29. The two incidence
+replays and the separate K1 line enumerator give 6027 and 4116 fixed
+lines in the contributing classes at each marking, with logs 81 and 63.
+Both enumerations use the same marked edge maps. See the
+[[file:report--recount-two-traces-71.org][line recount report]] for the finite
+domain and the completeness argument.
+
+* Replay record
+:PROPERTIES:
+:ID: org:01a23f7c-fd79-7219-8245-33de1fa5ecaa
+:ADDED: [2026-12-03 Thu 22:18]
+:END:
+
+All fresh commands run from =papers/sym5-fano-selmer/verification=.
+The supplement README gives the command, archived output and trust
+boundary for each check. Its [[file:../../papers/sym5-fano-selmer/verification/SHA256SUMS][checksum manifest]] passed =sha256sum -c --quiet --strict SHA256SUMS=.
+The runs use SageMath 10.9 and PARI/GP 2.17.3. They run one at a time,
+with numerical-library thread counts set to one and separate limits for
+explicit worker pools. The memory column is the sum of resident memory
+across the replay's process tree sampled every 0.1 seconds. Shared pages
+can appear in multiple processes. The host-memory column is the lowest
+sampled =MemAvailable= while that replay ran.
+
+| Fresh check | Result | Seconds | Peak tree RSS (KiB) | Minimum host available (KiB) |
+|------------+--------+---------+---------------------+------------------------------|
+| Three companion twists | byte-identical | 38.7 | 275900 | 4106984 |
+| Central derivative | byte-identical | 10.9 | 219336 | 3935152 |
+| Graph identity and transport at 71 | byte-identical | 0.2 | 34672 | 3345168 |
+| Finite admissibility at 29 | byte-identical | 1.0 | 217156 | 4730084 |
+| Smoothness at both markings | both exact assertions passed | 1.1 | 200484 | 2972500 |
+| Incidence at marking 29 | byte-identical | 27.7 | 269044 | 4064008 |
+| Incidence at marking 42 | byte-identical | 26.0 | 269324 | 3962304 |
+| Direct half-trace | byte-identical | 18.1 | 272548 | 3488732 |
+| K1 recount at both markings | byte-identical | 45.7 | 246688 | 4127340 |
+
+The first recount comparison against a mechanically relabeled original
+certificate differed only by a new source-hash entry for the portable
+recount script itself. All seven existing dependency hashes and all
+numerical fields agreed exactly after normalizing the original dependency
+path names. A second run matched the portable archive byte for byte.
+
+** Legacy controls
+:PROPERTIES:
+:ID: org:01a23f7c-fd79-7219-8245-33ddc3aad98b
+:ADDED: [2026-12-03 Thu 22:18]
+:END:
+
+The ordinary single-output checks, octic Hecke integral, two local-factor
+checks, K1 rows at 23 and 97, K1 independence row and all of K2 reproduced.
+The fresh pass stopped at the K4 preflight with 3969924 KiB of host
+memory available. The preflight required 5656576 KiB for the documented
+combined Python and msolve estimate of 4500 MiB and a 1024 MiB reserve.
+Neither K4 program, K3, nor any of the four complete K1 markings at 653
+launched in this pass. Earlier runs are listed in the supplement README
+under “Replays on record.”
+
+The native programs were built with GCC 15.3.0 and GMP 6.3.0 in the Nix
+shell. The Hecke integral used four jobs and the K1 rows used two workers.
+The sampled peak for a run shorter than the sample interval can understate
+its memory use.
+
+| Fresh legacy check | Result | Seconds | Peak tree RSS (KiB) | Minimum host available (KiB) |
+|--------------------+--------+---------+---------------------+------------------------------|
+| =reciprocal_pair= | byte-identical | 4.3 | 249976 | 6616544 |
+| =frobenius-intersection= | byte-identical | 5.7 | 248552 | 6641380 |
+| =source_orbits= | byte-identical | 1.2 | 222376 | 6705316 |
+| =detector_rows= | byte-identical | 2.3 | 219588 | 6677092 |
+| =twist_target= | byte-identical | 1.0 | 216608 | 6718556 |
+| =twist_fixed_lines= | byte-identical | 51.7 | 258116 | 2144416 |
+| =rational_pair_97= | byte-identical | 207.9 | 341292 | 3484636 |
+| =transport_table= | byte-identical | 2.1 | 211404 | 8734764 |
+| =selmer_descent_fields= | byte-identical | 23.6 | 381524 | 8608680 |
+| =selmer_descent_rows= | byte-identical | 27.1 | 385628 | 8337512 |
+| =descent_models= | byte-identical | 21.8 | 378040 | 8369088 |
+| =residue_markings= | byte-identical | 22.8 | 380572 | 8478568 |
+| =selmer_unit_basis= | byte-identical | 24.2 | 380648 | 8340336 |
+| =selmer_relative_regulator= | byte-identical | 22.2 | 381156 | 8427836 |
+| =hecke_value_estimate= | byte-identical | 35.8 | 454256 | 8148748 |
+| =hecke_unit_separation= | byte-identical | 136.3 | 497132 | 7795484 |
+| =hecke_ray_character= | byte-identical | 24.0 | 401804 | 7932748 |
+| =rational_pair_chords= | assertions passed | 40.1 | 334024 | 8093680 |
+| =hecke-compile-stream= | built | 0.5 | 45484 | 8513092 |
+| =hecke-compile-moments= | built | 0.7 | 139576 | 8368248 |
+| =hecke_value_integral= | byte-identical | 215.0 | 416004 | 7754488 |
+| =sym5_local_data= | byte-identical | 0.1 | 40 | 8067912 |
+| =sym5_feq_scan= | byte-identical | 46.8 | 1790220 | 5156196 |
+| =K1-23-z-9= | byte-identical | 3.9 | 581632 | 6547068 |
+| =K1-23-z--9= | byte-identical | 3.9 | 581436 | 6337660 |
+| =K1-23-w-3= | byte-identical | 4.0 | 580756 | 6223796 |
+| =K1-23-w--3= | byte-identical | 3.8 | 582212 | 6291536 |
+| =K1-97-z-38= | byte-identical | 69.7 | 792396 | 6371168 |
+| =K1-97-z--38= | byte-identical | 70.0 | 791784 | 6290984 |
+| =K1-97-w-39= | byte-identical | 69.6 | 791012 | 6258128 |
+| =K1-97-w--39= | byte-identical | 70.6 | 792768 | 6235588 |
+| =k1_independence_row= | byte-identical | 9.0 | 252828 | 6548568 |
+| =k2_descent_rows= | byte-identical | 284.5 | 409468 | 3713100 |
+| =K2-97-w-39= | byte-identical | 85.2 | 345616 | 3636800 |
+| =K2-97-w--39= | byte-identical | 85.5 | 345564 | 3837176 |
+| =K2-97-z-38= | byte-identical | 85.5 | 345596 | 3930292 |
+| =K2-97-z--38= | byte-identical | 92.0 | 345196 | 3211536 |
+| =K2-23-z-9= | byte-identical | 8.7 | 240008 | 6382880 |
+| =K2-23-z--9= | byte-identical | 5.1 | 240028 | 6376796 |
+| =K2-23-w-3= | byte-identical | 5.1 | 239912 | 6367428 |
+| =K2-23-w--3= | byte-identical | 5.0 | 240024 | 6337768 |
+| =k2_graph_rows= | byte-identical | 2.9 | 250780 | 6289424 |
+| =k2_compare= | byte-identical | 0.9 | 216388 | 6271200 |
+
+* Native trial
+:PROPERTIES:
+:ID: org:01a23f7c-fd79-7219-8245-33dc561669aa
+:ADDED: [2026-12-03 Thu 22:18]
+:END:
+
+The [[file:k1-native/README.md][Ergodis and native enumeration trial]] matched
+all 48 archived class counts and certified the 427695 lines in the first
+class at the source z and marking s=51 over the field of size 653. The
+certification took 56.7 seconds and covered line membership and
+completeness. The four full marked sums at 653 remain outstanding.
+
+* Archived byte counts
+:PROPERTIES:
+:ID: org:01a23f7c-fd79-7219-8245-33db9208be2b
+:ADDED: [2026-12-03 Thu 22:18]
+:END:
+
+The following byte counts describe the added load-bearing files. The
+checksum manifest contains their full SHA-256 values.
+
+| Files | Byte counts in file order |
+|-------+---------------------------|
+| =cm_transfer.py=, =cm_transfer.json= | 1114, 812 |
+| =central_derivative.py=, =central_derivative.json= | 4959, 723 |
+| =admissibility_29.py=, =admissibility_29.json= | 3250, 623 |
+| =graph-two-traces-71.gp=, =graph-two-traces-71.out= | 5107, 271 |
+| =recount-two-traces-71.py=, =recount-two-traces-71.json= | 2607, 2372 |
+| =selmer_29_incidence.py=, =selmer_29_incidence_29.json=, =selmer_29_incidence_42.json= | 1388, 214, 214 |
+| =selmer_29.py=, =selmer_29.json=, =selmer_37.py= | 368, 2442, 4277 |
+
+The finite checks use the minimal equation of 176c2, the fibre of
+characteristic 71 at the two roots of -11, and the prime 29 for the
+arithmetic tests. The checkers enumerate deterministically and use exact
+arithmetic. The analytic certificate inputs and error bounds are specified
+by the supplement scripts, outputs and the analytic section of the article.

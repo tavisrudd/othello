@@ -33,8 +33,9 @@ Paper B: exact central vanishing of L(Sym^5 E, s) at s=3 for 176c2
 :ADDED: [2026-12-03 Thu 17:37]
 :END:
 
-Allowed paths: =notes/C1331/=. Read only: =papers/sym5-fano-selmer/=,
-=notes/C1308/=, =notes/C1322/=.
+The author expanded the scope on 2026-12-03 to include =notes/C1331/=
+and =papers/sym5-fano-selmer/= for the manuscript proof and its verification
+bundle. The C1308 and C1322 evidence remains read-only.
 
 Goal (brief item 1, highest priority): prove L(Sym^5 E, 3) = 0 for E = 176c2,
 which with the certified L''(3) > 0 and the Selmer basis gives analytic order
@@ -73,6 +74,21 @@ reciprocity comparison, and the three nonzero companion twist values.
 It records which geometric theorems and certificates the working proof
 uses, where the fixed levels must be made transferable, and why the
 local pairing at the single raised place contradicts global reciprocity.
+The [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.pdf][revised manuscript]] gives the four steps in Section 6, including the
+comparison diagram and the finite local conditions on its projected class.
+The 64-page manuscript (commit =4e18acdd2=) passes =make check=.
+The [[file:report--paper-b-replays.org][serial replay record]] confirms the 29-adic checks, both enumerations
+at 71, all three companion twists, the central derivative, the octic
+Hecke integral, the K1 rows at 23 and 97, and all of K2.
+The [[file:k1-native/README.md][native K1 comparison]] certified all 427,695 lines in the involution
+class at the positive z-marking at 653 in 56.7 seconds. At 97 the full
+sum took 40.2 seconds against 55.1 for the archived K1 algorithm.
+
+The memory check stopped the queue before K4 launched. Available memory
+was 3,969,924 KiB; the documented Python and msolve peaks plus the
+reserve require 5,656,576 KiB. Both K4 programs, K3, and the four full
+K1 elliptic sums at 653 still need a fresh replay. The supervisor can
+resume from K4 when enough memory is available.
 The [[file:review--cold-referee-order-two.org][independent referee report on the assembled proof]] records the recommendation,
 certificate replays and scope of verification.
 
