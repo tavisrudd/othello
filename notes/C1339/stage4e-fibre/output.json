@@ -1,0 +1,144 @@
+{
+  "anchor_means": [
+    1.22634270539,
+    1.22634270539,
+    1.22634270539,
+    1.22634270539
+  ],
+  "axis_period_coordinates": [
+    [
+      1,
+      6
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "direct_means": [
+    1.22009748619,
+    1.22542072733,
+    1.22466203383
+  ],
+  "fibre_origin_x": [
+    0.1640625,
+    0.578125,
+    0.8203125,
+    0.140625,
+    0.7109375
+  ],
+  "fibre_origin_y": [
+    0.1328125,
+    0.6328125,
+    0.3671875,
+    0.7890625,
+    0.5
+  ],
+  "interpolation_relative_error_below": 1e-11,
+  "quadrature_grids": [
+    12,
+    24,
+    32
+  ],
+  "root_disks": [
+    {
+      "center_complex": [
+        0.09748257175670005,
+        0.0073251944268122315
+      ],
+      "radius": 1.4901161193847656e-08,
+      "remainder_to_linear_bound": 0.322439,
+      "zeros_counted_with_multiplicity": 1
+    },
+    {
+      "center_complex": [
+        0.21053513331571594,
+        0.02939828738453798
+      ],
+      "radius": 1.4901161193847656e-08,
+      "remainder_to_linear_bound": 0.434816,
+      "zeros_counted_with_multiplicity": 1
+    },
+    {
+      "center_complex": [
+        0.3059564003488049,
+        0.0008310491102747619
+      ],
+      "radius": 1.4901161193847656e-08,
+      "remainder_to_linear_bound": 0.33722,
+      "zeros_counted_with_multiplicity": 1
+    },
+    {
+      "center_complex": [
+        0.8842313035565894,
+        0.05522499434300698
+      ],
+      "radius": 1.4901161193847656e-08,
+      "remainder_to_linear_bound": 0.200641,
+      "zeros_counted_with_multiplicity": 1
+    },
+    {
+      "center_complex": [
+        1.0057008410221897,
+        0.08732480223989114
+      ],
+      "radius": 1.4901161193847656e-08,
+      "remainder_to_linear_bound": 0.144178,
+      "zeros_counted_with_multiplicity": 1
+    }
+  ],
+  "roots_elliptic_coordinates": [
+    [
+      0.069679480104,
+      0.055606183297
+    ],
+    [
+      0.098952664455,
+      0.223164937736
+    ],
+    [
+      0.30280211757,
+      0.006308565557
+    ],
+    [
+      0.674622453539,
+      0.419217700056
+    ],
+    [
+      0.674255784332,
+      0.662890113354
+    ]
+  ]
+}
