@@ -1,0 +1,38 @@
+{
+  "T": {
+    "a": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "b": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "batch_control_passed": true,
+    "packed_ab": 983
+  },
+  "T_squared": {
+    "a": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "b": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "batch_control_passed": true,
+    "packed_ab": 977
+  }
+}
