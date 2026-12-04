@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 # Paste a message file into a worker's Codex pane and submit it.
-# Usage: send.sh PANE_ID MESSAGE_FILE
-# Codex submits with Enter when idle; while it works, Tab queues the message.
+# Usage: send.sh [--queue] PANE_ID MESSAGE_FILE
+# Default: Enter, which delivers immediately, even while Codex works (Tavis,
+# 2026-12-04: send immediately and let the worker manage its own queue).
+# --queue: Tab, which queues the message behind the current turn.
 set -euo pipefail
+key=Enter
+if [[ ${1:-} == --queue ]]; then key=Tab; shift; fi
 pane=$1
 file=$2
 buffer="supervisor-$$"
-busy() {
-  tmux capture-pane -p -t "$pane" | grep -v '^\s*$' | tail -8 |
-    grep -qE 'Working \(|Waiting for background terminal|esc to interrupt|tab to queue'
-}
 tmux load-buffer -b "$buffer" "$file"
 tmux paste-buffer -d -p -b "$buffer" -t "$pane"
 sleep 0.7
-if busy; then key=Tab; else key=Enter; fi
 tmux send-keys -t "$pane" "$key"
 sleep 1.5
 # Confirm the input box no longer holds the pasted message.

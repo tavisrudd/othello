@@ -37,8 +37,10 @@ worktrees or branches to land.
    the card and lane, the allowed paths, the exact tasks to work (and those
    not to start), the gate, any cold-read or replay requirement, and a
    reminder that reports go through the mailbox.
-3. `send.sh` pastes the file, presses Enter when Codex is idle or Tab to
-   queue when it is busy, and fails if the text is still in the input box.
+3. `send.sh` pastes the file and presses Enter, which delivers it
+   immediately even while Codex works; it fails if the text is still in the
+   input box. Do not queue (`--queue`, Tab) by default: the worker manages
+   its own queue and sub-agents (Tavis, 2026-12-04).
 
 ## Monitoring
 
