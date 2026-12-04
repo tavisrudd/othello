@@ -1,0 +1,10 @@
+431 notes/C1332/construct-field.gp
+265 notes/C1332/character-polynomial.txt
+462 notes/C1332/class-field.gp
+221 notes/C1332/certify-class.gp
+638 notes/C1332/local-units.gp
+742 notes/C1332/export-units.gp
+7309 notes/C1332/unit-witnesses.gp
+743 notes/C1332/verify-witnesses.gp
+102 notes/C1332/class-summary.txt
+174 notes/C1332/witness-summary.txt

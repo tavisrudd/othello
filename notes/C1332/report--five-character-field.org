@@ -1,0 +1,151 @@
+#+title: The conductor-37 test at five: character field and nonzero ordinary row
+#+date: 2026-12-03
+
+* Result and remaining certification
+:PROPERTIES:
+:ID: org:01a23eeb-9da1-7752-a6b4-66bf34014230
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+For E: y^2+y=x^3-x and T=Sym^3 T_5(E)(-1), the degree-24
+character field M has discriminant 5^25 37^16 and signature (4,10).
+PARI/GP computes class group C2 x C2 under the generalized Riemann
+hypothesis (GRH). Explicit global units prove that the necessary ordinary
+local row has rank one. Consequently the preceding descent theorem gives
+
+  rank Sel(T) <= dim R_L(W) <= 2 + dim Cl(M)[5]^(theta),
+
+unconditionally, and rank Sel(T) <= 2 under GRH. No equality, lower bound,
+or claim that every residual class lifts integrally is made.
+
+The local-unit assertion is unconditional: the accompanying verifier uses
+only exact number-field arithmetic and explicit fifth-power identities,
+without trusting that PARI's proposed fundamental units are saturated.
+The class-group certification is the remaining unconditional gate.
+=bnfcertify(b,1)= was started but has not yet returned success. Its output
+must not be inferred from the conditional class number. A completed return
+of 1 would suffice: the actual class group would be a quotient of C2 x C2,
+so its 5-primary subgroup would vanish even without certifying its exact
+2-primary structure.
+
+* Explicit character field
+:PROPERTIES:
+:ID: org:01a23eeb-9da1-7752-a6b4-66be7c272831
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+Write Y(P)=2y(P)+1 and choose a primitive fifth root zeta. Define
+
+  alpha=Y(P)(zeta-zeta^4)+Y(2P)(zeta^3-zeta^2).
+
+A stabilizer element sends P to aP and zeta to zeta^d, where d is its
+determinant. The expression is fixed when ad=1: it suffices to check
+(a,d)=(2,3), which exchanges the two terms. This is precisely ker(theta),
+since theta=(eta det)^-1. The already established full GL_2(F_5) image
+bounds alpha's degree by 24. The irreducible resultant factor has degree
+24, proving its field is M, rather than merely a subfield of M.
+
+The construction uses D=Y(P)^2=4x^3-4x+1, x_2=(3x^2-1)^2/D-2x,
+and t=Y(2P)/Y(P)=-1+2(3x^2-1)(x-x_2)/D. Then
+
+  alpha^2=A+B sqrt(5),
+  A=-5 D(1+t^2)/2, B=D(-1+t^2+4t)/2.
+
+Eliminate x between the fifth division polynomial and
+(alpha^2-A)^2-5B^2. The unique irreducible factor defines M; polynomial
+reduction yields the tracked =character-polynomial.txt=. The reduced
+polynomial is monic, reciprocal, and has constant term one. Its generator
+is therefore a unit, although the witnesses below use other units.
+
+* Exact ordinary and bad-prime conditions
+:PROPERTIES:
+:ID: org:01a23eeb-9da1-7752-a6b4-66bd99c8b9fb
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+The preceding report proves L_5 is the image of H^1(Q_5,W^+) with
+W^+=Fil^2 W. At 37 the exact condition is the unramified line,
+dim L_37=1 inside a two-dimensional H^1(Q_37,W); integrally
+H^1(Q_37,T)=Z/5. At every other finite prime away from five the
+condition is unramified. These statements remain the complete local
+conditions; the following row is only a necessary consequence of L_5.
+
+The primes of M above five have (e,f)=(20,1) and (2,2).
+The unique degree-four completion corresponds to the formal line.
+For its prime P, a unit is a fifth power locally exactly when
+u^24=1 modulo P^3: the residue group has order 24 and the logarithm
+identifies U_1 with P because e=2<5-1. Multiplication by five maps
+P onto P^3. This argument also proves that testing at precision P^3
+is sufficient, rather than a heuristic truncation.
+
+There are four field automorphisms. Choose an order-four generator sigma.
+Its two faithful eigenspaces have eigenvalues 2 and 3 over F_5. Each has
+unit dimension three, as also follows independently from the
+archimedean representation in the preceding report. The certificate
+supplies one unit u_k and one element z_k for each k=2,3 such that
+
+  sigma(u_k)/u_k^k=z_k^5,   v_P(u_k^24-1)=1.
+
+The verifier checks integrality and norm +/-1, the exact algebraic
+identity, and nonmembership in the ideal P^3 using its integral-basis
+matrix. Hence each u_k gives a nonzero class in its eigenspace and a
+nonzero ordinary row. Checking both eigenvalues removes any ambiguity
+from choosing sigma versus its inverse. In particular this proves rank
+one on the theta-unit space without identifying or certifying a full
+fundamental-unit basis. The target dimension is one by the local
+character calculation in the preceding report. The uncut dimension
+three therefore decreases to two, independently of class certification.
+
+* Reproduction and trust boundary
+:PROPERTIES:
+:ID: org:01a23eeb-9da1-7752-a6b4-66bc83459b6d
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+Working directory: /home/tavis/src/othello. PARI/GP 2.17.3. No SageMath
+was used. These calculations use PARI's number-field and ideal algorithms;
+no native Ergodis number-field class-group implementation was assumed.
+
+#+begin_src sh
+mkdir -p notes/C1332/work
+nix shell nixpkgs#pari -c gp -fq notes/C1332/construct-field.gp
+nix shell nixpkgs#pari -c gp -fq notes/C1332/class-field.gp
+nix shell nixpkgs#pari -c gp -fq notes/C1332/local-units.gp
+nix shell nixpkgs#pari -c gp -fq notes/C1332/verify-witnesses.gp
+# Separate potentially long unconditional class certification:
+nix shell nixpkgs#pari -c gp -fq notes/C1332/certify-class.gp
+sha256sum -c notes/C1332/five-field.sha256
+#+end_src
+
+=export-units.gp= records the exact witnesses from the proposed units;
+it is included as provenance, but regenerating a different valid unit
+basis need not produce identical witness bytes. The tracked witnesses
+are the canonical verification input. =verify-witnesses.gp= does not read
+that proposed basis or its class data, and verifies the witnesses by a
+second method: ideal membership instead of valuation. This is an
+independent computation within PARI, not independent software or a
+formally verified implementation. The field construction additionally
+has the explicit invariant proof above. The class computation currently
+has no unconditional or independent software certification.
+
+PARI's primary documentation was consulted at the =bnfcertify= entry:
+https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html
+It distinguishes ordinary =bnfinit= output, conditional on GRH, from
+successful full certification and the weaker quotient certification.
+No literature novelty claim is made. File hashes and byte counts are
+recorded in =five-field.sha256= and =five-field-bytes.txt=.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a23eeb-9da1-7752-a6b4-66bb23dfc579
+:ADDED: [2026-12-03 Thu 19:39]
+:END:
+
+The explicit ej+tt closeout pass settled the prior arithmetic mystery:
+the ordinary row really is nonzero, and exact witnesses make a certified
+full unit basis unnecessary for the upper bound. Testing both faithful
+characters also removes the arbitrary automorphism orientation.
+The remaining gap is unconditional class certification, not local
+precision or an unspecified missing condition. The full moment kernel
+and remaining ordinary conditions might improve the upper bound, but no
+claim about their rank or an exact Selmer rank is made here.

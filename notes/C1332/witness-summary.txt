@@ -1,0 +1,3 @@
+eigenvalue 2: exact unit and fifth-power identity; nonzero modulo P^3
+eigenvalue 3: exact unit and fifth-power identity; nonzero modulo P^3
+independent witness checks passed

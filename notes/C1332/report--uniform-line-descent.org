@@ -14,11 +14,14 @@ whereas the residual local cohomology has dimension two. Thus replacing the
 integral local condition by unrestricted residual cohomology loses a real
 condition even in the smallest new example.
 
-The degree-24 character field and its class group have not been computed.
-There is no numerical global Selmer-rank claim for this example. The result
-below is a descent framework with exact cohomological local conditions and
-proved sufficient hypotheses for an ordinary-unit implementation. It is not
-an implementation of every additive or supersingular local case.
+The [[file:report--five-character-field.org][follow-up character-field calculation]] constructs the degree-24 field,
+proves the ordinary row has rank one, and obtains Selmer rank at most two
+under GRH. Unconditional class certification remains open. The detailed
+calculation-status statements below record the boundary of this initial
+scoping report; the follow-up supersedes those outstanding computations.
+The uniform theorem remains a framework with exact cohomological local
+conditions, rather than an implementation of every additive or
+supersingular local case.
 
 Sources read completely: zero. Two sources were read partially at the exact
 passages listed below. No novelty or priority verdict is made. “New” below
