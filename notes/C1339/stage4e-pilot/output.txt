@@ -1,0 +1,7 @@
+points=8192 seed=1339
+mean=-10.924190692 variance=181.291803705 sd=13.464464479
+elapsed_seconds=0.8111 microseconds_per_point=99.015
+cutoff_8_vs_12_max_abs_first_128=5.06e-11
+nominal_95pct_margin=0.291575
+proxy_samples_for_absolute_1e-6=6.965e+14
+proxy_serial_years_at_measured_rate=2185
