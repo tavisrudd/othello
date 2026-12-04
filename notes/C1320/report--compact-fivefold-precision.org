@@ -1,0 +1,81 @@
+#+title: Compact fixed-input search for fivefold association classes
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a23e7e-006f-74cf-a1b6-2f18e936a29d
+:ADDED: [2026-12-03 Thu 17:39]
+:END:
+For a fixed prime and fixed local lattices on 2m slots, the reductions of all nonzero association classes admit an exact finite search. Write the local tests as x_i and p^{d_i}z_i in a common rational two-dimensional reference space, where d_i ≥ 0 and (x_i,z_i) is unimodular. Set
+
+\[
+ B=\left\lfloor\frac{1}{2}\sum_{i=1}^{2m}d_i\right\rfloor.
+\]
+
+Every association class has a representative whose unnormalized word tensor has content at most B and whose multiplicity matrix has a finite normal form. Its scalar entries need only B+1 p-adic digits to determine the primitive reduction. For m ≥ 2, a compact form has (m−1)² scalars. One entire multiplicity row and one further scalar can instead be treated exactly, leaving (m−1)(m−2)−1 finite scalars. For fivefolds this is 11 finite scalars, followed by an exact projective pencil and unrestricted-row calculation.
+
+This is a fixed-input finiteness and reduction theorem, not a practical complexity estimate. In particular B depends on the supplied depths; this argument does not clip unbounded depth gaps. The two exact variables need their own saturation calculation: the B bound applies to the normalized representatives used for coverage, not to every matrix admitted by the relaxed calculation.
+
+* Balancing to two bases
+:PROPERTIES:
+:ID: org:01a23e7e-006f-74cf-a1b6-2f17dfada261
+:ADDED: [2026-12-03 Thu 17:39]
+:END:
+Let the multiplicity rows be v_i in Q_p^m, and let the word tensor have coordinates
+\[
+ T_{\epsilon}=\det\bigl(v_i\otimes y_{i,\epsilon_i}\bigr)_{i=1}^{2m},\qquad
+ y_{i,0}=x_i,\quad y_{i,1}=p^{d_i}z_i.
+\]
+Assume T is nonzero. Independent nonzero row scalings multiply every coordinate by the same scalar, as does a common change of multiplicity coordinates; thus they preserve the primitive word line. The determinant of a common multiplicity change acts squared.
+
+First use a fixed basis e,f of the reference plane and ignore the local tests. The corresponding central tensor is nonzero because the actual tests differ by invertible rational changes in each slot. Apply [[file:../C1324/report--balancing-general.org][Lemma C]] to N_i=Z_p v_i⊗Z_p² with capacity one. The determinant is multilinear, so some minimizing choice can be made among the pure generators v_i⊗e and v_i⊗f. Its nonzero determinant uses each of e and f exactly m times: the two resulting m-tuples of v_i are bases over Q_p.
+
+Lemma C supplies integer weights w_i such that the scaled pure vectors form a basis of the sum of the scaled N_i. Put Λ=Σ_i Z_p p^{w_i}v_i. This sum is Λ⊗Z_p², so the two selected m-tuples are each bases of Λ. A common change of multiplicity coordinates and a permutation of slots therefore give
+\[
+ \begin{pmatrix}I_m\\ U\end{pmatrix},\qquad U\in\operatorname{GL}_m(\mathbf Z_p).
+\]
+Conversely each such matrix has a central word equal to a unit, so its central tensor is primitive. All arguments here concern the multilinear component, which is unchanged as a rational line by the row scalings.
+
+* A uniform content bound for the fixed input
+:PROPERTIES:
+:ID: org:01a23e7e-006f-74cf-a1b6-2f16ce1930f1
+:ADDED: [2026-12-03 Thu 17:39]
+:END:
+Pass temporarily to a finite unramified extension whose residue field has more than 2m elements. Choose one integral vector z whose reduction is transverse to every x_i, and complete it to a basis (e,z). Write x_i=a_i e+b_i z; each a_i is a unit. Let I and J be the two complementary sets of slots whose v_i form bases modulo p.
+
+Use z as the second unscaled test in every slot. In the word with second tests exactly on I, row operations separating the e and z factors give the unit determinant
+\[
+ \pm\det(v_I)\det(v_J)\prod_{j\in J}a_j.
+\]
+After inserting the depths this coordinate has valuation Σ_{i∈I}d_i. Swapping I and J gives valuation Σ_{j∈J}d_j. Hence the content exponent c of the actual tensor satisfies
+\[
+ c\leq\min\left(\sum_{i\in I}d_i,\sum_{j\in J}d_j\right)\leq B.
+\]
+Changing the transverse test from z_i to z uses an integral unimodular change fixing x_i, including after the depth scaling, so it preserves the tensor content. The unramified extension does not change the valuation of any original coordinate. Thus the bound descends to the original ring. For a particular reduction of U, minimizing the displayed smaller sum over all partitions into two mod-p bases can improve B.
+
+If two normalized matrices agree modulo p^{B+1}, their actual word tensors do too. A tensor with content c ≤ B has the same content as its neighbor, and dividing by p^c gives the same primitive reduction modulo p. Therefore B+1 digits of each remaining scalar suffice for coverage.
+
+* Compact normal form
+:PROPERTIES:
+:ID: org:01a23e7e-006f-74cf-a1b6-2f1519299108
+:ADDED: [2026-12-03 Thu 17:39]
+:END:
+Permute the second set of rows so U has a unit diagonal: its determinant is a unit, so at least one determinant term is a unit. Scale these rows by units to make the diagonal one. The primitive reduction is locally constant on nonzero tensors, and the unit determinant condition is open. Thus, if necessary, perturb off-diagonal zero entries by arbitrarily high powers of p, preserving the reduction and the unit diagonal and determinant.
+
+For this full-support matrix set a_ij=v_p(U_ij), and choose a root, labeled m. Let w_i be the shortest directed-path distance from i to m, with w_m=0. All weights are nonnegative. Select a shortest-path arborescence toward m, resolving ties by shortest hop count. Conjugating by D=diag(p^{w_i}) as D^{-1}UD sends the valuation of entry (i,j) to a_ij+w_j−w_i, which is nonnegative and is zero on the chosen tree. The conjugation is realized by row scalings of the two bases and a common change of multiplicity coordinates; it preserves the primitive line, unit diagonal, and determinant. Finally conjugate by a diagonal matrix of units, chosen recursively along the tree, to make every tree entry one.
+
+The diagonal and the m−1 tree entries are fixed, leaving (m−1)² integral scalars. Enumerate the finite slot partitions and tree choices. With root m, its row contains m−1 free scalars, while the other m−1 rows contain m−2 each. Keeping the root row unrestricted leaves (m−1)(m−2) scalar residues. Keeping one further scalar unrestricted leaves (m−1)(m−2)−1. For m=5 these are 12 and 11, respectively. Approximation of a detecting normalized matrix to B+1 digits preserves its unit determinant and primitive reduction, proving coverage.
+
+* Exact pencil and row calculation
+:PROPERTIES:
+:ID: org:01a23e7e-006f-74cf-a1b6-2f14636fc4ec
+:ADDED: [2026-12-03 Thu 17:39]
+:END:
+Fix the finite scalar residues using integral representatives. Let s be the remaining scalar and r the unrestricted root row. The tensor is bilinear in these choices and can be written T(s,r)=M(s)r, with M(s) a word-coordinate matrix linear in s. Homogenizing the pencil adds s=∞, where the varying multiplicity row is its leading coefficient. These parameters may produce singular U or lie outside the normalized integral chart. They are legitimate association matrices when their tensor is nonzero, but their content need not be bounded by B. Compute their actual saturated word lines rather than dividing by a presumed bounded content. A zero tensor itself supplies no class.
+
+For a fixed pencil parameter, the reductions of all primitive nonzero tensors M(s)r span the reduction of the saturated image of M(s). To compute the span over all s∈P¹(Q_p), take r₀ generically independent columns of M and form their homogeneous Plücker coordinates. Divide their common polynomial factor over Q_p and their common scalar p-content. The resulting homogeneous binary forms F have degree d≤r₀ and no common projective zero over an algebraic closure. Their nonzero reduction determines the reduced saturated generic image by contraction with (r₀−1)-covectors.
+
+At the root evaluate F at every point of P¹(F_p); retain a basis of these value vectors and recurse only into common-zero residue discs. On an affine disc evaluate all p residue values, retain a basis, and recurse only at common zeros. Ordinary nonzero values represent saturated images at nearby full-rank rational parameters. A rank-drop image is contained in the limiting generic plane; conversely the latter is already in the span of nearby full-rank fibers. The same continuity argument accounts for the projective point at infinity. Thus these limiting planes add no false residual directions.
+
+The recursion is finite, including at p=2. If the reduced forms have a common zero of multiplicity μ at a disc center, substitute x=a+py and divide by the largest common p-power of all resulting coefficients. The coefficient of degree μ shows that the removed exponent is at most μ; after division the new reduction has degree at most μ. The sum of child multiplicities is therefore bounded by the parent's multiplicity. At each depth there are at most d active discs. Homogeneous Bézout identities over Q_p, cleared of denominators, give some R and N with p^R X^N and p^R Y^N in the integral ideal generated by the coordinates of F. Consequently min_i v_p(F_i(X,Y))≤R for every primitive (X,Y), and every base-disc step increases the removed content. There are at most 1+dR visited nodes. If M is identically zero, the pencil contributes nothing.
+
+The resulting span can be compared with the chosen proper-product and existing association subspace modulo p. This decides generation modulo p for the fixed local input. It does not assert that an arbitrary higher-power lattice quotient is determined by this mod-p span alone.
