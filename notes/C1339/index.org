@@ -555,3 +555,30 @@ The global saturation bound stays queued after the numerical test.
 Budget about one and a half hours.
 
 [2026-12-04] [[file:report--bsd-recognition.org][BSD-style recognition targets, precision and cost]]. For reduced heights 10, 100 and 1000 there are 13, 29 and 491 candidate centers per octave after all dyadic shifts and five-primary choices. Six relative regulator digits cover the first two heights together; seven cover the third. The uniform log-mantissa chance bound across all three tests is 0.000872, or below 0.000972 including the planned measurement-failure allowance. Paper B and the interval AGM give the analytic numerator to sufficient precision. The [[file:stage4d-recognition/recognize.py][interval comparator]] awaits a regulator measurement. The report gives per-entry tolerances, conditional fibre costs and the predicted height-10 regulator centers.
+
+* TODO Stage 4e: level-3 theta route on J(X) for the diagonal heights
+:PROPERTIES:
+:ADDED: [2026-12-04 Fri 12:50]
+:ID: org:01a242ca-d019-736d-b368-058d4f3f7721
+:END:
+
+Tavis approved 2026-12-04. Stage 4d accepted (768ba150d): 6 regulator
+digits are needed, but the E^5 fibre evaluator costs about 10^5
+core-years. Change coordinates instead of computing harder.
+1. On J(X) with its principal polarization, the sum divisor F+F is in
+   class 3Θ (d+ = 2). Recover its section as a level-3 theta combination
+   (3^5 = 243 coefficients) by exact linear recovery, Ergodis first, in
+   algebraic level-3 coordinates (via the isogeny to E^5 or the
+   plane-cubic models). Certify it.
+2. Write ⟨A,A⟩ and ⟨B,B⟩ through J(X) with this section, including the
+   structure-leads L4 Néron–Tate corrections and the Bloch–Beilinson
+   term, consistently with Stage 4a and Stage 4b normalizations. Prove
+   the reduction.
+3. Pilot: measure the cost per point and the variance of the resulting
+   integrand (numerics labelled nonrigorous), and re-estimate the cost
+   of 6 digits.
+4. Check whether a 3-isogeny between J(X_z) and J(X_w) (z and 729/z are
+   Fricke-related on X_0(3)) gives the same simplification for ⟨A,B⟩.
+Gate: report with certified section, proved reduction, pilot numbers and
+cost; go/no-go. Budget about three hours; report heavy before any run over
+about 15 minutes or 4 GiB. Custom kernels follow the standing rules.
