@@ -110,3 +110,13 @@ G2.2, and G2.3, gives the norm formula at their first use, and
 identifies which passage to the height uses each. The verification
 guides use the same conditions. The proposals for a separate paper
 and a full external computational audit exceed this checkpoint.
+
+The [[file:review--exceptional-model-and-frame.md][final independent PDF-only referee report]]
+on =a72788dbc= also recommends major revision. It identifies no
+contradiction in the stated cohomological argument. Its principal
+requests at eleven are to construct the simultaneous model, verify
+the arithmetic specialization with local intersection lengths, and
+identify the rational mixed section with the continued potential
+including its base factor. These are open proof obligations. The
+release replay reproduced the reviewed PDF byte for byte; neither
+referee audited the numerical bundles. G2 at eleven did not close.
