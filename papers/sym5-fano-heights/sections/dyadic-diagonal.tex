@@ -19,8 +19,8 @@ the boundary \(v(z+27)=4\) and centres of both anchor sections.
 \end{lemma}
 \begin{proof}
 Use the short coefficients \(A,B\) of each curve and put
-\(u^{12}=\Delta_{\rm short},\ U=u^2,\ a=A/U^2,\ b=B/U^3\).
-Adjoin \(u\), a square root \(h\) of \(4b\), the markings and the
+\(\rho^{12}=\Delta_{\rm short},\ U=\rho^2,\ a=A/U^2,\ b=B/U^3\).
+Adjoin \(\rho\), a square root \(h\) of \(4b\), the markings and the
 torsion coordinates used below to the generic field, and take the
 normalization in a common finite extension. The base is excellent,
 so this cover is finite. All choices are allowed. The identities
@@ -33,7 +33,7 @@ horizontal divisors \(z=5,-27\). Indeed \(z+3=8(2T-3)\) and
 Lemma~\ref{lem:ternary-diagonal-chart} put \(a^3\) in
 \(2\mathbf Z_2[T,1/z]\). Thus \(a/\pi\) is integral for
 \(\pi^3=2\), and \(h\) reduces to one at every geometric point over
-two. The substitution \(y_{\rm short}/u^3=Y+h/2\) gives the claimed
+two. The substitution \(y_{\rm short}/\rho^3=Y+h/2\) gives the claimed
 equation, with discriminant one as a polynomial identity. In
 particular the normalized equation exists also where \(U=0\);
 the abscissa equality describes its generic change of coordinates.
@@ -80,6 +80,14 @@ point. The finite \'etale three-torsion splits after finite cover,
 and reduction of that abscissa is zero. The line therefore has
 closed points \(O,(0,0),(0,1)\), precisely \(E_0[1-\zeta]\).
 \end{proof}
+
+The finite flat kernel determines the polarized product and the star
+maps. To control the based cycles we also need the reductions of
+the orbit translations: their coordinates come from two points of
+the raw marked line. The minimal-class argument then gives finitely
+many possible cycles, and the Chow map identifies their successive
+anchor limits. The last step uses five independent abscissae to
+read the order of the normalized function on this disk.
 
 \begin{proposition}[Uniform dyadic support of the based diagonal traces]
 \label{prop:dyadic-diagonal-support}
@@ -160,7 +168,7 @@ An affine integral good point of the root would satisfy
  v(y_{\rm short})\ge v(\Delta_R)/4-1
  =2+3e/2+q/2\ge10
 \]
-by \(y_{\rm short}=u^3(Y+h/2)\). Thus both raw points reduce to
+by \(y_{\rm short}=\rho^3(Y+h/2)\). Thus both raw points reduce to
 the origin for either sign of \(s\). The five raw coordinates of
 \(\ell_0\) are \((A,A,B,B,0)\); label changes take differences up to
 two-torsion triangle constants. Subtracting the raw base and applying
@@ -185,8 +193,8 @@ unordered pairs: a trivial permutation action would embed the
 simple group in a product of groups of order 24. Its affine
 translations were bounded above. Lemma~\ref{lem:diagonal-product-support}
 therefore gives weight one on each component and a finite list of
-translated subgroup graphs. All their entries, translations and star
-rows belong to the constant residue field after algebraic closure.
+translated subgroup graphs. All graph entries, translations and star rows in these lists are
+defined over \(\overline{\mathbf F}_2\).
 Proper pushforward counts the generic degree of each restricted
 map, including inseparable degree, and adds coincident cycles.
 
@@ -262,11 +270,23 @@ of the cover the evaluated inverted points are generic on
 the good special fivefold; each contributes the Gauss order
 of \(F_A\). Good models and their Gauss points are identified
 after a common extension, and the order is normalized by
-\(v(2)=1\). The norm therefore gives \(32n\) times the original
-order, also at an anchor with branch multiplicities. At the two
-targets \(z=-11\) and \(w=-729/11\) the parameters satisfy
-\(v(z+27)=v(w+27)=4\). The target functions have dyadic order
-zero by Lemma~\ref{lem:dyadic-valuation}. The reciprocal frame
-divides the second order by the full degree 243. This proves
-both scalar equalities.
+\(v(2)=1\). More explicitly, let \(g\) be the evaluated inversion
+norm on the cover. At a geometric parameter \(z_0\) all its values
+are units for the horizontal parameter valuation, including at the
+anchors. Taking the determinant of multiplication on the finite
+fibre gives
+\[
+ v\bigl(N(z_0)\bigr)=\sum_{P\mid z_0} e_P\,v\bigl(g(P)\bigr)
+      =32n\,v_{\rm G}(F_A|_{z_0}),\qquad \sum_{P\mid z_0}e_P=n .
+\]
+Here \(e_P\) is the length at the geometric point of the cover
+fibre, and \(v\) on its coefficients is the normalized dyadic
+valuation. For \(w=729/z\) one has \(w+27=27(z+27)/z\), so the
+reciprocal parameter preserves this disk. At the two targets
+\(z=-11\) and \(w=-729/11\) both orders of the parameter plus
+27 are four. Equation~\eqref{eq:normalized-trace-function}, using
+Lemma~\ref{lem:dyadic-valuation}, sets the old target functions'
+dyadic orders to zero. The rational-tensor reciprocal frame
+divides the second Gauss order by the full isogeny degree 243.
+This proves both scalar equalities.
 \end{proof}
