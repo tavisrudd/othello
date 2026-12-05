@@ -1,0 +1,104 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 6,
+    "proposed_plan": {
+      "name": "generic-sparse-exception-dnf",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "factor_value",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "op": "not"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 6
+  },
+  "field": 11,
+  "parameters": [
+    {
+      "factor_value": 0,
+      "parameter": 0,
+      "partition": "train",
+      "rank": 200
+    },
+    {
+      "factor_value": 0,
+      "parameter": 1,
+      "partition": "train",
+      "rank": 185
+    },
+    {
+      "factor_value": 0,
+      "parameter": 2,
+      "partition": "holdout",
+      "rank": 185
+    },
+    {
+      "factor_value": 7,
+      "parameter": 3,
+      "partition": "train",
+      "rank": 210
+    },
+    {
+      "factor_value": 9,
+      "parameter": 4,
+      "partition": "train",
+      "rank": 210
+    },
+    {
+      "factor_value": 0,
+      "parameter": 5,
+      "partition": "holdout",
+      "rank": 204
+    },
+    {
+      "factor_value": 7,
+      "parameter": 6,
+      "partition": "train",
+      "rank": 210
+    },
+    {
+      "factor_value": 9,
+      "parameter": 7,
+      "partition": "train",
+      "rank": 210
+    },
+    {
+      "factor_value": 1,
+      "parameter": 8,
+      "partition": "holdout",
+      "rank": 210
+    },
+    {
+      "factor_value": 5,
+      "parameter": 9,
+      "partition": "holdout",
+      "rank": 210
+    },
+    {
+      "factor_value": 6,
+      "parameter": 10,
+      "partition": "holdout",
+      "rank": 210
+    },
+    {
+      "factor_value": 7,
+      "parameter": "infinity",
+      "partition": "holdout",
+      "rank": 210
+    }
+  ]
+}

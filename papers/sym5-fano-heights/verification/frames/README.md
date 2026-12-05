@@ -80,8 +80,14 @@ on relative degree five and moving the second base one-form past the
 first relative five-form give two minus signs. The abscissa cover has
 32 sheets and the projector contributes its denominator once.
 
-**Conditional on G2.2.** The normalized intersection on the arithmetic
-probe then gives $`m=32\cdot3840\,c_+`$. The recurrence checks
+**Proved for the arithmetic probe.** Every geometric source-pair branch
+on the smooth open has length one. The four puncture exclusions and
+deck cancellation of the rational chart factors give total horizontal
+degree $`6m`$ on the root cover. The [open certificates](../exceptional-open/README.md)
+check the cubic pencil and the four-coordinate degrees.
+
+**Conditional on G2.1 and G2.2.** Comparing this degree to the
+intersection of the translated closures on the compact model gives $`m=32\cdot3840\,c_+`$. The recurrence checks
 $`c_+\equiv144\pmod{11^{90}}`$. With the proven horizontal degree
 bound this isolates $`m=17\,694\,720`$.
 

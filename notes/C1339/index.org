@@ -1070,17 +1070,21 @@ The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends maj
 :ADDED: [2026-12-04 Fri 21:50]
 :END:
 
-December 5 review checkpoint. [Proved on the specified model] The
-two marked classes at eleven have compact lifts and the required
-restrictions at all four punctures. The characteristic-zero incidence
-graph accounts for the horizontal multiplicities, and the primitive
-quotient has zero offset at the target section. [Conditional] The
-arithmetic exceptional intersection and the base factor of the
-normalized mixed function still have to be identified. G2 at eleven
-remains open after the two approaches. The [[file:report--exceptional-marked-restrictions.org][proofs, normalization test and mystery ledger]]
-record the finite result. The [[file:review--exceptional-model-and-frame.md][final PDF-only referee]]
-recommends major revision on the remaining geometric identifications.
-The release gate passes with G2 and G3 retained.
+December 5, G2 at eleven. [Proved] On the smooth exceptional open
+each geometric incidence branch of each marked surface pair has
+length one for the independent adapted probe. It lifts uniquely on
+the strict henselian arithmetic trait. All four punctures are avoided
+on the arithmetic probe, and its signed horizontal degree is six times
+the primitive exceptional order. Coincident images contribute all their
+branches with residue degrees. The [[file:report--exceptional-marked-restrictions.org][triage, proof and mystery ledger]]
+rank the remaining tests for G2.1–G2.3. The [[file:../../papers/sym5-fano-heights/verification/exceptional-open/README.md][exact bundle]]
+certifies geometric smoothness and the prime-to-eleven degrees.
+[Conditional] The common proper model, the comparison with translated
+closures on its Tate strata, and the normalized family scalar
+remain open. The height proposition retains G2 and G3. The
+[[file:review--exceptional-arithmetic-final.md][final PDF-only referee]] finds no missing arithmetic puncture or factor
+and requests specialist verification of the logarithmic argument. The
+release check reproduced the reviewed PDF and passed.
 
 The regulator enclosure for the named cycles assumes the following
 geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently

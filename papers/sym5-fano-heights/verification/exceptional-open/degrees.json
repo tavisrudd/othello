@@ -1,0 +1,448 @@
+{
+  "prime": 11,
+  "scales": [
+    6,
+    2
+  ],
+  "group_elements_and_omissions": 19200,
+  "native_rank_queries": 880,
+  "degree_frequencies": {
+    "4320": 2400,
+    "7776": 9600,
+    "8928": 7200
+  },
+  "rows": [
+    {
+      "retained_signs": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        720,
+        720,
+        720,
+        720,
+        720,
+        720
+      ],
+      "native_row_selection_residues": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "degree": 4320,
+      "degree_mod_11": 8
+    },
+    {
+      "retained_signs": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1872,
+        1296,
+        1296,
+        1296,
+        1296,
+        1872
+      ],
+      "native_row_selection_residues": [
+        2,
+        9,
+        9,
+        9,
+        9,
+        2
+      ],
+      "degree": 8928,
+      "degree_mod_11": 7
+    },
+    {
+      "retained_signs": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1872,
+        1296,
+        1296,
+        1872,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        2,
+        9,
+        9,
+        2,
+        9
+      ],
+      "degree": 8928,
+      "degree_mod_11": 7
+    },
+    {
+      "retained_signs": [
+        -1,
+        1,
+        1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1872,
+        1872,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        2,
+        2,
+        9,
+        9
+      ],
+      "degree": 8928,
+      "degree_mod_11": 7
+    },
+    {
+      "retained_signs": [
+        -1,
+        1,
+        1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1872,
+        1872,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        2,
+        2,
+        9,
+        9
+      ],
+      "degree": 8928,
+      "degree_mod_11": 7
+    },
+    {
+      "retained_signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1872,
+        1296,
+        1296,
+        1872,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        2,
+        9,
+        9,
+        2,
+        9
+      ],
+      "degree": 8928,
+      "degree_mod_11": 7
+    },
+    {
+      "retained_signs": [
+        1,
+        -1,
+        1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1872,
+        1296,
+        1296,
+        1296,
+        1296,
+        1872
+      ],
+      "native_row_selection_residues": [
+        2,
+        9,
+        9,
+        9,
+        9,
+        2
+      ],
+      "degree": 8928,
+      "degree_mod_11": 7
+    },
+    {
+      "retained_signs": [
+        1,
+        1,
+        -1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1296
+      ],
+      "native_row_selection_residues": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "degree": 7776,
+      "degree_mod_11": 10
+    },
+    {
+      "retained_signs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "group_elements_and_omissions": 1200,
+      "row_selection_determinants": [
+        720,
+        720,
+        720,
+        720,
+        720,
+        720
+      ],
+      "native_row_selection_residues": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "degree": 4320,
+      "degree_mod_11": 8
+    }
+  ]
+}

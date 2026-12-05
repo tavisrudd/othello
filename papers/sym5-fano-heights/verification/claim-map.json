@@ -308,5 +308,25 @@
     "cautions": "Determining the base factor and support of the target scalar requires the frame normalization.",
     "statement_sha256": "6a29279a21e701c36bafee56acee08c20018f339934fc8ec0d88ad64991cac55",
     "terminal_sha256": null
+  },
+  "prop:exceptional-open-lengths": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Parametrized signed mixed incidence on the positive exceptional sheet over the Gauss trait at eleven.",
+    "hypotheses": "Independent residual probe coefficients, original short abscissae, all four punctures removed, marked sources and unit twists split on étale covers.",
+    "conclusion": "Each geometric source-pair branch on the open has local length one and lifts étale over the valuation ring. Proper pushforwards include coincident branches and residue degrees.",
+    "cautions": "The assertion is local on the smooth open. The horizontal intersection proposition deals separately with all four omitted points.",
+    "statement_sha256": "8a1f5444a8e23ffc25f918d20b6cc7e3e3054c07b9496ef38beb202184c240b6",
+    "terminal_sha256": null
+  },
+  "prop:exceptional-horizontal-intersection": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The horizontal signed divisor of the adapted abscissa probe on the normalized root cover of the arithmetic blowup at eleven.",
+    "hypotheses": "Positive exceptional sheet, independent Gauss coefficients, full marked transports, original short abscissa, and the normalized sixth-root cover.",
+    "conclusion": "The four arithmetic punctures give no source-pair incidence. Rational chart factors cancel and the horizontal intersection degree is six times the primitive exceptional order.",
+    "cautions": "Identifying this signed arithmetic degree with the compact translated-closure pairing still uses the common model and its Tate orbit conditions. The normalized family function has a separate base factor.",
+    "statement_sha256": "5d9d8fb194d989e75707b6ef2af6f1e572e61403f6167d2889743e5a04eb6217",
+    "terminal_sha256": null
   }
 }

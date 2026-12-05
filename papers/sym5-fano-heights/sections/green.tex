@@ -31,18 +31,17 @@ At every point over \(0,\infty\) use a split projective regular
 Mumford model adapted to all the effective summands, with embedded
 vertex stars and reduced simple normal-crossings fibre. Take horizontal
 closures with the proper pushforward multiplicities.
-\item[\textbf{G2.2}] On the arithmetic probe of Comparison~2,
-\(r^6=z+27\), use independent residual abscissa parameters.
-For each marking and signed summand, specialization of its horizontal
-incidence gives the open intersection of the corresponding closures
-on the common model, with the local lengths and residue degrees.
-At each potentially good puncture the limiting supports of each source
-on \emph{every} incident arithmetic trait lie in the fixed finite union
-of surfaces used for avoidance. There is no additional puncture or chart
-contribution to the signed degree. Thus the arithmetic horizontal
-intersection with the exceptional curve on the root cover is the
-signed open incidence degree there. Normalize all further cover
-traces by degree, and divide this intersection by six on descent.
+\item[\textbf{G2.2}] On the common model of G2.1, split the point
+sheets of the independent probe of Comparison~2. Use the actual
+proper pushforwards. At each Tate fibre suppose the point translation
+and inversion extend to the model and act on its toric strata.
+For every effective marked summand the intersection of its closure
+with the orbit of a \(k\)-cell has dimension at most \(2-k\).
+Use strata and unshifted supports defined before choosing the
+independent residual translation, so its image on each orbit is
+generic. Normalize traces on refinements by degree. These conditions
+compare the intersection of translated closures with the arithmetic
+horizontal degree of Proposition~\ref{prop:exceptional-horizontal-intersection}.
 \item[\textbf{G2.3}] Let \(F\) be the rational deck norm-one family
 frame of the continued mixed potential, \(a\) the five-abscissa map,
 and \(G\) the primitive horizontal abscissa quotient in the short
@@ -67,6 +66,10 @@ must have the stated proper transports, including multiplicities.
 \end{enumerate}
 Proposition~\ref{prop:exceptional-marked-classes} identifies the
 ordinary classes and constructs their compact lifts.
+Proposition~\ref{prop:exceptional-open-lengths} treats the arithmetic
+specialization of each effective incidence over the smooth open.
+Proposition~\ref{prop:exceptional-horizontal-intersection} identifies
+the full arithmetic horizontal degree on the sixth-root cover.
 On G2.1, Proposition~\ref{prop:exceptional-marked-boundary} and
 Lemma~\ref{lem:exceptional-boundary-comparison} identify the closure
 pairing with their compact cup. G2.2 compares this pairing, with
@@ -146,7 +149,7 @@ Isolate the cusp exponent by lattice exclusion; add
 \input{sections/green-continuation}
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
-\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
+\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-open-lengths,prop:exceptional-horizontal-intersection,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
 Assume the mixed boundary and diagonal frame hypotheses
 G2 and G3 of Table~\ref{tab:height-status}. Then for the
 two named cycles the following midpoints enclose the Haar means \(r_{ij}\), the archimedean

@@ -88,8 +88,8 @@
   },
   "CG": {
     "citation": "CG",
-    "pinpoint": "Section 13",
-    "used": "Image and degree of the ordered difference on the Fano surface",
+    "pinpoint": "Section 13, in particular Proposition 13.1",
+    "used": "Minimal cohomology class of the based Fano surface, and image and degree of its ordered difference.",
     "conventions": [
       {
         "aspect": "variety",

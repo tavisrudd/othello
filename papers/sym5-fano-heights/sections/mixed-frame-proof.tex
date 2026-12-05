@@ -5,8 +5,8 @@ parameter line over \(11\) on the branch \(u\equiv7\pmod {11}\).
 Write \(m=\operatorname{ord}_{E_+}G\) and
 \(U=E_+\setminus\{0,5,-27,\infty\}\), with coordinate \(z\).
 The ordinary Leray classes and their compact lifts live on \(U\).
-The horizontal closures use the common model in G2.1. For their
-intersection to give \(m\) one needs the arithmetic comparison G2.2;
+The horizontal closures use the common model in G2.1. To identify their
+compactified pairing with the arithmetic degree one also uses G2.2;
 G2.3 enters when converting \(m\) to a height.
 \begin{proposition}[Marked classes on the exceptional open]
 \label{prop:exceptional-marked-classes}
@@ -79,25 +79,27 @@ forgetting supports that maps under Frobenius minus \(q^3\) to the
 defect of the initial lift. This constructs the stated eigenlift.
 \end{proof}
 
-\smallskip\noindent\emph{Ordinary incidence and the parabolic cup.}
-The adapted probe on the sixth-root cover \(r^6=z+27\) is
-\[
- Z_j=(z-5)r^2(a_jr^4+b_j),\qquad 1\leq j\leq5,
-\]
-with independent parameters. Its residual abscissae are generic in
-the good charts at \(z=5,-27\), and in the identity tori at zero
-and infinity. At a \(k\)-cell of an adapted Tate subdivision the
-ambient orbit has dimension \(5-k\), while each effective surface
-closure meets it in dimension at most \(2-k\). Thus the bad residual
-translations have dimension at most \(4-2k<5-k\). A single generic
-choice avoids the finitely many bad loci for all signed summands and
-all punctures. This proves avoidance for effective closures, before
-forming their signed difference. Proper pushforward and refined
-specialization then identify the open intersection with the signed
-incidence count, including multiplicities. On the root cover the
-exceptional self-intersection is \(-6\); deck symmetry gives zero
-order on the strict transform, so the horizontal incidence has degree
-\(6m\), and division by the cover degree returns \(m\).
+\input{sections/exceptional-open-lengths}
+
+\input{sections/exceptional-horizontal-intersection}
+
+\smallskip\noindent\emph{From arithmetic incidence to the translated closures.}
+On the open, pulling the point diagonal back to each source pair and
+pushing forward gives the local sum of
+Proposition~\ref{prop:exceptional-open-lengths}. A ramified auxiliary
+curve cover multiplies the local lengths by its ramification indices;
+the degree-normalized trace with residue degrees recovers that sum.
+Proposition~\ref{prop:exceptional-horizontal-intersection} gives
+the arithmetic degree and avoidance at the potentially good fibres.
+On the compactification of G2.1, an intersection of the two translated
+closures can also lie in a Tate orbit. Under G2.2 the orbit of a
+\(k\)-cell has dimension \(5-k\), and each effective surface meets
+it in dimension at most \(2-k\). The residual translations making
+two such pieces meet have dimension at most \(4-2k<5-k\). Thus a
+generic translation misses all of these pieces on the common model.
+The compact intersection of the translated closures now has precisely
+the arithmetic open contributions. This last use of the orbit action
+and strata concerns the compactified pairing.
 
 \begin{proposition}[Restrictions on the four exceptional fibres]
 \label{prop:exceptional-marked-boundary}
@@ -262,7 +264,7 @@ negative of the second surface; inversion acts by \(-1\) on five odd
 elliptic factors. In the sixfold cup, moving the second base one-form
 past relative degree five gives another minus sign. Hence
 \begin{equation}\label{eq:mixed-degree-cup}
- m=32N c_+.
+ m=32N c_+ \qquad\text{under G2.1 and G2.2}.
 \end{equation}
 The trace and residues are divided by the degree of every splitting
 cover, including ramification in local residue coordinates.
@@ -380,13 +382,10 @@ between zero and \(\deg_u P\). Apply the same argument to
 \(P(-u,Z)\) and subtract.
 \end{proof}
 
-The lemma bounds the primitive horizontal quotient. The comparison
-with the arithmetic intersection and the vertical divisor of the
-normalized target section still uses G2.
-By \eqref{eq:mixed-degree-cup},
-\(m\equiv32N\cdot144\pmod{11^{90}}\), and
-\(2(B+32N\cdot144)<11^{90}\). Therefore
-\(m=17\,694\,720\).
+Under G2.1 and G2.2, \eqref{eq:mixed-degree-cup} gives
+\(m\equiv32N\cdot144\pmod{11^{90}}\). Since
+\(2(B+32N\cdot144)<11^{90}\), these hypotheses and the independent
+degree bound give \(m=17\,694\,720\).
 
 \begin{lemma}[The primitive quotient at the target section]
 \label{lem:mixed-target-order}
@@ -451,8 +450,8 @@ It is then a constant of square one.
 
 Under G2.3, \(h_{\rm base}=\pm1\). The lemma gives
 \(16v_{11}(\lambda_{AB})=m\), hence
-\(v_{11}(\lambda_{AB})=1\,105\,920\) under the arithmetic incidence
-comparison. Its support at all other primes is the further assumption
-in G2.3. With both conditions the mixed correction in
+\(v_{11}(\lambda_{AB})=1\,105\,920\) under G2.1--G2.3.
+Unit order at the other primes is the support assumption in G2.3.
+Under G2.1--G2.3 the mixed correction in
 \eqref{eq:matrix} is
 \(+v_{11}(\lambda_{AB})\log 11/(2N)=+144\log 11\).

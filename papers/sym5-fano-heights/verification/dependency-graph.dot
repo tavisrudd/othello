@@ -49,6 +49,15 @@ digraph dependencies {
   "prop:eleven-mean" -> "lem:marked-squares" [label="uses"];
   "prop:eleven-mean" -> "lem:three-division-mean" [label="uses"];
   "prop:eleven-mean" -> "walls" [label="evidence"];
+  "prop:exceptional-horizontal-intersection";
+  "prop:exceptional-horizontal-intersection" -> "prop:exceptional-open-lengths" [label="uses"];
+  "prop:exceptional-horizontal-intersection" -> "prop:marked-source-specialization" [label="uses"];
+  "prop:exceptional-horizontal-intersection" -> "lem:diagonal-product-support" [label="uses"];
+  "prop:exceptional-horizontal-intersection" -> "lem:diagonal-identity-vertex" [label="uses"];
+  "prop:exceptional-horizontal-intersection" -> "Rudd" [label="imports"];
+  "prop:exceptional-horizontal-intersection" -> "CG" [label="imports"];
+  "prop:exceptional-horizontal-intersection" -> "HolmesMolchoOrecchiaPoiret" [label="imports"];
+  "prop:exceptional-horizontal-intersection" -> "MolchoWise" [label="imports"];
   "prop:exceptional-marked-boundary";
   "prop:exceptional-marked-boundary" -> "lem:marked-squares" [label="uses"];
   "prop:exceptional-marked-boundary" -> "lem:diagonal-identity-vertex" [label="uses"];
@@ -60,6 +69,10 @@ digraph dependencies {
   "prop:exceptional-marked-classes" -> "lem:parabolic-cycle-lift" [label="uses"];
   "prop:exceptional-marked-classes" -> "prop:marked-source-specialization" [label="uses"];
   "prop:exceptional-marked-classes" -> "CCMSpecialization" [label="imports"];
+  "prop:exceptional-open-lengths";
+  "prop:exceptional-open-lengths" -> "prop:exceptional-marked-classes" [label="uses"];
+  "prop:exceptional-open-lengths" -> "Rudd" [label="imports"];
+  "prop:exceptional-open-lengths" -> "exceptional-open" [label="evidence"];
   "prop:fano-saturation";
   "prop:fano-saturation" -> "lem:based-markings" [label="uses"];
   "prop:fano-saturation" -> "prop:local-leading-factors" [label="uses"];
@@ -73,6 +86,8 @@ digraph dependencies {
   "prop:green-heights" -> "prop:cm-anchor" [label="uses"];
   "prop:green-heights" -> "prop:marked-source-specialization" [label="uses"];
   "prop:green-heights" -> "prop:exceptional-marked-classes" [label="uses"];
+  "prop:green-heights" -> "prop:exceptional-open-lengths" [label="uses"];
+  "prop:green-heights" -> "prop:exceptional-horizontal-intersection" [label="uses"];
   "prop:green-heights" -> "prop:exceptional-marked-boundary" [label="uses"];
   "prop:green-heights" -> "lem:mixed-horizontal-degree" [label="uses"];
   "prop:green-heights" -> "lem:mixed-target-order" [label="uses"];

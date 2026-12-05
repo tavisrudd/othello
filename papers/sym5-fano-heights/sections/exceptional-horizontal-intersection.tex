@@ -1,0 +1,205 @@
+\begin{proposition}[The arithmetic horizontal intersection at eleven]
+\label{prop:exceptional-horizontal-intersection}
+\coverage{absent}\uses{prop:exceptional-open-lengths,prop:marked-source-specialization,lem:diagonal-product-support,lem:diagonal-identity-vertex}\imports{Rudd,CG,HolmesMolchoOrecchiaPoiret,MolchoWise}
+Use the Gauss trait, the positive sheet and the parametrized summands
+of Proposition~\ref{prop:exceptional-open-lengths}. Normalize the blowup of \(\mathbf P^1_D\)
+at \((11,u^2-5)\) in \(r^6=z+27\). On this cover write \(H=G(u,(z-5)r^2(ar^4+b))\), with the
+substitution made coordinatewise, and let \(D_h\) be the horizontal
+part of \(\operatorname{div}H\). For every marking and signed summand
+no horizontal source-pair incidence of the adapted probe specializes
+to the four removed fibres. The potentially good targets there use the
+short abscissae \(X/(z-5)\) and \(X/r^2\), respectively at \(5,-27\).
+The intersection of \(D_h\) with the lifted positive exceptional curve
+is the signed sum of the open local lengths with their residue degrees,
+and equals \(6\operatorname{ord}_{E_+}G\). Divide by six on descent.
+\end{proposition}
+\begin{proof}
+At the chordal junction put \(d=z-5\). There
+\(d(u^2-5)=-704\), \(w-5=-u^2d/z\), and \(3u/z\) is a unit.
+After adjoining \(\sqrt d\) and unit square roots the two chordal
+parameters differ by a unit with fixed closed reduction. Every trait
+through this junction coming from a smooth characteristic-zero source
+maps to the corresponding chordal trait for each marking. The
+arithmetic secant argument in the proof of the chordal order in the paragraph
+``The chordal anchor at eleven'' of Comparison~3 applies before the final elliptic
+transport. Its normalized secants lift for arbitrary contact with the
+chordal divisor. They supply the based image of \(W_2(C)\) of full
+polarization degree \(240\) in the root fifth power. Positivity
+exhausts the proper effective limit on every such trait. In particular
+this argument bounds each of the four marked supports individually.
+The normalized isogeny extends on the good models; on the reciprocal
+side the change of scale on normalized abscissae is multiplication by
+\((w-5)/((3u/z)^2d)\), a unit on the junction chart. Thus the transported
+surfaces have a fixed finite list of limiting supports there. The
+probe in the common abscissa \(X/d\) has five independent residues
+\(r^2(a_jr^4+b_j)\), where \(r^6=32\) at the junction.
+
+At the five-cusp point take \(r^6=z+27\) over a strict henselian
+coefficient ring at eleven. Since \(w+27=27r^6/z\), the reciprocal
+sixth root divided by \(r\) is a root of a unit with six invertible.
+All normalized elliptic models are good: scaling the original short
+coordinates by \(r^{-2},r^{-3}\) removes the twelfth power from the
+discriminant. The reciprocal transport has unit scale. We explain
+why the product used for avoidance is the same on every trait of
+this two-dimensional base. For each marking let \(J\) be its generic
+principally polarized Fano Albanese and \(q:J\to R^5\) the
+homomorphism induced by the star to the good root elliptic product. The calibration
+of Section~\ref{sec:finite} gives \(q q^\dagger=2(I+ee^{\mathsf T})\)
+with \(e\) the five-vector of ones, so \(q^\dagger\) has degree
+\(192\), prime to eleven. Its kernel extends uniquely as a subgroup
+of the finite \'etale \(192\)-torsion on the good root product: this
+torsion is constant after strictly henselian localization. Taking the
+quotient extends the actual marked \(J\). Its principal polarization
+and inverse extend as homomorphisms by the regular-source extension
+argument above. The pullback under the quotient is the same ample
+Gram polarization on all fibres, so the extension remains a principal
+polarization. The marked homomorphisms, the group action and the
+translation sections \([\gamma\ell_0-\ell_0]\) extend on this base as
+well. In particular their closed specializations are fixed.
+
+On the characteristic-zero part of \(r=0\) this quotient has the
+product polarization of Proposition~\ref{prop:marked-source-specialization}:
+it extends the same polarized generic Albanese, and its good
+extension over the characteristic-zero parameter trait is unique.
+Equivalently both period maps extend the same map on the punctured
+complex disc. The construction by the torsion subgroup and its
+specialization along \(r=0\) are algebraic over the marked parameter
+line. The polarized isomorphism at its geometric characteristic-zero
+centre with a product of five \(j=0\) elliptic curves is defined over
+a finite coefficient extension (the isomorphism scheme is of locally
+finite type). Take each factor in a good \(j=0\) model there, using
+\(y^2=x^3+1\) after extending the field. On the central coefficient
+trait the isomorphism and its inverse extend between good abelian
+schemes. Thus the closed polarized fibre is that product. Only the
+central fibre needs to be a product.
+
+On any incident trait with smooth characteristic-zero generic source,
+take the proper flat closure of the based Fano surface in this good
+Albanese. Its specialized cycle is effective with class
+\(\theta^3/3!\) by the minimal class formula
+\cite[Proposition~13.1]{CG} and smooth proper cycle-class
+specialization (use coefficients of characteristic zero in
+\(\ell\)-adic cohomology, \(\ell\ne11\)). On the closed product the
+intersection with any pair of coordinate origins is therefore one.
+The support contains zero. The polarized linear action of \(A_5\)
+is faithful on reduction by prime-to-eleven Tate module specialization
+and its faithful action on the generic star. It permutes the five
+elliptic factors up to automorphism: each column of a unitary matrix
+for a product polarization has sum of entry degrees one. The
+permutation action is nontrivial since the product of the five
+origin stabilizers of elliptic curves in characteristic eleven is
+abelian. Its kernel is normal in the simple group \(A_5\), giving the
+usual index-two subgroup of \(S_5\), transitive on pairs.
+Lemma~\ref{lem:diagonal-product-support} now applies with the fixed
+based translations. It bounds the whole special support by a fixed
+finite list of translated subgroup graphs, independently of the
+trait. The extended star and final transports preserve this support
+bound. Each signed pair sum has dimension at most four, whereas the
+five residual coordinates of \(X/r^2\) are \(-32b_j\). This excludes
+incidence at this point. The same dimension argument applies to the
+chordal supports just obtained. In both cases a purported horizontal
+incidence trait lifts to a parametrizing pair after a field extension;
+properness in the good models then specializes both summands. This
+also bounds limits of the residue-open cycles on these good models:
+the smooth-open parametrizations specialize from characteristic zero,
+and any point of their arithmetic closure lies on a trait from the
+dense open. For the latter assertion take a prime above the closed
+point on the normalized blowup of its excellent local domain; at a
+codimension-one centre use the normalization directly.
+
+At zero, use the marking \(s^2=z\); at infinity use \(s^2=1/z\).
+The two marked pencil parameters tend to \(-6,0\) at zero and to
+\(0,-6\) at infinity, with unit first smoothing coefficients for
+both signs. The proper line schemes in the proof of
+Lemma~\ref{lem:diagonal-identity-vertex} have its smooth, one-node
+and two-node charts over the arithmetic parameter ring. The based
+addition extends over \(s\ne0\) as there. The split target thickness
+in these marking parameters is six at zero and two at infinity.
+For the log structure from \(s=0\), the target node \(xy=s^n\) is
+the base change of the ordinary nodal log chart. The proper split
+curve is log smooth and vertical. On the log-smooth source product
+the map from \(s\ne0\) extends uniquely to its logarithmic Jacobian
+\cite[Theorem~6.11]{HolmesMolchoOrecchiaPoiret}. On a strict chart
+normalize a trait valuation by \(v(s)=1\). Every nodal coordinate
+has valuation in \([0,1]\) since the two valuations sum to one.
+Each of the five fixed character lifts therefore has bounded
+valuation; only finitely many multiples of the period \(ns\) can
+equal it on a trait. Adjoin both signs of the corresponding
+character differences to the monoid and saturate in the same group.
+Each difference is now a unit, so its tropical class vanishes. The
+tropicalization exact sequence
+\cite[Theorem~4.14.6]{MolchoWise} places the map on this chart
+in the ordinary multidegree-zero Picard group. Saturation in the
+same group preserves the toric dimension; the special equation
+\(\chi^s=0\) cuts a divisor in its domain or has empty zero set.
+This gives the four-dimensional image bound of the lemma. Pulling
+the logarithmic section back to the log trait gives its unique
+extension there by the same mapping theorem with the trait as base.
+Hence this chart argument covers all contacts.
+The lemma applies to the mixed pair itself before pulling back by the
+sixth-root cover. At zero the probe has five independent finite
+residues in the short abscissa. At infinity put \(h=1/r\); the
+minimal abscissa is
+\[
+ Z_j/z^2=(1-5/z)(1+27/z)(a_j+b_j h^4)\longrightarrow a_j .
+\]
+Thus each point sheet gives a generic identity-torus point. Any
+incidence on the root cover would give such a trait on the marking
+model. At infinity \(s\) is \(h^3\) times a unit after splitting;
+this ramification introduces no extra incidence.
+
+It remains to account for factors of the abscissa chart itself.
+Make this calculation over \(\mathbf Q(a,b)\) before localizing at
+eleven. Where the original affine coordinates are finite and the probe scale is a unit,
+\(b\mapsto Z\) is an invertible affine change over the base field at
+any fixed parameter. Primitivity removes univariate content, so a
+whole fixed parameter fibre cannot occur in either substituted
+polynomial there. The remaining possible chart fibres have signed
+order zero. At \(z=5\) and \(w=5\) the parameter is respectively
+\(u=\infty,0\), fixed by the deck involution fixing \(r\). At
+\(r=0\) the two values satisfy \(u^2=27\); at \(r=\infty\) they
+satisfy \(u^2=5\). Each pair is one rational closed point. At \(z=0\)
+one has \(r^6=27\) and \(u^2=729/5\); the roots in \(r\) lie in
+\(\mathbf Q(\sqrt3,\sqrt{-3})\), which does not contain \(\sqrt5\).
+Adjoining the independent coefficients preserves these conjugacies.
+Each closed place is therefore deck-stable. Since \(H\) is inverted
+by deck, its signed order at that place vanishes. This cancellation
+persists after base change. All remaining horizontal zeros or poles
+are the signed incidence of the actual proper pushforwards, by their
+generic definition and the flat universal-probe pullback above.
+
+The chart orders in this calculation are summarized below. The last
+column gives the characteristic-zero parameter places of the signed
+chart factors; each has order zero.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Residue \(z\) & Abscissa & Residual probe & Deck-stable \(u\)-places \\
+\midrule
+\(0\) & \(X\) & \(-5r^2(a_jr^4+b_j)\) & \(u^2=729/5\) \\
+\(5\) & \(X/(z-5)\) & \(r^2(a_jr^4+b_j)\) & \(\infty,0\) (chordal charts) \\
+\(-27\) & \(X/r^2\) & \(-32 b_j\) & \(u^2=27\) \\
+\(\infty\) & \(X/z^2\) & \(a_j\) & \(u^2=5\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Finally the exceptional curve over the chosen centre has square
+\(-1\) on the blowup. Its generic point gives one prime on the root
+cover, with ramification index one and residue degree six since
+\(r^6=z+27\) is Eisenstein at \(z=-27\) over the Gauss residue
+function field \(\mathbf F_{11}(a,b)(z)\). The cover is \'etale at the junction \(r^6=32\); at
+\(-27,\infty\) it is regular with parameters \(r,1/r\), respectively,
+over the coefficient ring. By the projection formula the lifted
+exceptional curve has square \(-6\). The substituted abscissae are
+algebraically independent over its generic residue field, so the
+vertical order of \(H\) is \(m\). Each strict-transform component
+through the junction has \(r^6=32\) and free residue coordinate \(u\);
+deck preserves that component, forcing order zero. The other
+exceptional curve is disjoint. Intersecting the principal divisor
+with the proper lifted curve therefore gives \(0=D_h\cdot\widetilde
+E_+-6m\). The four exclusions leave exactly the local lengths of
+Proposition~\ref{prop:exceptional-open-lengths}. Finite base change
+of curves counts local ramification and residue degrees; division by
+its total degree returns this same intersection.
+\end{proof}

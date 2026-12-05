@@ -1,0 +1,121 @@
+\begin{proposition}[Local lengths on the smooth exceptional open; computer-assisted]
+\label{prop:exceptional-open-lengths}
+\coverage{absent}\uses{prop:exceptional-marked-classes}\imports{Rudd}\evidence{exceptional-open}
+Put \(D=\mathbf Z_{11}[a_1,\ldots,a_5,b_1,\ldots,b_5]_{(11)}\),
+with \(v(11)=1\). Use the positive sheet, \(r^6=z+27\), and the finite
+\'etale marking and twist covers over \(U\) in Comparison~2. For every
+marking pair and every signed permutation take the product of the two
+parametrizing Fano surfaces. The incidence with
+\(Z_j=(z-5)r^2(a_jr^4+b_j)\) on this product is \'etale over \(D\)
+at every point of its special fibre over \(U\). Each geometric
+source-pair branch there contributes length one to the horizontal
+specialization and to the intersection on the exceptional open. Over
+the residue field, weight a closed point by its residue degree, sum all
+branches with their trace coefficients, and divide auxiliary splitting
+traces by their degrees.
+\end{proposition}
+\begin{proof}
+Use the smooth arithmetic chart of Proposition~\ref{prop:exceptional-marked-classes}.
+Shrink its generic fibre if necessary by inverting the factors at the
+reciprocal parameter \(w=729/z\). In the residue field \(w=3/z\)
+interchanges zero and infinity and fixes \(5,-27\). Thus all of \(U\)
+remains. The covers adjoining \(r\), \(s^2=z\), and the square root
+of the unit twist are \'etale here. Use the homogeneous cubic pencil
+at each of \(s,-s,27/s,-27/s\).
+
+We give the smoothness test over the algebraic closure of \(\mathbf F_{11}\).
+In label order \(\infty,0,1,2,3,4\), eliminate the last coordinate from \(p_3+t g_3\) in Section~\ref{sec:finite}.
+Form the matrix of its five partials times all quartic monomials in the
+basis of sextics. Full column rank puts all sextics in the Jacobian
+ideal. Here are the finite checks, with row sets and determinant
+coefficients in \path{verification/exceptional-open/}.
+For each of the 42 recorded sets of 210 rows, let \(A\) be the minor
+matrix at \(t=3\), \(B\) its linear coefficient, and \(x=t-3\).
+All \(A\) are invertible. Compute \(\det(A+xB)\) by reversing the
+characteristic polynomial of \(A^{-1}B\) with alternating signs and
+multiplying by \(\det A\). Their gcd has degree 90. Repeatedly dividing
+it by its gcd with
+\[
+ t(t+6)(t^2-3t-9)(7t^2+3t+9),\qquad t=x+3,
+\]
+leaves a unit. At infinity the matrix of the coefficient of \(t\)
+has rank 210. Thus all four pencils are smooth on the indicated open:
+for \(t=6/(s-1)\) the four finite factors can vanish only over
+\(s=\infty,0\) or \(s^2=5,-27\). The same argument applies to the
+reciprocal and conjugate markings. The original short target \(E_z\) has
+discriminant \(2^{12}3^{12}z^3(z+27)^2(z-5)^6\), a unit here
+\cite[Lemma~2.2]{Rudd}. Its short abscissa is the one in the probe.
+
+The relative Fano schemes are smooth and proper there. Indeed the
+normal bundle of a line in a smooth cubic is the kernel of
+\(\mathcal O(1)^3\to\mathcal O(3)\). Its summands have degrees at
+most one and sum to zero, so \(H^1\) vanishes. Proper smooth
+specialization preserves the geometric connectedness of the Fano
+surfaces in characteristic zero. The smooth geometric fibres are
+therefore integral. The based maps to the elliptic fifth power extend
+over the regular relative Fano schemes. To see this, pull back the
+dual abelian scheme to a regular source. Extend the line bundle for
+the rational section by closing a divisor on the regular total space
+of the dual, then rigidify at zero. The associated homomorphism to
+the double dual vanishes generically and hence everywhere by flatness
+and separatedness. The line bundle is fibrewise algebraically
+trivial, giving the required section by duality. Uniqueness preserves
+the generic basing and transport.
+
+Retain any four target factors. The two transported star forms in
+Section~\ref{sec:finite} have mixed blocks \(6(I+ee^{\mathsf T})\)
+and \(2(I+vv^{\mathsf T})\), where \(e=(1,1,1,1)^{\mathsf T}\) and
+\(v\) records the four signs. Permuting the star roots preserves their
+Gram matrix. The integral of four one-forms on each Fano surface is
+the sum of their three signed pair contractions
+\cite[proof of Theorem~3.2, Step~3]{Rudd}. Pull back four coordinate
+point classes under addition and expand their eight one-forms. Four
+must come from each surface. The two pair contractions on each side
+give the coefficient of \(X^2Y^2\) in the Pfaffian of the sum of
+the two alternating forms with weights \(X,Y\). In symplectic basis
+order this is the determinant of the mixed block, with the sign fixed
+by the product of point classes. With \(a=6X,b=2Y\) the determinant
+is
+\[
+ 5(a+b)^4+\bigl(16-(e^{\mathsf T}v)^2\bigr)ab(a+b)^2.
+\]
+The three degrees for \((e^{\mathsf T}v)^2=16,4,0\) are respectively
+\(4320,7776,8928\), with residues \(8,10,7\) modulo eleven.
+Translations preserve these point classes in cohomology. The degree
+of the product of their Cartier pullbacks is constant in the proper
+smooth family on each connected marking cover. Hence on each geometric
+residue fibre this projection of the surface product is dominant and
+generically finite of degree prime to eleven. It is generically
+separable. Taking four short abscissae also gives rank four on a
+dense open, since the elliptic abscissa map is separable.
+
+On the special fibre write \(Y\) for the surface product over a
+connected marking curve. It is a smooth fivefold. On its open where
+all five short abscissae \(x_j\) are finite, put \(L=(z-5)r^2\).
+The universal incidence is parametrized by \((y,a)\) with
+\(b_j=x_j(y)/L-r^4a_j\). The coordinate \(r\) is \'etale on the base.
+Holding \(a\) fixed, four independent fibre directions map to a
+four-plane in the five \(b\)-directions at a general \(y\).
+The image of any lift of \(\partial/\partial r\) varies by
+\(-4r^3a\) as \(a\) varies. Since \(4r^3\) is a unit, the fifth
+direction is transverse for a general \(a\). Thus the projection to
+\((a,b)\) is generically \'etale. Its non-\'etale locus has dimension
+at most nine and misses the ten independent parameters. The same
+dimension bound omits points over branched abscissae: each coordinate
+is dominant on each fibre by the four-coordinate calculation. A pole
+cannot solve a finite abscissa equation.
+
+At every remaining geometric solution the five probe equations have
+invertible relative Jacobian in the five directions of the smooth
+arithmetic source over \(D\). Their zero scheme is \'etale over \(D\)
+there. Over a strict henselization each such branch lifts uniquely,
+with uniformizer eleven, so saturation by eleven preserves its local
+ring and its special length is one. On the unbranched point cover the
+abscissa equations are local equations of the translated incidence.
+Over the arithmetic open the change from \((a,b)\) to \((a,Z)\) is an
+isomorphism since \(L\) is a unit. Pulling the proper source pushforward
+back along this smooth universal probe thus gives the pushforward of
+the incidence. Localizing at the Gauss trait and taking the special
+fibre commutes with proper pushforward. These operations add the local contributions when several branches have the
+same image. This proves the asserted comparison over \(U\). The boundary requires the separate argument below.
+\end{proof}

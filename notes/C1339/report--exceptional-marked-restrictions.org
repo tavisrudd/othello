@@ -3,24 +3,154 @@
 
 * Result for the mixed height
 
-[Conditional] G2 at eleven remains open. The ordinary and compactly
-supported classes have been identified. On the specified good and
-split toric models their closure restrictions give the parabolic cup.
-The horizontal graph counts the generic multiplicities, and the
-primitive horizontal quotient has zero offset at the target section.
-Deducing the mixed height still requires a common model (G2.1), comparison
-of its intersection with the arithmetic probe (G2.2), and the divisor
-and prime support of the normalized family section (G2.3). The regulator proposition retains G2 and G3.
+[Proved] For the independent moving probe on the positive exceptional
+line at eleven, every geometric source-pair incidence over the smooth
+open has length one and lifts uniquely over the strict henselization
+of the arithmetic parameter trait. The result holds for every marking
+and signed summand. Coincident target images retain the sum of the
+branch contributions. [Proved] All four punctures contribute zero to
+the arithmetic probe, and its signed horizontal degree on the root
+cover is 6m, where m is the exceptional order of the primitive
+quotient. [Conditional] G2 at eleven still needs the common
+compactification (G2.1), comparison with the intersection of
+translated closures on its Tate strata (G2.2), and the normalized
+family section and its prime support (G2.3). The height proposition
+retains G2 and G3.
 
 | Status | Numbered statement in the [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][manuscript]] | What it establishes |
 |--------+-----------------------------+---------------------|
 | Proved with imported specialization and weight theorems | =prop:exceptional-marked-classes=, =lem:parabolic-cycle-lift= | On the positive sheet and with the full marking trace, the two short-frame forms represent the specialized Leray classes. Inverting Frobenius minus its cycle eigenvalue on the local ambiguity constructs their compact lifts. |
 | Proved on the stated common model | =prop:exceptional-marked-boundary= | Both closures have zero restriction over the potentially good points. The six-node trace supplies zero restriction for A at zero and B at infinity. Degrees of the based maps specialize before the slope is computed on the residue trait. |
+| Proved for the independent adapted probe over the smooth open | =prop:exceptional-open-lengths= | Every geometric marked source-pair branch has length one. Proper pushforward accounts for coincident branches and residue degrees. |
+| Proved for the arithmetic horizontal divisor | =prop:exceptional-horizontal-intersection= | The adapted probe avoids all four boundary fibres on every incident arithmetic trait. Deck cancellation over the rational constants removes pure chart factors. On the positive root cover the remaining signed open degree is 6m. |
 | Proved for the characteristic-zero horizontal pushforward | =lem:mixed-horizontal-degree= | At independent constant abscissae every contributing source pair is on the dense open. The graph records lengths and generic map degrees. Its bound on the numerator degree also bounds the exceptional valuation of the primitive quotient. |
 | Proved for the primitive quotient | =lem:mixed-target-order= | In the blowup chart u = 7 + 11t, the section t = 0 meets the exceptional line at the multiplicative puncture. Identity-vertex avoidance makes the residual factor of the primitive quotient a unit there. |
 | Conditional for the target scalar | =lem:mixed-target-order= and =prop:green-heights= | For the rational base factor h_base = Nm(F)/G², the exact identity is 32 v₁₁(λ_AB) = 2m + v₁₁(h_base(7)). The claimed correction also requires the arithmetic incidence congruence for m and global prime support. |
 
-* Where the two approaches stop
+* Exact-computation triage for the second eleven-adic review
+
+G2.2 ranks first. On the smooth exceptional open the adapted probe has
+two independent parameters per abscissa. A separability certificate
+for the marked addition map in four coordinates can test the local
+intersection length on every geometric branch selected by the generic
+probe. The remaining base direction is supplied by the moving probe.
+This is a more extensive finite test than sampling a single pair of
+lines. It uses the original marked maps on the exceptional open.
+
+| Rank | Gate | Exact test on the stated model | What would remain |
+|------+-------+-------------------------------+-------------------|
+| 1 | G2.2, incidence | For the marked cubic pencil over characteristic eleven, certify the smooth parameter locus. For each sign pattern compute the four-coordinate degree of the mixed addition by specialization of the two marked polarization forms. A degree prime to eleven certifies separability. Test that the independent probe derivatives supply the last transverse direction, then compare the local rings over the Gauss valuation ring. | This tests the local lengths over the smooth open. All-trait avoidance at the potentially good arithmetic punctures, gluing to the common proper model and the total exceptional intersection must be justified separately. |
+| 2 | G2.1, common model | Given a global cover, periodic fans and maps, lattice determinants, face incidence, embedded stars, and containment of the weighted marked cells are finite tests. Smoothness of explicit affine charts and the overlap maps are also testable. | The existence of a single algebraic proper model realizing all these charts, covers and marked closures requires a construction. The local toric data alone are insufficient. |
+| 3 | G2.3, normalized section | Given an exact representative of the rational frame of the continued mixed potential, compute its abscissa norm, cancel the primitive horizontal divisor, specialize the remaining base function at the target, and factor its divisor. This would determine its contribution to the eleven-adic valuation. | The available graph presents the horizontal divisor. Its degree bound does not bound a deck norm-one base rescaling. The selected rational representative and its identification with the continued potential are independent inputs. A local computation at eleven also leaves support away from eleven open. |
+
+For the full G2.2 equality on a supplied proper arithmetic model,
+close each marked graph over the two-dimensional base. On its
+projective charts, saturate the generic incidence ideal by the
+uniformizer and chart denominators before taking the closed fibre.
+Compute its support and local lengths on each boundary stratum by
+elimination over the independent residual parameters, accounting for
+overlaps, residue degrees and proper map degrees. In the good charts
+one can instead prove that the special image on every trait is
+contained in a fixed proper subset of the fivefold. Either test must
+control the whole closure over the arithmetic closed point. In
+particular a computation solely on the central cubic or target at
+u = 7 cannot verify the all-trait claim. The full test requires the
+specified charts and extensions; the smooth-open portion below can
+be settled on the existing pencil.
+
+* Local intersection lengths over the smooth open
+
+[Imported] The marked star maps, degree-three and reciprocal
+transports, and alternating intersection form are those of the Selmer
+paper, Section 2 and the proof of Theorem 3.2, Step 3. Base-line
+translations do not affect degrees. The source product and the local
+equations below retain the actual translations.
+
+[Proved by finite certificate] On the positive sheet, take the
+sixth-root cover r⁶ = z+27, the two square-root markings and the
+split unit twist above U = P¹ minus 0,5,−27,∞. For each marking,
+maximal minors of the Jacobian matrix of the homogeneous cubic pencil
+have no common zero on U, including the chart where the pencil
+parameter is infinite. The checked polynomial gcd controls geometric
+parameters over every extension of the residue field. The proper
+Fano surfaces are smooth and geometrically integral there. Over
+the regular arithmetic source the based maps extend by abelian
+duality, so proper flat specialization transports the generic
+four-coordinate intersection degree to each residue fibre.
+
+[Proved] For any omitted coordinate let v be the four retained signs.
+The projection degrees are 4320, 7776 and 8928 as the square of their
+sum runs through 16, 4 and 0. Their reductions 8, 10 and 7 are all
+units, giving a separable projection for each individual marked pair.
+[Exact check] The [[file:../../papers/sym5-fano-heights/verification/exceptional-open/README.md][replay and certificates]]
+account for all signed permutations and all choices of four coordinates.
+
+[Proved] Let D be the Gauss valuation ring at eleven with independently
+varying aⱼ,bⱼ, and put L = (z−5)r². On the special source the incidence
+is parametrized by (y,a), since bⱼ = xⱼ(y)/L − r⁴aⱼ. Four independent
+directions already come from the pair of lines. At fixed y the
+remaining derivative varies by −4r³a in the five output directions.
+Thus the non-étale locus has dimension at most nine in the universal
+ten-dimensional incidence and misses the generic probe. The five
+equations have invertible Jacobian over D at all its closed-fibre
+solutions on U. Each geometric branch lifts with ramification index
+one and has local length one. On an unsplit point the weight is the
+separable residue degree. Smooth pullback of the proper pushforward
+and specialization give the same weighted sum in the target.
+
+[Proved on U] This calculation alone counts the branches specializing
+in U. The following arithmetic proof excludes branches escaping to a
+puncture and identifies the signed degree with the primitive order.
+
+* Arithmetic degree on the sixth-root cover
+
+[Proved, =prop:exceptional-horizontal-intersection=] Normalize the
+blowup of the u-line over D at (11,u²−5) in r⁶ = z+27. For each
+marked source pair, before taking signed differences, the adapted probe
+misses every horizontal incidence trait at the four removed points.
+
+- At the chordal junction the first and reciprocal smoothing parameters
+  are associates. In the normalized short models the transports have
+  fixed unit reductions. The arithmetic secant proof in Comparison 3
+  exhausts each marked root surface by its full-degree Abel-sum image
+  on every trait, so the finite sums miss the independent probe.
+- At the five-cusp point the dual of the calibrated star isogeny
+  presents the *actual* marked Albanese as a quotient by a subgroup of
+  prime-to-eleven torsion over the regular two-dimensional base. The
+  previously proved characteristic-zero product on the central divisor
+  extends along the coefficient trait. The two-factor degrees of the
+  minimal surface class are one in this product. The based orbit and
+  its extended translations bound all special surfaces by finitely
+  many subgroup translates. Their sums miss the five independent
+  scaled abscissae.
+- At the two Tate cusps the arithmetic identity-vertex lemma applies
+  to the mixed node-chart pair before the root cover. At infinity the
+  normalized short abscissa tends to aⱼ, and at zero its residue is an
+  independent affine function of bⱼ. Every putative branch on the
+  ramified cover maps to an excluded trait on the marking model.
+
+[Proved] The remaining possible pure horizontal chart fibres are
+deck-stable *over the rational coefficient field*. At z = 0 the
+sixth roots of 27 do not introduce √5. At the other chart fibres
+the deck acts on a fixed point or a conjugate pair. Their signed
+orders vanish before eleven-adic base change. The lifted positive
+exceptional curve has square −6 and the generic Gauss substitution
+preserves m. The strict-transform order is zero. Intersection of
+the principal divisor therefore gives horizontal degree 6m. Its
+normalization and the local lengths use no family-frame assumption.
+
+[Conditional] The compactified intersection of two translated surface
+closures can include an intersection on a toric orbit even if no
+arithmetic addition-image trait reaches the probe in the identity
+torus. The remaining G2.2 test is on that compactification. On each
+stratum check the extension of translation and inversion, the proper
+intersection dimension for each effective source, and generic
+translation of its orbit. These imply that the compactified degree
+equals the arithmetic sum by the stated dimension inequality. This
+retains the conditional passage to the compact cup and the numerical
+value of m.
+
+* Earlier approaches to the common model and normalized section
 
 [Proved on the specified model] In the first approach the based
 coordinate maps extend over the punctured arithmetic node chart.
@@ -42,16 +172,10 @@ limiting to the generic identity vertex. The marked node theorem
 excludes this trait. No equality between the analytic residues and an
 arithmetic intersection is used in either degree bound or offset test.
 
-[Conditional] On the adapted sixth-root cover the remaining incidence
-comparison asks whether the proper signed intersection on the single
-common compactification has degree equal to the horizontal intersection
-with the arithmetic exceptional divisor, with the cover trace divided
-by six. This requires compatible closures at the chordal junction and
-the five-cusp point along every incident mixed-characteristic trait.
-Vanishing of a cohomological restriction on one punctured trait leaves
-these effective limits undetermined. Generic exhaustion in characteristic
-zero also leaves them undetermined. These two approaches reach the
-review checkpoint without proving this equality.
+At the first review the all-trait incidence comparison remained open.
+The new arithmetic degree proposition supplies this comparison on the
+actual source pairs. The step from those pairs to the compact
+intersection of translated closures still uses the orbit hypotheses.
 
 [Conditional] For the norm base factor the PDF gives a separate
 criterion. If the rational deck norm-one quotient has zero order at
@@ -64,6 +188,23 @@ residue or a degree bound for horizontal incidence cannot select it.
 
 * Mystery ledger
 
+- [Proved, closeout] A projection degree may exceed one, even when
+  each geometric probe solution has local length one. The first
+  counts all generic preimages. The second is a local property of
+  the moving section on a parametrized pair. The sum with residue
+  degrees reconciles the two counts wherever both are defined.
+- [Proved, closeout] Genericity of the moving probe at infinity uses
+  X/z²; using the original short abscissa there would put the probe
+  at infinity. Pulling back the nodal avoidance before changing
+  parameter avoids miscounting ramification.
+- [Proved, closeout] The two geometric centres above z = ∞ split over
+  the eleven-adic field. Their signed chart orders vanish by rational
+  conjugacy before that base extension. The same cancellation applies
+  at z = 0 after adjoining the roots of 27.
+- [Conditional, closeout] At a Tate puncture there are two different
+  intersections to test. The mixed arithmetic addition never reaches
+  the generic identity probe there. Whether the compactified closures
+  meet after translation is an orbit question on the G2.1 model.
 - [Proved] The period at infinity differs from that at zero because the
   six-node marking there uses the reciprocal isomorphism to the common
   target. Constancy of the two-coordinate degree fixes the slope on each
@@ -80,14 +221,48 @@ residue or a degree bound for horizontal incidence cannot select it.
   preserves its generic fibre divisor and deck norm one. It introduces
   smooth base divisors, exactly what the normalized-frame criterion
   must exclude. This example concerns the freedom before normalization.
-- [Conditional] The common arithmetic intersection and the smooth
+- [Conditional] The compactified orbit comparison and the smooth
   base orders of the chosen mixed frame remain the two tests at
   eleven. Global support, including the dyadic place, remains open.
 
 * Evidence and validation
 
-The changes are geometric proofs with the established marked inputs.
-No new numerical computation was used. The [[file:../../papers/sym5-fano-heights/verification/green/intersection_degree.py][degree circuit]]
+The new [[file:../../papers/sym5-fano-heights/verification/exceptional-open/SHA256SUMS][single checksum manifest]] pins both exact certificates, their
+generators and checkers, the native rank transcripts or residues,
+and the common geometry inputs. The [[file:../../papers/sym5-fano-heights/verification/exceptional-open/README.md][bundle guide]] gives portable and
+native replay commands. For this run the Rust library SHA-256 was
+=7621f6eade8a63206b18fd955977d549ccd8a754b183ac42c902ec38082ee066=.
+The Evolve runner SHA-256 was
+=0242c6dc70799ac70f67892cd0a850b1f174b54492a571881ac6a7e7bf05aae6=.
+The native rank kernel evaluates matrices over F₁₁. Ergodis-Evolve's
+blind holdout took these ranks on P¹(F₁₁) as labels, using the value of
+the proposed homogeneous excluded divisor as its single feature. The
+fit on six parameters learned the nonzero-value test and passed on
+the other six. This covers exactly the rational parameters. It cannot
+rule out a common zero over a proper field extension. FLINT supplies
+the polynomial determinants for that step; a separate Hessenberg
+recurrence checks every coefficient.
+
+The [[file:exceptional-probe-control/SHA256SUMS][combined checksum index]] binds the native/Evolve control to the
+same paper certificate manifest. The control runner has 3272
+bytes and its JSON output has 1857 bytes. From the Othello
+root, using the matching Rust compiler and installed Evolve runner,
+replay the native labels and held-out rule with
+
+#+begin_src sh
+export ERGODIS_RLIB="$HOME/.cache/ergodis/target/ergodis-private/debug/deps/libergodis-9c2c036edc8169f1.rlib"
+export EVOLVE_RUNNER="$HOME/.cache/ergodis/target/ergodis-private/debug/hadamard"
+nix develop ~/src/ergodis/nix -c uv run --no-project --with python-flint==0.9.0 python notes/C1339/exceptional-probe-control/replay.py --check
+(cd notes/C1339/exceptional-probe-control && sha256sum --strict -c SHA256SUMS)
+#+end_src
+
+An exploratory FLINT determinant preceded the requested native and
+Evolve attempts. The full ordered replay subsequently ran native
+Ergodis, the Evolve holdout, the FLINT generator, and the independent
+polynomial checker against the committed certificate.
+
+Earlier evidence for the horizontal degree and the compact cup follows.
+The [[file:../../papers/sym5-fano-heights/verification/green/intersection_degree.py][degree circuit]]
 and [[file:../../papers/sym5-fano-heights/verification/green/certificates/intersection-degree.txt][degree certificate]],
 and the [[file:../../papers/sym5-fano-heights/verification/green/rigid_cup.py][Laurent recurrence]]
 and [[file:../../papers/sym5-fano-heights/verification/green/certificates/rigid-cup.json][two-sheet residue certificate]],
@@ -117,6 +292,54 @@ contradiction in the stated cohomological argument. Its principal
 requests at eleven are to construct the simultaneous model, verify
 the arithmetic specialization with local intersection lengths, and
 identify the rational mixed section with the continued potential
-including its base factor. These are open proof obligations. The
-release replay reproduced the reviewed PDF byte for byte; neither
-referee audited the numerical bundles. G2 at eleven did not close.
+including its base factor. These were the open proof obligations at that review. The
+release replay reproduced its PDF byte for byte. Neither referee
+audited the numerical bundles.
+
+The [[file:review--exceptional-open-lengths.md][independent review of the smooth-open proposition]]
+finds the length-one and coincident-branch arguments valid subject to
+the exact finite input and marked calibration. It asks for an explicit
+account of each missing fibre and the descent factor. The revised
+manuscript labels the length result computer-assisted, links its
+certificate directly and gives the separate horizontal-degree proof.
+
+The [[file:review--exceptional-horizontal-intersection.md][independent review of the horizontal-degree proof]]
+recommends major revision. It finds no counterexample or missing factor
+in Propositions 5.3–5.4 and accepts the root-cover factor. It requests a
+direct chart comparison, an explicit bound on the period integers, and
+the numerical conclusions stated under their specific hypotheses. The
+final text tabulates the four abscissa charts and rational chart places,
+bounds each nodal valuation after setting v(s) = 1, names the logarithmic
+mapping property and its ordinary Picard kernel, and attaches G2.1–G2.3
+where each enters. A journal-wide computational audit and restructuring
+of the unused theta route are outside this round.
+
+The [[file:review--exceptional-arithmetic-final.md][final full PDF-only referee report]]
+reviewed the 77-page release PDF, SHA-256
+=e6190f9c7bb55faeca1c1952ad6d62fdbdf8d2dfd93786d27ac1d8644abdfbab=.
+It recommends revision and specialist verification, finds no missing
+puncture or contradiction in the arithmetic degree, and leaves the
+compactified cup and scalar explicitly conditional. The reviewer did
+not replay the certificates. The release check rebuilt the reviewed PDF
+byte for byte and reran the exact minor and degree checks.
+
+The final referee asks for the finite logarithmic charts of Lemma 5.14
+to be more readily auditable. For the mixed pair, take a strict étale
+chart with b nodal factors. Its monoid is generated by s and the two
+endpoints uᵢ,vᵢ of each factor, with uᵢ+vᵢ=s. It has group rank b+1
+and 4−b ordinary smooth coordinates. An integral tropical character
+has bounded value on the cube v(s)=1, 0≤v(uᵢ)≤1, so the integers
+kⱼ that can give zero tropical class modulo the period ns form a
+finite list. For each tuple adjoin both signs of αⱼ−kⱼns and saturate
+in the same group. The monoid ring over the residue field is a domain
+of dimension b+1. The condition χˢ=0 cuts the dimension to at most b
+or gives the empty fibre. Restoring the smooth factors gives dimension
+at most four. A trait with identity-torus limit has all five character
+differences of value zero; its saturated valuation monoid gives the
+factorization through this chart. Uniqueness of the logarithmic
+extension on the *trait itself* identifies it with the given smooth
+target point. This calculation requires neither flatness nor properness
+of the added charts. Properness is used on the original source pair.
+The table in Proposition 5.4 distinguishes the four residual points
+from the rational chart places before specialization. The remaining
+editorial request is to consolidate these details in the general lemma.

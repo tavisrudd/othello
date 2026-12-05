@@ -23,6 +23,8 @@ The [analytic enclosure](analytic/README.md) computes the derivative and primiti
 
 The [characteristic-eleven singular-locus certificate](geometry/eleven_singular.md) verifies a minor of a degree-six Jacobian matrix. Together with interpolation at seven points this proves that the six displayed geometric nodes exhaust the singular locus. The optional native rank calculation uses the same matrix builder.
 
+The [exceptional open at eleven](exceptional-open/README.md) has a geometric smoothness certificate and an exact check of the signed four-coordinate degrees. Together with the moving-probe argument they give all local source-pair lengths over the smooth open. The separate arithmetic proof excludes contributions at the four punctures. The common compactification and the comparison with translated closures on its Tate strata remain conditional. The release check replays both certificates.
+
 ## Native geometric replays
 
 The native drivers use the public Ergodis source snapshot `144e0ea541ff0f092865586a0f91de892c11a929`. The source is not included here. With network access for Git, Nix inputs and uncached Cargo crates, choose a directory outside this paper and run:
