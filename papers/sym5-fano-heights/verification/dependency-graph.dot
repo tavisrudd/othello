@@ -6,8 +6,12 @@ digraph dependencies {
   "lem:diagonal-cusp-exponents";
   "lem:diagonal-cusp-exponents" -> "prop:diagonal-anchor-orders" [label="uses"];
   "lem:diagonal-cusp-exponents" -> "prop:diagonal-box-wraps" [label="uses"];
+  "lem:diagonal-cusp-exponents" -> "prop:diagonal-haar" [label="uses"];
   "lem:diagonal-cusp-exponents" -> "green" [label="evidence"];
   "lem:diagonal-cusp-exponents" -> "frames" [label="evidence"];
+  "lem:diagonal-haar-slope";
+  "lem:diagonal-haar-slope" -> "lem:mixed-frame-means" [label="uses"];
+  "lem:diagonal-haar-slope" -> "SilvermanAdvanced" [label="imports"];
   "lem:diagonal-identity-vertex";
   "lem:diagonal-product-support";
   "lem:diagonal-tate-profiles";
@@ -93,6 +97,15 @@ digraph dependencies {
   "prop:diagonal-chordal" -> "StacksContractingExceptionalCurves" [label="imports"];
   "prop:diagonal-chordal" -> "Rudd" [label="imports"];
   "prop:diagonal-chordal" -> "diagonal-anchors" [label="evidence"];
+  "prop:diagonal-haar";
+  "prop:diagonal-haar" -> "lem:diagonal-haar-slope" [label="uses"];
+  "prop:diagonal-haar" -> "prop:diagonal-anchor-orders" [label="uses"];
+  "prop:diagonal-haar" -> "prop:diagonal-box-wraps" [label="uses"];
+  "prop:diagonal-haar" -> "lem:mixed-chen-periods" [label="uses"];
+  "prop:diagonal-haar" -> "prop:mixed-primitive-potential" [label="uses"];
+  "prop:diagonal-haar" -> "prop:marked-source-specialization" [label="uses"];
+  "prop:diagonal-haar" -> "diagonal-haar" [label="evidence"];
+  "prop:diagonal-haar" -> "green" [label="evidence"];
   "prop:diagonal-relative-profiles";
   "prop:diagonal-relative-profiles" -> "prop:diagonal-anchor-orders" [label="uses"];
   "prop:diagonal-relative-profiles" -> "lem:diagonal-tate-profiles" [label="uses"];
@@ -104,6 +117,7 @@ digraph dependencies {
   "prop:diagonal-target-scalars" -> "prop:diagonal-anchor-orders" [label="uses"];
   "prop:diagonal-target-scalars" -> "lem:diagonal-cusp-exponents" [label="uses"];
   "prop:diagonal-target-scalars" -> "prop:diagonal-relative-profiles" [label="uses"];
+  "prop:diagonal-target-scalars" -> "prop:diagonal-haar" [label="uses"];
   "prop:diagonal-target-scalars" -> "prop:eleven-mean" [label="uses"];
   "prop:diagonal-target-scalars" -> "green" [label="evidence"];
   "prop:diagonal-target-scalars" -> "frames" [label="evidence"];

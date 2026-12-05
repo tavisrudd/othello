@@ -25,13 +25,13 @@ and~\ref{prop:exceptional-cup-degree} (G2.1--2). The primitive
 family section of the continued potential has target scalar supported
 at 11, of order \(1\,105\,920\). Proposition~\ref{prop:mixed-correction}
 gives its complete arithmetic-frame correction (G2.3).
-\item[\textbf{G3 (conditional).}] In the following residual comparisons
+\item[\textbf{G3 (conditional).}] In the following comparisons
 use the based, full marked traces, measure of mass one, and \(v_p(p)=1\).
 \begin{enumerate}
-\item Identify the geometric Haar height of the finite-order-zero
-\(AA\) rational frame of chordal residue one with the diagonal
-continuation normalized at that anchor, including its logarithmic
-coefficient at \(z=\infty\).
+\item Proved in Proposition~\ref{prop:diagonal-haar}. The geometric
+Haar height of the finite-order-zero \(AA\) rational frame equals the
+diagonal continuation normalized at the chordal anchor. Its coefficient
+in \(\log|1/z|\) at infinity is \(82080\).
 \item On every good trait of \(v_2(z+27)\ge4\) off the punctures
 and at both anchor limits on their good covers, assume the marked
 polarized quotients, based translations and star maps extend so the
@@ -82,7 +82,7 @@ equalities in Proposition~\ref{prop:mixed-frame-content}.
 For the diagonal cusp constant, the incidence bounds in Comparison~3
 give \(D_{\rm inc}\le2^{153}\) and \(|v_p(c)|<2^{184}\).
 The integer lattice check excludes every nonzero exponent difference
-in the resulting box. Proposition~\ref{prop:diagonal-anchor-orders} gives the support of \(c\). G3 identifies
+in the resulting box. Proposition~\ref{prop:diagonal-anchor-orders} gives the support of \(c\). Proposition~\ref{prop:diagonal-haar} identifies
 the logarithm used in that exclusion with the indicated height.
 The programs check the recurrences, bounds and exclusions on their
 given inputs; verification of a geometric multiplicity uses the
@@ -98,7 +98,7 @@ These conditions check the choice of sign and transport. The target
 \(u=7,\ z=-11\) lies outside the arc.
 
 The canonical \(AA\) potential is zero at the chordal anchor; its
-finite-inertia continuation fixes the cusp constant under G3(a). The reciprocal \(BB\) potential uses the one-way
+finite-inertia continuation fixes the cusp constant by Lemma~\ref{lem:diagonal-cusp-exponents}. The reciprocal \(BB\) potential uses the one-way
 norm. For an individual function equal to \(\lambda_{ij}f_{ij}\) at the
 target, equation~\eqref{eq:matrix} requires adding
 \(\log|\lambda_{ij}|/7680\) to its Green height. The three conversions
@@ -143,7 +143,7 @@ For the full mixed traces, the three quantities
 \]
 each with absolute error below \(10^{-12}\).
 
-Assume now the diagonal frame hypothesis G3 of Table~\ref{tab:height-status}.
+Assume now the two arithmetic support hypotheses G3(b),(c) of Table~\ref{tab:height-status}.
 The two diagonal rows have the same absolute error bound:
 \[
 \begin{array}{c|r|r|r}

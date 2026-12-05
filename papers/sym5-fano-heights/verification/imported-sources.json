@@ -553,5 +553,17 @@
         "matched": "Each exceptional projective line maps into an abelian fibre and therefore maps constantly."
       }
     ]
+  },
+  "SilvermanAdvanced": {
+    "citation": "SilvermanAdvanced",
+    "pinpoint": "Chapter V, Theorems 1.1 and 3.1, and the abscissa expansion in §1",
+    "used": "Use the Tate coordinate for translations, inversion and the residue of the minimal abscissa.",
+    "conventions": [
+      {
+        "aspect": "Tate period and valuation",
+        "requirement": "A split multiplicative elliptic fibre with a period q of positive valuation.",
+        "matched": "On the complex disc the Tate series is a meromorphic-germ uniformization. With v(t)=1 the neutral unit-torus abscissa reduces to U/(1-U)^2."
+      }
+    ]
   }
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "bytes": 3154,
+    "sha256": "3a0d0e849fc4d3ec0de1c70131f925a7116c0f961f0849aa806f2b303058db3f",
+    "source_relative_to_bundle": "../green/cusp.py"
+  },
+  {
+    "bytes": 2840,
+    "sha256": "391fcf1eb5cb75fc2b59d36c6ebe066843ce3eed4d6e962d1d836b25cb1700ce",
+    "source_relative_to_bundle": "../green/infinity.py"
+  },
+  {
+    "bytes": 8438,
+    "sha256": "5ae6f010668adc03cdf7126f7b1dd1e2df4073dea0bfdda927e0901d23b6881b",
+    "source_relative_to_bundle": "../green/periods.py"
+  },
+  {
+    "bytes": 11339,
+    "sha256": "3a6fc24df1286ce92e6cfb729615fbbc529374a654dddd572a396cf23e38a650",
+    "source_relative_to_bundle": "../../sections/green-continuation.tex"
+  }
+]

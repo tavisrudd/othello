@@ -1,0 +1,190 @@
+\begin{lemma}[Complex Haar slope of a constant Tate profile]
+\label{lem:diagonal-haar-slope}
+\coverage{absent}\uses{lem:mixed-frame-means}\imports{SilvermanAdvanced}
+Let \(E\) be an elliptic family over a punctured complex disc with split
+multiplicative reduction at \(t=0\), given by a Weierstrass equation
+over the field of meromorphic germs. Let \(f\ne0\) be rational on its
+fifth power over that field. Suppose \(v(f)=b\) at every point of the
+product Tate skeleton, with \(v(t)=1\). For probability Haar measure
+\(\nu_t\) on \(E_t(\mathbf C)^5\),
+\[
+  \int\log|f|\,d\nu_t=b\log|t|+o(|\log|t||).
+\]
+\end{lemma}
+\begin{proof}
+Use the abscissa \(a:E^5\to(\mathbf P^1)^5\) of a minimal equation in
+each slot. Write \(B=\operatorname{Nm}_a f\), and let \(D\) denote
+duplication on one abscissa. For \(k\ge0\) put \(m=2^k\) and
+\(H_k=\operatorname{Nm}_{(D^k)^{\times5}}B\).
+The composite giving this norm is \(a\circ[m]^{\times5}\), of degree
+\(d_k=32m^{10}\). Over a finite extension containing the torsion,
+the pullback of \(H_k\) is the product of the translates of \(f\)
+by the \(d_k\) deck transformations, since the quotient in each slot
+is by translations by \(E[m]\) and inversion. Keep \(v(t)=1\) on this
+extension. In the Tate uniformization with period \(q\), each
+transformation in a slot sends its coordinate \(U\) to
+\(\xi q^{j/m}U^{\pm1}\), with \(\xi^m=1\). It carries a Gauss point of
+the skeleton to another such point.
+
+Evaluate the product at the neutral skeleton point of the fivefold.
+The image point on the constant abscissa product gives the ordinary
+coefficient Gauss valuation. Indeed, in the Tate equation the
+abscissa series reduces on the unit torus to \(U/(1-U)^2\)
+\cite[Chap.~V, \S1 and Theorem~3.1]{SilvermanAdvanced}.
+A change between minimal equations makes a unit affine change of
+abscissa on reduction. After multiplication by \(m\) the five
+reductions are nonconstant rational functions of the five independent
+residual variables \(U_i^m\). They are algebraically independent,
+so the valuation of a polynomial is the minimum valuation of its
+coefficients. It follows that the Gauss order of \(H_k\) is \(d_k b\).
+
+For fixed \(k\), write \(H_k\) as a quotient of two multihomogeneous
+sections of the same multidegree. Removing the common parameter
+powers in the coefficients of each leaves two nonzero limiting
+sections. Their logarithms converge locally in \(L^1\); on the
+constant compact product this gives
+\(\int\log|H_k|\,d\omega_{\rm FS}^{\otimes5}
+=d_k b\log|t|+O_k(1)\), with probability Fubini--Study forms.
+The norm over the abscissae gives
+\(32\int\log|f|\,d\nu_t=\int\log|B|\,d\mu^{\otimes5}\), where
+\(\mu\) is the one-slot abscissa pushforward of Haar measure.
+Apply the duplication estimate in the proof of
+Lemma~\ref{lem:mixed-frame-means} to \(B\). Its error bound uses only
+the degrees of \(B\) and the meromorphic duplication coefficients.
+Replacing \(\mu\) with \(4^{-k}(D^k)^*\omega_{\rm FS}\) thus costs at
+most \(C4^{-k}(1+|\log|t||)\). The replaced integral equals
+\(m^{-10}\int\log|H_k|\,d\omega_{\rm FS}^{\otimes5}\).
+Divide by \(|\log|t||\), first pass to the limit superior for fixed
+\(k\), and then let \(k\to\infty\).
+\end{proof}
+
+\begin{proposition}[Absolute Haar normalization of the first diagonal]
+\label{prop:diagonal-haar}
+\coverage{absent}\uses{lem:diagonal-haar-slope,prop:diagonal-anchor-orders,prop:diagonal-box-wraps,lem:mixed-chen-periods,prop:mixed-primitive-potential,prop:marked-source-specialization}\evidence{diagonal-haar,green}
+For the full based trace \(A\), let \(F_A\) be the rational frame of
+Comparison~3 with finite orders zero and chordal residue one. At
+every smooth complex parameter \(u\) the chordal-normalized diagonal
+continuation of Section~\ref{sec:green-continuation} equals
+\[
+ H_A=-\frac{1}{2N}\int_{E_u(\mathbf C)^5}\log|F_A|\,d\nu_u,
+ \qquad 2N=7680,\qquad \nu_u(E_u(\mathbf C)^5)=1.
+\]
+Its value on the good type-II cover is \(-\log|F_A(-27)|/(2N)\).
+At the two geometric Tate fibres the constant valuation profiles of
+\(F_A\) are \(0\) for \(v_z(z)=1\) and \(-2N\cdot82080\) for
+\(v_{1/z}(1/z)=1\), respectively.
+\end{proposition}
+\begin{proof}
+Take two copies of the first surface in the curvature computation of
+Proposition~\ref{prop:mixed-primitive-potential}. The cycle used there
+is the relative product of the two sources, and the map is addition
+after a signed permutation in the second slot. Both operations apply
+to the two labelled copies even when they map to the same surface.
+The inversion summand doubles the fibre integral; the projected cup
+uses one factor \((2\pi i)^{-3}\) per source. Thus the curvature of
+\(H_A\) is \(-Q(d\sigma_A\wedge d\sigma_A)\), the curvature of
+\(P=-2\pi\operatorname{Im}(Q(v,\sigma(v))+\int Q(v,dv))\) for the
+geometric primitive \(v=v_A\).
+
+The real differential of \(P\) is single-valued. In fact an affine
+Betti jump, after undoing its symplectic linear part, is a real shift
+\(v\mapsto v+c\). The imaginary change of the endpoint is
+\(-\operatorname{Im} Q(c,v)\); its derivative cancels the change of
+the Chen differential. At each multiplicative puncture the estimate
+in Lemma~\ref{lem:mixed-chen-periods} applies to each copy of \(A\):
+the regular source times five elliptic periods has size
+\(O((1+|\log|t||)^5)|dt|\). In the real shifted origin used there
+the endpoint is \(O((\operatorname{Im}\tau)^{-5})\) and returns to
+its original value after a turn. The bounded primitive gives a Chen
+integral of size \(O(|t|(1+|\log|t||)^5)\) on a circle. The additive
+period, independent of radius, vanishes, and \(P\) is bounded at
+these punctures. At \(u=0\) the first source and the period system are
+regular.
+
+It remains to compute the effect of the gauges at the good ends.
+Write \(\rho=\sqrt{27}\), \(r^6=u-\rho\) and \(s=1/u\). In the
+rescaled elliptic rows of Section~\ref{sec:green-continuation} let
+\(W_j\) be the normalized product with \(j\) second rows. In either
+coordinate \(t=r,s\) the added gauge has numerator
+\(t^{-5}g_5+t^{-3}g_3+t^{-1}g_1\) and denominator \((2\pi i)^3\).
+Write \(F_0\) for the constant coefficient of the source after removing
+\(t^{-6}(2\pi i)^{-3}\), and \(b_1\) for the coefficient of \(t\) in
+the upper-right entry of the rescaled elliptic connection. Cancellation
+in descending pole order gives \(g_{5,0}=F_0/5\),
+\(g_{3,1}=5b_1g_{5,0}/3\), and \(g_{1,2}=4b_1g_{3,1}\).
+The three vectors have support in slots at most \(0,1,2\),
+respectively, since one application of the connection raises the
+index by at most one. Thus \(g\in F^0\). By isotropy and skew
+symmetry the change of the combined complex differential is
+\(Q(g,\nabla g)\), as in Proposition~\ref{prop:mixed-primitive-potential}.
+Only slots 2 and 3 contribute, with
+\(Q(W_2,W_3)=(8\pi i)^5/10\). The slot-3 coefficient of
+\(\nabla g\) is three times the slot-2 coefficient of \(g\) times
+the upper-right connection entry. This gives at most a simple pole
+with \(R=(2\pi i)\operatorname{res}Q(g,\nabla g)
+=(1536/5)g_{1,2}^2 b_1\).
+Substitution of \(u=\rho+r^6,1/s\) into the displayed elliptic and
+source system gives
+\[
+\begin{array}{c|r|r|r|r}
+ t& b_1 & F_0 &g_{1,2}&R\\\hline
+ r&-15625/39204&770301940419/6103515625&2673/100&-87480\\
+ s&-3125/9&-223948800000/(32\cdot1000^5)&-9/8&-135000 .
+\end{array}
+\]
+The resulting regular height minus \(P\) is \(R\log|t|+O(1)\).
+The regular primitive and endpoint extend across the disc. The
+residue of the gauge differential is purely imaginary, so its
+circle integral is real. Hence the additive period of \(P\) is
+zero on the cover, and therefore also downstairs.
+
+For the initial condition at \(r=0\), the rescaled elliptic
+connection entries have orders at least \(5,1,3\) in the diagonal,
+upper-right and lower-left positions, and the rescaled source is
+\(F_0+O(r^6)\). These orders follow by substitution in the system.
+The three polar vectors then occupy only slots \(0,1,2\),
+respectively. Since \(W_j(r)=r^{5-2j}W_j^{\rm old}\), the polar
+gauge is equivariant. The constant term of the regular primitive
+therefore has imaginary part fixed by the local monodromy, whose
+two elliptic eigenvalues are primitive sixth roots. The weights of
+the fifth symmetric power are \(\pm1,\pm3,\pm5\), so the invariant
+subspace is zero. A real flat shift sets the constant term to zero,
+as used in the continuation. The first source and the system descend
+in \(X=u^2\), giving the same residue and regularity at \(-\rho\).
+
+Now form the single-valued height with its chordal value set to zero,
+\[
+ P_A=P-14580\log|u^2-27|+82080\log|u^2-5|+\mathrm{constant}.
+\]
+Indeed the logarithmic supplement has coefficient \(-87480\) in
+\(\log|r|\) and \(-135000\) in \(\log|s|\), precisely the two gauge
+residues. Its regular remainder at the chordal end is
+\(-14580\log|1-27s^2|+82080\log|1-5s^2|\); the difference of its
+regular remainders at \(u=\rho\) and \(7\) in the cusp gauge is
+\(-14580\log(2\rho/(7+\rho))+82080\log(1/2)\).
+These are the two corrections of Section~\ref{sec:green-continuation}.
+All puncture periods vanish and their loops generate the first
+homology. At the two points above \(z=0\) the supplement is regular.
+At the two points above \(z=\infty\) its logarithmic coefficient in
+\(t=1/z\) is \(+82080\), since the poles of \(z\) are simple.
+
+On a smooth or good fibre the order-zero numerator and denominator
+of \(F_A\) have nonzero restrictions. Local \(L^1\) convergence with
+the smooth Haar forms gives the limiting mean; in particular the
+constant restrictions at the two good ends give \(0\) and
+\(-\log|F_A(-27)|/(2N)\). At the Tate points the profiles are constant
+by Proposition~\ref{prop:diagonal-box-wraps}. Lemma~\ref{lem:diagonal-haar-slope}
+therefore gives logarithmic growth for \(H_A\), with coefficient zero
+above \(z=0\) by the frame normalization. The coefficients above
+\(z=\infty\) agree because the frame descends to the \(z\)-line.
+The single-valued harmonic difference \(H_A-P_A\) now has at most
+logarithmic growth at all punctures. A harmonic function of this
+growth on a punctured disc is a constant multiple of \(\log|t|\)
+plus a removable harmonic function, by its circular Fourier
+expansion. The sum of these coefficients on the projective line is
+zero by integration of its normal derivative on the complement of
+small discs. The only possibly nonzero coefficients occur at the
+two poles of \(z\), and they are equal. Hence each is zero. The
+difference is constant by compactness and vanishes at the chordal
+anchor. This also gives the asserted absolute valuation at infinity.
+\end{proof}

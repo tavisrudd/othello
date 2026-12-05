@@ -174,5 +174,13 @@
       "bash verification/diagonal-nodes/replay.sh --check",
       "bash verification/diagonal-nodes/replay.sh --native"
     ]
+  },
+  "diagonal-haar": {
+    "role": "Exact rational evaluation of the regularizing gauges at the type-II and chordal covers. The complex Haar slope and equality with the continued height are proved in the manuscript.",
+    "checksum_manifest": "verification/diagonal-haar/SHA256SUMS",
+    "commands": [
+      "bash verification/diagonal-haar/replay.sh --check",
+      "bash verification/diagonal-haar/replay.sh --native"
+    ]
   }
 }

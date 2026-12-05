@@ -1,0 +1,228 @@
+{
+  "BRANCH_LEADING": 223948800000,
+  "BRANCH_VALUE": 1346200212461322240,
+  "SCALE": 1000,
+  "charts": [
+    {
+      "D0": {
+        "rational": "0",
+        "sqrt27": "-836352"
+      },
+      "F0": "770301940419/6103515625",
+      "b1": "-15625/39204",
+      "b_numerator_t1": {
+        "rational": "0",
+        "sqrt27": "1000000/3"
+      },
+      "chart": "type_II_plus",
+      "connection_series": {
+        "A": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "B": [
+          "0",
+          "-15625/39204",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "cup_identity": "Q_alg(g,D dg+Conn(g)) = (3/10) g1[2]^2 t^-2 b(t)",
+      "forcing_numerator_t0": {
+        "rational": "0",
+        "sqrt27": "-644243568473311488/6103515625"
+      },
+      "g1": [
+        "0",
+        "0",
+        "2673/100",
+        "0",
+        "0",
+        "0"
+      ],
+      "g1_slot2": "2673/100",
+      "g3": [
+        "0",
+        "-26198073/1562500",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "g5": [
+        "770301940419/30517578125",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "polar_coefficients_zero": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_series": [
+        "770301940419/6103515625",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "two_pi_i_residue": "-87480"
+    },
+    {
+      "D0": {
+        "rational": "160",
+        "sqrt27": "0"
+      },
+      "F0": "-2187/312500000",
+      "b1": "-3125/9",
+      "b_numerator_t1": {
+        "rational": "-500000/9",
+        "sqrt27": "0"
+      },
+      "chart": "infinity",
+      "connection_series": {
+        "A": [
+          "0",
+          "1241/15",
+          "0",
+          "815699/75",
+          "0"
+        ],
+        "B": [
+          "0",
+          "-3125/9",
+          "0",
+          "-555625/9",
+          "0"
+        ]
+      },
+      "cup_identity": "Q_alg(g,D dg+Conn(g)) = (3/10) g1[2]^2 t^-2 b(t)",
+      "forcing_numerator_t0": {
+        "rational": "-2187/1953125",
+        "sqrt27": "0"
+      },
+      "g1": [
+        "-4944483/156250000",
+        "60453/500000",
+        "-9/8",
+        "0",
+        "0",
+        "0"
+      ],
+      "g1_slot2": "-9/8",
+      "g3": [
+        "460971/1562500000",
+        "81/100000",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "g5": [
+        "-2187/1562500000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "polar_coefficients_zero": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_series": [
+        "-2187/312500000",
+        "0",
+        "1143801/781250000",
+        "0",
+        "-341901/3906250"
+      ],
+      "two_pi_i_residue": "-135000"
+    }
+  ],
+  "cup_basis_checks": [
+    {
+      "period_determinant": "1",
+      "slot_23_cup": "1/10"
+    },
+    {
+      "period_determinant": "2",
+      "slot_23_cup": "16/5"
+    }
+  ],
+  "log_residue_numerators": {
+    "s_zero": "-135000",
+    "type_II_minus": "-14580",
+    "type_II_plus": "-14580",
+    "u_minus_sqrt5": "82080",
+    "u_plus_sqrt5": "82080"
+  },
+  "normalization_conversions": {
+    "candidate_cusp_exponent": {
+      "formula": "7680*69984",
+      "value": "537477120"
+    },
+    "inputs": {
+      "candidate_cusp_height": "69984",
+      "finite_height": "496/45",
+      "height_to_frame": "-7680",
+      "log_coefficient": "82080",
+      "reciprocal_degree": "243"
+    },
+    "reciprocal_scalar": {
+      "formula": "-7680*(82080/243+496/45)",
+      "value": "-2678784"
+    },
+    "scope": "Arithmetic on the manuscript inputs only; candidate isolation belongs to the existing lattice certificate",
+    "tate_valuation": {
+      "formula": "-7680*82080",
+      "value": "-630374400"
+    }
+  },
+  "normalized_source_coefficients_X_over_27": [
+    "-170632609/61509375",
+    "336595273/20503125",
+    "-24915134/820125",
+    "272326/10935",
+    "-1181/135",
+    "1"
+  ],
+  "reflection": {
+    "base_residue": "-14580",
+    "coordinate": "u=-(sqrt(27)+r^6)",
+    "cover_residue": "-87480",
+    "polynomial_numerators_identical": true
+  },
+  "schema": "diagonal-gauge-algebra-v1",
+  "scope": "Exact local polynomial, gauge and residue algebra; no analytic estimates, geometric identification or global Haar comparison",
+  "source_coefficients_X": [
+    "-8914321181203070976",
+    "1953852385726660608",
+    "-133913144667340800",
+    "4065805393920000",
+    "-52896706560000",
+    "223948800000"
+  ],
+  "source_coefficients_z": [
+    1366875,
+    1792125,
+    278550,
+    13810,
+    287,
+    1
+  ]
+}

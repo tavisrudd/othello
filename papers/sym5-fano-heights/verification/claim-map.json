@@ -133,10 +133,10 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
-    "hypotheses": "G3 for the diagonal entries and determinant: the absolute diagonal Haar continuation, the full dyadic disk and the fine ternary chart with ordinary endpoints. The mixed entry follows without G3.",
+    "hypotheses": "The diagonal entries and determinant assume support on the full dyadic disk and the fine ternary chart, including its ordinary endpoints (G3(b),(c)).",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "2be9345b50fb74dc67c94422012a0c9c8c481d169153de5aa11eb148e165d6b3",
+    "statement_sha256": "da4bc5c59755b2f998bbd112d4b1672fc129b4f5c047888a32443c61c494627a",
     "terminal_sha256": null
   },
   "prop:certified-kappa": {
@@ -523,20 +523,20 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "The finite-order-zero AA function, the norm-compatible rational tensor BB frame and their target scalars at u=7.",
-    "hypotheses": "G3(a) identifies the absolute geometric diagonal Haar continuation. G3(b) and G3(c) give uniform dyadic and ternary support, including the anchor limits and ordinary endpoints.",
-    "conclusion": "The cusp constant has absolute value 3^537477120. AA has zero valuation everywhere. BB has orders 4423680 at three and -2678784 at eleven and zero elsewhere.",
+    "hypotheses": "The dyadic and ternary rows use G3(b),(c), including the anchor limits and ordinary endpoints. The residue at type II and orders at eleven follow from the absolute Haar comparison.",
+    "conclusion": "The modulus at type II is 3^537477120 and the orders at eleven are (0,-2678784). Under the named arithmetic support hypotheses the orders at three are (0,4423680) and the remaining rows vanish.",
     "cautions": "The weighted positive surfaces and their relative Tate profiles are proved independently of these absolute scalar identifications.",
-    "statement_sha256": "3056ccd694114abc43179cc084bff050d504c10573f4e431e313cc85dfe63e24",
+    "statement_sha256": "4da1bd7af6e1e39b8b759f39685327f4cb5cdc2ad3e018250acb9cb941d0df8f",
     "terminal_sha256": null
   },
   "lem:diagonal-cusp-exponents": {
     "coverage": "absent",
     "declarations": [],
     "objects": "Arithmetic exponents of the rational residue of the chordal-normalized AA function at the type-II anchor.",
-    "hypotheses": "The stated geometric frame and explicit incidence degree and height bounds. G3(a) enters only in using the certified diagonal cusp logarithm.",
-    "conclusion": "Each exponent has absolute value below 2^184. Under the absolute height identification the exact integer separation forces |c|=3^537477120.",
+    "hypotheses": "Finite-order-zero chordal frame, its identified cusp Haar height and explicit incidence degree and height bounds.",
+    "conclusion": "Each exponent has absolute value below 2^184. The certified cusp interval and an exact lattice exclusion give |c|=3^537477120.",
     "cautions": "No denominator bound or rationality assertion for the real leading-term ratio follows.",
-    "statement_sha256": "929f11237e0477f6b643c556f758446547b18044854a6968d5461bf2a5c4a807",
+    "statement_sha256": "a2fd09ecc316dcab9564486988de2541ab67294df82db6db9d57365d377cb79f",
     "terminal_sha256": null
   },
   "prop:diagonal-relative-profiles": {
@@ -545,8 +545,28 @@
     "objects": "Geometric and arithmetic valuation profiles of the full symmetrized AA function on the two split Tate traits.",
     "hypotheses": "Positive chart at eleven, both markings, v(s)=1 and v(11)=2 on the target trait, geometric order zero at finite points and chordal residue one.",
     "conclusion": "The arithmetic minus geometric profile equals 2a_11=0 in marking units, hence the two means agree at each cusp.",
-    "cautions": "The equality of the two traits leaves the absolute height coefficient at infinity to G3(a).",
+    "cautions": "The absolute order at infinity uses the separate complex Haar comparison.",
     "statement_sha256": "ff22e6c6380823b2cb871689c7a617cfbe29730dc70aef22d6e06e855996bad0",
+    "terminal_sha256": null
+  },
+  "lem:diagonal-haar-slope": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Haar log-mean on a complex split multiplicative elliptic fifth power.",
+    "hypotheses": "Meromorphic family over a disc and a rational function with constant product skeleton valuation, with v(t)=1.",
+    "conclusion": "The logarithmic coefficient of the complex mean equals that constant.",
+    "cautions": "The conclusion is a slope. Bounded error at fixed duplication level does not assert a bounded error for the original mean.",
+    "statement_sha256": "57d689883b6e9a5e9ffbd1d809a32546d2be7dc651fb8ab77e18914671a5b7d3",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-haar": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Individual first diagonal on the marked parameter line and its two Tate traits.",
+    "hypotheses": "Full based trace, probability Haar measure, finite orders zero, chordal residue one and 2N=7680.",
+    "conclusion": "The continued diagonal equals the rational Haar height. Its Tate height coefficients at zero and infinity are zero and 82080.",
+    "cautions": "Target units at two and the ordinary endpoints at three require separate arithmetic support arguments.",
+    "statement_sha256": "1cf727e3bc1fd81138feaec38fb6f55da4e8492618be3d9fead76077019ab6a8",
     "terminal_sha256": null
   }
 }

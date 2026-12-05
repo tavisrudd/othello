@@ -107,6 +107,8 @@ The [central-sum replay](family-central/README.md) combines the eight retained w
 
 The [CM anchor replay](cm-anchor/) computes the target curve and the signs of its three Hecke factors. Its derivative evaluations give numerical evidence for three simple zeros. The projector and height identities are derived in the manuscript.
 
+The [diagonal gauge calculation](diagonal-haar/README.md) evaluates the type-II and chordal residues and the logarithmic coefficient at the two poles of the parameter. The manuscript identifies the absolute Haar mean by comparing the two equal slopes on the parameter line.
+
 ## Statement coverage
 
 The [claim map](claim-map.json) pins the theorem-like statements, including the Green enclosure, the certified analytic comparison and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.
