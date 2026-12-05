@@ -1,11 +1,15 @@
 #+title: G3 diagonal specializations on the good inertia covers
 
-[Proved in the card notes] The actual diagonal cycles specialize with
+[Proved in the manuscript, Propositions 5.29–5.31] The actual diagonal cycles specialize with
 fixed weights on both geometric good covers, on every chordal trait
 at three and at primes at least seven, and on every type-II trait at
 primes at least five. The ten type-II components have weight one
 under the root star and nine after the elliptic transport. The
 arithmetic and geometric conclusions are in Statements 2, 4, 5 and 7.
+The [[file:../../papers/sym5-fano-heights/verification/diagonal-anchors/README.md][standalone good-anchor bundle]] replays them from the paper directory.
+The [[file:report--g3-multiplicative.org][multiplicative comparison]] treats the two Tate cusps.
+The earlier lemma numbers in the working proof below refer to the
+G2 manuscript at =4491de38b=.
 
 * Triage of the five comparisons
 :PROPERTIES:
@@ -27,10 +31,9 @@ open.
 | 4 | Fine supersingular chart at three, xy=3 | Identify the polarized quotient, based maps and support for every trait with 0<v₃(z)<6 and the ordinary endpoints; only then use both vertical orders. | Smoothness of both endpoint models and the midpoint value alone leave a possible horizontal divisor through the node. |
 | 5 | Entire dyadic disk v₂(z+27)≥4 | A good-cover and finite-flat argument must identify the actual kernels, base translations and norm probe on every residue branch, including the two anchor limits. | The accepted mixed argument controls two strict discs. Its based coordinates and torsion interpolation do not directly cover the boundary of the larger disk. |
 
-The first row is the subject of this round. Degrees are scheme-theoretic.
+The first row is the subject of this report. Degrees are scheme-theoretic.
 The geometric comparison uses the complete two-marking trace before the
-signed projector; arithmetic valuations have vₚ(p)=1. No change to the
-height proposition follows until its proof is in the manuscript.
+signed projector; arithmetic valuations have vₚ(p)=1. The height proposition retains the absolute normalization and wild arithmetic hypotheses.
 
 * Weighted cycles and the two geometric inertia actions
 :PROPERTIES:
@@ -53,7 +56,7 @@ p≥7. The second holds on every type-II trait at p≥5. When two
 markings or image components coincide, their coefficients are added.
 All cycle identities below are identities on representatives before
 passing to Chow groups. The global diagonal height and determinant
-still assume G3 in the released PDF.
+still assume the residual comparisons in G3.
 
 1. [Imported from the accepted PDF] For each of the two markings, let
    J be the principal Jacobian, V the Abel image of the Fano surface

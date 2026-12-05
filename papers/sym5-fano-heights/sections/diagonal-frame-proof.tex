@@ -7,9 +7,13 @@ one at the chordal point \(z=5\). At \(z=0\), order means the mean
 valuation on the Tate skeleton. Let \(F_B\) be the reciprocal frame
 whose norm under the fifth power of the one-way three-isogeny is \(F_A\)
 at \(w=729/z\). Write \(F_i|_7=\lambda_{ii}f_{ii,7}\) in the frames of
-\eqref{eq:normalized-trace-function}. Assume the weighted specializations, and proper support on the indicated traits
-specified below (G3). Then the local
-comparisons give
+\eqref{eq:normalized-trace-function}.
+
+\begin{proposition}[Target scalars in the diagonal frames]\label{prop:diagonal-target-scalars}
+\coverage{absent}\uses{prop:diagonal-anchor-orders,lem:diagonal-cusp-exponents,prop:diagonal-relative-profiles,prop:eleven-mean}\evidence{green,frames}
+At \(u=7\) use the full traces, probability Haar measure and
+\(v_p(p)=1\). Under G3(a)--(c) the two diagonal target scalars
+and the type-II residue satisfy
 \[
  |F_A(-27)|=3^{537477120},\qquad
  \begin{array}{c|rr}
@@ -19,6 +23,10 @@ comparisons give
  \text{all others}&0&0.
  \end{array}
 \]
+G3(a) enters in identifying the type-II constant and the absolute
+cusp coefficient at infinity. The target comparisons at two and
+three use G3(b) and G3(c), respectively.
+\end{proposition}
 Here \(F_A\) is an ordinary rational function. The norm-compatible frame
 \(F_B\) is used in rational tensor powers, with valuations obtained by
 clearing and then dividing by the common power.
@@ -31,32 +39,15 @@ conjugates of a function with divisor \(D_{AA}\) differ by constants on the
 proper geometrically integral generic fibre. Hilbert~90 gives a function
 \(f_0\) with this divisor over \(\mathbf Q(z)\).
 
-A smooth fibre gives an integer order along its multiplicity-one
-component. At \(z=0\) the elliptic curve is already multiplicative in
-\(z\), with discriminant order three. On the quadratic marking cover
-\(s^2=z\) the six-node trace gives fifteen full-period squares of weight
-\(36\). Indeed, their two-coordinate degree is \(108\), the primitive
-slope directions are the five coordinate vectors and their negative
-sum, and the corresponding two-coordinate Gram minor is \(3\).
-For a period of length \(6\) the degree formula gives slope scale \(6\),
-with square weight \(6^2\). The based smooth line puts the vertices at
-the origin modulo periods. The weighted tropical cycle is thus
-inversion invariant, and the signed tropical divisor vanishes. The
-valuation profile is harmonic on the compact torus, hence constant.
-Its mean equals its value at the multiplicity-one neutral component
-over the original trait and is integral in \(v_z\) units.
+\input{sections/diagonal-nodes}
 
-At \(z=5\) and \(z=-27\) use good covers with \(s^2=z-5\) and
-\(s^6=z+27\), respectively. The order-two deck action induces elliptic
-inversion in the good coordinates and preserves the full trace. Proper
-specialization commutes with this action and with addition. The signed
-projector therefore kills the specialized trace in the group of cycles,
-so the specialized signed addition divisor is zero. If \(k\) is the
-order of \(f_0\) on such a good fibre, the residue of \(s^{-k}f_0\) is
-a nonzero constant. A generator \(s\mapsto\zeta s\) of inertia fixes
-that constant and multiplies it by \(\zeta^{-k}\). Thus the degree of
-the cover divides \(k\). The orders in the original base coordinate
-are integers at both points.
+A smooth fibre gives an integer order along its multiplicity-one
+component. At \(z=0\) Proposition~\ref{prop:diagonal-box-wraps} gives
+a constant valuation profile. Its mean is its value on the neutral
+component, which has multiplicity one over the unmarked trait. The
+order is therefore integral in \(v_z\) units. At \(z=5,-27\) the
+cover orders are divisible by their respective ramification indices
+by Proposition~\ref{prop:diagonal-anchor-orders} below.
 
 Multiply \(f_0\) by the monic base polynomials to the negatives of
 its finite orders, and divide by the resulting rational constant at
@@ -133,70 +124,18 @@ gives the assertion. The unit has order zero for any valuation centred
 at that point.
 \end{proof}
 
-\emph{Arithmetic support of the anchors.}
-Let \(a_p\) denote the order of \(F_A\) at the generic arithmetic
-fibre. On an arithmetic chart where two proper families of surfaces
-extend over the base, properness bounds the support of their
-specialized sum by the addition image of the two special surfaces,
-of dimension at most four. On a degenerating chart it suffices to
-have such a bound uniformly over traits. For a based surface with
-the product and symmetry hypotheses of
-Lemma~\ref{lem:diagonal-product-support}, its translates form a
-finite list once its affine translations and marked transport maps
-do. Pairwise sums again have dimension at most four. This proves
-the support implication in Lemma~\ref{lem:diagonal-trait-support};
-establishing its inputs on a specific chart is a separate step.
-
-At the chordal anchor, the two marked cubic parameters \(t_0\) satisfy
-\(t_0^2-3t_0-9=0\). For \(p\ge7\), the binary quartic frame and the
-catalectic scale are units. The degree-twelve smoothing polynomial has
-discriminant \(2^{132}3^{22}5^3\) and leading coefficient of norm \(-45\).
-The
-normalized incidence cubic has discriminant
-\((34-7t_0)/1679616\), whose numerator has norm one. Over any trait,
-local line equations at a generic secant, divided by \(s^2=z-5\),
-solve first for the two endpoint branch square roots and then for the
-two mixed coefficients. The Jacobian is a unit off the branch and
-secant exceptional loci. The resulting secant image is a fixed translate
-of the image of \(W_2\) in the genus-five hyperelliptic Jacobian. Before
-the final degree-three elliptic transport the star isogeny has Gram
-matrix \(2(I+J)\), where \(J\) is the all-ones matrix. Its degree is
-\(192\), and the image of \(W_2\) has degree \(240\) against the square
-of the product polarization. The restriction has degree one because a
-translation stabilizing \(W_2\) would stabilize the principal theta
-divisor \(W_2+W_2\). The degree \(240\) is the full generic root-image
-degree, so effective specialization exhausts the limit by this surface.
-The final elliptic transport preserves the support bound. At \(p=3\)
-the primitive chordal equation uses \(t_0=3k\), \(k^2-k-1=0\). The
-branch polynomial divided by three has unit discriminant modulo three,
-and the rescaled incidence discriminant is \((34-21k)/256\), a unit.
-The same degree comparison applies before the final elliptic transport.
-If the connected kernel of the root isogeny has order three, a
-generically inseparable restriction to \(W_2\) would make its invariant
-tangent field preserve the ideal of \(W_2\). For \(\alpha_3\) and
-\(\mu_3\) this field generates the distribution algebra, so the kernel
-would stabilize the theta divisor as a group scheme, again impossible.
-The normalized chordal residue one gives \(a_3=0\) and \(a_p=0\) for
-\(p\ge7\).
+\input{sections/diagonal-good-anchors}
 
 \input{sections/chordal-eleven-order}
 
-At the type-II anchor put \(r^6=z+27\) and \(d=z-5\). For \(p\ge5\)
-the good model has discriminant \(d^6z^3\), a unit there. The axis
-isogeny kernel is contained in the six-torsion and extends étale. The
-polarized product identification on \(r=0\) extends over the arithmetic
-trait by good reduction. On this product the minimal class gives total
-projection degree one onto each coordinate pair. Every effective
-component dominates some pair and is a degree-one translate of a
-graph, with entries zero or elliptic automorphisms by the other pair
-degrees. The origin component and its affine \(A_5\)-orbit account for
-all components, by transitivity on pairs and positivity of their degrees.
-The affine translations extend over the regular chart. Thus the
-specializations have a fixed finite list of supports on every trait,
-and the preceding local-ring argument yields \(v_p(c)=a_p\) for
-\(p\ge5\). In particular \(c\) is supported at \(2,3,5\).
-
-\emph{Bounded exponent extraction.}
+\begin{lemma}[Isolation of the type-II exponent]\label{lem:diagonal-cusp-exponents}
+\coverage{absent}\uses{prop:diagonal-anchor-orders,prop:diagonal-box-wraps}\evidence{green,frames}
+In the finite-order-zero \(AA\) frame with chordal residue one, put
+\(c=F_A(-27)\). Its prime exponents have absolute value below \(2^{184}\).
+Under G3(a), the certified cusp interval and the integer-lattice
+exclusion below give \(|c|=3^{537477120}\).
+\end{lemma}
+\begin{proof}
 In the abscissa \(W=X_{\rm short}/(36(z-5)(z+27))\), let \(G=P_+/P_-\)
 be the ratio of primitive integral equations for the positive and negative
 horizontal closures of the abscissa pushforward of \(T_{AA}\). The degree-\(32\)
@@ -238,7 +177,7 @@ expansion. Each leading order at type II lies between \(-4D_{\rm inc}\) and
 in the proportional leading polynomials gives \(|v_p(c)|<2^{184}\).
 
 The outward-rounded continuation in Section~\ref{sec:green-continuation}
-gives \(|h_{AA}^{\rm ind}(-27)+69984\log 3|<9.96\cdot10^{-133}\), with
+gives \(|h_{AA}^{\rm ind}(-27)+69984\log 3|<9.96\cdot10^{-133}\), where G3(a) gives
 \(\log|c|=-7680h_{AA}^{\rm ind}(-27)\). Put
 \(e=(v_2(c),v_3(c)-537477120,v_5(c))\) and
 \(B_0=2^{184}+537477120\). Each coordinate has absolute value at most
@@ -254,13 +193,15 @@ Since those coordinates are integers, the output excludes every nonzero
 vector in the box and gives \(e=0\). The geometric support and frame
 comparisons supply the inputs to this finite exclusion.
 
-\emph{Target orders.}
+\end{proof}
+
+\emph{Target orders in Proposition~\ref{prop:diagonal-target-scalars}.}
 At primes of good elliptic reduction, the old target means are zero.
 For \(p\ge5\), the smooth marked models at \(z=-11\) and \(w=-729/11\)
 give the usual proper-support comparison, except for the chordal
 reciprocal point at seven and the nodal points at eleven. The chordal
 argument above also handles the reciprocal point at seven. At five
-these good Gauss orders are both \(a_5=v_5(c)=0\). For \(p=2\), both
+these good Gauss orders are both \(a_5=v_5(c)=0\). For the dyadic deduction assume G3(b). Both
 points lie in \(v_2(z+27)\ge4\) together with the chordal anchor.
 Use a sixth root of the short discriminant to scale the five
 abscissae to a fixed good model. With \(q=v_2(z+27)\), the valuation of
@@ -284,11 +225,12 @@ anchors. Its valuation is constant there by factoring its numerator
 and denominator, and is zero at the chordal anchor. The two target
 orders are therefore zero.
 
-At \(p=3\) the original point \(z=-11\) has smooth marked models on
+Under G3(c), at \(p=3\) the original point \(z=-11\) has smooth marked models on
 the ordinary component of order \(a_3=0\). On a fine supersingular
 \(\Gamma_0(3)\) chart the regular equations are \(xy=3\),
-\(z=x^6 U\) with \(U\) a unit. The two ordinary components give orders
-zero and six for \(z\), and its characteristic-zero zero and pole are
+\(z=x^6 U\) with \(U\) a unit. Along \(y=0\), \(z\) is generically a unit. Along
+\(x=0\), \(z/729\) is generically a unit. Thus the respective
+orders of \(z\) are zero and six. Its characteristic-zero zero and pole are
 cusps outside the good tube. The two-primary axis kernel reduces to
 a rotation kernel on the étale two-torsion, and its cyclic three-line
 reduces to the kernel of Frobenius, the unique three-line on the
@@ -297,7 +239,7 @@ product on every good trait through the node. The
 raw base points reduce to the origin. For example, writing
 \(t=v_3(z)\) and \(q=v_3(z+27)\), their good-model ordinate orders
 are \(-(t+2q)/4\) and \((t-2q)/4\), both negative for \(0<t<6\).
-The finite list of special sum-images then excludes horizontal support
+G3(c) supplies containment in the fixed list of special sum-images. It excludes horizontal support
 at the generic good fivefold over the node. Taking a norm through
 the quadratic twist if needed, the remaining orders are those of
 \(x^b y^{a_3}\) times a unit, with the norm factor divided out. The
@@ -418,6 +360,20 @@ union above, which omits the generic identity vertex. A finite union
 of marked or signed images obeys the same bound.
 \end{proof}
 
+\begin{proposition}[Relative Tate profiles at eleven]\label{prop:diagonal-relative-profiles}
+\coverage{absent}\uses{prop:diagonal-anchor-orders,lem:diagonal-tate-profiles,lem:diagonal-identity-vertex,prop:diagonal-box-wraps}\evidence{walls,frames}
+On the positive chart at eleven let \(s^2=z\) or \(s^2=1/z\),
+with \(v(s)=1\). Compare the geometric trait with the target trait
+at \(z=-11\) or \(z=-729/11\), respectively, so that \(v(11)=2\)
+on the latter. For the ordinary \(F_A\) of finite geometric order
+zero and chordal residue one, the arithmetic valuation profile
+minus the geometric profile is constant \(2a_{11}=0\).
+The equality uses both markings, their actual signed addition
+multiplicities, all offsets and period wraps, and applies pointwise
+and to probability means.
+\end{proposition}
+\begin{proof}
+\phantomsection\label{par:diagonal-common-charts}
 For the six- and ten-node cubics, the following calculation covers
 all three types of line in the source charts. Let \(L\) be a line on
 one of these cubics. The three normal derivatives of its equation
@@ -508,6 +464,7 @@ following argument supplies the signed wall multiplicities of the
 same function and fixes the additive constant.
 
 \input{sections/intrinsic-tate-walls}
+\end{proof}
 
 For the geometric mean at a Tate cusp, the complex Haar logarithmic
 slope equals the mean of the valuation profile. One can see this after
@@ -520,8 +477,8 @@ formula. The corrected angular means are convex in the logarithmic
 radii and uniformly bounded above by a fixed multiple of
 \(-\log|t|\). An interior point of convergence gives the other bound
 by convexity, so dominated convergence yields the mean slope. At
-\(z=0\) the geometric slope of the normalized frame is zero. At
-\(z=\infty\) the individual Green convention puts the full mass there.
+\(z=0\) the geometric slope of the normalized frame is zero. For the absolute comparison at \(z=\infty\), use the individual Green
+normalization in G3(a).
 Its height coefficient in \(\log|t|\) is \(82080\), since the two poles of
 \(z\) at \(u=\pm\sqrt5\) are simple and each carries that coefficient in
 Section~\ref{sec:green-continuation}. Thus the two
@@ -534,29 +491,11 @@ the reciprocal norm gives
  =-2\,678\,784.
 \]
 
-More precisely, the residual arithmetic hypotheses in G3 concern the
-following maps of the \emph{actual} marked families.
-\begin{enumerate}
-\item At both geometric inertia anchors use the two covers specified
-above and specialize the based pushforwards with their
-scheme-theoretic multiplicities. The chordal argument at eleven is given above. On the remaining
-arithmetic chordal charts at \(p=3\) and \(p\ge7\) and the type-II chart at \(p\ge5\),
-the given marked transport must extend on every trait to the special
-surfaces used in the degree comparison. For smooth target points the
-proper models must extend both signed addition maps.
-\item At two the quantifier covers every trait of the disk
-\(v_2(z+27)\ge4\) off its punctures, after good reduction and marking
-extensions, and the two anchor limits taken on their good covers.
-At three it covers every good trait centred at the fine node
-\(xy=3\), with \(0<v_3(z)<6\), and the indicated ordinary endpoints
-in their own charts. One must identify the specialized polarized
-quotients, based translations and transport maps uniformly as in
-Lemma~\ref{lem:diagonal-product-support}. The trait test then gives
-the Gauss order, including the midpoint formula; equality just at
-the endpoints would not suffice.
-\end{enumerate}
-The local equations are recorded in
-\path{verification/frames/diagonal-arithmetic.org} and its companion
-records. The incidence height bound and integer separation in
-\path{verification/green/} are applied after the support and frame
-comparisons.
+The proved arithmetic comparison identifies the two Tate profiles up to
+\(2a_{11}=0\) in marking units. The absolute order used in the last
+display also uses the identification of the geometric \(AA\) Haar
+mean with the chordal-normalized diagonal continuation. The two
+remaining arithmetic support inputs in G3 concern the full dyadic
+disk and the fine chart at three, including its ordinary endpoints.
+The proposed local models are recorded in
+\path{verification/frames/diagonal-arithmetic.org}.

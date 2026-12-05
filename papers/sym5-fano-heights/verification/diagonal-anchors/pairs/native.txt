@@ -1,0 +1,3 @@
+F7 zeta=2: five-by-six rank=5; row Hermitian Gram=6I; first-five-column Gram=6I-J
+F7 normalized partner minors: 10 row pairs x 2 conjugations have rank=2
+failure control: singular block rank=1

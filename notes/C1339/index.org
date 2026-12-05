@@ -1086,12 +1086,24 @@ and [[file:report--exceptional-marked-restrictions.org][arithmetic intersection 
 [[file:review--mixed-cusp-estimate.md][final cold referee]] finds no remaining mixed proof gap and recommends
 major revision for journal presentation and independent verification.
 
-[Proved in the card notes] The [[file:report--g3-diagonal-specializations.org][G3 triage and good-cover specializations]]
-give the marked diagonal weights on both geometric inertia covers,
-on every chordal trait at three and at primes at least seven, and on
-every type-II trait at primes at least five. Each of the ten type-II
-products has root-star weight one and transported weight nine.
-[Conditional] The released height proposition still assumes G3.
+[Proved in the manuscript] The [[file:report--g3-diagonal-specializations.org][good-cover specializations]]
+and [[file:report--g3-multiplicative.org][multiplicative box calculation]] give the full weighted trace on
+both geometric good covers and at both Tate cusps. The chordal
+root and Vélu weights are one. On each of the ten type-II products
+they are one and nine. These limits hold on every chordal trait at
+three and primes at least seven and every type-II trait at primes
+at least five. The type-II residue has prime support in {2,3,5}.
+At the two Tate cusps three of the four positive surfaces fill
+subtori through zero. The forty-five partial reciprocal boxes at
+zero retain their signed matching-plane offsets. The local degree
+and period wrap multiply separately at each full-rank addition wall.
+
+[Conditional] The diagonal heights and regulator still need the absolute
+comparison of the chordal-normalized Haar frame with the continued
+diagonal potential, the whole dyadic disk and the fine ternary chart
+including its ordinary endpoints. Subtracting the neutral-vertex
+value makes the reciprocal diagonal mean at zero explicit without
+deciding that absolute comparison.
 
 The original task comprises the following geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
 checkable statement about the actual marked cycles and models for each.

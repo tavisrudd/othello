@@ -1,0 +1,3 @@
+six: 15 distinct pairs rank 2 over F2,F3,F7; ten projected Gram minors=3
+ten: 45 distinct pairs rank 2 over F2,F3,F7; ten projected Gram minors=27
+zero-second-column control: rank 1 over F7; integer saturation not inferred from these fields

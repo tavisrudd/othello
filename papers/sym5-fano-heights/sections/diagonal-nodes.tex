@@ -1,0 +1,151 @@
+\begin{proposition}[Positive surfaces at the two Tate cusps]\label{prop:diagonal-tate-boxes}
+\coverage{absent}\uses{lem:marked-squares,lem:affinoid-degree}\imports{Rudd,HolmesMolchoOrecchiaPoiret,MolchoWise}\evidence{walls,diagonal-nodes}
+Take the split geometric traits \(s^2=z\) and \(s^2=1/z\), respectively,
+with \(v(s)=1\). Fix the reciprocal transport \(c=3u/z\) on the
+branch specializing to \(u\equiv7\bmod 11\), and use the Tate
+orientation of Lemma~\ref{lem:marked-squares}. Write \(A\) for the direct V\'elu star and \(B\) for
+the reciprocal root star in the same target. The table gives the
+pushforward of \emph{one} marked Fano surface on \((\mathbf R/n\mathbf Z)^5\).
+The product of two full traces uses four ordered pairs of markings.
+The other marking replaces \(s\) by \(-s\) and has the same weighted
+image. Write \(q\) for the integral length of a square edge and \(d\)
+for the degree to two target factors.
+\[
+\begin{array}{cc|c|r|rrr|l}
+ z &\text{star}&\text{pencil coordinate}&\text{nodes}& n&q&d&
+  \text{squares (weight per square)}\\\hline
+ 0&A&6/(s-1)&6&6&6&108&15\text{ full }(36)\\
+ 0&B&6s/(27-s)&10&6&2&12&45\text{ partial }(4)\\
+ \infty&A&6s/(1-s)&10&2&2&108&45\text{ full }(4)\\
+ \infty&B&6/(27s-1)&6&2&2&12&15\text{ full }(4)
+\end{array}
+\]
+Each full square fills once the subtorus through zero spanned by
+its pair of primitive node directions from Lemma~\ref{lem:marked-squares}.
+The partial squares have the signed directions and the matching-plane
+offsets of that lemma. The same descriptions apply on the positive
+arithmetic comparison traits at eleven with \(v(s)=1,\ v(11)=2\).
+\end{proposition}
+\begin{proof}
+The four pencil coordinates follow by substituting \(s_{\rm mark}\)
+and \(27/s_{\rm mark}\) in \(6/(s_{\rm mark}-1)\). Each meets its
+nodal cubic (\(-6\) or \(0\)) to order one, also over
+\(\mathbf Z_{11}[[s]]\). The target discriminant has order three in
+\(z\) at zero and one in \(1/z\) in a minimal chart at infinity. Its multiplicative torus splits after unramified extension.
+Section~\ref{sec:wall-detail} gives one two-node line per unordered
+pair of nodes and its chart \(uv=s,\ hk=s\). It derives both
+equations simultaneously from the four restricted cubic coefficients.
+A one-node line has \(uv=s\) with one smooth parameter. All other
+line charts are smooth. Thus only the pair secants supply squares.
+
+The argument of Lemma~\ref{lem:marked-squares} attaches one direction
+up to sign to a node, via the connected \((3,3)\) curve on its tangent
+quadric and the parallel edges at each crossing. In the six-label
+representation modulo constants the six directions are the singleton
+lines and the ten directions the partition lines. For the latter,
+the stabilizer acts by the three-letter permutation representation on
+each triple. Neither contains the sign representation, and quotient by
+constants leaves a single invariant line. For a singleton the
+five-cycle fixing it likewise has just one rational invariant line.
+Transitivity fixes the absolute scale on each source. Integrating the
+two-factor degree counts each projected parallelogram with both its
+area and its initial-map degree. Therefore
+\[
+ n^2 d=q^4\det G_2,\qquad
+ \det G_2=3\ \text{(six nodes)},\quad
+ \det G_2=27\ \text{(ten nodes)}.
+\]
+Here \(G_2\) is a two-slot minor of the primitive Gram matrix,
+and \(d=108,12\) follows from the respective marked polarization
+and minimal class as in Lemma~\ref{lem:marked-squares}. The four
+scales in the table follow. Each pair of primitive columns has a
+unit minor (use one index in each difference for two triples).
+The degree in the saturated tangent torus is hence \(q^2\).
+
+If \(q=n\), every edge displacement is a period. The components of
+the special Fano surface are connected through shared strata by proper
+connected specialization, so all vertices have the same image. The
+based line \((0,0,y,-y,w,-w)\) misses every node in either cubic and
+evaluates to zero. A saturated pair gives exactly one turn of the
+resulting subtorus. If \(q=2,n=6\), two opposite corners are the two
+matching planes crossing both partitions. Their offsets in
+Lemma~\ref{lem:marked-squares} determine both signs because the two triple indicators are independent
+modulo three after dividing the difference of the offsets by two. This uses the actual evaluations on the planes.
+
+For the comparison of these offsets, give the common base \(R[[s]]\)
+over the split coefficient DVR at eleven the log structure of \(s=0\).
+The line charts just described are log smooth there
+(see the \hyperref[par:diagonal-common-charts]{verification of the common line charts} below). The logarithmic
+N\'eron mapping property \cite[Theorem~6.11]{HolmesMolchoOrecchiaPoiret}
+and the characteristic-section description \cite[Theorem~D]{MolchoWise}
+give, on the doubly nodal chart, a coordinate of the form
+\(b\,v(s)+c\,v(u)+d'\,v(h)\) modulo \(n v(s)\).
+The secant is a split section of the closed stratum, the matching
+planes extend along it, and units have zero valuation on both traits.
+This transports the offsets along with the signed slopes. The
+involution \(s\mapsto-s\) permutes marked source strata. It fixes all
+target radii pointwise since the split torus and its character coordinates
+are already defined over the unmarked trait after an unramified
+extension. Possible reversals in source charts just reparametrize
+their images. This proves the assertion for the full marking orbit. Changing
+the separate choice \(u\mapsto-u\) negates the reciprocal ordinate
+through \(c^3\), hence inverts the entire reciprocal cycle. It leaves
+the symmetrized reciprocal diagonal unchanged.
+\end{proof}
+
+\begin{proposition}[Weights for the signed trace]\label{prop:diagonal-box-wraps}
+\coverage{absent}\uses{prop:diagonal-tate-boxes,lem:affinoid-degree,prop:eleven-mean}\evidence{diagonal-nodes,walls}
+At either cusp of Proposition~\ref{prop:diagonal-tate-boxes}, let the
+two chosen squares be \(b_i+C_i[0,1]^2\), and fix a signed permutation
+\(g\). Set \(b=b_1+gb_2,\ M=[C_1,gC_2]\). A rank-four pair contributes,
+at a point of its wall outside images of proper faces, the unsigned weight
+\[
+ I_M\#\{h\in\mathbf Z^5:\ x+nh-b\in M(0,1)^4\},\qquad
+ I_M=[\,\operatorname{sat}(M\mathbf Z^4):M\mathbf Z^4\,],
+\]
+where \(x\) is any lift of the point. A lower-rank pair contributes zero
+in dimension four. For \(M=nD\) the unsigned weight on the whole
+translated wall is \(n^4 I_D^2\). Sum with sign \(\chi(g)\) over all
+box pairs, group elements and the four ordered marking pairs of the
+two full traces. For the symmetrized divisor add its inverse translate.
+In particular the direct diagonal has zero signed tropical divisor
+at both cusps, and the reciprocal diagonal at infinity does also.
+For each full-trace symmetrized diagonal, take the probability mean
+of its valuation profile minus its identity-vertex value. In
+\emph{unmarked} base units (divide the marking
+valuation by two), this difference is zero in those three cases
+and \(253952/3\) for the reciprocal diagonal at zero.
+\end{proposition}
+\begin{proof}
+Full rank gives one radius preimage for each of the finitely many
+admissible translates in the displayed formula. At this radius the
+torus monomials have degree \(I_M\), the gcd of their four-row
+minors, by Lemma~\ref{lem:affinoid-degree}. This degree includes
+inseparability. If \(M=nD\), Smith normal form gives \(I_D\) preimages
+of a generic wall point on the real unit tori, whereas the local
+degree is \(n^4I_D\). Partial boxes still use the displayed count.
+For example on the period-six torus multiplication by three sends
+each even corner to zero. The normalized winding matrix becomes
+\(M/2\), of index \(I_M/16\). The inverse-branch jump scales by
+\(1/3\), giving \(I_M^2/48\) in Lemma~\ref{lem:three-division-mean}.
+
+Proper pushforward adds coefficients at coincident images. Trace means
+the sum of the two markings before taking the exterior product, so each
+ordered marking pair occurs once. The height denominator \(2|G|\)
+enters only on passing to the normalized height of the symmetrized
+divisor. Each full-period square through zero is inversion invariant
+with its weight. On such a second source the maps for \(g\) and
+\([-1]g\) give equal weighted images with opposite projector signs.
+The principal-divisor slope formula then makes the valuation profile
+of its diagonal frame affine on the universal cover. Periodicity
+makes it constant. On the remaining reciprocal row at zero, all
+signed sheets and their offsets agree on the two traits by
+Proposition~\ref{prop:diagonal-tate-boxes}. The two profiles relative
+to their identity vertices thus agree, since a periodic affine
+difference is constant. In Proposition~\ref{prop:eleven-mean} the
+identity value is zero, so its negative log-mean divided by \(\log 11\)
+is the indicated valuation mean in base units. This comparison
+includes the four marking pairs, the two terms of symmetrization
+and the division by \(32\) on undoing the abscissa norm. The
+identity-relative calculation leaves the vertical order free.
+\end{proof}

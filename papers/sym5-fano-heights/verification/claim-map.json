@@ -133,7 +133,7 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
-    "hypotheses": "G3 for the diagonal entries and the determinant. The mixed entry follows from the mixed correction without G3.",
+    "hypotheses": "G3 for the diagonal entries and determinant: the absolute diagonal Haar continuation, the full dyadic disk and the fine ternary chart with ordinary endpoints. The mixed entry follows without G3.",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
     "statement_sha256": "2be9345b50fb74dc67c94422012a0c9c8c481d169153de5aa11eb148e165d6b3",
@@ -457,6 +457,96 @@
     "conclusion": "Every puncture has zero real period. The potential descends, and its shifted endpoint decays as the inverse fifth power of the imaginary period ratio at each multiplicative cusp.",
     "cautions": "A bounded sector branch alone need not descend. The endpoint returns after the local affine adjustment and the circle integral of the Chen term tends to zero.",
     "statement_sha256": "a05f0e70c758d9364e447f2cd95b45e57a0d8abd4731f63c4722fb3d5513dd3a",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-tate-boxes": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Both positive marked stars at z=0 and infinity.",
+    "hypotheses": "Split quadratic marking traits and the positive arithmetic comparison traits at eleven, with marking valuation one.",
+    "conclusion": "The four cases have respectively fifteen full, forty-five partial, forty-five full and fifteen full squares with weights 36,4,4,4 in table order.",
+    "cautions": "The weight is per marking. At zero the reciprocal boxes have fixed matching offsets and cover only part of their subtori.",
+    "statement_sha256": "6fe1cfb7629f184df11b89972b052e7e694ddc9d447802769220a916bf639c17",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-box-wraps": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The signed addition of the full marked traces on the split Tate skeleta.",
+    "hypotheses": "Two specified square maps, the real target period and a point of a generic wall away from images of proper faces.",
+    "conclusion": "Sum the tangent indices at all preimages over four marking pairs. Full boxes wind a second lattice index. The symmetrized identity-relative diagonal mean in base units is 253952/3 for the partial reciprocal row at zero and zero on the three full rows.",
+    "cautions": "A constant tropical profile still allows a vertical order. The absolute diagonal continuation is a separate comparison.",
+    "statement_sha256": "05668eba78812cd7e6f8ed8680f18c8548fb6a736af8b7e8fa763937aa98a535",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-chordal": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The proper pushforwards of each marked surface under the root and Vélu stars.",
+    "hypotheses": "The geometric chordal double cover, or a smooth-generic characteristic-zero trait centred on its arithmetic chart at three or a prime at least seven.",
+    "conclusion": "Both special cycles are definite based images of the genus-five W2, with weight one and based translation independent of the trait.",
+    "cautions": "In residue characteristic three the root kernel can have a connected part. The derivation argument excludes inseparability on W2.",
+    "statement_sha256": "65d0497285908cfb2f9ecb2ca4fb90a9a026e8bc46da3c15bb5460d27382cd7a",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-type-ii": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The ten central translated products in the principal Jacobian and their root and Vélu images.",
+    "hypotheses": "Either marking on the sixth-root cover in characteristic zero or a smooth-generic characteristic-zero trait centred at a prime at least five.",
+    "conclusion": "Every such trait specializes to the same ten products, of coefficient one. The root and Vélu restrictions have degrees one and nine.",
+    "cautions": "The model uses étale six-torsion on the arithmetic surface. Coincident image components retain all weights.",
+    "statement_sha256": "656f6bf807cbe9adb7537dd9801ff9b9587e2c18dd348f4d5b1211368db28762",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-anchor-orders": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Full traces on the two good inertia covers, the arithmetic order a_p and the normalized type-II residue c.",
+    "hypotheses": "The geometric frame has zero finite orders and chordal residue one, with base valuations normalized at p.",
+    "conclusion": "Signed special cycles vanish on both good covers. The chordal arithmetic order is zero at three and p≥7; v_p(c)=a_p at p≥5, giving prime support in {2,3,5}.",
+    "cautions": "No individual exponent of c follows from its prime support alone. Its exact reconstruction also uses the diagonal continuation and interval separation.",
+    "statement_sha256": "d81bb327cd7d1852921e96a3c94d350e4adfbc10daddcf9295f55a99d037e152",
+    "terminal_sha256": null
+  },
+  "lem:affinoid-degree": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "A fixed-radius map of Laurent affinoid tori with coordinate pullbacks equal to monomials times principal units.",
+    "hypotheses": "Complete algebraically closed nonarchimedean field, value-group radii, uniform strict perturbation bound, and the stated nonsingularity or codimension-one rank condition.",
+    "conclusion": "A full-rank coordinate projection has finite flat degree the absolute determinant. The rank-d pushforward into dimension d+1 has initial multiplicity the saturated lattice index.",
+    "cautions": "The initial multiplicity is at each radius preimage. Period wraps on a Tate quotient introduce a separate count.",
+    "statement_sha256": "98ca2c25c5f40c4d39c86663581d2ebae4b985b5503c1d2f7b5a37a5d7491c51",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-target-scalars": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The finite-order-zero AA function, the norm-compatible rational tensor BB frame and their target scalars at u=7.",
+    "hypotheses": "G3(a) identifies the absolute geometric diagonal Haar continuation. G3(b) and G3(c) give uniform dyadic and ternary support, including the anchor limits and ordinary endpoints.",
+    "conclusion": "The cusp constant has absolute value 3^537477120. AA has zero valuation everywhere. BB has orders 4423680 at three and -2678784 at eleven and zero elsewhere.",
+    "cautions": "The weighted positive surfaces and their relative Tate profiles are proved independently of these absolute scalar identifications.",
+    "statement_sha256": "3056ccd694114abc43179cc084bff050d504c10573f4e431e313cc85dfe63e24",
+    "terminal_sha256": null
+  },
+  "lem:diagonal-cusp-exponents": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Arithmetic exponents of the rational residue of the chordal-normalized AA function at the type-II anchor.",
+    "hypotheses": "The stated geometric frame and explicit incidence degree and height bounds. G3(a) enters only in using the certified diagonal cusp logarithm.",
+    "conclusion": "Each exponent has absolute value below 2^184. Under the absolute height identification the exact integer separation forces |c|=3^537477120.",
+    "cautions": "No denominator bound or rationality assertion for the real leading-term ratio follows.",
+    "statement_sha256": "929f11237e0477f6b643c556f758446547b18044854a6968d5461bf2a5c4a807",
+    "terminal_sha256": null
+  },
+  "prop:diagonal-relative-profiles": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Geometric and arithmetic valuation profiles of the full symmetrized AA function on the two split Tate traits.",
+    "hypotheses": "Positive chart at eleven, both markings, v(s)=1 and v(11)=2 on the target trait, geometric order zero at finite points and chordal residue one.",
+    "conclusion": "The arithmetic minus geometric profile equals 2a_11=0 in marking units, hence the two means agree at each cusp.",
+    "cautions": "The equality of the two traits leaves the absolute height coefficient at infinity to G3(a).",
+    "statement_sha256": "ff22e6c6380823b2cb871689c7a617cfbe29730dc70aef22d6e06e855996bad0",
     "terminal_sha256": null
   }
 }

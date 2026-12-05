@@ -158,5 +158,21 @@
       "bash verification/ternary-mixed/replay.sh"
     ],
     "replay_scope": "Independently recomputes the four degree-six matrix ranks and checks the integral model transformations."
+  },
+  "diagonal-anchors": {
+    "role": "Exact primitive cubic, quartic frame, incidence and good-target identities, and split minors on all ten coordinate pairs in both CM orientations. Trait specialization and equality of translated cycles use the manuscript proofs.",
+    "checksum_manifest": "verification/diagonal-anchors/SHA256SUMS",
+    "commands": [
+      "bash verification/diagonal-anchors/replay.sh --check",
+      "bash verification/diagonal-anchors/replay.sh --native"
+    ]
+  },
+  "diagonal-nodes": {
+    "role": "Integer saturation indices, Gram matrices and all forty-five signed matching boxes. Independent finite wrap counts test a bounded set of four-column matrices. The general winding degree and geometric source identification are proved in the manuscript.",
+    "checksum_manifest": "verification/diagonal-nodes/SHA256SUMS",
+    "commands": [
+      "bash verification/diagonal-nodes/replay.sh --check",
+      "bash verification/diagonal-nodes/replay.sh --native"
+    ]
   }
 }

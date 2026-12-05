@@ -1,0 +1,14 @@
+[
+  {
+    "bytes": 2938,
+    "sha256": "3dc60b6c6dc497793cf4f65cbe2cbd6afbbc22b7b2e68090a7eb3ac9a245829c",
+    "snapshot": "marked-incidences.txt",
+    "source": "../wall/marked-incidences.txt"
+  },
+  {
+    "bytes": 539,
+    "sha256": "0dd1fa72141bed6ab7123245c5ed1ecf2f43ef69c9e1abd4e47087357249a54a",
+    "snapshot": "squares.awk",
+    "source": "../wall/squares.awk"
+  }
+]

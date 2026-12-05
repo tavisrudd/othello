@@ -25,17 +25,30 @@ and~\ref{prop:exceptional-cup-degree} (G2.1--2). The primitive
 family section of the continued potential has target scalar supported
 at 11, of order \(1\,105\,920\). Proposition~\ref{prop:mixed-correction}
 gives its complete arithmetic-frame correction (G2.3).
-\item[\textbf{G3.}] Use the based diagonal pushforwards before the
-final elliptic transport. Assume their weighted inertia specializations
-and their extensions to the good target charts of Comparison~3.
-In particular the marked polarized quotient, translations and maps
-must give the indicated fixed supports on \emph{every} good trait
-of the dyadic disk \(v_2(z+27)\ge4\) off its punctures, including
-the indicated limits on the two anchor covers; on every good trait
-through the ternary node \(xy=3\) with \(0<v_3(z)<6\), and at its
-ordinary endpoints. The remaining chordal charts at three and at
-primes at least seven, and type-II charts at primes at least five,
-must have the stated proper transports, including multiplicities.
+\item[\textbf{G3 (conditional).}] In the following residual comparisons
+use the based, full marked traces, measure of mass one, and \(v_p(p)=1\).
+\begin{enumerate}
+\item Identify the geometric Haar height of the finite-order-zero
+\(AA\) rational frame of chordal residue one with the diagonal
+continuation normalized at that anchor, including its logarithmic
+coefficient at \(z=\infty\).
+\item On every good trait of \(v_2(z+27)\ge4\) off the punctures
+and at both anchor limits on their good covers, assume the marked
+polarized quotients, based translations and star maps extend so the
+special addition images lie in a fixed finite union of proper
+subsets over the constant residue field in the good
+\(Y^2+Y=X^3\) model. This is the support input for the five
+independent residual abscissae.
+\item Use the fine ternary chart \(xy=3,\ z=x^6 U\) with \(U\) a
+unit. On every good trait with \(0<v_3(z)<6\), including the
+type-II limit on its cover, assume the based marked maps and their
+polarized quotients have the fixed special supports in the product
+model of Comparison~3. At the ordinary sections \(z=-11\) in the
+unit \(z\)-chart and \(z=-729/11\) in the unit \(z/729\)-chart,
+assume the extended marked sums miss the generic good fivefold.
+Orders are divided by the degree of any twist norm. The two
+component orders and their interpolation are deduced below.
+\end{enumerate}
 \end{enumerate}
 Proposition~\ref{prop:exceptional-marked-classes} identifies the
 ordinary classes and constructs their compact lifts.
@@ -46,9 +59,13 @@ the full arithmetic horizontal degree on the sixth-root cover.
 On the global model, Proposition~\ref{prop:exceptional-cup-degree}
 identifies the compact cup with the arithmetic intersection including
 the projector and the 32 abscissa sheets.
-The diagonal
-chordal order at eleven, identity-vertex avoidance, and comparison of
-the signed Tate walls at eleven are also proved below. Section~3
+Propositions~\ref{prop:diagonal-tate-boxes} and~\ref{prop:diagonal-box-wraps}
+give the weighted Tate surfaces, offsets and wraps for the full trace.
+Propositions~\ref{prop:diagonal-chordal}--\ref{prop:diagonal-anchor-orders}
+give both geometric good limits, the chordal traits at three and
+\(p\ge7\), the type-II traits at \(p\ge5\), and the prime support of
+the cusp residue. The identity-vertex comparison fixes the relative
+offset of the two Tate profiles at eleven. Section~3
 does not enter the transport.
 
 \paragraph{What the certificates test.}
@@ -65,7 +82,7 @@ equalities in Proposition~\ref{prop:mixed-frame-content}.
 For the diagonal cusp constant, the incidence bounds in Comparison~3
 give \(D_{\rm inc}\le2^{153}\) and \(|v_p(c)|<2^{184}\).
 The integer lattice check excludes every nonzero exponent difference
-in the resulting box. G3 gives the support of \(c\), and identifies
+in the resulting box. Proposition~\ref{prop:diagonal-anchor-orders} gives the support of \(c\). G3 identifies
 the logarithm used in that exclusion with the indicated height.
 The programs check the recurrences, bounds and exclusions on their
 given inputs; verification of a geometric multiplicity uses the
@@ -81,8 +98,7 @@ These conditions check the choice of sign and transport. The target
 \(u=7,\ z=-11\) lies outside the arc.
 
 The canonical \(AA\) potential is zero at the chordal anchor; its
-finite-inertia continuation fixes the cusp constant under the third
-identification above. The reciprocal \(BB\) potential uses the one-way
+finite-inertia continuation fixes the cusp constant under G3(a). The reciprocal \(BB\) potential uses the one-way
 norm. For an individual function equal to \(\lambda_{ij}f_{ij}\) at the
 target, equation~\eqref{eq:matrix} requires adding
 \(\log|\lambda_{ij}|/7680\) to its Green height. The three conversions
@@ -97,18 +113,18 @@ The last column describes computations after the geometric identifications.}
 \toprule
 Entry & Geometric input & Integrality or support input & Numerical operation \\
 \midrule
-\(AA\) & G3: ordinary function fixed by the chordal value one and the
+\(AA\) & Ordinary function fixed by the chordal value one and the
 neutral component at the Tate fibre. &
-Descent gives integer fibre orders; the target comparison is a unit at
+Descent gives integer fibre orders. Under G3 the target scalar is a unit at
 every prime. & Add zero to the individual height.\\
 \(AB\) & The compact cup gives the signed degree; the primitive frame
 has zero identity-vertex offset. &
 The order at 11 is \(m/16\); all other orders vanish. &
 The contribution from 11 is \(+144\log 11\).\\
-\(BB\) & G3: degree-243 reciprocal norm, cusp specialization
+\(BB\) & Degree-243 reciprocal norm, cusp specialization
 and common nodal profile. &
 The rational cusp constant has support in \(\{2,3,5\}\) and bounded
-integral exponents; the target orders are supported at 3 and 11. &
+integral exponents. Under G3 the target orders are supported at 3 and 11. &
 Isolate the cusp exponent by lattice exclusion; add
 \((4\,423\,680\log 3-2\,678\,784\log 11)/7680\).\\
 \bottomrule
@@ -118,7 +134,7 @@ Isolate the cusp exponent by lattice exclusion; add
 \input{sections/green-continuation}
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
-\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-open-lengths,prop:exceptional-cup-degree,prop:mixed-correction,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
+\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-open-lengths,prop:exceptional-cup-degree,prop:mixed-correction,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,prop:diagonal-target-scalars,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
 For the full mixed traces, the three quantities
 \(r_{AB},a_{AB},H_{AB}=H_{BA}\) have respective midpoints
 \[

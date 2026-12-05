@@ -5,7 +5,8 @@ zero at the cusp z=0 and forty-five at infinity. Each occurs with local
 degree 36 and 4 respectively, per marking. The reciprocal surface at
 infinity fills fifteen such subtori with degree 4. At zero its forty-five
 tiles have degree 4 and side one third of a period. Their positions
-matter even after taking the full trace.
+give the identity-relative mean 253952/3 in unmarked valuation units.
+[[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][Manuscript, Propositions 5.25–5.26 and 5.35]] · [[file:../../papers/sym5-fano-heights/verification/diagonal-nodes/README.md][Standalone Tate-box replay]].
 
 * 1. Each positive marked surface
 :PROPERTIES:
@@ -15,13 +16,14 @@ matter even after taking the full trace.
 
 [Proved, using the marked line and degree inputs in the PDF] Work over a
 split geometric trait of the parameter curve, in the positive
-exceptional chart at 11 if arithmetic comparison is desired. Set s²=z
+exceptional chart at 11 if arithmetic comparison is desired. Use the reciprocal transport c=3u/z on the
+branch u≡7 modulo 11, with the Tate orientation of the marked squares.
+Changing u to −u inverts the reciprocal surface. Set s²=z
 at zero and s²=1/z at infinity. Use v(s)=1 and write the target as
 (R/nZ)⁵. Write A for the direct Vélu star and B for the reciprocal
 root star transported isomorphically to this target. For *each*
 marking the top-dimensional pushforward is the sum of the parameter
-squares in the following table. The pencil column gives one marking;
-substituting −s gives the other.
+squares in the following table. The pencil column gives one marking. Substituting −s gives the other.
 
 | Place | Map | Pencil coordinate | Number of nodes | n | q | Pair projection degree | Fixed-radius degree | Squares |
 |-------+-----+-------------------+-----------------+---+---+------------------------+---------------------+---------|
@@ -35,13 +37,13 @@ pair of nodes one line joins the pair and belongs to the cubic by
 the two endpoint double roots. No three nodes are collinear. The coupled
 line-chart computation in the manuscript therefore gives exactly one
 square uv=s, hk=s per unordered pair. A single node gives uv=s and a
-smooth coordinate; a smooth line gives a smooth chart. These strata
+smooth coordinate. A smooth line gives a smooth chart. These strata
 supply at most one slope or no slope, respectively. The common
 logarithmic model over R[[s]] makes these descriptions valid on both
 the geometric and arithmetic traits. A logarithmic torus coordinate
 on a square has a constant and two integral coefficients modulo the
 target period. Its evaluation is unchanged by passage between the two
-traits with the same normalized s; the coefficient prime has no log
+traits with the same normalized s because the coefficient prime has no log
 generator. See [[file:../../papers/sym5-fano-heights/sections/wall-detail.tex][local line equations]],
 [[file:../../papers/sym5-fano-heights/sections/intrinsic-tate-walls.tex][common log chart]] and
 [[file:../../papers/sym5-fano-heights/verification/frames/eleven-transport.org][models and weighted transport]].
@@ -101,7 +103,7 @@ away from all projected faces the unsigned contribution equals
 
   I · #{h ∈ Z⁵ : x+nh−b ∈ A(0,1)⁴}.
 
-Here x is any lift. Only finitely many h enter; full column rank gives
+Here x is any lift. Only finitely many h enter, and full column rank gives
 one preimage per admissible h. The initial torus map for each such
 preimage has degree I in the saturated tangent torus. Rank below four
 has no four-dimensional image. Add these integers with coefficient
@@ -110,7 +112,7 @@ markings for *each* source (four ordered pairs). Symmetrization adds
 the inverse translate. There is no averaging over the markings in
 the trace. The projector denominator belongs to the height pairing.
 For A=nD, put j=[sat(DZ⁴):DZ⁴]. The local sheet degree is n⁴j and
-the generic covering degree of D on the real unit tori is j: the
+the generic covering degree of D on the real unit tori is j because the
 kernel is the preimage of the saturation modulo Z⁴. Thus the weight
 of that whole translated wall is n⁴j² per box pair. A partial box
 still uses the finite translate count in the displayed formula.
@@ -122,9 +124,18 @@ diagonal has zero tropical divisor on both cusps and its periodic
 piecewise affine valuation profile is constant there. For the
 reciprocal diagonal at zero the offsets remain. Multiplication by
 three sends the even corners to zero and winds a four-box I/16
-times; scaling the inverse-branch jump by 1/3 gives I²/48 in the
+times. Scaling the inverse-branch jump by 1/3 gives I²/48 in the
 division formula of the paper. This uses the same two degrees above.
-The local constancy alone supplies no absolute vertical order.
+For the symmetrized full-trace diagonal, subtract the identity-vertex
+value from its profile before taking the probability Haar mean. In
+unmarked base units (divide the marking valuation by two) this mean
+is zero in the three full cases. In the partial reciprocal case all
+signed sheets coincide with those on the fixed arithmetic trait of
+Proposition 2.8 on the 11-adic mean. That result, with neutral value
+zero, gives +253952/3 in valuation units, or height coefficient
+496/45 after the sign conversion and normalization. The comparison
+enters after all four marking pairs and the degree-32 abscissa norm.
+These relative means leave the absolute vertical order free.
 
 * Computation and mystery ledger
 :PROPERTIES:
@@ -138,8 +149,7 @@ then Evolve tested held-out labels. Integer determinant gcds and the
 explicit periodic kernel enumeration need exact integer arithmetic
 beyond those rank and holdout interfaces. All pair saturations and
 45 opposite and adjacent corner choices were checked. The four-column
-sample checks both factors of the full-period weight independently;
-the lattice proof, rather than that sample, quantifies over all boxes.
+sample checks both factors of the full-period weight independently. The lattice proof quantifies over all boxes.
 
 - [ej, settled] At infinity the ten-node direct star also fills its
   full period. Distinct primitive columns can give a nonsaturated
@@ -151,3 +161,22 @@ the lattice proof, rather than that sample, quantifies over all boxes.
   the same markings twice.
 - [Open] The additive constants, dyadic disk and fine ternary charts
   are separate comparisons. The wall calculation does not decide them.
+
+* Manuscript and cold review
+:PROPERTIES:
+:ID: org:01a247a3-9030-753d-b798-6ff4818d3c94
+:ADDED: [2026-12-05 Sat 12:17]
+:END:
+
+The [[file:referee-input--diagonal-good-and-tate.pdf][first review copy]] and its [[file:review--diagonal-good-and-tate.md][PDF-only journal report]] record the
+pre-revision proof. The referee recommends provisional minor revision
+and a separate computational audit before journal acceptance. The
+report checks the partial-box signs, full-period wrap calculation,
+four marking pairs, type-II degrees and chordal discriminant. The
+revised paper numbers the fixed-radius degree lemma and the actual
+two-trait comparison, identifies the positive choice of reciprocal
+transport, and gives the neutral-relative means. It also numbers the
+conditional target scalar formula and exponent exclusion. The three
+remaining assumptions G3(a)–(c) specify separately the absolute
+normalization, the dyadic disk, and the fine ternary chart with its
+two named ordinary sections.

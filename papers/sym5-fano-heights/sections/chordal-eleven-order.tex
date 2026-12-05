@@ -1,117 +1,16 @@
 \paragraph{The chordal anchor at eleven.}\label{par:chordal-eleven-order}
-The generic arithmetic order \(a_{11}\) of the individual \(AA\) frame
-\(F_A\) on the \(z\)-line is zero.
-
-\begin{proof}
-Work over the strict henselization of
-\(\mathbf Z_{(11)}[\epsilon]_{(11,\epsilon)}\), with
-\(z=5+\epsilon^2\). Denote this regular local surface by \(S\).
-The two marking parameters \(t=6/(s_{\rm mark}-1)\),
-\(s_{\rm mark}^2=z\), have chordal values \(t_0\) satisfying
-\(t_0^2-3t_0-9=0\), which reduce to \(1,2\). Since \(dz/dt\)
-is a unit, \(t-t_0\) is \(\epsilon^2\) times a unit on each
-marked chart. The binary frame and catalectic scale of
-Proposition~\ref{prop:marked-source-specialization} are units.
-In this frame the binary smoothing polynomial reduces to
-\((3-2t_0)(p^{12}+1)\), which has degree twelve and simple
-roots. The normalized incidence cubic \(f(v)/\epsilon^2\)
-has discriminant \((34-7t_0)/1679616\) on the chordal divisor,
-a unit at the closed point. Its leading and constant coefficients are units as well. Thus both the normalized incidence curve and
-its root elliptic quotient are smooth there. The target
-elliptic scheme is good by its discriminant
-\(z^3/(z+27)^4\) in the untwisted chart, where
-\(h/\epsilon=\sqrt{z+27}\) is a unit. The last degree-three
-map extends on \(S\). In short coordinates normalized by
-\(\epsilon\), the nonzero kernel points have abscissa
-\(3(z+27)\). The kernel extends inside the finite étale
-root three-torsion, and the resulting good quotient
-agrees with the target model. Indeed, in short Weierstrass
-coordinates the generic isomorphism scales by a parameter
-whose twelfth power is a ratio of unit discriminants. The
-parameter is a unit by normality.
-
-For each marking the line \(\ell_0\) of \cite[\S2]{Rudd},
-given by \(a=b=x=0\), is rational over the fraction field of
-\(S\). Evaluation of the unbased root star morphism on
-\(\ell_0\) gives a rational section of the good root elliptic
-fifth power. The based star subtracts that section.
-The rational sections extend over \(S\). In fact, one can
-resolve a rational map from a regular surface to a proper
-scheme over its base by blowing up closed points
-\cite[Lemma~54.4.3]{StacksQuadraticTransformations}. At each step the exceptional projective
-line maps to a point, since its image lies in an abelian
-fibre. The contraction property
-\cite[Lemma~54.16.1]{StacksContractingExceptionalCurves} descends the map through that blowup. Thus
-each based translation has a single limiting value for
-all traits through the closed point.
-
-Consider any such trait whose generic point lies in the
-smooth characteristic-zero family, allowing completed trait
-extensions and residue extensions. At a generic reduced
-pair \(p,q\) of quartic points, fix the two tangential
-line coordinates of their secant. In the other four
-coordinates write the two endpoint normal displacements as
-\(\epsilon\) times their normalized coordinates and the two
-mixed displacements as \(\epsilon^2\) times theirs. The
-catalectic and deformation terms make all four line
-equations divisible by \(\epsilon^2\) over \(S\). Their
-reductions give the two endpoint branch squares and the
-two linear equations for the mixed displacements. The
-Jacobian is invertible on the open where the branch roots,
-binary determinant and conic intersection denominators
-are units. Hensel lifting realizes these reductions on
-each trait. The divisibility holds before restricting to
-a trait, so this argument imposes no bound on contact
-with \(\epsilon=0\).
-
-The normalized first incidence ordinate on this open
-is \(y_p[-4(t_0-3)/(9(1+p^2)^3)]\) in the notation of the
-secant chart, and the second uses the same formula at \(q\).
-Their root star image is therefore the sum of two copies of
-the marked endpoint map from the fixed genus-five
-hyperelliptic curve \(C\). Its map to the normalized
-incidence curve has degree two: \(U=\mathrm i(1-p^2)/(1+p^2)\)
-has degree two in \(p\), and both curves are double covers
-in the respective incidence coordinates. The next map
-\((U,R)\mapsto(U^2,R)\) has degree two. Hence a root edge
-has degree four and the star homomorphism from \(J(C)\)
-has Gram matrix \(2(I+J)\), with \(J\) the all-ones
-matrix. This is also the generic root star Gram matrix
-on the Fano Albanese by the root star calibration of
-Section~\ref{sec:finite}. The central matrix identity persists
-over the arithmetic chordal divisor, since the normalized
-edge maps extend on the smooth relative hyperelliptic
-curve by the same extension argument. The determinant
-\(192\) is prime to eleven. The central isogeny is generically
-one-to-one on \(W_2(C)\), since a nonzero kernel translation
-preserving \(W_2(C)\) would preserve the principal theta
-divisor \(W_2(C)+W_2(C)=W_4(C)\).
-
-The minimal surface class and the two-coordinate Gram minors
-give degree \(2\cdot10\cdot12=240\) against the square
-of the product polarization, for both the generic pushforward
-and the central root image of \(W_2(C)\). The root image
-specializes with constant degree and is effective over each
-trait. The lifted secants already supply the fixed based
-central surface of full degree \(240\). Positivity thus
-forces multiplicity one and excludes any residual surface.
-Apply this separately to the two markings. The final
-elliptic transport carries their supports to two fixed
-surfaces in the good target.
-
-A horizontal prime of the signed addition divisor through
-the generic point of the closed target fivefold would give
-a discrete valuation trait there by normalization. Lift its
-generic point to the summand pair after extension and
-specialize in the proper abelian scheme. The two limits
-must lie in the fixed surface supports just proved.
-Their signed, permuted and inverted sums lie in a finite
-union of images of dimension at most four, which excludes
-the generic point of the fivefold. Thus the only possible
-divisor of \(F_A\) through this point is the arithmetic
-prime, since its geometric chordal order is zero. The cover
-is étale at the generic arithmetic point, so in the local
-ring \(F_A=11^{a_{11}}\) times a unit. Restriction to
-\(\epsilon=0\) gives the constant one by the chordal
-normalization and forces \(a_{11}=0\).
-\end{proof}
+For the identity-vertex comparison we need \(a_{11}\) in the
+ordinary \(AA\) frame, before applying any isogeny norm. Specialize
+Propositions~\ref{prop:diagonal-chordal} and~\ref{prop:diagonal-anchor-orders}
+to the strict henselian surface at \((11,\epsilon)\) with
+\(z=5+\epsilon^2\). In the \(t_0=3k_0\) presentation the two roots
+of \(t_0^2-3t_0-9\) reduce to \(1,2\). In the original binary
+normalization the branch polynomial modulo eleven is
+\((3-2t_0)(p_0^{12}+1)\). The normalized incidence discriminant
+is \((34-7t_0)/1679616\), also a unit for both roots. The V\'elu
+kernel has nonzero abscissa \(3(z+27)\) in the short chart scaled
+by \(\epsilon\), so it extends in the \'{e}tale three-torsion.
+The fixed based secant images of degree \(240\) thus give proper
+support on every trait at this point. At the generic special
+fivefold \(F_A=11^{a_{11}}\) times a unit. On \(\epsilon=0\) its
+residue is one, giving \(a_{11}=0\) in base units.

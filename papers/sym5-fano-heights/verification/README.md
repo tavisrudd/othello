@@ -25,6 +25,8 @@ The [characteristic-eleven singular-locus certificate](geometry/eleven_singular.
 
 The [exceptional open at eleven](exceptional-open/README.md) has a geometric smoothness certificate and an exact check of the signed four-coordinate degrees. Together with the moving-probe argument they give all local source-pair lengths over the smooth open. The separate arithmetic proof excludes contributions at the four punctures. Gluing the good and Tate models identifies the compact cup with this intersection. The mixed target calculation proves the three remaining Gauss-content equalities using [the two strict dyadic discs](dyadic-mixed/README.md), [the integral ternary models](ternary-mixed/README.md) and [the chordal chart at seven](frames/seven-secant.txt).
 
+The [good-anchor checks](diagonal-anchors/README.md) verify the primitive chordal equations and type-II pair degrees in both CM orientations. The [Tate-box checks](diagonal-nodes/README.md) verify all sixty pair saturations and all forty-five partial boxes, with independent wrap counts on the stated sample. The manuscript proves the all-traits specialization and general wrap formulas. Both portable replays are part of the release gate.
+
 ## Native geometric replays
 
 The native drivers use the public Ergodis source snapshot `144e0ea541ff0f092865586a0f91de892c11a929`. The source is not included here. With network access for Git, Nix inputs and uncached Cargo crates, choose a directory outside this paper and run:

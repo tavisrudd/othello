@@ -1,0 +1,334 @@
+\begin{proposition}[The weighted chordal limit]\label{prop:diagonal-chordal}
+\coverage{absent}\uses{prop:marked-source-specialization}\imports{StacksQuadraticTransformations,StacksContractingExceptionalCurves,Rudd}\evidence{diagonal-anchors}
+On \(\epsilon^2=z-5\) take either marking and its star based at
+\(a=b=x=0\). On the geometric trait, and on every DVR trait of smooth
+characteristic-zero generic fibre centred at \((p,\epsilon)\) for
+\(p=3\) or \(p\ge7\), the root-star pushforward has as special cycle
+one based image of \(W_2(C)\) of weight one. Its V\'elu pushforward
+also has weight one. Here \(C\) is the double cover of the singular
+quartic on the chordal divisor. All assertions are geometric on the
+residue field, allowing extensions to split markings and lift sections. The based translations on a fixed marked chart are
+independent of the trait.
+\end{proposition}
+\begin{proof}
+Use the regular strict local coefficient surface on the cover and put
+\(k=2/(s_{\rm mark}-1)\), \(s_{\rm mark}^2=z\).
+At \(\epsilon=0\), \(k_0^2=k_0+1\). Since \(z=(1+2/k)^2\) and
+\(s_{\rm mark},k\) are units, \(k-k_0\) is \(\epsilon^2\) times a unit.
+The primitive marked cubic is \(kP+Q'\) in the coordinates of
+Lemma~\ref{lem:mixed-three-unit}. Write \(l=1+p_0^2,\ U=i(1-p_0^2),\
+V=2ip_0,\ D_0=k_0^2+k_0+1\), where \(p_0\) parametrizes the
+quartic and \(i^2=-1\). Use the coefficient matrix in \(1,p_0,\ldots,p_0^4\) of
+\[
+ \left(\frac{-U^2-(k_0+1)l^2}{D_0},
+ \frac{(k_0+1)U^2+k_0l^2}{D_0},
+ \frac{Ul}{k_0},\frac{Vl}{k_0},-\frac{UV}{k_0}\right).
+\]
+It has determinant \(-32(5k_0-8)\) and changes the central cubic to
+\(16(k_0-2)\) times the catalectic of
+Proposition~\ref{prop:marked-source-specialization}. The two noninteger
+factors have norms \(-1,1\). Differentiating the primitive equation
+in \(z\) on this fixed frame gives the branch square \(Y_c^2=B(p_0)/512\), with
+\[
+\begin{split}
+ B(p_0)={}&(1-2k_0)(p_0^{12}+1)-22(p_0^{10}+p_0^2)\\
+          &+3(22k_0-11)(p_0^8+p_0^4)+44p_0^6.
+\end{split}
+\]
+Its discriminant is \(2^{132}5^3\), and its leading coefficient
+has norm \(-5\). Thus the double cover is smooth over the chordal
+coefficient DVR. All polynomial identities here can be checked in
+\(\mathbf Q[k_0,i]/(k_0^2-k_0-1,i^2+1)\). For the exact numerators
+and moving-coordinate calculations see
+\path{verification/diagonal-anchors/}.
+
+For the moving incidence put \(D=k^2+k+1,\ a=-(v+k+1)/D,\
+b=((k+1)v+k)/D\). In \eqref{eq:marked-residual-conic} the good
+root ordinate is \(Y_R=3R/\epsilon\). Its square is the cubic
+\[
+ C(k,v)=\frac{-(kP+Q')(a,b,0,0,0)-(a-kb)v/k^2}{z-5}.
+\]
+With \(k\) free, \(4D^3 C(k,v)\in\mathbf Z[k,v]\). Here \(D\)
+is a unit. At \(k=k_0\) the cubic becomes
+\[
+ \frac{(4-3k_0)v^3+(17-10k_0)v^2+(5-k_0)v+3k_0-4}{32},
+ \qquad \operatorname{disc}=\frac{34-21k_0}{256}.
+\]
+The leading and discriminant numerators have norms \(-5,1\).
+This gives a good root elliptic curve with origin at infinity.
+On the final curve put \(x=9\epsilon^2 X+3\epsilon^2(z+27)\),
+\(y=27\epsilon^3Y\) in the short equation. The resulting model
+\[
+ Y^2=X^3+(z+27)X^2-72(z+27)X-(z+27)(64z+2160)
+\]
+has unit discriminant \(2^{12}z^3(z+27)^2\).
+The generic homomorphism between these good models extends. For
+example, extend its normalized Poincar\'e line bundle as a divisor on
+the regular product of the root scheme with the dual target and
+rigidify on the zero sections. It induces a map to the relative
+Picard functor of the dual target. On the zero section the class
+is trivial, so on each connected elliptic fibre it lies in
+\(\operatorname{Pic}^0\). The double dual gives the extension,
+a homomorphism by separatedness. Its pullback polarization retains
+degree three. In the good frames its invariant differential multiplier
+is
+\[
+ \phi^*(dX/Y)=\frac9{\kappa}\,\frac{dv}{Y_R},\qquad
+ \frac9\kappa=\frac{s_{\rm mark}-1}{2(z+3)}
+       =\frac1{8k_0}\quad\text{at }\epsilon=0.
+\]
+This follows from \eqref{eq:marked-residual-conic} and preservation of
+the original differential by normalized V\'elu. In particular \(\phi\)
+is \'{e}tale at three.
+
+We identify the support on an arbitrary trait. On the open of two
+distinct generic endpoints use a binary change taking them to
+\([1:0],[0:1]\). In moment coordinates this is the change on the
+dual of the binary monomial basis. The three-by-three catalectic is
+the determinant of the pairing of binary quadratics. It transforms
+by the sixth power of the binary determinant, also at three. Fixing
+the two tangent parameters, the remaining four local line coordinates
+can be written
+\[
+ (\lambda,\epsilon b'\mu,\epsilon^2(c'\lambda+d'\mu),
+                 \epsilon e'\lambda,\mu).
+\]
+After division by \(\epsilon^2\) the four central catalectic coefficients
+are \(-e'^2,c',d',-b'^2\). Add the four coefficients of the restricted
+smoothing cubic. The two endpoint squares and two linear mixed equations
+have invertible Jacobian away from the branch zeros. This division
+is integral over the surface before restriction, so Hensel lifting
+works for arbitrary contact order. On the dense open of transverse
+conic intersections the first endpoint has
+\[
+ v=-\frac{(1-p_0^2)^2}{(1+p_0^2)^2},\qquad
+ Y_R=-\frac{4(k_0-1)}{(1+p_0^2)^3}Y_c
+\]
+with the incidence branch sign of
+Proposition~\ref{prop:marked-source-specialization}. Its square is
+the displayed special incidence cubic evaluated at \(v\).
+One can also recover the sign before reduction from that proposition
+by multiplying the incidence ordinate by three. The second point
+uses the other endpoint. The six-label changes to \((a,b,x,y,w)\)
+divide only by two, so the five permuted coordinates work on a
+common dense open. The basing section extends over the coefficient
+surface. Resolve the section by point blowups. The exceptional lines map to
+points in the abelian fibres and the maps descend through the
+contractions \cite[Lemma~54.4.3]{StacksQuadraticTransformations},
+\cite[Lemma~54.16.1]{StacksContractingExceptionalCurves}. Thus the
+lifted secants supply the same based surface on every trait.
+
+On the characteristic-zero chordal divisor the endpoint map has
+degree four. The abscissa \(p_0\mapsto -(1-p_0^2)^2/(1+p_0^2)^2\)
+has degree four and both curves are double covers of their abscissa
+lines. This gives the diagonal Gram entry four. Equivariance for the
+six-label augmentation representation fixes the form up to scale,
+so the five edges have matrix \(2(I+J)\), where \(J\) has all entries
+one, as on the generic fibre. The endpoint morphisms between good curves extend on this
+coefficient DVR (use the same extension argument), hence the polarized
+identity specializes. Its determinant gives isogeny degree \(192\).
+The root pushforward of the generic minimal surface and the central
+pushforward of \(W_2(C)\) have the same square-degree for the product
+polarization, twice the sum of their two-coordinate Gram minors,
+namely \(240\).
+
+The restriction to \(W_2(C)\) is generically of degree one. A
+nonzero kernel translation identifying general points must stabilize
+\(W_2\) and hence \(W_2+W_2\), a principal theta divisor up to
+translation. Its stabilizer scheme is trivial. The only possible
+inseparability here is at three, where the connected kernel has
+length at most three. If the restriction is generically inseparable,
+that kernel's invariant tangent line lies in the tangent space at
+the general smooth point of \(W_2\). Its invariant derivation then
+preserves the ideal of \(W_2\) everywhere by reducedness. For a
+connected subgroup of length three (\(\alpha_3\) or \(\mu_3\)) its
+distributions are generated by this derivation, so the subgroup
+stabilizes \(W_2\) scheme-theoretically and then stabilizes the
+scheme-theoretic image of addition \(W_2+W_2\). This contradicts
+the same theta stabilizer. The argument also applies to the composite
+with the \'{e}tale \(\phi^5\), whose connected kernel is unchanged.
+The root surface already in the special support therefore accounts
+for all \(240\) units of ample degree. Positivity excludes any
+additional component or multiplicity. Proper pushforward by the good
+final isogeny gives the asserted V\'elu image with its weight.
+\end{proof}
+
+\begin{proposition}[The ten products on the type-II cover]\label{prop:diagonal-type-ii}
+\coverage{absent}\uses{prop:marked-source-specialization,lem:mixed-dyadic-unit,lem:diagonal-product-support}\imports{StacksAnchorSpecialization,StacksAnchorFinite}\evidence{diagonal-anchors,dyadic-mixed}
+On \(r^6=z+27\) use either marked chart. On the geometric trait,
+and on every trait of smooth characteristic-zero generic fibre
+centred at \((p,r)\), \(p\ge5\), the special based cycle in the
+principal Jacobian is the sum of the ten translated coordinate
+products of Proposition~\ref{prop:marked-source-specialization},
+specialized along \(r=0\), with coefficient one each.
+Allow geometric residue extension and a finite coefficient extension
+splitting the factors. For each product the root star has degree
+one onto its image, and the V\'elu star has degree nine onto its image.
+Weights add if images coincide.
+\end{proposition}
+\begin{proof}
+On the strict henselian regular coefficient surface \(S\) the good
+final elliptic axis \(C\) has, for \(d=z-5\), the equation
+\[
+ Y^2=X^3-\frac{d^2(z+243)r^2}{48}X
+        +\frac{d^3(z^2-486z-19683)}{864},\qquad \Delta=d^6z^3 .
+\]
+Its degree-three dual kernel extends in the finite \'{e}tale \(C[3]\),
+giving the good root curve and its V\'elu map \(\phi\) back to \(C\).
+The generic axis presentation in Lemma~\ref{lem:mixed-dyadic-unit}
+writes the actual \(J\) as \(C^5/K\) with \(K\subset C[6]^5\).
+Over \(S\) this subgroup is a union of sections of split finite
+\'{e}tale torsion. Take the abelian quotient. Extend its generic
+polarization as a homomorphism by the Poincar\'e construction above.
+Its pullback is \(H=6I-J_{\bf 1}\), with \(J_{\bf 1}\) the all-ones
+matrix, by equality on the generic fibre. This gives fibrewise
+ampleness and equality of degrees gives a principal polarization.
+The six inclusions \(i_j\), their permutations and their based affine
+shifts extend (for the sections use the point blowups above).
+The transported edges are \(d_j=i_j^\dagger-i_5^\dagger\) for
+\(j<5\), because in the notation of Lemma~\ref{lem:mixed-dyadic-unit}
+\(q_j=\eta d_j,\ \phi=3\eta^\dagger,\ 3\eta^\dagger\eta=1\).
+The extended \(\phi^\dagger d_j\) kills \(J[3]\) by flatness and
+factors through \(J/J[3]\). This gives the actual root edge \(q_j\)
+over \(S\).
+
+On \(r=0\) the characteristic-zero product decomposition of the
+principally polarized Jacobian extends over the coefficient DVR:
+after splitting the factors they have good reduction (their Tate
+modules are summands of the unramified module of \(J\)), and the
+product isomorphism and its inverse extend by the N\'eron property.
+The ten translates thus have well-defined special cycles, for
+example by specializing their cosets in the corresponding abelian
+quotients. The action on this polarized closed product is monomial,
+since the sum of the entry degrees in each column is one.
+The linear \(A_5\) action remains faithful on prime-to-\(p\) torsion.
+Its permutation action on the factors is faithful as well, since a simple
+\(A_5\) cannot embed into a product of origin-preserving elliptic
+automorphism groups of order at most six. It is therefore the
+index-two subgroup of \(S_5\) and is transitive on pairs.
+
+For every trait, specialization of the minimal class
+\(\theta^3/3!\) gives degree one under every projection to a pair
+of the five principal factors. The cycle is effective and contains
+the origin by properness of the based closure. By
+Lemma~\ref{lem:diagonal-product-support} its components have
+coefficient one and are drawn from a fixed finite list of translates
+of subgroup graphs. Here all translations in the affine action
+were extended on \(S\) before choosing the trait. The finite list
+is defined over the geometric constant residue field and remains
+the same after any further extension (the graphs have only zero
+or elliptic isomorphism entries).
+
+To identify \emph{which} cycle occurs, embed the abelian scheme
+projectively over the local base, using a power of a relative
+polarization bundle. The Chow form of the generic marked surface
+gives a rational map from \(S\) to projective coefficient space.
+On a DVR its limit is the Chow form with the specialization lengths:
+pull the cycle back to the incidence of a point and three hyperplanes
+through it, a product of projective bundles, then push to the triple
+of dual spaces. Flat pullback and proper pushforward commute with
+cycle specialization \cite[Lemmas~62.4.4--5]{StacksAnchorSpecialization}.
+For an integral geometric surface a general triple on its Chow
+divisor meets it in one simple point. Two general hyperplanes cut out
+transverse points, and the third passes through just one of them. Thus
+the incidence pushforward has coefficient one for each copy of the
+surface. Removing vertical content on the DVR realizes this divisor
+as the specialization of the projective coefficient vector.
+
+The graph closure of the coefficient map is integral, projective
+and birational over \(S\). It is a section at height one by the DVR
+criterion. Every closed point of its exceptional fibre is the centre
+of a dominating trait obtained from a prime exceptional divisor on
+the normalized blowup at that point (or the local normalization in
+dimension one). The limits just proved put every such point in the
+finite list of Chow forms. Hence the graph has finite fibres.
+A proper quasi-finite map is finite, and a finite birational map to
+normal \(S\) is an isomorphism \cite[Tags 02LS and 0AB1]{StacksAnchorFinite}.
+The resulting single value agrees both with specialization along the
+central divisor and with that along any of the stated traits. On
+the characteristic-zero smooth open its value is the actual based
+cycle by proper specialization. This identifies all ten translates
+and their coefficients on every trait.
+
+It remains to compute the degree on each product. At \(r=0\) the
+axis is equianharmonic. Its nontrivial order-three permutation of
+the nonzero two-torsion is multiplication by \(\zeta\) or \(\zeta^2\),
+for a primitive cube root \(\zeta\). The distinguished three-line has
+abscissa zero because its short abscissa is \(-9(z-5)(z+27)\), which after
+the good scaling by \(r^2\) vanishes. On the good curve this line is
+\(C[1-\zeta]\). The matrix \(B\) of Lemma~\ref{lem:mixed-dyadic-unit}
+or its conjugate now gives the polarized product isomorphism. Indeed
+its verified rotation relation kills the corresponding two-primary
+summand, and its sum-zero reduction modulo \(1-\zeta\) kills the
+three-primary subgroup. Their product has the degree of \(B\) and
+\(B^\dagger B=H\). All these torsion groups are \'{e}tale here.
+The principal product axes are intrinsic up to permutations and
+elliptic units by the same column-degree argument as above.
+
+Write \(b_0,\ldots,b_5\) for the six columns after the indicated
+row deletion and column interchange, including the last column,
+the negative sum of the preceding five. Then \(d_j=(b_j-b_5)^\dagger\).
+In characteristic zero identify the two equianharmonic curves so
+that \(\phi\) is \(\pi=1-\zeta\) up to an elliptic unit. Indeed
+quotient by the distinguished \(\pi\)-line again has the same
+elliptic curve, and every Eisenstein integer of norm three is
+associated to \(\pi\). This identification specializes along the
+coefficient DVR. The root edge rows are therefore the differences
+divided by \(\pi\), up to a common unit. In each retained exponent
+row \(i\), exactly one column \(j_i<5\) has the same exponent as
+column 5 (each exponent occurs twice). The five partners \(j_i\)
+are distinct because orthogonality of the full columns gives two equal
+exponents, one in the deleted constant row. For factors \(i,k\)
+choose the two output coordinates \(j_i,j_k\). The divided block
+has zero diagonal and units off diagonal, since a nonzero difference
+of cube roots divided by \(\pi\) is a unit. Projection to those
+two outputs gives a left inverse up to isomorphism. Thus the root
+restriction embeds the pair. The transported restriction factors
+through multiplication by \(\pi\) on both factors and then this
+embedding, giving kernel length \(3^2\). These degrees are
+unchanged by translation or conjugation.
+\end{proof}
+
+\begin{proposition}[Good inertia and prime support]\label{prop:diagonal-anchor-orders}
+\coverage{absent}\uses{prop:diagonal-chordal,prop:diagonal-type-ii,lem:diagonal-trait-support}\imports{StacksAnchorSpecialization}
+For the full two-marking trace in the parameter of its own star, the
+signed addition cycle and its symmetrization specialize to zero on the
+geometric good covers of indices \(e=2,6\). The vertical order of an
+ordinary rational function with this symmetrized divisor is a multiple
+of \(e\) in cover units. Normalize the \(AA\) frame to finite geometric
+order zero and chordal residue one. Write \(c=F_A(-27)\) and \(a_p\)
+for its generic arithmetic order, with \(v_p(p)=1\). Then
+\(a_3=0,\ a_p=0\) for \(p\ge7\), and \(v_p(c)=a_p\) for \(p\ge5\).
+In particular \(c\in\mathbf Q^\times\) has prime support in
+\(\{2,3,5\}\).
+\end{proposition}
+\begin{proof}
+The full marked cycle descends to the base parameter. On each good
+cover the order-two inertia element negates the scaled ordinate and
+fixes the abscissa, so the weighted special trace is invariant under
+simultaneous inversion. This element has sign \(-1\) in the five-slot
+projector. Pair its translates on the second input. Products of the
+flat horizontal closures specialize with the product lengths, and proper
+addition commutes with specialization. Thus cancellation holds on
+cycles, including coincident images, before any height denominator.
+For a rational function with good-fibre order \(k\), dividing by the
+uniformizer to power \(k\) gives a residue with zero divisor on the
+proper integral fibre, hence a nonzero constant. Full inertia acts
+trivially on constants and multiplies this residue by a primitive
+\(e\)-th root to power \(-k\). This proves \(e\mid k\) and descent
+of the normalized anchor residues.
+
+On each arithmetic chart of Propositions~\ref{prop:diagonal-chordal}
+and~\ref{prop:diagonal-type-ii}, every trait limit of each signed
+addition lies in a fixed finite union of sums of two surfaces, of
+dimension at most four. Indeed lift a generic pair after a field
+extension and specialize by properness. Lemma~\ref{lem:diagonal-trait-support}
+excludes a horizontal prime through the generic point of the special
+fivefold. There \(F_A\) is a unit times the arithmetic uniformizer to
+its arithmetic order since the finite geometric orders vanish. Restriction
+to the chordal divisor gives one, forcing \(a_p=0\) in the stated
+range. Restriction to the type-II divisor gives \(c\), forcing
+\(v_p(c)=a_p\) there. Any coefficient ramification multiplies both
+orders by the same index. Both parameter covers are \'{e}tale at
+the generic arithmetic points in the asserted ranges.
+\end{proof}

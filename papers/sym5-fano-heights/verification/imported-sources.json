@@ -505,5 +505,53 @@
         "matched": "Tensor a local ample line bundle with its inversion pullback so the algebraically trivial difference cancels."
       }
     ]
+  },
+  "StacksAnchorSpecialization": {
+    "citation": "StacksAnchorSpecialization",
+    "pinpoint": "Section 62.4, Lemmas 62.4.4 and 62.4.5 (Tag 0H4H)",
+    "used": "Specialization of the Chow incidence divisor and of good-fibre signed addition with cycle multiplicities.",
+    "conventions": [
+      {
+        "aspect": "DVR, flatness and properness",
+        "requirement": "Flat pullback of constant relative dimension and proper pushforward of cycles over a DVR.",
+        "matched": "The point/hyperplane incidence is a product of projective bundles. The incidence projection and addition on good abelian schemes are proper."
+      }
+    ]
+  },
+  "StacksAnchorFinite": {
+    "citation": "StacksAnchorFinite",
+    "pinpoint": "Lemma 37.44.1 (Tag 02LS) and Lemma 29.55.8 (Tag 0AB1)",
+    "used": "Extend the projective coefficient map for the type-II effective cycle.",
+    "conventions": [
+      {
+        "aspect": "graph and normality",
+        "requirement": "Proper with finite fibres, then finite birational between integral schemes with normal target.",
+        "matched": "The integral graph closure is projective over the regular local surface. Every closed-fibre Chow form is in a fixed finite list, and the map is a section in codimension one."
+      }
+    ]
+  },
+  "StacksQuadraticTransformations": {
+    "citation": "StacksQuadraticTransformations",
+    "pinpoint": "Lemma 54.4.3 (Tag 0C5H)",
+    "used": "Resolve a based section over an arithmetic surface.",
+    "conventions": [
+      {
+        "aspect": "surface and proper target",
+        "requirement": "A rational map from a regular Noetherian surface to a proper scheme over the base.",
+        "matched": "The marked coefficient chart is a regular excellent surface and the target is a good abelian scheme."
+      }
+    ]
+  },
+  "StacksContractingExceptionalCurves": {
+    "citation": "StacksContractingExceptionalCurves",
+    "pinpoint": "Lemma 54.16.1 (Tag 0C5J)",
+    "used": "Descend the resolved section to the original marked chart.",
+    "conventions": [
+      {
+        "aspect": "exceptional locus",
+        "requirement": "The morphism sends the exceptional curve of the first kind to a point.",
+        "matched": "Each exceptional projective line maps into an abelian fibre and therefore maps constantly."
+      }
+    ]
   }
 }

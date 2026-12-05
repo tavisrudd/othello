@@ -1,0 +1,39 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 90,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "zero_column_count",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 30
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 4153,
+      "rows": 90,
+      "sha256": "728f9650e12eccdbab902f0f1b2ebdba8fba594fab167f2102a978fe9a5ea2d6"
+    },
+    "train": {
+      "bytes": 1481,
+      "rows": 30,
+      "sha256": "bdc8abcdc23930fd22e9d2c53c55d0d41e5b5e91af5fcd41b38b5947ac16135d"
+    }
+  },
+  "scope": "Finite-field rank versus zero-column controls; not integer saturation or geometric coverage"
+}
