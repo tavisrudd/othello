@@ -1,0 +1,51 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 22,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "sign_ok",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "name": "direct_open",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "op": "and"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 22
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 1286,
+      "sha256": "03e0859c9b3fc96c9dca955f0f045f85696b59532f497159e3624b66fa3778c1"
+    },
+    "train": {
+      "bytes": 1284,
+      "sha256": "dd0ebd467a04621043b623c52953dbe399b181746a53a7b0986f02e654f24da4"
+    }
+  },
+  "scope": "44 bounded cases; positive lifts train, negative lifts holdout; all eleven e residues and both candidate signs; finite selector only"
+}

@@ -1,0 +1,12 @@
+ 3004 README.md
+ 4983 check.py
+  110 check.txt
+ 1129 evolve.json
+ 1965 evolve.py
+   98 input-SHA256SUMS
+  433 minor-coefficients.txt
+ 7361 native.rs
+ 2290 native.txt
+ 1501 replay.sh
+14425 report.org
+ 1209 snapshot-SHA256SUMS

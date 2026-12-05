@@ -280,10 +280,15 @@ order lies in {0, 1/3, 2/3}. Determining its value requires the norm
 scalar of an ordinary rational function. The [[file:diagonal-small-primes/README.md][arithmetic replay]] includes the
 degree-243 control and the good-model checks.
 
-** TODO Specialize the mixed frame on the smooth exceptional section at eleven
+** DONE Specialize the mixed frame on the smooth exceptional section at eleven
 :PROPERTIES:
 :ID: org:01a24872-26de-77c6-b48a-5f69749ba5a6
 :ADDED: [2026-12-05 Sat 16:02]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 16:13] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
 At u=3/2 verify avoidance of the horizontal signed images at the
@@ -292,3 +297,24 @@ minimal model. Apply the positive-sheet norm comparison to the mixed
 entry and test the two diagonal component orders there, as in item 4
 of the [[file:report--stage-2b-heights.org][finite-place plan]]. The remaining good-prime support, additive
 mixed terms and split Tate walls at 29 have separate gates.
+
+On the positive exceptional sheet the mixed family height at \(u=3/2\)
+is \(144\log 11\). Both diagonal entries vanish at eleven. The
+[[file:eleven-section/report.org][proof on the smooth exceptional open]] excludes horizontal signed
+images using the proper marked families and identifies the short probe
+with the good Gauss point. The negative sheet has the opposite mixed
+sign. The [[file:eleven-section/README.md][arithmetic checks]] cover all four marked cubics and the change
+to the minimal model.
+
+** TODO Compute the split Tate walls at twenty-nine
+:PROPERTIES:
+:ID: org:01a2487a-4e57-7210-ab28-498d29647005
+:ADDED: [2026-12-05 Sat 16:11]
+:END:
+
+At \(u=3/2\) verify the six- and ten-node line charts, the two marking
+systems and their based offsets on the split Tate model. Determine which
+weighted wall and period calculations transport to this fibre and fix
+the absolute order at the identity vertex for each family frame, or
+record the first unresolved comparison with its finite evidence.
+Use the scope and cost bounds in the [[file:report--stage-2b-heights.org][accepted height plan]].
