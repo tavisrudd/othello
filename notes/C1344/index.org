@@ -36,13 +36,28 @@ Operator test: does a natural correspondence (Fricke/degree-243, deck involution
 Allowed paths: notes/C1344/ only. Read-only: notes/C1341/, notes/C1339/, papers/sym5-fano-selmer/, papers/sym5-fano-heights/.
 Gate: a report deciding, for each candidate operator (Fricke involution / the degree-3^5 isogeny relation, the deck involution, the icosahedral A_5 action, Hecke-type correspondences on the Fano family), whether it acts on span{A,B} in CH^3(E^5)_hom (x) Q, its matrix if so, whether the height pairing is self-adjoint for it, and whether it diagonalizes the pairing over a quadratic field. Exact statements are proved or marked as consistency checks; numerical agreement with the C1341 matrix is a consistency check only. Budget about two hours; Ergodis first.
 
-* TODO Operator test: does a natural correspondence (Fricke/degree-243, deck involution, icosahedral action) preserve span{A,B} and diagonalize the 176c2 height pairing over a quadratic field
+* DONE Operator test: does a natural correspondence (Fricke/degree-243, deck involution, icosahedral action) preserve span{A,B} and diagonalize the 176c2 height pairing over a quadratic field
 :PROPERTIES:
 :ID: org:01a2440a-d11a-7099-b83e-37f8145d553e
 :ADDED: [2026-12-04 Fri 19:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 19:37] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Outcome: report.org with the operator table and a go/no-go on splitting the rank-two regulator into two eigen-heights. Stop at the gate or the budget.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+Result: no algebraic self-correspondence preserving the two-cycle span
+can split it at 176c2, even with quadratic coefficients. The non-CM
+symmetric fifth has scalar Galois commutant. The independent seven-adic
+Abel–Jacobi images detect its action on the Chow span after restriction
+to any number field. Fricke exchanges distinct fibres, while the marked
+icosahedral action is already scalar. The self-reciprocal CM fibre
+explains where a genuine orthogonal decomposition can occur.
+[[file-rev:1d67a4e47:~/src/othello/notes/C1344/report.org][Operator table, proof and height checks]] ·
+[[file-rev:1d67a4e47:~/src/othello/notes/C1344/verification/replay.sh][Ergodis replay]].
