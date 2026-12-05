@@ -706,7 +706,7 @@
     "hypotheses": "Smooth marked open containing u=7; u−7 lies in p Z_p for p=5,23,97 in the progression assertion. Height is max(|a|,b) in primitive coordinates with b positive.",
     "conclusion": "The named classes are independent throughout the stated progression and for all but O(H^{3/2} log H) rational parameters of height at most H.",
     "cautions": "The counts order parameters. The conclusion is a rank lower bound; the root numbers and central-value computations for the named examples are separate.",
-    "statement_sha256": "666ad028e6ff07f48bb76e368df0a5cbe1258cba98a63fb411c6cbc499f9ecf2",
+    "statement_sha256": "f83cfe36dfe1d34ac4662c3fa58fb1c19368581429818ddab3cf6b5c736e032d",
     "terminal_sha256": null
   }
 }

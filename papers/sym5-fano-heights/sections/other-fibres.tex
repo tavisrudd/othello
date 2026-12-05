@@ -87,14 +87,20 @@ The enclosure contains zero and is consistent with the predicted
 central vanishing. Exact central vanishing and the exact Selmer
 dimension remain open at both fibres.
 
+The points \(3/2\) and \(78/25\) both lie outside the congruence
+neighbourhood of \(7\) below. Proposition~\ref{prop:other-fibre-selmer}
+detects their classes individually.
+
 \begin{proposition}[Two Selmer classes in the reciprocal family]\label{prop:family-selmer}
 \coverage{absent}\imports{Rudd,Niziol,Zywina}\evidence{family-transfer}
-Let \(U\) be the smooth open of the rational \(u\)-line containing
-\(7\) on which the two marked traces and their transports above are
-defined. Put \(V_u=\Sym^5 V_7(E_u)(-2)\).
+Let \(U\) be a Zariski-open subset of the rational \(u\)-line
+containing \(7\), with \(z,w,3u/z\) finite and invertible, both
+marked families smooth and their based edge maps and transports
+defined as above. Put \(V_u=\Sym^5 V_7(E_u)(-2)\).
 For every \(u\in U(\Q)\) with \(u-7\in p\Z_p\) at \(p=5,23,97\),
 the classes of \(A_u,B_u\) are independent in \(H^1_f(\Q,V_u)\).
-In particular this holds on the progression \(u=7+11155n\) in \(U\).
+In particular this holds for every \(n\in\Z\) with
+\(u=7+11155n\in U(\Q)\).
 
 For \(u=a/b\) in lowest terms with \(b>0\), put \(H(u)=\max(|a|,b)\).
 Among all rational parameters of height at most \(H\), at most
@@ -129,8 +135,14 @@ projector formed from the zero section, diagonal and permutations.
 Their generic degree-six geometric classes vanish. The good-reduction
 regulator theorem with codimension three gives the finite condition
 at seven, also on the direct summand \(V_u\)
-\cite[Theorem~3.2]{Niziol}. At every finite \(p\ne7\),
-\(H^1(\Q_p,V_u)=0\) by \cite[Proposition~4.1(1)]{Rudd}.
+\cite[Theorem~3.2]{Niziol}. For every finite \(p\ne7\),
+\cite[Proposition~4.1(1)]{Rudd} applies to every elliptic curve.
+Indeed, over a finite extension with good or split multiplicative
+reduction and residue cardinality \(q\), Frobenius has eigenvalues
+of absolute value \(q^{1/2}\) in the good case and eigenvalue \(q^3\)
+on the inertia-invariant line in the multiplicative case. Hence
+\(H^0(\Q_p,V_u)=0\). The isomorphism \(V_u\simeq V_u^\vee(1)\),
+local duality and the Euler characteristic give \(H^1(\Q_p,V_u)=0\).
 At the real place two is invertible.
 
 At \(p=23,97\) the hypotheses \(u-7\in p\Z_p\) give the seed
@@ -178,7 +190,10 @@ The finite image \(G\) of
  g\longmapsto(\alpha(g),\beta(g),\rho(g))
    \quad\text{in }(M_*\oplus M_*)\rtimes\operatorname{GL}(M_*)
 \]
-records both cocycles. Their classes on \(G\) are independent because
+defines a connected finite \'etale Galois cover of \(U\) recording both
+cocycles. The specialization image at \(u\) is the image in \(G\) of
+the section induced by \(\operatorname{Spec}\Q\to U\), up to conjugacy.
+The two classes on \(G\) are independent because
 a coboundary relation would restrict to one at \(u=7\).
 The linear projection of \(G\) contains the seed Frobenius at five,
 which fixes no nonzero vector. At every rational point with full
@@ -189,8 +204,9 @@ and the finite local conditions now give rational Selmer independence.
 Apply quantitative Hilbert irreducibility to the minimal polynomial
 of a primitive element for the finite Galois extension of \(\Q(u)\)
 cut out by \(G\). Away from finitely many poles and discriminant
-zeros, the specialized conjugates are distinct and the splitting group
-is the specialization image up to conjugacy. The one-variable rational
+zeros, the specialized conjugates are distinct. Their permutation
+action identifies the splitting group with the specialization image because
+the conjugates of a primitive element carry the faithful regular action of \(G\). The one-variable rational
 bound of \cite[\S1.1, Theorem~1.2]{Zywina} gives
 \(O(H^{3/2}\log H)\) exceptions with a constant depending on the
 cover, among \(\asymp H^2\) rational parameters. Finally,
