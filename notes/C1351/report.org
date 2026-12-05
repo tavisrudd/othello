@@ -1,0 +1,224 @@
+#+title: C1351 — Buhler–Schoen–Top symmetric-cube rank-two cases as a second leading-term comparison
+#+date: 2026-12-04
+
+* Summary
+
+Sources: four literature sources are named below. None was read at full text. Buhler–Schoen–Top
+(BST) was read in part from a complete OCR of the scan. Gu was read in part. The other two are
+search-snippet leads only.
+
+1. BST's cycles are 1-cycles, so they have codimension 2 in the threefold \(W_a=E_a^3\), and they
+   are defined over \(\mathbf Q\). The first is \(P_*\Xi_a\) with
+   \(\Xi_a=\varphi(C_a)-[-1]_*\varphi(C_a)\). Here \(C_a\) is the plane quartic
+   \(x^4+y^4+z^4+a(x^2y^2+y^2z^2+z^2x^2)=0\) of genus 3. The map is
+   \(\varphi=(\pi,\pi\sigma,\pi\sigma^2)\), where \(\pi:C_a\to E'_a\to E_a\) is a composite of two
+   double covers and \(\sigma\) permutes the coordinates cyclically. The second cycle is
+   \(\psi_*P_*\Xi_{-3-a}\), where \(\psi=\phi^3\) and \(\phi:E_{-3-a}\to E_a\) is a degree-4 isogeny.
+   This isogeny is defined over \(\mathbf Q\) exactly when \(a=(2t^2+5)/(t^2-1)\).
+2. *The eleven "rank-two" cases are not eleven 2x2 test cases.* Table 9.3 gives empirical order
+   4 for two curves, order 3 for three and order 2 for six. A comparison with a 2x2 height
+   determinant needs order equal to cycle rank, so only the six order-two cases qualify:
+   \(t\in\{5/2,6,4/3,2,5/9,1/8\}\). This sharpens the wording in the C1343 audit.
+3. All eleven conductors of \(\mathrm{Sym}^3E\) were computed exactly with PARI. They agree with
+   BST's formula \(N=N_{\rm mult}^3N_{\rm add}^2\) (BST Corollary 8.4). PARI's root numbers agree
+   with the parity of BST's empirical order in every case.
+4. The cheapest case is \(t=5/2\), \(a=10/3\). The curve \(E\) is \([1,1,0,1,0]\) with
+   conductor \(39=3\cdot13\): nonsplit \(I_1\) at 3 and split \(I_1\) at 13. Then
+   \(N(\mathrm{Sym}^3)=59319\) and the sign is \(+1\). PARI's lfuncost gives about 29.5k terms at 50
+   digits and 114k at 100 digits. The C1345 case (176c2, symmetric fifth power) needs 9.39M at
+   50 digits, so this case needs about 320 times fewer terms. PARI reproduces BST's
+   \(L''(2)=4.54546\) as 4.545456601049529834…
+5. Gu's height formula (Theorem 1.3) holds for every cycle dimension d. At d=1 and g=3, the
+   sum-divisor reduction carries over with a signed permutation group of order 48. Finite
+   heights then reduce to the Tate skeletons at 3 and 13 only. The case has no additive or
+   potentially good prime, so nothing like the dyadic disk at 2 arises.
+6. The archimedean heights do transfer in structure. Both cycles live in one family over the
+   \(t\)-line, which has genus 0 and double-covers BST's \(a\)-line, an \(X_1(4)\)-type moduli
+   line. The Picard–Fuchs operator is the symmetric cube of the elliptic Gauss–Manin operator.
+   The source term must be newly derived. The Collino–Pirola infinitesimal invariant of the
+   genus-3 Ceresa cycle is a possible shortcut, known only from search snippets.
+7. The analytic side costs about 1 percent of the effort. The archimedean source and Green
+   transport, together with the frame comparisons at 3 and 13, are the cost. They come to an
+   estimated 40–70 percent of the Sym^5 heights effort.
+8. The weakness is the arithmetic side. Sym^3 of 39a has no Selmer counterpart of Paper B, so
+   the test can only recognise \(\kappa/R\) as a small rational with Tamagawa factors at 3 and 13.
+9. Verdict: *GO, staged.* Open one successor card for \(t=5/2\), with a no-go gate after the
+   archimedean source is derived. The analytic enclosure costs minutes and can come first. The
+   second candidate is \(t=6\), with conductor 105 and three multiplicative primes.
+10. Incidental findings: BST print "\(I_{4:n}\)" at 7 for \(t=6\), but PARI says split. PARI's
+   L-value matches BST's, so the table entry is a typo. The order-4 curves \(t=3/2,10/3\)
+   predict rank 4 with only two known cycles.
+
+* 1. How Buhler–Schoen–Top construct the cycles
+
+Source: BST §0 (pp. 94–96), §4 (pp. 105–106), §6 (pp. 113–116). Read depth is in § Sources.
+
+| Item                 | BST construction                                                                                                                                                      |
+|----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Elliptic curve       | \(E_a: y^2z=(a^2-4)x^3+(2a^2-4a)x^2z+(a^2-4)xz^2\), \(a\in\mathbf Q\setminus\{-1,\pm2\}\) (4.1); modular for all such \(a\) (Prop. 7.4)                                 |
+| Variety, motive      | \(W_a=E_a^3\); Chow motive \(M=(W,\tfrac13P)\), \(P^2=3P\), \(P_*H^3(W)\simeq\mathrm{Sym}^3H^1(E)\); projector borrowed from Gross–Schoen (p. 97)                      |
+| Curve                | \(C_a: x^4+y^4+z^4+a(x^2y^2+y^2z^2+z^2x^2)=0\), genus 3                                                                                                               |
+| Map                  | \(\pi:C_a\xrightarrow{2}E'_a\xrightarrow{2}E_a\) (4.2–4.4), \(\varphi=(\pi,\pi\sigma,\pi\sigma^2):C_a\to W_a\) (4.5)                                                  |
+| First cycle          | \(\Xi_a=\varphi(C_a)-[-1]_*\varphi(C_a)\in Z^2(W_a)_{\rm hom}\) (4.6), projected \(P_*\Xi_a\). Codimension 2 (1-cycles on a threefold). Defined over \(\mathbf Q\)    |
+| Second cycle         | \(\psi_*P_*\Xi_{-3-a}\), \(\psi=\phi^3\), \(\phi:E_{-3-a}\to E_a\) degree 4 (Thm 6.1; dual of a 2-isogeny chain), over \(\mathbf Q(\sqrt{(a-2)(a+5)})\)                 |
+| Rational second cycle| \(a=(2t^2+5)/(t^2-1)\) makes \((a-2)(a+5)=49t^2/(t^2-1)^2\) a square, so both cycles are over \(\mathbf Q\). Remark 6.9: \(a\mapsto-3-a\) is the Atkin–Lehner involution on the \(X_1(4)\)-type family |
+| Non-triviality       | \(\ell\)-adic Abel–Jacobi image specialised at good primes \(p\) where \(E\) acquires CM; reduced to orders of divisor classes on \(E_{\mathbf F_p}\) (Thm 4.8, criterion 6.2) |
+| What is *not* given  | No heights, regulators or normalised leading-term comparison (consistent with C1343, source #5)                                                                        |
+
+[Auditor's inference, not in BST] Assume \(\varphi\) sends a point of \(C_a\) to the origin. Then
+\(\Xi_a=\alpha_*(C-[-1]_*C)\) for a homomorphism \(\alpha:\mathrm{Jac}(C_a)\to E_a^3\). In other
+words, the first cycle is the image of the genus-3 Ceresa cycle under an isogeny. If no point
+maps to the origin, the two differ by a translation, which changes the class in CH but not in the
+Griffiths group. This makes Gu's d=1 theorem, which reduces to Zhang in the curve case, the
+natural height formula.
+
+* 2. The rank-two cases
+
+Columns: \(t\) and \(a=(2t^2+5)/(t^2-1)\). "Ord" is BST's empirical order (Table 9.3, checked
+against the page image). The minimal model, \(N_E\) and reduction types come from PARI and agree
+with Table 9.3, except for the \(t=6\) entry at 7. \(N\) is the conductor of \(\mathrm{Sym}^3E\)
+from PARI lfunsympow, equal to \(N_{\rm mult}^3N_{\rm add}^2\) in all eleven rows. \(\varepsilon\)
+is PARI's root number. Term counts come from =lfuncost(L,[2,0,0],4)= at 50 and 100 decimal digits.
+For calibration, the same call gives 9,390,526 terms at 50 digits for 176c2's symmetric fifth
+power. C1345 used a 9,000,000-term primary cutoff for its 45-digit certificate, so the proxy is
+good to about 5 percent.
+
+*Ranked eligible cases (Ord = Rnk = 2), cheapest first:*
+
+| Rank | t   | a      | \(N_E\)                | Bad reduction (PARI)                     | \(N(\mathrm{Sym}^3)\) | ε  | Terms @50 | Terms @100 | BST \(L''(2)\) | Finite places needing work            | Transfer verdict                    |
+|------+-----+--------+------------------------+------------------------------------------+-----------------------+----+-----------+------------+----------------+---------------------------------------+-------------------------------------|
+| 1    | 5/2 | 10/3   | 3·13                   | 3 \(I_1\) nonsplit, 13 \(I_1\) split      | 59,319                | +1 | 29,492    | 113,864    | 4.54546        | 3 (after unramified base change), 13 | Best: two multiplicative, no additive |
+| 2    | 6   | 11/5   | 3·5·7                  | 3 \(I_4\), 5 \(I_1\), 7 \(I_4\), all split | 1,157,625             | +1 | 127,493   | 497,511    | 12.14358       | 3, 5, 7                               | Good: three multiplicative          |
+| 3    | 4/3 | 11     | 2³·3·13                | 2 III* (wild), 3 \(I_1\)s, 13 \(I_4\)s    | 3,796,416             | +1 | 228,874   | 896,998    | 26.67519       | 2 (potentially good, wild), 3, 13     | Needs a dyadic-disk analogue        |
+| 4    | 2   | 13/3   | 3·7²·19                | 3 \(I_1\)n, 7 \(I_0^*\), 19 \(I_4\)s       | 444,648,393           | +1 | 2,390,762 | 9,536,573  | 17.86944       | 3, 7 (additive, tame), 19             | Additive odd prime; analytic ≈ C1345/4 |
+| 5    | 5/9 | -65/8  | 2⁴·3·7·19              | 2 \(I_3^*\), 3, 7 \(I_8\), 19             | 16,261,426,944        | +1 | 14,070,206| 56,896,182 | 70.32110       | 2 (additive), 3, 7, 19                | Expensive on both sides             |
+| 6    | 1/8 | -46/9  | 2³·3·7·37              | 2 III, 3 \(I_2\)n, 7 \(I_4\)s, 37 \(I_1\)s | 30,022,235,712        | +1 | 19,028,964| 77,129,342 | 63.83898       | 2 (additive), 3, 7, 37                | Most expensive                      |
+
+*Ineligible for a 2x2 comparison (empirical order exceeds the two known cycles):*
+
+| t     | a       | Ord | \(N_E\)       | \(N(\mathrm{Sym}^3)\) | ε  | Terms @50  |
+|-------+---------+-----+---------------+-----------------------+----+------------|
+| 3/2   | 38/5    | 4   | 3·5·7²·43     | 644,275,036,125       | +1 | 86,103,003 |
+| 10/3  | 35/13   | 4   | 3·13·61       | 13,464,285,939        | +1 | 12,821,416 |
+| 9/2   | 26/11   | 3   | 3·11·37       | 1,820,316,861         | -1 | 4,786,269  |
+| 11/10 | 106/3   | 3   | 3·7·109       | 11,993,263,569        | -1 | 12,111,412 |
+| 10/17 | -235/27 | 3   | 3·13·181      | 351,746,306,379       | -1 | 63,917,896 |
+
+The analytic side was spot-checked with PARI at 40 digits, uncertified, for the three cheapest
+cases. The values were \(L''(2)=4.545456601…\), \(12.143581422…\) and \(26.675185727…\), against
+BST's 4.54546, 12.14358 and 26.67519. In each case \(|L(2)|,|L'(2)|<2\cdot10^{-55}\), and
+=lfuncheckfeq= returned -191 to -193 bits. BST's \(L^{(\mathrm{Ord})}(2)\) is therefore the plain
+derivative, not divided by a factorial, in PARI's arithmetic normalisation centred at 2.
+
+*Functional equation status.* BST (p. 94 and p. 117) attribute continuation and the functional
+equation to Gross–Kudla when \(N_E\) is square-free. That covers ranks 1 and 2 above
+(\(N_E=39,105\)). This source is "secondary only" here. Later automorphy results for the
+symmetric cube were not re-read in this task. A successor must cite a consulted source for the
+other cases.
+
+*Transfer of the machinery, per ingredient (applies to every eligible row; rank-1 specifics in
+§ 3):*
+
+| Ingredient                          | Sym^5 / 176c2 (Paper heights)                                    | BST Sym^3                                                                                                                                                              |
+|-------------------------------------+------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Height formula                      | Gu Thm 1.3 at d=2, g=5; signed group order 3840                 | Gu Thm 1.3 holds for any d (read, p. 2). At d=1, g=3 it is Zhang's curve case for a Jacobian; on \(E^3\) the signed group has order 48. The χ-part of \(H^2(E^3)\) is zero, so \(T_{ij}\) is homologically trivial and \(D_{ij}\) is principal: same argument shape (auditor's check) |
+| Finite heights                      | Only nonzero term \((496/45)\log 11\); dyadic potentially-good disk | After normalising f at good Gauss points, only the bad primes of E contribute. The reduction of \(C_a\) does not matter: for \(t=5/2\), \(C_{-3-a}\) is a double conic mod 5 while E is good at 5. Skeleton cells are now metric graphs (tropical curves of \(C_a\)) in \((\mathbf R/\mathbf Z)^3\), not 2-complexes in \((\mathbf R/\mathbf Z)^5\) |
+| Archimedean heights                 | Green transport of two normal functions on the reciprocal Fano u-line (covers \(X_0(3)\)); source from two branch derivatives, filtered lift, CM anchor | Both cycles live over the \(t\)-line, which has genus 0. Picard–Fuchs = symmetric cube of the second-order operator of \(E_a\) (exact). The source must be derived anew: either branch derivatives at the cusps \(a\in\{-1,\pm2,\infty\}\) (Stage B type) or, a shortcut lead, the Collino–Pirola infinitesimal invariant of the genus-3 Ceresa normal function, which by search snippets is the equation of the canonical quartic. No rational CM anchor exists on the \(t\)-line (\(a(t)\in\{0,-3,-3/2\}\) has no rational solution); complex CM points and the Tate cusps can serve |
+| Direct archimedean method           | Not used (C1341 replaced an eight-dimensional mean)                         | Possible in principle: the integrand is a theta quotient on \(\mathrm{Jac}(C_a)\sim E^3\), a six-real-dimensional mean. But the scalar normalising f over \(\mathbf Q\) is the crux, as in Sym^5. Not recommended over transport |
+| Arithmetic frames                   | Diagonal, mixed and integral AA frames; hypotheses G2 (exceptional line at 11), G3 (dyadic disk, ternary node) | Analogue frame comparisons at 3 and 13 only. Whether an exceptional-line phenomenon recurs is unknown until the tropical curves are drawn |
+| Arithmetic side                     | Paper B: seven-adic Selmer basis, Sha_7 = 0, Tamagawa at 11, \(c_\infty=1\) | Nothing comparable exists. BST give rank ≥ 2 in the Griffiths group only, so the saturation index is unknown. The test becomes recognition of \(\kappa/R\) as a rational of small height |
+
+* 3. Cheapest case: t = 5/2 (a = 10/3, E: [1,1,0,1,0], conductor 39) — cost breakdown
+
+Data for this case. The partner parameter is \(a'=-3-a=-19/3\). The two curves degenerate
+differently at the bad primes. At 3 both \(a\) and \(a'\) have \(v_3=-1\): the quartic tends to
+\(x^2y^2+y^2z^2+z^2x^2\), a trinodal rational quartic, which gives totally degenerate reduction.
+At 13, \(a\equiv-1\) and \(a'\equiv-2\pmod{13}\), with \(v_{13}(a+1)=v_{13}(a'+2)=1\). These are
+two different singular members of BST's excluded set, so 13 needs two separate tropical pictures.
+These reductions are the auditor's hand computation and must be checked in the successor.
+
+Effort is relative to the Sym^5 heights effort (C1339 stages, C1341 A–D, C1345 and the heights
+paper), taken as 1.0.
+
+| Package                                    | Content                                                                                                                                 | Compute                        | Relative effort | Risk  |
+|--------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+--------------------------------+-----------------+-------|
+| A. Certified \(L''(2)/2\) and period        | Reuse the C1345 contour/bin method with degree 4, \(\Gamma_{\mathbf C}(s)\Gamma_{\mathbf C}(s-1)\), N = 59319. Euler factors at 3 and 13 are multiplicative and trivial. Choose a primitive Sym^3 period (\(\Omega\) from \(u_\pm\)) as in C1345. About 30k terms gives 50 digits, about 114k gives 100 | Seconds to minutes; under 100 MB | 0.01            | Low   |
+| B. Explicit cycles and projector           | \(C_{10/3},C_{-19/3}\), the maps \(\varphi\), the isogeny \(\phi\) from the proof of Thm 6.1, signed group of order 48, integral-Picard lemma | Exact algebra                  | 0.05            | Low   |
+| C. Finite heights at 3 and 13              | Gu reduction at d=1. Tropical curves of the two quartics in the skeleton of \(E^3\) at 3 (after unramified quadratic base change; nonsplit) and at 13. Signed cell intersections | Exact, small                   | 0.10–0.15       | Medium |
+| D. Archimedean source                      | Inhomogeneous Picard–Fuchs term for the two normal functions on the \(t\)-line. Try Collino–Pirola first; fall back on cusp branch derivatives with a denominator bound (Stage B pattern) | Exact plus validated numerics  | 0.15–0.30       | High  |
+| E. Green transport and anchors             | One-variable transport from the Tate cusps or complex CM points to \(t=5/2\). The 1-variable code from C1341 can be adapted | Validated ODE, minutes         | 0.05–0.10       | Medium |
+| F. Frame comparisons                       | Convert the archimedean frame to the arithmetic f-normalisation at 3 and 13. Analogue of G2/G3                                          | Exact                          | 0.05–0.15       | Medium–High |
+| G. Arithmetic factor and recognition       | Tamagawa factors of Sym^3 at 3 and 13 (cf. 1620/1331 at 11 for Sym^5), \(c_\infty\), prespecified rational-recognition bands. No Selmer side | Small                          | 0.03            | Low (but weak conclusion) |
+| H. Independent checks and cold review      | As in C1341 Stage C/D                                                                                                                   | —                              | 0.05–0.10       | —     |
+| *Total*                                    |                                                                                                                                         | All under the 10 min / 2 GiB cap | ≈ 0.5 (0.4–0.9) | —     |
+
+Savings over Sym^5:
+- The cycles are curves in a threefold, so the tropical cells are graphs.
+- There is no additive or dyadic prime.
+- The analytic side is trivial and can reach 100 or more digits.
+
+Extra costs over Sym^5:
+- There are two multiplicative primes, one of them nonsplit.
+- The second cycle comes from a different curve, \(C_{-3-a}\), pushed forward by a degree-64
+  isogeny of \(E^3\).
+- There is no Selmer-side benchmark.
+
+*Go/no-go.* GO, staged as one successor card.
+1. Gate 1 (package A plus the hand reductions in C) is cheap and should come first.
+2. Gate 2 is package D, the archimedean source. If neither the Collino–Pirola route nor cusp
+   branch derivatives give a source with a provable denominator bound within the session budget,
+   stop: NO-GO for the full comparison.
+3. The finite matrix (package C) is still a publishable-size side result: the finite heights of
+   BST cycles at 3 and 13.
+
+Recommended order: A, B, C, then D, E, F, then G and H. If \(t=5/2\) hits an obstruction specific
+to its primes, fall back on \(t=6\).
+
+* Reproducibility
+
+PARI/GP 2.17.3 was run via =nix shell nixpkgs#pari=. The reason for PARI: Ergodis has no
+elliptic-curve or L-function layer. Searching =~/src/ergodis= found no Tate's algorithm,
+conductor or Kodaira code, and the computations here are minimal models, Tate's algorithm,
+symmetric-power conductors and root numbers, lfuncost and lfun. No Ergodis-expressible step was
+needed. Scripts and outputs are in =notes/C1351/pari/= (=conductors.gp/.out=, =costs.gp/.out=,
+=values.gp/.out=, =SHA256SUMS=). Replay from that directory:
+=nix shell nixpkgs#pari --command gp -q <script>.gp </dev/null=. Each script runs in under 2
+minutes, and =values.gp= stays under 1 GB of stack. None of these figures is paper-facing. A
+successor that cites them must rebundle them under the reproducibility conventions.
+
+* Sources (read depth)
+
+Full-text count: 0 of 4 named literature sources.
+
+| # | Source                                                                                                  | Read depth                                                                                                                                                                                                                                                       | Access                                                                                                                                                                                                                               |
+|---+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1 | J. Buhler, C. Schoen, J. Top, /Cycles, L-functions and triple products of elliptic curves/, J. reine angew. Math. 492 (1997), 93–133 (as printed on the first page of the scan), DOI 10.1515/CRLL.1997.492.93 | partial: abstract and §0 (pp. 93–97); §4 opening (pp. 105–106); §6 Thm 6.1 to Remark 6.9 (pp. 113–116); §7 opening (pp. 116–117); §8 end, Cor. 8.4 and Lemma 8.5 (pp. 125–126); §9 intro, Table 9.3, Remark 9.4 (pp. 126–131). Tables 9.1–9.2 only skimmed in OCR; §§1–3, 5, rest of 7 not read | Published journal version, cache key =10.1515/CRLL.1997.492.93=, SHA-256 =7c507e928c427a9466d4923845c676cddec08de19f10f408ed6f7dc303cd21d8= (Groningen scan). Complete tesseract OCR at 300 dpi made in this task, held in scratch only. Table 9.3 and Cor. 8.4 were verified against page images rendered at 130 dpi; other passages are OCR only. The second cache entry =10.1515/crll.1997.492.93= (GDZ scan) was not used |
+| 2 | K. Gu, /The Beilinson–Bloch heights of generalized Ceresa cycles/, arXiv:2609.33223v2                   | partial: abstract and §1 through Corollary 1.6 (pp. 1–3)                                                                                                                                                                                                          | Cache key =arXiv:2609.33223=, SHA-256 =e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73=                                                                                                                                |
+| 3 | Collino–Pirola, infinitesimal invariant of the genus-3 Ceresa normal function (cited as [CP95] by others) | abstract/metadata only: web-search result snippets (query "Collino Pirola infinitesimal invariant Ceresa cycle plane quartic", 2026-12-04), which summarise arXiv:2406.03891 and arXiv:2408.07809. No bibliographic detail asserted                                    | Not fetched. Lead only; nothing rests on it                                                                                                                                                                                          |
+| 4 | Laga–Shnidman, one-parameter families of plane quartics with torsion Ceresa cycle                        | abstract/metadata only: the same web-search snippets                                                                                                                                                                                                             | Not fetched. Lead only: such families could supply torsion anchors if one meets BST's family                                                                                                                                       |
+| — | Gross–Kudla (continuation and functional equation for square-free \(N_E\))                               | secondary only: BST pp. 94, 117 (partial read, row 1)                                                                                                                                                                                                             | Not consulted directly                                                                                                                                                                                                              |
+
+Internal records read (not literature): the C1351 card, the C1343 report (summary and source
+table), the C1345 report, the C1341 Stage B report (first 120 lines), the C1339
+literature-audit BST entry, and the heights paper (abstract, §1, the status table, and the Gu
+proposition in =sections/finite.tex=).
+
+Coverage: no new absence claim is made, so no citation-graph search was run.
+
+* Notes for the owning lane (not applied; outside the allowed paths)
+
+- C1343 and C1339 describe BST as eleven Sym^3 cases with cycle-rank lower bound two. That is
+  correct, but only six of them have empirical order two. Any manuscript sentence that uses BST
+  as a near-precedent for a 2x2 comparison should say "six".
+- Incidental observations for the discovery track. They were not written to the lane log,
+  because this card may write only under its own directory.
+  1. Table 9.3 prints "\(I_{4:n}\)" at 7 for \(t=6\), but PARI gives split reduction. PARI's
+     \(L''(2)=12.1435814…\) matches BST's 12.14358, and a nonsplit factor would change the value
+     by a factor 6/8. The table entry is a typo.
+  2. The order-4 cases \(t=3/2\) and \(t=10/3\) predict Griffiths rank 4 where only two cycles
+     are known. They are candidates for new cycles, for example from other members of the
+     \(t\)-family or from other isogenies.
+  3. For square-free \(N_E\) (\(t=5/2\) and \(t=6\)), the triple-product L-function factors as
+     \(L(\mathrm{Sym}^3,s)L(E,s-1)^2\). A Gross–Kudla-type central-value formula might certify
+     \(L(\mathrm{Sym}^3E,2)=0\) through a finite sum on a definite quaternion algebra. This is a
+     lead only: the formula's exact hypotheses were not read.
