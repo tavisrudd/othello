@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1355
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Fable review of v0.11.0, 2026-12-05: a referee would look for a counterexample to N1 there
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :ID: org:01a24809-4456-727e-b177-ba25d020943f
 :ADDED: [2026-12-05 Sat 14:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 14:09]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
 #+title: C1355 — Bounded precedent check of heights-note priority row N1 against the Ceresa and Gross-Schoen height literature (numerical heights of explicit codimension>1 cycles; precision of the 'does not reduce to BSD for an abelian variety' qualifier)
 #+date: 2026-12-05
