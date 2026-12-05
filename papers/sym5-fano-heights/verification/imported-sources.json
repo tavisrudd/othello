@@ -256,13 +256,13 @@
   },
   "Miller": {
     "citation": "Miller",
-    "pinpoint": "Definition 1.1, Theorems 1.2 and 7.7, proof of Theorem 7.4, Table 3",
+    "pinpoint": "arXiv:1010.2431v3, Definition 1.1, Theorems 1.2 and 7.7, proof of Theorem 7.4 and Table 3",
     "used": "Five-primary elliptic descent for the twist",
     "conventions": [
       {
         "aspect": "application",
         "requirement": "isogeny class and rank match the certified conductor range",
-        "matched": "The twist has conductor 4400 and belongs to the rank-one isogeny class s. The specific prime and exception list enter the proof."
+        "matched": "The optimal curve 4400s1 has rank one and irreducible five-torsion. Table 3 lists the optimal curves with nontrivial analytic five-part in the conductor range, all of rank zero. The rational degree-three isogeny transfers the resulting vanishing to 4400s2."
       }
     ]
   },
@@ -609,6 +609,18 @@
         "aspect": "group action",
         "requirement": "Use the quotient stack of the indicated group acting on the variety.",
         "matched": "The constant cyclic group of order five acts on a smooth surface and permutes the five elliptic factors. The arithmetic trace formula is proved using purity and the free complement over the finite field."
+      }
+    ]
+  },
+  "CremonaEC": {
+    "citation": "CremonaEC",
+    "pinpoint": "Elliptic Curve Data, revision 6fedd3ab463a70e52061ebc0b04832ad19fd2e01. Conductor 4400, class s, rows 1 and 2 of allcurves.00000-09999 and opt_man.00000-09999, row 1 of allisog.00000-09999.",
+    "used": "Rank, models, optimal member and isogeny degree for the elliptic descent at five",
+    "conventions": [
+      {
+        "aspect": "Cremona labels and models",
+        "requirement": "identify the optimal model of the same rank and transfer its five-primary result",
+        "matched": "The rank is one. The optimal member 4400s1 has coefficients [0,1,0,67,263]. The second member 4400s2 has coefficients [0,1,0,-1933,32263]. Their isogeny degree is three."
       }
     ]
   }

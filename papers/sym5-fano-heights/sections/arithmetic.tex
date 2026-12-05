@@ -30,7 +30,7 @@ the five-primary index independently of the leading-term formula.
 \subsection{Small-prime saturation}
 
 \begin{proposition}\label{prop:fano-saturation}
-\coverage{absent}\imports{Rudd,Serre,Miller,MazurRubin}\evidence{arith-saturation}\uses{lem:based-markings,prop:local-leading-factors}
+\coverage{absent}\imports{Rudd,Serre,Miller,MazurRubin,CremonaEC}\evidence{arith-saturation}\uses{lem:based-markings,prop:local-leading-factors}
 Suppose the named rational Abel--Jacobi classes are finite. Both belong
 to \(2S_2\), the class of \(A\) belongs to \(9S_3\), and their
 reductions in \(S_5/5S_5\) span at most a line. Both classes also
@@ -222,14 +222,18 @@ the localizations of the ordinary Selmer group in that quotient
 \cite[Theorem 2.3.4]{MazurRubin}. The localization of \(P\)
 generates the Kummer line, so this annihilator is zero.
 
-The curve \(D\) is \(4400\mathrm{s}2\), of rank one. At 17 the
-trace is \(-6\), with characteristic discriminant \(3\) modulo five,
-so \(D[5]\) is irreducible. Miller's five-primary BSD theorem
-and the list in the proof of Theorem 7.4 give \(\operatorname{Sha}(D)[5]=0\)
-for the optimal rank-one curve in this isogeny class
-\cite[Theorem 7.7 and Table 3]{Miller}. The minimal-degree isogeny
-has cyclic kernel and its degree is prime to five by irreducibility,
-so the vanishing transfers to \(D\). Its five-Selmer group therefore
+The curve \(D\) is \(4400\mathrm{s}2\). Its rank-one isogeny class
+has optimal curve \(4400\mathrm{s}1:y^2=x^3+x^2+67x+263\), linked
+to \(D\) by a rational isogeny of degree three
+\cite[conductor 4400, class s]{CremonaEC}. At 17 the trace is
+\(-6\), with characteristic discriminant \(3\) modulo five, so
+\(D[5]\) is irreducible. Miller's Theorem~7.7 gives the five-part of
+BSD in this case. In the proof of his Theorem~7.4 and Table~3 all
+optimal curves in this conductor range with nonunit analytic
+five-part of \(\Sha\) have rank zero \cite{Miller}. Thus the
+five-primary \(\Sha\) vanishes for \(4400\mathrm{s}1\). The
+degree-three isogeny transfers this vanishing to \(D\).
+Its five-Selmer group therefore
 has dimension one. Both quintic reductions come from this line.
 Reduction embeds integral cohomology modulo five in residual
 cohomology, and division of an integral class with finite rational
@@ -520,8 +524,9 @@ the exact \(q_0\) criterion requires
 \(2a_5-b_5=2\), with \(2a_\ell=b_\ell\) at all other primes.
 At five the exact criterion still requires \(v_5(N)=b_5/2\).
 The specialization at 181 establishes the index and, under finiteness,
-the parity of \(b_5\); it does not determine either side of this
-remaining equality. At two, if the formula holds at \(q=q_0\) and
+the parity of \(b_5\). Both sides of this remaining equality still
+require an absolute determination. At two, Proposition~\ref{prop:local-leading-factors}
+gives \(j_2\in\{0,1\}\). If the formula holds at \(q=q_0\) and
 the two-primary group has square order, then \(k_2+j_2\) must be even.
 The exponent \(-3\) at 11 comes from the split
 multiplicative diagonal comparison. At two the evaluated local and

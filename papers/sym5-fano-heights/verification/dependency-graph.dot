@@ -231,6 +231,7 @@ digraph dependencies {
   "prop:fano-saturation" -> "Serre" [label="imports"];
   "prop:fano-saturation" -> "Miller" [label="imports"];
   "prop:fano-saturation" -> "MazurRubin" [label="imports"];
+  "prop:fano-saturation" -> "CremonaEC" [label="imports"];
   "prop:fano-saturation" -> "arith-saturation" [label="evidence"];
   "prop:five-fixed-trace";
   "prop:five-fixed-trace" -> "lem:five-cyclic-power" [label="uses"];

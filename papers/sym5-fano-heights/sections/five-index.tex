@@ -7,8 +7,7 @@ and \(r=\dim_{\Q_5} U\). For either lattice \(M\) put
  \qquad \mathcal X(T)=\ShaBK_5 .
 \]
 Use the named cycle \(A\) with the normalization of
-Proposition~\ref{prop:fano-saturation}: on the first Hochschild--Serre
-edge over \(\Q(\sqrt{-11})\), inversion cancels the half in the
+Proposition~\ref{prop:fano-saturation}. On the first Hochschild--Serre edge over \(\Q(\sqrt{-11})\), inversion cancels the half in the
 half-trace, leaving corestriction of the integral symmetric quotient.
 
 \begin{theorem}[Global dual index at five]\label{thm:five-dual-index}
@@ -47,12 +46,21 @@ reduces to \(X^2-3X+3\). On the six twisted quintic monomials
 Thus both discrete modules have zero global invariants. The long exact
 sequence identifies the Selmer kernel with the classes in
 \(H^1(\Q,W_5)\) whose images in \(D_5\) satisfy its local conditions.
-On rational images \(U/S\to U/S'\) multiplication by five is
-surjective and has the stated kernel.
+On rational images multiplication by five is surjective and has
+the stated kernel. With vertical inclusions, these maps give
+\[
+\begin{array}{ccccc}
+ S'/5S &\lhook\joinrel\longrightarrow& U/S &\xrightarrow{\,5\,}& U/S'\\
+ \big\downarrow && \big\downarrow && \big\downarrow\\
+ \ker f_* &\lhook\joinrel\longrightarrow& H^1_f(\Q,D_5)
+                       &\xrightarrow{\,f_*\,}& H^1_f(\Q,D'_5).
+\end{array}
+\]
+Specialization will show that the left vertical inclusion is an equality.
 
-At good primes away from five these classes are unramified:
-the rational finite image is unramified, and \(W_5\hookrightarrow D_5\)
-is injective on inertial \(H^1\) because inertia acts trivially.
+At good primes away from five the rational finite image is unramified, and \(W_5\hookrightarrow D_5\)
+is injective on inertial \(H^1\) because inertia acts trivially. Thus
+the classes in the kernel are unramified.
 At two \(H^1(\Q_2,W_5)=0\) as in Proposition~\ref{prop:fano-saturation}.
 At eleven the split Tate invariant line \(x^5(-2)\) has Frobenius
 \(11^3\), hence \(H^1_f(\Q_{11},V)=0\).
@@ -65,7 +73,7 @@ tame kernels contribute no degree-one class. Thus the class is
 unramified also at eleven, the Kummer condition for the split twist
 with component group of order three. At five allow all local classes.
 The resulting relaxed elliptic Selmer group of \(4400\mathrm{s}2\)
-equals its ordinary five-Selmer line: the localization of \((27,22)\)
+equals its ordinary five-Selmer line because the localization of \((27,22)\)
 spans the self-annihilating Kummer line, as proved in
 Proposition~\ref{prop:fano-saturation}. This bounds the full kernel.
 \end{proof}
@@ -97,32 +105,33 @@ Bockstein. The assertion concerns a single common choice of lift.
 Put \(H=K^5\rtimes C\) with additive kernel. The five copies of the
 character torsor, permuted along with their base, define an \(H\)-torsor
 on the quotient stack \([R^5/C]\) (equivalently use the homotopy quotient
-of the equivariant \(K^5\)-torsor). Pull back a class of \(H^5(H,K)\)
-whose restriction to \(K^5\) is the product of the five standard
-characters. To construct this class directly over the coefficient field, take a CW model \(B K\) and a cellular one-cocycle
+of the equivariant \(K^5\)-torsor). We construct a class \(\theta\in H^5(H,K)\) whose restriction to
+\(K^5\) is the product of the five standard characters. Its pullback
+along this torsor is the lift \(\Theta\in H_C^5(R^5,K)\) that we use
+for both markings. To construct this class directly over the coefficient field, take a CW model \(B K\) and a cellular one-cocycle
 representing its character. On \((B K)^5\) its cellular exterior product
 is invariant under cyclic permutation, including the Koszul sign.
 Tensor it with the augmentation of cellular chains of \(EC\). The
 result is an invariant cocycle on the free cellular complex
 \(EC\times(B K)^5\), descending to \(EC\times_C(B K)^5=BH\) up to
-homotopy. This constructs a class of the discrete finite group; its
-pullback in étale cohomology uses the usual bar construction of the
-constant group, with trivial coefficients over \(k\).
+homotopy. This is the class \(\theta\) of the discrete finite group.
+The bar construction of the constant group gives its étale pullback
+\(\Theta\) over \(k\).
 
 At the diagonal point the homomorphism \(C\times G_k\to H\) sends
 \(C\) to the permutation subgroup and Frobenius to
 \((a(P),\ldots,a(P))\). Indeed we may choose the same lift of \(P\) in
-all five torsors. Restrict \(G_k\) to the integer powers of Frobenius:
-\(H^*(G_k,K)\to H^*(\Z,K)\) is an isomorphism since both have
+all five torsors. Restricting to the integer powers of Frobenius
+induces an isomorphism \(H^*(G_k,K)\to H^*(\Z,K)\) since both have
 five-cohomological dimension one and the same degree-one generator.
-This pullback factors through the diagonal \(\Z\to\Z^5\), with
+The pullback of \(\theta\) factors through the diagonal \(\Z\to\Z^5\), with
 \(\Z^5\rtimes C\to H\) reducing each coordinate and multiplying by
 \(a(P)\). On the Borel torus \(EC\times_C(S^1)^5\), the resulting class
 restricts on the ordinary torus to \(a(P)^5=a(P)\) times its top class.
 Any two lifts of a given top class differ by inflation from \(H^5(C,K)\).
-Indeed the positive group cohomology of \(H^j((S^1)^5,K)\) vanishes for
-\(1\le j\le4\): the nonempty proper subsets form free \(C\)-orbits,
-including their exterior signs. The Serre filtration in total degree
+For \(1\le j\le4\) the nonempty proper subsets form free \(C\)-orbits,
+including their exterior signs. Thus \(H^j((S^1)^5,K)\) has zero
+positive group cohomology. The Serre filtration in total degree
 five leaves only the base term in the kernel of restriction, and the
 fixed origin splits inflation.
 
@@ -158,8 +167,7 @@ cohomology (quotient and classifying stacks as in \cite[Notation~1.5]{IllusieZhe
 since \(|C|\) is prime. Its quotient is a smooth surface over \(k\) with
 étale cohomology zero above degree five. Hence its cohomology vanishes
 after inverting \(b\). Purity for the fixed immersions and
-self-intersection now give the localized inverse to restriction:
-a tuple \(d_L\) maps to \(\sum i_{L*}(d_L/e_L)\), with \(e_L\) the product
+self-intersection give the localized inverse to restriction. It sends the tuple \(d_L\) to \(\sum i_{L*}(d_L/e_L)\), with \(e_L\) the product
 of the equivariant first Chern classes of the two tangent characters.
 In detail one can take \(C\) acting by scalars on
 \(\mathbb A^N-\{0\}\), form diagonal free quotients and use ordinary
@@ -167,18 +175,19 @@ purity, self-intersection and relative proper trace on those smooth
 schemes. In any prescribed degree these give the stack operations for
 \(N\) sufficiently large, by homotopy invariance and purity of the
 omitted zero of codimension \(N\). The projection formula makes trace
-linear over \(H_C^*(k)\); trace of \(i_{L*}\) is the identity because
+linear over \(H_C^*(k)\). The trace of \(i_{L*}\) is the identity because
 \(L\) is rational. Ordinary trace is obtained by forgetting \(C\).
 
 With \(b_0\) the first Chern class of the weight-one algebraic character
 in our trivialization, \(e_L=u_L v_L b_0^2\). Over \(\bar k\), \(b_0\)
-is a generator: the Kummer boundary of a primitive character in
+generates because the Kummer boundary of a primitive character in
 \(\operatorname{Pic}(BC_{\bar k})=\Z/5\) is nonzero. Hence over \(k\),
 \(b_0=d b+h\epsilon\eta\) with \(d\ne0\). In degree one both
 \(\eta\) and \(\epsilon\) kill \(\epsilon\eta\). Division of the degree-five
-restriction of Lemma~\ref{lem:five-cyclic-power} by \(b_0^2\) therefore scales
-both degree-one components by \(d^{-2}\) after removing \(b^2\);
-it cannot mix them. The map \(H_C^1(k)\to H_C^*(k)[1/b]\) is injective.
+restriction of \(\Theta\) from Lemma~\ref{lem:five-cyclic-power} by
+\(b_0^2\) therefore scales each degree-one component by \(d^{-2}\)
+after removing \(b^2\). An inflated base class contributes only to
+the \(\epsilon\)-component. The map \(H_C^1(k)\to H_C^*(k)[1/b]\) is injective.
 After computing the ordinary degree-one class there, forgetting \(C\)
 keeps \(\eta\) and kills \(\epsilon\). This proves the formula.
 \end{proof}
@@ -189,7 +198,7 @@ For the class \(A\) use \(z=-11\), the two conjugate markings \(s^2=z\) and
 \cite[\S2 and the specialization in \S3]{Rudd}. Number the six labels
 in the order \((\infty,0,1,4,2,3)\) on \(\mathbb P^1(\F_5)\). The cubic
 lies in the hyperplane of label coordinates with sum zero. Write them as
-\((a+x,a-x,b+y,b-y,-a-b+w,-a-b-w)\); in these coordinates its equation is
+\((a+x,a-x,b+y,b-y,-a-b+w,-a-b-w)\). The equation becomes
 \[
  P+(3a-tb)x^2+L_y y^2+2txyw+L_w w^2=0,
 \]
@@ -217,9 +226,9 @@ At \(L_1,L_2\) the values of \(a\) on each of the five raw edges are
 \end{lemma}
 
 \begin{proof}
-The two cubics are smooth: their five first partial derivatives times all
-degree-four monomials span the space of degree-six forms of dimension
-210 for both parameters \(64,116\). The Fano surface of a smooth cubic
+For both parameters \(64,116\) the five first partial derivatives
+times all degree-four monomials span the 210-dimensional space of
+degree-six forms. Hence both cubics are smooth. The Fano surface of a smooth cubic
 threefold is smooth of dimension two, including in this characteristic
 \cite[(4.2)]{AltmanKleiman}. In the order \(h(0),\ldots,h(4)\) the five nonhub
 positions are \(0,4,1,2,3\). Set \((v_j)_{h(n)}=\zeta^{jn}\) and
@@ -227,12 +236,12 @@ take hub coordinate zero except \((v_0)_{\mathrm{hub}}=-5\).
 The five distinct eigencharacters split the ambient hyperplane, so the
 ten spans of two of these eigenvectors exhaust the geometric fixed
 points of the Grassmannian. For each marking substitute
-\(v_i+n v_j\), \(n=0,1,2,3\), in the cubic; the four values vanish
+\(v_i+n v_j\), \(n=0,1,2,3\), in the cubic. The four values vanish
 simultaneously exactly for \((i,j)=(1,4),(2,3)\). Four distinct affine arguments determine a polynomial of degree at
 most three, so simultaneous vanishing is equivalent to the binary
 cubic vanishing identically. The tangent space is the kernel of
 \(\operatorname{Hom}(L,H_0/L)\to\Sym^3 L^*\) where \(H_0\) is the
-ambient hyperplane; the derivative is onto by smoothness and the
+ambient hyperplane. The derivative is onto by smoothness and the
 dimensions \(6,4,2\). At \(L_1\) the nonzero-character multiplicities
 in the Hom space are \((2,1,1,2)\) in increasing weight order. The
 cubic removes one of each. Multiplication of all characters by two
@@ -248,7 +257,7 @@ On \(L_y=1\) the incidence conic \(L_yL_w=(tx)^2\) is cut at
 \(tx=b_0\) with \(b_0^2=l\), giving \(y=cb_0\), \(w=d\). Here \(a,b\) denote cubic coordinates,
 while \(a(P)\) denotes the elliptic character. Normalize the
 residual conic chart by \(L_w=1\). Its parameter is \(u=b_0/l\) with
-\(v=u^2=1/l\); the component has ordinate \(r_0=w/L_w+u y/L_w=(d+c)/l\).
+\(v=u^2=1/l\). The component has ordinate \(r_0=w/L_w+u y/L_w=(d+c)/l\).
 Here \(l r_0\ne0\), so there are two distinct geometric intersections,
 each meeting a unique component. They give the same elliptic point
 \(Q=(k_0^2(\alpha/l+\beta/3),k_0^3\alpha(d+c)/l)\), where
@@ -301,17 +310,15 @@ Write \(u\) for the integral tensor-to-symmetric quotient. This gives the unbase
 Proposition~\ref{prop:fano-saturation}.
 
 The geometric restriction \(\bar x\) is a covector on the corresponding
-elliptic Tate module modulo five; equivalently use Poincaré duality on
-geometric \(H^1\) and the chosen identification of twists. Evaluation
+elliptic Tate module modulo five, using Poincaré duality on geometric
+\(H^1\) and the chosen identification of twists. Evaluation
 on \(\bar x^{\otimes5}\) factors through \(u\), since it is the same
 linear functional on each slot. Under trace and the
 Hochschild--Serre product this evaluation is the trace on \(S_s\) of
 \(g^*(x^{\boxtimes5})\), up to one fixed orientation and Tate unit.
-Indeed \(\pi_1\) is self-transpose and fixes \(x\in H^1(R,K)\):
-it fixes its geometric restriction and its pullback at the origin is
-zero, whereas the kernel of geometric restriction consists of base
-classes detected at the origin. Equivalently on \(H^1(R,K)\) the
-projector subtracts the class pulled back from the origin. Apply the
+Indeed \(\pi_1\) is self-transpose. On \(H^1(R,K)\) it subtracts the
+base class obtained by restriction to the origin. The Lang torsor is
+trivial there, so \(\pi_1 x=x\). Apply the
 projection formula on \(R^5\). The projected cycle belongs to filtration
 one, and terms of filtration one in the test class cannot affect the
 product since \(\operatorname{cd}_5 k=1\). The Künneth and cup signs and
@@ -336,7 +343,7 @@ remaining coordinate change is an isomorphism), hence is invertible on
 mod-five Tate modules and on their symmetric quotient.
 
 Proposition~\ref{prop:fano-saturation} compares this unbased star
-with the named based one: the rational translation correction factors
+with the named based one. The rational translation correction factors
 through a Galois map from copies of the standard representation to the
 twisted symmetric fifth, which vanishes on restriction to
 \(\mathrm{SL}_2\). Invertibility of \(F_{23}-1\) rules out integral
@@ -378,8 +385,11 @@ of \(T'\) with \(T^\vee(1)\). On \(L\) the form
 \]
 is integral, alternating and unimodular by its two evaluation blocks.
 Apply Flach's skew-symmetry theorem to \(L\) with the direct-sum local
-conditions \cite[Theorem 2]{FlachCT}, \cite[(6.5.1)]{NekovarCT}.
-Restrict the resulting pairing to two classes from the \(T\)-summand.
+conditions. They are isotropic for the added term \(5\psi\) by
+Bloch--Kato orthogonality, and the rational identification with the
+dual carries finite conditions isomorphically to finite conditions.
+The resulting pairing is skew-symmetric
+\cite[Theorem 2]{FlachCT}, \cite[(6.5.1)]{NekovarCT}. Restrict it to two classes from the \(T\)-summand.
 Functoriality for the inclusion and its dual projection identifies
 the restriction, up to a common sign, with the pairing of \(x\) with
 \(f_*y\) on the original dual groups. It is perfect by the isomorphism,
