@@ -306,10 +306,15 @@ with the good Gauss point. The negative sheet has the opposite mixed
 sign. The [[file:eleven-section/README.md][arithmetic checks]] cover all four marked cubics and the change
 to the minimal model.
 
-** TODO Compute the split Tate walls at twenty-nine
+** DONE Compute the split Tate walls at twenty-nine
 :PROPERTIES:
 :ID: org:01a2487a-4e57-7210-ab28-498d29647005
 :ADDED: [2026-12-05 Sat 16:11]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 16:31] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
 At \(u=3/2\) verify the six- and ten-node line charts, the two marking
@@ -318,3 +323,13 @@ weighted wall and period calculations transport to this fibre and fix
 the absolute order at the identity vertex for each family frame, or
 record the first unresolved comparison with its finite evidence.
 Use the scope and cost bounds in the [[file:report--stage-2b-heights.org][accepted height plan]].
+
+At 29 the split Tate calculation gives the family-frame coefficients
+of \(\log 29\) as \(0,0,-3040/9\) for \(AA,AB,BB\).
+In ordinary rational frames with identity order zero the coefficients
+are \(0,0,496/45\). The signed reciprocal walls give mean \(253952/3\)
+relative to the vertex. The one-way norm fixes its absolute order at
+\(-2678784\). The [[file:tate29/report.org][proof on the common marked family]] identifies the
+six- and ten-node strata, based offsets, tangent orientation and
+period wraps. The [[file:tate29/README.md][exact replay]] checks the residue minor, all forty-five
+partial boxes and the conversion of the geometric wall sum.

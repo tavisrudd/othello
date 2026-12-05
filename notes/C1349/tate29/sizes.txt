@@ -1,0 +1,23 @@
+ 2855 README.md
+ 6442 check.py
+  112 check.txt
+ 2063 corners.md
+ 6641 corners.rs
+  486 corners.sh
+ 5450 corners-check.py
+  898 corners-evolve.json
+ 1892 corners-evolve.py
+ 2938 corners-incidences.txt
+ 6427 corners-native.txt
+  686 corners-pins.json
+ 3202 corners-replay.py
+  683 corners.json
+  894 evolve.json
+ 1889 evolve.py
+   98 input-SHA256SUMS
+ 1412 minor-indices.txt
+11863 native.rs
+ 3423 native.txt
+ 1547 replay.sh
+32956 report.org
+ 1845 snapshot-SHA256SUMS

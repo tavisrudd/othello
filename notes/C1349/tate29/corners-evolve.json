@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 88,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "corner_mismatches",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 92
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 4075,
+      "sha256": "1fca34a81354b4196eb21dd93ea96cc8b1bf982158a2bbbdbdc31c8c60992339"
+    },
+    "train": {
+      "bytes": 4252,
+      "sha256": "82ba49a7f9bbf4a5f39374084235692ee2e22e25c2b524cda706e394efc3ef74"
+    }
+  },
+  "scope": "45 distinct boxes, four candidate signs each; first23 train,last22 holdout; exact opposite-corner mismatch predicate only"
+}

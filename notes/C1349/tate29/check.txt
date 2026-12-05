@@ -1,0 +1,1 @@
+PASS: F29 minor, node Hessians/smoothing, 15/45 secants, based-line avoidance, split target and rational traits

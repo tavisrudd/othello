@@ -1,0 +1,13 @@
+{
+  "math_sources": {
+    "papers/sym5-fano-heights/sections/finite.tex": "8c990d2d0d7bc70d1821d47d24061e8963f5af0608911c6a45aaa6e8e6f1b395",
+    "papers/sym5-fano-heights/sections/wall-detail.tex": "c9b65b53a3944275c9d49324a0c3e87897c067060d1c03a3c8f6cc936102fbf0"
+  },
+  "prefix": "papers/sym5-fano-heights/verification/diagonal-nodes/",
+  "revision": "36fd39db5374ee1964a9fb2254f9b3b8263d18b5",
+  "sources": {
+    "check.py": "e0d550e20fbcca25002a56da9b094316116c72174f691c13bb066910ba3cd1d3",
+    "marked-incidences.txt": "3dc60b6c6dc497793cf4f65cbe2cbd6afbbc22b7b2e68090a7eb3ac9a245829c",
+    "squares.awk": "0dd1fa72141bed6ab7123245c5ed1ecf2f43ef69c9e1abd4e47087357249a54a"
+  }
+}

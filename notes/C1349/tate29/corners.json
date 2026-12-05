@@ -1,0 +1,37 @@
+{
+  "BB_identity": -2678784,
+  "U_k": [
+    6356992,
+    14319616,
+    13910016,
+    6455296,
+    1392640
+  ],
+  "U_total": 329121792,
+  "corners": 45,
+  "family_BB_valuation_mean": "-7782400/3",
+  "family_BB_vertex": "-2678784",
+  "family_height": [
+    "0",
+    "0",
+    "-3040/9"
+  ],
+  "folding_abscissa": "28x+363",
+  "intermediate_corners": 90,
+  "jump": 432,
+  "labelled_planes29": 15,
+  "one_pair_mean": "1015808/3",
+  "ordinary_height": [
+    "0",
+    "0",
+    "496/45"
+  ],
+  "ordinary_log_mean": "-253952/3",
+  "relative_BB_mean": "253952/3",
+  "scope": "Finite checks and arithmetic on imported formulas only",
+  "w_over_c": 162,
+  "wrap_indices": [
+    144,
+    9
+  ]
+}
