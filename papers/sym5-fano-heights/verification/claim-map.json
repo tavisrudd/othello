@@ -576,7 +576,7 @@
     "hypotheses": "Full prime-to-three level four, completed strict local ring and v(3)=1.",
     "conclusion": "The two ordinary branch equations satisfy xy=3 and z=x^6 times a unit. Their Gauss coordinates are z and z/729.",
     "cautions": "The sixth power describes the coarse parameter on the fine chart.",
-    "statement_sha256": "544bdec5c2eb270875700b16eab4a52a558150a9cacb9b0892d9545d16034899",
+    "statement_sha256": "6578bbd2e2a1a701acba683e5125620a0a56108673b9217699366a403740045c",
     "terminal_sha256": null
   },
   "prop:ternary-diagonal-support": {

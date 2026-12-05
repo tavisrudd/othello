@@ -9,8 +9,9 @@ which controls the affine orbit translations on all traits.
 
 * The product at a supersingular trait
 
-Work over a trait on which the root elliptic curve and its
-cyclic three-subgroup extend to a good elliptic scheme with
+Write \(C=E_z\) for the elliptic axis, the quotient of the root
+under the given three-isogeny. Work over a trait on which this
+axis and its dual cyclic three-subgroup extend to a good elliptic scheme with
 a finite flat subgroup. The axes Gram matrix is
 \(H=6I_5-\mathbf 1\mathbf 1^{\mathsf t}\).
 The generic kernel has two-primary part one of the two
@@ -112,7 +113,7 @@ the generic special fivefold on the ordinary chart, so
 the Gauss order is the second component order. The
 fifth power of the isogeny multiplies orders on good
 fibres by \(243\), including for inseparable reduction.
-Uniform smooth marked models at three ([[file:three-supersingular.org][models at three]]).
+The [[file:../ternary-mixed/README.md][ordinary smoothness certificate]] checks all four marked cubics. The [[file:../ternary-diagonal/README.md][reciprocal target calculation]] gives the good root model at the second section.
 
 * Uniform translations over the supersingular tube
 
@@ -130,7 +131,7 @@ The root discriminant is
 \[
  \Delta_{\mathrm{short}}=2^{12}3^{12}z(z-5)^6(z+27)^2.
 \]
-Raw star formulas and symbolic replay ([[file:check-limits.py][exact star coordinates]]),
+Raw star formulas and generic incidence replay ([[file:../ternary-diagonal/README.md][exact star coordinates]]),
 Short root model ([[https://doi.org/10.5281/zenodo.24802771][Selmer paper, §2]]).
 
 Set \(t=v_3(z)\) and \(q=v_3(z+27)\) on a trait with

@@ -11,7 +11,8 @@ ring has parameters \(x,y\) such that
 \]
 With \(v(3)=1\), the generic points of \(y=0\) and \(x=0\) induce on
 the coefficient field the Gauss valuations in \(z\) and \(h=z/729\),
-respectively. Traits through the node with \(v(3)>0\) satisfy
+respectively. For a ramified DVR divide its integer orders by the
+order of three. Traits through the node with \(v(3)>0\) satisfy
 \(0<v(z)<6\). Conversely, a characteristic-zero parameter in this
 range with good elliptic reduction after extension lifts to such a
 fine chart after finite extension.
@@ -58,6 +59,14 @@ curve. Prime-to-three level extends after unramified extension of
 the good trait. Positive valuations of both invariants put its
 closed point over the supersingular invariant zero.
 \end{proof}
+
+The axis kernel determines the polarized special product, while
+the ordinates of the marked base line bound the translations on it.
+The pair degrees then give a finite list of effective cycles over
+the constant residue field. Agreement of cycles for a fixed centre
+uses a further step: the Chow map must extend on the normalization
+that splits the marking and twist. The ordinary targets use smooth
+cubics on different charts.
 
 \begin{proposition}[Uniform ternary support of the marked diagonals]
 \label{prop:ternary-diagonal-support}
@@ -139,7 +148,8 @@ to \(E_0\), and their degree-three map is relative Frobenius up
 to isomorphism. Thus these rows range in finite lists over \(k\).
 The star \(d=(d_{i5})_{i<5}\) is an isogeny on the closed fibre:
 its composite with the five inclusions has matrix \(6I\) by the
-axis pairings. In particular each geometric fibre of \(d\) is finite.
+axis pairings. Multiplication by six is finite in characteristic three,
+including its inseparable part. Thus each geometric fibre of \(d\) is finite.
 
 \emph{Where the marked translates reduce.}
 For the two root points \(A_s,B_s\) in the raw star of \(\ell_0\),
@@ -220,8 +230,8 @@ The graph is proper, quasi-finite and birational over the normal
 surface, hence an isomorphism. The incidence interpretation of
 the Chow form, including specialization lengths, is given in
 Proposition~\ref{prop:diagonal-type-ii}. The value along the
-horizontal type-II divisor is the geometric good-cover cycle by
-that proposition. Its further specialization is the same Chow
+horizontal type-II divisor is the characteristic-zero good-cover cycle
+from that proposition. Its further specialization is the same Chow
 value at the closed point. This also proves agreement of all
 trait limits with a fixed marking and centre on the normalization.
 Taking the two markings before the pair product, and then
@@ -231,6 +241,15 @@ most four; extending a point of the generic pair to the two
 proper closures shows that this bound covers their image closures.
 
 \emph{Ordinary endpoints.}
+The two charts used in the support test are
+\[
+\begin{array}{c|c|c|c}
+ \text{branch}&\text{section}&\text{two markings}&
+       \text{good model of the direct target}\\ \hline
+ y=0&z=-11&\pm\sqrt z&C_z\\
+ x=0&h=-1/11&\pm27\sqrt h&R_{1/h}\ \text{after reciprocal transport}.
+\end{array}
+\]
 On the first unit chart the two cubics near \(z=-11\) are the smooth
 models of Lemma~\ref{lem:mixed-three-unit}. On the other put
 \(h=z/729\); the markings are \(\pm27\sqrt h\), and the transformed
@@ -258,7 +277,11 @@ over the regular base. This gives a proper signed addition image
 whose special support has dimension at most four on each ordinary
 chart, as required. All of these comparisons persist under
 prime-to-three auxiliary level or identification of good elliptic
-models after extension.
+models after extension. In particular, near these ordinary
+residues \(j\) and \(j-1728\) are units. Two good elliptic models
+with the same invariant there differ locally by an \'{e}tale
+quadratic twist: the origin-preserving isomorphisms form a torsor
+under \(\{\pm1\}\) on that moduli open.
 \end{proof}
 
 \begin{proposition}[Orders on the ternary edge and at its endpoints]
