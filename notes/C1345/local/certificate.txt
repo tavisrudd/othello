@@ -1,0 +1,5 @@
+11: monodromy: rank 5, kernel dimension 1
+2: wild scalar minus identity: rank 6, kernel dimension 0
+2: tame operator minus 1: rank 4, kernel dimension 2
+2: tame operator minus 2: rank 4, kernel dimension 2
+2: tame operator minus 4: rank 4, kernel dimension 2

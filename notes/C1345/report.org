@@ -1,0 +1,171 @@
+#+title: A certified normalized central derivative for 176c2
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a24417-ca61-74e1-9f7b-2a50b551d84c
+:ADDED: [2026-12-04 Fri 19:45]
+:END:
+
+[Proved by rigorous computation] In the period normalization used for the
+176c2 recognition, \(\kappa=L''(\operatorname{Sym}^5E,3)/(2\Omega)\) lies in
+the following closed interval, obtained independently of central vanishing:
+
+#+begin_example
+11.7780048727309211379299877492505141366301569074362486280980
+11.7780048727309211379299877492505141366301570270648969299513
+#+end_example
+
+Its relative radius is below \(5.08\times10^{-45}\). If one also uses
+Paper B's theorem \(L(3)=0\), the same computation gives the sharper interval
+
+#+begin_example
+11.7780048727309211379299877492505141366301569672467944803240
+11.7780048727309211379299877492505141366301569672543510777253
+#+end_example
+
+with relative radius below \(3.21\times10^{-49}\).
+
+[Conditional on the height identifications] Put \(q_0=1/(2^{13}11^3)\).
+The interval for \(\kappa/R\) contains \(q_0\). Explicitly,
+\[
+ \left|\frac{\kappa}{R q_0}-1\right|<5.08\times10^{-45},
+ \qquad
+ \left|\frac{\kappa}{R q_0}-1\right|<3.21\times10^{-49}
+ \quad\text{using } L(3)=0.
+\]
+The [[file:comparison.json][full signed intervals]] use the complete outward regulator ball
+from [[file:../C1341/stage-b-target-height/certificate.txt][the height certificate]] at revision =3a2399000=.
+The three geometric inputs are the integral filtered lift of the projected
+source, the identification of the exceptional degree at 11 with the parabolic
+cup, and the diagonal Gauss orders through bad reduction, including the
+individual integral AA frame. Neither analytic enclosure depends on them.
+The earlier \(4.37\times10^{-32}\) discrepancy used the rounded, preregistered
+31-significant-digit decimal for \(\kappa\). Comparing the two full intervals
+is consistent with equality. Exact equality and rationality remain open.
+
+* Analytic and integral normalization
+:PROPERTIES:
+:ID: org:01a24417-ca61-74e1-9f7b-2a4f9128f249
+:ADDED: [2026-12-04 Fri 19:45]
+:END:
+
+Work with the uncompleted Euler product in the arithmetic variable, centered at
+3. Let \(L^*=L''(\operatorname{Sym}^5E,3)/2\). The division by two extracts
+the Taylor coefficient. The calculation below encloses the derivative without
+using a proof of central vanishing. Paper B's order-two theorem identifies
+this coefficient as the leading one.
+
+| Input | Value and justification |
+|-------+-------------------------|
+| Curve and differential | \(y^2=x^3-x^2-77x+289\), minimal discriminant \(-2^8 11^3\), Néron form \(dx/(2y)\). Tate's algorithm on this model and its twist by \(-4\) gives conductors 176 and 44. |
+| Good primes | For \(t=p+1-\#E(\mathbf F_p)\) take \(\alpha+\beta=t\), \(\alpha\beta=p\). The six reciprocal roots are \(\alpha^{5-j}\beta^j\), \(0\le j\le5\). The Weil bound gives \(\lvert a_n\rvert\le d_6(n)n^{5/2}\). |
+| At 2 | The twist by \(-4\) is tame with inertia of order three. In unitary normalization the quintic of the original representation is \(2\sigma_2\oplus\chi\nu\oplus\chi\nu^{-1}\), with \(\chi=\chi_{-4}\), \(\nu\) unramified and \(\nu(2)=i\). The Euler factor is 1. The conductor exponent is \(4+4+2+2=12\), and the dual-character root-number identity gives \(w_2=\chi(-1)=-1\). |
+| At 11 | Split multiplicative reduction, \(a_{11}=1\). Monodromy on the quintic has one Jordan block. The invariant line gives \((1-11^{-s})^{-1}\), conductor exponent 5 and sign \((-1)^5\). |
+| At infinity | The conjugate pairs of Hodge types give \(\Gamma_{\mathbf C}(s)\Gamma_{\mathbf C}(s-1)\Gamma_{\mathbf C}(s-2)\), with \(\Gamma_{\mathbf C}(s)=2(2\pi)^{-s}\Gamma(s)\), and sign \(i^6 i^4 i^2=+1\). |
+| Completion | \(N=2^{12}11^5=659664896\), sign \(+1\). Paper B's local-factor and continuation lemmas identify the entire completion and its functional equation. The latter imports Newton–Thorne Theorem A, Carayol Théorème (A) and Corollaire 0.8, Henniart Théorème 1.3 and Cogdell Theorem 9.1. Multiplication by the completion factors is used only in the integral calculation. |
+
+See the [[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][proofs and local conventions in Paper B, §6]].
+The native Ergodis rank calculation checks the quintic monodromy and the
+dimensions of the tame eigenspaces over \(\mathbf F_7\). The cited local
+argument identifies them with the geometric representations. As a separate
+arithmetic control, [[file:local/prime-control.gp][the PARI test]] checks the conductor inputs and
+compares the Dirichlet coefficients at \(p,p^2,p^3\) to direct affine
+counts and Newton identities at every good prime through 47, together with
+the two bad-prime factors.
+
+For the period take the primitive real and anti-real eigencycles of complex
+conjugation. With lattice basis \(w_1,w_2\) satisfying
+\(w_1>0\), \(\Re w_2=w_1/2\), the primitive anti-real period is
+\(2w_2-w_1\). Thus \(\Omega=u_+^6 |u_-|^3/(2\pi)^3\), using
+\(u_+=w_1\), \(u_-=2w_2-w_1\). Its value begins
+1.7043120489462352042579128088806537904259.
+The 70- and 110-place rational interval algorithms enclose the unique real
+Weierstrass root, bound the two complete elliptic integrals by arithmetic–
+geometric means, and enclose \(\pi\) by Machin's alternating series. Both
+sets of endpoints are in the [[file:period/README.md][period bundle]]. The integral determinant
+and the factor at infinity used in the recognition calculation are specified
+in the [[file:../C1339/normalization.org][normalization ledger]]. See also [[https://magma.maths.usyd.edu.au/~watkins/papers/sp1.pdf][Dummigan–Watkins,
+Proposition 3.3(2)]] and [[https://dlmf.nist.gov/19.8][DLMF §19.8]].
+
+* Certificate for the numerator
+:PROPERTIES:
+:ID: org:01a24417-ca61-74e1-9f7b-2a4e8123238b
+:ADDED: [2026-12-04 Fri 19:45]
+:END:
+
+Put \(Q=\sqrt N/(2\pi)^3\), \(G(z)=Q^z\prod_{j=1}^3\Gamma(j+z)\), and
+\(\Phi(z)=G(z)L(3+z)\). Evenness gives, for \(k=1,3\),
+\[
+ A_k=[z^{k-1}]\Phi(z)=\frac1\pi\int_{\mathbf R}
+       \frac{\Phi(2+it)}{(2+it)^k}\,dt.
+\]
+Writing \(b=\log Q+5/2-3\gamma\) and \(b'=\pi^2/2-9/4\), the identities
+\(G(0)=2\), \(\Phi'(0)=0\) give
+\[
+ L^*=A_3/2+(b^2-b')A_1/4.
+\]
+Both terms are enclosed. This retains the constant-coefficient error even
+when its numerical interval contains zero.
+
+For each good prime, the code forms three quadratic factors
+\(1-p^j(\alpha^{5-2j}+\beta^{5-2j})T+p^5T^2\), \(j=0,1,2\).
+The traces of powers use the second-order integer recurrence. Exact point
+counts at good primes come from PARI; FLINT inverts the local polynomials
+and multiplies the prime-power coefficients as integers. Every even index
+has coefficient zero. Ergodis handles the discrete local ranks. The
+transcendental step requires certified complex Gamma, exponential, logarithm
+and outward-rounded interval arithmetic, supplied by FLINT/Arb.
+
+The coefficient tail is bounded after shifting the line right; the
+trapezoidal aliasing error is bounded on \(1\le\Re z\le3\); the discarded
+grid tails are bounded by rotating the three Gamma integrals. The formulas
+are those of Paper B's central-derivative lemma, with the parameters and
+individual bounds printed for both runs. To evaluate the finite sum, group
+the integers around bin centers \(n_0\) with \(|\log(n/n_0)|\le1/32\).
+The moments of \(a_n n^{-5}\) times powers of this logarithm are accumulated
+as balls. The Taylor remainder of \(e^{-it\log(n/n_0)}\) through degree
+\(J-1\) is bounded by \((|t|/32)^J/J!\), by the integral remainder on the
+real axis. Multiply by the bound for \(\sum |a_n|n^{-5}\) and the sum of
+the absolute quadrature weights. This fourth error and the ball rounding are
+included before converting the endpoints to outward integers over \(10^{52}\).
+
+| Run | Coefficient cutoff | Working bits | Grid step | Grid half-width | Coefficient contour | Taylor terms |
+|-----+--------------------+--------------+-----------+-----------------+---------------------+--------------|
+| Primary | 9,000,000 | 192 | 1/20 | 800 steps | 43 | 54 |
+| Control | 11,000,000 | 224 | 1/22 | 920 steps | 46 | 60 |
+
+This is a precision and discretization control using the same analytic
+identity. Each run carries its own error bound. Their intersection is valid
+regardless of statistical dependence. Interval division in [[file:compare.py][the comparison
+script]] uses exact rational endpoints.
+
+* Checks, explanation and remaining questions
+:PROPERTIES:
+:ID: org:01a24417-ca61-74e1-9f7b-2a4dd29f3d6c
+:ADDED: [2026-12-04 Fri 19:45]
+:END:
+
+The determinant is much larger than the analytic coefficient. Computing
+\(\kappa/(Rq_0)-1\) directly with exact rational endpoints gives a
+dimensionless test and preserves the uncertainty of each input. The
+principal loss of precision in the analytic computation comes from bounding
+the discarded Dirichlet coefficients of the completed /constant/ term on
+the shifted contour. The completed quadratic term uses an additional
+\(1/z^2\), so the same contour gives a smaller bound. Paper B's vanishing
+theorem sets the constant term \(A_1\) to zero exactly; then
+\(L^*=A_3/2\). This accounts for the four further digits in the second
+interval. Neither calculation uses the height prediction as an input.
+
+| Question | Resolution |
+|----------+------------|
+| Can central vanishing or the regulator have predetermined the analytic digits? | The primary and control programs take the curve and the functional equation data as input. They compute the completed constant and quadratic term before reading any regulator. The general derivative formula suffices on its own. |
+| Could a period index account for the agreement? | The anti-real primitive cycle and the Taylor factorial are fixed explicitly and the numerical period has a separate integer-interval certificate. |
+| Can greater analytic precision certify an exact rational? | Rational numbers can approach the observed quotient arbitrarily closely. An arithmetic constraint on the allowed values or an exact leading-term identity would be needed. |
+
+Replay from the Othello root with =bash notes/C1345/replay.sh=. This runs the
+local ranks inside =nix develop ~/src/ergodis/nix=, the exact good-prime
+control, both analytic sums, the two period enclosures, and the final rational
+division. It checks the [[file:SHA256SUMS][top-level hashes]] and the three submanifests.
+The [[file:byte-counts.tsv][byte counts]] cover all load-bearing scripts and certificates,
+including the imported regulator printout. The manifests pin their contents.
