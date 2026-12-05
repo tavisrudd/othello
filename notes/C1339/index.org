@@ -1096,3 +1096,22 @@ Give each input a numbered statement specifying its model, quantifiers
 and normalization. Separate what is assumed from what the degree,
 residue and exponent certificates then imply. Remove a geometric
 hypothesis from the height proposition only when its proof is in the PDF.
+
+** Marked derivatives and the remaining arithmetic hypotheses
+:PROPERTIES:
+:ID: org:01a244b6-4b69-738c-8c5d-bd3d99a50fdb
+:ADDED: [2026-12-04 Fri 22:38]
+:END:
+The manuscript now proves the full-trace branch contractions 75/64 and
+−45/64 for the two complex marked specializations (G1). The regulator
+enclosure no longer assumes G1. At eleven the rigid local weight sequence
+gives the unique Frobenius eigenlift of an actual projected cycle; at
+good product special fibres the degree-one graph lemma controls all
+components once the specialized quotient and translations are identified.
+G2 and G3 remain open: the boundary restrictions, incidence multiplicities,
+uniform support on mixed-characteristic traits and normalization of the
+Tate profiles still have to be identified for the named cycles.
+The parent heading remains open.
+[[file:report--remaining-frame-comparisons.org][Proof boundaries and mystery ledger]] ·
+[[file:review--marked-source-and-frames.org][Marked-source referee]] · [[file:triage--marked-source-and-frames.org][Triage]] ·
+[[file:review--arithmetic-frames-and-lifts.org][Final PDF-only referee]] · [[file:triage--arithmetic-frames-and-lifts.org][Final triage]].

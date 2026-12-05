@@ -1,0 +1,70 @@
+#+title: Marked derivatives and the remaining arithmetic frame comparisons
+
+The two complex branch derivatives in Proposition 5.1 are now computed
+from the actual based maps. On the chordal double cover the computation
+uses the multiplicity-one Abel surface upstairs. On the sixfold cusp
+cover all ten coordinate-pair degrees are spent by the ten joining
+components. Stationarity and a cutoff near the singular locus permit
+differentiating the smooth charts in the full cycle. The normalizations
+give 75/64 and −45/64 for the two full traces. The four symbolic branch
+checks replayed. The height determinant still requires G2 and G3.
+
+* What the weights prove at eleven
+
+On the smooth exceptional open let M be the untwisted symmetric fifth
+of the elliptic first rigid cohomology. Its weight is five. The compact
+to ordinary exact sequence on this curve has outer terms H^0_loc(M)
+and H^1_loc(M). The first has weights at most five. Local residue duality
+identifies the second with H^0_loc(M^vee)^vee(-1), of weights at least
+seven. The map on generalized Frobenius eigenspaces for q^3 is an
+isomorphism. The codimension-three class of a projected cycle defined
+over the finite field therefore has a unique q^3-eigenlift. Properness
+and the relative degree-five projector identify the calculation on the
+curve with the projected middle cohomology of the open sixfold.
+
+In particular one can use any annular primitives of a form that
+represents the actual projected class. Their horizontal ambiguity maps
+from H^0_loc, whose image pairs to zero with a second parabolic class.
+The relevant facts are the exact sequence (2.5.1), local residue duality
+and Proposition 5.1.4 of [[https://doi.org/10.1112/S0010437X06002338][Kedlaya, Fourier transforms and p-adic Weil II]].
+
+* How far the specialization argument reaches
+
+Consider a smooth finite-type lift of the good elliptic fifth power over
+the marking chart over the unramified 11-adic valuation ring. The chart
+must invert z, z−5 and z+27 and restrict to the étale marks used for the
+two cycles. For a relative cycle on this lift, de Rham to rigid
+specialization carries its algebraic cycle class to that of its special
+cycle, including specialization multiplicities. Rational projectors and
+proper pushforwards commute with the comparison. See [[https://msp.org/ant/2013/7-3/ant-v7-n3-p02-s.pdf][Chiarellotto,
+Ciccioni and Mazzari, Corollary 1.6.7]]. The fifth odd projector admits
+only one relative cohomological degree; the resulting degree-six
+comparison is on the first Leray term.
+
+There is a smaller test for identifying an algebraic special cycle on
+the smooth open. If two codimension-three Chow cycles agree over its
+generic point (in the Chow group of the generic fibre), their
+difference on the open is a sum of pushforwards of codimension-two
+cycles from individual fibres, by Chow localization and passage to
+the generic point. The fifth odd projector kills the degree-four
+classes of all these cycles by Künneth and commutes with their Gysin
+maps. Thus the two projected ordinary cohomology classes agree on
+the smooth open. This argument does not require a common compactification
+at the four punctures. It still requires the generic-fibre comparison
+for the actual marked transport with its multiplicity and scales.
+A calculated residue, without that comparison, does not measure an
+algebraic incidence degree.
+
+* Why the remaining conditions persist
+
+| Question | Deduction now available | Missing input for these cycles |
+|----------+-------------------------+--------------------------------|
+| Are the smooth-open projected cycles parabolic? | Yes, by the weight gap on both sides of the exact sequence. | Identify the particular rigid forms and their proper specialized cycles in the marked chart. |
+| Does the ordinary compactified pairing equal the parabolic cup? | Yes if one ordinary projected closure restricts to zero at each omitted fibre. Frobenius weights let one test the restriction on the components. | The weighted component restrictions in the actual model. A generic incidence probe avoiding a boundary is insufficient. |
+| Which surface supports are possible at a good product limit? | The pair degrees force multiplicity-one translates of subgroup graphs in every characteristic; a based transitive affine action bounds their supports given finitely many translations. | Uniform polarized quotient, marking, and translation comparison throughout the dyadic disk and the fine chart at three. A separate proper subset for each trait does not imply a uniform one. |
+| What does matching the Tate wall data fix? | Equal jumps of periodic profiles give equality up to an additive constant. | Common logarithmic characters with offsets, weighted pushforwards, and pole divisors on both traits; a common generic identity-vertex probe fixes the constant. |
+| What establishes an absolute target scalar? | The bounded exponent separation and reciprocal norm apply once the support and valuation hypotheses are known. | Exclude additional vertical components and other primes in the chosen frame. |
+
+The mixed residue and diagonal integer separation still have their
+previous conditional consequences. No height or leading-term number
+has changed.

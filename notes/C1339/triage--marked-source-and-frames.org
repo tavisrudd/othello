@@ -1,0 +1,20 @@
+#+title: Triage of the marked-source and arithmetic-frame cold read
+
+The [[file:review--marked-source-and-frames.org][referee]] recommends major revision. It finds no failed implication in
+the singular first variation, accepts the limited roles of the two
+support lemmas, and identifies G2 and G3 as conditions on the height
+determinant. It does not independently certify the analytic or finite
+computations. The later weight argument for parabolic lifting was not
+in the PDF supplied to this reader.
+
+| Item | Disposition | Action or boundary |
+|------+-------------+--------------------|
+| Major 1, formal hypotheses at the point of use | Accept | The abstract and status table name the two remaining hypotheses. Comparisons 2 and 3 enumerate their arithmetic inputs, including every-trait quantifiers. Collecting these lengthy hypotheses in a single display is an editorial option. |
+| Major 2, formal implications versus actual arithmetic models | Accept | The boundary, component-detection, product-support and trait lemmas specify their hypotheses. Their application to the ordinary boundary restrictions and target scalars remains conditional. |
+| Major 3, singular first variations | Accept substance | Proposition 5.1 includes the swept-cycle and shrinking-cutoff proof in the two singular fibres. Separate numbering of its analytic step is editorial. |
+| Major 4, degeneration references | Accept | Added a bibliographic entry for Casalaina-Martin–Grushevsky–Hulek–Laza and cited the minimal-cycle statement in Collino–Naranjo–Pirola, Remark 5.19. The independent Milnor lattices and weighted covers appear in the cusp proof. |
+| Major 5, normalization | Accept | The marked proposition tracks the two markings, ordered cover, cup and symmetric contraction; the arithmetic frame table records the reciprocal 243. A single consolidated typesetting is deferred. |
+| Major 6, computational hierarchy | Accept | Keep the existing distinction between regenerated arithmetic, reaggregation with shared inputs, and independently enclosed analytic data. No additional computation was claimed by the referee. |
+| Major 7, priority sentence and alternate method | Supervisor/author | Preserve the authorized verbatim ledger statements and the conditional-scope sentence immediately following them. The theta route remains explicitly unevaluated. |
+| Minor, stray “quadv” | Accept | Corrected the formula in the joining-line calculation. |
+| Other minor editorial suggestions | Defer | Consolidation of symbols, sign placement, pilot layout and reference formatting do not change the hypotheses or values. |

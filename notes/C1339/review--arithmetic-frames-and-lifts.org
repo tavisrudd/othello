@@ -1,0 +1,105 @@
+#+title: Referee report: arithmetic frames, marked specializations and parabolic lifts
+
+* Recommendation and scope of review
+
+I recommend revision before acceptance. The manuscript contains a substantial explicit finite-height calculation and a carefully qualified, exceptionally precise conditional archimedean comparison. I found no decisive contradiction in the three arguments singled out for this review. In particular, the rigid-cohomological weight argument for the parabolic lift is persuasive, and the singular-variation argument addresses the actual difficulty of passing from generic normal velocities to a derivative of a singular limiting cycle. These are meaningful mathematical arguments, not substitutes based on numerical residuals.
+
+The remaining geometric hypotheses G2 and G3 are substantial. They are explicitly retained in the theorem statements, so their absence is not a logical objection to the conditional results. They do prevent interpreting the numerical determinant as an unconditional evaluation of the named absolute heights. Publication should preserve this distinction prominently and improve the presentation of the most delicate new proofs. Independent verification of the computational supplement and the imported geometric results would still be necessary before final acceptance.
+
+This is a fresh review of the supplied 60-page PDF alone. I did not consult the source files, supplement, earlier reviews, cited papers or the web, and I did not replay the computations. Accordingly, statements below about correctness concern the arguments and dependency structure visible in the PDF, not certification of external inputs or numerical files.
+
+* Summary and contribution
+
+The paper studies two explicitly constructed codimension-three Fano cycles on the fifth power of the elliptic curve 176c2, in the symmetric-fifth summand. Its first principal contribution is the finite contribution to their normalized absolute Beilinson–Bloch pairing: all entries vanish except the second diagonal, which is (496/45) log 11. The rational-function normalization, the dyadic vanishing, and the marking, projector, sheet and valuation factors are treated explicitly.
+
+The calculation at eleven is more than an enumeration. The paper derives local Fano charts, proves a fixed-radius degree statement that retains inseparable multiplicities, identifies the marked tropical squares and their offsets, and converts their intersections to a skeleton mean. The independent enumerations share this geometry, a dependence the paper acknowledges.
+
+A second contribution is an archimedean transport method using two normal functions. Proposition 5.1 computes their marked first derivatives on the chordal and cuspidal covers. Comparison 1 derives a degree and denominator bound for the geometric forcing polynomial. The real Betti class supplies exact affine-monodromy compatibility before interval fitting. The resulting numerical coefficient isolation therefore has a mathematical existence argument and a discrete separation bound.
+
+The absolute determinant and its comparison with the normalized central second derivative remain conditional on G2 and G3. The analytic enclosure itself does not depend on those height hypotheses. The arithmetic sections separately obtain a saturation constraint divisible by 180 under their finite-realization and finite-index assumptions, compute local factors including 1620/1331 at eleven, and leave the absolute dyadic exponential volume and global indices undetermined. The bounded recognition experiment is explicitly distinguished from a rationality theorem or an exact leading-term identity.
+
+* Significance and scope
+
+The finite calculation is potentially significant in its own right: explicit Beilinson–Bloch heights in this codimension and rank are difficult, and the local multiplicity and normalization issues are genuinely substantive. The conditional regulator comparison would also be valuable as a documented computational experiment with stated geometric prerequisites. The proof-oriented distinction between interval precision, source identification and arithmetic frame identification is a strength.
+
+The introduction nevertheless risks overselling the result when it calls this the first numerical verification of the leading-term prediction. The qualification appears shortly afterwards, but the immediately quoted claim can be read as unconditional. I recommend putting “conditional on G2 and G3” into that sentence itself, or calling it a conditional numerical comparison. Priority cannot be assessed from the PDF alone.
+
+The title is appropriately restrained. The body has expanded beyond that title into three substantial projects: finite heights, conditional archimedean transport, and an arithmetic leading-term criterion. Section 3 adds an independent diagonal approach whose final evaluations remain open. This breadth is defensible, but it makes the logical spine harder to follow than necessary.
+
+* Correctness assessment
+
+** Marked specialization and singular variation
+
+Proposition 5.1 is considerably stronger than a calculation in an abstract degeneration of principally polarized abelian varieties. The proof follows the marked incidence maps and tracks the full trace. At the chordal point it gives actual nearby line charts, the endpoint maps, the normal velocity modulo tangential displacement, the limiting cup matrix and the degree-two ordered-square convention. At the five cusps it derives the endpoint equations, identifies two independent limiting directions for a joining component, and uses the product polarization and positivity to exhaust the effective limit with ten multiplicity-one products. These are the right ingredients for identifying the named cycles.
+
+The argument that the five elliptic factors form the principal limit uses unimodular local Milnor lattices and independent local smoothing parameters. The independent deck actions then identify the elliptic summands as Hodge summands. This is a substantive bridge between local singularities and the asserted product limit. It deserves its own lemma, especially the extension of the multi-parameter period map into the interior of Siegel space and the compatibility of its lattice splitting with the marked star frame.
+
+The singular-variation proof on pages 28–29 is a particular strength. It does not assume uniform bounds on all nearby normal velocities. It removes a neighbourhood of the singular locus by an exact correction, uses the stationary first Hodge jet and bounded masses to make the correction contribute only at second order, differentiates on smooth graphs, and finally removes the cutoff on the limiting parametrizations. At the chordal point the apparent diagonal pole is explicitly tangential; at the product limit the coordinate cutoffs kill the form near the intersection strata. Subject to the stated local specialization identifications, this gives a credible reason why there is no omitted first-order contribution supported at the singular set.
+
+I do not see a missing “singular residue” that follows merely from the singularity of the limiting surface. Nor should the complex calculation be confused with the arithmetic all-trait assertions in G3: the former does not prove the latter.
+
+** Filtered source and exact monodromy
+
+Comparison 1 distinguishes the first Leray class, its full filtered invariant and a primitive modulo flat sections. This distinction is essential and is maintained in Section 5.2. The coefficient fit is applied to an existing geometric polynomial satisfying the Betti reality condition. Full column rank of the enlarged real system then gives uniqueness, and the integral denominator gives exact rational separation. The subsequent fixed-source small residual is correctly presented as a check, not a proof of exact solvability.
+
+The use of transfer to descend reality through a finite cover and the injectivity after removing extra points supply a reasonable justification for the chosen basepoint and three generating loops. The Tate-twist factor and the resulting real-part coboundary equation are explained. I found no circular reliance on the displayed candidate polynomial in this existence argument.
+
+The integral lattice proof is ambitious. It constructs the filtered class through the third Chern class, retains the full two-marking trace, and tracks the projector and triangular-gauge denominators. This is a meaningful argument for a fixed denominator rather than an empirical observation about fitted coefficients. Before publication I would require a more explicit explanation of the integral truncated de Rham edge map and of the final denominator ledger, particularly at two and three. This is a request to make an essential proof auditable, not a demonstrated counterexample to the stated denominator.
+
+** Rigid parabolic lift
+
+Lemma 5.2 has the appropriate weight separation. In the untwisted convention M has weight five. The local degree-zero terms have weights at most five, while residue duality applied to the dual gives weights at least seven for the local degree-one terms. A codimension-three algebraic class defined over the finite field has eigenvalue q^3, of weight six. Consequently both outer terms have zero generalized q^3-eigenspace, and the middle map is an isomorphism on that generalized eigenspace. Restricting to the actual eigenspaces gives the claimed unique eigenlift. No Frobenius semisimplicity assumption is needed for that last step.
+
+The projectors and Leray degree correctly locate the projected cycle in H^1(U,M). Extending the finite field of definition is harmless when Frobenius and the normalization of traces are changed consistently. The overconvergent Gauss–Manin realization and the stated residue duality are the relevant inputs; their exact cited formulations would need checking in a full reference audit.
+
+This lemma proves compact liftability of the ordinary class and local exactness of its representative. It does not prove vanishing of the closure's restriction to a removed fibre. The manuscript expressly says so. Lemma 5.4 detects a Frobenius-invariant weight-six class from its restrictions to the components, but it does not establish those component restrictions. Lemma 5.3 then supplies the global boundary comparison only after the required vanishing has been supplied. This is a logically coherent separation.
+
+** What follows for the named heights
+
+Without G2 and G3, the paper proves the normalized finite matrix, subject to its imported inputs and computer-assisted arithmetic, and computes the complex marked source derivatives and forcing polynomial by the stated proofs. It also encloses the analytic quantity kappa independently of the height calculation.
+
+Under G2, the exceptional incidence pairing may be identified with the parabolic cup, the integer degree can be isolated from its residue and independent bound, and the mixed frame correction becomes +144 log 11. The parabolic lift alone does not establish this correction. It also needs the actual specialization multiplicities, the closure boundary restriction, the zero target-section offset, the support away from eleven and the graph coverage in Comparison 2.
+
+Under G3, the individual diagonal functions can be compared to the normalized target frames. The support arguments require uniform control on the stated traits, especially in the dyadic disk, across the characteristic-three node and on the Tate charts at eleven. A match at anchor endpoints would not suffice. The manuscript correctly includes the stronger quantifiers and the marked translations and logarithmic offsets among its assumptions.
+
+The integer-separation calculation for the cusp constant is powerful only after rationality, support and the exponent bound are available. It cannot establish that support by itself. Likewise, equality of wall jumps fixes two profiles only up to a constant; the identity-vertex probe is necessary to fix it. The text makes both distinctions.
+
+Thus Proposition 5.7 is genuinely conditional for the named cycles. Neither its determinant interval nor the independent analytic interval proves that their ratio is rational. The arithmetic formula and the seven-adic unit statement concern a separately defined arithmetic quantity until the leading-term identification is made. The treatment of these limitations on pages 54–57 is appropriately careful.
+
+* Major comments requiring revision
+
+1. Make the status of the archimedean result unavoidable in the introduction's priority claim. Tables 1 and 2 are useful, but the prose claim of numerical verification should carry the same qualification as Proposition 5.7. Also explain in one sentence why G2 and G3 are retained as hypotheses despite the lengthy proposed geometric arguments that follow them.
+
+2. Extract the singular-variation argument into a lemma with explicit assumptions: reduced effective specialization, multiplicity-one smooth locus, bounded masses, stationary first jet of complex structures, and the existence and bounds for the exact cutoffs. Then state precisely how each degeneration satisfies them. In particular clarify the passage from the reduced horizontal image used on page 28 back to the proper pushforward with its generic mapping degree. The proposition retains mapping multiplicities, whereas the sweep argument temporarily changes the object being discussed. The intended passage seems available, but it should be stated.
+
+3. Give a compact proof ledger for the source denominator. Specify the integral complexes, the precise edge-map quotient by the connection, the basis before and after tensor-to-symmetric passage, and the origin of each factor in 2 times 3840 times 60 times 120. Show explicitly why the Gauss-unit assertions and homogeneous substitution apply at two and three. Similarly, make the cusp vanishing of the canonical derivative after elimination explicit rather than relying on the phrase “positive derivatives.” These two inputs turn a numerical fit into an exact source theorem.
+
+4. Separate proved implication lemmas from proposed applications inside Comparisons 2 and 3. Several paragraphs use definitive language about the actual arithmetic charts before the final list reinstates them as hypotheses. A reader should be able to identify, at each displayed valuation, the exact G2 or G3 clause being used. The formal lemmas can be stated unconditionally; the applications to the named families should begin with their assumptions. This is especially important for the dyadic constant-support argument and the characteristic-three midpoint formula.
+
+5. Make the computational certification boundary easier to audit. For each of the wall count, source fit and diagonal constant separation, give the exact mathematical input, the finite certificate checked, and the resulting claim. Table 3 is a good start. In particular, neither a second wall counter nor a second continuation path independently verifies the shared marked geometry. The PDF recognizes this, but the distinction should accompany the corresponding claims of independence. Acceptance should include a separate supplement replay; this PDF-only report cannot supply it.
+
+* Minor comments and organization
+
+- Consider moving most of Section 3 to an appendix or companion treatment. Its unfinished theta normalization and elliptic correction interrupt the route from the finite theorem to the normal-function computation and do not presently validate the latter independently.
+
+- Give the two specialization models, derivative values, source degree bound, denominator and frame corrections in a single dependency diagram or short table before Section 5.1. The current material is mathematically connected but difficult to navigate.
+
+- In Lemma 5.2 spell out the residue-duality identification in words as well as notation, and state that uniqueness refers to the Frobenius eigenlift, not to every possible compact lift without a Frobenius condition.
+
+- In the discussion following Lemma 5.4, specify the compatible realization used to pass between the rigid residue calculation and the componentwise boundary argument. The formal statement already allows this, but the actual comparison should be named.
+
+- Page 28's principal-product argument would benefit from an explicit formula for the coordinate-pair projection degree of the minimal class. It is short and central to the exclusion of extra components.
+
+- The paper uses several different parameters called t, r, s and X, and several different matrices or functions called G, H and P. Local reminders are present but not always sufficient. A parameter table for Sections 4–5 would materially help.
+
+- The fixed-source residual and midpoint singular value are correctly labelled diagnostics. Keep these labels in any shortened exposition; their smallness does not replace the exact compatibility argument or the interval rank test.
+
+- Remove or relocate the unreplayed pilot sampling errors in Section 8. They describe an unfinished alternate integration route and contribute little to assessment of the certified continuation result.
+
+- The discussion of recognition coverage is appropriately modest. Retain the explicit log-uniform null model and the statement that the result is not a probability for the conjecture.
+
+* Editorial conclusion
+
+The paper merits serious consideration after revision. The finite-height result has a substantive geometric and computational foundation, and the archimedean work contains several credible new deductions. The rigid weight argument does establish the stated parabolic lift; it does not discharge the remaining boundary or arithmetic frame hypotheses, and the manuscript now largely respects that limitation. The marked singular-variation argument also addresses the relevant analytic obstruction rather than assuming it away.
+
+I would not accept an unconditional leading-term verification on the evidence in this PDF. I would consider acceptance of the finite theorem together with a clearly labelled conditional regulator computation, after the proof clarifications above and independent verification of the cited geometric and computational inputs. Proving G2 and G3 would strengthen the paper substantially, but is not logically required if the final publication continues to state its archimedean conclusions conditionally.

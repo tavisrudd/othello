@@ -1,0 +1,166 @@
+* Referee report
+
+*Manuscript:* “Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve,” Tavis Rudd, December 2026, 60 pages.
+
+*Recommendation:* Major revision before publication.
+
+This report is based solely on the supplied PDF. I have not inspected the computational supplement, companion papers, source code, or earlier versions. Consequently, my assessment distinguishes the mathematical arguments presented in the manuscript from computations and imported results whose verification requires those other materials.
+
+** Summary and contribution
+
+The manuscript studies the Beilinson–Bloch height pairing of two explicitly marked Fano cycles on the fifth power of the elliptic curve 176c2, projected to its symmetric-fifth motive. Its principal unconditional result, relative to the cited geometric inputs and computer-assisted calculations, is the normalized finite height matrix: all contributions vanish except the second diagonal contribution at eleven, which is \((496/45)\log 11\).
+
+The paper then develops a much more extensive archimedean calculation. It identifies the forcing polynomial of a normal-function equation using two marked singular specializations, an integral denominator bound, and monodromy compatibility. Conditional on two groups of geometric and arithmetic frame comparisons, G2 and G3, continuation gives an enclosure of the absolute height determinant near \(128422088.586074980635\). An independently enclosed analytic leading coefficient agrees with the proposed rational multiple of that determinant to more than forty decimal places. Separate arithmetic calculations establish conditional saturation constraints and a leading-term criterion, leaving the absolute dyadic volume and global lattice data unresolved.
+
+There are therefore several distinguishable contributions: a finite-place height theorem, a proposed practical method for transporting these normal functions, explicit calculations of their marked branch derivatives, a conditional absolute regulator calculation, and arithmetic restrictions on a possible leading-term identity. These should remain distinct throughout the presentation.
+
+** Significance and scope
+
+The problem is significant. Explicit height calculations for homologically trivial cycles of this codimension, especially involving a rank-two symmetric-power motive, are sufficiently rare that a sound finite-place calculation would itself be valuable. The marked nature of the calculation also matters: the positions, multiplicities, and translations of the surfaces enter the answer, rather than merely their cohomology classes.
+
+The conditional numerical agreement is striking. It is not, however, an unconditional numerical evaluation of the absolute height determinant of the named cycles. The qualification is mathematical, not merely computational: G2 and G3 identify the calculated potentials and their constants with the arithmetic frames of those cycles.
+
+The abstract and Table 1 acknowledge this distinction well. The introduction’s claim of a “first numerical verification” is less satisfactory. It should say explicitly, in the same sentence, that the regulator side is conditional on the specified geometric comparisons. The PDF alone also does not permit verification of the priority claim.
+
+** Correctness and logical structure
+
+*** The finite calculation
+
+Sections 2.1–2.5 provide a substantial argument rather than simply reporting a table of computed numbers. The normalization of the rational functions, the dyadic descent argument, the fixed-radius degree calculation, the local models at lines meeting zero, one, or two nodes, and the conversion from signed wall sums to heights are all relevant parts of the proof.
+
+The treatment of multiplicity is particularly important. The fixed-radius lemma counts scheme-theoretic lengths and allows coincident images and inseparable reductions. The manuscript also explains why lower-dimensional source strata do not supply missing generic wall contributions. These are appropriate safeguards for the finite computation.
+
+I found no decisive contradiction in this part of the PDF. Acceptance of Theorem 1.1 nevertheless requires checking the marked-map inputs from [29] and the retained arithmetic computations. Reaggregating the wall table is not an independent verification of the geometric atlas, offsets, or multiplicities; the manuscript correctly records these shared inputs on page 16 and in Table 3.
+
+*** The two actual marked source specializations
+
+Proposition 5.1 is a central contribution and deserves a more prominent, separately organized treatment.
+
+At the chordal branch \(z=5\), the manuscript does more than identify an abstract limiting principally polarized Jacobian. It describes the singular quartic in the actual marked coordinates, obtains the twelve-point branch divisor, constructs nearby secant charts, and computes the marked normal velocity
+\[
+V(p,q)=2kD(P^2Q^2)/(q-p)^2.
+\]
+It also relates the central edge maps to the endpoint Abel maps and tracks the cup normalization. These details address the essential issue that an abstract identification with a hyperelliptic Jacobian does not determine the derivative of the particular marked cycle.
+
+At the five-cusp branch \(z=-27\), the manuscript similarly works with the actual joining lines. The weighted line-graph equations, the corrected cubic coefficient in the pure equations, and the incidence calculation yielding (14) are important. The argument for the product limit uses the five orthogonal Milnor lattices, the separate deck actions, and the principal polarization. The ten positive pair contributions then exhaust the minimal surface class. This is a meaningful argument for both support and multiplicity, not merely an analogy with a product degeneration.
+
+I do not find grounds, from this PDF alone, to dismiss these two specializations as unproved assertions of the same kind as G2 and G3. They contain substantial geometric proofs. Some steps require sharper citations and more explicit organization, as discussed below, but their status should not be confused with the explicitly assumed arithmetic comparisons.
+
+*** Singular first variations
+
+The passage from the smooth-locus velocities to the derivative of a normal function is potentially delicate. A generic velocity formula and constancy of the surface class do not, by themselves, rule out a contribution concentrating near the singular locus.
+
+The manuscript recognizes this issue and supplies a specific argument on pages 28–29. Its ingredients are:
+
+- Stationarity of the ambient complex structure to first order on the indicated covers.
+- Uniform mass bounds for the effective surfaces.
+- Replacement of the invariant test form by a cohomologous form vanishing near the central singular locus, with a primitive of the required Hodge types.
+- Computation of the cut-off variation on smooth graphs.
+- A separate dominated-convergence argument for removing the cutoff.
+
+At the chordal point, the apparently singular part of (13) is shown to be tangential; after subtraction, the contraction is bounded on the ordered square. At the product limit, the coordinate-disc construction handles the intersections of the ten translated products, and the velocities on the components are constant.
+
+This is the correct kind of argument. In particular, it avoids assuming uniform boundedness of the nearby normal velocities. I did not locate a precise failed implication in this cutoff argument as written. It should be isolated as a lemma, with its hypotheses stated explicitly, because it is doing much more work than the current subsection layout suggests.
+
+The resulting full-trace values \(75/64\) and \(-45/64\) depend on several normalization choices. Their presentation is reasonably traceable, but a compact accounting table would improve confidence substantially.
+
+*** Source identification and monodromy
+
+The distinction between a geometric Betti class, its filtered de Rham representative, and a particular primitive is handled carefully. The manuscript supplies an existence argument for the exact monodromy equations before using the numerical fit. This matters: a tiny residual in an overdetermined system would not establish exact compatibility.
+
+Likewise, the coefficient isolation uses both a denominator lattice and an enclosure of an already existing geometric solution. Subject to the filtered-lattice argument and its cited comparison, this is logically different from recognizing a polynomial experimentally.
+
+The integral filtered-lift argument on pages 31–32 is nonetheless compressed relative to its importance. In particular, the integral truncated de Rham class, the passage to the first Leray component, and the preservation of the stated lattice through the gauge eliminations should be presented in separately named statements.
+
+*** Exceptional-line comparison
+
+Comparison 2 correctly separates three kinds of assertions:
+
+1. Specialization of the actual marked cycles, including multiplicities and target support.
+2. Boundary restriction and the existence of the compactly supported parabolic representatives.
+3. Absence of additional vertical or chart contributions.
+
+The formal content of Lemmas 5.2 and 5.3 is useful. The former gives the comparison of the closure pairing with the compact-support pairing when the required boundary restrictions vanish. The latter explains why componentwise vanishing detects the relevant algebraic class over a finite field.
+
+Neither lemma proves that the actual marked closures have those vanishing restrictions. That application remains in G2(ii).
+
+A precise implication that would fail is:
+\[
+\text{a generic incidence probe avoids the boundary}
+\quad\Longrightarrow\quad
+\text{the projected degree-six class restricts to zero on the boundary}.
+\]
+Avoidance is a statement about the chosen incidence geometry; restriction vanishing is a cohomological statement about the closure. They cannot be substituted for one another. The manuscript explicitly acknowledges this on page 33, which is welcome.
+
+Consequently, the residue computation and the degree bound isolate the exceptional order only after the geometric identification \(m=32Nc_+\) has been established. They do not establish that identification themselves. The subsequent value of the mixed frame correction, \(144\log 11\), also requires the zero target-section offset and the exclusion of other prime contributions. These are substantive hypotheses, not normalization conventions.
+
+*** Diagonal comparisons
+
+Comparison 3 has a similar logical structure. Lemma 5.4 gives a useful restriction on effective special surfaces once the product polarization, pair degrees, symmetry, and translation hypotheses hold. Lemma 5.5 converts a uniform support statement into a local order statement.
+
+The missing geometric input is the verification of those hypotheses for the actual marked families on every relevant arithmetic trait. The quantifier “every trait” is essential. Knowing the two endpoint specializations, or knowing that each individual trait has some proper sum-image, does not give a single finite collection of proper subsets controlling all traits through the arithmetic chart.
+
+At eleven, equality of tropical slopes or wall jumps determines valuation profiles only up to an additive constant. Equality of offsets, multiplicities, and coordinate pole divisors must also be established, and an actual generic identity-vertex probe is needed to fix the remaining constant. A match of the geometric and arithmetic combinatorics alone would not determine the absolute frame.
+
+The final list on page 40 makes these requirements unusually explicit. The earlier paragraphs, however, often read as completed proofs of the same assertions. The paper should mark more consistently which passages establish a formal implication, which provide evidence for an arithmetic identification, and which constitute an assumption.
+
+The integer separation argument for the cusp constant is conditional on its support and exponent bound. High precision cannot replace the proof that the rational constant is supported at the stated primes.
+
+*** Analytic and arithmetic conclusions
+
+The analytic enclosure is presented independently of the height hypotheses, and the distinction between the enclosure with and without central vanishing is clear. The four error sources are identified explicitly. Verification of the numerical endpoints requires the supplement, but the PDF gives an intelligible outline of the certification method.
+
+Sections 7–8 are appropriately cautious about rationality and exact equality. The manuscript correctly avoids assigning an arithmetic valuation to an unidentified real ratio. It also correctly distinguishes bounded-search coverage from a probability that the conjecture is true.
+
+The saturation and local-factor arguments are substantial additional mathematics. They deserve specialist checking independent of the height continuation. The unresolved absolute dyadic volume and global indices prevent the near equality from becoming an exact leading-term theorem.
+
+** Major comments
+
+1. *Make the conditional theorem the organizing statement for the archimedean part.*
+
+   State G2 and G3 together, as precise numbered hypotheses, before the long derivations. Then state the conditional height theorem with exact references to the hypotheses used for each entry. Table 1 is helpful but does not replace a formal statement.
+
+2. *Separate proofs of formal comparisons from verification for the actual arithmetic models.*
+
+   In Comparisons 2 and 3, the general intersection-theoretic and support arguments should be distinguished typographically and logically from the applications that remain assumed. This is particularly necessary for the boundary restrictions at eleven and the uniform dyadic and ternary trait comparisons.
+
+3. *Promote the singular first-variation argument to a lemma.*
+
+   State the flatness, multiplicity, stationarity, cutoff, and integrability hypotheses. Apply the lemma separately to the chordal and product limits. This would make clear why the singular sets contribute no first-order term and would prevent readers from mistaking a smooth-locus calculation for the whole argument.
+
+4. *Strengthen the references supporting the source specializations.*
+
+   The chordal period-map result attributed on page 25 to Casalaina-Martin, Grushevsky, Hulek, and Laza does not have a corresponding bibliography entry. Supply the complete reference and exact theorem. State precisely the minimal-class result being used to identify the effective limit with a translate of \(W_2(C)\), including its hypotheses and multiplicity conclusion.
+
+   For the five-cusp limit, explain more explicitly how the multivariable period extension and separate deck actions yield the polarized product decomposition. The argument is plausible but compressed.
+
+5. *Provide a short normalization audit for Proposition 5.1 and the frame corrections.*
+
+   Track the two markings, Ceresa half-difference, ordered-square degree, symmetric projection, elliptic cup, Tate twist, isogeny degree, and arithmetic-degree convention in one place. These factors are currently scattered across several lengthy arguments.
+
+6. *Give the computer-assisted claims a reviewable hierarchy.*
+
+   Identify which checks verify exact arithmetic identities, which regenerate geometric marked inputs, and which merely replay stored numerical balls. Table 3 begins this work. A journal verification package should enable a reviewer to distinguish independently regenerated evidence from consistency checks sharing the same geometric assumptions.
+
+7. *Revise the novelty claim and reduce peripheral material.*
+
+   The introduction should describe the comparison as conditional. Section 3’s unevaluated elliptic corrections and unreplayed theta pilots are useful context, but they should be clearly presented as an alternative method under development. They do not independently validate the absolute determinant currently stated.
+
+** Minor comments
+
+- Use a consistent notation for the marking parameter, local cover parameters, and the several objects called \(W\). The introductory warning helps, but the density of reused symbols remains burdensome.
+- Give a brief map from the \(z\)-line to the \(X\)- and \(u\)-coordinates before Proposition 5.1. The two branch normalizations are otherwise difficult to compare.
+- On page 27, “quadv” appears to be a typesetting error in the formula for the central incidence cubic.
+- Explain the phrase “ordinary rational function” in Comparison 3 explicitly as distinct from a frame in a rational tensor power.
+- Place the statement that the determinant is positive, while the diagonal heights have the displayed negative sign, next to the normalization discussion. The sign convention is defensible but initially surprising.
+- References to unpublished manuscripts should include stable version information and precise theorem locations.
+- Move the unreplayed integration-pilot precision discussion away from the certified conclusion. Those measurements address a different question and can distract from the actual error bounds.
+- The coverage calculation in Section 8 is commendably qualified. Preserve its explicit distinction between a log-uniform null model and the truth of an arithmetic conjecture.
+
+** Editorial recommendation
+
+I recommend major revision. The finite-place theorem and the marked source calculations appear potentially publishable and mathematically worthwhile. The PDF contains genuine geometric work on the singular specializations and a serious argument for their first variations; I do not regard those parts as merely numerical guesses.
+
+The decisive limitation is the identification of the computed archimedean potentials with the absolute arithmetic frames of the named cycles. The exceptional boundary restrictions, uniform arithmetic support statements, and constants in the diagonal comparisons remain hypotheses. They are explicitly acknowledged, but the surrounding exposition sometimes obscures the boundary between proof and proposed application.
+
+A revised paper could be suitable with the finite theorem as its principal established result and the regulator agreement stated consistently as conditional. A stronger claim of an absolute height computation would require proofs of G2 and G3 for the actual marked families. The many-digit agreement is compelling evidence once those identifications are granted; it does not supply the missing geometric identifications.

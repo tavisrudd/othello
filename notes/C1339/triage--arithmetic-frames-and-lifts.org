@@ -1,0 +1,22 @@
+#+title: Triage of the revised marked-source and parabolic-lift proof
+
+The [[file:review--arithmetic-frames-and-lifts.org][fresh final PDF-only referee]] recommends revision before acceptance.
+It accepts the weight separation in Lemma 5.2 without any semisimplicity
+assumption and finds the singular cutoff argument credible. G2 and G3
+remain hypotheses for the named height determinant. The referee did not
+independently regenerate the archived numerical evidence.
+
+| Item | Disposition | Consequence for this round |
+|------+-------------+----------------------------|
+| Scope of the introductory priority paragraph | Keep approved literal wording | The next sentence states the conditional scope, as do the abstract, status table and height proposition. Any change inside the quoted priority claim goes to the author. |
+| Sweep upstairs versus reduced image downstairs | Accept and clarify | Added the proper-pushforward integral identity to the proof. The sweep is in the principal Jacobian, where the generic surface is embedded with degree one. The marked image is always pushed forward with its degree. |
+| Group the hypotheses of the singular-variation argument | Accept editorial suggestion | The proposition and proof give both cutoffs, stationary first jets, uniform masses and the degree-one smooth charts. A separate general lemma is optional and is not used to strengthen a claim. |
+| Denominator and cusp degree bounds | Further exposition | The paper identifies the integral filtered complex, triangular gauge and denominator factors. The referee requests a standalone proof ledger, especially at two and three. It gives no counterexample or changed denominator. |
+| Rigid versus componentwise boundary test | Accept and clarify | The rigid residue and compact lift use the same realization. Added the proper-descent justification for running the component-weight argument in rigid cohomology itself. The actual component restrictions still have to be shown. |
+| Uniform arithmetic trait support and compatibility | Accept | The integer and residue replays are conditional on those geometric inputs. They supply neither a uniform finite set of specialized supports nor the missing target scalar. |
+| Geometric certificate reproducibility | Separate audit | The release gate replays the pinned lightweight checks. The PDF-only review could not audit the full geometric enumerations or independent imports. |
+| Notation, proof modularity, signpost and pilot suggestions | Deferred editorial matters | Keep the stated signs, primitive period, probability-Haar convention and the separation between diagnostic fits and certified enclosures. |
+
+After this read, two short proof clarifications were added (proper
+pushforward of the sweep and rigid descent over boundary components).
+Neither changes a theorem statement, computation or number.
