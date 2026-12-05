@@ -16,15 +16,18 @@ Its degree-16 and degree-24 extensions are handled by the adjacent
 intermediate-field replay. The orbit calculation in the census uses
 Ergodis. Maximal orders, polynomial factorization over number fields
 and ideal-class relations use PARI/GP 2.17.3, for which this version
-of Ergodis has no number-field class-group equivalent.
+of Ergodis has no number-field class-group equivalent. In particular, the
+core and private crates have no algorithm to produce a maximal-order
+factor base and principal-ideal relation lattice, or check its unit index.
+The orbit and matrix interfaces require those arithmetic inputs in advance.
 
 In the 130-second single-thread pilot PARI selected a bound of 6,177
 by its explicit-formula test under GRH, with 807 generating prime
 ideals. The first relation pass delivered a matrix of size 807 by 453.
 The next pass had begun when the timeout expired. Neither this matrix
 size nor the full prime census measures the rank of the class group.
-A full authorized run has a 90-minute wall limit and 1,400,000 KiB
-virtual-memory cap. The standalone runner requires all three final
+The supervisor authorized one PARI run at nice +10, with a 90-minute
+wall limit and 1,400,000 KiB virtual-memory cap. The standalone runner requires all three final
 class-group records. No special Hecke value enters it.
 
 #+begin_src sh

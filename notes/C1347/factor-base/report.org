@@ -1,0 +1,39 @@
+#+title: An interval certificate for the 807 generators of the relation computation
+
+The 807 prime ideals of norm below 6,177 generate the whole ordinary
+class group of the marked degree-48 field under the assigned GRH input.
+This makes the relation computation on those ideals sufficient for the
+larger Bach range. An individual principalization of each of its 50,767
+prime ideals is unnecessary. This certificate establishes generation;
+the index of the collected relations is a separate input.
+
+Belabas, Diaz y Diaz and Friedman's Corollary 2.2, inequality (10),
+gives the sufficient test below. Put L = log T, let C be Catalan's
+constant, and use all prime-ideal powers with q^m < T, with q the norm of
+the underlying prime. The left and right sides are respectively
+
+  2 sum (log q) q^(-m/2) (1 - m log(q)/L),
+
+  log|D| - 48 (EulerGamma + log(8 pi)) - 6 pi/2
+       + (48 pi^2/2 + 24 C)/L.
+
+At T=6177 the left side exceeds the right by more than 0.00454394;
+at 6176 it falls short by more than 0.00049553. Both cutoffs give the
+same set of ideals. The second comparison checks the numerical threshold;
+only the first is needed for generation.
+[[https://repositorio.uchile.cl/bitstream/handle/2250/154648/S0025-5718-07-02003-0.pdf?sequence=3#page=6][Small generators of the ideal class group, Corollary 2.2]].
+
+The script factors the defining polynomial over residue fields at primes
+away from its discriminant and uses maximal-order ideal decomposition
+at the remaining primes. It counts each prime ideal once. Each power
+contributes separately to the sum. FLINT/Arb at 160-bit precision bounds
+the logarithms, the constants and both sides. This is a separate check
+of the generator cutoff selected by PARI's floating-point test. Both
+checks use PARI's number-field arithmetic. Ergodis checked the same
+Frobenius degrees in the full Bach-range census. It supplies permutation
+orbits, but has no maximal-order class-group engine or verified
+transcendental evaluator for the displayed inequality.
+
+#+begin_src sh
+GP=gp bash notes/C1347/factor-base/replay.sh
+#+end_src

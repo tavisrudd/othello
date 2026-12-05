@@ -1,0 +1,4 @@
+T=6176 prime-ideal count=807
+left minus right = [-0.000495531157571912555 +/- 4.87e-22]
+T=6177 prime-ideal count=807
+left minus right = [0.00454394351109434789 +/- 2.90e-22]

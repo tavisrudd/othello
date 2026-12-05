@@ -58,6 +58,7 @@ Further relation collection is required for an independent degree-48 result.
 
 The [[file:class48/report.org][direct compositum calculation]], [[file:census/report.org][Bach-range census]] and [[file:descent.org][Selmer comparison]]
 are linked here. The [[file:replay.sh][short replay]] covers the subfields and census.
-The full relation run needs a heavy slot. Its pilot processed 453 relation
-columns in its first pass. The proposed run uses one low-priority worker,
-a 90-minute timeout and a 1,400,000 KiB address-space limit.
+The supervisor approved the single degree-48 relation run at nice +10,
+with a 90-minute timeout and a 1,400,000 KiB address-space limit. The
+[[file:factor-base/report.org][independent generation check]] certifies its 807-ideal factor base
+by the strict inequality of Belabas, Diaz y Diaz and Friedman.

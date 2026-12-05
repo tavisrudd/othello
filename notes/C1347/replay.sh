@@ -12,3 +12,4 @@ python3 notes/C1347/class48/check-model.py
 bash notes/C1347/class48/replay-model.sh
 bash notes/C1347/intermediate/replay.sh
 bash notes/C1347/census/replay.sh
+bash notes/C1347/factor-base/replay.sh
