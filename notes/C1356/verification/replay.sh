@@ -5,7 +5,15 @@ mode=${1:---check}
 [[ "$mode" == --check || "$mode" == --native ]] || exit 2
 ulimit -v 4194304
 sha256sum --quiet --strict -c SHA256SUMS
-sha256sum --quiet --strict -c input-SHA256SUMS
+# The published manuscript develops the Stage 1 passage in place.
+# Read its inputs at the accepted snapshot so later revisions remain replayable.
+snapshot=65c01862c3d47d97d8cfa1c9849d06934b8610d3
+while read -r digest path; do
+    git cat-file blob "$snapshot:./$path" | sha256sum --check --status <(printf '%s  -\n' "$digest") || {
+        printf 'Stage 1 source hash mismatch: %s\n' "$path" >&2
+        exit 1
+    }
+done < input-SHA256SUMS
 work=$(mktemp -d "$PWD/.replay.XXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 if [[ "$mode" == --native ]]; then

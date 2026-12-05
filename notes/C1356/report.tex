@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{inputdata}[theorem]{Input}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\et}{\mathrm{\acute et}}
+\title{Two independent Selmer classes in the reciprocal Fano family}
+\author{C1356 research note}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The two marked Fano surface cycles on the fifth power of an elliptic curve
+give a lower bound of two for the rational seven-adic Bloch--Kato Selmer rank.
+This holds on an explicit arithmetic progression and for a density-one set
+of rational parameters ordered by height. A good model at seven covers even
+the parameters with denominator divisible by seven. The arithmetic
+specialization argument uses a finite cover recording the two cycle classes.
+\end{abstract}
+
+\section{The family and the bound}
+Put
+\[
+ z=\frac{5u^2-729}{u^2-5},\qquad w=729/z,\qquad c=3u/z,\qquad E_u=E_z.
+\]
+Here $E_z$ is the elliptic quotient in \cite[\S2.2]{B}. Write $e=z-5$.
+Its short equation has coefficients
+\[
+ A=-27e^2(z+27)(z+243),\qquad B=54e^3(z+27)(z^2-486z-19683).
+\]
+Take the open $U\subset\mathbb A^1_{\Q}$ where $z,w,c$ are finite units,
+the marked cubics and their Fano surfaces, conic discriminant covers
+and root elliptic curves are smooth, and both stars of five based edge maps and the two transports below extend. We may shrink this
+open about $u=7$ as in Input~\ref{in:geom}. For $u\in U(\Q)$ let
+\[
+ T_u=\Sym^5 T_7(E_u)(-2),\quad V_u=T_u\otimes_{\Z_7}\Q_7,\quad M_u=T_u/7T_u,
+\]
+using the covariant Tate module and the cyclotomic twist.
+
+\begin{theorem}[Proved]\label{thm}
+Let $A_u,B_u$ be the two rational cycles of Input~\ref{in:geom}.
+Their Abel--Jacobi classes are independent in $H^1_f(\Q,V_u)$
+in each of the following senses.
+\begin{enumerate}
+\item This holds for every $u\in U(\Q)$ satisfying
+$u-7\in p\Z_p$ at $p=5,23,97$. In particular it holds for
+all $u=7+11155n\in U(\Q)$, $n\in\Z$.
+\item Write $u=a/b$ in lowest terms with $b>0$ and
+$H(u)=\max(|a|,b)$. Among all rationals of height at most $H$, at most
+$O(H^{3/2}\log H)$ are outside $U$ or fail the stated independence.
+Thus the Selmer dimension is at least two for density one by parameter height.
+\end{enumerate}
+\end{theorem}
+
+\begin{inputdata}[Imported geometry and normalization]\label{in:geom}
+On the marking cover $s^2=z$, $r=27/s$, take the marked cubic, its
+surface of lines $S_t$ and the five oriented incidence maps based at
+the common line of \cite[Definition 2.3 and Proposition 2.4]{B}.
+Write $Y_t=f_{t*}[S_t]$ for their joint pushforward to the fifth power of
+the root elliptic curve $R_{t^2}$. On such a power use
+\[
+ \pi_1=\Delta-[0]\times R-R\times[0],\quad
+ \Pi=\frac1{120}\sum_{\sigma\in\mathfrak S_5}\operatorname{sgn}(\sigma)
+       \,\sigma\circ\pi_1^{\otimes5},\quad Z_t=\Pi(Y_t-[-1]_*Y_t).
+\]
+Transport the half-traces $(Z_s+Z_{-s})/2$ and $(Z_r+Z_{-r})/2$ on all
+five factors, respectively by the degree-three isogeny $R_z\to E_z$
+normalized on $dx/y$, and by $R_w\to E_z$, $(x,y)\mapsto(x/c^2,y/c^3)$.
+These give $A_u$ and $B_u$. Each half-trace is half the finite pushforward
+from the marking cover, including when the fibre of that cover splits.
+All coefficients are integral at seven.
+\end{inputdata}
+
+The model identities and fibre projector are \cite[Lemma 2.2, Proposition
+2.6, Definitions 2.7 and 2.10, Proposition 2.11]{B}. The spread about
+$7$ is \cite[``A density-one consequence of the named fibre'', step 1]{C}:
+the split smooth reductions at 23 give smoothness and a nonempty incidence
+chart above the seed. Over the local rings on the marking curve the
+smooth Fano surfaces map to abelian schemes by the N\'eron mapping
+property of the good root curves. The extended maps agree with the
+incidence maps on the chord chart and hence on each fibre. The normalized
+kernel and the reciprocal scale extend after shrinking. Proper pushforward,
+the relative projector and finite trace now construct actual relative
+cycles over $U$. On every geometric fibre $\pi_1^{\otimes5}$ kills all
+degrees other than five. In degree five the Koszul sign changes the signed
+permutation average to the ordinary symmetrizer. Since
+$H^1_{\et}(\overline E,\Z_7)=T_7(E)(-1)$, the resulting direct summand
+with twist three is $T_u$. The projected degree-six cycle class therefore
+gives its integral Abel--Jacobi class in $H^1(\Q,T_u)$ by Hochschild--Serre.
+
+\section{Good reduction and the two measurements}
+\begin{inputdata}[Imported local conditions]\label{in:local}
+For a smooth projective model over $\Z_7$ and a homologically trivial
+codimension-three cycle on that model with rational coefficients, the
+generic Abel--Jacobi class is finite in $H^1(\Q_7,H^5_{\et}(\overline
+X,\Q_7(3)))$ \cite[Theorem 3.2]{N}. For every elliptic curve over $\Q$,
+Proposition 4.1(1) of \cite{B} gives $H^1(\Q_p,\Sym^5 V_7(E)(-2))=0$
+at all finite $p\ne7$.
+\end{inputdata}
+
+\begin{lemma}[Proved]\label{lem:finite}
+For every $u\in U(\Q)$ the curve $E_u$ has good reduction at seven.
+Both rational Abel--Jacobi classes satisfy the Bloch--Kato finite
+conditions at every place.
+\end{lemma}
+\begin{proof}
+Write $D=a^2-5b^2$, $N=5a^2-729b^2$ and $P=a^2-27b^2$.
+If $7\nmid b$, vanishing of $D,N,P$ modulo seven would respectively
+make $5,3,6$ a square, whereas the nonzero squares are $1,2,4$.
+If $7\mid b$, reduction gives $a^2,5a^2,a^2$, all units.
+Thus $z=N/D$, $z+27=32P/D$ and $d=-704/D$ are units at seven.
+Since $e=b^2d$, replacing $x,y$ by $b^2 X,b^3Y$ in the displayed
+model replaces $e$ by $d$ in its coefficients. Its discriminant is
+\[
+ 2^{12}3^{12}z^3(z+27)^2d^6\in\Z_7^\times
+\]
+by the discriminant formula of \cite[\S2.2]{B}. This also covers $7\mid b$.
+
+Take the smooth projective fifth power of this elliptic model over
+$\Z_7$. Take closures of the two cycles, with rational coefficients, and
+apply the relative $\Pi$, which extends via the zero section, diagonal
+and permutations. The geometric generic degree-six classes vanish, and
+restriction recovers the projected generic cycles. Nizio\l's regulator
+theorem for a smooth projective model \cite[Theorem 3.2, p.~395]{N}
+with $i=3$ places their rational Abel--Jacobi images in the finite subgroup
+for $H^5_{\et}(\overline E_u^5,\Q_7(3))$. Functoriality for its projector
+places them in $H^1_f(\Q_7,V_u)$. For every finite $p\ne7$, including the
+bad primes of $E_u$, \cite[Proposition 4.1(1)]{B} gives
+$H^1(\Q_p,V_u)=0$ for this twist of the symmetric fifth of any elliptic curve.
+The real place has zero first cohomology since two is invertible.
+\end{proof}
+
+\begin{inputdata}[Computational data at $u=7$]\label{in:seed}
+Identify $E_{-11}$ with 176c2 by \cite[Lemma 2.2(1)]{B}.
+For the ordered columns $(A_7,B_7)$, in the target generators
+of \cite[Proposition 3.9]{B}, the rows at $23,97$ are $(0,1),(3,0)$
+over $\F_7$. Both elliptic groups have order divisible by seven exactly once
+(orders $21,105$), and both primes are different from one modulo seven.
+All four marked reductions and incidence charts satisfy
+\cite[Lemmas 3.7--3.8]{B}. The good reduction at five gives
+$\det(1-F_5\mid M_7)=1\bmod7$ for arithmetic Frobenius
+\cite[check following Lemma 4.3]{B}.
+\end{inputdata}
+
+\begin{inputdata}[Imported graph functional]
+At a good prime $p\ne7$ with $p\not\equiv1\bmod7$ and
+$7\parallel\#E_u(\F_p)$, Theorem 3.2(1)--(3) of \cite{B} gives
+a homomorphism $H^1(\Q,T_u)/7\to E_u(\F_p)[7]$ whose value on a
+projected cycle is its special-fibre graph value. Under a
+prime-to-seven isogeny $\phi$ this value transforms by
+$(\deg\phi)^2\phi$. For smooth eligible marked reductions the fixed-line
+formula computes it from the based incidence maps.
+\end{inputdata}
+
+\begin{lemma}[Proved]\label{lem:rows}
+For every $u$ in the three disks of Theorem~\ref{thm}(1), the two classes
+are independent in $H^1(\Q,M_u)$ and $M_u^{G_\Q}=0$.
+\end{lemma}
+\begin{proof}
+At $23,97$, the reductions of $z,w,c$ are those of $u=7$:
+the denominators are units and the marking pairs are the simple roots
+$\{\pm9\},\{\pm3\}$ and $\{\pm38\},\{\pm39\}$, respectively.
+Thus both split marked cubics, their based incidence formulas, the
+normalized isogeny and the reciprocal isomorphism specialize to the seed
+data. By smooth proper specialization and compatibility of trace and
+proper pushforward, the reduced projected cycles give the seed measurements.
+More precisely \cite[Theorem 3.2(1)--(3)]{B} measures the integral class
+modulo seven, evaluates from the marked special fibres and includes the
+factor $(\deg\phi)^2$ under isogeny. This is the fixed-prime argument of
+\cite[``Persistence in the rational pencil'']{C}; using all four measured
+entries from Input~\ref{in:seed} gives determinant $-3=4$ in $\F_7$.
+The two classes are independent in $H^1(\Q,T_u)/7$, which injects into
+$H^1(\Q,M_u)$ by the multiplication-by-seven sequence.
+At five the short elliptic equation has the same good reduction as the
+seed because $u^2-5$ is a unit and $z,z+27,z-5$ reduce to units.
+Its Frobenius therefore has the same characteristic polynomial and
+$1-F_5$ is invertible on $M_u$. This excludes global fixed vectors.
+\end{proof}
+
+If $M_u^{G_\Q}=0$, then $(V_u/T_u)^{G_\Q}=0$: any nonzero fixed
+torsion point would give a fixed point of order seven. The long exact
+sequence injects $H^1(\Q,T_u)$ into $H^1(\Q,V_u)$. A rational relation
+can be multiplied by a power of seven so that its coefficients lie in
+$\Z_7$ and one is a unit. It would then give an integral relation with
+nonzero reduction. Lemmas~\ref{lem:finite} and~\ref{lem:rows} prove (1).
+
+\section{Specialization of the affine action}
+For $\pi:E_U^5\to U$ put $M=\Sym^5 E_U[7](-2)$. By the same fibre
+projector calculation and smooth proper base change,
+$\Pi R^j\pi_*\F_7(3)$ vanishes for $j\ne5$ and is $M$ for $j=5$.
+Projecting the Leray spectral sequence therefore gives a canonical
+isomorphism $\Pi H^6_{\et}(E_U^5,\F_7(3))\simeq H^1_{\et}(U,M)$.
+The relative cycles of Input~\ref{in:geom} give two classes $a,b$ there.
+Pullback to a rational point and change of coefficients commute with cycle
+classes and with this edge identification. Thus the specializations of
+$a,b$ are exactly the reductions of the named integral classes.
+
+Choose a geometric base point with fibre $M_*$ and write $\rho$ for the
+arithmetic fundamental group's action. In degree one, \'etale classes for
+a finite locally constant module are continuous cocycles modulo coboundaries
+(by the classification of torsors). Represent $a,b$ by $\alpha,\beta$
+and let $G$ be the finite image of
+\[
+ g\longmapsto(\alpha(g),\beta(g),\rho(g))
+ \quad\text{in }(M_*\oplus M_*)\rtimes\operatorname{GL}(M_*).
+\]
+This is a homomorphism by the cocycle law. Its coordinate cocycles on
+$G$ are independent in $H^1(G,M_*)$: any coboundary relation would
+pull back at $u=7$ to a relation excluded by Lemma~\ref{lem:rows}.
+Also the linear projection of $G$ contains the image of
+the seed Frobenius at five, which fixes no nonzero vector.
+At a rational point with full specialization image, inflation from $G$
+to $G_\Q$ is injective on first cohomology: a linear combination that
+is a coboundary on the surjecting group is already the same coboundary
+on $G$. Changing base paths conjugates the data and preserves both tests.
+The two residual classes are therefore independent and $M_u^{G_\Q}=0$.
+The integral argument following Lemma~\ref{lem:rows} and the local
+conditions of Lemma~\ref{lem:finite} give rational Selmer independence.
+This proves the specialization implication in \cite[``A density-one
+consequence of the named fibre'', steps 1--3]{C} for the two named classes.
+
+\begin{inputdata}[Imported quantitative Hilbert irreducibility]
+For a separable irreducible polynomial over $\Q(u)$ with splitting
+group $G$, outside its poles and discriminant zeros the number of
+rational $u$ of height at most $H$ with smaller splitting group is
+$O(H^{3/2}\log H)$. On positive integers up to $H$ the bound is
+$O(\sqrt H\log H)$. Both constants can depend on the polynomial
+\cite[\S1.1, Theorem 1.2]{Z}.
+\end{inputdata}
+
+Take the minimal polynomial of a primitive element for the finite
+Galois extension of $\Q(u)$ cut out by $G$. After omitting finitely many
+poles and discriminant zeros its specialized splitting group equals the
+specialization image up to conjugacy: the conjugates of the primitive
+element are distinct on the fibre and their permutation action is faithful.
+The quantitative Hilbert irreducibility theorem \cite[Theorem 1.2]{Z}
+in one variable over $\Q$ bounds the smaller-image rational parameters
+of height at most $H$ by $O(H^{3/2}\log H)$, with constant depending on
+the cover. The finitely many removed points are absorbed in this bound.
+There are $\asymp H^2$ rationals of this height, so (2) follows.
+The same theorem gives $O(\sqrt H\log H)$ exceptions among positive
+integers up to $H$. Since $j(E_u)=(z+27)(z+243)^3/z^3$ is nonconstant,
+even the progression supplies infinitely many distinct $j$-invariants.
+
+\begin{thebibliography}{9}
+\bibitem{B} T. Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two
+Selmer Group for the Symmetric Fifth Power of an Elliptic Curve} (2026).
+\href{https://doi.org/10.5281/zenodo.24802771}{doi:10.5281/zenodo.24802771}.
+\bibitem{C} \emph{Two independent rational symmetric-fifth cycles on
+176c2}, C1308, 30 November 2026, revision \texttt{47a1a545b},
+``Persistence in the rational pencil'' and ``A density-one consequence
+of the named fibre'', steps 1--3. The proof using the two cocycles is
+reproduced above.
+\bibitem{N} W. Nizio\l, \emph{On the image of $p$-adic regulators},
+Invent. Math. \textbf{127} (1997), 375--400.
+\bibitem{Z} D. Zywina, \emph{Hilbert's irreducibility theorem and the larger
+sieve}, \S1.1, Theorem 1.2 (Cohen--Serre).
+\href{https://arxiv.org/abs/1011.6465}{arXiv:1011.6465}.
+\end{thebibliography}
+\end{document}

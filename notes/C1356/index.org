@@ -62,3 +62,16 @@ heavy and budget rules.
 :END:
 
 Outcome: go for Stage 2. The [[file:report.org][feasibility memo]] gives an explicit progression with two independent rational Selmer classes and a density-one route for rational parameters ordered by height. The C1308 finite cover supplies arithmetic independence. A uniform good model at seven puts the projected classes in the Bloch–Kato finite subgroup, including when the parameter denominator is divisible by seven. The [[file:verification/README.md][bounded replay]] records the exact local controls. Stage 2 remains for separate authorization.
+
+* TODO Two independent Selmer classes on a progression and at density one
+:PROPERTIES:
+:ID: org:01a2484b-8985-7472-9877-0bbcbcafc154
+:ADDED: [2026-12-05 Sat 15:20]
+:END:
+
+The supervisor authorized Stage 2 on 5 December 2026 after reviewing Stage 1.
+Give both proofs in a standalone note with numbered inputs, obtain a fresh
+PDF-only referee report, then put the proposition in the heights paper.
+This stage owns notes/C1356/ and papers/sym5-fano-heights/. Its gate is the
+manuscript build and release check. The density counts rational parameters
+by height. Priority and release remain with the author.
