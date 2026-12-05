@@ -297,7 +297,7 @@ def real_lift_sample(coeffs, initial, order, u):
     # The antiholomorphic-line coefficient of ∂_X(p,q) comes from TLM b.
     denominator, _, b, _ = connection_polynomials(acb(X), acb(1))
     eta_p, eta_q = periods[1]
-    antiholomorphic_coefficient = b[0]/denominator[0] * (p*eta_q-q*eta_p)/(p*qbar-q*pbar)
+    antiholomorphic_coefficient = b[0]/denominator[0] * (p*eta_q-q*eta_p)/(p*q.conjugate()-q*p.conjugate())
     derivative = [-6*u*components[2,0]*antiholomorphic_coefficient*component
                   for component in columns[3]]
     return (p, q), derivative, steps

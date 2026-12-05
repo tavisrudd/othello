@@ -1,0 +1,38 @@
+#+title: Integral Betti cocycle in the infinity gauge
+
+The rows of [[file:certificate.txt][the certificate]] give the full-trace class on the three based
+loops around \(X=5,27,729/5\), in that order and in the period solver's
+symmetric tensor evaluation coordinates. The cocycle on their product
+is zero in this gauge. The rows have integral entries although rational
+entries with controlled denominators were allowed in the recovery.
+
+Let \(S_i\) act on the evaluations of symmetric tensors on the two integral
+elliptic cycles. For the ordered loop product the matrix is
+\(S_1S_2S_3=-I\), checked on six basis vectors. The total integral is
+\(w=v_1+S_1v_2+S_1S_2v_3\). The uniquely normalized rows are
+\(v_i+(S_i-I)w/2\). This expression kills any common change of primitive.
+It also applies to an integral representative of the geometric cocycle.
+The sum of the two markings is a trace over the base \(z\)-line, and
+\(X\) is a fractional linear coordinate on that line. With the primitive
+elliptic cycles each tensor evaluation is an integral coordinate.
+The fifth-slot symmetrizer and individual sign projections have
+denominator dividing \(3840\). Even allowing a further half in the
+cycle convention, \(7680\) clears the Betti class on this punctured
+line. On the integral local system the normalized rows then have
+denominator dividing \(15360\), because the infinity gauge divides
+by two. This bound applies to the gauge-fixed rows and need not apply
+to integrals starting with an arbitrary flat initial value.
+[[file:../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Integral projector and marked trace]] ·
+[[file:../stage-b-periods.org][Loop paths and Tate normalization]].
+
+The script solves for the actual Betti-real forcing coefficients from
+the two geometric branch values. It tests the imaginary parts and isolates
+the unique allowed rational coordinate in each ball. The candidate
+polynomial is used for the separate diagnostic inside the period fitter
+and imposes no constraint on this computation. The discreteness input
+comes from the cycle class, independently of the numerical enclosure.
+
+From the Othello root:
+#+begin_src sh
+bash notes/C1341/stage-b-betti/replay.sh
+#+end_src

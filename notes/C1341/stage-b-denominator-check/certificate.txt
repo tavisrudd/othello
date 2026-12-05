@@ -1,0 +1,7 @@
+Gauss cover: h^2=(z-5)(z+27), z, z+27, h and dz/dt are all-prime units
+Good generalized Weierstrass model: discriminant z^3/(z+27)^4
+Short-model scaling: X_short=(6h)^2(x+1/12), Y_short=(6h)^3(y+(x+r)/2)
+All-prime Higgs computation: b_X=1/(36*T*L*M)
+Integral frame transformation: b_good=−(dz/dt)/z, source=−R(z)(dz/dt)/(2*3^5*h^7)
+Integer candidate meets both branch values; raw middle-coefficient errors <1.795e−38
+Raw denominator 5e37 suffices; conservative filtered-lift bound 55296000

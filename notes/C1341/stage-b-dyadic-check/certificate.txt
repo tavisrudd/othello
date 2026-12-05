@@ -1,0 +1,8 @@
+D_2: 15 nonzero vectors, orbit count 1, all spans rank 4, centralizer dimension 2
+D_3: 80 nonzero vectors, orbit count 6, all spans rank 4, centralizer dimension 1
+Tao: Gram 6I-J, Smith 1,6,6,6,6; conjugate F4 kernels each have 16 vectors
+Tao at 3: radical restriction factors through zeta-1
+Torsion: 2-discriminant square on marking cover; simple cubic controls at 5,13
+Torsion: actual reciprocal 3-line and dyadic x-shift identities
+Dyadic model: formal 2-torsion cubic, pi^5 and pi^7 corrections, full-disc parameter
+Dyadic cover: h²=19+2vU(v), U(0)=−161/11
