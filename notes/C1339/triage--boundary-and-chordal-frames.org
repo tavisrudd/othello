@@ -1,0 +1,28 @@
+#+title: Referee triage for the exceptional-line and diagonal frame arguments
+
+The referee recommends major revision of the 68-page PDF in =ed4e58765=.
+The referee found no numerical contradiction, accepted the structure of the denominator and eleven-adic comparisons, and requests checkable hypotheses, realizations, citations and a separate computational audit. The referee read the PDF alone. The post-read edits address exposition; the absolute height determinant still assumes G2 and G3.
+
+| Referee item | Decision | Disposition |
+|--------------+----------+-------------|
+| 1. Consolidate G2 and G3 | Accept | Section 5 now states the required common model, quantified marked boundary and scalar hypotheses, and the all-trait dyadic and ternary inputs before the proofs. It lists the eleven-adic results proved in the paper. |
+| 2. Identify the comparison theorems | Accept | The references now identify the logarithmic Picard results, tropical multiplicity and measure formulas, component detection, surface extension and Néron mapping results at their points of use. |
+| 3. Fix the realization and total space | Accept | Common compactification is an explicit G2 input. The residue argument uses rigid cohomology throughout. Proper direct image identifies the two compactly supported base lifts with compactly supported total-space classes. The other realization illustrates the weight argument. |
+| 4. State the certificate interfaces | Accept | The Section 5 certificate paragraph distinguishes the source fit, residue congruence, incidence bounds and integer separation from the geometric assertions each needs. The alternative theta computation in Section 3 supplies no input to the regulator. A full external computational audit remains outstanding. |
+| Minor 1, 2, 4 | Accept | Corrected the literal “qquad” strings, anchored the local notation in the hypotheses, and stated explicitly that the normalized means differ by the vertical arithmetic order. |
+| Minor 3 | Accept for the revised geometric arguments | Section 5 imports now have bibliographic entries and locators. The separate parity discussion retains its linked manuscript and section references. |
+| Minor 5, 6 | Retain | The two analytic bounds are distinguished, and the recognition coverage concerns the specified sampling model. |
+| Number all subarguments and reorganize the paper | Defer | The new hypotheses and certificate paragraph give entry points without changing proposition numbers. A separate computational audit can use the packet directly. |
+
+* Proof ledger at the small primes
+
+| Object | At two | At three | Conclusion used |
+|--------+--------+----------+-----------------|
+| Integral source coefficient | The divided endpoint and edge classes are treated in the good Gauss frame; the conservative denominator has 2-adic exponent 14. | The successive triangular gauge denominators and integral frame change give conservative exponent 3. | The common denominator 55,296,000 suffices to separate the fitted polynomial. The argument at the two geometric Tate cusps uses the sixth derivative in the logarithmic coordinate. |
+| Diagonal cusp constant | The proposed confinement of specialized supports must hold on every good trait of the specified dyadic disk and on the anchor covers. | The comparison at the fine node must cover every intermediate trait, along with its endpoint cases. | The exact exponent exclusion uses these geometric inputs. Its conditional output is the power of three printed in the paper. |
+
+* Remaining questions
+
+The smooth-open specialization and the unique compact lift do not by themselves identify the primitive mixed target section at all primes. The toric component test requires the weighted, based marked pushforward on the chosen model. At eleven the identity-vertex avoidance, arithmetic chordal order and intrinsic signed walls are now in the manuscript. A proof of the regulator for the actual cycles still needs the remaining marked boundary, incidence and uniform arithmetic support assertions in G2 and G3. No separately certified analytic interval changes.
+
+[[file:review--boundary-and-chordal-frames.org][Verbatim referee report]] · [[file:report--weighted-component-test.org][Toric component tests]] · [[file:report--chordal-frame-eleven.org][Chordal frame at eleven]] · [[file:report--intrinsic-tate-walls.org][Signed Tate walls]]

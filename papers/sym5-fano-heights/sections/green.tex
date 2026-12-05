@@ -10,6 +10,70 @@ their geometric derivations are also collected by topic in
 \path{verification/frames/}. The interval continuation uses their
 outputs as initial data and normalizations.
 
+\subsection*{Geometric hypotheses for the absolute heights}
+The following conditions on the named marked families enter
+Proposition~\ref{prop:green-heights}. Use the branch
+\(u\equiv7\pmod{11}\), the proper pushforward of each marked surface,
+and the normalizations of \eqref{eq:matrix}. The residue calculation,
+interval continuation and determinant division use the same conditions.
+
+\begin{enumerate}
+\item[\textbf{G2.}] On a common splitting cover of the exceptional
+parameter line, assume a smooth proper compactification of the elliptic
+fifth power over the smooth open, with the good-fibre and split
+projective Tate models of Comparison~2. Require the following for the
+actual closures.
+\begin{enumerate}
+\item The effective incidence has the same open intersection degree
+on this model and on the arithmetic probe, including lengths,
+residue degrees, and normalized traces. At each good puncture the
+special images on all incident arithmetic traits lie in the fixed
+finite union of surface supports used for avoidance.
+\item The boundary restrictions at the good punctures are pullbacks
+from the specialized odd-projected cycles. At each Tate puncture the
+split regular model has reduced normal crossings and embedded vertex
+stars; the full marked pushforward of the six-node source has the
+slopes, based offsets and weights stated in Comparison~2.
+\item The primitive abscissa quotient and the normalized target
+section have no additional vertical or chart factors in that comparison.
+The incidence graph counts every horizontal divisor with its multiplicity,
+and \(\lambda_{AB}\) is a unit at each prime different from eleven.
+\end{enumerate}
+\item[\textbf{G3.}] Use the based diagonal pushforwards before the
+final elliptic transport. Assume their weighted inertia specializations
+and their extensions to the good target charts of Comparison~3.
+In particular the marked polarized quotient, translations and maps
+must give the indicated fixed supports on \emph{every} good trait
+of the dyadic disk \(v_2(z+27)\ge4\) off its punctures, including
+the indicated limits on the two anchor covers; on every good trait
+through the ternary node \(xy=3\) with \(0<v_3(z)<6\), and at its
+ordinary endpoints. The remaining chordal charts at three and at
+primes at least seven, and type-II charts at primes at least five,
+must have the stated proper transports, including multiplicities.
+\end{enumerate}
+The ordinary specialization on the exceptional open, the parabolic
+lift of an actual projected cycle, and the deduction of a boundary
+restriction from the marked weights are proved below. The diagonal
+chordal order at eleven, identity-vertex avoidance, and comparison of
+the signed Tate walls at eleven are also proved below. Section~3
+does not enter the transport.
+
+\paragraph{What the certificates test.}
+The source fit encloses the solution of the monodromy system. Existence
+comes from the geometric Betti class; the integral denominator and
+the two branch values isolate its polynomial. The Laurent recurrence
+verifies a cup residue modulo \(11^{90}\). Its conversion to a degree
+uses G2: the printed degree propagation bounds the incidence graph,
+and the graph-to-divisor hypothesis transfers that bound to \(m\).
+For the diagonal cusp constant, the incidence bounds in Comparison~3
+give \(D_{\rm inc}\le2^{153}\) and \(|v_p(c)|<2^{184}\).
+The integer lattice check excludes every nonzero exponent difference
+in the resulting box. G3 gives the support of \(c\), and identifies
+the logarithm used in that exclusion with the indicated height.
+The programs check the recurrences, bounds and exclusions on their
+given inputs; verification of a geometric multiplicity uses the
+corresponding specialization argument.
+
 \input{sections/frame-comparisons}
 
 The mixed potential

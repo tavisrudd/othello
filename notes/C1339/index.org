@@ -1115,3 +1115,15 @@ The parent heading remains open.
 [[file:report--remaining-frame-comparisons.org][Proof boundaries and mystery ledger]] ·
 [[file:review--marked-source-and-frames.org][Marked-source referee]] · [[file:triage--marked-source-and-frames.org][Triage]] ·
 [[file:review--arithmetic-frames-and-lifts.org][Final PDF-only referee]] · [[file:triage--arithmetic-frames-and-lifts.org][Final triage]].
+
+The December 4 frame revision gives the ordinary specialization of both
+marked classes on the smooth exceptional open and the component restriction
+test with its scheme-theoretic weights. At eleven it computes the chordal
+order of the normalized diagonal function and compares its intrinsic
+Tate divisors on the two traits. The six-node assertion uses a rank-204
+certificate over F11. The source denominator and cusp proof now expose
+the prime-by-prime divisions. The regulator remains conditional on the
+residual G2 and G3 hypotheses. The fresh PDF-only report requests major
+revision on hypotheses, references and auditability; it identifies no
+changed numerical value. See the [[file:triage--boundary-and-chordal-frames.org][triage, small-prime proof ledger and remaining questions]]
+and the [[file:review--boundary-and-chordal-frames.org][verbatim report]].

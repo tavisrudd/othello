@@ -246,7 +246,7 @@
     "hypotheses": "A common subdivision, equal weighted walls and poles, a regular arithmetic chart, and identity-vertex avoidance",
     "conclusion": "The profiles differ by twice the vertical arithmetic order in marking units.",
     "cautions": "The value of that order needs an arithmetic normalization of the same rational function.",
-    "statement_sha256": "e5fe931f18f0861ebcd03f30d9d818d663de1a2bc35f11caced345c463b78609",
+    "statement_sha256": "05b27e3b25390f418aaee6545679a03f89c0ad434bcb3f732548604f6e19afd1",
     "terminal_sha256": null
   },
   "lem:diagonal-identity-vertex": {

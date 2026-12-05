@@ -1,0 +1,193 @@
+* Referee report
+
+Manuscript: /Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve/, Tavis Rudd, December 2026.
+
+This report concerns only the supplied 68-page PDF, whose SHA-256 is 01e65e91dbe2f57ed341ad162efb4c81a66d37ca0e96f964b8e8ee86ccde2bae. I have not consulted companion papers, supplementary files, earlier versions, or earlier reports. I have checked some arithmetic consequences of the printed formulas, but have not replayed the computer-assisted certificates.
+
+* Summary and contribution
+
+The paper studies the absolute Beilinson–Bloch height pairing of two explicitly constructed Fano-surface cycles in the fifth power of the elliptic curve 176c2. Its principal unconditional result, relative to its cited inputs and computer-assisted steps, is the normalized finite height matrix: all finite contributions vanish except the second diagonal contribution (496/45) log 11.
+
+The paper also constructs a one-parameter continuation of the associated normal functions. It calculates two marked branch derivatives, obtains an integral denominator bound for the forcing polynomial, uses Betti compatibility and interval linear algebra to identify that polynomial, and transports the resulting Green potentials. Arithmetic frame identifications G2 and G3 are then used to obtain the conditional absolute determinant
+
+R = 128422088.586074980635318793783315941915482021260578917411262,
+
+with stated radius 3.89 · 10^−52.
+
+An independent analytic calculation encloses κ = L''(3)/(2Ω). Under G2 and G3, the comparison gives |κ/(Rq0) − 1| < 5.08 · 10^−45 for q0 = 1/(2^13 11^3), without using central vanishing. Separate arithmetic results constrain the saturation index and local factors.
+
+These are distinct contributions. The manuscript generally distinguishes them correctly. In particular, it does not claim that numerical proximity establishes rationality or the exact leading-term formula.
+
+* Significance and scope
+
+The problem is substantial. An explicit rank-two height calculation for higher-codimension cycles in a genuinely higher-weight motive would be of considerable interest. The finite calculation is valuable independently of the proposed archimedean comparison. The combination of explicit degenerations, integral filtered classes, normal-function continuation, and local arithmetic is ambitious and potentially useful beyond this example.
+
+The novelty assertions should remain qualified as they are in the introduction; I have not independently surveyed the literature.
+
+The actual scope is narrower than an unconditional computation of the absolute height determinant. The finite theorem, the source calculations, the analytic enclosure, and the conditional transport theorem must remain separately identifiable. Likewise, Section 3 presently supplies an alternative framework, not an independent completed verification of Section 5: its complex theta identification and elliptic correction remain unevaluated.
+
+* Correctness assessment
+
+** Finite heights
+
+The finite-place argument explains the normalization of the rational functions, rather than treating a local height contribution as independent of scalar choices. This is essential and is handled explicitly.
+
+The finite computation includes substantial geometric justification: coverage by smooth, one-node, and two-node charts; scheme-theoretic degrees of the monomial maps; marked offsets; pole contributions; and conversion between marking valuations, abscissa norms, full traces, and height units. The independent counters share the marked geometric inputs, a limitation acknowledged in the manuscript.
+
+The printed arithmetic conversion is consistent:
+
+(253952/3)/7680 = 496/45.
+
+I found no internal numerical contradiction in the claimed finite matrix. Verification of the retained tables and marked-coordinate calculations remains a separate computational audit.
+
+** Marked derivatives and the source denominator
+
+Proposition 5.1 contains actual specialization and derivative arguments. In particular, it does not simply identify a nearby surface with its central support and differentiate formally through the singular locus. The cutoff argument, stationary first-order complex structure, mass bound, and treatment of the contracted point and product intersections address that issue.
+
+The cusp and branch order analysis in Comparison 1 is also substantive. At the Tate cusps the argument uses an admissible extension, removes its rational monodromy obstruction, and applies the sixth derivative to a holomorphic series. At the two interior branches, holomorphicity of the lower slots excludes the linear and cubic terms of the odd last coefficient. Together these arguments yield the stated degree-five polynomial space.
+
+The small-prime denominator argument works over the Gauss rings in an integral good elliptic frame. It explicitly treats two and three, constructs the filtered class using c3, passes through the integral edge quotient, and records the denominators 3, 4, and 5 introduced by triangular elimination. It therefore offers considerably more than a characteristic-zero rationality assertion.
+
+The bound
+
+Dsrc = 2 · 3840 · 60 · 120 = 55,296,000
+
+is arithmetically consistent and is explicitly conservative. The proof itself says that 460,800 already clears the coefficients. Indeed, the displayed valuation estimates suggest the still smaller sufficient bound 25,600 after passage to R and the integral homogeneous substitution. Neither sharpening is necessary for the separation argument. I see no reason to change the reported source polynomial or the numerical heights on this account.
+
+** Ordinary and compact comparisons on the exceptional line
+
+The paper correctly separates ordinary specialization from the compact-support calculation.
+
+The ordinary cycle-class comparison identifies the projected first Leray classes on the smooth exceptional open. Lemma 5.2 then supplies the compact lift by a Frobenius-weight argument: the relevant algebraic classes have weight six, whereas the two local obstruction groups have weights at most five and at least seven. This is a plausible and appropriately targeted argument for existence and uniqueness on the relevant eigenspace.
+
+Lemma 5.3 addresses the remaining closure-versus-parabolic pairing issue. Its requirement is vanishing of at least one actual boundary restriction on each missing fibre; ordinary equality on the open alone would not suffice. The source whose restriction vanishes may vary with the fibre, as the statement correctly permits.
+
+I found no evident algebraic error in these formal lemmas. Their applications require the compatible realizations, compactification, and boundary models specified in the surrounding discussion. The precise references supporting these realizations need improvement, as discussed below.
+
+** Weighted component restrictions
+
+The argument does not infer vanishing of component restrictions merely from an unweighted picture of the skeleton.
+
+It uses the full tropical cycle, including its monomial degrees, periods, offsets, and pushforward multiplicities. It then tests the refined restriction to each toric component against products of divisor classes coming from vertical Cartier divisors. The normalization calculation involving e_W and the model function explains why the branching multiplicities are retained. Toric generation and Poincaré duality yield componentwise vanishing; the weight argument of Lemma 5.4 then passes to the entire reduced normal-crossings fibre.
+
+This is the appropriate logical structure. Its indispensable conditions include embedded vertex stars, reduced normal-crossings fibres, and the actual weighted tropicalization of the marked horizontal closures. These are substantially stated in G2(ii). They must not be replaced by equality of supports, slopes alone, or an unmarked model.
+
+** Arithmetic identity vertex and chordal order at eleven
+
+Lemma 5.8 is aimed at the relevant arithmetic difficulty: controlling every trait through the closed point, not just the geometric trait or one numerical specialization.
+
+Its proposed mechanism is clear. The logarithmic mapping property extends the coordinate maps; vanishing tropical coordinates restrict the source to finitely many charts whose special images have dimension at most four. Properness then captures arbitrary traits. The subsequent node calculations address smooth lines, one-node lines, and two-node secants, and include a check that no additional geometric singularities occur modulo eleven.
+
+The proof of a11 = 0 at the chordal anchor is likewise a genuine arithmetic argument. It establishes unit discriminants and smooth models, extends the based translations over the regular surface, lifts generic secants uniformly over traits, and uses the degree 240 comparison to exclude residual surface components. The resulting finite union of addition images excludes the generic target point. Only then does restriction of the normalized frame to the chordal divisor force its arithmetic order to vanish.
+
+I do not read this as an argument based solely on agreement along one specialization. Subject to the cited mapping and extension results, the paper supplies the missing kind of uniform support control.
+
+** Intrinsic Tate walls
+
+The intrinsic divisor discussion on pages 47–48 is important. It compares divisors of the same normalized rational function on the two traits through proper pushforward and refined specialization. The logarithmic characteristic sections identify affine maps; the tangent lattice indices supply the weights, including inseparable degrees; overlaps and period wraps are summed. Pole terms are included.
+
+Thus the argument compares intrinsic signed divisors, rather than only an abscissa equation or its apparent zero walls. Equal walls determine the profile only up to an additive constant. The manuscript separately fixes that constant by identity-vertex avoidance and a11 = 0. This distinction is correct.
+
+The resulting printed orders are internally consistent:
+
+v11(λBB) = −7680(82080/243 + 496/45) = −2,678,784,
+
+and
+
+v3(λBB) = 2 · 537,477,120/243 = 4,423,680.
+
+The mixed calculation similarly gives m = 17,694,720, v11(λAB) = 1,105,920, and the correction +144 log 11.
+
+** Exact compatibility and numerical continuation
+
+Section 5.2 does not use a small rectangular residual as a proof of exact compatibility. It first derives existence from the Betti class of the geometric source, then encloses that existing solution and uses the denominator lattice to isolate the polynomial. This avoids a potentially serious circularity.
+
+The continuation section specifies paths, gauges, logarithmic terms, normalizations, precision, Taylor orders, and remainder bounds. The distinction between the displayed height entries and the much tighter underlying balls is clear.
+
+I have not independently verified those balls. The printed rounded entries cannot themselves justify the determinant radius; that radius depends on the unrounded certificate, as the paper acknowledges.
+
+* Major comments
+
+** 1. Make G2 and G3 independently usable mathematical hypotheses
+
+The status table is helpful, but the operative hypotheses remain distributed across lengthy comparisons. Some paragraphs prove local conclusions, some describe proposed arithmetic arguments, and some are subsequently included among the residual assumptions.
+
+For publication, I recommend a concise numbered statement of G2 and G3 containing the exact objects and quantifiers. It should distinguish:
+
+- The proved ordinary specialization and compact-lift statements.
+- The marked weighted boundary identifications still assumed in G2.
+- The primitive target-section and scalar-support assumptions.
+- The arithmetic diagonal extensions still assumed in G3, particularly every relevant dyadic trait and the ternary node.
+- The eleven-adic assertions that the manuscript actually proves.
+
+This is a request for precise dependency management, not a demand that every conditional theorem become unconditional. A conditional result is legitimate if its hypotheses can be checked without reconstructing them from several pages of narrative.
+
+** 2. Supply complete references for the central comparison machinery
+
+Several important Section 5 citations lack bibliography entries identifying the works: Holmes–Molcho–Orecchia–Poiret, Gubler–Künnemann, Mihatsch, Tsuzuki, and Gubler–Rabinoff–Werner.
+
+These citations support the logarithmic mapping property, tropical/model-measure comparison, cohomological descent, multiplicity formula, and Poincaré–Lelong argument. They are not peripheral references. Titles, versions, theorem numbers, and precise applicability conditions are needed.
+
+In particular, the reader should be able to check the mapping property over the two-dimensional mixed-characteristic base with log structure from s alone, and the passage from tropical weighted tests to the actual refined cycle class.
+
+** 3. Clarify the global realization of the formal boundary calculation
+
+The discussion introduces a smooth proper sixfold over the exceptional projective line and then moves between ordinary rigid cohomology, compact support, componentwise restrictions, and an ℓ-adic weight argument, with a rigid analogue mentioned afterwards.
+
+Please specify the construction or conditional existence of the common model and the precise realization in which the final pairing is computed. It would help to state directly how the compact lifts in Lemma 5.2 enter the total-space groups of Lemma 5.3.
+
+I do not identify a contradiction here. The issue is that several technically consequential compatibilities currently appear as compressed transitions.
+
+** 4. Separate certificate verification from mathematical identification
+
+The paper appropriately explains that a replay can verify arithmetic without establishing the geometric inputs. This distinction should also organize the presentation of the source-fit, residue, Bézout, and lattice-separation certificates.
+
+For each certificate, state briefly what is supplied, what is verified, and which conclusion follows only after G2 or G3. In particular, the enormous degree and coefficient bounds should have an identifiable mathematical proposition, rather than being embedded in the frame discussion.
+
+The missing computations in Section 3 should remain clearly outside the verification of Proposition 5.9.
+
+* Numeric values and unstated conditions
+
+I find no demonstrated need to replace any headline numerical value in this PDF. The finite coefficient, diagonal frame orders, and printed product
+
+Rq0 = 11.77800487273092113792998774925051413663015696725057…
+
+are mutually consistent. This is an internal check, not a comparison with an earlier version.
+
+The source denominator can be sharpened, but its stated conservative value is not erroneous.
+
+I also do not identify a definite additional geometric condition that is absent from the manuscript as a whole. Several conditions would be missing from a shortened account, however: all-trait support control, marked offsets and weights, reduced embedded-star models, primitive target-section comparison, and absence of other-prime scalar contributions. The PDF does state these, chiefly inside G2 and G3. Their scattered presentation is the problem.
+
+The theorem applications may require further conditions; complete references are necessary before that question can be settled confidently.
+
+* Exposition and organization
+
+The opening status table, normalization discussion, and explicit distinction between proximity and equality are strengths. The manuscript is unusually candid about incomplete alternative calculations and the shared inputs of independent counters.
+
+Section 5 is nevertheless too difficult to navigate. It occupies nearly half the paper and combines several different mathematical tasks. I recommend dividing it into numbered subsections for marked degenerations, source integrality, exceptional-line cohomology, arithmetic diagonal frames, Tate-profile comparison, and numerical continuation. Give the denominator result and arithmetic a11 = 0 argument numbered propositions.
+
+The finite theorem could be read more readily if the normalization factors were collected in one short table. The manuscript already explains them, but readers must repeatedly reconstruct which quantities are full traces, one-marking means, abscissa norms, or height units.
+
+* Minor comments
+
+1. Literal “qquad” text appears in mathematical displays, including equation (15) on page 31 and the preceding source formula. Correct these typesetting errors.
+
+2. Several symbols are reused for different objects, notably R, S, W, P, and T. The initial warning helps, but local notation summaries would reduce mistakes in Section 5.
+
+3. References described only as an “author’s manuscript” should include enough bibliographical information to locate the exact text and theorem.
+
+4. State explicitly in Lemma 5.7 that equality of normalized means follows under a = 0; this avoids a possible reading that division by two alone removes the constant discrepancy.
+
+5. Preserve the distinction between the abstract’s independent analytic bound and the tighter bound using L(3) = 0.
+
+6. The numerical recognition coverage is correctly presented as a property of a specified log-uniform model, not a probability that the conjecture is true. Retain that formulation.
+
+* Editorial recommendation
+
+I recommend major revision, with encouragement to resubmit.
+
+The manuscript contains a substantial finite-height computation and a serious conditional archimedean construction. My PDF-only review found no decisive numerical contradiction and no obvious failure in the principal logical repairs embodied by the source, boundary, and eleven-adic arguments. It would be inappropriate to dismiss those arguments as mere numerical evidence.
+
+I am not yet comfortable recommending acceptance because the central comparison machinery is incompletely referenced, the conditional hypotheses are too dispersed, and several realization and model compatibilities need a more checkable formulation. A separate audit of the computer-assisted certificates is also necessary for final acceptance.
+
+The appropriate publishable claim remains: a proved normalized finite matrix, independent analytic and arithmetic results, and a height determinant conditional on explicit G2 and G3. Rationality of κ/R, the exact value q0, and the absolute dyadic volume remain open.
