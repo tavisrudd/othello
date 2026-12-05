@@ -1,0 +1,36 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 10,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "weight_sum_mod5",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 10
+  },
+  "inputs": {
+    "planes-holdout.jsonl": {
+      "bytes": 616,
+      "sha256": "5bf00678b672376ef2ff0dd272652bc8d965170c76484dccf686b3253580ca0a"
+    },
+    "planes-train.jsonl": {
+      "bytes": 614,
+      "sha256": "a8b6fdd37e98cb061e87a209fdfce5c55d910992eb9d930f4743090d7df2842d"
+    }
+  }
+}

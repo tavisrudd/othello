@@ -1,0 +1,55 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 512,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "wrong_ratio_count",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "name": "twist_mod4",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 3
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "op": "and"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 512
+  },
+  "inputs": {
+    "equivariance-holdout.jsonl": {
+      "bytes": 26689,
+      "positive": 2,
+      "rows": 512,
+      "sha256": "2fd345c85972a9fd301699a2bb8c2e2d930377eb47c615714bdb3d877292d809"
+    },
+    "equivariance-train.jsonl": {
+      "bytes": 26687,
+      "positive": 2,
+      "rows": 512,
+      "sha256": "cdea7b2fd7153ab37521046d01662ba7391129ce4c0432f3d297ebc2acdf6107"
+    }
+  },
+  "scope": "All 1024 nonzero coefficient candidates with four twists; native generator-defect ranks, unseen scalar/conjugation holdout, no cohomological assertion"
+}

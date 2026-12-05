@@ -1,0 +1,1 @@
+4400s2 prime=181 point=[27,22] order=195 scaled=[44,159] scaled_order=5

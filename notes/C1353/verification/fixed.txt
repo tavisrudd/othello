@@ -1,0 +1,30 @@
+field=181 root_of_unity=42 orbit=[0, 4, 1, 2, 3]
+marking=52 parameter=64 gradient_rank=210 curve=[8,70] order=195
+pair 52 0 1 0 evaluations=[24, 24, 24, 24]
+pair 52 0 2 0 evaluations=[24, 24, 24, 24]
+pair 52 0 3 0 evaluations=[24, 24, 24, 24]
+pair 52 0 4 0 evaluations=[24, 24, 24, 24]
+pair 52 1 2 0 evaluations=[0, 166, 121, 46]
+pair 52 1 3 0 evaluations=[0, 9, 18, 27]
+pair 52 1 4 1 evaluations=[0, 0, 0, 0]
+fixed 52 1 chart=[174, 152, 119] root=Some([78, 170]) edge=Some([39, 40]) scaled=Some([68, 123]) log=1 weights=[1, 4] euler=4 residue=4
+pair 52 2 3 1 evaluations=[0, 0, 0, 0]
+fixed 52 2 chart=[71, 70, 161] root=Some([77, 70]) edge=Some([86, 150]) scaled=Some([68, 58]) log=4 weights=[2, 3] euler=1 residue=4
+pair 52 2 4 0 evaluations=[0, 9, 36, 81]
+pair 52 3 4 0 evaluations=[0, 166, 151, 136]
+weighted_sum 52 3
+marking=129 parameter=116 gradient_rank=210 curve=[8,70] order=195
+pair 129 0 1 0 evaluations=[47, 47, 47, 47]
+pair 129 0 2 0 evaluations=[47, 47, 47, 47]
+pair 129 0 3 0 evaluations=[47, 47, 47, 47]
+pair 129 0 4 0 evaluations=[47, 47, 47, 47]
+pair 129 1 2 0 evaluations=[0, 176, 161, 136]
+pair 129 1 3 0 evaluations=[0, 129, 77, 25]
+pair 129 1 4 1 evaluations=[0, 0, 0, 0]
+fixed 129 1 chart=[87, 47, 178] root=Some([77, 111]) edge=Some([86, 31]) scaled=Some([68, 123]) log=1 weights=[1, 4] euler=4 residue=4
+pair 129 2 3 1 evaluations=[0, 0, 0, 0]
+fixed 129 2 chart=[29, 63, 145] root=Some([78, 11]) edge=Some([39, 141]) scaled=Some([68, 58]) log=4 weights=[2, 3] euler=1 residue=4
+pair 129 2 4 0 evaluations=[0, 129, 154, 75]
+pair 129 3 4 0 evaluations=[0, 176, 171, 166]
+weighted_sum 129 3
+weighted_trace_mod5=1

@@ -1,0 +1,15 @@
+generator U: W defect=0; quotient defect=0
+generator L: W defect=0; quotient defect=0
+generator D: W defect=0; quotient defect=0
+forms M: literal_dim=0; det_dim=1; nonzero_rank=4; radical_dim=2
+forms W: literal_dim=0; det_dim=1; nonzero_rank=2; radical_dim=0
+forms Q: literal_dim=0; det_dim=1; nonzero_rank=4; radical_dim=0
+five-times cup: rank=4; radical=W; quotient pullback exact
+Frob23 M: rank(F-I)=6; fixed_dim=0
+Frob23 W: rank(F-I)=2; fixed_dim=0
+Frob23 Q: rank(F-I)=4; fixed_dim=0
+Frob23: dual M fixed_dim=0; twisted tensor rank(F-I)=32
+point counts p=17: E=12; D=24; traces E=6,D=-6
+point counts p=23: E=21; D=27; traces E=3,D=-3
+Frob17 W: trace=4; determinant=2; discriminant=3; irreducible=true
+controls: altered map and omitted determinant twist fail equivariance

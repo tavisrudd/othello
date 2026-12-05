@@ -1,0 +1,24 @@
+{
+  "artifacts": {
+    "ergodis_rlib": "7621f6eade8a63206b18fd955977d549ccd8a754b183ac42c902ec38082ee066",
+    "evolve_runner": "0242c6dc70799ac70f67892cd0a850b1f174b54492a571881ac6a7e7bf05aae6"
+  },
+  "compiler": {
+    "commit": "59807616e1fa2540724bfbac14d7976d7e4a3860",
+    "release": "1.95.0"
+  },
+  "exact_replay_reason": "Rational cup entries, local Z5 dual lattice and discrete polarization kernel require Fraction arithmetic beyond native finite-field rank and Evolve classification interfaces.",
+  "portable_runtime": "Python standard library, tested with Python 3.14.8",
+  "sources": [
+    {
+      "bytes": 10194,
+      "path": "../../C1342/five.org",
+      "sha256": "62e8752163d00080af1e554a8f9605cf83199b6a5206dac8231e6636e481d9c4"
+    },
+    {
+      "bytes": 29841,
+      "path": "../../../papers/sym5-fano-heights/sections/arithmetic.tex",
+      "sha256": "837ba74284d43442755dd2bb565170190ccdb3df5c6e29a4674e56853236faa9"
+    }
+  ]
+}
