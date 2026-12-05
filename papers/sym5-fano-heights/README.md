@@ -6,7 +6,7 @@ Tavis Rudd · December 2026 · Draft
 
 [Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-**For the symmetric fifth power of the elliptic curve 176c2, the second derivative of the L-function at its centre matches the height determinant of two explicit algebraic cycles to 44 digits.** With $`R`$ the Beilinson–Bloch height determinant of two Fano surfaces on $`E^5`$ and $`\Omega`$ the primitive period,
+**For the symmetric fifth power of the elliptic curve 176c2, the ratio of the central second derivative of the L-function to the height determinant of two explicit algebraic cycles agrees with the rational number 1/(2¹³·11³) to 44 digits, with every geometric input to the height computation proved.** With $`R`$ the Beilinson–Bloch height determinant of two Fano surfaces on $`E^5`$ and $`\Omega`$ the primitive period,
 
 ```math
 q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
@@ -20,7 +20,7 @@ The height calculation covers both marked traces throughout the closed dyadic di
 
 ## What is proved, assumed and open
 
-- **Proved.** The only nonzero finite height entry is $`(496/45)\log 11`$, on the second diagonal. The mixed entry is proved: the models at the exceptional fibre glue to a global model with compact cup $`144`$, and the normalized mixed frame contributes $`144\log 11`$. The diagonal frames are dyadic units. With their target orders at three and eleven, transport of the two normal functions gives $`R=128422088.586074980635\ldots`$. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the $`11^3`$ in $`q_0`$.
+- **Proved.** The only nonzero finite height entry is $`(496/45)\log 11`$, on the second diagonal. The mixed entry is proved: the models at the exceptional fibre glue to a global model with compact cup $`144`$, and the normalized mixed frame contributes $`144\log 11`$. The diagonal frames are dyadic units. With their target orders at three and eleven, transport of the two normal functions gives $`R=128422088.586074980635\ldots`$. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the $`11^3`$ in $`q_0`$. The factor $`2^{13}`$ is not yet explained: it depends on the undetermined dyadic volume and global lattice data.
 - **Assumed for the exact criterion.** The arithmetic equivalence below uses the stated realization, nondegeneracy, finite-index and finiteness hypotheses.
 - **Independent of the heights.** The enclosure of $`L''(3)/(2\Omega)`$ has relative radius below $`5.08\times10^{-45}`$, and below $`3.21\times10^{-49}`$ using the companion paper's theorem $`L(3)=0`$.
 - **Open.** Rationality of $`q`$ and its exact equality with $`q_0`$.
@@ -39,7 +39,7 @@ where $`I`$ is the saturation index of the cycles, $`J=2^{j_2}5^{j_5}`$ compares
 N^2/s=2^{10+k_2+j_2}5^{j_5-1}.
 ```
 
-Since $`0\le j_5\le2`$, square order of the five-primary Bloch–Kato group would force $`j_5=1`$ if the formula holds. That value, the absolute dyadic volume and the remaining global indices and group orders are open.
+Since $`0\le j_5\le2`$, square order of the five-primary Bloch–Kato group would force $`j_5=1`$ if the formula holds. In the same way, square order of the two-primary group would force $`k_2+j_2`$ to be even; square order is less secure to assume at two than at five. That value, the absolute dyadic volume and the remaining global indices and group orders are open.
 
 ## Reproducing the results
 
