@@ -1,0 +1,240 @@
+#+title: Which reciprocal Fano fibre can support a second leading-term comparison?
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-668db6d58bc3
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+Hold the full comparison. The best analytic target in the bounded search is
+=u=3/2= (Fricke partner =18=), with elliptic model
+\(y^2=x^3-3024x-26136\). Its symmetric fifth has positive sign, full
+mod-seven elliptic image, and two concrete primes at which to try measuring
+the Fano classes. Its central order is unknown. Even the independent
+eight-digit central-value recipe asks for 1.89 billion terms.
+
+There is also a useful control with the complementary advantage.
+At =u=78/25= the two existing graph certificates specialize with independent
+rows. This gives a seven-adic Selmer lower bound of two on a different
+rational isogeny class without computing another Fano surface. Its quintic
+conductor has 53 digits. These two fibres distinguish the cost of obtaining
+geometric witnesses from the cost of testing a leading coefficient.
+
+* Ranked shortlist
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-668c4b1b7f11
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+The family has \(z=(5u^2-729)/(u^2-5)\), \(w=729/z\) and target \(E_u=C_z\).
+The square \((3u/z)^2\) trivializes the reciprocal twist. The rational
+3-isogeny identifies the rational isogeny classes at \(u,27/u\); \(-u\)
+gives the same elliptic equation and reverses the chosen transport of B.
+The rational cycles at each smooth pair are the two marking traces in the
+symmetric-fifth projector. The projector and the factors of two are units
+at seven. [[file:../C1333/report--family-scope.org][Family and cycle definitions]]
+
+The census exhausts 39,895 positive reduced fractions with numerator and
+denominator at most 256. It gives 38,030 Fricke orbits meeting the box.
+The elliptic conductors distinguish those orbits throughout this box.
+Every recorded j-invariant has a denominator greater than one, excluding
+CM. The seed orbit is excluded from the ranking. Minimal equations for both
+orientations, the exact conductors, and four native point-count controls
+are in the [[file:scan/certificate.json][census certificate]]. Minimal models
+below use the five Weierstrass coefficients.
+
+| Role | u (one orientation) | z | Minimal model or label | Elliptic conductor | Quintic conductor | Central order at 3 |
+|------+---------------------+---+------------------------+-------------------+-------------------+--------------------|
+| 1. Best full comparison candidate | 3/2 | 261 | [0,0,0,−3024,−26136] | 150336 | 317499070821433344 | Even, unknown |
+| 2. Analytic fallback | 3 | −171 | [0,0,0,26136,20555964] | 2979504 | 1060954137691780755456 | Even, unknown |
+| 3. Next positive sign by quintic conductor | 5 | −151/5 | [0,−1,0,42915,−2536895] | 1461680 | 1780126301877341580800000 | Even, unknown |
+| Independent-cycle control | 78/25 | −38655/269 | [0,0,0,17469648,186152025096] | 71159589961920 | ≈5.3443·10^52, exact below | Even, unknown |
+| Order-three control | 9/5 | 405 | 6480t1 | 6480 | 755827200000 | Odd; numerical order 3 |
+| Order-three control | 4 | −59 | 3776h2 | 3776 | 187413115437056 | Odd; numerical order 3 |
+
+The last two classes are the only nonseed orbits in the box with lower quintic
+conductor than the first choice. Odd sign excludes an order-two leading
+term. Martin and Watkins list both in their numerical quintic order-three
+row. No exact order three is needed for this exclusion. At the even-sign
+fibres the sign allows order zero. No new central value was evaluated.
+The seed itself has exact order two by Paper B.
+[[https://magma.maths.usyd.edu.au/users/watkins/papers/antsVII.pdf#page=11][Martin–Watkins, Table 7]] ·
+[[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][Paper B, analytic order]] ·
+[[file:analytic/costs.txt][PARI and SYMPOW metadata]]
+
+* How much of the Selmer argument transfers?
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-668b651208bf
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+** The analytic lead
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-668a8079d8b1
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+At =u=3/2= the reciprocal is \(w=81/29\). The curve has good ordinary
+reduction at seven with \(a_7=-1\). At 17 the native count gives
+\(a_{17}=6\), so its Frobenius polynomial has discriminant
+\(36-68\equiv3\pmod7\), a nonsquare. The residual action is irreducible.
+At 29 the curve has split multiplicative reduction, \(a_{29}=1\)
+and \(v_{29}(\Delta_{\min})=3\). The Tate parametrization therefore
+supplies a transvection modulo seven. Irreducibility gives a conjugate
+with a different fixed line. In the two-line basis the powers of these
+two transvections supply the elementary matrices over the prime field.
+The cyclotomic determinant is surjective. This checks the full
+\(\mathrm{GL}_2(\mathbf F_7)\) hypothesis of the seed method here.
+At 11 the good Frobenius gives determinant 6 modulo seven on
+\(1-F\) for the twisted symmetric fifth, excluding invariant seven-power
+torsion. [[file:control/lead-screen.txt][Exact local tests]] ·
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex][Paper B, image and local conditions]]
+
+The two smallest eligible primes for the lead in our specified screen are 167 and 223.
+The group orders are 168 and 231, each divisible by seven exactly once.
+Both primes are 6 modulo seven, the residue used by the observable graph
+at 97. The two marking pairs have square roots
+\((\pm42,\pm108)\) and \((\pm22,\pm133)\), respectively. The screen
+requires good reduction, finite split markings off the excluded chart
+values, and residue 2 or 6 modulo seven. It tests primes from 11 through
+251. For =u=3= it finds no eligible prime in that range. These are
+preconditions for a measurement. Neither row has been measured on either
+candidate. At =u=5= even the prime selection remains to do.
+
+For each candidate, two rows with unit determinant give the lower bound.
+For an integral basis one still needs the upper bound on that fibre. In
+the seed proof it uses local constraints, the class contribution in a
+specific degree-48 field and the images of its units. Full mod-seven
+image specifies the group for constructing the new field but does not
+determine its class group or unit images. The seed's exact central
+vanishing also uses a separate packet comparison and reciprocity argument.
+The generic independence theorem supplies neither conclusion at a
+specified rational point. [[file:../../papers/sym5-fano-selmer/sections/05-integral-basis.tex][How the two bounds give the basis]] ·
+[[file:../C1331/report--order-two-proof-and-dependencies.org][What the seed vanishing uses]]
+
+** A named control where the lower bound already follows
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-6689264d056d
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+Allow \(u\equiv\pm7\) independently at 23 and 97, with denominator a
+unit at both primes. Then \(z,w\) specialize to precisely the seed values.
+Proper pushforward, the split marking traces and the graph evaluations
+specialize as in the seed. At either place changing the sign of \(u\)
+composes the reciprocal transport with inversion. On the retained odd
+summand this changes only the sign of the B column at that place.
+The seed rows in local coordinates are \((0,1)\) and \((3,*)\) mod seven,
+so all four choices retain a unit determinant. This argument uses only the
+indicated entries of the seed certificate. [[file:../C1308/report--rational-pair-97.org][Specialization and measured rows]] ·
+[[file:../C1344/report.org][Sign of the reciprocal transport]]
+
+In the box, 37 oriented parameters meet this sufficient residue test. One
+is the seed, 14 have negative sign and 22 nonseed parameters have positive
+sign. The least quintic conductor in the last set occurs at \(u=78/25\).
+It reduces to \(-7,+7\) in that order. At the good prime 11 the trace is
+−6 and \(\det(1-F\mid\mathrm{Sym}^5E[7](-2))=4\bmod7\). Hence there is
+no rational invariant seven-power torsion, and the two independent
+residual classes give two independent rational seven-adic classes.
+Good reduction at seven follows from the displayed conductor. Apply
+Nizioł's good-reduction cycle-class theorem to the smooth proper model of
+\(E^5\) there, and Paper B's local vanishing away from seven, to obtain
+\(\dim H^1_f(\mathbf Q,\mathrm{Sym}^5 V_7(E)(-2))\ge2\).
+The conductor differs from 176, and the nonintegral j excludes CM.
+The upper bound and the exact analytic order are open. The more restrictive
+integral progression \(u\equiv7\bmod11155\) supplies a further independent
+control at \(-11148\) at much larger cost. [[file:transfer/ranking.txt][Signed residue search and exact conductor]] ·
+[[file:control/report.org][Integral progression controls]] ·
+[[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex][Cycle-class hypotheses]]
+
+* What the full experiment would cost
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-6688c256955c
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+| Stage | Work at u=3/2 | Relative cost and alternatives |
+|-------+---------------+--------------------------------|
+| Green transport | Carry the two family sources, three height entries and chosen frames to the new regular endpoint. Use a second continuation path and the existing CM and real-arc controls. | Low compared with the other stages. The seed mixed check used 45, 36 and 43 Taylor steps on three paths. These are seed measurements. All candidates reuse the differential system; each needs its own endpoint, path and error bounds. |
+| Finite heights | One new multiplicative prime 29 with opposite cusp valuations +1,−1, plus additive reduction at 2 and 3. Determine marked reductions, offsets and lengths before reusing the signed intersections. | One seed-shaped toric computation has 11,520 signed rows and 357,120 support values; the seed pilot estimated 1.7 core-hours per marking pair, exclusive of the geometric identification. The number of tables that transfer has not been established. At u=3 the corresponding toric prime is 19 and the elliptic curve also has bad reduction at 11. At 78/25 there are already six bad elliptic primes. |
+| Arithmetic frames | Prove which Gauss charts the target and its three projected functions meet, including at 2, 3 and 11. At 29 compare the based translations with the six- and ten-node charts. Bound any remaining content at other primes. | Main geometric uncertainty. For the lead, \(v_3(z),v_3(w)=(2,4)\), whereas the seed has \((0,6)\). At 11, \(u\equiv7\), but \(z\equiv8\) lies off the four boundary points on the exceptional line. This identifies a promising chart for checking the mixed frame. The seed's numerical frame and finite corrections cannot simply be copied. There is no defensible time bound for these comparisons. |
+| Certified \(\kappa\) | Derive local factors at 2, 3 and 29 and the normalized period on this minimal model. Certify the denominator period and the uncompleted quadratic Taylor coefficient, and independently establish central vanishing before calling it the leading one. | The first even-sign orbit needs about 3.11 billion PARI coefficients through derivative two at 19-digit settings. For u=3 and u=5 the corresponding counts are 118 billion and 3.10 trillion. The control at 78/25 has a square-root conductor scale another \(4.10\cdot10^{17}\) times that of 3/2. No comparable direct evaluation there is budgeted. |
+
+For the lead \(N_5=2^{18}3^{10}29^5\); the seed has \(2^{12}11^5\).
+At fixed gamma shape the natural summation length grows on the scale
+\(\sqrt{N_5}\), a factor 21,939 here. Merely scaling the seed's 9- and
+11-million cutoffs gives about 197 and 241 billion indices. The current
+64-bit odd-only implementation uses at least 12 bytes per odd index for
+its sieve and coefficient slots alone, implying about 1.2 and 1.4 TB in
+that layout, before large integer storage. This estimate illustrates a
+port of the seed algorithm; it gives neither a certified new cutoff nor
+a lower bound on other algorithms. Indeed, holding the seed proof's
+coefficient-tail bound fixed at contour \(c\) scales its cutoff as
+\((\sqrt{N_{5,u}/N_{5,7}})^{c/(c-1)}\) when the other tail constants and
+majorant remain valid. For \(c=43,46\) this gives about 251 and 301 billion.
+The quadrature bounds, bad factors and period must be addressed separately.
+At eight digits SYMPOW itself requests 1,890,058,240 central-value terms.
+These estimates give a reason to redesign the coefficient calculation
+before funding geometric frame work. [[file:../C1345/analytic/README.md][Seed cutoffs and error bounds]] ·
+[[file:../C1345/analytic/central_derivative.c][Memory layout]] ·
+[[file:../C1339/stage4-weights/cost.md][Measured wall-kernel cost]] ·
+[[file:../C1341/report--stage-b.org][Family and frame inputs]]
+
+* Decision gate and remaining questions
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-66875de78f5f
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+- Approve at most a bounded witness pilot at 167 and 223 on =u=3/2=:
+  check smooth specialization and recover the two rows. A unit determinant
+  makes the named fibre a lower-bound example at the smallest positive-sign
+  conductor in the scan. A zero determinant means this pair of tests did
+  not establish independence. It does not disprove independence.
+- For a basis-normalized leading term, establish a credible upper-bound
+  route as well as a resource-bounded analytic method. An exploratory
+  regulator on the span of A and B would have a weaker interpretation. Before
+  computing a regulator and recognizing a rational, specify the search
+  height and precision independently. No seed rational factor is imposed.
+- The bounded minimum need not be the minimum at arbitrary rational height.
+  A sharper global search would need an arithmetic bound on the parameters,
+  or a conductor census with a proved inverse-parameter filter.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a24497-0ca4-70ce-b9cb-2949099958df
+:ADDED: [2026-12-04 Fri 22:04]
+:END:
+
+| Question | What fixes the answer or keeps it open |
+|----------+--------------------------------------|
+| Why does the smallest elliptic conductor point to the wrong target? | The comparison needs even quintic sign, and the analytic budget follows the quintic conductor. Ordering by the elliptic conductor enforces neither condition. |
+| Can the existing graph witnesses detect a genuinely different fibre? | Yes at 78/25. The two triangular rows survive independent local sign changes. A further good Frobenius rules out a torsion explanation. |
+| What would the first new graph calculation settle at 3/2? | A unit determinant at 167 and 223 would certify two independent classes. Either a zero row or parallel rows would leave other detectors open. |
+| Could a rank-two regulator already be called a leading term? | Exact order two also needs central vanishing and a nonzero quadratic coefficient. A positive functional-equation sign permits order zero and higher even orders. |
+
+* Replay and source scope
+:PROPERTIES:
+:ID: org:01a24496-60cd-75c5-bfe0-6686b5f51e41
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+
+From the Othello root, with the Ergodis Nix toolchain and a matching
+release rlib, PARI/GP 2.17.3 and SYMPOW 2.023.7 (including its weights):
+
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#pari nixpkgs#sympow -c bash notes/C1349/replay.sh
+#+end_src
+
+=ERGODIS_RLIB= can override the default cached library.
+Native Ergodis supplies exact prime-field arithmetic for independent point
+counts and the signed residue filter. PARI supplies global minimal models,
+Tate's algorithm, symmetric-power local data and isogeny classes; SYMPOW
+gives the independent first-choice conductor, sign and cost. Python
+checks rational-parameter coverage, groups Fricke partners and compares
+the point counts. The replay checks its saved output byte for byte.
+It does not regenerate the seed Fano certificates or the seed height.
+The only external literature result on a named analytic order used here is
+the numerical comparison in Martin–Watkins, Table 7, read at table level.
+No priority claim is made.

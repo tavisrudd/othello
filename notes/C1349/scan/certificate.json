@@ -1,0 +1,483 @@
+{
+  "all_j_distinct": true,
+  "all_j_nonintegral": true,
+  "fricke_orbits_and_distinct_elliptic_conductors": 38030,
+  "full_gp_stream_bytes": 12972249,
+  "full_gp_stream_sha256": "eef515fd2ecb8cfd086a946c6ee453fefa8afceba735909dd5a803ddbb9e4bb8",
+  "height_bound": 256,
+  "positive_regular_parameters": 39895,
+  "shortlist_by_symmetric_fifth_conductor": [
+    [
+      {
+        "N": 176,
+        "N5": 659664896,
+        "a_p": [
+          -2,
+          -4,
+          6,
+          3
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 11, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "8192/11",
+        "kodaira_codes_gp": [
+          -1,
+          5
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          3,
+          1
+        ],
+        "u": "27/7",
+        "z": "-729/11"
+      },
+      {
+        "N": 176,
+        "N5": 659664896,
+        "a_p": [
+          -2,
+          -4,
+          6,
+          3
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 11, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "-199794688/1331",
+        "kodaira_codes_gp": [
+          -1,
+          7
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          -77,
+          289
+        ],
+        "u": "7",
+        "z": "-11"
+      }
+    ],
+    [
+      {
+        "N": 6480,
+        "N5": 755827200000,
+        "a_p": [
+          4,
+          -4,
+          0,
+          6
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 3, 4; 5, 1]",
+        "epsilon5": -1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "221184/125",
+        "kodaira_codes_gp": [
+          -1,
+          4,
+          7
+        ],
+        "model": [
+          0,
+          0,
+          0,
+          -72,
+          -36
+        ],
+        "u": "9/5",
+        "z": "405"
+      },
+      {
+        "N": 6480,
+        "N5": 755827200000,
+        "a_p": [
+          4,
+          -4,
+          0,
+          6
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 3, 4; 5, 1]",
+        "epsilon5": -1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "362225664/5",
+        "kodaira_codes_gp": [
+          -1,
+          -4,
+          5
+        ],
+        "model": [
+          0,
+          0,
+          0,
+          -3672,
+          85644
+        ],
+        "u": "15",
+        "z": "9/5"
+      }
+    ],
+    [
+      {
+        "N": 3776,
+        "N5": 187413115437056,
+        "a_p": [
+          -1,
+          4,
+          -6,
+          0
+        ],
+        "elliptic_conductor_factors_gp": "[2, 6; 59, 1]",
+        "epsilon5": -1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "199344128/205379",
+        "kodaira_codes_gp": [
+          -1,
+          7
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          123,
+          421
+        ],
+        "u": "4",
+        "z": "-59"
+      },
+      {
+        "N": 3776,
+        "N5": 187413115437056,
+        "a_p": [
+          -1,
+          4,
+          -6,
+          0
+        ],
+        "elliptic_conductor_factors_gp": "[2, 6; 59, 1]",
+        "epsilon5": -1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "-5619712/59",
+        "kodaira_codes_gp": [
+          -1,
+          5
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          -37,
+          101
+        ],
+        "u": "27/4",
+        "z": "-729/59"
+      }
+    ],
+    [
+      {
+        "N": 150336,
+        "N5": 317499070821433344,
+        "a_p": [
+          -1,
+          -2,
+          6,
+          -9
+        ],
+        "elliptic_conductor_factors_gp": "[2, 6; 3, 4; 29, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "50577408/24389",
+        "kodaira_codes_gp": [
+          -1,
+          -4,
+          7
+        ],
+        "model": [
+          0,
+          0,
+          0,
+          -3024,
+          -26136
+        ],
+        "u": "3/2",
+        "z": "261"
+      },
+      {
+        "N": 150336,
+        "N5": 317499070821433344,
+        "a_p": [
+          -1,
+          -2,
+          6,
+          -9
+        ],
+        "elliptic_conductor_factors_gp": "[2, 6; 3, 4; 29, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "588791808/29",
+        "kodaira_codes_gp": [
+          -1,
+          4,
+          5
+        ],
+        "model": [
+          0,
+          0,
+          0,
+          -1584,
+          24264
+        ],
+        "u": "18",
+        "z": "81/29"
+      }
+    ],
+    [
+      {
+        "N": 288464,
+        "N5": 532902062349001478144,
+        "a_p": [
+          -1,
+          4,
+          -6,
+          6
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 11, 2; 149, 1]",
+        "epsilon5": -1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "10601586688/3307949",
+        "kodaira_codes_gp": [
+          -1,
+          2,
+          7
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          -1437,
+          -13759
+        ],
+        "u": "1/3",
+        "z": "149"
+      },
+      {
+        "N": 288464,
+        "N5": 532902062349001478144,
+        "a_p": [
+          -1,
+          4,
+          -6,
+          6
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 11, 2; 149, 1]",
+        "epsilon5": -1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "618078208/149",
+        "kodaira_codes_gp": [
+          -1,
+          2,
+          5
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          -557,
+          5249
+        ],
+        "u": "81",
+        "z": "729/149"
+      }
+    ],
+    [
+      {
+        "N": 2979504,
+        "N5": 1060954137691780755456,
+        "a_p": [
+          -1,
+          4,
+          -3,
+          -3
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 3, 4; 11, 2; 19, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "73728/6859",
+        "kodaira_codes_gp": [
+          -1,
+          -4,
+          -1,
+          7
+        ],
+        "model": [
+          0,
+          0,
+          0,
+          26136,
+          20555964
+        ],
+        "u": "3",
+        "z": "-171"
+      },
+      {
+        "N": 2979504,
+        "N5": 1060954137691780755456,
+        "a_p": [
+          -1,
+          4,
+          -3,
+          -3
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 3, 4; 11, 2; 19, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "-75866112/19",
+        "kodaira_codes_gp": [
+          -1,
+          4,
+          -1,
+          5
+        ],
+        "model": [
+          0,
+          0,
+          0,
+          -60984,
+          5797836
+        ],
+        "u": "9",
+        "z": "-81/19"
+      }
+    ],
+    [
+      {
+        "N": 1461680,
+        "N5": 1780126301877341580800000,
+        "a_p": [
+          -1,
+          -2,
+          0,
+          -9
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 5, 1; 11, 2; 151, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "19272802304/17214755",
+        "kodaira_codes_gp": [
+          -1,
+          5,
+          -1,
+          7
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          42915,
+          -2536895
+        ],
+        "u": "5",
+        "z": "-151/5"
+      },
+      {
+        "N": 1461680,
+        "N5": 1780126301877341580800000,
+        "a_p": [
+          -1,
+          -2,
+          0,
+          -9
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 5, 1; 11, 2; 151, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "-40247296/18875",
+        "kodaira_codes_gp": [
+          -1,
+          7,
+          -1,
+          5
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          -5485,
+          212225
+        ],
+        "u": "27/5",
+        "z": "-3645/151"
+      }
+    ],
+    [
+      {
+        "N": 3343280,
+        "N5": 5830589177972527500800000,
+        "a_p": [
+          -1,
+          2,
+          -6,
+          0
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 5, 1; 23, 2; 79, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "-1292345344/61629875",
+        "kodaira_codes_gp": [
+          -1,
+          7,
+          2,
+          7
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          -1165,
+          140225
+        ],
+        "u": "13/5",
+        "z": "-395"
+      },
+      {
+        "N": 3343280,
+        "N5": 5830589177972527500800000,
+        "a_p": [
+          -1,
+          2,
+          -6,
+          0
+        ],
+        "elliptic_conductor_factors_gp": "[2, 4; 5, 1; 23, 2; 79, 1]",
+        "epsilon5": 1,
+        "isogeny_degree_matrix_gp": "[1, 3; 3, 1]",
+        "j": "-22166953984/395",
+        "kodaira_codes_gp": [
+          -1,
+          5,
+          2,
+          5
+        ],
+        "model": [
+          0,
+          -1,
+          0,
+          -3005,
+          64417
+        ],
+        "u": "135/13",
+        "z": "-729/395"
+      }
+    ]
+  ],
+  "trace_primes": [
+    7,
+    13,
+    17,
+    23
+  ]
+}

@@ -1,0 +1,26 @@
+#+title: Named controls from the certified progression
+
+Among the three tested non-seed progression parameters, =u=-11148=
+is the cheapest positive-sign control by both elliptic and symmetric-fifth
+conductors. Its reciprocal parameters are
+=z=621388791/124277899= and =w=10066509819/69043199=. The elliptic conductor
+is 1026284580464755903751231221737773376. The much larger symmetric-fifth
+conductor and the minimal curve equation are recorded exactly in
+[[file:progression.txt][the output]]. The other positive-sign parameter =u=11162= has larger
+conductors; =u=22317= has sign minus one. This is a comparison among these
+three inputs, not a global minimality claim.
+
+All three integers are congruent to 7 modulo 11155. The certified progression
+argument in [[file:../../C1308/report--rational-pair-97.org][the rational-pair report]] therefore supplies two independent
+rational cycle classes and non-CM for each, without new graph enumeration.
+The positive sign is compatible with even analytic order but does not certify
+vanishing, order two, or a Selmer upper bound. The enormous conductor makes
+this a lower-bound control, not a cheap analytic comparison.
+
+[[file:progression.gp][The script]] uses the shared =scan/model.gp= and PARI's =ellglobalred=,
+=ellminimalmodel=, and =lfunsympow=; no approximate functional equation was
+run. From the repository root, replay with PARI/GP 2.17.3:
+
+#+begin_src sh
+nix shell nixpkgs#pari -c gp -fq notes/C1349/control/progression.gp | diff -u notes/C1349/control/progression.txt -
+#+end_src

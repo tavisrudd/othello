@@ -1,0 +1,8 @@
+u=3/2 z=261 w=81/29 N=150336 minimal=[0, 0, 0, -3024, -26136]
+ graph-screen p=167 #E=168 z-markings=±42 w-markings=±108 p mod 7=6
+ graph-screen p=223 #E=231 z-markings=±22 w-markings=±133 p mod 7=6
+ a17=6 a29=1 v29(minimal discriminant)=3
+ torsion-test p=11 a_p=0 det(1-F) mod 7=6
+u=3 z=-171 w=-81/19 N=2979504 minimal=[0, 0, 0, 26136, 20555964]
+ only 0 eligible primes through 251
+ torsion-test p=13 a_p=4 det(1-F) mod 7=4

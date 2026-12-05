@@ -1,0 +1,63 @@
+#+title: Rational reciprocal fibre scan
+
+The bounded scan finds 39,895 positive reduced parameters of height at most
+256, representing 38,030 rational isogeny classes. Every scanned curve has
+nonintegral j and hence is non-CM. The lowest symmetric-fifth conductor
+among the nonseed classes with computed positive sign is
+317,499,070,821,433,344 at u = 3/2 and u = 18. The two cheaper nonseed
+classes have computed negative sign. See [[file:certificate.json][the certificate]] for the
+eight smallest symmetric-fifth conductors, their local elliptic reduction
+data and both models in each class.
+
+* Domain and equivalences
+
+The [[file:../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B parameter]] z = (5u² − 729)/(u² − 5) is even in u. For nonzero
+rational u, neither z nor 729/z belongs to
+{0, −27, 5, ∞}, the singular parameters of the cubic family. At
+u = 0, the reciprocal fibre is singular. The scan uses u = a/b > 0 in lowest
+terms with 1 ≤ a,b ≤ 256. This bound includes nearby low-height fibres
+and costs seconds for the complete conductor and sign census. The ranking
+is conditional on this bound.
+
+The Fricke map z ↦ 729/z becomes u ↦ 27/u. The Paper B twist
+parameter is δ = 9(5z − 729)/(z²(z − 5)) = (3u/z)². Hence the root curve
+of the Fricke fibre is rationally isomorphic to the displayed quotient
+curve E_z. The degree-three isogeny in Paper B makes E_z and E_{729/z}
+isogenous over ℚ. Different Fricke orbits in the bounded domain have
+different elliptic conductors. This proves the computed
+classes are distinct over ℚ and excludes additional scanned
+specializations of the seed class. Distinct positive parameters have
+distinct j-invariants, which also excludes nontrivial same-j twist
+coincidences within this set. PARI enumerates precisely two rational
+isomorphism classes in each shortlisted isogeny class, joined by a degree
+three isogeny. The model at u = 7 is the existing minimal model of 176c2.
+
+* Replay and scope
+
+From the Othello repository root inside =nix develop ~/src/ergodis/nix=, with PARI/GP 2.17.3, Python 3 and a
+Rust compiler compatible with the selected Ergodis build, run
+
+#+begin_src sh
+python3 notes/C1349/scan/replay.py --gp /path/to/gp \
+  --ergodis-rlib /path/to/deps/libergodis-HASH.rlib --check
+(cd notes/C1349/scan && sha256sum -c SHA256SUMS)
+#+end_src
+
+The recorded replay used Rust 1.95.0 and the release Ergodis library
+=libergodis-15be12ebd2d8da63.rlib= in the private release dependency directory.
+Supply a release library built with the abort panic strategy, with its Cargo
+dependency artifacts next to it. Omitting =--check= regenerates the compact
+certificate. The complete PARI stream is regenerated in memory and bound
+by its byte count and hash in the certificate.
+
+The GP input checks the displayed discriminant, j, reciprocal parameter
+and twist identities exactly at each enumerated value. Python separately
+enumerates rational parameters and checks the formula for z. The native
+Ergodis prime-field kernel independently counts points on each shortlisted
+minimal model at 7, 13, 17 and 23, checks against PARI and compares both
+orientations. At a prime of bad reduction it counts the points on the
+reduced Weierstrass cubic. The conductor, symmetric-fifth sign and isogeny
+degree matrices use PARI's =ellglobalred=, =lfunsympow= and =ellisomat=.
+The point-count controls check the model arithmetic. The scan determines
+central parity from the computed functional-equation sign. Exact central
+order, height and leading coefficient are outside this scan.
