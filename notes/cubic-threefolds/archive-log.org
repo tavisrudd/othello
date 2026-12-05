@@ -28,6 +28,7 @@
 - [2026-12-04 Fri 23:14] [[file:../C1351/index.org][C1351]] — Staged go: cheapest Sym^3 case t=5/2 (E conductor 39, Sym^3 conductor 59,319); archimedean source term is the gate; report notes/C1351/report.org.
 - [2026-12-04 Fri 23:24] [[file:../C1350/index.org][C1350]] — No-go for a full proved leading term at the CM fibre; go path for the psi piece; anchor identities are formal consequences of CM. Report notes/C1350/report.org.
 - [2026-12-05 Sat 01:04] [[file:../C1347/index.org][C1347]] — Under GRH (proved, Tavis): 807 certified Bach-range generators, Ergodis rank 807 on 1,403 principal rows; trivial 7-part of the degree-48 class group gives the Selmer upper bound two independently of the Hecke-value route (de01aef03). Supervisor replay passed with ERGODIS_RLIB=libergodis-bfbf9962353714c4 (the script needs ERGODIS_RLIB set).
+- [2026-12-05 Sat 13:36] [[file:../C1339/index.org][C1339]] — G1-G3 proved in the heights note (final 27f88ae37): mixed entry (cup 144, +144 log 11), all five diagonal frame specializations incl. closed dyadic disk; |q/q0-1|<5.08e-45 now unconditional on geometric inputs; fresh PDF-only referee minor revision, no gap; all bundles replayed by supervisor. Releases v0.8.0-v0.10.0.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

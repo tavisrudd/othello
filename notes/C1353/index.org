@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1353
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis/Fable review 2026-12-05 of the heights abstract: the 5 in q0's criterion is unaccounted unless J or Sha supplies an odd 5-adic valuation; C1346 eq. (2)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :ID: org:01a2450a-7127-76ce-b7ab-d546012f25dd
 :ADDED: [2026-12-05 Sat 00:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-05 Sat 13:36]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
 #+title: C1353 — Compute j_5, the primal-to-dual global index at 5 for Sym^5 176c2, and test the prediction j_5 = 1 implied by q0 (given 0 <= j_5 <= 2 and square-order Sha at 5)
 #+date: 2026-12-05

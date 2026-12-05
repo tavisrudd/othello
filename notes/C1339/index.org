@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1339
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: pursue Paper B Problem prob:heights (sec 08) after C1331 order-two proof
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-04 Fri 07:30]
   Agent: opus-5.5-medium
   Session-ID: 7dd11b84-edbd-4b13-821c-4105e51f8a43
+- Card state STARTED → DONE [2026-12-05 Sat 13:36]
+  Note: G1-G3 proved in the heights note (final 27f88ae37): mixed entry (cup 144, +144 log 11), all five diagonal frame specializations incl. closed dyadic disk; |q/q0-1|<5.08e-45 now unconditional on geometric inputs; fresh PDF-only referee minor revision, no gap; all bundles replayed by supervisor. Releases v0.8.0-v0.10.0.
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
 #+title: C1339 — Paper B heights: Beilinson-Bloch height determinant of A,B vs L''(Sym^5 E,3)/2 and the Bloch-Kato leading-term check for 176c2
 #+date: 2026-12-04
