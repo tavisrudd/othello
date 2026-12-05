@@ -23,25 +23,29 @@
 \maketitle
 \begin{center}\small Draft\end{center}
 \begin{abstract}
-Let \(A,B\) be the two Fano cycles giving an integral seven-adic Selmer
-basis for the symmetric fifth power of the elliptic curve \(176\mathrm{c}2\).
-In the scalar convention of equation~\eqref{eq:matrix}, we compute the
-finite part of their absolute Beilinson--Bloch height matrix: its only
-nonzero entry is \((496/45)\log 11\) on the second diagonal.
-The archimedean calculation transports two normal functions on a parameter
-line. The integral filtered lift bounds the source denominator, and its
-Betti class gives exact monodromy compatibility. The two marked branch derivatives are computed on semistable covers. Assuming
-the exceptional-line comparison at eleven and
-the arithmetic comparisons of the diagonal frames, we enclose
-the absolute determinant at \(R=128422088.586074980635\ldots\).
-For the primitive period \(\Omega\), put \(\kappa=L''(3)/(2\Omega)\)
-and \(q_0=1/(2^{13}11^3)\). An independent enclosure for \(\kappa\) gives,
-under the same height hypotheses,
-\(\lvert\kappa/(Rq_0)-1\rvert<5.08\cdot10^{-45}\) without using central
-vanishing. Under the finite-index realization hypotheses the two cycles
-have saturation index divisible by 180, independently of this comparison.
-The local Tamagawa factor at eleven is \(1620/1331\). The absolute dyadic
-volume, rationality of \(\kappa/R\), and exact equality with \(q_0\) remain open.
+For the symmetric fifth power of the elliptic curve \(176\mathrm{c}2\),
+let \(R\) be the absolute height determinant of its two Fano cycles and
+\(q=L''(3)/(2\Omega R)\), with \(\Omega\) the primitive period.
+Under the geometric hypotheses of Table~\ref{tab:height-status},
+\(\lvert q/q_0-1\rvert<5.08\cdot10^{-45}\) for \(q_0=1/(2^{13}11^3)\).
+The computed Tamagawa factor \(c_{11}=1620/1331\) accounts exactly
+for the \(11^3\) in this denominator.
+The only nonzero finite height entry is \((496/45)\log 11\) on the second
+diagonal. Transport of the two normal functions on the parameter line
+gives \(R=128422088.586074980635\ldots\) under the same hypotheses.
+
+Under the realization and finiteness hypotheses, the normalized
+leading-term formula holds exactly when
+\(qI^2=(810/1331)2^{k_2}Js\), where \(I\) is the cycle index,
+\(J=2^{j_2}5^{j_5}\) compares the primal and dual lattices, and \(s\)
+is the product of the Bloch--Kato group orders. The finite-index
+realizations give \(I=180N\) independently of the numerical agreement.
+At \(q=q_0\) the factors \(11^3\) cancel and \(180^2\) absorbs
+the full \(3^4\), leaving \(N^2/s=2^{10+k_2+j_2}5^{j_5-1}\).
+Since \(0\le j_5\le2\), square order of the five-primary group
+would then force \(j_5=1\) if the formula holds. The dyadic volume
+and remaining global indices and group orders are undetermined.
+Rationality of \(q\) and exact equality with \(q_0\) remain open.
 \end{abstract}
 
 \section{The finite height matrix}\label{sec:introduction}
@@ -164,6 +168,12 @@ Under G2 and G3, Proposition~\ref{prop:green-heights} encloses the
 height matrix and its absolute determinant \(R\);
 Proposition~\ref{prop:certified-kappa} then bounds
 \(\lvert\kappa/(Rq_0)-1\rvert\). Rationality and exact equality remain open.\\
+Arithmetic criterion &
+Proposition~\ref{prop:leading-term-criterion} assumes the named rank-two
+primal and dual motivic bases identified by cup polarization, rational
+finite realization, a nondegenerate height and finite index products and
+Bloch--Kato groups of finite total order. The prediction \(j_5=1\)
+also assumes \(q=q_0\), the leading-term equality and square order at five.\\
 \bottomrule
 \end{tabular}
 \end{table}
