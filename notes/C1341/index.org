@@ -96,10 +96,15 @@ about 15 minutes or 4 GiB.
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
 
-* TODO Stage B: evaluate the two branch coefficients and the frame scalar
+* DONE Stage B: evaluate the two branch coefficients and the frame scalar
 :PROPERTIES:
 :ADDED: [2026-12-04 Fri 16:55]
 :ID: org:01a24374-5149-77e3-a372-a23feb4723f2
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 19:03] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Supervisor review of Stage A (cc6da8315, 92daa7b7b): accepted. The
@@ -124,3 +129,19 @@ is fixed by two unevaluated branch coefficients.
    are reached). If (b) fails, stop.
 Budget about three hours; report heavy before any run over about 15
 minutes or 4 GiB.
+
+Stage B result, 2026-12-04. The chordal and five-cusp derivatives of
+the full trace are 75/64 and −45/64. In the CM frames the ratio is 243;
+the mixed height vanishes on the real zero arc. At the 176c2 seed the
+archimedean entries AA, AB and BB are approximately −115676.1410483,
+−959.7612197 and −1144.5797289. Only BB has a finite correction,
+(496/45) log 11. The resulting absolute regulator lies strictly between
+128422088.586074980635 and 128422088.586074980636.
+
+The prespecified comparison gives no hit at heights 10 or 100 and one
+at 1000, centered on 1/(2¹³·11³). Its agreement with the independent
+high-precision analytic approximation is numerical evidence. The exact
+rational leading-term factor remains open. The report identifies the
+geometric comparisons that warrant independent review.
+[[file-rev:3a2399000:~/src/othello/notes/C1341/report--stage-b.org][Source, frames, enclosures and interpretation]] ·
+[[file-rev:3a2399000:~/src/othello/notes/C1341/stage-b-replay.sh][Native Ergodis, SMT-LIB2 and period replays]].
