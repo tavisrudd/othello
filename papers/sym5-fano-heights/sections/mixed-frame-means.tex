@@ -104,7 +104,9 @@ with the real affine Betti jumps of
 \(-2\pi\operatorname{Im}(L_{AB}+\int J_{AB})\), with the type-II
 real logarithmic correction of Section~\ref{sec:green-continuation},
 has zero additive period around every puncture. It descends to the
-smooth parameter line.
+smooth parameter line. At each multiplicative cusp, after a real flat
+shift, the endpoint is \(O((\operatorname{Im}\tau)^{-5})\) in a local
+elliptic period ratio with \(\operatorname{Im}\tau\to\infty\).
 \end{lemma}
 \begin{proof}
 For a loop the two primitives continue by
@@ -164,6 +166,35 @@ remain bounded and the integral of \(J_{AB}\) around the circle
 is \(O(r(1+|\log r|)^5)\). Its imaginary contribution to the real
 period tends to zero. The period is independent of \(r\), so it is
 exactly zero.
+
+For the endpoint bound choose a real elliptic basis \(e,f\) with
+\(e\) invariant, \(|Q^{(1)}(e,f)|=1\), and Hodge line generated
+by \(x=f+\tau e\). On a full-turn sector at a multiplicative cusp,
+\(\tau=(h/2\pi i)\log t+O(1)\) for the positive cusp width \(h\),
+by the Tate parameter. Put \(y=\bar x\), \(Y=\operatorname{Im}\tau\).
+The invariant subspace of the symmetric fifth power is
+\(\mathbf R e^5\): invariance of a homogeneous polynomial under
+\(f\mapsto f+he\) forces independence of \(f\).
+Since \((I-M)\operatorname{Im} b_i=0\), in the shifted origin the
+primitive is \(i d_i e^5+O(|t|(1+|\log|t||)^5)\) with \(d_i\) real.
+
+In the normalized symmetric products \(x^k y^{5-k}\), let \(P_-\)
+retain the terms with \(k\le2\). The remaining terms span \(F^0\),
+so the real representative is
+\(\sigma(v)=P_-v+\overline{P_-v}\). Expand
+\[
+ e^5=(\tau-\bar\tau)^{-5}
+       \sum_{k=0}^5(-1)^{5-k}\binom5k x^k y^{5-k}.
+\]
+Pairing \(e^5\) with any such normalized product gives
+\(Q^{(1)}(e,f)^5\), since both \(x\) and \(y\) pair with \(e\)
+as \(f\) does. Thus \(Q(e^5,\sigma(i d_i e^5))=O(Y^{-5})\).
+In the fixed flat basis the entries of \(P_-\) are polynomials in
+\(\tau,\bar\tau,(\tau-\bar\tau)^{-1}\), by the same change of basis.
+They grow at most polynomially in \(Y\) on this sector. Every endpoint
+term involving a primitive remainder is consequently
+\(O(|t|(1+|\log|t||)^K)\) for some fixed \(K\), hence \(o(Y^{-5})\).
+Applying the endpoint formula to the two constant terms gives the bound.
 
 Loops about the punctures generate the first homology of the punctured
 projective line. All periods of the real differential therefore vanish,
@@ -329,8 +360,8 @@ At a multiplicative cusp the coefficients of the source in the
 flat period monomials are regular and the periods are
 \(O(1+|\log|t||)\). Thus \(dv_i\) is bounded by
 \(O((1+|\log|t||)^5)\,|dt|\). The primitives are bounded on a sector
-and the Chen differential is integrable there. The affine-split
-endpoint estimate of Section~\ref{sec:green-continuation} gives
+and the Chen differential is integrable there. The endpoint
+estimate of Lemma~\ref{lem:mixed-chen-periods} gives
 a bounded endpoint. A real flat shift changes the combined
 expression only by an additive constant in its imaginary part,
 so these estimates apply to the continued potential. This proves

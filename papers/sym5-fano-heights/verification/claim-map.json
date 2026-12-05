@@ -454,9 +454,9 @@
     "declarations": [],
     "objects": "Additive real holonomy of the total corrected mixed Chen potential on the smooth complex parameter line.",
     "hypotheses": "Actual mixed primitives with exact real affine Betti jumps, regularized good gauges, and the explicit local differential system at the multiplicative parameters.",
-    "conclusion": "Every puncture has zero real period, hence the mixed potential is single-valued.",
+    "conclusion": "Every puncture has zero real period. The potential descends, and its shifted endpoint decays as the inverse fifth power of the imaginary period ratio at each multiplicative cusp.",
     "cautions": "A bounded sector branch alone need not descend. The endpoint returns after the local affine adjustment and the circle integral of the Chen term tends to zero.",
-    "statement_sha256": "8c5e49f623beee7cd1caa4b5fd6bb21f7edac3310d056d495a65dc0e83d5d508",
+    "statement_sha256": "a05f0e70c758d9364e447f2cd95b45e57a0d8abd4731f63c4722fb3d5513dd3a",
     "terminal_sha256": null
   }
 }

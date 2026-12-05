@@ -72,10 +72,14 @@ scheme-theoretic closure of \(A\) in \(\mathbf P(V)\).
 
 This closure is flat over \(C'\): locally over a discrete valuation
 ring its defining ideal is the contraction of its generic-fibre
-ideal, so the quotient has no uniformizer torsion. Completion is flat
-and commutes with this contraction; the completed closure is therefore
-the given local model, whose flatness gives the same contraction
-property. Hence \(X\) has the required completed models and generic
+ideal, so the quotient has no uniformizer torsion. Indeed on a projective
+coordinate chart with ring \(B\) over the local ring \(R\) and
+uniformizer \(t\), the ideal is
+\(\ker(B\to B[1/t]/I_\eta)\). Tensoring this kernel sequence with
+the flat ring \(\widehat R\) gives exactly the contraction of
+\(I_\eta\widehat B[1/t]\) to \(\widehat B=B\otimes_R\widehat R\).
+The prescribed flat model over \(\widehat R\) has this same ideal,
+because its chart quotient injects into its localization at \(t\). Hence \(X\) has the required completed models and generic
 identifications. For inversion and each point translation, take the closure of the
 graph in \(X\times_{C'}X\). The same flat contraction identifies it
 over each completed trait with the graph of the local automorphism,
