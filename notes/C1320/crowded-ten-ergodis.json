@@ -1,0 +1,313 @@
+{
+  "case_count": 28,
+  "cases": [
+    {
+      "available": 2,
+      "deficiency": 0,
+      "k": 1,
+      "matching_size": 1,
+      "p": 2,
+      "saturated": true,
+      "t": 1
+    },
+    {
+      "available": 1,
+      "deficiency": 0,
+      "k": 1,
+      "matching_size": 1,
+      "p": 2,
+      "saturated": true,
+      "t": 2
+    },
+    {
+      "available": 0,
+      "deficiency": 1,
+      "k": 1,
+      "matching_size": 0,
+      "p": 2,
+      "saturated": false,
+      "t": 3
+    },
+    {
+      "available": 2,
+      "deficiency": 0,
+      "k": 2,
+      "matching_size": 2,
+      "p": 2,
+      "saturated": true,
+      "t": 1
+    },
+    {
+      "available": 1,
+      "deficiency": 1,
+      "k": 2,
+      "matching_size": 1,
+      "p": 2,
+      "saturated": false,
+      "t": 2
+    },
+    {
+      "available": 0,
+      "deficiency": 2,
+      "k": 2,
+      "matching_size": 0,
+      "p": 2,
+      "saturated": false,
+      "t": 3
+    },
+    {
+      "available": 2,
+      "deficiency": 1,
+      "k": 3,
+      "matching_size": 2,
+      "p": 2,
+      "saturated": false,
+      "t": 1
+    },
+    {
+      "available": 1,
+      "deficiency": 2,
+      "k": 3,
+      "matching_size": 1,
+      "p": 2,
+      "saturated": false,
+      "t": 2
+    },
+    {
+      "available": 0,
+      "deficiency": 3,
+      "k": 3,
+      "matching_size": 0,
+      "p": 2,
+      "saturated": false,
+      "t": 3
+    },
+    {
+      "available": 2,
+      "deficiency": 2,
+      "k": 4,
+      "matching_size": 2,
+      "p": 2,
+      "saturated": false,
+      "t": 1
+    },
+    {
+      "available": 1,
+      "deficiency": 3,
+      "k": 4,
+      "matching_size": 1,
+      "p": 2,
+      "saturated": false,
+      "t": 2
+    },
+    {
+      "available": 2,
+      "deficiency": 3,
+      "k": 5,
+      "matching_size": 2,
+      "p": 2,
+      "saturated": false,
+      "t": 1
+    },
+    {
+      "available": 3,
+      "deficiency": 3,
+      "k": 6,
+      "matching_size": 3,
+      "p": 2,
+      "saturated": false,
+      "t": 0
+    },
+    {
+      "available": 3,
+      "deficiency": 0,
+      "k": 1,
+      "matching_size": 1,
+      "p": 3,
+      "saturated": true,
+      "t": 1
+    },
+    {
+      "available": 2,
+      "deficiency": 0,
+      "k": 1,
+      "matching_size": 1,
+      "p": 3,
+      "saturated": true,
+      "t": 2
+    },
+    {
+      "available": 1,
+      "deficiency": 0,
+      "k": 1,
+      "matching_size": 1,
+      "p": 3,
+      "saturated": true,
+      "t": 3
+    },
+    {
+      "available": 0,
+      "deficiency": 1,
+      "k": 1,
+      "matching_size": 0,
+      "p": 3,
+      "saturated": false,
+      "t": 4
+    },
+    {
+      "available": 3,
+      "deficiency": 0,
+      "k": 2,
+      "matching_size": 2,
+      "p": 3,
+      "saturated": true,
+      "t": 1
+    },
+    {
+      "available": 2,
+      "deficiency": 0,
+      "k": 2,
+      "matching_size": 2,
+      "p": 3,
+      "saturated": true,
+      "t": 2
+    },
+    {
+      "available": 1,
+      "deficiency": 1,
+      "k": 2,
+      "matching_size": 1,
+      "p": 3,
+      "saturated": false,
+      "t": 3
+    },
+    {
+      "available": 0,
+      "deficiency": 2,
+      "k": 2,
+      "matching_size": 0,
+      "p": 3,
+      "saturated": false,
+      "t": 4
+    },
+    {
+      "available": 3,
+      "deficiency": 0,
+      "k": 3,
+      "matching_size": 3,
+      "p": 3,
+      "saturated": true,
+      "t": 1
+    },
+    {
+      "available": 2,
+      "deficiency": 1,
+      "k": 3,
+      "matching_size": 2,
+      "p": 3,
+      "saturated": false,
+      "t": 2
+    },
+    {
+      "available": 1,
+      "deficiency": 2,
+      "k": 3,
+      "matching_size": 1,
+      "p": 3,
+      "saturated": false,
+      "t": 3
+    },
+    {
+      "available": 3,
+      "deficiency": 1,
+      "k": 4,
+      "matching_size": 3,
+      "p": 3,
+      "saturated": false,
+      "t": 1
+    },
+    {
+      "available": 2,
+      "deficiency": 2,
+      "k": 4,
+      "matching_size": 2,
+      "p": 3,
+      "saturated": false,
+      "t": 2
+    },
+    {
+      "available": 3,
+      "deficiency": 2,
+      "k": 5,
+      "matching_size": 3,
+      "p": 3,
+      "saturated": false,
+      "t": 1
+    },
+    {
+      "available": 4,
+      "deficiency": 2,
+      "k": 6,
+      "matching_size": 4,
+      "p": 3,
+      "saturated": false,
+      "t": 0
+    }
+  ],
+  "evolve": [
+    {
+      "generation": 0,
+      "plan": {
+        "name": "evolve-g0-c0",
+        "output": "predicate",
+        "program": [
+          {
+            "name": "resident",
+            "op": "field"
+          },
+          {
+            "name": "occupied",
+            "op": "field"
+          },
+          {
+            "op": "add"
+          },
+          {
+            "name": "valency",
+            "op": "field"
+          },
+          {
+            "op": "le"
+          }
+        ],
+        "role": "diagnostic",
+        "schema": "ergodis-attack-plan-v0"
+      },
+      "result": {
+        "equivalent_to": null,
+        "evaluation": {
+          "first_false": 2,
+          "first_mismatch": null,
+          "maximum_score": 1,
+          "minimum_score": 0,
+          "outcome_hash": "961af4f1753a262b7afeeb6e9f827afe5dea31c01967490e1bbbb9093e27ff2e",
+          "output": "predicate",
+          "rows": 28,
+          "weighted_correct": 28,
+          "weighted_false_negative": 0,
+          "weighted_false_positive": 0,
+          "weighted_rows": 28,
+          "weighted_true": 9
+        },
+        "first_obstruction": null,
+        "groups": null,
+        "hash": "e57e572a8c25302c2c8cb4d580fee2a1e77520c222f40e4aae4f573c7e7a6bfb",
+        "plan": "evolve-g0-c0"
+      }
+    }
+  ],
+  "feasible_count": 9,
+  "native": "ergodis hall; complete bipartite K(k,p+1-t); matching/obstruction replayed",
+  "schema": "c1320-crowded-ten-ergodis-v1",
+  "scope": "All k=1..6, t=1..min(6-k,p+1), plus (k,t)=(6,0), at p=2,3; finite direction allocation only"
+}

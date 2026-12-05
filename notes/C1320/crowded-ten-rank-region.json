@@ -1,0 +1,62 @@
+{
+  "evolve": [
+    {
+      "generation": 0,
+      "plan": {
+        "name": "evolve-g0-c0",
+        "output": "predicate",
+        "program": [
+          {
+            "name": "occupied_outer",
+            "op": "field"
+          },
+          {
+            "name": "all_outer",
+            "op": "field"
+          },
+          {
+            "op": "lt"
+          }
+        ],
+        "role": "diagnostic",
+        "schema": "ergodis-attack-plan-v0"
+      },
+      "result": {
+        "equivalent_to": null,
+        "evaluation": {
+          "first_false": 29,
+          "first_mismatch": 30,
+          "maximum_score": 1,
+          "minimum_score": 0,
+          "outcome_hash": "f2a7077dea91dab494636b75bdcefc83a2ca2168d0a541577a56c3301103e9c5",
+          "output": "predicate",
+          "rows": 366,
+          "weighted_correct": 349,
+          "weighted_false_negative": 17,
+          "weighted_false_positive": 0,
+          "weighted_rows": 366,
+          "weighted_true": 334
+        },
+        "first_obstruction": {
+          "expected": true,
+          "features": {
+            "all_outer": 6,
+            "occupied_outer": 6
+          },
+          "id": 30,
+          "row": 30,
+          "weight": 1
+        },
+        "groups": null,
+        "hash": "0ac63d38d1dfded2f5e4281f8a6cd6408bc6ba7a636f24266d6f0277d9ae9221",
+        "plan": "evolve-g0-c0"
+      }
+    }
+  ],
+  "groups": {
+    "all_deficient": 15,
+    "all_full": 17,
+    "missing_full": 334
+  },
+  "scope": "Only the ternary orbit representatives with direct word searches; an empty outward arm suffices on this finite table."
+}

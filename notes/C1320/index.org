@@ -144,4 +144,17 @@ integral generation of the kernel by individually vanishing proper
 products; transfer to two centers bounds its exponent in general.
 Neither the quadratic-family approach
 nor the independent jet filtration settled the integral index for
-arbitrary marked lattices. Item 2 awaits the supervisor's word.
+arbitrary marked lattices.
+
+Item 2, 2026-12-05 — authorized by the supervisor after accepting
+item 1. The [[file:report--crowded-ten-small-primes.org][crowded-vertex report]]
+proves \(P=G=H\) at two and three for every ten-slot configuration
+of diameter at most three. Exact coverage includes all 3,003 dyadic
+and 19,448 ternary multiplicity records. Without a depth bound,
+unavoidable ternary crowding implies four equal slots and hence
+generation. At two exact optimal pins exist for ten distinct marks
+or one double with all other marks distinct. With fewer than five
+equal slots the remaining unavoidable crowds have demand four in
+five explicit arm profiles. The unrestricted dyadic case and the
+separating-pin integral kernel remain open after two approaches;
+item 2 is budget-spent on these remaining questions.
