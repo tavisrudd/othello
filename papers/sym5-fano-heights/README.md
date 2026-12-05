@@ -6,20 +6,20 @@ Tavis Rudd · December 2026 · Draft
 
 [Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
-**For the symmetric fifth power of the elliptic curve 176c2, the second derivative of the L-function at its centre matches the height determinant of two explicit algebraic cycles to 44 digits, conditionally on the remaining diagonal frame specializations.** With $`R`$ the Beilinson–Bloch height determinant of two Fano surfaces on $`E^5`$ and $`\Omega`$ the primitive period,
+**For the symmetric fifth power of the elliptic curve 176c2, the second derivative of the L-function at its centre matches the height determinant of two explicit algebraic cycles to 44 digits.** With $`R`$ the Beilinson–Bloch height determinant of two Fano surfaces on $`E^5`$ and $`\Omega`$ the primitive period,
 
 ```math
-q=\frac{L''(\operatorname{Sym}^5E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
+q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
 ```
 
-The comparison assumes the diagonal frame specializations that the manuscript's status table still marks as conditional; everything else in it is proved. The analytic side does not use central vanishing.
+The height calculation covers both marked traces throughout the closed dyadic disk, including its two anchor limits. The displayed analytic bound uses the functional equation and the primitive period.
 
 > To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
 ## What is proved, assumed and open
 
-- **Proved.** The only nonzero finite height entry is $`(496/45)\log 11`$, on the second diagonal. The mixed entry is proved: the models at the exceptional fibre glue to a global model with compact cup $`144`$, and the normalized mixed frame contributes $`144\log 11`$. Part of the diagonal frame specializations is proved, as listed in the status table. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the $`11^3`$ in $`q_0`$.
-- **Assumed.** The remaining diagonal frame specializations in the status table. Under them, transport of the two normal functions gives $`R=128422088.586074980635\ldots`$.
+- **Proved.** The only nonzero finite height entry is $`(496/45)\log 11`$, on the second diagonal. The mixed entry is proved: the models at the exceptional fibre glue to a global model with compact cup $`144`$, and the normalized mixed frame contributes $`144\log 11`$. The diagonal frames are dyadic units. With their target orders at three and eleven, transport of the two normal functions gives $`R=128422088.586074980635\ldots`$. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the $`11^3`$ in $`q_0`$.
+- **Assumed for the exact criterion.** The arithmetic equivalence below uses the stated realization, nondegeneracy, finite-index and finiteness hypotheses.
 - **Independent of the heights.** The enclosure of $`L''(3)/(2\Omega)`$ has relative radius below $`5.08\times10^{-45}`$, and below $`3.21\times10^{-49}`$ using the companion paper's theorem $`L(3)=0`$.
 - **Open.** Rationality of $`q`$ and its exact equality with $`q_0`$.
 
