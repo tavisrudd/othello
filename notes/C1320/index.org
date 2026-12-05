@@ -158,3 +158,24 @@ equal slots the remaining unavoidable crowds have demand four in
 five explicit arm profiles. The unrestricted dyadic case and the
 separating-pin integral kernel remain open after two approaches;
 item 2 is budget-spent on these remaining questions.
+
+Dyadic five-profile follow-up, 2026-12-05 — blocked during the first
+search preflight. The Sol worker ran the native Ergodis allocation
+checks, then Ergodis-Evolve returned =Operation not permitted (os error
+1)= on its temporary Unix control socket. The supervisor's socket-error
+stop condition applies. The attempted driver is
+=notes/C1320/dyadic-profile-native.py= (untracked); there is no completed
+Evolve receipt or new index certificate.
+
+Proved from the existing diagonal theorems while the preflight ran:
+for profile \((1;3,1,1)\) with one exterior free occurrence, the
+optimal free set has three hub copies and its complement contains
+another hub copy. The dyadic three-plus-one lift in
+[[file:report--six-pin-diagonal.org][the diagonal theorem]] gives \(D_I\subseteq P\), hence \(H=G\).
+For \((1;3,1,1)\) with two exterior free occurrences, and for
+\((1;2,2,1)\) with two exterior frees in the same arm, the same
+conclusion holds when those two vertices coincide or are comparable
+from the hub. Equality uses the two-plus-two lift with the spare hub.
+Strict comparability uses the singleton-median lift with that hub in
+[[file:report--decet-free-vertices.org][the free-vertex theorem]]. These subcases allow unbounded depths.
+The all-depth verdicts for the five complete profiles remain pending.
