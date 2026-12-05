@@ -1,0 +1,5 @@
+Joining-pair velocity: [-7*t/648 - 5/216, 0, 7*t/648 - 1/54, 7*t/648 + 5/216, 7*t/648 - 1/54]
+Independent radical v-derivatives on edge 05 and edge 45: 50388480/343 - 59626368*t/343, 78941952*t/343 + 42830208/343
+Both limiting holomorphic tangent lines agree with their own cusp star lines.
+Projected joining-pair determinant, bare duals: -1/16
+Projected joining-pair determinant, cup factor normalized: -9/4

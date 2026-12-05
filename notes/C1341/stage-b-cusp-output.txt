@@ -1,0 +1,15 @@
+A2 transverse quadratic coefficients: [-10*t/3 - 2, 2*t/3 + 4, 8*t/3 - 2]
+A2 constant smoothing derivative: 7*t/3 + 1
+A5 orbit: five independent projective cusps with isotropic cusp lines.
+Gram minor for the double-determinant component: 42*t - 72
+Chordal smoothing section is nonzero at the marked singular point.
+Normalized chordal incidence cubic coefficients: [1/72 - t/288, 17/288 - 5*t/432, 5/288 - t/864, t/288 - 1/72]
+Normalized chordal incidence cubic discriminant: 17/839808 - 7*t/1679616
+cusp pair polar: [12 - 16*t, 20*t + 12, 12 - 16*t]
+quadratic on polar hyperplane: [-1150848*t/49 - 186624/49, -622080*t/49 - 1213056/49, -622080*t/49 - 1213056/49, 528768*t/49 - 1026432/49]
+rank 3 cusp Hessian; rank 1 residual quadratic: verified
+cubic on polar null direction: 42730162036262086714979254272*t/13841287201 - 50902933237458017856497123328/13841287201
+actual pencil smoothing at cusp: 14*t/3 + 2
+corrected cubic after mixed line equations: 170920648145048346859917017088*t/13841287201 - 203611732949832071425988493312/13841287201
+both corrected cubics are four times their nonzero direct cubics; mixed terms vanish
+second actual pencil smoothing at cusp: 14*t/3 + 2

@@ -1,0 +1,279 @@
+#+title: CM diagonal scalar and the target frame
+#+date: 2026-12-04
+
+* Decision
+:PROPERTIES:
+:ID: org:01a24394-b5d9-7146-9816-52197442a36a
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Potentially good reduction supplies an independent CM frame in which the
+local diagonal ratio is exactly 243, after a common tensor power. It extends
+to a family matching the prescribed target functions to that power. The CM
+isogeny also supplies a finite algebraic formula for the scalar in any
+specified pair of CM functions. It does not determine that comparison in the
+currently specified target-normalized family frames: the family functions and
+their values or initial forms at the CM fibre have not been constructed.
+Nor does the relative identity fix the common absolute diagonal height. No
+numerical CM scalar or target height is obtained here.
+
+The target normalization is an exact prescription, not an evaluated pair of
+functions: [[file:../C1339/stage4-normalization/README.md][Stage 4 normalization]] specifies primitive divisor polynomials,
+a unique numerator line, and a dyadic scalar, but says their coefficient
+arrays and individual exponents have not been evaluated. More importantly,
+even evaluated target functions would supply only one specialization of the
+family. A choice of continuation or vertical divisor data is still required
+to define their CM specializations.
+
+* An exact norm and a local computation of its scalar
+:PROPERTIES:
+:ID: org:01a24394-b5d9-7146-9816-5218c8b4c453
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Work over an algebraic closure of the CM field at the good fibre. Let
+X = E₂₇⁵, a = γ^{×5}, d = deg a = 3⁵ = 243. The equality of the full
+marking traces and commutation with the signed projector imply the equality
+of actual divisors D_AA = a_*D_BB. For nonzero rational functions F_A and
+F_B with those divisors, the finite flat norm satisfies
+
+  F_A = c Nm_a(F_B),       c ∈ Qbar×.                         (1)
+
+Both sides have the same divisor; a proper geometrically integral variety has
+only constant invertible rational functions. If the two functions and the
+norm descend to Q, then c ∈ Q×. This is a frame-dependent scalar, not a
+consequence of the polarization multiplier alone.
+
+Equation (1) gives a concrete geometric recipe to compute c. Choose a
+nonzero tangent vector v at the identity avoiding the finitely many zero and
+pole initial cones below. For each q ∈ ker(a), let L_q be the first nonzero
+homogeneous term, as a rational function in the completed local ring, of
+F_B at q in translation-compatible local coordinates. Let L_A be the
+corresponding initial rational form of F_A at the identity. The derivative
+of a is invertible in characteristic zero; put w = (da)⁻¹v. Expansion along
+the arc tv gives
+
+  c = L_A(v) / ∏_{q ∈ ker(a)} L_q(w).                       (2)
+
+The degree of L_A equals the sum of the degrees of the L_q. The product is
+independent of the admissible v because it is the initial term of the
+function identity (1). Formula (2) includes negative orders and torsion
+points lying on zeros or poles; merely evaluating at the origin or assuming
+that every kernel point is a unit is not justified. Equivalently, choose a
+regular x away from all relevant divisors and compute
+c = F_A(x)/∏_{ay=x}F_B(y). This alternative avoids tangent coordinates but
+still needs the actual CM functions. Both expressions are exact finite
+algebraic evaluations, not an evaluated certificate here.
+
+Haar probability is preserved by the surjective isogeny, hence
+mean(log|Nm_a F_B|) = d mean(log|F_B|). With N = 3840 and the Stage 6 local
+height convention,
+
+  h∞_AA − 243 h∞_BB = −log|c|/(2N).                           (3)
+
+Thus the local diagonal test holds in these frames exactly when |c| = 1.
+The arithmetic global diagonal identity holds independently of c: local
+changes caused by c cancel over all places by the product formula, with the
+appropriate field-degree weights.
+
+* What a rigidification does and does not fix
+:PROPERTIES:
+:ID: org:01a24394-b5d9-7146-9816-5217d00b7ab3
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Fixing a tangent direction and setting L_A(v) = L_0(w) = 1 chooses a
+perfectly definite local frame, provided both initial forms are nonzero in
+that direction. By (2) the resulting c is the reciprocal of the product of
+the remaining 242 torsion initial values, with the derivative of a included.
+There is no general reason for that product to have absolute value one.
+Rigidifying the principal line at the identity therefore does not alone make
+its norm rigidification compatible with the CM isogeny: the norm line's
+fibre also sees every other point in the kernel. The principal divisor being
+zero in Pic⁰ likewise says nothing about these values.
+
+One may instead *define* F_A = Nm_a(F_B) at CM. This is a canonical relative
+frame once F_B is chosen and makes c = 1, so the local ratio follows. It is
+a valid frame choice, but it does not identify this F_A with the continuation
+of the Stage 4 target frame. If the original scalar c is computed, the
+comparison multiplier is c⁻¹; multiplying a family F_A by a base function
+with that value at CM and value one at the target realizes this relative
+normalization. Such interpolation generally changes vertical divisor and
+boundary data, which must be carried into the Poisson problem.
+
+The freedom is explicit even with fixed target specialization: multiplication
+by −z/11 is one at z = −11 and has absolute value 27/11 at z = 27. It
+changes (3) while leaving the horizontal divisor and target function fixed;
+its only zero and pole are at z = 0 and infinity. Therefore neither the
+specified target function nor a cusp-supported divisor *support* alone
+fixes c. Fixing the full divisor coefficients and a global trivialization
+could remove this freedom, but those inputs have not been calculated.
+
+* Remaining geometric route
+:PROPERTIES:
+:ID: org:01a24394-b5d9-7146-9816-5216b31e33f7
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+A decisive exact calculation would construct compatible relative rational
+functions through both fibres, specify their vertical orders and restrictions,
+then evaluate either side of (2), including the complete 243-point kernel, or
+the equivalent norm at one regular algebraic point. The result compares the
+actual target-normalized frames to the CM norm frame. It tests the *relative*
+local diagonal relation; it still leaves one absolute diagonal mean or an
+independent degeneration metric to determine. No independent absolute metric value has been identified by this check. No additional symmetry, torsion-translation cancellation, or
+identity rigidification is asserted without the required divisor data.
+
+* Fricke-balanced frames: a norm obstruction and residual freedom
+:PROPERTIES:
+:ID: org:01a24394-b5d9-7146-9816-5215eeffee67
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Let r(u) = −27/u. Then z(r(u)) = 729/z(u), r² = 1,
+r(7) = −27/7, and r fixes u₀ = 3√−3. The other lift of the reciprocal
+involution differs by the deck sign; diagonal divisors are unaffected.
+On the common smooth open, the reciprocal transport identifies the root
+curve R_z with the target E_w at r(u). Composing its inverse with
+φ_z:R_z→E_z gives a degree-three elliptic isogeny; its fifth power a_u has
+degree 243. Since signs, permutations, addition and inversion commute with
+this product isogeny, the actual divisor identity is
+
+  D_AA(u) = (a_u)_* D_BB(r(u)).                               (4)
+
+Consequently the one-way prescription
+
+  F_A(u) = Nm_{a_u} F_B(r(u))                                (5)
+
+is a well-defined rational family frame whenever the generic F_B exists.
+At the fixed CM fibre, (5) gives c = 1 in (1) by construction. This is a
+genuine global divisor identity and a relative frame choice; it is not an
+independent calculation of the absolute diagonal height.
+
+There is an arithmetic compatibility condition when imposing *both*
+pre-existing target functions over Q. Suppose a tentative rational F_B has
+already been scaled to specialize to the desired F_B at u = 7, and its
+norm in (5) specializes at u = 7 to k times the desired F_A, with k ∈ Q×.
+As the divisor at r(7) is fixed, any other rational function there is a
+rational scalar multiple. A base rescaling b with b(7) = 1 changes the
+norm at the target by b(r(7))^243. Thus this construction meets both target
+frames over Q exactly when k⁻¹ is a 243rd power in Q×. When it is, rational
+interpolation can prescribe b at the two distinct rational orbit points.
+A scalar extension or rational tensor powers can change this conclusion,
+but require an explicit descent and normalization; one cannot assume those
+without checking them. This criterion also assumes that the functions have
+been made regular and nonzero as rational restrictions at both fibres, with
+any vertical orders separately recorded.
+
+Even if that condition holds, (5) plus both target frames leaves an absolute
+CM scalar free. Explicitly put
+
+  b(z) = 1 + (z + 11)(11z + 729)/38988.
+
+Then b(−11) = b(−729/11) = 1 and b(27) = 2. Replace F_B(u) by
+b(z(u)) F_B(u) and F_A(u) by b(z(r(u)))^243 F_A(u). Equation (5) and both
+individual target functions remain unchanged, but the BB and AA CM heights
+shift respectively by −log 2/(2N) and −243 log 2/(2N). The new zeros and
+poles of b add the corresponding vertical divisor currents; after taking
+the norm their coefficients are multiplied by 243 and transported by r.
+Thus an exact balanced relative frame still needs boundary data or an
+absolute metric anchor.
+
+The reverse norm must not be assumed to be a second copy of (5). At the CM
+fibre a² = [−3] on each elliptic factor, so imposing both F_A = Nm_a F_B
+and F_B = Nm_a F_A would force the strong divisor identity
+D_BB = [−3]_*D_BB. Even a proposed second relation with a 243rd power would
+require [−3]_*D_BB = 243 D_BB. Neither follows from the polarization
+projection formula. For comparison, on an elliptic curve the divisor of
+x−x(P) is (P)+(−P)−2(O), whose pushforward by [3] has support at ±3P and O,
+not generally at ±P and O. Norms transport actual divisors; a relation of
+height classes does not make those divisors equal. A two-way theta or norm
+identity would need its own correction function and scalar, which are not
+computed here.
+
+The leading-form formula (2) remains the concrete independent test of any
+candidate balanced construction. It requires the translated initial forms at
+all 3-torsion kernel points. No universal value follows from rigidification
+at the identity: theta distribution identities include a choice of theta
+trivialization and torsion factors, and the actual divisor's translated
+values must still be supplied. The norm prescription (5) yields c = 1
+because it defines the frame that way; treating this as an independent
+calculation of the target frame scalar would be circular.
+
+* Independent CM frame from potentially good reduction
+:PROPERTIES:
+:ID: org:01a24394-b5d9-7146-9816-5214c6a948c1
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+There is a second normalization that does not impose the norm equation.
+The [[file:../C1333/report--self-reciprocal-fibre.org][CM fibre calculation]] gives j(E₂₇) = 54000, an algebraic integer.
+Therefore E₂₇ has potentially good reduction at every finite place of
+K = Q(√−3). For each place v, the canonical probability measure on X is
+the Dirac measure at its potentially good Berkovich Gauss point. Normalize
+its valuation v_G to extend the chosen valuation on K. If F is a nonzero
+rational function on X, v_G(F) is rational, independent of the finite
+extension used to acquire good reduction, and zero at all but finitely many
+places: spread the curve and function over a suitable open of the integers.
+
+Take arbitrary K-rational CM functions F_A and F_B of the actual divisors.
+Clear the finitely many denominators in both sets of Gauss valuations and
+then take a common further positive power so that the resulting fractional
+ideals are principal. There exist m > 0 and λ_A, λ_B ∈ K× with
+
+  G_A = λ_A F_A^m,  G_B = λ_B F_B^m,
+  v_G(G_A) = v_G(G_B) = 0  for every finite v.                 (6)
+
+Equivalently, in a rational tensor power of each principal divisor line the
+canonical finite local means are zero. The λ values need not be rational;
+principalizing over K is sufficient. If the original functions descend to
+Q, one can instead use the unique factorization of rational fractional
+ideals, after clearing valuation denominators, provided the Gauss values at
+places over a rational prime agree. The K construction avoids assuming this.
+
+The product CM isogeny a extends after a common finite local extension to
+an isogeny of good abelian schemes. Its special-fibre map is finite and
+surjective even in residue characteristic 3. The inverse image of the
+special-fibre generic point is the single generic point of the integral
+source special fibre; the associated extension of Gauss valuations is unique.
+The norm valuation formula consequently gives
+
+  v_G(Nm_a G_B) = 243 v_G(G_B) = 0.                           (7)
+
+This argument uses the field norm and the full generic degree; it does not
+assume the special-fibre isogeny is separable. By divisor functoriality,
+G_A = c_good Nm_a G_B for c_good ∈ K×. Equations (6) and (7) imply
+v(c_good) = 0 for every finite place. Hence c_good is a unit of the imaginary
+quadratic field K; every unit has complex absolute value 1. In fact the
+units of Q(√−3) are its six roots of unity. Thus the independently selected
+finite-place frames satisfy
+
+  mean∞(log|G_A|) = 243 mean∞(log|G_B|).
+
+After division by m and the fixed height multiplier, the CM local diagonal
+ratio follows. This result determines a relative scalar's absolute value;
+it does not evaluate either diagonal mean.
+
+To incorporate the target, start with generic family functions, raise both
+to m and clear their vertical orders at u₀ = 3√−3 and u = 7. Their nonzero
+restrictions have the required horizontal divisors and hence differ from
+G_A,G_B at u₀ and from the prescribed target functions to the mth power at
+7 by scalars in K×. For each diagonal separately, the Chinese remainder
+theorem on K[u], equivalently affine interpolation at these two distinct
+K-rational points, supplies a base rational function taking the required two
+nonzero scalar values. Thus there is a pair of family Q-line frames matching
+both the independently normalized CM functions and the target frames. This
+constructs a compatible family after a common tensor power; it does not show
+that an earlier unspecified family frame already had |c| = 1.
+
+Interpolation can introduce horizontal base zeros and poles, hence vertical
+divisor currents and changes to boundary coefficients. The norm-preserving
+balanced deformation above remains possible if its base factor is a unit at
+all finite CM places; over K that only changes the CM scalar by a root of
+unity and cannot move the absolute value. More general deformations such as
+the displayed factor with CM value 2 leave the target fixed but violate the
+finite-place normalization. To transport the independently anchored CM
+heights to the target, the full vertical divisor and all boundary terms of
+the chosen interpolating frames still have to be computed. The construction
+is an existence proof, not a numerical comparison with a previously fixed
+family frame.

@@ -1,0 +1,170 @@
+#+title: Zero diagonal anchors in the smooth polynomial model
+
+The reciprocal deck action gives two actual cycle cancellations.
+The AA divisor specializes to zero at \(u=\infty\), where
+\(z=5\), and the BB divisor specializes to zero at \(u=0\),
+where \(z=729/5\). In rational frames whose regularized functions
+restrict to one at these fibres, both archimedean anchors and
+all their finite-place means are zero. One can impose both
+conditions along with the target frames and the CM norm condition.
+The base functions used to make these choices contribute to the
+vertical divisor in a Green reconstruction.
+
+* Cancellation as cycles
+:PROPERTIES:
+:ID: org:01a24394-b5e5-774c-8531-9665e409367e
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Let \(\jmath(u)=-u\), let \(\iota=[-1]\) on the target abelian
+fivefold, and let \(V_A,V_B\) be the unprojected full trace
+cycles on the generic fibre. The first trace is pulled back from
+the \(z\)-line, so \(\jmath_*V_A=V_A\). The second trace
+uses the reciprocal twist \(c=3u/z\). Under \(\jmath\), the
+isomorphism \((x,y)\mapsto(x/c^2,y/c^3)\) is composed with
+elliptic inversion. Thus \(\jmath_*V_B=\iota_*V_B\) as
+cycles, with multiplicities. These comparisons use the actual
+transported surface traces. [[file:../C1339/report--family-height-probe.org][Full trace and reciprocal transport]].
+
+The polynomial model with \(T=u^2-5\), \(L=5u^2-729\) and
+\(M=L+27T\) is even in \(u\). At \(u=0\) it is smooth,
+since \(T L^3 M^2\) is nonzero there. Deck acts by the
+identity on that special fibre. At infinity put \(r=1/u\).
+The minimal coordinates are \(x_\infty=r^2x\) and
+\(y_\infty=r^3y\), and \(r^{12}T L^3 M^2\) is a unit.
+Thus this fibre is also smooth, over \(\mathbf Q\). Deck
+fixes \(x_\infty\) and reverses \(y_\infty\), hence acts
+by inversion there. [[file:picard-fuchs.org][Polynomial model at zero and infinity]].
+
+Take the scheme-theoretic closures of the generic cycle
+components over each local discrete valuation ring in the
+smooth proper model. Each closure of an integral component of the
+generic fibre is flat over the ring because its structure
+sheaf is torsion-free over the base. Its cycle specialization
+is the special fibre with the refined fibre multiplicities.
+Specialization commutes with the group automorphisms, since
+they extend to the model and preserve the special fibre.
+The two deck comparisons therefore give
+\[
+ (V_A)_\infty=\iota_*(V_A)_\infty,\qquad
+ (V_B)_0=\iota_*(V_B)_0
+\]
+in the group of cycles. The second equality uses identity
+deck action on the target at zero. This argument requires
+no identification of the central Fano scheme with \(W_2\).
+It also gives zero in rational Chow after applying the
+signed projector, since the central inversion has character
+\(-1\).
+
+Let \(\mathcal A=\sum_g\chi(g)g_*\) and
+\(T_{ii}=m_*(V_i\times\mathcal A V_i)\), where \(m\) is
+addition. The closures of the factors are flat, so the
+specialization of their cycle product is the product of the
+specializations. Addition is proper and commutes with refined
+fibre pullback. The pushforward over the local base is the
+closure of the generic pushforward. Each source component
+dominates the base, and a component whose generic image
+drops dimension contributes zero by the cycle pushforward
+rule. Consequently \((T_{AA})_\infty=(T_{BB})_0=0\).
+The same cancellations hold for \(D_{ii}=T_{ii}+\iota_*T_{ii}\).
+[[https://grothendiecksga.com/read/sga6/en/X-7.html][Specialization of cycles]].
+
+* Specializing the functions and the local means
+:PROPERTIES:
+:ID: org:01a24394-b5e5-774c-8531-966476723ef1
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Write \(s=r\) at the AA anchor and \(s=u\) at the BB anchor.
+For a rational family function \(f_{ii}\) whose generic
+divisor is \(D_{ii}\), let \(m\) be its valuation along
+the special fibre. Then \(g=s^{-m}f_{ii}\) has valuation
+zero there. Its specialization \(g_0\) is a nonzero rational
+function on the special fibre. The divisor of \(g_0\) is
+the refined restriction of the horizontal divisor, which
+is zero by the cycle calculation. The smooth proper
+geometrically integral fibre is defined over \(\mathbf Q\),
+so \(g_0=c_i\in\mathbf Q^\times\). Dividing by \(c_i\)
+chooses the anchor frame \(g_0=1\). On the exact special
+fibre its mean is zero against probability Haar measure
+at every place, irrespective of reduction type at any
+finite prime. This computes finite means of the specialized
+functions.
+
+For the archimedean limit, the abelian scheme about each
+anchor is smooth and its Haar form varies smoothly. Use a
+finite analytic atlas on the family near the compact special
+fibre. Locally express \(g=a/b\) with holomorphic numerator
+and denominator whose restrictions are both nonzero as
+holomorphic functions. Such expressions exist after cancelling
+the common power of \(s\) because the generic fibre valuation
+of \(g\) at \(s=0\) is zero. In smaller coordinate charts
+holomorphic convergence gives
+\(\log|a_s|\to\log|a_0|\) and
+\(\log|b_s|\to\log|b_0|\) in local \(L^1\). This follows
+from plurisubharmonic compactness and uniform convergence
+away from the zeros of the limit, or from local Weierstrass
+preparation. A partition of unity and the smooth Haar density
+give convergence of the means to \(\log|c_i|\).
+Thus in the original family frame,
+\[
+ \lim_{s\to0}\left(
+ h_{ii}^\infty(s)+\frac{m}{2N}\log|s|\right)
+ =-\frac{\log|c_i|}{2N},
+\]
+and this regularized value is zero in the \(c_i\)-normalized
+frame. No continuity of an integral in the parameter at a
+finite place is needed for the specialized finite means.
+[[file:curvature.org][Haar normalization]].
+
+* Compatible frames and the Green constants
+:PROPERTIES:
+:ID: org:01a24394-b5e5-774c-8531-966322c12512
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+At the target \(u=7\), division by its base parameter to the
+vertical order first gives each regularized function there.
+The ratio to the specified Stage 4 target function is a
+nonzero rational scalar if the divisors specialize as in
+Stage 6. At the CM point \(u^2+27=0\), the regularized
+functions satisfy \(f_{AA}=c_{\rm CM}\operatorname{Nm}_a f_{BB}\)
+with \(c_{\rm CM}\in\mathbf Q(\sqrt{-3})^\times\). Here
+\(a\) is the fifth product of the degree-three endomorphism.
+One can prescribe value \(c_{\rm CM}^{-1}\) for the AA
+frame multiplier and value one for BB at the CM point to
+obtain the relative CM normalization. At the respective
+diagonal anchors prescribe \(c_i^{-1}\), and at the target
+prescribe the scalar that matches the specified function.
+
+These scalar conditions are simultaneous rational interpolation.
+First clear any vertical order at the finitely many named closed
+points by multiplying by powers of their local parameters,
+represented by rational functions with the required orders.
+The resulting regularized specializations determine the
+nonzero scalar values above. Choose a rational coordinate
+\(v=1/(u-a_0)\) with \(a_0\) distinct from all the marked
+points, so even infinity is a finite point in \(v\).
+The relevant residue field values lift by the Chinese
+remainder theorem in \(\mathbf Q[v]\), including the
+quadratic CM value. The interpolation polynomial is a
+unit at all prescribed points. This yields zero diagonal
+anchors and the CM ratio while preserving the chosen
+target normalizations. It is an existence statement for
+frames. Computing the scalars, and the orders from the
+interpolation, requires the family functions or their
+specializations. [[file:stage-b-frame.org][CM norm scalar]].
+
+For a particular Green potential \(U_{ij}\) with the
+curvature and all vertical and boundary coefficients of
+these same frames, the two diagonal additive constants
+would be \(-U_{AA}^{\rm reg}(\infty)\) and
+\(-U_{BB}^{\rm reg}(0)\). The CM relation can check the reconstruction against its
+prescribed frame data. Imposing it in the interpolation gives
+no independent validation of the frame comparison. An interpolation multiplier
+need not be a unit away from the named fibres. Its
+divisor and logarithmic terms enter the Green data.
+Thus the zero anchors supply the two missing diagonal
+constants once that data is fixed. They do not by
+themselves identify the boundary data for a previously
+chosen target-normalized frame.

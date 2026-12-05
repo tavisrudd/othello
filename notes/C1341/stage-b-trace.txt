@@ -1,0 +1,2 @@
+Contraction -25/24; marked jets 75/64, -45/64
+Leading coefficient 223948800000; value at 27 1346200212461322240; ratio 3756997728/625

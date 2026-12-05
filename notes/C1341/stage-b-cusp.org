@@ -1,0 +1,356 @@
+#+title: Joining-line deformation at the five-cusp fibre
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a24394-b5a9-76c1-a547-ca9c571ad583
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+The actual cusp-pair joining line has a rank-one leading normal direction at
+each endpoint. On the sixth-root smoothing cover, the leading line motion is
+of order r² and is controlled by one parameter at each cusp. After solving the mixed line equations, the next endpoint equations have
+nonzero cubic, quadratic and smoothing terms. An implicit-function argument
+lifts generic points of their product to smooth nearby Fano lines; it does not compute the marked edge
+maps or the second jet of the projected Fano normal function.
+
+For a *conditional* central model consisting of translated coordinate
+products E_i × E_j in E⁵, no surface cycle can be supported solely on their
+pairwise intersections: these have dimension at most one. This eliminates
+such a correction to the central two-cycle, not deformations near the
+intersections or exceptional components mapping onto surfaces.
+
+* Exact joining-line normal directions
+:PROPERTIES:
+:ID: org:01a24394-b5a9-76c1-a547-ca9b7918a380
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Take the cusp parameter t with 7t² + 3t + 9 = 0 and the actual cubic
+F = p₃ + t g₃. The [[file:stage-b-limits.org][five-cusp calculation]] gives five independent
+cusps p₀,…,p₄ forming a coordinate basis. Since each is a singular point,
+the cubic in these five projective coordinates has no monomial X_i³ or
+X_i²X_j; it is a sum of squarefree cubic monomials. Hence every line
+L_ij = P(span(p_i,p_j)) lies on the singular cubic. For the representative
+ordered pair (0,1), the exact [[file:stage-b-cusp-check.py][Hessian check]] works in
+Q[t]/(7t² + 3t + 9). It uses the actual PSL₂(F₅) orbit of the marked
+triple and the actual orbit of five cusps, rather than a generic cubic.
+
+Use X₀ = λ, X₁ = μ and X₂,X₃,X₄ transverse to L₀₁. Suppose a line in
+the weighted smoothing, F_r = F₀ + r⁶G + O(r¹²), has a bounded expansion
+
+  (X₂,X₃,X₄) = r²(A λ + B μ) + O(r³).
+
+A scalar unit in the relation between r⁶ and t−t₀ only rescales G. At order
+r², the λ²μ and λμ² coefficients impose c·A = c·B = 0, where the exact
+polar vector is
+
+  c = (12 − 16t, 12 + 20t, 12 − 16t).
+
+The Hessian at p₀ has rank three in the four-dimensional affine tangent
+space; the p₁ direction is isotropic and its polar is c. Restrict the
+quadratic form to c⊥ in the three transverse coordinates. Its matrix has
+rank one. Thus, for the λ³ coefficient to vanish at order r⁴, A must lie
+in the one-dimensional radical of that binary quadratic. The exact check
+computes this radical and finds that the cubic on it is nonzero. The same
+holds at the other endpoint: the faithful A₅ action on the five cusps is
+two-transitive, and carries any ordered pair to any other.
+
+The check also finds G(p₀) = 14t/3 + 2 ≠ 0 in these coordinates. To
+handle the mixed equations, write Q₀ and Q₁ for the transverse Hessian
+matrices at the two cusps and T for the restriction of F₀ to the transverse
+three-space. If A is the first radical then Q₀A = αc. Write the order-r⁴
+coefficient on λ as E. The order-r⁴ mixed equation gives
+
+  c·E = −AᵀQ₁A/2 − AᵀQ₀B = −AᵀQ₁A/2,
+
+because B lies in c⊥. Consequently the λ³ equation at order r⁶ is
+
+  (T(A) − α AᵀQ₁A/2) + Q₀(C,C)/2 + G(p₀) = 0,
+
+where C is the order-r³ coefficient on λ. The correction is essential:
+E need not lie in c⊥. The exact field calculation proves that, for the
+chosen radical vector, the corrected cubic is four times T and nonzero.
+The analogous statement holds for the other endpoint. The only component
+of C that enters the quadratic is its coefficient y along a nonradical
+vector in c⊥. Thus each endpoint equation is an elliptic cubic
+C_i a_i³ + Q_i y_i² + G(p_i) = 0 with all three coefficients nonzero.
+The two endpoints decouple at this order, and each smooth completion has
+j = 0.
+
+This necessary calculation also gives a local lifting theorem at generic
+endpoint pairs. Choose radical vectors n₀,n₁, nonradical vectors v₀,v₁ in
+c⊥, and e with c·e = 1. Parametrize the line graph by
+
+  r²(a n₀ λ + b n₁ μ) + r³(y v₀ λ + z v₁ μ)
+    + r⁴(h e λ + k e μ).
+
+Let h,k,y,z depend analytically on r,a,b. Divide the two mixed line
+equations by r⁴ and the two endpoint equations by r⁶. The divisibility is
+an identity in this parametrization, using the polar and radical equations.
+At r = 0 the mixed equations solve h,k; after this elimination the endpoint
+equations are the independent cubics above. At points with y z ≠ 0 their
+Jacobian in h,k,y,z is invertible. The analytic implicit function theorem
+therefore gives a unique nearby line for every generic pair of endpoints and
+a convergent local family over r. This establishes ten such local surface
+families by A₅ symmetry. It does not by itself identify their closures,
+multiplicities, or images under the limiting Abel map.
+
+The leading embedded line motion is explicitly
+r²(a n₀ λ + b n₁ μ), where n₀ and n₁ are the two exact polar radicals in
+the chosen chart. Its order in these projective coordinates does not by
+itself give the order of the Abel–Jacobi normal function: the relative edge
+maps, their limiting translations, the normalized period frame and the
+projector must also be computed. The desired second jet is still open.
+
+* Intersection support and the remaining correction
+:PROPERTIES:
+:ID: org:01a24394-b5a9-76c1-a547-ca9a037d670c
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Suppose, as a separate hypothesis, that the central maps into J₀ = E⁵ are
+translated coordinate products S_ij = a_ij + E_i × E_j. For distinct
+pairs, S_ij ∩ S_kl is empty or a translate of E_{intersection of the two
+index sets}; hence its dimension is at most one. Any algebraic two-cycle
+whose support is contained in the union of these intersections is zero as a
+cycle on J₀. Likewise a two-dimensional exceptional component mapping into
+that union has zero proper pushforward as a two-cycle. This bound requires
+both the asserted central maps and actual support in the intersections.
+
+It does not control a first-order normal displacement of a product component,
+or a limiting contribution from an exceptional surface whose image is a
+surface elsewhere. Even two families of embedded subvarieties with the same
+central image can differ to first order by a normal vector field. The
+specialized minimal cohomology class and the pairwise support bound therefore
+cannot determine the derivative of the relative Fano extension. The missing
+measurement is the first nonzero displacement in the actual five marked edge
+maps, followed by the signed projector and the normalized period comparison.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a24394-b5a9-76c1-a547-ca993a3231fb
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+#+begin_src sh
+uv run --with sympy==1.14.0 python notes/C1341/stage-b-cusp-check.py | cmp - notes/C1341/stage-b-cusp-output.txt
+sha256sum -c notes/C1341/stage-b-cusp.sha256
+#+end_src
+
+The checker imports the existing cusp-coordinate checker, reconstructs the
+marked ten-triple orbit, verifies the rank-three cusp Hessian, both rank-one
+restricted quadratics, the corrected nonzero radical cubics and the actual
+smoothing constants.
+All calculations are exact in the indicated quadratic field. The bundle is
+local and uncommitted; no second-jet value or independent computational
+replay is claimed.
+
+* Conditional completion from the minimal cohomology class
+:PROPERTIES:
+:ID: org:01a24394-b5a9-76c1-a547-ca98b0efd32e
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+The ten local families supply a concrete route to the desired global cycle,
+but one further property of the limiting edge maps is essential. Assume
+that a compact-type limiting Abel map is defined and that each of these ten
+families has a generically rank-two image in J₀ = E⁵. The tangent plane to
+a smooth Fano surface under its Abel map is the two-plane represented by
+the corresponding cubic line in the canonical Hodge frame. In the limiting
+frame given by cusp evaluations, the joining line limits to the coordinate
+plane spanned by the two endpoint cusp directions. Thus, provided the
+Gauss-map identification extends compatibly and no rank is lost, the image
+of the pair family has that fixed tangent plane. A closed irreducible
+analytic surface in an abelian variety with a fixed tangent plane is a
+translate of a two-dimensional abelian subvariety: local integration of the
+constant tangent distribution gives an open subset of a translate, and
+compactness closes it. Here the tangent plane is that of E_i × E_j, so the
+image is a translate of that product.
+
+Write θ_i for the degree-one polarization from the ith factor and
+θ = Σ θ_i. The minimal Fano class is θ³/3! = Σ_{|I|=3} ∏_{i∈I} θ_i.
+For a surface Z the intersection number [Z]·θ_i·θ_j is the degree of its
+projection to E_i × E_j when dominant, and zero otherwise. The minimal class
+therefore has degree exactly one for every pair. If each of the ten local
+families has a rank-two coordinate-product image, each contributes a
+positive integer degree to its own pair, so every contribution is exactly
+one, with multiplicity and mapping degree one. Any remaining effective
+surface cycle has zero θ²-intersection and must vanish by ampleness. Under
+these hypotheses the central effective cycle is exactly the ten translated
+coordinate products.
+
+The missing point is the rank-two extension of the *actual marked Abel or
+edge map*. A fixed limiting Gauss plane is an assertion about tangents of
+nearby surfaces; it does not itself preclude the limiting map collapsing a
+surface. The ten local line families and the minimal total cohomology class
+also do not by themselves show that some one of them has nonzero limiting
+area: a different limiting component could carry the total class. A₅
+symmetry propagates noncollapse of one pair to all ten, but does not supply
+it. Establishing the required nonzero differential in the normalized Hodge
+frame is the remaining geometric gate.
+
+* Why the local line motion does not yet give a vanishing first jet
+:PROPERTIES:
+:ID: org:01a24394-b5a9-76c1-a547-ca9748b598ef
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+On compact subsets of each generic chart the constructed lines have
+Plücker coordinates L_ij + O(r²). Thus their ordinary projective normal
+velocity at r = 0 is zero. The height normal function, however, depends on
+the derivative of the marked edge maps in a degenerating Hodge frame and on
+the global cycle, not on the unrescaled line coordinates alone. No estimate
+here identifies these normalizations or controls neighborhoods where the
+local charts collide.
+
+Pointwise O(r²) away from a collision does not by itself justify exchanging
+a first derivative with integration. For a simple real two-dimensional
+cutoff model, on the unit disk define
+
+  f_r(z) = r²/(|z|² + r²)^(3/2),  r > 0.
+
+At each fixed z ≠ 0 this is O(r²), but its area integral is
+2πr − 2πr²/sqrt(1+r²), which has nonzero right derivative at zero. This is
+not a model asserted for the actual algebraic family; it demonstrates the
+missing uniform integrability estimate. A valid zero-jet argument would need
+an explicit bound on the actual pulled-back forms or currents through the
+pairwise collision neighborhoods, in addition to the normalized edge-map
+calculation and a precise treatment of the limiting chain.
+
+* Central-fibre type cutoff and the remaining family estimate
+:PROPERTIES:
+:ID: org:01a24394-b5a8-72e3-b8a5-1d5d4622a618
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+Assume the conditional coordinate-product description above, and let Z be
+the finite union of its incidence elliptic curves and intersection points.
+There is a type-compatible cutoff for a closed test form on the *central*
+product torus. Choose a sufficiently small product tube U_i around each
+coordinate elliptic curve. It has the form E_i × Δ⁴. Tubes of disjoint
+curves can be made disjoint; the intersection of tubes around distinct
+coordinate directions is a polydisc near their unique intersection. At a
+multiple intersection choose the radii so the relevant pairwise
+intersections are the same polydisc. The intersection of a new tube with
+the preceding union is then a disjoint union of polydiscs.
+
+For the coherent sheaf Ω³, H²(U_i,Ω³) = 0: projection to E_i is a Stein
+morphism and a coherent sheaf on a complex curve has no cohomology above
+degree one. Intersections are Stein. Induction using Mayer–Vietoris gives
+H²(U,Ω³) = 0 for the union U of these tubes. Thus, by the Dolbeault theorem,
+any smooth closed (3,2)-form α on J₀ has α = ∂̄β on U for a smooth
+(3,1)-form β. Choose χ supported on U and equal to one near Z. The closed
+form
+
+  α′ = α − d(χβ)
+
+has the same de Rham class, and its (3,2) part vanishes near Z. Its remaining
+new (4,1) part need not vanish. This is harmless for a first variation of a
+complex surface: contraction of a (4,1)-form with either the holomorphic
+or antiholomorphic part of a velocity restricts to zero by type. The change
+in a five-chain integral is the boundary integral of χβ, which is zero on
+each complex surface because β has type (3,1). In particular this argument
+does not confuse a cohomologically harmless representative change with a
+harmless Abel–Jacobi boundary term.
+
+This proves the central cutoff, including triple points, for the conditional
+coordinate union. To use it for the actual degeneration, one must also
+control the *family*: construct such (3,1) primitives on a common tube for
+the nearby possibly nonsplit abelian fibres, or bound the error of a smooth
+type-preserving extension. Merely projecting a smooth extension of β to
+(3,1) leaves an O(r) residual (3,2) form; without a uniform bound on the
+velocity-current mass near Z this need not give a zero first derivative.
+The local O(r²) line calculation supplies no such mass bound. A proof also
+requires properness and smooth control of the resolved family away from Z,
+and exclusion of additional two-dimensional images there. Hence the
+central cutoff is an exact reduction, not yet a proof that collisions make
+no contribution to the Fano jet.
+
+* Product-coordinate cutoff and a conditional zero-jet criterion
+:PROPERTIES:
+:ID: org:01a24394-b5a8-72e3-b8a5-1d5c82cdd542
+:ADDED: [2026-12-04 Fri 17:22]
+:END:
+
+On the conditional coordinate-product central fibre there is a stronger
+cutoff that removes the family-primitive gap above. Write
+J₀ = E₀ × ⋯ × E₄ with flat coordinate one-forms dz_i, d\bar z_i. For each
+axis i, let T_i be the finite set of its coordinate values occurring on an
+incidence curve where that axis is held fixed, including all multiple
+intersections. Choose disjoint coordinate discs around T_i and a smooth
+function f_i on E_i equal to \bar z_i minus its centre in a smaller disc
+around each point, and zero outside the larger discs. Then
+
+  λ_i = d\bar z_i − df_i
+
+is closed, represents the same cohomology class as d\bar z_i, and vanishes
+near T_i. Any invariant (3,2) form is a linear combination of coordinate monomials
+with three distinct holomorphic and two distinct antiholomorphic indices;
+the two sets can overlap. In each monomial replace its two antiholomorphic
+factors by their λ_i. On any coordinate incidence curve at
+most one of those two axes varies, so at least one λ_i vanishes on an
+entire neighborhood. This includes all higher intersections. Thus the
+resulting closed form α′ is *literally zero* near Z.
+
+The replacement is exact: telescoping the two factors writes α−α′ = dβ.
+Every term of β retains the three original holomorphic factors dz_i; its
+other one-form, if present, is a form on one different factor. Consequently
+β has central types (3,1) and (4,0), and its restriction to a central
+complex surface is zero. This construction applies term by term to every
+invariant representative of a (3,2) class. Since an arbitrary
+closed representative of that Hodge class differs from the invariant one by
+a ∂∂̄-exact form on the compact Kähler torus, the usual (3,1) boundary
+primitive makes the change harmless for Abel–Jacobi chain integration.
+
+The rate of the complex structure is sufficient to control the boundary
+term in a *fixed marked product trivialization*. At the cusp
+z + 27 = O(r⁶), and
+
+  j(E_z) = (z + 27)(z + 243)³/z³.
+
+The modular j-function has a triple zero at the equianharmonic point, so a
+holomorphic marked period satisfies τ(r)−τ(0) = O(r²). In the isotypic
+elliptic-product frame, provided the fixed rational lattice identification
+extends regularly through this good-reduction cover, the complex structure
+on the underlying real torus therefore differs from the central one by
+O(r²). The central (3,1)+(4,0) form β has a nearby (2,2) component of size
+O(r²). If C_r is a signed finite sum of effective algebraic surfaces in a
+proper flat family, the absolute integral of β over C_r is O(r²): each
+positive surface has uniformly bounded volume against a fixed smooth
+metric, by its constant cohomology class and positivity against a nearby
+Kähler form. Hence α and α′ give Abel–Jacobi integrals differing by O(r²),
+without any velocity bound near the incidences.
+
+The cutoff also removes filling ambiguity. A sufficiently small neighborhood
+of Z deformation retracts onto the union of curves, so its fourth homology
+vanishes. Any local four-cycle needed to close a comparison can be filled
+there, and α′ vanishes throughout the filling region. On the compact
+complement, proper flatness, multiplicity one and a smooth central stratum
+allow the local comparison by a smooth sweep. This avoids a limiting
+integration over the deleted incidence neighborhoods.
+
+Assume now that the actual local incidence calculation supplies a constant
+normal velocity modulo tangents on each smooth product component. The
+cutoff reduces its contribution to an ordinary smooth integral against
+α′ on that component. Determining whether the ten signed contributions
+cancel requires the actual velocity constants, translations and projected
+Hodge tensor. In particular a projected Sym⁵ test tensor need not have one
+form from each factor in the Milnor product: the holomorphic and
+antiholomorphic changes of frame differ. The cutoff itself does not assert
+such a slot decomposition or force the integrals to vanish.
+
+The cutoff and type estimate are proved under these explicit hypotheses:
+
+1. the limiting effective cycle consists with multiplicity one of the ten
+   coordinate-product translates, with no additional surface components;
+2. the marked product Hodge trivialization extends with complex-structure
+   change O(r²), as above;
+3. the family is proper and flat and admits the smooth sweep on the compact
+   complement of Z, while the relative chain is compared using a filling
+   inside the zero region.
+
+With these in place the remaining first derivative is the finite sum of
+smooth component contributions. Its value still needs the marked velocity
+and the projected determinant calculation. The earlier general cutoff example
+remains a warning about approaches that do not use this product structure.

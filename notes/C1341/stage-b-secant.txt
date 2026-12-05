@@ -1,0 +1,6 @@
+Catalectic scale: 16*t/27 - 32/9
+Untwisted elliptic scale k: -t/48
+Polynomial minimal differential scale k^2: -t/540672 - 1/180224
+Generic chordal secant velocity: +2k P^2 Q^2/(q-p)^2 on edge 45.
+Star determinant: 1280*t/243 - 2048/81
+Binary pairing scalar: 9*t/2 + 27/2
