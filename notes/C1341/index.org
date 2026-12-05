@@ -189,5 +189,18 @@ Paper B cites the calculation at =018eae5fb=. Both PDFs matched fresh
 builds at their pinned epochs. The full diagonal and mixed transports
 and both PARI working precisions reproduced their certificates. The
 paper checks passed; both export audits returned zero findings. The
-historical referee packets are archived at =025abd3e3=. The publication
-decision on the integral-frame issue remains with the supervisor.
+historical referee packets are archived at =025abd3e3=.
+
+The supervisor approved the heights draft (=ac430d8f8=) and the Paper B
+update (=018eae5fb=) for release with the enclosures expressly conditional
+as stated in the abstract. The independent frame check may follow release.
+
+* TODO Stage D: independent check of the integral AA frame (stage-c-integral-frame.org)
+:PROPERTIES:
+:ID: org:01a24400-6a69-736a-9a9f-78f6028b9eb2
+:ADDED: [2026-12-04 Fri 19:20]
+:END:
+
+Independently verify the passage from the rational tensor frame to an
+ordinary rational function with integral base orders in the
+[[file:stage-c-integral-frame.org][AA-frame argument]].
