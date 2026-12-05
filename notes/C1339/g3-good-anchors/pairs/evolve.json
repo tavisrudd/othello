@@ -1,0 +1,37 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 20,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "zero_row_count",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 20
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 1025,
+      "sha256": "cf6338cbb8dd96a0b206410891a7b4c17338325a69b99ced40b94ecc101d0c67"
+    },
+    "train": {
+      "bytes": 1023,
+      "sha256": "cfc669e8cbbe5d38d1f75a99b76039a16f6327b9ca5d672613465649b081c5e4"
+    }
+  },
+  "scope": "Rank-two witnesses versus zeroed-first-row controls; no Eisenstein norm claim"
+}

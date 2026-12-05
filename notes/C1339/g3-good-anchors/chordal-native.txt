@@ -1,0 +1,20 @@
+p=3 mark=0 frame=5 branch=23 incidence=5
+test 3 0 0 0 23 23
+test 3 0 0 1 26 27
+test 3 0 1 0 5 5
+test 3 0 1 1 8 9
+p=3 mark=1 frame=5 branch=23 incidence=5
+test 3 1 0 0 23 23
+test 3 1 0 1 26 27
+test 3 1 1 0 5 5
+test 3 1 1 1 8 9
+p=7 mark=0 frame=5 branch=23 incidence=5
+test 7 0 0 0 23 23
+test 7 0 0 1 26 27
+test 7 0 1 0 5 5
+test 7 0 1 1 8 9
+p=7 mark=1 frame=5 branch=23 incidence=5
+test 7 1 0 0 23 23
+test 7 1 0 1 26 27
+test 7 1 1 0 5 5
+test 7 1 1 1 8 9

@@ -1086,6 +1086,13 @@ and [[file:report--exceptional-marked-restrictions.org][arithmetic intersection 
 [[file:review--mixed-cusp-estimate.md][final cold referee]] finds no remaining mixed proof gap and recommends
 major revision for journal presentation and independent verification.
 
+[Proved in the card notes] The [[file:report--g3-diagonal-specializations.org][G3 triage and good-cover specializations]]
+give the marked diagonal weights on both geometric inertia covers,
+on every chordal trait at three and at primes at least seven, and on
+every type-II trait at primes at least five. Each of the ten type-II
+products has root-star weight one and transported weight nine.
+[Conditional] The released height proposition still assumes G3.
+
 The original task comprises the following geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
 checkable statement about the actual marked cycles and models for each.
 

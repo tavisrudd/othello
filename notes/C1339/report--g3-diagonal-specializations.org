@@ -1,5 +1,12 @@
 #+title: G3 diagonal specializations on the good inertia covers
 
+[Proved in the card notes] The actual diagonal cycles specialize with
+fixed weights on both geometric good covers, on every chordal trait
+at three and at primes at least seven, and on every type-II trait at
+primes at least five. The ten type-II components have weight one
+under the root star and nine after the elliptic transport. The
+arithmetic and geometric conclusions are in Statements 2, 4, 5 and 7.
+
 * Triage of the five comparisons
 :PROPERTIES:
 :ID: org:01a2477f-5555-71d7-b9b5-62101116b21b
@@ -24,3 +31,484 @@ The first row is the subject of this round. Degrees are scheme-theoretic.
 The geometric comparison uses the complete two-marking trace before the
 signed projector; arithmetic valuations have vₚ(p)=1. No change to the
 height proposition follows until its proof is in the manuscript.
+
+* Weighted cycles and the two geometric inertia actions
+:PROPERTIES:
+:ID: org:01a2478a-eb06-7248-aa6a-7928b5e942ba
+:ADDED: [2026-12-05 Sat 11:50]
+:END:
+
+[Proved in these notes, using the numbered inputs below] On the double
+and sextic good covers the diagonal addition divisor has zero special
+cycle. The positive surface weights for each marking are as follows.
+At the type-II point they depend on which elliptic star is used.
+
+| Good parameter | Principal Jacobian, each marking | Root star, before Vélu | After Vélu in all five coordinates |
+|----------------+----------------------------------+------------------------+------------------------------------|
+| z=5 | One based translate of W₂ of the double cover | One image, weight one | One image, weight one |
+| z=−27 | Ten translated coordinate products, weight one each | Each product image has weight one | Each product image has weight nine |
+
+The first row also holds on every smooth-generic chordal trait at p=3 and at all
+p≥7. The second holds on every type-II trait at p≥5. When two
+markings or image components coincide, their coefficients are added.
+All cycle identities below are identities on representatives before
+passing to Chow groups. The global diagonal height and determinant
+still assume G3 in the released PDF.
+
+1. [Imported from the accepted PDF] For each of the two markings, let
+   J be the principal Jacobian, V the Abel image of the Fano surface
+   based at the line a=b=x=0, q the five root edges to R⁵, and φ:R→E
+   the normalized degree-three isogeny. On ε²=z−5 and r⁶=z+27,
+   Proposition 5.1 gives the central effective cycles in the second
+   column. The translations are those obtained by evaluating the based
+   maps. On every smooth fibre V has class θ³/3! and contains zero.
+   Lemma 5.22 identifies the actual elliptic axes, their kernels and
+   polarizations over the marking field. These inputs concern the
+   individual maps, before taking a difference or a projector.
+   [[file:../../papers/sym5-fano-heights/sections/marked-source-proof.tex][Proposition 5.1]] ·
+   [[file:../../papers/sym5-fano-heights/sections/mixed-dyadic-unit.tex][Lemma 5.22, generic kernels and polarizations]] ·
+   [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Companion paper, §2, based edges and normalized isogeny]]
+
+2. [Proved] Over an algebraically closed field of characteristic zero,
+   use the geometric traits with uniformizer ε or r, residue degree one
+   and ramification e=2 or 6 in the original z-coordinate. For either
+   marking and either star, specialize its actual proper pushforward
+   with its generic mapping degree. The results are the table above.
+   For the complete trace Vₜᵣ, the signed addition divisor
+   T=m₊(Vₜᵣ × Σ_g χ(g)g₊Vₜᵣ) and its symmetrization both have
+   specialization zero. Here ₊ denotes proper pushforward. Including
+   the projector's constant denominator scales the same zero cycle.
+
+   Indeed the trace is defined on the z-line. In the chordal good
+   frame x/ε²,y/ε³, inertia ε↦−ε fixes the first coordinate and
+   negates the second. On the sextic cover r↦−r acts in the same way
+   on x/r²,y/r³. With a generalized chordal equation an integral
+   translation of the abscissa leaves inversion unchanged. The trace
+   closure is invariant under descent, so its *weighted* special
+   cycle is invariant under simultaneous inversion. This element has
+   sign −1 in the five-slot projector. Pairing its translates cancels
+   the signed second input as a cycle. Over a DVR the horizontal
+   closures are flat, their external product specializes to the
+   product with its lengths, and specialization commutes with proper
+   addition and inversion. This applies to the named maps, including
+   coincident images. The chordal weights follow from Statement 4
+   and the type-II weights from Statement 6.
+
+   For any rational family function f on the z-line with this
+   horizontal divisor, let n be its valuation at the generic point
+   of the good special fibre. The residue of the cover uniformizer to
+   power −n times f has divisor zero on a proper integral fibre, so
+   it is a nonzero constant. A generator of the *full* inertia group
+   multiplies that residue by a primitive e-th root to power −n,
+   while acting trivially on the constants. Thus e divides n,
+   including when e=6. This proves descent of the local order in
+   base units. For a rational tensor frame divide the valuation of
+   any ordinary power by that power. [[https://stacks.math.columbia.edu/tag/0H4H][Stacks, §62.4, especially Lemmas 62.4.4–5]]
+
+* One integral chordal chart, including residue characteristic three
+:PROPERTIES:
+:ID: org:01a2478a-eb05-77df-b1b0-e8bac08a3c4d
+:ADDED: [2026-12-05 Sat 11:50]
+:END:
+
+3. [Proved, computer-assisted] Let p be any odd prime other than five.
+   Use the strict henselian regular local surface at (p,ε), with
+   z=5+ε²; coefficient enlargement is allowed. Choose either marking
+   s²=z, put k=2/(s−1), and write k₀ for its value on ε=0. Then
+   k₀²=k₀+1, z=(1+2/k)², and k−k₀ is ε² times a unit. The
+   smooth branch curve, root elliptic curve and final elliptic
+   curve below extend over the required chordal divisor or chart.
+   No bound on a trait's order of contact with ε=0 enters the
+   construction.
+
+   Use the primitive cubic kP+Q′ in the five coordinates of Lemma
+   5.20. Let i²=−1, L=1+P₀², U=i(1−P₀²), V=2iP₀, D=k₀²+k₀+1.
+   In this paragraph P₀ is a coordinate on the binary line. The
+   coefficient columns of
+   #+begin_example
+   ((−U²−(k₀+1)L²)/D, ((k₀+1)U²+k₀L²)/D, UL/k₀, VL/k₀, −UV/k₀)
+   #+end_example
+   form the primitive quartic frame. Its determinant is −32(5k₀−8)
+   and the central cubic in this frame is 16(k₀−2)Cat. The norms of
+   5k₀−8 and k₀−2 are −1 and 1. The central branch curve is
+   Y²=B(P₀)/512, with
+   #+begin_example
+   B(P₀)=(1−2k₀)(P₀¹²+1)−22(P₀¹⁰+P₀²)
+          +3(22k₀−11)(P₀⁸+P₀⁴)+44P₀⁶.
+   #+end_example
+   Direct differentiation in z at the constant quartic frame gives this
+   branch square after division by the catalectic scale. The discriminant
+   of B is 2¹³²·5³ and the leading coefficient has norm −5. This gives
+   the smooth proper genus-five double cover on the chordal divisor,
+   including at three.
+
+   On the moving incidence chart set D(k)=k²+k+1 and dehomogenize at
+   L_w/3=1 using a=−(v+k+1)/D(k), b=((k+1)v+k)/D(k). If R denotes
+   the original incidence ordinate, the new ordinate is 3R/ε. The
+   coefficient polynomial of its square is
+   #+begin_example
+   C(k,v)=[−(kP+Q′)(a,b,0,0,0)−(a−kb)v/k²]/(z−5).
+   #+end_example
+   Multiplication by 4D(k)³ clears it in Z[k,v], before setting ε=0
+   or choosing a trait. At k=k₀ its cubic and discriminant are
+   #+begin_example
+   C₀(v)=((4−3k₀)v³+(17−10k₀)v²+(5−k₀)v+3k₀−4)/32,
+   disc(C₀)=(34−21k₀)/256.
+   #+end_example
+   The leading coefficient numerator has norm −5; the discriminant
+   numerator has norm one. The cubic with its point at infinity gives
+   a good root elliptic scheme on the surface. The final model is
+   #+begin_example
+   Y²=X³+(z+27)X²−72(z+27)X−(z+27)(64z+2160).
+   #+end_example
+   Its discriminant is 2¹²z³(z+27)². It comes from the original short
+   target by x=9ε²X+3ε²(z+27), y=27ε³Y. The based elliptic transport
+   between these good models extends over this regular base. One direct
+   construction closes its Poincaré line bundle on the product of
+   the root with the dual target, regular since both are smooth over
+   the regular surface. Rigidify along zero; the fibrewise class on
+   the dual lies in Pic⁰, since its polarization homomorphism vanishes
+   on the dense generic locus and hence everywhere. The resulting map
+   to the double dual extends the original homomorphism. Its degree
+   stays three by the degree of the pullback polarization. Proposition 5.16 gives an alternative construction on this regular
+   source by extending the degree-one line bundle of an elliptic
+   coordinate and taking its unique effective section.
+
+   There is a useful separability check at three. In the original
+   short models Vélu preserves dx/y. For the root incidence,
+   dx/y=dv/(κR), with κ=18(z+3)/(s−1). In the two good frames the
+   pullback of dX/Y is therefore (9/κ)dv/(3R/ε). At the chordal
+   point the multiplier is 1/(8k₀), a unit at all the primes in this
+   statement. The last degree-three transport is étale even at three.
+
+4. [Proved] For either marking on every characteristic-zero DVR trait
+   specializing to the closed point of Statement 3, with smooth generic
+   family and after residue and field extensions as necessary, the
+   effective root-star limit is the based image of W₂ of the fixed closed
+   branch curve, with weight one. Its further Vélu image also has weight
+   one. The same assertions hold in the geometric double-cover trait.
+
+   In moment coordinates on binary quartics, an invertible change of
+   two binary variables carries the two distinct generic endpoints
+   to [1:0] and [0:1]. The action is integral in the dual monomial
+   basis, including in characteristic three; the catalectic scales by
+   the sixth power of the binary determinant. Fix the two tangent
+   parameters of the secant line. Its remaining coordinates can be
+   written as
+   #+begin_example
+   (λ, ε b μ, ε²(cλ+dμ), ε e λ, μ).
+   #+end_example
+   After division by ε² the central four line coefficients from Cat
+   are −e²,c,d,−b², in descending powers of λ. The perturbation
+   contributes the fixed four coefficients of the restricted smoothing
+   cubic. Thus the two endpoint squares and the two linear mixed
+   equations have invertible Jacobian away from the branch zeros.
+   The division is over the surface, so Hensel lifting applies on
+   every completed trait. On this open the conic incidence has two
+   simple intersections. Its first ordinate is the endpoint branch
+   root times −4(k₀−1)/(1+P₀²)³, by the marked secant formula of
+   Proposition 5.1 after multiplication by three. Its square gives
+   C₀ at v=−(1−P₀²)²/(1+P₀²)². The coefficient is a unit at the
+   generic point. The hyperelliptic endpoint sign is fixed by the
+   marked map. The second incidence uses the other endpoint. Label
+   permutations are integral here: the conversion from the six
+   x-coordinates of the companion paper to (a,b,x,y,w) divides only
+   by two. Intersect the five dense opens to handle the full star.
+   Subtract the actual evaluation on the base line. This rational
+   section of the good root fifth power extends over the regular surface:
+   resolve the section by point blowups, then contract in reverse since
+   every exceptional projective line maps constantly in an abelian
+   fibre. Consequently all traits give the same based translation.
+   [[https://stacks.math.columbia.edu/tag/0C5H][Stacks, Lemma 54.4.3]] · [[https://stacks.math.columbia.edu/tag/0C5J][Lemma 54.16.1]]
+
+   The central root homomorphism h from the branch Jacobian has Gram
+   matrix 2(I+J) and degree 192, where J is the all-ones matrix. This
+   follows on the characteristic-zero chordal divisor from the two
+   degree-two endpoint maps and the five-edge Gram comparison in the
+   chordal proof at eleven. The endpoint maps between the smooth
+   branch and root curves extend over that arithmetic divisor, so the
+   polarized identity persists on its closed fibre. Both the generic
+   root pushforward and the central pushforward of W₂ have product
+   polarization square-degree 240 (twice the sum of the ten pair
+   minors of 2(I+J)). We verify that the *image itself* has that
+   degree. A geometric kernel point inducing generic multiple
+   identification would stabilize the irreducible W₂ by translation;
+   it would then stabilize W₂+W₂, the principal theta divisor up to
+   translation. The theta stabilizer scheme is trivial. At p=3 the
+   connected kernel can have length three. If the restriction were
+   generically inseparable, at a general smooth point of W₂ its
+   tangent plane would contain the invariant tangent line of this
+   kernel. Its invariant derivation would preserve the ideal of W₂
+   on a dense open and hence everywhere by reducedness. Over the
+   algebraic closure the connected subgroup of order three is μ₃ or
+   α₃; in both cases its distributions are generated by this one
+   derivation. The subgroup would stabilize W₂ and hence the
+   scheme-theoretic image of its sum with itself, contradicting the
+   same theta stabilizer. This proves degree one. The last isogeny is
+   étale by Statement 3, so the same argument applies after transport:
+   the composite has the same connected kernel.
+
+   The lifted generic secants already put this fixed root surface in
+   the limit on every trait. It has the entire positive degree 240.
+   The ample degree of every additional effective surface is positive.
+   Hence no extra component or length occurs. Proper pushforward by the
+   extended finite map gives the stated final weighted image. At p=3
+   this proof concerns z=5, which is distinct from the fine node.
+
+* The actual type-II cycles on all tame arithmetic traits
+:PROPERTIES:
+:ID: org:01a2478a-eb05-77df-b1b0-e8b91dce7428
+:ADDED: [2026-12-05 Sat 11:50]
+:END:
+
+5. [Proved] Fix p≥5, either marking, and S the strict henselian regular
+   local surface at (p,r) on r⁶=z+27. A finite extension of the
+   coefficient DVR may be made to split the markings and components;
+   the new surface is again regular. On S the principal Jacobian,
+   based affine group action, root star and Vélu star have good
+   models. For every DVR trait centred at the closed point and
+   generically in the smooth characteristic-zero family the effective
+   cycle in the principal Jacobian is the specialization along the
+   characteristic-zero section r=0 of the ten translated coordinate
+   products of Statement 1, each with coefficient one. This equality
+   holds after geometric residue extension. In particular the same
+   translates and the same homomorphisms work for every trait.
+
+   Write d=z−5. The final elliptic axis C in the r-scaled chart has
+   #+begin_example
+   Y²=X³−d²(z+243)r²X/48+d³(z²−486z−19683)/864,   Δ=d⁶z³.
+   #+end_example
+   All denominators and the discriminant are units. The root curve
+   also has good reduction: use the quotient by the generic dual
+   three-line, extended inside the split finite étale C[3]. The
+   quotient has a good dual isogeny φ to C. By Lemma 5.22 the generic
+   five-axis presentation of J is C⁵/K, with K in C[6]⁵. The actual
+   subgroup extends over S as a union of sections of the finite étale
+   torsion. The abelian quotient extends J. The generic principal
+   polarization extends: its pullback on C⁵ is H=6I−J₁, where J₁
+   has every entry one. Extend the polarization homomorphism by the
+   Poincaré construction in Statement 3. Its pullback agrees with H
+   on the entire abelian scheme by separatedness, giving ampleness
+   on every fibre, and the constant isogeny degree gives degree one.
+   The six labelled inclusions iⱼ, with sum zero, and all label
+   permutations acting on this quotient extend. Set
+   dⱼ=iⱼ†−i₅†. Identify C with the quotient E using the factorization of 3η†
+   through its kernel as in Lemma 5.22. This fixes the possible target
+   sign, so that φ=3η†. Since qⱼ=ηdⱼ and 3η†η=1, it gives φqⱼ=dⱼ. In particular φ†dⱼ=[3]qⱼ. The left side kills J[3]
+   generically and therefore everywhere by flatness. It factors
+   through the quotient by J[3], giving the actual root edge map on
+   S. Each affine shift is the rational based section associated to
+   gℓ₀. The surface blowup argument in Statement 4 extends it over S.
+   This covers also a mark with a pole of the affine cubic parameter.
+
+   On the central divisor r=0 these good models have geometric
+   characteristic-zero principal product C₀⁵ by Statement 1. After
+   finite coefficient extension the isomorphism of polarized abelian
+   varieties extends along the coefficient DVR by good reduction,
+   together with its inverse. All coordinate factors and translated
+   components thus have definite closed cycles; a translation coset
+   can equally be specialized as a section of the abelian quotient
+   by its two factors. On the geometric closed fibre the extended
+   group acts by polarized monomial automorphisms (in each column the
+   sum of elliptic degrees is one). Its permutation action is the
+   full alternating action on five factors: the action of A₅ is
+   faithful by prime-to-p torsion specialization; its simple group
+   cannot embed into a product of origin-preserving elliptic
+   automorphism groups of order at most six in these characteristics.
+   The permutation action is consequently faithful, of index two in
+   the symmetric group. In particular it is transitive on pairs.
+
+   For *any* trait in the statement, proper smooth specialization
+   of the class θ³/3! gives degree one onto every coordinate pair
+   of this fixed special product. The closure of the based surface
+   contains the zero section. Lemma 5.24 (support on a product)
+   now applies over every geometric residue extension. In detail,
+   the pullback degrees under coordinate pairs are nonnegative on
+   each component, and their sum is half its positive product
+   polarization degree. A dominated pair has just one component,
+   of multiplicity one and mapping birationally to it. The inverse
+   rational map from that pair to the abelian variety extends to a
+   translate of a homomorphism. Each entry is zero or an elliptic
+   automorphism by the other pair degrees. One of these graphs goes
+   through zero. Transitivity on pairs and uniqueness for each
+   dominated pair place the other graphs in its finite affine
+   orbit. This is a *fixed finite list of effective cycles* over
+   the geometric constant field: the translations were extended on S
+   before choosing a trait. It is important still to decide which
+   member of that list occurs.
+
+   For that last step embed the abelian scheme projectively over the
+   local base. One may use a power of the relatively ample bundle
+   obtained by pulling the Poincaré bundle back along the graph of
+   the polarization (on fibres its class is twice that polarization).
+   Take the rational map to projective coefficient space given by the
+   Chow form of the generic marked effective surface. Its value over
+   any DVR is the Chow form of its special cycle with the
+   specialization lengths. Indeed the incidence of a point and three
+   hyperplanes containing it is a product of projective bundles over
+   the embedded variety. Flat pullback to this incidence and proper
+   pushforward to the three dual spaces commute with specialization
+   by Stacks, Lemmas 62.4.4–5. For an integral geometric surface a
+   general triple on its incidence divisor meets it in one simple
+   point: first cut by two general hyperplanes, then choose the
+   third through just one of the transverse points. The pushed cycle
+   is its irreducible Chow divisor with multiplicity one. Thus a
+   primitive polynomial on a trait cuts out precisely the special
+   Chow divisor. Factoring such forms recovers all weights.
+
+   The integral graph closure of the coefficient map is projective
+   and birational over S. It is a section away from the closed point
+   after including the height-one points by the DVR criterion. Every
+   closed point of its exceptional fibre is reached by a trait dominant
+   over S: blow up that point in the integral graph, normalize,
+   and take an exceptional divisor over it (or the local DVR in
+   dimension one). Every such limit belongs to the finite list of
+   Chow forms just obtained. The graph fibre, a closed subscheme of
+   the projective coefficient space, thus has finite support. Proper
+   with finite fibres implies finite, and finite birational over
+   normal S implies an isomorphism. The single extended coefficient
+   map specializes along r=0 and every other trait to the same value.
+   The first path has the ten translated products of Statement 1;
+   the equality of Chow forms proves equality with their weights on
+   every trait. Proper pushforward gives the same conclusion for
+   the extended based stars. [[https://stacks.math.columbia.edu/tag/0H4H][Stacks, §62.4]] ·
+   [[https://stacks.math.columbia.edu/tag/02LS][Lemma 37.44.1]] · [[https://stacks.math.columbia.edu/tag/0AB1][finite birational morphisms to a normal target]]
+
+6. [Proved, with exact checks] In the integral product coordinates of
+   the central type-II fibre at either marking, the restriction of
+   the root star to each of the ten coordinate products has degree
+   one onto its image. The corresponding Vélu-star restriction has
+   degree nine. These degrees hold over characteristic zero and over
+   all p≥5 in Statement 5, before the two-marking trace.
+
+   Let ζ be a primitive cubic root of unity, π=1−ζ. At r=0 the
+   marked elliptic axis is equianharmonic. Each nontrivial cyclic
+   rotation on its three nonzero two-torsion points is ζ or ζ².
+   Its distinguished three-line has abscissa proportional to
+   −9(z−5)(z+27)/r², hence abscissa zero on the good short curve.
+   This is C₀[π]. Thus the generic kernel description of Lemma 5.22
+   specializes on this divisor to precisely the two-primary rotation
+   summand and the three-primary kernel D₃⊗C₀[π] of its displayed
+   cubic-root matrix B (or the conjugate). Here D₃ is the sum-zero
+   six-label module modulo constants. All torsion involved is
+   étale in the characteristics under consideration. The same matrix
+   identity B†B=H identifies the polarized quotient with C₀⁵.
+   In this identification the six embedded axis maps are the six
+   columns b₀,…,b₅ of the five-row matrix; the last follows from
+   their zero sum. Each coordinate elliptic factor in Statement 1
+   is an axis of the *principal product*, up to a permutation and
+   origin-preserving automorphisms, by uniqueness of its polarized
+   factor directions. These five factors are distinct from the six
+   embedded axes used to present the quotient.
+
+   The transported star rows are dⱼ=(bⱼ−b₅)†, for j<5. In
+   characteristic zero identify the root and final equianharmonic
+   curves so that φ is multiplication by π up to an elliptic unit:
+   in Z[ζ] every element of norm three is associated to π. Reduction
+   along r=0 gives the same formula at p≥5, after the coefficient
+   extension already permitted. Thus the root star has these
+   differences divided by π, up to a common unit. In each factor
+   index i there is exactly one column jᵢ<5 with exponent equal to
+   column 5. The five jᵢ are distinct. Indeed each retained row
+   contains each exponent twice; orthogonality of two full exponent
+   columns gives precisely two equal entries, one of them in the
+   deleted all-ones row. On factors i and k choose target rows
+   jᵢ,jₖ. The divided two-square block has diagonal zero and both
+   off-diagonal entries elliptic units. This minor gives a left
+   inverse on the pair, so the root restriction is an embedding.
+   The full Vélu block factors through multiplication by π on both
+   source factors followed by this same embedding. Its kernel has
+   length 3·3=9. The restricted proper pushforwards thus have the
+   displayed weights, also after translation. The finite certificate
+   checks all ten choices and their conjugates before using either
+   kernel orientation. The product of two such weighted cycles
+   retains both weights when specializing the signed addition.
+   Components whose sum has dimension below four have zero proper
+   pushforward in dimension four.
+
+* Arithmetic consequence and proof boundary
+:PROPERTIES:
+:ID: org:01a2478a-eb05-77df-b1b0-e8b8e9325f19
+:ADDED: [2026-12-05 Sat 11:50]
+:END:
+
+7. [Proved, local implication] Let F be a rational AA diagonal frame
+   with the prescribed horizontal signed divisor, geometric order zero
+   on the finite good fibres of the chart and chordal residue one.
+   Write c for its nonzero type-II residue and aₚ for its order on
+   the generic arithmetic fibre. With vₚ(p)=1, Statement 4 gives
+   a₃=0 and aₚ=0 for p≥7. Statement 5 gives vₚ(c)=aₚ for p≥5.
+   In particular vₚ(c)=0 for p≥7. This statement gives an equality
+   at five and gives no value for v₃(c).
+
+   For each of the finitely many signed additions, both source
+   cycles on the closed fibre have fixed support of dimension two.
+   Their addition image has dimension at most four. If the horizontal
+   closure went through the generic point of the five-dimensional
+   target, a DVR on its normalized local divisor would specialize to
+   that point. Lift its generic pair after extension; properness and
+   Statements 4 and 5 confine its limit to the stated finite union.
+   This proves the required exclusion. At this generic point of the
+   closed fibre the good total space is regular. The only divisor of
+   F there can now be the arithmetic fibre, because the geometric
+   fibre orders are zero. The double or sextic cover is étale at the
+   generic arithmetic point in the respective characteristics.
+   Locally F is therefore p to the power aₚ times a unit on the
+   unramified chart. If a ramified coefficient extension was used,
+   its uniformizer exponent is multiplied by its ramification index;
+   division recovers the same base units. Restriction to the chordal
+   divisor has value one; restriction to the type-II divisor has
+   value c. These two restrictions prove the stated orders.
+
+[Conditional] The released height proposition still assumes G3.
+The full dyadic disk, the fine supersingular node at three and its
+ordinary endpoints require their own uniform transport comparisons.
+The multiplicative diagonal normalization and its relation to the
+absolute means were ranked separately from these smooth proper charts.
+The present argument gives neither a diagonal height nor a regulator
+value independent of those inputs.
+
+* Computation, source audit and mystery ledger
+:PROPERTIES:
+:ID: org:01a2478a-eb05-77df-b1b0-e8b73eb139dd
+:ADDED: [2026-12-05 Sat 11:50]
+:END:
+
+The [[file:g3-good-anchors/README.md][good-anchor verification bundle]] contains the input matrix, source
+programs, expected outputs, byte counts, SHA-256 manifests and a single
+ordered replay. Its finite checks use native Ergodis, followed by
+Ergodis-Evolve on withheld conjugates or residue data. The subsequent
+integer Eisenstein norms and polynomial identities over Q(k,i) need
+exact arithmetic beyond those finite-field rank and classification
+interfaces. Those computations establish the displayed minors, unit
+identities, discriminants and changes of coordinates. The all-traits
+quantifiers are proved by specialization, Hensel lifting and the
+projective coefficient-map argument in Statements 4 and 5.
+
+[Imported] The external statements used for cycle specialization,
+proper finite morphisms and extension of based translations are linked
+at their applications. The specialization statements operate on
+cycles over a DVR and retain lengths. The two surface blowup lemmas
+apply to a regular source of dimension two and a proper target.
+The projective graph is integral and its base is normal. The new
+arguments require neither a priority claim nor a classification of
+minimal-class surfaces in positive characteristic.
+
+- [ej, settled] The ternary rescaling is a single integral chordal
+  chart at every odd prime other than five. Its moving incidence
+  polynomial has no vertical denominator at three. Comparing the two
+  actual invariant differentials also shows that the final Vélu
+  transport is étale there.
+- [tt, settled] A finite list of graph supports does not identify the
+  weighted cycle on two different traits. The graph of the Chow form
+  is finite birational over the normal local surface, so every trait
+  has the same weighted limit as the split central section.
+- [tt, settled] The ten product components have coefficient one before
+  transport. At type II the marked root star embeds each pair, but the
+  final star multiplies its proper pushforward coefficient by nine.
+  A unit minor after division by 1−ζ proves the first degree and
+  the kernel of multiplication by 1−ζ on both factors gives the second.
+- [Open] The fine ternary node lies over z=0 modulo three. The
+  primitive chordal result lies over z=5 modulo three, and the
+  tame type-II theorem starts at five. The node and the dyadic
+  boundary therefore retain their original geometric hypotheses.
