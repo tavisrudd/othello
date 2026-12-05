@@ -36,13 +36,26 @@ Certify kappa = L''(Sym^5 E,3)/(2 Omega) for 176c2 to at least 30 digits with ri
 Allowed paths: notes/C1345/ only. Read-only: notes/C1339/ (L-value and recognition reports), papers/sym5-fano-selmer/ (local data).
 Gate: a rigorous ball-arithmetic enclosure of kappa = L''(Sym^5 E,3)/(2 Omega) for 176c2 with relative radius below 1e-30, with every input (conductor, local Euler factors at 2 and 11, gamma factor, root number, Omega normalization) proved or cited, and an independent second implementation or precision control. Report heavy before any run over about 15 minutes or 4 GiB. Ergodis first, then Arb/FLINT, with reasons recorded.
 
-* TODO Certify kappa = L''(Sym^5 E,3)/(2 Omega) for 176c2 to at least 30 digits with rigorous error bounds and proved local factors
+* DONE Certify kappa = L''(Sym^5 E,3)/(2 Omega) for 176c2 to at least 30 digits with rigorous error bounds and proved local factors
 :PROPERTIES:
 :ID: org:01a2440a-d14b-742d-b6f4-1b8a49b93178
 :ADDED: [2026-12-04 Fri 19:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 19:47] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Outcome: certified enclosure bundle (script, certificate, replay, SHA-256) and the comparison kappa/R against 1/(2^13 11^3) using the C1341 enclosure.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+The certified relative radius for kappa is below 5.08 × 10⁻⁴⁵ independently
+of central vanishing. Paper B's exact central vanishing sharpens it to
+3.21 × 10⁻⁴⁹. Subject to the three C1341 height identifications,
+the relative discrepancy of kappa/R from 1/(2¹³ 11³) is below the
+same sharpened bound. Its signed enclosure contains zero.
+The full replay passed at both analytic precisions and both period precisions.
+[[file-rev:34ba0810:~/src/othello/notes/C1345/report.org][Proof, normalization and replay]].
