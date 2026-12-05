@@ -198,7 +198,7 @@ variation in this difference is divisible by
 its good abscissa reduces to \(X=0\) over the cover.
 Thus \(L_3\) extends as a finite étale subgroup and
 its special fibre is the line fixed by \(\zeta\) on \(E_0[3]\).
-It has points \(O,(0,0),(0,1)\). At three this point
+It has points \(O,(0,0),(0,1)\). For the three-primary subgroup in residue characteristic two, this point
 description gives the full subgroup scheme because it is
 étale.
 

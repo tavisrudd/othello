@@ -1,0 +1,429 @@
+#+title: Independent referee report on the Stage B height calculation
+#+date: 2026-12-04
+
+* Summary and contribution
+
+I recommend major revision. The submission contains a substantial and
+potentially publishable calculation, with considerably more geometric
+content than a numerical recognition experiment. I have not found a
+demonstrated fatal contradiction in its three central comparison arguments.
+I do not, however, recommend acceptance of the present collection of notes
+as a journal proof. The distinction between established lemmas, their
+application to the actual cycles, and the status of earlier conditional
+notes needs substantial clarification. In particular, the passage from a
+rational tensor frame to the integral AA function used in the arithmetic
+height bound needs an explicit local justification.
+
+This report concerns =report--stage-b.org= at revision =3a2399000= and the
+proof notes and certificates linked from it. I read the submitted arguments,
+including the filtered cycle construction, branch traces and cutoff,
+exceptional-line comparison, toric avoidance and orthogonality, weighted
+transport, finite flat gluing, diagonal anchors, three-adic midpoint,
+arithmetic height bound, and separation and recognition implementations.
+I did not consult drafting conversations, earlier referee reports, task
+histories, or triages. The submitted snapshot was not modified. This is
+a mathematical and code-reading review, supplemented by short independent
+arithmetic checks; it is not a complete independent implementation or a
+replay of the long analytic computations.
+
+The proposed contribution has three layers. First, two geometric branch
+derivatives, Betti reality, and an all-prime denominator bound identify the
+inhomogeneous source for the projected full Fano trace. Second, a
+one-variable Green calculation evaluates three potentials in explicitly
+chosen auxiliary frames. Third, arithmetic comparisons convert these
+potentials to the prescribed target frames. The final total height matrix
+has entries approximately
+
+| Entry | Total height |
+|-------+--------------|
+| AA | -115676.141048324821109479050292129084 |
+| AB | -959.761219723100014688178837902419 |
+| BB | -1118.149594313705314401068872379605 |
+
+Its positive determinant is reported as
+128422088.586074980635318793783315941915. The existing rational-band
+comparator misses at heights 10 and 100 and has a unique hit at height
+1000, centered at \(1/(2^{13}11^3)\). The submission correctly stops short
+of proving exact rationality of the analytic leading-term ratio.
+
+* Significance and scope
+
+The significant achievement, if the complete comparison chain is retained,
+is the computation of arithmetic heights of specified cycles without a
+direct high-dimensional integration over their defining Fano surfaces.
+The filtered integrality argument, the ordinary-to-parabolic intersection
+comparison, and the use of a bounded unit exponent problem are substantive
+parts of that achievement. The final integer linear arithmetic is useful
+certification of consequences, but is not the principal mathematical work.
+
+The calculation is specific to the stated cycles, full-trace convention,
+elliptic frame, and target normalization. It does not establish a general
+height algorithm for arbitrary cycles, an exact leading-term formula, or
+individual values of the unknown saturation and Sha factors. The CM ratio
+and the real zero arc are valuable structural controls, but the construction
+of the Fricke partner already incorporates the factor 243. Their numerical
+agreement is not a second determination of that factor.
+
+I have not undertaken a novelty or priority survey. My assessment of
+significance concerns the mathematical content presented, rather than a
+claim that every auxiliary method is new.
+
+* Correctness assessment
+
+** The filtered source and the denominator bound
+
+The argument in =stage-b-filtered-cycle.org= addresses the essential
+filtered issue rather than merely asserting integrality of an ordinary
+de Rham class. Its proposed construction is coherent: close the surfaces
+in the regular elliptic fifth power, take the integral filtered third
+Chern class of their structure sheaves, and apply the integral signed
+group sum. The factor two is accounted for by
+\(c_3(\mathcal O_Z)=2[Z]\). The characteristic-zero comparison through
+a smooth projective compactification explains why this equality holds
+in the filtered group used by the normal-function invariant.
+
+The relative degree-six component vanishes after the five odd projections.
+The freeness and degeneration argument for a power of an elliptic scheme
+then permits its integral vanishing, and the exact sequence of truncated
+absolute and relative complexes produces a representative in
+\(F^2H^5\,dt\), modulo \(\nabla F^3\). The comparison must be with
+the full filtered invariant, not only its associated graded. The cited
+[[https://arxiv.org/pdf/math/0506020][Saito paper]] is consistent with that
+distinction. The submission also explains the comparison by a cycle
+cocycle, rather than treating the citation as an integral theorem.
+
+The remaining elimination is particularly transparent. In the ordinary
+monomial basis, removing the three unwanted components divides by
+\(3b,4b,5b\); differentiation preserves the Gauss valuation ring. The
+generalized Weierstrass chart has unit discriminant and unit
+\(b=-z'/z\) at every arithmetic Gauss prime. The extra symmetric-power
+factor 120 is conservative. I find no missing large denominator in the
+displayed product
+
+\[
+  2\cdot3840\cdot120\cdot60=55\,296\,000.
+\]
+
+The return to the raw polynomial uses an integral substitution. Its
+additional source factor can improve, rather than worsen, the valuation
+bound. Comparison with an integral candidate needs separation from that
+integer by \(1/D\), not separation between two unrestricted rationals
+by \(1/D^2\). The stated raw error is more than sufficient. Subject to
+the actual branch and normal-function identifications, this is an exact
+identification argument; the sampled Cartier primes are discovery evidence,
+not the source of the all-prime integrality conclusion.
+
+The branch calculations also contain actual incidence derivatives and a
+singular-fibre cutoff argument. In particular, the final product-coordinate
+cutoff in =stage-b-cusp.org= uses stationary complex structure and bounded
+surface masses to control the endpoint primitive by \(O(r^2)\). It does
+not rely on the invalid inference that a lower-dimensional central
+intersection automatically has zero first-variation contribution.
+The assembly in =stage-b-trace.org= should be brought into the principal
+proof, since several preceding notes still describe these same steps as
+conditional.
+
+** The mixed correction at eleven
+
+The residue calculation and the integral intersection calculation are
+different assertions. The submitted final comparison recognizes this.
+The chain actually used is
+
+\[
+ 16v_{11}(\lambda_{AB})=m,
+ \qquad m=32\cdot3840\,c_+,
+ \qquad c_+\equiv144\pmod {11^{90}}.
+\]
+
+The first equality uses the original identity-vertex probe and exclusion
+of a local horizontal intersection at the target. The second uses a
+different, adapted probe to compute the exceptional degree. It is important
+that the local target length is not silently reassigned to that moving
+probe. The degree-six cover, the unchanged generic Gauss order, the zero
+strict-transform order, and the projection formula are explicitly tracked
+in =stage-b-eleven-integral-comparison.org=.
+
+The potentially fatal shortcut here would be to replace ordinary
+compactified intersection by a parabolic cup solely because the generic
+probe misses the boundary. The submission does not take that shortcut.
+It separately argues that the appropriate signed source has zero weighted
+tropical cycle, tests component restrictions against toric divisor
+products, and uses the weight-six restriction argument on the whole
+normal-crossing fibre. The fact that opposite slots can be orthogonal at
+the two cusps is sufficient: the supported correction splits over those
+fibres. Likewise, zero Haar mean alone would not suffice, and is not the
+claimed input to the component test.
+
+The arithmetic log-chart argument is also materially stronger than a
+calculation on one fixed trait. It keeps eleven outside the boundary log
+structure, and controls the locus whose tropical coordinate becomes zero
+by finitely many monoid charts. The invoked mapping property is indeed
+stated for log-smooth test spaces over a log-regular base in
+[[https://arxiv.org/pdf/2007.10792][Holmes–Molcho–Orecchia–Poiret, Theorem 6.11]].
+The submission supplies the intended local hypotheses. This is the relevant
+mechanism for transferring offsets as well as slopes.
+
+I checked the certificate's square-root congruences, addition of its two
+nonzero residues, and opposite-sheet arithmetic. I also checked that the
+stated degree interval is much smaller than the modulus and that
+
+\[
+ m=17\,694\,720,
+ \quad v_{11}(\lambda_{AB})=1\,105\,920,
+ \quad v_{11}(\lambda_{AB})/7680=144.
+\]
+
+These checks verify the arithmetic extraction once the geometric comparison
+is applied. They do not independently verify the Laurent recurrence or
+prove the compactification theorem. On reading the latter arguments I did
+not identify a specific missing boundary term that invalidates the result.
+The uniform weighted specialization and the component-test lemma should,
+however, be stated as central propositions, with their actual hypotheses
+and conclusions, rather than being distributed among progressively
+conditional notes.
+
+** The diagonal comparisons and cusp constant
+
+The three-adic midpoint argument has a specific geometric content. On the
+fine chart \(xy=3\), with \(z=x^6U\), exclusion of horizontal support
+at the generic closed fivefold permits a function of the form
+\(x^by^a\) times a unit. Its Gauss order is then affine in
+\(v_3(z)/6\). The type-II point is at the midpoint, and the reciprocal
+target is on the second ordinary component. This yields
+\(b=2v_3(c)\) when the first endpoint order is zero. Merely knowing good
+reduction at the reciprocal target would not yield this relation.
+
+The supporting note attempts the stronger uniform support statement:
+it identifies finite flat kernels, obtains a principally polarized
+product, controls the raw base points throughout the supersingular tube,
+and uses the minimal class and affine group action to obtain a finite
+list of limiting surfaces. These are the right issues. The dyadic
+argument likewise compares group schemes, including nonreduced
+two-torsion, rather than only their geometric points. I found no
+contradiction in the displayed valuation inequalities for the based
+points or in the ensuing midpoint arithmetic.
+
+At eleven the diagonal argument transports the complete Tate profiles
+and fixes their additive constant by the identity vertex and the
+chordal arithmetic anchor. It does not equate the mean with the vertex
+value. With the one-way norm multiplying Haar means by 243, the stated
+calculation is
+
+\[
+ v_{11}(\lambda_{BB})
+ =-7680\cdot82080/243-7680\cdot496/45
+ =-2\,678\,784.
+\]
+
+The finite term \((496/45)\log11\) remains a separate contribution
+in the target frame. The code combines it separately, as it should.
+
+The identification of \(|c|\) is not merely a PSLQ assertion. If \(c\)
+is the asserted rational \(\{2,3,5\}\)-unit with exponent bound
+\(2^{184}\), the exact inverse-lattice exclusion and the cusp enclosure
+give
+
+\[
+ |c|=3^{537477120},\qquad
+ v_3(\lambda_{BB})=2\cdot537477120/243=4\,423\,680.
+\]
+
+The separation code verifies a unimodular change of basis and a rational
+right inverse; it does not need trust in LLL as a proof oracle. Its
+bounding argument is valid for the stated exponent box. The crucial
+inputs are therefore the integral rational frame, its prime support,
+the arithmetic Bézout bound, and the genuinely enclosed cusp value.
+The integral-frame transition is the local proof clarification requested
+in Major comment 1 below.
+
+** Analytic evidence and computational scope
+
+The period fit permits four complex coefficients and uses a validated
+full-column-rank system. The existence of the geometric source supplies
+the exact solution; interval least squares alone would not establish
+existence. The submission says this explicitly. The direct cusp transport
+uses the exact candidate only after the source-identification argument.
+Its candidate comparison and its error threshold are output checks, not
+initial conditions selecting the height.
+
+I inspected the regularized Taylor transport and the finite separation
+code, and performed short checks of the frame factors and residue
+certificate arithmetic. The determinant recomputed from the rounded table
+is consistent with the reported determinant at the accuracy permitted by
+rounding the entries. I have not independently reproduced the analytic
+enclosures or the large incidence calculations. Increasing precision in
+the same implementation is a useful control, but does not constitute
+an independent implementation. The main report is appropriately explicit
+about this for the rigid cup; the same vocabulary should be used uniformly.
+
+* Exposition and organization
+
+The principal report is readable as a summary, but the linked collection
+is not yet a stable journal exposition. Several proof notes retain an
+earlier statement that a comparison is open, followed by material that is
+claimed to complete it elsewhere. Examples include the opening decisions
+in =stage-b-frame.org=, the conditional stages of =stage-b-cusp.org=,
+and the opening boundary qualification in =stage-b-eleven-comparison.org=.
+These are useful records of mathematical development, but a reader should
+not have to determine which statements supersede which others.
+
+The most important revision is a short main theorem with a fixed
+normalization table and a directed sequence of propositions. A suitable
+order is: actual cycles and branch derivatives; integral source;
+auxiliary rational frames and Green enclosures; mixed arithmetic
+comparison; diagonal arithmetic comparison; exact unit recognition;
+bounded leading-term comparison. Historical qualifications should be
+removed from the active proof or clearly marked as superseded context.
+
+* Numbered major comments
+
+1. *Prove the integral AA-frame transition explicitly.*
+   =stage-b-diagonal-chen.org= initially constructs the individual frame
+   after clearing denominators in a rational divisor of masses. Later,
+   =stage-b-diagonal-arithmetic.org= asserts that no root is needed and
+   takes \(c\in\mathbf Q^\times\); =stage-b-anchor-bound.org= then
+   bounds integral valuations of this constant. The sentence that initial
+   base orders are integers does not by itself identify a Tate Haar-mean
+   slope with an integer fibre order. For a general rational function
+   those are different quantities, as this submission elsewhere emphasizes.
+
+   Supply a lemma proving that the specified AA frame is an honest
+   rational function with the required integral base multipliers. The
+   existing material appears capable of doing so: use the full-period,
+   inversion-invariant tropical cycles to prove constancy of the relevant
+   diagonal profiles at both multiplicative cusps; evaluate their constants
+   at an integral vertex; and explain the inertia divisibility of the
+   good-cover order when the specialized divisor is zero. Keep track of
+   the factor 7680 between height masses and function orders. Alternatively,
+   carry a specified tensor power through the exponent bound and the
+   separation problem. An unspecified rational tensor power is insufficient.
+
+   This is a gap in the written application, not a counterexample to the
+   proposed value of \(c\). It appears to require a local proof completion
+   using existing arguments, rather than a new research theorem. Until it
+   is supplied, the exact unit reconstruction should be stated conditional
+   on this integral-frame assertion.
+
+2. *Make the exceptional-line comparison a theorem, not a network of
+   partially updated claims.*
+   State precisely the ordinary incidence degree, the actual specialized
+   cycle classes, the common proper model, the compact-support lifts, and
+   the trace convention. Then give the arithmetic target-offset lemma,
+   moving-probe lemma, weighted specialization lemma, and boundary
+   orthogonality lemma in that order. The argument currently contains
+   these ingredients, and I have not found a fatal step in their intended
+   composition. The distinction between effective-source boundary
+   avoidance and signed-cycle cohomological orthogonality must survive
+   the rewrite. Neither one can be dropped in favor of the other.
+
+3. *Give one normalization and integrality table for every comparison.*
+   Include the elliptic trace 4 versus 1, full trace versus half-trace,
+   signed sum versus normalized projector, abscissa norm degree 32,
+   square relation, 7680 height denominator, finite covers, and one-way
+   isogeny degree 243. Specify whether each frame is an actual function
+   or a rational tensor frame. The source denominator proof and the
+   residue-to-degree calculation both appear consistent, but the reader
+   currently has to reconstruct their compatibility across many files.
+
+4. *Describe the experiment as prespecified, not demonstrated to be blind.*
+   Read-only Git provenance gives the following author and committer
+   times for the relevant introductions: the analytic verification
+   material at =c0aad9dd1=, 2026-12-04 07:45:58 -07:00; the recognition
+   implementation at =768ba150d=, 12:30:44 -07:00; and the final direct
+   cusp/target-height implementation at =3a2399000=, 19:03:00 -07:00.
+   The recognition code already contains the high-precision
+   =KAPPA_REFERENCE=. The final target-height checker contains assertions
+   for the expected MISS/MISS/HIT pattern and the center 1/10903552.
+
+   Those assertions are legitimate regression checks, and I found no
+   use of kappa as an input to the differential equation or the cusp
+   initial condition. They nevertheless establish that the final checker
+   knows the answer, not that the upstream choices were made without
+   knowledge of it. The timestamps support an earlier comparator; they
+   do not certify a blind protocol. An author could have selected or
+   revised candidate normalizations, methods, or hypotheses with kappa
+   already available. This is a possibility the available provenance
+   cannot exclude, not an allegation that such selection occurred.
+   Independent geometric proofs can establish the height even after
+   discovery with that knowledge. A stronger historical claim of
+   blinding requires a separate audit trail.
+
+5. *Separate three distinct kinds of exactness in the final theorem.*
+   The source is exact by integral separation. The cusp constant is
+   exact by prime support, an exponent bound, and lattice separation,
+   once Major comment 1 is resolved. The leading-term ratio has no
+   analogous denominator or height bound. Its unique band hit is a
+   finite comparison, and the additional PARI agreement has the stated
+   numerical status. The uniform-log-mantissa chance bound is a bound
+   under a chosen reference distribution and the declared search family;
+   it is not a probability that the conjecture is false. Unrecorded
+   adaptive choices would not be covered merely by retaining the same
+   final comparator.
+
+6. *Make the validation boundary visible to a journal reader.*
+   Label which checks independently recompute an invariant, which reuse
+   the same source and transport implementation, and which merely verify
+   consequences of asserted geometric constants. For example,
+   =frame-orders.smt2= takes 144 and 537477120 as premises. Its integer
+   consequences are correct, but its satisfiability result is not a
+   proof of either geometric input. A short independent analytic replay
+   or implementation audit would materially strengthen this unusually
+   long chain; it should not be represented as already supplied by the
+   multiple precision runs.
+
+* Numbered minor comments
+
+1. Use distinct notation for the analytic leading-term quantity and local
+   coordinates presently also called kappa. The exceptional blowup
+   coordinate and the incidence differential multiplier are unrelated
+   to the analytic comparator.
+
+2. Preserve the distinction between \(z=-27\), the singular type-II
+   anchor, and \(z=27\), the smooth CM fibre. The principal report makes
+   it, but a common notation table would prevent a particularly costly
+   sign error when following the supplements.
+
+3. The 31-digit comparison should remain explicitly numerical. Its
+   relative discrepancy is against a rounded PARI reference, whereas
+   the certified recognition decision uses the much wider supplied
+   analytic bracket. These are two different checks.
+
+4. Remove statements that files are uncommitted, values remain unknown,
+   or a second jet is still open when they refer to material claimed
+   completed in the submitted snapshot. Retain any genuinely conditional
+   local lemma as such, but point immediately to its verified hypotheses.
+
+5. Replace the phrase “At three this point description ... is etale” in
+   the dyadic gluing discussion with an explicit reference to the
+   three-primary subgroup in residue characteristic two. In the
+   separate supersingular characteristic-three argument the relevant
+   subgroup is nonreduced, so the present wording invites confusion.
+
+6. State that \(|c|\), rather than its sign, is determined. The height
+   only needs the absolute value. Likewise the band witness does not
+   determine a local Tamagawa exponent or the individual factors in
+   the leading-term formula.
+
+* Editorial recommendation
+
+Major revision, with a favorable view of the mathematical substance.
+The source denominator argument is a real proof strategy with an
+explicit integral lattice, not a finite-prime heuristic. The eleven-adic
+comparison contains the indispensable boundary argument. The diagonal
+calculation addresses the relevant bad-reduction geometry rather than
+inferring family orders from isolated finite means. The arithmetic
+constants are mutually consistent in the short checks I performed.
+
+I do not identify a demonstrated fatal error requiring rejection or a
+new theorem to replace the entire method. The integral AA-frame
+justification is a precise local issue that must be completed before
+presenting the unit recognition as unconditional. Consolidation of the
+specialization and compactification arguments, removal of superseded
+open-gate language, and correction of the experimental interpretation
+are substantial but bounded revisions. If the authors cannot establish
+the integral frame or the stated actual-cycle boundary comparisons,
+the target height and exact cusp-constant conclusions must instead be
+made conditional; additional decimal precision would not repair those
+failures. Nothing in the present evidence proves the exact conjectural
+leading-term identity, and that limitation should remain prominent in
+any revised paper.

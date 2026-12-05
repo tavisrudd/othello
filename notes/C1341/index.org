@@ -145,3 +145,41 @@ rational leading-term factor remains open. The report identifies the
 geometric comparisons that warrant independent review.
 [[file-rev:3a2399000:~/src/othello/notes/C1341/report--stage-b.org][Source, frames, enclosures and interpretation]] ·
 [[file-rev:3a2399000:~/src/othello/notes/C1341/stage-b-replay.sh][Native Ergodis, SMT-LIB2 and period replays]].
+
+* DONE Stage C: cold referee review of the Stage B height identification
+:PROPERTIES:
+:ID: org:01a243f2-3a4e-744a-be28-64577a1b10bb
+:ADDED: [2026-12-04 Fri 19:04]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 19:17] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+
+Review the Stage B submission at 3a2399000 in a fresh referee context.
+Examine the integral filtered lift and denominator, the exceptional
+degree at 11, the diagonal Gauss orders at bad reduction, and possible
+dependence of parameter choices on the analytic target. Preserve the
+journal-style report verbatim and triage each finding by severity and
+action. Correct local defects here and refer new mathematics to the
+supervisor. Gate: committed review and triage, with a passing card check.
+
+The referee recommends major revision. Short independent arithmetic checks
+passed. The Stage B integral AA-frame argument omitted the passage from
+a tensor frame to integral base orders. The local completion uses the
+neutral component at zero, inertia at the two good covers and degree on
+the base. The draft keeps the geometric comparisons conditional.
+[[file:review--cold-referee-stage-b.org][Verbatim report]] ·
+[[file:triage--cold-referee-stage-b.org][Disposition of each comment]] ·
+[[file:stage-c-integral-frame.org][Integral AA-frame argument]].
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a243fe-1e35-72ff-844a-91f23f7d3b69
+:ADDED: [2026-12-04 Fri 19:17]
+:END:
+The integral AA-frame issue bears on the BB conversion and the regulator.
+Is the draft approved for publication with these expressly conditional
+enclosures, or should release wait for an independent check of the local
+argument? The finite wall coefficient and numerical transcripts are unchanged.

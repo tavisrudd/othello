@@ -36,8 +36,7 @@ Substitution of the proposed center into the C1339 formula would require
 \(I^2/s=2^{14+k_2+j_2}3^4 5^{1+j_5}\), with \(I\) the global saturation
 index and \(s\) the product of the finite Sha orders.
 
-The height computation uses no \(L\)-value, Tamagawa ratio or comparison
-band to select its source, frames or cusp constant. Exact rationality of
+The differential equation, cusp initial conditions and frame formulas take no analytic leading coefficient as input. The reference decimal and search bands were committed before the height computation. This establishes prespecification of the test; the reference was accessible during the geometric work. Exact rationality of
 \(\kappa/R\) and its identification with the conjectural arithmetic
 factor remain open. The new geometric comparisons await independent
 review.
@@ -104,6 +103,44 @@ Independently, the \(7^3\) Frobenius eigenspace in the ten-dimensional
 parabolic summand is a line. This agrees with the nonzero class of C1333.
 The two source variations have opposite deck parity, and reciprocal
 transport preserves nonvanishing. [[file:stage-b-frobenius.org][Frobenius and the scope of uniqueness]].
+
+* Normalizations and order of the arithmetic comparison
+:PROPERTIES:
+:ID: org:01a243fd-a958-7358-92d2-4b25073c6742
+:ADDED: [2026-12-04 Fri 19:17]
+:END:
+
+| Convention | Multiplicity or scale |
+|------------+-----------------------|
+| Projected cycle | The half-trace of the doubled class is the projected full trace. The signed integral sum is \(3840\) times the projector. |
+| Elliptic frame | The algebraic branch derivatives use \(Q_E(\omega,\eta)=4\). The exceptional residue uses the unit frame \(Q_E(dX/(2Y),X\,dX/(2Y))=1\). |
+| Abscissa and inversion norms | The abscissa map has 32 sheets. The norm function is the square of the primitive signed quotient up to sign. Consequently the target order is \(m/16\). |
+| Absolute height | \(h^\infty=-\int\log|f|/7680\) in the chosen frame. The finite BB correction is added after converting the archimedean frame. |
+| Good covers and isogeny | The marked characteristic-zero good covers have orders 2 at \(z=5\) and 6 at \(z=-27\). The adapted exceptional-line cover has residual degree 6. The one-way norm of the isogeny at the smooth CM fibre \(z=+27\) multiplies the mean by 243. |
+| Functions | The norm-one mixed frame and the arithmetic target functions are ordinary functions. Intermediate diagonal adjustments may be rational tensor frames. [[file:stage-c-integral-frame.org][Integral AA normalization]] gives the individual AA function needed at the type-II anchor. |
+| Notation | \(\kappa\) in the comparison denotes \(L''(3)/(2\Omega)\). The blowup coordinate and incidence differential multipliers denoted by the same letter in individual chart files are local variables. |
+
+The exceptional-line comparison concerns the actual positive marked cycle,
+with \(m\) measured by the identity-vertex probe on the blowup at
+\((11,u^2-5)\). The following implications specify separately the role
+of the moving probe and the compactified intersection.
+
+1. The strict-transform order and the target-section length vanish.
+   The square and the abscissa norm then give \(16v_{11}(\lambda_{AB})=m\).
+2. The adapted probe preserves the generic Gauss orders. On its
+   degree-six residual cover its proper horizontal intersection has degree \(6m\).
+   The support avoidance uses the effective limiting surfaces at the punctures.
+3. On the smooth exceptional open the two actual cycle classes specialize
+   to their rigid degree-one Leray representatives. Their compactly supported
+   lifts give the parabolic cup \(c_+\).
+4. On a common proper toroidal model at each missing fibre at least one
+   signed closure has zero restriction. At a Tate cusp this uses its
+   weighted tropical cycle, toric component tests and the weight-six
+   restriction to the components. Thus boundary-supported differences
+   pair to zero. Trace and norm descent give \(m=32\cdot3840\,c_+\).
+   Only after this step does the residue congruence and independent degree
+   bound determine the actual order.
+   [[file:stage-b-eleven-integral-comparison.org][Probes, common model, support and trace]].
 
 * The hard tests and the Green solution
 :PROPERTIES:

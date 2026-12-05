@@ -1,5 +1,7 @@
 #+title: Integral comparison for the exceptional-line degree at eleven
 
+Status: the smooth-open argument below is preliminary. [[file:stage-b-eleven-integral-comparison.org][The compactified comparison]] supplies the separate boundary tests.
+
 The final comparison includes the boundary and is in [[file:stage-b-eleven-integral-comparison.org][the Stage B comparison]].
 
 On the smooth part of the exceptional line, proper pushforward

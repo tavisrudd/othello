@@ -1,6 +1,8 @@
 #+title: CM diagonal scalar and the target frame
 #+date: 2026-12-04
 
+For the final CM unit comparison use the norm and finite-place normalization below. The proposed numerical controls in the opening discussion precede [[file:report--stage-b.org][the completed transport]].
+
 * Decision
 :PROPERTIES:
 :ID: org:01a24394-b5d9-7146-9816-52197442a36a

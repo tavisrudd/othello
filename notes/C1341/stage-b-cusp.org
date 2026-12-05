@@ -1,6 +1,8 @@
 #+title: Joining-line deformation at the five-cusp fibre
 #+date: 2026-12-04
 
+Use [[file:stage-b-cusp-incidence.org][the incidence chart]], the final cutoff below and [[file:stage-b-trace.org][the ordered trace]] for the branch derivative. Earlier diagnostics in this file discuss only a part of that calculation.
+
 * Result
 :PROPERTIES:
 :ID: org:01a24394-b5a9-76c1-a547-ca9c571ad583
@@ -101,7 +103,7 @@ r²(a n₀ λ + b n₁ μ), where n₀ and n₁ are the two exact polar radicals
 the chosen chart. Its order in these projective coordinates does not by
 itself give the order of the Abel–Jacobi normal function: the relative edge
 maps, their limiting translations, the normalized period frame and the
-projector must also be computed. The desired second jet is still open.
+projector must also be computed. The second jet and its trace are evaluated in the later incidence and trace calculations linked below.
 
 * Intersection support and the remaining correction
 :PROPERTIES:
@@ -143,7 +145,7 @@ marked ten-triple orbit, verifies the rank-three cusp Hessian, both rank-one
 restricted quadratics, the corrected nonzero radical cubics and the actual
 smoothing constants.
 All calculations are exact in the indicated quadratic field. The bundle is
-local and uncommitted; no second-jet value or independent computational
+preliminary; this diagnostic alone supplies no second-jet value or independent computational
 replay is claimed.
 
 * Conditional completion from the minimal cohomology class

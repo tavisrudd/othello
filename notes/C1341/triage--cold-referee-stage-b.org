@@ -1,0 +1,27 @@
+#+title: Stage B cold referee triage
+#+date: 2026-12-04
+
+The referee recommends major revision. The short arithmetic checks passed.
+The integral normalization of the individual AA function affects the
+cusp constant, the BB conversion and the interpretation of the regulator.
+The conditional numerical inputs and their stored outputs are unchanged.
+
+| Item | Defect | Severity | Action and disposition |
+|------+--------+----------+------------------------|
+| M1 | The AA rational tensor frame did not yet justify an ordinary rational cusp constant with integral exponents. | Major, numerical interpretation | Accepted. [[file:stage-c-integral-frame.org][Local completion]] treats each finite point, using a multiplicity-one identity component at zero and inertia on the constant leading coefficient at the two good covers. The degree-zero argument then fixes the remaining multiplier. The draft retains this identification as a hypothesis pending review of the completion. |
+| M2 | Effective boundary avoidance and signed boundary orthogonality were dispersed. | Major, presentation of proof | Accepted. The [[file:report--stage-b.org][comparison sequence]] gives the two probes, proper model, supported lifts, boundary condition and trace in order. The proof remains in the compactified comparison. |
+| M3 | Scales and function versus tensor-frame conventions were spread across reports. | Major, presentation | Accepted. The normalization table in the same report gives each factor, the two covers and the individual AA function. |
+| M4 | Prespecification alone cannot certify blinding. | Major, experimental design | Accepted. The reference decimal was committed at =c0aad9dd1=; the comparator at =768ba150d=. The final checker knows the expected center. The source and transport code do not take it as input. No claim about historical blinding or unrecorded choices follows. |
+| M5 | Three uses of numerical separation had different logical force. | Major, interpretation | Accepted. An integral denominator bound isolates the source; a bounded integral unit problem isolates the cusp constant conditional on its frame; the finite search gives a numerical candidate only. The accidental-hit bound uses its specified mantissa model. |
+| M6 | Some controls reuse the source, while the integer checks take geometric inputs. | Major, verification scope | Accepted. The referee independently recomputed elementary residue and exponent consequences. The two analytic precisions and paths share algorithms and source. The final SMT check takes the cup and cusp exponents as premises. A fully independent analytic implementation remains available as a future validation. |
+| m1–m2 | Overloaded kappa and the two points over ±27. | Minor | The normalization table distinguishes the leading coefficient from chart coordinates, the type-II degeneration from the smooth CM test, and their cover degrees. |
+| m3 | Digits reported against a rounded PARI value. | Minor | The broad analytic bracket decides the unique band. The relative discrepancy uses the earlier 31-digit decimal only. |
+| m4 | Historical unresolved claims in earlier notes. | Minor | Marked the preliminary frame, cusp and eleven-adic notes with links to their subsequent arguments. |
+| m5 | Étaleness of the three-primary subgroup could be misread in characteristic three. | Minor | Clarified the residue characteristic in the dyadic gluing calculation. |
+| m6 | Sign of the cusp unit and the interpretation of the witness. | Minor | The comparison determines \(|c|\); the band witness does not give an individual Tamagawa exponent. |
+
+The updated Stage B argument uses the existing weighted specialization at
+the zero cusp only. Matching the finite orders of an ordinary rational
+function to a tensor frame determines the order at infinity by degree.
+The remaining issue for the release decision is the mathematical status
+of the integral frame; a replay of the regulator cannot test it.

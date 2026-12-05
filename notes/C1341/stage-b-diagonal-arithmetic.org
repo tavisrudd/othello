@@ -1,5 +1,7 @@
 #+title: Arithmetic conversion of the individual diagonals at eleven
 
+For the individual AA frame, see [[file:stage-c-integral-frame.org][integrality of the finite base multipliers]] before using the integral cusp exponent bound. The three-adic midpoint comparison is in [[file:stage-b-three-supersingular.org][the supersingular edge calculation]].
+
 The later disk, midpoint and exponent computations are collected in [[file:report--stage-b.org][the Stage B comparison]].
 
 Use the individual AA convention with all the point mass on the
