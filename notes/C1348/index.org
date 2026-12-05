@@ -46,3 +46,5 @@ Outcome: report.org with k_2 (or bounds), the 2-part of the leading-term conditi
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- 2026-12-05 sub-agent pass: [[file:report.org][report.org]] — k_2 still open (no numeric bound); proved exact cubic descent A = t_F ∩ A_{K'} with the whole loss in K'(i)/K', and that no duality/epsilon statement can fix k_2. Replay: =nix develop ~/src/ergodis/nix -c bash notes/C1348/verification/replay.sh=. Gate not met; cold gpt-6-astra read pending.

@@ -1,0 +1,241 @@
+#+title: C1348 report: the dyadic volume k_2 for Sym^5 176c2
+#+date: 2026-12-05
+
+* Result
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd9fe5385ba3
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+Finite result within budget. The integer \(k_2\) remains undetermined and no
+unconditional numerical bound was obtained. Two approaches were carried through.
+
+1. [Proved] *Exact cubic descent.* With \(K'=\mathbf Q_2(\pi)\), \(\pi^3=2\),
+   \[ A=t_F\cap A_{K'},\qquad A_{K'}=\exp_{K'}^{-1}\bigl(\operatorname{im}H^1(K',T)\cap H^1_f(K',V)\bigr), \]
+   and over \(K'\) one has \(V=W\otimes\chi\) with \(W\) crystalline and \(\chi\)
+   the character of \(K'(i)/K'\). The whole descent loss of [[file:../C1346/dyadic.org][the dyadic comparison]]
+   sits in the quadratic step \(K=K'(i)\) over \(K'\):
+   \(B/A\hookrightarrow H^1(\operatorname{Gal}(K/K'),\Theta_K)\), \(\Theta_K=H^0(K,V/T)\),
+   with \(\dim_{\mathbf F_2}\Theta_K[2]=3\). This does not improve
+   \(k_B-3\le k_2\le k_B\); \(k_B\) itself is still unknown.
+2. [Proved, using imported adjunction] *No duality or epsilon-constant route can fix
+   \(k_2\).* The volume of the full local lattice in the de Rham coordinates built from
+   the two Néron tangent bases depends only on \(\operatorname{vol}(A)/\operatorname{vol}(A')=2^{\pm1}\).
+   Every \(k_2\) is consistent with every local functional-equation statement.
+
+The 2-part of the leading-term condition is unchanged except for the substitution
+\(j_5=1\) (now proved): at \(q=q_0\), with \(I=180N\),
+\[ 2v_2(N)-b_2=10+k_2+j_2,\qquad\text{equivalently}\qquad 2a_2-b_2=14+k_2+j_2, \]
+with \(j_2\in\{0,1\}\) and \(k_2\in\mathbf Z\) open. The exponent 13 in \(q_0\) is
+*not* explained: it still depends on \(k_2\) and on the global data \(N,s,j_2\).
+
+* Setting and imported inputs
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd9ec7ecded5
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+\(E:y^2=x^3-x^2-77x+289\) (176c2), \(T=\operatorname{Sym}^5T_2(E)(-2)\) in the monomial
+quotient, \(V=T[1/2]\), \(D=V/T\), \(F=\mathbf Q_2\), \(T'=T^\vee(1)\subset T\) with
+binomial diagonal. \(A\subset t_F\) and \(k_2=\log_2\operatorname{vol}(A)\) as in
+[[file:../C1346/dyadic.org][C1346 dyadic.org]] (Néron basis volume one; \(c_{2,2}=2^{1+k_2}\)).
+
+Imported from C1346 (proved there, reviewed): \(V^{G_F}=0\), \(D_{\rm cris,F}(V)=0\),
+\(|D^{G_F}|=2\), \([A:A']=2\); the good model
+\(Y^2+Y=X^3+\pi^2X^2-9\pi X-23\) of the \(-1\) twist
+\(E^{(-1)}:y^2=x^3+x^2-77x-289\) over \(\mathbf Z_2[\pi]\); the Néron-to-good tangent
+scales \(u^5,u^3,u\), \(u=\pi^2\); \(6B\subseteq A\subseteq B\) where \(B\) uses integrality over \(K=F(\pi,i)\);
+the global bound \(j_2\in\{0,1\}\) ([[file:../C1346/global-two.org][cubic descent]]) and the
+criterion of [[file:../C1346/report.org][the C1346 report]] and the heights note,
+=papers/sym5-fano-heights/sections/arithmetic.tex=, Proposition =prop:leading-term-criterion=
+(including \(j_5=1\) from =thm:five-dual-index=).
+
+No named-expert routing entry applies to this local p-adic Hodge question; none was loaded.
+
+* Approach 1: exact descent through the cubic field
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd9dd1742169
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+** Lemma 1 (cubic step is exact) [Proved]
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd9c086bfb9a
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+Let \(x\in H^1_f(F,V)\). If \(\operatorname{res}_{K'}x\) lies in the image of
+\(H^1(K',T)\), so does \(x\) in the image of \(H^1(F,T)\).
+
+/Proof./ Write \(\operatorname{res}x=\bar y\), \(y\in H^1(K',T)\). Corestriction commutes
+with the coefficient map \(T\to V\), so \(\overline{\operatorname{cor}y}=\operatorname{cor}\operatorname{res}x=3x\).
+The image of \(H^1(F,T)\) is a \(\mathbf Z_2\)-module and \(3\in\mathbf Z_2^\times\). \(\square\)
+
+The exponential commutes with restriction (\(t_{K'}=t_F\otimes_FK'\)), and restriction
+maps \(H^1_f\) into \(H^1_f\). Hence \(A=t_F\cap A_{K'}\). The lemma needs no Galois
+hypothesis on \(K'/F\).
+
+Over \(K'\): the substitution of C1346 uses only \(\pi\), so \(E^{(-1)}\) has good
+(supersingular) reduction over \(\mathcal O_{K'}\). Since \(T_2(E)=T_2(E^{(-1)})\otimes\chi_{-1}\)
+and \(\chi_{-1}^5=\chi_{-1}\), \(V|_{K'}=W\otimes\chi\) with \(W=\operatorname{Sym}^5V_2(E^{(-1)})(-2)\)
+crystalline over \(K'\) and \(\chi\) the quadratic character of \(K=K'(i)\) (nontrivial:
+\(i\notin K'\) as \([K':F]=3\)). So \(k_2\) is an invariant of the twist of a
+crystalline representation by a ramified quadratic character over a field with \(e=3\).
+
+** Lemma 2 (the quadratic obstruction) [Proved]
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd9b28451152
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+Put \(G=\operatorname{Gal}(K/K')\), \(\Theta_K=H^0(K,D)\). Then \(H^1(K',T)\cong H^1(K,T)^G\),
+\(\Theta_K\) is the torsion of \(H^1(K,T)\), and there is an injective homomorphism
+\(B/A\hookrightarrow H^1(G,\Theta_K)\). Also \(2B\subseteq A\).
+
+/Proof./ Over \(K\), \(V\) is crystalline with Frobenius polynomial \(x^2+2\) on
+\(D_{\rm cris}(V_2E)\) (the reduction \(Y^2+Y=X^3+1\) has three points over
+\(\mathbf F_2\)); the twisted fifth symmetric power is isoclinic of slope \(1/2\), so
+\(V^{G_K}=0\) and \(T^{G_K}=0\). Hochschild–Serre gives \(0\to H^1(K',T)\to H^1(K,T)^G\to H^2(G,T^{G_K})=0\),
+and \(H^1(K,T)_{\rm tors}=\Theta_K\). For \(x\in B\) put \(z=\operatorname{res}_{K'}x\),
+choose \(y\in H^1(K,T)\) over \(\operatorname{res}_Kz\), and send \(x\) to the class of
+\(\sigma\mapsto\sigma y-y\in\Theta_K\). Changing \(y\) changes the cocycle by a
+coboundary. If the class vanishes, \(y\) may be chosen \(G\)-invariant; it then comes
+from \(H^1(K',T)\), whose image restricts to \(\operatorname{res}_Kz\); restriction is injective
+on \(H^1(\cdot,V)\) since \(H^1(G,V^{G_K})=0\). So \(z\) is integral and \(x\in A\) by
+Lemma 1. Conversely elements of \(A\) map to zero. For \(2B\subseteq A\) use
+\(\operatorname{cor}_{K/K'}\operatorname{res}=2\) and Lemma 1. \(\square\)
+
+** Lemma 3 (size of the obstruction group) [Proved, finite check replayed]
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd9aea70b19e
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+The image of \(G_K\) on \(E[2]\) has order two (a transvection), and
+\(\dim_{\mathbf F_2}\Theta_K[2]=\dim(T/2)^{G_K}=3\).
+
+/Proof./ The two-division field \(M\) of \(E\) over \(\mathbf Q_2\) is \(S_3\) with
+unramified quadratic subfield \(\mathbf Q_2(\sqrt{-11})\) (heights note). Its cubic
+subfield \(\mathbf Q_2(\theta)\) is tame and totally ramified, hence
+\(\mathbf Q_2((2w)^{1/3})\) for a unit \(w\); every unit of \(\mathbf Z_2\) is a cube, so it
+is conjugate to \(\mathbf Q_2(2^{1/3})\). Choosing \(\pi\) with \(\mathbf Q_2(\pi)=\mathbf Q_2(\theta)\)
+(any choice of \(K\) is \(G_F\)-conjugate and \(A,B\) are intrinsic), \(M\cap K\supseteq K'\).
+As \(\mathbf Q_2(\sqrt{-11})\ne\mathbf Q_2(i)\) and \(M\) has a unique quadratic subfield,
+\(i\notin M\), so \(M\cap K=K'\) and the image is \(\operatorname{Gal}(M/K')\cong\mathbf Z/2\).
+The mod-two twist is trivial; the Ergodis rank of \(g-1\) on degree-five monomials for
+\(g:y\mapsto y+x\) gives fixed dimension 3 (equally on the dual), with brute-force
+enumeration agreeing. The invariants are \(x^5,\,x^3N,\,xN^2\), \(N=y^2+xy\). \(\square\)
+
+Consequence: \(H^1(G,\Theta_K)\) has \(\mathbf F_2\)-dimension at least 3 whenever the
+\(G\)-action on \(\Theta_K[2]\) is trivial, so this group alone cannot beat
+\(\log_2[B:A]\le3\). A sharper bound needs the mod-\(2^n\) image of \(G_{K'}\) and the
+actual map, which only matters once \(k_B\) is known.
+
+* Approach 2: can duality or epsilon factors fix the scale?
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd9912197c0f
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+[Proved, given the imported adjunction of \(\exp\) and \(\exp^*\) under the de Rham and
+local Tate pairings (Bloch–Kato, Grothendieck Festschrift 1990, Prop. 3.8; Kato,
+LNM 1553, II.1.2.4).] Let \(M=H^1(F,T)/{\rm tors}\). Because \(D_{\rm cris}=0\) and
+\(H^0(F,V)=H^2(F,V)=0\), \(\exp\) and \(\exp^*\) give \(H^1(F,V)\cong t_V\oplus\operatorname{Fil}^0D_{\rm dR}(V)\)
+in determinant. Take the basis of \(D_{\rm dR}(V)\) formed by the Néron tangent basis of
+\(t_V\) and the basis of \(\operatorname{Fil}^0D_{\rm dR}(V)=t_{V'}^{\vee}\) dual to the
+Néron tangent basis of \(t_{V'}\). The integral identification \(M/A\cong(A')^*\)
+of [[file:../C1346/dyadic.org][C1346]] and the adjunction give
+\(\operatorname{vol}(\exp^*(M/A))=\operatorname{vol}(A')^{-1}\), so
+\[ \operatorname{vol}(M)=\operatorname{vol}(A)/\operatorname{vol}(A')=2^{\pm1}, \]
+up to the fixed comparison of \(H^2(F,\mathbf Z_2(1))\) with \(D_{\rm dR}(\mathbf Q_2(1))\),
+which is independent of \(T\). Any epsilon-isomorphism statement (Fontaine–Perrin-Riou
+\(C_{EP}\), Kato's local epsilon conjecture) constrains exactly this determinant. It is
+therefore consistent with every value of \(k_2\). The self-duality \(V\cong V^*(1)\)
+is the reason: the functional equation fixes a product of a volume and its dual, i.e.
+the ratio already fixed by \([A:A']=2\).
+
+The cyclotomic-twist route (Perrin-Riou's big exponential, \(\delta(V)\), Benois–Berger)
+would relate \(W\otimes\chi\) to \(W\) through Iwasawa theory, since \(\chi\) factors
+through \(\mathbf Q_2(\zeta_4)\). It requires Wach modules over an unramified base;
+over \(K'\) (\(e=3\)) no such integral theory is available, and Fontaine–Laffaille needs
+weights in \([0,p-2]=\{0\}\). Not pursued further.
+
+* What would determine k_2
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd987022fe65
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+By Lemma 1 it suffices to compute \(A_{K'}\cap t_F\) for \(W\otimes\chi\) over
+\(K'=\mathbf Q_2(2^{1/3})\). A concrete route: the Breuil–Kisin module of \(E^{(-1)}[2^\infty]\)
+over \(\mathcal O_{K}\) (Eisenstein polynomial of degree 6) from its formal group, its
+fifth symmetric power, the integral cohomology of Du–Zhao's prismatic Herr complex
+(their Theorem 6.4 gives only an injection; saturation must be computed), then Lemma 2's
+quadratic descent. This is a multi-session computation outside this card's budget.
+
+* Heuristic (not evidence)
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd974d88d4fd
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+[Heuristic only.] If the integral exponential lattice over \(K\) were the span of the
+good-model tangent monomials (a Fontaine–Laffaille-type guess, which has no justification
+at \(p=2\) with weights of width five and \(e=6\)), then \(B=2^{-3}\mathbf Z_2\oplus2^{-2}\mathbf Z_2\oplus\mathbf Z_2\)
+in Néron coordinates, \(k_B=5\), \(k_2\in[2,5]\). At \(q_0\) this would need
+\(2v_2(N)-b_2\in[12,16]\), far from the minimal scenario \(I=180,s=1\)
+(\(k_2=-10-j_2\)). Factorial corrections of the type \(|(r-1)!|_2\) and the twist
+\(\chi\) can move this by unknown amounts; no conclusion is drawn.
+
+* The 2-part of the leading-term condition
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd96aa73ad84
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+[Exact criterion, under the C1346 realization hypotheses.] Equation (1) is
+\(qI^2=(810/1331)2^{k_2}Js\). At \(q=q_0=1/(2^{13}11^3)\), with \(I=180N\) and \(j_5=1\):
+\[ N^2/s=2^{10+k_2+j_2},\qquad 2v_2(N)-b_2=10+k_2+j_2 .\]
+Known exponents at 2: \(+2\) (off-diagonal at 11), \(+1\) (local torsion), \(-2\)
+(global torsion), total \(+1\); the target \(-13\) needs \(1+k_2+j_2+b_2-2a_2=-13\).
+With \(k_2\) open this is not a numerical condition on \(I\) and \(s\) alone; conditionally
+\(k_2=2v_2(N)-b_2-10-j_2\). The 2^13 remains unexplained.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd95444c0abc
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1348/verification/replay.sh
+#+end_src
+
+Checks: Ergodis native prime-field rank (C1339 driver) for the mod-two invariants over
+\(K\) and \(\mathbf Q_2\) with brute-force cross-check; units of \(\mathbf Z_2\) are cubes
+modulo \(2^k\), \(k\le20\); \(\mathbf Q_2(\sqrt{-11})\ne\mathbf Q_2(i)\); the heuristic
+exponents; the 2-adic bookkeeping. Python supplies only integer arithmetic; no Evolve or
+PARI/Sage step was needed (all linear algebra is a rank over \(\mathbf F_2\)).
+[[file:verification/certificate.txt][certificate]] · [[file:verification/SHA256SUMS][hashes]] · [[file:verification/BYTES][bytes]].
+
+Foreign issue (not fixed): the rlib pinned in =notes/C1346/verification/replay.sh= and
+=notes/C1339/inertia-at-11/replay.py= (=libergodis-d084198c99ed27c7=) no longer links on
+this host (E0463). This replay falls back to the newest linkable cached rlib or =ERGODIS_RLIB=.
+
+Pending: the card's cold gpt-6-astra read of Lemmas 1–2 and the Approach 2 argument
+(not available to this sub-agent).
+
+* Mystery ledger (ej + tt closeout)
+:PROPERTIES:
+:ID: org:01a24862-f643-7573-965c-cd94f193637d
+:ADDED: [2026-12-05 Sat 15:46]
+:END:
+
+| Feature                                          | Status after closeout                                                                                       |
+|--------------------------------------------------+-------------------------------------------------------------------------------------------------------------|
+| Value of \(k_2\)                                 | Open. Gap: integral exponential lattice of \(W\otimes\chi\) over \(K'\); route in "What would determine".  |
+| Why duality could not fix it                     | Settled: self-duality makes every epsilon statement see only \(\operatorname{vol}(A)/\operatorname{vol}(A')\). |
+| Where the descent loss lives                     | Settled: entirely in \(K'(i)/K'\) (Lemmas 1–2); cubic step exact.                                            |
+| Can the descent loss be bounded below 3          | Open; \(\Theta_K[2]\) has dimension 3. Needs the mod-\(2^n\) image of \(G_{K'}\), useful only with \(k_B\). |
+| Exponent 13 in \(q_0\)                           | Unexplained; depends on \(k_2\), \(v_2(N)\), \(b_2\), \(j_2\).                                              |
+| Heuristic \(k_2\in[2,5]\) versus minimal \(-10\) | Unexplained tension, heuristic only; if the heuristic were right, \(v_2(N)\ge6\) or nontrivial 2-adic Sha balance. |

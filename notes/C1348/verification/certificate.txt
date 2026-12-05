@@ -1,0 +1,4 @@
+mod-2 invariants: over K (image Z/2, transvection) dim 3 on quotient and dual; over Q_2 (image S_3) dim 1
+fields: Z_2^x = cubes; Q_2(sqrt(-11)) unramified and not Q_2(i); twisted slopes 1/2
+heuristic only: good-lattice-upstairs scenario gives k_B = 5
+2-part at q0: 2 v2(N) - b2 = 10 + k2 + j2  (equivalently 2 a2 - b2 = 14 + k2 + j2)
