@@ -99,7 +99,10 @@ def torsion_check():
     assert rem == 0
     spec = sp.Poly(residual.subs(z,10**2), x, modulus=37)
     assert spec.degree() == 3 and spec.is_irreducible
-    print("Incident axis: complementary root-curve 3-line cubic irreducible at s=10 mod 37")
+    coeffs = [int(a) % 37 for a in sp.Poly(phi_root.subs(z,10**2), x).all_coeffs()]
+    residue = int(root.subs(z, 10**2)) % 37
+    assert coeffs == [3, 0, 26, 24, 10] and residue == 9
+    print("Incident root at s=10 mod 37: 3x⁴+26x²+24x+10, sole root 9; complementary cubic irreducible")
     good_shift = (x3+192)/576-3
     assert sp.expand(good_shift-sp.Rational(4,3)+(z+11)**2/64) == 0
     w = 729/z
