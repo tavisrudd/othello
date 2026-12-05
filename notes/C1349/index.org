@@ -48,3 +48,27 @@ Outcome: Stage 1 shortlist and go/no-go; Stage 2 only if approved.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+** DONE Stage 1 rational-fibre feasibility
+:PROPERTIES:
+:ID: org:01a24496-60c0-75a2-9460-9ec56a953d61
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 22:04] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
+The [[file-rev:a1a167764:~/src/othello/notes/C1349/report--second-fibre-feasibility.org][shortlist and cost comparison]] ranks =u=3/2= first among
+38,030 rational isogeny classes of height-bounded representatives. Its
+central order is open. At =u=78/25= the existing graph rows give a
+seven-adic Selmer lower bound of two, at far greater analytic cost.
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a24496-60c0-75a2-9460-9ec458e670f7
+:ADDED: [2026-12-04 Fri 22:03]
+:END:
+Hold the full comparison. May a bounded two-prime graph pilot at 167 and
+223 be run on =u=3/2= before any commitment to Stage 2? The direct
+eight-digit central-value recipe alone asks for 1.89 billion terms.
