@@ -4,7 +4,7 @@
 262020 ../review-draft.pdf
  15044 ../review.md
  14488 ../review-final.md
-  6049 README.md
+  6236 README.md
   3830 replay.sh
    694 input-SHA256SUMS
    353 input-BYTES
@@ -23,4 +23,4 @@
  16457 representation-certificate.json
   2024 representation_corpus.py
    951 representation-pins.json
-694590 total
+694777 total

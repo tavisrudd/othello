@@ -13,11 +13,13 @@ markings have the same orientation, so the trace has weighted sum 1.
 The proof relating this sum to the integral class of the named cycle
 is in [the research note](../report.pdf).
 
-From the Othello root run
+From the Othello root, enter the pinned Rust toolchain for the native replay:
 
 ```sh
-bash notes/C1353/verification/replay.sh --native
+nix develop "path:$HOME/src/ergodis/nix" -c bash notes/C1353/verification/replay.sh --native
 ```
+
+Inside that shell the same command is `bash notes/C1353/verification/replay.sh --native`.
 
 This runs both native Ergodis drivers, both Evolve holdouts, and the
 independent exact checks. The portable replay checks the same finite
