@@ -1,0 +1,227 @@
+#+title: Global exceptional cup and the mixed arithmetic frame
+
+* Result on the two full traces
+:PROPERTIES:
+:ID: org:01a24766-a303-7301-9e32-fd2e350d03de
+:ADDED: [2026-12-05 Sat 11:10]
+:END:
+
+[Proved, computer-assisted] At the target u = 7 the positive exceptional
+order of the primitive horizontal quotient is 17 694 720. With unit
+elliptic cup it gives the exact compact cup 144. The primitive rational
+mixed section restricts to a scalar of absolute value \(11^{1\,105\,920}\) times
+the prescribed arithmetic function. The resulting correction to the
+continued mixed height is +144 log 11. The diagonal comparisons G3
+still enter the regulator. The parent task remains open.
+
+The following statements specify where each input enters the proof in
+the PDF. The variable p in a valuation is a rational prime and
+v_p(p) = 1 throughout.
+
+1. [Proved, with imported gluing results] Work over the positive
+   exceptional curve in characteristic 11. Choose a finite-field probe
+   on the simultaneous open preserving every effective incidence degree
+   and every required boundary avoidance. On a finite splitting cover of
+   this curve the smooth part, the good models above 5 and −27, and the
+   regular projective Tate models above zero and infinity glue to a
+   projective sixfold with smooth total space. Tensor the local ample
+   bundle with its inversion pullback to match the actual generic
+   product-polarization line bundle. Glue its modules of sections,
+   take the flat schematic closure, and extend translation and inversion
+   by their graphs. This construction takes place after specializing
+   the probe to a finite field. Regularity over an imperfect generic
+   coefficient field alone would not give smoothness.
+2. [Proved] On this sixfold the common closure pairing equals the compact
+   cup of the two first Leray classes. Over the smooth open, each
+   effective incidence has its proper pushforward multiplicity. The
+   good and Tate boundary intersections contribute zero. Summing the
+   whole probe permits insertion of the second normalized projector.
+   Inversion on the second class and the odd relative degree contribute
+   two minus signs. The 32 abscissa sheets and one factor N = 3840 give
+   m = 32N c₊ after division by the full splitting degree, including the
+   sixth-root cover. The independent graph degree bound makes the
+   11-adic residue congruence an exact rational integer determination.
+3. [Proved] On the smooth rational u-line remove the two chordal
+   points and the three closed quadratic punctures. The deck norm-one
+   rational section with the mixed horizontal divisor and zero order
+   above every remaining parameter exists and is unique up to sign.
+   Its abscissa norm equals the positive square of the primitive
+   quotient. Logarithmic Haar means are sublogarithmic at every
+   geometric puncture by iterated duplication and the fixed-point
+   orders of the iterated norms. The signed curvature and total
+   Chen gauge calculation and vanishing of all real additive periods
+   identify this particular Haar height with
+   the continued one. The smooth CM fibre fixes the additive constant.
+4. [Proved, computer-assisted] At odd primes outside 3, 7 and 11 both
+   cubics and the abelian target extend in an arithmetic neighbourhood
+   of the two target sections. Proper mixed images have dimension at
+   most four over their codimension-two special points. Deck symmetry
+   removes the generic arithmetic vertical divisor. At three the
+   uniform reciprocal cubic uses c = a − b, b = Z/3. For each of the
+   four marked cubics the polynomial and its partials span all sextics
+   after multiplication to degree six, certifying smoothness also in
+   characteristic three. At seven the first cubic stays smooth. The
+   other two markings use w − 5 = u²δ with δ a unit. Hensel lifts
+   of the normalized secants on every characteristic-zero trait
+   account for the full positive degree 240 before transport. This
+   controls possible extra supports on the two-dimensional base.
+5. [Proved, computer-assisted] At two the mixed calculation uses
+   precisely the discs v₂(u ∓ 7) > 1. The good elliptic covers carry
+   the two actual principally polarized Jacobians via their six-axis
+   kernels. The finite flat two-primary kernel is identified on the
+   parameter algebra, including its nonreduced special fibre. The
+   based translations and the pair-degree-one condition confine every
+   trait to fixed finite lists of graphs. The resulting Gauss orders
+   are constant on each strict disc. Their common boundary uses the
+   same shifted abscissae, so the two constants agree and deck makes
+   them opposite. Both are zero. This proves the mixed statement on
+   the strict discs without imposing a diagonal assertion on other
+   dyadic traits.
+
+* Source and computation audit
+:PROPERTIES:
+:ID: org:01a24766-a303-7301-9e32-fd2db1015553
+:ADDED: [2026-12-05 Sat 11:10]
+:END:
+
+[Imported, read at the relevant statements] Formal gluing for modules
+on a principal open and its completion gives the vector bundle used
+in the construction. Inversion pulls a rigidified algebraically trivial
+line bundle to its inverse. The local targets, the actual maps and the
+computed mixed orders are additional arguments in the manuscript.
+[[https://stacks.math.columbia.edu/tag/05ES][Stacks, Theorem 15.91.18]] ·
+[[https://stacks.math.columbia.edu/tag/05ET][Stacks, Proposition 15.91.19]] ·
+[[https://www.jmilne.org/math/CourseNotes/AV.pdf][Milne, Abelian Varieties I, Proposition 8.4 and Remark 8.5]]
+
+[Exact computation] The retained six integer maximal minors for each
+target marking reduce the smoothness check to a finite set of primes.
+The portable frames replay recomputes these determinants. The
+[[file:frame-content/README.md][native target and seventh-prime bundle]] tests both split branches,
+including infinity in the reciprocal parameter, and both homogeneous
+binary smoothing polynomials at seven. Its SHA-256 and byte-count
+manifests include the replay commands and all retained outputs.
+
+[Exact computation] The [[file:../../papers/sym5-fano-heights/verification/ternary-mixed/README.md][ternary bundle]] records the four smooth
+models and the change of the elliptic discriminant, using the integral
+coordinate change from [[file:../C1341/stage-b-content-three.org][the earlier ternary model calculation]].
+The [[file:../../papers/sym5-fano-heights/verification/dyadic-mixed/README.md][dyadic bundle]] checks all finite orbit spans, both centralizers,
+both complete kernel tables, the division polynomials, and integrality
+of the corrected square throughout the target discs. For the dyadic
+group calculation, a full native enumeration supplies the finite
+claim. Evolve classified the two conjugate kernels on all 172
+withheld rows. The symbolic comparisons need rational polynomial
+arithmetic beyond the native finite-field ranks and Evolve's finite
+classification. Portable elimination gives a separate replay.
+Native Ergodis preceded Evolve in the new finite tests, with outside
+polynomial tools used afterwards. The surface specializations and
+the equality of the two Gauss orders are proofs in the PDF.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a24766-a303-7301-9e32-fd2c379cd857
+:ADDED: [2026-12-05 Sat 11:10]
+:END:
+
+- [ej, settled] Matching polarization classes at the gluing points
+  leaves an algebraically trivial line bundle. Inversion cancels that
+  difference before gluing the very ample section lattices.
+- [tt, settled] Inserting the first projector can permute the abscissae
+  and their sheets. The averaging argument is done on their full sum,
+  with generic degrees preserved at the finite-field probe.
+- [tt, settled] A deck norm-one family function can be rescaled while
+  preserving the CM anchor. Vanishing of all smooth vertical orders,
+  fixed punctures as rational closed points and positivity of the
+  real abscissa norm fix the algebraic choice.
+- [ej, corrected] In the earlier dyadic good-cover formula the linear
+  coefficient of the proposed square-root shift passed at the disc
+  centre. The full polynomial in Q = (z+11)/16 has H−19 ≡ Q⁴ modulo
+  two. Subtracting the square of √19 + Q² makes the new coefficient
+  integral and leaves U₍*₎(0) = −161/11 a unit. The replay checks the
+  failed constant shift and its replacement coefficientwise.
+- [tt, settled] A polarized elliptic product up to isogeny would not
+  identify the actual marked surface. The incident edge has degree
+  twelve on an axis. Its two-primary kernel is the entire two-torsion
+  and the remaining three-line is uniquely the named Vélu kernel.
+  The finite flat rotations and the matching cube-root matrix then
+  determine the special principally polarized product.
+- [Conditional] The diagonal height and determinant still require G3,
+  including transports on a larger dyadic region and the ternary node.
+  No diagonal condition is removed in this round.
+
+* Referee and validation
+:PROPERTIES:
+:ID: org:01a24766-a303-7301-9e32-fd2ba6ffb487
+:ADDED: [2026-12-05 Sat 11:10]
+:END:
+
+The [[file:review--global-cup-and-frame.md][first PDF-only referee]] reviewed the global cup and primitive frame
+while the three small-prime contents were still assumptions. The report
+requested an explicit degree ledger and normalization maps. The
+manuscript now prints the denominator-clearing and degree bounds, the
+summed Chow pairing, the compact normalized trace, and the algebraic to
+Betti cup conversion.
+
+The [[file:review--mixed-prime-support.md][second PDF-only referee]] found all three mixed prime units proved and
+recommended acceptance after minor revision. The mixed enclosure now
+precedes the conditional diagonal table, the good-curve display was
+corrected, and the dependency and replay tables identify the local
+tests. The dyadic proof spells out the coefficient topology, kernel
+length and common-boundary seminorm. The requests about the broader
+conditional diagonal argument remain with G3.
+
+The [[file:tate-fan/README.md][Tate fan replay]] now checks both the exact rustc release/commit and
+the rlib digest before compilation. The README specifies the Nix shell
+and the source revision. The intended compiler and library reproduced
+both certificates; an incompatible compiler and missing or changed
+libraries stopped at the corresponding diagnostic.
+
+A [[file:review--global-mixed-final.md][third PDF-only referee]] identified a further issue with the
+archimedean comparison. A bounded sector branch can have a nonzero
+angular period. The exact affine jumps imply that the differential of
+the total mixed potential descends, but they alone do not force its
+periods to vanish. The new numbered additive-period lemma proves the
+remaining assertion at every puncture. In good gauges the type-II
+gauge differential has purely imaginary residue, so its loop integral
+is real. At a multiplicative point the two primitive determinations
+have the same finite radial limit b. Subtracting its real part from
+the primitive kills the exact affine jump. The endpoint then returns
+unchanged, and the remaining circle integral is bounded by a constant
+times r(1+|log r|)^5. The real period is independent of r, so it is
+zero. This gives global single-valuedness before applying harmonic
+removability.
+
+The [[file:review--mixed-holonomy.md][fourth PDF-only referee]] reviewed the additive-period argument at
+=9165fb097= and recommended major revision for publication. The report
+finds the real periods accounted for and asks for the local endpoint
+estimate in the unipotent elliptic basis. In the revised proof the
+imaginary constant of each shifted primitive lies on the invariant
+line spanned by e⁵. Expanding e⁵ in the elliptic Hodge line and its
+conjugate gives a denominator (τ−τ̄)⁵. Each symmetric monomial pairs
+with e⁵ by the same unit. This bounds the endpoint of the two constant
+terms by O((Im τ)⁻⁵). The errors have positive parameter order and
+remain negligible under the real projection. The manuscript also
+identifies the exact kernel preserved under flat completion and the
+module action on cohomology supported on a singular fibre. The
+referee's requests for restructuring the full regulator theorem and
+for independent journal verification of the supplement are separate
+from the mixed calculation.
+
+The [[file:review--mixed-cusp-estimate.md][final PDF-only referee]] reviewed =4491de38b= and recommends major
+revision before journal acceptance. The referee finds the common model,
+compact cup, global primitive frame, additive periods, multiplicative
+endpoint and mixed prime support proved on the stated imports and
+computer-assisted inputs. The remaining publication requests concern
+theorem organization, a consolidated normalization table, and external
+verification of the computations and citations. G3 remains a separate
+geometric assumption.
+
+[Replayed] The complete release check passed on the 98-page manuscript
+at =4491de38b=. It reproduced the PDF byte for byte (SHA-256
+=09e4ecb96ac00ff8b97a4ffb4f36136240c31438df9065047d7427a0fdeb373b=)
+and verified 46 statement pins. The paper export audit found zero
+private references. The Tate and target bundles passed their ordered
+native replays; the shipped dyadic and ternary bundles passed both
+native and standalone checks. The green stage of the release check
+uses its stored complex balls and replays the short arithmetic checks.
+The full interval path integration was not rerun in this round.
+The N1 and N2 priority rows match the accepted Tate revision byte for byte.

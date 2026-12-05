@@ -1070,26 +1070,22 @@ The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends maj
 :ADDED: [2026-12-04 Fri 21:50]
 :END:
 
-December 5, G2 at eleven. [Proved] Lemma 5.6 and Proposition 5.7
-construct the regular projective models at z = 0 and z = ∞ after
-finite ramification. On each boundary orbit the separately saturated
-effective closures have empty translated intersection and total length
-zero. The [[file:report--tate-strata.org][local model, orbit lengths and mystery ledger]] distinguishes the
-two-sided proof from the [[file:tate-fan/TYPE-B.md][finite signed-cube checks]]. On the arithmetic
-open each geometric branch has length one, and Proposition 5.4 gives
-signed horizontal degree six times the primitive exceptional order on
-the probe cover. See the [[file:report--exceptional-marked-restrictions.org][arithmetic proof and triage]].
-[Conditional] A global compactification over one curve must realize
-the prescribed local models and maps. The global compact cup comparison,
-the normalized family scalar, and the height proposition retain their
-geometric hypotheses.
+December 5. [Proved, computer-assisted] The common polarized
+compactification gives the exact compact cup 144 and exceptional order
+17 694 720. The mixed family frame is identified by its primitive
+divisor, Haar curvature and CM value. Its target scalar is a unit at
+every prime other than eleven, with exponent 1 105 920 there. The mixed
+height correction is +144 log 11. The new proof includes arithmetic
+models at 3 and 7 and a corrected square-root chart on both strict
+dyadic target discs. [Conditional] G3 remains the height hypothesis
+for the diagonal entries and determinant. See the
+[[file:report--global-model-and-normalized-frame.org][global model, prime support and mystery ledger]] for the numbered
+inputs, finite certificates and PDF review. The [[file:report--tate-strata.org][local Tate models]]
+and [[file:report--exceptional-marked-restrictions.org][arithmetic intersection and triage]] give the preceding local results. The
+[[file:review--mixed-cusp-estimate.md][final cold referee]] finds no remaining mixed proof gap and recommends
+major revision for journal presentation and independent verification.
 
-The [[file:review--tate-strata-final.md][final PDF-only referee]] accepts the two local proofs and recommends
-minor revision before publication. The release check reproduced the
-reviewed PDF byte for byte.
-
-The regulator enclosure for the named cycles assumes the following
-geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
+The original task comprises the following geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
 checkable statement about the actual marked cycles and models for each.
 
 - G1. Identify the actual two-marking specializations on the chordal
@@ -1131,7 +1127,11 @@ and boundary lengths are recorded in the [[file:report--tate-strata.org][Tate-st
 :ID: org:01a244b6-4b69-738c-8c5d-bd3d99a50fdb
 :ADDED: [2026-12-04 Fri 22:38]
 :END:
-The manuscript now proves the full-trace branch contractions 75/64 and
+
+The following entries record earlier proof stages. The parent heading
+gives the current status of G2 and G3.
+
+The December 4 manuscript proved the full-trace branch contractions 75/64 and
 −45/64 for the two complex marked specializations (G1). The regulator
 enclosure no longer assumes G1. At eleven the rigid local weight sequence
 gives the unique Frobenius eigenlift of an actual projected cycle; at
