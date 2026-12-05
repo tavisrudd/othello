@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1347
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: Alpoge's GRH proof is accepted; Paper B avoided GRH via a certified octic Hecke L-value
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-04 Fri 23:13]
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+- Card state STARTED → DONE [2026-12-05 Sat 01:04]
+  Note: Under GRH (proved, Tavis): 807 certified Bach-range generators, Ergodis rank 807 on 1,403 principal rows; trivial 7-part of the degree-48 class group gives the Selmer upper bound two independently of the Hecke-value route (de01aef03). Supervisor replay passed with ERGODIS_RLIB=libergodis-bfbf9962353714c4 (the script needs ERGODIS_RLIB set).
   Agent: opus-5.5-medium
   Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
