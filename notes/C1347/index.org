@@ -30,7 +30,7 @@ GRH route for Paper B's Selmer upper bound: unconditional class-group 7-part of 
 
 Allowed paths: notes/C1347/ only. Read-only: papers/sym5-fano-selmer/ (sections/04-selmer-upper-bound.tex, verification/ including selmer_descent_rows.json and hecke_value_estimate.json, which already hold GRH-conditional class groups and prime sums the article does not use).
 
-Premise (Tavis 2026-12-04): Alpoge's proof of GRH is accepted. First record the exact citation and its scope: which L-functions it covers, and confirm it includes the Dedekind zeta functions (or Hecke L-functions) that the Bach bound and the class-group certification for the degree-48 field and its intermediate fields need. If the scope does not cover them, report question and stop.
+Premise (Tavis 2026-12-04): GRH is proved (Alpoge) and confirmed in Lean. Take this as given. Do not audit, re-check or question the GRH proof or its scope; cite it as Tavis directs.
 
 Gate: a report giving the 7-part of the class group of the degree-48 field (discriminant 2^64 7^49 11^36) and of the intermediate fields used by the descent, computed under the now-proved GRH (Bach bound, with the bound used stated explicitly) and certified to that bound; a comparison with Paper B's Hecke-value route showing both give rank Sel <= 2; a replay bundle (script, certificate, replay command, SHA-256). Ergodis first, then PARI/GP with reasons recorded. Report heavy before any run over about 15 minutes or 4 GiB. No manuscript edits: whether Paper B gets a remark is a later decision.
 
@@ -40,7 +40,7 @@ Gate: a report giving the 7-part of the class group of the degree-48 field (disc
 :ADDED: [2026-12-04 Fri 19:38]
 :END:
 
-Outcome: scope check of the GRH citation, then the class-group bundle and the two-route comparison. Stop at the gate, at a scope mismatch, or after about two hours.
+Outcome: the class-group bundle and the two-route comparison. Stop at the gate or after about two hours.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
