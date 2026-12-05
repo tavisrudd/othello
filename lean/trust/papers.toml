@@ -377,3 +377,9 @@ id = "sym5_fano_selmer"
 dir = "papers/sym5-fano-selmer"
 main = "sym5_fano_selmer.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym5_fano_heights"
+dir = "papers/sym5-fano-heights"
+main = "sym5_fano_heights.tex"
+lane = "cubic-threefolds"
