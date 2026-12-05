@@ -288,3 +288,9 @@ that every classical Hodge-theoretic obstruction fails.
 - Alexander Kuznetsov, *Derived categories of cubic and `V_14`
   threefolds*, arXiv:math/0303037v1. **Read depth: full text.** Section 2,
   especially Theorems 2.2 and 2.17--2.18 and Remark 2.19, is load-bearing.
+
+## Release-date row
+
+| Row | Statement (quote verbatim) | Evidence |
+|---|---|---|
+| D1 | This paper was released and circulated in August 2026; the version of 25 August 2026 is archived at [10.5281/zenodo.22088961](https://doi.org/10.5281/zenodo.22088961). This predates the independent work of Gong and Xu, *Irrationality of the first stabilization of a complex smooth cubic threefold*, [arXiv:2609.21642](https://arxiv.org/abs/2609.21642), submitted 18 September 2026. | Zenodo version list of concept record 21909943 (v0.15.0, created 2026-08-25, checked 2026-12-04); first deposit v0.1.0 on 2026-08-12. arXiv history of 2609.21642v1 per `notes/C1303/index.org` (submitted 18 September; DataCite registration 21 September). Circulation in August is the author's statement (Tavis, 2026-12-04). |
