@@ -1,0 +1,93 @@
+\paragraph{Exceptional specialization: the formal comparison.}
+Let \(k\) be a finite field of characteristic \(11\), let
+\(C=\mathbf P^1_k\), and put \(U=C\setminus D\), where
+\(D=\{0,5,-27,\infty\}\). After a finite extension of \(k\), take a
+smooth proper sixfold \(X\) mapping to \(C\), smooth over \(U\), with
+reduced normal-crossings fibres over \(D\). Write \(j:X_U\hookrightarrow X\)
+and \(i:X_D\hookrightarrow X\). Cohomology below is a Weil cohomology
+with supports in which the localization and projection formulas hold.
+All traces after finite covers are normalized by their degrees.
+
+\begin{lemma}[Parabolic lift of a projected cycle]\label{lem:parabolic-cycle-lift}
+\coverage{absent}\imports{KedlayaWeights}
+On the smooth exceptional open over a finite field of size \(q\),
+put \(M=\operatorname{Sym}^5 R^1f_{\rm rig,*}\mathbf Q_{11}\) for the
+elliptic scheme \(f\), in the untwisted cohomological convention.
+Every \(q^3\)-eigenclass in \(H^1_{\rm rig}(U,M)\) has a unique
+\(q^3\)-eigenlift in \(H^1_{c,\rm rig}(U,M)\). This applies to the
+first Leray class of each projected algebraic codimension-three
+cycle after extending its field of definition.
+\end{lemma}
+\begin{proof}
+Use the overconvergent Gauss--Manin isocrystal of the smooth proper
+elliptic family. Its first cohomology has pointwise weight one, hence
+\(M\) has weight five. After splitting the markings the rational odd
+projectors on the five factors leave relative degree five alone.
+Permuting those factors with the sign projector gives \(M\), since
+exchanging two degree-one slots supplies the cohomological sign.
+The Leray term in total degree six is thus \(H^1(U,M)\); properness
+gives the same identification with compact supports. Frobenius on an
+untwisted codimension-three cycle class defined over this field acts
+by \(q^3\), and commutes with the rational projectors.
+
+The Frobenius-equivariant local exact sequence for the smooth affine
+curve contains
+\[
+ H^0_{\rm loc}(M)\longrightarrow H^1_c(U,M)
+ \longrightarrow H^1(U,M)\longrightarrow H^1_{\rm loc}(M).
+\]
+Here the local groups are the sums over the missing points. By
+\cite[(2.5.1), \S2.5 and Proposition 5.1.4]{KedlayaWeights},
+\(H^0_{\rm loc}(M)\) has weights at most five.
+The local residue pairing identifies \(H^1_{\rm loc}(M)\) with
+\(H^0_{\rm loc}(M^\vee)^\vee(-1)\); applying the same bound to
+the dual, of weight minus five, gives weights at least seven.
+The outer terms have no generalized \(q^3\)-eigenspace. On that
+generalized eigenspace the middle arrow is an isomorphism, hence
+also on its actual eigenspace. This proves existence and uniqueness.
+In particular a differential representing the ordinary cycle class is
+exact on the local Robba rings. Local primitives present a compact
+lift in the relative de Rham complex; their allowable horizontal
+ambiguities do not change its pairing with another parabolic class.
+\end{proof}
+
+\begin{lemma}[Boundary comparison]\label{lem:exceptional-boundary-comparison}
+\coverage{absent}
+Use ordinary and compactly supported cohomology in compatible realizations. Let \(a,b\in H^6(X)\), and suppose there are classes
+\(a_c,b_c\in H^6_c(X_U)\) whose images in \(H^6(X_U)\) are
+\(j^*a,j^*b\), respectively. If on each fibre over \(D\) at least one
+of \(i^*a,i^*b\) vanishes, then
+\[
+ \operatorname{Tr}_X(a\smile b)
+ =\operatorname{Tr}_{X_U}(a_c\smile b_c).
+\]
+The source whose restriction vanishes may depend on the fibre.
+\end{lemma}
+\begin{proof}
+Write \(\bar a_c,\bar b_c\) for the images in \(H^6(X)\).
+Localization gives \(a-\bar a_c=i_*u\) and
+\(b-\bar b_c=i_*v\) for classes with support on \(X_D\).
+Also \(i^*\bar a_c=i^*\bar b_c=0\). Thus the two cross terms with
+one compactly supported class vanish by the projection formula.
+The remaining product is a sum of contributions from the disjoint
+fibres. On a fibre where \(i^*a=0\), it equals the pairing of the
+supported difference for \(b\) with \(a\), hence vanishes by the
+same formula; the argument is symmetric when \(i^*b=0\).
+The trace of \(\bar a_c\smile\bar b_c\) is the compact-support
+trace. \end{proof}
+
+\begin{lemma}[Component detection]\label{lem:exceptional-component-detection}
+\coverage{absent}
+Let \(Y\) be a proper reduced normal-crossings variety over a finite
+field, with smooth proper components. A codimension-three cycle class
+in \(H^6(Y,\mathbf Q_\ell(3))\) fixed by a power of Frobenius whose restriction to every component vanishes is zero, for \(\ell\ne11\).
+\end{lemma}
+\begin{proof}
+The \v Cech spectral sequence has
+\(E_1^{p,q}=\bigoplus H^q(Y_{i_0}\cap\cdots\cap Y_{i_p},\mathbf Q_\ell)\)
+and converges to \(H^{p+q}(Y,\mathbf Q_\ell)\). Its strata are
+smooth and proper, so the terms with \(p>0\) and \(p+q=6\) have
+weights \(q<6\). The kernel of restriction to the components has
+only weights below six. After untwisting and extending the finite field, such a class has
+Frobenius eigenvalue equal to the cube of the field size. This eigenvalue has weight six, so its class
+cannot lie nontrivially in the kernel. \end{proof}

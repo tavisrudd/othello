@@ -75,21 +75,77 @@ measure. This applies to the
 characteristic-zero generic isogeny and its valuations even if
 reduction makes the isogeny inseparable.
 
+\begin{lemma}[Support on a product special fibre]\label{lem:diagonal-product-support}
+\coverage{absent}
+Over an algebraically closed field let an effective surface cycle on
+a product-polarized elliptic fifth power have degree one under every
+coordinate-pair projection. Suppose its support contains zero and is
+preserved by a finite group of affine automorphisms whose linear parts
+permute the five factors up to elliptic automorphisms, transitively on
+unordered pairs. Every component has multiplicity one. All components
+are affine translates of subgroup graphs. With the elliptic curve
+fixed, if the translations range in a fixed finite set, so do the
+possible supports.
+\end{lemma}
+\begin{proof}
+On a surface the square of the product polarization has positive
+degree and is twice the sum of the coordinate-pair degrees. Each
+component therefore dominates some pair. For that pair the sum of
+multiplicity times generic degree is one. This gives multiplicity
+one and a birational map to the pair, also in positive characteristic.
+The inverse followed by inclusion is a rational map from an abelian
+variety to an abelian variety. It extends to a translate of a
+homomorphism (Weil's extension theorem). Projecting to the original
+pair gives the identity, hence this section is the graph of three
+maps. After removing the translation each has the form
+\((P,Q)\mapsto aP+bQ\). Projection onto this output and the first
+input has degree \(\deg b\) if \(b\ne0\); exchanging inputs bounds
+\(\deg a\) as well. Each nonzero entry is thus an automorphism
+fixing the origin, and that group is finite.
+A component containing zero is its own subgroup translate. To reach
+any other component, carry a pair dominated by the first to a pair
+dominated by the second. Uniqueness of the dominant component for
+that pair forces the desired image. This bounds all translations.
+\end{proof}
+
+\begin{lemma}[Trait test for the Gauss order]\label{lem:diagonal-trait-support}
+\coverage{absent}
+Let a smooth relative fivefold over a regular excellent local surface
+have geometrically integral fibres. At its generic closed-fibre point
+\(\eta\), let the vertical primes be the pullbacks of regular parameter
+divisors. Suppose every discrete valuation trait from a horizontal
+zero or pole of a rational function specializing to \(\eta\), after
+extension, has its special image in a fixed finite union of proper
+closed subsets of that fibre. Then at \(\eta\) the function is a unit
+times the product of its vertical parameter powers. On a good trait
+probing the generic special fivefold its normalized Gauss order is the
+sum of those exponents times the parameter valuations.
+\end{lemma}
+\begin{proof}
+If a horizontal prime divisor contained \(\eta\), its local ring there
+would be a one-dimensional excellent local domain. A localization of
+its normalization gives a discrete valuation trait centred at \(\eta\)
+whose generic point belongs to that divisor. Extension of its fields
+cannot put the generic point in a proper closed subset defined on the
+original fibre. Thus only the stated vertical primes occur in the
+divisor in the regular local ring at \(\eta\). Factorization there
+gives the assertion. The unit has order zero for any valuation centred
+at that point.
+\end{proof}
+
 \emph{Arithmetic support of the anchors.}
-Let \(a_p\) be the order of \(F_A\) at the generic point of the
-arithmetic fibre of the \(z\)-line. At a good model over an arithmetic
-chart, a product of two proper relative surfaces contributes an
-addition image of dimension at most four in the special fivefold.
-Where the surfaces degenerate, the same argument applies if all trait
-limits of their image cycles lie in a fixed finite list of surfaces.
-Indeed, a horizontal divisor through the generic point of the
-codimension-two fivefold would give a trait specializing there, by
-normalizing a blowup at that point. Its generic point lifts to a
-source after a field extension. Its limit would then lie in one of the
-proper special images. Once this exclusion holds, the regular local
-ring at that generic point expresses the function as its arithmetic
-uniformizer power times a unit, since the normalized geometric order
-is zero. Restriction to the anchor has valuation \(a_p\).
+Let \(a_p\) denote the order of \(F_A\) at the generic arithmetic
+fibre. On an arithmetic chart where two proper families of surfaces
+extend over the base, properness bounds the support of their
+specialized sum by the addition image of the two special surfaces,
+of dimension at most four. On a degenerating chart it suffices to
+have such a bound uniformly over traits. For a based surface with
+the product and symmetry hypotheses of
+Lemma~\ref{lem:diagonal-product-support}, its translates form a
+finite list once its affine translations and marked transport maps
+do. Pairwise sums again have dimension at most four. This proves
+the support implication in Lemma~\ref{lem:diagonal-trait-support};
+establishing its inputs on a specific chart is a separate step.
 
 At the chordal anchor, the two marked cubic parameters \(t_0\) satisfy
 \(t_0^2-3t_0-9=0\). For \(p\ge7\), the binary quartic frame and the
@@ -295,11 +351,40 @@ the reciprocal norm gives
  =-2\,678\,784.
 \]
 
-The geometric inputs to these comparisons are the weighted source
-specializations, support of the proper addition images on the indicated
-traits, and the common logarithmic Picard characters at eleven. The
-local equations and degree arguments are detailed in
+More precisely, the residual arithmetic hypotheses in G3 concern the
+following maps of the \emph{actual} marked families.
+\begin{enumerate}
+\item At both geometric inertia anchors use the two covers specified
+above and specialize the based pushforwards with their
+scheme-theoretic multiplicities. On the arithmetic chordal chart
+at \(p=3\) and \(p\ge7\), and the type-II chart at \(p\ge5\),
+the given marked transport must extend on every trait to the special
+surfaces used in the degree comparison. For smooth target points the
+proper models must extend both signed addition maps.
+\item At two the quantifier covers every trait of the disk
+\(v_2(z+27)\ge4\) off its punctures, after good reduction and marking
+extensions, and the two anchor limits taken on their good covers.
+At three it covers every good trait centred at the fine node
+\(xy=3\), with \(0<v_3(z)<6\), and the indicated ordinary endpoints
+in their own charts. One must identify the specialized polarized
+quotients, based translations and transport maps uniformly as in
+Lemma~\ref{lem:diagonal-product-support}. The trait test then gives
+the Gauss order, including the midpoint formula; equality just at
+the endpoints would not suffice.
+\item At each Tate cusp over \(\mathbf Z_{11}[[s]]\), with
+\(s^2=z\) or \(s^2=1/z\), the comparison is between the generic
+\(s\)-trait and the actual arithmetic target with \(v_{11}(s^2)=1\).
+On a common subdivision one needs the same characters modulo period
+(including offsets in \(s\)-units), the weighted pushforward on all
+maximal boxes and the coordinate pole divisors. The marked maps on
+the identity-vertex charts must omit the generic probe. Equality of
+the jumps then determines the profiles up to a constant and the
+probe determines that constant. The mean uses probability Haar
+measure on each skeleton and division by two in passing from the
+marking valuation to the base valuation.
+\end{enumerate}
+The local equations are recorded in
 \path{verification/frames/diagonal-arithmetic.org} and its companion
-records. The incidence height bound and the finite-box exclusion use
-\path{verification/green/}, which also supplies the cusp interval in the
-specified Green frame.
+records. The incidence height bound and integer separation in
+\path{verification/green/} are applied after the support and frame
+comparisons.

@@ -133,20 +133,20 @@
     "coverage": "absent",
     "declarations": [],
     "objects": "Three Haar means, the full height matrix of the two Fano cycles and its absolute determinant on 176c2.",
-    "hypotheses": "G1–G3: marked branch specialization and first variation, mixed boundary and target support, and diagonal arithmetic frame comparisons. The filtered denominator and exact real monodromy implication are proved in the manuscript.",
+    "hypotheses": "G2 and G3: mixed boundary and target support, and diagonal arithmetic frame comparisons. The marked branch calculation, filtered denominator and real monodromy implication are given in the manuscript.",
     "conclusion": "Outward enclosures for the three entries and absolute determinant in the identified frames.",
     "cautions": "The interval continuation and arithmetic-frame comparisons have different verification requirements. The numerical agreement does not determine the rational factor.",
-    "statement_sha256": "4817a2efbac5c2cede638d9a746b9c622859579ff0bb04c2c4a169e2fc79cb6b",
+    "statement_sha256": "8c883dff141fa30ecfd20015b7868b8670c047a1e7ed39f88ef43adbb3f7427f",
     "terminal_sha256": null
   },
   "prop:certified-kappa": {
     "coverage": "absent",
     "declarations": [],
     "objects": "Uncompleted quintic central derivative and its ratio to the absolute determinant",
-    "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G1–G3 enter only in the conditional comparison with the heights.",
+    "hypotheses": "Euler factors, functional equation and primitive period for kappa alone. G2 and G3 enter only in the conditional comparison with the heights.",
     "conclusion": "Two certified relative radii and two absolute relative-discrepancy bounds",
     "cautions": "The sharper calculation also uses exact central vanishing. Both discrepancy intervals contain zero.",
-    "statement_sha256": "6a698924ad47f0efbacdfff496d7ee80fb537316fda14097e9f02a0a9a01d958",
+    "statement_sha256": "f3696629a885648fc79810fa2965186eb505f1dc36377aa95fadc22884e9252e",
     "terminal_sha256": null
   },
   "prop:fano-saturation": {
@@ -177,6 +177,66 @@
     "conclusion": "Necessary and sufficient normalized determinant-line equation with arithmetic seven-primary unit",
     "cautions": "The arithmetic unit is independent of any assertion that the real quotient is rational.",
     "statement_sha256": "ea1db87ed169b9a1187764084b08a11edfc15c7afcffe9975c9784b030b6fb12",
+    "terminal_sha256": null
+  },
+  "prop:marked-source-specialization": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The two based Fano markings on the complex chordal and five-cusp covers.",
+    "hypotheses": "The based maps, chordal Jacobian limit and transported elliptic cup convention of Section 5.",
+    "conclusion": "The two full-trace first variations give 75/64 and -45/64.",
+    "cautions": "The calculation concerns complex branches, without an arithmetic specialization conclusion.",
+    "terminal_sha256": null,
+    "statement_sha256": "2d7618ba047281a962566ba7d705364910752d30de1470f29def7c83cd7faf4f"
+  },
+  "lem:exceptional-boundary-comparison": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The ordinary closure pairing and the compactly supported pairing over the exceptional line.",
+    "hypotheses": "Compatible representatives on the open; on each removed fibre one ordinary restriction vanishes.",
+    "conclusion": "The two traces agree.",
+    "cautions": "The required parabolic lifts and geometric restrictions for the named cycles enter through G2.",
+    "terminal_sha256": null,
+    "statement_sha256": "b563f33db3527db63cfe6f5c2ea58bfbd7a1602e823e945b6e2cdf55585dd15d"
+  },
+  "lem:exceptional-component-detection": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "A Frobenius-invariant twisted degree-six class on a proper normal-crossings fibre.",
+    "hypotheses": "Smooth proper strata over a finite field, and zero restrictions to all components.",
+    "conclusion": "The class vanishes on the full fibre.",
+    "cautions": "The actual component restrictions require a weighted specialization calculation.",
+    "terminal_sha256": null,
+    "statement_sha256": "d809fb8c150bd0b1f58446f255671c4109ccc44713dd3c0df5bcb6a536eeafac"
+  },
+  "lem:diagonal-product-support": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "An effective surface cycle in a product-polarized elliptic fifth power.",
+    "hypotheses": "Pair degrees one, a based point, and an affine group transitive on pairs with monomial linear action.",
+    "conclusion": "The components have multiplicity one and are translated subgroup graphs, with a finite list when the translations range in a finite set.",
+    "cautions": "Identifying the polarized special fibre and translations along all relevant traits is a separate geometric condition.",
+    "terminal_sha256": null,
+    "statement_sha256": "fb9e4993ed080913d8aaff098b3c77dc4fa60198bb5beeaab5389145a10b9c9d"
+  },
+  "lem:diagonal-trait-support": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The horizontal divisor of a rational function at the generic closed-fibre point of a smooth relative fivefold.",
+    "hypotheses": "Regular excellent two-dimensional base, parameter vertical divisors, and a uniform finite proper-support bound over traits.",
+    "conclusion": "The function there is a unit times the vertical parameter powers, so its Gauss order is determined by the vertical exponents.",
+    "cautions": "The arithmetic special-fibre inputs of G3 supply the uniform support bound.",
+    "terminal_sha256": null,
+    "statement_sha256": "6ae86223ed9a59fc4e029c933a4449eeacbe0db4212d2edb8c9709387013a9fd"
+  },
+  "lem:parabolic-cycle-lift": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Rigid cohomology of the symmetric-fifth overconvergent elliptic coefficient on the smooth exceptional open.",
+    "hypotheses": "The class has Frobenius eigenvalue q^3 after extension of its field of definition. Weight is measured in untwisted cohomology.",
+    "conclusion": "The class has a unique q^3-eigenlift from compactly supported cohomology.",
+    "cautions": "The existence of a parabolic lift does not identify a reconstructed form with an actual cycle or force the restriction of the ordinary closure on a proper boundary fibre to vanish.",
+    "statement_sha256": "1999172cf8bdfb524063d8fa70da45c0ecda6adb9bf561e85d7a7baa0157f414",
     "terminal_sha256": null
   }
 }

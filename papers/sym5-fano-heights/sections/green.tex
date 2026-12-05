@@ -25,7 +25,7 @@ identification above. The reciprocal \(BB\) potential uses the one-way
 norm. For an individual function equal to \(\lambda_{ij}f_{ij}\) at the
 target, equation~\eqref{eq:matrix} requires adding
 \(\log|\lambda_{ij}|/7680\) to its Green height. The three conversions
-are shown in Table~\ref{tab:frame-corrections}. All use G1 for the source.
+are shown in Table~\ref{tab:frame-corrections}. The source uses Proposition~\ref{prop:marked-source-specialization}.
 
 \begin{table}[htbp]
 \centering\small
@@ -59,9 +59,9 @@ Isolate the cusp exponent by lattice exclusion; add
 \input{sections/green-continuation}
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
-\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor}\evidence{green,frames}\imports{Saito,Rudd}
-Assume the marked branch, mixed boundary and diagonal frame hypotheses
-G1--G3 of Table~\ref{tab:height-status}. Then for the
+\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
+Assume the mixed boundary and diagonal frame hypotheses
+G2 and G3 of Table~\ref{tab:height-status}. Then for the
 two named cycles the following midpoints enclose the Haar means \(r_{ij}\), the archimedean
 contributions \(a_{ij}\), and the entries of the full height matrix
 \(H\), each with absolute error less than \(10^{-12}\):

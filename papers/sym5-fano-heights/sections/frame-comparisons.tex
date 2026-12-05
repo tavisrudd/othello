@@ -7,14 +7,11 @@ inputs. Detailed local arguments and their dependencies are given in
 \path{verification/frames/README.md}; the computations and their retained
 outputs are in \path{verification/green/README.md}.
 
+\input{sections/marked-source-proof}
+
 \paragraph{Comparison 1: the projected source.}\label{par:source-comparison}
 Put \(X=u^2\), \(z=(5X-729)/(X-5)\), and let \(Y_s+Y_{-s}\) be the
-proper pushforward of the two marked surfaces. For the final identification assume the following marked
-specializations: on the chordal double cover the limiting image is
-the reduced hyperelliptic Abel surface with the marked secant map;
-on the sixfold cover of the five-cusp fibre the limiting marked Abel
-map has the indicated rank-two joining components. We specify their
-multiplicities and contractions below. Then the forcing polynomial in the full-trace normal-function equation is
+proper pushforward of the two marked surfaces. By Proposition~\ref{prop:marked-source-specialization}, the two branch derivatives are fixed in the marked frames. With the coefficient isolation below, the forcing polynomial in the full-trace normal-function equation is
 \[
 \begin{aligned} P_*(X)&=11664(X-5)^5 C\!\left(\frac{5X-729}{X-5}\right),
  \\ C(z)&=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875.\end{aligned}
@@ -190,52 +187,7 @@ Since the argument works at every Gauss prime, each coefficient of
 \(D_{\mathrm{src}}P\) is integral.
 \end{proof}
 
-Here are the two branch computations in the minimal frame. On the
-ordered hyperelliptic square set \(v(p)=(1,p,\ldots,p^4)\); let \(b(p,q)\)
-be the binomial coordinates of \((x+py)^2(x+qy)^2\). The star tangents
-are \(Dv(p),Dv(q)\); differentiation of the marked secant gives normal
-velocity \(2kDb(p,q)/(q-p)^2\). Subtract the tangent directions
-\(kD((x+py)^4+(x+qy)^4)/(q-p)^2\); the remainder is bounded across
-the diagonal. The inverse cup in these coordinates is accounted for by
-the antidiagonal \((-1)^l/\binom4l\) times the marking scalar \(\lambda\).
-With \(I\) an increasing triple and \(l<m\) its complement in
-\(\{0,\dots,4\}\), put \(J_I=2\det[b,v(p),v(q)]_I/(q-p)^2\).
-The ordered pair integral extracts the complementary powers; exchanging
-the two copies cancels the degree two of the parametrization. It gives
-\[
- \sum_I \operatorname{sgn}(I,l,m)
- \frac{(-1)^{l+m}[p^{4-l}q^{4-m}]J_I}{\binom4l\binom4m}=-25/24 .
-\]
-The marked edge map has degree \(2\cdot2\cdot3=12\), so its five-star
-Gram matrix has diagonal 12 and off-diagonal 6. Substitution in that
-matrix gives \(k\det(D)\lambda^2=-36\) for either marking. Hence the
-full trace is \(2(-36)(-25/24)/4^3=75/64\).
-
-At the five cusps the disjoint \(A_2\) Milnor pairs are unimodular and
-span the rank-ten polarization lattice. In their product limit the
-minimal Fano class has degree one under projection to each pair of
-elliptic factors. Given the ten rank-two joining images in the specified
-coordinate planes, positivity forces multiplicity one for each and
-leaves zero ample degree for any residual surface. In the based-star
-coordinates the two factor cups each contribute 6. The determinant of
-the joining velocity, the two cusp columns and their two duals is
-\(-1/16\) for one pair; transitivity and determinant one give the same
-result for each pair. Thus the trace is \(2\cdot10\cdot6^2(-1/16)/4^3
-=-45/64\). The symbolic secant substitution, cusp tangent determinant
-and finite sum have exact replays in \path{verification/frames/}.
-
-Passing from these component contractions to a singular-fibre
-derivative requires the indicated marked specializations, including
-control at the intersections. For instance at the contracted chordal
-point, a constant \((3,2)\) test has local primitive
-\(\iota_{\bar z\partial_{\bar z}}\alpha/2\).
-Cutting off this primitive changes the endpoint by \(O(|r|^2)\),
-since the complex structure is stationary to first order and a
-\((3,1)\) form restricts to zero on the central surface. Bounded
-mass and the bounded normal velocity above allow the cutoff to shrink.
-For intersecting cusp components the corresponding support and
-first-variation assertions are part of the marked branch input.
-Finally a source \(c r^{-6}W_0\,dr\) and Higgs coefficient
+Use the two contractions of Proposition~\ref{prop:marked-source-specialization}. A source \(c r^{-6}W_0\,dr\) and Higgs coefficient
 \(\beta r+O(r^2)\) leave middle coefficient \(4c\beta^3\) after the
 three polar eliminations. The chordal pair \((c,\beta)\) is
 \((-[X^5]P/32,-1/2880)\), the cusp pair

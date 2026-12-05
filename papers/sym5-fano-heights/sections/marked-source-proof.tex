@@ -1,0 +1,455 @@
+\subsection{The two marked source specializations}
+\label{sec:marked-source-specialization}
+
+\begin{proposition}\label{prop:marked-source-specialization}
+\coverage{absent}\evidence{frames}\imports{Rudd,ChordalModuli,ChordalLimit}
+Use the based five-edge maps of \cite[\S2]{Rudd} and take the proper
+pushforward of each Fano surface with its mapping multiplicity. The
+specializations below hold for each of the two markings over a complex
+disc about the indicated branch.
+\begin{enumerate}
+\item On the double cover \(\epsilon^2=z-5\), the central surface in the
+      principally polarized intermediate Jacobian is a translate of
+      \(W_2(C)\), with multiplicity one. Here \(C\) is the double cover
+      of the singular quartic branched at the restricted smoothing
+      divisor. On the ordered square of \(C\) the marked normal velocity
+      is given by \eqref{eq:marked-chordal-velocity}, modulo tangential
+      displacement and a common translation.
+\item On the cover \(r^6=z+27\), the central surface in the
+      principally polarized intermediate Jacobian is the sum of ten
+      translated products of the two elliptic factors indexed by each
+      unordered pair of cusps, with multiplicity one. In the scaled
+      elliptic frame \(X'=X/r^2,\ Y'=Y/r^3\), the marked joining
+      velocities are given by \eqref{eq:marked-cusp-velocity} and its
+      translates under the marking group.
+\item The first derivative of the primitive normal function is the
+      sum of the smooth-locus contractions. The contracted point of
+      \(W_2(C)\) and the intersections of the ten products contribute
+      zero. With the elliptic cup of \(dx/y,x\,dx/y\) equal to \(4\),
+      the middle derivatives for the full two-marking trace in the
+      minimal frames are \(75/64\) and \(-45/64\), respectively.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write \(s_{\rm mark}=1+6/t\), \(z=s_{\rm mark}^2\). The marked cubic
+and the residual incidence equations used in both calculations are
+\begin{align}
+ F_t&=P_t(a,b)+(3a-tb)x^2+L_y y^2+2txyw+L_w w^2,\\
+ P_t(a,b)&=t(a^3+a^2b-2ab^2-b^3)-3ab(a+b),\\
+ L_y&=ta+(t+3)b,\qquad L_w=-(t+3)a-3b,\\
+ Q_0&=L_wL_y-t^2x^2,\qquad U=tx/L_w,\qquad v=U^2,
+ \qquad R=(w+Uy)/L_w.\label{eq:marked-residual-conic}
+\end{align}
+Project a line from \(a=b=x=0\), intersect its projection with \(Q_0=0\),
+and evaluate \((v,R)\) at the two incidence points. With
+\(m=t^2+3t+9\), put \(a_v=(-3v-t-3)/m\), \(b_v=((t+3)v+t)/m\) and
+\(f(v)=-P_t(a_v,b_v)-(3a_v-tb_v)v/t^2\). For
+\(f(v)=\alpha v^3+\beta v^2+\gamma v+\delta\) the root elliptic
+coordinates are
+\[
+  (X,Y)=\bigl(\kappa^2(\alpha v+\beta/3),\ \kappa^3\alpha R\bigr),
+  \qquad \kappa=18(z+3)/(s_{\rm mark}-1).
+\]
+Thus the root differential pulls back to \(dv/(\kappa R)\).
+Add both points and apply the normalized V\'elu isogeny, which
+preserves the chosen differential under pullback. The other edges use
+the inverse marking permutations. The based star is obtained by
+subtracting the value on the base line. This subtraction adds a common
+translation to the velocities. Its contribution pairs against the full
+minimal surface class. The four remaining slots contract in pairs
+against the symmetric star cup matrix and the alternating projection
+kills this contraction.
+
+\paragraph{Chordal secants.}
+At either root of \(t^2-3t-9\), the parametrization of the singular
+quartic in the marked coordinates is
+\[
+ M(p)=(1+p^2)^2(a_{U_p^2},b_{U_p^2},U_p/t,Y_p/t,-U_pY_p/t)^T,
+ \quad U_p=\frac{\mathrm i(1-p^2)}{1+p^2},\quad
+ Y_p=\frac{2\mathrm i p}{1+p^2}.
+\]
+Let \(M\) be the coefficient matrix of \(M(p)\) in \(1,p,\ldots,p^4\).
+In binary quartic coordinates \(c_i\), with monomials scaled by
+\(\binom4i\), substitution gives
+\[
+ F_{t_0}(Mc)=\lambda_0(c_0c_2c_4+2c_1c_2c_3-c_0c_3^2-c_1^2c_4-c_2^3),
+ \qquad \lambda_0=16t/27-32/9.
+\]
+Write \(G=\partial_{z-5}F_t|_{t=t_0}\). Its restriction to the quartic
+is nonzero. For example on \(a=t/3,b=1,y=w=0\) the polynomial term
+\(P_t\) equals \(t(t+6)(t^2-3t-9)/27\), and the \(x^2\) coefficient
+vanishes. At the singular point on this locus the derivative along the
+displayed moving coordinates equals the parameter derivative, because
+the coordinate gradient vanishes. The restricted section has degree
+twelve. The icosahedral action on the quartic has no orbit of size
+below twelve, so its nonzero invariant divisor consists of one orbit
+with simple zeros.
+
+The chordal period extension identifies the principal abelian limit
+with the Jacobian of the smooth double cover of this quartic branched
+over those zeros. We use the chordal extension of the period map
+\cite[\S5, the restriction of the period map to the chordal divisor]{ChordalModuli}. The effective flat limit of the Fano surface in
+the principal Jacobian has the same class \(\theta^3/3!\) as on the
+smooth fibre by \cite{CG}. The minimal-class argument for a
+hyperelliptic Jacobian identifies this cycle with a translate of
+\(W_2(C)\) with multiplicity one
+\cite[Remark 5.19]{CollinoNaranjoPirola}. We do the local geometry upstairs in the principal
+Jacobians. The marked map extends on the good cover as an isogeny:
+the integral map on flat lattices is constant, and compatibility
+with the complex structures extends by continuity.
+
+Let \(P=H+pK\) and \(Q=H+qK\) be binary linear forms. Put
+\(y_p^2=G(M(p))/\lambda_0\), and use the analogous variable at \(q\).
+The four sheets over a generic secant are obtained by choosing
+independent signs of \(y_p,y_q\). In the basis \(P,Q\) the catalectic
+cubic scales by \((q-p)^6\). Along the line \(c_0=\lambda,c_4=\mu\)
+the order-one mixed equations set the order-one \(c_2\) to zero.
+Choosing endpoint tangential coordinates removes the \(P^3Q\)
+direction at \(P^4\) and the \(PQ^3\) direction at \(Q^4\).
+The pure coefficients at order two are
+\(G(M(p))/\lambda_0-y_p^2\) and
+\(G(M(q))/\lambda_0-y_q^2\). The two mixed coefficients solve for
+the two order-two \(c_2\) coefficients. Their Jacobian together with
+the pure equations is invertible when \(y_py_q\ne0\). Hence these
+charts lift to actual nearby lines, with signed endpoint velocities
+\(y_p A_p,y_q A_q\) in binary quartics, where
+\[
+ A_p=4PQ^3/(q-p)^3,\qquad A_q=-4P^3Q/(q-p)^3.
+\]
+For the first incidence in edge \(45\), express \(A_p\) in marked
+coordinates and set
+\[
+ \widehat A_p=MA_p-
+       \frac{dQ_0|_{M(p)}(MA_p)}{dQ_0|_{M(p)}(M(q))}M(q),
+ \qquad B_p=dR|_{M(p)}(\widehat A_p).
+\]
+The analogous formula uses the signed \(A_q\) at the second incidence.
+The two roots of the projected secant on the conic are simple on this
+chart. The rescaled incidence points have coordinates \((U_p,y_p B_p)\)
+and \((U_q,y_q B_q)\) at the centre, since \(f\) is divisible by
+\(z-5\). In particular \(B_p^2\) depends only on \(p\), by the
+incidence equation, and the rational function \(B_p\) is independent
+of \(q\). The central map is a sum of two maps on the endpoints. The
+degree of the map from the double cover \(C\) to the normalized
+genus-two incidence curve is two, since \(U_p\) has degree two.
+The next quotient and the normalized isogeny have degrees two and
+three. Thus each central edge has degree twelve on \(C\).
+
+For the normalized root differential, differentiation of the sum is
+\(\kappa^{-1}(dv(\widehat A_p)/B_p+dv(\widehat A_q)/B_q)\).
+The square roots cancel. Substituting the conic parametrization gives
+this rational function as \(2w\) applied to
+\(2kMP^2Q^2/(q-p)^2\), with \(k=-t/48\), where \(2w\) denotes the
+difference of the last two marked coordinates. The normalization can
+also be read off at \(p=2,q=3\): the incidence parameter correction
+is \(-8/5\) and \(B_p=4/375-4t/1125\). The same substitution with
+the central derivative \(dv/dp\) gives
+\(dv/(\kappa y_p B_p)=2w(M(p))k\,dp/y_p\).
+Apply the marking action to obtain the five components. Denote by
+\(D\) the matrix obtained from \(M\) by applying the star coordinate
+map \(\ell\), where \(\ell(v)=(v_i-v_5)_{i=0}^4\) in the ordered
+six-coordinate model of \cite{Rudd}. The normal velocity is
+\begin{equation}
+ V(p,q)=\frac{2kD(P^2Q^2)}{(q-p)^2}.
+ \label{eq:marked-chordal-velocity}
+\end{equation}
+Here \(D\) acts on binomial coefficient columns. The endpoint tangent
+lines are spanned by \(D(1,p,\ldots,p^4)^T\) and its analogue at \(q\).
+This identifies the generic chart on the limiting surface with the
+marked Abel sum. In fact its tangent plane determines the unordered
+projected endpoints, since a secant of the rational normal quartic
+contains only its two curve points. Two different sign choices do
+not identify generic images over fixed projected endpoints:
+differentiating in a changed endpoint changes the sign of its
+nonzero Abel differential. Thus the ordered square has generic
+degree two onto its image in the principal Jacobian. The
+hyperelliptic pencil contracts to a point since each one-endpoint
+map takes conjugates to opposites up to a constant.
+
+The five central star cups, in units of the elliptic cup, form the
+matrix \(G_\star=6(I+J)\), where \(J\) has every entry one.
+The invariant pairing on the six-coordinate sum-zero representation
+is proportional to the ordinary dot product. The star vectors have
+length squared two and pairwise product one, and the edge degree
+fixes the diagonal to twelve. The binary transformation gives
+\[
+ \det D=1280t/243-2048/81,\qquad
+ D^{-1}G_\star D^{-T}=\lambda R_0,
+\]
+\[
+ \lambda=9(t+3)/2,\quad
+ (R_0)_{ab}=\frac{(-1)^a}{\binom4a}[a+b=4].
+\]
+In the polynomial minimal frame with parameter \(1/u\), the
+differential rescales by \(1/\sqrt{-704}\) and
+\(\epsilon/(1/u)\) tends to \(\sqrt{-704}\) with the compatible
+choice of branch. These two changes cancel in the velocity.
+
+\paragraph{Joining lines at the cusps.}
+At \(7t^2+3t+9=0\) put \(h=-7t/9-2/3\). The point
+\((a,b,x,y,w)=(h,1,0,0,0)\) is an \(A_2\) cusp:
+\(P_t(a,1)=t(a-h)^3\), and the three transverse quadratic
+coefficients are \(-10t/3-2,2t/3+4,8t/3-2\), all nonzero.
+Its orbit consists of five independent points \(P_i\) in the
+six-coordinate model. The reduction of the saturated singular locus has
+degree five, so these exhaust the singular points. They come from
+\((h,h,1,1,-h-1,-h-1)\) by the action of
+\(\operatorname{PSL}_2(\mathbf F_5)\) on \((\infty,0,1,4,2,3)\).
+Use the order of first occurrences of the five projective points as
+the determinant-one matrices over \(\mathbf F_5\) are listed in
+lexicographic order. In their projective basis every monomial of
+\(F_{t_0}\) is squarefree, by singularity at all the basis points.
+Consequently all ten joining lines lie on the central cubic.
+
+For the representative join \(01\), write its line graph in the
+complement spanned by \(P_2,P_3,P_4\) as
+\[
+ r^2(A n_0\lambda+B n_1\mu)+r^3(a_3g_0\lambda+b_3g_1\mu)
+       +r^4(e_0\lambda+e_1\mu).
+\]
+For this line-graph calculation use the cubic \(2F_t\), which has the
+same Fano scheme. The order-two mixed equations impose the polar
+\(c=(12-16t,12+20t,12-16t)\) on each endpoint correction.
+The Hessians \(H_i\) on the three-dimensional complement restrict
+to rank one on \(c^\perp\). Choose a radical \(n_i\) and a nonradical
+\(g_i\) in this plane, and take each \(e_i\) in a fixed line transverse
+to it. The order-four mixed equation fixes
+\(c\cdot e_0=-A^2 n_0^T H_1n_0/2\). Writing
+\(H_0n_0=\rho_0 c\) and letting \(T\) be the restriction of the
+central cubic to the complement, the order-six pure equation is
+\[
+ A^3(T(n_0)-\rho_0 n_0^T H_1n_0/2)
+      +a_3^2 g_0^TH_0g_0/2+G_0(P_0)=0 ,
+\]
+where \(G_0=\partial_{z+27}(2F_t)|_{t=t_0}\). There is an exchanged
+equation at \(P_1\). The corrected cubic coefficient is four times
+\(T(n_0)\) and is nonzero. The constant smoothing coefficients are
+nonzero since \(\partial_t P_t(h,1)=7t/3+1\) and \(dz/dt\ne0\).
+Thus the two equations define smooth completed elliptic curves.
+After division by \(r^4\) in the mixed equations and by \(r^6\) in
+the pure equations, the Jacobian in the two transverse polar
+corrections and \(a_3,b_3\) is invertible where \(a_3b_3\ne0\).
+The implicit function theorem gives the joining charts in the
+actual family.
+
+For the projected incidence, substitute the two endpoints into
+\eqref{eq:marked-residual-conic}. Now
+\[
+ f(v)=\alpha_f(v-v_*)^3,\quad
+ v_*=7t/9-1/3,\quad
+ \alpha_f=-91t/729-20/243,\quad
+ \kappa=-432/(s_{\rm mark}-1)
+\]
+at the centre. Every incidence over \(v_*\) lies at an endpoint.
+The other incidences specialize to the origin of the scaled elliptic
+curve. At a singular incidence a movement \(g\) at the corresponding
+endpoint \(p\) is corrected by
+\(g-dQ_0|_p(g)q/dQ_0|_p(q)\), with \(q\) the other endpoint.
+Write \(\delta_i\) for the resulting order-\(i\) coefficient in the
+incidence function. Since order-two terms first multiply at order
+four, the order-three calculation uses only the order-three
+movement. The velocity in \(dX'/Y'\) is
+\(\delta_3v/(\kappa\delta_3R)\); the amplitude cancels. At an outer
+incidence the parameter \(-X'/Y'=-rX/Y\) gives velocity \(-2X/Y\)
+at the origin, evaluated in the unscaled central model. These
+formulas give
+\begin{equation}
+ V_{01}=\frac1{648}
+ \bigl(-(7t+15),\,0,\,7t-12,\,7t+15,\,7t-12\bigr)^T .
+ \label{eq:marked-cusp-velocity}
+\end{equation}
+The same linear substitution in the radical directions gives
+\(\delta_2R=0\) at the singular incidences. The central pullback
+differential has slope \(\delta_2 v/(\kappa\delta_3 R)\), with unit
+radical and transverse amplitudes, times \(dA/a_3\) or \(dB/b_3\).
+In edge \(05\) the sole singular incidence is at \(P_0\), with
+radical derivative \((50388480-59626368t)/343\) in \(v\).
+In edge \(45\) it is at \(P_1\), with derivative
+\((78941952t+42830208)/343\). This proves rank two. The two slope
+columns are proportional to \(\ell(P_0),\ell(P_1)\), respectively.
+These identities can be verified in the quadratic field by
+restricting \(Q_0\) to each transported secant, solving its two
+simple roots, and applying the displayed corrections at those
+roots. The exact reductions for both branch charts are recorded
+in \path{verification/frames/}.
+
+The principal limit is a product with one elliptic factor per cusp.
+Indeed the rank-two skew lattices of the five Milnor fibres are
+unimodular: the plane cusp has a genus-one Milnor fibre with one
+boundary component, and quadratic suspension twice preserves its
+intersection form up to sign. These lattices are orthogonal by
+disjointness of the Milnor balls. Their direct sum has full rank
+and index one by unimodularity. The five cusp points form a projective coordinate basis. In that basis
+the monomial \(X_i^3\) supplies the constant smoothing parameter at
+cusp \(i\). A suitable monomial \(X_i^2X_j\) supplies the linear parameter along its
+null direction. Each vanishes to order at least two at every other
+cusp. Thus the local versal smoothing parameters are independent
+and give separate order-six deck actions on the limit, one
+per cusp, each acting trivially on the other four lattices.
+To see that these actions preserve the limiting Hodge structure,
+use the local versal covers \(a_i=r_i^4 A_i,b_i=r_i^6\) near
+\(A_i=0\), for the cusp equation with discriminant proportional to
+\(4a_i^3+27b_i^2\). On the complement of the coordinate divisors
+the periods are single-valued in this marking. They extend across
+the divisors in the bounded Siegel realization and take values in
+its interior by the maximum principle against a supporting linear
+functional. At the common origin all deck actions fix the base, and
+the image of each action minus identity is its rank-two elliptic
+summand. Its order-six action forces \(j=0\).
+The holomorphic directions of the summands in the marked frame are
+\(\ell(P_i)\): a linear numerator in the pole-two residue scales in
+the cusp Milnor ball with leading coefficient its evaluation at
+\(P_i\), as seen from the weights \((2,3,3,3)\) and the weight-six
+equation. The star residue identification of \cite{Rudd} gives
+the indicated coordinate evaluation. In the original one-parameter family the
+versal constant coefficients have nonzero linear terms in \(z+27\)
+and the linear coefficients vanish at the centre. It therefore lifts
+to the weighted cover with each \(r_i/r\) a unit and each \(A_i=O(r^2)\).
+
+The generic rank-two joining image therefore lies in a coset of
+the corresponding pair of factors. A surface whose tangent plane
+belongs to that fixed subtorus maps locally into a coset, and its
+projective closure fills the coset. The effective flat limit
+upstairs has class \(\theta^3/3!\). Its intersection degree under
+projection to any factor pair is one, since
+\(\theta=\sum_i\theta_i\) for the principal product. Each of
+the ten cosets already supplies a positive degree for its pair.
+Thus its multiplicity is one, and any remaining effective
+component would have zero intersection with \(\theta^2\), contrary
+to ampleness. The marked pushforwards count these components by
+proper pushforward, including their degrees under the star isogeny.
+
+\paragraph{The derivative through the singular fibre.}
+On both covers the flat marking identifies all fibres with one real
+torus, and its complex structures change by order at least two.
+At the chordal point the minimal elliptic equation is even in the
+cover parameter. At the cusp the scaled short equation has stationary
+first jet. Equivalently the elliptic \(j\)-invariant vanishes to
+order six in \(r\), and the equianharmonic period is a triple zero
+of the modular \(j\)-function. The same estimate holds upstairs, since the isogeny is a
+constant isomorphism on the real flat lattices. A closed invariant
+\((3,2)\) test form \(\alpha\) on the central torus can therefore be
+used to evaluate the first derivative in the stationary Hodge frame.
+
+We explain how to integrate this derivative without assuming a
+uniform bound on the neighbouring normal velocities. Take the
+reduced schematic closure of the horizontal Fano image upstairs.
+It is proper and flat over the disc, since its local rings are
+torsion-free over the parameter ring. At a smooth point off the
+central singular set, a projection to the parameter and two
+horizontal coordinates is finite of degree one locally. Indeed the
+projection has isolated central fibre at the point and degree equal
+to the central multiplicity. A finite degree-one map to a smooth
+polydisc is an isomorphism. Thus on compact sets off the singular
+locus the nearby surfaces are smooth graphs for sufficiently small
+parameters. The masses of the full effective surfaces are uniformly
+bounded against a fixed metric: a flat polarization class has
+constant top intersection on the surface, and its nearby invariant
+K\"ahler metrics are uniformly comparable.
+
+Suppose \(\alpha' = \alpha-d\beta\) is a smooth closed form zero on
+a fixed neighbourhood of the central singular set and \(\beta\)
+has central types \((3,1)+(4,0)\). On the nearby complex
+surfaces its integral is of order two by the mass bound and
+the stationary complex structures. On the central surfaces it
+vanishes by type. By Stokes, replacing \(\alpha\) by \(\alpha'\)
+therefore leaves the first derivative of the chain integral
+unchanged. For a fixed cutoff the derivative for \(\alpha'\) is
+computed entirely by the smooth graphs. One way to see this is to
+slice the proper relative cycle over a real segment from \(0\) to
+the parameter in a fixed direction. Orient the inverse image of
+the open segment by the complex orientation of the fibres and the
+segment orientation. The resulting swept chain has boundary the
+difference of the fibres with their specialization multiplicities.
+This can be realized by a triangulation of the compact subanalytic
+slice compatible with its endpoints. At smooth points of the
+central components the endpoint multiplicities are those of the
+local graphs. The remaining endpoint locus has real dimension at
+most two and carries no four-dimensional boundary chain. By
+properness the part of the sweep left after restricting to the
+smooth graphs lies where \(\alpha'\) vanishes. The same argument
+applies to all terms in the signed projector and to a fixed
+bounding chain appended at the centre. Changing the bounding
+chain by a flat period leaves the derivative unchanged.
+
+For the chordal point use a small coordinate ball at the contracted
+point. There \(\beta_0=\tfrac12\iota_{\bar z\partial_{\bar z}}\alpha\)
+satisfies \(d\beta_0=\alpha\) and has type \((3,1)\). Multiply by a
+cutoff equal to one on a smaller concentric ball. As the radius
+shrinks, \(d\beta\) is uniformly bounded, since \(\beta_0\) vanishes
+linearly at the centre. The possible pole of \eqref{eq:marked-chordal-velocity}
+on the ordered square is tangential: subtract
+\(kD(P^4+Q^4)/(q-p)^2\) and obtain
+\(-kD(K^2(P+Q)^2)\). The same calculation in the second binary
+chart handles infinity. Contraction on the ordered square
+therefore has a bounded integrand across \(p=q\), including the
+inverse image of the contracted point. This inverse image is a
+curve, of measure zero. Dominated convergence gives the uncut
+contraction.
+
+For the ten products, their pairwise intersections are empty or
+translated coordinate elliptic curves or points. For each factor
+\(E_i\) choose disjoint small discs about the finitely many fixed
+coordinate values occurring on these intersections. In those
+discs take a smooth function \(f_i\) equal to the centred
+antiholomorphic coordinate on smaller discs and zero outside the
+larger discs. Replace each antiholomorphic one-form
+\(d\bar z_i\) in a coordinate monomial of \(\alpha\) by
+\(d\bar z_i-df_i\). The two antiholomorphic indices in a monomial
+are distinct. On an intersection at most one of their axes varies,
+so at least one replacement is identically zero in a neighbourhood.
+The replacements telescope to an exact difference \(d\beta\).
+Its primitive retains the three holomorphic one-forms, hence has
+the required types. The derivatives \(df_i\) are uniformly bounded
+as the discs shrink. The normal velocities are constant on the
+product components and their intersections have measure zero on
+each component. Dominated convergence again gives the uncut
+contraction, including at multiple intersections.
+
+\paragraph{The normalized contractions.}
+On the ordered hyperelliptic square let \(v(p)=(1,p,\ldots,p^4)^T\)
+and write \(b(p,q)\) for the binomial column of \(P^2Q^2\).
+For a triple \(I\) with ordered complement \(l<m\), put
+\[
+ J_I(p,q)=2\det[b(p,q),v(p),v(q)]_I/(q-p)^2 .
+\]
+These polynomials have bidegree at most \((4,4)\). The complementary
+cup entries from \(R_0\) select the coefficient of
+\(p^{4-l}q^{4-m}\). The two placements of the antiholomorphic slots
+give equal integrals and cancel the degree two of the ordered square.
+The factor \(1/10\) in the symmetric test cancels the one in
+\(Q(W_3,W_2)=-4^5/10\). Moving the two holomorphic slots into
+their surface cups supplies a minus sign, and the two elliptic cups
+supply \(4^2\). Thus each marking contributes
+\[
+ \frac{k\det(D)\lambda^2}{4^3}
+ \sum_I \operatorname{sgn}(I,l,m)
+      \frac{(-1)^{l+m}[p^{4-l}q^{4-m}]J_I}{\binom4l\binom4m}.
+\]
+Expansion gives the sum \(-25/24\), and
+\(k\det(D)\lambda^2=-36\) modulo \(t^2-3t-9\).
+
+For the cusps put \(P=[P_0,\ldots,P_4]\) and
+\(P^\vee=P(P^TP)^{-1}\). The sum of the five normalized factor
+cup matrices is \(6(I+J)\), by constancy from the chordal
+calculation. Individual matrices have image the corresponding
+holomorphic cusp line, and these images are independent.
+Since \(\ell\ell^T=I+J\) on the sum-zero space, this determines
+the individual matrices as
+\(6\ell(P_i)\ell(P_i^\vee)^T\).
+Substitution of \eqref{eq:marked-cusp-velocity} gives
+\[
+ \det[V_{01},\ell(P_0),\ell(P_1),
+             \ell(P_0^\vee),\ell(P_1^\vee)]=-1/16 .
+\]
+The permutation action on star directions has determinant one,
+and exchanging the two endpoints exchanges both pairs of columns.
+Thus all ten determinants agree. The two factor cups multiply
+each determinant by \(6^2\), and the remaining normalization is
+\(4^{-3}\) as in the chordal contraction. In relative degree five
+inversion has sign minus one. The Ceresa half-difference therefore
+retains each marking once after projection. The full-trace values
+are \(2(-36)(-25/24)/4^3=75/64\) and
+\(2\cdot10\cdot6^2(-1/16)/4^3=-45/64\).
+\end{proof}

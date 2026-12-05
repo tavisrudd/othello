@@ -2,9 +2,13 @@ digraph dependencies {
   "lem:based-markings";
   "lem:based-markings" -> "Rudd" [label="imports"];
   "lem:based-markings" -> "marking" [label="evidence"];
+  "lem:diagonal-product-support";
+  "lem:diagonal-trait-support";
   "lem:dyadic-valuation";
   "lem:dyadic-valuation" -> "Fulton" [label="imports"];
   "lem:dyadic-valuation" -> "dyadic" [label="evidence"];
+  "lem:exceptional-boundary-comparison";
+  "lem:exceptional-component-detection";
   "lem:integral-picard";
   "lem:integral-picard" -> "Gu" [label="imports"];
   "lem:marked-squares";
@@ -13,6 +17,8 @@ digraph dependencies {
   "lem:marked-squares" -> "Rudd" [label="imports"];
   "lem:marked-squares" -> "Stacks" [label="imports"];
   "lem:marked-squares" -> "walls" [label="evidence"];
+  "lem:parabolic-cycle-lift";
+  "lem:parabolic-cycle-lift" -> "KedlayaWeights" [label="imports"];
   "lem:three-division-mean";
   "lem:vertical-tests";
   "lem:vertical-tests" -> "Zhang" [label="imports"];
@@ -45,6 +51,12 @@ digraph dependencies {
   "prop:green-heights";
   "prop:green-heights" -> "thm:finite-matrix" [label="uses"];
   "prop:green-heights" -> "prop:cm-anchor" [label="uses"];
+  "prop:green-heights" -> "prop:marked-source-specialization" [label="uses"];
+  "prop:green-heights" -> "lem:parabolic-cycle-lift" [label="uses"];
+  "prop:green-heights" -> "lem:exceptional-boundary-comparison" [label="uses"];
+  "prop:green-heights" -> "lem:exceptional-component-detection" [label="uses"];
+  "prop:green-heights" -> "lem:diagonal-product-support" [label="uses"];
+  "prop:green-heights" -> "lem:diagonal-trait-support" [label="uses"];
   "prop:green-heights" -> "Saito" [label="imports"];
   "prop:green-heights" -> "Rudd" [label="imports"];
   "prop:green-heights" -> "green" [label="evidence"];
@@ -69,6 +81,11 @@ digraph dependencies {
   "prop:local-leading-factors" -> "PerrinRiou" [label="imports"];
   "prop:local-leading-factors" -> "Yelton" [label="imports"];
   "prop:local-leading-factors" -> "arith-local" [label="evidence"];
+  "prop:marked-source-specialization";
+  "prop:marked-source-specialization" -> "Rudd" [label="imports"];
+  "prop:marked-source-specialization" -> "ChordalModuli" [label="imports"];
+  "prop:marked-source-specialization" -> "ChordalLimit" [label="imports"];
+  "prop:marked-source-specialization" -> "frames" [label="evidence"];
   "prop:source-diagonal-height";
   "prop:source-diagonal-height" -> "prop:sum-section" [label="uses"];
   "prop:source-diagonal-height" -> "lem:based-markings" [label="uses"];

@@ -373,5 +373,41 @@
         "matched": "The group is the discrete Selmer group modulo the global rational finite image; the elliptic symmetric power is de Rham at the coefficient prime."
       }
     ]
+  },
+  "ChordalModuli": {
+    "citation": "ChordalModuli",
+    "pinpoint": "Section 5, extension over the chordal divisor",
+    "used": "Jacobian of the double cover of the rational quartic determined by the branch divisor.",
+    "conventions": [
+      {
+        "aspect": "smooth branch",
+        "requirement": "Distinct smoothing points on the rational quartic.",
+        "matched": "The degree-twelve orbit has twelve simple points."
+      }
+    ]
+  },
+  "ChordalLimit": {
+    "citation": "CollinoNaranjoPirola",
+    "pinpoint": "Remark 5.19 (the minimal class argument from Debarre)",
+    "used": "The effective Fano limit on the smooth hyperelliptic Jacobian is a translate of W2.",
+    "conventions": [
+      {
+        "aspect": "polarization",
+        "requirement": "Use the principally polarized intermediate Jacobian before the marked isogeny.",
+        "matched": "The Fano specialization has the primitive minimal class upstairs."
+      }
+    ]
+  },
+  "KedlayaWeights": {
+    "citation": "KedlayaWeights",
+    "pinpoint": "Section 2.5, (2.5.1) and the local duality pairing; Proposition 5.1.4.",
+    "used": "Local Frobenius weight bounds and compact to ordinary exact sequence on a smooth affine curve.",
+    "conventions": [
+      {
+        "aspect": "weight and twist",
+        "requirement": "M is pointwise pure of weight five; residue duality targets K(-1).",
+        "matched": "Symmetric fifth of elliptic first cohomology; untwisted codimension-three cycle classes have eigenvalue q^3."
+      }
+    ]
   }
 }
