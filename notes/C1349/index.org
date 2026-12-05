@@ -202,3 +202,23 @@ Local files left uncommitted, with paths relative to =central/=:
   archive checksum.
 
 The remaining Stage 2 work awaits the supervisor's decision.
+
+** Question for supervisor
+:PROPERTIES:
+:ID: org:01a2483f-ba5a-7432-8783-da8928080e2f
+:ADDED: [2026-12-05 Sat 15:07]
+:END:
+
+Stage 2a at \(u=3/2\) was authorized on 2026-12-05. The merged
+Ergodis C1621 kernel and its v1 certificate enclose scalar values;
+their Taylor bounds differentiate the mesh argument with the
+spectral point fixed. Should certified order-two evaluation of the
+uncompleted \(L\)-function, with derivative tail and replay, be
+routed to Ergodis? No derivative interval was obtained.
+
+The companion's reciprocity argument fails its crystalline
+coefficient-prime condition at 29. This fibre is split multiplicative
+there and its symmetric fifth has monodromy of rank five. The
+available coefficient prime 7 also fails the packet theorem's lower
+bound of 14. Exact central vanishing remains open.
+[[file:report--stage-2a.org][Stage 2a audit, certificate and mystery ledger]]

@@ -1,0 +1,156 @@
+#+title: The derivative kernel and integral reciprocity at u = 3/2
+#+date: 2026-12-05
+
+* Stage 2a verdict
+:PROPERTIES:
+:ID: org:01a2483f-ba6a-7717-90a8-a46987bcf2ab
+:ADDED: [2026-12-05 Sat 15:07]
+:END:
+
+For \(E:y^2=x^3-3024x-26136\), put \(L(s)=L(\operatorname{Sym}^5 E,s)\).
+
+1. *Question for the supervisor.* The merged FLINT-enabled C1621
+   evaluator certifies scalar \(L(s)\) at half-integers. It has no
+   certified derivative action. There is no certified \(L''(3)\) from
+   this kernel. Does the supervisor wish to route an order-two
+   certificate for the uncompleted \(L\)-function to Ergodis?
+2. *Proved.* The companion's integral-reciprocity argument does not
+   apply to this fibre as stated. Its coefficient prime is 29. Here
+   the twisted symmetric fifth has semistable monodromy of rank five
+   at 29, contradicting the crystalline hypothesis in the proof of
+   even rigidity. The fibre's verified seven-adic Selmer classes
+   also use a prime below the packet theorem's explicit minimum.
+   Exact central vanishing at this fibre remains open.
+
+* What the merged kernel certifies
+:PROPERTIES:
+:ID: org:01a2483f-ba6a-7717-90a8-a468fd9d28fe
+:ADDED: [2026-12-05 Sat 15:07]
+:END:
+
+*Checked.* The installed binary exposes =ap=, =value=, =check= and
+=tail=. Both =value= and =tail= take the evaluation point as an
+integer =--twice-s=. A bounded request for derivative order two
+is rejected by the argument parser. In the reviewed Ergodis tree
+(=74fb8f39896f5e6cbb2d0a3044078652744dc2af=), =tasks/tools/src/c1621.rs=
+defines that interface. In =crates/ball-setup/src/=, =evaluate.rs=
+defines the scalar request, =kernel.rs= bounds derivatives of
+\(y\mapsto K_s(y)\) for interpolation with \(s\) fixed,
+=enclosure.rs::coefficient_tail= bounds the scalar series tail, and
+=certificate.rs= records one scalar enclosure per smoothing in format
+=ergodis.symmetric-power-l.v1=. The C1621 implementation report
+describes the same boundary under “Design as built”.
+
+*Imported, fast replay verified.* At the previous cutoff of 20 billion
+terms the archived certificate gives
+\[
+       -4.251303\,10^{-10}\ \le L(3)\le\ 4.251293\,10^{-10}
+\]
+with the imported conductor, sign, gamma shifts and bad Euler factors.
+It contains zero. Its request identity and endpoints were checked
+with the paper's fast replay. No production sum or trace sweep was
+needed. [[file:../../papers/sym5-fano-heights/verification/family-central/README.md][Central certificate and assumptions]]
+
+*Missing for task 1.* A derivative certificate must enclose the
+second Taylor coefficient in the spectral variable with the
+truncation and arithmetic errors for that coefficient. For example,
+the seed proof encloses \([z^0]\Phi\) and \([z^2]\Phi\) for the even
+completion \(\Phi(z)=G(z)L(3+z)\). Recovering the uncompleted
+derivative by division by the archimedean factor uses
+\[
+ L''(3)=\frac{2[z^2]\Phi}{G(0)}
+       +\big((\log G)'(0)^2-(\log G)''(0)\big)L(3).
+\]
+The existing scalar certificate supplies the last value with an
+error interval. C1621 would also need the missing coefficient with
+certified errors and a replay identifying the derivative order and
+normalization. In a differentiated approximate functional equation
+this entails spectral kernel derivatives, logarithmic coefficient
+weights and their tails. Mesh derivatives and comparisons of scalar
+values do not furnish these bounds. [[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][Seed contour identity, equation taylor]]
+
+* Where the vanishing proof breaks
+:PROPERTIES:
+:ID: org:01a2483f-ba6a-7717-90a8-a467d598e154
+:ADDED: [2026-12-05 Sat 15:07]
+:END:
+
+*Proved.* The short model has \(c_4=-48(-3024)\) with
+\(v_{29}(c_4)=0\), and \(v_{29}(\Delta)=3\) for
+\(\Delta=-16(4(-3024)^3+27(-26136)^2)\). It is minimal at 29.
+Modulo 29 the cubic has a double root at 15. After translating the
+node its tangent cone is \(y^2=16x^2\), with distinct rational slopes
+\(\pm4\). The reduction is split multiplicative.
+
+*Imported local description, proved consequence.* For the Tate curve
+the semistable module has a basis \(e,f\) with \(N(e)=0,\ N(f)=e\)
+after rescaling, since the Tate parameter has positive valuation.
+On \(e^{5-i}f^i\) the induced operator sends that monomial to
+\(i e^{6-i}f^{i-1}\) for \(1\le i\le5\). Its rank is five.
+The Tate twist has zero monodromy, and base change to the companion's
+\(F=\mathbf Q(\sqrt3,\sqrt{-11})\) preserves split multiplicative
+reduction and nonzero monodromy. Thus
+\(\operatorname{Sym}^5 V_{29}(E)(-2)|_{G_{F_w}}\) is noncrystalline
+at \(w\mid29\).
+
+The companion's Lemma =even-rigidity-29= opens with regular
+crystallinity at those places to establish the Fontaine–Laffaille
+condition. Table =peng-admissibility= invokes that rigidity for
+\((\Lambda5)\); the construction of the auxiliary period also uses
+a spherical even member there. Theorem =fano-class-29= separately
+uses good reduction for its proof that the seed's Abel–Jacobi class
+is finite. These inputs fail for the unchanged proof. One cannot
+deduce that a cycle class at this fibre lies outside the finite
+local condition from failure of the good-reduction argument.
+[[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex][Even rigidity and integral reciprocity]]
+[[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex][Packet comparison and admissibility]]
+[[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][The seed class at 29]]
+
+*Imported and checked.* The target's rows \((4,3)\) and \((0,5)\)
+at 167 and 223 have determinant 6 modulo 7. They certify a primitive
+rank-two Selmer submodule at coefficient prime 7. Substitution of
+7 in the same packet comparison already fails \((\Lambda1)\),
+which requires \(\ell\ge 4\cdot3+2=14\). Further, the seed proof
+first forces vanishing over \(F\), then identifies the rational
+factor using separate nonvanishing bounds for its three companion
+twists. Those bounds concern the seed curves. No vanishing result
+for the target over \(F\) has been obtained here. [[file:graphs/README.org][Target graph measurements]]
+[[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][Rational factor argument]]
+
+* Replay and mystery ledger
+:PROPERTIES:
+:ID: org:01a2483f-ba6a-7717-90a8-a466c6660e6d
+:ADDED: [2026-12-05 Sat 15:07]
+:END:
+
+Run both checks from the repository root.
+
+#+begin_src sh
+python3 notes/C1349/stage-2a-check.py --check
+sha256sum -c notes/C1349/stage-2a.sha256
+#+end_src
+
+The script probes the installed Ergodis CLI first and runs its
+independent trace verifier. Python integer arithmetic checks the
+nodal reduction, counts points independently at the good control
+primes, checks the archived graph determinant and invokes the fast
+central-certificate replay. The numbers, sources and canonical
+output are pinned in the adjacent bundle.
+
+- *Settled (ej).* The seed's witness prime 71 is still numerically
+  eligible in one respect: the native verified trace is \(-15\),
+  so the target group has order \(87=3\cdot29\). A group order
+  supplies no graph localization of a target cycle. Even such a
+  localization would leave the crystalline failure at 29.
+- *Settled (tt).* A derivative enclosure can retain the existing
+  interval for \(L(3)\) in the completion-factor correction.
+  Exact central vanishing is therefore unnecessary for a future
+  certified order-two calculation.
+- *Open.* An Ergodis order-two certificate is needed for task 1.
+  Task 2 has a negative applicability verdict. The central value
+  and hence the exact analytic order at \(u=3/2\) remain undecided.
+
+Vibe check — the analytic tool gap and the local obstruction are
+identified; the fibre's derivative and exact vanishing remain open.
+
+go C1349 cubic-threefolds review the Stage 2a derivative-kernel question

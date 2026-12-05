@@ -1,0 +1,28 @@
+# 7780 bytes  notes/C1349/report--stage-2a.org
+512eccb706b948144a42c12def37cc88f436d04889a3648b625b702efa1d8321  notes/C1349/report--stage-2a.org
+# 4170 bytes  notes/C1349/stage-2a-check.py
+7812615456918b5a559ebecd929700fba66f84e94d7fb00d4b8522504c321a1c  notes/C1349/stage-2a-check.py
+# 1304 bytes  notes/C1349/stage-2a-check.json
+e990d3d3a15d3b0a774169f551da2e0108b48b6dce6a85f879d2a399471b585d  notes/C1349/stage-2a-check.json
+# 4476 bytes  notes/C1349/graphs/rows.json
+8e4999736629469128fa62eb0ce83a0fde422eb09c988123fc92a0ca54f90800  notes/C1349/graphs/rows.json
+# 175 bytes  papers/sym5-fano-heights/verification/family-central/sym5.local
+4fe7bf705d303fb0784d33762be79b99d26ec7a690d0ca52133b0d110e9dcd10  papers/sym5-fano-heights/verification/family-central/sym5.local
+# 640 bytes  papers/sym5-fano-heights/verification/family-central/central-value.cert
+a68e703ce6472892c40b5aa12e010ae7114ed1a73ba806a84c2aa39f3eb97167  papers/sym5-fano-heights/verification/family-central/central-value.cert
+# 2376 bytes  papers/sym5-fano-heights/verification/family-central/SHA256SUMS
+26229d4b5eac722f098b35aadf3cab2709c74ed9f3a9dbe1c92a5c5e3ccd2ccf  papers/sym5-fano-heights/verification/family-central/SHA256SUMS
+# 331 bytes  papers/sym5-fano-heights/verification/family-central/replay.sh
+1f3312cef048e1861c356a26e454e4bf2c649aee7a71dfe4926a9e490d759831  papers/sym5-fano-heights/verification/family-central/replay.sh
+# 3325 bytes  papers/sym5-fano-heights/verification/family-central/check-certificate.py
+1b846db965c451bba11883138a9e3932fccae977fb5abe2adf9e7bfe567ac80b  papers/sym5-fano-heights/verification/family-central/check-certificate.py
+# 252 bytes  papers/sym5-fano-heights/verification/family-central/enclosure.txt
+20eee7ca7af22bae02e506a712cf3ef24e59225f4d5e5a0a730066456c4fb1f7  papers/sym5-fano-heights/verification/family-central/enclosure.txt
+# 17926 bytes  papers/sym5-fano-selmer/sections/06-analytic-order.tex
+4bf3798e517cef08e4f50f35138c16d62597bc7db7b7d6fe21900b8496d9f80c  papers/sym5-fano-selmer/sections/06-analytic-order.tex
+# 7319 bytes  papers/sym5-fano-selmer/sections/06a-fano-class-29.tex
+5ef6ab74570c2ba25d2948cdfb5edc829bcdf661c78a476b133f02909bd9c573  papers/sym5-fano-selmer/sections/06a-fano-class-29.tex
+# 30852 bytes  papers/sym5-fano-selmer/sections/06b-packet-comparison.tex
+befe7d35bd1266600efa90aa501995a52dde8a5991f28caffa69f136dc91cace  papers/sym5-fano-selmer/sections/06b-packet-comparison.tex
+# 32964 bytes  papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex
+1a374c243a6e0b15c0638c459c1196d9d705388ba1fec7710d42be3510b432d9  papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex

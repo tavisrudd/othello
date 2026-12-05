@@ -1,0 +1,69 @@
+{
+  "coefficient_prime_lower_bound": 14,
+  "imported_graph": {
+    "det_mod_7": 6,
+    "primes": [
+      167,
+      223
+    ],
+    "rows": [
+      [
+        4,
+        3
+      ],
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  "kernel": {
+    "certificate_sha256": "a68e703ce6472892c40b5aa12e010ae7114ed1a73ba806a84c2aa39f3eb97167",
+    "commands": [
+      "ap",
+      "value",
+      "check",
+      "tail",
+      "help"
+    ],
+    "derivative_order_probe_exit": 2,
+    "fast_central_replay": [
+      "u=3/2 m=5 s=3 cutoff=20000000000 good_traces=882206713",
+      "truncated=[-3.29498298491746194e-11, 3.29488542298497084e-11]",
+      "with_tail=[-4.25130231718065868e-10, 4.25129256098740957e-10]",
+      "Outward decimal enclosure [-4.251303e-10, 4.251293e-10]. Zero is inside."
+    ],
+    "value_accepts_twice_s": true
+  },
+  "local": {
+    "c4": 145152,
+    "curve": [
+      0,
+      0,
+      0,
+      -3024,
+      -26136
+    ],
+    "discriminant": 1474709566464,
+    "double_root_mod_29": 15,
+    "good_prime_traces": {
+      "7": -1,
+      "11": 0,
+      "71": -15
+    },
+    "order_at_71": 87,
+    "sym5_monodromy_nonzero_coefficients": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "tangent_slopes_mod_29": [
+      4,
+      25
+    ],
+    "v29_c4": 0,
+    "v29_discriminant": 3
+  }
+}
