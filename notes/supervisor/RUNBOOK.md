@@ -133,6 +133,14 @@ any decision waiting on Tavis.
   even when asked to "push to mirror" (that means a local mirror sync).
   Mirror pushes, GitHub repos, releases and DOIs are Tavis's; the
   supervisor syncs and commits mirrors locally and hands off.
+- 2026-12-04: Tavis wants priority stamped fast: fold new findings
+  into the current draft (heights note) and release quickly, split into
+  companions later. A priority-stamp round may skip the cold read if
+  its status language is exact; substantive rounds still get one.
+- 2026-12-04: priority wording lives first in the paper's claim
+  ledger (rows quoted verbatim); changing a quoted claim is Tavis's call.
+- 2026-12-04: in mirrors run the release gate on a clean tree and
+  confirm the tracked PDF still equals the authority's afterwards.
 - 2026-12-04: do not raise or act on a worker's context-window level;
   Codex manages its own compaction. Do not propose pane restarts for
   context reasons.
