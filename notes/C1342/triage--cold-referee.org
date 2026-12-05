@@ -1,0 +1,24 @@
+#+title: Referee disposition for the small-prime Fano index
+#+date: 2026-12-04
+
+The [[file:review--cold-referee.org][cold referee]] recommends acceptance after minor revision. Both new
+lower bounds stand under the stated hypotheses. The referee independently
+checked the finite linear algebra, all 252 exterior generators, the elliptic
+group calculation at 257 and the use of Miller's theorem. The referee
+accepted the cited dyadic descent and the standard Selmer comparison, and
+did not rerun PARI or the native build.
+
+| Comment | Disposition | Change or retained limitation |
+|---------+-------------+-------------------------------|
+| Major 1. Scope of the index | Accepted | [[file:report.org][The result]] now names the curve and the two pushforwards and states rational finiteness, the rank-two basis and product finiteness before concluding \(180\mid I\). |
+| Major 2. Cohomological transitions | Accepted | [[file:three.org][At three]] the twisted exterior quotient and the divided integral lift are displayed. [[file:five.org][At five]] the relaxed Selmer sequence identifies the one-dimensional quotient detected by localization of \(P\). |
+| Major 3. Imported results | Accepted | The report collects the marked degrees, equivariance, cycle normalization, inertia, elliptic data, Miller citation and dyadic descent by proof location. The published Paper B is linked. The dyadic proof remains a project companion. |
+| Minor 1. Symbols | Accepted | The prime-three proof names the target lattice and label modules. At five \(W=D[5]\) is the twist module and the elliptic projector is written out, leaving \(P\) for the rational point. |
+| Minor 2. Good ordinary reduction | Accepted | The five abscissa counts give \(\#E(\mathbf F_5)=9\) and \(a_5=-3\). |
+| Minor 3. Direction of twist | Accepted | The map is stated from \(E\) to \(D\) over \(\mathbf Q(\sqrt5)\). |
+| Minor 4. Scope of 257 | Retained | The order-five point calibrates the elliptic coordinate. Neither Fano class has been measured in that coordinate. |
+| Minor 5. Reproducibility | Accepted | The portable replay uses Python prime-field elimination and PARI/GP. It checks the same certificate as the native Ergodis replay. |
+| Supervisor clarification | Accepted | The graph test is structurally blind at 2, 3 and 5. The divisibility comes from the lower bounds. |
+
+The exact valuations, the two Fano images at 257 and the size of the
+symmetric-fifth Tate–Shafarevich group remain open.

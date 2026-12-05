@@ -1,0 +1,300 @@
+#+title: Independent referee report on the small-prime saturation of the Fano pair
+#+date: 2026-12-04
+
+* Recommendation and scope of review
+
+I recommend acceptance after minor revision, understood as a specialist
+arithmetic-geometry contribution accompanying the construction of the named
+Fano cycles. I find that the new arguments establish
+\(A\in9S_3\), \(v_5(I)\ge1\), and \(v_5(I)\ge j_5\), under the
+finite-condition and rank-two comparison hypotheses stated in the submission.
+I found no missing input that invalidates either new primary lower bound.
+The combined conclusion \(180\mid I\) additionally uses the explicitly
+imported dyadic descent and the assumptions making the global index finite.
+It is not an unconditional computation of that global index.
+
+I reviewed =three.org=, =five.org= and =report.org= at revision =1c668532c=.
+I consulted their cited construction, normalization and verification sources,
+and the cited published elliptic result. I did not consult the task card,
+drafting discussions, previous referee assessments or Git history. This
+report assesses the new three-primary and five-primary proofs independently;
+it does not undertake a fresh proof of the construction of the Fano surfaces
+or a complete re-audit of the previously established two-primary result.
+
+* Summary and contribution
+
+The submission proves lower bounds on the saturation index of two geometric
+classes in the integral finite lattice of a symmetric-fifth elliptic
+representation. The work is deliberately about containment and dependence,
+not exact index valuations or the order of the symmetric-fifth
+Tate–Shafarevich group.
+
+At three, the star isogeny has a single three-primary lattice defect. After
+the elliptic three-isogeny its reduction has only four independent image
+directions. This supplies an integral first division of the exterior fifth
+map. The contribution that could obstruct a second division is reduced to
+a label-valued cohomology class and a residual character. Icosahedral
+symmetry kills the former, after an integral treatment of translations;
+Kummer theory over the Gaussian field kills the latter.
+
+At five, rotation of the star places both classes in the cohomology of the
+pure fifth powers. That coefficient module is the five-torsion of the
+quadratic twist 4400s2. The proof then checks the elliptic local conditions,
+uses a rational point and global duality to remove the relaxation at five,
+and invokes a published small-conductor result to obtain a one-dimensional
+elliptic Selmer group. This yields dependence modulo five. The same purity
+also places the classes in the actual dual finite lattice.
+
+* Significance and scope
+
+The arithmetic advance is substantive within the stated problem: it explains
+the factors three squared and five without using a recognized numerical
+leading coefficient or the symmetric-fifth leading-term conjecture. The
+arguments address the integral difficulties at precisely the primes where
+the usual averaging projectors are unavailable. Particularly useful are the
+translation-compatible exterior filtration at three, the normalization of
+an invariant cocycle at five, and the local argument at eleven that permits
+torsion in integral inertia cohomology.
+
+These are specialized results for the specified cycles and lattices. Their
+possible generalizations are interesting, but the submission neither states
+nor proves a general saturation theorem. I have not conducted a broad
+novelty search and make no priority judgment. The contribution is suitable
+as a focused result in the larger geometric-arithmetic study; its current
+dependence on companion construction documents should be made easier for
+an external reader to navigate.
+
+* Correctness
+
+** The three-primary bound
+
+I accept the marked isogeny degree and equivariance as inputs from the cited
+construction. The quotient of the ten-dimensional Tate lattice by the
+root-star image has three-primary order three. Its residual quotient is
+one-dimensional, so perfectness of \(A_5\) makes its label action trivial.
+Transitivity identifies the defining functional with the sum functional
+on the six-coordinate quotient. Galois stability and the unique stable
+three-isogeny line identify its elliptic kernel correctly. The division
+polynomial calculation, the irreducibility test modulo seven, and the
+quadratic-character identification are consistent.
+
+The reduction of the transported Tate map has rank four. Therefore every
+exterior fifth minor is divisible by three, on coefficients before any
+cohomology is taken. The adapted lattice basis explains the more precise
+statement: after division, reduction is in \(L^4E[3]\); modulo \(L^5\),
+only one kernel direction can contribute. Its contribution factors through
+the stated quotient of \(\bigwedge^5D\). Terms with at least two kernel
+directions have an additional factor three. I independently checked all
+252 exterior generators, including the five identical nonzero coefficients
+on the one-kernel component. The proof does not require an integral
+symmetrizing idempotent.
+
+The integral Abel–Jacobi edge class is legitimate. The geometric class of
+the half-difference vanishes, two is a three-adic unit, and the
+Hochschild–Serre filtration supplies the degree-one edge class without an
+integral projector on the Albanese. The stated cohomological-dimension
+bound removes the possible outgoing differential at that position.
+
+The translation argument is essential and, as given, sufficient. In the
+first filtration step translation contributes the Kummer class wedged
+with the geometric four-class. The root-star image of that four-class
+has weight zero under the diagonal torus of \(\mathrm{SL}_2\), hence two
+letters of each type. This rational assertion applies integrally because
+the word decomposition is a decomposition of a free lattice. It follows
+that the contribution lies in the two-kernel filtration. The assertion
+about intersection with \(\bigwedge^5D\) is justified by extending an
+adapted basis, so it is not an implicit saturation assumption.
+
+Thus the projected cohomology class really is \(A_5\)-invariant. Its label
+module has no invariants; the proof using perfectness and transitivity
+works in characteristic three and does not average by the group order.
+The resulting vanishing is a vanishing of the cohomology class, not merely
+of a coefficient-space invariant.
+
+Finally the surviving line has character \(\chi_3\). At good primes away
+from three, integral inertia cohomology for an unramified lattice is
+torsion-free, and inclusion of an unramified residual line is injective
+on inertia cohomology. These facts justify the stated ramification bound
+on a line preimage. Over \(\mathbf Q(i)\), the anti-invariant localized
+Kummer group is zero: the class group is trivial, the localized prime
+valuations are fixed, and the units have order prime to three. Hence the
+chosen integral lift of \(A/3\) reduces to zero. The long exact sequence
+for multiplication by three gives a second integral division.
+
+Conclusion: \(A\in9S_3\) follows whenever the named rational class is
+finite under the specified inverse-image convention. With the stated
+rank-two lattice comparison, this proves \(v_3(I)\ge2\). No computation
+of a second residue and no analytic leading-term identity are missing.
+
+** The five-primary bounds
+
+The fifth-power submodule is correctly identified with \(D[5]\). The
+twist by the inverse square of the mod-five cyclotomic character is the
+quadratic twist by five. The integral elliptic projector yields a
+tensor-valued edge class, and exact equivariance of the unbased star gives
+cyclic invariance of its cohomology class.
+
+The passage to an invariant cocycle is justified, rather than an illicit
+interchange of invariants and cohomology. Frobenius at the split prime 23
+has invertible \(F-1\) on the full tensor module. In each cohomology class
+there is consequently exactly one representative vanishing at this chosen
+group element. Its cyclic translates are the same representative. The
+nonconstant binary-word orbit sums vanish in the symmetric quotient in
+characteristic five, leaving exactly the two pure powers. I verified the
+full tensor rank and the eight word orbits.
+
+The comparison of based and unbased symmetric classes is also adequate.
+The translation term is rationally zero by the stated
+\(\mathrm{SL}_2\)-representation argument. The same Frobenius test on
+the residual symmetric quotient excludes the torsion that could prevent
+integral equality over the marking field. Corestriction therefore applies
+to the actual integral representatives of the named rational classes.
+
+The local-condition proof contains the necessary bad-prime checks. At two,
+the imported wild scalar excludes invariants of the module and its Weil
+dual; local Euler characteristic then gives zero first cohomology. At
+eleven one must not assert that integral inertia cohomology is torsion-free.
+The submission instead uses the top coefficient: it vanishes on the
+rational image of \(\tau-1\), and remains zero for any integral
+representative of a rationally finite class. The nonzero pure-module
+inertia coinvariant has nonzero top coefficient, so the elliptic preimage
+is unramified. This argument survives the ambient inertia torsion. The
+Tamagawa number three gives the required equality with the elliptic
+Kummer condition.
+
+At five, the two inertia characters exclude local five-torsion. The local
+Kummer space has dimension one. The point \(P=(27,22)\), with nonsingular
+nonidentity reduction and component-group order one, is not locally
+divisible by five. Local self-duality and the Poitou–Tate comparison then
+show that relaxation at five adds no global classes: pairing with the
+localization of \(P\) detects the one-dimensional local quotient. This
+does not require an integral crystalline comparison.
+
+The elliptic arithmetic input is appropriate. Miller's Theorem 7.7 applies
+to the rank-one curve of conductor 4400 with irreducible five-torsion;
+the proof of his Theorem 7.4 identifies all optimal small-conductor cases
+with five dividing analytic Sha as rank zero. A prime-to-five isogeny to
+the optimal curve therefore gives \(\Sha(D)[5]=0\). I checked these
+published statements and the cited curve identification. The argument
+uses the theorem, not the displayed decimal approximation to Sha.
+[[https://arxiv.org/pdf/1010.2431][Miller, Theorems 7.4 and 7.7]];
+[[https://raw.githubusercontent.com/JohnCremona/ecdata/master/allbsd/allbsd.00000-09999][Cremona data, rows 4400 s 1 and 4400 s 2]].
+
+The ordinary elliptic five-Selmer group is consequently one-dimensional.
+Both reductions lie in its image, which is sufficient for the rank bound
+even if that image is zero. Injection of integral cohomology modulo five
+into residual cohomology gives dependence in the free finite lattice.
+The dual-lattice assertion follows from its description as the inverse
+image of the pure submodule and the coefficient long exact sequence.
+
+Conclusion: \(v_5(I)\ge1\) and \(v_5(I)\ge j_5\) both follow under the
+stated hypotheses. The proof does not determine whether either named
+reduction is nonzero, and does not claim to. The prime-257 calculation is
+a valid calibration, not a measurement of either geometric class.
+
+** Imported bound and combined statement
+
+The dyadic bound is explicitly imported. I read its cited descent argument
+and found its use here consistent with the chosen primal convention, but
+did not independently rerun its mod-four certificate. Accepting that
+input, the three local bounds give \(4\cdot9\cdot5=180\) dividing the
+finite index. The definitions of the finite lattice, the rank-two basis
+comparison and product finiteness remain hypotheses of this global
+formulation. None of the new proofs supplies those hypotheses or any
+upper bound for the index.
+
+* Exposition and organization
+
+The separation into a summary and two prime-specific proofs is effective.
+The summary distinguishes proved lower bounds from predicted equalities,
+and the evidence boundary correctly separates finite checks from geometric
+and published arithmetic inputs. The proofs are concise but dense. They
+would benefit from a theorem statement collecting the hypotheses and
+short named lemmas at the cohomological transitions. At present an expert
+can reconstruct these steps, but readers must repeatedly distinguish a
+coefficient map, its map on cohomology, and the free image in rational
+cohomology.
+
+* Major comments
+
+1. State the principal result with its hypotheses before the opening
+   assertion \(180\mid I\). Define the elliptic curve by its equation,
+   identify the two named cycles by a precise construction reference,
+   and state rational finiteness and the rank-two finite-index comparison
+   together. The later qualification is mathematically adequate, but the
+   first sentence is easier to read as unconditional than intended. This
+   is a presentation correction, not an additional missing theorem.
+
+2. Make the two decisive cohomological transitions explicit. At three,
+   display the target of \(b\), its twist, and the map from that target
+   to \(L^4E[3]/L^5\). State that the divided integral class is a chosen
+   representative with rational image \(A/3\). At five, display the
+   Selmer comparison sequence and the one-dimensional local quotient
+   detected by \(P\). The arguments already contain the required input;
+   these additions would make them substantially easier to audit.
+
+3. Consolidate the imported facts in a short list with exact statements
+   and stable references: marked degree and equivariance, cycle
+   normalization, wild inertia at two, the elliptic local data, Miller's
+   theorem and the dyadic descent. For a standalone journal submission,
+   the current relative project links need an accessible companion or
+   appendix. In this review those sources were available, so this is an
+   accessibility issue rather than a mathematical gap.
+
+* Minor comments
+
+1. Distinguish the repeated uses of \(W\), \(D\), \(P\) and \(T_3\)
+   across the two proofs. In particular, name the target lattice in the
+   inertia paragraph of =three.org= rather than writing only \(T_3\).
+
+2. Give the Frobenius trace at five, or its short point-count check, when
+   invoking good ordinary reduction. The model has nine points over
+   \(\mathbf F_5\), so its trace is \(-3\), as required.
+
+3. Specify the direction of the displayed twist isomorphism. Substitution
+   shows that \((x,y)\mapsto(5x-2,5\sqrt5\,y)\) sends the displayed
+   model of \(E\) to the displayed model of \(D\).
+
+4. Retain the explicit warning that the calibration at 257 measures
+   neither Fano class. It is an important limitation, and the present
+   wording handles it correctly.
+
+5. The replay assumes an already built Ergodis library at a
+   machine-specific cache path. Document how an external reader obtains
+   a compatible library and supplies =ERGODIS_RLIB=, or provide a
+   self-contained verification alternative. This affects turnkey
+   reproducibility, not the validity of the displayed finite arguments.
+
+* Checks performed and accepted imports
+
+I verified all five SHA-256 entries in the submitted verification manifest
+against blobs from the submitted revision. I executed the submitted finite
+check generator in memory, replacing its native rank call by a separately
+written finite-field Gaussian-elimination routine. This reproduced the
+tensor Frobenius rank, vanishing label invariants, all 252 exterior checks,
+division-polynomial identities, cyclic orbit calculation, inertia ranks
+and complete prime-eligibility lists in the stated interval. I also
+independently checked the affine elliptic group law at 257: the curve has
+240 points and \([48]P=(35,235)\) is nonzero of order five. These are short
+exact checks, not numerical approximations.
+
+I inspected the PARI script and its certificate but did not rerun PARI or
+the native build. I accept the stated conductor, local component numbers
+and rank data as the cited elliptic computation, corroborated for the
+curve identification and rank by Cremona's table. I checked the precise
+Miller statements used. The Mazur–Rubin DOI did not resolve through the
+available reader; I accept the standard self-dual Poitou–Tate comparison
+used here and checked the particular injectivity deduction directly.
+
+The important mathematical imports I accept are the construction and
+normalization of the marked cycles and isogenies, the non-CM open-image
+theorem, the usual integral cycle-class and Hochschild–Serre formalism,
+local Tate duality and global Selmer comparison, the cited elliptic
+arithmetic results, and the prior dyadic descent. The finite replay does
+not purport to prove any of these inputs.
+
+The recommendation of minor revision rests on complete lower-bound
+arguments with identifiable accepted inputs. The requested changes clarify
+their hypotheses and make the integral reasoning accessible; they do not
+ask for a replacement proof, a new saturation computation, or an analytic
+leading-term assumption.

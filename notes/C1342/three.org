@@ -66,6 +66,7 @@ To see exactly what survives modulo \(L^5\), filter \(D\) by the sequence
  0\longrightarrow W\otimes k\longrightarrow D
     \longrightarrow W'\otimes L\longrightarrow0.
 \]
+Here and below \(D\) denotes the reduced star image and \(W\) its label space.
 The last term has rank four. Thus every exterior fifth power has at
 least one kernel factor. Its quotient by terms with at least two
 kernel factors is canonically
@@ -79,7 +80,15 @@ form of \(\phi\) identifies \(k\) with \(E[3]/L\) by lifting, applying
 \(\phi\), dividing by three, and reducing modulo \(L\). The ambiguity
 of a lift adds an element of \(L\). The remaining label map is
 \(\bigwedge^4W'\otimes W\to\det W\), induced by exterior product.
-In a star basis it is a nonzero scalar times \(s\). Explicitly choose
+With the Tate twist included, the composite, reduced modulo \(L^5\), is
+\[
+ (\bigwedge^5 T_3J)(-2)
+ \xrightarrow{b}(\det W'\otimes W)\otimes L^{\otimes4}\otimes k(-2)
+ \xrightarrow{\delta}\det W\otimes (L^4 E[3]/L^5)(-2).
+\]
+Here \(\delta\) tensors exterior multiplication on the labels with the
+divided Smith map \(k\to E[3]/L\) on the last elliptic factor.
+In a star basis the label map is a nonzero scalar times \(s\). Explicitly choose
 quotient-direction columns \(w_i-w_4\) for \(0\le i<4\), \(3w_4\),
 and kernel-direction columns \(w_j\) for \(0\le j<5\).
 Two or more slow elliptic directions contribute a factor nine.
@@ -147,13 +156,20 @@ integral Galois cohomology.
 :ADDED: [2026-12-04 Fri 20:16]
 :END:
 
-By the coefficient sequence of \(L^5\subset L^4 E[3]\) and the
+Write \(T_{\rm tar}=\operatorname{Sym}^5T_3(E)(-2)\) and let \(F_{\rm div}\)
+denote the integral map \(Q\circ(\bigwedge^5T_3 f)/3\) with the Tate twist
+and the fixed determinant orientation. Choose the integral class
+\[
+ \widetilde a=\operatorname{cor}_{K/\mathbf Q}(F_{\rm div})_*z_Y
+       \in H^1(\mathbf Q,T_{\rm tar}).
+\]
+Its rational image is \(\mathrm{cl}_3(A)/3\). By the coefficient sequence of \(L^5\subset L^4 E[3]\) and the
 vanishing just proved, the class obtained after one division comes
 from \(H^1(K,L^5(-2))\). Corestriction supplies a preimage in
 \(H^1(\mathbf Q,\mathbf F_3(\chi_3))\). At every good prime outside
 \(S=\{2,3,11\}\), the divided integral class restricts to zero on
 inertia: its rational class is finite, the lattice is unramified,
-and \(H^1(I_q,T_3)\) is torsion-free there. The coefficient line
+and \(H^1(I_q,T_{\rm tar})\) is torsion-free there. The coefficient line
 injects on inertia cohomology, since all the residual modules in
 question are unramified. Hence the line class is unramified outside
 \(S\).

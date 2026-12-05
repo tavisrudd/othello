@@ -7,33 +7,34 @@
 :ADDED: [2026-12-04 Fri 20:19]
 :END:
 
-The predicted divisibility \(180\mid I\) follows from the arithmetic of
-the cycles. The proof uses neither the recognized center nor the
-symmetric-fifth leading-term conjecture. It gives lower bounds; the
-three exact index valuations and the order of the symmetric-fifth
-Tate–Shafarevich group remain open.
+Let \(E/\mathbf Q\) be 176c2, with equation \(y^2=x^3-x^2-77x+289\).
+Use the integral cycles \(A,B\) of Paper B, §2, Definition “The cycles
+\(A\) and \(B\)”. They are the pushforwards to \(E^5\) of the marked
+half-traces on the fibres \(z=-11\) and \(w=-729/11\), respectively,
+using the maps of the lemma on the two Weierstrass models.
+[[https://doi.org/10.5281/zenodo.24802771][Paper B]] · [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Construction and model maps]].
+
+Put \(T_p=\operatorname{Sym}^5 T_p(E)(-2)\) in the ordinary monomial
+quotient and \(V_p=T_p\otimes\mathbf Q_p\). Let \(S_p\) be the image of
+\(H^1_f(\mathbf Q,T_p)\) in \(H^1_f(\mathbf Q,V_p)\), taking the integral
+finite condition to be the inverse image of the rational one. The local
+statements below assume the named integral classes are rationally finite.
+For the global index assume also that their rational images form a basis
+of the two-dimensional finite space at each prime and that all but finitely
+many of the resulting local indices are one. In the [[file:../C1339/report--leading-term-precision.org][primal lattice convention]], write
+\[
+ I=\prod_p [S_p:\mathbf Z_p\,\mathrm{cl}_p(A)+\mathbf Z_p\,\mathrm{cl}_p(B)].
+\]
+Under these hypotheses \(180\mid I\). Paper B gives equality of the two
+lattices at seven. The lower bounds below use neither the recognized
+center nor the leading-term conjecture. They leave the exact valuations
+and the order of the symmetric-fifth Tate–Shafarevich group open.
 
 | Prime \(p\) | Bound for \(v_p(I)\) | What is divisible |
 |------------+-----------------------+-------------------|
 | 2 | \(\ge2\) | Both named classes lie in \(2S_2\), by the earlier integral trace descent. |
 | 3 | \(\ge2\) | The class of \(A\) lies in \(9S_3\). |
 | 5 | \(\ge1\), also \(\ge j_5\) | Both reductions come from the same elliptic Selmer line. Both classes also lie in the actual dual finite lattice. |
-
-Use the [[file:../C1339/report--leading-term-precision.org][C1339 primal convention]]. For
-\(T_p=\operatorname{Sym}^5 T_p(E)(-2)\) in the ordinary monomial
-quotient and \(V_p=T_p\otimes\mathbf Q_p\), let \(S_p\) be the image of
-\(H^1_f(\mathbf Q,T_p)\) in \(H^1_f(\mathbf Q,V_p)\), taking the
-integral finite condition to be the inverse image of the rational one.
-Write
-\[
- I=\prod_p [S_p:\mathbf Z_p\,\mathrm{cl}_p(A)+\mathbf Z_p\,\mathrm{cl}_p(B)],
- \qquad s=\prod_p |\Sha^{\rm BK}_p|.
-\]
-Finite global indices use C1339's rank-two basis comparison and product
-finiteness. The local containments and rank bound apply whenever the
-named rational classes satisfy the finite condition. At seven Paper B
-proves the equality of the two lattices. No assumption on \(s\) gives
-any of the lower bounds above.
 
 * The graph test and its limits
 :PROPERTIES:
@@ -108,13 +109,22 @@ from the proved lower bounds alone.
   small-conductor result. The two quintic classes are therefore
   dependent modulo five. [[file:five.org][Proof, sources and pure-coordinate control at 257]].
 
+The proofs use the following arithmetic inputs.
+
+| Imported input | Statement used | Proof or calculation |
+|----------------+----------------+----------------------|
+| Marked star | The six-letter action intertwines the linear star map, and the unbased edges cycle under a rotation of order five. The transported positive star has degree 46656 and the root star has degree \(46656/3^5=192\). | [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Paper B, §2, edge maps]] · [[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][§3, scale-four calibration]] · [[file:../C1339/report--heights-consolidated.org][Marked isogeny degrees]] |
+| Named cycles at integral coefficients | The integral elliptic projectors and the symmetric quotient realize the half-trace as a corestriction. At two the marked-field descent places each named class in \(2S_2\). | [[file:../C1339/report--leading-term-precision.org][“Why the named cycles are integral and even at two”]] |
+| Inertia of \(E\) | Wild inertia at 2 contains \(-1\). At 11 the curve is split multiplicative, with Tate transvection \(y\mapsto y+3x\). | [[file:../C1339/normalization.org][Inertia at two]] · [[file:../C1339/inertia-at-11/README.md][Integral Tate basis at eleven]] |
+| Elliptic twist \(D=4400\mathrm{s}2\) | Conductor 4400, rank one, \(c_5=1\), \(c_{11}=3\). Miller's five-part of BSD and optimal-curve list give \(\Sha(D)[5]=0\) by the prime-to-five isogeny argument in the proof. | [[file:verification/twist.gp][Local and global elliptic data]] · [[https://arxiv.org/pdf/1010.2431][Miller, Theorem 7.7 and proof of Theorem 7.4, Table 3]] · [[file:five.org][Transfer to the named model]] |
+
 * What the center predicts beyond this check
 :PROPERTIES:
 :ID: org:01a24436-9f71-701f-bc75-183a7d46a2e0
 :ADDED: [2026-12-04 Fri 20:19]
 :END:
 
-With \(q_0=1/(2^{13}11^3)\), the exact identity \(\kappa/R=q_0\)
+Write \(s=\prod_p|\Sha^{\rm BK}_p|\) when this product is finite. With \(q_0=1/(2^{13}11^3)\), the exact identity \(\kappa/R=q_0\)
 and the normalized leading-term formula would give
 \[
  I^2/s=2^{14+k_2+j_2}\,3^4\,5^{1+j_5}.
@@ -137,6 +147,14 @@ From the Othello root run:
 
 #+begin_src sh
 nix develop ~/src/ergodis/nix -c bash notes/C1342/verification/replay.sh
+#+end_src
+
+A standalone replay needs only Python 3.10 or later, PARI/GP and the three files =check.py=,
+=twist.gp= and =certificate.txt=. From their directory, run in Bash:
+
+#+begin_src sh
+set -euo pipefail
+{ python3 check.py --portable && gp -fq twist.gp; } | diff -u certificate.txt -
 #+end_src
 
 The replay used the Ergodis Nix shell (rustc 1.95.0), Python 3.14.8

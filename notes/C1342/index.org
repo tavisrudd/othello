@@ -63,3 +63,7 @@ dyadic descent contributes four. The three valuations are bounded
 below by \(2,2,1\); upper bounds and the symmetric-fifth Sha remain
 open. The [[file-rev:1c668532c:notes/C1342/report.org][proofs and replay]] include the good-prime graph test and a
 nonzero elliptic calibration at 257.
+
+The [[file:review--cold-referee.org][cold referee report]] recommends acceptance after minor revision and
+retains both new lower bounds. The [[file:triage--cold-referee.org][triage]] records the clarifications to
+the hypotheses and coefficient maps and the standalone certificate replay.

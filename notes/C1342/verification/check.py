@@ -1,10 +1,27 @@
-"""Construct finite matrices, call the native rank kernel, and check the exact controls."""
+"""Check the finite controls with Ergodis or standalone prime-field elimination."""
 import itertools
 import math
 import subprocess
 import sys
 
+def portable_rank(prime, rows):
+    basis = {}
+    for source in rows:
+        row = [entry % prime for entry in source]
+        for pivot in sorted(basis):
+            factor = row[pivot]
+            if factor:
+                row = [(x - factor*y) % prime for x, y in zip(row, basis[pivot])]
+        pivot = next((i for i, entry in enumerate(row) if entry), None)
+        if pivot is not None:
+            scale = pow(row[pivot], -1, prime)
+            basis[pivot] = [entry * scale % prime for entry in row]
+    return len(basis)
+
+
 def rank(p, rows):
+    if sys.argv[1] == "--portable":
+        return portable_rank(p, rows)
     values = " ".join(str(x % p) for row in rows for x in row)
     job = f"{p} {len(rows)} {len(rows[0])} {values}\n"
     return int(subprocess.run([sys.argv[1]], input=job, text=True,

@@ -21,7 +21,7 @@ five-edge map with its transport to \(E^5\). The subgroup of order five
 fixing the hub rotates the five factors. Edge equivariance gives exact
 equivariance of the unbased map, also after applying the same elliptic
 homomorphism in each slot. Project the integral surface by
-\(P=\pi_1^{\otimes5}\). This kills degree six on the geometric fibre.
+\(\pi_1^{\otimes5}\). This kills degree six on the geometric fibre.
 The arithmetic class of the projected surface therefore gives an
 integral tensor-valued first edge class. Its reduction \(c\in H^1(K,U)\)
 is invariant under the five-cycle; the Koszul sign of that permutation
@@ -98,8 +98,11 @@ At five allow the entire local cohomology group for now. In the model
 \[
  D:y^2=x^3+x^2-1933x+32263,\qquad P=(27,22),
 \]
-the twist isomorphism is \((x,y)\mapsto(5x-2,5\sqrt5\,y)\).
-There is no local five-torsion. The original good ordinary representation
+the twist isomorphism from \(E_{\mathbf Q(\sqrt5)}\) to
+\(D_{\mathbf Q(\sqrt5)}\) is \((x,y)\mapsto(5x-2,5\sqrt5\,y)\).
+On the original curve \(E\), the abscissae \(0,1,2,3,4\) contribute
+\(2,0,2,2,2\) affine points modulo five. Including infinity gives
+\(\#E(\mathbf F_5)=9\) and \(a_5=-3\). There is no local five-torsion on \(D\). The original good ordinary representation
 has inertia characters \(1,\omega\) on its associated grades, and
 twisting gives \(\omega^2,\omega^3\). The elliptic Kummer space at
 five has dimension one by the local group structure. The point \(P\)
@@ -108,15 +111,20 @@ special fibre, whose nonsingular group has order five. The component
 group has rational order one (Tate's algorithm). Thus \(P\) is not
 divisible by five locally.
 
-By local Tate duality the elliptic Kummer space is its own annihilator.
-The image of the ordinary global Selmer group spans this local line
-since it contains the class of \(P\). Poitou–Tate for enlargement
-at five therefore gives zero quotient of the relaxed group by the
-ordinary group. Explicitly the map from the quotient of the full
-local space by the Kummer line to the dual of the ordinary Selmer
-group pairs with the localization of \(P\), so is injective. No
-comparison of two crystalline period lattices at 5 is required for
-this inference. [[https://doi.org/10.1090/memo/0799][Mazur–Rubin, Kolyvagin Systems, Theorem 2.3.4]].
+Let \(\mathcal K_5\) denote the local Kummer line. By local Tate duality it
+is its own annihilator. The local Euler characteristic and the absence of
+local five-torsion give \(\dim H^1(\mathbf Q_5,D[5])=2\). For the Selmer
+structure obtained by relaxing only the condition at five, Poitou–Tate
+gives the following sequence, exact through the local quotient:
+\[
+ 0\to\operatorname{Sel}_5(D)\to\operatorname{Sel}_{\rm rel}(D[5])
+ \xrightarrow{\mathrm{loc}_5}H^1(\mathbf Q_5,D[5])/\mathcal K_5
+ \xrightarrow{\lambda}\operatorname{Sel}_5(D)^\vee .
+\]
+The map \(\lambda\) pairs with the localizations of ordinary Selmer classes.
+A nonzero coset pairs nontrivially with the generator \(\mathrm{loc}_5(P)\)
+of \(\mathcal K_5\). Thus \(\lambda\) is injective and the relaxed and
+ordinary Selmer groups coincide. [[https://doi.org/10.1090/memo/0799][Mazur–Rubin, Kolyvagin Systems, Theorem 2.3.4]].
 
 * Dimension and arithmetic conclusion
 :PROPERTIES:
