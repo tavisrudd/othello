@@ -117,6 +117,10 @@ any decision waiting on Tavis.
   then Ergodis-Evolve, then PARI/GP or Sage only for what Ergodis cannot
   express, with the reason recorded. Paper B mirror sync approved once
   (2026-12-04); later syncs need a new go-ahead.
+- 2026-12-04 (standing rule, all cards): every computation uses Ergodis
+  first, as above; PARI/GP, SYMPOW, Sage or ad hoc C only for what
+  Ergodis cannot express, with the reason recorded. Put this in every
+  assignment that involves computation.
 - 2026-12-04: when current Ergodis cannot express a computation, the
   preferred answer is a custom Ergodis kernel, built in ergodis-private or
   in othello using ergodis as a library, never in ergodis core. Default is
