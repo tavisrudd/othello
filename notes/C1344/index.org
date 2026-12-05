@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1344
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-04: route from the 31-digit leading-term match to an explanatory theorem; cheap test that could split rank two into two rank-one problems
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+:ID: org:01a2440a-d11b-7539-a2bc-15c66ba6dc21
+:ADDED: [2026-12-04 Fri 19:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-04 Fri 19:31]
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+:END:
+#+title: C1344 — Operator test: does a natural correspondence (Fricke/degree-243, deck involution, icosahedral action) preserve span{A,B} and diagonalize the 176c2 height pairing over a quadratic field
+#+date: 2026-12-04
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2440a-d11b-7539-a2bc-15c5bf2de2b7
+:ADDED: [2026-12-04 Fri 19:31]
+:END:
+
+Operator test: does a natural correspondence (Fricke/degree-243, deck involution, icosahedral action) preserve span{A,B} and diagonalize the 176c2 height pairing over a quadratic field
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2440a-d11b-7539-a2bc-15c4485b2c7e
+:ADDED: [2026-12-04 Fri 19:31]
+:END:
+
+Allowed paths: notes/C1344/ only. Read-only: notes/C1341/, notes/C1339/, papers/sym5-fano-selmer/, papers/sym5-fano-heights/.
+Gate: a report deciding, for each candidate operator (Fricke involution / the degree-3^5 isogeny relation, the deck involution, the icosahedral A_5 action, Hecke-type correspondences on the Fano family), whether it acts on span{A,B} in CH^3(E^5)_hom (x) Q, its matrix if so, whether the height pairing is self-adjoint for it, and whether it diagonalizes the pairing over a quadratic field. Exact statements are proved or marked as consistency checks; numerical agreement with the C1341 matrix is a consistency check only. Budget about two hours; Ergodis first.
+
+* TODO Operator test: does a natural correspondence (Fricke/degree-243, deck involution, icosahedral action) preserve span{A,B} and diagonalize the 176c2 height pairing over a quadratic field
+:PROPERTIES:
+:ID: org:01a2440a-d11a-7099-b83e-37f8145d553e
+:ADDED: [2026-12-04 Fri 19:31]
+:END:
+
+Outcome: report.org with the operator table and a go/no-go on splitting the rank-two regulator into two eigen-heights. Stop at the gate or the budget.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
