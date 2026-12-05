@@ -125,7 +125,8 @@ any decision waiting on Tavis.
   through that repository's own C cards.
 - 2026-12-04: any worker designing or writing an Ergodis kernel first reads
   ~/src/ergodis-dev/PERFORMANCE.md completely and follows it.
-- 2026-12-04: never use ssh (no `ssh -T`, no ssh-based `git push`).
+- 2026-12-04: never use ssh, and never `git push` to any remote,
+  even when asked to "push to mirror" (that means a local mirror sync).
   Mirror pushes, GitHub repos, releases and DOIs are Tavis's; the
   supervisor syncs and commits mirrors locally and hands off.
 - 2026-12-04: do not raise or act on a worker's context-window level;
