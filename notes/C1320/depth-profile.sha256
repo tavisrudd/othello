@@ -1,0 +1,88 @@
+# 110 bytes  notes/C1320/depth-profile-backbone-verify.json
+876a2dabecc84672e89fa6ceff9a374e24546ed78ea273e1d625c902560d4276  notes/C1320/depth-profile-backbone-verify.json
+# 593 bytes  notes/C1320/depth-profile-backbone.json
+7d122a338857067eb330591069e46e39460cbfbf53ed859fabc80c74aac91e25  notes/C1320/depth-profile-backbone.json
+# 13236 bytes  notes/C1320/depth-profile-backbone.json.xz
+337b1f7a165b9b4f0a2da7f29d3506e1282a973a7c6830ac2effe8a48b26d996  notes/C1320/depth-profile-backbone.json.xz
+# 3768 bytes  notes/C1320/depth-profile-backbone.py
+351c809d7cceffef4fb5ac95655d7f530020a1f1e58d72d1dde16576b49b6d2f  notes/C1320/depth-profile-backbone.py
+# 1082 bytes  notes/C1320/depth-profile-edge.json
+badb47d064d089393d46877f55ba0c253602ae66ec5e1f61bad213415e636609  notes/C1320/depth-profile-edge.json
+# 2125 bytes  notes/C1320/depth-profile-edge.py
+54e8c507361e81625c61e668b3a811789d2ae0b60d923a8a93eca984826ce970  notes/C1320/depth-profile-edge.py
+# 125 bytes  notes/C1320/depth-profile-five-verify.json
+bd18d25d55469df2621bf4db2a1aac3f969cfc79376ed0f616ee98085b22c951  notes/C1320/depth-profile-five-verify.json
+# 123 bytes  notes/C1320/depth-profile-five.json
+f154d960705e951549262dabb9357945dfc8e2b1fa0bf36c48bbb8c6e4f2da9f  notes/C1320/depth-profile-five.json
+# 7504 bytes  notes/C1320/depth-profile-five.json.xz
+83dbb811302102446a59407180a6787561552faef412b11b101af0b3a6527645  notes/C1320/depth-profile-five.json.xz
+# 2789 bytes  notes/C1320/depth-profile-five.py
+55edc255a5d49e1a79083141b9bb4166c6844f3bb089da2ab5de495ebbf529dc  notes/C1320/depth-profile-five.py
+# 203 bytes  notes/C1320/depth-profile-four-hull-check.json
+13187cb0d12a2dbd772e95679f47f011e53ee5dc852e45792355fd9b175e8eaa  notes/C1320/depth-profile-four-hull-check.json
+# 287 bytes  notes/C1320/depth-profile-four-hull.json
+e2853b9e1148bbd95a96994a296668ad83609f13798e2e3581f2b56e47ac761e  notes/C1320/depth-profile-four-hull.json
+# 4943 bytes  notes/C1320/depth-profile-four-hull.py
+5e23b29a8878503670e6efc9ebcc1906d76a086dc420da5c33e9adff81050b46  notes/C1320/depth-profile-four-hull.py
+# 1130 bytes  notes/C1320/depth-profile-native.json
+e271c76f968b1bc23937b2c6fb6ea5517e942def5092581faa0b3d6adbe2092b  notes/C1320/depth-profile-native.json
+# 2101 bytes  notes/C1320/depth-profile-native.py
+0b4cbb658b2d7d79e3b0e44b77dcbc523cfa718f36a2ec4436ac5a70f72e1e1e  notes/C1320/depth-profile-native.py
+# 126 bytes  notes/C1320/depth-profile-octet.json
+f7027b74b6488c6067a25024d942324997061d6d312c1bcaa9ba5c79a06831c6  notes/C1320/depth-profile-octet.json
+# 2257 bytes  notes/C1320/depth-profile-octet.py
+aa5ce7e01de3be33aab5dcaeeff5a05fe77e871134f5a72049514f3629a6b292  notes/C1320/depth-profile-octet.py
+# 110 bytes  notes/C1320/depth-profile-quartets-verify.json
+725423584c0109e03c3b3d78fe2b39fa8343739465197d8cb15dc6109df2572d  notes/C1320/depth-profile-quartets-verify.json
+# 288 bytes  notes/C1320/depth-profile-quartets.json
+a3d0e948486b3875b18b972a1f78625b1249834333be3a22d666c586066377ad  notes/C1320/depth-profile-quartets.json
+# 54872 bytes  notes/C1320/depth-profile-quartets.json.xz
+aa7afcae84c940a22d9f67c7b7fce262a9cebab1526b292f517e97f9ab8db841  notes/C1320/depth-profile-quartets.json.xz
+# 4064 bytes  notes/C1320/depth-profile-quartets.py
+80247f14bf92d3756677d34d28f50f6784a672dcdc20b9bfb2b863155cb096b2  notes/C1320/depth-profile-quartets.py
+# 3915 bytes  notes/C1320/depth-profile-rank.cpp
+7de4dd2ef605beb1515996178a1b73c520980fc324d4ffa5a84b96bcfbba30bc  notes/C1320/depth-profile-rank.cpp
+# 5864 bytes  notes/C1320/depth-profile-ray.json
+dbe98a05129c02d4b58414f86b43fff6d70eebef8d73335ea2279af15bf256cd  notes/C1320/depth-profile-ray.json
+# 11262 bytes  notes/C1320/depth-profile-ray.py
+1f08c00d5d7348a19d113f5f8702d378992dbeabe53cbda013694c6e88918f0b  notes/C1320/depth-profile-ray.py
+# 1749 bytes  notes/C1320/depth-profile-replay.sh
+62142244bc5a3ffcd3a9b01f96935195d90047fdc6f7e31ddc5e2952b85feb16  notes/C1320/depth-profile-replay.sh
+# 26900 bytes  notes/C1320/depth-profile-six-fork.json
+b6d69b342145f90fb856c470b4b37ea0dcdfd6bbd10445c33f7a0b258c446710  notes/C1320/depth-profile-six-fork.json
+# 7776 bytes  notes/C1320/depth-profile-six-fork.py
+3329b8a26c0fe40e9b1ce7ab54fd9c4524c98f30b67ed434c22731477e7354c0  notes/C1320/depth-profile-six-fork.py
+# 8490 bytes  notes/C1320/depth-profile-support.py
+98c7bccc8b7556eec2dba92ad56ee096a49ed552f3e8920fdec38e3c6f48a96f  notes/C1320/depth-profile-support.py
+# 8084 bytes  notes/C1320/depth-profile-symbolic.json
+39a5efc3ba1b1084ce6ac9d77983414500b7a2c533879905b03405c5f22b9669  notes/C1320/depth-profile-symbolic.json
+# 6064 bytes  notes/C1320/depth-profile-symbolic.py
+9a2919f706e9e3e7e24f7a49fb45e1a93e8d83678bfde13046ae8f4a7f506fbf  notes/C1320/depth-profile-symbolic.py
+# 29567 bytes  notes/C1320/report--dyadic-depth.org
+70b9ad6b8a536fff5fd380a248df29a1d94ece128fa1fcea7935833db96b884e  notes/C1320/report--dyadic-depth.org
+# 7717 bytes  notes/C1320/crowded-ten-ergodis.py
+fb24e262e7e600fcfeea07b002612746e1d351d52cc4581757d904027722789f  notes/C1320/crowded-ten-ergodis.py
+# 9668 bytes  notes/C1320/crowded-ten-search.py
+5e4981c6522c06550420f55bf8e398378dbb23726551c52309203e55b6ca6bf9  notes/C1320/crowded-ten-search.py
+# 4775 bytes  notes/C1320/crowded-ten-supplement.py
+27c3b2fe29c3d6ebf242ee9f53686ee1e46a048266d00dae3b6b176b1a94ed6a  notes/C1320/crowded-ten-supplement.py
+# 19975 bytes  notes/C1320/crowded-ten-verify.py
+c6f8fa93ff8f98bd4e38a27780ff194c54a5551db44eb54d3209aac61250e278  notes/C1320/crowded-ten-verify.py
+# 3836 bytes  notes/C1320/dyadic-profile-dilations.py
+d96178b77da5f9ca68d21c025ce9683f0535872d0e42fda531efb5c4e4f2f0a6  notes/C1320/dyadic-profile-dilations.py
+# 10532 bytes  notes/C1320/dyadic-profile-search.py
+ca95fb8221220f63f776bd5d01035ae52a5892688bdaf413f8dffe1b39d12df5  notes/C1320/dyadic-profile-search.py
+# 4625 bytes  notes/C1320/dyadic-profile-domains.py
+c765fdfafcaebe9ce148e3acb85a3d6b9efb7ea0c5cd6f13a97772198035daa4  notes/C1320/dyadic-profile-domains.py
+# 7228 bytes  notes/C1320/dyadic-profile-verify.py
+f7444a542b9cde3547b8d6e62adaa424fa869fe0ceb9b7229028df73b6e65401  notes/C1320/dyadic-profile-verify.py
+# 4140 bytes  notes/C1320/dyadic-profile-residual.json.xz
+f075067cb732d9b114e7e87aa061c676a73d56792f7de784f1449b444601f019  notes/C1320/dyadic-profile-residual.json.xz
+# 8024 bytes  notes/C1320/dyadic-profile-cones.py
+0ee57147f1743b4a6c3513419e7636f456d603d093345418802f4713efeb8bf3  notes/C1320/dyadic-profile-cones.py
+# 5080 bytes  notes/C1320/dyadic-profile-native.py
+4c9ecea39a93ef8dd93204a97ac0f22a8c795d949bab3d30a10f33171a19e525  notes/C1320/dyadic-profile-native.py
+# 4927 bytes  notes/C1320/dyadic-profile-native.json
+da1db7226c8744a60df9a367ec42de4615903ebcbe6ab33b14cad27475c2df77  notes/C1320/dyadic-profile-native.json
+# 4745 bytes  notes/C1320/dyadic-profile.sha256
+ecbc53736e65494304e0f02f2331ede7421797cba0065b240436cc99e579b787  notes/C1320/dyadic-profile.sha256

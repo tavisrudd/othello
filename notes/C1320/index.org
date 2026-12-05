@@ -196,3 +196,21 @@ free counts (2,0) or (0,2) is generated, and every E satisfies
 2H ⊆ P. The [H:G] > 1 search produced no witness. Two approaches
 are budget-spent on the five unrestricted profiles. The report
 records the exact open regions and the ej + tt mystery ledger.
+
+Final dyadic depth round, 2026-12-05 — see the
+[[file:report--dyadic-depth.org][depth proof and mystery ledger]].
+Proved H = G at all depths for E and for C with three exterior
+free marks: a canonical balanced triple has its red occurrences
+on a chain of at most two sites, allowing a spare-hub lift. For
+all five profiles at most five distinct sites suffice for generation.
+With at most six sites and four hull leaves, H = P at all depths.
+The reduced pair/quartet space depends only on path directions and
+the shortest limbs of four-leaf quartets. A six-site five-leaf A
+stratum has short rank 40; in the tested fork family its first
+canonical deficit is at diameter seven. Proper octets repair all
+embeddings there, six fixed backbones with three arbitrary singleton
+depths, and every canonical uniform dilation of the minimum model.
+All 39 earlier exceptional two-level layouts also have H = P when
+the first length is one and the second is arbitrary. The full
+A/B/C/D questions remain budget-spent after the exchange and
+depth-reduction approaches. No nonunit association index was found.

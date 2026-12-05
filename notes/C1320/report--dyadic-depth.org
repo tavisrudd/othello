@@ -1,0 +1,529 @@
+#+title: Arbitrary dyadic depths for profile E and the first six-site obstruction to a short-product induction
+#+date: 2026-12-05
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a24803-ccdb-758c-a87b-f51fd5a49e55
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved.* Every canonical dyadic profile E has H = G, at arbitrary
+depths and for every embedding of the marked tree. This removes the
+possible elementary two-group left by the [[file:report--dyadic-five-profiles.org][previous round]].
+Profile C also has H = G when three free marks are exterior. Every
+canonical crowd with at most five distinct marked vertices has H = G.
+With at most six distinct sites and at most four leaves in their
+hull, the stronger H = P holds independent of the colour optimum.
+In these last shapes, pairs and quartets suffice if no site has more
+than four marks.
+
+*Proved.* Six marked sites and five hull leaves are the smallest
+possible support and leaf counts, in this order, where the
+pair/quartet generation proof and the spare-slot tests can both
+fail on a canonical crowd. A profile-A example realizes this failure.
+Its deficient pair/quartet span describes a test for larger generators.
+The actual lift test and its scope are given below. Unrestricted A,
+B, C with two exterior free marks, and D are open in this round.
+
+*Imported.* Work over Z₂. H is the saturated rank-42 lattice of
+ten-slot invariants in the multilinear word lattice, P the proper
+even-support products, and G the sum of P and primitive association
+lines. Write S for products using only pairs and integral quartets.
+For a four-set I maximizing the within-colour distance score, the
+[[file:report--six-pin-diagonal.org][free-diagonal theorem]] gives H = G + D_I, where D_I is
+the kernel of identifying its four arguments with its six complementary
+arguments left formal. The [[file:report--crowded-ten-small-primes.org][crowding theorem]] defines a canonical
+choice by minimizing the numbers of pin demands six, five, four among
+score maximizers. At a marked vertex with k resident pins and t
+pin-bearing arms the demand is k+t. Profiles A through E are respectively
+(1;3,1,1), (1;2,2,1), (2;3,1), (2;2,2), (3;3). We use red for free
+occurrences and blue for pins. Five coincident marks already give
+H = P. Three or fewer leaves in the marked hull give generation by
+divisor products.
+
+* Balanced arms at a canonical crowd
+:PROPERTIES:
+:ID: org:01a24803-ccdb-758c-a87b-f51eb3e24f79
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved.* In a balanced arm of a demand-four hub, if the arm has two
+red and two blue marks, both red marks coincide. If it has three of
+each, the red marks lie on a rooted chain with at most two distinct
+positions. Coincident blue and red marks are allowed throughout.
+
+Call a path accessible if every edge on it has equally many red and
+blue marks beyond it. The exchange formula in the crowding theorem
+allows a hub pin to exchange with an accessible red mark without
+changing the distance score. No positively unbalanced child is
+possible after an accessible prefix: descend along positive-surplus
+edges until a red occurrence is reached, contradicting the score
+inequality for that exchange. At a balanced vertex reached before
+a resident red, a resident blue would force a positive child.
+Consequently all occupied children there are balanced. In particular
+the first red on any occupied path reached without an earlier red
+is accessible.
+
+Suppose an accessible terminal of such a path has just one red in its
+entire subtree. There is exactly one blue there. After swapping in the
+hub pin, the new demand there is at most three: count the new pin, at
+most one contribution from the old blue, and at most one outside
+direction. In general at an accessible vertex f with b resident blues
+and t forward pin-bearing children, the post-swap demand is at most
+2+b+t. Every intermediate forward edge already carried a blue,
+and directions off the path cannot acquire a new pin-bearing arm.
+The old hub loses its crowd. A swap with new demand at most three
+would therefore contradict canonical minimality.
+
+Decompose the balanced arm according to the minimal red positions
+in the rooted ancestor order. Each of these positions is accessible;
+all reds belong to one of their disjoint subtrees. For two or three
+reds, having several minimal positions forces one subtree with a
+single red, giving the forbidden swap. Let f be the unique minimal
+position. All blue and red marks of the arm lie in its subtree,
+because it is accessible and its subtree already contains all reds.
+
+If f has a single resident red, then b ≤ 1, since all child surpluses
+are nonpositive. For b = 1 every occupied child is balanced. For
+b = 0, avoiding a safe swap at f requires two pin-bearing children.
+Their total surplus is −1, so one occupied child is balanced. Descend
+through that child. A balanced child with one red permits a safe swap.
+This proves that two red marks in the original balanced double arm
+cannot occupy distinct sites. For a balanced triple with only one
+red at f the balanced child must therefore have both remaining
+reds, coincident by the double-arm argument (its prefix from the
+original hub is balanced). If f instead holds at least two reds,
+the sole possible other red is a descendant of f. This proves both
+normal forms without restricting the tree beyond either arm.
+
+*Proved.* In E, or in C with three red marks in its triple arm, there
+is one free occurrence at the hub L. Make any affordable swap into
+the balanced triple arm. The other two exterior free marks are equal
+or comparable from L. The optimal free four-set is now two copies
+of L and that pair. The complementary six still contain a hub pin
+(two in E and one in C). If the pair coincides, the dyadic two-plus-two
+lift applies. If it is distinct, the nearer singleton lies strictly
+between L and the farther one; use the
+[[file:report--decet-free-vertices.org][singleton-median lift]] with the spare L. Both put D_I into P,
+so H = G. The new four-set only needs to maximize the distance score.
+This argument gives equality with G even if the originally established
+inclusion 2H ⊆ P was strict.
+
+*Proved.* Other consequences and remaining cases are as follows.
+
+| Profile | All-depth consequence |
+|---------+-----------------------|
+| A | One exterior red gives H = G as before. With two, comparable exterior vertices suffice. With three, an affordable swap leaves two hub frees and a comparable pair, so 2H ⊆ G even without a spare hub. If all three were coincident, the swap leaves two copies at that site and a new spare pin there, giving H = G. |
+| B | One exterior red gives H = P. If the two exterior reds are in the same arm, the balanced-double rule gives an original optimal two-plus-two set with the spare hub, hence H = G. For two in each arm the four-set is two doubled sites, and a spare pin at either gives H = G. |
+| C | Three exterior reds always give H = G. For two, comparable exterior frees or a zero-cost hub-to-free swap suffice. The merged image is in P (two arms and four hub copies), so 2H ⊆ P; a counterexample would need incomparable frees and no such swap. |
+| D | For counts (2,0) or (0,2) in the arms the previous all-depth proof applies. For (2,2) the double sites and spare-site test are as in B. In either B or D with (2,1), the singleton hub is between the doubled site and the other singleton. A spare at the doubled site suffices. |
+| E | All canonical configurations give H = G. Equality with P for every E remains a separate question. |
+
+* What survives insertion of one edge
+:PROPERTIES:
+:ID: org:01a24803-ccdb-758c-a87b-f51d39dbf0c3
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved.* Change a single slot of a parent configuration by replacing
+its lattice with an index-two child. Use a parent basis (e,f) in
+which the child has basis (e,2f). Write H', G', S' for the child
+modules in the same rational tensor space. Then 2H' ⊆ H ⊆ H',
+and multiplication by two gives a natural isomorphism
+\[
+ H'/H \simeq K_e =
+ \ker\bigl(H/2H\longrightarrow
+  \text{binary word values with the chosen input fixed at } e\bigr).
+\]
+Indeed h/2 is integral on the child exactly when h(e,−) is even;
+the values on its second basis vector impose no further condition.
+Saturation identifies H/2H with its image in the parent word module.
+If H = G at the parent, then H ⊆ G' by restriction and primitive
+normalization on each association line. Thus H'/G' is exactly K_e
+modulo the images of 2g' for the child generators. In child word
+coordinates those images are obtained by retaining words with the
+chosen slot transverse and setting aligned words to zero. The same
+test holds with S if H = S at the parent. It concerns one occurrence;
+moving a repeated vertex is several such changes.
+
+*Proved by finite verification.* Along the six insertions in
+depth-profile-edge.json, every child is generated by proper products.
+On the last step, changing slot 9 from path 21 to 210, the parent
+has H = S. The child gains nine independent binary directions relative
+to the parent. Its pair/quartet products give only seven of them,
+and larger proper factors give all nine. Thus H'/S' is exactly
+(F₂)², although H'/P' is zero. The relative computation uses the
+full 1024 word coordinates and recomputes the rational local factors.
+This supplies an actual single-edge failure of the proposed inference
+that a short-product unit minor at the parent must transfer to the
+child. Uniform dilation from the last round does not address this
+change of relative lengths.
+
+* A quartet at any depth
+:PROPERTIES:
+:ID: org:01a24803-ccdb-758c-a87b-f51c23a1f864
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved.* The reduction of S on any marked dyadic tree is determined
+up to independent invertible changes of word basis at its marked sites
+by the directions of the paths between its marks and the shortest
+pendant limbs in each four-leaf quartet. This holds for arbitrary
+realizations of the metric tree, including all rational continuation
+parameters. The full integral H and G need not be identified between
+realizations by this argument.
+
+For a pair at distinct sites, the reduced primitive bracket factors
+into the two covectors killing the path directions; for an equal pair
+it is the ordinary alternating form on two copies of the same local
+space. A quartet with at most three hull leaves is generated by its
+pairings by the three-leaf theorem. Consider four distinct hull leaves,
+with split 12|34 and pendant lengths ℓᵢ ≥ 1. Choose independent boundary
+continuations through each tip. Projective three-transitivity lets the
+first three primitive directions be e, f, e+f; the fourth can be
+written e+(1+t)f with v₂(t) equal to the positive length of the
+bridge. These normalizations are over Q₂. In these coordinates the
+two forks have lattice bases (a₁,a₂) and (a₃,a₄), up to homothety,
+where aᵢ denote the four indicated representatives. At tip i use basis
+(aᵢ,2^ℓᵢ aⱼ) with j its mate on the same side of the split.
+
+Normalize B=[12][34] and C=[13][24] by their nonzero all-primary
+values. On any transverse subset T, swapping each direction there
+with its mate before inserting the powers of two gives integral values
+for both normalized forms. For B, the same-side determinants after
+swaps are zero or their original values up to sign. For C, all
+cross-side determinants are units. Both forms reduce to the primary
+monomial. For a singleton swap B vanishes and the coefficient of C
+after removing the scale is odd. Therefore (B−C)/2^m is integral
+for m=min ℓᵢ, and its reduction is the sum of the singleton-transverse
+monomials for which ℓᵢ=m. On words with at least two transverse slots
+the valuation before division exceeds m. The primary and a shortest
+singleton give a unit minor for B,(B−C)/2^m, proving saturation in
+the full rational quartet of dimension two.
+
+Equivalently write uᵢ for the covector killing the inward path at
+each of these quartet leaves, and choose any complementary covector
+vᵢ. The quartet reduction has basis
+\[
+ \prod_i u_i,\qquad
+ \sum_{\ell_i=m}v_i\prod_{j\ne i}u_j.
+\]
+Changing vᵢ adds at most a multiple of the first vector. Thus different
+quartets may use different mate directions in one and the same word
+module. Over F₂ every permutation of the three directions at a vertex
+comes from GL₂(F₂); use that identification on every occurrence at
+the vertex. Tensor products on disjoint supports and the sum over
+partitions now give the asserted global description of S. The ordering
+and equality tests on lengths are homogeneous linear tests on each
+fixed combinatorial tree. In particular inserting any lengths that
+preserve all relevant shortest sets preserves the short-product rank.
+
+* Reduction for four-leaf hulls
+:PROPERTIES:
+:ID: org:01a24803-ccda-76c6-9fa1-70edeb031fe0
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved by finite verification.* If the hull has four leaves, every
+quartet with four leaves uses the two original forks: no other vertex
+has hull degree three. Its four arguments therefore lie one on each
+of the four twigs, strictly past the two forks. A mark in the bridge
+or at a fork only enters the pairing part. For a twig with several
+marks use the same outgoing direction and same mate, truncated at
+the appropriate depths. The reduced pair/quartet span is therefore
+determined by comparing the twig depths of the actual marks. Distances
+between the forks and the positive gaps along the bridge disappear
+from this test.
+
+For four support sites, all four are leaves. For five there is one
+additional mark, at a fork, inside the bridge, or inside a twig.
+There are 15 possible nonempty shortest sets for the full quartet.
+In the twig case use also the set obtained by truncating that twig
+at its interior mark. The two sets have 29 possible joint values.
+Replace each ordered distinct depth by its rank to produce all these
+test cases. The fork and bridge positions use the same single
+shortest set. Exact integral-frame minors on 2,532 symmetry
+representatives all have rank 42. The native-word checker reconstructs
+each factor and minor. This includes all four-site multiplicities
+with largest part at most four and all 101 corresponding labelled
+five-site multiplicity vectors at each model. Thus S = H for these
+four-leaf cases at every positive set of lengths.
+
+With six distinct support sites, distribute the two non-leaf marks
+relative to the bridge. The cases are both forks, one fork plus a
+bridge point, one fork plus a twig point on either side, two bridge
+points, one bridge plus one twig point, two points on one twig, and
+points on two twigs attached to the same or to opposite forks. Within
+a twig or the bridge the marks keep their order. The nine cases are
+exhaustive up to permuting the forks and their twig pairs. Weak orders
+of up to six twig depths suffice: rank-compress the distinct lengths
+to integers 1 through 6, respecting the order along each twig. For
+each tuple of four twig positions retain just its shortest set.
+The nine cases yield 345 different records in total, with 120
+multiplicity assignments per record. On all 41,400 records, the
+pairings and the extra four-leaf vectors give binary rank 42. An
+independent calculation on actual rational frames reproduces the
+full rank stream using integral Cramer-normalized quartet factors.
+
+For four or fewer hull leaves this proves the asserted generation
+through six distinct sites. For a larger number of leaves with at
+most five sites every mark would itself be a leaf; a canonical
+demand four there can only have profile E, which is settled above.
+The same observation with six leaves and six sites leaves exactly
+five hull leaves and one non-leaf mark as the first possible support
+for a counterexample.
+
+* The first short-product deficit at that support
+:PROPERTIES:
+:ID: org:01a24803-ccda-76c6-9fa1-70eceb01dfcf
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved by finite verification.* Consider a five-leaf tree with the
+three forks in order P, M, Q, separated by positive lengths x and y.
+P has two pendant lengths a,b; M has one c; Q has two d,e. Put three
+marks at P, one at each of its two tips, and distribute five marks
+as a permutation of (3,1,1) or (2,2,1) on the tips of lengths c,d,e.
+A canonical A with two exterior reds is the difficult case here.
+
+The four-leaf subsets have just six relevant shortest-set tests:
+(a,b,d,e), (x+b,c,d,e), (x+a,c,d,e), (a,b,c,y+e), (a,b,c,y+d)
+and (x,c,d,e). The last uses P itself as a leaf of that quartet.
+For m=min(c,d,e), the changes with x occur only at m−a, m−b and m.
+For n=min(a,b,c), the changes with y occur only at n−d and n−e.
+The relative order and positivity of the thresholds depend only on
+the weak order of a,b,c,d,e. Enumerate the 541 weak orders, scaling
+the ranks by four to leave integer representatives of every open
+interval, and include every positive equality point. The thresholds
+for x and y are independent. The 3,135 cells give 451 distinct
+signatures. For the six multiplicity assignments the 2,706 cases
+have rank 42 in 2,438 and rank 40 in 268. These are unrestricted
+length and embedding statements about S. Which four-set is optimal
+can change inside a shortest-set cell.
+
+*Proved by finite verification.* Within this fork family the first
+diameter of a canonical A with two exterior reds, no known spare-slot
+lift at any distance optimum, and short rank below 42 is seven.
+The independent distance test tries every positive integral metric
+through the first success, including ties. It visits 431 ordered
+metrics; twelve metric/multiplicity combinations have deficient
+short rank. The one surviving at diameter seven has
+(a,b,c,d,e,x,y) = (3,3,3,2,2,1,1), multiplicities (3,1,1,1,2,2)
+in order P,a,b,c,d,e, red counts (2,0,0,0,1,1), and one pin at
+each of the six sites. The distance score is 102. Its ranks using
+zero, at most one, and at most two quartets are 26, 40 and 40.
+The diameter minimum uses the stated family and predicates. The
+lower bounds of six sites and five leaves apply globally.
+
+*Proved.* At any such rank-40 layout, a nonunit association index
+requires the images of all larger proper factors and all primitive
+association lines to have combined binary rank at most one in the
+two-dimensional quotient (H/2H)/image(S). Equivalently there must be a
+nonzero linear functional on that quotient killing every one of those
+images and taking value one on an integral invariant. Each
+association line has to be tested after division by its actual
+integral content on that marked block; an unnormalized determinant
+can vanish modulo two even when its primitive generator survives.
+Saturation makes the word test intrinsic. Showing that an
+octet family misses one direction, or that products alone have a
+nonunit index, is insufficient. A failure of association would leave
+the possibility of algebraic cycles outside the proposed generators.
+
+* Actual lifts at and beyond diameter seven
+:PROPERTIES:
+:ID: org:01a24803-ccda-76c6-9fa1-70ebfb93733f
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved by finite verification.* For fixed x,y,d,e in the (3,1,1,1,2,2)
+assignment, put R=x+y+max(d,e). The seven marks at P and at the
+two doubled tips all lie within R of P. The other three singleton
+rays occupy distinct directions at P. The [[file:report--decet-envelope.org][exact enlargement theorem]]
+and the [[file:report--decet-quadratic-ball.org][three-slot retraction]] allow all three singleton depths
+to be truncated to R with the same integral lattices. Indeed, for a
+chosen ray i take the operator N(w)=2ᴿ[uⱼ,w]uₖ, using primitive
+continuations of the other two. It preserves every stationary
+lattice, kills the primary vector of j, and has image on the ray of k.
+The determinant of uᵢ with Nuᵢ has valuation R. The enlargement
+therefore contains the radius-R truncation. The differentiated
+determinant identity gives equality on H and on every proper support;
+repeat for the three slots. This step accommodates all continuations.
+
+For positive x,y,d,e with R ≤ 4 there are six backbones. Enumerate
+a,b up to R and c up to R−x, with positive lower bounds throughout.
+To exhaust actual embeddings fix three boundary continuations, one
+through a,c,d, by projective three-transitivity with M as the root.
+The direction starting the unanchored b limb at P is its unique third
+direction, after which all b−1 bits are free. Similarly the e limb
+at Q has e−1 free bits. The construction covers every embedding,
+with harmless repetitions. In 242 truncated metrics and 1,242 actual
+representatives, 1,194 have short rank 42 and 48 have short rank 40.
+Larger proper products complete every minor. Thus H = P for arbitrary
+positive a,b,c on these backbones, even if the marked configuration
+after extending a singleton has a different optimal colouring.
+
+All eight normalized models for the minimum diameter-seven metric
+give H = P. For one model the certificate gives the two dual binary
+word functionals left by the short products and the two octet-times-pair
+products whose evaluations form the identity on those functionals.
+With marked paths (0,0000,0100,200,100,110) from M, in the stated
+slot order and with the least significant bit for slot zero, the
+functionals are the coefficient of word 13 and the sum of words
+11 and 13, reduced modulo two. The two octets use slot 0 or 1
+respectively with slots 3 through 9. The complementary pair uses
+the remaining hub slots.
+
+*Proved by polynomial identity.* On the canonical uniform dilation
+of this diameter-seven metric there is a further all-depth lift.
+Set T=2ˢ for any positive integer s. In the P-based normalization
+the two light tips have affine directions 0,1 and transverse scales
+T³. The three heavy tips have reciprocal directions 0,T,T+T² and
+scale T⁴. Use one hub argument and the seven leaf arguments for
+an octet. In the recursion-ordered noncrossing matching basis take
+the following coefficients divided by T⁸:
+#+begin_example
+0, T³−T, −T³, 0, 0, −1, T−1, −T(T−1), 0, T−2T²,
+−T³−2T²+T, −T², 0, T³.
+#+end_example
+Each of its 256 word numerators has degree at most 35. Exact Newton
+interpolation at 0 through 35 verifies divisibility by T⁸ in Z[T].
+At even T the reduced row has ones on words 3,5,9,48,96,129,144,192.
+Apply this octet with either of two distinct hub arguments, pairing
+the unused two hub arguments. These two products complete the
+40-dimensional short span. In the displayed coordinates the reduced
+path directions are fixed under the uniform scaling, and all shortest
+sets persist, so the same test gives H = P for every s. This last
+polynomial certificate covers the specified rational models; the
+preceding fixed-backbone retraction covers all embeddings in its range.
+
+* The two-level family from the preceding round
+:PROPERTIES:
+:ID: org:01a24803-ccda-76c6-9fa1-70ea68aabdc1
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Proved by finite verification.* The preceding round left 39 labelled
+layouts at (h,ℓ)=(1,2) whose short products did not reach rank 42.
+For all 39, H = P now holds in their canonical rational models with
+h=1 and every integer ℓ ≥ 2. Together with the imported short
+tables, this gives H = P on the whole original 14,577-layout family
+at fixed first length one and every second length.
+
+For any one of the larger supports in the base witnesses, take
+integer word rows in the rational noncrossing matching basis. Its
+matrix at depth ℓ is the fixed matrix with each row i multiplied by
+2^(wᵢℓ), where wᵢ counts transverse moving slots. Given an invertible
+set of rows, its Cramer entry in row i and column j has valuation
+v₂(rᵢⱼ)+(wᵢ−wⱼ)ℓ, with rᵢⱼ rational and fixed; identically zero
+entries are kept separate. Nonnegativity of all these quantities
+certifies integrality of the normalized columns, and the identity on
+the chosen rows certifies saturation. The equality positions give the
+binary table. For the 16 support types used in the base witnesses,
+the complete joint partition is ℓ=2 and ℓ≥3. The exact checker
+verifies every affine inequality including on the infinite tail,
+then tests the saturated local columns times the complementary
+short factors. All 39 ranks in both regions are 42. It also rebuilds
+each local lattice over the rationals directly at ℓ=2 and 3. The
+separate polynomial certificate depth-profile-symbolic.json records
+two examples with a fixed numerator and denominator 8·2^ℓ. For
+arbitrary h≥2 the short-product result still applies on its original
+cells; the larger-support proof above fixes h=1.
+
+* Evidence and replay
+:PROPERTIES:
+:ID: org:01a24803-ccda-76c6-9fa1-70e9e22ca8a6
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+*Numerically checked, exact.* In the main worker the accepted local
+allocation control first passed native Ergodis and Ergodis-Evolve.
+For the new quartet criterion, native SMT evaluated each choice of
+one limb against all four lengths for ordered lengths in {1,2,3}.
+Evolve verified the proposed least-length predicate on the 324
+labels, including 144 positives. The proof for unbounded lengths is
+the normalized bracket identity, independent of this finite check.
+
+The available native and Evolve predicates do not construct Cramer
+bases of marked integral tensor lattices or reduce their parametric
+Plücker coordinates. The exact computations use Python integers
+and fractions, with one C++ binary word-rank checker for the larger
+finite set. The independent integral-frame search uses different
+code and produces its own digest of the selected minors. Native
+Ergodis binary-linear-distance checks projected blocks of every
+displayed small-support model in depth-profile-quartets.json.xz
+and every fixed-backbone model. As a separate check with the
+original edge lengths, a direct enumeration of 5,656 five-support
+geometry/multiplicity records through diameter five left 218 after
+the earlier structural gates. Full integral-frame minors on the
+227 normalized realizations all pass, independently of the later
+all-depth argument.
+
+Run the replay from the repository root.
+
+#+begin_src sh
+bash notes/C1320/depth-profile-replay.sh
+#+end_src
+
+The manifest depth-profile.sha256 records byte counts and hashes of
+the report, sources, witnesses, receipts and computational inputs.
+The earlier two-level inputs are pinned to the accepted bundle at
+=a1a8c85f0=.
+All runs are deterministic. The compressed witnesses store actual
+proper-product columns by their factor descriptions and word pivots.
+For the 41,400 six-site four-leaf tests, the two independent
+enumerations give the same SHA-256 of the rank stream; the independent
+replay also hashes every selected integral column description and
+pivot. The full six-fork rank table is in depth-profile-six-fork.json.
+The minimum layout class, dual word tests and exact octet coefficients
+can be replayed separately from the other searches.
+
+* Mystery ledger and stop
+:PROPERTIES:
+:ID: org:01a24803-ccda-76c6-9fa1-70e848bc8c7b
+:ADDED: [2026-12-05 Sat 14:02]
+:END:
+
+- *Settled (ej).* A balanced triple appeared to allow three
+  freely branching reds. Canonical demand minimization instead
+  forces a chain on at most two sites. The remaining hub pin
+  in E and C with three exterior reds then supplies the dyadic
+  quadratic lift. The exponent-two uncertainty for H/G in E is gone.
+- *Settled (tt).* A bridge length or dyadic cross-ratio unit
+  might have changed a quartet residue. Subtracting two normalized
+  pairings eliminates the primary word and singles out the shortest
+  twigs. Changing mate coordinates only adds the first generator,
+  so different quartets are compatible in one marked word module.
+  This explains why the all-depth four-leaf tests are finite.
+- *Settled (ej + tt).* A single edge insertion can genuinely lose
+  two short-product directions. The index-four example and the
+  diameter-seven six-site model both admit proper octet repairs.
+  Retraction of the three singleton rays gives all embeddings for
+  six fixed doubled-site backbones at arbitrarily large depths.
+  An explicit polynomial octet gives all uniform scales of the
+  canonical minimum model.
+- *Open.* At six sites an actual association failure would require
+  five hull leaves, one internal marked site, and a surviving A,
+  B, C with two exterior reds, or D. The explicit A fork has
+  deficient short-product cells. In its (3,1,1,1,2,2) assignment
+  every case with R ≤ 4 has H = P. Outside that range, for each
+  fixed larger backbone, the same retraction still bounds the three
+  singleton depths by R; there is no uniform bound here on x,y,d,e.
+  The residual gate on a rank-40 cell is a common nonzero binary
+  functional annihilating all proper products and all primitive
+  associations. The uniform polynomial proof on one rational model
+  does not settle all embeddings of its length ratios.
+- *Open.* For arbitrary numbers of support sites the remaining four
+  profiles are unresolved. The edge quotient theorem supplies the
+  exact relative test whenever the contracted parent is generated.
+  A depth induction still needs a proof that the larger proper
+  factors and associations span the requisite quotient on every
+  uncovered edge. Neither of the two approaches produced a block
+  with nonunit association index.
+
+*Vibe check.* E is settled. The smallest demonstrated failure of the
+short-product approach has an explicit proper-product repair, and
+the remaining association test there has only two binary directions.
+The supervisor is consolidating C1320 with Tavis; further proof work
+awaits allocation.
+
+go cubic-threefolds
