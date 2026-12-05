@@ -144,3 +144,9 @@ any decision waiting on Tavis.
 - 2026-12-04: do not raise or act on a worker's context-window level;
   Codex manages its own compaction. Do not propose pane restarts for
   context reasons.
+- 2026-12-05: build a certified SYMPOW replacement as an Ergodis kernel
+  (ergodis-private C1621, branch `sympow-kernel`); it may link FLINT/Arb
+  in its own crate and supports 64-bit primes. PARI `lfunsympow` is the
+  imported source for bad factors. Queued behind C1339.
+- 2026-12-05: supervisor may open queued follow-on cards on Tavis's
+  "your call" (C1354, Sym^3 at BST t = 5/2).
