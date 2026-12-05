@@ -92,6 +92,9 @@ misses all bands at heights 10 and 100 and lies inside exactly one band at heigh
  q_0=\frac1{2^{13}11^3},\qquad
  Rq_0=11.778004872730921137929987749250514\ldots .
 \]
+The fraction \(x=1/405\) represents the matched orbit: multiplication
+by \(810/1331\) gives \(2/1331\), and scaling by \(2^{-14}\)
+gives \(q_0\).
 The independent analytic enclosure of Proposition~\ref{prop:certified-kappa}
 and the regulator enclosure give
 \[
@@ -106,16 +109,12 @@ isolate \(q_0\) among rational numbers.
 Write \(a,b,c\) for the entries of \(H\) in the order \(AA,AB,BB\).
 Entry errors at most \(e\) change the determinant by at most
 \((|a|+2|b|+|c|)e+2e^2\), using the measured centers on the right.
-The following cost estimates depend on their stated sampling models.
-The integration pilots are unreplayed observations. Their raw data and
-generators are outside the supplement.
-
-Two batches of 2048 surface pairs gave an empirical standard error of
-106 for the archimedean \(BB\) entry in a different rational anchor.
-On the source Jacobians, four shifts of 128 lattice points gave
-nominal 95\% half-widths of 0.06804 and 0.08371 for the fitted integrands.
-These are sampling diagnostics. Section~\ref{sec:jacobian} leaves the
-elliptic corrections and the comparison of sections unevaluated.
+The unreplayed integration pilots gave a standard error of 106 for the
+\(BB\) entry in another anchor (two batches of 2048 pairs) and nominal
+95\% half-widths of 0.06804 and 0.08371 for the two fitted source
+integrands (four shifts of 128 points). These describe sampling
+precision only. The determinant enclosure uses the unrounded continuation
+balls of Proposition~\ref{prop:green-heights}.
 
 \paragraph{Computational supplement.}
 The supplement is the paper's own \texttt{verification/} directory.

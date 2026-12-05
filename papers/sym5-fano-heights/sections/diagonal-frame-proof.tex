@@ -1,7 +1,7 @@
 \paragraph{Comparison 3: the individual diagonal frames.}\label{par:diagonal-comparison}
-Let \(D=T_{AA}+[-1]^*T_{AA}\) be the symmetrized signed addition
+Let \(D_{AA}=T_{AA}+[-1]^*T_{AA}\) be the symmetrized signed addition
 \emph{divisor} of the first full trace on the elliptic fifth power over
-\(\mathbf Q(z)\). The individual \(AA\) frame \(F_A\) has divisor \(D\),
+\(\mathbf Q(z)\). The individual \(AA\) frame \(F_A\) has divisor \(D_{AA}\),
 zero order at each finite geometric point of the \(z\)-line, and residue
 one at the chordal point \(z=5\). At \(z=0\), order means the mean
 valuation on the Tate skeleton. Let \(F_B\) be the reciprocal frame
@@ -26,8 +26,8 @@ clearing and then dividing by the common power.
 \emph{Integral normalization.}
 The line bundle of \(T_{AA}\) belongs to \(\operatorname{Pic}^0\), since the
 signed sum has zero cycle class. On this group inversion acts as minus
-one, so \(D\) is geometrically principal. The full trace descends, and
-conjugates of a function with divisor \(D\) differ by constants on the
+one, so \(D_{AA}\) is geometrically principal. The full trace descends, and
+conjugates of a function with divisor \(D_{AA}\) differ by constants on the
 proper geometrically integral generic fibre. Hilbert~90 gives a function
 \(f_0\) with this divisor over \(\mathbf Q(z)\).
 
@@ -170,13 +170,13 @@ degree by \(2^{122}\) and canonical height by \(2^{147}\). Coordinate
 projection with generic multiplicities preserves the bounds, and fewer
 than \(2^{30}\) terms suffice even allowing all marking pairs, signed
 permutations, abscissa sheets and Grassmannian chart pairs. The
-projected degree of each \(P_\pm\) is then bounded by \(D_0=2^{153}\),
+projected degree of each \(P_\pm\) is then bounded by \(D_{\rm inc}=2^{153}\),
 and the coefficient bound from its Mahler measure gives
 \(\log_2\|P_\pm\|_\infty<2^{180}\). At either anchor the binary
 logarithmic coefficient one-norm is below
-\(2^{180}+6\log_2(D_0+1)+D_0\log_2(28)<2^{181}\), by binomial
-expansion. Each leading order at type II lies between \(-4D_0\) and
-\(6D_0\). Taking ratios of corresponding nonzero integer coefficients
+\(2^{180}+6\log_2(D_{\rm inc}+1)+D_{\rm inc}\log_2(28)<2^{181}\), by binomial
+expansion. Each leading order at type II lies between \(-4D_{\rm inc}\) and
+\(6D_{\rm inc}\). Taking ratios of corresponding nonzero integer coefficients
 in the proportional leading polynomials gives \(|v_p(c)|<2^{184}\).
 
 The outward-rounded continuation in Section~\ref{sec:green-continuation}
@@ -188,11 +188,13 @@ gives \(|h_{AA}^{\rm ind}(-27)+69984\log 3|<9.96\cdot10^{-133}\), with
 with certified error less than \(1/2\). The vector
 \((e_2,e_3,e_5,\sum e_pL_p)\) belongs to the row lattice of \((I\mid L)\)
 and its last coordinate is bounded by
-\(3B_0/2+7680\cdot10^{174-124}\). An exact unimodular basis change and
-rational right inverse in the separation certificate put every lattice
-coordinate of a vector in this box strictly between \(-1/2\) and \(1/2\).
-Thus \(e=0\). The replay checks the coordinate bounds and the interval
-used here, with the geometric support and frame comparisons as inputs.
+\(3B_0/2+7680\cdot10^{174-124}\). The separation certificate takes this box, the three rounded logarithms,
+an integer unimodular basis change, and a rational right inverse as inputs.
+It checks the basis change and inverse exactly and bounds every lattice
+coordinate of a vector in the box strictly between \(-1/2\) and \(1/2\).
+Since those coordinates are integers, the output excludes every nonzero
+vector in the box and gives \(e=0\). The geometric support and frame
+comparisons supply the inputs to this finite exclusion.
 
 \emph{Target orders.}
 At primes of good elliptic reduction, the old target means are zero.

@@ -63,18 +63,34 @@ Equivalently, the real part of the untwisted loop cocycle is a
 coboundary. A global flat origin is unnecessary for this assertion.
 
 The period fit now applies to an existing exact solution with the two
-geometric branch values. Its eighteen rows for the eight real source
-coordinates and six coboundary coordinates are precisely
-\eqref{eq:exact-monodromy-coboundary} with the four free polynomial
-coefficients expanded in the basis \((X/27)^i-1\), \(1\le i\le4\).
-The degree and denominator bound in Comparison~1
-turn the coefficient enclosure into \(P_{\rm geom}=P_*\). Thus
-\eqref{eq:exact-monodromy-coboundary} holds for the stipulated polynomial.
-The existence input is the Betti class before the fit. The residual
-enclosure for the fixed polynomial is a separate numerical check.
-The independent coefficient fit and reciprocal period solve are
-\texttt{source\_fit.py} and \texttt{reciprocal.py} in \path{verification/green/}.
+geometric branch values. The three loops contribute six real equations
+apiece. The unknown vector is
+\((\operatorname{Re}b_1,\ldots,\operatorname{Re}b_4,
+\operatorname{Im}b_1,\ldots,\operatorname{Im}b_4,-a_1,\ldots,-a_6)\),
+where the \(b_i\) are the four coefficients of
+\((X/27)^i-1\), \(1\le i\le4\), in the normalized polynomial.
+The fit permits these coefficients to be complex, although the geometric
+source is rational: the enlarged real system encloses it without imposing
+that reality in the numerical solve. The resulting \(18\times14\) system
+is \eqref{eq:exact-monodromy-coboundary} with the two branch values fixed.
 
+Interval arithmetic proves its normal matrix nonsingular, hence certifies
+full column rank; the smallest singular value of the midpoint matrix is
+approximately \(0.2981884458\), a diagnostic rather than an interval bound.
+The solution's four complex coefficients differ from the proposed ones by
+less than \(1.508\cdot10^{-55}\); after conversion to the monic polynomial
+in \(z\), the coefficient discrepancy is less than
+\(5.679\cdot10^{-49}\). For rational separation use the raw \(X\)-coefficients:
+their errors are below \(1.795\cdot10^{-38}<1/D_{\mathrm{src}}\).
+Together with the two branch values this gives \(P_{\rm geom}=P_*\)
+by Comparison~1. The Betti class supplies existence before the fit.
+
+A separate fixed-source check substitutes \(P_*\) and solves only for the
+six real coboundary coordinates. Its maximum row residual is less than
+\(1.924\cdot10^{-69}\); this small residual does not itself establish exact
+compatibility. The independent coefficient fit and reciprocal period solve
+are \texttt{source\_fit.py} and \texttt{reciprocal.py} in
+\path{verification/green/}.
 For the loop at \(27\), the elliptic matrix has eigenvalues primitive
 sixth roots, so their fifth symmetric power has no eigenvalue one.
 Consequently \(a\) is unique. The last six columns of
@@ -111,6 +127,6 @@ The resulting evaluation operator is \texttt{sym\_five(\(R^{\mathsf T}\))}.
 Since \(\widehat\phi_{z_r}\phi_{z_r}=[3]\), the trace relation on the
 degree-five summand divides the transported primitive by \(3^5\).
 With \(dr/du=27/u^2\) and \(M_{0,r}=-27M_0/u^2\), the resulting
-derivative is the displayed \(F_Bw\), with its minus sign and factor
+derivative is the displayed \(s_Bw\), with its minus sign and factor
 \(3^{-7}\). Pullback and real isogeny transport preserve real affine
 jumps. This initializes the reciprocal lift up to a real flat vector.

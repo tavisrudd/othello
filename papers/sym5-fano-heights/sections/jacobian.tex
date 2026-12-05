@@ -1,18 +1,37 @@
 \section{The diagonal heights on the source Jacobians}
 \label{sec:jacobian}
 
-This section gives a second formula for the diagonal entries. Evaluating
-its elliptic corrections and comparing the complex fits to its exact
-section would give an independent check of the transport in
-Section~\ref{sec:green}; those evaluations remain open.
+For either source, let \(J\) be the intermediate Jacobian, \(F\) the
+Abel image of its Fano surface, \(L=\mathcal O_J(\Theta)\) with
+\(\Theta=F-F\), and \(D=F+F\) the reduced sum divisor. A second formula
+for the two diagonal heights uses a section cutting out \(D\) and
+an elliptic height correction. Its present status on both sources is as
+follows.
 
-For either source, write \(J\) for the intermediate Jacobian and \(F\)
-for the Abel image of its surface of lines. Let \(L=\mathcal O_J(\Theta)\),
-where \(\Theta=F-F\) is the distinguished symmetric theta divisor, and let
-\(D=F+F\) have its reduced structure. The principal polarization makes
-it possible to recover the equation of \(D\) in a 15-dimensional
-invariant linear system and to extract the projected diagonal height
-from its signed divisor height.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.22\linewidth}p{.70\linewidth}@{}}
+\toprule
+Input & What is known on each source \\
+\midrule
+Algebraic section &
+The signed maximal minors of a rank-14 evaluation matrix recover the
+line of sections defining \(D\) in \(H^0(J,L^{\otimes3})^{A_5}\)
+(Proposition~\ref{prop:sum-section}). \\
+Complex theta section &
+The integration pilots use coefficients fitted to line sums.
+Identification with the algebraic section in a common scale remains open. \\
+Elliptic correction &
+At the equivariant reference the Albanese term vanishes rationally.
+The remaining N\'eron--Tate pairing involves at most two point
+coordinates per source and awaits evaluation
+(Proposition~\ref{prop:source-diagonal-height}). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Evaluating the local means in a common scale and the elliptic correction
+would give an independent check of Section~\ref{sec:green}.
 
 \begin{proposition}[The sum divisor and its section, computer-assisted]
 \label{prop:sum-section}

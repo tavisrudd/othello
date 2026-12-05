@@ -27,7 +27,96 @@ is unchanged by that addition. The coefficient isolation below uses the Betti cl
 source before the coefficients are known. The exact implication for the
 initial primitive is proved in Section~\ref{sec:green-continuation}.
 
-To see the denominator, let \(\Pi\) be the normalized odd and symmetric
+\paragraph{Degree bound for the geometric source.}\label{par:source-degree-bound}
+Let \(P\) denote the raw forcing polynomial of the actual full trace
+\(Y_s+Y_{-s}\) in the algebraic \(X\)-frame. With \(T=X-5\) and
+\(L_0=5X-729\), it has the form \(P=T^5\mathcal R(L_0/T)\), where
+\(\mathcal R\in\mathbf Q[z]\) has degree at most five. In particular
+\(\deg P\leq 5\).
+
+\begin{proof}[Proof of the degree bound]
+In the period coordinate \(\tau\), write \(I(\tau)\) for the scalar of
+the canonical derivative along the highest Hodge line. The normalized elliptic Hodge vector acquires the factor
+\((c\tau+d)^{-1}\) relative to its transported flat basis, and
+\(d(\gamma\tau)=(c\tau+d)^{-2}d\tau\). Its fifth tensor power times
+\(d\tau\) therefore requires a scalar of weight seven. Its character is the product of \(\chi_{-3}\) and
+the sign of \(\sqrt{(z-5)(z+27)}\). Set
+\[
+  \mathcal F(\tau)=\Theta(\tau)\eta(\tau)^6\eta(3\tau)^6,
+  \qquad H(z)=\frac{I(\tau)}{\mathcal F(\tau)\sqrt{(z-5)(z+27)}} ,
+\]
+where \(\Theta\) is the weight-one hexagonal theta series of character
+\(\chi_{-3}\). Thus \(H\) is single-valued on the punctured \(z\)-line.
+The eta product has a simple zero at each cusp and is nonzero in the
+upper half-plane. The weight-one valence formula gives the single simple
+zero of \(\Theta\) at the elliptic point in its disc coordinate.
+
+At a cusp the sign is unramified and elliptic monodromy is unipotent.
+The relative monodromy filtration of the admissible extension places the
+logarithm of a lift of the constant quotient in degree \(-2\) of the
+variation. This degree lies in the image of the monodromy logarithm on
+the weight-minus-one Jordan block, so a rational change of lift splits
+the monodromy. In the resulting Deligne frame, the coefficients of the
+holomorphic lift are holomorphic in the local cusp parameter \(q_c\).
+The connection sends the highest Hodge vector toward the next Hodge
+monomial, so the highest component of the derivative of the lift comes
+from differentiating its coefficient. This term and the positive
+derivatives in the canonical elimination vanish at \(q_c=0\), since
+\(d/d\tau_c=(2\pi i/\mathrm{width})q_c\,d/dq_c\) in the cusp frame.
+Hence \(I=O(q_c)\) in that frame.
+
+At either interior branch, use the indicated cover with
+\(\tau-\tau_0=r^2\). The elliptic variation is smooth on this cover.
+The sign part of the pairing of a holomorphic lift with the highest
+line is odd in \(r\). Its first two \(\tau\)-derivatives are
+holomorphic in \(r\) by horizontality, ruling out the terms of order
+one and three. The pairing therefore starts in order at least five.
+The canonical derivative scalar is proportional to its sixth
+\(\tau\)-derivative, which has order at least minus seven.
+
+The orders below are in the displayed local parameter and are lower
+bounds for \(I\) and \(H\). Here \(\asymp\) denotes equality up to a
+holomorphic unit.
+\[
+\begin{array}{c|l|r|r|r}
+ z & \text{Local parameter} &
+ \operatorname{ord} I &
+ \operatorname{ord}(\mathcal F\sqrt{(z-5)(z+27)}) &
+ \operatorname{ord}H \\ \hline
+ 5 & z-5\asymp r^2 & -7 & 1 & -8 \\
+ -27 & z+27\asymp r^6 & -7 & 5 & -12 \\
+ 0 & z\asymp q_c\ (\text{width }3) & 1 & 1 & 0 \\
+ \infty & z^{-1}\asymp q_c\ (\text{width }1) & 1 & 0 & 1
+\end{array}
+\]
+At \(-27\), the orders of \(\Theta\) and the square root in \(r\) are
+two and three. At infinity the simple cusp zero of \(\mathcal F\)
+cancels the simple pole of the square root. Away from these points the
+local holomorphic lift gives regularity and the denominator is nonzero.
+Descending the first two rows gives poles of order at most four and
+two on the \(z\)-line. Thus \((z-5)^4(z+27)^2 H(z)\) is a polynomial of
+degree at most five, since \(H\) vanishes at infinity. Returning to the
+algebraic frame makes this polynomial \(\mathcal R(z)\) up to the constant
+of normalization. The trace descends over \(\mathbf Q\), and the
+triangular gauge equations over that base uniquely determine the
+algebraic source, so \(\mathcal R\) is rational.
+\end{proof}
+
+\paragraph{Integral lattice of the filtered source.}\label{par:source-coefficient-lattice}
+For the full two-marking trace in the algebraic \(X\)-frame, let
+\[
+ D_{\mathrm{src}}=2\cdot3840\cdot60\cdot120=55\,296\,000 .
+\]
+Then \(D_{\mathrm{src}}P\in\mathbf Z[X]\). In particular
+\(D_{\mathrm{src}}[X^j]P\in\mathbf Z\) for every raw coefficient.
+Over each Gauss ring \(R=\mathbf Z[t]_{(p)}\), the full-trace filtered
+lift multiplied by the cycle-class and projector factors \(2\cdot3840\)
+is represented by an element of
+\(F^2\operatorname{Sym}^5 H^1_{\rm dR}(E/R)\,dt\) in the ordinary
+monomial lattice, modulo \(\nabla F^3\).
+
+\begin{proof}[Proof of the lattice statement]
+Let \(\Pi\) be the normalized odd and symmetric
 projector. In relative degree five inversion acts by \(-1\), hence
 \(\frac12\Pi(1-[-1]_*)(Y_s+Y_{-s})=\Pi(Y_s+Y_{-s})\). Thus the half trace
 does not discard either marking. For each prime \(p\), take \(R=\mathbf Z[t]_{(p)}\) and the closure of
@@ -78,7 +167,7 @@ The invariant differential \(\omega_g=dx/(2y+x+r)\) and
 \(\eta_g=x\omega_g\) form an integral basis: in the parameter \(-x/y=q\) the only pole of
 \(x\omega_g\) is \(q^{-2}dq\), removed by the integral primitive
 \(-q^{-1}\) whose residue pairing with \(\omega_g\) is a unit.
-Write \(T=X-5, L_0=5X-729, M_0=L_0+27T\) and \(h=t-64/t\).
+Write \(M_0=L_0+27T\) and \(h=t-64/t\).
 The change of frames
 \[
  \omega_X=\omega_g/(3hT),\qquad
@@ -96,33 +185,10 @@ of \(\omega_g^5dt\) is
 nonconstant rational function at every prime, its substitution preserves
 the minimum coefficient valuation in \(\mathcal R\). Returning to \(P\)
 by integral homogeneous substitution can only increase this minimum.
-Allowing an extra factor \(120\) therefore gives a common denominator
-\(D_0=2\cdot3840\cdot60\cdot120=55\,296\,000\).
-This proves the integral denominator for the full trace independently
-of the monodromy fit.
-
-For clarity, the degree bound here concerns the actual geometric
-source. In the period coordinate \(\tau\) its scalar has weight seven:
-the highest Hodge vector has five elliptic factors and the differential
-has weight minus two. In the cusp gauge the constant term of the
-canonical derivative vanishes: the rational admissible lift splits
-locally (on the single unipotent block \(W_{-2}\subset\mathrm{im}\log T_c\)),
-and positive \(\tau\)-derivatives kill constant terms. At the two marked
-branches put \(\tau-\tau_0=r^2\). For a holomorphic lift the pairing
-with the highest line and its first two \(\tau\)-derivatives are
-holomorphic in \(r\) by horizontality. Its odd part therefore starts
-at \(r^5\); six derivatives give order at least \(-7\).
-Dividing the scalar by
-\(\Theta\eta(\tau)^6\eta(3\tau)^6\sqrt{(z-5)(z+27)}\),
-where \(\Theta\) is the weight-one hexagonal theta series, removes the
-weight and marking character. The eta product has simple zeros at both
-cusps; the weight-one valence formula gives the single simple zero of
-\(\Theta\) at the elliptic point in its disc coordinate. Thus the quotient
-on the \(z\)-line has poles of order at most four and two at \(5,-27\)
-and vanishes at infinity. Its numerator over
-\((z-5)^4(z+27)^2\) has degree at most five. Returning to the algebraic
-frame gives \(P=T^5\mathcal R(L_0/T)\) with that bound. The trace descends over the rational base, and uniqueness
-of the triangular gauge makes its polynomial rational.
+Allowing the extra factor \(120\) gives \(D_{\mathrm{src}}\).
+Since the argument works at every Gauss prime, each coefficient of
+\(D_{\mathrm{src}}P\) is integral.
+\end{proof}
 
 Here are the two branch computations in the minimal frame. On the
 ordered hyperelliptic square set \(v(p)=(1,p,\ldots,p^4)\); let \(b(p,q)\)
@@ -175,14 +241,15 @@ three polar eliminations. The chordal pair \((c,\beta)\) is
 \((-[X^5]P/32,-1/2880)\), the cusp pair
 \((3P(27)/(704\cdot22^4),-1/5184)\). Consequently
 \([X^5]P=223948800000\) and \(P(27)=1346200212461322240\).
-For \(A=223948800000\) and \(Y=X/27\), the variable-source period enclosure of Section~\ref{sec:green-continuation} bounds the
-four free coefficients of \(P_*(27Y)/(A27^5)\) within
+For \(A=223948800000\) and \(Y=X/27\), the variable-source period
+enclosure of Section~\ref{sec:green-continuation} bounds the four free
+coefficients of the geometric source \(P(27Y)/(A27^5)\) within
 \(1.508\cdot10^{-55}\) of the displayed candidate. Returning to raw
 coordinates makes each error less than \(1.795\cdot10^{-38}\).
-Two distinct rational coefficients with the stated denominator bound
-cannot differ by less than \(1/55\,296\,000\) when one is the displayed
-integer. The leading coefficient and value at \(27\) then fix the remaining
-coefficients. This isolates the polynomial; it does not by itself choose
+The raw coefficients and their displayed integer candidates belong to
+\(D_{\mathrm{src}}^{-1}\mathbf Z\), so distinct values differ by at least
+\(D_{\mathrm{src}}^{-1}\). The leading coefficient and value at \(27\)
+then fix the remaining coefficients. This isolates the polynomial; it does not by itself choose
 a flat lift.
 
 

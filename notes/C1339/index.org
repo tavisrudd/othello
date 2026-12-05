@@ -1063,3 +1063,36 @@ fit addresses a downstream computation in each case. The analytic
 enclosure for the leading coefficient is independent of these questions.
 
 The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends major revision. The [[file:triage--full-proofs-cold.org][triage]] records its acceptance of the monodromy implication and small-prime coverage, its remaining special-fibre concerns, and its requests for formal hypotheses and clearer certificate interfaces. The reviewed PDF rebuilds identically. The release gate passed and the export audit returned zero findings.
+
+* TODO Prove G1-G3 in the manuscript
+:PROPERTIES:
+:ID: org:01a2448a-8893-70d8-b7bf-c215039465a9
+:ADDED: [2026-12-04 Fri 21:50]
+:END:
+
+The regulator enclosure for the named cycles assumes the following
+geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
+checkable statement about the actual marked cycles and models for each.
+
+- G1. Identify the actual two-marking specializations on the chordal
+  double cover and the sixfold cover of the five-cusp fibre. Prove the
+  multiplicities, first variations and absence of an extra contribution
+  at the contracted point and at the intersections of cusp components.
+- G2. Identify the specialized first Leray classes on the punctured
+  exceptional line at 11. Construct the compactly supported parabolic
+  lifts and prove the required restriction on each removed fibre.
+  Verify exhaustion of the incidence graph with multiplicities, the
+  identity-vertex offset, and global support of the target scalar,
+  including at 2.
+- G3. Prove the weighted diagonal specializations at the multiplicative
+  and potentially good fibres. On each arithmetic chart specify which
+  traits the proper-support argument covers, including the dyadic disk
+  and the fine chart at 3. Match the logarithmic characters, offsets,
+  pole profiles and normalization of the means on geometric and
+  arithmetic Tate traits at 11. Derive the support and valuations of
+  the actual target scalars in those frames.
+
+Give each input a numbered statement specifying its model, quantifiers
+and normalization. Separate what is assumed from what the degree,
+residue and exponent certificates then imply. Remove a geometric
+hypothesis from the height proposition only when its proof is in the PDF.

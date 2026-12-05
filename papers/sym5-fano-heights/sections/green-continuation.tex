@@ -2,21 +2,21 @@
 
 \paragraph{Differential system.}
 Put \(X=u^2\), \(T=X-5\), \(L_0=5X-729\), \(M_0=L_0+27T\),
-\(D=TL_0M_0\), and \(S=1000\). Here \(P_*(X)=11664T^5C(L_0/T)\)
+\(K(u)=TL_0M_0\), and \(S=1000\). Here \(P_*(X)=11664T^5C(L_0/T)\)
 is the polynomial above. The columns of the elliptic period matrix \(Y\)
 are the periods on the two flat cycles. In the \(u\)-coordinate they satisfy
 \[
-\begin{gathered} \frac{dY}{du}=\frac1D
+\begin{gathered} \frac{dY}{du}=\frac{1}{K(u)}
  \begin{pmatrix}a&b\\c&-a\end{pmatrix}Y,\\
  a=-\frac u6(L_0M_0+15TM_0+64TL_0),\quad b=\frac{S^2u}{18},\quad
  c=-\frac{27\cdot704^2}{3S^4}M_0(L_0+243T)b.\end{gathered}
 \]
 With \(p,q\) the first row of \(Y\), write
 \(w=(p^{5-k}q^k)_{k=0}^5\). In flat coordinates the primitive
-derivatives are \(v_i'=F_iw\), where
+derivatives are \(v_i'=s_iw\), where
 \[
- F_A=\frac{uP_*(u^2)}{S^5(2\pi i)^3 M_0},\qquad
- F_B=-\frac{u^4P_*(729/u^2)}{3^7S^5(2\pi i)^3 M_0}.
+ s_A=\frac{uP_*(u^2)}{S^5(2\pi i)^3 M_0},\qquad
+ s_B=-\frac{u^4P_*(729/u^2)}{3^7S^5(2\pi i)^3 M_0}.
 \]
 The cup in these coordinates is
 \(Q(x,y)=\sum_{k=0}^5(-1)^k\binom5k x_k y_{5-k}\).
@@ -165,9 +165,9 @@ use 240 decimal digits and Taylor order 260.
 
 \paragraph{Enclosures.}
 On each segment substitute \(u=u_0+h\xi\), or the analogous
-regular coordinate, and evaluate at \(\xi=1\). The coefficient
-recurrences solve the period equation by division by
-\((n+1)D(0)\) for the shifted denominator. A positive denominator
+regular coordinate, and evaluate at \(\xi=1\). In each chart the recurrence for coefficient \(n+1\) divides by
+\(n+1\) times the constant term of the shifted denominator, which is
+\(K(u_0)\) in the \(u\)-chart. A positive denominator
 lower bound holds on \(|\xi|\le R\), with \(R=2\) in the mixed
 calculation and \(R=4\) in the regular diagonal charts. The first
 bound is the product of distances to the poles minus the disc radius.
