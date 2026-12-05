@@ -1,0 +1,33 @@
+orders,2,0,0
+orders,3,358318080,2949120
+coefficients,2,0,0
+coefficients,3,46656,384
+model_valuations,v2A=4,v2_4B=5,weighted=2/3,v3Delta=10
+normalizations,direct_at_w=716636160,degree=243,height_divisor=7680
+ternary_abscissa,shifted_orders=[4, 4, 2, 0],root_thirds=4,distance_sixths=10
+ordinary_three,norm_scalar_mod_243=[0, 81, 162]
+case,0,1,0,1,0,0
+case,0,243,0,1,0,0
+case,1,1,1,0,0,179159040
+case,1,243,1,1,1,737280
+case,2,1,1,0,0,358318080
+case,2,243,1,1,1,1474560
+case,3,1,1,0,0,537477120
+case,3,243,1,1,1,2211840
+case,4,1,1,0,0,716636160
+case,4,243,1,1,1,2949120
+case,5,1,1,0,0,895795200
+case,5,243,1,1,1,3686400
+case,6,1,0,0,0,1074954240
+case,6,243,0,1,0,4423680
+case,7,1,0,0,0,1254113280
+case,7,243,0,1,0,5160960
+dyadic,0,0,-1
+dyadic,1,0,-1
+dyadic,2,0,-1
+dyadic,3,0,-1
+dyadic,4,1,0
+dyadic,5,1,0
+dyadic,6,1,0
+dyadic,7,1,0
+midpoint,3,raw=537477120,BB=2211840,wrong_missing_243=537477120

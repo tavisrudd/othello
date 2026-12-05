@@ -1,0 +1,1 @@
+PASS: four family orders and coefficients; good-model valuations and scalar residues; domain, norm-degree and midpoint controls

@@ -1,0 +1,51 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 8,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "normalization_ok",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "name": "domain_ok",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 1
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "op": "and"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 8
+  },
+  "inputs": {
+    "holdout": {
+      "bytes": 544,
+      "sha256": "d098073b2f0ea0a56c1974b4f569edb3e1797034c0c3a705be195fe7cefb52a3"
+    },
+    "train": {
+      "bytes": 541,
+      "sha256": "c1e7860311008436ee5fbafa39cd39ff5fb8fb33a1ac61f6adad7f2fb532db3d"
+    }
+  },
+  "scope": "16 bounded ternary cases: v=0..3 train,v=4..7 holdout; divisors 1 or 243; expected domain and normalization; no inference outside supplied rules"
+}

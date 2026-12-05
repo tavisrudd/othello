@@ -1,0 +1,12 @@
+{
+  "model_A": -3024,
+  "model_B": -26136,
+  "C": 537477120,
+  "N": 3840,
+  "dyadic_min_v_t_plus_27": 4,
+  "dyadic_raw_order": 0,
+  "ternary_node_width": 6,
+  "ternary_endpoint_multiplier": 2,
+  "isogeny_degree": 3,
+  "power_dimension": 5
+}

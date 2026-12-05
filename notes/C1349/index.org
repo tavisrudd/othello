@@ -253,10 +253,15 @@ specialization, prime support, mixed entries and the arithmetic Tate
 walls at 29. The [[file:height-routing/README.md][routing certificate]] checks the parameter arithmetic.
 The full determinant and ratio are open.
 
-** TODO Evaluate diagonal finite contributions at two and three
+** DONE Evaluate diagonal finite contributions at two and three
 :PROPERTIES:
 :ID: org:01a24865-163d-7387-be21-d028a4a0bdf0
 :ADDED: [2026-12-05 Sat 15:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 16:03] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
 :END:
 
 For the direct diagonal and the degree-normalized reciprocal diagonal at
@@ -265,3 +270,25 @@ log 2 and log 3 in the family frames. Identify precisely which
 rational-target frame orders can be inferred. Use the fixed curves,
 trace conventions and replay order in the Stage 2b plan. Report this
 piece before moving to other places.
+
+The [[file:diagonal-small-primes/report.org][four diagonal means]] are proved in the family frames. At two both
+height contributions vanish. At three the direct and reciprocal
+coefficients of log 3 are 46656 and 384. In locally normalized
+ordinary rational frames the direct orders vanish at both primes and
+the reciprocal order vanishes at two. At three the reciprocal ordinary
+order lies in {0, 1/3, 2/3}. Determining its value requires the norm
+scalar of an ordinary rational function. The [[file:diagonal-small-primes/README.md][arithmetic replay]] includes the
+degree-243 control and the good-model checks.
+
+** TODO Specialize the mixed frame on the smooth exceptional section at eleven
+:PROPERTIES:
+:ID: org:01a24872-26de-77c6-b48a-5f69749ba5a6
+:ADDED: [2026-12-05 Sat 16:02]
+:END:
+
+At u=3/2 verify avoidance of the horizontal signed images at the
+independent Gauss abscissae and identify their probe on the good
+minimal model. Apply the positive-sheet norm comparison to the mixed
+entry and test the two diagonal component orders there, as in item 4
+of the [[file:report--stage-2b-heights.org][finite-place plan]]. The remaining good-prime support, additive
+mixed terms and split Tate walls at 29 have separate gates.
