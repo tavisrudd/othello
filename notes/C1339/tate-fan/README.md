@@ -126,18 +126,23 @@ for all 10 axial pairs, 5 axial and diagonal pairs, and 45 triple pairs.
 The face argument extends those template checks to arbitrary integral
 positions and lengths.
 
-From the Othello repository root, replay the three steps in order with
+From the Othello repository root, run the replay in the Ergodis native
+Nix shell on x86-64 Linux.
 
 ```sh
-nix develop ~/src/ergodis/nix -c bash notes/C1339/tate-fan/replay.sh
+nix develop "path:$HOME/src/ergodis/nix" -c bash notes/C1339/tate-fan/replay.sh
 ```
 
-The replay uses the same cached native library and Evolve runner as
-`notes/C1339/exceptional-probe-control`, with override variables
-`ERGODIS_RLIB` and `EVOLVE_RUNNER`. On an installation with different Cargo artifact names, point these
-variables to the matching core rlib and the private `hadamard`
-executable for `evolve blind-holdout`. The independent checkers use
-only Python's standard library. The library SHA-256 is
+The working shell uses the Ergodis Nix flake from revision `c321951e`,
+with nixpkgs locked at `9bb52223f4f6a0cc606fd0852d8784f896c137d5`.
+It supplies Rust 1.95.0, commit
+`59807616e1fa2540724bfbac14d7976d7e4a3860`, for `x86_64-unknown-linux-gnu`.
+The replay verifies the compiler release, compiler commit and Ergodis
+rlib SHA-256 before compiling. Use `ERGODIS_RLIB` to locate the pinned
+rlib and `EVOLVE_RUNNER` to locate the private `hadamard` executable
+for `evolve blind-holdout`. The defaults use the same cached artifacts
+as `notes/C1339/exceptional-probe-control`. The independent checkers use
+Python's standard library. The rlib SHA-256 is
 `7621f6eade8a63206b18fd955977d549ccd8a754b183ac42c902ec38082ee066`.
 The runner SHA-256 is
 `0242c6dc70799ac70f67892cd0a850b1f174b54492a571881ac6a7e7bf05aae6`.
