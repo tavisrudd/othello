@@ -55,13 +55,15 @@ Gate: an audit report with verdict (N1 stands / needs sharper qualifier /
 pre-empted), the exact proposed wording if any, and the list of surfaces
 quoting N1 (ledger, manuscript intro, README, portfolio summary).
 
-* TODO Bounded precedent check of heights-note priority row N1 against the Ceresa and Gross-Schoen height literature (numerical heights of explicit codimension>1 cycles; precision of the 'does not reduce to BSD for an abelian variety' qualifier)
+* DONE Bounded precedent check of heights-note priority row N1 against the Ceresa and Gross-Schoen height literature (numerical heights of explicit codimension>1 cycles; precision of the 'does not reduce to BSD for an abelian variety' qualifier)
 :PROPERTIES:
 :ID: org:01a24809-4456-727e-b177-ba221e6d751f
 :ADDED: [2026-12-05 Sat 14:08]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 15:04] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
 
-Outcome: the audit verdict and, if needed, proposed N1 wording.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Outcome: N1 needs a sharper qualifier. Wang computed the global height of an explicit Gross–Schoen cycle. Gross and Kudla tested a different pairing numerically. No comparison meeting N1 was located in the four families searched. The [[file:report.org][dated audit]] gives the proposed wording, the four quotation surfaces, the source register and the open coverage item. The [[file:title-screen.tsv][ranked title screen]] records four queries across two indexes. N1 remains an author decision.

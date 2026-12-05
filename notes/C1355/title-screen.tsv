@@ -1,0 +1,65 @@
+service	query	rank	identifier	title
+Crossref	Ceresa cycle Beilinson Bloch height L-function	1	10.1007/s002290050007	Note on conjectures of Beilinson-Bloch-Kato¶for cycle classes
+Crossref	Ceresa cycle Beilinson Bloch height L-function	2	10.4310/jdg/1707767337	Jumps in the height of the Ceresa cycle
+Crossref	Ceresa cycle Beilinson Bloch height L-function	3	10.1017/cbo9781107325968.004	On the Splitting of the Bloch–Beilinson Filtration
+Crossref	Ceresa cycle Beilinson Bloch height L-function	4	10.4310/agp.250624000316	Height pairing and nearby cycles
+Crossref	Ceresa cycle Beilinson Bloch height L-function	5	10.1016/j.jnt.2024.04.001	Theta cycles and the Beilinson–Bloch–Kato conjectures
+Crossref	Ceresa cycle Beilinson Bloch height L-function	6	10.4310/mrl.251124155425	Effective zero-cycles and the Bloch--Beilinson filtration
+Crossref	Ceresa cycle Beilinson Bloch height L-function	7	10.17323/1609-4514-2002-2-3-477-532	E-factors for Gauss—Manin Determinants
+Crossref	Ceresa cycle Beilinson Bloch height L-function	8	10.1007/bfb0078364	Height pairing between algebraic cycles
+Crossref	Gross Schoen cycle explicit computation height	1	10.1007/s00229-009-0305-0	Graph invariants and the positivity of the height of the Gross-Schoen cycle for some curves
+Crossref	Gross Schoen cycle explicit computation height	2	10.1215/00277630-2413391	Normal functions and the height of Gross-Schoen cycles
+Crossref	Gross Schoen cycle explicit computation height	3	10.1007/s40993-018-0131-0	On the height of Gross–Schoen cycles in genus three
+Crossref	Gross Schoen cycle explicit computation height	4	10.5802/aif.1469	The modified diagonal cycle on the triple product of a pointed curve
+Crossref	Gross Schoen cycle explicit computation height	5	10.14231/ag-2019-019	Explicit Schoen surfaces
+Crossref	Gross Schoen cycle explicit computation height	6	10.1016/j.jnt.2012.04.021	Explicit computation of Gross–Stark units over real quadratic fields
+Crossref	Gross Schoen cycle explicit computation height	7	10.1090/mcom/4050	An explicit formula for the extended Gross-Keating datum of a quadratic form
+Crossref	Gross Schoen cycle explicit computation height	8	10.1016/0890-5401(88)90033-8	Algorithms for determining relative star height and star height
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	1	10.5802/aif.1469	The modified diagonal cycle on the triple product of a pointed curve
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	2	10.2140/ant.2022.16.2289	Arithmetic level raising on triple product of Shimura curves and Gross–Schoen Diagonal cycles, I : Ramified case
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	3	10.1007/s00229-009-0305-0	Graph invariants and the positivity of the height of the Gross-Schoen cycle for some curves
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	4	10.1215/00277630-2413391	Normal functions and the height of Gross-Schoen cycles
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	5	10.1007/s40993-018-0131-0	On the height of Gross–Schoen cycles in genus three
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	6	10.2307/2944321	The Central Critical Value of a Triple Product L-Function
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	7	10.4310/ajm.2000.v4.n4.a15	The Chow group modulo $l$ for the triple product of a general elliptic curve
+Crossref	Gross Kudla Schoen triple product L derivative diagonal cycle height	8	10.1515/forum-2022-0344	Diagonal restriction of Eisenstein series and Kudla–Millson theta lift
+Crossref	generalized Ceresa cycle height	1	10.4310/jdg/1707767337	Jumps in the height of the Ceresa cycle
+Crossref	generalized Ceresa cycle height	2	10.1007/978-1-4615-5647-3_3	Insulin regulation of the Ras activation/inactivation cycle
+Crossref	generalized Ceresa cycle height	3	10.1080/09291017709359573	Temporal changes in plasma transcortin (CBG) binding capacity during the menstrual cycle
+Crossref	generalized Ceresa cycle height	4	10.1515/crelle-2025-0059	Algebraic Lagrangian cobordisms, flux and the Lagrangian Ceresa cycle
+Crossref	generalized Ceresa cycle height	5	10.1093/gao/9781884446054.article.t015568	Ceresa, Carlo
+Crossref	generalized Ceresa cycle height	6	10.1093/benz/9780199773787.article.b00034637	Ceresa, Giovanni
+Crossref	generalized Ceresa cycle height	7	10.1093/benz/9780199773787.article.b00034636	Ceresa, Carlo
+Crossref	generalized Ceresa cycle height	8	10.1093/imrn/rnab344	A Non-Hyperelliptic Curve with Torsion Ceresa Cycle Modulo Algebraic Equivalence
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	1	https://doi.org/10.48550/arxiv.2407.01304	Heights of Ceresa and Gross-Schoen cycles
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	2	https://doi.org/10.1515/crelle-2024-0102	Ceresa cycles of bielliptic Picard curves
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	3	https://doi.org/10.1112/s0010437x25102790	Vanishing criteria for Ceresa cycles
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	4	https://doi.org/10.48550/arxiv.2509.03602	The Beilinson-Bloch conjecture for some non-isotrivial varieties over global function fields
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	5	https://doi.org/10.1017/fms.2025.10089	The Rank of the Normal Functions of the Ceresa and Gross–Schoen Cycles
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	6	https://doi.org/10.48550/arxiv.2501.14060	Ceresa Cycles of $X_{0}(N)$
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	7	https://doi.org/10.48550/arxiv.2510.07416	On Modified Diagonal Cycles and the Beauville Decomposition of the Ceresa Cycle
+OpenAlex	Ceresa cycle Beilinson Bloch height L-function	8	https://doi.org/10.48550/arxiv.2603.01445	Covers of curves, Ceresa cycles, and Unlikely intersections
+OpenAlex	Gross Schoen cycle explicit computation height	1	https://doi.org/10.1007/s00222-009-0209-3	Gross–Schoen cycles and dualising sheaves
+OpenAlex	Gross Schoen cycle explicit computation height	2	https://doi.org/10.1007/s40993-018-0131-0	On the height of Gross–Schoen cycles in genus three
+OpenAlex	Gross Schoen cycle explicit computation height	3	https://doi.org/10.48550/arxiv.2407.01304	Heights of Ceresa and Gross-Schoen cycles
+OpenAlex	Gross Schoen cycle explicit computation height	4	https://doi.org/10.1017/fms.2025.10089	The Rank of the Normal Functions of the Ceresa and Gross–Schoen Cycles
+OpenAlex	Gross Schoen cycle explicit computation height	5	https://doi.org/10.48550/arxiv.2407.20998	Non-vanishing of Ceresa and Gross--Kudla--Schoen cycles associated to modular curves
+OpenAlex	Gross Schoen cycle explicit computation height	6	https://doi.org/10.2140/ant.2022.16.2289	Arithmetic level raising on triple product of Shimura curves and Gross–Schoen Diagonal cycles, I : Ramified case
+OpenAlex	Gross Schoen cycle explicit computation height	7	https://doi.org/10.48550/arxiv.2004.14916	Arithmetic level raising on triple product of Shimura curves and Gross--Kudla--Schoen Diagonal cycles II: Bipartite Euler system
+OpenAlex	Gross Schoen cycle explicit computation height	8	https://doi.org/10.4310/jdg/1707767337	Jumps in the height of the Ceresa cycle
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	1	https://doi.org/10.48550/arxiv.2004.14916	Arithmetic level raising on triple product of Shimura curves and Gross--Kudla--Schoen Diagonal cycles II: Bipartite Euler system
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	2	https://doi.org/10.1007/s00222-009-0209-3	Gross–Schoen cycles and dualising sheaves
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	3	https://doi.org/10.48550/arxiv.2407.20998	Non-vanishing of Ceresa and Gross--Kudla--Schoen cycles associated to modular curves
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	4	https://doi.org/10.5802/aif.1469	The modified diagonal cycle on the triple product of a pointed curve
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	5	https://doi.org/10.4153/s000843952200011x	Torsion properties of modified diagonal classes on triple products of modular curves
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	6	https://openalex.org/W76447862	Heights and the central critical values of triple product $L$ -functions
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	7	https://doi.org/10.48550/arxiv.2612.03101	Kudla--Rapoport conjecture for the product of Drinfeld spaces
+OpenAlex	Gross Kudla Schoen triple product L derivative diagonal cycle height	8	https://doi.org/10.2140/tunis.2024.6.481	Height pairings for algebraic cycles on the product of a curve and a surface
+OpenAlex	generalized Ceresa cycle height	1	https://doi.org/10.48550/arxiv.2609.33223	The Beilinson--Bloch heights of generalized Ceresa cycles
+OpenAlex	generalized Ceresa cycle height	2	https://doi.org/10.4310/jdg/1707767337	Jumps in the height of the Ceresa cycle
+OpenAlex	generalized Ceresa cycle height	3	https://doi.org/10.1112/s0010437x25102790	Vanishing criteria for Ceresa cycles
+OpenAlex	generalized Ceresa cycle height	4	https://doi.org/10.1515/crelle-2024-0102	Ceresa cycles of bielliptic Picard curves
+OpenAlex	generalized Ceresa cycle height	5	https://doi.org/10.48550/arxiv.2510.07416	On Modified Diagonal Cycles and the Beauville Decomposition of the Ceresa Cycle
+OpenAlex	generalized Ceresa cycle height	6	https://doi.org/10.48550/arxiv.2604.01842	Genus three Ceresa cycles and limit of archimedean heights
+OpenAlex	generalized Ceresa cycle height	7	https://doi.org/10.48550/arxiv.2603.01445	Covers of curves, Ceresa cycles, and Unlikely intersections
+OpenAlex	generalized Ceresa cycle height	8	https://doi.org/10.48550/arxiv.2412.02015	Certifying nontriviality of Ceresa classes of curves

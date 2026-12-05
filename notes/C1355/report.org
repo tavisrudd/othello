@@ -1,0 +1,140 @@
+#+title: C1355 — Precedents for the numerical Beilinson–Bloch comparison
+#+date: 2026-12-05
+
+* Verdict and proposed N1
+:PROPERTIES:
+:ID: org:01a2483c-c1dc-7081-872e-a61f321d2baf
+:ADDED: [2026-12-05 Sat 15:04]
+:END:
+
+*Needs sharper qualifier.* No predecessor meeting all of N1's conditions was located in the four families searched. Wang actually computed a global height. Gross and Kudla actually compared two independently computed numbers. Their numerical table uses a different pairing from the Beilinson–Bloch pairing in their derivative conjecture. Laga and Shnidman exhibit an actual elliptic motive behind one Ceresa height. These examples give three different reasons to retain a qualified priority claim.
+
+One source was read at =full text= (Gu), thirteen at =partial= depth, and one announced work is known here at =secondary only= depth. The primary passages and versions are specified below. *MathSciNet NOT COVERED.* This supplements the [[file:../C1343/report.org][December 4 audit]] for the four named cycle families. It does not re-audit every approach to higher regulators.
+
+Proposed wording for Tavis:
+
+#+begin_quote
+To our knowledge, this is the first numerical test of the Beilinson–Bloch leading-term prediction for a motive whose rational Hodge realization is simple and has level greater than one, in which the predicted complex central leading coefficient and the global height pairing on explicitly constructed homologically trivial cycles of codimension greater than one are evaluated independently.
+#+end_quote
+
+“Simple” means irreducible as a rational Hodge structure. The level is the largest absolute difference of two Hodge indices with nonzero component. Both properties apply to the summand whose L-function and projected cycle heights enter the comparison. A Tate twist shifts both indices equally. Every nonzero summand of the first cohomology of an abelian variety has level one, also after twisting. For 176c2 the nonintegral rational j-invariant excludes complex multiplication. Its Hodge group is SL₂, the fifth symmetric power of the standard representation is irreducible over the rationals, and the extreme types (5,0) and (0,5) give level five. See [[file:../../papers/sym5-fano-heights/sections/finite.tex::The Hodge group][the manuscript's Hodge-group argument]]. The arithmetic hypotheses and the normalization of the numerical test are those of the manuscript.
+
+The proposed claim is deliberately narrower. It gives a sufficient, checkable reason that the cycle-bearing motive cannot be a Tate twist of a summand of h¹ of an abelian variety. Simplicity matters: adjoining an unrelated higher-level factor to an elliptic motive would otherwise pass a level test. No converse about all possible arithmetic reductions is needed. Computing an elliptic point from a cycle may give its height or establish its nonvanishing. Reducing the /whole leading-term formula/ also requires identifying the L-factor, the period and the height normalization. An abelian ambient variety alone decides none of these questions. No restriction to rank two is needed for this wording.
+
+* Primary comparisons
+:PROPERTIES:
+:ID: org:01a2483c-c1dc-7081-872e-a61e9f2a5320
+:ADDED: [2026-12-05 Sat 15:04]
+:END:
+
+Each entry gives the test actually performed, the disposition under the existing N1 and the role, if any, of the BSD qualifier. Source keys in parentheses resolve to the versioned access register below.
+
+- *Wang (W), the numerical height.* For the semistable plane quartic over the rationals specified in Computation 0.0.3, Computation 4.8.1(6) gives the canonical modified diagonal on the triple product a global self-height of approximately 0.60. Finite graph terms and the archimedean contributions enter that number. Remarks 4.8.2–3 and §4.9 discuss stability and unequal precision of the inputs. This is the author's approximation. The introduction relates a nonzero height to a predicted order of vanishing for the primitive exterior-cube motive. The independent checks in §4.9 concern geometric invariants. No numerical central leading coefficient for this curve is reported. This is a precedent for evaluating precisely the kind of height N1 mentions. It fails the comparison condition without a BSD exclusion.
+- *Gross and Kudla (GK), the numerical comparison.* In the positive-sign case, §12, Tables 12.5–12.7, compare the central value with the period times an algebraic pairing computed from eigenvectors on definite quaternion ideal classes. On p. 204 Table 12.7 places the two numbers side by side. In the negative-sign case §13 constructs the homologically trivial modified diagonal on the cube of an indefinite Shimura curve and takes its projected class modulo the radical of the Beilinson–Bloch pairing. Conjecture 13.2 on p. 208 relates its global self-height to the first derivative. The printed tables test Theorem 11.1. None supplies that second pair of numbers. No BSD exclusion is warranted for general triple products.
+- *Gross, Kudla and Zagier (GKZ), announced evidence.* GK ends Conjecture 13.2 by referring to forthcoming evidence with Zagier. Reference 14 gives three authors and “in preparation (1991)”, without a title. No accessible identifiable text giving this evidence was located in the named searches. Its type of evidence and its BSD status are undetermined. It remains an open coverage item.
+- *Yuan, Zhang and Zhang (YZZ), the derivative formula.* In the authors' November 2023 text, Conjecture 1.3.1 gives a normalized derivative at the automorphic centre 1/2 against a projected global height. Proposition 1.3.2 proves proportionality to the local-form product. Theorem 1.3.3 determines the coefficient up to algebraic multiples of log p at ramified primes and gives the conjecture in the stated unramified case. The sections inspected contain no worked independent numerical pair. The missing item for N1 is that pair. The construction on products of abelian varieties gives no general reduction of the triple tensor to h¹.
+- *Lupoian and Rawson (LR), numerical nonvanishing on both sides.* Section 7 passes from the modified diagonal to explicit divisor classes on a modular Jacobian using correspondences (“shadows”). Propositions 7.7 and 7.8 address the nonzero projected classes modulo the height radical and nonzero derivatives at seven prime levels. The latter calculation uses a corrected local Euler factor and the factorization into the L-functions of f ⊗ Sym² g and of f shifted by one. The separate level-67 example gives point coordinates in a Mordell–Weil basis. Section 1.2.4 explicitly describes how the method bypasses height evaluation. The comparison tests nonvanishing and supplies no scalar height to compare with the derivative. The elliptic factor and shadow alone do not identify the entire triple-product coefficient with an elliptic BSD coefficient.
+- *Darmon, Daub, Lichtenstein and Rotger, with Stein's appendix (DDLR).* The worked examples and tables compute Chow–Heegner points on elliptic curves. Sections 5.4.3 and 6.3 distinguish point indices, a Néron–Tate height formula and the extra analytic factor. In Remark 6.3.2 Stein explicitly describes numerical evaluation of the derivative /and/ its factor of proportionality as a separate problem. The columns of Tables 2–5 give points, ranks, modular degrees and local data. Here the output point really lies on an elliptic curve. The triple-product L-function nevertheless also contains L(E ⊗ Sym² F). No independent global modified-diagonal height / derivative pair was located.
+- *Laga and Shnidman (LS), a precise elliptic reduction.* Theorem 5.1 identifies the invariant summand h³(J)^{μ₆} with h¹(E^Δ)(−1) over the ground field. Theorems 5.16 and 5.20 identify the associated point up to a fixed multiple and the Ceresa self-height with the square of a fixed rational factor times its Néron–Tate height. Section 6.2 identifies the /rank/ prediction on this summand with weak BSD. Example 6.7 checks central nonvanishing, conditional on analytic continuation, for a different, Griffiths-group motive. It provides no derivative/height comparison for the named invariant class. The motive-level exclusion applies precisely to the invariant summand. The weak BSD equivalence by itself says nothing about integral leading-term constants.
+- *Bloch (B), an explicit non-elliptic Ceresa example.* For the Jacobian of the Fermat quartic the introduction reports a nontorsion class and a simple zero of the associated Hecke L-series at 2. It explicitly sets aside a leading-coefficient formula involving the height. The Hodge types (3,0) and (0,3) on the summand preclude a twist of h¹. This is a rank precedent, with the height side of N1 genuinely missing.
+- *Buhler, Schoen and Top (BST), the analogous symmetric cube.* Their Table 0.4 compares a lower bound on the rank from explicit classes on E³ with an empirical order from evaluating successive derivatives. In eleven examples the lower bound is two. Page 94 specifies the projector onto Sym³ h¹(E) and removes level-one contributions in the stated construction. The comparison recorded is rank against order. A global pairing of the constructed classes is missing. Dismissing these examples simply because E is elliptic would also dismiss the symmetric fifth in the present paper.
+
+* General height formulas and local computations
+:PROPERTIES:
+:ID: org:01a2483c-c1dc-7081-872e-a61db5c88d0a
+:ADDED: [2026-12-05 Sat 15:04]
+:END:
+
+- *Gu (G).* For a d-dimensional cycle V on a polarized abelian variety the input is half the difference of V and its inverse image under inversion. Theorem 1.3 gives its Fourier-type height as the arithmetic intersection of the canonically metrized Q = m*L − p₁*L − p₂*L raised to 2d+1 on V × V, times (−1)^d/((2d+1)![K:ℚ]). Example 1.4 gives twice the Néron–Tate height for a point. Corollary 1.6 and Example 1.7 describe families and translations, including a constant term from the original cycle. Remark 1.5 and §5 distinguish Fourier and Lefschetz normalizations. There is no example pairing a numerical value of either height with a complex L-coefficient. The point case does have an abelian height interpretation. Extending that conclusion to arbitrary V would require a correspondence on its motive.
+- *Shou-Wu Zhang (Z).* Theorem 1.3.1 computes the modified-diagonal height from the admissible dualising self-intersection, local invariants and a base-point correction on the Jacobian. Section 1.5 separately formulates the rank prediction for the primitive kernel of contraction on the third exterior power and studies orders of vanishing. There is no independently evaluated leading coefficient in these results. The Néron–Tate correction vanishes at the canonical choice of base class, which still leaves the other height terms.
+- *de Jong (J).* The explicit genus-three family in Theorem 10.1 has canonical Gross–Schoen heights tending to infinity along a specified sequence. Corollary 10.3 and Theorem 10.4 give a lower bound and its archimedean asymptotic. No comparison of a specialized global height to a numerical L-coefficient was located. There is no need to classify a BSD reduction for the family.
+- *Gao and Zhang (GZ).* Theorem 1.1 and Corollary 1.2 give lower bounds and a Northcott property on an open moduli locus for both Ceresa and Gross–Schoen heights. The Faltings and Jacobian heights in the bound do not identify the cycle motive with h¹. No two-sided leading-term calculation occurs in these results.
+- *Goswami and Spelta (GS).* Theorems 3.7 and 3.10 treat the limiting archimedean height of genus-three Ceresa cycles at irreducible and reducible nodal fibres. They identify a limiting local quantity. Neither a global number-field pairing nor an independent central coefficient occurs in this comparison. No BSD exclusion is needed.
+- *Bloch, de Jong and Sertöz (BJS).* In Theorem 5.1 the height of the difference of the exceptional rulings on the resolved nodal cubic threefold equals the non-normalized Néron–Tate height of the difference of two trigonal pencils on an associated genus-four Jacobian, under the stated regular-model hypothesis. Examples 5.2, 5.5 and 5.7 compute a limiting period and an archimedean Néron pairing and compare their difference with logarithms of primes. These are genuine numeric checks of heights with an explicit geometric transfer to a Jacobian. No complex L-coefficient enters that comparison. A height identity alone does not establish a strong BSD leading-term formula.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a2483c-c1dc-7081-872e-a61c86df5dfe
+:ADDED: [2026-12-05 Sat 15:04]
+:END:
+
+The depth applies to the indicated version only. Each cache key resolves in the shared literature manifest. Checksums are SHA-256 of the original PDF bytes, independent of text extraction.
+
+- W · =partial= · [[https://hdl.handle.net/1887/3480346][Explicit computation of the height of a Gross-Schoen Cycle]]. Leiden doctoral thesis, publisher’s version, 18 October 2022. Contents, introduction pp. v–vii including Computation 0.0.3, Computation 4.8.1 and Remarks 4.8.2–3 pp. 109–110, opening of §4.9 p. 111 and English summary p. 147. Also searched the full extraction for L-series, L-function, leading term, leading coefficient, special value and analytic rank. Leiden lists the open copy as “03 - Full Text”. Cache =hdl:1887/3480346=, SHA-256 =05071b731abfc7edd1227e6fa191e38650542faf5f636321f41f3c0674cbc5c4=.
+- GK · =partial= · [[https://www.numdam.org/item/CM_1992__81_2_143_0/][Heights and the central critical values of triple product L-functions]]. Published Compositio paper (1992). Introduction pp. 144–145, §12 numerical discussion, §13 construction and Conjecture 13.2. Checked the printed pp. 203, 204 and 208 directly against the NUMDAM images, including the table headings and bibliography entry 14. Cache =numdam:CM_1992__81_2_143_0=, SHA-256 =beb415842cc530816d4ab533aa3228c37d58aa79401273902c418c395674b2b0=.
+- YZZ · =partial= · [[https://web.math.princeton.edu/~shouwu/publications/triple2023.pdf][Triple product L-series and Gross–Kudla–Schoen cycles]]. Authors’ preprint of 14 November 2023. Introduction pp. 2–3 and §1.3 pp. 7–8, in particular Conjecture 1.3.1, Proposition 1.3.2 and Theorem 1.3.3. Cache =princeton:YZZ-triple2023=, SHA-256 =89e8098b0864e17a29bc5ff188e201710de5ea0da244d42d9890d4c5b87aeedb=.
+- LR · =partial= · [[https://arxiv.org/abs/2501.14060v3][Ceresa cycles of X₀(N)]]. Preprint v3. §1.2.4 and §7, especially Propositions 7.1 and 7.7–7.8 and the level-67 example, pp. 21–24. Cache =arXiv:2501.14060=, SHA-256 =074132762382fd9de412c6ddf42963ff1a930007630c934821140af9e6ec7f87=.
+- DDLR · =partial= · [[https://web.mat.upc.edu/victor.rotger/docs/DDLR-S.pdf][Algorithms for Chow-Heegner points via iterated integrals]]. Authors’ 39-page manuscript on Rotger’s site, with the appendix numbered §6. Abstract, discussion of Table 1 in §5.4, appendix §§6.1–6.3, §6.5.2 column definitions and the table captions. Section numbering here refers to this copy. Cache =10.1090/mcom/2927=, SHA-256 =38dadee9462a434d8cb54580b4be9dff5acc7e94c1b8d651930344af28a1706c=.
+- LS · =partial= · [[https://arxiv.org/abs/2312.12965v2][Ceresa cycles of bielliptic Picard curves]]. Preprint v2. Theorems 5.1, 5.16 and 5.20, §6.2 (Conjecture 6.2) and §6.3 through Example 6.7. Cache =arXiv:2312.12965=, SHA-256 =b35be2eebd1a1ab99880483ce0f1c2d739b0b85c6a020584894e2cd7b11a9b91=.
+- B · =partial= · [[https://doi.org/10.1515/crll.1984.350.94][Algebraic cycles and values of L-functions]]. Published paper (1984). Introduction pp. 94–95. Verified both pages on the Göttingen scans, including the sentence deferring the height and the references there to Theorem 4.1 and Proposition 5.2. Cache =10.1515/crll.1984.350.94=, SHA-256 =9eb338771cda7e4e33f638e69dffda0afc092f9f2e0268e92f3d1b18359707a0=.
+- BST · =partial= · [[https://doi.org/10.1515/crll.1997.492.93][Cycles, L-functions and triple products of elliptic curves]]. Published paper (1997), Groningen copy. Read pp. 93–95 on the page images, including the projector, definition of empirical order and Table 0.4. Cache =10.1515/CRLL.1997.492.93=, SHA-256 =7c507e928c427a9466d4923845c676cddec08de19f10f408ed6f7dc303cd21d8=.
+- G · =full text= · [[https://arxiv.org/abs/2609.33223v2][The Beilinson–Bloch heights of generalized Ceresa cycles]]. Preprint v2, all 14 pages including §§1–5 and the references. Full-text read delegated. Independently checked the definitions, Theorem 1.3, Examples 1.4 and 1.7, Remark 1.5, Corollary 1.6 and Propositions 5.2–5.3 against the cached text. Cache =arXiv:2609.33223=, SHA-256 =e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73=.
+- Z · =partial= · [[https://arxiv.org/abs/0812.0371v1][Gross–Schoen cycles and dualising sheaves]]. Preprint v1. Introduction, §1.3 (Theorem 1.3.1), §1.5 (primitive motive, Conjecture 1.5.1 and Theorems 1.5.2–3). Cache =arXiv:0812.0371=, SHA-256 =e01d3c31193ff442141931a1c22371d4d4d6f24d4c641bcc5fdb5336d60c2c4c=.
+- J · =partial= · [[https://arxiv.org/abs/1711.02990v2][On the height of Gross-Schoen cycles in genus three]]. Preprint v2. Theorems 10.1–10.4 and the asymptotic argument in §12. Cache =arXiv:1711.02990=, SHA-256 =7cef7dc0c001f99608fe828b1db0206f1ccda18199a1025595f00d3d97d252b7=.
+- GZ · =partial= · [[https://arxiv.org/abs/2407.01304v4][Heights of Ceresa and Gross–Schoen cycles]]. Preprint v4. Introduction §§1.1–1.2, in particular Theorem 1.1 and Corollary 1.2. Cache =arXiv:2407.01304=, SHA-256 =520f869f4125bf21265039eafcfb24e04183a8b6994d753b996e2ebe72b911fe=.
+- GS · =partial= · [[https://arxiv.org/abs/2604.01842v3][Genus three Ceresa cycles and limit of Archimedean heights]]. Preprint v3. Introduction and the statements of Theorems 3.7 and 3.10 in §3. Cache =arXiv:2604.01842=, SHA-256 =0f2dd724bcc621322286aa8c61d980c5a122ff19c684341356a1a9b916690f20=.
+- BJS · =partial= · [[https://arxiv.org/abs/2208.00017v2][Computing heights via limits of Hodge structures]]. Preprint v2. Introduction §§1.2–1.4 and §5, especially Theorem 5.1 and Examples 5.2, 5.5, 5.7. Cache =arXiv:2208.00017=, SHA-256 =6e9383aa42557746ec132771f3d80535445999f73fc3a6838e878949ecf1688f=.
+- GKZ · =secondary only= · Announced Gross–Kudla–Zagier collaboration, 1991. Sole source for the announcement is GK (=partial=), p. 208 following Conjecture 13.2 and reference 14 on the same page. No separate bibliographic identifier or accessible text identified.
+
+* Search record and limits
+:PROPERTIES:
+:ID: org:01a2483c-c1dc-7081-872e-a61bfa9063d9
+:ADDED: [2026-12-05 Sat 15:04]
+:END:
+
+On 5 December 2026 four literal queries were submitted separately to the Crossref works API (=query.bibliographic=, =rows=8=, =select=DOI,title=) and OpenAlex works API (=search=, =per_page=8=, =select=id,display_name,doi=):
+
+#+begin_example
+Ceresa cycle Beilinson Bloch height L-function
+Gross Schoen cycle explicit computation height
+Gross Kudla Schoen triple product L derivative diagonal cycle height
+generalized Ceresa cycle height
+#+end_example
+
+[[file:title-screen.tsv][The ranked receipt]] preserves all 64 returned titles, query, service, rank and identifier. There are 45 distinct identifiers after case-folding and removing the DOI URL prefix. This is an identifier count, since one work may have several identifiers. The human title screen promoted explicit height computations, comparisons with a central L-term, and examples that transfer a cycle to an abelian point. Primary-paper names and references from C1343 supplied additional seeds. All eight API responses contained eight records. A rate-limited response was retried and contributed no records. This is a bounded relevance search. It makes no negative claim about a complete citing set.
+
+The zbMATH Open document API was also queried with =results_per_page=8= and the exact search strings =ti:Ceresa & ti:height= and =ti:Gross-Schoen & ti:height=. Successful responses returned one and three titles respectively, with IDs 7822937 and 7086388, 6316390, 5661765. Titles were screened for the same features. The second query initially timed out and was counted only after a successful response.
+
+Targeted web queries for primary texts and for the two most consequential missing comparisons included:
+
+#+begin_example
+Ruihua Wang thesis height Gross Schoen cycle plane quartic pdf numerical L function leading derivative
+"Ruihua Wang" "Gross-Schoen" quartic "L-function" numerical height 0.60 leading coefficient plane quartic modified diagonal table
+generalized Ceresa cycles Kaiyuan Gu height numerical special values L-function comparison Ceresa cycle numerical leading term elliptic Picard curves
+Gross Kudla heights and central critical values of triple product L-functions PDF section examples numerical height Duke tables diagonal level 37 derivative
+Yuan Zhang Zhang Gross Kudla Schoen height formula triple product numerical examples central derivative Shimura curve generalized Gross-Kudla conjecture pdf Theorem
+"Gross, Kudla and Zagier" computation "height" triple product L-series examples forthcoming Gross Schoen central derivative evidence heights numerically
+Bloch algebraic cycles and values of L-functions Fermat quartic numerical height regulator derivative harmonic volume Jacobi sum Swinnerton-Dyer Duke 1984 pdf
+"Chow-Heegner" "numerical" Gross Kudla Zhang height formula independently computed derivative L(E,Sym2 F) Stein numerical verifications complex
+#+end_example
+
+MathSciNet NOT COVERED (institutional authentication). Google Scholar NOT COVERED (automated-access restriction). The journal scan, author preprints, arXiv and Leiden's open institutional copy were accessible. Web queries served to find and follow sources, without a fixed results denominator. A thesis chapter, unpublished calculation or version outside these sources can change the verdict. The Gross–Kudla–Zagier announcement is the specific outstanding lead.
+
+* Surfaces quoting N1
+:PROPERTIES:
+:ID: org:01a2483c-c1dc-7081-872e-a61afa2e7307
+:ADDED: [2026-12-05 Sat 15:04]
+:END:
+
+The current ledger wording beginning “To our knowledge, this is the first numerical comparison” occurs on four tracked paper surfaces. All four were read, and all four remain at their existing wording pending the author's decision.
+
+| Surface | Location |
+|---------+----------|
+| Authoritative row | [[file:../../papers/sym5-fano-heights/claim-proof-novelty-ledger.md::To our knowledge, this is the first numerical comparison][Heights ledger, N1]] |
+| Manuscript and derived PDF | [[file:../../papers/sym5-fano-heights/sym5_fano_heights.tex::To our knowledge, this is the first numerical comparison][Manuscript introduction]] |
+| Paper landing page | [[file:../../papers/sym5-fano-heights/README.md::To our knowledge, this is the first numerical comparison][README, first priority quotation]] |
+| Portfolio summary | [[file:../../papers/summary/ABSTRACTS.md::Priority boundary][Portfolio abstracts, heights priority boundary (explicit N1 attribution)]] |
+
+The separate [[file:../../papers/summary/README.md::Finite Height Contributions of Two Fano Cycles][portfolio results snapshot]] describes the numerical result without quoting N1. The repository README also has no matching priority sentence. No manuscript, ledger, summary or release was edited.
+
+* Mystery ledger and closeout
+:PROPERTIES:
+:ID: org:01a2483c-c1dc-7081-872e-a619476bdb70
+:ADDED: [2026-12-05 Sat 15:04]
+:END:
+
+- /Settled, the missing quartic./ Leiden's full thesis supplies both the approximate global height and the nature of its internal checks. Its opening rank conjecture does not supply an independently computed L-coefficient.
+- /Settled, the word “height” in a numerical table./ Reading the original Gross–Kudla table headings and the final conjecture places the computation on the definite side. The promise of later evidence belongs to the indefinite side.
+- /Settled, how to test the BSD qualifier./ The Picard invariant summand gives a positive control for an elliptic reduction. The primitive Fermat-quartic example supplies a higher-level control, and the repeated-form triple product shows why an elliptic shadow alone is inconclusive. The level and simplicity test applies directly to the symmetric fifth.
+- /Open evidence./ An identifiable text behind GK reference 14, or a later example computing the normalized global projected height and the same complex leading coefficient independently, merits reopening the audit. It would take those quantities on the specified motive to establish pre-emption. Access to MathSciNet would improve search coverage.
+- /Author decision./ Keep “To our knowledge”. The proposed change narrows the mathematical class in return for a qualifier that a referee can verify. Tavis owns the decision on N1 and its quotations.
