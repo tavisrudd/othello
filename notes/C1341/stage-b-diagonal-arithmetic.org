@@ -1,31 +1,50 @@
 #+title: Arithmetic conversion of the individual diagonals at eleven
 
-For the individual AA frame, see [[file:stage-c-integral-frame.org][integrality of the finite base multipliers]] before using the integral cusp exponent bound. The three-adic midpoint comparison is in [[file:stage-b-three-supersingular.org][the supersingular edge calculation]].
+* Proposition on the two diagonal frames
+:PROPERTIES:
+:ID: org:01a24423-3eec-71c4-a29f-134be059e972
+:ADDED: [2026-12-04 Fri 19:58]
+:END:
 
-The later disk, midpoint and exponent computations are collected in [[file:report--stage-b.org][the Stage B comparison]].
+On the single \(z\)-line, let \(F_A\) be the ordinary rational AA function
+with symmetrized signed divisor, zero finite geometric base orders (mean
+slope at the multiplicative point) and residue one at \(z=5\). Let
+\(F_B^{\otimes}\) be its reciprocal partner normalized by the one-way
+fivefold norm of degree \(3^5=243\), in rational tensor powers of the
+group of functions. To take a valuation or a mean of this tensor, take
+an ordinary common power and divide the result by the power. Only AA
+requires the existence of an ordinary rational representative over the base.
 
-Use the individual AA convention with all the point mass on the
-\(z\)-line at infinity and its zero anchor at \(z=5\).
-Use its Fricke partner for BB, as in the individual
-diagonal construction. In these frames the comparisons with
-the C1339 target functions at eleven are
-\[
- v_{11}(\lambda_{AA})=0,\qquad
- v_{11}(\lambda_{BB})=-2678784,\qquad
- F^{\rm ind}_{ii}|_7=\lambda_{ii}f_{ii,7}.
-\]
-The AA calculation uses the identity vertex only to compare
-the additive origins of two valuation profiles. The logarithmic
-growth of the canonical function fixes the mean of the
-function-field profile, and that mean is transported to the
-arithmetic profile. No mixed parabolic cup calculation is
-needed. The primitive chordal chart also gives \(v_3(\lambda_{AA})=0\).
-The reciprocal order at three still requires arithmetic
-comparison. At two the exponents satisfy an exact relation.
-The finite-inertia anchor realizes the common order at five
-as an exponent of a rational \(\{2,3,5\}\)-unit.
-[[file:stage-b-diagonal-chen.org][Individual diagonal frames]],
-[[file:../C1339/report--heights-consolidated.org][C1339 normalization and finite means]].
+Write \(a_p\) for the arithmetic Gauss order of \(F_A\) at the generic
+point of the residual parameter line. At the seed \(u=7\), write
+\(F_i|_7=\lambda_{ii} f_{ii,7}\), with the tensor convention for B.
+Here \(f_{ii,7}\) is the target function in the
+[[file:../C1339/report--heights-consolidated.org][finite-place normalization]].
+These target-comparison orders are
+
+| \(p\) | \(v_p(\lambda_{AA})\) | \(v_p(\lambda_{BB})\) | Geometric comparison |
+|-----+---------------------+---------------------+----------------------|
+| 2 | 0 | 0 | [[file:stage-b-two-diagonal-anchor.org][Based ordinates on the common disk]] |
+| 3 | 0 | 4423680 | [[file:stage-b-three-supersingular.org][Type-II midpoint and the reciprocal norm]] |
+| 5 | 0 | 0 | The type-II arithmetic order equals \(v_5(c)\). |
+| 11 | 0 | −2678784 | The common nodal chart transports the two full Tate profiles. |
+| other | 0 | 0 | [[file:stage-b-target-content.org][Proper source support]] and the good anchor comparisons below. |
+
+Four inputs determine the absolute value of the type-II residue \(c\).
+
+1. The [[file:stage-c-integral-frame.org][finite-order lemma]] gives \(c\in\mathbf Q^\times\). It uses
+   weighted tropical cancellation at zero and tame inertia on the two good covers.
+2. The chordal and type-II comparisons on all traits bound its prime support
+   by \(\{2,3,5\}\). For \(p\ge5\) the type-II comparison gives \(v_p(c)=a_p\),
+   and the chordal comparison gives \(a_p=0\) for \(p\ge7\).
+3. The [[file:stage-b-anchor-bound.org][arithmetic degree and height bound]] gives \(|v_p(c)|<2^{184}\).
+4. The [[file:stage-b-cusp-anchor/README.org][independent cusp transport]] gives
+   \(|h_{AA}(-27)+69984\log3|<9.96\cdot10^{-133}\) in the individual frame,
+   where \(\log|c|=-7680h_{AA}(-27)\).
+
+The [[file:stage-b-anchor-separation/README.org][three-prime exclusion]] now proves
+\(|c|=3^{537477120}\). In particular \(2v_3(c)/243=4423680\).
+The argument determines the absolute value, which is all the height uses.
 
 * AA on its own parameter line
 :PROPERTIES:
@@ -386,7 +405,7 @@ orders zero, the individual exponents satisfy
 \[
  v_2(\lambda_{AA})=243\,v_2(\lambda_{BB}).
 \]
-Their common scale remains undetermined by this relation.
+The common scale is fixed by the [[file:stage-b-two-diagonal-anchor.org][separate dyadic anchor]].
 [[file:stage-b-dyadic-gluing.org][Dyadic support and finite flat gluing]].
 
 * Review of the eleven-adic comparison
@@ -454,15 +473,11 @@ is geometrically integral, so a function with zero
 divisor restricts to a rational constant there. If a
 further coefficient extension is used to split the
 marked sources, uniqueness of the good abelian model
-makes this residue Galois invariant. The defining
-divisor is integral and principal by the integral
-non-CM argument for the generic elliptic curve. Its
-initial base orders on \(\mathbf P^1_z\) are integers,
-as are the prescribed final orders (only \(82080\)
-at infinity). Consequently the rational base corrections
-have integer powers, and the anchor at \(z=5\) divides
-by a rational constant. No root is needed for this
-choice of the full AA function.
+makes this residue Galois invariant. The [[file:stage-c-integral-frame.org][finite-order lemma]] constructs this rational function
+before evaluating at the cusp. Its comparison with a common tensor power
+on the projective base fixes the order at infinity. The mass \(82080\) at
+infinity is in height units. The function logarithm is \(-7680\) times
+the height.
 [[file:../C1339/report--heights-consolidated.org][Integral principality and normalization]],
 [[file:stage-b-diagonal-anchor.org][Specialization of the signed cycles]],
 [[file:stage-b-limits.org][Product pure limit]].

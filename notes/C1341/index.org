@@ -195,12 +195,30 @@ The supervisor approved the heights draft (=ac430d8f8=) and the Paper B
 update (=018eae5fb=) for release with the enclosures expressly conditional
 as stated in the abstract. The independent frame check may follow release.
 
-* TODO Stage D: independent check of the integral AA frame (stage-c-integral-frame.org)
+* DONE Stage D: independent checks of the three geometric height identifications
 :PROPERTIES:
 :ID: org:01a24400-6a69-736a-9a9f-78f6028b9eb2
 :ADDED: [2026-12-04 Fri 19:20]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 19:59] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
+:END:
 
-Independently verify the passage from the rational tensor frame to an
-ordinary rational function with integral base orders in the
-[[file:stage-c-integral-frame.org][AA-frame argument]].
+The supervisor expanded this gate on 2026-12-04. Obtain a separate
+independent derivation or focused cold referee report for each of the
+following identifications, with its consequences for the regulator.
+
+1. The full projected Fano source in the integral elliptic frame and the common denominator 55,296,000.
+2. The ordinary exceptional-line degree at 11 and the parabolic cup, including the sign of the mixed correction.
+3. The diagonal Gauss orders through bad reduction, including the [[file:stage-c-integral-frame.org][individual integral AA frame]].
+
+Correct local defects and refer any change to a regulator input immediately to the supervisor.
+
+All three focused cold reads recommend acceptance after the local
+clarifications recorded in the [[file:report--stage-d.org][Stage D report]]. The geometric source,
+mixed correction and bad-reduction diagonal orders preserve the height
+matrix. Exact interval arithmetic gives
+\(|\kappa/(R q_0)-1|<3.21\cdot10^{-49}\) using Paper B's central
+vanishing. Exact equality remains open.

@@ -67,7 +67,9 @@ dominates the base, and a component whose generic image
 drops dimension contributes zero by the cycle pushforward
 rule. Consequently \((T_{AA})_\infty=(T_{BB})_0=0\).
 The same cancellations hold for \(D_{ii}=T_{ii}+\iota_*T_{ii}\).
-[[https://grothendiecksga.com/read/sga6/en/X-7.html][Specialization of cycles]].
+The flat closures above give the equality on cycle representatives. For
+specialization over a discrete valuation ring see [[https://doi.org/10.1007/978-1-4612-1700-8][Fulton, Intersection Theory, §20.3]],
+and §6.2 for proper pushforward of refined pullback.
 
 * Specializing the functions and the local means
 :PROPERTIES:

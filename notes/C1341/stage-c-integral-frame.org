@@ -7,11 +7,14 @@
 :END:
 
 Let \(D=T_{AA}+[-1]^*T_{AA}\) on the generic fifth power over
-\(\mathbf Q(z)\), with the full-trace convention. Use the integral
-principality and descent of this divisor from
-[[file:stage-b-diagonal-arithmetic.org][the single-axis construction]].
-Choose a rational function \(f_0\) on the generic fibre with divisor
-\(D\). We show that the particular individual AA frame of the Green
+\(k=\mathbf Q(z)\), with the full-trace convention. The signed addition
+divisor \(T_{AA}\) is homologically trivial, so its line bundle lies in
+\(\operatorname{Pic}^0\). Inversion acts there by minus one. Consequently
+\(\mathcal O(D)\) is geometrically trivial integrally. The divisor descends
+by the full trace. The conjugates of a function with divisor \(D\) differ
+by constants on the proper geometrically integral generic fibre. Hilbert 90
+therefore gives a function \(f_0\) with this divisor over \(k\).
+[[file:../C1339/report--heights-consolidated.org][Signed addition divisor and its homology class]]. We show that the particular individual AA frame of the Green
 calculation can be represented by one rational function. The argument
 uses the following local inputs from the submitted proof.
 
@@ -74,5 +77,4 @@ The type-II value of this \(F\) has absolute value \(|c|\).
 The other hypotheses of the unit reconstruction (bad-prime support,
 arithmetic height bound and measured log interval) remain necessary.
 The lemma supplies the integral exponents required by that reconstruction;
-it introduces no change to the computed entries. This local completion
-has not itself had a further independent review.
+it introduces no change to the computed entries.

@@ -1,0 +1,281 @@
+#+title: Referee report: exceptional-line degree and the mixed cup at eleven
+#+date: 2026-12-04
+
+* Summary and contribution
+
+The submission identifies the ordinary signed exceptional order on the
+positive exceptional line with a parabolic cohomological pairing:
+
+  m = 32 · 3840 · c₊.
+
+Its residue calculation gives c₊ ≡ 144 modulo 11⁹⁰. A separate geometric
+degree bound then determines m = 17 694 720, and the vanishing local
+target offset gives v₁₁(λ_AB) = 1 105 920. In the stated height convention,
+the contribution of this prime to the target-frame correction is positive
+144 log(11).
+
+The substantial contribution is the comparison, not recognition of the
+small integer from a long 11-adic expansion. The argument supplies two
+different boundary controls. Generic residual translates remove actual
+intersections of the effective surface closures. Weighted tropical
+vanishing, followed by component tests and a weight argument, removes the
+possible difference between ordinary closure classes and parabolic lifts.
+The distinction between these statements is essential and is respected in
+the final comparison note.
+
+My assessment of this narrowly scoped claim is favorable. I found no
+demonstrated changed number, sign reversal, or counterexample. Subject to
+the previously established identification of the geometric source forms,
+the final comparison supplies a coherent proof for the actual cycles; it
+does not merely compute a plausible pairing of reconstructed forms. I
+recommend acceptance after the presentational revisions below. These
+revisions should consolidate the argument and its dependencies, rather
+than replace its method or change its numerical conclusion.
+
+* Significance and scope
+
+The comparison resolves a genuine arithmetic ambiguity. Neither a zero
+mixed Haar mean nor an ordinary intersection calculation on the smooth
+open determines the vertical correction on a multiplicative
+compactification. Likewise, an exceptional degree alone does not determine
+the value at a target section passing through a removed point. The
+submission treats both issues separately.
+
+This report concerns the prime eleven and the ordinary/parabolic
+identification. It does not establish that all other prime contributions
+vanish, nor does it independently evaluate the canonical complex Green
+entry. Thus the unconditional conclusion within this scope is the local
+positive 144 log(11) correction. A statement that this is the entire
+target-frame correction also uses the separate results at the other
+primes.
+
+I read the five designated notes, then the toric avoidance,
+orthogonality, filtered-cycle, denominator, trace, residue, degree, and
+relevant normalization inputs. I did not read the task card, earlier
+reviews, triage, drafting history, or target regulator. The detailed
+complex period enclosure and the original global construction of the Fano
+normal functions are upstream inputs, rather than independently
+recomputed results of this report.
+
+* Correctness
+
+** The arithmetic quantity being computed
+
+The blowup calculation is correctly formulated with a signed horizontal
+divisor, including rational-chart terms. For the deck-even generic
+abscissa probe the strict-transform coefficient is zero. Since E₊² = −1,
+the principal-divisor relation gives m = I · E₊ with the displayed sign.
+The target formula includes a separate local length; it is not silently
+absorbed into the exceptional degree.
+
+The replacement by the adapted probe on r⁶ = z + 27 is legitimate at the
+generic exceptional valuation: its residual coordinates remain independent,
+the ramification index is one, and the residual degree is six. The
+pulled-back exceptional self-intersection is consequently −6. The final
+note also checks the strict-transform and base-only horizontal terms.
+These checks are what permit a fresh degree calculation with the adapted
+probe. Genericity on the smooth open alone would not suffice.
+
+The logarithmic identity-vertex argument is materially stronger than a
+calculation along one fixed arithmetic trait. It works over R[[s]] with
+only s in the logarithmic boundary. The source equations uv = s and
+hk = s give the required log-smooth test objects. Adjoining the finitely
+many tropical period equalities preserves group rank and gives special
+images of dimension at most four. Five independent residual abscissae
+avoid those images. The appeal to uniqueness on an arbitrary trait is
+made after using the trait itself as the base, so it does not incorrectly
+assume that the trait is log smooth over the two-dimensional arithmetic
+base. This supports the claimed zero target offset.
+
+The applicable mapping property is indeed for log-smooth test objects over
+a log-regular base; the statement used agrees with
+[[https://arxiv.org/pdf/2007.10792][Holmes–Molcho–Orecchia–Poiret, Theorem 6.11]].
+
+** Ordinary incidence versus parabolic trace
+
+The smooth-open specialization is a statement about proper pushforwards of
+the actual pair-source fundamental cycles, with multiplicities. It is not
+an argument from agreement of supports. The independent probe parameters
+give proper zero-dimensional incidence there.
+
+At the boundary, the adapted subdivision argument applies to each
+effective source before taking signs. On a k-cell the two source loci
+have dimensions at most 2 − k in an orbit of dimension 5 − k. Their
+difference locus therefore has dimension at most 4 − 2k, which is strictly
+smaller. The finite simultaneous avoidance argument does not require
+independent choices of parameters at every point above a cusp: dominance
+for each point and an intersection of finitely many nonempty opens
+suffice. This is an appropriate ordinary-intersection argument.
+
+Disjointness is then supplemented by a distinct cohomological argument.
+If a and b are ordinary closure classes and a_c and b_c are extensions of
+compactly supported lifts, the differences are supported on the boundary.
+The compactly supported extensions restrict to zero there. At each
+boundary fibre, vanishing of the restriction of just one ordinary class
+therefore kills the remaining boundary pairing by the support projection
+formula. Different arguments may supply the vanishing at different
+fibres. There is no requirement that the same source be orthogonal at
+both multiplicative cusps.
+
+For the Tate fibres the submission proves the requisite vanishing using
+the entire weighted tropical cycle of the projected six-node surface.
+The full-period squares with weights 36 and 4 are invariant under
+inversion; the odd projection kills them as weighted cycles. The toric
+component tests retain the orders of the base parameter and residue
+degrees. Their cancellation in the displayed measure integral is the
+reason this tests ordinary refined restriction, rather than an
+unweighted skeleton calculation. Products of toric divisor classes span
+the needed complementary cohomology on a smooth projective toric
+component.
+
+The cited equality between the model measure and the Chern delta-form
+measure is available in
+[[https://arxiv.org/pdf/1406.7637][Gubler–Künnemann, Theorem 10.5]]. Their
+Proposition 8.4 also supports the analytic moment-chart passage used in
+the note. These inputs concern the measure calculation; the conclusion
+for this particular signed surface additionally uses the submission's
+weighted-cycle transport and vertical model functions.
+
+Finally, componentwise vanishing is not automatically vanishing on the
+whole singular fibre. The finite-field weight argument addresses that
+point: positive Čech-degree terms in total degree six have smaller
+weights, whereas the algebraic cycle class has eigenvalue q³. Hence its
+restriction is detected on the components. At the potentially good
+fibres the five odd factors kill relative degree six directly. Together
+these arguments remove the boundary correction in the claimed
+ordinary/parabolic comparison.
+
+** Identification of the forms and normalization
+
+The final note identifies the forms by specializing relative algebraic
+cycle classes on an étale marking chart and then taking the first Leray
+component. This is the correct type of comparison. It avoids treating
+specialization of a complex normal function as a general theorem. The
+cycle-class specialization diagram cited from
+[[https://msp.org/ant/2013/7-3/ant-v7-n3-p02-s.pdf][Chiarellotto–Ciccioni–Mazzari,
+Corollary 1.6.7]] has the stated purpose. The filtered-cycle calculation
+supplies the upstream identification with the full normal-function
+invariant; its filtered qualification matters and should be preserved.
+
+For the signs and factors I obtain the following ledger:
+
+| Operation | Effect |
+|-----------+--------|
+| Five elliptic abscissae | Degree 2⁵ = 32 |
+| Signed group and normalized projectors | N = 3840, once |
+| Incidence with p minus the second cycle | Minus on relative degree five |
+| Moving the second base one-form past relative degree five | Minus |
+| Both signs together | Positive ordered base cup |
+| Inversion norm versus primitive signed quotient | Square relation |
+| Target valuation | v₁₁(λ_AB) = m/16 |
+| Height frame change | +log|λ_AB|/(2N) |
+
+The elliptic frame e = dX/(2Y), f = Xe has Q(e,f) = 1.
+Using dX/Y in both slots would change the fifth-power pairing by 4⁵;
+the submitted computation uses the unit frame. The sixfold sign and the
+negation sign cancel. The norm-square factor belongs in the passage to
+the target valuation, not as an extra factor in m = 32N c₊. Consequently
+
+  (m/16)/(2N) = c₊ = 144,
+
+with positive sign in the target-frame convention.
+
+** Computation and integer extraction
+
+I replayed both
+=bash notes/C1341/stage-b-rigid-cup/replay.sh= and
+=bash notes/C1341/stage-b-degree/replay.sh= successfully. Each invocation
+had a 900-second timeout and a 4 GiB virtual-memory limit. The residue
+replay reproduced the entire certificate, including its checksum checks,
+AA control, 25-digit overlap and opposite sheet. This is independent
+execution of the supplied implementation, not an independent second
+implementation.
+
+The recurrence has divisors 2n − 5 and no zero divisor in the indicated
+odd Laurent sector. The tail estimate
+j − v₁₁((2j + 5)!) ≥ (8j − 5)/10 supplies a genuine finite
+precision bound. The finite congruence, by itself, is not a proof that the
+cup equals the rational number 144.
+
+The separate degree argument supplies
+
+  |m| ≤ 123935208059881234676869421978048318668800.
+
+After the geometric comparison makes the congruence a congruence for
+this actual integer m, the bound isolates m = 17 694 720 uniquely.
+The linear-arithmetic solver verifies this last extraction; it does not
+verify the compactification, source identification, or geometric Bézout
+hypotheses. The submitted documentation is explicit about that boundary.
+
+* Exposition and organization
+
+The final integral-comparison note has the right logical order and states
+the main conclusion early. Its strongest feature is the separation of
+three issues that are easily conflated: avoidance of actual boundary
+incidence, orthogonality of closure classes, and identification of the
+coefficient forms.
+
+The surrounding packet remains difficult to read as a journal argument.
+Several linked notes retain sentences saying that a comparison or
+transport remains to be done, while the final note supplies it. Those
+sentences are intelligible as limitations of the individual lemmas but
+can also read as unresolved limitations of the current theorem. An
+editor should not have to reconstruct which assertion is current.
+
+* Major comments
+
+1. State the final comparison as one proposition with its objects and
+   hypotheses in a single place. Name the smooth open, the common finite
+   cover, the ordinary projected closure classes, the parabolic lifts,
+   and the precise source-form theorem being invoked. The present proof
+   contains these ingredients, but their distribution across the packet
+   makes the actual-cycle identification unnecessarily hard to audit.
+
+2. Promote the boundary orthogonality argument to an explicit lemma.
+   State both stages: zero weighted tropical cycle implies zero
+   component restrictions; purity then gives zero restriction on the
+   whole fibre. Keep the signed-cycle weights, the multiplicities of
+   the model, and the finite-field descent visible. This is central
+   mathematical content, not auxiliary explanation of the replay.
+
+3. Separate the prime-eleven conclusion from the assertion about the
+   complete mixed target correction. The latter must point to the
+   results excluding other primes. Also retain the explicit assumption
+   that the source forms have already been identified with the actual
+   geometric cycles. Neither a successful recurrence replay nor the
+   integer extraction supplies that identification on its own.
+
+These are requests to consolidate and delimit the proof. I do not regard
+them as demonstrated mathematical gaps in the final comparison as read
+together with its cited inputs.
+
+* Minor comments
+
+1. Replace the malformed array displays in the transport note with
+   ordinary tables. The source marking and target Tate period must be
+   immediately legible at both cusps.
+
+2. Put the sign-and-factor ledger adjacent to the final equality. In
+   particular, distinguish the factor six from the root cover, the
+   degree 32 of the abscissa probe, N = 3840, and the norm square.
+
+3. Label the successful low-precision overlap and AA calculation as
+   internal controls, as the residue README already does. The replay
+   undertaken for this review does not change the statement that no
+   second implementation has been supplied.
+
+4. Mark preliminary notes as local lemmas with explicit links to the
+   proposition that discharges their remaining hypotheses. Avoid
+   leaving apparently current statements that the degree is still
+   unknown beside the final exact value.
+
+* Editorial recommendation
+
+Accept this scoped comparison after revision of exposition and dependency
+statements. The main ordinary/parabolic obstacle is addressed by an
+actual boundary argument, and the independent execution checks preserve
+all displayed numerical values. I do not recommend changing 144 or its
+positive sign. My conclusion is not that high 11-adic precision proves
+the result: it is that the geometric comparison, followed by the
+separate integer bound, gives the stated prime-eleven correction once
+the cited geometric-source theorem is in place.

@@ -1,0 +1,323 @@
+#+title: Referee report on the integral filtered lift of the Fano trace
+#+date: 2026-12-04
+
+* Summary and contribution
+
+The proposed argument does give the full filtered infinitesimal invariant
+of the projected two-marking Fano trace, in the stated algebraic de Rham
+normalization, with denominator dividing 55,296,000 in the good Néron
+frame at every Gauss prime. I find no demonstrated numerical change.
+In particular, I do not find an outstanding ordinary-to-filtered
+comparison gap in the argument now supplied.
+
+The essential contribution is the construction of an integral class in
+truncated absolute de Rham hypercohomology before taking the edge map.
+This retains the extension information which would be lost by starting
+with the relative ordinary cycle class, or with the restricted graded
+Griffiths invariant. The construction uses twice the cycle class,
+realized by the third Chern class of its structure sheaf, and an integer
+signed projector sum. The good elliptic model then makes all three
+gauge eliminations integral except for the explicit factors 3, 4 and 5.
+
+This is a conclusion about the canonical derivative, modulo the stated
+Hodge-filtration adjustment and flat-origin ambiguity. It is not a
+calculation of a global Abel–Jacobi lift or its integration constants.
+The denominator theorem also does not, by itself, verify a numerical
+period enclosure or determine a polynomial. Those are separate inputs
+to the reconstruction application.
+
+* Significance and scope
+
+The result is useful because it supplies an arithmetic separation bound
+for a genuine cycle without estimating rational numerators. Its force
+comes from applying an integral construction to the actual cycle;
+there is no corresponding assertion for an arbitrary local horizontal
+normal function. The elementary differential normal form alone permits
+arbitrary holomorphic coefficients. The cycle-class construction is what
+restricts their arithmetic denominators here.
+
+The Jacobian-ring discussion serves an appropriate negative purpose.
+On the projected pencil, the graded test map is the isomorphism
+E₂ ↦ 3E₃ dτ. Its kernel contains no test vector from which one could
+recover the full scalar coefficient. Thus the failure of the adjoint
+route to supply that coefficient is compatible with the successful
+filtered cycle-class argument. The latter does not rely on recovering
+missing information from that zero graded invariant.
+
+My assessment concerns the four assigned notes and the specifically
+linked definitions, connection, differential normal form, primary
+comparison statements and exact certificates needed for this question.
+I did not attempt an independent proof of all the singular-family
+geometry behind the two branch jets, or an independent numerical period
+calculation. Neither is required for the local denominator theorem.
+
+* Correctness
+
+** The integral object is genuinely filtered
+
+In stage-b-filtered-cycle.org, “Integral cycle class before projection,”
+the class is constructed in
+
+  ℍ⁶(D, Ω≥³(D/ℤ)),
+
+rather than merely in H⁶_dR(D/ℤ). This distinction is essential.
+The d log construction already takes values in the first truncation.
+The filtered projective-bundle argument then constructs higher Chern
+classes without factorial divisions: on associated form degrees the
+projective-space generators are the integral powers of the first Chern
+class. Passing to a virtual bundle through a finite resolution does not
+introduce rational coefficients.
+
+The stated resolution exists: the ambient scheme is regular and
+projective over the regular affine base, so it has the resolution
+property and finite locally free resolutions for coherent sheaves.
+An irreducible surface in the generic fifth power has codimension three
+in its closure. For that sheaf the leading Riemann–Roch identity is
+c₃ = 2[Z]. This explains the initial factor 2.
+
+The characteristic-zero comparison is stronger than a bare appeal to
+ordinary Riemann–Roch. The note extends the same cycle to a smooth
+projective compactification, where the map from truncated to full
+de Rham cohomology is injective by Hodge degeneration. The ordinary
+identity therefore holds in the truncated group there, and restriction
+returns the desired identity on the original smooth open. The
+compactification supplies the comparison, while the arithmetic lift was
+already constructed on D. No integral compactification or integral
+resolution of the boundary is being assumed.
+
+The cited Stacks pages support the starting constructions. Tag 0FLE,
+Remark 50.9.2, explicitly gives the first Chern class in the truncation.
+Tag 0FMT states the ordinary projective-bundle formula. The stronger
+filtered formula used here is an argument supplied by the note through
+associated form degrees; it should not be represented as the literal
+statement of 0FMT.
+
+** Vanishing and the edge map hold over the arithmetic local ring
+
+After the integer signed sum, the relative degree-six class vanishes
+over the fraction field: the five individual odd-character projections
+allow only multidegree (1,1,1,1,1), whose total degree is five.
+This is a relative statement; it does not assert that the absolute
+filtered class vanishes.
+
+The torsion-freeness argument is adequate. The relative Hodge groups of
+E⁵ over the discrete valuation ring are free. On the full Hodge-to-de
+Rham spectral sequence the differentials vanish generically, hence
+vanish integrally by induction on the page. For the truncated sequence,
+the comparison to the full sequence is injective on its surviving
+terms at the first page. Induction preserves that injection and forces
+its differentials to vanish as well. The resulting hypercohomology is
+an extension of free modules and is torsion-free. Thus generic vanishing
+of the relative truncated class implies its integral vanishing.
+
+The exact sequence of absolute and relative truncated complexes then
+provides a preimage in F²H⁵_dR(D/R) dt. Its ambiguity is precisely the
+connection image of F³H⁵_dR(D/R). This is the required filtered edge
+class. The integral Künneth decomposition and the tensor-to-symmetric
+quotient preserve both the filtration and connection. The ordinary
+monomial convention sends e⊗⁵ to e⁵; it does not require another
+normalized projector.
+
+** The edge class is the derivative of the full normal function
+
+Saito's Corollary 1 has a filtered version and an associated-graded
+version. The first, with p = 3, n = 0 and i = 1, is the relevant one.
+The vanishing i = 0 component makes the i = 1 class independent of
+splitting. Section 2.4 identifies this construction with the filtered
+extension formulation. These are characteristic-zero comparison
+statements; the arithmetic lattice has been supplied separately by the
+integral construction above.
+
+The accompanying Deligne-cocycle explanation identifies the actual
+Abel–Jacobi extension, rather than an arbitrary element of the same
+cohomology group. On a Betti disc a continued bounding chain gives a
+lift; its derivative represents the filtered edge class, up to a flat
+origin and the derivative of an F³ section. These are exactly the
+ambiguities removed by the canonical gauge. In particular, the text
+does not attempt to identify the full derivative from equality of
+ordinary relative de Rham classes alone.
+
+The Tate convention is consistent with stage-b-trace.org. The algebraic
+elliptic cup pairing for dx/y and x dx/y is 4; its analytically
+integrated pairing is 8πi. The untwisted algebraic cycle class in degree
+six introduces the third Tate factor. Thus the unadjusted analytic
+Abel–Jacobi lift differs by (2πi)⁻³ as stated. This is a normalization
+conversion, not a rational denominator to insert into the bound.
+
+** Application to the actual two-marking source
+
+It is useful to make explicit why the local lemma's integral Y exists
+for this source. The linked Fano-cycle definitions in
+papers/sym5-fano-selmer/sections/02-fano-cycles.tex construct each marked
+surface by a based star of morphisms to the elliptic fifth power, then
+use the Ceresa difference. Let Y₊ and Y₋ denote the two marked surface
+pushforwards, including the indicated elliptic isogeny pushforward.
+Their sum is the field trace of an integral cycle. Proper pushforward
+has integer multiplicities and does not divide by the isogeny degree.
+
+On the odd projected component, inversion acts by −1. Consequently
+
+  ½ Π((Y₊ − [−1]₍∗₎Y₊) + (Y₋ − [−1]₍∗₎Y₋))
+  = Π(Y₊ + Y₋)
+
+at the level of the projected Abel–Jacobi extension and its derivative.
+This is the two-marking convention asserted in stage-b-trace.org. There
+is no residual factor ½ from averaging the two markings. The integral
+input for the local lemma is their full sum.
+
+The paper's π₁-based projector and the signed inversion/permutation
+projector act identically on the relevant degree-five variation; both
+kill relative degree six. The same identification applies to their
+projected filtered extension classes. The generic-fibre change from
+the original elliptic curve to the good Weierstrass model is an
+isomorphism over ℚ(t), not a division of the cycle by its degree.
+Thus it transports the integral cycle multiplicities required by the
+lemma. The equation need not extend as that same isomorphism over every
+Gauss ring: taking the closure on the good model is sufficient.
+
+These observations discharge the application hypothesis. They do not
+require an explicit de Rham cocycle for the Fano surface. The proposed
+construction is an existence-and-denominator proof for that cocycle.
+
+** Gauge elimination and the numerical denominator
+
+In the good basis e = ω_g, f = η_g, a representative of the scaled edge
+class has only W₀ through W₃ components. Subtracting the connection of
+a section in span(W₀,W₁,W₂) removes W₃, W₂ and W₁ in that order.
+The corresponding coefficients are 3b, 4b and 5b. Since b is a unit,
+the divisions accumulated are 3, 12 and 60. The derivation preserves
+every p-adic fractional ideal, so differentiation introduces no further
+p-denominator. The same triangular equations prove uniqueness of the
+remaining W₀ coefficient.
+
+Writing I_g for the canonical coefficient in this frame, the local
+lemma in fact gives
+
+  2 · 3840 · 60 I_g ∈ R₍p₎.
+
+The additional factor 120 used in stage-b-denominator.org is therefore
+conservative under its ordinary symmetric-monomial convention. In
+particular the stated conclusion
+
+  55,296,000 I_g ∈ R₍p₎  for every prime p
+
+follows. Calling that extra factor unnecessary is not a correction to
+the claimed derivative or polynomial; it is only an observation that
+the published bound is larger than needed by this normalization.
+
+For the generalized model, the unit discriminant makes ω_g the
+invariant, hence Néron, differential at the Gauss prime. The Laurent
+calculation for η_g gives an integral Čech representative with a unit
+H¹(𝒪) coordinate, including in characteristics 2 and 3. The short
+Weierstrass equation is used only over characteristic zero. It is not
+being asserted to be an integral good equation at those primes.
+
+The identity b_g = −(dz/dt)/z gives a unit for every Gauss valuation.
+Both numerator and denominator of each claimed Gauss unit have nonzero
+reduction. The exact frame and source identities give
+
+  I_g = −R(z(t))(dz/dt)/(2 · 3⁵ h⁷).
+
+Multiplying by 2 · 3⁵ h⁷/(dz/dt) preserves integrality. Reduction of
+z(t) is nonconstant in every characteristic, hence transcendental over
+the residue field; a nonzero coefficient-reduced polynomial in z
+cannot vanish after this substitution. The bound therefore holds
+coefficientwise for R. Finally P₍∗₎(X) = (X−5)⁵R((5X−729)/(X−5))
+is an integral polynomial substitution in degree at most five, so the
+same common denominator bound transfers to P₍∗₎.
+
+* Evidence checked and limits of the replay
+
+I replayed the following bounded exact checks from the Othello root:
+
+#+begin_src sh
+bash notes/C1341/stage-b-denominator-check/replay.sh
+uv run --with sympy==1.14.0 python notes/C1341/check_branch_trace.py \
+  | cmp - notes/C1341/stage-b-trace.txt
+sha256sum --quiet -c notes/C1341/stage-b-trace.sha256
+#+end_src
+
+All passed. The first replay also verifies its own SHA256SUMS manifest.
+Its algebra checks the generalized equation, discriminant, cover, frame
+change, Higgs coefficient and canonical-source scale. The branch replay
+checks the finite coefficient contraction and the displayed rational
+normalizations. It reproduces 75/64 and −45/64, and the corresponding
+leading coefficient 223948800000 and value 1346200212461322240.
+
+The scripts do not verify Chern-class functoriality, filtered
+hypercohomology, the Abel–Jacobi comparison or the singular-family
+cutoff arguments. Those are mathematical inputs, assessed above where
+needed. The denominator replay reads an existing certified period-error
+record; its success is not an independent certification of that record.
+My affirmative conclusion is the filtered-lift and denominator theorem,
+not an independent numerical reconstruction verdict.
+
+Primary sources consulted for the decisive distinctions were:
+
+- [[https://stacks.math.columbia.edu/tag/0FLE][Stacks, first Chern class]], especially Remark 50.9.2.
+- [[https://stacks.math.columbia.edu/tag/0FMT][Stacks, projective-bundle formula]].
+- [[https://arxiv.org/html/math/0506020][M. Saito, Direct image of logarithmic complexes and infinitesimal invariants of cycles]], Corollary 1 and §§2.1–2.5.
+- [[https://arxiv.org/html/1109.1456][Collino–Naranjo–Pirola, The Fano normal function]], for the Fano difference and the distinction from the restricted graded invariant.
+
+* Exposition and organization
+
+The separation between the filtered local lemma, the all-prime chart,
+the unsuccessful adjoint route and the geometric trace conventions is
+helpful. In particular, the local lemma states its genuine-cycle
+hypothesis and explicitly rejects an unspecified filtered lift as a
+substitute. The comparison paragraph now identifies which version of
+Saito's result is being used.
+
+The application would be easier to audit if the short source identity
+with Y₊ and Y₋ above appeared directly in the denominator note, with a
+link to the defining Fano-cycle equations. Readers should not have to
+reconstruct the cancellation of the Ceresa half from several documents.
+Likewise, “Néron frame” should explicitly mean the good invariant
+differential over each Gauss discrete valuation ring; it should not be
+confused with the original short polynomial differential.
+
+* Major and minor comments
+
+** Major comments
+
+There is no remaining major mathematical objection to the stated
+filtered-lift and denominator claim. In particular, I would not require
+an explicit Fano period or explicit connection lift as an additional
+hypothesis of an argument whose purpose is to bound its denominator
+through the integral cycle class.
+
+The reconstruction application must continue to distinguish this proved
+arithmetic input from its independent analytic and branch-geometric
+inputs. This review supplies no missing validation of those inputs.
+That is a scope boundary, not a demonstrated failure of the denominator.
+
+** Minor comments
+
+1. State the full two-marking integral cycle and the Ceresa-half
+   cancellation in one displayed formula at the point of application.
+2. Say explicitly that 0FMT supplies the ordinary formula and that the
+   filtered refinement is proved by the associated-graded argument in
+   the note.
+3. Replace the tentative phrase “Even if ... an additional factor 5!”
+   by a fixed convention: no additional factor is needed for ordinary
+   monomials, and 120 is deliberately retained as harmless slack.
+4. State in the theorem that I_g is the coefficient with respect to
+   ω_g⁵ dt in algebraic de Rham normalization. This prevents a reader
+   from transporting a denominator claim to a differently scaled frame.
+5. Keep the exact arithmetic replay's input status visible: it consumes
+   the period enclosure but does not prove that enclosure.
+
+* Editorial recommendation
+
+Accept the filtered-lift and denominator argument after minor expository
+revision. Its key comparison is supplied in the appropriate filtered
+category, its arithmetic lattice construction is integral, and the
+all-prime chart and gauge calculation justify the displayed bound.
+The requested revisions clarify the source and normalization rather
+than repair a missing theorem.
+
+No alternative value of a trace, source coefficient or derivative has
+been demonstrated in this review. A smaller available denominator bound
+would not constitute such a numerical change. Conversely, the favorable
+verdict on this arithmetic argument should not be read as independent
+proof of every number in the separate reconstruction application.

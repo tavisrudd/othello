@@ -19,13 +19,11 @@ good-model probe.
 For the multiplicative punctures use \(s^2=z\) near zero
 and \(s^2=1/z\) near infinity. The two marked pencil
 coordinates are as follows.
-\[
-\begin{array}{c|cc|c}
- &t_A&t_B&\text{target Tate length in }v_s\text{ units}\\
- z=0&6/(s-1)&6s/(27-s)&6\\
- z=\infty&6s/(1-s)&6/(27s-1)&2
-\end{array}
-\]
+| Cusp | First marking parameter | Reciprocal marking parameter | Target Tate length in units of v_s |
+|------+-------------------------+------------------------------+------------------------------------|
+| Zero | 6/(s−1) | 6s/(27−s) | 6 |
+| Infinity | 6s/(1−s) | 6/(27s−1) | 2 |
+
 Both lengths follow from the discriminant proportional to
 \((z-5)^6z^3(z+27)^2\), with smooth short scale at zero
 and the change \(X\mapsto X/z^2\) at infinity. In each
@@ -187,13 +185,11 @@ at eleven by proper specialization of the
 surface intersections. The family there has
 smooth Fano sources and based maps to an
 abelian scheme. Applying the formula gives
-\[
-\begin{array}{c|cc}
-  &A&B\\
- z=0&A:\ 15\text{ squares},\ q=6&B:\ 45\text{ squares},\ q=2\\
- z=\infty&A:\ 45\text{ squares},\ q=2&B:\ 15\text{ squares},\ q=2 .
-\end{array}
-\]
+| Cusp | A squares | A slope factor q | B squares | B slope factor q |
+|------+-----------+------------------+-----------+------------------|
+| Zero | 15 | 6 | 45 | 2 |
+| Infinity | 45 | 2 | 15 | 2 |
+
 All pair lattices in the full ambient tropical
 lattice are saturated. For the six-node vectors
 this follows from the five coordinate vectors

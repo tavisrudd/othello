@@ -1,8 +1,7 @@
 #+title: Integral comparison for the exceptional-line degree at eleven
 
-Status: the smooth-open argument below is preliminary. [[file:stage-b-eleven-integral-comparison.org][The compactified comparison]] supplies the separate boundary tests.
-
-The final comparison includes the boundary and is in [[file:stage-b-eleven-integral-comparison.org][the Stage B comparison]].
+This note proves the smooth-open and junction inputs to the
+[[file:stage-b-eleven-integral-comparison.org][exceptional-line comparison]].
 
 On the smooth part of the exceptional line, proper pushforward
 and refined specialization give the actual signed addition
@@ -10,12 +9,9 @@ divisor. Its abscissa intersection uses \(32N\) times the
 ordered pairing, where \(N=3840\). At the junction
 \(z=5\), both chordal smoothing parameters vanish on the
 same divisor upstairs, and the binary and genus-two branch
-discriminants are units at eleven. The unresolved part of
-identifying the whole degree with a parabolic cup is a
-compatible compactification at the four punctures, together
-with a comparison in the algebraic trace convention. A
-coefficient-degree bound gives a finite stopping criterion
-once such a comparison supplies residues of the degree.
+discriminants are units at eleven. The compactified comparison adds the boundary tests at the four
+punctures and identifies the algebraic trace. The integer degree
+bound then makes the residue calculation decisive.
 
 * Smooth specialization and the projection factor
 :PROPERTIES:

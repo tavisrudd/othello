@@ -25,7 +25,9 @@ let \(P_+,P_-\in\mathbf Z[z,W_1,\ldots,W_5]\)
 be the primitive polynomials for the positive
 and negative parts of the horizontal closure of
 \(q_*T_{AA}\). These polynomials have no
-factor in \(\mathbf Q[z]\). Put \(G=P_+/P_-\).
+nonconstant factor in \(\mathbf Q[z]\) because they define horizontal closures.
+Primitivity over \(\mathbf Z\) means coefficient content one. The former
+condition controls geometric base orders, the latter arithmetic content. Put \(G=P_+/P_-\).
 For the individual frame \(F=F^{\rm ind}_{AA}\)
 the inversion norm satisfies
 \[
@@ -37,7 +39,7 @@ The norm has 32 sheets.
 
 At any finite smooth point, including the
 good cover at the chordal point \(z=5\),
-the primitivity of the two polynomials makes
+the absence of a base-polynomial factor makes
 the order of \(G\) zero at the good-model
 Gauss point. The order of \(H\) there is also
 zero by the specification of the individual
@@ -210,8 +212,12 @@ pushforward, with the generic map degree
 included, does not increase degree or
 canonical height. Bound the total number
 of terms by \(2^{30}\), which exceeds
-all ordered markings, signed permutations,
-inversion and chart choices used above.
+the following explicit allowance. There are four pairs of marking signs,
+3840 signed permutations of the second source and at most two global
+inversions. Even allowing 32 abscissa sheets and all pairs of the ten
+Plücker charts of each line Grassmannian gives at most
+\(4\cdot3840\cdot2\cdot32\cdot10^2=98{,}304{,}000<2^{30}\).
+The graph pushforward degree already counts its generic fibre multiplicity.
 The positive and negative projected
 closures each have degree less than
 \(2^{153}\) and canonical height less

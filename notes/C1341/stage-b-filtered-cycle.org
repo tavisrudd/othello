@@ -55,6 +55,8 @@ relation constructs all Chern classes in the indicated truncated
 groups over \(\mathbf Z\). The flag splitting and Whitney formula
 give the classes of virtual bundles as well. Only sums, cup products
 and integral projective bundle decompositions enter this construction.
+The Stacks projective-bundle citation gives the ordinary formula;
+the associated-form-degree argument above supplies its filtered version.
 [[https://stacks.math.columbia.edu/tag/0FLE][Stacks, first Chern class]] ·
 [[https://stacks.math.columbia.edu/tag/0FMT][Stacks, projective bundle formula and projective-space computation]].
 

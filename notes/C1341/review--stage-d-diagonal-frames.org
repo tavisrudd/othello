@@ -1,0 +1,360 @@
+#+title: Referee report on the integral diagonal frames and arithmetic conversion
+#+date: 2026-12-04
+
+* Summary and contribution
+
+This report concerns one identification: the arithmetic interpretation of
+the individual diagonal Green frames, including their orders through bad
+reduction, the existence of an ordinary rational AA function, and the
+one-way norm conversion for BB. My principal sources were
+stage-c-integral-frame.org, stage-b-diagonal-arithmetic.org,
+stage-b-anchor-bound.org, stage-b-diagonal-anchor.org, and
+stage-b-target-content.org, together with their mathematical supporting
+arguments and the bound and separation certificates. I did not consult
+earlier referee reports, the task card, triage or drafting records, or an
+analytic target or regulator calculation.
+
+The central contribution is the construction of an ordinary rational
+function F on the generic elliptic fifth power over Q(z), with divisor
+D = T_AA + [-1]_*T_AA, zero finite base orders in the stipulated sense,
+and restriction one at z = 5. In particular, the type-II restriction at
+z = -27 is a rational number c, rather than merely a rational power of
+a rational number. This distinction is essential for the subsequent
+finite search for its prime exponents. The accompanying arguments
+separate characteristic-zero base orders from arithmetic orders and
+transport the latter to the prescribed target functions.
+
+I find the new finite-inertia integrality argument convincing. It
+addresses the relevant descent question before choosing a normalized
+root. I found no concrete changed numerical value. In particular, the
+displayed eleven-adic BB conversion is arithmetically consistent. The
+remaining qualifications concern the precise status of the BB frame,
+the presentation of the dependencies, and the distinction between a
+conditional separation certificate and verification of its analytic
+input.
+
+* Significance and scope
+
+The problem is substantive. An arbitrary principal divisor determines a
+function only up to a scalar; prescribing logarithmic masses naturally
+produces rational tensor powers; and a mean tropical valuation need not
+be the valuation at a distinguished component. Confusing any two of
+these statements would invalidate recovery of exact unit exponents.
+The submitted construction deals explicitly with all three issues.
+
+The resulting method is useful beyond the immediate example: use
+vanishing of a specialized divisor to force a constant leading term,
+then use tame inertia to establish divisibility of its cover order.
+At a multiplicative fibre, weighted tropical cancellation supplies the
+separate reason that the mean equals an integral component order. The
+method does not claim an automatic integrality theorem for arbitrary
+Haar means, and should not be advertised as one.
+
+This is a referee assessment of this arithmetic component, not an
+independent certification of every final height. The scalar separation
+calculation explicitly requires a numerical cusp enclosure from a
+different argument. I have checked the logical interface and the exact
+separation arithmetic, but have not certified that enclosure here.
+
+* Correctness
+
+** Integral principality and rational descent
+
+The construction needs the integral divisor D, not merely its vanishing
+in rational Chow. The cited Picard argument supplies the right input:
+T is homologically trivial as a divisor, hence lies in Pic^0, and
+inversion acts as minus one on Pic^0. Thus D has trivial line-bundle
+class integrally. Since the full trace and D are defined over Q(z),
+geometric principality descends to a function over Q(z), for example by
+Hilbert 90 applied to its constant Galois cocycle. The rational origin
+also removes any concern about the usual Picard descent obstruction.
+
+For this particular conclusion it is unnecessary to prove the stronger
+claim that T itself is principal by the non-CM intermediate-Jacobian
+argument. The report should make the shorter dependency explicit. I
+found no hidden division by the signed-projector order in the divisor
+D used for the function.
+
+** Finite geometric orders and the comparison with tensor powers
+
+At a finite point of good reduction, the smooth fibre has multiplicity
+one, so the relevant vertical order of f_0 is integral.
+
+At z = 0, integrality of one vertex alone would not prove integrality
+of the mean. The submitted proof uses the stronger statement that the
+weighted first-source specialization is a union of full-period subtori
+through the origin, invariant under inversion. Pairing signed terms
+then kills the tropical diagonal divisor with its multiplicities. The
+periodic potential is constant, and its mean is the order on the
+multiplicity-one neutral component over the original z-trait. The
+marking cover does not change that target component into a ramified
+component. This is the correct reason for integrality in z-units.
+
+At z = 5 and z = -27, the central divisor must vanish as a cycle, not
+merely as a Chow class. The full-trace involution and proper
+specialization argument give precisely this stronger statement. On
+the good cover, if k is the order of the unnormalized f_0, then the
+reduction of s^{-k}f_0 has zero divisor on a proper geometrically
+integral fibre and is a nonzero constant. After an extension of the
+constant field containing the relevant roots of unity, deck inertia
+fixes that constant and f_0, while multiplying s^{-k} by zeta^{-k}.
+Consequently e divides k. The resulting original-coordinate orders
+k/2 and k/6 are integers. This reasoning does not assume the
+integrality it seeks to prove, or assume that a previously chosen
+tensor root is rational.
+
+Multiplying by monic finite-place polynomials to the resulting integer
+powers removes all finite orders. Dividing by the chordal residue
+then normalizes by a rational constant. Comparing a common tensor
+power with the previously specified tensor frame leaves a rational
+base function with zero order at every finite point. Degree on P^1
+and the anchor value force that quotient to be one. This is a valid
+way to identify the frames without assigning an arbitrary mean at
+infinity an integral vertex valuation.
+
+The coefficient 82080 is a height coefficient. The corresponding
+function logarithm carries the factor -7680. Keeping this conversion
+out of the integral base exponents is necessary, and the new lemma
+does so explicitly. The earlier phrase in the arithmetic report that
+the prescribed orders are “only 82080 at infinity” should be replaced
+by an unambiguous statement in height units.
+
+** Arithmetic support and actual Gauss orders
+
+The proper-source argument in stage-b-target-content.org has the right
+dimension count: a special product of two surfaces has dimension at
+most four inside the target fivefold. Proper extension is essential;
+dimension of a generic image alone would not exclude a whole
+codimension-two fibre from its closure. The report correctly includes
+this hypothesis, and explains how regularity and the dual Poincare
+bundle extend the maps.
+
+The deck norm-one argument in that report concerns the mixed frame.
+It cannot set the AA arithmetic order to zero. The diagonal report
+instead supplies the chordal anchor, where the function restricts to
+one and the same support exclusion holds. At primes where the
+chordal comparison is available, this fixes the generic arithmetic
+order of AA. At five the chordal anchor is unsuitable, and the
+type-II chart is used instead. The distinction is mathematically
+necessary and is respected in the argument.
+
+At the type-II chart for p at least five, the displayed discriminant
+d^6 z^3 is a unit at z = -27, since d = -32 there. The kernel used
+for the good quotient is prime to p. The product polarization,
+degree-one coordinate projections, and finite affine orbit restrict
+all trait limits to a fixed finite list of surfaces. This is the
+substantive input that permits the equality v_p(c) = a_p; it does not
+follow merely from good elliptic reduction. The separate chordal
+comparison removes primes at least seven. Thus the stated
+{2,3,5}-support is compatible with the actual arithmetic argument,
+without asserting good reduction of the displayed chart at two or
+three.
+
+At eleven, the common logarithmic charts control affine offsets as
+well as slopes. The identity-vertex calculation fixes the constant
+between two already matched profiles; it does not replace their
+means by their values at the identity. This addresses the principal
+normalization risk. I checked the relevant statements of
+Holmes--Molcho--Orecchia--Poiret, Theorem 6.11, and Molcho--Wise,
+Lemma 4.12.3 and Theorem 4.14.6. They provide the claimed logarithmic
+mapping property and tropical-kernel description under the stated
+log-regular and log-smooth hypotheses. The local source charts and
+their multiplicities remain application-specific inputs, as the
+submission recognizes.
+
+The dyadic and three-adic supporting arguments likewise use support
+control over a whole disk or a fine modular chart, rather than
+equating Gauss orders from good reduction alone. In the three-adic
+chart, z = x^6 U and xy = 3 give the affine interpolation
+a + (b-a)v_3(z)/6. Its midpoint is indeed (a+b)/2. With a = 0 this
+gives b = 2v_3(c), followed by division by 243 under the one-way
+norm. No numerical discrepancy follows from these formulas.
+
+** BB conversion and tensor status
+
+For an isogeny of degree 3^5, the mean logarithm of the norm is 243
+times the mean logarithm of the function. The proof by translating
+over the entire kernel is correct and avoids any assertion about a
+unique preimage of a Gauss point. This gives
+
+  v_11(lambda_BB) = -(7680*82080)/243 - 7680*496/45
+                  = -2678784,
+
+and the height correction -1744/5 times log 11. I independently
+checked both rational equalities.
+
+An ordinary rational AA frame does not by itself make its prescribed
+norm-compatible BB partner an ordinary rational function. Starting
+with a rational BB function B_0, the quotient Nm(B_0)/F_A is a base
+function b. Achieving exact norm compatibility by scalar rescaling
+requires b^{-1/243}; this always makes sense in rational tensor
+powers, but need not be rational. The supporting frame report states
+the corresponding power obstruction. The conversion formulas remain
+valid in rational tensor powers, with rational valuation exponents.
+There is therefore no changed BB number here, but the notation in the
+diagonal arithmetic report should state this status at its first use.
+
+** The unit bound and finite scalar extraction
+
+The identity Nm(F) = H(z)G^2 carries both the 32-sheet norm and the
+factor two from symmetrization. The assertion that H has only the
+finite factor z+27 uses primitivity in Q[z] at good points and the
+constant tropical profile at zero. Integer coefficient primitivity
+alone would not give arithmetic content zero, and should not be
+substituted for this argument.
+
+On z+27 = r^6, the substitution W_j = r^{-4}U_j gives
+6k = -2m. Normalization at z = 5 then gives exactly
+
+  32 v_p(c) = 2(v_p(g_II)-v_p(g_5)) - k v_p(32).
+
+This rational-number identity is useful because it bounds the wild
+prime exponents without asserting good arithmetic reduction there.
+The coefficient bound retains the vertical factor and hence does
+not lose a base scalar in elimination.
+
+I checked the cited arithmetic Bezout, projection, Mahler-measure,
+and coefficient statements in D'Andrea--Krick--Sombra. The use of a
+proper-intersection chain containing the desired dense graph
+component and of effective projected cycles is consistent with
+those results. The generous term allowance should still be recorded
+as an explicit finite product of choices, for easier audit.
+
+I independently ran stage-b-anchor-bound/bound.py with SymPy 1.14.0.
+It reproduced the four-entry maximum
+(102560,102558,748753,748744), the degree bound 2^122, and the
+stronger final exponent bound 2^184. I also independently ran
+stage-b-anchor-separation/check.py with python-flint 0.9.0 and
+obtained an exact match with its certificate. Each run was bounded
+by two minutes and 4 GiB and finished promptly. I did not rerun the
+separate SMT solver or the large Macaulay determinants; the exact
+rational right-inverse check already proves the finite lattice
+exclusion asserted by the separation script.
+
+The separation implication is correctly conditional. If c has
+integer exponents supported on {2,3,5}, each bounded in absolute
+value by 2^184, and
+
+  |h_AA(-27) + 69984 log 3| < 10^-124,
+
+then the certificate forces the exponent triple
+(0,537477120,0). The 7680 conversion is included in its error
+budget, and 7680*69984 = 537477120. The two-prime version requires
+the independently proved dyadic vanishing and the weaker enclosure
+10^-65. Neither certificate establishes the actual cusp enclosure,
+nor determines the sign of c. The sign is immaterial for log|c|.
+
+* Exposition and organization
+
+The mathematical separation between cycles, functions, tensor
+functions, means, and arithmetic component orders is generally good.
+The presentation is nevertheless difficult to referee as a journal
+submission because the proof is distributed across many small reports,
+some of whose introductions describe earlier incomplete states.
+In particular, the diagonal arithmetic report leaves some wild-prime
+orders open in its body while linking later arguments that determine
+them. This is not a mathematical contradiction, but the reader should
+not have to infer the authoritative statement from the order of links.
+
+A single theorem should list the precise normalization of F_A, the
+tensor status of F_B, the definitions of a_p and lambda_ii, and the
+conditional inputs to the unit reconstruction. Its proof can then
+refer to four self-contained lemmas: integral finite normalization,
+arithmetic support, local comparison, and finite separation. That
+would make the dependencies substantially easier to assess.
+
+* Major comments
+
+1. State the ordinary AA function and the norm-compatible BB tensor
+   function in different notation or with an explicit declaration.
+   If ordinary rational BB descent is intended, prove the required
+   power condition. If only its mean and valuation are used, say that
+   rational tensor powers suffice. This is a scope clarification,
+   not evidence that the displayed BB correction is wrong.
+
+2. Collect the unit-reconstruction hypotheses in one proposition.
+   Integrality, prime support, the 2^184 bound, and the cusp enclosure
+   are four distinct inputs. The separation replay verifies the
+   consequence of those inputs; it is not a replacement for any of
+   them. This report leaves the analytic enclosure explicitly outside
+   its certification scope.
+
+3. Present the finite-inertia lemma before using integer cusp
+   exponents anywhere. Its proof is sound in the supplied form, but
+   the earlier sentence asserting integral prescribed orders at
+   infinity is misleading in isolation. Replace it by the finite-order
+   construction and tensor-power comparison, with the -7680
+   conversion written once in a fixed convention.
+
+4. In the final theorem, distinguish established inputs from the
+   application-specific geometric lemmas: weighted tropical
+   specialization at zero, proper support at arithmetic anchors,
+   and the common log charts at eleven. The external theorems supply
+   the formal machinery; their hypotheses do not independently
+   verify those concrete geometries. I found no counterexample to
+   the supplied arguments, but a journal reader needs these lemmas
+   stated in a form that can be cited without reconstructing the
+   chain of reports.
+
+* Minor comments
+
+1. The integral principality of D follows directly from the Pic^0
+   argument; using the stronger non-CM statement about T obscures
+   the shorter proof and introduces an unnecessary dependency.
+
+2. Distinguish “no factor in Q[z]” from “primitive over Z.” They
+   control different valuations. The bound argument currently uses
+   both, correctly, but the shared word “primitive” invites a false
+   arithmetic inference.
+
+3. Give the elementary count behind the 2^30 term allowance. Its
+   size is generous, yet an explicit product of marking, group,
+   inversion, and chart counts would make it reproducible.
+
+4. Prefer a precise cycle-specialization reference in addition to
+   the linked SGA 6 discussion, whose immediate formulation is in
+   K-theory and associated graded groups. The flat-closure and
+   proper-pushforward argument in the text is the relevant reason
+   for equality of actual cycles.
+
+5. Remove statements about whether a lemma has had another review
+   from mathematical exposition. State its hypotheses and proof
+   status instead. Likewise, update older introductions that still
+   describe orders as undetermined when their linked proof is now
+   part of the submission.
+
+* Primary-source checks
+
+The following primary statements were consulted directly, not only
+through the manuscript's summaries:
+
+- D'Andrea--Krick--Sombra, /Heights of varieties in multiprojective
+  spaces and arithmetic Nullstellensatze/, Theorem 2.58,
+  Propositions 2.53 and 2.64, and Lemma 2.32:
+  https://www.numdam.org/item/10.24033/asens.2196.pdf
+- Holmes--Molcho--Orecchia--Poiret, /Models of Jacobians of curves/,
+  Theorem 6.11: https://arxiv.org/html/2007.10792
+- Molcho--Wise, /The logarithmic Picard group and its
+  tropicalization/, Lemma 4.12.3 and Theorem 4.14.6:
+  https://arxiv.org/html/1807.11364
+- SGA 6, Expose X, section 7, on specialization:
+  https://grothendiecksga.com/read/sga6/en/X-7.html
+
+These checks support the cited formal tools; they are not a claim to
+have independently reproduced every incidence calculation or every
+specialization theorem used in the supporting reports.
+
+* Editorial recommendation
+
+I recommend acceptance of this arithmetic identification after a
+focused revision clarifying the BB tensor convention and consolidating
+the theorem's dependencies. I do not see a remaining obstruction in
+the new AA integrality argument, and I found no concrete changed
+number in the reviewed conversions. The exact bound and separation
+replays passed.
+
+This recommendation is limited to the stated component. An
+unconditional exact value for |c| additionally requires acceptance
+of the independent cusp enclosure, and a final height theorem
+requires the other analytic and arithmetic components of that
+theorem. Neither follows from this referee report alone.

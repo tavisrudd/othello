@@ -1,0 +1,120 @@
+#+title: Independent checks of the geometric regulator at 176c2
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a24424-4a7f-7099-ab1a-ee55228e8e71
+:ADDED: [2026-12-04 Fri 19:59]
+:END:
+
+Three independent referees examined the three identifications that connect
+the computed functions to the height pairing of the two Fano generators.
+Each recommended acceptance of the assigned identification after local
+clarification. The proofs and the disposition of those clarifications are
+linked below. All three comparisons preserve the Stage B regulator.
+
+In the normalization of [[file:../C1345/comparison.json][the certified analytic coefficient]], let
+\(\kappa=L''(\operatorname{Sym}^5 E,3)/(2\Omega)\),
+\(R=|h_{AA}h_{BB}-h_{AB}^2|\) for the global heights of Paper B's two
+generators, and \(q_0=1/(2^{13}11^3)\). Combining the reviewed geometry
+with the [[file:report--stage-b.org][branch, period and Green transport]] and the finite-place heights gives
+\[
+                 |\kappa/(R q_0)-1|<5.08\cdot10^{-45}.
+\]
+Using also Paper B's exact central vanishing gives the sharper
+\(3.21\cdot10^{-49}\) upper bound. The resulting interval for \(\kappa/R\)
+contains \(q_0\) in both calculations. These are inequalities for this
+pair of cycles. Rationality of the ratio and its exact equality to
+\(q_0\) remain open.
+
+* Geometric identifications and referee dispositions
+:PROPERTIES:
+:ID: org:01a24424-4a7f-7099-ab1a-ee544ba0102a
+:ADDED: [2026-12-04 Fri 19:59]
+:END:
+
+1. *Integral source.* The [[file:review--stage-d-filtered-lift.org][filtered-lift referee]] accepts the passage from
+   the actual two-marking source to the filtered class. The half-trace
+   cancels the factor two from inversion in relative degree five.
+   The filtered first Leray class gives the full infinitesimal invariant
+   under Saito's first comparison. Gauge elimination in the smooth Gauss
+   model costs the factors 3, 4 and 5. The common denominator
+   \(2\cdot3840\cdot60\cdot120=55{,}296{,}000\) retains 120 as slack.
+   The [[file:stage-b-denominator.org][all-prime application]] now specifies the cycle, frame and differential.
+   The [[file:stage-b-filtered-cycle.org][filtered lemma]] distinguishes the associated-graded argument from
+   the cited ordinary projective bundle formula. The period enclosure
+   and the two geometric branch values enter the subsequent reconstruction.
+2. *Exceptional line at eleven.* The [[file:review--stage-d-exceptional-cup.org][cup referee]] accepts equality of the
+   ordinary degree and the compactly supported pairing for the identified
+   source forms. Avoidance of effective horizontal incidence and vanishing
+   of the restrictions of the signed classes serve separate purposes.
+   The [[file:stage-b-eleven-integral-comparison.org][comparison proposition and boundary lemma]] now specify both, the
+   cover, and all normalizations. The residue gives \(c_+\equiv144\bmod
+   11^{90}\). The independent degree bound isolates the integer
+   \(m=32\cdot3840\cdot144=17{,}694{,}720\); the square norm gives
+   \(v_{11}(\lambda_{AB})=m/16=1{,}105{,}920\). The target correction
+   is therefore \(+144\log 11\). Other prime exclusions are in
+   [[file:report--stage-b.org][the full conversion]]. Lower precision and the AA pairing are internal
+   controls of the residue implementation.
+3. *Diagonal frames.* The [[file:review--stage-d-diagonal-frames.org][diagonal referee]] accepts the [[file:stage-c-integral-frame.org][ordinary AA function]]
+   and the bad-reduction comparisons. Weighted tropical cancellation gives
+   an integral mean at the multiplicative fibre. Inertia at the two good
+   covers forces their vertical orders to be multiples of the ramification
+   degrees. Finite-order normalization therefore constructs the AA function
+   over the original parameter field. The [[file:stage-b-diagonal-arithmetic.org][diagonal proposition]] specifies
+   BB in rational tensor powers and separates integrality, prime support,
+   the arithmetic height bound and the analytic cusp enclosure. Together
+   they give \(|c|=3^{537477120}\), \(v_3(\lambda_{BB})=4423680\) and
+   \(v_{11}(\lambda_{BB})=-2678784\). The absolute value suffices.
+   The [[file:stage-b-anchor-bound.org][height bound]] gives the graph-term count and distinguishes geometric
+   and integer content. The [[file:stage-b-diagonal-anchor.org][specialization proof]] identifies the cycle representatives.
+
+* Numerical comparison and replay
+:PROPERTIES:
+:ID: org:01a24424-4a7f-7099-ab1a-ee53b961b83b
+:ADDED: [2026-12-04 Fri 19:59]
+:END:
+
+The [[file:stage-b-target-height/certificate.txt][height certificate]] encloses the absolute global determinant at
+\(128422088.586074980635318793783315941915482021260578917411262\)
+with radius \(3.89\cdot10^{-52}\). It includes the finite BB term
+\((496/45)\log11\). The independent analytic computation encloses
+\(\kappa\) before using \(R\). For positive endpoint intervals \([a,b]\)
+for \(\kappa\) and \([r,s]\) for \(R\), the signed discrepancy lies in
+\([a/(q_0s)-1, b/(q_0r)-1]\). The checker reads only the two analytic
+input intervals and the height certificate, performs these operations as
+exact rational arithmetic, and checks both signs and strict bounds.
+
+#+begin_src bash
+set -eu
+sha256sum --quiet -c notes/C1341/stage-d-comparison/SHA256SUMS
+sha256sum --quiet -c notes/C1341/stage-b-cusp-anchor/SHA256SUMS
+python3 notes/C1341/stage-d-comparison/check.py | diff - notes/C1341/stage-d-comparison/certificate.txt
+#+end_src
+
+The three commissioned reads used separate fresh contexts and their
+respective proof packets. The filtered referee replayed the denominator
+and normalization arithmetic. The cup referee repeated the residue,
+sheet and degree checks. The diagonal referee replayed the coefficient
+bound and exact lattice exclusion. The latter takes an independent
+cusp enclosure as input. Its [[file:stage-b-cusp-anchor/direct-ball-certificate.txt][direct ball transcript]] gives an upper bound
+below \(9.96\cdot10^{-133}\), while the exclusion requires only
+\(10^{-124}\). The current pass verified that transcript's manifest.
+The branch degenerations, full analytic cusp transport and Paper B's
+central vanishing are imported from their proof records. The local
+calculations cited here do not constitute three independent implementations
+of the entire height computation.
+
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a24424-4a7f-7099-ab1a-ee5225135125
+:ADDED: [2026-12-04 Fri 19:59]
+:END:
+
+| Question | Disposition |
+|----------+-------------|
+| Could a hidden trace divisor change the reconstructed branch polynomial? | The common denominator applies to the full signed cycle. Its separation uses the prior period estimate. |
+| Could an intersection at a removed fibre change the mixed sign or integer? | The effective-cycle and boundary-restriction comparisons give the ordinary degree for these two sources. The norm square and ordered cup fix the sign. |
+| Is it legitimate to bound integer exponents for a tensor frame? | The AA construction gives an ordinary rational function before integer separation. The BB calculation needs only its one-way norm in rational tensor powers. |
+| How much work does the numerical agreement do in the proof? | It enters only the final interval comparison. None of the three geometric identifications uses that agreement. |
+| What would prove equality? | One would need independent arithmetic control, such as an exact leading-term formula or a rationality theorem with an effective denominator bound separating the candidates. |

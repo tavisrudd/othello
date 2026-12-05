@@ -19,6 +19,37 @@ The target mixed archimedean height is the canonical Green entry plus
 multiplicative boundary. Knowing its mean, or the valuation of a
 function at one torus point, would leave a boundary term unaccounted for.
 
+* Exceptional-line comparison proposition
+:PROPERTIES:
+:ID: org:01a2441f-9c08-7662-9284-ab07946b40d6
+:ADDED: [2026-12-04 Fri 19:54]
+:END:
+
+Let \(U=E_+\setminus\{0,5,-27,\infty\}\), where \(E_+\) is the exceptional
+line above \(u\equiv7\). Use the finite cover given by \(r^6=z+27\),
+then a common splitting cover for the generic point probes and source
+markings and the toroidal refinement at both Tate fibres. Traces on each
+cover are divided by its degree. Assume the actual projected source
+forms in the good elliptic frame are the two first Leray classes from the
+[[file:stage-b-filtered-cycle.org][filtered cycle calculation]], with the normalization and polynomial of
+[[file:stage-b-trace.org][the geometric branch traces]] and [[file:stage-b-denominator.org][the reconstruction]]. Let
+\(a,b\) denote the classes of the ordinary projected closures on the
+compactified sixfold, and \(a_c,b_c\) the zero extensions of their
+parabolic lifts with compact support. For these classes the ordinary
+signed probe degree is \(m=32N c_+\), \(N=3840\). Consequently the
+prime-eleven part of the target-frame correction is \(+144\log 11\).
+The exclusions at the other primes are separate inputs to the
+[[file:report--stage-b.org][total mixed frame conversion]].
+
+| Passage | Multiplier or sign |
+|---------+--------------------|
+| Sixth-root base cover | Horizontal intersection upstairs is \(6m\); trace is divided by 6. |
+| Five abscissae on each fibre | \(2^5=32\) point sheets. |
+| Signed sum to projected cup | \(N\) once, by self-adjointness and idempotence. |
+| Inversion on five odd factors and passage of a base one-form through relative degree five | Two minus signs give the positive ordered cup. |
+| Inversion norm of the primitive function | Square, giving \(16v_{11}(\lambda_{AB})=m\) after the zero target-offset lemma. |
+| Height coefficient | \(v_{11}(\lambda_{AB})/(2N)=c_+\). |
+
 * The two arithmetic probes
 :PROPERTIES:
 :ID: org:01a243e8-7a29-773e-9889-4a498d0aa8d5
@@ -193,6 +224,24 @@ supported differences split over the disjoint fibres. Their pairing
 on each fibre is zero by restriction of the other argument and the
 support projection formula. Pairings of the compactly supported lifts
 with either boundary difference vanish as well.
+
+* Boundary orthogonality lemma
+:PROPERTIES:
+:ID: org:01a2441f-9c08-7662-9284-ab060d296997
+:ADDED: [2026-12-04 Fri 19:54]
+:END:
+
+For the signed source pair above, at least one projected closure restricts
+to zero in degree six on each removed fibre. For a split regular toric
+fibre with reduced normal-crossings boundary, vanishing of the signed
+weighted tropicalization implies zero restriction to each toric
+component: test against pairs of toric divisors with their model
+intersection multiplicities. For an algebraic cycle defined over a finite
+residue field, these component tests detect its weight-six restriction
+on the whole fibre. Extensions of the parabolic lifts restrict to zero
+on the boundary. The support projection formula therefore gives
+\(\int a\smile b=\int a_c\smile b_c\). The vanishing argument and the
+boundary-avoidance argument for effective sources serve distinct purposes.
 
 At a potentially good fibre the degree-six restriction vanishes:
 five odd elliptic factors require total relative degree five. At a

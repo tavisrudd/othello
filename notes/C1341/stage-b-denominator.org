@@ -129,6 +129,23 @@ transcendental element \(\bar z(t)\).
 :ADDED: [2026-12-04 Fri 18:18]
 :END:
 
+Here the integral surface cycle is the full trace. If \(Y_s\) is the
+proper pushforward of the based marked surface, including the indicated
+elliptic isogeny, then the projected source in the filtered degree-five
+summand is
+\[
+ \tfrac12\Pi(1-[-1]_*) (Y_s+Y_{-s})=\Pi(Y_s+Y_{-s}).
+\]
+This equality concerns the source class: simultaneous inversion acts by
+\(-1\) on the five odd factors. The unprojected sum descends integrally
+by finite pushforward from the marking cover. Pulling it back along the
+rational \(t\)-cover and transporting by the generic elliptic isomorphism
+still gives an integral cycle to which the filtered lemma applies.
+In that lemma \(I_g\) is the coefficient of \(\omega_g^5\,dt\) in algebraic
+de Rham normalization; \(\omega_g\) is the invariant differential of
+the good elliptic scheme over each Gauss discrete valuation ring.
+[[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][Definitions of the projector and marked Fano cycles]].
+
 The local lattice needed here is a filtered one. Let \(\mathcal X\)
 be the fifth power of the good elliptic scheme over \(R_p\),
 and close the unprojected cycle in this regular scheme. Its
@@ -160,8 +177,8 @@ relative cohomology is free, and respects the filtration by
 the Hodge Künneth decomposition and degeneration. Keep its
 \((1,1,1,1,1)\) component. Passing to the symmetric quotient
 of this tensor of five integral elliptic lattices is integral.
-Even if the normalized symmetric tensor conventions introduce
-an additional factor \(5!\), one can clear it explicitly.
+With ordinary symmetric monomials this quotient introduces no further
+denominator. The factor 120 in the reported common bound is slack.
 
 The required comparison identifies the filtered Chern class of
 the actual cycle under this sequence, modulo \(\nabla F^3\),
@@ -187,3 +204,6 @@ denominator for the canonical coefficient over every
 source identity can only improve this bound for \(R(z)\).
 The monic \(z\)-coefficient intervals are not needed for
 this denominator argument.
+
+The replay takes the period enclosure as input. Its reproduction of the
+raw coefficient cutoff checks the ensuing inequality only.

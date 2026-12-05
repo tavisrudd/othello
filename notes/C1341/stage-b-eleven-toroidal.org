@@ -10,8 +10,7 @@ the nodal target factors through a locus of relative dimension at most
 four at \(11=s=0\). Here \(s^2=z\) is the marking cover. The
 identity-vertex probe has five algebraically independent residual
 abscissae and avoids all these images. The resulting formula is
-\(16v_{11}(\lambda_{AB})=I\cdot E_+\). The integral exceptional-line
-degree still needs a calculation or a comparison theorem.
+\(16v_{11}(\lambda_{AB})=I\cdot E_+\). The [[file:stage-b-eleven-integral-comparison.org][compactified comparison]] computes the remaining integral degree.
 
 * Source and target over the arithmetic cusp
 :PROPERTIES:
