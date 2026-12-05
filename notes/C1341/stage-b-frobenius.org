@@ -1,0 +1,149 @@
+#+title: Frobenius bound for the rational Fano line
+
+On the plus parabolic space \(K_+\), geometric Frobenius at \(7\)
+has a simple eigenvalue \(7^3\). This bounds the image of
+\(\mathbf Q\)-defined algebraic cycle classes in \(K_+(3)\) by one
+dimension. The full-trace Fano class gives a nonzero such class by
+C1333. The polynomial factor at \(-7^3\) is also simple. The other
+eight roots have 7-adic valuations different from three.
+[[file:../C1333/report--differential-and-fibre.org][Fano class]],
+[[file:stage-b-frobenius/README.md][Exact Frobenius replay]].
+
+* Local factors and specialization
+:PROPERTIES:
+:ID: org:01a2438f-d206-7025-914c-b87a4d970537
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+Compute on the \(z\)-line with \(\mathscr V=\operatorname{Sym}^5
+R^1\pi_*\mathbf Q_3\), where the short elliptic model has
+\[
+ A=-27(z-5)^2(z+27)(z+243),\qquad
+ B=54(z-5)^3(z+27)(z^2-486z-19683).
+\]
+This is the untwisted deck-invariant summand of the pullback
+to the \(u\)-line, using the actual target elliptic model
+already twisted by \(z-5\). Its excluded sections
+\(0,\infty,-27,5\) are distinct modulo seven. The discriminant
+orders and short coefficients give types \(I_3,I_1,II,I_0^*\)
+respectively, in characteristic zero and seven. The fibre at
+\(5\) becomes good after untwisting by \(z-5\). The fibre at
+\(-27\) becomes good after the tame order-six base change. On
+elliptic cohomology the inertia eigenvalues there are primitive
+sixth roots, so their odd fifth symmetric power has no invariants.
+At \(5\) inertia acts as minus the identity, again with no
+fifth-power invariants.
+
+For a cusp whose reduction is \(y^2=(x-a)^2(x+2a)\), the
+quadratic character of \(3a\) gives the split sign of the
+nodal tangents. At \(0\) the reduction is
+\(y^2=(x-4)^2(x+1)\) over \(\mathbf F_7\). Here \(3a=5\)
+is nonsquare and the invariant line has trace \(-1\).
+At infinity the scaled coefficients tend to \(-27,54\),
+giving \(y^2=(x-3)^2(x+6)\). The tangent coefficient \(9\)
+is square, so the stalk trace is \(+1\). On the fifth symmetric
+power the unipotent inertia block has one invariant line
+with the same sign. Thus the two cusp contributions over
+\(\mathbf F_{7^k}\) are \((-1)^k\) and \(1\).
+[[file:../C1307/report--elliptic-factor.org][Elliptic model]],
+[[https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=212][Silverman, VII.5]].
+
+For the specialization comparison use \(\mathbf Q_3\)
+coefficients. The model is an elliptic scheme over the complement
+of the four disjoint sections on \(\mathbf P^1_{\mathbf Z_7}\).
+The reduction of its rank-two representation on
+\(\mathbf Z/3^n\) has image of order dividing
+\(48\cdot3^{4(n-1)}\), prime to seven. The same holds for the
+symmetric fifth power. Prime-to-seven tame specialization of
+the smooth marked projective line identifies the geometric
+fundamental group quotients and their boundary inertia in the
+two fibres, compatibly with the residue Galois action.
+A degree-one cocycle with coefficients modulo \(3^n\) is encoded
+by a homomorphism into the semidirect product of this finite
+representation image with the additive coefficient module.
+That product still has order prime to seven. Thus degree-one
+cohomology is computed on this same quotient. Parabolic
+cohomology is the kernel of restriction to the boundary
+inertias and specializes as well after passing to
+\(\mathbf Q_3\). In particular the characteristic-zero
+representation is unramified at seven and has the Frobenius
+calculated here.
+[[https://grothendiecksga.com/read/sga1/en/XIII.html][SGA 1, Exposé XIII]].
+
+* Count and characteristic polynomial
+:PROPERTIES:
+:ID: org:01a2438f-d206-7025-914c-b8790c962422
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+There are no global invariants or coinvariants since a local
+inertia element acts as minus the identity. The tame
+Euler characteristic of \(j_*\mathscr V\) is
+\(6(2-4)+1+1=-10\), so only \(H^1\) remains and has dimension ten.
+At a smooth parameter over \(\mathbf F_q\) with \(q=7^k\),
+let \(a_z=-\sum_x\chi(x^3+Ax+B)\). The two elliptic
+Frobenius eigenvalues have sum \(a_z\) and product \(q\).
+Their fifth symmetric power has trace
+\(a_z^5-4qa_z^3+3q^2a_z\) by the elementary symmetric-power
+recurrence. The trace formula gives
+\[
+ \operatorname{Tr}(\operatorname{Frob}_7^k\mid K_+)
+   =-\left(\sum_{\mathrm{smooth}\ z}
+      (a_z^5-4qa_z^3+3q^2a_z)+1+(-1)^k\right).
+\]
+The count uses native Ergodis at \(k=1,2\) and independently
+checks those sums in the polynomial-basis implementation
+used for \(k=3,\dots,6\). The latter certifies each quotient
+field by an orbit of length \(7^k-1\) through its nonzero
+residues. It sums once per Frobenius orbit of smooth
+parameters, multiplying by the orbit length, as the point
+count is invariant under conjugation. All arithmetic is exact.
+[[https://kskedlaya.org/weil-cohom/Weil-cohom-18.html][Trace formula and weights]],
+[[file:stage-b-frobenius/certificate.txt][Integer certificate]].
+
+The first six traces give the first seven coefficients of the
+monic characteristic polynomial by Newton identities.
+Parabolic Poincaré duality pairs inverse eigenvalues with
+product \(7^6\). For descending coefficients \(c_j\) this
+gives \(c_j=\epsilon\,343^{2j-10}c_{10-j}\), where
+\(\epsilon\) is the determinant sign. The middle coefficient
+\(c_5\) vanishes. The sixth moment resolves the sign because
+\(c_6=-343^2c_4\ne0\). The resulting polynomial factors as
+\[
+ (X-343)(X+343)\bigl(
+ X^8-522X^7+141332X^6-18194022X^5-2949033738X^4
+ -2140508494278X^3+1956216802691732X^2
+ -850031898109254378X+191581231380566414401\bigr).
+\]
+The residual coefficients have valuations
+\(0,0,0,1,3,7,12,18,24\) in descending order.
+Their successive differences are nondecreasing, giving root
+valuations \(0,0,1,2,4,5,6,6\). This also certifies
+that the octic has no eigenvalue of the form \(343\zeta\)
+for any root of unity \(\zeta\).
+
+* Consequence and limit
+:PROPERTIES:
+:ID: org:01a2438f-d205-75e9-ad56-efde8d073fc9
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+The projected cohomology class of a cycle defined over
+\(\mathbf Q\) is fixed by the global Galois action after
+the third Tate twist. At seven it must lie in the single
+\(343\)-eigenspace before twisting. This is a bound on the
+space of projected cycle classes in cohomology. It makes no
+assertion about the kernel of the cycle class map. For cycles
+defined over a number field, the analogous local bound at
+a place over seven is one when the residue degree is odd and
+two when it is even. This follows from the same two simple
+roots and the exclusion of further roots of unity by slopes.
+
+The Frobenius bound is independent of the Cartier
+reconstruction. It establishes uniqueness of a rational
+cycle-class direction in this summand once C1333 gives a
+nonzero class. It does not map the proposed polynomial into
+the Frobenius eigenspace or determine its rational scale.
+A comparison with the algebraic de Rham realization of that
+line, or evaluation of the actual Fano class, is still
+needed to certify the proposed polynomial direction.

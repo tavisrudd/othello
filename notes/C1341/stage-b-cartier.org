@@ -1,0 +1,69 @@
+#+title: C1341 Stage B — Cartier recovery of a candidate Fano differential
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a2438f-d1ee-73a7-bcf0-06f0610b1285
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+Forty-two prime fields give two independent linear conditions each on the six coefficients of the source. The shortest primitive vector in the resulting integer lattice, written in the z-coordinate, gives
+\[
+ C(z)=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875 .
+\]
+It passes twenty additional prime tests, computed independently by point counting. In the polynomial gauge of Stage A the corresponding direction is
+\[
+ (X-5)^5 C((5X-729)/(X-5))=-2048\,B(X),\qquad X=u^2,
+\]
+where the coefficients of B in ascending order are
+\[
+ (373173515883,-81792651339,5605905150,-170203750,2214375,-9375).
+\]
+Thus the independent prediction for the geometric branch ratio is \(B(27)/[X^5]B=3756997728/625\). This recovery determines a candidate line. Any nonzero scalar multiple has the same Cartier constraints.
+
+[Proved about the searched lattice.] Every linearly independent solution in the training lattice has Euclidean norm at least \(2496822083870001201907104396730\) in the z-coordinates. The full coefficient box of height \(10^7\) contains eleven solutions, the multiples from −5 through 5 of the displayed primitive vector. [[file:stage-b-smt.org][Exact inverse bounds and SMT-LIB2 replay]].
+
+* Why Cartier gives a test of this particular form
+:PROPERTIES:
+:ID: org:01a2438f-d1ee-73a7-bcf0-06efec249654
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+Over a smooth affine open of the base, projected Leray identifies the degree-six cycle class on the total space with the class of the differential of the normal function. The five odd elliptic projectors retain only relative cohomological degree five. The base has dimension one, and affine de Rham cohomology has no degrees above one. In Tate-normalized algebraic de Rham coordinates the filtered class and the gauge elimination are defined over the field of definition of the cycle. Equivalently the polynomial-coordinate isomorphism in [[file:parabolic.org][the Stage A filtered computation]] is obtained from the algebraic connection over that field; its scalar extension is invertible. This gives rational projective coefficients for the rational full trace. A common period convention for the complex normal function affects their scalar.
+
+The class has a representative on the total space proportional to
+\[
+ \Omega=\frac{P_*(X)}{X-27}\,dX\wedge
+                  \frac{dx_1}{y_1}\wedge\cdots\wedge\frac{dx_5}{y_5}.
+\]
+Indeed these differentials times the base form lift the relative degree-five class; adding a base differential to any lift changes the wedge by zero. Restrict to the absolute function field of the total space. The algebraic cycle misses its generic point, so its de Rham class vanishes there. Thus the form has a rational primitive in the absolute de Rham complex. Spreading a primitive and a rational scaling out over the integers proves the following necessary condition at almost all primes. The argument does not provide the exceptional list for the unknown primitive.
+
+In characteristic \(p>5\), \(p\ne11\), the indicated Weierstrass chart is separable over the six independent coordinates \(X,x_1,\ldots,x_5\), which form a p-basis in its function field. Write \(F=x^3+Ax+B_0\) for the Stage A model and \(H_p(X)=[x^{p-1}]F^{(p-1)/2}\). In each elliptic factor use \(1/y=F^{(p-1)/2}/y^p\). Cartier kills exact top forms, and only the coefficient of \(x^{p-1}\) can survive since the numerator has degree less than \(2p-1\) in x. The remaining test is
+\[
+ [X^{jp-1}]\,P_*(X)\frac{H_p(X)^5}{X-27}=0,\qquad j=1,2.
+\]
+At \(X=27\) both short coefficients vanish, so \(H_p(27)=0\). The degree after division is at most \(5(p-1)/2+4\), which excludes a third condition. Vanishing of these two coefficients is also sufficient for Cartier to kill this particular rational top form in characteristic p. It concerns generic-field exactness in that characteristic. It need not identify a cycle or certify the characteristic-zero Fano source.
+
+* Reconstruction and independent verification
+:PROPERTIES:
+:ID: org:01a2438f-d1ee-73a7-bcf0-06ee7f656598
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+The prime sample consists of the primes from 7 through 317 except 11. The native Ergodis null-space routines impose successive prime constraints in the current integral basis, giving their complete simultaneous congruence lattice by the Chinese remainder theorem. At each prime, lift a reduced null-space basis and append p times the nonpivot coordinate vectors. This gives an integral basis of the full inverse image: reduce any candidate modulo p, remove its pivot coordinates using the lifted rows, and use the spare p multiples for the remaining coordinates. We use fplll's proved integer LLL mode for re-basing; the Ergodis finite-field matrix driver has no integer lattice-reduction interface. The exact lower bound uses rational Gram–Schmidt on the final basis, taking the minimum orthogonal length after the first row. The last nonzero basis coefficient of any independent integer solution has absolute value at least one.
+
+The verifier recomputes \(H_p\) in the original z-model for *every* prime in the sample. It counts quadratic characters of the specialized cubics for every residue z and uses degree at most \(p-1\) to interpolate. It divides \(H_p(z)^5\) by \((z-5)(z+27)\), as follows directly by changing X back to z in the top form. It checks every possible Cartier coefficient on the candidate, and on the six lattice basis vectors at every training prime. It independently checks the lattice determinant against the product of the 42 local indices. The analytic, geometric and arithmetic scale of the actual Fano cycle plays no role in these checks.
+
+There is no established upper bound here for the height of the true primitive polynomial, and the rational primitive giving the almost-all-primes theorem has not been exhibited. The uniqueness bound applies exactly to the sampled congruence lattice. The separate simple Frobenius eigenvalue at seven restricts the dimension of the rational algebraic cycle space; it does not identify an eigenvector in these polynomial coordinates. [[file:stage-b-frobenius.org][Arithmetic eigenspace]].
+
+* Replay
+:PROPERTIES:
+:ID: org:01a2438f-d1ee-73a7-bcf0-06ed12e3ffe4
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+From the Othello root use the compiler of the Ergodis Nix shell and fplll 5.5.0:
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#fplll -c bash notes/C1341/stage-b-cartier/replay.sh
+#+end_src
+The compatible fplll executable may instead be supplied through the FPLLL environment variable. The manifest under [[file:stage-b-cartier/SHA256SUMS][stage-b-cartier/]] pins the driver, generators, independent verifier, replay and candidate lattice. Finite-field rank and null space use Ergodis; unbounded integer and rational arithmetic handles polynomial coefficient extraction, determinant and index checks. No Sage computation enters the bundle.

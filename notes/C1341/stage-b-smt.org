@@ -1,0 +1,81 @@
+#+title: Bounded lattice exclusion using Ergodis SMT-LIB2
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a2438f-d1f9-7339-aa3a-a80ba34cdd6d
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+For the six integer row vectors in the [[file:stage-b-cartier/certificate.json][Cartier lattice certificate]],
+let x = kB, k ∈ Z⁶. In the coefficient box |x_j| ≤ 10,000,000, precisely
+11 vectors survive: the integer multiples k₀b₀ with −5 ≤ k₀ ≤ 5. Here
+b₀ = (1366875, 1792125, 278550, 13810, 287, 1). This is a statement about
+the recorded lattice and the specified box. The separate Cartier computation
+must establish that this lattice is the correct one for its congruences; it
+is not reproved by the SMT query. The existing norm lower bound is stronger
+as a global size statement.
+
+* Exact reduction and solver checks
+:PROPERTIES:
+:ID: org:01a2438f-d1f9-7339-aa3a-a80a7ede7405
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+Direct SMT input of 30-digit basis coefficients is unnecessary. The
+[[file:stage-b-smt/check.py][standalone exact checker]] computes B⁻¹ using rational Gaussian elimination
+and verifies BB⁻¹ = I exactly. For i = 1,…,5 it writes the ith column of
+B⁻¹ as n_i/d_i with d_i > 0 and checks the exact integer inequalities
+
+  2 H Σ_j |n_ji| < d_i,      H = 10,000,000.
+
+Since k_i = Σ_j x_j n_ji/d_i, every boxed vector has |k_i| < 1/2. The
+recorded [[file:stage-b-smt/certificate.json][integer inverse certificate]] supplies the numerators, denominators and
+bounds for independent inspection. The script checks the entire inverse
+identity and those inequalities, so this reduction itself already proves
+k₁ = ⋯ = k₅ = 0 by integrality. It checks that ±5b₀ are in the box, ±6b₀
+are outside, and a deliberately altered inverse column fails the identity.
+
+The generated [[file:stage-b-smt/box.smt2][SMT-LIB2 input]] supplies the exact implied integer side
+conditions −1 ≤ 2k_i ≤ 1 and the second-coordinate box inequality. Actual
+Ergodis CDCL(T) returns, in order:
+
+| Query | Result |
+|-------+--------|
+| Some k₁,…,k₅ is nonzero | unsat |
+| k₀ = 5 | sat |
+| k₀ = −5 | sat |
+| k₀ = 6 | unsat |
+| k₀ = −6 | unsat |
+
+The satisfiable cases are also checked against all six original coordinates
+by exact arithmetic; they are not merely models of a relaxed query. The SMT
+frontend independently verifies the satisfiable models. Its current
+=check-sat= implementation does not invoke the available independent result
+verifier on the unsatisfiable branch and does not expose an UNSAT proof in
+this interface. Accordingly these UNSAT outcomes are solver results, not
+independently checked proof traces. The separate exact inverse argument above
+is a complete independent proof of the same exclusion.
+
+* Replay and scope
+:PROPERTIES:
+:ID: org:01a2438f-d1f9-7339-aa3a-a80931da1417
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+From the Othello checkout run
+
+#+begin_src sh
+bash notes/C1341/stage-b-smt/replay.sh /path/to/ergodis
+#+end_src
+
+The path is optional if the local shared debug executable is present. The
+replay checks the SHA-256 manifest, regenerates and compares all inverse
+certificate data and SMT text, and runs the solver. The completed run used
+the existing Ergodis executable with SHA-256
+=c97c54e8fc8c4050c708c5befbbf9f50c6bd0a4572d2b405e42007cb24ae62ba=;
+this identifies the local executable and is not a claim about its source
+revision. Source inspection of =crates/ufidl/src/smtlib.rs= establishes the
+frontend verifier limitation. No new Rust code or solver build was needed.
+The certificate and replay are task-owned local artifacts awaiting the
+coordinator's integration and commit.

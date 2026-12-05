@@ -1,0 +1,117 @@
+#+title: Stage B Jacobian-ring route to the projected normal function
+
+Rank-two cubic deformations span the ambient tangent space, including
+the icosahedral pencil direction. Their adjoint evaluations have zero
+projected test space on the pencil. An exact replay checks both the span
+and the rank-five pencil tangent at the same smooth cubic in two
+characteristics. The route supplies no inhomogeneous period coefficient.
+
+* The adjoint functional and the tangent span
+:PROPERTIES:
+:ID: org:01a2438f-d212-74ef-a97c-d15cdf31953c
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+Let \(R\) be the Jacobian ring of a smooth cubic \(F\) in \(\mathbf P^4\).
+The cubic deformation space is \(R_3\). Equation (13) of
+Collino–Naranjo–Pirola defines a functional on the kernel of
+\[
+ \gamma:T\otimes H^{3,2}(J(F))\longrightarrow H^{2,3}(J(F)).
+\]
+For a rank-two \(\xi\), let \(\omega_1,\omega_2,\omega_3\) span the
+kernel of multiplication by \(\xi\) from \(R_1\) to \(R_4\).
+Lemma 5.7 gives kernel tensors
+\(\xi\otimes(\omega_1\wedge\omega_2\wedge\omega_3)\wedge\beta\)
+for \(\beta\) of type \((0,2)\). Theorem 5.8 integrates the adjoint
+of the three lifted forms against \(\beta\) on the Fano surface.
+The individual lifts to the infinitesimal cotangent extension
+require the three products \(\xi\omega_i\) to vanish.
+Proposition 5.9 gives nonzero ambient examples.
+[[https://doi.org/10.1016/j.matpur.2012.01.006][Collino–Naranjo–Pirola, Lemmas 3.1–3.4 and 5.6–5.7, Theorem 5.8 and Proposition 5.9]].
+
+[Proved] By Macaulay duality, \(R_3=R_2^\vee\). Its matrix on \(R_1\)
+evaluates the functional on pairwise products. The five polar quadrics
+\(F_j=\partial_j F\) span the degree-two Jacobian ideal \(J_2\)
+and have no common zero. The polar map \(f=[F_0:\cdots:F_4]\) is
+finite and surjective. Its pullback of \(\mathcal O(1)\) is ample,
+which precludes a curve in a fibre. It is separable in characteristic
+zero. In the target chart with coordinate \(j\) nonzero, any two
+distinct projective points \(v,w\) in one fibre give a functional
+\[
+ \lambda_{v,w}(q)=q(v)/F_j(v)-q(w)/F_j(w).
+\]
+This annihilates \(J_2\). Its symmetric matrix is a difference of
+two nonzero scaled rank-one tensors with independent images, so
+it has rank two. If \(q\) annihilates all these directions,
+\(q/F_j\) has the same value under all embeddings in the generic
+separable fibre and hence descends to the base function field.
+The descended functions on the target charts give a rational
+section of \(\mathcal O(1)\) whose pullback is \(q\). A pole
+would pull back to a pole over a divisor, so the section is
+regular by normality. Then \(q\) is a linear combination of the
+\(F_j\). This proves that genuine rank-two directions span
+\(R_3\) for every smooth complex cubic.
+
+[Checked] At \(t=3\) in the actual cubic \(p_3+t g_3\) on the
+sum-zero hyperplane, the degree-six Jacobian ideal is the full
+degree-six space over both \(\mathbf F_7\) and \(\mathbf F_{11}\).
+This certifies smoothness over each algebraic closure. Native
+Ergodis computes the dual degree-five socle and the rank-five
+matrix of multiplication by \(g_3\). The generator enumerates
+gradient-fibre collisions among rational projective points.
+Native Ergodis checks ten independent rank-two directions
+annihilating the polar quadrics and checks that their span
+contains the pencil tangent. The complex span proof is independent
+of any lifting of individual directions.
+[[file:stage-b-jacobian/README.md][Replay and certificate]].
+
+* What is lost under restriction
+:PROPERTIES:
+:ID: org:01a2438f-d212-74ef-a97c-d15b7b60853e
+:ADDED: [2026-12-04 Fri 17:17]
+:END:
+
+For the projected variation \(V=\operatorname{Sym}^5H^1(E)(3)\)
+along the pencil, the projected test map in (13) is
+\(E_2\mapsto3E_3\,d\tau\), where \(E_r=(a+\tau b)^{5-r}b^r\).
+Its kernel and cokernel vanish wherever \(\tau\) is a local
+coordinate. The full pencil tangent has rank five on
+\(H^{1,0}(J(F))\), so its adjoint construction has no nonzero
+killed one-form to lift.
+
+If \(\partial_\tau=\sum_jc_j\xi_j\) expresses the pencil tangent
+using rank-two directions, the adjoint values are linear on
+the resulting kernel tensors, each with its own test vector.
+A sum equal to \(\partial_\tau\otimes\eta\) for a projected test
+vector \(\eta\), and still in the ambient kernel, must have
+\(\eta=0\). Extending the ambient functional off that kernel
+introduces precisely the ambiguity of adding an arbitrary
+functional through the image of \(\gamma\). Since \(\gamma\)
+is injective on the projected pencil test line, that ambiguity
+changes any assigned value there arbitrarily. The rank-two
+adjoints do not supply a common gauge for the pencil direction.
+
+On the same pure pencil variation, any holomorphic scalar \(I\)
+on a Betti disk gives a horizontal lift
+\[
+ v(\tau)=v(\tau_0)+\int_{\tau_0}^{\tau}I(t)(a+tb)^5\,dt .
+\]
+All these local normal functions have the same identically
+zero restricted graded functional, including all its derivatives.
+The full invariant modulo \(\nabla F^0\) is \(IE_0\,d\tau\).
+For a general lift with coefficients \(h_0,\dots,h_3\), the
+canonical coefficient is \(I=h_0-h_1'/5+h_2''/20-h_3'''/60\).
+The local examples use a fixed pure variation. They make no
+claim that arbitrary functions \(I\) extend to the full cubic
+moduli space or come from algebraic Fano extensions. They
+show that restriction of the first-order functional cannot
+evaluate \(I\). A procedure using normal derivatives in the
+ambient space or compatible higher-order lifts would need
+additional de Rham data of the actual relative Fano extension.
+[[file:../C1339/stage6-invariant/report--projected-normal-function.org][Stage 6 graded and full invariants]],
+[[file:../C1333/report--differential-and-fibre.org][Canonical lift]].
+
+The primary source was read from the shared cache at DOI
+=10.1016/j.matpur.2012.01.006=, SHA-256
+=f54c8aa55ee4ef83200b05333295fd1692465cf672755278c82922aa57698452=,
+especially §§3–5.5. No complex adjoint integral was evaluated.
