@@ -11,7 +11,7 @@ trap 'rm -rf -- "$work"' EXIT
 names=(curve sympower-signs smooth)
 if (($# == 1)); then names+=(hecke); fi
 for name in "${names[@]}"; do
-    (ulimit -v 2000000; timeout 600s "$GP" -fq -s 512M "$name.gp") > "$work/$name.txt"
+    (ulimit -v 2000000; timeout 600s "$GP" -fq -s 512M "$name.gp" < /dev/null) > "$work/$name.txt"
     diff -u "$name.txt" "$work/$name.txt"
     printf '%s\n' "$name: identical"
 done
