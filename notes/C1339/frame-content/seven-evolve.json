@@ -1,0 +1,35 @@
+{
+  "holdout_perfect": 1,
+  "holdout_positives": 7,
+  "holdout_rows": 13,
+  "inputs": {
+    "seven-holdout.jsonl": {
+      "bytes": 770,
+      "sha256": "8b1c71067897394ac9ed593439b41f9957a5d2c0f3550b75e5730e3d21056a76"
+    },
+    "seven-train.jsonl": {
+      "bytes": 768,
+      "sha256": "e7ef77a037ef85e82f0e51aa7ceaabbe2cc98935fe7dee28dbf57c468dfe79ef"
+    }
+  },
+  "proposed_plan": {
+    "name": "generic-constant-conjunction",
+    "output": "predicate",
+    "program": [
+      {
+        "name": "degree_parity",
+        "op": "field"
+      },
+      {
+        "op": "const",
+        "value": 0
+      },
+      {
+        "op": "eq"
+      }
+    ],
+    "role": "diagnostic",
+    "schema": "ergodis-attack-plan-v0"
+  },
+  "training_rows": 13
+}

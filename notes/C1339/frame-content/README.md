@@ -83,6 +83,52 @@ taking the minimum before collecting coefficients. The actual
 coefficient lists of \(P(7,X)\) and \(P(-7,X)\) are missing, so
 the control supplies no order for the mixed resultant.
 
+## Chordal inputs at seven
+
+At the mixed target modulo seven, the direct parameter is \(z=3\)
+and the reciprocal parameter \(w=729/z\) is \(5\). The native rank
+of the direct Macaulay matrix is 420 there. In the reciprocal marked
+chart, \(t=(6b-3)/(14-b)\) reduces to \(2-b\). Thus both conjugates
+are roots of \(t^2-3t-9\) over \(\mathbf F_{49}\). The branch
+polynomial vanishes simply at both roots and \(dw/dt\) is a unit.
+The exact relation \(w-5=-u^2(z-5)/z\) gives order two at \(u=0\)
+with unit coefficient. For \(\epsilon_w^2=w-5\) and \(c=3u/z\),
+the ratios \(\epsilon_w^2/u^2\) and \(c^2/\epsilon_w^2\) reduce to
+3 and 5.
+
+For both roots the native binary quartic frame has rank five and
+the catalectic scale \(16(t-6)/27\) is a unit. The actual
+degree-twelve smoothing has coefficients
+\[
+G_{12}(p)=(3-2t)(p^{12}+1)-66(p^{10}+p^2)
+          +(66t-99)(p^8+p^4)+132p^6.
+\]
+It has unit leading coefficient and its Sylvester matrix with its
+derivative has rank 23. Evolve learned the support predicate on
+the first conjugate and matched all 13 coefficients of the other
+conjugate, seven of which are nonzero. The independent symbolic
+check differentiates the marked cubic in the moving parameter
+and recovers the displayed \(G_{12}\) up to the unit \(-3(t+1)\)
+in the chosen quartic frame. The rank proof uses the actual
+coefficients.
+
+The normalized incidence cubic \(f/(w-5)\) has unit leading and
+constant coefficients, Sylvester rank five and discriminant
+\(-1\) at both conjugates. In the monic model of its elliptic
+quotient the Weierstrass discriminant is \(3t-1\), a unit.
+The target discriminant in the untwisted chart reduces to 3
+at \(z=3\) and 5 at \(w=5\). These checks supply numerical-free
+unit and squarefreeness inputs for a chordal gluing proof, including
+the normalization of the reciprocal twist. They give no order
+for the mixed rational section.
+
+The formulas are from `sections/marked-source-proof.tex`,
+`sections/diagonal-frame-proof.tex`,
+`verification/frames/check-chordal-secant.py` and
+`verification/frames/limits.org` in the heights manuscript.
+The independent derivative and discriminant check uses
+SymPy 1.14.0 through `uv`.
+
 ## Replay
 
 Run from the Othello checkout root.

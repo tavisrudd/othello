@@ -7,32 +7,20 @@ import subprocess
 import sys
 
 
-def main(native, runner, work):
+def run_holdout(runner, work, partitions, problem, fields, prefix):
     data = work / "data"
     data.mkdir()
-    partitions = {"train": [], "holdout": []}
-    for index, line in enumerate(native.read_text().splitlines()):
-        mark, prime, rank = line.split()
-        prime = int(prime)
-        holdout = prime in {31, 37, 59} or (mark, prime) in {
-            ("B", 2), ("B", 3), ("A", 11),
-        }
-        partition = "holdout" if holdout else "train"
-        partitions[partition].append({
-            "id": index, "values": [prime, int(mark == "B")], "expected": int(rank) == 420,
-        })
-
     inputs = {}
     for partition, rows in partitions.items():
         header = {
             "schema": "ergodis-campaign-data-v0",
             "presentation": partition,
-            "problem": "marked-cubic-full-rank",
-            "fields": ["prime", "reciprocal_marking"],
+            "problem": problem,
+            "fields": fields,
             "rows": len(rows),
         }
         payload = "".join(json.dumps(row) + "\n" for row in [header, *rows]).encode()
-        name = f"rank-{partition}.jsonl"
+        name = f"{prefix}-{partition}.jsonl"
         (data / name).write_bytes(payload)
         inputs[name] = {"sha256": hashlib.sha256(payload).hexdigest(), "bytes": len(payload)}
 
@@ -50,5 +38,39 @@ def main(native, runner, work):
     print(json.dumps(summary, indent=2, sort_keys=True))
 
 
+def main(native, runner, work):
+    partitions = {"train": [], "holdout": []}
+    for index, line in enumerate(native.read_text().splitlines()):
+        mark, prime, rank = line.split()
+        prime = int(prime)
+        holdout = prime in {31, 37, 59} or (mark, prime) in {
+            ("B", 2), ("B", 3), ("A", 11),
+        }
+        partition = "holdout" if holdout else "train"
+        partitions[partition].append({
+            "id": index, "values": [prime, int(mark == "B")], "expected": int(rank) == 420,
+        })
+
+    run_holdout(runner, work, partitions, "marked-cubic-full-rank",
+                ["prime", "reciprocal_marking"], "rank")
+
+
+def seven(native, runner, work):
+    partitions = {"train": [], "holdout": []}
+    coefficient_lists = [line.split()[1:] for line in native.read_text().splitlines()
+                         if line.startswith("G ")]
+    assert len(coefficient_lists) == 2
+    for partition, coefficients in zip(partitions.values(), coefficient_lists, strict=True):
+        assert len(coefficients) == 13
+        for degree, coefficient in enumerate(coefficients):
+            partition.append({
+                "id": degree, "values": [degree, degree % 2], "expected": int(coefficient) != 0,
+            })
+    run_holdout(runner, work, partitions, "seven-adic-smoothing-support",
+                ["degree", "degree_parity"], "seven")
+
+
 if __name__ == "__main__":
-    main(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    mode = seven if sys.argv[1:2] == ["--seven"] else main
+    paths = sys.argv[2:] if mode is seven else sys.argv[1:]
+    mode(*(Path(arg).resolve() for arg in paths))

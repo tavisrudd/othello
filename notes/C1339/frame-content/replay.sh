@@ -38,5 +38,19 @@ cmp "$root/evolve.json" "$work/evolve.json"
 python3 "$root/check.py" "$frames/target-smoothness.txt" "$work/native.txt" > "$work/check.txt"
 cmp "$root/check.txt" "$work/check.txt"
 
+rustc --edition=2024 -O "$root/seven.rs" --extern "ergodis=$library" \
+    -L "dependency=$(dirname -- "$library")" -o "$work/seven"
+"$work/seven" > "$work/seven.txt"
+cmp "$root/seven.txt" "$work/seven.txt"
+
+mkdir "$work/seven-holdout"
+python3 "$root/evolve.py" --seven "$work/seven.txt" "$runner" "$work/seven-holdout" \
+    > "$work/seven-evolve.json"
+cmp "$root/seven-evolve.json" "$work/seven-evolve.json"
+
+uv run --no-project --with sympy==1.14.0 python "$root/seven-check.py" "$work/seven.txt" \
+    > "$work/seven-check.txt"
+cmp "$root/seven-check.txt" "$work/seven-check.txt"
+
 cd -- "$root"
 sha256sum --strict --check SHA256SUMS

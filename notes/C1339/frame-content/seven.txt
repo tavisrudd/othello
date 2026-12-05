@@ -1,0 +1,4 @@
+t=7 branch_derivative=18 dz_dt=10 m=46 catalectic=40 quartic_rank=5 smoothing_rank=23 incidence_rank=5 incidence_discriminant=6 target_discriminant=5
+G 38 0 4 0 27 0 6 0 27 0 4 0 38
+t=45 branch_derivative=38 dz_dt=48 m=8 catalectic=20 quartic_rank=5 smoothing_rank=23 incidence_rank=5 incidence_discriminant=6 target_discriminant=5
+G 18 0 4 0 29 0 6 0 29 0 4 0 18
