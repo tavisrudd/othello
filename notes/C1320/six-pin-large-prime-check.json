@@ -1,0 +1,185 @@
+{
+  "arithmetic": {
+    "coefficient_columns": 78,
+    "coefficient_rank": {
+      "F7": 26,
+      "Q": 26
+    },
+    "points": [
+      {
+        "eta": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "point": "marked_eta",
+        "ranks": {
+          "F7": {
+            "jacobian": 9,
+            "restricted_product_differential": 3
+          },
+          "Q": {
+            "jacobian": 9,
+            "restricted_product_differential": 3
+          }
+        },
+        "v": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "eta": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "point": "frame_v",
+        "ranks": {
+          "F7": {
+            "jacobian": 8,
+            "restricted_product_differential": 2
+          },
+          "Q": {
+            "jacobian": 8,
+            "restricted_product_differential": 2
+          }
+        },
+        "v": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "eta": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "point": "intersection",
+        "ranks": {
+          "F7": {
+            "jacobian": 6,
+            "restricted_product_differential": 0
+          },
+          "Q": {
+            "jacobian": 6,
+            "restricted_product_differential": 0
+          }
+        },
+        "v": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "quadrics": 26
+  },
+  "association_words": {
+    "balanced_words": 252,
+    "combined_grid_rank": 26,
+    "frame_only_rank": 8,
+    "gale_only_rank": 9,
+    "grid_ranks": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "pin_slopes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "prime": 7
+  },
+  "dimension_counts": {
+    "C5": 42,
+    "base_linear_spaces": 10,
+    "evaluation": 16,
+    "kernel": 26,
+    "minor_span": 18,
+    "product_span": 8,
+    "standard_grid_points": 12
+  },
+  "ergodis": {
+    "domain": {
+      "b": [
+        0,
+        5
+      ],
+      "r": [
+        1,
+        5
+      ]
+    },
+    "evolve_results": [
+      {
+        "generation": 0,
+        "plan": {
+          "name": "evolve-g0-c0",
+          "output": "predicate",
+          "program": [
+            {
+              "name": "red",
+              "op": "field"
+            },
+            {
+              "name": "blue",
+              "op": "field"
+            },
+            {
+              "op": "ge"
+            }
+          ],
+          "role": "diagnostic",
+          "schema": "ergodis-attack-plan-v0"
+        },
+        "result": {
+          "equivalent_to": null,
+          "evaluation": {
+            "first_false": 2,
+            "first_mismatch": null,
+            "maximum_score": 1,
+            "minimum_score": 0,
+            "outcome_hash": "e7cec63dc96950c3782ff62a0b879d433b528fe69cda777314a9b2492db65aa4",
+            "output": "predicate",
+            "rows": 30,
+            "weighted_correct": 30,
+            "weighted_false_negative": 0,
+            "weighted_false_positive": 0,
+            "weighted_rows": 30,
+            "weighted_true": 20
+          },
+          "first_obstruction": null,
+          "groups": null,
+          "hash": "716adface237a939f3ddbd988467394c826be9d65c28ec823dadc37c88983478",
+          "plan": "evolve-g0-c0"
+        }
+      }
+    ],
+    "evolve_summary": "tested=1 outcome_classes=1 perfect=1 best=evolve-g0-c0 correct=30",
+    "finite_rows": 30,
+    "native_unsat_obligations": 30,
+    "new_cost": "(r-1) + choose(r-1,2) + choose(b+1,2)",
+    "old_cost": "r + choose(r,2) + choose(b,2)"
+  },
+  "schema": "c1320-six-pin-large-prime-check-v1"
+}

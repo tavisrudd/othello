@@ -132,3 +132,16 @@ Allowed paths: =notes/C1320/=. The paper is read-only; manuscript edits
 need a separate supervisor word. Computation: Ergodis first (native, then
 Evolve), other tools only with the reason recorded; every number in one
 committed bundle. Budget: two approaches or about two hours per item.
+
+Item 1, 2026-12-05 — budget-spent. The [[file:report--six-pin-large-prime.org][large-prime six-pin report]]
+proves that quartic association coefficients lift the full rank-sixteen
+evaluation lattice for every marked input at \(p\ge5\). The quadratic
+kernel family has ten rational base spaces. Its differentials give
+saturated rank-nine, rank-eight and rank-six sublattices inside the
+intrinsic kernel generators. Twelve specified tangent images span
+the rank-26 kernel rationally. Two free vertices suffice for
+integral generation of the kernel by individually vanishing proper
+products; transfer to two centers bounds its exponent in general.
+Neither the quadratic-family approach
+nor the independent jet filtration settled the integral index for
+arbitrary marked lattices. Item 2 awaits the supervisor's word.
