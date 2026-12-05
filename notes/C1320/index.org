@@ -232,3 +232,20 @@ argument transfers to the separating cases at 2 and 3.
 
 Allowed paths: =notes/C1320/=; the paper is read-only. Same computation,
 sub-agent, heavy and budget rules as the earlier ten-slot items.
+
+Bounded result, 2026-12-05 — [[file:report--rank-26-kernel.org][six-pin kernel report]].
+Every intrinsic vanishing association reduces to a proper product,
+the known quadratic family, or one of four projective families of
+saturated rank-eight linear systems. Common pin vertices give
+intrinsic proper-product generation at odd primes and twice the
+kernel at two, with arbitrary free lattices. Two explicit conic
+lines repair the proper-product defect on an unbounded three-arm
+family at every odd prime, including independent extensions at
+three pin slots. At the depth-eight, gap-four inputs at 3, 5 and 7
+the quotient by all individually vanishing proper products is
+exactly (Z/p)^2. The two repairing lines also lie on the boundary
+of the original quadratic family. On the consecutive dyadic slopes proper products
+give the kernel at every free depth and nonnegative gap. The
+unrestricted integral kernel and separating cases outside the proved
+regions remain budget-spent after the determinant classification and
+pin-side splitting approaches. No association obstruction was found.

@@ -1,0 +1,149 @@
+{
+  "domain": "2<=s<=4, 1<=r<=s, 1<=k<=5",
+  "evolve": [
+    {
+      "generation": 0,
+      "plan": {
+        "name": "evolve-g0-c0",
+        "output": "predicate",
+        "program": [
+          {
+            "name": "selected",
+            "op": "field"
+          },
+          {
+            "op": "const",
+            "value": 3
+          },
+          {
+            "op": "ge"
+          },
+          {
+            "name": "rank",
+            "op": "field"
+          },
+          {
+            "op": "const",
+            "value": 1
+          },
+          {
+            "op": "add"
+          },
+          {
+            "name": "selected",
+            "op": "field"
+          },
+          {
+            "op": "eq"
+          },
+          {
+            "name": "rank",
+            "op": "field"
+          },
+          {
+            "name": "image",
+            "op": "field"
+          },
+          {
+            "op": "add"
+          },
+          {
+            "op": "const",
+            "value": 5
+          },
+          {
+            "op": "eq"
+          },
+          {
+            "op": "and"
+          },
+          {
+            "op": "and"
+          }
+        ],
+        "role": "diagnostic",
+        "schema": "ergodis-attack-plan-v0"
+      },
+      "result": {
+        "equivalent_to": null,
+        "evaluation": {
+          "first_false": 0,
+          "first_mismatch": null,
+          "maximum_score": 1,
+          "minimum_score": 0,
+          "outcome_hash": "131da2d822842a24ef48093bd125c0eaeb02b07da2b1ddba436d1c5e374546fd",
+          "output": "predicate",
+          "rows": 45,
+          "weighted_correct": 45,
+          "weighted_false_negative": 0,
+          "weighted_false_positive": 0,
+          "weighted_rows": 45,
+          "weighted_true": 2
+        },
+        "first_obstruction": null,
+        "groups": null,
+        "hash": "3f84c90fc40e473588291f043c82ecaf17478508eb7efa3866af9b8e4bb1a19a",
+        "plan": "evolve-g0-c0"
+      }
+    }
+  ],
+  "feasible": [
+    [
+      3,
+      2,
+      3
+    ],
+    [
+      4,
+      3,
+      2
+    ]
+  ],
+  "native_labels": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "sat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "sat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+  ]
+}

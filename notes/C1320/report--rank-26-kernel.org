@@ -1,0 +1,583 @@
+#+title: Six-pin kernel generators in ten slots
+#+date: 2026-12-05
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40d4a9d85fd6
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+*Proved.* For six distinct rational pins, every intrinsic primitive
+association in the rank-26 kernel comes from a proper product or from
+one of two explicit determinant constructions, up to limits at the
+boundary. The first is the previously known quadratic family. The
+second gives four families of eight-dimensional linear spaces, each
+indexed by a projective plane. Every rational line in each such space is
+an association line. Its local integral contribution can be
+computed by a terminating finite test on any fixed marked input.
+
+*Proved.* At every odd prime, if the six pin test lattices represent
+one vertex, primitive pin-quartet relations times proper sextets
+generate the integral kernel for arbitrary four free lattices and
+arbitrary distinct rational pins. At two these products contain twice
+the kernel. Transport from a common pin vertex gives an exponent
+bound for unequal pin sites.
+
+*Proved by exact certificate.* For every odd prime there is an
+unbounded three-arm family with four distinct free vertices in which
+two of the new association lines and individually vanishing proper
+products generate the kernel. The last three pin depths can increase
+independently. On explicit separating inputs at 5 and 7 the quotient
+by *all* individually vanishing proper products is respectively
+((\mathbf Z/5)^2) and ((\mathbf Z/7)^2). The two association lines
+generate it. The same certificate settles the known ternary
+proper-product defect throughout its two-depth family. At two a
+separate certificate proves intrinsic proper-product generation on
+the ten consecutive slopes for all nonnegative free depths and gaps.
+
+*Conditional / budget-spent.* For unrestricted test lattices the sum
+of the two families and the proper products still requires an
+integral spanning proof or an annihilator. No obstruction to
+association was found. The two approaches were the classification and
+integral testing of determinants, and an equivariant splitting on the
+six pin variables.
+
+* The intrinsic question
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40d31904b7f9
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+Let \(O=\mathbf Z_p\), \(F=\mathbf Q_p\), and let \(V\) be the
+marked rational binary space, extended when taking local lattices.
+Write \(Q\) for the six pins with distinct rational directions
+\(u_j\), and \(I\) for the other four slots. Inside the rank-42
+invariant word lattice \(H\) set \(K=\ker(e_Q)\).
+Let \(P_0\) be spanned by integral proper products whose evaluation
+vanishes individually. Let \(G_0\) also include the primitive
+rational association lines lying individually in \(K\).
+All primitive normalizations use the ten actual test lattices.
+
+*Imported.* The rational ranks of the image and kernel are 16 and 26.
+Both invariant lattices and evaluation kernels are saturated in their
+word coordinates. Noncrossing matchings give rational bases on proper
+supports, and balancing realizes the primitive rational association
+lines. At \(p\ge5\) a minimizing four-set admits six exact-contact pins
+whose evaluation image is integrally generated. The same image argument
+applies when the pins separate at two or three. Thus \(K=G_0\) for such
+an input suffices for \(H=G\). Integral cancellation between generators
+with nonzero evaluations can enlarge \(K\cap G\) beyond \(G_0\).
+See [[file:report--six-pin-large-prime.org][the large-prime report]],
+[[file:report--association-pin-ideal.org][the pin-orbit calculation]] and
+[[file:report--six-pin-proper-kernel.org][the proper-product calculation]].
+
+* Classifying individual vanishing determinants
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40d2b7342c27
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+*Proved.* Write the multiplicity rows as \(v_i\in A\), \(\dim A=5\).
+A nonzero determinant requires \(|J|\le2\dim\langle v_j:j\in J\rangle\)
+for each subset. Equality on a nonempty proper subset factors the
+determinant into the association on that subset and the association
+in the quotient on its complement. This follows by expanding along
+the subspace \(\langle v_j:j\in J\rangle\otimes V\).
+The contents of the two factors multiply since their word variables
+are disjoint. One factor of a vanishing product must vanish. We may
+therefore assume strict inequalities for all nonempty proper subsets.
+
+After substituting the six pins, take the fixed lines
+\(v_j\otimes u_j\) and, for each free slot, the plane \(v_i\otimes V\).
+A transversal of independent vectors exists exactly when every subset
+spans at least its cardinality. For completeness, a proper nonempty
+tight subset can first be solved and its span quotiented out.
+Otherwise choose a nonzero vector in the last space and quotient
+its line. Every proper subset of the remaining original family had
+one dimension to spare. Induction proves the criterion, including
+the case of a single space. Adding omitted fixed lines to a deficient
+subset preserves deficiency. Thus a vanishing determinant has some
+free subset \(S\), \(s=|S|\), satisfying
+\[
+ \rho(S)=\dim\big(\langle v_j\otimes u_j:j\in Q\rangle
+             +\langle v_i:i\in S\rangle\otimes V\big)\le5+s.
+\]
+
+It suffices to examine \(s=2,3,4\). For the surjection
+\(F^{10}\to A\), use the Gale rows obtained by dualizing its kernel.
+Complementary five-row minors are equal up to the usual signs and
+one common scalar. Each balanced word is a product of complementary
+minors, so the two association tensors have the same line.
+In \(F^{10}\otimes V\) take the standard slot pairing times the
+alternating binary pairing. The subspace \(T_S\) formed from the six
+pin lines and full free spaces on \(S\) has dimension \(6+2s\) and
+orthogonal complement \(T_{I\setminus S}\). The kernels of the original
+and Gale maps are orthogonal ten-planes. The dimension formula gives
+\[
+ \rho^*(I\setminus S)=4-2s+\rho(S).
+\]
+Tight row subsets also go to tight complements under Gale duality.
+
+Put \(W=\langle v_i:i\in S\rangle\), of dimension \(r\). The
+projections of the pins span \(A/W\), since the \(6+s\ge8\) rows
+otherwise lie in a space of dimension at most four, violating the
+strict subset condition or full rank. Choose \(m=5-s\) independent
+linear forms annihilating the span defining \(\rho\). Using the
+binary alternating pairing, regard them as maps \(A/W\to V\).
+Their combined map sends every pin to \(u_j\otimes a_j\) in
+\(V\otimes F^m\), and the \(a_j\) span \(F^m\). If its image has
+dimension \(k\), then \(m\le k\le5-r\). Indeed contraction with a
+binary functional avoiding the six marks maps its image onto \(F^m\).
+
+In fact \(k>m\). Otherwise that contraction is invertible. Contraction
+with an independent second functional defines an endomorphism of
+\(F^m\); every nonzero \(a_j\) is an eigenvector, and the eigenvalues
+are the distinct ratios at the pin marks. There are at most \(m\)
+active pins. At least \(6+s-m\) rows would then lie in the combined
+kernel of dimension \(5-m\). This exceeds twice its dimension by one.
+Together with \(s<2r\), this leaves exactly the following cases.
+
+| Selected free rows | Rank of their span | Combined map |
+|--------------------+--------------------+--------------|
+| Three | Two | An embedding of a three-space in \(V\otimes F^2\) |
+| Four | Three | An isomorphism of a two-space with \(V\) |
+
+In the four-row case the projected pin rows are \(\lambda_j u_j\).
+At most one \(\lambda_j\) can vanish since six rows in \(W\) would be
+tight. The four free rows in \(W\) may fail to be a projective frame.
+When all scalars are nonzero and the frame is general, rescale the
+rows and change basis to obtain exactly the quadratic family in the
+large-prime report. For a boundary point, perturb the free rows
+within \(W\) to a frame and the zero scalars to nonzero scalars,
+keeping the indicated projections parallel to the same pins. This
+remains a pin-vanishing family. At a nonzero limit the same rational
+scaling gives integral primitive tensors in a sufficiently small
+neighborhood. Their limit belongs to the closed \(O\)-span. This
+also explains why setting every projection equal to a nonzero
+representative at the outset would lose a case.
+
+In the three-row case no pin projects to zero since four rows in
+\(W\) would be tight. The hyperplane image in \(V\otimes F^2\) has
+a defining bilinear form. A rank-one equation would put at least
+five of its six pin images in \(V\otimes\ell\) for a fixed line
+\(\ell\). At least eight rows would then lie in a space of dimension
+four. The equation has rank two. In suitable bases it is the
+alternating equation, so the six projected rows are proportional
+to \(\nu_2(u_j)\). The three free rows in \(W\) give a projective
+frame because no pair can be proportional.
+
+* Four projective planes of linear systems
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40d178d02bc2
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+*Proved.* Choose the free slot \(l\) outside that triple. In
+\(B\oplus C\) with dimensions two and three put the triple frame
+\(e_1,e_2,e_1+e_2\) in \(B\). Give the pins the rows
+\((x_j,\nu_2(u_j))\) and slot \(l\) the row \((x_l,z)\). Six aligned
+conic rows span at most the four cubic coordinates in \(C\otimes V\).
+The fourth free row can add only one, so the evaluated determinant
+vanishes. Exactly one mixed row contributes to \(B\otimes V\)
+beyond the triple. For fixed \(z\) the form is linear in the seven
+binary \(x\)'s. A common shear \(C\to B\) sets three selected pin
+perturbations to zero and leaves eight scalar columns. Each column
+factors as a quartet times a sextet. Every linear combination is a
+single association tensor with the indicated rows. Consequently the
+*entire saturated linear image* belongs to \(G_0\), even if its raw
+columns have deficient integral span. Local coefficients follow by
+rational approximation within the rationally defined construction.
+
+*Proved.* The image has rank eight for *every* nonzero \(z\), including
+a point on any secant or on the conic. Write \(q_j=\nu_2(u_j)\) and
+\(q_l=z\). For four mixed rows \(J\) with independent complementary
+quotient triple, take a balanced word putting \(J\) and one free
+frame row on one side. The other five-row minor is nonzero. If the
+association is identically zero, the four-term cofactor relation
+among \(q_j\) on \(J\), applied to the \(x_j\), must lie on the
+chosen frame line. Doing this for two frame lines makes it zero.
+There exist three pins \(a,b,c\) whose pairwise chords all avoid
+\([z]\). Off the marked points the chords through \([z]\) form a
+matching among the six labels. At a marked point take any three
+other labels. Apply the cofactor observation to the four pins
+complementary to each of \(ab,ac,bc\). These three relations are
+independent by their restrictions to \(a,b,c\), and exhaust the
+relations among the six conic rows. Thus all six \(x_j\) are one
+linear shear applied to the \(q_j\). Subtract it. Taking \(J\) to
+be \(l\) and any three pins now forces \(x_l=0\). Only the six
+shear parameters are in the kernel. If \(z=0\) all four free rows
+are in \(B\), giving the proper-product boundary.
+
+*Proved.* On a fixed input the reduction of the sum of the conic
+systems has a finite exhaustive test at each prime. In each of the
+three standard integral projective charts make all eight word
+columns integral polynomials by one constant scaling. Their maximal
+minors give Plücker coordinates of the rational eight-space. At a
+point, divide these coordinates by their common local content to
+obtain the reduction of its saturated lattice. Subdivide each
+parameter residue ball until some minor has valuation smaller than
+the ball precision. All minors are then known to sufficient precision
+to fix that reduction throughout the ball. This subdivision
+terminates by compactness and the everywhere rank-eight result;
+an infinite nested branch would limit to a simultaneous zero.
+Rational representatives realize every residue ball. The projective
+rescaling of \(z\) does not change the slice space, by rescaling
+the last multiplicity row and its free perturbation. The bound here
+depends on the input. The remaining quadratic family still needs its
+own primitive-value analysis.
+
+* An integral splitting from a common pin vertex
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40d0ecf085cb
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+*Proved.* Let all six pin test lattices be the same \(M\) up to
+homothety. The free lattices are arbitrary. In
+\((M^*)^{\otimes6}\) let \(J\) be the saturated multilinear ideal
+of the six-pin orbit, meaning the tensors vanishing on the six
+fixed pins after any common projective change of coordinates.
+The rational orbit strand has dimension
+\(64-\sum_{a=0}^6(a(6-a)+1)=22\), by the imported pin-orbit
+calculation. For each four-subset \(B\) normalize the quartet
+\(q_B=\det(u_i\otimes w_i)_{i\in B}\) to be primitive in its
+four common test lattices. Consider the equivariant multiplication
+\[
+  D=\bigoplus_{|B|=4}(M^*)^{\otimes2}\longrightarrow J,\qquad
+  (f_B)\longmapsto\sum_B q_B f_B.
+\]
+Equivariance here and below is for the simultaneous binary
+\(\mathrm{SL}_2\) action. The residue field can have any characteristic.
+Every reduced \(q_B\) is a nonzero invariant quartet, including when
+some of the auxiliary pin directions coincide modulo \(p\).
+
+There are at least six independent highest-weight images
+\(q_B X_i X_j\), with \(i,j\) complementary to \(B\). Dehomogenize
+by \((X_i,Y_i)=(1,t_i)\). Each quartet becomes a translation-invariant
+squarefree quadratic. Its derivative in any one of its four variables
+is nonzero. Otherwise the multilinear form would have only an
+\(X\)-coefficient there, which is impossible by simultaneous interchange
+of the two binary coordinates. Introduce the fourth, fifth and sixth
+variables in order. Differentiation in the new variable \(t_n\) kills
+all previously available quadrics. On the new ones it gives a nonzero
+linear form supported within each triple of earlier labels. These
+forms span at least \(n-3\) dimensions. Otherwise the quotient of the
+earlier coordinate space by their coefficient vectors has three
+independent coordinate images, contradicting the relation supported
+on that triple. The three increments total at least six. Exchanging
+the two binary coordinates proves the same bound at lowest weight.
+
+At middle weight, \(q_B[ij]\) span at least four dimensions in the
+five-dimensional scalar matching space. To see this let \(R\) be the
+annihilator of their span in its dual and view the fifteen perfect
+matching values as vectors in \(R^*\). The values of matchings sharing
+one pair \(ij\) span at most one line, since their two-dimensional
+quartet space has the nonzero relation \(q_B[ij]\) in the kernel.
+Starting with any matching with nonzero value, the three-term
+bracket relation at each one of its pairs forces another nonzero
+matching with the same pair. Its other two pairs cross between the
+other two original blocks. The three choices give six different
+cross pairs, besides the three original pairs. Thus each projective
+direction of values uses at least nine of the fifteen pairs, and
+different directions use disjoint sets of pairs. There can be only
+one direction. Matching values span \(R^*\), so \(\dim R\le1\).
+The familiar dimensions two and five used here are integral: the
+noncrossing matchings have distinct unit leading words and the
+bracket relation straightens crossings over the integers.
+
+In the affine coordinates the simultaneous derivative
+\(\sum_i\partial_{t_i}\) takes \(q_B t_i\) to \(q_B\) and kills
+the four independent scalars \(q_B(t_i-t_j)\). The middle weight
+therefore has dimension at least ten. The three distinct word
+bidegrees give \(6+10+6=22\) independent reductions; they prove
+integral surjectivity of \(D\to J\). This proof requires neither
+an affine chart for the auxiliary pins nor any distinct residues.
+
+There is an equivariant rational section integral after multiplication
+by two. Pick six quartet summands with independent highest weight
+and four (possibly overlapping) summands with independent scalar.
+In each of the first six take the symmetric tensors in its binary
+pair, and in each of the last four take the antisymmetric line.
+Their images give a rational direct-sum isomorphism onto \(J_F\).
+Indeed they give six copies of the rational three-dimensional
+symmetric square and four trivial copies, with their dimensions and
+independence witnessed above. In the word lattice the six selected
+highest and lowest vectors form saturated bases of their weight
+spaces in \(J\); the four scalar vectors form a saturated basis of
+the scalar part. This follows from their independent reductions
+and the corresponding rational dimensions.
+
+For a middle-weight integral vector \(h\), apply the integral raising
+operator \(E\) that sends \(Y\) to \(X\) in each slot. Write \(Eh\)
+in the six highest basis vectors with integral coefficients \(c_i\).
+Subtract from \(2h\) the sum with those coefficients of their
+symmetric middle vectors, obtained by lowering the highest vectors.
+The result is integral and killed by \(E\), hence lies in the
+rational scalar part. Its four scalar coordinates are integral.
+This proves that twice the rational equivariant inverse has integral
+coordinates on every word bidegree of \(J\); at odd primes the
+inverse itself is integral.
+
+For \(h\in K\), simultaneous invariance puts each of its coefficients
+in the four free word variables in \(J\). Apply the section on the
+pin variables alone. Its rational equivariance makes every lifted
+coefficient tensor an invariant on the complementary six slots,
+and its integrality holds in the actual free-slot bases. Each
+summand vanishes at its own four pins. We have proved \(K=P_0\) at
+odd primes and \(2K\subseteq P_0\) at two in the common-pin case.
+
+*Proved.* For arbitrary pin vertices set
+\(s_Q=\min_M\sum_{j\in Q}d([L_j],M)\). After separate homotheties
+we can place \(p^{d_j}M\subseteq L_j\subseteq M\). Multiplication
+by \(p^{\sum d_j}\) makes an integral multilinear form integral
+on the enlarged pin lattices. Restrict the resulting proper factors
+back to the given lattices. Thus \(p^{s_Q}K\subseteq P_0\) at every
+odd prime and \(2^{1+s_Q}K\subseteq P_0\) at two. At odd primes
+one may take the smaller of \(s_Q\) and the previous two-center
+bound on the four free slots. The pin-site estimate is independent
+of all four free positions.
+
+* Three arms at every odd prime
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40cfd67324ca
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+*Proved by exact certificate.* Label the slots \(0,\ldots,9\), with
+the first six pinned. For an odd prime \(p\), put
+\[
+ t_i=(i\bmod3)+p\lfloor i/3\rfloor,\qquad
+ L_i=\langle(1,t_i),(0,p^{d_i})\rangle.
+\]
+Use \((1,t_i)\) as the pin vector. For all \(b,g\ge0\) let
+\(d_i=b+g\) on the pins and \(d_i=b\) on the frees. Then
+\(K=G_0\). For \(b,g\ge1\) the depths at slots 3, 4 and 5 may
+each increase by an arbitrary independent nonnegative amount.
+For \(g=0,b\ge1\) the depths at free slots 7, 8 and 9 may instead
+increase independently. The extra changes on this last face concern
+the specified kernel whether or not the four-set stays minimizing.
+
+In the positive-gap family the four shallowest slots minimize the
+depth sum. At the first level the arm populations split as two and
+two, one and two, one and two, each minimizing the within-color
+pair count. Beyond that, at \(p\ge5\) no further contacts occur
+between different marked rays. At three the only further contact is
+between slots 0 and 9, of opposite colors. Thus these four slots
+minimize \(W\), also after the three independent pin extensions.
+The six pins have exact mutual contacts. This supplies actual
+separating minimizing examples for the ten-slot reduction.
+
+The symbolic certificate uses \(T\) for the prime and
+\(t_i=(i\bmod3)+T\lfloor i/3\rfloor\). In a word \(w\), bit \(i\)
+means the transverse test. Write \(n(w)\) for its size and \(m(w)\)
+for its pin count. The word scaling is \(p^{bn(w)+gm(w)}\).
+Twenty-four columns on the positive chamber are proper products.
+The other two are conic-slice associations with exceptional free
+slot \(l=6,9\) and \(z=\nu_2(1,t_l)\). Each uses a linear combination
+of the eight coefficients before primitive normalization. On the
+equal-depth face all 26 columns are vanishing proper products.
+
+*Proved.* These two conic lines also lie on the boundary of the
+quadratic construction. Modulo all four free rows the quotient is
+\(C/\langle\nu_2(u_l)\rangle\). The linear map sending \(\nu_2(x)\)
+to \([u_l,x]x\) identifies this quotient with the binary space.
+Each projected pin is proportional to its original direction.
+Perturbing the dependent free triple to a frame as in the four-row
+case shows that the closed integral span of the quadratic family
+and proper products already generates these examples. The conic
+slice supplies the two explicit generators.
+
+The prime-seven computation chooses the row and column labels.
+PARI independently constructs the generators as polynomial word
+columns. For a prefix of \(k\) columns it takes the alternating
+maximal cofactors on the indicated \(k-1\) rows, then takes the
+corresponding linear combination of the \(k\) columns. Dividing
+the polynomial coefficients by a common polynomial before summing
+still gives a polynomial combination of genuine generators. A
+constant rational rescaling of a whole column preserves its
+rational line. The checker verifies integer polynomial coefficients
+after normalization.
+
+For a nonzero entry \(C_{wj}(T)\), take its order at \(T=0\).
+With anchor row \(a_j\), the normalization exponent is
+\[
+ e_j=\operatorname{ord}_T C_{a_j j}
+                +b n(a_j)+g m(a_j).
+\]
+For every nonzero word entry check
+\(\operatorname{ord}_T C_{wj}+b n(w)+g m(w)-e_j\ge0\)
+at the base and on every recession direction of the claimed
+region. Evaluation at \(T=p\) can only increase the indicated
+valuation. For proper products, integrality of the normalized
+whole product permits separate primitive normalization since the
+two contents multiply. Thus all normalized columns lie in \(G_0\).
+
+On the selected 26 rows the integer matrix of initial coefficients
+at the sample has determinant of absolute value \(2^{71}\) for
+\(b,g\ge1\) and \(2^{63}\) for \(b\ge1,g=0\). Every determinant
+term has the same outside word-scaling exponent. Its variation is
+zero on each stated region, as checked from the selected rows and
+the anchor rows. Equivalently, the leading coefficient of the
+unscaled polynomial minor is the displayed integer, up to sign.
+The minor is a unit at every odd prime throughout the region.
+This proves integral rank 26. At \(b=0\) all four free slots share
+a vertex, covered by the imported two-center theorem.
+
+For example, at five use free depth eight and pin depth twelve.
+Within the conic construction set \(x_0=x_1=x_2=0\). In the order
+\((x_3,x_4,x_5,x_l)\) the four binary perturbations for the two
+lines can be taken as
+
+| \(l\) | \(x_3\) | \(x_4\) | \(x_5\) | \(x_l\) |
+|-------+-----------+-----------+-----------+-----------|
+| 6 | \((-1496,-810)\) | \((-2640,-1296)\) | \((-4389,-1890)\) | \((-16992,0)\) |
+| 9 | \((600,490)\) | \((960,960)\) | \((1400,1785)\) | \((26208,0)\) |
+
+Use the triple frame in increasing free-slot order. The independent
+replay forms the full ten-row determinants on all 1,024 words. For
+each proper even support it separately takes the rational kernel of
+its evaluated matching matrix and saturates it by row Hermite normal
+form. Tensoring these bases with the full complementary lattices
+exhausts all individually vanishing proper products. Supports with
+at most three pins have zero kernel by triply transitive projective
+coordinates. Projection to the chosen 26 word rows identifies \(K\)
+with \(O^{26}\) by the unit minor already proved. At \(p=3,5,7\)
+and \((b,g)=(8,4)\) the projected proper matrix has residual rank
+24 and its Hermite determinant has valuation two. Hence
+\[
+                    K/P_0\simeq(\mathbf Z/p)^2
+\]
+on each of these three inputs. Two stored residual functionals
+annihilate all 641 proper columns and evaluate to the identity on
+the two primitive conic lines. This is an obstruction to using
+individually vanishing proper factors alone. Both lines repair it.
+
+* Transfer to separating pins at two and three
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40ce2bba590d
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+*Proved.* The Gale classification, the saturated conic systems, and
+the finite test are characteristic-zero statements over the local
+field, with primitive vectors taken before reduction. They apply at
+two and three without modification. The pin-side section uses only
+one division by two. It works integrally at three and with one factor
+of two at two. On a separating minimizing input, pairing the
+rank-sixteen image lifts with the proven kernel generators gives the
+full ten-slot lattice whenever a kernel equality above applies.
+
+*Proved by exact certificate.* At three the three-arm slopes become
+exactly \(0,1,\ldots,9\). This resolves all positive-depth cases for
+these slopes by the two conic lines, including cases in which the
+earlier saturated proper factors left one or two residual generators.
+At two use the consecutive slopes themselves; the odd-prime
+formula for three arms would repeat rational lines at two. For
+every \(b,g\ge0\), with the first six slots at depth \(b+g\) and the
+last four at depth \(b\), the certificate gives \(K=P_0\).
+One minor works on \(b,g\ge1\), one on \(b\ge2,g=0\), and one on
+\(b=0,g\ge3\). The remaining points are
+\((1,0),(0,2),(0,1),(0,0)\). In each region the word-scaling
+inequalities and the valuation of the selected integral minor are
+checked at its base and along every unbounded direction. Native SMT
+verifies that these seven regions cover the entire integer quadrant.
+The kernel statement also covers depths where the displayed pins do
+not separate. The conclusion about the full lattice requires the
+separate image hypothesis.
+
+* Certificate and replay
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40cd2ed4f0ca
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+From the repository root run
+
+#+begin_src sh
+python3 notes/C1320/pin-kernel-replay.py --check
+sha256sum -c notes/C1320/pin-kernel.sha256
+#+end_src
+
+*Numerically checked by exact arithmetic.* The native Ergodis SMT
+control eliminates the active-pin count in all 45 integer dimension
+profiles for the Rado argument. Evolve in the main worker session
+checks the rule selecting the two surviving triples. The separate
+native output is =pin-kernel-rado-native.json=. Native Ergodis and
+Evolve run first in the replay. Their linear-constraint and
+finite-predicate interfaces do not compute polynomial determinant
+minors, primitive images of labelled tensors, or Hermite bases.
+The bounded supplementary calculation therefore uses Python 3.14
+integer word arithmetic and PARI/GP 2.17.3 polynomial and Hermite
+arithmetic. The replay defaults to the local Ergodis debug binaries
+and =nix shell nixpkgs#pari -c gp=; it accepts =--ergodis-dir= and
+=--gp= for equivalent installations.
+
+*Proved by exact certificate.* =pin-kernel-lines.py= chooses word
+minor witnesses by local column elimination. It picks a row of
+smallest weighted valuation, then clears that row in subsequent
+columns. The primitive pivot columns have independent reductions
+and span the saturated rational space because their count is the
+rational rank. Separate support kernels are obtained by rational
+elimination restricted to the evaluated words. The symbolic PARI
+checker reconstructs the labelled columns independently with
+cofactors and checks every valuation inequality. Its direct ten-row
+determinants and its independent row-Hermite calculation verify the
+proper-product obstruction on the three stated inputs. The dyadic
+certificate uses a second modular elimination of each selected
+minor and an exact affine weight argument. The report, scripts,
+canonical outputs and shared Ergodis helper are pinned by byte count
+and SHA-256 in =pin-kernel.sha256=. All inputs are deterministic.
+
+* Mystery ledger and ej + tt closeout
+:PROPERTIES:
+:ID: org:01a24835-922e-724c-8f71-40cc932f9a47
+:ADDED: [2026-12-05 Sat 14:56]
+:END:
+
+1. *Settled, proved.* Failure of all intrinsic proper products in
+   the three-arm example has a geometric repair. The two needed
+   vectors are primitive combinations *within* single conic
+   determinant systems. Dividing each raw coefficient separately
+   misses the combinations. The dual functionals and direct
+   determinants distinguish these mechanisms at 3, 5 and 7.
+
+2. *Settled, proved.* The conic system keeps rank eight at all
+   projective parameters, even when the exceptional quotient row
+   lies on a chord or coincides with a pin. The six conic marks
+   supply three independent cofactor relations there. Compactness
+   now turns that entire component into a finite test on any one
+   marking.
+
+3. *Settled, proved by exact certificate.* The two-depth condition
+   in the symbolic proof can be relaxed at no cost in the positive
+   chamber. For an extra depth increment on a slot subset \(D\),
+   normalize column \(j\) by the least \(|D\cap w|\) over its
+   nonzero polynomial words. This always preserves integrality.
+   The existing minor stays a unit if the sum of these minima equals
+   the total \(|D\cap w|\) on its 26 selected rows. The equality
+   remains valid for arbitrary nonnegative sums of successful
+   increments by using the sum of their individual normalizations.
+   Testing all 1,024 subsets gives the three independent pin
+   increments and, on the equal-depth face, the three independent
+   free increments reported above. The machine output lists every
+   successful subset for these particular minors.
+
+4. *Open, conditional.* On arbitrary distinct vertices the pin-side
+   equivariant section need not preserve the marked test lattices.
+   The distance bound records exactly what the transport argument
+   pays. The classification reduces a putative intrinsic
+   counterexample to a nonzero functional on \(K/pK\) that kills
+   every individually vanishing proper product, every saturated
+   conic slice, and every primitive value of the quadratic family.
+   No such functional, or unit minor valid on all markings, was
+   obtained. An intrinsic defect would still leave cancellations of
+   nonzero evaluations available in the ambient association
+   conjecture. Even a defect for ambient association would leave
+   other algebraic cycles available in the integral Hodge conjecture.
+
+Vibe check — the missing two directions are accounted for on an
+unbounded separating family at every odd prime. The unrestricted
+rank-26 question remains open after the two approaches. The next
+allocation is for the supervisor and Tavis at consolidation.
+
+go cubic-threefolds
