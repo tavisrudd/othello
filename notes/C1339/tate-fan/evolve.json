@@ -1,0 +1,47 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 32,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "support_size",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 2
+        },
+        {
+          "op": "eq"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 33
+  },
+  "input_files": {
+    "signed-holdout.jsonl": {
+      "bytes": 1679,
+      "sha256": "5f2e5364fa346607f1b9e9d852edae3f502bfcfe343bf7514469c34c60c2b770"
+    },
+    "signed-train.jsonl": {
+      "bytes": 1727,
+      "sha256": "773c996c5fe29fe74b82e7e66a710c03acfb13f382998c1ca629196a96fa4c41"
+    }
+  },
+  "label": "Ergodis computes rank zero of the doubled normal value modulo two",
+  "native_label_counts": {
+    "holdout": {
+      "active": 12,
+      "rows": 32
+    },
+    "train": {
+      "active": 8,
+      "rows": 33
+    }
+  }
+}

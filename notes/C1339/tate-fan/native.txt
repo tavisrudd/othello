@@ -1,0 +1,4 @@
+slopes rank over F11 = 2
+grid face rank over F11 = 3
+signed chamber facet ranks over F2 and F11 = 4, 5
+signed chamber ray ranks over F2 and F11 = 4, 5

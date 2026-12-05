@@ -11,6 +11,10 @@ digraph dependencies {
   "lem:dyadic-valuation" -> "dyadic" [label="evidence"];
   "lem:exceptional-boundary-comparison";
   "lem:exceptional-component-detection";
+  "lem:exceptional-tate-fan";
+  "lem:exceptional-tate-fan" -> "HPPSUnimodular" [label="imports"];
+  "lem:exceptional-tate-fan" -> "GublerTropAnalytic" [label="imports"];
+  "lem:exceptional-tate-fan" -> "StacksFormalAlgebraization" [label="imports"];
   "lem:integral-picard";
   "lem:integral-picard" -> "Gu" [label="imports"];
   "lem:marked-squares";
@@ -73,6 +77,13 @@ digraph dependencies {
   "prop:exceptional-open-lengths" -> "prop:exceptional-marked-classes" [label="uses"];
   "prop:exceptional-open-lengths" -> "Rudd" [label="imports"];
   "prop:exceptional-open-lengths" -> "exceptional-open" [label="evidence"];
+  "prop:exceptional-tate-closures";
+  "prop:exceptional-tate-closures" -> "lem:exceptional-tate-fan" [label="uses"];
+  "prop:exceptional-tate-closures" -> "lem:marked-squares" [label="uses"];
+  "prop:exceptional-tate-closures" -> "prop:exceptional-horizontal-intersection" [label="uses"];
+  "prop:exceptional-tate-closures" -> "GublerTropAnalytic" [label="imports"];
+  "prop:exceptional-tate-closures" -> "HolmesMolchoOrecchiaPoiret" [label="imports"];
+  "prop:exceptional-tate-closures" -> "MolchoWise" [label="imports"];
   "prop:fano-saturation";
   "prop:fano-saturation" -> "lem:based-markings" [label="uses"];
   "prop:fano-saturation" -> "prop:local-leading-factors" [label="uses"];

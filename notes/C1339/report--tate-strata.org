@@ -1,0 +1,245 @@
+#+title: The two split Tate models on the exceptional line at eleven
+
+* Result
+:PROPERTIES:
+:ID: org:01a24746-4e86-703b-9770-a5c95a4196bd
+:ADDED: [2026-12-05 Sat 10:35]
+:END:
+
+[Proved using the imports below] Lemma 5.6 constructs projective
+regular models over the completions at z = 0 and z = ∞. Proposition
+5.7 calculates the intersections of the actual marked surfaces on
+them. For every effective pair, point sheet and special-fibre orbit,
+the translated intersection has empty support and total local length
+zero. The proof works with the separately saturated horizontal graphs
+and retains their generic pushforward degrees. The global G2.1 model
+over one curve, the resulting compact cup comparison, and the normalized
+family scalar remain conditional. Proposition 5.4 treats the two good
+abelian targets at z = 5 and z = −27.
+
+[[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][Manuscript]] ·
+[[file:../../papers/sym5-fano-heights/sections/exceptional-tate-fan.tex][Lemma 5.6, chamber construction]] ·
+[[file:../../papers/sym5-fano-heights/sections/exceptional-tate-closures.tex][Proposition 5.7, horizontal closure and length]]
+
+Three external references were consulted for the local construction;
+all three were read in the sections specified below. None was read
+cover to cover.
+
+* 1. The marking and the two periodic fans
+:PROPERTIES:
+:ID: org:01a24746-4e86-703b-9770-a5c885abbaa2
+:ADDED: [2026-12-05 Sat 10:35]
+:END:
+
+[Proved] Normalize v_s(s) = 1 with s² = z at zero and s² = 1/z at
+infinity. The split periods in those units are six and two. On the
+adapted probe cover r⁶ = z + 27 the ramification indices relative to
+the marking are one and three. At infinity s = h³/√(1−27h⁶) with
+h = 1/r, after splitting the unit. Both periods are therefore six in
+uniformizer units on the composite. The source and target splittings,
+this ramification and the fan can be chosen before adjoining the
+independent probe coefficients. The specialized abscissae are generic
+in the minimal frame of Proposition 5.4. Their point sheets are étale
+there and give generic identity-torus residues.
+
+[Proved, exact certificate] A small regular model on this composite
+uses cubes centred at 2Z⁵ of half-width one. Order the five absolute
+coordinate displacements in each signed orthant. The successive
+vertices of the simplex add signed coordinate vectors, so consecutive
+differences give a lattice basis. Its closed vertex stars embed
+modulo 6Z⁵. For projectivity let f_d be the linear interpolation of
+t² on dZ. The sum of f_1(x_i) over coordinates and of
+f_2(x_i+x_j)+f_2(x_i−x_j) over i<j bends precisely along the walls of
+this triangulation. Its increment on a period equals that of 9∑x_i².
+The resulting toric line bundle thus polarizes the periodic model.
+
+The six-node summand is A at zero and B at infinity. Its full-period
+squares, with either marking sign and every signed target permutation,
+are unions of faces in this model. Three independent equations place
+the fixed coordinates at zero or equate coordinates up to sign modulo
+six. A face meeting these equations in its relative interior satisfies
+them at every vertex in the same lift. The certificate counts 22 vertex
+orbits, 48 edge orbits and 27 two-dimensional face orbits in their
+union under signed coordinate permutations; the higher-dimensional
+counts vanish. [[file:tate-fan/TYPE-B.md][Proof, exact face counts and replay]]
+
+[Proved using an imported refinement theorem] For the model adapted
+to *both* summands, work in the original marking units. Cut by every
+integer level of every signed primitive normal with at most three
+nonzero entries of absolute value one, and every coordinate quarter
+level. For two triple directions choose representatives i and j of
+the respective set differences. After subtracting the corner, a
+coordinate can take just the values 0, x_i, x_j and x_i+x_j.
+These equalities and the endpoint inequalities are arrangement walls.
+The vertex offsets are integral by the source characteristic groups,
+so the argument handles every position of every marked square.
+
+Take one signed permutation chamber 1 ≥ x₁ ≥ … ≥ x₅ ≥ 0. The
+determinant bound clears all its vertices after dilation by D = 16!.
+Pull the arrangement cells in a single vertex order in this chamber.
+The constructive refinement theorem applied to that triangulation,
+with the common dilation specified in Lemma 5.6, gives unimodular
+simplices throughout. Reflect them across the chamber walls; pointwise
+wall stabilizers ensure the faces agree. A strictly convex integral
+support function gives a polarization compatible with the Tate
+period cocycle. The monomial rings, face maps, quotient, extensions
+of inversion and unit translations, and algebraization over the
+complete trait are given in the lemma. The proof uses the refinement
+theorem without generating its large triangulation. The computed
+small model and this two-sided model give separate tests.
+
+* 2. Maps and local lengths on every orbit
+:PROPERTIES:
+:ID: org:01a24746-4e86-703b-9770-a5c7d03ebb25
+:ADDED: [2026-12-05 Sat 10:35]
+:END:
+
+[Proved] Use π for the final trait parameter. The source charts are
+smooth, uv = s with one smooth direction, or uv = s and hk = s.
+The actual based maps have integral affine tropical lifts L on their
+point, interval or square F. On each inverse face F ∩ L⁻¹(σ), the
+map on generators sends πᵃXᵐ to πᵃ∏ Tⱼ^{mⱼ}, where T is the
+analytic lift of that marked map. Nonnegative valuations on the chart
+extend these bounded functions on its normalization. The source
+modification is proper, and hence its special image supplies all
+points of the horizontal closure.
+
+For the minimal source face and target face, the inverse cell maps
+onto σ since L(F) is a union of target cells. Its source stratum has
+dimension two minus the inverse-cell dimension. This proves the bound
+in the table on *every* orbit of the two-sided model at *each* cusp.
+The bad translations are the image of the difference map on the two
+unshifted pieces. The independent residual torus point misses its
+closure on every orbit.
+
+| Cell dimension | Orbit dimension | Dimension bound for each marked piece | Mixed boundary length |
+|----------------+-----------------+---------------------------------------+-----------------------|
+|              0 |               5 |                                     2 |                     0 |
+|              1 |               4 |                                     1 |                     0 |
+|              2 |               3 |                                     0 |                     0 |
+|              3 |               2 |                                 empty |                     0 |
+|              4 |               1 |                                 empty |                     0 |
+|              5 |               0 |                                 empty |                     0 |
+
+For the small signed-cube model the six-node bound alone suffices.
+The other horizontal surface is flat over the trait and its special
+support has dimension at most two. On a k-cell the bad translations
+then have dimension at most 4−k, below the orbit dimension 5−k.
+Thus each of the two constructions yields zero total mixed boundary
+length. Only the refined fan supplies the assertion about each
+ten-node piece individually.
+
+Concretely, contract the generic graph ideal of each branch by
+J:(πd)^∞, where d is the product of the denominators inverted in a
+dense chart presentation of that branch. Eliminate source variables
+and retain the map degree. Sum the two image ideals *after* moving
+the second by the point sheet and inversion. Reduce on an orbit by
+setting its vanishing coordinates to zero and inverting precisely its
+nonvanishing characters. The dimension argument proves this sum is
+the unit ideal. It follows that R/(I_A+I_translated+(π)) is zero on
+each special-fibre chart. In particular there is no nonreduced
+boundary intersection with positive length. This is a proof of the
+saturated quotient by proper parametrization, with no numerical
+tolerance or chart-by-chart Gröbner computation. Trace on descent
+divides by the cover degree, including the ramification and residue
+degrees in the pushforward.
+
+* 3. Finite checks, imports and mystery ledger
+:PROPERTIES:
+:ID: org:01a24746-4e86-703b-9770-a5c64ff37f93
+:ADDED: [2026-12-05 Sat 10:35]
+:END:
+
+[Proved, exact certificate] The unit Freudenthal grid misses an
+explicit ten-node square. The raw signed integer arrangement with 65
+normals contains the templates, but the primitive tangent rays at the
+all-halves point have index two. Uniform dilation alone leaves these
+primitive directions unchanged. This accounts for the subdivision in
+Lemma 5.6. [[file:tate-fan/README.md][Witnesses, input scope, exact outputs and SHA-256 manifests]]
+
+[Exact computation] Native Ergodis supplied finite-field ranks first.
+Ergodis-Evolve trained and tested the two bounded wall rules second.
+The final Python checker supplies rational determinant expansion,
+affine containment and canonical face orbits. These operations on
+periodic polyhedral faces are outside the finite-field rank interface;
+the learned rules alone do not enumerate or identify face orbits.
+From the repository root replay in that order with
+
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1339/tate-fan/replay.sh
+#+end_src
+
+[Imported, partial reads] The arXiv versions and the Stacks theorem
+were consulted directly. The periodic reflection and the two-node
+square argument are derived in the manuscript.
+
+- Haase, Paffenholz, Piechnik and Santos, arXiv:1405.1687v3, §4,
+  particularly Theorems 4.11 and 4.27 and the constructions cited
+  in Lemma 5.6. The dilation bound uses normalized lattice volumes.
+  [[https://arxiv.org/pdf/1405.1687v3][Preprint]]
+- Gubler, arXiv:math/0609383v2, §§4, 6 and 7, especially
+  Propositions 6.3, 6.6, 7.5 and Corollary 6.7. The affine Tate
+  cover and its formal charts and polarized line bundle are the
+  inputs used here. [[https://arxiv.org/pdf/math/0609383v2][Preprint]]
+- The Stacks Project, Tag 089A, Theorem 30.28.4. Its base is complete
+  Noetherian, and the special fibre carries the ample reduction of a
+  compatible formal line bundle. [[https://stacks.math.columbia.edu/tag/089A][Algebraization theorem]]
+
+[ej] The sign on a whole target coordinate applies to both slope
+columns. Independent orientation of the source edges reverses their
+parameters. Allowing two unrelated target sign changes would give a
+different polygon problem. At a node the based map determines the
+affine offset in its characteristic group, so no recentering can
+turn a partial-period ten-node square into a full-period subtorus.
+
+[tt] The degree at a surviving point on the arithmetic open comes
+from its branch length and image multiplicity. At the two completed
+Tate fibres there are no surviving points. The huge dilation is a
+sufficient bound for the individually adapted models; the small
+signed-cube computation already certifies the simpler six-node
+geometry. The remaining G2.1 question is the algebraic compactification
+over a single cover of the whole exceptional curve with the specified
+completions and maps. G2.3 was outside this round.
+
+* Referee review and release
+:PROPERTIES:
+:ID: org:01a24746-4e85-7500-a49b-e55911452700
+:ADDED: [2026-12-05 Sat 10:35]
+:END:
+
+The [[file:review--tate-local-models.md][first PDF-only referee]] recommended revision and specialist
+verification before journal acceptance. The review found no missing
+period factor or nonreduced contribution in the local proofs. It
+requested a precise reference for refinement of the prescribed face
+complex, a separate algebraization reference, and more prominent global
+hypotheses. The revised proof names the face and coherence conclusions
+of Theorem 4.27, treats a coordinate-plane secant on a two-cell, and
+specifies when the independent point residues enter. The bibliography
+identifies Stacks Tag 089A separately, and the abstract lists the
+remaining geometric assumptions.
+
+[Replayed] The full manuscript release check passed and reproduced the
+81-page PDF byte for byte, SHA-256
+=6683dd1562e39dc71a1eb9a87236ddc24e7c8e92efffcbcdc339cf0b5ac38d90=.
+The signed-cube and arrangement checks passed on a separate ordered
+replay of the native, Evolve and exact stages. The two-sided closure
+result is proved in the manuscript by a uniform calculation of the
+boundary quotient. The replay covers the explicit finite fan tests.
+
+The [[file:review--tate-strata-final.md][fresh final PDF-only referee]] recommends minor revision and a separate
+journal-level audit of the computational supplement. The referee
+accepts the face refinement, actual closure maps, independent point
+sheets and scheme-theoretic length argument on the two local models.
+The remaining editorial requests concern the transition to finite-field
+weights, a nearby pointer to the global hypotheses, and the scope of
+the computational audits.
+
+The local genericity argument also works after specialization away from
+the finitely many bad translation loci. Over the algebraic closure of
+the finite residue field, the complement of their closures is a
+nonempty open; closed points of this open are defined over finite
+extensions. For the weight argument the unshifted surfaces and model
+can first be taken over a finite field. Pullback and the automorphism
+given by translation carry a zero component class to zero on the
+coefficient extension. This explains the order of fields in applying
+the local orbit calculation alongside the preceding restriction proof.

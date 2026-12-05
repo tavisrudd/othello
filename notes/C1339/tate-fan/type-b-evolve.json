@@ -1,0 +1,61 @@
+{
+  "evolve": {
+    "holdout_perfect": 1,
+    "holdout_rows": 600,
+    "proposed_plan": {
+      "name": "generic-constant-conjunction",
+      "output": "predicate",
+      "program": [
+        {
+          "name": "minimum_residue",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "name": "value_span",
+          "op": "field"
+        },
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "eq"
+        },
+        {
+          "op": "and"
+        }
+      ],
+      "role": "diagnostic",
+      "schema": "ergodis-attack-plan-v0"
+    },
+    "training_rows": 600
+  },
+  "input_files": {
+    "type-b-holdout.jsonl": {
+      "bytes": 31193,
+      "sha256": "b7a5415781d573851a47d5189cec7caf0f9b6b110148f3f26a1459bde7309886"
+    },
+    "type-b-train.jsonl": {
+      "bytes": 31113,
+      "sha256": "d82b28668ec3ede896af531fbf8352a0cdea31acd9b32d4a494c0b6bec88ca08"
+    }
+  },
+  "label": "Ergodis checks rank zero modulo both two and three",
+  "native_label_counts": {
+    "holdout": {
+      "active": 72,
+      "rows": 600
+    },
+    "train": {
+      "active": 150,
+      "rows": 600
+    }
+  }
+}

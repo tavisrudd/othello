@@ -1,0 +1,82 @@
+{
+  "grid": {
+    "covector_values_inside_face": [
+      "-1/12",
+      "1/12"
+    ],
+    "face_barycentric_coordinates": [
+      "1/2",
+      "1/6",
+      "1/6",
+      "1/6"
+    ],
+    "point": [
+      "1/2",
+      "1/3",
+      "1/3",
+      "1/6",
+      "1/6"
+    ]
+  },
+  "signed_arrangement_chamber": {
+    "active_normal_classes": 20,
+    "facet_ray_pairings_diagonal": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "normal_classes": 65,
+    "primitive_ray_determinant": 2,
+    "primitive_rays": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "vertex": [
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2"
+    ]
+  },
+  "signed_arrangement_square_templates": {
+    "axial_axial": 10,
+    "axial_diagonal": 5,
+    "triple_triple": 45
+  }
+}

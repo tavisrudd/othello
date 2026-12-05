@@ -1070,21 +1070,23 @@ The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends maj
 :ADDED: [2026-12-04 Fri 21:50]
 :END:
 
-December 5, G2 at eleven. [Proved] On the smooth exceptional open
-each geometric incidence branch of each marked surface pair has
-length one for the independent adapted probe. It lifts uniquely on
-the strict henselian arithmetic trait. All four punctures are avoided
-on the arithmetic probe, and its signed horizontal degree is six times
-the primitive exceptional order. Coincident images contribute all their
-branches with residue degrees. The [[file:report--exceptional-marked-restrictions.org][triage, proof and mystery ledger]]
-rank the remaining tests for G2.1–G2.3. The [[file:../../papers/sym5-fano-heights/verification/exceptional-open/README.md][exact bundle]]
-certifies geometric smoothness and the prime-to-eleven degrees.
-[Conditional] The common proper model, the comparison with translated
-closures on its Tate strata, and the normalized family scalar
-remain open. The height proposition retains G2 and G3. The
-[[file:review--exceptional-arithmetic-final.md][final PDF-only referee]] finds no missing arithmetic puncture or factor
-and requests specialist verification of the logarithmic argument. The
-release check reproduced the reviewed PDF and passed.
+December 5, G2 at eleven. [Proved] Lemma 5.6 and Proposition 5.7
+construct the regular projective models at z = 0 and z = ∞ after
+finite ramification. On each boundary orbit the separately saturated
+effective closures have empty translated intersection and total length
+zero. The [[file:report--tate-strata.org][local model, orbit lengths and mystery ledger]] distinguishes the
+two-sided proof from the [[file:tate-fan/TYPE-B.md][finite signed-cube checks]]. On the arithmetic
+open each geometric branch has length one, and Proposition 5.4 gives
+signed horizontal degree six times the primitive exceptional order on
+the probe cover. See the [[file:report--exceptional-marked-restrictions.org][arithmetic proof and triage]].
+[Conditional] A global compactification over one curve must realize
+the prescribed local models and maps. The global compact cup comparison,
+the normalized family scalar, and the height proposition retain their
+geometric hypotheses.
+
+The [[file:review--tate-strata-final.md][final PDF-only referee]] accepts the two local proofs and recommends
+minor revision before publication. The release check reproduced the
+reviewed PDF byte for byte.
 
 The regulator enclosure for the named cycles assumes the following
 geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
@@ -1119,16 +1121,10 @@ hypothesis from the height proposition only when its proof is in the PDF.
 :ADDED: [2026-12-05 Sat 10:11]
 :END:
 
-The new assignment names two different pairs of fibres. In the
-[[file:../../papers/sym5-fano-heights/sections/green.tex][accepted G2.1 and G2.2]], the split Tate targets with periodic
-fans are at z = 0 and z = ∞. The chordal junction at z = 5 and the
-five-cusp point at z = −27 have good abelian targets after the stated
-covers. Their torus rank is zero. Proposition 5.4 already proves
-arithmetic probe avoidance at both of those points.
-
-Should this round construct the Mumford models and test the closures at
-z = 0 and z = ∞, where the Tate-orbit comparison remains open, or work
-on the smooth abelian models at the two named points?
+Resolved by the supervisor on December 5. Work at z = 0 and z = ∞,
+the split Tate completions. Proposition 5.4 already treats the good
+abelian targets at z = 5 and z = −27. The assigned local construction
+and boundary lengths are recorded in the [[file:report--tate-strata.org][Tate-stratum report]].
 
 ** Marked derivatives and the remaining arithmetic hypotheses
 :PROPERTIES:

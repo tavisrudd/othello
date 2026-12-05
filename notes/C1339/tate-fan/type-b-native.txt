@@ -1,0 +1,1 @@
+3840 type-B simplex edge matrices have rank five over F2 and F11

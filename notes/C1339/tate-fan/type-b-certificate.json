@@ -1,0 +1,65 @@
+{
+  "coordinate_planes": 10,
+  "counts_by_face_dimension": [
+    {
+      "center_face_instances": 1458,
+      "coordinate_plane_incidence": 135,
+      "diagonal_plane_incidence": 864,
+      "face_orbits": 56,
+      "face_orbits_in_coordinate_planes": 10,
+      "face_orbits_in_diagonal_planes": 16,
+      "face_orbits_in_either_family": 22
+    },
+    {
+      "center_face_instances": 3645,
+      "coordinate_plane_incidence": 54,
+      "diagonal_plane_incidence": 207,
+      "face_orbits": 406,
+      "face_orbits_in_coordinate_planes": 18,
+      "face_orbits_in_diagonal_planes": 33,
+      "face_orbits_in_either_family": 48
+    },
+    {
+      "center_face_instances": 4860,
+      "coordinate_plane_incidence": 9,
+      "diagonal_plane_incidence": 18,
+      "face_orbits": 1134,
+      "face_orbits_in_coordinate_planes": 9,
+      "face_orbits_in_diagonal_planes": 18,
+      "face_orbits_in_either_family": 27
+    },
+    {
+      "center_face_instances": 3645,
+      "coordinate_plane_incidence": 0,
+      "diagonal_plane_incidence": 0,
+      "face_orbits": 1512,
+      "face_orbits_in_coordinate_planes": 0,
+      "face_orbits_in_diagonal_planes": 0,
+      "face_orbits_in_either_family": 0
+    },
+    {
+      "center_face_instances": 1458,
+      "coordinate_plane_incidence": 0,
+      "diagonal_plane_incidence": 0,
+      "face_orbits": 972,
+      "face_orbits_in_coordinate_planes": 0,
+      "face_orbits_in_diagonal_planes": 0,
+      "face_orbits_in_either_family": 0
+    },
+    {
+      "center_face_instances": 243,
+      "coordinate_plane_incidence": 0,
+      "diagonal_plane_incidence": 0,
+      "face_orbits": 243,
+      "face_orbits_in_coordinate_planes": 0,
+      "face_orbits_in_diagonal_planes": 0,
+      "face_orbits_in_either_family": 0
+    }
+  ],
+  "diagonal_planes": 40,
+  "even_centers": 243,
+  "faces_per_simplex": 63,
+  "period": 6,
+  "plane_face_test_count": 765450,
+  "wall_relative_interior_test_count": 382725
+}

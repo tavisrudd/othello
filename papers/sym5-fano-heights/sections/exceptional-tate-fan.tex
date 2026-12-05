@@ -1,0 +1,152 @@
+\begin{lemma}[An adapted Mumford model at the Tate cusps]
+\label{lem:exceptional-tate-fan}
+\coverage{absent}\imports{HPPSUnimodular,GublerTropAnalytic,StacksFormalAlgebraization}
+Over a complete discrete valuation ring let the split Tate parameter have order \(n\in\{2,6\}\) in marking
+units. Suppose the lifted marked polygons have integral offsets and
+integral side lengths in their two directions. Each pair consists of
+distinct members of either the coordinate vectors together with
+\(-\mathbf 1\), or the indicators of three-element subsets of the
+five coordinates.
+Allow signed permutations of these polygons and either orientation of
+each direction. After a finite separable ramified cover there is a
+split projective regular Mumford model whose subdivision contains every
+marked polygon and its faces as unions of cells. Its special fibre is
+reduced with simple normal crossings and its vertex stars are embedded.
+The construction is independent of the point probe. Inversion and
+translation by a point of tropical value zero extend and act on the
+toric strata.
+\end{lemma}
+\begin{proof}
+In marking coordinates include all hyperplanes \(m\cdot x=j\) for
+\(j\in\Z\) and normals \(m\) with one to three nonzero entries,
+each equal to \(1\) or \(-1\). Include also \(x_i\in\tfrac14\Z\). These
+hyperplanes exhibit the marked polygons as unions of cells. For two
+coordinate directions use the two varying coordinates and fix the
+others. For a coordinate direction and \(-\mathbf 1\), subtract the
+offset and choose a coordinate \(j\) different from the distinguished
+coordinate \(i\). The two parameters can be read from \(x_j\) and
+\(x_i-x_j\), and the remaining coordinates equal \(x_j\).
+For two distinct triple indicators choose representatives \(i,j\)
+of membership patterns \(10,01\). After subtracting the offset,
+coordinates of these types equal \(x_i,x_j\), coordinates of type
+\(00\) vanish, and those of type \(11\) equal \(x_i+x_j\).
+In all cases the parameter endpoints have integral levels. Thus both
+the affine spans and the face inequalities have the required form,
+including after changing the signs of coordinates or parameters.
+
+The arrangement is invariant under \(2\Z^5\rtimes B_5\), where
+\(B_5\) is the signed permutation group. The reflection chambers of this group
+are the translates of
+\[
+ C=\{1\ge x_1\ge x_2\ge x_3\ge x_4\ge x_5\ge0\}
+\]
+under that group. Indeed, fold each coordinate into \([0,1]\)
+using sign and translation by even integers, then sort the five
+values. Each boundary face is fixed pointwise by its wall reflection.
+Hence a single triangulation of \(C\) and its reflected copies agree
+on all chamber intersections.
+
+Put \(D=16!\). Each arrangement vertex in \(C\) is determined by
+five hyperplane normals with at most three entries of absolute value
+one. Hadamard's bound gives an absolute determinant at most \(15\),
+so Cramer's rule puts each vertex in \(D^{-1}\Z^5\), also for
+quarter-integral right-hand sides. Pull the cells in \(DC\) in a
+common lexicographic order of their vertices. This gives a regular
+initial triangulation: the same successive height perturbations of
+the ordered vertices induce the pulling refinements on all cells
+and agree on their faces, refining the convex arrangement height
+used below.
+
+For an explicit common dilation, write \(V=D^5\) for the normalized
+volume of \(DC\), put \(c=6!\), and set
+\[
+ M=V\,V!\,(6!c^5)^{V-1},\qquad e_0=Dc^M.
+\]
+The bound in \cite[Theorem~4.27]{HPPSUnimodular} for the initial
+triangulation is at most \(M\): its simplex volumes are positive
+integers with sum \(V\). Use the procedure of that theorem on
+\(DC\). At each step select a maximal-volume class of ordered
+simplices and a nonzero box point in its lattice quotient, apply
+the volume-reducing subdivision on the associated carrier stars,
+and use the canonical triangulation off the stars. The construction
+and disjointness of the carrier stars are those of
+\cite[Lemma~4.16, Corollary~4.18, and Lemma~4.25]{HPPSUnimodular}.
+Fix orders on the finite choices at each step, so the rule can take
+the first available choice. Pad the dilation, if needed, by the
+canonical refinement of a dilated unimodular triangulation
+\cite[Theorem~4.11]{HPPSUnimodular}. The same refinement allows any
+total ramification index \(e\) divisible by \(e_0\). Thus the
+construction yields a regular unimodular refinement on \(eC\),
+with the marked faces still unions of cells. Indeed, Theorem~4.27
+refines the prescribed triangulation of the entire chamber, and its
+regularity supplies a rational convex lifting there. Each marked
+face was a subcomplex of that triangulation before dilation. Only
+the extension of the lifting across chamber walls remains.
+
+To see projectivity after reflection, let \(J_m\) be the linear
+interpolation of \(t^2\) on the breakpoints for each unoriented normal
+\(m\). Use the quarter-grid breakpoints for the coordinate normals.
+The convex function \(H(x)=\sum_m J_m(m\cdot x)\) bends strictly
+across every arrangement wall. A rational height function for the
+refinement on \(eC\) extends by reflection to a continuous,
+\(2e\Z^5\)-periodic function \(\psi\). On each scaled arrangement
+cell it induces the intended refinement. Add a sufficiently small
+positive rational multiple of \(\psi\) to \(e^2 H(x/e)\). There
+are finitely many facet types modulo \(2e\Z^5\), and the old wall
+jumps of \(e^2 H(x/e)\) are strictly positive. Taking the multiple
+smaller than the ratio of each such jump to the magnitude of any
+opposing jump preserves convexity and strict bends. Clearing the
+denominators gives an integral affine support function on the cells.
+
+Write \(q\) for the Tate parameter, \(N=en\) for its new order, and
+\(Q=\sum_m mm^{\mathsf T}\). Before clearing denominators, the
+increment of the support function under \(x\mapsto x+N\ell\) is
+\[
+ 2N(Q\ell)\cdot x+N^2\ell^{\mathsf T}Q\ell,
+ \qquad \ell\in\Z^5.
+\]
+This is the valuation of the Tate cocycle
+\(q^{N\ell^{\mathsf T}Q\ell}X^{2NQ\ell}\); the cocycle identity
+follows by expanding the quadratic form. The signed permutation
+symmetry makes \(Q\) a positive scalar matrix, so the line bundle
+is a power of the product polarization. Clearing the support
+function denominators raises this cocycle to the same power. The
+integral convex support gives an ample model line bundle by
+\cite[Proposition~6.6 and Corollary~6.7]{GublerTropAnalytic}.
+
+On a simplex \(\sigma\) take the \(\pi\)-adic completion of the
+ring generated over the valuation ring by
+\[
+ \pi^a X^m,\qquad a+\langle m,v\rangle\ge0
+ \quad(v\text{ a vertex of }\sigma).
+\]
+Glue common face charts by monomial localization, then identify
+translates by \(X\mapsto q^\ell X\) coordinatewise.
+For a \(k\)-simplex with vertices \(v_0,\ldots,v_k\), the vectors
+\((v_i,1)\) extend to a lattice basis in the cone chart. In the dual
+monomial coordinates the base uniformizer is \(z_0\cdots z_k\),
+with the other coordinates invertible. These are regular charts
+with reduced normal crossings. Each closed vertex star lies in the
+box of radius \(e/4\) about its vertex, which embeds modulo
+\(N\Z^5\); in particular the local branches belong to distinct
+global components. Unit coordinate multiplication acts by the
+residue torus on each orbit, and inversion preserves the subdivision.
+A point of tropical value zero has a lift with all coordinates units,
+so the action applies to its translation
+\cite[\S6.2--6.3]{GublerTropAnalytic}.
+
+The lattice quotient of the complete tiling is proper in Mumford's
+construction. The chart algebras, period action and polarization
+cocycle are defined over the split trait. Orbit dimensions and
+ampleness on the special fibre may be checked over an algebraic
+closure of its residue field. The compatible line bundle and formal model
+therefore give a projective scheme over the complete valuation ring
+by algebraization \cite{StacksFormalAlgebraization}. The generic fibre is
+the given Tate product by proper analytic GAGA. The same equivalence
+on graphs algebraizes the formal translation and inversion maps.
+
+On a previously chosen local splitting cover with uniformizer \(b\),
+a root of \(T^{e_0}+bT+b\) gives a separable Eisenstein extension
+even when \(11\mid e_0\). Its total ramification in marking units
+is a multiple of \(e_0\), as required.
+\end{proof}

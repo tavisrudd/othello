@@ -1,0 +1,156 @@
+\begin{proposition}[Closures on the two split Tate traits]
+\label{prop:exceptional-tate-closures}
+\coverage{absent}\uses{lem:exceptional-tate-fan,lem:marked-squares,prop:exceptional-horizontal-intersection}\imports{GublerTropAnalytic,HolmesMolchoOrecchiaPoiret,MolchoWise}
+Complete the positive exceptional curve in characteristic eleven at
+\(z=0\) or \(\infty\). Use respectively \(s^2=z\) or \(s^2=1/z\),
+with \(v_s(s)=1\), and the probe and marking splittings of
+Proposition~\ref{prop:exceptional-horizontal-intersection}.
+After the finite ramification of Lemma~\ref{lem:exceptional-tate-fan},
+use its regular projective model and let \(\pi\) have value one on
+the resulting trait. For either marking and every signed summand,
+the proper horizontal image of the Fano surface meets the orbit
+of a \(k\)-cell in dimension at most \(2-k\) (empty for \(k>2\)).
+For each point sheet the intersection of the two translated
+closures on every special-fibre orbit is the empty scheme.
+Its total local length is zero, with the original map degrees.
+On descent divide each cover trace by its degree.
+\end{proposition}
+\begin{proof}
+We describe the source maps before subdividing the target.
+The chart calculations in Proposition~\ref{prop:exceptional-horizontal-intersection}
+give the smooth, one-node and two-node charts of each proper
+parametrizing surface on the two traits. Their valuation polyhedra
+are a point, an interval and a square. In the square they have
+parameters \(uv=s,\ hk=s\) and coordinates \(v_s(u),v_s(h)\)
+in \([0,1]^2\). For the actual based star each tropical character
+is an element of the chart group modulo the period, by the
+logarithmic mapping and tropicalization theorems used there.
+A lift has the form \(c+a v_s(u)+b v_s(h)\) with integral
+\(c,a,b\). Omitting a nodal coordinate gives the corresponding
+edge or vertex. This places every corner in the integral lattice.
+
+Here both cubics have transverse ordinary nodes in characteristic
+eleven. In the six-node case the directions are the five coordinate
+vectors and their negative sum, as in the preceding restriction
+proof. At a ten-node cubic use the argument of
+Lemma~\ref{lem:marked-squares} on this trait. Its nodes are the ten
+unordered partitions into triples. Through each node the
+\((3,3)\) curve of lines on the tangent quadric is connected, with
+ordinary crossings at the other-node secants. Opposite edges in the
+same affine square are parallel with the same integral displacement
+up to sign, so the node defines one slope line whenever its slope is
+nonzero. The order-three element fixing the partition cycles the
+labels of each triple. It acts trivially on a stable rational line,
+and its fixed space on the six coordinates modulo the diagonal is
+the line of the triple indicator. In the five differences with the
+last coordinate these give the indicators of triples avoiding that
+coordinate, up to sign. These uses of the stabilizer and of the
+node charts concern the equal-characteristic trait. They do not
+require transporting the positions of the individual ten-node
+squares from a different trait. The two directions of a square
+belong to its two distinct nodes. Thus every source face maps
+onto an integral translate of one of the polygons, segments or
+vertices in Lemma~\ref{lem:exceptional-tate-fan}. Different signs
+of the marking or the projection satisfy the same assertion.
+Further ramification multiplies every length and period by the
+same index in uniformizer units.
+
+We next bound the orbit intersections of the \emph{horizontal
+closures}. On each source chart with valuation polyhedron \(F\)
+choose the affine lift \(L\) of its five tropical characters. The
+Tate covering is locally a disjoint union of translates over an
+open ball in the real period torus. Specifying \(L\) therefore
+selects an analytic lift \((T_1,\ldots,T_5)\) of the based star:
+over a small ball take its unique lift with the specified valuations
+and glue by uniqueness. Subdivide the source chart by the cells
+\(F\cap L^{-1}(\sigma)\) for target faces \(\sigma\), using the
+saturated toric monoids. This is a proper toroidal modification
+of the source, with the original smooth variables. For one nodal
+factor it is the pullback chart construction of
+\cite[\S\S7.2--7.5]{GublerTropAnalytic}. For two factors the same
+construction uses the product of the two node intervals: in its
+monomial algebra retain \(uv=s\) and \(hk=s\) and adjoin the
+inequalities of \(L^{-1}(\sigma)\). The cells cover the square and
+agree on faces, which gives properness by the toric valuative
+criterion. The induced chart maps agree on overlaps modulo Tate
+periods. Indeed a target monomial \(\pi^a X^m\) pulls back to
+\(\pi^a\prod_j T_j^{m_j}\), of valuation
+\(a+\langle m,L\rangle\ge0\) in \(\pi\)-units.
+It is analytic on the whole generic chart. It extends on the
+normal formal chart since its orders at the vertical prime divisors
+are nonnegative (equivalently it belongs to the ring of bounded
+functions on that normal admissible chart).
+Thus the construction extends the given map, including its unit
+factors. Its proper image on supports is the horizontal closure,
+since the modified source is flat and its generic fibre is dense.
+
+Over an original stratum with \(r\) nodal coordinates a source
+cell \(\tau\) in the relative interior of its \(r\)-dimensional
+polyhedron gives a torus of dimension \(r-\dim\tau\) over a smooth
+stratum of dimension \(2-r\). If its image meets the orbit of
+\(\sigma\), its relative interior maps to the relative interior
+of \(\sigma\), by the valuation description of toric reduction
+\cite[Proposition~6.3]{GublerTropAnalytic}.
+Take the minimal original face \(F\) and target face \(\sigma\)
+for these interiors. Since \(L(F)\) is a union of target faces,
+\(\sigma\subset L(F)\). The source cell
+\(F\cap L^{-1}(\sigma)\) therefore surjects onto \(\sigma\).
+Its dimension is at least \(k=\dim\sigma\). The stratum
+dimension \(2-\dim\tau\) bounds the dimension of its image.
+This proves the stated bound for every effective pushforward.
+
+For the scheme calculation on an affine boundary chart, contract
+each generic graph ideal separately before taking its proper image.
+In a dense affine presentation with denominator product \(d\) and
+cleared graph ideal \(J\) the contraction is
+\(J:(\pi d)^\infty\); elimination then gives the horizontal image
+ideal. Use the charts meeting the generic graph densely in each
+branch. Equivalently use the proper parametrizations just constructed,
+carrying the degree of each generic image as its cycle coefficient.
+Let \(I_A,I_B\) be the resulting closure ideals. On a special
+orbit \(O_\sigma\) the test is the sum of their images in its
+coordinate ring, the second ideal transported by inversion and the
+point translation. Passage to this ring sets \(\pi=0\), sets the
+vanishing orbit coordinates to zero, and inverts the nonvanishing
+ones.
+
+For example, take the six-node pair of coordinate directions
+\(e_1,e_2\) at either cusp. Its square fills the period plane
+through zero. Choose a two-cell of the refined fan in the interior
+of this square, avoiding its edges, and a lift with last three
+coordinates zero. Its orbit has character lattice
+\(\langle e_3^*,e_4^*,e_5^*\rangle\). On the relevant source
+secant chart \(T_3,T_4,T_5\) and their inverses have bounded
+absolute value on the whole square. They extend as units and
+reduce at that secant to a fixed triple of nonzero constants.
+The inverse two-cell lies above the secant with torus rank zero,
+so its image in this orbit is this triple. Other branches add
+their own finite image points. A translating sheet has three
+independent residual characters on the orbit and misses the finite
+list of differences. This gives the zero quotient even if one of
+the points occurs with multiplicity.
+
+Choose the markings, the root \(r^6=z+27\), the ramified trait and
+its fan over the field of the surface data first. At zero the root
+is unramified. At infinity \(1/r\) gives ramification three over
+the marking trait, as in Proposition~\ref{prop:exceptional-horizontal-intersection}.
+Adjoin the independent probe coefficients afterwards. The point
+sheets at these two cusps are unramified over this enlarged
+coefficient field after splitting the residue points: each minimal
+abscissa avoids the branch values and the node. Thus adjoining
+a point sheet base changes the pre-existing orbit pieces.
+Proposition~\ref{prop:exceptional-horizontal-intersection}
+gives these residues in the minimal abscissa on both traits. The
+elliptic abscissa map restricted to the smooth nodal torus is
+dominant and generically finite; every choice of its point sheet
+therefore gives a generic tuple in the identity torus. This torus
+surjects on the torus of \(O_\sigma\), of dimension \(5-k\).
+The image of the difference map from the two fixed orbit pieces
+has dimension at most \(4-2k<5-k\) when \(k\le2\). For \(k>2\)
+the pieces are empty. Thus the sum of ideals in the orbit ring is
+the unit ideal after the indicated generic translation, even for
+nonreduced pieces. This proves the length assertion term by term
+without changing any pushforward multiplicity. Proper pushforward
+and degree-normalized trace on a further splitting cover preserve
+the zero boundary contribution.
+\end{proof}

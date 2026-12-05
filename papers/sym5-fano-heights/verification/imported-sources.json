@@ -445,5 +445,41 @@
         "matched": "The one-loop nodal target has length n in marking units; the quotient is by ns and smooth target points lie in the kernel."
       }
     ]
+  },
+  "GublerTropAnalytic": {
+    "citation": "GublerTropAnalytic",
+    "pinpoint": "arXiv:math/0609383v2, §§4.6–4.10, 6.2–6.7 and 7.2–7.5",
+    "used": "Mumford orbit dimensions and reduction, polarization cocycle and ampleness, and pullback formal charts for a map to a split totally degenerate abelian variety.",
+    "conventions": [
+      {
+        "aspect": "base, charts and valuation",
+        "requirement": "split analytic torus cover, rational polyhedral subdivision and compatible affine valuation maps",
+        "matched": "The completed marking trait has period en in uniformizer units. Integral monoid charts define the model over the discrete valuation ring. The proof treats a two-node square directly by pullback of inequalities, retaining its two node equations."
+      }
+    ]
+  },
+  "HPPSUnimodular": {
+    "citation": "HPPSUnimodular",
+    "pinpoint": "arXiv:1405.1687v3, §4, especially Theorems 4.11 and 4.27, Lemmas 4.16 and 4.25, Corollary 4.18",
+    "used": "Constructive regular unimodular refinement of a dilation of a specified lattice triangulation.",
+    "conventions": [
+      {
+        "aspect": "normalization and compatibility",
+        "requirement": "lattice vertices and normalized simplex volumes in the ambient lattice",
+        "matched": "After clearing quarter-grid and determinant denominators the chamber has volume D^5. A single ordered triangulation is reflected pointwise across its walls. A separate periodic height proves global coherence."
+      }
+    ]
+  },
+  "StacksFormalAlgebraization": {
+    "citation": "StacksFormalAlgebraization",
+    "pinpoint": "Tag 089A, Theorem 30.28.4",
+    "used": "Polarized algebraization of each formal Mumford model over its complete trait.",
+    "conventions": [
+      {
+        "aspect": "algebraization",
+        "requirement": "proper formal thickenings over a complete Noetherian base with ample special-fibre line bundle",
+        "matched": "The periodic split Mumford model has the integral strictly convex support function and polarization cocycle of the chamber construction."
+      }
+    ]
   }
 }

@@ -11,10 +11,11 @@ and signed summand. Coincident target images retain the sum of the
 branch contributions. [Proved] All four punctures contribute zero to
 the arithmetic probe, and its signed horizontal degree on the root
 cover is 6m, where m is the exceptional order of the primitive
-quotient. [Conditional] G2 at eleven still needs the common
-compactification (G2.1), comparison with the intersection of
-translated closures on its Tate strata (G2.2), and the normalized
-family section and its prime support (G2.3). The height proposition
+quotient. The [[file:report--tate-strata.org][split Tate models]]
+now supply the orbit lengths of the translated closures at zero and
+infinity. [Conditional] The global common compactification (G2.1),
+its realization of this local comparison (G2.2), and the normalized
+family section and its prime support (G2.3) remain open. The height proposition
 retains G2 and G3.
 
 | Status | Numbered statement in the [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][manuscript]] | What it establishes |
