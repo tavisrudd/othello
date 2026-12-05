@@ -258,5 +258,15 @@
     "cautions": "This bounds support. The vertical arithmetic order is a separate input.",
     "statement_sha256": "09206712d9269c4469f5e566a51751aa108c73ff53db3eb4f3019a2a28d908ef",
     "terminal_sha256": null
+  },
+  "prop:other-fibre-selmer": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Rational half-traces on the smooth reciprocal fibres at 3/2 and 78/25",
+    "hypotheses": "Good reduction at seven, good graph specializations, and absence of rational invariant seven-power torsion",
+    "conclusion": "Two independent rational seven-adic Selmer classes on each fibre.",
+    "cautions": "Only the lower bounds follow. Both root numbers are positive; analytic vanishing is conjectural.",
+    "statement_sha256": "187f1e06c77166b2782cc6146c939551081b1b833f670df142d59b118a5d5edc",
+    "terminal_sha256": null
   }
 }

@@ -111,5 +111,27 @@
       "(cd verification/geometry && sha256sum -c eleven_singular.sha256 && python3 check_eleven_singular.py)"
     ],
     "replay_scope": "Rebuilds the degree-six Jacobian matrix, checks a 204-square minor and tests six points. Separation by degree-six forms gives exhaustion over the algebraic closure. The determinant and optional Ergodis rank checks share the definition of the cubic."
+  },
+  "family-graphs": {
+    "role": "Graph values in the two cycle columns on the fibre at 3/2.",
+    "checksum_manifest": "verification/family-graphs/SHA256SUMS",
+    "commands": [
+      "bash verification/family-graphs/replay.sh check"
+    ]
+  },
+  "family-transfer": {
+    "role": "Specialization of the graph witnesses at 23 and 97 to 78/25, and arithmetic controls for the two fibres.",
+    "checksum_manifest": "verification/family-transfer/SHA256SUMS",
+    "commands": [
+      "bash verification/family-transfer/replay.sh --root-numbers"
+    ]
+  },
+  "cm-factor-signs": {
+    "role": "Model, sign metadata, numerical central derivatives and product cross-check at the self-reciprocal CM fibre. The projector identities follow algebraically.",
+    "checksum_manifest": "verification/cm-anchor/SHA256SUMS",
+    "commands": [
+      "bash verification/cm-anchor/replay.sh",
+      "bash verification/cm-anchor/replay.sh --numerics"
+    ]
   }
 }

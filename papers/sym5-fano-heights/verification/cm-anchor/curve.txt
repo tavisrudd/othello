@@ -1,0 +1,9 @@
+model=[0, 0, 0, -1815, -29282]
+j=54000
+discriminant=12245029632
+conductor=4356
+root_number=-1
+rank_bounds=[1, 1]
+CM_field_discriminant=-3
+order_discriminant=-12
+u_squared=-27

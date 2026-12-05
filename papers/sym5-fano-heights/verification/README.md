@@ -95,6 +95,12 @@ The finite-place section supplies chart coverage and multiplicity. Its opening i
 
 The [evidence registry](evidence.json) records what each current command regenerates. The version 2 referee packet included the dyadic and family summaries as retained files and omitted their generators. The current supplement includes the [geometry replay sources](geometry/). The textual specialization and tame descent give the dyadic proof. The integration pilot data and generators are outside the supplement. Their numerical observations and model-based cost estimates serve as context. The period reconstruction takes the analytic derivative interval as an imported input. The [replay index](replay-index.org) collects the current commands and records these boundaries.
 
+## Other fibres and the CM anchor
+
+The [graph bundle](family-graphs/README.md) checks the rows at 167 and 223 on the rational fibre $`u=3/2`$. The [specialization replay](family-transfer/README.md) transports the published rows at 23 and 97 to $`u=78/25`$ and checks the Frobenius and root-number data for both fibres. Each pair gives a Selmer lower bound of two.
+
+The [CM anchor replay](cm-anchor/) computes the target curve and the signs of its three Hecke factors. Its derivative evaluations give numerical evidence for three simple zeros. The projector and height identities are derived in the manuscript.
+
 ## Statement coverage
 
 The [claim map](claim-map.json) pins the theorem-like statements, including the Green enclosure, the certified analytic comparison and the open problem. Formal coverage is absent throughout. The [dependency graph](dependency-graph.dot) records statement-level dependencies; it does not check every proof step. The [source registry](imported-sources.json) records conventions, and the [evidence registry](evidence.json) identifies arithmetic checks and their inputs.

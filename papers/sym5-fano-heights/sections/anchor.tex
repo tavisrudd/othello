@@ -77,6 +77,40 @@ by prescribing nonzero values at \(7,-7\) to an affine \(b\).
 Both adjustments preserve the norm-one identity and the zero mean.
 \end{proof}
 
+\begin{remark}[CM components at the anchor]\label{rem:cm-factor-heights}
+The target \(E_{27}:y^2=x^3-1815x-29282\) has conductor 4356 and
+\(j=54000\). Its geometric endomorphism ring is the order
+\(\Z[\sqrt{-3}]\) of discriminant \(-12\) in \(K=\Q(\sqrt{-3})\).
+Write \(\psi\) for its CM Hecke character, normalized by
+\(L(\psi,s)=L(E_{27},s)\). Pairing conjugate monomials in
+\(\Sym^5(\psi\oplus\bar\psi)\) and using \(\psi\bar\psi=\mathrm{Norm}\)
+gives
+\[
+ L(\Sym^5 E_{27},s)=L(\psi^5,s)\,L(\psi^3,s-1)\,L(\psi,s-2).
+\]
+The local root-number calculation for the first, third and fifth
+symmetric powers gives signs \(-1,+1,-1\); successive quotients give
+root number \(-1\) for each factor. Thus the product vanishes to order
+at least three at \(s=3\). The three central derivatives are numerically
+nonzero. Simplicity of the three zeros, and hence exact order three,
+are numerical observations.
+
+The parameter \(u=3\sqrt{-3}\) lies over \(K\). Conjugation fixes
+\(A\), which descends to \(\Q\), and negates \(B\), which descends as
+a class of the quadratic twist by \(\chi_{-3}\).
+On the five odd factors put \(D=\sum_i\gamma_{(i)}\), with
+\(\gamma=\phi_{27}\kappa^{-1}\) acting in slot \(i\).
+Conjugation negates \(D\) and the Rosati involution sends it to \(-D\).
+Thus \(D^2\) is rational over \(\Q\) and self-adjoint. Its three
+eigenvalues \(-3k^2\), for \(k=1,3,5\), give orthogonal rational
+projectors by interpolation. They commute with \(\gamma^{\times5}\).
+The conjugation and projection-formula arguments of
+Proposition~\ref{prop:cm-anchor} therefore apply on each projected
+pair \(A_k,B_k\). Writing \(H_k=h(A_k,A_k)\), the height matrix is
+\(\operatorname{diag}(H,H/243)\), where \(H=H_1+H_3+H_5\).
+The anchor identities determine neither the three summands nor their sum.
+\end{remark}
+
 The absolute diagonal value on the CM fibre is undetermined. The target
 \(u=7,\ z=-11\) lies outside the zero arc. Values of a real potential
 on an arc alone do not determine it at that target.

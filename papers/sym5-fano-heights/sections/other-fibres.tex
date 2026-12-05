@@ -1,0 +1,58 @@
+\section{Other fibres of the Fano family}\label{sec:other-fibres}
+
+The two Fano cycles also give Selmer lower bounds away from 176c2.
+On the smooth open of Section~\ref{sec:anchor}, put
+\[
+ z=\frac{5u^2-729}{u^2-5},\qquad w=729/z,\qquad E_u=E_z.
+\]
+Over the marking cover choose \(s^2=z\) and \(r=27/s\), so \(r^2=w\).
+For a marking \(a\), let \(Y_a\) be the based Fano surface image of
+Section~\ref{sec:finite} and set \(Z_a=\Pi(Y_a-[-1]_*Y_a)\).
+Push \((Z_s+Z_{-s})/2\) to \(E_u^5\) by \(\phi_z^{\times5}\) and
+\((Z_r+Z_{-r})/2\) by the reciprocal isomorphism of scale \(3u/z\)
+in each factor. These half-traces give cycles \(A_u,B_u\) over the
+field of the parameter. Since \(\Pi[-1]_*=-\Pi\), this convention
+agrees with projecting the full traces of the surface images. The
+projector kills degree six, so the codimension-three cycles are
+homologically trivial.
+
+\begin{proposition}\label{prop:other-fibre-selmer}
+\coverage{absent}\imports{Rudd}\evidence{family-graphs,family-transfer}
+For \(u=3/2\) and \(u=78/25\), the Abel--Jacobi classes of \(A_u,B_u\)
+are independent in
+\(H^1_f(\Q,\Sym^5 V_7(E_u)(-2))\).
+\end{proposition}
+
+\begin{proof}
+At \(u=3/2\) one has \(z=261\), \(w=81/29\), and the minimal equation
+\(y^2=x^3-3024x-26136\) has conductor \(150336\).
+At 167 and 223 the elliptic group orders are 168 and 231, each divisible
+by seven exactly once. The fixed-line graph formula of
+\cite[\S3]{Rudd}, evaluated on both markings of each source, gives rows
+\((4,3)\) and \((0,5)\) in the columns \((A_u,B_u)\). Their determinant
+is \(20\equiv6\pmod7\).
+
+At \(u=78/25\) the parameter reduces to \(-7\) at 23 and to \(7\) at
+97. Since \(z,w\) depend only on \(u^2\), the marked cubics reduce to
+those of the certified \(u=7\) fibre at both primes. Changing \(u\) to
+\(-u\) negates the reciprocal transport and hence the second entry in
+the odd projection. In the corresponding generators of \cite[\S3, Proposition
+\emph{The three rows}]{Rudd}, the rows are therefore \((0,-1)\)
+and \((3,0)\), with determinant \(3\pmod7\).
+
+For each fibre put \(T=\Sym^5 T_7(E_u)(-2)\). At the good prime 11,
+\(\det(1-\mathrm{Frob}_{11}\mid T/7T)\) is respectively 6 and 4
+modulo seven. Thus \((T\otimes\Q_7/\Z_7)^{G_{\Q}}=0\), so the integral
+classes inject into rational cohomology. Clearing denominators in a
+rational dependence and reducing primitive coefficients modulo seven
+would contradict the graph rows. Both curves have good reduction at
+seven. The good-reduction regulator theorem applied to their smooth
+proper fifth powers gives the finite condition there, and the
+rational local cohomology vanishes at every other finite prime
+as in \cite[\S4, local conditions and cycle classes]{Rudd}.
+\end{proof}
+
+For each fibre the symmetric-fifth root number is \(+1\). The functional
+equation permits a nonzero central value, whereas the Bloch--Kato rank
+conjecture predicts \(\operatorname{ord}_{s=3} L(\Sym^5 E_u,s)\ge2\).
+The exact Selmer dimensions and central values remain undetermined.

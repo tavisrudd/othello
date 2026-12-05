@@ -14,6 +14,8 @@ The literature audit owns the comparison with prior work. The scope here is the 
 | `prop:green-heights` | Green transport on the parameter line and the finite height matrix. The PDF derives the filtered source denominator, the real monodromy equations for the geometric class and the reductions of both arithmetic frame comparisons. | For the named cycles, the enclosure assumes the boundary, support and target-chart inputs of the two arithmetic comparisons. The interval replay uses these inputs and yields enclosures for the three entries and the absolute determinant. The analytic bundle separately compares the two intervals. |
 | `eq:candidate` and bounded recognition | Local factors and dual lattice comparisons in the arithmetic section; enumeration by reduced fractions and odd mantissas. | The interval meets one prescribed band at height 1000. The certified relative-discrepancy bound leaves the exact value open. |
 | `prob:archimedean` and integration pilots | Certified regulator comparison and bounded recognition; historical surface-integration and elliptic Jensen controls | Rationality and exact equality remain open. Pilot errors depend on the stated sampling assumptions. |
+| `rem:cm-factor-heights` | The conjugate CM characters give three rational orthogonal pieces; the root-number calculation gives three negative signs. | Nonzero first derivatives and exact order three are numerical observations. The individual heights are undetermined. |
+| `prop:other-fibre-selmer` | Graph rows on the fibre at 3/2 and specialization of the published rows to 78/25 give two independent seven-adic Selmer classes on each. | Lower bounds only. The central orders remain open for both fibres. |
 
 ## Priority rows
 

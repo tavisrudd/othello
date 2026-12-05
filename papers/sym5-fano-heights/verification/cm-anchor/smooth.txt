@@ -1,0 +1,2 @@
+z=27 (control, heights note)  p=23  s=2  rank of Jacobian sextic span: 210 / 210
+z=27 (control, heights note)  p=23  s=21  rank of Jacobian sextic span: 210 / 210

@@ -88,6 +88,10 @@ digraph dependencies {
   "prop:marked-source-specialization" -> "ChordalModuli" [label="imports"];
   "prop:marked-source-specialization" -> "ChordalLimit" [label="imports"];
   "prop:marked-source-specialization" -> "frames" [label="evidence"];
+  "prop:other-fibre-selmer";
+  "prop:other-fibre-selmer" -> "Rudd" [label="imports"];
+  "prop:other-fibre-selmer" -> "family-graphs" [label="evidence"];
+  "prop:other-fibre-selmer" -> "family-transfer" [label="evidence"];
   "prop:source-diagonal-height";
   "prop:source-diagonal-height" -> "prop:sum-section" [label="uses"];
   "prop:source-diagonal-height" -> "lem:based-markings" [label="uses"];

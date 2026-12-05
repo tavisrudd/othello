@@ -1,0 +1,5 @@
+chi1 = [65, 3, 1, -1, -1/2]~   conductor ideal (HNF) = [66, 44; 0, 22]  norm 1452
+L(chi1,s) vs L(E,s) at s=2: 0.E-38 + 0.E-61*I   at s = 1.3+i: 0.E-38
+k=1: cond(Q) = 4356 = [2, 2; 3, 2; 11, 2]  N(f) = 1452  weight param 2  center s=1  feq check -125  root number -1  ord at center 1  L^(ord)(center) = 4.0710554419720805925596592241071642853 + 0.E-60*I
+k=3: cond(Q) = 1089 = [3, 2; 11, 2]  N(f) = 363  weight param 4  center s=2  feq check -124  root number -1  ord at center 1  L^(ord)(center) = 3.1703585271278683169880262733605132587 + 0.E-60*I
+k=5: cond(Q) = 4356 = [2, 2; 3, 2; 11, 2]  N(f) = 1452  weight param 6  center s=3  feq check -125  root number -1  ord at center 1  L^(ord)(center) = 3.9339838274590187097731365462654914657 + 0.E-62*I

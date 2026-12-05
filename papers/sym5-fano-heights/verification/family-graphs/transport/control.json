@@ -1,0 +1,162 @@
+{
+  "rows": [
+    {
+      "p": 167,
+      "sources": {
+        "w": {
+          "images_of_nonzero_multiples": [
+            [
+              64,
+              87
+            ],
+            [
+              13,
+              83
+            ],
+            [
+              118,
+              7
+            ],
+            [
+              118,
+              160
+            ],
+            [
+              13,
+              84
+            ],
+            [
+              64,
+              80
+            ]
+          ],
+          "matching_markings_half_trace_log": 4,
+          "one_marking_half_trace_log": 2,
+          "root_generator": [
+            27,
+            19
+          ],
+          "unit_transport_log": 4
+        },
+        "z": {
+          "images_of_nonzero_multiples": [
+            [
+              118,
+              160
+            ],
+            [
+              64,
+              87
+            ],
+            [
+              13,
+              84
+            ],
+            [
+              13,
+              83
+            ],
+            [
+              64,
+              80
+            ],
+            [
+              118,
+              7
+            ]
+          ],
+          "matching_markings_half_trace_log": 2,
+          "one_marking_half_trace_log": 1,
+          "root_generator": [
+            15,
+            51
+          ],
+          "unit_transport_log": 2
+        }
+      },
+      "target_generator": [
+        13,
+        83
+      ]
+    },
+    {
+      "p": 223,
+      "sources": {
+        "w": {
+          "images_of_nonzero_multiples": [
+            [
+              0,
+              160
+            ],
+            [
+              130,
+              65
+            ],
+            [
+              49,
+              176
+            ],
+            [
+              49,
+              47
+            ],
+            [
+              130,
+              158
+            ],
+            [
+              0,
+              63
+            ]
+          ],
+          "matching_markings_half_trace_log": 6,
+          "one_marking_half_trace_log": 3,
+          "root_generator": [
+            0,
+            83
+          ],
+          "unit_transport_log": 6
+        },
+        "z": {
+          "images_of_nonzero_multiples": [
+            [
+              0,
+              63
+            ],
+            [
+              130,
+              158
+            ],
+            [
+              49,
+              47
+            ],
+            [
+              49,
+              176
+            ],
+            [
+              130,
+              65
+            ],
+            [
+              0,
+              160
+            ]
+          ],
+          "matching_markings_half_trace_log": 1,
+          "one_marking_half_trace_log": 4,
+          "root_generator": [
+            5,
+            40
+          ],
+          "unit_transport_log": 1
+        }
+      },
+      "target_generator": [
+        0,
+        63
+      ]
+    }
+  ]
+}

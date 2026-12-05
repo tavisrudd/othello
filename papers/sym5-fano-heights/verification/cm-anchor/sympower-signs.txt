@@ -1,0 +1,4 @@
+symmetric_power_signs=[-1, 1, -1]
+factor_sign_psi_psi3_psi5=[-1, -1, -1]
+symmetric_power_conductors=[4356, 4743684, 20663487504]
+sign_types=["t_INT", "t_INT", "t_INT"]
