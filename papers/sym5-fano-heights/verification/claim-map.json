@@ -286,7 +286,7 @@
     "hypotheses": "The common model is smooth abelian at the two good punctures and adapted, split, regular and strictly semistable at the two Tate cusps.",
     "conclusion": "Both projected restrictions vanish at the good punctures. The six-node trace vanishes on the full Tate fibre, for A at zero and B at infinity.",
     "cautions": "The statement is on the specified local models. Effective support along arithmetic traits and global existence of the common incidence model are separate.",
-    "statement_sha256": "6165be35347c9a9f748ce07931ffd249526ecd0e3128e2441a7cb1a98a94a540",
+    "statement_sha256": "670811136279a98591abac91c51d6a8c75bc43a68a79888510e52ff38e803282",
     "terminal_sha256": null
   },
   "lem:mixed-horizontal-degree": {
@@ -306,7 +306,7 @@
     "hypotheses": "Original short Gauss abscissae, marked node models, target valuation zero at the identity vertex and normalization v(11)=1.",
     "conclusion": "The quotient has zero section offset. The norm of a family section differs from its square by a rational base factor, yielding the stated valuation formula.",
     "cautions": "Determining the base factor and support of the target scalar requires the frame normalization.",
-    "statement_sha256": "34a0c893ac53b5d17c2f3f9996e87966cb5dd967e71f1cdb1e46702be8d960b0",
+    "statement_sha256": "6a29279a21e701c36bafee56acee08c20018f339934fc8ec0d88ad64991cac55",
     "terminal_sha256": null
   }
 }

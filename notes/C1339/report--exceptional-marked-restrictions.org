@@ -8,9 +8,9 @@ supported classes have been identified. On the specified good and
 split toric models their closure restrictions give the parabolic cup.
 The horizontal graph counts the generic multiplicities, and the
 primitive horizontal quotient has zero offset at the target section.
-An equality of degrees across the two arithmetic models and an
-identification of the normalized family function are still needed to
-deduce the mixed height. The regulator proposition retains G2 and G3.
+Deducing the mixed height still requires a common model (G2.1), comparison
+of its intersection with the arithmetic probe (G2.2), and the divisor
+and prime support of the normalized family section (G2.3). The regulator proposition retains G2 and G3.
 
 | Status | Numbered statement in the [[file:../../papers/sym5-fano-heights/sym5_fano_heights.pdf][manuscript]] | What it establishes |
 |--------+-----------------------------+---------------------|
@@ -18,7 +18,7 @@ deduce the mixed height. The regulator proposition retains G2 and G3.
 | Proved on the stated common model | =prop:exceptional-marked-boundary= | Both closures have zero restriction over the potentially good points. The six-node trace supplies zero restriction for A at zero and B at infinity. Degrees of the based maps specialize before the slope is computed on the residue trait. |
 | Proved for the characteristic-zero horizontal pushforward | =lem:mixed-horizontal-degree= | At independent constant abscissae every contributing source pair is on the dense open. The graph records lengths and generic map degrees. Its bound on the numerator degree also bounds the exceptional valuation of the primitive quotient. |
 | Proved for the primitive quotient | =lem:mixed-target-order= | In the blowup chart u = 7 + 11t, the section t = 0 meets the exceptional line at the multiplicative puncture. Identity-vertex avoidance makes the residual factor of the primitive quotient a unit there. |
-| Conditional for the target scalar | =lem:mixed-target-order= and =prop:green-heights= | If H is the ratio of the family norm to the square of the primitive quotient, the exact identity is 32 v₁₁(λ_AB) = 2m + v₁₁(H(7)). The claimed correction also requires the arithmetic incidence congruence for m and global prime support. |
+| Conditional for the target scalar | =lem:mixed-target-order= and =prop:green-heights= | For the rational base factor h_base = Nm(F)/G², the exact identity is 32 v₁₁(λ_AB) = 2m + v₁₁(h_base(7)). The claimed correction also requires the arithmetic incidence congruence for m and global prime support. |
 
 * Where the two approaches stop
 
@@ -98,3 +98,15 @@ checked by exact modular arithmetic] The residue congruence is unchanged.
 From =papers/sym5-fano-heights/=, =make release-check= reproduced the
 tracked PDF and passed the manuscript, frame, Green, analytic and
 arithmetic checks. No new independent residue precision is claimed.
+
+* Referee review
+
+The [[file:review--exceptional-marked-restrictions.md][first full PDF-only referee report]]
+recommends major revision. It accepts the distinction between the
+exceptional order and the normalized height and asks for the common
+model, incidence equality, and base-factor assumptions before the
+numerical correction. The revised Section 5 numbers these G2.1,
+G2.2, and G2.3, gives the norm formula at their first use, and
+identifies which passage to the height uses each. The verification
+guides use the same conditions. The proposals for a separate paper
+and a full external computational audit exceed this checkpoint.

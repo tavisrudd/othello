@@ -53,9 +53,13 @@ digraph dependencies {
   "prop:exceptional-marked-boundary" -> "lem:marked-squares" [label="uses"];
   "prop:exceptional-marked-boundary" -> "lem:diagonal-identity-vertex" [label="uses"];
   "prop:exceptional-marked-boundary" -> "lem:exceptional-component-detection" [label="uses"];
+  "prop:exceptional-marked-boundary" -> "BLR" [label="imports"];
+  "prop:exceptional-marked-boundary" -> "HolmesMolchoOrecchiaPoiret" [label="imports"];
+  "prop:exceptional-marked-boundary" -> "MolchoWise" [label="imports"];
   "prop:exceptional-marked-classes";
   "prop:exceptional-marked-classes" -> "lem:parabolic-cycle-lift" [label="uses"];
   "prop:exceptional-marked-classes" -> "prop:marked-source-specialization" [label="uses"];
+  "prop:exceptional-marked-classes" -> "CCMSpecialization" [label="imports"];
   "prop:fano-saturation";
   "prop:fano-saturation" -> "lem:based-markings" [label="uses"];
   "prop:fano-saturation" -> "prop:local-leading-factors" [label="uses"];
@@ -68,6 +72,10 @@ digraph dependencies {
   "prop:green-heights" -> "thm:finite-matrix" [label="uses"];
   "prop:green-heights" -> "prop:cm-anchor" [label="uses"];
   "prop:green-heights" -> "prop:marked-source-specialization" [label="uses"];
+  "prop:green-heights" -> "prop:exceptional-marked-classes" [label="uses"];
+  "prop:green-heights" -> "prop:exceptional-marked-boundary" [label="uses"];
+  "prop:green-heights" -> "lem:mixed-horizontal-degree" [label="uses"];
+  "prop:green-heights" -> "lem:mixed-target-order" [label="uses"];
   "prop:green-heights" -> "lem:parabolic-cycle-lift" [label="uses"];
   "prop:green-heights" -> "lem:exceptional-boundary-comparison" [label="uses"];
   "prop:green-heights" -> "lem:exceptional-component-detection" [label="uses"];

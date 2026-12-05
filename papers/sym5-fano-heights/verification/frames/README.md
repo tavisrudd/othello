@@ -74,16 +74,25 @@ c_+=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B),
 \qquad \nabla F_{A,x}=\alpha_A.
 ```
 
-Negation on relative degree five and moving the
-base one-form through five relative degrees contribute two minus signs. The
-32 abscissa sheets and one self-adjoint signed projector give
-$`m=32\cdot3840\,c_+`$. The inversion norm is a square, and the target-offset
-comparison gives $`m=16v_{11}(\lambda_{AB})`$. These signs and factors yield
-$`+144\log 11`$ using the arithmetic residue and degree inputs. The
-replay checks $`c_+\equiv144\pmod {11^{90}}`$ and, using the supplied degree
-bound, isolates $`m=17,694,720`$; the [ordinary-to-parabolic comparison](eleven-integral-comparison.org)
-identifies this degree with the arithmetic frame order. The
-[identity-vertex argument](eleven-toroidal.org) gives zero target offset.
+**Proved on the model of G2.1.** The [component tests](toric-orthogonality.org)
+identify the compact cup with the horizontal closure pairing. Negation
+on relative degree five and moving the second base one-form past the
+first relative five-form give two minus signs. The abscissa cover has
+32 sheets and the projector contributes its denominator once.
+
+**Conditional on G2.2.** The normalized intersection on the arithmetic
+probe then gives $`m=32\cdot3840\,c_+`$. The recurrence checks
+$`c_+\equiv144\pmod{11^{90}}`$. With the proven horizontal degree
+bound this isolates $`m=17\,694\,720`$.
+
+**Proved for the primitive quotient.** The [identity-vertex argument](eleven-toroidal.org)
+gives zero offset for that quotient. For the normalized mixed family
+section the exact formula is
+$`32v_{11}(\lambda_{AB})=2m+v_{11}(h_{\rm base}(7))`$.
+Condition G2.3 fixes the norm base factor and the support of the scalar.
+Under G2.1–G2.3 the mixed correction is $`+144\log 11`$.
+The [exceptional-line comparison](eleven-integral-comparison.org) gives
+the arithmetic model and cover conventions.
 
 ## An ordinary integral AA frame
 

@@ -18,26 +18,40 @@ and the normalizations of \eqref{eq:matrix}. The residue calculation,
 interval continuation and determinant division use the same conditions.
 
 \begin{enumerate}
-\item[\textbf{G2.}] On a common splitting cover of the exceptional
-parameter line, assume a smooth proper compactification of the elliptic
-fifth power over the smooth open, with the good-fibre and split
-projective Tate models of Comparison~2. Require the following for the
-actual closures.
+\item[\textbf{G2.}] Use the positive exceptional line \(E_+\) in the
+blowup of \((11,u^2-5)\), and let \(U\) be its complement of
+\(z=0,5,-27,\infty\). The mixed comparison has three inputs.
 \begin{enumerate}
-\item The effective incidence has the same open intersection degree
-on this model and on the arithmetic probe, including lengths,
-residue degrees, and normalized traces. At each good puncture the
-special images on all incident arithmetic traits lie in the fixed
-finite union of surface supports used for avoidance.
-\item Use the horizontal closures on a common model that agrees with
-the smooth abelian scheme at the good punctures and has an adapted
-split regular Mumford model with embedded vertex stars and reduced
-normal crossings at the Tate punctures.
-\item The primitive horizontal abscissa quotient and the normalized
-target section have the vertical and chart orders used on the
-arithmetic probe. In the target normalization of
-\eqref{eq:normalized-trace-function}, \(\lambda_{AB}\) is a unit at
-each prime different from eleven.
+\item[\textbf{G2.1}] There is a common finite splitting cover
+\(C'\to E_+\) for the marked sources and the point probes, allowing
+ramification. The elliptic fifth power over the inverse image of \(U\)
+has a compactification with smooth proper total space and a proper map
+to \(C'\). At every point over \(5,-27\) use the smooth abelian model.
+At every point over \(0,\infty\) use a split projective regular
+Mumford model adapted to all the effective summands, with embedded
+vertex stars and reduced simple normal-crossings fibre. Take horizontal
+closures with the proper pushforward multiplicities.
+\item[\textbf{G2.2}] On the arithmetic probe of Comparison~2,
+\(r^6=z+27\), use independent residual abscissa parameters.
+For each marking and signed summand, specialization of its horizontal
+incidence gives the open intersection of the corresponding closures
+on the common model, with the local lengths and residue degrees.
+At each potentially good puncture the limiting supports of each source
+on \emph{every} incident arithmetic trait lie in the fixed finite union
+of surfaces used for avoidance. There is no additional puncture or chart
+contribution to the signed degree. Thus the arithmetic horizontal
+intersection with the exceptional curve on the root cover is the
+signed open incidence degree there. Normalize all further cover
+traces by degree, and divide this intersection by six on descent.
+\item[\textbf{G2.3}] Let \(F\) be the rational deck norm-one family
+frame of the continued mixed potential, \(a\) the five-abscissa map,
+and \(G\) the primitive horizontal abscissa quotient in the short
+coordinates of Comparison~2. Assume that
+\(h_{\rm base}=\operatorname{Nm}_a(F)/G^2\) has zero order at every
+smooth parameter outside the specified punctures. For
+\(F|_7=\lambda_{AB} f_{AB}\) in the normalization of
+\eqref{eq:normalized-trace-function}, assume
+\(v_p(\lambda_{AB})=0\) for every rational prime \(p\ne11\).
 \end{enumerate}
 \item[\textbf{G3.}] Use the based diagonal pushforwards before the
 final elliptic transport. Assume their weighted inertia specializations
@@ -51,10 +65,12 @@ ordinary endpoints. The remaining chordal charts at three and at
 primes at least seven, and type-II charts at primes at least five,
 must have the stated proper transports, including multiplicities.
 \end{enumerate}
-Propositions~\ref{prop:exceptional-marked-classes}
-and~\ref{prop:exceptional-marked-boundary} give the two ordinary
-classes, their compact lifts and their restrictions on the specified
-models.
+Proposition~\ref{prop:exceptional-marked-classes} identifies the
+ordinary classes and constructs their compact lifts.
+On G2.1, Proposition~\ref{prop:exceptional-marked-boundary} and
+Lemma~\ref{lem:exceptional-boundary-comparison} identify the closure
+pairing with their compact cup. G2.2 compares this pairing, with
+the projector and sheet factors, to an arithmetic intersection.
 The diagonal
 chordal order at eleven, identity-vertex avoidance, and comparison of
 the signed Tate walls at eleven are also proved below. Section~3
@@ -67,7 +83,11 @@ the two branch values isolate its polynomial. The Laurent recurrence
 verifies a cup residue modulo \(11^{90}\). Its conversion to a degree
 uses the arithmetic incidence comparison in G2.
 Lemma~\ref{lem:mixed-horizontal-degree} bounds the order of the
-primitive horizontal quotient independently of this comparison.
+primitive horizontal quotient independently of this comparison. Writing
+\(m=\operatorname{ord}_{E_+}G\), Lemma~\ref{lem:mixed-target-order}
+gives \(32v_{11}(\lambda_{AB})=2m+v_{11}(h_{\rm base}(7))\).
+G2.3 fixes the base factor and the support needed to convert this
+local valuation to the real correction.
 For the diagonal cusp constant, the incidence bounds in Comparison~3
 give \(D_{\rm inc}\le2^{153}\) and \(|v_p(c)|<2^{184}\).
 The integer lattice check excludes every nonzero exponent difference
@@ -126,7 +146,7 @@ Isolate the cusp exponent by lattice exclusion; add
 \input{sections/green-continuation}
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
-\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
+\coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor,prop:marked-source-specialization,prop:exceptional-marked-classes,prop:exceptional-marked-boundary,lem:mixed-horizontal-degree,lem:mixed-target-order,lem:parabolic-cycle-lift,lem:exceptional-boundary-comparison,lem:exceptional-component-detection,lem:diagonal-product-support,lem:diagonal-trait-support}\evidence{green,frames}\imports{Saito,Rudd}
 Assume the mixed boundary and diagonal frame hypotheses
 G2 and G3 of Table~\ref{tab:height-status}. Then for the
 two named cycles the following midpoints enclose the Haar means \(r_{ij}\), the archimedean

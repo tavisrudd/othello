@@ -409,5 +409,41 @@
         "matched": "Symmetric fifth of elliptic first cohomology; untwisted codimension-three cycle classes have eigenvalue q^3."
       }
     ]
+  },
+  "CCMSpecialization": {
+    "citation": "CCMSpecialization",
+    "pinpoint": "Proposition 1.6.2 and Corollary 1.6.7",
+    "used": "Compatibility of the rigid class of a specialization with the de Rham class of its relative cycle.",
+    "conventions": [
+      {
+        "aspect": "cycle and base",
+        "requirement": "A codimension-three relative cycle on a smooth scheme over the complete valuation ring.",
+        "matched": "Take the flat horizontal closure in the smooth elliptic fifth power over the lift of the exceptional open, then apply the projectors and trace."
+      }
+    ]
+  },
+  "HolmesMolchoOrecchiaPoiret": {
+    "citation": "HolmesMolchoOrecchiaPoiret",
+    "pinpoint": "Theorem 6.11",
+    "used": "Extension of the based maps to the logarithmic Picard group.",
+    "conventions": [
+      {
+        "aspect": "log structures",
+        "requirement": "A log curve over a log regular base and a log smooth test source.",
+        "matched": "The split nodal target has thickness ns, the base log structure comes from s=0, and the source has the verified product-of-nodes charts."
+      }
+    ]
+  },
+  "MolchoWise": {
+    "citation": "MolchoWise",
+    "pinpoint": "Theorem 4.14.6 and Section 3 on the tropical Picard group",
+    "used": "Tropical coordinate of the logarithmic Jacobian and its ordinary multidegree-zero kernel.",
+    "conventions": [
+      {
+        "aspect": "period lattice",
+        "requirement": "Use the tropicalization of a proper vertical log curve and its loop period in the characteristic group.",
+        "matched": "The one-loop nodal target has length n in marking units; the quotient is by ns and smooth target points lie in the kernel."
+      }
+    ]
   }
 }

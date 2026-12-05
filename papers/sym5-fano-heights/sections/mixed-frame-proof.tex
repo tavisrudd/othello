@@ -4,40 +4,13 @@ quotient, \(N=2^5 5!=3840\), and let \(E_+\) be the exceptional
 parameter line over \(11\) on the branch \(u\equiv7\pmod {11}\).
 Write \(m=\operatorname{ord}_{E_+}G\) and
 \(U=E_+\setminus\{0,5,-27,\infty\}\), with coordinate \(z\).
-We spell out the geometric inputs used in the following calculation;
-they are hypotheses of this comparison, in addition to the source
-identification in Comparison~1.
-
-\begin{enumerate}
-\item[(i)] At the chordal and type-II
-punctures their limiting supports on a common tame good-reduction
-cover are finite unions of surfaces, including all traits of the
-arithmetic family. At the two Tate punctures the corresponding
-comparison uses the adapted regular projective Mumford model for
-the effective incidence. Lemma~\ref{lem:diagonal-identity-vertex}
-and the subsequent node calculation give identity-vertex avoidance for
-the six- and ten-node pair, including all mixed-characteristic traits.
-The application to the primitive target section also requires the
-divisor comparison in (iii).
-\item[(ii)] Use one smooth proper sixfold over the normalized splitting
-curve, with the unmodified good abelian model above the potentially
-good points and adapted split regular projective Mumford models at the
-Tate cusps. The latter have embedded vertex stars and reduced simple
-normal-crossings fibres. Use the horizontal closures of the marked
-pushforward cycles in this model.
-\item[(iii)] The primitive quotient and the normalized target frame
-have the stated vertical divisors on the arithmetic probe, including
-the comparison at the target section. The scalar \(\lambda_{AB}\) is
-a unit at every prime other than \(11\), including at two.
-\end{enumerate}
-These hypotheses make the conclusions below conditional. The local
-chart calculations and the proposed boundary and arithmetic arguments
-are described in \path{verification/frames/}; the residue and degree
-calculations are exact arithmetic in \path{verification/green/}.
-
+The ordinary Leray classes and their compact lifts live on \(U\).
+The horizontal closures use the common model in G2.1. For their
+intersection to give \(m\) one needs the arithmetic comparison G2.2;
+G2.3 enters when converting \(m\) to a height.
 \begin{proposition}[Marked classes on the exceptional open]
 \label{prop:exceptional-marked-classes}
-\coverage{absent}\uses{lem:parabolic-cycle-lift,prop:marked-source-specialization}
+\coverage{absent}\uses{lem:parabolic-cycle-lift,prop:marked-source-specialization}\imports{CCMSpecialization}
 On the sheet \(u\equiv7\) of the smooth open \(U\), the ordinary first
 rigid Leray classes of the full projected marked traces \(A,B\) are
 represented by \(A_z\omega_z^5\,dz,B_z\omega_z^5\,dz\) below in the
@@ -128,8 +101,8 @@ order on the strict transform, so the horizontal incidence has degree
 
 \begin{proposition}[Restrictions on the four exceptional fibres]
 \label{prop:exceptional-marked-boundary}
-\coverage{absent}\uses{lem:marked-squares,lem:diagonal-identity-vertex,lem:exceptional-component-detection}
-On a common model as in (ii), take the horizontal closures of the
+\coverage{absent}\uses{lem:marked-squares,lem:diagonal-identity-vertex,lem:exceptional-component-detection}\imports{BLR,HolmesMolchoOrecchiaPoiret,MolchoWise}
+On a common model as in G2.1, take the horizontal closures of the
 actual projected traces on the exceptional curve in characteristic
 eleven. Above \(5\) and \(-27\) both restrictions vanish in untwisted
 rigid degree six. Above zero the restriction of \(A\) vanishes, and
@@ -155,16 +128,19 @@ base the Fano surface is smooth and proper and its based maps to the
 good elliptic fifth power extend. Pull the two coordinate origin
 divisors back along the actual maps. Their intersection degree is
 constant by proper flat specialization. At \((11)\) this gives the
-degree over the equal-characteristic punctured trait. The two degrees
-are therefore \(d=108\) and \(d=12\), respectively, by the polarization
+degree over the equal-characteristic punctured trait. Proper pushforward commutes with specialization for this relative
+surface, so this intersection is calculated on the parametrized
+marked cycle, including its map degree. The two degrees are therefore \(d=108\) and \(d=12\), respectively, by the polarization
 calculation in Lemma~\ref{lem:marked-squares}. Equivariance of the
 unbased edges, and hence the affine action on the based star, extends
 by separatedness.
 
 Here is the slope calculation on that equal-characteristic trait.
 The fifteen secants give the fifteen charts \(uv=s,\ hk=s\). On a
-strict chart the logarithmic Picard extension of each based coordinate
-has characteristic in the group of the chart monoid modulo the period
+strict chart the logarithmic Picard extension
+\cite[Theorem~6.11]{HolmesMolchoOrecchiaPoiret} has a tropical
+coordinate \cite[Theorem~4.14.6]{MolchoWise} in the group of the
+chart monoid modulo the period
 \(ns\), so its tropicalization is affine on the square. The one-node
 and smooth strata have images of dimension at most one. For a fixed
 node the curve of lines through it is connected; at each other-node
@@ -237,15 +213,15 @@ periodic. Thus the local integrals give a linear test on the
 weighted cycle on the real period torus
 \cite[Proposition~8.4 and Theorem~10.5]{GublerKuennemann}
 and \cite[Definition~3.4, Theorem~3.5 and \S4.2]{Mihatsch}.
-For the signed horizontal closure in (ii) the test is zero for every
+For the signed horizontal closure in G2.1 the test is zero for every
 \(v\) and every pair \(L_1,L_2\). Poincar\'e duality then gives zero
 restriction in \(H^6(E_v)\). This argument tests the actual refined
 class of the horizontal closure and requires its full tropical cycle
 in the target lattice, including its weights.
 
 Above \(5\), the split model \eqref{eq:source-good-model} has
-unit discriminant. Above \(-27\), set \(r^6=z+27\) and replace
-\((x,y)\) by \((r^4x,r^6y)\) in the sense of scaled coordinates;
+unit discriminant. Above \(-27\), set \(r^6=z+27\) and use
+\((X,Y)=(r^4x,r^6y)\) as integral coordinates;
 the new discriminant is \(r^{24}z^3/(z+27)^4=z^3\), a unit.
 The horizontal closure commutes with each coordinate inversion
 on the smooth abelian model, since the inversion is an automorphism
@@ -420,10 +396,10 @@ original short coordinates, with \(v_{11}(11)=1\). For the primitive
 horizontal quotient of Lemma~\ref{lem:mixed-horizontal-degree},
 \(v_{11}(G(7,Z))=m\). For a rational mixed family frame \(F\) with
 generic divisor \(D_{AB}\) and \(F|_7=\lambda_{AB}f_{AB}\), write
-\(H=\operatorname{Nm}_a(F)/G^2\), where \(a\) is the fivefold
-abscissa map. Then \(H\in\mathbf Q(u)^\times\) and
+\(h_{\rm base}=\operatorname{Nm}_a(F)/G^2\), where \(a\) is the fivefold
+abscissa map. Then \(h_{\rm base}\in\mathbf Q(u)^\times\) and
 \[
- 32v_{11}(\lambda_{AB})=2m+v_{11}(H(7)).
+ 32v_{11}(\lambda_{AB})=2m+v_{11}(h_{\rm base}(7)).
 \]
 \end{lemma}
 \begin{proof}
@@ -453,7 +429,7 @@ makes \(h\) a unit. Restricting to \(t=0\) proves the first equality.
 The norm divisor on the generic abscissa chart is \(2a_*T_{AB}\),
 since \(D_{AB}=T_{AB}+[-1]_*T_{AB}\) and \(a[-1]=a\).
 Removing twice the divisor of \(G\) leaves a unit on affine
-five-space over \(\mathbf Q(u)\), hence the base factor \(H\).
+five-space over \(\mathbf Q(u)\), hence the base factor \(h_{\rm base}\).
 Every sheet of the target probe evaluates \(f_{AB}\) at the identity
 Gauss point, where its prescribed valuation is zero. Taking valuations
 in the norm identity at \(7\) gives the formula.
@@ -461,22 +437,22 @@ in the norm identity at \(7\) gives the formula.
 
 This base factor is a separate normalization condition. For example,
 multiplication of \(F\) by \(b(u)/b(-u)\) preserves the generic fibre
-divisor and the deck norm-one identity, and multiplies \(H\) by
+divisor and the deck norm-one identity, and multiplies \(h_{\rm base}\) by
 \((b(u)/b(-u))^{32}\). To fix the base factor it suffices to prove
 zero order at each smooth parameter for the normalized norm quotient:
 if its support is then confined to the geometric punctures, each
 puncture on the rational \(u\)-line is fixed as a closed point by
-the deck involution. Indeed the inverse images of the two Tate
-parameters and the type-II parameter have equations \(u^2=5,729/5,27\),
+the deck involution. Indeed the inverse images of infinity, zero
+and the type-II parameter have equations \(u^2=5,729/5,27\),
 respectively; the two chordal points are \(0,\infty\). The three
 quadratics are irreducible over \(\mathbf Q\). A rational deck
 norm-one base function has order zero at every such closed point.
 It is then a constant of square one.
 
-Under the frame condition in (iii), \(H=\pm1\). The lemma gives
+Under G2.3, \(h_{\rm base}=\pm1\). The lemma gives
 \(16v_{11}(\lambda_{AB})=m\), hence
 \(v_{11}(\lambda_{AB})=1\,105\,920\) under the arithmetic incidence
 comparison. Its support at all other primes is the further assumption
-in (iii). With both conditions the mixed correction in
+in G2.3. With both conditions the mixed correction in
 \eqref{eq:matrix} is
 \(+v_{11}(\lambda_{AB})\log 11/(2N)=+144\log 11\).

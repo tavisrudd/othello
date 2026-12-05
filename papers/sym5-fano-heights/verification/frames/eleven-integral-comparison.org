@@ -4,20 +4,24 @@
 Let \(E_+\) be the exceptional curve with residual marking
 \(u\equiv7\pmod {11}\). Let \(m\) be the order at its generic point of
 the primitive signed abscissa quotient \(G=P(u,Z)/P(-u,Z)\) in the
-original short coordinates. The comparison in this note is
+original short coordinates. [Proved on the common model of G2.1]
+The compact cup of the two ordinary specialized Leray classes is
 \[
- m=32\cdot3840\,c_+,\qquad
  c_+=\sum_x\operatorname{Res}_x Q(F_{A,x},\alpha_B),
- \quad \nabla F_{A,x}=\alpha_A .
+ \qquad \nabla F_{A,x}=\alpha_A .
 \]
-In the unit-pairing elliptic frame the residue replay gives
-\(c_+\equiv144\pmod {11^{90}}\). The geometric degree bound and the
-original target-section comparison then give
-\(m=17\,694\,720\), \(v_{11}(\lambda_{AB})=1\,105\,920\).
-The target mixed archimedean height is the canonical Green entry plus
-\(144\log 11\). This argument uses the whole signed surface cycle at a
-multiplicative boundary. Knowing its mean, or the valuation of a
-function at one torus point, would leave a boundary term unaccounted for.
+[Checked by exact modular arithmetic] The residue replay gives
+\(c_+\equiv144\pmod {11^{90}}\) in the unit-pairing frame.
+[Conditional on G2.2] The comparison with the arithmetic horizontal
+intersection gives \(m=32\cdot3840\,c_+\), so the horizontal degree
+bound isolates \(m=17\,694\,720\).
+[Proved] The primitive quotient has zero target-section offset.
+For the actual rational frame the base factor contributes its own term,
+\(32v_{11}(\lambda_{AB})=2m+v_{11}(h_{\rm base}(7))\).
+[Conditional on G2.1–G2.3] The scalar is supported at eleven with
+exponent \(1\,105\,920\), and the mixed archimedean correction is
+\(+144\log 11\). The arithmetic comparisons below use these hypotheses
+throughout.
 
 * Exceptional-line comparison proposition
 
@@ -25,8 +29,8 @@ Let \(U=E_+\setminus\{0,5,-27,\infty\}\), where \(E_+\) is the exceptional
 line above \(u\equiv7\). Use the finite cover given by \(r^6=z+27\),
 then a common splitting cover for the generic point probes and source
 markings and the toroidal refinement at both Tate fibres. Traces on each
-cover are divided by its degree. Assume the actual projected source
-forms in the good elliptic frame are the two first Leray classes from the
+cover are divided by its degree. The actual projected source
+forms in the good elliptic frame represent the two first Leray classes by the
 [[file:filtered-cycle.org][filtered cycle calculation]], with the normalization and polynomial of
 the geometric branch traces ([[file:branch-trace.org][branch normalization]]) and [[file:denominator.org][the reconstruction]]. Let
 \(a,b\) denote the classes of the ordinary projected closures on the
