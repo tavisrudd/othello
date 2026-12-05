@@ -183,3 +183,11 @@ The integral AA-frame issue bears on the BB conversion and the regulator.
 Is the draft approved for publication with these expressly conditional
 enclosures, or should release wait for an independent check of the local
 argument? The finite wall coefficient and numerical transcripts are unchanged.
+
+The conditional heights draft and its public replay are at =ac430d8f8=.
+Paper B cites the calculation at =018eae5fb=. Both PDFs matched fresh
+builds at their pinned epochs. The full diagonal and mixed transports
+and both PARI working precisions reproduced their certificates. The
+paper checks passed; both export audits returned zero findings. The
+historical referee packets are archived at =025abd3e3=. The publication
+decision on the integral-frame issue remains with the supervisor.
