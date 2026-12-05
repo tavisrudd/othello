@@ -198,5 +198,14 @@
       "bash verification/dyadic-diagonal/replay.sh --check",
       "bash verification/dyadic-diagonal/replay.sh --native"
     ]
+  },
+  "five-index": {
+    "role": "Exact finite-field specialization of the named first Fano cycle at 181 and coefficient-lattice controls at five.",
+    "checksum_manifest": "verification/five-index/SHA256SUMS",
+    "commands": [
+      "bash verification/five-index/replay.sh --check",
+      "nix develop \"path:$HOME/src/ergodis/nix\" -c bash verification/five-index/replay.sh --native"
+    ],
+    "replay_scope": "Checks both smoothness ranks, all fixed eigenplanes in each marking, the transverse conic, all five edge slots, elliptic logarithms and tangent weights. Independent finite-field replay checks the Frobenius and cup calculations. The fixed-point trace formula, local finite conditions and global duality are proved in the text."
   }
 }

@@ -1,0 +1,500 @@
+{
+  "field": 181,
+  "fixed_transcript_sha256": "0c4b44695cc2afb247ec5271a07eca76c197915290c3a2dbfda205ff409b7392",
+  "kummer_4400s2": {
+    "curve": "y^2=x^3+x^2-1933x+32263",
+    "group_order": 195,
+    "multiplier": 39,
+    "point": [
+      27,
+      22
+    ],
+    "scaled_point": [
+      44,
+      159
+    ],
+    "scaled_point_nonzero": true,
+    "scaled_point_order": 5
+  },
+  "markings": [
+    {
+      "curve": [
+        8,
+        70
+      ],
+      "curve_order": 195,
+      "fixed_planes": [
+        {
+          "chart": [
+            174,
+            152,
+            119
+          ],
+          "edge": [
+            39,
+            40
+          ],
+          "euler": 4,
+          "log": 1,
+          "pair": [
+            1,
+            4
+          ],
+          "residue": 4,
+          "root": [
+            78,
+            170
+          ],
+          "scaled": [
+            68,
+            123
+          ],
+          "weights": [
+            1,
+            4
+          ]
+        },
+        {
+          "chart": [
+            71,
+            70,
+            161
+          ],
+          "edge": [
+            86,
+            150
+          ],
+          "euler": 1,
+          "log": 4,
+          "pair": [
+            2,
+            3
+          ],
+          "residue": 4,
+          "root": [
+            77,
+            70
+          ],
+          "scaled": [
+            68,
+            58
+          ],
+          "weights": [
+            2,
+            3
+          ]
+        }
+      ],
+      "gradient_rank": 210,
+      "incidence_coefficients_constant_first": [
+        159,
+        15,
+        81,
+        22
+      ],
+      "incidence_scales": [
+        47,
+        33,
+        27
+      ],
+      "marking": 52,
+      "pair_table": [
+        {
+          "evaluations": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            1
+          ]
+        },
+        {
+          "evaluations": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            2
+          ]
+        },
+        {
+          "evaluations": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            3
+          ]
+        },
+        {
+          "evaluations": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            4
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            166,
+            121,
+            46
+          ],
+          "on_cubic": false,
+          "pair": [
+            1,
+            2
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            9,
+            18,
+            27
+          ],
+          "on_cubic": false,
+          "pair": [
+            1,
+            3
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "on_cubic": true,
+          "pair": [
+            1,
+            4
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "on_cubic": true,
+          "pair": [
+            2,
+            3
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            9,
+            36,
+            81
+          ],
+          "on_cubic": false,
+          "pair": [
+            2,
+            4
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            166,
+            151,
+            136
+          ],
+          "on_cubic": false,
+          "pair": [
+            3,
+            4
+          ]
+        }
+      ],
+      "parameter": 64,
+      "weighted_sum_mod5": 3
+    },
+    {
+      "curve": [
+        8,
+        70
+      ],
+      "curve_order": 195,
+      "fixed_planes": [
+        {
+          "chart": [
+            87,
+            47,
+            178
+          ],
+          "edge": [
+            86,
+            31
+          ],
+          "euler": 4,
+          "log": 1,
+          "pair": [
+            1,
+            4
+          ],
+          "residue": 4,
+          "root": [
+            77,
+            111
+          ],
+          "scaled": [
+            68,
+            123
+          ],
+          "weights": [
+            1,
+            4
+          ]
+        },
+        {
+          "chart": [
+            29,
+            63,
+            145
+          ],
+          "edge": [
+            39,
+            141
+          ],
+          "euler": 1,
+          "log": 4,
+          "pair": [
+            2,
+            3
+          ],
+          "residue": 4,
+          "root": [
+            78,
+            11
+          ],
+          "scaled": [
+            68,
+            58
+          ],
+          "weights": [
+            2,
+            3
+          ]
+        }
+      ],
+      "gradient_rank": 210,
+      "incidence_coefficients_constant_first": [
+        93,
+        38,
+        121,
+        88
+      ],
+      "incidence_scales": [
+        134,
+        167,
+        166
+      ],
+      "marking": 129,
+      "pair_table": [
+        {
+          "evaluations": [
+            47,
+            47,
+            47,
+            47
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            1
+          ]
+        },
+        {
+          "evaluations": [
+            47,
+            47,
+            47,
+            47
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            2
+          ]
+        },
+        {
+          "evaluations": [
+            47,
+            47,
+            47,
+            47
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            3
+          ]
+        },
+        {
+          "evaluations": [
+            47,
+            47,
+            47,
+            47
+          ],
+          "on_cubic": false,
+          "pair": [
+            0,
+            4
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            176,
+            161,
+            136
+          ],
+          "on_cubic": false,
+          "pair": [
+            1,
+            2
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            129,
+            77,
+            25
+          ],
+          "on_cubic": false,
+          "pair": [
+            1,
+            3
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "on_cubic": true,
+          "pair": [
+            1,
+            4
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "on_cubic": true,
+          "pair": [
+            2,
+            3
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            129,
+            154,
+            75
+          ],
+          "on_cubic": false,
+          "pair": [
+            2,
+            4
+          ]
+        },
+        {
+          "evaluations": [
+            0,
+            176,
+            171,
+            166
+          ],
+          "on_cubic": false,
+          "pair": [
+            3,
+            4
+          ]
+        }
+      ],
+      "parameter": 116,
+      "weighted_sum_mod5": 3
+    }
+  ],
+  "methods": [
+    "independent modular row reduction and partial-derivative matrix construction",
+    "Lagrange interpolation of residual incidence cubic",
+    "conic substitution in mu^2=ell",
+    "Legendre-symbol point count",
+    "binary elliptic multiplication"
+  ],
+  "orbit": [
+    0,
+    4,
+    1,
+    2,
+    3
+  ],
+  "replay": "python3 -B fixed-check.py --check",
+  "root_of_unity": 42,
+  "schema": "fixed-plane-independent-F181-v1",
+  "scope": "Exact finite formula and transcript comparison, with a nonzero Kummer control; no geometric, global Selmer or closure conclusion",
+  "sources": [
+    {
+      "bytes": 8269,
+      "path": "fixed.rs",
+      "sha256": "460016d161a2379aa70cee0d7aa661d12431c9ad5bb8dbba62d9e81e8509696f"
+    },
+    {
+      "bytes": 1636,
+      "path": "fixed.txt",
+      "sha256": "0c4b44695cc2afb247ec5271a07eca76c197915290c3a2dbfda205ff409b7392"
+    },
+    {
+      "bytes": 72,
+      "path": "twist-control.txt",
+      "sha256": "5a162763780b1f60877a4eeec1cd2cb41d1fa2af10d3363b56e618bc7bbe0723"
+    },
+    {
+      "bytes": 14855,
+      "path": "../stage4-marking/marking.rs",
+      "sha256": "5781597a3a7788cedde28f78d0bfa287eeb915970e28ac763c157410e97f9839"
+    },
+    {
+      "bytes": 15321,
+      "path": "fixed-check.py",
+      "sha256": "fa3f9dc38eef3c15ded5072ad92673a18847f8a13587aaa5582a13404d286bf0"
+    }
+  ],
+  "twist_transcript_sha256": "5a162763780b1f60877a4eeec1cd2cb41d1fa2af10d3363b56e618bc7bbe0723",
+  "weighted_trace_mod5": 1
+}

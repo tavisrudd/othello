@@ -11,6 +11,8 @@ check:
 
 .PHONY: release-check
 release-check: check
+	@digest=$$(sha256sum verification/SHA256SUMS | cut -d' ' -f1); \
+	grep -Fxq "$$digest" sections/comparison.tex || { echo 'The manuscript evidence digest differs from verification/SHA256SUMS.' >&2; exit 1; }
 	cd verification/exceptional-open && sha256sum --strict -c SHA256SUMS
 	bash verification/exceptional-open/degrees.sh --check --portable
 	uv run --no-project --with-requirements verification/green/requirements.txt python verification/exceptional-open/pencil-check.py
@@ -20,6 +22,7 @@ release-check: check
 	bash verification/ternary-mixed/replay.sh
 	bash verification/ternary-diagonal/replay.sh --check
 	bash verification/dyadic-diagonal/replay.sh --check
+	bash verification/five-index/replay.sh --check
 	bash verification/dyadic-mixed/replay.sh
 	bash verification/diagonal-anchors/replay.sh --check
 	bash verification/diagonal-nodes/replay.sh --check

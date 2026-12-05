@@ -32,6 +32,15 @@ digraph dependencies {
   "lem:exceptional-tate-fan" -> "HPPSUnimodular" [label="imports"];
   "lem:exceptional-tate-fan" -> "GublerTropAnalytic" [label="imports"];
   "lem:exceptional-tate-fan" -> "StacksFormalAlgebraization" [label="imports"];
+  "lem:five-cyclic-power";
+  "lem:five-discrete-kernel";
+  "lem:five-discrete-kernel" -> "prop:fano-saturation" [label="uses"];
+  "lem:five-discrete-kernel" -> "prop:local-leading-factors" [label="uses"];
+  "lem:five-discrete-kernel" -> "five-index" [label="evidence"];
+  "lem:five-fixed-lines";
+  "lem:five-fixed-lines" -> "Rudd" [label="imports"];
+  "lem:five-fixed-lines" -> "AltmanKleiman" [label="imports"];
+  "lem:five-fixed-lines" -> "five-index" [label="evidence"];
   "lem:integral-picard";
   "lem:integral-picard" -> "Gu" [label="imports"];
   "lem:marked-squares";
@@ -223,6 +232,16 @@ digraph dependencies {
   "prop:fano-saturation" -> "Miller" [label="imports"];
   "prop:fano-saturation" -> "MazurRubin" [label="imports"];
   "prop:fano-saturation" -> "arith-saturation" [label="evidence"];
+  "prop:five-fixed-trace";
+  "prop:five-fixed-trace" -> "lem:five-cyclic-power" [label="uses"];
+  "prop:five-fixed-trace" -> "IllusieZheng" [label="imports"];
+  "prop:five-primitive";
+  "prop:five-primitive" -> "lem:five-fixed-lines" [label="uses"];
+  "prop:five-primitive" -> "prop:five-fixed-trace" [label="uses"];
+  "prop:five-primitive" -> "prop:fano-saturation" [label="uses"];
+  "prop:five-primitive" -> "Rudd" [label="imports"];
+  "prop:five-primitive" -> "BLR" [label="imports"];
+  "prop:five-primitive" -> "Jannsen" [label="imports"];
   "prop:green-heights";
   "prop:green-heights" -> "thm:finite-matrix" [label="uses"];
   "prop:green-heights" -> "prop:cm-anchor" [label="uses"];
@@ -251,6 +270,7 @@ digraph dependencies {
   "prop:leading-term-criterion";
   "prop:leading-term-criterion" -> "prop:fano-saturation" [label="uses"];
   "prop:leading-term-criterion" -> "prop:local-leading-factors" [label="uses"];
+  "prop:leading-term-criterion" -> "thm:five-dual-index" [label="uses"];
   "prop:leading-term-criterion" -> "Rudd" [label="imports"];
   "prop:leading-term-criterion" -> "BlochKato" [label="imports"];
   "prop:leading-term-criterion" -> "BurnsFlach" [label="imports"];
@@ -343,4 +363,11 @@ digraph dependencies {
   "thm:finite-matrix" -> "Rudd" [label="imports"];
   "thm:finite-matrix" -> "dyadic" [label="evidence"];
   "thm:finite-matrix" -> "walls" [label="evidence"];
+  "thm:five-dual-index";
+  "thm:five-dual-index" -> "prop:fano-saturation" [label="uses"];
+  "thm:five-dual-index" -> "lem:five-discrete-kernel" [label="uses"];
+  "thm:five-dual-index" -> "prop:five-primitive" [label="uses"];
+  "thm:five-dual-index" -> "BlochKato" [label="imports"];
+  "thm:five-dual-index" -> "FlachCT" [label="imports"];
+  "thm:five-dual-index" -> "NekovarCT" [label="imports"];
 }

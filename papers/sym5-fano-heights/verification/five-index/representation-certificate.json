@@ -1,0 +1,1208 @@
+{
+  "Frob17_W": {
+    "F5_roots": [],
+    "actual_elliptic_E_trace": 6,
+    "actual_twist_D_trace": -6,
+    "charpoly_constant_first": [
+      2,
+      1,
+      1
+    ],
+    "determinant_mod5": 2,
+    "discriminant_mod5": 3,
+    "matrix": [
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "trace_mod5": 4
+  },
+  "Frob23": {
+    "dual_M_fixed_dimension": 0,
+    "elliptic_charpoly_constant_first": [
+      3,
+      2,
+      1
+    ],
+    "modules": {
+      "M": {
+        "charpoly_constant_first": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "fixed_dimension": 0,
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            4,
+            0
+          ],
+          [
+            0,
+            3,
+            3,
+            1,
+            4,
+            0
+          ],
+          [
+            4,
+            2,
+            1,
+            3,
+            4,
+            2
+          ]
+        ],
+        "rank_F_minus_I": 6
+      },
+      "Q": {
+        "charpoly_constant_first": [
+          4,
+          1,
+          1,
+          2,
+          1
+        ],
+        "fixed_dimension": 0,
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            4,
+            4,
+            3
+          ],
+          [
+            2,
+            1,
+            3,
+            4
+          ]
+        ],
+        "rank_F_minus_I": 4
+      },
+      "W": {
+        "charpoly_constant_first": [
+          3,
+          3,
+          1
+        ],
+        "fixed_dimension": 0,
+        "matrix": [
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "rank_F_minus_I": 2
+      }
+    },
+    "twisted_tensor_dimension": 32,
+    "twisted_tensor_fixed_dimension": 0
+  },
+  "W_inclusion": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "alternating_forms": {
+    "M": {
+      "determinant_valued": {
+        "basis": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "constraint_rank": 14,
+        "dimension": 1
+      },
+      "literal": {
+        "basis": [],
+        "constraint_rank": 15,
+        "dimension": 0
+      },
+      "preferred_form": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "radical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank": 4,
+      "zero_form_radical_dimension": 6
+    },
+    "Q": {
+      "determinant_valued": {
+        "basis": [
+          [
+            [
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "constraint_rank": 5,
+        "dimension": 1
+      },
+      "literal": {
+        "basis": [],
+        "constraint_rank": 6,
+        "dimension": 0
+      },
+      "preferred_form": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "radical_basis": [],
+      "rank": 4,
+      "zero_form_radical_dimension": 4
+    },
+    "W": {
+      "determinant_valued": {
+        "basis": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        ],
+        "constraint_rank": 0,
+        "dimension": 1
+      },
+      "literal": {
+        "basis": [],
+        "constraint_rank": 1,
+        "dimension": 0
+      },
+      "preferred_form": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "radical_basis": [],
+      "rank": 2,
+      "zero_form_radical_dimension": 2
+    }
+  },
+  "convention": "Columns; g=[[a,b],[c,d]] sends x to ax+cy and y to bx+dy; e_i=x^(5-i)y^i; twists use determinant powers",
+  "dual_lattice": {
+    "Frob23_fixed_dimension": 0,
+    "diagonal": [
+      1,
+      5,
+      10,
+      10,
+      5,
+      1
+    ],
+    "generator_actions": [
+      {
+        "T_prime_mod5": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            4,
+            1,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "generator": "U"
+      },
+      {
+        "T_prime_mod5": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            1,
+            4,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "generator": "L"
+      },
+      {
+        "T_prime_mod5": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "generator": "D"
+      }
+    ],
+    "index_power_of_5": 4,
+    "local_Z5_diagonal": [
+      1,
+      5,
+      5,
+      5,
+      5,
+      1
+    ],
+    "local_description": "T_prime is the inverse image of W in T",
+    "mod5_image_basis": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "own_cup_mod5_radical": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "own_cup_mod5_rank": 2,
+    "perfect_cross_determinant": "1",
+    "perfect_cross_pairing": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "unit_change_diagonal": [
+      1,
+      1,
+      2,
+      2,
+      1,
+      1
+    ]
+  },
+  "equivariant_control_ranks": {
+    "altered_map": 2,
+    "omitted_target_twist": 4
+  },
+  "five_times_cup_mod5": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "five_times_rational_cup": [
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "5"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "1/2",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-1/2",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "-5",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "generators": [
+    {
+      "M": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "Q": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "W": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "g": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "generator": "U"
+    },
+    {
+      "M": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "Q": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "W": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "g": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "generator": "L"
+    },
+    {
+      "M": [
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "Q": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "W": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "g": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "generator": "D"
+    }
+  ],
+  "holdout_corpus": {
+    "equivariance-holdout.jsonl": {
+      "bytes": 26689,
+      "positive": 2,
+      "rows": 512,
+      "sha256": "2fd345c85972a9fd301699a2bb8c2e2d930377eb47c615714bdb3d877292d809"
+    },
+    "equivariance-train.jsonl": {
+      "bytes": 26687,
+      "positive": 2,
+      "rows": 512,
+      "sha256": "cdea7b2fd7153ab37521046d01662ba7391129ce4c0432f3d297ebc2acdf6107"
+    }
+  },
+  "integral_polarization": {
+    "determinant_v5": 2,
+    "discrete_kernel": "5^-1 T_prime/T = W/5 represented by e0/5,e5/5",
+    "discrete_kernel_exponent": 5,
+    "discrete_kernel_order": 25,
+    "kernel_on_lattices": 0,
+    "map": "5 times rational cup, from T to T^vee(1)",
+    "mod5_enumeration_count": 25,
+    "mod5_kernel_basis": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rational_determinant": "25/4"
+  },
+  "matched_orbit_arithmetic": {
+    "formula": "(810/1331)*5*(1/2025)=(810/1331)*(1/405)",
+    "height": 2025,
+    "scope": "Fraction arithmetic on the supplied matched orbit; no recognition search",
+    "value": "2/1331"
+  },
+  "point_counts": [
+    {
+      "D_points": 24,
+      "D_trace": -6,
+      "E_points": 12,
+      "E_trace": 6,
+      "prime": 17
+    },
+    {
+      "D_points": 27,
+      "D_trace": -3,
+      "E_points": 21,
+      "E_trace": 3,
+      "prime": 23
+    }
+  ],
+  "quotient_map": [
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ]
+  ],
+  "quotient_target": "Sym^3 standard tensor det^-1",
+  "schema": "sym5-five-representation-v1",
+  "scope": "Explicit finite representation identities and rational lattice arithmetic only; no global index, Selmer or Sha conclusion"
+}

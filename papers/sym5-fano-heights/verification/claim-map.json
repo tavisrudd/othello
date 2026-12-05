@@ -114,9 +114,9 @@
     "declarations": [],
     "objects": "Real regulator and the bounded arithmetic test",
     "hypotheses": "The stated real pairing, Néron period and integral lattices.",
-    "conclusion": "Asks for rationality and exact equality with the recognized center, the dyadic volume and the remaining global indices.",
+    "conclusion": "Asks for rationality and exact equality with the recognized center, the absolute dyadic volume and the remaining cycle and dyadic dual indices.",
     "cautions": "Certified proximity does not imply the equality.",
-    "statement_sha256": "e9cac5a61adb2650fac6643b72db401242c58a0ea407b2b53d0bf66c44bff5a8",
+    "statement_sha256": "566c7a7b8cc68d24fd6652dbc787c135240c68089b1a4c985e2481a541de4d64",
     "terminal_sha256": null
   },
   "lem:vertical-tests": {
@@ -174,9 +174,9 @@
     "declarations": [],
     "objects": "Integral primal and dual finite lattices and the real leading-term quotient",
     "hypotheses": "Rational realization, nondegeneracy, finiteness of the indices and Bloch–Kato groups",
-    "conclusion": "Necessary and sufficient normalized determinant-line equation with arithmetic seven-primary unit",
+    "conclusion": "Necessary and sufficient determinant-line equation, with the arithmetic seven-primary unit and the five-primary dual index evaluated; at the proposed center the residual factor is exactly 2^(10+k₂+j₂).",
     "cautions": "The arithmetic unit is independent of any assertion that the real quotient is rational.",
-    "statement_sha256": "ea1db87ed169b9a1187764084b08a11edfc15c7afcffe9975c9784b030b6fb12",
+    "statement_sha256": "e980ab1045f0559804d0c1533b538b934d91042aba19da27095c3c014ef32eeb",
     "terminal_sha256": null
   },
   "prop:marked-source-specialization": {
@@ -627,6 +627,66 @@
     "conclusion": "The good Gauss order is zero throughout the closed disk and the arithmetic scalar orders are (0,0).",
     "cautions": "The abscissa norm contributes 32 and the reciprocal isogeny has degree 243.",
     "statement_sha256": "eb1eeb45d7fddb4b6eb681f242fc56fbcc6ee22227ad09ba71e2f007cf452e50",
+    "terminal_sha256": null
+  },
+  "thm:five-dual-index": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The primal and Tate-dual global finite lattices at five and their discrete Bloch–Kato quotients.",
+    "hypotheses": "The named rational classes belong to the rational finite subspace. Index five uses rational rank two. The pairing uses finiteness of both quotients.",
+    "conclusion": "The named first cycle generates the line S′/5S, giving index 5^(r−1). Five times cup induces a perfect alternating pairing on the finite primal quotient.",
+    "cautions": "Neither rank two nor the orders of the quotients follow from the specialization. The calculation is independent of the proposed real center.",
+    "statement_sha256": "52da16724a9a12a621558241bf3aeff13cce893e7734adc61b45fea0da9c3530",
+    "terminal_sha256": null
+  },
+  "lem:five-discrete-kernel": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Multiplication by five from V/T to V/T′ and the resulting map on discrete Selmer groups.",
+    "hypotheses": "Image local conditions at each place, Tate-dual lattice from the cup polarization, and the elliptic descent in the small-prime saturation proof.",
+    "conclusion": "The discrete Selmer kernel lies in a single elliptic Selmer line, and its rational-image kernel is S′/5S.",
+    "cautions": "The kernel on coefficient modules has order 25. The one-dimensional bound applies to global cohomology with these local conditions.",
+    "statement_sha256": "92a507795a96c15b4bf68d8eec819c5650ec4460220dc0b5b3f53f735776a0fb",
+    "terminal_sha256": null
+  },
+  "lem:five-cyclic-power": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Cyclic permutation of five elliptic factors and the external product of a Lang character.",
+    "hypotheses": "A finite field of characteristic different from five containing a specified primitive fifth root, a cyclic generator and a common lift.",
+    "conclusion": "A cyclic equivariant lift restricts on each rational diagonal point with arithmetic coefficient a fixed nonzero multiple of its elliptic character value.",
+    "cautions": "The lift can have a pure group-cohomology term. Only the arithmetic component is used.",
+    "statement_sha256": "8d78dea935ac4dc1228ce0994a2763bc93bdaae256314f489899429c3112c22b",
+    "terminal_sha256": null
+  },
+  "prop:five-fixed-trace": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The arithmetic trace of five pullbacks of the same Lang class on a smooth projective surface.",
+    "hypotheses": "A cyclic equivariant map, isolated rational geometric fixed points, nonzero tangent weights and fixed common conventions.",
+    "conclusion": "The trace is a common nonzero unit times the sum of elliptic residues divided by tangent Euler coefficients.",
+    "cautions": "The arithmetic correction in the algebraic weight-one Chern class must vanish on degree-one components before forgetting the group action.",
+    "statement_sha256": "2e6865d11bb42d06073912ef3ab374ca855458036ec32c3f226aab65d3e4b1f6",
+    "terminal_sha256": null
+  },
+  "lem:five-fixed-lines": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The marked Fano surfaces above 181, their two fixed lines and the five raw edge slots at each.",
+    "hypotheses": "z = −11, both square roots, fifth root 42, the specified cyclic generator and additive logarithm on the common root curve.",
+    "conclusion": "Both markings give logarithms 1 and −1 at the two fixed planes, of tangent Euler coefficients −1 and −4.",
+    "cautions": "The usual two-coordinate edge chart degenerates. The two conic intersections give the double of their common elliptic point even when conjugate.",
+    "statement_sha256": "cb8d3decf5d5d293a60d29271f00103118eb9e204ecc7a43393f3a8da8c37485",
+    "terminal_sha256": null
+  },
+  "prop:five-primitive": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "Integral symmetric-quotient Abel–Jacobi class of the first named Fano cycle.",
+    "hypotheses": "Finite rational realization, the specified half-trace and prime-to-five transport, and the based/unbased comparison.",
+    "conclusion": "The first cycle is nonzero modulo five in the global primal lattice.",
+    "cautions": "The common evaluation unit must agree on both split marking traits. The assertion determines primitivity, not the two-cycle index.",
+    "statement_sha256": "b2717852d6a450929ed031bc5f2df86b1996e246601218e88a0b9b1fb1161c64",
     "terminal_sha256": null
   }
 }

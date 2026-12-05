@@ -24,7 +24,8 @@ Here the brackets for \(I_\ell\) assume a rational finite basis. Only
 \(2,5\) can divide \(J_\ell\): at these primes
 \(\ell S_\ell\subseteq S'_\ell\subseteq S_\ell\).
 In rank two this gives \(J=\prod_\ell J_\ell=2^{j_2}5^{j_5}\) with
-\(0\le j_2,j_5\le2\).
+\(0\le j_2,j_5\le2\). Theorem~\ref{thm:five-dual-index} will determine
+the five-primary index independently of the leading-term formula.
 
 \subsection{Small-prime saturation}
 
@@ -237,6 +238,8 @@ reductions. Since \(T'_5\) is the inverse image of \(W_5\), the
 coefficient sequence also lifts the classes integrally to \(T'_5\).
 Taking the three lower bounds proves the assertion about \(I\).
 \end{proof}
+
+\input{sections/five-index}
 
 \subsection{Local factors and the dyadic dual index}
 
@@ -457,7 +460,7 @@ so the computation leaves \(k_2\) undetermined.
 
 \begin{proposition}\label{prop:leading-term-criterion}
 \coverage{absent}\imports{Rudd,BlochKato,BurnsFlach,DW}
-\uses{prop:fano-saturation,prop:local-leading-factors}
+\uses{prop:fano-saturation,prop:local-leading-factors,thm:five-dual-index}
 Suppose the two rational motivic finite groups have the named
 rank-two bases, the dual basis being identified by cup polarization.
 Assume the rational finite realization comparisons, nondegeneracy
@@ -475,7 +478,7 @@ At seven the arithmetic factor is a unit. If, in addition, the
 real ratio is exactly \(q_0=1/(2^{13}11^3)\), the equality is
 equivalent to
 \[
- \frac{(I/180)^2}{s}=2^{10+k_2+j_2}5^{j_5-1}.
+ \frac{(I/180)^2}{s}=2^{10+k_2+j_2}.
 \]
 \end{proposition}
 
@@ -506,17 +509,21 @@ basis, and the Selmer basis and discrete vanishing of
 \cite[seven-primary leading-term calculation]{Rudd} give
 \(I_7=J_7=1\) and \(\ShaBK_7=0\). Thus every factor of the arithmetic
 quantity has seven-adic valuation zero. Substituting \(q_0\) into
-\eqref{eq:candidate} and using \(180\mid I\) gives the stated
-conditional criterion.
+\eqref{eq:candidate} gives a factor \(5^{j_5-1}\) after writing
+\(I=180N\). Theorem~\ref{thm:five-dual-index} gives \(j_5=1\)
+independently of \(q\), yielding the stated equality.
 \end{proof}
 
 Writing \(a_\ell=v_\ell(I)\) and \(b_\ell=v_\ell(s)\),
 the exact \(q_0\) criterion requires
 \(2a_2-b_2=14+k_2+j_2\), \(2a_3-b_3=4\), and
-\(2a_5-b_5=1+j_5\), with \(2a_\ell=b_\ell\) at all other
-primes. Since \(0\le j_5\le2\), even \(b_5\) forces \(j_5=1\), and
-even \(b_2\) forces \(k_2+j_2\) to be even. Square order of the
-two-primary group is the less secure of these two expectations. The exponent \(-3\) at 11 comes from the split
+\(2a_5-b_5=2\), with \(2a_\ell=b_\ell\) at all other primes.
+At five the exact criterion still requires \(v_5(N)=b_5/2\).
+The specialization at 181 establishes the index and, under finiteness,
+the parity of \(b_5\); it does not determine either side of this
+remaining equality. At two, if the formula holds at \(q=q_0\) and
+the two-primary group has square order, then \(k_2+j_2\) must be even.
+The exponent \(-3\) at 11 comes from the split
 multiplicative diagonal comparison. At two the evaluated local and
 torsion factors give \(+1\). The target exponent \(-13\)
 there depends on the remaining volume and global lattice data.

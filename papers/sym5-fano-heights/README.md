@@ -21,11 +21,12 @@ The height calculation covers both marked traces throughout the closed dyadic di
 ## What is proved, assumed and open
 
 - **Proved.** The only nonzero finite height entry is $`(496/45)\log 11`$, on the second diagonal. The mixed entry is proved: the models at the exceptional fibre glue to a global model with compact cup $`144`$, and the normalized mixed frame contributes $`144\log 11`$. The diagonal frames are dyadic units. With their target orders at three and eleven, transport of the two normal functions gives $`R=128422088.586074980635\ldots`$. The computed Tamagawa factor $`c_{11}=1620/1331`$ accounts exactly for the $`11^3`$ in $`q_0`$. The factor $`2^{13}`$ is not yet explained: it depends on the undetermined dyadic volume and global lattice data.
+- **Proved for the finite realizations.** Specialization at 181 detects the first named cycle modulo five and gives $`j_5=1`$ in rational rank two, independently of the real ratio. Assuming the primal and dual five-primary Bloch–Kato quotients are finite, five times the cup polarization gives a perfect alternating pairing on the primal quotient, so its order is a square.
 - **Assumed for the exact criterion.** The arithmetic equivalence below uses the stated realization, nondegeneracy, finite-index and finiteness hypotheses.
 - **Independent of the heights.** The enclosure of $`L''(3)/(2\Omega)`$ has relative radius below $`5.08\times10^{-45}`$, and below $`3.21\times10^{-49}`$ using the companion paper's theorem $`L(3)=0`$.
-- **Open.** Rationality of $`q`$ and its exact equality with $`q_0`$.
+- **Open.** The absolute dyadic volume, the dyadic dual index, the remaining cycle indices and group orders, and rationality of $`q`$ and its exact equality with $`q_0`$.
 
-## The exact leading-term criterion and a prediction
+## The exact leading-term criterion and the dyadic prediction
 
 Under the realization and finiteness hypotheses, the normalized leading-term formula holds exactly when
 
@@ -33,13 +34,13 @@ Under the realization and finiteness hypotheses, the normalized leading-term for
 q\,I^2=\frac{810}{1331}\,2^{k_2}\,J\,s,
 ```
 
-where $`I`$ is the saturation index of the cycles, $`J=2^{j_2}5^{j_5}`$ compares the primal and dual lattices, and $`s`$ is the product of the Bloch–Kato group orders. The arithmetic side is a unit at seven. The finite-index realizations give $`I=180N`$ with integral $`N`$, independently of the numerical agreement. At $`q=q_0`$ the factors $`11^3`$ cancel and $`180^2`$ absorbs the full $`3^4`$, leaving
+where $`I`$ is the saturation index of the cycles, $`J=5\cdot2^{j_2}`$ compares the primal and dual lattices, and $`s`$ is the product of the Bloch–Kato group orders. The arithmetic side is a unit at seven. The finite-index realizations give $`I=180N`$ with integral $`N`$, independently of the numerical agreement. At $`q=q_0`$ the factors $`11^3`$ cancel and $`180^2`$ absorbs the full $`3^4`$, leaving
 
 ```math
-N^2/s=2^{10+k_2+j_2}5^{j_5-1}.
+N^2/s=2^{10+k_2+j_2}.
 ```
 
-Since $`0\le j_5\le2`$, square order of the five-primary Bloch–Kato group would force $`j_5=1`$ if the formula holds. In the same way, square order of the two-primary group would force $`k_2+j_2`$ to be even; square order is less secure to assume at two than at five. That value, the absolute dyadic volume and the remaining global indices and group orders are open.
+The computed five-primary index cancels the remaining explicit factor of five. The criterion still requires $`v_5(N)=v_5(s)/2`$. At two, square order of the two-primary group would force $`k_2+j_2`$ to be even if the leading-term equality holds at $`q_0`$. This parity prediction remains open.
 
 ## Reproducing the results
 

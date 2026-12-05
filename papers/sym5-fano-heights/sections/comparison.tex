@@ -2,11 +2,12 @@
 
 Let \(q=\kappa/R\) in the normalization of Section~\ref{sec:analytic-enclosure}.
 The prime-by-prime conditions of Section~\ref{sec:arithmetic} motivate
-a finite recognition test. The valuation conditions and height cutoff define the list before interval division. Its coverage is measured for a log-uniform point in one octave; it assigns no probability to the truth of the conjecture. The test searches that list; a proof of
+a finite recognition test. We report the list fixed before interval division and before the
+specialization at 181. Its coverage is measured for a log-uniform point in one octave; it assigns no probability to the truth of the conjecture. The test searches that list; a proof of
 the leading-term formula would also have to determine the global indices
 and the dyadic volume.
 
-\paragraph{Finite search and coverage.}
+\paragraph{The original finite search and its coverage.}
 For bounds \(0<R_-\leq R\leq R_+\), compare the interval
 \([\kappa_-/R_+,\kappa_+/R_-]\) with a finite list modulo multiplication
 by powers of two. Limit the positive reduced fraction \(x=s/I^2=n/m\)
@@ -31,9 +32,12 @@ On the resulting finite group the pairing is perfect and skew-symmetric.
 Since \(\ell\) is odd, it is alternating and the order is a square.
 Consequently \(v_\ell(s/I^2)=v_\ell(s)-2v_\ell(I)\) is even under the
 finiteness hypotheses of Proposition~\ref{prop:leading-term-criterion}.
-The two exceptional primes require a separate argument about the search.
+Theorem~\ref{thm:five-dual-index} now gives even valuation also at
+five under its finiteness hypotheses. The original list allowed both
+parities at five and all three values of \(j\). We keep that list and
+its coverage when reporting the outcome.
 
-\paragraph{Removing the need for parity at two and five.}
+\paragraph{Coverage of the original list at two and five.}
 Fix a height cutoff \(H_0\) on the reduced fraction \(x=s/I^2\), before
 multiplication by the local factors. By unique factorization its orbit
 modulo integral powers of two has the unique representative
@@ -56,8 +60,8 @@ extends this integer interval by two at the upper end. Distinct
 The independent dyadic factor in the local criterion ranges over all
 powers of two in the search. Consequently neither an odd value of
 \(v_2(s)\) nor an odd value of \(v_5(s)\) can discard a candidate within
-the chosen height bound. This proves coverage without a square-order
-theorem for either exceptional primary group.
+the chosen height bound. This proves coverage independently of the subsequent square-order result at five and of
+any parity assumption at two.
 
 Summing the lengths of these intervals gives the last row below,
 also obtained by enumerating reduced fractions and deduplicating
@@ -94,7 +98,16 @@ misses all bands at heights 10 and 100 and lies inside exactly one band at heigh
 \]
 The fraction \(x=1/405\) represents the matched orbit: multiplication
 by \(810/1331\) gives \(2/1331\), and scaling by \(2^{-14}\)
-gives \(q_0\).
+gives \(q_0\). With the computed \(j_5=1\), the same orbit requires
+\(x=1/2025\) up to powers of two, since
+\[
+ (810/1331)\,5\,(1/2025)=(810/1331)(1/405)=2/1331 .
+\]
+Every reduced representative has denominator divisible by the odd
+integer 2025, so its minimum height is 2025. The height-1000 hit
+belongs to the original broader list. The specialization at 181 tests
+its arithmetic interpretation independently; the refined list through
+1000 excludes this orbit.
 The independent analytic enclosure of Proposition~\ref{prop:certified-kappa}
 and the regulator enclosure give
 \[
@@ -122,7 +135,7 @@ The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this draft, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-98be256de869579cb7f5a70988c5e9af527e5e9b0c47e40566481c92f923ea90
+e08b8ab1466969862d444bd5b7b0198f10c32fa0c5af47adc8f55c8ff0c99c60
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.
@@ -194,7 +207,14 @@ The geometric inputs to Green transport are detailed in
 \path{verification/frames/}; the continuation and the height calculation
 are in \path{verification/green/}. The leading-coefficient and local
 arithmetic replays are in \path{verification/analytic/} and
-\path{verification/arithmetic/}, respectively. The identity
+\path{verification/arithmetic/}, respectively. For the global index
+at five, run from the paper root
+\begin{verbatim}
+bash verification/five-index/replay.sh --check
+\end{verbatim}
+The portable calculation reproduces the native fixed-plane and elliptic
+tables at 181 in both markings. The specialization argument and the
+passage to the global lattice are in Section~\ref{sec:five-index}. The identity
 \[
  7680^2\det H = r_{AA}r_{BB}-r_{AB}^2-7680d\,r_{AA},
  \qquad d=(496/45)\log 11 ,
@@ -207,5 +227,5 @@ realization, index and finiteness hypotheses.
 \coverage{absent}\uses{prop:green-heights}
 Is \(\kappa/R\) rational in the stated period convention? Is it equal
 to \(1/(2^{13}11^3)\)? Determine the absolute dyadic exponential volume
-and the global indices in the arithmetic criterion.
+and the remaining cycle and dyadic dual indices in the arithmetic criterion.
 \end{problem}
