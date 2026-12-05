@@ -153,7 +153,7 @@ any decision waiting on Tavis.
 - 2026-12-05: launch or resume Codex panes only with Tavis's bash alias
   `cx` (`choom -n 1000 -- codex --yolo`), e.g. `cx resume <session-id>`;
   plain `codex` stops on approval prompts. To restart a pane: `/quit`,
-  read the printed session id, then `cx resume <id>`.
+  read the printed session id, then `cx resume <id> --dangerously-bypass-approvals-and-sandbox` (the alias's --yolo before `resume` does not lift a resumed session's sandbox).
 - 2026-12-05 (standing, all workers): use sol or terra
   sub-agents wherever work can be delegated; put this in every
   assignment. Cold reads stay on fresh gpt-6-astra. Never delegate math
