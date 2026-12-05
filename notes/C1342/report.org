@@ -68,9 +68,10 @@ needed for the following cohomological obstructions.
 | 5 | 53, 97, 163 | The mixed coordinate vanishes on both classes by the cyclic symmetry. |
 
 These vanishing statements follow from the coefficient maps at every
-prime with the stated distinct eigenvalues. The replay counts
-eligibility; it does not purport to recount the Fano lines. In
-particular none of these rows can falsify the prediction.
+prime with the stated distinct eigenvalues. The replay counts eligible
+primes. At 2, 3 and 5 the mod-\(p\) graph test is structurally incapable
+of falsifying the prediction, so the evidence for \(180\mid I\) comes
+from the proved lower bounds alone.
 
 * Proofs of the divisibilities
 :PROPERTIES:
