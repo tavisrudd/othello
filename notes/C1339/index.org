@@ -1127,3 +1127,13 @@ residual G2 and G3 hypotheses. The fresh PDF-only report requests major
 revision on hypotheses, references and auditability; it identifies no
 changed numerical value. See the [[file:triage--boundary-and-chordal-frames.org][triage, small-prime proof ledger and remaining questions]]
 and the [[file:review--boundary-and-chordal-frames.org][verbatim report]].
+
+December 5, draft revision 661659233. The abstract and README state how the
+computed Tamagawa denominator at eleven and the factor 180 squared enter
+the exact leading-term criterion. At the proposed center, square order
+of the five-primary group predicts j5 = 1 if the formula holds. The
+reviewed geometric and finite-index hypotheses remain in force. The
+first standalone release check now preserves and reproduces the tracked
+PDF. The release gate passes and the export audit has zero findings.
+The next research step is the separate five-primary index test on
+[[file:../C1353/index.org][C1353]]; the present frame-proof heading remains open.
