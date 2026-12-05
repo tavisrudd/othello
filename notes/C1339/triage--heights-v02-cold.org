@@ -1,0 +1,71 @@
+#+title: Referee triage for the v0.2 Fano heights draft
+
+* Decision and scope
+:PROPERTIES:
+:ID: org:01a24469-c3ee-7297-84b6-c907b9711680
+:ADDED: [2026-12-04 Fri 21:15]
+:END:
+
+The [[file:review--heights-v02-cold.org][PDF-only referee]] recommends major revision on the
+36-page draft at =86f10ff56=. The referee identifies insufficient exposition of
+the absolute frame comparisons and the continuation; no changed numerical
+entry or counterexample is reported. The revised draft gives the three
+comparisons and the continuation in Section 5. Its arithmetic conclusions
+and both certified discrepancy bounds use the same inputs as in the draft
+read by the referee. The referee did not examine the supplement, and its
+recommendation applies to the submitted PDF. The revision has not received
+another cold read.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a24469-c3ee-7297-84b6-c906a1b72298
+:ADDED: [2026-12-04 Fri 21:15]
+:END:
+
+| Comment | Disposition | Revision and remaining dependence |
+|---------+-------------+-----------------------------------|
+| 1. Filtered lift and reconstruction | Accept | Comparison 1 gives the half-trace, the integral Chern class, the Leray comparison, the denominator factors, the degree-five ansatz, two branch derivatives and the size of the error compared with the coefficient spacing. The marked surfaces and quotient maps are imported; the cycle closure, branch charts and cutoff comparison are detailed in the frame bundle. |
+| 2. Ordinary/parabolic and diagonal frames | Accept | Comparisons 2 and 3 identify the compactification and ordinary degree, the two signs, the absolute degree bound and modulus, the norm square, the individual rational AA frame, its finite orders, the cusp exclusion and both BB orders. The frame bundle supplies the boundary, prime-support and degree arguments. The cusp constant is a power of three. |
+| 3. Certified continuation | Accept | The continuation subsection gives the elliptic and inhomogeneous systems, ordered cup, Tate normalization, loops, branches, starting periods, additive constants and logarithms. It identifies the Taylor truncation, propagated errors, and three full-entry radii used for the determinant. The real-arc and CM identities test transport. Absolute normalization additionally uses the chordal anchor, cusp continuation and arithmetic frame comparisons. |
+| 4. Finite enumeration | Accept | The table at the end of Section 2 separates the imported marked maps and polarization, coverage and multiplicity, computed marked offsets, shared-input wall counts and final scalar conversion. The two counters both depend on the atlas. |
+| 5. Integral arithmetic | Accept | The divided exterior map now displays its source, target and one-kernel quotient. The good ordinary calculation gives the integral finite lattice, its positive rank-one grades, the formula in the Néron tangent basis and the three exponential/Euler factors. These are paragraphs within the propositions whose proofs they complete. |
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a24469-c3ee-7297-84b6-c9052c6252d0
+:ADDED: [2026-12-04 Fri 21:15]
+:END:
+
+| Comment | Disposition | Change or reason |
+|---------+-------------+------------------|
+| 1. Logical order | Accept | The introduction orders the finite theorem, geometric comparisons, analytic enclosure and conjectural identity. |
+| 2 and 3. Source Jacobian and theta computation | Accept | Section 3 opens with the unfinished elliptic correction and gives the theta statement a computer-assisted title. The proof identifies the second sheet by the square of the displayed binary matrix and specifies the recorded input rows. |
+| 4. Notation | Partial | The divided map and ordinary filtration now name their source and target lattices locally. We retain the existing labels for the divisor, twists and wall computations so that formulas agree with the certificates. |
+| 5 and 6. Scalar and analytic independence | Accept | The abstract identifies the finite scalar convention. The guide cites the imported functional equation and continuation; the first derivative enclosure dispenses with central vanishing while using both. |
+| 7 and 8. Recognition and pilots | Accept | The text defines the candidate set before testing it, specifies log-uniform coverage, and labels 1.178 as a hypothetical sampling design scale. |
+| 9. References and supplement version | Accept within the draft | The paper gives the concept DOI and exact SHA-256 of its supplement manifest. The bibliography identifies Berger's version and the pinned companion manuscript and lemmas. A released version identifier is outside the draft assignment. |
+| 10. Referee history | Accept | The proof now cites the actual identifications and gives their derivations; reviews are recorded separately. |
+
+The suggestion to make a novelty comparison is deferred to the separate
+priority audit. The draft states its conclusions without a priority claim.
+A further independent computational review of the expanded supplement, as
+suggested by the referee, lies outside the PDF-only read.
+
+* What the comparison establishes
+:PROPERTIES:
+:ID: org:01a24469-c3ed-718c-bc3c-046e807f13fc
+:ADDED: [2026-12-04 Fri 21:15]
+:END:
+
+The absolute regulator depends on the geometry of three frame comparisons.
+The analytic interval depends on the local factors, continuation, functional
+equation and primitive period. Their division uses interval arithmetic.
+The bound on the saturation index comes from the integral classes without
+using that division.
+
+| Question | Current conclusion |
+|----------+--------------------|
+| Is the real quotient exactly the rational center? | Open. Both signed discrepancy intervals contain zero. No input supplies a rationality theorem or an effective denominator bound. |
+| Which local factor accounts for the denominator at eleven? | The diagonal multiplicative factor contributes the power minus three at eleven. |
+| What is still missing at two? | The absolute dyadic exponential volume and global index data. The dual-lattice index alone does not determine them. |
+| Does the operator test split the two heights? | A degree-preserving algebraic self-correspondence preserving the named plane acts by a scalar there. This test yields no two eigen-heights. |

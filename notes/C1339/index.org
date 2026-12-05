@@ -931,13 +931,25 @@ unreplayed integration pilots. The three READMEs use GitHub math syntax.
 Both checksum layers and the Green byte-count manifest were refreshed.
 The paper release check reproduced the tracked 28-page PDF.
 
-* TODO Heights note v0.2 draft
+* DONE Heights note v0.2 draft
 :PROPERTIES:
 :ID: org:01a2445b-191a-7672-97a4-5346136bff33
 :ADDED: [2026-12-04 Fri 20:59]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-04 Fri 21:15] \\
+  Agent: gpt-6.2-astra-high
+  Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 :END:
 
 Incorporate the reviewed height identifications, certified analytic enclosure,
 saturation bounds, arithmetic normalization and operator test. Bundle the
 evidence, rebuild and audit the export, then obtain and triage a fresh
 PDF-only cold read. Keep the draft designation.
+
+The v0.2 draft gives the reviewed geometric inputs and certified
+regulator comparison, the independent saturation bound, and the local
+factors with the remaining dyadic volume explicit. The [[file:review--heights-v02-cold.org][cold referee]]
+recommended major revision of Section 5. The [[file:triage--heights-v02-cold.org][triage]] records the
+resulting source, frame and continuation proofs, the status of each
+comment, and the unresolved exact equality.

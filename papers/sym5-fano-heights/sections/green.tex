@@ -4,74 +4,15 @@ Put \(a_{ij}=-r_{ij}/7680\), so that \(a_{ij}\) is the
 archimedean contribution and \(r_{ij}\) the unscaled Haar integral in
 \eqref{eq:matrix}. We continue the two normal functions on the
 parameter line of Section~\ref{sec:anchor}. This replaces integration
-on \(E^5(\C)\) by a path integral in one complex variable. Three
-geometric identifications enter the conversion to arithmetic heights.
-We use three geometric comparisons, each examined in a separate focused
-review after the integral normalization of the first diagonal was supplied.
-The proofs use the marked Fano cycles of \cite[\S2]{Rudd} and the
-local geometry described below. The supplement records the geometric
-arguments and identifies their inputs in \path{verification/frames/}.
-The interval calculation in \path{verification/green/} starts from their
-conclusions.
+on \(E^5(\C)\) by a path integral in one complex variable. The marked Fano maps and their elliptic quotients are those of
+\cite[\S2]{Rudd}. We give the source and frame comparisons below;
+their geometric derivations are also collected by topic in
+\path{verification/frames/}. The interval continuation uses their
+outputs as initial data and normalizations.
 
-\begin{enumerate}
-\item The filtered de Rham class obtained from the signed projected
-cycle gives the derivative of its full Abel--Jacobi trace in the
-integral elliptic frame. On the smooth projective family the first Leray
-class maps to the full infinitesimal invariant under the filtered comparison
-of \cite[Corollary 1 and \S\S2.3--2.5]{Saito}. Half-tracing the two
-markings of the odd cycle cancels the factor two from inversion in degree
-five. The calculation uses the common denominator
-\(2\cdot3840\cdot5!\cdot(3\cdot4\cdot5)=55\,296\,000\)
-for the raw coefficients. With this bound the period enclosures and
-the chordal and five-cusp derivatives \(75/64,-45/64\) isolate the
-polynomial
-\[
- C(z)=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875.
-\]
-In the \(X=u^2\) coordinate the forcing polynomial for the full
-trace is \(11664(X-5)^5 C((5X-729)/(X-5))\).
-\item At 11 the signed classes restrict trivially to the boundary, and the
-test section avoids the horizontal incidence there. Compactly supported lifts
-therefore compute the ordinary intersection degree. The intersection on the exceptional parameter line for
-the positive marking equals \(32\cdot3840\) times the parabolic
-cup product of the specialized sources. The residue replay gives
-\(144\bmod 11^{90}\). With the geometric intersection degree bound, this gives the correction \(+144\log 11\) to the mixed
-archimedean entry.
-\item The diagonal frame comparison uses specified Gauss orders at bad
-reduction. It uses an individual \(AA\) frame equal
-to one at the chordal point and a rational cusp constant with
-\(\lvert c\rvert=3^{537477120}\) at the type-II point. The arithmetic inputs for isolating this constant are integral exponents,
-prime support in \(\{2,3,5\}\) and the bound
-\(\lvert v_p(c)\rvert<2^{184}\). In the \(BB\) entry the frame orders at
-3 and 11 are then \(4\,423\,680\) and \(-2\,678\,784\).
-\end{enumerate}
+\input{sections/frame-comparisons}
 
-Integrality is needed in the third comparison: an arbitrary
-rational tensor power of a frame would allow fractional exponents in
-\(c\). To obtain the individual \(AA\) frame, start with
-an ordinary function for its principal divisor on the \(z\)-line.
-At \(z=0\) the signed tropical cycle vanishes with its weights by inversion of the full-period subtori. A
-constant tropical potential then has mean equal to its integral order
-at the neutral component. At the chordal and type-II points a zero
-specialized divisor gives a nonzero constant leading coefficient on
-the good cover. For cover parameter \(s\), inertia sends \(s\) to
-\(\zeta s\), so constancy forces the order of a descended function
-to be divisible by the cover degree. These local computations allow one to cancel every finite order by an integral power of a base
-polynomial. Two such frames with the same horizontal divisor then
-differ by a constant, fixed at the chordal anchor. The numerical
-replay uses this integral normalization.
-
-For the analytic step, transport the lift in the symmetric fifth of the
-elliptic period system. Write \(v_i\) for a holomorphic lift,
-\(\sigma_i\) for its real Hodge representative and \(Q\) for the
-Tate-normalized alternating pairing. If \(\mathrm{sym}_{ij}\) denotes
-the average over the two orders of \(i,j\), the potential comes from
-\[
- -2\pi\,\operatorname{Im}\,\mathrm{sym}_{ij}
- \left(Q(v_i,\sigma_j)+\int Q(v_i,dv_j)\right).
-\]
-Local residues prescribe its logarithmic terms. The mixed potential
+The mixed potential
 vanishes on the real zero arc by the deck norm-one identity. At the
 smooth CM fibre \(z=27\) the one-way norm of the degree-\(3^5\)
 isogeny gives \(a_{AA}=243a_{BB}\) in the compatible CM frames.
@@ -87,6 +28,8 @@ norm. To pass from these integration frames to the functions of
  0,\qquad 144\log 11,\qquad
  (4\,423\,680\log 3-2\,678\,784\log 11)/7680.
 \]
+
+\input{sections/green-continuation}
 
 \begin{proposition}[Height enclosures in the arithmetic frames]\label{prop:green-heights}
 \coverage{absent}\uses{thm:finite-matrix,prop:cm-anchor}\evidence{green,frames}\imports{Saito,Rudd}

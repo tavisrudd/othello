@@ -1,0 +1,111 @@
+#+title: Cold referee report on Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve
+
+* Recommendation
+
+Major revision. The manuscript contains potentially significant explicit arithmetic geometry, particularly its finite-place calculation, but I cannot recommend acceptance of the stated absolute regulator computation on the argument presented in the PDF. The central difficulty is the passage from normal-function transport to the arithmetic frames of the named cycles in Section 5. The decisive geometric identifications are summarized rather than proved at a level comparable to Section 2, and the numerical continuation is not specified sufficiently in the article to assess its certification. These are essential to the main numerical conclusion, not peripheral implementation details.
+
+This recommendation does not assert that the regulator value is false. Several objections below concern missing mathematical justification in the submitted exposition; others are explicitly limits of a PDF-only assessment. The finite-place theorem could plausibly form the core of a publishable article after independent computational verification and clarification of its dependencies. The broader article requires a complete, reviewable account of the archimedean comparison.
+
+* Material reviewed and scope of assessment
+
+I reviewed the 36-page PDF headed “Draft v0.2,” dated December 2026, by Tavis Rudd. Its SHA256 is =5b0cbbe0d3843c7ba8d6a62386090233057caffcee93a37d84900f65c1137163=. This report is based only on that PDF. I did not consult source files, the computational supplement, companion papers, prior reports, or drafting history, and I did not execute the advertised verification programs.
+
+Accordingly, I distinguish a proof structure that can be assessed from the article from large exact computations whose outputs the article reports. I have not independently verified the latter, nor the applicability in full detail of every cited result. In particular, the seven-adic Selmer theorem and several geometric calibrations imported from [23] are external inputs to this review. I do not count their being external, by itself, as a defect.
+
+* Summary and contribution
+
+The paper studies two homologically trivial codimension-three cycles on the fifth power of the elliptic curve 176c2, obtained from Fano surfaces and projected to the symmetric fifth-power motive. It makes several distinct contributions.
+
+1. It expresses the absolute height pairing through Haar means of principal functions attached to signed addition divisors. The normalization includes the full rational traces, the signed group of order 3840, inversion, and the absolute arithmetic degree.
+2. It computes the finite contribution to the height matrix. The claimed result is zero except for the BB entry at 11, which is =(496/45) log 11=. The proof combines a dyadic good-reduction argument with marked tropical squares at 11, a local degree calculation, and exact wall enumeration.
+3. It develops a source-Jacobian diagonal formula, recovers a sum-divisor section algebraically, and gives a self-reciprocal fibre at which the mixed height vanishes. The source-Jacobian route is not yet a numerical evaluation: the paper explicitly leaves elliptic corrections and the comparison with fitted complex sections open.
+4. It claims a certified absolute regulator via transport of normal functions, with determinant approximately =128422088.586074980635=. Independently computed analytic intervals then place the normalized leading coefficient within relative error =5.08 · 10^-45= of that regulator times =1/(2^13 11^3)=, without imposing central vanishing in the numerical derivative computation.
+5. It derives small-prime saturation constraints, a local factor =1620/1331= at 11, and a conditional determinant-line identity. It carefully leaves rationality of the real ratio, exact equality with the proposed rational number, and the absolute dyadic volume open.
+
+The distinction between a precise real approximation and an arithmetic identification is a strength. The paper does not claim that the numerical coincidence proves the leading-term conjecture.
+
+* Significance and scope
+
+An explicitly normalized rank-two height regulator for a symmetric fifth-power motive would be a substantial achievement. The finite computation is also interesting on its own: it tracks geometric multiplicities and translated tropical cells rather than presenting an unexplained numerical local height. The fixed-radius degree argument and the worked crossing make the computational strategy intelligible.
+
+The present scope is unusually broad. The paper combines a finite intersection theorem, a substantial source-Jacobian height argument, an archimedean differential-equation computation, certified L-function numerics, integral Selmer calculations, and statistical recognition experiments. The strongest claim receives much less mathematical development than several auxiliary constructions. I would favor a reorganization around the finite theorem and a fully proved archimedean comparison, with the unevaluated source-Jacobian method and sampling pilots shortened or moved to an appendix. Alternatively, a narrower finite-height paper could make a clear contribution without relying on the current Section 5.
+
+The novelty comparison with the literature is brief. The introduction should say more concretely which part is new: the specific example, the signed local computation, the passage to absolute frames, or a reusable method for higher-cycle regulators. No claim of generality should be inferred from this single example without explanation.
+
+* Correctness assessment and major comments
+
+** 1. The filtered source identification in Section 5 is not established in the article
+
+The first numbered comparison on page 23 is essential to Proposition 5.1. It asserts that a signed projected cycle supplies the derivative of the full Abel–Jacobi trace in an integral elliptic frame, invokes filtered comparison, gives a common denominator of 55,296,000, and says that period enclosures and two derivatives isolate the polynomial C(z).
+
+These statements do not yet constitute a derivation of the forcing term used in the transport. The PDF does not specify the relevant filtered complex, the actual representative of the cycle class, the map to the chosen differential system, or the calculation establishing the denominator bound. It also does not give the finite-dimensional ansatz and numerical inequalities that isolate the six polynomial coefficients. The two displayed derivative values alone plainly do not specify an arbitrary degree-five polynomial; additional period constraints are mentioned but not stated.
+
+A full infinitesimal invariant, an explicit inhomogeneous differential equation, and a chosen lift of a normal function must be distinguished. Passing between them requires controlling the permitted homogeneous solutions and the normalization of the integral period basis. A citation to a general comparison theorem does not calculate these choices for the marked cycles.
+
+Please replace this numbered summary by a proposition identifying the exact source and forcing term, with its construction and proof. State the ambiguity left by the infinitesimal invariant and explain how it is removed. If rational reconstruction is used, give the a priori denominator and degree bounds, the independent enclosure constraints, and the separation argument. This is a missing mathematical justification in the PDF, not simply a request to replay numerical code.
+
+** 2. The exceptional-line degree and diagonal frame comparisons need complete statements and proofs
+
+The second comparison on page 23 produces =144 log 11= in the mixed archimedean entry. It refers to compactly supported lifts, an exceptional parameter line, a factor =32 · 3840=, a residue of 144 modulo =11^90=, and a geometric degree bound. The bound is not stated. Nor are the exceptional model, test section, intersection class, or reduction to the parabolic cup product defined sufficiently to reconstruct the claimed integer and its sign.
+
+The third comparison fixes the rational cusp constant with absolute value 3,537,477,120 and yields the BB frame orders 4,423,680 and -2,678,784. The paragraph on integral normalization is useful, especially its warning about fractional tensor powers. Nevertheless, the PDF does not supply the local orders used to construct the individual frame, the proof of the prime-support and exponent bounds, or the interval and separation calculation that single out the constant. A finite set of possible exponents is not by itself a uniqueness certificate.
+
+These additive logarithmic corrections directly affect the determinant. They are therefore part of the mathematical theorem, not merely calibration conventions that may be delegated to an unexamined input file. Please state the three comparisons as individually numbered propositions, identify their hypotheses and geometric objects, and prove the equalities and bounds. In particular, exhibit how the frames are compared to the functions normalized in equation (4), rather than only to one another.
+
+If the authors intend to leave these as hypotheses, Proposition 5.1 and the abstract should explicitly describe the regulator as conditional on unproved geometric comparisons. At present “using the three comparisons above” does not make clear whether these are established results, assumptions, or supplement-only proofs. The reference to focused reviews on page 22 is not mathematical evidence and should be removed.
+
+** 3. The certification of Proposition 5.1 needs an analytic specification
+
+Even granting all three geometric comparisons, the proof of Proposition 5.1 consists essentially of a statement that ball continuation gives the required intervals. In contrast, Section 6 gives the analytic contour formula, truncation estimates, quadrature estimates, and run parameters for its enclosure.
+
+For the height calculation, please give the explicit differential system or a complete formula defining it, the continuation path and branches, the initial data at singular anchors, the treatment of local logarithms, and the rigorous remainder or propagation bounds. Explain why the displayed potential formula gives the chosen Green function in the stated Tate and arithmetic conventions, including its factor -2π. State how the initial conditions and monodromy control exclude adding a homogeneous solution or an undetermined real constant.
+
+Proposition 4.1 is a useful compatibility test. The paper itself correctly notes that values on a real zero arc do not determine the potential at the target. The diagonal relation at the CM fibre is likewise a relation, not an absolute initial value. The proof must explain what additional data supply uniqueness.
+
+The displayed height entries are rounded to about twelve decimal places, whereas the determinant ball has radius =3.89 · 10^-52=. There is no contradiction if much tighter internal intervals are used, as the text says. However, a reader needs the actual precision and error budget, or an explicit bound on the unrounded entry radii, to assess that leap. I have not verified the continuation implementation; that is a PDF-only verification limit in addition to the incomplete specification above.
+
+** 4. The finite-place argument is promising, but its exact computational dependency should be made explicit
+
+Sections 2.3–2.5 provide considerably more than a black-box count. The fixed-radius degree proof explains why lattice indices count scheme-theoretic multiplicities, including coincident sheets. The local smoothing discussion, area calibration, offset table, three-division example, and concrete transverse crossing give the reader a plausible path from geometry to the finite means.
+
+The arithmetic conversion in Proposition 2.7 is internally consistent with the theorem: the reported weighted sum gives the one-pair valuation mean 1,015,808/3, trace and norm conversion give the log-mean coefficient -253,952/3, and multiplication by -1/7680 yields 496/45. I found no contradiction in these factors.
+
+My remaining limitation is that I have not independently checked all marked offsets or the full signed enumeration. The two counters share the geometric atlas, as the paper openly acknowledges. Their agreement can support the enumeration conditional on that atlas, but cannot independently establish the atlas. The manuscript should provide a compact dependency table separating imported polarization data, geometric coverage and multiplicity proofs, generated offsets, enumerated wall sums, and final scalar conversions. Identify precisely which checks regenerate geometric inputs and which only test downstream consistency.
+
+This is chiefly a computational verification and presentation request, not an allegation that the finite result is wrong. The finite theorem should remain logically separate from the unresolved archimedean comparison.
+
+** 5. The arithmetic results merit clearer isolation of their integral inputs
+
+Propositions 7.1 and 7.2 contain substantial arguments, rather than merely fitting arithmetic factors to the real quotient. The conclusion =180 | I= is correctly presented under rational finite-basis and finite-index assumptions. The fact that the dyadic dual index does not determine the absolute dyadic exponential volume is also stated clearly.
+
+Several delicate integral assertions are compressed into single paragraphs. Particularly important are the divided three-adic pushforward and its one-kernel quotient on page 28, and the ordinary integral filtration argument at the good primes 3 and 5 on pages 30–31. These are exactly the places where rational decompositions do not automatically control integral lattices. Please isolate the relevant integral maps and determinant comparisons as lemmas, with the lattices and finite local conditions displayed explicitly. For the rank-one exponential comparison, state the precise specialization of the cited formula and show the three factors giving volume =p^-6= and Euler contribution =p^6=.
+
+I have not established an error in these arguments. This request concerns making strong local and global assertions independently reviewable. The determinant-line algebra in Proposition 7.3 is consistent with its stated inputs: inserting I' = I/J and the two global torsion factors gives the displayed multiplier = (810/1331) 2^k2 J s / I^2=. Substitution of q0 then gives the stated valuation conditions. These formal checks do not verify the arithmetic inputs themselves.
+
+* Exposition, organization, and minor comments
+
+1. State a main-result hierarchy in the introduction: finite theorem, geometric comparison theorems, numerical enclosure theorem, and conditional arithmetic identity. The abstract currently compresses these different logical statuses.
+
+2. Section 3 is long and technically substantial, but its final paragraphs explicitly leave the elliptic points, their correction, and the comparison of complex fits with the algebraic section unevaluated. Say at the start of the section that it supplies an alternative formula and prospective cross-check, not an independent verification of Proposition 5.1. Its open computations should not be confused with missing ingredients in a genuinely independent transport method.
+
+3. The statements about “sheet 2,” recorded torsion bases, chosen rows, and reference points in Proposition 3.1 rely on supplement records. Give stable mathematical identifiers and sufficient defining data in an appendix, or identify the proposition unmistakably as a computer-assisted result with explicit inputs. A finite-field rank witness can certify a lift only after the geometric existence and integrality arguments, which the proof usefully attempts to supply.
+
+4. The notation is crowded. The introductory warning about the multiple uses of W and u helps, but distinct symbols would be easier. Reserve D for one role when discussing a divisor, a representation quotient, and an elliptic twist in nearby sections. Likewise distinguish the height matrix from auxiliary functions named H.
+
+5. The displayed finite height contribution is tied to a specific scalar normalization. The discussion of the product formula is good; repeat that qualification in short summaries so that the individual local entries are not mistaken for invariant numbers independent of rational rescaling.
+
+6. Section 6 is one of the better specified computational sections. Its explicit analytic bounds make clear what the finite interval arithmetic must certify. The first enclosure does not impose central vanishing numerically, but still uses the continuation and functional equation imported from [23]. Keep that distinction visible when describing independence.
+
+7. The finite recognition test in Section 8 is appropriately limited to a specified list and an explicit logarithmic null model. The word “prespecified” should have a precise meaning if the coverage number is retained as evidential rhetoric. A deterministic coverage calculation is valid on its stated model, but it is not a posterior probability of the conjectural rational equality. The very high precision agreement is the mathematically relevant observation.
+
+8. The sampling cost paragraphs are peripheral and explicitly unreplayed. One estimate assumes R = 1.178, which is not the regulator in Proposition 5.1. Label that as a hypothetical design scale more conspicuously or remove it. The comparison is otherwise liable to be read as a cost estimate for the certified target. These pilots could be shortened substantially without losing a theorem.
+
+9. Give a versioned archival identifier for the computational supplement. The repository name alone is not a stable citation. Reference [24] also needs a proper accessible bibliographic identifier; a version hash and companion description are insufficient for a reader trying to locate the exact statement. Complete the publication information for [1].
+
+10. The main proof should not appeal to the existence of prior focused reviews. Replace that process description with theorem statements and proofs. The acknowledgment of AI assistance is appropriate as disclosure but has no bearing on correctness.
+
+* Editorial conclusion
+
+I would invite a substantial revision if the journal is interested in explicit higher-cycle arithmetic. The most valuable part presently developed in the PDF is the finite local computation, and the analytic L-value enclosure is described with useful rigor. The claimed absolute archimedean regulator is potentially the strongest contribution, but it rests on a short section whose geometric inputs and analytic certification need to be expanded into reviewable mathematics.
+
+Acceptance should require complete proofs of the Section 5 source and frame identifications, an explicit certified continuation specification, and independent examination of the computational inputs and outputs. If these cannot be supplied, the paper should narrow its claims to the finite theorem and the results actually established independently of the regulator computation. The open rationality and dyadic-volume problems need not be solved for publication; the absolute normalization used in the claimed regulator does.

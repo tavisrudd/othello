@@ -13,11 +13,9 @@ avoidance simultaneously over both multiplicative cusps, including all
 points of the cover above z = 0. No torsion grid or new wall enumeration is
 needed for this geometric avoidance.
 
-This is not yet the equality between the exceptional degree and the
-parabolic pairing. Ordinary boundary disjointness does not by itself
-eliminate the toric component corrections in the compactified comparison.
-The weighted-cycle transport and comparison of the chosen algebraic classes
-with the parabolic extension remain separate gates.
+The [[file:eleven-integral-comparison.org][compactified degree proof]]
+combines this avoidance with [[file:toric-orthogonality.org][boundary orthogonality]]
+to compare the ordinary intersection and the parabolic cup.
 
 * Orbit-dimension lemma
 

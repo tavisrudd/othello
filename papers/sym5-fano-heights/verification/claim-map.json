@@ -86,7 +86,7 @@
     "hypotheses": "Specified translated Abel embedding, glue and theta chart",
     "conclusion": "The sum map has degree two and the section line is specified in 3Theta.",
     "cautions": "Projective reconstruction leaves a metric scalar.",
-    "statement_sha256": "d8eee98c5e45eef941574a4aca6b1d6170f13e0fef99ad06e03c87cbd89d6b36",
+    "statement_sha256": "b95f2ee4f99570740abca4411d6db773d6fd0e3a2a5401ddd334b86a64f974f6",
     "terminal_sha256": null
   },
   "prop:source-diagonal-height": {

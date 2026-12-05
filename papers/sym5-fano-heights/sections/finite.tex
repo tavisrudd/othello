@@ -676,3 +676,29 @@ valuation mean to the rational log-mean divided by
 Multiplication by \(-1/(2N)\) in
 \eqref{eq:absolute-height-sum} gives the finite height
 coefficient \(496/45\) in the \(ww\) entry.
+
+\paragraph{Inputs to the finite theorem.}
+The following dependencies determine what the independent wall counters
+check. Each uses the same marked sources.
+\begin{center}\small
+\begin{tabular}{@{}p{.26\linewidth}p{.65\linewidth}@{}}
+Geometric or numerical input & How it enters the proof \\\hline
+Polarization and based maps &
+The marked maps and intersection form are imported from \cite[\S2]{Rudd}.
+They fix the directions and the orientations in the elliptic star.\\
+Coverage and local degree &
+Lemma~\ref{lem:marked-squares} identifies the two-dimensional cells
+and their scheme-theoretic multiplicities.\\
+Corners and offsets &
+The residue and component calculations in Section~\ref{sec:wall-detail}
+place those cells at marked vertices; the native offset replay regenerates
+the coordinates.\\
+Signed sums &
+Independent enumeration on the shared cells tests their intersections;
+the portable replay reaggregates the full table.\\
+Conversion to height &
+The four marking pairs, the inversion norm and probability Haar measure
+give the scalar in Proposition~\ref{prop:eleven-mean}; the height adds
+the factor \(-1/(2N)\).
+\end{tabular}
+\end{center}

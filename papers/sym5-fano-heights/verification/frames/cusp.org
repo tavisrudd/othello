@@ -110,14 +110,10 @@ cycle on J₀. Likewise a two-dimensional exceptional component mapping into
 that union has zero proper pushforward as a two-cycle. This bound requires
 both the asserted central maps and actual support in the intersections.
 
-It does not control a first-order normal displacement of a product component,
-or a limiting contribution from an exceptional surface whose image is a
-surface elsewhere. Even two families of embedded subvarieties with the same
-central image can differ to first order by a normal vector field. The
-specialized minimal cohomology class and the pairwise support bound therefore
-cannot determine the derivative of the relative Fano extension. The missing
-measurement is the first nonzero displacement in the actual five marked edge
-maps, followed by the signed projector and the normalized period comparison.
+The absolute first variation also uses the normal velocity of each
+product component. The [[file:cusp-incidence.org][marked incidence calculation]]
+gives this velocity in the normalized frame; the
+[[file:branch-trace.org][branch calculation]] applies the projector and cutoff.
 
 * Replay
 
@@ -158,15 +154,10 @@ surface cycle has zero θ²-intersection and must vanish by ampleness. Under
 these hypotheses the central effective cycle is exactly the ten translated
 coordinate products.
 
-The missing point is the rank-two extension of the *actual marked Abel or
-edge map*. A fixed limiting Gauss plane is an assertion about tangents of
-nearby surfaces; it does not itself preclude the limiting map collapsing a
-surface. The ten local line families and the minimal total cohomology class
-also do not by themselves show that some one of them has nonzero limiting
-area: a different limiting component could carry the total class. A₅
-symmetry propagates noncollapse of one pair to all ten, but does not supply
-it. Establishing the required nonzero differential in the normalized Hodge
-frame is the remaining geometric gate.
+The rank-two extension of the marked Abel map is supplied by the
+normalized holomorphic tangent calculation in
+[[file:cusp-incidence.org][the joining-pair calculation]]. This identifies
+the contributing surfaces and the pair degrees determine their multiplicities.
 
 * Local line motion and the global first variation
 
@@ -174,23 +165,8 @@ On compact subsets of each generic chart the constructed lines have
 Plücker coordinates L_ij + O(r²). Thus their ordinary projective normal
 velocity at r = 0 is zero. The height normal function, however, depends on
 the derivative of the marked edge maps in a degenerating Hodge frame and on
-the global cycle, not on the unrescaled line coordinates alone. No estimate
-here identifies these normalizations or controls neighborhoods where the
-local charts collide.
-
-Pointwise O(r²) away from a collision does not by itself justify exchanging
-a first derivative with integration. For a simple real two-dimensional
-cutoff model, on the unit disk define
-
-  f_r(z) = r²/(|z|² + r²)^(3/2),  r > 0.
-
-At each fixed z ≠ 0 this is O(r²), but its area integral is
-2πr − 2πr²/sqrt(1+r²), which has nonzero right derivative at zero. This is
-not a model asserted for the actual algebraic family; it demonstrates the
-missing uniform integrability estimate. A valid zero-jet argument would need
-an explicit bound on the actual pulled-back forms or currents through the
-pairwise collision neighborhoods, in addition to the normalized edge-map
-calculation and a precise treatment of the limiting chain.
+the global cycle, not on the unrescaled line coordinates alone. The bound needed near collisions comes from the geometric cutoff
+on the stationary marked family in [[file:branch-trace.org][the branch calculation]].
 
 * Central-fibre type cutoff and family estimate
 
@@ -224,18 +200,10 @@ each complex surface because β has type (3,1). In particular this argument
 does not confuse a cohomologically harmless representative change with a
 harmless Abel–Jacobi boundary term.
 
-This proves the central cutoff, including triple points, for the conditional
-coordinate union. To use it for the actual degeneration, one must also
-control the *family*: construct such (3,1) primitives on a common tube for
-the nearby possibly nonsplit abelian fibres, or bound the error of a smooth
-type-preserving extension. Merely projecting a smooth extension of β to
-(3,1) leaves an O(r) residual (3,2) form; without a uniform bound on the
-velocity-current mass near Z this need not give a zero first derivative.
-The local O(r²) line calculation supplies no such mass bound. A proof also
-requires properness and smooth control of the resolved family away from Z,
-and exclusion of additional two-dimensional images there. Hence the
-central cutoff is an exact reduction, not yet a proof that collisions make
-no contribution to the Fano jet.
+This proves the central cutoff, including triple points, on the
+coordinate union. The [[file:branch-trace.org][joining argument]] extends
+the calculation to the marked nearby family through the stationary
+period and multiplicity-one cycle.
 
 * Product-coordinate cutoff criterion
 

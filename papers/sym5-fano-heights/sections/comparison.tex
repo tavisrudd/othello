@@ -2,11 +2,11 @@
 
 Let \(q=\kappa/R\) in the normalization of Section~\ref{sec:analytic-enclosure}.
 The prime-by-prime conditions of Section~\ref{sec:arithmetic} motivate
-a finite recognition test. The test searches a prescribed list; a proof of
+a finite recognition test. The valuation conditions and height cutoff define the list before interval division. Its coverage is measured for a log-uniform point in one octave; it assigns no probability to the truth of the conjecture. The test searches that list; a proof of
 the leading-term formula would also have to determine the global indices
 and the dyadic volume.
 
-\paragraph{A prespecified numerical comparison.}
+\paragraph{Finite search and coverage.}
 For bounds \(0<R_-\leq R\leq R_+\), compare the interval
 \([\kappa_-/R_+,\kappa_+/R_-]\) with a finite list modulo multiplication
 by powers of two. Limit the positive reduced fraction \(x=s/I^2=n/m\)
@@ -81,7 +81,7 @@ about \(2\cdot10^{18}\) core-years for absolute error \(10^{-10}\) on
 that term alone. A change of rational anchor changes a local mean.
 \item Direct traversal on the abscissa quotient allows \(19\,322\,634\,240\)
 inverse intersections per shared point before cancellations. Assuming
-\(10\,\mu{\rm s}\) per solution, standard deviation one, \(R=1.178\)
+a hypothetical design scale \(R_{\rm design}=1.178\), \(10\,\mu{\rm s}\) per solution, standard deviation one
 and \(|a|+2|b|+|c|=4\), the six-digit sampling design at five Gaussian
 standard errors would cost about \(127\,000\) core-years.
 \item On the source Jacobians an elliptic Jensen integral removes two real
@@ -102,8 +102,14 @@ variance models and rates here give no lower bound for a different method.
 
 \paragraph{Computational supplement.}
 The supplement is the paper's own \texttt{verification/} directory.
-Its public home is the standalone repository
-\texttt{sym5-fano-heights}.
+The persistent record is
+\href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
+For this draft, match the SHA-256 of \path{verification/SHA256SUMS}:
+\begin{verbatim}
+fb1a8f5348176a18539b740f1f57b04ff9e99ce25b1be85f7969d8a34d68c619
+\end{verbatim}
+It identifies the exact evidence independently of the version shown on the
+repository landing page.
 The verification guide names the dependencies, inputs and public replay
 commands. From the repository root run
 \begin{verbatim}

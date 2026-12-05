@@ -154,7 +154,7 @@ prescribed frame data. Imposing it in the interpolation gives
 no independent validation of the frame comparison. An interpolation multiplier
 need not be a unit away from the named fibres. Its
 divisor and logarithmic terms enter the Green data.
-Thus the zero anchors supply the two missing diagonal
+Thus the zero anchors supply the two diagonal
 constants once that data is fixed. They do not by
 themselves identify the boundary data for a previously
 chosen target-normalized frame.

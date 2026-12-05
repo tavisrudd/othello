@@ -103,6 +103,16 @@ satisfy \(X^3-4X^2+64X-48=0\), irreducible modulo seven and hence
 without a root in a quadratic field. The Weil pairing gives the
 characters \(\chi_{-1},\chi_3\) on \(k,L\), respectively.
 
+\paragraph{The divided pushforward on the integral lattices.}
+Let \(M=T_3\operatorname{Alb}(S)\), \(N=W_{\mathbf Z_3}\otimes T_3E\),
+where \(W_{\mathbf Z_3}\) is the free based-star label lattice.
+The integral map in question is
+\[
+ \bigwedge^5M(-2)\xrightarrow{(\bigwedge^5T_3f)/3}
+ \bigwedge^5N(-2)\longrightarrow
+ (\det W_{\mathbf Z_3})\otimes\Sym^5T_3E(-2).
+\]
+The determinant of the labels uses the based-star orientation.
 The image of \(f_*\bmod3\) has rank four. Poincar\'e duality gives the
 pushforward on \(H^5(3)\) as \((\bigwedge^5T_3 f)(-2)\),
 divisible by three. Compose with the integral quotient that sends an
@@ -345,6 +355,13 @@ the integral finite lattice: the quotient has torsion-free
 \(H^1\), and the positive flag gives exact integral \(H^1\)
 sequences by the vanishings just proved.
 
+\paragraph{The three ordinary determinant factors.}
+Write \(X_r=\mathbf Z_p(\chi^r\lambda^{1-2r})\) for a positive
+graded line. On the saturated positive filtration the inverse image of
+\(H^1_f(\Q_p,T_p)/{\rm tors}\) under the exponential has determinant
+equal to the product of its three graded determinants: exactness of
+the integral finite sequences above gives multiplicativity, and the
+adapted monomial tangent basis has triangular change of basis.
 The weight-one integral elliptic comparison makes the connected
 generator project to a N\'eron tangent generator and a generator of
 the annihilator of the invariant differential project to an \'etale
@@ -361,8 +378,12 @@ and its Euler factor is a unit, by the valuation \(r-1\) or
 the nontrivial residue when \(r=1\). Each factorial is a unit at
 three and five. This use of the rank-one formula at \(r=3\)
 does not require a weight-three Fontaine--Laffaille comparison at
-three. The three exponential volumes multiply to \(p^{-6}\)
-and the Euler factors to \(p^6\), giving one.
+three. On \(D_{\rm cris}(X_r)\) the Frobenius eigenvalue has
+valuation \(-r\), hence \(\lvert1-\varphi_r\rvert_p=p^r\).
+The unit rank-one Tamagawa factor then gives exponential volume
+\(p^{-r}\) for each \(r\). In order, the volumes are
+\(p^{-1},p^{-2},p^{-3}\) and the Euler masses are \(p,p^2,p^3\).
+Their products cancel.
 
 The real elliptic period lattice has a conjugate integral homology
 basis since the discriminant is negative. In the quintic monomial

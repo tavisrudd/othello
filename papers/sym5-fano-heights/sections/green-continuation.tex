@@ -1,0 +1,204 @@
+\subsection{Continuation and error bounds}\label{sec:green-continuation}
+
+\paragraph{Differential system.}
+Put \(X=u^2\), \(T=X-5\), \(L_0=5X-729\), \(M=L_0+27T\),
+\(D=TL_0M\), and \(S=1000\). Here \(P_*(X)=11664T^5C(L_0/T)\)
+is the polynomial above. The columns of the elliptic period matrix \(Y\)
+are the periods on the two flat cycles. In the \(u\)-coordinate they satisfy
+\[
+\begin{gathered} \frac{dY}{du}=\frac1D
+ \begin{pmatrix}a&b\\c&-a\end{pmatrix}Y,\\
+ a=-\frac u6(L_0M+15TM+64TL_0),\quad b=\frac{S^2u}{18},\quad
+ c=-\frac{27\cdot704^2}{3S^4}M(L_0+243T)b.\end{gathered}
+\]
+With \(p,q\) the first row of \(Y\), write
+\(w=(p^{5-k}q^k)_{k=0}^5\). In flat coordinates the primitive
+derivatives are \(v_i'=F_iw\), where
+\[
+ F_A=\frac{uP_*(u^2)}{S^5(2\pi i)^3 M},\qquad
+ F_B=-\frac{u^4P_*(729/u^2)}{3^7S^5(2\pi i)^3 M}.
+\]
+The cup in these coordinates is
+\(Q(x,y)=\sum_{k=0}^5(-1)^k\binom5k x_k y_{5-k}\).
+We integrate \(J_{ij}=\tfrac12(Q(v_i,dv_j)+Q(v_j,dv_i))\)
+along with the primitives. For the endpoint calculation the six Hodge
+columns are the normalized symmetric products of \((p,q)\) and its
+conjugate. Solving for \(v_i-\bar v_i\) in these columns gives the
+real representative \(\sigma_i\) characterized by \(v_i-\sigma_i\in F^0\).
+The endpoint contribution is
+\(L_{ij}=\tfrac12(Q(v_i,\sigma_j)+Q(v_j,\sigma_i))\).
+
+The algebraic elliptic trace on \(dx/y,x\,dx/y\) is \(4\), so its
+integrated cup is \(8\pi i\). In degree five the cup gains
+\((2\pi i)^5\) relative to the algebraic trace, whereas the swept-chain
+contraction over a surface gains \((2\pi i)^2\). This gives the
+\((2\pi i)^{-3}\) in the source in the real Betti convention.
+In a flat frame, isotropy of \(F^0\) gives
+\(\bar\partial Q(v_i,\sigma_i)=Q(\sigma_i,\bar\partial\sigma_i)\).
+Subtracting the conjugate identity and polarizing gives
+\(\partial\bar\partial(L_{ij}-\bar L_{ij})
+=Q(d\sigma_i\wedge d\sigma_j)\).
+Thus for \(dd^c=(i/\pi)\partial\bar\partial\) the potential
+\(-2\pi\operatorname{Im}(L_{ij}+\int J_{ij})\) has curvature
+\(-Q(d\sigma_i\wedge d\sigma_j)\), the Green curvature in these height
+units. The local logarithms and each additive constant are fixed below.
+Under a change \(v_i\mapsto v_i+c_i\) by a real flat vector,
+the change in the imaginary part of the endpoint expression cancels
+that in the path integral with a fixed basepoint. This also handles the
+real affine parts of Betti monodromy.
+
+\paragraph{Mixed entry.}
+The initial elliptic matrix at \(X=0\) is computed on the ordered
+real roots \(e_1>e_2>e_3\) of the scaled Weierstrass cubic.
+Put \(d=\sqrt{e_1-e_3}\) and \(m=(e_2-e_3)/(e_1-e_3)\).
+In parameter notation for the complete elliptic integrals,
+\(w_1=K(m)/d\), \(w_3=iK(1-m)/d\),
+\(\eta_1=d\,E(m)-e_1w_1\), and
+\(\eta_3=(\eta_1w_3-i\pi/2)/w_1\).
+The period rows are \((4w_1,4w_3)\) and \((-4\eta_1,-4\eta_3)\).
+The function \texttt{initial\_periods} in
+\path{verification/green/periods.py} specifies the scaled cubic.
+
+The three based loops run counterclockwise around \(5,27,729/5\)
+in the \(X\)-plane. Their stems go first to \(12i\) and then above
+the respective pole. The square half-sides are \(2,4,10\).
+The recovered elliptic monodromy matrices are
+\(\left(\begin{smallmatrix}1&0\\-1&1\end{smallmatrix}\right)\),
+\(\left(\begin{smallmatrix}2&3\\-1&-1\end{smallmatrix}\right)\),
+and \(\left(\begin{smallmatrix}1&3\\0&1\end{smallmatrix}\right)\).
+For the stipulated source the real parts of the six loop integrals
+give the right-hand side for the real initial primitive. The matrix
+stacks the three \(\Sym^5\) monodromies minus the identity, with the
+transpose convention of \texttt{system} in \path{verification/green/periods.py}.
+An interval solve of the normal equations proves this matrix has
+rank six and encloses the compatible solution. The replay checks all
+rows of the rectangular residual. Thus no real homogeneous vector
+survives the three constraints. The primitive is transported in the upper
+half-plane via \(12i\) to \(X=49\) and \(X=729/49\), the latter using the
+reciprocal isogeny on the two periods and its fifth tensor with the
+\(3^{-5}\) trace factor. The exact transport matrix is in
+\texttt{initialize} in \path{verification/green/chen.py}.
+
+Write \(\rho=\sqrt{27}>0\). The polar gauges leave only a simple
+pole in the mixed correction. In the minimal type-II coordinate
+\(r^6=z+27\), let \(b_1=-1/5184\) be the first off-diagonal
+connection coefficient and \(w_{i,3}\) the regularized middle source
+coefficient. Cancelling the three polar slots leaves a leading
+\(W_2\)-term \(w_{i,3}r^{-1}/(3b_1)\) in each gauge.
+The mixed cup pairs this slot with its derivative in \(W_3\), with
+factor \(3b_1\), and division by six descends the residue. Thus the
+residue at \(u=\rho\) is
+\[
+ \frac{(8\pi i)^5}{10(2\pi i)^6}\,
+ \frac{(-45/64)(45/(64\cdot3\rho))}{18b_1}
+ =\frac{4860}{2\pi i\rho}.
+\]
+Deck reflection negates it at \(-\rho\). On adding the two logarithms
+to \(L_{AB}+\int J_{AB}\), their branch increments are real. The resulting height correction is
+\[
+ \frac{4860}{\rho}\log\left|\frac{u-\rho}{u+\rho}\right|.
+\]
+It is zero at \(u=i\rho\). At a multiplicative cusp the affine-split
+holomorphic primitive has constant term in the kernel of nilpotent
+residue. The corresponding endpoint term is
+\(O((\operatorname{Im}\tau)^{-5})\) in the elliptic period ratio
+\(\tau\), and the positive orders vanish there. At the two good points \(u=0,\infty\) at most one mixed primitive needs a polar gauge and
+there is no mixed logarithm. The corrected potential has the
+canonical curvature and masses and is single-valued. Its difference
+from the canonical Green function is harmonic on the compact base,
+so its value zero at the smooth anchor \(i\rho\) fixes the constant.
+The calculation continues from \(7\) to \(i\rho\) on a straight line,
+repeats via \(7+3i\), and checks the deck sign on the continuation
+from \(i\rho\) to \(-7\). It uses 210 decimal digits and Taylor order 440.
+
+\paragraph{Diagonal entries.}
+The first diagonal is propagated in regular gauges at the type-II point
+and at infinity. Use the positive real sixth root
+\(r=(u-\rho)^{1/6}\) between the cusp and \(u=7\), and \(s=1/u\)
+at infinity. The elliptic rows are multiplied by \((r,r^{-1})\)
+and \((s^{-1},s)\), respectively, after changing variables.
+In either coordinate \(t=r,s\), the primitive is regularized by adding
+\[
+ g(t)=(t^{-5}g_5+t^{-3}g_3+t^{-1}g_1)/(2\pi i)^3
+\]
+in the symmetric moving basis, where the three constant vectors are
+obtained by cancellation of successive polar coefficients of
+\(dv+\nabla g\). For the gauge in \(F^0\) the real representative
+is unchanged. If \(U=Q(g,\nabla g)\), the combined endpoint and path
+expression in the regular gauge differs from the original by
+\(\int U\) and an integration constant. The program integrates the
+regularized Chen differential after subtracting the holomorphic part
+of \(U\), and evaluates the simple-pole part by real logarithms.
+The explicit rational numerator polynomials, three gauge recurrences,
+and subtracted residue are in \texttt{gauge} of
+\path{verification/green/cusp.py} and \texttt{regular\_system} of
+\path{verification/green/infinity.py}. In particular the cusp-cover
+residue is \(-6\cdot14580/(2\pi i)\) and the infinity-coordinate
+residue is \(-135000/(2\pi i)\). The infinity height expression includes
+\(-14580\log|1-27s^2|+82080\log|1-5s^2|\).
+
+The cusp curve is equianharmonic. Its first root is the negative
+real root of \(x^3+B=0\), with the other roots in the order obtained
+by multiplying by \(\exp(2\pi i/3)\) and its conjugate. The same
+\(K,E\) formulas with principal branches give the oriented initial
+period matrix with determinant \(8\pi i\); see
+\texttt{equianharmonic} in \path{verification/green/cusp.py}
+for \(B\) in the scaled frame. The regular cusp primitive starts at
+zero. Monodromy of order six has no invariant vector on the fifth
+symmetric power, so the local affine split fixes that choice, and
+real flat shifts cancel in differences as above. This cusp path
+computes a potential difference. Its finite part at the cusp is
+fixed by continuation from \(u=7\) to \(s=0\) along
+\((1/7,1/7+i/20,i/20,0)\), with the individual anchor normalization
+at \(s=0\). The reciprocal calculation ends at \(s=7/27\) along
+\((1/7,1/7+i/20,7/27+i/20,7/27)\) in the same gauge. Dividing
+that height by 243 gives the individual second diagonal.
+On the cusp segment the difference at the endpoint \(u=7\) uses
+the log term \(-14580\log(2\rho/(7+\rho))+82080\log(1/2)\).
+The \texttt{main} routine in \path{verification/green/diagonal.py}
+specifies the cusp-to-infinity transition, in which the polar addition
+in one frame is removed before the addition in the other. The two diagonal paths
+use 240 decimal digits and Taylor order 260.
+
+\paragraph{Enclosures.}
+On each segment substitute \(u=u_0+h\xi\), or the analogous
+regular coordinate, and evaluate at \(\xi=1\). The coefficient
+recurrences solve the period equation by division by
+\((n+1)D(0)\) for the shifted denominator. A positive denominator
+lower bound holds on \(|\xi|\le R\), with \(R=2\) in the mixed
+calculation and \(R=4\) in the regular diagonal charts. The first
+bound is the product of distances to the poles minus the disc radius.
+The second is the absolute constant coefficient minus the sum of the
+nonconstant coefficient bounds on the disc. If \(B_0\) bounds the
+row-sum norm of the rescaled connection on this disc, the period
+matrix is bounded by its initial norm times \(\exp(R B_0)\).
+A fifth-power bound on the period monomials and a bound for the
+rational source bound \(dv_i\), and integrating on the disc bounds
+\(v_i\) by its initial norm plus \(R\sup |dv_i/d\xi|\).
+The sum of absolute cup coefficients is 32. These majorants give
+individual Cauchy remainders of at most \(2R^{-N}\) times the
+respective disc bound for a Taylor series through degree \(N-1\).
+When a truncated derivative series is integrated, the primitive
+bound accounts for the lost terminal coefficient. The code also
+propagates incoming period errors by \(\exp(B_0)\), and propagates
+the source error using \(5(P+\delta)^4\delta\) for period bound
+\(P\) and propagated period error \(\delta\). The cup drops no
+cross term in the resulting product bound. The implementations are
+\texttt{step\_enclosures} and \texttt{error\_update} in
+\path{verification/green/chen.py}, and \texttt{advance} and
+\texttt{path} in \path{verification/green/diagonal.py}.
+All arithmetic, including the endpoint solves and the arithmetic
+frame logarithms, uses outward-rounded balls.
+
+Before the entries are shortened for display in the proposition, their
+certificate gives the following radii at its printed centers:
+\[
+\begin{array}{c|ccc}
+ &H_{AA}&H_{AB}&H_{BB}\\\hline
+ \text{radius}&4.57\cdot10^{-55}&1.72\cdot10^{-58}&1.12\cdot10^{-57}.
+\end{array}
+\]
+See \path{verification/green/certificates/target.txt}. The determinant calculation uses the
+underlying balls before formatting the entries or the table in
+the proposition. The source and arithmetic frame comparisons supply
+the inputs to this interval calculation.

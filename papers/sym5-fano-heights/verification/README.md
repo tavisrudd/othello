@@ -1,6 +1,6 @@
 # Verification and replay
 
-Run commands from the paper directory. `make release-check` builds the manuscript, checks warnings and portable certificates, compares the tracked PDF byte for byte with a fresh build at the pinned `SOURCE_DATE_EPOCH`, and runs the fast Green, analytic endpoint, and arithmetic checks. It uses Nix, Python 3.11 or later, GNU Make and `uv`; the Green replay installs the versions in `verification/green/requirements.txt`. For the portable finite checks alone run:
+Run commands from the paper directory. `make release-check` builds the manuscript, checks warnings and portable certificates, compares the tracked PDF byte for byte with a fresh build at the pinned `SOURCE_DATE_EPOCH`, and runs the frame transcripts, fast Green replay, analytic endpoint checks and arithmetic checks. It uses Nix, Python 3.11 or later, GNU Make and `uv`; the Green replay installs the versions in `verification/green/requirements.txt`. For the portable finite checks alone run:
 
 ```sh
 python3 verification/check.py
