@@ -125,3 +125,6 @@ any decision waiting on Tavis.
   through that repository's own C cards.
 - 2026-12-04: any worker designing or writing an Ergodis kernel first reads
   ~/src/ergodis-dev/PERFORMANCE.md completely and follows it.
+- 2026-12-04: do not raise or act on a worker's context-window level;
+  Codex manages its own compaction. Do not propose pane restarts for
+  context reasons.
