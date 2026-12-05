@@ -1,0 +1,224 @@
+#+TITLE: C1339 — The diagonal frames on the closed dyadic disk
+#+DATE: 2026-12-05
+
+* Height comparison
+:PROPERTIES:
+:ID: org:01a247dc-fcff-7138-9104-1ecbcd40ed6e
+:ADDED: [2026-12-05 Sat 13:19]
+:END:
+
+[Proved in the manuscript] Both diagonal arithmetic frame scalars
+at \(u=7\) have dyadic order zero. The first diagonal's good Gauss
+order is zero for every trait of \(v_2(z+27)\ge4\), with
+\(v_2(2)=1\), including the two successive good-cover anchor
+limits. The [[file:../../papers/sym5-fano-heights/sections/dyadic-diagonal.tex][closed-disk lemma and the two propositions]] use the full
+based trace and proper pushforward. Together with the accepted
+ternary and Tate comparisons, this proves all the geometric inputs
+to the height determinant. The PDF retains the imported theorems
+and the computer-assisted parts of its enclosure.
+
+[Numerically checked with certified intervals] The absolute determinant
+is \(128422088.586074980635\ldots\). With the primitive period and
+uncompleted \(L\)-function the relative discrepancy from
+\(q_0=1/(2^{13}11^3)\) is bounded by \(5.08\times10^{-45}\).
+The fast release check reproduces the arithmetic using the retained
+complex Green enclosures. The separate full continuation and wall
+enumeration were outside this round.
+
+[Open] Whether the real leading-term quotient is rational or equals
+the proposed rational value. The exact arithmetic criterion still
+assumes the stated realizations, nondegeneracy, finite index and
+finiteness. The dyadic exponential volume entering that criterion is
+a different quantity from either diagonal frame scalar.
+
+* Statement 1. One normalized elliptic family
+:PROPERTIES:
+:ID: org:01a247dc-fcff-7138-9104-1eca7b3a6add
+:ADDED: [2026-12-05 Sat 13:19]
+:END:
+
+[Proved] Write \(T=(z+27)/16\) and work on the normalization of
+\(\mathbf Z_2[T,1/z]\) in a finite extension splitting the
+indicated scalings, markings and torsion. For each short curve,
+\(U^6=\Delta\), \(a=A/U^2\), \(b=B/U^3\) and \(h^2=4b\).
+The identities \(a^3=j/(-48)^3\in2\mathbf Z_2[T,1/z]\) and
+\(h^4=-(1+64a^3)/27\) give integral coefficients, including
+on the horizontal divisors where \(U=0\). The good equation
+\(Y^2+hY=X^3+aX\) has discriminant one. Its special equation
+in the actual normalized abscissa is \(Y^2+Y=X^3\) over every
+geometric point of the special fibre.
+
+[Proved] With \(\pi^3=2\) the nonzero two-torsion in \(t=-X/Y\)
+has three scaled roots \(w=t/\pi\) satisfying
+\(w^3+2\pi a w/h^2+1/h=0\). The correction coefficient is in
+\((\pi^5)\) even at \(v_2(z+27)=4\). A unit Vandermonde
+determinant lifts the two possible rotations as integral
+endomorphisms of the flat two-torsion. The sixth power of the
+normalized three-line abscissa is \(16T^4/z^3\), so this line
+reduces to the rotation-fixed étale line, including over the
+chordal divisor. The generic Jacobian kernel and polarization are
+those already proved in the mixed dyadic lemma; its strict-disc
+coordinate estimates enter no full-disk bound.
+
+* Statement 2. Marked translations, weighted cycles and both anchors
+:PROPERTIES:
+:ID: org:01a247dc-fcff-7138-9104-1ec94f3a4803
+:ADDED: [2026-12-05 Sat 13:19]
+:END:
+
+[Proved] The good polarized Jacobian is the quotient by the
+actual two- and three-primary finite flat subgroups. On its
+special fibre the five-column matrix or its conjugate identifies
+the principal polarization with the product polarization.
+The root rows lift the axis rows through the good three-isogeny.
+The two actual raw ordinate formulas from the ternary incidence
+calculation both have dyadic order nine for either marking.
+Affineness on the normalized good model would require order
+at least ten. Both points thus reduce to the origin. The affine
+orbit translations lie above a fixed finite torsion set under
+the special star isogeny.
+
+[Proved] Minimal class gives degree one onto each factor pair.
+The based affine group action and the bounded translations give
+a fixed finite list of weighted cycles over the algebraic
+constant residue field. This also works for transcendental
+residue extensions. Proper pushforward includes each component's
+degree. [Imported] Proper pushforward commutes with the specialization of cycles
+(Stacks Project, Tag 0H4H). A proper quasi-finite morphism is finite,
+and a finite birational morphism to a normal integral scheme is an
+isomorphism (Tags 02LS, 0AB1). [Proved] The projective Chow coefficient map on the normal
+cover has finite graph fibres by the dominating-trait test.
+It therefore extends at the arithmetic centres. Uniqueness of
+the graph value identifies the successive dyadic specializations
+of the chordal and type-II characteristic-zero cycles with
+members of the same lists. All four marking pairs enter before
+the signed sum; each such sum has dimension at most four.
+
+* Statement 3. The rational abscissa probe
+:PROPERTIES:
+:ID: org:01a247dc-fcff-7138-9104-1ec803d61dd7
+:ADDED: [2026-12-05 Sat 13:19]
+:END:
+
+[Proved] Over the Gauss field of five independent residue
+abscissae, take the norm of the individual function under
+the coordinate inversions, set \(x_j=U\xi_j\), and then norm
+from the discriminant cover to the base. The abscissa images
+of the possible special sums are proper over the algebraic
+constant field. Consequently the probe also avoids the divisor
+at points of the disk whose parameter depends on the probe
+variables. At either horizontal anchor the normalized abscissae
+are characteristic-zero generic and the residues are constants.
+The rational norm has neither a zero nor a pole in the closed disk.
+Factoring its numerator and denominator gives constant valuation
+there, equal to zero from its chordal value one. With fresh
+variables over each fixed trait the norm multiplies its Gauss
+order by 32 times the cover degree. At both targets the order
+is zero before the reciprocal division by 243.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a247dc-fcff-7138-9104-1ec7301febba
+:ADDED: [2026-12-05 Sat 13:19]
+:END:
+
+- [ej, settled] The discriminant vanishes at both horizontal
+  anchors. The invariants of the normalized equation extend there
+  as integral elements; a single finite normal cover suffices.
+- [tt, settled] At the boundary of the disk the coefficient
+  \(a/\pi\) can be a unit. The remaining factor in the scaled
+  two-division cubic supplies the exact divisibility needed to
+  interpolate on the nonreduced finite group.
+- [tt, settled] A fixed finite list of possible supports on smooth
+  traits gives the anchor limits only after a specialization
+  argument. Extending the weighted Chow map supplies that step.
+- [Open, separate arithmetic question] The exact leading-term
+  equality requires arithmetic information beyond the regulator
+  enclosure. No dyadic frame specialization remains open.
+
+* Replay and referee
+:PROPERTIES:
+:ID: org:01a247dc-fcff-7138-9104-1ec696b02500
+:ADDED: [2026-12-05 Sat 13:19]
+:END:
+
+[Exact calculation] The [[file:../../papers/sym5-fano-heights/verification/dyadic-diagonal/README.md][dyadic diagonal bundle]] reads the signed raw
+ordinates from the shared marking code and the axis coefficients
+and three-line from the earlier dyadic bundle. Native Ergodis ran
+first on both elliptic equations and altered-equation controls.
+Evolve trained on 28 rows at 23 and classified all 28 held-out
+rows at 47. This checks the finite test design. Neither interface
+computes Laurent orders of rational functions on ramified anchor
+covers or polynomial remainders in the discriminant coordinate;
+the subsequent SymPy 1.14.0 pass performs those exact operations.
+
+The two-division cubic has constant coefficient \(+2/h\) in
+\(t=-X/Y\). The normalized line abscissa to the sixth power has
+chordal value \(256/125\). On the type-II cover \(r^6=z+27\)
+its order is 24 with leading coefficient \(-1/80621568\).
+These are characteristic-zero anchor expansions; Statement 2
+supplies the conclusion for arbitrary arithmetic traits.
+The exact certificate has SHA-256
+=23af82aa8bb5713d7c4a77cd5829f370b4287433a0abf663e843c0dbbc203b4f=.
+The bundle manifest has SHA-256
+=493c672275e8b15bcc786347079a5b1ee5377450479e4fff202b8ff0bbf9f1fc=.
+
+Replay from the bundle directory:
+
+#+begin_src sh
+bash replay.sh --check
+ergodis_src=$(realpath ../../../../../ergodis)
+ergodis_build="$HOME/.cache/ergodis/target/ergodis-private/debug"
+nix develop "path:$ergodis_src/nix" -c env \
+  ERGODIS_RLIB="$ergodis_build/deps/libergodis-9c2c036edc8169f1.rlib" \
+  EVOLVE_RUNNER="$ergodis_build/hadamard" bash replay.sh --native
+#+end_src
+
+Both modes reproduce the finite transcripts and exact certificate
+byte for byte. The [[file:review--full-dyadic-disk.md][first PDF-only referee]] checked the boundary
+and anchor arguments, the finite flat rotation and the common
+probe. The recommendation was minor revision and separate
+computational verification before acceptance. From the printed
+formulas the referee independently checked the Gram matrix, several
+residual polynomial tests, the valuations at both targets and the
+conversion to the leading-term criterion. The referee did not
+replay the large retained wall or Green computations.
+
+The revised proof gives the valuation formula for the field norm
+on a ramified fibre, states the residue field of the finite lists,
+and distinguishes the rational AA function from the reciprocal BB
+tensor frame. The introduction identifies the geometric conditions
+in the priority paragraph as proved in Section 5 and identifies the
+separate arithmetic assumptions of the exact criterion. The priority
+paragraph and ledger rows N1 and N2 retain their approved wording.
+
+The supervisor also requested a larger time allowance for the
+CM-anchor replay on a loaded host. The GP bound is now 600 seconds
+per invocation with the same 2,000,000 KiB virtual-memory cap.
+The default replay reproduced its three transcripts and verified
+the manifest. The release gate runs this same command.
+
+The release gate on paper commit =7ccde0f69= rebuilt the 112-page
+PDF byte for byte and verified 63 statement pins and their imports
+and evidence. All 19 verification checksum manifests passed. The
+read-only export audit returned zero findings. The PDF SHA-256 is
+=47c757bf01e320bede1b66bcdab15a6b971cab18731ccb5106d19104802a93e6=.
+
+The [[file:review--dyadic-disk-final.md][final fresh PDF-only referee]] recommended minor revision and found no
+dyadic proof defect. The referee independently checked the printed
+kernel identities, both target valuations, the normalization factors
+and the final interval divisions. Separate computational regeneration
+and checking the principal cited sources remain journal verification
+requests. The remaining editorial suggestions include consolidating
+the Chow argument, harmonizing the word /hypotheses/ on page 26, and
+listing the disk coordinates together. In the coordinate of Statement 1
+the type-II and chordal anchors have \(T=0,2\) and the direct and
+reciprocal targets have \(T=1,-27/11\). Being a unit for the horizontal
+parameter valuation at a branch first supplies a nonzero value there;
+the field norm then determines its dyadic order.
+
+The G1–G3 manuscript heading is ready for supervisor review. The
+height enclosure and the conjectural exact leading-term identity
+now have separate status in the manuscript and the paper README.
+
+go C1339 cubic-threefolds supervisor review of the closed dyadic disk

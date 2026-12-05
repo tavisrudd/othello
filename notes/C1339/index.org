@@ -1064,11 +1064,25 @@ enclosure for the leading coefficient is independent of these questions.
 
 The [[file:review--full-proofs-cold.org][fresh PDF-only referee]] recommends major revision. The [[file:triage--full-proofs-cold.org][triage]] records its acceptance of the monodromy implication and small-prime coverage, its remaining special-fibre concerns, and its requests for formal hypotheses and clearer certificate interfaces. The reviewed PDF rebuilds identically. The release gate passed and the export audit returned zero findings.
 
-* TODO Prove G1-G3 in the manuscript
+* DONE Prove G1-G3 in the manuscript
 :PROPERTIES:
 :ID: org:01a2448a-8893-70d8-b7bf-c215039465a9
 :ADDED: [2026-12-04 Fri 21:50]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-05 Sat 13:36] \\
+  Agent: gpt-6.2-astra-xhigh
+  Session-ID: 01a246e9-ccd5-7a53-bae8-06682e2d8d96
+:END:
+
+[Proved in the manuscript] G1, G2 and G3 supply the geometric inputs
+to the height determinant. On the [[file:report--g3-full-dyadic-disk.org][full dyadic disk]], both marked
+traces and both good-cover anchor limits have uniformly proper
+special support. The normalized abscissa probe gives zero for both
+diagonal frame orders at two. The rationality of the leading-term
+quotient and its exact arithmetic identification remain open. The
+[[file:review--dyadic-disk-final.md][final PDF-only referee]] found no dyadic proof defect. The release
+gate passed on the reviewed paper commit =7ccde0f69=.
 
 December 5. The supervisor accepted G2 as closed at =e167114aa=.
 [Proved, computer-assisted] The common polarized
@@ -1078,8 +1092,7 @@ divisor, Haar curvature and CM value. Its target scalar is a unit at
 every prime other than eleven, with exponent 1 105 920 there. The mixed
 height correction is +144 log 11. The new proof includes arithmetic
 models at 3 and 7 and a corrected square-root chart on both strict
-dyadic target discs. [Conditional] G3 remains the height hypothesis
-for the diagonal entries and determinant. See the
+dyadic target discs. See the
 [[file:report--global-model-and-normalized-frame.org][global model, prime support and mystery ledger]] for the numbered
 inputs, finite certificates and PDF review. The [[file:report--tate-strata.org][local Tate models]]
 and [[file:report--exceptional-marked-restrictions.org][arithmetic intersection and triage]] give the preceding local results. The
@@ -1110,9 +1123,8 @@ The release check passed on the reviewed PDF at =21fb6dfa7=.
 traces have fixed finite special support on every supersingular trait,
 including the type-II limit, and on both ordinary targets. The midpoint
 and reciprocal norm give ternary orders (0, 4 423 680).
-[Conditional] Only the full dyadic disk remains in the diagonal
-height and regulator proposition. The manuscript labels this disk
-G3(b) and the fine ternary chart G3(c). The [[file:review--fine-ternary-final.md][PDF-only referee report]]
+The manuscript labels the fine ternary chart G3(c) and the closed
+dyadic disk G3(b). The [[file:review--fine-ternary-final.md][PDF-only referee report]]
 assesses the fine chart and both ordinary specializations.
 
 The original task comprises the following geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
