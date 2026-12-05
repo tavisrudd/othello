@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1348
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   C1346 partial: k_2 is the sole unevaluated local factor (supervisor 2026-12-04)
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-05 Sat 15:37]
+  Agent: opus-5.5-medium
+  Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
+- Card state STARTED → WAITING [2026-12-05 Sat 15:46]
+  Note: Budget spent (8adeab936): k2 undetermined; cubic descent exact, quadratic step loses <= 3; duality constrains only vol ratio. Next route: Breuil-Kisin + Du-Zhao prismatic Herr complex (multi-session). Heuristic k2 in [2,5] vs -10/-11 needed for I=180, s=1.
   Agent: opus-5.5-medium
   Session-ID: 2476f2c7-9168-4c31-8b7c-220004eca29a
 :END:
