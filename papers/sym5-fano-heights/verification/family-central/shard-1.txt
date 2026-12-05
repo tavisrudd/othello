@@ -1,0 +1,4 @@
+STREAM cutoff=1890058240 prime_start=500000000 prime_stop=780000000 small_only=0 sums=2
+STREAM large_primes=13813609
+STREAM sum[0]=-9.0891972376260753e-06
+STREAM sum[1]=-1.0621789942578994e-05
