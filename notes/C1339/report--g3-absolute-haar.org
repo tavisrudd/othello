@@ -1,0 +1,167 @@
+#+TITLE: C1339 — Absolute Haar height at the two Tate traits
+#+DATE: 2026-12-05
+
+* Result
+:PROPERTIES:
+:ID: org:01a247b1-8f14-764d-aeb4-1b19ee60b355
+:ADDED: [2026-12-05 Sat 12:32]
+:END:
+
+[Proved in the manuscript] G3(a) holds for the ordinary first diagonal
+frame with zero finite orders and chordal value one. On every smooth
+complex fibre the chordal-normalized continuation is minus its
+probability Haar log-mean divided by 7680. At the two target traits
+the scalar orders in the original arithmetic frames are
+(v₁₁(λ_AA),v₁₁(λ_BB)) = (0, −2 678 784), with v₁₁(11)=1. The
+absolute type-II residue is 3^537477120 by the existing certified
+interval and integer exclusion. The two arithmetic support conditions
+at three and two still enter the diagonal heights and determinant.
+
+The [[file:../../papers/sym5-fano-heights/sections/diagonal-haar.tex][new lemma and proposition]] prove the slope comparison and the
+absolute normalization. The [[file:../../papers/sym5-fano-heights/sections/diagonal-frame-proof.tex][target-scalar proposition]] specifies which
+rows require each remaining hypothesis.
+
+* 1. A complex slope from a constant Tate profile
+:PROPERTIES:
+:ID: org:01a247b1-8f14-764d-aeb4-1b18a8d2b0e6
+:ADDED: [2026-12-05 Sat 12:32]
+:END:
+
+[Proved] Over the field of meromorphic germs at a split multiplicative
+complex parameter t, let f be any nonzero rational function on the
+elliptic fifth power. If its product skeleton valuation is everywhere
+b with v(t)=1, the probability Haar mean of log|f| is
+b log|t| + o(|log|t||). Along the five abscissae after multiplication
+by m=2^k, the degree is 32 m^10. Every translate of f in the norm
+has the same order at the neutral Gauss point. Its image gives the
+coefficient Gauss valuation since the five residue abscissae are
+independent. This determines the order of the norm before integration
+against fixed probability Fubini–Study forms. The duplication
+estimate first lets t tend to zero at fixed k, then k tend to infinity.
+It requires no bound uniform in k for the fixed-level limiting integral.
+
+[Imported] The Tate abscissa and multiplication law are those of
+Silverman, /Advanced Topics/, Chapter V, §§1,3. The abscissa has
+residue U/(1−U)^2 on the unit torus and multiplication by m sends U
+to U^m. The local parameter, finite changes of field, and measure
+normalizations are specified in the [[file:../../papers/sym5-fano-heights/verification/imported-sources.json][source registry]] and lemma.
+
+* 2. The absolute constant and the target orders
+:PROPERTIES:
+:ID: org:01a247b1-8f14-764d-aeb4-1b1740dd59b3
+:ADDED: [2026-12-05 Sat 12:32]
+:END:
+
+[Proved] The curvature computation on the product of two labelled
+copies of the full surface trace gives the same paired wedge for the
+rational and continued heights. Under a real affine Betti shift the
+endpoint and Chen differentials cancel. At a Tate puncture the
+imaginary invariant lies on the elliptic invariant line to the fifth
+power, so the endpoint after a real shift is bounded and the circle
+period vanishes. At type II the sixth-root gauge descends on the
+punctured cover. Its regular constant is real because finite monodromy
+has no invariant in the fifth symmetric power. This identifies the
+zero initial primitive in the interval calculation.
+
+[Exactly checked] In coordinates r^6=u−√27 and s=1/u the gauge
+residue numerators, relative to 1/(2πi), are −87 480 and −135 000.
+Reflection in u gives the same numerator at the other type-II point.
+The real correction is −14 580 log|u²−27| + 82 080 log|u²−5|.
+Its regular parts are precisely the corrections transported in the two
+good gauges. The [[file:../../papers/sym5-fano-heights/verification/diagonal-haar/README.md][replay and manifests]] record the source polynomial,
+chart recurrences, output and toolchain. Native Ergodis tests the
+finite-field gauges against a changed middle coefficient, then Evolve
+tests the resulting labels on a second prime. Exact rational and
+quadratic-field polynomial arithmetic supplies the residue evaluation
+beyond the finite-field and classification interfaces.
+
+[Proved] The single-valued harmonic difference has at most
+logarithmic singularities. All coefficients vanish except possibly at
+the two simple poles of z at u=±√5. The rational height descends in z,
+and the calculated correction has the same coefficient at each pole.
+The total logarithmic coefficient on the projective line is zero, so
+each coefficient vanishes separately. The chordal value fixes the
+remaining additive constant. With t=1/z the rational function has
+constant valuation −7680·82080. The proved two-trait comparison at
+eleven transfers this order with no vertical offset. On the two
+marked target traits the equations are s²+11=0 at z=−11 and
+729s²+11=0 at w=−729/11. Both are Eisenstein up to multiplication
+by a unit. In the common ramified quadratic field the second marking
+parameter is the first divided by 27, up to sign. Their marking
+valuations have v(s)=1 and v(11)=2; dividing by two returns to
+v₁₁(11)=1. Dividing by the
+reciprocal isogeny degree 243 and subtracting the old reciprocal mean
+gives the stated scalar. The already certified type-II log interval
+now applies to the rational residue and the existing lattice exclusion
+determines its modulus.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a247b1-8f14-764d-aeb4-1b1679eea6f2
+:ADDED: [2026-12-05 Sat 12:32]
+:END:
+
+- [ej, settled] A constant tropical divisor fixes slopes in the torus
+  coordinates but leaves the base order free. The ordinary Gauss
+  order of each finite norm recovers the full profile including that
+  order. Multiplying f by t shifts both sides of the lemma by one
+  unit of normalized slope.
+- [tt, settled] Curvature and a value at one smooth point allow real
+  logarithms at a puncture. The calculation fixes the good ends and
+  zero cusp first. A difference of logarithms at the two remaining
+  points would have opposite coefficients; descent forces equal
+  coefficients there. The flux computation eliminates both.
+- [tt, settled] Pullback to a sixth root multiplies the residue by
+  six. At the chordal end s=1/u, each quadratic base polynomial
+  instead has pole order two. Keeping these two changes of parameter
+  separate gives the same transported height in the overlap.
+- [Conditional] Uniform support on every trait of the fine ternary
+  chart and on the full dyadic disk is still required. Neither input
+  enters the absolute slope at eleven or the type-II exponent.
+
+* Verification and review
+:PROPERTIES:
+:ID: org:01a247b1-8f14-764d-aeb4-1b15f5256021
+:ADDED: [2026-12-05 Sat 12:32]
+:END:
+
+The [[file:review--absolute-diagonal-haar.md][first PDF-only referee report]] on =93b41b010= verified the two
+residues and reciprocal scalar conversion. It recommended major
+revision for navigation, the logarithmic extension at eleven, the
+lattice exclusion margins and a clearer statement of G3(b),(c).
+The revised PDF at =21fb6dfa7= puts the four boundary cases before
+Proposition 5.33, identifies the coefficient of each term at each of
+the two poles, and states the two remaining hypotheses separately
+from the proved comparison. Lemma 5.36 gives the log smooth test
+source and the monoid inequalities bounding all period translates.
+Lemma 5.34 gives the right inverse, box dimension and separation
+margin. The [[file:../../papers/sym5-fano-heights/verification/green/certificates/separation.txt][three retained rational bounds]] are each below 1/100.
+
+[Exactly checked] From the paper root the following commands
+regenerated the local gauge and reduction outputs byte for byte:
+
+#+begin_src sh
+bash verification/diagonal-haar/replay.sh --check
+bash verification/diagonal-haar/replay.sh --native
+#+end_src
+
+The second command used the pinned compiler and the two artifacts
+specified in the bundle README. The exact gauge certificate has
+SHA-256 =e89af02f0090783099e97d6852dc539f2f902e3fcfb51199f44e6ea46e1eac2f=.
+All seventeen paper verification SHA-256 manifests checked.
+The read-only export audit of =21fb6dfa7= returned zero findings.
+The final release check rebuilt the 105-page manuscript byte for byte,
+verified all 57 statement pins and passed the fast verification suite.
+The reviewed PDF has SHA-256
+=eaa20e1aba93eb907662f889539f8a4df76551fa7c931c562379f7e8523efd93=.
+The suite uses the retained high-precision Green enclosures. This round
+recomputed the local gauge arithmetic and reused the existing full
+path and wall certificates.
+
+The [[file:review--tate-haar-final.md][final cold PDF-only referee]] recommends minor revision of the
+conditional computer-assisted height comparison. It finds no concrete
+obstruction to Proposition 5.33 or the two arithmetic Tate
+specializations, checks the equal-pole argument and the reciprocal
+scalar arithmetic, and distinguishes these conclusions from the still
+conditional entries at two and three. Its remaining requests concern
+exposition and independent computational review.

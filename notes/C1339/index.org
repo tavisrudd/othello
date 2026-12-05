@@ -1098,15 +1098,15 @@ subtori through zero. The forty-five partial reciprocal boxes at
 zero retain their signed matching-plane offsets. The local degree
 and period wrap multiply separately at each full-rank addition wall.
 
-[Conditional] The diagonal heights and regulator still need the absolute
-comparison of the chordal-normalized Haar frame with the continued
-diagonal potential, the whole dyadic disk and the fine ternary chart
-including its ordinary endpoints. Subtracting the neutral-vertex
-value makes the reciprocal diagonal mean at zero explicit without
-deciding that absolute comparison. The [[file:review--weighted-diagonal-final.md][final PDF-only referee report]]
-on =34fb4425c= finds no specific weighted-specialization proof defect
-and recommends minor revision plus independent computational review.
-The paper release check and the export audit passed.
+[Proved in the manuscript] The [[file:report--g3-absolute-haar.org][absolute Haar normalization]] identifies
+the chordal-normalized first diagonal on every smooth complex fibre.
+Its logarithmic coefficient at infinity is 82 080 in log|1/z| units.
+The two scalar orders at eleven are 0 and −2 678 784. The certified
+type-II interval now determines the modulus of the rational residue.
+[Conditional] The diagonal heights and regulator require the whole
+dyadic disk and the fine ternary chart with its two ordinary sections.
+The [[file:review--tate-haar-final.md][PDF-only referee on the absolute comparison]] recommends minor revision.
+The release check passed on the reviewed PDF at =21fb6dfa7=.
 
 The original task comprises the following geometric comparisons. The [[file:review--full-proofs-cold.org][referee report]] asks for an independently
 checkable statement about the actual marked cycles and models for each.
