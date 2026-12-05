@@ -45,7 +45,9 @@ The computed five-primary index cancels the remaining explicit factor of five. T
 
 ## A second fibre
 
-The same two Fano cycles specialize to every fibre of the family. At $`u=3/2`$, a different curve $`E_{3/2}:y^2=x^3-3024x-26136`$ of conductor $`150336`$, their Abel–Jacobi classes are independent in the Bloch–Kato Selmer group, so its rank is at least two, and the symmetric-fifth root number is $`+1`$. This makes $`E_{3/2}`$ a candidate second example of a double central zero. The certified central value lies in $`[-4.251303,4.251293]\times10^{-10}`$, using the stated PARI local data and an independent check of every trace below $`2\times10^{10}`$. The interval contains zero, as a double zero requires, but it does not prove vanishing. The exact analytic order, and a height comparison at this fibre, remain open. [Certificate and replay](verification/family-central/README.md)
+The same two Fano cycles specialize to every fibre of the family, so the construction is not special to 176c2. At $`u=3/2`$, a different curve $`E_{3/2}:y^2=x^3-3024x-26136`$ of conductor $`150336`$, their Abel–Jacobi classes are independent in the Bloch–Kato Selmer group of $`\mathrm{Sym}^5 V_7(E_{3/2})(-2)`$. The proof is the fixed-line Frobenius-graph method of the companion paper, applied at the primes 167 and 223, where the $`2\times2`$ matrix of the two cycles has determinant $`20\not\equiv0\pmod 7`$. So the Selmer rank is at least two; there is no descent at this fibre, so no upper bound is proved, and the rank could exceed two.
+
+With root number $`+1`$, rank at least two means the Bloch–Kato conjecture predicts $`L(\mathrm{Sym}^5 E_{3/2},3)=0`$. The certified central value lies in $`[-4.251303,4.251293]\times10^{-10}`$: the prediction holds to the nine decimal places this computation reaches. It uses the stated PARI local data and an independent check of every Frobenius trace below $`2\times10^{10}`$. This is numerical confirmation, not a proof of vanishing. A certified value of $`L''(3)`$, which would test for order exactly two, and a height comparison at this fibre remain open.
 
 ## Reproducing the results
 
