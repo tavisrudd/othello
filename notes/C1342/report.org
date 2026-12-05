@@ -1,0 +1,160 @@
+#+title: The small-prime saturation of the Fano pair on 176c2
+#+date: 2026-12-04
+
+* Result
+:PROPERTIES:
+:ID: org:01a24436-9f71-701f-bc75-183d38aef085
+:ADDED: [2026-12-04 Fri 20:19]
+:END:
+
+The predicted divisibility \(180\mid I\) follows from the arithmetic of
+the cycles. The proof uses neither the recognized center nor the
+symmetric-fifth leading-term conjecture. It gives lower bounds; the
+three exact index valuations and the order of the symmetric-fifth
+Tate–Shafarevich group remain open.
+
+| Prime \(p\) | Bound for \(v_p(I)\) | What is divisible |
+|------------+-----------------------+-------------------|
+| 2 | \(\ge2\) | Both named classes lie in \(2S_2\), by the earlier integral trace descent. |
+| 3 | \(\ge2\) | The class of \(A\) lies in \(9S_3\). |
+| 5 | \(\ge1\), also \(\ge j_5\) | Both reductions come from the same elliptic Selmer line. Both classes also lie in the actual dual finite lattice. |
+
+Use the [[file:../C1339/report--leading-term-precision.org][C1339 primal convention]]. For
+\(T_p=\operatorname{Sym}^5 T_p(E)(-2)\) in the ordinary monomial
+quotient and \(V_p=T_p\otimes\mathbf Q_p\), let \(S_p\) be the image of
+\(H^1_f(\mathbf Q,T_p)\) in \(H^1_f(\mathbf Q,V_p)\), taking the
+integral finite condition to be the inverse image of the rational one.
+Write
+\[
+ I=\prod_p [S_p:\mathbf Z_p\,\mathrm{cl}_p(A)+\mathbf Z_p\,\mathrm{cl}_p(B)],
+ \qquad s=\prod_p |\Sha^{\rm BK}_p|.
+\]
+Finite global indices use C1339's rank-two basis comparison and product
+finiteness. The local containments and rank bound apply whenever the
+named rational classes satisfy the finite condition. At seven Paper B
+proves the equality of the two lattices. No assumption on \(s\) gives
+any of the lower bounds above.
+
+* The graph test and its limits
+:PROPERTIES:
+:ID: org:01a24436-9f71-701f-bc75-183c4e78a30b
+:ADDED: [2026-12-04 Fri 20:19]
+:END:
+
+Let \(q\) be the good reduction prime and \(p\) the coefficient prime.
+The given seven-adic measurements at 23, 97 and 653 are points in
+seven-primary groups. They have no reduction map to the three tests
+here. On the distinct-eigenvalue locus with one elliptic eigenvalue
+one and the other \(q\), the two Frobenius graphs each contract one
+letter of each kind. The primitive integral coordinate they test, up
+to orientation, has two letters of the second kind. Over the rational
+symmetric summand the graph scalar is a unit times \((q-1)^2/10\).
+At five one must form the primitive coordinate on the integral
+symmetric *quotient* before reducing. Dividing a residue in an
+elliptic five-torsion group by ten is undefined. Paper B's fixed-line
+solver also uses an idempotent with denominator 60.
+[[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][Paper B, graph theorem and the remark on its coordinate]].
+
+For a finite eligibility check, enumerate all primes \(13\le q\le269\)
+splitting in \(K=\mathbf Q(\sqrt{-11})\), with
+\(q\not\equiv1\pmod p\) and \(v_p(\#E(\mathbf F_q))=1\). These are
+conditions on the elliptic target. No smooth-cubic assertion is
+needed for the following cohomological obstructions.
+
+| \(p\) | Eligible target primes in the stated range | Primitive-coordinate result |
+|------+-------------------------------------------+-----------------------------|
+| 2 | none | Every odd \(q\) is 1 mod 2. Integral descent already gives both divisibilities modulo torsion. |
+| 3 | 23, 47, 53, 71, 113, 137, 257, 269 | The column of \(A\) vanishes. The isogeny image modulo 3 is a pure elliptic line. |
+| 5 | 53, 97, 163 | The mixed coordinate vanishes on both classes by the cyclic symmetry. |
+
+These vanishing statements follow from the coefficient maps at every
+prime with the stated distinct eigenvalues. The replay counts
+eligibility; it does not purport to recount the Fano lines. In
+particular none of these rows can falsify the prediction.
+
+* Proofs of the divisibilities
+:PROPERTIES:
+:ID: org:01a24436-9f71-701f-bc75-183b8423b283
+:ADDED: [2026-12-04 Fri 20:19]
+:END:
+
+- *Two (imported).* The integral Künneth projector followed by the
+  tensor-to-symmetric quotient expresses each named class as the
+  corestriction of one marked integral class. At two, marking invariance
+  modulo torsion lifts integrally: the two-dimensional marked-field
+  torsion module has zero first cohomology for the marking involution.
+  Inflation–restriction and the trace then put each named class in
+  twice the free finite lattice. [[file:../C1339/report--leading-term-precision.org][Dyadic descent and obstruction computation]].
+- *Three (proved).* The root-star isogeny has a ternary index-three
+  defect in the sum of its five labels. After the subsequent
+  three-isogeny only four independent fast directions remain. The
+  exterior fifth pushforward is integrally divisible by three. Its
+  component with one slow elliptic direction after division factors
+  through the five-dimensional label module, whose icosahedral
+  invariants vanish. The based translation contributes zero to this
+  component. The remaining character is \(\chi_3\), and its global
+  cohomology unramified outside \(2,3,11\) vanishes by Kummer theory
+  over the Gaussian integers. This gives the second division of \(A\).
+  [[file:three.org][Integral exterior map, translation lemma and Kummer calculation]].
+- *Five (proved using a published elliptic Selmer calculation).* Rotation
+  of the five star edges forces both reduced classes into the cohomology
+  of the fifth powers. This coefficient submodule is the five-torsion
+  of the quadratic twist 4400s2. Its possible preimages satisfy the
+  elliptic Kummer conditions away from five, including at the
+  multiplicative prime 11. The point \((27,22)\) spans the local Kummer
+  line at five. Global duality then identifies the relaxed and ordinary
+  elliptic Selmer groups. The latter is one-dimensional by Miller's
+  small-conductor result. The two quintic classes are therefore
+  dependent modulo five. [[file:five.org][Proof, sources and pure-coordinate control at 257]].
+
+* What the center predicts beyond this check
+:PROPERTIES:
+:ID: org:01a24436-9f71-701f-bc75-183a7d46a2e0
+:ADDED: [2026-12-04 Fri 20:19]
+:END:
+
+With \(q_0=1/(2^{13}11^3)\), the exact identity \(\kappa/R=q_0\)
+and the normalized leading-term formula would give
+\[
+ I^2/s=2^{14+k_2+j_2}\,3^4\,5^{1+j_5}.
+\]
+Thus \(2v_3(I)-v_3(s)=4\) and \(2v_5(I)-v_5(s)=1+j_5\). The dyadic
+lower bound comes separately from the trace: the unknown \(k_2\)
+precludes deriving it from the dyadic exponent alone. The proved
+divisibilities pass this test. They determine neither these exact
+equalities nor \(\kappa/R\).
+[[file:../C1339/report--bsd-recognition.org][Normalization and recognition]] ·
+[[file:../C1341/report--stage-d.org][Certified numerical comparison]].
+
+* Replay, evidence boundary and mystery ledger
+:PROPERTIES:
+:ID: org:01a24436-9f71-701f-bc75-18392139dc20
+:ADDED: [2026-12-04 Fri 20:19]
+:END:
+
+From the Othello root run:
+
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1342/verification/replay.sh
+#+end_src
+
+The replay used the Ergodis Nix shell (rustc 1.95.0), Python 3.14.8
+and PARI/GP 2.17.3. Native Ergodis row-reduces the Frobenius, label-module, cyclic and
+inertia matrices through the existing rank driver. Python supplies
+the finite matrix entries, all 252 exterior generators, finite-field
+point counts and integer identities. PARI/GP supplies Tate's algorithm,
+Mordell–Weil rank bounds and the independent elliptic group-law check
+at 257, operations absent from the rank kernel. The manuscript input
+is the marked isogeny degree; the external proof input at five is
+Miller's theorem, including the rank-one optimal-curve classification
+in the proof of Theorem 7.4. The integer matrices do not establish
+those theorems. The finite checks accompany independent proofs by
+exterior filtration, word-orbit sums and the Tate transvection.
+[[file:verification/certificate.txt][Certificate]] · [[file:verification/SHA256SUMS][Cryptographic hashes]] · [[file:verification/BYTES][File sizes]].
+
+| Closeout question (ej / tt) | Disposition |
+|-----------------------------+-------------|
+| Why did the procedure at seven fail to falsify at the smaller primes? | At three the first isogeny collapses an elliptic direction. At five cyclic symmetry kills every mixed word in the symmetric quotient. At two the distinct-eigenvalue condition fails. |
+| Where does the second factor of three enter? | The rank-four label hyperplane explains the first division. Its first exterior quotient exposes a label-valued class with zero invariant part; the remaining rational character has zero global group. |
+| Can the new five-primary restriction be tested independently? | At 257 the elliptic generator has a certified nonzero residue and maps injectively on Frobenius coinvariants. Actual pure-coordinate values for the two Fano surfaces remain open. |
+| What is left of saturation? | Exact valuations, the separate coefficient of each Fano class in the elliptic line, and upper bounds for the symmetric-fifth Sha remain open. At five, purity also gives the dual-lattice bound without a separate dual descent. |

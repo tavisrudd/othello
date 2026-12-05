@@ -1,0 +1,173 @@
+#+title: The transported Fano class A is divisible by nine
+#+date: 2026-12-04
+
+* The integral map and its first exterior quotient
+:PROPERTIES:
+:ID: org:01a24434-0315-7200-b4cb-9bf5788b4c52
+:ADDED: [2026-12-04 Fri 20:16]
+:END:
+
+Let \(K=\mathbf Q(\sqrt{-11})\), \(R=R_{-11}\), \(J=\operatorname{Alb}(S_s)\) for
+the positive marking, and \(g:J\to R^5\) the based star homomorphism.
+Write \(\phi:R\to E\) for Paper B's three-isogeny including its final
+isomorphism, and \(f=\phi^{\times5}g\). Set \(W_{\mathbf Z}=\mathbf Z^6/\mathbf Z\mathbf1\)
+for the *target* coordinate lattice. Its five coordinates are differences
+from the sixth label. Thus \(g\) intertwines the linear action on the
+Albanese and the six-letter action on \(W_{\mathbf Z}\). The based surface
+itself need only intertwine the actions up to translation.
+[[file:../C1339/stage4-marking/report.org][Star matrices and based translations]].
+
+The degree of \(f\) is 46656. Since \(\deg(\phi^{\times5})=243\), the
+degree of \(g\) is 192. Independently the root-star alternating Gram
+matrix has determinant \((6\cdot2^5)^2\) on a principally polarized
+unimodular lattice, yielding index 192. Thus the image
+\(\Gamma=g_*T_3J\subset W_{\mathbf Z_3}\otimes T_3R\) has index three.
+[[file:../C1339/report--heights-consolidated.org][Marked isogeny degrees]] ·
+[[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][Paper B §3, Step 3, scale-four calculation]].
+
+Write \(W=W_{\mathbf Z}\otimes\mathbf F_3\), \(V=R[3]\), and \(s:W\to\mathbf F_3\)
+for the sum of the six coordinates, well defined since \(6=0\) in the
+residue field. Put \(W'=\ker s\). The reduction image \(D\) of \(\Gamma\)
+has codimension one in \(W\otimes V\). Its quotient has trivial \(A_5\)
+action by perfectness. Every invariant linear form on \(W\) is a multiple
+of \(s\), by transitivity on the six labels. Thus \(D=\ker(s\otimes h)\)
+for a nonzero elliptic quotient \(h:V\to L\). Its kernel must be the
+isogeny line \(k=\ker\phi\). Indeed this is the unique \(G_K\)-stable
+three-line. The known abscissa is \(-768\). The other three abscissae,
+after scaling by 192, solve \(X^3-4X^2+64X-48=0\), which has no root
+modulo 7. A cubic irreducible over \(\mathbf Q\) cannot acquire a root
+over \(K\). The ordinate at the known abscissa has square class \(-1\).
+Hence over \(\mathbf Q\) the lines \(k,L\) have characters
+\(\chi_{-1},\chi_{3}\) respectively, by the Weil pairing. We identify
+\(L\) with its image in \(E[3]\). Here \(\chi_d\) denotes the quadratic
+character of \(\mathbf Q(\sqrt d)\). The determinant twist \((-2)\) is
+trivial modulo three.
+
+The reduction of \(T_3 f\) has image \(W'\otimes L\) of dimension four.
+Consequently \(\bigwedge^5T_3 f\) is divisible by 3 as an *integral map*.
+Poincaré duality identifies the proper pushforward on \(H^5(3)\) with
+\((\bigwedge^5 T_3 f)(-2)\). On the target, extracting the degree-one
+part in each factor and sending tensors to symmetric coinvariants is
+the integral map
+\[
+ Q:\bigwedge^5(W_{\mathbf Z_3}\otimes T_3 E)\longrightarrow
+     \det W_{\mathbf Z_3}\otimes\operatorname{Sym}^5T_3E.
+\]
+On decomposable vectors it takes the determinant of the five labels
+times the product of the five elliptic vectors. Fix the star basis
+orientation on \(\det W_{\mathbf Z_3}\). Apply the *divided map*
+\(Q(\bigwedge^5 T_3 f)/3\) to cohomology. Its reduction lands in the
+two-step submodule \(L^4 E[3]\subset\operatorname{Sym}^5 E[3]\), with
+subline \(L^5\). This division is performed on coefficients before
+taking cohomology.
+
+To see exactly what survives modulo \(L^5\), filter \(D\) by the sequence
+\[
+ 0\longrightarrow W\otimes k\longrightarrow D
+    \longrightarrow W'\otimes L\longrightarrow0.
+\]
+The last term has rank four. Thus every exterior fifth power has at
+least one kernel factor. Its quotient by terms with at least two
+kernel factors is canonically
+\[
+ \bigwedge^4(W'\otimes L)\otimes(W\otimes k).
+\]
+Define \(b\) on \(\bigwedge^5T_3J\) by the *undivided* root star modulo
+three, followed by this quotient. The one-kernel component of the
+divided map factors through \(b\). On the kernel direction the Smith
+form of \(\phi\) identifies \(k\) with \(E[3]/L\) by lifting, applying
+\(\phi\), dividing by three, and reducing modulo \(L\). The ambiguity
+of a lift adds an element of \(L\). The remaining label map is
+\(\bigwedge^4W'\otimes W\to\det W\), induced by exterior product.
+In a star basis it is a nonzero scalar times \(s\). Explicitly choose
+quotient-direction columns \(w_i-w_4\) for \(0\le i<4\), \(3w_4\),
+and kernel-direction columns \(w_j\) for \(0\le j<5\).
+Two or more slow elliptic directions contribute a factor nine.
+Four unscaled columns and the \(j\)-th kernel column give coefficient
+one modulo three after division with these orientations. The
+[[file:verification/check.py][exterior check]] tests all 252 choices of five columns.
+
+* Translation and the integral Abel–Jacobi class
+:PROPERTIES:
+:ID: org:01a24434-0315-7200-b4cb-9bf4f2c49304
+:ADDED: [2026-12-04 Fri 20:16]
+:END:
+
+Let \(F\) be the Fano surface in its Albanese based at the marked
+line. The integral \(\mathbf Z_3\)-cycle
+\(Y=(F-[-1]_*F)/2\) has geometric class zero. Its integral étale
+cycle class therefore has a canonical first Hochschild–Serre edge
+class \(z_Y\in H^1(K,(\bigwedge^5T_3 J)(-2))\). Indeed there is no
+incoming differential at base degree one and the odd-primary
+cohomological dimension is at most two. This construction needs no
+integral degree-five projector on \(J\). The rational image of
+\(\operatorname{cor}_{K/\mathbf Q} Q(\bigwedge^5T_3 f)_*z_Y\) is precisely
+Paper B's class of \(A\), including the half-trace.
+
+We claim \(b_*z_Y=0\). First check invariance on the projected
+*cohomology class*. A label automorphism sends the based \(F\) to a
+translate. The first-filtration change under translation by \(P\) is
+the exterior product of the Kummer cocycle of \(P\) and the geometric
+four-homology class of \(F\). Indeed, apply addition to
+\(([P]-[0])\times F\). The first factor is in filtration one, so only
+the geometric class of the second contributes to the first edge.
+Addition on the homology of an abelian variety is exterior
+multiplication. For the half-difference the two signs cancel because
+inversion fixes the geometric four-class and negates degree five.
+This argument uses integral products and proper pushforward.
+
+In \(\bigwedge^4(W_{\mathbf Q_3}\otimes V_3R)\) the root-star image
+of that geometric four-class has exactly two factors of each elliptic
+basis letter. The class with its Tate twist is Galois invariant, and
+the non-CM elliptic curve has open Galois image over the quadratic
+field, so its Zariski closure contains \(\mathrm{SL}_2\). The diagonal torus in any chosen basis then
+requires weight zero. Equivalently this follows by contracting the
+star polarization in pairs. Choose an integral basis lifting \(k\)
+and its complement. Its word decomposition is integral, so every
+one of those four-class terms has at least two kernel letters even
+after reduction. Wedging a Kummer cocycle preserves this property.
+The intersection of this two-kernel filtration in the ambient
+exterior power with \(\bigwedge^5D\) is the same two-kernel filtration
+on \(D\): extend a basis of \(W'\otimes L\) to a basis of \(W\otimes L\),
+keeping the kernel basis fixed. Thus \(b\) kills the translation change.
+
+The resulting \(A_5\)-invariant cohomology class lies in
+\(W\otimes H^1(K,L^4 k(-2))\) after choosing an orientation of
+\(\det W'\), on which \(A_5\) acts trivially. The field acts trivially on
+the label factor. Finally \(W^{A_5}=0\): lifting an invariant from
+six-tuples modulo constants gives a homomorphism \(A_5\to\mathbf F_3\)
+measuring its constant changes, necessarily zero. A fixed six-tuple
+is constant by transitivity. Hence \(b_*z_Y=0\). This argument neither
+averages by 60 nor cancels three from an invariance assertion in
+integral Galois cohomology.
+
+* The residual line over the rational field
+:PROPERTIES:
+:ID: org:01a24434-0315-7200-b4cb-9bf3449b4384
+:ADDED: [2026-12-04 Fri 20:16]
+:END:
+
+By the coefficient sequence of \(L^5\subset L^4 E[3]\) and the
+vanishing just proved, the class obtained after one division comes
+from \(H^1(K,L^5(-2))\). Corestriction supplies a preimage in
+\(H^1(\mathbf Q,\mathbf F_3(\chi_3))\). At every good prime outside
+\(S=\{2,3,11\}\), the divided integral class restricts to zero on
+inertia: its rational class is finite, the lattice is unramified,
+and \(H^1(I_q,T_3)\) is torsion-free there. The coefficient line
+injects on inertia cohomology, since all the residual modules in
+question are unramified. Hence the line class is unramified outside
+\(S\).
+
+In fact \(H^1(G_{\mathbf Q,S},\mathbf F_3(\chi_3))=0\). Write the
+coefficient as \(\mu_3\otimes\chi_{-1}\) and restrict to \(\mathbf Q(i)\).
+The degree two is invertible; Kummer theory gives the anti-invariant
+part of the localized units modulo cubes, since the Gaussian integers
+are Euclidean. The sole prime above 2 is ramified and each of 3 and
+11 is inert. All their valuations are fixed by conjugation. The
+unit group has order four. There is no anti-invariant class. The
+integral class of \(A/3\) therefore reduces to zero and admits a
+further integral division by three. Rational finiteness is preserved
+by division, so \(A\in9S_3\) in the primal free finite lattice.
+
+This proves a lower bound for the index without computing a second
+residue or imposing an analytic leading-term identity.
