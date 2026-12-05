@@ -11,6 +11,7 @@ code = code.replace(
 #include <float.h>
 #include <stdint.h>
 
+extern void pilot_check_point_order_factors(void);
 extern int64_t pilot_native_trace(uint32_t prime);
 extern double pilot_sym5_prime(uint32_t prime, int32_t trace);
 extern double pilot_sym5_prime_power(uint32_t prime, int32_t trace, uint32_t exponent);""",
@@ -124,6 +125,19 @@ code = code.replace(
     (*coefficient)[0]=native;
   }""",
 )
+code = code.replace(
+    " if (!HECKE) IFACT_INIT(lim+1+Sqrt(4*lim));",
+    """ if (!HECKE) IFACT_INIT(lim+1+Sqrt(4*lim));
+ if (getenv("PILOT_FACTOR_CONTROL") != NULL)
+ {
+   pilot_check_point_order_factors();
+   const llint trace_a=ec_do(94775777), trace_b=ec_do(793193719);
+   if (trace_a!=3993 || trace_b!=36689)
+     errorit("Point-counting trace disagrees with the independent control");
+   printf("STREAM point_order_controls=5 trace_94775777=%lli trace_793193719=%lli\\n",
+          trace_a,trace_b);
+ }""",
+)
 source.write_text(code)
 
 # Return the actual segment size so the iterator does not rely on lookahead
@@ -141,3 +155,14 @@ utilities.write_text(utilities.read_text().replace(
     "free(auxp);}",
     "free(auxp); return (int)(B-A)+k;}",
 ))
+
+# Keep discriminant factorisation intact. Only the elliptic point-order
+# callers use ifactor in the pinned upstream source.
+factor = root / "factor.c"
+factor_code = factor.read_text().replace('#include "sympow.h"', '#include "sympow.h"\n#include <stdint.h>')
+old_start = factor_code.index("static int is_power(")
+old_end = factor_code.index("static int is_square(", old_start)
+factor_code = factor_code[:old_start] + factor_code[old_end:]
+old_start = factor_code.index("void ifactor(")
+replacement = Path(__file__).with_name("factor_point_order.c").read_text()
+factor.write_text(factor_code[:old_start] + replacement)

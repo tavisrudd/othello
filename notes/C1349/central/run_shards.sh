@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+set +m
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 mode=${1:?Supply prefix or full}
@@ -21,26 +22,40 @@ esac
 export PILOT_VM_KIB=180000
 mkdir -- "$run_directory"
 
+pids=()
 cleanup() {
-    local running=()
-    mapfile -t running < <(jobs -pr)
-    if (( ${#running[@]} > 0 )); then
-        kill -- "${running[@]}" 2>/dev/null || true
+    local active=()
+    mapfile -t active < <(jobs -pr)
+    if (( ${#active[@]} > 0 )); then
+        local pid
+        for pid in "${active[@]}"; do
+            kill -TERM -- "-$pid" 2>/dev/null || true
+        done
+        for pid in "${active[@]}"; do
+            wait "$pid" 2>/dev/null || true
+        done
     fi
 }
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-PILOT_SMALL_ONLY=1 bash time_range.sh "$run_directory/small" &
-workers=1
+PILOT_SMALL_ONLY=1 setsid bash time_range.sh "$run_directory/small" &
+pids+=("$!")
 for (( index=0; index+1<${#boundaries[@]}; index++ )); do
     PILOT_PRIME_START=${boundaries[index]} PILOT_PRIME_STOP=${boundaries[index+1]} \
-        bash time_range.sh "$run_directory/shard-$index" &
-    workers=$((workers+1))
+        setsid bash time_range.sh "$run_directory/shard-$index" &
+    pids+=("$!")
 done
 
-for (( completed=0; completed<workers; completed++ )); do
-    wait -n
+failed=0
+for pid in "${pids[@]}"; do
+    if ! wait "$pid"; then
+        failed=1
+    fi
 done
+if (( failed )); then
+    echo "One or more shards failed. All worker groups have been reaped." >&2
+    exit 1
+fi
 python3 merge_shards.py "$run_directory" "$expected_large_primes" "$PILOT_PREFIX" "${boundaries[@]}"

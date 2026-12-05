@@ -144,3 +144,13 @@ tables or directed-rounding Mellin integration. Evolve's predicate
 search cannot certify a transcendental approximation or its tail.
 The exact tail-only checker is separate. The full result obtained by
 this pipeline is numerical.
+
+The first full attempt exposed a shared factor in a SYMPOW primality
+base: at 94,775,777 and 793,193,719 the point-order factor 1,662,803
+is prime but the old test sent it to SQUFOF. Independent elliptic trace
+checks give 3,993 and 36,689. The bounded replacement uses deterministic
+32-bit primality and trial division. The unchanged 10-million-term
+control took 8.45 s; the endpoint took 3.50 s at 24,072 KiB, and the
+window crossing the second failure passed. The same conservative
+extrapolation gives 2.38 serial hours. The corrected run starts from
+index one with the same eight workers, scheduling and memory caps.

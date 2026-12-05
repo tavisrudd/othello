@@ -83,6 +83,38 @@ starting prime, the cumulative prime count and partial ordinary weight
 every five million candidate indices. The smooth worker records setup and
 completion. [Prefix recombination control](pilot-control.tsv)
 
+## Point-order factorisation repair
+
+Two original full-run shards aborted during SYMPOW point counting. At
+prime 94,775,777 the point-order multiple was 94,779,771 = 3 × 19 × 1,662,803
+on the twist. At prime 793,193,719 it was 793,157,031 = 3² × 53 × 1,662,803
+on the curve. After small factors were removed, both left the prime
+1,662,803. The upstream Fermat test uses this same number as a base.
+Its zero residue sent the prime to square forms factorisation (SQUFOF),
+which exhausted its retry multipliers and read past the array. PARI
+independently returned traces 3,993 and 36,689 and confirmed both
+factorisations. [PARI control](check_point_orders.gp)
+
+The repaired point-order path accepts positive integers through two
+billion. It retains the small factor table and replaces the residual
+primality decision with deterministic Miller–Rabin bases 2, 7 and 61.
+Once the remainder is known composite, bounded trial division using
+the existing prime table finds its first divisor. The code removes
+all powers of that divisor and repeats. The discriminant factorisation
+path still uses the upstream implementation.
+[Jaeschke's primality bound](https://doi.org/10.2307/2153262)
+
+The repair reproduces both prefix sums bit for bit, verifies five
+factorisations including the two failures and checks both point traces
+against PARI. At full cutoff it crosses the original failures in continuous
+300,000-index windows. The first window processes 16,423 primes in 0.72
+seconds and the second processes 14,544 primes in 0.98 seconds. The endpoint
+window reproduces its earlier partial sums in 3.50 seconds at 24,072 KiB.
+The worker launcher waits for every individual worker even if one fails.
+A synthetic worker failure confirmed that the runner waited for all
+three siblings before returning failure.
+[Measurements](pilot-measurements.tsv)
+
 ## Replay
 
 Use GCC 15.3.0, GNU make, Rust 1.95.0, Python 3, GNU coreutils, util-linux
@@ -113,7 +145,9 @@ then replay the numerical partition and high-window timing.
       -o "$PILOT_BUILD_DIR/libcoefficients.so" \
       "$PILOT_BUILD_DIR/libtrace_library.a" -lpthread -ldl -lm
     python3 check_coefficients.py "$PILOT_BUILD_DIR/libcoefficients.so"
-    PILOT_PREFIX=10000000 bash time_range.sh "$PILOT_BUILD_DIR/prefix"
+    "$GP" -f -q check_point_orders.gp </dev/null
+    PILOT_FACTOR_CONTROL=1 PILOT_PREFIX=10000000 \
+      bash time_range.sh "$PILOT_BUILD_DIR/prefix"
     bash run_shards.sh prefix "$PILOT_BUILD_DIR/prefix-shards"
     PILOT_PREFIX=1890058240 PILOT_HIGH_START=1889058240 \
       bash time_range.sh "$PILOT_BUILD_DIR/endpoint"

@@ -12,3 +12,7 @@ native-coefficient-shard-1	10000000	3343333	243955	2.76	2.75	6616
 native-coefficient-shard-2	10000000	7111111	180833	2.35	2.34	6684
 pristine-rebuild-prefix	10000000	0	664132	10.62	10.57	6464
 pristine-rebuild-window	1890058240	1889058240	46861	5.06	5.04	24412
+repaired-factor-prefix	10000000	0	664132	8.45	8.41	6224
+repaired-factor-first-regression-window	94900000	94600000	16423	0.72	0.70	24400
+repaired-factor-second-regression-window	793350000	793050000	14544	0.98	0.96	24356
+repaired-factor-endpoint-window	1890058240	1889058240	46861	3.50	3.48	24072
