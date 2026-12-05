@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1345
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-04: make the leading-term comparison a rigorous numerical theorem
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-04 Fri 19:37]
+  Agent: opus-5.5-medium
+  Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
+- Card state STARTED → DONE [2026-12-04 Fri 19:48]
+  Note: Certified kappa (34ba0810c, 51ec200ae): relative radius <5.08e-45 without central vanishing, <3.21e-49 using Paper B's L(3)=0; kappa/R contains q0=1/(2^13 11^3) at that precision, conditional on the C1341 geometric identifications. Supervisor full replay passed (52 s).
   Agent: opus-5.5-medium
   Session-ID: cdc0868b-b31b-46ff-b01b-5eb8f3450b54
 :END:
